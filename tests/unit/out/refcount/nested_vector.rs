@@ -24,13 +24,13 @@ impl Node {
         let _a0 = _a0.as_pointer();
         field!(this, value).write({ (*_a0.upgrade().deref()).value });
         CxxVector::construct(
-            (field_ptr!(this, children)),
+            field_ptr!(this, children),
             ((field_ptr!(_a0, children)).bind_rvalue(),),
         );
     }
     pub fn constructor_1(this: Ptr<Self>) {
         field!(this, value).write(0);
-        CxxVector::construct((field_ptr!(this, children)), ());
+        CxxVector::construct(field_ptr!(this, children), ());
     }
 }
 #[derive(TypeTraits)]
@@ -48,19 +48,19 @@ impl Even {
     pub fn constructor_2(this: Ptr<Self>, _a0: LvalueRef<Const<Even>>) {
         let _a0 = _a0.const_cast();
         CxxVector::construct(
-            (field_ptr!(this, next)),
+            field_ptr!(this, next),
             ((field_ptr!(_a0, next)).bind_lvalue_const(),),
         );
     }
     pub fn constructor_3(this: Ptr<Self>, _a0: RvalueRef<Even>) {
         let _a0 = _a0.as_pointer();
         CxxVector::construct(
-            (field_ptr!(this, next)),
+            field_ptr!(this, next),
             ((field_ptr!(_a0, next)).bind_rvalue(),),
         );
     }
     pub fn constructor_1(this: Ptr<Self>) {
-        CxxVector::construct((field_ptr!(this, next)), ());
+        CxxVector::construct(field_ptr!(this, next), ());
     }
 }
 #[derive(TypeTraits)]
@@ -78,13 +78,13 @@ pub struct Odd {
 impl Odd {
     pub fn constructor_1(this: Ptr<Self>) {
         field!(this, copies).write(0);
-        CxxVector::construct((field_ptr!(this, next)), ());
+        CxxVector::construct(field_ptr!(this, next), ());
     }
     pub fn constructor_2(this: Ptr<Self>, o: LvalueRef<Const<Odd>>) {
         let o = o.const_cast();
-        field!(this, copies).write((field!(o, copies).read() + 1));
+        field!(this, copies).write(field!(o, copies).read() + 1);
         CxxVector::construct(
-            (field_ptr!(this, next)),
+            field_ptr!(this, next),
             ((field_ptr!(o, next)).bind_lvalue_const(),),
         );
     }
@@ -104,7 +104,7 @@ pub fn sum_0(node: LvalueRef<Const<Node>>) -> i32 {
             let child: Ptr<Node> =
                 (Indirection::indirection((__begin1.as_pointer()).bind_lvalue_const()))
                     .const_cast();
-            result += ({ sum_0(LvalueRef::bind((child).clone())) });
+            result += { sum_0(LvalueRef::bind((child).clone())) };
         }
     }
     return result;
@@ -119,7 +119,7 @@ pub fn recursive_types_1() {
             (temporary!(__tmp_0, Node::constructor_1(__tmp_0.as_pointer()))).bind_rvalue(),
         )
     };
-    field!(({ ((*child.borrow()).children).element((0_usize)) }), value).write(5);
+    field!({ ((*child.borrow()).children).element(0_usize) }, value).write(5);
     object!(root, Node::constructor_1());
     CxxVector::push_back(
         (field_ptr!(root.as_pointer(), children)).bind_lvalue(),
@@ -132,19 +132,19 @@ pub fn recursive_types_1() {
     let copy: Value<Node> = Rc::new(RefCell::new((*root.borrow()).clone()));
     let _dtor_copy = DestroyGuard::new(&copy);
     field!(
-        ({
-            ((*({ ((*copy.borrow()).children).element((1_usize)) })
+        {
+            ((*({ ((*copy.borrow()).children).element(1_usize) })
                 .upgrade()
                 .deref())
             .children)
-                .element((0_usize))
-        }),
+                .element(0_usize)
+        },
         value
     )
     .write(10);
     assert!(
-        ((({ sum_0(LvalueRef::bind(root.as_pointer()),) }) == 14)
-            && (({ sum_0(LvalueRef::bind(copy.as_pointer()),) }) == 19))
+        (({ sum_0(LvalueRef::bind(root.as_pointer()),) }) == 14)
+            && (({ sum_0(LvalueRef::bind(copy.as_pointer()),) }) == 19)
     );
     object!(even, Even::constructor_1());
     {
@@ -154,14 +154,14 @@ pub fn recursive_types_1() {
             (temporary!(__tmp_1, Odd::constructor_1(__tmp_1.as_pointer()))).bind_rvalue(),
         )
     };
-    assert!((field!(({ ((*even.borrow()).next).element((0_usize)) }), copies).read() == 1));
+    assert!(field!({ ((*even.borrow()).next).element(0_usize) }, copies).read() == 1);
     object!(
         other,
         Even::constructor_2(LvalueRef::bind(even.as_pointer()))
     );
     assert!(
-        ((field!(({ ((*other.borrow()).next).element((0_usize)) }), copies).read() == 2)
-            && (field!(({ ((*even.borrow()).next).element((0_usize)) }), copies).read() == 1))
+        (field!({ ((*other.borrow()).next).element(0_usize) }, copies).read() == 2)
+            && (field!({ ((*even.borrow()).next).element(0_usize) }, copies).read() == 1)
     );
 }
 pub fn main() {
@@ -169,21 +169,25 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    object!(mut v1, (CxxVector<CxxVector<i32>>), |v1| {
-        CxxVector::construct((v1), ())
-    });
-    object!(v2, (CxxVector<i32>), |v2| CxxVector::construct(
-        (v2.clone()),
+    object!(
+        mut v1,
+        CxxVector<CxxVector<i32>>,
+        |v1| CxxVector::construct(v1, ())
+    );
+    object!(v2, CxxVector<i32>, |v2| CxxVector::construct(
+        v2.clone(),
         (((Rc::new(RefCell::new(CxxInitializerList::new(
-            ((Rc::new(RefCell::new(Box::<[_]>::from([1,])))).decay()),
+            (Rc::new(RefCell::new(Box::<[_]>::from([1,])))).decay(),
             1
         ))))
         .as_pointer())
         .bind_parameter_object(),)
     ));
-    CxxVector::push_back((&mut v1), (v2.as_pointer()).bind_lvalue_const());
-    assert!(((({ (*(v1).back().upgrade().deref()).at((0_usize)) }).read()) == 1));
-    ({ recursive_types_1() });
+    CxxVector::push_back(&mut v1, (v2.as_pointer()).bind_lvalue_const());
+    assert!((({ (*(v1).back().upgrade().deref()).at(0_usize) }).read()) == 1);
+    {
+        recursive_types_1()
+    };
     return 0;
 }
 impl Constructor<(LvalueRef<Const<Self>>,)> for Node {

@@ -30,7 +30,7 @@ pub fn operator_shl_0(o: LvalueRef<Stream>, p: LvalueRef<Const<P>>) -> LvalueRef
                     };
                     {
                         let mut __tmp_0 = { field!(p, x).read() };
-                        o.with_mut(|__v: &mut Stream| __v.put((__tmp_0)));
+                        o.with_mut(|__v: &mut Stream| __v.put(__tmp_0));
                     }
                 };
                 {
@@ -40,7 +40,7 @@ pub fn operator_shl_0(o: LvalueRef<Stream>, p: LvalueRef<Const<P>>) -> LvalueRef
             };
             {
                 let mut __tmp_1 = { field!(p, y).read() };
-                o.with_mut(|__v: &mut Stream| __v.put((__tmp_1)));
+                o.with_mut(|__v: &mut Stream| __v.put(__tmp_1));
             }
         };
         {
@@ -106,23 +106,23 @@ fn main_0() -> i32 {
                                 )
                             })
                             .as_pointer(),
-                            { SetWidth((5)) },
+                            { SetWidth(5) },
                         ) {
                             (__tmp_6, mut __tmp_8) => {
-                                __tmp_6.with_mut(|__v: &mut Stream| __v.put((__tmp_8)));
+                                __tmp_6.with_mut(|__v: &mut Stream| __v.put(__tmp_8));
                                 (__tmp_6).clone()
                             }
                         },
-                        { SetFill(('0' as i8)) },
+                        { SetFill('0' as i8) },
                     ) {
                         (__tmp_5, mut __tmp_9) => {
-                            __tmp_5.with_mut(|__v: &mut Stream| __v.put((__tmp_9)));
+                            __tmp_5.with_mut(|__v: &mut Stream| __v.put(__tmp_9));
                             (__tmp_5).clone()
                         }
                     },
                 ) {
                     (__tmp_4,) => {
-                        __tmp_4.with_mut(|__v: &mut Stream| __v.put((42)));
+                        __tmp_4.with_mut(|__v: &mut Stream| __v.put(42));
                         (__tmp_4).clone()
                     }
                 },
@@ -136,14 +136,14 @@ fn main_0() -> i32 {
             },
         ) {
             (__tmp_2,) => {
-                __tmp_2.with_mut(|__v: &mut Stream| __v.put((255)));
+                __tmp_2.with_mut(|__v: &mut Stream| __v.put(255));
             }
         }
     };
     {
         {
             let mut __tmp_10 = { bytes_to_string((*s.borrow()).contents().to_vec()) };
-            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&string_bytes((&__tmp_10))));
+            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&string_bytes(&__tmp_10)));
         };
         {
             libcc2rs::cout().with_mut(|__v: &mut Stream| __v.endl());
@@ -174,7 +174,7 @@ fn main_0() -> i32 {
     let r: Value<Vec<i8>> = Rc::new(RefCell::new(vec![0]));
     let _dtor_r = DestroyGuard::new(&r);
     {
-        (*i.borrow_mut()).extract_string((&mut (*r.borrow_mut())));
+        (*i.borrow_mut()).extract_string(&mut (*r.borrow_mut()));
     };
     match (
         match (
@@ -190,8 +190,7 @@ fn main_0() -> i32 {
                     { (*r.borrow()).clone() },
                 ) {
                     (__tmp_15, mut __tmp_16) => {
-                        __tmp_15
-                            .with_mut(|__v: &mut Stream| __v.put_str(&string_bytes((&__tmp_16))));
+                        __tmp_15.with_mut(|__v: &mut Stream| __v.put_str(&string_bytes(&__tmp_16)));
                         (__tmp_15).clone()
                     }
                 },
@@ -205,18 +204,18 @@ fn main_0() -> i32 {
             },
         ) {
             (__tmp_13,) => {
-                __tmp_13.with_mut(|__v: &mut Stream| __v.put((true)));
+                __tmp_13.with_mut(|__v: &mut Stream| __v.put(true));
                 (__tmp_13).clone()
             }
         },
     ) {
         (__tmp_12,) => {
-            __tmp_12.with_mut(|__v: &mut Stream| __v.put(('\n' as i8)));
+            __tmp_12.with_mut(|__v: &mut Stream| __v.put('\n' as i8));
         }
     };
     let mut bad: i32 = 0_i32;
     if (*{
-        (*i.borrow_mut()).extract((&mut bad));
+        (*i.borrow_mut()).extract(&mut bad);
         i.as_pointer()
     }
     .upgrade()
@@ -248,7 +247,7 @@ fn main_0() -> i32 {
     }));
     let _dtor_l = DestroyGuard::new(&l);
     'loop_: while !(*{
-        (*l.borrow_mut()).get_line((&mut (*line.borrow_mut())), b'\n');
+        (*l.borrow_mut()).get_line(&mut (*line.borrow_mut()), b'\n');
         l.as_pointer()
     }
     .upgrade()
@@ -258,7 +257,7 @@ fn main_0() -> i32 {
         {
             {
                 libcc2rs::cout()
-                    .with_mut(|__v: &mut Stream| __v.put_str(&string_bytes((&(*line.borrow())))));
+                    .with_mut(|__v: &mut Stream| __v.put_str(&string_bytes(&(*line.borrow()))));
             };
             {
                 let __bytes = (Ptr::<i8>::from_string_literal(b";")).to_c_u8_bytes();
@@ -275,14 +274,14 @@ fn main_0() -> i32 {
                     });
                     libcc2rs::cout()
                 },
-                { SetPrecision((2)) },
+                { SetPrecision(2) },
             ) {
                 (__tmp_18, mut __tmp_19) => {
-                    __tmp_18.with_mut(|__v: &mut Stream| __v.put((__tmp_19)));
+                    __tmp_18.with_mut(|__v: &mut Stream| __v.put(__tmp_19));
                 }
             };
             {
-                libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((1.5_f64)));
+                libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(1.5_f64));
             }
         };
         {

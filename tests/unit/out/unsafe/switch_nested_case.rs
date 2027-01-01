@@ -9,10 +9,10 @@ use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 pub unsafe fn copy_0(mut n: i32) -> i32 {
     let mut c: i32 = 0;
-    let mut k: i32 = (((n) + (3)) / (4));
+    let mut k: i32 = ((n) + (3)) / (4);
     goto_block!({
         '__entry: {
-            match { ((n) % (4)) } {
+            match { (n) % (4) } {
                 __v if __v == 0 => {
                     goto!('__l1);
                 }
@@ -110,18 +110,18 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     {
         let mut i: i32 = 1;
-        'loop_: while ((i) < (9)) {
+        'loop_: while (i) < (9) {
             'for_body: {
-                libc::printf(c"%d ".as_ptr() as *const libc::c_char, (copy_0(i)));
+                libc::printf(c"%d ".as_ptr() as *const libc::c_char, copy_0(i));
             }
             i.postfix_inc();
         }
     }
     {
         let mut i: i32 = 0;
-        'loop_: while ((i) < (5)) {
+        'loop_: while (i) < (5) {
             'for_body: {
-                libc::printf(c"%d ".as_ptr() as *const libc::c_char, (nest_1(i)));
+                libc::printf(c"%d ".as_ptr() as *const libc::c_char, nest_1(i));
             }
             i.postfix_inc();
         }

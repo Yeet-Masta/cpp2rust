@@ -11,13 +11,10 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    object!(mut v1, (CxxVector<i32>), |v1| CxxVector::construct(
-        (v1),
-        ()
-    ));
-    CxxVector::push_back((&mut v1), (1));
-    CxxVector::push_back((&mut v1), (2));
-    CxxVector::push_back((&mut v1), (3));
+    object!(mut v1, CxxVector<i32>, |v1| CxxVector::construct(v1, ()));
+    CxxVector::push_back(&mut v1, 1);
+    CxxVector::push_back(&mut v1, 2);
+    CxxVector::push_back(&mut v1, 3);
     let mut sum: i32 = 0;
     {
         let __begin1: Value<RandomAccessIterator<i32>> = Rc::new(RefCell::new((v1).begin()));
@@ -27,10 +24,10 @@ fn main_0() -> i32 {
             (__end1.as_pointer()).bind_lvalue_const(),
         ) {
             let mut x: i32 =
-                ((Indirection::indirection((__begin1.as_pointer()).bind_lvalue_const()))
+                (Indirection::indirection((__begin1.as_pointer()).bind_lvalue_const()))
                     .as_pointer()
-                    .read());
-            sum += (*x.prefix_inc());
+                    .read();
+            sum += *x.prefix_inc();
         }
     }
     {
@@ -41,9 +38,9 @@ fn main_0() -> i32 {
             (__end1.as_pointer()).bind_lvalue_const(),
         ) {
             let mut x: i32 =
-                ((Indirection::indirection((__begin1.as_pointer()).bind_lvalue_const()))
+                (Indirection::indirection((__begin1.as_pointer()).bind_lvalue_const()))
                     .as_pointer()
-                    .read());
+                    .read();
             sum += x;
         }
     }
@@ -72,16 +69,16 @@ fn main_0() -> i32 {
             let x: Ptr<i32> =
                 (Indirection::indirection((__begin1.as_pointer()).bind_lvalue_const()))
                     .as_pointer();
-            sum += (x.read());
+            sum += x.read();
         }
     }
-    object!(mut v2, (CxxVector<Ptr<i32>>), |v2| CxxVector::construct(
-        (v2),
+    object!(mut v2, CxxVector<Ptr<i32>>, |v2| CxxVector::construct(
+        v2,
         ()
     ));
-    CxxVector::push_back((&mut v2), ((v1).element((0_usize))));
-    CxxVector::push_back((&mut v2), ((v1).element((1_usize))));
-    CxxVector::push_back((&mut v2), ((v1).element((2_usize))));
+    CxxVector::push_back(&mut v2, (v1).element(0_usize));
+    CxxVector::push_back(&mut v2, (v1).element(1_usize));
+    CxxVector::push_back(&mut v2, (v1).element(2_usize));
     {
         let __begin1: Value<RandomAccessIterator<Ptr<i32>>> = Rc::new(RefCell::new((v2).begin()));
         let __end1: Value<RandomAccessIterator<Ptr<i32>>> = Rc::new(RefCell::new((v2).end()));
@@ -90,9 +87,9 @@ fn main_0() -> i32 {
             (__end1.as_pointer()).bind_lvalue_const(),
         ) {
             let mut p: Ptr<i32> =
-                ((Indirection::indirection((__begin1.as_pointer()).bind_lvalue_const()))
+                (Indirection::indirection((__begin1.as_pointer()).bind_lvalue_const()))
                     .as_pointer()
-                    .read());
+                    .read();
             {
                 p.with_mut(|__v| *__v = *__v + 5)
             };
@@ -106,10 +103,10 @@ fn main_0() -> i32 {
             (__end1.as_pointer()).bind_lvalue_const(),
         ) {
             let mut p: Ptr<i32> =
-                ((Indirection::indirection((__begin1.as_pointer()).bind_lvalue_const()))
+                (Indirection::indirection((__begin1.as_pointer()).bind_lvalue_const()))
                     .as_pointer()
-                    .read());
-            sum += (p.read());
+                    .read();
+            sum += p.read();
         }
     }
     {
@@ -120,9 +117,9 @@ fn main_0() -> i32 {
             (__end1.as_pointer()).bind_lvalue_const(),
         ) {
             let mut p: Ptr<i32> =
-                ((Indirection::indirection((__begin1.as_pointer()).bind_lvalue_const()))
+                (Indirection::indirection((__begin1.as_pointer()).bind_lvalue_const()))
                     .as_pointer()
-                    .read());
+                    .read();
             {
                 p.with_mut(|__v| *__v = *__v + 5)
             };
@@ -136,13 +133,13 @@ fn main_0() -> i32 {
             (__end1.as_pointer()).bind_lvalue_const(),
         ) {
             let mut p: Ptr<i32> =
-                ((Indirection::indirection((__begin1.as_pointer()).bind_lvalue_const()))
+                (Indirection::indirection((__begin1.as_pointer()).bind_lvalue_const()))
                     .as_pointer()
-                    .read());
-            sum += (p.read());
+                    .read();
+            sum += p.read();
         }
     }
-    assert!((sum == 168));
+    assert!(sum == 168);
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

@@ -16,10 +16,10 @@ pub struct StackArray {
     pub arr: [*mut i32; 3],
 }
 pub unsafe fn IncrementAll_0(s: LvalueRef<StackArray>) {
-    let s = (s.as_ptr() as *mut StackArray);
+    let s = s.as_ptr() as *mut StackArray;
     {
         let mut i: i32 = 0;
-        'loop_: while ((i) < (3)) {
+        'loop_: while (i) < (3) {
             'for_body: {
                 (*(*s).arr[(i) as usize]) += 1;
             }
@@ -36,14 +36,10 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     let mut x: i32 = 0;
     let mut s: StackArray = StackArray {
-        arr: [
-            (&mut x as *mut i32),
-            (&mut x as *mut i32),
-            (&mut x as *mut i32),
-        ],
+        arr: [&mut x as *mut i32, &mut x as *mut i32, &mut x as *mut i32],
     };
     IncrementAll_0(LvalueRef::bind(&mut s));
-    assert!(((x) == (3)));
+    assert!((x) == (3));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

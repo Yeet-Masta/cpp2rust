@@ -27,14 +27,14 @@ pub struct Init {
 impl Init {
     pub unsafe fn constructor_1(this: *mut Self, mut x: i32) {
         (&raw mut (*this).__bits0).write([0; 1]);
-        (*this).__bits0.set_bits::<u32>(0, 3, (x as u32));
+        (*this).__bits0.set_bits::<u32>(0, 3, x as u32);
         (*this).__bits0.set_bits::<i32>(3, 4, 9);
     }
 }
 pub static mut glob_0: std::cell::LazyCell<Bits> =
     std::cell::LazyCell::new(|| unsafe { <Bits>::default() });
 pub unsafe fn side_1(n: LvalueRef<i32>) -> LvalueRef<Bits> {
-    let n = (n.as_ptr() as *mut i32);
+    let n = n.as_ptr() as *mut i32;
     (*n).postfix_inc();
     return LvalueRef::bind(&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut glob_0)));
 }
@@ -47,7 +47,7 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     let mut nine: i32 = 9;
     let mut b: Bits = <Bits>::default();
-    match ({ (nine as u32) }, &mut (b.__bits0)) {
+    match ({ nine as u32 }, &mut (b.__bits0)) {
         (__tmp_0, __tmp_1) => {
             (*__tmp_1).set_bits::<u32>(0, 3, __tmp_0);
         }
@@ -64,16 +64,16 @@ unsafe fn main_0() -> i32 {
     };
     libc::printf(
         c"%d %d %d\n".as_ptr() as *const libc::c_char,
-        (b.__bits0.bits::<u32>(0, 3) as i32),
-        (b.__bits0.bits::<i32>(3, 5)),
-        (b.__bits0.bits::<bool>(8, 1) as i32),
+        b.__bits0.bits::<u32>(0, 3) as i32,
+        b.__bits0.bits::<i32>(3, 5),
+        b.__bits0.bits::<bool>(8, 1) as i32,
     );
-    let mut r: i32 = ((match ({ 15_u32 }, &mut (b.__bits0)) {
+    let mut r: i32 = (match ({ 15_u32 }, &mut (b.__bits0)) {
         (__tmp_6, __tmp_7) => {
             (*__tmp_7).set_bits::<u32>(0, 3, __tmp_6);
             (*__tmp_7).bits::<u32>(0, 3)
         }
-    }) as i32);
+    }) as i32;
     match ({ 17 }, &mut (b.__bits0)) {
         (__tmp_8, __tmp_9) => {
             (*__tmp_9).set_bits::<i32>(3, 5, __tmp_8);
@@ -81,9 +81,9 @@ unsafe fn main_0() -> i32 {
     };
     libc::printf(
         c"%d %d %d\n".as_ptr() as *const libc::c_char,
-        (r),
-        (b.__bits0.bits::<u32>(0, 3) as i32),
-        (b.__bits0.bits::<i32>(3, 5)),
+        r,
+        b.__bits0.bits::<u32>(0, 3) as i32,
+        b.__bits0.bits::<i32>(3, 5),
     );
     match ({}, &mut (b.__bits0)) {
         (_, __tmp_10) => {
@@ -92,7 +92,7 @@ unsafe fn main_0() -> i32 {
     };
     libc::printf(
         c"%d ".as_ptr() as *const libc::c_char,
-        (b.__bits0.bits::<u32>(0, 3) as i32),
+        b.__bits0.bits::<u32>(0, 3) as i32,
     );
     match ({}, &mut (b.__bits0)) {
         (_, __tmp_11) => {
@@ -101,27 +101,27 @@ unsafe fn main_0() -> i32 {
     };
     libc::printf(
         c"%d ".as_ptr() as *const libc::c_char,
-        (b.__bits0.bits::<u32>(0, 3) as i32),
+        b.__bits0.bits::<u32>(0, 3) as i32,
     );
     libc::printf(
         c"%d %d ".as_ptr() as *const libc::c_char,
-        (match ({}, &mut (b.__bits0)) {
+        match ({}, &mut (b.__bits0)) {
             (_, __tmp_12) => {
                 let __old = (*__tmp_12).bits::<u32>(0, 3);
                 (*__tmp_12).set_bits::<u32>(0, 3, (*__tmp_12).bits::<u32>(0, 3).wrapping_add(1));
                 __old
             }
-        }),
-        (b.__bits0.bits::<i32>(3, 5)),
+        },
+        b.__bits0.bits::<i32>(3, 5),
     );
     libc::printf(
         c"%d\n".as_ptr() as *const libc::c_char,
-        (match ({}, &mut (b.__bits0)) {
+        match ({}, &mut (b.__bits0)) {
             (_, __tmp_13) => {
                 (*__tmp_13).set_bits::<u32>(0, 3, (*__tmp_13).bits::<u32>(0, 3).wrapping_add(1));
                 (*__tmp_13).bits::<u32>(0, 3)
             }
-        } as i32),
+        } as i32,
     );
     match ({ 13 }, &mut (b.__bits0)) {
         (__tmp_14, __tmp_15) => {
@@ -177,13 +177,13 @@ unsafe fn main_0() -> i32 {
     };
     libc::printf(
         c"%d %d %llu %d %d\n".as_ptr() as *const libc::c_char,
-        (b.__bits0.bits::<u32>(0, 3) as i32),
-        (b.__bits0.bits::<i32>(3, 5)),
-        (b.__bits0.bits::<u64>(9, 40)),
-        (b.__bits0.bits::<u8>(49, 4) as i32),
-        (b.__bits0.bits::<i8>(53, 3) as i32),
+        b.__bits0.bits::<u32>(0, 3) as i32,
+        b.__bits0.bits::<i32>(3, 5),
+        b.__bits0.bits::<u64>(9, 40),
+        b.__bits0.bits::<u8>(49, 4) as i32,
+        b.__bits0.bits::<i8>(53, 3) as i32,
     );
-    let mut p: *mut Bits = (&mut b as *mut Bits);
+    let mut p: *mut Bits = &mut b as *mut Bits;
     match (
         {
             (match ({ 12 }, &mut ((*p).__bits0)) {
@@ -220,12 +220,12 @@ unsafe fn main_0() -> i32 {
     };
     libc::printf(
         c"%d %d\n".as_ptr() as *const libc::c_char,
-        ((*p).__bits0.bits::<u32>(0, 3) as i32),
-        ((*p).__bits0.bits::<i32>(3, 5)),
+        (*p).__bits0.bits::<u32>(0, 3) as i32,
+        (*p).__bits0.bits::<i32>(3, 5),
     );
     let mut i: Bits = Bits {
         __bits0: [0u8; 8]
-            .with_bits::<u32>(0, 3, ((10_u32) & (7_u32)))
+            .with_bits::<u32>(0, 3, (10_u32) & (7_u32))
             .with_bits::<i32>(3, 5, 3)
             .with_bits::<bool>(8, 1, false)
             .with_bits::<u64>(9, 40, 5_u64)
@@ -244,18 +244,18 @@ unsafe fn main_0() -> i32 {
     };
     libc::printf(
         c"%d %d\n".as_ptr() as *const libc::c_char,
-        (i.__bits0.bits::<u32>(0, 3) as i32),
-        (i.g),
+        i.__bits0.bits::<u32>(0, 3) as i32,
+        i.g,
     );
     object!(x, Init::constructor_1(nine));
     libc::printf(
         c"%d %d\n".as_ptr() as *const libc::c_char,
-        (x.__bits0.bits::<u32>(0, 3) as i32),
-        (x.__bits0.bits::<i32>(3, 4)),
+        x.__bits0.bits::<u32>(0, 3) as i32,
+        x.__bits0.bits::<i32>(3, 4),
     );
     let mut l: Bits = Bits {
         __bits0: [0u8; 8]
-            .with_bits::<u32>(0, 3, (nine as u32))
+            .with_bits::<u32>(0, 3, nine as u32)
             .with_bits::<i32>(3, 5, 0_i32)
             .with_bits::<bool>(8, 1, false)
             .with_bits::<u64>(9, 40, 0_u64)
@@ -265,7 +265,7 @@ unsafe fn main_0() -> i32 {
     };
     libc::printf(
         c"%d\n".as_ptr() as *const libc::c_char,
-        (l.__bits0.bits::<u32>(0, 3) as i32),
+        l.__bits0.bits::<u32>(0, 3) as i32,
     );
     let mut n: i32 = 0;
     match (
@@ -298,21 +298,21 @@ unsafe fn main_0() -> i32 {
     };
     libc::printf(
         c"%d %d\n".as_ptr() as *const libc::c_char,
-        (n),
-        ((*std::cell::LazyCell::force_mut(&mut *&raw mut glob_0))
+        n,
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut glob_0))
             .__bits0
-            .bits::<u32>(0, 3) as i32),
+            .bits::<u32>(0, 3) as i32,
     );
     match ({ 6_u32 }, &mut (b.__bits0)) {
         (__tmp_44, __tmp_45) => {
             (*__tmp_45).set_bits::<u32>(0, 3, __tmp_44);
         }
     };
-    'loop_: while (b.__bits0.bits::<u32>(0, 3) != 0) {
+    'loop_: while b.__bits0.bits::<u32>(0, 3) != 0 {
         'for_body: {
             libc::printf(
                 c"%d".as_ptr() as *const libc::c_char,
-                (b.__bits0.bits::<u32>(0, 3) as i32),
+                b.__bits0.bits::<u32>(0, 3) as i32,
             );
         }
         match ({}, &mut (b.__bits0)) {

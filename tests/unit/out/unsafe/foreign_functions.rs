@@ -19,60 +19,60 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     libc::printf(
         (c"%d\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-        (((libc::getppid()) > (1)) as i32),
+        ((libc::getppid()) > (1)) as i32,
     );
     libc::printf(
         (c"%d %d\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-        (getpgid_foreign(-5_i32)),
-        (((*libcc2rs::cpp2rust_errno_unsafe()) == (libc::ESRCH)) as i32),
+        getpgid_foreign(-5_i32),
+        ((*libcc2rs::cpp2rust_errno_unsafe()) == (libc::ESRCH)) as i32,
     );
     libc::printf(
         (c"%d %d\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-        (libc::access(((c"/dev/null".as_ptr().cast_mut()).cast_const()), (0))),
-        (libc::chdir(((c"/nonexistent".as_ptr().cast_mut()).cast_const()))),
+        libc::access((c"/dev/null".as_ptr().cast_mut()).cast_const(), 0),
+        libc::chdir((c"/nonexistent".as_ptr().cast_mut()).cast_const()),
     );
     libc::printf(
         (c"%d\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-        (((*libcc2rs::cpp2rust_errno_unsafe()) == (libc::ENOENT)) as i32),
+        ((*libcc2rs::cpp2rust_errno_unsafe()) == (libc::ENOENT)) as i32,
     );
     libc::printf(
         (c"%d\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-        (((apply_0(Some(getsid_foreign as unsafe fn(i32) -> i32), 0)) > (0)) as i32),
+        ((apply_0(Some(getsid_foreign as unsafe fn(i32) -> i32), 0)) > (0)) as i32,
     );
     libc::printf(
         (c"%f\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-        (drem_foreign(7.5_f64, 2_f64)),
+        drem_foreign(7.5_f64, 2_f64),
     );
     libc::printf(
         (c"%d\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-        (((nice_foreign(0)) >= (-20_i32)) as i32),
+        ((nice_foreign(0)) >= (-20_i32)) as i32,
     );
     (*libcc2rs::cpp2rust_errno_unsafe()) = 0;
     libc::printf(
         (c"%ld\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-        (a64l_foreign((c"abc".as_ptr().cast_mut()).cast_const())),
+        a64l_foreign((c"abc".as_ptr().cast_mut()).cast_const()),
     );
     libc::printf(
         (c"%d\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-        (libc::rmdir(((c"/dev/null".as_ptr().cast_mut()).cast_const()))),
+        libc::rmdir((c"/dev/null".as_ptr().cast_mut()).cast_const()),
     );
     libc::printf(
         (c"%d\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-        (((*libcc2rs::cpp2rust_errno_unsafe()) == (libc::ENOTDIR)) as i32),
+        ((*libcc2rs::cpp2rust_errno_unsafe()) == (libc::ENOTDIR)) as i32,
     );
     libc::printf(
         (c"%d %d\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-        (ffsl_foreign(8_i64)),
-        (libc::usleep((1_u32))),
+        ffsl_foreign(8_i64),
+        libc::usleep(1_u32),
     );
     libc::setenv(
-        ((c"X_Y".as_ptr().cast_mut()).cast_const()),
-        ((c"1".as_ptr().cast_mut()).cast_const()),
-        (1),
+        (c"X_Y".as_ptr().cast_mut()).cast_const(),
+        (c"1".as_ptr().cast_mut()).cast_const(),
+        1,
     );
     libc::printf(
         (c"%s\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-        (libc::getenv(((c"X_Y".as_ptr().cast_mut()).cast_const()))),
+        libc::getenv((c"X_Y".as_ptr().cast_mut()).cast_const()),
     );
     0
 }

@@ -23,8 +23,8 @@ impl T {
 }
 impl Destructible for T {
     unsafe fn destroy(this: LvalueRef<Self>) {
-        let this = (this.as_ptr() as *mut T);
-        libc::printf(c"~T %d\n".as_ptr() as *const libc::c_char, ((*this).v));
+        let this = this.as_ptr() as *mut T;
+        libc::printf(c"~T %d\n".as_ptr() as *const libc::c_char, (*this).v);
     }
 }
 #[repr(C)]
@@ -44,7 +44,7 @@ impl U {
 }
 impl Destructible for U {
     unsafe fn destroy(this: LvalueRef<Self>) {
-        let this = (this.as_ptr() as *mut U);
+        let this = this.as_ptr() as *mut U;
     }
 }
 #[repr(C)]
@@ -120,37 +120,33 @@ unsafe fn main_0() -> i32 {
     };
     libc::printf(
         c"%d\n".as_ptr() as *const libc::c_char,
-        ((*(&raw const u.t).cast_mut().cast::<T>()).v),
+        (*(&raw const u.t).cast_mut().cast::<T>()).v,
     );
     <T as Destructible>::destroy(LvalueRef::bind(
         &raw mut (*(&raw const u.t).cast_mut().cast::<T>()),
     ));
     u.i = 7;
-    libc::printf(c"%d\n".as_ptr() as *const libc::c_char, (u.i));
+    libc::printf(c"%d\n".as_ptr() as *const libc::c_char, u.i);
     let mut n: N = <N>::default();
     n.anon_0.a = 131073;
     n.k = 1;
     libc::printf(
         c"%d %d\n".as_ptr() as *const libc::c_char,
-        (n.anon_0.anon_1.lo as i32),
-        (n.anon_0.anon_1.hi as i32),
+        n.anon_0.anon_1.lo as i32,
+        n.anon_0.anon_1.hi as i32,
     );
     let mut m: N = n;
     m.anon_0.anon_1.hi = 9_i16;
     libc::printf(
         c"%x %x\n".as_ptr() as *const libc::c_char,
-        (m.anon_0.a),
-        (n.anon_0.a),
+        m.anon_0.a,
+        n.anon_0.a,
     );
     let mut w: W = <W>::default();
     w.b = anon_3 { tag: 2, d: 1.5_f64 };
-    libc::printf(c"%d %g\n".as_ptr() as *const libc::c_char, (w.tag), (w.b.d));
+    libc::printf(c"%d %g\n".as_ptr() as *const libc::c_char, w.tag, w.b.d);
     w.a = anon_2 { tag: 1, x: 4 };
-    libc::printf(
-        c"%d %d\n".as_ptr() as *const libc::c_char,
-        (w.b.tag),
-        (w.a.x),
-    );
+    libc::printf(c"%d %d\n".as_ptr() as *const libc::c_char, w.b.tag, w.a.x);
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

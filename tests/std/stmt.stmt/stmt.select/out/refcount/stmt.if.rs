@@ -76,39 +76,45 @@ thread_local!(
     pub static else_runs_5: Value<i32> = Rc::new(RefCell::new(0_i32));
 );
 pub fn test_6() {
-    ({ LifetimeTracked::reset() });
+    {
+        LifetimeTracked::reset()
+    };
     let mut choice: i32 = 9;
     {
         object!(guard, LifetimeTracked::constructor_1());
         let mut choice: i32 = 0;
-        if (choice != 0) {
+        if choice != 0 {
             (*then_runs_4.with(Value::clone).borrow_mut()).prefix_inc();
         } else {
             (*else_runs_5.with(Value::clone).borrow_mut()).prefix_inc();
-            ({ LifetimeTracked::use_(LvalueRef::bind(guard.as_pointer())) });
-            assert!(({ (*guard.borrow()).uses } == 1));
-            assert!((choice == 0));
-            assert!((dtorCount_2.with(|rc| *rc.borrow()) == 0));
+            {
+                LifetimeTracked::use_(LvalueRef::bind(guard.as_pointer()))
+            };
+            assert!({ (*guard.borrow()).uses } == 1);
+            assert!(choice == 0);
+            assert!(dtorCount_2.with(|rc| *rc.borrow()) == 0);
         }
     }
-    assert!((then_runs_4.with(|rc| *rc.borrow()) == 0));
-    assert!((else_runs_5.with(|rc| *rc.borrow()) == 1));
-    assert!((dtorCount_2.with(|rc| *rc.borrow()) == 1));
+    assert!(then_runs_4.with(|rc| *rc.borrow()) == 0);
+    assert!(else_runs_5.with(|rc| *rc.borrow()) == 1);
+    assert!(dtorCount_2.with(|rc| *rc.borrow()) == 1);
     {
         object!(guard, LifetimeTracked::constructor_1());
         let mut choice: i32 = 4;
-        if (choice != 0) {
+        if choice != 0 {
             (*then_runs_4.with(Value::clone).borrow_mut()).prefix_inc();
-            ({ LifetimeTracked::use_(LvalueRef::bind(guard.as_pointer())) });
-            assert!(({ (*guard.borrow()).uses } == 1));
-            assert!((choice == 4));
-            assert!((dtorCount_2.with(|rc| *rc.borrow()) == 1));
+            {
+                LifetimeTracked::use_(LvalueRef::bind(guard.as_pointer()))
+            };
+            assert!({ (*guard.borrow()).uses } == 1);
+            assert!(choice == 4);
+            assert!(dtorCount_2.with(|rc| *rc.borrow()) == 1);
         }
     }
-    assert!((then_runs_4.with(|rc| *rc.borrow()) == 1));
-    assert!((ctorCount_0.with(|rc| *rc.borrow()) == 2));
-    assert!((dtorCount_2.with(|rc| *rc.borrow()) == 2));
-    assert!((choice == 9));
+    assert!(then_runs_4.with(|rc| *rc.borrow()) == 1);
+    assert!(ctorCount_0.with(|rc| *rc.borrow()) == 2);
+    assert!(dtorCount_2.with(|rc| *rc.borrow()) == 2);
+    assert!(choice == 9);
 }
 pub fn pick_7() -> i32 {
     {
@@ -122,8 +128,8 @@ pub fn only_then_8() -> i32 {
     return r;
 }
 pub fn test_9() {
-    assert!((({ pick_7() }) == 2));
-    assert!((({ only_then_8() }) == 3));
+    assert!(({ pick_7() }) == 2);
+    assert!(({ only_then_8() }) == 3);
 }
 pub fn pick_10() -> i32 {
     {
@@ -139,54 +145,62 @@ pub fn only_then_11() -> i32 {
     return r;
 }
 pub fn test_12() {
-    assert!((({ pick_10() }) == 2));
-    assert!((({ only_then_11() }) == 4));
+    assert!(({ pick_10() }) == 2);
+    assert!(({ only_then_11() }) == 4);
 }
 pub fn classify_13(mut x: i32) -> i32 {
     let r: Value<i32> = Rc::new(RefCell::new(0));
-    if (x > 0) {
+    if x > 0 {
         (*r.borrow_mut()) = 1;
     } else {
         std::hint::cold_path();
     }
-    if (x < -10_i32) {
+    if x < -10_i32 {
         std::hint::cold_path();
         (*r.borrow_mut()) += 2;
     } else {
         (*r.borrow_mut()) += 3;
     }
-    if (x == 5) {
+    if x == 5 {
         std::hint::cold_path();
         (*r.borrow_mut()) += 4;
     } else {
         (*r.borrow_mut()) += 5;
     }
-    if (x == 7) {
+    if x == 7 {
         (*r.borrow_mut()) = 7;
     } else {
         std::hint::cold_path();
-        if (x == 8) {
+        if x == 8 {
             (*r.borrow_mut()) = 8;
         }
     }
-    return (*r.borrow());
+    return *r.borrow();
 }
 pub fn test_14() {
-    assert!((({ classify_13(1,) }) == 9));
-    assert!((({ classify_13(5,) }) == 8));
-    assert!((({ classify_13(-20_i32,) }) == 7));
-    assert!((({ classify_13(7,) }) == 7));
-    assert!((({ classify_13(8,) }) == 8));
+    assert!(({ classify_13(1,) }) == 9);
+    assert!(({ classify_13(5,) }) == 8);
+    assert!(({ classify_13(-20_i32,) }) == 7);
+    assert!(({ classify_13(7,) }) == 7);
+    assert!(({ classify_13(8,) }) == 8);
 }
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    ({ test_14() });
-    ({ test_6() });
-    ({ test_9() });
-    ({ test_12() });
+    {
+        test_14()
+    };
+    {
+        test_6()
+    };
+    {
+        test_9()
+    };
+    {
+        test_12()
+    };
     return 0;
 }
 pub fn __cpp2rust_init_globals() {

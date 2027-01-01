@@ -19,7 +19,7 @@ fn main_0() -> i32 {
         ((Rc::new(RefCell::new(FnPtr::<fn(i32, i32) -> bool>::new(
             |mut x: i32, mut y: i32| -> bool {
                 {
-                    return (x < y);
+                    return x < y;
                 }
             },
         ))))

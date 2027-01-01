@@ -38,7 +38,7 @@ pub struct W_unsigned_long__unsigned_long_ {
 impl W_unsigned_long__unsigned_long_ {
     pub fn go(this: LvalueRef<Self>, mut a: u64) -> u64 {
         let this = this.as_pointer();
-        return ({ field!(this, p).cloned().call(a) });
+        return { field!(this, p).cloned().call(a) };
     }
 }
 pub fn w_1(mut p: FnPtr<fn(u64) -> u64>) -> W_unsigned_long__unsigned_long_ {
@@ -49,38 +49,34 @@ pub fn call_2(
     c: LvalueRef<S>,
 ) -> u64 {
     let c = c.as_pointer();
-    return ({ m.call(LvalueRef::bind((c).clone())) });
+    return { m.call(LvalueRef::bind((c).clone())) };
 }
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let x: Value<W_unsigned_long__unsigned_long_> = Rc::new(RefCell::new(
-        ({ w_1((FnPtr::<fn(usize) -> usize>::new(f_0)).cast::<fn(u64) -> u64>()) }),
-    ));
-    printf!(
-        b"%zu\n",
-        ({ W_unsigned_long__unsigned_long_::go(LvalueRef::bind(x.as_pointer()), 4_u64,) })
-    );
+    let x: Value<W_unsigned_long__unsigned_long_> = Rc::new(RefCell::new({
+        w_1((FnPtr::<fn(usize) -> usize>::new(f_0)).cast::<fn(u64) -> u64>())
+    }));
+    printf!(b"%zu\n", {
+        W_unsigned_long__unsigned_long_::go(LvalueRef::bind(x.as_pointer()), 4_u64)
+    });
     let mut q: FnPtr<fn(u64) -> u64> =
         (FnPtr::<fn(usize) -> usize>::new(f_0)).cast::<fn(u64) -> u64>();
-    printf!(b"%lu\n", ({ q.call(5_u64,) }));
+    printf!(b"%lu\n", { q.call(5_u64,) });
     let s: Value<S> = Rc::new(RefCell::new(<S>::default()));
-    printf!(
-        b"%zu\n",
-        ({
-            call_2(
-                (MemberFunctionPointer::new(FnPtr::<fn(LvalueRef<Const<S>>) -> usize>::new(S::n)))
-                    .cast::<fn(LvalueRef<Const<S>>) -> u64>(),
-                LvalueRef::bind(s.as_pointer()),
-            )
-        })
-    );
+    printf!(b"%zu\n", {
+        call_2(
+            (MemberFunctionPointer::new(FnPtr::<fn(LvalueRef<Const<S>>) -> usize>::new(S::n)))
+                .cast::<fn(LvalueRef<Const<S>>) -> u64>(),
+            LvalueRef::bind(s.as_pointer()),
+        )
+    });
     let mut m: MemberFunctionPointer<FnPtr<fn(LvalueRef<Const<S>>) -> u64>> =
         (MemberFunctionPointer::new(FnPtr::<fn(LvalueRef<Const<S>>) -> usize>::new(S::n)))
             .cast::<fn(LvalueRef<Const<S>>) -> u64>();
-    printf!(b"%lu\n", ({ m.call(LvalueRef::bind(s.as_pointer()),) }));
+    printf!(b"%lu\n", { m.call(LvalueRef::bind(s.as_pointer()),) });
     0
 }
 pub fn __cpp2rust_init_globals() {}

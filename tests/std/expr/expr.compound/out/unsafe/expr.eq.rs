@@ -19,8 +19,8 @@ pub struct p4_1_both_null_HasTwoInts {
 pub unsafe fn test_0() {
     let mut first_null: DataMemberPointer = DataMemberPointer::null();
     let mut second_null: DataMemberPointer = DataMemberPointer::null();
-    assert!(((first_null) == (second_null)));
-    assert!((!((first_null) != (second_null))));
+    assert!((first_null) == (second_null));
+    assert!(!((first_null) != (second_null)));
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -37,10 +37,10 @@ pub unsafe fn test_1() {
         p4_2_one_null_HasTwoInts,
         first
     ) as isize);
-    assert!(((first_pm) != (null_pm)));
-    assert!((!((first_pm) == (null_pm))));
-    assert!(((null_pm) != (first_pm)));
-    assert!((!((null_pm) == (first_pm))));
+    assert!((first_pm) != (null_pm));
+    assert!(!((first_pm) == (null_pm)));
+    assert!((null_pm) != (first_pm));
+    assert!(!((null_pm) == (first_pm)));
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -54,8 +54,8 @@ pub union p4_5_members_of_same_union_HasTwoIntMembers {
 pub unsafe fn test_2() {
     let mut first_pm: DataMemberPointer = DataMemberPointer::from_offset(0);
     let mut second_pm: DataMemberPointer = DataMemberPointer::from_offset(0);
-    assert!(((first_pm) == (second_pm)));
-    assert!((!((first_pm) != (second_pm))));
+    assert!((first_pm) == (second_pm));
+    assert!(!((first_pm) != (second_pm)));
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -78,10 +78,10 @@ pub unsafe fn test_3() {
         p4_6_data_members_HasTwoInts,
         second
     ) as isize);
-    assert!(((first_pm) == (also_first_pm)));
-    assert!((!((first_pm) != (also_first_pm))));
-    assert!(((first_pm) != (second_pm)));
-    assert!((!((first_pm) == (second_pm))));
+    assert!((first_pm) == (also_first_pm));
+    assert!(!((first_pm) != (also_first_pm)));
+    assert!((first_pm) != (second_pm));
+    assert!(!((first_pm) == (second_pm)));
 }
 pub fn main() {
     unsafe {

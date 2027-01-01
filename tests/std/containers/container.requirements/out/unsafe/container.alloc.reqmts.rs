@@ -28,12 +28,12 @@ impl Alloc_int_ {
         (&raw mut (*this).id).write(id);
     }
     pub unsafe fn allocate(this: LvalueRef<Self>, mut n: usize) -> *mut i32 {
-        let this = (this.as_ptr() as *mut Alloc_int_);
+        let this = this.as_ptr() as *mut Alloc_int_;
         (*libcc2rs::LazyStatic::get(&raw mut allocations_0))[((*this).id) as usize].prefix_inc();
         return Box::leak((0..n).map(|_| 0_i32).collect::<Box<[i32]>>()).as_mut_ptr();
     }
     pub unsafe fn deallocate(this: LvalueRef<Self>, mut p: *mut i32, mut n: usize) {
-        let this = (this.as_ptr() as *mut Alloc_int_);
+        let this = this.as_ptr() as *mut Alloc_int_;
         (*libcc2rs::LazyStatic::get(&raw mut deallocations_1))[((*this).id) as usize].prefix_inc();
         {
             let __p = p;
@@ -60,21 +60,21 @@ pub unsafe fn operator_eq_3(
     a: LvalueRef<Const<Alloc_int_>>,
     b: LvalueRef<Const<Alloc_int_>>,
 ) -> bool {
-    let a = (a.as_ptr() as *const Alloc_int_);
-    let b = (b.as_ptr() as *const Alloc_int_);
-    return (((*a).id) == ((*b).id));
+    let a = a.as_ptr() as *const Alloc_int_;
+    let b = b.as_ptr() as *const Alloc_int_;
+    return ((*a).id) == ((*b).id);
 }
 pub unsafe fn test_4() {
     (*libcc2rs::LazyStatic::get(&raw mut next_id_2)) = 5;
     object!(t, (CxxVector<i32, Alloc_int_>), |t| Constructor::construct(
-        (t),
+        t,
         ()
     ));
     CxxVector::push_back((&mut t).bind_lvalue(), (&mut (1)).bind_rvalue());
     object!(u, (CxxVector<i32, Alloc_int_>), |u| {
         temporary!(__tmp_0: Alloc_int_ = ZeroInitialization::zero_init());
         Constructor::construct(
-            (u),
+            u,
             (
                 (&mut t).bind_lvalue_const(),
                 (temporary!(__tmp_0, Alloc_int_::constructor_2(&raw mut __tmp_0, 6)))
@@ -82,21 +82,21 @@ pub unsafe fn test_4() {
             ),
         )
     });
-    assert!(((((u).size()) == (1_usize)) && ((*(u).element((0_usize))) == (1))));
-    assert!((((*libcc2rs::LazyStatic::get(&raw mut allocations_0))[(5) as usize]) == (1)));
-    assert!((((*libcc2rs::LazyStatic::get(&raw mut allocations_0))[(6) as usize]) == (1)));
+    assert!((((u).size()) == (1_usize)) && ((*(u).element(0_usize)) == (1)));
+    assert!(((*libcc2rs::LazyStatic::get(&raw mut allocations_0))[(5) as usize]) == (1));
+    assert!(((*libcc2rs::LazyStatic::get(&raw mut allocations_0))[(6) as usize]) == (1));
 }
 pub unsafe fn test_5() {
     (*libcc2rs::LazyStatic::get(&raw mut next_id_2)) = 7;
     object!(rv, (CxxVector<i32, Alloc_int_>), |rv| {
-        Constructor::construct((rv), ())
+        Constructor::construct(rv, ())
     });
     CxxVector::push_back((&mut rv).bind_lvalue(), (&mut (1)).bind_rvalue());
     let mut p: *mut i32 = (rv).data();
     object!(u, (CxxVector<i32, Alloc_int_>), |u| {
         temporary!(__tmp_1: Alloc_int_ = ZeroInitialization::zero_init());
         Constructor::construct(
-            (u),
+            u,
             (
                 (&mut rv).bind_rvalue(),
                 (temporary!(__tmp_1, Alloc_int_::constructor_2(&raw mut __tmp_1, 7)))
@@ -104,14 +104,14 @@ pub unsafe fn test_5() {
             ),
         )
     });
-    assert!((((u).data()) == (p)));
-    assert!(((*(u).element((0_usize))) == (1)));
-    assert!((((*libcc2rs::LazyStatic::get(&raw mut allocations_0))[(7) as usize]) == (1)));
+    assert!(((u).data()) == (p));
+    assert!((*(u).element(0_usize)) == (1));
+    assert!(((*libcc2rs::LazyStatic::get(&raw mut allocations_0))[(7) as usize]) == (1));
 }
 pub unsafe fn test_6() {
     (*libcc2rs::LazyStatic::get(&raw mut next_id_2)) = 8;
     object!(rv, (CxxVector<i32, Alloc_int_>), |rv| {
-        Constructor::construct((rv), ())
+        Constructor::construct(rv, ())
     });
     CxxVector::push_back((&mut rv).bind_lvalue(), (&mut (1)).bind_rvalue());
     CxxVector::push_back((&mut rv).bind_lvalue(), (&mut (2)).bind_rvalue());
@@ -119,7 +119,7 @@ pub unsafe fn test_6() {
     object!(u, (CxxVector<i32, Alloc_int_>), |u| {
         temporary!(__tmp_2: Alloc_int_ = ZeroInitialization::zero_init());
         Constructor::construct(
-            (u),
+            u,
             (
                 (&mut rv).bind_rvalue(),
                 (temporary!(__tmp_2, Alloc_int_::constructor_2(&raw mut __tmp_2, 9)))
@@ -127,57 +127,57 @@ pub unsafe fn test_6() {
             ),
         )
     });
-    assert!((((u).data()) != (p)));
+    assert!(((u).data()) != (p));
     assert!(
-        ((((u).size()) == (2_usize))
-            && ((*(u).element((0_usize))) == (1))
-            && ((*(u).element((1_usize))) == (2)))
+        (((u).size()) == (2_usize))
+            && ((*(u).element(0_usize)) == (1))
+            && ((*(u).element(1_usize)) == (2))
     );
-    assert!((((*libcc2rs::LazyStatic::get(&raw mut allocations_0))[(8) as usize]) == (2)));
-    assert!((((*libcc2rs::LazyStatic::get(&raw mut allocations_0))[(9) as usize]) == (1)));
+    assert!(((*libcc2rs::LazyStatic::get(&raw mut allocations_0))[(8) as usize]) == (2));
+    assert!(((*libcc2rs::LazyStatic::get(&raw mut allocations_0))[(9) as usize]) == (1));
 }
 pub unsafe fn test_7() {
     (*libcc2rs::LazyStatic::get(&raw mut next_id_2)) = 1;
     object!(a, (CxxVector<i32, Alloc_int_>), |a| Constructor::construct(
-        (a),
+        a,
         ()
     ));
     CxxVector::push_back((&mut a).bind_lvalue(), (&mut (1)).bind_rvalue());
     (*libcc2rs::LazyStatic::get(&raw mut next_id_2)) = 2;
     object!(b, (CxxVector<i32, Alloc_int_>), |b| Constructor::construct(
-        (b),
+        b,
         ()
     ));
     CxxVector::push_back((&mut b).bind_lvalue(), (&mut (2)).bind_rvalue());
     CxxVector::push_back((&mut b).bind_lvalue(), (&mut (3)).bind_rvalue());
     let mut p: *mut i32 = (b).data();
     MoveAssignable::move_assign((&mut a).bind_lvalue(), (&mut b).bind_rvalue()).as_ptr();
-    assert!((((a).data()) != (p)));
-    assert!((((a).size()) == (2_usize)));
-    assert!((((*(a).element((0_usize))) == (2)) && ((*(a).element((1_usize))) == (3))));
-    assert!((((*libcc2rs::LazyStatic::get(&raw mut allocations_0))[(1) as usize]) == (2)));
-    assert!((((*libcc2rs::LazyStatic::get(&raw mut deallocations_1))[(1) as usize]) == (1)));
-    assert!((((*libcc2rs::LazyStatic::get(&raw mut allocations_0))[(2) as usize]) == (2)));
-    assert!((((*libcc2rs::LazyStatic::get(&raw mut deallocations_1))[(2) as usize]) == (1)));
+    assert!(((a).data()) != (p));
+    assert!(((a).size()) == (2_usize));
+    assert!(((*(a).element(0_usize)) == (2)) && ((*(a).element(1_usize)) == (3)));
+    assert!(((*libcc2rs::LazyStatic::get(&raw mut allocations_0))[(1) as usize]) == (2));
+    assert!(((*libcc2rs::LazyStatic::get(&raw mut deallocations_1))[(1) as usize]) == (1));
+    assert!(((*libcc2rs::LazyStatic::get(&raw mut allocations_0))[(2) as usize]) == (2));
+    assert!(((*libcc2rs::LazyStatic::get(&raw mut deallocations_1))[(2) as usize]) == (1));
 }
 pub unsafe fn test_8() {
     (*libcc2rs::LazyStatic::get(&raw mut next_id_2)) = 3;
     object!(a, (CxxVector<i32, Alloc_int_>), |a| Constructor::construct(
-        (a),
+        a,
         ()
     ));
     CxxVector::push_back((&mut a).bind_lvalue(), (&mut (1)).bind_rvalue());
     object!(b, (CxxVector<i32, Alloc_int_>), |b| Constructor::construct(
-        (b),
+        b,
         ()
     ));
     CxxVector::push_back((&mut b).bind_lvalue(), (&mut (2)).bind_rvalue());
     let mut p: *mut i32 = (b).data();
     MoveAssignable::move_assign((&mut a).bind_lvalue(), (&mut b).bind_rvalue()).as_ptr();
-    assert!((((a).data()) == (p)));
-    assert!(((*(a).element((0_usize))) == (2)));
-    assert!((((*libcc2rs::LazyStatic::get(&raw mut allocations_0))[(3) as usize]) == (2)));
-    assert!((((*libcc2rs::LazyStatic::get(&raw mut deallocations_1))[(3) as usize]) == (1)));
+    assert!(((a).data()) == (p));
+    assert!((*(a).element(0_usize)) == (2));
+    assert!(((*libcc2rs::LazyStatic::get(&raw mut allocations_0))[(3) as usize]) == (2));
+    assert!(((*libcc2rs::LazyStatic::get(&raw mut deallocations_1))[(3) as usize]) == (1));
 }
 pub static mut always_equal_allocations_9: libcc2rs::LazyStatic<i32> =
     libcc2rs::LazyStatic::new(|| unsafe { 0 });
@@ -191,12 +191,12 @@ pub struct p90_move_assignment_always_equal_AlwaysEqualAlloc_int_ {
 }
 impl p90_move_assignment_always_equal_AlwaysEqualAlloc_int_ {
     pub unsafe fn allocate(this: LvalueRef<Self>, mut n: usize) -> *mut i32 {
-        let this = (this.as_ptr() as *mut p90_move_assignment_always_equal_AlwaysEqualAlloc_int_);
+        let this = this.as_ptr() as *mut p90_move_assignment_always_equal_AlwaysEqualAlloc_int_;
         (*libcc2rs::LazyStatic::get(&raw mut always_equal_allocations_9)).prefix_inc();
         return Box::leak((0..n).map(|_| 0_i32).collect::<Box<[i32]>>()).as_mut_ptr();
     }
     pub unsafe fn deallocate(this: LvalueRef<Self>, mut p: *mut i32, mut n: usize) {
-        let this = (this.as_ptr() as *mut p90_move_assignment_always_equal_AlwaysEqualAlloc_int_);
+        let this = this.as_ptr() as *mut p90_move_assignment_always_equal_AlwaysEqualAlloc_int_;
         {
             let __p = p;
             if !__p.is_null() {
@@ -221,28 +221,28 @@ pub unsafe fn operator_eq_10(
     _a0: LvalueRef<Const<p90_move_assignment_always_equal_AlwaysEqualAlloc_int_>>,
     _a1: LvalueRef<Const<p90_move_assignment_always_equal_AlwaysEqualAlloc_int_>>,
 ) -> bool {
-    let _a0 = (_a0.as_ptr() as *const p90_move_assignment_always_equal_AlwaysEqualAlloc_int_);
-    let _a1 = (_a1.as_ptr() as *const p90_move_assignment_always_equal_AlwaysEqualAlloc_int_);
+    let _a0 = _a0.as_ptr() as *const p90_move_assignment_always_equal_AlwaysEqualAlloc_int_;
+    let _a1 = _a1.as_ptr() as *const p90_move_assignment_always_equal_AlwaysEqualAlloc_int_;
     return true;
 }
 pub unsafe fn test_11() {
     object!(
         a,
         (CxxVector<i32, p90_move_assignment_always_equal_AlwaysEqualAlloc_int_>),
-        |a| Constructor::construct((a), ())
+        |a| Constructor::construct(a, ())
     );
     CxxVector::push_back((&mut a).bind_lvalue(), (&mut (1)).bind_rvalue());
     object!(
         b,
         (CxxVector<i32, p90_move_assignment_always_equal_AlwaysEqualAlloc_int_>),
-        |b| Constructor::construct((b), ())
+        |b| Constructor::construct(b, ())
     );
     CxxVector::push_back((&mut b).bind_lvalue(), (&mut (2)).bind_rvalue());
     let mut p: *mut i32 = (b).data();
     MoveAssignable::move_assign((&mut a).bind_lvalue(), (&mut b).bind_rvalue()).as_ptr();
-    assert!((((a).data()) == (p)));
-    assert!(((*(a).element((0_usize))) == (2)));
-    assert!(((*libcc2rs::LazyStatic::get(&raw mut always_equal_allocations_9)) == (2)));
+    assert!(((a).data()) == (p));
+    assert!((*(a).element(0_usize)) == (2));
+    assert!((*libcc2rs::LazyStatic::get(&raw mut always_equal_allocations_9)) == (2));
 }
 pub static mut empty_allocations_12: libcc2rs::LazyStatic<i32> =
     libcc2rs::LazyStatic::new(|| unsafe { 0 });
@@ -256,12 +256,12 @@ pub struct p91_move_assignment_empty_allocator_EmptyAlloc_int_ {
 }
 impl p91_move_assignment_empty_allocator_EmptyAlloc_int_ {
     pub unsafe fn allocate(this: LvalueRef<Self>, mut n: usize) -> *mut i32 {
-        let this = (this.as_ptr() as *mut p91_move_assignment_empty_allocator_EmptyAlloc_int_);
+        let this = this.as_ptr() as *mut p91_move_assignment_empty_allocator_EmptyAlloc_int_;
         (*libcc2rs::LazyStatic::get(&raw mut empty_allocations_12)).prefix_inc();
         return Box::leak((0..n).map(|_| 0_i32).collect::<Box<[i32]>>()).as_mut_ptr();
     }
     pub unsafe fn deallocate(this: LvalueRef<Self>, mut p: *mut i32, mut n: usize) {
-        let this = (this.as_ptr() as *mut p91_move_assignment_empty_allocator_EmptyAlloc_int_);
+        let this = this.as_ptr() as *mut p91_move_assignment_empty_allocator_EmptyAlloc_int_;
         {
             let __p = p;
             if !__p.is_null() {
@@ -278,34 +278,34 @@ pub unsafe fn operator_eq_13(
     _a0: LvalueRef<Const<p91_move_assignment_empty_allocator_EmptyAlloc_int_>>,
     _a1: LvalueRef<Const<p91_move_assignment_empty_allocator_EmptyAlloc_int_>>,
 ) -> bool {
-    let _a0 = (_a0.as_ptr() as *const p91_move_assignment_empty_allocator_EmptyAlloc_int_);
-    let _a1 = (_a1.as_ptr() as *const p91_move_assignment_empty_allocator_EmptyAlloc_int_);
+    let _a0 = _a0.as_ptr() as *const p91_move_assignment_empty_allocator_EmptyAlloc_int_;
+    let _a1 = _a1.as_ptr() as *const p91_move_assignment_empty_allocator_EmptyAlloc_int_;
     return true;
 }
 pub unsafe fn test_14() {
     object!(
         a,
         (CxxVector<i32, p91_move_assignment_empty_allocator_EmptyAlloc_int_>),
-        |a| Constructor::construct((a), ())
+        |a| Constructor::construct(a, ())
     );
     CxxVector::push_back((&mut a).bind_lvalue(), (&mut (1)).bind_rvalue());
     object!(
         b,
         (CxxVector<i32, p91_move_assignment_empty_allocator_EmptyAlloc_int_>),
-        |b| Constructor::construct((b), ())
+        |b| Constructor::construct(b, ())
     );
     CxxVector::push_back((&mut b).bind_lvalue(), (&mut (2)).bind_rvalue());
     let mut p: *mut i32 = (b).data();
     MoveAssignable::move_assign((&mut a).bind_lvalue(), (&mut b).bind_rvalue()).as_ptr();
-    assert!((((a).data()) == (p)));
-    assert!(((*(a).element((0_usize))) == (2)));
-    assert!(((*libcc2rs::LazyStatic::get(&raw mut empty_allocations_12)) == (2)));
+    assert!(((a).data()) == (p));
+    assert!((*(a).element(0_usize)) == (2));
+    assert!((*libcc2rs::LazyStatic::get(&raw mut empty_allocations_12)) == (2));
 }
 pub unsafe fn test_15() {
     object!(u, (CxxVector<i32, Alloc_int_>), |u| {
         temporary!(__tmp_3: Alloc_int_ = ZeroInitialization::zero_init());
         Constructor::construct(
-            (u),
+            u,
             (
                 (temporary!(__tmp_3, Alloc_int_::constructor_2(&raw mut __tmp_3, 7)))
                     .bind_lvalue_const(),
@@ -315,26 +315,24 @@ pub unsafe fn test_15() {
     {
         temporary!(__tmp_4: Alloc_int_ = ZeroInitialization::zero_init());
         assert!(
-            (((*temporary!(
+            ((*temporary!(
                 __tmp_4,
-                Constructor::construct((&raw mut __tmp_4), ((u).get_allocator(),))
+                Constructor::construct(&raw mut __tmp_4, ((u).get_allocator(),))
             ))
-            .id) == (7))
+            .id) == (7)
         )
     };
     {
         temporary!(__tmp_5: Alloc_int_ = ZeroInitialization::zero_init());
         temporary!(__tmp_6: Alloc_int_ = ZeroInitialization::zero_init());
-        assert!(
-            ({
-                temporary!(
-                    __tmp_5,
-                    Constructor::construct((&raw mut __tmp_5), ((u).get_allocator(),))
-                );
-                temporary!(__tmp_6, Alloc_int_::constructor_2(&raw mut __tmp_6, 7));
-                operator_eq_3(LvalueRef::bind(&mut __tmp_5), LvalueRef::bind(&mut __tmp_6))
-            })
-        )
+        assert!({
+            temporary!(
+                __tmp_5,
+                Constructor::construct(&raw mut __tmp_5, ((u).get_allocator(),))
+            );
+            temporary!(__tmp_6, Alloc_int_::constructor_2(&raw mut __tmp_6, 7));
+            operator_eq_3(LvalueRef::bind(&mut __tmp_5), LvalueRef::bind(&mut __tmp_6))
+        })
     };
 }
 pub fn main() {
@@ -357,14 +355,12 @@ unsafe fn main_0() -> i32 {
 impl Cpp17EqualityComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>> for Alloc_int_ {
     type EqualResult = bool;
     unsafe fn equal(__return: *mut bool, a: LvalueRef<Const<Self>>, b: LvalueRef<Const<Self>>) {
-        let a = (a.as_ptr() as *const Self);
-        let b = (b.as_ptr() as *const Self);
-        __return.write(
-            ({
-                let _a: *const Self = a;
-                operator_eq_3(LvalueRef::bind(_a), LvalueRef::bind(b))
-            }),
-        );
+        let a = a.as_ptr() as *const Self;
+        let b = b.as_ptr() as *const Self;
+        __return.write({
+            let _a: *const Self = a;
+            operator_eq_3(LvalueRef::bind(_a), LvalueRef::bind(b))
+        });
     }
 }
 impl Cpp17EqualityComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>>
@@ -372,14 +368,12 @@ impl Cpp17EqualityComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>
 {
     type EqualResult = bool;
     unsafe fn equal(__return: *mut bool, a: LvalueRef<Const<Self>>, b: LvalueRef<Const<Self>>) {
-        let a = (a.as_ptr() as *const Self);
-        let b = (b.as_ptr() as *const Self);
-        __return.write(
-            ({
-                let _arg0: *const Self = a;
-                operator_eq_10(LvalueRef::bind(_arg0), LvalueRef::bind(b))
-            }),
-        );
+        let a = a.as_ptr() as *const Self;
+        let b = b.as_ptr() as *const Self;
+        __return.write({
+            let _arg0: *const Self = a;
+            operator_eq_10(LvalueRef::bind(_arg0), LvalueRef::bind(b))
+        });
     }
 }
 impl Cpp17EqualityComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>>
@@ -387,14 +381,12 @@ impl Cpp17EqualityComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>
 {
     type EqualResult = bool;
     unsafe fn equal(__return: *mut bool, a: LvalueRef<Const<Self>>, b: LvalueRef<Const<Self>>) {
-        let a = (a.as_ptr() as *const Self);
-        let b = (b.as_ptr() as *const Self);
-        __return.write(
-            ({
-                let _arg0: *const Self = a;
-                operator_eq_13(LvalueRef::bind(_arg0), LvalueRef::bind(b))
-            }),
-        );
+        let a = a.as_ptr() as *const Self;
+        let b = b.as_ptr() as *const Self;
+        __return.write({
+            let _arg0: *const Self = a;
+            operator_eq_13(LvalueRef::bind(_arg0), LvalueRef::bind(b))
+        });
     }
 }
 impl Cpp17AllocatorDestroy<i32> for Alloc_int_ {}
@@ -407,11 +399,11 @@ impl Cpp17Allocator for Alloc_int_ {
     type PropagateOnContainerSwap = FalseType;
     type IsAlwaysEqual = FalseType;
     unsafe fn allocate(a: LvalueRef<Self>, n: usize) -> *mut i32 {
-        let a = (a.as_ptr() as *mut Self);
+        let a = a.as_ptr() as *mut Self;
         Self::allocate(LvalueRef::bind(&raw mut (*a)), n)
     }
     unsafe fn deallocate(a: LvalueRef<Self>, p: *mut i32, n: usize) {
-        let a = (a.as_ptr() as *mut Self);
+        let a = a.as_ptr() as *mut Self;
         &(Self::deallocate(LvalueRef::bind(&raw mut (*a)), p, n));
     }
 }
@@ -424,9 +416,9 @@ impl Constructor<()> for Alloc_int_ {
 impl Cpp17AllocatorConstruct<i32, (RvalueRef<i32>,)> for Alloc_int_ {
     unsafe fn construct_at(__return: *mut i32, a: LvalueRef<Self>, __args: (RvalueRef<i32>,)) {
         let (args,) = __args;
-        let a = (a.as_ptr() as *mut Self);
-        let args = (args.as_ptr() as *mut i32);
-        __return.write((*args));
+        let a = a.as_ptr() as *mut Self;
+        let args = args.as_ptr() as *mut i32;
+        __return.write(*args);
     }
 }
 impl Cpp17AllocatorConstruct<i32, (LvalueRef<Const<i32>>,)> for Alloc_int_ {
@@ -436,16 +428,16 @@ impl Cpp17AllocatorConstruct<i32, (LvalueRef<Const<i32>>,)> for Alloc_int_ {
         __args: (LvalueRef<Const<i32>>,),
     ) {
         let (args,) = __args;
-        let a = (a.as_ptr() as *mut Self);
-        let args = (args.as_ptr() as *const i32);
-        __return.write((*args));
+        let a = a.as_ptr() as *mut Self;
+        let args = args.as_ptr() as *const i32;
+        __return.write(*args);
     }
 }
 impl Constructor<(LvalueRef<Const<Self>>,)> for Alloc_int_ {
     unsafe fn construct(__return: *mut Self, __args: (LvalueRef<Const<Self>>,)) {
         let (args,) = __args;
-        let args = (args.as_ptr() as *const Self);
-        __return.write((*args));
+        let args = args.as_ptr() as *const Self;
+        __return.write(*args);
     }
 }
 impl Cpp17AllocatorDestroy<i32> for p90_move_assignment_always_equal_AlwaysEqualAlloc_int_ {}
@@ -458,11 +450,11 @@ impl Cpp17Allocator for p90_move_assignment_always_equal_AlwaysEqualAlloc_int_ {
     type PropagateOnContainerSwap = FalseType;
     type IsAlwaysEqual = TrueType;
     unsafe fn allocate(a: LvalueRef<Self>, n: usize) -> *mut i32 {
-        let a = (a.as_ptr() as *mut Self);
+        let a = a.as_ptr() as *mut Self;
         Self::allocate(LvalueRef::bind(&raw mut (*a)), n)
     }
     unsafe fn deallocate(a: LvalueRef<Self>, p: *mut i32, n: usize) {
-        let a = (a.as_ptr() as *mut Self);
+        let a = a.as_ptr() as *mut Self;
         &(Self::deallocate(LvalueRef::bind(&raw mut (*a)), p, n));
     }
 }
@@ -477,9 +469,9 @@ impl Cpp17AllocatorConstruct<i32, (RvalueRef<i32>,)>
 {
     unsafe fn construct_at(__return: *mut i32, a: LvalueRef<Self>, __args: (RvalueRef<i32>,)) {
         let (args,) = __args;
-        let a = (a.as_ptr() as *mut Self);
-        let args = (args.as_ptr() as *mut i32);
-        __return.write((*args));
+        let a = a.as_ptr() as *mut Self;
+        let args = args.as_ptr() as *mut i32;
+        __return.write(*args);
     }
 }
 impl Cpp17AllocatorDestroy<i32> for p91_move_assignment_empty_allocator_EmptyAlloc_int_ {}
@@ -492,11 +484,11 @@ impl Cpp17Allocator for p91_move_assignment_empty_allocator_EmptyAlloc_int_ {
     type PropagateOnContainerSwap = FalseType;
     type IsAlwaysEqual = TrueType;
     unsafe fn allocate(a: LvalueRef<Self>, n: usize) -> *mut i32 {
-        let a = (a.as_ptr() as *mut Self);
+        let a = a.as_ptr() as *mut Self;
         Self::allocate(LvalueRef::bind(&raw mut (*a)), n)
     }
     unsafe fn deallocate(a: LvalueRef<Self>, p: *mut i32, n: usize) {
-        let a = (a.as_ptr() as *mut Self);
+        let a = a.as_ptr() as *mut Self;
         &(Self::deallocate(LvalueRef::bind(&raw mut (*a)), p, n));
     }
 }
@@ -511,16 +503,16 @@ impl Cpp17AllocatorConstruct<i32, (RvalueRef<i32>,)>
 {
     unsafe fn construct_at(__return: *mut i32, a: LvalueRef<Self>, __args: (RvalueRef<i32>,)) {
         let (args,) = __args;
-        let a = (a.as_ptr() as *mut Self);
-        let args = (args.as_ptr() as *mut i32);
-        __return.write((*args));
+        let a = a.as_ptr() as *mut Self;
+        let args = args.as_ptr() as *mut i32;
+        __return.write(*args);
     }
 }
 impl Constructor<(RvalueRef<Self>,)> for Alloc_int_ {
     unsafe fn construct(__return: *mut Self, __args: (RvalueRef<Self>,)) {
         let (args,) = __args;
-        let args = (args.as_ptr() as *mut Self);
-        __return.write((*args));
+        let args = args.as_ptr() as *mut Self;
+        __return.write(*args);
     }
 }
 impl Constructor<(LvalueRef<Const<Self>>,)>
@@ -528,8 +520,8 @@ impl Constructor<(LvalueRef<Const<Self>>,)>
 {
     unsafe fn construct(__return: *mut Self, __args: (LvalueRef<Const<Self>>,)) {
         let (args,) = __args;
-        let args = (args.as_ptr() as *const Self);
-        __return.write((*args));
+        let args = args.as_ptr() as *const Self;
+        __return.write(*args);
     }
 }
 impl Constructor<(LvalueRef<Const<Self>>,)>
@@ -537,22 +529,22 @@ impl Constructor<(LvalueRef<Const<Self>>,)>
 {
     unsafe fn construct(__return: *mut Self, __args: (LvalueRef<Const<Self>>,)) {
         let (args,) = __args;
-        let args = (args.as_ptr() as *const Self);
-        __return.write((*args));
+        let args = args.as_ptr() as *const Self;
+        __return.write(*args);
     }
 }
 impl Constructor<(RvalueRef<Self>,)> for p90_move_assignment_always_equal_AlwaysEqualAlloc_int_ {
     unsafe fn construct(__return: *mut Self, __args: (RvalueRef<Self>,)) {
         let (args,) = __args;
-        let args = (args.as_ptr() as *mut Self);
-        __return.write((*args));
+        let args = args.as_ptr() as *mut Self;
+        __return.write(*args);
     }
 }
 impl Constructor<(RvalueRef<Self>,)> for p91_move_assignment_empty_allocator_EmptyAlloc_int_ {
     unsafe fn construct(__return: *mut Self, __args: (RvalueRef<Self>,)) {
         let (args,) = __args;
-        let args = (args.as_ptr() as *mut Self);
-        __return.write((*args));
+        let args = args.as_ptr() as *mut Self;
+        __return.write(*args);
     }
 }
 pub unsafe fn __cpp2rust_init_globals() {

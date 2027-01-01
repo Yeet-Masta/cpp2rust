@@ -23,7 +23,7 @@ impl p2_reference_does_not_instantiate_Member {
         this: *mut Self,
         _a0: LvalueRef<Const<p2_reference_does_not_instantiate_Wrapper_int_>>,
     ) {
-        let _a0 = (_a0.as_ptr() as *const p2_reference_does_not_instantiate_Wrapper_int_);
+        let _a0 = _a0.as_ptr() as *const p2_reference_does_not_instantiate_Wrapper_int_;
         (&raw mut (*this).value).write(2);
     }
 }
@@ -56,9 +56,9 @@ impl Default for p2_reference_does_not_instantiate_Holder {
 pub unsafe fn test_0() {
     let mut holder: p2_reference_does_not_instantiate_Holder =
         <p2_reference_does_not_instantiate_Holder>::default();
-    assert!(((holder.member.value) == (1)));
+    assert!((holder.member.value) == (1));
     holder.member.value = 3;
-    assert!(((holder.member.value) == (3)));
+    assert!((holder.member.value) == (3));
 }
 pub fn main() {
     unsafe {

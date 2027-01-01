@@ -19,32 +19,32 @@ pub struct S {
 }
 impl S {
     pub unsafe fn constructor_3(this: *mut Self, _a0: RvalueRef<S>) {
-        let _a0 = (_a0.as_ptr() as *mut S);
+        let _a0 = _a0.as_ptr() as *mut S;
         (&raw mut (*this).tag).write((*_a0).tag);
-        Constructor::construct((&raw mut (*this).v), ((&mut (*_a0).v).bind_rvalue(),));
+        Constructor::construct(&raw mut (*this).v, ((&mut (*_a0).v).bind_rvalue(),));
     }
     pub unsafe fn constructor_1(this: *mut Self) {
         (&raw mut (*this).tag).write(0_i32);
-        Constructor::construct((&raw mut (*this).v), ());
+        Constructor::construct(&raw mut (*this).v, ());
     }
 }
 pub unsafe fn add_0(mut v: *mut CxxVector<i32>, mut k: i32) {
-    CxxVector::push_back((v).bind_lvalue(), (k));
+    CxxVector::push_back((v).bind_lvalue(), k);
 }
 pub unsafe fn run_1(mut h: *mut S) {
-    ({
-        let _v: *mut CxxVector<i32> = (&mut (*h).v as *mut CxxVector<i32>);
+    {
+        let _v: *mut CxxVector<i32> = &mut (*h).v as *mut CxxVector<i32>;
         let _k: i32 = (*h).tag;
         add_0(_v, _k)
-    });
-    let mut pv: *mut CxxVector<i32> = (&mut (*h).v as *mut CxxVector<i32>);
-    CxxVector::push_back((pv).bind_lvalue(), (((*(pv).cast_const()).size()) as i32));
+    };
+    let mut pv: *mut CxxVector<i32> = &mut (*h).v as *mut CxxVector<i32>;
+    CxxVector::push_back((pv).bind_lvalue(), ((*(pv).cast_const()).size()) as i32);
     assert!(
-        (((((*h).v).size()) == (2_usize))
-            && ((*((*h).v).element((0_usize))) == (7))
-            && ((*((*h).v).element((1_usize))) == (1)))
+        ((((*h).v).size()) == (2_usize))
+            && ((*((*h).v).element(0_usize)) == (7))
+            && ((*((*h).v).element(1_usize)) == (1))
     );
-    assert!((((*h).tag) == (7)));
+    assert!(((*h).tag) == (7));
 }
 pub fn main() {
     unsafe {
@@ -55,7 +55,7 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     object!(local, S::constructor_1());
     local.tag = 7;
-    run_1((&mut local as *mut S));
+    run_1(&mut local as *mut S);
     let mut heap: *mut S = {
         let __p: *mut S = Box::leak(Box::new(<S>::zero_init()));
         S::constructor_1(__p);

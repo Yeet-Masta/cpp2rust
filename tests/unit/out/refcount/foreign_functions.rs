@@ -7,7 +7,7 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 pub fn apply_0(mut f: FnPtr<fn(i32) -> i32>, mut x: i32) -> i32 {
-    return ({ f.call(x) });
+    return { f.call(x) };
 }
 pub fn main() {
     __cpp2rust_init_globals();
@@ -16,33 +16,32 @@ pub fn main() {
 fn main_0() -> i32 {
     printf!(
         b"%d\n",
-        ((::std::os::unix::process::parent_id() as i32 > 1) as i32)
+        (::std::os::unix::process::parent_id() as i32 > 1) as i32
     );
     printf!(
         b"%d %d\n",
-        ({ getpgid_foreign(-5_i32,) }),
-        (((libcc2rs::cpp2rust_errno().read()) == libc::ESRCH) as i32)
+        { getpgid_foreign(-5_i32,) },
+        ((libcc2rs::cpp2rust_errno().read()) == libc::ESRCH) as i32
     );
     printf!(
         b"%d %d\n",
-        libcc2rs::c_access((Ptr::<i8>::from_string_literal(b"/dev/null")), (0)),
-        libcc2rs::c_chdir((Ptr::<i8>::from_string_literal(b"/nonexistent")))
+        libcc2rs::c_access(Ptr::<i8>::from_string_literal(b"/dev/null"), 0),
+        libcc2rs::c_chdir(Ptr::<i8>::from_string_literal(b"/nonexistent"))
     );
     printf!(
         b"%d\n",
-        (((libcc2rs::cpp2rust_errno().read()) == libc::ENOENT) as i32)
+        ((libcc2rs::cpp2rust_errno().read()) == libc::ENOENT) as i32
     );
     printf!(
         b"%d\n",
-        ((({ apply_0(FnPtr::<fn(i32) -> i32>::new(getsid_foreign), 0,) }) > 0) as i32)
+        (({ apply_0(FnPtr::<fn(i32) -> i32>::new(getsid_foreign), 0,) }) > 0) as i32
     );
-    printf!(b"%f\n", ({ drem_foreign(7.5_f64, 2_f64,) }));
-    printf!(b"%d\n", ((({ nice_foreign(0,) }) >= -20_i32) as i32));
+    printf!(b"%f\n", { drem_foreign(7.5_f64, 2_f64,) });
+    printf!(b"%d\n", (({ nice_foreign(0,) }) >= -20_i32) as i32);
     libcc2rs::cpp2rust_errno().write(0);
-    printf!(
-        b"%ld\n",
-        ({ a64l_foreign(Ptr::<i8>::from_string_literal(b"abc"),) })
-    );
+    printf!(b"%ld\n", {
+        a64l_foreign(Ptr::<i8>::from_string_literal(b"abc"))
+    });
     printf!(
         b"%d\n",
         match (Ptr::<i8>::from_string_literal(b"/dev/null"))
@@ -57,17 +56,17 @@ fn main_0() -> i32 {
     );
     printf!(
         b"%d\n",
-        (((libcc2rs::cpp2rust_errno().read()) == libc::ENOTDIR) as i32)
+        ((libcc2rs::cpp2rust_errno().read()) == libc::ENOTDIR) as i32
     );
     printf!(
         b"%d %d\n",
-        ({ ffsl_foreign(8_i64,) }),
-        libcc2rs::c_usleep((1_u32))
+        { ffsl_foreign(8_i64,) },
+        libcc2rs::c_usleep(1_u32)
     );
     libcc2rs::c_setenv(
-        (Ptr::<i8>::from_string_literal(b"X_Y")),
-        (Ptr::<i8>::from_string_literal(b"1")),
-        (1),
+        Ptr::<i8>::from_string_literal(b"X_Y"),
+        Ptr::<i8>::from_string_literal(b"1"),
+        1,
     );
     printf!(b"%s\n", {
         use ::std::os::unix::ffi::OsStrExt;

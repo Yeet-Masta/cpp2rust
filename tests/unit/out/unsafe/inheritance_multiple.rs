@@ -20,7 +20,7 @@ impl B {
         (&raw mut (*this).x).write(v);
     }
     pub unsafe fn get(this: LvalueRef<Const<Self>>) -> i32 {
-        let this = (this.as_ptr() as *const B);
+        let this = this.as_ptr() as *const B;
         return (*this).x;
     }
 }
@@ -40,8 +40,8 @@ impl D {
         (*this).__base.x += 1;
     }
     pub unsafe fn get2(this: LvalueRef<Const<Self>>) -> i32 {
-        let this = (this.as_ptr() as *const D);
-        return (((B::get(LvalueRef::bind(&raw const (*this).__base))) * (10)) + ((*this).y));
+        let this = this.as_ptr() as *const D;
+        return ((B::get(LvalueRef::bind(&raw const (*this).__base))) * (10)) + ((*this).y);
     }
 }
 pub fn main() {
@@ -60,9 +60,9 @@ unsafe fn main_0() -> i32 {
     };
     libc::printf(
         c"%d %d %d\n".as_ptr() as *const libc::c_char,
-        (D::get2(LvalueRef::bind(&raw const d))),
-        (D::get2(LvalueRef::bind(&raw const e))),
-        (B::get(LvalueRef::bind(&raw const d.__base))),
+        D::get2(LvalueRef::bind(&raw const d)),
+        D::get2(LvalueRef::bind(&raw const e)),
+        B::get(LvalueRef::bind(&raw const d.__base)),
     );
     return 0;
 }

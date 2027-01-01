@@ -40,9 +40,9 @@ pub struct Res {
 }
 impl Res {
     pub unsafe fn constructor_3(this: *mut Self, _a0: RvalueRef<Res>) {
-        let _a0 = (_a0.as_ptr() as *mut Res);
+        let _a0 = _a0.as_ptr() as *mut Res;
         (&raw mut (*this).id).write((*_a0).id);
-        (&raw mut (*this).name).write(std::mem::replace((&mut (*_a0).name), vec![0]));
+        (&raw mut (*this).name).write(std::mem::replace(&mut (*_a0).name, vec![0]));
     }
     pub unsafe fn constructor_1(this: *mut Self) {
         (&raw mut (*this).id).write(<Id>::default());
@@ -62,18 +62,18 @@ impl Vec_Res_ {
         this.write(<Self as Default>::default());
     }
     pub unsafe fn constructor_2(this: *mut Self, o: LvalueRef<Const<Vec_Res_>>) {
-        let o = (o.as_ptr() as *const Vec_Res_);
+        let o = o.as_ptr() as *const Vec_Res_;
         this.write(<Vec_Res_>::default());
-        assign!((*this) = (*o));
+        assign!((*this) = *o);
     }
     pub unsafe fn make(this: LvalueRef<Self>, mut n: usize) {
-        let this = (this.as_ptr() as *mut Vec_Res_);
+        let this = this.as_ptr() as *mut Vec_Res_;
         (*this).ptr =
-            ((c_malloc(((n as u64).wrapping_mul((::std::mem::size_of::<Res>() as u64)) as usize)))
-                as *mut Res);
+            (c_malloc((n as u64).wrapping_mul(::std::mem::size_of::<Res>() as u64) as usize))
+                as *mut Res;
         {
             let mut i: usize = 0_usize;
-            'loop_: while ((i) < (n)) {
+            'loop_: while (i) < (n) {
                 'for_body: {
                     {
                         let __p: *mut Res = ((&mut (*(*this).ptr.offset((i) as isize)) as *mut Res)
@@ -94,17 +94,17 @@ impl CopyAssignable for Vec_Res_ {
         this: LvalueRef<Self>,
         o: LvalueRef<Const<Vec_Res_>>,
     ) -> LvalueRef<Vec_Res_> {
-        let this = (this.as_ptr() as *mut Vec_Res_);
-        let o = (o.as_ptr() as *const Vec_Res_);
-        if (((this).cast_const()) == (o)) {
+        let this = this.as_ptr() as *mut Vec_Res_;
+        let o = o.as_ptr() as *const Vec_Res_;
+        if ((this).cast_const()) == (o) {
             return LvalueRef::bind(&mut (*this));
         }
-        (*this).ptr = ((c_malloc(
-            (((*o).size as u64).wrapping_mul((::std::mem::size_of::<Res>() as u64)) as usize),
-        )) as *mut Res);
+        (*this).ptr = (c_malloc(
+            ((*o).size as u64).wrapping_mul(::std::mem::size_of::<Res>() as u64) as usize,
+        )) as *mut Res;
         {
             let mut i: usize = 0_usize;
-            'loop_: while ((i) < ((*o).size)) {
+            'loop_: while (i) < ((*o).size) {
                 'for_body: {
                     {
                         let __p: *mut Res = ((&mut (*(*this).ptr.offset((i) as isize)) as *mut Res)
@@ -123,10 +123,10 @@ impl CopyAssignable for Vec_Res_ {
 }
 impl Destructible for Vec_Res_ {
     unsafe fn destroy(this: LvalueRef<Self>) {
-        let this = (this.as_ptr() as *mut Vec_Res_);
+        let this = this.as_ptr() as *mut Vec_Res_;
         {
             let mut i: usize = 0_usize;
-            'loop_: while ((i) < ((*this).size)) {
+            'loop_: while (i) < ((*this).size) {
                 'for_body: {
                     Destructible::destroy(ReferenceBinding::bind_lvalue(
                         (*this).ptr.offset((i) as isize),
@@ -135,7 +135,7 @@ impl Destructible for Vec_Res_ {
                 i.postfix_inc();
             }
         }
-        c_free(((*this).ptr as *mut ::libc::c_void));
+        c_free((*this).ptr as *mut ::libc::c_void);
     }
 }
 impl Default for Vec_Res_ {
@@ -170,18 +170,18 @@ impl Copier_Res_ {
         o: LvalueRef<Const<Copier_Res_>>,
         mut i: i32,
     ) -> *mut Res {
-        let this = (this.as_ptr() as *mut Copier_Res_);
-        let o = (o.as_ptr() as *const Copier_Res_);
-        return (Box::leak(Box::new((*(*o).ptr.offset((i) as isize)).clone())) as *mut Res);
+        let this = this.as_ptr() as *mut Copier_Res_;
+        let o = o.as_ptr() as *const Copier_Res_;
+        return Box::leak(Box::new((*(*o).ptr.offset((i) as isize)).clone())) as *mut Res;
     }
     pub unsafe fn copy2(this: LvalueRef<Self>, mut p: *mut Res) -> *mut Res {
-        let this = (this.as_ptr() as *mut Copier_Res_);
-        return (Box::leak(Box::new((*p).clone())) as *mut Res);
+        let this = this.as_ptr() as *mut Copier_Res_;
+        return Box::leak(Box::new((*p).clone())) as *mut Res;
     }
 }
 pub unsafe fn c1_1(o: LvalueRef<Const<Slice>>, mut i: i32) -> *mut Res {
-    let o = (o.as_ptr() as *const Slice);
-    return (Box::leak(Box::new((*(*o).ptr.offset((i) as isize)).clone())) as *mut Res);
+    let o = o.as_ptr() as *const Slice;
+    return Box::leak(Box::new((*(*o).ptr.offset((i) as isize)).clone())) as *mut Res;
 }
 pub fn main() {
     unsafe {
@@ -198,8 +198,7 @@ unsafe fn main_0() -> i32 {
         let _dtor_r = DestroyGuard::new(&raw mut r);
         {
             let mut __s =
-                ::std::slice::from_raw_parts((c"q".as_ptr()), libc::strlen((c"q".as_ptr())))
-                    .to_vec();
+                ::std::slice::from_raw_parts(c"q".as_ptr(), libc::strlen(c"q".as_ptr())).to_vec();
             __s.push(0);
             (r[(1) as usize].name) = __s;
         };
@@ -210,19 +209,19 @@ unsafe fn main_0() -> i32 {
             ptr: r.as_mut_ptr(),
         };
         let mut a: *mut Res = c1_1(LvalueRef::bind(&v), 1);
-        let mut b: *mut Res = ({
+        let mut b: *mut Res = {
             let _o: *const Copier_Res_ = &t;
             Copier_Res_::copy(LvalueRef::bind(&raw mut t), LvalueRef::bind(_o), 1)
-        });
+        };
         let mut c: *mut Res = Copier_Res_::copy2(
             LvalueRef::bind(&raw mut t),
             r.as_mut_ptr().offset((1) as isize),
         );
         libc::printf(
             c"%s%s%s\n".as_ptr() as *const libc::c_char,
-            (((*a).name).as_ptr()),
-            (((*b).name).as_ptr()),
-            (((*c).name).as_ptr()),
+            ((*a).name).as_ptr(),
+            ((*b).name).as_ptr(),
+            ((*c).name).as_ptr(),
         );
         {
             let __p = a;
@@ -251,29 +250,28 @@ unsafe fn main_0() -> i32 {
     Vec_Res_::make(LvalueRef::bind(&raw mut a), 2_usize);
     {
         let mut __s =
-            ::std::slice::from_raw_parts((c"x".as_ptr()), libc::strlen((c"x".as_ptr()))).to_vec();
+            ::std::slice::from_raw_parts(c"x".as_ptr(), libc::strlen(c"x".as_ptr())).to_vec();
         __s.push(0);
         ((*a.ptr.offset((0) as isize)).name) = __s;
     };
     {
         let mut __s =
-            ::std::slice::from_raw_parts((c"yy".as_ptr()), libc::strlen((c"yy".as_ptr()))).to_vec();
+            ::std::slice::from_raw_parts(c"yy".as_ptr(), libc::strlen(c"yy".as_ptr())).to_vec();
         __s.push(0);
         ((*a.ptr.offset((1) as isize)).name) = __s;
     };
     (*a.ptr.offset((1) as isize)).id.v = 4_u32;
     object!(b, Vec_Res_::constructor_2(LvalueRef::bind(&a)));
     {
-        let __s =
-            ::std::slice::from_raw_parts((c"!".as_ptr()), libc::strlen((c"!".as_ptr()))).to_vec();
+        let __s = ::std::slice::from_raw_parts(c"!".as_ptr(), libc::strlen(c"!".as_ptr())).to_vec();
         ((*b.ptr.offset((0) as isize)).name).append_chars(&__s);
     };
     libc::printf(
         c"%s %s %s %u\n".as_ptr() as *const libc::c_char,
-        (((*a.ptr.offset((0) as isize)).name).as_ptr()),
-        (((*b.ptr.offset((0) as isize)).name).as_ptr()),
-        (((*b.ptr.offset((1) as isize)).name).as_ptr()),
-        ((*b.ptr.offset((1) as isize)).id.v),
+        ((*a.ptr.offset((0) as isize)).name).as_ptr(),
+        ((*b.ptr.offset((0) as isize)).name).as_ptr(),
+        ((*b.ptr.offset((1) as isize)).name).as_ptr(),
+        (*b.ptr.offset((1) as isize)).id.v,
     );
     0
 }

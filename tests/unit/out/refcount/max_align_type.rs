@@ -40,20 +40,20 @@ fn main_0() -> i32 {
     elem!(Al::c(u.as_pointer()), 0).write(3_i8);
     printf!(
         b"%d %d\n",
-        ((elem!(Al::c(u.as_pointer()), 0).read()) as i32),
-        ((32usize >= 32_usize) as i32)
+        (elem!(Al::c(u.as_pointer()), 0).read()) as i32,
+        (32usize >= 32_usize) as i32
     );
     let r: Value<R> = Rc::new(RefCell::new(R { n: 4, m: [0; 2] }));
     printf!(b"%d\n", { (*r.borrow()).n });
-    let mut p: Ptr<[u128; 2]> = libcc2rs::c_malloc((32usize)).reinterpret_cast::<[u128; 2]>();
+    let mut p: Ptr<[u128; 2]> = libcc2rs::c_malloc(32usize).reinterpret_cast::<[u128; 2]>();
     printf!(
         b"%d\n",
-        ((((p.to_int()).wrapping_rem(8_usize)) == 0_usize) as i32)
+        (((p.to_int()).wrapping_rem(8_usize)) == 0_usize) as i32
     );
-    libcc2rs::c_free(((p).to_any()));
+    libcc2rs::c_free((p).to_any());
     let mut a: AnyPtr = (r.as_pointer()).to_any();
     let mut b: AnyPtr = (field_ptr!(r.as_pointer(), n)).to_any();
-    printf!(b"%d\n", (({ (a).clone() } == { (b).clone() }) as i32));
+    printf!(b"%d\n", ({ (a).clone() } == { (b).clone() }) as i32);
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

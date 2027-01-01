@@ -57,8 +57,8 @@ impl Stack_int_ {
     }
     pub fn pop_through_pointer(this: LvalueRef<Self>) {
         let this = this.as_pointer();
-        _ = (array_field_ptr!(this, data)
-            .offset((field!(this, size).with_mut(|__v| __v.prefix_dec().clone())) as isize));
+        _ = array_field_ptr!(this, data)
+            .offset((field!(this, size).with_mut(|__v| __v.prefix_dec().clone())) as isize);
     }
     pub fn next(this: LvalueRef<Self>, calls: LvalueRef<i32>) -> Ptr<i32> {
         let this = this.as_pointer();
@@ -66,7 +66,7 @@ impl Stack_int_ {
         calls.with_mut(|__v| {
             __v.prefix_inc();
         });
-        return (array_field_ptr!(this, data).offset((0) as isize));
+        return array_field_ptr!(this, data).offset((0) as isize);
     }
     pub fn constructor_1(this: Ptr<Self>) {
         this.write(<Self as Default>::default());
@@ -103,8 +103,8 @@ impl Stack_double_ {
     }
     pub fn pop_through_pointer(this: LvalueRef<Self>) {
         let this = this.as_pointer();
-        _ = (array_field_ptr!(this, data)
-            .offset((field!(this, size).with_mut(|__v| __v.prefix_dec().clone())) as isize));
+        _ = array_field_ptr!(this, data)
+            .offset((field!(this, size).with_mut(|__v| __v.prefix_dec().clone())) as isize);
     }
     pub fn next(this: LvalueRef<Self>, calls: LvalueRef<i32>) -> Ptr<f64> {
         let this = this.as_pointer();
@@ -112,7 +112,7 @@ impl Stack_double_ {
         calls.with_mut(|__v| {
             __v.prefix_inc();
         });
-        return (array_field_ptr!(this, data).offset((0) as isize));
+        return array_field_ptr!(this, data).offset((0) as isize);
     }
     pub fn constructor_1(this: Ptr<Self>) {
         this.write(<Self as Default>::default());
@@ -149,8 +149,8 @@ impl Stack_int_ptr_ {
     }
     pub fn pop_through_pointer(this: LvalueRef<Self>) {
         let this = this.as_pointer();
-        _ = (array_field_ptr!(this, data)
-            .offset((field!(this, size).with_mut(|__v| __v.prefix_dec().clone())) as isize));
+        _ = array_field_ptr!(this, data)
+            .offset((field!(this, size).with_mut(|__v| __v.prefix_dec().clone())) as isize);
     }
     pub fn next(this: LvalueRef<Self>, calls: LvalueRef<i32>) -> Ptr<Ptr<i32>> {
         let this = this.as_pointer();
@@ -158,7 +158,7 @@ impl Stack_int_ptr_ {
         calls.with_mut(|__v| {
             __v.prefix_inc();
         });
-        return (array_field_ptr!(this, data).offset((0) as isize));
+        return array_field_ptr!(this, data).offset((0) as isize);
     }
     pub fn constructor_1(this: Ptr<Self>) {
         this.write(<Self as Default>::default());
@@ -197,8 +197,8 @@ impl Stack_Plain_ {
     }
     pub fn pop_through_pointer(this: LvalueRef<Self>) {
         let this = this.as_pointer();
-        _ = (array_field_ptr!(this, data)
-            .offset((field!(this, size).with_mut(|__v| __v.prefix_dec().clone())) as isize));
+        _ = array_field_ptr!(this, data)
+            .offset((field!(this, size).with_mut(|__v| __v.prefix_dec().clone())) as isize);
     }
     pub fn next(this: LvalueRef<Self>, calls: LvalueRef<i32>) -> Ptr<Plain> {
         let this = this.as_pointer();
@@ -206,7 +206,7 @@ impl Stack_Plain_ {
         calls.with_mut(|__v| {
             __v.prefix_inc();
         });
-        return (array_field_ptr!(this, data).offset((0) as isize));
+        return array_field_ptr!(this, data).offset((0) as isize);
     }
     pub fn constructor_1(this: Ptr<Self>) {
         this.write(<Self as Default>::default());
@@ -239,22 +239,21 @@ pub struct Stack_Counted_ {
 impl Stack_Counted_ {
     pub fn pop(this: LvalueRef<Self>) {
         let this = this.as_pointer();
-        ({
+        {
             <Counted as Destructible>::destroy(LvalueRef::bind(
                 array_field_ptr!(this, data)
                     .offset((field!(this, size).with_mut(|__v| __v.prefix_dec().clone())) as isize),
             ))
-        });
+        };
     }
     pub fn pop_through_pointer(this: LvalueRef<Self>) {
         let this = this.as_pointer();
-        ({
+        {
             <Counted as Destructible>::destroy(LvalueRef::bind(
-                (array_field_ptr!(this, data).offset(
-                    (field!(this, size).with_mut(|__v| __v.prefix_dec().clone())) as isize,
-                )),
+                array_field_ptr!(this, data)
+                    .offset((field!(this, size).with_mut(|__v| __v.prefix_dec().clone())) as isize),
             ))
-        });
+        };
     }
     pub fn next(this: LvalueRef<Self>, calls: LvalueRef<i32>) -> Ptr<Counted> {
         let this = this.as_pointer();
@@ -262,7 +261,7 @@ impl Stack_Counted_ {
         calls.with_mut(|__v| {
             __v.prefix_inc();
         });
-        return (array_field_ptr!(this, data).offset((0) as isize));
+        return array_field_ptr!(this, data).offset((0) as isize);
     }
     pub fn constructor_1(this: Ptr<Self>) {
         for __tmp_0 in 0..4 {
@@ -273,170 +272,202 @@ impl Stack_Counted_ {
 }
 pub fn test_1(mut name: Ptr<i8>) {
     let mut stack: Ptr<Stack_int_> = Ptr::alloc(<Stack_int_>::default());
-    ({ Stack_int_::pop(LvalueRef::bind((stack).clone())) });
-    ({ Stack_int_::pop_through_pointer(LvalueRef::bind((stack).clone())) });
-    let calls: Value<i32> = Rc::new(RefCell::new(0));
-    _ = ({
-        Stack_int_::next(
-            LvalueRef::bind((stack).clone()),
-            LvalueRef::bind(calls.as_pointer()),
-        )
-    });
-    _ = ({
-        Stack_int_::next(
-            LvalueRef::bind((stack).clone()),
-            LvalueRef::bind(calls.as_pointer()),
-        )
-    });
     {
-        if ((*calls.borrow()) > 1) {
-            ({ Stack_int_::pop(LvalueRef::bind((stack).clone())) });
+        Stack_int_::pop(LvalueRef::bind((stack).clone()))
+    };
+    {
+        Stack_int_::pop_through_pointer(LvalueRef::bind((stack).clone()))
+    };
+    let calls: Value<i32> = Rc::new(RefCell::new(0));
+    _ = {
+        Stack_int_::next(
+            LvalueRef::bind((stack).clone()),
+            LvalueRef::bind(calls.as_pointer()),
+        )
+    };
+    _ = {
+        Stack_int_::next(
+            LvalueRef::bind((stack).clone()),
+            LvalueRef::bind(calls.as_pointer()),
+        )
+    };
+    {
+        if (*calls.borrow()) > 1 {
+            {
+                Stack_int_::pop(LvalueRef::bind((stack).clone()))
+            };
         } else {
-            ({ Stack_int_::pop_through_pointer(LvalueRef::bind((stack).clone())) });
+            {
+                Stack_int_::pop_through_pointer(LvalueRef::bind((stack).clone()))
+            };
         }
     };
     printf!(
         b"%s %d %d\n",
         (name).clone(),
         field!(stack, size).read(),
-        (*calls.borrow())
+        *calls.borrow()
     );
-    let mut last: Ptr<i32> = (array_field_ptr!(stack, data).offset((2) as isize));
-    _ = (last.postfix_inc());
+    let mut last: Ptr<i32> = array_field_ptr!(stack, data).offset((2) as isize);
+    _ = last.postfix_inc();
     _ = {
         (*calls.borrow_mut()).prefix_inc();
         last.postfix_dec()
     };
     printf!(
         b"%d %d\n",
-        (({ (last).clone() } == { (array_field_ptr!(stack, data).offset((2) as isize)) }) as i32),
-        (*calls.borrow())
+        ({ (last).clone() } == { array_field_ptr!(stack, data).offset((2) as isize) }) as i32,
+        *calls.borrow()
     );
 }
 pub fn test_2(mut name: Ptr<i8>) {
     let mut stack: Ptr<Stack_double_> = Ptr::alloc(<Stack_double_>::default());
-    ({ Stack_double_::pop(LvalueRef::bind((stack).clone())) });
-    ({ Stack_double_::pop_through_pointer(LvalueRef::bind((stack).clone())) });
-    let calls: Value<i32> = Rc::new(RefCell::new(0));
-    _ = ({
-        Stack_double_::next(
-            LvalueRef::bind((stack).clone()),
-            LvalueRef::bind(calls.as_pointer()),
-        )
-    });
-    _ = ({
-        Stack_double_::next(
-            LvalueRef::bind((stack).clone()),
-            LvalueRef::bind(calls.as_pointer()),
-        )
-    });
     {
-        if ((*calls.borrow()) > 1) {
-            ({ Stack_double_::pop(LvalueRef::bind((stack).clone())) });
+        Stack_double_::pop(LvalueRef::bind((stack).clone()))
+    };
+    {
+        Stack_double_::pop_through_pointer(LvalueRef::bind((stack).clone()))
+    };
+    let calls: Value<i32> = Rc::new(RefCell::new(0));
+    _ = {
+        Stack_double_::next(
+            LvalueRef::bind((stack).clone()),
+            LvalueRef::bind(calls.as_pointer()),
+        )
+    };
+    _ = {
+        Stack_double_::next(
+            LvalueRef::bind((stack).clone()),
+            LvalueRef::bind(calls.as_pointer()),
+        )
+    };
+    {
+        if (*calls.borrow()) > 1 {
+            {
+                Stack_double_::pop(LvalueRef::bind((stack).clone()))
+            };
         } else {
-            ({ Stack_double_::pop_through_pointer(LvalueRef::bind((stack).clone())) });
+            {
+                Stack_double_::pop_through_pointer(LvalueRef::bind((stack).clone()))
+            };
         }
     };
     printf!(
         b"%s %d %d\n",
         (name).clone(),
         field!(stack, size).read(),
-        (*calls.borrow())
+        *calls.borrow()
     );
-    let mut last: Ptr<f64> = (array_field_ptr!(stack, data).offset((2) as isize));
-    _ = (last.postfix_inc());
+    let mut last: Ptr<f64> = array_field_ptr!(stack, data).offset((2) as isize);
+    _ = last.postfix_inc();
     _ = {
         (*calls.borrow_mut()).prefix_inc();
         last.postfix_dec()
     };
     printf!(
         b"%d %d\n",
-        (({ (last).clone() } == { (array_field_ptr!(stack, data).offset((2) as isize)) }) as i32),
-        (*calls.borrow())
+        ({ (last).clone() } == { array_field_ptr!(stack, data).offset((2) as isize) }) as i32,
+        *calls.borrow()
     );
 }
 pub fn test_3(mut name: Ptr<i8>) {
     let mut stack: Ptr<Stack_int_ptr_> = Ptr::alloc(<Stack_int_ptr_>::default());
-    ({ Stack_int_ptr_::pop(LvalueRef::bind((stack).clone())) });
-    ({ Stack_int_ptr_::pop_through_pointer(LvalueRef::bind((stack).clone())) });
-    let calls: Value<i32> = Rc::new(RefCell::new(0));
-    _ = ({
-        Stack_int_ptr_::next(
-            LvalueRef::bind((stack).clone()),
-            LvalueRef::bind(calls.as_pointer()),
-        )
-    });
-    _ = ({
-        Stack_int_ptr_::next(
-            LvalueRef::bind((stack).clone()),
-            LvalueRef::bind(calls.as_pointer()),
-        )
-    });
     {
-        if ((*calls.borrow()) > 1) {
-            ({ Stack_int_ptr_::pop(LvalueRef::bind((stack).clone())) });
+        Stack_int_ptr_::pop(LvalueRef::bind((stack).clone()))
+    };
+    {
+        Stack_int_ptr_::pop_through_pointer(LvalueRef::bind((stack).clone()))
+    };
+    let calls: Value<i32> = Rc::new(RefCell::new(0));
+    _ = {
+        Stack_int_ptr_::next(
+            LvalueRef::bind((stack).clone()),
+            LvalueRef::bind(calls.as_pointer()),
+        )
+    };
+    _ = {
+        Stack_int_ptr_::next(
+            LvalueRef::bind((stack).clone()),
+            LvalueRef::bind(calls.as_pointer()),
+        )
+    };
+    {
+        if (*calls.borrow()) > 1 {
+            {
+                Stack_int_ptr_::pop(LvalueRef::bind((stack).clone()))
+            };
         } else {
-            ({ Stack_int_ptr_::pop_through_pointer(LvalueRef::bind((stack).clone())) });
+            {
+                Stack_int_ptr_::pop_through_pointer(LvalueRef::bind((stack).clone()))
+            };
         }
     };
     printf!(
         b"%s %d %d\n",
         (name).clone(),
         field!(stack, size).read(),
-        (*calls.borrow())
+        *calls.borrow()
     );
-    let mut last: Ptr<Ptr<i32>> = (array_field_ptr!(stack, data).offset((2) as isize));
-    _ = (last.postfix_inc());
+    let mut last: Ptr<Ptr<i32>> = array_field_ptr!(stack, data).offset((2) as isize);
+    _ = last.postfix_inc();
     _ = {
         (*calls.borrow_mut()).prefix_inc();
         last.postfix_dec()
     };
     printf!(
         b"%d %d\n",
-        (({ (last).clone() } == { (array_field_ptr!(stack, data).offset((2) as isize)) }) as i32),
-        (*calls.borrow())
+        ({ (last).clone() } == { array_field_ptr!(stack, data).offset((2) as isize) }) as i32,
+        *calls.borrow()
     );
 }
 pub fn test_4(mut name: Ptr<i8>) {
     let mut stack: Ptr<Stack_Plain_> = Ptr::alloc(<Stack_Plain_>::default());
-    ({ Stack_Plain_::pop(LvalueRef::bind((stack).clone())) });
-    ({ Stack_Plain_::pop_through_pointer(LvalueRef::bind((stack).clone())) });
-    let calls: Value<i32> = Rc::new(RefCell::new(0));
-    _ = ({
-        Stack_Plain_::next(
-            LvalueRef::bind((stack).clone()),
-            LvalueRef::bind(calls.as_pointer()),
-        )
-    });
-    _ = ({
-        Stack_Plain_::next(
-            LvalueRef::bind((stack).clone()),
-            LvalueRef::bind(calls.as_pointer()),
-        )
-    });
     {
-        if ((*calls.borrow()) > 1) {
-            ({ Stack_Plain_::pop(LvalueRef::bind((stack).clone())) });
+        Stack_Plain_::pop(LvalueRef::bind((stack).clone()))
+    };
+    {
+        Stack_Plain_::pop_through_pointer(LvalueRef::bind((stack).clone()))
+    };
+    let calls: Value<i32> = Rc::new(RefCell::new(0));
+    _ = {
+        Stack_Plain_::next(
+            LvalueRef::bind((stack).clone()),
+            LvalueRef::bind(calls.as_pointer()),
+        )
+    };
+    _ = {
+        Stack_Plain_::next(
+            LvalueRef::bind((stack).clone()),
+            LvalueRef::bind(calls.as_pointer()),
+        )
+    };
+    {
+        if (*calls.borrow()) > 1 {
+            {
+                Stack_Plain_::pop(LvalueRef::bind((stack).clone()))
+            };
         } else {
-            ({ Stack_Plain_::pop_through_pointer(LvalueRef::bind((stack).clone())) });
+            {
+                Stack_Plain_::pop_through_pointer(LvalueRef::bind((stack).clone()))
+            };
         }
     };
     printf!(
         b"%s %d %d\n",
         (name).clone(),
         field!(stack, size).read(),
-        (*calls.borrow())
+        *calls.borrow()
     );
-    let mut last: Ptr<Plain> = (array_field_ptr!(stack, data).offset((2) as isize));
-    _ = (last.postfix_inc());
+    let mut last: Ptr<Plain> = array_field_ptr!(stack, data).offset((2) as isize);
+    _ = last.postfix_inc();
     _ = {
         (*calls.borrow_mut()).prefix_inc();
         last.postfix_dec()
     };
     printf!(
         b"%d %d\n",
-        (({ (last).clone() } == { (array_field_ptr!(stack, data).offset((2) as isize)) }) as i32),
-        (*calls.borrow())
+        ({ (last).clone() } == { array_field_ptr!(stack, data).offset((2) as isize) }) as i32,
+        *calls.borrow()
     );
 }
 pub fn test_5(mut name: Ptr<i8>) {
@@ -445,56 +476,62 @@ pub fn test_5(mut name: Ptr<i8>) {
         Stack_Counted_::constructor_1(__p.clone());
         __p
     };
-    ({ Stack_Counted_::pop(LvalueRef::bind((stack).clone())) });
-    ({ Stack_Counted_::pop_through_pointer(LvalueRef::bind((stack).clone())) });
-    let calls: Value<i32> = Rc::new(RefCell::new(0));
-    ({
-        <Counted as Destructible>::destroy(LvalueRef::bind(
-            ({
-                Stack_Counted_::next(
-                    LvalueRef::bind((stack).clone()),
-                    LvalueRef::bind(calls.as_pointer()),
-                )
-            }),
-        ))
-    });
-    ({
-        <Counted as Destructible>::destroy(LvalueRef::bind(
-            ({
-                Stack_Counted_::next(
-                    LvalueRef::bind((stack).clone()),
-                    LvalueRef::bind(calls.as_pointer()),
-                )
-            }),
-        ))
-    });
     {
-        if ((*calls.borrow()) > 1) {
-            ({ Stack_Counted_::pop(LvalueRef::bind((stack).clone())) });
+        Stack_Counted_::pop(LvalueRef::bind((stack).clone()))
+    };
+    {
+        Stack_Counted_::pop_through_pointer(LvalueRef::bind((stack).clone()))
+    };
+    let calls: Value<i32> = Rc::new(RefCell::new(0));
+    {
+        <Counted as Destructible>::destroy(LvalueRef::bind({
+            Stack_Counted_::next(
+                LvalueRef::bind((stack).clone()),
+                LvalueRef::bind(calls.as_pointer()),
+            )
+        }))
+    };
+    {
+        <Counted as Destructible>::destroy(LvalueRef::bind({
+            Stack_Counted_::next(
+                LvalueRef::bind((stack).clone()),
+                LvalueRef::bind(calls.as_pointer()),
+            )
+        }))
+    };
+    {
+        if (*calls.borrow()) > 1 {
+            {
+                Stack_Counted_::pop(LvalueRef::bind((stack).clone()))
+            };
         } else {
-            ({ Stack_Counted_::pop_through_pointer(LvalueRef::bind((stack).clone())) });
+            {
+                Stack_Counted_::pop_through_pointer(LvalueRef::bind((stack).clone()))
+            };
         }
     };
     printf!(
         b"%s %d %d\n",
         (name).clone(),
         field!(stack, size).read(),
-        (*calls.borrow())
+        *calls.borrow()
     );
-    let mut last: Ptr<Counted> = (array_field_ptr!(stack, data).offset((2) as isize));
-    ({ <Counted as Destructible>::destroy(LvalueRef::bind((last.postfix_inc()))) });
-    ({
+    let mut last: Ptr<Counted> = array_field_ptr!(stack, data).offset((2) as isize);
+    {
+        <Counted as Destructible>::destroy(LvalueRef::bind(last.postfix_inc()))
+    };
+    {
         <Counted as Destructible>::destroy(LvalueRef::bind({
             {
                 (*calls.borrow_mut()).prefix_inc();
                 last.postfix_dec()
             }
         }))
-    });
+    };
     printf!(
         b"%d %d\n",
-        (({ (last).clone() } == { (array_field_ptr!(stack, data).offset((2) as isize)) }) as i32),
-        (*calls.borrow())
+        ({ (last).clone() } == { array_field_ptr!(stack, data).offset((2) as isize) }) as i32,
+        *calls.borrow()
     );
 }
 pub fn main() {
@@ -502,23 +539,37 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    ({ test_1(Ptr::<i8>::from_string_literal(b"int")) });
-    ({ test_2(Ptr::<i8>::from_string_literal(b"double")) });
-    ({ test_3(Ptr::<i8>::from_string_literal(b"pointer")) });
-    ({ test_4(Ptr::<i8>::from_string_literal(b"struct")) });
-    ({ test_5(Ptr::<i8>::from_string_literal(b"counted")) });
+    {
+        test_1(Ptr::<i8>::from_string_literal(b"int"))
+    };
+    {
+        test_2(Ptr::<i8>::from_string_literal(b"double"))
+    };
+    {
+        test_3(Ptr::<i8>::from_string_literal(b"pointer"))
+    };
+    {
+        test_4(Ptr::<i8>::from_string_literal(b"struct"))
+    };
+    {
+        test_5(Ptr::<i8>::from_string_literal(b"counted"))
+    };
     printf!(b"%d\n", live_0.with(|rc| *rc.borrow()));
     let numbers: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 3])));
     let mut p: Ptr<i32> = numbers.decay();
-    ({ destroy_at_6(p.postfix_inc()) });
-    printf!(b"%d\n", (p.read()));
+    {
+        destroy_at_6(p.postfix_inc())
+    };
+    printf!(b"%d\n", p.read());
     0
 }
 pub fn destroy_object_7(mut location: Ptr<i32>) {
     {}
 }
 pub fn destroy_at_6(mut location: Ptr<i32>) {
-    ({ destroy_object_7((location).clone()) });
+    {
+        destroy_object_7((location).clone())
+    };
 }
 pub fn __cpp2rust_init_globals() {
     let _ = live_0.with(|_| ());

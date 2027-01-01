@@ -28,7 +28,7 @@ impl lib_Parser {
     pub fn next(this: LvalueRef<Self>, mut mode: lib_Mode) -> lib_Mode {
         let this = this.as_pointer();
         field!(this, state).write(lib_Parser_State_kEnd);
-        return if (mode == lib_Mode_kFast) {
+        return if mode == lib_Mode_kFast {
             lib_Mode_kSlow
         } else {
             lib_Mode_kFast
@@ -48,17 +48,17 @@ impl Default for lib_Parser {
     }
 }
 pub fn message_0(mut error: lib_Error) -> Ptr<i8> {
-    return if ((error as i32) == (lib_Error_kBad as i32)) {
+    return if (error as i32) == (lib_Error_kBad as i32) {
         Ptr::<i8>::from_string_literal(b"bad")
     } else {
         Ptr::<i8>::from_string_literal(b"ok")
     };
 }
 pub fn counter_1() -> i32 {
-    return (*(*count_2.with(Value::clone).borrow_mut()).prefix_inc());
+    return *(*count_2.with(Value::clone).borrow_mut()).prefix_inc();
 }
 pub fn twice_3(mut value: i32) -> i32 {
-    return (value + value);
+    return value + value;
 }
 thread_local!(
     static count_2: Value<i32> = Rc::new(RefCell::new(0));
@@ -74,17 +74,17 @@ fn main_0() -> i32 {
     let parser: Value<lib_Parser> = Rc::new(RefCell::new(<lib_Parser>::default()));
     printf!(
         b"%d %d\n",
-        (({ lib_Parser::next(LvalueRef::bind(parser.as_pointer()), lib_Mode_kFast,) }) as i32),
-        ({ (*parser.borrow()).state } as i32)
+        ({ lib_Parser::next(LvalueRef::bind(parser.as_pointer()), lib_Mode_kFast,) }) as i32,
+        { (*parser.borrow()).state } as i32
     );
     printf!(
         b"%s %d %d\n",
-        ({ message_0(lib_Error_kBad,) }),
-        ({ counter_1() }),
-        ({ twice_3(4,) })
+        { message_0(lib_Error_kBad,) },
+        { counter_1() },
+        { twice_3(4,) }
     );
-    printf!(b"%d\n", (({ other_5(lib_Error_kNone,) }) as i32));
-    printf!(b"%d %d\n", ({ counter_1() }), ({ local_4() }));
+    printf!(b"%d\n", ({ other_5(lib_Error_kNone,) }) as i32);
+    printf!(b"%d %d\n", { counter_1() }, { local_4() });
     0
 }
 pub fn local_6() -> i32 {
@@ -94,12 +94,12 @@ pub fn other_5(mut error: lib_Error) -> lib_Mode {
     let parser: Value<lib_Parser> = Rc::new(RefCell::new(<lib_Parser>::default()));
     printf!(
         b"%s %d %d %d %d\n",
-        ({ message_0(error,) }),
-        ({ counter_1() }),
-        ({ local_6() }),
-        ({ twice_3(5,) }),
-        ({ (*parser.borrow()).state } as i32)
+        { message_0(error,) },
+        { counter_1() },
+        { local_6() },
+        { twice_3(5,) },
+        { (*parser.borrow()).state } as i32
     );
-    return ({ lib_Parser::next(LvalueRef::bind(parser.as_pointer()), lib_Mode_kFast) });
+    return { lib_Parser::next(LvalueRef::bind(parser.as_pointer()), lib_Mode_kFast) };
 }
 pub fn __cpp2rust_init_globals() {}

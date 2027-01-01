@@ -16,7 +16,7 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     let mut n: i32 = 0;
     {
-        let mut e: *mut *mut libc::c_char = (*libcc2rs::environ_unsafe());
+        let mut e: *mut *mut libc::c_char = *libcc2rs::environ_unsafe();
         'loop_: while !(*e).is_null() {
             'for_body: {
                 n.prefix_inc();
@@ -26,7 +26,7 @@ unsafe fn main_0() -> i32 {
     }
     libc::printf(
         (c"%d\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-        (((n) > (0)) as i32),
+        ((n) > (0)) as i32,
     );
     return 0;
 }

@@ -17,11 +17,8 @@ pub struct std_default_delete_intarrarr_ {
 }
 impl std_default_delete_intarrarr_ {
     pub unsafe fn operator_call_3_int(this: LvalueRef<Const<Self>>, mut p: *mut i32) {
-        let this = (this.as_ptr() as *const std_default_delete_intarrarr_);
-        const _: () = assert!(
-            ((::std::mem::size_of::<i32>()) > (0_usize)),
-            "sizeof(T) > 0"
-        );;
+        let this = this.as_ptr() as *const std_default_delete_intarrarr_;
+        const _: () = assert!((::std::mem::size_of::<i32>()) > (0_usize), "sizeof(T) > 0");;
         {
             let __p = p;
             if !__p.is_null() {
@@ -47,8 +44,8 @@ impl std___unique_ptr_data_int_ptr__std_default_delete_intarrarr___true_ {
         (&raw mut (*this).pointer_).write(p);
     }
     pub unsafe fn __destroy(this: LvalueRef<Self>, mut p: *mut i32) {
-        let this = (this.as_ptr()
-            as *mut std___unique_ptr_data_int_ptr__std_default_delete_intarrarr___true_);
+        let this = this.as_ptr()
+            as *mut std___unique_ptr_data_int_ptr__std_default_delete_intarrarr___true_;
         let mut deleter: std_default_delete_intarrarr_ = <std_default_delete_intarrarr_>::default();
         std_default_delete_intarrarr_::operator_call_3_int(LvalueRef::bind(&raw const deleter), p);
     }
@@ -70,27 +67,25 @@ pub struct std_unique_ptr_intarrarr__std_default_delete_intarrarr__ {
 }
 impl std_unique_ptr_intarrarr__std_default_delete_intarrarr__ {
     pub unsafe fn operator_index(this: LvalueRef<Const<Self>>, mut i: usize) -> LvalueRef<i32> {
-        let this =
-            (this.as_ptr() as *const std_unique_ptr_intarrarr__std_default_delete_intarrarr__);
+        let this = this.as_ptr() as *const std_unique_ptr_intarrarr__std_default_delete_intarrarr__;
         return LvalueRef::bind(&mut (*(*this).data_.pointer_.offset((i) as isize)));
     }
     pub unsafe fn get(this: LvalueRef<Const<Self>>) -> *mut i32 {
-        let this =
-            (this.as_ptr() as *const std_unique_ptr_intarrarr__std_default_delete_intarrarr__);
+        let this = this.as_ptr() as *const std_unique_ptr_intarrarr__std_default_delete_intarrarr__;
         return (*this).data_.pointer_;
     }
 }
 impl Destructible for std_unique_ptr_intarrarr__std_default_delete_intarrarr__ {
     unsafe fn destroy(this: LvalueRef<Self>) {
-        let this = (this.as_ptr() as *mut std_unique_ptr_intarrarr__std_default_delete_intarrarr__);
+        let this = this.as_ptr() as *mut std_unique_ptr_intarrarr__std_default_delete_intarrarr__;
         if !(((*this).data_.pointer_).is_null()) {
-            ({
+            {
                 let _p: *mut i32 = (*this).data_.pointer_;
                 std___unique_ptr_data_int_ptr__std_default_delete_intarrarr___true_::__destroy(
                     LvalueRef::bind(&raw mut (*this).data_),
                     _p,
                 )
-            });
+            };
         }
         (*this).data_.pointer_ = std::ptr::null_mut();
     }
@@ -114,7 +109,7 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     object!(
         g,
-        (std_unique_ptr_intarrarr__std_default_delete_intarrarr__),
+        std_unique_ptr_intarrarr__std_default_delete_intarrarr__,
         |g| make_unique_0(g, 2_usize,)
     );
     (*((std_unique_ptr_intarrarr__std_default_delete_intarrarr__::operator_index(
@@ -133,7 +128,7 @@ unsafe fn main_0() -> i32 {
     (*g_ptr.offset((0) as isize)) = 13;
     (*g_ptr.offset((1) as isize)) = 14;
     assert!(
-        (((*((std_unique_ptr_intarrarr__std_default_delete_intarrarr__::operator_index(
+        ((*((std_unique_ptr_intarrarr__std_default_delete_intarrarr__::operator_index(
             LvalueRef::bind(&raw const g),
             0_usize,
         ))
@@ -143,7 +138,7 @@ unsafe fn main_0() -> i32 {
                 1_usize,
             ))
             .as_ptr() as *mut i32)))
-            == (27))
+            == (27)
     );
     return 0;
 }

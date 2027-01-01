@@ -16,7 +16,7 @@ impl std_default_delete_unsigned_long_ {
     pub fn operator_call(this: LvalueRef<Const<Self>>, mut p: Ptr<u64>) {
         let this = this.const_cast();
         const _: () = assert!(true, "!is_void<T>::value");;
-        const _: () = assert!((::std::mem::size_of::<u64>() > 0_usize), "sizeof(T) > 0");;
+        const _: () = assert!(::std::mem::size_of::<u64>() > 0_usize, "sizeof(T) > 0");;
         p.delete();
     }
 }
@@ -51,9 +51,9 @@ impl std___unique_ptr_data_unsigned_long_ptr__std_default_delete_unsigned_long__
         let mut old: Ptr<u64> = field!(this, pointer_).cloned();
         field!(this, pointer_).write((p).clone());
         if !((old).is_null()) {
-            ({
+            {
                 std___unique_ptr_data_unsigned_long_ptr__std_default_delete_unsigned_long___true_::__destroy ( LvalueRef::bind(this.clone()) , (old ).clone() , )
-            });
+            };
         }
     }
 }
@@ -98,18 +98,18 @@ impl std_unique_ptr_unsigned_long__std_default_delete_unsigned_long__ {
     }
     pub fn reset(this: LvalueRef<Self>, mut p: Ptr<u64>) {
         let this = this.as_pointer();
-        ({
+        {
             std___unique_ptr_data_unsigned_long_ptr__std_default_delete_unsigned_long___true_::__reset ( LvalueRef::bind(field_ptr!(this , data_) ) , (p ).clone() , )
-        });
+        };
     }
 }
 impl Destructible for std_unique_ptr_unsigned_long__std_default_delete_unsigned_long__ {
     fn destroy(this: LvalueRef<Self>) {
         let this = this.as_pointer();
         if !((field!(field!(this, data_), pointer_).cloned()).is_null()) {
-            ({
+            {
                 std___unique_ptr_data_unsigned_long_ptr__std_default_delete_unsigned_long___true_::__destroy ( LvalueRef::bind(field_ptr!(this , data_) ) , field!(field!(this , data_), pointer_).cloned() , )
-            });
+            };
         }
         field!(field!(this, data_), pointer_).write(Ptr::<u64>::null());
     }
@@ -135,23 +135,22 @@ impl std_type_info {
     pub fn before(this: LvalueRef<Const<Self>>, other: LvalueRef<Const<std_type_info>>) -> bool {
         let this = this.const_cast();
         let other = other.const_cast();
-        return (({
+        return ({
             std_type_info::__compare(
                 LvalueRef::bind(this.clone()),
                 LvalueRef::bind((other).clone()),
             )
-        }) < 0);
+        }) < 0;
     }
     pub fn hash_code(this: LvalueRef<Const<Self>>) -> usize {
         let this = this.const_cast();
-        let mut hash: usize = (14695981039346656037_u64 as usize);
+        let mut hash: usize = 14695981039346656037_u64 as usize;
         {
             let mut c: Ptr<i8> = field!(this, name_).cloned();
-            'loop_: while (((c.read()) as i32) != 0) {
+            'loop_: while ((c.read()) as i32) != 0 {
                 'for_body: {
-                    hash = ((({ hash } ^ { (((c.read()) as u8) as usize) }) as u64)
-                        .wrapping_mul((1099511628211_u64 as u64))
-                        as usize);
+                    hash = (({ hash } ^ { ((c.read()) as u8) as usize }) as u64)
+                        .wrapping_mul(1099511628211_u64 as u64) as usize;
                 }
                 c.prefix_inc();
             }
@@ -164,12 +163,12 @@ impl std_type_info {
     ) -> bool {
         let this = this.const_cast();
         let other = other.const_cast();
-        return (({
+        return ({
             std_type_info::__compare(
                 LvalueRef::bind(this.clone()),
                 LvalueRef::bind((other).clone()),
             )
-        }) == 0);
+        }) == 0;
     }
     pub fn operator_ne(
         this: LvalueRef<Const<Self>>,
@@ -177,41 +176,38 @@ impl std_type_info {
     ) -> bool {
         let this = this.const_cast();
         let other = other.const_cast();
-        return (({
+        return ({
             std_type_info::__compare(
                 LvalueRef::bind(this.clone()),
                 LvalueRef::bind((other).clone()),
             )
-        }) != 0);
+        }) != 0;
     }
     fn __compare(this: LvalueRef<Const<Self>>, other: LvalueRef<Const<std_type_info>>) -> i32 {
         let this = this.const_cast();
         let other = other.const_cast();
         let mut a: Ptr<i8> = field!(this, name_).cloned();
         let mut b: Ptr<i8> = field!(other, name_).cloned();
-        'loop_: while (((a.read()) as i32) != 0)
-            && ({ ((a.read()) as i32) } == { ((b.read()) as i32) })
+        'loop_: while (((a.read()) as i32) != 0) && ({ (a.read()) as i32 } == { (b.read()) as i32 })
         {
             a.prefix_inc();
             b.prefix_inc();
         }
-        return ({ (((a.read()) as u8) as i32) } - { (((b.read()) as u8) as i32) });
+        return { ((a.read()) as u8) as i32 } - { ((b.read()) as u8) as i32 };
     }
 }
 impl std_shared_ptr_unsigned_long_ {
     pub fn constructor_3_1(this: Ptr<Self>, mut p: Ptr<u64>) {
         field!(this, pointer_).write((p).clone());
-        field!(this, block_).write(
-            ({
-                std_shared_ptr_unsigned_long_::__new_block_39_unsigned_long((p).clone(), FalseType)
-            }),
-        );
-        ({
+        field!(this, block_).write({
+            std_shared_ptr_unsigned_long_::__new_block_39_unsigned_long((p).clone(), FalseType)
+        });
+        {
             std_shared_ptr_unsigned_long_::__share_this_43_unsigned_long(
                 LvalueRef::bind(this.clone()),
                 (p).clone(),
             )
-        });
+        };
     }
 }
 #[derive(TypeTraits)]
@@ -256,7 +252,7 @@ impl std_shared_ptr_unsigned_long_ {
         let this = this.as_pointer();
         {
             temporary!(__tmp_0: Value<std_shared_ptr_unsigned_long_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            ({
+            {
                 std_shared_ptr_unsigned_long_::swap(
                     LvalueRef::bind(temporary!(
                         __tmp_0,
@@ -267,13 +263,13 @@ impl std_shared_ptr_unsigned_long_ {
                     )),
                     LvalueRef::bind((this).clone()),
                 )
-            })
+            }
         };
     }
     fn __new_block_39_unsigned_long(mut p: Ptr<u64>, _a1: FalseType) -> Ptr<std___control_block> {
         let _a1: Value<FalseType> = Rc::new(RefCell::new(_a1));
         const _: () = assert!(true, "!is_void<U>::value");;
-        const _: () = assert!((::std::mem::size_of::<u64>() > 0_usize), "sizeof(U) > 0");;
+        const _: () = assert!(::std::mem::size_of::<u64>() > 0_usize, "sizeof(U) > 0");;
         match ::libcc2rs::catch::<Ptr<std___control_block>>(&["..."], || {
             return ::libcc2rs::Flow::Return(
                 ({
@@ -310,15 +306,17 @@ impl std_shared_ptr_unsigned_long_ {
     }
     fn __share_this_43_unsigned_long(this: LvalueRef<Self>, mut p: Ptr<u64>) {
         let this = this.as_pointer();
-        ({
+        {
             std_shared_ptr_unsigned_long_::__share_42_unsigned_long_struct_std_integral_constant__Bool__false_ ( LvalueRef::bind(this.clone()) , (p ).clone() , FalseType , 0_i64 , )
-        });
+        };
     }
 }
 impl Destructible for std_shared_ptr_unsigned_long_ {
     fn destroy(this: LvalueRef<Self>) {
         let this = this.as_pointer();
-        ({ std___control_block::release(field!(this, block_).cloned()) });
+        {
+            std___control_block::release(field!(this, block_).cloned())
+        };
     }
 }
 #[derive(TypeTraits, CppRecord, Memberwise, MoveAssignable)]
@@ -402,27 +400,31 @@ impl std___control_block {
     }
     pub fn acquire(mut block: Ptr<std___control_block>) {
         if !((block).is_null()) {
-            field!(block, uses).write((field!(block, uses).read() + 1_i64));
+            field!(block, uses).write(field!(block, uses).read() + 1_i64);
         }
     }
     pub fn release(mut block: Ptr<std___control_block>) {
         if !((block).is_null()) {
-            field!(block, uses).write((field!(block, uses).read() - 1_i64));
-            if (field!(block, uses).read() == 0_i64) {
-                ({ std___control_block::dispose_virtual(LvalueRef::bind((block).clone())) });
-                ({ std___control_block::release_weak((block).clone()) });
+            field!(block, uses).write(field!(block, uses).read() - 1_i64);
+            if field!(block, uses).read() == 0_i64 {
+                {
+                    std___control_block::dispose_virtual(LvalueRef::bind((block).clone()))
+                };
+                {
+                    std___control_block::release_weak((block).clone())
+                };
             }
         }
     }
     pub fn acquire_weak(mut block: Ptr<std___control_block>) {
         if !((block).is_null()) {
-            field!(block, weak_uses).write((field!(block, weak_uses).read() + 1_i64));
+            field!(block, weak_uses).write(field!(block, weak_uses).read() + 1_i64);
         }
     }
     pub fn release_weak(mut block: Ptr<std___control_block>) {
         if !((block).is_null()) {
-            field!(block, weak_uses).write((field!(block, weak_uses).read() - 1_i64));
-            if (field!(block, weak_uses).read() == 0_i64) {
+            field!(block, weak_uses).write(field!(block, weak_uses).read() - 1_i64);
+            if field!(block, weak_uses).read() == 0_i64 {
                 {
                     let __p = (block).clone();
                     if !__p.is_null() {
@@ -576,71 +578,71 @@ fn main_0() -> i32 {
         u,
         std_unique_ptr_unsigned_long__std_default_delete_unsigned_long__::constructor_1_1()
     );
-    ({
+    {
         std_unique_ptr_unsigned_long__std_default_delete_unsigned_long__::reset(
             LvalueRef::bind(u.as_pointer()),
-            Ptr::alloc((3_usize as u64)),
+            Ptr::alloc(3_usize as u64),
         )
-    });
+    };
     printf!(
         b"%zu ",
-        (({
+        ({
             std_unique_ptr_unsigned_long__std_default_delete_unsigned_long__::operator_deref(
                 LvalueRef::bind(u.as_pointer()),
             )
         })
         .as_pointer()
-        .read())
+        .read()
     );
     let mut p: Ptr<usize> = Ptr::alloc(4_usize);
-    ({
+    {
         std_unique_ptr_unsigned_long__std_default_delete_unsigned_long__::reset(
             LvalueRef::bind(u.as_pointer()),
             (p).reinterpret_cast::<u64>(),
         )
-    });
+    };
     printf!(
         b"%zu ",
-        (({
+        ({
             std_unique_ptr_unsigned_long__std_default_delete_unsigned_long__::operator_deref(
                 LvalueRef::bind(u.as_pointer()),
             )
         })
         .as_pointer()
-        .read())
+        .read()
     );
     object!(
         v,
         std_unique_ptr_unsigned_long__std_default_delete_unsigned_long__::constructor_3_2(
-            Ptr::alloc((5_usize as u64))
+            Ptr::alloc(5_usize as u64)
         )
     );
     printf!(
         b"%zu ",
-        (({
+        ({
             std_unique_ptr_unsigned_long__std_default_delete_unsigned_long__::operator_deref(
                 LvalueRef::bind(v.as_pointer()),
             )
         })
         .as_pointer()
-        .read())
+        .read()
     );
     object!(
         s,
-        std_shared_ptr_unsigned_long_::constructor_3_1(Ptr::alloc((6_usize as u64)))
+        std_shared_ptr_unsigned_long_::constructor_3_1(Ptr::alloc(6_usize as u64))
     );
-    ({
+    {
         std_shared_ptr_unsigned_long_::reset_25_unsigned_long_void(
             LvalueRef::bind(s.as_pointer()),
-            Ptr::alloc((7_usize as u64)),
+            Ptr::alloc(7_usize as u64),
         )
-    });
+    };
     printf!(
         b"%zu %ld\n",
-        (({ std_shared_ptr_unsigned_long_::operator_deref(LvalueRef::bind(s.as_pointer()),) })
+        ({ std_shared_ptr_unsigned_long_::operator_deref(LvalueRef::bind(s.as_pointer()),) })
             .as_pointer()
-            .read()),
-        ({ std_shared_ptr_unsigned_long_::use_count(LvalueRef::bind(s.as_pointer()),) })
+            .read(),
+        { std_shared_ptr_unsigned_long_::use_count(LvalueRef::bind(s.as_pointer()),) }
     );
     let mut r: Ptr<usize> = ({
         std_unique_ptr_unsigned_long__std_default_delete_unsigned_long__::release(LvalueRef::bind(
@@ -648,7 +650,7 @@ fn main_0() -> i32 {
         ))
     })
     .reinterpret_cast::<usize>();
-    printf!(b"%zu\n", (r.read()));
+    printf!(b"%zu\n", r.read());
     r.delete();
     0
 }

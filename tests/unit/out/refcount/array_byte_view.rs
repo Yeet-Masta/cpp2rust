@@ -19,14 +19,14 @@ fn main_0() -> i32 {
     elem!(b, 16).write(77_i8);
     {
         let mut __tmp_0 = { (x.decay().offset(0).decay().offset(1)).to_any() };
-        (__tmp_0).memset((0) as u8, (8_usize));
-        ((__tmp_0).clone())
+        (__tmp_0).memset((0) as u8, 8_usize);
+        (__tmp_0).clone()
     };
     let mut u: Ptr<u32> = (x.decay()).reinterpret_cast::<u32>();
     printf!(
         b"%d %u\n",
         (*x.borrow())[(1) as usize][(1) as usize],
-        (elem!(u, 5).read())
+        elem!(u, 5).read()
     );
     0
 }

@@ -21,20 +21,20 @@ impl Outer {
     pub fn constructor_3(this: Ptr<Self>, _a0: RvalueRef<Outer>) {
         let _a0 = _a0.as_pointer();
         CxxVector::construct(
-            (field_ptr!(this, values)),
+            field_ptr!(this, values),
             ((field_ptr!(_a0, values)).bind_rvalue(),),
         );
     }
     pub fn constructor_1(this: Ptr<Self>) {
-        CxxVector::construct((field_ptr!(this, values)), ());
+        CxxVector::construct(field_ptr!(this, values), ());
     }
 }
 pub fn make_0(__return: Ptr<Outer>) {
     {
         CxxVector::construct(
-            (field_ptr!(__return.clone(), values)),
+            field_ptr!(__return.clone(), values),
             (((Rc::new(RefCell::new(CxxInitializerList::new(
-                ((Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 3, 4])))).decay()),
+                (Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 3, 4])))).decay(),
                 4,
             ))))
             .as_pointer())
@@ -55,7 +55,7 @@ pub struct H {
 impl H {
     pub fn constructor_1(this: Ptr<Self>, values: LvalueRef<Const<CxxVector<i32>>>) {
         let values = values.const_cast();
-        field!(this, last).write((({ (*values.upgrade().deref()).element((3_usize)) }).read()));
+        field!(this, last).write(({ (*values.upgrade().deref()).element(3_usize) }).read());
     }
 }
 pub fn main() {
@@ -63,14 +63,14 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    object!(h, (H), |h| {
+    object!(h, H, |h| {
         temporary!(__tmp_1: Value<Outer > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         H::constructor_1(
             h.clone(),
             LvalueRef::bind(
-                (match temporary!(__tmp_1, ({ make_0(__tmp_1.as_pointer(),) })) {
+                match temporary!(__tmp_1, { make_0(__tmp_1.as_pointer(),) }) {
                     __tmp_0 => field_ptr!(__tmp_0, values),
-                }),
+                },
             ),
         )
     });

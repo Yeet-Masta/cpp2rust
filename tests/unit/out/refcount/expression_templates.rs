@@ -69,9 +69,9 @@ impl V {
         field!(this, x).write((0..2).map(|_| 0_f64).collect::<Box<[f64]>>());
         {
             let mut i: i32 = 0;
-            'loop_: while (i < 2) {
+            'loop_: while i < 2 {
                 'for_body: {
-                    let __rhs = ({
+                    let __rhs = {
                         Add_V__V_::at(
                             LvalueRef::bind(
                                 ({ Expr_Add_V__V__::self_(LvalueRef::bind((e).clone())) })
@@ -79,7 +79,7 @@ impl V {
                             ),
                             i,
                         )
-                    });
+                    };
                     array_elem!(this, x, i).write(__rhs);
                 }
                 i.prefix_inc();
@@ -94,9 +94,9 @@ impl V {
         field!(this, x).write((0..2).map(|_| 0_f64).collect::<Box<[f64]>>());
         {
             let mut i: i32 = 0;
-            'loop_: while (i < 2) {
+            'loop_: while i < 2 {
                 'for_body: {
-                    let __rhs = ({
+                    let __rhs = {
                         Add_Add_V__V___V_::at(
                             LvalueRef::bind(
                                 ({ Expr_Add_Add_V__V___V__::self_(LvalueRef::bind((e).clone())) })
@@ -104,7 +104,7 @@ impl V {
                             ),
                             i,
                         )
-                    });
+                    };
                     array_elem!(this, x, i).write(__rhs);
                 }
                 i.prefix_inc();
@@ -119,9 +119,9 @@ impl V {
         field!(this, x).write((0..2).map(|_| 0_f64).collect::<Box<[f64]>>());
         {
             let mut i: i32 = 0;
-            'loop_: while (i < 2) {
+            'loop_: while i < 2 {
                 'for_body: {
-                    let __rhs = ({
+                    let __rhs = {
                         Add_V__Add_V__V__::at(
                             LvalueRef::bind(
                                 ({ Expr_Add_V__Add_V__V___::self_(LvalueRef::bind((e).clone())) })
@@ -129,7 +129,7 @@ impl V {
                             ),
                             i,
                         )
-                    });
+                    };
                     array_elem!(this, x, i).write(__rhs);
                 }
                 i.prefix_inc();
@@ -158,7 +158,7 @@ impl V {
     }
     pub fn at(this: LvalueRef<Const<Self>>, mut i: i32) -> f64 {
         let this = this.const_cast();
-        return (array_elem!(this, x, i).read());
+        return array_elem!(this, x, i).read();
     }
 }
 #[derive(TypeTraits)]
@@ -187,9 +187,9 @@ impl Add_V__V_ {
     }
     pub fn at(this: LvalueRef<Const<Self>>, mut i: i32) -> f64 {
         let this = this.const_cast();
-        return ({ ({ V::at(LvalueRef::bind((field!(this, l).cloned()).clone()), i) }) } + {
-            ({ V::at(LvalueRef::bind((field!(this, r).cloned()).clone()), i) })
-        });
+        return { { V::at(LvalueRef::bind((field!(this, l).cloned()).clone()), i) } } + {
+            { V::at(LvalueRef::bind((field!(this, r).cloned()).clone()), i) }
+        };
     }
 }
 #[derive(TypeTraits)]
@@ -218,8 +218,9 @@ impl Add_Add_V__V___V_ {
     }
     pub fn at(this: LvalueRef<Const<Self>>, mut i: i32) -> f64 {
         let this = this.const_cast();
-        return ({ ({ Add_V__V_::at(LvalueRef::bind((field!(this, l).cloned()).clone()), i) }) }
-            + { ({ V::at(LvalueRef::bind((field!(this, r).cloned()).clone()), i) }) });
+        return { { Add_V__V_::at(LvalueRef::bind((field!(this, l).cloned()).clone()), i) } } + {
+            { V::at(LvalueRef::bind((field!(this, r).cloned()).clone()), i) }
+        };
     }
 }
 #[derive(TypeTraits)]
@@ -248,9 +249,9 @@ impl Add_V__Add_V__V__ {
     }
     pub fn at(this: LvalueRef<Const<Self>>, mut i: i32) -> f64 {
         let this = this.const_cast();
-        return ({ ({ V::at(LvalueRef::bind((field!(this, l).cloned()).clone()), i) }) } + {
-            ({ Add_V__V_::at(LvalueRef::bind((field!(this, r).cloned()).clone()), i) })
-        });
+        return { { V::at(LvalueRef::bind((field!(this, l).cloned()).clone()), i) } } + {
+            { Add_V__V_::at(LvalueRef::bind((field!(this, r).cloned()).clone()), i) }
+        };
     }
 }
 pub fn operator_add_0(l: LvalueRef<Const<Expr_V_>>, r: LvalueRef<Const<Expr_V_>>) -> Add_V__V_ {
@@ -309,117 +310,95 @@ pub fn main() {
 fn main_0() -> i32 {
     object!(a, V::constructor_1(1_f64, 2_f64));
     object!(b, V::constructor_1(3_f64, 4_f64));
-    object!(c, (V), |c| {
+    object!(c, V, |c| {
         temporary!(__tmp_1: Value<Add_V__V_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         V::constructor_2_1(
             c.clone(),
             LvalueRef::bind(
-                (match temporary!(
-                    __tmp_1 = Rc::new(RefCell::new(
-                        ({
-                            operator_add_0(
-                                LvalueRef::bind(field_ptr!(a.as_pointer(), __base)),
-                                LvalueRef::bind(field_ptr!(b.as_pointer(), __base)),
-                            )
-                        })
-                    ))
+                match temporary!(
+                    __tmp_1 = Rc::new(RefCell::new({
+                        operator_add_0(
+                            LvalueRef::bind(field_ptr!(a.as_pointer(), __base)),
+                            LvalueRef::bind(field_ptr!(b.as_pointer(), __base)),
+                        )
+                    }))
                 ) {
                     __tmp_0 => field_ptr!(__tmp_0, __base),
-                }),
+                },
             ),
         )
     });
     printf!(
         b"%g %g\n",
-        (array_elem!(c.as_pointer(), x, 0).read()),
-        (array_elem!(c.as_pointer(), x, 1).read())
+        array_elem!(c.as_pointer(), x, 0).read(),
+        array_elem!(c.as_pointer(), x, 1).read()
     );
-    object!(d, (V), |d| {
+    object!(d, V, |d| {
         temporary!(__tmp_5: Value<Add_V__V_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_3: Value<Add_Add_V__V___V_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         V::constructor_2_2(
             d.clone(),
             LvalueRef::bind(
-                (match temporary!(
-                    __tmp_3 = Rc::new(RefCell::new(
-                        ({
-                            operator_add_1(
-                                LvalueRef::bind(
-                                    (match temporary!(
-                                        __tmp_5 = Rc::new(RefCell::new(
-                                            ({
-                                                operator_add_0(
-                                                    LvalueRef::bind(field_ptr!(
-                                                        a.as_pointer(),
-                                                        __base
-                                                    )),
-                                                    LvalueRef::bind(field_ptr!(
-                                                        b.as_pointer(),
-                                                        __base
-                                                    )),
-                                                )
-                                            })
-                                        ))
-                                    ) {
-                                        __tmp_4 => field_ptr!(__tmp_4, __base),
-                                    }),
-                                ),
-                                LvalueRef::bind(field_ptr!(c.as_pointer(), __base)),
-                            )
-                        })
-                    ))
+                match temporary!(
+                    __tmp_3 = Rc::new(RefCell::new({
+                        operator_add_1(
+                            LvalueRef::bind(
+                                match temporary!(
+                                    __tmp_5 = Rc::new(RefCell::new({
+                                        operator_add_0(
+                                            LvalueRef::bind(field_ptr!(a.as_pointer(), __base)),
+                                            LvalueRef::bind(field_ptr!(b.as_pointer(), __base)),
+                                        )
+                                    }))
+                                ) {
+                                    __tmp_4 => field_ptr!(__tmp_4, __base),
+                                },
+                            ),
+                            LvalueRef::bind(field_ptr!(c.as_pointer(), __base)),
+                        )
+                    }))
                 ) {
                     __tmp_2 => field_ptr!(__tmp_2, __base),
-                }),
+                },
             ),
         )
     });
     printf!(
         b"%g %g\n",
-        (array_elem!(d.as_pointer(), x, 0).read()),
-        (array_elem!(d.as_pointer(), x, 1).read())
+        array_elem!(d.as_pointer(), x, 0).read(),
+        array_elem!(d.as_pointer(), x, 1).read()
     );
-    object!(e, (V), |e| {
+    object!(e, V, |e| {
         temporary!(__tmp_9: Value<Add_V__V_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_7: Value<Add_V__Add_V__V__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         V::constructor_2_3(
             e.clone(),
             LvalueRef::bind(
-                (match temporary!(
-                    __tmp_7 = Rc::new(RefCell::new(
-                        ({
-                            operator_add_2(
-                                LvalueRef::bind(field_ptr!(a.as_pointer(), __base)),
-                                LvalueRef::bind(
-                                    (match temporary!(
-                                        __tmp_9 = Rc::new(RefCell::new(
-                                            ({
-                                                operator_add_0(
-                                                    LvalueRef::bind(field_ptr!(
-                                                        b.as_pointer(),
-                                                        __base
-                                                    )),
-                                                    LvalueRef::bind(field_ptr!(
-                                                        c.as_pointer(),
-                                                        __base
-                                                    )),
-                                                )
-                                            })
-                                        ))
-                                    ) {
-                                        __tmp_8 => field_ptr!(__tmp_8, __base),
-                                    }),
-                                ),
-                            )
-                        })
-                    ))
+                match temporary!(
+                    __tmp_7 = Rc::new(RefCell::new({
+                        operator_add_2(
+                            LvalueRef::bind(field_ptr!(a.as_pointer(), __base)),
+                            LvalueRef::bind(
+                                match temporary!(
+                                    __tmp_9 = Rc::new(RefCell::new({
+                                        operator_add_0(
+                                            LvalueRef::bind(field_ptr!(b.as_pointer(), __base)),
+                                            LvalueRef::bind(field_ptr!(c.as_pointer(), __base)),
+                                        )
+                                    }))
+                                ) {
+                                    __tmp_8 => field_ptr!(__tmp_8, __base),
+                                },
+                            ),
+                        )
+                    }))
                 ) {
                     __tmp_6 => field_ptr!(__tmp_6, __base),
-                }),
+                },
             ),
         )
     });
-    printf!(b"%g\n", ({ V::at(LvalueRef::bind(e.as_pointer()), 1,) }));
+    printf!(b"%g\n", { V::at(LvalueRef::bind(e.as_pointer()), 1,) });
     0
 }
 pub fn __cpp2rust_init_globals() {}

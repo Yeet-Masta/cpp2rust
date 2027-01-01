@@ -90,8 +90,8 @@ pub unsafe fn operator_eq_0(
     _a0: LvalueRef<Const<std_from_chars_result>>,
     _a1: LvalueRef<Const<std_from_chars_result>>,
 ) -> bool {
-    let _a0 = (_a0.as_ptr() as *const std_from_chars_result);
-    let _a1 = (_a1.as_ptr() as *const std_from_chars_result);
+    let _a0 = _a0.as_ptr() as *const std_from_chars_result;
+    let _a1 = _a1.as_ptr() as *const std_from_chars_result;
     return (((*_a0).ptr) == ((*_a1).ptr)) && (((*_a0).ec) == ((*_a1).ec));
 }
 #[repr(C)]
@@ -107,23 +107,23 @@ pub unsafe fn __charconv_digit_1(mut c: libc::c_char, mut base: i32) -> i32 {
     let mut digit: i32 = if ((c as i32) >= (('0' as libc::c_char) as i32))
         && ((c as i32) <= (('9' as libc::c_char) as i32))
     {
-        ((c as i32) - (('0' as libc::c_char) as i32))
+        (c as i32) - (('0' as libc::c_char) as i32)
     } else {
         if ((c as i32) >= (('a' as libc::c_char) as i32))
             && ((c as i32) <= (('z' as libc::c_char) as i32))
         {
-            (((c as i32) - (('a' as libc::c_char) as i32)) + (10))
+            ((c as i32) - (('a' as libc::c_char) as i32)) + (10)
         } else {
             if ((c as i32) >= (('A' as libc::c_char) as i32))
                 && ((c as i32) <= (('Z' as libc::c_char) as i32))
             {
-                (((c as i32) - (('A' as libc::c_char) as i32)) + (10))
+                ((c as i32) - (('A' as libc::c_char) as i32)) + (10)
             } else {
                 base
             }
         }
     };
-    return if ((digit) < (base)) { digit } else { -1_i32 };
+    return if (digit) < (base) { digit } else { -1_i32 };
 }
 pub unsafe fn from_chars_2(
     mut first: *const libc::c_char,
@@ -131,7 +131,7 @@ pub unsafe fn from_chars_2(
     value: LvalueRef<i32>,
     mut base: i32,
 ) -> std_from_chars_result {
-    let value = (value.as_ptr() as *mut i32);
+    let value = value.as_ptr() as *mut i32;
     let mut p: *const libc::c_char = first;
     let mut negative: bool = false;
     {
@@ -143,38 +143,27 @@ pub unsafe fn from_chars_2(
     let mut digits: *const libc::c_char = p;
     let mut result: i32 = 0;
     let mut overflow: bool = false;
-    'loop_: while ((p) != (last)) {
+    'loop_: while (p) != (last) {
         'for_body: {
-            let mut digit: i32 = __charconv_digit_1((*p), base);
-            if ((digit) < (0)) {
+            let mut digit: i32 = __charconv_digit_1(*p, base);
+            if (digit) < (0) {
                 break 'loop_;
             }
             if !(overflow) {
-                overflow = ::libcc2rs::mul_overflow_unsafe(
-                    result,
-                    (base as i32),
-                    (&mut result as *mut i32),
-                );
+                overflow =
+                    ::libcc2rs::mul_overflow_unsafe(result, base as i32, &mut result as *mut i32);
             }
             if !(overflow) {
                 overflow = if negative {
-                    ::libcc2rs::sub_overflow_unsafe(
-                        result,
-                        (digit as i32),
-                        (&mut result as *mut i32),
-                    )
+                    ::libcc2rs::sub_overflow_unsafe(result, digit as i32, &mut result as *mut i32)
                 } else {
-                    ::libcc2rs::add_overflow_unsafe(
-                        result,
-                        (digit as i32),
-                        (&mut result as *mut i32),
-                    )
+                    ::libcc2rs::add_overflow_unsafe(result, digit as i32, &mut result as *mut i32)
                 };
             }
         }
         p.prefix_inc();
     }
-    if ((p) == (digits)) {
+    if (p) == (digits) {
         return std_from_chars_result {
             ptr: first,
             ec: std_errc_invalid_argument,
@@ -193,9 +182,8 @@ pub unsafe fn __cpp2rust_invoke_memfun_ref_3(
     f: RvalueRef<MemberFunctionPointer<Option<unsafe fn(LvalueRef<Const<M>>) -> i32>>>,
     object: LvalueRef<M>,
 ) -> i32 {
-    let f =
-        (f.as_ptr() as *mut MemberFunctionPointer<Option<unsafe fn(LvalueRef<Const<M>>) -> i32>>);
-    let object = (object.as_ptr() as *mut M);
+    let f = f.as_ptr() as *mut MemberFunctionPointer<Option<unsafe fn(LvalueRef<Const<M>>) -> i32>>;
+    let object = object.as_ptr() as *mut M;
     return (*f).call(LvalueRef::bind(object));
 }
 pub unsafe fn __invoke_4(
@@ -203,10 +191,10 @@ pub unsafe fn __invoke_4(
     f: RvalueRef<FnPtr<fn(*mut std_optional_double_, i32)>>,
     args: RvalueRef<i32>,
 ) {
-    let f = (f.as_ptr() as *mut FnPtr<fn(*mut std_optional_double_, i32)>);
-    let args = (args.as_ptr() as *mut i32);
+    let f = f.as_ptr() as *mut FnPtr<fn(*mut std_optional_double_, i32)>;
+    let args = args.as_ptr() as *mut i32;
     {
-        (*f).call(__return, (*args));
+        (*f).call(__return, *args);
         return;
     }
     panic!("ub: non-void function does not return a value")
@@ -216,10 +204,10 @@ pub unsafe fn __invoke_5(
     f: RvalueRef<FnPtr<fn(*mut Vec<libc::c_char>, f64)>>,
     args: RvalueRef<f64>,
 ) {
-    let f = (f.as_ptr() as *mut FnPtr<fn(*mut Vec<libc::c_char>, f64)>);
-    let args = (args.as_ptr() as *mut f64);
+    let f = f.as_ptr() as *mut FnPtr<fn(*mut Vec<libc::c_char>, f64)>;
+    let args = args.as_ptr() as *mut f64;
     {
-        (*f).call(__return, (*args));
+        (*f).call(__return, *args);
         return;
     }
     panic!("ub: non-void function does not return a value")
@@ -228,13 +216,13 @@ pub unsafe fn __invoke_6(
     f: RvalueRef<FnPtr<fn(ParameterObject<std_unique_ptr_int__std_default_delete_int__>) -> i32>>,
     args: RvalueRef<std_unique_ptr_int__std_default_delete_int__>,
 ) -> i32 {
-    let f = (f.as_ptr()
-        as *mut FnPtr<fn(ParameterObject<std_unique_ptr_int__std_default_delete_int__>) -> i32>);
-    let args = (args.as_ptr() as *mut std_unique_ptr_int__std_default_delete_int__);
+    let f = f.as_ptr()
+        as *mut FnPtr<fn(ParameterObject<std_unique_ptr_int__std_default_delete_int__>) -> i32>;
+    let args = args.as_ptr() as *mut std_unique_ptr_int__std_default_delete_int__;
     {
         return {
             temporary!(__tmp_0: std_unique_ptr_int__std_default_delete_int__ = ZeroInitialization::zero_init());
-            ({
+            {
                 temporary!(
                     __tmp_0,
                     std_unique_ptr_int__std_default_delete_int__::constructor_6(
@@ -243,7 +231,7 @@ pub unsafe fn __invoke_6(
                     )
                 );
                 (*f).call(ParameterObject::bind(&mut __tmp_0))
-            })
+            }
         };
     }
     panic!("ub: non-void function does not return a value")
@@ -253,10 +241,10 @@ pub unsafe fn __invoke_7(
     f: RvalueRef<FnPtr<fn(*mut Pinned, i32)>>,
     args: LvalueRef<i32>,
 ) {
-    let f = (f.as_ptr() as *mut FnPtr<fn(*mut Pinned, i32)>);
-    let args = (args.as_ptr() as *mut i32);
+    let f = f.as_ptr() as *mut FnPtr<fn(*mut Pinned, i32)>;
+    let args = args.as_ptr() as *mut i32;
     {
-        (*f).call(__return, (*args));
+        (*f).call(__return, *args);
         return;
     }
     panic!("ub: non-void function does not return a value")
@@ -265,9 +253,8 @@ pub unsafe fn __invoke_8(
     f: RvalueRef<MemberFunctionPointer<Option<unsafe fn(LvalueRef<Const<M>>) -> i32>>>,
     args: LvalueRef<M>,
 ) -> i32 {
-    let f =
-        (f.as_ptr() as *mut MemberFunctionPointer<Option<unsafe fn(LvalueRef<Const<M>>) -> i32>>);
-    let args = (args.as_ptr() as *mut M);
+    let f = f.as_ptr() as *mut MemberFunctionPointer<Option<unsafe fn(LvalueRef<Const<M>>) -> i32>>;
+    let args = args.as_ptr() as *mut M;
     {
         {
             return __cpp2rust_invoke_memfun_ref_3(RvalueRef::bind(f), LvalueRef::bind(args));
@@ -279,8 +266,8 @@ pub unsafe fn __invoke_9(
     f: RvalueRef<FnPtr<fn(LvalueRef<Const<M>>) -> i32>>,
     args: LvalueRef<M>,
 ) -> i32 {
-    let f = (f.as_ptr() as *mut FnPtr<fn(LvalueRef<Const<M>>) -> i32>);
-    let args = (args.as_ptr() as *mut M);
+    let f = f.as_ptr() as *mut FnPtr<fn(LvalueRef<Const<M>>) -> i32>;
+    let args = args.as_ptr() as *mut M;
     {
         return (*f).call(LvalueRef::bind(args));
     }
@@ -296,12 +283,9 @@ pub struct std_default_delete_int_ {
 }
 impl std_default_delete_int_ {
     pub unsafe fn operator_call(this: LvalueRef<Const<Self>>, mut p: *mut i32) {
-        let this = (this.as_ptr() as *const std_default_delete_int_);
+        let this = this.as_ptr() as *const std_default_delete_int_;
         const _: () = assert!(true, "!is_void<T>::value");;
-        const _: () = assert!(
-            ((::std::mem::size_of::<i32>()) > (0_usize)),
-            "sizeof(T) > 0"
-        );;
+        const _: () = assert!((::std::mem::size_of::<i32>()) > (0_usize), "sizeof(T) > 0");;
         {
             let __p = p;
             if !__p.is_null() {
@@ -318,7 +302,7 @@ impl std___unique_ptr_data_int_ptr__std_default_delete_int___true_ {
         mut _a2: TrueType,
     ) {
         let _a1 =
-            (_a1.as_ptr() as *mut std___unique_ptr_data_int_ptr__std_default_delete_int___true_);
+            _a1.as_ptr() as *mut std___unique_ptr_data_int_ptr__std_default_delete_int___true_;
         (&raw mut (*this).pointer_).write(p);
     }
 }
@@ -336,7 +320,7 @@ impl std___unique_ptr_data_int_ptr__std_default_delete_int___true_ {
     }
     pub unsafe fn __destroy(this: LvalueRef<Self>, mut p: *mut i32) {
         let this =
-            (this.as_ptr() as *mut std___unique_ptr_data_int_ptr__std_default_delete_int___true_);
+            this.as_ptr() as *mut std___unique_ptr_data_int_ptr__std_default_delete_int___true_;
         let mut deleter: std_default_delete_int_ = <std_default_delete_int_>::default();
         std_default_delete_int_::operator_call(LvalueRef::bind(&raw const deleter), p);
     }
@@ -362,7 +346,7 @@ impl std_unique_ptr_int__std_default_delete_int__ {
         this: *mut Self,
         other: RvalueRef<std_unique_ptr_int__std_default_delete_int__>,
     ) {
-        let other = (other.as_ptr() as *mut std_unique_ptr_int__std_default_delete_int__);
+        let other = other.as_ptr() as *mut std_unique_ptr_int__std_default_delete_int__;
         std___unique_ptr_data_int_ptr__std_default_delete_int___true_::constructor_4_1(
             &raw mut (*this).data_,
             std_unique_ptr_int__std_default_delete_int__::release(LvalueRef::bind(
@@ -373,11 +357,11 @@ impl std_unique_ptr_int__std_default_delete_int__ {
         );
     }
     pub unsafe fn operator_deref(this: LvalueRef<Const<Self>>) -> LvalueRef<i32> {
-        let this = (this.as_ptr() as *const std_unique_ptr_int__std_default_delete_int__);
+        let this = this.as_ptr() as *const std_unique_ptr_int__std_default_delete_int__;
         return LvalueRef::bind(&mut (*(*this).data_.pointer_));
     }
     pub unsafe fn release(this: LvalueRef<Self>) -> *mut i32 {
-        let this = (this.as_ptr() as *mut std_unique_ptr_int__std_default_delete_int__);
+        let this = this.as_ptr() as *mut std_unique_ptr_int__std_default_delete_int__;
         let mut p: *mut i32 = (*this).data_.pointer_;
         (*this).data_.pointer_ = std::ptr::null_mut();
         return p;
@@ -385,15 +369,15 @@ impl std_unique_ptr_int__std_default_delete_int__ {
 }
 impl Destructible for std_unique_ptr_int__std_default_delete_int__ {
     unsafe fn destroy(this: LvalueRef<Self>) {
-        let this = (this.as_ptr() as *mut std_unique_ptr_int__std_default_delete_int__);
+        let this = this.as_ptr() as *mut std_unique_ptr_int__std_default_delete_int__;
         if !(((*this).data_.pointer_).is_null()) {
-            ({
+            {
                 let _p: *mut i32 = (*this).data_.pointer_;
                 std___unique_ptr_data_int_ptr__std_default_delete_int___true_::__destroy(
                     LvalueRef::bind(&raw mut (*this).data_),
                     _p,
                 )
-            });
+            };
         }
         (*this).data_.pointer_ = std::ptr::null_mut();
     }
@@ -402,10 +386,10 @@ pub unsafe fn make_unique_10(
     __return: *mut std_unique_ptr_int__std_default_delete_int__,
     args: RvalueRef<i32>,
 ) {
-    let args = (args.as_ptr() as *mut i32);
+    let args = args.as_ptr() as *mut i32;
     std_unique_ptr_int__std_default_delete_int__::constructor_3_1(
         __return,
-        (Box::leak(Box::new((*args))) as *mut i32),
+        Box::leak(Box::new(*args)) as *mut i32,
     );
     return;
 }
@@ -432,8 +416,8 @@ pub static mut nullopt_11: libcc2rs::LazyStatic<std_nullopt_t> =
     });
 impl std_optional_int_ {
     pub unsafe fn constructor_6_1(this: *mut Self, value: RvalueRef<i32>) {
-        let value = (value.as_ptr() as *mut i32);
-        (&raw mut (*this).value_).write((Box::leak(Box::new((*value))) as *mut i32));
+        let value = value.as_ptr() as *mut i32;
+        (&raw mut (*this).value_).write(Box::leak(Box::new(*value)) as *mut i32);
     }
 }
 impl std_optional_int_ {
@@ -445,17 +429,13 @@ impl std_optional_int_ {
         >,
         value: RvalueRef<std_unique_ptr_int__std_default_delete_int__>,
     ) {
-        let f = (f.as_ptr()
-            as *mut FnPtr<
-                fn(ParameterObject<std_unique_ptr_int__std_default_delete_int__>) -> i32,
-            >);
-        let value = (value.as_ptr() as *mut std_unique_ptr_int__std_default_delete_int__);
-        (&raw mut (*this).value_).write(
-            (Box::leak(Box::new(__invoke_6(
-                RvalueRef::bind(f),
-                RvalueRef::bind(value),
-            ))) as *mut i32),
-        );
+        let f = f.as_ptr()
+            as *mut FnPtr<fn(ParameterObject<std_unique_ptr_int__std_default_delete_int__>) -> i32>;
+        let value = value.as_ptr() as *mut std_unique_ptr_int__std_default_delete_int__;
+        (&raw mut (*this).value_).write(Box::leak(Box::new(__invoke_6(
+            RvalueRef::bind(f),
+            RvalueRef::bind(value),
+        ))) as *mut i32);
     }
 }
 impl std_optional_int_ {
@@ -465,15 +445,13 @@ impl std_optional_int_ {
         f: RvalueRef<MemberFunctionPointer<Option<unsafe fn(LvalueRef<Const<M>>) -> i32>>>,
         value: LvalueRef<M>,
     ) {
-        let f = (f.as_ptr()
-            as *mut MemberFunctionPointer<Option<unsafe fn(LvalueRef<Const<M>>) -> i32>>);
-        let value = (value.as_ptr() as *mut M);
-        (&raw mut (*this).value_).write(
-            (Box::leak(Box::new(__invoke_8(
-                RvalueRef::bind(f),
-                LvalueRef::bind(value),
-            ))) as *mut i32),
-        );
+        let f =
+            f.as_ptr() as *mut MemberFunctionPointer<Option<unsafe fn(LvalueRef<Const<M>>) -> i32>>;
+        let value = value.as_ptr() as *mut M;
+        (&raw mut (*this).value_).write(Box::leak(Box::new(__invoke_8(
+            RvalueRef::bind(f),
+            LvalueRef::bind(value),
+        ))) as *mut i32);
     }
 }
 impl std_optional_int_ {
@@ -483,14 +461,12 @@ impl std_optional_int_ {
         f: RvalueRef<FnPtr<fn(LvalueRef<Const<M>>) -> i32>>,
         value: LvalueRef<M>,
     ) {
-        let f = (f.as_ptr() as *mut FnPtr<fn(LvalueRef<Const<M>>) -> i32>);
-        let value = (value.as_ptr() as *mut M);
-        (&raw mut (*this).value_).write(
-            (Box::leak(Box::new(__invoke_9(
-                RvalueRef::bind(f),
-                LvalueRef::bind(value),
-            ))) as *mut i32),
-        );
+        let f = f.as_ptr() as *mut FnPtr<fn(LvalueRef<Const<M>>) -> i32>;
+        let value = value.as_ptr() as *mut M;
+        (&raw mut (*this).value_).write(Box::leak(Box::new(__invoke_9(
+            RvalueRef::bind(f),
+            LvalueRef::bind(value),
+        ))) as *mut i32);
     }
 }
 #[repr(C)]
@@ -518,27 +494,27 @@ impl std_optional_int_ {
         (&raw mut (*this).value_).write(std::ptr::null_mut());
     }
     pub unsafe fn constructor_5(this: *mut Self, other: RvalueRef<std_optional_int_>) {
-        let other = (other.as_ptr() as *mut std_optional_int_);
+        let other = other.as_ptr() as *mut std_optional_int_;
         (&raw mut (*this).value_).write(std::ptr::null_mut());
         if !(((*other).value_).is_null()) {
-            (*this).value_ = (Box::leak(Box::new((*(*other).value_))) as *mut i32);
+            (*this).value_ = Box::leak(Box::new(*(*other).value_)) as *mut i32;
         }
     }
     pub unsafe fn operator_deref_26(this: LvalueRef<Self>) -> LvalueRef<i32> {
-        let this = (this.as_ptr() as *mut std_optional_int_);
+        let this = this.as_ptr() as *mut std_optional_int_;
         return LvalueRef::bind(&mut (*(*this).value_));
     }
     pub unsafe fn operator_deref_27(this: RvalueRef<Self>) -> RvalueRef<i32> {
-        let this = (this.as_ptr() as *mut std_optional_int_);
+        let this = this.as_ptr() as *mut std_optional_int_;
         return RvalueRef::bind(&mut (*(*this).value_));
     }
     pub unsafe fn value_33(this: RvalueRef<Self>) -> RvalueRef<i32> {
-        let this = (this.as_ptr() as *mut std_optional_int_);
+        let this = this.as_ptr() as *mut std_optional_int_;
         std_optional_int_::check(LvalueRef::bind((this).cast_const()));
         return RvalueRef::bind(&mut (*(*this).value_));
     }
     unsafe fn check(this: LvalueRef<Const<Self>>) {
-        let this = (this.as_ptr() as *const std_optional_int_);
+        let this = this.as_ptr() as *const std_optional_int_;
         if ((*this).value_).is_null() {
             std::process::abort();
         }
@@ -548,8 +524,8 @@ impl std_optional_int_ {
         __return: *mut std_optional_Pinned_,
         f: RvalueRef<FnPtr<fn(*mut Pinned, i32)>>,
     ) {
-        let this = (this.as_ptr() as *mut std_optional_int_);
-        let f = (f.as_ptr() as *mut FnPtr<fn(*mut Pinned, i32)>);
+        let this = this.as_ptr() as *mut std_optional_int_;
+        let f = f.as_ptr() as *mut FnPtr<fn(*mut Pinned, i32)>;
         if !(((*this).value_).is_null()) {
             std_optional_Pinned_::constructor_11_1(
                 __return,
@@ -567,8 +543,8 @@ impl std_optional_int_ {
         __return: *mut std_optional_double_,
         f: RvalueRef<FnPtr<fn(*mut std_optional_double_, i32)>>,
     ) {
-        let this = (this.as_ptr() as *mut std_optional_int_);
-        let f = (f.as_ptr() as *mut FnPtr<fn(*mut std_optional_double_, i32)>);
+        let this = this.as_ptr() as *mut std_optional_int_;
+        let f = f.as_ptr() as *mut FnPtr<fn(*mut std_optional_double_, i32)>;
         const _: () = assert!(
             true,
             "cpp2rust_is_optional<__remove_cvref_t<Result>>::value"
@@ -589,8 +565,8 @@ impl std_optional_int_ {
         __return: *mut std_optional_int_,
         f: RvalueRef<FnPtr<fn(*mut std_optional_int_)>>,
     ) {
-        let this = (this.as_ptr() as *mut std_optional_int_);
-        let f = (f.as_ptr() as *mut FnPtr<fn(*mut std_optional_int_)>);
+        let this = this.as_ptr() as *mut std_optional_int_;
+        let f = f.as_ptr() as *mut FnPtr<fn(*mut std_optional_int_)>;
         if !(((*this).value_).is_null()) {
             std_optional_int_::constructor_5(__return, RvalueRef::bind(&mut (*this)));
             return;
@@ -601,7 +577,7 @@ impl std_optional_int_ {
 }
 impl Destructible for std_optional_int_ {
     unsafe fn destroy(this: LvalueRef<Self>) {
-        let this = (this.as_ptr() as *mut std_optional_int_);
+        let this = this.as_ptr() as *mut std_optional_int_;
         {
             let __p = (*this).value_;
             if !__p.is_null() {
@@ -621,8 +597,8 @@ impl Default for std_optional_int_ {
 }
 impl std_optional_double_ {
     pub unsafe fn constructor_6_1(this: *mut Self, value: RvalueRef<f64>) {
-        let value = (value.as_ptr() as *mut f64);
-        (&raw mut (*this).value_).write((Box::leak(Box::new((*value))) as *mut f64));
+        let value = value.as_ptr() as *mut f64;
+        (&raw mut (*this).value_).write(Box::leak(Box::new(*value)) as *mut f64);
     }
 }
 #[repr(C)]
@@ -654,8 +630,8 @@ impl std_optional_double_ {
         __return: *mut std_optional_std_basic_string_char__std_char_traits_char___std_allocator_char___,
         f: RvalueRef<FnPtr<fn(*mut Vec<libc::c_char>, f64)>>,
     ) {
-        let this = (this.as_ptr() as *mut std_optional_double_);
-        let f = (f.as_ptr() as *mut FnPtr<fn(*mut Vec<libc::c_char>, f64)>);
+        let this = this.as_ptr() as *mut std_optional_double_;
+        let f = f.as_ptr() as *mut FnPtr<fn(*mut Vec<libc::c_char>, f64)>;
         if !(((*this).value_).is_null()) {
             std_optional_std_basic_string_char__std_char_traits_char___std_allocator_char___::constructor_11_1(__return, <std_optional_std_basic_string_char___cpp2rust_invoke_t >::default() , RvalueRef::bind(f ), RvalueRef::bind(& mut ( * ( * this ) . value_ ) )) ;
             return;
@@ -666,7 +642,7 @@ impl std_optional_double_ {
 }
 impl Destructible for std_optional_double_ {
     unsafe fn destroy(this: LvalueRef<Self>) {
-        let this = (this.as_ptr() as *mut std_optional_double_);
+        let this = this.as_ptr() as *mut std_optional_double_;
         {
             let __p = (*this).value_;
             if !__p.is_null() {
@@ -686,16 +662,14 @@ impl Default for std_optional_double_ {
 }
 impl std_optional_std_basic_string_char__std_char_traits_char___std_allocator_char___ {
     pub unsafe fn constructor_6_2(this: *mut Self, value: *const [libc::c_char; 5]) {
-        (&raw mut (*this).value_).write(
-            (Box::leak(Box::new({
-                let mut __tmp_1 = { (*value).as_ptr() };
-                std::slice::from_raw_parts(
-                    (__tmp_1),
-                    (0..).take_while(|&i| *(__tmp_1).add(i) != 0).count() + 1,
-                )
-                .to_vec()
-            })) as *mut Vec<libc::c_char>),
-        );
+        (&raw mut (*this).value_).write(Box::leak(Box::new({
+            let mut __tmp_1 = { (*value).as_ptr() };
+            std::slice::from_raw_parts(
+                __tmp_1,
+                (0..).take_while(|&i| *(__tmp_1).add(i) != 0).count() + 1,
+            )
+            .to_vec()
+        })) as *mut Vec<libc::c_char>);
     }
 }
 impl std_optional_std_basic_string_char__std_char_traits_char___std_allocator_char___ {
@@ -705,8 +679,8 @@ impl std_optional_std_basic_string_char__std_char_traits_char___std_allocator_ch
         f: RvalueRef<FnPtr<fn(*mut Vec<libc::c_char>, f64)>>,
         value: RvalueRef<f64>,
     ) {
-        let f = (f.as_ptr() as *mut FnPtr<fn(*mut Vec<libc::c_char>, f64)>);
-        let value = (value.as_ptr() as *mut f64);
+        let f = f.as_ptr() as *mut FnPtr<fn(*mut Vec<libc::c_char>, f64)>;
+        let value = value.as_ptr() as *mut f64;
         (&raw mut (*this).value_).write({
             let __p: *mut Vec<libc::c_char> = Box::leak(Box::new(<Vec<libc::c_char>>::zero_init()));
             __invoke_5(__p, RvalueRef::bind(f), RvalueRef::bind(value));
@@ -741,17 +715,17 @@ impl std_optional_std_basic_string_char__std_char_traits_char___std_allocator_ch
             std_optional_std_basic_string_char__std_char_traits_char___std_allocator_char___,
         >,
     ) {
-        let other = (other.as_ptr() as *mut std_optional_std_basic_string_char__std_char_traits_char___std_allocator_char___ );
+        let other =  other.as_ptr() as *mut std_optional_std_basic_string_char__std_char_traits_char___std_allocator_char___  ;
         (&raw mut (*this).value_).write(std::ptr::null_mut());
         if !(((*other).value_).is_null()) {
-            (*this).value_ = (Box::leak(Box::new(std::mem::replace(
-                (&mut (*(*other).value_)),
+            (*this).value_ = Box::leak(Box::new(std::mem::replace(
+                &mut (*(*other).value_),
                 vec![0],
-            ))) as *mut Vec<libc::c_char>);
+            ))) as *mut Vec<libc::c_char>;
         }
     }
     pub unsafe fn operator_deref_26(this: LvalueRef<Self>) -> LvalueRef<Vec<libc::c_char>> {
-        let this = (this.as_ptr() as *mut std_optional_std_basic_string_char__std_char_traits_char___std_allocator_char___ );
+        let this =  this.as_ptr() as *mut std_optional_std_basic_string_char__std_char_traits_char___std_allocator_char___  ;
         return LvalueRef::bind(&mut (*(*this).value_));
     }
     pub unsafe fn or_else_46_class__lambda_at_optional_monadic_cpp_33_27_(
@@ -759,8 +733,8 @@ impl std_optional_std_basic_string_char__std_char_traits_char___std_allocator_ch
         __return: *mut std_optional_std_basic_string_char__std_char_traits_char___std_allocator_char___,
         f: RvalueRef<FnPtr<fn(*mut std_optional_std_basic_string_char__std_char_traits_char___std_allocator_char___ ,)> >,
     ) {
-        let this = (this.as_ptr() as *mut std_optional_std_basic_string_char__std_char_traits_char___std_allocator_char___ );
-        let f = (f.as_ptr() as *mut FnPtr<fn(*mut std_optional_std_basic_string_char__std_char_traits_char___std_allocator_char___ ,)> );
+        let this =  this.as_ptr() as *mut std_optional_std_basic_string_char__std_char_traits_char___std_allocator_char___  ;
+        let f =  f.as_ptr() as *mut FnPtr<fn(*mut std_optional_std_basic_string_char__std_char_traits_char___std_allocator_char___ ,)>  ;
         if !(((*this).value_).is_null()) {
             std_optional_std_basic_string_char__std_char_traits_char___std_allocator_char___::constructor_5(__return, RvalueRef::bind(& mut ( * this ) )) ;
             return;
@@ -773,7 +747,7 @@ impl Destructible
     for std_optional_std_basic_string_char__std_char_traits_char___std_allocator_char___
 {
     unsafe fn destroy(this: LvalueRef<Self>) {
-        let this = (this.as_ptr() as *mut std_optional_std_basic_string_char__std_char_traits_char___std_allocator_char___ );
+        let this =  this.as_ptr() as *mut std_optional_std_basic_string_char__std_char_traits_char___std_allocator_char___  ;
         {
             let __p = (*this).value_;
             if !__p.is_null() {
@@ -797,7 +771,7 @@ impl std_optional_std_unique_ptr_int__std_default_delete_int___ {
         this: *mut Self,
         value: RvalueRef<std_unique_ptr_int__std_default_delete_int__>,
     ) {
-        let value = (value.as_ptr() as *mut std_unique_ptr_int__std_default_delete_int__);
+        let value = value.as_ptr() as *mut std_unique_ptr_int__std_default_delete_int__;
         (&raw mut (*this).value_).write({
             let __p: *mut std_unique_ptr_int__std_default_delete_int__ = Box::leak(Box::new(
                 <std_unique_ptr_int__std_default_delete_int__>::zero_init(),
@@ -834,12 +808,9 @@ impl std_optional_std_unique_ptr_int__std_default_delete_int___ {
             FnPtr<fn(ParameterObject<std_unique_ptr_int__std_default_delete_int__>) -> i32>,
         >,
     ) {
-        let this =
-            (this.as_ptr() as *mut std_optional_std_unique_ptr_int__std_default_delete_int___);
-        let f = (f.as_ptr()
-            as *mut FnPtr<
-                fn(ParameterObject<std_unique_ptr_int__std_default_delete_int__>) -> i32,
-            >);
+        let this = this.as_ptr() as *mut std_optional_std_unique_ptr_int__std_default_delete_int___;
+        let f = f.as_ptr()
+            as *mut FnPtr<fn(ParameterObject<std_unique_ptr_int__std_default_delete_int__>) -> i32>;
         if !(((*this).value_).is_null()) {
             std_optional_int_::constructor_11_2(
                 __return,
@@ -855,8 +826,7 @@ impl std_optional_std_unique_ptr_int__std_default_delete_int___ {
 }
 impl Destructible for std_optional_std_unique_ptr_int__std_default_delete_int___ {
     unsafe fn destroy(this: LvalueRef<Self>) {
-        let this =
-            (this.as_ptr() as *mut std_optional_std_unique_ptr_int__std_default_delete_int___);
+        let this = this.as_ptr() as *mut std_optional_std_unique_ptr_int__std_default_delete_int___;
         {
             let __p = (*this).value_;
             if !__p.is_null() {
@@ -873,8 +843,8 @@ impl std_optional_Pinned_ {
         f: RvalueRef<FnPtr<fn(*mut Pinned, i32)>>,
         value: LvalueRef<i32>,
     ) {
-        let f = (f.as_ptr() as *mut FnPtr<fn(*mut Pinned, i32)>);
-        let value = (value.as_ptr() as *mut i32);
+        let f = f.as_ptr() as *mut FnPtr<fn(*mut Pinned, i32)>;
+        let value = value.as_ptr() as *mut i32;
         (&raw mut (*this).value_).write({
             let __p: *mut Pinned = Box::leak(Box::new(<Pinned>::zero_init()));
             __invoke_7(__p, RvalueRef::bind(f), LvalueRef::bind(value));
@@ -900,13 +870,13 @@ impl std_optional_Pinned_ {
         this.write(<Self as Default>::default());
     }
     pub unsafe fn operator_arrow_24(this: LvalueRef<Self>) -> *mut Pinned {
-        let this = (this.as_ptr() as *mut std_optional_Pinned_);
+        let this = this.as_ptr() as *mut std_optional_Pinned_;
         return (*this).value_;
     }
 }
 impl Destructible for std_optional_Pinned_ {
     unsafe fn destroy(this: LvalueRef<Self>) {
-        let this = (this.as_ptr() as *mut std_optional_Pinned_);
+        let this = this.as_ptr() as *mut std_optional_Pinned_;
         {
             let __p = (*this).value_;
             if !__p.is_null() {
@@ -926,8 +896,8 @@ impl Default for std_optional_Pinned_ {
 }
 impl std_optional_M_ {
     pub unsafe fn constructor_6_1(this: *mut Self, value: RvalueRef<M>) {
-        let value = (value.as_ptr() as *mut M);
-        (&raw mut (*this).value_).write((Box::leak(Box::new((*value))) as *mut M));
+        let value = value.as_ptr() as *mut M;
+        (&raw mut (*this).value_).write(Box::leak(Box::new(*value)) as *mut M);
     }
 }
 #[repr(C)]
@@ -952,9 +922,9 @@ impl std_optional_M_ {
         __return: *mut std_optional_int_,
         f: RvalueRef<MemberFunctionPointer<Option<unsafe fn(LvalueRef<Const<M>>) -> i32>>>,
     ) {
-        let this = (this.as_ptr() as *const std_optional_M_);
-        let f = (f.as_ptr()
-            as *mut MemberFunctionPointer<Option<unsafe fn(LvalueRef<Const<M>>) -> i32>>);
+        let this = this.as_ptr() as *const std_optional_M_;
+        let f =
+            f.as_ptr() as *mut MemberFunctionPointer<Option<unsafe fn(LvalueRef<Const<M>>) -> i32>>;
         if !(((*this).value_).is_null()) {
             std_optional_int_::constructor_11_3(
                 __return,
@@ -972,8 +942,8 @@ impl std_optional_M_ {
         __return: *mut std_optional_int_,
         f: RvalueRef<FnPtr<fn(LvalueRef<Const<M>>) -> i32>>,
     ) {
-        let this = (this.as_ptr() as *const std_optional_M_);
-        let f = (f.as_ptr() as *mut FnPtr<fn(LvalueRef<Const<M>>) -> i32>);
+        let this = this.as_ptr() as *const std_optional_M_;
+        let f = f.as_ptr() as *mut FnPtr<fn(LvalueRef<Const<M>>) -> i32>;
         if !(((*this).value_).is_null()) {
             std_optional_int_::constructor_11_4(
                 __return,
@@ -989,7 +959,7 @@ impl std_optional_M_ {
 }
 impl Destructible for std_optional_M_ {
     unsafe fn destroy(this: LvalueRef<Self>) {
-        let this = (this.as_ptr() as *mut std_optional_M_);
+        let this = this.as_ptr() as *mut std_optional_M_;
         {
             let __p = (*this).value_;
             if !__p.is_null() {
@@ -1018,20 +988,17 @@ impl std_optional_std_unique_ptr_int__std_default_delete_int___ {}
 impl std_optional_Pinned_ {}
 impl std_optional_M_ {}
 pub unsafe fn parse_12(__return: *mut std_optional_int_, s: LvalueRef<Const<Vec<libc::c_char>>>) {
-    let s = (s.as_ptr() as *const Vec<libc::c_char>);
+    let s = s.as_ptr() as *const Vec<libc::c_char>;
     let mut v: i32 = 0;
-    let mut __decomp_13: std_from_chars_result = ({
+    let mut __decomp_13: std_from_chars_result = {
         let _first: *const libc::c_char = (*s).as_ptr();
         let _last: *const libc::c_char = (*s).as_ptr().offset(((*s).len() - 1) as isize);
         from_chars_2(_first, _last, LvalueRef::bind(&mut v), 10)
-    });
+    };
     if ((__decomp_13.ec) != (0_i32))
         || ((__decomp_13.ptr) != ((*s).as_ptr().offset(((*s).len() - 1) as isize)))
     {
-        std_optional_int_::constructor_2(
-            __return,
-            (*libcc2rs::LazyStatic::get(&raw mut nullopt_11)),
-        );
+        std_optional_int_::constructor_2(__return, *libcc2rs::LazyStatic::get(&raw mut nullopt_11));
         return;
     }
     std_optional_int_::constructor_6_1(__return, RvalueRef::bind(&mut v));
@@ -1057,7 +1024,7 @@ pub struct M {
 }
 impl M {
     pub unsafe fn get(this: LvalueRef<Const<Self>>) -> i32 {
-        let this = (this.as_ptr() as *const M);
+        let this = this.as_ptr() as *const M;
         return (*this).k;
     }
 }
@@ -1073,8 +1040,8 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_2: CxxInitializerList<*const libc::c_char> = ZeroInitialization::zero_init());
         let __range1: *mut CxxInitializerList<*const libc::c_char> = temporary!(
             __tmp_2 = CxxInitializerList::new(
-                (temporary!(__tmp_3 = [c"12".as_ptr(), c"x".as_ptr(), c"-7".as_ptr(),])
-                    as *const *const libc::c_char),
+                temporary!(__tmp_3 = [c"12".as_ptr(), c"x".as_ptr(), c"-7".as_ptr(),])
+                    as *const *const libc::c_char,
                 3
             )
         );
@@ -1085,9 +1052,9 @@ unsafe fn main_0() -> i32 {
             (&mut __end1).bind_lvalue_const(),
         ) {
             let mut s: Vec<libc::c_char> = {
-                let mut __tmp_4 = { (*__begin1) };
+                let mut __tmp_4 = { *__begin1 };
                 std::slice::from_raw_parts(
-                    (__tmp_4),
+                    __tmp_4,
                     (0..).take_while(|&i| *(__tmp_4).add(i) != 0).count() + 1,
                 )
                 .to_vec()
@@ -1095,7 +1062,7 @@ unsafe fn main_0() -> i32 {
             let _dtor_s = DestroyGuard::new(&raw mut s);
             object!(
                 r,
-                (std_optional_std_basic_string_char__std_char_traits_char___std_allocator_char___),
+                std_optional_std_basic_string_char__std_char_traits_char___std_allocator_char___,
                 |r| {
                     temporary!(__tmp_7: std_optional_int_ = ZeroInitialization::zero_init());
                     temporary!(__tmp_8: FnPtr<fn(*mut std_optional_double_ ,i32 ,)> = ZeroInitialization::zero_init());
@@ -1103,118 +1070,133 @@ unsafe fn main_0() -> i32 {
                     temporary!(__tmp_10: FnPtr<fn(*mut Vec<libc::c_char> ,f64 ,)> = ZeroInitialization::zero_init());
                     temporary!(__tmp_5: std_optional_std_basic_string_char__std_char_traits_char___std_allocator_char___ = ZeroInitialization::zero_init());
                     temporary!(__tmp_11: FnPtr<fn(*mut std_optional_std_basic_string_char__std_char_traits_char___std_allocator_char___ ,)> = ZeroInitialization::zero_init());
-                    ({
-                        let __object = &mut (*(temporary!(
-                            __tmp_5,
-                            ({
+                    {
+                        let __object = &mut (*(temporary!(__tmp_5, {
+                            let __object = &mut (*(temporary!(__tmp_6, {
                                 let __object = &mut (*(temporary!(
-                                    __tmp_6,
-                                    ({
-                                        let __object = &mut (*(temporary!(
-                                            __tmp_7,
-                                            parse_12(&raw mut __tmp_7, LvalueRef::bind(&s),)
-                                        )));
-                                        temporary!(__tmp_8 = FnPtr::<fn(*mut std_optional_double_ ,i32 ,)>::new ( | __return: *mut std_optional_double_ , mut i : i32 , | { unsafe { { temporary!(__tmp_9: f64 = ZeroInitialization::zero_init());if ( ( i ) > ( 0 ) ) { std_optional_double_::constructor_6_1(__return, RvalueRef::bind(temporary!(__tmp_9 = ( ( ( i as f64 ) ) / ( 8_f64 ) ) ) )) ;
-} else { std_optional_double_::constructor_2(__return, (*libcc2rs::LazyStatic::get(&raw mut nullopt_11)) ) ;
-} } ;
-return ;
-;
-} } ) );
-                                        std_optional_int_::and_then_41_class__lambda_at_optional_monadic_cpp_29_28_ ( RvalueRef::bind(__object) , &raw mut __tmp_6 , RvalueRef ::bind ( & mut __tmp_8 ) , )
-                                    })
+                                    __tmp_7,
+                                    parse_12(&raw mut __tmp_7, LvalueRef::bind(&s),)
                                 )));
                                 temporary!(
-                                    __tmp_10 = FnPtr::<fn(*mut Vec<libc::c_char>, f64)>::new(
-                                        |__return: *mut Vec<libc::c_char>, mut d: f64| {
+                                    __tmp_8 = FnPtr::<fn(*mut std_optional_double_, i32)>::new(
+                                        |__return: *mut std_optional_double_, mut i: i32| {
                                             unsafe {
-                                                __return.write(
-                                                    libcc2rs::format_c(
-                                                        b"%f",
-                                                        &[VaArg::Double((d) as f64)],
-                                                    )
-                                                    .into_iter()
-                                                    .map(|__b| __b as libc::c_char)
-                                                    .chain([0])
-                                                    .collect::<Vec<_>>(),
-                                                );
+                                                {
+                                                    temporary!(__tmp_9: f64 = ZeroInitialization::zero_init());
+                                                    if (i) > (0) {
+                                                        std_optional_double_::constructor_6_1(
+                                                            __return,
+                                                            RvalueRef::bind(temporary!(
+                                                                __tmp_9 = (i as f64) / (8_f64)
+                                                            )),
+                                                        );
+                                                    } else {
+                                                        std_optional_double_::constructor_2(
+                                                            __return,
+                                                            *libcc2rs::LazyStatic::get(
+                                                                &raw mut nullopt_11,
+                                                            ),
+                                                        );
+                                                    }
+                                                };
                                                 return;
                                             }
                                         }
                                     )
                                 );
-                                std_optional_double_::transform_42_class__lambda_at_optional_monadic_cpp_32_29_ ( RvalueRef::bind(__object) , &raw mut __tmp_5 , RvalueRef ::bind ( & mut __tmp_10 ) , )
-                            })
-                        )));
+                                std_optional_int_::and_then_41_class__lambda_at_optional_monadic_cpp_29_28_ ( RvalueRef::bind(__object) , &raw mut __tmp_6 , RvalueRef ::bind ( & mut __tmp_8 ) , )
+                            })));
+                            temporary!(
+                                __tmp_10 = FnPtr::<fn(*mut Vec<libc::c_char>, f64)>::new(
+                                    |__return: *mut Vec<libc::c_char>, mut d: f64| {
+                                        unsafe {
+                                            __return.write(
+                                                libcc2rs::format_c(
+                                                    b"%f",
+                                                    &[VaArg::Double((d) as f64)],
+                                                )
+                                                .into_iter()
+                                                .map(|__b| __b as libc::c_char)
+                                                .chain([0])
+                                                .collect::<Vec<_>>(),
+                                            );
+                                            return;
+                                        }
+                                    }
+                                )
+                            );
+                            std_optional_double_::transform_42_class__lambda_at_optional_monadic_cpp_32_29_ ( RvalueRef::bind(__object) , &raw mut __tmp_5 , RvalueRef ::bind ( & mut __tmp_10 ) , )
+                        })));
                         temporary!(__tmp_11 = FnPtr::<fn(*mut std_optional_std_basic_string_char__std_char_traits_char___std_allocator_char___ ,)>::new ( | __return: *mut std_optional_std_basic_string_char__std_char_traits_char___std_allocator_char___ , | { unsafe { std_optional_std_basic_string_char__std_char_traits_char___std_allocator_char___::constructor_6_2(__return, & std::mem::transmute(*b"none\0") ) ;
 return ;
 ;
 } } ) );
                         std_optional_std_basic_string_char__std_char_traits_char___std_allocator_char___::or_else_46_class__lambda_at_optional_monadic_cpp_33_27_ ( RvalueRef::bind(__object) , r , RvalueRef ::bind ( & mut __tmp_11 ) , )
-                    })
+                    }
                 }
             );
             {
                 {
-                    ((*libcc2rs::cout_unsafe()) ).put_str(&string_bytes((&( * ((std_optional_std_basic_string_char__std_char_traits_char___std_allocator_char___ :: operator_deref_26 ( LvalueRef::bind(&raw mut r ) , ) ).as_ptr() as *mut Vec<libc::c_char> ) ) )));
+                    ( *libcc2rs::cout_unsafe()  ).put_str(&string_bytes( &( * ((std_optional_std_basic_string_char__std_char_traits_char___std_allocator_char___ :: operator_deref_26 ( LvalueRef::bind(&raw mut r ) , ) ).as_ptr() as *mut Vec<libc::c_char> ) )  ));
                 };
                 {
-                    (*libcc2rs::cout_unsafe()).put(('\n' as libc::c_char));
+                    (*libcc2rs::cout_unsafe()).put('\n' as libc::c_char);
                 }
             };
         }
     }
     object!(
         p,
-        (std_optional_std_unique_ptr_int__std_default_delete_int___),
+        std_optional_std_unique_ptr_int__std_default_delete_int___,
         |p| {
             temporary!(__tmp_13: i32 = ZeroInitialization::zero_init());
             temporary!(__tmp_12: std_unique_ptr_int__std_default_delete_int__ = ZeroInitialization::zero_init());
             std_optional_std_unique_ptr_int__std_default_delete_int___::constructor_6_1(
                 p,
-                RvalueRef::bind(temporary!(
-                    __tmp_12,
-                    ({
-                        temporary!(__tmp_13 = 4);
-                        make_unique_10(&raw mut __tmp_12, RvalueRef::bind(&mut __tmp_13))
-                    })
-                )),
+                RvalueRef::bind(temporary!(__tmp_12, {
+                    temporary!(__tmp_13 = 4);
+                    make_unique_10(&raw mut __tmp_12, RvalueRef::bind(&mut __tmp_13))
+                })),
             )
         }
     );
-    object!(q, (std_optional_int_), |q| {
+    object!(q, std_optional_int_, |q| {
         temporary!(__tmp_14: FnPtr<fn(ParameterObject<std_unique_ptr_int__std_default_delete_int__ >,) -> i32 > = ZeroInitialization::zero_init());
-        ({
+        {
             temporary!(
                 __tmp_14 = FnPtr::<
                     fn(ParameterObject<std_unique_ptr_int__std_default_delete_int__>) -> i32,
                 >::new(
                     |u: ParameterObject<std_unique_ptr_int__std_default_delete_int__>| -> i32 {
                         unsafe {
-                            let u =
-                                (u.as_ptr() as *mut std_unique_ptr_int__std_default_delete_int__);
-                            return ( ( ( * ((std_unique_ptr_int__std_default_delete_int__ :: operator_deref ( LvalueRef::bind(&raw const ( * u ) ) , ) ).as_ptr() as *mut i32 ) ) ) + ( 1 ) ) ;
+                            let u = u.as_ptr() as *mut std_unique_ptr_int__std_default_delete_int__;
+                            return (*((std_unique_ptr_int__std_default_delete_int__::operator_deref(
+                                LvalueRef::bind(&raw const (*u)),
+                            ))
+                            .as_ptr() as *mut i32))
+                                + (1);
                         }
                     }
                 )
             );
             std_optional_std_unique_ptr_int__std_default_delete_int___::transform_42_class__lambda_at_optional_monadic_cpp_38_30_ ( RvalueRef::bind(&raw mut p ) , q , RvalueRef ::bind ( & mut __tmp_14 ) , )
-        })
+        }
     });
     {
         {
             let mut __tmp_15 = {
-                (*((std_optional_int_::operator_deref_26(LvalueRef::bind(&raw mut q))).as_ptr()
-                    as *mut i32))
+                *((std_optional_int_::operator_deref_26(LvalueRef::bind(&raw mut q))).as_ptr()
+                    as *mut i32)
             };
-            (*libcc2rs::cout_unsafe()).put((__tmp_15));
+            (*libcc2rs::cout_unsafe()).put(__tmp_15);
         };
         {
-            (*libcc2rs::cout_unsafe()).put(('\n' as libc::c_char));
+            (*libcc2rs::cout_unsafe()).put('\n' as libc::c_char);
         }
     };
-    object!(pin, (std_optional_Pinned_), |pin| {
+    object!(pin, std_optional_Pinned_, |pin| {
         temporary!(__tmp_16: FnPtr<fn(*mut Pinned ,i32 ,)> = ZeroInitialization::zero_init());
-        ({
+        {
             temporary!(
                 __tmp_16 =
                     FnPtr::<fn(*mut Pinned, i32)>::new(|__return: *mut Pinned, mut i: i32| {
@@ -1229,19 +1211,19 @@ return ;
                 pin,
                 RvalueRef::bind(&mut __tmp_16),
             )
-        })
+        }
     });
     {
         {
             let mut __tmp_17 =
                 { (*std_optional_Pinned_::operator_arrow_24(LvalueRef::bind(&raw mut pin))).v };
-            (*libcc2rs::cout_unsafe()).put((__tmp_17));
+            (*libcc2rs::cout_unsafe()).put(__tmp_17);
         };
         {
-            (*libcc2rs::cout_unsafe()).put(('\n' as libc::c_char));
+            (*libcc2rs::cout_unsafe()).put('\n' as libc::c_char);
         }
     };
-    object!(m, (std_optional_M_), |m| {
+    object!(m, std_optional_M_, |m| {
         temporary!(__tmp_18: M = ZeroInitialization::zero_init());
         std_optional_M_::constructor_6_1(m, RvalueRef::bind(temporary!(__tmp_18 = M { k: 8 })))
     });
@@ -1251,40 +1233,37 @@ return ;
         temporary!(__tmp_24: FnPtr<fn(LvalueRef<Const<M >>,) -> i32 > = ZeroInitialization::zero_init());
         temporary!(__tmp_23: std_optional_int_ = ZeroInitialization::zero_init());
         {
-            match (({
+            match ({
                 let mut __tmp_20 = {
-                    (*((std_optional_int_::value_33(RvalueRef::bind(
-                        &mut (*(temporary!(
-                            __tmp_21,
-                            ({
-                                temporary!(
-                                    __tmp_22 = MemberFunctionPointer::new(Some(
-                                        M::get as unsafe fn(LvalueRef<Const<M>>) -> i32
-                                    ))
-                                );
-                                std_optional_M_::transform_40_int__M_ptr__void__const(
-                                    LvalueRef::bind(&raw const m),
-                                    &raw mut __tmp_21,
-                                    RvalueRef::bind(&mut __tmp_22),
-                                )
-                            })
-                        ))),
+                    *((std_optional_int_::value_33(RvalueRef::bind(
+                        &mut (*(temporary!(__tmp_21, {
+                            temporary!(
+                                __tmp_22 = MemberFunctionPointer::new(Some(
+                                    M::get as unsafe fn(LvalueRef<Const<M>>) -> i32
+                                ))
+                            );
+                            std_optional_M_::transform_40_int__M_ptr__void__const(
+                                LvalueRef::bind(&raw const m),
+                                &raw mut __tmp_21,
+                                RvalueRef::bind(&mut __tmp_22),
+                            )
+                        }))),
                     )))
-                    .as_ptr() as *mut i32))
+                    .as_ptr() as *mut i32)
                 };
                 {
-                    (*libcc2rs::cout_unsafe()).put((__tmp_20));
+                    (*libcc2rs::cout_unsafe()).put(__tmp_20);
                     &raw mut (*libcc2rs::cout_unsafe())
                 }
-            } as *mut Stream),)
+            } as *mut Stream,)
             {
                 (__tmp_19,) => {
-                    (( * __tmp_19 ) ).put((( * ((std_optional_int_ :: operator_deref_27 ( RvalueRef::bind(&mut ( * (temporary!(__tmp_23, ( { temporary!(__tmp_24 = FnPtr::<fn(LvalueRef<Const<M >>,) -> i32 >::new ( | x: LvalueRef<Const<M >>, | -> i32 { unsafe { let x = (x.as_ptr() as *const M ); return ( * x ) . k ;
-} } ) ); std_optional_M_::transform_40_class__lambda_at_optional_monadic_cpp_44_29_ ( LvalueRef::bind(&raw const m ) , &raw mut __tmp_23 , RvalueRef ::bind ( & mut __tmp_24 ) , ) } ) ) ) ) ) , ) ).as_ptr() as *mut i32 ) ) ));
+                    (  * __tmp_19   ).put(   * ((std_optional_int_ :: operator_deref_27 ( RvalueRef::bind(&mut ( * (temporary!(__tmp_23,   { temporary!(__tmp_24 = FnPtr::<fn(LvalueRef<Const<M >>,) -> i32 >::new ( | x: LvalueRef<Const<M >>, | -> i32 { unsafe { let x =  x.as_ptr() as *const M  ; return ( * x ) . k ;
+} } ) ); std_optional_M_::transform_40_class__lambda_at_optional_monadic_cpp_44_29_ ( LvalueRef::bind(&raw const m ) , &raw mut __tmp_23 , RvalueRef ::bind ( & mut __tmp_24 ) , ) }   ) ) ) ) , ) ).as_ptr() as *mut i32 )    );
                 }
             };
             {
-                (*libcc2rs::cout_unsafe()).put(('\n' as libc::c_char));
+                (*libcc2rs::cout_unsafe()).put('\n' as libc::c_char);
             }
         }
     };
@@ -1295,15 +1274,15 @@ return ;
         {
             {
                 let mut __tmp_25 = {
-                    ( * ((std_optional_int_::value_33 ( RvalueRef::bind(&mut ( * (temporary!(__tmp_26, ( { let __object = &mut ( * (temporary!(__tmp_27 = <std_optional_int_ >::default() ) ) ) ; temporary!(__tmp_28 = FnPtr::<fn(*mut std_optional_int_ ,)>::new ( | __return: *mut std_optional_int_ , | { unsafe { { temporary!(__tmp_29: i32 = ZeroInitialization::zero_init());std_optional_int_::constructor_6_1(__return, RvalueRef::bind(temporary!(__tmp_29 = 3 ) )) } ;
+                    * ((std_optional_int_::value_33 ( RvalueRef::bind(&mut ( * (temporary!(__tmp_26,   { let __object = &mut ( * (temporary!(__tmp_27 = <std_optional_int_ >::default() ) ) ) ; temporary!(__tmp_28 = FnPtr::<fn(*mut std_optional_int_ ,)>::new ( | __return: *mut std_optional_int_ , | { unsafe { { temporary!(__tmp_29: i32 = ZeroInitialization::zero_init());std_optional_int_::constructor_6_1(__return, RvalueRef::bind(temporary!(__tmp_29 = 3 ) )) } ;
 return ;
 ;
-} } ) ); std_optional_int_::or_else_46_class__lambda_at_optional_monadic_cpp_46_39_ ( RvalueRef::bind(__object) , &raw mut __tmp_26 , RvalueRef ::bind ( & mut __tmp_28 ) , ) } ) ) ) ) ) , ) ).as_ptr() as *mut i32 ) )
+} } ) ); std_optional_int_::or_else_46_class__lambda_at_optional_monadic_cpp_46_39_ ( RvalueRef::bind(__object) , &raw mut __tmp_26 , RvalueRef ::bind ( & mut __tmp_28 ) , ) }   ) ) ) ) , ) ).as_ptr() as *mut i32 )
                 };
-                (*libcc2rs::cout_unsafe()).put((__tmp_25));
+                (*libcc2rs::cout_unsafe()).put(__tmp_25);
             };
             {
-                (*libcc2rs::cout_unsafe()).put(('\n' as libc::c_char));
+                (*libcc2rs::cout_unsafe()).put('\n' as libc::c_char);
             }
         }
     };

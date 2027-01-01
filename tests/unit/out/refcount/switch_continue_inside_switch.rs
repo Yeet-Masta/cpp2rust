@@ -10,7 +10,7 @@ pub fn continue_inside_switch_0(mut n: i32) -> i32 {
     let mut r: i32 = 0;
     {
         let mut i: i32 = 0;
-        'loop_: while (i < n) {
+        'loop_: while i < n {
             'for_body: {
                 'switch: {
                     match { i } {
@@ -35,7 +35,7 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    assert!((({ continue_inside_switch_0(6,) }) == (((1 + 3) + 5) + (3 * 1000))));
+    assert!(({ continue_inside_switch_0(6,) }) == (((1 + 3) + 5) + (3 * 1000)));
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

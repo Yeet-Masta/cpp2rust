@@ -33,14 +33,12 @@ pub fn main() {
 fn main_0() -> i32 {
     let pair1: Value<Pair> = Rc::new(RefCell::new(Pair { x: 1, y: 2 }));
     let pair2: Value<Pair> = Rc::new(RefCell::new(Pair { x: 1, y: 3 }));
-    assert!(
-        ({
-            Pair::operator_lt(
-                LvalueRef::bind(pair1.as_pointer()),
-                LvalueRef::bind(pair2.as_pointer()),
-            )
-        })
-    );
+    assert!({
+        Pair::operator_lt(
+            LvalueRef::bind(pair1.as_pointer()),
+            LvalueRef::bind(pair2.as_pointer()),
+        )
+    });
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

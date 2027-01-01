@@ -50,8 +50,8 @@ fn main_0() -> i32 {
             };
         }
     }
-    assert!(({ (*arr.borrow())[(0) as usize].first } == 3));
-    assert!(({ (*arr.borrow())[(2) as usize].first } == 11));
+    assert!({ (*arr.borrow())[(0) as usize].first } == 3);
+    assert!({ (*arr.borrow())[(2) as usize].first } == 11);
     {
         let __begin1: Value<Ptr<Pair>> = Rc::new(RefCell::new(arr.decay()));
         let __end1: Value<Ptr<Pair>> = Rc::new(RefCell::new(arr.decay().offset((3_i64) as isize)));
@@ -60,13 +60,13 @@ fn main_0() -> i32 {
             (__end1.as_pointer()).bind_lvalue_const(),
         ) {
             let __decomp_1: Value<Pair> =
-                Rc::new(RefCell::new((*(*__begin1.borrow()).upgrade().deref())));
+                Rc::new(RefCell::new(*(*__begin1.borrow()).upgrade().deref()));
             (*__decomp_1.borrow_mut()).first = 0;
             (*__decomp_1.borrow_mut()).second = 0;
         }
     }
-    assert!(({ (*arr.borrow())[(1) as usize].first } == 7));
-    assert!(({ (*arr.borrow())[(1) as usize].second } == 4));
+    assert!({ (*arr.borrow())[(1) as usize].first } == 7);
+    assert!({ (*arr.borrow())[(1) as usize].second } == 4);
     let mut sum: i32 = 0;
     {
         let __begin1: Value<Ptr<Pair>> = Rc::new(RefCell::new(arr.decay()));
@@ -76,10 +76,10 @@ fn main_0() -> i32 {
             (__end1.as_pointer()).bind_lvalue_const(),
         ) {
             let __decomp_2: Ptr<Pair> = (*__begin1.borrow()).clone();
-            sum += (field!(__decomp_2, first).read() * field!(__decomp_2, second).read());
+            sum += field!(__decomp_2, first).read() * field!(__decomp_2, second).read();
         }
     }
-    assert!((sum == (((3 * 2) + (7 * 4)) + (11 * 6))));
+    assert!(sum == (((3 * 2) + (7 * 4)) + (11 * 6)));
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

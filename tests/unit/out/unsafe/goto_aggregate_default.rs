@@ -14,7 +14,7 @@ pub struct Point {
     pub y: i32,
 }
 pub unsafe fn agg_0(mut n: i32) -> i32 {
-    let mut buf40: [libc::c_char; 40] = [(0 as libc::c_char); 40];
+    let mut buf40: [libc::c_char; 40] = [0 as libc::c_char; 40];
     let mut buf256: [u8; 256] = [0_u8; 256];
     let mut arr64: [i32; 64] = [0_i32; 64];
     let mut longs: [i64; 33] = [0_i64; 33];
@@ -26,7 +26,7 @@ pub unsafe fn agg_0(mut n: i32) -> i32 {
     goto_block!({
         '__entry: {
             total = 0;
-            if ((n) < (0)) {
+            if (n) < (0) {
                 goto!('out);
             }
             total = 1;
@@ -44,8 +44,8 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    assert!(((agg_0(-1_i32,)) == (0)));
-    assert!(((agg_0(1,)) == (1)));
+    assert!((agg_0(-1_i32,)) == (0));
+    assert!((agg_0(1,)) == (1));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

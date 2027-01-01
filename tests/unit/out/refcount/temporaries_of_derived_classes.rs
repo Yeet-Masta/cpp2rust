@@ -199,7 +199,7 @@ impl D {
         let this = this.const_cast();
         __return.write({
             let mut __s = (Ptr::<i8>::from_string_literal(b"D")).to_c_bytes();
-            __s.extend_from_slice((&(*this.upgrade().deref()).s));
+            __s.extend_from_slice(&(*this.upgrade().deref()).s);
             __s
         });
         return;
@@ -244,17 +244,21 @@ impl Destructible for D {
 }
 pub fn f_1(__return: Ptr<Vec<i8>>, b: LvalueRef<Const<B>>) {
     let b = b.const_cast();
-    ({ B::n_virtual(LvalueRef::bind((b).clone()), __return.clone()) });
+    {
+        B::n_virtual(LvalueRef::bind((b).clone()), __return.clone())
+    };
     return;
 }
 pub fn g_2(__return: Ptr<Vec<i8>>, b: RvalueRef<B>) {
     let b = b.as_pointer();
     __return.write({
-        let mut __tmp2 = ({
+        let mut __tmp2 = {
             let __v: Value<Vec<i8>> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            ({ B::n_virtual(LvalueRef::bind((b).clone()), __v.as_pointer()) });
+            {
+                B::n_virtual(LvalueRef::bind((b).clone()), __v.as_pointer())
+            };
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
-        });
+        };
         __tmp2.pop();
         (Ptr::<i8>::from_string_literal(b"&&")).with_c_str(|__s| __tmp2.extend_from_slice(__s));
         __tmp2.push(0);
@@ -354,13 +358,13 @@ impl Default for Q {
 }
 pub fn h_4(m: LvalueRef<Const<M>>) -> i32 {
     let m = m.const_cast();
-    return ({ field!(m, m).read() } + {
+    return { field!(m, m).read() } + {
         field!(
             ((m).clone()).derived_ptr::<Q>(offset_of_field!(Q, __base_1)),
             q
         )
         .read()
-    });
+    };
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -374,7 +378,9 @@ pub struct R {
 }
 pub fn dflt_5(__return: Ptr<Vec<i8>>, b: LvalueRef<Const<B>>) {
     let b = b.const_cast();
-    ({ B::n_virtual(LvalueRef::bind((b).clone()), __return.clone()) });
+    {
+        B::n_virtual(LvalueRef::bind((b).clone()), __return.clone())
+    };
     return;
 }
 pub fn pass_6(b: LvalueRef<Const<B>>) -> LvalueRef<Const<B>> {
@@ -395,11 +401,11 @@ fn main_0() -> i32 {
                     {
                         let __v: Value<Vec<i8>> =
                             Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                        ({
+                        {
                             f_1(
                                 __v.as_pointer(),
                                 LvalueRef::bind(
-                                    (match temporary!(
+                                    match temporary!(
                                         __tmp_3,
                                         D::constructor_1(
                                             __tmp_3.as_pointer(),
@@ -415,18 +421,17 @@ fn main_0() -> i32 {
                                         )
                                     ) {
                                         __tmp_2 => field_ptr!(__tmp_2, __base),
-                                    }),
+                                    },
                                 ),
                             )
-                        });
+                        };
                         Rc::try_unwrap(__v).ok().unwrap().into_inner()
                     }
                 };
-                libcc2rs::cout()
-                    .with_mut(|__v: &mut Stream| __v.put_str(&string_bytes((&__tmp_1))));
+                libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&string_bytes(&__tmp_1)));
             };
             {
-                libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((' ' as i8)));
+                libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(' ' as i8));
             }
         }
     };
@@ -445,28 +450,27 @@ fn main_0() -> i32 {
                                     {
                                         let __v: Value<Vec<i8>> =
                                             Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                                        ({
+                                        {
                                             f_1(
                                                 __v.as_pointer(),
                                                 LvalueRef::bind(
-                                                    (match temporary!(
-                                                        __tmp_9,
-                                                        ({ mk_3(__tmp_9.as_pointer(),) })
-                                                    ) {
+                                                    match temporary!(__tmp_9, {
+                                                        mk_3(__tmp_9.as_pointer())
+                                                    }) {
                                                         __tmp_8 => field_ptr!(__tmp_8, __base),
-                                                    }),
+                                                    },
                                                 ),
                                             )
-                                        });
+                                        };
                                         Rc::try_unwrap(__v).ok().unwrap().into_inner()
                                     }
                                 };
                                 libcc2rs::cout().with_mut(|__v: &mut Stream| {
-                                    __v.put_str(&string_bytes((&__tmp_7)))
+                                    __v.put_str(&string_bytes(&__tmp_7))
                                 });
                             };
                             {
-                                libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((' ' as i8)));
+                                libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(' ' as i8));
                                 libcc2rs::cout()
                             }
                         },
@@ -474,31 +478,29 @@ fn main_0() -> i32 {
                             {
                                 let __v: Value<Vec<i8>> =
                                     Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                                ({
+                                {
                                     g_2(
                                         __v.as_pointer(),
                                         RvalueRef::bind(
-                                            (match temporary!(
-                                                __tmp_12,
-                                                ({ mk_3(__tmp_12.as_pointer(),) })
-                                            ) {
+                                            match temporary!(__tmp_12, {
+                                                mk_3(__tmp_12.as_pointer())
+                                            }) {
                                                 __tmp_11 => field_ptr!(__tmp_11, __base),
-                                            }),
+                                            },
                                         ),
                                     )
-                                });
+                                };
                                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
                             }
                         },
                     ) {
                         (__tmp_6, mut __tmp_10) => {
-                            __tmp_6.with_mut(|__v: &mut Stream| {
-                                __v.put_str(&string_bytes((&__tmp_10)))
-                            });
+                            __tmp_6
+                                .with_mut(|__v: &mut Stream| __v.put_str(&string_bytes(&__tmp_10)));
                         }
                     };
                     {
-                        libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((' ' as i8)));
+                        libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(' ' as i8));
                         libcc2rs::cout()
                     }
                 },
@@ -506,11 +508,11 @@ fn main_0() -> i32 {
                     {
                         let __v: Value<Vec<i8>> =
                             Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                        ({
+                        {
                             dflt_5(
                                 __v.as_pointer(),
                                 LvalueRef::bind(
-                                    (match temporary!(
+                                    match temporary!(
                                         __tmp_15,
                                         D::constructor_1(
                                             __tmp_15.as_pointer(),
@@ -526,20 +528,20 @@ fn main_0() -> i32 {
                                         )
                                     ) {
                                         __tmp_14 => field_ptr!(__tmp_14, __base),
-                                    }),
+                                    },
                                 ),
                             )
-                        });
+                        };
                         Rc::try_unwrap(__v).ok().unwrap().into_inner()
                     }
                 },
             ) {
                 (__tmp_5, mut __tmp_13) => {
-                    __tmp_5.with_mut(|__v: &mut Stream| __v.put_str(&string_bytes((&__tmp_13))));
+                    __tmp_5.with_mut(|__v: &mut Stream| __v.put_str(&string_bytes(&__tmp_13)));
                 }
             };
             {
-                libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(('\n' as i8)));
+                libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put('\n' as i8));
             }
         }
     };
@@ -571,25 +573,26 @@ fn main_0() -> i32 {
                     {
                         let __v: Value<Vec<i8>> =
                             Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                        ({ B::n_virtual(LvalueRef::bind((b).clone()), __v.as_pointer()) });
+                        {
+                            B::n_virtual(LvalueRef::bind((b).clone()), __v.as_pointer())
+                        };
                         Rc::try_unwrap(__v).ok().unwrap().into_inner()
                     }
                 };
-                libcc2rs::cout()
-                    .with_mut(|__v: &mut Stream| __v.put_str(&string_bytes((&__tmp_19))));
+                libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&string_bytes(&__tmp_19)));
             };
             {
                 let mut __tmp_20 = { field!(b, b).read() };
-                libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((__tmp_20)));
+                libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(__tmp_20));
             }
         };
         {
-            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(('\n' as i8)));
+            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put('\n' as i8));
         }
     };
     temporary!(__tmp_21: Value<D > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
     let c: Ptr<B> = field_ptr!(
-        temporary!(__tmp_21, ({ mk_3(__tmp_21.as_pointer(),) })),
+        temporary!(__tmp_21, { mk_3(__tmp_21.as_pointer(),) }),
         __base
     );
     {
@@ -598,14 +601,16 @@ fn main_0() -> i32 {
                 {
                     let __v: Value<Vec<i8>> =
                         Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                    ({ B::n_virtual(LvalueRef::bind((c).clone()), __v.as_pointer()) });
+                    {
+                        B::n_virtual(LvalueRef::bind((c).clone()), __v.as_pointer())
+                    };
                     Rc::try_unwrap(__v).ok().unwrap().into_inner()
                 }
             };
-            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&string_bytes((&__tmp_22))));
+            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&string_bytes(&__tmp_22)));
         };
         {
-            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(('\n' as i8)));
+            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put('\n' as i8));
         }
     };
     {
@@ -617,53 +622,53 @@ fn main_0() -> i32 {
                 match (
                     {
                         let mut __tmp_25 = {
-                            ({
+                            {
                                 h_4(LvalueRef::bind(
-                                    (match temporary!(
+                                    match temporary!(
                                         __tmp_27 = Rc::new(RefCell::new(<Q>::default()))
                                     ) {
                                         __tmp_26 => field_ptr!(__tmp_26, __base_1),
-                                    }),
+                                    },
                                 ))
-                            })
+                            }
                         };
-                        libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((__tmp_25)));
+                        libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(__tmp_25));
                         libcc2rs::cout()
                     },
                     {
-                        ({
+                        {
                             h_4(LvalueRef::bind(
-                                (match temporary!(
+                                match temporary!(
                                     __tmp_30,
                                     Q::constructor_2(__tmp_30.as_pointer(), 9)
                                 ) {
                                     __tmp_29 => field_ptr!(__tmp_29, __base_1),
-                                }),
+                                },
                             ))
-                        })
+                        }
                     },
                 ) {
                     (__tmp_24, mut __tmp_28) => {
-                        __tmp_24.with_mut(|__v: &mut Stream| __v.put((__tmp_28)));
+                        __tmp_24.with_mut(|__v: &mut Stream| __v.put(__tmp_28));
                         (__tmp_24).clone()
                     }
                 },
                 {
-                    ({
+                    {
                         h_4(LvalueRef::bind(
-                            (match temporary!(__tmp_33 = Rc::new(RefCell::new(<Q>::default()))) {
+                            match temporary!(__tmp_33 = Rc::new(RefCell::new(<Q>::default()))) {
                                 __tmp_32 => field_ptr!(__tmp_32, __base_1),
-                            }),
+                            },
                         ))
-                    })
+                    }
                 },
             ) {
                 (__tmp_23, mut __tmp_31) => {
-                    __tmp_23.with_mut(|__v: &mut Stream| __v.put((__tmp_31)));
+                    __tmp_23.with_mut(|__v: &mut Stream| __v.put(__tmp_31));
                 }
             };
             {
-                libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(('\n' as i8)));
+                libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put('\n' as i8));
             }
         }
     };
@@ -697,17 +702,16 @@ fn main_0() -> i32 {
                     {
                         let __v: Value<Vec<i8>> =
                             Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                        ({
+                        {
                             B::n_virtual(
                                 LvalueRef::bind(({ (*r.borrow()).r.clone() }).clone()),
                                 __v.as_pointer(),
                             )
-                        });
+                        };
                         Rc::try_unwrap(__v).ok().unwrap().into_inner()
                     }
                 };
-                libcc2rs::cout()
-                    .with_mut(|__v: &mut Stream| __v.put_str(&string_bytes((&__tmp_36))));
+                libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&string_bytes(&__tmp_36)));
             };
             {
                 let __bytes = (Ptr::<i8>::from_string_literal(b"\n")).to_c_u8_bytes();
@@ -724,12 +728,12 @@ fn main_0() -> i32 {
                     {
                         let __v: Value<Vec<i8>> =
                             Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                        ({
+                        {
                             B::n_virtual(
                                 LvalueRef::bind(
                                     ({
                                         pass_6(LvalueRef::bind(
-                                            (match temporary!(
+                                            match temporary!(
                                                 __tmp_39,
                                                 D::constructor_1(
                                                     __tmp_39.as_pointer(),
@@ -747,22 +751,21 @@ fn main_0() -> i32 {
                                                 )
                                             ) {
                                                 __tmp_38 => field_ptr!(__tmp_38, __base),
-                                            }),
+                                            },
                                         ))
                                     })
                                     .const_cast(),
                                 ),
                                 __v.as_pointer(),
                             )
-                        });
+                        };
                         Rc::try_unwrap(__v).ok().unwrap().into_inner()
                     }
                 };
-                libcc2rs::cout()
-                    .with_mut(|__v: &mut Stream| __v.put_str(&string_bytes((&__tmp_37))));
+                libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&string_bytes(&__tmp_37)));
             };
             {
-                libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(('\n' as i8)));
+                libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put('\n' as i8));
             }
         }
     };
@@ -806,15 +809,17 @@ fn main_0() -> i32 {
                             {
                                 let __v: Value<Vec<i8>> =
                                     Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                                ({ B::n_virtual(LvalueRef::bind((e).clone()), __v.as_pointer()) });
+                                {
+                                    B::n_virtual(LvalueRef::bind((e).clone()), __v.as_pointer())
+                                };
                                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
                             }
                         };
                         libcc2rs::cout()
-                            .with_mut(|__v: &mut Stream| __v.put_str(&string_bytes((&__tmp_42))));
+                            .with_mut(|__v: &mut Stream| __v.put_str(&string_bytes(&__tmp_42)));
                     };
                     {
-                        libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(('\n' as i8)));
+                        libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put('\n' as i8));
                     }
                 };
             } else {
@@ -830,11 +835,11 @@ fn main_0() -> i32 {
     );
     {
         {
-            let mut __tmp_44 = { ({ h_4(LvalueRef::bind((m).clone())) }) };
-            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((__tmp_44)));
+            let mut __tmp_44 = { { h_4(LvalueRef::bind((m).clone())) } };
+            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(__tmp_44));
         };
         {
-            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(('\n' as i8)));
+            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put('\n' as i8));
         }
     };
     st_7_guard.init(||  { let __static: Ptr< B >  = { let __tmp_45 = libcc2rs::StaticTemporary::<Value<D >>::new(); field_ptr!({ __tmp_45.init({ temporary!(__tmp_46: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));Rc::new(RefCell::new({ let __v: Value<D > = Rc::new(RefCell::new(ZeroInitialization::zero_init())); D::constructor_1(__v.as_pointer(), ParameterObject::bind(temporary!(__tmp_46 = Rc::new(RefCell::new({let mut __bytes = (Ptr::<i8 >::from_string_literal(b"st" ) ).to_c_bytes(); __bytes.push(0); __bytes} )))) ) ;
@@ -845,19 +850,19 @@ Rc::try_unwrap(__v).ok().unwrap().into_inner() } )) } );libcc2rs::register_exit_
                 {
                     let __v: Value<Vec<i8>> =
                         Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                    ({
+                    {
                         B::n_virtual(
                             LvalueRef::bind((st_7.with(Ptr::clone)).clone()),
                             __v.as_pointer(),
                         )
-                    });
+                    };
                     Rc::try_unwrap(__v).ok().unwrap().into_inner()
                 }
             };
-            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&string_bytes((&__tmp_47))));
+            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&string_bytes(&__tmp_47)));
         };
         {
-            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(('\n' as i8)));
+            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put('\n' as i8));
         }
     };
     let l: Value<FnPtr<fn(Ptr<Vec<i8>>, LvalueRef<Const<B>>)>> = Rc::new(RefCell::new(FnPtr::<
@@ -865,7 +870,9 @@ Rc::try_unwrap(__v).ok().unwrap().into_inner() } )) } );libcc2rs::register_exit_
     >::new(
         |__return: Ptr<Vec<i8>>, b: LvalueRef<Const<B>>| {
             let b = b.const_cast();
-            ({ B::n_virtual(LvalueRef::bind((b).clone()), __return.clone()) });
+            {
+                B::n_virtual(LvalueRef::bind((b).clone()), __return.clone())
+            };
             return;
         },
     )));
@@ -878,11 +885,11 @@ Rc::try_unwrap(__v).ok().unwrap().into_inner() } )) } );libcc2rs::register_exit_
                     {
                         let __v: Value<Vec<i8>> =
                             Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                        ({
+                        {
                             (*l.borrow()).call(
                                 __v.as_pointer(),
                                 LvalueRef::bind(
-                                    (match temporary!(
+                                    match temporary!(
                                         __tmp_50,
                                         D::constructor_1(
                                             __tmp_50.as_pointer(),
@@ -898,18 +905,17 @@ Rc::try_unwrap(__v).ok().unwrap().into_inner() } )) } );libcc2rs::register_exit_
                                         )
                                     ) {
                                         __tmp_49 => field_ptr!(__tmp_49, __base),
-                                    }),
+                                    },
                                 ),
                             )
-                        });
+                        };
                         Rc::try_unwrap(__v).ok().unwrap().into_inner()
                     }
                 };
-                libcc2rs::cout()
-                    .with_mut(|__v: &mut Stream| __v.put_str(&string_bytes((&__tmp_48))));
+                libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&string_bytes(&__tmp_48)));
             };
             {
-                libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(('\n' as i8)));
+                libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put('\n' as i8));
             }
         }
     };

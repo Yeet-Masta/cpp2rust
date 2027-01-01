@@ -18,7 +18,7 @@ pub struct S {
 }
 impl S {
     pub unsafe fn get(this: LvalueRef<Const<Self>>) -> i32 {
-        let this = (this.as_ptr() as *const S);
+        let this = this.as_ptr() as *const S;
         return (*this).v;
     }
 }
@@ -63,7 +63,7 @@ pub struct Pair {
     pub second: i32,
 }
 pub unsafe fn pair_diff_0(mut p: *const Pair) -> i32 {
-    return (((*p).first) - ((*p).second));
+    return ((*p).first) - ((*p).second);
 }
 pub fn main() {
     unsafe {
@@ -73,27 +73,27 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     object!(s, S::constructor_1(1));
-    assert!(((S::get(LvalueRef::bind(&raw const s),)) == (1)));
+    assert!((S::get(LvalueRef::bind(&raw const s),)) == (1));
     S::set(LvalueRef::bind(&raw mut s), 4);
-    assert!(((S::get(LvalueRef::bind(&raw const s),)) == (4)));
-    assert!(((S::add(LvalueRef::bind(&raw mut s), 2,)) == (6)));
+    assert!((S::get(LvalueRef::bind(&raw const s),)) == (4));
+    assert!((S::add(LvalueRef::bind(&raw mut s), 2,)) == (6));
     object!(m, M::constructor_1(2));
     object!(n, M::constructor_2(RvalueRef::bind(&mut m)));
-    assert!(((n.v) == (2)));
+    assert!((n.v) == (2));
     object!(c, M::constructor_3(LvalueRef::bind(&n)));
-    assert!(((c.v) == (3)));
-    assert!(((move_m_1(5,)) == (5)));
+    assert!((c.v) == (3));
+    assert!((move_m_1(5,)) == (5));
     object!(d, D::constructor_1());
-    assert!((((d.n) == (0)) && ((d.p).is_null())));
+    assert!(((d.n) == (0)) && ((d.p).is_null()));
     object!(derived, Derived::constructor_1(3));
-    let mut base: *mut dyn Base = (&mut derived as *mut Derived);
-    assert!((((*base).apply(5,)) == (15)));
+    let mut base: *mut dyn Base = &mut derived as *mut Derived;
+    assert!(((*base).apply(5,)) == (15));
     let mut pair: Pair = Pair {
         first: 7,
         second: 3,
     };
-    assert!(((pair_sum_2((&mut pair as *mut Pair).cast_const(),)) == (10)));
-    assert!(((pair_diff_0((&mut pair as *mut Pair).cast_const(),)) == (4)));
+    assert!((pair_sum_2((&mut pair as *mut Pair).cast_const(),)) == (10));
+    assert!((pair_diff_0((&mut pair as *mut Pair).cast_const(),)) == (4));
     return 0;
 }
 impl S {
@@ -106,12 +106,12 @@ impl M {
         (&raw mut (*this).v).write(x);
     }
     pub unsafe fn constructor_2(this: *mut Self, _a0: RvalueRef<M>) {
-        let _a0 = (_a0.as_ptr() as *mut M);
+        let _a0 = _a0.as_ptr() as *mut M;
         (&raw mut (*this).v).write((*_a0).v);
     }
     pub unsafe fn constructor_3(this: *mut Self, o: LvalueRef<Const<M>>) {
-        let o = (o.as_ptr() as *const M);
-        (&raw mut (*this).v).write((((*o).v) + (1)));
+        let o = o.as_ptr() as *const M;
+        (&raw mut (*this).v).write(((*o).v) + (1));
     }
 }
 impl D {
@@ -127,25 +127,25 @@ impl Derived {
 }
 impl Destructible for S {
     unsafe fn destroy(this: LvalueRef<Self>) {
-        let this = (this.as_ptr() as *mut S);
+        let this = this.as_ptr() as *mut S;
     }
 }
 impl S {
     pub unsafe fn set(this: LvalueRef<Self>, mut x: i32) {
-        let this = (this.as_ptr() as *mut S);
+        let this = this.as_ptr() as *mut S;
         (*this).v = x;
     }
 }
 impl S {
     pub unsafe fn add(this: LvalueRef<Self>, mut x: i32) -> i32 {
-        let this = (this.as_ptr() as *mut S);
+        let this = this.as_ptr() as *mut S;
         (*this).v += x;
         return (*this).v;
     }
 }
 impl Destructible for D {
     unsafe fn destroy(this: LvalueRef<Self>) {
-        let this = (this.as_ptr() as *mut D);
+        let this = this.as_ptr() as *mut D;
     }
 }
 pub unsafe fn move_m_1(mut x: i32) -> i32 {
@@ -154,11 +154,11 @@ pub unsafe fn move_m_1(mut x: i32) -> i32 {
     return n.v;
 }
 pub unsafe fn pair_sum_2(mut p: *const Pair) -> i32 {
-    return (((*p).first) + ((*p).second));
+    return ((*p).first) + ((*p).second);
 }
 unsafe impl Base for Derived {
     unsafe fn apply(&mut self, x: i32) -> i32 {
-        return ((self.factor) * (x));
+        return (self.factor) * (x);
     }
 }
 pub unsafe fn __cpp2rust_init_globals() {}

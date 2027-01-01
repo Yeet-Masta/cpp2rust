@@ -12,7 +12,7 @@ pub fn __cpp2rust_invoke_memfun_ref_0(
 ) -> u64 {
     let f = f.const_cast();
     let object = object.as_pointer();
-    return ({ (f.read()).call(LvalueRef::bind((object).clone())) });
+    return { (f.read()).call(LvalueRef::bind((object).clone())) };
 }
 pub fn __invoke_1(
     f: LvalueRef<Const<MemberFunctionPointer<FnPtr<fn(LvalueRef<Const<Vec<i8>>>) -> u64>>>>,
@@ -22,12 +22,12 @@ pub fn __invoke_1(
     let args = args.as_pointer();
     {
         {
-            return ({
+            return {
                 __cpp2rust_invoke_memfun_ref_0(
                     LvalueRef::bind((f).clone()),
                     LvalueRef::bind((args).clone()),
                 )
-            });
+            };
         }
     }
     panic!("ub: non-void function does not return a value")
@@ -55,12 +55,12 @@ impl std___cpp2rust_mem_fn_unsigned_long__std_basic_string_char__ptr____const_no
     ) -> u64 {
         let this = this.const_cast();
         let args = args.as_pointer();
-        return ({
+        return {
             __invoke_1(
                 LvalueRef::bind(field_ptr!(this, member_)),
                 LvalueRef::bind((args).clone()),
             )
-        });
+        };
     }
 }
 pub fn mem_fn_2(
@@ -115,11 +115,11 @@ impl B {
 impl B {
     pub fn f(this: LvalueRef<Self>, mut x: i32) -> i32 {
         let this = this.as_pointer();
-        return (x + field!(this, a).read());
+        return x + field!(this, a).read();
     }
     pub fn g(this: LvalueRef<Const<Self>>) -> i32 {
         let this = this.const_cast();
-        return (field!(this, a).read() * 2);
+        return field!(this, a).read() * 2;
     }
     pub fn constructor_1(this: Ptr<Self>) {
         field!(this, __vptr).write(VPtr::new(&B::__VTABLE_0));
@@ -186,7 +186,7 @@ impl D {
 impl D {
     pub fn f(this: LvalueRef<Self>, mut x: i32) -> i32 {
         let this = this.as_pointer();
-        return (x - field!(this, b).read());
+        return x - field!(this, b).read();
     }
     pub fn constructor_1(this: Ptr<Self>) {
         B::constructor_1(field_ptr!(this, __base));
@@ -220,7 +220,7 @@ pub fn sum_3(n: i32, __args: Box<[VaArg]>) -> i32 {
     let mut s: i32 = 0;
     {
         let mut i: i32 = 0;
-        'loop_: while (i < (*n.borrow())) {
+        'loop_: while i < (*n.borrow()) {
             'for_body: {
                 s += (*ap.borrow_mut()).arg::<i32>();
             }
@@ -237,11 +237,11 @@ fn main_0() -> i32 {
     let mut pf: MemberFunctionPointer<FnPtr<fn(LvalueRef<B>, i32) -> i32>> =
         MemberFunctionPointer::new(FnPtr::<fn(LvalueRef<B>, i32) -> i32>::new(B::f_virtual));
     object!(d, D::constructor_1());
-    let mut b: Ptr<B> = (field_ptr!(d.as_pointer(), __base));
+    let mut b: Ptr<B> = field_ptr!(d.as_pointer(), __base);
     printf!(
         b"%d %d\n",
-        ({ pf.call(LvalueRef::bind((b).clone()), 10,) }),
-        ({ pf.call(LvalueRef::bind(field_ptr!(d.as_pointer(), __base)), 3,) })
+        { pf.call(LvalueRef::bind((b).clone()), 10,) },
+        { pf.call(LvalueRef::bind(field_ptr!(d.as_pointer(), __base)), 3,) }
     );
     let mut pg: MemberFunctionPointer<FnPtr<fn(LvalueRef<Const<D>>) -> i32>> =
         (MemberFunctionPointer::new(FnPtr::<fn(LvalueRef<Const<B>>) -> i32>::new(B::g)))
@@ -251,31 +251,30 @@ fn main_0() -> i32 {
                         (__this.const_cast()).map_non_null(|__p| field_ptr!(__p, __base)),
                     )
                 },
-                ((offset_of_field!(D, __base)) as isize),
+                (offset_of_field!(D, __base)) as isize,
             );
-    printf!(b"%d\n", ({ pg.call(LvalueRef::bind(d.as_pointer()),) }));
+    printf!(b"%d\n", { pg.call(LvalueRef::bind(d.as_pointer()),) });
     let mut pm: DataMemberPointer = DataMemberPointer::from_offset(offset_of_field!(B, a) as isize);
-    let mut pd: DataMemberPointer = (pm).convert(((offset_of_field!(D, __base)) as isize));
+    let mut pd: DataMemberPointer = (pm).convert((offset_of_field!(D, __base)) as isize);
     (d.as_pointer()).member::<i32>(pd).write(9);
     printf!(
         b"%d %d\n",
         { (*d.borrow()).__base.a },
-        ((b).member::<i32>(pm).read())
+        (b).member::<i32>(pm).read()
     );
     let mut ps: FnPtr<fn(i32, Box<[VaArg]>) -> i32> =
         FnPtr::<fn(i32, Box<[VaArg]>) -> i32>::new(sum_3);
-    printf!(
-        b"%d\n",
-        ({ ps.call(3, Box::new([(1).into(), (2).into(), (3).into(),])) })
-    );
+    printf!(b"%d\n", {
+        ps.call(3, Box::new([(1).into(), (2).into(), (3).into()]))
+    });
     let mut pp: FnPtr<fn(Ptr<i8>, Box<[VaArg]>) -> i32> =
         FnPtr::<fn(Ptr<i8>, Box<[VaArg]>) -> i32>::new(printf_pointer_4);
-    ({
+    {
         pp.call(
             Ptr::<i8>::from_string_literal(b"%s\n"),
             Box::new([(Ptr::<i8>::from_string_literal(b"hi")).into()]),
         )
-    });
+    };
     let mut sz: MemberFunctionPointer<FnPtr<fn(LvalueRef<Const<Vec<i8>>>) -> usize>> =
         MemberFunctionPointer::new(FnPtr::<fn(LvalueRef<Const<Vec<i8>>>) -> usize>::new(
             size_pointer_5,
@@ -286,50 +285,41 @@ fn main_0() -> i32 {
         __bytes
     }));
     let _dtor_s = DestroyGuard::new(&s);
-    printf!(b"%zu\n", ({ sz.call(LvalueRef::bind(s.as_pointer()),) }));
+    printf!(b"%zu\n", { sz.call(LvalueRef::bind(s.as_pointer()),) });
     let mut pb: MemberFunctionPointer<FnPtr<fn(LvalueRef<CxxVector<i32>>, LvalueRef<Const<i32>>)>> =
         MemberFunctionPointer::new(
             FnPtr::<fn(LvalueRef<CxxVector<i32>>, LvalueRef<Const<i32>>)>::new(push_back_pointer_6),
         );
-    object!(v, (CxxVector<i32>), |v| CxxVector::construct(
-        (v.clone()),
-        ()
-    ));
+    object!(v, CxxVector<i32>, |v| CxxVector::construct(v.clone(), ()));
     {
         temporary!(__tmp_0: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        ({
+        {
             temporary!(__tmp_0 = Rc::new(RefCell::new(4)));
             pb.call(
                 LvalueRef::bind(v.as_pointer()),
                 LvalueRef::bind(__tmp_0.as_pointer()),
             )
-        })
+        }
     };
-    printf!(b"%d\n", (({ (*v.borrow()).element((0_usize)) }).read()));
+    printf!(b"%d\n", ({ (*v.borrow()).element(0_usize) }).read());
     let mf: Value<
         std___cpp2rust_mem_fn_unsigned_long__std_basic_string_char__ptr____const_noexcept_,
-    > = Rc::new(RefCell::new(
-        ({
-            mem_fn_2(
-                (MemberFunctionPointer::new(FnPtr::<fn(LvalueRef<Const<Vec<i8>>>) -> usize>::new(
-                    length_pointer_7,
-                )))
-                .cast::<fn(LvalueRef<Const<Vec<i8>>>) -> u64>(),
-            )
-        }),
-    ));
-    printf!(
-        b"%zu\n",
-        ({
-            std___cpp2rust_mem_fn_unsigned_long__std_basic_string_char__ptr____const_noexcept_ :: operator_call_2_class_std_basic_string_char__ref ( LvalueRef::bind(mf .as_pointer() ) , LvalueRef ::bind ( s .as_pointer() ) , )
-        })
-    );
+    > = Rc::new(RefCell::new({
+        mem_fn_2(
+            (MemberFunctionPointer::new(FnPtr::<fn(LvalueRef<Const<Vec<i8>>>) -> usize>::new(
+                length_pointer_7,
+            )))
+            .cast::<fn(LvalueRef<Const<Vec<i8>>>) -> u64>(),
+        )
+    }));
+    printf!(b"%zu\n", {
+        std___cpp2rust_mem_fn_unsigned_long__std_basic_string_char__ptr____const_noexcept_ :: operator_call_2_class_std_basic_string_char__ref ( LvalueRef::bind(mf .as_pointer() ) , LvalueRef ::bind ( s .as_pointer() ) , )
+    });
     printf!(
         b"%d %d\n",
-        ((pf == MemberFunctionPointer::new(FnPtr::<fn(LvalueRef<B>, i32) -> i32>::new(
-            B::f_virtual
-        ))) as i32),
-        ((!((pf).is_null())) as i32)
+        (pf == MemberFunctionPointer::new(FnPtr::<fn(LvalueRef<B>, i32) -> i32>::new(B::f_virtual)))
+            as i32,
+        (!((pf).is_null())) as i32
     );
     0
 }
@@ -338,24 +328,22 @@ pub fn printf_pointer_4(arg0: Ptr<i8>, __args: Box<[VaArg]>) -> i32 {
     let arg0: Value<Ptr<i8>> = Rc::new(RefCell::new(arg0));
     let list: Value<Ptr<VaArg>> = Rc::new(RefCell::new(Ptr::<VaArg>::default()));
     (*list.borrow_mut()) = __args.decay();
-    return libcc2rs::c_vfprintf(
-        libcc2rs::c_stdout(),
-        ({ (*arg0.borrow()).clone() }),
-        ({ (*list.borrow()).clone() }),
-    );
+    return libcc2rs::c_vfprintf(libcc2rs::c_stdout(), { (*arg0.borrow()).clone() }, {
+        (*list.borrow()).clone()
+    });
 }
 pub fn size_pointer_5(arg0: LvalueRef<Const<Vec<i8>>>) -> usize {
     let arg0 = arg0.const_cast();
-    return ((*arg0.upgrade().deref()).len() - 1);
+    return (*arg0.upgrade().deref()).len() - 1;
 }
 pub fn push_back_pointer_6(arg0: LvalueRef<CxxVector<i32>>, arg1: LvalueRef<Const<i32>>) {
     let arg0 = arg0.as_pointer();
     let arg1 = arg1.const_cast();
-    CxxVector::push_back(((arg0).clone()).bind_lvalue(), (arg1.read()));
+    CxxVector::push_back(((arg0).clone()).bind_lvalue(), arg1.read());
     return;
 }
 pub fn length_pointer_7(arg0: LvalueRef<Const<Vec<i8>>>) -> usize {
     let arg0 = arg0.const_cast();
-    return ((*arg0.upgrade().deref()).len() - 1);
+    return (*arg0.upgrade().deref()).len() - 1;
 }
 pub fn __cpp2rust_init_globals() {}

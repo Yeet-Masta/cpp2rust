@@ -34,9 +34,9 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    assert!(((default_middle_0(1,)) == (1)));
-    assert!(((default_middle_0(2,)) == (2)));
-    assert!(((default_middle_0(99,)) == (99)));
+    assert!((default_middle_0(1,)) == (1));
+    assert!((default_middle_0(2,)) == (2));
+    assert!((default_middle_0(99,)) == (99));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

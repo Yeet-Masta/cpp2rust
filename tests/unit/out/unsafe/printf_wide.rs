@@ -19,31 +19,31 @@ unsafe fn main_0() -> i32 {
             .as_ptr()
             .cast_mut())
         .cast_const() as *const libc::c_char,
-        ([
+        [
             104 as i32, 101 as i32, 108 as i32, 108 as i32, 111 as i32, 0 as i32,
         ]
         .as_ptr()
-        .cast_mut()),
-        ([104 as i32, 105 as i32, 0 as i32].as_ptr().cast_mut()),
-        ([104 as i32, 105 as i32, 0 as i32].as_ptr().cast_mut()),
-        ([
+        .cast_mut(),
+        [104 as i32, 105 as i32, 0 as i32].as_ptr().cast_mut(),
+        [104 as i32, 105 as i32, 0 as i32].as_ptr().cast_mut(),
+        [
             104 as i32, 101 as i32, 108 as i32, 108 as i32, 111 as i32, 0 as i32,
         ]
         .as_ptr()
-        .cast_mut()),
-        (120 as i32),
-        (121 as i32),
+        .cast_mut(),
+        120 as i32,
+        121 as i32,
     );
-    let mut b: [libc::c_char; 20] = [(0 as libc::c_char); 20];
+    let mut b: [libc::c_char; 20] = [0 as libc::c_char; 20];
     libc::snprintf(
         b.as_mut_ptr() as *mut libc::c_char,
         ::std::mem::size_of::<[libc::c_char; 20]>() as usize,
         (c"%ls".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-        ([119 as i32, 105 as i32, 100 as i32, 101 as i32, 0 as i32]
+        [119 as i32, 105 as i32, 100 as i32, 101 as i32, 0 as i32]
             .as_ptr()
-            .cast_mut()),
+            .cast_mut(),
     );
-    libc::puts(((b.as_mut_ptr()).cast_const()));
+    libc::puts((b.as_mut_ptr()).cast_const());
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

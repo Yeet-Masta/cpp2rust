@@ -19,19 +19,19 @@ fn main_0() -> i32 {
         Some(__f) => Ptr::alloc(__f),
         None => Ptr::null(),
     };
-    assert!((!((fp).is_null())));
+    assert!(!((fp).is_null()));
     assert!(
-        (match (Ptr::<i8>::from_string_literal(b"sentinel"))
+        match (Ptr::<i8>::from_string_literal(b"sentinel"))
             .with_c_bytes(|__bytes| (fp).write_stream(__bytes) == __bytes.len())
         {
             true => 0,
             false => -1,
-        } >= 0)
+        } >= 0
     );
-    assert!((libcc2rs::c_fclose(((fp).clone())) == 0));
+    assert!(libcc2rs::c_fclose((fp).clone()) == 0);
     libcc2rs::cpp2rust_errno().write(0);
     assert!(
-        (match (Ptr::<i8>::from_string_literal(b"unlink-\xff.tmp"))
+        match (Ptr::<i8>::from_string_literal(b"unlink-\xff.tmp"))
             .with_c_bytes(|__path| nix::unistd::unlink(__path))
         {
             Ok(()) => 0,
@@ -39,9 +39,9 @@ fn main_0() -> i32 {
                 libcc2rs::cpp2rust_errno().write(__e as i32);
                 -1
             }
-        } == -1_i32)
+        } == -1_i32
     );
-    assert!(((libcc2rs::cpp2rust_errno().read()) == libc::ENOENT));
+    assert!((libcc2rs::cpp2rust_errno().read()) == libc::ENOENT);
     fp = match CFile::open(
         &(sibling).to_c_u8_bytes(),
         &(Ptr::<i8>::from_string_literal(b"rb")).to_c_u8_bytes(),
@@ -49,8 +49,8 @@ fn main_0() -> i32 {
         Some(__f) => Ptr::alloc(__f),
         None => Ptr::null(),
     };
-    assert!((!((fp).is_null())));
-    assert!((libcc2rs::c_fclose(((fp).clone())) == 0));
+    assert!(!((fp).is_null()));
+    assert!(libcc2rs::c_fclose((fp).clone()) == 0);
     fp = match CFile::open(
         &(Ptr::<i8>::from_string_literal(b"unlink-\xff.tmp")).to_c_u8_bytes(),
         &(Ptr::<i8>::from_string_literal(b"wb")).to_c_u8_bytes(),
@@ -59,11 +59,11 @@ fn main_0() -> i32 {
         None => Ptr::null(),
     };
     let st: Value<libcc2rs::Stat> = Rc::new(RefCell::new(Default::default()));
-    if (!((fp).is_null())) {
-        assert!((libcc2rs::c_fclose(((fp).clone())) == 0));
+    if !((fp).is_null()) {
+        assert!(libcc2rs::c_fclose((fp).clone()) == 0);
         assert!(
-            (({
-                let mut __tmp_0 = { (st.as_pointer()) };
+            ({
+                let mut __tmp_0 = { st.as_pointer() };
                 match (Ptr::<i8>::from_string_literal(b"unlink-\xff.tmp"))
                     .with_c_bytes(nix::sys::stat::stat)
                 {
@@ -77,10 +77,10 @@ fn main_0() -> i32 {
                     }
                 }
             } == 0)
-                && ({ (*st.borrow()).st_size } == (0 as ::libc::off_t)))
+                && ({ (*st.borrow()).st_size } == (0 as ::libc::off_t))
         );
         assert!(
-            (match (Ptr::<i8>::from_string_literal(b"unlink-\xff.tmp")).with_c_os_str(|__from| {
+            match (Ptr::<i8>::from_string_literal(b"unlink-\xff.tmp")).with_c_os_str(|__from| {
                 (Ptr::<i8>::from_string_literal(b"unlink-\xfe.tmp"))
                     .with_c_os_str(|__to| ::std::fs::rename(__from, __to))
             }) {
@@ -89,15 +89,15 @@ fn main_0() -> i32 {
                     libcc2rs::cpp2rust_errno().write(__e.raw_os_error().unwrap_or(::libc::EIO));
                     -1
                 }
-            } == 0)
+            } == 0
         );
         let mut fd: i32 = libcc2rs::c_open(
-            (Ptr::<i8>::from_string_literal(b"unlink-\xfe.tmp")),
-            (::libc::O_RDONLY),
+            Ptr::<i8>::from_string_literal(b"unlink-\xfe.tmp"),
+            ::libc::O_RDONLY,
             Box::<[VaArg]>::from([]),
         );
-        assert!((fd >= 0));
-        assert!((FdRegistry::close((fd)) == 0));
+        assert!(fd >= 0);
+        assert!(FdRegistry::close(fd) == 0);
         let mut path: Ptr<i8> = match (Ptr::<i8>::from_string_literal(b"unlink-\xfe.tmp"))
             .with_c_os_str(|__path| ::std::fs::canonicalize(__path))
         {
@@ -108,7 +108,7 @@ fn main_0() -> i32 {
                     Ptr::alloc_array(CChar::from_byte_vec(__bytes).into_boxed_slice())
                 } else {
                     (Ptr::<i8>::null()).write_c_bytes(&__bytes);
-                    (Ptr::<i8>::null())
+                    Ptr::<i8>::null()
                 }
             }
             Err(__e) => {
@@ -116,9 +116,9 @@ fn main_0() -> i32 {
                 Ptr::null()
             }
         };
-        assert!((!((path).is_null())));
+        assert!(!((path).is_null()));
         assert!(
-            ({
+            {
                 let mut __it1 = ({
                     let mut __tmp_1 = { (path).clone() };
                     let __t = ('/' as i32) as i8;
@@ -151,11 +151,11 @@ fn main_0() -> i32 {
                         break 0;
                     }
                 }
-            } == 0)
+            } == 0
         );
-        libcc2rs::c_free(((path).to_any()));
+        libcc2rs::c_free((path).to_any());
         assert!(
-            (match (Ptr::<i8>::from_string_literal(b"unlink-\xfe.tmp"))
+            match (Ptr::<i8>::from_string_literal(b"unlink-\xfe.tmp"))
                 .with_c_bytes(|__path| nix::unistd::unlink(__path))
             {
                 Ok(()) => 0,
@@ -163,12 +163,12 @@ fn main_0() -> i32 {
                     libcc2rs::cpp2rust_errno().write(__e as i32);
                     -1
                 }
-            } == 0)
+            } == 0
         );
     }
     assert!(
-        (({
-            let mut __tmp_2 = { (st.as_pointer()) };
+        ({
+            let mut __tmp_2 = { st.as_pointer() };
             match (sibling).with_c_bytes(nix::sys::stat::stat) {
                 Ok(__s) => {
                     (__tmp_2).with_mut(|__st| *__st = Stat::from_libc(&__s));
@@ -180,16 +180,16 @@ fn main_0() -> i32 {
                 }
             }
         } == 0)
-            && ({ (*st.borrow()).st_size } == (8 as ::libc::off_t)))
+            && ({ (*st.borrow()).st_size } == (8 as ::libc::off_t))
     );
     assert!(
-        (match (sibling).with_c_bytes(|__path| nix::unistd::unlink(__path)) {
+        match (sibling).with_c_bytes(|__path| nix::unistd::unlink(__path)) {
             Ok(()) => 0,
             Err(__e) => {
                 libcc2rs::cpp2rust_errno().write(__e as i32);
                 -1
             }
-        } == 0)
+        } == 0
     );
     return 0;
 }

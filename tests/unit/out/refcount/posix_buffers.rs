@@ -300,28 +300,28 @@ pub fn visit_18(
     mut kind: i32,
     mut at: Ptr<Ftw>,
 ) -> i32 {
-    if (kind == (0_i32)) {
+    if kind == (0_i32) {
         (*files_14.with(Value::clone).borrow_mut()).postfix_inc();
         sizes_17.with(|rc| {
-            *rc.borrow_mut() += ({ (field!(st, st_size).read() as i32) } * {
-                (if (((elem!(path, field!(at, base).read()).read()) as i32) == ('a' as i32)) {
+            *rc.borrow_mut() += { field!(st, st_size).read() as i32 } * {
+                if ((elem!(path, field!(at, base).read()).read()) as i32) == ('a' as i32) {
                     1
                 } else {
                     100
-                })
-            })
+                }
+            }
         });
     } else {
         (*directories_15.with(Value::clone).borrow_mut()).postfix_inc();
     }
-    if ({ field!(at, level).read() } > { deepest_16.with(|rc| *rc.borrow()) }) {
+    if { field!(at, level).read() } > { deepest_16.with(|rc| *rc.borrow()) } {
         deepest_16.with(|rc| *rc.borrow_mut() = field!(at, level).read());
     }
     return 0;
 }
 pub fn count_files_19(mut path: Ptr<i8>, mut st: Ptr<libcc2rs::Stat>, mut kind: i32) -> i32 {
-    return if ((kind == (0_i32))
-        && ((*(*files_14.with(Value::clone).borrow_mut()).prefix_inc()) == 2))
+    return if (kind == (0_i32))
+        && ((*(*files_14.with(Value::clone).borrow_mut()).prefix_inc()) == 2)
     {
         7
     } else {
@@ -340,62 +340,68 @@ pub fn write_file_20(mut path: Ptr<i8>, mut text: Ptr<i8>) {
         true => 0,
         false => -1,
     };
-    libcc2rs::c_fclose(((f).clone()));
+    libcc2rs::c_fclose((f).clone());
 }
 pub fn numbers_21() {
     let seed: Value<Box<[u16]>> = Rc::new(RefCell::new(Box::<[_]>::from([1_u16, 2_u16, 3_u16])));
-    let mut a: f64 = ({ erand48_foreign(seed.decay()) });
-    let mut b: i64 = ({ nrand48_foreign(seed.decay()) });
-    let mut c: i64 = ({ jrand48_foreign(seed.decay()) });
+    let mut a: f64 = { erand48_foreign(seed.decay()) };
+    let mut b: i64 = { nrand48_foreign(seed.decay()) };
+    let mut c: i64 = { jrand48_foreign(seed.decay()) };
     printf!(
         b"%.6f %ld %ld %d\n",
         a,
         b,
         c,
-        ((*seed.borrow())[(0) as usize] as i32)
+        (*seed.borrow())[(0) as usize] as i32
     );
     let params: Value<Box<[u16]>> = Rc::new(RefCell::new(Box::<[_]>::from([
         1_u16, 2_u16, 3_u16, 4_u16, 5_u16, 6_u16, 7_u16,
     ])));
-    ({ lcong48_foreign(params.decay()) });
+    {
+        lcong48_foreign(params.decay())
+    };
     printf!(b"%ld\n", libcc2rs::c_lrand48());
     let s: Value<f64> = Rc::new(RefCell::new(0_f64));
     let k: Value<f64> = Rc::new(RefCell::new(0_f64));
-    ({ sincos_foreign(0.5_f64, (s.as_pointer()), (k.as_pointer())) });
+    {
+        sincos_foreign(0.5_f64, s.as_pointer(), k.as_pointer())
+    };
     let sign: Value<i32> = Rc::new(RefCell::new(0_i32));
-    let mut g: f64 = ({ lgamma_r_foreign(-0.5_f64, (sign.as_pointer())) });
+    let mut g: f64 = { lgamma_r_foreign(-0.5_f64, sign.as_pointer()) };
     printf!(
         b"%.6f %.6f %.6f %d %d\n",
-        (*s.borrow()),
-        (*k.borrow()),
+        *s.borrow(),
+        *k.borrow(),
         g,
-        (*sign.borrow()),
-        ({ finite_foreign(1_f64,) })
+        *sign.borrow(),
+        { finite_foreign(1_f64,) }
     );
     let load: Value<Box<[f64]>> =
         Rc::new(RefCell::new((0..3).map(|_| 0_f64).collect::<Box<[f64]>>()));
-    printf!(b"%d\n", ({ getloadavg_foreign(load.decay(), 3,) }));
-    printf!(b"%s\n", ({ l64a_foreign(123456_i64,) }));
+    printf!(b"%d\n", { getloadavg_foreign(load.decay(), 3,) });
+    printf!(b"%s\n", { l64a_foreign(123456_i64,) });
 }
 pub fn strings_22() {
     let text: Value<Box<[i8]>> = Rc::new(RefCell::new(i8::array_from_literal(b"swap-them-all!\0")));
     let out: Value<Box<[i8]>> = Rc::new(RefCell::new(Box::<[_]>::from([0_i8; 16])));
-    ({ swab_foreign((text.decay()).to_any(), (out.decay()).to_any(), 14_isize) });
+    {
+        swab_foreign((text.decay()).to_any(), (out.decay()).to_any(), 14_isize)
+    };
     printf!(b"%s\n", out.decay());
     printf!(
         b"%s %s\n",
-        libcc2rs::c_strchr((text.decay()), ('-' as i32)),
-        libcc2rs::c_strrchr((text.decay()), ('-' as i32))
+        libcc2rs::c_strchr(text.decay(), '-' as i32),
+        libcc2rs::c_strrchr(text.decay(), '-' as i32)
     );
-    libcc2rs::c_strchr((text.decay()), ('-' as i32)).write((('+' as i32) as i8));
+    libcc2rs::c_strchr(text.decay(), '-' as i32).write(('+' as i32) as i8);
     printf!(
         b"%s %d\n",
         text.decay(),
-        (((libcc2rs::c_strchr((text.decay()), ('?' as i32))).is_null()) as i32)
+        ((libcc2rs::c_strchr(text.decay(), '?' as i32)).is_null()) as i32
     );
     let mut cd: AnyPtr = libcc2rs::c_iconv_open(
-        (Ptr::<i8>::from_string_literal(b"UTF-16LE")),
-        (Ptr::<i8>::from_string_literal(b"UTF-8")),
+        Ptr::<i8>::from_string_literal(b"UTF-16LE"),
+        Ptr::<i8>::from_string_literal(b"UTF-8"),
     );
     let in_: Value<Box<[i8]>> = Rc::new(RefCell::new(i8::array_from_literal(b"h\xc3\xa9!\0")));
     let wide: Value<Box<[i8]>> =
@@ -405,122 +411,110 @@ pub fn strings_22() {
     let left: Value<usize> = Rc::new(RefCell::new((in_.decay()).to_c_string_iterator().count()));
     let room: Value<usize> = Rc::new(RefCell::new(::std::mem::size_of::<[i8; 16]>()));
     let mut n: usize = libcc2rs::c_iconv(
-        ((cd).clone()),
-        (from.as_pointer()),
-        (left.as_pointer()),
-        (to.as_pointer()),
-        (room.as_pointer()),
+        (cd).clone(),
+        from.as_pointer(),
+        left.as_pointer(),
+        to.as_pointer(),
+        room.as_pointer(),
     );
     printf!(
         b"%zu %zu %zu %d %d\n",
         n,
-        (*left.borrow()),
-        (*room.borrow()),
-        ((((*from.borrow()).clone() - in_.decay()) as i64) as i32),
-        ((((*to.borrow()).clone() - wide.decay()) as i64) as i32)
+        *left.borrow(),
+        *room.borrow(),
+        (((*from.borrow()).clone() - in_.decay()) as i64) as i32,
+        (((*to.borrow()).clone() - wide.decay()) as i64) as i32
     );
     {
         let mut i: i32 = 0;
-        'loop_: while (i < 6) {
+        'loop_: while i < 6 {
             'for_body: {
-                printf!(b"%02x ", (((*wide.borrow())[(i) as usize] as i32) & 255));
+                printf!(b"%02x ", ((*wide.borrow())[(i) as usize] as i32) & 255);
             }
             i.prefix_inc();
         }
     }
-    printf!(b"%d\n", libcc2rs::c_iconv_close(((cd).clone())));
+    printf!(b"%d\n", libcc2rs::c_iconv_close((cd).clone()));
     printf!(
         b"%d\n",
-        ((libcc2rs::c_iconv_open(
-            (Ptr::<i8>::from_string_literal(b"no-such-set")),
-            (Ptr::<i8>::from_string_literal(b"UTF-8"))
-        ) == <AnyPtr>::from_int((-1_i32) as usize)) as i32)
+        (libcc2rs::c_iconv_open(
+            Ptr::<i8>::from_string_literal(b"no-such-set"),
+            Ptr::<i8>::from_string_literal(b"UTF-8")
+        ) == <AnyPtr>::from_int((-1_i32) as usize)) as i32
     );
 }
 pub fn network_23() {
     let a: Value<libcc2rs::InAddr> = Rc::new(RefCell::new(Default::default()));
-    printf!(
-        b"%d ",
-        ({
-            inet_aton_foreign(
-                Ptr::<i8>::from_string_literal(b"10.1.2.3"),
-                (a.as_pointer()),
-            )
-        })
-    );
-    printf!(
-        b"%s\n",
-        ({
-            Ptr::<i8>::alloc_c_str(
-                std::net::Ipv4Addr::from(u32::from_be((*a.borrow()).s_addr))
-                    .to_string()
-                    .as_bytes(),
-            )
-        })
-    );
+    printf!(b"%d ", {
+        inet_aton_foreign(Ptr::<i8>::from_string_literal(b"10.1.2.3"), a.as_pointer())
+    });
+    printf!(b"%s\n", {
+        Ptr::<i8>::alloc_c_str(
+            std::net::Ipv4Addr::from(u32::from_be((*a.borrow()).s_addr))
+                .to_string()
+                .as_bytes(),
+        )
+    });
     let name: Value<Box<[i8]>> =
         Rc::new(RefCell::new((0..16).map(|_| 0_i8).collect::<Box<[i8]>>()));
     printf!(
         b"%s %s\n",
-        ({ if_indextoname_foreign(1_u32, name.decay(),) }),
+        { if_indextoname_foreign(1_u32, name.decay(),) },
         name.decay()
     );
-    printf!(b"%s\n", ({ gai_strerror_foreign(-2_i32,) }));
+    printf!(b"%s\n", { gai_strerror_foreign(-2_i32,) });
     let sa: Value<libcc2rs::SockaddrIn> = Rc::new(RefCell::new(Default::default()));
     {
         let mut __tmp_0 = { (sa.as_pointer()).to_any() };
-        (__tmp_0).memset((0) as u8, (16usize));
-        ((__tmp_0).clone())
+        (__tmp_0).memset((0) as u8, 16usize);
+        (__tmp_0).clone()
     };
     (*sa.borrow_mut()).sin_family = 2_u16;
-    (*sa.borrow_mut()).sin_port = ((u16::to_be((8080_u16))) as ::libc::in_port_t);
+    (*sa.borrow_mut()).sin_port = (u16::to_be(8080_u16)) as ::libc::in_port_t;
     (*sa.borrow_mut()).sin_addr = (*a.borrow()).clone();
     let host: Value<Box<[i8]>> =
         Rc::new(RefCell::new((0..64).map(|_| 0_i8).collect::<Box<[i8]>>()));
     let service: Value<Box<[i8]>> =
         Rc::new(RefCell::new((0..16).map(|_| 0_i8).collect::<Box<[i8]>>()));
-    let mut e: i32 = ({
+    let mut e: i32 = {
         getnameinfo_foreign(
             (sa.as_pointer()).reinterpret_cast::<libcc2rs::Sockaddr>(),
-            (16usize as libc::socklen_t),
+            16usize as libc::socklen_t,
             host.decay(),
-            (::std::mem::size_of::<[i8; 64]>() as libc::socklen_t),
+            ::std::mem::size_of::<[i8; 64]>() as libc::socklen_t,
             service.decay(),
-            (::std::mem::size_of::<[i8; 16]>() as libc::socklen_t),
-            (1 | 2),
+            ::std::mem::size_of::<[i8; 16]>() as libc::socklen_t,
+            1 | 2,
         )
-    });
+    };
     printf!(b"%d %s %s\n", e, host.decay(), service.decay());
     let mut h: Ptr<Hostent> =
-        libcc2rs::c_gethostbyname((Ptr::<i8>::from_string_literal(b"127.0.0.1")));
+        libcc2rs::c_gethostbyname(Ptr::<i8>::from_string_literal(b"127.0.0.1"));
     printf!(
         b"%s %d %d\n",
         field!(h, h_name).cloned(),
         field!(h, h_length).read(),
-        (((elem!(field!(h, h_addr_list).cloned(), 1).read()).is_null()) as i32)
+        ((elem!(field!(h, h_addr_list).cloned(), 1).read()).is_null()) as i32
     );
     {
         let mut __tmp_1 = { (a.as_pointer()).to_any() };
         (__tmp_1).memcpy(
             &((elem!(field!(h, h_addr_list).cloned(), 0).read()).to_any()),
-            (field!(h, h_length).read() as usize),
+            field!(h, h_length).read() as usize,
         );
-        ((__tmp_1).clone())
+        (__tmp_1).clone()
     };
-    printf!(
-        b"%s\n",
-        ({
-            Ptr::<i8>::alloc_c_str(
-                std::net::Ipv4Addr::from(u32::from_be((*a.borrow()).s_addr))
-                    .to_string()
-                    .as_bytes(),
-            )
-        })
-    );
+    printf!(b"%s\n", {
+        Ptr::<i8>::alloc_c_str(
+            std::net::Ipv4Addr::from(u32::from_be((*a.borrow()).s_addr))
+                .to_string()
+                .as_bytes(),
+        )
+    });
 }
 pub fn files_and_ids_24() {
     let dir: Value<Box<[i8]>> = Rc::new(RefCell::new(i8::array_from_literal(b"/tmp/gn1-XXXXXX\0")));
-    libcc2rs::c_mkdtemp((dir.decay()));
+    libcc2rs::c_mkdtemp(dir.decay());
     let path: Value<Box<[i8]>> =
         Rc::new(RefCell::new((0..64).map(|_| 0_i8).collect::<Box<[i8]>>()));
     let other: Value<Box<[i8]>> =
@@ -536,16 +530,16 @@ pub fn files_and_ids_24() {
         if (::std::mem::size_of::<[i8; 64]>()) > 0 {
             let __n = ::std::cmp::min(__b.len(), (::std::mem::size_of::<[i8; 64]>()) - 1);
             (__tmp_2).write_c_bytes(&__b[..__n]);
-            elem!((__tmp_2), __n).write(0);
+            elem!(__tmp_2, __n).write(0);
         }
         __b.len() as i32
     };
-    ({
+    {
         write_file_20(
             path.decay(),
             Ptr::<i8>::from_string_literal(b"hello, world"),
         )
-    });
+    };
     {
         let mut __tmp_3 = { other.decay() };
         let __b = (Ptr::<i8>::from_string_literal(b"%s/d")).with_c_bytes(|__fmt| {
@@ -554,12 +548,12 @@ pub fn files_and_ids_24() {
         if (::std::mem::size_of::<[i8; 64]>()) > 0 {
             let __n = ::std::cmp::min(__b.len(), (::std::mem::size_of::<[i8; 64]>()) - 1);
             (__tmp_3).write_c_bytes(&__b[..__n]);
-            elem!((__tmp_3), __n).write(0);
+            elem!(__tmp_3, __n).write(0);
         }
         __b.len() as i32
     };
     match (other.decay()).with_c_bytes(|__path| {
-        nix::unistd::mkdir(__path, nix::sys::stat::Mode::from_bits_truncate((448_u32)))
+        nix::unistd::mkdir(__path, nix::sys::stat::Mode::from_bits_truncate(448_u32))
     }) {
         Ok(()) => 0,
         Err(__e) => {
@@ -575,16 +569,18 @@ pub fn files_and_ids_24() {
         if (::std::mem::size_of::<[i8; 64]>()) > 0 {
             let __n = ::std::cmp::min(__b.len(), (::std::mem::size_of::<[i8; 64]>()) - 1);
             (__tmp_4).write_c_bytes(&__b[..__n]);
-            elem!((__tmp_4), __n).write(0);
+            elem!(__tmp_4, __n).write(0);
         }
         __b.len() as i32
     };
-    ({ write_file_20(other.decay(), Ptr::<i8>::from_string_literal(b"bb")) });
+    {
+        write_file_20(other.decay(), Ptr::<i8>::from_string_literal(b"bb"))
+    };
     libcc2rs::c_nftw(
-        (dir.decay()),
-        (FnPtr::<fn(Ptr<i8>, Ptr<libcc2rs::Stat>, i32, Ptr<Ftw>) -> i32>::new(visit_18)),
-        (8),
-        (1_i32),
+        dir.decay(),
+        FnPtr::<fn(Ptr<i8>, Ptr<libcc2rs::Stat>, i32, Ptr<Ftw>) -> i32>::new(visit_18),
+        8,
+        1_i32,
     );
     printf!(
         b"%d %d %d %d\n",
@@ -597,51 +593,50 @@ pub fn files_and_ids_24() {
     printf!(
         b"%d\n",
         libcc2rs::c_ftw(
-            (dir.decay()),
-            (FnPtr::<fn(Ptr<i8>, Ptr<libcc2rs::Stat>, i32) -> i32>::new(count_files_19)),
-            (8)
+            dir.decay(),
+            FnPtr::<fn(Ptr<i8>, Ptr<libcc2rs::Stat>, i32) -> i32>::new(count_files_19),
+            8
         )
     );
-    let mut from: i32 =
-        libcc2rs::c_open((path.decay()), (::libc::O_RDONLY), Box::<[VaArg]>::from([]));
+    let mut from: i32 = libcc2rs::c_open(path.decay(), ::libc::O_RDONLY, Box::<[VaArg]>::from([]));
     let mut to: i32 = libcc2rs::c_open(
-        (other.decay()),
-        (::libc::O_RDWR | ::libc::O_TRUNC),
+        other.decay(),
+        ::libc::O_RDWR | ::libc::O_TRUNC,
         Box::<[VaArg]>::from([]),
     );
-    let at: Value<::libc::off_t> = Rc::new(RefCell::new((7 as ::libc::off_t)));
+    let at: Value<::libc::off_t> = Rc::new(RefCell::new(7 as ::libc::off_t));
     printf!(
         b"%zd %d\n",
-        ({ sendfile_foreign(to, from, (at.as_pointer()), 100_usize,) }),
-        ((*at.borrow()) as i32)
+        { sendfile_foreign(to, from, at.as_pointer(), 100_usize,) },
+        (*at.borrow()) as i32
     );
     let in_: Value<i64> = Rc::new(RefCell::new(0_i64));
     printf!(
         b"%zd %d\n",
-        ({
+        {
             copy_file_range_foreign(
                 from,
-                (in_.as_pointer()),
+                in_.as_pointer(),
                 to,
                 Ptr::<i64>::null(),
                 5_usize,
                 0_u32,
             )
-        }),
-        ((*in_.borrow()) as i32)
+        },
+        (*in_.borrow()) as i32
     );
     printf!(
         b"%.*s\n",
-        ((libcc2rs::c_pread(
-            (to),
-            ((buf.decay()).to_any()),
-            (::std::mem::size_of::<[i8; 64]>()),
-            (0 as ::libc::off_t)
-        )) as i32),
+        (libcc2rs::c_pread(
+            to,
+            (buf.decay()).to_any(),
+            ::std::mem::size_of::<[i8; 64]>(),
+            0 as ::libc::off_t
+        )) as i32,
         buf.decay()
     );
-    FdRegistry::close((from));
-    FdRegistry::close((to));
+    FdRegistry::close(from);
+    FdRegistry::close(to);
     {
         let mut __tmp_5 = { link.decay() };
         let __b = (Ptr::<i8>::from_string_literal(b"%s/l")).with_c_bytes(|__fmt| {
@@ -650,20 +645,20 @@ pub fn files_and_ids_24() {
         if (::std::mem::size_of::<[i8; 64]>()) > 0 {
             let __n = ::std::cmp::min(__b.len(), (::std::mem::size_of::<[i8; 64]>()) - 1);
             (__tmp_5).write_c_bytes(&__b[..__n]);
-            elem!((__tmp_5), __n).write(0);
+            elem!(__tmp_5, __n).write(0);
         }
         __b.len() as i32
     };
-    libcc2rs::c_symlink((Ptr::<i8>::from_string_literal(b"target")), (link.decay()));
-    let mut n: isize = ({
+    libcc2rs::c_symlink(Ptr::<i8>::from_string_literal(b"target"), link.decay());
+    let mut n: isize = {
         readlinkat_foreign(
             -100_i32,
             link.decay(),
             buf.decay(),
             ::std::mem::size_of::<[i8; 64]>(),
         )
-    });
-    printf!(b"%.*s\n", (n as i32), buf.decay());
+    };
+    printf!(b"%.*s\n", n as i32, buf.decay());
     let mut f: Ptr<CFile> = match CFile::open(
         &(path.decay()).to_c_u8_bytes(),
         &(Ptr::<i8>::from_string_literal(b"r+")).to_c_u8_bytes(),
@@ -671,19 +666,14 @@ pub fn files_and_ids_24() {
         Some(__f) => Ptr::alloc(__f),
         None => Ptr::null(),
     };
-    libcc2rs::c_use_file(((f).clone()));
+    libcc2rs::c_use_file((f).clone());
     let mut c: i32 = (f).getc();
-    libcc2rs::c_fputc(('!' as i32), (libcc2rs::c_stdout()));
-    libcc2rs::c_fputc((c), libcc2rs::c_stdout());
-    libcc2rs::c_use_file(((f).clone()));
-    let mut m: usize = libcc2rs::c_fread(
-        ((buf.decay()).to_any()),
-        (1_usize),
-        (4_usize),
-        ((f).clone()),
-    );
+    libcc2rs::c_fputc('!' as i32, libcc2rs::c_stdout());
+    libcc2rs::c_fputc(c, libcc2rs::c_stdout());
+    libcc2rs::c_use_file((f).clone());
+    let mut m: usize = libcc2rs::c_fread((buf.decay()).to_any(), 1_usize, 4_usize, (f).clone());
     printf!(b" %zu %.4s\n", m, buf.decay());
-    libcc2rs::c_fclose(((f).clone()));
+    libcc2rs::c_fclose((f).clone());
     f = match CFile::open(
         &(path.decay()).to_c_u8_bytes(),
         &(Ptr::<i8>::from_string_literal(b"w+")).to_c_u8_bytes(),
@@ -691,11 +681,11 @@ pub fn files_and_ids_24() {
         Some(__f) => Ptr::alloc(__f),
         None => Ptr::null(),
     };
-    libcc2rs::c_use_file(((f).clone()));
-    libcc2rs::c_putw((123456789), ((f).clone()));
+    libcc2rs::c_use_file((f).clone());
+    libcc2rs::c_putw(123456789, (f).clone());
     (f).with_mut(|__f| __f.rewind());
-    printf!(b"%d\n", libcc2rs::c_getw(((f).clone())));
-    libcc2rs::c_fclose(((f).clone()));
+    printf!(b"%d\n", libcc2rs::c_getw((f).clone()));
+    libcc2rs::c_fclose((f).clone());
     match (path.decay()).with_c_bytes(|__path| nix::unistd::unlink(__path)) {
         Ok(()) => 0,
         Err(__e) => {
@@ -725,7 +715,7 @@ pub fn files_and_ids_24() {
         if (::std::mem::size_of::<[i8; 64]>()) > 0 {
             let __n = ::std::cmp::min(__b.len(), (::std::mem::size_of::<[i8; 64]>()) - 1);
             (__tmp_6).write_c_bytes(&__b[..__n]);
-            elem!((__tmp_6), __n).write(0);
+            elem!(__tmp_6, __n).write(0);
         }
         __b.len() as i32
     };
@@ -751,9 +741,9 @@ pub fn files_and_ids_24() {
     let s: Value<::libc::uid_t> = Rc::new(RefCell::new(0 as ::libc::uid_t));
     printf!(
         b"%d %d\n",
-        ({ getresuid_foreign((r.as_pointer()), (e.as_pointer()), (s.as_pointer()),) }),
-        ((((*r.borrow()) == nix::unistd::getuid().as_raw())
-            && ((*e.borrow()) == nix::unistd::geteuid().as_raw())) as i32)
+        { getresuid_foreign(r.as_pointer(), e.as_pointer(), s.as_pointer(),) },
+        (((*r.borrow()) == nix::unistd::getuid().as_raw())
+            && ((*e.borrow()) == nix::unistd::geteuid().as_raw())) as i32
     );
     let pw: Value<libcc2rs::Passwd> = Rc::new(RefCell::new(Default::default()));
     let found: Value<Ptr<libcc2rs::Passwd>> =
@@ -763,128 +753,133 @@ pub fn files_and_ids_24() {
     printf!(
         b"%d %s %d\n",
         libcc2rs::c_getpwnam_r(
-            (Ptr::<i8>::from_string_literal(b"root")),
-            (pw.as_pointer()),
-            (big.decay()),
-            (::std::mem::size_of::<[i8; 1024]>()),
-            (found.as_pointer())
+            Ptr::<i8>::from_string_literal(b"root"),
+            pw.as_pointer(),
+            big.decay(),
+            ::std::mem::size_of::<[i8; 1024]>(),
+            found.as_pointer()
         ),
-        field!((*found.borrow()), pw_name).cloned(),
-        ({ (*pw.borrow()).pw_uid } as i32)
+        field!(*found.borrow(), pw_name).cloned(),
+        { (*pw.borrow()).pw_uid } as i32
     );
     printf!(
         b"%d %d\n",
         libcc2rs::c_getpwnam_r(
-            (Ptr::<i8>::from_string_literal(b"root")),
-            (pw.as_pointer()),
-            (big.decay()),
-            (3_usize),
-            (found.as_pointer())
+            Ptr::<i8>::from_string_literal(b"root"),
+            pw.as_pointer(),
+            big.decay(),
+            3_usize,
+            found.as_pointer()
         ),
-        (((*found.borrow()).is_null()) as i32)
+        ((*found.borrow()).is_null()) as i32
     );
     let gr: Value<Group> = Rc::new(RefCell::new(<Group>::zero_init()));
     let g: Value<Ptr<Group>> = Rc::new(RefCell::new(Ptr::<Group>::null()));
     printf!(
         b"%d %s %d\n",
         libcc2rs::c_getgrgid_r(
-            (0_u32),
-            (gr.as_pointer()),
-            (big.decay()),
-            (::std::mem::size_of::<[i8; 1024]>()),
-            (g.as_pointer())
+            0_u32,
+            gr.as_pointer(),
+            big.decay(),
+            ::std::mem::size_of::<[i8; 1024]>(),
+            g.as_pointer()
         ),
-        field!((*g.borrow()), gr_name).cloned(),
-        ((!(({ (*gr.borrow()).gr_mem.clone() }).is_null())) as i32)
+        field!(*g.borrow(), gr_name).cloned(),
+        (!(({ (*gr.borrow()).gr_mem.clone() }).is_null())) as i32
     );
     let mut users: i32 = 0;
-    ({ setpwent_foreign() });
+    {
+        setpwent_foreign()
+    };
     'loop_: while !(libcc2rs::c_getpwent()).is_null() {
         users.postfix_inc();
     }
     ({ endpwent_foreign() });
-    printf!(b"%d\n", ((users > 0) as i32));
+    printf!(b"%d\n", (users > 0) as i32);
 }
 pub fn processes_25() {
     let mut child: i32 = libcc2rs::c_fork();
-    if (child == 0) {
-        libcc2rs::cpp2rust_quick_exit((3));
+    if child == 0 {
+        libcc2rs::cpp2rust_quick_exit(3);
     }
     let status: Value<i32> = Rc::new(RefCell::new(0_i32));
     let use_: Value<rusage> = <Value<rusage>>::default();
     printf!(
         b"%d ",
-        ((({ wait4_foreign(child, (status.as_pointer()), 0, (use_.as_pointer()),) }) == child)
-            as i32)
+        (({ wait4_foreign(child, status.as_pointer(), 0, use_.as_pointer(),) }) == child) as i32
     );
     printf!(
         b"%d %d\n",
-        (((*status.borrow()) & 65280) >> 8),
-        (((anon_0::ru_maxrss(field_ptr!(use_.as_pointer(), anon_0)).read()) > 0_i64) as i32)
+        ((*status.borrow()) & 65280) >> 8,
+        ((anon_0::ru_maxrss(field_ptr!(use_.as_pointer(), anon_0)).read()) > 0_i64) as i32
     );
-    let t: Value<::libc::time_t> = Rc::new(RefCell::new((86400 as ::libc::time_t)));
+    let t: Value<::libc::time_t> = Rc::new(RefCell::new(86400 as ::libc::time_t));
     let text: Value<Box<[i8]>> =
         Rc::new(RefCell::new((0..32).map(|_| 0_i8).collect::<Box<[i8]>>()));
     let tm: Value<libcc2rs::Tm> = Rc::new(RefCell::new(Default::default()));
     printf!(
         b"%s",
         libcc2rs::c_time_text(
-            libcc2rs::c_asctime(
-                ({
-                    let mut __tmp_7 = { (tm.as_pointer()) };
-                    match jiff::Timestamp::from_second((t.as_pointer()).read()) {
-                        Ok(__ts) => {
-                            let __dt = __ts.to_zoned(jiff::tz::TimeZone::UTC);
-                            (__tmp_7).with_mut(|__tm| *__tm = Tm::from_zoned(&__dt));
-                            ((__tmp_7).clone())
-                        }
-                        Err(_) => {
-                            libcc2rs::cpp2rust_errno().write(::libc::EOVERFLOW);
-                            Ptr::null()
-                        }
+            libcc2rs::c_asctime({
+                let mut __tmp_7 = { tm.as_pointer() };
+                match jiff::Timestamp::from_second((t.as_pointer()).read()) {
+                    Ok(__ts) => {
+                        let __dt = __ts.to_zoned(jiff::tz::TimeZone::UTC);
+                        (__tmp_7).with_mut(|__tm| *__tm = Tm::from_zoned(&__dt));
+                        (__tmp_7).clone()
                     }
-                })
-            ),
-            (text.decay())
+                    Err(_) => {
+                        libcc2rs::cpp2rust_errno().write(::libc::EOVERFLOW);
+                        Ptr::null()
+                    }
+                }
+            }),
+            text.decay()
         )
     );
     libcc2rs::c_setenv(
-        (Ptr::<i8>::from_string_literal(b"TZ")),
-        (Ptr::<i8>::from_string_literal(b"UTC")),
-        (1),
+        Ptr::<i8>::from_string_literal(b"TZ"),
+        Ptr::<i8>::from_string_literal(b"UTC"),
+        1,
     );
-    ({ tzset_foreign() });
+    {
+        tzset_foreign()
+    };
     printf!(
         b"%s",
-        libcc2rs::c_time_text(libcc2rs::c_ctime((t.as_pointer())), (text.decay()))
+        libcc2rs::c_time_text(libcc2rs::c_ctime(t.as_pointer()), text.decay())
     );
     libcc2rs::c_pthread_setname_np(
-        (libcc2rs::thread_id()),
-        (Ptr::<i8>::from_string_literal(b"worker")),
+        libcc2rs::thread_id(),
+        Ptr::<i8>::from_string_literal(b"worker"),
     );
     let name: Value<Box<[i8]>> =
         Rc::new(RefCell::new((0..16).map(|_| 0_i8).collect::<Box<[i8]>>()));
     printf!(
         b"%d %s\n",
         libcc2rs::c_pthread_getname_np(
-            (libcc2rs::thread_id()),
-            (name.decay()),
-            (::std::mem::size_of::<[i8; 16]>())
+            libcc2rs::thread_id(),
+            name.decay(),
+            ::std::mem::size_of::<[i8; 16]>()
         ),
         name.decay()
     );
     let tio: Value<libcc2rs::Termios> = Rc::new(RefCell::new(Default::default()));
     {
         let mut __tmp_8 = { (tio.as_pointer()).to_any() };
-        (__tmp_8).memset((255) as u8, (60usize));
-        ((__tmp_8).clone())
+        (__tmp_8).memset((255) as u8, 60usize);
+        (__tmp_8).clone()
     };
-    ({ cfmakeraw_foreign((tio.as_pointer())) });
-    ({ cfsetispeed_foreign((tio.as_pointer()), 13_u32) });
+    {
+        cfmakeraw_foreign(tio.as_pointer())
+    };
+    {
+        cfsetispeed_foreign(tio.as_pointer(), 13_u32)
+    };
     printf!(
         b"%d %d\n",
-        ((({ (*tio.borrow()).c_lflag } & 8_u32) != 0_u32) as i32),
-        ((({ cfgetispeed_foreign((tio.as_pointer()),) }) == 13_u32) as i32)
+        (({ (*tio.borrow()).c_lflag } & 8_u32) != 0_u32) as i32,
+        (({ cfgetispeed_foreign(tio.as_pointer(),) }) == 13_u32) as i32
     );
 }
 pub fn main() {
@@ -892,11 +887,21 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    ({ numbers_21() });
-    ({ strings_22() });
-    ({ network_23() });
-    ({ files_and_ids_24() });
-    ({ processes_25() });
+    {
+        numbers_21()
+    };
+    {
+        strings_22()
+    };
+    {
+        network_23()
+    };
+    {
+        files_and_ids_24()
+    };
+    {
+        processes_25()
+    };
     return 0;
 }
 libcc2rs::foreign_struct!(rusage);

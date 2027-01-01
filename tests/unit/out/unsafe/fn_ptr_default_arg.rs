@@ -23,15 +23,15 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    assert!(((apply_1(5, None,)) == (5)));
-    assert!(((apply_1(5, None,)) == (5)));
-    assert!(((apply_1(5, Some(identity_0 as unsafe fn(i32) -> i32),)) == (5)));
+    assert!((apply_1(5, None,)) == (5));
+    assert!((apply_1(5, None,)) == (5));
+    assert!((apply_1(5, Some(identity_0 as unsafe fn(i32) -> i32),)) == (5));
     let mut negate: Option<unsafe fn(i32) -> i32> = Some(|mut x: i32| -> i32 {
         unsafe {
             return -x;
         }
     });
-    assert!(((apply_1(5, negate,)) == (-5_i32)));
+    assert!((apply_1(5, negate,)) == (-5_i32));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

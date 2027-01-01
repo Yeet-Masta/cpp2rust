@@ -8,10 +8,10 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 pub unsafe fn f_0(bytes: ParameterObject<CxxInitializerList<i32>>) -> usize {
-    let bytes = (bytes.as_ptr() as *mut CxxInitializerList<i32>);
+    let bytes = bytes.as_ptr() as *mut CxxInitializerList<i32>;
     let mut buf: *mut CxxVector<i32> = {
         let __p: *mut CxxVector<i32> = Box::leak(Box::new(<CxxVector<i32>>::zero_init()));
-        Constructor::construct((__p), ((&mut ((*bytes).clone())).bind_parameter_object(),));
+        Constructor::construct(__p, ((&mut ((*bytes).clone())).bind_parameter_object(),));
         __p
     };
     let mut n: usize = (*bytes).size();
@@ -35,33 +35,30 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_1: [ i32 ; 3] = ZeroInitialization::zero_init());
         temporary!(__tmp_0: CxxInitializerList<i32> = ZeroInitialization::zero_init());
         assert!(
-            (({
+            ({
                 temporary!(
-                    __tmp_0 = CxxInitializerList::new(
-                        (temporary!(__tmp_1 = [1, 2, 3,]) as *const i32),
-                        3
-                    )
+                    __tmp_0 =
+                        CxxInitializerList::new(temporary!(__tmp_1 = [1, 2, 3,]) as *const i32, 3)
                 );
                 f_0(ParameterObject::bind(&mut __tmp_0))
-            }) == (3_usize))
+            }) == (3_usize)
         )
     };
-    object!(v, (CxxVector<i32>), |v| Constructor::construct(
-        (v),
+    object!(v, CxxVector<i32>, |v| Constructor::construct(
+        v,
         (
-            (&mut (CxxInitializerList::new((&mut ([4, 5, 6,]) as *const i32), 3)))
+            (&mut (CxxInitializerList::new(&mut ([4, 5, 6,]) as *const i32, 3)))
                 .bind_parameter_object(),
         )
     ));
-    assert!((((v).size()) == (3_usize)));
+    assert!(((v).size()) == (3_usize));
     assert!(
-        ((((*(v).element((0_usize))) + (*(v).element((1_usize)))) + (*(v).element((2_usize))))
-            == (15))
+        (((*(v).element(0_usize)) + (*(v).element(1_usize))) + (*(v).element(2_usize))) == (15)
     );
     temporary!(__tmp_2: [ i32 ; 2] = ZeroInitialization::zero_init());
     let mut l: CxxInitializerList<i32> =
-        CxxInitializerList::new((temporary!(__tmp_2 = [7, 8,]) as *const i32), 2);
-    assert!((((l).size()) == (2_usize)));
+        CxxInitializerList::new(temporary!(__tmp_2 = [7, 8,]) as *const i32, 2);
+    assert!(((l).size()) == (2_usize));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

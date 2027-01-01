@@ -13,7 +13,7 @@ pub const Color_kGreen: Color = 1;
 pub const Color_kBlue: Color = 2;
 pub unsafe fn switch_enum_0(mut c: Color) -> i32 {
     'switch: {
-        match { (c as i32) } {
+        match { c as i32 } {
             __v if __v == (Color_kRed as i32) => {
                 return 10;
             }
@@ -35,9 +35,9 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    assert!(((switch_enum_0(Color_kRed,)) == (10)));
-    assert!(((switch_enum_0(Color_kGreen,)) == (20)));
-    assert!(((switch_enum_0(Color_kBlue,)) == (30)));
+    assert!((switch_enum_0(Color_kRed,)) == (10));
+    assert!((switch_enum_0(Color_kGreen,)) == (20));
+    assert!((switch_enum_0(Color_kBlue,)) == (30));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

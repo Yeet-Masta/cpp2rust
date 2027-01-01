@@ -31,8 +31,8 @@ pub struct p1_constructible_from_Ratio {
 }
 impl p1_constructible_from_Ratio {
     pub unsafe fn to_i32(this: LvalueRef<Const<Self>>) -> i32 {
-        let this = (this.as_ptr() as *const p1_constructible_from_Ratio);
-        return (((*this).numerator) / ((*this).denominator));
+        let this = this.as_ptr() as *const p1_constructible_from_Ratio;
+        return ((*this).numerator) / ((*this).denominator);
     }
 }
 const _: () = assert!(true, "std::constructible_from<Meters, int>");
@@ -40,18 +40,18 @@ const _: () = assert!(true, "std::constructible_from<int, const Ratio &>");
 const _: () = assert!(!(false), "!std::constructible_from<Meters, const Ratio &>");
 pub unsafe fn test_0() {
     let mut source: (i32, p1_constructible_from_Ratio) = (
-        (2),
-        (p1_constructible_from_Ratio {
+        2,
+        p1_constructible_from_Ratio {
             numerator: 9,
             denominator: 3,
-        }),
+        },
     );
     object!(
         converted,
-        ((p1_constructible_from_Meters, i32)),
-        |converted| Constructor::construct((converted), ((&mut source).bind_lvalue(),))
+        (p1_constructible_from_Meters, i32),
+        |converted| Constructor::construct(converted, ((&mut source).bind_lvalue(),))
     );
-    assert!(((((converted).0.value) == (2)) && (((converted).1) == (3))));
+    assert!((((converted).0.value) == (2)) && (((converted).1) == (3)));
 }
 #[repr(C)]
 #[derive(
@@ -69,8 +69,8 @@ impl p1_copy_constructible_NonConstCopy {
         this: *mut Self,
         other: LvalueRef<p1_copy_constructible_NonConstCopy>,
     ) {
-        let other = (other.as_ptr() as *mut p1_copy_constructible_NonConstCopy);
-        (&raw mut (*this).value).write((((*other).value) + (1)));
+        let other = other.as_ptr() as *mut p1_copy_constructible_NonConstCopy;
+        (&raw mut (*this).value).write(((*other).value) + (1));
     }
 }
 const _: () = assert!(
@@ -91,7 +91,7 @@ pub unsafe fn test_1() {
         copy,
         p1_copy_constructible_NonConstCopy::constructor_2(LvalueRef::bind(&mut original))
     );
-    assert!(((copy.value) == (2)));
+    assert!((copy.value) == (2));
 }
 pub fn main() {
     unsafe {
@@ -107,13 +107,13 @@ unsafe fn main_0() -> i32 {
 impl Constructor<(LvalueRef<i32>,)> for p1_constructible_from_Meters {
     unsafe fn construct(__return: *mut Self, __args: (LvalueRef<i32>,)) {
         let (args,) = __args;
-        let args = (args.as_ptr() as *mut i32);
-        p1_constructible_from_Meters::constructor_1(__return, (*args));
+        let args = args.as_ptr() as *mut i32;
+        p1_constructible_from_Meters::constructor_1(__return, *args);
     }
 }
 impl ConversionFunction<i32> for p1_constructible_from_Ratio {
     unsafe fn convert(__return: *mut i32, from: RvalueRef<Self>) {
-        let from = (from.as_ptr() as *mut Self);
+        let from = from.as_ptr() as *mut Self;
         __return.write(Self::to_i32(LvalueRef::bind(&raw const (*from))));
     }
 }

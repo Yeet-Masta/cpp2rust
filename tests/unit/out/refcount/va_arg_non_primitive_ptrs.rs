@@ -27,7 +27,7 @@ pub fn dispatch_0(option: i32, __args: Box<[VaArg]>) -> i32 {
     (*ap.borrow_mut()) = __args.decay();
     let mut result: i32 = 0;
     'switch: {
-        match { (*option.borrow()) } {
+        match { *option.borrow() } {
             __v if __v == (opt_OPT_STRING_OUT as i32) => {
                 let mut out: Ptr<Ptr<i8>> = (*ap.borrow_mut()).arg::<Ptr<Ptr<i8>>>();
                 out.write(Ptr::<i8>::from_string_literal(b"hello"));
@@ -36,7 +36,7 @@ pub fn dispatch_0(option: i32, __args: Box<[VaArg]>) -> i32 {
             }
             __v if __v == (opt_OPT_FILE as i32) => {
                 let mut f: Ptr<CFile> = (*ap.borrow_mut()).arg::<Ptr<CFile>>();
-                result = ((!((f).is_null())) as i32);
+                result = (!((f).is_null())) as i32;
                 break 'switch;
             }
             __v if __v == (opt_OPT_NODE as i32) => {
@@ -62,52 +62,45 @@ pub fn main() {
 fn main_0() -> i32 {
     let s: Value<Ptr<i8>> = Rc::new(RefCell::new(Ptr::<i8>::null()));
     assert!(
-        (({
+        ({
             dispatch_0(
-                (opt_OPT_STRING_OUT as i32),
+                opt_OPT_STRING_OUT as i32,
                 Box::new([(s.as_pointer()).into()]),
             )
-        }) == 1)
+        }) == 1
     );
-    assert!(({ (!((*s.borrow()).is_null())) }));
+    assert!({ !((*s.borrow()).is_null()) });
     assert!(
-        (({
+        ({
             dispatch_0(
-                (opt_OPT_FILE as i32),
+                opt_OPT_FILE as i32,
                 Box::new([(libcc2rs::c_stdout()).into()]),
             )
-        }) == 1)
+        }) == 1
     );
     assert!(
-        (({
+        ({
             dispatch_0(
-                (opt_OPT_FILE as i32),
+                opt_OPT_FILE as i32,
                 Box::new([((AnyPtr::default()).reinterpret_cast::<CFile>()).into()]),
             )
-        }) == 0)
+        }) == 0
     );
     let head: Value<node> = Rc::new(RefCell::new(node {
         data: 42,
         next: Ptr::<node>::null(),
     }));
+    assert!(({ dispatch_0(opt_OPT_NODE as i32, Box::new([(head.as_pointer()).into(),])) }) == 42);
+    let outp: Value<Ptr<node>> = Rc::new(RefCell::new(head.as_pointer()));
     assert!(
-        (({
+        ({
             dispatch_0(
-                (opt_OPT_NODE as i32),
-                Box::new([(head.as_pointer()).into()]),
-            )
-        }) == 42)
-    );
-    let outp: Value<Ptr<node>> = Rc::new(RefCell::new((head.as_pointer())));
-    assert!(
-        (({
-            dispatch_0(
-                (opt_OPT_NODE_OUT as i32),
+                opt_OPT_NODE_OUT as i32,
                 Box::new([(outp.as_pointer()).into()]),
             )
-        }) == 2)
+        }) == 2
     );
-    assert!(({ ((*outp.borrow()).is_null()) }));
+    assert!({ (*outp.borrow()).is_null() });
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

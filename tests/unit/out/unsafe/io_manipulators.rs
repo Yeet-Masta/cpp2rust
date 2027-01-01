@@ -20,27 +20,26 @@ impl std_type_info {
         (&raw mut (*this).name_).write(name);
     }
     pub unsafe fn name(this: LvalueRef<Const<Self>>) -> *const libc::c_char {
-        let this = (this.as_ptr() as *const std_type_info);
+        let this = this.as_ptr() as *const std_type_info;
         return (*this).name_;
     }
     pub unsafe fn before(
         this: LvalueRef<Const<Self>>,
         other: LvalueRef<Const<std_type_info>>,
     ) -> bool {
-        let this = (this.as_ptr() as *const std_type_info);
-        let other = (other.as_ptr() as *const std_type_info);
-        return ((std_type_info::__compare(LvalueRef::bind(this), LvalueRef::bind(other))) < (0));
+        let this = this.as_ptr() as *const std_type_info;
+        let other = other.as_ptr() as *const std_type_info;
+        return (std_type_info::__compare(LvalueRef::bind(this), LvalueRef::bind(other))) < (0);
     }
     pub unsafe fn hash_code(this: LvalueRef<Const<Self>>) -> usize {
-        let this = (this.as_ptr() as *const std_type_info);
-        let mut hash: usize = (14695981039346656037_u64 as usize);
+        let this = this.as_ptr() as *const std_type_info;
+        let mut hash: usize = 14695981039346656037_u64 as usize;
         {
             let mut c: *const libc::c_char = (*this).name_;
-            'loop_: while (((*c) as i32) != (0)) {
+            'loop_: while ((*c) as i32) != (0) {
                 'for_body: {
-                    hash = ((((hash) ^ (((*c) as u8) as usize)) as u64)
-                        .wrapping_mul((1099511628211_u64 as u64))
-                        as usize);
+                    hash = (((hash) ^ (((*c) as u8) as usize)) as u64)
+                        .wrapping_mul(1099511628211_u64 as u64) as usize;
                 }
                 c.prefix_inc();
             }
@@ -51,31 +50,31 @@ impl std_type_info {
         this: LvalueRef<Const<Self>>,
         other: LvalueRef<Const<std_type_info>>,
     ) -> bool {
-        let this = (this.as_ptr() as *const std_type_info);
-        let other = (other.as_ptr() as *const std_type_info);
-        return ((std_type_info::__compare(LvalueRef::bind(this), LvalueRef::bind(other))) == (0));
+        let this = this.as_ptr() as *const std_type_info;
+        let other = other.as_ptr() as *const std_type_info;
+        return (std_type_info::__compare(LvalueRef::bind(this), LvalueRef::bind(other))) == (0);
     }
     pub unsafe fn operator_ne(
         this: LvalueRef<Const<Self>>,
         other: LvalueRef<Const<std_type_info>>,
     ) -> bool {
-        let this = (this.as_ptr() as *const std_type_info);
-        let other = (other.as_ptr() as *const std_type_info);
-        return ((std_type_info::__compare(LvalueRef::bind(this), LvalueRef::bind(other))) != (0));
+        let this = this.as_ptr() as *const std_type_info;
+        let other = other.as_ptr() as *const std_type_info;
+        return (std_type_info::__compare(LvalueRef::bind(this), LvalueRef::bind(other))) != (0);
     }
     unsafe fn __compare(
         this: LvalueRef<Const<Self>>,
         other: LvalueRef<Const<std_type_info>>,
     ) -> i32 {
-        let this = (this.as_ptr() as *const std_type_info);
-        let other = (other.as_ptr() as *const std_type_info);
+        let this = this.as_ptr() as *const std_type_info;
+        let other = other.as_ptr() as *const std_type_info;
         let mut a: *const libc::c_char = (*this).name_;
         let mut b: *const libc::c_char = (*other).name_;
         'loop_: while (((*a) as i32) != (0)) && (((*a) as i32) == ((*b) as i32)) {
             a.prefix_inc();
             b.prefix_inc();
         }
-        return ((((*a) as u8) as i32) - (((*b) as u8) as i32));
+        return (((*a) as u8) as i32) - (((*b) as u8) as i32);
     }
 }
 impl std_function_int__int__ {
@@ -93,7 +92,7 @@ pub struct std_function_int__int__ {
 }
 impl std_function_int__int__ {
     pub unsafe fn operator_call(this: LvalueRef<Const<Self>>, mut args: i32) -> i32 {
-        let this = (this.as_ptr() as *const std_function_int__int__);
+        let this = this.as_ptr() as *const std_function_int__int__;
         if ((*this).callable_).is_null() {
             std::process::abort();
         }
@@ -106,14 +105,14 @@ impl std_function_int__int__ {
         this: LvalueRef<Self>,
         f: RvalueRef<Tag_>,
     ) -> LvalueRef<std_function_int__int__> {
-        let this = (this.as_ptr() as *mut std_function_int__int__);
-        let f = (f.as_ptr() as *mut Tag_);
+        let this = this.as_ptr() as *mut std_function_int__int__;
+        let f = f.as_ptr() as *mut Tag_;
         let mut callable: *mut std___cpp2rust_callable_base_int__int_ =
             std_function_int__int__::make_17_struct_Tag(RvalueRef::bind(f));
         {
             let __p = (*this).callable_;
             if !__p.is_null() {
-                let __p = (__p as *mut std___cpp2rust_callable_base_int__int_);
+                let __p = __p as *mut std___cpp2rust_callable_base_int__int_;
                 let __f = (*__p).__vptr.get().__delete;
                 __f(__p);
             }
@@ -124,21 +123,20 @@ impl std_function_int__int__ {
     pub unsafe fn target_15_int__ptr__int_(
         this: LvalueRef<Self>,
     ) -> *mut Option<unsafe fn(i32) -> i32> {
-        let this = (this.as_ptr() as *mut std_function_int__int__);
+        let this = this.as_ptr() as *mut std_function_int__int__;
         {
             let mut found: *mut std___cpp2rust_callable_int__ptr__int___int__int_ = {
                 let __p = (*this).callable_;
                 if __p.is_null() {
                     std::ptr::null_mut()
                 } else {
-                    let __p = (__p as *mut std___cpp2rust_callable_base_int__int_);
+                    let __p = __p as *mut std___cpp2rust_callable_base_int__int_;
                     let __f = (*__p).__vptr.get().__cast;
-                    (__f(
+                    __f(
                         __p,
                         ::std::any::TypeId::of::<std___cpp2rust_callable_int__ptr__int___int__int_>(
                         ),
-                    )
-                        as *mut std___cpp2rust_callable_int__ptr__int___int__int_)
+                    ) as *mut std___cpp2rust_callable_int__ptr__int___int__int_
                 }
             };
             if !(found).is_null() {
@@ -150,19 +148,19 @@ impl std_function_int__int__ {
         return std::ptr::null_mut();
     }
     pub unsafe fn target_15_struct_Tag(this: LvalueRef<Self>) -> *mut Tag_ {
-        let this = (this.as_ptr() as *mut std_function_int__int__);
+        let this = this.as_ptr() as *mut std_function_int__int__;
         {
             let mut found: *mut std___cpp2rust_callable_Tag__int__int_ = {
                 let __p = (*this).callable_;
                 if __p.is_null() {
                     std::ptr::null_mut()
                 } else {
-                    let __p = (__p as *mut std___cpp2rust_callable_base_int__int_);
+                    let __p = __p as *mut std___cpp2rust_callable_base_int__int_;
                     let __f = (*__p).__vptr.get().__cast;
-                    (__f(
+                    __f(
                         __p,
                         ::std::any::TypeId::of::<std___cpp2rust_callable_Tag__int__int_>(),
-                    ) as *mut std___cpp2rust_callable_Tag__int__int_)
+                    ) as *mut std___cpp2rust_callable_Tag__int__int_
                 }
             };
             if !(found).is_null() {
@@ -174,7 +172,7 @@ impl std_function_int__int__ {
         return std::ptr::null_mut();
     }
     pub unsafe fn target_16_struct_Tag(this: LvalueRef<Const<Self>>) -> *const Tag_ {
-        let this = (this.as_ptr() as *const std_function_int__int__);
+        let this = this.as_ptr() as *const std_function_int__int__;
         return (std_function_int__int__::target_15_struct_Tag(LvalueRef::bind(
             &raw mut (*(this).cast_mut()),
         )))
@@ -184,7 +182,7 @@ impl std_function_int__int__ {
         f: Option<unsafe fn(i32) -> i32>,
     ) -> *mut std___cpp2rust_callable_base_int__int_ {
         {}
-        return (base_ptr!(
+        return base_ptr!(
             {
                 let __p: *mut std___cpp2rust_callable_int__ptr__int___int__int_ = Box::leak(
                     Box::new(<std___cpp2rust_callable_int__ptr__int___int__int_>::zero_init()),
@@ -199,14 +197,14 @@ impl std_function_int__int__ {
                 __p
             },
             __base
-        ) as *mut std___cpp2rust_callable_base_int__int_);
+        ) as *mut std___cpp2rust_callable_base_int__int_;
     }
     unsafe fn make_17_struct_Tag(
         f: RvalueRef<Tag_>,
     ) -> *mut std___cpp2rust_callable_base_int__int_ {
-        let f = (f.as_ptr() as *mut Tag_);
+        let f = f.as_ptr() as *mut Tag_;
         {}
-        return (base_ptr!(
+        return base_ptr!(
             {
                 let __p: *mut std___cpp2rust_callable_Tag__int__int_ = Box::leak(Box::new(
                     <std___cpp2rust_callable_Tag__int__int_>::zero_init(),
@@ -215,16 +213,16 @@ impl std_function_int__int__ {
                 __p
             },
             __base
-        ) as *mut std___cpp2rust_callable_base_int__int_);
+        ) as *mut std___cpp2rust_callable_base_int__int_;
     }
 }
 impl Destructible for std_function_int__int__ {
     unsafe fn destroy(this: LvalueRef<Self>) {
-        let this = (this.as_ptr() as *mut std_function_int__int__);
+        let this = this.as_ptr() as *mut std_function_int__int__;
         {
             let __p = (*this).callable_;
             if !__p.is_null() {
-                let __p = (__p as *mut std___cpp2rust_callable_base_int__int_);
+                let __p = __p as *mut std___cpp2rust_callable_base_int__int_;
                 let __f = (*__p).__vptr.get().__delete;
                 __f(__p);
             }
@@ -304,15 +302,15 @@ impl std___cpp2rust_callable_base_int__int_ {
 }
 impl std___cpp2rust_callable_base_int__int_ {
     unsafe fn delete_virtual(__p: *mut std___cpp2rust_callable_base_int__int_) {
-        let __p = (__p as *mut std___cpp2rust_callable_base_int__int_);
+        let __p = __p as *mut std___cpp2rust_callable_base_int__int_;
         let __f = (*__p).__vptr.get().__delete;
         __f(__p);
     }
 }
 impl std___cpp2rust_callable_base_int__int_ {
     unsafe fn destroy_virtual(this: LvalueRef<std___cpp2rust_callable_base_int__int_>) {
-        let __p = (this.as_ptr() as *mut std___cpp2rust_callable_base_int__int_);
-        let __p = (__p as *mut std___cpp2rust_callable_base_int__int_);
+        let __p = this.as_ptr() as *mut std___cpp2rust_callable_base_int__int_;
+        let __p = __p as *mut std___cpp2rust_callable_base_int__int_;
         let __f = (*__p).__vptr.get().__destroy;
         __f(__p);
     }
@@ -322,7 +320,7 @@ impl std___cpp2rust_callable_base_int__int_ {
         this: *mut Self,
         _a0: LvalueRef<Const<std___cpp2rust_callable_base_int__int_>>,
     ) {
-        let _a0 = (_a0.as_ptr() as *const std___cpp2rust_callable_base_int__int_);
+        let _a0 = _a0.as_ptr() as *const std___cpp2rust_callable_base_int__int_;
         (&raw mut (*this).__vptr).write(VPtr::new(
             &std___cpp2rust_callable_base_int__int_::__VTABLE_0,
         ));
@@ -335,7 +333,7 @@ impl std___cpp2rust_callable_base_int__int_ {
 }
 impl Destructible for std___cpp2rust_callable_base_int__int_ {
     unsafe fn destroy(this: LvalueRef<Self>) {
-        let this = (this.as_ptr() as *mut std___cpp2rust_callable_base_int__int_);
+        let this = this.as_ptr() as *mut std___cpp2rust_callable_base_int__int_;
         (&raw mut (*this).__vptr).write(VPtr::new(
             &std___cpp2rust_callable_base_int__int_::__VTABLE_0,
         ));
@@ -362,12 +360,12 @@ impl std___cpp2rust_callable_int__ptr__int___int__int_ {
                 c"St19__cpp2rust_callableIPFiiEiJiEE",
             ),
             __cast: |__this, __type| unsafe {
-                let __p = (derived_ptr!(
+                let __p = derived_ptr!(
                     __this,
                     std___cpp2rust_callable_int__ptr__int___int__int_,
                     __base
                 )
-                    as *mut std___cpp2rust_callable_int__ptr__int___int__int_);
+                    as *mut std___cpp2rust_callable_int__ptr__int___int__int_;
                 if __type == ::std::any::TypeId::of::<()>() {
                     return __p.cast();
                 }
@@ -383,55 +381,53 @@ impl std___cpp2rust_callable_int__ptr__int___int__int_ {
                 ::core::ptr::null_mut()
             },
             __delete: |__this| unsafe {
-                let __p = (derived_ptr!(
+                let __p = derived_ptr!(
                     __this,
                     std___cpp2rust_callable_int__ptr__int___int__int_,
                     __base
                 )
-                    as *mut std___cpp2rust_callable_int__ptr__int___int__int_);
+                    as *mut std___cpp2rust_callable_int__ptr__int___int__int_;
                 Destructible::destroy(ReferenceBinding::bind_lvalue(__p));
                 ::std::mem::drop(Box::from_raw(__p));
             },
             __destroy: |__this| unsafe {
-                let __p = (derived_ptr!(
+                let __p = derived_ptr!(
                     __this,
                     std___cpp2rust_callable_int__ptr__int___int__int_,
                     __base
                 )
-                    as *mut std___cpp2rust_callable_int__ptr__int___int__int_);
+                    as *mut std___cpp2rust_callable_int__ptr__int___int__int_;
                 Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
             },
             call: |__this, __a0| unsafe {
                 std___cpp2rust_callable_int__ptr__int___int__int_::call(
-                    LvalueRef::bind(
-                        (derived_ptr!(
-                            (__this.as_ptr() as *mut std___cpp2rust_callable_base_int__int_),
-                            std___cpp2rust_callable_int__ptr__int___int__int_,
-                            __base
-                        )
-                            as *mut std___cpp2rust_callable_int__ptr__int___int__int_),
-                    ),
+                    LvalueRef::bind(derived_ptr!(
+                        __this.as_ptr() as *mut std___cpp2rust_callable_base_int__int_,
+                        std___cpp2rust_callable_int__ptr__int___int__int_,
+                        __base
+                    )
+                        as *mut std___cpp2rust_callable_int__ptr__int___int__int_),
                     __a0,
                 )
             },
             clone: |__this| unsafe {
                 std___cpp2rust_callable_int__ptr__int___int__int_::clone(LvalueRef::bind(
-                    (derived_ptr!(
-                        (__this.as_ptr() as *const std___cpp2rust_callable_base_int__int_),
+                    derived_ptr!(
+                        __this.as_ptr() as *const std___cpp2rust_callable_base_int__int_,
                         std___cpp2rust_callable_int__ptr__int___int__int_,
                         __base
                     )
-                        as *const std___cpp2rust_callable_int__ptr__int___int__int_),
+                        as *const std___cpp2rust_callable_int__ptr__int___int__int_,
                 ))
             },
             type_: |__this| unsafe {
                 std___cpp2rust_callable_int__ptr__int___int__int_::type_(LvalueRef::bind(
-                    (derived_ptr!(
-                        (__this.as_ptr() as *const std___cpp2rust_callable_base_int__int_),
+                    derived_ptr!(
+                        __this.as_ptr() as *const std___cpp2rust_callable_base_int__int_,
                         std___cpp2rust_callable_int__ptr__int___int__int_,
                         __base
                     )
-                        as *const std___cpp2rust_callable_int__ptr__int___int__int_),
+                        as *const std___cpp2rust_callable_int__ptr__int___int__int_,
                 ))
             },
         };
@@ -440,47 +436,43 @@ impl std___cpp2rust_callable_int__ptr__int___int__int_ {
         __a0: i32,
     ) -> i32 {
         std___cpp2rust_callable_base_int__int_::call_virtual(
-            LvalueRef::bind(
-                (base_ptr!(
-                    (this.as_ptr() as *mut std___cpp2rust_callable_int__ptr__int___int__int_),
-                    __base
-                ) as *mut std___cpp2rust_callable_base_int__int_),
-            ),
+            LvalueRef::bind(base_ptr!(
+                this.as_ptr() as *mut std___cpp2rust_callable_int__ptr__int___int__int_,
+                __base
+            ) as *mut std___cpp2rust_callable_base_int__int_),
             __a0,
         )
     }
     pub unsafe fn clone_virtual(
         this: LvalueRef<Const<std___cpp2rust_callable_int__ptr__int___int__int_>>,
     ) -> *mut std___cpp2rust_callable_base_int__int_ {
-        std___cpp2rust_callable_base_int__int_::clone_virtual(LvalueRef::bind(
-            (base_ptr!(
-                (this.as_ptr() as *const std___cpp2rust_callable_int__ptr__int___int__int_),
-                __base
-            ) as *const std___cpp2rust_callable_base_int__int_),
-        ))
+        std___cpp2rust_callable_base_int__int_::clone_virtual(LvalueRef::bind(base_ptr!(
+            this.as_ptr() as *const std___cpp2rust_callable_int__ptr__int___int__int_,
+            __base
+        )
+            as *const std___cpp2rust_callable_base_int__int_))
     }
     pub unsafe fn type__virtual(
         this: LvalueRef<Const<std___cpp2rust_callable_int__ptr__int___int__int_>>,
     ) -> LvalueRef<Const<std_type_info>> {
-        std___cpp2rust_callable_base_int__int_::type__virtual(LvalueRef::bind(
-            (base_ptr!(
-                (this.as_ptr() as *const std___cpp2rust_callable_int__ptr__int___int__int_),
-                __base
-            ) as *const std___cpp2rust_callable_base_int__int_),
-        ))
+        std___cpp2rust_callable_base_int__int_::type__virtual(LvalueRef::bind(base_ptr!(
+            this.as_ptr() as *const std___cpp2rust_callable_int__ptr__int___int__int_,
+            __base
+        )
+            as *const std___cpp2rust_callable_base_int__int_))
     }
 }
 impl std___cpp2rust_callable_int__ptr__int___int__int_ {
     unsafe fn delete_virtual(__p: *mut std___cpp2rust_callable_int__ptr__int___int__int_) {
-        let __p = (base_ptr!(__p, __base) as *mut std___cpp2rust_callable_base_int__int_);
+        let __p = base_ptr!(__p, __base) as *mut std___cpp2rust_callable_base_int__int_;
         let __f = (*__p).__vptr.get().__delete;
         __f(__p);
     }
 }
 impl std___cpp2rust_callable_int__ptr__int___int__int_ {
     unsafe fn destroy_virtual(this: LvalueRef<std___cpp2rust_callable_int__ptr__int___int__int_>) {
-        let __p = (this.as_ptr() as *mut std___cpp2rust_callable_int__ptr__int___int__int_);
-        let __p = (base_ptr!(__p, __base) as *mut std___cpp2rust_callable_base_int__int_);
+        let __p = this.as_ptr() as *mut std___cpp2rust_callable_int__ptr__int___int__int_;
+        let __p = base_ptr!(__p, __base) as *mut std___cpp2rust_callable_base_int__int_;
         let __f = (*__p).__vptr.get().__destroy;
         __f(__p);
     }
@@ -490,23 +482,23 @@ impl std___cpp2rust_callable_int__ptr__int___int__int_ {
         this: *mut Self,
         f: LvalueRef<Const<Option<unsafe fn(i32) -> i32>>>,
     ) {
-        let f = (f.as_ptr() as *const Option<unsafe fn(i32) -> i32>);
+        let f = f.as_ptr() as *const Option<unsafe fn(i32) -> i32>;
         std___cpp2rust_callable_base_int__int_::constructor_1(&raw mut (*this).__base);
         (&raw mut (*this).__base.__vptr).write(VPtr::new(
             &std___cpp2rust_callable_int__ptr__int___int__int_::__VTABLE_0,
         ));
-        (&raw mut (*this).f_).write((*f));
+        (&raw mut (*this).f_).write(*f);
     }
     pub unsafe fn constructor_2(this: *mut Self, f: RvalueRef<Option<unsafe fn(i32) -> i32>>) {
-        let f = (f.as_ptr() as *mut Option<unsafe fn(i32) -> i32>);
+        let f = f.as_ptr() as *mut Option<unsafe fn(i32) -> i32>;
         std___cpp2rust_callable_base_int__int_::constructor_1(&raw mut (*this).__base);
         (&raw mut (*this).__base.__vptr).write(VPtr::new(
             &std___cpp2rust_callable_int__ptr__int___int__int_::__VTABLE_0,
         ));
-        (&raw mut (*this).f_).write((*f));
+        (&raw mut (*this).f_).write(*f);
     }
     pub unsafe fn call(this: LvalueRef<Self>, mut args: i32) -> i32 {
-        let this = (this.as_ptr() as *mut std___cpp2rust_callable_int__ptr__int___int__int_);
+        let this = this.as_ptr() as *mut std___cpp2rust_callable_int__ptr__int___int__int_;
         {
             return ((*this).f_).unwrap()(args);
         }
@@ -515,8 +507,8 @@ impl std___cpp2rust_callable_int__ptr__int___int__int_ {
     pub unsafe fn clone(
         this: LvalueRef<Const<Self>>,
     ) -> *mut std___cpp2rust_callable_base_int__int_ {
-        let this = (this.as_ptr() as *const std___cpp2rust_callable_int__ptr__int___int__int_);
-        return (base_ptr!(
+        let this = this.as_ptr() as *const std___cpp2rust_callable_int__ptr__int___int__int_;
+        return base_ptr!(
             {
                 let __p: *mut std___cpp2rust_callable_int__ptr__int___int__int_ = Box::leak(
                     Box::new(<std___cpp2rust_callable_int__ptr__int___int__int_>::zero_init()),
@@ -528,23 +520,23 @@ impl std___cpp2rust_callable_int__ptr__int___int__int_ {
                 __p
             },
             __base
-        ) as *mut std___cpp2rust_callable_base_int__int_);
+        ) as *mut std___cpp2rust_callable_base_int__int_;
     }
     pub unsafe fn type_(this: LvalueRef<Const<Self>>) -> LvalueRef<Const<std_type_info>> {
-        let this = (this.as_ptr() as *const std___cpp2rust_callable_int__ptr__int___int__int_);
+        let this = this.as_ptr() as *const std___cpp2rust_callable_int__ptr__int___int__int_;
         return LvalueRef::bind(
-            ((type_info_of_0(c"PFiiE".as_ptr())).as_ptr() as *const std_type_info),
+            (type_info_of_0(c"PFiiE".as_ptr())).as_ptr() as *const std_type_info
         );
     }
     pub unsafe fn object(this: LvalueRef<Self>) -> *mut Option<unsafe fn(i32) -> i32> {
-        let this = (this.as_ptr() as *mut std___cpp2rust_callable_int__ptr__int___int__int_);
-        return (&mut ((*this).f_) as *mut Option<unsafe fn(i32) -> i32>);
+        let this = this.as_ptr() as *mut std___cpp2rust_callable_int__ptr__int___int__int_;
+        return &mut ((*this).f_) as *mut Option<unsafe fn(i32) -> i32>;
     }
     pub unsafe fn constructor_4(
         this: *mut Self,
         _a0: LvalueRef<Const<std___cpp2rust_callable_int__ptr__int___int__int_>>,
     ) {
-        let _a0 = (_a0.as_ptr() as *const std___cpp2rust_callable_int__ptr__int___int__int_);
+        let _a0 = _a0.as_ptr() as *const std___cpp2rust_callable_int__ptr__int___int__int_;
         std___cpp2rust_callable_base_int__int_::constructor_2(
             &raw mut (*this).__base,
             LvalueRef::bind(&(*_a0).__base),
@@ -552,13 +544,13 @@ impl std___cpp2rust_callable_int__ptr__int___int__int_ {
         (&raw mut (*this).__base.__vptr).write(VPtr::new(
             &std___cpp2rust_callable_int__ptr__int___int__int_::__VTABLE_0,
         ));
-        (&raw mut (*this).f_).write(((*_a0).f_));
+        (&raw mut (*this).f_).write((*_a0).f_);
     }
     pub unsafe fn constructor_5(
         this: *mut Self,
         _a0: RvalueRef<std___cpp2rust_callable_int__ptr__int___int__int_>,
     ) {
-        let _a0 = (_a0.as_ptr() as *mut std___cpp2rust_callable_int__ptr__int___int__int_);
+        let _a0 = _a0.as_ptr() as *mut std___cpp2rust_callable_int__ptr__int___int__int_;
         std___cpp2rust_callable_base_int__int_::constructor_2(
             &raw mut (*this).__base,
             LvalueRef::bind(&mut (*_a0).__base),
@@ -566,7 +558,7 @@ impl std___cpp2rust_callable_int__ptr__int___int__int_ {
         (&raw mut (*this).__base.__vptr).write(VPtr::new(
             &std___cpp2rust_callable_int__ptr__int___int__int_::__VTABLE_0,
         ));
-        (&raw mut (*this).f_).write(((*_a0).f_));
+        (&raw mut (*this).f_).write((*_a0).f_);
     }
 }
 #[repr(C)]
@@ -587,8 +579,8 @@ impl std___cpp2rust_callable_Tag__int__int_ {
                 c"St19__cpp2rust_callableI3TagiJiEE",
             ),
             __cast: |__this, __type| unsafe {
-                let __p = (derived_ptr!(__this, std___cpp2rust_callable_Tag__int__int_, __base)
-                    as *mut std___cpp2rust_callable_Tag__int__int_);
+                let __p = derived_ptr!(__this, std___cpp2rust_callable_Tag__int__int_, __base)
+                    as *mut std___cpp2rust_callable_Tag__int__int_;
                 if __type == ::std::any::TypeId::of::<()>() {
                     return __p.cast();
                 }
@@ -602,45 +594,42 @@ impl std___cpp2rust_callable_Tag__int__int_ {
                 ::core::ptr::null_mut()
             },
             __delete: |__this| unsafe {
-                let __p = (derived_ptr!(__this, std___cpp2rust_callable_Tag__int__int_, __base)
-                    as *mut std___cpp2rust_callable_Tag__int__int_);
+                let __p = derived_ptr!(__this, std___cpp2rust_callable_Tag__int__int_, __base)
+                    as *mut std___cpp2rust_callable_Tag__int__int_;
                 Destructible::destroy(ReferenceBinding::bind_lvalue(__p));
                 ::std::mem::drop(Box::from_raw(__p));
             },
             __destroy: |__this| unsafe {
-                let __p = (derived_ptr!(__this, std___cpp2rust_callable_Tag__int__int_, __base)
-                    as *mut std___cpp2rust_callable_Tag__int__int_);
+                let __p = derived_ptr!(__this, std___cpp2rust_callable_Tag__int__int_, __base)
+                    as *mut std___cpp2rust_callable_Tag__int__int_;
                 Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
             },
             call: |__this, __a0| unsafe {
                 std___cpp2rust_callable_Tag__int__int_::call(
-                    LvalueRef::bind(
-                        (derived_ptr!(
-                            (__this.as_ptr() as *mut std___cpp2rust_callable_base_int__int_),
-                            std___cpp2rust_callable_Tag__int__int_,
-                            __base
-                        ) as *mut std___cpp2rust_callable_Tag__int__int_),
-                    ),
+                    LvalueRef::bind(derived_ptr!(
+                        __this.as_ptr() as *mut std___cpp2rust_callable_base_int__int_,
+                        std___cpp2rust_callable_Tag__int__int_,
+                        __base
+                    )
+                        as *mut std___cpp2rust_callable_Tag__int__int_),
                     __a0,
                 )
             },
             clone: |__this| unsafe {
-                std___cpp2rust_callable_Tag__int__int_::clone(LvalueRef::bind(
-                    (derived_ptr!(
-                        (__this.as_ptr() as *const std___cpp2rust_callable_base_int__int_),
-                        std___cpp2rust_callable_Tag__int__int_,
-                        __base
-                    ) as *const std___cpp2rust_callable_Tag__int__int_),
-                ))
+                std___cpp2rust_callable_Tag__int__int_::clone(LvalueRef::bind(derived_ptr!(
+                    __this.as_ptr() as *const std___cpp2rust_callable_base_int__int_,
+                    std___cpp2rust_callable_Tag__int__int_,
+                    __base
+                )
+                    as *const std___cpp2rust_callable_Tag__int__int_))
             },
             type_: |__this| unsafe {
-                std___cpp2rust_callable_Tag__int__int_::type_(LvalueRef::bind(
-                    (derived_ptr!(
-                        (__this.as_ptr() as *const std___cpp2rust_callable_base_int__int_),
-                        std___cpp2rust_callable_Tag__int__int_,
-                        __base
-                    ) as *const std___cpp2rust_callable_Tag__int__int_),
-                ))
+                std___cpp2rust_callable_Tag__int__int_::type_(LvalueRef::bind(derived_ptr!(
+                    __this.as_ptr() as *const std___cpp2rust_callable_base_int__int_,
+                    std___cpp2rust_callable_Tag__int__int_,
+                    __base
+                )
+                    as *const std___cpp2rust_callable_Tag__int__int_))
             },
         };
     pub unsafe fn call_virtual(
@@ -648,70 +637,66 @@ impl std___cpp2rust_callable_Tag__int__int_ {
         __a0: i32,
     ) -> i32 {
         std___cpp2rust_callable_base_int__int_::call_virtual(
-            LvalueRef::bind(
-                (base_ptr!(
-                    (this.as_ptr() as *mut std___cpp2rust_callable_Tag__int__int_),
-                    __base
-                ) as *mut std___cpp2rust_callable_base_int__int_),
-            ),
+            LvalueRef::bind(base_ptr!(
+                this.as_ptr() as *mut std___cpp2rust_callable_Tag__int__int_,
+                __base
+            ) as *mut std___cpp2rust_callable_base_int__int_),
             __a0,
         )
     }
     pub unsafe fn clone_virtual(
         this: LvalueRef<Const<std___cpp2rust_callable_Tag__int__int_>>,
     ) -> *mut std___cpp2rust_callable_base_int__int_ {
-        std___cpp2rust_callable_base_int__int_::clone_virtual(LvalueRef::bind(
-            (base_ptr!(
-                (this.as_ptr() as *const std___cpp2rust_callable_Tag__int__int_),
-                __base
-            ) as *const std___cpp2rust_callable_base_int__int_),
-        ))
+        std___cpp2rust_callable_base_int__int_::clone_virtual(LvalueRef::bind(base_ptr!(
+            this.as_ptr() as *const std___cpp2rust_callable_Tag__int__int_,
+            __base
+        )
+            as *const std___cpp2rust_callable_base_int__int_))
     }
     pub unsafe fn type__virtual(
         this: LvalueRef<Const<std___cpp2rust_callable_Tag__int__int_>>,
     ) -> LvalueRef<Const<std_type_info>> {
-        std___cpp2rust_callable_base_int__int_::type__virtual(LvalueRef::bind(
-            (base_ptr!(
-                (this.as_ptr() as *const std___cpp2rust_callable_Tag__int__int_),
-                __base
-            ) as *const std___cpp2rust_callable_base_int__int_),
-        ))
+        std___cpp2rust_callable_base_int__int_::type__virtual(LvalueRef::bind(base_ptr!(
+            this.as_ptr() as *const std___cpp2rust_callable_Tag__int__int_,
+            __base
+        )
+            as *const std___cpp2rust_callable_base_int__int_))
     }
 }
 impl std___cpp2rust_callable_Tag__int__int_ {
     unsafe fn delete_virtual(__p: *mut std___cpp2rust_callable_Tag__int__int_) {
-        let __p = (base_ptr!(__p, __base) as *mut std___cpp2rust_callable_base_int__int_);
+        let __p = base_ptr!(__p, __base) as *mut std___cpp2rust_callable_base_int__int_;
         let __f = (*__p).__vptr.get().__delete;
         __f(__p);
     }
 }
 impl std___cpp2rust_callable_Tag__int__int_ {
     unsafe fn destroy_virtual(this: LvalueRef<std___cpp2rust_callable_Tag__int__int_>) {
-        let __p = (this.as_ptr() as *mut std___cpp2rust_callable_Tag__int__int_);
-        let __p = (base_ptr!(__p, __base) as *mut std___cpp2rust_callable_base_int__int_);
+        let __p = this.as_ptr() as *mut std___cpp2rust_callable_Tag__int__int_;
+        let __p = base_ptr!(__p, __base) as *mut std___cpp2rust_callable_base_int__int_;
         let __f = (*__p).__vptr.get().__destroy;
         __f(__p);
     }
 }
 impl std___cpp2rust_callable_Tag__int__int_ {
     pub unsafe fn constructor_1(this: *mut Self, f: LvalueRef<Const<Tag_>>) {
-        let f = (f.as_ptr() as *const Tag_);
+        let f = f.as_ptr() as *const Tag_;
         std___cpp2rust_callable_base_int__int_::constructor_1(&raw mut (*this).__base);
         (&raw mut (*this).__base.__vptr).write(VPtr::new(
             &std___cpp2rust_callable_Tag__int__int_::__VTABLE_0,
         ));
-        (&raw mut (*this).f_).write((*f));
+        (&raw mut (*this).f_).write(*f);
     }
     pub unsafe fn constructor_2(this: *mut Self, f: RvalueRef<Tag_>) {
-        let f = (f.as_ptr() as *mut Tag_);
+        let f = f.as_ptr() as *mut Tag_;
         std___cpp2rust_callable_base_int__int_::constructor_1(&raw mut (*this).__base);
         (&raw mut (*this).__base.__vptr).write(VPtr::new(
             &std___cpp2rust_callable_Tag__int__int_::__VTABLE_0,
         ));
-        (&raw mut (*this).f_).write((*f));
+        (&raw mut (*this).f_).write(*f);
     }
     pub unsafe fn call(this: LvalueRef<Self>, mut args: i32) -> i32 {
-        let this = (this.as_ptr() as *mut std___cpp2rust_callable_Tag__int__int_);
+        let this = this.as_ptr() as *mut std___cpp2rust_callable_Tag__int__int_;
         {
             return Tag_::operator_call(LvalueRef::bind(&raw const (*this).f_), args);
         }
@@ -720,8 +705,8 @@ impl std___cpp2rust_callable_Tag__int__int_ {
     pub unsafe fn clone(
         this: LvalueRef<Const<Self>>,
     ) -> *mut std___cpp2rust_callable_base_int__int_ {
-        let this = (this.as_ptr() as *const std___cpp2rust_callable_Tag__int__int_);
-        return (base_ptr!(
+        let this = this.as_ptr() as *const std___cpp2rust_callable_Tag__int__int_;
+        return base_ptr!(
             {
                 let __p: *mut std___cpp2rust_callable_Tag__int__int_ = Box::leak(Box::new(
                     <std___cpp2rust_callable_Tag__int__int_>::zero_init(),
@@ -733,23 +718,21 @@ impl std___cpp2rust_callable_Tag__int__int_ {
                 __p
             },
             __base
-        ) as *mut std___cpp2rust_callable_base_int__int_);
+        ) as *mut std___cpp2rust_callable_base_int__int_;
     }
     pub unsafe fn type_(this: LvalueRef<Const<Self>>) -> LvalueRef<Const<std_type_info>> {
-        let this = (this.as_ptr() as *const std___cpp2rust_callable_Tag__int__int_);
-        return LvalueRef::bind(
-            ((type_info_of_0(c"3Tag".as_ptr())).as_ptr() as *const std_type_info),
-        );
+        let this = this.as_ptr() as *const std___cpp2rust_callable_Tag__int__int_;
+        return LvalueRef::bind((type_info_of_0(c"3Tag".as_ptr())).as_ptr() as *const std_type_info);
     }
     pub unsafe fn object(this: LvalueRef<Self>) -> *mut Tag_ {
-        let this = (this.as_ptr() as *mut std___cpp2rust_callable_Tag__int__int_);
-        return (&mut (*this).f_ as *mut Tag_);
+        let this = this.as_ptr() as *mut std___cpp2rust_callable_Tag__int__int_;
+        return &mut (*this).f_ as *mut Tag_;
     }
     pub unsafe fn constructor_4(
         this: *mut Self,
         _a0: LvalueRef<Const<std___cpp2rust_callable_Tag__int__int_>>,
     ) {
-        let _a0 = (_a0.as_ptr() as *const std___cpp2rust_callable_Tag__int__int_);
+        let _a0 = _a0.as_ptr() as *const std___cpp2rust_callable_Tag__int__int_;
         std___cpp2rust_callable_base_int__int_::constructor_2(
             &raw mut (*this).__base,
             LvalueRef::bind(&(*_a0).__base),
@@ -763,7 +746,7 @@ impl std___cpp2rust_callable_Tag__int__int_ {
         this: *mut Self,
         _a0: RvalueRef<std___cpp2rust_callable_Tag__int__int_>,
     ) {
-        let _a0 = (_a0.as_ptr() as *mut std___cpp2rust_callable_Tag__int__int_);
+        let _a0 = _a0.as_ptr() as *mut std___cpp2rust_callable_Tag__int__int_;
         std___cpp2rust_callable_base_int__int_::constructor_2(
             &raw mut (*this).__base,
             LvalueRef::bind(&mut (*_a0).__base),
@@ -813,19 +796,19 @@ impl std_basic_string_view_char__std_char_traits_char__ {
             .write(std_basic_string_view_char__std_char_traits_char__::__length(chars));
     }
     pub unsafe fn begin(this: LvalueRef<Const<Self>>) -> *const libc::c_char {
-        let this = (this.as_ptr() as *const std_basic_string_view_char__std_char_traits_char__);
+        let this = this.as_ptr() as *const std_basic_string_view_char__std_char_traits_char__;
         return (*this).data_;
     }
     pub unsafe fn end(this: LvalueRef<Const<Self>>) -> *const libc::c_char {
-        let this = (this.as_ptr() as *const std_basic_string_view_char__std_char_traits_char__);
+        let this = this.as_ptr() as *const std_basic_string_view_char__std_char_traits_char__;
         return (*this).data_.offset(((*this).size_) as isize);
     }
     pub unsafe fn size(this: LvalueRef<Const<Self>>) -> usize {
-        let this = (this.as_ptr() as *const std_basic_string_view_char__std_char_traits_char__);
+        let this = this.as_ptr() as *const std_basic_string_view_char__std_char_traits_char__;
         return (*this).size_;
     }
     pub unsafe fn data(this: LvalueRef<Const<Self>>) -> *const libc::c_char {
-        let this = (this.as_ptr() as *const std_basic_string_view_char__std_char_traits_char__);
+        let this = this.as_ptr() as *const std_basic_string_view_char__std_char_traits_char__;
         return (*this).data_;
     }
     unsafe fn __length(mut chars: *const libc::c_char) -> usize {
@@ -833,7 +816,7 @@ impl std_basic_string_view_char__std_char_traits_char__ {
         'loop_: while {
             temporary!(__tmp_1: libc::c_char = ZeroInitialization::zero_init());
             !({
-                temporary!(__tmp_1 = (0 as libc::c_char));
+                temporary!(__tmp_1 = 0 as libc::c_char);
                 char_traits_eq_2(
                     LvalueRef::bind(&(*chars.offset((n) as isize))),
                     LvalueRef::bind(&mut __tmp_1),
@@ -868,8 +851,8 @@ pub unsafe fn operator_shl_3(
     stream: LvalueRef<Stream>,
     mut change: std___cpp2rust_change_flags,
 ) -> LvalueRef<Stream> {
-    let stream = (stream.as_ptr() as *mut Stream);
-    (*stream).set_flags((change.flags), (change.mask));
+    let stream = stream.as_ptr() as *mut Stream;
+    (*stream).set_flags(change.flags, change.mask);
     return LvalueRef::bind(stream);
 }
 pub unsafe fn setiosflags_4(mut mask: i32) -> std___cpp2rust_change_flags {
@@ -886,16 +869,16 @@ pub unsafe fn resetiosflags_5(mut mask: i32) -> std___cpp2rust_change_flags {
 }
 pub unsafe fn setbase_6(mut base: i32) -> std___cpp2rust_change_flags {
     return std___cpp2rust_change_flags {
-        flags: if ((base) == (8)) {
+        flags: if (base) == (8) {
             Stream::OCT
         } else {
-            if ((base) == (10)) {
+            if (base) == (10) {
                 Stream::DEC
             } else {
-                if ((base) == (16)) {
+                if (base) == (16) {
                     Stream::HEX
                 } else {
-                    ((0) as i32)
+                    (0) as i32
                 }
             }
         },
@@ -924,12 +907,12 @@ pub unsafe fn operator_shl_8(
     stream: LvalueRef<Stream>,
     put: LvalueRef<Const<std___cpp2rust_put_time>>,
 ) -> LvalueRef<Stream> {
-    let stream = (stream.as_ptr() as *mut Stream);
-    let put = (put.as_ptr() as *const std___cpp2rust_put_time);
+    let stream = stream.as_ptr() as *mut Stream;
+    let put = put.as_ptr() as *const std___cpp2rust_put_time;
     let mut format: Vec<libc::c_char> = {
         let mut __tmp_2 = { (*put).format };
         std::slice::from_raw_parts(
-            (__tmp_2),
+            __tmp_2,
             (0..).take_while(|&i| *(__tmp_2).add(i) != 0).count() + 1,
         )
         .to_vec()
@@ -937,33 +920,33 @@ pub unsafe fn operator_shl_8(
     let _dtor_format = DestroyGuard::new(&raw mut format);
     {
         (format).pop();
-        (format).push((' ' as libc::c_char));
+        (format).push(' ' as libc::c_char);
         (format).push(0)
     };
-    let mut text: Vec<libc::c_char> = vec![('\0' as libc::c_char); (128_usize) as usize]
+    let mut text: Vec<libc::c_char> = vec!['\0' as libc::c_char; (128_usize) as usize]
         .iter()
         .cloned()
         .chain(std::iter::once(0))
         .collect::<Vec<_>>();
     let _dtor_text = DestroyGuard::new(&raw mut text);
     let mut size: usize = libc::strftime(
-        (&mut text[(0_usize)] as *mut libc::c_char),
-        ((text).len() - 1),
-        ((format).as_ptr()),
-        ((*put).time),
+        &mut text[0_usize] as *mut libc::c_char,
+        (text).len() - 1,
+        (format).as_ptr(),
+        (*put).time,
     );
-    'loop_: while ((size) == (0_usize)) {
+    'loop_: while (size) == (0_usize) {
         {
-            let mut __tmp_3 = { (2_usize).wrapping_mul(((text).len() - 1)) };
+            let mut __tmp_3 = { (2_usize).wrapping_mul((text).len() - 1) };
             (text).pop();
             (text).resize((__tmp_3) as usize, 0);
             (text).push(0)
         };
         size = libc::strftime(
-            (&mut text[(0_usize)] as *mut libc::c_char),
-            ((text).len() - 1),
-            ((format).as_ptr()),
-            ((*put).time),
+            &mut text[0_usize] as *mut libc::c_char,
+            (text).len() - 1,
+            (format).as_ptr(),
+            (*put).time,
         );
     }
     {
@@ -994,8 +977,8 @@ pub unsafe fn get_time_9(
     };
 }
 pub unsafe fn __cpp2rust_skip_spaces_10(stream: LvalueRef<Stream>) {
-    let stream = (stream.as_ptr() as *mut Stream);
-    'loop_: while ((*stream).is_good()) && (libcc2rs::ctype::isspace(((*stream).peek())) != 0) {
+    let stream = stream.as_ptr() as *mut Stream;
+    'loop_: while ((*stream).is_good()) && (libcc2rs::ctype::isspace((*stream).peek()) != 0) {
         (*stream).get();
     }
 }
@@ -1006,15 +989,15 @@ pub unsafe fn __cpp2rust_get_number_11(
     mut max: i32,
     value: LvalueRef<i32>,
 ) -> bool {
-    let stream = (stream.as_ptr() as *mut Stream);
-    let value = (value.as_ptr() as *mut i32);
+    let stream = stream.as_ptr() as *mut Stream;
+    let value = value.as_ptr() as *mut i32;
     let mut number: i32 = 0;
     let mut read: i32 = 0;
     'loop_: while ((read) < (digits))
         && ((*stream).is_good())
-        && (libcc2rs::ctype::isdigit(((*stream).peek())) != 0)
+        && (libcc2rs::ctype::isdigit((*stream).peek()) != 0)
     {
-        number = (((10) * (number)) + (((*stream).get()) - (('0' as libc::c_char) as i32)));
+        number = ((10) * (number)) + (((*stream).get()) - (('0' as libc::c_char) as i32));
         read.prefix_inc();
     }
     if ((read) == (0)) || ((number) < (min)) || ((number) > (max)) {
@@ -1029,26 +1012,26 @@ pub unsafe fn __cpp2rust_get_name_12(
     mut count: i32,
     value: LvalueRef<i32>,
 ) -> bool {
-    let stream = (stream.as_ptr() as *mut Stream);
-    let value = (value.as_ptr() as *mut i32);
+    let stream = stream.as_ptr() as *mut Stream;
+    let value = value.as_ptr() as *mut i32;
     let mut name: Vec<libc::c_char> = vec![0];
     let _dtor_name = DestroyGuard::new(&raw mut name);
-    'loop_: while ((*stream).is_good()) && (libcc2rs::ctype::isalpha(((*stream).peek())) != 0) {
+    'loop_: while ((*stream).is_good()) && (libcc2rs::ctype::isalpha((*stream).peek()) != 0) {
         {
-            let mut __tmp_5 = { ((libcc2rs::ctype::tolower(((*stream).get()))) as libc::c_char) };
+            let mut __tmp_5 = { (libcc2rs::ctype::tolower((*stream).get())) as libc::c_char };
             (name).pop();
-            (name).push((__tmp_5));
+            (name).push(__tmp_5);
             (name).push(0)
         };
     }
     {
         let mut i: i32 = 0;
-        'loop_: while ((i) < (count)) {
+        'loop_: while (i) < (count) {
             'for_body: {
                 let mut candidate: Vec<libc::c_char> = {
-                    let mut __tmp_6 = { (*names.offset((i) as isize)) };
+                    let mut __tmp_6 = { *names.offset((i) as isize) };
                     std::slice::from_raw_parts(
-                        (__tmp_6),
+                        __tmp_6,
                         (0..).take_while(|&i| *(__tmp_6).add(i) != 0).count() + 1,
                     )
                     .to_vec()
@@ -1063,7 +1046,7 @@ pub unsafe fn __cpp2rust_get_name_12(
                                     __tmp_7 = {
                                         let __range = (0_usize)
                                             ..::std::cmp::min(
-                                                (0_usize).saturating_add((3_usize)),
+                                                (0_usize).saturating_add(3_usize),
                                                 (candidate).len() - 1,
                                             );
                                         let mut __tmp1 = (candidate)[__range].to_vec();
@@ -1098,25 +1081,25 @@ impl std___cpp2rust_time_reader {
         stream: LvalueRef<Stream>,
         time: LvalueRef<::libc::tm>,
     ) {
-        let stream = (stream.as_ptr() as *mut Stream);
-        let time = (time.as_ptr() as *mut ::libc::tm);
+        let stream = stream.as_ptr() as *mut Stream;
+        let time = time.as_ptr() as *mut ::libc::tm;
         (&raw mut (*this).stream).write(stream);
         (&raw mut (*this).time).write(time);
         (&raw mut (*this).afternoon).write(false);
         (&raw mut (*this).half_day).write(false);
     }
     pub unsafe fn read(this: LvalueRef<Self>, mut format: *const libc::c_char) -> bool {
-        let this = (this.as_ptr() as *mut std___cpp2rust_time_reader);
+        let this = this.as_ptr() as *mut std___cpp2rust_time_reader;
         let mut value: i32 = 0;
-        'loop_: while (((*format) as i32) != (('\0' as libc::c_char) as i32)) {
+        'loop_: while ((*format) as i32) != (('\0' as libc::c_char) as i32) {
             'for_body: {
-                if (libcc2rs::ctype::isspace((((*format) as u8) as i32)) != 0) {
+                if libcc2rs::ctype::isspace(((*format) as u8) as i32) != 0 {
                     __cpp2rust_skip_spaces_10(LvalueRef::bind((*this).stream));
                     break 'for_body;
                 }
-                if (((*format) as i32) != (('%' as libc::c_char) as i32)) {
-                    if ((libcc2rs::ctype::tolower(((*(*this).stream).peek())))
-                        != (libcc2rs::ctype::tolower((((*format) as u8) as i32))))
+                if ((*format) as i32) != (('%' as libc::c_char) as i32) {
+                    if (libcc2rs::ctype::tolower((*(*this).stream).peek()))
+                        != (libcc2rs::ctype::tolower(((*format) as u8) as i32))
                     {
                         return false;
                     }
@@ -1130,11 +1113,11 @@ impl std___cpp2rust_time_reader {
                     format.prefix_inc();
                 }
                 let mut good: bool = true;
-                switch!(match ((*format) as i32) {
+                switch!(match (*format) as i32 {
                     __v if __v == (('a' as libc::c_char) as i32)
                         || __v == (('A' as libc::c_char) as i32) =>
                     {
-                        good = ({
+                        good = {
                             let _stream: *mut Stream = (*this).stream;
                             let _value: *mut i32 = &mut (*(*this).time).tm_wday;
                             __cpp2rust_get_name_12(
@@ -1143,14 +1126,14 @@ impl std___cpp2rust_time_reader {
                                 7,
                                 LvalueRef::bind(_value),
                             )
-                        });
+                        };
                         break;
                     }
                     __v if __v == (('b' as libc::c_char) as i32)
                         || __v == (('B' as libc::c_char) as i32)
                         || __v == (('h' as libc::c_char) as i32) =>
                     {
-                        good = ({
+                        good = {
                             let _stream: *mut Stream = (*this).stream;
                             let _value: *mut i32 = &mut (*(*this).time).tm_mon;
                             __cpp2rust_get_name_12(
@@ -1159,7 +1142,7 @@ impl std___cpp2rust_time_reader {
                                 12,
                                 LvalueRef::bind(_value),
                             )
-                        });
+                        };
                         break;
                     }
                     __v if __v == (('c' as libc::c_char) as i32) => {
@@ -1173,7 +1156,7 @@ impl std___cpp2rust_time_reader {
                         || __v == (('e' as libc::c_char) as i32) =>
                     {
                         __cpp2rust_skip_spaces_10(LvalueRef::bind((*this).stream));
-                        good = ({
+                        good = {
                             let _stream: *mut Stream = (*this).stream;
                             let _value: *mut i32 = &mut (*(*this).time).tm_mday;
                             __cpp2rust_get_number_11(
@@ -1183,7 +1166,7 @@ impl std___cpp2rust_time_reader {
                                 31,
                                 LvalueRef::bind(_value),
                             )
-                        });
+                        };
                         break;
                     }
                     __v if __v == (('D' as libc::c_char) as i32)
@@ -1203,7 +1186,7 @@ impl std___cpp2rust_time_reader {
                         break;
                     }
                     __v if __v == (('H' as libc::c_char) as i32) => {
-                        good = ({
+                        good = {
                             let _stream: *mut Stream = (*this).stream;
                             let _value: *mut i32 = &mut (*(*this).time).tm_hour;
                             __cpp2rust_get_number_11(
@@ -1213,7 +1196,7 @@ impl std___cpp2rust_time_reader {
                                 23,
                                 LvalueRef::bind(_value),
                             )
-                        });
+                        };
                         (*this).half_day = false;
                         break;
                     }
@@ -1225,7 +1208,7 @@ impl std___cpp2rust_time_reader {
                             12,
                             LvalueRef::bind(&mut value),
                         );
-                        (*(*this).time).tm_hour = ((value) % (12));
+                        (*(*this).time).tm_hour = (value) % (12);
                         (*this).half_day = true;
                         break;
                     }
@@ -1237,7 +1220,7 @@ impl std___cpp2rust_time_reader {
                             366,
                             LvalueRef::bind(&mut value),
                         );
-                        (*(*this).time).tm_yday = ((value) - (1));
+                        (*(*this).time).tm_yday = (value) - (1);
                         break;
                     }
                     __v if __v == (('m' as libc::c_char) as i32) => {
@@ -1248,11 +1231,11 @@ impl std___cpp2rust_time_reader {
                             12,
                             LvalueRef::bind(&mut value),
                         );
-                        (*(*this).time).tm_mon = ((value) - (1));
+                        (*(*this).time).tm_mon = (value) - (1);
                         break;
                     }
                     __v if __v == (('M' as libc::c_char) as i32) => {
-                        good = ({
+                        good = {
                             let _stream: *mut Stream = (*this).stream;
                             let _value: *mut i32 = &mut (*(*this).time).tm_min;
                             __cpp2rust_get_number_11(
@@ -1262,7 +1245,7 @@ impl std___cpp2rust_time_reader {
                                 59,
                                 LvalueRef::bind(_value),
                             )
-                        });
+                        };
                         break;
                     }
                     __v if __v == (('n' as libc::c_char) as i32)
@@ -1278,7 +1261,7 @@ impl std___cpp2rust_time_reader {
                             2,
                             LvalueRef::bind(&mut value),
                         );
-                        (*this).afternoon = ((value) == (1));
+                        (*this).afternoon = (value) == (1);
                         break;
                     }
                     __v if __v == (('r' as libc::c_char) as i32) => {
@@ -1296,7 +1279,7 @@ impl std___cpp2rust_time_reader {
                         break;
                     }
                     __v if __v == (('S' as libc::c_char) as i32) => {
-                        good = ({
+                        good = {
                             let _stream: *mut Stream = (*this).stream;
                             let _value: *mut i32 = &mut (*(*this).time).tm_sec;
                             __cpp2rust_get_number_11(
@@ -1306,7 +1289,7 @@ impl std___cpp2rust_time_reader {
                                 60,
                                 LvalueRef::bind(_value),
                             )
-                        });
+                        };
                         break;
                     }
                     __v if __v == (('T' as libc::c_char) as i32)
@@ -1319,7 +1302,7 @@ impl std___cpp2rust_time_reader {
                         break;
                     }
                     __v if __v == (('w' as libc::c_char) as i32) => {
-                        good = ({
+                        good = {
                             let _stream: *mut Stream = (*this).stream;
                             let _value: *mut i32 = &mut (*(*this).time).tm_wday;
                             __cpp2rust_get_number_11(
@@ -1329,7 +1312,7 @@ impl std___cpp2rust_time_reader {
                                 6,
                                 LvalueRef::bind(_value),
                             )
-                        });
+                        };
                         break;
                     }
                     __v if __v == (('y' as libc::c_char) as i32) => {
@@ -1340,8 +1323,8 @@ impl std___cpp2rust_time_reader {
                             99,
                             LvalueRef::bind(&mut value),
                         );
-                        (*(*this).time).tm_year = if ((value) < (69)) {
-                            ((value) + (100))
+                        (*(*this).time).tm_year = if (value) < (69) {
+                            (value) + (100)
                         } else {
                             value
                         };
@@ -1355,11 +1338,11 @@ impl std___cpp2rust_time_reader {
                             9999,
                             LvalueRef::bind(&mut value),
                         );
-                        (*(*this).time).tm_year = ((value) - (1900));
+                        (*(*this).time).tm_year = (value) - (1900);
                         break;
                     }
                     __v if __v == (('%' as libc::c_char) as i32) => {
-                        good = (((*(*this).stream).peek()) == (('%' as libc::c_char) as i32));
+                        good = ((*(*this).stream).peek()) == (('%' as libc::c_char) as i32);
                         (*(*this).stream).get();
                         break;
                     }
@@ -1380,13 +1363,13 @@ pub unsafe fn operator_shr_16(
     stream: LvalueRef<Stream>,
     get: LvalueRef<Const<std___cpp2rust_get_time>>,
 ) -> LvalueRef<Stream> {
-    let stream = (stream.as_ptr() as *mut Stream);
-    let get = (get.as_ptr() as *const std___cpp2rust_get_time);
+    let stream = stream.as_ptr() as *mut Stream;
+    let get = get.as_ptr() as *const std___cpp2rust_get_time;
     if (*stream).is_good() {
         __cpp2rust_skip_spaces_10(LvalueRef::bind(stream));
     }
     if !((*stream).is_good()) {
-        (*stream).set_state((Stream::FAIL));
+        (*stream).set_state(Stream::FAIL);
         return LvalueRef::bind(stream);
     }
     object!(
@@ -1402,7 +1385,7 @@ pub unsafe fn operator_shr_16(
         (*(*get).time).tm_hour += 12;
     }
     if !(good) {
-        (*stream).set_state((Stream::FAIL));
+        (*stream).set_state(Stream::FAIL);
     }
     return LvalueRef::bind(stream);
 }
@@ -1422,9 +1405,9 @@ pub unsafe fn __cpp2rust_put_quoted_17(
     mut delimiter: libc::c_char,
     mut escape: libc::c_char,
 ) {
-    let stream = (stream.as_ptr() as *mut Stream);
-    let text = (text.as_ptr() as *const Vec<libc::c_char>);
-    let mut quoted: Vec<libc::c_char> = vec![(delimiter); (1_usize) as usize]
+    let stream = stream.as_ptr() as *mut Stream;
+    let text = text.as_ptr() as *const Vec<libc::c_char>;
+    let mut quoted: Vec<libc::c_char> = vec![delimiter; (1_usize) as usize]
         .iter()
         .cloned()
         .chain(std::iter::once(0))
@@ -1440,29 +1423,29 @@ pub unsafe fn __cpp2rust_put_quoted_17(
             (&mut __end0).bind_lvalue_const(),
         ) {
             let mut c: libc::c_char =
-                (*((Indirection::indirection((&mut __begin0).bind_lvalue_const())).as_ptr()
-                    as *const libc::c_char));
+                *((Indirection::indirection((&mut __begin0).bind_lvalue_const())).as_ptr()
+                    as *const libc::c_char);
             if ((c as i32) == (delimiter as i32)) || ((c as i32) == (escape as i32)) {
                 {
                     (quoted).pop();
-                    (quoted).push((escape));
+                    (quoted).push(escape);
                     (quoted).push(0)
                 };
             }
             {
                 (quoted).pop();
-                (quoted).push((c));
+                (quoted).push(c);
                 (quoted).push(0)
             };
         }
     }
     {
         (quoted).pop();
-        (quoted).push((delimiter));
+        (quoted).push(delimiter);
         (quoted).push(0)
     };
     {
-        (*stream).put_str(&string_bytes((&quoted)));
+        (*stream).put_str(&string_bytes(&quoted));
     };
 }
 pub unsafe fn __cpp2rust_put_quoted_18(
@@ -1471,9 +1454,9 @@ pub unsafe fn __cpp2rust_put_quoted_18(
     mut delimiter: libc::c_char,
     mut escape: libc::c_char,
 ) {
-    let stream = (stream.as_ptr() as *mut Stream);
-    let text = (text.as_ptr() as *const std_basic_string_view_char__std_char_traits_char__);
-    let mut quoted: Vec<libc::c_char> = vec![(delimiter); (1_usize) as usize]
+    let stream = stream.as_ptr() as *mut Stream;
+    let text = text.as_ptr() as *const std_basic_string_view_char__std_char_traits_char__;
+    let mut quoted: Vec<libc::c_char> = vec![delimiter; (1_usize) as usize]
         .iter()
         .cloned()
         .chain(std::iter::once(0))
@@ -1492,37 +1475,37 @@ pub unsafe fn __cpp2rust_put_quoted_18(
             (&mut __begin0).bind_lvalue(),
             (&mut __end0).bind_lvalue_const(),
         ) {
-            let mut c: libc::c_char = (*__begin0);
+            let mut c: libc::c_char = *__begin0;
             if ((c as i32) == (delimiter as i32)) || ((c as i32) == (escape as i32)) {
                 {
                     (quoted).pop();
-                    (quoted).push((escape));
+                    (quoted).push(escape);
                     (quoted).push(0)
                 };
             }
             {
                 (quoted).pop();
-                (quoted).push((c));
+                (quoted).push(c);
                 (quoted).push(0)
             };
         }
     }
     {
         (quoted).pop();
-        (quoted).push((delimiter));
+        (quoted).push(delimiter);
         (quoted).push(0)
     };
     {
-        (*stream).put_str(&string_bytes((&quoted)));
+        (*stream).put_str(&string_bytes(&quoted));
     };
 }
 pub unsafe fn operator_shl_19(
     stream: LvalueRef<Stream>,
     quoted: LvalueRef<Const<std___cpp2rust_quoted_std_basic_string_char__ptr_>>,
 ) -> LvalueRef<Stream> {
-    let stream = (stream.as_ptr() as *mut Stream);
-    let quoted = (quoted.as_ptr() as *const std___cpp2rust_quoted_std_basic_string_char__ptr_);
-    ({
+    let stream = stream.as_ptr() as *mut Stream;
+    let quoted = quoted.as_ptr() as *const std___cpp2rust_quoted_std_basic_string_char__ptr_;
+    {
         let _text: *const Vec<libc::c_char> = &(*(*quoted).string);
         let _delimiter: libc::c_char = (*quoted).delimiter;
         let _escape: libc::c_char = (*quoted).escape;
@@ -1532,21 +1515,21 @@ pub unsafe fn operator_shl_19(
             _delimiter,
             _escape,
         )
-    });
+    };
     return LvalueRef::bind(stream);
 }
 pub unsafe fn operator_shr_20(
     stream: LvalueRef<Stream>,
     quoted: LvalueRef<Const<std___cpp2rust_quoted_std_basic_string_char__ptr_>>,
 ) -> LvalueRef<Stream> {
-    let stream = (stream.as_ptr() as *mut Stream);
-    let quoted = (quoted.as_ptr() as *const std___cpp2rust_quoted_std_basic_string_char__ptr_);
-    if ((((*stream).flags()) & (Stream::SKIPWS)) != (0)) {
+    let stream = stream.as_ptr() as *mut Stream;
+    let quoted = quoted.as_ptr() as *const std___cpp2rust_quoted_std_basic_string_char__ptr_;
+    if (((*stream).flags()) & (Stream::SKIPWS)) != (0) {
         __cpp2rust_skip_spaces_10(LvalueRef::bind(stream));
     }
     if (!((*stream).is_good())) || (((*stream).peek()) != ((*quoted).delimiter as i32)) {
         {
-            (*stream).extract_string((&mut (*(*quoted).string)));
+            (*stream).extract_string(&mut (*(*quoted).string));
         };
         return LvalueRef::bind(stream);
     }
@@ -1556,9 +1539,9 @@ pub unsafe fn operator_shr_20(
         (*__tmp_8).clear();
         (*__tmp_8).push(0)
     };
-    let mut c: libc::c_char = (0 as libc::c_char);
+    let mut c: libc::c_char = 0 as libc::c_char;
     'loop_: while (!(*{
-        (*stream).get_char((&mut c));
+        (*stream).get_char(&mut c);
         &mut (*stream)
     })
     .is_failed())
@@ -1566,7 +1549,7 @@ pub unsafe fn operator_shr_20(
     {
         if ((c as i32) == ((*quoted).escape as i32))
             && ((*{
-                (*stream).get_char((&mut c));
+                (*stream).get_char(&mut c);
                 &mut (*stream)
             })
             .is_failed())
@@ -1577,7 +1560,7 @@ pub unsafe fn operator_shr_20(
             let mut __tmp_9 = { (*quoted).string };
             let mut __tmp_10 = { c };
             (*__tmp_9).pop();
-            (*__tmp_9).push((__tmp_10));
+            (*__tmp_9).push(__tmp_10);
             (*__tmp_9).push(0)
         };
     }
@@ -1597,16 +1580,16 @@ pub unsafe fn operator_shl_21(
     stream: LvalueRef<Stream>,
     quoted: LvalueRef<Const<std___cpp2rust_quoted_chars>>,
 ) -> LvalueRef<Stream> {
-    let stream = (stream.as_ptr() as *mut Stream);
-    let quoted = (quoted.as_ptr() as *const std___cpp2rust_quoted_chars);
+    let stream = stream.as_ptr() as *mut Stream;
+    let quoted = quoted.as_ptr() as *const std___cpp2rust_quoted_chars;
     {
         temporary!(__tmp_11: Vec<libc::c_char> = ZeroInitialization::zero_init());
-        ({
+        {
             temporary!(
                 __tmp_11 = {
                     let mut __tmp_12 = { (*quoted).string };
                     std::slice::from_raw_parts(
-                        (__tmp_12),
+                        __tmp_12,
                         (0..).take_while(|&i| *(__tmp_12).add(i) != 0).count() + 1,
                     )
                     .to_vec()
@@ -1620,7 +1603,7 @@ pub unsafe fn operator_shl_21(
                 _delimiter,
                 _escape,
             )
-        })
+        }
     };
     return LvalueRef::bind(stream);
 }
@@ -1640,7 +1623,7 @@ pub unsafe fn quoted_23(
     mut delimiter: libc::c_char,
     mut escape: libc::c_char,
 ) -> std___cpp2rust_quoted_std_basic_string_char__ptr_ {
-    let text = (text.as_ptr() as *mut Vec<libc::c_char>);
+    let text = text.as_ptr() as *mut Vec<libc::c_char>;
     return std___cpp2rust_quoted_std_basic_string_char__ptr_ {
         string: (text),
         delimiter: delimiter,
@@ -1677,9 +1660,9 @@ pub unsafe fn operator_shl_24(
     stream: LvalueRef<Stream>,
     quoted: LvalueRef<Const<std___cpp2rust_quoted_view>>,
 ) -> LvalueRef<Stream> {
-    let stream = (stream.as_ptr() as *mut Stream);
-    let quoted = (quoted.as_ptr() as *const std___cpp2rust_quoted_view);
-    ({
+    let stream = stream.as_ptr() as *mut Stream;
+    let quoted = quoted.as_ptr() as *const std___cpp2rust_quoted_view;
+    {
         let _text: *const std_basic_string_view_char__std_char_traits_char__ = &(*quoted).string;
         let _delimiter: libc::c_char = (*quoted).delimiter;
         let _escape: libc::c_char = (*quoted).escape;
@@ -1689,7 +1672,7 @@ pub unsafe fn operator_shl_24(
             _delimiter,
             _escape,
         )
-    });
+    };
     return LvalueRef::bind(stream);
 }
 pub unsafe fn quoted_25(
@@ -1735,7 +1718,7 @@ static mut days_14: libcc2rs::LazyStatic<[*const libc::c_char; 7]> =
 static mut halves_15: libcc2rs::LazyStatic<[*const libc::c_char; 2]> =
     libcc2rs::LazyStatic::new(|| unsafe { [c"am".as_ptr(), c"pm".as_ptr()] });
 pub unsafe fn twice_26(mut x: i32) -> i32 {
-    return ((2) * (x));
+    return (2) * (x);
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -1747,8 +1730,8 @@ pub struct Tag_ {
 }
 impl Tag_ {
     pub unsafe fn operator_call(this: LvalueRef<Const<Self>>, mut x: i32) -> i32 {
-        let this = (this.as_ptr() as *const Tag_);
-        return ((x) + ((*this).v));
+        let this = this.as_ptr() as *const Tag_;
+        return (x) + ((*this).v);
     }
 }
 pub fn main() {
@@ -1761,7 +1744,7 @@ unsafe fn main_0() -> i32 {
     let mut ss: Stream = Stream::from_bytes(Vec::new(), Stream::IN | Stream::OUT);
     let _dtor_ss = DestroyGuard::new(&raw mut ss);
     let mut s: Vec<libc::c_char> = std::slice::from_raw_parts(
-        (c"a \"q\" \\ b".as_ptr()),
+        c"a \"q\" \\ b".as_ptr(),
         (0..)
             .take_while(|&i| *(c"a \"q\" \\ b".as_ptr()).add(i) != 0)
             .count()
@@ -1775,33 +1758,30 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_14: std___cpp2rust_quoted_std_basic_string_char__ptr_ = ZeroInitialization::zero_init());
         temporary!(__tmp_15: std___cpp2rust_quoted_chars = ZeroInitialization::zero_init());
         temporary!(__tmp_16: std___cpp2rust_quoted_view = ZeroInitialization::zero_init());
-        ({
+        {
             let _stream: *mut Stream = &mut (*(({
-                let _stream: *mut Stream = &mut (*match (((({
+                let _stream: *mut Stream = &mut (*match ((({
                     let _stream: *mut Stream = &mut ss;
                     temporary!(
                         __tmp_14 = quoted_23(
                             LvalueRef::bind(&mut s),
-                            ('\"' as libc::c_char),
-                            ('\\' as libc::c_char),
+                            '\"' as libc::c_char,
+                            '\\' as libc::c_char,
                         )
                     );
                     operator_shl_19(LvalueRef::bind(_stream), LvalueRef::bind(&mut __tmp_14))
                 })
                 .as_ptr() as *mut Stream)
-                    as *mut Stream),)
+                    as *mut Stream,)
                 {
                     (__tmp_13,) => {
-                        (*__tmp_13).put((' ' as libc::c_char));
+                        (*__tmp_13).put(' ' as libc::c_char);
                         &mut (*__tmp_13)
                     }
                 });
                 temporary!(
-                    __tmp_15 = quoted_22(
-                        c"lit".as_ptr(),
-                        ('\"' as libc::c_char),
-                        ('\\' as libc::c_char),
-                    )
+                    __tmp_15 =
+                        quoted_22(c"lit".as_ptr(), '\"' as libc::c_char, '\\' as libc::c_char,)
                 );
                 operator_shl_21(LvalueRef::bind(_stream), LvalueRef::bind(&mut __tmp_15))
             })
@@ -1817,47 +1797,47 @@ unsafe fn main_0() -> i32 {
                         );
                         __v
                     },
-                    ('\'' as libc::c_char),
-                    ('\\' as libc::c_char),
+                    '\'' as libc::c_char,
+                    '\\' as libc::c_char,
                 )
             );
             operator_shl_24(LvalueRef::bind(_stream), LvalueRef::bind(&mut __tmp_16))
-        })
+        }
     };
     {
         temporary!(__tmp_17: Vec<libc::c_char> = ZeroInitialization::zero_init());
         {
             {
                 (*libcc2rs::cout_unsafe()).put_str(&string_bytes(
-                    (&(*temporary!(__tmp_17 = bytes_to_string((ss).contents().to_vec())))),
+                    &(*temporary!(__tmp_17 = bytes_to_string((ss).contents().to_vec()))),
                 ));
             };
             {
-                (*libcc2rs::cout_unsafe()).put(('\n' as libc::c_char));
+                (*libcc2rs::cout_unsafe()).put('\n' as libc::c_char);
             }
         }
     };
     {
         temporary!(__tmp_18: std___cpp2rust_quoted_std_basic_string_char__ptr_ = ZeroInitialization::zero_init());
-        ({
+        {
             let _stream: *mut Stream = &mut ss;
             temporary!(
                 __tmp_18 = quoted_23(
                     LvalueRef::bind(&mut t),
-                    ('\"' as libc::c_char),
-                    ('\\' as libc::c_char),
+                    '\"' as libc::c_char,
+                    '\\' as libc::c_char,
                 )
             );
             operator_shr_20(LvalueRef::bind(_stream), LvalueRef::bind(&mut __tmp_18))
-        })
+        }
     };
     {
         {
-            let mut __tmp_19 = { ((&s) == (&t)) };
-            (*libcc2rs::cout_unsafe()).put((__tmp_19));
+            let mut __tmp_19 = { (&s) == (&t) };
+            (*libcc2rs::cout_unsafe()).put(__tmp_19);
         };
         {
-            (*libcc2rs::cout_unsafe()).put(('\n' as libc::c_char));
+            (*libcc2rs::cout_unsafe()).put('\n' as libc::c_char);
         }
     };
     let mut word: Vec<libc::c_char> = vec![0];
@@ -1866,10 +1846,10 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_20: Vec<libc::c_char> = ZeroInitialization::zero_init());
         Stream::from_bytes(
             string_bytes(
-                (&(*temporary!(
+                &(*temporary!(
                     __tmp_20 =
                         std::slice::from_raw_parts(
-                            (c"  plain \"two words\" \"open".as_ptr()),
+                            c"  plain \"two words\" \"open".as_ptr(),
                             (0..)
                                 .take_while(
                                     |&i| *(c"  plain \"two words\" \"open".as_ptr()).add(i) != 0
@@ -1878,7 +1858,7 @@ unsafe fn main_0() -> i32 {
                                 + 1
                         )
                         .to_vec()
-                ))),
+                )),
             ),
             (Stream::IN) | Stream::IN,
         )
@@ -1886,84 +1866,84 @@ unsafe fn main_0() -> i32 {
     let _dtor_in_ = DestroyGuard::new(&raw mut in_);
     {
         temporary!(__tmp_21: std___cpp2rust_quoted_std_basic_string_char__ptr_ = ZeroInitialization::zero_init());
-        ({
+        {
             let _stream: *mut Stream = &mut in_;
             temporary!(
                 __tmp_21 = quoted_23(
                     LvalueRef::bind(&mut word),
-                    ('\"' as libc::c_char),
-                    ('\\' as libc::c_char),
+                    '\"' as libc::c_char,
+                    '\\' as libc::c_char,
                 )
             );
             operator_shr_20(LvalueRef::bind(_stream), LvalueRef::bind(&mut __tmp_21))
-        })
+        }
     };
     {
         {
-            (*libcc2rs::cout_unsafe()).put_str(&string_bytes((&word)));
+            (*libcc2rs::cout_unsafe()).put_str(&string_bytes(&word));
         };
         {
-            (*libcc2rs::cout_unsafe()).put(('|' as libc::c_char));
+            (*libcc2rs::cout_unsafe()).put('|' as libc::c_char);
         }
     };
     {
         temporary!(__tmp_22: std___cpp2rust_quoted_std_basic_string_char__ptr_ = ZeroInitialization::zero_init());
-        ({
+        {
             let _stream: *mut Stream = &mut in_;
             temporary!(
                 __tmp_22 = quoted_23(
                     LvalueRef::bind(&mut word),
-                    ('\"' as libc::c_char),
-                    ('\\' as libc::c_char),
+                    '\"' as libc::c_char,
+                    '\\' as libc::c_char,
                 )
             );
             operator_shr_20(LvalueRef::bind(_stream), LvalueRef::bind(&mut __tmp_22))
-        })
+        }
     };
     {
         {
-            (*libcc2rs::cout_unsafe()).put_str(&string_bytes((&word)));
+            (*libcc2rs::cout_unsafe()).put_str(&string_bytes(&word));
         };
         {
-            (*libcc2rs::cout_unsafe()).put(('|' as libc::c_char));
+            (*libcc2rs::cout_unsafe()).put('|' as libc::c_char);
         }
     };
     {
         temporary!(__tmp_23: std___cpp2rust_quoted_std_basic_string_char__ptr_ = ZeroInitialization::zero_init());
-        ({
+        {
             let _stream: *mut Stream = &mut in_;
             temporary!(
                 __tmp_23 = quoted_23(
                     LvalueRef::bind(&mut word),
-                    ('\"' as libc::c_char),
-                    ('\\' as libc::c_char),
+                    '\"' as libc::c_char,
+                    '\\' as libc::c_char,
                 )
             );
             operator_shr_20(LvalueRef::bind(_stream), LvalueRef::bind(&mut __tmp_23))
-        })
+        }
     };
     {
-        match (({
+        match ({
             {
-                (*libcc2rs::cout_unsafe()).put_str(&string_bytes((&word)));
+                (*libcc2rs::cout_unsafe()).put_str(&string_bytes(&word));
             };
             {
-                (*libcc2rs::cout_unsafe()).put(('|' as libc::c_char));
+                (*libcc2rs::cout_unsafe()).put('|' as libc::c_char);
                 &raw mut (*libcc2rs::cout_unsafe())
             }
-        } as *mut Stream),)
+        } as *mut Stream,)
         {
             (__tmp_24,) => {
-                (*__tmp_24).put(((in_).is_failed()));
+                (*__tmp_24).put((in_).is_failed());
             }
         };
         {
-            (*libcc2rs::cout_unsafe()).put(('\n' as libc::c_char));
+            (*libcc2rs::cout_unsafe()).put('\n' as libc::c_char);
         }
     };
     {
         let __chain0: *mut Stream = &mut (*(({
-            let _stream: *mut Stream = &mut (*match (((({
+            let _stream: *mut Stream = &mut (*match ((({
                 let _stream: *mut Stream = &mut (*(({
                     let _stream: *mut Stream = &mut (*libcc2rs::cout_unsafe());
                     operator_shl_3(
@@ -1975,10 +1955,10 @@ unsafe fn main_0() -> i32 {
                 operator_shl_3(LvalueRef::bind(_stream), setbase_6(16))
             })
             .as_ptr() as *mut Stream)
-                as *mut Stream),)
+                as *mut Stream,)
             {
                 (__tmp_25,) => {
-                    (*__tmp_25).put((255));
+                    (*__tmp_25).put(255);
                     &mut (*__tmp_25)
                 }
             });
@@ -1986,93 +1966,91 @@ unsafe fn main_0() -> i32 {
             operator_shl_3(LvalueRef::bind(_stream), _change)
         })
         .as_ptr() as *mut Stream));
-        match (
-            (match ((match ((match ((match ((match ((match ((match ((match (((({
-                let _stream: *mut Stream = &mut (*match ((match (((({
-                    let _stream: *mut Stream = &mut (*match (({
-                        (*__chain0).put((' ' as libc::c_char));
-                        &raw mut (*__chain0)
-                    } as *mut Stream),)
-                    {
-                        (__tmp_37,) => {
-                            (*__tmp_37).put((255));
-                            &mut (*__tmp_37)
-                        }
-                    });
-                    operator_shl_3(LvalueRef::bind(_stream), setbase_6(8))
-                })
-                .as_ptr()
-                    as *mut Stream)
-                    as *mut Stream),)
+        match (match (match (match (match (match (match (match (match ((({
+            let _stream: *mut Stream = &mut (*match (match ((({
+                let _stream: *mut Stream = &mut (*match ({
+                    (*__chain0).put(' ' as libc::c_char);
+                    &raw mut (*__chain0)
+                } as *mut Stream,)
                 {
-                    (__tmp_36,) => {
-                        (*__tmp_36).put((' ' as libc::c_char));
-                        &raw mut (*__tmp_36)
-                    }
-                } as *mut Stream),)
-                {
-                    (__tmp_35,) => {
-                        (*__tmp_35).put((8));
-                        &mut (*__tmp_35)
+                    (__tmp_37,) => {
+                        (*__tmp_37).put(255);
+                        &mut (*__tmp_37)
                     }
                 });
-                let _change: std___cpp2rust_change_flags = setbase_6(10);
-                operator_shl_3(LvalueRef::bind(_stream), _change)
+                operator_shl_3(LvalueRef::bind(_stream), setbase_6(8))
             })
-            .as_ptr()
-                as *mut Stream)
-                as *mut Stream),)
+            .as_ptr() as *mut Stream)
+                as *mut Stream,)
             {
-                (__tmp_34,) => {
-                    (*__tmp_34).put((' ' as libc::c_char));
-                    &raw mut (*__tmp_34)
+                (__tmp_36,) => {
+                    (*__tmp_36).put(' ' as libc::c_char);
+                    &raw mut (*__tmp_36)
                 }
-            } as *mut Stream),)
+            } as *mut Stream,)
             {
-                (__tmp_33,) => {
-                    (*__tmp_33).put((8));
-                    &raw mut (*__tmp_33)
+                (__tmp_35,) => {
+                    (*__tmp_35).put(8);
+                    &mut (*__tmp_35)
                 }
-            } as *mut Stream),)
-            {
-                (__tmp_32,) => {
-                    (*__tmp_32).put((SetWidth((6))));
-                    &raw mut (*__tmp_32)
-                }
-            } as *mut Stream),)
-            {
-                (__tmp_31,) => {
-                    (*__tmp_31).put((SetFill(('*' as libc::c_char) as i8)));
-                    &raw mut (*__tmp_31)
-                }
-            } as *mut Stream),)
-            {
-                (__tmp_30,) => {
-                    (*__tmp_30).put((42));
-                    &raw mut (*__tmp_30)
-                }
-            } as *mut Stream),)
-            {
-                (__tmp_29,) => {
-                    (*__tmp_29).put((SetPrecision((3))));
-                    &raw mut (*__tmp_29)
-                }
-            } as *mut Stream),)
-            {
-                (__tmp_28,) => {
-                    (*__tmp_28).put((' ' as libc::c_char));
-                    &raw mut (*__tmp_28)
-                }
-            } as *mut Stream),)
-            {
-                (__tmp_27,) => {
-                    (*__tmp_27).put((3.14159_f64));
-                    &raw mut (*__tmp_27)
-                }
-            } as *mut Stream),
-        ) {
+            });
+            let _change: std___cpp2rust_change_flags = setbase_6(10);
+            operator_shl_3(LvalueRef::bind(_stream), _change)
+        })
+        .as_ptr()
+            as *mut Stream)
+            as *mut Stream,)
+        {
+            (__tmp_34,) => {
+                (*__tmp_34).put(' ' as libc::c_char);
+                &raw mut (*__tmp_34)
+            }
+        } as *mut Stream,)
+        {
+            (__tmp_33,) => {
+                (*__tmp_33).put(8);
+                &raw mut (*__tmp_33)
+            }
+        } as *mut Stream,)
+        {
+            (__tmp_32,) => {
+                (*__tmp_32).put(SetWidth(6));
+                &raw mut (*__tmp_32)
+            }
+        } as *mut Stream,)
+        {
+            (__tmp_31,) => {
+                (*__tmp_31).put(SetFill(('*' as libc::c_char) as i8));
+                &raw mut (*__tmp_31)
+            }
+        } as *mut Stream,)
+        {
+            (__tmp_30,) => {
+                (*__tmp_30).put(42);
+                &raw mut (*__tmp_30)
+            }
+        } as *mut Stream,)
+        {
+            (__tmp_29,) => {
+                (*__tmp_29).put(SetPrecision(3));
+                &raw mut (*__tmp_29)
+            }
+        } as *mut Stream,)
+        {
+            (__tmp_28,) => {
+                (*__tmp_28).put(' ' as libc::c_char);
+                &raw mut (*__tmp_28)
+            }
+        } as *mut Stream,)
+        {
+            (__tmp_27,) => {
+                (*__tmp_27).put(3.14159_f64);
+                &raw mut (*__tmp_27)
+            }
+        } as *mut Stream,)
+        {
             (__tmp_26,) => {
-                (*__tmp_26).put(('\n' as libc::c_char));
+                (*__tmp_26).put('\n' as libc::c_char);
             }
         };
     }
@@ -2081,16 +2059,16 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_38: Vec<libc::c_char> = ZeroInitialization::zero_init());
         Stream::from_bytes(
             string_bytes(
-                (&(*temporary!(
+                &(*temporary!(
                     __tmp_38 = std::slice::from_raw_parts(
-                        (c"2024-03-05 17:08:09 Mar".as_ptr()),
+                        c"2024-03-05 17:08:09 Mar".as_ptr(),
                         (0..)
                             .take_while(|&i| *(c"2024-03-05 17:08:09 Mar".as_ptr()).add(i) != 0)
                             .count()
                             + 1
                     )
                     .to_vec()
-                ))),
+                )),
             ),
             (Stream::IN) | Stream::IN,
         )
@@ -2098,16 +2076,14 @@ unsafe fn main_0() -> i32 {
     let _dtor_date = DestroyGuard::new(&raw mut date);
     {
         temporary!(__tmp_39: std___cpp2rust_get_time = ZeroInitialization::zero_init());
-        ({
+        {
             let _stream: *mut Stream = &mut date;
             temporary!(
-                __tmp_39 = get_time_9(
-                    (&mut tm as *mut ::libc::tm),
-                    c"%Y-%m-%d %H:%M:%S %b".as_ptr(),
-                )
+                __tmp_39 =
+                    get_time_9(&mut tm as *mut ::libc::tm, c"%Y-%m-%d %H:%M:%S %b".as_ptr(),)
             );
             operator_shr_16(LvalueRef::bind(_stream), LvalueRef::bind(&mut __tmp_39))
-        })
+        }
     };
     {
         {
@@ -2119,47 +2095,47 @@ unsafe fn main_0() -> i32 {
                                 {
                                     {
                                         {
-                                            (*libcc2rs::cout_unsafe()).put(((date).is_failed()));
+                                            (*libcc2rs::cout_unsafe()).put((date).is_failed());
                                         };
                                         {
-                                            (*libcc2rs::cout_unsafe()).put((' ' as libc::c_char));
+                                            (*libcc2rs::cout_unsafe()).put(' ' as libc::c_char);
                                         }
                                     };
                                     {
-                                        (*libcc2rs::cout_unsafe()).put((tm.tm_year));
+                                        (*libcc2rs::cout_unsafe()).put(tm.tm_year);
                                     }
                                 };
                                 {
-                                    (*libcc2rs::cout_unsafe()).put((' ' as libc::c_char));
+                                    (*libcc2rs::cout_unsafe()).put(' ' as libc::c_char);
                                 }
                             };
                             {
-                                (*libcc2rs::cout_unsafe()).put((tm.tm_mon));
+                                (*libcc2rs::cout_unsafe()).put(tm.tm_mon);
                             }
                         };
                         {
-                            (*libcc2rs::cout_unsafe()).put((' ' as libc::c_char));
+                            (*libcc2rs::cout_unsafe()).put(' ' as libc::c_char);
                         }
                     };
                     {
-                        (*libcc2rs::cout_unsafe()).put((tm.tm_mday));
+                        (*libcc2rs::cout_unsafe()).put(tm.tm_mday);
                     }
                 };
                 {
-                    (*libcc2rs::cout_unsafe()).put((' ' as libc::c_char));
+                    (*libcc2rs::cout_unsafe()).put(' ' as libc::c_char);
                 }
             };
             {
-                (*libcc2rs::cout_unsafe()).put((tm.tm_hour));
+                (*libcc2rs::cout_unsafe()).put(tm.tm_hour);
             }
         };
         {
-            (*libcc2rs::cout_unsafe()).put(('\n' as libc::c_char));
+            (*libcc2rs::cout_unsafe()).put('\n' as libc::c_char);
         }
     };
     {
         temporary!(__tmp_41: std___cpp2rust_put_time = ZeroInitialization::zero_init());
-        match (((({
+        match ((({
             let _stream: *mut Stream = &mut (*libcc2rs::cout_unsafe());
             temporary!(
                 __tmp_41 = put_time_7(
@@ -2169,10 +2145,10 @@ unsafe fn main_0() -> i32 {
             );
             operator_shl_8(LvalueRef::bind(_stream), LvalueRef::bind(&mut __tmp_41))
         })
-        .as_ptr() as *mut Stream) as *mut Stream),)
+        .as_ptr() as *mut Stream) as *mut Stream,)
         {
             (__tmp_40,) => {
-                (*__tmp_40).put(('\n' as libc::c_char));
+                (*__tmp_40).put('\n' as libc::c_char);
             }
         }
     };
@@ -2180,16 +2156,16 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_42: Vec<libc::c_char> = ZeroInitialization::zero_init());
         Stream::from_bytes(
             string_bytes(
-                (&(*temporary!(
+                &(*temporary!(
                     __tmp_42 = std::slice::from_raw_parts(
-                        (c"not a date".as_ptr()),
+                        c"not a date".as_ptr(),
                         (0..)
                             .take_while(|&i| *(c"not a date".as_ptr()).add(i) != 0)
                             .count()
                             + 1
                     )
                     .to_vec()
-                ))),
+                )),
             ),
             (Stream::IN) | Stream::IN,
         )
@@ -2197,34 +2173,34 @@ unsafe fn main_0() -> i32 {
     let _dtor_bad = DestroyGuard::new(&raw mut bad);
     {
         temporary!(__tmp_43: std___cpp2rust_get_time = ZeroInitialization::zero_init());
-        ({
+        {
             let _stream: *mut Stream = &mut bad;
-            temporary!(__tmp_43 = get_time_9((&mut tm as *mut ::libc::tm), c"%Y".as_ptr(),));
+            temporary!(__tmp_43 = get_time_9(&mut tm as *mut ::libc::tm, c"%Y".as_ptr(),));
             operator_shr_16(LvalueRef::bind(_stream), LvalueRef::bind(&mut __tmp_43))
-        })
+        }
     };
     {
         {
-            (*libcc2rs::cout_unsafe()).put(((bad).is_failed()));
+            (*libcc2rs::cout_unsafe()).put((bad).is_failed());
         };
         {
-            (*libcc2rs::cout_unsafe()).put(('\n' as libc::c_char));
+            (*libcc2rs::cout_unsafe()).put('\n' as libc::c_char);
         }
     };
     let mut half: Stream = {
         temporary!(__tmp_44: Vec<libc::c_char> = ZeroInitialization::zero_init());
         Stream::from_bytes(
             string_bytes(
-                (&(*temporary!(
+                &(*temporary!(
                     __tmp_44 = std::slice::from_raw_parts(
-                        (c"Tue, 05:30 PM".as_ptr()),
+                        c"Tue, 05:30 PM".as_ptr(),
                         (0..)
                             .take_while(|&i| *(c"Tue, 05:30 PM".as_ptr()).add(i) != 0)
                             .count()
                             + 1
                     )
                     .to_vec()
-                ))),
+                )),
             ),
             (Stream::IN) | Stream::IN,
         )
@@ -2232,13 +2208,13 @@ unsafe fn main_0() -> i32 {
     let _dtor_half = DestroyGuard::new(&raw mut half);
     {
         temporary!(__tmp_45: std___cpp2rust_get_time = ZeroInitialization::zero_init());
-        ({
+        {
             let _stream: *mut Stream = &mut half;
             temporary!(
-                __tmp_45 = get_time_9((&mut tm as *mut ::libc::tm), c"%a, %I:%M %p".as_ptr(),)
+                __tmp_45 = get_time_9(&mut tm as *mut ::libc::tm, c"%a, %I:%M %p".as_ptr(),)
             );
             operator_shr_16(LvalueRef::bind(_stream), LvalueRef::bind(&mut __tmp_45))
-        })
+        }
     };
     {
         {
@@ -2246,26 +2222,26 @@ unsafe fn main_0() -> i32 {
                 {
                     {
                         {
-                            (*libcc2rs::cout_unsafe()).put((tm.tm_wday));
+                            (*libcc2rs::cout_unsafe()).put(tm.tm_wday);
                         };
                         {
-                            (*libcc2rs::cout_unsafe()).put((' ' as libc::c_char));
+                            (*libcc2rs::cout_unsafe()).put(' ' as libc::c_char);
                         }
                     };
                     {
-                        (*libcc2rs::cout_unsafe()).put((tm.tm_hour));
+                        (*libcc2rs::cout_unsafe()).put(tm.tm_hour);
                     }
                 };
                 {
-                    (*libcc2rs::cout_unsafe()).put((' ' as libc::c_char));
+                    (*libcc2rs::cout_unsafe()).put(' ' as libc::c_char);
                 }
             };
             {
-                (*libcc2rs::cout_unsafe()).put((tm.tm_min));
+                (*libcc2rs::cout_unsafe()).put(tm.tm_min);
             }
         };
         {
-            (*libcc2rs::cout_unsafe()).put(('\n' as libc::c_char));
+            (*libcc2rs::cout_unsafe()).put('\n' as libc::c_char);
         }
     };
     object!(
@@ -2274,111 +2250,111 @@ unsafe fn main_0() -> i32 {
     );
     let mut p: *mut Option<unsafe fn(i32) -> i32> =
         std_function_int__int__::target_15_int__ptr__int_(LvalueRef::bind(&raw mut f));
-    match (({
+    match ({
         (*libcc2rs::cout_unsafe())
-            .put(((!(p).is_null()) && ((*p) == (Some(twice_26 as unsafe fn(i32) -> i32)))));
+            .put((!(p).is_null()) && ((*p) == (Some(twice_26 as unsafe fn(i32) -> i32))));
         &raw mut (*libcc2rs::cout_unsafe())
-    } as *mut Stream),)
+    } as *mut Stream,)
     {
         (__tmp_46,) => {
             (*__tmp_46).put(
-                ((std_function_int__int__::target_15_struct_Tag(LvalueRef::bind(&raw mut f)))
-                    .is_null()),
+                (std_function_int__int__::target_15_struct_Tag(LvalueRef::bind(&raw mut f)))
+                    .is_null(),
             );
         }
     };
     {
         temporary!(__tmp_47: Tag_ = ZeroInitialization::zero_init());
-        ({
+        {
             temporary!(__tmp_47 = Tag_ { v: 5 });
             std_function_int__int__::operator_assign_10_struct_Tag_0(
                 LvalueRef::bind(&raw mut f),
                 RvalueRef::bind(&mut __tmp_47),
             )
-        })
+        }
     };
     (*std_function_int__int__::target_15_struct_Tag(LvalueRef::bind(&raw mut f))).v = 7;
     let cf: *const std_function_int__int__ = &f;
     {
-        match (({
+        match ({
             let mut __tmp_49 =
                 { std_function_int__int__::operator_call(LvalueRef::bind(&raw const f), 1) };
             {
-                (*libcc2rs::cout_unsafe()).put((__tmp_49));
+                (*libcc2rs::cout_unsafe()).put(__tmp_49);
                 &raw mut (*libcc2rs::cout_unsafe())
             }
-        } as *mut Stream),)
+        } as *mut Stream,)
         {
             (__tmp_48,) => {
                 (*__tmp_48).put(
-                    ((*std_function_int__int__::target_16_struct_Tag(LvalueRef::bind(
+                    (*std_function_int__int__::target_16_struct_Tag(LvalueRef::bind(
                         &raw const (*cf),
                     )))
-                    .v),
+                    .v,
                 );
             }
         };
         {
-            (*libcc2rs::cout_unsafe()).put(('\n' as libc::c_char));
+            (*libcc2rs::cout_unsafe()).put('\n' as libc::c_char);
         }
     };
-    object!(v, (CxxVector<bool>), |v| Constructor::construct(
-        (v),
+    object!(v, CxxVector<bool>, |v| Constructor::construct(
+        v,
         (
-            (&mut (CxxInitializerList::new((&mut ([true, false, true,]) as *const bool), 3)))
+            (&mut (CxxInitializerList::new(&mut ([true, false, true,]) as *const bool, 3)))
                 .bind_parameter_object(),
         )
     ));
     vector_flip_27(LvalueRef::bind(&mut v));
-    match ((match (({
-        let mut __tmp_52 = { *((v).element((0_usize))) };
+    match (match ({
+        let mut __tmp_52 = { *((v).element(0_usize)) };
         {
-            (*libcc2rs::cout_unsafe()).put((__tmp_52));
+            (*libcc2rs::cout_unsafe()).put(__tmp_52);
             &raw mut (*libcc2rs::cout_unsafe())
         }
-    } as *mut Stream),)
+    } as *mut Stream,)
     {
         (__tmp_51,) => {
-            (*__tmp_51).put((*((v).element((1_usize)))));
+            (*__tmp_51).put(*((v).element(1_usize)));
             &raw mut (*__tmp_51)
         }
-    } as *mut Stream),)
+    } as *mut Stream,)
     {
         (__tmp_50,) => {
-            (*__tmp_50).put((*((v).element((2_usize)))));
+            (*__tmp_50).put(*((v).element(2_usize)));
         }
     };
     {
         temporary!(__tmp_54: *mut bool = ZeroInitialization::zero_init());
-        match ((temporary!(__tmp_54 = (v).element((0_usize))) as *mut *mut bool),) {
+        match (temporary!(__tmp_54 = (v).element(0_usize)) as *mut *mut bool,) {
             (__tmp_53,) => *(*__tmp_53) = !*(*__tmp_53),
         }
     };
     {
-        let mut __tmp_55 = { *((v).element((0_usize))) };
-        (*libcc2rs::cout_unsafe()).put((__tmp_55));
+        let mut __tmp_55 = { *((v).element(0_usize)) };
+        (*libcc2rs::cout_unsafe()).put(__tmp_55);
     };
-    ::std::ptr::swap(((v).element((0_usize))), ((v).element((2_usize))));
-    match (({
-        let mut __tmp_57 = { *((v).element((0_usize))) };
+    ::std::ptr::swap((v).element(0_usize), (v).element(2_usize));
+    match ({
+        let mut __tmp_57 = { *((v).element(0_usize)) };
         {
-            (*libcc2rs::cout_unsafe()).put((__tmp_57));
+            (*libcc2rs::cout_unsafe()).put(__tmp_57);
             &raw mut (*libcc2rs::cout_unsafe())
         }
-    } as *mut Stream),)
+    } as *mut Stream,)
     {
         (__tmp_56,) => {
-            (*__tmp_56).put((*((v).element((2_usize)))));
+            (*__tmp_56).put(*((v).element(2_usize)));
         }
     };
-    ::std::ptr::swap(((v).element((0_usize))), ((v).element((2_usize))));
+    ::std::ptr::swap((v).element(0_usize), (v).element(2_usize));
     {
         {
-            let mut __tmp_58 = { *((v).element((0_usize))) };
-            (*libcc2rs::cout_unsafe()).put((__tmp_58));
+            let mut __tmp_58 = { *((v).element(0_usize)) };
+            (*libcc2rs::cout_unsafe()).put(__tmp_58);
         };
         {
-            (*libcc2rs::cout_unsafe()).put(('\n' as libc::c_char));
+            (*libcc2rs::cout_unsafe()).put('\n' as libc::c_char);
         }
     };
     0
@@ -2388,13 +2364,13 @@ pub unsafe fn type_info_of_0(mut name: *const libc::c_char) -> LvalueRef<Const<s
         std::process::abort();
     }
     {
-        let mut node: *mut Node_28 = (*libcc2rs::LazyStatic::get(&raw mut first_29));
+        let mut node: *mut Node_28 = *libcc2rs::LazyStatic::get(&raw mut first_29);
         'loop_: while !((node).is_null()) {
             'for_body: {
-                if ((libc::strcmp(
-                    (std_type_info::name(LvalueRef::bind(&raw const (*node).info))),
-                    (name),
-                )) == (0))
+                if (libc::strcmp(
+                    std_type_info::name(LvalueRef::bind(&raw const (*node).info)),
+                    name,
+                )) == (0)
                 {
                     return LvalueRef::bind(&(*node).info);
                 }
@@ -2406,7 +2382,7 @@ pub unsafe fn type_info_of_0(mut name: *const libc::c_char) -> LvalueRef<Const<s
         let __p: *mut Node_28 = Box::leak(Box::new(<Node_28>::zero_init()));
         {
             std_type_info::constructor_1(&raw mut (*__p).info, name);
-            (&raw mut (*__p).next).write((*libcc2rs::LazyStatic::get(&raw mut first_29)));
+            (&raw mut (*__p).next).write(*libcc2rs::LazyStatic::get(&raw mut first_29));
         };
         __p
     };
@@ -2416,25 +2392,25 @@ pub unsafe fn char_traits_eq_2(
     a: LvalueRef<Const<libc::c_char>>,
     b: LvalueRef<Const<libc::c_char>>,
 ) -> bool {
-    let a = (a.as_ptr() as *const libc::c_char);
-    let b = (b.as_ptr() as *const libc::c_char);
-    return (((*a) as i32) == ((*b) as i32));
+    let a = a.as_ptr() as *const libc::c_char;
+    let b = b.as_ptr() as *const libc::c_char;
+    return ((*a) as i32) == ((*b) as i32);
 }
 pub unsafe fn vector_flip_27(self_: LvalueRef<CxxVector<bool>>) {
-    let self_ = (self_.as_ptr() as *mut CxxVector<bool>);
+    let self_ = self_.as_ptr() as *mut CxxVector<bool>;
     {
         let mut i: usize = 0_usize;
-        'loop_: while ((i) < ((*self_).size())) {
+        'loop_: while (i) < ((*self_).size()) {
             'for_body: {
                 {
                     temporary!(__tmp_60: *mut bool = ZeroInitialization::zero_init());
                     match (
-                        (temporary!(__tmp_60 = (*self_).element((i))) as *mut *mut bool),
-                        { !(*((*self_).element((i)))) },
+                        temporary!(__tmp_60 = (*self_).element(i)) as *mut *mut bool,
+                        { !(*((*self_).element(i))) },
                     ) {
                         (__tmp_59, mut __tmp_61) => {
-                            *(*__tmp_59) = (__tmp_61);
-                            (*__tmp_59)
+                            *(*__tmp_59) = __tmp_61;
+                            *__tmp_59
                         }
                     }
                 };

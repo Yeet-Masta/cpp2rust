@@ -205,7 +205,7 @@ impl std_runtime_error {
     }
     pub fn what(this: LvalueRef<Const<Self>>) -> Ptr<i8> {
         let this = this.const_cast();
-        return (field_ref!(this, __what).decay());
+        return field_ref!(this, __what).decay();
     }
     pub fn constructor_4(this: Ptr<Self>, _a0: LvalueRef<Const<std_runtime_error>>) {
         let _a0 = _a0.const_cast();
@@ -436,7 +436,7 @@ pub struct Arr {
 impl Arr {
     pub fn constructor_1(this: Ptr<Self>) {
         field!(this, i).write(left_1.with(|rc| *rc.borrow()));
-        if ((*left_1.with(Value::clone).borrow_mut()).postfix_inc() == 2) {
+        if (*left_1.with(Value::clone).borrow_mut()).postfix_inc() == 2 {
             ::libcc2rs::throw(Ptr::alloc(7), "int", [("i", |__p| Box::new(__p))]);
         }
     }
@@ -464,10 +464,9 @@ fn main_0() -> i32 {
         Err(__caught) => {
             if let Some(__thrown) = __caught.get::<Ptr<std_exception>>("St9exception") {
                 let e: Ptr<std_exception> = (__thrown).clone();
-                printf!(
-                    b"%s\n",
-                    ({ std_exception::what_virtual(LvalueRef::bind((e).clone()),) })
-                );
+                printf!(b"%s\n", {
+                    std_exception::what_virtual(LvalueRef::bind((e).clone()))
+                });
             } else {
                 unreachable!()
             }
@@ -482,10 +481,9 @@ fn main_0() -> i32 {
         Err(__caught) => {
             if let Some(__thrown) = __caught.get::<Ptr<std_exception>>("St9exception") {
                 let e: Ptr<std_exception> = (__thrown).clone();
-                printf!(
-                    b"%s\n",
-                    ({ std_exception::what_virtual(LvalueRef::bind((e).clone()),) })
-                );
+                printf!(b"%s\n", {
+                    std_exception::what_virtual(LvalueRef::bind((e).clone()))
+                });
             } else {
                 unreachable!()
             }
@@ -499,7 +497,7 @@ fn main_0() -> i32 {
         Ok(::libcc2rs::Flow::Next) => {}
         Err(__caught) => {
             if let Some(__thrown) = __caught.get::<Ptr<i32>>("i") {
-                let mut i: i32 = (__thrown.read());
+                let mut i: i32 = __thrown.read();
                 printf!(b"%d\n", i);
             } else {
                 unreachable!()
@@ -529,7 +527,7 @@ fn main_0() -> i32 {
         Ok(::libcc2rs::Flow::Next) => {}
         Err(__caught) => {
             if let Some(__thrown) = __caught.get::<Ptr<i32>>("i") {
-                let mut i: i32 = (__thrown.read());
+                let mut i: i32 = __thrown.read();
                 printf!(b"%d\n", i);
             } else {
                 unreachable!()
@@ -572,7 +570,7 @@ fn main_0() -> i32 {
         Ok(::libcc2rs::Flow::Next) => {}
         Err(__caught) => {
             if let Some(__thrown) = __caught.get::<Ptr<i32>>("i") {
-                let mut i: i32 = (__thrown.read());
+                let mut i: i32 = __thrown.read();
                 printf!(b"%d\n", i);
             } else {
                 unreachable!()
@@ -594,7 +592,7 @@ fn main_0() -> i32 {
                     Ok(::libcc2rs::Flow::Next) => {}
                     Err(__caught) => {
                         if let Some(__thrown) = __caught.get::<Ptr<f64>>("d") {
-                            let mut d: f64 = (__thrown.read());
+                            let mut d: f64 = __thrown.read();
                             printf!(b"%g ", d);
                         } else {
                             unreachable!()
@@ -611,7 +609,7 @@ fn main_0() -> i32 {
         Ok(::libcc2rs::Flow::Next) => {}
         Err(__caught) => {
             if let Some(__thrown) = __caught.get::<Ptr<i32>>("i") {
-                let mut i: i32 = (__thrown.read());
+                let mut i: i32 = __thrown.read();
                 printf!(b"%d\n", i);
             } else {
                 unreachable!()

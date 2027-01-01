@@ -11,11 +11,11 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    object!(v, (CxxVector<Vec<i8>>), |v| CxxVector::construct(
-        (v.clone()),
+    object!(v, CxxVector<Vec<i8>>, |v| CxxVector::construct(
+        v.clone(),
         ()
     ));
-    CxxVector::reserve((v.as_pointer()).bind_lvalue(), (8_usize));
+    CxxVector::reserve((v.as_pointer()).bind_lvalue(), 8_usize);
     {
         temporary!(__tmp_0: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         CxxVector::push_back(
@@ -30,23 +30,23 @@ fn main_0() -> i32 {
             .bind_rvalue(),
         )
     };
-    let r: Ptr<Vec<i8>> = ({ (*v.borrow()).element((0_usize)) });
+    let r: Ptr<Vec<i8>> = { (*v.borrow()).element(0_usize) };
     {
-        libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((1)));
+        libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(1));
     };
     CxxVector::push_back(
         (v.as_pointer()).bind_lvalue(),
         ((r).clone()).bind_lvalue_const(),
     );
     {
-        libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((2)));
+        libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(2));
     };
     CxxVector::emplace_back(
         (v.as_pointer()).bind_lvalue(),
         (<LvalueRef<Vec<i8>>>::bind((r).clone()),),
     );
     {
-        libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((3)));
+        libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(3));
     };
     let c: Ptr<Vec<i8>> = (r).clone();
     CxxVector::emplace_back(
@@ -54,14 +54,14 @@ fn main_0() -> i32 {
         (<LvalueRef<Const<Vec<i8>>>>::bind((c).clone()),),
     );
     {
-        libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((4)));
+        libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(4));
     };
     CxxVector::emplace_back(
         (v.as_pointer()).bind_lvalue(),
         (<RvalueRef<Vec<i8>>>::bind((r).clone()),),
     );
     {
-        libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((5)));
+        libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(5));
     };
     {
         temporary!(__tmp_1: Value<RandomAccessIterator<Vec<i8>> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -70,7 +70,7 @@ fn main_0() -> i32 {
             (temporary!(
                 __tmp_1,
                 Constructor::construct(
-                    (__tmp_1.as_pointer()),
+                    __tmp_1.as_pointer(),
                     (
                         (({ Rc::new(RefCell::new((*v.borrow()).begin())) }).as_pointer())
                             .bind_lvalue_const(),
@@ -78,23 +78,23 @@ fn main_0() -> i32 {
                 )
             ))
             .bind_parameter_object(),
-            ({ (*v.borrow()).element((1_usize)) }).bind_lvalue_const(),
+            ({ (*v.borrow()).element(1_usize) }).bind_lvalue_const(),
         )
     };
     {
         match (
             {
-                libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((6)));
+                libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(6));
                 libcc2rs::cout()
             },
-            { (((*v.borrow()).size()) as u64) },
+            { ((*v.borrow()).size()) as u64 },
         ) {
             (__tmp_2, mut __tmp_3) => {
-                __tmp_2.with_mut(|__v: &mut Stream| __v.put((__tmp_3)));
+                __tmp_2.with_mut(|__v: &mut Stream| __v.put(__tmp_3));
             }
         };
         {
-            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(('\n' as i8)));
+            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put('\n' as i8));
         }
     };
     0

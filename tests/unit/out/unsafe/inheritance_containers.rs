@@ -17,7 +17,7 @@ pub struct A {
 }
 impl A {
     pub unsafe fn fa(this: LvalueRef<Self>) -> i32 {
-        let this = (this.as_ptr() as *mut A);
+        let this = this.as_ptr() as *mut A;
         return (*this).a;
     }
     pub unsafe fn constructor_1(this: *mut Self) {
@@ -39,7 +39,7 @@ pub struct B {
 }
 impl B {
     pub unsafe fn fb(this: LvalueRef<Self>) -> i32 {
-        let this = (this.as_ptr() as *mut B);
+        let this = this.as_ptr() as *mut B;
         return (*this).b;
     }
     pub unsafe fn constructor_1(this: *mut Self) {
@@ -85,22 +85,22 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     let mut c: C = <C>::default();
-    let mut b: *mut B = (&mut c.__base_1 as *mut B);
+    let mut b: *mut B = &mut c.__base_1 as *mut B;
     (*b).b = 9;
     let a: *mut A = &mut c.__base;
     (*a).a = 4;
     libc::printf(
         c"%d %d %d %d\n".as_ptr() as *const libc::c_char,
-        (c.__base.a),
-        (c.__base_1.b),
-        (A::fa(LvalueRef::bind(&raw mut c.__base))),
-        (B::fb(LvalueRef::bind(&raw mut (*b)))),
+        c.__base.a,
+        c.__base_1.b,
+        A::fa(LvalueRef::bind(&raw mut c.__base)),
+        B::fb(LvalueRef::bind(&raw mut (*b))),
     );
-    let mut d: *mut C = (derived_ptr!(b, C, __base_1) as *mut C);
+    let mut d: *mut C = derived_ptr!(b, C, __base_1) as *mut C;
     libc::printf(
         c"%d %d\n".as_ptr() as *const libc::c_char,
-        ((*d).c),
-        (((b as *mut ::libc::c_void) == ((&mut c as *mut C) as *mut ::libc::c_void)) as i32),
+        (*d).c,
+        ((b as *mut ::libc::c_void) == ((&mut c as *mut C) as *mut ::libc::c_void)) as i32,
     );
     return 0;
 }

@@ -70,7 +70,7 @@ pub fn unused_3() {
         let _ = t_4.with(|_| ());
     });
     x_5_guard.init(|| {
-        let __static: Value<i32> = Rc::new(RefCell::new(({ side_0(3) })));
+        let __static: Value<i32> = Rc::new(RefCell::new({ side_0(3) }));
         libcc2rs::put_static_value(__static);
         let _ = x_5.with(|_| ());
     });
@@ -167,15 +167,15 @@ pub fn chain_9(mut start: i32) -> i32 {
     n_10_guard.init(|| {
         Node::constructor_1(
             n_10.with(Value::clone).as_pointer(),
-            (n_10.with(|v| v.as_pointer())),
-            ({ side_0(start) }),
+            n_10.with(|v| v.as_pointer()),
+            { side_0(start) },
         );
     });
-    return ({ field!({ (*n_10.with(Value::clone).borrow()).self_.clone() }, v).read() } + {
-        (({ { (*n_10.with(Value::clone).borrow()).self_.clone() } } == {
-            (n_10.with(|v| v.as_pointer()))
-        }) as i32)
-    });
+    return { field!({ (*n_10.with(Value::clone).borrow()).self_.clone() }, v).read() } + {
+        ({ { (*n_10.with(Value::clone).borrow()).self_.clone() } } == {
+            n_10.with(|v| v.as_pointer())
+        }) as i32
+    };
 }
 libcc2rs::shared_static!(
     static n_10: Value<Node> = <Value<Node> as ZeroInitialization>::zero_init();
@@ -184,16 +184,16 @@ static n_10_guard: libcc2rs::StaticGuard = libcc2rs::StaticGuard::new();
 pub fn selfp_11(mut s: i32) -> i32 {
     q_13_guard.init(|| {
         {
-            (field_ptr!((q_13.with(Value::clone).as_pointer()), p))
+            (field_ptr!(q_13.with(Value::clone).as_pointer(), p))
                 .write((q_13.with(|v| v.as_pointer())).to_any());
-            (field_ptr!((q_13.with(Value::clone).as_pointer()), k)).write(({ side_0(s) }));
+            (field_ptr!(q_13.with(Value::clone).as_pointer(), k)).write({ side_0(s) });
         };
     });
-    return ({ { (*q_13.with(Value::clone).borrow()).k } } + {
-        (({ { (*q_13.with(Value::clone).borrow()).p.clone() } } == {
+    return { { (*q_13.with(Value::clone).borrow()).k } } + {
+        ({ { (*q_13.with(Value::clone).borrow()).p.clone() } } == {
             (q_13.with(|v| v.as_pointer())).to_any()
-        }) as i32)
-    });
+        }) as i32
+    };
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -215,10 +215,10 @@ pub fn thr_14() {
     t_16_guard.init(|| {
         let __static: Value<T> = {
             let __v: Value<T> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            ({
+            {
                 ({
                     (FnPtr::<fn(Ptr<T>)>::new(|__return: Ptr<T>| {
-                        if ((*n_15.with(Value::clone).borrow_mut()).postfix_inc() == 0) {
+                        if (*n_15.with(Value::clone).borrow_mut()).postfix_inc() == 0 {
                             ::libcc2rs::throw(Ptr::alloc(1), "int", [("i", |__p| Box::new(__p))]);
                         }
                         T::constructor_1(
@@ -230,7 +230,7 @@ pub fn thr_14() {
                     .clone()
                 })
                 .call(__v.as_pointer())
-            });
+            };
             __v
         };
         libcc2rs::put_static_value(__static);
@@ -257,10 +257,10 @@ pub fn loop_17() -> i32 {
     let mut r: i32 = 0;
     {
         let mut i: i32 = 5;
-        'loop_: while (i < 8) {
+        'loop_: while i < 8 {
             'for_body: {
                 first_18_guard.init(|| {
-                    let __static: Value<i32> = Rc::new(RefCell::new(({ side_0(i) })));
+                    let __static: Value<i32> = Rc::new(RefCell::new({ side_0(i) }));
                     libcc2rs::put_static_value(__static);
                     let _ = first_18.with(|_| ());
                 });
@@ -280,17 +280,33 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    ({ use_1() });
-    ({ use_1() });
-    ({ unused_3() });
-    ({ unused_3() });
-    ({ order_6(false) });
-    ({ order_6(true) });
-    ({ order_6(true) });
-    printf!(b"%d %d ", ({ chain_9(4,) }), ({ chain_9(5,) }));
-    printf!(b"%d %d ", ({ selfp_11(7,) }), ({ selfp_11(8,) }));
+    {
+        use_1()
+    };
+    {
+        use_1()
+    };
+    {
+        unused_3()
+    };
+    {
+        unused_3()
+    };
+    {
+        order_6(false)
+    };
+    {
+        order_6(true)
+    };
+    {
+        order_6(true)
+    };
+    printf!(b"%d %d ", { chain_9(4,) }, { chain_9(5,) });
+    printf!(b"%d %d ", { selfp_11(7,) }, { selfp_11(8,) });
     match ::libcc2rs::catch::<()>(&["i"], || {
-        ({ thr_14() });
+        {
+            thr_14()
+        };
         ::libcc2rs::Flow::Next
     }) {
         Ok(::libcc2rs::Flow::Next) => {}
@@ -303,8 +319,10 @@ fn main_0() -> i32 {
         }
         _ => unreachable!(),
     };
-    ({ thr_14() });
-    printf!(b"%d\n", ({ loop_17() }));
+    {
+        thr_14()
+    };
+    printf!(b"%d\n", { loop_17() });
     0
 }
 pub fn __cpp2rust_init_globals() {}

@@ -17,11 +17,11 @@ pub struct S {
 }
 impl S {
     pub unsafe fn n(this: LvalueRef<Const<Self>>) -> usize {
-        let this = (this.as_ptr() as *const S);
+        let this = this.as_ptr() as *const S;
         return 3_usize;
     }
     pub unsafe fn p(this: LvalueRef<Self>) -> *mut usize {
-        let this = (this.as_ptr() as *mut S);
+        let this = this.as_ptr() as *mut S;
         return std::ptr::null_mut();
     }
 }
@@ -38,7 +38,7 @@ pub struct W_unsigned_long__unsigned_long_ {
 }
 impl W_unsigned_long__unsigned_long_ {
     pub unsafe fn go(this: LvalueRef<Self>, mut a: u64) -> u64 {
-        let this = (this.as_ptr() as *mut W_unsigned_long__unsigned_long_);
+        let this = this.as_ptr() as *mut W_unsigned_long__unsigned_long_;
         return ((*this).p).unwrap()(a);
     }
 }
@@ -49,7 +49,7 @@ pub unsafe fn call_2(
     mut m: MemberFunctionPointer<Option<unsafe fn(LvalueRef<Const<S>>) -> u64>>,
     c: LvalueRef<S>,
 ) -> u64 {
-    let c = (c.as_ptr() as *mut S);
+    let c = c.as_ptr() as *mut S;
     return m.call(LvalueRef::bind(c));
 }
 pub fn main() {
@@ -59,14 +59,13 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut x: W_unsigned_long__unsigned_long_ =
-        w_1(std::mem::transmute::<
-            Option<unsafe fn(usize) -> usize>,
-            Option<unsafe fn(u64) -> u64>,
-        >((Some(f_0 as unsafe fn(usize) -> usize))));
+    let mut x: W_unsigned_long__unsigned_long_ = w_1(std::mem::transmute::<
+        Option<unsafe fn(usize) -> usize>,
+        Option<unsafe fn(u64) -> u64>,
+    >(Some(f_0 as unsafe fn(usize) -> usize)));
     libc::printf(
         c"%zu\n".as_ptr() as *const libc::c_char,
-        (W_unsigned_long__unsigned_long_::go(LvalueRef::bind(&raw mut x), 4_u64)),
+        W_unsigned_long__unsigned_long_::go(LvalueRef::bind(&raw mut x), 4_u64),
     );
     let mut q: Option<unsafe fn(u64) -> u64> = std::mem::transmute::<
         Option<unsafe fn(usize) -> usize>,
@@ -74,23 +73,23 @@ unsafe fn main_0() -> i32 {
     >(Some(f_0 as unsafe fn(usize) -> usize));
     libc::printf(
         c"%lu\n".as_ptr() as *const libc::c_char,
-        ((q).unwrap()(5_u64)),
+        (q).unwrap()(5_u64),
     );
     let mut s: S = <S>::default();
     libc::printf(
         c"%zu\n".as_ptr() as *const libc::c_char,
-        (call_2(
+        call_2(
             (MemberFunctionPointer::new(Some(S::n as unsafe fn(LvalueRef<Const<S>>) -> usize)))
                 .convert::<unsafe fn(LvalueRef<Const<S>>) -> u64>(0),
             LvalueRef::bind(&mut s),
-        )),
+        ),
     );
     let mut m: MemberFunctionPointer<Option<unsafe fn(LvalueRef<Const<S>>) -> u64>> =
         (MemberFunctionPointer::new(Some(S::n as unsafe fn(LvalueRef<Const<S>>) -> usize)))
             .convert::<unsafe fn(LvalueRef<Const<S>>) -> u64>(0);
     libc::printf(
         c"%lu\n".as_ptr() as *const libc::c_char,
-        (m.call(LvalueRef::bind(&s))),
+        m.call(LvalueRef::bind(&s)),
     );
     0
 }

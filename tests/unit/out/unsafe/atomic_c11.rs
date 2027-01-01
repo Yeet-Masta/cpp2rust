@@ -20,8 +20,8 @@ pub static mut arr_1: std::cell::LazyCell<[i32; 4]> =
 pub static mut d_2: std::cell::LazyCell<f64> = std::cell::LazyCell::new(|| unsafe { 1.5_f64 });
 pub static mut total_3: std::cell::LazyCell<i64> = std::cell::LazyCell::new(|| unsafe { 3_i64 });
 pub unsafe fn get_4(mut p: *const i32) -> i32 {
-    return ((::libcc2rs::atomic_load_unsafe((p as *const i32).cast_mut()))
-        + (::libcc2rs::atomic_load_unsafe((p as *const i32).cast_mut())));
+    return (::libcc2rs::atomic_load_unsafe((p as *const i32).cast_mut()))
+        + (::libcc2rs::atomic_load_unsafe((p as *const i32).cast_mut()));
 }
 pub fn main() {
     unsafe {
@@ -37,9 +37,9 @@ unsafe fn main_0() -> i32 {
     };
     libc::printf(
         (c"%d\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-        (::libcc2rs::atomic_load_unsafe(
+        ::libcc2rs::atomic_load_unsafe(
             &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut small_0)),
-        ) as i32),
+        ) as i32,
     );
     {
         let __p = &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut small_0));
@@ -53,17 +53,17 @@ unsafe fn main_0() -> i32 {
     };
     libc::printf(
         (c"%d ".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-        (::libcc2rs::atomic_load_unsafe(
+        ::libcc2rs::atomic_load_unsafe(
             &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut small_0)),
-        ) as i32),
+        ) as i32,
     );
     libc::printf(
         (c"%d\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-        ({
+        {
             let __p = &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut small_0));
             let __a = 1 as u8;
             ::libcc2rs::atomic_update_unsafe(__p, |__v: u8| __v.wrapping_add(__a)).0
-        } as i32),
+        } as i32,
     );
     {
         let __p = &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut d_2));
@@ -77,9 +77,7 @@ unsafe fn main_0() -> i32 {
     };
     libc::printf(
         (c"%g\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-        (::libcc2rs::atomic_load_unsafe(
-            &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut d_2)),
-        )),
+        ::libcc2rs::atomic_load_unsafe(&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut d_2))),
     );
     let mut s: S = S {
         refs: 1_i32,
@@ -88,25 +86,25 @@ unsafe fn main_0() -> i32 {
     };
     let mut t: S = <S>::default();
     (&mut t.refs as *mut i32).write(5);
-    (&mut t.next as *mut *mut S).write((&mut s as *mut S));
+    (&mut t.next as *mut *mut S).write(&mut s as *mut S);
     ::libcc2rs::atomic_store_unsafe(&mut t.on, true);
-    ::libcc2rs::atomic_store_unsafe(&mut s.next, (&mut t as *mut S));
+    ::libcc2rs::atomic_store_unsafe(&mut s.next, &mut t as *mut S);
     libc::printf(
         (c"%d %d %d\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-        (::libcc2rs::atomic_load_unsafe(&mut (*::libcc2rs::atomic_load_unsafe(&mut s.next)).refs)),
-        ({
-            let __p = (&mut t.refs as *mut i32);
+        ::libcc2rs::atomic_load_unsafe(&mut (*::libcc2rs::atomic_load_unsafe(&mut s.next)).refs),
+        {
+            let __p = &mut t.refs as *mut i32;
             let __a = 1;
             ::libcc2rs::atomic_update_unsafe(__p, |__v: i32| __v.wrapping_sub(__a)).0
-        }),
-        ((((::libcc2rs::atomic_load_unsafe(&mut t.on) as i32) != 0)
-            && (!(::libcc2rs::atomic_load_unsafe(&mut s.on)))) as i32),
+        },
+        (((::libcc2rs::atomic_load_unsafe(&mut t.on) as i32) != 0)
+            && (!(::libcc2rs::atomic_load_unsafe(&mut s.on)))) as i32,
     );
-    let mut k: i32 = ({
+    let mut k: i32 = {
         let __a = 9_i32;
         ::libcc2rs::atomic_store_unsafe(&mut s.refs, __a.clone());
         __a
-    });
+    };
     {
         let __p = &mut s.refs;
         let __a = 2;
@@ -124,9 +122,9 @@ unsafe fn main_0() -> i32 {
     };
     libc::printf(
         (c"%d %d %d\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-        (k),
-        (::libcc2rs::atomic_load_unsafe(&mut s.refs)),
-        (get_4((&mut t.refs as *mut i32).cast_const())),
+        k,
+        ::libcc2rs::atomic_load_unsafe(&mut s.refs),
+        get_4((&mut t.refs as *mut i32).cast_const()),
     );
     let mut p: *mut i32 = (*std::cell::LazyCell::force_mut(&mut *&raw mut arr_1)).as_mut_ptr();
     {
@@ -146,7 +144,7 @@ unsafe fn main_0() -> i32 {
     };
     libc::printf(
         (c"%d ".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-        (*::libcc2rs::atomic_load_unsafe(&mut p)),
+        *::libcc2rs::atomic_load_unsafe(&mut p),
     );
     {
         let __p = &mut p;
@@ -155,12 +153,12 @@ unsafe fn main_0() -> i32 {
     };
     libc::printf(
         (c"%d %d\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-        (*::libcc2rs::atomic_load_unsafe(&mut p)),
-        (*{
-            let __p = (&mut p as *mut *mut i32);
+        *::libcc2rs::atomic_load_unsafe(&mut p),
+        *{
+            let __p = &mut p as *mut *mut i32;
             let __a = 1_i64;
             ::libcc2rs::atomic_update_unsafe(__p, |__v: *mut i32| __v.offset((__a as isize) / 1)).0
-        }),
+        },
     );
     {
         let __p = &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut total_3));
@@ -169,33 +167,33 @@ unsafe fn main_0() -> i32 {
     };
     ::libcc2rs::atomic_store_unsafe(
         &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut total_3)),
-        ((::libcc2rs::atomic_load_unsafe(
+        (::libcc2rs::atomic_load_unsafe(
             &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut total_3)),
         )) + (::libcc2rs::atomic_load_unsafe(
             &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut small_0)),
-        ) as i64)),
+        ) as i64),
     );
     libc::printf(
         (c"%ld\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-        (::libcc2rs::atomic_load_unsafe(
+        ::libcc2rs::atomic_load_unsafe(
             &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut total_3)),
-        )),
+        ),
     );
     let mut f: bool = false;
-    'loop_: while ::libcc2rs::atomic_exchange_unsafe((&mut f as *mut bool), true) {}
-    ::libcc2rs::atomic_store_unsafe((&mut f as *mut bool), false);
-    if !(::libcc2rs::atomic_exchange_unsafe((&mut f as *mut bool), true)) {
+    'loop_: while ::libcc2rs::atomic_exchange_unsafe(&mut f as *mut bool, true) {}
+    ::libcc2rs::atomic_store_unsafe(&mut f as *mut bool, false);
+    if !(::libcc2rs::atomic_exchange_unsafe(&mut f as *mut bool, true)) {
         libc::printf((c"ok\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char);
     }
     let mut e: i32 = 1;
     'loop_: while !(::libcc2rs::atomic_compare_exchange_unsafe(
-        (&mut s.refs as *mut i32),
-        (&mut e as *mut i32),
-        ((e) + (1)),
+        &mut s.refs as *mut i32,
+        &mut e as *mut i32,
+        (e) + (1),
     )) {}
     libc::printf(
         (c"%d\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-        (::libcc2rs::atomic_load_unsafe(&mut s.refs)),
+        ::libcc2rs::atomic_load_unsafe(&mut s.refs),
     );
     return 0;
 }

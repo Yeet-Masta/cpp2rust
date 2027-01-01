@@ -13,7 +13,7 @@ pub unsafe fn early_0(mut n: i32) -> i32 {
     goto_block!({
         '__entry: {
             ret = 0;
-            if ((n) < (0)) {
+            if (n) < (0) {
                 ret = -1_i32;
                 goto!('out);
             }
@@ -21,7 +21,7 @@ pub unsafe fn early_0(mut n: i32) -> i32 {
             intentionally_const_var = 22;
         }
         'out: {
-            return (((ret) + (intentionally_const_var)) - (intentionally_const_var));
+            return ((ret) + (intentionally_const_var)) - (intentionally_const_var);
         }
     });
     panic!("ub: non-void function does not return a value")
@@ -33,9 +33,9 @@ pub unsafe fn from_loop_1(mut n: i32) -> i32 {
             ret = 0;
             {
                 let mut i: i32 = 0;
-                'loop_: while ((i) < (n)) {
+                'loop_: while (i) < (n) {
                     'for_body: {
-                        if ((i) == (3)) {
+                        if (i) == (3) {
                             ret = 7;
                             goto!('out);
                         }
@@ -89,11 +89,11 @@ pub unsafe fn via_pointer_3(mut w: *mut wrapper, mut fail: i32) -> i32 {
         '__entry: {
             ret = 0;
             item = (*w).item;
-            if (fail != 0) {
+            if fail != 0 {
                 ret = -1_i32;
                 goto!('out);
             }
-            ret = (*item);
+            ret = *item;
         }
         'out: {
             return ret;
@@ -104,20 +104,20 @@ pub unsafe fn via_pointer_3(mut w: *mut wrapper, mut fail: i32) -> i32 {
 pub unsafe fn via_arrays_4(mut fail: i32) -> i32 {
     let mut ret: i32 = 0_i32;
     let mut remain: [u8; 4] = [0_u8; 4];
-    let mut name: [libc::c_char; 5] = [(0 as libc::c_char); 5];
+    let mut name: [libc::c_char; 5] = [0 as libc::c_char; 5];
     goto_block!({
         '__entry: {
             ret = 0;
             remain = [0_u8; 4];
             name = std::mem::transmute(*b"wxyz\0");
-            if (fail != 0) {
+            if fail != 0 {
                 ret = -1_i32;
                 goto!('out);
             }
             remain[(1) as usize] = 9_u8;
-            ret = ((((remain[(0) as usize] as i32) + (remain[(1) as usize] as i32))
+            ret = (((remain[(0) as usize] as i32) + (remain[(1) as usize] as i32))
                 + (((name[(0) as usize] as i32) == ('w' as i32)) as i32))
-                + (((name[(4) as usize] as i32) == ('\0' as i32)) as i32));
+                + (((name[(4) as usize] as i32) == ('\0' as i32)) as i32);
         }
         'out: {
             return ret;
@@ -132,20 +132,20 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    assert!(((early_0(-1_i32,)) == (-1_i32)));
-    assert!(((early_0(5,)) == (100)));
-    assert!(((from_loop_1(2,)) == (999)));
-    assert!(((from_loop_1(10,)) == (7)));
-    assert!(((from_switch_2(1,)) == (10)));
-    assert!(((from_switch_2(2,)) == (999)));
+    assert!((early_0(-1_i32,)) == (-1_i32));
+    assert!((early_0(5,)) == (100));
+    assert!((from_loop_1(2,)) == (999));
+    assert!((from_loop_1(10,)) == (7));
+    assert!((from_switch_2(1,)) == (10));
+    assert!((from_switch_2(2,)) == (999));
     let mut value: i32 = 42;
     let mut w: wrapper = wrapper {
         item: (&mut value as *mut i32),
     };
-    assert!(((via_pointer_3((&mut w as *mut wrapper), 0,)) == (42)));
-    assert!(((via_pointer_3((&mut w as *mut wrapper), 1,)) == (-1_i32)));
-    assert!(((via_arrays_4(0,)) == (11)));
-    assert!(((via_arrays_4(1,)) == (-1_i32)));
+    assert!((via_pointer_3(&mut w as *mut wrapper, 0,)) == (42));
+    assert!((via_pointer_3(&mut w as *mut wrapper, 1,)) == (-1_i32));
+    assert!((via_arrays_4(0,)) == (11));
+    assert!((via_arrays_4(1,)) == (-1_i32));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

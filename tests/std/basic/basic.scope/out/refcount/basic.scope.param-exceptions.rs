@@ -21,9 +21,9 @@ pub fn recover_2(mut fallback: i32) -> i32 {
         Ok(::libcc2rs::Flow::Next) => {}
         Err(__caught) => {
             if let Some(__thrown) = __caught.get::<Ptr<i32>>("i") {
-                let mut thrown: i32 = (__thrown.read());
+                let mut thrown: i32 = __thrown.read();
                 (*handler_runs_1.with(Value::clone).borrow_mut()).prefix_inc();
-                return (fallback + thrown);
+                return fallback + thrown;
             } else {
                 unreachable!()
             }
@@ -33,16 +33,18 @@ pub fn recover_2(mut fallback: i32) -> i32 {
     panic!("ub: non-void function does not return a value")
 }
 pub fn test_3() {
-    assert!((({ recover_2(30,) }) == 38));
-    assert!((body_runs_0.with(|rc| *rc.borrow()) == 1));
-    assert!((handler_runs_1.with(|rc| *rc.borrow()) == 1));
+    assert!(({ recover_2(30,) }) == 38);
+    assert!(body_runs_0.with(|rc| *rc.borrow()) == 1);
+    assert!(handler_runs_1.with(|rc| *rc.borrow()) == 1);
 }
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    ({ test_3() });
+    {
+        test_3()
+    };
     return 0;
 }
 pub fn __cpp2rust_init_globals() {

@@ -41,21 +41,21 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let mut s: Ptr<S> = libcc2rs::c_calloc((1_usize), ((8usize as usize).wrapping_add(8_usize)))
+    let mut s: Ptr<S> = libcc2rs::c_calloc(1_usize, (8usize as usize).wrapping_add(8_usize))
         .reinterpret_cast::<S>();
-    assert!((!((s).is_null())));
+    assert!(!((s).is_null()));
     {
         let mut __tmp_0 = { (array_field_ptr!(s, name)).to_any() };
         (__tmp_0).memcpy(
             &((Ptr::<i8>::from_string_literal(b"abcdefg")).to_any()),
-            (8_usize),
+            8_usize,
         );
-        ((__tmp_0).clone())
+        (__tmp_0).clone()
     };
     field!(s, n).write(5);
-    assert!((field!(s, n).read() == 5));
+    assert!(field!(s, n).read() == 5);
     assert!(
-        ({
+        {
             let mut __it1 = (array_field_ptr!(s, name)).to_c_string_iterator();
             let mut __it2 = (Ptr::<i8>::from_string_literal(b"abcdefg")).to_c_string_iterator();
             loop {
@@ -68,31 +68,31 @@ fn main_0() -> i32 {
                     break 0;
                 }
             }
-        } == 0)
+        } == 0
     );
-    libcc2rs::c_free(((s).to_any()));
-    let mut t: Ptr<T> = libcc2rs::c_malloc(((16usize as usize).wrapping_add((8usize as usize))))
+    libcc2rs::c_free((s).to_any());
+    let mut t: Ptr<T> = libcc2rs::c_malloc((16usize as usize).wrapping_add(8usize as usize))
         .reinterpret_cast::<T>();
-    assert!((!((t).is_null())));
+    assert!(!((t).is_null()));
     field!(t, n).write(2);
     field!(t, cap).write(2);
     field!(array_elem!(t, a, 0), id).write(10);
     field!(array_elem!(t, a, 1), w).write(20);
     field!(t, n).write(3);
     assert!(
-        ((field!(array_elem!(t, a, 0), id).read() == 10)
-            && (field!(array_elem!(t, a, 1), w).read() == 20))
+        (field!(array_elem!(t, a, 0), id).read() == 10)
+            && (field!(array_elem!(t, a, 1), w).read() == 20)
     );
     let mut tail: Ptr<E> = (t.offset((1) as isize)).reinterpret_cast::<E>();
-    assert!(({ (tail).clone() } == { (array_field_ptr!(t, a).offset((1) as isize)) }));
+    assert!({ (tail).clone() } == { array_field_ptr!(t, a).offset((1) as isize) });
     field!(elem!(tail, 0), id).write(30);
     field!(t, cap).write(4);
     assert!(
-        ((field!(array_elem!(t, a, 1), id).read() == 30)
-            && (field!(array_elem!(t, a, 1), w).read() == 20))
+        (field!(array_elem!(t, a, 1), id).read() == 30)
+            && (field!(array_elem!(t, a, 1), w).read() == 20)
     );
-    assert!(((field!(t, n).read() == 3) && (field!(t, cap).read() == 4)));
-    libcc2rs::c_free(((t).to_any()));
+    assert!((field!(t, n).read() == 3) && (field!(t, cap).read() == 4));
+    libcc2rs::c_free((t).to_any());
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

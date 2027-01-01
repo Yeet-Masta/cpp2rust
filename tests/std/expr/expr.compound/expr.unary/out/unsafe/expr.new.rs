@@ -33,7 +33,7 @@ impl Counted {
 }
 impl Destructible for Counted {
     unsafe fn destroy(this: LvalueRef<Self>) {
-        let this = (this.as_ptr() as *mut Counted);
+        let this = this.as_ptr() as *mut Counted;
         (*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_1)).prefix_inc();
     }
 }
@@ -49,42 +49,42 @@ pub struct Pod {
 pub unsafe fn test_2() {
     (*std::cell::LazyCell::force_mut(&mut *&raw mut constructed_0)) = {
         (*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_1)) = 0;
-        (*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_1))
+        *std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_1)
     };
-    let mut storage: *mut ::libc::c_void = c_malloc((::std::mem::size_of::<Counted>()));
+    let mut storage: *mut ::libc::c_void = c_malloc(::std::mem::size_of::<Counted>());
     let mut p: *mut Counted = {
         let __p: *mut Counted = (storage).cast();
         Counted::constructor_2(__p, 5);
         __p
     };
-    assert!(((p as *mut ::libc::c_void) == (storage)));
+    assert!((p as *mut ::libc::c_void) == (storage));
     assert!(
-        (((*std::cell::LazyCell::force_mut(&mut *&raw mut constructed_0)) == (1))
-            && ((*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_1)) == (0)))
+        ((*std::cell::LazyCell::force_mut(&mut *&raw mut constructed_0)) == (1))
+            && ((*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_1)) == (0))
     );
-    assert!(((((*p).v) == (5)) && (((*p).w) == (7))));
+    assert!((((*p).v) == (5)) && (((*p).w) == (7)));
     (*p).v = 6;
-    assert!((((*(storage as *mut Counted)).v) == (6)));
+    assert!(((*(storage as *mut Counted)).v) == (6));
     <Counted as Destructible>::destroy(LvalueRef::bind(&raw mut (*p)));
-    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_1)) == (1)));
+    assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_1)) == (1));
     let mut q: *mut Counted = {
         let __p: *mut Counted = (storage).cast();
         Counted::constructor_1(__p);
         __p
     };
-    assert!(((q as *mut ::libc::c_void) == (storage)));
+    assert!((q as *mut ::libc::c_void) == (storage));
     assert!(
-        ((((*q).v) == (1))
-            && ((*std::cell::LazyCell::force_mut(&mut *&raw mut constructed_0)) == (2)))
+        (((*q).v) == (1))
+            && ((*std::cell::LazyCell::force_mut(&mut *&raw mut constructed_0)) == (2))
     );
     <Counted as Destructible>::destroy(LvalueRef::bind(&raw mut (*q)));
-    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_1)) == (2)));
-    c_free((storage));
+    assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_1)) == (2));
+    c_free(storage);
 }
 pub unsafe fn test_3() {
     (*std::cell::LazyCell::force_mut(&mut *&raw mut constructed_0)) = {
         (*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_1)) = 0;
-        (*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_1))
+        *std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_1)
     };
     {
         object!(object, Counted::constructor_2(3));
@@ -94,13 +94,13 @@ pub unsafe fn test_3() {
             Counted::constructor_2(__p, 4);
             __p
         };
-        assert!(((object.v) == (4)));
+        assert!((object.v) == (4));
         assert!(
-            (((*std::cell::LazyCell::force_mut(&mut *&raw mut constructed_0)) == (2))
-                && ((*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_1)) == (1)))
+            ((*std::cell::LazyCell::force_mut(&mut *&raw mut constructed_0)) == (2))
+                && ((*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_1)) == (1))
         );
     }
-    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_1)) == (2)));
+    assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_1)) == (2));
     let mut x: i32 = 1;
     let mut y: i32 = x;
     {
@@ -108,44 +108,44 @@ pub unsafe fn test_3() {
         (__p).write(2);
         __p
     };
-    assert!((((y) == (1)) && ((x) == (2))));
+    assert!(((y) == (1)) && ((x) == (2)));
 }
 pub unsafe fn test_4() {
     object!(object, Counted::constructor_2(3));
     let mut p: *mut Counted = {
         let __p: *mut Counted = ((&mut object as *mut Counted) as *mut ::libc::c_void).cast();
-        Counted::constructor_2(__p, ((object.v) + (object.w)));
+        Counted::constructor_2(__p, (object.v) + (object.w));
         __p
     };
-    assert!(((((*p).v) == (10)) && (((*p).w) == (7))));
+    assert!((((*p).v) == (10)) && (((*p).w) == (7)));
 }
 pub unsafe fn test_5() {
-    let mut storage: *mut ::libc::c_void = c_malloc((::std::mem::size_of::<Pod>()));
+    let mut storage: *mut ::libc::c_void = c_malloc(::std::mem::size_of::<Pod>());
     let mut i: *mut i32 = {
         let __p: *mut i32 = (storage).cast();
         __p
     };
     (*i) = 8;
-    assert!(((*i) == (8)));
+    assert!((*i) == (8));
     i = {
         let __p: *mut i32 = (storage).cast();
         (__p).write(0_i32);
         __p
     };
-    assert!(((*i) == (0)));
+    assert!((*i) == (0));
     let mut pod: *mut Pod = {
         let __p: *mut Pod = (storage).cast();
         (__p).write(Pod { a: 1, b: 2 });
         __p
     };
-    assert!(((((*pod).a) == (1)) && (((*pod).b) == (2))));
+    assert!((((*pod).a) == (1)) && (((*pod).b) == (2)));
     pod = {
         let __p: *mut Pod = (storage).cast();
         (__p).write(<Pod>::default());
         __p
     };
-    assert!(((((*pod).a) == (0)) && (((*pod).b) == (0))));
-    c_free((storage));
+    assert!((((*pod).a) == (0)) && (((*pod).b) == (0)));
+    c_free(storage);
 }
 pub fn main() {
     unsafe {

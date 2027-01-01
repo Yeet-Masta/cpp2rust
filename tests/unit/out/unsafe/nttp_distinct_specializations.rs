@@ -18,8 +18,8 @@ pub struct S_2_ {
 }
 impl S_2_ {
     pub unsafe fn get(this: LvalueRef<Const<Self>>) -> i32 {
-        let this = (this.as_ptr() as *const S_2_);
-        return (((*this).v) - ((*this).w));
+        let this = this.as_ptr() as *const S_2_;
+        return ((*this).v) - ((*this).w);
     }
 }
 #[repr(C)]
@@ -32,8 +32,8 @@ pub struct S_1_ {
 }
 impl S_1_ {
     pub unsafe fn get(this: LvalueRef<Const<Self>>) -> i32 {
-        let this = (this.as_ptr() as *const S_1_);
-        return (((*this).v) * (1));
+        let this = this.as_ptr() as *const S_1_;
+        return ((*this).v) * (1);
     }
 }
 #[repr(C)]
@@ -46,18 +46,18 @@ pub struct S_3_ {
 }
 impl S_3_ {
     pub unsafe fn get(this: LvalueRef<Const<Self>>) -> i32 {
-        let this = (this.as_ptr() as *const S_3_);
-        return (((*this).v) * (3));
+        let this = this.as_ptr() as *const S_3_;
+        return ((*this).v) * (3);
     }
 }
 pub unsafe fn scale_0(mut x: i32) -> i32 {
-    return ((x) * (1));
+    return (x) * (1);
 }
 pub unsafe fn scale_1(mut x: i32) -> i32 {
-    return ((x) * (3));
+    return (x) * (3);
 }
 pub unsafe fn scale_2(mut x: i32) -> i32 {
-    return ((x) - (2));
+    return (x) - (2);
 }
 pub unsafe fn get_float_3() -> f32 {
     return f32::NAN;
@@ -87,24 +87,24 @@ unsafe fn main_0() -> i32 {
     let mut s1: S_1_ = S_1_ { v: 5 };
     let mut s2: S_2_ = S_2_ { v: 5, w: 1 };
     let mut s3: S_3_ = S_3_ { v: 5 };
-    assert!(((S_1_::get(LvalueRef::bind(&raw const s1),)) == (5)));
-    assert!(((S_2_::get(LvalueRef::bind(&raw const s2),)) == (4)));
-    assert!(((S_3_::get(LvalueRef::bind(&raw const s3),)) == (15)));
-    assert!(((scale_0(7,)) == (7)));
-    assert!(((scale_2(7,)) == (5)));
-    assert!(((scale_1(7,)) == (21)));
+    assert!((S_1_::get(LvalueRef::bind(&raw const s1),)) == (5));
+    assert!((S_2_::get(LvalueRef::bind(&raw const s2),)) == (4));
+    assert!((S_3_::get(LvalueRef::bind(&raw const s3),)) == (15));
+    assert!((scale_0(7,)) == (7));
+    assert!((scale_2(7,)) == (5));
+    assert!((scale_1(7,)) == (21));
     let mut f_nan: f32 = get_float_3();
     let mut f_inf: f32 = get_float_4();
-    assert!(((f_nan) != (f_nan)));
-    assert!(((f_inf) < (0_f32)));
+    assert!((f_nan) != (f_nan));
+    assert!((f_inf) < (0_f32));
     let mut d_nan: f64 = get_double_5();
     let mut d_inf: f64 = get_double_6();
-    assert!(((d_nan) != (d_nan)));
-    assert!(((d_inf) < (0_f64)));
+    assert!((d_nan) != (d_nan));
+    assert!((d_inf) < (0_f64));
     let mut ld_nan: f64 = get_long_double_7();
     let mut ld_inf: f64 = get_long_double_8();
-    assert!(((ld_nan) != (ld_nan)));
-    assert!(((ld_inf) < (0_f64)));
+    assert!((ld_nan) != (ld_nan));
+    assert!((ld_inf) < (0_f64));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

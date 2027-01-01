@@ -29,7 +29,7 @@ impl p2_condition_variable_created_each_iteration_ConvertsToBool {
     }
     pub fn to_bool(this: LvalueRef<Const<Self>>) -> bool {
         let this = this.const_cast();
-        return (field!(this, value).read() != 0);
+        return field!(this, value).read() != 0;
     }
 }
 impl Destructible for p2_condition_variable_created_each_iteration_ConvertsToBool {
@@ -54,14 +54,14 @@ pub fn test_2() {
             break;
         }
         iterations.prefix_inc();
-        assert!(({ (*condition.borrow()).value } == remaining));
-        assert!((ctorCount_0.with(|rc| *rc.borrow()) == iterations));
-        assert!((dtorCount_1.with(|rc| *rc.borrow()) == (iterations - 1)));
+        assert!({ (*condition.borrow()).value } == remaining);
+        assert!(ctorCount_0.with(|rc| *rc.borrow()) == iterations);
+        assert!(dtorCount_1.with(|rc| *rc.borrow()) == (iterations - 1));
         remaining.prefix_dec();
     }
-    assert!((iterations == 2));
-    assert!((ctorCount_0.with(|rc| *rc.borrow()) == 3));
-    assert!((dtorCount_1.with(|rc| *rc.borrow()) == 3));
+    assert!(iterations == 2);
+    assert!(ctorCount_0.with(|rc| *rc.borrow()) == 3);
+    assert!(dtorCount_1.with(|rc| *rc.borrow()) == 3);
 }
 thread_local!(
     pub static ctorCount_3: Value<i32> = Rc::new(RefCell::new(0));
@@ -86,7 +86,7 @@ impl p2_continue_destroys_condition_variable_ConvertsToBool {
     }
     pub fn to_bool(this: LvalueRef<Const<Self>>) -> bool {
         let this = this.const_cast();
-        return (field!(this, value).read() != 0);
+        return field!(this, value).read() != 0;
     }
 }
 impl Destructible for p2_continue_destroys_condition_variable_ConvertsToBool {
@@ -112,28 +112,32 @@ pub fn test_5() {
             break;
         }
         remaining.prefix_dec();
-        if ({ (*condition.borrow()).value } == 3) {
+        if { (*condition.borrow()).value } == 3 {
             continued.prefix_inc();
             continue 'loop_;
         }
-        assert!((ctorCount_3.with(|rc| *rc.borrow()) == 2));
-        assert!((dtorCount_4.with(|rc| *rc.borrow()) == 1));
+        assert!(ctorCount_3.with(|rc| *rc.borrow()) == 2);
+        assert!(dtorCount_4.with(|rc| *rc.borrow()) == 1);
         completed.prefix_inc();
         break;
     }
-    assert!((continued == 1));
-    assert!((completed == 1));
-    assert!((remaining == 1));
-    assert!((ctorCount_3.with(|rc| *rc.borrow()) == 2));
-    assert!((dtorCount_4.with(|rc| *rc.borrow()) == 2));
+    assert!(continued == 1);
+    assert!(completed == 1);
+    assert!(remaining == 1);
+    assert!(ctorCount_3.with(|rc| *rc.borrow()) == 2);
+    assert!(dtorCount_4.with(|rc| *rc.borrow()) == 2);
 }
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    ({ test_2() });
-    ({ test_5() });
+    {
+        test_2()
+    };
+    {
+        test_5()
+    };
     return 0;
 }
 pub fn __cpp2rust_init_globals() {

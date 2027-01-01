@@ -27,11 +27,11 @@ impl T {
                 };
                 {
                     let mut __tmp_0 = { field!(this, id).read() };
-                    libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((__tmp_0)));
+                    libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(__tmp_0));
                 }
             };
             {
-                libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((' ' as i8)));
+                libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(' ' as i8));
             }
         };
     }
@@ -47,11 +47,11 @@ impl Destructible for T {
                 };
                 {
                     let mut __tmp_1 = { field!(this, id).read() };
-                    libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((__tmp_1)));
+                    libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(__tmp_1));
                 }
             };
             {
-                libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((' ' as i8)));
+                libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(' ' as i8));
             }
         };
         field!(this, id).write(-1_i32);
@@ -111,10 +111,10 @@ impl Destructible for M {
         let this = this.as_pointer();
         '__body: {
             object!(l, T::constructor_1(8));
-            if (field!(this, n).read() == 1) {
+            if field!(this, n).read() == 1 {
                 break '__body;
             }
-            if (field!(this, n).read() == 2) {
+            if field!(this, n).read() == 2 {
                 object!(k, T::constructor_1(7));
                 {
                     let __bytes = (Ptr::<i8>::from_string_literal(b"x ")).to_c_u8_bytes();
@@ -298,7 +298,7 @@ impl Destructible for W {
         field!(field!(this, __base), __vptr).write(VPtr::new(&W::__VTABLE_0));
         '__body: {
             object!(l, T::constructor_1(5));
-            if (field!(field!(field!(this, __base), t), id).read() != 0) {
+            if field!(field!(field!(this, __base), t), id).read() != 0 {
                 break '__body;
             }
         }
@@ -316,13 +316,13 @@ pub fn main() {
 fn main_0() -> i32 {
     {
         let mut i: i32 = 0;
-        'loop_: while (i < 4) {
+        'loop_: while i < 4 {
             'for_body: {
                 {
                     object!(m, M::constructor_1(i));
                 }
                 {
-                    libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(('\n' as i8)));
+                    libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put('\n' as i8));
                 };
             }
             i.postfix_inc();
@@ -346,7 +346,7 @@ fn main_0() -> i32 {
         }
     };
     {
-        libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(('\n' as i8)));
+        libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put('\n' as i8));
     };
     0
 }

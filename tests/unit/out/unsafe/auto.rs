@@ -17,9 +17,9 @@ unsafe fn main_0() -> i32 {
     let mut x1: i32 = 1;
     let mut x2: i16 = 2_i16;
     let mut x3: u32 = 4_u32;
-    object!(v, (CxxVector<i32>), |v| Constructor::construct((v), ()));
-    CxxVector::push_back((&mut v).bind_lvalue(), (1));
-    CxxVector::push_back((&mut v).bind_lvalue(), (2));
+    object!(v, CxxVector<i32>, |v| Constructor::construct(v, ()));
+    CxxVector::push_back((&mut v).bind_lvalue(), 1);
+    CxxVector::push_back((&mut v).bind_lvalue(), 2);
     let mut sum: i32 = 0;
     {
         let mut __begin1: RandomAccessIterator<i32> = (v).begin();
@@ -28,12 +28,12 @@ unsafe fn main_0() -> i32 {
             (&mut __begin1).bind_lvalue(),
             (&mut __end1).bind_lvalue_const(),
         ) {
-            let mut elem: i32 = (*((Indirection::indirection((&mut __begin1).bind_lvalue_const()))
-                .as_ptr() as *mut i32));
+            let mut elem: i32 = *((Indirection::indirection((&mut __begin1).bind_lvalue_const()))
+                .as_ptr() as *mut i32);
             sum += elem;
         }
     }
-    assert!(((sum) == (3)));
+    assert!((sum) == (3));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

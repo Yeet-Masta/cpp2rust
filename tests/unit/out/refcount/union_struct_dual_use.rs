@@ -15,7 +15,7 @@ pub struct Inner {
     pub b: i32,
 }
 pub fn sum_inner_0(mut i: Ptr<Inner>) -> i32 {
-    return ({ field!(i, a).read() } + { field!(i, b).read() });
+    return { field!(i, a).read() } + { field!(i, b).read() };
 }
 #[derive(VaArg, FnPtrArg, Trivial, ByteRepr, Clone, ZeroInitialization)]
 #[byte_size(16)]
@@ -48,21 +48,21 @@ fn main_0() -> i32 {
     let standalone: Value<Inner> = <Value<Inner>>::default();
     (*standalone.borrow_mut()).a = 3;
     (*standalone.borrow_mut()).b = 4;
-    assert!((({ sum_inner_0((standalone.as_pointer()),) }) == 7));
+    assert!(({ sum_inner_0(standalone.as_pointer(),) }) == 7);
     let outer: Value<Outer> = <Value<Outer>>::default();
     {
         let mut __tmp_0 = { (outer.as_pointer()).to_any() };
-        (__tmp_0).memset((0) as u8, (16usize));
-        ((__tmp_0).clone())
+        (__tmp_0).memset((0) as u8, 16usize);
+        (__tmp_0).clone()
     };
     field!(anon_1::inner(field_ptr!(outer.as_pointer(), u)), a).write(3);
     field!(anon_1::inner(field_ptr!(outer.as_pointer(), u)), b).write(4);
-    assert!((({ sum_inner_0((anon_1::inner(field_ptr!(outer.as_pointer(), u))).clone(),) }) == 7));
+    assert!(({ sum_inner_0((anon_1::inner(field_ptr!(outer.as_pointer(), u))).clone(),) }) == 7);
     assert!(
-        ((((elem!(anon_1::raw_(field_ptr!(outer.as_pointer(), u)), 0).read()) as u8) as i32) == 3)
+        (((elem!(anon_1::raw_(field_ptr!(outer.as_pointer(), u)), 0).read()) as u8) as i32) == 3
     );
     assert!(
-        ((((elem!(anon_1::raw_(field_ptr!(outer.as_pointer(), u)), 4).read()) as u8) as i32) == 4)
+        (((elem!(anon_1::raw_(field_ptr!(outer.as_pointer(), u)), 4).read()) as u8) as i32) == 4
     );
     return 0;
 }

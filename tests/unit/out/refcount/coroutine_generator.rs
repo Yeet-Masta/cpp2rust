@@ -47,19 +47,19 @@ impl std_coroutine_handle_void_ {
     }
     pub fn done(this: LvalueRef<Const<Self>>) -> bool {
         let this = this.const_cast();
-        return libcc2rs::coroutine::done((field!(this, address_).cloned()));
+        return libcc2rs::coroutine::done(field!(this, address_).cloned());
     }
     pub fn operator_call(this: LvalueRef<Const<Self>>) {
         let this = this.const_cast();
-        libcc2rs::coroutine::resume((field!(this, address_).cloned()));
+        libcc2rs::coroutine::resume(field!(this, address_).cloned());
     }
     pub fn resume(this: LvalueRef<Const<Self>>) {
         let this = this.const_cast();
-        libcc2rs::coroutine::resume((field!(this, address_).cloned()));
+        libcc2rs::coroutine::resume(field!(this, address_).cloned());
     }
     pub fn destroy(this: LvalueRef<Const<Self>>) {
         let this = this.const_cast();
-        libcc2rs::coroutine::destroy((field!(this, address_).cloned()));
+        libcc2rs::coroutine::destroy(field!(this, address_).cloned());
     }
 }
 impl Default for std_coroutine_handle_void_ {
@@ -90,13 +90,11 @@ impl std_coroutine_handle_Gen_promise_type_ {
         promise: LvalueRef<Gen_promise_type>,
     ) -> std_coroutine_handle_Gen_promise_type_ {
         let promise = promise.as_pointer();
-        return ({
+        return {
             std_coroutine_handle_Gen_promise_type_::from_address(
-                <AnyPtr as libcc2rs::coroutine::Handle>::from_promise(
-                    (((promise).clone()).to_any()),
-                ),
+                <AnyPtr as libcc2rs::coroutine::Handle>::from_promise(((promise).clone()).to_any()),
             )
-        });
+        };
     }
     pub fn operator_assign_4(
         this: LvalueRef<Self>,
@@ -116,7 +114,7 @@ impl std_coroutine_handle_Gen_promise_type_ {
         this: LvalueRef<Const<Self>>,
     ) -> std_coroutine_handle_void_ {
         let this = this.const_cast();
-        return ({ std_coroutine_handle_void_::from_address(field!(this, address_).cloned()) });
+        return { std_coroutine_handle_void_::from_address(field!(this, address_).cloned()) };
     }
     pub fn to_bool(this: LvalueRef<Const<Self>>) -> bool {
         let this = this.const_cast();
@@ -124,20 +122,20 @@ impl std_coroutine_handle_Gen_promise_type_ {
     }
     pub fn done(this: LvalueRef<Const<Self>>) -> bool {
         let this = this.const_cast();
-        return libcc2rs::coroutine::done((field!(this, address_).cloned()));
+        return libcc2rs::coroutine::done(field!(this, address_).cloned());
     }
     pub fn resume(this: LvalueRef<Const<Self>>) {
         let this = this.const_cast();
-        libcc2rs::coroutine::resume((field!(this, address_).cloned()));
+        libcc2rs::coroutine::resume(field!(this, address_).cloned());
     }
     pub fn destroy(this: LvalueRef<Const<Self>>) {
         let this = this.const_cast();
-        libcc2rs::coroutine::destroy((field!(this, address_).cloned()));
+        libcc2rs::coroutine::destroy(field!(this, address_).cloned());
     }
     pub fn promise(this: LvalueRef<Const<Self>>) -> LvalueRef<Gen_promise_type> {
         let this = this.const_cast();
         return LvalueRef::bind(
-            libcc2rs::coroutine::promise((field!(this, address_).cloned()))
+            libcc2rs::coroutine::promise(field!(this, address_).cloned())
                 .reinterpret_cast::<Gen_promise_type>(),
         );
     }
@@ -181,14 +179,9 @@ pub struct Gen_promise_type {
 impl Gen_promise_type {
     pub fn get_return_object(this: LvalueRef<Self>, __return: Ptr<Gen>) {
         let this = this.as_pointer();
-        Gen::constructor_1(
-            __return.clone(),
-            ({
-                std_coroutine_handle_Gen_promise_type_::from_promise(LvalueRef::bind(
-                    (this).clone(),
-                ))
-            }),
-        );
+        Gen::constructor_1(__return.clone(), {
+            std_coroutine_handle_Gen_promise_type_::from_promise(LvalueRef::bind((this).clone()))
+        });
         return;
     }
     pub fn initial_suspend(this: LvalueRef<Self>) -> std_suspend_always {
@@ -224,11 +217,13 @@ impl Gen {
     }
     pub fn constructor_2(this: Ptr<Self>, o: RvalueRef<Gen>) {
         let o = o.as_pointer();
-        field!(this, h).write({ temporary!(__tmp_0: Value<AnyPtr > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));( { temporary!(__tmp_0 = Rc::new(RefCell::new(Ptr::<()>::null().to_any() ))); exchange_0 ( LvalueRef ::bind ( field_ptr!(o , h) ) , RvalueRef ::bind ( __tmp_0.as_pointer() ) , ) } ) } );
+        field!(this, h).write({ temporary!(__tmp_0: Value<AnyPtr > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));  { temporary!(__tmp_0 = Rc::new(RefCell::new(Ptr::<()>::null().to_any() ))); exchange_0 ( LvalueRef ::bind ( field_ptr!(o , h) ) , RvalueRef ::bind ( __tmp_0.as_pointer() ) , ) }   } );
     }
     pub fn next(this: LvalueRef<Self>) -> bool {
         let this = this.as_pointer();
-        ({ std_coroutine_handle_Gen_promise_type_::resume(LvalueRef::bind(field_ptr!(this, h))) });
+        {
+            std_coroutine_handle_Gen_promise_type_::resume(LvalueRef::bind(field_ptr!(this, h)))
+        };
         return !({
             std_coroutine_handle_Gen_promise_type_::done(LvalueRef::bind(field_ptr!(this, h)))
         });
@@ -238,14 +233,13 @@ impl Destructible for Gen {
     fn destroy(this: LvalueRef<Self>) {
         let _noexcept = ::libcc2rs::NoExcept::new();
         let this = this.as_pointer();
-        if ({
-            std_coroutine_handle_Gen_promise_type_::to_bool(LvalueRef::bind(field_ptr!(this, h)))
-        }) {
-            ({
+        if { std_coroutine_handle_Gen_promise_type_::to_bool(LvalueRef::bind(field_ptr!(this, h))) }
+        {
+            {
                 std_coroutine_handle_Gen_promise_type_::destroy(LvalueRef::bind(field_ptr!(
                     this, h
                 )))
-            });
+            };
         }
     }
 }
@@ -276,9 +270,9 @@ impl Destructible for T {
 pub fn g_1(__return: Ptr<Gen>, mut n: i32) {
     let __promise = Ptr::alloc(Gen_promise_type { v: n });
     let __frame = ::libcc2rs::coroutine::Handle::create((__promise).to_any());
-    ({
+    {
         Gen_promise_type::get_return_object(LvalueRef::bind((__promise).clone()), __return.clone())
-    });
+    };
     ::libcc2rs::coroutine::start(&__frame, {
         let __frame = __frame.clone();
         async move {
@@ -294,13 +288,11 @@ pub fn g_1(__return: Ptr<Gen>, mut n: i32) {
                     temporary!(__tmp_1: Value<std_suspend_always > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                     {
                         let __awaiter_0: Ptr<std_suspend_always> = temporary!(
-                            __tmp_1 = Rc::new(RefCell::new(
-                                ({
-                                    Gen_promise_type::initial_suspend(LvalueRef::bind(
-                                        (__promise).clone(),
-                                    ))
-                                })
-                            ))
+                            __tmp_1 = Rc::new(RefCell::new({
+                                Gen_promise_type::initial_suspend(LvalueRef::bind(
+                                    (__promise).clone(),
+                                ))
+                            }))
                         );
                         if !({
                             std_suspend_always::await_ready(LvalueRef::bind((__awaiter_0).clone()))
@@ -311,14 +303,14 @@ pub fn g_1(__return: Ptr<Gen>, mut n: i32) {
                                 move || {
                                     {
                                         temporary!(__tmp_2: Value<std_coroutine_handle_Gen_promise_type_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-                                        ({
+                                        {
                                             std_suspend_always::await_suspend(
                                                 LvalueRef::bind((__awaiter_0).clone()),
-                                                ({
-                                                    std_coroutine_handle_Gen_promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(temporary!(__tmp_2 = Rc::new(RefCell::new(( { std_coroutine_handle_Gen_promise_type_::from_address ( __frame.clone() , ) } ) )))) , )
-                                                }),
+                                                {
+                                                    std_coroutine_handle_Gen_promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(temporary!(__tmp_2 = Rc::new(RefCell::new(  { std_coroutine_handle_Gen_promise_type_::from_address ( __frame.clone() , ) }   )))) , )
+                                                },
                                             )
-                                        })
+                                        }
                                     };
                                     ::libcc2rs::coroutine::Resumption::Suspend
                                 }
@@ -335,7 +327,7 @@ pub fn g_1(__return: Ptr<Gen>, mut n: i32) {
 { let mut i : i32 = 0 ;
 ;
 ;
-'loop_: while ( i < n ) { 'for_body: { { temporary!(__tmp_3: Value<std_suspend_always > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));{ let __awaiter_1: Ptr< std_suspend_always >  = temporary!(__tmp_3 = Rc::new(RefCell::new(( { Gen_promise_type::yield_value ( LvalueRef::bind((__promise ).clone()) , i , ) } ) ))) ;if !(( { std_suspend_always::await_ready ( LvalueRef::bind((__awaiter_1 ).clone()) , ) } ) ){ let __await_suspend = { let __awaiter_1 = __awaiter_1.clone();let __frame = __frame.clone(); move ||  { { temporary!(__tmp_4: Value<std_coroutine_handle_Gen_promise_type_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));( { std_suspend_always::await_suspend ( LvalueRef::bind((__awaiter_1 ).clone()) , ( { std_coroutine_handle_Gen_promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(temporary!(__tmp_4 = Rc::new(RefCell::new(( { std_coroutine_handle_Gen_promise_type_::from_address ( __frame.clone() , ) } ) )))) , ) } ) , ) } ) } ; ::libcc2rs::coroutine::Resumption::Suspend } }; ::libcc2rs::coroutine::suspend(&__frame, __await_suspend).await; } ( { std_suspend_always::await_resume ( LvalueRef::bind((__awaiter_1 ).clone()) , ) } ) } } ;
+'loop_: while   i < n   { 'for_body: { { temporary!(__tmp_3: Value<std_suspend_always > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));{ let __awaiter_1: Ptr< std_suspend_always >  = temporary!(__tmp_3 = Rc::new(RefCell::new(  { Gen_promise_type::yield_value ( LvalueRef::bind((__promise ).clone()) , i , ) }   ))) ;if !(  { std_suspend_always::await_ready ( LvalueRef::bind((__awaiter_1 ).clone()) , ) }   ){ let __await_suspend = { let __awaiter_1 = __awaiter_1.clone();let __frame = __frame.clone(); move ||  { { temporary!(__tmp_4: Value<std_coroutine_handle_Gen_promise_type_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));  { std_suspend_always::await_suspend ( LvalueRef::bind((__awaiter_1 ).clone()) ,   { std_coroutine_handle_Gen_promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(temporary!(__tmp_4 = Rc::new(RefCell::new(  { std_coroutine_handle_Gen_promise_type_::from_address ( __frame.clone() , ) }   )))) , ) }   , ) }   } ; ::libcc2rs::coroutine::Resumption::Suspend } }; ::libcc2rs::coroutine::suspend(&__frame, __await_suspend).await; } ( { std_suspend_always::await_resume ( LvalueRef::bind((__awaiter_1 ).clone()) , ) } ) } } ;
 } i . postfix_inc () ;
 } } } ( { Gen_promise_type::return_void ( LvalueRef::bind((__promise ).clone()) , ) } ) ;
 return ::libcc2rs::Flow::Return ( () ) ;
@@ -343,11 +335,11 @@ return ::libcc2rs::Flow::Return ( () ) ;
 ; ::libcc2rs::Flow::Next } }).await;
                 if let Err(__caught) = __result {
                     ::libcc2rs::coroutine::unhandled(&__frame, __caught, || {
-                        ({
+                        {
                             Gen_promise_type::unhandled_exception(LvalueRef::bind(
                                 (__promise).clone(),
                             ))
-                        });
+                        };
                     })
                     .await;
                 }
@@ -355,13 +347,11 @@ return ::libcc2rs::Flow::Return ( () ) ;
                     temporary!(__tmp_5: Value<std_suspend_always > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                     {
                         let __awaiter_2: Ptr<std_suspend_always> = temporary!(
-                            __tmp_5 = Rc::new(RefCell::new(
-                                ({
-                                    Gen_promise_type::final_suspend(LvalueRef::bind(
-                                        (__promise).clone(),
-                                    ))
-                                })
-                            ))
+                            __tmp_5 = Rc::new(RefCell::new({
+                                Gen_promise_type::final_suspend(LvalueRef::bind(
+                                    (__promise).clone(),
+                                ))
+                            }))
                         );
                         if !({
                             std_suspend_always::await_ready(LvalueRef::bind((__awaiter_2).clone()))
@@ -372,14 +362,14 @@ return ::libcc2rs::Flow::Return ( () ) ;
                                 move || {
                                     {
                                         temporary!(__tmp_6: Value<std_coroutine_handle_Gen_promise_type_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-                                        ({
+                                        {
                                             std_suspend_always::await_suspend(
                                                 LvalueRef::bind((__awaiter_2).clone()),
-                                                ({
-                                                    std_coroutine_handle_Gen_promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(temporary!(__tmp_6 = Rc::new(RefCell::new(( { std_coroutine_handle_Gen_promise_type_::from_address ( __frame.clone() , ) } ) )))) , )
-                                                }),
+                                                {
+                                                    std_coroutine_handle_Gen_promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(temporary!(__tmp_6 = Rc::new(RefCell::new(  { std_coroutine_handle_Gen_promise_type_::from_address ( __frame.clone() , ) }   )))) , )
+                                                },
                                             )
-                                        })
+                                        }
                                     };
                                     ::libcc2rs::coroutine::Resumption::Suspend
                                 }
@@ -401,8 +391,8 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     {
-        object!(x, (Gen), |x| ({ g_1(x.clone(), 3,) }));
-        'loop_: while ({ Gen::next(LvalueRef::bind(x.as_pointer())) }) {
+        object!(x, Gen, |x| ({ g_1(x.clone(), 3,) }));
+        'loop_: while { Gen::next(LvalueRef::bind(x.as_pointer())) } {
             printf!(
                 b"%d ",
                 field!(
@@ -420,8 +410,10 @@ fn main_0() -> i32 {
         printf!(b"\n");
     }
     {
-        object!(x, (Gen), |x| ({ g_1(x.clone(), 3,) }));
-        ({ Gen::next(LvalueRef::bind(x.as_pointer())) });
+        object!(x, Gen, |x| ({ g_1(x.clone(), 3,) }));
+        {
+            Gen::next(LvalueRef::bind(x.as_pointer()))
+        };
     }
     printf!(b"\n");
     0

@@ -16,7 +16,7 @@ impl std_default_delete_int_ {
     pub fn operator_call(this: LvalueRef<Const<Self>>, mut p: Ptr<i32>) {
         let this = this.const_cast();
         const _: () = assert!(true, "!is_void<T>::value");;
-        const _: () = assert!((::std::mem::size_of::<i32>() > 0_usize), "sizeof(T) > 0");;
+        const _: () = assert!(::std::mem::size_of::<i32>() > 0_usize, "sizeof(T) > 0");;
         p.delete();
     }
 }
@@ -68,12 +68,12 @@ impl Destructible for std_unique_ptr_int__std_default_delete_int__ {
     fn destroy(this: LvalueRef<Self>) {
         let this = this.as_pointer();
         if !((field!(field!(this, data_), pointer_).cloned()).is_null()) {
-            ({
+            {
                 std___unique_ptr_data_int_ptr__std_default_delete_int___true_::__destroy(
                     LvalueRef::bind(field_ptr!(this, data_)),
                     field!(field!(this, data_), pointer_).cloned(),
                 )
-            });
+            };
         }
         field!(field!(this, data_), pointer_).write(Ptr::<i32>::null());
     }
@@ -85,7 +85,7 @@ pub fn make_unique_0(
     let args = args.as_pointer();
     std_unique_ptr_int__std_default_delete_int__::constructor_3_1(
         __return.clone(),
-        Ptr::alloc((args.read())),
+        Ptr::alloc(args.read()),
     );
     return;
 }
@@ -94,12 +94,12 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    object!(p, (std_unique_ptr_int__std_default_delete_int__), |p| {
+    object!(p, std_unique_ptr_int__std_default_delete_int__, |p| {
         temporary!(__tmp_0: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        ({
+        {
             temporary!(__tmp_0 = Rc::new(RefCell::new(10)));
             make_unique_0(p.clone(), RvalueRef::bind(__tmp_0.as_pointer()))
-        })
+        }
     });
     {
         ({
@@ -128,14 +128,14 @@ fn main_0() -> i32 {
         .as_pointer()
         .with_mut(|__v| *__v = *__v * 2)
     };
-    object!(q, (std_unique_ptr_int__std_default_delete_int__), |q| {
+    object!(q, std_unique_ptr_int__std_default_delete_int__, |q| {
         temporary!(__tmp_1: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        ({
+        {
             temporary!(__tmp_1 = Rc::new(RefCell::new(1)));
             make_unique_0(q.clone(), RvalueRef::bind(__tmp_1.as_pointer()))
-        })
+        }
     });
-    let mut sum: i32 = ((({
+    let mut sum: i32 = (({
         std_unique_ptr_int__std_default_delete_int__::operator_deref(LvalueRef::bind(
             p.as_pointer(),
         ))
@@ -148,8 +148,8 @@ fn main_0() -> i32 {
             ))
         })
         .as_pointer()
-        .read()));
-    assert!((sum == 25));
+        .read());
+    assert!(sum == 25);
     return 0;
 }
 impl MoveAssignable for std_unique_ptr_int__std_default_delete_int__ {

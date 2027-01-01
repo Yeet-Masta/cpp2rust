@@ -57,11 +57,11 @@ impl B {
         for __tmp_0 in 0..2 {
             for __tmp_1 in 0..3 {
                 CxxVector::construct(
-                    (field_ptr!(this, v)
+                    field_ptr!(this, v)
                         .decay()
                         .offset(__tmp_0)
                         .decay()
-                        .offset(__tmp_1)),
+                        .offset(__tmp_1),
                     ((array_field_ptr!(_a0, v)
                         .offset(__tmp_0)
                         .decay()
@@ -175,7 +175,7 @@ fn main_0() -> i32 {
             .decay()
             .offset(2))
         .bind_lvalue(),
-        (3),
+        3,
     );
     object!(c, C::constructor_1());
     object!(d, D::constructor_1());
@@ -218,7 +218,7 @@ fn main_0() -> i32 {
             .decay()
             .offset(2))
         .bind_lvalue(),
-        (5),
+        5,
     );
     {
         match (
@@ -235,13 +235,13 @@ fn main_0() -> i32 {
                                                     libcc2rs::cout().with_mut(
                                                         |__v: &mut Stream| {
                                                             __v.put_str(&string_bytes(
-                                                                (&(*array_elem!(
+                                                                &(*array_elem!(
                                                                     a.as_pointer(),
                                                                     t,
                                                                     0
                                                                 )
                                                                 .upgrade()
-                                                                .deref())),
+                                                                .deref()),
                                                             ))
                                                         },
                                                     );
@@ -250,13 +250,13 @@ fn main_0() -> i32 {
                                                     libcc2rs::cout().with_mut(
                                                         |__v: &mut Stream| {
                                                             __v.put_str(&string_bytes(
-                                                                (&(*array_elem!(
+                                                                &(*array_elem!(
                                                                     b.as_pointer(),
                                                                     t,
                                                                     1
                                                                 )
                                                                 .upgrade()
-                                                                .deref())),
+                                                                .deref()),
                                                             ))
                                                         },
                                                     );
@@ -264,23 +264,22 @@ fn main_0() -> i32 {
                                                 }
                                             },
                                             {
-                                                ((((*b.borrow()).v[(1) as usize][(2) as usize])
+                                                (((*b.borrow()).v[(1) as usize][(2) as usize])
                                                     .size())
-                                                    as u64)
+                                                    as u64
                                             },
                                         ) {
                                             (__tmp_3, mut __tmp_4) => {
-                                                __tmp_3.with_mut(|__v: &mut Stream| {
-                                                    __v.put((__tmp_4))
-                                                });
+                                                __tmp_3
+                                                    .with_mut(|__v: &mut Stream| __v.put(__tmp_4));
                                             }
                                         };
                                         {
                                             libcc2rs::cout().with_mut(|__v: &mut Stream| {
                                                 __v.put_str(&string_bytes(
-                                                    (&(*array_elem!(c.as_pointer(), t, 1)
+                                                    &(*array_elem!(c.as_pointer(), t, 1)
                                                         .upgrade()
-                                                        .deref())),
+                                                        .deref()),
                                                 ))
                                             });
                                         }
@@ -288,9 +287,9 @@ fn main_0() -> i32 {
                                     {
                                         libcc2rs::cout().with_mut(|__v: &mut Stream| {
                                             __v.put_str(&string_bytes(
-                                                (&(*array_elem!(d.as_pointer(), t, 1)
+                                                &(*array_elem!(d.as_pointer(), t, 1)
                                                     .upgrade()
-                                                    .deref())),
+                                                    .deref()),
                                             ))
                                         });
                                     }
@@ -298,9 +297,7 @@ fn main_0() -> i32 {
                                 {
                                     libcc2rs::cout().with_mut(|__v: &mut Stream| {
                                         __v.put_str(&string_bytes(
-                                            (&(*array_elem!(d.as_pointer(), u, 0)
-                                                .upgrade()
-                                                .deref())),
+                                            &(*array_elem!(d.as_pointer(), u, 0).upgrade().deref()),
                                         ))
                                     });
                                 }
@@ -308,21 +305,21 @@ fn main_0() -> i32 {
                             {
                                 libcc2rs::cout().with_mut(|__v: &mut Stream| {
                                     __v.put_str(&string_bytes(
-                                        (&(*array_elem!(d.as_pointer(), u, 1).upgrade().deref())),
+                                        &(*array_elem!(d.as_pointer(), u, 1).upgrade().deref()),
                                     ))
                                 });
                             }
                         };
                         {
                             libcc2rs::cout().with_mut(|__v: &mut Stream| {
-                                __v.put_str(&string_bytes((&(*loc.borrow())[(1) as usize])))
+                                __v.put_str(&string_bytes(&(*loc.borrow())[(1) as usize]))
                             });
                         }
                     };
                     {
                         libcc2rs::cout().with_mut(|__v: &mut Stream| {
                             __v.put_str(&string_bytes(
-                                (&(*st_1.with(Value::clone).borrow())[(0) as usize]),
+                                &(*st_1.with(Value::clone).borrow())[(0) as usize],
                             ))
                         });
                     }
@@ -330,20 +327,20 @@ fn main_0() -> i32 {
                 {
                     libcc2rs::cout().with_mut(|__v: &mut Stream| {
                         __v.put_str(&string_bytes(
-                            (&(*array_elem!(p.offset((1) as isize), t, 1).upgrade().deref())),
+                            &(*array_elem!(p.offset((1) as isize), t, 1).upgrade().deref()),
                         ))
                     });
                     libcc2rs::cout()
                 }
             },
-            { (({ ((*e.borrow()).v[(1) as usize][(2) as usize]).element((1_usize)) }).read()) },
+            { ({ ((*e.borrow()).v[(1) as usize][(2) as usize]).element(1_usize) }).read() },
         ) {
             (__tmp_2, mut __tmp_5) => {
-                __tmp_2.with_mut(|__v: &mut Stream| __v.put((__tmp_5)));
+                __tmp_2.with_mut(|__v: &mut Stream| __v.put(__tmp_5));
             }
         };
         {
-            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(('\n' as i8)));
+            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put('\n' as i8));
         }
     };
     {

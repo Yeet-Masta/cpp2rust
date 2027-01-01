@@ -112,7 +112,7 @@ libcc2rs::shared_static!(
         let __static: Value<CxxVector<Entry_>> = Rc::new(RefCell::new({
             let __v: Value<CxxVector<Entry_>> =
                 Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            CxxVector::construct((__v.as_pointer()), ());
+            CxxVector::construct(__v.as_pointer(), ());
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         }));
         libcc2rs::register_static_destructor(|| {
@@ -209,51 +209,35 @@ pub struct Tracked {
 }
 impl Tracked {
     pub fn constructor_1(this: Ptr<Self>) {
-        field!(this, line).write((29_u32 as i32));
+        field!(this, line).write(29_u32 as i32);
         {
             temporary!(__tmp_2: Value<std_source_location___impl > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            field!(this, at).write(
-                ({
-                    std_source_location::current(
-                        (temporary!(
-                            __tmp_2 = Rc::new(RefCell::new(std_source_location___impl {
-                                _M_file_name: Ptr::<i8>::from_string_literal(
-                                    b"source_locations.cpp"
-                                ),
-                                _M_function_name: Ptr::<i8>::from_string_literal(
-                                    b"Tracked::Tracked()"
-                                ),
-                                _M_line: 29_u32,
-                                _M_column: 3_u32,
-                            }))
-                        )),
-                    )
-                }),
-            );
+            field!(this, at).write({
+                std_source_location::current(temporary!(
+                    __tmp_2 = Rc::new(RefCell::new(std_source_location___impl {
+                        _M_file_name: Ptr::<i8>::from_string_literal(b"source_locations.cpp"),
+                        _M_function_name: Ptr::<i8>::from_string_literal(b"Tracked::Tracked()"),
+                        _M_line: 29_u32,
+                        _M_column: 3_u32,
+                    }))
+                ))
+            });
         }
     }
     pub fn constructor_2(this: Ptr<Self>, mut _a0: i32) {
         field!(this, line).write(-1_i32);
         {
             temporary!(__tmp_3: Value<std_source_location___impl > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            field!(this, at).write(
-                ({
-                    std_source_location::current(
-                        (temporary!(
-                            __tmp_3 = Rc::new(RefCell::new(std_source_location___impl {
-                                _M_file_name: Ptr::<i8>::from_string_literal(
-                                    b"source_locations.cpp"
-                                ),
-                                _M_function_name: Ptr::<i8>::from_string_literal(
-                                    b"Tracked::Tracked(int)"
-                                ),
-                                _M_line: 30_u32,
-                                _M_column: 3_u32,
-                            }))
-                        )),
-                    )
-                }),
-            );
+            field!(this, at).write({
+                std_source_location::current(temporary!(
+                    __tmp_3 = Rc::new(RefCell::new(std_source_location___impl {
+                        _M_file_name: Ptr::<i8>::from_string_literal(b"source_locations.cpp"),
+                        _M_function_name: Ptr::<i8>::from_string_literal(b"Tracked::Tracked(int)"),
+                        _M_line: 30_u32,
+                        _M_column: 3_u32,
+                    }))
+                ))
+            });
         }
     }
 }
@@ -313,9 +297,9 @@ impl Error {
         let this = this.const_cast();
         printf!(
             b"%s at %u:%u\n",
-            (field_ref!(this, m_).decay()),
-            ({ std_source_location::line(LvalueRef::bind(field_ptr!(this, l_)),) }),
-            ({ std_source_location::column(LvalueRef::bind(field_ptr!(this, l_)),) })
+            field_ref!(this, m_).decay(),
+            { std_source_location::line(LvalueRef::bind(field_ptr!(this, l_)),) },
+            { std_source_location::column(LvalueRef::bind(field_ptr!(this, l_)),) }
         );
     }
     pub fn constructor_4(this: Ptr<Self>, _a0: RvalueRef<Error>) {
@@ -346,22 +330,18 @@ pub fn fails_7() {
                             __bytes
                         }))
                     )),
-                    ({
-                        std_source_location::current(
-                            (temporary!(
-                                __tmp_5 = Rc::new(RefCell::new(std_source_location___impl {
-                                    _M_file_name: Ptr::<i8>::from_string_literal(
-                                        b"source_locations.cpp"
-                                    ),
-                                    _M_function_name: Ptr::<i8>::from_string_literal(
-                                        b"void fails()"
-                                    ),
-                                    _M_line: 50_u32,
-                                    _M_column: 29_u32,
-                                }))
-                            )),
-                        )
-                    }),
+                    {
+                        std_source_location::current(temporary!(
+                            __tmp_5 = Rc::new(RefCell::new(std_source_location___impl {
+                                _M_file_name: Ptr::<i8>::from_string_literal(
+                                    b"source_locations.cpp"
+                                ),
+                                _M_function_name: Ptr::<i8>::from_string_literal(b"void fails()"),
+                                _M_line: 50_u32,
+                                _M_column: 29_u32,
+                            }))
+                        ))
+                    },
                 )
             };
             __p
@@ -373,20 +353,16 @@ pub fn fails_7() {
 libcc2rs::shared_static!(
     pub static global_8: Value<std_source_location> = {
         temporary!(__tmp_6: Value<std_source_location___impl > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        Rc::new(RefCell::new(
-            ({
-                std_source_location::current(
-                    (temporary!(
-                        __tmp_6 = Rc::new(RefCell::new(std_source_location___impl {
-                            _M_file_name: Ptr::<i8>::from_string_literal(b"source_locations.cpp"),
-                            _M_function_name: Ptr::<i8>::from_string_literal(b""),
-                            _M_line: 51_u32,
-                            _M_column: 38_u32,
-                        }))
-                    )),
-                )
-            }),
-        ))
+        Rc::new(RefCell::new({
+            std_source_location::current(temporary!(
+                __tmp_6 = Rc::new(RefCell::new(std_source_location___impl {
+                    _M_file_name: Ptr::<i8>::from_string_literal(b"source_locations.cpp"),
+                    _M_function_name: Ptr::<i8>::from_string_literal(b""),
+                    _M_line: 51_u32,
+                    _M_column: 38_u32,
+                }))
+            ))
+        }))
     };
 );
 pub fn main() {
@@ -397,57 +373,42 @@ fn main_0() -> i32 {
     {
         temporary!(__tmp_7: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_8: Value<std_source_location___impl > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        ({
+        {
             temporary!(__tmp_7 = Rc::new(RefCell::new(1)));
-            note_2(
-                LvalueRef::bind(__tmp_7.as_pointer()),
-                ({
-                    std_source_location::current(
-                        (temporary!(
-                            __tmp_8 = Rc::new(RefCell::new(std_source_location___impl {
-                                _M_file_name: Ptr::<i8>::from_string_literal(
-                                    b"source_locations.cpp"
-                                ),
-                                _M_function_name: Ptr::<i8>::from_string_literal(b"int main()"),
-                                _M_line: 53_u32,
-                                _M_column: 3_u32,
-                            }))
-                        )),
-                    )
-                }),
-            )
-        })
+            note_2(LvalueRef::bind(__tmp_7.as_pointer()), {
+                std_source_location::current(temporary!(
+                    __tmp_8 = Rc::new(RefCell::new(std_source_location___impl {
+                        _M_file_name: Ptr::<i8>::from_string_literal(b"source_locations.cpp"),
+                        _M_function_name: Ptr::<i8>::from_string_literal(b"int main()"),
+                        _M_line: 53_u32,
+                        _M_column: 3_u32,
+                    }))
+                ))
+            })
+        }
     };
     {
         let mut i: i32 = 0;
-        'loop_: while (i < 2) {
+        'loop_: while i < 2 {
             'for_body: {
                 {
                     temporary!(__tmp_9: Value<f64 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                     temporary!(__tmp_10: Value<std_source_location___impl > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-                    ({
-                        temporary!(__tmp_9 = Rc::new(RefCell::new(((i as f64) * 2.5_f64))));
-                        note_3(
-                            LvalueRef::bind(__tmp_9.as_pointer()),
-                            ({
-                                std_source_location::current(
-                                    (temporary!(
-                                        __tmp_10 =
-                                            Rc::new(RefCell::new(std_source_location___impl {
-                                                _M_file_name: Ptr::<i8>::from_string_literal(
-                                                    b"source_locations.cpp"
-                                                ),
-                                                _M_function_name: Ptr::<i8>::from_string_literal(
-                                                    b"int main()"
-                                                ),
-                                                _M_line: 55_u32,
-                                                _M_column: 5_u32,
-                                            }))
-                                    )),
-                                )
-                            }),
-                        )
-                    })
+                    {
+                        temporary!(__tmp_9 = Rc::new(RefCell::new((i as f64) * 2.5_f64)));
+                        note_3(LvalueRef::bind(__tmp_9.as_pointer()), {
+                            std_source_location::current(temporary!(
+                                __tmp_10 = Rc::new(RefCell::new(std_source_location___impl {
+                                    _M_file_name: Ptr::<i8>::from_string_literal(
+                                        b"source_locations.cpp"
+                                    ),
+                                    _M_function_name: Ptr::<i8>::from_string_literal(b"int main()"),
+                                    _M_line: 55_u32,
+                                    _M_column: 5_u32,
+                                }))
+                            ))
+                        })
+                    }
                 };
             }
             i.prefix_inc();
@@ -466,19 +427,17 @@ fn main_0() -> i32 {
             let e: Ptr<Entry_> =
                 (Indirection::indirection((__begin1.as_pointer()).bind_lvalue_const()))
                     .as_pointer();
-            printf!(
-                b"%s %u\n",
-                (field_ref!(e, text).decay()),
-                ({ std_source_location::line(LvalueRef::bind(field_ptr!(e, where_)),) })
-            );
+            printf!(b"%s %u\n", field_ref!(e, text).decay(), {
+                std_source_location::line(LvalueRef::bind(field_ptr!(e, where_)))
+            });
         }
     }
     printf!(
         b"%d %d %s %s\n",
-        ({ line_of_4((58_u32 as i32),) }),
-        ({ line_of_4(3,) }),
-        ({ caller_5(Ptr::<i8>::from_string_literal(b"main"),) }),
-        ({ file_6(Ptr::<i8>::from_string_literal(b"source_locations.cpp"),) })
+        { line_of_4(58_u32 as i32,) },
+        { line_of_4(3,) },
+        { caller_5(Ptr::<i8>::from_string_literal(b"main"),) },
+        { file_6(Ptr::<i8>::from_string_literal(b"source_locations.cpp"),) }
     );
     printf!(b"%d\n", 59_u32);
     object!(t, Tracked::constructor_1());
@@ -486,9 +445,9 @@ fn main_0() -> i32 {
     printf!(
         b"%d %u %d %u\n",
         { (*t.borrow()).line },
-        ({ std_source_location::line(LvalueRef::bind(field_ptr!(t.as_pointer(), at)),) }),
+        { std_source_location::line(LvalueRef::bind(field_ptr!(t.as_pointer(), at)),) },
         { (*u.borrow()).line },
-        ({ std_source_location::line(LvalueRef::bind(field_ptr!(u.as_pointer(), at)),) })
+        { std_source_location::line(LvalueRef::bind(field_ptr!(u.as_pointer(), at)),) }
     );
     let mut a: Agg = Agg {
         v: 1,
@@ -496,14 +455,18 @@ fn main_0() -> i32 {
     };
     printf!(b"%d\n", a.line);
     match ::libcc2rs::catch::<()>(&["5Error"], || {
-        ({ fails_7() });
+        {
+            fails_7()
+        };
         ::libcc2rs::Flow::Next
     }) {
         Ok(::libcc2rs::Flow::Next) => {}
         Err(__caught) => {
             if let Some(__thrown) = __caught.get::<Ptr<Error>>("5Error") {
                 let e: Ptr<Error> = (__thrown).clone();
-                ({ Error::print(LvalueRef::bind((e).clone())) });
+                {
+                    Error::print(LvalueRef::bind((e).clone()))
+                };
             } else {
                 unreachable!()
             }
@@ -513,45 +476,40 @@ fn main_0() -> i32 {
     object!(none, std_source_location::constructor_1());
     printf!(
         b"[%s] [%s] %u\n",
-        ({ std_source_location::file_name(LvalueRef::bind(none.as_pointer()),) }),
-        ({ std_source_location::function_name(LvalueRef::bind(none.as_pointer()),) }),
-        ({ std_source_location::line(LvalueRef::bind(none.as_pointer()),) })
+        { std_source_location::file_name(LvalueRef::bind(none.as_pointer()),) },
+        { std_source_location::function_name(LvalueRef::bind(none.as_pointer()),) },
+        { std_source_location::line(LvalueRef::bind(none.as_pointer()),) }
     );
     let c: Value<std_source_location> = {
         temporary!(__tmp_11: Value<std_source_location___impl > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        Rc::new(RefCell::new(
-            ({
-                std_source_location::current(
-                    (temporary!(
-                        __tmp_11 = Rc::new(RefCell::new(std_source_location___impl {
-                            _M_file_name: Ptr::<i8>::from_string_literal(b"source_locations.cpp"),
-                            _M_function_name: Ptr::<i8>::from_string_literal(b"int main()"),
-                            _M_line: 73_u32,
-                            _M_column: 22_u32,
-                        }))
-                    )),
-                )
-            }),
-        ))
+        Rc::new(RefCell::new({
+            std_source_location::current(temporary!(
+                __tmp_11 = Rc::new(RefCell::new(std_source_location___impl {
+                    _M_file_name: Ptr::<i8>::from_string_literal(b"source_locations.cpp"),
+                    _M_function_name: Ptr::<i8>::from_string_literal(b"int main()"),
+                    _M_line: 73_u32,
+                    _M_column: 22_u32,
+                }))
+            ))
+        }))
     };
     const _: () = assert!(true, "c.line() > 10");;
     printf!(
         b"%u %u\n",
-        ({ std_source_location::line(LvalueRef::bind(c.as_pointer()),) }),
-        ({ std_source_location::line(LvalueRef::bind(global_8.with(|v| v.as_pointer())),) })
+        { std_source_location::line(LvalueRef::bind(c.as_pointer()),) },
+        { std_source_location::line(LvalueRef::bind(global_8.with(|v| v.as_pointer())),) }
     );
     let copy: Value<std_source_location> = Rc::new(RefCell::new((*c.borrow()).clone()));
     (*copy.borrow_mut()) = (*none.borrow()).clone();
-    printf!(
-        b"%u\n",
-        ({ std_source_location::line(LvalueRef::bind(copy.as_pointer()),) })
-    );
+    printf!(b"%u\n", {
+        std_source_location::line(LvalueRef::bind(copy.as_pointer()))
+    });
     let l: Value<FnPtr<fn(std_source_location) -> u32>> =
         Rc::new(RefCell::new(FnPtr::<fn(std_source_location) -> u32>::new(
             |s: std_source_location| -> u32 {
                 {
                     let s: Value<std_source_location> = Rc::new(RefCell::new(s));
-                    return ({ std_source_location::line(LvalueRef::bind(s.as_pointer())) });
+                    return { std_source_location::line(LvalueRef::bind(s.as_pointer())) };
                 }
             },
         )));
@@ -559,24 +517,18 @@ fn main_0() -> i32 {
         temporary!(__tmp_12: Value<std_source_location___impl > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         printf!(
             b"%u\n",
-            (({
-                (*l.borrow()).call(
-                    ({
-                        std_source_location::current(
-                            (temporary!(
-                                __tmp_12 = Rc::new(RefCell::new(std_source_location___impl {
-                                    _M_file_name: Ptr::<i8>::from_string_literal(
-                                        b"source_locations.cpp"
-                                    ),
-                                    _M_function_name: Ptr::<i8>::from_string_literal(b"int main()"),
-                                    _M_line: 82_u32,
-                                    _M_column: 29_u32,
-                                }))
-                            )),
-                        )
-                    }),
-                )
-            }) as u32)
+            ({
+                (*l.borrow()).call({
+                    std_source_location::current(temporary!(
+                        __tmp_12 = Rc::new(RefCell::new(std_source_location___impl {
+                            _M_file_name: Ptr::<i8>::from_string_literal(b"source_locations.cpp"),
+                            _M_function_name: Ptr::<i8>::from_string_literal(b"int main()"),
+                            _M_line: 82_u32,
+                            _M_column: 29_u32,
+                        }))
+                    ))
+                })
+            }) as u32
         )
     };
     0

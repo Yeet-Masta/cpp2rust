@@ -12,8 +12,8 @@ pub unsafe fn __invoke_0(
     f: RvalueRef<FnPtr<fn(*mut Obj_1__true_, RvalueRef<Obj_1__true_>)>>,
     args: RvalueRef<Obj_1__true_>,
 ) {
-    let f = (f.as_ptr() as *mut FnPtr<fn(*mut Obj_1__true_, RvalueRef<Obj_1__true_>)>);
-    let args = (args.as_ptr() as *mut Obj_1__true_);
+    let f = f.as_ptr() as *mut FnPtr<fn(*mut Obj_1__true_, RvalueRef<Obj_1__true_>)>;
+    let args = args.as_ptr() as *mut Obj_1__true_;
     {
         (*f).call(__return, RvalueRef::bind(args));
         return;
@@ -25,8 +25,8 @@ pub unsafe fn __invoke_1(
     f: RvalueRef<FnPtr<fn(*mut Obj_2__true_, LvalueRef<Const<Obj_2__true_>>)>>,
     args: LvalueRef<Obj_2__true_>,
 ) {
-    let f = (f.as_ptr() as *mut FnPtr<fn(*mut Obj_2__true_, LvalueRef<Const<Obj_2__true_>>)>);
-    let args = (args.as_ptr() as *mut Obj_2__true_);
+    let f = f.as_ptr() as *mut FnPtr<fn(*mut Obj_2__true_, LvalueRef<Const<Obj_2__true_>>)>;
+    let args = args.as_ptr() as *mut Obj_2__true_;
     {
         (*f).call(__return, LvalueRef::bind(args));
         return;
@@ -38,8 +38,8 @@ pub unsafe fn __invoke_2(
     f: RvalueRef<FnPtr<fn(*mut Obj_1__false_, RvalueRef<Obj_1__false_>)>>,
     args: RvalueRef<Obj_1__false_>,
 ) {
-    let f = (f.as_ptr() as *mut FnPtr<fn(*mut Obj_1__false_, RvalueRef<Obj_1__false_>)>);
-    let args = (args.as_ptr() as *mut Obj_1__false_);
+    let f = f.as_ptr() as *mut FnPtr<fn(*mut Obj_1__false_, RvalueRef<Obj_1__false_>)>;
+    let args = args.as_ptr() as *mut Obj_1__false_;
     {
         (*f).call(__return, RvalueRef::bind(args));
         return;
@@ -51,8 +51,8 @@ pub unsafe fn __invoke_3(
     f: RvalueRef<FnPtr<fn(*mut Obj_2__true_, LvalueRef<Const<Obj_2__true_>>)>>,
     args: LvalueRef<Obj_2__true_>,
 ) {
-    let f = (f.as_ptr() as *mut FnPtr<fn(*mut Obj_2__true_, LvalueRef<Const<Obj_2__true_>>)>);
-    let args = (args.as_ptr() as *mut Obj_2__true_);
+    let f = f.as_ptr() as *mut FnPtr<fn(*mut Obj_2__true_, LvalueRef<Const<Obj_2__true_>>)>;
+    let args = args.as_ptr() as *mut Obj_2__true_;
     {
         (*f).call(__return, LvalueRef::bind(args));
         return;
@@ -64,8 +64,8 @@ pub unsafe fn __invoke_4(
     f: RvalueRef<FnPtr<fn(*mut Obj_1__true_, RvalueRef<Obj_1__true_>)>>,
     args: RvalueRef<Obj_1__true_>,
 ) {
-    let f = (f.as_ptr() as *mut FnPtr<fn(*mut Obj_1__true_, RvalueRef<Obj_1__true_>)>);
-    let args = (args.as_ptr() as *mut Obj_1__true_);
+    let f = f.as_ptr() as *mut FnPtr<fn(*mut Obj_1__true_, RvalueRef<Obj_1__true_>)>;
+    let args = args.as_ptr() as *mut Obj_1__true_;
     {
         (*f).call(__return, RvalueRef::bind(args));
         return;
@@ -77,8 +77,8 @@ pub unsafe fn __invoke_5(
     f: RvalueRef<FnPtr<fn(*mut Obj_2__false_, LvalueRef<Const<Obj_2__false_>>)>>,
     args: LvalueRef<Obj_2__false_>,
 ) {
-    let f = (f.as_ptr() as *mut FnPtr<fn(*mut Obj_2__false_, LvalueRef<Const<Obj_2__false_>>)>);
-    let args = (args.as_ptr() as *mut Obj_2__false_);
+    let f = f.as_ptr() as *mut FnPtr<fn(*mut Obj_2__false_, LvalueRef<Const<Obj_2__false_>>)>;
+    let args = args.as_ptr() as *mut Obj_2__false_;
     {
         (*f).call(__return, LvalueRef::bind(args));
         return;
@@ -124,7 +124,7 @@ impl std_exception {
             Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
         },
         what: |__this| unsafe {
-            std_exception::what(LvalueRef::bind((__this.as_ptr() as *const std_exception)))
+            std_exception::what(LvalueRef::bind(__this.as_ptr() as *const std_exception))
         },
     };
     pub unsafe fn what_virtual(this: LvalueRef<Const<std_exception>>) -> *const libc::c_char {
@@ -134,15 +134,15 @@ impl std_exception {
 }
 impl std_exception {
     unsafe fn delete_virtual(__p: *mut std_exception) {
-        let __p = (__p as *mut std_exception);
+        let __p = __p as *mut std_exception;
         let __f = (*__p).__vptr.get().__delete;
         __f(__p);
     }
 }
 impl std_exception {
     unsafe fn destroy_virtual(this: LvalueRef<std_exception>) {
-        let __p = (this.as_ptr() as *mut std_exception);
-        let __p = (__p as *mut std_exception);
+        let __p = this.as_ptr() as *mut std_exception;
+        let __p = __p as *mut std_exception;
         let __f = (*__p).__vptr.get().__destroy;
         __f(__p);
     }
@@ -152,17 +152,17 @@ impl std_exception {
         (&raw mut (*this).__vptr).write(VPtr::new(&std_exception::__VTABLE_0));
     }
     pub unsafe fn constructor_2(this: *mut Self, _a0: LvalueRef<Const<std_exception>>) {
-        let _a0 = (_a0.as_ptr() as *const std_exception);
+        let _a0 = _a0.as_ptr() as *const std_exception;
         (&raw mut (*this).__vptr).write(VPtr::new(&std_exception::__VTABLE_0));
     }
     pub unsafe fn what(this: LvalueRef<Const<Self>>) -> *const libc::c_char {
-        let this = (this.as_ptr() as *const std_exception);
+        let this = this.as_ptr() as *const std_exception;
         return c"std::exception".as_ptr();
     }
 }
 impl Destructible for std_exception {
     unsafe fn destroy(this: LvalueRef<Self>) {
-        let this = (this.as_ptr() as *mut std_exception);
+        let this = this.as_ptr() as *mut std_exception;
         (&raw mut (*this).__vptr).write(VPtr::new(&std_exception::__VTABLE_0));
     }
     unsafe fn delete_object(this: *mut Self) {
@@ -171,10 +171,10 @@ impl Destructible for std_exception {
 }
 impl std_expected_Obj_1__true___Obj_2__true__ {
     pub unsafe fn constructor_10_1(this: *mut Self, mut _a0: Tag<()>, args: RvalueRef<i32>) {
-        let args = (args.as_ptr() as *mut i32);
+        let args = args.as_ptr() as *mut i32;
         (&raw mut (*this).value_).write({
             let __p: *mut Obj_1__true_ = Box::leak(Box::new(<Obj_1__true_>::zero_init()));
-            Obj_1__true_::constructor_1(__p, (*args));
+            Obj_1__true_::constructor_1(__p, *args);
             __p
         });
         (&raw mut (*this).error_).write(std::ptr::null_mut());
@@ -186,7 +186,7 @@ impl std_expected_Obj_1__true___Obj_2__true__ {
         mut _a0: Tag<()>,
         args: LvalueRef<Obj_1__true_>,
     ) {
-        let args = (args.as_ptr() as *mut Obj_1__true_);
+        let args = args.as_ptr() as *mut Obj_1__true_;
         (&raw mut (*this).value_).write({
             let __p: *mut Obj_1__true_ = Box::leak(Box::new(<Obj_1__true_>::zero_init()));
             Obj_1__true_::constructor_2(__p, LvalueRef::bind(args));
@@ -197,11 +197,11 @@ impl std_expected_Obj_1__true___Obj_2__true__ {
 }
 impl std_expected_Obj_1__true___Obj_2__true__ {
     pub unsafe fn constructor_12_3(this: *mut Self, mut _a0: std_unexpect_t, args: RvalueRef<i32>) {
-        let args = (args.as_ptr() as *mut i32);
+        let args = args.as_ptr() as *mut i32;
         (&raw mut (*this).value_).write(std::ptr::null_mut());
         (&raw mut (*this).error_).write({
             let __p: *mut Obj_2__true_ = Box::leak(Box::new(<Obj_2__true_>::zero_init()));
-            Obj_2__true_::constructor_1(__p, (*args));
+            Obj_2__true_::constructor_1(__p, *args);
             __p
         });
     }
@@ -212,7 +212,7 @@ impl std_expected_Obj_1__true___Obj_2__true__ {
         mut _a0: std_unexpect_t,
         args: RvalueRef<Obj_2__true_>,
     ) {
-        let args = (args.as_ptr() as *mut Obj_2__true_);
+        let args = args.as_ptr() as *mut Obj_2__true_;
         (&raw mut (*this).value_).write(std::ptr::null_mut());
         (&raw mut (*this).error_).write({
             let __p: *mut Obj_2__true_ = Box::leak(Box::new(<Obj_2__true_>::zero_init()));
@@ -228,8 +228,8 @@ impl std_expected_Obj_1__true___Obj_2__true__ {
         f: RvalueRef<FnPtr<fn(*mut Obj_1__true_, RvalueRef<Obj_1__true_>)>>,
         args: RvalueRef<Obj_1__true_>,
     ) {
-        let f = (f.as_ptr() as *mut FnPtr<fn(*mut Obj_1__true_, RvalueRef<Obj_1__true_>)>);
-        let args = (args.as_ptr() as *mut Obj_1__true_);
+        let f = f.as_ptr() as *mut FnPtr<fn(*mut Obj_1__true_, RvalueRef<Obj_1__true_>)>;
+        let args = args.as_ptr() as *mut Obj_1__true_;
         (&raw mut (*this).value_).write({
             let __p: *mut Obj_1__true_ = Box::leak(Box::new(<Obj_1__true_>::zero_init()));
             __invoke_0(__p, RvalueRef::bind(f), RvalueRef::bind(args));
@@ -245,8 +245,8 @@ impl std_expected_Obj_1__true___Obj_2__true__ {
         f: RvalueRef<FnPtr<fn(*mut Obj_2__true_, LvalueRef<Const<Obj_2__true_>>)>>,
         error: LvalueRef<Obj_2__true_>,
     ) {
-        let f = (f.as_ptr() as *mut FnPtr<fn(*mut Obj_2__true_, LvalueRef<Const<Obj_2__true_>>)>);
-        let error = (error.as_ptr() as *mut Obj_2__true_);
+        let f = f.as_ptr() as *mut FnPtr<fn(*mut Obj_2__true_, LvalueRef<Const<Obj_2__true_>>)>;
+        let error = error.as_ptr() as *mut Obj_2__true_;
         (&raw mut (*this).value_).write(std::ptr::null_mut());
         (&raw mut (*this).error_).write({
             let __p: *mut Obj_2__true_ = Box::leak(Box::new(<Obj_2__true_>::zero_init()));
@@ -277,7 +277,7 @@ impl std_expected_Obj_1__true___Obj_2__true__ {
         this: *mut Self,
         other: LvalueRef<Const<std_expected_Obj_1__true___Obj_2__true__>>,
     ) {
-        let other = (other.as_ptr() as *const std_expected_Obj_1__true___Obj_2__true__);
+        let other = other.as_ptr() as *const std_expected_Obj_1__true___Obj_2__true__;
         (&raw mut (*this).value_).write(std::ptr::null_mut());
         (&raw mut (*this).error_).write(std::ptr::null_mut());
         if !(((*other).value_).is_null()) {
@@ -299,8 +299,8 @@ impl std_expected_Obj_1__true___Obj_2__true__ {
         other: LvalueRef<std_expected_Obj_1__true___Obj_2__true__>,
     ) {
         let _noexcept = ::libcc2rs::NoExcept::new();
-        let this = (this.as_ptr() as *mut std_expected_Obj_1__true___Obj_2__true__);
-        let other = (other.as_ptr() as *mut std_expected_Obj_1__true___Obj_2__true__);
+        let this = this.as_ptr() as *mut std_expected_Obj_1__true___Obj_2__true__;
+        let other = other.as_ptr() as *mut std_expected_Obj_1__true___Obj_2__true__;
         if (!(((*this).value_).is_null())) && (!(((*other).value_).is_null())) {
             swap(
                 ((*this).value_).bind_lvalue(),
@@ -365,15 +365,15 @@ impl std_expected_Obj_1__true___Obj_2__true__ {
         }
     }
     pub unsafe fn operator_arrow_26(this: LvalueRef<Const<Self>>) -> *const Obj_1__true_ {
-        let this = (this.as_ptr() as *const std_expected_Obj_1__true___Obj_2__true__);
+        let this = this.as_ptr() as *const std_expected_Obj_1__true___Obj_2__true__;
         return ((*this).value_).cast_const();
     }
     pub unsafe fn to_bool(this: LvalueRef<Const<Self>>) -> bool {
-        let this = (this.as_ptr() as *const std_expected_Obj_1__true___Obj_2__true__);
+        let this = this.as_ptr() as *const std_expected_Obj_1__true___Obj_2__true__;
         return !(((*this).value_).is_null());
     }
     pub unsafe fn error_38(this: LvalueRef<Const<Self>>) -> LvalueRef<Const<Obj_2__true_>> {
-        let this = (this.as_ptr() as *const std_expected_Obj_1__true___Obj_2__true__);
+        let this = this.as_ptr() as *const std_expected_Obj_1__true___Obj_2__true__;
         return LvalueRef::bind(&(*(*this).error_));
     }
     pub unsafe fn transform_error_49_class__lambda_at_expected_exceptions_cpp_102_32_(
@@ -381,8 +381,8 @@ impl std_expected_Obj_1__true___Obj_2__true__ {
         __return: *mut std_expected_Obj_1__true___Obj_2__true__,
         f: RvalueRef<FnPtr<fn(*mut Obj_2__true_, LvalueRef<Const<Obj_2__true_>>)>>,
     ) {
-        let this = (this.as_ptr() as *mut std_expected_Obj_1__true___Obj_2__true__);
-        let f = (f.as_ptr() as *mut FnPtr<fn(*mut Obj_2__true_, LvalueRef<Const<Obj_2__true_>>)>);
+        let this = this.as_ptr() as *mut std_expected_Obj_1__true___Obj_2__true__;
+        let f = f.as_ptr() as *mut FnPtr<fn(*mut Obj_2__true_, LvalueRef<Const<Obj_2__true_>>)>;
         if !(((*this).value_).is_null()) {
             std_expected_Obj_1__true___Obj_2__true__::constructor_10_2(
                 __return,
@@ -404,8 +404,8 @@ impl std_expected_Obj_1__true___Obj_2__true__ {
         __return: *mut std_expected_Obj_1__true___Obj_2__true__,
         f: RvalueRef<FnPtr<fn(*mut Obj_1__true_, RvalueRef<Obj_1__true_>)>>,
     ) {
-        let this = (this.as_ptr() as *mut std_expected_Obj_1__true___Obj_2__true__);
-        let f = (f.as_ptr() as *mut FnPtr<fn(*mut Obj_1__true_, RvalueRef<Obj_1__true_>)>);
+        let this = this.as_ptr() as *mut std_expected_Obj_1__true___Obj_2__true__;
+        let f = f.as_ptr() as *mut FnPtr<fn(*mut Obj_1__true_, RvalueRef<Obj_1__true_>)>;
         if !(((*this).value_).is_null()) {
             std_expected_Obj_1__true___Obj_2__true__::constructor_14_5(
                 __return,
@@ -417,7 +417,7 @@ impl std_expected_Obj_1__true___Obj_2__true__ {
         }
         std_expected_Obj_1__true___Obj_2__true__::constructor_12_4(
             __return,
-            (*libcc2rs::LazyStatic::get(&raw mut unexpect_20)),
+            *libcc2rs::LazyStatic::get(&raw mut unexpect_20),
             RvalueRef::bind(&mut (*(*this).error_)),
         );
         return;
@@ -426,10 +426,10 @@ impl std_expected_Obj_1__true___Obj_2__true__ {
         this: LvalueRef<Self>,
         value: LvalueRef<Obj_1__true_>,
     ) {
-        let this = (this.as_ptr() as *mut std_expected_Obj_1__true___Obj_2__true__);
-        let value = (value.as_ptr() as *mut Obj_1__true_);
+        let this = this.as_ptr() as *mut std_expected_Obj_1__true___Obj_2__true__;
+        let value = value.as_ptr() as *mut Obj_1__true_;
         if !(((*this).value_).is_null()) {
-            assign!((*(*this).value_) = (*value));
+            assign!((*(*this).value_) = *value);
             return;
         }
         ({
@@ -446,10 +446,10 @@ impl std_expected_Obj_1__true___Obj_2__true__ {
         this: LvalueRef<Self>,
         value: RvalueRef<Obj_1__true_>,
     ) {
-        let this = (this.as_ptr() as *mut std_expected_Obj_1__true___Obj_2__true__);
-        let value = (value.as_ptr() as *mut Obj_1__true_);
+        let this = this.as_ptr() as *mut std_expected_Obj_1__true___Obj_2__true__;
+        let value = value.as_ptr() as *mut Obj_1__true_;
         if !(((*this).value_).is_null()) {
-            assign!((*(*this).value_) = RvalueRef((*value)));
+            assign!((*(*this).value_) = RvalueRef(*value));
             return;
         }
         ({
@@ -466,10 +466,10 @@ impl std_expected_Obj_1__true___Obj_2__true__ {
         this: LvalueRef<Self>,
         error: LvalueRef<Obj_2__true_>,
     ) {
-        let this = (this.as_ptr() as *mut std_expected_Obj_1__true___Obj_2__true__);
-        let error = (error.as_ptr() as *mut Obj_2__true_);
+        let this = this.as_ptr() as *mut std_expected_Obj_1__true___Obj_2__true__;
+        let error = error.as_ptr() as *mut Obj_2__true_;
         if !(((*this).error_).is_null()) {
-            assign!((*(*this).error_) = (*error));
+            assign!((*(*this).error_) = *error);
             return;
         }
         ({
@@ -486,10 +486,10 @@ impl std_expected_Obj_1__true___Obj_2__true__ {
         this: LvalueRef<Self>,
         error: RvalueRef<Obj_2__true_>,
     ) {
-        let this = (this.as_ptr() as *mut std_expected_Obj_1__true___Obj_2__true__);
-        let error = (error.as_ptr() as *mut Obj_2__true_);
+        let this = this.as_ptr() as *mut std_expected_Obj_1__true___Obj_2__true__;
+        let error = error.as_ptr() as *mut Obj_2__true_;
         if !(((*this).error_).is_null()) {
-            assign!((*(*this).error_) = RvalueRef((*error)));
+            assign!((*(*this).error_) = RvalueRef(*error));
             return;
         }
         ({
@@ -505,7 +505,7 @@ impl std_expected_Obj_1__true___Obj_2__true__ {
 }
 impl Destructible for std_expected_Obj_1__true___Obj_2__true__ {
     unsafe fn destroy(this: LvalueRef<Self>) {
-        let this = (this.as_ptr() as *mut std_expected_Obj_1__true___Obj_2__true__);
+        let this = this.as_ptr() as *mut std_expected_Obj_1__true___Obj_2__true__;
         {
             let __p = (*this).value_;
             if !__p.is_null() {
@@ -527,9 +527,9 @@ impl CopyAssignable for std_expected_Obj_1__true___Obj_2__true__ {
         this: LvalueRef<Self>,
         other: LvalueRef<Const<std_expected_Obj_1__true___Obj_2__true__>>,
     ) -> LvalueRef<std_expected_Obj_1__true___Obj_2__true__> {
-        let this = (this.as_ptr() as *mut std_expected_Obj_1__true___Obj_2__true__);
-        let other = (other.as_ptr() as *const std_expected_Obj_1__true___Obj_2__true__);
-        if (((this).cast_const()) == (other)) {
+        let this = this.as_ptr() as *mut std_expected_Obj_1__true___Obj_2__true__;
+        let other = other.as_ptr() as *const std_expected_Obj_1__true___Obj_2__true__;
+        if ((this).cast_const()) == (other) {
             return LvalueRef::bind(&mut (*this));
         }
         if !(((*other).value_).is_null()) {
@@ -552,9 +552,9 @@ impl MoveAssignable for std_expected_Obj_1__true___Obj_2__true__ {
         other: RvalueRef<std_expected_Obj_1__true___Obj_2__true__>,
     ) -> LvalueRef<std_expected_Obj_1__true___Obj_2__true__> {
         let _noexcept = ::libcc2rs::NoExcept::new();
-        let this = (this.as_ptr() as *mut std_expected_Obj_1__true___Obj_2__true__);
-        let other = (other.as_ptr() as *mut std_expected_Obj_1__true___Obj_2__true__);
-        if ((this) == (other)) {
+        let this = this.as_ptr() as *mut std_expected_Obj_1__true___Obj_2__true__;
+        let other = other.as_ptr() as *mut std_expected_Obj_1__true___Obj_2__true__;
+        if (this) == (other) {
             return LvalueRef::bind(&mut (*this));
         }
         if !(((*other).value_).is_null()) {
@@ -573,10 +573,10 @@ impl MoveAssignable for std_expected_Obj_1__true___Obj_2__true__ {
 }
 impl std_expected_Obj_1__false___Obj_2__true__ {
     pub unsafe fn constructor_10_1(this: *mut Self, mut _a0: Tag<()>, args: RvalueRef<i32>) {
-        let args = (args.as_ptr() as *mut i32);
+        let args = args.as_ptr() as *mut i32;
         (&raw mut (*this).value_).write({
             let __p: *mut Obj_1__false_ = Box::leak(Box::new(<Obj_1__false_>::zero_init()));
-            Obj_1__false_::constructor_1(__p, (*args));
+            Obj_1__false_::constructor_1(__p, *args);
             __p
         });
         (&raw mut (*this).error_).write(std::ptr::null_mut());
@@ -588,7 +588,7 @@ impl std_expected_Obj_1__false___Obj_2__true__ {
         mut _a0: Tag<()>,
         args: LvalueRef<Obj_1__false_>,
     ) {
-        let args = (args.as_ptr() as *mut Obj_1__false_);
+        let args = args.as_ptr() as *mut Obj_1__false_;
         (&raw mut (*this).value_).write({
             let __p: *mut Obj_1__false_ = Box::leak(Box::new(<Obj_1__false_>::zero_init()));
             Obj_1__false_::constructor_2(__p, LvalueRef::bind(args));
@@ -599,11 +599,11 @@ impl std_expected_Obj_1__false___Obj_2__true__ {
 }
 impl std_expected_Obj_1__false___Obj_2__true__ {
     pub unsafe fn constructor_12_3(this: *mut Self, mut _a0: std_unexpect_t, args: RvalueRef<i32>) {
-        let args = (args.as_ptr() as *mut i32);
+        let args = args.as_ptr() as *mut i32;
         (&raw mut (*this).value_).write(std::ptr::null_mut());
         (&raw mut (*this).error_).write({
             let __p: *mut Obj_2__true_ = Box::leak(Box::new(<Obj_2__true_>::zero_init()));
-            Obj_2__true_::constructor_1(__p, (*args));
+            Obj_2__true_::constructor_1(__p, *args);
             __p
         });
     }
@@ -614,7 +614,7 @@ impl std_expected_Obj_1__false___Obj_2__true__ {
         mut _a0: std_unexpect_t,
         args: RvalueRef<Obj_2__true_>,
     ) {
-        let args = (args.as_ptr() as *mut Obj_2__true_);
+        let args = args.as_ptr() as *mut Obj_2__true_;
         (&raw mut (*this).value_).write(std::ptr::null_mut());
         (&raw mut (*this).error_).write({
             let __p: *mut Obj_2__true_ = Box::leak(Box::new(<Obj_2__true_>::zero_init()));
@@ -630,8 +630,8 @@ impl std_expected_Obj_1__false___Obj_2__true__ {
         f: RvalueRef<FnPtr<fn(*mut Obj_1__false_, RvalueRef<Obj_1__false_>)>>,
         args: RvalueRef<Obj_1__false_>,
     ) {
-        let f = (f.as_ptr() as *mut FnPtr<fn(*mut Obj_1__false_, RvalueRef<Obj_1__false_>)>);
-        let args = (args.as_ptr() as *mut Obj_1__false_);
+        let f = f.as_ptr() as *mut FnPtr<fn(*mut Obj_1__false_, RvalueRef<Obj_1__false_>)>;
+        let args = args.as_ptr() as *mut Obj_1__false_;
         (&raw mut (*this).value_).write({
             let __p: *mut Obj_1__false_ = Box::leak(Box::new(<Obj_1__false_>::zero_init()));
             __invoke_2(__p, RvalueRef::bind(f), RvalueRef::bind(args));
@@ -647,8 +647,8 @@ impl std_expected_Obj_1__false___Obj_2__true__ {
         f: RvalueRef<FnPtr<fn(*mut Obj_2__true_, LvalueRef<Const<Obj_2__true_>>)>>,
         error: LvalueRef<Obj_2__true_>,
     ) {
-        let f = (f.as_ptr() as *mut FnPtr<fn(*mut Obj_2__true_, LvalueRef<Const<Obj_2__true_>>)>);
-        let error = (error.as_ptr() as *mut Obj_2__true_);
+        let f = f.as_ptr() as *mut FnPtr<fn(*mut Obj_2__true_, LvalueRef<Const<Obj_2__true_>>)>;
+        let error = error.as_ptr() as *mut Obj_2__true_;
         (&raw mut (*this).value_).write(std::ptr::null_mut());
         (&raw mut (*this).error_).write({
             let __p: *mut Obj_2__true_ = Box::leak(Box::new(<Obj_2__true_>::zero_init()));
@@ -678,7 +678,7 @@ impl std_expected_Obj_1__false___Obj_2__true__ {
         this: *mut Self,
         other: LvalueRef<Const<std_expected_Obj_1__false___Obj_2__true__>>,
     ) {
-        let other = (other.as_ptr() as *const std_expected_Obj_1__false___Obj_2__true__);
+        let other = other.as_ptr() as *const std_expected_Obj_1__false___Obj_2__true__;
         (&raw mut (*this).value_).write(std::ptr::null_mut());
         (&raw mut (*this).error_).write(std::ptr::null_mut());
         if !(((*other).value_).is_null()) {
@@ -699,8 +699,8 @@ impl std_expected_Obj_1__false___Obj_2__true__ {
         this: LvalueRef<Self>,
         other: LvalueRef<std_expected_Obj_1__false___Obj_2__true__>,
     ) {
-        let this = (this.as_ptr() as *mut std_expected_Obj_1__false___Obj_2__true__);
-        let other = (other.as_ptr() as *mut std_expected_Obj_1__false___Obj_2__true__);
+        let this = this.as_ptr() as *mut std_expected_Obj_1__false___Obj_2__true__;
+        let other = other.as_ptr() as *mut std_expected_Obj_1__false___Obj_2__true__;
         if (!(((*this).value_).is_null())) && (!(((*other).value_).is_null())) {
             swap(
                 ((*this).value_).bind_lvalue(),
@@ -765,15 +765,15 @@ impl std_expected_Obj_1__false___Obj_2__true__ {
         }
     }
     pub unsafe fn operator_arrow_26(this: LvalueRef<Const<Self>>) -> *const Obj_1__false_ {
-        let this = (this.as_ptr() as *const std_expected_Obj_1__false___Obj_2__true__);
+        let this = this.as_ptr() as *const std_expected_Obj_1__false___Obj_2__true__;
         return ((*this).value_).cast_const();
     }
     pub unsafe fn to_bool(this: LvalueRef<Const<Self>>) -> bool {
-        let this = (this.as_ptr() as *const std_expected_Obj_1__false___Obj_2__true__);
+        let this = this.as_ptr() as *const std_expected_Obj_1__false___Obj_2__true__;
         return !(((*this).value_).is_null());
     }
     pub unsafe fn error_38(this: LvalueRef<Const<Self>>) -> LvalueRef<Const<Obj_2__true_>> {
-        let this = (this.as_ptr() as *const std_expected_Obj_1__false___Obj_2__true__);
+        let this = this.as_ptr() as *const std_expected_Obj_1__false___Obj_2__true__;
         return LvalueRef::bind(&(*(*this).error_));
     }
     pub unsafe fn transform_error_49_class__lambda_at_expected_exceptions_cpp_102_32_(
@@ -781,8 +781,8 @@ impl std_expected_Obj_1__false___Obj_2__true__ {
         __return: *mut std_expected_Obj_1__false___Obj_2__true__,
         f: RvalueRef<FnPtr<fn(*mut Obj_2__true_, LvalueRef<Const<Obj_2__true_>>)>>,
     ) {
-        let this = (this.as_ptr() as *mut std_expected_Obj_1__false___Obj_2__true__);
-        let f = (f.as_ptr() as *mut FnPtr<fn(*mut Obj_2__true_, LvalueRef<Const<Obj_2__true_>>)>);
+        let this = this.as_ptr() as *mut std_expected_Obj_1__false___Obj_2__true__;
+        let f = f.as_ptr() as *mut FnPtr<fn(*mut Obj_2__true_, LvalueRef<Const<Obj_2__true_>>)>;
         if !(((*this).value_).is_null()) {
             std_expected_Obj_1__false___Obj_2__true__::constructor_10_2(
                 __return,
@@ -804,8 +804,8 @@ impl std_expected_Obj_1__false___Obj_2__true__ {
         __return: *mut std_expected_Obj_1__false___Obj_2__true__,
         f: RvalueRef<FnPtr<fn(*mut Obj_1__false_, RvalueRef<Obj_1__false_>)>>,
     ) {
-        let this = (this.as_ptr() as *mut std_expected_Obj_1__false___Obj_2__true__);
-        let f = (f.as_ptr() as *mut FnPtr<fn(*mut Obj_1__false_, RvalueRef<Obj_1__false_>)>);
+        let this = this.as_ptr() as *mut std_expected_Obj_1__false___Obj_2__true__;
+        let f = f.as_ptr() as *mut FnPtr<fn(*mut Obj_1__false_, RvalueRef<Obj_1__false_>)>;
         if !(((*this).value_).is_null()) {
             std_expected_Obj_1__false___Obj_2__true__::constructor_14_5(
                 __return,
@@ -817,7 +817,7 @@ impl std_expected_Obj_1__false___Obj_2__true__ {
         }
         std_expected_Obj_1__false___Obj_2__true__::constructor_12_4(
             __return,
-            (*libcc2rs::LazyStatic::get(&raw mut unexpect_20)),
+            *libcc2rs::LazyStatic::get(&raw mut unexpect_20),
             RvalueRef::bind(&mut (*(*this).error_)),
         );
         return;
@@ -826,10 +826,10 @@ impl std_expected_Obj_1__false___Obj_2__true__ {
         this: LvalueRef<Self>,
         value: LvalueRef<Obj_1__false_>,
     ) {
-        let this = (this.as_ptr() as *mut std_expected_Obj_1__false___Obj_2__true__);
-        let value = (value.as_ptr() as *mut Obj_1__false_);
+        let this = this.as_ptr() as *mut std_expected_Obj_1__false___Obj_2__true__;
+        let value = value.as_ptr() as *mut Obj_1__false_;
         if !(((*this).value_).is_null()) {
-            assign!((*(*this).value_) = (*value));
+            assign!((*(*this).value_) = *value);
             return;
         }
         ({
@@ -846,10 +846,10 @@ impl std_expected_Obj_1__false___Obj_2__true__ {
         this: LvalueRef<Self>,
         value: RvalueRef<Obj_1__false_>,
     ) {
-        let this = (this.as_ptr() as *mut std_expected_Obj_1__false___Obj_2__true__);
-        let value = (value.as_ptr() as *mut Obj_1__false_);
+        let this = this.as_ptr() as *mut std_expected_Obj_1__false___Obj_2__true__;
+        let value = value.as_ptr() as *mut Obj_1__false_;
         if !(((*this).value_).is_null()) {
-            assign!((*(*this).value_) = RvalueRef((*value)));
+            assign!((*(*this).value_) = RvalueRef(*value));
             return;
         }
         ({
@@ -866,10 +866,10 @@ impl std_expected_Obj_1__false___Obj_2__true__ {
         this: LvalueRef<Self>,
         error: LvalueRef<Obj_2__true_>,
     ) {
-        let this = (this.as_ptr() as *mut std_expected_Obj_1__false___Obj_2__true__);
-        let error = (error.as_ptr() as *mut Obj_2__true_);
+        let this = this.as_ptr() as *mut std_expected_Obj_1__false___Obj_2__true__;
+        let error = error.as_ptr() as *mut Obj_2__true_;
         if !(((*this).error_).is_null()) {
-            assign!((*(*this).error_) = (*error));
+            assign!((*(*this).error_) = *error);
             return;
         }
         ({
@@ -886,10 +886,10 @@ impl std_expected_Obj_1__false___Obj_2__true__ {
         this: LvalueRef<Self>,
         error: RvalueRef<Obj_2__true_>,
     ) {
-        let this = (this.as_ptr() as *mut std_expected_Obj_1__false___Obj_2__true__);
-        let error = (error.as_ptr() as *mut Obj_2__true_);
+        let this = this.as_ptr() as *mut std_expected_Obj_1__false___Obj_2__true__;
+        let error = error.as_ptr() as *mut Obj_2__true_;
         if !(((*this).error_).is_null()) {
-            assign!((*(*this).error_) = RvalueRef((*error)));
+            assign!((*(*this).error_) = RvalueRef(*error));
             return;
         }
         ({
@@ -905,7 +905,7 @@ impl std_expected_Obj_1__false___Obj_2__true__ {
 }
 impl Destructible for std_expected_Obj_1__false___Obj_2__true__ {
     unsafe fn destroy(this: LvalueRef<Self>) {
-        let this = (this.as_ptr() as *mut std_expected_Obj_1__false___Obj_2__true__);
+        let this = this.as_ptr() as *mut std_expected_Obj_1__false___Obj_2__true__;
         {
             let __p = (*this).value_;
             if !__p.is_null() {
@@ -927,9 +927,9 @@ impl CopyAssignable for std_expected_Obj_1__false___Obj_2__true__ {
         this: LvalueRef<Self>,
         other: LvalueRef<Const<std_expected_Obj_1__false___Obj_2__true__>>,
     ) -> LvalueRef<std_expected_Obj_1__false___Obj_2__true__> {
-        let this = (this.as_ptr() as *mut std_expected_Obj_1__false___Obj_2__true__);
-        let other = (other.as_ptr() as *const std_expected_Obj_1__false___Obj_2__true__);
-        if (((this).cast_const()) == (other)) {
+        let this = this.as_ptr() as *mut std_expected_Obj_1__false___Obj_2__true__;
+        let other = other.as_ptr() as *const std_expected_Obj_1__false___Obj_2__true__;
+        if ((this).cast_const()) == (other) {
             return LvalueRef::bind(&mut (*this));
         }
         if !(((*other).value_).is_null()) {
@@ -951,9 +951,9 @@ impl MoveAssignable for std_expected_Obj_1__false___Obj_2__true__ {
         this: LvalueRef<Self>,
         other: RvalueRef<std_expected_Obj_1__false___Obj_2__true__>,
     ) -> LvalueRef<std_expected_Obj_1__false___Obj_2__true__> {
-        let this = (this.as_ptr() as *mut std_expected_Obj_1__false___Obj_2__true__);
-        let other = (other.as_ptr() as *mut std_expected_Obj_1__false___Obj_2__true__);
-        if ((this) == (other)) {
+        let this = this.as_ptr() as *mut std_expected_Obj_1__false___Obj_2__true__;
+        let other = other.as_ptr() as *mut std_expected_Obj_1__false___Obj_2__true__;
+        if (this) == (other) {
             return LvalueRef::bind(&mut (*this));
         }
         if !(((*other).value_).is_null()) {
@@ -972,10 +972,10 @@ impl MoveAssignable for std_expected_Obj_1__false___Obj_2__true__ {
 }
 impl std_expected_Obj_1__true___Obj_2__false__ {
     pub unsafe fn constructor_10_1(this: *mut Self, mut _a0: Tag<()>, args: RvalueRef<i32>) {
-        let args = (args.as_ptr() as *mut i32);
+        let args = args.as_ptr() as *mut i32;
         (&raw mut (*this).value_).write({
             let __p: *mut Obj_1__true_ = Box::leak(Box::new(<Obj_1__true_>::zero_init()));
-            Obj_1__true_::constructor_1(__p, (*args));
+            Obj_1__true_::constructor_1(__p, *args);
             __p
         });
         (&raw mut (*this).error_).write(std::ptr::null_mut());
@@ -987,7 +987,7 @@ impl std_expected_Obj_1__true___Obj_2__false__ {
         mut _a0: Tag<()>,
         args: LvalueRef<Obj_1__true_>,
     ) {
-        let args = (args.as_ptr() as *mut Obj_1__true_);
+        let args = args.as_ptr() as *mut Obj_1__true_;
         (&raw mut (*this).value_).write({
             let __p: *mut Obj_1__true_ = Box::leak(Box::new(<Obj_1__true_>::zero_init()));
             Obj_1__true_::constructor_2(__p, LvalueRef::bind(args));
@@ -998,11 +998,11 @@ impl std_expected_Obj_1__true___Obj_2__false__ {
 }
 impl std_expected_Obj_1__true___Obj_2__false__ {
     pub unsafe fn constructor_12_3(this: *mut Self, mut _a0: std_unexpect_t, args: RvalueRef<i32>) {
-        let args = (args.as_ptr() as *mut i32);
+        let args = args.as_ptr() as *mut i32;
         (&raw mut (*this).value_).write(std::ptr::null_mut());
         (&raw mut (*this).error_).write({
             let __p: *mut Obj_2__false_ = Box::leak(Box::new(<Obj_2__false_>::zero_init()));
-            Obj_2__false_::constructor_1(__p, (*args));
+            Obj_2__false_::constructor_1(__p, *args);
             __p
         });
     }
@@ -1013,7 +1013,7 @@ impl std_expected_Obj_1__true___Obj_2__false__ {
         mut _a0: std_unexpect_t,
         args: RvalueRef<Obj_2__false_>,
     ) {
-        let args = (args.as_ptr() as *mut Obj_2__false_);
+        let args = args.as_ptr() as *mut Obj_2__false_;
         (&raw mut (*this).value_).write(std::ptr::null_mut());
         (&raw mut (*this).error_).write({
             let __p: *mut Obj_2__false_ = Box::leak(Box::new(<Obj_2__false_>::zero_init()));
@@ -1029,8 +1029,8 @@ impl std_expected_Obj_1__true___Obj_2__false__ {
         f: RvalueRef<FnPtr<fn(*mut Obj_1__true_, RvalueRef<Obj_1__true_>)>>,
         args: RvalueRef<Obj_1__true_>,
     ) {
-        let f = (f.as_ptr() as *mut FnPtr<fn(*mut Obj_1__true_, RvalueRef<Obj_1__true_>)>);
-        let args = (args.as_ptr() as *mut Obj_1__true_);
+        let f = f.as_ptr() as *mut FnPtr<fn(*mut Obj_1__true_, RvalueRef<Obj_1__true_>)>;
+        let args = args.as_ptr() as *mut Obj_1__true_;
         (&raw mut (*this).value_).write({
             let __p: *mut Obj_1__true_ = Box::leak(Box::new(<Obj_1__true_>::zero_init()));
             __invoke_4(__p, RvalueRef::bind(f), RvalueRef::bind(args));
@@ -1046,8 +1046,8 @@ impl std_expected_Obj_1__true___Obj_2__false__ {
         f: RvalueRef<FnPtr<fn(*mut Obj_2__false_, LvalueRef<Const<Obj_2__false_>>)>>,
         error: LvalueRef<Obj_2__false_>,
     ) {
-        let f = (f.as_ptr() as *mut FnPtr<fn(*mut Obj_2__false_, LvalueRef<Const<Obj_2__false_>>)>);
-        let error = (error.as_ptr() as *mut Obj_2__false_);
+        let f = f.as_ptr() as *mut FnPtr<fn(*mut Obj_2__false_, LvalueRef<Const<Obj_2__false_>>)>;
+        let error = error.as_ptr() as *mut Obj_2__false_;
         (&raw mut (*this).value_).write(std::ptr::null_mut());
         (&raw mut (*this).error_).write({
             let __p: *mut Obj_2__false_ = Box::leak(Box::new(<Obj_2__false_>::zero_init()));
@@ -1077,7 +1077,7 @@ impl std_expected_Obj_1__true___Obj_2__false__ {
         this: *mut Self,
         other: LvalueRef<Const<std_expected_Obj_1__true___Obj_2__false__>>,
     ) {
-        let other = (other.as_ptr() as *const std_expected_Obj_1__true___Obj_2__false__);
+        let other = other.as_ptr() as *const std_expected_Obj_1__true___Obj_2__false__;
         (&raw mut (*this).value_).write(std::ptr::null_mut());
         (&raw mut (*this).error_).write(std::ptr::null_mut());
         if !(((*other).value_).is_null()) {
@@ -1098,8 +1098,8 @@ impl std_expected_Obj_1__true___Obj_2__false__ {
         this: LvalueRef<Self>,
         other: LvalueRef<std_expected_Obj_1__true___Obj_2__false__>,
     ) {
-        let this = (this.as_ptr() as *mut std_expected_Obj_1__true___Obj_2__false__);
-        let other = (other.as_ptr() as *mut std_expected_Obj_1__true___Obj_2__false__);
+        let this = this.as_ptr() as *mut std_expected_Obj_1__true___Obj_2__false__;
+        let other = other.as_ptr() as *mut std_expected_Obj_1__true___Obj_2__false__;
         if (!(((*this).value_).is_null())) && (!(((*other).value_).is_null())) {
             swap(
                 ((*this).value_).bind_lvalue(),
@@ -1164,15 +1164,15 @@ impl std_expected_Obj_1__true___Obj_2__false__ {
         }
     }
     pub unsafe fn operator_arrow_26(this: LvalueRef<Const<Self>>) -> *const Obj_1__true_ {
-        let this = (this.as_ptr() as *const std_expected_Obj_1__true___Obj_2__false__);
+        let this = this.as_ptr() as *const std_expected_Obj_1__true___Obj_2__false__;
         return ((*this).value_).cast_const();
     }
     pub unsafe fn to_bool(this: LvalueRef<Const<Self>>) -> bool {
-        let this = (this.as_ptr() as *const std_expected_Obj_1__true___Obj_2__false__);
+        let this = this.as_ptr() as *const std_expected_Obj_1__true___Obj_2__false__;
         return !(((*this).value_).is_null());
     }
     pub unsafe fn error_38(this: LvalueRef<Const<Self>>) -> LvalueRef<Const<Obj_2__false_>> {
-        let this = (this.as_ptr() as *const std_expected_Obj_1__true___Obj_2__false__);
+        let this = this.as_ptr() as *const std_expected_Obj_1__true___Obj_2__false__;
         return LvalueRef::bind(&(*(*this).error_));
     }
     pub unsafe fn transform_error_49_class__lambda_at_expected_exceptions_cpp_102_32_(
@@ -1180,8 +1180,8 @@ impl std_expected_Obj_1__true___Obj_2__false__ {
         __return: *mut std_expected_Obj_1__true___Obj_2__false__,
         f: RvalueRef<FnPtr<fn(*mut Obj_2__false_, LvalueRef<Const<Obj_2__false_>>)>>,
     ) {
-        let this = (this.as_ptr() as *mut std_expected_Obj_1__true___Obj_2__false__);
-        let f = (f.as_ptr() as *mut FnPtr<fn(*mut Obj_2__false_, LvalueRef<Const<Obj_2__false_>>)>);
+        let this = this.as_ptr() as *mut std_expected_Obj_1__true___Obj_2__false__;
+        let f = f.as_ptr() as *mut FnPtr<fn(*mut Obj_2__false_, LvalueRef<Const<Obj_2__false_>>)>;
         if !(((*this).value_).is_null()) {
             std_expected_Obj_1__true___Obj_2__false__::constructor_10_2(
                 __return,
@@ -1203,8 +1203,8 @@ impl std_expected_Obj_1__true___Obj_2__false__ {
         __return: *mut std_expected_Obj_1__true___Obj_2__false__,
         f: RvalueRef<FnPtr<fn(*mut Obj_1__true_, RvalueRef<Obj_1__true_>)>>,
     ) {
-        let this = (this.as_ptr() as *mut std_expected_Obj_1__true___Obj_2__false__);
-        let f = (f.as_ptr() as *mut FnPtr<fn(*mut Obj_1__true_, RvalueRef<Obj_1__true_>)>);
+        let this = this.as_ptr() as *mut std_expected_Obj_1__true___Obj_2__false__;
+        let f = f.as_ptr() as *mut FnPtr<fn(*mut Obj_1__true_, RvalueRef<Obj_1__true_>)>;
         if !(((*this).value_).is_null()) {
             std_expected_Obj_1__true___Obj_2__false__::constructor_14_5(
                 __return,
@@ -1216,7 +1216,7 @@ impl std_expected_Obj_1__true___Obj_2__false__ {
         }
         std_expected_Obj_1__true___Obj_2__false__::constructor_12_4(
             __return,
-            (*libcc2rs::LazyStatic::get(&raw mut unexpect_20)),
+            *libcc2rs::LazyStatic::get(&raw mut unexpect_20),
             RvalueRef::bind(&mut (*(*this).error_)),
         );
         return;
@@ -1225,10 +1225,10 @@ impl std_expected_Obj_1__true___Obj_2__false__ {
         this: LvalueRef<Self>,
         value: LvalueRef<Obj_1__true_>,
     ) {
-        let this = (this.as_ptr() as *mut std_expected_Obj_1__true___Obj_2__false__);
-        let value = (value.as_ptr() as *mut Obj_1__true_);
+        let this = this.as_ptr() as *mut std_expected_Obj_1__true___Obj_2__false__;
+        let value = value.as_ptr() as *mut Obj_1__true_;
         if !(((*this).value_).is_null()) {
-            assign!((*(*this).value_) = (*value));
+            assign!((*(*this).value_) = *value);
             return;
         }
         ({
@@ -1245,10 +1245,10 @@ impl std_expected_Obj_1__true___Obj_2__false__ {
         this: LvalueRef<Self>,
         value: RvalueRef<Obj_1__true_>,
     ) {
-        let this = (this.as_ptr() as *mut std_expected_Obj_1__true___Obj_2__false__);
-        let value = (value.as_ptr() as *mut Obj_1__true_);
+        let this = this.as_ptr() as *mut std_expected_Obj_1__true___Obj_2__false__;
+        let value = value.as_ptr() as *mut Obj_1__true_;
         if !(((*this).value_).is_null()) {
-            assign!((*(*this).value_) = RvalueRef((*value)));
+            assign!((*(*this).value_) = RvalueRef(*value));
             return;
         }
         ({
@@ -1265,10 +1265,10 @@ impl std_expected_Obj_1__true___Obj_2__false__ {
         this: LvalueRef<Self>,
         error: LvalueRef<Obj_2__false_>,
     ) {
-        let this = (this.as_ptr() as *mut std_expected_Obj_1__true___Obj_2__false__);
-        let error = (error.as_ptr() as *mut Obj_2__false_);
+        let this = this.as_ptr() as *mut std_expected_Obj_1__true___Obj_2__false__;
+        let error = error.as_ptr() as *mut Obj_2__false_;
         if !(((*this).error_).is_null()) {
-            assign!((*(*this).error_) = (*error));
+            assign!((*(*this).error_) = *error);
             return;
         }
         ({
@@ -1285,10 +1285,10 @@ impl std_expected_Obj_1__true___Obj_2__false__ {
         this: LvalueRef<Self>,
         error: RvalueRef<Obj_2__false_>,
     ) {
-        let this = (this.as_ptr() as *mut std_expected_Obj_1__true___Obj_2__false__);
-        let error = (error.as_ptr() as *mut Obj_2__false_);
+        let this = this.as_ptr() as *mut std_expected_Obj_1__true___Obj_2__false__;
+        let error = error.as_ptr() as *mut Obj_2__false_;
         if !(((*this).error_).is_null()) {
-            assign!((*(*this).error_) = RvalueRef((*error)));
+            assign!((*(*this).error_) = RvalueRef(*error));
             return;
         }
         ({
@@ -1304,7 +1304,7 @@ impl std_expected_Obj_1__true___Obj_2__false__ {
 }
 impl Destructible for std_expected_Obj_1__true___Obj_2__false__ {
     unsafe fn destroy(this: LvalueRef<Self>) {
-        let this = (this.as_ptr() as *mut std_expected_Obj_1__true___Obj_2__false__);
+        let this = this.as_ptr() as *mut std_expected_Obj_1__true___Obj_2__false__;
         {
             let __p = (*this).value_;
             if !__p.is_null() {
@@ -1326,9 +1326,9 @@ impl CopyAssignable for std_expected_Obj_1__true___Obj_2__false__ {
         this: LvalueRef<Self>,
         other: LvalueRef<Const<std_expected_Obj_1__true___Obj_2__false__>>,
     ) -> LvalueRef<std_expected_Obj_1__true___Obj_2__false__> {
-        let this = (this.as_ptr() as *mut std_expected_Obj_1__true___Obj_2__false__);
-        let other = (other.as_ptr() as *const std_expected_Obj_1__true___Obj_2__false__);
-        if (((this).cast_const()) == (other)) {
+        let this = this.as_ptr() as *mut std_expected_Obj_1__true___Obj_2__false__;
+        let other = other.as_ptr() as *const std_expected_Obj_1__true___Obj_2__false__;
+        if ((this).cast_const()) == (other) {
             return LvalueRef::bind(&mut (*this));
         }
         if !(((*other).value_).is_null()) {
@@ -1350,9 +1350,9 @@ impl MoveAssignable for std_expected_Obj_1__true___Obj_2__false__ {
         this: LvalueRef<Self>,
         other: RvalueRef<std_expected_Obj_1__true___Obj_2__false__>,
     ) -> LvalueRef<std_expected_Obj_1__true___Obj_2__false__> {
-        let this = (this.as_ptr() as *mut std_expected_Obj_1__true___Obj_2__false__);
-        let other = (other.as_ptr() as *mut std_expected_Obj_1__true___Obj_2__false__);
-        if ((this) == (other)) {
+        let this = this.as_ptr() as *mut std_expected_Obj_1__true___Obj_2__false__;
+        let other = other.as_ptr() as *mut std_expected_Obj_1__true___Obj_2__false__;
+        if (this) == (other) {
             return LvalueRef::bind(&mut (*this));
         }
         if !(((*other).value_).is_null()) {
@@ -1393,14 +1393,14 @@ pub unsafe fn cpp2rust_reinit_expected_21(
     from: LvalueRef<*mut Obj_2__true_>,
     arg: LvalueRef<Obj_1__true_>,
 ) {
-    let to = (to.as_ptr() as *mut *mut Obj_1__true_);
-    let from = (from.as_ptr() as *mut *mut Obj_2__true_);
-    let arg = (arg.as_ptr() as *mut Obj_1__true_);
+    let to = to.as_ptr() as *mut *mut Obj_1__true_;
+    let from = from.as_ptr() as *mut *mut Obj_2__true_;
+    let arg = arg.as_ptr() as *mut Obj_1__true_;
     {
         {
             object!(object, Obj_1__true_::constructor_2(LvalueRef::bind(arg)));
             {
-                let __p = (*from);
+                let __p = *from;
                 if !__p.is_null() {
                     Destructible::destroy(ReferenceBinding::bind_lvalue(__p));
                     ::std::mem::drop(Box::from_raw(__p))
@@ -1420,14 +1420,14 @@ pub unsafe fn cpp2rust_reinit_expected_23(
     from: LvalueRef<*mut Obj_1__true_>,
     arg: LvalueRef<Obj_2__true_>,
 ) {
-    let to = (to.as_ptr() as *mut *mut Obj_2__true_);
-    let from = (from.as_ptr() as *mut *mut Obj_1__true_);
-    let arg = (arg.as_ptr() as *mut Obj_2__true_);
+    let to = to.as_ptr() as *mut *mut Obj_2__true_;
+    let from = from.as_ptr() as *mut *mut Obj_1__true_;
+    let arg = arg.as_ptr() as *mut Obj_2__true_;
     {
         {
             object!(object, Obj_2__true_::constructor_2(LvalueRef::bind(arg)));
             {
-                let __p = (*from);
+                let __p = *from;
                 if !__p.is_null() {
                     Destructible::destroy(ReferenceBinding::bind_lvalue(__p));
                     ::std::mem::drop(Box::from_raw(__p))
@@ -1447,12 +1447,12 @@ pub unsafe fn cpp2rust_reinit_expected_22(
     from: LvalueRef<*mut Obj_2__true_>,
     arg: RvalueRef<Obj_1__true_>,
 ) {
-    let to = (to.as_ptr() as *mut *mut Obj_1__true_);
-    let from = (from.as_ptr() as *mut *mut Obj_2__true_);
-    let arg = (arg.as_ptr() as *mut Obj_1__true_);
+    let to = to.as_ptr() as *mut *mut Obj_1__true_;
+    let from = from.as_ptr() as *mut *mut Obj_2__true_;
+    let arg = arg.as_ptr() as *mut Obj_1__true_;
     {
         {
-            let __p = (*from);
+            let __p = *from;
             if !__p.is_null() {
                 Destructible::destroy(ReferenceBinding::bind_lvalue(__p));
                 ::std::mem::drop(Box::from_raw(__p))
@@ -1471,12 +1471,12 @@ pub unsafe fn cpp2rust_reinit_expected_24(
     from: LvalueRef<*mut Obj_1__true_>,
     arg: RvalueRef<Obj_2__true_>,
 ) {
-    let to = (to.as_ptr() as *mut *mut Obj_2__true_);
-    let from = (from.as_ptr() as *mut *mut Obj_1__true_);
-    let arg = (arg.as_ptr() as *mut Obj_2__true_);
+    let to = to.as_ptr() as *mut *mut Obj_2__true_;
+    let from = from.as_ptr() as *mut *mut Obj_1__true_;
+    let arg = arg.as_ptr() as *mut Obj_2__true_;
     {
         {
-            let __p = (*from);
+            let __p = *from;
             if !__p.is_null() {
                 Destructible::destroy(ReferenceBinding::bind_lvalue(__p));
                 ::std::mem::drop(Box::from_raw(__p))
@@ -1495,9 +1495,9 @@ pub unsafe fn cpp2rust_reinit_expected_34(
     from: LvalueRef<*mut Obj_2__true_>,
     arg: LvalueRef<Obj_1__false_>,
 ) {
-    let to = (to.as_ptr() as *mut *mut Obj_1__false_);
-    let from = (from.as_ptr() as *mut *mut Obj_2__true_);
-    let arg = (arg.as_ptr() as *mut Obj_1__false_);
+    let to = to.as_ptr() as *mut *mut Obj_1__false_;
+    let from = from.as_ptr() as *mut *mut Obj_2__true_;
+    let arg = arg.as_ptr() as *mut Obj_1__false_;
     {
         {
             object!(
@@ -1505,7 +1505,7 @@ pub unsafe fn cpp2rust_reinit_expected_34(
                 Obj_2__true_::constructor_3(RvalueRef::bind(&mut (*(*from))))
             );
             {
-                let __p = (*from);
+                let __p = *from;
                 if !__p.is_null() {
                     Destructible::destroy(ReferenceBinding::bind_lvalue(__p));
                     ::std::mem::drop(Box::from_raw(__p))
@@ -1540,14 +1540,14 @@ pub unsafe fn cpp2rust_reinit_expected_36(
     from: LvalueRef<*mut Obj_1__false_>,
     arg: LvalueRef<Obj_2__true_>,
 ) {
-    let to = (to.as_ptr() as *mut *mut Obj_2__true_);
-    let from = (from.as_ptr() as *mut *mut Obj_1__false_);
-    let arg = (arg.as_ptr() as *mut Obj_2__true_);
+    let to = to.as_ptr() as *mut *mut Obj_2__true_;
+    let from = from.as_ptr() as *mut *mut Obj_1__false_;
+    let arg = arg.as_ptr() as *mut Obj_2__true_;
     {
         {
             object!(object, Obj_2__true_::constructor_2(LvalueRef::bind(arg)));
             {
-                let __p = (*from);
+                let __p = *from;
                 if !__p.is_null() {
                     Destructible::destroy(ReferenceBinding::bind_lvalue(__p));
                     ::std::mem::drop(Box::from_raw(__p))
@@ -1567,9 +1567,9 @@ pub unsafe fn cpp2rust_reinit_expected_35(
     from: LvalueRef<*mut Obj_2__true_>,
     arg: RvalueRef<Obj_1__false_>,
 ) {
-    let to = (to.as_ptr() as *mut *mut Obj_1__false_);
-    let from = (from.as_ptr() as *mut *mut Obj_2__true_);
-    let arg = (arg.as_ptr() as *mut Obj_1__false_);
+    let to = to.as_ptr() as *mut *mut Obj_1__false_;
+    let from = from.as_ptr() as *mut *mut Obj_2__true_;
+    let arg = arg.as_ptr() as *mut Obj_1__false_;
     {
         {
             object!(
@@ -1577,7 +1577,7 @@ pub unsafe fn cpp2rust_reinit_expected_35(
                 Obj_2__true_::constructor_3(RvalueRef::bind(&mut (*(*from))))
             );
             {
-                let __p = (*from);
+                let __p = *from;
                 if !__p.is_null() {
                     Destructible::destroy(ReferenceBinding::bind_lvalue(__p));
                     ::std::mem::drop(Box::from_raw(__p))
@@ -1612,12 +1612,12 @@ pub unsafe fn cpp2rust_reinit_expected_37(
     from: LvalueRef<*mut Obj_1__false_>,
     arg: RvalueRef<Obj_2__true_>,
 ) {
-    let to = (to.as_ptr() as *mut *mut Obj_2__true_);
-    let from = (from.as_ptr() as *mut *mut Obj_1__false_);
-    let arg = (arg.as_ptr() as *mut Obj_2__true_);
+    let to = to.as_ptr() as *mut *mut Obj_2__true_;
+    let from = from.as_ptr() as *mut *mut Obj_1__false_;
+    let arg = arg.as_ptr() as *mut Obj_2__true_;
     {
         {
-            let __p = (*from);
+            let __p = *from;
             if !__p.is_null() {
                 Destructible::destroy(ReferenceBinding::bind_lvalue(__p));
                 ::std::mem::drop(Box::from_raw(__p))
@@ -1636,14 +1636,14 @@ pub unsafe fn cpp2rust_reinit_expected_47(
     from: LvalueRef<*mut Obj_2__false_>,
     arg: LvalueRef<Obj_1__true_>,
 ) {
-    let to = (to.as_ptr() as *mut *mut Obj_1__true_);
-    let from = (from.as_ptr() as *mut *mut Obj_2__false_);
-    let arg = (arg.as_ptr() as *mut Obj_1__true_);
+    let to = to.as_ptr() as *mut *mut Obj_1__true_;
+    let from = from.as_ptr() as *mut *mut Obj_2__false_;
+    let arg = arg.as_ptr() as *mut Obj_1__true_;
     {
         {
             object!(object, Obj_1__true_::constructor_2(LvalueRef::bind(arg)));
             {
-                let __p = (*from);
+                let __p = *from;
                 if !__p.is_null() {
                     Destructible::destroy(ReferenceBinding::bind_lvalue(__p));
                     ::std::mem::drop(Box::from_raw(__p))
@@ -1663,9 +1663,9 @@ pub unsafe fn cpp2rust_reinit_expected_49(
     from: LvalueRef<*mut Obj_1__true_>,
     arg: LvalueRef<Obj_2__false_>,
 ) {
-    let to = (to.as_ptr() as *mut *mut Obj_2__false_);
-    let from = (from.as_ptr() as *mut *mut Obj_1__true_);
-    let arg = (arg.as_ptr() as *mut Obj_2__false_);
+    let to = to.as_ptr() as *mut *mut Obj_2__false_;
+    let from = from.as_ptr() as *mut *mut Obj_1__true_;
+    let arg = arg.as_ptr() as *mut Obj_2__false_;
     {
         {
             object!(
@@ -1673,7 +1673,7 @@ pub unsafe fn cpp2rust_reinit_expected_49(
                 Obj_1__true_::constructor_3(RvalueRef::bind(&mut (*(*from))))
             );
             {
-                let __p = (*from);
+                let __p = *from;
                 if !__p.is_null() {
                     Destructible::destroy(ReferenceBinding::bind_lvalue(__p));
                     ::std::mem::drop(Box::from_raw(__p))
@@ -1708,12 +1708,12 @@ pub unsafe fn cpp2rust_reinit_expected_48(
     from: LvalueRef<*mut Obj_2__false_>,
     arg: RvalueRef<Obj_1__true_>,
 ) {
-    let to = (to.as_ptr() as *mut *mut Obj_1__true_);
-    let from = (from.as_ptr() as *mut *mut Obj_2__false_);
-    let arg = (arg.as_ptr() as *mut Obj_1__true_);
+    let to = to.as_ptr() as *mut *mut Obj_1__true_;
+    let from = from.as_ptr() as *mut *mut Obj_2__false_;
+    let arg = arg.as_ptr() as *mut Obj_1__true_;
     {
         {
-            let __p = (*from);
+            let __p = *from;
             if !__p.is_null() {
                 Destructible::destroy(ReferenceBinding::bind_lvalue(__p));
                 ::std::mem::drop(Box::from_raw(__p))
@@ -1732,9 +1732,9 @@ pub unsafe fn cpp2rust_reinit_expected_50(
     from: LvalueRef<*mut Obj_1__true_>,
     arg: RvalueRef<Obj_2__false_>,
 ) {
-    let to = (to.as_ptr() as *mut *mut Obj_2__false_);
-    let from = (from.as_ptr() as *mut *mut Obj_1__true_);
-    let arg = (arg.as_ptr() as *mut Obj_2__false_);
+    let to = to.as_ptr() as *mut *mut Obj_2__false_;
+    let from = from.as_ptr() as *mut *mut Obj_1__true_;
+    let arg = arg.as_ptr() as *mut Obj_2__false_;
     {
         {
             object!(
@@ -1742,7 +1742,7 @@ pub unsafe fn cpp2rust_reinit_expected_50(
                 Obj_1__true_::constructor_3(RvalueRef::bind(&mut (*(*from))))
             );
             {
-                let __p = (*from);
+                let __p = *from;
                 if !__p.is_null() {
                     Destructible::destroy(ReferenceBinding::bind_lvalue(__p));
                     ::std::mem::drop(Box::from_raw(__p))
@@ -1821,7 +1821,7 @@ impl std_runtime_error {
     const __VTABLE_0: std_exception_VTable = std_exception_VTable {
         __type: TypeInfo::of::<std_runtime_error>(c"St13runtime_error"),
         __cast: |__this, __type| unsafe {
-            let __p = (derived_ptr!(__this, std_runtime_error, __base) as *mut std_runtime_error);
+            let __p = derived_ptr!(__this, std_runtime_error, __base) as *mut std_runtime_error;
             if __type == ::std::any::TypeId::of::<()>() {
                 return __p.cast();
             }
@@ -1834,49 +1834,47 @@ impl std_runtime_error {
             ::core::ptr::null_mut()
         },
         __delete: |__this| unsafe {
-            let __p = (derived_ptr!(__this, std_runtime_error, __base) as *mut std_runtime_error);
+            let __p = derived_ptr!(__this, std_runtime_error, __base) as *mut std_runtime_error;
             Destructible::destroy(ReferenceBinding::bind_lvalue(__p));
             ::std::mem::drop(Box::from_raw(__p));
         },
         __destroy: |__this| unsafe {
-            let __p = (derived_ptr!(__this, std_runtime_error, __base) as *mut std_runtime_error);
+            let __p = derived_ptr!(__this, std_runtime_error, __base) as *mut std_runtime_error;
             Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
         },
         what: |__this| unsafe {
-            std_runtime_error::what(LvalueRef::bind(
-                (derived_ptr!(
-                    (__this.as_ptr() as *const std_exception),
-                    std_runtime_error,
-                    __base
-                ) as *const std_runtime_error),
-            ))
+            std_runtime_error::what(LvalueRef::bind(derived_ptr!(
+                __this.as_ptr() as *const std_exception,
+                std_runtime_error,
+                __base
+            ) as *const std_runtime_error))
         },
     };
     pub unsafe fn what_virtual(this: LvalueRef<Const<std_runtime_error>>) -> *const libc::c_char {
-        std_exception::what_virtual(LvalueRef::bind(
-            (base_ptr!((this.as_ptr() as *const std_runtime_error), __base)
-                as *const std_exception),
-        ))
+        std_exception::what_virtual(LvalueRef::bind(base_ptr!(
+            this.as_ptr() as *const std_runtime_error,
+            __base
+        ) as *const std_exception))
     }
 }
 impl std_runtime_error {
     unsafe fn delete_virtual(__p: *mut std_runtime_error) {
-        let __p = (base_ptr!(__p, __base) as *mut std_exception);
+        let __p = base_ptr!(__p, __base) as *mut std_exception;
         let __f = (*__p).__vptr.get().__delete;
         __f(__p);
     }
 }
 impl std_runtime_error {
     unsafe fn destroy_virtual(this: LvalueRef<std_runtime_error>) {
-        let __p = (this.as_ptr() as *mut std_runtime_error);
-        let __p = (base_ptr!(__p, __base) as *mut std_exception);
+        let __p = this.as_ptr() as *mut std_runtime_error;
+        let __p = base_ptr!(__p, __base) as *mut std_exception;
         let __f = (*__p).__vptr.get().__destroy;
         __f(__p);
     }
 }
 impl std_runtime_error {
     pub unsafe fn constructor_1(this: *mut Self, what: LvalueRef<Const<Vec<libc::c_char>>>) {
-        let what = (what.as_ptr() as *const Vec<libc::c_char>);
+        let what = what.as_ptr() as *const Vec<libc::c_char>;
         std_exception::constructor_1(&raw mut (*this).__base);
         let _unwind = ::libcc2rs::UnwindGuard::new({
             let this = this.clone();
@@ -1904,7 +1902,7 @@ impl std_runtime_error {
         (&raw mut (*this).__base.__vptr).write(VPtr::new(&std_runtime_error::__VTABLE_0));
         (&raw mut (*this).__what).write(
             std::slice::from_raw_parts(
-                (what),
+                what,
                 (0..).take_while(|&i| *(what).add(i) != 0).count() + 1,
             )
             .to_vec(),
@@ -1917,11 +1915,11 @@ impl std_runtime_error {
         });
     }
     pub unsafe fn what(this: LvalueRef<Const<Self>>) -> *const libc::c_char {
-        let this = (this.as_ptr() as *const std_runtime_error);
+        let this = this.as_ptr() as *const std_runtime_error;
         return ((*this).__what).as_ptr();
     }
     pub unsafe fn constructor_4(this: *mut Self, _a0: LvalueRef<Const<std_runtime_error>>) {
-        let _a0 = (_a0.as_ptr() as *const std_runtime_error);
+        let _a0 = _a0.as_ptr() as *const std_runtime_error;
         std_exception::constructor_2(&raw mut (*this).__base, LvalueRef::bind(&(*_a0).__base));
         let _unwind = ::libcc2rs::UnwindGuard::new({
             let this = this.clone();
@@ -1939,7 +1937,7 @@ impl std_runtime_error {
         });
     }
     pub unsafe fn constructor_5(this: *mut Self, _a0: RvalueRef<std_runtime_error>) {
-        let _a0 = (_a0.as_ptr() as *mut std_runtime_error);
+        let _a0 = _a0.as_ptr() as *mut std_runtime_error;
         std_exception::constructor_2(&raw mut (*this).__base, LvalueRef::bind(&mut (*_a0).__base));
         let _unwind = ::libcc2rs::UnwindGuard::new({
             let this = this.clone();
@@ -1948,7 +1946,7 @@ impl std_runtime_error {
             }
         });
         (&raw mut (*this).__base.__vptr).write(VPtr::new(&std_runtime_error::__VTABLE_0));
-        (&raw mut (*this).__what).write(std::mem::replace((&mut (*_a0).__what), vec![0]));
+        (&raw mut (*this).__what).write(std::mem::replace(&mut (*_a0).__what, vec![0]));
         let _unwind = ::libcc2rs::UnwindGuard::new({
             let this = this.clone();
             move || {
@@ -1973,7 +1971,7 @@ impl Obj_1__true_ {
             {
                 {
                     {
-                        (*libcc2rs::cout_unsafe()).put((1));
+                        (*libcc2rs::cout_unsafe()).put(1);
                     };
                     {
                         (*libcc2rs::cout_unsafe()).put_str(
@@ -1983,7 +1981,7 @@ impl Obj_1__true_ {
                     }
                 };
                 {
-                    (*libcc2rs::cout_unsafe()).put(((*this).v));
+                    (*libcc2rs::cout_unsafe()).put((*this).v);
                 }
             };
             {
@@ -1994,9 +1992,9 @@ impl Obj_1__true_ {
         };
     }
     pub unsafe fn constructor_2(this: *mut Self, o: LvalueRef<Const<Obj_1__true_>>) {
-        let o = (o.as_ptr() as *const Obj_1__true_);
+        let o = o.as_ptr() as *const Obj_1__true_;
         (&raw mut (*this).v).write((*o).v);
-        if ((*(*libcc2rs::LazyStatic::get(&raw mut budget_52)).prefix_dec()) < (0)) {
+        if (*(*libcc2rs::LazyStatic::get(&raw mut budget_52)).prefix_dec()) < (0) {
             ::libcc2rs::throw_unsafe(
                 {
                     let __p: *mut std_runtime_error =
@@ -2008,7 +2006,7 @@ impl Obj_1__true_ {
                 [
                     ("St13runtime_error", |__p| Box::new(__p)),
                     ("St9exception", |__p| {
-                        Box::new((base_ptr!(__p, __base) as *mut std_exception))
+                        Box::new(base_ptr!(__p, __base) as *mut std_exception)
                     }),
                 ],
             );
@@ -2017,7 +2015,7 @@ impl Obj_1__true_ {
             {
                 {
                     {
-                        (*libcc2rs::cout_unsafe()).put((1));
+                        (*libcc2rs::cout_unsafe()).put(1);
                     };
                     {
                         (*libcc2rs::cout_unsafe()).put_str(
@@ -2027,7 +2025,7 @@ impl Obj_1__true_ {
                     }
                 };
                 {
-                    (*libcc2rs::cout_unsafe()).put(((*this).v));
+                    (*libcc2rs::cout_unsafe()).put((*this).v);
                 }
             };
             {
@@ -2039,7 +2037,7 @@ impl Obj_1__true_ {
     }
     pub unsafe fn constructor_3(this: *mut Self, o: RvalueRef<Obj_1__true_>) {
         let _noexcept = ::libcc2rs::NoExcept::new();
-        let o = (o.as_ptr() as *mut Obj_1__true_);
+        let o = o.as_ptr() as *mut Obj_1__true_;
         (&raw mut (*this).v).write((*o).v);
         {}
         (*o).v = 0;
@@ -2047,7 +2045,7 @@ impl Obj_1__true_ {
             {
                 {
                     {
-                        (*libcc2rs::cout_unsafe()).put((1));
+                        (*libcc2rs::cout_unsafe()).put(1);
                     };
                     {
                         (*libcc2rs::cout_unsafe()).put_str(
@@ -2057,7 +2055,7 @@ impl Obj_1__true_ {
                     }
                 };
                 {
-                    (*libcc2rs::cout_unsafe()).put(((*this).v));
+                    (*libcc2rs::cout_unsafe()).put((*this).v);
                 }
             };
             {
@@ -2073,14 +2071,14 @@ impl CopyAssignable for Obj_1__true_ {
         this: LvalueRef<Self>,
         o: LvalueRef<Const<Obj_1__true_>>,
     ) -> LvalueRef<Obj_1__true_> {
-        let this = (this.as_ptr() as *mut Obj_1__true_);
-        let o = (o.as_ptr() as *const Obj_1__true_);
+        let this = this.as_ptr() as *mut Obj_1__true_;
+        let o = o.as_ptr() as *const Obj_1__true_;
         (*this).v = (*o).v;
         {
             {
                 {
                     {
-                        (*libcc2rs::cout_unsafe()).put((1));
+                        (*libcc2rs::cout_unsafe()).put(1);
                     };
                     {
                         (*libcc2rs::cout_unsafe()).put_str(
@@ -2090,7 +2088,7 @@ impl CopyAssignable for Obj_1__true_ {
                     }
                 };
                 {
-                    (*libcc2rs::cout_unsafe()).put(((*this).v));
+                    (*libcc2rs::cout_unsafe()).put((*this).v);
                 }
             };
             {
@@ -2108,15 +2106,15 @@ impl MoveAssignable for Obj_1__true_ {
         o: RvalueRef<Obj_1__true_>,
     ) -> LvalueRef<Obj_1__true_> {
         let _noexcept = ::libcc2rs::NoExcept::new();
-        let this = (this.as_ptr() as *mut Obj_1__true_);
-        let o = (o.as_ptr() as *mut Obj_1__true_);
+        let this = this.as_ptr() as *mut Obj_1__true_;
+        let o = o.as_ptr() as *mut Obj_1__true_;
         (*this).v = (*o).v;
         (*o).v = 0;
         {
             {
                 {
                     {
-                        (*libcc2rs::cout_unsafe()).put((1));
+                        (*libcc2rs::cout_unsafe()).put(1);
                     };
                     {
                         (*libcc2rs::cout_unsafe()).put_str(
@@ -2126,7 +2124,7 @@ impl MoveAssignable for Obj_1__true_ {
                     }
                 };
                 {
-                    (*libcc2rs::cout_unsafe()).put(((*this).v));
+                    (*libcc2rs::cout_unsafe()).put((*this).v);
                 }
             };
             {
@@ -2141,12 +2139,12 @@ impl MoveAssignable for Obj_1__true_ {
 impl Destructible for Obj_1__true_ {
     unsafe fn destroy(this: LvalueRef<Self>) {
         let _noexcept = ::libcc2rs::NoExcept::new();
-        let this = (this.as_ptr() as *mut Obj_1__true_);
+        let this = this.as_ptr() as *mut Obj_1__true_;
         {
             {
                 {
                     {
-                        (*libcc2rs::cout_unsafe()).put((1));
+                        (*libcc2rs::cout_unsafe()).put(1);
                     };
                     {
                         (*libcc2rs::cout_unsafe()).put_str(
@@ -2156,7 +2154,7 @@ impl Destructible for Obj_1__true_ {
                     }
                 };
                 {
-                    (*libcc2rs::cout_unsafe()).put(((*this).v));
+                    (*libcc2rs::cout_unsafe()).put((*this).v);
                 }
             };
             {
@@ -2182,7 +2180,7 @@ impl Obj_2__true_ {
             {
                 {
                     {
-                        (*libcc2rs::cout_unsafe()).put((2));
+                        (*libcc2rs::cout_unsafe()).put(2);
                     };
                     {
                         (*libcc2rs::cout_unsafe()).put_str(
@@ -2192,7 +2190,7 @@ impl Obj_2__true_ {
                     }
                 };
                 {
-                    (*libcc2rs::cout_unsafe()).put(((*this).v));
+                    (*libcc2rs::cout_unsafe()).put((*this).v);
                 }
             };
             {
@@ -2203,9 +2201,9 @@ impl Obj_2__true_ {
         };
     }
     pub unsafe fn constructor_2(this: *mut Self, o: LvalueRef<Const<Obj_2__true_>>) {
-        let o = (o.as_ptr() as *const Obj_2__true_);
+        let o = o.as_ptr() as *const Obj_2__true_;
         (&raw mut (*this).v).write((*o).v);
-        if ((*(*libcc2rs::LazyStatic::get(&raw mut budget_52)).prefix_dec()) < (0)) {
+        if (*(*libcc2rs::LazyStatic::get(&raw mut budget_52)).prefix_dec()) < (0) {
             ::libcc2rs::throw_unsafe(
                 {
                     let __p: *mut std_runtime_error =
@@ -2217,7 +2215,7 @@ impl Obj_2__true_ {
                 [
                     ("St13runtime_error", |__p| Box::new(__p)),
                     ("St9exception", |__p| {
-                        Box::new((base_ptr!(__p, __base) as *mut std_exception))
+                        Box::new(base_ptr!(__p, __base) as *mut std_exception)
                     }),
                 ],
             );
@@ -2226,7 +2224,7 @@ impl Obj_2__true_ {
             {
                 {
                     {
-                        (*libcc2rs::cout_unsafe()).put((2));
+                        (*libcc2rs::cout_unsafe()).put(2);
                     };
                     {
                         (*libcc2rs::cout_unsafe()).put_str(
@@ -2236,7 +2234,7 @@ impl Obj_2__true_ {
                     }
                 };
                 {
-                    (*libcc2rs::cout_unsafe()).put(((*this).v));
+                    (*libcc2rs::cout_unsafe()).put((*this).v);
                 }
             };
             {
@@ -2248,7 +2246,7 @@ impl Obj_2__true_ {
     }
     pub unsafe fn constructor_3(this: *mut Self, o: RvalueRef<Obj_2__true_>) {
         let _noexcept = ::libcc2rs::NoExcept::new();
-        let o = (o.as_ptr() as *mut Obj_2__true_);
+        let o = o.as_ptr() as *mut Obj_2__true_;
         (&raw mut (*this).v).write((*o).v);
         {}
         (*o).v = 0;
@@ -2256,7 +2254,7 @@ impl Obj_2__true_ {
             {
                 {
                     {
-                        (*libcc2rs::cout_unsafe()).put((2));
+                        (*libcc2rs::cout_unsafe()).put(2);
                     };
                     {
                         (*libcc2rs::cout_unsafe()).put_str(
@@ -2266,7 +2264,7 @@ impl Obj_2__true_ {
                     }
                 };
                 {
-                    (*libcc2rs::cout_unsafe()).put(((*this).v));
+                    (*libcc2rs::cout_unsafe()).put((*this).v);
                 }
             };
             {
@@ -2282,14 +2280,14 @@ impl CopyAssignable for Obj_2__true_ {
         this: LvalueRef<Self>,
         o: LvalueRef<Const<Obj_2__true_>>,
     ) -> LvalueRef<Obj_2__true_> {
-        let this = (this.as_ptr() as *mut Obj_2__true_);
-        let o = (o.as_ptr() as *const Obj_2__true_);
+        let this = this.as_ptr() as *mut Obj_2__true_;
+        let o = o.as_ptr() as *const Obj_2__true_;
         (*this).v = (*o).v;
         {
             {
                 {
                     {
-                        (*libcc2rs::cout_unsafe()).put((2));
+                        (*libcc2rs::cout_unsafe()).put(2);
                     };
                     {
                         (*libcc2rs::cout_unsafe()).put_str(
@@ -2299,7 +2297,7 @@ impl CopyAssignable for Obj_2__true_ {
                     }
                 };
                 {
-                    (*libcc2rs::cout_unsafe()).put(((*this).v));
+                    (*libcc2rs::cout_unsafe()).put((*this).v);
                 }
             };
             {
@@ -2317,15 +2315,15 @@ impl MoveAssignable for Obj_2__true_ {
         o: RvalueRef<Obj_2__true_>,
     ) -> LvalueRef<Obj_2__true_> {
         let _noexcept = ::libcc2rs::NoExcept::new();
-        let this = (this.as_ptr() as *mut Obj_2__true_);
-        let o = (o.as_ptr() as *mut Obj_2__true_);
+        let this = this.as_ptr() as *mut Obj_2__true_;
+        let o = o.as_ptr() as *mut Obj_2__true_;
         (*this).v = (*o).v;
         (*o).v = 0;
         {
             {
                 {
                     {
-                        (*libcc2rs::cout_unsafe()).put((2));
+                        (*libcc2rs::cout_unsafe()).put(2);
                     };
                     {
                         (*libcc2rs::cout_unsafe()).put_str(
@@ -2335,7 +2333,7 @@ impl MoveAssignable for Obj_2__true_ {
                     }
                 };
                 {
-                    (*libcc2rs::cout_unsafe()).put(((*this).v));
+                    (*libcc2rs::cout_unsafe()).put((*this).v);
                 }
             };
             {
@@ -2350,12 +2348,12 @@ impl MoveAssignable for Obj_2__true_ {
 impl Destructible for Obj_2__true_ {
     unsafe fn destroy(this: LvalueRef<Self>) {
         let _noexcept = ::libcc2rs::NoExcept::new();
-        let this = (this.as_ptr() as *mut Obj_2__true_);
+        let this = this.as_ptr() as *mut Obj_2__true_;
         {
             {
                 {
                     {
-                        (*libcc2rs::cout_unsafe()).put((2));
+                        (*libcc2rs::cout_unsafe()).put(2);
                     };
                     {
                         (*libcc2rs::cout_unsafe()).put_str(
@@ -2365,7 +2363,7 @@ impl Destructible for Obj_2__true_ {
                     }
                 };
                 {
-                    (*libcc2rs::cout_unsafe()).put(((*this).v));
+                    (*libcc2rs::cout_unsafe()).put((*this).v);
                 }
             };
             {
@@ -2390,7 +2388,7 @@ impl Obj_1__false_ {
             {
                 {
                     {
-                        (*libcc2rs::cout_unsafe()).put((1));
+                        (*libcc2rs::cout_unsafe()).put(1);
                     };
                     {
                         (*libcc2rs::cout_unsafe()).put_str(
@@ -2400,7 +2398,7 @@ impl Obj_1__false_ {
                     }
                 };
                 {
-                    (*libcc2rs::cout_unsafe()).put(((*this).v));
+                    (*libcc2rs::cout_unsafe()).put((*this).v);
                 }
             };
             {
@@ -2411,9 +2409,9 @@ impl Obj_1__false_ {
         };
     }
     pub unsafe fn constructor_2(this: *mut Self, o: LvalueRef<Const<Obj_1__false_>>) {
-        let o = (o.as_ptr() as *const Obj_1__false_);
+        let o = o.as_ptr() as *const Obj_1__false_;
         (&raw mut (*this).v).write((*o).v);
-        if ((*(*libcc2rs::LazyStatic::get(&raw mut budget_52)).prefix_dec()) < (0)) {
+        if (*(*libcc2rs::LazyStatic::get(&raw mut budget_52)).prefix_dec()) < (0) {
             ::libcc2rs::throw_unsafe(
                 {
                     let __p: *mut std_runtime_error =
@@ -2425,7 +2423,7 @@ impl Obj_1__false_ {
                 [
                     ("St13runtime_error", |__p| Box::new(__p)),
                     ("St9exception", |__p| {
-                        Box::new((base_ptr!(__p, __base) as *mut std_exception))
+                        Box::new(base_ptr!(__p, __base) as *mut std_exception)
                     }),
                 ],
             );
@@ -2434,7 +2432,7 @@ impl Obj_1__false_ {
             {
                 {
                     {
-                        (*libcc2rs::cout_unsafe()).put((1));
+                        (*libcc2rs::cout_unsafe()).put(1);
                     };
                     {
                         (*libcc2rs::cout_unsafe()).put_str(
@@ -2444,7 +2442,7 @@ impl Obj_1__false_ {
                     }
                 };
                 {
-                    (*libcc2rs::cout_unsafe()).put(((*this).v));
+                    (*libcc2rs::cout_unsafe()).put((*this).v);
                 }
             };
             {
@@ -2455,7 +2453,7 @@ impl Obj_1__false_ {
         };
     }
     pub unsafe fn constructor_3(this: *mut Self, o: RvalueRef<Obj_1__false_>) {
-        let o = (o.as_ptr() as *mut Obj_1__false_);
+        let o = o.as_ptr() as *mut Obj_1__false_;
         (&raw mut (*this).v).write((*o).v);
         if (!(false)) && ((*(*libcc2rs::LazyStatic::get(&raw mut budget_52)).prefix_dec()) < (0)) {
             ::libcc2rs::throw_unsafe(
@@ -2469,7 +2467,7 @@ impl Obj_1__false_ {
                 [
                     ("St13runtime_error", |__p| Box::new(__p)),
                     ("St9exception", |__p| {
-                        Box::new((base_ptr!(__p, __base) as *mut std_exception))
+                        Box::new(base_ptr!(__p, __base) as *mut std_exception)
                     }),
                 ],
             );
@@ -2479,7 +2477,7 @@ impl Obj_1__false_ {
             {
                 {
                     {
-                        (*libcc2rs::cout_unsafe()).put((1));
+                        (*libcc2rs::cout_unsafe()).put(1);
                     };
                     {
                         (*libcc2rs::cout_unsafe()).put_str(
@@ -2489,7 +2487,7 @@ impl Obj_1__false_ {
                     }
                 };
                 {
-                    (*libcc2rs::cout_unsafe()).put(((*this).v));
+                    (*libcc2rs::cout_unsafe()).put((*this).v);
                 }
             };
             {
@@ -2505,14 +2503,14 @@ impl CopyAssignable for Obj_1__false_ {
         this: LvalueRef<Self>,
         o: LvalueRef<Const<Obj_1__false_>>,
     ) -> LvalueRef<Obj_1__false_> {
-        let this = (this.as_ptr() as *mut Obj_1__false_);
-        let o = (o.as_ptr() as *const Obj_1__false_);
+        let this = this.as_ptr() as *mut Obj_1__false_;
+        let o = o.as_ptr() as *const Obj_1__false_;
         (*this).v = (*o).v;
         {
             {
                 {
                     {
-                        (*libcc2rs::cout_unsafe()).put((1));
+                        (*libcc2rs::cout_unsafe()).put(1);
                     };
                     {
                         (*libcc2rs::cout_unsafe()).put_str(
@@ -2522,7 +2520,7 @@ impl CopyAssignable for Obj_1__false_ {
                     }
                 };
                 {
-                    (*libcc2rs::cout_unsafe()).put(((*this).v));
+                    (*libcc2rs::cout_unsafe()).put((*this).v);
                 }
             };
             {
@@ -2539,15 +2537,15 @@ impl MoveAssignable for Obj_1__false_ {
         this: LvalueRef<Self>,
         o: RvalueRef<Obj_1__false_>,
     ) -> LvalueRef<Obj_1__false_> {
-        let this = (this.as_ptr() as *mut Obj_1__false_);
-        let o = (o.as_ptr() as *mut Obj_1__false_);
+        let this = this.as_ptr() as *mut Obj_1__false_;
+        let o = o.as_ptr() as *mut Obj_1__false_;
         (*this).v = (*o).v;
         (*o).v = 0;
         {
             {
                 {
                     {
-                        (*libcc2rs::cout_unsafe()).put((1));
+                        (*libcc2rs::cout_unsafe()).put(1);
                     };
                     {
                         (*libcc2rs::cout_unsafe()).put_str(
@@ -2557,7 +2555,7 @@ impl MoveAssignable for Obj_1__false_ {
                     }
                 };
                 {
-                    (*libcc2rs::cout_unsafe()).put(((*this).v));
+                    (*libcc2rs::cout_unsafe()).put((*this).v);
                 }
             };
             {
@@ -2572,12 +2570,12 @@ impl MoveAssignable for Obj_1__false_ {
 impl Destructible for Obj_1__false_ {
     unsafe fn destroy(this: LvalueRef<Self>) {
         let _noexcept = ::libcc2rs::NoExcept::new();
-        let this = (this.as_ptr() as *mut Obj_1__false_);
+        let this = this.as_ptr() as *mut Obj_1__false_;
         {
             {
                 {
                     {
-                        (*libcc2rs::cout_unsafe()).put((1));
+                        (*libcc2rs::cout_unsafe()).put(1);
                     };
                     {
                         (*libcc2rs::cout_unsafe()).put_str(
@@ -2587,7 +2585,7 @@ impl Destructible for Obj_1__false_ {
                     }
                 };
                 {
-                    (*libcc2rs::cout_unsafe()).put(((*this).v));
+                    (*libcc2rs::cout_unsafe()).put((*this).v);
                 }
             };
             {
@@ -2612,7 +2610,7 @@ impl Obj_2__false_ {
             {
                 {
                     {
-                        (*libcc2rs::cout_unsafe()).put((2));
+                        (*libcc2rs::cout_unsafe()).put(2);
                     };
                     {
                         (*libcc2rs::cout_unsafe()).put_str(
@@ -2622,7 +2620,7 @@ impl Obj_2__false_ {
                     }
                 };
                 {
-                    (*libcc2rs::cout_unsafe()).put(((*this).v));
+                    (*libcc2rs::cout_unsafe()).put((*this).v);
                 }
             };
             {
@@ -2633,9 +2631,9 @@ impl Obj_2__false_ {
         };
     }
     pub unsafe fn constructor_2(this: *mut Self, o: LvalueRef<Const<Obj_2__false_>>) {
-        let o = (o.as_ptr() as *const Obj_2__false_);
+        let o = o.as_ptr() as *const Obj_2__false_;
         (&raw mut (*this).v).write((*o).v);
-        if ((*(*libcc2rs::LazyStatic::get(&raw mut budget_52)).prefix_dec()) < (0)) {
+        if (*(*libcc2rs::LazyStatic::get(&raw mut budget_52)).prefix_dec()) < (0) {
             ::libcc2rs::throw_unsafe(
                 {
                     let __p: *mut std_runtime_error =
@@ -2647,7 +2645,7 @@ impl Obj_2__false_ {
                 [
                     ("St13runtime_error", |__p| Box::new(__p)),
                     ("St9exception", |__p| {
-                        Box::new((base_ptr!(__p, __base) as *mut std_exception))
+                        Box::new(base_ptr!(__p, __base) as *mut std_exception)
                     }),
                 ],
             );
@@ -2656,7 +2654,7 @@ impl Obj_2__false_ {
             {
                 {
                     {
-                        (*libcc2rs::cout_unsafe()).put((2));
+                        (*libcc2rs::cout_unsafe()).put(2);
                     };
                     {
                         (*libcc2rs::cout_unsafe()).put_str(
@@ -2666,7 +2664,7 @@ impl Obj_2__false_ {
                     }
                 };
                 {
-                    (*libcc2rs::cout_unsafe()).put(((*this).v));
+                    (*libcc2rs::cout_unsafe()).put((*this).v);
                 }
             };
             {
@@ -2677,7 +2675,7 @@ impl Obj_2__false_ {
         };
     }
     pub unsafe fn constructor_3(this: *mut Self, o: RvalueRef<Obj_2__false_>) {
-        let o = (o.as_ptr() as *mut Obj_2__false_);
+        let o = o.as_ptr() as *mut Obj_2__false_;
         (&raw mut (*this).v).write((*o).v);
         if (!(false)) && ((*(*libcc2rs::LazyStatic::get(&raw mut budget_52)).prefix_dec()) < (0)) {
             ::libcc2rs::throw_unsafe(
@@ -2691,7 +2689,7 @@ impl Obj_2__false_ {
                 [
                     ("St13runtime_error", |__p| Box::new(__p)),
                     ("St9exception", |__p| {
-                        Box::new((base_ptr!(__p, __base) as *mut std_exception))
+                        Box::new(base_ptr!(__p, __base) as *mut std_exception)
                     }),
                 ],
             );
@@ -2701,7 +2699,7 @@ impl Obj_2__false_ {
             {
                 {
                     {
-                        (*libcc2rs::cout_unsafe()).put((2));
+                        (*libcc2rs::cout_unsafe()).put(2);
                     };
                     {
                         (*libcc2rs::cout_unsafe()).put_str(
@@ -2711,7 +2709,7 @@ impl Obj_2__false_ {
                     }
                 };
                 {
-                    (*libcc2rs::cout_unsafe()).put(((*this).v));
+                    (*libcc2rs::cout_unsafe()).put((*this).v);
                 }
             };
             {
@@ -2727,14 +2725,14 @@ impl CopyAssignable for Obj_2__false_ {
         this: LvalueRef<Self>,
         o: LvalueRef<Const<Obj_2__false_>>,
     ) -> LvalueRef<Obj_2__false_> {
-        let this = (this.as_ptr() as *mut Obj_2__false_);
-        let o = (o.as_ptr() as *const Obj_2__false_);
+        let this = this.as_ptr() as *mut Obj_2__false_;
+        let o = o.as_ptr() as *const Obj_2__false_;
         (*this).v = (*o).v;
         {
             {
                 {
                     {
-                        (*libcc2rs::cout_unsafe()).put((2));
+                        (*libcc2rs::cout_unsafe()).put(2);
                     };
                     {
                         (*libcc2rs::cout_unsafe()).put_str(
@@ -2744,7 +2742,7 @@ impl CopyAssignable for Obj_2__false_ {
                     }
                 };
                 {
-                    (*libcc2rs::cout_unsafe()).put(((*this).v));
+                    (*libcc2rs::cout_unsafe()).put((*this).v);
                 }
             };
             {
@@ -2761,15 +2759,15 @@ impl MoveAssignable for Obj_2__false_ {
         this: LvalueRef<Self>,
         o: RvalueRef<Obj_2__false_>,
     ) -> LvalueRef<Obj_2__false_> {
-        let this = (this.as_ptr() as *mut Obj_2__false_);
-        let o = (o.as_ptr() as *mut Obj_2__false_);
+        let this = this.as_ptr() as *mut Obj_2__false_;
+        let o = o.as_ptr() as *mut Obj_2__false_;
         (*this).v = (*o).v;
         (*o).v = 0;
         {
             {
                 {
                     {
-                        (*libcc2rs::cout_unsafe()).put((2));
+                        (*libcc2rs::cout_unsafe()).put(2);
                     };
                     {
                         (*libcc2rs::cout_unsafe()).put_str(
@@ -2779,7 +2777,7 @@ impl MoveAssignable for Obj_2__false_ {
                     }
                 };
                 {
-                    (*libcc2rs::cout_unsafe()).put(((*this).v));
+                    (*libcc2rs::cout_unsafe()).put((*this).v);
                 }
             };
             {
@@ -2794,12 +2792,12 @@ impl MoveAssignable for Obj_2__false_ {
 impl Destructible for Obj_2__false_ {
     unsafe fn destroy(this: LvalueRef<Self>) {
         let _noexcept = ::libcc2rs::NoExcept::new();
-        let this = (this.as_ptr() as *mut Obj_2__false_);
+        let this = this.as_ptr() as *mut Obj_2__false_;
         {
             {
                 {
                     {
-                        (*libcc2rs::cout_unsafe()).put((2));
+                        (*libcc2rs::cout_unsafe()).put(2);
                     };
                     {
                         (*libcc2rs::cout_unsafe()).put_str(
@@ -2809,7 +2807,7 @@ impl Destructible for Obj_2__false_ {
                     }
                 };
                 {
-                    (*libcc2rs::cout_unsafe()).put(((*this).v));
+                    (*libcc2rs::cout_unsafe()).put((*this).v);
                 }
             };
             {
@@ -2821,22 +2819,22 @@ impl Destructible for Obj_2__false_ {
     }
 }
 pub unsafe fn show_53(x: LvalueRef<Const<std_expected_Obj_1__true___Obj_2__true__>>) {
-    let x = (x.as_ptr() as *const std_expected_Obj_1__true___Obj_2__true__);
+    let x = x.as_ptr() as *const std_expected_Obj_1__true___Obj_2__true__;
     if std_expected_Obj_1__true___Obj_2__true__::to_bool(LvalueRef::bind(&raw const (*x))) {
         {
-            match (({
+            match ({
                 (*libcc2rs::cout_unsafe()).put_str(
                     ::std::ffi::CStr::from_ptr((c"[v".as_ptr()) as *const libc::c_char).to_bytes(),
                 );
                 &raw mut (*libcc2rs::cout_unsafe())
-            } as *mut Stream),)
+            } as *mut Stream,)
             {
                 (__tmp_0,) => {
                     (*__tmp_0).put(
-                        ((*std_expected_Obj_1__true___Obj_2__true__::operator_arrow_26(
+                        (*std_expected_Obj_1__true___Obj_2__true__::operator_arrow_26(
                             LvalueRef::bind(&raw const (*x)),
                         ))
-                        .v),
+                        .v,
                     );
                 }
             };
@@ -2848,20 +2846,20 @@ pub unsafe fn show_53(x: LvalueRef<Const<std_expected_Obj_1__true___Obj_2__true_
         };
     } else {
         {
-            match (({
+            match ({
                 (*libcc2rs::cout_unsafe()).put_str(
                     ::std::ffi::CStr::from_ptr((c"[e".as_ptr()) as *const libc::c_char).to_bytes(),
                 );
                 &raw mut (*libcc2rs::cout_unsafe())
-            } as *mut Stream),)
+            } as *mut Stream,)
             {
                 (__tmp_1,) => {
                     (*__tmp_1).put(
-                        ((*((std_expected_Obj_1__true___Obj_2__true__::error_38(LvalueRef::bind(
+                        (*((std_expected_Obj_1__true___Obj_2__true__::error_38(LvalueRef::bind(
                             &raw const (*x),
                         )))
                         .as_ptr() as *const Obj_2__true_))
-                            .v),
+                            .v,
                     );
                 }
             };
@@ -2874,22 +2872,22 @@ pub unsafe fn show_53(x: LvalueRef<Const<std_expected_Obj_1__true___Obj_2__true_
     }
 }
 pub unsafe fn show_54(x: LvalueRef<Const<std_expected_Obj_1__false___Obj_2__true__>>) {
-    let x = (x.as_ptr() as *const std_expected_Obj_1__false___Obj_2__true__);
+    let x = x.as_ptr() as *const std_expected_Obj_1__false___Obj_2__true__;
     if std_expected_Obj_1__false___Obj_2__true__::to_bool(LvalueRef::bind(&raw const (*x))) {
         {
-            match (({
+            match ({
                 (*libcc2rs::cout_unsafe()).put_str(
                     ::std::ffi::CStr::from_ptr((c"[v".as_ptr()) as *const libc::c_char).to_bytes(),
                 );
                 &raw mut (*libcc2rs::cout_unsafe())
-            } as *mut Stream),)
+            } as *mut Stream,)
             {
                 (__tmp_2,) => {
                     (*__tmp_2).put(
-                        ((*std_expected_Obj_1__false___Obj_2__true__::operator_arrow_26(
+                        (*std_expected_Obj_1__false___Obj_2__true__::operator_arrow_26(
                             LvalueRef::bind(&raw const (*x)),
                         ))
-                        .v),
+                        .v,
                     );
                 }
             };
@@ -2901,20 +2899,20 @@ pub unsafe fn show_54(x: LvalueRef<Const<std_expected_Obj_1__false___Obj_2__true
         };
     } else {
         {
-            match (({
+            match ({
                 (*libcc2rs::cout_unsafe()).put_str(
                     ::std::ffi::CStr::from_ptr((c"[e".as_ptr()) as *const libc::c_char).to_bytes(),
                 );
                 &raw mut (*libcc2rs::cout_unsafe())
-            } as *mut Stream),)
+            } as *mut Stream,)
             {
                 (__tmp_3,) => {
                     (*__tmp_3).put(
-                        ((*((std_expected_Obj_1__false___Obj_2__true__::error_38(LvalueRef::bind(
+                        (*((std_expected_Obj_1__false___Obj_2__true__::error_38(LvalueRef::bind(
                             &raw const (*x),
                         )))
                         .as_ptr() as *const Obj_2__true_))
-                            .v),
+                            .v,
                     );
                 }
             };
@@ -2927,22 +2925,22 @@ pub unsafe fn show_54(x: LvalueRef<Const<std_expected_Obj_1__false___Obj_2__true
     }
 }
 pub unsafe fn show_55(x: LvalueRef<Const<std_expected_Obj_1__true___Obj_2__false__>>) {
-    let x = (x.as_ptr() as *const std_expected_Obj_1__true___Obj_2__false__);
+    let x = x.as_ptr() as *const std_expected_Obj_1__true___Obj_2__false__;
     if std_expected_Obj_1__true___Obj_2__false__::to_bool(LvalueRef::bind(&raw const (*x))) {
         {
-            match (({
+            match ({
                 (*libcc2rs::cout_unsafe()).put_str(
                     ::std::ffi::CStr::from_ptr((c"[v".as_ptr()) as *const libc::c_char).to_bytes(),
                 );
                 &raw mut (*libcc2rs::cout_unsafe())
-            } as *mut Stream),)
+            } as *mut Stream,)
             {
                 (__tmp_4,) => {
                     (*__tmp_4).put(
-                        ((*std_expected_Obj_1__true___Obj_2__false__::operator_arrow_26(
+                        (*std_expected_Obj_1__true___Obj_2__false__::operator_arrow_26(
                             LvalueRef::bind(&raw const (*x)),
                         ))
-                        .v),
+                        .v,
                     );
                 }
             };
@@ -2954,20 +2952,20 @@ pub unsafe fn show_55(x: LvalueRef<Const<std_expected_Obj_1__true___Obj_2__false
         };
     } else {
         {
-            match (({
+            match ({
                 (*libcc2rs::cout_unsafe()).put_str(
                     ::std::ffi::CStr::from_ptr((c"[e".as_ptr()) as *const libc::c_char).to_bytes(),
                 );
                 &raw mut (*libcc2rs::cout_unsafe())
-            } as *mut Stream),)
+            } as *mut Stream,)
             {
                 (__tmp_5,) => {
                     (*__tmp_5).put(
-                        ((*((std_expected_Obj_1__true___Obj_2__false__::error_38(LvalueRef::bind(
+                        (*((std_expected_Obj_1__true___Obj_2__false__::error_38(LvalueRef::bind(
                             &raw const (*x),
                         )))
                         .as_ptr() as *const Obj_2__false_))
-                            .v),
+                            .v,
                     );
                 }
             };
@@ -2990,11 +2988,11 @@ pub unsafe fn run_56() {
                     );
                 };
                 {
-                    (*libcc2rs::cout_unsafe()).put((true));
+                    (*libcc2rs::cout_unsafe()).put(true);
                 }
             };
             {
-                (*libcc2rs::cout_unsafe()).put((true));
+                (*libcc2rs::cout_unsafe()).put(true);
             }
         };
         {
@@ -3003,7 +3001,7 @@ pub unsafe fn run_56() {
             );
         }
     };
-    object!(a, (std_expected_Obj_1__true___Obj_2__true__), |a| {
+    object!(a, std_expected_Obj_1__true___Obj_2__true__, |a| {
         temporary!(__tmp_6: i32 = ZeroInitialization::zero_init());
         std_expected_Obj_1__true___Obj_2__true__::constructor_10_1(
             a,
@@ -3011,11 +3009,11 @@ pub unsafe fn run_56() {
             RvalueRef::bind(temporary!(__tmp_6 = 5)),
         )
     });
-    object!(b, (std_expected_Obj_1__true___Obj_2__true__), |b| {
+    object!(b, std_expected_Obj_1__true___Obj_2__true__, |b| {
         temporary!(__tmp_7: i32 = ZeroInitialization::zero_init());
         std_expected_Obj_1__true___Obj_2__true__::constructor_12_3(
             b,
-            (*libcc2rs::LazyStatic::get(&raw mut unexpect_20)),
+            *libcc2rs::LazyStatic::get(&raw mut unexpect_20),
             RvalueRef::bind(temporary!(__tmp_7 = 6)),
         )
     });
@@ -3072,7 +3070,7 @@ pub unsafe fn run_56() {
         {
             temporary!(__tmp_9: i32 = ZeroInitialization::zero_init());
             temporary!(__tmp_8: std_expected_Obj_1__true___Obj_2__true__ = ZeroInitialization::zero_init());
-            ({
+            {
                 temporary!(
                     __tmp_8,
                     std_expected_Obj_1__true___Obj_2__true__::constructor_10_1(
@@ -3082,7 +3080,7 @@ pub unsafe fn run_56() {
                     )
                 );
                 assign!(c = RvalueRef(__tmp_8))
-            })
+            }
         };
         show_53(LvalueRef::bind(&c));
     }
@@ -3168,10 +3166,10 @@ pub unsafe fn run_56() {
         );
     };
     {
-        object!(r, (std_expected_Obj_1__true___Obj_2__true__), |r| {
+        object!(r, std_expected_Obj_1__true___Obj_2__true__, |r| {
             temporary!(__tmp_11: std_expected_Obj_1__true___Obj_2__true__ = ZeroInitialization::zero_init());
             temporary!(__tmp_12: FnPtr<fn(*mut Obj_1__true_ ,RvalueRef<Obj_1__true_ >,)> = ZeroInitialization::zero_init());
-            ({
+            {
                 let __object = &mut (*(temporary!(
                     __tmp_11,
                     std_expected_Obj_1__true___Obj_2__true__::constructor_3(
@@ -3183,33 +3181,33 @@ pub unsafe fn run_56() {
                     __tmp_12 = FnPtr::<fn(*mut Obj_1__true_, RvalueRef<Obj_1__true_>)>::new(
                         |__return: *mut Obj_1__true_, t: RvalueRef<Obj_1__true_>| {
                             unsafe {
-                                let t = (t.as_ptr() as *mut Obj_1__true_);
-                                Obj_1__true_::constructor_1(__return, (((*t).v) + (1)));
+                                let t = t.as_ptr() as *mut Obj_1__true_;
+                                Obj_1__true_::constructor_1(__return, ((*t).v) + (1));
                                 return;
                             }
                         }
                     )
                 );
                 std_expected_Obj_1__true___Obj_2__true__::transform_56_class__lambda_at_expected_exceptions_cpp_100_29_ ( RvalueRef::bind(__object) , r , RvalueRef ::bind ( & mut __tmp_12 ) , )
-            })
+            }
         });
         show_53(LvalueRef::bind(&r));
-        object!(s, (std_expected_Obj_1__true___Obj_2__true__), |s| {
+        object!(s, std_expected_Obj_1__true___Obj_2__true__, |s| {
             temporary!(__tmp_13: FnPtr<fn(*mut Obj_2__true_ ,LvalueRef<Const<Obj_2__true_ >>,)> = ZeroInitialization::zero_init());
-            ({
+            {
                 temporary!(
                     __tmp_13 = FnPtr::<fn(*mut Obj_2__true_, LvalueRef<Const<Obj_2__true_>>)>::new(
                         |__return: *mut Obj_2__true_, e: LvalueRef<Const<Obj_2__true_>>| {
                             unsafe {
-                                let e = (e.as_ptr() as *const Obj_2__true_);
-                                Obj_2__true_::constructor_1(__return, (((*e).v) * (2)));
+                                let e = e.as_ptr() as *const Obj_2__true_;
+                                Obj_2__true_::constructor_1(__return, ((*e).v) * (2));
                                 return;
                             }
                         }
                     )
                 );
                 std_expected_Obj_1__true___Obj_2__true__::transform_error_49_class__lambda_at_expected_exceptions_cpp_102_32_ ( LvalueRef::bind(&raw mut b ) , s , RvalueRef ::bind ( & mut __tmp_13 ) , )
-            })
+            }
         });
         show_53(LvalueRef::bind(&s));
     }
@@ -3230,11 +3228,11 @@ pub unsafe fn run_57() {
                     );
                 };
                 {
-                    (*libcc2rs::cout_unsafe()).put((false));
+                    (*libcc2rs::cout_unsafe()).put(false);
                 }
             };
             {
-                (*libcc2rs::cout_unsafe()).put((true));
+                (*libcc2rs::cout_unsafe()).put(true);
             }
         };
         {
@@ -3243,7 +3241,7 @@ pub unsafe fn run_57() {
             );
         }
     };
-    object!(a, (std_expected_Obj_1__false___Obj_2__true__), |a| {
+    object!(a, std_expected_Obj_1__false___Obj_2__true__, |a| {
         temporary!(__tmp_14: i32 = ZeroInitialization::zero_init());
         std_expected_Obj_1__false___Obj_2__true__::constructor_10_1(
             a,
@@ -3251,11 +3249,11 @@ pub unsafe fn run_57() {
             RvalueRef::bind(temporary!(__tmp_14 = 5)),
         )
     });
-    object!(b, (std_expected_Obj_1__false___Obj_2__true__), |b| {
+    object!(b, std_expected_Obj_1__false___Obj_2__true__, |b| {
         temporary!(__tmp_15: i32 = ZeroInitialization::zero_init());
         std_expected_Obj_1__false___Obj_2__true__::constructor_12_3(
             b,
-            (*libcc2rs::LazyStatic::get(&raw mut unexpect_20)),
+            *libcc2rs::LazyStatic::get(&raw mut unexpect_20),
             RvalueRef::bind(temporary!(__tmp_15 = 6)),
         )
     });
@@ -3312,7 +3310,7 @@ pub unsafe fn run_57() {
         {
             temporary!(__tmp_17: i32 = ZeroInitialization::zero_init());
             temporary!(__tmp_16: std_expected_Obj_1__false___Obj_2__true__ = ZeroInitialization::zero_init());
-            ({
+            {
                 temporary!(
                     __tmp_16,
                     std_expected_Obj_1__false___Obj_2__true__::constructor_10_1(
@@ -3322,7 +3320,7 @@ pub unsafe fn run_57() {
                     )
                 );
                 assign!(c = RvalueRef(__tmp_16))
-            })
+            }
         };
         show_54(LvalueRef::bind(&c));
     }
@@ -3408,10 +3406,10 @@ pub unsafe fn run_57() {
         );
     };
     {
-        object!(r, (std_expected_Obj_1__false___Obj_2__true__), |r| {
+        object!(r, std_expected_Obj_1__false___Obj_2__true__, |r| {
             temporary!(__tmp_19: std_expected_Obj_1__false___Obj_2__true__ = ZeroInitialization::zero_init());
             temporary!(__tmp_20: FnPtr<fn(*mut Obj_1__false_ ,RvalueRef<Obj_1__false_ >,)> = ZeroInitialization::zero_init());
-            ({
+            {
                 let __object = &mut (*(temporary!(
                     __tmp_19,
                     std_expected_Obj_1__false___Obj_2__true__::constructor_3(
@@ -3423,33 +3421,33 @@ pub unsafe fn run_57() {
                     __tmp_20 = FnPtr::<fn(*mut Obj_1__false_, RvalueRef<Obj_1__false_>)>::new(
                         |__return: *mut Obj_1__false_, t: RvalueRef<Obj_1__false_>| {
                             unsafe {
-                                let t = (t.as_ptr() as *mut Obj_1__false_);
-                                Obj_1__false_::constructor_1(__return, (((*t).v) + (1)));
+                                let t = t.as_ptr() as *mut Obj_1__false_;
+                                Obj_1__false_::constructor_1(__return, ((*t).v) + (1));
                                 return;
                             }
                         }
                     )
                 );
                 std_expected_Obj_1__false___Obj_2__true__::transform_56_class__lambda_at_expected_exceptions_cpp_100_29_ ( RvalueRef::bind(__object) , r , RvalueRef ::bind ( & mut __tmp_20 ) , )
-            })
+            }
         });
         show_54(LvalueRef::bind(&r));
-        object!(s, (std_expected_Obj_1__false___Obj_2__true__), |s| {
+        object!(s, std_expected_Obj_1__false___Obj_2__true__, |s| {
             temporary!(__tmp_21: FnPtr<fn(*mut Obj_2__true_ ,LvalueRef<Const<Obj_2__true_ >>,)> = ZeroInitialization::zero_init());
-            ({
+            {
                 temporary!(
                     __tmp_21 = FnPtr::<fn(*mut Obj_2__true_, LvalueRef<Const<Obj_2__true_>>)>::new(
                         |__return: *mut Obj_2__true_, e: LvalueRef<Const<Obj_2__true_>>| {
                             unsafe {
-                                let e = (e.as_ptr() as *const Obj_2__true_);
-                                Obj_2__true_::constructor_1(__return, (((*e).v) * (2)));
+                                let e = e.as_ptr() as *const Obj_2__true_;
+                                Obj_2__true_::constructor_1(__return, ((*e).v) * (2));
                                 return;
                             }
                         }
                     )
                 );
                 std_expected_Obj_1__false___Obj_2__true__::transform_error_49_class__lambda_at_expected_exceptions_cpp_102_32_ ( LvalueRef::bind(&raw mut b ) , s , RvalueRef ::bind ( & mut __tmp_21 ) , )
-            })
+            }
         });
         show_54(LvalueRef::bind(&s));
     }
@@ -3470,11 +3468,11 @@ pub unsafe fn run_58() {
                     );
                 };
                 {
-                    (*libcc2rs::cout_unsafe()).put((true));
+                    (*libcc2rs::cout_unsafe()).put(true);
                 }
             };
             {
-                (*libcc2rs::cout_unsafe()).put((false));
+                (*libcc2rs::cout_unsafe()).put(false);
             }
         };
         {
@@ -3483,7 +3481,7 @@ pub unsafe fn run_58() {
             );
         }
     };
-    object!(a, (std_expected_Obj_1__true___Obj_2__false__), |a| {
+    object!(a, std_expected_Obj_1__true___Obj_2__false__, |a| {
         temporary!(__tmp_22: i32 = ZeroInitialization::zero_init());
         std_expected_Obj_1__true___Obj_2__false__::constructor_10_1(
             a,
@@ -3491,11 +3489,11 @@ pub unsafe fn run_58() {
             RvalueRef::bind(temporary!(__tmp_22 = 5)),
         )
     });
-    object!(b, (std_expected_Obj_1__true___Obj_2__false__), |b| {
+    object!(b, std_expected_Obj_1__true___Obj_2__false__, |b| {
         temporary!(__tmp_23: i32 = ZeroInitialization::zero_init());
         std_expected_Obj_1__true___Obj_2__false__::constructor_12_3(
             b,
-            (*libcc2rs::LazyStatic::get(&raw mut unexpect_20)),
+            *libcc2rs::LazyStatic::get(&raw mut unexpect_20),
             RvalueRef::bind(temporary!(__tmp_23 = 6)),
         )
     });
@@ -3552,7 +3550,7 @@ pub unsafe fn run_58() {
         {
             temporary!(__tmp_25: i32 = ZeroInitialization::zero_init());
             temporary!(__tmp_24: std_expected_Obj_1__true___Obj_2__false__ = ZeroInitialization::zero_init());
-            ({
+            {
                 temporary!(
                     __tmp_24,
                     std_expected_Obj_1__true___Obj_2__false__::constructor_10_1(
@@ -3562,7 +3560,7 @@ pub unsafe fn run_58() {
                     )
                 );
                 assign!(c = RvalueRef(__tmp_24))
-            })
+            }
         };
         show_55(LvalueRef::bind(&c));
     }
@@ -3648,10 +3646,10 @@ pub unsafe fn run_58() {
         );
     };
     {
-        object!(r, (std_expected_Obj_1__true___Obj_2__false__), |r| {
+        object!(r, std_expected_Obj_1__true___Obj_2__false__, |r| {
             temporary!(__tmp_27: std_expected_Obj_1__true___Obj_2__false__ = ZeroInitialization::zero_init());
             temporary!(__tmp_28: FnPtr<fn(*mut Obj_1__true_ ,RvalueRef<Obj_1__true_ >,)> = ZeroInitialization::zero_init());
-            ({
+            {
                 let __object = &mut (*(temporary!(
                     __tmp_27,
                     std_expected_Obj_1__true___Obj_2__false__::constructor_3(
@@ -3663,34 +3661,34 @@ pub unsafe fn run_58() {
                     __tmp_28 = FnPtr::<fn(*mut Obj_1__true_, RvalueRef<Obj_1__true_>)>::new(
                         |__return: *mut Obj_1__true_, t: RvalueRef<Obj_1__true_>| {
                             unsafe {
-                                let t = (t.as_ptr() as *mut Obj_1__true_);
-                                Obj_1__true_::constructor_1(__return, (((*t).v) + (1)));
+                                let t = t.as_ptr() as *mut Obj_1__true_;
+                                Obj_1__true_::constructor_1(__return, ((*t).v) + (1));
                                 return;
                             }
                         }
                     )
                 );
                 std_expected_Obj_1__true___Obj_2__false__::transform_56_class__lambda_at_expected_exceptions_cpp_100_29_ ( RvalueRef::bind(__object) , r , RvalueRef ::bind ( & mut __tmp_28 ) , )
-            })
+            }
         });
         show_55(LvalueRef::bind(&r));
-        object!(s, (std_expected_Obj_1__true___Obj_2__false__), |s| {
+        object!(s, std_expected_Obj_1__true___Obj_2__false__, |s| {
             temporary!(__tmp_29: FnPtr<fn(*mut Obj_2__false_ ,LvalueRef<Const<Obj_2__false_ >>,)> = ZeroInitialization::zero_init());
-            ({
+            {
                 temporary!(
                     __tmp_29 =
                         FnPtr::<fn(*mut Obj_2__false_, LvalueRef<Const<Obj_2__false_>>)>::new(
                             |__return: *mut Obj_2__false_, e: LvalueRef<Const<Obj_2__false_>>| {
                                 unsafe {
-                                    let e = (e.as_ptr() as *const Obj_2__false_);
-                                    Obj_2__false_::constructor_1(__return, (((*e).v) * (2)));
+                                    let e = e.as_ptr() as *const Obj_2__false_;
+                                    Obj_2__false_::constructor_1(__return, ((*e).v) * (2));
                                     return;
                                 }
                             }
                         )
                 );
                 std_expected_Obj_1__true___Obj_2__false__::transform_error_49_class__lambda_at_expected_exceptions_cpp_102_32_ ( LvalueRef::bind(&raw mut b ) , s , RvalueRef ::bind ( & mut __tmp_29 ) , )
-            })
+            }
         });
         show_55(LvalueRef::bind(&s));
     }
@@ -3720,28 +3718,28 @@ unsafe fn main_0() -> i32 {
 impl Constructor<(RvalueRef<Self>,)> for Obj_1__true_ {
     unsafe fn construct(__return: *mut Self, __args: (RvalueRef<Self>,)) {
         let (args,) = __args;
-        let args = (args.as_ptr() as *mut Self);
+        let args = args.as_ptr() as *mut Self;
         Obj_1__true_::constructor_3(__return, RvalueRef::bind(args));
     }
 }
 impl Constructor<(RvalueRef<Self>,)> for Obj_2__true_ {
     unsafe fn construct(__return: *mut Self, __args: (RvalueRef<Self>,)) {
         let (args,) = __args;
-        let args = (args.as_ptr() as *mut Self);
+        let args = args.as_ptr() as *mut Self;
         Obj_2__true_::constructor_3(__return, RvalueRef::bind(args));
     }
 }
 impl Constructor<(RvalueRef<Self>,)> for Obj_1__false_ {
     unsafe fn construct(__return: *mut Self, __args: (RvalueRef<Self>,)) {
         let (args,) = __args;
-        let args = (args.as_ptr() as *mut Self);
+        let args = args.as_ptr() as *mut Self;
         Obj_1__false_::constructor_3(__return, RvalueRef::bind(args));
     }
 }
 impl Constructor<(RvalueRef<Self>,)> for Obj_2__false_ {
     unsafe fn construct(__return: *mut Self, __args: (RvalueRef<Self>,)) {
         let (args,) = __args;
-        let args = (args.as_ptr() as *mut Self);
+        let args = args.as_ptr() as *mut Self;
         Obj_2__false_::constructor_3(__return, RvalueRef::bind(args));
     }
 }

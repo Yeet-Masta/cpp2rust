@@ -69,32 +69,38 @@ pub fn h_2(mut n: Ptr<rb>) -> i32 {
     };
 }
 pub fn up_3(mut n: Ptr<rb>) {
-    let mut a: i32 = ({ h_2(field!(n, l).cloned()) });
-    let mut b: i32 = ({ h_2(field!(n, r).cloned()) });
-    field!(n, h).write(((if (a > b) { a } else { b }) + 1));
+    let mut a: i32 = { h_2(field!(n, l).cloned()) };
+    let mut b: i32 = { h_2(field!(n, r).cloned()) };
+    field!(n, h).write((if a > b { a } else { b }) + 1);
 }
 pub fn rotr_4(mut y: Ptr<rb>) -> Ptr<rb> {
     let mut x: Ptr<rb> = field!(y, l).cloned();
     field!(y, l).write(field!(x, r).cloned());
     field!(x, r).write((y).clone());
-    ({ up_3((y).clone()) });
-    ({ up_3((x).clone()) });
+    {
+        up_3((y).clone())
+    };
+    {
+        up_3((x).clone())
+    };
     return x;
 }
 pub fn rotl_5(mut x: Ptr<rb>) -> Ptr<rb> {
     let mut y: Ptr<rb> = field!(x, r).cloned();
     field!(x, r).write(field!(y, l).cloned());
     field!(y, l).write((x).clone());
-    ({ up_3((x).clone()) });
-    ({ up_3((y).clone()) });
+    {
+        up_3((x).clone())
+    };
+    {
+        up_3((y).clone())
+    };
     return y;
 }
 pub fn ins_6(mut n: Ptr<rb>, mut k: Ptr<i8>) -> Ptr<rb> {
     if !(!(n).is_null()) {
-        n = libcc2rs::c_malloc(
-            ((24usize as usize).wrapping_add((k).to_c_string_iterator().count())),
-        )
-        .reinterpret_cast::<rb>();
+        n = libcc2rs::c_malloc((24usize as usize).wrapping_add((k).to_c_string_iterator().count()))
+            .reinterpret_cast::<rb>();
         let __rhs = {
             field!(n, r).write(Ptr::<rb>::null());
             field!(n, r).cloned()
@@ -106,7 +112,7 @@ pub fn ins_6(mut n: Ptr<rb>, mut k: Ptr<i8>) -> Ptr<rb> {
             let mut __s = (k).to_c_u8_bytes();
             __s.push(0);
             (__tmp_0).write_c_bytes(&__s);
-            ((__tmp_0).clone())
+            (__tmp_0).clone()
         };
         return n;
     }
@@ -124,19 +130,19 @@ pub fn ins_6(mut n: Ptr<rb>, mut k: Ptr<i8>) -> Ptr<rb> {
             }
         }
     };
-    if (c < 0) {
-        let __rhs = ({ ins_6(field!(n, l).cloned(), (k).clone()) });
+    if c < 0 {
+        let __rhs = { ins_6(field!(n, l).cloned(), (k).clone()) };
         field!(n, l).write(__rhs);
-    } else if (c > 0) {
-        let __rhs = ({ ins_6(field!(n, r).cloned(), (k).clone()) });
+    } else if c > 0 {
+        let __rhs = { ins_6(field!(n, r).cloned(), (k).clone()) };
         field!(n, r).write(__rhs);
     } else {
         return n;
     }
     ({ up_3((n).clone()) });
-    let mut b: i32 = ({ ({ h_2(field!(n, l).cloned()) }) } - { ({ h_2(field!(n, r).cloned()) }) });
-    if (b > 1) {
-        if ({
+    let mut b: i32 = { { h_2(field!(n, l).cloned()) } } - { { h_2(field!(n, r).cloned()) } };
+    if b > 1 {
+        if {
             let mut __it1 = (k).to_c_string_iterator();
             let mut __it2 = (array_field_ptr!(field!(n, l).cloned(), key)).to_c_string_iterator();
             loop {
@@ -149,15 +155,15 @@ pub fn ins_6(mut n: Ptr<rb>, mut k: Ptr<i8>) -> Ptr<rb> {
                     break 0;
                 }
             }
-        } > 0)
+        } > 0
         {
-            let __rhs = ({ rotl_5(field!(n, l).cloned()) });
+            let __rhs = { rotl_5(field!(n, l).cloned()) };
             field!(n, l).write(__rhs);
         }
-        return ({ rotr_4(n) });
+        return { rotr_4(n) };
     }
-    if (b < -1_i32) {
-        if ({
+    if b < -1_i32 {
+        if {
             let mut __it1 = (k).to_c_string_iterator();
             let mut __it2 = (array_field_ptr!(field!(n, r).cloned(), key)).to_c_string_iterator();
             loop {
@@ -170,12 +176,12 @@ pub fn ins_6(mut n: Ptr<rb>, mut k: Ptr<i8>) -> Ptr<rb> {
                     break 0;
                 }
             }
-        } < 0)
+        } < 0
         {
-            let __rhs = ({ rotr_4(field!(n, r).cloned()) });
+            let __rhs = { rotr_4(field!(n, r).cloned()) };
             field!(n, r).write(__rhs);
         }
-        return ({ rotl_5(n) });
+        return { rotl_5(n) };
     }
     return n;
 }
@@ -184,14 +190,22 @@ pub fn walk_7(mut n: Ptr<rb>, mut f: FnPtr<fn(Ptr<i8>, AnyPtr)>, mut ctx: AnyPtr
         return;
     }
     ({ walk_7(field!(n, l).cloned(), (f).clone(), (ctx).clone()) });
-    ({ f.call(array_field_ptr!(n, key), (ctx).clone()) });
-    ({ walk_7(field!(n, r).cloned(), (f).clone(), (ctx).clone()) });
+    {
+        f.call(array_field_ptr!(n, key), (ctx).clone())
+    };
+    {
+        walk_7(field!(n, r).cloned(), (f).clone(), (ctx).clone())
+    };
 }
 pub fn drop_8(mut n: Ptr<rb>) {
     if !(n).is_null() {
-        ({ drop_8(field!(n, l).cloned()) });
-        ({ drop_8(field!(n, r).cloned()) });
-        libcc2rs::c_free(((n).to_any()));
+        {
+            drop_8(field!(n, l).cloned())
+        };
+        {
+            drop_8(field!(n, r).cloned())
+        };
+        libcc2rs::c_free((n).to_any());
     }
 }
 pub fn cat_9(mut k: Ptr<i8>, mut c: AnyPtr) {
@@ -200,14 +214,14 @@ pub fn cat_9(mut k: Ptr<i8>, mut c: AnyPtr) {
         let mut __s = (k).to_c_u8_bytes();
         __s.push(0);
         (__tmp_1).offset((__tmp_1).c_str_len()).write_c_bytes(&__s);
-        ((__tmp_1).clone())
+        (__tmp_1).clone()
     };
     {
         let mut __tmp_2 = { c.reinterpret_cast::<i8>() };
         let mut __s = (Ptr::<i8>::from_string_literal(b" ")).to_c_u8_bytes();
         __s.push(0);
         (__tmp_2).offset((__tmp_2).c_str_len()).write_c_bytes(&__s);
-        ((__tmp_2).clone())
+        (__tmp_2).clone()
     };
 }
 #[derive(Clone, CppRecord, VaArg, Trivial)]
@@ -222,13 +236,12 @@ pub struct buf_struct {
     pub cap: usize,
 }
 pub fn put_10(mut b: Ptr<buf_struct>, mut p: AnyPtr, mut n: usize) {
-    if ({ (field!(b, len).read()).wrapping_add(n) } > { field!(b, cap).read() }) {
+    if { (field!(b, len).read()).wrapping_add(n) } > { field!(b, cap).read() } {
         field!(b, cap).write(((field!(b, cap).read()).wrapping_add(n)).wrapping_mul(2_usize));
-        let __rhs =
-            libcc2rs::c_realloc(((field!(b, b).cloned()).to_any()), (field!(b, cap).read()))
-                .reinterpret_cast::<u8>();
+        let __rhs = libcc2rs::c_realloc((field!(b, b).cloned()).to_any(), field!(b, cap).read())
+            .reinterpret_cast::<u8>();
         field!(b, b).write(__rhs);
-        assert!((!(field!(b, b).cloned()).is_null()));
+        assert!(!(field!(b, b).cloned()).is_null());
     }
     {
         let mut __tmp_3 = {
@@ -237,31 +250,31 @@ pub fn put_10(mut b: Ptr<buf_struct>, mut p: AnyPtr, mut n: usize) {
                 .offset((field!(b, len).read()) as isize))
             .to_any()
         };
-        (__tmp_3).memcpy(&(p), (n));
-        ((__tmp_3).clone())
+        (__tmp_3).memcpy(&(p), n);
+        (__tmp_3).clone()
     };
     field!(b, len).write({ (field!(b, len).read()).wrapping_add(n) });
 }
 pub fn put32_11(mut b: Ptr<buf_struct>, mut v: u32) {
     let t: Value<Box<[u8]>> = Rc::new(RefCell::new(Box::<[_]>::from([
-        ((v >> 24) as u8),
-        ((v >> 16) as u8),
-        ((v >> 8) as u8),
-        (v as u8),
+        (v >> 24) as u8,
+        (v >> 16) as u8,
+        (v >> 8) as u8,
+        v as u8,
     ])));
-    ({
+    {
         put_10(
             (b).clone(),
             (t.decay()).to_any(),
             ::std::mem::size_of::<[u8; 4]>(),
         )
-    });
+    };
 }
 pub fn get32_12(mut p: Ptr<Ptr<u8>>) -> u32 {
-    let mut v: u32 = ((((((elem!((p.read()), 0).read()) as u32) << 24)
-        | ((((elem!((p.read()), 1).read()) as i32) << 16) as u32))
-        | ((((elem!((p.read()), 2).read()) as i32) << 8) as u32))
-        | ((elem!((p.read()), 3).read()) as u32));
+    let mut v: u32 = (((((elem!(p.read(), 0).read()) as u32) << 24)
+        | ((((elem!(p.read(), 1).read()) as i32) << 16) as u32))
+        | ((((elem!(p.read(), 2).read()) as i32) << 8) as u32))
+        | ((elem!(p.read(), 3).read()) as u32);
     {
         let _ptr = p.clone();
         _ptr.write(_ptr.read() + 4)
@@ -269,15 +282,15 @@ pub fn get32_12(mut p: Ptr<Ptr<u8>>) -> u32 {
     return v;
 }
 pub fn strcasecmp_like_13(mut a: Ptr<i8>, mut b: Ptr<i8>) -> i32 {
-    'loop_: while ((((a.read()) as i32) != 0)
-        && ({ (((a.read()) as i32) | 32) } == { (((b.read()) as i32) | 32) }))
+    'loop_: while (((a.read()) as i32) != 0)
+        && ({ ((a.read()) as i32) | 32 } == { ((b.read()) as i32) | 32 })
     {
         {
             a.postfix_inc();
             b.postfix_inc()
         };
     }
-    return ({ (((a.read()) as i32) | 32) } - { (((b.read()) as i32) | 32) });
+    return { ((a.read()) as i32) | 32 } - { ((b.read()) as i32) | 32 };
 }
 #[derive(VaArg, FnPtrArg, Trivial, ByteRepr, Clone, ZeroInitialization)]
 #[byte_size(4)]
@@ -333,13 +346,13 @@ fn main_0() -> i32 {
     goto_block!({
         '__entry: {
             let __rhs = {
-                field!((q.as_pointer()), prev).write((q.as_pointer()));
-                field!((q.as_pointer()), prev).cloned()
+                field!(q.as_pointer(), prev).write(q.as_pointer());
+                field!(q.as_pointer(), prev).cloned()
             };
-            field!((q.as_pointer()), next).write(__rhs);
+            field!(q.as_pointer(), next).write(__rhs);
             {
                 let mut i: i32 = 0;
-                'loop_: while (i < 4) {
+                'loop_: while i < 4 {
                     'for_body: {
                         (*ts.borrow_mut())[(i) as usize] = task {
                             id: i,
@@ -361,36 +374,33 @@ fn main_0() -> i32 {
                                     (::std::mem::size_of::<[i8; 16]>()) - 1,
                                 );
                                 (__tmp_4).write_c_bytes(&__b[..__n]);
-                                elem!((__tmp_4), __n).write(0);
+                                elem!(__tmp_4, __n).write(0);
                             }
                             __b.len() as i32
                         };
-                        ({
-                            list_add_tail_0(
-                                (field_ptr!(ts.decay().offset(i), node)),
-                                (q.as_pointer()),
-                            )
-                        });
+                        {
+                            list_add_tail_0(field_ptr!(ts.decay().offset(i), node), q.as_pointer())
+                        };
                     }
                     i.postfix_inc();
                 }
             }
-            ({ list_del_1((field_ptr!(ts.decay().offset(1), node))) });
-            (*p.borrow_mut()) = field!((q.as_pointer()), next).cloned();
-            'loop_: while ({ (*p.borrow()).clone() } != { (q.as_pointer()) }) {
+            ({ list_del_1(field_ptr!(ts.decay().offset(1), node)) });
+            (*p.borrow_mut()) = field!(q.as_pointer(), next).cloned();
+            'loop_: while { (*p.borrow()).clone() } != { q.as_pointer() } {
                 'for_body: {
-                    let mut t: Ptr<task> = (((*p.borrow())
+                    let mut t: Ptr<task> = ((*p.borrow())
                         .reinterpret_cast::<i8>()
                         .offset(-((24_usize) as isize)))
-                    .reinterpret_cast::<task>());
+                    .reinterpret_cast::<task>();
                     printf!(
                         b"%s:%u:%u ",
                         array_field_ptr!(t, name),
-                        (field!(t, prio).read() as i32),
-                        (field!(t, state).read() as i32)
+                        field!(t, prio).read() as i32,
+                        field!(t, state).read() as i32
                     );
                 }
-                (*p.borrow_mut()) = { field!((*p.borrow()), next).cloned() };
+                (*p.borrow_mut()) = { field!(*p.borrow(), next).cloned() };
             }
             {
                 let mut __bytes = (Ptr::<i8>::from_string_literal(b"")).to_c_u8_bytes();
@@ -406,62 +416,68 @@ fn main_0() -> i32 {
             {
                 let s: Value<Ptr<i8>> = Rc::new(RefCell::new(Ptr::<i8>::null()));
                 let mut w: Ptr<i8> = libcc2rs::c_strtok_r(
-                    (words.decay()),
-                    (Ptr::<i8>::from_string_literal(b" ")),
-                    (s.as_pointer()),
+                    words.decay(),
+                    Ptr::<i8>::from_string_literal(b" "),
+                    s.as_pointer(),
                 );
                 'loop_: while !(w).is_null() {
                     'for_body: {
-                        let __rhs = ({ ins_6({ (*r.borrow()).clone() }, (w).clone()) });
+                        let __rhs = { ins_6({ (*r.borrow()).clone() }, (w).clone()) };
                         (*r.borrow_mut()) = __rhs;
                     }
                     w = libcc2rs::c_strtok_r(
-                        (Ptr::<i8>::null()),
-                        (Ptr::<i8>::from_string_literal(b" ")),
-                        (s.as_pointer()),
+                        Ptr::<i8>::null(),
+                        Ptr::<i8>::from_string_literal(b" "),
+                        s.as_pointer(),
                     );
                 }
             }
             *o.borrow_mut() = vec![0i8; 64].into_boxed_slice();
-            ({
+            {
                 walk_7(
                     { (*r.borrow()).clone() },
                     FnPtr::<fn(Ptr<i8>, AnyPtr)>::new(cat_9),
                     (o.decay()).to_any(),
                 )
-            });
-            printf!(b"%s%d\n", o.decay(), field!((*r.borrow()), h).read());
-            ({ drop_8({ (*r.borrow()).clone() }) });
+            };
+            printf!(b"%s%d\n", o.decay(), field!(*r.borrow(), h).read());
+            {
+                drop_8({ (*r.borrow()).clone() })
+            };
             *b.borrow_mut() = buf_struct {
                 b: Ptr::<u8>::null(),
                 len: 0_usize,
                 cap: 0_usize,
             };
-            ({ put32_11((b.as_pointer()), 3735928559_u32) });
-            ({ put32_11((b.as_pointer()), 42_u32) });
-            ({
+            {
+                put32_11(b.as_pointer(), 3735928559_u32)
+            };
+            {
+                put32_11(b.as_pointer(), 42_u32)
+            };
+            {
                 put_10(
-                    (b.as_pointer()),
+                    b.as_pointer(),
                     (Ptr::<i8>::from_string_literal(b"hi")).to_any(),
                     3_usize,
                 )
-            });
+            };
             *c.borrow_mut() = { (*b.borrow()).b.clone() };
-            *a1.borrow_mut() = ({ get32_12((c.as_pointer())) });
-            *a2.borrow_mut() = ({ get32_12((c.as_pointer())) });
+            *a1.borrow_mut() = { get32_12(c.as_pointer()) };
+            *a2.borrow_mut() = { get32_12(c.as_pointer()) };
             printf!(
                 b"%08x %u %s %zu\n",
-                (*a1.borrow()),
-                (*a2.borrow()),
+                *a1.borrow(),
+                *a2.borrow(),
                 (*c.borrow()).reinterpret_cast::<i8>(),
                 { (*b.borrow()).len }
             );
-            libcc2rs::c_free((({ (*b.borrow()).b.clone() }).to_any()));
+            libcc2rs::c_free(({ (*b.borrow()).b.clone() }).to_any());
             anon_14::f(pun_15.with(|v| v.as_pointer())).write(1.5_f32);
             printf!(
                 b"%#x %d\n",
-                (anon_14::u(pun_15.with(|v| v.as_pointer())).read()),
-                (({
+                anon_14::u(pun_15.with(|v| v.as_pointer())).read(),
+                ({
                     ({
                         let __idx0 = (0) as usize;
                         cmps_16.with(|rc| rc.borrow()[__idx0].clone())
@@ -479,35 +495,35 @@ fn main_0() -> i32 {
                         Ptr::<i8>::from_string_literal(b"A"),
                         Ptr::<i8>::from_string_literal(b"a"),
                     )
-                }))
+                })
             );
             *fibn.borrow_mut() = 0;
             {
                 let mut i: i32 = 0;
-                'loop_: while (i < 20) {
+                'loop_: while i < 20 {
                     'for_body: {
                         (*fibn.borrow_mut()) = {
-                            (*memo_18.with(Value::clone).borrow_mut())[(i) as usize] = if (i < 2) {
+                            (*memo_18.with(Value::clone).borrow_mut())[(i) as usize] = if i < 2 {
                                 i
                             } else {
-                                (({
+                                ({
                                     let __idx0 = (i - 1) as usize;
                                     memo_18.with(|rc| rc.borrow()[__idx0])
                                 }) + ({
                                     let __idx0 = (i - 2) as usize;
                                     memo_18.with(|rc| rc.borrow()[__idx0])
-                                }))
+                                })
                             };
-                            ({
+                            {
                                 let __idx0 = (i) as usize;
                                 memo_18.with(|rc| rc.borrow()[__idx0])
-                            })
+                            }
                         };
                     }
                     i.postfix_inc();
                 }
             }
-            printf!(b"%d\n", (*fibn.borrow()));
+            printf!(b"%d\n", *fibn.borrow());
             goto!('end);
         }
         'end: {
@@ -518,10 +534,10 @@ fn main_0() -> i32 {
             *row.borrow_mut() = m.decay();
             printf!(
                 b"%d %d %zu\n",
-                (elem!((*row.borrow()).offset((1) as isize).decay(), 0).read()),
+                elem!((*row.borrow()).offset((1) as isize).decay(), 0).read(),
                 ((m.decay().offset((0) as isize)).read())[(2) as usize],
                 (::std::mem::size_of::<[[i32; 3]; 2]>() as usize)
-                    .wrapping_div((::std::mem::size_of::<[i32; 3]>() as usize))
+                    .wrapping_div(::std::mem::size_of::<[i32; 3]>() as usize)
             );
             return 0;
         }

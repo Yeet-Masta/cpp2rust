@@ -24,12 +24,12 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     let mut x: i32 = 0_i32;
-    x = ((x) + (1));
+    x = (x) + (1);
     let mut p: pair = unsafe { <pair>::zero_init() };
     {
         (&raw mut (*&raw mut p).a).write({ 1 });
-        (&raw mut (*&raw mut p).b).write({ ((p.a) + (1)) });
+        (&raw mut (*&raw mut p).b).write({ (p.a) + (1) });
     };
-    return ((x) + (p.b));
+    return (x) + (p.b);
 }
 pub unsafe fn __cpp2rust_init_globals() {}

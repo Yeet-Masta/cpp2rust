@@ -142,31 +142,31 @@ pub fn to_chars_2(
 ) -> std_to_chars_result {
     let mut digits: [i8; 33] = [0_i8; 33];
     let mut size: i32 = 0;
-    let mut negative: bool = (value < 0);
+    let mut negative: bool = value < 0;
     let mut __do_while = true;
     'loop_: while __do_while || (value != 0) {
         __do_while = false;
-        let mut digit: i32 = (value % base);
-        if (digit < 0) {
+        let mut digit: i32 = value % base;
+        if digit < 0 {
             digit = -digit;
         }
-        digits[(size.postfix_inc()) as usize] = (if (digit < 10) {
-            ((('0' as i8) as i32) + digit)
+        digits[(size.postfix_inc()) as usize] = if digit < 10 {
+            (('0' as i8) as i32) + digit
         } else {
-            (((('a' as i8) as i32) + digit) - 10)
-        } as i8);
-        value = ((value / base) as i32);
+            ((('a' as i8) as i32) + digit) - 10
+        } as i8;
+        value = (value / base) as i32;
     }
     if negative {
-        digits[(size.postfix_inc()) as usize] = ('-' as i8);
+        digits[(size.postfix_inc()) as usize] = '-' as i8;
     }
-    if ({ ((last).clone() - (first).clone()) as i64 } < { (size as i64) }) {
+    if { ((last).clone() - (first).clone()) as i64 } < { size as i64 } {
         return std_to_chars_result {
             ptr: (last).clone(),
             ec: std_errc_value_too_large,
         };
     }
-    'loop_: while (size > 0) {
+    'loop_: while size > 0 {
         first
             .postfix_inc()
             .write(digits[(*size.prefix_dec()) as usize]);
@@ -184,31 +184,31 @@ pub fn to_chars_3(
 ) -> std_to_chars_result {
     let mut digits: [i8; 65] = [0_i8; 65];
     let mut size: i32 = 0;
-    let mut negative: bool = (value < 0_i64);
+    let mut negative: bool = value < 0_i64;
     let mut __do_while = true;
     'loop_: while __do_while || (value != 0_i64) {
         __do_while = false;
-        let mut digit: i32 = ((value % (base as i64)) as i32);
-        if (digit < 0) {
+        let mut digit: i32 = (value % (base as i64)) as i32;
+        if digit < 0 {
             digit = -digit;
         }
-        digits[(size.postfix_inc()) as usize] = (if (digit < 10) {
-            ((('0' as i8) as i32) + digit)
+        digits[(size.postfix_inc()) as usize] = if digit < 10 {
+            (('0' as i8) as i32) + digit
         } else {
-            (((('a' as i8) as i32) + digit) - 10)
-        } as i8);
-        value = ((value / (base as i64)) as i64);
+            ((('a' as i8) as i32) + digit) - 10
+        } as i8;
+        value = (value / (base as i64)) as i64;
     }
     if negative {
-        digits[(size.postfix_inc()) as usize] = ('-' as i8);
+        digits[(size.postfix_inc()) as usize] = '-' as i8;
     }
-    if ({ ((last).clone() - (first).clone()) as i64 } < { (size as i64) }) {
+    if { ((last).clone() - (first).clone()) as i64 } < { size as i64 } {
         return std_to_chars_result {
             ptr: (last).clone(),
             ec: std_errc_value_too_large,
         };
     }
-    'loop_: while (size > 0) {
+    'loop_: while size > 0 {
         first
             .postfix_inc()
             .write(digits[(*size.prefix_dec()) as usize]);
@@ -226,31 +226,31 @@ pub fn to_chars_4(
 ) -> std_to_chars_result {
     let mut digits: [i8; 65] = [0_i8; 65];
     let mut size: i32 = 0;
-    let mut negative: bool = (value < 0_u64);
+    let mut negative: bool = value < 0_u64;
     let mut __do_while = true;
     'loop_: while __do_while || (value != 0_u64) {
         __do_while = false;
-        let mut digit: i32 = (((value).wrapping_rem((base as u64))) as i32);
-        if (digit < 0) {
+        let mut digit: i32 = ((value).wrapping_rem(base as u64)) as i32;
+        if digit < 0 {
             digit = -digit;
         }
-        digits[(size.postfix_inc()) as usize] = (if (digit < 10) {
-            ((('0' as i8) as i32) + digit)
+        digits[(size.postfix_inc()) as usize] = if digit < 10 {
+            (('0' as i8) as i32) + digit
         } else {
-            (((('a' as i8) as i32) + digit) - 10)
-        } as i8);
-        value = ((value).wrapping_div((base as u64)) as u64);
+            ((('a' as i8) as i32) + digit) - 10
+        } as i8;
+        value = (value).wrapping_div(base as u64) as u64;
     }
     if negative {
-        digits[(size.postfix_inc()) as usize] = ('-' as i8);
+        digits[(size.postfix_inc()) as usize] = '-' as i8;
     }
-    if ({ ((last).clone() - (first).clone()) as i64 } < { (size as i64) }) {
+    if { ((last).clone() - (first).clone()) as i64 } < { size as i64 } {
         return std_to_chars_result {
             ptr: (last).clone(),
             ec: std_errc_value_too_large,
         };
     }
-    'loop_: while (size > 0) {
+    'loop_: while size > 0 {
         first
             .postfix_inc()
             .write(digits[(*size.prefix_dec()) as usize]);
@@ -268,31 +268,31 @@ pub fn to_chars_5(
 ) -> std_to_chars_result {
     let mut digits: [i8; 17] = [0_i8; 17];
     let mut size: i32 = 0;
-    let mut negative: bool = ((value as i32) < 0);
+    let mut negative: bool = (value as i32) < 0;
     let mut __do_while = true;
     'loop_: while __do_while || ((value as i32) != 0) {
         __do_while = false;
-        let mut digit: i32 = ((value as i32) % base);
-        if (digit < 0) {
+        let mut digit: i32 = (value as i32) % base;
+        if digit < 0 {
             digit = -digit;
         }
-        digits[(size.postfix_inc()) as usize] = (if (digit < 10) {
-            ((('0' as i8) as i32) + digit)
+        digits[(size.postfix_inc()) as usize] = if digit < 10 {
+            (('0' as i8) as i32) + digit
         } else {
-            (((('a' as i8) as i32) + digit) - 10)
-        } as i8);
-        value = (((value as i32) / base) as i16);
+            ((('a' as i8) as i32) + digit) - 10
+        } as i8;
+        value = ((value as i32) / base) as i16;
     }
     if negative {
-        digits[(size.postfix_inc()) as usize] = ('-' as i8);
+        digits[(size.postfix_inc()) as usize] = '-' as i8;
     }
-    if ({ ((last).clone() - (first).clone()) as i64 } < { (size as i64) }) {
+    if { ((last).clone() - (first).clone()) as i64 } < { size as i64 } {
         return std_to_chars_result {
             ptr: (last).clone(),
             ec: std_errc_value_too_large,
         };
     }
-    'loop_: while (size > 0) {
+    'loop_: while size > 0 {
         first
             .postfix_inc()
             .write(digits[(*size.prefix_dec()) as usize]);
@@ -310,31 +310,31 @@ pub fn to_chars_6(
 ) -> std_to_chars_result {
     let mut digits: [i8; 9] = [0_i8; 9];
     let mut size: i32 = 0;
-    let mut negative: bool = ((value as i32) < 0);
+    let mut negative: bool = (value as i32) < 0;
     let mut __do_while = true;
     'loop_: while __do_while || ((value as i32) != 0) {
         __do_while = false;
-        let mut digit: i32 = ((value as i32) % base);
-        if (digit < 0) {
+        let mut digit: i32 = (value as i32) % base;
+        if digit < 0 {
             digit = -digit;
         }
-        digits[(size.postfix_inc()) as usize] = (if (digit < 10) {
-            ((('0' as i8) as i32) + digit)
+        digits[(size.postfix_inc()) as usize] = if digit < 10 {
+            (('0' as i8) as i32) + digit
         } else {
-            (((('a' as i8) as i32) + digit) - 10)
-        } as i8);
-        value = (((value as i32) / base) as i8);
+            ((('a' as i8) as i32) + digit) - 10
+        } as i8;
+        value = ((value as i32) / base) as i8;
     }
     if negative {
-        digits[(size.postfix_inc()) as usize] = ('-' as i8);
+        digits[(size.postfix_inc()) as usize] = '-' as i8;
     }
-    if ({ ((last).clone() - (first).clone()) as i64 } < { (size as i64) }) {
+    if { ((last).clone() - (first).clone()) as i64 } < { size as i64 } {
         return std_to_chars_result {
             ptr: (last).clone(),
             ec: std_errc_value_too_large,
         };
     }
-    'loop_: while (size > 0) {
+    'loop_: while size > 0 {
         first
             .postfix_inc()
             .write(digits[(*size.prefix_dec()) as usize]);
@@ -347,19 +347,19 @@ pub fn to_chars_6(
 pub fn __charconv_digit_7(mut c: i8, mut base: i32) -> i32 {
     let mut digit: i32 =
         if ((c as i32) >= (('0' as i8) as i32)) && ((c as i32) <= (('9' as i8) as i32)) {
-            ((c as i32) - (('0' as i8) as i32))
+            (c as i32) - (('0' as i8) as i32)
         } else {
             if ((c as i32) >= (('a' as i8) as i32)) && ((c as i32) <= (('z' as i8) as i32)) {
-                (((c as i32) - (('a' as i8) as i32)) + 10)
+                ((c as i32) - (('a' as i8) as i32)) + 10
             } else {
                 if ((c as i32) >= (('A' as i8) as i32)) && ((c as i32) <= (('Z' as i8) as i32)) {
-                    (((c as i32) - (('A' as i8) as i32)) + 10)
+                    ((c as i32) - (('A' as i8) as i32)) + 10
                 } else {
                     base
                 }
             }
         };
-    return if (digit < base) { digit } else { -1_i32 };
+    return if digit < base { digit } else { -1_i32 };
 }
 pub fn from_chars_8(
     mut first: Ptr<i8>,
@@ -380,38 +380,38 @@ pub fn from_chars_8(
     let mut digits: Ptr<i8> = (p).clone();
     let result: Value<i32> = Rc::new(RefCell::new(0));
     let mut overflow: bool = false;
-    'loop_: while ({ (p).clone() } != { (last).clone() }) {
+    'loop_: while { (p).clone() } != { (last).clone() } {
         'for_body: {
-            let mut digit: i32 = ({ __charconv_digit_7((p.read()), base) });
-            if (digit < 0) {
+            let mut digit: i32 = { __charconv_digit_7(p.read(), base) };
+            if digit < 0 {
                 break 'loop_;
             }
             if !(overflow) {
                 overflow = ::libcc2rs::mul_overflow(
-                    { (*result.borrow()) },
-                    (base as i32),
-                    (result.as_pointer()),
+                    { *result.borrow() },
+                    base as i32,
+                    result.as_pointer(),
                 );
             }
             if !(overflow) {
                 overflow = if negative {
                     ::libcc2rs::sub_overflow(
-                        { (*result.borrow()) },
-                        (digit as i32),
-                        (result.as_pointer()),
+                        { *result.borrow() },
+                        digit as i32,
+                        result.as_pointer(),
                     )
                 } else {
                     ::libcc2rs::add_overflow(
-                        { (*result.borrow()) },
-                        (digit as i32),
-                        (result.as_pointer()),
+                        { *result.borrow() },
+                        digit as i32,
+                        result.as_pointer(),
                     )
                 };
             }
         }
         p.prefix_inc();
     }
-    if ({ (p).clone() } == { (digits).clone() }) {
+    if { (p).clone() } == { (digits).clone() } {
         return std_from_chars_result {
             ptr: (first).clone(),
             ec: std_errc_invalid_argument,
@@ -423,7 +423,7 @@ pub fn from_chars_8(
             ec: std_errc_result_out_of_range,
         };
     }
-    value.write({ (*result.borrow()) });
+    value.write({ *result.borrow() });
     return std_from_chars_result {
         ptr: (p).clone(),
         ec: <std_errc>::default(),
@@ -442,38 +442,38 @@ pub fn from_chars_9(
     let mut digits: Ptr<i8> = (p).clone();
     let result: Value<u32> = Rc::new(RefCell::new(0_u32));
     let mut overflow: bool = false;
-    'loop_: while ({ (p).clone() } != { (last).clone() }) {
+    'loop_: while { (p).clone() } != { (last).clone() } {
         'for_body: {
-            let mut digit: i32 = ({ __charconv_digit_7((p.read()), base) });
-            if (digit < 0) {
+            let mut digit: i32 = { __charconv_digit_7(p.read(), base) };
+            if digit < 0 {
                 break 'loop_;
             }
             if !(overflow) {
                 overflow = ::libcc2rs::mul_overflow(
-                    { (*result.borrow()) },
-                    (base as u32),
-                    (result.as_pointer()),
+                    { *result.borrow() },
+                    base as u32,
+                    result.as_pointer(),
                 );
             }
             if !(overflow) {
                 overflow = if negative {
                     ::libcc2rs::sub_overflow(
-                        { (*result.borrow()) },
-                        (digit as u32),
-                        (result.as_pointer()),
+                        { *result.borrow() },
+                        digit as u32,
+                        result.as_pointer(),
                     )
                 } else {
                     ::libcc2rs::add_overflow(
-                        { (*result.borrow()) },
-                        (digit as u32),
-                        (result.as_pointer()),
+                        { *result.borrow() },
+                        digit as u32,
+                        result.as_pointer(),
                     )
                 };
             }
         }
         p.prefix_inc();
     }
-    if ({ (p).clone() } == { (digits).clone() }) {
+    if { (p).clone() } == { (digits).clone() } {
         return std_from_chars_result {
             ptr: (first).clone(),
             ec: std_errc_invalid_argument,
@@ -485,7 +485,7 @@ pub fn from_chars_9(
             ec: std_errc_result_out_of_range,
         };
     }
-    value.write({ (*result.borrow()) });
+    value.write({ *result.borrow() });
     return std_from_chars_result {
         ptr: (p).clone(),
         ec: <std_errc>::default(),
@@ -510,38 +510,27 @@ pub fn from_chars_10(
     let mut digits: Ptr<i8> = (p).clone();
     let result: Value<i8> = Rc::new(RefCell::new(0_i8));
     let mut overflow: bool = false;
-    'loop_: while ({ (p).clone() } != { (last).clone() }) {
+    'loop_: while { (p).clone() } != { (last).clone() } {
         'for_body: {
-            let mut digit: i32 = ({ __charconv_digit_7((p.read()), base) });
-            if (digit < 0) {
+            let mut digit: i32 = { __charconv_digit_7(p.read(), base) };
+            if digit < 0 {
                 break 'loop_;
             }
             if !(overflow) {
-                overflow = ::libcc2rs::mul_overflow(
-                    { (*result.borrow()) },
-                    (base as i8),
-                    (result.as_pointer()),
-                );
+                overflow =
+                    ::libcc2rs::mul_overflow({ *result.borrow() }, base as i8, result.as_pointer());
             }
             if !(overflow) {
                 overflow = if negative {
-                    ::libcc2rs::sub_overflow(
-                        { (*result.borrow()) },
-                        (digit as i8),
-                        (result.as_pointer()),
-                    )
+                    ::libcc2rs::sub_overflow({ *result.borrow() }, digit as i8, result.as_pointer())
                 } else {
-                    ::libcc2rs::add_overflow(
-                        { (*result.borrow()) },
-                        (digit as i8),
-                        (result.as_pointer()),
-                    )
+                    ::libcc2rs::add_overflow({ *result.borrow() }, digit as i8, result.as_pointer())
                 };
             }
         }
         p.prefix_inc();
     }
-    if ({ (p).clone() } == { (digits).clone() }) {
+    if { (p).clone() } == { (digits).clone() } {
         return std_from_chars_result {
             ptr: (first).clone(),
             ec: std_errc_invalid_argument,
@@ -553,7 +542,7 @@ pub fn from_chars_10(
             ec: std_errc_result_out_of_range,
         };
     }
-    value.write({ (*result.borrow()) });
+    value.write({ *result.borrow() });
     return std_from_chars_result {
         ptr: (p).clone(),
         ec: <std_errc>::default(),
@@ -572,38 +561,27 @@ pub fn from_chars_11(
     let mut digits: Ptr<i8> = (p).clone();
     let result: Value<u8> = Rc::new(RefCell::new(0_u8));
     let mut overflow: bool = false;
-    'loop_: while ({ (p).clone() } != { (last).clone() }) {
+    'loop_: while { (p).clone() } != { (last).clone() } {
         'for_body: {
-            let mut digit: i32 = ({ __charconv_digit_7((p.read()), base) });
-            if (digit < 0) {
+            let mut digit: i32 = { __charconv_digit_7(p.read(), base) };
+            if digit < 0 {
                 break 'loop_;
             }
             if !(overflow) {
-                overflow = ::libcc2rs::mul_overflow(
-                    { (*result.borrow()) },
-                    (base as u8),
-                    (result.as_pointer()),
-                );
+                overflow =
+                    ::libcc2rs::mul_overflow({ *result.borrow() }, base as u8, result.as_pointer());
             }
             if !(overflow) {
                 overflow = if negative {
-                    ::libcc2rs::sub_overflow(
-                        { (*result.borrow()) },
-                        (digit as u8),
-                        (result.as_pointer()),
-                    )
+                    ::libcc2rs::sub_overflow({ *result.borrow() }, digit as u8, result.as_pointer())
                 } else {
-                    ::libcc2rs::add_overflow(
-                        { (*result.borrow()) },
-                        (digit as u8),
-                        (result.as_pointer()),
-                    )
+                    ::libcc2rs::add_overflow({ *result.borrow() }, digit as u8, result.as_pointer())
                 };
             }
         }
         p.prefix_inc();
     }
-    if ({ (p).clone() } == { (digits).clone() }) {
+    if { (p).clone() } == { (digits).clone() } {
         return std_from_chars_result {
             ptr: (first).clone(),
             ec: std_errc_invalid_argument,
@@ -615,7 +593,7 @@ pub fn from_chars_11(
             ec: std_errc_result_out_of_range,
         };
     }
-    value.write({ (*result.borrow()) });
+    value.write({ *result.borrow() });
     return std_from_chars_result {
         ptr: (p).clone(),
         ec: <std_errc>::default(),
@@ -640,38 +618,38 @@ pub fn from_chars_12(
     let mut digits: Ptr<i8> = (p).clone();
     let result: Value<i64> = Rc::new(RefCell::new(0_i64));
     let mut overflow: bool = false;
-    'loop_: while ({ (p).clone() } != { (last).clone() }) {
+    'loop_: while { (p).clone() } != { (last).clone() } {
         'for_body: {
-            let mut digit: i32 = ({ __charconv_digit_7((p.read()), base) });
-            if (digit < 0) {
+            let mut digit: i32 = { __charconv_digit_7(p.read(), base) };
+            if digit < 0 {
                 break 'loop_;
             }
             if !(overflow) {
                 overflow = ::libcc2rs::mul_overflow(
-                    { (*result.borrow()) },
-                    (base as i64),
-                    (result.as_pointer()),
+                    { *result.borrow() },
+                    base as i64,
+                    result.as_pointer(),
                 );
             }
             if !(overflow) {
                 overflow = if negative {
                     ::libcc2rs::sub_overflow(
-                        { (*result.borrow()) },
-                        (digit as i64),
-                        (result.as_pointer()),
+                        { *result.borrow() },
+                        digit as i64,
+                        result.as_pointer(),
                     )
                 } else {
                     ::libcc2rs::add_overflow(
-                        { (*result.borrow()) },
-                        (digit as i64),
-                        (result.as_pointer()),
+                        { *result.borrow() },
+                        digit as i64,
+                        result.as_pointer(),
                     )
                 };
             }
         }
         p.prefix_inc();
     }
-    if ({ (p).clone() } == { (digits).clone() }) {
+    if { (p).clone() } == { (digits).clone() } {
         return std_from_chars_result {
             ptr: (first).clone(),
             ec: std_errc_invalid_argument,
@@ -683,17 +661,17 @@ pub fn from_chars_12(
             ec: std_errc_result_out_of_range,
         };
     }
-    value.write({ (*result.borrow()) });
+    value.write({ *result.borrow() });
     return std_from_chars_result {
         ptr: (p).clone(),
         ec: <std_errc>::default(),
     };
 }
 pub fn __charconv_parse_13(mut s: Ptr<i8>, mut end: Ptr<Ptr<i8>>, mut _a2: f32) -> f32 {
-    return libcc2rs::c_strtof(((s).clone()), ((end).clone()));
+    return libcc2rs::c_strtof((s).clone(), (end).clone());
 }
 pub fn __charconv_parse_14(mut s: Ptr<i8>, mut end: Ptr<Ptr<i8>>, mut _a2: f64) -> f64 {
-    return libcc2rs::c_strtod(((s).clone()), ((end).clone()));
+    return libcc2rs::c_strtod((s).clone(), (end).clone());
 }
 pub fn __charconv_print_15(
     mut s: Ptr<i8>,
@@ -703,11 +681,7 @@ pub fn __charconv_print_15(
     mut value: f64,
 ) -> i32 {
     let spec: Value<Box<[i8]>> = Rc::new(RefCell::new(Box::<[_]>::from([
-        ('%' as i8),
-        ('.' as i8),
-        ('*' as i8),
-        format,
-        ('\0' as i8),
+        '%' as i8, '.' as i8, '*' as i8, format, '\0' as i8,
     ])));
     return {
         let __b = (spec.decay()).with_c_bytes(|__fmt| {
@@ -719,7 +693,7 @@ pub fn __charconv_print_15(
         if (n) > 0 {
             let __n = ::std::cmp::min(__b.len(), (n) - 1);
             (s).write_c_bytes(&__b[..__n]);
-            elem!((s), __n).write(0);
+            elem!(s, __n).write(0);
         }
         __b.len() as i32
     };
@@ -741,21 +715,21 @@ pub struct std___charconv_decimal {
 }
 pub fn __charconv_next_16(mut text: Ptr<i8>) -> bool {
     let mut p: Ptr<i8> = (text).clone();
-    'loop_: while (((p.read()) as i32) != (('e' as i8) as i32)) {
+    'loop_: while ((p.read()) as i32) != (('e' as i8) as i32) {
         p.prefix_inc();
     }
-    'loop_: while ({ (p).clone() } != { (text).clone() }) {
+    'loop_: while { (p).clone() } != { (text).clone() } {
         p.prefix_dec();
-        if (((p.read()) as i32) == (('.' as i8) as i32)) {
+        if ((p.read()) as i32) == (('.' as i8) as i32) {
             continue 'loop_;
         }
-        if (((p.read()) as i32) != (('9' as i8) as i32)) {
+        if ((p.read()) as i32) != (('9' as i8) as i32) {
             p.with_mut(|__v| {
                 __v.prefix_inc();
             });
             return true;
         }
-        p.write(('0' as i8));
+        p.write('0' as i8);
     }
     return false;
 }
@@ -764,24 +738,24 @@ pub fn __charconv_shortest_17(mut value: f32) -> std___charconv_decimal {
     let text: Value<Box<[i8]>> =
         Rc::new(RefCell::new((0..64).map(|_| 0_i8).collect::<Box<[i8]>>()));
     let exponent: Value<i32> = Rc::new(RefCell::new(0));
-    let mut power: bool = ({
-        let (__result, __out) = libcc2rs::math::frexpf((value));
+    let mut power: bool = {
+        let (__result, __out) = libcc2rs::math::frexpf(value);
         (exponent.as_pointer()).write(__out);
         __result
-    } == (0.5_f64 as f32));
+    } == (0.5_f64 as f32);
     {
         let mut precision: i32 = 0;
         'loop_: while true {
             'for_body: {
-                ({
+                {
                     __charconv_print_15(
                         text.decay(),
                         ::std::mem::size_of::<[i8; 64]>(),
-                        ('e' as i8),
+                        'e' as i8,
                         precision,
-                        (value as f64),
+                        value as f64,
                     )
-                });
+                };
                 if (precision >= 36)
                     || (({ __charconv_parse_13(text.decay(), Ptr::<Ptr<i8>>::null(), 0_f32) })
                         == value)
@@ -800,17 +774,17 @@ pub fn __charconv_shortest_17(mut value: f32) -> std___charconv_decimal {
         }
     }
     let mut p: Ptr<i8> = text.decay();
-    'loop_: while (((p.read()) as i32) != (('e' as i8) as i32)) {
+    'loop_: while ((p.read()) as i32) != (('e' as i8) as i32) {
         'for_body: {
             if (((p.read()) as i32) >= (('0' as i8) as i32))
                 && (((p.read()) as i32) <= (('9' as i8) as i32))
             {
-                result.digits[(result.size.postfix_inc()) as usize] = (p.read());
+                result.digits[(result.size.postfix_inc()) as usize] = p.read();
             }
         }
         p.prefix_inc();
     }
-    result.exponent = (libcc2rs::c_strtol((p.offset((1) as isize)), Ptr::null(), 10) as i32 + 1);
+    result.exponent = libcc2rs::c_strtol(p.offset((1) as isize), Ptr::null(), 10) as i32 + 1;
     'loop_: while (result.size > 1)
         && ((result.digits[(result.size - 1) as usize] as i32) == (('0' as i8) as i32))
     {
@@ -823,24 +797,24 @@ pub fn __charconv_shortest_18(mut value: f64) -> std___charconv_decimal {
     let text: Value<Box<[i8]>> =
         Rc::new(RefCell::new((0..64).map(|_| 0_i8).collect::<Box<[i8]>>()));
     let exponent: Value<i32> = Rc::new(RefCell::new(0));
-    let mut power: bool = ({
-        let (__result, __out) = libcc2rs::math::frexp((value));
+    let mut power: bool = {
+        let (__result, __out) = libcc2rs::math::frexp(value);
         (exponent.as_pointer()).write(__out);
         __result
-    } == 0.5_f64);
+    } == 0.5_f64;
     {
         let mut precision: i32 = 0;
         'loop_: while true {
             'for_body: {
-                ({
+                {
                     __charconv_print_15(
                         text.decay(),
                         ::std::mem::size_of::<[i8; 64]>(),
-                        ('e' as i8),
+                        'e' as i8,
                         precision,
-                        (value as f64),
+                        value as f64,
                     )
-                });
+                };
                 if (precision >= 36)
                     || (({ __charconv_parse_14(text.decay(), Ptr::<Ptr<i8>>::null(), 0_f64) })
                         == value)
@@ -859,17 +833,17 @@ pub fn __charconv_shortest_18(mut value: f64) -> std___charconv_decimal {
         }
     }
     let mut p: Ptr<i8> = text.decay();
-    'loop_: while (((p.read()) as i32) != (('e' as i8) as i32)) {
+    'loop_: while ((p.read()) as i32) != (('e' as i8) as i32) {
         'for_body: {
             if (((p.read()) as i32) >= (('0' as i8) as i32))
                 && (((p.read()) as i32) <= (('9' as i8) as i32))
             {
-                result.digits[(result.size.postfix_inc()) as usize] = (p.read());
+                result.digits[(result.size.postfix_inc()) as usize] = p.read();
             }
         }
         p.prefix_inc();
     }
-    result.exponent = (libcc2rs::c_strtol((p.offset((1) as isize)), Ptr::null(), 10) as i32 + 1);
+    result.exponent = libcc2rs::c_strtol(p.offset((1) as isize), Ptr::null(), 10) as i32 + 1;
     'loop_: while (result.size > 1)
         && ((result.digits[(result.size - 1) as usize] as i32) == (('0' as i8) as i32))
     {
@@ -895,7 +869,7 @@ pub struct std___charconv_output {
 impl std___charconv_output {
     pub fn put_1(this: LvalueRef<Self>, mut c: i8) {
         let this = this.as_pointer();
-        if ({ field!(this, first).cloned() } == { field!(this, last).cloned() }) {
+        if { field!(this, first).cloned() } == { field!(this, last).cloned() } {
             field!(this, failed).write(true);
         } else {
             field!(this, first)
@@ -905,9 +879,11 @@ impl std___charconv_output {
     }
     pub fn put_2(this: LvalueRef<Self>, mut s: Ptr<i8>) {
         let this = this.as_pointer();
-        'loop_: while (((s.read()) as i32) != (('\0' as i8) as i32)) {
+        'loop_: while ((s.read()) as i32) != (('\0' as i8) as i32) {
             'for_body: {
-                ({ std___charconv_output::put_1(LvalueRef::bind(this.clone()), (s.read())) });
+                {
+                    std___charconv_output::put_1(LvalueRef::bind(this.clone()), s.read())
+                };
             }
             s.prefix_inc();
         }
@@ -935,25 +911,27 @@ pub fn __charconv_put_special_19(
     let out = out.as_pointer();
     let value = value.as_pointer();
     if (value.read()).is_sign_negative() {
-        ({ std___charconv_output::put_1(LvalueRef::bind((out).clone()), ('-' as i8)) });
+        {
+            std___charconv_output::put_1(LvalueRef::bind((out).clone()), '-' as i8)
+        };
         value.write(-(value.read()));
     }
     if (value.read()).is_nan() {
-        ({
+        {
             std___charconv_output::put_2(
                 LvalueRef::bind((out).clone()),
                 Ptr::<i8>::from_string_literal(b"nan"),
             )
-        });
+        };
         return true;
     }
     if (value.read()).is_infinite() {
-        ({
+        {
             std___charconv_output::put_2(
                 LvalueRef::bind((out).clone()),
                 Ptr::<i8>::from_string_literal(b"inf"),
             )
-        });
+        };
         return true;
     }
     return false;
@@ -965,25 +943,27 @@ pub fn __charconv_put_special_20(
     let out = out.as_pointer();
     let value = value.as_pointer();
     if (value.read()).is_sign_negative() {
-        ({ std___charconv_output::put_1(LvalueRef::bind((out).clone()), ('-' as i8)) });
+        {
+            std___charconv_output::put_1(LvalueRef::bind((out).clone()), '-' as i8)
+        };
         value.write(-(value.read()));
     }
     if (value.read()).is_nan() {
-        ({
+        {
             std___charconv_output::put_2(
                 LvalueRef::bind((out).clone()),
                 Ptr::<i8>::from_string_literal(b"nan"),
             )
-        });
+        };
         return true;
     }
     if (value.read()).is_infinite() {
-        ({
+        {
             std___charconv_output::put_2(
                 LvalueRef::bind((out).clone()),
                 Ptr::<i8>::from_string_literal(b"inf"),
             )
-        });
+        };
         return true;
     }
     return false;
@@ -995,17 +975,15 @@ pub fn __charconv_put_exponent_21(
     mut min_digits: i32,
 ) {
     let out = out.as_pointer();
-    ({ std___charconv_output::put_1(LvalueRef::bind((out).clone()), letter) });
-    ({
+    {
+        std___charconv_output::put_1(LvalueRef::bind((out).clone()), letter)
+    };
+    {
         std___charconv_output::put_1(
             LvalueRef::bind((out).clone()),
-            if (exponent < 0) {
-                ('-' as i8)
-            } else {
-                ('+' as i8)
-            },
+            if exponent < 0 { '-' as i8 } else { '+' as i8 },
         )
-    });
+    };
     let digits: Value<Box<[i8]>> =
         Rc::new(RefCell::new((0..8).map(|_| 0_i8).collect::<Box<[i8]>>()));
     let mut end: Ptr<i8> = {
@@ -1015,21 +993,25 @@ pub fn __charconv_put_exponent_21(
                 digits
                     .decay()
                     .offset((::std::mem::size_of::<[i8; 8]>()) as isize),
-                if (exponent < 0) { -exponent } else { exponent },
+                if exponent < 0 { -exponent } else { exponent },
                 10,
             )
         })
         .ptr
         .clone()
     };
-    if ({ ((end).clone() - digits.decay()) as i64 } < { (min_digits as i64) }) {
-        ({ std___charconv_output::put_1(LvalueRef::bind((out).clone()), ('0' as i8)) });
+    if { ((end).clone() - digits.decay()) as i64 } < { min_digits as i64 } {
+        {
+            std___charconv_output::put_1(LvalueRef::bind((out).clone()), '0' as i8)
+        };
     }
     {
         let mut p: Ptr<i8> = digits.decay();
-        'loop_: while ({ (p).clone() } != { (end).clone() }) {
+        'loop_: while { (p).clone() } != { (end).clone() } {
             'for_body: {
-                ({ std___charconv_output::put_1(LvalueRef::bind((out).clone()), (p.read())) });
+                {
+                    std___charconv_output::put_1(LvalueRef::bind((out).clone()), p.read())
+                };
             }
             p.prefix_inc();
         }
@@ -1044,7 +1026,7 @@ pub fn __charconv_put_hex_22(
     let mut scale: i32 = 0;
     if (precision < 0) && (value != 0_f32) && (value < f32::MIN_POSITIVE) {
         scale = 200;
-        value = libcc2rs::math::scalbnf((value), (scale));
+        value = libcc2rs::math::scalbnf(value, scale);
     }
     let text: Value<Box<[i8]>> =
         Rc::new(RefCell::new((0..64).map(|_| 0_i8).collect::<Box<[i8]>>()));
@@ -1055,10 +1037,10 @@ pub fn __charconv_put_hex_22(
     };
     let mut p: Ptr<i8> = text.decay();
     let mut exponent: i32 = 0;
-    if (precision > 40) {
+    if precision > 40 {
         precision = 40;
     }
-    if (precision < 0) {
+    if precision < 0 {
         {
             let mut __tmp_0 = { text.decay() };
             let __b = (format).with_c_bytes(|__fmt| {
@@ -1067,45 +1049,48 @@ pub fn __charconv_put_hex_22(
             if (::std::mem::size_of::<[i8; 64]>()) > 0 {
                 let __n = ::std::cmp::min(__b.len(), (::std::mem::size_of::<[i8; 64]>()) - 1);
                 (__tmp_0).write_c_bytes(&__b[..__n]);
-                elem!((__tmp_0), __n).write(0);
+                elem!(__tmp_0, __n).write(0);
             }
             __b.len() as i32
         };
     } else {
-        ({
+        {
             __charconv_print_15(
                 text.decay(),
                 ::std::mem::size_of::<[i8; 64]>(),
-                ('a' as i8),
+                'a' as i8,
                 precision,
-                (value as f64),
+                value as f64,
             )
-        });
+        };
     }
     if (true) && (precision >= 0) && (value != 0_f32) && (value < f32::MIN_POSITIVE) {
-        ({
+        {
             __charconv_print_15(
                 text.decay(),
                 ::std::mem::size_of::<[i8; 64]>(),
-                ('a' as i8),
+                'a' as i8,
                 precision,
-                (1_f64 + libcc2rs::math::scalbn((value as f64), (126))),
+                1_f64 + libcc2rs::math::scalbn(value as f64, 126),
             )
-        });
+        };
         (*text.borrow_mut())[(2) as usize] =
             { (((*text.borrow())[(2) as usize] as i32) - 1) as i8 };
         scale = 126;
     }
     p += 2;
-    'loop_: while (((p.read()) as i32) != (('p' as i8) as i32)) {
+    'loop_: while ((p.read()) as i32) != (('p' as i8) as i32) {
         'for_body: {
-            ({ std___charconv_output::put_1(LvalueRef::bind((out).clone()), (p.read())) });
+            {
+                std___charconv_output::put_1(LvalueRef::bind((out).clone()), p.read())
+            };
         }
         p.prefix_inc();
     }
-    exponent =
-        ({ libcc2rs::c_strtol((p.offset((1) as isize)), Ptr::null(), 10) as i32 } - { scale });
-    ({ __charconv_put_exponent_21(LvalueRef::bind((out).clone()), ('p' as i8), exponent, 1) });
+    exponent = { libcc2rs::c_strtol(p.offset((1) as isize), Ptr::null(), 10) as i32 } - { scale };
+    {
+        __charconv_put_exponent_21(LvalueRef::bind((out).clone()), 'p' as i8, exponent, 1)
+    };
 }
 pub fn __charconv_put_hex_23(
     out: LvalueRef<std___charconv_output>,
@@ -1116,7 +1101,7 @@ pub fn __charconv_put_hex_23(
     let mut scale: i32 = 0;
     if (precision < 0) && (value != 0_f64) && (value < f64::MIN_POSITIVE) {
         scale = 200;
-        value = libcc2rs::math::scalbn((value), (scale));
+        value = libcc2rs::math::scalbn(value, scale);
     }
     let text: Value<Box<[i8]>> =
         Rc::new(RefCell::new((0..64).map(|_| 0_i8).collect::<Box<[i8]>>()));
@@ -1127,10 +1112,10 @@ pub fn __charconv_put_hex_23(
     };
     let mut p: Ptr<i8> = text.decay();
     let mut exponent: i32 = 0;
-    if (precision > 40) {
+    if precision > 40 {
         precision = 40;
     }
-    if (precision < 0) {
+    if precision < 0 {
         {
             let mut __tmp_1 = { text.decay() };
             let __b = (format).with_c_bytes(|__fmt| {
@@ -1139,32 +1124,35 @@ pub fn __charconv_put_hex_23(
             if (::std::mem::size_of::<[i8; 64]>()) > 0 {
                 let __n = ::std::cmp::min(__b.len(), (::std::mem::size_of::<[i8; 64]>()) - 1);
                 (__tmp_1).write_c_bytes(&__b[..__n]);
-                elem!((__tmp_1), __n).write(0);
+                elem!(__tmp_1, __n).write(0);
             }
             __b.len() as i32
         };
     } else {
-        ({
+        {
             __charconv_print_15(
                 text.decay(),
                 ::std::mem::size_of::<[i8; 64]>(),
-                ('a' as i8),
+                'a' as i8,
                 precision,
-                (value as f64),
+                value as f64,
             )
-        });
+        };
     }
     {}
     p += 2;
-    'loop_: while (((p.read()) as i32) != (('p' as i8) as i32)) {
+    'loop_: while ((p.read()) as i32) != (('p' as i8) as i32) {
         'for_body: {
-            ({ std___charconv_output::put_1(LvalueRef::bind((out).clone()), (p.read())) });
+            {
+                std___charconv_output::put_1(LvalueRef::bind((out).clone()), p.read())
+            };
         }
         p.prefix_inc();
     }
-    exponent =
-        ({ libcc2rs::c_strtol((p.offset((1) as isize)), Ptr::null(), 10) as i32 } - { scale });
-    ({ __charconv_put_exponent_21(LvalueRef::bind((out).clone()), ('p' as i8), exponent, 1) });
+    exponent = { libcc2rs::c_strtol(p.offset((1) as isize), Ptr::null(), 10) as i32 } - { scale };
+    {
+        __charconv_put_exponent_21(LvalueRef::bind((out).clone()), 'p' as i8, exponent, 1)
+    };
 }
 pub fn __charconv_to_chars_24(
     mut first: Ptr<i8>,
@@ -1179,141 +1167,143 @@ pub fn __charconv_to_chars_24(
         last: (last).clone(),
         failed: false,
     }));
-    if ({
+    if {
         __charconv_put_special_19(
             LvalueRef::bind(out.as_pointer()),
             LvalueRef::bind(value.as_pointer()),
         )
-    }) {
-        return ({ std___charconv_output::result(LvalueRef::bind(out.as_pointer())) });
+    } {
+        return { std___charconv_output::result(LvalueRef::bind(out.as_pointer())) };
     }
-    if (format == std_chars_format_hex) {
-        ({
+    if format == std_chars_format_hex {
+        {
             __charconv_put_hex_22(
                 LvalueRef::bind(out.as_pointer()),
-                { (*value.borrow()) },
+                { *value.borrow() },
                 -1_i32,
             )
-        });
-        return ({ std___charconv_output::result(LvalueRef::bind(out.as_pointer())) });
+        };
+        return { std___charconv_output::result(LvalueRef::bind(out.as_pointer())) };
     }
-    let mut decimal: std___charconv_decimal = ({ __charconv_shortest_17({ (*value.borrow()) }) });
-    let mut exponent: i32 = if ((*value.borrow()) == 0_f32) {
+    let mut decimal: std___charconv_decimal = { __charconv_shortest_17({ *value.borrow() }) };
+    let mut exponent: i32 = if (*value.borrow()) == 0_f32 {
         0
     } else {
-        (decimal.exponent - 1)
+        decimal.exponent - 1
     };
-    let mut scientific: bool = (format == std_chars_format_scientific);
+    let mut scientific: bool = format == std_chars_format_scientific;
     if plain {
-        let mut point: i32 = ((decimal.size > 1) as i32);
-        let mut with_exponent: i32 = ((decimal.size + point)
+        let mut point: i32 = (decimal.size > 1) as i32;
+        let mut with_exponent: i32 = (decimal.size + point)
             + (if (exponent >= 100) || (exponent <= -100_i32) {
                 5
             } else {
                 4
-            }));
-        let mut without: i32 = if (exponent < 0) {
-            ((decimal.size + 1) - exponent)
+            });
+        let mut without: i32 = if exponent < 0 {
+            (decimal.size + 1) - exponent
         } else {
-            if ((exponent + 1) >= decimal.size) {
-                (exponent + 1)
+            if (exponent + 1) >= decimal.size {
+                exponent + 1
             } else {
-                (decimal.size + 1)
+                decimal.size + 1
             }
         };
-        scientific = (with_exponent < without);
-    } else if (format == std_chars_format_general) {
+        scientific = with_exponent < without;
+    } else if format == std_chars_format_general {
         scientific = (exponent < -4_i32) || (exponent >= 6);
     }
     if scientific {
-        ({
+        {
             std___charconv_output::put_1(
                 LvalueRef::bind(out.as_pointer()),
                 decimal.digits[(0) as usize],
             )
-        });
-        if (decimal.size > 1) {
-            ({ std___charconv_output::put_1(LvalueRef::bind(out.as_pointer()), ('.' as i8)) });
+        };
+        if decimal.size > 1 {
+            {
+                std___charconv_output::put_1(LvalueRef::bind(out.as_pointer()), '.' as i8)
+            };
             {
                 let mut i: i32 = 1;
-                'loop_: while (i < decimal.size) {
+                'loop_: while i < decimal.size {
                     'for_body: {
-                        ({
+                        {
                             std___charconv_output::put_1(
                                 LvalueRef::bind(out.as_pointer()),
                                 decimal.digits[(i) as usize],
                             )
-                        });
+                        };
                     }
                     i.prefix_inc();
                 }
             }
         }
-        ({
-            __charconv_put_exponent_21(LvalueRef::bind(out.as_pointer()), ('e' as i8), exponent, 2)
-        });
-    } else if (exponent < 0) {
-        ({
+        ({ __charconv_put_exponent_21(LvalueRef::bind(out.as_pointer()), 'e' as i8, exponent, 2) });
+    } else if exponent < 0 {
+        {
             std___charconv_output::put_2(
                 LvalueRef::bind(out.as_pointer()),
                 Ptr::<i8>::from_string_literal(b"0."),
             )
-        });
+        };
         {
             let mut i: i32 = -1_i32;
-            'loop_: while (i > exponent) {
+            'loop_: while i > exponent {
                 'for_body: {
-                    ({
-                        std___charconv_output::put_1(LvalueRef::bind(out.as_pointer()), ('0' as i8))
-                    });
+                    {
+                        std___charconv_output::put_1(LvalueRef::bind(out.as_pointer()), '0' as i8)
+                    };
                 }
                 i.prefix_dec();
             }
         }
         {
             let mut i: i32 = 0;
-            'loop_: while (i < decimal.size) {
+            'loop_: while i < decimal.size {
                 'for_body: {
-                    ({
+                    {
                         std___charconv_output::put_1(
                             LvalueRef::bind(out.as_pointer()),
                             decimal.digits[(i) as usize],
                         )
-                    });
+                    };
                 }
                 i.prefix_inc();
             }
         }
-    } else if ((exponent + 1) > decimal.size) {
-        let mut size: i32 = ({
-            __charconv_print_15(Ptr::<i8>::null(), 0_usize, ('f' as i8), 0, {
-                ((*value.borrow()) as f64)
+    } else if (exponent + 1) > decimal.size {
+        let mut size: i32 = {
+            __charconv_print_15(Ptr::<i8>::null(), 0_usize, 'f' as i8, 0, {
+                (*value.borrow()) as f64
             })
-        });
+        };
         let mut text: Ptr<i8> = Ptr::alloc_array(
             (0..((size + 1) as usize))
                 .map(|_| 0_i8)
                 .collect::<Box<[i8]>>(),
         );
-        ({
-            __charconv_print_15((text).clone(), ((size + 1) as usize), ('f' as i8), 0, {
-                ((*value.borrow()) as f64)
+        {
+            __charconv_print_15((text).clone(), (size + 1) as usize, 'f' as i8, 0, {
+                (*value.borrow()) as f64
             })
-        });
-        ({ std___charconv_output::put_2(LvalueRef::bind(out.as_pointer()), (text).clone()) });
+        };
+        {
+            std___charconv_output::put_2(LvalueRef::bind(out.as_pointer()), (text).clone())
+        };
         text.delete();
     } else {
         {
             let mut i: i32 = 0;
-            'loop_: while (i < decimal.size) {
+            'loop_: while i < decimal.size {
                 'for_body: {
-                    if (i == (exponent + 1)) {
-                        ({
+                    if i == (exponent + 1) {
+                        {
                             std___charconv_output::put_1(
                                 LvalueRef::bind(out.as_pointer()),
-                                ('.' as i8),
+                                '.' as i8,
                             )
-                        });
+                        };
                     }
                     ({
                         std___charconv_output::put_1(
@@ -1326,7 +1316,7 @@ pub fn __charconv_to_chars_24(
             }
         }
     }
-    return ({ std___charconv_output::result(LvalueRef::bind(out.as_pointer())) });
+    return { std___charconv_output::result(LvalueRef::bind(out.as_pointer())) };
 }
 pub fn __charconv_to_chars_25(
     mut first: Ptr<i8>,
@@ -1341,141 +1331,143 @@ pub fn __charconv_to_chars_25(
         last: (last).clone(),
         failed: false,
     }));
-    if ({
+    if {
         __charconv_put_special_20(
             LvalueRef::bind(out.as_pointer()),
             LvalueRef::bind(value.as_pointer()),
         )
-    }) {
-        return ({ std___charconv_output::result(LvalueRef::bind(out.as_pointer())) });
+    } {
+        return { std___charconv_output::result(LvalueRef::bind(out.as_pointer())) };
     }
-    if (format == std_chars_format_hex) {
-        ({
+    if format == std_chars_format_hex {
+        {
             __charconv_put_hex_23(
                 LvalueRef::bind(out.as_pointer()),
-                { (*value.borrow()) },
+                { *value.borrow() },
                 -1_i32,
             )
-        });
-        return ({ std___charconv_output::result(LvalueRef::bind(out.as_pointer())) });
+        };
+        return { std___charconv_output::result(LvalueRef::bind(out.as_pointer())) };
     }
-    let mut decimal: std___charconv_decimal = ({ __charconv_shortest_18({ (*value.borrow()) }) });
-    let mut exponent: i32 = if ((*value.borrow()) == 0_f64) {
+    let mut decimal: std___charconv_decimal = { __charconv_shortest_18({ *value.borrow() }) };
+    let mut exponent: i32 = if (*value.borrow()) == 0_f64 {
         0
     } else {
-        (decimal.exponent - 1)
+        decimal.exponent - 1
     };
-    let mut scientific: bool = (format == std_chars_format_scientific);
+    let mut scientific: bool = format == std_chars_format_scientific;
     if plain {
-        let mut point: i32 = ((decimal.size > 1) as i32);
-        let mut with_exponent: i32 = ((decimal.size + point)
+        let mut point: i32 = (decimal.size > 1) as i32;
+        let mut with_exponent: i32 = (decimal.size + point)
             + (if (exponent >= 100) || (exponent <= -100_i32) {
                 5
             } else {
                 4
-            }));
-        let mut without: i32 = if (exponent < 0) {
-            ((decimal.size + 1) - exponent)
+            });
+        let mut without: i32 = if exponent < 0 {
+            (decimal.size + 1) - exponent
         } else {
-            if ((exponent + 1) >= decimal.size) {
-                (exponent + 1)
+            if (exponent + 1) >= decimal.size {
+                exponent + 1
             } else {
-                (decimal.size + 1)
+                decimal.size + 1
             }
         };
-        scientific = (with_exponent < without);
-    } else if (format == std_chars_format_general) {
+        scientific = with_exponent < without;
+    } else if format == std_chars_format_general {
         scientific = (exponent < -4_i32) || (exponent >= 6);
     }
     if scientific {
-        ({
+        {
             std___charconv_output::put_1(
                 LvalueRef::bind(out.as_pointer()),
                 decimal.digits[(0) as usize],
             )
-        });
-        if (decimal.size > 1) {
-            ({ std___charconv_output::put_1(LvalueRef::bind(out.as_pointer()), ('.' as i8)) });
+        };
+        if decimal.size > 1 {
+            {
+                std___charconv_output::put_1(LvalueRef::bind(out.as_pointer()), '.' as i8)
+            };
             {
                 let mut i: i32 = 1;
-                'loop_: while (i < decimal.size) {
+                'loop_: while i < decimal.size {
                     'for_body: {
-                        ({
+                        {
                             std___charconv_output::put_1(
                                 LvalueRef::bind(out.as_pointer()),
                                 decimal.digits[(i) as usize],
                             )
-                        });
+                        };
                     }
                     i.prefix_inc();
                 }
             }
         }
-        ({
-            __charconv_put_exponent_21(LvalueRef::bind(out.as_pointer()), ('e' as i8), exponent, 2)
-        });
-    } else if (exponent < 0) {
-        ({
+        ({ __charconv_put_exponent_21(LvalueRef::bind(out.as_pointer()), 'e' as i8, exponent, 2) });
+    } else if exponent < 0 {
+        {
             std___charconv_output::put_2(
                 LvalueRef::bind(out.as_pointer()),
                 Ptr::<i8>::from_string_literal(b"0."),
             )
-        });
+        };
         {
             let mut i: i32 = -1_i32;
-            'loop_: while (i > exponent) {
+            'loop_: while i > exponent {
                 'for_body: {
-                    ({
-                        std___charconv_output::put_1(LvalueRef::bind(out.as_pointer()), ('0' as i8))
-                    });
+                    {
+                        std___charconv_output::put_1(LvalueRef::bind(out.as_pointer()), '0' as i8)
+                    };
                 }
                 i.prefix_dec();
             }
         }
         {
             let mut i: i32 = 0;
-            'loop_: while (i < decimal.size) {
+            'loop_: while i < decimal.size {
                 'for_body: {
-                    ({
+                    {
                         std___charconv_output::put_1(
                             LvalueRef::bind(out.as_pointer()),
                             decimal.digits[(i) as usize],
                         )
-                    });
+                    };
                 }
                 i.prefix_inc();
             }
         }
-    } else if ((exponent + 1) > decimal.size) {
-        let mut size: i32 = ({
-            __charconv_print_15(Ptr::<i8>::null(), 0_usize, ('f' as i8), 0, {
-                ((*value.borrow()) as f64)
+    } else if (exponent + 1) > decimal.size {
+        let mut size: i32 = {
+            __charconv_print_15(Ptr::<i8>::null(), 0_usize, 'f' as i8, 0, {
+                (*value.borrow()) as f64
             })
-        });
+        };
         let mut text: Ptr<i8> = Ptr::alloc_array(
             (0..((size + 1) as usize))
                 .map(|_| 0_i8)
                 .collect::<Box<[i8]>>(),
         );
-        ({
-            __charconv_print_15((text).clone(), ((size + 1) as usize), ('f' as i8), 0, {
-                ((*value.borrow()) as f64)
+        {
+            __charconv_print_15((text).clone(), (size + 1) as usize, 'f' as i8, 0, {
+                (*value.borrow()) as f64
             })
-        });
-        ({ std___charconv_output::put_2(LvalueRef::bind(out.as_pointer()), (text).clone()) });
+        };
+        {
+            std___charconv_output::put_2(LvalueRef::bind(out.as_pointer()), (text).clone())
+        };
         text.delete();
     } else {
         {
             let mut i: i32 = 0;
-            'loop_: while (i < decimal.size) {
+            'loop_: while i < decimal.size {
                 'for_body: {
-                    if (i == (exponent + 1)) {
-                        ({
+                    if i == (exponent + 1) {
+                        {
                             std___charconv_output::put_1(
                                 LvalueRef::bind(out.as_pointer()),
-                                ('.' as i8),
+                                '.' as i8,
                             )
-                        });
+                        };
                     }
                     ({
                         std___charconv_output::put_1(
@@ -1488,7 +1480,7 @@ pub fn __charconv_to_chars_25(
             }
         }
     }
-    return ({ std___charconv_output::result(LvalueRef::bind(out.as_pointer())) });
+    return { std___charconv_output::result(LvalueRef::bind(out.as_pointer())) };
 }
 pub fn __charconv_to_chars_26(
     mut first: Ptr<i8>,
@@ -1503,54 +1495,56 @@ pub fn __charconv_to_chars_26(
         last: (last).clone(),
         failed: false,
     }));
-    if ({
+    if {
         __charconv_put_special_19(
             LvalueRef::bind(out.as_pointer()),
             LvalueRef::bind(value.as_pointer()),
         )
-    }) {
-        return ({ std___charconv_output::result(LvalueRef::bind(out.as_pointer())) });
+    } {
+        return { std___charconv_output::result(LvalueRef::bind(out.as_pointer())) };
     }
-    if (precision < 0) {
+    if precision < 0 {
         precision = 6;
     }
-    if (format == std_chars_format_hex) {
-        ({
+    if format == std_chars_format_hex {
+        {
             __charconv_put_hex_22(
                 LvalueRef::bind(out.as_pointer()),
-                { (*value.borrow()) },
+                { *value.borrow() },
                 precision,
             )
-        });
-        return ({ std___charconv_output::result(LvalueRef::bind(out.as_pointer())) });
+        };
+        return { std___charconv_output::result(LvalueRef::bind(out.as_pointer())) };
     };
-    let mut letter: i8 = if (format == std_chars_format_scientific) {
-        ('e' as i8)
+    let mut letter: i8 = if format == std_chars_format_scientific {
+        'e' as i8
     } else {
-        if (format == std_chars_format_fixed) {
-            ('f' as i8)
+        if format == std_chars_format_fixed {
+            'f' as i8
         } else {
-            ('g' as i8)
+            'g' as i8
         }
     };
-    let mut size: i32 = ({
+    let mut size: i32 = {
         __charconv_print_15(Ptr::<i8>::null(), 0_usize, letter, precision, {
-            ((*value.borrow()) as f64)
+            (*value.borrow()) as f64
         })
-    });
+    };
     let mut text: Ptr<i8> = Ptr::alloc_array(
         (0..((size + 1) as usize))
             .map(|_| 0_i8)
             .collect::<Box<[i8]>>(),
     );
-    ({
-        __charconv_print_15((text).clone(), ((size + 1) as usize), letter, precision, {
-            ((*value.borrow()) as f64)
+    {
+        __charconv_print_15((text).clone(), (size + 1) as usize, letter, precision, {
+            (*value.borrow()) as f64
         })
-    });
-    ({ std___charconv_output::put_2(LvalueRef::bind(out.as_pointer()), (text).clone()) });
+    };
+    {
+        std___charconv_output::put_2(LvalueRef::bind(out.as_pointer()), (text).clone())
+    };
     text.delete();
-    return ({ std___charconv_output::result(LvalueRef::bind(out.as_pointer())) });
+    return { std___charconv_output::result(LvalueRef::bind(out.as_pointer())) };
 }
 pub fn __charconv_to_chars_27(
     mut first: Ptr<i8>,
@@ -1565,57 +1559,59 @@ pub fn __charconv_to_chars_27(
         last: (last).clone(),
         failed: false,
     }));
-    if ({
+    if {
         __charconv_put_special_20(
             LvalueRef::bind(out.as_pointer()),
             LvalueRef::bind(value.as_pointer()),
         )
-    }) {
-        return ({ std___charconv_output::result(LvalueRef::bind(out.as_pointer())) });
+    } {
+        return { std___charconv_output::result(LvalueRef::bind(out.as_pointer())) };
     }
-    if (precision < 0) {
+    if precision < 0 {
         precision = 6;
     }
-    if (format == std_chars_format_hex) {
-        ({
+    if format == std_chars_format_hex {
+        {
             __charconv_put_hex_23(
                 LvalueRef::bind(out.as_pointer()),
-                { (*value.borrow()) },
+                { *value.borrow() },
                 precision,
             )
-        });
-        return ({ std___charconv_output::result(LvalueRef::bind(out.as_pointer())) });
+        };
+        return { std___charconv_output::result(LvalueRef::bind(out.as_pointer())) };
     };
-    let mut letter: i8 = if (format == std_chars_format_scientific) {
-        ('e' as i8)
+    let mut letter: i8 = if format == std_chars_format_scientific {
+        'e' as i8
     } else {
-        if (format == std_chars_format_fixed) {
-            ('f' as i8)
+        if format == std_chars_format_fixed {
+            'f' as i8
         } else {
-            ('g' as i8)
+            'g' as i8
         }
     };
-    let mut size: i32 = ({
+    let mut size: i32 = {
         __charconv_print_15(Ptr::<i8>::null(), 0_usize, letter, precision, {
-            ((*value.borrow()) as f64)
+            (*value.borrow()) as f64
         })
-    });
+    };
     let mut text: Ptr<i8> = Ptr::alloc_array(
         (0..((size + 1) as usize))
             .map(|_| 0_i8)
             .collect::<Box<[i8]>>(),
     );
-    ({
-        __charconv_print_15((text).clone(), ((size + 1) as usize), letter, precision, {
-            ((*value.borrow()) as f64)
+    {
+        __charconv_print_15((text).clone(), (size + 1) as usize, letter, precision, {
+            (*value.borrow()) as f64
         })
-    });
-    ({ std___charconv_output::put_2(LvalueRef::bind(out.as_pointer()), (text).clone()) });
+    };
+    {
+        std___charconv_output::put_2(LvalueRef::bind(out.as_pointer()), (text).clone())
+    };
     text.delete();
-    return ({ std___charconv_output::result(LvalueRef::bind(out.as_pointer())) });
+    return { std___charconv_output::result(LvalueRef::bind(out.as_pointer())) };
 }
 pub fn to_chars_28(mut first: Ptr<i8>, mut last: Ptr<i8>, mut value: f32) -> std_to_chars_result {
-    return ({ __charconv_to_chars_24(first, last, value, <std_chars_format>::default(), true) });
+    return { __charconv_to_chars_24(first, last, value, <std_chars_format>::default(), true) };
 }
 pub fn to_chars_29(
     mut first: Ptr<i8>,
@@ -1623,7 +1619,7 @@ pub fn to_chars_29(
     mut value: f32,
     mut format: std_chars_format,
 ) -> std_to_chars_result {
-    return ({ __charconv_to_chars_24(first, last, value, format, false) });
+    return { __charconv_to_chars_24(first, last, value, format, false) };
 }
 pub fn to_chars_30(
     mut first: Ptr<i8>,
@@ -1632,10 +1628,10 @@ pub fn to_chars_30(
     mut format: std_chars_format,
     mut precision: i32,
 ) -> std_to_chars_result {
-    return ({ __charconv_to_chars_26(first, last, value, format, precision) });
+    return { __charconv_to_chars_26(first, last, value, format, precision) };
 }
 pub fn to_chars_31(mut first: Ptr<i8>, mut last: Ptr<i8>, mut value: f64) -> std_to_chars_result {
-    return ({ __charconv_to_chars_25(first, last, value, <std_chars_format>::default(), true) });
+    return { __charconv_to_chars_25(first, last, value, <std_chars_format>::default(), true) };
 }
 pub fn to_chars_32(
     mut first: Ptr<i8>,
@@ -1643,7 +1639,7 @@ pub fn to_chars_32(
     mut value: f64,
     mut format: std_chars_format,
 ) -> std_to_chars_result {
-    return ({ __charconv_to_chars_25(first, last, value, format, false) });
+    return { __charconv_to_chars_25(first, last, value, format, false) };
 }
 pub fn to_chars_33(
     mut first: Ptr<i8>,
@@ -1652,13 +1648,13 @@ pub fn to_chars_33(
     mut format: std_chars_format,
     mut precision: i32,
 ) -> std_to_chars_result {
-    return ({ __charconv_to_chars_27(first, last, value, format, precision) });
+    return { __charconv_to_chars_27(first, last, value, format, precision) };
 }
 pub fn __charconv_skip_34(mut first: Ptr<i8>, mut last: Ptr<i8>, mut word: Ptr<i8>) -> Ptr<i8> {
-    'loop_: while (((word.read()) as i32) != (('\0' as i8) as i32)) {
+    'loop_: while ((word.read()) as i32) != (('\0' as i8) as i32) {
         'for_body: {
             if ({ (first).clone() } == { (last).clone() })
-                || ({ (((first.read()) as i32) | 32) } != { ((word.read()) as i32) })
+                || ({ ((first.read()) as i32) | 32 } != { (word.read()) as i32 })
             {
                 return Ptr::<i8>::null();
             }
@@ -1680,21 +1676,21 @@ pub fn __charconv_find_end_35(
         p.prefix_inc();
     }
     {
-        let mut infinity: Ptr<i8> = ({
+        let mut infinity: Ptr<i8> = {
             __charconv_skip_34(
                 (p).clone(),
                 (last).clone(),
                 Ptr::<i8>::from_string_literal(b"inf"),
             )
-        });
+        };
         if !(infinity).is_null() {
-            let mut rest: Ptr<i8> = ({
+            let mut rest: Ptr<i8> = {
                 __charconv_skip_34(
                     (infinity).clone(),
                     (last).clone(),
                     Ptr::<i8>::from_string_literal(b"inity"),
                 )
-            });
+            };
             return if !(rest).is_null() {
                 (rest).clone()
             } else {
@@ -1703,25 +1699,25 @@ pub fn __charconv_find_end_35(
         }
     }
     {
-        let mut nan: Ptr<i8> = ({
+        let mut nan: Ptr<i8> = {
             __charconv_skip_34(
                 (p).clone(),
                 (last).clone(),
                 Ptr::<i8>::from_string_literal(b"nan"),
             )
-        });
+        };
         if !(nan).is_null() {
             if ({ (nan).clone() } != { (last).clone() })
                 && (((nan.read()) as i32) == (('(' as i8) as i32))
             {
                 p = nan.offset((1) as isize);
-                'loop_: while ({ (p).clone() } != { (last).clone() }) {
+                'loop_: while { (p).clone() } != { (last).clone() } {
                     'for_body: {
-                        if (((p.read()) as i32) == ((')' as i8) as i32)) {
+                        if ((p.read()) as i32) == ((')' as i8) as i32) {
                             return p.offset((1) as isize);
                         }
                         if (((p.read()) as i32) != (('_' as i8) as i32))
-                            && (({ __charconv_digit_7((p.read()), 36) }) < 0)
+                            && (({ __charconv_digit_7(p.read(), 36) }) < 0)
                         {
                             break 'loop_;
                         }
@@ -1732,7 +1728,7 @@ pub fn __charconv_find_end_35(
             return nan;
         }
     }
-    let mut base: i32 = if (format == std_chars_format_hex) {
+    let mut base: i32 = if format == std_chars_format_hex {
         16
     } else {
         10
@@ -1740,11 +1736,11 @@ pub fn __charconv_find_end_35(
     let mut digits: i32 = 0;
     {
         let mut point: bool = false;
-        'loop_: while ({ (p).clone() } != { (last).clone() }) {
+        'loop_: while { (p).clone() } != { (last).clone() } {
             'for_body: {
                 if (((p.read()) as i32) == (('.' as i8) as i32)) && (!(point)) {
                     point = true;
-                } else if (({ __charconv_digit_7((p.read()), base) }) >= 0) {
+                } else if ({ __charconv_digit_7(p.read(), base) }) >= 0 {
                     digits.prefix_inc();
                 } else {
                     break 'loop_;
@@ -1753,24 +1749,20 @@ pub fn __charconv_find_end_35(
             p.prefix_inc();
         }
     }
-    if (digits == 0) {
+    if digits == 0 {
         return first;
     }
-    if (format == std_chars_format_fixed) {
+    if format == std_chars_format_fixed {
         return p;
     }
-    let mut end: Ptr<i8> = if (format == std_chars_format_scientific) {
+    let mut end: Ptr<i8> = if format == std_chars_format_scientific {
         (first).clone()
     } else {
         (p).clone()
     };
     if ({ (p).clone() } != { (last).clone() })
-        && ({ (((p.read()) as i32) | 32) } == {
-            ((if (base == 16) {
-                ('p' as i8)
-            } else {
-                ('e' as i8)
-            }) as i32)
+        && ({ ((p.read()) as i32) | 32 } == {
+            (if base == 16 { 'p' as i8 } else { 'e' as i8 }) as i32
         })
     {
         p.prefix_inc();
@@ -1799,8 +1791,8 @@ pub fn __charconv_from_chars_36(
     mut format: std_chars_format,
 ) -> std_from_chars_result {
     let value = value.as_pointer();
-    let mut end: Ptr<i8> = ({ __charconv_find_end_35((first).clone(), (last).clone(), format) });
-    if ({ (end).clone() } == { (first).clone() }) {
+    let mut end: Ptr<i8> = { __charconv_find_end_35((first).clone(), (last).clone(), format) };
+    if { (end).clone() } == { (first).clone() } {
         return std_from_chars_result {
             ptr: (first).clone(),
             ec: std_errc_invalid_argument,
@@ -1813,20 +1805,20 @@ pub fn __charconv_from_chars_36(
     );
     let mut size: i32 = 0;
     let mut p: Ptr<i8> = (first).clone();
-    if (((p.read()) as i32) == (('-' as i8) as i32)) {
-        elem!(text, size.postfix_inc()).write((p.postfix_inc().read()));
+    if ((p.read()) as i32) == (('-' as i8) as i32) {
+        elem!(text, size.postfix_inc()).write(p.postfix_inc().read());
     }
-    if (format == std_chars_format_hex) {
-        elem!(text, size.postfix_inc()).write(('0' as i8));
-        elem!(text, size.postfix_inc()).write(('x' as i8));
+    if format == std_chars_format_hex {
+        elem!(text, size.postfix_inc()).write('0' as i8);
+        elem!(text, size.postfix_inc()).write('x' as i8);
     }
-    'loop_: while ({ (p).clone() } != { (end).clone() }) {
-        elem!(text, size.postfix_inc()).write((p.postfix_inc().read()));
+    'loop_: while { (p).clone() } != { (end).clone() } {
+        elem!(text, size.postfix_inc()).write(p.postfix_inc().read());
     }
-    elem!(text, size).write(('\0' as i8));
-    let mut saved: i32 = (libcc2rs::cpp2rust_errno().read());
+    elem!(text, size).write('\0' as i8);
+    let mut saved: i32 = libcc2rs::cpp2rust_errno().read();
     libcc2rs::cpp2rust_errno().write(0);
-    let mut result: f64 = ({ __charconv_parse_14((text).clone(), Ptr::<Ptr<i8>>::null(), 0_f64) });
+    let mut result: f64 = { __charconv_parse_14((text).clone(), Ptr::<Ptr<i8>>::null(), 0_f64) };
     let mut out_of_range: bool = ((libcc2rs::cpp2rust_errno().read()) == libc::ERANGE)
         && (((result).is_infinite()) || (result == 0_f64));
     libcc2rs::cpp2rust_errno().write(saved);
@@ -1850,62 +1842,62 @@ pub fn from_chars_37(
     mut format: std_chars_format,
 ) -> std_from_chars_result {
     let value = value.as_pointer();
-    return ({ __charconv_from_chars_36(first, last, LvalueRef::bind((value).clone()), format) });
+    return { __charconv_from_chars_36(first, last, LvalueRef::bind((value).clone()), format) };
 }
 pub fn i_38(mut v: i32, mut b: i32) {
     let s: Value<Box<[i8]>> = Rc::new(RefCell::new((0..80).map(|_| 0_i8).collect::<Box<[i8]>>()));
     let mut r: std_to_chars_result =
-        ({ to_chars_2(s.decay(), s.decay().offset((80) as isize), v, b) });
+        { to_chars_2(s.decay(), s.decay().offset((80) as isize), v, b) };
     printf!(
         b"%.*s ",
-        ((((r.ptr).clone() - s.decay()) as i64) as i32),
+        (((r.ptr).clone() - s.decay()) as i64) as i32,
         s.decay()
     );
 }
 pub fn i_39(mut v: i64, mut b: i32) {
     let s: Value<Box<[i8]>> = Rc::new(RefCell::new((0..80).map(|_| 0_i8).collect::<Box<[i8]>>()));
     let mut r: std_to_chars_result =
-        ({ to_chars_3(s.decay(), s.decay().offset((80) as isize), v, b) });
+        { to_chars_3(s.decay(), s.decay().offset((80) as isize), v, b) };
     printf!(
         b"%.*s ",
-        ((((r.ptr).clone() - s.decay()) as i64) as i32),
+        (((r.ptr).clone() - s.decay()) as i64) as i32,
         s.decay()
     );
 }
 pub fn i_40(mut v: u64, mut b: i32) {
     let s: Value<Box<[i8]>> = Rc::new(RefCell::new((0..80).map(|_| 0_i8).collect::<Box<[i8]>>()));
     let mut r: std_to_chars_result =
-        ({ to_chars_4(s.decay(), s.decay().offset((80) as isize), v, b) });
+        { to_chars_4(s.decay(), s.decay().offset((80) as isize), v, b) };
     printf!(
         b"%.*s ",
-        ((((r.ptr).clone() - s.decay()) as i64) as i32),
+        (((r.ptr).clone() - s.decay()) as i64) as i32,
         s.decay()
     );
 }
 pub fn i_41(mut v: i16, mut b: i32) {
     let s: Value<Box<[i8]>> = Rc::new(RefCell::new((0..80).map(|_| 0_i8).collect::<Box<[i8]>>()));
     let mut r: std_to_chars_result =
-        ({ to_chars_5(s.decay(), s.decay().offset((80) as isize), v, b) });
+        { to_chars_5(s.decay(), s.decay().offset((80) as isize), v, b) };
     printf!(
         b"%.*s ",
-        ((((r.ptr).clone() - s.decay()) as i64) as i32),
+        (((r.ptr).clone() - s.decay()) as i64) as i32,
         s.decay()
     );
 }
 pub fn i_42(mut v: i8, mut b: i32) {
     let s: Value<Box<[i8]>> = Rc::new(RefCell::new((0..80).map(|_| 0_i8).collect::<Box<[i8]>>()));
     let mut r: std_to_chars_result =
-        ({ to_chars_6(s.decay(), s.decay().offset((80) as isize), v, b) });
+        { to_chars_6(s.decay(), s.decay().offset((80) as isize), v, b) };
     printf!(
         b"%.*s ",
-        ((((r.ptr).clone() - s.decay()) as i64) as i32),
+        (((r.ptr).clone() - s.decay()) as i64) as i32,
         s.decay()
     );
 }
 pub fn f_43(mut v: f64) {
     let s: Value<Box<[i8]>> = Rc::new(RefCell::new((0..500).map(|_| 0_i8).collect::<Box<[i8]>>()));
     let mut r: std_to_chars_result =
-        ({ to_chars_31(s.decay(), s.decay().offset((500) as isize), v) });
+        { to_chars_31(s.decay(), s.decay().offset((500) as isize), v) };
     r.ptr.write(0_i8);
     printf!(b"%s ", s.decay());
     {
@@ -1913,7 +1905,7 @@ pub fn f_43(mut v: f64) {
         temporary!(__tmp_2: Value<CxxInitializerList<std_chars_format> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         let __range1: Ptr<CxxInitializerList<std_chars_format>> = temporary!(
             __tmp_2 = Rc::new(RefCell::new(CxxInitializerList::new(
-                (temporary!(
+                temporary!(
                     __tmp_3 = Rc::new(RefCell::new(Box::<[_]>::from([
                         std_chars_format_scientific,
                         std_chars_format_fixed,
@@ -1921,23 +1913,23 @@ pub fn f_43(mut v: f64) {
                         std_chars_format_hex,
                     ])))
                 )
-                .decay()),
+                .decay(),
                 4
             )))
         );
         let __begin1: Value<Ptr<std_chars_format>> =
-            Rc::new(RefCell::new(({ (*__range1.upgrade().deref()).begin() })));
+            Rc::new(RefCell::new({ (*__range1.upgrade().deref()).begin() }));
         let __end1: Value<Ptr<std_chars_format>> =
-            Rc::new(RefCell::new(({ (*__range1.upgrade().deref()).end() })));
+            Rc::new(RefCell::new({ (*__range1.upgrade().deref()).end() }));
         'loop_: for _ in Iterator::new(
             (__begin1.as_pointer()).bind_lvalue(),
             (__end1.as_pointer()).bind_lvalue_const(),
         ) {
-            let mut m: std_chars_format = ((*__begin1.borrow()).read());
-            r = ({ to_chars_32(s.decay(), s.decay().offset((500) as isize), v, m) });
+            let mut m: std_chars_format = (*__begin1.borrow()).read();
+            r = { to_chars_32(s.decay(), s.decay().offset((500) as isize), v, m) };
             r.ptr.write(0_i8);
             printf!(b"%s ", s.decay());
-            r = ({ to_chars_33(s.decay(), s.decay().offset((500) as isize), v, m, 3) });
+            r = { to_chars_33(s.decay(), s.decay().offset((500) as isize), v, m, 3) };
             r.ptr.write(0_i8);
             printf!(b"%s ", s.decay());
         }
@@ -1954,7 +1946,7 @@ pub fn f_43(mut v: f64) {
 pub fn f_44(mut v: f32) {
     let s: Value<Box<[i8]>> = Rc::new(RefCell::new((0..500).map(|_| 0_i8).collect::<Box<[i8]>>()));
     let mut r: std_to_chars_result =
-        ({ to_chars_28(s.decay(), s.decay().offset((500) as isize), v) });
+        { to_chars_28(s.decay(), s.decay().offset((500) as isize), v) };
     r.ptr.write(0_i8);
     printf!(b"%s ", s.decay());
     {
@@ -1962,7 +1954,7 @@ pub fn f_44(mut v: f32) {
         temporary!(__tmp_4: Value<CxxInitializerList<std_chars_format> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         let __range1: Ptr<CxxInitializerList<std_chars_format>> = temporary!(
             __tmp_4 = Rc::new(RefCell::new(CxxInitializerList::new(
-                (temporary!(
+                temporary!(
                     __tmp_5 = Rc::new(RefCell::new(Box::<[_]>::from([
                         std_chars_format_scientific,
                         std_chars_format_fixed,
@@ -1970,23 +1962,23 @@ pub fn f_44(mut v: f32) {
                         std_chars_format_hex,
                     ])))
                 )
-                .decay()),
+                .decay(),
                 4
             )))
         );
         let __begin1: Value<Ptr<std_chars_format>> =
-            Rc::new(RefCell::new(({ (*__range1.upgrade().deref()).begin() })));
+            Rc::new(RefCell::new({ (*__range1.upgrade().deref()).begin() }));
         let __end1: Value<Ptr<std_chars_format>> =
-            Rc::new(RefCell::new(({ (*__range1.upgrade().deref()).end() })));
+            Rc::new(RefCell::new({ (*__range1.upgrade().deref()).end() }));
         'loop_: for _ in Iterator::new(
             (__begin1.as_pointer()).bind_lvalue(),
             (__end1.as_pointer()).bind_lvalue_const(),
         ) {
-            let mut m: std_chars_format = ((*__begin1.borrow()).read());
-            r = ({ to_chars_29(s.decay(), s.decay().offset((500) as isize), v, m) });
+            let mut m: std_chars_format = (*__begin1.borrow()).read();
+            r = { to_chars_29(s.decay(), s.decay().offset((500) as isize), v, m) };
             r.ptr.write(0_i8);
             printf!(b"%s ", s.decay());
-            r = ({ to_chars_30(s.decay(), s.decay().offset((500) as isize), v, m, 3) });
+            r = { to_chars_30(s.decay(), s.decay().offset((500) as isize), v, m, 3) };
             r.ptr.write(0_i8);
             printf!(b"%s ", s.decay());
         }
@@ -2002,104 +1994,104 @@ pub fn f_44(mut v: f32) {
 }
 pub fn pi_45(mut t: Ptr<i8>, mut b: i32) {
     let v: Value<i32> = Rc::new(RefCell::new(42));
-    let mut r: std_from_chars_result = ({
+    let mut r: std_from_chars_result = {
         from_chars_8(
             (t).clone(),
             t.offset(((t).to_c_string_iterator().count()) as isize),
             LvalueRef::bind(v.as_pointer()),
             b,
         )
-    });
+    };
     printf!(
         b"%lld,%d,%d ",
-        ((*v.borrow()) as i64),
-        ((((r.ptr).clone() - (t).clone()) as i64) as i32),
-        (r.ec as i32)
+        (*v.borrow()) as i64,
+        (((r.ptr).clone() - (t).clone()) as i64) as i32,
+        r.ec as i32
     );
 }
 pub fn pi_46(mut t: Ptr<i8>, mut b: i32) {
     let v: Value<u32> = Rc::new(RefCell::new(42_u32));
-    let mut r: std_from_chars_result = ({
+    let mut r: std_from_chars_result = {
         from_chars_9(
             (t).clone(),
             t.offset(((t).to_c_string_iterator().count()) as isize),
             LvalueRef::bind(v.as_pointer()),
             b,
         )
-    });
+    };
     printf!(
         b"%lld,%d,%d ",
-        ((*v.borrow()) as i64),
-        ((((r.ptr).clone() - (t).clone()) as i64) as i32),
-        (r.ec as i32)
+        (*v.borrow()) as i64,
+        (((r.ptr).clone() - (t).clone()) as i64) as i32,
+        r.ec as i32
     );
 }
 pub fn pi_47(mut t: Ptr<i8>, mut b: i32) {
     let v: Value<i8> = Rc::new(RefCell::new(42_i8));
-    let mut r: std_from_chars_result = ({
+    let mut r: std_from_chars_result = {
         from_chars_10(
             (t).clone(),
             t.offset(((t).to_c_string_iterator().count()) as isize),
             LvalueRef::bind(v.as_pointer()),
             b,
         )
-    });
+    };
     printf!(
         b"%lld,%d,%d ",
-        ((*v.borrow()) as i64),
-        ((((r.ptr).clone() - (t).clone()) as i64) as i32),
-        (r.ec as i32)
+        (*v.borrow()) as i64,
+        (((r.ptr).clone() - (t).clone()) as i64) as i32,
+        r.ec as i32
     );
 }
 pub fn pi_48(mut t: Ptr<i8>, mut b: i32) {
     let v: Value<u8> = Rc::new(RefCell::new(42_u8));
-    let mut r: std_from_chars_result = ({
+    let mut r: std_from_chars_result = {
         from_chars_11(
             (t).clone(),
             t.offset(((t).to_c_string_iterator().count()) as isize),
             LvalueRef::bind(v.as_pointer()),
             b,
         )
-    });
+    };
     printf!(
         b"%lld,%d,%d ",
-        ((*v.borrow()) as i64),
-        ((((r.ptr).clone() - (t).clone()) as i64) as i32),
-        (r.ec as i32)
+        (*v.borrow()) as i64,
+        (((r.ptr).clone() - (t).clone()) as i64) as i32,
+        r.ec as i32
     );
 }
 pub fn pi_49(mut t: Ptr<i8>, mut b: i32) {
     let v: Value<i64> = Rc::new(RefCell::new(42_i64));
-    let mut r: std_from_chars_result = ({
+    let mut r: std_from_chars_result = {
         from_chars_12(
             (t).clone(),
             t.offset(((t).to_c_string_iterator().count()) as isize),
             LvalueRef::bind(v.as_pointer()),
             b,
         )
-    });
+    };
     printf!(
         b"%lld,%d,%d ",
-        ((*v.borrow()) as i64),
-        ((((r.ptr).clone() - (t).clone()) as i64) as i32),
-        (r.ec as i32)
+        (*v.borrow()) as i64,
+        (((r.ptr).clone() - (t).clone()) as i64) as i32,
+        r.ec as i32
     );
 }
 pub fn pf_50(mut t: Ptr<i8>, mut m: std_chars_format) {
     let v: Value<f64> = Rc::new(RefCell::new(42_f64));
-    let mut r: std_from_chars_result = ({
+    let mut r: std_from_chars_result = {
         from_chars_37(
             (t).clone(),
             t.offset(((t).to_c_string_iterator().count()) as isize),
             LvalueRef::bind(v.as_pointer()),
             m,
         )
-    });
+    };
     printf!(
         b"%g,%d,%d ",
-        (*v.borrow()),
-        ((((r.ptr).clone() - (t).clone()) as i64) as i32),
-        (r.ec as i32)
+        *v.borrow(),
+        (((r.ptr).clone() - (t).clone()) as i64) as i32,
+        r.ec as i32
     );
 }
 pub fn main() {
@@ -2107,28 +2099,44 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    ({ i_38(0, 10) });
-    ({ i_38(-123_i32, 10) });
-    ({ i_38(255, 16) });
-    ({ i_38((-2147483647_i32 - 1), 10) });
-    ({ i_38((-2147483647_i32 - 1), 2) });
-    ({ i_39((-9223372036854775807_i64 - 1_i64), 10) });
-    ({
+    {
+        i_38(0, 10)
+    };
+    {
+        i_38(-123_i32, 10)
+    };
+    {
+        i_38(255, 16)
+    };
+    {
+        i_38(-2147483647_i32 - 1, 10)
+    };
+    {
+        i_38(-2147483647_i32 - 1, 2)
+    };
+    {
+        i_39(-9223372036854775807_i64 - 1_i64, 10)
+    };
+    {
         i_40(
-            (((9223372036854775807_u64).wrapping_mul((2_u64 as u64)) as u64)
-                .wrapping_add((1_u64 as u64))),
+            ((9223372036854775807_u64).wrapping_mul(2_u64 as u64) as u64)
+                .wrapping_add(1_u64 as u64),
             10,
         )
-    });
-    ({
+    };
+    {
         i_40(
-            (((9223372036854775807_u64).wrapping_mul((2_u64 as u64)) as u64)
-                .wrapping_add((1_u64 as u64))),
+            ((9223372036854775807_u64).wrapping_mul(2_u64 as u64) as u64)
+                .wrapping_add(1_u64 as u64),
             36,
         )
-    });
-    ({ i_41((-5_i32 as i16), 10) });
-    ({ i_42(('a' as i8), 10) });
+    };
+    {
+        i_41(-5_i32 as i16, 10)
+    };
+    {
+        i_42('a' as i8, 10)
+    };
     {
         let mut __bytes = (Ptr::<i8>::from_string_literal(b"")).to_c_u8_bytes();
         __bytes.push(b'\n');
@@ -2139,24 +2147,24 @@ fn main_0() -> i32 {
     };
     let s: Value<Box<[i8]>> = Rc::new(RefCell::new((0..3).map(|_| 0_i8).collect::<Box<[i8]>>()));
     let mut r: std_to_chars_result =
-        ({ to_chars_2(s.decay(), s.decay().offset((3) as isize), 1234, 10) });
+        { to_chars_2(s.decay(), s.decay().offset((3) as isize), 1234, 10) };
     printf!(
         b"%d %d\n",
-        ((r.ec == std_errc_value_too_large) as i32),
-        (({ (r.ptr).clone() } == { s.decay().offset((3) as isize) }) as i32)
+        (r.ec == std_errc_value_too_large) as i32,
+        ({ (r.ptr).clone() } == { s.decay().offset((3) as isize) }) as i32
     );
     {
         temporary!(__tmp_7: Value<Box<[ f64 ]> > = Rc::new(RefCell::new((0..26).map(|_| ZeroInitialization::zero_init()).collect())));
         temporary!(__tmp_6: Value<CxxInitializerList<f64> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         let __range1: Ptr<CxxInitializerList<f64>> = temporary!(
             __tmp_6 = Rc::new(RefCell::new(CxxInitializerList::new(
-                (temporary!(
+                temporary!(
                     __tmp_7 = Rc::new(RefCell::new(Box::<[_]>::from([
                         0_f64,
                         -0_f64,
                         1_f64,
                         0.1_f64,
-                        (1_f64 / 3_f64),
+                        1_f64 / 3_f64,
                         3.14159_f64,
                         1e+22_f64,
                         1e+21_f64,
@@ -2172,28 +2180,30 @@ fn main_0() -> i32 {
                         2.2250738585072014e-308_f64,
                         1.7976931348623157e+308_f64,
                         5.684341886080802e-14_f64,
-                        ((f32::INFINITY) as f64),
+                        (f32::INFINITY) as f64,
                         -((f32::INFINITY) as f64),
-                        ((f32::NAN) as f64),
+                        (f32::NAN) as f64,
                         9007199254740992_f64,
                         0.5_f64,
                         1.5e+300_f64,
                     ])))
                 )
-                .decay()),
+                .decay(),
                 26
             )))
         );
         let __begin1: Value<Ptr<f64>> =
-            Rc::new(RefCell::new(({ (*__range1.upgrade().deref()).begin() })));
+            Rc::new(RefCell::new({ (*__range1.upgrade().deref()).begin() }));
         let __end1: Value<Ptr<f64>> =
-            Rc::new(RefCell::new(({ (*__range1.upgrade().deref()).end() })));
+            Rc::new(RefCell::new({ (*__range1.upgrade().deref()).end() }));
         'loop_: for _ in Iterator::new(
             (__begin1.as_pointer()).bind_lvalue(),
             (__end1.as_pointer()).bind_lvalue_const(),
         ) {
-            let mut d: f64 = ((*__begin1.borrow()).read());
-            ({ f_43(d) });
+            let mut d: f64 = (*__begin1.borrow()).read();
+            {
+                f_43(d)
+            };
         }
     }
     {
@@ -2201,7 +2211,7 @@ fn main_0() -> i32 {
         temporary!(__tmp_8: Value<CxxInitializerList<f32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         let __range1: Ptr<CxxInitializerList<f32>> = temporary!(
             __tmp_8 = Rc::new(RefCell::new(CxxInitializerList::new(
-                (temporary!(
+                temporary!(
                     __tmp_9 = Rc::new(RefCell::new(Box::<[_]>::from([
                         0.1_f32,
                         16777216_f32,
@@ -2212,35 +2222,61 @@ fn main_0() -> i32 {
                         7_f32,
                     ])))
                 )
-                .decay()),
+                .decay(),
                 7
             )))
         );
         let __begin1: Value<Ptr<f32>> =
-            Rc::new(RefCell::new(({ (*__range1.upgrade().deref()).begin() })));
+            Rc::new(RefCell::new({ (*__range1.upgrade().deref()).begin() }));
         let __end1: Value<Ptr<f32>> =
-            Rc::new(RefCell::new(({ (*__range1.upgrade().deref()).end() })));
+            Rc::new(RefCell::new({ (*__range1.upgrade().deref()).end() }));
         'loop_: for _ in Iterator::new(
             (__begin1.as_pointer()).bind_lvalue(),
             (__end1.as_pointer()).bind_lvalue_const(),
         ) {
-            let mut x: f32 = ((*__begin1.borrow()).read());
-            ({ f_44(x) });
+            let mut x: f32 = (*__begin1.borrow()).read();
+            {
+                f_44(x)
+            };
         }
     }
     ({ pi_45(Ptr::<i8>::from_string_literal(b"123abc"), 10) });
-    ({ pi_45(Ptr::<i8>::from_string_literal(b"-77"), 10) });
-    ({ pi_45(Ptr::<i8>::from_string_literal(b"+5"), 10) });
-    ({ pi_45(Ptr::<i8>::from_string_literal(b""), 10) });
-    ({ pi_45(Ptr::<i8>::from_string_literal(b"99999999999"), 10) });
-    ({ pi_46(Ptr::<i8>::from_string_literal(b"-1"), 10) });
-    ({ pi_45(Ptr::<i8>::from_string_literal(b"ff"), 16) });
-    ({ pi_45(Ptr::<i8>::from_string_literal(b"-7F"), 16) });
-    ({ pi_47(Ptr::<i8>::from_string_literal(b"-128"), 10) });
-    ({ pi_47(Ptr::<i8>::from_string_literal(b"128"), 10) });
-    ({ pi_48(Ptr::<i8>::from_string_literal(b"255"), 10) });
-    ({ pi_49(Ptr::<i8>::from_string_literal(b"-9223372036854775808"), 10) });
-    ({ pi_45(Ptr::<i8>::from_string_literal(b"102"), 2) });
+    {
+        pi_45(Ptr::<i8>::from_string_literal(b"-77"), 10)
+    };
+    {
+        pi_45(Ptr::<i8>::from_string_literal(b"+5"), 10)
+    };
+    {
+        pi_45(Ptr::<i8>::from_string_literal(b""), 10)
+    };
+    {
+        pi_45(Ptr::<i8>::from_string_literal(b"99999999999"), 10)
+    };
+    {
+        pi_46(Ptr::<i8>::from_string_literal(b"-1"), 10)
+    };
+    {
+        pi_45(Ptr::<i8>::from_string_literal(b"ff"), 16)
+    };
+    {
+        pi_45(Ptr::<i8>::from_string_literal(b"-7F"), 16)
+    };
+    {
+        pi_47(Ptr::<i8>::from_string_literal(b"-128"), 10)
+    };
+    {
+        pi_47(Ptr::<i8>::from_string_literal(b"128"), 10)
+    };
+    {
+        pi_48(Ptr::<i8>::from_string_literal(b"255"), 10)
+    };
+    {
+        pi_49(Ptr::<i8>::from_string_literal(b"-9223372036854775808"), 10)
+    };
+    {
+        pi_45(Ptr::<i8>::from_string_literal(b"102"), 2)
+    };
     {
         let mut __bytes = (Ptr::<i8>::from_string_literal(b"")).to_c_u8_bytes();
         __bytes.push(b'\n');
@@ -2249,102 +2285,102 @@ fn main_0() -> i32 {
             false => -1,
         }
     };
-    ({
+    {
         pf_50(
             Ptr::<i8>::from_string_literal(b"1.5"),
             std_chars_format_general,
         )
-    });
-    ({
+    };
+    {
         pf_50(
             Ptr::<i8>::from_string_literal(b"1.5e3x"),
             std_chars_format_general,
         )
-    });
-    ({
+    };
+    {
         pf_50(
             Ptr::<i8>::from_string_literal(b"-2.5e"),
             std_chars_format_general,
         )
-    });
-    ({
+    };
+    {
         pf_50(
             Ptr::<i8>::from_string_literal(b"abc"),
             std_chars_format_general,
         )
-    });
-    ({
+    };
+    {
         pf_50(
             Ptr::<i8>::from_string_literal(b".5"),
             std_chars_format_general,
         )
-    });
-    ({
+    };
+    {
         pf_50(
             Ptr::<i8>::from_string_literal(b"5."),
             std_chars_format_general,
         )
-    });
-    ({
+    };
+    {
         pf_50(
             Ptr::<i8>::from_string_literal(b"1e999"),
             std_chars_format_general,
         )
-    });
-    ({
+    };
+    {
         pf_50(
             Ptr::<i8>::from_string_literal(b"1e-999"),
             std_chars_format_general,
         )
-    });
-    ({
+    };
+    {
         pf_50(
             Ptr::<i8>::from_string_literal(b"inf"),
             std_chars_format_general,
         )
-    });
-    ({
+    };
+    {
         pf_50(
             Ptr::<i8>::from_string_literal(b"-infinity"),
             std_chars_format_general,
         )
-    });
-    ({
+    };
+    {
         pf_50(
             Ptr::<i8>::from_string_literal(b"nan"),
             std_chars_format_general,
         )
-    });
-    ({
+    };
+    {
         pf_50(
             Ptr::<i8>::from_string_literal(b"1.8p3"),
             std_chars_format_hex,
         )
-    });
-    ({
+    };
+    {
         pf_50(
             Ptr::<i8>::from_string_literal(b"1.5e3"),
             std_chars_format_fixed,
         )
-    });
-    ({
+    };
+    {
         pf_50(
             Ptr::<i8>::from_string_literal(b"1.5"),
             std_chars_format_scientific,
         )
-    });
-    ({
+    };
+    {
         pf_50(
             Ptr::<i8>::from_string_literal(b"0x10"),
             std_chars_format_general,
         )
-    });
-    ({
+    };
+    {
         pf_50(
             Ptr::<i8>::from_string_literal(b" 1"),
             std_chars_format_general,
         )
-    });
+    };
     {
         let mut __bytes = (Ptr::<i8>::from_string_literal(b"")).to_c_u8_bytes();
         __bytes.push(b'\n');

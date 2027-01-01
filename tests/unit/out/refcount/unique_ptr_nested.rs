@@ -16,7 +16,7 @@ impl std_default_delete_Inner_ {
     pub fn operator_call(this: LvalueRef<Const<Self>>, mut p: Ptr<Inner>) {
         let this = this.const_cast();
         const _: () = assert!(true, "!is_void<T>::value");;
-        const _: () = assert!((8usize > 0_usize), "sizeof(T) > 0");;
+        const _: () = assert!(8usize > 0_usize, "sizeof(T) > 0");;
         p.delete();
     }
 }
@@ -30,7 +30,7 @@ impl std_default_delete_Outer_ {
     pub fn operator_call(this: LvalueRef<Const<Self>>, mut p: Ptr<Outer>) {
         let this = this.const_cast();
         const _: () = assert!(true, "!is_void<T>::value");;
-        const _: () = assert!((8usize > 0_usize), "sizeof(T) > 0");;
+        const _: () = assert!(8usize > 0_usize, "sizeof(T) > 0");;
         {
             let __p = (p).clone();
             if !__p.is_null() {
@@ -50,7 +50,7 @@ impl std_default_delete_int_ {
     pub fn operator_call(this: LvalueRef<Const<Self>>, mut p: Ptr<i32>) {
         let this = this.const_cast();
         const _: () = assert!(true, "!is_void<T>::value");;
-        const _: () = assert!((::std::mem::size_of::<i32>() > 0_usize), "sizeof(T) > 0");;
+        const _: () = assert!(::std::mem::size_of::<i32>() > 0_usize, "sizeof(T) > 0");;
         p.delete();
     }
 }
@@ -97,12 +97,12 @@ impl std___unique_ptr_data_Inner_ptr__std_default_delete_Inner___true_ {
         let mut old: Ptr<Inner> = field!(this, pointer_).cloned();
         field!(this, pointer_).write((p).clone());
         if !((old).is_null()) {
-            ({
+            {
                 std___unique_ptr_data_Inner_ptr__std_default_delete_Inner___true_::__destroy(
                     LvalueRef::bind(this.clone()),
                     (old).clone(),
                 )
-            });
+            };
         }
     }
     pub fn __assign_8_struct_Inner_ptr_struct_std_default_delete_struct_Inner__1(
@@ -112,12 +112,12 @@ impl std___unique_ptr_data_Inner_ptr__std_default_delete_Inner___true_ {
     ) {
         let this = this.as_pointer();
         let _a1 = _a1.as_pointer();
-        ({
+        {
             std___unique_ptr_data_Inner_ptr__std_default_delete_Inner___true_::__reset(
                 LvalueRef::bind(this.clone()),
                 (p).clone(),
             )
-        });
+        };
     }
 }
 impl Default for std___unique_ptr_data_Inner_ptr__std_default_delete_Inner___true_ {
@@ -205,11 +205,11 @@ impl std_unique_ptr_Inner__std_default_delete_Inner__ {
         let other = other.as_pointer();
         std___unique_ptr_data_Inner_ptr__std_default_delete_Inner___true_::constructor_4_1(
             field_ptr!(this, data_),
-            ({
+            {
                 std_unique_ptr_Inner__std_default_delete_Inner__::release(LvalueRef::bind(
                     (other).clone(),
                 ))
-            }),
+            },
             LvalueRef::bind(field_ptr!(other, data_)),
             TrueType,
         );
@@ -229,12 +229,12 @@ impl Destructible for std_unique_ptr_Inner__std_default_delete_Inner__ {
     fn destroy(this: LvalueRef<Self>) {
         let this = this.as_pointer();
         if !((field!(field!(this, data_), pointer_).cloned()).is_null()) {
-            ({
+            {
                 std___unique_ptr_data_Inner_ptr__std_default_delete_Inner___true_::__destroy(
                     LvalueRef::bind(field_ptr!(this, data_)),
                     field!(field!(this, data_), pointer_).cloned(),
                 )
-            });
+            };
         }
         field!(field!(this, data_), pointer_).write(Ptr::<Inner>::null());
     }
@@ -246,9 +246,9 @@ impl MoveAssignable for std_unique_ptr_Inner__std_default_delete_Inner__ {
     ) -> LvalueRef<std_unique_ptr_Inner__std_default_delete_Inner__> {
         let this = this.as_pointer();
         let other = other.as_pointer();
-        ({
-            std___unique_ptr_data_Inner_ptr__std_default_delete_Inner___true_::__assign_8_struct_Inner_ptr_struct_std_default_delete_struct_Inner__1 ( LvalueRef::bind(field_ptr!(this , data_) ) , ( { std_unique_ptr_Inner__std_default_delete_Inner__::release ( LvalueRef::bind((other ).clone()) , ) } ) , LvalueRef ::bind ( field_ptr!(other , data_) ) , )
-        });
+        {
+            std___unique_ptr_data_Inner_ptr__std_default_delete_Inner___true_::__assign_8_struct_Inner_ptr_struct_std_default_delete_struct_Inner__1 ( LvalueRef::bind(field_ptr!(this , data_) ) ,   { std_unique_ptr_Inner__std_default_delete_Inner__::release ( LvalueRef::bind((other ).clone()) , ) }   , LvalueRef ::bind ( field_ptr!(other , data_) ) , )
+        };
         return LvalueRef::bind((this).clone());
     }
 }
@@ -279,12 +279,12 @@ impl Destructible for std_unique_ptr_Outer__std_default_delete_Outer__ {
     fn destroy(this: LvalueRef<Self>) {
         let this = this.as_pointer();
         if !((field!(field!(this, data_), pointer_).cloned()).is_null()) {
-            ({
+            {
                 std___unique_ptr_data_Outer_ptr__std_default_delete_Outer___true_::__destroy(
                     LvalueRef::bind(field_ptr!(this, data_)),
                     field!(field!(this, data_), pointer_).cloned(),
                 )
-            });
+            };
         }
         field!(field!(this, data_), pointer_).write(Ptr::<Outer>::null());
     }
@@ -316,12 +316,12 @@ impl Destructible for std_unique_ptr_int__std_default_delete_int__ {
     fn destroy(this: LvalueRef<Self>) {
         let this = this.as_pointer();
         if !((field!(field!(this, data_), pointer_).cloned()).is_null()) {
-            ({
+            {
                 std___unique_ptr_data_int_ptr__std_default_delete_int___true_::__destroy(
                     LvalueRef::bind(field_ptr!(this, data_)),
                     field!(field!(this, data_), pointer_).cloned(),
                 )
-            });
+            };
         }
         field!(field!(this, data_), pointer_).write(Ptr::<i32>::null());
     }
@@ -332,7 +332,7 @@ pub fn make_unique_0(
 ) {
     let args = args.as_pointer();
     std_unique_ptr_Inner__std_default_delete_Inner__::constructor_3_2(__return.clone(), {
-        Ptr::alloc((*args.upgrade().deref()))
+        Ptr::alloc(*args.upgrade().deref())
     });
     return;
 }
@@ -355,7 +355,7 @@ pub fn make_unique_2(
     let args = args.as_pointer();
     std_unique_ptr_int__std_default_delete_int__::constructor_3_1(
         __return.clone(),
-        Ptr::alloc((args.read())),
+        Ptr::alloc(args.read()),
     );
     return;
 }
@@ -397,93 +397,93 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    object!(o, (std_unique_ptr_Outer__std_default_delete_Outer__), |o| {
+    object!(o, std_unique_ptr_Outer__std_default_delete_Outer__, |o| {
         temporary!(__tmp_1: Value<Inner > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_0: Value<Outer > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        ({
+        {
             temporary!(__tmp_0, {
-                ({
+                {
                     temporary!(__tmp_1 = Rc::new(RefCell::new(Inner { x: 10, y: 20 })));
                     make_unique_0(
                         field_ptr!(__tmp_0.as_pointer(), inner),
                         RvalueRef::bind(__tmp_1.as_pointer()),
                     )
-                });
+                };
             });
             make_unique_1(o.clone(), RvalueRef::bind(__tmp_0.as_pointer()))
-        })
+        }
     });
     {
         field!(
-            ({
+            {
                 std_unique_ptr_Inner__std_default_delete_Inner__::operator_arrow(LvalueRef::bind(
                     field_ptr!(
-                        ({
+                        {
                             std_unique_ptr_Outer__std_default_delete_Outer__::operator_arrow(
                                 LvalueRef::bind(o.as_pointer()),
                             )
-                        }),
+                        },
                         inner
                     ),
                 ))
-            }),
+            },
             x
         )
         .with_mut(|__v| *__v = *__v + 5)
     };
-    let mut sum: i32 = (field!(
-        ({
+    let mut sum: i32 = field!(
+        {
             std_unique_ptr_Inner__std_default_delete_Inner__::operator_arrow(LvalueRef::bind(
                 field_ptr!(
-                    ({
+                    {
                         std_unique_ptr_Outer__std_default_delete_Outer__::operator_arrow(
                             LvalueRef::bind(o.as_pointer()),
                         )
-                    }),
+                    },
                     inner
                 ),
             ))
-        }),
+        },
         x
     )
     .read()
         + field!(
-            ({
+            {
                 std_unique_ptr_Inner__std_default_delete_Inner__::operator_arrow(LvalueRef::bind(
                     field_ptr!(
-                        ({
+                        {
                             std_unique_ptr_Outer__std_default_delete_Outer__::operator_arrow(
                                 LvalueRef::bind(o.as_pointer()),
                             )
-                        }),
+                        },
                         inner
                     ),
                 ))
-            }),
+            },
             y
         )
-        .read());
-    object!(a, (std_unique_ptr_int__std_default_delete_int__), |a| {
+        .read();
+    object!(a, std_unique_ptr_int__std_default_delete_int__, |a| {
         temporary!(__tmp_2: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        ({
+        {
             temporary!(__tmp_2 = Rc::new(RefCell::new(100)));
             make_unique_2(a.clone(), RvalueRef::bind(__tmp_2.as_pointer()))
-        })
+        }
     });
-    object!(b, (std_unique_ptr_int__std_default_delete_int__), |b| {
+    object!(b, std_unique_ptr_int__std_default_delete_int__, |b| {
         temporary!(__tmp_3: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        ({
+        {
             temporary!(__tmp_3 = Rc::new(RefCell::new(0)));
             make_unique_2(b.clone(), RvalueRef::bind(__tmp_3.as_pointer()))
-        })
+        }
     });
-    let __rhs = (({
+    let __rhs = ({
         std_unique_ptr_int__std_default_delete_int__::operator_deref(LvalueRef::bind(
             a.as_pointer(),
         ))
     })
     .as_pointer()
-    .read());
+    .read();
     ({
         std_unique_ptr_int__std_default_delete_int__::operator_deref(LvalueRef::bind(
             b.as_pointer(),
@@ -492,15 +492,14 @@ fn main_0() -> i32 {
     .as_pointer()
     .write(__rhs);
     assert!(
-        ((sum
-            + (({
-                std_unique_ptr_int__std_default_delete_int__::operator_deref(LvalueRef::bind(
-                    b.as_pointer(),
-                ))
-            })
-            .as_pointer()
-            .read()))
-            == 135)
+        (sum + (({
+            std_unique_ptr_int__std_default_delete_int__::operator_deref(LvalueRef::bind(
+                b.as_pointer(),
+            ))
+        })
+        .as_pointer()
+        .read()))
+            == 135
     );
     return 0;
 }

@@ -117,22 +117,22 @@ impl std_hash_std_basic_stacktrace_std_allocator_std_stacktrace_entry___ {
         let _noexcept = ::libcc2rs::NoExcept::new();
         let this = this.const_cast();
         let trace = trace.const_cast();
-        let mut value: usize = ({
+        let mut value: usize = {
             std_basic_stacktrace_std_allocator_std_stacktrace_entry__::size(LvalueRef::bind(
                 (trace).clone(),
             ))
-        });
+        };
         {
             let mut i: usize = 0_usize;
-            'loop_: while ({ i } < {
-                ({
+            'loop_: while { i } < {
+                {
                     std_basic_stacktrace_std_allocator_std_stacktrace_entry__::size(
                         LvalueRef::bind((trace).clone()),
                     )
-                })
-            }) {
+                }
+            } {
                 'for_body: {
-                    value = ( ( ( ( value ) . wrapping_mul ( 31_usize ) as u64 ) ) . wrapping_add ( ( ( { std_stacktrace_entry::native_handle ( LvalueRef::bind((( { std_basic_stacktrace_std_allocator_std_stacktrace_entry__ :: operator_index ( LvalueRef::bind((trace ).clone()) , i , ) } ) ).const_cast() ) , ) } ) as u64 ) ) as usize ) ;
+                    value =   (   ( value ) . wrapping_mul ( 31_usize ) as u64   ) . wrapping_add (   ( { std_stacktrace_entry::native_handle ( LvalueRef::bind((  { std_basic_stacktrace_std_allocator_std_stacktrace_entry__ :: operator_index ( LvalueRef::bind((trace ).clone()) , i , ) }   ).const_cast() ) , ) } ) as u64   ) as usize   ;
                 }
                 i.prefix_inc();
             }
@@ -255,7 +255,7 @@ impl std_logic_error {
     }
     pub fn what(this: LvalueRef<Const<Self>>) -> Ptr<i8> {
         let this = this.const_cast();
-        return (field_ref!(this, __what).decay());
+        return field_ref!(this, __what).decay();
     }
     pub fn constructor_4(this: Ptr<Self>, _a0: LvalueRef<Const<std_logic_error>>) {
         let _a0 = _a0.const_cast();
@@ -437,7 +437,7 @@ pub fn operator_eq_1(
 ) -> bool {
     let a = a.const_cast();
     let b = b.const_cast();
-    return ({ field!(a, handle_).read() } == { field!(b, handle_).read() });
+    return { field!(a, handle_).read() } == { field!(b, handle_).read() };
 }
 pub fn operator_cmp_2(
     a: LvalueRef<Const<std_stacktrace_entry>>,
@@ -470,7 +470,7 @@ impl std_stacktrace_entry {
     }
     pub fn to_bool(this: LvalueRef<Const<Self>>) -> bool {
         let this = this.const_cast();
-        return (field!(this, handle_).read() != 0_usize);
+        return field!(this, handle_).read() != 0_usize;
     }
     pub fn description(this: LvalueRef<Const<Self>>, __return: Ptr<Vec<i8>>) {
         let this = this.const_cast();
@@ -499,33 +499,33 @@ pub fn operator_eq_3(
     let _noexcept = ::libcc2rs::NoExcept::new();
     let a = a.const_cast();
     let b = b.const_cast();
-    if ({
-        ({
+    if {
+        {
             std_basic_stacktrace_std_allocator_std_stacktrace_entry__::size(LvalueRef::bind(
                 (a).clone(),
             ))
-        })
+        }
     } != {
-        ({
+        {
             std_basic_stacktrace_std_allocator_std_stacktrace_entry__::size(LvalueRef::bind(
                 (b).clone(),
             ))
-        })
-    }) {
+        }
+    } {
         return false;
     }
     {
         let mut i: usize = 0_usize;
-        'loop_: while ({ i } < {
-            ({
+        'loop_: while { i } < {
+            {
                 std_basic_stacktrace_std_allocator_std_stacktrace_entry__::size(LvalueRef::bind(
                     (a).clone(),
                 ))
-            })
-        }) {
+            }
+        } {
             'for_body: {
                 if !({
-                    operator_eq_1 ( LvalueRef ::bind ( (( { std_basic_stacktrace_std_allocator_std_stacktrace_entry__ :: operator_index ( LvalueRef::bind((a ).clone()) , i , ) } ) ).const_cast() ) , LvalueRef ::bind ( (( { std_basic_stacktrace_std_allocator_std_stacktrace_entry__ :: operator_index ( LvalueRef::bind((b ).clone()) , i , ) } ) ).const_cast() ) , )
+                    operator_eq_1 ( LvalueRef ::bind ( (  { std_basic_stacktrace_std_allocator_std_stacktrace_entry__ :: operator_index ( LvalueRef::bind((a ).clone()) , i , ) }   ).const_cast() ) , LvalueRef ::bind ( (  { std_basic_stacktrace_std_allocator_std_stacktrace_entry__ :: operator_index ( LvalueRef::bind((b ).clone()) , i , ) }   ).const_cast() ) , )
                 }) {
                     return false;
                 }
@@ -573,7 +573,7 @@ impl std_basic_stacktrace_std_allocator_std_stacktrace_entry__ {
         return;
     }
     pub fn constructor_1(this: Ptr<Self>) {
-        CxxVector::construct((field_ptr!(this, entries_)), ());
+        CxxVector::construct(field_ptr!(this, entries_), ());
         let _unwind = ::libcc2rs::UnwindGuard::new({
             let this = this.clone();
             move || {
@@ -587,7 +587,7 @@ impl std_basic_stacktrace_std_allocator_std_stacktrace_entry__ {
     ) {
         let allocator = allocator.const_cast();
         CxxVector::construct(
-            (field_ptr!(this, entries_)),
+            field_ptr!(this, entries_),
             (((allocator).clone()).bind_lvalue_const(),),
         );
         let _unwind = ::libcc2rs::UnwindGuard::new({
@@ -626,20 +626,18 @@ impl std_basic_stacktrace_std_allocator_std_stacktrace_entry__ {
         mut i: usize,
     ) -> LvalueRef<Const<std_stacktrace_entry>> {
         let this = this.const_cast();
-        return LvalueRef::bind(({ ((*this.upgrade().deref()).entries_).element((i)) }));
+        return LvalueRef::bind({ ((*this.upgrade().deref()).entries_).element(i) });
     }
     pub fn at(
         this: LvalueRef<Const<Self>>,
         mut i: usize,
     ) -> LvalueRef<Const<std_stacktrace_entry>> {
         let this = this.const_cast();
-        if (i
-            >= ({
-                std_basic_stacktrace_std_allocator_std_stacktrace_entry__::size(LvalueRef::bind(
-                    this.clone(),
-                ))
-            }))
-        {
+        if i >= ({
+            std_basic_stacktrace_std_allocator_std_stacktrace_entry__::size(LvalueRef::bind(
+                this.clone(),
+            ))
+        }) {
             ::libcc2rs::throw(
                 {
                     let __p = Ptr::alloc(<std_out_of_range as ZeroInitialization>::zero_init());
@@ -663,7 +661,7 @@ impl std_basic_stacktrace_std_allocator_std_stacktrace_entry__ {
                 ],
             );
         }
-        return LvalueRef::bind(({ ((*this.upgrade().deref()).entries_).element((i)) }));
+        return LvalueRef::bind({ ((*this.upgrade().deref()).entries_).element(i) });
     }
     pub fn constructor_5(
         this: Ptr<Self>,
@@ -671,7 +669,7 @@ impl std_basic_stacktrace_std_allocator_std_stacktrace_entry__ {
     ) {
         let _a0 = _a0.as_pointer();
         CxxVector::construct(
-            (field_ptr!(this, entries_)),
+            field_ptr!(this, entries_),
             ((field_ptr!(_a0, entries_)).bind_rvalue(),),
         );
         let _unwind = ::libcc2rs::UnwindGuard::new({
@@ -684,7 +682,9 @@ impl std_basic_stacktrace_std_allocator_std_stacktrace_entry__ {
 }
 pub fn to_string_4(__return: Ptr<Vec<i8>>, entry: LvalueRef<Const<std_stacktrace_entry>>) {
     let entry = entry.const_cast();
-    ({ std_stacktrace_entry::description(LvalueRef::bind((entry).clone()), __return.clone()) });
+    {
+        std_stacktrace_entry::description(LvalueRef::bind((entry).clone()), __return.clone())
+    };
     return;
 }
 pub fn to_string_5(
@@ -696,26 +696,26 @@ pub fn to_string_5(
     let _dtor_text = DestroyGuard::new(&text);
     {
         let mut i: usize = 0_usize;
-        'loop_: while ({ i } < {
-            ({
+        'loop_: while { i } < {
+            {
                 std_basic_stacktrace_std_allocator_std_stacktrace_entry__::size(LvalueRef::bind(
                     (trace).clone(),
                 ))
-            })
-        }) {
+            }
+        } {
             'for_body: {
                 {
                     let mut __tmp_0 = {
                         {
-                            let mut __s = ({
+                            let mut __s = {
                                 let __v: Value<Vec<i8>> =
                                     Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                                ({
-                                    to_string_4 ( __v.as_pointer() , LvalueRef ::bind ( (( { std_basic_stacktrace_std_allocator_std_stacktrace_entry__ :: operator_index ( LvalueRef::bind((trace ).clone()) , i , ) } ) ).const_cast() ) , )
-                                });
+                                {
+                                    to_string_4 ( __v.as_pointer() , LvalueRef ::bind ( (  { std_basic_stacktrace_std_allocator_std_stacktrace_entry__ :: operator_index ( LvalueRef::bind((trace ).clone()) , i , ) }   ).const_cast() ) , )
+                                };
                                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
-                            });
-                            __s.append_chars(&[('\n' as i8)]);
+                            };
+                            __s.append_chars(&['\n' as i8]);
                             __s
                         }
                     };
@@ -738,31 +738,30 @@ pub fn operator_shl_6(
         let mut __tmp_1 = {
             {
                 let __v: Value<Vec<i8>> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                ({ to_string_4(__v.as_pointer(), LvalueRef::bind((entry).clone())) });
+                {
+                    to_string_4(__v.as_pointer(), LvalueRef::bind((entry).clone()))
+                };
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
         };
-        os.with_mut(|__v: &mut Stream| __v.put_str(&string_bytes((&__tmp_1))));
+        os.with_mut(|__v: &mut Stream| __v.put_str(&string_bytes(&__tmp_1)));
         (os).clone()
     });
 }
 pub fn where_7(__return: Ptr<Vec<i8>>) {
-    object!(text, (Vec<i8>), |text| {
+    object!(text, Vec<i8>, |text| {
         temporary!(__tmp_3: Value<CxxAllocator<std_stacktrace_entry> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_2: Value<std_basic_stacktrace_std_allocator_std_stacktrace_entry__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        ({
-            temporary!(
-                __tmp_2,
-                ({
-                    temporary!(__tmp_3 = Rc::new(RefCell::new(CxxAllocator::zero_init())));
-                    std_basic_stacktrace_std_allocator_std_stacktrace_entry__::current_1(
-                        __tmp_2.as_pointer(),
-                        LvalueRef::bind(__tmp_3.as_pointer()),
-                    )
-                })
-            );
+        {
+            temporary!(__tmp_2, {
+                temporary!(__tmp_3 = Rc::new(RefCell::new(CxxAllocator::zero_init())));
+                std_basic_stacktrace_std_allocator_std_stacktrace_entry__::current_1(
+                    __tmp_2.as_pointer(),
+                    LvalueRef::bind(__tmp_3.as_pointer()),
+                )
+            });
             to_string_5(text.clone(), LvalueRef::bind(__tmp_2.as_pointer()))
-        })
+        }
     });
     __return.write({
         let mut __bytes =
@@ -788,10 +787,10 @@ fn main_0() -> i32 {
     );
     object!(
         now,
-        (std_basic_stacktrace_std_allocator_std_stacktrace_entry__),
+        std_basic_stacktrace_std_allocator_std_stacktrace_entry__,
         |now| {
             temporary!(__tmp_4: Value<CxxAllocator<std_stacktrace_entry> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            ({
+            {
                 temporary!(__tmp_4 = Rc::new(RefCell::new(CxxAllocator::zero_init())));
                 std_basic_stacktrace_std_allocator_std_stacktrace_entry__::current_3(
                     now.clone(),
@@ -799,7 +798,7 @@ fn main_0() -> i32 {
                     5_usize,
                     LvalueRef::bind(__tmp_4.as_pointer()),
                 )
-            })
+            }
         }
     );
     {
@@ -810,40 +809,40 @@ fn main_0() -> i32 {
                     match (
                         {
                             let mut __tmp_8 = {
-                                ({
+                                {
                                     std_basic_stacktrace_std_allocator_std_stacktrace_entry__::empty(
                                         LvalueRef::bind(trace.as_pointer()),
                                     )
-                                })
+                                }
                             };
-                            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((__tmp_8)));
+                            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(__tmp_8));
                             libcc2rs::cout()
                         },
                         {
-                            (({
+                            ({
                                 std_basic_stacktrace_std_allocator_std_stacktrace_entry__::size(
                                     LvalueRef::bind(now.as_pointer()),
                                 )
-                            }) <= 5_usize)
+                            }) <= 5_usize
                         },
                     ) {
                         (__tmp_7, mut __tmp_9) => {
-                            __tmp_7.with_mut(|__v: &mut Stream| __v.put((__tmp_9)));
+                            __tmp_7.with_mut(|__v: &mut Stream| __v.put(__tmp_9));
                             (__tmp_7).clone()
                         }
                     },
                     {
-                        ({
+                        {
                             temporary!(__tmp_11, std_basic_stacktrace_std_allocator_std_stacktrace_entry__::constructor_1(__tmp_11.as_pointer()) );
                             operator_eq_3(
                                 LvalueRef::bind(trace.as_pointer()),
                                 LvalueRef::bind(__tmp_11.as_pointer()),
                             )
-                        })
+                        }
                     },
                 ) {
                     (__tmp_6, mut __tmp_10) => {
-                        __tmp_6.with_mut(|__v: &mut Stream| __v.put((__tmp_10)));
+                        __tmp_6.with_mut(|__v: &mut Stream| __v.put(__tmp_10));
                         (__tmp_6).clone()
                     }
                 },
@@ -851,24 +850,26 @@ fn main_0() -> i32 {
                     {
                         let __v: Value<Vec<i8>> =
                             Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                        ({ where_7(__v.as_pointer()) });
+                        {
+                            where_7(__v.as_pointer())
+                        };
                         Rc::try_unwrap(__v).ok().unwrap().into_inner()
                     }
                 },
             ) {
                 (__tmp_5, mut __tmp_12) => {
-                    __tmp_5.with_mut(|__v: &mut Stream| __v.put_str(&string_bytes((&__tmp_12))));
+                    __tmp_5.with_mut(|__v: &mut Stream| __v.put_str(&string_bytes(&__tmp_12)));
                 }
             };
             {
-                libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(('\n' as i8)));
+                libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put('\n' as i8));
             }
         }
     };
     {
         object!(
             __begin1,
-            (RandomAccessIterator<std_stacktrace_entry>),
+            RandomAccessIterator<std_stacktrace_entry>,
             |__begin1| ({
                 std_basic_stacktrace_std_allocator_std_stacktrace_entry__::begin(
                     LvalueRef::bind(trace.as_pointer()),
@@ -878,7 +879,7 @@ fn main_0() -> i32 {
         );
         object!(
             __end1,
-            (RandomAccessIterator<std_stacktrace_entry>),
+            RandomAccessIterator<std_stacktrace_entry>,
             |__end1| ({
                 std_basic_stacktrace_std_allocator_std_stacktrace_entry__::end(
                     LvalueRef::bind(trace.as_pointer()),
@@ -902,18 +903,18 @@ fn main_0() -> i32 {
             .as_pointer(),)
             {
                 (__tmp_13,) => {
-                    __tmp_13.with_mut(|__v: &mut Stream| __v.put(('\n' as i8)));
+                    __tmp_13.with_mut(|__v: &mut Stream| __v.put('\n' as i8));
                 }
             };
         }
     }
     match ::libcc2rs::catch::<()>(&["St12out_of_range"], || {
-        ({
+        {
             std_basic_stacktrace_std_allocator_std_stacktrace_entry__::at(
                 LvalueRef::bind(trace.as_pointer()),
                 3_usize,
             )
-        });
+        };
         ::libcc2rs::Flow::Next
     }) {
         Ok(::libcc2rs::Flow::Next) => {}
@@ -935,18 +936,18 @@ fn main_0() -> i32 {
         match (
             {
                 let mut __tmp_15 =
-                    { ({ std_stacktrace_entry::to_bool(LvalueRef::bind(none.as_pointer())) }) };
-                libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((__tmp_15)));
+                    { { std_stacktrace_entry::to_bool(LvalueRef::bind(none.as_pointer())) } };
+                libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(__tmp_15));
                 libcc2rs::cout()
             },
-            { ({ std_stacktrace_entry::source_line(LvalueRef::bind(none.as_pointer())) }) },
+            { { std_stacktrace_entry::source_line(LvalueRef::bind(none.as_pointer())) } },
         ) {
             (__tmp_14, mut __tmp_16) => {
-                __tmp_14.with_mut(|__v: &mut Stream| __v.put((__tmp_16)));
+                __tmp_14.with_mut(|__v: &mut Stream| __v.put(__tmp_16));
             }
         };
         {
-            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(('\n' as i8)));
+            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put('\n' as i8));
         }
     };
     {
@@ -956,17 +957,17 @@ fn main_0() -> i32 {
         {
             {
                 let mut __tmp_17 = {
-                    (({
+                    ({
                         std_hash_std_basic_stacktrace_std_allocator_std_stacktrace_entry___ :: operator_call ( LvalueRef::bind(temporary!(__tmp_18 = Rc::new(RefCell::new(<std_hash_std_basic_stacktrace_std_allocator_std_stacktrace_entry___ >::default() )))) , LvalueRef ::bind ( trace .as_pointer() ) , )
                     }) == ({
                         temporary!(__tmp_20, std_basic_stacktrace_std_allocator_std_stacktrace_entry__::constructor_1(__tmp_20.as_pointer()) );
                         std_hash_std_basic_stacktrace_std_allocator_std_stacktrace_entry___ :: operator_call ( LvalueRef::bind(temporary!(__tmp_19 = Rc::new(RefCell::new(<std_hash_std_basic_stacktrace_std_allocator_std_stacktrace_entry___ >::default() )))) , LvalueRef ::bind ( __tmp_20.as_pointer() ) , )
-                    }))
+                    })
                 };
-                libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((__tmp_17)));
+                libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(__tmp_17));
             };
             {
-                libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(('\n' as i8)));
+                libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put('\n' as i8));
             }
         }
     };

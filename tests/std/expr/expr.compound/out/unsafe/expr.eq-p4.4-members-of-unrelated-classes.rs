@@ -46,6 +46,6 @@ unsafe fn main_0() -> i32 {
     let mut second_pm: DataMemberPointer =
         (DataMemberPointer::from_offset(::std::mem::offset_of!(SecondDerived, value) as isize))
             .convert(-((::std::mem::offset_of!(SecondDerived, __base)) as isize));
-    return (((first_pm) == (second_pm)) as i32);
+    return ((first_pm) == (second_pm)) as i32;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

@@ -17,7 +17,7 @@ pub struct Static_int_ {
     __empty: u8,
 }
 pub static mut s_1: std::cell::LazyCell<libc::c_char> =
-    std::cell::LazyCell::new(|| unsafe { (55 as libc::c_char) });
+    std::cell::LazyCell::new(|| unsafe { 55 as libc::c_char });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -46,7 +46,7 @@ pub struct Range_int_ {
     __empty: u8,
 }
 pub static mut lo_5: std::cell::LazyCell<i64> =
-    std::cell::LazyCell::new(|| unsafe { (-2_i32 as i64) });
+    std::cell::LazyCell::new(|| unsafe { -2_i32 as i64 });
 pub static mut hi_6: std::cell::LazyCell<i64> = std::cell::LazyCell::new(|| unsafe { 2_i64 });
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -64,17 +64,17 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     (*std::cell::LazyCell::force_mut(&mut *&raw mut s_0)) = 22;
-    (*std::cell::LazyCell::force_mut(&mut *&raw mut s_1)) = (33 as libc::c_char);
-    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut s_0)) == (22)));
-    assert!((((*std::cell::LazyCell::force_mut(&mut *&raw mut s_1)) as i32) == (33)));
-    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut s_2)) == (55_i64)));
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut s_1)) = 33 as libc::c_char;
+    assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut s_0)) == (22));
+    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut s_1)) as i32) == (33));
+    assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut s_2)) == (55_i64));
     assert!(
-        (((*std::cell::LazyCell::force_mut(&mut *&raw mut lo_3)) == (-1_i32))
-            && ((*std::cell::LazyCell::force_mut(&mut *&raw mut hi_4)) == (1)))
+        ((*std::cell::LazyCell::force_mut(&mut *&raw mut lo_3)) == (-1_i32))
+            && ((*std::cell::LazyCell::force_mut(&mut *&raw mut hi_4)) == (1))
     );
     assert!(
-        (((*std::cell::LazyCell::force_mut(&mut *&raw mut lo_5)) == (-2_i32 as i64))
-            && ((*std::cell::LazyCell::force_mut(&mut *&raw mut hi_6)) == (2_i64)))
+        ((*std::cell::LazyCell::force_mut(&mut *&raw mut lo_5)) == (-2_i32 as i64))
+            && ((*std::cell::LazyCell::force_mut(&mut *&raw mut hi_6)) == (2_i64))
     );
     return 0;
 }

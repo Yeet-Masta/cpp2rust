@@ -35,13 +35,9 @@ pub struct std___cpp2rust_atomic_scalar_int__std___cpp2rust_atomic_object_int__ 
 impl std___cpp2rust_atomic_scalar_int__std___cpp2rust_atomic_object_int__ {
     pub fn load(this: LvalueRef<Const<Self>>, mut _a0: std_memory_order) -> i32 {
         let this = this.const_cast();
-        return ::libcc2rs::atomic_load(
-            ({
-                std___cpp2rust_atomic_object_int_::__object(LvalueRef::bind(field_ptr!(
-                    this, __base
-                )))
-            }),
-        );
+        return ::libcc2rs::atomic_load({
+            std___cpp2rust_atomic_object_int_::__object(LvalueRef::bind(field_ptr!(this, __base)))
+        });
     }
 }
 impl std___cpp2rust_atomic_integer_int__std___cpp2rust_atomic_object_int__ {
@@ -67,12 +63,12 @@ impl std___cpp2rust_atomic_integer_int__std___cpp2rust_atomic_object_int__ {
     pub fn operator_inc_10(this: LvalueRef<Self>) -> i32 {
         let this = this.as_pointer();
         return {
-            let __p = ({
+            let __p = {
                 std___cpp2rust_atomic_object_int_::__object(LvalueRef::bind(field_ptr!(
                     field_ptr!(this, __base),
                     __base
                 )))
-            });
+            };
             let __a = 1;
             ::libcc2rs::atomic_update(__p, |__v: i32| __v.wrapping_add(__a)).1
         };
@@ -90,11 +86,11 @@ pub struct std___cpp2rust_atomic_object_int_ {
 impl std___cpp2rust_atomic_object_int_ {
     fn constructor_2(this: Ptr<Self>, value: LvalueRef<i32>) {
         let value = value.as_pointer();
-        field!(this, value_).write((value.read()));
+        field!(this, value_).write(value.read());
     }
     fn __object(this: LvalueRef<Const<Self>>) -> Ptr<i32> {
         let this = this.const_cast();
-        return (field_ptr!(this, value_));
+        return field_ptr!(this, value_);
     }
 }
 #[derive(
@@ -140,14 +136,13 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let mut old: FnPtr<fn(i32)> =
-        libcc2rs::set_signal_handler((2), (FnPtr::<fn(i32)>::new(handler_3)));
-    printf!(b"%d\n", (((old).is_null()) as i32));
-    libcc2rs::raise_signal((2));
+    let mut old: FnPtr<fn(i32)> = libcc2rs::set_signal_handler(2, FnPtr::<fn(i32)>::new(handler_3));
+    printf!(b"%d\n", ((old).is_null()) as i32);
+    libcc2rs::raise_signal(2);
     printf!(
         b"%d %d\n",
-        ((::libcc2rs::VolatileAccess::new().get({ status_1.with(|rc| *rc.borrow()) }) == 2) as i32),
-        ({
+        (::libcc2rs::VolatileAccess::new().get({ status_1.with(|rc| *rc.borrow()) }) == 2) as i32,
+        {
             std___cpp2rust_atomic_scalar_int__std___cpp2rust_atomic_object_int__::load(
                 LvalueRef::bind(field_ptr!(
                     field_ptr!(hits_2.with(|v| v.as_pointer()), __base),
@@ -155,24 +150,24 @@ fn main_0() -> i32 {
                 )),
                 std_memory_order_memory_order_seq_cst,
             )
-        })
+        }
     );
     libcc2rs::set_signal_handler(
-        (2),
-        (FnPtr::<fn(i32)>::new(|mut s: i32| {
+        2,
+        FnPtr::<fn(i32)>::new(|mut s: i32| {
             {
                 let __rhs = ::std::hint::black_box(-s);
                 let __access = ::libcc2rs::VolatileAccess::new();
                 status_1.with(|rc| *rc.borrow_mut() = __rhs)
             };
-        })),
+        }),
     );
-    libcc2rs::raise_signal((2));
+    libcc2rs::raise_signal(2);
     printf!(
         b"%d %d\n",
-        ((::libcc2rs::VolatileAccess::new().get({ status_1.with(|rc| *rc.borrow()) }) == -2_i32)
-            as i32),
-        ({
+        (::libcc2rs::VolatileAccess::new().get({ status_1.with(|rc| *rc.borrow()) }) == -2_i32)
+            as i32,
+        {
             std___cpp2rust_atomic_scalar_int__std___cpp2rust_atomic_object_int__::load(
                 LvalueRef::bind(field_ptr!(
                     field_ptr!(hits_2.with(|v| v.as_pointer()), __base),
@@ -180,22 +175,19 @@ fn main_0() -> i32 {
                 )),
                 std_memory_order_memory_order_seq_cst,
             )
-        })
+        }
     );
-    libcc2rs::set_signal_handler((2), (<FnPtr<fn(i32)>>::from_int((1) as usize)));
-    libcc2rs::raise_signal((2));
-    printf!(
-        b"%d\n",
-        ({
-            std___cpp2rust_atomic_scalar_int__std___cpp2rust_atomic_object_int__::load(
-                LvalueRef::bind(field_ptr!(
-                    field_ptr!(hits_2.with(|v| v.as_pointer()), __base),
-                    __base
-                )),
-                std_memory_order_memory_order_seq_cst,
-            )
-        })
-    );
+    libcc2rs::set_signal_handler(2, <FnPtr<fn(i32)>>::from_int((1) as usize));
+    libcc2rs::raise_signal(2);
+    printf!(b"%d\n", {
+        std___cpp2rust_atomic_scalar_int__std___cpp2rust_atomic_object_int__::load(
+            LvalueRef::bind(field_ptr!(
+                field_ptr!(hits_2.with(|v| v.as_pointer()), __base),
+                __base
+            )),
+            std_memory_order_memory_order_seq_cst,
+        )
+    });
     0
 }
 pub fn __cpp2rust_init_globals() {

@@ -28,18 +28,18 @@ impl T {
                     );
                 };
                 {
-                    (*libcc2rs::cout_unsafe()).put(((*this).id));
+                    (*libcc2rs::cout_unsafe()).put((*this).id);
                 }
             };
             {
-                (*libcc2rs::cout_unsafe()).put((' ' as libc::c_char));
+                (*libcc2rs::cout_unsafe()).put(' ' as libc::c_char);
             }
         };
     }
 }
 impl Destructible for T {
     unsafe fn destroy(this: LvalueRef<Self>) {
-        let this = (this.as_ptr() as *mut T);
+        let this = this.as_ptr() as *mut T;
         {
             {
                 {
@@ -49,11 +49,11 @@ impl Destructible for T {
                     );
                 };
                 {
-                    (*libcc2rs::cout_unsafe()).put(((*this).id));
+                    (*libcc2rs::cout_unsafe()).put((*this).id);
                 }
             };
             {
-                (*libcc2rs::cout_unsafe()).put((' ' as libc::c_char));
+                (*libcc2rs::cout_unsafe()).put(' ' as libc::c_char);
             }
         };
         (*this).id = -1_i32;
@@ -79,9 +79,9 @@ pub unsafe fn f_0(mut n: i32) -> i32 {
             v = {
                 let mut __v: CxxVector<i32> = ZeroInitialization::zero_init();
                 Constructor::construct(
-                    (&raw mut __v),
+                    &raw mut __v,
                     (
-                        (&mut (CxxInitializerList::new((&mut ([1, 2]) as *const i32), 2)))
+                        (&mut (CxxInitializerList::new(&mut ([1, 2]) as *const i32, 2)))
                             .bind_parameter_object(),
                     ),
                 );
@@ -96,27 +96,27 @@ pub unsafe fn f_0(mut n: i32) -> i32 {
                 __v
             };
             _dtor_b = Some(DestroyGuard::new(&raw mut b));
-            CxxVector::push_back((&mut v).bind_lvalue(), (i));
+            CxxVector::push_back((&mut v).bind_lvalue(), i);
             {
-                match (({
+                match ({
                     {
-                        (*libcc2rs::cout_unsafe()).put((a.id));
+                        (*libcc2rs::cout_unsafe()).put(a.id);
                     };
                     {
-                        (*libcc2rs::cout_unsafe()).put((b.id));
+                        (*libcc2rs::cout_unsafe()).put(b.id);
                         &raw mut (*libcc2rs::cout_unsafe())
                     }
-                } as *mut Stream),)
+                } as *mut Stream,)
                 {
                     (__tmp_0,) => {
-                        (*__tmp_0).put((((v).size()) as u64));
+                        (*__tmp_0).put(((v).size()) as u64);
                     }
                 };
                 {
-                    (*libcc2rs::cout_unsafe()).put((' ' as libc::c_char));
+                    (*libcc2rs::cout_unsafe()).put(' ' as libc::c_char);
                 }
             };
-            if ((*i.prefix_inc()) < (n)) {
+            if (*i.prefix_inc()) < (n) {
                 {
                     _dtor_b = None;
                     goto!('again);
@@ -124,7 +124,7 @@ pub unsafe fn f_0(mut n: i32) -> i32 {
             }
             {
                 object!(c, T::constructor_1(3));
-                if ((i) < ((n) + (1))) {
+                if (i) < ((n) + (1)) {
                     i.postfix_inc();
                     goto!('end);
                 }
@@ -133,13 +133,13 @@ pub unsafe fn f_0(mut n: i32) -> i32 {
         'end: {
             {
                 {
-                    (*libcc2rs::cout_unsafe()).put((a.id));
+                    (*libcc2rs::cout_unsafe()).put(a.id);
                 };
                 {
-                    (*libcc2rs::cout_unsafe()).put(('\n' as libc::c_char));
+                    (*libcc2rs::cout_unsafe()).put('\n' as libc::c_char);
                 }
             };
-            return (((v).size()) as i32);
+            return ((v).size()) as i32;
         }
     });
     panic!("ub: non-void function does not return a value")
@@ -154,10 +154,10 @@ unsafe fn main_0() -> i32 {
     {
         {
             let mut __tmp_1 = { f_0(3) };
-            (*libcc2rs::cout_unsafe()).put((__tmp_1));
+            (*libcc2rs::cout_unsafe()).put(__tmp_1);
         };
         {
-            (*libcc2rs::cout_unsafe()).put(('\n' as libc::c_char));
+            (*libcc2rs::cout_unsafe()).put('\n' as libc::c_char);
         }
     };
     0

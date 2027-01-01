@@ -16,7 +16,7 @@ pub struct item {
 pub unsafe fn fill_0(mut base: *mut ::libc::c_void, mut n: usize, mut size: usize, mut v: i32) {
     {
         let mut p: *mut ::libc::c_void = base;
-        'loop_: while ((p) < (base.offset(((n).wrapping_mul(size)) as isize))) {
+        'loop_: while (p) < (base.offset(((n).wrapping_mul(size)) as isize)) {
             'for_body: {
                 {
                     let mut __tmp_0 = { v.postfix_inc() };
@@ -32,7 +32,7 @@ pub unsafe fn fill_0(mut base: *mut ::libc::c_void, mut n: usize, mut size: usiz
     }
 }
 pub unsafe fn id_1(mut p: *mut ::libc::c_void) -> i32 {
-    return (*((p.offset((4) as isize)) as *mut i32));
+    return *((p.offset((4) as isize)) as *mut i32);
 }
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
@@ -47,21 +47,21 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     let mut a: [i32; 4] = [1, 2, 3, 4];
-    let mut p: *mut ::libc::c_void = (a.as_mut_ptr() as *mut ::libc::c_void);
+    let mut p: *mut ::libc::c_void = a.as_mut_ptr() as *mut ::libc::c_void;
     libc::printf(
         (c"%d\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-        (id_1(p)),
+        id_1(p),
     );
     p = p.offset((::std::mem::size_of::<i32>()) as isize);
     libc::printf(
         (c"%d\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-        (*(p as *mut i32)),
+        *(p as *mut i32),
     );
     p.postfix_inc();
     p = (p).wrapping_add((3 as i32) as usize);
     libc::printf(
         (c"%d\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-        (*(p as *mut i32)),
+        *(p as *mut i32),
     );
     p = (p).wrapping_sub((4 as i32) as usize);
     p.prefix_inc();
@@ -69,39 +69,39 @@ unsafe fn main_0() -> i32 {
     p.postfix_dec();
     p.prefix_inc();
     let mut end: *const ::libc::c_void =
-        ((a.as_mut_ptr().offset((4) as isize) as *mut i32) as *const ::libc::c_void);
+        (a.as_mut_ptr().offset((4) as isize) as *mut i32) as *const ::libc::c_void;
     libc::printf(
         (c"%td %d\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-        (((end as usize).wrapping_sub(p as usize).cast_signed()) as i64),
-        (((end) > (p as *const ::libc::c_void)) as i32),
+        ((end as usize).wrapping_sub(p as usize).cast_signed()) as i64,
+        ((end) > (p as *const ::libc::c_void)) as i32,
     );
-    let mut s: *mut item = (c_malloc((::std::mem::size_of::<item>())) as *mut item);
+    let mut s: *mut item = c_malloc(::std::mem::size_of::<item>()) as *mut item;
     (*s).b = 2.5_f64;
-    let mut f: *mut ::libc::c_void = (s as *mut ::libc::c_void);
+    let mut f: *mut ::libc::c_void = s as *mut ::libc::c_void;
     libc::printf(
         (c"%g\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-        (*((f.offset((::std::mem::offset_of!(item, b)) as isize)) as *mut f64)),
+        *((f.offset((::std::mem::offset_of!(item, b)) as isize)) as *mut f64),
     );
-    let mut back: *mut item = (((&mut (*s).b as *mut f64) as *mut ::libc::c_void)
+    let mut back: *mut item = ((&mut (*s).b as *mut f64) as *mut ::libc::c_void)
         .offset(-((::std::mem::offset_of!(item, b)) as isize))
-        as *mut item);
+        as *mut item;
     (*back).a = 7;
     libc::printf(
         (c"%d\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-        ((*s).a),
+        (*s).a,
     );
     let mut bytes: [u8; 6] = [0_u8; 6];
     fill_0(
-        (bytes.as_mut_ptr() as *mut ::libc::c_void),
+        bytes.as_mut_ptr() as *mut ::libc::c_void,
         3_usize,
         2_usize,
         5,
     );
     libc::printf(
         (c"%d %d %d\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-        (bytes[(0) as usize] as i32),
-        (bytes[(3) as usize] as i32),
-        (bytes[(5) as usize] as i32),
+        bytes[(0) as usize] as i32,
+        bytes[(3) as usize] as i32,
+        bytes[(5) as usize] as i32,
     );
     let mut v: view = view {
         at: (a.as_mut_ptr() as *const ::libc::c_void),
@@ -109,16 +109,16 @@ unsafe fn main_0() -> i32 {
     v.at = (v.at).wrapping_add((8 as i32) as usize);
     libc::printf(
         (c"%d %zu %zu\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-        (*(v.at as *const i32)),
-        (1_usize),
-        (1_usize),
+        *(v.at as *const i32),
+        1_usize,
+        1_usize,
     );
     let mut q: *const ::libc::c_void = v.at.offset(-((4) as isize));
     libc::printf(
         (c"%d\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-        (*(q as *const i32)),
+        *(q as *const i32),
     );
-    c_free((s as *mut ::libc::c_void));
+    c_free(s as *mut ::libc::c_void);
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

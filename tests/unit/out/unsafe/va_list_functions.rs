@@ -10,7 +10,7 @@ use std::rc::Rc;
 pub unsafe fn out_0(mut fmt: *const libc::c_char, __args: Box<[VaArg]>) {
     let mut ap: *const VaArg = ::std::ptr::null();
     ap = __args.as_ptr();
-    libcc2rs::unsafe_va::vprintf((fmt), (ap));
+    libcc2rs::unsafe_va::vprintf(fmt, ap);
 }
 pub unsafe fn bounded_1(
     mut buf: *mut libc::c_char,
@@ -22,10 +22,9 @@ pub unsafe fn bounded_1(
     let mut copy: *const VaArg = ::std::ptr::null();
     ap = __args.as_ptr();
     copy = ap.clone();
-    let mut need: i32 =
-        libcc2rs::unsafe_va::vsnprintf((std::ptr::null_mut()), (0_usize), (f), (copy));
-    let mut same: i32 = libcc2rs::unsafe_va::vsnprintf((buf), (n), (f), (ap));
-    return if ((need) == (same)) { need } else { -1_i32 };
+    let mut need: i32 = libcc2rs::unsafe_va::vsnprintf(std::ptr::null_mut(), 0_usize, f, copy);
+    let mut same: i32 = libcc2rs::unsafe_va::vsnprintf(buf, n, f, ap);
+    return if (need) == (same) { need } else { -1_i32 };
 }
 pub unsafe fn vlog_2(
     mut to: *mut ::libc::FILE,
@@ -36,10 +35,10 @@ pub unsafe fn vlog_2(
     libc::fprintf(
         to as *mut ::libc::FILE,
         (c"[%s] ".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-        (level),
+        level,
     );
-    libcc2rs::unsafe_va::vfprintf((to), (f), (ap));
-    libc::fputc(('\n' as i32), (to));
+    libcc2rs::unsafe_va::vfprintf(to, f, ap);
+    libc::fputc('\n' as i32, to);
 }
 pub unsafe fn info_3(mut f: *const libc::c_char, __args: Box<[VaArg]>) {
     let mut ap: *const VaArg = ::std::ptr::null();
@@ -55,9 +54,8 @@ pub unsafe fn allocated_4(mut f: *const libc::c_char, __args: Box<[VaArg]>) -> *
     let mut text: *mut libc::c_char = std::ptr::null_mut();
     let mut ap: *const VaArg = ::std::ptr::null();
     ap = __args.as_ptr();
-    let mut len: i32 =
-        libcc2rs::unsafe_va::vasprintf((&mut text as *mut *mut libc::c_char), (f), (ap));
-    return if ((len) < (0)) {
+    let mut len: i32 = libcc2rs::unsafe_va::vasprintf(&mut text as *mut *mut libc::c_char, f, ap);
+    return if (len) < (0) {
         std::ptr::null_mut()
     } else {
         text
@@ -70,13 +68,13 @@ pub unsafe fn unbounded_5(
 ) -> i32 {
     let mut ap: *const VaArg = ::std::ptr::null();
     ap = __args.as_ptr();
-    let mut len: i32 = libcc2rs::unsafe_va::vsprintf((buf), (f), (ap));
+    let mut len: i32 = libcc2rs::unsafe_va::vsprintf(buf, f, ap);
     return len;
 }
 pub unsafe fn to_fd_6(mut fd: i32, mut f: *const libc::c_char, __args: Box<[VaArg]>) {
     let mut ap: *const VaArg = ::std::ptr::null();
     ap = __args.as_ptr();
-    libcc2rs::unsafe_va::vdprintf((fd), (f), (ap));
+    libcc2rs::unsafe_va::vdprintf(fd, f, ap);
 }
 pub unsafe fn scan_7(
     mut s: *const libc::c_char,
@@ -85,7 +83,7 @@ pub unsafe fn scan_7(
 ) -> i32 {
     let mut ap: *const VaArg = ::std::ptr::null();
     ap = __args.as_ptr();
-    let mut n: i32 = libcc2rs::unsafe_va::vsscanf((s), (f), (ap));
+    let mut n: i32 = libcc2rs::unsafe_va::vsscanf(s, f, ap);
     return n;
 }
 pub unsafe fn scan_file_8(
@@ -95,7 +93,7 @@ pub unsafe fn scan_file_8(
 ) -> i32 {
     let mut ap: *const VaArg = ::std::ptr::null();
     ap = __args.as_ptr();
-    let mut n: i32 = libcc2rs::unsafe_va::vfscanf((file), (f), (ap));
+    let mut n: i32 = libcc2rs::unsafe_va::vfscanf(file, f, ap);
     return n;
 }
 pub unsafe fn prefixed_9(mut n: i32, __args: Box<[VaArg]>) {
@@ -104,7 +102,7 @@ pub unsafe fn prefixed_9(mut n: i32, __args: Box<[VaArg]>) {
     let mut sum: i32 = 0;
     {
         let mut i: i32 = 0;
-        'loop_: while ((i) < (n)) {
+        'loop_: while (i) < (n) {
             'for_body: {
                 sum += ap.arg::<i32>();
             }
@@ -114,9 +112,9 @@ pub unsafe fn prefixed_9(mut n: i32, __args: Box<[VaArg]>) {
     let mut f: *const libc::c_char = ap.arg::<*const libc::c_char>();
     libc::printf(
         (c"%d: ".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-        (sum),
+        sum,
     );
-    libcc2rs::unsafe_va::vprintf((f), (ap));
+    libcc2rs::unsafe_va::vprintf(f, ap);
 }
 pub fn main() {
     unsafe {
@@ -178,8 +176,8 @@ unsafe fn main_0() -> i32 {
         (c"nothing\n".as_ptr().cast_mut()).cast_const(),
         Box::new([]),
     );
-    let mut buf: [libc::c_char; 8] = [(0 as libc::c_char); 8];
-    let mut len: i32 = ({
+    let mut buf: [libc::c_char; 8] = [0 as libc::c_char; 8];
+    let mut len: i32 = {
         let _buf: *mut libc::c_char = buf.as_mut_ptr();
         let _n: usize = ::std::mem::size_of::<[libc::c_char; 8]>();
         bounded_1(
@@ -188,11 +186,11 @@ unsafe fn main_0() -> i32 {
             (c"%s-%05ld".as_ptr().cast_mut()).cast_const(),
             Box::new([(c"abc".as_ptr().cast_mut()).into(), (42_i64).into()]),
         )
-    });
+    };
     libc::printf(
         (c"%d %s\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-        (len),
-        (buf.as_mut_ptr()),
+        len,
+        buf.as_mut_ptr(),
     );
     info_3(
         (c"%s has %d items".as_ptr().cast_mut()).cast_const(),
@@ -202,18 +200,18 @@ unsafe fn main_0() -> i32 {
         (c"%d+%d=%d".as_ptr().cast_mut()).cast_const(),
         Box::new([(1).into(), (2).into(), (3).into()]),
     );
-    libc::puts(((text).cast_const()));
-    c_free((text as *mut ::libc::c_void));
-    if ((libcc2rs::c_api::asprintf(
+    libc::puts((text).cast_const());
+    c_free(text as *mut ::libc::c_void);
+    if (libcc2rs::c_api::asprintf(
         (&mut text as *mut *mut libc::c_char) as *mut *mut libc::c_char,
         (c"<%s>".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-        (c"hello".as_ptr().cast_mut()),
-    )) > (0))
+        c"hello".as_ptr().cast_mut(),
+    )) > (0)
     {
-        libc::puts(((text).cast_const()));
-        c_free((text as *mut ::libc::c_void));
+        libc::puts((text).cast_const());
+        c_free(text as *mut ::libc::c_void);
     }
-    let mut big: [libc::c_char; 32] = [(0 as libc::c_char); 32];
+    let mut big: [libc::c_char; 32] = [0 as libc::c_char; 32];
     len = unbounded_5(
         big.as_mut_ptr(),
         (c"%g %s".as_ptr().cast_mut()).cast_const(),
@@ -221,8 +219,8 @@ unsafe fn main_0() -> i32 {
     );
     libc::printf(
         (c"%d %s\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-        (len),
-        (big.as_mut_ptr()),
+        len,
+        big.as_mut_ptr(),
     );
     let mut seen: i32 = 0;
     out_0(
@@ -231,9 +229,9 @@ unsafe fn main_0() -> i32 {
     );
     libc::printf(
         (c"%d\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-        (seen),
+        seen,
     );
-    libc::fflush((c_stdout()));
+    libc::fflush(c_stdout());
     to_fd_6(
         1,
         (c"%s\n".as_ptr().cast_mut()).cast_const(),
@@ -241,7 +239,7 @@ unsafe fn main_0() -> i32 {
     );
     let mut x: i32 = 0_i32;
     let mut d: f64 = 0_f64;
-    let mut w: [libc::c_char; 8] = [(0 as libc::c_char); 8];
+    let mut w: [libc::c_char; 8] = [0 as libc::c_char; 8];
     len = scan_7(
         (c"12 word 2.5".as_ptr().cast_mut()).cast_const(),
         (c"%d %7s %lf".as_ptr().cast_mut()).cast_const(),
@@ -253,14 +251,14 @@ unsafe fn main_0() -> i32 {
     );
     libc::printf(
         (c"%d %d %s %.1f\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-        (len),
-        (x),
-        (w.as_mut_ptr()),
-        (d),
+        len,
+        x,
+        w.as_mut_ptr(),
+        d,
     );
     let mut f: *mut ::libc::FILE = libc::tmpfile();
-    libc::fputs(((c"7,8".as_ptr().cast_mut()).cast_const()), (f));
-    libc::rewind((f));
+    libc::fputs((c"7,8".as_ptr().cast_mut()).cast_const(), f);
+    libc::rewind(f);
     let mut y: i32 = 0_i32;
     len = scan_file_8(
         f,
@@ -269,11 +267,11 @@ unsafe fn main_0() -> i32 {
     );
     libc::printf(
         (c"%d %d %d\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-        (len),
-        (x),
-        (y),
+        len,
+        x,
+        y,
     );
-    libc::fclose((f));
+    libc::fclose(f);
     prefixed_9(
         2,
         Box::new([

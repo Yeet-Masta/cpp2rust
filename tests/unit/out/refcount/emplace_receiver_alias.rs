@@ -20,52 +20,50 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    object!(rows, (CxxVector<CxxVector<i32>>), |rows| {
+    object!(rows, CxxVector<CxxVector<i32>>, |rows| {
         temporary!(__tmp_0: Value<Box<[ CxxVector<i32> ]> > = Rc::new(RefCell::new((0..1).map(|_| ZeroInitialization::zero_init()).collect())));
         CxxVector::construct(
-            (rows.clone()),
+            rows.clone(),
             (((Rc::new(RefCell::new(CxxInitializerList::new(
-                (temporary!(__tmp_0, {
+                temporary!(__tmp_0, {
                     CxxVector::construct(
-                        (__tmp_0.as_pointer().decay().offset(0)),
+                        __tmp_0.as_pointer().decay().offset(0),
                         (((Rc::new(RefCell::new(CxxInitializerList::new(
-                            ((Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 3])))).decay()),
+                            (Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 3])))).decay(),
                             3,
                         ))))
                         .as_pointer())
                         .bind_parameter_object(),),
                     );
                 })
-                .decay()),
+                .decay(),
                 1,
             ))))
             .as_pointer())
             .bind_parameter_object(),),
         )
     });
-    CxxVector::reserve((rows.as_pointer()).bind_lvalue(), (2_usize));
+    CxxVector::reserve((rows.as_pointer()).bind_lvalue(), 2_usize);
     let calls: Value<i32> = Rc::new(RefCell::new(0));
-    let mut alias: Ptr<CxxVector<CxxVector<i32>>> = (rows.as_pointer());
+    let mut alias: Ptr<CxxVector<CxxVector<i32>>> = rows.as_pointer();
     {
         temporary!(__tmp_1: Value<Ptr< i32 > > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_2: Value<Ptr< i32 > > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         CxxVector::emplace_back(
-            ({ select_rows_0((alias).clone(), (calls.as_pointer())) }).bind_lvalue(),
+            ({ select_rows_0((alias).clone(), calls.as_pointer()) }).bind_lvalue(),
             (
                 <RvalueRef<Ptr<i32>>>::bind(temporary!(
-                    __tmp_1 = Rc::new(RefCell::new(
-                        ({
-                            (*({ (*alias.upgrade().deref()).element((0_usize)) })
-                                .upgrade()
-                                .deref())
-                            .data()
-                        })
-                    ))
+                    __tmp_1 = Rc::new(RefCell::new({
+                        (*({ (*alias.upgrade().deref()).element(0_usize) })
+                            .upgrade()
+                            .deref())
+                        .data()
+                    }))
                 )),
                 <RvalueRef<Ptr<i32>>>::bind(temporary!(
                     __tmp_2 = Rc::new(RefCell::new(
                         ({
-                            (*({ (*alias.upgrade().deref()).element((0_usize)) })
+                            (*({ (*alias.upgrade().deref()).element(0_usize) })
                                 .upgrade()
                                 .deref())
                             .data()
@@ -78,10 +76,9 @@ fn main_0() -> i32 {
     };
     printf!(
         b"calls=%d size=%zu last=%d\n",
-        { (*calls.borrow()) },
+        { *calls.borrow() },
         { (*rows.borrow()).size() },
-        (({ (*({ (*rows.borrow()).element((1_usize)) }).upgrade().deref()).element((2_usize)) })
-            .read())
+        ({ (*({ (*rows.borrow()).element(1_usize) }).upgrade().deref()).element(2_usize) }).read()
     );
     0
 }
@@ -105,9 +102,9 @@ impl
         &({
             let __p = ((p).to_any()).reinterpret_cast::<CxxVector<i32>>();
             CxxVector::construct_range(
-                (__p.clone()),
-                ((Rc::new(RefCell::new((args_2.read())))).as_pointer()).bind_parameter_object(),
-                ((Rc::new(RefCell::new((args_3.read())))).as_pointer()).bind_parameter_object(),
+                __p.clone(),
+                ((Rc::new(RefCell::new(args_2.read()))).as_pointer()).bind_parameter_object(),
+                ((Rc::new(RefCell::new(args_3.read()))).as_pointer()).bind_parameter_object(),
                 (),
             );
             __p

@@ -12,7 +12,7 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     let mut pw: Ptr<libcc2rs::Passwd> = match nix::unistd::User::from_uid(
-        nix::unistd::Uid::from_raw((nix::unistd::geteuid().as_raw())),
+        nix::unistd::Uid::from_raw(nix::unistd::geteuid().as_raw()),
     ) {
         Ok(Some(__u)) => Ptr::alloc(Passwd::from_user(&__u)),
         Ok(None) => Ptr::null(),

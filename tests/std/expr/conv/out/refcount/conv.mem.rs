@@ -27,15 +27,17 @@ pub fn test_0() {
         p1_null_distinct_from_first_member_HasTwoInts,
         second
     ) as isize);
-    assert!((first_pm != null_pm));
-    assert!((second_pm != null_pm));
+    assert!(first_pm != null_pm);
+    assert!(second_pm != null_pm);
 }
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    ({ test_0() });
+    {
+        test_0()
+    };
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

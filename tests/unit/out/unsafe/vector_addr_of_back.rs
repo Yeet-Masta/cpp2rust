@@ -14,19 +14,19 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    object!(outer, (CxxVector<CxxVector<i32>>), |outer| {
-        Constructor::construct((outer), ())
+    object!(outer, CxxVector<CxxVector<i32>>, |outer| {
+        Constructor::construct(outer, ())
     });
-    object!(inner, (CxxVector<i32>), |inner| Constructor::construct(
-        (inner),
+    object!(inner, CxxVector<i32>, |inner| Constructor::construct(
+        inner,
         ()
     ));
     CxxVector::push_back((&mut outer).bind_lvalue(), (&mut inner).bind_lvalue_const());
-    let mut sink: *mut CxxVector<i32> = (&mut *(outer).back());
-    assert!((((*(sink).cast_const()).size()) == (0_usize)));
-    let mut p: *mut CxxVector<CxxVector<i32>> = (&mut outer as *mut CxxVector<CxxVector<i32>>);
-    sink = (&mut *(*p).back());
-    assert!((((*(sink).cast_const()).size()) == (0_usize)));
+    let mut sink: *mut CxxVector<i32> = &mut *(outer).back();
+    assert!(((*(sink).cast_const()).size()) == (0_usize));
+    let mut p: *mut CxxVector<CxxVector<i32>> = &mut outer as *mut CxxVector<CxxVector<i32>>;
+    sink = &mut *(*p).back();
+    assert!(((*(sink).cast_const()).size()) == (0_usize));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

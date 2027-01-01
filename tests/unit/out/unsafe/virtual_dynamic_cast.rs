@@ -38,10 +38,10 @@ impl Shape {
         },
         __delete: |_| pure_virtual_call(),
         __destroy: |_| pure_virtual_call(),
-        hello: |__this| unsafe { Shape::hello(LvalueRef::bind((__this.as_ptr() as *const Shape))) },
+        hello: |__this| unsafe { Shape::hello(LvalueRef::bind(__this.as_ptr() as *const Shape)) },
         area: |__this| pure_virtual_call(),
         scaled: |__this, __a0| unsafe {
-            Shape::scaled(LvalueRef::bind((__this.as_ptr() as *const Shape)), __a0)
+            Shape::scaled(LvalueRef::bind(__this.as_ptr() as *const Shape), __a0)
         },
     };
     pub unsafe fn hello_virtual(this: LvalueRef<Const<Shape>>) {
@@ -59,55 +59,55 @@ impl Shape {
 }
 impl Shape {
     unsafe fn delete_virtual(__p: *mut Shape) {
-        let __p = (__p as *mut Shape);
+        let __p = __p as *mut Shape;
         let __f = (*__p).__vptr.get().__delete;
         __f(__p);
     }
 }
 impl Shape {
     unsafe fn destroy_virtual(this: LvalueRef<Shape>) {
-        let __p = (this.as_ptr() as *mut Shape);
-        let __p = (__p as *mut Shape);
+        let __p = this.as_ptr() as *mut Shape;
+        let __p = __p as *mut Shape;
         let __f = (*__p).__vptr.get().__destroy;
         __f(__p);
     }
 }
 impl Shape {
     pub unsafe fn constructor_1(this: *mut Self, n: ParameterObject<Vec<libc::c_char>>) {
-        let n = (n.as_ptr() as *mut Vec<libc::c_char>);
+        let n = n.as_ptr() as *mut Vec<libc::c_char>;
         (&raw mut (*this).__vptr).write(VPtr::new(&Shape::__VTABLE_0));
         (&raw mut (*this).name).write((*n).clone());
         libc::printf(
             c"S(%s) ".as_ptr() as *const libc::c_char,
-            (((*this).name).as_ptr()),
+            ((*this).name).as_ptr(),
         );
         Shape::hello_virtual(LvalueRef::bind((this).cast_const()));
     }
     pub unsafe fn hello(this: LvalueRef<Const<Self>>) {
-        let this = (this.as_ptr() as *const Shape);
+        let this = this.as_ptr() as *const Shape;
         libc::printf(c"shape ".as_ptr() as *const libc::c_char);
     }
     pub unsafe fn scaled(this: LvalueRef<Const<Self>>, mut k: f64) -> f64 {
-        let this = (this.as_ptr() as *const Shape);
-        return ((Shape::area_virtual(LvalueRef::bind(this))) * (k));
+        let this = this.as_ptr() as *const Shape;
+        return (Shape::area_virtual(LvalueRef::bind(this))) * (k);
     }
     pub unsafe fn twice(this: LvalueRef<Const<Self>>) -> f64 {
-        let this = (this.as_ptr() as *const Shape);
+        let this = this.as_ptr() as *const Shape;
         return Shape::scaled_virtual(LvalueRef::bind(this), 2_f64);
     }
     pub unsafe fn constructor_3(this: *mut Self, _a0: LvalueRef<Const<Shape>>) {
-        let _a0 = (_a0.as_ptr() as *const Shape);
+        let _a0 = _a0.as_ptr() as *const Shape;
         (&raw mut (*this).__vptr).write(VPtr::new(&Shape::__VTABLE_0));
         (&raw mut (*this).name).write(((*_a0).name).clone());
     }
 }
 impl Destructible for Shape {
     unsafe fn destroy(this: LvalueRef<Self>) {
-        let this = (this.as_ptr() as *mut Shape);
+        let this = this.as_ptr() as *mut Shape;
         (&raw mut (*this).__vptr).write(VPtr::new(&Shape::__VTABLE_0));
         libc::printf(
             c"~S(%s) ".as_ptr() as *const libc::c_char,
-            (((*this).name).as_ptr()),
+            ((*this).name).as_ptr(),
         );
         Shape::hello_virtual(LvalueRef::bind((this).cast_const()));
         Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).name));
@@ -129,7 +129,7 @@ impl Sq {
     const __VTABLE_0: Shape_VTable = Shape_VTable {
         __type: TypeInfo::of::<Sq>(c"2Sq"),
         __cast: |__this, __type| unsafe {
-            let __p = (derived_ptr!(__this, Sq, __base) as *mut Sq);
+            let __p = derived_ptr!(__this, Sq, __base) as *mut Sq;
             if __type == ::std::any::TypeId::of::<()>() {
                 return __p.cast();
             }
@@ -142,50 +142,50 @@ impl Sq {
             ::core::ptr::null_mut()
         },
         __delete: |__this| unsafe {
-            let __p = (derived_ptr!(__this, Sq, __base) as *mut Sq);
+            let __p = derived_ptr!(__this, Sq, __base) as *mut Sq;
             Destructible::destroy(ReferenceBinding::bind_lvalue(__p));
             ::std::mem::drop(Box::from_raw(__p));
         },
         __destroy: |__this| unsafe {
-            let __p = (derived_ptr!(__this, Sq, __base) as *mut Sq);
+            let __p = derived_ptr!(__this, Sq, __base) as *mut Sq;
             Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
         },
         hello: |__this| unsafe {
             Sq::hello(LvalueRef::bind(
-                (derived_ptr!((__this.as_ptr() as *const Shape), Sq, __base) as *const Sq),
+                derived_ptr!(__this.as_ptr() as *const Shape, Sq, __base) as *const Sq,
             ))
         },
         area: |__this| unsafe {
             Sq::area(LvalueRef::bind(
-                (derived_ptr!((__this.as_ptr() as *const Shape), Sq, __base) as *const Sq),
+                derived_ptr!(__this.as_ptr() as *const Shape, Sq, __base) as *const Sq,
             ))
         },
         scaled: |__this, __a0| unsafe {
-            Shape::scaled(LvalueRef::bind((__this.as_ptr() as *const Shape)), __a0)
+            Shape::scaled(LvalueRef::bind(__this.as_ptr() as *const Shape), __a0)
         },
     };
     pub unsafe fn hello_virtual(this: LvalueRef<Const<Sq>>) {
         Shape::hello_virtual(LvalueRef::bind(
-            (base_ptr!((this.as_ptr() as *const Sq), __base) as *const Shape),
+            base_ptr!(this.as_ptr() as *const Sq, __base) as *const Shape,
         ))
     }
     pub unsafe fn area_virtual(this: LvalueRef<Const<Sq>>) -> f64 {
         Shape::area_virtual(LvalueRef::bind(
-            (base_ptr!((this.as_ptr() as *const Sq), __base) as *const Shape),
+            base_ptr!(this.as_ptr() as *const Sq, __base) as *const Shape,
         ))
     }
 }
 impl Sq {
     unsafe fn delete_virtual(__p: *mut Sq) {
-        let __p = (base_ptr!(__p, __base) as *mut Shape);
+        let __p = base_ptr!(__p, __base) as *mut Shape;
         let __f = (*__p).__vptr.get().__delete;
         __f(__p);
     }
 }
 impl Sq {
     unsafe fn destroy_virtual(this: LvalueRef<Sq>) {
-        let __p = (this.as_ptr() as *mut Sq);
-        let __p = (base_ptr!(__p, __base) as *mut Shape);
+        let __p = this.as_ptr() as *mut Sq;
+        let __p = base_ptr!(__p, __base) as *mut Shape;
         let __f = (*__p).__vptr.get().__destroy;
         __f(__p);
     }
@@ -198,7 +198,7 @@ impl Sq {
                 &raw mut (*this).__base,
                 ParameterObject::bind(temporary!(
                     __tmp_0 = std::slice::from_raw_parts(
-                        (c"sq".as_ptr()),
+                        c"sq".as_ptr(),
                         (0..).take_while(|&i| *(c"sq".as_ptr()).add(i) != 0).count() + 1
                     )
                     .to_vec()
@@ -210,15 +210,15 @@ impl Sq {
         Sq::hello_virtual(LvalueRef::bind((this).cast_const()));
     }
     pub unsafe fn hello(this: LvalueRef<Const<Self>>) {
-        let this = (this.as_ptr() as *const Sq);
-        libc::printf(c"sq%.0f ".as_ptr() as *const libc::c_char, ((*this).s));
+        let this = this.as_ptr() as *const Sq;
+        libc::printf(c"sq%.0f ".as_ptr() as *const libc::c_char, (*this).s);
     }
     pub unsafe fn area(this: LvalueRef<Const<Self>>) -> f64 {
-        let this = (this.as_ptr() as *const Sq);
-        return (((*this).s) * ((*this).s));
+        let this = this.as_ptr() as *const Sq;
+        return ((*this).s) * ((*this).s);
     }
     pub unsafe fn constructor_3(this: *mut Self, _a0: LvalueRef<Const<Sq>>) {
-        let _a0 = (_a0.as_ptr() as *const Sq);
+        let _a0 = _a0.as_ptr() as *const Sq;
         Shape::constructor_3(&raw mut (*this).__base, LvalueRef::bind(&(*_a0).__base));
         (&raw mut (*this).__base.__vptr).write(VPtr::new(&Sq::__VTABLE_0));
         (&raw mut (*this).s).write((*_a0).s);
@@ -226,7 +226,7 @@ impl Sq {
 }
 impl Destructible for Sq {
     unsafe fn destroy(this: LvalueRef<Self>) {
-        let this = (this.as_ptr() as *mut Sq);
+        let this = this.as_ptr() as *mut Sq;
         (&raw mut (*this).__base.__vptr).write(VPtr::new(&Sq::__VTABLE_0));
         libc::printf(c"~Sq ".as_ptr() as *const libc::c_char);
         Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).__base));
@@ -249,7 +249,7 @@ impl Cube {
     const __VTABLE_0: Shape_VTable = Shape_VTable {
         __type: TypeInfo::of::<Cube>(c"4Cube"),
         __cast: |__this, __type| unsafe {
-            let __p = (derived_ptr!(__this, Cube, __base.__base) as *mut Cube);
+            let __p = derived_ptr!(__this, Cube, __base.__base) as *mut Cube;
             if __type == ::std::any::TypeId::of::<()>() {
                 return __p.cast();
             }
@@ -265,31 +265,33 @@ impl Cube {
             ::core::ptr::null_mut()
         },
         __delete: |__this| unsafe {
-            let __p = (derived_ptr!(__this, Cube, __base.__base) as *mut Cube);
+            let __p = derived_ptr!(__this, Cube, __base.__base) as *mut Cube;
             Destructible::destroy(ReferenceBinding::bind_lvalue(__p));
             ::std::mem::drop(Box::from_raw(__p));
         },
         __destroy: |__this| unsafe {
-            let __p = (derived_ptr!(__this, Cube, __base.__base) as *mut Cube);
+            let __p = derived_ptr!(__this, Cube, __base.__base) as *mut Cube;
             Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
         },
         hello: |__this| unsafe {
-            Cube::hello(LvalueRef::bind(
-                (derived_ptr!((__this.as_ptr() as *const Shape), Cube, __base.__base)
-                    as *const Cube),
-            ))
+            Cube::hello(LvalueRef::bind(derived_ptr!(
+                __this.as_ptr() as *const Shape,
+                Cube,
+                __base.__base
+            ) as *const Cube))
         },
         area: |__this| unsafe {
-            Cube::area(LvalueRef::bind(
-                (derived_ptr!((__this.as_ptr() as *const Shape), Cube, __base.__base)
-                    as *const Cube),
-            ))
+            Cube::area(LvalueRef::bind(derived_ptr!(
+                __this.as_ptr() as *const Shape,
+                Cube,
+                __base.__base
+            ) as *const Cube))
         },
         scaled: |__this, __a0| unsafe {
             Cube::scaled(
                 LvalueRef::bind(
-                    (derived_ptr!((__this.as_ptr() as *const Shape), Cube, __base.__base)
-                        as *const Cube),
+                    derived_ptr!(__this.as_ptr() as *const Shape, Cube, __base.__base)
+                        as *const Cube,
                 ),
                 __a0,
             )
@@ -297,34 +299,32 @@ impl Cube {
     };
     pub unsafe fn area_virtual(this: LvalueRef<Const<Cube>>) -> f64 {
         Shape::area_virtual(LvalueRef::bind(
-            (base_ptr!((this.as_ptr() as *const Cube), __base.__base) as *const Shape),
+            base_ptr!(this.as_ptr() as *const Cube, __base.__base) as *const Shape,
         ))
     }
     pub unsafe fn scaled_virtual(this: LvalueRef<Const<Cube>>, __a0: f64) -> f64 {
         Shape::scaled_virtual(
-            LvalueRef::bind(
-                (base_ptr!((this.as_ptr() as *const Cube), __base.__base) as *const Shape),
-            ),
+            LvalueRef::bind(base_ptr!(this.as_ptr() as *const Cube, __base.__base) as *const Shape),
             __a0,
         )
     }
     pub unsafe fn hello_virtual(this: LvalueRef<Const<Cube>>) {
         Shape::hello_virtual(LvalueRef::bind(
-            (base_ptr!((this.as_ptr() as *const Cube), __base.__base) as *const Shape),
+            base_ptr!(this.as_ptr() as *const Cube, __base.__base) as *const Shape,
         ))
     }
 }
 impl Cube {
     unsafe fn delete_virtual(__p: *mut Cube) {
-        let __p = (base_ptr!(__p, __base.__base) as *mut Shape);
+        let __p = base_ptr!(__p, __base.__base) as *mut Shape;
         let __f = (*__p).__vptr.get().__delete;
         __f(__p);
     }
 }
 impl Cube {
     unsafe fn destroy_virtual(this: LvalueRef<Cube>) {
-        let __p = (this.as_ptr() as *mut Cube);
-        let __p = (base_ptr!(__p, __base.__base) as *mut Shape);
+        let __p = this.as_ptr() as *mut Cube;
+        let __p = base_ptr!(__p, __base.__base) as *mut Shape;
         let __f = (*__p).__vptr.get().__destroy;
         __f(__p);
     }
@@ -334,34 +334,34 @@ impl Cube {
         Sq::constructor_1(&raw mut (*this).__base, s);
         (&raw mut (*this).__base.__base.__vptr).write(VPtr::new(&Cube::__VTABLE_0));
         Constructor::construct(
-            (&raw mut (*this).v),
-            ((3_usize), (&mut (1)).bind_lvalue_const()),
+            &raw mut (*this).v,
+            (3_usize, (&mut (1)).bind_lvalue_const()),
         );
     }
     pub unsafe fn area(this: LvalueRef<Const<Self>>) -> f64 {
-        let this = (this.as_ptr() as *const Cube);
-        return ((6_f64) * (Sq::area(LvalueRef::bind(&raw const (*this).__base))));
+        let this = this.as_ptr() as *const Cube;
+        return (6_f64) * (Sq::area(LvalueRef::bind(&raw const (*this).__base)));
     }
     pub unsafe fn scaled(this: LvalueRef<Const<Self>>, mut k: f64) -> f64 {
-        let this = (this.as_ptr() as *const Cube);
-        return ((Shape::scaled(LvalueRef::bind(&raw const (*this).__base.__base), k))
-            + ((((*this).v).size()) as f64));
+        let this = this.as_ptr() as *const Cube;
+        return (Shape::scaled(LvalueRef::bind(&raw const (*this).__base.__base), k))
+            + ((((*this).v).size()) as f64);
     }
     pub unsafe fn hello(this: LvalueRef<Const<Self>>) {
-        let this = (this.as_ptr() as *const Cube);
+        let this = this.as_ptr() as *const Cube;
         libc::printf(c"cube ".as_ptr() as *const libc::c_char);
     }
     pub unsafe fn constructor_3(this: *mut Self, _a0: LvalueRef<Const<Cube>>) {
-        let _a0 = (_a0.as_ptr() as *const Cube);
+        let _a0 = _a0.as_ptr() as *const Cube;
         Sq::constructor_3(&raw mut (*this).__base, LvalueRef::bind(&(*_a0).__base));
         (&raw mut (*this).__base.__base.__vptr).write(VPtr::new(&Cube::__VTABLE_0));
-        Constructor::construct((&raw mut (*this).v), ((&(*_a0).v).bind_lvalue_const(),));
+        Constructor::construct(&raw mut (*this).v, ((&(*_a0).v).bind_lvalue_const(),));
     }
     pub unsafe fn constructor_4(this: *mut Self, _a0: RvalueRef<Cube>) {
-        let _a0 = (_a0.as_ptr() as *mut Cube);
+        let _a0 = _a0.as_ptr() as *mut Cube;
         Sq::constructor_3(&raw mut (*this).__base, LvalueRef::bind(&mut (*_a0).__base));
         (&raw mut (*this).__base.__base.__vptr).write(VPtr::new(&Cube::__VTABLE_0));
-        Constructor::construct((&raw mut (*this).v), ((&mut (*_a0).v).bind_rvalue(),));
+        Constructor::construct(&raw mut (*this).v, ((&mut (*_a0).v).bind_rvalue(),));
     }
 }
 #[repr(C)]
@@ -404,7 +404,7 @@ impl Printer {
             Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
         },
         print: |__this, __a0| unsafe {
-            Printer::print(LvalueRef::bind((__this.as_ptr() as *mut Printer)), __a0)
+            Printer::print(LvalueRef::bind(__this.as_ptr() as *mut Printer), __a0)
         },
     };
     pub unsafe fn print_virtual(this: LvalueRef<Printer>, __a0: *const libc::c_char) {
@@ -414,30 +414,30 @@ impl Printer {
 }
 impl Printer {
     unsafe fn delete_virtual(__p: *mut Printer) {
-        let __p = (__p as *mut Printer);
+        let __p = __p as *mut Printer;
         let __f = (*__p).__vptr.get().__delete;
         __f(__p);
     }
 }
 impl Printer {
     unsafe fn destroy_virtual(this: LvalueRef<Printer>) {
-        let __p = (this.as_ptr() as *mut Printer);
-        let __p = (__p as *mut Printer);
+        let __p = this.as_ptr() as *mut Printer;
+        let __p = __p as *mut Printer;
         let __f = (*__p).__vptr.get().__destroy;
         __f(__p);
     }
 }
 impl Printer {
     pub unsafe fn print(this: LvalueRef<Self>, mut s: *const libc::c_char) {
-        let this = (this.as_ptr() as *mut Printer);
+        let this = this.as_ptr() as *mut Printer;
         libc::printf(
             c"[%s%d] ".as_ptr() as *const libc::c_char,
-            (s),
-            ((*this).n.postfix_inc()),
+            s,
+            (*this).n.postfix_inc(),
         );
     }
     pub unsafe fn constructor_2(this: *mut Self, _a0: LvalueRef<Const<Printer>>) {
-        let _a0 = (_a0.as_ptr() as *const Printer);
+        let _a0 = _a0.as_ptr() as *const Printer;
         (&raw mut (*this).__vptr).write(VPtr::new(&Printer::__VTABLE_0));
         (&raw mut (*this).n).write((*_a0).n);
     }
@@ -460,7 +460,7 @@ impl Both {
     const __VTABLE_0: Printer_VTable = Printer_VTable {
         __type: TypeInfo::of::<Both>(c"4Both"),
         __cast: |__this, __type| unsafe {
-            let __p = (derived_ptr!(__this, Both, __base) as *mut Both);
+            let __p = derived_ptr!(__this, Both, __base) as *mut Both;
             if __type == ::std::any::TypeId::of::<()>() {
                 return __p.cast();
             }
@@ -479,18 +479,18 @@ impl Both {
             ::core::ptr::null_mut()
         },
         __delete: |__this| unsafe {
-            let __p = (derived_ptr!(__this, Both, __base) as *mut Both);
+            let __p = derived_ptr!(__this, Both, __base) as *mut Both;
             Destructible::destroy(ReferenceBinding::bind_lvalue(__p));
             ::std::mem::drop(Box::from_raw(__p));
         },
         __destroy: |__this| unsafe {
-            let __p = (derived_ptr!(__this, Both, __base) as *mut Both);
+            let __p = derived_ptr!(__this, Both, __base) as *mut Both;
             Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
         },
         print: |__this, __a0| unsafe {
             Both::print(
                 LvalueRef::bind(
-                    (derived_ptr!((__this.as_ptr() as *mut Printer), Both, __base) as *mut Both),
+                    derived_ptr!(__this.as_ptr() as *mut Printer, Both, __base) as *mut Both
                 ),
                 __a0,
             )
@@ -499,7 +499,7 @@ impl Both {
     const __VTABLE_1: Shape_VTable = Shape_VTable {
         __type: TypeInfo::of::<Both>(c"4Both"),
         __cast: |__this, __type| unsafe {
-            let __p = (derived_ptr!(__this, Both, __base_1.__base) as *mut Both);
+            let __p = derived_ptr!(__this, Both, __base_1.__base) as *mut Both;
             if __type == ::std::any::TypeId::of::<()>() {
                 return __p.cast();
             }
@@ -518,52 +518,53 @@ impl Both {
             ::core::ptr::null_mut()
         },
         __delete: |__this| unsafe {
-            let __p = (derived_ptr!(__this, Both, __base_1.__base) as *mut Both);
+            let __p = derived_ptr!(__this, Both, __base_1.__base) as *mut Both;
             Destructible::destroy(ReferenceBinding::bind_lvalue(__p));
             ::std::mem::drop(Box::from_raw(__p));
         },
         __destroy: |__this| unsafe {
-            let __p = (derived_ptr!(__this, Both, __base_1.__base) as *mut Both);
+            let __p = derived_ptr!(__this, Both, __base_1.__base) as *mut Both;
             Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
         },
         hello: |__this| unsafe {
             Sq::hello(LvalueRef::bind(
-                (derived_ptr!((__this.as_ptr() as *const Shape), Sq, __base) as *const Sq),
+                derived_ptr!(__this.as_ptr() as *const Shape, Sq, __base) as *const Sq,
             ))
         },
         area: |__this| unsafe {
-            Both::area(LvalueRef::bind(
-                (derived_ptr!((__this.as_ptr() as *const Shape), Both, __base_1.__base)
-                    as *const Both),
-            ))
+            Both::area(LvalueRef::bind(derived_ptr!(
+                __this.as_ptr() as *const Shape,
+                Both,
+                __base_1.__base
+            ) as *const Both))
         },
         scaled: |__this, __a0| unsafe {
-            Shape::scaled(LvalueRef::bind((__this.as_ptr() as *const Shape)), __a0)
+            Shape::scaled(LvalueRef::bind(__this.as_ptr() as *const Shape), __a0)
         },
     };
     pub unsafe fn print_virtual(this: LvalueRef<Both>, __a0: *const libc::c_char) {
         Printer::print_virtual(
-            LvalueRef::bind((base_ptr!((this.as_ptr() as *mut Both), __base) as *mut Printer)),
+            LvalueRef::bind(base_ptr!(this.as_ptr() as *mut Both, __base) as *mut Printer),
             __a0,
         )
     }
     pub unsafe fn area_virtual(this: LvalueRef<Const<Both>>) -> f64 {
         Shape::area_virtual(LvalueRef::bind(
-            (base_ptr!((this.as_ptr() as *const Both), __base_1.__base) as *const Shape),
+            base_ptr!(this.as_ptr() as *const Both, __base_1.__base) as *const Shape,
         ))
     }
 }
 impl Both {
     unsafe fn delete_virtual(__p: *mut Both) {
-        let __p = (base_ptr!(__p, __base) as *mut Printer);
+        let __p = base_ptr!(__p, __base) as *mut Printer;
         let __f = (*__p).__vptr.get().__delete;
         __f(__p);
     }
 }
 impl Both {
     unsafe fn destroy_virtual(this: LvalueRef<Both>) {
-        let __p = (this.as_ptr() as *mut Both);
-        let __p = (base_ptr!(__p, __base) as *mut Printer);
+        let __p = this.as_ptr() as *mut Both;
+        let __p = base_ptr!(__p, __base) as *mut Printer;
         let __f = (*__p).__vptr.get().__destroy;
         __f(__p);
     }
@@ -576,26 +577,26 @@ impl Both {
         (&raw mut (*this).__base_1.__base.__vptr).write(VPtr::new(&Both::__VTABLE_1));
     }
     pub unsafe fn print(this: LvalueRef<Self>, mut s: *const libc::c_char) {
-        let this = (this.as_ptr() as *mut Both);
+        let this = this.as_ptr() as *mut Both;
         Printer::print(LvalueRef::bind(&raw mut (*this).__base), s);
         libc::printf(
             c"both%.0f ".as_ptr() as *const libc::c_char,
-            (Both::area_virtual(LvalueRef::bind((this).cast_const()))),
+            Both::area_virtual(LvalueRef::bind((this).cast_const())),
         );
     }
     pub unsafe fn area(this: LvalueRef<Const<Self>>) -> f64 {
-        let this = (this.as_ptr() as *const Both);
+        let this = this.as_ptr() as *const Both;
         return 42_f64;
     }
     pub unsafe fn constructor_3(this: *mut Self, _a0: LvalueRef<Const<Both>>) {
-        let _a0 = (_a0.as_ptr() as *const Both);
+        let _a0 = _a0.as_ptr() as *const Both;
         Printer::constructor_2(&raw mut (*this).__base, LvalueRef::bind(&(*_a0).__base));
         Sq::constructor_3(&raw mut (*this).__base_1, LvalueRef::bind(&(*_a0).__base_1));
         (&raw mut (*this).__base.__vptr).write(VPtr::new(&Both::__VTABLE_0));
         (&raw mut (*this).__base_1.__base.__vptr).write(VPtr::new(&Both::__VTABLE_1));
     }
     pub unsafe fn constructor_4(this: *mut Self, _a0: RvalueRef<Both>) {
-        let _a0 = (_a0.as_ptr() as *mut Both);
+        let _a0 = _a0.as_ptr() as *mut Both;
         Printer::constructor_2(&raw mut (*this).__base, LvalueRef::bind(&mut (*_a0).__base));
         Sq::constructor_3(
             &raw mut (*this).__base_1,
@@ -614,30 +615,30 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     {
         let mut p: [*mut Shape; 3] = [
-            (base_ptr!(
+            base_ptr!(
                 {
                     let __p: *mut Sq = Box::leak(Box::new(<Sq>::zero_init()));
                     Sq::constructor_1(__p, 2_f64);
                     __p
                 },
                 __base
-            ) as *mut Shape),
-            (base_ptr!(
+            ) as *mut Shape,
+            base_ptr!(
                 {
                     let __p: *mut Cube = Box::leak(Box::new(<Cube>::zero_init()));
                     Cube::constructor_1(__p, 3_f64);
                     __p
                 },
                 __base.__base
-            ) as *mut Shape),
-            (base_ptr!(
+            ) as *mut Shape,
+            base_ptr!(
                 {
                     let __p: *mut Both = Box::leak(Box::new(<Both>::zero_init()));
                     Both::constructor_1(__p);
                     __p
                 },
                 __base_1.__base
-            ) as *mut Shape),
+            ) as *mut Shape,
         ];
         libc::printf(c"\n".as_ptr() as *const libc::c_char);
         {
@@ -647,12 +648,12 @@ unsafe fn main_0() -> i32 {
                 (&mut __begin1).bind_lvalue(),
                 (&mut __end1).bind_lvalue_const(),
             ) {
-                let mut q: *mut Shape = (*__begin1);
+                let mut q: *mut Shape = *__begin1;
                 libc::printf(
                     c"%.0f %.0f %.0f ".as_ptr() as *const libc::c_char,
-                    (Shape::area_virtual(LvalueRef::bind(&raw const (*(q).cast_const())))),
-                    (Shape::scaled_virtual(LvalueRef::bind(&raw const (*(q).cast_const())), 3_f64)),
-                    (Shape::twice(LvalueRef::bind(&raw const (*(q).cast_const())))),
+                    Shape::area_virtual(LvalueRef::bind(&raw const (*(q).cast_const()))),
+                    Shape::scaled_virtual(LvalueRef::bind(&raw const (*(q).cast_const())), 3_f64),
+                    Shape::twice(LvalueRef::bind(&raw const (*(q).cast_const()))),
                 );
                 Shape::hello_virtual(LvalueRef::bind(&raw const (*(q).cast_const())));
             }
@@ -665,11 +666,11 @@ unsafe fn main_0() -> i32 {
                 (&mut __begin1).bind_lvalue(),
                 (&mut __end1).bind_lvalue_const(),
             ) {
-                let mut q: *mut Shape = (*__begin1);
+                let mut q: *mut Shape = *__begin1;
                 {
                     let __p = q;
                     if !__p.is_null() {
-                        let __p = (__p as *mut Shape);
+                        let __p = __p as *mut Shape;
                         let __f = (*__p).__vptr.get().__delete;
                         __f(__p);
                     }
@@ -682,46 +683,46 @@ unsafe fn main_0() -> i32 {
         object!(b, Both::constructor_1());
         let p: *mut Printer = &mut b.__base;
         Printer::print_virtual(LvalueRef::bind(&raw mut (*p)), c"x".as_ptr());
-        let mut pp: *mut Printer = (&mut b.__base as *mut Printer);
+        let mut pp: *mut Printer = &mut b.__base as *mut Printer;
         Printer::print_virtual(LvalueRef::bind(&raw mut (*pp)), c"y".as_ptr());
         let s: *mut Shape = &mut b.__base_1.__base;
         libc::printf(
             c"%.0f ".as_ptr() as *const libc::c_char,
-            (Shape::twice(LvalueRef::bind(&raw const (*s)))),
+            Shape::twice(LvalueRef::bind(&raw const (*s))),
         );
         let mut bb: *mut Both = {
-            let __p = (s);
+            let __p = s;
             if __p.is_null() {
                 std::ptr::null_mut()
             } else {
-                let __p = (__p as *mut Shape);
+                let __p = __p as *mut Shape;
                 let __f = (*__p).__vptr.get().__cast;
-                (__f(__p, ::std::any::TypeId::of::<Both>()) as *mut Both)
+                __f(__p, ::std::any::TypeId::of::<Both>()) as *mut Both
             }
         };
         Both::print_virtual(LvalueRef::bind(&raw mut (*bb)), c"z".as_ptr());
         libc::printf(
             c"%d ".as_ptr() as *const libc::c_char,
-            ((({
-                let __p = (s);
+            (({
+                let __p = s;
                 if __p.is_null() {
                     std::ptr::null_mut()
                 } else {
-                    let __p = (__p as *mut Shape);
+                    let __p = __p as *mut Shape;
                     let __f = (*__p).__vptr.get().__cast;
-                    (__f(__p, ::std::any::TypeId::of::<Cube>()) as *mut Cube)
+                    __f(__p, ::std::any::TypeId::of::<Cube>()) as *mut Cube
                 }
             })
-            .is_null()) as i32),
+            .is_null()) as i32,
         );
         let mut side: *mut Printer = {
-            let __p = (s);
+            let __p = s;
             if __p.is_null() {
                 std::ptr::null_mut()
             } else {
-                let __p = (__p as *mut Shape);
+                let __p = __p as *mut Shape;
                 let __f = (*__p).__vptr.get().__cast;
-                (__f(__p, ::std::any::TypeId::of::<Printer>()) as *mut Printer)
+                __f(__p, ::std::any::TypeId::of::<Printer>()) as *mut Printer
             }
         };
         Printer::print_virtual(LvalueRef::bind(&raw mut (*side)), c"w".as_ptr());
@@ -731,48 +732,45 @@ unsafe fn main_0() -> i32 {
                 if __p.is_null() {
                     std::ptr::null_mut()
                 } else {
-                    let __p = (__p as *mut Printer);
+                    let __p = __p as *mut Printer;
                     let __f = (*__p).__vptr.get().__cast;
-                    (__f(__p, ::std::any::TypeId::of::<Sq>()) as *mut Sq)
+                    __f(__p, ::std::any::TypeId::of::<Sq>()) as *mut Sq
                 }
             };
             assert!(!__p.is_null(), "std::bad_cast");
             __p
         };
-        libc::printf(c"%.0f ".as_ptr() as *const libc::c_char, ((*sq).s));
+        libc::printf(c"%.0f ".as_ptr() as *const libc::c_char, (*sq).s);
     }
     libc::printf(c"\n".as_ptr() as *const libc::c_char);
     {
-        object!(v, (CxxVector<*mut Shape>), |v| Constructor::construct(
-            (v),
-            ()
-        ));
+        object!(v, CxxVector<*mut Shape>, |v| Constructor::construct(v, ()));
         {
             let mut i: i32 = 1;
-            'loop_: while ((i) < (4)) {
+            'loop_: while (i) < (4) {
                 'for_body: {
                     CxxVector::push_back(
                         (&mut v).bind_lvalue(),
-                        (base_ptr!(
-                            if (((i) % (2)) != 0) {
-                                (base_ptr!(
+                        base_ptr!(
+                            if ((i) % (2)) != 0 {
+                                base_ptr!(
                                     {
                                         let __p: *mut Cube =
                                             Box::leak(Box::new(<Cube>::zero_init()));
-                                        Cube::constructor_1(__p, (i as f64));
+                                        Cube::constructor_1(__p, i as f64);
                                         __p
                                     },
                                     __base
-                                ) as *mut Sq)
+                                ) as *mut Sq
                             } else {
                                 {
                                     let __p: *mut Sq = Box::leak(Box::new(<Sq>::zero_init()));
-                                    Sq::constructor_1(__p, (i as f64));
+                                    Sq::constructor_1(__p, i as f64);
                                     __p
                                 }
                             },
                             __base
-                        ) as *mut Shape),
+                        ) as *mut Shape,
                     );
                 }
                 i.postfix_inc();
@@ -781,31 +779,31 @@ unsafe fn main_0() -> i32 {
         let mut t: f64 = 0_f64;
         {
             let mut i: usize = 0_usize;
-            'loop_: while ((i) < ((v).size())) {
+            'loop_: while (i) < ((v).size()) {
                 'for_body: {
                     t += Shape::area_virtual(LvalueRef::bind(
-                        &raw const (*(*(v).element((i))).cast_const()),
+                        &raw const (*(*(v).element(i)).cast_const()),
                     ));
                     {
                         let mut c: *mut Cube = {
-                            let __p = (*(v).element((i)));
+                            let __p = *(v).element(i);
                             if __p.is_null() {
                                 std::ptr::null_mut()
                             } else {
-                                let __p = (__p as *mut Shape);
+                                let __p = __p as *mut Shape;
                                 let __f = (*__p).__vptr.get().__cast;
-                                (__f(__p, ::std::any::TypeId::of::<Cube>()) as *mut Cube)
+                                __f(__p, ::std::any::TypeId::of::<Cube>()) as *mut Cube
                             }
                         };
                         if !(c).is_null() {
-                            t += ((((*c).v).size()) as f64);
+                            t += (((*c).v).size()) as f64;
                         }
                     }
                 }
                 i.postfix_inc();
             }
         }
-        libc::printf(c"%.0f\n".as_ptr() as *const libc::c_char, (t));
+        libc::printf(c"%.0f\n".as_ptr() as *const libc::c_char, t);
         {
             let mut __begin1: RandomAccessIterator<*mut Shape> = (v).begin();
             let mut __end1: RandomAccessIterator<*mut Shape> = (v).end();
@@ -814,12 +812,12 @@ unsafe fn main_0() -> i32 {
                 (&mut __end1).bind_lvalue_const(),
             ) {
                 let mut s: *mut Shape =
-                    (*((Indirection::indirection((&mut __begin1).bind_lvalue_const())).as_ptr()
-                        as *mut *mut Shape));
+                    *((Indirection::indirection((&mut __begin1).bind_lvalue_const())).as_ptr()
+                        as *mut *mut Shape);
                 {
                     let __p = s;
                     if !__p.is_null() {
-                        let __p = (__p as *mut Shape);
+                        let __p = __p as *mut Shape;
                         let __f = (*__p).__vptr.get().__delete;
                         __f(__p);
                     }
@@ -829,19 +827,19 @@ unsafe fn main_0() -> i32 {
     }
     libc::printf(c"\n".as_ptr() as *const libc::c_char);
     {
-        let mut p: *mut Printer = (base_ptr!(
+        let mut p: *mut Printer = base_ptr!(
             {
                 let __p: *mut Both = Box::leak(Box::new(<Both>::zero_init()));
                 Both::constructor_1(__p);
                 __p
             },
             __base
-        ) as *mut Printer);
+        ) as *mut Printer;
         Printer::print_virtual(LvalueRef::bind(&raw mut (*p)), c"d".as_ptr());
         {
             let __p = p;
             if !__p.is_null() {
-                let __p = (__p as *mut Printer);
+                let __p = __p as *mut Printer;
                 let __f = (*__p).__vptr.get().__delete;
                 __f(__p);
             }
@@ -855,13 +853,13 @@ unsafe fn main_0() -> i32 {
         let r: *mut Shape = &mut a.__base;
         libc::printf(
             c"%.0f ".as_ptr() as *const libc::c_char,
-            (Shape::area_virtual(LvalueRef::bind(&raw const (*r)))),
+            Shape::area_virtual(LvalueRef::bind(&raw const (*r))),
         );
         object!(cp, Sq::constructor_3(LvalueRef::bind(&c.__base)));
         let r2: *mut Shape = &mut cp.__base;
         libc::printf(
             c"%.0f ".as_ptr() as *const libc::c_char,
-            (Shape::area_virtual(LvalueRef::bind(&raw const (*r2)))),
+            Shape::area_virtual(LvalueRef::bind(&raw const (*r2))),
         );
         Shape::hello_virtual(LvalueRef::bind(&raw const (*r)));
     }

@@ -87,19 +87,19 @@ impl Reg {
         (*this).__bits0.set_bits::<u32>(4, 4, v);
     }
     pub unsafe fn sum(this: LvalueRef<Const<Self>>) -> u32 {
-        let this = (this.as_ptr() as *const Reg);
-        return ((((*this).__bits0.bits::<u32>(0, 4) as i32)
-            + ((*this).__bits0.bits::<u32>(4, 4) as i32)) as u32);
+        let this = this.as_ptr() as *const Reg;
+        return (((*this).__bits0.bits::<u32>(0, 4) as i32)
+            + ((*this).__bits0.bits::<u32>(4, 4) as i32)) as u32;
     }
     pub unsafe fn bump(this: LvalueRef<Self>) {
-        let this = (this.as_ptr() as *mut Reg);
+        let this = this.as_ptr() as *mut Reg;
         match ({}, &mut ((*this).__bits0)) {
             (_, __tmp_0) => {
                 (*__tmp_0).set_bits::<u32>(0, 4, (*__tmp_0).bits::<u32>(0, 4).wrapping_add(1));
             }
         };
         match (
-            { ((*this).__bits0.bits::<u32>(0, 4) as i32) },
+            { (*this).__bits0.bits::<u32>(0, 4) as i32 },
             &mut ((*this).__bits0),
         ) {
             (__tmp_1, __tmp_2) => {
@@ -112,7 +112,7 @@ impl Reg {
         };
     }
     pub unsafe fn set(this: LvalueRef<Self>, mut v: u32) -> LvalueRef<Reg> {
-        let this = (this.as_ptr() as *mut Reg);
+        let this = this.as_ptr() as *mut Reg;
         match ({ v }, &mut ((*this).__bits0)) {
             (__tmp_3, __tmp_4) => {
                 (*__tmp_4).set_bits::<u32>(0, 4, __tmp_3);
@@ -121,8 +121,8 @@ impl Reg {
         return LvalueRef::bind(&mut (*this));
     }
     pub unsafe fn operator_eq(this: LvalueRef<Const<Self>>, _a0: LvalueRef<Const<Reg>>) -> bool {
-        let this = (this.as_ptr() as *const Reg);
-        let _a0 = (_a0.as_ptr() as *const Reg);
+        let this = this.as_ptr() as *const Reg;
+        let _a0 = _a0.as_ptr() as *const Reg;
         return (((*this).__bits0.bits::<u32>(0, 4) as i32)
             == ((*_a0).__bits0.bits::<u32>(0, 4) as i32))
             && (((*this).__bits0.bits::<u32>(4, 4) as i32)
@@ -168,7 +168,7 @@ impl Base {
             let __p = __this;
             Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
         },
-        get: |__this| unsafe { Base::get(LvalueRef::bind((__this.as_ptr() as *const Base))) },
+        get: |__this| unsafe { Base::get(LvalueRef::bind(__this.as_ptr() as *const Base)) },
     };
     pub unsafe fn get_virtual(this: LvalueRef<Const<Base>>) -> i32 {
         let __f = (*(this.as_ptr() as *const Base)).__vptr.get().get;
@@ -177,26 +177,26 @@ impl Base {
 }
 impl Base {
     unsafe fn delete_virtual(__p: *mut Base) {
-        let __p = (__p as *mut Base);
+        let __p = __p as *mut Base;
         let __f = (*__p).__vptr.get().__delete;
         __f(__p);
     }
 }
 impl Base {
     unsafe fn destroy_virtual(this: LvalueRef<Base>) {
-        let __p = (this.as_ptr() as *mut Base);
-        let __p = (__p as *mut Base);
+        let __p = this.as_ptr() as *mut Base;
+        let __p = __p as *mut Base;
         let __f = (*__p).__vptr.get().__destroy;
         __f(__p);
     }
 }
 impl Base {
     pub unsafe fn get(this: LvalueRef<Const<Self>>) -> i32 {
-        let this = (this.as_ptr() as *const Base);
+        let this = this.as_ptr() as *const Base;
         return (*this).__bits0.bits::<i32>(0, 3);
     }
     pub unsafe fn constructor_2(this: *mut Self, _a0: LvalueRef<Const<Base>>) {
-        let _a0 = (_a0.as_ptr() as *const Base);
+        let _a0 = _a0.as_ptr() as *const Base;
         (&raw mut (*this).__vptr).write(VPtr::new(&Base::__VTABLE_0));
         (&raw mut (*this).__bits0).write([0; 1]);
         (*this)
@@ -224,7 +224,7 @@ impl Der {
     const __VTABLE_0: Base_VTable = Base_VTable {
         __type: TypeInfo::of::<Der>(c"3Der"),
         __cast: |__this, __type| unsafe {
-            let __p = (derived_ptr!(__this, Der, __base) as *mut Der);
+            let __p = derived_ptr!(__this, Der, __base) as *mut Der;
             if __type == ::std::any::TypeId::of::<()>() {
                 return __p.cast();
             }
@@ -237,48 +237,48 @@ impl Der {
             ::core::ptr::null_mut()
         },
         __delete: |__this| unsafe {
-            let __p = (derived_ptr!(__this, Der, __base) as *mut Der);
+            let __p = derived_ptr!(__this, Der, __base) as *mut Der;
             ::std::mem::drop(Box::from_raw(__p));
         },
         __destroy: |__this| unsafe {
-            let __p = (derived_ptr!(__this, Der, __base) as *mut Der);
+            let __p = derived_ptr!(__this, Der, __base) as *mut Der;
             Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
         },
         get: |__this| unsafe {
             Der::get(LvalueRef::bind(
-                (derived_ptr!((__this.as_ptr() as *const Base), Der, __base) as *const Der),
+                derived_ptr!(__this.as_ptr() as *const Base, Der, __base) as *const Der,
             ))
         },
     };
     pub unsafe fn get_virtual(this: LvalueRef<Const<Der>>) -> i32 {
         Base::get_virtual(LvalueRef::bind(
-            (base_ptr!((this.as_ptr() as *const Der), __base) as *const Base),
+            base_ptr!(this.as_ptr() as *const Der, __base) as *const Base,
         ))
     }
 }
 impl Der {
     unsafe fn delete_virtual(__p: *mut Der) {
-        let __p = (base_ptr!(__p, __base) as *mut Base);
+        let __p = base_ptr!(__p, __base) as *mut Base;
         let __f = (*__p).__vptr.get().__delete;
         __f(__p);
     }
 }
 impl Der {
     unsafe fn destroy_virtual(this: LvalueRef<Der>) {
-        let __p = (this.as_ptr() as *mut Der);
-        let __p = (base_ptr!(__p, __base) as *mut Base);
+        let __p = this.as_ptr() as *mut Der;
+        let __p = base_ptr!(__p, __base) as *mut Base;
         let __f = (*__p).__vptr.get().__destroy;
         __f(__p);
     }
 }
 impl Der {
     pub unsafe fn get(this: LvalueRef<Const<Self>>) -> i32 {
-        let this = (this.as_ptr() as *const Der);
-        return (((*this).__base.__bits0.bits::<i32>(0, 3))
-            + ((*this).__bits0.bits::<u32>(0, 6) as i32));
+        let this = this.as_ptr() as *const Der;
+        return ((*this).__base.__bits0.bits::<i32>(0, 3))
+            + ((*this).__bits0.bits::<u32>(0, 6) as i32);
     }
     pub unsafe fn constructor_2(this: *mut Self, _a0: LvalueRef<Const<Der>>) {
-        let _a0 = (_a0.as_ptr() as *const Der);
+        let _a0 = _a0.as_ptr() as *const Der;
         Base::constructor_2(&raw mut (*this).__base, LvalueRef::bind(&(*_a0).__base));
         (&raw mut (*this).__base.__vptr).write(VPtr::new(&Der::__VTABLE_0));
         (&raw mut (*this).__bits0).write([0; 1]);
@@ -287,7 +287,7 @@ impl Der {
             .set_bits::<u32>(0, 6, (*_a0).__bits0.bits::<u32>(0, 6));
     }
     pub unsafe fn constructor_3(this: *mut Self, _a0: RvalueRef<Der>) {
-        let _a0 = (_a0.as_ptr() as *mut Der);
+        let _a0 = _a0.as_ptr() as *mut Der;
         Base::constructor_2(&raw mut (*this).__base, LvalueRef::bind(&mut (*_a0).__base));
         (&raw mut (*this).__base.__vptr).write(VPtr::new(&Der::__VTABLE_0));
         (&raw mut (*this).__bits0).write([0; 1]);
@@ -303,13 +303,13 @@ impl Der {
     }
 }
 pub unsafe fn dump_1(t: LvalueRef<Const<Flags>>) {
-    let t = (t.as_ptr() as *const Flags);
+    let t = t.as_ptr() as *const Flags;
     let mut raw_: [u8; 4] = [0_u8; 4];
     {
-        let mut __tmp_5 = { (raw_.as_mut_ptr() as *mut ::libc::c_void) };
-        let mut __tmp_6 = { ((t) as *const ::libc::c_void) };
+        let mut __tmp_5 = { raw_.as_mut_ptr() as *mut ::libc::c_void };
+        let mut __tmp_6 = { (t) as *const ::libc::c_void };
         if (::std::mem::size_of::<Flags>()) != 0 {
-            ::std::ptr::copy_nonoverlapping((__tmp_6), (__tmp_5), (::std::mem::size_of::<Flags>()))
+            ::std::ptr::copy_nonoverlapping(__tmp_6, __tmp_5, ::std::mem::size_of::<Flags>())
         }
         (__tmp_5)
     };
@@ -320,23 +320,23 @@ pub unsafe fn dump_1(t: LvalueRef<Const<Flags>>) {
             (&mut __begin0).bind_lvalue(),
             (&mut __end0).bind_lvalue_const(),
         ) {
-            let mut c: u8 = (*__begin0);
-            libc::printf(c"%02x".as_ptr() as *const libc::c_char, (c as i32));
+            let mut c: u8 = *__begin0;
+            libc::printf(c"%02x".as_ptr() as *const libc::c_char, c as i32);
         }
     }
     libc::printf(
         c" %zu\n".as_ptr() as *const libc::c_char,
-        (::std::mem::size_of::<Flags>()),
+        ::std::mem::size_of::<Flags>(),
     );
 }
 pub unsafe fn dump_2(t: LvalueRef<Const<Header>>) {
-    let t = (t.as_ptr() as *const Header);
+    let t = t.as_ptr() as *const Header;
     let mut raw_: [u8; 6] = [0_u8; 6];
     {
-        let mut __tmp_7 = { (raw_.as_mut_ptr() as *mut ::libc::c_void) };
-        let mut __tmp_8 = { ((t) as *const ::libc::c_void) };
+        let mut __tmp_7 = { raw_.as_mut_ptr() as *mut ::libc::c_void };
+        let mut __tmp_8 = { (t) as *const ::libc::c_void };
         if (::std::mem::size_of::<Header>()) != 0 {
-            ::std::ptr::copy_nonoverlapping((__tmp_8), (__tmp_7), (::std::mem::size_of::<Header>()))
+            ::std::ptr::copy_nonoverlapping(__tmp_8, __tmp_7, ::std::mem::size_of::<Header>())
         }
         (__tmp_7)
     };
@@ -347,23 +347,23 @@ pub unsafe fn dump_2(t: LvalueRef<Const<Header>>) {
             (&mut __begin0).bind_lvalue(),
             (&mut __end0).bind_lvalue_const(),
         ) {
-            let mut c: u8 = (*__begin0);
-            libc::printf(c"%02x".as_ptr() as *const libc::c_char, (c as i32));
+            let mut c: u8 = *__begin0;
+            libc::printf(c"%02x".as_ptr() as *const libc::c_char, c as i32);
         }
     }
     libc::printf(
         c" %zu\n".as_ptr() as *const libc::c_char,
-        (::std::mem::size_of::<Header>()),
+        ::std::mem::size_of::<Header>(),
     );
 }
 pub unsafe fn dump_3(t: LvalueRef<Const<Mixed>>) {
-    let t = (t.as_ptr() as *const Mixed);
+    let t = t.as_ptr() as *const Mixed;
     let mut raw_: [u8; 24] = [0_u8; 24];
     {
-        let mut __tmp_9 = { (raw_.as_mut_ptr() as *mut ::libc::c_void) };
-        let mut __tmp_10 = { ((t) as *const ::libc::c_void) };
+        let mut __tmp_9 = { raw_.as_mut_ptr() as *mut ::libc::c_void };
+        let mut __tmp_10 = { (t) as *const ::libc::c_void };
         if (::std::mem::size_of::<Mixed>()) != 0 {
-            ::std::ptr::copy_nonoverlapping((__tmp_10), (__tmp_9), (::std::mem::size_of::<Mixed>()))
+            ::std::ptr::copy_nonoverlapping(__tmp_10, __tmp_9, ::std::mem::size_of::<Mixed>())
         }
         (__tmp_9)
     };
@@ -374,17 +374,17 @@ pub unsafe fn dump_3(t: LvalueRef<Const<Mixed>>) {
             (&mut __begin0).bind_lvalue(),
             (&mut __end0).bind_lvalue_const(),
         ) {
-            let mut c: u8 = (*__begin0);
-            libc::printf(c"%02x".as_ptr() as *const libc::c_char, (c as i32));
+            let mut c: u8 = *__begin0;
+            libc::printf(c"%02x".as_ptr() as *const libc::c_char, c as i32);
         }
     }
     libc::printf(
         c" %zu\n".as_ptr() as *const libc::c_char,
-        (::std::mem::size_of::<Mixed>()),
+        ::std::mem::size_of::<Mixed>(),
     );
 }
 pub unsafe fn take_4(mut n: i32) -> i32 {
-    return ((n) * (2));
+    return (n) * (2);
 }
 pub fn main() {
     unsafe {
@@ -426,8 +426,8 @@ unsafe fn main_0() -> i32 {
     {
         libc::printf(
             c"%d %d\n".as_ptr() as *const libc::c_char,
-            (f.__bits0.bits::<i32>(6, 5)),
-            (f.__bits0.bits::<u32>(14, 9) as i32),
+            f.__bits0.bits::<i32>(6, 5),
+            f.__bits0.bits::<u32>(14, 9) as i32,
         );
     }
     match ({}, &mut (f.__bits0)) {
@@ -450,7 +450,7 @@ unsafe fn main_0() -> i32 {
         }
     };
     match (
-        { (((f.__bits0.bits::<Color>(1, 3) as i32) - (1)) as Color) },
+        { ((f.__bits0.bits::<Color>(1, 3) as i32) - (1)) as Color },
         &mut (f.__bits0),
     ) {
         (__tmp_26, __tmp_27) => {
@@ -459,10 +459,10 @@ unsafe fn main_0() -> i32 {
     };
     libc::printf(
         c"%d %d %d %d\n".as_ptr() as *const libc::c_char,
-        (f.__bits0.bits::<bool>(0, 1) as i32),
-        (f.__bits0.bits::<Color>(1, 3) as i32),
-        (f.__bits0.bits::<i32>(6, 5)),
-        (f.__bits0.bits::<u32>(14, 9) as i32),
+        f.__bits0.bits::<bool>(0, 1) as i32,
+        f.__bits0.bits::<Color>(1, 3) as i32,
+        f.__bits0.bits::<i32>(6, 5),
+        f.__bits0.bits::<u32>(14, 9) as i32,
     );
     let mut h: Header = Header {
         __bits0: [0u8; 1]
@@ -475,7 +475,7 @@ unsafe fn main_0() -> i32 {
             .with_bits::<u16>(13, 3, 2_u16),
     };
     dump_2(LvalueRef::bind(&h));
-    h.len = (((h.__bits0.bits::<u8>(0, 4) as i32) * (4)) as u16);
+    h.len = ((h.__bits0.bits::<u8>(0, 4) as i32) * (4)) as u16;
     match ({ 1 }, &mut (h.__bits1)) {
         (__tmp_28, __tmp_29) => {
             (*__tmp_29).set_bits::<u16>(
@@ -487,32 +487,28 @@ unsafe fn main_0() -> i32 {
     };
     libc::printf(
         c"%d %d %d\n".as_ptr() as *const libc::c_char,
-        (h.len as i32),
-        (h.__bits1.bits::<u16>(13, 3) as i32),
-        (take_4((h.__bits1.bits::<u16>(0, 13) as i32))),
+        h.len as i32,
+        h.__bits1.bits::<u16>(13, 3) as i32,
+        take_4(h.__bits1.bits::<u16>(0, 13) as i32),
     );
     let mut wire: [u8; 8] = [69_u8, 1_u8, 2_u8, 3_u8, 4_u8, 5_u8, 6_u8, 7_u8];
     {
-        let mut __tmp_30 = { ((&mut h as *mut Header) as *mut ::libc::c_void) };
-        let mut __tmp_31 = { (wire.as_mut_ptr() as *const ::libc::c_void) };
+        let mut __tmp_30 = { (&mut h as *mut Header) as *mut ::libc::c_void };
+        let mut __tmp_31 = { wire.as_mut_ptr() as *const ::libc::c_void };
         if (::std::mem::size_of::<Header>()) != 0 {
-            ::std::ptr::copy_nonoverlapping(
-                (__tmp_31),
-                (__tmp_30),
-                (::std::mem::size_of::<Header>()),
-            )
+            ::std::ptr::copy_nonoverlapping(__tmp_31, __tmp_30, ::std::mem::size_of::<Header>())
         }
         (__tmp_30)
     };
     libc::printf(
         c"%d %d %d %d %d\n".as_ptr() as *const libc::c_char,
-        (h.__bits0.bits::<u8>(0, 4) as i32),
-        (h.__bits0.bits::<u8>(4, 4) as i32),
-        (h.len as i32),
-        (h.__bits1.bits::<u16>(0, 13) as i32),
-        (h.__bits1.bits::<u16>(13, 3) as i32),
+        h.__bits0.bits::<u8>(0, 4) as i32,
+        h.__bits0.bits::<u8>(4, 4) as i32,
+        h.len as i32,
+        h.__bits1.bits::<u16>(0, 13) as i32,
+        h.__bits1.bits::<u16>(13, 3) as i32,
     );
-    let mut p: *mut Header = (&mut h as *mut Header);
+    let mut p: *mut Header = &mut h as *mut Header;
     match (
         {
             match ({ 9_u8 }, &mut ((*p).__bits0)) {
@@ -530,31 +526,31 @@ unsafe fn main_0() -> i32 {
     };
     libc::printf(
         c"%d %d %d\n".as_ptr() as *const libc::c_char,
-        ((*p).__bits0.bits::<u8>(4, 4) as i32),
-        ((*p).__bits0.bits::<u8>(0, 4) as i32),
-        (match ({}, &mut ((*p).__bits0)) {
+        (*p).__bits0.bits::<u8>(4, 4) as i32,
+        (*p).__bits0.bits::<u8>(0, 4) as i32,
+        match ({}, &mut ((*p).__bits0)) {
             (_, __tmp_36) => {
                 (*__tmp_36).set_bits::<u8>(4, 4, (*__tmp_36).bits::<u8>(4, 4).wrapping_add(1));
                 (*__tmp_36).bits::<u8>(4, 4)
             }
-        } as i32),
+        } as i32,
     );
     let mut m: Mixed = <Mixed>::default();
     {
-        let mut __tmp_37 = { ((&mut m as *mut Mixed) as *mut ::libc::c_void) };
+        let mut __tmp_37 = { (&mut m as *mut Mixed) as *mut ::libc::c_void };
         let byte_0 = (__tmp_37) as *mut u8;
         for offset in 0..(::std::mem::size_of::<Mixed>()) {
             *byte_0.offset(offset as isize) = (0) as u8;
         }
         (__tmp_37)
     };
-    m.c = (1 as libc::c_char);
+    m.c = 1 as libc::c_char;
     match ({ 5_u32 }, &mut (m.__bits0)) {
         (__tmp_38, __tmp_39) => {
             (*__tmp_39).set_bits::<u32>(0, 3, __tmp_38);
         }
     };
-    m.s = (-2_i32 as i16);
+    m.s = -2_i32 as i16;
     match ({ -((1_i64) << (38)) }, &mut (m.__bits1)) {
         (__tmp_40, __tmp_41) => {
             (*__tmp_41).set_bits::<i64>(32, 40, __tmp_40);
@@ -568,8 +564,8 @@ unsafe fn main_0() -> i32 {
     dump_3(LvalueRef::bind(&m));
     libc::printf(
         c"%lld %d\n".as_ptr() as *const libc::c_char,
-        (m.__bits1.bits::<i64>(32, 40)),
-        (m.__bits1.bits::<i32>(96, 7)),
+        m.__bits1.bits::<i64>(32, 40),
+        m.__bits1.bits::<i32>(96, 7),
     );
     let mut pad: Pad = Pad {
         c: (1 as libc::c_char),
@@ -578,24 +574,24 @@ unsafe fn main_0() -> i32 {
     };
     libc::printf(
         c"%zu %d %d\n".as_ptr() as *const libc::c_char,
-        (::std::mem::size_of::<Pad>()),
-        (pad.c as i32),
-        (pad.d as i32),
+        ::std::mem::size_of::<Pad>(),
+        pad.c as i32,
+        pad.d as i32,
     );
     let mut v: View = <View>::default();
     v.raw_ = 305419896_u32;
     libc::printf(
         c"%x %x %x\n".as_ptr() as *const libc::c_char,
-        (v.f.__bits0.bits::<u32>(0, 12) as i32),
-        (v.f.__bits0.bits::<u32>(12, 8) as i32),
-        (v.f.__bits0.bits::<u32>(20, 12) as i32),
+        v.f.__bits0.bits::<u32>(0, 12) as i32,
+        v.f.__bits0.bits::<u32>(12, 8) as i32,
+        v.f.__bits0.bits::<u32>(20, 12) as i32,
     );
     match ({ 255_u32 }, &mut (v.f.__bits0)) {
         (__tmp_44, __tmp_45) => {
             (*__tmp_45).set_bits::<u32>(12, 8, __tmp_44);
         }
     };
-    libc::printf(c"%x\n".as_ptr() as *const libc::c_char, (v.raw_));
+    libc::printf(c"%x\n".as_ptr() as *const libc::c_char, v.raw_);
     object!(r, Reg::constructor_1(7_u32));
     Reg::bump(LvalueRef::bind(&raw mut r));
     Reg::bump(LvalueRef::bind(
@@ -604,9 +600,9 @@ unsafe fn main_0() -> i32 {
     let mut r2: Reg = r;
     libc::printf(
         c"%u %d %zu\n".as_ptr() as *const libc::c_char,
-        (Reg::sum(LvalueRef::bind(&raw const r))),
-        (Reg::operator_eq(LvalueRef::bind(&raw const r), LvalueRef::bind(&r2)) as i32),
-        (::std::mem::size_of::<Reg>()),
+        Reg::sum(LvalueRef::bind(&raw const r)),
+        Reg::operator_eq(LvalueRef::bind(&raw const r), LvalueRef::bind(&r2)) as i32,
+        ::std::mem::size_of::<Reg>(),
     );
     object!(d, Der::constructor_1());
     match ({ 3 }, &mut (d.__base.__bits0)) {
@@ -622,7 +618,7 @@ unsafe fn main_0() -> i32 {
     let b: *mut Base = &mut d.__base;
     libc::printf(
         c"%d\n".as_ptr() as *const libc::c_char,
-        (Base::get_virtual(LvalueRef::bind(&raw const (*b)))),
+        Base::get_virtual(LvalueRef::bind(&raw const (*b))),
     );
     let mut arr: [Flags; 3] = [
         Flags {
@@ -661,31 +657,27 @@ unsafe fn main_0() -> i32 {
                     );
                 }
             };
-            total += (((*x).__bits0.bits::<u32>(14, 9) as i32) + ((*x).__bits0.bits::<i32>(6, 5)));
+            total += ((*x).__bits0.bits::<u32>(14, 9) as i32) + ((*x).__bits0.bits::<i32>(6, 5));
         }
     }
     let mut __decomp_5: Flags = arr[(0) as usize];
     libc::printf(
         c"%d %d %d %d\n".as_ptr() as *const libc::c_char,
-        (total),
-        (__decomp_5.__bits0.bits::<bool>(0, 1) as i32),
-        (__decomp_5.__bits0.bits::<i32>(6, 5)),
-        (__decomp_5.__bits0.bits::<u32>(14, 9) as i32),
+        total,
+        __decomp_5.__bits0.bits::<bool>(0, 1) as i32,
+        __decomp_5.__bits0.bits::<i32>(6, 5),
+        __decomp_5.__bits0.bits::<u32>(14, 9) as i32,
     );
     temporary!(__tmp_52: i32 = ZeroInitialization::zero_init());
     let ref_: *const i32 = temporary!(__tmp_52 = f.__bits0.bits::<i32>(6, 5));
-    libc::printf(
-        c"%d %d\n".as_ptr() as *const libc::c_char,
-        (*ref_),
-        ({
-            match ({ 40 }, &mut (f.__bits0)) {
-                (__tmp_53, __tmp_54) => {
-                    (*__tmp_54).set_bits::<i32>(6, 5, __tmp_53);
-                }
-            };
-            f.__bits0.bits::<i32>(6, 5)
-        }),
-    );
+    libc::printf(c"%d %d\n".as_ptr() as *const libc::c_char, *ref_, {
+        match ({ 40 }, &mut (f.__bits0)) {
+            (__tmp_53, __tmp_54) => {
+                (*__tmp_54).set_bits::<i32>(6, 5, __tmp_53);
+            }
+        };
+        f.__bits0.bits::<i32>(6, 5)
+    });
     0
 }
 pub unsafe fn __cpp2rust_init_globals() {}

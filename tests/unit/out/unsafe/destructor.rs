@@ -19,7 +19,7 @@ pub struct S {
 }
 impl Destructible for S {
     unsafe fn destroy(this: LvalueRef<Self>) {
-        let this = (this.as_ptr() as *mut S);
+        let this = this.as_ptr() as *mut S;
         (*std::cell::LazyCell::force_mut(&mut *&raw mut global_0)).postfix_inc();
     }
 }
@@ -72,7 +72,7 @@ pub struct EmptyBody {
 }
 impl Destructible for EmptyBody {
     unsafe fn destroy(this: LvalueRef<Self>) {
-        let this = (this.as_ptr() as *mut EmptyBody);
+        let this = this.as_ptr() as *mut EmptyBody;
         Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).s));
     }
 }
@@ -87,10 +87,10 @@ pub struct Templated_char_ {
 }
 impl Destructible for Templated_char_ {
     unsafe fn destroy(this: LvalueRef<Self>) {
-        let this = (this.as_ptr() as *mut Templated_char_);
+        let this = this.as_ptr() as *mut Templated_char_;
         (*std::cell::LazyCell::force_mut(&mut *&raw mut global_0)) =
             (((*std::cell::LazyCell::force_mut(&mut *&raw mut global_0)) as usize)
-                .wrapping_add((::std::mem::size_of::<libc::c_char>() as usize))) as i32;
+                .wrapping_add(::std::mem::size_of::<libc::c_char>() as usize)) as i32;
     }
 }
 #[repr(C)]
@@ -104,10 +104,10 @@ pub struct Templated_int_ {
 }
 impl Destructible for Templated_int_ {
     unsafe fn destroy(this: LvalueRef<Self>) {
-        let this = (this.as_ptr() as *mut Templated_int_);
+        let this = this.as_ptr() as *mut Templated_int_;
         (*std::cell::LazyCell::force_mut(&mut *&raw mut global_0)) =
             (((*std::cell::LazyCell::force_mut(&mut *&raw mut global_0)) as usize)
-                .wrapping_add((::std::mem::size_of::<i32>() as usize))) as i32;
+                .wrapping_add(::std::mem::size_of::<i32>() as usize)) as i32;
     }
 }
 #[repr(C)]
@@ -121,7 +121,7 @@ pub struct Copied {
 }
 impl Destructible for Copied {
     unsafe fn destroy(this: LvalueRef<Self>) {
-        let this = (this.as_ptr() as *mut Copied);
+        let this = this.as_ptr() as *mut Copied;
         (*std::cell::LazyCell::force_mut(&mut *&raw mut global_0)).postfix_inc();
     }
 }
@@ -139,7 +139,7 @@ pub struct Tagged {
 }
 impl Destructible for Tagged {
     unsafe fn destroy(this: LvalueRef<Self>) {
-        let this = (this.as_ptr() as *mut Tagged);
+        let this = this.as_ptr() as *mut Tagged;
         (*std::cell::LazyCell::force_mut(&mut *&raw mut order_1))
             [((*std::cell::LazyCell::force_mut(&mut *&raw mut order_count_2)).postfix_inc())
                 as usize] = (*this).tag;
@@ -169,47 +169,47 @@ unsafe fn main_0() -> i32 {
         let mut s: S = <S>::default();
         let _dtor_s = DestroyGuard::new(&raw mut s);
     }
-    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut global_0)) == (1)));
+    assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut global_0)) == (1));
     {
         let mut s: S = <S>::default();
         let _dtor_s = DestroyGuard::new(&raw mut s);
     }
-    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut global_0)) == (2)));
+    assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut global_0)) == (2));
     {
         let mut d: Defaulted = <Defaulted>::default();
         let _dtor_d = DestroyGuard::new(&raw mut d);
     }
-    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut global_0)) == (3)));
+    assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut global_0)) == (3));
     {
         let mut o: Outer = <Outer>::default();
         let _dtor_o = DestroyGuard::new(&raw mut o);
     }
-    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut global_0)) == (4)));
+    assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut global_0)) == (4));
     {
         let mut am: ArrayMember = <ArrayMember>::default();
         let _dtor_am = DestroyGuard::new(&raw mut am);
     }
-    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut global_0)) == (7)));
+    assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut global_0)) == (7));
     {
         let mut e: EmptyBody = <EmptyBody>::default();
         let _dtor_e = DestroyGuard::new(&raw mut e);
     }
-    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut global_0)) == (8)));
+    assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut global_0)) == (8));
     {
         let mut tc: Templated_char_ = <Templated_char_>::default();
         let _dtor_tc = DestroyGuard::new(&raw mut tc);
         let mut ti: Templated_int_ = <Templated_int_>::default();
         let _dtor_ti = DestroyGuard::new(&raw mut ti);
     }
-    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut global_0)) == (13)));
+    assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut global_0)) == (13));
     {
         let mut a: Copied = Copied { v: 5 };
         let _dtor_a = DestroyGuard::new(&raw mut a);
         let mut b: Copied = a.clone();
         let _dtor_b = DestroyGuard::new(&raw mut b);
-        assert!(((b.v) == (5)));
+        assert!((b.v) == (5));
     }
-    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut global_0)) == (15)));
+    assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut global_0)) == (15));
     {
         let mut o: Ordered = Ordered {
             first: Tagged { tag: 1 },
@@ -220,16 +220,16 @@ unsafe fn main_0() -> i32 {
         };
         let _dtor_o = DestroyGuard::new(&raw mut o);
     }
-    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut order_count_2)) == (3)));
-    assert!((((*std::cell::LazyCell::force_mut(&mut *&raw mut order_1))[(0) as usize]) == (3)));
-    assert!((((*std::cell::LazyCell::force_mut(&mut *&raw mut order_1))[(1) as usize]) == (2)));
-    assert!((((*std::cell::LazyCell::force_mut(&mut *&raw mut order_1))[(2) as usize]) == (1)));
-    let mut before: i32 = (*std::cell::LazyCell::force_mut(&mut *&raw mut global_0));
+    assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut order_count_2)) == (3));
+    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut order_1))[(0) as usize]) == (3));
+    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut order_1))[(1) as usize]) == (2));
+    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut order_1))[(2) as usize]) == (1));
+    let mut before: i32 = *std::cell::LazyCell::force_mut(&mut *&raw mut global_0);
     {
         let mut cs: S = <S>::default();
         let _dtor_cs = DestroyGuard::new(&raw mut cs);
     }
-    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut global_0)) == ((before) + (1))));
+    assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut global_0)) == ((before) + (1)));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {

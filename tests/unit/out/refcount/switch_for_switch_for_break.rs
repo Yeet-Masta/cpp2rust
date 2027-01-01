@@ -10,16 +10,16 @@ pub fn for_switch_for_break_0(mut n: i32) -> i32 {
     let mut r: i32 = 0;
     {
         let mut i: i32 = 0;
-        'loop_: while (i < n) {
+        'loop_: while i < n {
             'for_body: {
                 'switch: {
                     match { i } {
                         __v if __v == 1 => {
                             {
                                 let mut j: i32 = 0;
-                                'loop_: while (j < 10) {
+                                'loop_: while j < 10 {
                                     'for_body: {
-                                        if (j == 2) {
+                                        if j == 2 {
                                             break 'loop_;
                                         }
                                         r += 1;
@@ -47,7 +47,7 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    assert!((({ for_switch_for_break_0(3,) }) == 122));
+    assert!(({ for_switch_for_break_0(3,) }) == 122);
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

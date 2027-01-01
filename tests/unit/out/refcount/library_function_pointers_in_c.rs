@@ -56,11 +56,11 @@ fn main_0() -> i32 {
         let mut __s = (Ptr::<i8>::from_string_literal(b"abc")).to_c_u8_bytes();
         __s.push(0);
         (p).write_c_bytes(&__s);
-        ((p).clone())
+        (p).clone()
     };
     printf!(
         b"%d %c%c %g %zu\n",
-        ({
+        {
             ({
                 let __idx0 = (0) as usize;
                 t_0.with(|rc| rc.borrow()[__idx0].clone())
@@ -69,35 +69,37 @@ fn main_0() -> i32 {
                 Ptr::<i8>::from_string_literal(b"a"),
                 Ptr::<i8>::from_string_literal(b"a"),
             )
-        }),
-        ({
+        },
+        {
             ({
                 let __idx0 = (0) as usize;
                 u_2.with(|rc| rc.borrow()[__idx0].clone())
             })
-            .call(('x' as i32))
-        }),
-        ({
+            .call('x' as i32)
+        },
+        {
             ({
                 let __idx0 = (1) as usize;
                 u_2.with(|rc| rc.borrow()[__idx0].clone())
             })
-            .call(('Y' as i32))
-        }),
-        ({ { (*o_5.with(Value::clone).borrow()).m.clone() }.call(9_f64,) }),
-        ({ { (*o_5.with(Value::clone).borrow()).len.clone() }.call((p).clone(),) })
+            .call('Y' as i32)
+        },
+        { { (*o_5.with(Value::clone).borrow()).m.clone() }.call(9_f64,) },
+        { { (*o_5.with(Value::clone).borrow()).len.clone() }.call((p).clone(),) }
     );
-    ({ { (*o_5.with(Value::clone).borrow()).fr.clone() }.call((p).to_any()) });
+    {
+        { (*o_5.with(Value::clone).borrow()).fr.clone() }.call((p).to_any())
+    };
     let mut c: FnPtr<fn(Ptr<i8>, Ptr<i8>) -> i32> =
         FnPtr::<fn(Ptr<i8>, Ptr<i8>) -> i32>::new(strcmp_pointer_1);
     printf!(
         b"%d\n",
-        ((({
+        (({
             c.call(
                 Ptr::<i8>::from_string_literal(b"b"),
                 Ptr::<i8>::from_string_literal(b"a"),
             )
-        }) > 0) as i32)
+        }) > 0) as i32
     );
     return 0;
 }
@@ -121,11 +123,11 @@ pub fn toupper_pointer_3(mut arg0: i32) -> i32 {
     return if (0..=255).contains(&(arg0)) {
         ((arg0) as u8).to_ascii_uppercase() as i32
     } else {
-        (arg0)
+        arg0
     };
 }
 pub fn tolower_pointer_4(mut arg0: i32) -> i32 {
-    return libcc2rs::ctype::tolower((arg0));
+    return libcc2rs::ctype::tolower(arg0);
 }
 pub fn sqrt_pointer_8(mut arg0: f64) -> f64 {
     return (arg0).sqrt();

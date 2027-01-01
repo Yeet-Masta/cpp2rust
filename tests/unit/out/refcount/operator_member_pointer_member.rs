@@ -58,11 +58,11 @@ impl S {
     }
     pub fn operator_arrow(this: LvalueRef<Self>) -> Ptr<Inner> {
         let this = this.as_pointer();
-        return (field_ptr!(this, inner));
+        return field_ptr!(this, inner);
     }
     pub fn operator_addr(this: LvalueRef<Self>) -> Ptr<i32> {
         let this = this.as_pointer();
-        return (array_field_ptr!(this, data).offset((0) as isize));
+        return array_field_ptr!(this, data).offset((0) as isize);
     }
 }
 pub fn main() {
@@ -75,53 +75,53 @@ fn main_0() -> i32 {
         inner: Inner { x: 9 },
     }));
     assert!(
-        ((({ S::operator_index_1(LvalueRef::bind(s.as_pointer()), 1,) })
+        (({ S::operator_index_1(LvalueRef::bind(s.as_pointer()), 1,) })
             .as_pointer()
             .read())
-            == 2)
+            == 2
     );
     ({ S::operator_index_1(LvalueRef::bind(s.as_pointer()), 1) })
         .as_pointer()
         .write(20);
     assert!(
-        ((({ S::operator_index_1(LvalueRef::bind(s.as_pointer()), 1,) })
+        (({ S::operator_index_1(LvalueRef::bind(s.as_pointer()), 1,) })
             .as_pointer()
             .read())
-            == 20)
+            == 20
     );
     let cs: Ptr<S> = s.as_pointer();
     assert!(
-        ((({ S::operator_index_2(LvalueRef::bind((cs).clone()), 2,) })
+        (({ S::operator_index_2(LvalueRef::bind((cs).clone()), 2,) })
             .const_cast()
             .read())
-            == 3)
+            == 3
     );
     assert!(
-        (({ S::operator_deref(LvalueRef::bind(s.as_pointer()),) })
+        ({ S::operator_deref(LvalueRef::bind(s.as_pointer()),) })
             .as_pointer()
             .with(|__s| (__s).x)
-            == 9)
+            == 9
     );
     field!(
         ({ S::operator_deref(LvalueRef::bind(s.as_pointer()),) }).as_pointer(),
         x
     )
     .write(10);
-    assert!((field!(({ S::operator_arrow(LvalueRef::bind(s.as_pointer()),) }), x).read() == 10));
-    field!(({ S::operator_arrow(LvalueRef::bind(s.as_pointer()),) }), x).write(11);
-    assert!(({ (*s.borrow()).inner.x } == 11));
-    let mut p: Ptr<i32> = ({ S::operator_addr(LvalueRef::bind(s.as_pointer())) });
-    assert!(((p.read()) == 1));
+    assert!(field!({ S::operator_arrow(LvalueRef::bind(s.as_pointer()),) }, x).read() == 10);
+    field!({ S::operator_arrow(LvalueRef::bind(s.as_pointer()),) }, x).write(11);
+    assert!({ (*s.borrow()).inner.x } == 11);
+    let mut p: Ptr<i32> = { S::operator_addr(LvalueRef::bind(s.as_pointer())) };
+    assert!((p.read()) == 1);
     p.write(5);
-    assert!(((array_elem!(s.as_pointer(), data, 0).read()) == 5));
+    assert!((array_elem!(s.as_pointer(), data, 0).read()) == 5);
     let t: Value<Table> = Rc::new(RefCell::new(<Table>::default()));
-    assert!(((({ Table::operator_index(1,) }).as_pointer().read()) == 8));
+    assert!((({ Table::operator_index(1,) }).as_pointer().read()) == 8);
     ({ Table::operator_index(1) }).as_pointer().write(80);
     assert!(
-        (({
+        ({
             let __idx0 = (1) as usize;
             table_0.with(|rc| rc.borrow()[__idx0])
-        }) == 80)
+        }) == 80
     );
     return 0;
 }

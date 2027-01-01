@@ -15,7 +15,7 @@ pub unsafe fn run_0() -> i32 {
         __do_while = false;
         runs += 1;
         i += 1;
-        if ((i) == (4)) {
+        if (i) == (4) {
             continue 'loop_;
         }
     }
@@ -34,7 +34,7 @@ pub unsafe fn nested_1() -> i32 {
             __do_while = false;
             runs += 1;
             ii += 1;
-            if ((ii) == (3)) {
+            if (ii) == (3) {
                 continue 'loop_;
             }
         }
@@ -48,8 +48,8 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    assert!(((run_0()) == (4)));
-    assert!(((nested_1()) == (6)));
+    assert!((run_0()) == (4));
+    assert!((nested_1()) == (6));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

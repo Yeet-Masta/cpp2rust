@@ -96,21 +96,21 @@ fn main_0() -> i32 {
     printf!(b"%zu %zu %zu\n", 4_usize, 12_usize, 16_usize);
     printf!(
         b"%d %d\n",
-        (field!(array_elem!(h.as_pointer(), q, 1), b).read() as i32),
-        ({ (*h.borrow()).p.d } as i32)
+        field!(array_elem!(h.as_pointer(), q, 1), b).read() as i32,
+        { (*h.borrow()).p.d } as i32
     );
     printf!(b"%zu %zu %zu %zu\n", 13usize, 9_usize, 14usize, 16usize);
     let mut z: PA = array_elem!(h.as_pointer(), q, 0).read();
     z.b = 77_i16;
     printf!(
         b"%d %d %d\n",
-        (z.b as i32),
-        (z.c as i32),
-        ((elem!(
-            ((h.as_pointer()).reinterpret_cast::<i8>()),
+        z.b as i32,
+        z.c as i32,
+        (elem!(
+            (h.as_pointer()).reinterpret_cast::<i8>(),
             ((16_usize as usize).wrapping_add(5_usize) as usize).wrapping_add(3_usize)
         )
-        .read()) as i32)
+        .read()) as i32
     );
     return 0;
 }

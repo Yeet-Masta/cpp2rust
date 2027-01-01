@@ -14,13 +14,13 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let mut fp: Ptr<CFile> = ({
+    let mut fp: Ptr<CFile> = {
         fopen_0(
             Ptr::<i8>::from_string_literal(b"irrelevant-file"),
             Ptr::<i8>::from_string_literal(b"r"),
         )
-    });
-    assert!(((fp).is_null()));
+    };
+    assert!((fp).is_null());
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

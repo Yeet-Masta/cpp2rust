@@ -32,23 +32,23 @@ impl p2_push_back_nothrow_move_Element {
         let other = other.const_cast();
         field!(this, value).write(field!(other, value).read());
         field!(this, moves).write(field!(other, moves).read());
-        field!(this, copies).write((field!(other, copies).read() + 1));
+        field!(this, copies).write(field!(other, copies).read() + 1);
     }
     pub fn constructor_3(this: Ptr<Self>, other: RvalueRef<p2_push_back_nothrow_move_Element>) {
         let other = other.as_pointer();
         field!(this, value).write(field!(other, value).read());
-        field!(this, moves).write((field!(other, moves).read() + 1));
+        field!(this, moves).write(field!(other, moves).read() + 1);
         field!(this, copies).write(field!(other, copies).read());
     }
 }
 pub fn test_0() {
-    object!(mut v, (CxxVector<p2_push_back_nothrow_move_Element>), |v| {
-        CxxVector::construct((v), ())
+    object!(mut v, CxxVector<p2_push_back_nothrow_move_Element>, |v| {
+        CxxVector::construct(v, ())
     });
     {
         temporary!(__tmp_0: Value<p2_push_back_nothrow_move_Element > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         CxxVector::push_back(
-            (&mut v),
+            &mut v,
             (temporary!(
                 __tmp_0,
                 p2_push_back_nothrow_move_Element::constructor_1(__tmp_0.as_pointer(), 1)
@@ -59,7 +59,7 @@ pub fn test_0() {
     {
         temporary!(__tmp_1: Value<p2_push_back_nothrow_move_Element > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         CxxVector::push_back(
-            (&mut v),
+            &mut v,
             (temporary!(
                 __tmp_1,
                 p2_push_back_nothrow_move_Element::constructor_1(__tmp_1.as_pointer(), 2)
@@ -68,14 +68,14 @@ pub fn test_0() {
         )
     };
     assert!(
-        ((field!((v).element((0_usize)), value).read() == 1)
-            && (field!((v).element((0_usize)), moves).read() == 2)
-            && (field!((v).element((0_usize)), copies).read() == 0))
+        (field!((v).element(0_usize), value).read() == 1)
+            && (field!((v).element(0_usize), moves).read() == 2)
+            && (field!((v).element(0_usize), copies).read() == 0)
     );
     assert!(
-        ((field!((v).element((1_usize)), value).read() == 2)
-            && (field!((v).element((1_usize)), moves).read() == 1)
-            && (field!((v).element((1_usize)), copies).read() == 0))
+        (field!((v).element(1_usize), value).read() == 2)
+            && (field!((v).element(1_usize), moves).read() == 1)
+            && (field!((v).element(1_usize), copies).read() == 0)
     );
 }
 #[derive(TypeTraits)]
@@ -103,7 +103,7 @@ impl p2_push_back_throwing_move_copyable_Element {
         let other = other.const_cast();
         field!(this, value).write(field!(other, value).read());
         field!(this, moves).write(field!(other, moves).read());
-        field!(this, copies).write((field!(other, copies).read() + 1));
+        field!(this, copies).write(field!(other, copies).read() + 1);
     }
     pub fn constructor_3(
         this: Ptr<Self>,
@@ -111,20 +111,20 @@ impl p2_push_back_throwing_move_copyable_Element {
     ) {
         let other = other.as_pointer();
         field!(this, value).write(field!(other, value).read());
-        field!(this, moves).write((field!(other, moves).read() + 1));
+        field!(this, moves).write(field!(other, moves).read() + 1);
         field!(this, copies).write(field!(other, copies).read());
     }
 }
 pub fn test_1() {
     object!(
         mut v,
-        (CxxVector<p2_push_back_throwing_move_copyable_Element>),
-        |v| CxxVector::construct((v), ())
+        CxxVector<p2_push_back_throwing_move_copyable_Element>,
+        |v| CxxVector::construct(v, ())
     );
     {
         temporary!(__tmp_2: Value<p2_push_back_throwing_move_copyable_Element > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         CxxVector::push_back(
-            (&mut v),
+            &mut v,
             (temporary!(
                 __tmp_2,
                 p2_push_back_throwing_move_copyable_Element::constructor_1(__tmp_2.as_pointer(), 1)
@@ -135,7 +135,7 @@ pub fn test_1() {
     {
         temporary!(__tmp_3: Value<p2_push_back_throwing_move_copyable_Element > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         CxxVector::push_back(
-            (&mut v),
+            &mut v,
             (temporary!(
                 __tmp_3,
                 p2_push_back_throwing_move_copyable_Element::constructor_1(__tmp_3.as_pointer(), 2)
@@ -144,14 +144,14 @@ pub fn test_1() {
         )
     };
     assert!(
-        ((field!((v).element((0_usize)), value).read() == 1)
-            && (field!((v).element((0_usize)), moves).read() == 1)
-            && (field!((v).element((0_usize)), copies).read() == 1))
+        (field!((v).element(0_usize), value).read() == 1)
+            && (field!((v).element(0_usize), moves).read() == 1)
+            && (field!((v).element(0_usize), copies).read() == 1)
     );
     assert!(
-        ((field!((v).element((1_usize)), value).read() == 2)
-            && (field!((v).element((1_usize)), moves).read() == 1)
-            && (field!((v).element((1_usize)), copies).read() == 0))
+        (field!((v).element(1_usize), value).read() == 2)
+            && (field!((v).element(1_usize), moves).read() == 1)
+            && (field!((v).element(1_usize), copies).read() == 0)
     );
 }
 #[derive(TypeTraits, CppRecord, Destructible, TriviallyDestructible)]
@@ -173,19 +173,19 @@ impl p2_push_back_throwing_move_not_copyable_Element {
     ) {
         let other = other.as_pointer();
         field!(this, value).write(field!(other, value).read());
-        field!(this, moves).write((field!(other, moves).read() + 1));
+        field!(this, moves).write(field!(other, moves).read() + 1);
     }
 }
 pub fn test_2() {
     object!(
         mut v,
-        (CxxVector<p2_push_back_throwing_move_not_copyable_Element>),
-        |v| CxxVector::construct((v), ())
+        CxxVector<p2_push_back_throwing_move_not_copyable_Element>,
+        |v| CxxVector::construct(v, ())
     );
     {
         temporary!(__tmp_4: Value<p2_push_back_throwing_move_not_copyable_Element > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         CxxVector::push_back(
-            (&mut v),
+            &mut v,
             (temporary!(
                 __tmp_4,
                 p2_push_back_throwing_move_not_copyable_Element::constructor_1(
@@ -199,7 +199,7 @@ pub fn test_2() {
     {
         temporary!(__tmp_5: Value<p2_push_back_throwing_move_not_copyable_Element > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         CxxVector::push_back(
-            (&mut v),
+            &mut v,
             (temporary!(
                 __tmp_5,
                 p2_push_back_throwing_move_not_copyable_Element::constructor_1(
@@ -211,12 +211,12 @@ pub fn test_2() {
         )
     };
     assert!(
-        ((field!((v).element((0_usize)), value).read() == 1)
-            && (field!((v).element((0_usize)), moves).read() == 2))
+        (field!((v).element(0_usize), value).read() == 1)
+            && (field!((v).element(0_usize), moves).read() == 2)
     );
     assert!(
-        ((field!((v).element((1_usize)), value).read() == 2)
-            && (field!((v).element((1_usize)), moves).read() == 1))
+        (field!((v).element(1_usize), value).read() == 2)
+            && (field!((v).element(1_usize), moves).read() == 1)
     );
 }
 #[derive(TypeTraits)]
@@ -236,7 +236,7 @@ impl p2_push_back_vector_of_vectors_Element {
         other: LvalueRef<Const<p2_push_back_vector_of_vectors_Element>>,
     ) {
         let other = other.const_cast();
-        field!(this, copies).write((field!(other, copies).read() + 1));
+        field!(this, copies).write(field!(other, copies).read() + 1);
     }
     pub fn constructor_3(
         this: Ptr<Self>,
@@ -254,31 +254,31 @@ impl Default for p2_push_back_vector_of_vectors_Element {
 pub fn test_3() {
     object!(
         inner,
-        (CxxVector<p2_push_back_vector_of_vectors_Element>),
-        |inner| CxxVector::construct((inner.clone()), ((1_usize),))
+        CxxVector<p2_push_back_vector_of_vectors_Element>,
+        |inner| CxxVector::construct(inner.clone(), (1_usize,))
     );
     object!(
         mut v,
-        (CxxVector<CxxVector<p2_push_back_vector_of_vectors_Element>>),
-        |v| CxxVector::construct((v), ())
+        CxxVector<CxxVector<p2_push_back_vector_of_vectors_Element>>,
+        |v| CxxVector::construct(v, ())
     );
-    CxxVector::push_back((&mut v), (inner.as_pointer()).bind_lvalue_const());
-    CxxVector::push_back((&mut v), (inner.as_pointer()).bind_lvalue_const());
+    CxxVector::push_back(&mut v, (inner.as_pointer()).bind_lvalue_const());
+    CxxVector::push_back(&mut v, (inner.as_pointer()).bind_lvalue_const());
     assert!(
-        (field!(
-            ({ (*(v).element((0_usize)).upgrade().deref()).element((0_usize)) }),
+        field!(
+            { (*(v).element(0_usize).upgrade().deref()).element(0_usize) },
             copies
         )
         .read()
-            == 1)
+            == 1
     );
     assert!(
-        (field!(
-            ({ (*(v).element((1_usize)).upgrade().deref()).element((0_usize)) }),
+        field!(
+            { (*(v).element(1_usize).upgrade().deref()).element(0_usize) },
             copies
         )
         .read()
-            == 1)
+            == 1
     );
 }
 thread_local!(
@@ -323,13 +323,13 @@ impl Destructible for p5_erase_range_counts_Element {
     }
 }
 pub fn test_6() {
-    object!(v, (CxxVector<p5_erase_range_counts_Element>), |v| {
-        CxxVector::construct((v.clone()), ())
+    object!(v, CxxVector<p5_erase_range_counts_Element>, |v| {
+        CxxVector::construct(v.clone(), ())
     });
-    CxxVector::reserve((v.as_pointer()).bind_lvalue(), (5_usize));
+    CxxVector::reserve((v.as_pointer()).bind_lvalue(), 5_usize);
     {
         let mut i: i32 = 0;
-        'loop_: while (i < 5) {
+        'loop_: while i < 5 {
             'for_body: {
                 {
                     temporary!(__tmp_6: Value<p5_erase_range_counts_Element > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -360,11 +360,11 @@ pub fn test_6() {
             (temporary!(
                 __tmp_7,
                 Constructor::construct(
-                    (__tmp_7.as_pointer()),
+                    __tmp_7.as_pointer(),
                     ((temporary!(__tmp_8, {
-                        let __n: Value<isize> = Rc::new(RefCell::new((1_isize)));
+                        let __n: Value<isize> = Rc::new(RefCell::new(1_isize));
                         Addition::addition(
-                            (__tmp_8.as_pointer()),
+                            __tmp_8.as_pointer(),
                             (temporary!(__tmp_9 = Rc::new(RefCell::new((*v.borrow()).begin()))))
                                 .bind_lvalue_const(),
                             __n.as_pointer().bind_lvalue_const(),
@@ -377,11 +377,11 @@ pub fn test_6() {
             (temporary!(
                 __tmp_10,
                 Constructor::construct(
-                    (__tmp_10.as_pointer()),
+                    __tmp_10.as_pointer(),
                     ((temporary!(__tmp_11, {
-                        let __n: Value<isize> = Rc::new(RefCell::new((3_isize)));
+                        let __n: Value<isize> = Rc::new(RefCell::new(3_isize));
                         Addition::addition(
-                            (__tmp_11.as_pointer()),
+                            __tmp_11.as_pointer(),
                             (temporary!(__tmp_12 = Rc::new(RefCell::new((*v.borrow()).begin()))))
                                 .bind_lvalue_const(),
                             __n.as_pointer().bind_lvalue_const(),
@@ -393,27 +393,35 @@ pub fn test_6() {
             .bind_parameter_object(),
         )
     };
-    assert!((destructions_4.with(|rc| *rc.borrow()) == 2));
-    assert!((assignments_5.with(|rc| *rc.borrow()) == 2));
-    assert!(
-        ({
-            ((*v.borrow()).size() == 3_usize)
-                && (field!(({ (*v.borrow()).element((0_usize)) }), value).read() == 0)
-                && (field!(({ (*v.borrow()).element((1_usize)) }), value).read() == 3)
-                && (field!(({ (*v.borrow()).element((2_usize)) }), value).read() == 4)
-        })
-    );
+    assert!(destructions_4.with(|rc| *rc.borrow()) == 2);
+    assert!(assignments_5.with(|rc| *rc.borrow()) == 2);
+    assert!({
+        ((*v.borrow()).size() == 3_usize)
+            && (field!({ (*v.borrow()).element(0_usize) }, value).read() == 0)
+            && (field!({ (*v.borrow()).element(1_usize) }, value).read() == 3)
+            && (field!({ (*v.borrow()).element(2_usize) }, value).read() == 4)
+    });
 }
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    ({ test_0() });
-    ({ test_1() });
-    ({ test_2() });
-    ({ test_3() });
-    ({ test_6() });
+    {
+        test_0()
+    };
+    {
+        test_1()
+    };
+    {
+        test_2()
+    };
+    {
+        test_3()
+    };
+    {
+        test_6()
+    };
     return 0;
 }
 impl Constructor<(RvalueRef<Self>,)> for p2_push_back_nothrow_move_Element {

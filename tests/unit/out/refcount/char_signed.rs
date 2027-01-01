@@ -7,10 +7,10 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 pub fn to_int_0(mut c: i8) -> i32 {
-    return (c as i32);
+    return c as i32;
 }
 pub fn is_negative_1(mut s: Ptr<i8>) -> bool {
-    return (((elem!(s, 0).read()) as i32) < 0);
+    return ((elem!(s, 0).read()) as i32) < 0;
 }
 pub fn main() {
     __cpp2rust_init_globals();
@@ -18,32 +18,32 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     let mut c: i8 = -56_i8;
-    let mut widened: i32 = (c as i32);
-    printf!(b"%d %d\n", widened, ({ to_int_0((b'\xff' as i8),) }));
-    printf!(b"%d\n", (((c as i32) < 0) as i32));
+    let mut widened: i32 = c as i32;
+    printf!(b"%d %d\n", widened, { to_int_0(b'\xff' as i8,) });
+    printf!(b"%d\n", ((c as i32) < 0) as i32);
     let lit: Value<Box<[i8]>> = Rc::new(RefCell::new(i8::array_from_literal(b"\xe9t\xe9\0")));
     let mut ulit: [u8; 4] = [233 as u8, 116 as u8, 233 as u8, 0 as u8];
     printf!(
         b"%d %d\n",
-        ((*lit.borrow())[(0) as usize] as i32),
-        (ulit[(0) as usize] as i32)
+        (*lit.borrow())[(0) as usize] as i32,
+        ulit[(0) as usize] as i32
     );
-    printf!(b"%d\n", (({ is_negative_1(lit.decay(),) }) as i32));
+    printf!(b"%d\n", ({ is_negative_1(lit.decay(),) }) as i32);
     let mut u8s: Ptr<i8> = Ptr::<i8>::from_string_literal(b"\xc3\xa9");
     printf!(
         b"%d %d\n",
-        ((elem!(u8s, 0).read()) as i32),
-        ((elem!(u8s, 1).read()) as i32)
+        (elem!(u8s, 0).read()) as i32,
+        (elem!(u8s, 1).read()) as i32
     );
     let mut p: Ptr<i8> = Ptr::<i8>::from_string_literal(b"\x80");
     printf!(
         b"%d %d\n",
-        ((elem!(p, 0).read()) as i32),
-        (((elem!(p, 0).read()) as u8) as i32)
+        (elem!(p, 0).read()) as i32,
+        ((elem!(p, 0).read()) as u8) as i32
     );
     printf!(
         b"%d\n",
-        (({
+        ({
             let mut __it1 = (Ptr::<i8>::from_string_literal(b"\x80")).to_c_string_iterator();
             let mut __it2 = (Ptr::<i8>::from_string_literal(b"a")).to_c_string_iterator();
             loop {
@@ -56,7 +56,7 @@ fn main_0() -> i32 {
                     break 0;
                 }
             }
-        } > 0) as i32)
+        } > 0) as i32
     );
     let s: Value<Vec<i8>> = Rc::new(RefCell::new({
         let mut __bytes = (Ptr::<i8>::from_string_literal(b"\xfe!")).to_c_bytes();
@@ -66,11 +66,11 @@ fn main_0() -> i32 {
     let _dtor_s = DestroyGuard::new(&s);
     printf!(
         b"%d %d\n",
-        ({ (*s.borrow())[0_usize] } as i32),
-        ({ (*s.borrow())[1_usize] } as i32)
+        { (*s.borrow())[0_usize] } as i32,
+        { (*s.borrow())[1_usize] } as i32
     );
-    let mut sum: i8 = (((c as i32) + (c as i32)) as i8);
-    printf!(b"%d\n", (sum as i32));
+    let mut sum: i8 = ((c as i32) + (c as i32)) as i8;
+    printf!(b"%d\n", sum as i32);
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

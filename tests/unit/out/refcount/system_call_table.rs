@@ -75,8 +75,8 @@ fn main_0() -> i32 {
     ));
     {
         let mut __tmp_0 = { (it.decay()).to_any() };
-        (__tmp_0).memset((0) as u8, (72usize));
-        ((__tmp_0).clone())
+        (__tmp_0).memset((0) as u8, 72usize);
+        (__tmp_0).clone()
     };
     (*it.borrow_mut())[(1) as usize].fg.jointype = 4_u8;
     (*it.borrow_mut())[(2) as usize].s = 1_i16;
@@ -85,51 +85,51 @@ fn main_0() -> i32 {
             | ({ (*it.borrow())[(1) as usize].fg.jointype } as i32)) as u8
     };
     {
-        let __tmp_1 = (({
+        let __tmp_1 = ({
             (*it.borrow_mut())[(1) as usize].fg.jointype =
                 { (({ (*it.borrow())[(1) as usize].fg.jointype } as i32) | 3) as u8 };
             { (*it.borrow())[(1) as usize].fg.jointype }
-        }) as i32);
+        }) as i32;
         (*it.borrow_mut())[(0) as usize].fg.jointype =
             { (({ (*it.borrow())[(0) as usize].fg.jointype } as i32) | __tmp_1) as u8 }
     };
     {
         match (
             {
-                (({
+                ({
                     match ({ 9_u32 }, { field_ptr!(it.decay().offset(1), fg) }) {
                         (__tmp_2, __tmp_3) => __tmp_3.with_mut(|__tmp_3| {
-                            (*__tmp_3).y = ((__tmp_2) & 0x1f);
+                            (*__tmp_3).y = (__tmp_2) & 0x1f;
                             (*__tmp_3).y
                         }),
                     }
-                }) as i32)
+                }) as i32
             },
             { field_ptr!(it.decay().offset(0), fg) },
         ) {
             (__tmp_4, __tmp_5) => __tmp_5.with_mut(|__tmp_5| {
-                (*__tmp_5).isX = (((((*__tmp_5).isX as i32) | __tmp_4) as u32) & 0x7);
+                (*__tmp_5).isX = ((((*__tmp_5).isX as i32) | __tmp_4) as u32) & 0x7;
             }),
         }
     };
     {
-        let __tmp_6 = (({
+        let __tmp_6 = ({
             (*it.borrow_mut())[(1) as usize].s =
                 { (({ (*it.borrow())[(1) as usize].s } as i32) - 70000) as i16 };
             { (*it.borrow())[(1) as usize].s }
-        }) as i32);
+        }) as i32;
         (*it.borrow_mut())[(2) as usize].s =
             { (({ (*it.borrow())[(2) as usize].s } as i32) + __tmp_6) as i16 }
     };
     printf!(
         b"%d %d %d %d %d %d %d\n",
-        ({ (*it.borrow())[(0) as usize].fg.jointype } as i32),
-        ({ (*it.borrow())[(1) as usize].fg.jointype } as i32),
-        ({ (*it.borrow())[(2) as usize].fg.jointype } as i32),
-        ({ (*it.borrow())[(0) as usize].fg.isX } as i32),
-        ({ (*it.borrow())[(1) as usize].fg.y } as i32),
-        ({ (*it.borrow())[(2) as usize].s } as i32),
-        ({ (*it.borrow())[(1) as usize].s } as i32)
+        { (*it.borrow())[(0) as usize].fg.jointype } as i32,
+        { (*it.borrow())[(1) as usize].fg.jointype } as i32,
+        { (*it.borrow())[(2) as usize].fg.jointype } as i32,
+        { (*it.borrow())[(0) as usize].fg.isX } as i32,
+        { (*it.borrow())[(1) as usize].fg.y } as i32,
+        { (*it.borrow())[(2) as usize].s } as i32,
+        { (*it.borrow())[(1) as usize].s } as i32
     );
     let mut all: u8 = 0_u8;
     all = {
@@ -141,25 +141,25 @@ fn main_0() -> i32 {
             }) as i32)) as u8
     };
     let mut k: i32 = 0;
-    k += (({
+    k += ({
         (*it.borrow_mut())[(0) as usize].s = { (*it.borrow())[(2) as usize].s };
         { (*it.borrow())[(0) as usize].s }
-    }) as i32);
-    k |= (({
+    }) as i32;
+    k |= ({
         match ({ 6_u32 }, { field_ptr!(it.decay().offset(0), fg) }) {
             (__tmp_7, __tmp_8) => __tmp_8.with_mut(|__tmp_8| {
-                (*__tmp_8).isX = ((__tmp_7) & 0x7);
+                (*__tmp_8).isX = (__tmp_7) & 0x7;
                 (*__tmp_8).isX
             }),
         }
-    }) as i32);
+    }) as i32;
     printf!(
         b"%d %d %d\n",
-        (all as i32),
+        all as i32,
         k,
-        ({ (*it.borrow())[(0) as usize].fg.isX } as i32)
+        { (*it.borrow())[(0) as usize].fg.isX } as i32
     );
-    let mut fd: i32 = ({
+    let mut fd: i32 = {
         ({
             (*table_0.with(Value::clone).borrow())[(3) as usize]
                 .cur
@@ -171,8 +171,8 @@ fn main_0() -> i32 {
             ::libc::O_RDWR,
             Box::new([]),
         )
-    });
-    let mut fl: i32 = ({
+    };
+    let mut fl: i32 = {
         ({
             (*table_0.with(Value::clone).borrow())[(0) as usize]
                 .cur
@@ -180,36 +180,30 @@ fn main_0() -> i32 {
         }
         .cast::<fn(i32, i32, Box<[VaArg]>) -> i32>())
         .call(fd, 3, Box::new([]))
+    };
+    printf!(b"%d\n", fl & 3);
+    printf!(b"%d\n", {
+        ({
+            (*table_0.with(Value::clone).borrow())[(0) as usize]
+                .cur
+                .clone()
+        }
+        .cast::<fn(i32, i32, Box<[VaArg]>) -> i32>())
+        .call(fd, 2, Box::new([(1).into()]))
     });
-    printf!(b"%d\n", (fl & 3));
-    printf!(
-        b"%d\n",
+    printf!(b"%d\n", {
         ({
-            ({
-                (*table_0.with(Value::clone).borrow())[(0) as usize]
-                    .cur
-                    .clone()
-            }
-            .cast::<fn(i32, i32, Box<[VaArg]>) -> i32>())
-            .call(fd, 2, Box::new([(1).into()]))
-        })
-    );
-    printf!(
-        b"%d\n",
-        ({
-            ({
-                (*table_0.with(Value::clone).borrow())[(0) as usize]
-                    .cur
-                    .clone()
-            }
-            .cast::<fn(i32, i32, Box<[VaArg]>) -> i32>())
-            .call(fd, 1, Box::new([]))
-        })
-    );
+            (*table_0.with(Value::clone).borrow())[(0) as usize]
+                .cur
+                .clone()
+        }
+        .cast::<fn(i32, i32, Box<[VaArg]>) -> i32>())
+        .call(fd, 1, Box::new([]))
+    });
     let n: Value<i32> = Rc::new(RefCell::new(0));
     printf!(
         b"%d\n",
-        ((({
+        (({
             ({
                 (*table_0.with(Value::clone).borrow())[(2) as usize]
                     .cur
@@ -217,30 +211,27 @@ fn main_0() -> i32 {
             }
             .cast::<fn(i32, u64, Box<[VaArg]>) -> i32>())
             .call(fd, 21531_u64, Box::new([(n.as_pointer()).into()]))
-        }) < 0) as i32)
+        }) < 0) as i32
     );
-    printf!(
-        b"%d\n",
+    printf!(b"%d\n", {
         ({
-            ({
-                (*table_0.with(Value::clone).borrow())[(4) as usize]
-                    .cur
-                    .clone()
-            }
-            .cast::<fn(i32) -> i32>())
-            .call(fd)
-        })
-    );
+            (*table_0.with(Value::clone).borrow())[(4) as usize]
+                .cur
+                .clone()
+        }
+        .cast::<fn(i32) -> i32>())
+        .call(fd)
+    });
     let mut m: Ptr<i8> = libcc2rs::c_mmap(
-        (AnyPtr::default()),
-        (4096_usize),
-        (1 | 2),
-        (2 | 32),
-        (-1_i32),
-        (0 as ::libc::off_t),
+        AnyPtr::default(),
+        4096_usize,
+        1 | 2,
+        2 | 32,
+        -1_i32,
+        0 as ::libc::off_t,
     )
     .reinterpret_cast::<i8>();
-    elem!(m, 5).write((('q' as i32) as i8));
+    elem!(m, 5).write(('q' as i32) as i8);
     m = ({
         ({
             (*table_0.with(Value::clone).borrow())[(1) as usize]
@@ -252,12 +243,12 @@ fn main_0() -> i32 {
     })
     .reinterpret_cast::<i8>();
     elem!(m, 8000).write(1_i8);
-    printf!(b"%c\n", ((elem!(m, 5).read()) as i32));
-    libcc2rs::c_munmap(((m).to_any()), (8192_usize));
+    printf!(b"%c\n", (elem!(m, 5).read()) as i32);
+    libcc2rs::c_munmap((m).to_any(), 8192_usize);
     return 0;
 }
 pub fn close_pointer_5(mut arg0: i32) -> i32 {
-    return FdRegistry::close((arg0));
+    return FdRegistry::close(arg0);
 }
 pub fn __cpp2rust_init_globals() {
     let _ = table_0.with(|_| ());

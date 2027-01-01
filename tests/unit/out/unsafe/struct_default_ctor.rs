@@ -88,17 +88,17 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     let mut d: *mut Declared = std::ptr::null_mut();
-    assert!(((d).is_null()));
+    assert!((d).is_null());
     let mut s: S = <S>::default();
-    assert!(((s.a) == (11)));
-    assert!(((s.b as i32) == (true as i32)));
+    assert!((s.a) == (11));
+    assert!((s.b as i32) == (true as i32));
     let mut h: *mut Holder = Box::leak(
         (0..1_usize)
             .map(|_| <Holder>::default())
             .collect::<Box<[Holder]>>(),
     )
     .as_mut_ptr();
-    assert!((((*h.offset((0) as isize)).items[(1) as usize].a) == (11)));
+    assert!(((*h.offset((0) as isize)).items[(1) as usize].a) == (11));
     {
         let __p = h;
         if !__p.is_null() {
@@ -115,7 +115,7 @@ unsafe fn main_0() -> i32 {
             .collect::<Box<[FromStatic]>>(),
     )
     .as_mut_ptr();
-    assert!((((*fs.offset((1) as isize)).v) == (3)));
+    assert!(((*fs.offset((1) as isize)).v) == (3));
     {
         let __p = fs;
         if !__p.is_null() {

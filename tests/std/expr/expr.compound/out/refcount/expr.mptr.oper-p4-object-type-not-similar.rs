@@ -39,8 +39,8 @@ fn main_0() -> i32 {
         first: 3_i16,
         second: 4_i16,
     }));
-    return ((obj.as_pointer().reinterpret_cast::<HasTwoInts>())
+    return (obj.as_pointer().reinterpret_cast::<HasTwoInts>())
         .member::<i32>(pm)
-        .read());
+        .read();
 }
 pub fn __cpp2rust_init_globals() {}

@@ -14,7 +14,7 @@ pub fn mk_1(v: LvalueRef<Const<CxxVector<i32>>>) -> Ptr<CxxVector<i32>> {
     let v = v.const_cast();
     return {
         let __p = Ptr::alloc(<CxxVector<i32> as ZeroInitialization>::zero_init());
-        CxxVector::construct((__p.clone()), (((v).clone()).bind_lvalue_const(),));
+        CxxVector::construct(__p.clone(), (((v).clone()).bind_lvalue_const(),));
         __p
     };
 }
@@ -29,22 +29,22 @@ fn main_0() -> i32 {
         __bytes
     }));
     let _dtor_s = DestroyGuard::new(&s);
-    let mut p: Ptr<Vec<i8>> = ({ mk_0(LvalueRef::bind(s.as_pointer())) });
+    let mut p: Ptr<Vec<i8>> = { mk_0(LvalueRef::bind(s.as_pointer())) };
     {
         let __s = (Ptr::<i8>::from_string_literal(b"c")).to_c_bytes();
         p.with_mut(|__v: &mut Vec<i8>| __v.append_chars(&__s));
     };
-    object!(v, (CxxVector<i32>), |v| CxxVector::construct(
-        (v.clone()),
+    object!(v, CxxVector<i32>, |v| CxxVector::construct(
+        v.clone(),
         (((Rc::new(RefCell::new(CxxInitializerList::new(
-            ((Rc::new(RefCell::new(Box::<[_]>::from([1, 2,])))).decay()),
+            (Rc::new(RefCell::new(Box::<[_]>::from([1, 2,])))).decay(),
             2
         ))))
         .as_pointer())
         .bind_parameter_object(),)
     ));
-    let mut q: Ptr<CxxVector<i32>> = ({ mk_1(LvalueRef::bind(v.as_pointer())) });
-    CxxVector::push_back(((q).clone()).bind_lvalue(), (3));
+    let mut q: Ptr<CxxVector<i32>> = { mk_1(LvalueRef::bind(v.as_pointer())) };
+    CxxVector::push_back(((q).clone()).bind_lvalue(), 3);
     let mut r: Ptr<Vec<i8>> = Ptr::alloc((*s.borrow()).clone());
     let mut e: Ptr<Vec<i8>> = Ptr::alloc(vec![0]);
     {
@@ -53,11 +53,11 @@ fn main_0() -> i32 {
     };
     printf!(
         b"%s %s %zu %s %s\n",
-        (s.decay()),
-        (p.decay()),
+        s.decay(),
+        p.decay(),
         (*q.upgrade().deref()).size(),
-        (r.decay()),
-        (e.decay())
+        r.decay(),
+        e.decay()
     );
     {
         let __p = (p).clone();

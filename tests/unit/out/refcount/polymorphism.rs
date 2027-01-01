@@ -56,11 +56,11 @@ pub fn main() {
 fn main_0() -> i32 {
     object!(dog, Dog::constructor_1());
     let mut animal: PtrDyn<dyn Animal> = (dog.as_pointer()).to_dyn::<dyn Animal>(|w| w);
-    let mut eat1: bool = ({ (*animal.upgrade().deref()).bark() });
+    let mut eat1: bool = { (*animal.upgrade().deref()).bark() };
     object!(cat, Cat::constructor_1());
     animal = (cat.as_pointer()).to_dyn::<dyn Animal>(|w| w);
-    let mut eat2: bool = ({ (*animal.upgrade().deref()).bark() });
-    assert!(((eat1) && (!(eat2))));
+    let mut eat2: bool = { (*animal.upgrade().deref()).bark() };
+    assert!((eat1) && (!(eat2)));
     return 0;
 }
 impl Animal for Cat {

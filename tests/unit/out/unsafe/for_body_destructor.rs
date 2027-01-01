@@ -18,18 +18,18 @@ pub struct Guard {
 }
 impl Guard {
     pub unsafe fn to_bool(this: LvalueRef<Const<Self>>) -> bool {
-        let this = (this.as_ptr() as *const Guard);
-        return (((*this).digit) != (0));
+        let this = this.as_ptr() as *const Guard;
+        return ((*this).digit) != (0);
     }
 }
 impl Destructible for Guard {
     unsafe fn destroy(this: LvalueRef<Self>) {
-        let this = (this.as_ptr() as *mut Guard);
-        libc::printf(c"%d ".as_ptr() as *const libc::c_char, ((*this).digit));
+        let this = this.as_ptr() as *mut Guard;
+        libc::printf(c"%d ".as_ptr() as *const libc::c_char, (*this).digit);
     }
 }
 pub unsafe fn step_0(i: LvalueRef<i32>) {
-    let i = (i.as_ptr() as *mut i32);
+    let i = i.as_ptr() as *mut i32;
     libc::printf(c"9 ".as_ptr() as *const libc::c_char);
     (*i).prefix_inc();
 }
@@ -43,13 +43,13 @@ unsafe fn main_0() -> i32 {
     libc::printf(c"normal/continue: ".as_ptr() as *const libc::c_char);
     {
         let mut i: i32 = 0;
-        'loop_: while ((i) < (2)) {
+        'loop_: while (i) < (2) {
             'for_body: {
                 let mut first: Guard = Guard { digit: 1 };
                 let _dtor_first = DestroyGuard::new(&raw mut first);
                 let mut second: Guard = Guard { digit: 2 };
                 let _dtor_second = DestroyGuard::new(&raw mut second);
-                if ((i) == (0)) {
+                if (i) == (0) {
                     break 'for_body;
                 }
             }
@@ -59,7 +59,7 @@ unsafe fn main_0() -> i32 {
     libc::printf(c"\nbreak: ".as_ptr() as *const libc::c_char);
     {
         let mut i: i32 = 0;
-        'loop_: while ((i) < (2)) {
+        'loop_: while (i) < (2) {
             'for_body: {
                 let mut g: Guard = Guard { digit: 3 };
                 let _dtor_g = DestroyGuard::new(&raw mut g);
@@ -71,17 +71,17 @@ unsafe fn main_0() -> i32 {
     libc::printf(c"\nnested for: ".as_ptr() as *const libc::c_char);
     {
         let mut i: i32 = 0;
-        'loop_: while ((i) < (1)) {
+        'loop_: while (i) < (1) {
             'for_body: {
                 let mut outer: Guard = Guard { digit: 4 };
                 let _dtor_outer = DestroyGuard::new(&raw mut outer);
                 {
                     let mut j: i32 = 0;
-                    'loop_: while ((j) < (2)) {
+                    'loop_: while (j) < (2) {
                         'for_body: {
                             let mut inner: Guard = Guard { digit: 5 };
                             let _dtor_inner = DestroyGuard::new(&raw mut inner);
-                            if ((j) == (0)) {
+                            if (j) == (0) {
                                 break 'for_body;
                             }
                             break 'loop_;
@@ -97,15 +97,15 @@ unsafe fn main_0() -> i32 {
     libc::printf(c"\ninner while/do/range: ".as_ptr() as *const libc::c_char);
     {
         let mut i: i32 = 0;
-        'loop_: while ((i) < (1)) {
+        'loop_: while (i) < (1) {
             'for_body: {
                 let mut outer: Guard = Guard { digit: 4 };
                 let _dtor_outer = DestroyGuard::new(&raw mut outer);
                 let mut j: i32 = 0;
-                'loop_: while ((*j.prefix_inc()) < (3)) {
+                'loop_: while (*j.prefix_inc()) < (3) {
                     let mut inner: Guard = Guard { digit: 5 };
                     let _dtor_inner = DestroyGuard::new(&raw mut inner);
-                    if ((j) == (1)) {
+                    if (j) == (1) {
                         continue 'loop_;
                     }
                     break;
@@ -125,10 +125,10 @@ unsafe fn main_0() -> i32 {
                         (&mut __begin2).bind_lvalue(),
                         (&mut __end2).bind_lvalue_const(),
                     ) {
-                        let mut value: i32 = (*__begin2);
+                        let mut value: i32 = *__begin2;
                         let mut inner: Guard = Guard { digit: value };
                         let _dtor_inner = DestroyGuard::new(&raw mut inner);
-                        if ((value) == (1)) {
+                        if (value) == (1) {
                             continue 'loop_;
                         }
                         break;
@@ -151,13 +151,13 @@ unsafe fn main_0() -> i32 {
             'for_body: {
                 let mut body: Guard = Guard { digit: 4 };
                 let _dtor_body = DestroyGuard::new(&raw mut body);
-                if ((i) == (2)) {
+                if (i) == (2) {
                     break 'for_body;
                 }
             }
             {
                 i.prefix_dec();
-                libc::printf(c"inc%d ".as_ptr() as *const libc::c_char, (condition.digit))
+                libc::printf(c"inc%d ".as_ptr() as *const libc::c_char, condition.digit)
             };
         }
     }
@@ -166,7 +166,7 @@ unsafe fn main_0() -> i32 {
     {
         let mut init: Guard = Guard { digit: 5 };
         let _dtor_init = DestroyGuard::new(&raw mut init);
-        'loop_: while ((i) < (2)) {
+        'loop_: while (i) < (2) {
             'for_body: {
                 let mut body: Guard = Guard { digit: 6 };
                 let _dtor_body = DestroyGuard::new(&raw mut body);
@@ -177,7 +177,7 @@ unsafe fn main_0() -> i32 {
     libc::printf(c"\nno increment: ".as_ptr() as *const libc::c_char);
     {
         let mut j: i32 = 0;
-        'loop_: while ((j) < (2)) {
+        'loop_: while (j) < (2) {
             let mut g: Guard = Guard {
                 digit: (*j.prefix_inc()),
             };

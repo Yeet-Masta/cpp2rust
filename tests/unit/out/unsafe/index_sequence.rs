@@ -63,16 +63,16 @@ impl std___cpp2rust_tuple_elements_0__int__int__int_ {
         rest_2: RvalueRef<i32>,
         rest_3: RvalueRef<i32>,
     ) {
-        let first = (first.as_ptr() as *mut i32);
-        let rest_2 = (rest_2.as_ptr() as *mut i32);
-        let rest_3 = (rest_3.as_ptr() as *mut i32);
+        let first = first.as_ptr() as *mut i32;
+        let rest_2 = rest_2.as_ptr() as *mut i32;
+        let rest_3 = rest_3.as_ptr() as *mut i32;
         std___cpp2rust_tuple_elements_1__int__int_::constructor_2_1(
             &raw mut (*this).__base,
             tag,
             RvalueRef::bind(rest_2),
             RvalueRef::bind(rest_3),
         );
-        (&raw mut (*this).element).write((*first));
+        (&raw mut (*this).element).write(*first);
     }
 }
 #[repr(C)]
@@ -92,14 +92,14 @@ impl std___cpp2rust_tuple_elements_1__int__int_ {
         first: RvalueRef<i32>,
         rest: RvalueRef<i32>,
     ) {
-        let first = (first.as_ptr() as *mut i32);
-        let rest = (rest.as_ptr() as *mut i32);
+        let first = first.as_ptr() as *mut i32;
+        let rest = rest.as_ptr() as *mut i32;
         std___cpp2rust_tuple_elements_2__int_::constructor_2_1(
             &raw mut (*this).__base,
             tag,
             RvalueRef::bind(rest),
         );
-        (&raw mut (*this).element).write((*first));
+        (&raw mut (*this).element).write(*first);
     }
 }
 #[repr(C)]
@@ -118,9 +118,9 @@ impl std___cpp2rust_tuple_elements_2__int_ {
         mut _a0: std___cpp2rust_elements_tag,
         first: RvalueRef<i32>,
     ) {
-        let first = (first.as_ptr() as *mut i32);
+        let first = first.as_ptr() as *mut i32;
         (&raw mut (*this).__base).write(<std___cpp2rust_tuple_elements_3_>::default());
-        (&raw mut (*this).element).write((*first));
+        (&raw mut (*this).element).write(*first);
     }
 }
 #[repr(C)]
@@ -162,19 +162,19 @@ pub struct std___cpp2rust_elements_tag {
 pub unsafe fn __cpp2rust_element_0(
     elements: LvalueRef<Const<std___cpp2rust_tuple_elements_2__int_>>,
 ) -> LvalueRef<Const<i32>> {
-    let elements = (elements.as_ptr() as *const std___cpp2rust_tuple_elements_2__int_);
+    let elements = elements.as_ptr() as *const std___cpp2rust_tuple_elements_2__int_;
     return LvalueRef::bind(&(*elements).element);
 }
 pub unsafe fn __cpp2rust_element_1(
     elements: LvalueRef<Const<std___cpp2rust_tuple_elements_1__int__int_>>,
 ) -> LvalueRef<Const<i32>> {
-    let elements = (elements.as_ptr() as *const std___cpp2rust_tuple_elements_1__int__int_);
+    let elements = elements.as_ptr() as *const std___cpp2rust_tuple_elements_1__int__int_;
     return LvalueRef::bind(&(*elements).element);
 }
 pub unsafe fn __cpp2rust_element_2(
     elements: LvalueRef<Const<std___cpp2rust_tuple_elements_0__int__int__int_>>,
 ) -> LvalueRef<Const<i32>> {
-    let elements = (elements.as_ptr() as *const std___cpp2rust_tuple_elements_0__int__int__int_);
+    let elements = elements.as_ptr() as *const std___cpp2rust_tuple_elements_0__int__int__int_;
     return LvalueRef::bind(&(*elements).element);
 }
 impl std_tuple_int__int__int_ {
@@ -184,9 +184,9 @@ impl std_tuple_int__int__int_ {
         values_1: RvalueRef<i32>,
         values_2: RvalueRef<i32>,
     ) {
-        let values_0 = (values_0.as_ptr() as *mut i32);
-        let values_1 = (values_1.as_ptr() as *mut i32);
-        let values_2 = (values_2.as_ptr() as *mut i32);
+        let values_0 = values_0.as_ptr() as *mut i32;
+        let values_1 = values_1.as_ptr() as *mut i32;
+        let values_2 = values_2.as_ptr() as *mut i32;
         std___cpp2rust_tuple_elements_0__int__int__int_::constructor_2_1(
             &raw mut (*this).__elements,
             <std___cpp2rust_elements_tag>::default(),
@@ -206,22 +206,22 @@ pub struct std_tuple_int__int__int_ {
     pub __elements: std___cpp2rust_tuple_elements_0__int__int__int_,
 }
 pub unsafe fn get_3(t: LvalueRef<Const<std_tuple_int__int__int_>>) -> LvalueRef<Const<i32>> {
-    let t = (t.as_ptr() as *const std_tuple_int__int__int_);
+    let t = t.as_ptr() as *const std_tuple_int__int__int_;
     return LvalueRef::bind(
-        ((__cpp2rust_element_0(LvalueRef::bind(&(*t).__elements.__base.__base))).as_ptr()
-            as *const i32),
+        (__cpp2rust_element_0(LvalueRef::bind(&(*t).__elements.__base.__base))).as_ptr()
+            as *const i32,
     );
 }
 pub unsafe fn get_4(t: LvalueRef<Const<std_tuple_int__int__int_>>) -> LvalueRef<Const<i32>> {
-    let t = (t.as_ptr() as *const std_tuple_int__int__int_);
+    let t = t.as_ptr() as *const std_tuple_int__int__int_;
     return LvalueRef::bind(
-        ((__cpp2rust_element_1(LvalueRef::bind(&(*t).__elements.__base))).as_ptr() as *const i32),
+        (__cpp2rust_element_1(LvalueRef::bind(&(*t).__elements.__base))).as_ptr() as *const i32,
     );
 }
 pub unsafe fn get_5(t: LvalueRef<Const<std_tuple_int__int__int_>>) -> LvalueRef<Const<i32>> {
-    let t = (t.as_ptr() as *const std_tuple_int__int__int_);
+    let t = t.as_ptr() as *const std_tuple_int__int__int_;
     return LvalueRef::bind(
-        ((__cpp2rust_element_2(LvalueRef::bind(&(*t).__elements))).as_ptr() as *const i32),
+        (__cpp2rust_element_2(LvalueRef::bind(&(*t).__elements))).as_ptr() as *const i32,
     );
 }
 pub unsafe fn make_tuple_6(
@@ -229,9 +229,9 @@ pub unsafe fn make_tuple_6(
     values_1: RvalueRef<i32>,
     values_2: RvalueRef<i32>,
 ) -> std_tuple_int__int__int_ {
-    let values_0 = (values_0.as_ptr() as *mut i32);
-    let values_1 = (values_1.as_ptr() as *mut i32);
-    let values_2 = (values_2.as_ptr() as *mut i32);
+    let values_0 = values_0.as_ptr() as *mut i32;
+    let values_1 = values_1.as_ptr() as *mut i32;
+    let values_2 = values_2.as_ptr() as *mut i32;
     return {
         let mut __v: std_tuple_int__int__int_ = ZeroInitialization::zero_init();
         std_tuple_int__int__int_::constructor_3_1(
@@ -247,21 +247,21 @@ pub unsafe fn pr_7(
     t: LvalueRef<Const<std_tuple_int__int__int_>>,
     mut _a1: std_integer_sequence_unsigned_long__0__1__2_,
 ) {
-    let t = (t.as_ptr() as *const std_tuple_int__int__int_);
+    let t = t.as_ptr() as *const std_tuple_int__int__int_;
     {
-        (libc::printf(
+        libc::printf(
             c"%d ".as_ptr() as *const libc::c_char,
-            (*((get_5(LvalueRef::bind(t))).as_ptr() as *const i32)),
-        ));
+            *((get_5(LvalueRef::bind(t))).as_ptr() as *const i32),
+        );
         {
-            (libc::printf(
+            libc::printf(
                 c"%d ".as_ptr() as *const libc::c_char,
-                (*((get_4(LvalueRef::bind(t))).as_ptr() as *const i32)),
-            ));
-            (libc::printf(
+                *((get_4(LvalueRef::bind(t))).as_ptr() as *const i32),
+            );
+            libc::printf(
                 c"%d ".as_ptr() as *const libc::c_char,
-                (*((get_3(LvalueRef::bind(t))).as_ptr() as *const i32)),
-            ))
+                *((get_3(LvalueRef::bind(t))).as_ptr() as *const i32),
+            )
         }
     };
 }
@@ -269,49 +269,47 @@ pub unsafe fn pr_8(
     t: LvalueRef<Const<std_tuple_int__int__int_>>,
     mut _a1: std_integer_sequence_unsigned_long__2__0_,
 ) {
-    let t = (t.as_ptr() as *const std_tuple_int__int__int_);
+    let t = t.as_ptr() as *const std_tuple_int__int__int_;
     {
-        (libc::printf(
+        libc::printf(
             c"%d ".as_ptr() as *const libc::c_char,
-            (*((get_3(LvalueRef::bind(t))).as_ptr() as *const i32)),
-        ));
-        (libc::printf(
+            *((get_3(LvalueRef::bind(t))).as_ptr() as *const i32),
+        );
+        libc::printf(
             c"%d ".as_ptr() as *const libc::c_char,
-            (*((get_5(LvalueRef::bind(t))).as_ptr() as *const i32)),
-        ))
+            *((get_5(LvalueRef::bind(t))).as_ptr() as *const i32),
+        )
     };
 }
 pub unsafe fn pr_9(
     t: LvalueRef<Const<std_tuple_int__int__int_>>,
     mut _a1: std_integer_sequence_unsigned_long__0__1_,
 ) {
-    let t = (t.as_ptr() as *const std_tuple_int__int__int_);
+    let t = t.as_ptr() as *const std_tuple_int__int__int_;
     {
-        (libc::printf(
+        libc::printf(
             c"%d ".as_ptr() as *const libc::c_char,
-            (*((get_5(LvalueRef::bind(t))).as_ptr() as *const i32)),
-        ));
-        (libc::printf(
+            *((get_5(LvalueRef::bind(t))).as_ptr() as *const i32),
+        );
+        libc::printf(
             c"%d ".as_ptr() as *const libc::c_char,
-            (*((get_4(LvalueRef::bind(t))).as_ptr() as *const i32)),
-        ))
+            *((get_4(LvalueRef::bind(t))).as_ptr() as *const i32),
+        )
     };
 }
 pub unsafe fn sum_10(mut _a0: std_integer_sequence_int__0__1__2__3__4_) -> i32 {
-    return ((0) + ((1) + ((2) + ((3) + ((4) + (0))))));
+    return (0) + ((1) + ((2) + ((3) + ((4) + (0)))));
 }
 pub unsafe fn sq_11(
     __return: *mut [i32; 4],
     mut _a0: std_integer_sequence_unsigned_long__0__1__2__3_,
 ) {
-    __return.write(
-        ([
-            (((0_u64 as u64).wrapping_mul((0_u64 as u64))) as i32),
-            (((1_u64 as u64).wrapping_mul((1_u64 as u64))) as i32),
-            (((2_u64 as u64).wrapping_mul((2_u64 as u64))) as i32),
-            (((3_u64 as u64).wrapping_mul((3_u64 as u64))) as i32),
-        ]),
-    );
+    __return.write([
+        ((0_u64 as u64).wrapping_mul(0_u64 as u64)) as i32,
+        ((1_u64 as u64).wrapping_mul(1_u64 as u64)) as i32,
+        ((2_u64 as u64).wrapping_mul(2_u64 as u64)) as i32,
+        ((3_u64 as u64).wrapping_mul(3_u64 as u64)) as i32,
+    ]);
     return;
 }
 pub fn main() {
@@ -325,7 +323,7 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_0: i32 = ZeroInitialization::zero_init());
         temporary!(__tmp_1: i32 = ZeroInitialization::zero_init());
         temporary!(__tmp_2: i32 = ZeroInitialization::zero_init());
-        ({
+        {
             temporary!(__tmp_0 = 1);
             temporary!(__tmp_1 = 2);
             temporary!(__tmp_2 = 3);
@@ -334,7 +332,7 @@ unsafe fn main_0() -> i32 {
                 RvalueRef::bind(&mut __tmp_1),
                 RvalueRef::bind(&mut __tmp_2),
             )
-        })
+        }
     };
     pr_7(
         LvalueRef::bind(&t),
@@ -346,13 +344,13 @@ unsafe fn main_0() -> i32 {
     );
     libc::printf(
         c"%d\n".as_ptr() as *const libc::c_char,
-        (sum_10(<std_integer_sequence_int__0__1__2__3__4_>::default())),
+        sum_10(<std_integer_sequence_int__0__1__2__3__4_>::default()),
     );
-    object!(a, ([i32; 4]), |a| sq_11(
+    object!(a, [i32; 4], |a| sq_11(
         a,
         <std_integer_sequence_unsigned_long__0__1__2__3_>::default(),
     ));
-    libc::printf(c"%d\n".as_ptr() as *const libc::c_char, (a[(3_usize)]));
+    libc::printf(c"%d\n".as_ptr() as *const libc::c_char, a[3_usize]);
     let mut s: std_integer_sequence_unsigned_long__0__1_ =
         <std_integer_sequence_unsigned_long__0__1_>::default();
     pr_9(LvalueRef::bind(&t), s);

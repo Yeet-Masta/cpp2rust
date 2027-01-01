@@ -23,18 +23,18 @@ impl A {
         mut a: i32,
         n: ParameterObject<Vec<libc::c_char>>,
     ) {
-        let n = (n.as_ptr() as *mut Vec<libc::c_char>);
+        let n = n.as_ptr() as *mut Vec<libc::c_char>;
         (&raw mut (*this).a).write(a);
         (&raw mut (*this).name).write((*n).clone());
     }
     pub unsafe fn id(this: LvalueRef<Const<Self>>) -> i32 {
-        let this = (this.as_ptr() as *const A);
+        let this = this.as_ptr() as *const A;
         return (*this).a;
     }
     pub unsafe fn constructor_4(this: *mut Self, _a0: RvalueRef<A>) {
-        let _a0 = (_a0.as_ptr() as *mut A);
+        let _a0 = _a0.as_ptr() as *mut A;
         (&raw mut (*this).a).write((*_a0).a);
-        (&raw mut (*this).name).write(std::mem::replace((&mut (*_a0).name), vec![0]));
+        (&raw mut (*this).name).write(std::mem::replace(&mut (*_a0).name, vec![0]));
     }
 }
 #[repr(C)]
@@ -56,21 +56,21 @@ impl B {
                 x,
                 ParameterObject::bind(temporary!(
                     __tmp_0 = std::slice::from_raw_parts(
-                        (c"B".as_ptr()),
+                        c"B".as_ptr(),
                         (0..).take_while(|&i| *(c"B".as_ptr()).add(i) != 0).count() + 1
                     )
                     .to_vec()
                 )),
             )
         };
-        (&raw mut (*this).b).write(((x) * (2)));
+        (&raw mut (*this).b).write((x) * (2));
     }
     pub unsafe fn id(this: LvalueRef<Const<Self>>) -> i32 {
-        let this = (this.as_ptr() as *const B);
-        return (((A::id(LvalueRef::bind(&raw const (*this).__base))) * (100)) + ((*this).b));
+        let this = this.as_ptr() as *const B;
+        return ((A::id(LvalueRef::bind(&raw const (*this).__base))) * (100)) + ((*this).b);
     }
     pub unsafe fn constructor_4(this: *mut Self, _a0: RvalueRef<B>) {
-        let _a0 = (_a0.as_ptr() as *mut B);
+        let _a0 = _a0.as_ptr() as *mut B;
         A::constructor_4(&raw mut (*this).__base, RvalueRef::bind(&mut (*_a0).__base));
         (&raw mut (*this).b).write((*_a0).b);
     }
@@ -91,11 +91,11 @@ impl C {
         (&raw mut (*this).a).write(3);
     }
     pub unsafe fn both(this: LvalueRef<Const<Self>>) -> i32 {
-        let this = (this.as_ptr() as *const C);
-        return ((((*this).a) * (1000)) + ((*this).__base.__base.a));
+        let this = this.as_ptr() as *const C;
+        return (((*this).a) * (1000)) + ((*this).__base.__base.a);
     }
     pub unsafe fn constructor_4(this: *mut Self, _a0: RvalueRef<C>) {
-        let _a0 = (_a0.as_ptr() as *mut C);
+        let _a0 = _a0.as_ptr() as *mut C;
         B::constructor_4(&raw mut (*this).__base, RvalueRef::bind(&mut (*_a0).__base));
         (&raw mut (*this).a).write((*_a0).a);
     }
@@ -162,11 +162,11 @@ pub struct F {
     pub v: i32,
 }
 pub unsafe fn up_1(mut c: *mut C) -> *mut A {
-    return (base_ptr!(c, __base.__base) as *mut A);
+    return base_ptr!(c, __base.__base) as *mut A;
 }
 pub unsafe fn sum_2(mut p: *const P) -> i32 {
     return if !(p).is_null() {
-        (((*p).x) + ((*p).y))
+        ((*p).x) + ((*p).y)
     } else {
         -1_i32
     };
@@ -181,13 +181,13 @@ pub struct Base_int_ {
 }
 impl Base_int_ {
     pub unsafe fn get(this: LvalueRef<Const<Self>>) -> i32 {
-        let this = (this.as_ptr() as *const Base_int_);
+        let this = this.as_ptr() as *const Base_int_;
         return (*this).v;
     }
     pub unsafe fn twice(this: LvalueRef<Self>) -> i32 {
-        let this = (this.as_ptr() as *mut Base_int_);
-        return ((Base_int_::get(LvalueRef::bind((this).cast_const())))
-            + (Base_int_::get(LvalueRef::bind((this).cast_const()))));
+        let this = this.as_ptr() as *mut Base_int_;
+        return (Base_int_::get(LvalueRef::bind((this).cast_const())))
+            + (Base_int_::get(LvalueRef::bind((this).cast_const())));
     }
 }
 #[repr(C)]
@@ -200,13 +200,13 @@ pub struct Base_double_ {
 }
 impl Base_double_ {
     pub unsafe fn get(this: LvalueRef<Const<Self>>) -> f64 {
-        let this = (this.as_ptr() as *const Base_double_);
+        let this = this.as_ptr() as *const Base_double_;
         return (*this).v;
     }
     pub unsafe fn twice(this: LvalueRef<Self>) -> f64 {
-        let this = (this.as_ptr() as *mut Base_double_);
-        return ((Base_double_::get(LvalueRef::bind((this).cast_const())))
-            + (Base_double_::get(LvalueRef::bind((this).cast_const()))));
+        let this = this.as_ptr() as *mut Base_double_;
+        return (Base_double_::get(LvalueRef::bind((this).cast_const())))
+            + (Base_double_::get(LvalueRef::bind((this).cast_const())));
     }
 }
 #[repr(C)]
@@ -219,8 +219,8 @@ pub struct Der_int_ {
 }
 impl Der_int_ {
     pub unsafe fn thrice(this: LvalueRef<Self>) -> i32 {
-        let this = (this.as_ptr() as *mut Der_int_);
-        return ((Base_int_::twice(LvalueRef::bind(&raw mut (*this).__base))) + ((*this).__base.v));
+        let this = this.as_ptr() as *mut Der_int_;
+        return (Base_int_::twice(LvalueRef::bind(&raw mut (*this).__base))) + ((*this).__base.v);
     }
 }
 #[repr(C)]
@@ -233,9 +233,9 @@ pub struct Der_double_ {
 }
 impl Der_double_ {
     pub unsafe fn thrice(this: LvalueRef<Self>) -> f64 {
-        let this = (this.as_ptr() as *mut Der_double_);
-        return ((Base_double_::twice(LvalueRef::bind(&raw mut (*this).__base)))
-            + ((*this).__base.v));
+        let this = this.as_ptr() as *mut Der_double_;
+        return (Base_double_::twice(LvalueRef::bind(&raw mut (*this).__base)))
+            + ((*this).__base.v);
     }
 }
 pub fn main() {
@@ -248,29 +248,28 @@ unsafe fn main_0() -> i32 {
     object!(c, C::constructor_1());
     libc::printf(
         c"%d %d %d %s\n".as_ptr() as *const libc::c_char,
-        (B::id(LvalueRef::bind(&raw const c.__base))),
-        (C::both(LvalueRef::bind(&raw const c))),
-        (A::id(LvalueRef::bind(&raw const c.__base.__base))),
-        ((c.__base.__base.name).as_ptr()),
+        B::id(LvalueRef::bind(&raw const c.__base)),
+        C::both(LvalueRef::bind(&raw const c)),
+        A::id(LvalueRef::bind(&raw const c.__base.__base)),
+        (c.__base.__base.name).as_ptr(),
     );
-    let mut a: *mut A = up_1((&mut c as *mut C));
+    let mut a: *mut A = up_1(&mut c as *mut C);
     (*a).a = 9;
     {
-        let __s =
-            ::std::slice::from_raw_parts((c"!".as_ptr()), libc::strlen((c"!".as_ptr()))).to_vec();
+        let __s = ::std::slice::from_raw_parts(c"!".as_ptr(), libc::strlen(c"!".as_ptr())).to_vec();
         ((*a).name).append_chars(&__s);
     };
     libc::printf(
         c"%d %d %s %d\n".as_ptr() as *const libc::c_char,
-        (B::id(LvalueRef::bind(&raw const c.__base))),
-        (C::both(LvalueRef::bind(&raw const c))),
-        ((c.__base.__base.name).as_ptr()),
-        ((*(derived_ptr!(a, C, __base.__base) as *mut C)).a),
+        B::id(LvalueRef::bind(&raw const c.__base)),
+        C::both(LvalueRef::bind(&raw const c)),
+        (c.__base.__base.name).as_ptr(),
+        (*(derived_ptr!(a, C, __base.__base) as *mut C)).a,
     );
     let mut n: *mut A = up_1(std::ptr::null_mut());
     libc::printf(
         c"%d\n".as_ptr() as *const libc::c_char,
-        (((n).is_null()) as i32),
+        ((n).is_null()) as i32,
     );
     let mut q: Q = Q {
         __base: P { x: 1, y: 2 },
@@ -287,10 +286,10 @@ unsafe fn main_0() -> i32 {
     };
     libc::printf(
         c"%d %d %d %d\n".as_ptr() as *const libc::c_char,
-        ((q.__base.x) + (q.z)),
-        ((r.__base.y) + (r.z)),
-        (sum_2((&q.__base as *const P))),
-        (((t.__base.x) + (t.z)) + (t.w)),
+        (q.__base.x) + (q.z),
+        (r.__base.y) + (r.z),
+        sum_2(&q.__base as *const P),
+        ((t.__base.x) + (t.z)) + (t.w),
     );
     let mut arr: [Q; 3] = [
         Q {
@@ -316,61 +315,58 @@ unsafe fn main_0() -> i32 {
         ) {
             let e: *mut Q = &mut (*__begin1);
             let p: *mut P = &mut (*e).__base;
-            s += (((*p).x) * ((*p).y));
+            s += ((*p).x) * ((*p).y);
             (*p).x.postfix_inc();
         }
     }
     libc::printf(
         c"%d %d\n".as_ptr() as *const libc::c_char,
-        (s),
-        (arr[(2) as usize].__base.x),
+        s,
+        arr[(2) as usize].__base.x,
     );
-    object!(v, (CxxVector<Q>), |v| Constructor::construct(
-        (v),
-        ((2_usize),)
-    ));
-    (*(v).element((1_usize))).__base.x = 8;
-    (*(v).element((1_usize))).z = 2;
-    let mut pp: *mut P = (&mut (*(v).element((1_usize))).__base as *mut P);
+    object!(v, CxxVector<Q>, |v| Constructor::construct(v, (2_usize,)));
+    (*(v).element(1_usize)).__base.x = 8;
+    (*(v).element(1_usize)).z = 2;
+    let mut pp: *mut P = &mut (*(v).element(1_usize)).__base as *mut P;
     (*pp).y = 3;
     libc::printf(
         c"%d %d\n".as_ptr() as *const libc::c_char,
-        (sum_2((pp).cast_const())),
-        ((*(derived_ptr!(pp, Q, __base) as *mut Q)).z),
+        sum_2((pp).cast_const()),
+        (*(derived_ptr!(pp, Q, __base) as *mut Q)).z,
     );
-    let mut sl: P = (*(v).element((1_usize))).__base;
+    let mut sl: P = (*(v).element(1_usize)).__base;
     sl.x = 100;
     libc::printf(
         c"%d %d\n".as_ptr() as *const libc::c_char,
-        (sl.x),
-        ((*(v).element((1_usize))).__base.x),
+        sl.x,
+        (*(v).element(1_usize)).__base.x,
     );
     let mut f: F = <F>::default();
     f.v = 3;
     let e: *mut Empty = &mut f.__base;
-    libc::printf(c"%d\n".as_ptr() as *const libc::c_char, (f.v));
+    libc::printf(c"%d\n".as_ptr() as *const libc::c_char, f.v);
     let mut d: Der_int_ = <Der_int_>::default();
     d.__base.v = 5;
     libc::printf(
         c"%d\n".as_ptr() as *const libc::c_char,
-        (Der_int_::thrice(LvalueRef::bind(&raw mut d))),
+        Der_int_::thrice(LvalueRef::bind(&raw mut d)),
     );
     let mut dd: Der_double_ = <Der_double_>::default();
     dd.__base.v = 1.5_f64;
     libc::printf(
         c"%.1f\n".as_ptr() as *const libc::c_char,
-        (Der_double_::thrice(LvalueRef::bind(&raw mut dd))),
+        Der_double_::thrice(LvalueRef::bind(&raw mut dd)),
     );
     let mut h: *mut C = {
         let __p: *mut C = Box::leak(Box::new(<C>::zero_init()));
         C::constructor_1(__p);
         __p
     };
-    let mut ha: *mut A = (base_ptr!(h, __base.__base) as *mut A);
+    let mut ha: *mut A = base_ptr!(h, __base.__base) as *mut A;
     (*ha).a = 1;
     libc::printf(
         c"%d\n".as_ptr() as *const libc::c_char,
-        (C::both(LvalueRef::bind(&raw const (*(h).cast_const())))),
+        C::both(LvalueRef::bind(&raw const (*(h).cast_const()))),
     );
     {
         let __p = h;
@@ -383,25 +379,22 @@ unsafe fn main_0() -> i32 {
     let ca: *const A = &cc.__base.__base;
     libc::printf(
         c"%d\n".as_ptr() as *const libc::c_char,
-        (A::id(LvalueRef::bind(&raw const (*ca)))),
+        A::id(LvalueRef::bind(&raw const (*ca))),
     );
     let mut c2: C = c.clone();
     let _dtor_c2 = DestroyGuard::new(&raw mut c2);
     c2.__base.__base.a = 50;
     libc::printf(
         c"%d %d\n".as_ptr() as *const libc::c_char,
-        (c.__base.__base.a),
-        (c2.__base.__base.a),
+        c.__base.__base.a,
+        c2.__base.__base.a,
     );
     assign!(c2 = c);
-    libc::printf(
-        c"%d\n".as_ptr() as *const libc::c_char,
-        (c2.__base.__base.a),
-    );
+    libc::printf(c"%d\n".as_ptr() as *const libc::c_char, c2.__base.__base.a);
     assign!(c2 = RvalueRef(c));
     libc::printf(
         c"%s\n".as_ptr() as *const libc::c_char,
-        ((c2.__base.__base.name).as_ptr()),
+        (c2.__base.__base.name).as_ptr(),
     );
     0
 }

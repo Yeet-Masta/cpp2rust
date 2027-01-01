@@ -15,7 +15,7 @@ pub struct std_default_delete_int_ptrarrarr_ {}
 impl std_default_delete_int_ptrarrarr_ {
     pub fn operator_call_3_int_ptr(this: LvalueRef<Const<Self>>, mut p: Ptr<Ptr<i32>>) {
         let this = this.const_cast();
-        const _: () = assert!((8usize > 0_usize), "sizeof(T) > 0");;
+        const _: () = assert!(8usize > 0_usize, "sizeof(T) > 0");;
         p.delete();
     }
 }
@@ -74,9 +74,9 @@ impl Destructible for std_unique_ptr_int_ptrarrarr__std_default_delete_int_ptrar
     fn destroy(this: LvalueRef<Self>) {
         let this = this.as_pointer();
         if !((field!(field!(this, data_), pointer_).cloned()).is_null()) {
-            ({
+            {
                 std___unique_ptr_data_int_ptrptr__std_default_delete_int_ptrarrarr___true_::__destroy ( LvalueRef::bind(field_ptr!(this , data_) ) , field!(field!(this , data_), pointer_).cloned() , )
-            });
+            };
         }
         field!(field!(this, data_), pointer_).write(Ptr::<Ptr<i32>>::null());
     }
@@ -122,15 +122,13 @@ pub fn fill_2(
 ) {
     let arr = arr.as_pointer();
     let n1 = n1.as_pointer();
-    let n2: Value<i32> = Rc::new(RefCell::new((n1.read())));
-    let pair: Value<Pair> = Rc::new(RefCell::new(
-        ({
-            mkPair_1(
-                LvalueRef::bind((n1).clone()),
-                LvalueRef::bind(n2.as_pointer()),
-            )
-        }),
-    ));
+    let n2: Value<i32> = Rc::new(RefCell::new(n1.read()));
+    let pair: Value<Pair> = Rc::new(RefCell::new({
+        mkPair_1(
+            LvalueRef::bind((n1).clone()),
+            LvalueRef::bind(n2.as_pointer()),
+        )
+    }));
     ({
         std_unique_ptr_int_ptrarrarr__std_default_delete_int_ptrarrarr__::operator_index(
             LvalueRef::bind((arr).clone()),
@@ -157,9 +155,9 @@ pub fn any_3(
     let mut out: bool = false;
     {
         let mut i: i32 = 0;
-        'loop_: while ({ i } < { (n1.read()) }) {
+        'loop_: while { i } < { n1.read() } {
             'for_body: {
-                out = ( out ) || ( ( ( ((( { std_unique_ptr_int_ptrarrarr__std_default_delete_int_ptrarrarr__ :: operator_index ( LvalueRef::bind((arr ).clone()) , ( i as usize ) , ) } ) ).as_pointer().read()) .read() ) == 0 ) ) ;
+                out = ( out ) || (   ( ((  { std_unique_ptr_int_ptrarrarr__std_default_delete_int_ptrarrarr__ :: operator_index ( LvalueRef::bind((arr ).clone()) ,   i as usize   , ) }   ).as_pointer().read()) .read() ) == 0   ) ;
             }
             i.prefix_inc();
         }
@@ -174,21 +172,21 @@ fn main_0() -> i32 {
     let n: Value<i32> = Rc::new(RefCell::new(2));
     object!(
         arr,
-        (std_unique_ptr_int_ptrarrarr__std_default_delete_int_ptrarrarr__),
-        |arr| ({ make_unique_0(arr.clone(), { ((*n.borrow()) as usize) },) })
+        std_unique_ptr_int_ptrarrarr__std_default_delete_int_ptrarrarr__,
+        |arr| ({ make_unique_0(arr.clone(), { (*n.borrow()) as usize },) })
     );
-    ({
+    {
         fill_2(
             LvalueRef::bind(arr.as_pointer()),
             LvalueRef::bind(n.as_pointer()),
         )
-    });
-    return (({
+    };
+    return ({
         any_3(
             LvalueRef::bind(arr.as_pointer()),
             LvalueRef::bind(n.as_pointer()),
         )
-    }) as i32);
+    }) as i32;
 }
 impl MoveAssignable for std_unique_ptr_int_ptrarrarr__std_default_delete_int_ptrarrarr__ {
     fn move_assign(this: LvalueRef<Self>, _: RvalueRef<Self>) -> LvalueRef<Self> {

@@ -12,7 +12,7 @@ impl p1_template_constructor_from_own_type_Probe {
         u: LvalueRef<p1_template_constructor_from_own_type_Probe>,
     ) {
         let u = u.as_pointer();
-        field!(this, value).write((field!(u, value).read() + 1));
+        field!(this, value).write(field!(u, value).read() + 1);
     }
 }
 #[derive(TypeTraits)]
@@ -40,7 +40,7 @@ pub fn test_0() {
             probe.as_pointer()
         ))
     );
-    assert!(({ (*converted.borrow()).value } == 23));
+    assert!({ (*converted.borrow()).value } == 23);
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -61,54 +61,46 @@ pub fn test_1() {
         m,
         p1_implicit_conversion_by_constructor_Meters::constructor_1(5)
     );
-    assert!(({ (*m.borrow()).value } == 5));
+    assert!({ (*m.borrow()).value } == 5);
     let source: Value<(Value<i32>, Value<i32>)> = Rc::new(RefCell::new((
-        Rc::new(RefCell::new((3))),
-        Rc::new(RefCell::new((4))),
+        Rc::new(RefCell::new(3)),
+        Rc::new(RefCell::new(4)),
     )));
     object!(
         copied,
         (
-            (
-                Value<p1_implicit_conversion_by_constructor_Meters>,
-                Value<i64>
-            )
+            Value<p1_implicit_conversion_by_constructor_Meters>,
+            Value<i64>
         ),
         |copied| Constructor::construct(
-            (copied.clone()),
+            copied.clone(),
             ((source.as_pointer()).bind_lvalue_const(),)
         )
     );
-    assert!(
-        ({
-            ({ (*(*copied.borrow()).0.borrow()).value } == 3)
-                && ((*(*copied.borrow()).1.borrow()) == 4_i64)
-        })
-    );
+    assert!({
+        ({ (*(*copied.borrow()).0.borrow()).value } == 3)
+            && ((*(*copied.borrow()).1.borrow()) == 4_i64)
+    });
     object!(
         moved,
         (
-            (
-                Value<p1_implicit_conversion_by_constructor_Meters>,
-                Value<i64>
-            )
+            Value<p1_implicit_conversion_by_constructor_Meters>,
+            Value<i64>
         ),
         |moved| Constructor::construct(
-            (moved.clone()),
+            moved.clone(),
             (((Rc::new(RefCell::new((
-                Rc::new(RefCell::new((6))),
-                Rc::new(RefCell::new((7)))
+                Rc::new(RefCell::new(6)),
+                Rc::new(RefCell::new(7))
             ))))
             .as_pointer())
             .bind_rvalue(),)
         )
     );
-    assert!(
-        ({
-            ({ (*(*moved.borrow()).0.borrow()).value } == 6)
-                && ((*(*moved.borrow()).1.borrow()) == 7_i64)
-        })
-    );
+    assert!({
+        ({ (*(*moved.borrow()).0.borrow()).value } == 6)
+            && ((*(*moved.borrow()).1.borrow()) == 7_i64)
+    });
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -126,28 +118,26 @@ impl p2_explicit_constructor_Celsius {
 }
 pub fn test_2() {
     object!(direct, p2_explicit_constructor_Celsius::constructor_1(3));
-    assert!(({ (*direct.borrow()).degrees } == 3));
+    assert!({ (*direct.borrow()).degrees } == 3);
     object!(cast, p2_explicit_constructor_Celsius::constructor_1(4));
-    assert!(({ (*cast.borrow()).degrees } == 4));
+    assert!({ (*cast.borrow()).degrees } == 4);
     object!(
         converted,
-        ((Value<p2_explicit_constructor_Celsius>, Value<i32>)),
+        (Value<p2_explicit_constructor_Celsius>, Value<i32>),
         |converted| Constructor::construct(
-            (converted.clone()),
+            converted.clone(),
             (((Rc::new(RefCell::new((
-                Rc::new(RefCell::new((5))),
-                Rc::new(RefCell::new((6)))
+                Rc::new(RefCell::new(5)),
+                Rc::new(RefCell::new(6))
             ))))
             .as_pointer())
             .bind_rvalue(),)
         )
     );
-    assert!(
-        ({
-            ({ (*(*converted.borrow()).0.borrow()).degrees } == 5)
-                && ((*(*converted.borrow()).1.borrow()) == 6)
-        })
-    );
+    assert!({
+        ({ (*(*converted.borrow()).0.borrow()).degrees } == 5)
+            && ((*(*converted.borrow()).1.borrow()) == 6)
+    });
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -205,48 +195,50 @@ pub fn test_3() {
             source.as_pointer()
         ))
     );
-    assert!(({ (*direct.borrow()).from } == 1));
-    let mut copied: p2_explicit_constructor_and_conversion_function_Target = ({
+    assert!({ (*direct.borrow()).from } == 1);
+    let mut copied: p2_explicit_constructor_and_conversion_function_Target = {
         p2_explicit_constructor_and_conversion_function_Source::to_p2_explicit_constructor_and_conversion_function_Target ( LvalueRef::bind(source .as_pointer() ) , )
-    });
-    assert!((copied.from == 2));
+    };
+    assert!(copied.from == 2);
 }
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    ({ test_0() });
-    ({ test_1() });
-    ({ test_2() });
-    ({ test_3() });
+    {
+        test_0()
+    };
+    {
+        test_1()
+    };
+    {
+        test_2()
+    };
+    {
+        test_3()
+    };
     return 0;
 }
 impl Constructor<(LvalueRef<Const<i32>>,)> for p1_implicit_conversion_by_constructor_Meters {
     fn construct(__return: Ptr<Self>, __args: (LvalueRef<Const<i32>>,)) {
         let (args,) = __args;
         let args = args.const_cast();
-        p1_implicit_conversion_by_constructor_Meters::constructor_1(
-            __return.clone(),
-            (args.read()),
-        );
+        p1_implicit_conversion_by_constructor_Meters::constructor_1(__return.clone(), args.read());
     }
 }
 impl Constructor<(RvalueRef<i32>,)> for p1_implicit_conversion_by_constructor_Meters {
     fn construct(__return: Ptr<Self>, __args: (RvalueRef<i32>,)) {
         let (args,) = __args;
         let args = args.as_pointer();
-        p1_implicit_conversion_by_constructor_Meters::constructor_1(
-            __return.clone(),
-            (args.read()),
-        );
+        p1_implicit_conversion_by_constructor_Meters::constructor_1(__return.clone(), args.read());
     }
 }
 impl Constructor<(RvalueRef<i32>,)> for p2_explicit_constructor_Celsius {
     fn construct(__return: Ptr<Self>, __args: (RvalueRef<i32>,)) {
         let (args,) = __args;
         let args = args.as_pointer();
-        p2_explicit_constructor_Celsius::constructor_1(__return.clone(), (args.read()));
+        p2_explicit_constructor_Celsius::constructor_1(__return.clone(), args.read());
     }
 }
 pub fn __cpp2rust_init_globals() {}

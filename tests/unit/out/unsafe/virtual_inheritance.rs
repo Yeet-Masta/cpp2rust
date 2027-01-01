@@ -46,8 +46,8 @@ impl A {
             let __p = __this;
             Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
         },
-        f: |__this| unsafe { A::f(LvalueRef::bind((__this.as_ptr() as *const A))) },
-        g: |__this| unsafe { A::g(LvalueRef::bind((__this.as_ptr() as *mut A))) },
+        f: |__this| unsafe { A::f(LvalueRef::bind(__this.as_ptr() as *const A)) },
+        g: |__this| unsafe { A::g(LvalueRef::bind(__this.as_ptr() as *mut A)) },
     };
     pub unsafe fn f_virtual(this: LvalueRef<Const<A>>) -> i32 {
         let __f = (*(this.as_ptr() as *const A)).__vptr.get().f;
@@ -60,15 +60,15 @@ impl A {
 }
 impl A {
     unsafe fn delete_virtual(__p: *mut A) {
-        let __p = (__p as *mut A);
+        let __p = __p as *mut A;
         let __f = (*__p).__vptr.get().__delete;
         __f(__p);
     }
 }
 impl A {
     unsafe fn destroy_virtual(this: LvalueRef<A>) {
-        let __p = (this.as_ptr() as *mut A);
-        let __p = (__p as *mut A);
+        let __p = this.as_ptr() as *mut A;
+        let __p = __p as *mut A;
         let __f = (*__p).__vptr.get().__destroy;
         __f(__p);
     }
@@ -79,33 +79,33 @@ impl A {
         (&raw mut (*this).a).write(a);
         (&raw mut (*this).s).write(
             std::slice::from_raw_parts(
-                (c"s".as_ptr()),
+                c"s".as_ptr(),
                 (0..).take_while(|&i| *(c"s".as_ptr()).add(i) != 0).count() + 1,
             )
             .to_vec(),
         );
-        libc::printf(c"A%d ".as_ptr() as *const libc::c_char, (a));
+        libc::printf(c"A%d ".as_ptr() as *const libc::c_char, a);
     }
     pub unsafe fn constructor_2(this: *mut Self, o: LvalueRef<Const<A>>) {
-        let o = (o.as_ptr() as *const A);
+        let o = o.as_ptr() as *const A;
         (&raw mut (*this).__vptr).write(VPtr::new(&A::__VTABLE_0));
         (&raw mut (*this).a).write((*o).a);
         (&raw mut (*this).s).write(((*o).s).clone());
         libc::printf(c"cA ".as_ptr() as *const libc::c_char);
     }
     pub unsafe fn f(this: LvalueRef<Const<Self>>) -> i32 {
-        let this = (this.as_ptr() as *const A);
+        let this = this.as_ptr() as *const A;
         return (*this).a;
     }
     pub unsafe fn g(this: LvalueRef<Self>) -> i32 {
-        let this = (this.as_ptr() as *mut A);
-        return ((10) * ((*this).a));
+        let this = this.as_ptr() as *mut A;
+        return (10) * ((*this).a);
     }
 }
 impl CopyAssignable for A {
     unsafe fn copy_assign(this: LvalueRef<Self>, o: LvalueRef<Const<A>>) -> LvalueRef<A> {
-        let this = (this.as_ptr() as *mut A);
-        let o = (o.as_ptr() as *const A);
+        let this = this.as_ptr() as *mut A;
+        let o = o.as_ptr() as *const A;
         (*this).a = (*o).a;
         libc::printf(c"=A ".as_ptr() as *const libc::c_char);
         return LvalueRef::bind(&mut (*this));
@@ -113,9 +113,9 @@ impl CopyAssignable for A {
 }
 impl Destructible for A {
     unsafe fn destroy(this: LvalueRef<Self>) {
-        let this = (this.as_ptr() as *mut A);
+        let this = this.as_ptr() as *mut A;
         (&raw mut (*this).__vptr).write(VPtr::new(&A::__VTABLE_0));
-        libc::printf(c"~A%d ".as_ptr() as *const libc::c_char, ((*this).a));
+        libc::printf(c"~A%d ".as_ptr() as *const libc::c_char, (*this).a);
         Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).s));
     }
     unsafe fn delete_object(this: *mut Self) {
@@ -137,7 +137,7 @@ impl B {
     const __VTABLE_0: A_VTable = A_VTable {
         __type: TypeInfo::of::<B>(c"1B"),
         __cast: |__this, __type| unsafe {
-            let __p = (VirtualBase::<A>::owner(__this as *mut _) as *mut B);
+            let __p = VirtualBase::<A>::owner(__this as *mut _) as *mut B;
             if __type == ::std::any::TypeId::of::<()>() {
                 return __p.cast();
             }
@@ -150,45 +150,43 @@ impl B {
             ::core::ptr::null_mut()
         },
         __delete: |__this| unsafe {
-            let __p = (VirtualBase::<A>::owner(__this as *mut _) as *mut B);
+            let __p = VirtualBase::<A>::owner(__this as *mut _) as *mut B;
             Destructible::destroy(ReferenceBinding::bind_lvalue(__p));
             ::std::mem::drop(Box::from_raw(__p));
         },
         __destroy: |__this| unsafe {
-            let __p = (VirtualBase::<A>::owner(__this as *mut _) as *mut B);
+            let __p = VirtualBase::<A>::owner(__this as *mut _) as *mut B;
             Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
         },
         f: |__this| unsafe {
             B::f(LvalueRef::bind(
-                (VirtualBase::<A>::owner((__this.as_ptr() as *const A) as *mut _) as *const B),
+                VirtualBase::<A>::owner((__this.as_ptr() as *const A) as *mut _) as *const B,
             ))
         },
         g: |__this| unsafe {
-            A::g(LvalueRef::bind(
-                (virtual_base_ptr!(
-                    (VirtualBase::<A>::owner((__this.as_ptr() as *mut A) as *mut _) as *mut B),
-                    __vbase_ptr
-                ) as *mut A),
-            ))
+            A::g(LvalueRef::bind(virtual_base_ptr!(
+                VirtualBase::<A>::owner((__this.as_ptr() as *mut A) as *mut _) as *mut B,
+                __vbase_ptr
+            ) as *mut A))
         },
     };
     pub unsafe fn f_virtual(this: LvalueRef<Const<B>>) -> i32 {
         A::f_virtual(LvalueRef::bind(
-            (virtual_base_ptr!((this.as_ptr() as *const B), __vbase_ptr) as *const A),
+            virtual_base_ptr!(this.as_ptr() as *const B, __vbase_ptr) as *const A,
         ))
     }
 }
 impl B {
     unsafe fn delete_virtual(__p: *mut B) {
-        let __p = (virtual_base_ptr!(__p, __vbase_ptr) as *mut A);
+        let __p = virtual_base_ptr!(__p, __vbase_ptr) as *mut A;
         let __f = (*__p).__vptr.get().__delete;
         __f(__p);
     }
 }
 impl B {
     unsafe fn destroy_virtual(this: LvalueRef<B>) {
-        let __p = (this.as_ptr() as *mut B);
-        let __p = (virtual_base_ptr!(__p, __vbase_ptr) as *mut A);
+        let __p = this.as_ptr() as *mut B;
+        let __p = virtual_base_ptr!(__p, __vbase_ptr) as *mut A;
         let __f = (*__p).__vptr.get().__destroy;
         __f(__p);
     }
@@ -211,19 +209,19 @@ impl B {
         (&raw mut (*this).b).write(2);
         libc::printf(
             c"B%d%d ".as_ptr() as *const libc::c_char,
-            ((*(*this).__vbase_ptr).a),
-            (B::f_virtual(LvalueRef::bind((this).cast_const()))),
+            (*(*this).__vbase_ptr).a,
+            B::f_virtual(LvalueRef::bind((this).cast_const())),
         );
     }
     pub unsafe fn f(this: LvalueRef<Const<Self>>) -> i32 {
-        let this = (this.as_ptr() as *const B);
-        return ((100) + ((*this).b));
+        let this = this.as_ptr() as *const B;
+        return (100) + ((*this).b);
     }
     pub unsafe fn constructor_3(this: *mut Self, _a0: LvalueRef<Const<B>>) {
         Self::constructor_3_base(this, true, _a0)
     }
     pub unsafe fn constructor_3_base(this: *mut Self, __complete: bool, _a0: LvalueRef<Const<B>>) {
-        let _a0 = (_a0.as_ptr() as *const B);
+        let _a0 = _a0.as_ptr() as *const B;
         (&raw mut (*this).__vbase_ptr).write(VirtualBase::init(
             &raw mut (*this).__vbase,
             __complete,
@@ -239,12 +237,12 @@ impl B {
 }
 impl Destructible for B {
     unsafe fn destroy(this: LvalueRef<Self>) {
-        let this = (this.as_ptr() as *mut B);
+        let this = this.as_ptr() as *mut B;
         VirtualBase::set_owner((*this).__vbase_ptr, this);
         (&raw mut (*(*this).__vbase_ptr).__vptr).write(VPtr::new(&B::__VTABLE_0));
         libc::printf(
             c"~B%d ".as_ptr() as *const libc::c_char,
-            (B::f_virtual(LvalueRef::bind((this).cast_const()))),
+            B::f_virtual(LvalueRef::bind((this).cast_const())),
         );
         Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).__vbase));
     }
@@ -273,7 +271,7 @@ impl C {
     const __VTABLE_0: A_VTable = A_VTable {
         __type: TypeInfo::of::<C>(c"1C"),
         __cast: |__this, __type| unsafe {
-            let __p = (VirtualBase::<A>::owner(__this as *mut _) as *mut C);
+            let __p = VirtualBase::<A>::owner(__this as *mut _) as *mut C;
             if __type == ::std::any::TypeId::of::<()>() {
                 return __p.cast();
             }
@@ -286,25 +284,23 @@ impl C {
             ::core::ptr::null_mut()
         },
         __delete: |__this| unsafe {
-            let __p = (VirtualBase::<A>::owner(__this as *mut _) as *mut C);
+            let __p = VirtualBase::<A>::owner(__this as *mut _) as *mut C;
             Destructible::destroy(ReferenceBinding::bind_lvalue(__p));
             ::std::mem::drop(Box::from_raw(__p));
         },
         __destroy: |__this| unsafe {
-            let __p = (VirtualBase::<A>::owner(__this as *mut _) as *mut C);
+            let __p = VirtualBase::<A>::owner(__this as *mut _) as *mut C;
             Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
         },
         f: |__this| unsafe {
-            A::f(LvalueRef::bind(
-                (virtual_base_ptr!(
-                    (VirtualBase::<A>::owner((__this.as_ptr() as *const A) as *mut _) as *const C),
-                    __vbase_ptr
-                ) as *const A),
-            ))
+            A::f(LvalueRef::bind(virtual_base_ptr!(
+                VirtualBase::<A>::owner((__this.as_ptr() as *const A) as *mut _) as *const C,
+                __vbase_ptr
+            ) as *const A))
         },
         g: |__this| unsafe {
             C::g(LvalueRef::bind(
-                (VirtualBase::<A>::owner((__this.as_ptr() as *mut A) as *mut _) as *mut C),
+                VirtualBase::<A>::owner((__this.as_ptr() as *mut A) as *mut _) as *mut C,
             ))
         },
     };
@@ -323,11 +319,11 @@ impl C {
             }
             ::core::ptr::null_mut()
         },
-        h: |__this| unsafe { C::h(LvalueRef::bind((__this.as_ptr() as *mut C))) },
+        h: |__this| unsafe { C::h(LvalueRef::bind(__this.as_ptr() as *mut C)) },
     };
     pub unsafe fn g_virtual(this: LvalueRef<C>) -> i32 {
         A::g_virtual(LvalueRef::bind(
-            (virtual_base_ptr!((this.as_ptr() as *mut C), __vbase_ptr) as *mut A),
+            virtual_base_ptr!(this.as_ptr() as *mut C, __vbase_ptr) as *mut A,
         ))
     }
     pub unsafe fn h_virtual(this: LvalueRef<C>) -> i32 {
@@ -337,15 +333,15 @@ impl C {
 }
 impl C {
     unsafe fn delete_virtual(__p: *mut C) {
-        let __p = (virtual_base_ptr!(__p, __vbase_ptr) as *mut A);
+        let __p = virtual_base_ptr!(__p, __vbase_ptr) as *mut A;
         let __f = (*__p).__vptr.get().__delete;
         __f(__p);
     }
 }
 impl C {
     unsafe fn destroy_virtual(this: LvalueRef<C>) {
-        let __p = (this.as_ptr() as *mut C);
-        let __p = (virtual_base_ptr!(__p, __vbase_ptr) as *mut A);
+        let __p = this.as_ptr() as *mut C;
+        let __p = virtual_base_ptr!(__p, __vbase_ptr) as *mut A;
         let __f = (*__p).__vptr.get().__destroy;
         __f(__p);
     }
@@ -369,22 +365,22 @@ impl C {
         (&raw mut (*this).c).write(3);
         libc::printf(
             c"C%d ".as_ptr() as *const libc::c_char,
-            (A::f_virtual(LvalueRef::bind(&raw const (*(*this).__vbase_ptr)))),
+            A::f_virtual(LvalueRef::bind(&raw const (*(*this).__vbase_ptr))),
         );
     }
     pub unsafe fn g(this: LvalueRef<Self>) -> i32 {
-        let this = (this.as_ptr() as *mut C);
-        return (((200) + ((*this).c)) + ((*(*this).__vbase_ptr).a));
+        let this = this.as_ptr() as *mut C;
+        return ((200) + ((*this).c)) + ((*(*this).__vbase_ptr).a);
     }
     pub unsafe fn h(this: LvalueRef<Self>) -> i32 {
-        let this = (this.as_ptr() as *mut C);
+        let this = this.as_ptr() as *mut C;
         return (*this).c;
     }
     pub unsafe fn constructor_3(this: *mut Self, _a0: LvalueRef<Const<C>>) {
         Self::constructor_3_base(this, true, _a0)
     }
     pub unsafe fn constructor_3_base(this: *mut Self, __complete: bool, _a0: LvalueRef<Const<C>>) {
-        let _a0 = (_a0.as_ptr() as *const C);
+        let _a0 = _a0.as_ptr() as *const C;
         (&raw mut (*this).__vbase_ptr).write(VirtualBase::init(
             &raw mut (*this).__vbase,
             __complete,
@@ -401,7 +397,7 @@ impl C {
 }
 impl Destructible for C {
     unsafe fn destroy(this: LvalueRef<Self>) {
-        let this = (this.as_ptr() as *mut C);
+        let this = this.as_ptr() as *mut C;
         VirtualBase::set_owner((*this).__vbase_ptr, this);
         (&raw mut (*(*this).__vbase_ptr).__vptr).write(VPtr::new(&C::__VTABLE_0));
         (&raw mut (*this).__vptr).write(VPtr::new(&C::__VTABLE_1));
@@ -430,7 +426,7 @@ impl D {
     const __VTABLE_0: A_VTable = A_VTable {
         __type: TypeInfo::of::<D>(c"1D"),
         __cast: |__this, __type| unsafe {
-            let __p = (VirtualBase::<A>::owner(__this as *mut _) as *mut D);
+            let __p = VirtualBase::<A>::owner(__this as *mut _) as *mut D;
             if __type == ::std::any::TypeId::of::<()>() {
                 return __p.cast();
             }
@@ -449,35 +445,31 @@ impl D {
             ::core::ptr::null_mut()
         },
         __delete: |__this| unsafe {
-            let __p = (VirtualBase::<A>::owner(__this as *mut _) as *mut D);
+            let __p = VirtualBase::<A>::owner(__this as *mut _) as *mut D;
             Destructible::destroy(ReferenceBinding::bind_lvalue(__p));
             ::std::mem::drop(Box::from_raw(__p));
         },
         __destroy: |__this| unsafe {
-            let __p = (VirtualBase::<A>::owner(__this as *mut _) as *mut D);
+            let __p = VirtualBase::<A>::owner(__this as *mut _) as *mut D;
             Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
         },
         f: |__this| unsafe {
-            B::f(LvalueRef::bind(
-                (base_ptr!(
-                    (VirtualBase::<A>::owner((__this.as_ptr() as *const A) as *mut _) as *const D),
-                    __base
-                ) as *const B),
-            ))
+            B::f(LvalueRef::bind(base_ptr!(
+                VirtualBase::<A>::owner((__this.as_ptr() as *const A) as *mut _) as *const D,
+                __base
+            ) as *const B))
         },
         g: |__this| unsafe {
-            C::g(LvalueRef::bind(
-                (base_ptr!(
-                    (VirtualBase::<A>::owner((__this.as_ptr() as *mut A) as *mut _) as *mut D),
-                    __base_1
-                ) as *mut C),
-            ))
+            C::g(LvalueRef::bind(base_ptr!(
+                VirtualBase::<A>::owner((__this.as_ptr() as *mut A) as *mut _) as *mut D,
+                __base_1
+            ) as *mut C))
         },
     };
     const __VTABLE_1: C_VTable = C_VTable {
         __type: TypeInfo::of::<D>(c"1D"),
         __cast: |__this, __type| unsafe {
-            let __p = (derived_ptr!(__this, D, __base_1) as *mut D);
+            let __p = derived_ptr!(__this, D, __base_1) as *mut D;
             if __type == ::std::any::TypeId::of::<()>() {
                 return __p.cast();
             }
@@ -497,27 +489,27 @@ impl D {
         },
         h: |__this| unsafe {
             D::h(LvalueRef::bind(
-                (derived_ptr!((__this.as_ptr() as *mut C), D, __base_1) as *mut D),
+                derived_ptr!(__this.as_ptr() as *mut C, D, __base_1) as *mut D,
             ))
         },
     };
     pub unsafe fn h_virtual(this: LvalueRef<D>) -> i32 {
         C::h_virtual(LvalueRef::bind(
-            (base_ptr!((this.as_ptr() as *mut D), __base_1) as *mut C),
+            base_ptr!(this.as_ptr() as *mut D, __base_1) as *mut C,
         ))
     }
 }
 impl D {
     unsafe fn delete_virtual(__p: *mut D) {
-        let __p = (virtual_base_ptr!(__p, __vbase_ptr) as *mut A);
+        let __p = virtual_base_ptr!(__p, __vbase_ptr) as *mut A;
         let __f = (*__p).__vptr.get().__delete;
         __f(__p);
     }
 }
 impl D {
     unsafe fn destroy_virtual(this: LvalueRef<D>) {
-        let __p = (this.as_ptr() as *mut D);
-        let __p = (virtual_base_ptr!(__p, __vbase_ptr) as *mut A);
+        let __p = this.as_ptr() as *mut D;
+        let __p = virtual_base_ptr!(__p, __vbase_ptr) as *mut A;
         let __f = (*__p).__vptr.get().__destroy;
         __f(__p);
     }
@@ -545,7 +537,7 @@ impl D {
         (&raw mut (*this).d).write(4);
         libc::printf(
             c"D%d ".as_ptr() as *const libc::c_char,
-            (B::f_virtual(LvalueRef::bind(&raw const (*this).__base))),
+            B::f_virtual(LvalueRef::bind(&raw const (*this).__base)),
         );
     }
     pub unsafe fn constructor_2(this: *mut Self, mut x: i32) {
@@ -570,14 +562,14 @@ impl D {
         (&raw mut (*this).d).write(x);
     }
     pub unsafe fn h(this: LvalueRef<Self>) -> i32 {
-        let this = (this.as_ptr() as *mut D);
-        return (((*this).d) + ((*this).__base.b));
+        let this = this.as_ptr() as *mut D;
+        return ((*this).d) + ((*this).__base.b);
     }
     pub unsafe fn constructor_4(this: *mut Self, _a0: LvalueRef<Const<D>>) {
         Self::constructor_4_base(this, true, _a0)
     }
     pub unsafe fn constructor_4_base(this: *mut Self, __complete: bool, _a0: LvalueRef<Const<D>>) {
-        let _a0 = (_a0.as_ptr() as *const D);
+        let _a0 = _a0.as_ptr() as *const D;
         (&raw mut (*this).__vbase_ptr).write(VirtualBase::init(
             &raw mut (*this).__vbase,
             __complete,
@@ -606,7 +598,7 @@ impl D {
 }
 impl Destructible for D {
     unsafe fn destroy(this: LvalueRef<Self>) {
-        let this = (this.as_ptr() as *mut D);
+        let this = this.as_ptr() as *mut D;
         VirtualBase::set_owner((*this).__vbase_ptr, this);
         (&raw mut (*(*this).__vbase_ptr).__vptr).write(VPtr::new(&D::__VTABLE_0));
         (&raw mut (*this).__base_1.__vptr).write(VPtr::new(&D::__VTABLE_1));
@@ -637,7 +629,7 @@ impl E {
     const __VTABLE_0: A_VTable = A_VTable {
         __type: TypeInfo::of::<E>(c"1E"),
         __cast: |__this, __type| unsafe {
-            let __p = (VirtualBase::<A>::owner(__this as *mut _) as *mut E);
+            let __p = VirtualBase::<A>::owner(__this as *mut _) as *mut E;
             if __type == ::std::any::TypeId::of::<()>() {
                 return __p.cast();
             }
@@ -659,32 +651,30 @@ impl E {
             ::core::ptr::null_mut()
         },
         __delete: |__this| unsafe {
-            let __p = (VirtualBase::<A>::owner(__this as *mut _) as *mut E);
+            let __p = VirtualBase::<A>::owner(__this as *mut _) as *mut E;
             Destructible::destroy(ReferenceBinding::bind_lvalue(__p));
             ::std::mem::drop(Box::from_raw(__p));
         },
         __destroy: |__this| unsafe {
-            let __p = (VirtualBase::<A>::owner(__this as *mut _) as *mut E);
+            let __p = VirtualBase::<A>::owner(__this as *mut _) as *mut E;
             Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
         },
         f: |__this| unsafe {
             E::f(LvalueRef::bind(
-                (VirtualBase::<A>::owner((__this.as_ptr() as *const A) as *mut _) as *const E),
+                VirtualBase::<A>::owner((__this.as_ptr() as *const A) as *mut _) as *const E,
             ))
         },
         g: |__this| unsafe {
-            C::g(LvalueRef::bind(
-                (base_ptr!(
-                    (VirtualBase::<A>::owner((__this.as_ptr() as *mut A) as *mut _) as *mut E),
-                    __base.__base_1
-                ) as *mut C),
-            ))
+            C::g(LvalueRef::bind(base_ptr!(
+                VirtualBase::<A>::owner((__this.as_ptr() as *mut A) as *mut _) as *mut E,
+                __base.__base_1
+            ) as *mut C))
         },
     };
     const __VTABLE_1: C_VTable = C_VTable {
         __type: TypeInfo::of::<E>(c"1E"),
         __cast: |__this, __type| unsafe {
-            let __p = (derived_ptr!(__this, E, __base.__base_1) as *mut E);
+            let __p = derived_ptr!(__this, E, __base.__base_1) as *mut E;
             if __type == ::std::any::TypeId::of::<()>() {
                 return __p.cast();
             }
@@ -707,41 +697,41 @@ impl E {
         },
         h: |__this| unsafe {
             D::h(LvalueRef::bind(
-                (derived_ptr!((__this.as_ptr() as *mut C), D, __base_1) as *mut D),
+                derived_ptr!(__this.as_ptr() as *mut C, D, __base_1) as *mut D,
             ))
         },
     };
     pub unsafe fn f_virtual(this: LvalueRef<Const<E>>) -> i32 {
         A::f_virtual(LvalueRef::bind(
-            (virtual_base_ptr!((this.as_ptr() as *const E), __vbase_ptr) as *const A),
+            virtual_base_ptr!(this.as_ptr() as *const E, __vbase_ptr) as *const A,
         ))
     }
 }
 impl E {
     unsafe fn delete_virtual(__p: *mut E) {
-        let __p = (virtual_base_ptr!(__p, __vbase_ptr) as *mut A);
+        let __p = virtual_base_ptr!(__p, __vbase_ptr) as *mut A;
         let __f = (*__p).__vptr.get().__delete;
         __f(__p);
     }
 }
 impl E {
     unsafe fn destroy_virtual(this: LvalueRef<E>) {
-        let __p = (this.as_ptr() as *mut E);
-        let __p = (virtual_base_ptr!(__p, __vbase_ptr) as *mut A);
+        let __p = this.as_ptr() as *mut E;
+        let __p = virtual_base_ptr!(__p, __vbase_ptr) as *mut A;
         let __f = (*__p).__vptr.get().__destroy;
         __f(__p);
     }
 }
 impl E {
     pub unsafe fn f(this: LvalueRef<Const<Self>>) -> i32 {
-        let this = (this.as_ptr() as *const E);
+        let this = this.as_ptr() as *const E;
         return 1000;
     }
     pub unsafe fn constructor_2(this: *mut Self, _a0: LvalueRef<Const<E>>) {
         Self::constructor_2_base(this, true, _a0)
     }
     pub unsafe fn constructor_2_base(this: *mut Self, __complete: bool, _a0: LvalueRef<Const<E>>) {
-        let _a0 = (_a0.as_ptr() as *const E);
+        let _a0 = _a0.as_ptr() as *const E;
         (&raw mut (*this).__vbase_ptr).write(VirtualBase::init(
             &raw mut (*this).__vbase,
             __complete,
@@ -765,7 +755,7 @@ impl E {
         Self::constructor_3_base(this, true, _a0)
     }
     pub unsafe fn constructor_3_base(this: *mut Self, __complete: bool, _a0: RvalueRef<E>) {
-        let _a0 = (_a0.as_ptr() as *mut E);
+        let _a0 = _a0.as_ptr() as *mut E;
         (&raw mut (*this).__vbase_ptr).write(VirtualBase::init(
             &raw mut (*this).__vbase,
             __complete,
@@ -806,9 +796,9 @@ impl E {
     }
 }
 pub unsafe fn use_1(a: LvalueRef<A>) -> i32 {
-    let a = (a.as_ptr() as *mut A);
-    return ((A::f_virtual(LvalueRef::bind(&raw const (*a))))
-        + (A::g_virtual(LvalueRef::bind(&raw mut (*a)))));
+    let a = a.as_ptr() as *mut A;
+    return (A::f_virtual(LvalueRef::bind(&raw const (*a))))
+        + (A::g_virtual(LvalueRef::bind(&raw mut (*a))));
 }
 pub fn main() {
     unsafe {
@@ -821,8 +811,8 @@ unsafe fn main_0() -> i32 {
         object!(b, B::constructor_1());
         libc::printf(
             c"\n%d %d\n".as_ptr() as *const libc::c_char,
-            ((*b.__vbase_ptr).a),
-            (use_1(LvalueRef::bind(&mut (*b.__vbase_ptr)))),
+            (*b.__vbase_ptr).a,
+            use_1(LvalueRef::bind(&mut (*b.__vbase_ptr))),
         );
     }
     {
@@ -833,17 +823,17 @@ unsafe fn main_0() -> i32 {
         let a: *mut A = &mut (*d.__vbase_ptr);
         libc::printf(
             c"\n%d %d %d %d %d\n".as_ptr() as *const libc::c_char,
-            ((*(*b).__vbase_ptr).a),
-            ((*(*c).__vbase_ptr).a),
-            ((*a).a),
-            (use_1(LvalueRef::bind(&mut (*d.__vbase_ptr)))),
-            (C::h_virtual(LvalueRef::bind(&raw mut (*c)))),
+            (*(*b).__vbase_ptr).a,
+            (*(*c).__vbase_ptr).a,
+            (*a).a,
+            use_1(LvalueRef::bind(&mut (*d.__vbase_ptr))),
+            C::h_virtual(LvalueRef::bind(&raw mut (*c))),
         );
         (*(*b).__vbase_ptr).a = 9;
         libc::printf(
             c"%d %d\n".as_ptr() as *const libc::c_char,
-            ((*(*c).__vbase_ptr).a),
-            (((&mut (*(*c).__vbase_ptr).a as *mut i32) == (&mut (*a).a as *mut i32)) as i32),
+            (*(*c).__vbase_ptr).a,
+            ((&mut (*(*c).__vbase_ptr).a as *mut i32) == (&mut (*a).a as *mut i32)) as i32,
         );
     }
     libc::printf(c"\n".as_ptr() as *const libc::c_char);
@@ -852,38 +842,35 @@ unsafe fn main_0() -> i32 {
         object!(e, D::constructor_4(LvalueRef::bind(&d)));
         libc::printf(
             c"%d %d ".as_ptr() as *const libc::c_char,
-            ((*e.__vbase_ptr).a),
-            (e.d),
+            (*e.__vbase_ptr).a,
+            e.d,
         );
         (*e.__vbase_ptr).a = 1;
         assign!(e = d);
-        libc::printf(
-            c"%d\n".as_ptr() as *const libc::c_char,
-            ((*e.__vbase_ptr).a),
-        );
+        libc::printf(c"%d\n".as_ptr() as *const libc::c_char, (*e.__vbase_ptr).a);
     }
     libc::printf(c"\n".as_ptr() as *const libc::c_char);
     {
-        let mut p: *mut A = (virtual_base_ptr!(
+        let mut p: *mut A = virtual_base_ptr!(
             {
                 let __p: *mut E = Box::leak(Box::new(<E>::zero_init()));
                 E::constructor_1(__p);
                 __p
             },
             __vbase_ptr
-        ) as *mut A);
+        ) as *mut A;
         libc::printf(
             c"\n%d\n".as_ptr() as *const libc::c_char,
-            (use_1(LvalueRef::bind(&mut (*p)))),
+            use_1(LvalueRef::bind(&mut (*p))),
         );
         let mut c: *mut C = {
             let __p = p;
             if __p.is_null() {
                 std::ptr::null_mut()
             } else {
-                let __p = (__p as *mut A);
+                let __p = __p as *mut A;
                 let __f = (*__p).__vptr.get().__cast;
-                (__f(__p, ::std::any::TypeId::of::<C>()) as *mut C)
+                __f(__p, ::std::any::TypeId::of::<C>()) as *mut C
             }
         };
         let mut b: *mut B = {
@@ -891,9 +878,9 @@ unsafe fn main_0() -> i32 {
             if __p.is_null() {
                 std::ptr::null_mut()
             } else {
-                let __p = (virtual_base_ptr!(__p, __vbase_ptr) as *mut A);
+                let __p = virtual_base_ptr!(__p, __vbase_ptr) as *mut A;
                 let __f = (*__p).__vptr.get().__cast;
-                (__f(__p, ::std::any::TypeId::of::<B>()) as *mut B)
+                __f(__p, ::std::any::TypeId::of::<B>()) as *mut B
             }
         };
         let mut e: *mut E = {
@@ -901,21 +888,21 @@ unsafe fn main_0() -> i32 {
             if __p.is_null() {
                 std::ptr::null_mut()
             } else {
-                let __p = (virtual_base_ptr!(__p, __vbase_ptr) as *mut A);
+                let __p = virtual_base_ptr!(__p, __vbase_ptr) as *mut A;
                 let __f = (*__p).__vptr.get().__cast;
-                (__f(__p, ::std::any::TypeId::of::<E>()) as *mut E)
+                __f(__p, ::std::any::TypeId::of::<E>()) as *mut E
             }
         };
         libc::printf(
             c"%d %d %d\n".as_ptr() as *const libc::c_char,
-            ((*c).c),
-            ((*b).b),
-            ((*e).e),
+            (*c).c,
+            (*b).b,
+            (*e).e,
         );
         {
             let __p = p;
             if !__p.is_null() {
-                let __p = (__p as *mut A);
+                let __p = __p as *mut A;
                 let __f = (*__p).__vptr.get().__delete;
                 __f(__p);
             }

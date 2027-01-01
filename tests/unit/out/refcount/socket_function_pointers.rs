@@ -34,8 +34,8 @@ fn main_0() -> i32 {
     let a: Value<libcc2rs::SockaddrUn> = Rc::new(RefCell::new(Default::default()));
     {
         let mut __tmp_0 = { (a.as_pointer()).to_any() };
-        (__tmp_0).memset((0) as u8, (110usize));
-        ((__tmp_0).clone())
+        (__tmp_0).memset((0) as u8, 110usize);
+        (__tmp_0).clone()
     };
     (*a.borrow_mut()).sun_family = 1_u16;
     {
@@ -44,7 +44,7 @@ fn main_0() -> i32 {
             (Ptr::<i8>::from_string_literal(b"/tmp/cpp2rust-pointers.sock")).to_c_u8_bytes();
         __s.push(0);
         (__tmp_1).write_c_bytes(&__s);
-        ((__tmp_1).clone())
+        (__tmp_1).clone()
     };
     match (array_field_ptr!(a.as_pointer(), sun_path))
         .with_c_bytes(|__path| nix::unistd::unlink(__path))
@@ -55,44 +55,35 @@ fn main_0() -> i32 {
             -1
         }
     };
-    let mut s: i32 = libcc2rs::c_socket((1), (libc::SOCK_STREAM), (0));
-    printf!(
-        b"%d\n",
-        ({
-            (*do_bind_0.with(Value::clone).borrow()).call(
-                s,
-                (a.as_pointer()).reinterpret_cast::<libcc2rs::Sockaddr>(),
-                (110usize as libc::socklen_t),
-            )
-        })
-    );
-    printf!(b"%d\n", libcc2rs::c_listen((s), (1)));
-    let mut c: i32 = libcc2rs::c_socket((1), (libc::SOCK_STREAM), (0));
-    printf!(
-        b"%d\n",
-        ({
-            (*do_connect_2.with(Value::clone).borrow()).call(
-                c,
-                (a.as_pointer()).reinterpret_cast::<libcc2rs::Sockaddr>(),
-                (110usize as libc::socklen_t),
-            )
-        })
-    );
+    let mut s: i32 = libcc2rs::c_socket(1, libc::SOCK_STREAM, 0);
+    printf!(b"%d\n", {
+        (*do_bind_0.with(Value::clone).borrow()).call(
+            s,
+            (a.as_pointer()).reinterpret_cast::<libcc2rs::Sockaddr>(),
+            110usize as libc::socklen_t,
+        )
+    });
+    printf!(b"%d\n", libcc2rs::c_listen(s, 1));
+    let mut c: i32 = libcc2rs::c_socket(1, libc::SOCK_STREAM, 0);
+    printf!(b"%d\n", {
+        (*do_connect_2.with(Value::clone).borrow()).call(
+            c,
+            (a.as_pointer()).reinterpret_cast::<libcc2rs::Sockaddr>(),
+            110usize as libc::socklen_t,
+        )
+    });
     let b: Value<libcc2rs::SockaddrUn> = Rc::new(RefCell::new(Default::default()));
-    let n: Value<libc::socklen_t> = Rc::new(RefCell::new((110usize as libc::socklen_t)));
-    printf!(
-        b"%d\n",
-        ({
-            (*do_name_4.with(Value::clone).borrow()).call(
-                s,
-                (b.as_pointer()).reinterpret_cast::<libcc2rs::Sockaddr>(),
-                (n.as_pointer()),
-            )
-        })
-    );
+    let n: Value<libc::socklen_t> = Rc::new(RefCell::new(110usize as libc::socklen_t));
+    printf!(b"%d\n", {
+        (*do_name_4.with(Value::clone).borrow()).call(
+            s,
+            (b.as_pointer()).reinterpret_cast::<libcc2rs::Sockaddr>(),
+            n.as_pointer(),
+        )
+    });
     printf!(b"%s\n", array_field_ptr!(b.as_pointer(), sun_path));
-    FdRegistry::close((c));
-    FdRegistry::close((s));
+    FdRegistry::close(c);
+    FdRegistry::close(s);
     match (array_field_ptr!(a.as_pointer(), sun_path))
         .with_c_bytes(|__path| nix::unistd::unlink(__path))
     {
@@ -109,21 +100,21 @@ pub fn bind_pointer_1(
     mut arg1: Ptr<libcc2rs::Sockaddr>,
     mut arg2: libc::socklen_t,
 ) -> i32 {
-    return libcc2rs::c_bind((arg0), ((arg1).clone()), (arg2));
+    return libcc2rs::c_bind(arg0, (arg1).clone(), arg2);
 }
 pub fn connect_pointer_3(
     mut arg0: i32,
     mut arg1: Ptr<libcc2rs::Sockaddr>,
     mut arg2: libc::socklen_t,
 ) -> i32 {
-    return libcc2rs::c_connect((arg0), ((arg1).clone()), (arg2));
+    return libcc2rs::c_connect(arg0, (arg1).clone(), arg2);
 }
 pub fn getsockname_pointer_5(
     mut arg0: i32,
     mut arg1: Ptr<libcc2rs::Sockaddr>,
     mut arg2: Ptr<libc::socklen_t>,
 ) -> i32 {
-    return libcc2rs::c_getsockname((arg0), ((arg1).clone()), ((arg2).clone()));
+    return libcc2rs::c_getsockname(arg0, (arg1).clone(), (arg2).clone());
 }
 pub fn __cpp2rust_init_globals() {
     let _ = do_bind_0.with(|_| ());

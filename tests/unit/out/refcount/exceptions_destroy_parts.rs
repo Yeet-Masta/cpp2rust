@@ -100,7 +100,7 @@ impl std_default_delete_Mem_ {
     pub fn operator_call(this: LvalueRef<Const<Self>>, mut p: Ptr<Mem>) {
         let this = this.const_cast();
         const _: () = assert!(true, "!is_void<T>::value");;
-        const _: () = assert!((12usize > 0_usize), "sizeof(T) > 0");;
+        const _: () = assert!(12usize > 0_usize, "sizeof(T) > 0");;
         {
             let __p = (p).clone();
             if !__p.is_null() {
@@ -154,12 +154,12 @@ impl Destructible for std_unique_ptr_Mem__std_default_delete_Mem__ {
         let _noexcept = ::libcc2rs::NoExcept::new();
         let this = this.as_pointer();
         if !((field!(field!(this, data_), pointer_).cloned()).is_null()) {
-            ({
+            {
                 std___unique_ptr_data_Mem_ptr__std_default_delete_Mem___true_::__destroy(
                     LvalueRef::bind(field_ptr!(this, data_)),
                     field!(field!(this, data_), pointer_).cloned(),
                 )
-            });
+            };
         }
         field!(field!(this, data_), pointer_).write(Ptr::<Mem>::null());
     }
@@ -287,7 +287,7 @@ impl std_logic_error {
     }
     pub fn what(this: LvalueRef<Const<Self>>) -> Ptr<i8> {
         let this = this.const_cast();
-        return (field_ref!(this, __what).decay());
+        return field_ref!(this, __what).decay();
     }
     pub fn constructor_4(this: Ptr<Self>, _a0: LvalueRef<Const<std_logic_error>>) {
         let _a0 = _a0.const_cast();
@@ -475,14 +475,14 @@ pub struct X {
 impl X {
     pub fn constructor_1(this: Ptr<Self>, mut i: i32) {
         field!(this, i).write(i);
-        if (i == 3) {
+        if i == 3 {
             ::libcc2rs::throw(Ptr::alloc(3), "int", [("i", |__p| Box::new(__p))]);
         }
     }
     pub fn constructor_2(this: Ptr<Self>, o: LvalueRef<Const<X>>) {
         let o = o.const_cast();
-        field!(this, i).write((field!(o, i).read() + 10));
-        if (field!(o, i).read() == 5) {
+        field!(this, i).write(field!(o, i).read() + 10);
+        if field!(o, i).read() == 5 {
             ::libcc2rs::throw(Ptr::alloc(5), "int", [("i", |__p| Box::new(__p))]);
         }
     }
@@ -615,21 +615,22 @@ pub fn g_3(_a0: LvalueRef<Const<X>>, _a1: LvalueRef<Const<X>>) -> i32 {
 pub fn t_4(f: FnPtr<fn()>) {
     let f: Value<FnPtr<fn()>> = Rc::new(RefCell::new(f));
     match ::libcc2rs::catch::<()>(&["i", "St9exception"], || {
-        ({ (*f.borrow()).call() });
+        {
+            (*f.borrow()).call()
+        };
         printf!(b"ok\n");
         ::libcc2rs::Flow::Next
     }) {
         Ok(::libcc2rs::Flow::Next) => {}
         Err(__caught) => {
             if let Some(__thrown) = __caught.get::<Ptr<i32>>("i") {
-                let mut i: i32 = (__thrown.read());
+                let mut i: i32 = __thrown.read();
                 printf!(b"| %d\n", i);
             } else if let Some(__thrown) = __caught.get::<Ptr<std_exception>>("St9exception") {
                 let e: Ptr<std_exception> = (__thrown).clone();
-                printf!(
-                    b"| %s\n",
-                    ({ std_exception::what_virtual(LvalueRef::bind((e).clone()),) })
-                );
+                printf!(b"| %s\n", {
+                    std_exception::what_virtual(LvalueRef::bind((e).clone()))
+                });
             } else {
                 unreachable!()
             }
@@ -640,21 +641,22 @@ pub fn t_4(f: FnPtr<fn()>) {
 pub fn t_5(f: FnPtr<fn()>) {
     let f: Value<FnPtr<fn()>> = Rc::new(RefCell::new(f));
     match ::libcc2rs::catch::<()>(&["i", "St9exception"], || {
-        ({ (*f.borrow()).call() });
+        {
+            (*f.borrow()).call()
+        };
         printf!(b"ok\n");
         ::libcc2rs::Flow::Next
     }) {
         Ok(::libcc2rs::Flow::Next) => {}
         Err(__caught) => {
             if let Some(__thrown) = __caught.get::<Ptr<i32>>("i") {
-                let mut i: i32 = (__thrown.read());
+                let mut i: i32 = __thrown.read();
                 printf!(b"| %d\n", i);
             } else if let Some(__thrown) = __caught.get::<Ptr<std_exception>>("St9exception") {
                 let e: Ptr<std_exception> = (__thrown).clone();
-                printf!(
-                    b"| %s\n",
-                    ({ std_exception::what_virtual(LvalueRef::bind((e).clone()),) })
-                );
+                printf!(b"| %s\n", {
+                    std_exception::what_virtual(LvalueRef::bind((e).clone()))
+                });
             } else {
                 unreachable!()
             }
@@ -665,21 +667,22 @@ pub fn t_5(f: FnPtr<fn()>) {
 pub fn t_6(f: FnPtr<fn()>) {
     let f: Value<FnPtr<fn()>> = Rc::new(RefCell::new(f));
     match ::libcc2rs::catch::<()>(&["i", "St9exception"], || {
-        ({ (*f.borrow()).call() });
+        {
+            (*f.borrow()).call()
+        };
         printf!(b"ok\n");
         ::libcc2rs::Flow::Next
     }) {
         Ok(::libcc2rs::Flow::Next) => {}
         Err(__caught) => {
             if let Some(__thrown) = __caught.get::<Ptr<i32>>("i") {
-                let mut i: i32 = (__thrown.read());
+                let mut i: i32 = __thrown.read();
                 printf!(b"| %d\n", i);
             } else if let Some(__thrown) = __caught.get::<Ptr<std_exception>>("St9exception") {
                 let e: Ptr<std_exception> = (__thrown).clone();
-                printf!(
-                    b"| %s\n",
-                    ({ std_exception::what_virtual(LvalueRef::bind((e).clone()),) })
-                );
+                printf!(b"| %s\n", {
+                    std_exception::what_virtual(LvalueRef::bind((e).clone()))
+                });
             } else {
                 unreachable!()
             }
@@ -690,21 +693,22 @@ pub fn t_6(f: FnPtr<fn()>) {
 pub fn t_7(f: FnPtr<fn()>) {
     let f: Value<FnPtr<fn()>> = Rc::new(RefCell::new(f));
     match ::libcc2rs::catch::<()>(&["i", "St9exception"], || {
-        ({ (*f.borrow()).call() });
+        {
+            (*f.borrow()).call()
+        };
         printf!(b"ok\n");
         ::libcc2rs::Flow::Next
     }) {
         Ok(::libcc2rs::Flow::Next) => {}
         Err(__caught) => {
             if let Some(__thrown) = __caught.get::<Ptr<i32>>("i") {
-                let mut i: i32 = (__thrown.read());
+                let mut i: i32 = __thrown.read();
                 printf!(b"| %d\n", i);
             } else if let Some(__thrown) = __caught.get::<Ptr<std_exception>>("St9exception") {
                 let e: Ptr<std_exception> = (__thrown).clone();
-                printf!(
-                    b"| %s\n",
-                    ({ std_exception::what_virtual(LvalueRef::bind((e).clone()),) })
-                );
+                printf!(b"| %s\n", {
+                    std_exception::what_virtual(LvalueRef::bind((e).clone()))
+                });
             } else {
                 unreachable!()
             }
@@ -715,21 +719,22 @@ pub fn t_7(f: FnPtr<fn()>) {
 pub fn t_8(f: FnPtr<fn()>) {
     let f: Value<FnPtr<fn()>> = Rc::new(RefCell::new(f));
     match ::libcc2rs::catch::<()>(&["i", "St9exception"], || {
-        ({ (*f.borrow()).call() });
+        {
+            (*f.borrow()).call()
+        };
         printf!(b"ok\n");
         ::libcc2rs::Flow::Next
     }) {
         Ok(::libcc2rs::Flow::Next) => {}
         Err(__caught) => {
             if let Some(__thrown) = __caught.get::<Ptr<i32>>("i") {
-                let mut i: i32 = (__thrown.read());
+                let mut i: i32 = __thrown.read();
                 printf!(b"| %d\n", i);
             } else if let Some(__thrown) = __caught.get::<Ptr<std_exception>>("St9exception") {
                 let e: Ptr<std_exception> = (__thrown).clone();
-                printf!(
-                    b"| %s\n",
-                    ({ std_exception::what_virtual(LvalueRef::bind((e).clone()),) })
-                );
+                printf!(b"| %s\n", {
+                    std_exception::what_virtual(LvalueRef::bind((e).clone()))
+                });
             } else {
                 unreachable!()
             }
@@ -740,21 +745,22 @@ pub fn t_8(f: FnPtr<fn()>) {
 pub fn t_9(f: FnPtr<fn()>) {
     let f: Value<FnPtr<fn()>> = Rc::new(RefCell::new(f));
     match ::libcc2rs::catch::<()>(&["i", "St9exception"], || {
-        ({ (*f.borrow()).call() });
+        {
+            (*f.borrow()).call()
+        };
         printf!(b"ok\n");
         ::libcc2rs::Flow::Next
     }) {
         Ok(::libcc2rs::Flow::Next) => {}
         Err(__caught) => {
             if let Some(__thrown) = __caught.get::<Ptr<i32>>("i") {
-                let mut i: i32 = (__thrown.read());
+                let mut i: i32 = __thrown.read();
                 printf!(b"| %d\n", i);
             } else if let Some(__thrown) = __caught.get::<Ptr<std_exception>>("St9exception") {
                 let e: Ptr<std_exception> = (__thrown).clone();
-                printf!(
-                    b"| %s\n",
-                    ({ std_exception::what_virtual(LvalueRef::bind((e).clone()),) })
-                );
+                printf!(b"| %s\n", {
+                    std_exception::what_virtual(LvalueRef::bind((e).clone()))
+                });
             } else {
                 unreachable!()
             }
@@ -765,21 +771,22 @@ pub fn t_9(f: FnPtr<fn()>) {
 pub fn t_10(f: FnPtr<fn()>) {
     let f: Value<FnPtr<fn()>> = Rc::new(RefCell::new(f));
     match ::libcc2rs::catch::<()>(&["i", "St9exception"], || {
-        ({ (*f.borrow()).call() });
+        {
+            (*f.borrow()).call()
+        };
         printf!(b"ok\n");
         ::libcc2rs::Flow::Next
     }) {
         Ok(::libcc2rs::Flow::Next) => {}
         Err(__caught) => {
             if let Some(__thrown) = __caught.get::<Ptr<i32>>("i") {
-                let mut i: i32 = (__thrown.read());
+                let mut i: i32 = __thrown.read();
                 printf!(b"| %d\n", i);
             } else if let Some(__thrown) = __caught.get::<Ptr<std_exception>>("St9exception") {
                 let e: Ptr<std_exception> = (__thrown).clone();
-                printf!(
-                    b"| %s\n",
-                    ({ std_exception::what_virtual(LvalueRef::bind((e).clone()),) })
-                );
+                printf!(b"| %s\n", {
+                    std_exception::what_virtual(LvalueRef::bind((e).clone()))
+                });
             } else {
                 unreachable!()
             }
@@ -790,21 +797,22 @@ pub fn t_10(f: FnPtr<fn()>) {
 pub fn t_11(f: FnPtr<fn()>) {
     let f: Value<FnPtr<fn()>> = Rc::new(RefCell::new(f));
     match ::libcc2rs::catch::<()>(&["i", "St9exception"], || {
-        ({ (*f.borrow()).call() });
+        {
+            (*f.borrow()).call()
+        };
         printf!(b"ok\n");
         ::libcc2rs::Flow::Next
     }) {
         Ok(::libcc2rs::Flow::Next) => {}
         Err(__caught) => {
             if let Some(__thrown) = __caught.get::<Ptr<i32>>("i") {
-                let mut i: i32 = (__thrown.read());
+                let mut i: i32 = __thrown.read();
                 printf!(b"| %d\n", i);
             } else if let Some(__thrown) = __caught.get::<Ptr<std_exception>>("St9exception") {
                 let e: Ptr<std_exception> = (__thrown).clone();
-                printf!(
-                    b"| %s\n",
-                    ({ std_exception::what_virtual(LvalueRef::bind((e).clone()),) })
-                );
+                printf!(b"| %s\n", {
+                    std_exception::what_virtual(LvalueRef::bind((e).clone()))
+                });
             } else {
                 unreachable!()
             }
@@ -815,21 +823,22 @@ pub fn t_11(f: FnPtr<fn()>) {
 pub fn t_12(f: FnPtr<fn()>) {
     let f: Value<FnPtr<fn()>> = Rc::new(RefCell::new(f));
     match ::libcc2rs::catch::<()>(&["i", "St9exception"], || {
-        ({ (*f.borrow()).call() });
+        {
+            (*f.borrow()).call()
+        };
         printf!(b"ok\n");
         ::libcc2rs::Flow::Next
     }) {
         Ok(::libcc2rs::Flow::Next) => {}
         Err(__caught) => {
             if let Some(__thrown) = __caught.get::<Ptr<i32>>("i") {
-                let mut i: i32 = (__thrown.read());
+                let mut i: i32 = __thrown.read();
                 printf!(b"| %d\n", i);
             } else if let Some(__thrown) = __caught.get::<Ptr<std_exception>>("St9exception") {
                 let e: Ptr<std_exception> = (__thrown).clone();
-                printf!(
-                    b"| %s\n",
-                    ({ std_exception::what_virtual(LvalueRef::bind((e).clone()),) })
-                );
+                printf!(b"| %s\n", {
+                    std_exception::what_virtual(LvalueRef::bind((e).clone()))
+                });
             } else {
                 unreachable!()
             }
@@ -840,21 +849,22 @@ pub fn t_12(f: FnPtr<fn()>) {
 pub fn t_13(f: FnPtr<fn()>) {
     let f: Value<FnPtr<fn()>> = Rc::new(RefCell::new(f));
     match ::libcc2rs::catch::<()>(&["i", "St9exception"], || {
-        ({ (*f.borrow()).call() });
+        {
+            (*f.borrow()).call()
+        };
         printf!(b"ok\n");
         ::libcc2rs::Flow::Next
     }) {
         Ok(::libcc2rs::Flow::Next) => {}
         Err(__caught) => {
             if let Some(__thrown) = __caught.get::<Ptr<i32>>("i") {
-                let mut i: i32 = (__thrown.read());
+                let mut i: i32 = __thrown.read();
                 printf!(b"| %d\n", i);
             } else if let Some(__thrown) = __caught.get::<Ptr<std_exception>>("St9exception") {
                 let e: Ptr<std_exception> = (__thrown).clone();
-                printf!(
-                    b"| %s\n",
-                    ({ std_exception::what_virtual(LvalueRef::bind((e).clone()),) })
-                );
+                printf!(b"| %s\n", {
+                    std_exception::what_virtual(LvalueRef::bind((e).clone()))
+                });
             } else {
                 unreachable!()
             }
@@ -865,21 +875,22 @@ pub fn t_13(f: FnPtr<fn()>) {
 pub fn t_14(f: FnPtr<fn()>) {
     let f: Value<FnPtr<fn()>> = Rc::new(RefCell::new(f));
     match ::libcc2rs::catch::<()>(&["i", "St9exception"], || {
-        ({ (*f.borrow()).call() });
+        {
+            (*f.borrow()).call()
+        };
         printf!(b"ok\n");
         ::libcc2rs::Flow::Next
     }) {
         Ok(::libcc2rs::Flow::Next) => {}
         Err(__caught) => {
             if let Some(__thrown) = __caught.get::<Ptr<i32>>("i") {
-                let mut i: i32 = (__thrown.read());
+                let mut i: i32 = __thrown.read();
                 printf!(b"| %d\n", i);
             } else if let Some(__thrown) = __caught.get::<Ptr<std_exception>>("St9exception") {
                 let e: Ptr<std_exception> = (__thrown).clone();
-                printf!(
-                    b"| %s\n",
-                    ({ std_exception::what_virtual(LvalueRef::bind((e).clone()),) })
-                );
+                printf!(b"| %s\n", {
+                    std_exception::what_virtual(LvalueRef::bind((e).clone()))
+                });
             } else {
                 unreachable!()
             }
@@ -890,21 +901,22 @@ pub fn t_14(f: FnPtr<fn()>) {
 pub fn t_15(f: FnPtr<fn()>) {
     let f: Value<FnPtr<fn()>> = Rc::new(RefCell::new(f));
     match ::libcc2rs::catch::<()>(&["i", "St9exception"], || {
-        ({ (*f.borrow()).call() });
+        {
+            (*f.borrow()).call()
+        };
         printf!(b"ok\n");
         ::libcc2rs::Flow::Next
     }) {
         Ok(::libcc2rs::Flow::Next) => {}
         Err(__caught) => {
             if let Some(__thrown) = __caught.get::<Ptr<i32>>("i") {
-                let mut i: i32 = (__thrown.read());
+                let mut i: i32 = __thrown.read();
                 printf!(b"| %d\n", i);
             } else if let Some(__thrown) = __caught.get::<Ptr<std_exception>>("St9exception") {
                 let e: Ptr<std_exception> = (__thrown).clone();
-                printf!(
-                    b"| %s\n",
-                    ({ std_exception::what_virtual(LvalueRef::bind((e).clone()),) })
-                );
+                printf!(b"| %s\n", {
+                    std_exception::what_virtual(LvalueRef::bind((e).clone()))
+                });
             } else {
                 unreachable!()
             }
@@ -915,21 +927,22 @@ pub fn t_15(f: FnPtr<fn()>) {
 pub fn t_16(f: FnPtr<fn()>) {
     let f: Value<FnPtr<fn()>> = Rc::new(RefCell::new(f));
     match ::libcc2rs::catch::<()>(&["i", "St9exception"], || {
-        ({ (*f.borrow()).call() });
+        {
+            (*f.borrow()).call()
+        };
         printf!(b"ok\n");
         ::libcc2rs::Flow::Next
     }) {
         Ok(::libcc2rs::Flow::Next) => {}
         Err(__caught) => {
             if let Some(__thrown) = __caught.get::<Ptr<i32>>("i") {
-                let mut i: i32 = (__thrown.read());
+                let mut i: i32 = __thrown.read();
                 printf!(b"| %d\n", i);
             } else if let Some(__thrown) = __caught.get::<Ptr<std_exception>>("St9exception") {
                 let e: Ptr<std_exception> = (__thrown).clone();
-                printf!(
-                    b"| %s\n",
-                    ({ std_exception::what_virtual(LvalueRef::bind((e).clone()),) })
-                );
+                printf!(b"| %s\n", {
+                    std_exception::what_virtual(LvalueRef::bind((e).clone()))
+                });
             } else {
                 unreachable!()
             }
@@ -940,21 +953,22 @@ pub fn t_16(f: FnPtr<fn()>) {
 pub fn t_17(f: FnPtr<fn()>) {
     let f: Value<FnPtr<fn()>> = Rc::new(RefCell::new(f));
     match ::libcc2rs::catch::<()>(&["i", "St9exception"], || {
-        ({ (*f.borrow()).call() });
+        {
+            (*f.borrow()).call()
+        };
         printf!(b"ok\n");
         ::libcc2rs::Flow::Next
     }) {
         Ok(::libcc2rs::Flow::Next) => {}
         Err(__caught) => {
             if let Some(__thrown) = __caught.get::<Ptr<i32>>("i") {
-                let mut i: i32 = (__thrown.read());
+                let mut i: i32 = __thrown.read();
                 printf!(b"| %d\n", i);
             } else if let Some(__thrown) = __caught.get::<Ptr<std_exception>>("St9exception") {
                 let e: Ptr<std_exception> = (__thrown).clone();
-                printf!(
-                    b"| %s\n",
-                    ({ std_exception::what_virtual(LvalueRef::bind((e).clone()),) })
-                );
+                printf!(b"| %s\n", {
+                    std_exception::what_virtual(LvalueRef::bind((e).clone()))
+                });
             } else {
                 unreachable!()
             }
@@ -965,21 +979,22 @@ pub fn t_17(f: FnPtr<fn()>) {
 pub fn t_18(f: FnPtr<fn()>) {
     let f: Value<FnPtr<fn()>> = Rc::new(RefCell::new(f));
     match ::libcc2rs::catch::<()>(&["i", "St9exception"], || {
-        ({ (*f.borrow()).call() });
+        {
+            (*f.borrow()).call()
+        };
         printf!(b"ok\n");
         ::libcc2rs::Flow::Next
     }) {
         Ok(::libcc2rs::Flow::Next) => {}
         Err(__caught) => {
             if let Some(__thrown) = __caught.get::<Ptr<i32>>("i") {
-                let mut i: i32 = (__thrown.read());
+                let mut i: i32 = __thrown.read();
                 printf!(b"| %d\n", i);
             } else if let Some(__thrown) = __caught.get::<Ptr<std_exception>>("St9exception") {
                 let e: Ptr<std_exception> = (__thrown).clone();
-                printf!(
-                    b"| %s\n",
-                    ({ std_exception::what_virtual(LvalueRef::bind((e).clone()),) })
-                );
+                printf!(b"| %s\n", {
+                    std_exception::what_virtual(LvalueRef::bind((e).clone()))
+                });
             } else {
                 unreachable!()
             }
@@ -1115,7 +1130,7 @@ impl Destructible for Dt {
             }
         });
         object!(l, X::constructor_1(7));
-        if (field!(field!(this, q), i).read() == 8) {
+        if field!(field!(this, q), i).read() == 8 {
             return;
         }
     }
@@ -1227,7 +1242,7 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    ({
+    {
         t_4(FnPtr::<fn()>::new(|| {
             let a: Value<Box<[X]>> = Rc::new(RefCell::new(
                 (0..3).map(|_| ZeroInitialization::zero_init()).collect(),
@@ -1248,8 +1263,8 @@ fn main_0() -> i32 {
             };
             let _dtor_a = DestroyGuard::new(&a);
         }))
-    });
-    ({
+    };
+    {
         t_5(FnPtr::<fn()>::new(|| {
             let a: Value<Box<[Box<[X]>]>> = Rc::new(RefCell::new(
                 (0..2)
@@ -1296,10 +1311,10 @@ fn main_0() -> i32 {
             };
             let _dtor_a = DestroyGuard::new(&a);
         }))
-    });
-    ({
+    };
+    {
         t_6(FnPtr::<fn()>::new(|| {
-            object!(a, (Ag), |a| {
+            object!(a, Ag, |a| {
                 X::constructor_1(field_ptr!(a.clone(), a), 1);
                 let _unwind = ::libcc2rs::UnwindGuard::new({
                     let __field = field_ptr!(a.clone(), a);
@@ -1316,10 +1331,10 @@ fn main_0() -> i32 {
                 });
             });
         }))
-    });
-    ({
+    };
+    {
         t_7(FnPtr::<fn()>::new(|| {
-            object!(a, (Ag2), |a| {
+            object!(a, Ag2, |a| {
                 {
                     let mut _elements = ::libcc2rs::ElementsGuard::new({
                         let __first = field_ptr!(a.clone(), x).decay().offset(0);
@@ -1355,10 +1370,10 @@ fn main_0() -> i32 {
                 });
             });
         }))
-    });
-    ({
+    };
+    {
         t_8(FnPtr::<fn()>::new(|| {
-            object!(a, (Ag2), |a| {
+            object!(a, Ag2, |a| {
                 {
                     let mut _elements = ::libcc2rs::ElementsGuard::new({
                         let __first = field_ptr!(a.clone(), x).decay().offset(0);
@@ -1394,40 +1409,40 @@ fn main_0() -> i32 {
                 });
             });
         }))
-    });
-    ({
+    };
+    {
         t_9(FnPtr::<fn()>::new(|| {
             {
                 temporary!(__tmp_4: Value<X > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                 temporary!(__tmp_5: Value<X > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-                ({
+                {
                     temporary!(__tmp_4, X::constructor_1(__tmp_4.as_pointer(), 1));
                     temporary!(__tmp_5, X::constructor_1(__tmp_5.as_pointer(), 2));
                     f_2(
                         ParameterObject::bind(__tmp_4.as_pointer()),
                         ParameterObject::bind(__tmp_5.as_pointer()),
                     )
-                })
+                }
             };
         }))
-    });
-    ({
+    };
+    {
         t_10(FnPtr::<fn()>::new(|| {
             {
                 temporary!(__tmp_6: Value<X > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                 temporary!(__tmp_7: Value<X > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-                ({
+                {
                     temporary!(__tmp_6, X::constructor_1(__tmp_6.as_pointer(), 1));
                     temporary!(__tmp_7, X::constructor_1(__tmp_7.as_pointer(), 3));
                     g_3(
                         LvalueRef::bind(__tmp_6.as_pointer()),
                         LvalueRef::bind(__tmp_7.as_pointer()),
                     )
-                })
+                }
             };
         }))
-    });
-    ({
+    };
+    {
         t_11(FnPtr::<fn()>::new(|| {
             object!(x, X::constructor_1(5));
             let y: Value<Box<[X]>> = Rc::new(RefCell::new(
@@ -1450,23 +1465,23 @@ fn main_0() -> i32 {
             };
             let _dtor_y = DestroyGuard::new(&y);
         }))
-    });
-    ({
+    };
+    {
         t_12(FnPtr::<fn()>::new(|| {
             object!(m, Mem::constructor_1());
         }))
-    });
-    ({
+    };
+    {
         t_13(FnPtr::<fn()>::new(|| {
             object!(d, Dt::constructor_1());
         }))
-    });
-    ({
+    };
+    {
         t_14(FnPtr::<fn()>::new(|| {
             object!(d, Dm::constructor_1());
         }))
-    });
-    ({
+    };
+    {
         t_15(FnPtr::<fn()>::new(|| {
             let mut p: Ptr<X> = Ptr::alloc_array({
                 let __v: Value<Box<[X]>> = Rc::new(RefCell::new(
@@ -1502,18 +1517,20 @@ fn main_0() -> i32 {
                 }
             };
         }))
-    });
-    ({
+    };
+    {
         t_16(FnPtr::<fn()>::new(|| {
-            object!(p, (std_unique_ptr_Mem__std_default_delete_Mem__), |p| ({
+            object!(p, std_unique_ptr_Mem__std_default_delete_Mem__, |p| ({
                 make_unique_0(p.clone())
             }));
         }))
-    });
-    ({
+    };
+    {
         t_17(FnPtr::<fn()>::new(|| {
-            object!(v, (CxxVector<X>), |v| CxxVector::construct((v.clone()), ()));
-            ({ throwing_vector_reserve_19(LvalueRef::bind(v.as_pointer()), 4_usize) });
+            object!(v, CxxVector<X>, |v| CxxVector::construct(v.clone(), ()));
+            {
+                throwing_vector_reserve_19(LvalueRef::bind(v.as_pointer()), 4_usize)
+            };
             CxxVector::emplace_back(
                 (v.as_pointer()).bind_lvalue(),
                 (<RvalueRef<i32>>::bind(
@@ -1533,8 +1550,8 @@ fn main_0() -> i32 {
                 ),),
             );
         }))
-    });
-    ({
+    };
+    {
         t_18({
             FnPtr::<fn()>::new(|| {
                 object!(x, X::constructor_1(5));
@@ -1553,10 +1570,10 @@ fn main_0() -> i32 {
                     }
                 )));
                 let _dtor_l = DestroyGuard::new(&l);
-                printf!(b"%d", ({ (*l.borrow()).call() }));
+                printf!(b"%d", { (*l.borrow()).call() });
             })
         })
-    });
+    };
     return 0;
 }
 pub fn throwing___throw_length_error_20(mut what: Ptr<i8>) {
@@ -1581,9 +1598,11 @@ pub fn throwing___throw_length_error_20(mut what: Ptr<i8>) {
 pub fn throwing_vector_reserve_19(self_: LvalueRef<CxxVector<X>>, mut n: usize) {
     let self_ = self_.as_pointer();
     if ({ n } > { (*self_.upgrade().deref()).max_size() }) {
-        ({ throwing___throw_length_error_20(Ptr::<i8>::from_string_literal(b"vector::reserve")) });
+        {
+            throwing___throw_length_error_20(Ptr::<i8>::from_string_literal(b"vector::reserve"))
+        };
     }
-    CxxVector::reserve(((self_).clone()).bind_lvalue(), (n));
+    CxxVector::reserve(((self_).clone()).bind_lvalue(), n);
 }
 pub struct OrphanRuleMarker;
 impl Cpp17EmplaceConstructible<CxxAllocator<Self>, (RvalueRef<i32>,), OrphanRuleMarker> for X {
@@ -1597,7 +1616,7 @@ impl Cpp17EmplaceConstructible<CxxAllocator<Self>, (RvalueRef<i32>,), OrphanRule
         let args = args.as_pointer();
         &({
             let __p = ((p).to_any()).reinterpret_cast::<Self>();
-            X::constructor_1(__p.clone(), (args.read()));
+            X::constructor_1(__p.clone(), args.read());
             __p
         });
     }

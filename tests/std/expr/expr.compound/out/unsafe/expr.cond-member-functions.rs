@@ -49,14 +49,14 @@ pub unsafe fn test_0() {
     obj.own = 3;
     let mut choose_base: bool = true;
     assert!(
-        ((*(&mut obj as *mut p7_4_base_and_derived_pointer_to_member_InheritsValue)
+        (*(&mut obj as *mut p7_4_base_and_derived_pointer_to_member_InheritsValue)
             .wrapping_byte_offset(
                 (if choose_base {
                     (base_pm).convert(
-                        ((::std::mem::offset_of!(
+                        (::std::mem::offset_of!(
                             p7_4_base_and_derived_pointer_to_member_InheritsValue,
                             __base_1
-                        )) as isize),
+                        )) as isize,
                     )
                 } else {
                     derived_pm
@@ -64,18 +64,18 @@ pub unsafe fn test_0() {
                 .offset()
             )
             .cast::<i32>())
-            == (2))
+            == (2)
     );
     choose_base = false;
     assert!(
-        ((*(&mut obj as *mut p7_4_base_and_derived_pointer_to_member_InheritsValue)
+        (*(&mut obj as *mut p7_4_base_and_derived_pointer_to_member_InheritsValue)
             .wrapping_byte_offset(
                 (if choose_base {
                     (base_pm).convert(
-                        ((::std::mem::offset_of!(
+                        (::std::mem::offset_of!(
                             p7_4_base_and_derived_pointer_to_member_InheritsValue,
                             __base_1
-                        )) as isize),
+                        )) as isize,
                     )
                 } else {
                     derived_pm
@@ -83,7 +83,7 @@ pub unsafe fn test_0() {
                 .offset()
             )
             .cast::<i32>())
-            == (3))
+            == (3)
     );
 }
 pub fn main() {

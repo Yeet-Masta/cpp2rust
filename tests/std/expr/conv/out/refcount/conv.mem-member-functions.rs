@@ -107,8 +107,8 @@ pub fn test_0() {
     >::new(
         p1_null_distinct_from_member_function_HasVirtualAndNonVirtual::non_virtual,
     ));
-    assert!((virtual_pmf != null_pmf));
-    assert!((non_virtual_pmf != null_pmf));
+    assert!(virtual_pmf != null_pmf);
+    assert!(non_virtual_pmf != null_pmf);
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -124,14 +124,14 @@ pub struct p1_null_values_compare_equal_HasTwoInts {
 pub fn test_1() {
     let mut from_nullptr: DataMemberPointer = DataMemberPointer::null();
     let mut from_zero: DataMemberPointer = DataMemberPointer::null();
-    assert!((from_nullptr == from_zero));
+    assert!(from_nullptr == from_zero);
     let mut function_from_nullptr: MemberFunctionPointer<
         FnPtr<fn(LvalueRef<p1_null_values_compare_equal_HasTwoInts>)>,
     > = MemberFunctionPointer::null();
     let mut function_from_zero: MemberFunctionPointer<
         FnPtr<fn(LvalueRef<p1_null_values_compare_equal_HasTwoInts>)>,
     > = MemberFunctionPointer::null();
-    assert!((function_from_nullptr == function_from_zero));
+    assert!(function_from_nullptr == function_from_zero);
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -172,7 +172,7 @@ pub fn test_2() {
         value
     ) as isize);
     let mut derived_pm: DataMemberPointer = (base_pm).convert(
-        ((offset_of_field!(p2_base_to_derived_data_member_InheritsValue, __base_1)) as isize),
+        (offset_of_field!(p2_base_to_derived_data_member_InheritsValue, __base_1)) as isize,
     );
     let obj: Value<p2_base_to_derived_data_member_InheritsValue> = Rc::new(RefCell::new(
         <p2_base_to_derived_data_member_InheritsValue>::default(),
@@ -180,11 +180,11 @@ pub fn test_2() {
     (*obj.borrow_mut()).__base.preceding = 1;
     (*obj.borrow_mut()).__base_1.value = 2;
     (*obj.borrow_mut()).own = 3;
-    assert!((((obj.as_pointer()).member::<i32>(derived_pm).read()) == 2));
+    assert!(((obj.as_pointer()).member::<i32>(derived_pm).read()) == 2);
     (obj.as_pointer()).member::<i32>(derived_pm).write(4);
-    assert!(({ { (*obj.borrow()).__base_1 }.value } == 4));
-    assert!(({ { (*obj.borrow()).__base }.preceding } == 1));
-    assert!(({ (*obj.borrow()).own } == 3));
+    assert!({ { (*obj.borrow()).__base_1 }.value } == 4);
+    assert!({ { (*obj.borrow()).__base }.preceding } == 1);
+    assert!({ (*obj.borrow()).own } == 3);
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -241,10 +241,10 @@ pub fn test_3() {
         |__this: LvalueRef<p2_base_to_derived_member_function_InheritsIncrement>| {
             LvalueRef::bind((__this.as_pointer()).map_non_null(|__p| field_ptr!(__p, __base_1)))
         },
-        ((offset_of_field!(
+        (offset_of_field!(
             p2_base_to_derived_member_function_InheritsIncrement,
             __base_1
-        )) as isize),
+        )) as isize,
     );
     let obj: Value<p2_base_to_derived_member_function_InheritsIncrement> = Rc::new(RefCell::new(
         <p2_base_to_derived_member_function_InheritsIncrement>::default(),
@@ -252,10 +252,12 @@ pub fn test_3() {
     (*obj.borrow_mut()).__base.preceding = 1;
     (*obj.borrow_mut()).__base_1.value = 2;
     (*obj.borrow_mut()).own = 3;
-    ({ derived_pmf.call(LvalueRef::bind(obj.as_pointer())) });
-    assert!(({ { (*obj.borrow()).__base_1 }.value } == 3));
-    assert!(({ { (*obj.borrow()).__base }.preceding } == 1));
-    assert!(({ (*obj.borrow()).own } == 3));
+    {
+        derived_pmf.call(LvalueRef::bind(obj.as_pointer()))
+    };
+    assert!({ { (*obj.borrow()).__base_1 }.value } == 3);
+    assert!({ { (*obj.borrow()).__base }.preceding } == 1);
+    assert!({ (*obj.borrow()).own } == 3);
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -299,8 +301,8 @@ pub struct p2_null_converts_to_null_InheritsValue {
 pub fn test_4() {
     let mut base_pm: DataMemberPointer = DataMemberPointer::null();
     let mut derived_pm: DataMemberPointer = (base_pm)
-        .convert(((offset_of_field!(p2_null_converts_to_null_InheritsValue, __base_1)) as isize));
-    assert!(((derived_pm).is_null()));
+        .convert((offset_of_field!(p2_null_converts_to_null_InheritsValue, __base_1)) as isize);
+    assert!((derived_pm).is_null());
     let mut base_pmf: MemberFunctionPointer<
         FnPtr<fn(LvalueRef<p2_null_converts_to_null_DeclaresValue>)>,
     > = MemberFunctionPointer::null();
@@ -310,20 +312,30 @@ pub fn test_4() {
         |__this: LvalueRef<p2_null_converts_to_null_InheritsValue>| {
             LvalueRef::bind((__this.as_pointer()).map_non_null(|__p| field_ptr!(__p, __base_1)))
         },
-        ((offset_of_field!(p2_null_converts_to_null_InheritsValue, __base_1)) as isize),
+        (offset_of_field!(p2_null_converts_to_null_InheritsValue, __base_1)) as isize,
     );
-    assert!(((derived_pmf).is_null()));
+    assert!((derived_pmf).is_null());
 }
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    ({ test_0() });
-    ({ test_1() });
-    ({ test_2() });
-    ({ test_3() });
-    ({ test_4() });
+    {
+        test_0()
+    };
+    {
+        test_1()
+    };
+    {
+        test_2()
+    };
+    {
+        test_3()
+    };
+    {
+        test_4()
+    };
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

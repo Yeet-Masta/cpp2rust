@@ -33,19 +33,19 @@ pub fn test_1() {
             first: 3,
             second: 4,
         }));
-    assert!((({ second_or_null_0(false,) }).is_null()));
+    assert!(({ second_or_null_0(false,) }).is_null());
     assert!(
-        (({ second_or_null_0(true,) })
+        ({ second_or_null_0(true,) })
             == DataMemberPointer::from_offset(offset_of_field!(
                 p7_4_pointer_to_member_and_null_HasTwoInts,
                 second
-            ) as isize))
+            ) as isize)
     );
     assert!(
-        (((obj.as_pointer())
-            .member::<i32>(({ second_or_null_0(true,) }))
+        ((obj.as_pointer())
+            .member::<i32>({ second_or_null_0(true,) })
             .read())
-            == 4)
+            == 4
     );
 }
 thread_local!(
@@ -67,7 +67,7 @@ impl p7_1_class_prvalue_operands_S {
     }
     pub fn constructor_2(this: Ptr<Self>, other: LvalueRef<Const<p7_1_class_prvalue_operands_S>>) {
         let other = other.const_cast();
-        field!(this, value).write((field!(other, value).read() + 100));
+        field!(this, value).write(field!(other, value).read() + 100);
         (*constructed_2.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
@@ -79,7 +79,9 @@ pub fn pick_4(__return: Ptr<p7_1_class_prvalue_operands_S>, mut first: bool) {
     if first {
         p7_1_class_prvalue_operands_S::constructor_1(__return.clone(), 1);
     } else {
-        ({ make_3(__return.clone(), 2) });
+        {
+            make_3(__return.clone(), 2)
+        };
     };
     return;
 }
@@ -100,7 +102,9 @@ pub struct p7_1_class_prvalue_operands_Holder {
 impl p7_1_class_prvalue_operands_Holder {
     pub fn constructor_1(this: Ptr<Self>, mut first: bool) {
         if first {
-            ({ make_3(field_ptr!(this, held), 3) });
+            {
+                make_3(field_ptr!(this, held), 3)
+            };
         } else {
             p7_1_class_prvalue_operands_S::constructor_1(field_ptr!(this, held), 4);
         };
@@ -128,80 +132,86 @@ pub fn test_6() {
     let mut no: bool = false;
     object!(
         from_constructors,
-        (p7_1_class_prvalue_operands_S),
+        p7_1_class_prvalue_operands_S,
         |from_constructors| if yes {
             p7_1_class_prvalue_operands_S::constructor_1(from_constructors.clone(), 5);
         } else {
             p7_1_class_prvalue_operands_S::constructor_1(from_constructors.clone(), 6);
         }
     );
-    assert!(({ (*from_constructors.borrow()).value } == 5));
+    assert!({ (*from_constructors.borrow()).value } == 5);
     object!(
         from_call,
-        (p7_1_class_prvalue_operands_S),
+        p7_1_class_prvalue_operands_S,
         |from_call| if no {
             p7_1_class_prvalue_operands_S::constructor_1(from_call.clone(), 7);
         } else {
-            ({ make_3(from_call.clone(), 8) });
+            {
+                make_3(from_call.clone(), 8)
+            };
         }
     );
-    assert!(({ (*from_call.borrow()).value } == 8));
-    object!(nested, (p7_1_class_prvalue_operands_S), |nested| if no {
+    assert!({ (*from_call.borrow()).value } == 8);
+    object!(nested, p7_1_class_prvalue_operands_S, |nested| if no {
         p7_1_class_prvalue_operands_S::constructor_1(nested.clone(), 9);
     } else {
         if yes {
-            ({ make_3(nested.clone(), 10) });
+            {
+                make_3(nested.clone(), 10)
+            };
         } else {
             p7_1_class_prvalue_operands_S::constructor_1(nested.clone(), 11);
         };
     });
-    assert!(({ (*nested.borrow()).value } == 10));
+    assert!({ (*nested.borrow()).value } == 10);
     object!(
         parenthesized,
-        (p7_1_class_prvalue_operands_S),
+        p7_1_class_prvalue_operands_S,
         |parenthesized| if yes {
             p7_1_class_prvalue_operands_S::constructor_1(parenthesized.clone(), 12);
         } else {
-            ({ make_3(parenthesized.clone(), 13) });
+            {
+                make_3(parenthesized.clone(), 13)
+            };
         }
     );
-    assert!(({ (*parenthesized.borrow()).value } == 12));
+    assert!({ (*parenthesized.borrow()).value } == 12);
     object!(
         converted,
-        (p7_1_class_prvalue_operands_S),
+        p7_1_class_prvalue_operands_S,
         |converted| if no {
             p7_1_class_prvalue_operands_S::constructor_1(converted.clone(), 14);
         } else {
             p7_1_class_prvalue_operands_S::constructor_1(converted.clone(), 15);
         }
     );
-    assert!(({ (*converted.borrow()).value } == 15));
+    assert!({ (*converted.borrow()).value } == 15);
     {
         temporary!(__tmp_0: Value<p7_1_class_prvalue_operands_S > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
-            (field!(
-                temporary!(__tmp_0, ({ pick_4(__tmp_0.as_pointer(), true,) })),
+            field!(
+                temporary!(__tmp_0, { pick_4(__tmp_0.as_pointer(), true,) }),
                 value
             )
             .read()
-                == 1)
+                == 1
         )
     };
     {
         temporary!(__tmp_1: Value<p7_1_class_prvalue_operands_S > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
-            (field!(
-                temporary!(__tmp_1, ({ pick_4(__tmp_1.as_pointer(), false,) })),
+            field!(
+                temporary!(__tmp_1, { pick_4(__tmp_1.as_pointer(), false,) }),
                 value
             )
             .read()
-                == 2)
+                == 2
         )
     };
     {
         temporary!(__tmp_2: Value<p7_1_class_prvalue_operands_Holder > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
-            (field!(
+            field!(
                 field!(
                     temporary!(
                         __tmp_2,
@@ -215,13 +225,13 @@ pub fn test_6() {
                 value
             )
             .read()
-                == 3)
+                == 3
         )
     };
     {
         temporary!(__tmp_3: Value<p7_1_class_prvalue_operands_Holder > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
-            (field!(
+            field!(
                 field!(
                     temporary!(
                         __tmp_3,
@@ -235,33 +245,37 @@ pub fn test_6() {
                 value
             )
             .read()
-                == 4)
+                == 4
         )
     };
     {
         temporary!(__tmp_4: Value<p7_1_class_prvalue_operands_S > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
-            (({
+            ({
                 temporary!(
                     __tmp_4,
                     if no {
                         p7_1_class_prvalue_operands_S::constructor_1(__tmp_4.as_pointer(), 16);
                     } else {
-                        ({ make_3(__tmp_4.as_pointer(), 17) });
+                        {
+                            make_3(__tmp_4.as_pointer(), 17)
+                        };
                     }
                 );
                 read_5(LvalueRef::bind(__tmp_4.as_pointer()))
-            }) == 17)
+            }) == 17
         )
     };
     {
         temporary!(__tmp_5: Value<p7_1_class_prvalue_operands_S > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
-            (field!(
+            field!(
                 temporary!(
                     __tmp_5,
                     if yes {
-                        ({ make_3(__tmp_5.as_pointer(), 18) });
+                        {
+                            make_3(__tmp_5.as_pointer(), 18)
+                        };
                     } else {
                         p7_1_class_prvalue_operands_S::constructor_1(__tmp_5.as_pointer(), 19);
                     }
@@ -269,7 +283,7 @@ pub fn test_6() {
                 value
             )
             .read()
-                == 18)
+                == 18
         )
     };
     let mut allocated: Ptr<p7_1_class_prvalue_operands_S> = {
@@ -281,17 +295,21 @@ pub fn test_6() {
         };
         __p
     };
-    assert!((field!(allocated, value).read() == 21));
+    assert!(field!(allocated, value).read() == 21);
     allocated.delete();
-    assert!((constructed_2.with(|rc| *rc.borrow()) == 12));
+    assert!(constructed_2.with(|rc| *rc.borrow()) == 12);
 }
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    ({ test_1() });
-    ({ test_6() });
+    {
+        test_1()
+    };
+    {
+        test_6()
+    };
     return 0;
 }
 pub fn __cpp2rust_init_globals() {

@@ -8,7 +8,7 @@ use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 pub fn test_getpwuid_0() {
     let mut pw: Ptr<libcc2rs::Passwd> = match nix::unistd::User::from_uid(
-        nix::unistd::Uid::from_raw((nix::unistd::geteuid().as_raw())),
+        nix::unistd::Uid::from_raw(nix::unistd::geteuid().as_raw()),
     ) {
         Ok(Some(__u)) => Ptr::alloc(Passwd::from_user(&__u)),
         Ok(None) => Ptr::null(),
@@ -17,21 +17,21 @@ pub fn test_getpwuid_0() {
             Ptr::null()
         }
     };
-    assert!((!((pw).is_null())));
-    assert!(({ field!(pw, pw_uid).read() } == { nix::unistd::geteuid().as_raw() }));
+    assert!(!((pw).is_null()));
+    assert!({ field!(pw, pw_uid).read() } == { nix::unistd::geteuid().as_raw() });
     assert!(
-        ((field!(pw, pw_name).cloned())
+        (field!(pw, pw_name).cloned())
             .to_c_string_iterator()
             .count()
-            > 0_usize)
+            > 0_usize
     );
-    assert!((!((field!(pw, pw_dir).cloned()).is_null())));
+    assert!(!((field!(pw, pw_dir).cloned()).is_null()));
     printf!(b"%s\n", field!(pw, pw_name).cloned());
 }
 pub fn test_getpwuid_missing_1() {
     libcc2rs::cpp2rust_errno().write(0);
     let mut pw: Ptr<libcc2rs::Passwd> = match nix::unistd::User::from_uid(
-        nix::unistd::Uid::from_raw((2147483646 as ::libc::uid_t)),
+        nix::unistd::Uid::from_raw(2147483646 as ::libc::uid_t),
     ) {
         Ok(Some(__u)) => Ptr::alloc(Passwd::from_user(&__u)),
         Ok(None) => Ptr::null(),
@@ -40,8 +40,8 @@ pub fn test_getpwuid_missing_1() {
             Ptr::null()
         }
     };
-    assert!(((pw).is_null()));
-    assert!(((libcc2rs::cpp2rust_errno().read()) == 0));
+    assert!((pw).is_null());
+    assert!((libcc2rs::cpp2rust_errno().read()) == 0);
 }
 pub fn test_getpwuid_r_2() {
     let pw: Value<libcc2rs::Passwd> = Rc::new(RefCell::new(Default::default()));
@@ -50,24 +50,24 @@ pub fn test_getpwuid_r_2() {
     let result: Value<Ptr<libcc2rs::Passwd>> =
         Rc::new(RefCell::new(Ptr::<libcc2rs::Passwd>::null()));
     assert!(
-        (libcc2rs::c_getpwuid_r(
-            (nix::unistd::geteuid().as_raw()),
-            (pw.as_pointer()),
-            (buf.decay()),
-            (::std::mem::size_of::<[i8; 4096]>()),
-            (result.as_pointer())
-        ) == 0)
+        libcc2rs::c_getpwuid_r(
+            nix::unistd::geteuid().as_raw(),
+            pw.as_pointer(),
+            buf.decay(),
+            ::std::mem::size_of::<[i8; 4096]>(),
+            result.as_pointer()
+        ) == 0
     );
-    assert!(({ ({ (*result.borrow()).clone() } == { (pw.as_pointer()) }) }));
-    assert!(({ (*pw.borrow()).pw_uid } == nix::unistd::geteuid().as_raw()));
+    assert!({ ({ (*result.borrow()).clone() } == { pw.as_pointer() }) });
+    assert!({ (*pw.borrow()).pw_uid } == nix::unistd::geteuid().as_raw());
     assert!(
-        (({ (*pw.borrow()).pw_name.clone() })
+        ({ (*pw.borrow()).pw_name.clone() })
             .to_c_string_iterator()
             .count()
-            > 0_usize)
+            > 0_usize
     );
     let mut pw2: Ptr<libcc2rs::Passwd> = match nix::unistd::User::from_uid(
-        nix::unistd::Uid::from_raw((nix::unistd::geteuid().as_raw())),
+        nix::unistd::Uid::from_raw(nix::unistd::geteuid().as_raw()),
     ) {
         Ok(Some(__u)) => Ptr::alloc(Passwd::from_user(&__u)),
         Ok(None) => Ptr::null(),
@@ -76,9 +76,9 @@ pub fn test_getpwuid_r_2() {
             Ptr::null()
         }
     };
-    assert!((!((pw2).is_null())));
+    assert!(!((pw2).is_null()));
     assert!(
-        ({
+        {
             let mut __it1 = ({ (*pw.borrow()).pw_name.clone() }).to_c_string_iterator();
             let mut __it2 = (field!(pw2, pw_name).cloned()).to_c_string_iterator();
             loop {
@@ -91,7 +91,7 @@ pub fn test_getpwuid_r_2() {
                     break 0;
                 }
             }
-        } == 0)
+        } == 0
     );
     printf!(b"%s\n", { (*pw.borrow()).pw_name.clone() });
 }
@@ -101,25 +101,33 @@ pub fn test_getpwuid_r_erange_3() {
     let result: Value<Ptr<libcc2rs::Passwd>> =
         Rc::new(RefCell::new(Ptr::<libcc2rs::Passwd>::null()));
     assert!(
-        (libcc2rs::c_getpwuid_r(
-            (nix::unistd::geteuid().as_raw()),
-            (pw.as_pointer()),
-            (tiny.decay()),
-            (::std::mem::size_of::<[i8; 1]>()),
-            (result.as_pointer())
-        ) == libc::ERANGE)
+        libcc2rs::c_getpwuid_r(
+            nix::unistd::geteuid().as_raw(),
+            pw.as_pointer(),
+            tiny.decay(),
+            ::std::mem::size_of::<[i8; 1]>(),
+            result.as_pointer()
+        ) == libc::ERANGE
     );
-    assert!(({ ((*result.borrow()).is_null()) }));
+    assert!({ (*result.borrow()).is_null() });
 }
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    ({ test_getpwuid_0() });
-    ({ test_getpwuid_missing_1() });
-    ({ test_getpwuid_r_2() });
-    ({ test_getpwuid_r_erange_3() });
+    {
+        test_getpwuid_0()
+    };
+    {
+        test_getpwuid_missing_1()
+    };
+    {
+        test_getpwuid_r_2()
+    };
+    {
+        test_getpwuid_r_erange_3()
+    };
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

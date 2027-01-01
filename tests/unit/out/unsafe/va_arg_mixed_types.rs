@@ -19,19 +19,19 @@ pub unsafe fn sum_mixed_0(mut count: i32, __args: Box<[VaArg]>) -> i32 {
     let mut total: i32 = 0;
     {
         let mut i: i32 = 0;
-        'loop_: while ((i) < (count)) {
+        'loop_: while (i) < (count) {
             'for_body: {
                 let mut tag: i32 = ap.arg::<i32>();
-                if ((tag) == (0)) {
+                if (tag) == (0) {
                     total += ap.arg::<i32>();
-                } else if ((tag) == (1)) {
-                    total += (ap.arg::<f64>() as i32);
-                } else if ((tag) == (3)) {
+                } else if (tag) == (1) {
+                    total += ap.arg::<f64>() as i32;
+                } else if (tag) == (3) {
                     let mut p: pair = ap.arg::<pair>();
-                    total += ((p.a) * (p.b));
+                    total += (p.a) * (p.b);
                 } else {
                     let mut val: i64 = ap.arg::<i64>();
-                    total += (val as i32);
+                    total += val as i32;
                 }
             }
             i.postfix_inc();
@@ -47,7 +47,7 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     assert!(
-        ((sum_mixed_0(
+        (sum_mixed_0(
             3,
             Box::new([
                 (0).into(),
@@ -57,21 +57,21 @@ unsafe fn main_0() -> i32 {
                 (2).into(),
                 (30_i64).into(),
             ])
-        )) == (60))
+        )) == (60)
     );
-    assert!(((sum_mixed_0(1, Box::new([(0).into(), (42).into(),]))) == (42)));
+    assert!((sum_mixed_0(1, Box::new([(0).into(), (42).into(),]))) == (42));
     assert!(
-        ((sum_mixed_0(
+        (sum_mixed_0(
             2,
             Box::new([(1).into(), (3.7_f64).into(), (2).into(), (100_i64).into(),])
-        )) == (103))
+        )) == (103)
     );
     let mut p: pair = pair { a: 7, b: 8 };
     assert!(
-        ((sum_mixed_0(
+        (sum_mixed_0(
             2,
             Box::new([(3).into(), (p).into(), (0).into(), (5).into(),])
-        )) == (61))
+        )) == (61)
     );
     return 0;
 }

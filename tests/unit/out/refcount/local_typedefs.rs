@@ -17,7 +17,7 @@ pub struct big_struct {
     pub a: Box<[i32]>,
 }
 pub fn f_0() -> usize {
-    return (8usize as usize).wrapping_sub((::std::mem::size_of::<i32>() as usize));
+    return (8usize as usize).wrapping_sub(::std::mem::size_of::<i32>() as usize);
 }
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(8)]
@@ -28,7 +28,7 @@ pub struct t_a_struct {
     pub t: i32,
 }
 pub fn g_1() -> usize {
-    return (56usize as usize).wrapping_sub((48usize as usize));
+    return (56usize as usize).wrapping_sub(48usize as usize);
 }
 #[derive(Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(56)]
@@ -42,7 +42,7 @@ pub struct t_a_struct_2 {
 pub fn h_2() -> i32 {
     let mut v: local_3 = local_3 { x: 3 };
     let mut k: kind_4 = kind_4_A;
-    return (((v.x as u32).wrapping_add((k as u32))) as i32);
+    return ((v.x as u32).wrapping_add(k as u32)) as i32;
 }
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(4)]
@@ -63,8 +63,8 @@ pub fn i_5() -> i32 {
         u_8::a(__u.as_pointer()).write(5);
         Rc::try_unwrap(__u).ok().unwrap().into_inner()
     }));
-    return ((((((v.z as i32) + (v.y[(2) as usize] as i32)) as u32).wrapping_add((k as u32)))
-        .wrapping_add(((u_8::a(w.as_pointer()).read()) as u32))) as i32);
+    return (((((v.z as i32) + (v.y[(2) as usize] as i32)) as u32).wrapping_add(k as u32))
+        .wrapping_add((u_8::a(w.as_pointer()).read()) as u32)) as i32;
 }
 #[derive(Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(6)]
@@ -106,7 +106,7 @@ pub fn j_9() -> i32 {
             u_10::a(w.as_pointer()).with_mut(|__v| *__v = *__v + (v.q as i64))
         };
     }
-    return ((elem!(u_10::b(w.as_pointer()), 0).read()) as i32);
+    return (elem!(u_10::b(w.as_pointer()), 0).read()) as i32;
 }
 #[derive(VaArg, FnPtrArg, Trivial, ByteRepr, Clone, ZeroInitialization)]
 #[byte_size(8)]
@@ -132,14 +132,14 @@ pub struct local_11 {
 }
 pub fn k_12() -> i32 {
     let mut n: num_enum = num_enum_TWO;
-    return (n as i32);
+    return n as i32;
 }
 pub type num_enum = u32;
 pub const num_enum_ONE: num_enum = 1;
 pub const num_enum_TWO: num_enum = 2;
 pub fn l_13() -> i32 {
     let mut n: num_enum_2 = num_enum_2_TWO;
-    return (n as i32);
+    return n as i32;
 }
 pub type num_enum_2 = u32;
 pub const num_enum_2_ONE: num_enum_2 = 10;
@@ -151,7 +151,7 @@ pub fn m_14() -> i32 {
         box_union::a(__u.as_pointer()).write(2_i16);
         Rc::try_unwrap(__u).ok().unwrap().into_inner()
     }));
-    return (((box_union::a(b.as_pointer()).read()) as i32) + (2usize as i32));
+    return ((box_union::a(b.as_pointer()).read()) as i32) + (2usize as i32);
 }
 #[derive(VaArg, FnPtrArg, Trivial, ByteRepr, Clone, ZeroInitialization)]
 #[byte_size(2)]
@@ -174,7 +174,7 @@ pub fn o_15() -> i32 {
         box_union_2::b(__u.as_pointer()).write(3);
         Rc::try_unwrap(__u).ok().unwrap().into_inner()
     }));
-    return ((box_union_2::b(b.as_pointer()).read()) + (8usize as i32));
+    return (box_union_2::b(b.as_pointer()).read()) + (8usize as i32);
 }
 #[derive(VaArg, FnPtrArg, Trivial, ByteRepr, Clone, ZeroInitialization)]
 #[byte_size(8)]
@@ -197,20 +197,16 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    printf!(
-        b"%d %d %d %d\n",
-        ({ k_12() }),
-        ({ l_13() }),
-        ({ m_14() }),
-        ({ o_15() })
-    );
+    printf!(b"%d %d %d %d\n", { k_12() }, { l_13() }, { m_14() }, {
+        o_15()
+    });
     printf!(
         b"%zu %zu %d %d %d\n",
-        ({ f_0() }),
-        ({ g_1() }),
-        ({ h_2() }),
-        ({ i_5() }),
-        ({ j_9() })
+        { f_0() },
+        { g_1() },
+        { h_2() },
+        { i_5() },
+        { j_9() }
     );
     0
 }

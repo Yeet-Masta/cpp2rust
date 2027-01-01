@@ -92,7 +92,7 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     let mut it: [item; 3] = [<item>::default(); 3];
     {
-        let mut __tmp_0 = { (it.as_mut_ptr() as *mut ::libc::c_void) };
+        let mut __tmp_0 = { it.as_mut_ptr() as *mut ::libc::c_void };
         let byte_0 = (__tmp_0) as *mut u8;
         for offset in 0..(::std::mem::size_of::<[item; 3]>()) {
             *byte_0.offset(offset as isize) = (0) as u8;
@@ -104,20 +104,20 @@ unsafe fn main_0() -> i32 {
     it[(2) as usize].fg.jointype =
         ((it[(2) as usize].fg.jointype as i32) | (it[(1) as usize].fg.jointype as i32)) as u8;
     {
-        let __tmp_1 = (({
+        let __tmp_1 = ({
             it[(1) as usize].fg.jointype = ((it[(1) as usize].fg.jointype as i32) | 3) as u8;
             it[(1) as usize].fg.jointype
-        }) as i32);
+        }) as i32;
         it[(0) as usize].fg.jointype = ((it[(0) as usize].fg.jointype as i32) | __tmp_1) as u8
     };
     match (
         {
-            ((match ({ 9_u32 }, &mut (it[(1) as usize].fg.__bits0)) {
+            (match ({ 9_u32 }, &mut (it[(1) as usize].fg.__bits0)) {
                 (__tmp_2, __tmp_3) => {
                     (*__tmp_3).set_bits::<u32>(3, 5, __tmp_2);
                     (*__tmp_3).bits::<u32>(3, 5)
                 }
-            }) as i32)
+            }) as i32
         },
         &mut (it[(0) as usize].fg.__bits0),
     ) {
@@ -130,21 +130,21 @@ unsafe fn main_0() -> i32 {
         }
     };
     {
-        let __tmp_6 = (({
+        let __tmp_6 = ({
             it[(1) as usize].s = ((it[(1) as usize].s as i32) - 70000) as i16;
             it[(1) as usize].s
-        }) as i32);
+        }) as i32;
         it[(2) as usize].s = ((it[(2) as usize].s as i32) + __tmp_6) as i16
     };
     libc::printf(
         (c"%d %d %d %d %d %d %d\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-        (it[(0) as usize].fg.jointype as i32),
-        (it[(1) as usize].fg.jointype as i32),
-        (it[(2) as usize].fg.jointype as i32),
-        (it[(0) as usize].fg.__bits0.bits::<u32>(0, 3) as i32),
-        (it[(1) as usize].fg.__bits0.bits::<u32>(3, 5) as i32),
-        (it[(2) as usize].s as i32),
-        (it[(1) as usize].s as i32),
+        it[(0) as usize].fg.jointype as i32,
+        it[(1) as usize].fg.jointype as i32,
+        it[(2) as usize].fg.jointype as i32,
+        it[(0) as usize].fg.__bits0.bits::<u32>(0, 3) as i32,
+        it[(1) as usize].fg.__bits0.bits::<u32>(3, 5) as i32,
+        it[(2) as usize].s as i32,
+        it[(1) as usize].s as i32,
     );
     let mut all: u8 = 0_u8;
     all = ((all as i32)
@@ -153,27 +153,27 @@ unsafe fn main_0() -> i32 {
             it[(0) as usize].fg.jointype
         }) as i32)) as u8;
     let mut k: i32 = 0;
-    k += (({
+    k += ({
         it[(0) as usize].s = it[(2) as usize].s;
         it[(0) as usize].s
-    }) as i32);
-    k |= ((match ({ 6_u32 }, &mut (it[(0) as usize].fg.__bits0)) {
+    }) as i32;
+    k |= (match ({ 6_u32 }, &mut (it[(0) as usize].fg.__bits0)) {
         (__tmp_7, __tmp_8) => {
             (*__tmp_8).set_bits::<u32>(0, 3, __tmp_7);
             (*__tmp_8).bits::<u32>(0, 3)
         }
-    }) as i32);
+    }) as i32;
     libc::printf(
         (c"%d %d %d\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-        (all as i32),
-        (k),
-        (it[(0) as usize].fg.__bits0.bits::<u32>(0, 3) as i32),
+        all as i32,
+        k,
+        it[(0) as usize].fg.__bits0.bits::<u32>(0, 3) as i32,
     );
     let mut fd: i32 =
         (std::mem::transmute::<
             Option<unsafe fn()>,
             Option<unsafe fn(*const libc::c_char, i32, Box<[VaArg]>) -> i32>,
-        >(((*std::cell::LazyCell::force_mut(&mut *&raw mut table_0))[(3) as usize].cur)))
+        >((*std::cell::LazyCell::force_mut(&mut *&raw mut table_0))[(3) as usize].cur))
         .unwrap()(
             (c"/dev/null".as_ptr().cast_mut()).cast_const(),
             ::libc::O_RDWR,
@@ -183,73 +183,71 @@ unsafe fn main_0() -> i32 {
         (std::mem::transmute::<
             Option<unsafe fn()>,
             Option<unsafe fn(i32, i32, Box<[VaArg]>) -> i32>,
-        >(((*std::cell::LazyCell::force_mut(&mut *&raw mut table_0))[(0) as usize].cur)))
+        >((*std::cell::LazyCell::force_mut(&mut *&raw mut table_0))[(0) as usize].cur))
         .unwrap()(fd, 3, Box::new([]));
     libc::printf(
         (c"%d\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-        ((fl) & (3)),
+        (fl) & (3),
     );
     libc::printf(
         (c"%d\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-        ((std::mem::transmute::<
+        (std::mem::transmute::<
             Option<unsafe fn()>,
             Option<unsafe fn(i32, i32, Box<[VaArg]>) -> i32>,
-        >(((*std::cell::LazyCell::force_mut(&mut *&raw mut table_0))[(0) as usize].cur)))
-        .unwrap()(fd, 2, Box::new([(1).into()]))),
+        >((*std::cell::LazyCell::force_mut(&mut *&raw mut table_0))[(0) as usize].cur))
+        .unwrap()(fd, 2, Box::new([(1).into()])),
     );
     libc::printf(
         (c"%d\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-        ((std::mem::transmute::<
+        (std::mem::transmute::<
             Option<unsafe fn()>,
             Option<unsafe fn(i32, i32, Box<[VaArg]>) -> i32>,
-        >(((*std::cell::LazyCell::force_mut(&mut *&raw mut table_0))[(0) as usize].cur)))
-        .unwrap()(fd, 1, Box::new([]))),
+        >((*std::cell::LazyCell::force_mut(&mut *&raw mut table_0))[(0) as usize].cur))
+        .unwrap()(fd, 1, Box::new([])),
     );
     let mut n: i32 = 0;
     libc::printf(
         (c"%d\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-        ((((std::mem::transmute::<
+        (((std::mem::transmute::<
             Option<unsafe fn()>,
             Option<unsafe fn(i32, u64, Box<[VaArg]>) -> i32>,
-        >(
-            ((*std::cell::LazyCell::force_mut(&mut *&raw mut table_0))[(2) as usize].cur)
-        ))
+        >((*std::cell::LazyCell::force_mut(&mut *&raw mut table_0))[(2) as usize].cur))
         .unwrap()(fd, 21531_u64, Box::new([(&mut n as *mut i32).into()])))
-            < (0)) as i32),
+            < (0)) as i32,
     );
     libc::printf(
         (c"%d\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-        ((std::mem::transmute::<Option<unsafe fn()>, Option<unsafe fn(i32) -> i32>>(
-            ((*std::cell::LazyCell::force_mut(&mut *&raw mut table_0))[(4) as usize].cur),
+        (std::mem::transmute::<Option<unsafe fn()>, Option<unsafe fn(i32) -> i32>>(
+            (*std::cell::LazyCell::force_mut(&mut *&raw mut table_0))[(4) as usize].cur,
         ))
-        .unwrap()(fd)),
+        .unwrap()(fd),
     );
-    let mut m: *mut libc::c_char = (libc::mmap(
+    let mut m: *mut libc::c_char = libc::mmap(
         std::ptr::null_mut() as *mut ::libc::c_void,
         4096_usize as usize,
         ((1) | (2)) as i32,
         ((2) | (32)) as i32,
         -1_i32 as i32,
         (0 as ::libc::off_t) as i64,
-    ) as *mut libc::c_char);
-    (*m.offset((5) as isize)) = (('q' as i32) as libc::c_char);
-    m = ((std::mem::transmute::<
+    ) as *mut libc::c_char;
+    (*m.offset((5) as isize)) = ('q' as i32) as libc::c_char;
+    m = (std::mem::transmute::<
         Option<unsafe fn()>,
         Option<
             unsafe fn(*mut ::libc::c_void, usize, usize, i32, Box<[VaArg]>) -> *mut ::libc::c_void,
         >,
-    >(((*std::cell::LazyCell::force_mut(&mut *&raw mut table_0))[(1) as usize].cur)))
+    >((*std::cell::LazyCell::force_mut(&mut *&raw mut table_0))[(1) as usize].cur))
     .unwrap()(
-        (m as *mut ::libc::c_void),
+        m as *mut ::libc::c_void,
         4096_usize,
         8192_usize,
         1,
         Box::new([]),
-    ) as *mut libc::c_char);
-    (*m.offset((8000) as isize)) = (1 as libc::c_char);
+    ) as *mut libc::c_char;
+    (*m.offset((8000) as isize)) = 1 as libc::c_char;
     libc::printf(
         (c"%c\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-        ((*m.offset((5) as isize)) as i32),
+        (*m.offset((5) as isize)) as i32,
     );
     libc::munmap(
         (m as *mut ::libc::c_void) as *mut ::libc::c_void,
@@ -258,7 +256,7 @@ unsafe fn main_0() -> i32 {
     return 0;
 }
 pub unsafe fn close_pointer_5(mut arg0: i32) -> i32 {
-    return libc::close((arg0));
+    return libc::close(arg0);
 }
 pub unsafe fn __cpp2rust_init_globals() {
     std::cell::LazyCell::force(&*&raw const table_0);

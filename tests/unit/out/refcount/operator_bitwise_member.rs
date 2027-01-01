@@ -63,9 +63,9 @@ pub fn main() {
 fn main_0() -> i32 {
     let a: Value<S> = Rc::new(RefCell::new(S { v: 12_u32 }));
     let b: Value<S> = Rc::new(RefCell::new(S { v: 10_u32 }));
-    assert!(({ ({ S::operator_bitnot(LvalueRef::bind(a.as_pointer()),) }).v } == !12_u32));
+    assert!({ ({ S::operator_bitnot(LvalueRef::bind(a.as_pointer()),) }).v } == !12_u32);
     assert!(
-        ({
+        {
             ({
                 S::operator_bitand(
                     LvalueRef::bind(a.as_pointer()),
@@ -73,10 +73,10 @@ fn main_0() -> i32 {
                 )
             })
             .v
-        } == 8_u32)
+        } == 8_u32
     );
     assert!(
-        ({
+        {
             ({
                 S::operator_bitor(
                     LvalueRef::bind(a.as_pointer()),
@@ -84,10 +84,10 @@ fn main_0() -> i32 {
                 )
             })
             .v
-        } == 14_u32)
+        } == 14_u32
     );
     assert!(
-        ({
+        {
             ({
                 S::operator_bitxor(
                     LvalueRef::bind(a.as_pointer()),
@@ -95,10 +95,10 @@ fn main_0() -> i32 {
                 )
             })
             .v
-        } == 6_u32)
+        } == 6_u32
     );
-    assert!(({ ({ S::operator_shl(LvalueRef::bind(a.as_pointer()), 2,) }).v } == 48_u32));
-    assert!(({ ({ S::operator_shr(LvalueRef::bind(a.as_pointer()), 2,) }).v } == 3_u32));
+    assert!({ ({ S::operator_shl(LvalueRef::bind(a.as_pointer()), 2,) }).v } == 48_u32);
+    assert!({ ({ S::operator_shr(LvalueRef::bind(a.as_pointer()), 2,) }).v } == 3_u32);
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

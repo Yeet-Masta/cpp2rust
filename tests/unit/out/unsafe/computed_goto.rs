@@ -26,9 +26,9 @@ pub unsafe fn run_1(mut code: *const i32) -> i32 {
             pc = code;
             'switch: {
                 match {
-                    (((*std::cell::LazyCell::force_mut(&mut *&raw mut table_2))
+                    ((*std::cell::LazyCell::force_mut(&mut *&raw mut table_2))
                         [(*pc.postfix_inc()) as usize])
-                        .cast_const() as u64)
+                        .cast_const() as u64
                 } {
                     __v if __v == 1_u64 => {
                         goto!('push);
@@ -59,12 +59,12 @@ pub unsafe fn run_1(mut code: *const i32) -> i32 {
             };
         }
         'push: {
-            (*sp.postfix_inc()) = (*pc.postfix_inc());
+            (*sp.postfix_inc()) = *pc.postfix_inc();
             'switch: {
                 match {
-                    (((*std::cell::LazyCell::force_mut(&mut *&raw mut table_2))
+                    ((*std::cell::LazyCell::force_mut(&mut *&raw mut table_2))
                         [(*pc.postfix_inc()) as usize])
-                        .cast_const() as u64)
+                        .cast_const() as u64
                 } {
                     __v if __v == 1_u64 => {
                         goto!('push);
@@ -96,12 +96,12 @@ pub unsafe fn run_1(mut code: *const i32) -> i32 {
         }
         'add: {
             sp.prefix_dec();
-            (*sp.offset((-1_i32) as isize)) += (*sp);
+            (*sp.offset((-1_i32) as isize)) += *sp;
             'switch: {
                 match {
-                    (((*std::cell::LazyCell::force_mut(&mut *&raw mut table_2))
+                    ((*std::cell::LazyCell::force_mut(&mut *&raw mut table_2))
                         [(*pc.postfix_inc()) as usize])
-                        .cast_const() as u64)
+                        .cast_const() as u64
                 } {
                     __v if __v == 1_u64 => {
                         goto!('push);
@@ -133,12 +133,12 @@ pub unsafe fn run_1(mut code: *const i32) -> i32 {
         }
         'mul: {
             sp.prefix_dec();
-            (*sp.offset((-1_i32) as isize)) *= (*sp);
+            (*sp.offset((-1_i32) as isize)) *= *sp;
             'switch: {
                 match {
-                    (((*std::cell::LazyCell::force_mut(&mut *&raw mut table_2))
+                    ((*std::cell::LazyCell::force_mut(&mut *&raw mut table_2))
                         [(*pc.postfix_inc()) as usize])
-                        .cast_const() as u64)
+                        .cast_const() as u64
                 } {
                     __v if __v == 1_u64 => {
                         goto!('push);
@@ -169,13 +169,13 @@ pub unsafe fn run_1(mut code: *const i32) -> i32 {
             };
         }
         'dup: {
-            (*sp.offset((0) as isize)) = (*sp.offset((-1_i32) as isize));
+            (*sp.offset((0) as isize)) = *sp.offset((-1_i32) as isize);
             sp.prefix_inc();
             'switch: {
                 match {
-                    (((*std::cell::LazyCell::force_mut(&mut *&raw mut table_2))
+                    ((*std::cell::LazyCell::force_mut(&mut *&raw mut table_2))
                         [(*pc.postfix_inc()) as usize])
-                        .cast_const() as u64)
+                        .cast_const() as u64
                 } {
                     __v if __v == 1_u64 => {
                         goto!('push);
@@ -206,13 +206,13 @@ pub unsafe fn run_1(mut code: *const i32) -> i32 {
             };
         }
         'jnz: {
-            if ((*sp.offset((-1_i32) as isize)) != 0) {
+            if (*sp.offset((-1_i32) as isize)) != 0 {
                 pc = code.offset((*pc) as isize);
                 'switch: {
                     match {
-                        (((*std::cell::LazyCell::force_mut(&mut *&raw mut table_2))
+                        ((*std::cell::LazyCell::force_mut(&mut *&raw mut table_2))
                             [(*pc.postfix_inc()) as usize])
-                            .cast_const() as u64)
+                            .cast_const() as u64
                     } {
                         __v if __v == 1_u64 => {
                             goto!('push);
@@ -245,9 +245,9 @@ pub unsafe fn run_1(mut code: *const i32) -> i32 {
             pc.prefix_inc();
             'switch: {
                 match {
-                    (((*std::cell::LazyCell::force_mut(&mut *&raw mut table_2))
+                    ((*std::cell::LazyCell::force_mut(&mut *&raw mut table_2))
                         [(*pc.postfix_inc()) as usize])
-                        .cast_const() as u64)
+                        .cast_const() as u64
                 } {
                     __v if __v == 1_u64 => {
                         goto!('push);
@@ -281,9 +281,9 @@ pub unsafe fn run_1(mut code: *const i32) -> i32 {
             (*sp.offset((-1_i32) as isize)).prefix_dec();
             'switch: {
                 match {
-                    (((*std::cell::LazyCell::force_mut(&mut *&raw mut table_2))
+                    ((*std::cell::LazyCell::force_mut(&mut *&raw mut table_2))
                         [(*pc.postfix_inc()) as usize])
-                        .cast_const() as u64)
+                        .cast_const() as u64
                 } {
                     __v if __v == 1_u64 => {
                         goto!('push);
@@ -316,13 +316,13 @@ pub unsafe fn run_1(mut code: *const i32) -> i32 {
         'print: {
             libc::printf(
                 (c"%d\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-                (*sp.offset((-1_i32) as isize)),
+                *sp.offset((-1_i32) as isize),
             );
             'switch: {
                 match {
-                    (((*std::cell::LazyCell::force_mut(&mut *&raw mut table_2))
+                    ((*std::cell::LazyCell::force_mut(&mut *&raw mut table_2))
                         [(*pc.postfix_inc()) as usize])
-                        .cast_const() as u64)
+                        .cast_const() as u64
                 } {
                     __v if __v == 1_u64 => {
                         goto!('push);
@@ -353,10 +353,10 @@ pub unsafe fn run_1(mut code: *const i32) -> i32 {
             };
         }
         'halt: {
-            return ((((sp as usize)
+            return (((sp as usize)
                 .wrapping_sub(stack.as_mut_ptr() as usize)
                 .cast_signed()
-                / ::std::mem::size_of::<i32>().cast_signed()) as i64) as i32);
+                / ::std::mem::size_of::<i32>().cast_signed()) as i64) as i32;
         }
     });
     panic!("ub: non-void function does not return a value")
@@ -364,14 +364,14 @@ pub unsafe fn run_1(mut code: *const i32) -> i32 {
 static mut table_2: std::cell::LazyCell<[*mut ::libc::c_void; 8]> =
     std::cell::LazyCell::new(|| unsafe {
         [
-            (1_u64 as *mut ::libc::c_void),
-            (2_u64 as *mut ::libc::c_void),
-            (3_u64 as *mut ::libc::c_void),
-            (4_u64 as *mut ::libc::c_void),
-            (5_u64 as *mut ::libc::c_void),
-            (6_u64 as *mut ::libc::c_void),
-            (7_u64 as *mut ::libc::c_void),
-            (8_u64 as *mut ::libc::c_void),
+            1_u64 as *mut ::libc::c_void,
+            2_u64 as *mut ::libc::c_void,
+            3_u64 as *mut ::libc::c_void,
+            4_u64 as *mut ::libc::c_void,
+            5_u64 as *mut ::libc::c_void,
+            6_u64 as *mut ::libc::c_void,
+            7_u64 as *mut ::libc::c_void,
+            8_u64 as *mut ::libc::c_void,
         ]
     });
 pub unsafe fn offsets_3(mut n: i32) -> i32 {
@@ -380,7 +380,7 @@ pub unsafe fn offsets_3(mut n: i32) -> i32 {
         let mut next: *mut ::libc::c_void = std::ptr::null_mut();
         goto_block!({
             '__entry: {
-                if ((n) < (0)) {
+                if (n) < (0) {
                     return total;
                 }
                 next = (1_u64 as *mut ::libc::c_void).offset(
@@ -388,7 +388,7 @@ pub unsafe fn offsets_3(mut n: i32) -> i32 {
                         [((n.postfix_dec()) % (3)) as usize]) as isize,
                 );
                 'switch: {
-                    match { ((next).cast_const() as u64) } {
+                    match { (next).cast_const() as u64 } {
                         __v if __v == 1_u64 => {
                             goto!('zero);
                         }
@@ -419,28 +419,28 @@ pub unsafe fn offsets_3(mut n: i32) -> i32 {
 }
 static mut table_4: std::cell::LazyCell<[i32; 3]> = std::cell::LazyCell::new(|| unsafe {
     [
-        (((((1_u64 as *mut ::libc::c_void) as usize)
+        ((((1_u64 as *mut ::libc::c_void) as usize)
             .wrapping_sub((1_u64 as *mut ::libc::c_void) as usize)
-            .cast_signed()) as i64) as i32),
-        (((((2_u64 as *mut ::libc::c_void) as usize)
+            .cast_signed()) as i64) as i32,
+        ((((2_u64 as *mut ::libc::c_void) as usize)
             .wrapping_sub((1_u64 as *mut ::libc::c_void) as usize)
-            .cast_signed()) as i64) as i32),
-        (((((3_u64 as *mut ::libc::c_void) as usize)
+            .cast_signed()) as i64) as i32,
+        ((((3_u64 as *mut ::libc::c_void) as usize)
             .wrapping_sub((1_u64 as *mut ::libc::c_void) as usize)
-            .cast_signed()) as i64) as i32),
+            .cast_signed()) as i64) as i32,
     ]
 });
 pub unsafe fn state_5(mut s: *const libc::c_char) -> *const libc::c_char {
     let mut next: *mut ::libc::c_void = std::ptr::null_mut();
     goto_block!({
         '__entry: {
-            next = (1_u64 as *mut ::libc::c_void);
-            'loop_: while ((*s) != 0) {
+            next = 1_u64 as *mut ::libc::c_void;
+            'loop_: while (*s) != 0 {
                 'for_body: {
                     goto_block!({
                         '__entry: {
                             'switch: {
-                                match { ((next).cast_const() as u64) } {
+                                match { (next).cast_const() as u64 } {
                                     __v if __v == 1_u64 => {
                                         goto!('start);
                                     }
@@ -452,18 +452,18 @@ pub unsafe fn state_5(mut s: *const libc::c_char) -> *const libc::c_char {
                             };
                         }
                         'start: {
-                            next = if (((*s) as i32) == ('a' as i32)) {
-                                (2_u64 as *mut ::libc::c_void)
+                            next = if ((*s) as i32) == ('a' as i32) {
+                                2_u64 as *mut ::libc::c_void
                             } else {
-                                (1_u64 as *mut ::libc::c_void)
+                                1_u64 as *mut ::libc::c_void
                             };
                             break 'for_body;
                         }
                         'seen: {
-                            if (((*s) as i32) == ('b' as i32)) {
+                            if ((*s) as i32) == ('b' as i32) {
                                 goto!('found);
                             }
-                            next = (1_u64 as *mut ::libc::c_void);
+                            next = 1_u64 as *mut ::libc::c_void;
                         }
                     });
                 }
@@ -485,32 +485,32 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     let mut code: [i32; 13] = [
-        (anon_0_PUSH as i32),
+        anon_0_PUSH as i32,
         3,
-        (anon_0_PRINT as i32),
-        (anon_0_DEC as i32),
-        (anon_0_JNZ as i32),
+        anon_0_PRINT as i32,
+        anon_0_DEC as i32,
+        anon_0_JNZ as i32,
         2,
-        (anon_0_PUSH as i32),
+        anon_0_PUSH as i32,
         5,
-        (anon_0_ADD as i32),
-        (anon_0_DUP as i32),
-        (anon_0_MUL as i32),
-        (anon_0_PRINT as i32),
-        (anon_0_HALT as i32),
+        anon_0_ADD as i32,
+        anon_0_DUP as i32,
+        anon_0_MUL as i32,
+        anon_0_PRINT as i32,
+        anon_0_HALT as i32,
     ];
     libc::printf(
         (c"%d\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-        (run_1((code.as_mut_ptr()).cast_const())),
+        run_1((code.as_mut_ptr()).cast_const()),
     );
     libc::printf(
         (c"%d\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-        (offsets_3(7)),
+        offsets_3(7),
     );
     libc::printf(
         (c"%s %s\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-        (state_5((c"xxabyy".as_ptr().cast_mut()).cast_const())),
-        (state_5((c"ba".as_ptr().cast_mut()).cast_const())),
+        state_5((c"xxabyy".as_ptr().cast_mut()).cast_const()),
+        state_5((c"ba".as_ptr().cast_mut()).cast_const()),
     );
     return 0;
 }

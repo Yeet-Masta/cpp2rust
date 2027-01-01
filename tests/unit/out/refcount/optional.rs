@@ -25,7 +25,7 @@ libcc2rs::shared_static!(
 impl std_optional_int_ {
     pub fn constructor_6_1(this: Ptr<Self>, value: RvalueRef<i32>) {
         let value = value.as_pointer();
-        field!(this, value_).write(Ptr::alloc((value.read())));
+        field!(this, value_).write(Ptr::alloc(value.read()));
     }
 }
 #[derive(TypeTraits)]
@@ -46,14 +46,14 @@ impl std_optional_int_ {
         let other = other.const_cast();
         field!(this, value_).write(Ptr::<i32>::null());
         if !((field!(other, value_).cloned()).is_null()) {
-            field!(this, value_).write(Ptr::alloc((field!(other, value_).cloned().read())));
+            field!(this, value_).write(Ptr::alloc(field!(other, value_).cloned().read()));
         }
     }
     pub fn constructor_5(this: Ptr<Self>, other: RvalueRef<std_optional_int_>) {
         let other = other.as_pointer();
         field!(this, value_).write(Ptr::<i32>::null());
         if !((field!(other, value_).cloned()).is_null()) {
-            field!(this, value_).write(Ptr::alloc((field!(other, value_).cloned().read())));
+            field!(this, value_).write(Ptr::alloc(field!(other, value_).cloned().read()));
         }
     }
     pub fn operator_assign_12(
@@ -61,7 +61,9 @@ impl std_optional_int_ {
         mut _a0: std_nullopt_t,
     ) -> LvalueRef<std_optional_int_> {
         let this = this.as_pointer();
-        ({ std_optional_int_::reset(LvalueRef::bind(this.clone())) });
+        {
+            std_optional_int_::reset(LvalueRef::bind(this.clone()))
+        };
         return LvalueRef::bind((this).clone());
     }
     pub fn reset(this: LvalueRef<Self>) {
@@ -89,9 +91,9 @@ impl std_optional_int_ {
         let this = this.const_cast();
         let other = other.as_pointer();
         if !((field!(this, value_).cloned()).is_null()) {
-            return (field!(this, value_).cloned().read());
+            return field!(this, value_).cloned().read();
         }
-        return ((other.read()) as i32);
+        return (other.read()) as i32;
     }
 }
 impl Destructible for std_optional_int_ {
@@ -220,7 +222,9 @@ impl std_optional_T_ {
     }
     pub fn value_32(this: LvalueRef<Self>) -> LvalueRef<T> {
         let this = this.as_pointer();
-        ({ std_optional_T_::check(LvalueRef::bind(this.clone())) });
+        {
+            std_optional_T_::check(LvalueRef::bind(this.clone()))
+        };
         return LvalueRef::bind(field!(this, value_).cloned());
     }
     fn check(this: LvalueRef<Const<Self>>) {
@@ -250,10 +254,12 @@ impl std_optional_T_ {
     pub fn emplace_19_int(this: LvalueRef<Self>, args: RvalueRef<i32>) -> LvalueRef<T> {
         let this = this.as_pointer();
         let args = args.as_pointer();
-        ({ std_optional_T_::reset(LvalueRef::bind(this.clone())) });
+        {
+            std_optional_T_::reset(LvalueRef::bind(this.clone()))
+        };
         let __rhs = {
             let __p = Ptr::alloc(<T as ZeroInitialization>::zero_init());
-            T::constructor_1(__p.clone(), (args.read()));
+            T::constructor_1(__p.clone(), args.read());
             __p
         };
         field!(this, value_).write(__rhs);
@@ -296,17 +302,17 @@ pub fn operator_eq_1(
 ) -> bool {
     let a = a.const_cast();
     let b = b.const_cast();
-    return ({ (({ std_optional_int_::has_value(LvalueRef::bind((a).clone())) }) as i32) } == {
-        (({ std_optional_int_::has_value(LvalueRef::bind((b).clone())) }) as i32)
+    return ({ ({ std_optional_int_::has_value(LvalueRef::bind((a).clone())) }) as i32 } == {
+        ({ std_optional_int_::has_value(LvalueRef::bind((b).clone())) }) as i32
     }) && ((!({ std_optional_int_::has_value(LvalueRef::bind((a).clone())) }))
         || ({
-            (({ std_optional_int_::operator_deref_25(LvalueRef::bind((a).clone())) })
+            ({ std_optional_int_::operator_deref_25(LvalueRef::bind((a).clone())) })
                 .const_cast()
-                .read())
+                .read()
         } == {
-            (({ std_optional_int_::operator_deref_25(LvalueRef::bind((b).clone())) })
+            ({ std_optional_int_::operator_deref_25(LvalueRef::bind((b).clone())) })
                 .const_cast()
-                .read())
+                .read()
         }));
 }
 pub fn operator_eq_2(a: LvalueRef<Const<std_optional_int_>>, mut _a1: std_nullopt_t) -> bool {
@@ -318,10 +324,10 @@ pub fn operator_eq_3(a: LvalueRef<Const<std_optional_int_>>, b: LvalueRef<Const<
     let b = b.const_cast();
     return ({ std_optional_int_::has_value(LvalueRef::bind((a).clone())) })
         && ({
-            (({ std_optional_int_::operator_deref_25(LvalueRef::bind((a).clone())) })
+            ({ std_optional_int_::operator_deref_25(LvalueRef::bind((a).clone())) })
                 .const_cast()
-                .read())
-        } == { (b.read()) });
+                .read()
+        } == { b.read() });
 }
 #[derive(TypeTraits)]
 #[is_copy_constructible]
@@ -364,12 +370,12 @@ impl Destructible for T {
     }
 }
 pub fn f_4(__return: Ptr<std_optional_int_>, mut x: i32) {
-    if (x > 0) {
+    if x > 0 {
         {
             temporary!(__tmp_0: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             std_optional_int_::constructor_6_1(
                 __return.clone(),
-                RvalueRef::bind(temporary!(__tmp_0 = Rc::new(RefCell::new((x * 2))))),
+                RvalueRef::bind(temporary!(__tmp_0 = Rc::new(RefCell::new(x * 2)))),
             )
         };
         return;
@@ -393,39 +399,39 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    object!(a, (std_optional_int_), |a| ({ f_4(a.clone(), 3,) }));
-    object!(b, (std_optional_int_), |b| ({ f_4(b.clone(), -1_i32,) }));
+    object!(a, std_optional_int_, |a| ({ f_4(a.clone(), 3,) }));
+    object!(b, std_optional_int_, |b| ({ f_4(b.clone(), -1_i32,) }));
     {
         temporary!(__tmp_1: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         printf!(
             b"%d %d %d\n",
-            (({ std_optional_int_::has_value(LvalueRef::bind(a.as_pointer()),) }) as i32),
-            (({ std_optional_int_::operator_deref_26(LvalueRef::bind(a.as_pointer()),) })
+            ({ std_optional_int_::has_value(LvalueRef::bind(a.as_pointer()),) }) as i32,
+            ({ std_optional_int_::operator_deref_26(LvalueRef::bind(a.as_pointer()),) })
                 .as_pointer()
-                .read()),
-            ({
+                .read(),
+            {
                 temporary!(__tmp_1 = Rc::new(RefCell::new(-7_i32)));
                 std_optional_int_::value_or_35_int(
                     LvalueRef::bind(b.as_pointer()),
                     RvalueRef::bind(__tmp_1.as_pointer()),
                 )
-            })
+            }
         )
     };
     {
-        object!(s, (std_optional_std_basic_string_char__), |s| ({
+        object!(s, std_optional_std_basic_string_char__, |s| ({
             g_5(s.clone(), true)
         }));
-        if ({ std_optional_std_basic_string_char__::to_bool(LvalueRef::bind(s.as_pointer())) }) {
+        if { std_optional_std_basic_string_char__::to_bool(LvalueRef::bind(s.as_pointer())) } {
             printf!(
                 b"%s %zu\n",
-                (({
+                ({
                     std_optional_std_basic_string_char__::operator_arrow_24(LvalueRef::bind(
                         s.as_pointer(),
                     ))
                 })
-                .decay()),
-                ((*({
+                .decay(),
+                (*({
                     std_optional_std_basic_string_char__::operator_arrow_24(LvalueRef::bind(
                         s.as_pointer(),
                     ))
@@ -433,7 +439,7 @@ fn main_0() -> i32 {
                 .upgrade()
                 .deref())
                 .len()
-                    - 1)
+                    - 1
             );
         }
     }
@@ -442,20 +448,14 @@ fn main_0() -> i32 {
         temporary!(__tmp_2: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         printf!(
             b"%s\n",
-            (temporary!(
-                __tmp_2,
-                ({
-                    std_optional_std_basic_string_char__::value_or_36_const_char__ref_arr5arr(
-                        RvalueRef::bind(temporary!(
-                            __tmp_3,
-                            ({ g_5(__tmp_3.as_pointer(), false,) })
-                        )),
-                        __tmp_2.as_pointer(),
-                        Ptr::<i8>::from_string_literal(b"none"),
-                    )
-                })
-            )
-            .decay())
+            temporary!(__tmp_2, {
+                std_optional_std_basic_string_char__::value_or_36_const_char__ref_arr5arr(
+                    RvalueRef::bind(temporary!(__tmp_3, { g_5(__tmp_3.as_pointer(), false,) })),
+                    __tmp_2.as_pointer(),
+                    Ptr::<i8>::from_string_literal(b"none"),
+                )
+            })
+            .decay()
         )
     };
     {
@@ -463,27 +463,29 @@ fn main_0() -> i32 {
         let _dtor_o = DestroyGuard::new(&o);
         {
             temporary!(__tmp_4: Value<T > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            ({
+            {
                 temporary!(__tmp_4, T::constructor_1(__tmp_4.as_pointer(), 4));
                 std_optional_T_::operator_assign_16_struct_T_0(
                     LvalueRef::bind(o.as_pointer()),
                     RvalueRef::bind(__tmp_4.as_pointer()),
                 )
-            })
+            }
         };
         object!(
             p,
             std_optional_T_::constructor_4(LvalueRef::bind(o.as_pointer()))
         );
-        ({ std_optional_T_::reset(LvalueRef::bind(o.as_pointer())) });
+        {
+            std_optional_T_::reset(LvalueRef::bind(o.as_pointer()))
+        };
         field!(
-            ({ std_optional_T_::operator_arrow_24(LvalueRef::bind(p.as_pointer()),) }),
+            { std_optional_T_::operator_arrow_24(LvalueRef::bind(p.as_pointer()),) },
             v
         )
         .write(9);
         printf!(
             b"%d %d\n",
-            (({ std_optional_T_::has_value(LvalueRef::bind(o.as_pointer()),) }) as i32),
+            ({ std_optional_T_::has_value(LvalueRef::bind(o.as_pointer()),) }) as i32,
             field!(
                 ({ std_optional_T_::value_32(LvalueRef::bind(p.as_pointer()),) }).as_pointer(),
                 v
@@ -492,24 +494,24 @@ fn main_0() -> i32 {
         );
         {
             temporary!(__tmp_5: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            ({
+            {
                 temporary!(__tmp_5 = Rc::new(RefCell::new(7)));
                 std_optional_T_::emplace_19_int(
                     LvalueRef::bind(o.as_pointer()),
                     RvalueRef::bind(__tmp_5.as_pointer()),
                 )
-            })
+            }
         };
     }
     printf!(b"\n");
-    object!(mut v, (CxxVector<std_optional_int_>), |v| {
+    object!(mut v, CxxVector<std_optional_int_>, |v| {
         temporary!(__tmp_7: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_8: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_6: Value<Box<[ std_optional_int_ ]> > = Rc::new(RefCell::new((0..3).map(|_| ZeroInitialization::zero_init()).collect())));
         CxxVector::construct(
-            (v),
+            v,
             (((Rc::new(RefCell::new(CxxInitializerList::new(
-                (temporary!(__tmp_6, {
+                temporary!(__tmp_6, {
                     std_optional_int_::constructor_6_1(
                         __tmp_6.as_pointer().decay().offset(0),
                         RvalueRef::bind(temporary!(__tmp_7 = Rc::new(RefCell::new(1)))),
@@ -523,7 +525,7 @@ fn main_0() -> i32 {
                         RvalueRef::bind(temporary!(__tmp_8 = Rc::new(RefCell::new(3)))),
                     );
                 })
-                .decay()),
+                .decay(),
                 3,
             ))))
             .as_pointer())
@@ -543,10 +545,10 @@ fn main_0() -> i32 {
             let x: Ptr<std_optional_int_> =
                 (Indirection::indirection((__begin1.as_pointer()).bind_lvalue_const()))
                     .as_pointer();
-            if ({ std_optional_int_::to_bool(LvalueRef::bind((x).clone())) }) {
-                n += (({ std_optional_int_::operator_deref_26(LvalueRef::bind((x).clone())) })
+            if { std_optional_int_::to_bool(LvalueRef::bind((x).clone())) } {
+                n += ({ std_optional_int_::operator_deref_26(LvalueRef::bind((x).clone())) })
                     .as_pointer()
-                    .read());
+                    .read();
             }
         }
     }
@@ -555,19 +557,19 @@ fn main_0() -> i32 {
         printf!(
             b"%d %d %d\n",
             n,
-            (({
+            ({
                 temporary!(__tmp_9 = Rc::new(RefCell::new(6)));
                 operator_eq_3(
                     LvalueRef::bind(a.as_pointer()),
                     LvalueRef::bind(__tmp_9.as_pointer()),
                 )
-            }) as i32),
-            (({
+            }) as i32,
+            ({
                 operator_eq_2(
                     LvalueRef::bind(b.as_pointer()),
                     nullopt_0.with(|rc| *rc.borrow()),
                 )
-            }) as i32)
+            }) as i32
         )
     };
     std_optional_int_::operator_assign_12(
@@ -576,12 +578,12 @@ fn main_0() -> i32 {
     );
     printf!(
         b"%d\n",
-        (({
+        ({
             operator_eq_1(
                 LvalueRef::bind(a.as_pointer()),
                 LvalueRef::bind(b.as_pointer()),
             )
-        }) as i32)
+        }) as i32
     );
     return 0;
 }

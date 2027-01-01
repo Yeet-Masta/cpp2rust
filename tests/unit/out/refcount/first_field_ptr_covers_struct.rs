@@ -35,45 +35,43 @@ fn main_0() -> i32 {
         in_: In { a: 2_i16, b: 3_i16 },
         z: 4,
     }));
-    let mut p: Ptr<S> = libcc2rs::c_malloc((12usize)).reinterpret_cast::<S>();
-    assert!((!((p).is_null())));
+    let mut p: Ptr<S> = libcc2rs::c_malloc(12usize).reinterpret_cast::<S>();
+    assert!(!((p).is_null()));
     {
         let mut __tmp_0 = { (field_ptr!(p, x)).to_any() };
-        (__tmp_0).memcpy(&((src.as_pointer()).to_any()), (12usize));
-        ((__tmp_0).clone())
+        (__tmp_0).memcpy(&((src.as_pointer()).to_any()), 12usize);
+        (__tmp_0).clone()
     };
     assert!(
-        ((field!(p, x).read() == 1)
+        (field!(p, x).read() == 1)
             && ((field!(field!(p, in_), a).read() as i32) == 2)
             && ((field!(field!(p, in_), b).read() as i32) == 3)
-            && (field!(p, z).read() == 4))
+            && (field!(p, z).read() == 4)
     );
     let n: Value<In> = Rc::new(RefCell::new(In { a: 5_i16, b: 6_i16 }));
     {
         let mut __tmp_1 = { (field_ptr!(p, in_)).to_any() };
-        (__tmp_1).memcpy(&((n.as_pointer()).to_any()), (4usize));
-        ((__tmp_1).clone())
+        (__tmp_1).memcpy(&((n.as_pointer()).to_any()), 4usize);
+        (__tmp_1).clone()
     };
     assert!(
-        ((field!(p, x).read() == 1)
+        (field!(p, x).read() == 1)
             && ((field!(field!(p, in_), a).read() as i32) == 5)
             && ((field!(field!(p, in_), b).read() as i32) == 6)
-            && (field!(p, z).read() == 4))
+            && (field!(p, z).read() == 4)
     );
     let mut bz: Ptr<u8> = (field_ptr!(p, z)).reinterpret_cast::<u8>();
     {
         let mut i: i32 = 0;
-        'loop_: while (i < 4) {
+        'loop_: while i < 4 {
             'for_body: {
                 elem!(bz, i).write(1_u8);
             }
             i.postfix_inc();
         }
     }
-    assert!(
-        ((field!(p, z).read() == 16843009) && ((field!(field!(p, in_), b).read() as i32) == 6))
-    );
-    libcc2rs::c_free(((p).to_any()));
+    assert!((field!(p, z).read() == 16843009) && ((field!(field!(p, in_), b).read() as i32) == 6));
+    libcc2rs::c_free((p).to_any());
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

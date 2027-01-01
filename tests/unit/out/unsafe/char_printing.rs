@@ -13,7 +13,7 @@ pub unsafe fn make_1(__return: *mut Vec<libc::c_char>, mut s: *const libc::c_cha
     __return.write({
         let mut __tmp_0 = { s };
         std::slice::from_raw_parts(
-            (__tmp_0),
+            __tmp_0,
             (0..).take_while(|&i| *(__tmp_0).add(i) != 0).count() + 1,
         )
         .to_vec()
@@ -27,16 +27,16 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    object!(vec_, (CxxVector<u8>), |vec_| Constructor::construct(
-        (vec_),
+    object!(vec_, CxxVector<u8>, |vec_| Constructor::construct(
+        vec_,
         (
-            (&mut (CxxInitializerList::new((&mut ([195_u8, 167_u8,]) as *const u8), 2)))
+            (&mut (CxxInitializerList::new(&mut ([195_u8, 167_u8,]) as *const u8, 2)))
                 .bind_parameter_object(),
         )
     ));
     let mut i: i32 = 27;
     let mut str: Vec<libc::c_char> = std::slice::from_raw_parts(
-        (c"foo.".as_ptr()),
+        c"foo.".as_ptr(),
         (0..)
             .take_while(|&i| *(c"foo.".as_ptr()).add(i) != 0)
             .count()
@@ -57,9 +57,9 @@ unsafe fn main_0() -> i32 {
                                             {
                                                 {
                                                     {
-                                                        match ((match (({
+                                                        match (match ({
                                                             {
-                                                                (*libcc2rs::cout_unsafe()).put((i));
+                                                                (*libcc2rs::cout_unsafe()).put(i);
                                                             };
                                                             {
                                                                 (*libcc2rs::cout_unsafe()).put_str(
@@ -72,31 +72,29 @@ unsafe fn main_0() -> i32 {
                                                                 &raw mut (*libcc2rs::cout_unsafe())
                                                             }
                                                         }
-                                                            as *mut Stream),)
+                                                            as *mut Stream,)
                                                         {
                                                             (__tmp_2,) => {
-                                                                (*__tmp_2).put(
-                                                                    (*(vec_).element((0_usize))),
-                                                                );
+                                                                (*__tmp_2)
+                                                                    .put(*(vec_).element(0_usize));
                                                                 &raw mut (*__tmp_2)
                                                             }
                                                         }
-                                                            as *mut Stream),)
+                                                            as *mut Stream,)
                                                         {
                                                             (__tmp_1,) => {
-                                                                (*__tmp_1).put(
-                                                                    (*(vec_).element((1_usize))),
-                                                                );
+                                                                (*__tmp_1)
+                                                                    .put(*(vec_).element(1_usize));
                                                             }
                                                         };
                                                         {
                                                             (*libcc2rs::cout_unsafe())
-                                                                .put(('o' as libc::c_char));
+                                                                .put('o' as libc::c_char);
                                                         }
                                                     };
                                                     {
                                                         (*libcc2rs::cout_unsafe())
-                                                            .put_str(&string_bytes((&str)));
+                                                            .put_str(&string_bytes(&str));
                                                     }
                                                 };
                                                 {
@@ -118,7 +116,7 @@ unsafe fn main_0() -> i32 {
                                         }
                                     };
                                     {
-                                        (*libcc2rs::cout_unsafe()).put((27));
+                                        (*libcc2rs::cout_unsafe()).put(27);
                                     }
                                 };
                                 {
@@ -131,7 +129,7 @@ unsafe fn main_0() -> i32 {
                                 }
                             };
                             {
-                                (*libcc2rs::cout_unsafe()).put(('\n' as libc::c_char));
+                                (*libcc2rs::cout_unsafe()).put('\n' as libc::c_char);
                             }
                         };
                         {
@@ -144,11 +142,11 @@ unsafe fn main_0() -> i32 {
                         }
                     };
                     {
-                        (*libcc2rs::cout_unsafe()).put((i));
+                        (*libcc2rs::cout_unsafe()).put(i);
                     }
                 };
                 {
-                    (*libcc2rs::cout_unsafe()).put(('.' as libc::c_char));
+                    (*libcc2rs::cout_unsafe()).put('.' as libc::c_char);
                 }
             };
             {
@@ -174,82 +172,81 @@ unsafe fn main_0() -> i32 {
                                                     {
                                                         {
                                                             (*libcc2rs::cout_unsafe())
-                                                                .put(('H' as libc::c_char));
+                                                                .put('H' as libc::c_char);
                                                         };
                                                         {
                                                             (*libcc2rs::cout_unsafe())
-                                                                .put(('e' as libc::c_char));
+                                                                .put('e' as libc::c_char);
                                                         }
                                                     };
                                                     {
                                                         (*libcc2rs::cout_unsafe())
-                                                            .put(('l' as libc::c_char));
+                                                            .put('l' as libc::c_char);
                                                     }
                                                 };
                                                 {
                                                     (*libcc2rs::cout_unsafe())
-                                                        .put(('l' as libc::c_char));
+                                                        .put('l' as libc::c_char);
                                                 }
                                             };
                                             {
-                                                (*libcc2rs::cout_unsafe())
-                                                    .put(('o' as libc::c_char));
+                                                (*libcc2rs::cout_unsafe()).put('o' as libc::c_char);
                                             }
                                         };
                                         {
-                                            (*libcc2rs::cout_unsafe()).put((',' as libc::c_char));
+                                            (*libcc2rs::cout_unsafe()).put(',' as libc::c_char);
                                         }
                                     };
                                     {
-                                        (*libcc2rs::cout_unsafe()).put((' ' as libc::c_char));
+                                        (*libcc2rs::cout_unsafe()).put(' ' as libc::c_char);
                                     }
                                 };
                                 {
-                                    (*libcc2rs::cout_unsafe()).put(('W' as libc::c_char));
+                                    (*libcc2rs::cout_unsafe()).put('W' as libc::c_char);
                                 }
                             };
                             {
-                                (*libcc2rs::cout_unsafe()).put(('o' as libc::c_char));
+                                (*libcc2rs::cout_unsafe()).put('o' as libc::c_char);
                             }
                         };
                         {
-                            (*libcc2rs::cout_unsafe()).put(('r' as libc::c_char));
+                            (*libcc2rs::cout_unsafe()).put('r' as libc::c_char);
                         }
                     };
                     {
-                        (*libcc2rs::cout_unsafe()).put(('l' as libc::c_char));
+                        (*libcc2rs::cout_unsafe()).put('l' as libc::c_char);
                     }
                 };
                 {
-                    (*libcc2rs::cout_unsafe()).put(('d' as libc::c_char));
+                    (*libcc2rs::cout_unsafe()).put('d' as libc::c_char);
                 }
             };
             {
-                (*libcc2rs::cout_unsafe()).put(('!' as libc::c_char));
+                (*libcc2rs::cout_unsafe()).put('!' as libc::c_char);
             }
         };
         {
-            (*libcc2rs::cout_unsafe()).put(('\n' as libc::c_char));
+            (*libcc2rs::cout_unsafe()).put('\n' as libc::c_char);
         }
     };
     {
-        match (({
+        match ({
             {
-                let mut __tmp_4 = { (*(vec_).element((0_usize))) };
-                (*libcc2rs::cout_unsafe()).put((__tmp_4));
+                let mut __tmp_4 = { *(vec_).element(0_usize) };
+                (*libcc2rs::cout_unsafe()).put(__tmp_4);
             };
             {
-                (*libcc2rs::cout_unsafe()).put(('\n' as libc::c_char));
+                (*libcc2rs::cout_unsafe()).put('\n' as libc::c_char);
                 &raw mut (*libcc2rs::cout_unsafe())
             }
-        } as *mut Stream),)
+        } as *mut Stream,)
         {
             (__tmp_3,) => {
-                (*__tmp_3).put((*(vec_).element((1_usize))));
+                (*__tmp_3).put(*(vec_).element(1_usize));
             }
         };
         {
-            (*libcc2rs::cout_unsafe()).put(('\n' as libc::c_char));
+            (*libcc2rs::cout_unsafe()).put('\n' as libc::c_char);
         }
     };
     {
@@ -257,11 +254,11 @@ unsafe fn main_0() -> i32 {
         {
             {
                 (*libcc2rs::cout_unsafe()).put_str(&string_bytes(
-                    (&(*temporary!(__tmp_5, make_1(&raw mut __tmp_5, c"once".as_ptr(),)))),
+                    &(*temporary!(__tmp_5, make_1(&raw mut __tmp_5, c"once".as_ptr(),))),
                 ));
             };
             {
-                (*libcc2rs::cout_unsafe()).put(('\n' as libc::c_char));
+                (*libcc2rs::cout_unsafe()).put('\n' as libc::c_char);
             }
         }
     };
@@ -269,16 +266,16 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_6: Vec<libc::c_char> = ZeroInitialization::zero_init());
         {
             (*libcc2rs::cout_unsafe()).put_str(&string_bytes(
-                (&(*temporary!(__tmp_6, make_1(&raw mut __tmp_6, c"alone".as_ptr(),)))),
+                &(*temporary!(__tmp_6, make_1(&raw mut __tmp_6, c"alone".as_ptr(),))),
             ));
         }
     };
     {
         (*libcc2rs::cout_unsafe()).endl();
     };
-    assert!(((*libcc2rs::LazyStatic::get(&raw mut made_0)) == (2)));
+    assert!((*libcc2rs::LazyStatic::get(&raw mut made_0)) == (2));
     let mut bytes: *const libc::c_char = c"\xe9\xc3\xa9".as_ptr();
-    let mut ubytes: *const u8 = (bytes as *const u8);
+    let mut ubytes: *const u8 = bytes as *const u8;
     {
         {
             {
@@ -291,7 +288,7 @@ unsafe fn main_0() -> i32 {
                             );
                         };
                         {
-                            (*libcc2rs::cout_unsafe()).put(('|' as libc::c_char));
+                            (*libcc2rs::cout_unsafe()).put('|' as libc::c_char);
                         }
                     };
                     {
@@ -301,7 +298,7 @@ unsafe fn main_0() -> i32 {
                     }
                 };
                 {
-                    (*libcc2rs::cout_unsafe()).put(('|' as libc::c_char));
+                    (*libcc2rs::cout_unsafe()).put('|' as libc::c_char);
                 }
             };
             {

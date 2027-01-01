@@ -18,14 +18,14 @@ pub struct Inner {
 }
 impl Inner {
     pub unsafe fn constructor_3(this: *mut Self, _a0: RvalueRef<Inner>) {
-        let _a0 = (_a0.as_ptr() as *mut Inner);
+        let _a0 = _a0.as_ptr() as *mut Inner;
         Constructor::construct(
-            (&raw mut (*this).values),
+            &raw mut (*this).values,
             ((&mut (*_a0).values).bind_rvalue(),),
         );
     }
     pub unsafe fn constructor_1(this: *mut Self) {
-        Constructor::construct((&raw mut (*this).values), ());
+        Constructor::construct(&raw mut (*this).values, ());
     }
 }
 #[repr(C)]
@@ -40,32 +40,32 @@ pub struct Outer {
 }
 impl Outer {
     pub unsafe fn constructor_3(this: *mut Self, _a0: RvalueRef<Outer>) {
-        let _a0 = (_a0.as_ptr() as *mut Outer);
+        let _a0 = _a0.as_ptr() as *mut Outer;
         Constructor::construct(
-            (&raw mut (*this).values),
+            &raw mut (*this).values,
             ((&mut (*_a0).values).bind_rvalue(),),
         );
         Inner::constructor_3(&raw mut (*this).inner, RvalueRef::bind(&mut (*_a0).inner));
     }
     pub unsafe fn constructor_1(this: *mut Self) {
-        Constructor::construct((&raw mut (*this).values), ());
+        Constructor::construct(&raw mut (*this).values, ());
         Inner::constructor_1(&raw mut (*this).inner);
     }
 }
 pub unsafe fn make_0(__return: *mut Outer) {
     {
         Constructor::construct(
-            (&raw mut (*__return).values),
+            &raw mut (*__return).values,
             (
-                (&mut (CxxInitializerList::new((&mut ([1, 2, 3]) as *const i32), 3)))
+                (&mut (CxxInitializerList::new(&mut ([1, 2, 3]) as *const i32, 3)))
                     .bind_parameter_object(),
             ),
         );
         {
             Constructor::construct(
-                (&raw mut (*&raw mut (*__return).inner).values),
+                &raw mut (*&raw mut (*__return).inner).values,
                 (
-                    (&mut (CxxInitializerList::new((&mut ([4, 5, 6]) as *const i32), 3)))
+                    (&mut (CxxInitializerList::new(&mut ([4, 5, 6]) as *const i32, 3)))
                         .bind_parameter_object(),
                 ),
             );
@@ -77,9 +77,9 @@ pub unsafe fn two_1(
     a: LvalueRef<Const<CxxVector<i32>>>,
     b: LvalueRef<Const<CxxVector<i32>>>,
 ) -> i32 {
-    let a = (a.as_ptr() as *const CxxVector<i32>);
-    let b = (b.as_ptr() as *const CxxVector<i32>);
-    return ((*(*a).element((0_usize))) + (*(*b).element((2_usize))));
+    let a = a.as_ptr() as *const CxxVector<i32>;
+    let b = b.as_ptr() as *const CxxVector<i32>;
+    return (*(*a).element(0_usize)) + (*(*b).element(2_usize));
 }
 pub fn main() {
     unsafe {
@@ -91,18 +91,14 @@ unsafe fn main_0() -> i32 {
     {
         temporary!(__tmp_0: Outer = ZeroInitialization::zero_init());
         temporary!(__tmp_1: Outer = ZeroInitialization::zero_init());
-        libc::printf(
-            c"%d\n".as_ptr() as *const libc::c_char,
-            ({
-                let _a: *const CxxVector<i32> =
-                    &(*(temporary!(__tmp_0, make_0(&raw mut __tmp_0,)))).values;
-                let _b: *const CxxVector<i32> =
-                    &(*(temporary!(__tmp_1, make_0(&raw mut __tmp_1,))))
-                        .inner
-                        .values;
-                two_1(LvalueRef::bind(_a), LvalueRef::bind(_b))
-            }),
-        )
+        libc::printf(c"%d\n".as_ptr() as *const libc::c_char, {
+            let _a: *const CxxVector<i32> =
+                &(*(temporary!(__tmp_0, make_0(&raw mut __tmp_0,)))).values;
+            let _b: *const CxxVector<i32> = &(*(temporary!(__tmp_1, make_0(&raw mut __tmp_1,))))
+                .inner
+                .values;
+            two_1(LvalueRef::bind(_a), LvalueRef::bind(_b))
+        })
     };
     return 0;
 }

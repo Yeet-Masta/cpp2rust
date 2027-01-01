@@ -52,11 +52,11 @@ impl std_reverse_iterator_int_ptr_ {
         (&raw mut (*this).base_).write(base);
     }
     pub unsafe fn base(this: LvalueRef<Const<Self>>) -> *mut i32 {
-        let this = (this.as_ptr() as *const std_reverse_iterator_int_ptr_);
+        let this = this.as_ptr() as *const std_reverse_iterator_int_ptr_;
         return (*this).base_;
     }
     pub unsafe fn operator_deref(this: LvalueRef<Const<Self>>) -> LvalueRef<i32> {
-        let this = (this.as_ptr() as *const std_reverse_iterator_int_ptr_);
+        let this = this.as_ptr() as *const std_reverse_iterator_int_ptr_;
         let mut position: *mut i32 = (*this).base_;
         position.prefix_dec();
         return LvalueRef::bind(&mut (*position));
@@ -64,7 +64,7 @@ impl std_reverse_iterator_int_ptr_ {
     pub unsafe fn operator_inc_8(
         this: LvalueRef<Self>,
     ) -> LvalueRef<std_reverse_iterator_int_ptr_> {
-        let this = (this.as_ptr() as *mut std_reverse_iterator_int_ptr_);
+        let this = this.as_ptr() as *mut std_reverse_iterator_int_ptr_;
         (*this).base_.prefix_dec();
         return LvalueRef::bind(&mut (*this));
     }
@@ -96,10 +96,10 @@ pub unsafe fn operator_eq_0(
     a: LvalueRef<Const<std_reverse_iterator_int_ptr_>>,
     b: LvalueRef<Const<std_reverse_iterator_int_ptr_>>,
 ) -> bool {
-    let a = (a.as_ptr() as *const std_reverse_iterator_int_ptr_);
-    let b = (b.as_ptr() as *const std_reverse_iterator_int_ptr_);
-    return ((std_reverse_iterator_int_ptr_::base(LvalueRef::bind(&raw const (*a))))
-        == (std_reverse_iterator_int_ptr_::base(LvalueRef::bind(&raw const (*b)))));
+    let a = a.as_ptr() as *const std_reverse_iterator_int_ptr_;
+    let b = b.as_ptr() as *const std_reverse_iterator_int_ptr_;
+    return (std_reverse_iterator_int_ptr_::base(LvalueRef::bind(&raw const (*a))))
+        == (std_reverse_iterator_int_ptr_::base(LvalueRef::bind(&raw const (*b))));
 }
 pub static mut disable_sized_range_1: libcc2rs::LazyStatic<bool> =
     libcc2rs::LazyStatic::new(|| unsafe { false });
@@ -112,23 +112,23 @@ pub static mut disable_sized_range_4: libcc2rs::LazyStatic<bool> =
 pub static mut disable_sized_range_5: libcc2rs::LazyStatic<bool> =
     libcc2rs::LazyStatic::new(|| unsafe { false });
 pub static mut dynamic_extent_6: libcc2rs::LazyStatic<usize> =
-    libcc2rs::LazyStatic::new(|| unsafe { (-1_i32 as usize) });
+    libcc2rs::LazyStatic::new(|| unsafe { -1_i32 as usize });
 impl std_span_const_int__18446744073709551615_ {
     pub unsafe fn constructor_4_1(this: *mut Self, array: *const [i32; 4]) {
         (&raw mut (*this).data_).write((*array).as_ptr());
-        (&raw mut (*this).size_).write((4_u64 as usize));
+        (&raw mut (*this).size_).write(4_u64 as usize);
     }
 }
 impl std_span_const_int__18446744073709551615_ {
     pub unsafe fn constructor_5_2(this: *mut Self, array: LvalueRef<[i32; 3]>) {
-        let array = (array.as_ptr() as *mut [i32; 3]);
+        let array = array.as_ptr() as *mut [i32; 3];
         (&raw mut (*this).data_).write(((*array).as_mut_ptr()).cast_const());
-        (&raw mut (*this).size_).write((3_u64 as usize));
+        (&raw mut (*this).size_).write(3_u64 as usize);
     }
 }
 impl std_span_const_int__18446744073709551615_ {
     pub unsafe fn constructor_7_3(this: *mut Self, range: LvalueRef<CxxVector<i32>>) {
-        let range = (range.as_ptr() as *mut CxxVector<i32>);
+        let range = range.as_ptr() as *mut CxxVector<i32>;
         (&raw mut (*this).data_).write(((*range).data()).cast_const());
         (&raw mut (*this).size_).write((*range).size());
         std_span_const_int__18446744073709551615_::__check((*this).size_);
@@ -136,7 +136,7 @@ impl std_span_const_int__18446744073709551615_ {
 }
 impl std_span_const_int__18446744073709551615_ {
     pub unsafe fn constructor_7_4(this: *mut Self, range: LvalueRef<Const<CxxVector<i32>>>) {
-        let range = (range.as_ptr() as *const CxxVector<i32>);
+        let range = range.as_ptr() as *const CxxVector<i32>;
         (&raw mut (*this).data_).write((*range).data());
         (&raw mut (*this).size_).write((*range).size());
         std_span_const_int__18446744073709551615_::__check((*this).size_);
@@ -147,7 +147,7 @@ impl std_span_const_int__18446744073709551615_ {
         this: *mut Self,
         other: LvalueRef<Const<std_span_int__18446744073709551615_>>,
     ) {
-        let other = (other.as_ptr() as *const std_span_int__18446744073709551615_);
+        let other = other.as_ptr() as *const std_span_int__18446744073709551615_;
         (&raw mut (*this).data_).write(
             (std_span_int__18446744073709551615_::data(LvalueRef::bind(&raw const (*other))))
                 .cast_const(),
@@ -172,19 +172,19 @@ impl std_span_const_int__18446744073709551615_ {
         this.write(<Self as Default>::default());
     }
     pub unsafe fn size(this: LvalueRef<Const<Self>>) -> usize {
-        let this = (this.as_ptr() as *const std_span_const_int__18446744073709551615_);
+        let this = this.as_ptr() as *const std_span_const_int__18446744073709551615_;
         return (*this).size_;
     }
     pub unsafe fn data(this: LvalueRef<Const<Self>>) -> *const i32 {
-        let this = (this.as_ptr() as *const std_span_const_int__18446744073709551615_);
+        let this = this.as_ptr() as *const std_span_const_int__18446744073709551615_;
         return (*this).data_;
     }
     pub unsafe fn begin(this: LvalueRef<Const<Self>>) -> *const i32 {
-        let this = (this.as_ptr() as *const std_span_const_int__18446744073709551615_);
+        let this = this.as_ptr() as *const std_span_const_int__18446744073709551615_;
         return (*this).data_;
     }
     pub unsafe fn end(this: LvalueRef<Const<Self>>) -> *const i32 {
-        let this = (this.as_ptr() as *const std_span_const_int__18446744073709551615_);
+        let this = this.as_ptr() as *const std_span_const_int__18446744073709551615_;
         return (*this).data_.offset(((*this).size_) as isize);
     }
     unsafe fn __check(mut count: usize) {
@@ -203,7 +203,7 @@ impl Default for std_span_const_int__18446744073709551615_ {
 }
 impl std_span_int__18446744073709551615_ {
     pub unsafe fn constructor_2_1(this: *mut Self, mut first: *mut i32, mut count: usize) {
-        (&raw mut (*this).data_).write(if ((count) == (0_usize)) {
+        (&raw mut (*this).data_).write(if (count) == (0_usize) {
             std::ptr::null_mut()
         } else {
             to_address_8(first)
@@ -218,8 +218,8 @@ impl std_span_int__18446744073709551615_ {
         first: ParameterObject<RandomAccessIterator<i32>>,
         last: ParameterObject<RandomAccessIterator<i32>>,
     ) {
-        let first = (first.as_ptr() as *mut RandomAccessIterator<i32>);
-        let last = (last.as_ptr() as *mut RandomAccessIterator<i32>);
+        let first = first.as_ptr() as *mut RandomAccessIterator<i32>;
+        let last = last.as_ptr() as *mut RandomAccessIterator<i32>;
         (&raw mut (*this).data_).write(
             if Cpp17EqualityComparable::is_equal(
                 (first).bind_lvalue_const(),
@@ -231,7 +231,7 @@ impl std_span_int__18446744073709551615_ {
             },
         );
         (&raw mut (*this).size_).write(
-            (({
+            ({
                 let mut __r: isize = 0;
                 Subtraction::subtraction(
                     &raw mut __r,
@@ -239,21 +239,21 @@ impl std_span_int__18446744073709551615_ {
                     (first).bind_lvalue_const(),
                 );
                 __r
-            }) as usize),
+            }) as usize,
         );
         std_span_int__18446744073709551615_::__check((*this).size_);
     }
 }
 impl std_span_int__18446744073709551615_ {
     pub unsafe fn constructor_5_3(this: *mut Self, array: LvalueRef<[i32; 3]>) {
-        let array = (array.as_ptr() as *mut [i32; 3]);
+        let array = array.as_ptr() as *mut [i32; 3];
         (&raw mut (*this).data_).write((*array).as_mut_ptr());
-        (&raw mut (*this).size_).write((3_u64 as usize));
+        (&raw mut (*this).size_).write(3_u64 as usize);
     }
 }
 impl std_span_int__18446744073709551615_ {
     pub unsafe fn constructor_7_4(this: *mut Self, range: LvalueRef<CxxVector<i32>>) {
-        let range = (range.as_ptr() as *mut CxxVector<i32>);
+        let range = range.as_ptr() as *mut CxxVector<i32>;
         (&raw mut (*this).data_).write((*range).data());
         (&raw mut (*this).size_).write((*range).size());
         std_span_int__18446744073709551615_::__check((*this).size_);
@@ -261,7 +261,7 @@ impl std_span_int__18446744073709551615_ {
 }
 impl std_span_int__18446744073709551615_ {
     pub unsafe fn constructor_9_5(this: *mut Self, other: LvalueRef<Const<std_span_int__4_>>) {
-        let other = (other.as_ptr() as *const std_span_int__4_);
+        let other = other.as_ptr() as *const std_span_int__4_;
         (&raw mut (*this).data_)
             .write(std_span_int__4_::data(LvalueRef::bind(&raw const (*other))));
         (&raw mut (*this).size_)
@@ -280,20 +280,19 @@ pub struct std_span_int__18446744073709551615_ {
 }
 impl std_span_int__18446744073709551615_ {
     pub unsafe fn size(this: LvalueRef<Const<Self>>) -> usize {
-        let this = (this.as_ptr() as *const std_span_int__18446744073709551615_);
+        let this = this.as_ptr() as *const std_span_int__18446744073709551615_;
         return (*this).size_;
     }
     pub unsafe fn size_bytes(this: LvalueRef<Const<Self>>) -> usize {
-        let this = (this.as_ptr() as *const std_span_int__18446744073709551615_);
-        return (((*this).size_ as u64).wrapping_mul((::std::mem::size_of::<i32>() as u64))
-            as usize);
+        let this = this.as_ptr() as *const std_span_int__18446744073709551615_;
+        return ((*this).size_ as u64).wrapping_mul(::std::mem::size_of::<i32>() as u64) as usize;
     }
     pub unsafe fn empty(this: LvalueRef<Const<Self>>) -> bool {
-        let this = (this.as_ptr() as *const std_span_int__18446744073709551615_);
-        return (((*this).size_) == (0_usize));
+        let this = this.as_ptr() as *const std_span_int__18446744073709551615_;
+        return ((*this).size_) == (0_usize);
     }
     pub unsafe fn front(this: LvalueRef<Const<Self>>) -> LvalueRef<i32> {
-        let this = (this.as_ptr() as *const std_span_int__18446744073709551615_);
+        let this = this.as_ptr() as *const std_span_int__18446744073709551615_;
         return LvalueRef::bind(
             &mut (*((std_span_int__18446744073709551615_::operator_index(
                 LvalueRef::bind(&raw const (*this)),
@@ -303,7 +302,7 @@ impl std_span_int__18446744073709551615_ {
         );
     }
     pub unsafe fn back(this: LvalueRef<Const<Self>>) -> LvalueRef<i32> {
-        let this = (this.as_ptr() as *const std_span_int__18446744073709551615_);
+        let this = this.as_ptr() as *const std_span_int__18446744073709551615_;
         return LvalueRef::bind(
             &mut (*(({
                 let _i: usize = ((*this).size_).wrapping_sub(1_usize);
@@ -316,26 +315,26 @@ impl std_span_int__18446744073709551615_ {
         );
     }
     pub unsafe fn operator_index(this: LvalueRef<Const<Self>>, mut i: usize) -> LvalueRef<i32> {
-        let this = (this.as_ptr() as *const std_span_int__18446744073709551615_);
-        if ((i) >= ((*this).size_)) {
+        let this = this.as_ptr() as *const std_span_int__18446744073709551615_;
+        if (i) >= ((*this).size_) {
             std::process::abort();
         }
         return LvalueRef::bind(&mut (*(*this).data_.offset((i) as isize)));
     }
     pub unsafe fn data(this: LvalueRef<Const<Self>>) -> *mut i32 {
-        let this = (this.as_ptr() as *const std_span_int__18446744073709551615_);
+        let this = this.as_ptr() as *const std_span_int__18446744073709551615_;
         return (*this).data_;
     }
     pub unsafe fn begin(this: LvalueRef<Const<Self>>) -> *mut i32 {
-        let this = (this.as_ptr() as *const std_span_int__18446744073709551615_);
+        let this = this.as_ptr() as *const std_span_int__18446744073709551615_;
         return (*this).data_;
     }
     pub unsafe fn end(this: LvalueRef<Const<Self>>) -> *mut i32 {
-        let this = (this.as_ptr() as *const std_span_int__18446744073709551615_);
+        let this = this.as_ptr() as *const std_span_int__18446744073709551615_;
         return (*this).data_.offset(((*this).size_) as isize);
     }
     pub unsafe fn rbegin(this: LvalueRef<Const<Self>>) -> std_reverse_iterator_int_ptr_ {
-        let this = (this.as_ptr() as *const std_span_int__18446744073709551615_);
+        let this = this.as_ptr() as *const std_span_int__18446744073709551615_;
         return {
             let mut __v: std_reverse_iterator_int_ptr_ = ZeroInitialization::zero_init();
             std_reverse_iterator_int_ptr_::constructor_2(
@@ -346,7 +345,7 @@ impl std_span_int__18446744073709551615_ {
         };
     }
     pub unsafe fn rend(this: LvalueRef<Const<Self>>) -> std_reverse_iterator_int_ptr_ {
-        let this = (this.as_ptr() as *const std_span_int__18446744073709551615_);
+        let this = this.as_ptr() as *const std_span_int__18446744073709551615_;
         return {
             let mut __v: std_reverse_iterator_int_ptr_ = ZeroInitialization::zero_init();
             std_reverse_iterator_int_ptr_::constructor_2(
@@ -360,7 +359,7 @@ impl std_span_int__18446744073709551615_ {
         this: LvalueRef<Const<Self>>,
         mut count: usize,
     ) -> std_span_int__18446744073709551615_ {
-        let this = (this.as_ptr() as *const std_span_int__18446744073709551615_);
+        let this = this.as_ptr() as *const std_span_int__18446744073709551615_;
         return {
             let mut __v: std_span_int__18446744073709551615_ = ZeroInitialization::zero_init();
             std_span_int__18446744073709551615_::constructor_2_1(
@@ -380,8 +379,8 @@ impl std_span_int__18446744073709551615_ {
         {}
     }
     unsafe fn __at_most(this: LvalueRef<Const<Self>>, mut count: usize) -> usize {
-        let this = (this.as_ptr() as *const std_span_int__18446744073709551615_);
-        if ((count) > ((*this).size_)) {
+        let this = this.as_ptr() as *const std_span_int__18446744073709551615_;
+        if (count) > ((*this).size_) {
             std::process::abort();
         }
         return count;
@@ -390,11 +389,11 @@ impl std_span_int__18446744073709551615_ {
 impl std_span_int__4_ {
     pub unsafe fn constructor_4_1(this: *mut Self, array: *mut [i32; 4]) {
         (&raw mut (*this).data_).write((*array).as_mut_ptr());
-        (&raw mut (*this).size_).write((4_u64 as usize));
+        (&raw mut (*this).size_).write(4_u64 as usize);
     }
 }
 pub static mut extent_11: libcc2rs::LazyStatic<usize> =
-    libcc2rs::LazyStatic::new(|| unsafe { (4_u64 as usize) });
+    libcc2rs::LazyStatic::new(|| unsafe { 4_u64 as usize });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -406,26 +405,26 @@ pub struct std_span_int__4_ {
 }
 impl std_span_int__4_ {
     pub unsafe fn size(this: LvalueRef<Const<Self>>) -> usize {
-        let this = (this.as_ptr() as *const std_span_int__4_);
+        let this = this.as_ptr() as *const std_span_int__4_;
         return (*this).size_;
     }
     pub unsafe fn operator_index(this: LvalueRef<Const<Self>>, mut i: usize) -> LvalueRef<i32> {
-        let this = (this.as_ptr() as *const std_span_int__4_);
-        if ((i) >= ((*this).size_)) {
+        let this = this.as_ptr() as *const std_span_int__4_;
+        if (i) >= ((*this).size_) {
             std::process::abort();
         }
         return LvalueRef::bind(&mut (*(*this).data_.offset((i) as isize)));
     }
     pub unsafe fn data(this: LvalueRef<Const<Self>>) -> *mut i32 {
-        let this = (this.as_ptr() as *const std_span_int__4_);
+        let this = this.as_ptr() as *const std_span_int__4_;
         return (*this).data_;
     }
     pub unsafe fn begin(this: LvalueRef<Const<Self>>) -> *mut i32 {
-        let this = (this.as_ptr() as *const std_span_int__4_);
+        let this = this.as_ptr() as *const std_span_int__4_;
         return (*this).data_;
     }
     pub unsafe fn end(this: LvalueRef<Const<Self>>) -> *mut i32 {
-        let this = (this.as_ptr() as *const std_span_int__4_);
+        let this = this.as_ptr() as *const std_span_int__4_;
         return (*this).data_.offset(((*this).size_) as isize);
     }
     pub unsafe fn subspan(
@@ -433,7 +432,7 @@ impl std_span_int__4_ {
         mut offset: usize,
         mut count: usize,
     ) -> std_span_int__18446744073709551615_ {
-        let this = (this.as_ptr() as *const std_span_int__4_);
+        let this = this.as_ptr() as *const std_span_int__4_;
         let mut rest: usize = ((*this).size_)
             .wrapping_sub(std_span_int__4_::__at_most(LvalueRef::bind(this), offset));
         if ((count) != (18446744073709551615 as usize)) && ((count) > (rest)) {
@@ -444,7 +443,7 @@ impl std_span_int__4_ {
             std_span_int__18446744073709551615_::constructor_2_1(
                 &raw mut __v,
                 (*this).data_.offset((offset) as isize),
-                if ((count) == (18446744073709551615 as usize)) {
+                if (count) == (18446744073709551615 as usize) {
                     rest
                 } else {
                     count
@@ -454,20 +453,20 @@ impl std_span_int__4_ {
         };
     }
     unsafe fn __at_most(this: LvalueRef<Const<Self>>, mut count: usize) -> usize {
-        let this = (this.as_ptr() as *const std_span_int__4_);
-        if ((count) > ((*this).size_)) {
+        let this = this.as_ptr() as *const std_span_int__4_;
+        if (count) > ((*this).size_) {
             std::process::abort();
         }
         return count;
     }
     pub unsafe fn first_22_2(this: LvalueRef<Const<Self>>) -> std_span_int__2_ {
-        let this = (this.as_ptr() as *const std_span_int__4_);
+        let this = this.as_ptr() as *const std_span_int__4_;
         return {
             let mut __v: std_span_int__2_ = ZeroInitialization::zero_init();
             std_span_int__2_::constructor_2_1(
                 &raw mut __v,
                 (*this).data_,
-                std_span_int__4_::__at_most(LvalueRef::bind(this), (2_u64 as usize)),
+                std_span_int__4_::__at_most(LvalueRef::bind(this), 2_u64 as usize),
             );
             __v
         };
@@ -475,7 +474,7 @@ impl std_span_int__4_ {
 }
 impl std_span_int__2_ {
     pub unsafe fn constructor_2_1(this: *mut Self, mut first: *mut i32, mut count: usize) {
-        (&raw mut (*this).data_).write(if ((count) == (0_usize)) {
+        (&raw mut (*this).data_).write(if (count) == (0_usize) {
             std::ptr::null_mut()
         } else {
             to_address_8(first)
@@ -495,26 +494,26 @@ pub struct std_span_int__2_ {
 }
 impl std_span_int__2_ {
     pub unsafe fn size(this: LvalueRef<Const<Self>>) -> usize {
-        let this = (this.as_ptr() as *const std_span_int__2_);
+        let this = this.as_ptr() as *const std_span_int__2_;
         return (*this).size_;
     }
     pub unsafe fn operator_index(this: LvalueRef<Const<Self>>, mut i: usize) -> LvalueRef<i32> {
-        let this = (this.as_ptr() as *const std_span_int__2_);
-        if ((i) >= ((*this).size_)) {
+        let this = this.as_ptr() as *const std_span_int__2_;
+        if (i) >= ((*this).size_) {
             std::process::abort();
         }
         return LvalueRef::bind(&mut (*(*this).data_.offset((i) as isize)));
     }
     pub unsafe fn data(this: LvalueRef<Const<Self>>) -> *mut i32 {
-        let this = (this.as_ptr() as *const std_span_int__2_);
+        let this = this.as_ptr() as *const std_span_int__2_;
         return (*this).data_;
     }
     pub unsafe fn begin(this: LvalueRef<Const<Self>>) -> *mut i32 {
-        let this = (this.as_ptr() as *const std_span_int__2_);
+        let this = this.as_ptr() as *const std_span_int__2_;
         return (*this).data_;
     }
     pub unsafe fn end(this: LvalueRef<Const<Self>>) -> *mut i32 {
-        let this = (this.as_ptr() as *const std_span_int__2_);
+        let this = this.as_ptr() as *const std_span_int__2_;
         return (*this).data_.offset(((*this).size_) as isize);
     }
     unsafe fn __check(mut count: usize) {
@@ -525,7 +524,7 @@ impl std_span_int__2_ {
 }
 impl std_span_const_std_byte__18446744073709551615_ {
     pub unsafe fn constructor_2_1(this: *mut Self, mut first: *const u8, mut count: usize) {
-        (&raw mut (*this).data_).write(if ((count) == (0_usize)) {
+        (&raw mut (*this).data_).write(if (count) == (0_usize) {
             std::ptr::null()
         } else {
             to_address_13(first)
@@ -545,19 +544,19 @@ pub struct std_span_const_std_byte__18446744073709551615_ {
 }
 impl std_span_const_std_byte__18446744073709551615_ {
     pub unsafe fn size(this: LvalueRef<Const<Self>>) -> usize {
-        let this = (this.as_ptr() as *const std_span_const_std_byte__18446744073709551615_);
+        let this = this.as_ptr() as *const std_span_const_std_byte__18446744073709551615_;
         return (*this).size_;
     }
     pub unsafe fn data(this: LvalueRef<Const<Self>>) -> *const u8 {
-        let this = (this.as_ptr() as *const std_span_const_std_byte__18446744073709551615_);
+        let this = this.as_ptr() as *const std_span_const_std_byte__18446744073709551615_;
         return (*this).data_;
     }
     pub unsafe fn begin(this: LvalueRef<Const<Self>>) -> *const u8 {
-        let this = (this.as_ptr() as *const std_span_const_std_byte__18446744073709551615_);
+        let this = this.as_ptr() as *const std_span_const_std_byte__18446744073709551615_;
         return (*this).data_;
     }
     pub unsafe fn end(this: LvalueRef<Const<Self>>) -> *const u8 {
-        let this = (this.as_ptr() as *const std_span_const_std_byte__18446744073709551615_);
+        let this = this.as_ptr() as *const std_span_const_std_byte__18446744073709551615_;
         return (*this).data_.offset(((*this).size_) as isize);
     }
     unsafe fn __check(mut count: usize) {
@@ -566,9 +565,9 @@ impl std_span_const_std_byte__18446744073709551615_ {
 }
 impl std_span_const_char__18446744073709551615_ {
     pub unsafe fn constructor_7_1(this: *mut Self, range: LvalueRef<Vec<libc::c_char>>) {
-        let range = (range.as_ptr() as *mut Vec<libc::c_char>);
+        let range = range.as_ptr() as *mut Vec<libc::c_char>;
         (&raw mut (*this).data_).write(((*range).as_mut_ptr()).cast_const());
-        (&raw mut (*this).size_).write(((*range).len() - 1));
+        (&raw mut (*this).size_).write((*range).len() - 1);
         std_span_const_char__18446744073709551615_::__check((*this).size_);
     }
 }
@@ -583,29 +582,29 @@ pub struct std_span_const_char__18446744073709551615_ {
 }
 impl std_span_const_char__18446744073709551615_ {
     pub unsafe fn size(this: LvalueRef<Const<Self>>) -> usize {
-        let this = (this.as_ptr() as *const std_span_const_char__18446744073709551615_);
+        let this = this.as_ptr() as *const std_span_const_char__18446744073709551615_;
         return (*this).size_;
     }
     pub unsafe fn operator_index(
         this: LvalueRef<Const<Self>>,
         mut i: usize,
     ) -> LvalueRef<Const<libc::c_char>> {
-        let this = (this.as_ptr() as *const std_span_const_char__18446744073709551615_);
-        if ((i) >= ((*this).size_)) {
+        let this = this.as_ptr() as *const std_span_const_char__18446744073709551615_;
+        if (i) >= ((*this).size_) {
             std::process::abort();
         }
         return LvalueRef::bind(&(*(*this).data_.offset((i) as isize)));
     }
     pub unsafe fn data(this: LvalueRef<Const<Self>>) -> *const libc::c_char {
-        let this = (this.as_ptr() as *const std_span_const_char__18446744073709551615_);
+        let this = this.as_ptr() as *const std_span_const_char__18446744073709551615_;
         return (*this).data_;
     }
     pub unsafe fn begin(this: LvalueRef<Const<Self>>) -> *const libc::c_char {
-        let this = (this.as_ptr() as *const std_span_const_char__18446744073709551615_);
+        let this = this.as_ptr() as *const std_span_const_char__18446744073709551615_;
         return (*this).data_;
     }
     pub unsafe fn end(this: LvalueRef<Const<Self>>) -> *const libc::c_char {
-        let this = (this.as_ptr() as *const std_span_const_char__18446744073709551615_);
+        let this = this.as_ptr() as *const std_span_const_char__18446744073709551615_;
         return (*this).data_.offset(((*this).size_) as isize);
     }
     unsafe fn __check(mut count: usize) {
@@ -634,7 +633,7 @@ pub unsafe fn as_bytes_16(
             ZeroInitialization::zero_init();
         std_span_const_std_byte__18446744073709551615_::constructor_2_1(
             &raw mut __v,
-            (std_span_int__18446744073709551615_::data(LvalueRef::bind(&raw const s)) as *const u8),
+            std_span_int__18446744073709551615_::data(LvalueRef::bind(&raw const s)) as *const u8,
             std_span_int__18446744073709551615_::size_bytes(LvalueRef::bind(&raw const s)),
         );
         __v
@@ -651,7 +650,7 @@ pub unsafe fn total_17(mut s: std_span_const_int__18446744073709551615_) -> i32 
             (&mut __begin1).bind_lvalue(),
             (&mut __end1).bind_lvalue_const(),
         ) {
-            let mut x: i32 = (*__begin1);
+            let mut x: i32 = *__begin1;
             t += x;
         }
     }
@@ -673,25 +672,25 @@ pub unsafe fn fill_18(mut s: std_span_int__18446744073709551615_, mut v: i32) {
     }
 }
 pub unsafe fn fixed_19(mut s: std_span_int__4_) -> i32 {
-    return ((((4_u64 as u64).wrapping_mul(100_u64) as u64).wrapping_add(
-        ((*((std_span_int__4_::operator_index(
+    return (((4_u64 as u64).wrapping_mul(100_u64) as u64).wrapping_add(
+        (*((std_span_int__4_::operator_index(
             LvalueRef::bind(&raw const s),
-            ((4_u64 as u64).wrapping_sub(1_u64) as usize),
+            (4_u64 as u64).wrapping_sub(1_u64) as usize,
         ))
-        .as_ptr() as *mut i32)) as u64),
-    )) as i32);
+        .as_ptr() as *mut i32)) as u64,
+    )) as i32;
 }
 pub unsafe fn fixed_20(mut s: std_span_int__2_) -> i32 {
-    return ((((2_u64 as u64).wrapping_mul(100_u64) as u64).wrapping_add(
-        ((*((std_span_int__2_::operator_index(
+    return (((2_u64 as u64).wrapping_mul(100_u64) as u64).wrapping_add(
+        (*((std_span_int__2_::operator_index(
             LvalueRef::bind(&raw const s),
-            ((2_u64 as u64).wrapping_sub(1_u64) as usize),
+            (2_u64 as u64).wrapping_sub(1_u64) as usize,
         ))
-        .as_ptr() as *mut i32)) as u64),
-    )) as i32);
+        .as_ptr() as *mut i32)) as u64,
+    )) as i32;
 }
 pub unsafe fn tab_21(o: LvalueRef<Stream>) -> LvalueRef<Stream> {
-    let o = (o.as_ptr() as *mut Stream);
+    let o = o.as_ptr() as *mut Stream;
     return LvalueRef::bind(
         &mut (*{
             (*o).put_str(
@@ -702,10 +701,10 @@ pub unsafe fn tab_21(o: LvalueRef<Stream>) -> LvalueRef<Stream> {
     );
 }
 pub unsafe fn skip_22(i: LvalueRef<Stream>) -> LvalueRef<Stream> {
-    let i = (i.as_ptr() as *mut Stream);
-    let mut c: libc::c_char = (0 as libc::c_char);
+    let i = i.as_ptr() as *mut Stream;
+    let mut c: libc::c_char = 0 as libc::c_char;
     {
-        (*i).get_char((&mut c));
+        (*i).get_char(&mut c);
     };
     return LvalueRef::bind(i);
 }
@@ -717,30 +716,30 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     let mut a: [i32; 4] = [1, 2, 3, 4];
-    object!(v, (CxxVector<i32>), |v| Constructor::construct(
-        (v),
+    object!(v, CxxVector<i32>, |v| Constructor::construct(
+        v,
         (
-            (&mut (CxxInitializerList::new((&mut ([5, 6, 7,]) as *const i32), 3)))
+            (&mut (CxxInitializerList::new(&mut ([5, 6, 7,]) as *const i32, 3)))
                 .bind_parameter_object(),
         )
     ));
-    object!(cv, (CxxVector<i32>), |cv| Constructor::construct(
-        (cv),
+    object!(cv, CxxVector<i32>, |cv| Constructor::construct(
+        cv,
         (
-            (&mut (CxxInitializerList::new((&mut ([1, 1,]) as *const i32), 2)))
+            (&mut (CxxInitializerList::new(&mut ([1, 1,]) as *const i32, 2)))
                 .bind_parameter_object(),
         )
     ));
-    let mut r: [i32; 3] = ([7, 8, 9]);
+    let mut r: [i32; 3] = [7, 8, 9];
     libc::printf(
         c"%d %d %d %d %d\n".as_ptr() as *const libc::c_char,
-        (total_17({
+        total_17({
             let mut __v: std_span_const_int__18446744073709551615_ =
                 ZeroInitialization::zero_init();
             std_span_const_int__18446744073709551615_::constructor_4_1(&raw mut __v, &a);
             __v
-        })),
-        (total_17({
+        }),
+        total_17({
             let mut __v: std_span_const_int__18446744073709551615_ =
                 ZeroInitialization::zero_init();
             std_span_const_int__18446744073709551615_::constructor_7_3(
@@ -748,8 +747,8 @@ unsafe fn main_0() -> i32 {
                 LvalueRef::bind(&mut v),
             );
             __v
-        })),
-        (total_17({
+        }),
+        total_17({
             let mut __v: std_span_const_int__18446744073709551615_ =
                 ZeroInitialization::zero_init();
             std_span_const_int__18446744073709551615_::constructor_7_4(
@@ -757,8 +756,8 @@ unsafe fn main_0() -> i32 {
                 LvalueRef::bind(&cv),
             );
             __v
-        })),
-        (total_17({
+        }),
+        total_17({
             let mut __v: std_span_const_int__18446744073709551615_ =
                 ZeroInitialization::zero_init();
             std_span_const_int__18446744073709551615_::constructor_5_2(
@@ -766,8 +765,8 @@ unsafe fn main_0() -> i32 {
                 LvalueRef::bind(&mut r),
             );
             __v
-        })),
-        (total_17(<std_span_const_int__18446744073709551615_>::default())),
+        }),
+        total_17(<std_span_const_int__18446744073709551615_>::default()),
     );
     fill_18(
         {
@@ -816,19 +815,19 @@ unsafe fn main_0() -> i32 {
     };
     libc::printf(
         c"%d %d %d %d %d %d\n".as_ptr() as *const libc::c_char,
-        (*(v).element((2_usize))),
-        (a[(0) as usize]),
-        (a[(1) as usize]),
-        (a[(2) as usize]),
-        (a[(3) as usize]),
-        (r[(2_usize)]),
+        *(v).element(2_usize),
+        a[(0) as usize],
+        a[(1) as usize],
+        a[(2) as usize],
+        a[(3) as usize],
+        r[2_usize],
     );
     object!(s, std_span_int__4_::constructor_4_1(&mut a));
     const _: () = assert!(true, "decltype(s)::extent == 4");;
     libc::printf(
         c"%d %d\n".as_ptr() as *const libc::c_char,
-        (fixed_19(s)),
-        (fixed_20(std_span_int__4_::first_22_2(LvalueRef::bind(&raw const s)))),
+        fixed_19(s),
+        fixed_20(std_span_int__4_::first_22_2(LvalueRef::bind(&raw const s))),
     );
     object!(
         d,
@@ -836,15 +835,15 @@ unsafe fn main_0() -> i32 {
     );
     libc::printf(
         c"%zu %zu %d %d %d\n".as_ptr() as *const libc::c_char,
-        (std_span_int__18446744073709551615_::size(LvalueRef::bind(&raw const d))),
-        (std_span_int__18446744073709551615_::size_bytes(LvalueRef::bind(&raw const d))),
-        (std_span_int__18446744073709551615_::empty(LvalueRef::bind(&raw const d)) as i32),
-        (*((std_span_int__18446744073709551615_::front(LvalueRef::bind(&raw const d))).as_ptr()
-            as *mut i32)),
-        (*((std_span_int__18446744073709551615_::back(LvalueRef::bind(&raw const d))).as_ptr()
-            as *mut i32)),
+        std_span_int__18446744073709551615_::size(LvalueRef::bind(&raw const d)),
+        std_span_int__18446744073709551615_::size_bytes(LvalueRef::bind(&raw const d)),
+        std_span_int__18446744073709551615_::empty(LvalueRef::bind(&raw const d)) as i32,
+        *((std_span_int__18446744073709551615_::front(LvalueRef::bind(&raw const d))).as_ptr()
+            as *mut i32),
+        *((std_span_int__18446744073709551615_::back(LvalueRef::bind(&raw const d))).as_ptr()
+            as *mut i32),
     );
-    ({
+    {
         let _first: *mut i32 =
             std_span_int__18446744073709551615_::begin(LvalueRef::bind(&raw const d));
         let _last: *mut i32 =
@@ -854,11 +853,11 @@ unsafe fn main_0() -> i32 {
             _last,
             FnPtr::<fn(i32, i32) -> bool>::new(|mut x: i32, mut y: i32| -> bool {
                 unsafe {
-                    return ((x) > (y));
+                    return (x) > (y);
                 }
             }),
         )
-    });
+    };
     {
         let mut it: std_reverse_iterator_int_ptr_ =
             std_span_int__18446744073709551615_::rbegin(LvalueRef::bind(&raw const d));
@@ -876,10 +875,10 @@ unsafe fn main_0() -> i32 {
             'for_body: {
                 libc::printf(
                     c"%d ".as_ptr() as *const libc::c_char,
-                    (*((std_reverse_iterator_int_ptr_::operator_deref(LvalueRef::bind(
+                    *((std_reverse_iterator_int_ptr_::operator_deref(LvalueRef::bind(
                         &raw const it,
                     )))
-                    .as_ptr() as *mut i32)),
+                    .as_ptr() as *mut i32),
                 );
             }
             std_reverse_iterator_int_ptr_::operator_inc_8(LvalueRef::bind(&raw mut it));
@@ -889,13 +888,13 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_3: std_span_const_std_byte__18446744073709551615_ = ZeroInitialization::zero_init());
         libc::printf(
             c"%zu\n".as_ptr() as *const libc::c_char,
-            (std_span_const_std_byte__18446744073709551615_::size(LvalueRef::bind(
+            std_span_const_std_byte__18446744073709551615_::size(LvalueRef::bind(
                 &(*(temporary!(__tmp_3 = as_bytes_16(d,)))),
-            ))),
+            )),
         )
     };
     let mut str: Vec<libc::c_char> = std::slice::from_raw_parts(
-        (c"abc".as_ptr()),
+        c"abc".as_ptr(),
         (0..)
             .take_while(|&i| *(c"abc".as_ptr()).add(i) != 0)
             .count()
@@ -909,14 +908,14 @@ unsafe fn main_0() -> i32 {
     );
     libc::printf(
         c"%c%zu\n".as_ptr() as *const libc::c_char,
-        ((*((std_span_const_char__18446744073709551615_::operator_index(
+        (*((std_span_const_char__18446744073709551615_::operator_index(
             LvalueRef::bind(&raw const cs),
             1_usize,
         ))
-        .as_ptr() as *const libc::c_char)) as i32),
-        (std_span_const_char__18446744073709551615_::size(LvalueRef::bind(&raw const cs))),
+        .as_ptr() as *const libc::c_char)) as i32,
+        std_span_const_char__18446744073709551615_::size(LvalueRef::bind(&raw const cs)),
     );
-    object!(e, (std_span_int__18446744073709551615_), |e| {
+    object!(e, std_span_int__18446744073709551615_, |e| {
         temporary!(__tmp_4: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
         temporary!(__tmp_5: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
         std_span_int__18446744073709551615_::constructor_3_2(
@@ -925,7 +924,7 @@ unsafe fn main_0() -> i32 {
             ParameterObject::bind(temporary!(
                 __tmp_5,
                 Subtraction::subtraction(
-                    (&raw mut __tmp_5),
+                    &raw mut __tmp_5,
                     (&mut ((v).end())).bind_lvalue_const(),
                     (&(1_isize)).bind_lvalue_const()
                 )
@@ -935,7 +934,7 @@ unsafe fn main_0() -> i32 {
     d = e;
     libc::printf(
         c"%d\n".as_ptr() as *const libc::c_char,
-        (total_17({
+        total_17({
             let mut __v: std_span_const_int__18446744073709551615_ =
                 ZeroInitialization::zero_init();
             std_span_const_int__18446744073709551615_::constructor_9_5(
@@ -943,24 +942,24 @@ unsafe fn main_0() -> i32 {
                 LvalueRef::bind(&d),
             );
             __v
-        })),
+        }),
     );
-    match ((match ((((basic_ostream_operator_LessLess_24(
+    match (match (((basic_ostream_operator_LessLess_24(
         LvalueRef::bind(
             &mut (*{
-                (*libcc2rs::cout_unsafe()).put((1));
+                (*libcc2rs::cout_unsafe()).put(1);
                 &mut (*libcc2rs::cout_unsafe())
             }),
         ),
         Some(tab_21 as unsafe fn(LvalueRef<Stream>) -> LvalueRef<Stream>),
     ))
-    .as_ptr() as *mut Stream) as *mut Stream),)
+    .as_ptr() as *mut Stream) as *mut Stream,)
     {
         (__tmp_7,) => {
-            (*__tmp_7).put((2));
+            (*__tmp_7).put(2);
             &raw mut (*__tmp_7)
         }
-    } as *mut Stream),)
+    } as *mut Stream,)
     {
         (__tmp_6,) => {
             (*__tmp_6).endl();
@@ -990,15 +989,15 @@ pub unsafe fn to_address_13(mut p: *const u8) -> *const u8 {
     return p;
 }
 pub unsafe fn to_address_9(p: LvalueRef<Const<RandomAccessIterator<i32>>>) -> *mut i32 {
-    let p = (p.as_ptr() as *const RandomAccessIterator<i32>);
+    let p = p.as_ptr() as *const RandomAccessIterator<i32>;
     return to_address_8(Indirection::indirection((p).bind_lvalue_const()).as_ptr());
 }
 pub unsafe fn basic_ostream_operator_LessLess_24(
     self_: LvalueRef<Stream>,
     mut f: Option<unsafe fn(LvalueRef<Stream>) -> LvalueRef<Stream>>,
 ) -> LvalueRef<Stream> {
-    let self_ = (self_.as_ptr() as *mut Stream);
-    return LvalueRef::bind((((f).unwrap()(LvalueRef::bind(self_))).as_ptr() as *mut Stream));
+    let self_ = self_.as_ptr() as *mut Stream;
+    return LvalueRef::bind(((f).unwrap()(LvalueRef::bind(self_))).as_ptr() as *mut Stream);
 }
 pub unsafe fn __cpp2rust_init_globals() {
     libcc2rs::LazyStatic::get(&raw mut disable_sized_range_1);

@@ -47,10 +47,10 @@ pub fn test_1() {
     ));
     (*obj.borrow_mut()).before = 1;
     anon_0::as_int(field_ptr!(obj.as_pointer(), anon_0)).write(2);
-    assert!((((obj.as_pointer()).member::<i32>(pm).read()) == 2));
+    assert!(((obj.as_pointer()).member::<i32>(pm).read()) == 2);
     (obj.as_pointer()).member::<i32>(pm).write(3);
-    assert!(((anon_0::as_int(field_ptr!(obj.as_pointer(), anon_0)).read()) == 3));
-    assert!(({ (*obj.borrow()).before } == 1));
+    assert!((anon_0::as_int(field_ptr!(obj.as_pointer(), anon_0)).read()) == 3);
+    assert!({ (*obj.borrow()).before } == 1);
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -81,7 +81,7 @@ pub fn test_2() {
     let base: Value<p3_1_member_named_through_derived_class_DeclaresValue> = Rc::new(RefCell::new(
         p3_1_member_named_through_derived_class_DeclaresValue { value: 3 },
     ));
-    assert!((((base.as_pointer()).member::<i32>(pm).read()) == 3));
+    assert!(((base.as_pointer()).member::<i32>(pm).read()) == 3);
     let derived: Value<p3_1_member_named_through_derived_class_InheritsValue> = Rc::new(
         RefCell::new(p3_1_member_named_through_derived_class_InheritsValue {
             __base: p3_1_member_named_through_derived_class_DeclaresValue { value: 4 },
@@ -89,10 +89,10 @@ pub fn test_2() {
         }),
     );
     assert!(
-        (((field_ptr!(derived.as_pointer(), __base))
+        ((field_ptr!(derived.as_pointer(), __base))
             .member::<i32>(pm)
             .read())
-            == 4)
+            == 4
     );
 }
 pub fn main() {
@@ -100,8 +100,12 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    ({ test_1() });
-    ({ test_2() });
+    {
+        test_1()
+    };
+    {
+        test_2()
+    };
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

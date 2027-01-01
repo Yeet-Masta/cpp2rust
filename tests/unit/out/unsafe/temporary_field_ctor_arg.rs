@@ -18,22 +18,22 @@ pub struct Outer {
 }
 impl Outer {
     pub unsafe fn constructor_3(this: *mut Self, _a0: RvalueRef<Outer>) {
-        let _a0 = (_a0.as_ptr() as *mut Outer);
+        let _a0 = _a0.as_ptr() as *mut Outer;
         Constructor::construct(
-            (&raw mut (*this).values),
+            &raw mut (*this).values,
             ((&mut (*_a0).values).bind_rvalue(),),
         );
     }
     pub unsafe fn constructor_1(this: *mut Self) {
-        Constructor::construct((&raw mut (*this).values), ());
+        Constructor::construct(&raw mut (*this).values, ());
     }
 }
 pub unsafe fn make_0(__return: *mut Outer) {
     {
         Constructor::construct(
-            (&raw mut (*__return).values),
+            &raw mut (*__return).values,
             (
-                (&mut (CxxInitializerList::new((&mut ([1, 2, 3, 4]) as *const i32), 4)))
+                (&mut (CxxInitializerList::new(&mut ([1, 2, 3, 4]) as *const i32, 4)))
                     .bind_parameter_object(),
             ),
         );
@@ -50,8 +50,8 @@ pub struct H {
 }
 impl H {
     pub unsafe fn constructor_1(this: *mut Self, values: LvalueRef<Const<CxxVector<i32>>>) {
-        let values = (values.as_ptr() as *const CxxVector<i32>);
-        (&raw mut (*this).last).write((*(*values).element((3_usize))));
+        let values = values.as_ptr() as *const CxxVector<i32>;
+        (&raw mut (*this).last).write(*(*values).element(3_usize));
     }
 }
 pub fn main() {
@@ -61,14 +61,14 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    object!(h, (H), |h| {
+    object!(h, H, |h| {
         temporary!(__tmp_0: Outer = ZeroInitialization::zero_init());
         H::constructor_1(
             h,
             LvalueRef::bind(&(*(temporary!(__tmp_0, make_0(&raw mut __tmp_0,)))).values),
         )
     });
-    libc::printf(c"%d\n".as_ptr() as *const libc::c_char, (h.last));
+    libc::printf(c"%d\n".as_ptr() as *const libc::c_char, h.last);
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

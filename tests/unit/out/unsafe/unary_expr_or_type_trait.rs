@@ -17,10 +17,10 @@ pub struct S {
     pub x: i64,
 }
 pub unsafe fn pack_size_0() -> u64 {
-    return ((0 as usize).wrapping_add((0 as usize)) as u64);
+    return (0 as usize).wrapping_add(0 as usize) as u64;
 }
 pub unsafe fn pack_size_1(mut args_0: i32, mut args_1: f64) -> u64 {
-    return ((2 as usize).wrapping_add((2 as usize)) as u64);
+    return (2 as usize).wrapping_add(2 as usize) as u64;
 }
 pub unsafe fn may_throw_2() {}
 pub unsafe fn no_throw_3() {}
@@ -33,19 +33,19 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     let mut arr: [i64; 4] = [0_i64; 4];
     let mut s: S = <S>::default();
-    assert!(((::std::mem::size_of::<i32>()) == (4_usize)));
-    assert!(((::std::mem::size_of::<[i64; 4]>()) == (32_usize)));
-    assert!(((::std::mem::size_of::<S>()) == (16_usize)));
-    assert!(((::std::mem::align_of::<i32>()) == (4_usize)));
-    assert!(((::std::mem::align_of::<S>()) == (16_usize)));
-    assert!(((::std::mem::align_of::<[i64; 4]>()) == (8_usize)));
-    assert!(((::std::mem::align_of::<S>()) == (16_usize)));
-    assert!(((pack_size_0()) == (0_u64)));
-    assert!(((pack_size_1(1, 2_f64,)) == (4_u64)));
-    assert!((true));
-    assert!((!(false)));
+    assert!((::std::mem::size_of::<i32>()) == (4_usize));
+    assert!((::std::mem::size_of::<[i64; 4]>()) == (32_usize));
+    assert!((::std::mem::size_of::<S>()) == (16_usize));
+    assert!((::std::mem::align_of::<i32>()) == (4_usize));
+    assert!((::std::mem::align_of::<S>()) == (16_usize));
+    assert!((::std::mem::align_of::<[i64; 4]>()) == (8_usize));
+    assert!((::std::mem::align_of::<S>()) == (16_usize));
+    assert!((pack_size_0()) == (0_u64));
+    assert!((pack_size_1(1, 2_f64,)) == (4_u64));
+    assert!(true);
+    assert!(!(false));
     let mut may: bool = false;
-    assert!((!(may)));
+    assert!(!(may));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

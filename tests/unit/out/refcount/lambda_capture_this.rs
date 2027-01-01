@@ -26,7 +26,7 @@ impl S {
     }
     pub fn scaled(this: LvalueRef<Const<Self>>) -> i32 {
         let this = this.const_cast();
-        return (field!(this, n).read() * field!(this, step).read());
+        return field!(this, n).read() * field!(this, step).read();
     }
     pub fn bump(this: LvalueRef<Self>, mut by: i32) {
         let this = this.as_pointer();
@@ -36,12 +36,16 @@ impl S {
             },
             |mut k: i32| {
                 {
-                    field!((*this_.borrow()), n).with_mut(|__v| *__v = *__v + k)
+                    field!(*this_.borrow(), n).with_mut(|__v| *__v = *__v + k)
                 };
             }
         )));
-        ({ (*inc.borrow()).call(by) });
-        ({ (*inc.borrow()).call(by) });
+        {
+            (*inc.borrow()).call(by)
+        };
+        {
+            (*inc.borrow()).call(by)
+        };
     }
     pub fn bump_via_method(this: LvalueRef<Self>, mut by: i32) {
         let this = this.as_pointer();
@@ -50,10 +54,14 @@ impl S {
                 let this_: Value<Ptr<S>> = Rc::new(RefCell::new((this).clone()));
             },
             |mut k: i32| {
-                ({ S::add(LvalueRef::bind({ (*this_.borrow()).clone() }), k) });
+                {
+                    S::add(LvalueRef::bind({ (*this_.borrow()).clone() }), k)
+                };
             }
         )));
-        ({ (*inc.borrow()).call(by) });
+        {
+            (*inc.borrow()).call(by)
+        };
     }
     pub fn read_scaled(this: LvalueRef<Const<Self>>) -> i32 {
         let this = this.const_cast();
@@ -62,10 +70,10 @@ impl S {
                 let this_: Value<Ptr<S>> = Rc::new(RefCell::new((this).clone()));
             },
             || -> i32 {
-                return ({ S::scaled(LvalueRef::bind({ (*this_.borrow()).clone() })) });
+                return { S::scaled(LvalueRef::bind({ (*this_.borrow()).clone() })) };
             }
         )));
-        return ({ (*get.borrow()).call() });
+        return { (*get.borrow()).call() };
     }
 }
 pub fn main() {
@@ -74,11 +82,15 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     let s: Value<S> = Rc::new(RefCell::new(S { n: 0, step: 2 }));
-    ({ S::bump(LvalueRef::bind(s.as_pointer()), 3) });
-    assert!(({ (*s.borrow()).n } == 6));
-    ({ S::bump_via_method(LvalueRef::bind(s.as_pointer()), 4) });
-    assert!(({ (*s.borrow()).n } == 10));
-    assert!((({ S::read_scaled(LvalueRef::bind(s.as_pointer()),) }) == 20));
+    {
+        S::bump(LvalueRef::bind(s.as_pointer()), 3)
+    };
+    assert!({ (*s.borrow()).n } == 6);
+    {
+        S::bump_via_method(LvalueRef::bind(s.as_pointer()), 4)
+    };
+    assert!({ (*s.borrow()).n } == 10);
+    assert!(({ S::read_scaled(LvalueRef::bind(s.as_pointer()),) }) == 20);
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

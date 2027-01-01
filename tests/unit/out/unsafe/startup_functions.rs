@@ -19,13 +19,13 @@ pub struct Global {
 impl Global {
     pub unsafe fn constructor_1(this: *mut Self, mut n: *const libc::c_char) {
         (&raw mut (*this).name).write(n);
-        libc::printf(c"+%s\n".as_ptr() as *const libc::c_char, ((*this).name));
+        libc::printf(c"+%s\n".as_ptr() as *const libc::c_char, (*this).name);
     }
 }
 impl Destructible for Global {
     unsafe fn destroy(this: LvalueRef<Self>) {
-        let this = (this.as_ptr() as *mut Global);
-        libc::printf(c"-%s\n".as_ptr() as *const libc::c_char, ((*this).name));
+        let this = this.as_ptr() as *mut Global;
+        libc::printf(c"-%s\n".as_ptr() as *const libc::c_char, (*this).name);
     }
 }
 pub static mut ready_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0_i32 });
@@ -47,7 +47,7 @@ pub static mut first_1: std::cell::LazyCell<Box<Global>> = std::cell::LazyCell::
 pub unsafe fn setup_2() {
     libc::printf(
         c"setup %d\n".as_ptr() as *const libc::c_char,
-        (*std::cell::LazyCell::force_mut(&mut *&raw mut ready_0)),
+        *std::cell::LazyCell::force_mut(&mut *&raw mut ready_0),
     );
     (*std::cell::LazyCell::force_mut(&mut *&raw mut ready_0)) = 1;
 }
@@ -67,25 +67,25 @@ pub static mut second_3: std::cell::LazyCell<Box<Global>> = std::cell::LazyCell:
     }
 });
 pub unsafe fn early_4() {
-    libc::puts((c"early 200".as_ptr()));
+    libc::puts(c"early 200".as_ptr());
 }
 pub unsafe fn earlier_5() {
-    libc::puts((c"early 150".as_ptr()));
+    libc::puts(c"early 150".as_ptr());
 }
 pub unsafe fn after1_6() {
-    libc::puts((c"after 1".as_ptr()));
+    libc::puts(c"after 1".as_ptr());
 }
 pub unsafe fn after2_7() {
-    libc::puts((c"after 2".as_ptr()));
+    libc::puts(c"after 2".as_ptr());
 }
 pub unsafe fn last200_8() {
-    libc::puts((c"last 200".as_ptr()));
+    libc::puts(c"last 200".as_ptr());
 }
 pub unsafe fn last150_9() {
-    libc::puts((c"last 150".as_ptr()));
+    libc::puts(c"last 150".as_ptr());
 }
 pub unsafe fn both_10() {
-    libc::puts((c"both".as_ptr()));
+    libc::puts(c"both".as_ptr());
 }
 pub fn main() {
     unsafe {
@@ -94,14 +94,12 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    libcc2rs::c_atexit_unsafe(
-        (Some(|| unsafe {
-            libc::puts((c"atexit".as_ptr()));
-        })),
-    );
+    libcc2rs::c_atexit_unsafe(Some(|| unsafe {
+        libc::puts(c"atexit".as_ptr());
+    }));
     libc::printf(
         c"main %d\n".as_ptr() as *const libc::c_char,
-        (*std::cell::LazyCell::force_mut(&mut *&raw mut ready_0)),
+        *std::cell::LazyCell::force_mut(&mut *&raw mut ready_0),
     );
     0
 }

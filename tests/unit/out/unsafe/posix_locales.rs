@@ -46,57 +46,53 @@ pub struct lconv {
 }
 pub unsafe fn localeconv_0() -> *mut lconv {
     let mut strings: [*mut *mut libc::c_char; 10] = [
-        (&mut (*libcc2rs::LazyStatic::get(&raw mut result_1)).decimal_point
-            as *mut *mut libc::c_char),
-        (&mut (*libcc2rs::LazyStatic::get(&raw mut result_1)).thousands_sep
-            as *mut *mut libc::c_char),
-        (&mut (*libcc2rs::LazyStatic::get(&raw mut result_1)).grouping as *mut *mut libc::c_char),
-        (&mut (*libcc2rs::LazyStatic::get(&raw mut result_1)).int_curr_symbol
-            as *mut *mut libc::c_char),
-        (&mut (*libcc2rs::LazyStatic::get(&raw mut result_1)).currency_symbol
-            as *mut *mut libc::c_char),
-        (&mut (*libcc2rs::LazyStatic::get(&raw mut result_1)).mon_decimal_point
-            as *mut *mut libc::c_char),
-        (&mut (*libcc2rs::LazyStatic::get(&raw mut result_1)).mon_thousands_sep
-            as *mut *mut libc::c_char),
-        (&mut (*libcc2rs::LazyStatic::get(&raw mut result_1)).mon_grouping
-            as *mut *mut libc::c_char),
-        (&mut (*libcc2rs::LazyStatic::get(&raw mut result_1)).positive_sign
-            as *mut *mut libc::c_char),
-        (&mut (*libcc2rs::LazyStatic::get(&raw mut result_1)).negative_sign
-            as *mut *mut libc::c_char),
+        &mut (*libcc2rs::LazyStatic::get(&raw mut result_1)).decimal_point
+            as *mut *mut libc::c_char,
+        &mut (*libcc2rs::LazyStatic::get(&raw mut result_1)).thousands_sep
+            as *mut *mut libc::c_char,
+        &mut (*libcc2rs::LazyStatic::get(&raw mut result_1)).grouping as *mut *mut libc::c_char,
+        &mut (*libcc2rs::LazyStatic::get(&raw mut result_1)).int_curr_symbol
+            as *mut *mut libc::c_char,
+        &mut (*libcc2rs::LazyStatic::get(&raw mut result_1)).currency_symbol
+            as *mut *mut libc::c_char,
+        &mut (*libcc2rs::LazyStatic::get(&raw mut result_1)).mon_decimal_point
+            as *mut *mut libc::c_char,
+        &mut (*libcc2rs::LazyStatic::get(&raw mut result_1)).mon_thousands_sep
+            as *mut *mut libc::c_char,
+        &mut (*libcc2rs::LazyStatic::get(&raw mut result_1)).mon_grouping as *mut *mut libc::c_char,
+        &mut (*libcc2rs::LazyStatic::get(&raw mut result_1)).positive_sign
+            as *mut *mut libc::c_char,
+        &mut (*libcc2rs::LazyStatic::get(&raw mut result_1)).negative_sign
+            as *mut *mut libc::c_char,
     ];
     {
         let mut i: i32 = 0;
-        'loop_: while ((i) < (10)) {
+        'loop_: while (i) < (10) {
             'for_body: {
-                (*strings[(i) as usize]) = libcc2rs::c_locale_string_unsafe((i));
+                (*strings[(i) as usize]) = libcc2rs::c_locale_string_unsafe(i);
             }
             i.prefix_inc();
         }
     }
-    (*libcc2rs::LazyStatic::get(&raw mut result_1)).int_frac_digits =
-        libcc2rs::c_locale_number((0));
-    (*libcc2rs::LazyStatic::get(&raw mut result_1)).frac_digits = libcc2rs::c_locale_number((1));
-    (*libcc2rs::LazyStatic::get(&raw mut result_1)).p_cs_precedes = libcc2rs::c_locale_number((2));
-    (*libcc2rs::LazyStatic::get(&raw mut result_1)).p_sep_by_space = libcc2rs::c_locale_number((3));
-    (*libcc2rs::LazyStatic::get(&raw mut result_1)).n_cs_precedes = libcc2rs::c_locale_number((4));
-    (*libcc2rs::LazyStatic::get(&raw mut result_1)).n_sep_by_space = libcc2rs::c_locale_number((5));
-    (*libcc2rs::LazyStatic::get(&raw mut result_1)).p_sign_posn = libcc2rs::c_locale_number((6));
-    (*libcc2rs::LazyStatic::get(&raw mut result_1)).n_sign_posn = libcc2rs::c_locale_number((7));
+    (*libcc2rs::LazyStatic::get(&raw mut result_1)).int_frac_digits = libcc2rs::c_locale_number(0);
+    (*libcc2rs::LazyStatic::get(&raw mut result_1)).frac_digits = libcc2rs::c_locale_number(1);
+    (*libcc2rs::LazyStatic::get(&raw mut result_1)).p_cs_precedes = libcc2rs::c_locale_number(2);
+    (*libcc2rs::LazyStatic::get(&raw mut result_1)).p_sep_by_space = libcc2rs::c_locale_number(3);
+    (*libcc2rs::LazyStatic::get(&raw mut result_1)).n_cs_precedes = libcc2rs::c_locale_number(4);
+    (*libcc2rs::LazyStatic::get(&raw mut result_1)).n_sep_by_space = libcc2rs::c_locale_number(5);
+    (*libcc2rs::LazyStatic::get(&raw mut result_1)).p_sign_posn = libcc2rs::c_locale_number(6);
+    (*libcc2rs::LazyStatic::get(&raw mut result_1)).n_sign_posn = libcc2rs::c_locale_number(7);
     (*libcc2rs::LazyStatic::get(&raw mut result_1)).int_p_cs_precedes =
-        libcc2rs::c_locale_number((8));
+        libcc2rs::c_locale_number(8);
     (*libcc2rs::LazyStatic::get(&raw mut result_1)).int_p_sep_by_space =
-        libcc2rs::c_locale_number((9));
+        libcc2rs::c_locale_number(9);
     (*libcc2rs::LazyStatic::get(&raw mut result_1)).int_n_cs_precedes =
-        libcc2rs::c_locale_number((10));
+        libcc2rs::c_locale_number(10);
     (*libcc2rs::LazyStatic::get(&raw mut result_1)).int_n_sep_by_space =
-        libcc2rs::c_locale_number((11));
-    (*libcc2rs::LazyStatic::get(&raw mut result_1)).int_p_sign_posn =
-        libcc2rs::c_locale_number((12));
-    (*libcc2rs::LazyStatic::get(&raw mut result_1)).int_n_sign_posn =
-        libcc2rs::c_locale_number((13));
-    return (&raw mut (*libcc2rs::LazyStatic::get(&raw mut result_1)) as *mut lconv);
+        libcc2rs::c_locale_number(11);
+    (*libcc2rs::LazyStatic::get(&raw mut result_1)).int_p_sign_posn = libcc2rs::c_locale_number(12);
+    (*libcc2rs::LazyStatic::get(&raw mut result_1)).int_n_sign_posn = libcc2rs::c_locale_number(13);
+    return &raw mut (*libcc2rs::LazyStatic::get(&raw mut result_1)) as *mut lconv;
 }
 static mut result_1: libcc2rs::LazyStatic<lconv> =
     libcc2rs::LazyStatic::new(|| unsafe { <lconv>::default() });
@@ -108,22 +104,21 @@ pub struct if_nameindex {
 }
 pub unsafe fn if_nameindex_2() -> *mut if_nameindex {
     let mut count: i32 = 0;
-    'loop_: while ((libcc2rs::interface_at((count))) != (0_u32)) {
+    'loop_: while (libcc2rs::interface_at(count)) != (0_u32) {
         count.prefix_inc();
     }
-    let mut names: *mut if_nameindex = ((c_calloc(
-        (((count) + (1)) as usize),
-        (::std::mem::size_of::<if_nameindex>()),
-    )) as *mut if_nameindex);
+    let mut names: *mut if_nameindex = (c_calloc(
+        ((count) + (1)) as usize,
+        ::std::mem::size_of::<if_nameindex>(),
+    )) as *mut if_nameindex;
     {
         let mut i: i32 = 0;
-        'loop_: while ((i) < (count)) {
+        'loop_: while (i) < (count) {
             'for_body: {
                 let mut name: [libc::c_char; 16] = [0 as libc::c_char; 16];
-                (*names.offset((i) as isize)).if_index = libcc2rs::interface_at((i));
+                (*names.offset((i) as isize)).if_index = libcc2rs::interface_at(i);
                 if_indextoname_foreign((*names.offset((i) as isize)).if_index, name.as_mut_ptr());
-                (*names.offset((i) as isize)).if_name =
-                    c_strdup(((name.as_mut_ptr()).cast_const()));
+                (*names.offset((i) as isize)).if_name = c_strdup((name.as_mut_ptr()).cast_const());
             }
             i.prefix_inc();
         }
@@ -135,12 +130,12 @@ pub unsafe fn if_freenameindex_3(mut names: *mut if_nameindex) {
         let mut name: *mut if_nameindex = names;
         'loop_: while !((*name).if_name).is_null() {
             'for_body: {
-                c_free(((*name).if_name as *mut ::libc::c_void));
+                c_free((*name).if_name as *mut ::libc::c_void);
             }
             name.prefix_inc();
         }
     }
-    c_free((names as *mut ::libc::c_void));
+    c_free(names as *mut ::libc::c_void);
 }
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
@@ -152,19 +147,19 @@ pub struct wordexp_t {
 pub unsafe fn wordfree_4(mut result: *mut wordexp_t) {
     {
         let mut i: usize = 0_usize;
-        'loop_: while ((!((*result).we_wordv).is_null()) && ((i) < ((*result).we_wordc))) {
+        'loop_: while (!((*result).we_wordv).is_null()) && ((i) < ((*result).we_wordc)) {
             'for_body: {
                 c_free(
-                    ((*(*result)
+                    (*(*result)
                         .we_wordv
                         .offset((((*result).we_offs).wrapping_add(i)) as isize))
-                        as *mut ::libc::c_void),
+                        as *mut ::libc::c_void,
                 );
             }
             i.prefix_inc();
         }
     }
-    c_free(((*result).we_wordv as *mut ::libc::c_void));
+    c_free((*result).we_wordv as *mut ::libc::c_void);
     (*result).we_wordv = std::ptr::null_mut();
     (*result).we_wordc = 0_usize;
 }
@@ -173,7 +168,7 @@ pub unsafe fn wordexp_5(
     mut result: *mut wordexp_t,
     mut flags: i32,
 ) -> i32 {
-    if (((flags) & (8_i32)) != 0) {
+    if ((flags) & (8_i32)) != 0 {
         wordfree_4(result);
     }
     if !(((flags) & (2_i32)) != 0) {
@@ -183,26 +178,26 @@ pub unsafe fn wordexp_5(
     if !(((flags) & (1_i32)) != 0) {
         (*result).we_offs = 0_usize;
     }
-    let mut status: i32 = libcc2rs::c_wordexp_unsafe((words), (flags));
-    if ((status) != (0)) {
+    let mut status: i32 = libcc2rs::c_wordexp_unsafe(words, flags);
+    if (status) != (0) {
         return status;
     }
     let mut word: *const libc::c_char = libcc2rs::c_next_word_unsafe();
     let mut used: usize = ((*result).we_offs).wrapping_add((*result).we_wordc);
     if !(!((*result).we_wordv).is_null()) {
-        (*result).we_wordv = ((c_calloc(
-            ((used).wrapping_add(1_usize)),
-            (::std::mem::size_of::<*mut libc::c_char>()),
-        )) as *mut *mut libc::c_char);
+        (*result).we_wordv = (c_calloc(
+            (used).wrapping_add(1_usize),
+            ::std::mem::size_of::<*mut libc::c_char>(),
+        )) as *mut *mut libc::c_char;
     }
     'loop_: while !(word).is_null() {
-        (*result).we_wordv = ((c_realloc(
-            ((*result).we_wordv as *mut ::libc::c_void),
-            ((((used).wrapping_add(2_usize)) as u64)
-                .wrapping_mul((::std::mem::size_of::<*mut libc::c_char>() as u64))
-                as usize),
-        )) as *mut *mut libc::c_char);
-        (*(*result).we_wordv.offset((used.postfix_inc()) as isize)) = c_strdup((word));
+        (*result).we_wordv = (c_realloc(
+            (*result).we_wordv as *mut ::libc::c_void,
+            (((used).wrapping_add(2_usize)) as u64)
+                .wrapping_mul(::std::mem::size_of::<*mut libc::c_char>() as u64)
+                as usize,
+        )) as *mut *mut libc::c_char;
+        (*(*result).we_wordv.offset((used.postfix_inc()) as isize)) = c_strdup(word);
         (*(*result).we_wordv.offset((used) as isize)) = std::ptr::null_mut();
         (*result).we_wordc.prefix_inc();
         word = libcc2rs::c_next_word_unsafe();
@@ -218,18 +213,18 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     libc::printf(
         (c"%s\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-        (libc::setlocale((6), ((c"C".as_ptr().cast_mut()).cast_const()))),
+        libc::setlocale(6, (c"C".as_ptr().cast_mut()).cast_const()),
     );
     let mut conv: *mut lconv = localeconv_0();
     libc::printf(
         (c"[%s] [%s] [%s] %d\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-        ((*conv).decimal_point),
-        ((*conv).thousands_sep),
-        ((*conv).currency_symbol),
-        ((((*conv).frac_digits as i32) == (127)) as i32),
+        (*conv).decimal_point,
+        (*conv).thousands_sep,
+        (*conv).currency_symbol,
+        (((*conv).frac_digits as i32) == (127)) as i32,
     );
     let mut c: *mut __locale_struct = newlocale_foreign(
-        (((((((((((((1) << (0)) | ((1) << (1))) | ((1) << (2))) | ((1) << (3)))
+        ((((((((((((1) << (0)) | ((1) << (1))) | ((1) << (2))) | ((1) << (3)))
             | ((1) << (4)))
             | ((1) << (5)))
             | ((1) << (7)))
@@ -237,47 +232,47 @@ unsafe fn main_0() -> i32 {
             | ((1) << (9)))
             | ((1) << (10)))
             | ((1) << (11)))
-            | ((1) << (12))),
+            | ((1) << (12)),
         (c"C".as_ptr().cast_mut()).cast_const(),
-        (0 as *mut __locale_struct),
+        0 as *mut __locale_struct,
     );
     libc::printf(
         (c"%d\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-        ((!((c).is_null())) as i32),
+        (!((c).is_null())) as i32,
     );
     let mut end: *mut libc::c_char = std::ptr::null_mut();
     libc::printf(
         (c"%g %s\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-        (strtod_l_foreign(
+        strtod_l_foreign(
             (c"2.5x".as_ptr().cast_mut()).cast_const(),
-            (&mut end as *mut *mut libc::c_char),
+            &mut end as *mut *mut libc::c_char,
             c,
-        )),
-        (end),
+        ),
+        end,
     );
     libc::printf(
         (c"%ld %lu\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-        (strtol_l_foreign(
+        strtol_l_foreign(
             (c"-42".as_ptr().cast_mut()).cast_const(),
             std::ptr::null_mut(),
             10,
             c,
-        )),
-        (strtoul_l_foreign(
+        ),
+        strtoul_l_foreign(
             (c"ff".as_ptr().cast_mut()).cast_const(),
             std::ptr::null_mut(),
             16,
             c,
-        )),
+        ),
     );
-    let mut t: ::libc::time_t = (86400 as ::libc::time_t);
+    let mut t: ::libc::time_t = 86400 as ::libc::time_t;
     let mut tm: ::libc::tm = std::mem::zeroed();
     libc::gmtime_r(
-        ((&mut t as *mut ::libc::time_t).cast_const()),
-        (&mut tm as *mut ::libc::tm),
+        (&mut t as *mut ::libc::time_t).cast_const(),
+        &mut tm as *mut ::libc::tm,
     );
-    let mut text: [libc::c_char; 64] = [(0 as libc::c_char); 64];
-    ({
+    let mut text: [libc::c_char; 64] = [0 as libc::c_char; 64];
+    {
         let ___s: *mut libc::c_char = text.as_mut_ptr();
         let ___maxsize: usize = ::std::mem::size_of::<[libc::c_char; 64]>();
         strftime_l_foreign(
@@ -287,13 +282,13 @@ unsafe fn main_0() -> i32 {
             (&mut tm as *mut ::libc::tm).cast_const(),
             c,
         )
-    });
-    libc::puts(((text.as_mut_ptr()).cast_const()));
+    };
+    libc::puts((text.as_mut_ptr()).cast_const());
     let mut old: *mut __locale_struct = uselocale_foreign(c);
     libc::printf(
         (c"%d %d\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-        (((old) == (-1_i64 as *mut __locale_struct)) as i32),
-        (((uselocale_foreign((0 as *mut __locale_struct))) == (c)) as i32),
+        ((old) == (-1_i64 as *mut __locale_struct)) as i32,
+        ((uselocale_foreign(0 as *mut __locale_struct)) == (c)) as i32,
     );
     uselocale_foreign(old);
     let mut copy: *mut __locale_struct = duplocale_foreign(c);
@@ -301,72 +296,72 @@ unsafe fn main_0() -> i32 {
     freelocale_foreign(copy);
     libc::printf(
         (c"%zd ".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-        (libcc2rs::c_strfmon_unsafe(
-            (text.as_mut_ptr()),
-            (::std::mem::size_of::<[libc::c_char; 64]>()),
+        libcc2rs::c_strfmon_unsafe(
+            text.as_mut_ptr(),
+            ::std::mem::size_of::<[libc::c_char; 64]>(),
             None,
-            ((c"%n".as_ptr().cast_mut()).cast_const()),
+            (c"%n".as_ptr().cast_mut()).cast_const(),
             &Box::<[VaArg]>::from([(1234.567_f64).into()]),
-        )),
+        ),
     );
-    libc::puts(((text.as_mut_ptr()).cast_const()));
+    libc::puts((text.as_mut_ptr()).cast_const());
     libc::printf(
         (c"%zd ".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-        (libcc2rs::c_strfmon_unsafe(
-            (text.as_mut_ptr()),
-            (::std::mem::size_of::<[libc::c_char; 64]>()),
+        libcc2rs::c_strfmon_unsafe(
+            text.as_mut_ptr(),
+            ::std::mem::size_of::<[libc::c_char; 64]>(),
             None,
-            ((c"[%8.2i]".as_ptr().cast_mut()).cast_const()),
+            (c"[%8.2i]".as_ptr().cast_mut()).cast_const(),
             &Box::<[VaArg]>::from([(2.5_f64).into()]),
-        )),
+        ),
     );
-    libc::puts(((text.as_mut_ptr()).cast_const()));
+    libc::puts((text.as_mut_ptr()).cast_const());
     libc::setenv(
-        ((c"NAME".as_ptr().cast_mut()).cast_const()),
-        ((c"two words".as_ptr().cast_mut()).cast_const()),
-        (1),
+        (c"NAME".as_ptr().cast_mut()).cast_const(),
+        (c"two words".as_ptr().cast_mut()).cast_const(),
+        1,
     );
     let mut words: wordexp_t = <wordexp_t>::default();
     libc::printf(
         (c"%d\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-        (wordexp_5(
+        wordexp_5(
             (c"one $NAME \'a b\' \"$NAME\"".as_ptr().cast_mut()).cast_const(),
-            (&mut words as *mut wordexp_t),
+            &mut words as *mut wordexp_t,
             0,
-        )),
+        ),
     );
     {
         let mut i: usize = 0_usize;
-        'loop_: while ((i) < (words.we_wordc)) {
+        'loop_: while (i) < (words.we_wordc) {
             'for_body: {
                 libc::printf(
                     (c"<%s>".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-                    (*words.we_wordv.offset((i) as isize)),
+                    *words.we_wordv.offset((i) as isize),
                 );
             }
             i.prefix_inc();
         }
     }
-    libc::puts(((c"".as_ptr().cast_mut()).cast_const()));
-    wordfree_4((&mut words as *mut wordexp_t));
+    libc::puts((c"".as_ptr().cast_mut()).cast_const());
+    wordfree_4(&mut words as *mut wordexp_t);
     libc::printf(
         (c"%d\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-        (((wordexp_5(
+        ((wordexp_5(
             (c"a | b".as_ptr().cast_mut()).cast_const(),
-            (&mut words as *mut wordexp_t),
+            &mut words as *mut wordexp_t,
             0,
-        )) == (2_i32)) as i32),
+        )) == (2_i32)) as i32,
     );
     let mut list: *mut if_nameindex = if_nameindex_2();
     let mut loop_: i32 = 0;
     {
         let mut i: *mut if_nameindex = list;
-        'loop_: while (((*i).if_index != 0) || (!((*i).if_name).is_null())) {
+        'loop_: while ((*i).if_index != 0) || (!((*i).if_name).is_null()) {
             'for_body: {
-                loop_ |= (!(libc::strcmp(
-                    (((*i).if_name).cast_const()),
-                    ((c"lo".as_ptr().cast_mut()).cast_const()),
-                ) != 0) as i32);
+                loop_ |= !(libc::strcmp(
+                    ((*i).if_name).cast_const(),
+                    (c"lo".as_ptr().cast_mut()).cast_const(),
+                ) != 0) as i32;
             }
             i.prefix_inc();
         }
@@ -374,16 +369,16 @@ unsafe fn main_0() -> i32 {
     if_freenameindex_3(list);
     libc::printf(
         (c"%d\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-        (loop_),
+        loop_,
     );
-    let mut name: [libc::c_char; 16] = [(0 as libc::c_char); 16];
+    let mut name: [libc::c_char; 16] = [0 as libc::c_char; 16];
     libc::printf(
         (c"%s %u\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-        (if_indextoname_foreign(
-            libc::if_nametoindex(((c"lo".as_ptr().cast_mut()).cast_const())),
+        if_indextoname_foreign(
+            libc::if_nametoindex((c"lo".as_ptr().cast_mut()).cast_const()),
             name.as_mut_ptr(),
-        )),
-        (libc::if_nametoindex(((c"nosuch".as_ptr().cast_mut()).cast_const()))),
+        ),
+        libc::if_nametoindex((c"nosuch".as_ptr().cast_mut()).cast_const()),
     );
     return 0;
 }

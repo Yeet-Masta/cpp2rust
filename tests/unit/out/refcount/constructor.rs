@@ -22,7 +22,7 @@ pub struct S {
 impl S {
     pub fn const_method(this: LvalueRef<Const<Self>>) -> i32 {
         let this = this.const_cast();
-        return (field!(this, v).read() * 2);
+        return field!(this, v).read() * 2;
     }
     pub fn mut_method(this: LvalueRef<Self>) {
         let this = this.as_pointer();
@@ -32,16 +32,20 @@ impl S {
     }
     pub fn constructor_1(this: Ptr<Self>, mut init: i32) {
         field!(this, v).write(init);
-        ({ S::mut_method(LvalueRef::bind(this.clone())) });
-        let __rhs = ({ S::const_method(LvalueRef::bind(this.clone())) });
+        {
+            S::mut_method(LvalueRef::bind(this.clone()))
+        };
+        let __rhs = { S::const_method(LvalueRef::bind(this.clone())) };
         total_0.with(|rc| *rc.borrow_mut() += __rhs);
     }
 }
 impl Destructible for S {
     fn destroy(this: LvalueRef<Self>) {
         let this = this.as_pointer();
-        ({ S::mut_method(LvalueRef::bind(this.clone())) });
-        let __rhs = ({ S::const_method(LvalueRef::bind(this.clone())) });
+        {
+            S::mut_method(LvalueRef::bind(this.clone()))
+        };
+        let __rhs = { S::const_method(LvalueRef::bind(this.clone())) };
         total_0.with(|rc| *rc.borrow_mut() += __rhs);
     }
 }
@@ -62,7 +66,7 @@ impl Point {
         field!(this, y).write(y);
     }
     pub fn constructor_2(this: Ptr<Self>, mut v: i32) {
-        Point::constructor_1(this.clone(), v, (v + 1));
+        Point::constructor_1(this.clone(), v, v + 1);
         {
             field!(this, y).with_mut(|__v| *__v = *__v * 10)
         };
@@ -81,16 +85,16 @@ pub fn main() {
 fn main_0() -> i32 {
     {
         object!(s, S::constructor_1(3));
-        assert!(({ (*s.borrow()).v } == 4));
-        assert!((total_0.with(|rc| *rc.borrow()) == 8));
+        assert!({ (*s.borrow()).v } == 4);
+        assert!(total_0.with(|rc| *rc.borrow()) == 8);
     }
-    assert!((total_0.with(|rc| *rc.borrow()) == 18));
+    assert!(total_0.with(|rc| *rc.borrow()) == 18);
     object!(p, Point::constructor_3());
-    assert!(({ (*p.borrow()).x } == 104));
-    assert!(({ (*p.borrow()).y } == 50));
+    assert!({ (*p.borrow()).x } == 104);
+    assert!({ (*p.borrow()).y } == 50);
     object!(q, Point::constructor_2(7));
-    assert!(({ (*q.borrow()).x } == 7));
-    assert!(({ (*q.borrow()).y } == 80));
+    assert!({ (*q.borrow()).x } == 7);
+    assert!({ (*q.borrow()).y } == 80);
     return 0;
 }
 pub fn __cpp2rust_init_globals() {

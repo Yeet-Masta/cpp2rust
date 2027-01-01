@@ -41,9 +41,9 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    assert!(({ (*T1_0.with(Value::clone).borrow()).count } == 1_usize));
+    assert!({ (*T1_0.with(Value::clone).borrow()).count } == 1_usize);
     assert!(
-        ({
+        {
             let mut __it1 = (array_field_ptr!(T1_0.with(|v| v.as_pointer()), rows)
                 .offset(0)
                 .decay())
@@ -59,17 +59,15 @@ fn main_0() -> i32 {
                     break 0;
                 }
             }
-        } == 0)
+        } == 0
     );
+    assert!({
+        ((*T1_0.with(Value::clone).borrow()).rows[(1) as usize][(0) as usize] as i32)
+            == ('\0' as i32)
+    });
+    assert!({ (*T2_1.with(Value::clone).borrow()).count } == 2_usize);
     assert!(
-        ({
-            (((*T1_0.with(Value::clone).borrow()).rows[(1) as usize][(0) as usize] as i32)
-                == ('\0' as i32))
-        })
-    );
-    assert!(({ (*T2_1.with(Value::clone).borrow()).count } == 2_usize));
-    assert!(
-        ({
+        {
             let mut __it1 = (array_field_ptr!(T2_1.with(|v| v.as_pointer()), rows)
                 .offset(0)
                 .decay())
@@ -85,10 +83,10 @@ fn main_0() -> i32 {
                     break 0;
                 }
             }
-        } == 0)
+        } == 0
     );
     assert!(
-        ({
+        {
             let mut __it1 = (array_field_ptr!(T2_1.with(|v| v.as_pointer()), rows)
                 .offset(1)
                 .decay())
@@ -104,14 +102,12 @@ fn main_0() -> i32 {
                     break 0;
                 }
             }
-        } == 0)
+        } == 0
     );
-    assert!(
-        ({
-            (((*T2_1.with(Value::clone).borrow()).rows[(2) as usize][(0) as usize] as i32)
-                == ('\0' as i32))
-        })
-    );
+    assert!({
+        ((*T2_1.with(Value::clone).borrow()).rows[(2) as usize][(0) as usize] as i32)
+            == ('\0' as i32)
+    });
     let local: Value<table> = Rc::new(RefCell::new(table {
         rows: Box::<[_]>::from([
             i8::array_from_literal(b"one\0\0\0\0\0\0\0"),
@@ -121,7 +117,7 @@ fn main_0() -> i32 {
         count: 3_usize,
     }));
     assert!(
-        ({
+        {
             let mut __it1 = (array_field_ptr!(local.as_pointer(), rows).offset(2).decay())
                 .to_c_string_iterator();
             let mut __it2 = (Ptr::<i8>::from_string_literal(b"three")).to_c_string_iterator();
@@ -135,11 +131,11 @@ fn main_0() -> i32 {
                     break 0;
                 }
             }
-        } == 0)
+        } == 0
     );
-    (*local.borrow_mut()).rows[(1) as usize][(0) as usize] = (('T' as i32) as i8);
+    (*local.borrow_mut()).rows[(1) as usize][(0) as usize] = ('T' as i32) as i8;
     assert!(
-        ({
+        {
             let mut __it1 = (array_field_ptr!(local.as_pointer(), rows).offset(1).decay())
                 .to_c_string_iterator();
             let mut __it2 = (Ptr::<i8>::from_string_literal(b"Two")).to_c_string_iterator();
@@ -153,10 +149,10 @@ fn main_0() -> i32 {
                     break 0;
                 }
             }
-        } == 0)
+        } == 0
     );
     assert!(
-        ({
+        {
             let mut __it1 = (array_field_ptr!(local.as_pointer(), rows).offset(0).decay())
                 .to_c_string_iterator();
             let mut __it2 = (Ptr::<i8>::from_string_literal(b"one")).to_c_string_iterator();
@@ -170,22 +166,22 @@ fn main_0() -> i32 {
                     break 0;
                 }
             }
-        } == 0)
+        } == 0
     );
     let mut p: Ptr<i8> = array_field_ptr!(local.as_pointer(), rows).offset(2).decay();
-    assert!((((elem!(p, 0).read()) as i32) == ('t' as i32)));
-    assert!(({ (*local.borrow()).count } == 3_usize));
+    assert!(((elem!(p, 0).read()) as i32) == ('t' as i32));
+    assert!({ (*local.borrow()).count } == 3_usize);
     let copy: Value<table> = <Value<table>>::default();
     {
         let mut __tmp_0 = { (array_field_ptr!(copy.as_pointer(), rows)).to_any() };
         (__tmp_0).memcpy(
             &((array_field_ptr!(local.as_pointer(), rows)).to_any()),
-            (::std::mem::size_of::<[[i8; 10]; 3]>()),
+            ::std::mem::size_of::<[[i8; 10]; 3]>(),
         );
-        ((__tmp_0).clone())
+        (__tmp_0).clone()
     };
     assert!(
-        (({
+        ({
             let mut __it1 = (array_field_ptr!(copy.as_pointer(), rows).offset(1).decay())
                 .to_c_string_iterator();
             let mut __it2 = (Ptr::<i8>::from_string_literal(b"Two")).to_c_string_iterator();
@@ -214,19 +210,11 @@ fn main_0() -> i32 {
                         break 0;
                     }
                 }
-            } == 0))
+            } == 0)
     );
     let grid: Value<Box<[Box<[i8]>]>> = Rc::new(RefCell::new(Box::<[_]>::from([
-        Box::<[_]>::from([
-            (('a' as i32) as i8),
-            (('b' as i32) as i8),
-            (('c' as i32) as i8),
-        ]),
-        Box::<[_]>::from([
-            (('d' as i32) as i8),
-            (('e' as i32) as i8),
-            (('f' as i32) as i8),
-        ]),
+        Box::<[_]>::from([('a' as i32) as i8, ('b' as i32) as i8, ('c' as i32) as i8]),
+        Box::<[_]>::from([('d' as i32) as i8, ('e' as i32) as i8, ('f' as i32) as i8]),
     ])));
     let other: Value<Box<[Box<[i8]>]>> = Rc::new(RefCell::new(
         (0..2)
@@ -237,16 +225,14 @@ fn main_0() -> i32 {
         let mut __tmp_1 = { (other.decay()).to_any() };
         (__tmp_1).memcpy(
             &((grid.decay()).to_any()),
-            (::std::mem::size_of::<[[i8; 3]; 2]>()),
+            ::std::mem::size_of::<[[i8; 3]; 2]>(),
         );
-        ((__tmp_1).clone())
+        (__tmp_1).clone()
     };
-    assert!(
-        ({
-            ((((*other.borrow())[(1) as usize][(2) as usize] as i32) == ('f' as i32))
-                && (((*other.borrow())[(0) as usize][(1) as usize] as i32) == ('b' as i32)))
-        })
-    );
+    assert!({
+        (((*other.borrow())[(1) as usize][(2) as usize] as i32) == ('f' as i32))
+            && (((*other.borrow())[(0) as usize][(1) as usize] as i32) == ('b' as i32))
+    });
     return 0;
 }
 pub fn __cpp2rust_init_globals() {

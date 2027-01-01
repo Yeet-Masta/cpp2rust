@@ -48,7 +48,7 @@ impl std_valarray_bool_ {
         );
         {
             let mut i: usize = 0_usize;
-            'loop_: while (i < field!(this, size_).read()) {
+            'loop_: while i < field!(this, size_).read() {
                 'for_body: {
                     ({
                         std_valarray_bool_::operator_index_21(
@@ -71,7 +71,7 @@ impl std_valarray_bool_ {
     }
     pub fn min(this: LvalueRef<Const<Self>>) -> bool {
         let this = this.const_cast();
-        return (({
+        return ({
             min_element_0(
                 field!(this, data_).cloned(),
                 field!(this, data_)
@@ -79,14 +79,14 @@ impl std_valarray_bool_ {
                     .offset((field!(this, size_).read()) as isize),
             )
         })
-        .read());
+        .read();
     }
     pub fn max(this: LvalueRef<Const<Self>>) -> bool {
         let this = this.const_cast();
         {
             temporary!(__tmp_0: Value<Ptr< bool > > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             temporary!(__tmp_1: Value<Ptr< bool > > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            return ({
+            return {
                 let __v: Value<Ptr<bool>> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
                 {
                     let __it =
@@ -125,14 +125,11 @@ impl std_valarray_bool_ {
                             PrefixIncrement::prefix_increment(__it.as_pointer().bind_lvalue());
                         }
                     }
-                    Constructor::construct(
-                        (__v.as_pointer()),
-                        (__best.as_pointer().bind_rvalue(),),
-                    );
+                    Constructor::construct(__v.as_pointer(), (__best.as_pointer().bind_rvalue(),));
                 };
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
-            .read());
+            .read();
         };
     }
     pub fn cpp2rust_data_66(this: LvalueRef<Const<Self>>) -> Ptr<bool> {
@@ -166,7 +163,7 @@ impl std_valarray_unsigned_long_ {
         let other = other.const_cast();
         field!(this, size_).write(field!(other, size_).read());
         field!(this, data_).write(Ptr::<u64>::null());
-        if (field!(this, size_).read() != 0_usize) {
+        if field!(this, size_).read() != 0_usize {
             field!(this, data_).write(Ptr::alloc_array(
                 (0..field!(this, size_).read())
                     .map(|_| 0_u64)
@@ -174,10 +171,10 @@ impl std_valarray_unsigned_long_ {
             ));
             {
                 let mut i: usize = 0_usize;
-                'loop_: while (i < field!(this, size_).read()) {
+                'loop_: while i < field!(this, size_).read() {
                     'for_body: {
                         elem!(field!(this, data_).cloned(), i)
-                            .write((elem!(field!(other, data_).cloned(), i).read()));
+                            .write(elem!(field!(other, data_).cloned(), i).read());
                     }
                     i.prefix_inc();
                 }
@@ -202,15 +199,15 @@ impl std_valarray_unsigned_long_ {
         let mut i: usize = 0_usize;
         {
             let __begin0: Value<Ptr<u64>> =
-                Rc::new(RefCell::new(({ (*values.upgrade().deref()).begin() })));
+                Rc::new(RefCell::new({ (*values.upgrade().deref()).begin() }));
             let __end0: Value<Ptr<u64>> =
-                Rc::new(RefCell::new(({ (*values.upgrade().deref()).end() })));
+                Rc::new(RefCell::new({ (*values.upgrade().deref()).end() }));
             'loop_: for _ in Iterator::new(
                 (__begin0.as_pointer()).bind_lvalue(),
                 (__end0.as_pointer()).bind_lvalue_const(),
             ) {
                 let value: Ptr<u64> = (*__begin0.borrow()).clone();
-                elem!(field!(this, data_).cloned(), i.postfix_inc()).write((value.read()));
+                elem!(field!(this, data_).cloned(), i.postfix_inc()).write(value.read());
             }
         }
     }
@@ -224,7 +221,7 @@ impl std_valarray_unsigned_long_ {
     }
     fn reallocate(this: LvalueRef<Self>, mut size: usize) {
         let this = this.as_pointer();
-        if (field!(this, size_).read() != size) {
+        if field!(this, size_).read() != size {
             field!(this, data_).cloned().delete();
             field!(this, data_).write(Ptr::<u64>::null());
             field!(this, size_).write(size);
@@ -247,19 +244,19 @@ impl CopyAssignable for std_valarray_unsigned_long_ {
     ) -> LvalueRef<std_valarray_unsigned_long_> {
         let this = this.as_pointer();
         let other = other.const_cast();
-        if (this != (other)) {
-            ({
+        if this != (other) {
+            {
                 std_valarray_unsigned_long_::reallocate(
                     LvalueRef::bind(this.clone()),
                     field!(other, size_).read(),
                 )
-            });
+            };
             {
                 let mut i: usize = 0_usize;
-                'loop_: while (i < field!(this, size_).read()) {
+                'loop_: while i < field!(this, size_).read() {
                     'for_body: {
                         elem!(field!(this, data_).cloned(), i)
-                            .write((elem!(field!(other, data_).cloned(), i).read()));
+                            .write(elem!(field!(other, data_).cloned(), i).read());
                     }
                     i.prefix_inc();
                 }
@@ -275,7 +272,7 @@ impl MoveAssignable for std_valarray_unsigned_long_ {
     ) -> LvalueRef<std_valarray_unsigned_long_> {
         let this = this.as_pointer();
         let other = other.as_pointer();
-        if (this != (other)) {
+        if this != (other) {
             field!(this, data_).cloned().delete();
             field!(this, size_).write(field!(other, size_).read());
             field!(this, data_).write(field!(other, data_).cloned());
@@ -318,7 +315,7 @@ impl std_valarray_double_ {
         let other = other.const_cast();
         field!(this, size_).write(field!(other, size_).read());
         field!(this, data_).write(Ptr::<f64>::null());
-        if (field!(this, size_).read() != 0_usize) {
+        if field!(this, size_).read() != 0_usize {
             field!(this, data_).write(Ptr::alloc_array(
                 (0..field!(this, size_).read())
                     .map(|_| 0_f64)
@@ -326,10 +323,10 @@ impl std_valarray_double_ {
             ));
             {
                 let mut i: usize = 0_usize;
-                'loop_: while (i < field!(this, size_).read()) {
+                'loop_: while i < field!(this, size_).read() {
                     'for_body: {
                         elem!(field!(this, data_).cloned(), i)
-                            .write((elem!(field!(other, data_).cloned(), i).read()));
+                            .write(elem!(field!(other, data_).cloned(), i).read());
                     }
                     i.prefix_inc();
                 }
@@ -354,15 +351,15 @@ impl std_valarray_double_ {
         let mut i: usize = 0_usize;
         {
             let __begin0: Value<Ptr<f64>> =
-                Rc::new(RefCell::new(({ (*values.upgrade().deref()).begin() })));
+                Rc::new(RefCell::new({ (*values.upgrade().deref()).begin() }));
             let __end0: Value<Ptr<f64>> =
-                Rc::new(RefCell::new(({ (*values.upgrade().deref()).end() })));
+                Rc::new(RefCell::new({ (*values.upgrade().deref()).end() }));
             'loop_: for _ in Iterator::new(
                 (__begin0.as_pointer()).bind_lvalue(),
                 (__end0.as_pointer()).bind_lvalue_const(),
             ) {
                 let value: Ptr<f64> = (*__begin0.borrow()).clone();
-                elem!(field!(this, data_).cloned(), i.postfix_inc()).write((value.read()));
+                elem!(field!(this, data_).cloned(), i.postfix_inc()).write(value.read());
             }
         }
     }
@@ -370,12 +367,12 @@ impl std_valarray_double_ {
         let selection = selection.const_cast();
         field!(this, size_).write(0_usize);
         field!(this, data_).write(Ptr::<f64>::null());
-        ({
+        {
             std_valarray_double_::select_68_class_std_slice_array_double_(
                 LvalueRef::bind(this.clone()),
                 LvalueRef::bind((selection).clone()),
             )
-        });
+        };
     }
     pub fn operator_index_21(this: LvalueRef<Self>, mut i: usize) -> LvalueRef<f64> {
         let this = this.as_pointer();
@@ -430,10 +427,10 @@ impl std_valarray_double_ {
         let value = value.const_cast();
         {
             let mut i: usize = 0_usize;
-            'loop_: while (i < field!(this, size_).read()) {
+            'loop_: while i < field!(this, size_).read() {
                 'for_body: {
                     {
-                        let __rhs = (value.read());
+                        let __rhs = value.read();
                         elem!(field!(this, data_).cloned(), i).with_mut(|__v| *__v = *__v / __rhs)
                     };
                 }
@@ -460,12 +457,12 @@ impl std_valarray_double_ {
     }
     pub fn sum(this: LvalueRef<Const<Self>>) -> f64 {
         let this = this.const_cast();
-        let mut result: f64 = (elem!(field!(this, data_).cloned(), 0).read());
+        let mut result: f64 = elem!(field!(this, data_).cloned(), 0).read();
         {
             let mut i: usize = 1_usize;
-            'loop_: while (i < field!(this, size_).read()) {
+            'loop_: while i < field!(this, size_).read() {
                 'for_body: {
-                    result += (elem!(field!(this, data_).cloned(), i).read());
+                    result += elem!(field!(this, data_).cloned(), i).read();
                 }
                 i.prefix_inc();
             }
@@ -484,9 +481,9 @@ impl std_valarray_double_ {
         );
         {
             let mut i: usize = 0_usize;
-            'loop_: while (i < field!(this, size_).read()) {
+            'loop_: while i < field!(this, size_).read() {
                 'for_body: {
-                    let __rhs = ({ f.call((elem!(field!(this, data_).cloned(), i).read())) });
+                    let __rhs = { f.call(elem!(field!(this, data_).cloned(), i).read()) };
                     elem!({ (*result.borrow()).data_.clone() }, i).write(__rhs);
                 }
                 i.prefix_inc();
@@ -505,7 +502,7 @@ impl std_valarray_double_ {
         ));
         {
             let mut i: usize = 0_usize;
-            'loop_: while (i < size) {
+            'loop_: while i < size {
                 'for_body: {
                     elem!(field!(this, data_).cloned(), i).write(value);
                 }
@@ -523,7 +520,7 @@ impl std_valarray_double_ {
     }
     fn reallocate(this: LvalueRef<Self>, mut size: usize) {
         let this = this.as_pointer();
-        if (field!(this, size_).read() != size) {
+        if field!(this, size_).read() != size {
             field!(this, data_).cloned().delete();
             field!(this, data_).write(Ptr::<f64>::null());
             field!(this, size_).write(size);
@@ -538,11 +535,11 @@ impl std_valarray_double_ {
     ) {
         let this = this.as_pointer();
         let selection = selection.const_cast();
-        let __rhs = ({
+        let __rhs = {
             std_cpp2rust_selection_double__std_slice_::cpp2rust_size(LvalueRef::bind(field_ptr!(
                 selection, __base
             )))
-        });
+        };
         field!(this, size_).write(__rhs);
         field!(this, data_).write(Ptr::alloc_array(
             (0..field!(this, size_).read())
@@ -551,16 +548,16 @@ impl std_valarray_double_ {
         ));
         {
             let mut i: usize = 0_usize;
-            'loop_: while (i < field!(this, size_).read()) {
+            'loop_: while i < field!(this, size_).read() {
                 'for_body: {
-                    let __rhs = (({
+                    let __rhs = ({
                         std_cpp2rust_selection_double__std_slice_::cpp2rust_at(
                             LvalueRef::bind(field_ptr!(selection, __base)),
                             i,
                         )
                     })
                     .as_pointer()
-                    .read());
+                    .read();
                     elem!(field!(this, data_).cloned(), i).write(__rhs);
                 }
                 i.prefix_inc();
@@ -581,19 +578,19 @@ impl CopyAssignable for std_valarray_double_ {
     ) -> LvalueRef<std_valarray_double_> {
         let this = this.as_pointer();
         let other = other.const_cast();
-        if (this != (other)) {
-            ({
+        if this != (other) {
+            {
                 std_valarray_double_::reallocate(
                     LvalueRef::bind(this.clone()),
                     field!(other, size_).read(),
                 )
-            });
+            };
             {
                 let mut i: usize = 0_usize;
-                'loop_: while (i < field!(this, size_).read()) {
+                'loop_: while i < field!(this, size_).read() {
                     'for_body: {
                         elem!(field!(this, data_).cloned(), i)
-                            .write((elem!(field!(other, data_).cloned(), i).read()));
+                            .write(elem!(field!(other, data_).cloned(), i).read());
                     }
                     i.prefix_inc();
                 }
@@ -609,7 +606,7 @@ impl MoveAssignable for std_valarray_double_ {
     ) -> LvalueRef<std_valarray_double_> {
         let this = this.as_pointer();
         let other = other.as_pointer();
-        if (this != (other)) {
+        if this != (other) {
             field!(this, data_).cloned().delete();
             field!(this, size_).write(field!(other, size_).read());
             field!(this, data_).write(field!(other, data_).cloned());
@@ -645,9 +642,9 @@ impl std_valarray_int_ {
         ));
         {
             let mut i: usize = 0_usize;
-            'loop_: while (i < size) {
+            'loop_: while i < size {
                 'for_body: {
-                    elem!(field!(this, data_).cloned(), i).write((elem!(values, i).read()));
+                    elem!(field!(this, data_).cloned(), i).write(elem!(values, i).read());
                 }
                 i.prefix_inc();
             }
@@ -657,7 +654,7 @@ impl std_valarray_int_ {
         let other = other.const_cast();
         field!(this, size_).write(field!(other, size_).read());
         field!(this, data_).write(Ptr::<i32>::null());
-        if (field!(this, size_).read() != 0_usize) {
+        if field!(this, size_).read() != 0_usize {
             field!(this, data_).write(Ptr::alloc_array(
                 (0..field!(this, size_).read())
                     .map(|_| 0_i32)
@@ -665,10 +662,10 @@ impl std_valarray_int_ {
             ));
             {
                 let mut i: usize = 0_usize;
-                'loop_: while (i < field!(this, size_).read()) {
+                'loop_: while i < field!(this, size_).read() {
                     'for_body: {
                         elem!(field!(this, data_).cloned(), i)
-                            .write((elem!(field!(other, data_).cloned(), i).read()));
+                            .write(elem!(field!(other, data_).cloned(), i).read());
                     }
                     i.prefix_inc();
                 }
@@ -693,15 +690,15 @@ impl std_valarray_int_ {
         let mut i: usize = 0_usize;
         {
             let __begin0: Value<Ptr<i32>> =
-                Rc::new(RefCell::new(({ (*values.upgrade().deref()).begin() })));
+                Rc::new(RefCell::new({ (*values.upgrade().deref()).begin() }));
             let __end0: Value<Ptr<i32>> =
-                Rc::new(RefCell::new(({ (*values.upgrade().deref()).end() })));
+                Rc::new(RefCell::new({ (*values.upgrade().deref()).end() }));
             'loop_: for _ in Iterator::new(
                 (__begin0.as_pointer()).bind_lvalue(),
                 (__end0.as_pointer()).bind_lvalue_const(),
             ) {
                 let value: Ptr<i32> = (*__begin0.borrow()).clone();
-                elem!(field!(this, data_).cloned(), i.postfix_inc()).write((value.read()));
+                elem!(field!(this, data_).cloned(), i.postfix_inc()).write(value.read());
             }
         }
     }
@@ -709,23 +706,23 @@ impl std_valarray_int_ {
         let selection = selection.const_cast();
         field!(this, size_).write(0_usize);
         field!(this, data_).write(Ptr::<i32>::null());
-        ({
+        {
             std_valarray_int_::select_68_class_std_gslice_array_int_(
                 LvalueRef::bind(this.clone()),
                 LvalueRef::bind((selection).clone()),
             )
-        });
+        };
     }
     pub fn constructor_11(this: Ptr<Self>, selection: LvalueRef<Const<std_indirect_array_int_>>) {
         let selection = selection.const_cast();
         field!(this, size_).write(0_usize);
         field!(this, data_).write(Ptr::<i32>::null());
-        ({
+        {
             std_valarray_int_::select_68_class_std_indirect_array_int_(
                 LvalueRef::bind(this.clone()),
                 LvalueRef::bind((selection).clone()),
             )
-        });
+        };
     }
     pub fn operator_index_21(this: LvalueRef<Self>, mut i: usize) -> LvalueRef<i32> {
         let this = this.as_pointer();
@@ -747,15 +744,12 @@ impl std_valarray_int_ {
             std_gslice_array_int_::constructor_1(
                 __return.clone(),
                 field!(this, data_).cloned(),
-                LvalueRef::bind(temporary!(
-                    __tmp_3,
-                    ({
-                        std_valarray_int_::get_indices_69(
-                            __tmp_3.as_pointer(),
-                            LvalueRef::bind((indices).clone()),
-                        )
-                    })
-                )),
+                LvalueRef::bind(temporary!(__tmp_3, {
+                    std_valarray_int_::get_indices_69(
+                        __tmp_3.as_pointer(),
+                        LvalueRef::bind((indices).clone()),
+                    )
+                })),
             )
         };
         return;
@@ -772,15 +766,12 @@ impl std_valarray_int_ {
             std_mask_array_int_::constructor_1(
                 __return.clone(),
                 field!(this, data_).cloned(),
-                LvalueRef::bind(temporary!(
-                    __tmp_4,
-                    ({
-                        std_valarray_int_::get_indices_70(
-                            __tmp_4.as_pointer(),
-                            LvalueRef::bind((mask).clone()),
-                        )
-                    })
-                )),
+                LvalueRef::bind(temporary!(__tmp_4, {
+                    std_valarray_int_::get_indices_70(
+                        __tmp_4.as_pointer(),
+                        LvalueRef::bind((mask).clone()),
+                    )
+                })),
             )
         };
         return;
@@ -797,15 +788,12 @@ impl std_valarray_int_ {
             std_indirect_array_int_::constructor_1(
                 __return.clone(),
                 field!(this, data_).cloned(),
-                LvalueRef::bind(temporary!(
-                    __tmp_5,
-                    ({
-                        std_valarray_int_::get_indices_71(
-                            __tmp_5.as_pointer(),
-                            LvalueRef::bind((indices).clone()),
-                        )
-                    })
-                )),
+                LvalueRef::bind(temporary!(__tmp_5, {
+                    std_valarray_int_::get_indices_71(
+                        __tmp_5.as_pointer(),
+                        LvalueRef::bind((indices).clone()),
+                    )
+                })),
             )
         };
         return;
@@ -827,15 +815,12 @@ impl std_valarray_int_ {
                     std_indirect_array_int_::constructor_1(
                         __tmp_6.as_pointer(),
                         field!(this, data_).cloned(),
-                        LvalueRef::bind(temporary!(
-                            __tmp_7,
-                            ({
-                                std_valarray_int_::get_indices_71(
-                                    __tmp_7.as_pointer(),
-                                    LvalueRef::bind((indices).clone()),
-                                )
-                            })
-                        ))
+                        LvalueRef::bind(temporary!(__tmp_7, {
+                            std_valarray_int_::get_indices_71(
+                                __tmp_7.as_pointer(),
+                                LvalueRef::bind((indices).clone()),
+                            )
+                        }))
                     )
                 )),
             )
@@ -850,7 +835,7 @@ impl std_valarray_int_ {
         );
         {
             let mut i: usize = 0_usize;
-            'loop_: while (i < field!(this, size_).read()) {
+            'loop_: while i < field!(this, size_).read() {
                 'for_body: {
                     elem!({ (*result.borrow()).data_.clone() }, i)
                         .write(-(elem!(field!(this, data_).cloned(), i).read()));
@@ -867,12 +852,12 @@ impl std_valarray_int_ {
     }
     pub fn sum(this: LvalueRef<Const<Self>>) -> i32 {
         let this = this.const_cast();
-        let mut result: i32 = (elem!(field!(this, data_).cloned(), 0).read());
+        let mut result: i32 = elem!(field!(this, data_).cloned(), 0).read();
         {
             let mut i: usize = 1_usize;
-            'loop_: while (i < field!(this, size_).read()) {
+            'loop_: while i < field!(this, size_).read() {
                 'for_body: {
-                    result += (elem!(field!(this, data_).cloned(), i).read());
+                    result += elem!(field!(this, data_).cloned(), i).read();
                 }
                 i.prefix_inc();
             }
@@ -881,7 +866,7 @@ impl std_valarray_int_ {
     }
     pub fn min(this: LvalueRef<Const<Self>>) -> i32 {
         let this = this.const_cast();
-        return (({
+        return ({
             min_element_1(
                 field!(this, data_).cloned(),
                 field!(this, data_)
@@ -889,14 +874,14 @@ impl std_valarray_int_ {
                     .offset((field!(this, size_).read()) as isize),
             )
         })
-        .read());
+        .read();
     }
     pub fn max(this: LvalueRef<Const<Self>>) -> i32 {
         let this = this.const_cast();
         {
             temporary!(__tmp_8: Value<Ptr< i32 > > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             temporary!(__tmp_9: Value<Ptr< i32 > > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            return ({
+            return {
                 let __v: Value<Ptr<i32>> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
                 {
                     let __it =
@@ -935,14 +920,11 @@ impl std_valarray_int_ {
                             PrefixIncrement::prefix_increment(__it.as_pointer().bind_lvalue());
                         }
                     }
-                    Constructor::construct(
-                        (__v.as_pointer()),
-                        (__best.as_pointer().bind_rvalue(),),
-                    );
+                    Constructor::construct(__v.as_pointer(), (__best.as_pointer().bind_rvalue(),));
                 };
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
-            .read());
+            .read();
         };
     }
     pub fn shift(this: LvalueRef<Const<Self>>, __return: Ptr<std_valarray_int_>, mut n: i32) {
@@ -953,12 +935,12 @@ impl std_valarray_int_ {
         );
         {
             let mut i: usize = 0_usize;
-            'loop_: while (i < field!(this, size_).read()) {
+            'loop_: while i < field!(this, size_).read() {
                 'for_body: {
-                    let mut from: usize = (i).wrapping_add(((n as isize) as usize));
-                    if (from < field!(this, size_).read()) {
+                    let mut from: usize = (i).wrapping_add((n as isize) as usize);
+                    if from < field!(this, size_).read() {
                         elem!({ (*result.borrow()).data_.clone() }, i)
-                            .write((elem!(field!(this, data_).cloned(), from).read()));
+                            .write(elem!(field!(this, data_).cloned(), from).read());
                     }
                 }
                 i.prefix_inc();
@@ -973,29 +955,29 @@ impl std_valarray_int_ {
             result,
             std_valarray_int_::constructor_2(field!(this, size_).read())
         );
-        if (field!(this, size_).read() == 0_usize) {
+        if field!(this, size_).read() == 0_usize {
             std_valarray_int_::constructor_6(
                 __return.clone(),
                 RvalueRef::bind(result.as_pointer()),
             );
             return;
         }
-        let mut size: isize = (field!(this, size_).read() as isize);
-        let mut first: isize = ((n as isize) % size);
-        if (first < 0_isize) {
+        let mut size: isize = field!(this, size_).read() as isize;
+        let mut first: isize = (n as isize) % size;
+        if first < 0_isize {
             first += size;
         }
         {
             let mut i: usize = 0_usize;
-            'loop_: while (i < field!(this, size_).read()) {
+            'loop_: while i < field!(this, size_).read() {
                 'for_body: {
                     elem!({ (*result.borrow()).data_.clone() }, i).write(
-                        (elem!(
+                        elem!(
                             field!(this, data_).cloned(),
-                            ((i).wrapping_add((first as usize)))
+                            ((i).wrapping_add(first as usize))
                                 .wrapping_rem(field!(this, size_).read())
                         )
-                        .read()),
+                        .read(),
                     );
                 }
                 i.prefix_inc();
@@ -1010,9 +992,9 @@ impl std_valarray_int_ {
     }
     fn get_indices_69(__return: Ptr<std_cpp2rust_indices>, indices: LvalueRef<Const<std_gslice>>) {
         let indices = indices.const_cast();
-        ({
+        {
             std_gslice::cpp2rust_get_indices(LvalueRef::bind((indices).clone()), __return.clone())
-        });
+        };
         return;
     }
     fn get_indices_70(
@@ -1023,20 +1005,19 @@ impl std_valarray_int_ {
         let mut size: usize = 0_usize;
         {
             let mut i: usize = 0_usize;
-            'loop_: while ({ i } < {
-                ({ std_valarray_bool_::size(LvalueRef::bind((mask).clone())) })
-            }) {
+            'loop_: while { i } < { { std_valarray_bool_::size(LvalueRef::bind((mask).clone())) } }
+            {
                 'for_body: {
                     size = {
                         (size).wrapping_add(
-                            ((({
+                            (({
                                 std_valarray_bool_::operator_index_22(
                                     LvalueRef::bind((mask).clone()),
                                     i,
                                 )
                             })
                             .const_cast()
-                            .read()) as usize),
+                            .read()) as usize,
                         )
                     };
                 }
@@ -1047,23 +1028,22 @@ impl std_valarray_int_ {
         let mut selected: usize = 0_usize;
         {
             let mut i: usize = 0_usize;
-            'loop_: while ({ i } < {
-                ({ std_valarray_bool_::size(LvalueRef::bind((mask).clone())) })
-            }) {
+            'loop_: while { i } < { { std_valarray_bool_::size(LvalueRef::bind((mask).clone())) } }
+            {
                 'for_body: {
-                    if (({
+                    if ({
                         std_valarray_bool_::operator_index_22(LvalueRef::bind((mask).clone()), i)
                     })
                     .const_cast()
-                    .read())
+                    .read()
                     {
-                        ({
+                        {
                             std_cpp2rust_indices::set(
                                 LvalueRef::bind(result.as_pointer()),
                                 selected.postfix_inc(),
                                 i,
                             )
-                        });
+                        };
                     }
                 }
                 i.prefix_inc();
@@ -1079,30 +1059,30 @@ impl std_valarray_int_ {
         let indices = indices.const_cast();
         object!(
             result,
-            std_cpp2rust_indices::constructor_1(
-                ({ std_valarray_unsigned_long_::size(LvalueRef::bind((indices).clone()),) })
-            )
+            std_cpp2rust_indices::constructor_1({
+                std_valarray_unsigned_long_::size(LvalueRef::bind((indices).clone()))
+            })
         );
         {
             let mut i: usize = 0_usize;
-            'loop_: while ({ i } < {
-                ({ std_valarray_unsigned_long_::size(LvalueRef::bind((indices).clone())) })
-            }) {
+            'loop_: while { i } < {
+                { std_valarray_unsigned_long_::size(LvalueRef::bind((indices).clone())) }
+            } {
                 'for_body: {
-                    ({
+                    {
                         std_cpp2rust_indices::set(
                             LvalueRef::bind(result.as_pointer()),
                             i,
-                            ((({
+                            (({
                                 std_valarray_unsigned_long_::operator_index_22(
                                     LvalueRef::bind((indices).clone()),
                                     i,
                                 )
                             })
                             .const_cast()
-                            .read()) as usize),
+                            .read()) as usize,
                         )
-                    });
+                    };
                 }
                 i.prefix_inc();
             }
@@ -1116,11 +1096,11 @@ impl std_valarray_int_ {
     ) {
         let this = this.as_pointer();
         let selection = selection.const_cast();
-        let __rhs = ({
+        let __rhs = {
             std_cpp2rust_selection_int__std_cpp2rust_indices_::cpp2rust_size(LvalueRef::bind(
                 field_ptr!(selection, __base),
             ))
-        });
+        };
         field!(this, size_).write(__rhs);
         field!(this, data_).write(Ptr::alloc_array(
             (0..field!(this, size_).read())
@@ -1129,16 +1109,16 @@ impl std_valarray_int_ {
         ));
         {
             let mut i: usize = 0_usize;
-            'loop_: while (i < field!(this, size_).read()) {
+            'loop_: while i < field!(this, size_).read() {
                 'for_body: {
-                    let __rhs = (({
+                    let __rhs = ({
                         std_cpp2rust_selection_int__std_cpp2rust_indices_::cpp2rust_at(
                             LvalueRef::bind(field_ptr!(selection, __base)),
                             i,
                         )
                     })
                     .as_pointer()
-                    .read());
+                    .read();
                     elem!(field!(this, data_).cloned(), i).write(__rhs);
                 }
                 i.prefix_inc();
@@ -1151,11 +1131,11 @@ impl std_valarray_int_ {
     ) {
         let this = this.as_pointer();
         let selection = selection.const_cast();
-        let __rhs = ({
+        let __rhs = {
             std_cpp2rust_selection_int__std_cpp2rust_indices_::cpp2rust_size(LvalueRef::bind(
                 field_ptr!(selection, __base),
             ))
-        });
+        };
         field!(this, size_).write(__rhs);
         field!(this, data_).write(Ptr::alloc_array(
             (0..field!(this, size_).read())
@@ -1164,16 +1144,16 @@ impl std_valarray_int_ {
         ));
         {
             let mut i: usize = 0_usize;
-            'loop_: while (i < field!(this, size_).read()) {
+            'loop_: while i < field!(this, size_).read() {
                 'for_body: {
-                    let __rhs = (({
+                    let __rhs = ({
                         std_cpp2rust_selection_int__std_cpp2rust_indices_::cpp2rust_at(
                             LvalueRef::bind(field_ptr!(selection, __base)),
                             i,
                         )
                     })
                     .as_pointer()
-                    .read());
+                    .read();
                     elem!(field!(this, data_).cloned(), i).write(__rhs);
                 }
                 i.prefix_inc();
@@ -1189,19 +1169,19 @@ impl Destructible for std_valarray_int_ {
 }
 pub fn begin_2(x: LvalueRef<std_valarray_double_>) -> Ptr<f64> {
     let x = x.as_pointer();
-    return ({ std_valarray_double_::cpp2rust_data_65(LvalueRef::bind((x).clone())) });
+    return { std_valarray_double_::cpp2rust_data_65(LvalueRef::bind((x).clone())) };
 }
 pub fn begin_3(x: LvalueRef<Const<std_valarray_double_>>) -> Ptr<f64> {
     let x = x.const_cast();
-    return ({ std_valarray_double_::cpp2rust_data_66(LvalueRef::bind((x).clone())) });
+    return { std_valarray_double_::cpp2rust_data_66(LvalueRef::bind((x).clone())) };
 }
 pub fn begin_4(x: LvalueRef<Const<std_valarray_int_>>) -> Ptr<i32> {
     let x = x.const_cast();
-    return ({ std_valarray_int_::cpp2rust_data_66(LvalueRef::bind((x).clone())) });
+    return { std_valarray_int_::cpp2rust_data_66(LvalueRef::bind((x).clone())) };
 }
 pub fn begin_5(x: LvalueRef<Const<std_valarray_bool_>>) -> Ptr<bool> {
     let x = x.const_cast();
-    return ({ std_valarray_bool_::cpp2rust_data_66(LvalueRef::bind((x).clone())) });
+    return { std_valarray_bool_::cpp2rust_data_66(LvalueRef::bind((x).clone())) };
 }
 pub fn end_6(x: LvalueRef<std_valarray_double_>) -> Ptr<f64> {
     let x = x.as_pointer();
@@ -1309,10 +1289,10 @@ impl std_cpp2rust_indices {
         ));
         {
             let mut i: usize = 0_usize;
-            'loop_: while (i < field!(this, size_).read()) {
+            'loop_: while i < field!(this, size_).read() {
                 'for_body: {
                     elem!(field!(this, indices_).cloned(), i)
-                        .write((elem!(field!(other, indices_).cloned(), i).read()));
+                        .write(elem!(field!(other, indices_).cloned(), i).read());
                 }
                 i.prefix_inc();
             }
@@ -1324,7 +1304,7 @@ impl std_cpp2rust_indices {
     }
     pub fn cpp2rust_index(this: LvalueRef<Const<Self>>, mut i: usize) -> usize {
         let this = this.const_cast();
-        return (elem!(field!(this, indices_).cloned(), i).read());
+        return elem!(field!(this, indices_).cloned(), i).read();
     }
     pub fn set(this: LvalueRef<Self>, mut i: usize, mut index: usize) {
         let this = this.as_pointer();
@@ -1462,7 +1442,7 @@ impl std_cpp2rust_selection_double__std_slice_ {
     }
     pub fn cpp2rust_size(this: LvalueRef<Const<Self>>) -> usize {
         let this = this.const_cast();
-        return ({ std_slice::size(LvalueRef::bind(field_ptr!(this, indices_))) });
+        return { std_slice::size(LvalueRef::bind(field_ptr!(this, indices_))) };
     }
     pub fn cpp2rust_at(this: LvalueRef<Const<Self>>, mut i: usize) -> LvalueRef<f64> {
         let this = this.const_cast();
@@ -1479,16 +1459,16 @@ impl std_cpp2rust_selection_double__std_slice_ {
         let values = values.const_cast();
         {
             let mut i: usize = 0_usize;
-            'loop_: while (i < ({ std_slice::size(LvalueRef::bind(field_ptr!(this, indices_))) })) {
+            'loop_: while i < ({ std_slice::size(LvalueRef::bind(field_ptr!(this, indices_))) }) {
                 'for_body: {
-                    let __rhs = (({
+                    let __rhs = ({
                         std_valarray_double_::operator_index_22(
                             LvalueRef::bind((values).clone()),
                             i,
                         )
                     })
                     .const_cast()
-                    .read());
+                    .read();
                     {
                         ({
                             std_cpp2rust_selection_double__std_slice_::cpp2rust_at(
@@ -1512,16 +1492,16 @@ impl std_cpp2rust_selection_double__std_slice_ {
         let other = other.const_cast();
         {
             let mut i: usize = 0_usize;
-            'loop_: while (i < ({ std_slice::size(LvalueRef::bind(field_ptr!(this, indices_))) })) {
+            'loop_: while i < ({ std_slice::size(LvalueRef::bind(field_ptr!(this, indices_))) }) {
                 'for_body: {
-                    let __rhs = (({
+                    let __rhs = ({
                         std_cpp2rust_selection_double__std_slice_::cpp2rust_at(
                             LvalueRef::bind((other).clone()),
                             i,
                         )
                     })
                     .as_pointer()
-                    .read());
+                    .read();
                     ({
                         std_cpp2rust_selection_double__std_slice_::cpp2rust_at(
                             LvalueRef::bind(this.clone()),
@@ -1540,7 +1520,7 @@ impl std_cpp2rust_selection_double__std_slice_ {
         let value = value.const_cast();
         {
             let mut i: usize = 0_usize;
-            'loop_: while (i < ({ std_slice::size(LvalueRef::bind(field_ptr!(this, indices_))) })) {
+            'loop_: while i < ({ std_slice::size(LvalueRef::bind(field_ptr!(this, indices_))) }) {
                 'for_body: {
                     ({
                         std_cpp2rust_selection_double__std_slice_::cpp2rust_at(
@@ -1549,7 +1529,7 @@ impl std_cpp2rust_selection_double__std_slice_ {
                         )
                     })
                     .as_pointer()
-                    .write((value.read()));
+                    .write(value.read());
                 }
                 i.prefix_inc();
             }
@@ -1619,7 +1599,7 @@ impl std_cpp2rust_selection_int__std_cpp2rust_indices_ {
     }
     pub fn cpp2rust_size(this: LvalueRef<Const<Self>>) -> usize {
         let this = this.const_cast();
-        return ({ std_cpp2rust_indices::size(LvalueRef::bind(field_ptr!(this, indices_))) });
+        return { std_cpp2rust_indices::size(LvalueRef::bind(field_ptr!(this, indices_))) };
     }
     pub fn cpp2rust_at(this: LvalueRef<Const<Self>>, mut i: usize) -> LvalueRef<i32> {
         let this = this.const_cast();
@@ -1637,15 +1617,15 @@ impl std_cpp2rust_selection_int__std_cpp2rust_indices_ {
         let values = values.const_cast();
         {
             let mut i: usize = 0_usize;
-            'loop_: while (i
-                < ({ std_cpp2rust_indices::size(LvalueRef::bind(field_ptr!(this, indices_))) }))
+            'loop_: while i
+                < ({ std_cpp2rust_indices::size(LvalueRef::bind(field_ptr!(this, indices_))) })
             {
                 'for_body: {
-                    let __rhs = (({
+                    let __rhs = ({
                         std_valarray_int_::operator_index_22(LvalueRef::bind((values).clone()), i)
                     })
                     .const_cast()
-                    .read());
+                    .read();
                     {
                         ({
                             std_cpp2rust_selection_int__std_cpp2rust_indices_::cpp2rust_at(
@@ -1666,8 +1646,8 @@ impl std_cpp2rust_selection_int__std_cpp2rust_indices_ {
         let value = value.const_cast();
         {
             let mut i: usize = 0_usize;
-            'loop_: while (i
-                < ({ std_cpp2rust_indices::size(LvalueRef::bind(field_ptr!(this, indices_))) }))
+            'loop_: while i
+                < ({ std_cpp2rust_indices::size(LvalueRef::bind(field_ptr!(this, indices_))) })
             {
                 'for_body: {
                     ({
@@ -1677,7 +1657,7 @@ impl std_cpp2rust_selection_int__std_cpp2rust_indices_ {
                         )
                     })
                     .as_pointer()
-                    .write((value.read()));
+                    .write(value.read());
                 }
                 i.prefix_inc();
             }
@@ -1777,23 +1757,23 @@ impl std_slice_array_double_ {
     ) -> LvalueRef<std_slice_array_double_> {
         let this = this.as_pointer();
         let other = other.const_cast();
-        ({
+        {
             std_cpp2rust_selection_double__std_slice_::assign_14(
                 LvalueRef::bind(field_ptr!(this, __base)),
                 LvalueRef::bind(field_ptr!(other, __base)),
             )
-        });
+        };
         return LvalueRef::bind((this).clone());
     }
     pub fn operator_assign_6(this: LvalueRef<Const<Self>>, value: LvalueRef<Const<f64>>) {
         let this = this.const_cast();
         let value = value.const_cast();
-        ({
+        {
             std_cpp2rust_selection_double__std_slice_::fill(
                 LvalueRef::bind(field_ptr!(this, __base)),
                 LvalueRef::bind((value).clone()),
             )
-        });
+        };
     }
 }
 #[derive(TypeTraits)]
@@ -1895,12 +1875,12 @@ impl std_gslice_array_int_ {
     pub fn operator_assign_6(this: LvalueRef<Const<Self>>, value: LvalueRef<Const<i32>>) {
         let this = this.const_cast();
         let value = value.const_cast();
-        ({
+        {
             std_cpp2rust_selection_int__std_cpp2rust_indices_::fill(
                 LvalueRef::bind(field_ptr!(this, __base)),
                 LvalueRef::bind((value).clone()),
             )
-        });
+        };
     }
 }
 #[derive(TypeTraits)]
@@ -1989,12 +1969,12 @@ impl std_mask_array_int_ {
     pub fn operator_assign_6(this: LvalueRef<Const<Self>>, value: LvalueRef<Const<i32>>) {
         let this = this.const_cast();
         let value = value.const_cast();
-        ({
+        {
             std_cpp2rust_selection_int__std_cpp2rust_indices_::fill(
                 LvalueRef::bind(field_ptr!(this, __base)),
                 LvalueRef::bind((value).clone()),
             )
-        });
+        };
     }
 }
 #[derive(TypeTraits)]
@@ -2145,31 +2125,29 @@ impl std_gslice {
     pub fn cpp2rust_get_indices(this: LvalueRef<Const<Self>>, __return: Ptr<std_cpp2rust_indices>) {
         let this = this.const_cast();
         let mut size: usize =
-            (if (({ std_valarray_unsigned_long_::size(LvalueRef::bind(field_ptr!(this, sizes_))) })
-                == 0_usize)
+            if ({ std_valarray_unsigned_long_::size(LvalueRef::bind(field_ptr!(this, sizes_))) })
+                == 0_usize
             {
                 0
             } else {
                 1
-            } as usize);
+            } as usize;
         {
             let mut i: usize = 0_usize;
-            'loop_: while (i
-                < ({
-                    std_valarray_unsigned_long_::size(LvalueRef::bind(field_ptr!(this, sizes_)))
-                }))
+            'loop_: while i
+                < ({ std_valarray_unsigned_long_::size(LvalueRef::bind(field_ptr!(this, sizes_))) })
             {
                 'for_body: {
                     size = {
                         ((size as u64).wrapping_mul(
-                            (({
+                            ({
                                 std_valarray_unsigned_long_::operator_index_22(
                                     LvalueRef::bind(field_ptr!(this, sizes_)),
                                     i,
                                 )
                             })
                             .const_cast()
-                            .read()),
+                            .read(),
                         )) as usize
                     };
                 }
@@ -2179,52 +2157,52 @@ impl std_gslice {
         object!(result, std_cpp2rust_indices::constructor_1(size));
         {
             let mut i: usize = 0_usize;
-            'loop_: while (i < size) {
+            'loop_: while i < size {
                 'for_body: {
                     let mut index: usize = field!(this, start_).read();
                     let mut rest: usize = i;
                     {
-                        let mut j: usize = ({
+                        let mut j: usize = {
                             std_valarray_unsigned_long_::size(LvalueRef::bind(field_ptr!(
                                 this, sizes_
                             )))
-                        });
-                        'loop_: while (j > 0_usize) {
+                        };
+                        'loop_: while j > 0_usize {
                             'for_body: {
                                 index = {
                                     ((index as u64).wrapping_add(
                                         ((rest as u64).wrapping_rem(
-                                            (({
+                                            ({
                                                 std_valarray_unsigned_long_::operator_index_22(
                                                     LvalueRef::bind(field_ptr!(this, sizes_)),
                                                     (j).wrapping_sub(1_usize),
                                                 )
                                             })
                                             .const_cast()
-                                            .read()),
+                                            .read(),
                                         ))
                                         .wrapping_mul(
-                                            (({
+                                            ({
                                                 std_valarray_unsigned_long_::operator_index_22(
                                                     LvalueRef::bind(field_ptr!(this, strides_)),
                                                     (j).wrapping_sub(1_usize),
                                                 )
                                             })
                                             .const_cast()
-                                            .read()),
+                                            .read(),
                                         ),
                                     )) as usize
                                 };
                                 rest = {
                                     ((rest as u64).wrapping_div(
-                                        (({
+                                        ({
                                             std_valarray_unsigned_long_::operator_index_22(
                                                 LvalueRef::bind(field_ptr!(this, sizes_)),
                                                 (j).wrapping_sub(1_usize),
                                             )
                                         })
                                         .const_cast()
-                                        .read()),
+                                        .read(),
                                     )) as usize
                                 };
                             }
@@ -2284,23 +2262,23 @@ pub fn operator_mul_11(
     let b = b.const_cast();
     object!(
         result,
-        std_valarray_double_::constructor_2(
-            ({ std_valarray_double_::size(LvalueRef::bind((a).clone()),) })
-        )
+        std_valarray_double_::constructor_2({
+            std_valarray_double_::size(LvalueRef::bind((a).clone()))
+        })
     );
     {
         let mut i: usize = 0_usize;
-        'loop_: while ({ i } < { ({ std_valarray_double_::size(LvalueRef::bind((a).clone())) }) }) {
+        'loop_: while { i } < { { std_valarray_double_::size(LvalueRef::bind((a).clone())) } } {
             'for_body: {
-                let __rhs = ({
-                    (({ std_valarray_double_::operator_index_22(LvalueRef::bind((a).clone()), i) })
+                let __rhs = {
+                    ({ std_valarray_double_::operator_index_22(LvalueRef::bind((a).clone()), i) })
                         .const_cast()
-                        .read())
+                        .read()
                 } * {
-                    (({ std_valarray_double_::operator_index_22(LvalueRef::bind((b).clone()), i) })
+                    ({ std_valarray_double_::operator_index_22(LvalueRef::bind((b).clone()), i) })
                         .const_cast()
-                        .read())
-                });
+                        .read()
+                };
                 ({
                     std_valarray_double_::operator_index_21(LvalueRef::bind(result.as_pointer()), i)
                 })
@@ -2322,19 +2300,19 @@ pub fn operator_rem_12(
     let b = b.const_cast();
     object!(
         result,
-        std_valarray_int_::constructor_2(
-            ({ std_valarray_int_::size(LvalueRef::bind((a).clone()),) })
-        )
+        std_valarray_int_::constructor_2({
+            std_valarray_int_::size(LvalueRef::bind((a).clone()))
+        })
     );
     {
         let mut i: usize = 0_usize;
-        'loop_: while ({ i } < { ({ std_valarray_int_::size(LvalueRef::bind((a).clone())) }) }) {
+        'loop_: while { i } < { { std_valarray_int_::size(LvalueRef::bind((a).clone())) } } {
             'for_body: {
-                let __rhs = ({
-                    (({ std_valarray_int_::operator_index_22(LvalueRef::bind((a).clone()), i) })
+                let __rhs = {
+                    ({ std_valarray_int_::operator_index_22(LvalueRef::bind((a).clone()), i) })
                         .const_cast()
-                        .read())
-                } % { (b.read()) });
+                        .read()
+                } % { b.read() };
                 ({ std_valarray_int_::operator_index_21(LvalueRef::bind(result.as_pointer()), i) })
                     .as_pointer()
                     .write(__rhs);
@@ -2354,23 +2332,23 @@ pub fn operator_add_13(
     let b = b.const_cast();
     object!(
         result,
-        std_valarray_double_::constructor_2(
-            ({ std_valarray_double_::size(LvalueRef::bind((a).clone()),) })
-        )
+        std_valarray_double_::constructor_2({
+            std_valarray_double_::size(LvalueRef::bind((a).clone()))
+        })
     );
     {
         let mut i: usize = 0_usize;
-        'loop_: while ({ i } < { ({ std_valarray_double_::size(LvalueRef::bind((a).clone())) }) }) {
+        'loop_: while { i } < { { std_valarray_double_::size(LvalueRef::bind((a).clone())) } } {
             'for_body: {
-                let __rhs = ({
-                    (({ std_valarray_double_::operator_index_22(LvalueRef::bind((a).clone()), i) })
+                let __rhs = {
+                    ({ std_valarray_double_::operator_index_22(LvalueRef::bind((a).clone()), i) })
                         .const_cast()
-                        .read())
+                        .read()
                 } + {
-                    (({ std_valarray_double_::operator_index_22(LvalueRef::bind((b).clone()), i) })
+                    ({ std_valarray_double_::operator_index_22(LvalueRef::bind((b).clone()), i) })
                         .const_cast()
-                        .read())
-                });
+                        .read()
+                };
                 ({
                     std_valarray_double_::operator_index_21(LvalueRef::bind(result.as_pointer()), i)
                 })
@@ -2392,19 +2370,19 @@ pub fn operator_add_14(
     let b = b.const_cast();
     object!(
         result,
-        std_valarray_int_::constructor_2(
-            ({ std_valarray_int_::size(LvalueRef::bind((a).clone()),) })
-        )
+        std_valarray_int_::constructor_2({
+            std_valarray_int_::size(LvalueRef::bind((a).clone()))
+        })
     );
     {
         let mut i: usize = 0_usize;
-        'loop_: while ({ i } < { ({ std_valarray_int_::size(LvalueRef::bind((a).clone())) }) }) {
+        'loop_: while { i } < { { std_valarray_int_::size(LvalueRef::bind((a).clone())) } } {
             'for_body: {
-                let __rhs = ({
-                    (({ std_valarray_int_::operator_index_22(LvalueRef::bind((a).clone()), i) })
+                let __rhs = {
+                    ({ std_valarray_int_::operator_index_22(LvalueRef::bind((a).clone()), i) })
                         .const_cast()
-                        .read())
-                } + { (b.read()) });
+                        .read()
+                } + { b.read() };
                 ({ std_valarray_int_::operator_index_21(LvalueRef::bind(result.as_pointer()), i) })
                     .as_pointer()
                     .write(__rhs);
@@ -2424,23 +2402,23 @@ pub fn operator_sub_15(
     let b = b.const_cast();
     object!(
         result,
-        std_valarray_int_::constructor_2(
-            ({ std_valarray_int_::size(LvalueRef::bind((a).clone()),) })
-        )
+        std_valarray_int_::constructor_2({
+            std_valarray_int_::size(LvalueRef::bind((a).clone()))
+        })
     );
     {
         let mut i: usize = 0_usize;
-        'loop_: while ({ i } < { ({ std_valarray_int_::size(LvalueRef::bind((a).clone())) }) }) {
+        'loop_: while { i } < { { std_valarray_int_::size(LvalueRef::bind((a).clone())) } } {
             'for_body: {
-                let __rhs = ({
-                    (({ std_valarray_int_::operator_index_22(LvalueRef::bind((a).clone()), i) })
+                let __rhs = {
+                    ({ std_valarray_int_::operator_index_22(LvalueRef::bind((a).clone()), i) })
                         .const_cast()
-                        .read())
+                        .read()
                 } - {
-                    (({ std_valarray_int_::operator_index_22(LvalueRef::bind((b).clone()), i) })
+                    ({ std_valarray_int_::operator_index_22(LvalueRef::bind((b).clone()), i) })
                         .const_cast()
-                        .read())
-                });
+                        .read()
+                };
                 ({ std_valarray_int_::operator_index_21(LvalueRef::bind(result.as_pointer()), i) })
                     .as_pointer()
                     .write(__rhs);
@@ -2460,19 +2438,19 @@ pub fn operator_sub_16(
     let b = b.const_cast();
     object!(
         result,
-        std_valarray_double_::constructor_2(
-            ({ std_valarray_double_::size(LvalueRef::bind((b).clone()),) })
-        )
+        std_valarray_double_::constructor_2({
+            std_valarray_double_::size(LvalueRef::bind((b).clone()))
+        })
     );
     {
         let mut i: usize = 0_usize;
-        'loop_: while ({ i } < { ({ std_valarray_double_::size(LvalueRef::bind((b).clone())) }) }) {
+        'loop_: while { i } < { { std_valarray_double_::size(LvalueRef::bind((b).clone())) } } {
             'for_body: {
-                let __rhs = ({ (a.read()) } - {
-                    (({ std_valarray_double_::operator_index_22(LvalueRef::bind((b).clone()), i) })
+                let __rhs = { a.read() } - {
+                    ({ std_valarray_double_::operator_index_22(LvalueRef::bind((b).clone()), i) })
                         .const_cast()
-                        .read())
-                });
+                        .read()
+                };
                 ({
                     std_valarray_double_::operator_index_21(LvalueRef::bind(result.as_pointer()), i)
                 })
@@ -2494,19 +2472,19 @@ pub fn operator_shl_17(
     let b = b.const_cast();
     object!(
         result,
-        std_valarray_int_::constructor_2(
-            ({ std_valarray_int_::size(LvalueRef::bind((a).clone()),) })
-        )
+        std_valarray_int_::constructor_2({
+            std_valarray_int_::size(LvalueRef::bind((a).clone()))
+        })
     );
     {
         let mut i: usize = 0_usize;
-        'loop_: while ({ i } < { ({ std_valarray_int_::size(LvalueRef::bind((a).clone())) }) }) {
+        'loop_: while { i } < { { std_valarray_int_::size(LvalueRef::bind((a).clone())) } } {
             'for_body: {
-                let __rhs = ({
-                    (({ std_valarray_int_::operator_index_22(LvalueRef::bind((a).clone()), i) })
+                let __rhs = {
+                    ({ std_valarray_int_::operator_index_22(LvalueRef::bind((a).clone()), i) })
                         .const_cast()
-                        .read())
-                } << { (b.read()) });
+                        .read()
+                } << { b.read() };
                 ({ std_valarray_int_::operator_index_21(LvalueRef::bind(result.as_pointer()), i) })
                     .as_pointer()
                     .write(__rhs);
@@ -2526,23 +2504,23 @@ pub fn operator_eq_18(
     let b = b.const_cast();
     object!(
         result,
-        std_valarray_bool_::constructor_2(
-            ({ std_valarray_int_::size(LvalueRef::bind((a).clone()),) })
-        )
+        std_valarray_bool_::constructor_2({
+            std_valarray_int_::size(LvalueRef::bind((a).clone()))
+        })
     );
     {
         let mut i: usize = 0_usize;
-        'loop_: while ({ i } < { ({ std_valarray_int_::size(LvalueRef::bind((a).clone())) }) }) {
+        'loop_: while { i } < { { std_valarray_int_::size(LvalueRef::bind((a).clone())) } } {
             'for_body: {
-                let __rhs = ({
-                    (({ std_valarray_int_::operator_index_22(LvalueRef::bind((a).clone()), i) })
+                let __rhs = {
+                    ({ std_valarray_int_::operator_index_22(LvalueRef::bind((a).clone()), i) })
                         .const_cast()
-                        .read())
+                        .read()
                 } == {
-                    (({ std_valarray_int_::operator_index_22(LvalueRef::bind((b).clone()), i) })
+                    ({ std_valarray_int_::operator_index_22(LvalueRef::bind((b).clone()), i) })
                         .const_cast()
-                        .read())
-                });
+                        .read()
+                };
                 ({
                     std_valarray_bool_::operator_index_21(LvalueRef::bind(result.as_pointer()), i)
                 })
@@ -2564,23 +2542,23 @@ pub fn operator_eq_19(
     let b = b.const_cast();
     object!(
         result,
-        std_valarray_bool_::constructor_2(
-            ({ std_valarray_double_::size(LvalueRef::bind((a).clone()),) })
-        )
+        std_valarray_bool_::constructor_2({
+            std_valarray_double_::size(LvalueRef::bind((a).clone()))
+        })
     );
     {
         let mut i: usize = 0_usize;
-        'loop_: while ({ i } < { ({ std_valarray_double_::size(LvalueRef::bind((a).clone())) }) }) {
+        'loop_: while { i } < { { std_valarray_double_::size(LvalueRef::bind((a).clone())) } } {
             'for_body: {
-                let __rhs = ({
-                    (({ std_valarray_double_::operator_index_22(LvalueRef::bind((a).clone()), i) })
+                let __rhs = {
+                    ({ std_valarray_double_::operator_index_22(LvalueRef::bind((a).clone()), i) })
                         .const_cast()
-                        .read())
+                        .read()
                 } == {
-                    (({ std_valarray_double_::operator_index_22(LvalueRef::bind((b).clone()), i) })
+                    ({ std_valarray_double_::operator_index_22(LvalueRef::bind((b).clone()), i) })
                         .const_cast()
-                        .read())
-                });
+                        .read()
+                };
                 ({
                     std_valarray_bool_::operator_index_21(LvalueRef::bind(result.as_pointer()), i)
                 })
@@ -2602,23 +2580,23 @@ pub fn operator_ne_20(
     let b = b.const_cast();
     object!(
         result,
-        std_valarray_bool_::constructor_2(
-            ({ std_valarray_double_::size(LvalueRef::bind((a).clone()),) })
-        )
+        std_valarray_bool_::constructor_2({
+            std_valarray_double_::size(LvalueRef::bind((a).clone()))
+        })
     );
     {
         let mut i: usize = 0_usize;
-        'loop_: while ({ i } < { ({ std_valarray_double_::size(LvalueRef::bind((a).clone())) }) }) {
+        'loop_: while { i } < { { std_valarray_double_::size(LvalueRef::bind((a).clone())) } } {
             'for_body: {
-                let __rhs = ({
-                    (({ std_valarray_double_::operator_index_22(LvalueRef::bind((a).clone()), i) })
+                let __rhs = {
+                    ({ std_valarray_double_::operator_index_22(LvalueRef::bind((a).clone()), i) })
                         .const_cast()
-                        .read())
+                        .read()
                 } != {
-                    (({ std_valarray_double_::operator_index_22(LvalueRef::bind((b).clone()), i) })
+                    ({ std_valarray_double_::operator_index_22(LvalueRef::bind((b).clone()), i) })
                         .const_cast()
-                        .read())
-                });
+                        .read()
+                };
                 ({
                     std_valarray_bool_::operator_index_21(LvalueRef::bind(result.as_pointer()), i)
                 })
@@ -2640,19 +2618,19 @@ pub fn operator_gt_21(
     let b = b.const_cast();
     object!(
         result,
-        std_valarray_bool_::constructor_2(
-            ({ std_valarray_int_::size(LvalueRef::bind((a).clone()),) })
-        )
+        std_valarray_bool_::constructor_2({
+            std_valarray_int_::size(LvalueRef::bind((a).clone()))
+        })
     );
     {
         let mut i: usize = 0_usize;
-        'loop_: while ({ i } < { ({ std_valarray_int_::size(LvalueRef::bind((a).clone())) }) }) {
+        'loop_: while { i } < { { std_valarray_int_::size(LvalueRef::bind((a).clone())) } } {
             'for_body: {
-                let __rhs = ({
-                    (({ std_valarray_int_::operator_index_22(LvalueRef::bind((a).clone()), i) })
+                let __rhs = {
+                    ({ std_valarray_int_::operator_index_22(LvalueRef::bind((a).clone()), i) })
                         .const_cast()
-                        .read())
-                } > { (b.read()) });
+                        .read()
+                } > { b.read() };
                 ({
                     std_valarray_bool_::operator_index_21(LvalueRef::bind(result.as_pointer()), i)
                 })
@@ -2669,13 +2647,13 @@ pub fn abs_22(__return: Ptr<std_valarray_double_>, x: LvalueRef<Const<std_valarr
     let x = x.const_cast();
     object!(
         result,
-        std_valarray_double_::constructor_2(
-            ({ std_valarray_double_::size(LvalueRef::bind((x).clone()),) })
-        )
+        std_valarray_double_::constructor_2({
+            std_valarray_double_::size(LvalueRef::bind((x).clone()))
+        })
     );
     {
         let mut i: usize = 0_usize;
-        'loop_: while ({ i } < { ({ std_valarray_double_::size(LvalueRef::bind((x).clone())) }) }) {
+        'loop_: while { i } < { { std_valarray_double_::size(LvalueRef::bind((x).clone())) } } {
             'for_body: {
                 let __rhs = (({
                     std_valarray_double_::operator_index_22(LvalueRef::bind((x).clone()), i)
@@ -2699,13 +2677,13 @@ pub fn sqrt_23(__return: Ptr<std_valarray_double_>, x: LvalueRef<Const<std_valar
     let x = x.const_cast();
     object!(
         result,
-        std_valarray_double_::constructor_2(
-            ({ std_valarray_double_::size(LvalueRef::bind((x).clone()),) })
-        )
+        std_valarray_double_::constructor_2({
+            std_valarray_double_::size(LvalueRef::bind((x).clone()))
+        })
     );
     {
         let mut i: usize = 0_usize;
-        'loop_: while ({ i } < { ({ std_valarray_double_::size(LvalueRef::bind((x).clone())) }) }) {
+        'loop_: while { i } < { { std_valarray_double_::size(LvalueRef::bind((x).clone())) } } {
             'for_body: {
                 let __rhs = (({
                     std_valarray_double_::operator_index_22(LvalueRef::bind((x).clone()), i)
@@ -2734,20 +2712,20 @@ pub fn pow_24(
     let b = b.const_cast();
     object!(
         result,
-        std_valarray_double_::constructor_2(
-            ({ std_valarray_double_::size(LvalueRef::bind((a).clone()),) })
-        )
+        std_valarray_double_::constructor_2({
+            std_valarray_double_::size(LvalueRef::bind((a).clone()))
+        })
     );
     {
         let mut i: usize = 0_usize;
-        'loop_: while ({ i } < { ({ std_valarray_double_::size(LvalueRef::bind((a).clone())) }) }) {
+        'loop_: while { i } < { { std_valarray_double_::size(LvalueRef::bind((a).clone())) } } {
             'for_body: {
                 let __rhs = (({
                     std_valarray_double_::operator_index_22(LvalueRef::bind((a).clone()), i)
                 })
                 .const_cast()
                 .read())
-                .powf((b.read()));
+                .powf(b.read());
                 ({
                     std_valarray_double_::operator_index_21(LvalueRef::bind(result.as_pointer()), i)
                 })
@@ -2763,7 +2741,9 @@ pub fn pow_24(
 pub fn swap_25(a: LvalueRef<std_valarray_double_>, b: LvalueRef<std_valarray_double_>) {
     let a = a.as_pointer();
     let b = b.as_pointer();
-    ({ std_valarray_double_::swap(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone())) });
+    {
+        std_valarray_double_::swap(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone()))
+    };
 }
 pub fn show_26(mut n: Ptr<i8>, v: LvalueRef<Const<std_valarray_double_>>) {
     let v = v.const_cast();
@@ -2773,26 +2753,26 @@ pub fn show_26(mut n: Ptr<i8>, v: LvalueRef<Const<std_valarray_double_>>) {
     };
     {
         let __begin0: Value<Ptr<f64>> =
-            Rc::new(RefCell::new(({ begin_3(LvalueRef::bind((v).clone())) })));
+            Rc::new(RefCell::new({ begin_3(LvalueRef::bind((v).clone())) }));
         let __end0: Value<Ptr<f64>> =
-            Rc::new(RefCell::new(({ end_7(LvalueRef::bind((v).clone())) })));
+            Rc::new(RefCell::new({ end_7(LvalueRef::bind((v).clone())) }));
         'loop_: for _ in Iterator::new(
             (__begin0.as_pointer()).bind_lvalue(),
             (__end0.as_pointer()).bind_lvalue_const(),
         ) {
-            let mut x: f64 = ((*__begin0.borrow()).read());
+            let mut x: f64 = (*__begin0.borrow()).read();
             {
                 {
-                    libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((' ' as i8)));
+                    libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(' ' as i8));
                 };
                 {
-                    libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((x)));
+                    libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(x));
                 }
             };
         }
     }
     {
-        libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(('\n' as i8)));
+        libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put('\n' as i8));
     };
 }
 pub fn show_27(mut n: Ptr<i8>, v: LvalueRef<Const<std_valarray_int_>>) {
@@ -2803,26 +2783,26 @@ pub fn show_27(mut n: Ptr<i8>, v: LvalueRef<Const<std_valarray_int_>>) {
     };
     {
         let __begin0: Value<Ptr<i32>> =
-            Rc::new(RefCell::new(({ begin_4(LvalueRef::bind((v).clone())) })));
+            Rc::new(RefCell::new({ begin_4(LvalueRef::bind((v).clone())) }));
         let __end0: Value<Ptr<i32>> =
-            Rc::new(RefCell::new(({ end_8(LvalueRef::bind((v).clone())) })));
+            Rc::new(RefCell::new({ end_8(LvalueRef::bind((v).clone())) }));
         'loop_: for _ in Iterator::new(
             (__begin0.as_pointer()).bind_lvalue(),
             (__end0.as_pointer()).bind_lvalue_const(),
         ) {
-            let mut x: i32 = ((*__begin0.borrow()).read());
+            let mut x: i32 = (*__begin0.borrow()).read();
             {
                 {
-                    libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((' ' as i8)));
+                    libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(' ' as i8));
                 };
                 {
-                    libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((x)));
+                    libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(x));
                 }
             };
         }
     }
     {
-        libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(('\n' as i8)));
+        libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put('\n' as i8));
     };
 }
 pub fn show_28(mut n: Ptr<i8>, v: LvalueRef<Const<std_valarray_bool_>>) {
@@ -2833,30 +2813,30 @@ pub fn show_28(mut n: Ptr<i8>, v: LvalueRef<Const<std_valarray_bool_>>) {
     };
     {
         let __begin0: Value<Ptr<bool>> =
-            Rc::new(RefCell::new(({ begin_5(LvalueRef::bind((v).clone())) })));
+            Rc::new(RefCell::new({ begin_5(LvalueRef::bind((v).clone())) }));
         let __end0: Value<Ptr<bool>> =
-            Rc::new(RefCell::new(({ end_9(LvalueRef::bind((v).clone())) })));
+            Rc::new(RefCell::new({ end_9(LvalueRef::bind((v).clone())) }));
         'loop_: for _ in Iterator::new(
             (__begin0.as_pointer()).bind_lvalue(),
             (__end0.as_pointer()).bind_lvalue_const(),
         ) {
-            let mut x: bool = ((*__begin0.borrow()).read());
+            let mut x: bool = (*__begin0.borrow()).read();
             {
                 {
-                    libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((' ' as i8)));
+                    libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(' ' as i8));
                 };
                 {
-                    libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((x)));
+                    libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(x));
                 }
             };
         }
     }
     {
-        libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(('\n' as i8)));
+        libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put('\n' as i8));
     };
 }
 pub fn cube_29(mut x: f64) -> f64 {
-    return ((x * x) * x);
+    return (x * x) * x;
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -2878,17 +2858,17 @@ impl Matrix {
         field!(this, r_).write(r);
         field!(this, c_).write(c);
         std_valarray_double_::constructor_2(field_ptr!(this, d_), (r).wrapping_mul(c));
-        ({
+        {
             iota_30(
-                ({ begin_2(LvalueRef::bind(field_ptr!(this, d_))) }),
-                ({ end_6(LvalueRef::bind(field_ptr!(this, d_))) }),
+                { begin_2(LvalueRef::bind(field_ptr!(this, d_))) },
+                { end_6(LvalueRef::bind(field_ptr!(this, d_))) },
                 1_f64,
             )
-        });
+        };
     }
     pub fn row(this: LvalueRef<Self>, mut i: usize) -> std_slice_array_double_ {
         let this = this.as_pointer();
-        return ({
+        return {
             std_valarray_double_::operator_index_23(LvalueRef::bind(field_ptr!(this, d_)), {
                 let __v: Value<std_slice> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
                 std_slice::constructor_2(
@@ -2899,7 +2879,7 @@ impl Matrix {
                 );
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             })
-        });
+        };
     }
     pub fn column(this: LvalueRef<Const<Self>>, __return: Ptr<std_valarray_double_>, mut i: usize) {
         let this = this.const_cast();
@@ -2932,42 +2912,39 @@ impl Matrix {
         );
         {
             let mut i: usize = 0_usize;
-            'loop_: while (i < field!(this, r_).read()) {
+            'loop_: while i < field!(this, r_).read() {
                 'for_body: {
                     {
                         temporary!(__tmp_11: Value<std_valarray_double_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                         temporary!(__tmp_10: Value<std_valarray_double_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-                        let __rhs = ({
-                            std_valarray_double_::sum(LvalueRef::bind(temporary!(
-                                __tmp_10,
-                                ({
-                                    temporary!(
-                                        __tmp_11,
-                                        std_valarray_double_::operator_index_24(
-                                            LvalueRef::bind(field_ptr!(this, d_)),
-                                            __tmp_11.as_pointer(),
-                                            {
-                                                let __v: Value<std_slice> = Rc::new(RefCell::new(
-                                                    ZeroInitialization::zero_init(),
-                                                ));
-                                                std_slice::constructor_2(
-                                                    __v.as_pointer(),
-                                                    (i).wrapping_mul(field!(this, c_).read()),
-                                                    field!(this, c_).read(),
-                                                    1_usize,
-                                                );
-                                                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-                                            },
-                                        )
-                                    );
-                                    operator_mul_11(
-                                        __tmp_10.as_pointer(),
-                                        LvalueRef::bind(__tmp_11.as_pointer()),
-                                        LvalueRef::bind((v).clone()),
+                        let __rhs = {
+                            std_valarray_double_::sum(LvalueRef::bind(temporary!(__tmp_10, {
+                                temporary!(
+                                    __tmp_11,
+                                    std_valarray_double_::operator_index_24(
+                                        LvalueRef::bind(field_ptr!(this, d_)),
+                                        __tmp_11.as_pointer(),
+                                        {
+                                            let __v: Value<std_slice> = Rc::new(RefCell::new(
+                                                ZeroInitialization::zero_init(),
+                                            ));
+                                            std_slice::constructor_2(
+                                                __v.as_pointer(),
+                                                (i).wrapping_mul(field!(this, c_).read()),
+                                                field!(this, c_).read(),
+                                                1_usize,
+                                            );
+                                            Rc::try_unwrap(__v).ok().unwrap().into_inner()
+                                        },
                                     )
-                                })
-                            )))
-                        });
+                                );
+                                operator_mul_11(
+                                    __tmp_10.as_pointer(),
+                                    LvalueRef::bind(__tmp_11.as_pointer()),
+                                    LvalueRef::bind((v).clone()),
+                                )
+                            })))
+                        };
                         ({
                             std_valarray_double_::operator_index_21(
                                 LvalueRef::bind(out.as_pointer()),
@@ -3015,56 +2992,53 @@ fn main_0() -> i32 {
     object!(m, Matrix::constructor_1(3_usize, 4_usize));
     {
         temporary!(__tmp_12: Value<std_valarray_double_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        ({
-            temporary!(
-                __tmp_12,
-                ({
-                    Matrix::column(
-                        LvalueRef::bind(m.as_pointer()),
-                        __tmp_12.as_pointer(),
-                        2_usize,
-                    )
-                })
-            );
+        {
+            temporary!(__tmp_12, {
+                Matrix::column(
+                    LvalueRef::bind(m.as_pointer()),
+                    __tmp_12.as_pointer(),
+                    2_usize,
+                )
+            });
             show_26(
                 Ptr::<i8>::from_string_literal(b"col"),
                 LvalueRef::bind(__tmp_12.as_pointer()),
             )
-        })
+        }
     };
     {
         temporary!(__tmp_13: Value<std_slice_array_double_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_14: Value<f64 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        ({
+        {
             temporary!(__tmp_14 = Rc::new(RefCell::new(0.5_f64)));
             std_slice_array_double_::operator_assign_6(
                 LvalueRef::bind(temporary!(
-                    __tmp_13 = Rc::new(RefCell::new(
-                        ({ Matrix::row(LvalueRef::bind(m.as_pointer()), 1_usize,) })
-                    ))
+                    __tmp_13 = Rc::new(RefCell::new({
+                        Matrix::row(LvalueRef::bind(m.as_pointer()), 1_usize)
+                    }))
                 )),
                 LvalueRef::bind(__tmp_14.as_pointer()),
             )
-        })
+        }
     };
     {
         temporary!(__tmp_16: Value<std_slice_array_double_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_19: Value<Box<[ f64 ]> > = Rc::new(RefCell::new((0..4).map(|_| ZeroInitialization::zero_init()).collect())));
         temporary!(__tmp_18: Value<CxxInitializerList<f64> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_17: Value<std_valarray_double_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        ({
+        {
             temporary!(
                 __tmp_17,
                 std_valarray_double_::constructor_7(
                     __tmp_17.as_pointer(),
                     ParameterObject::bind(temporary!(
                         __tmp_18 = Rc::new(RefCell::new(CxxInitializerList::new(
-                            (temporary!(
+                            temporary!(
                                 __tmp_19 = Rc::new(RefCell::new(Box::<[_]>::from([
                                     1_f64, 2_f64, 3_f64, 4_f64,
                                 ])))
                             )
-                            .decay()),
+                            .decay(),
                             4
                         )))
                     ))
@@ -3072,93 +3046,90 @@ fn main_0() -> i32 {
             );
             std_cpp2rust_selection_double__std_slice_::operator_mul_assign(
                 LvalueRef::bind(
-                    (match temporary!(
-                        __tmp_16 = Rc::new(RefCell::new(
-                            ({ Matrix::row(LvalueRef::bind(m.as_pointer()), 2_usize,) })
-                        ))
+                    match temporary!(
+                        __tmp_16 = Rc::new(RefCell::new({
+                            Matrix::row(LvalueRef::bind(m.as_pointer()), 2_usize)
+                        }))
                     ) {
                         __tmp_15 => field_ptr!(__tmp_15, __base),
-                    }),
+                    },
                 ),
                 LvalueRef::bind(__tmp_17.as_pointer()),
             )
-        })
+        }
     };
     {
         temporary!(__tmp_20: Value<std_slice_array_double_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_21: Value<std_slice_array_double_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        ({
+        {
             temporary!(
-                __tmp_21 = Rc::new(RefCell::new(
-                    ({ Matrix::row(LvalueRef::bind(m.as_pointer()), 2_usize,) })
-                ))
+                __tmp_21 = Rc::new(RefCell::new({
+                    Matrix::row(LvalueRef::bind(m.as_pointer()), 2_usize)
+                }))
             );
             std_slice_array_double_::operator_assign_4(
                 LvalueRef::bind(temporary!(
-                    __tmp_20 = Rc::new(RefCell::new(
-                        ({ Matrix::row(LvalueRef::bind(m.as_pointer()), 0_usize,) })
-                    ))
+                    __tmp_20 = Rc::new(RefCell::new({
+                        Matrix::row(LvalueRef::bind(m.as_pointer()), 0_usize)
+                    }))
                 )),
                 LvalueRef::bind(__tmp_21.as_pointer()),
             )
-        })
+        }
     };
-    ({
+    {
         show_26(
             Ptr::<i8>::from_string_literal(b"m"),
             LvalueRef::bind(({ Matrix::data(LvalueRef::bind(m.as_pointer())) }).const_cast()),
         )
-    });
+    };
     {
         temporary!(__tmp_25: Value<Box<[ f64 ]> > = Rc::new(RefCell::new((0..4).map(|_| ZeroInitialization::zero_init()).collect())));
         temporary!(__tmp_24: Value<CxxInitializerList<f64> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_23: Value<std_valarray_double_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_22: Value<std_valarray_double_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        ({
-            temporary!(
-                __tmp_22,
-                ({
-                    temporary!(
-                        __tmp_23,
-                        std_valarray_double_::constructor_7(
-                            __tmp_23.as_pointer(),
-                            ParameterObject::bind(temporary!(
-                                __tmp_24 = Rc::new(RefCell::new(CxxInitializerList::new(
-                                    (temporary!(
-                                        __tmp_25 = Rc::new(RefCell::new(Box::<[_]>::from([
-                                            1_f64, 0_f64, 0_f64, 1_f64,
-                                        ])))
-                                    )
-                                    .decay()),
-                                    4
-                                )))
-                            ))
-                        )
-                    );
-                    Matrix::times(
-                        LvalueRef::bind(m.as_pointer()),
-                        __tmp_22.as_pointer(),
-                        LvalueRef::bind(__tmp_23.as_pointer()),
+        {
+            temporary!(__tmp_22, {
+                temporary!(
+                    __tmp_23,
+                    std_valarray_double_::constructor_7(
+                        __tmp_23.as_pointer(),
+                        ParameterObject::bind(temporary!(
+                            __tmp_24 = Rc::new(RefCell::new(CxxInitializerList::new(
+                                temporary!(
+                                    __tmp_25 = Rc::new(RefCell::new(Box::<[_]>::from([
+                                        1_f64, 0_f64, 0_f64, 1_f64,
+                                    ])))
+                                )
+                                .decay(),
+                                4
+                            )))
+                        ))
                     )
-                })
-            );
+                );
+                Matrix::times(
+                    LvalueRef::bind(m.as_pointer()),
+                    __tmp_22.as_pointer(),
+                    LvalueRef::bind(__tmp_23.as_pointer()),
+                )
+            });
             show_26(
                 Ptr::<i8>::from_string_literal(b"mv"),
                 LvalueRef::bind(__tmp_22.as_pointer()),
             )
-        })
+        }
     };
-    object!(v, (std_valarray_int_), |v| {
+    object!(v, std_valarray_int_, |v| {
         temporary!(__tmp_27: Value<Box<[ i32 ]> > = Rc::new(RefCell::new((0..6).map(|_| ZeroInitialization::zero_init()).collect())));
         temporary!(__tmp_26: Value<CxxInitializerList<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         std_valarray_int_::constructor_7(
             v.clone(),
             ParameterObject::bind(temporary!(
                 __tmp_26 = Rc::new(RefCell::new(CxxInitializerList::new(
-                    (temporary!(
+                    temporary!(
                         __tmp_27 = Rc::new(RefCell::new(Box::<[_]>::from([5, 3, 8, 1, 9, 2,])))
                     )
-                    .decay()),
+                    .decay(),
                     6
                 )))
             )),
@@ -3166,130 +3137,104 @@ fn main_0() -> i32 {
     });
     {
         temporary!(__tmp_28: Value<std_valarray_int_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        ({
-            temporary!(
-                __tmp_28,
-                ({
-                    std_valarray_int_::shift(
-                        LvalueRef::bind(v.as_pointer()),
-                        __tmp_28.as_pointer(),
-                        2,
-                    )
-                })
-            );
+        {
+            temporary!(__tmp_28, {
+                std_valarray_int_::shift(LvalueRef::bind(v.as_pointer()), __tmp_28.as_pointer(), 2)
+            });
             show_27(
                 Ptr::<i8>::from_string_literal(b"shift"),
                 LvalueRef::bind(__tmp_28.as_pointer()),
             )
-        })
+        }
     };
     {
         temporary!(__tmp_29: Value<std_valarray_int_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        ({
-            temporary!(
-                __tmp_29,
-                ({
-                    std_valarray_int_::shift(
-                        LvalueRef::bind(v.as_pointer()),
-                        __tmp_29.as_pointer(),
-                        -2_i32,
-                    )
-                })
-            );
+        {
+            temporary!(__tmp_29, {
+                std_valarray_int_::shift(
+                    LvalueRef::bind(v.as_pointer()),
+                    __tmp_29.as_pointer(),
+                    -2_i32,
+                )
+            });
             show_27(
                 Ptr::<i8>::from_string_literal(b"shift"),
                 LvalueRef::bind(__tmp_29.as_pointer()),
             )
-        })
+        }
     };
     {
         temporary!(__tmp_30: Value<std_valarray_int_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        ({
-            temporary!(
-                __tmp_30,
-                ({
-                    std_valarray_int_::cshift(
-                        LvalueRef::bind(v.as_pointer()),
-                        __tmp_30.as_pointer(),
-                        -1_i32,
-                    )
-                })
-            );
+        {
+            temporary!(__tmp_30, {
+                std_valarray_int_::cshift(
+                    LvalueRef::bind(v.as_pointer()),
+                    __tmp_30.as_pointer(),
+                    -1_i32,
+                )
+            });
             show_27(
                 Ptr::<i8>::from_string_literal(b"cshift"),
                 LvalueRef::bind(__tmp_30.as_pointer()),
             )
-        })
+        }
     };
     {
         temporary!(__tmp_31: Value<std_valarray_int_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        ({
-            temporary!(
-                __tmp_31,
-                ({
-                    std_valarray_int_::cshift(
-                        LvalueRef::bind(v.as_pointer()),
-                        __tmp_31.as_pointer(),
-                        8,
-                    )
-                })
-            );
+        {
+            temporary!(__tmp_31, {
+                std_valarray_int_::cshift(LvalueRef::bind(v.as_pointer()), __tmp_31.as_pointer(), 8)
+            });
             show_27(
                 Ptr::<i8>::from_string_literal(b"cshift"),
                 LvalueRef::bind(__tmp_31.as_pointer()),
             )
-        })
+        }
     };
     {
         temporary!(__tmp_34: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_33: Value<std_valarray_bool_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_32: Value<std_mask_array_int_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_35: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        ({
+        {
             temporary!(__tmp_35 = Rc::new(RefCell::new(-1_i32)));
             std_mask_array_int_::operator_assign_6(
-                LvalueRef::bind(temporary!(
-                    __tmp_32,
-                    ({
-                        temporary!(
-                            __tmp_33,
-                            ({
-                                temporary!(__tmp_34 = Rc::new(RefCell::new(4)));
-                                operator_gt_21(
-                                    __tmp_33.as_pointer(),
-                                    LvalueRef::bind(v.as_pointer()),
-                                    LvalueRef::bind(__tmp_34.as_pointer()),
-                                )
-                            })
-                        );
-                        std_valarray_int_::operator_index_27(
+                LvalueRef::bind(temporary!(__tmp_32, {
+                    temporary!(__tmp_33, {
+                        temporary!(__tmp_34 = Rc::new(RefCell::new(4)));
+                        operator_gt_21(
+                            __tmp_33.as_pointer(),
                             LvalueRef::bind(v.as_pointer()),
-                            __tmp_32.as_pointer(),
-                            LvalueRef::bind(__tmp_33.as_pointer()),
+                            LvalueRef::bind(__tmp_34.as_pointer()),
                         )
-                    })
-                )),
+                    });
+                    std_valarray_int_::operator_index_27(
+                        LvalueRef::bind(v.as_pointer()),
+                        __tmp_32.as_pointer(),
+                        LvalueRef::bind(__tmp_33.as_pointer()),
+                    )
+                })),
                 LvalueRef::bind(__tmp_35.as_pointer()),
             )
-        })
+        }
     };
-    ({
+    {
         show_27(
             Ptr::<i8>::from_string_literal(b"mask"),
             LvalueRef::bind(v.as_pointer()),
         )
-    });
-    object!(idx, (std_valarray_unsigned_long_), |idx| {
+    };
+    object!(idx, std_valarray_unsigned_long_, |idx| {
         temporary!(__tmp_37: Value<Box<[ u64 ]> > = Rc::new(RefCell::new((0..3).map(|_| ZeroInitialization::zero_init()).collect())));
         temporary!(__tmp_36: Value<CxxInitializerList<u64> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         std_valarray_unsigned_long_::constructor_7(
             idx.clone(),
             ParameterObject::bind(temporary!(
                 __tmp_36 = Rc::new(RefCell::new(CxxInitializerList::new(
-                    (temporary!(
+                    temporary!(
                         __tmp_37 = Rc::new(RefCell::new(Box::<[_]>::from([0_u64, 3_u64, 5_u64,])))
                     )
-                    .decay()),
+                    .decay(),
                     3
                 )))
             )),
@@ -3300,17 +3245,17 @@ fn main_0() -> i32 {
         temporary!(__tmp_42: Value<Box<[ i32 ]> > = Rc::new(RefCell::new((0..3).map(|_| ZeroInitialization::zero_init()).collect())));
         temporary!(__tmp_41: Value<CxxInitializerList<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_40: Value<std_valarray_int_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        ({
+        {
             temporary!(
                 __tmp_40,
                 std_valarray_int_::constructor_7(
                     __tmp_40.as_pointer(),
                     ParameterObject::bind(temporary!(
                         __tmp_41 = Rc::new(RefCell::new(CxxInitializerList::new(
-                            (temporary!(
+                            temporary!(
                                 __tmp_42 = Rc::new(RefCell::new(Box::<[_]>::from([10, 20, 30,])))
                             )
-                            .decay()),
+                            .decay(),
                             3
                         )))
                     ))
@@ -3318,7 +3263,7 @@ fn main_0() -> i32 {
             );
             std_cpp2rust_selection_int__std_cpp2rust_indices_::operator_add_assign(
                 LvalueRef::bind(
-                    (match temporary!(
+                    match temporary!(
                         __tmp_39,
                         std_valarray_int_::operator_index_29(
                             LvalueRef::bind(v.as_pointer()),
@@ -3327,25 +3272,25 @@ fn main_0() -> i32 {
                         )
                     ) {
                         __tmp_38 => field_ptr!(__tmp_38, __base),
-                    }),
+                    },
                 ),
                 LvalueRef::bind(__tmp_40.as_pointer()),
             )
-        })
+        }
     };
-    ({
+    {
         show_27(
             Ptr::<i8>::from_string_literal(b"ind"),
             LvalueRef::bind(v.as_pointer()),
         )
-    });
+    };
     object!(
         c,
         std_valarray_int_::constructor_5(LvalueRef::bind(v.as_pointer()))
     );
     {
         temporary!(__tmp_43: Value<std_valarray_int_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        ({
+        {
             temporary!(
                 __tmp_43,
                 std_valarray_int_::operator_index_30(
@@ -3358,7 +3303,7 @@ fn main_0() -> i32 {
                 Ptr::<i8>::from_string_literal(b"cind"),
                 LvalueRef::bind(__tmp_43.as_pointer()),
             )
-        })
+        }
     };
     {
         temporary!(__tmp_48: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -3368,59 +3313,47 @@ fn main_0() -> i32 {
         temporary!(__tmp_50: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_45: Value<std_valarray_int_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_44: Value<std_valarray_int_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        ({
-            temporary!(
-                __tmp_44,
-                ({
-                    temporary!(
-                        __tmp_45,
-                        ({
-                            temporary!(
-                                __tmp_46,
-                                ({
-                                    temporary!(
-                                        __tmp_47,
-                                        ({
-                                            temporary!(__tmp_48 = Rc::new(RefCell::new(1)));
-                                            operator_shl_17(
-                                                __tmp_47.as_pointer(),
-                                                LvalueRef::bind(c.as_pointer()),
-                                                LvalueRef::bind(__tmp_48.as_pointer()),
-                                            )
-                                        })
-                                    );
-                                    temporary!(__tmp_49 = Rc::new(RefCell::new(7)));
-                                    operator_rem_12(
-                                        __tmp_46.as_pointer(),
-                                        LvalueRef::bind(__tmp_47.as_pointer()),
-                                        LvalueRef::bind(__tmp_49.as_pointer()),
-                                    )
-                                })
-                            );
-                            temporary!(__tmp_50 = Rc::new(RefCell::new(3)));
-                            operator_add_14(
-                                __tmp_45.as_pointer(),
-                                LvalueRef::bind(__tmp_46.as_pointer()),
-                                LvalueRef::bind(__tmp_50.as_pointer()),
+        {
+            temporary!(__tmp_44, {
+                temporary!(__tmp_45, {
+                    temporary!(__tmp_46, {
+                        temporary!(__tmp_47, {
+                            temporary!(__tmp_48 = Rc::new(RefCell::new(1)));
+                            operator_shl_17(
+                                __tmp_47.as_pointer(),
+                                LvalueRef::bind(c.as_pointer()),
+                                LvalueRef::bind(__tmp_48.as_pointer()),
                             )
-                        })
-                    );
-                    operator_sub_15(
-                        __tmp_44.as_pointer(),
-                        LvalueRef::bind(__tmp_45.as_pointer()),
-                        LvalueRef::bind(c.as_pointer()),
+                        });
+                        temporary!(__tmp_49 = Rc::new(RefCell::new(7)));
+                        operator_rem_12(
+                            __tmp_46.as_pointer(),
+                            LvalueRef::bind(__tmp_47.as_pointer()),
+                            LvalueRef::bind(__tmp_49.as_pointer()),
+                        )
+                    });
+                    temporary!(__tmp_50 = Rc::new(RefCell::new(3)));
+                    operator_add_14(
+                        __tmp_45.as_pointer(),
+                        LvalueRef::bind(__tmp_46.as_pointer()),
+                        LvalueRef::bind(__tmp_50.as_pointer()),
                     )
-                })
-            );
+                });
+                operator_sub_15(
+                    __tmp_44.as_pointer(),
+                    LvalueRef::bind(__tmp_45.as_pointer()),
+                    LvalueRef::bind(c.as_pointer()),
+                )
+            });
             show_27(
                 Ptr::<i8>::from_string_literal(b"ops"),
                 LvalueRef::bind(__tmp_44.as_pointer()),
             )
-        })
+        }
     };
     {
         temporary!(__tmp_51: Value<std_valarray_int_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        ({
+        {
             temporary!(
                 __tmp_51,
                 std_valarray_int_::operator_neg(
@@ -3432,12 +3365,12 @@ fn main_0() -> i32 {
                 Ptr::<i8>::from_string_literal(b"neg"),
                 LvalueRef::bind(__tmp_51.as_pointer()),
             )
-        })
+        }
     };
     {
         temporary!(__tmp_53: Value<std_valarray_bool_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_52: Value<std_valarray_bool_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        ({
+        {
             temporary!(
                 __tmp_52,
                 std_valarray_bool_::operator_not(
@@ -3456,13 +3389,13 @@ fn main_0() -> i32 {
                 Ptr::<i8>::from_string_literal(b"not"),
                 LvalueRef::bind(__tmp_52.as_pointer()),
             )
-        })
+        }
     };
     let raw_: Value<Box<[i32]>> =
         Rc::new(RefCell::new((0..24).map(|_| 0_i32).collect::<Box<[i32]>>()));
     {
         let mut i: i32 = 0;
-        'loop_: while (i < 24) {
+        'loop_: while i < 24 {
             'for_body: {
                 (*raw_.borrow_mut())[(i) as usize] = i;
             }
@@ -3470,7 +3403,7 @@ fn main_0() -> i32 {
         }
     }
     object!(g, std_valarray_int_::constructor_4(raw_.decay(), 24_usize));
-    object!(gs, (std_gslice), |gs| {
+    object!(gs, std_gslice, |gs| {
         temporary!(__tmp_56: Value<Box<[ u64 ]> > = Rc::new(RefCell::new((0..2).map(|_| ZeroInitialization::zero_init()).collect())));
         temporary!(__tmp_55: Value<CxxInitializerList<u64> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_54: Value<std_valarray_unsigned_long_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -3486,10 +3419,10 @@ fn main_0() -> i32 {
                     __tmp_54.as_pointer(),
                     ParameterObject::bind(temporary!(
                         __tmp_55 = Rc::new(RefCell::new(CxxInitializerList::new(
-                            (temporary!(
+                            temporary!(
                                 __tmp_56 = Rc::new(RefCell::new(Box::<[_]>::from([2_u64, 3_u64,])))
                             )
-                            .decay()),
+                            .decay(),
                             2
                         )))
                     ))
@@ -3501,11 +3434,11 @@ fn main_0() -> i32 {
                     __tmp_57.as_pointer(),
                     ParameterObject::bind(temporary!(
                         __tmp_58 = Rc::new(RefCell::new(CxxInitializerList::new(
-                            (temporary!(
+                            temporary!(
                                 __tmp_59 =
                                     Rc::new(RefCell::new(Box::<[_]>::from([12_u64, 4_u64,])))
                             )
-                            .decay()),
+                            .decay(),
                             2
                         )))
                     ))
@@ -3516,7 +3449,7 @@ fn main_0() -> i32 {
     {
         temporary!(__tmp_61: Value<std_gslice_array_int_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_60: Value<std_valarray_int_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        ({
+        {
             temporary!(
                 __tmp_60,
                 std_valarray_int_::constructor_9(
@@ -3535,12 +3468,12 @@ fn main_0() -> i32 {
                 Ptr::<i8>::from_string_literal(b"gslice"),
                 LvalueRef::bind(__tmp_60.as_pointer()),
             )
-        })
+        }
     };
     {
         temporary!(__tmp_62: Value<std_gslice_array_int_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_63: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        ({
+        {
             temporary!(__tmp_63 = Rc::new(RefCell::new(0)));
             std_gslice_array_int_::operator_assign_6(
                 LvalueRef::bind(temporary!(
@@ -3553,7 +3486,7 @@ fn main_0() -> i32 {
                 )),
                 LvalueRef::bind(__tmp_63.as_pointer()),
             )
-        })
+        }
     };
     {
         match (
@@ -3562,47 +3495,47 @@ fn main_0() -> i32 {
                     {
                         {
                             let mut __tmp_66 =
-                                { ({ std_valarray_int_::sum(LvalueRef::bind(g.as_pointer())) }) };
-                            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((__tmp_66)));
+                                { { std_valarray_int_::sum(LvalueRef::bind(g.as_pointer())) } };
+                            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(__tmp_66));
                         };
                         {
-                            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((' ' as i8)));
+                            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(' ' as i8));
                             libcc2rs::cout()
                         }
                     },
-                    { ({ std_valarray_int_::min(LvalueRef::bind(g.as_pointer())) }) },
+                    { { std_valarray_int_::min(LvalueRef::bind(g.as_pointer())) } },
                 ) {
                     (__tmp_65, mut __tmp_67) => {
-                        __tmp_65.with_mut(|__v: &mut Stream| __v.put((__tmp_67)));
+                        __tmp_65.with_mut(|__v: &mut Stream| __v.put(__tmp_67));
                     }
                 };
                 {
-                    libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((' ' as i8)));
+                    libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(' ' as i8));
                     libcc2rs::cout()
                 }
             },
-            { ({ std_valarray_int_::max(LvalueRef::bind(g.as_pointer())) }) },
+            { { std_valarray_int_::max(LvalueRef::bind(g.as_pointer())) } },
         ) {
             (__tmp_64, mut __tmp_68) => {
-                __tmp_64.with_mut(|__v: &mut Stream| __v.put((__tmp_68)));
+                __tmp_64.with_mut(|__v: &mut Stream| __v.put(__tmp_68));
             }
         };
         {
-            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(('\n' as i8)));
+            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put('\n' as i8));
         }
     };
-    object!(x, (std_valarray_double_), |x| {
+    object!(x, std_valarray_double_, |x| {
         temporary!(__tmp_70: Value<Box<[ f64 ]> > = Rc::new(RefCell::new((0..3).map(|_| ZeroInitialization::zero_init()).collect())));
         temporary!(__tmp_69: Value<CxxInitializerList<f64> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         std_valarray_double_::constructor_7(
             x.clone(),
             ParameterObject::bind(temporary!(
                 __tmp_69 = Rc::new(RefCell::new(CxxInitializerList::new(
-                    (temporary!(
+                    temporary!(
                         __tmp_70 =
                             Rc::new(RefCell::new(Box::<[_]>::from([0.25_f64, 1_f64, 4_f64,])))
                     )
-                    .decay()),
+                    .decay(),
                     3
                 )))
             )),
@@ -3613,95 +3546,81 @@ fn main_0() -> i32 {
         temporary!(__tmp_72: Value<std_valarray_double_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_74: Value<std_valarray_double_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_71: Value<std_valarray_double_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        ({
-            temporary!(
-                __tmp_71,
-                ({
-                    temporary!(
-                        __tmp_72,
-                        ({
-                            temporary!(__tmp_73 = Rc::new(RefCell::new(2_f64)));
-                            pow_24(
-                                __tmp_72.as_pointer(),
-                                LvalueRef::bind(x.as_pointer()),
-                                LvalueRef::bind(__tmp_73.as_pointer()),
-                            )
-                        })
-                    );
-                    temporary!(
-                        __tmp_74,
-                        ({ sqrt_23(__tmp_74.as_pointer(), LvalueRef::bind(x.as_pointer()),) })
-                    );
-                    operator_add_13(
-                        __tmp_71.as_pointer(),
-                        LvalueRef::bind(__tmp_72.as_pointer()),
-                        LvalueRef::bind(__tmp_74.as_pointer()),
+        {
+            temporary!(__tmp_71, {
+                temporary!(__tmp_72, {
+                    temporary!(__tmp_73 = Rc::new(RefCell::new(2_f64)));
+                    pow_24(
+                        __tmp_72.as_pointer(),
+                        LvalueRef::bind(x.as_pointer()),
+                        LvalueRef::bind(__tmp_73.as_pointer()),
                     )
-                })
-            );
+                });
+                temporary!(__tmp_74, {
+                    sqrt_23(__tmp_74.as_pointer(), LvalueRef::bind(x.as_pointer()))
+                });
+                operator_add_13(
+                    __tmp_71.as_pointer(),
+                    LvalueRef::bind(__tmp_72.as_pointer()),
+                    LvalueRef::bind(__tmp_74.as_pointer()),
+                )
+            });
             show_26(
                 Ptr::<i8>::from_string_literal(b"f"),
                 LvalueRef::bind(__tmp_71.as_pointer()),
             )
-        })
+        }
     };
     {
         temporary!(__tmp_75: Value<std_valarray_double_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        ({
-            temporary!(
-                __tmp_75,
-                ({
-                    std_valarray_double_::apply_62(
-                        LvalueRef::bind(x.as_pointer()),
-                        __tmp_75.as_pointer(),
-                        FnPtr::<fn(f64) -> f64>::new(cube_29),
-                    )
-                })
-            );
+        {
+            temporary!(__tmp_75, {
+                std_valarray_double_::apply_62(
+                    LvalueRef::bind(x.as_pointer()),
+                    __tmp_75.as_pointer(),
+                    FnPtr::<fn(f64) -> f64>::new(cube_29),
+                )
+            });
             show_26(
                 Ptr::<i8>::from_string_literal(b"cube"),
                 LvalueRef::bind(__tmp_75.as_pointer()),
             )
-        })
+        }
     };
     {
         temporary!(__tmp_78: Value<f64 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_77: Value<std_valarray_double_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_76: Value<std_valarray_double_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        ({
-            temporary!(
-                __tmp_76,
-                ({
-                    temporary!(
-                        __tmp_77,
-                        ({
-                            temporary!(__tmp_78 = Rc::new(RefCell::new(1_f64)));
-                            operator_sub_16(
-                                __tmp_77.as_pointer(),
-                                LvalueRef::bind(__tmp_78.as_pointer()),
-                                LvalueRef::bind(x.as_pointer()),
-                            )
-                        })
-                    );
-                    abs_22(
-                        __tmp_76.as_pointer(),
-                        LvalueRef::bind(__tmp_77.as_pointer()),
+        {
+            temporary!(__tmp_76, {
+                temporary!(__tmp_77, {
+                    temporary!(__tmp_78 = Rc::new(RefCell::new(1_f64)));
+                    operator_sub_16(
+                        __tmp_77.as_pointer(),
+                        LvalueRef::bind(__tmp_78.as_pointer()),
+                        LvalueRef::bind(x.as_pointer()),
                     )
-                })
-            );
+                });
+                abs_22(
+                    __tmp_76.as_pointer(),
+                    LvalueRef::bind(__tmp_77.as_pointer()),
+                )
+            });
             show_26(
                 Ptr::<i8>::from_string_literal(b"abs"),
                 LvalueRef::bind(__tmp_76.as_pointer()),
             )
-        })
+        }
     };
-    ({ std_valarray_double_::resize(LvalueRef::bind(x.as_pointer()), 2_usize, 7_f64) });
-    ({
+    {
+        std_valarray_double_::resize(LvalueRef::bind(x.as_pointer()), 2_usize, 7_f64)
+    };
+    {
         show_26(
             Ptr::<i8>::from_string_literal(b"resize"),
             LvalueRef::bind(x.as_pointer()),
         )
-    });
+    };
     object!(
         y,
         std_valarray_double_::constructor_6(RvalueRef::bind(x.as_pointer()))
@@ -3710,61 +3629,61 @@ fn main_0() -> i32 {
         match (
             {
                 let mut __tmp_80 =
-                    { (({ std_valarray_double_::size(LvalueRef::bind(x.as_pointer())) }) as u64) };
-                libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((__tmp_80)));
+                    { ({ std_valarray_double_::size(LvalueRef::bind(x.as_pointer())) }) as u64 };
+                libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(__tmp_80));
                 libcc2rs::cout()
             },
-            { (({ std_valarray_double_::size(LvalueRef::bind(y.as_pointer())) }) as u64) },
+            { ({ std_valarray_double_::size(LvalueRef::bind(y.as_pointer())) }) as u64 },
         ) {
             (__tmp_79, mut __tmp_81) => {
-                __tmp_79.with_mut(|__v: &mut Stream| __v.put((__tmp_81)));
+                __tmp_79.with_mut(|__v: &mut Stream| __v.put(__tmp_81));
             }
         };
         {
-            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(('\n' as i8)));
+            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put('\n' as i8));
         }
     };
-    ({
+    {
         swap_25(
             LvalueRef::bind(x.as_pointer()),
             LvalueRef::bind(y.as_pointer()),
         )
-    });
+    };
     {
         match (
             {
                 let mut __tmp_83 =
-                    { (({ std_valarray_double_::size(LvalueRef::bind(x.as_pointer())) }) as u64) };
-                libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((__tmp_83)));
+                    { ({ std_valarray_double_::size(LvalueRef::bind(x.as_pointer())) }) as u64 };
+                libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(__tmp_83));
                 libcc2rs::cout()
             },
-            { (({ std_valarray_double_::size(LvalueRef::bind(y.as_pointer())) }) as u64) },
+            { ({ std_valarray_double_::size(LvalueRef::bind(y.as_pointer())) }) as u64 },
         ) {
             (__tmp_82, mut __tmp_84) => {
-                __tmp_82.with_mut(|__v: &mut Stream| __v.put((__tmp_84)));
+                __tmp_82.with_mut(|__v: &mut Stream| __v.put(__tmp_84));
             }
         };
         {
-            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(('\n' as i8)));
+            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put('\n' as i8));
         }
     };
     assign!(y = x);
     {
         temporary!(__tmp_85: Value<f64 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        ({
+        {
             temporary!(__tmp_85 = Rc::new(RefCell::new(2_f64)));
             std_valarray_double_::operator_div_assign_37(
                 LvalueRef::bind(y.as_pointer()),
                 LvalueRef::bind(__tmp_85.as_pointer()),
             )
-        })
+        }
     };
-    ({
+    {
         show_26(
             Ptr::<i8>::from_string_literal(b"y"),
             LvalueRef::bind(y.as_pointer()),
         )
-    });
+    };
     {
         temporary!(__tmp_88: Value<std_valarray_bool_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_90: Value<std_valarray_bool_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -3772,7 +3691,7 @@ fn main_0() -> i32 {
             match (
                 {
                     let mut __tmp_87 = {
-                        ({
+                        {
                             std_valarray_bool_::max(LvalueRef::bind(temporary!(
                                 __tmp_88,
                                 operator_eq_19(
@@ -3781,13 +3700,13 @@ fn main_0() -> i32 {
                                     LvalueRef::bind(y.as_pointer()),
                                 )
                             )))
-                        })
+                        }
                     };
-                    libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((__tmp_87)));
+                    libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(__tmp_87));
                     libcc2rs::cout()
                 },
                 {
-                    ({
+                    {
                         std_valarray_bool_::min(LvalueRef::bind(temporary!(
                             __tmp_90,
                             operator_ne_20(
@@ -3796,29 +3715,29 @@ fn main_0() -> i32 {
                                 LvalueRef::bind(y.as_pointer()),
                             )
                         )))
-                    })
+                    }
                 },
             ) {
                 (__tmp_86, mut __tmp_89) => {
-                    __tmp_86.with_mut(|__v: &mut Stream| __v.put((__tmp_89)));
+                    __tmp_86.with_mut(|__v: &mut Stream| __v.put(__tmp_89));
                 }
             };
             {
-                libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(('\n' as i8)));
+                libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put('\n' as i8));
             }
         }
     };
     0
 }
 pub fn min_element_0(mut first: Ptr<bool>, mut last: Ptr<bool>) -> Ptr<bool> {
-    if ({ (first).clone() } == { (last).clone() }) {
+    if { (first).clone() } == { (last).clone() } {
         return last;
     }
     let mut result: Ptr<bool> = (first).clone();
     first.prefix_inc();
-    'loop_: while ({ (first).clone() } != { (last).clone() }) {
+    'loop_: while { (first).clone() } != { (last).clone() } {
         'for_body: {
-            if ({ ((first.read()) as i32) } < { ((result.read()) as i32) }) {
+            if { (first.read()) as i32 } < { (result.read()) as i32 } {
                 result = (first).clone();
             }
         }
@@ -3827,14 +3746,14 @@ pub fn min_element_0(mut first: Ptr<bool>, mut last: Ptr<bool>) -> Ptr<bool> {
     return result;
 }
 pub fn min_element_1(mut first: Ptr<i32>, mut last: Ptr<i32>) -> Ptr<i32> {
-    if ({ (first).clone() } == { (last).clone() }) {
+    if { (first).clone() } == { (last).clone() } {
         return last;
     }
     let mut result: Ptr<i32> = (first).clone();
     first.prefix_inc();
-    'loop_: while ({ (first).clone() } != { (last).clone() }) {
+    'loop_: while { (first).clone() } != { (last).clone() } {
         'for_body: {
-            if ({ (first.read()) } < { (result.read()) }) {
+            if { first.read() } < { result.read() } {
                 result = (first).clone();
             }
         }
@@ -3843,7 +3762,7 @@ pub fn min_element_1(mut first: Ptr<i32>, mut last: Ptr<i32>) -> Ptr<i32> {
     return result;
 }
 pub fn iota_30(mut first: Ptr<f64>, mut last: Ptr<f64>, mut value: f64) {
-    'loop_: while ({ (first).clone() } != { (last).clone() }) {
+    'loop_: while { (first).clone() } != { (last).clone() } {
         'for_body: {
             first.write(value);
             value.prefix_inc();

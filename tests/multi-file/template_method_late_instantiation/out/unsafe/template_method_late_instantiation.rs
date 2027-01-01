@@ -17,7 +17,7 @@ pub struct S_int_ {
 }
 impl S_int_ {
     pub unsafe fn set(this: LvalueRef<Self>, mut v: i32) {
-        let this = (this.as_ptr() as *mut S_int_);
+        let this = this.as_ptr() as *mut S_int_;
         (*this).x = v;
     }
     pub unsafe fn constructor_1(this: *mut Self) {
@@ -38,12 +38,12 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     let mut p: S_int_ = <S_int_>::default();
     S_int_::set(LvalueRef::bind(&raw mut p), 3);
-    assert!(((f_0((&mut p as *mut S_int_),)) == (3)));
+    assert!((f_0(&mut p as *mut S_int_,)) == (3));
     return 0;
 }
 impl S_int_ {
     pub unsafe fn get(this: LvalueRef<Self>) -> i32 {
-        let this = (this.as_ptr() as *mut S_int_);
+        let this = this.as_ptr() as *mut S_int_;
         return (*this).x;
     }
 }

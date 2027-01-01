@@ -20,23 +20,23 @@ fn main_0() -> i32 {
     let mut fn1: FnPtr<fn(AnyPtr, usize, usize, Ptr<CFile>) -> usize> =
         FnPtr::<fn(AnyPtr, usize, usize, Ptr<CFile>) -> usize>::new(c_fread);
     assert!(
-        ({ (fn1).clone() } == {
+        { (fn1).clone() } == {
             FnPtr::<fn(AnyPtr, usize, usize, Ptr<CFile>) -> usize>::new(c_fread)
-        })
+        }
     );
-    assert!((!((fn1).is_null())));
+    assert!(!((fn1).is_null()));
     let mut fn2: FnPtr<fn(Ptr<i8>, usize, usize, AnyPtr) -> usize> = FnPtr::<
         fn(AnyPtr, usize, usize, Ptr<CFile>) -> usize,
     >::new(c_fread)
     .cast::<fn(Ptr<i8>, usize, usize, AnyPtr) -> usize>();
-    assert!(({ (fn1).clone() } == { fn2.cast::<fn(AnyPtr, usize, usize, Ptr<CFile>) -> usize>() }));
+    assert!({ (fn1).clone() } == { fn2.cast::<fn(AnyPtr, usize, usize, Ptr<CFile>) -> usize>() });
     let mut f3: FnPtr<fn(AnyPtr, usize, usize, Ptr<CFile>) -> usize> = FnPtr::<
         fn(Ptr<i8>, usize, usize, AnyPtr) -> usize,
     >::new(
         my_alternative_fread_0
     )
     .cast::<fn(AnyPtr, usize, usize, Ptr<CFile>) -> usize>();
-    assert!((({ (f3).call(AnyPtr::default(), 0_usize, 0_usize, Ptr::null(),) }) == 22_usize));
+    assert!(({ (f3).call(AnyPtr::default(), 0_usize, 0_usize, Ptr::null(),) }) == 22_usize);
     let mut __do_while = true;
     'loop_: while __do_while || (false) {
         __do_while = false;
@@ -47,43 +47,39 @@ fn main_0() -> i32 {
             Some(__f) => Ptr::alloc(__f),
             None => Ptr::null(),
         };
-        assert!((!((stream).is_null())));
+        assert!(!((stream).is_null()));
         let buf: Value<Box<[i8]>> =
             Rc::new(RefCell::new((0..16).map(|_| 0_i8).collect::<Box<[i8]>>()));
         {
             let mut __tmp_0 = { (buf.decay()).to_any() };
             (__tmp_0).memset(
                 (('X' as i8) as i32) as u8,
-                (::std::mem::size_of::<[i8; 16]>()),
+                ::std::mem::size_of::<[i8; 16]>(),
             );
-            ((__tmp_0).clone())
+            (__tmp_0).clone()
         };
-        let mut n: usize = libcc2rs::c_fread(
-            ((buf.decay()).to_any()),
-            (1_usize),
-            (10_usize),
-            ((stream).clone()),
-        );
-        assert!((n == 10_usize));
+        let mut n: usize =
+            libcc2rs::c_fread((buf.decay()).to_any(), 1_usize, 10_usize, (stream).clone());
+        assert!(n == 10_usize);
         {
             let mut i: i32 = 0;
-            'loop_: while (i < 10) {
+            'loop_: while i < 10 {
                 'for_body: {
-                    assert!(({ (((*buf.borrow())[(i) as usize] as i32) == 0) }));
+                    assert!({ ((*buf.borrow())[(i) as usize] as i32) == 0 });
                 }
                 i.prefix_inc();
             }
         }
         {
             let mut i: i32 = 10;
-            'loop_: while (i < 16) {
+            'loop_: while i < 16 {
                 'for_body: {
-                    assert!(({ (((*buf.borrow())[(i) as usize] as i32) == (('X' as i8) as i32)) }));
+                    assert!({ ((*buf.borrow())[(i) as usize] as i32) == (('X' as i8) as i32) });
                 }
                 i.prefix_inc();
             }
         }
-        libcc2rs::c_fclose(((stream).clone()));
+        libcc2rs::c_fclose((stream).clone());
     }
     let mut __do_while = true;
     'loop_: while __do_while || (false) {
@@ -95,57 +91,57 @@ fn main_0() -> i32 {
             Some(__f) => Ptr::alloc(__f),
             None => Ptr::null(),
         };
-        assert!((!((stream).is_null())));
+        assert!(!((stream).is_null()));
         let buf: Value<Box<[i8]>> =
             Rc::new(RefCell::new((0..16).map(|_| 0_i8).collect::<Box<[i8]>>()));
         {
             let mut __tmp_1 = { (buf.decay()).to_any() };
             (__tmp_1).memset(
                 (('X' as i8) as i32) as u8,
-                (::std::mem::size_of::<[i8; 16]>()),
+                ::std::mem::size_of::<[i8; 16]>(),
             );
-            ((__tmp_1).clone())
+            (__tmp_1).clone()
         };
         let mut n: usize =
-            ({ (fn1).call((buf.decay()).to_any(), 1_usize, 10_usize, (stream).clone()) });
-        assert!((n == 10_usize));
+            { (fn1).call((buf.decay()).to_any(), 1_usize, 10_usize, (stream).clone()) };
+        assert!(n == 10_usize);
         {
             let mut i: i32 = 0;
-            'loop_: while (i < 10) {
+            'loop_: while i < 10 {
                 'for_body: {
-                    assert!(({ (((*buf.borrow())[(i) as usize] as i32) == 0) }));
+                    assert!({ ((*buf.borrow())[(i) as usize] as i32) == 0 });
                 }
                 i.prefix_inc();
             }
         }
         {
             let mut i: i32 = 10;
-            'loop_: while (i < 16) {
+            'loop_: while i < 16 {
                 'for_body: {
-                    assert!(({ (((*buf.borrow())[(i) as usize] as i32) == (('X' as i8) as i32)) }));
+                    assert!({ ((*buf.borrow())[(i) as usize] as i32) == (('X' as i8) as i32) });
                 }
                 i.prefix_inc();
             }
         }
-        libcc2rs::c_fclose(((stream).clone()));
+        libcc2rs::c_fclose((stream).clone());
     }
     let mut gn1: FnPtr<fn(AnyPtr, usize, usize, Ptr<CFile>) -> usize> =
         FnPtr::<fn(AnyPtr, usize, usize, Ptr<CFile>) -> usize>::new(c_fwrite);
     assert!(
-        ({ (gn1).clone() } == {
+        { (gn1).clone() } == {
             FnPtr::<fn(AnyPtr, usize, usize, Ptr<CFile>) -> usize>::new(c_fwrite)
-        })
+        }
     );
-    assert!((!((gn1).is_null())));
+    assert!(!((gn1).is_null()));
     let mut gn2: FnPtr<fn(Ptr<i8>, usize, usize, AnyPtr) -> usize> = FnPtr::<
         fn(AnyPtr, usize, usize, Ptr<CFile>) -> usize,
     >::new(c_fwrite)
     .cast::<fn(Ptr<i8>, usize, usize, AnyPtr) -> usize>();
-    assert!(({ (gn1).clone() } == { gn2.cast::<fn(AnyPtr, usize, usize, Ptr<CFile>) -> usize>() }));
+    assert!({ (gn1).clone() } == { gn2.cast::<fn(AnyPtr, usize, usize, Ptr<CFile>) -> usize>() });
     let mut g3: FnPtr<fn(AnyPtr, usize, usize, Ptr<CFile>) -> usize> =
         FnPtr::<fn(Ptr<i8>, usize, usize, AnyPtr) -> usize>::new(my_alternative_fwrite_1)
             .cast::<fn(AnyPtr, usize, usize, Ptr<CFile>) -> usize>();
-    assert!((({ (g3).call(AnyPtr::default(), 0_usize, 0_usize, Ptr::null(),) }) == 33_usize));
+    assert!(({ (g3).call(AnyPtr::default(), 0_usize, 0_usize, Ptr::null(),) }) == 33_usize);
     let mut __do_while = true;
     'loop_: while __do_while || (false) {
         __do_while = false;
@@ -156,25 +152,21 @@ fn main_0() -> i32 {
             Some(__f) => Ptr::alloc(__f),
             None => Ptr::null(),
         };
-        assert!((!((stream).is_null())));
+        assert!(!((stream).is_null()));
         let buf: Value<Box<[i8]>> =
             Rc::new(RefCell::new((0..10).map(|_| 0_i8).collect::<Box<[i8]>>()));
         {
             let mut __tmp_2 = { (buf.decay()).to_any() };
             (__tmp_2).memset(
                 (('Y' as i8) as i32) as u8,
-                (::std::mem::size_of::<[i8; 10]>()),
+                ::std::mem::size_of::<[i8; 10]>(),
             );
-            ((__tmp_2).clone())
+            (__tmp_2).clone()
         };
-        let mut n: usize = libcc2rs::c_fwrite(
-            ((buf.decay()).to_any()),
-            (1_usize),
-            (10_usize),
-            ((stream).clone()),
-        );
-        assert!((n == 10_usize));
-        libcc2rs::c_fclose(((stream).clone()));
+        let mut n: usize =
+            libcc2rs::c_fwrite((buf.decay()).to_any(), 1_usize, 10_usize, (stream).clone());
+        assert!(n == 10_usize);
+        libcc2rs::c_fclose((stream).clone());
     }
     let mut __do_while = true;
     'loop_: while __do_while || (false) {
@@ -186,21 +178,21 @@ fn main_0() -> i32 {
             Some(__f) => Ptr::alloc(__f),
             None => Ptr::null(),
         };
-        assert!((!((stream).is_null())));
+        assert!(!((stream).is_null()));
         let buf: Value<Box<[i8]>> =
             Rc::new(RefCell::new((0..10).map(|_| 0_i8).collect::<Box<[i8]>>()));
         {
             let mut __tmp_3 = { (buf.decay()).to_any() };
             (__tmp_3).memset(
                 (('Y' as i8) as i32) as u8,
-                (::std::mem::size_of::<[i8; 10]>()),
+                ::std::mem::size_of::<[i8; 10]>(),
             );
-            ((__tmp_3).clone())
+            (__tmp_3).clone()
         };
         let mut n: usize =
-            ({ (gn1).call((buf.decay()).to_any(), 1_usize, 10_usize, (stream).clone()) });
-        assert!((n == 10_usize));
-        libcc2rs::c_fclose(((stream).clone()));
+            { (gn1).call((buf.decay()).to_any(), 1_usize, 10_usize, (stream).clone()) };
+        assert!(n == 10_usize);
+        libcc2rs::c_fclose((stream).clone());
     }
     return 0;
 }

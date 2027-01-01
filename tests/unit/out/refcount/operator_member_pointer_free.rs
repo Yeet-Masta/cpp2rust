@@ -35,7 +35,7 @@ pub fn operator_deref_0(s: LvalueRef<S>) -> LvalueRef<Inner> {
 }
 pub fn operator_addr_1(s: LvalueRef<S>) -> Ptr<i32> {
     let s = s.as_pointer();
-    return (array_field_ptr!(s, data).offset((0) as isize));
+    return array_field_ptr!(s, data).offset((0) as isize);
 }
 pub fn main() {
     __cpp2rust_init_globals();
@@ -47,21 +47,21 @@ fn main_0() -> i32 {
         inner: Inner { x: 9 },
     }));
     assert!(
-        (({ operator_deref_0(LvalueRef::bind(s.as_pointer()),) })
+        ({ operator_deref_0(LvalueRef::bind(s.as_pointer()),) })
             .as_pointer()
             .with(|__s| (__s).x)
-            == 9)
+            == 9
     );
     field!(
         ({ operator_deref_0(LvalueRef::bind(s.as_pointer()),) }).as_pointer(),
         x
     )
     .write(10);
-    assert!(({ (*s.borrow()).inner.x } == 10));
-    let mut p: Ptr<i32> = ({ operator_addr_1(LvalueRef::bind(s.as_pointer())) });
-    assert!(((p.read()) == 1));
+    assert!({ (*s.borrow()).inner.x } == 10);
+    let mut p: Ptr<i32> = { operator_addr_1(LvalueRef::bind(s.as_pointer())) };
+    assert!((p.read()) == 1);
     p.write(5);
-    assert!(((array_elem!(s.as_pointer(), data, 0).read()) == 5));
+    assert!((array_elem!(s.as_pointer(), data, 0).read()) == 5);
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

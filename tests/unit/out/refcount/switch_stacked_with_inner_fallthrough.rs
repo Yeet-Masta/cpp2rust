@@ -27,9 +27,9 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    assert!((({ stacked_with_inner_fallthrough_0(1, 0,) }) == 50));
-    assert!((({ stacked_with_inner_fallthrough_0(2, 1,) }) == 999));
-    assert!((({ stacked_with_inner_fallthrough_0(99, 0,) }) == 999));
+    assert!(({ stacked_with_inner_fallthrough_0(1, 0,) }) == 50);
+    assert!(({ stacked_with_inner_fallthrough_0(2, 1,) }) == 999);
+    assert!(({ stacked_with_inner_fallthrough_0(99, 0,) }) == 999);
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

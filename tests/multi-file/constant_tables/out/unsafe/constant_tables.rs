@@ -17,19 +17,19 @@ unsafe fn main_0() -> i32 {
     let mut hash: u32 = 1_u32;
     {
         let mut i: i32 = 0;
-        'loop_: while ((i) < (4096)) {
+        'loop_: while (i) < (4096) {
             'for_body: {
                 hash = ((hash).wrapping_mul(31_u32))
-                    .wrapping_add(((*libcc2rs::get_lazy(&raw mut large_0))[(i) as usize] as u32));
+                    .wrapping_add((*libcc2rs::get_lazy(&raw mut large_0))[(i) as usize] as u32);
             }
             i.prefix_inc();
         }
     }
     libc::printf(
         c"%u %d %d\n".as_ptr() as *const libc::c_char,
-        (hash),
-        ((*libcc2rs::get_lazy(&raw mut small_1))[(1) as usize]),
-        (*(*std::cell::LazyCell::force_mut(&mut *&raw mut pointer_2))),
+        hash,
+        (*libcc2rs::get_lazy(&raw mut small_1))[(1) as usize],
+        *(*std::cell::LazyCell::force_mut(&mut *&raw mut pointer_2)),
     );
     0
 }
@@ -244,7 +244,7 @@ pub static mut small_1: std::cell::LazyCell<[i32; 3]> =
     std::cell::LazyCell::new(|| unsafe { [1, 2, 3] });
 pub static mut value_3: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 42 });
 pub static mut pointer_2: std::cell::LazyCell<*mut i32> = std::cell::LazyCell::new(|| unsafe {
-    (&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut value_3)) as *mut i32)
+    &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut value_3)) as *mut i32
 });
 pub unsafe fn __cpp2rust_init_globals() {
     std::cell::LazyCell::force(&*&raw const small_1);

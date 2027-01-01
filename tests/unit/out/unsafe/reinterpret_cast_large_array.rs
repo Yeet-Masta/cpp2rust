@@ -19,7 +19,7 @@ unsafe fn main_0() -> i32 {
         Box::leak((0..(N as usize)).map(|_| 0_u32).collect::<Box<[u32]>>()).as_mut_ptr();
     {
         let mut i: i32 = 0;
-        'loop_: while ((i) < (N)) {
+        'loop_: while (i) < (N) {
             'for_body: {
                 (*arr.offset((i) as isize)) = 0_u32;
             }
@@ -27,9 +27,9 @@ unsafe fn main_0() -> i32 {
         }
     }
     (*arr.offset(((N) - (1)) as isize)) = 3148519816_u32;
-    let mut words: *mut u16 = (arr as *mut u16);
-    assert!((((*words.offset((((N) * (2)) - (1)) as isize)) as i32) == (48042)));
-    assert!((((*words.offset((((N) * (2)) - (2)) as isize)) as i32) == (39304)));
+    let mut words: *mut u16 = arr as *mut u16;
+    assert!(((*words.offset((((N) * (2)) - (1)) as isize)) as i32) == (48042));
+    assert!(((*words.offset((((N) * (2)) - (2)) as isize)) as i32) == (39304));
     {
         let __p = arr;
         if !__p.is_null() {

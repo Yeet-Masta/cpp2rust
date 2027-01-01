@@ -36,6 +36,6 @@ fn main_0() -> i32 {
         (DataMemberPointer::from_offset(offset_of_field!(AddsValue, value) as isize))
             .convert(-((offset_of_field!(AddsValue, __base)) as isize));
     let obj: Value<LacksValue> = Rc::new(RefCell::new(LacksValue { own: 1 }));
-    return ((obj.as_pointer()).member::<i32>(pm).read());
+    return (obj.as_pointer()).member::<i32>(pm).read();
 }
 pub fn __cpp2rust_init_globals() {}

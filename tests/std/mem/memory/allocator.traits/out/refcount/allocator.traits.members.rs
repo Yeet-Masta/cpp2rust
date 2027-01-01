@@ -19,11 +19,11 @@ impl Alloc_Counted_ {
     pub fn allocate(this: LvalueRef<Self>, mut n: usize) -> Ptr<Counted> {
         let this = this.as_pointer();
         let mut size: usize = 4usize;
-        return libcc2rs::c_malloc(((n).wrapping_mul(size))).reinterpret_cast::<Counted>();
+        return libcc2rs::c_malloc((n).wrapping_mul(size)).reinterpret_cast::<Counted>();
     }
     pub fn deallocate(this: LvalueRef<Self>, mut p: Ptr<Counted>, mut n: usize) {
         let this = this.as_pointer();
-        libcc2rs::c_free(((p).to_any()));
+        libcc2rs::c_free((p).to_any());
     }
     pub fn constructor_1(this: Ptr<Self>) {
         this.write(<Self as Default>::default());
@@ -47,11 +47,11 @@ impl Alloc_int_ {
     pub fn allocate(this: LvalueRef<Self>, mut n: usize) -> Ptr<i32> {
         let this = this.as_pointer();
         let mut size: usize = ::std::mem::size_of::<i32>();
-        return libcc2rs::c_malloc(((n).wrapping_mul(size))).reinterpret_cast::<i32>();
+        return libcc2rs::c_malloc((n).wrapping_mul(size)).reinterpret_cast::<i32>();
     }
     pub fn deallocate(this: LvalueRef<Self>, mut p: Ptr<i32>, mut n: usize) {
         let this = this.as_pointer();
-        libcc2rs::c_free(((p).to_any()));
+        libcc2rs::c_free((p).to_any());
     }
     pub fn constructor_1(this: Ptr<Self>) {
         this.write(<Self as Default>::default());
@@ -125,77 +125,84 @@ pub fn reset_4() {
     });
 }
 pub fn test_5() {
-    ({ reset_4() });
+    {
+        reset_4()
+    };
     object!(mut v, (CxxVector<Counted, Alloc_Counted_>), |v| {
-        CxxVector::construct((v), ((2_usize),))
+        CxxVector::construct(v, (2_usize,))
     });
     assert!(
-        ((defaults_0.with(|rc| *rc.borrow()) == 2)
+        (defaults_0.with(|rc| *rc.borrow()) == 2)
             && (copies_1.with(|rc| *rc.borrow()) == 0)
-            && (moves_2.with(|rc| *rc.borrow()) == 0))
+            && (moves_2.with(|rc| *rc.borrow()) == 0)
     );
     assert!(
-        ((field!((v).element((0_usize)), v).read() == 7)
-            && (field!((v).element((1_usize)), v).read() == 7))
+        (field!((v).element(0_usize), v).read() == 7)
+            && (field!((v).element(1_usize), v).read() == 7)
     );
-    CxxVector::reserve((&mut v), (8_usize));
-    ({ reset_4() });
-    CxxVector::resize((&mut v), (3_usize));
+    CxxVector::reserve(&mut v, 8_usize);
+    {
+        reset_4()
+    };
+    CxxVector::resize(&mut v, 3_usize);
     assert!(
-        ((defaults_0.with(|rc| *rc.borrow()) == 1)
+        (defaults_0.with(|rc| *rc.borrow()) == 1)
             && (copies_1.with(|rc| *rc.borrow()) == 0)
-            && (moves_2.with(|rc| *rc.borrow()) == 0))
+            && (moves_2.with(|rc| *rc.borrow()) == 0)
     );
     object!(c, Counted::constructor_1());
     (*c.borrow_mut()).v = 5;
-    ({ reset_4() });
-    CxxVector::push_back((&mut v), (c.as_pointer()).bind_lvalue_const());
+    {
+        reset_4()
+    };
+    CxxVector::push_back(&mut v, (c.as_pointer()).bind_lvalue_const());
     assert!(
-        ((defaults_0.with(|rc| *rc.borrow()) == 0)
+        (defaults_0.with(|rc| *rc.borrow()) == 0)
             && (copies_1.with(|rc| *rc.borrow()) == 1)
-            && (moves_2.with(|rc| *rc.borrow()) == 0))
+            && (moves_2.with(|rc| *rc.borrow()) == 0)
     );
-    assert!(((field!((v).element((3_usize)), v).read() == 5) && ({ (*c.borrow()).v } == 5)));
-    CxxVector::push_back((&mut v), (c.as_pointer()).bind_rvalue());
+    assert!((field!((v).element(3_usize), v).read() == 5) && ({ (*c.borrow()).v } == 5));
+    CxxVector::push_back(&mut v, (c.as_pointer()).bind_rvalue());
     assert!(
-        ((defaults_0.with(|rc| *rc.borrow()) == 0)
+        (defaults_0.with(|rc| *rc.borrow()) == 0)
             && (copies_1.with(|rc| *rc.borrow()) == 1)
-            && (moves_2.with(|rc| *rc.borrow()) == 1))
+            && (moves_2.with(|rc| *rc.borrow()) == 1)
     );
-    assert!(((field!((v).element((4_usize)), v).read() == 5) && ({ (*c.borrow()).v } == 0)));
+    assert!((field!((v).element(4_usize), v).read() == 5) && ({ (*c.borrow()).v } == 0));
 }
 pub fn test_6() {
     {
         object!(mut v, (CxxVector<Counted, Alloc_Counted_>), |v| {
-            CxxVector::construct((v), ((3_usize),))
+            CxxVector::construct(v, (3_usize,))
         });
-        ({ reset_4() });
-        CxxVector::pop_back((&mut v));
-        assert!((destroyed_3.with(|rc| *rc.borrow()) == 1));
-        CxxVector::resize((&mut v), (1_usize));
-        assert!((destroyed_3.with(|rc| *rc.borrow()) == 2));
+        {
+            reset_4()
+        };
+        CxxVector::pop_back(&mut v);
+        assert!(destroyed_3.with(|rc| *rc.borrow()) == 1);
+        CxxVector::resize(&mut v, 1_usize);
+        assert!(destroyed_3.with(|rc| *rc.borrow()) == 2);
     }
-    assert!((destroyed_3.with(|rc| *rc.borrow()) == 3));
+    assert!(destroyed_3.with(|rc| *rc.borrow()) == 3);
 }
 pub fn test_7() {
     let a: Value<Alloc_int_> = Rc::new(RefCell::new(<Alloc_int_>::default()));
     assert!(
-        (<Alloc_int_ as AllocatorTraits>::max_size((a.as_pointer()).bind_lvalue_const())
-            > 100_usize)
+        <Alloc_int_ as AllocatorTraits>::max_size((a.as_pointer()).bind_lvalue_const()) > 100_usize
     );
 }
 pub fn test_8() {
     let a: Value<Alloc_int_> = Rc::new(RefCell::new(<Alloc_int_>::default()));
     (*a.borrow_mut()).id = 3;
-    object!(b, (Alloc_int_), |b| {
+    object!(b, Alloc_int_, |b| {
         <Alloc_int_ as AllocatorTraits>::select_on_container_copy_construction(
-            (b.clone()),
+            b.clone(),
             (a.as_pointer()).bind_lvalue_const(),
         )
     });
-    assert!(({ (*b.borrow()).id } == 3));
+    assert!({ (*b.borrow()).id } == 3);
     object!(v, (CxxVector<i32, Alloc_int_>), |v| CxxVector::construct(
-        (v.clone()),
+        v.clone(),
         ((a.as_pointer()).bind_lvalue_const(),)
     ));
     CxxVector::push_back(
@@ -203,32 +210,26 @@ pub fn test_8() {
         ((Rc::new(RefCell::new(1))).as_pointer()).bind_rvalue(),
     );
     object!(u, (CxxVector<i32, Alloc_int_>), |u| CxxVector::construct(
-        (u.clone()),
+        u.clone(),
         ((v.as_pointer()).bind_lvalue_const(),)
     ));
     {
         temporary!(__tmp_0: Value<Alloc_int_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
-            (field!(
+            field!(
                 temporary!(
                     __tmp_0,
-                    Constructor::construct(
-                        (__tmp_0.as_pointer()),
-                        ((*u.borrow()).get_allocator(),)
-                    )
+                    Constructor::construct(__tmp_0.as_pointer(), ((*u.borrow()).get_allocator(),))
                 ),
                 id
             )
             .read()
-                == 3)
+                == 3
         )
     };
-    assert!(
-        ({
-            ((*u.borrow()).size() == 1_usize)
-                && ((({ (*u.borrow()).element((0_usize)) }).read()) == 1)
-        })
-    );
+    assert!({
+        ((*u.borrow()).size() == 1_usize) && ((({ (*u.borrow()).element(0_usize) }).read()) == 1)
+    });
 }
 libcc2rs::shared_static!(
     pub static allocator_constructed_9: Value<i32> = Rc::new(RefCell::new(0));
@@ -258,7 +259,7 @@ impl FullAlloc_int_ {
         let this = this.as_pointer();
         let value = value.const_cast();
         (*allocator_constructed_9.with(Value::clone).borrow_mut()).prefix_inc();
-        p.write((value.read()));
+        p.write(value.read());
     }
     pub fn destroy(this: LvalueRef<Self>, mut p: Ptr<i32>) {
         let this = this.as_pointer();
@@ -271,7 +272,7 @@ impl FullAlloc_int_ {
     pub fn select_on_container_copy_construction(this: LvalueRef<Const<Self>>) -> FullAlloc_int_ {
         let this = this.const_cast();
         let mut a: FullAlloc_int_ = <FullAlloc_int_>::default();
-        a.id = (field!(this, id).read() + 1);
+        a.id = field!(this, id).read() + 1;
         return a;
     }
     pub fn constructor_1(this: Ptr<Self>) {
@@ -319,7 +320,7 @@ impl p6_construct_member_Input {
     ) -> bool {
         let this = this.const_cast();
         let other = other.const_cast();
-        return ({ field!(this, p).cloned() } == { field!(other, p).cloned() });
+        return { field!(this, p).cloned() } == { field!(other, p).cloned() };
     }
     pub fn operator_ne(
         this: LvalueRef<Const<Self>>,
@@ -327,7 +328,7 @@ impl p6_construct_member_Input {
     ) -> bool {
         let this = this.const_cast();
         let other = other.const_cast();
-        return ({ field!(this, p).cloned() } != { field!(other, p).cloned() });
+        return { field!(this, p).cloned() } != { field!(other, p).cloned() };
     }
 }
 impl IteratorTraits for p6_construct_member_Input {
@@ -339,19 +340,19 @@ impl IteratorTraits for p6_construct_member_Input {
 }
 pub fn test_11() {
     object!(mut v, (CxxVector<i32, FullAlloc_int_>), |v| {
-        CxxVector::construct((v), ())
+        CxxVector::construct(v, ())
     });
-    CxxVector::reserve((&mut v), (2_usize));
+    CxxVector::reserve(&mut v, 2_usize);
     allocator_constructed_9.with(|rc| *rc.borrow_mut() = 0);
     let x: Value<i32> = Rc::new(RefCell::new(5));
-    CxxVector::push_back((&mut v), (x.as_pointer()).bind_lvalue_const());
-    assert!((((v).element((0_usize)).read()) == 5));
-    assert!((allocator_constructed_9.with(|rc| *rc.borrow()) == 1));
+    CxxVector::push_back(&mut v, (x.as_pointer()).bind_lvalue_const());
+    assert!(((v).element(0_usize).read()) == 5);
+    assert!(allocator_constructed_9.with(|rc| *rc.borrow()) == 1);
     let src: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 3])));
     object!(w, (CxxVector<i32, FullAlloc_int_>), |w| {
-        CxxVector::construct((w.clone()), ())
+        CxxVector::construct(w.clone(), ())
     });
-    CxxVector::reserve((w.as_pointer()).bind_lvalue(), (8_usize));
+    CxxVector::reserve((w.as_pointer()).bind_lvalue(), 8_usize);
     allocator_constructed_9.with(|rc| *rc.borrow_mut() = 0);
     {
         temporary!(__tmp_1: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -360,7 +361,7 @@ pub fn test_11() {
             (temporary!(
                 __tmp_1,
                 Constructor::construct(
-                    (__tmp_1.as_pointer()),
+                    __tmp_1.as_pointer(),
                     (
                         (({ Rc::new(RefCell::new((*w.borrow()).end())) }).as_pointer())
                             .bind_lvalue_const(),
@@ -377,14 +378,12 @@ pub fn test_11() {
             .bind_parameter_object(),
         )
     };
-    assert!(
-        ({
-            ((*w.borrow()).size() == 3_usize)
-                && ((({ (*w.borrow()).element((0_usize)) }).read()) == 1)
-                && ((({ (*w.borrow()).element((2_usize)) }).read()) == 3)
-        })
-    );
-    assert!((allocator_constructed_9.with(|rc| *rc.borrow()) == 3));
+    assert!({
+        ((*w.borrow()).size() == 3_usize)
+            && ((({ (*w.borrow()).element(0_usize) }).read()) == 1)
+            && ((({ (*w.borrow()).element(2_usize) }).read()) == 3)
+    });
+    assert!(allocator_constructed_9.with(|rc| *rc.borrow()) == 3);
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -425,52 +424,49 @@ impl p6_construct_member_not_constructible_PointAlloc_p6_construct_member_not_co
 }
 pub fn test_12() {
     const _: () = assert!(true, "!std::is_constructible<Point, int &>::value");;
-    object!(mut v, (CxxVector<p6_construct_member_not_constructible_Point, p6_construct_member_not_constructible_PointAlloc_p6_construct_member_not_constructible_Point_> ), |v| CxxVector::construct((v), ()) );
+    object!(mut v, (CxxVector<p6_construct_member_not_constructible_Point, p6_construct_member_not_constructible_PointAlloc_p6_construct_member_not_constructible_Point_> ), |v| CxxVector::construct( v , ()) );
     let p: Value<p6_construct_member_not_constructible_Point> = Rc::new(RefCell::new(
         <p6_construct_member_not_constructible_Point>::default(),
     ));
     (*p.borrow_mut()).x = 4;
-    CxxVector::push_back((&mut v), (p.as_pointer()).bind_lvalue_const());
-    assert!((((v).size() == 1_usize) && (field!((v).element((0_usize)), x).read() == 4)));
+    CxxVector::push_back(&mut v, (p.as_pointer()).bind_lvalue_const());
+    assert!(((v).size() == 1_usize) && (field!((v).element(0_usize), x).read() == 4));
 }
 pub fn test_13() {
     object!(mut v, (CxxVector<i32, FullAlloc_int_>), |v| {
-        CxxVector::construct((v), ())
+        CxxVector::construct(v, ())
     });
     let x: Value<i32> = Rc::new(RefCell::new(5));
-    CxxVector::push_back((&mut v), (x.as_pointer()).bind_lvalue_const());
+    CxxVector::push_back(&mut v, (x.as_pointer()).bind_lvalue_const());
     allocator_destroyed_10.with(|rc| *rc.borrow_mut() = 0);
-    CxxVector::pop_back((&mut v));
-    assert!((allocator_destroyed_10.with(|rc| *rc.borrow()) == 1));
+    CxxVector::pop_back(&mut v);
+    assert!(allocator_destroyed_10.with(|rc| *rc.borrow()) == 1);
 }
 pub fn test_14() {
     object!(mut v, (CxxVector<i32, FullAlloc_int_>), |v| {
-        CxxVector::construct((v), ())
+        CxxVector::construct(v, ())
     });
-    assert!(((v).max_size() == 100_usize));
+    assert!((v).max_size() == 100_usize);
 }
 pub fn test_15() {
     object!(v, (CxxVector<i32, FullAlloc_int_>), |v| {
-        CxxVector::construct((v.clone()), ())
+        CxxVector::construct(v.clone(), ())
     });
     object!(u, (CxxVector<i32, FullAlloc_int_>), |u| {
-        CxxVector::construct((u.clone()), ((v.as_pointer()).bind_lvalue_const(),))
+        CxxVector::construct(u.clone(), ((v.as_pointer()).bind_lvalue_const(),))
     });
     {
         temporary!(__tmp_2: Value<FullAlloc_int_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
-            (field!(
+            field!(
                 temporary!(
                     __tmp_2,
-                    Constructor::construct(
-                        (__tmp_2.as_pointer()),
-                        ((*u.borrow()).get_allocator(),)
-                    )
+                    Constructor::construct(__tmp_2.as_pointer(), ((*u.borrow()).get_allocator(),))
                 ),
                 id
             )
             .read()
-                == 1)
+                == 1
         )
     };
 }
@@ -479,15 +475,33 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    ({ test_5() });
-    ({ test_6() });
-    ({ test_7() });
-    ({ test_8() });
-    ({ test_11() });
-    ({ test_12() });
-    ({ test_13() });
-    ({ test_14() });
-    ({ test_15() });
+    {
+        test_5()
+    };
+    {
+        test_6()
+    };
+    {
+        test_7()
+    };
+    {
+        test_8()
+    };
+    {
+        test_11()
+    };
+    {
+        test_12()
+    };
+    {
+        test_13()
+    };
+    {
+        test_14()
+    };
+    {
+        test_15()
+    };
     return 0;
 }
 impl Cpp17AllocatorConstruct<i32, (LvalueRef<i32>,)> for FullAlloc_int_ {
@@ -507,7 +521,7 @@ impl Cpp17AllocatorConstruct<i32, (LvalueRef<i32>,)> for FullAlloc_int_ {
         let (args,) = __args;
         let a = a.as_pointer();
         let args = args.as_pointer();
-        __return.write((args.read()));
+        __return.write(args.read());
     }
 }
 impl Cpp17AllocatorDestroy<i32> for FullAlloc_int_ {
@@ -526,7 +540,7 @@ impl Cpp17Allocator for FullAlloc_int_ {
     type IsAlwaysEqual = FalseType;
     fn allocate(a: LvalueRef<Self>, n: usize) -> Ptr<i32> {
         let a = a.as_pointer();
-        ({ Self::allocate(LvalueRef::bind((a).clone()), n) })
+        { Self::allocate(LvalueRef::bind((a).clone()), n) }
     }
     fn deallocate(a: LvalueRef<Self>, p: Ptr<i32>, n: usize) {
         let a = a.as_pointer();
@@ -534,12 +548,12 @@ impl Cpp17Allocator for FullAlloc_int_ {
     }
     fn max_size(a: LvalueRef<Const<Self>>) -> usize {
         let a = a.const_cast();
-        ({ Self::max_size(LvalueRef::bind((a).clone())) })
+        { Self::max_size(LvalueRef::bind((a).clone())) }
     }
     fn select_on_container_copy_construction(__return: Ptr<Self>, a: LvalueRef<Const<Self>>) {
         let a = a.const_cast();
         __return
-            .write(({ Self::select_on_container_copy_construction(LvalueRef::bind((a).clone())) }));
+            .write({ Self::select_on_container_copy_construction(LvalueRef::bind((a).clone())) });
     }
 }
 impl Cpp17AllocatorDestroy<i32> for Alloc_int_ {}
@@ -553,7 +567,7 @@ impl Cpp17Allocator for Alloc_int_ {
     type IsAlwaysEqual = FalseType;
     fn allocate(a: LvalueRef<Self>, n: usize) -> Ptr<i32> {
         let a = a.as_pointer();
-        ({ Self::allocate(LvalueRef::bind((a).clone()), n) })
+        { Self::allocate(LvalueRef::bind((a).clone()), n) }
     }
     fn deallocate(a: LvalueRef<Self>, p: Ptr<i32>, n: usize) {
         let a = a.as_pointer();
@@ -571,7 +585,7 @@ impl Cpp17Allocator for Alloc_Counted_ {
     type IsAlwaysEqual = FalseType;
     fn allocate(a: LvalueRef<Self>, n: usize) -> Ptr<Counted> {
         let a = a.as_pointer();
-        ({ Self::allocate(LvalueRef::bind((a).clone()), n) })
+        { Self::allocate(LvalueRef::bind((a).clone()), n) }
     }
     fn deallocate(a: LvalueRef<Self>, p: Ptr<Counted>, n: usize) {
         let a = a.as_pointer();
@@ -623,7 +637,7 @@ impl Cpp17AllocatorConstruct<i32, (RvalueRef<i32>,)> for Alloc_int_ {
         let (args,) = __args;
         let a = a.as_pointer();
         let args = args.as_pointer();
-        __return.write((args.read()));
+        __return.write(args.read());
     }
 }
 impl Cpp17AllocatorConstruct<i32, (LvalueRef<Const<i32>>,)> for Alloc_int_ {
@@ -631,7 +645,7 @@ impl Cpp17AllocatorConstruct<i32, (LvalueRef<Const<i32>>,)> for Alloc_int_ {
         let (args,) = __args;
         let a = a.as_pointer();
         let args = args.const_cast();
-        __return.write((args.read()));
+        __return.write(args.read());
     }
 }
 impl Constructor<()> for FullAlloc_int_ {
@@ -657,7 +671,7 @@ impl Cpp17AllocatorConstruct<i32, (RvalueRef<i32>,)> for FullAlloc_int_ {
         let (args,) = __args;
         let a = a.as_pointer();
         let args = args.as_pointer();
-        __return.write((args.read()));
+        __return.write(args.read());
     }
 }
 impl Cpp17AllocatorConstruct<i32, (LvalueRef<Const<i32>>,)> for FullAlloc_int_ {
@@ -677,11 +691,11 @@ impl Cpp17AllocatorConstruct<i32, (LvalueRef<Const<i32>>,)> for FullAlloc_int_ {
         let (args,) = __args;
         let a = a.as_pointer();
         let args = args.const_cast();
-        __return.write((args.read()));
+        __return.write(args.read());
     }
 }
 impl Cpp17AllocatorDestroy<p6_construct_member_not_constructible_Point > for p6_construct_member_not_constructible_PointAlloc_p6_construct_member_not_constructible_Point_ { }
-impl Cpp17Allocator for p6_construct_member_not_constructible_PointAlloc_p6_construct_member_not_constructible_Point_ { type ValueType = p6_construct_member_not_constructible_Point ; type DifferenceType = isize ; type SizeType = usize ; type PropagateOnContainerCopyAssignment = FalseType ; type PropagateOnContainerMoveAssignment = FalseType ; type PropagateOnContainerSwap = FalseType ; type IsAlwaysEqual = TrueType ; fn allocate ( a: LvalueRef<Self >, n: usize , ) -> Ptr< p6_construct_member_not_constructible_Point > { let a = a.as_pointer(); ( { Self::allocate ( LvalueRef::bind((a ).clone()) , n , ) } ) } fn deallocate ( a: LvalueRef<Self >, p: Ptr< p6_construct_member_not_constructible_Point > , n: usize , ) { let a = a.as_pointer(); & ( ( { Self::deallocate ( LvalueRef::bind((a ).clone()) , (p ).clone() , n , ) } ) ) ;
+impl Cpp17Allocator for p6_construct_member_not_constructible_PointAlloc_p6_construct_member_not_constructible_Point_ { type ValueType = p6_construct_member_not_constructible_Point ; type DifferenceType = isize ; type SizeType = usize ; type PropagateOnContainerCopyAssignment = FalseType ; type PropagateOnContainerMoveAssignment = FalseType ; type PropagateOnContainerSwap = FalseType ; type IsAlwaysEqual = TrueType ; fn allocate ( a: LvalueRef<Self >, n: usize , ) -> Ptr< p6_construct_member_not_constructible_Point > { let a = a.as_pointer();   { Self::allocate ( LvalueRef::bind((a ).clone()) , n , ) }   } fn deallocate ( a: LvalueRef<Self >, p: Ptr< p6_construct_member_not_constructible_Point > , n: usize , ) { let a = a.as_pointer(); & (   { Self::deallocate ( LvalueRef::bind((a ).clone()) , (p ).clone() , n , ) }   ) ;
 } }
 impl Constructor<()> for p6_construct_member_not_constructible_PointAlloc_p6_construct_member_not_constructible_Point_ { fn construct ( __return: Ptr< Self > , __args: () ) { let () = __args; __return .write ( <Self >::default() ) ;
 } }
@@ -753,7 +767,7 @@ impl PostfixIncrement<LvalueRef<Self>> for p6_construct_member_Input {
     type PostfixIncrementResult = Self;
     fn postfix_increment(__return: Ptr<Self>, a: LvalueRef<Self>) {
         let a = a.as_pointer();
-        __return.write(({ Self::operator_post_inc_3(LvalueRef::bind((a).clone()), 0) }));
+        __return.write({ Self::operator_post_inc_3(LvalueRef::bind((a).clone()), 0) });
     }
 }
 impl Constructor<(LvalueRef<Const<Self >>,)> for p6_construct_member_not_constructible_PointAlloc_p6_construct_member_not_constructible_Point_ { fn construct ( __return: Ptr< Self > , __args: (LvalueRef<Const<Self >>,) ) { let (args,) = __args; let args = args.const_cast(); __return .write ( args.read() ) ;
@@ -795,9 +809,9 @@ impl Cpp17EqualityComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>
     fn equal(__return: Ptr<bool>, a: LvalueRef<Const<Self>>, b: LvalueRef<Const<Self>>) {
         let a = a.const_cast();
         let b = b.const_cast();
-        __return.write(
-            ({ Self::operator_eq(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone())) }),
-        );
+        __return.write({
+            Self::operator_eq(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone()))
+        });
     }
 }
 impl NotEqualComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>>
@@ -807,9 +821,9 @@ impl NotEqualComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>>
     fn not_equal(__return: Ptr<bool>, a: LvalueRef<Const<Self>>, b: LvalueRef<Const<Self>>) {
         let a = a.const_cast();
         let b = b.const_cast();
-        __return.write(
-            ({ Self::operator_ne(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone())) }),
-        );
+        __return.write({
+            Self::operator_ne(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone()))
+        });
     }
 }
 impl Constructor<(RvalueRef<Self >,)> for p6_construct_member_not_constructible_PointAlloc_p6_construct_member_not_constructible_Point_ { fn construct ( __return: Ptr< Self > , __args: (RvalueRef<Self >,) ) { let (args,) = __args; let args = args.as_pointer(); __return .write ( args.read() ) ;

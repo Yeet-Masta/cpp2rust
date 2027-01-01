@@ -35,7 +35,7 @@ pub fn Find_0(mut head: Ptr<Node>, mut idx: i32) -> Ptr<Node> {
     let mut curr: Ptr<Node> = (head).clone();
     {
         let mut i: i32 = 0;
-        'loop_: while (i < idx) {
+        'loop_: while i < idx {
             'for_body: {
                 curr = field!(curr, next).cloned();
             }
@@ -48,7 +48,7 @@ pub fn FindBack_1(mut tail: Ptr<Node>, mut idx: i32) -> Ptr<Node> {
     let mut curr: Ptr<Node> = (tail).clone();
     {
         let mut i: i32 = 0;
-        'loop_: while (i < idx) {
+        'loop_: while i < idx {
             'for_body: {
                 curr = field!(curr, prev).cloned();
             }
@@ -65,12 +65,14 @@ pub fn Append_2(head: LvalueRef<Node>, new_node: LvalueRef<Node>) {
         curr = field!(curr, next).cloned();
     }
     ({ Node::SetNext(LvalueRef::bind((curr).clone()), (new_node).clone()) });
-    ({ Node::SetPrev(LvalueRef::bind((new_node).clone()), (curr).clone()) });
+    {
+        Node::SetPrev(LvalueRef::bind((new_node).clone()), (curr).clone())
+    };
 }
 pub fn Delete_3(mut head: Ptr<Node>, mut val: i32) -> Ptr<Node> {
     let mut curr: Ptr<Node> = (head).clone();
     'loop_: while !((curr).is_null()) {
-        if ({ field!(curr, val).read() } == { val }) {
+        if { field!(curr, val).read() } == { val } {
             let mut prev: Ptr<Node> = field!(curr, prev).cloned();
             let mut next: Ptr<Node> = field!(curr, next).cloned();
             if !((prev).is_null()) {
@@ -106,7 +108,7 @@ fn main_0() -> i32 {
         next: Ptr::<Node>::null(),
         prev: Ptr::<Node>::null(),
     }));
-    let mut head: Ptr<Node> = (n0.as_pointer());
+    let mut head: Ptr<Node> = n0.as_pointer();
     let n1: Value<Node> = Rc::new(RefCell::new(Node {
         val: 4,
         next: Ptr::<Node>::null(),
@@ -142,117 +144,113 @@ fn main_0() -> i32 {
         next: Ptr::<Node>::null(),
         prev: Ptr::<Node>::null(),
     }));
-    ({
+    {
         Append_2(
             LvalueRef::bind((head).clone()),
             LvalueRef::bind(n1.as_pointer()),
         )
-    });
-    ({
+    };
+    {
         Append_2(
             LvalueRef::bind((head).clone()),
             LvalueRef::bind(n2.as_pointer()),
         )
-    });
-    ({
+    };
+    {
         Append_2(
             LvalueRef::bind((head).clone()),
             LvalueRef::bind(n3.as_pointer()),
         )
-    });
-    ({
+    };
+    {
         Append_2(
             LvalueRef::bind((head).clone()),
             LvalueRef::bind(n4.as_pointer()),
         )
-    });
-    ({
+    };
+    {
         Append_2(
             LvalueRef::bind((head).clone()),
             LvalueRef::bind(n5.as_pointer()),
         )
-    });
-    ({
+    };
+    {
         Append_2(
             LvalueRef::bind((head).clone()),
             LvalueRef::bind(n6.as_pointer()),
         )
-    });
-    ({
+    };
+    {
         Append_2(
             LvalueRef::bind((head).clone()),
             LvalueRef::bind(n7.as_pointer()),
         )
-    });
-    head = ({ Delete_3((head).clone(), 5) });
-    head = ({ Delete_3((head).clone(), 0) });
-    head = ({ Delete_3((head).clone(), -2_i32) });
-    let mut tail: Ptr<Node> = ({ Tail_4((head).clone()) });
-    assert!((field!(({ Find_0((head).clone(), 0,) }), val).read() == 4));
-    assert!((field!(({ Find_0((head).clone(), 1,) }), val).read() == 3));
-    assert!((field!(({ Find_0((head).clone(), 2,) }), val).read() == 2));
-    assert!((field!(({ Find_0((head).clone(), 3,) }), val).read() == 1));
-    assert!((field!(({ Find_0((head).clone(), 4,) }), val).read() == -1_i32));
-    assert!((({ Find_0((head).clone(), 5,) }).is_null()));
-    assert!((field!(({ FindBack_1((tail).clone(), 0,) }), val).read() == -1_i32));
-    assert!((field!(({ FindBack_1((tail).clone(), 1,) }), val).read() == 1));
-    assert!((field!(({ FindBack_1((tail).clone(), 2,) }), val).read() == 2));
-    assert!((field!(({ FindBack_1((tail).clone(), 3,) }), val).read() == 3));
-    assert!((field!(({ FindBack_1((tail).clone(), 4,) }), val).read() == 4));
-    assert!(((field!(({ FindBack_1((tail).clone(), 4,) }), prev).cloned()).is_null()));
-    assert!((field!(field!(({ Find_0((head).clone(), 0,) }), next).cloned(), val).read() == 3));
+    };
+    head = { Delete_3((head).clone(), 5) };
+    head = { Delete_3((head).clone(), 0) };
+    head = { Delete_3((head).clone(), -2_i32) };
+    let mut tail: Ptr<Node> = { Tail_4((head).clone()) };
+    assert!(field!({ Find_0((head).clone(), 0,) }, val).read() == 4);
+    assert!(field!({ Find_0((head).clone(), 1,) }, val).read() == 3);
+    assert!(field!({ Find_0((head).clone(), 2,) }, val).read() == 2);
+    assert!(field!({ Find_0((head).clone(), 3,) }, val).read() == 1);
+    assert!(field!({ Find_0((head).clone(), 4,) }, val).read() == -1_i32);
+    assert!(({ Find_0((head).clone(), 5,) }).is_null());
+    assert!(field!({ FindBack_1((tail).clone(), 0,) }, val).read() == -1_i32);
+    assert!(field!({ FindBack_1((tail).clone(), 1,) }, val).read() == 1);
+    assert!(field!({ FindBack_1((tail).clone(), 2,) }, val).read() == 2);
+    assert!(field!({ FindBack_1((tail).clone(), 3,) }, val).read() == 3);
+    assert!(field!({ FindBack_1((tail).clone(), 4,) }, val).read() == 4);
+    assert!((field!({ FindBack_1((tail).clone(), 4,) }, prev).cloned()).is_null());
+    assert!(field!(field!({ Find_0((head).clone(), 0,) }, next).cloned(), val).read() == 3);
     assert!(
-        (field!(
-            field!(
-                field!(({ Find_0((head).clone(), 1,) }), next).cloned(),
-                next
-            )
-            .cloned(),
+        field!(
+            field!(field!({ Find_0((head).clone(), 1,) }, next).cloned(), next).cloned(),
             val
         )
         .read()
-            == 1)
+            == 1
     );
-    assert!((field!(field!(({ Find_0((head).clone(), 2,) }), prev).cloned(), val).read() == 3));
-    assert!(((field!(({ Find_0((head).clone(), 4,) }), next).cloned()).is_null()));
+    assert!(field!(field!({ Find_0((head).clone(), 2,) }, prev).cloned(), val).read() == 3);
+    assert!((field!({ Find_0((head).clone(), 4,) }, next).cloned()).is_null());
     assert!(
-        (field!(
+        field!(
             field!(
-                field!(({ FindBack_1((tail).clone(), 1,) }), prev).cloned(),
+                field!({ FindBack_1((tail).clone(), 1,) }, prev).cloned(),
                 prev
             )
             .cloned(),
             val
         )
         .read()
-            == 3)
+            == 3
     );
-    field!(field!(({ Find_0((head).clone(), 0,) }), next).cloned(), val).write(30);
-    assert!((field!(({ Find_0((head).clone(), 1,) }), val).read() == 30));
-    let __rhs = (field!(({ Find_0((head).clone(), 0,) }), val).read()
-        + field!(({ Find_0((head).clone(), 3,) }), val).read());
-    field!(field!(({ Find_0((head).clone(), 1,) }), next).cloned(), val).write(__rhs);
-    assert!((field!(({ Find_0((head).clone(), 2,) }), val).read() == (4 + 1)));
-    let mut sum: i32 = ((((field!(({ Find_0((head).clone(), 0,) }), val).read()
-        + field!(({ Find_0((head).clone(), 1,) }), val).read())
-        + field!(({ Find_0((head).clone(), 2,) }), val).read())
-        + field!(({ Find_0((head).clone(), 3,) }), val).read())
-        + field!(({ Find_0((head).clone(), 4,) }), val).read());
-    assert!((sum == ((((4 + 30) + 5) + 1) + -1_i32)));
+    field!(field!({ Find_0((head).clone(), 0,) }, next).cloned(), val).write(30);
+    assert!(field!({ Find_0((head).clone(), 1,) }, val).read() == 30);
+    let __rhs = field!({ Find_0((head).clone(), 0,) }, val).read()
+        + field!({ Find_0((head).clone(), 3,) }, val).read();
+    field!(field!({ Find_0((head).clone(), 1,) }, next).cloned(), val).write(__rhs);
+    assert!(field!({ Find_0((head).clone(), 2,) }, val).read() == (4 + 1));
+    let mut sum: i32 = (((field!({ Find_0((head).clone(), 0,) }, val).read()
+        + field!({ Find_0((head).clone(), 1,) }, val).read())
+        + field!({ Find_0((head).clone(), 2,) }, val).read())
+        + field!({ Find_0((head).clone(), 3,) }, val).read())
+        + field!({ Find_0((head).clone(), 4,) }, val).read();
+    assert!(sum == ((((4 + 30) + 5) + 1) + -1_i32));
     assert!(
-        (({ field!(({ Find_0((head).clone(), 0,) }), val).read() } + {
-            field!(({ FindBack_1((tail).clone(), 0,) }), val).read()
-        }) == (4 + -1_i32))
-    );
-    assert!(
-        ({ field!(field!(({ Find_0((head).clone(), 2,) }), next).cloned(), val).read() } == {
-            field!(({ FindBack_1((tail).clone(), 1,) }), val).read()
-        })
+        ({ field!({ Find_0((head).clone(), 0,) }, val).read() } + {
+            field!({ FindBack_1((tail).clone(), 0,) }, val).read()
+        }) == (4 + -1_i32)
     );
     assert!(
-        ({ field!(({ Find_0((head).clone(), 0,) }), prev).cloned() } == {
-            field!(({ FindBack_1((tail).clone(), 4,) }), prev).cloned()
-        })
+        { field!(field!({ Find_0((head).clone(), 2,) }, next).cloned(), val).read() } == {
+            field!({ FindBack_1((tail).clone(), 1,) }, val).read()
+        }
+    );
+    assert!(
+        { field!({ Find_0((head).clone(), 0,) }, prev).cloned() } == {
+            field!({ FindBack_1((tail).clone(), 4,) }, prev).cloned()
+        }
     );
     return 0;
 }

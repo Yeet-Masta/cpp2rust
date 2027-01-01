@@ -141,18 +141,16 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    libcc2rs::c_atexit(
-        (FnPtr::<fn()>::new(|| {
-            {
-                let mut __bytes = (Ptr::<i8>::from_string_literal(b"atexit")).to_c_u8_bytes();
-                __bytes.push(b'\n');
-                match libcc2rs::c_stdout().write_stream(&__bytes) == __bytes.len() {
-                    true => 0,
-                    false => -1,
-                }
-            };
-        })),
-    );
+    libcc2rs::c_atexit(FnPtr::<fn()>::new(|| {
+        {
+            let mut __bytes = (Ptr::<i8>::from_string_literal(b"atexit")).to_c_u8_bytes();
+            __bytes.push(b'\n');
+            match libcc2rs::c_stdout().write_stream(&__bytes) == __bytes.len() {
+                true => 0,
+                false => -1,
+            }
+        };
+    }));
     printf!(b"main %d\n", ready_0.with(|rc| *rc.borrow()));
     0
 }

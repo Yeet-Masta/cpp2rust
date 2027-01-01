@@ -59,29 +59,29 @@ unsafe fn main_0() -> i32 {
     let mut all: list = <list>::default();
     let mut ready: list = <list>::default();
     all.next = {
-        all.prev = (&mut all as *mut list);
+        all.prev = &mut all as *mut list;
         all.prev
     };
     ready.next = {
-        ready.prev = (&mut ready as *mut list);
+        ready.prev = &mut ready as *mut list;
         ready.prev
     };
     {
         let mut i: i32 = 0;
-        'loop_: while ((i) < (4)) {
+        'loop_: while (i) < (4) {
             'for_body: {
-                let mut j: *mut job = (c_malloc((::std::mem::size_of::<job>())) as *mut job);
+                let mut j: *mut job = c_malloc(::std::mem::size_of::<job>()) as *mut job;
                 libc::sprintf(
                     (*j).name.as_mut_ptr() as *mut libc::c_char,
                     (c"j%d".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-                    (i),
+                    i,
                 );
-                (*j).prio = ((i) * (i));
+                (*j).prio = (i) * (i);
                 (*j).at.x = i;
                 (*j).at.y = -i;
-                add_0((&mut (*j).all as *mut list), (&mut all as *mut list));
-                if (((i) % (2)) != 0) {
-                    add_0((&mut (*j).ready as *mut list), (&mut ready as *mut list));
+                add_0(&mut (*j).all as *mut list, &mut all as *mut list);
+                if ((i) % (2)) != 0 {
+                    add_0(&mut (*j).ready as *mut list, &mut ready as *mut list);
                 }
             }
             i.postfix_inc();
@@ -89,7 +89,7 @@ unsafe fn main_0() -> i32 {
     }
     let mut o: owner = <owner>::default();
     {
-        let mut __tmp_0 = { ((&mut o as *mut owner) as *mut ::libc::c_void) };
+        let mut __tmp_0 = { (&mut o as *mut owner) as *mut ::libc::c_void };
         let byte_0 = (__tmp_0) as *mut u8;
         for offset in 0..(::std::mem::size_of::<owner>()) {
             *byte_0.offset(offset as isize) = (0) as u8;
@@ -97,19 +97,19 @@ unsafe fn main_0() -> i32 {
         (__tmp_0)
     };
     libc::strcpy(
-        (o.main.name.as_mut_ptr()),
-        ((c"main".as_ptr().cast_mut()).cast_const()),
+        o.main.name.as_mut_ptr(),
+        (c"main".as_ptr().cast_mut()).cast_const(),
     );
     libc::strcpy(
-        (o.more[(1) as usize].name.as_mut_ptr()),
-        ((c"m1".as_ptr().cast_mut()).cast_const()),
+        o.more[(1) as usize].name.as_mut_ptr(),
+        (c"m1".as_ptr().cast_mut()).cast_const(),
     );
     o.main.prio = 50;
     o.more[(1) as usize].prio = 60;
-    add_0((&mut o.main.ready as *mut list), (&mut ready as *mut list));
+    add_0(&mut o.main.ready as *mut list, &mut ready as *mut list);
     add_0(
-        (&mut o.more[(1) as usize].ready as *mut list),
-        (&mut ready as *mut list),
+        &mut o.more[(1) as usize].ready as *mut list,
+        &mut ready as *mut list,
     );
     let mut arr: [job; 3] = [
         job {
@@ -129,21 +129,21 @@ unsafe fn main_0() -> i32 {
         <job>::default(),
     ];
     add_0(
-        (&mut arr[(1) as usize].ready as *mut list),
-        (&mut ready as *mut list),
+        &mut arr[(1) as usize].ready as *mut list,
+        &mut ready as *mut list,
     );
     {
         let mut p: *mut list = ready.next;
-        'loop_: while ((p) != (&mut ready as *mut list)) {
+        'loop_: while (p) != (&mut ready as *mut list) {
             'for_body: {
-                let mut j: *mut job = ((((p) as *mut libc::c_char)
+                let mut j: *mut job = (((p) as *mut libc::c_char)
                     .offset(-((::std::mem::offset_of!(job, ready)) as isize)))
-                    as *mut job);
+                    as *mut job;
                 (*j).prio.postfix_inc();
                 libc::printf(
                     (c"%s=%d ".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-                    ((*j).name.as_mut_ptr()),
-                    ((*j).prio),
+                    (*j).name.as_mut_ptr(),
+                    (*j).prio,
                 );
             }
             p = (*p).next;
@@ -151,50 +151,50 @@ unsafe fn main_0() -> i32 {
     }
     libc::printf(
         (c"\n%d %d %d\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-        (o.main.prio),
-        (o.more[(1) as usize].prio),
-        (arr[(1) as usize].prio),
+        o.main.prio,
+        o.more[(1) as usize].prio,
+        arr[(1) as usize].prio,
     );
-    let mut y: *mut i32 = (&mut arr[(2) as usize].at.y as *mut i32);
+    let mut y: *mut i32 = &mut arr[(2) as usize].at.y as *mut i32;
     (*((((y) as *mut libc::c_char).offset(-((::std::mem::offset_of!(pt, y)) as isize)))
         as *mut pt))
         .x = 12;
-    let mut pp: *mut pt = (&mut arr[(2) as usize].at as *mut pt);
+    let mut pp: *mut pt = &mut arr[(2) as usize].at as *mut pt;
     (*((((pp) as *mut libc::c_char).offset(-((::std::mem::offset_of!(job, at)) as isize)))
         as *mut job))
         .prio = 13;
     libc::printf(
         (c"%d %d\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-        (arr[(2) as usize].at.x),
-        (arr[(2) as usize].prio),
+        arr[(2) as usize].at.x,
+        arr[(2) as usize].prio,
     );
     let mut p: *mut list = all.next;
-    'loop_: while ((p) != (&mut all as *mut list)) {
+    'loop_: while (p) != (&mut all as *mut list) {
         let mut n: *mut list = (*p).next;
-        let mut j: *mut job = ((((p) as *mut libc::c_char)
+        let mut j: *mut job = (((p) as *mut libc::c_char)
             .offset(-((::std::mem::offset_of!(job, all)) as isize)))
-            as *mut job);
+            as *mut job;
         del_1(p);
         libc::printf(
             (c"%s %d,%d ".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-            ((*j).name.as_mut_ptr()),
-            ((*j).at.x),
-            ((*j).at.y),
+            (*j).name.as_mut_ptr(),
+            (*j).at.x,
+            (*j).at.y,
         );
-        c_free((j as *mut ::libc::c_void));
+        c_free(j as *mut ::libc::c_void);
         p = n;
     }
     libc::printf(
         (c"%d\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-        (((all.next) == (&mut all as *mut list)) as i32),
+        ((all.next) == (&mut all as *mut list)) as i32,
     );
-    let mut ow: *mut owner = ((((&mut o.main as *mut job) as *mut libc::c_char)
+    let mut ow: *mut owner = (((&mut o.main as *mut job) as *mut libc::c_char)
         .offset(-((::std::mem::offset_of!(owner, main)) as isize)))
-        as *mut owner);
+        as *mut owner;
     (*ow).tag = 4;
     libc::printf(
         (c"%d\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-        (o.tag),
+        o.tag,
     );
     return 0;
 }

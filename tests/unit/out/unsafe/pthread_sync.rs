@@ -89,39 +89,39 @@ pub unsafe fn init_14() {
 }
 pub unsafe fn del_15(mut p: *mut ::libc::c_void) {
     libc::pthread_mutex_lock(
-        (&raw mut (*libcc2rs::LazyStatic::get(&raw mut m_1)) as *mut ::libc::pthread_mutex_t),
+        &raw mut (*libcc2rs::LazyStatic::get(&raw mut m_1)) as *mut ::libc::pthread_mutex_t,
     );
     libc::printf(
         (c"del %d\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-        (*(p as *mut i32)),
+        *(p as *mut i32),
     );
     libc::pthread_mutex_unlock(
-        (&raw mut (*libcc2rs::LazyStatic::get(&raw mut m_1)) as *mut ::libc::pthread_mutex_t),
+        &raw mut (*libcc2rs::LazyStatic::get(&raw mut m_1)) as *mut ::libc::pthread_mutex_t,
     );
-    c_free((p));
+    c_free(p);
 }
 pub unsafe fn producer_16(mut p: *mut ::libc::c_void) -> *mut ::libc::c_void {
     libc::pthread_once(
-        (&raw mut (*libcc2rs::LazyStatic::get(&raw mut once_3)) as *mut i32),
-        std::mem::transmute((Some(init_14 as unsafe fn()))),
+        &raw mut (*libcc2rs::LazyStatic::get(&raw mut once_3)) as *mut i32,
+        std::mem::transmute(Some(init_14 as unsafe fn())),
     );
     {
         let mut i: i32 = 1;
-        'loop_: while ((i) <= (20)) {
+        'loop_: while (i) <= (20) {
             'for_body: {
                 libc::pthread_mutex_lock(
-                    (&raw mut (*libcc2rs::LazyStatic::get(&raw mut m_1))
-                        as *mut ::libc::pthread_mutex_t),
+                    &raw mut (*libcc2rs::LazyStatic::get(&raw mut m_1))
+                        as *mut ::libc::pthread_mutex_t,
                 );
-                'loop_: while (((*libcc2rs::LazyStatic::get(&raw mut tail_8))
+                'loop_: while ((*libcc2rs::LazyStatic::get(&raw mut tail_8))
                     - (*libcc2rs::LazyStatic::get(&raw mut head_7)))
-                    == (4))
+                    == (4)
                 {
                     libc::pthread_cond_wait(
-                        (&raw mut (*libcc2rs::LazyStatic::get(&raw mut c_2))
-                            as *mut ::libc::pthread_cond_t),
-                        (&raw mut (*libcc2rs::LazyStatic::get(&raw mut m_1))
-                            as *mut ::libc::pthread_mutex_t),
+                        &raw mut (*libcc2rs::LazyStatic::get(&raw mut c_2))
+                            as *mut ::libc::pthread_cond_t,
+                        &raw mut (*libcc2rs::LazyStatic::get(&raw mut m_1))
+                            as *mut ::libc::pthread_mutex_t,
                     );
                 }
                 (*libcc2rs::LazyStatic::get(&raw mut queue_6))[(((*libcc2rs::LazyStatic::get(
@@ -131,92 +131,92 @@ pub unsafe fn producer_16(mut p: *mut ::libc::c_void) -> *mut ::libc::c_void {
                     % (4))
                     as usize] = i;
                 libc::pthread_cond_broadcast(
-                    (&raw mut (*libcc2rs::LazyStatic::get(&raw mut c_2))
-                        as *mut ::libc::pthread_cond_t),
+                    &raw mut (*libcc2rs::LazyStatic::get(&raw mut c_2))
+                        as *mut ::libc::pthread_cond_t,
                 );
                 libc::pthread_mutex_unlock(
-                    (&raw mut (*libcc2rs::LazyStatic::get(&raw mut m_1))
-                        as *mut ::libc::pthread_mutex_t),
+                    &raw mut (*libcc2rs::LazyStatic::get(&raw mut m_1))
+                        as *mut ::libc::pthread_mutex_t,
                 );
             }
             i.postfix_inc();
         }
     }
-    return (0 as *mut ::libc::c_void);
+    return 0 as *mut ::libc::c_void;
 }
 pub unsafe fn consumer_17(mut p: *mut ::libc::c_void) -> *mut ::libc::c_void {
     let mut sum: i64 = 0_i64;
     libc::pthread_once(
-        (&raw mut (*libcc2rs::LazyStatic::get(&raw mut once_3)) as *mut i32),
-        std::mem::transmute((Some(init_14 as unsafe fn()))),
+        &raw mut (*libcc2rs::LazyStatic::get(&raw mut once_3)) as *mut i32,
+        std::mem::transmute(Some(init_14 as unsafe fn())),
     );
     {
         let mut i: i32 = 0;
-        'loop_: while ((i) < (20)) {
+        'loop_: while (i) < (20) {
             'for_body: {
                 libc::pthread_mutex_lock(
-                    (&raw mut (*libcc2rs::LazyStatic::get(&raw mut m_1))
-                        as *mut ::libc::pthread_mutex_t),
+                    &raw mut (*libcc2rs::LazyStatic::get(&raw mut m_1))
+                        as *mut ::libc::pthread_mutex_t,
                 );
-                'loop_: while ((*libcc2rs::LazyStatic::get(&raw mut tail_8))
-                    == (*libcc2rs::LazyStatic::get(&raw mut head_7)))
+                'loop_: while (*libcc2rs::LazyStatic::get(&raw mut tail_8))
+                    == (*libcc2rs::LazyStatic::get(&raw mut head_7))
                 {
                     libc::pthread_cond_wait(
-                        (&raw mut (*libcc2rs::LazyStatic::get(&raw mut c_2))
-                            as *mut ::libc::pthread_cond_t),
-                        (&raw mut (*libcc2rs::LazyStatic::get(&raw mut m_1))
-                            as *mut ::libc::pthread_mutex_t),
+                        &raw mut (*libcc2rs::LazyStatic::get(&raw mut c_2))
+                            as *mut ::libc::pthread_cond_t,
+                        &raw mut (*libcc2rs::LazyStatic::get(&raw mut m_1))
+                            as *mut ::libc::pthread_mutex_t,
                     );
                 }
-                sum += ((*libcc2rs::LazyStatic::get(&raw mut queue_6))
+                sum += (*libcc2rs::LazyStatic::get(&raw mut queue_6))
                     [(((*libcc2rs::LazyStatic::get(&raw mut head_7)).postfix_inc()) % (4)) as usize]
-                    as i64);
+                    as i64;
                 libc::pthread_cond_broadcast(
-                    (&raw mut (*libcc2rs::LazyStatic::get(&raw mut c_2))
-                        as *mut ::libc::pthread_cond_t),
+                    &raw mut (*libcc2rs::LazyStatic::get(&raw mut c_2))
+                        as *mut ::libc::pthread_cond_t,
                 );
                 libc::pthread_mutex_unlock(
-                    (&raw mut (*libcc2rs::LazyStatic::get(&raw mut m_1))
-                        as *mut ::libc::pthread_mutex_t),
+                    &raw mut (*libcc2rs::LazyStatic::get(&raw mut m_1))
+                        as *mut ::libc::pthread_mutex_t,
                 );
             }
             i.postfix_inc();
         }
     }
-    let mut k: *mut i32 = (c_malloc((::std::mem::size_of::<i32>())) as *mut i32);
+    let mut k: *mut i32 = c_malloc(::std::mem::size_of::<i32>()) as *mut i32;
     (*k) = 77;
     libc::pthread_setspecific(
-        (*libcc2rs::LazyStatic::get(&raw mut key_4)),
-        (k as *const ::libc::c_void),
+        *libcc2rs::LazyStatic::get(&raw mut key_4),
+        k as *const ::libc::c_void,
     );
     (*libcc2rs::LazyThreadLocal::get(&raw mut mine_10)).postfix_inc();
     libcc2rs::c_pthread_exit_unsafe(
-        (((sum) + ((*libcc2rs::LazyThreadLocal::get(&raw mut mine_10)) as i64))
-            as *mut ::libc::c_void),
+        ((sum) + ((*libcc2rs::LazyThreadLocal::get(&raw mut mine_10)) as i64))
+            as *mut ::libc::c_void,
     );
     panic!("ub: non-void function does not return a value")
 }
 pub unsafe fn bw_18(mut p: *mut ::libc::c_void) -> *mut ::libc::c_void {
-    let mut r: *mut i32 = (p as *mut i32);
+    let mut r: *mut i32 = p as *mut i32;
     libc::pthread_rwlock_wrlock(
-        (&raw mut (*libcc2rs::LazyStatic::get(&raw mut rw_5)) as *mut ::libc::pthread_rwlock_t),
+        &raw mut (*libcc2rs::LazyStatic::get(&raw mut rw_5)) as *mut ::libc::pthread_rwlock_t,
     );
     (*libcc2rs::LazyStatic::get(&raw mut n_19)).postfix_inc();
     libc::pthread_rwlock_unlock(
-        (&raw mut (*libcc2rs::LazyStatic::get(&raw mut rw_5)) as *mut ::libc::pthread_rwlock_t),
+        &raw mut (*libcc2rs::LazyStatic::get(&raw mut rw_5)) as *mut ::libc::pthread_rwlock_t,
     );
-    (*r) = (((libc::pthread_barrier_wait(
-        (&raw mut (*libcc2rs::LazyStatic::get(&raw mut bar_12)) as *mut ::libc::pthread_barrier_t),
-    )) == (-1_i32)) as i32);
+    (*r) = ((libc::pthread_barrier_wait(
+        &raw mut (*libcc2rs::LazyStatic::get(&raw mut bar_12)) as *mut ::libc::pthread_barrier_t,
+    )) == (-1_i32)) as i32;
     libc::pthread_rwlock_rdlock(
-        (&raw mut (*libcc2rs::LazyStatic::get(&raw mut rw_5)) as *mut ::libc::pthread_rwlock_t),
+        &raw mut (*libcc2rs::LazyStatic::get(&raw mut rw_5)) as *mut ::libc::pthread_rwlock_t,
     );
-    let mut v: i32 = (*libcc2rs::LazyStatic::get(&raw mut n_19));
+    let mut v: i32 = *libcc2rs::LazyStatic::get(&raw mut n_19);
     libc::pthread_rwlock_unlock(
-        (&raw mut (*libcc2rs::LazyStatic::get(&raw mut rw_5)) as *mut ::libc::pthread_rwlock_t),
+        &raw mut (*libcc2rs::LazyStatic::get(&raw mut rw_5)) as *mut ::libc::pthread_rwlock_t,
     );
-    libc::sem_post((&raw mut (*libcc2rs::LazyStatic::get(&raw mut sem_11)) as *mut ::libc::sem_t));
-    return ((v as i64) as *mut ::libc::c_void);
+    libc::sem_post(&raw mut (*libcc2rs::LazyStatic::get(&raw mut sem_11)) as *mut ::libc::sem_t);
+    return (v as i64) as *mut ::libc::c_void;
 }
 static mut n_19: libcc2rs::LazyStatic<i32> = libcc2rs::LazyStatic::new(|| unsafe { 0_i32 });
 pub fn main() {
@@ -230,58 +230,58 @@ unsafe fn main_0() -> i32 {
     let mut q: u64 = 0_u64;
     let mut r: *mut ::libc::c_void = std::ptr::null_mut();
     libc::pthread_key_create(
-        (&raw mut (*libcc2rs::LazyStatic::get(&raw mut key_4)) as *mut u32),
+        &raw mut (*libcc2rs::LazyStatic::get(&raw mut key_4)) as *mut u32,
         std::mem::transmute::<
             Option<unsafe fn(*mut ::libc::c_void)>,
             Option<unsafe extern "C" fn(*mut ::libc::c_void)>,
-        >((Some(del_15 as unsafe fn(*mut ::libc::c_void)))),
+        >(Some(del_15 as unsafe fn(*mut ::libc::c_void))),
     );
     libcc2rs::c_pthread_create_unsafe(
-        (&mut p as *mut u64),
-        (std::ptr::null()),
-        (Some(producer_16 as unsafe fn(*mut ::libc::c_void) -> *mut ::libc::c_void)),
-        (std::ptr::null_mut()),
+        &mut p as *mut u64,
+        std::ptr::null(),
+        Some(producer_16 as unsafe fn(*mut ::libc::c_void) -> *mut ::libc::c_void),
+        std::ptr::null_mut(),
     );
     libcc2rs::c_pthread_create_unsafe(
-        (&mut q as *mut u64),
-        (std::ptr::null()),
-        (Some(consumer_17 as unsafe fn(*mut ::libc::c_void) -> *mut ::libc::c_void)),
-        (std::ptr::null_mut()),
+        &mut q as *mut u64,
+        std::ptr::null(),
+        Some(consumer_17 as unsafe fn(*mut ::libc::c_void) -> *mut ::libc::c_void),
+        std::ptr::null_mut(),
     );
-    libc::pthread_join((p), (&mut r as *mut *mut ::libc::c_void));
-    let mut joined: i32 = (((r).is_null()) as i32);
-    libc::pthread_join((q), (&mut r as *mut *mut ::libc::c_void));
+    libc::pthread_join(p, &mut r as *mut *mut ::libc::c_void);
+    let mut joined: i32 = ((r).is_null()) as i32;
+    libc::pthread_join(q, &mut r as *mut *mut ::libc::c_void);
     libc::printf(
         (c"%d\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-        (joined),
+        joined,
     );
     libc::printf(
         (c"%ld %d %d\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-        (r as i64),
-        (*libcc2rs::LazyThreadLocal::get(&raw mut mine_10)),
-        (*libcc2rs::LazyStatic::get(&raw mut inits_13)),
+        r as i64,
+        *libcc2rs::LazyThreadLocal::get(&raw mut mine_10),
+        *libcc2rs::LazyStatic::get(&raw mut inits_13),
     );
     let mut t: [u64; 3] = [0_u64; 3];
     let mut s: [i32; 3] = [0_i32; 3];
     libc::pthread_barrier_init(
-        (&raw mut (*libcc2rs::LazyStatic::get(&raw mut bar_12)) as *mut ::libc::pthread_barrier_t),
-        (std::ptr::null()),
-        (3_u32),
+        &raw mut (*libcc2rs::LazyStatic::get(&raw mut bar_12)) as *mut ::libc::pthread_barrier_t,
+        std::ptr::null(),
+        3_u32,
     );
     libc::sem_init(
-        (&raw mut (*libcc2rs::LazyStatic::get(&raw mut sem_11)) as *mut ::libc::sem_t),
-        (0),
-        (0_u32),
+        &raw mut (*libcc2rs::LazyStatic::get(&raw mut sem_11)) as *mut ::libc::sem_t,
+        0,
+        0_u32,
     );
     {
         let mut i: i32 = 0;
-        'loop_: while ((i) < (3)) {
+        'loop_: while (i) < (3) {
             'for_body: {
                 libcc2rs::c_pthread_create_unsafe(
-                    (t.as_mut_ptr().offset((i) as isize) as *mut u64),
-                    (std::ptr::null()),
-                    (Some(bw_18 as unsafe fn(*mut ::libc::c_void) -> *mut ::libc::c_void)),
-                    ((s.as_mut_ptr().offset((i) as isize) as *mut i32) as *mut ::libc::c_void),
+                    t.as_mut_ptr().offset((i) as isize) as *mut u64,
+                    std::ptr::null(),
+                    Some(bw_18 as unsafe fn(*mut ::libc::c_void) -> *mut ::libc::c_void),
+                    (s.as_mut_ptr().offset((i) as isize) as *mut i32) as *mut ::libc::c_void,
                 );
             }
             i.postfix_inc();
@@ -289,10 +289,10 @@ unsafe fn main_0() -> i32 {
     }
     {
         let mut i: i32 = 0;
-        'loop_: while ((i) < (3)) {
+        'loop_: while (i) < (3) {
             'for_body: {
                 libc::sem_wait(
-                    (&raw mut (*libcc2rs::LazyStatic::get(&raw mut sem_11)) as *mut ::libc::sem_t),
+                    &raw mut (*libcc2rs::LazyStatic::get(&raw mut sem_11)) as *mut ::libc::sem_t,
                 );
             }
             i.postfix_inc();
@@ -301,13 +301,13 @@ unsafe fn main_0() -> i32 {
     let mut serial: i32 = 0;
     {
         let mut i: i32 = 0;
-        'loop_: while ((i) < (3)) {
+        'loop_: while (i) < (3) {
             'for_body: {
-                libc::pthread_join((t[(i) as usize]), (&mut r as *mut *mut ::libc::c_void));
+                libc::pthread_join(t[(i) as usize], &mut r as *mut *mut ::libc::c_void);
                 serial += s[(i) as usize];
                 libc::printf(
                     (c"%ld ".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-                    (r as i64),
+                    r as i64,
                 );
             }
             i.postfix_inc();
@@ -315,55 +315,55 @@ unsafe fn main_0() -> i32 {
     }
     libc::printf(
         (c"%d\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-        (serial),
+        serial,
     );
     let mut ts: ::libc::timespec = std::mem::zeroed();
-    libc::clock_gettime((libc::CLOCK_REALTIME), (&mut ts as *mut ::libc::timespec));
+    libc::clock_gettime(libc::CLOCK_REALTIME, &mut ts as *mut ::libc::timespec);
     ts.tv_nsec += 20000000_i64;
-    if ((ts.tv_nsec) >= (1000000000_i64)) {
+    if (ts.tv_nsec) >= (1000000000_i64) {
         ts.tv_sec.postfix_inc();
         ts.tv_nsec -= 1000000000_i64;
     }
     libc::pthread_mutex_lock(
-        (&raw mut (*libcc2rs::LazyStatic::get(&raw mut m_1)) as *mut ::libc::pthread_mutex_t),
+        &raw mut (*libcc2rs::LazyStatic::get(&raw mut m_1)) as *mut ::libc::pthread_mutex_t,
     );
     libc::printf(
         (c"%d\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-        (((libc::pthread_cond_timedwait(
-            (&raw mut (*libcc2rs::LazyStatic::get(&raw mut c_2)) as *mut ::libc::pthread_cond_t),
-            (&raw mut (*libcc2rs::LazyStatic::get(&raw mut m_1)) as *mut ::libc::pthread_mutex_t),
-            ((&mut ts as *mut ::libc::timespec).cast_const()),
-        )) == (libc::ETIMEDOUT)) as i32),
+        ((libc::pthread_cond_timedwait(
+            &raw mut (*libcc2rs::LazyStatic::get(&raw mut c_2)) as *mut ::libc::pthread_cond_t,
+            &raw mut (*libcc2rs::LazyStatic::get(&raw mut m_1)) as *mut ::libc::pthread_mutex_t,
+            (&mut ts as *mut ::libc::timespec).cast_const(),
+        )) == (libc::ETIMEDOUT)) as i32,
     );
     libc::pthread_mutex_unlock(
-        (&raw mut (*libcc2rs::LazyStatic::get(&raw mut m_1)) as *mut ::libc::pthread_mutex_t),
+        &raw mut (*libcc2rs::LazyStatic::get(&raw mut m_1)) as *mut ::libc::pthread_mutex_t,
     );
     let mut a: ::libc::pthread_mutexattr_t = std::mem::zeroed();
-    libc::pthread_mutexattr_init((&mut a as *mut ::libc::pthread_mutexattr_t));
-    libc::pthread_mutexattr_settype((&mut a as *mut ::libc::pthread_mutexattr_t), (1_i32));
+    libc::pthread_mutexattr_init(&mut a as *mut ::libc::pthread_mutexattr_t);
+    libc::pthread_mutexattr_settype(&mut a as *mut ::libc::pthread_mutexattr_t, 1_i32);
     let mut rm: ::libc::pthread_mutex_t = std::mem::zeroed();
     libc::pthread_mutex_init(
-        (&mut rm as *mut ::libc::pthread_mutex_t),
-        ((&mut a as *mut ::libc::pthread_mutexattr_t).cast_const()),
+        &mut rm as *mut ::libc::pthread_mutex_t,
+        (&mut a as *mut ::libc::pthread_mutexattr_t).cast_const(),
     );
-    libc::pthread_mutex_lock((&mut rm as *mut ::libc::pthread_mutex_t));
+    libc::pthread_mutex_lock(&mut rm as *mut ::libc::pthread_mutex_t);
     libc::printf(
         (c"%d\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-        (libc::pthread_mutex_trylock((&mut rm as *mut ::libc::pthread_mutex_t))),
+        libc::pthread_mutex_trylock(&mut rm as *mut ::libc::pthread_mutex_t),
     );
-    libc::pthread_mutex_unlock((&mut rm as *mut ::libc::pthread_mutex_t));
-    libc::pthread_mutex_unlock((&mut rm as *mut ::libc::pthread_mutex_t));
-    libc::pthread_mutex_destroy((&mut rm as *mut ::libc::pthread_mutex_t));
+    libc::pthread_mutex_unlock(&mut rm as *mut ::libc::pthread_mutex_t);
+    libc::pthread_mutex_unlock(&mut rm as *mut ::libc::pthread_mutex_t);
+    libc::pthread_mutex_destroy(&mut rm as *mut ::libc::pthread_mutex_t);
     libc::printf(
         (c"%d %d\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-        (libc::sem_trywait(
-            (&raw mut (*libcc2rs::LazyStatic::get(&raw mut sem_11)) as *mut ::libc::sem_t),
-        )),
-        (((*libcc2rs::cpp2rust_errno_unsafe()) == (libc::EAGAIN)) as i32),
+        libc::sem_trywait(
+            &raw mut (*libcc2rs::LazyStatic::get(&raw mut sem_11)) as *mut ::libc::sem_t,
+        ),
+        ((*libcc2rs::cpp2rust_errno_unsafe()) == (libc::EAGAIN)) as i32,
     );
     libc::printf(
         (c"%d\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-        (libc::pthread_equal((libc::pthread_self()), (libc::pthread_self()))),
+        libc::pthread_equal(libc::pthread_self(), libc::pthread_self()),
     );
     return 0;
 }

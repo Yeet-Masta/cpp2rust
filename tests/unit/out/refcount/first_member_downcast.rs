@@ -26,20 +26,20 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let mut d: Ptr<derived> = libcc2rs::c_malloc((16usize)).reinterpret_cast::<derived>();
-    assert!((!((d).is_null())));
+    let mut d: Ptr<derived> = libcc2rs::c_malloc(16usize).reinterpret_cast::<derived>();
+    assert!(!((d).is_null()));
     field!(field!(d, head), kind).write(3);
     field!(d, value).write(7_usize);
-    let mut b: Ptr<base> = (field_ptr!(d, head));
+    let mut b: Ptr<base> = field_ptr!(d, head);
     let mut back: Ptr<derived> = b.reinterpret_cast::<derived>();
-    assert!(({ (back).clone() } == { (d).clone() }));
-    assert!((field!(back, value).read() == 7_usize));
-    assert!((field!(field!(back, head), kind).read() == 3));
+    assert!({ (back).clone() } == { (d).clone() });
+    assert!(field!(back, value).read() == 7_usize);
+    assert!(field!(field!(back, head), kind).read() == 3);
     field!(back, value).write(8_usize);
-    assert!((field!(d, value).read() == 8_usize));
+    assert!(field!(d, value).read() == 8_usize);
     field!(b, kind).write(4);
-    assert!((field!(field!(d, head), kind).read() == 4));
-    libcc2rs::c_free(((back).to_any()));
+    assert!(field!(field!(d, head), kind).read() == 4);
+    libcc2rs::c_free((back).to_any());
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

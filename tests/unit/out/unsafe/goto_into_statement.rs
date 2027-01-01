@@ -14,7 +14,7 @@ pub unsafe fn into_loop_0(mut n: i32) -> i32 {
         '__entry: {
             i = 0;
             s = 0;
-            if ((n) > (5)) {
+            if (n) > (5) {
                 goto!('mid);
             }
             i = 0;
@@ -27,10 +27,10 @@ pub unsafe fn into_loop_0(mut n: i32) -> i32 {
         }
         'mid: {
             s += 10;
-            if ((s) > (100)) {
+            if (s) > (100) {
                 goto!('__l2);
             }
-            if ((i) == (2)) {
+            if (i) == (2) {
                 goto!('__l1);
             }
             s += 1000;
@@ -50,13 +50,13 @@ pub unsafe fn into_if_1(mut a: i32) -> i32 {
     goto_block! ( { '__entry: { r = 0 ;
 ;
 ;
-if ( ( ( a ) == ( 1 ) ) ) { goto!('in) ;
-} if ! ( ( ( ( a ) == ( 2 ) ) ) ) { goto!('__l3); } r = 5 ;
+if     ( a ) == ( 1 )     { goto!('in) ;
+} if ! (     ( a ) == ( 2 )     ) { goto!('__l3); } r = 5 ;
 } 'in: { r += 7 ;
 goto!('__l4); } '__l3: { { r = 100 ;
 goto!('in2) ;
 } } '__l4: { r .postfix_inc() ;
-if ! ( ( ( ( r ) < ( 0 ) ) ) ) { goto!('__l5); } } 'in2: { r += 2 ;
+if ! (     ( r ) < ( 0 )     ) { goto!('__l5); } } 'in2: { r += 2 ;
 } '__l5: { return r ;
 } } );
     panic!("ub: non-void function does not return a value")
@@ -74,18 +74,18 @@ pub unsafe fn into_while_2(mut n: i32) -> i32 {
             }
             libc::printf(
                 (c"w%d ".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-                (x),
+                x,
             );
             x -= 2;
         }
         'test: {
-            if ((x) == (5)) {
+            if (x) == (5) {
                 x.postfix_dec();
                 goto!('test);
             }
             libc::printf(
                 (c"t%d ".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-                (x),
+                x,
             );
             goto!('__l6);
         }
@@ -99,10 +99,10 @@ pub unsafe fn range_3(mut c: i32) -> i32 {
     'switch: {
         match { c } {
             __v if __v >= ('a' as i32) && __v <= ('f' as i32) => {
-                return (((c) - ('a' as i32)) + (10));
+                return ((c) - ('a' as i32)) + (10);
             }
             __v if __v >= ('0' as i32) && __v <= ('9' as i32) => {
-                return ((c) - ('0' as i32));
+                return (c) - ('0' as i32);
             }
             _ => {
                 return -1_i32;
@@ -117,7 +117,7 @@ pub unsafe fn shadow_4(mut x: i32) -> i32 {
     goto_block!({
         '__entry: {
             t_8 = 1;
-            if (x != 0) {
+            if x != 0 {
                 goto!('l);
             }
             t_9 = 50;
@@ -129,7 +129,7 @@ pub unsafe fn shadow_4(mut x: i32) -> i32 {
                 let mut t: i32 = 3;
                 x += t;
             }
-            return (((x) * (100)) + (t_8));
+            return ((x) * (100)) + (t_8);
         }
     });
     panic!("ub: non-void function does not return a value")
@@ -164,7 +164,7 @@ pub unsafe fn before_5(mut v: i32) -> i32 {
         }
         '__l10: {}
     });
-    return if ((v) < (2)) { y } else { 0 };
+    return if (v) < (2) { y } else { 0 };
 }
 pub unsafe fn nosw_6(mut v: i32) -> i32 {
     goto_block!({
@@ -186,10 +186,10 @@ pub unsafe fn nosw_6(mut v: i32) -> i32 {
     return 0;
 }
 pub unsafe fn sendn_7(mut to: *mut libc::c_char, mut from: *const libc::c_char, mut count: i32) {
-    let mut n: i32 = (((count) + (7)) / (8));
+    let mut n: i32 = ((count) + (7)) / (8);
     goto_block!({
         '__entry: {
-            match { ((count) % (8)) } {
+            match { (count) % (8) } {
                 __v if __v == 0 => {
                     goto!('__l16);
                 }
@@ -221,28 +221,28 @@ pub unsafe fn sendn_7(mut to: *mut libc::c_char, mut from: *const libc::c_char, 
         }
         '__l16: {}
         '__l24: {
-            (*to.postfix_inc()) = (*from.postfix_inc());
+            (*to.postfix_inc()) = *from.postfix_inc();
         }
         '__l17: {
-            (*to.postfix_inc()) = (*from.postfix_inc());
+            (*to.postfix_inc()) = *from.postfix_inc();
         }
         '__l18: {
-            (*to.postfix_inc()) = (*from.postfix_inc());
+            (*to.postfix_inc()) = *from.postfix_inc();
         }
         '__l19: {
-            (*to.postfix_inc()) = (*from.postfix_inc());
+            (*to.postfix_inc()) = *from.postfix_inc();
         }
         '__l20: {
-            (*to.postfix_inc()) = (*from.postfix_inc());
+            (*to.postfix_inc()) = *from.postfix_inc();
         }
         '__l21: {
-            (*to.postfix_inc()) = (*from.postfix_inc());
+            (*to.postfix_inc()) = *from.postfix_inc();
         }
         '__l22: {
-            (*to.postfix_inc()) = (*from.postfix_inc());
+            (*to.postfix_inc()) = *from.postfix_inc();
         }
         '__l23: {
-            (*to.postfix_inc()) = (*from.postfix_inc());
+            (*to.postfix_inc()) = *from.postfix_inc();
         }
         '__l25: {
             if !((*n.prefix_dec()) > (0)) {
@@ -305,7 +305,7 @@ pub unsafe fn inner_9(mut k: i32) -> i32 {
     let mut r: i32 = 0;
     {
         let mut j: i32 = 0;
-        'loop_: while ((j) < (4)) {
+        'loop_: while (j) < (4) {
             'for_body: {
                 goto_block!({
                     '__entry: {
@@ -330,10 +330,10 @@ pub unsafe fn inner_9(mut k: i32) -> i32 {
                             goto!('__l40);
                         }
                         r += 9;
-                        if (((r) % (2)) != 0) {
+                        if ((r) % (2)) != 0 {
                             goto!('__l39);
                         }
-                        if ((r) > (40)) {
+                        if (r) > (40) {
                             goto!('__l40);
                         }
                     }
@@ -345,7 +345,7 @@ pub unsafe fn inner_9(mut k: i32) -> i32 {
                         goto!('__l34);
                     }
                     '__l37: {
-                        if ((j) == (2)) {
+                        if (j) == (2) {
                             break 'for_body;
                         }
                     }
@@ -414,7 +414,7 @@ pub unsafe fn in_switch_10(mut v: i32) -> i32 {
     panic!("ub: non-void function does not return a value")
 }
 pub unsafe fn unused_11(mut x: i32) -> i32 {
-    if (x != 0) {
+    if x != 0 {
         x.postfix_inc();
     };
     return x;
@@ -428,17 +428,17 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     {
         let mut i: i32 = 0;
-        'loop_: while ((i) < (9)) {
+        'loop_: while (i) < (9) {
             'for_body: {
                 libc::printf(
                     (c"%d %d %d %d %d %d | ".as_ptr().cast_mut()).cast_const()
                         as *const libc::c_char,
-                    (into_loop_0(i)),
-                    (into_if_1(i)),
-                    (shadow_4(i)),
-                    (before_5(i)),
-                    (nosw_6(i)),
-                    (into_while_2(i)),
+                    into_loop_0(i),
+                    into_if_1(i),
+                    shadow_4(i),
+                    before_5(i),
+                    nosw_6(i),
+                    into_while_2(i),
                 );
             }
             i.postfix_inc();
@@ -446,11 +446,11 @@ unsafe fn main_0() -> i32 {
     }
     libc::printf(
         (c"\n%d %d %d\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-        (range_3(('c' as i32))),
-        (range_3(('7' as i32))),
-        (range_3(('z' as i32))),
+        range_3('c' as i32),
+        range_3('7' as i32),
+        range_3('z' as i32),
     );
-    let mut b: [libc::c_char; 32] = [(0 as libc::c_char); 32];
+    let mut b: [libc::c_char; 32] = [0 as libc::c_char; 32];
     sendn_7(
         b.as_mut_ptr(),
         (c"hello duff device!".as_ptr().cast_mut()).cast_const(),
@@ -458,16 +458,16 @@ unsafe fn main_0() -> i32 {
     );
     libc::printf(
         (c"%s\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-        (b.as_mut_ptr()),
+        b.as_mut_ptr(),
     );
     let mut c: co = co { state: 0, i: 0 };
     {
         let mut i: i32 = 0;
-        'loop_: while ((i) < (5)) {
+        'loop_: while (i) < (5) {
             'for_body: {
                 libc::printf(
                     (c"%d ".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-                    (gen_8((&mut c as *mut co))),
+                    gen_8(&mut c as *mut co),
                 );
             }
             i.postfix_inc();
@@ -475,12 +475,12 @@ unsafe fn main_0() -> i32 {
     }
     {
         let mut i: i32 = 0;
-        'loop_: while ((i) < (5)) {
+        'loop_: while (i) < (5) {
             'for_body: {
                 libc::printf(
                     (c"%d %d ".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-                    (inner_9(i)),
-                    (in_switch_10(i)),
+                    inner_9(i),
+                    in_switch_10(i),
                 );
             }
             i.postfix_inc();
@@ -488,7 +488,7 @@ unsafe fn main_0() -> i32 {
     }
     libc::printf(
         (c"%d\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-        (unused_11(2)),
+        unused_11(2),
     );
     return 0;
 }

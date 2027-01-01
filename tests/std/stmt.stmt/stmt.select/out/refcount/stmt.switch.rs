@@ -110,16 +110,16 @@ pub fn test_7() {
         let _dtor_selector = DestroyGuard::new(&selector);
         'switch: {
             match {
-                ({
+                {
                     p2_condition_variable_lives_for_whole_statement_ConvertsToInt::to_i32(
                         LvalueRef::bind(selector.as_pointer()),
                     )
-                })
+                }
             } {
                 __v if __v == 2 => {
                     (*matching_case_runs_4.with(Value::clone).borrow_mut()).prefix_inc();
-                    assert!(({ (*selector.borrow()).value } == 2));
-                    assert!((dtorCount_6.with(|rc| *rc.borrow()) == 0));
+                    assert!({ (*selector.borrow()).value } == 2);
+                    assert!(dtorCount_6.with(|rc| *rc.borrow()) == 0);
                     break 'switch;
                 }
                 _ => {
@@ -129,9 +129,9 @@ pub fn test_7() {
             }
         }
     };
-    assert!((matching_case_runs_4.with(|rc| *rc.borrow()) == 1));
-    assert!((other_case_runs_5.with(|rc| *rc.borrow()) == 0));
-    assert!((dtorCount_6.with(|rc| *rc.borrow()) == 1));
+    assert!(matching_case_runs_4.with(|rc| *rc.borrow()) == 1);
+    assert!(other_case_runs_5.with(|rc| *rc.borrow()) == 0);
+    assert!(dtorCount_6.with(|rc| *rc.borrow()) == 1);
 }
 thread_local!(
     pub static matching_case_runs_8: Value<i32> = Rc::new(RefCell::new(0_i32));
@@ -140,7 +140,9 @@ thread_local!(
     pub static other_case_runs_9: Value<i32> = Rc::new(RefCell::new(0_i32));
 );
 pub fn test_10() {
-    ({ LifetimeTracked::reset() });
+    {
+        LifetimeTracked::reset()
+    };
     let mut selector: i32 = 9;
     {
         object!(guard, LifetimeTracked::constructor_1());
@@ -149,10 +151,12 @@ pub fn test_10() {
             match { selector } {
                 __v if __v == 2 => {
                     (*matching_case_runs_8.with(Value::clone).borrow_mut()).prefix_inc();
-                    ({ LifetimeTracked::use_(LvalueRef::bind(guard.as_pointer())) });
-                    assert!(({ (*guard.borrow()).uses } == 1));
-                    assert!((selector == 2));
-                    assert!((dtorCount_2.with(|rc| *rc.borrow()) == 0));
+                    {
+                        LifetimeTracked::use_(LvalueRef::bind(guard.as_pointer()))
+                    };
+                    assert!({ (*guard.borrow()).uses } == 1);
+                    assert!(selector == 2);
+                    assert!(dtorCount_2.with(|rc| *rc.borrow()) == 0);
                     break 'switch;
                 }
                 _ => {
@@ -162,11 +166,11 @@ pub fn test_10() {
             }
         }
     };
-    assert!((matching_case_runs_8.with(|rc| *rc.borrow()) == 1));
-    assert!((other_case_runs_9.with(|rc| *rc.borrow()) == 0));
-    assert!((ctorCount_0.with(|rc| *rc.borrow()) == 1));
-    assert!((dtorCount_2.with(|rc| *rc.borrow()) == 1));
-    assert!((selector == 9));
+    assert!(matching_case_runs_8.with(|rc| *rc.borrow()) == 1);
+    assert!(other_case_runs_9.with(|rc| *rc.borrow()) == 0);
+    assert!(ctorCount_0.with(|rc| *rc.borrow()) == 1);
+    assert!(dtorCount_2.with(|rc| *rc.borrow()) == 1);
+    assert!(selector == 9);
 }
 pub fn classify_11(mut x: i32) -> i32 {
     let mut r: i32 = 0;
@@ -190,7 +194,7 @@ pub fn classify_11(mut x: i32) -> i32 {
             }
         }
     };
-    'loop_: while (x.postfix_dec() > 0) {
+    'loop_: while x.postfix_dec() > 0 {
         std::hint::cold_path();
         {
             r += 10;
@@ -199,19 +203,25 @@ pub fn classify_11(mut x: i32) -> i32 {
     return r;
 }
 pub fn test_12() {
-    assert!((({ classify_11(1,) }) == -1_i32));
-    assert!((({ classify_11(2,) }) == 22));
-    assert!((({ classify_11(3,) }) == 33));
-    assert!((({ classify_11(0,) }) == 0));
+    assert!(({ classify_11(1,) }) == -1_i32);
+    assert!(({ classify_11(2,) }) == 22);
+    assert!(({ classify_11(3,) }) == 33);
+    assert!(({ classify_11(0,) }) == 0);
 }
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    ({ test_12() });
-    ({ test_7() });
-    ({ test_10() });
+    {
+        test_12()
+    };
+    {
+        test_7()
+    };
+    {
+        test_10()
+    };
     return 0;
 }
 pub fn __cpp2rust_init_globals() {

@@ -8,7 +8,7 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 pub unsafe fn foo_0(a0: ParameterObject<RandomAccessIterator<i32>>) {
-    let a0 = (a0.as_ptr() as *mut RandomAccessIterator<i32>);
+    let a0 = a0.as_ptr() as *mut RandomAccessIterator<i32>;
 }
 pub fn main() {
     unsafe {
@@ -17,20 +17,20 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    object!(vec_, (CxxVector<i32>), |vec_| Constructor::construct(
-        (vec_),
-        ((4_usize),)
+    object!(vec_, CxxVector<i32>, |vec_| Constructor::construct(
+        vec_,
+        (4_usize,)
     ));
     let mut it: RandomAccessIterator<i32> = (vec_).begin();
     {
         temporary!(__tmp_0: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
-        ({
+        {
             temporary!(
                 __tmp_0,
-                Constructor::construct((&raw mut __tmp_0), ((&mut it).bind_lvalue_const(),))
+                Constructor::construct(&raw mut __tmp_0, ((&mut it).bind_lvalue_const(),))
             );
             foo_0(ParameterObject::bind(&mut __tmp_0))
-        })
+        }
     };
     return 0;
 }

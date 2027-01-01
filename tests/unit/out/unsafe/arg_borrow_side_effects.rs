@@ -17,8 +17,8 @@ pub struct C {
 }
 impl C {
     pub unsafe fn bump(this: LvalueRef<Self>) -> i32 {
-        let this = (this.as_ptr() as *mut C);
-        return (*(*this).v.prefix_inc());
+        let this = this.as_ptr() as *mut C;
+        return *(*this).v.prefix_inc();
     }
     pub unsafe fn constructor_1(this: *mut Self) {
         this.write(<Self as Default>::default());
@@ -30,15 +30,15 @@ impl Default for C {
     }
 }
 pub unsafe fn inc_0(r: LvalueRef<i32>) -> i32 {
-    let r = (r.as_ptr() as *mut i32);
-    return (*(*r).prefix_inc());
+    let r = r.as_ptr() as *mut i32;
+    return *(*r).prefix_inc();
 }
 pub unsafe fn sum_1(mut a: i32, mut b: i32) -> i32 {
-    return ((a) + (b));
+    return (a) + (b);
 }
 pub unsafe fn twice_2(mut p: *mut i32) -> i32 {
     (*p) *= 2;
-    return (*p);
+    return *p;
 }
 pub fn main() {
     unsafe {
@@ -48,61 +48,61 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     let mut x: i32 = 1;
-    let mut a: i32 = ({
+    let mut a: i32 = {
         let _a: i32 = x;
         let _b: i32 = inc_0(LvalueRef::bind(&mut x));
         sum_1(_a, _b)
-    });
-    libc::printf(c"%d\n".as_ptr() as *const libc::c_char, (a));
+    };
+    libc::printf(c"%d\n".as_ptr() as *const libc::c_char, a);
     libc::printf(
         c"%d %d\n".as_ptr() as *const libc::c_char,
-        (x),
-        (inc_0(LvalueRef::bind(&mut x))),
+        x,
+        inc_0(LvalueRef::bind(&mut x)),
     );
     let mut c: C = <C>::default();
     libc::printf(
         c"%d %d\n".as_ptr() as *const libc::c_char,
-        (c.v),
-        (C::bump(LvalueRef::bind(&raw mut c))),
+        c.v,
+        C::bump(LvalueRef::bind(&raw mut c)),
     );
-    let mut s: i32 = ({
+    let mut s: i32 = {
         let _a: i32 = c.v;
         let _b: i32 = C::bump(LvalueRef::bind(&raw mut c));
         sum_1(_a, _b)
-    });
-    libc::printf(c"%d\n".as_ptr() as *const libc::c_char, (s));
+    };
+    libc::printf(c"%d\n".as_ptr() as *const libc::c_char, s);
     let mut arr: [i32; 2] = [1, 2];
     libc::printf(
         c"%d %d\n".as_ptr() as *const libc::c_char,
-        (arr[(0) as usize]),
-        (twice_2((&mut arr[(0) as usize] as *mut i32))),
+        arr[(0) as usize],
+        twice_2(&mut arr[(0) as usize] as *mut i32),
     );
     let mut f: FnPtr<fn() -> i32> = lambda!(
         {
             let x: *mut i32 = &mut x;
         },
         || -> i32 {
-            return (*(*x).prefix_inc());
+            return *(*x).prefix_inc();
         }
     );
-    libc::printf(c"%d %d\n".as_ptr() as *const libc::c_char, (x), (f.call()));
+    libc::printf(c"%d %d\n".as_ptr() as *const libc::c_char, x, f.call());
     let mut t: Vec<libc::c_char> = std::slice::from_raw_parts(
-        (c"ab".as_ptr()),
+        c"ab".as_ptr(),
         (0..).take_while(|&i| *(c"ab".as_ptr()).add(i) != 0).count() + 1,
     )
     .to_vec();
     let _dtor_t = DestroyGuard::new(&raw mut t);
     libc::printf(
         c"%zu %zu\n".as_ptr() as *const libc::c_char,
-        ((t).len() - 1),
-        ((*{
-            let __s = ::std::slice::from_raw_parts((c"c".as_ptr()), libc::strlen((c"c".as_ptr())))
-                .to_vec();
+        (t).len() - 1,
+        (*{
+            let __s =
+                ::std::slice::from_raw_parts(c"c".as_ptr(), libc::strlen(c"c".as_ptr())).to_vec();
             (t).append_chars(&__s);
             &mut (t)
         })
         .len()
-            - 1),
+            - 1,
     );
     0
 }

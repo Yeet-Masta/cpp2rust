@@ -90,8 +90,8 @@ pub unsafe fn operator_eq_0(
     _a0: LvalueRef<Const<std_to_chars_result>>,
     _a1: LvalueRef<Const<std_to_chars_result>>,
 ) -> bool {
-    let _a0 = (_a0.as_ptr() as *const std_to_chars_result);
-    let _a1 = (_a1.as_ptr() as *const std_to_chars_result);
+    let _a0 = _a0.as_ptr() as *const std_to_chars_result;
+    let _a1 = _a1.as_ptr() as *const std_to_chars_result;
     return (((*_a0).ptr) == ((*_a1).ptr)) && (((*_a0).ec) == ((*_a1).ec));
 }
 #[repr(C)]
@@ -107,8 +107,8 @@ pub unsafe fn operator_eq_1(
     _a0: LvalueRef<Const<std_from_chars_result>>,
     _a1: LvalueRef<Const<std_from_chars_result>>,
 ) -> bool {
-    let _a0 = (_a0.as_ptr() as *const std_from_chars_result);
-    let _a1 = (_a1.as_ptr() as *const std_from_chars_result);
+    let _a0 = _a0.as_ptr() as *const std_from_chars_result;
+    let _a1 = _a1.as_ptr() as *const std_from_chars_result;
     return (((*_a0).ptr) == ((*_a1).ptr)) && (((*_a0).ec) == ((*_a1).ec));
 }
 #[repr(C)]
@@ -131,36 +131,36 @@ pub unsafe fn to_chars_2(
     mut value: i32,
     mut base: i32,
 ) -> std_to_chars_result {
-    let mut digits: [libc::c_char; 33] = [(0 as libc::c_char); 33];
+    let mut digits: [libc::c_char; 33] = [0 as libc::c_char; 33];
     let mut size: i32 = 0;
-    let mut negative: bool = ((value) < (0));
+    let mut negative: bool = (value) < (0);
     let mut __do_while = true;
     'loop_: while __do_while || ((value) != (0)) {
         __do_while = false;
-        let mut digit: i32 = ((value) % (base));
-        if ((digit) < (0)) {
+        let mut digit: i32 = (value) % (base);
+        if (digit) < (0) {
             digit = -digit;
         }
-        digits[(size.postfix_inc()) as usize] = (if ((digit) < (10)) {
-            ((('0' as libc::c_char) as i32) + (digit))
+        digits[(size.postfix_inc()) as usize] = if (digit) < (10) {
+            (('0' as libc::c_char) as i32) + (digit)
         } else {
-            (((('a' as libc::c_char) as i32) + (digit)) - (10))
-        } as libc::c_char);
-        value = (((value) / (base)) as i32);
+            ((('a' as libc::c_char) as i32) + (digit)) - (10)
+        } as libc::c_char;
+        value = ((value) / (base)) as i32;
     }
     if negative {
-        digits[(size.postfix_inc()) as usize] = ('-' as libc::c_char);
+        digits[(size.postfix_inc()) as usize] = '-' as libc::c_char;
     }
-    if ((((last as usize).wrapping_sub(first as usize).cast_signed()
+    if (((last as usize).wrapping_sub(first as usize).cast_signed()
         / ::std::mem::size_of::<libc::c_char>().cast_signed()) as i64)
-        < (size as i64))
+        < (size as i64)
     {
         return std_to_chars_result {
             ptr: last,
             ec: std_errc_value_too_large,
         };
     }
-    'loop_: while ((size) > (0)) {
+    'loop_: while (size) > (0) {
         (*first.postfix_inc()) = digits[(*size.prefix_dec()) as usize];
     }
     return std_to_chars_result {
@@ -174,36 +174,36 @@ pub unsafe fn to_chars_3(
     mut value: i64,
     mut base: i32,
 ) -> std_to_chars_result {
-    let mut digits: [libc::c_char; 65] = [(0 as libc::c_char); 65];
+    let mut digits: [libc::c_char; 65] = [0 as libc::c_char; 65];
     let mut size: i32 = 0;
-    let mut negative: bool = ((value) < (0_i64));
+    let mut negative: bool = (value) < (0_i64);
     let mut __do_while = true;
     'loop_: while __do_while || ((value) != (0_i64)) {
         __do_while = false;
-        let mut digit: i32 = (((value) % (base as i64)) as i32);
-        if ((digit) < (0)) {
+        let mut digit: i32 = ((value) % (base as i64)) as i32;
+        if (digit) < (0) {
             digit = -digit;
         }
-        digits[(size.postfix_inc()) as usize] = (if ((digit) < (10)) {
-            ((('0' as libc::c_char) as i32) + (digit))
+        digits[(size.postfix_inc()) as usize] = if (digit) < (10) {
+            (('0' as libc::c_char) as i32) + (digit)
         } else {
-            (((('a' as libc::c_char) as i32) + (digit)) - (10))
-        } as libc::c_char);
-        value = (((value) / (base as i64)) as i64);
+            ((('a' as libc::c_char) as i32) + (digit)) - (10)
+        } as libc::c_char;
+        value = ((value) / (base as i64)) as i64;
     }
     if negative {
-        digits[(size.postfix_inc()) as usize] = ('-' as libc::c_char);
+        digits[(size.postfix_inc()) as usize] = '-' as libc::c_char;
     }
-    if ((((last as usize).wrapping_sub(first as usize).cast_signed()
+    if (((last as usize).wrapping_sub(first as usize).cast_signed()
         / ::std::mem::size_of::<libc::c_char>().cast_signed()) as i64)
-        < (size as i64))
+        < (size as i64)
     {
         return std_to_chars_result {
             ptr: last,
             ec: std_errc_value_too_large,
         };
     }
-    'loop_: while ((size) > (0)) {
+    'loop_: while (size) > (0) {
         (*first.postfix_inc()) = digits[(*size.prefix_dec()) as usize];
     }
     return std_to_chars_result {
@@ -217,36 +217,36 @@ pub unsafe fn to_chars_4(
     mut value: u64,
     mut base: i32,
 ) -> std_to_chars_result {
-    let mut digits: [libc::c_char; 65] = [(0 as libc::c_char); 65];
+    let mut digits: [libc::c_char; 65] = [0 as libc::c_char; 65];
     let mut size: i32 = 0;
-    let mut negative: bool = ((value) < (0_u64));
+    let mut negative: bool = (value) < (0_u64);
     let mut __do_while = true;
     'loop_: while __do_while || ((value) != (0_u64)) {
         __do_while = false;
-        let mut digit: i32 = (((value).wrapping_rem((base as u64))) as i32);
-        if ((digit) < (0)) {
+        let mut digit: i32 = ((value).wrapping_rem(base as u64)) as i32;
+        if (digit) < (0) {
             digit = -digit;
         }
-        digits[(size.postfix_inc()) as usize] = (if ((digit) < (10)) {
-            ((('0' as libc::c_char) as i32) + (digit))
+        digits[(size.postfix_inc()) as usize] = if (digit) < (10) {
+            (('0' as libc::c_char) as i32) + (digit)
         } else {
-            (((('a' as libc::c_char) as i32) + (digit)) - (10))
-        } as libc::c_char);
-        value = ((value).wrapping_div((base as u64)) as u64);
+            ((('a' as libc::c_char) as i32) + (digit)) - (10)
+        } as libc::c_char;
+        value = (value).wrapping_div(base as u64) as u64;
     }
     if negative {
-        digits[(size.postfix_inc()) as usize] = ('-' as libc::c_char);
+        digits[(size.postfix_inc()) as usize] = '-' as libc::c_char;
     }
-    if ((((last as usize).wrapping_sub(first as usize).cast_signed()
+    if (((last as usize).wrapping_sub(first as usize).cast_signed()
         / ::std::mem::size_of::<libc::c_char>().cast_signed()) as i64)
-        < (size as i64))
+        < (size as i64)
     {
         return std_to_chars_result {
             ptr: last,
             ec: std_errc_value_too_large,
         };
     }
-    'loop_: while ((size) > (0)) {
+    'loop_: while (size) > (0) {
         (*first.postfix_inc()) = digits[(*size.prefix_dec()) as usize];
     }
     return std_to_chars_result {
@@ -260,36 +260,36 @@ pub unsafe fn to_chars_5(
     mut value: i16,
     mut base: i32,
 ) -> std_to_chars_result {
-    let mut digits: [libc::c_char; 17] = [(0 as libc::c_char); 17];
+    let mut digits: [libc::c_char; 17] = [0 as libc::c_char; 17];
     let mut size: i32 = 0;
-    let mut negative: bool = ((value as i32) < (0));
+    let mut negative: bool = (value as i32) < (0);
     let mut __do_while = true;
     'loop_: while __do_while || ((value as i32) != (0)) {
         __do_while = false;
-        let mut digit: i32 = ((value as i32) % (base));
-        if ((digit) < (0)) {
+        let mut digit: i32 = (value as i32) % (base);
+        if (digit) < (0) {
             digit = -digit;
         }
-        digits[(size.postfix_inc()) as usize] = (if ((digit) < (10)) {
-            ((('0' as libc::c_char) as i32) + (digit))
+        digits[(size.postfix_inc()) as usize] = if (digit) < (10) {
+            (('0' as libc::c_char) as i32) + (digit)
         } else {
-            (((('a' as libc::c_char) as i32) + (digit)) - (10))
-        } as libc::c_char);
-        value = (((value as i32) / (base)) as i16);
+            ((('a' as libc::c_char) as i32) + (digit)) - (10)
+        } as libc::c_char;
+        value = ((value as i32) / (base)) as i16;
     }
     if negative {
-        digits[(size.postfix_inc()) as usize] = ('-' as libc::c_char);
+        digits[(size.postfix_inc()) as usize] = '-' as libc::c_char;
     }
-    if ((((last as usize).wrapping_sub(first as usize).cast_signed()
+    if (((last as usize).wrapping_sub(first as usize).cast_signed()
         / ::std::mem::size_of::<libc::c_char>().cast_signed()) as i64)
-        < (size as i64))
+        < (size as i64)
     {
         return std_to_chars_result {
             ptr: last,
             ec: std_errc_value_too_large,
         };
     }
-    'loop_: while ((size) > (0)) {
+    'loop_: while (size) > (0) {
         (*first.postfix_inc()) = digits[(*size.prefix_dec()) as usize];
     }
     return std_to_chars_result {
@@ -303,36 +303,36 @@ pub unsafe fn to_chars_6(
     mut value: libc::c_char,
     mut base: i32,
 ) -> std_to_chars_result {
-    let mut digits: [libc::c_char; 9] = [(0 as libc::c_char); 9];
+    let mut digits: [libc::c_char; 9] = [0 as libc::c_char; 9];
     let mut size: i32 = 0;
-    let mut negative: bool = ((value as i32) < (0));
+    let mut negative: bool = (value as i32) < (0);
     let mut __do_while = true;
     'loop_: while __do_while || ((value as i32) != (0)) {
         __do_while = false;
-        let mut digit: i32 = ((value as i32) % (base));
-        if ((digit) < (0)) {
+        let mut digit: i32 = (value as i32) % (base);
+        if (digit) < (0) {
             digit = -digit;
         }
-        digits[(size.postfix_inc()) as usize] = (if ((digit) < (10)) {
-            ((('0' as libc::c_char) as i32) + (digit))
+        digits[(size.postfix_inc()) as usize] = if (digit) < (10) {
+            (('0' as libc::c_char) as i32) + (digit)
         } else {
-            (((('a' as libc::c_char) as i32) + (digit)) - (10))
-        } as libc::c_char);
-        value = (((value as i32) / (base)) as libc::c_char);
+            ((('a' as libc::c_char) as i32) + (digit)) - (10)
+        } as libc::c_char;
+        value = ((value as i32) / (base)) as libc::c_char;
     }
     if negative {
-        digits[(size.postfix_inc()) as usize] = ('-' as libc::c_char);
+        digits[(size.postfix_inc()) as usize] = '-' as libc::c_char;
     }
-    if ((((last as usize).wrapping_sub(first as usize).cast_signed()
+    if (((last as usize).wrapping_sub(first as usize).cast_signed()
         / ::std::mem::size_of::<libc::c_char>().cast_signed()) as i64)
-        < (size as i64))
+        < (size as i64)
     {
         return std_to_chars_result {
             ptr: last,
             ec: std_errc_value_too_large,
         };
     }
-    'loop_: while ((size) > (0)) {
+    'loop_: while (size) > (0) {
         (*first.postfix_inc()) = digits[(*size.prefix_dec()) as usize];
     }
     return std_to_chars_result {
@@ -344,23 +344,23 @@ pub unsafe fn __charconv_digit_7(mut c: libc::c_char, mut base: i32) -> i32 {
     let mut digit: i32 = if ((c as i32) >= (('0' as libc::c_char) as i32))
         && ((c as i32) <= (('9' as libc::c_char) as i32))
     {
-        ((c as i32) - (('0' as libc::c_char) as i32))
+        (c as i32) - (('0' as libc::c_char) as i32)
     } else {
         if ((c as i32) >= (('a' as libc::c_char) as i32))
             && ((c as i32) <= (('z' as libc::c_char) as i32))
         {
-            (((c as i32) - (('a' as libc::c_char) as i32)) + (10))
+            ((c as i32) - (('a' as libc::c_char) as i32)) + (10)
         } else {
             if ((c as i32) >= (('A' as libc::c_char) as i32))
                 && ((c as i32) <= (('Z' as libc::c_char) as i32))
             {
-                (((c as i32) - (('A' as libc::c_char) as i32)) + (10))
+                ((c as i32) - (('A' as libc::c_char) as i32)) + (10)
             } else {
                 base
             }
         }
     };
-    return if ((digit) < (base)) { digit } else { -1_i32 };
+    return if (digit) < (base) { digit } else { -1_i32 };
 }
 pub unsafe fn from_chars_8(
     mut first: *const libc::c_char,
@@ -368,7 +368,7 @@ pub unsafe fn from_chars_8(
     value: LvalueRef<i32>,
     mut base: i32,
 ) -> std_from_chars_result {
-    let value = (value.as_ptr() as *mut i32);
+    let value = value.as_ptr() as *mut i32;
     let mut p: *const libc::c_char = first;
     let mut negative: bool = false;
     {
@@ -380,38 +380,27 @@ pub unsafe fn from_chars_8(
     let mut digits: *const libc::c_char = p;
     let mut result: i32 = 0;
     let mut overflow: bool = false;
-    'loop_: while ((p) != (last)) {
+    'loop_: while (p) != (last) {
         'for_body: {
-            let mut digit: i32 = __charconv_digit_7((*p), base);
-            if ((digit) < (0)) {
+            let mut digit: i32 = __charconv_digit_7(*p, base);
+            if (digit) < (0) {
                 break 'loop_;
             }
             if !(overflow) {
-                overflow = ::libcc2rs::mul_overflow_unsafe(
-                    result,
-                    (base as i32),
-                    (&mut result as *mut i32),
-                );
+                overflow =
+                    ::libcc2rs::mul_overflow_unsafe(result, base as i32, &mut result as *mut i32);
             }
             if !(overflow) {
                 overflow = if negative {
-                    ::libcc2rs::sub_overflow_unsafe(
-                        result,
-                        (digit as i32),
-                        (&mut result as *mut i32),
-                    )
+                    ::libcc2rs::sub_overflow_unsafe(result, digit as i32, &mut result as *mut i32)
                 } else {
-                    ::libcc2rs::add_overflow_unsafe(
-                        result,
-                        (digit as i32),
-                        (&mut result as *mut i32),
-                    )
+                    ::libcc2rs::add_overflow_unsafe(result, digit as i32, &mut result as *mut i32)
                 };
             }
         }
         p.prefix_inc();
     }
-    if ((p) == (digits)) {
+    if (p) == (digits) {
         return std_from_chars_result {
             ptr: first,
             ec: std_errc_invalid_argument,
@@ -432,45 +421,34 @@ pub unsafe fn from_chars_9(
     value: LvalueRef<u32>,
     mut base: i32,
 ) -> std_from_chars_result {
-    let value = (value.as_ptr() as *mut u32);
+    let value = value.as_ptr() as *mut u32;
     let mut p: *const libc::c_char = first;
     let mut negative: bool = false;
     {}
     let mut digits: *const libc::c_char = p;
     let mut result: u32 = 0_u32;
     let mut overflow: bool = false;
-    'loop_: while ((p) != (last)) {
+    'loop_: while (p) != (last) {
         'for_body: {
-            let mut digit: i32 = __charconv_digit_7((*p), base);
-            if ((digit) < (0)) {
+            let mut digit: i32 = __charconv_digit_7(*p, base);
+            if (digit) < (0) {
                 break 'loop_;
             }
             if !(overflow) {
-                overflow = ::libcc2rs::mul_overflow_unsafe(
-                    result,
-                    (base as u32),
-                    (&mut result as *mut u32),
-                );
+                overflow =
+                    ::libcc2rs::mul_overflow_unsafe(result, base as u32, &mut result as *mut u32);
             }
             if !(overflow) {
                 overflow = if negative {
-                    ::libcc2rs::sub_overflow_unsafe(
-                        result,
-                        (digit as u32),
-                        (&mut result as *mut u32),
-                    )
+                    ::libcc2rs::sub_overflow_unsafe(result, digit as u32, &mut result as *mut u32)
                 } else {
-                    ::libcc2rs::add_overflow_unsafe(
-                        result,
-                        (digit as u32),
-                        (&mut result as *mut u32),
-                    )
+                    ::libcc2rs::add_overflow_unsafe(result, digit as u32, &mut result as *mut u32)
                 };
             }
         }
         p.prefix_inc();
     }
-    if ((p) == (digits)) {
+    if (p) == (digits) {
         return std_from_chars_result {
             ptr: first,
             ec: std_errc_invalid_argument,
@@ -491,7 +469,7 @@ pub unsafe fn from_chars_10(
     value: LvalueRef<i8>,
     mut base: i32,
 ) -> std_from_chars_result {
-    let value = (value.as_ptr() as *mut i8);
+    let value = value.as_ptr() as *mut i8;
     let mut p: *const libc::c_char = first;
     let mut negative: bool = false;
     {
@@ -503,27 +481,27 @@ pub unsafe fn from_chars_10(
     let mut digits: *const libc::c_char = p;
     let mut result: i8 = 0_i8;
     let mut overflow: bool = false;
-    'loop_: while ((p) != (last)) {
+    'loop_: while (p) != (last) {
         'for_body: {
-            let mut digit: i32 = __charconv_digit_7((*p), base);
-            if ((digit) < (0)) {
+            let mut digit: i32 = __charconv_digit_7(*p, base);
+            if (digit) < (0) {
                 break 'loop_;
             }
             if !(overflow) {
                 overflow =
-                    ::libcc2rs::mul_overflow_unsafe(result, (base as i8), (&mut result as *mut i8));
+                    ::libcc2rs::mul_overflow_unsafe(result, base as i8, &mut result as *mut i8);
             }
             if !(overflow) {
                 overflow = if negative {
-                    ::libcc2rs::sub_overflow_unsafe(result, (digit as i8), (&mut result as *mut i8))
+                    ::libcc2rs::sub_overflow_unsafe(result, digit as i8, &mut result as *mut i8)
                 } else {
-                    ::libcc2rs::add_overflow_unsafe(result, (digit as i8), (&mut result as *mut i8))
+                    ::libcc2rs::add_overflow_unsafe(result, digit as i8, &mut result as *mut i8)
                 };
             }
         }
         p.prefix_inc();
     }
-    if ((p) == (digits)) {
+    if (p) == (digits) {
         return std_from_chars_result {
             ptr: first,
             ec: std_errc_invalid_argument,
@@ -544,34 +522,34 @@ pub unsafe fn from_chars_11(
     value: LvalueRef<u8>,
     mut base: i32,
 ) -> std_from_chars_result {
-    let value = (value.as_ptr() as *mut u8);
+    let value = value.as_ptr() as *mut u8;
     let mut p: *const libc::c_char = first;
     let mut negative: bool = false;
     {}
     let mut digits: *const libc::c_char = p;
     let mut result: u8 = 0_u8;
     let mut overflow: bool = false;
-    'loop_: while ((p) != (last)) {
+    'loop_: while (p) != (last) {
         'for_body: {
-            let mut digit: i32 = __charconv_digit_7((*p), base);
-            if ((digit) < (0)) {
+            let mut digit: i32 = __charconv_digit_7(*p, base);
+            if (digit) < (0) {
                 break 'loop_;
             }
             if !(overflow) {
                 overflow =
-                    ::libcc2rs::mul_overflow_unsafe(result, (base as u8), (&mut result as *mut u8));
+                    ::libcc2rs::mul_overflow_unsafe(result, base as u8, &mut result as *mut u8);
             }
             if !(overflow) {
                 overflow = if negative {
-                    ::libcc2rs::sub_overflow_unsafe(result, (digit as u8), (&mut result as *mut u8))
+                    ::libcc2rs::sub_overflow_unsafe(result, digit as u8, &mut result as *mut u8)
                 } else {
-                    ::libcc2rs::add_overflow_unsafe(result, (digit as u8), (&mut result as *mut u8))
+                    ::libcc2rs::add_overflow_unsafe(result, digit as u8, &mut result as *mut u8)
                 };
             }
         }
         p.prefix_inc();
     }
-    if ((p) == (digits)) {
+    if (p) == (digits) {
         return std_from_chars_result {
             ptr: first,
             ec: std_errc_invalid_argument,
@@ -592,7 +570,7 @@ pub unsafe fn from_chars_12(
     value: LvalueRef<i64>,
     mut base: i32,
 ) -> std_from_chars_result {
-    let value = (value.as_ptr() as *mut i64);
+    let value = value.as_ptr() as *mut i64;
     let mut p: *const libc::c_char = first;
     let mut negative: bool = false;
     {
@@ -604,38 +582,27 @@ pub unsafe fn from_chars_12(
     let mut digits: *const libc::c_char = p;
     let mut result: i64 = 0_i64;
     let mut overflow: bool = false;
-    'loop_: while ((p) != (last)) {
+    'loop_: while (p) != (last) {
         'for_body: {
-            let mut digit: i32 = __charconv_digit_7((*p), base);
-            if ((digit) < (0)) {
+            let mut digit: i32 = __charconv_digit_7(*p, base);
+            if (digit) < (0) {
                 break 'loop_;
             }
             if !(overflow) {
-                overflow = ::libcc2rs::mul_overflow_unsafe(
-                    result,
-                    (base as i64),
-                    (&mut result as *mut i64),
-                );
+                overflow =
+                    ::libcc2rs::mul_overflow_unsafe(result, base as i64, &mut result as *mut i64);
             }
             if !(overflow) {
                 overflow = if negative {
-                    ::libcc2rs::sub_overflow_unsafe(
-                        result,
-                        (digit as i64),
-                        (&mut result as *mut i64),
-                    )
+                    ::libcc2rs::sub_overflow_unsafe(result, digit as i64, &mut result as *mut i64)
                 } else {
-                    ::libcc2rs::add_overflow_unsafe(
-                        result,
-                        (digit as i64),
-                        (&mut result as *mut i64),
-                    )
+                    ::libcc2rs::add_overflow_unsafe(result, digit as i64, &mut result as *mut i64)
                 };
             }
         }
         p.prefix_inc();
     }
-    if ((p) == (digits)) {
+    if (p) == (digits) {
         return std_from_chars_result {
             ptr: first,
             ec: std_errc_invalid_argument,
@@ -655,14 +622,14 @@ pub unsafe fn __charconv_parse_13(
     mut end: *mut *mut libc::c_char,
     mut _a2: f32,
 ) -> f32 {
-    return libc::strtof((s), (end));
+    return libc::strtof(s, end);
 }
 pub unsafe fn __charconv_parse_14(
     mut s: *const libc::c_char,
     mut end: *mut *mut libc::c_char,
     mut _a2: f64,
 ) -> f64 {
-    return libc::strtod((s), (end));
+    return libc::strtod(s, end);
 }
 pub unsafe fn __charconv_print_15(
     mut s: *mut libc::c_char,
@@ -672,18 +639,18 @@ pub unsafe fn __charconv_print_15(
     mut value: f64,
 ) -> i32 {
     let spec: [libc::c_char; 5] = [
-        ('%' as libc::c_char),
-        ('.' as libc::c_char),
-        ('*' as libc::c_char),
+        '%' as libc::c_char,
+        '.' as libc::c_char,
+        '*' as libc::c_char,
         format,
-        ('\0' as libc::c_char),
+        '\0' as libc::c_char,
     ];
     return libc::snprintf(
         s as *mut libc::c_char,
         n as usize,
         spec.as_ptr() as *const libc::c_char,
-        (precision),
-        (value),
+        precision,
+        value,
     );
 }
 #[repr(C)]
@@ -698,40 +665,40 @@ pub struct std___charconv_decimal {
 }
 pub unsafe fn __charconv_next_16(mut text: *mut libc::c_char) -> bool {
     let mut p: *mut libc::c_char = text;
-    'loop_: while (((*p) as i32) != (('e' as libc::c_char) as i32)) {
+    'loop_: while ((*p) as i32) != (('e' as libc::c_char) as i32) {
         p.prefix_inc();
     }
-    'loop_: while ((p) != (text)) {
+    'loop_: while (p) != (text) {
         p.prefix_dec();
-        if (((*p) as i32) == (('.' as libc::c_char) as i32)) {
+        if ((*p) as i32) == (('.' as libc::c_char) as i32) {
             continue 'loop_;
         }
-        if (((*p) as i32) != (('9' as libc::c_char) as i32)) {
+        if ((*p) as i32) != (('9' as libc::c_char) as i32) {
             (*p).prefix_inc();
             return true;
         }
-        (*p) = ('0' as libc::c_char);
+        (*p) = '0' as libc::c_char;
     }
     return false;
 }
 pub unsafe fn __charconv_shortest_17(mut value: f32) -> std___charconv_decimal {
     let mut result: std___charconv_decimal = <std___charconv_decimal>::default();
-    let mut text: [libc::c_char; 64] = [(0 as libc::c_char); 64];
+    let mut text: [libc::c_char; 64] = [0 as libc::c_char; 64];
     let mut exponent: i32 = 0;
-    let mut power: bool = (({
-        let (__result, __out) = libcc2rs::math::frexpf((value));
+    let mut power: bool = ({
+        let (__result, __out) = libcc2rs::math::frexpf(value);
         *(&mut exponent as *mut i32) = __out;
         __result
-    }) == (0.5_f64 as f32));
+    }) == (0.5_f64 as f32);
     {
         let mut precision: i32 = 0;
         'loop_: while true {
             'for_body: {
-                ({
+                {
                     let _s: *mut libc::c_char = text.as_mut_ptr();
                     let _n: usize = ::std::mem::size_of::<[libc::c_char; 64]>();
-                    __charconv_print_15(_s, _n, ('e' as libc::c_char), precision, (value as f64))
-                });
+                    __charconv_print_15(_s, _n, 'e' as libc::c_char, precision, value as f64)
+                };
                 if ((precision) >= (36))
                     || ((__charconv_parse_13(
                         (text.as_mut_ptr()).cast_const(),
@@ -756,17 +723,17 @@ pub unsafe fn __charconv_shortest_17(mut value: f32) -> std___charconv_decimal {
         }
     }
     let mut p: *const libc::c_char = (text.as_mut_ptr()).cast_const();
-    'loop_: while (((*p) as i32) != (('e' as libc::c_char) as i32)) {
+    'loop_: while ((*p) as i32) != (('e' as libc::c_char) as i32) {
         'for_body: {
             if (((*p) as i32) >= (('0' as libc::c_char) as i32))
                 && (((*p) as i32) <= (('9' as libc::c_char) as i32))
             {
-                result.digits[(result.size.postfix_inc()) as usize] = (*p);
+                result.digits[(result.size.postfix_inc()) as usize] = *p;
             }
         }
         p.prefix_inc();
     }
-    result.exponent = ((libc::atoi((p.offset((1) as isize)))) + (1));
+    result.exponent = (libc::atoi(p.offset((1) as isize))) + (1);
     'loop_: while ((result.size) > (1))
         && ((result.digits[((result.size) - (1)) as usize] as i32)
             == (('0' as libc::c_char) as i32))
@@ -777,22 +744,22 @@ pub unsafe fn __charconv_shortest_17(mut value: f32) -> std___charconv_decimal {
 }
 pub unsafe fn __charconv_shortest_18(mut value: f64) -> std___charconv_decimal {
     let mut result: std___charconv_decimal = <std___charconv_decimal>::default();
-    let mut text: [libc::c_char; 64] = [(0 as libc::c_char); 64];
+    let mut text: [libc::c_char; 64] = [0 as libc::c_char; 64];
     let mut exponent: i32 = 0;
-    let mut power: bool = (({
-        let (__result, __out) = libcc2rs::math::frexp((value));
+    let mut power: bool = ({
+        let (__result, __out) = libcc2rs::math::frexp(value);
         *(&mut exponent as *mut i32) = __out;
         __result
-    }) == (0.5_f64));
+    }) == (0.5_f64);
     {
         let mut precision: i32 = 0;
         'loop_: while true {
             'for_body: {
-                ({
+                {
                     let _s: *mut libc::c_char = text.as_mut_ptr();
                     let _n: usize = ::std::mem::size_of::<[libc::c_char; 64]>();
-                    __charconv_print_15(_s, _n, ('e' as libc::c_char), precision, (value as f64))
-                });
+                    __charconv_print_15(_s, _n, 'e' as libc::c_char, precision, value as f64)
+                };
                 if ((precision) >= (36))
                     || ((__charconv_parse_14(
                         (text.as_mut_ptr()).cast_const(),
@@ -817,17 +784,17 @@ pub unsafe fn __charconv_shortest_18(mut value: f64) -> std___charconv_decimal {
         }
     }
     let mut p: *const libc::c_char = (text.as_mut_ptr()).cast_const();
-    'loop_: while (((*p) as i32) != (('e' as libc::c_char) as i32)) {
+    'loop_: while ((*p) as i32) != (('e' as libc::c_char) as i32) {
         'for_body: {
             if (((*p) as i32) >= (('0' as libc::c_char) as i32))
                 && (((*p) as i32) <= (('9' as libc::c_char) as i32))
             {
-                result.digits[(result.size.postfix_inc()) as usize] = (*p);
+                result.digits[(result.size.postfix_inc()) as usize] = *p;
             }
         }
         p.prefix_inc();
     }
-    result.exponent = ((libc::atoi((p.offset((1) as isize)))) + (1));
+    result.exponent = (libc::atoi(p.offset((1) as isize))) + (1);
     'loop_: while ((result.size) > (1))
         && ((result.digits[((result.size) - (1)) as usize] as i32)
             == (('0' as libc::c_char) as i32))
@@ -848,24 +815,24 @@ pub struct std___charconv_output {
 }
 impl std___charconv_output {
     pub unsafe fn put_1(this: LvalueRef<Self>, mut c: libc::c_char) {
-        let this = (this.as_ptr() as *mut std___charconv_output);
-        if (((*this).first) == ((*this).last)) {
+        let this = this.as_ptr() as *mut std___charconv_output;
+        if ((*this).first) == ((*this).last) {
             (*this).failed = true;
         } else {
             (*(*this).first.postfix_inc()) = c;
         }
     }
     pub unsafe fn put_2(this: LvalueRef<Self>, mut s: *const libc::c_char) {
-        let this = (this.as_ptr() as *mut std___charconv_output);
-        'loop_: while (((*s) as i32) != (('\0' as libc::c_char) as i32)) {
+        let this = this.as_ptr() as *mut std___charconv_output;
+        'loop_: while ((*s) as i32) != (('\0' as libc::c_char) as i32) {
             'for_body: {
-                std___charconv_output::put_1(LvalueRef::bind(this), (*s));
+                std___charconv_output::put_1(LvalueRef::bind(this), *s);
             }
             s.prefix_inc();
         }
     }
     pub unsafe fn result(this: LvalueRef<Const<Self>>) -> std_to_chars_result {
-        let this = (this.as_ptr() as *const std___charconv_output);
+        let this = this.as_ptr() as *const std___charconv_output;
         return std_to_chars_result {
             ptr: if (*this).failed {
                 (*this).last
@@ -884,10 +851,10 @@ pub unsafe fn __charconv_put_special_19(
     out: LvalueRef<std___charconv_output>,
     value: LvalueRef<f32>,
 ) -> bool {
-    let out = (out.as_ptr() as *mut std___charconv_output);
-    let value = (value.as_ptr() as *mut f32);
+    let out = out.as_ptr() as *mut std___charconv_output;
+    let value = value.as_ptr() as *mut f32;
     if (*value).is_sign_negative() {
-        std___charconv_output::put_1(LvalueRef::bind(&raw mut (*out)), ('-' as libc::c_char));
+        std___charconv_output::put_1(LvalueRef::bind(&raw mut (*out)), '-' as libc::c_char);
         (*value) = -(*value);
     }
     if (*value).is_nan() {
@@ -904,10 +871,10 @@ pub unsafe fn __charconv_put_special_20(
     out: LvalueRef<std___charconv_output>,
     value: LvalueRef<f64>,
 ) -> bool {
-    let out = (out.as_ptr() as *mut std___charconv_output);
-    let value = (value.as_ptr() as *mut f64);
+    let out = out.as_ptr() as *mut std___charconv_output;
+    let value = value.as_ptr() as *mut f64;
     if (*value).is_sign_negative() {
-        std___charconv_output::put_1(LvalueRef::bind(&raw mut (*out)), ('-' as libc::c_char));
+        std___charconv_output::put_1(LvalueRef::bind(&raw mut (*out)), '-' as libc::c_char);
         (*value) = -(*value);
     }
     if (*value).is_nan() {
@@ -926,17 +893,17 @@ pub unsafe fn __charconv_put_exponent_21(
     mut exponent: i32,
     mut min_digits: i32,
 ) {
-    let out = (out.as_ptr() as *mut std___charconv_output);
+    let out = out.as_ptr() as *mut std___charconv_output;
     std___charconv_output::put_1(LvalueRef::bind(&raw mut (*out)), letter);
     std___charconv_output::put_1(
         LvalueRef::bind(&raw mut (*out)),
-        if ((exponent) < (0)) {
-            ('-' as libc::c_char)
+        if (exponent) < (0) {
+            '-' as libc::c_char
         } else {
-            ('+' as libc::c_char)
+            '+' as libc::c_char
         },
     );
-    let mut digits: [libc::c_char; 8] = [(0 as libc::c_char); 8];
+    let mut digits: [libc::c_char; 8] = [0 as libc::c_char; 8];
     let mut end: *mut libc::c_char = ({
         let _first: *mut libc::c_char = digits.as_mut_ptr();
         let _last: *mut libc::c_char = digits
@@ -945,7 +912,7 @@ pub unsafe fn __charconv_put_exponent_21(
         to_chars_2(
             _first,
             _last,
-            if ((exponent) < (0)) {
+            if (exponent) < (0) {
                 -exponent
             } else {
                 exponent
@@ -954,19 +921,19 @@ pub unsafe fn __charconv_put_exponent_21(
         )
     })
     .ptr;
-    if ((((end as usize)
+    if (((end as usize)
         .wrapping_sub(digits.as_mut_ptr() as usize)
         .cast_signed()
         / ::std::mem::size_of::<libc::c_char>().cast_signed()) as i64)
-        < (min_digits as i64))
+        < (min_digits as i64)
     {
-        std___charconv_output::put_1(LvalueRef::bind(&raw mut (*out)), ('0' as libc::c_char));
+        std___charconv_output::put_1(LvalueRef::bind(&raw mut (*out)), '0' as libc::c_char);
     }
     {
         let mut p: *const libc::c_char = (digits.as_mut_ptr()).cast_const();
-        'loop_: while ((p) != ((end).cast_const())) {
+        'loop_: while (p) != ((end).cast_const()) {
             'for_body: {
-                std___charconv_output::put_1(LvalueRef::bind(&raw mut (*out)), (*p));
+                std___charconv_output::put_1(LvalueRef::bind(&raw mut (*out)), *p);
             }
             p.prefix_inc();
         }
@@ -977,13 +944,13 @@ pub unsafe fn __charconv_put_hex_22(
     mut value: f32,
     mut precision: i32,
 ) {
-    let out = (out.as_ptr() as *mut std___charconv_output);
+    let out = out.as_ptr() as *mut std___charconv_output;
     let mut scale: i32 = 0;
     if ((precision) < (0)) && ((value) != (0_f32)) && ((value) < (f32::MIN_POSITIVE)) {
         scale = 200;
-        value = libcc2rs::math::scalbnf((value), (scale));
+        value = libcc2rs::math::scalbnf(value, scale);
     }
-    let mut text: [libc::c_char; 64] = [(0 as libc::c_char); 64];
+    let mut text: [libc::c_char; 64] = [0 as libc::c_char; 64];
     let mut format: *const libc::c_char = if false {
         c"%La".as_ptr()
     } else {
@@ -991,60 +958,60 @@ pub unsafe fn __charconv_put_hex_22(
     };
     let mut p: *const libc::c_char = (text.as_mut_ptr()).cast_const();
     let mut exponent: i32 = 0;
-    if ((precision) > (40)) {
+    if (precision) > (40) {
         precision = 40;
     }
-    if ((precision) < (0)) {
+    if (precision) < (0) {
         libc::snprintf(
             text.as_mut_ptr() as *mut libc::c_char,
             ::std::mem::size_of::<[libc::c_char; 64]>() as usize,
             format as *const libc::c_char,
-            (value as f64),
+            value as f64,
         );
     } else {
-        ({
+        {
             let _s: *mut libc::c_char = text.as_mut_ptr();
             let _n: usize = ::std::mem::size_of::<[libc::c_char; 64]>();
-            __charconv_print_15(_s, _n, ('a' as libc::c_char), precision, (value as f64))
-        });
+            __charconv_print_15(_s, _n, 'a' as libc::c_char, precision, value as f64)
+        };
     }
     if (true) && ((precision) >= (0)) && ((value) != (0_f32)) && ((value) < (f32::MIN_POSITIVE)) {
-        ({
+        {
             let _s: *mut libc::c_char = text.as_mut_ptr();
             let _n: usize = ::std::mem::size_of::<[libc::c_char; 64]>();
             __charconv_print_15(
                 _s,
                 _n,
-                ('a' as libc::c_char),
+                'a' as libc::c_char,
                 precision,
-                ((1_f64) + (libcc2rs::math::scalbn((value as f64), (126)))),
+                (1_f64) + (libcc2rs::math::scalbn(value as f64, 126)),
             )
-        });
+        };
         text[(2) as usize] = ((text[(2) as usize] as i32) - 1) as libc::c_char;
         scale = 126;
     }
     p = (p).wrapping_add((2 as i32) as usize);
-    'loop_: while (((*p) as i32) != (('p' as libc::c_char) as i32)) {
+    'loop_: while ((*p) as i32) != (('p' as libc::c_char) as i32) {
         'for_body: {
-            std___charconv_output::put_1(LvalueRef::bind(&raw mut (*out)), (*p));
+            std___charconv_output::put_1(LvalueRef::bind(&raw mut (*out)), *p);
         }
         p.prefix_inc();
     }
-    exponent = ((libc::atoi((p.offset((1) as isize)))) - (scale));
-    __charconv_put_exponent_21(LvalueRef::bind(out), ('p' as libc::c_char), exponent, 1);
+    exponent = (libc::atoi(p.offset((1) as isize))) - (scale);
+    __charconv_put_exponent_21(LvalueRef::bind(out), 'p' as libc::c_char, exponent, 1);
 }
 pub unsafe fn __charconv_put_hex_23(
     out: LvalueRef<std___charconv_output>,
     mut value: f64,
     mut precision: i32,
 ) {
-    let out = (out.as_ptr() as *mut std___charconv_output);
+    let out = out.as_ptr() as *mut std___charconv_output;
     let mut scale: i32 = 0;
     if ((precision) < (0)) && ((value) != (0_f64)) && ((value) < (f64::MIN_POSITIVE)) {
         scale = 200;
-        value = libcc2rs::math::scalbn((value), (scale));
+        value = libcc2rs::math::scalbn(value, scale);
     }
-    let mut text: [libc::c_char; 64] = [(0 as libc::c_char); 64];
+    let mut text: [libc::c_char; 64] = [0 as libc::c_char; 64];
     let mut format: *const libc::c_char = if false {
         c"%La".as_ptr()
     } else {
@@ -1052,33 +1019,33 @@ pub unsafe fn __charconv_put_hex_23(
     };
     let mut p: *const libc::c_char = (text.as_mut_ptr()).cast_const();
     let mut exponent: i32 = 0;
-    if ((precision) > (40)) {
+    if (precision) > (40) {
         precision = 40;
     }
-    if ((precision) < (0)) {
+    if (precision) < (0) {
         libc::snprintf(
             text.as_mut_ptr() as *mut libc::c_char,
             ::std::mem::size_of::<[libc::c_char; 64]>() as usize,
             format as *const libc::c_char,
-            (value as f64),
+            value as f64,
         );
     } else {
-        ({
+        {
             let _s: *mut libc::c_char = text.as_mut_ptr();
             let _n: usize = ::std::mem::size_of::<[libc::c_char; 64]>();
-            __charconv_print_15(_s, _n, ('a' as libc::c_char), precision, (value as f64))
-        });
+            __charconv_print_15(_s, _n, 'a' as libc::c_char, precision, value as f64)
+        };
     }
     {}
     p = (p).wrapping_add((2 as i32) as usize);
-    'loop_: while (((*p) as i32) != (('p' as libc::c_char) as i32)) {
+    'loop_: while ((*p) as i32) != (('p' as libc::c_char) as i32) {
         'for_body: {
-            std___charconv_output::put_1(LvalueRef::bind(&raw mut (*out)), (*p));
+            std___charconv_output::put_1(LvalueRef::bind(&raw mut (*out)), *p);
         }
         p.prefix_inc();
     }
-    exponent = ((libc::atoi((p.offset((1) as isize)))) - (scale));
-    __charconv_put_exponent_21(LvalueRef::bind(out), ('p' as libc::c_char), exponent, 1);
+    exponent = (libc::atoi(p.offset((1) as isize))) - (scale);
+    __charconv_put_exponent_21(LvalueRef::bind(out), 'p' as libc::c_char, exponent, 1);
 }
 pub unsafe fn __charconv_to_chars_24(
     mut first: *mut libc::c_char,
@@ -1095,45 +1062,45 @@ pub unsafe fn __charconv_to_chars_24(
     if __charconv_put_special_19(LvalueRef::bind(&mut out), LvalueRef::bind(&mut value)) {
         return std___charconv_output::result(LvalueRef::bind(&raw const out));
     }
-    if ((format) == (std_chars_format_hex)) {
+    if (format) == (std_chars_format_hex) {
         __charconv_put_hex_22(LvalueRef::bind(&mut out), value, -1_i32);
         return std___charconv_output::result(LvalueRef::bind(&raw const out));
     }
     let mut decimal: std___charconv_decimal = __charconv_shortest_17(value);
-    let mut exponent: i32 = if ((value) == (0_f32)) {
+    let mut exponent: i32 = if (value) == (0_f32) {
         0
     } else {
-        ((decimal.exponent) - (1))
+        (decimal.exponent) - (1)
     };
-    let mut scientific: bool = ((format) == (std_chars_format_scientific));
+    let mut scientific: bool = (format) == (std_chars_format_scientific);
     if plain {
-        let mut point: i32 = (((decimal.size) > (1)) as i32);
-        let mut with_exponent: i32 = (((decimal.size) + (point))
+        let mut point: i32 = ((decimal.size) > (1)) as i32;
+        let mut with_exponent: i32 = ((decimal.size) + (point))
             + (if ((exponent) >= (100)) || ((exponent) <= (-100_i32)) {
                 5
             } else {
                 4
-            }));
-        let mut without: i32 = if ((exponent) < (0)) {
-            (((decimal.size) + (1)) - (exponent))
+            });
+        let mut without: i32 = if (exponent) < (0) {
+            ((decimal.size) + (1)) - (exponent)
         } else {
-            if (((exponent) + (1)) >= (decimal.size)) {
-                ((exponent) + (1))
+            if ((exponent) + (1)) >= (decimal.size) {
+                (exponent) + (1)
             } else {
-                ((decimal.size) + (1))
+                (decimal.size) + (1)
             }
         };
-        scientific = ((with_exponent) < (without));
-    } else if ((format) == (std_chars_format_general)) {
+        scientific = (with_exponent) < (without);
+    } else if (format) == (std_chars_format_general) {
         scientific = ((exponent) < (-4_i32)) || ((exponent) >= (6));
     }
     if scientific {
         std___charconv_output::put_1(LvalueRef::bind(&raw mut out), decimal.digits[(0) as usize]);
-        if ((decimal.size) > (1)) {
-            std___charconv_output::put_1(LvalueRef::bind(&raw mut out), ('.' as libc::c_char));
+        if (decimal.size) > (1) {
+            std___charconv_output::put_1(LvalueRef::bind(&raw mut out), '.' as libc::c_char);
             {
                 let mut i: i32 = 1;
-                'loop_: while ((i) < (decimal.size)) {
+                'loop_: while (i) < (decimal.size) {
                     'for_body: {
                         std___charconv_output::put_1(
                             LvalueRef::bind(&raw mut out),
@@ -1144,21 +1111,16 @@ pub unsafe fn __charconv_to_chars_24(
                 }
             }
         }
-        __charconv_put_exponent_21(
-            LvalueRef::bind(&mut out),
-            ('e' as libc::c_char),
-            exponent,
-            2,
-        );
-    } else if ((exponent) < (0)) {
+        __charconv_put_exponent_21(LvalueRef::bind(&mut out), 'e' as libc::c_char, exponent, 2);
+    } else if (exponent) < (0) {
         std___charconv_output::put_2(LvalueRef::bind(&raw mut out), c"0.".as_ptr());
         {
             let mut i: i32 = -1_i32;
-            'loop_: while ((i) > (exponent)) {
+            'loop_: while (i) > (exponent) {
                 'for_body: {
                     std___charconv_output::put_1(
                         LvalueRef::bind(&raw mut out),
-                        ('0' as libc::c_char),
+                        '0' as libc::c_char,
                     );
                 }
                 i.prefix_dec();
@@ -1166,7 +1128,7 @@ pub unsafe fn __charconv_to_chars_24(
         }
         {
             let mut i: i32 = 0;
-            'loop_: while ((i) < (decimal.size)) {
+            'loop_: while (i) < (decimal.size) {
                 'for_body: {
                     std___charconv_output::put_1(
                         LvalueRef::bind(&raw mut out),
@@ -1176,13 +1138,13 @@ pub unsafe fn __charconv_to_chars_24(
                 i.prefix_inc();
             }
         }
-    } else if (((exponent) + (1)) > (decimal.size)) {
+    } else if ((exponent) + (1)) > (decimal.size) {
         let mut size: i32 = __charconv_print_15(
             std::ptr::null_mut(),
             0_usize,
-            ('f' as libc::c_char),
+            'f' as libc::c_char,
             0,
-            (value as f64),
+            value as f64,
         );
         let mut text: *mut libc::c_char = Box::leak(
             (0..(((size) + (1)) as usize))
@@ -1192,10 +1154,10 @@ pub unsafe fn __charconv_to_chars_24(
         .as_mut_ptr();
         __charconv_print_15(
             text,
-            (((size) + (1)) as usize),
-            ('f' as libc::c_char),
+            ((size) + (1)) as usize,
+            'f' as libc::c_char,
             0,
-            (value as f64),
+            value as f64,
         );
         std___charconv_output::put_2(LvalueRef::bind(&raw mut out), (text).cast_const());
         {
@@ -1211,12 +1173,12 @@ pub unsafe fn __charconv_to_chars_24(
     } else {
         {
             let mut i: i32 = 0;
-            'loop_: while ((i) < (decimal.size)) {
+            'loop_: while (i) < (decimal.size) {
                 'for_body: {
-                    if ((i) == ((exponent) + (1))) {
+                    if (i) == ((exponent) + (1)) {
                         std___charconv_output::put_1(
                             LvalueRef::bind(&raw mut out),
-                            ('.' as libc::c_char),
+                            '.' as libc::c_char,
                         );
                     }
                     std___charconv_output::put_1(
@@ -1245,45 +1207,45 @@ pub unsafe fn __charconv_to_chars_25(
     if __charconv_put_special_20(LvalueRef::bind(&mut out), LvalueRef::bind(&mut value)) {
         return std___charconv_output::result(LvalueRef::bind(&raw const out));
     }
-    if ((format) == (std_chars_format_hex)) {
+    if (format) == (std_chars_format_hex) {
         __charconv_put_hex_23(LvalueRef::bind(&mut out), value, -1_i32);
         return std___charconv_output::result(LvalueRef::bind(&raw const out));
     }
     let mut decimal: std___charconv_decimal = __charconv_shortest_18(value);
-    let mut exponent: i32 = if ((value) == (0_f64)) {
+    let mut exponent: i32 = if (value) == (0_f64) {
         0
     } else {
-        ((decimal.exponent) - (1))
+        (decimal.exponent) - (1)
     };
-    let mut scientific: bool = ((format) == (std_chars_format_scientific));
+    let mut scientific: bool = (format) == (std_chars_format_scientific);
     if plain {
-        let mut point: i32 = (((decimal.size) > (1)) as i32);
-        let mut with_exponent: i32 = (((decimal.size) + (point))
+        let mut point: i32 = ((decimal.size) > (1)) as i32;
+        let mut with_exponent: i32 = ((decimal.size) + (point))
             + (if ((exponent) >= (100)) || ((exponent) <= (-100_i32)) {
                 5
             } else {
                 4
-            }));
-        let mut without: i32 = if ((exponent) < (0)) {
-            (((decimal.size) + (1)) - (exponent))
+            });
+        let mut without: i32 = if (exponent) < (0) {
+            ((decimal.size) + (1)) - (exponent)
         } else {
-            if (((exponent) + (1)) >= (decimal.size)) {
-                ((exponent) + (1))
+            if ((exponent) + (1)) >= (decimal.size) {
+                (exponent) + (1)
             } else {
-                ((decimal.size) + (1))
+                (decimal.size) + (1)
             }
         };
-        scientific = ((with_exponent) < (without));
-    } else if ((format) == (std_chars_format_general)) {
+        scientific = (with_exponent) < (without);
+    } else if (format) == (std_chars_format_general) {
         scientific = ((exponent) < (-4_i32)) || ((exponent) >= (6));
     }
     if scientific {
         std___charconv_output::put_1(LvalueRef::bind(&raw mut out), decimal.digits[(0) as usize]);
-        if ((decimal.size) > (1)) {
-            std___charconv_output::put_1(LvalueRef::bind(&raw mut out), ('.' as libc::c_char));
+        if (decimal.size) > (1) {
+            std___charconv_output::put_1(LvalueRef::bind(&raw mut out), '.' as libc::c_char);
             {
                 let mut i: i32 = 1;
-                'loop_: while ((i) < (decimal.size)) {
+                'loop_: while (i) < (decimal.size) {
                     'for_body: {
                         std___charconv_output::put_1(
                             LvalueRef::bind(&raw mut out),
@@ -1294,21 +1256,16 @@ pub unsafe fn __charconv_to_chars_25(
                 }
             }
         }
-        __charconv_put_exponent_21(
-            LvalueRef::bind(&mut out),
-            ('e' as libc::c_char),
-            exponent,
-            2,
-        );
-    } else if ((exponent) < (0)) {
+        __charconv_put_exponent_21(LvalueRef::bind(&mut out), 'e' as libc::c_char, exponent, 2);
+    } else if (exponent) < (0) {
         std___charconv_output::put_2(LvalueRef::bind(&raw mut out), c"0.".as_ptr());
         {
             let mut i: i32 = -1_i32;
-            'loop_: while ((i) > (exponent)) {
+            'loop_: while (i) > (exponent) {
                 'for_body: {
                     std___charconv_output::put_1(
                         LvalueRef::bind(&raw mut out),
-                        ('0' as libc::c_char),
+                        '0' as libc::c_char,
                     );
                 }
                 i.prefix_dec();
@@ -1316,7 +1273,7 @@ pub unsafe fn __charconv_to_chars_25(
         }
         {
             let mut i: i32 = 0;
-            'loop_: while ((i) < (decimal.size)) {
+            'loop_: while (i) < (decimal.size) {
                 'for_body: {
                     std___charconv_output::put_1(
                         LvalueRef::bind(&raw mut out),
@@ -1326,13 +1283,13 @@ pub unsafe fn __charconv_to_chars_25(
                 i.prefix_inc();
             }
         }
-    } else if (((exponent) + (1)) > (decimal.size)) {
+    } else if ((exponent) + (1)) > (decimal.size) {
         let mut size: i32 = __charconv_print_15(
             std::ptr::null_mut(),
             0_usize,
-            ('f' as libc::c_char),
+            'f' as libc::c_char,
             0,
-            (value as f64),
+            value as f64,
         );
         let mut text: *mut libc::c_char = Box::leak(
             (0..(((size) + (1)) as usize))
@@ -1342,10 +1299,10 @@ pub unsafe fn __charconv_to_chars_25(
         .as_mut_ptr();
         __charconv_print_15(
             text,
-            (((size) + (1)) as usize),
-            ('f' as libc::c_char),
+            ((size) + (1)) as usize,
+            'f' as libc::c_char,
             0,
-            (value as f64),
+            value as f64,
         );
         std___charconv_output::put_2(LvalueRef::bind(&raw mut out), (text).cast_const());
         {
@@ -1361,12 +1318,12 @@ pub unsafe fn __charconv_to_chars_25(
     } else {
         {
             let mut i: i32 = 0;
-            'loop_: while ((i) < (decimal.size)) {
+            'loop_: while (i) < (decimal.size) {
                 'for_body: {
-                    if ((i) == ((exponent) + (1))) {
+                    if (i) == ((exponent) + (1)) {
                         std___charconv_output::put_1(
                             LvalueRef::bind(&raw mut out),
-                            ('.' as libc::c_char),
+                            '.' as libc::c_char,
                         );
                     }
                     std___charconv_output::put_1(
@@ -1395,20 +1352,20 @@ pub unsafe fn __charconv_to_chars_26(
     if __charconv_put_special_19(LvalueRef::bind(&mut out), LvalueRef::bind(&mut value)) {
         return std___charconv_output::result(LvalueRef::bind(&raw const out));
     }
-    if ((precision) < (0)) {
+    if (precision) < (0) {
         precision = 6;
     }
-    if ((format) == (std_chars_format_hex)) {
+    if (format) == (std_chars_format_hex) {
         __charconv_put_hex_22(LvalueRef::bind(&mut out), value, precision);
         return std___charconv_output::result(LvalueRef::bind(&raw const out));
     };
-    let mut letter: libc::c_char = if ((format) == (std_chars_format_scientific)) {
-        ('e' as libc::c_char)
+    let mut letter: libc::c_char = if (format) == (std_chars_format_scientific) {
+        'e' as libc::c_char
     } else {
-        if ((format) == (std_chars_format_fixed)) {
-            ('f' as libc::c_char)
+        if (format) == (std_chars_format_fixed) {
+            'f' as libc::c_char
         } else {
-            ('g' as libc::c_char)
+            'g' as libc::c_char
         }
     };
     let mut size: i32 = __charconv_print_15(
@@ -1416,7 +1373,7 @@ pub unsafe fn __charconv_to_chars_26(
         0_usize,
         letter,
         precision,
-        (value as f64),
+        value as f64,
     );
     let mut text: *mut libc::c_char = Box::leak(
         (0..(((size) + (1)) as usize))
@@ -1426,10 +1383,10 @@ pub unsafe fn __charconv_to_chars_26(
     .as_mut_ptr();
     __charconv_print_15(
         text,
-        (((size) + (1)) as usize),
+        ((size) + (1)) as usize,
         letter,
         precision,
-        (value as f64),
+        value as f64,
     );
     std___charconv_output::put_2(LvalueRef::bind(&raw mut out), (text).cast_const());
     {
@@ -1459,20 +1416,20 @@ pub unsafe fn __charconv_to_chars_27(
     if __charconv_put_special_20(LvalueRef::bind(&mut out), LvalueRef::bind(&mut value)) {
         return std___charconv_output::result(LvalueRef::bind(&raw const out));
     }
-    if ((precision) < (0)) {
+    if (precision) < (0) {
         precision = 6;
     }
-    if ((format) == (std_chars_format_hex)) {
+    if (format) == (std_chars_format_hex) {
         __charconv_put_hex_23(LvalueRef::bind(&mut out), value, precision);
         return std___charconv_output::result(LvalueRef::bind(&raw const out));
     };
-    let mut letter: libc::c_char = if ((format) == (std_chars_format_scientific)) {
-        ('e' as libc::c_char)
+    let mut letter: libc::c_char = if (format) == (std_chars_format_scientific) {
+        'e' as libc::c_char
     } else {
-        if ((format) == (std_chars_format_fixed)) {
-            ('f' as libc::c_char)
+        if (format) == (std_chars_format_fixed) {
+            'f' as libc::c_char
         } else {
-            ('g' as libc::c_char)
+            'g' as libc::c_char
         }
     };
     let mut size: i32 = __charconv_print_15(
@@ -1480,7 +1437,7 @@ pub unsafe fn __charconv_to_chars_27(
         0_usize,
         letter,
         precision,
-        (value as f64),
+        value as f64,
     );
     let mut text: *mut libc::c_char = Box::leak(
         (0..(((size) + (1)) as usize))
@@ -1490,10 +1447,10 @@ pub unsafe fn __charconv_to_chars_27(
     .as_mut_ptr();
     __charconv_print_15(
         text,
-        (((size) + (1)) as usize),
+        ((size) + (1)) as usize,
         letter,
         precision,
-        (value as f64),
+        value as f64,
     );
     std___charconv_output::put_2(LvalueRef::bind(&raw mut out), (text).cast_const());
     {
@@ -1561,7 +1518,7 @@ pub unsafe fn __charconv_skip_34(
     mut last: *const libc::c_char,
     mut word: *const libc::c_char,
 ) -> *const libc::c_char {
-    'loop_: while (((*word) as i32) != (('\0' as libc::c_char) as i32)) {
+    'loop_: while ((*word) as i32) != (('\0' as libc::c_char) as i32) {
         'for_body: {
             if ((first) == (last)) || ((((*first) as i32) | (32)) != ((*word) as i32)) {
                 return std::ptr::null();
@@ -1596,13 +1553,13 @@ pub unsafe fn __charconv_find_end_35(
         if !(nan).is_null() {
             if ((nan) != (last)) && (((*nan) as i32) == (('(' as libc::c_char) as i32)) {
                 p = nan.offset((1) as isize);
-                'loop_: while ((p) != (last)) {
+                'loop_: while (p) != (last) {
                     'for_body: {
-                        if (((*p) as i32) == ((')' as libc::c_char) as i32)) {
+                        if ((*p) as i32) == ((')' as libc::c_char) as i32) {
                             return p.offset((1) as isize);
                         }
                         if (((*p) as i32) != (('_' as libc::c_char) as i32))
-                            && ((__charconv_digit_7((*p), 36)) < (0))
+                            && ((__charconv_digit_7(*p, 36)) < (0))
                         {
                             break 'loop_;
                         }
@@ -1613,7 +1570,7 @@ pub unsafe fn __charconv_find_end_35(
             return nan;
         }
     }
-    let mut base: i32 = if ((format) == (std_chars_format_hex)) {
+    let mut base: i32 = if (format) == (std_chars_format_hex) {
         16
     } else {
         10
@@ -1621,11 +1578,11 @@ pub unsafe fn __charconv_find_end_35(
     let mut digits: i32 = 0;
     {
         let mut point: bool = false;
-        'loop_: while ((p) != (last)) {
+        'loop_: while (p) != (last) {
             'for_body: {
                 if (((*p) as i32) == (('.' as libc::c_char) as i32)) && (!(point)) {
                     point = true;
-                } else if ((__charconv_digit_7((*p), base)) >= (0)) {
+                } else if (__charconv_digit_7(*p, base)) >= (0) {
                     digits.prefix_inc();
                 } else {
                     break 'loop_;
@@ -1634,23 +1591,23 @@ pub unsafe fn __charconv_find_end_35(
             p.prefix_inc();
         }
     }
-    if ((digits) == (0)) {
+    if (digits) == (0) {
         return first;
     }
-    if ((format) == (std_chars_format_fixed)) {
+    if (format) == (std_chars_format_fixed) {
         return p;
     }
-    let mut end: *const libc::c_char = if ((format) == (std_chars_format_scientific)) {
+    let mut end: *const libc::c_char = if (format) == (std_chars_format_scientific) {
         first
     } else {
         p
     };
     if ((p) != (last))
         && ((((*p) as i32) | (32))
-            == ((if ((base) == (16)) {
-                ('p' as libc::c_char)
+            == ((if (base) == (16) {
+                'p' as libc::c_char
             } else {
-                ('e' as libc::c_char)
+                'e' as libc::c_char
             }) as i32))
     {
         p.prefix_inc();
@@ -1678,9 +1635,9 @@ pub unsafe fn __charconv_from_chars_36(
     value: LvalueRef<f64>,
     mut format: std_chars_format,
 ) -> std_from_chars_result {
-    let value = (value.as_ptr() as *mut f64);
+    let value = value.as_ptr() as *mut f64;
     let mut end: *const libc::c_char = __charconv_find_end_35(first, last, format);
-    if ((end) == (first)) {
+    if (end) == (first) {
         return std_from_chars_result {
             ptr: first,
             ec: std_errc_invalid_argument,
@@ -1696,18 +1653,18 @@ pub unsafe fn __charconv_from_chars_36(
     .as_mut_ptr();
     let mut size: i32 = 0;
     let mut p: *const libc::c_char = first;
-    if (((*p) as i32) == (('-' as libc::c_char) as i32)) {
-        (*text.offset((size.postfix_inc()) as isize)) = (*p.postfix_inc());
+    if ((*p) as i32) == (('-' as libc::c_char) as i32) {
+        (*text.offset((size.postfix_inc()) as isize)) = *p.postfix_inc();
     }
-    if ((format) == (std_chars_format_hex)) {
-        (*text.offset((size.postfix_inc()) as isize)) = ('0' as libc::c_char);
-        (*text.offset((size.postfix_inc()) as isize)) = ('x' as libc::c_char);
+    if (format) == (std_chars_format_hex) {
+        (*text.offset((size.postfix_inc()) as isize)) = '0' as libc::c_char;
+        (*text.offset((size.postfix_inc()) as isize)) = 'x' as libc::c_char;
     }
-    'loop_: while ((p) != (end)) {
-        (*text.offset((size.postfix_inc()) as isize)) = (*p.postfix_inc());
+    'loop_: while (p) != (end) {
+        (*text.offset((size.postfix_inc()) as isize)) = *p.postfix_inc();
     }
-    (*text.offset((size) as isize)) = ('\0' as libc::c_char);
-    let mut saved: i32 = (*libcc2rs::cpp2rust_errno_unsafe());
+    (*text.offset((size) as isize)) = '\0' as libc::c_char;
+    let mut saved: i32 = *libcc2rs::cpp2rust_errno_unsafe();
     (*libcc2rs::cpp2rust_errno_unsafe()) = 0;
     let mut result: f64 = __charconv_parse_14((text).cast_const(), std::ptr::null_mut(), 0_f64);
     let mut out_of_range: bool = ((*libcc2rs::cpp2rust_errno_unsafe()) == (libc::ERANGE))
@@ -1741,111 +1698,111 @@ pub unsafe fn from_chars_37(
     value: LvalueRef<f64>,
     mut format: std_chars_format,
 ) -> std_from_chars_result {
-    let value = (value.as_ptr() as *mut f64);
+    let value = value.as_ptr() as *mut f64;
     return __charconv_from_chars_36(first, last, LvalueRef::bind(value), format);
 }
 pub unsafe fn i_38(mut v: i32, mut b: i32) {
-    let mut s: [libc::c_char; 80] = [(0 as libc::c_char); 80];
-    let mut r: std_to_chars_result = ({
+    let mut s: [libc::c_char; 80] = [0 as libc::c_char; 80];
+    let mut r: std_to_chars_result = {
         let _first: *mut libc::c_char = s.as_mut_ptr();
         let _last: *mut libc::c_char = s.as_mut_ptr().offset((80) as isize);
         to_chars_2(_first, _last, v, b)
-    });
+    };
     libc::printf(
         c"%.*s ".as_ptr() as *const libc::c_char,
-        ((((r.ptr as usize)
+        (((r.ptr as usize)
             .wrapping_sub(s.as_mut_ptr() as usize)
             .cast_signed()
-            / ::std::mem::size_of::<libc::c_char>().cast_signed()) as i64) as i32),
-        (s.as_mut_ptr()),
+            / ::std::mem::size_of::<libc::c_char>().cast_signed()) as i64) as i32,
+        s.as_mut_ptr(),
     );
 }
 pub unsafe fn i_39(mut v: i64, mut b: i32) {
-    let mut s: [libc::c_char; 80] = [(0 as libc::c_char); 80];
-    let mut r: std_to_chars_result = ({
+    let mut s: [libc::c_char; 80] = [0 as libc::c_char; 80];
+    let mut r: std_to_chars_result = {
         let _first: *mut libc::c_char = s.as_mut_ptr();
         let _last: *mut libc::c_char = s.as_mut_ptr().offset((80) as isize);
         to_chars_3(_first, _last, v, b)
-    });
+    };
     libc::printf(
         c"%.*s ".as_ptr() as *const libc::c_char,
-        ((((r.ptr as usize)
+        (((r.ptr as usize)
             .wrapping_sub(s.as_mut_ptr() as usize)
             .cast_signed()
-            / ::std::mem::size_of::<libc::c_char>().cast_signed()) as i64) as i32),
-        (s.as_mut_ptr()),
+            / ::std::mem::size_of::<libc::c_char>().cast_signed()) as i64) as i32,
+        s.as_mut_ptr(),
     );
 }
 pub unsafe fn i_40(mut v: u64, mut b: i32) {
-    let mut s: [libc::c_char; 80] = [(0 as libc::c_char); 80];
-    let mut r: std_to_chars_result = ({
+    let mut s: [libc::c_char; 80] = [0 as libc::c_char; 80];
+    let mut r: std_to_chars_result = {
         let _first: *mut libc::c_char = s.as_mut_ptr();
         let _last: *mut libc::c_char = s.as_mut_ptr().offset((80) as isize);
         to_chars_4(_first, _last, v, b)
-    });
+    };
     libc::printf(
         c"%.*s ".as_ptr() as *const libc::c_char,
-        ((((r.ptr as usize)
+        (((r.ptr as usize)
             .wrapping_sub(s.as_mut_ptr() as usize)
             .cast_signed()
-            / ::std::mem::size_of::<libc::c_char>().cast_signed()) as i64) as i32),
-        (s.as_mut_ptr()),
+            / ::std::mem::size_of::<libc::c_char>().cast_signed()) as i64) as i32,
+        s.as_mut_ptr(),
     );
 }
 pub unsafe fn i_41(mut v: i16, mut b: i32) {
-    let mut s: [libc::c_char; 80] = [(0 as libc::c_char); 80];
-    let mut r: std_to_chars_result = ({
+    let mut s: [libc::c_char; 80] = [0 as libc::c_char; 80];
+    let mut r: std_to_chars_result = {
         let _first: *mut libc::c_char = s.as_mut_ptr();
         let _last: *mut libc::c_char = s.as_mut_ptr().offset((80) as isize);
         to_chars_5(_first, _last, v, b)
-    });
+    };
     libc::printf(
         c"%.*s ".as_ptr() as *const libc::c_char,
-        ((((r.ptr as usize)
+        (((r.ptr as usize)
             .wrapping_sub(s.as_mut_ptr() as usize)
             .cast_signed()
-            / ::std::mem::size_of::<libc::c_char>().cast_signed()) as i64) as i32),
-        (s.as_mut_ptr()),
+            / ::std::mem::size_of::<libc::c_char>().cast_signed()) as i64) as i32,
+        s.as_mut_ptr(),
     );
 }
 pub unsafe fn i_42(mut v: libc::c_char, mut b: i32) {
-    let mut s: [libc::c_char; 80] = [(0 as libc::c_char); 80];
-    let mut r: std_to_chars_result = ({
+    let mut s: [libc::c_char; 80] = [0 as libc::c_char; 80];
+    let mut r: std_to_chars_result = {
         let _first: *mut libc::c_char = s.as_mut_ptr();
         let _last: *mut libc::c_char = s.as_mut_ptr().offset((80) as isize);
         to_chars_6(_first, _last, v, b)
-    });
+    };
     libc::printf(
         c"%.*s ".as_ptr() as *const libc::c_char,
-        ((((r.ptr as usize)
+        (((r.ptr as usize)
             .wrapping_sub(s.as_mut_ptr() as usize)
             .cast_signed()
-            / ::std::mem::size_of::<libc::c_char>().cast_signed()) as i64) as i32),
-        (s.as_mut_ptr()),
+            / ::std::mem::size_of::<libc::c_char>().cast_signed()) as i64) as i32,
+        s.as_mut_ptr(),
     );
 }
 pub unsafe fn f_43(mut v: f64) {
-    let mut s: [libc::c_char; 500] = [(0 as libc::c_char); 500];
-    let mut r: std_to_chars_result = ({
+    let mut s: [libc::c_char; 500] = [0 as libc::c_char; 500];
+    let mut r: std_to_chars_result = {
         let _first: *mut libc::c_char = s.as_mut_ptr();
         let _last: *mut libc::c_char = s.as_mut_ptr().offset((500) as isize);
         to_chars_31(_first, _last, v)
-    });
-    (*r.ptr) = (0 as libc::c_char);
-    libc::printf(c"%s ".as_ptr() as *const libc::c_char, (s.as_mut_ptr()));
+    };
+    (*r.ptr) = 0 as libc::c_char;
+    libc::printf(c"%s ".as_ptr() as *const libc::c_char, s.as_mut_ptr());
     {
         temporary!(__tmp_1: [ std_chars_format ; 4] = ZeroInitialization::zero_init());
         temporary!(__tmp_0: CxxInitializerList<std_chars_format> = ZeroInitialization::zero_init());
         let __range1: *mut CxxInitializerList<std_chars_format> = temporary!(
             __tmp_0 = CxxInitializerList::new(
-                (temporary!(
+                temporary!(
                     __tmp_1 = [
                         std_chars_format_scientific,
                         std_chars_format_fixed,
                         std_chars_format_general,
                         std_chars_format_hex,
                     ]
-                ) as *const std_chars_format),
+                ) as *const std_chars_format,
                 4
             )
         );
@@ -1855,47 +1812,47 @@ pub unsafe fn f_43(mut v: f64) {
             (&mut __begin1).bind_lvalue(),
             (&mut __end1).bind_lvalue_const(),
         ) {
-            let mut m: std_chars_format = (*__begin1);
-            r = ({
+            let mut m: std_chars_format = *__begin1;
+            r = {
                 let _first: *mut libc::c_char = s.as_mut_ptr();
                 let _last: *mut libc::c_char = s.as_mut_ptr().offset((500) as isize);
                 to_chars_32(_first, _last, v, m)
-            });
-            (*r.ptr) = (0 as libc::c_char);
-            libc::printf(c"%s ".as_ptr() as *const libc::c_char, (s.as_mut_ptr()));
-            r = ({
+            };
+            (*r.ptr) = 0 as libc::c_char;
+            libc::printf(c"%s ".as_ptr() as *const libc::c_char, s.as_mut_ptr());
+            r = {
                 let _first: *mut libc::c_char = s.as_mut_ptr();
                 let _last: *mut libc::c_char = s.as_mut_ptr().offset((500) as isize);
                 to_chars_33(_first, _last, v, m, 3)
-            });
-            (*r.ptr) = (0 as libc::c_char);
-            libc::printf(c"%s ".as_ptr() as *const libc::c_char, (s.as_mut_ptr()));
+            };
+            (*r.ptr) = 0 as libc::c_char;
+            libc::printf(c"%s ".as_ptr() as *const libc::c_char, s.as_mut_ptr());
         }
     }
-    libc::puts((c"".as_ptr()));
+    libc::puts(c"".as_ptr());
 }
 pub unsafe fn f_44(mut v: f32) {
-    let mut s: [libc::c_char; 500] = [(0 as libc::c_char); 500];
-    let mut r: std_to_chars_result = ({
+    let mut s: [libc::c_char; 500] = [0 as libc::c_char; 500];
+    let mut r: std_to_chars_result = {
         let _first: *mut libc::c_char = s.as_mut_ptr();
         let _last: *mut libc::c_char = s.as_mut_ptr().offset((500) as isize);
         to_chars_28(_first, _last, v)
-    });
-    (*r.ptr) = (0 as libc::c_char);
-    libc::printf(c"%s ".as_ptr() as *const libc::c_char, (s.as_mut_ptr()));
+    };
+    (*r.ptr) = 0 as libc::c_char;
+    libc::printf(c"%s ".as_ptr() as *const libc::c_char, s.as_mut_ptr());
     {
         temporary!(__tmp_3: [ std_chars_format ; 4] = ZeroInitialization::zero_init());
         temporary!(__tmp_2: CxxInitializerList<std_chars_format> = ZeroInitialization::zero_init());
         let __range1: *mut CxxInitializerList<std_chars_format> = temporary!(
             __tmp_2 = CxxInitializerList::new(
-                (temporary!(
+                temporary!(
                     __tmp_3 = [
                         std_chars_format_scientific,
                         std_chars_format_fixed,
                         std_chars_format_general,
                         std_chars_format_hex,
                     ]
-                ) as *const std_chars_format),
+                ) as *const std_chars_format,
                 4
             )
         );
@@ -1905,113 +1862,113 @@ pub unsafe fn f_44(mut v: f32) {
             (&mut __begin1).bind_lvalue(),
             (&mut __end1).bind_lvalue_const(),
         ) {
-            let mut m: std_chars_format = (*__begin1);
-            r = ({
+            let mut m: std_chars_format = *__begin1;
+            r = {
                 let _first: *mut libc::c_char = s.as_mut_ptr();
                 let _last: *mut libc::c_char = s.as_mut_ptr().offset((500) as isize);
                 to_chars_29(_first, _last, v, m)
-            });
-            (*r.ptr) = (0 as libc::c_char);
-            libc::printf(c"%s ".as_ptr() as *const libc::c_char, (s.as_mut_ptr()));
-            r = ({
+            };
+            (*r.ptr) = 0 as libc::c_char;
+            libc::printf(c"%s ".as_ptr() as *const libc::c_char, s.as_mut_ptr());
+            r = {
                 let _first: *mut libc::c_char = s.as_mut_ptr();
                 let _last: *mut libc::c_char = s.as_mut_ptr().offset((500) as isize);
                 to_chars_30(_first, _last, v, m, 3)
-            });
-            (*r.ptr) = (0 as libc::c_char);
-            libc::printf(c"%s ".as_ptr() as *const libc::c_char, (s.as_mut_ptr()));
+            };
+            (*r.ptr) = 0 as libc::c_char;
+            libc::printf(c"%s ".as_ptr() as *const libc::c_char, s.as_mut_ptr());
         }
     }
-    libc::puts((c"".as_ptr()));
+    libc::puts(c"".as_ptr());
 }
 pub unsafe fn pi_45(mut t: *const libc::c_char, mut b: i32) {
     let mut v: i32 = 42;
-    let mut r: std_from_chars_result = ({
+    let mut r: std_from_chars_result = {
         let _first: *const libc::c_char = t;
-        let _last: *const libc::c_char = t.offset((libc::strlen((t))) as isize);
+        let _last: *const libc::c_char = t.offset((libc::strlen(t)) as isize);
         from_chars_8(_first, _last, LvalueRef::bind(&mut v), b)
-    });
+    };
     libc::printf(
         c"%lld,%d,%d ".as_ptr() as *const libc::c_char,
-        (v as i64),
-        ((((r.ptr as usize).wrapping_sub(t as usize).cast_signed()
-            / ::std::mem::size_of::<libc::c_char>().cast_signed()) as i64) as i32),
-        (r.ec as i32),
+        v as i64,
+        (((r.ptr as usize).wrapping_sub(t as usize).cast_signed()
+            / ::std::mem::size_of::<libc::c_char>().cast_signed()) as i64) as i32,
+        r.ec as i32,
     );
 }
 pub unsafe fn pi_46(mut t: *const libc::c_char, mut b: i32) {
     let mut v: u32 = 42_u32;
-    let mut r: std_from_chars_result = ({
+    let mut r: std_from_chars_result = {
         let _first: *const libc::c_char = t;
-        let _last: *const libc::c_char = t.offset((libc::strlen((t))) as isize);
+        let _last: *const libc::c_char = t.offset((libc::strlen(t)) as isize);
         from_chars_9(_first, _last, LvalueRef::bind(&mut v), b)
-    });
+    };
     libc::printf(
         c"%lld,%d,%d ".as_ptr() as *const libc::c_char,
-        (v as i64),
-        ((((r.ptr as usize).wrapping_sub(t as usize).cast_signed()
-            / ::std::mem::size_of::<libc::c_char>().cast_signed()) as i64) as i32),
-        (r.ec as i32),
+        v as i64,
+        (((r.ptr as usize).wrapping_sub(t as usize).cast_signed()
+            / ::std::mem::size_of::<libc::c_char>().cast_signed()) as i64) as i32,
+        r.ec as i32,
     );
 }
 pub unsafe fn pi_47(mut t: *const libc::c_char, mut b: i32) {
     let mut v: i8 = 42_i8;
-    let mut r: std_from_chars_result = ({
+    let mut r: std_from_chars_result = {
         let _first: *const libc::c_char = t;
-        let _last: *const libc::c_char = t.offset((libc::strlen((t))) as isize);
+        let _last: *const libc::c_char = t.offset((libc::strlen(t)) as isize);
         from_chars_10(_first, _last, LvalueRef::bind(&mut v), b)
-    });
+    };
     libc::printf(
         c"%lld,%d,%d ".as_ptr() as *const libc::c_char,
-        (v as i64),
-        ((((r.ptr as usize).wrapping_sub(t as usize).cast_signed()
-            / ::std::mem::size_of::<libc::c_char>().cast_signed()) as i64) as i32),
-        (r.ec as i32),
+        v as i64,
+        (((r.ptr as usize).wrapping_sub(t as usize).cast_signed()
+            / ::std::mem::size_of::<libc::c_char>().cast_signed()) as i64) as i32,
+        r.ec as i32,
     );
 }
 pub unsafe fn pi_48(mut t: *const libc::c_char, mut b: i32) {
     let mut v: u8 = 42_u8;
-    let mut r: std_from_chars_result = ({
+    let mut r: std_from_chars_result = {
         let _first: *const libc::c_char = t;
-        let _last: *const libc::c_char = t.offset((libc::strlen((t))) as isize);
+        let _last: *const libc::c_char = t.offset((libc::strlen(t)) as isize);
         from_chars_11(_first, _last, LvalueRef::bind(&mut v), b)
-    });
+    };
     libc::printf(
         c"%lld,%d,%d ".as_ptr() as *const libc::c_char,
-        (v as i64),
-        ((((r.ptr as usize).wrapping_sub(t as usize).cast_signed()
-            / ::std::mem::size_of::<libc::c_char>().cast_signed()) as i64) as i32),
-        (r.ec as i32),
+        v as i64,
+        (((r.ptr as usize).wrapping_sub(t as usize).cast_signed()
+            / ::std::mem::size_of::<libc::c_char>().cast_signed()) as i64) as i32,
+        r.ec as i32,
     );
 }
 pub unsafe fn pi_49(mut t: *const libc::c_char, mut b: i32) {
     let mut v: i64 = 42_i64;
-    let mut r: std_from_chars_result = ({
+    let mut r: std_from_chars_result = {
         let _first: *const libc::c_char = t;
-        let _last: *const libc::c_char = t.offset((libc::strlen((t))) as isize);
+        let _last: *const libc::c_char = t.offset((libc::strlen(t)) as isize);
         from_chars_12(_first, _last, LvalueRef::bind(&mut v), b)
-    });
+    };
     libc::printf(
         c"%lld,%d,%d ".as_ptr() as *const libc::c_char,
-        (v as i64),
-        ((((r.ptr as usize).wrapping_sub(t as usize).cast_signed()
-            / ::std::mem::size_of::<libc::c_char>().cast_signed()) as i64) as i32),
-        (r.ec as i32),
+        v as i64,
+        (((r.ptr as usize).wrapping_sub(t as usize).cast_signed()
+            / ::std::mem::size_of::<libc::c_char>().cast_signed()) as i64) as i32,
+        r.ec as i32,
     );
 }
 pub unsafe fn pf_50(mut t: *const libc::c_char, mut m: std_chars_format) {
     let mut v: f64 = 42_f64;
-    let mut r: std_from_chars_result = ({
+    let mut r: std_from_chars_result = {
         let _first: *const libc::c_char = t;
-        let _last: *const libc::c_char = t.offset((libc::strlen((t))) as isize);
+        let _last: *const libc::c_char = t.offset((libc::strlen(t)) as isize);
         from_chars_37(_first, _last, LvalueRef::bind(&mut v), m)
-    });
+    };
     libc::printf(
         c"%g,%d,%d ".as_ptr() as *const libc::c_char,
-        (v),
-        ((((r.ptr as usize).wrapping_sub(t as usize).cast_signed()
-            / ::std::mem::size_of::<libc::c_char>().cast_signed()) as i64) as i32),
-        (r.ec as i32),
+        v,
+        (((r.ptr as usize).wrapping_sub(t as usize).cast_signed()
+            / ::std::mem::size_of::<libc::c_char>().cast_signed()) as i64) as i32,
+        r.ec as i32,
     );
 }
 pub fn main() {
@@ -2024,45 +1981,43 @@ unsafe fn main_0() -> i32 {
     i_38(0, 10);
     i_38(-123_i32, 10);
     i_38(255, 16);
-    i_38(((-2147483647_i32) - (1)), 10);
-    i_38(((-2147483647_i32) - (1)), 2);
-    i_39(((-9223372036854775807_i64) - (1_i64)), 10);
+    i_38((-2147483647_i32) - (1), 10);
+    i_38((-2147483647_i32) - (1), 2);
+    i_39((-9223372036854775807_i64) - (1_i64), 10);
     i_40(
-        (((9223372036854775807_u64).wrapping_mul((2_u64 as u64)) as u64)
-            .wrapping_add((1_u64 as u64))),
+        ((9223372036854775807_u64).wrapping_mul(2_u64 as u64) as u64).wrapping_add(1_u64 as u64),
         10,
     );
     i_40(
-        (((9223372036854775807_u64).wrapping_mul((2_u64 as u64)) as u64)
-            .wrapping_add((1_u64 as u64))),
+        ((9223372036854775807_u64).wrapping_mul(2_u64 as u64) as u64).wrapping_add(1_u64 as u64),
         36,
     );
-    i_41((-5_i32 as i16), 10);
-    i_42(('a' as libc::c_char), 10);
-    libc::puts((c"".as_ptr()));
-    let mut s: [libc::c_char; 3] = [(0 as libc::c_char); 3];
-    let mut r: std_to_chars_result = ({
+    i_41(-5_i32 as i16, 10);
+    i_42('a' as libc::c_char, 10);
+    libc::puts(c"".as_ptr());
+    let mut s: [libc::c_char; 3] = [0 as libc::c_char; 3];
+    let mut r: std_to_chars_result = {
         let _first: *mut libc::c_char = s.as_mut_ptr();
         let _last: *mut libc::c_char = s.as_mut_ptr().offset((3) as isize);
         to_chars_2(_first, _last, 1234, 10)
-    });
+    };
     libc::printf(
         c"%d %d\n".as_ptr() as *const libc::c_char,
-        (((r.ec) == (std_errc_value_too_large)) as i32),
-        (((r.ptr) == (s.as_mut_ptr().offset((3) as isize))) as i32),
+        ((r.ec) == (std_errc_value_too_large)) as i32,
+        ((r.ptr) == (s.as_mut_ptr().offset((3) as isize))) as i32,
     );
     {
         temporary!(__tmp_5: [ f64 ; 26] = ZeroInitialization::zero_init());
         temporary!(__tmp_4: CxxInitializerList<f64> = ZeroInitialization::zero_init());
         let __range1: *mut CxxInitializerList<f64> = temporary!(
             __tmp_4 = CxxInitializerList::new(
-                (temporary!(
+                temporary!(
                     __tmp_5 = [
                         0_f64,
                         -0_f64,
                         1_f64,
                         0.1_f64,
-                        ((1_f64) / (3_f64)),
+                        (1_f64) / (3_f64),
                         3.14159_f64,
                         1e+22_f64,
                         1e+21_f64,
@@ -2078,14 +2033,14 @@ unsafe fn main_0() -> i32 {
                         2.2250738585072014e-308_f64,
                         1.7976931348623157e+308_f64,
                         5.684341886080802e-14_f64,
-                        ((f32::INFINITY) as f64),
+                        (f32::INFINITY) as f64,
                         -((f32::INFINITY) as f64),
-                        ((f32::NAN) as f64),
+                        (f32::NAN) as f64,
                         9007199254740992_f64,
                         0.5_f64,
                         1.5e+300_f64,
                     ]
-                ) as *const f64),
+                ) as *const f64,
                 26
             )
         );
@@ -2095,7 +2050,7 @@ unsafe fn main_0() -> i32 {
             (&mut __begin1).bind_lvalue(),
             (&mut __end1).bind_lvalue_const(),
         ) {
-            let mut d: f64 = (*__begin1);
+            let mut d: f64 = *__begin1;
             f_43(d);
         }
     }
@@ -2104,7 +2059,7 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_6: CxxInitializerList<f32> = ZeroInitialization::zero_init());
         let __range1: *mut CxxInitializerList<f32> = temporary!(
             __tmp_6 = CxxInitializerList::new(
-                (temporary!(
+                temporary!(
                     __tmp_7 = [
                         0.1_f32,
                         16777216_f32,
@@ -2114,7 +2069,7 @@ unsafe fn main_0() -> i32 {
                         1e+10_f32,
                         7_f32,
                     ]
-                ) as *const f32),
+                ) as *const f32,
                 7
             )
         );
@@ -2124,7 +2079,7 @@ unsafe fn main_0() -> i32 {
             (&mut __begin1).bind_lvalue(),
             (&mut __end1).bind_lvalue_const(),
         ) {
-            let mut x: f32 = (*__begin1);
+            let mut x: f32 = *__begin1;
             f_44(x);
         }
     }
@@ -2141,7 +2096,7 @@ unsafe fn main_0() -> i32 {
     pi_48(c"255".as_ptr(), 10);
     pi_49(c"-9223372036854775808".as_ptr(), 10);
     pi_45(c"102".as_ptr(), 2);
-    libc::puts((c"".as_ptr()));
+    libc::puts(c"".as_ptr());
     pf_50(c"1.5".as_ptr(), std_chars_format_general);
     pf_50(c"1.5e3x".as_ptr(), std_chars_format_general);
     pf_50(c"-2.5e".as_ptr(), std_chars_format_general);
@@ -2158,7 +2113,7 @@ unsafe fn main_0() -> i32 {
     pf_50(c"1.5".as_ptr(), std_chars_format_scientific);
     pf_50(c"0x10".as_ptr(), std_chars_format_general);
     pf_50(c" 1".as_ptr(), std_chars_format_general);
-    libc::puts((c"".as_ptr()));
+    libc::puts(c"".as_ptr());
     0
 }
 pub unsafe fn __cpp2rust_init_globals() {}

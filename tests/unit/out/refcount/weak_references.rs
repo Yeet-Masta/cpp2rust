@@ -7,7 +7,7 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 pub fn real_target_0(mut x: i32) -> i32 {
-    return (x + 100);
+    return x + 100;
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -21,34 +21,34 @@ pub struct P {
     pub b: i32,
 }
 pub fn impl2_2(mut a: i32, mut b: f64) -> i32 {
-    return (a + (b as i32));
+    return a + (b as i32);
 }
 pub fn add_3(mut a: i32, mut b: i32) -> i32 {
-    return (a + b);
+    return a + b;
 }
 pub fn pick_4() -> FnPtr<fn(i32, i32) -> i32> {
     return FnPtr::<fn(i32, i32) -> i32>::new(add_3);
 }
 pub fn doit_5(mut a: i32, mut b: i32) -> i32 {
-    return ({ ({ pick_4() }).call(a, b) });
+    return { ({ pick_4() }).call(a, b) };
 }
 pub fn ver_6(s: LvalueRef<Const<Vec<i8>>>, mut n: i32) -> i32 {
     let s = s.const_cast();
     if ((::std::arch::is_x86_feature_detected!("sse4.2")) as bool)
         && ((::std::arch::is_x86_feature_detected!("popcnt")) as bool)
     {
-        return ({ ver_sse4_2_popcnt_7(LvalueRef::bind((s).clone()), n) });
+        return { ver_sse4_2_popcnt_7(LvalueRef::bind((s).clone()), n) };
     }
     {
-        return ((((*s.upgrade().deref()).len() - 1).wrapping_mul((n as usize))) as i32);
+        return (((*s.upgrade().deref()).len() - 1).wrapping_mul(n as usize)) as i32;
     }
     panic!("ub: non-void function does not return a value")
 }
 pub fn ver_sse4_2_popcnt_7(s: LvalueRef<Const<Vec<i8>>>, mut n: i32) -> i32 {
     let s = s.const_cast();
-    return (((((7_u32).count_ones() as i32 - 3) as usize)
-        .wrapping_add(((*s.upgrade().deref()).len() - 1).wrapping_mul((n as usize))))
-        as i32);
+    return ((((7_u32).count_ones() as i32 - 3) as usize)
+        .wrapping_add(((*s.upgrade().deref()).len() - 1).wrapping_mul(n as usize)))
+        as i32;
 }
 libcc2rs::shared_static!(
     pub static table_8: Value<Box<[FnPtr<fn(i32, i32) -> i32>]>> =
@@ -81,7 +81,7 @@ fn main_0() -> i32 {
                 .count()
         );
     }
-    printf!(b"%d\n", ({ real_target_0(1,) }));
+    printf!(b"%d\n", { real_target_0(1,) });
     printf!(
         b"%d\n",
         if !(Ptr::<P>::null()).is_null() {
@@ -92,53 +92,47 @@ fn main_0() -> i32 {
     );
     printf!(
         b"%d %d %d\n",
-        ({ impl2_2(1, 2.5_f64,) }),
-        ({ doit_5(3, 4,) }),
-        ({
+        { impl2_2(1, 2.5_f64,) },
+        { doit_5(3, 4,) },
+        {
             ({
                 let __idx0 = (0) as usize;
                 table_8.with(|rc| rc.borrow()[__idx0].clone())
             })
             .call(5, 6)
-        })
+        }
     );
     {
         temporary!(__tmp_0: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        printf!(
-            b"%d\n",
-            ({
-                temporary!(
-                    __tmp_0 = Rc::new(RefCell::new({
-                        let mut __bytes = (Ptr::<i8>::from_string_literal(b"abc")).to_c_bytes();
-                        __bytes.push(0);
-                        __bytes
-                    }))
-                );
-                ver_6(LvalueRef::bind(__tmp_0.as_pointer()), 4)
-            })
-        )
+        printf!(b"%d\n", {
+            temporary!(
+                __tmp_0 = Rc::new(RefCell::new({
+                    let mut __bytes = (Ptr::<i8>::from_string_literal(b"abc")).to_c_bytes();
+                    __bytes.push(0);
+                    __bytes
+                }))
+            );
+            ver_6(LvalueRef::bind(__tmp_0.as_pointer()), 4)
+        })
     };
     let mut q: FnPtr<fn(LvalueRef<Const<Vec<i8>>>, i32) -> i32> =
         FnPtr::<fn(LvalueRef<Const<Vec<i8>>>, i32) -> i32>::new(ver_6);
     {
         temporary!(__tmp_1: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        printf!(
-            b"%d\n",
-            ({
-                temporary!(
-                    __tmp_1 = Rc::new(RefCell::new({
-                        let mut __bytes = (Ptr::<i8>::from_string_literal(b"ab")).to_c_bytes();
-                        __bytes.push(0);
-                        __bytes
-                    }))
-                );
-                q.call(LvalueRef::bind(__tmp_1.as_pointer()), 2)
-            })
-        )
+        printf!(b"%d\n", {
+            temporary!(
+                __tmp_1 = Rc::new(RefCell::new({
+                    let mut __bytes = (Ptr::<i8>::from_string_literal(b"ab")).to_c_bytes();
+                    __bytes.push(0);
+                    __bytes
+                }))
+            );
+            q.call(LvalueRef::bind(__tmp_1.as_pointer()), 2)
+        })
     };
     printf!(
         b"%d\n",
-        (((((::std::arch::is_x86_feature_detected!("sse2")) as bool) as i32) != 0) as i32)
+        ((((::std::arch::is_x86_feature_detected!("sse2")) as bool) as i32) != 0) as i32
     );
     0
 }

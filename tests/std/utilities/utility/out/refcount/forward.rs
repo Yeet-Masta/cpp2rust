@@ -9,8 +9,8 @@ use std::rc::{Rc, Weak};
 pub fn test_0() {
     let mut source: i32 = 1;
     let mut target: i32 = source;
-    assert!((target == 1));
-    assert!((source == 1));
+    assert!(target == 1);
+    assert!(source == 1);
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -27,31 +27,31 @@ pub fn test_1() {
     let mut source: p9_move_trivially_copyable_Point =
         p9_move_trivially_copyable_Point { x: 1, y: 2 };
     let mut target: p9_move_trivially_copyable_Point = source;
-    assert!(((target.x == 1) && (target.y == 2)));
-    assert!(((source.x == 1) && (source.y == 2)));
+    assert!((target.x == 1) && (target.y == 2));
+    assert!((source.x == 1) && (source.y == 2));
     let mut assigned: p9_move_trivially_copyable_Point =
         p9_move_trivially_copyable_Point { x: 0, y: 0 };
     let mut other: p9_move_trivially_copyable_Point =
         p9_move_trivially_copyable_Point { x: 3, y: 4 };
     assigned = other;
-    assert!(((assigned.x == 3) && (assigned.y == 4)));
-    assert!(((other.x == 3) && (other.y == 4)));
+    assert!((assigned.x == 3) && (assigned.y == 4));
+    assert!((other.x == 3) && (other.y == 4));
     object!(
         mut points,
-        (CxxVector<p9_move_trivially_copyable_Point>),
-        |points| CxxVector::construct((points), ())
+        CxxVector<p9_move_trivially_copyable_Point>,
+        |points| CxxVector::construct(points, ())
     );
     let element: Value<p9_move_trivially_copyable_Point> =
         Rc::new(RefCell::new(p9_move_trivially_copyable_Point {
             x: 5,
             y: 6,
         }));
-    CxxVector::push_back((&mut points), ({ (*element.borrow()) }));
+    CxxVector::push_back(&mut points, { *element.borrow() });
     assert!(
-        ((field!((points).element((0_usize)), x).read() == 5)
-            && (field!((points).element((0_usize)), y).read() == 6))
+        (field!((points).element(0_usize), x).read() == 5)
+            && (field!((points).element(0_usize), y).read() == 6)
     );
-    assert!((({ (*element.borrow()).x } == 5) && ({ (*element.borrow()).y } == 6)));
+    assert!(({ (*element.borrow()).x } == 5) && ({ (*element.borrow()).y } == 6));
 }
 #[derive(TypeTraits, CppRecord, Destructible, TriviallyDestructible)]
 #[byte_size(4)]
@@ -75,24 +75,30 @@ pub fn test_2() {
         target,
         p10_move_constructor_A::constructor_2(RvalueRef::bind(source.as_pointer()))
     );
-    assert!(({ (*target.borrow()).value } == 1));
-    assert!(({ (*source.borrow()).value } == 0));
-    object!(mut values, (CxxVector<p10_move_constructor_A>), |values| {
-        CxxVector::construct((values), ())
+    assert!({ (*target.borrow()).value } == 1);
+    assert!({ (*source.borrow()).value } == 0);
+    object!(mut values, CxxVector<p10_move_constructor_A>, |values| {
+        CxxVector::construct(values, ())
     });
     object!(element, p10_move_constructor_A::constructor_1(2));
-    CxxVector::push_back((&mut values), (element.as_pointer()).bind_rvalue());
-    assert!((field!((values).element((0_usize)), value).read() == 2));
-    assert!(({ (*element.borrow()).value } == 0));
+    CxxVector::push_back(&mut values, (element.as_pointer()).bind_rvalue());
+    assert!(field!((values).element(0_usize), value).read() == 2);
+    assert!({ (*element.borrow()).value } == 0);
 }
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    ({ test_0() });
-    ({ test_1() });
-    ({ test_2() });
+    {
+        test_0()
+    };
+    {
+        test_1()
+    };
+    {
+        test_2()
+    };
     return 0;
 }
 impl Constructor<(RvalueRef<Self>,)> for p9_move_trivially_copyable_Point {

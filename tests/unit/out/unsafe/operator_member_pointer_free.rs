@@ -25,12 +25,12 @@ pub struct S {
     pub inner: Inner,
 }
 pub unsafe fn operator_deref_0(s: LvalueRef<S>) -> LvalueRef<Inner> {
-    let s = (s.as_ptr() as *mut S);
+    let s = s.as_ptr() as *mut S;
     return LvalueRef::bind(&mut (*s).inner);
 }
 pub unsafe fn operator_addr_1(s: LvalueRef<S>) -> *mut i32 {
-    let s = (s.as_ptr() as *mut S);
-    return (&mut (*s).data[(0) as usize] as *mut i32);
+    let s = s.as_ptr() as *mut S;
+    return &mut (*s).data[(0) as usize] as *mut i32;
 }
 pub fn main() {
     unsafe {
@@ -44,13 +44,13 @@ unsafe fn main_0() -> i32 {
         inner: Inner { x: 9 },
     };
     assert!(
-        (((*(({
+        ((*(({
             let _s: *mut S = &mut s;
             operator_deref_0(LvalueRef::bind(_s))
         })
         .as_ptr() as *mut Inner))
             .x)
-            == (9))
+            == (9)
     );
     (*(({
         let _s: *mut S = &mut s;
@@ -58,14 +58,14 @@ unsafe fn main_0() -> i32 {
     })
     .as_ptr() as *mut Inner))
         .x = 10;
-    assert!(((s.inner.x) == (10)));
-    let mut p: *mut i32 = ({
+    assert!((s.inner.x) == (10));
+    let mut p: *mut i32 = {
         let _s: *mut S = &mut s;
         operator_addr_1(LvalueRef::bind(_s))
-    });
-    assert!(((*p) == (1)));
+    };
+    assert!((*p) == (1));
     (*p) = 5;
-    assert!(((s.data[(0) as usize]) == (5)));
+    assert!((s.data[(0) as usize]) == (5));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

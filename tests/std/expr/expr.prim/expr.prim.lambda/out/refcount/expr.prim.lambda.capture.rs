@@ -20,26 +20,30 @@ pub fn test_0() {
                     });
                 }
             )));
-            ({ (*increment.borrow()).call() });
-            ({ (*increment.borrow()).call() });
-            return (*n.borrow());
+            {
+                (*increment.borrow()).call()
+            };
+            {
+                (*increment.borrow()).call()
+            };
+            return *n.borrow();
         })));
-    assert!(
+    assert!({
         ({
-            (({
-                (*increment_twice.borrow())
-                    .spec::<fn(i32) -> i32>(0)
-                    .call(3)
-            }) == 5)
-        })
-    );
+            (*increment_twice.borrow())
+                .spec::<fn(i32) -> i32>(0)
+                .call(3)
+        }) == 5
+    });
 }
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    ({ test_0() });
+    {
+        test_0()
+    };
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

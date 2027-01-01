@@ -14,7 +14,7 @@ pub fn __cpp2rust_invoke_memfun_ref_0(
     let f = f.const_cast();
     let object = object.as_pointer();
     let args = args.as_pointer();
-    return ({ (f.read()).call(LvalueRef::bind((object).clone()), (args.read())) });
+    return { (f.read()).call(LvalueRef::bind((object).clone()), args.read()) };
 }
 pub fn __cpp2rust_invoke_memfun_ref_1(
     f: LvalueRef<MemberFunctionPointer<FnPtr<fn(LvalueRef<Base>, i32) -> i32>>>,
@@ -24,7 +24,7 @@ pub fn __cpp2rust_invoke_memfun_ref_1(
     let f = f.as_pointer();
     let object = object.as_pointer();
     let args = args.as_pointer();
-    return ({ (f.read()).call(LvalueRef::bind((object).clone()), (args.read())) });
+    return { (f.read()).call(LvalueRef::bind((object).clone()), args.read()) };
 }
 pub fn __cpp2rust_invoke_memfun_deref_2(
     f: LvalueRef<MemberFunctionPointer<FnPtr<fn(LvalueRef<Base>, i32) -> i32>>>,
@@ -34,12 +34,12 @@ pub fn __cpp2rust_invoke_memfun_deref_2(
     let f = f.as_pointer();
     let object = object.as_pointer();
     let args = args.as_pointer();
-    return ({
+    return {
         (f.read()).call(
-            LvalueRef::bind(field_ptr!((object.read()), __base_1)),
-            (args.read()),
+            LvalueRef::bind(field_ptr!(object.read(), __base_1)),
+            args.read(),
         )
-    });
+    };
 }
 pub fn __cpp2rust_invoke_memobj_ref_3(
     f: RvalueRef<DataMemberPointer>,
@@ -47,7 +47,7 @@ pub fn __cpp2rust_invoke_memobj_ref_3(
 ) -> LvalueRef<i32> {
     let f = f.as_pointer();
     let object = object.as_pointer();
-    return LvalueRef::bind((field_ptr!(object, __base_1)).member::<i32>((f.read())));
+    return LvalueRef::bind((field_ptr!(object, __base_1)).member::<i32>(f.read()));
 }
 pub fn __invoke_4(
     f: LvalueRef<Const<MemberFunctionPointer<FnPtr<fn(LvalueRef<Const<Base>>, i32) -> i32>>>>,
@@ -59,13 +59,13 @@ pub fn __invoke_4(
     let args_2 = args_2.as_pointer();
     {
         {
-            return ({
+            return {
                 __cpp2rust_invoke_memfun_ref_0(
                     LvalueRef::bind((f).clone()),
                     LvalueRef::bind((args_1).clone()),
                     RvalueRef::bind((args_2).clone()),
                 )
-            });
+            };
         }
     }
     panic!("ub: non-void function does not return a value")
@@ -80,13 +80,13 @@ pub fn __invoke_5(
     let args_2 = args_2.as_pointer();
     {
         {
-            return ({
+            return {
                 __cpp2rust_invoke_memfun_ref_1(
                     LvalueRef::bind((f).clone()),
                     LvalueRef::bind((args_1).clone()),
                     RvalueRef::bind((args_2).clone()),
                 )
-            });
+            };
         }
     }
     panic!("ub: non-void function does not return a value")
@@ -102,13 +102,13 @@ pub fn __invoke_6(
     {
         {
             {
-                return ({
+                return {
                     __cpp2rust_invoke_memfun_deref_2(
                         LvalueRef::bind((f).clone()),
                         LvalueRef::bind((args_1).clone()),
                         RvalueRef::bind((args_2).clone()),
                     )
-                });
+                };
             }
         }
     }
@@ -157,23 +157,22 @@ impl std_type_info {
     pub fn before(this: LvalueRef<Const<Self>>, other: LvalueRef<Const<std_type_info>>) -> bool {
         let this = this.const_cast();
         let other = other.const_cast();
-        return (({
+        return ({
             std_type_info::__compare(
                 LvalueRef::bind(this.clone()),
                 LvalueRef::bind((other).clone()),
             )
-        }) < 0);
+        }) < 0;
     }
     pub fn hash_code(this: LvalueRef<Const<Self>>) -> usize {
         let this = this.const_cast();
-        let mut hash: usize = (14695981039346656037_u64 as usize);
+        let mut hash: usize = 14695981039346656037_u64 as usize;
         {
             let mut c: Ptr<i8> = field!(this, name_).cloned();
-            'loop_: while (((c.read()) as i32) != 0) {
+            'loop_: while ((c.read()) as i32) != 0 {
                 'for_body: {
-                    hash = ((({ hash } ^ { (((c.read()) as u8) as usize) }) as u64)
-                        .wrapping_mul((1099511628211_u64 as u64))
-                        as usize);
+                    hash = (({ hash } ^ { ((c.read()) as u8) as usize }) as u64)
+                        .wrapping_mul(1099511628211_u64 as u64) as usize;
                 }
                 c.prefix_inc();
             }
@@ -186,12 +185,12 @@ impl std_type_info {
     ) -> bool {
         let this = this.const_cast();
         let other = other.const_cast();
-        return (({
+        return ({
             std_type_info::__compare(
                 LvalueRef::bind(this.clone()),
                 LvalueRef::bind((other).clone()),
             )
-        }) == 0);
+        }) == 0;
     }
     pub fn operator_ne(
         this: LvalueRef<Const<Self>>,
@@ -199,25 +198,24 @@ impl std_type_info {
     ) -> bool {
         let this = this.const_cast();
         let other = other.const_cast();
-        return (({
+        return ({
             std_type_info::__compare(
                 LvalueRef::bind(this.clone()),
                 LvalueRef::bind((other).clone()),
             )
-        }) != 0);
+        }) != 0;
     }
     fn __compare(this: LvalueRef<Const<Self>>, other: LvalueRef<Const<std_type_info>>) -> i32 {
         let this = this.const_cast();
         let other = other.const_cast();
         let mut a: Ptr<i8> = field!(this, name_).cloned();
         let mut b: Ptr<i8> = field!(other, name_).cloned();
-        'loop_: while (((a.read()) as i32) != 0)
-            && ({ ((a.read()) as i32) } == { ((b.read()) as i32) })
+        'loop_: while (((a.read()) as i32) != 0) && ({ (a.read()) as i32 } == { (b.read()) as i32 })
         {
             a.prefix_inc();
             b.prefix_inc();
         }
-        return ({ (((a.read()) as u8) as i32) } - { (((b.read()) as u8) as i32) });
+        return { ((a.read()) as u8) as i32 } - { ((b.read()) as u8) as i32 };
     }
 }
 impl std_function_int__Base_ref__int__ {
@@ -226,13 +224,11 @@ impl std_function_int__Base_ref__int__ {
         f: RvalueRef<MemberFunctionPointer<FnPtr<fn(LvalueRef<Base>, i32) -> i32>>>,
     ) {
         let f = f.as_pointer();
-        field!(this, callable_).write(
-            ({
-                std_function_int__Base_ref__int__::make_17_int__Base_ptr__int_(RvalueRef::bind(
-                    (f).clone(),
-                ))
-            }),
-        );
+        field!(this, callable_).write({
+            std_function_int__Base_ref__int__::make_17_int__Base_ptr__int_(RvalueRef::bind(
+                (f).clone(),
+            ))
+        });
     }
 }
 #[derive(TypeTraits)]
@@ -256,13 +252,13 @@ impl std_function_int__Base_ref__int__ {
         if (field!(this, callable_).cloned()).is_null() {
             std::process::abort();
         }
-        return ({
+        return {
             std___cpp2rust_callable_base_int__Base_ref__int_::call_virtual(
                 LvalueRef::bind(field!(this, callable_).cloned()),
                 LvalueRef::bind((args_0).clone()),
                 args_1,
             )
-        });
+        };
     }
     fn make_17_int__Base_ptr__int_(
         f: RvalueRef<MemberFunctionPointer<FnPtr<fn(LvalueRef<Base>, i32) -> i32>>>,
@@ -519,7 +515,7 @@ impl std___cpp2rust_callable_int__Base_ptr__int___int__Base_ref__int_ {
         field!(field!(this, __base), __vptr).write(VPtr::new(
             &std___cpp2rust_callable_int__Base_ptr__int___int__Base_ref__int_::__VTABLE_0,
         ));
-        field!(this, f_).write((f.read()));
+        field!(this, f_).write(f.read());
     }
     pub fn constructor_2(
         this: Ptr<Self>,
@@ -530,20 +526,20 @@ impl std___cpp2rust_callable_int__Base_ptr__int___int__Base_ref__int_ {
         field!(field!(this, __base), __vptr).write(VPtr::new(
             &std___cpp2rust_callable_int__Base_ptr__int___int__Base_ref__int_::__VTABLE_0,
         ));
-        field!(this, f_).write((f.read()));
+        field!(this, f_).write(f.read());
     }
     pub fn call(this: LvalueRef<Self>, args_0: LvalueRef<Base>, args_1: i32) -> i32 {
         let this = this.as_pointer();
         let args_0 = args_0.as_pointer();
         let args_1: Value<i32> = Rc::new(RefCell::new(args_1));
         {
-            return ({
+            return {
                 __invoke_5(
                     LvalueRef::bind(field_ptr!(this, f_)),
                     LvalueRef::bind((args_0).clone()),
                     RvalueRef::bind(args_1.as_pointer()),
                 )
-            });
+            };
         }
         panic!("ub: non-void function does not return a value")
     }
@@ -609,7 +605,7 @@ impl std___cpp2rust_tuple_elements_0__Derived_ptr__std___cpp2rust_placeholder_1_
             tag,
             LvalueRef::bind((rest).clone()),
         );
-        field!(this, element).write((first.read()));
+        field!(this, element).write(first.read());
     }
 }
 #[derive(TypeTraits)]
@@ -634,7 +630,7 @@ impl std___cpp2rust_tuple_elements_1__std___cpp2rust_placeholder_1__ {
     ) {
         let first = first.const_cast();
         field!(this, __base).write(<std___cpp2rust_tuple_elements_2_>::default());
-        field!(this, element).write((*first.upgrade().deref()));
+        field!(this, element).write(*first.upgrade().deref());
     }
 }
 #[derive(TypeTraits)]
@@ -757,7 +753,7 @@ impl std___cpp2rust_bind_int__Base_ptr__int___Derived_ptr__std___cpp2rust_placeh
         let f = f.as_pointer();
         let bound_2 = bound_2.as_pointer();
         let bound_3 = bound_3.const_cast();
-        field!(this, f_).write((f.read()));
+        field!(this, f_).write(f.read());
         std_tuple_Derived_ptr__std___cpp2rust_placeholder_1__::constructor_3_1(
             field_ptr!(this, bound_),
             RvalueRef::bind((bound_2).clone()),
@@ -784,9 +780,9 @@ impl std___cpp2rust_bind_int__Base_ptr__int___Derived_ptr__std___cpp2rust_placeh
     pub fn operator_call_2_int(this: LvalueRef<Self>, args: RvalueRef<i32>) -> i32 {
         let this = this.as_pointer();
         let args = args.as_pointer();
-        return ({
+        return {
             std___cpp2rust_bind_int__Base_ptr__int___Derived_ptr__std___cpp2rust_placeholder_1__::__call_4_0_1_int ( LvalueRef::bind(this.clone()) , <std___cpp2rust_indices_0__1_ >::default() , RvalueRef ::bind ( (args ).clone() ) , )
-        });
+        };
     }
     fn __call_4_0_1_int(
         this: LvalueRef<Self>,
@@ -795,7 +791,7 @@ impl std___cpp2rust_bind_int__Base_ptr__int___Derived_ptr__std___cpp2rust_placeh
     ) -> i32 {
         let this = this.as_pointer();
         let args = args.as_pointer();
-        return ({
+        return {
             __invoke_6(
                 LvalueRef::bind(field_ptr!(this, f_)),
                 LvalueRef::bind(
@@ -823,7 +819,7 @@ impl std___cpp2rust_bind_int__Base_ptr__int___Derived_ptr__std___cpp2rust_placeh
                     .as_pointer(),
                 ),
             )
-        });
+        };
     }
 }
 pub fn __cpp2rust_nth_argument_14(arg: RvalueRef<i32>) -> RvalueRef<i32> {
@@ -921,13 +917,13 @@ impl std___cpp2rust_mem_fn_int__Base_ptr__int__const_ {
         let this = this.const_cast();
         let args_0 = args_0.as_pointer();
         let args_1 = args_1.as_pointer();
-        return ({
+        return {
             __invoke_4(
                 LvalueRef::bind(field_ptr!(this, member_)),
                 LvalueRef::bind((args_0).clone()),
                 RvalueRef::bind((args_1).clone()),
             )
-        });
+        };
     }
 }
 pub fn mem_fn_16(
@@ -955,7 +951,7 @@ pub struct Other {
 impl Other {
     pub fn other(this: LvalueRef<Self>, mut x: i32) -> i32 {
         let this = this.as_pointer();
-        return (((x as i64) + field!(this, pad).read()) as i32);
+        return ((x as i64) + field!(this, pad).read()) as i32;
     }
     pub fn constructor_1(this: Ptr<Self>) {
         this.write(<Self as Default>::default());
@@ -1033,11 +1029,11 @@ impl Base {
 impl Base {
     pub fn v(this: LvalueRef<Self>, mut x: i32) -> i32 {
         let this = this.as_pointer();
-        return (x + field!(this, k).read());
+        return x + field!(this, k).read();
     }
     pub fn plain(this: LvalueRef<Const<Self>>, mut x: i32) -> i32 {
         let this = this.const_cast();
-        return (x * field!(this, k).read());
+        return x * field!(this, k).read();
     }
     pub fn constructor_2(this: Ptr<Self>, _a0: LvalueRef<Const<Base>>) {
         let _a0 = _a0.const_cast();
@@ -1142,7 +1138,7 @@ impl Derived {
 impl Derived {
     pub fn v(this: LvalueRef<Self>, mut x: i32) -> i32 {
         let this = this.as_pointer();
-        return (x - field!(field!(this, __base_1), k).read());
+        return x - field!(field!(this, __base_1), k).read();
     }
     pub fn own(this: LvalueRef<Self>) -> i32 {
         let this = this.as_pointer();
@@ -1209,16 +1205,16 @@ pub fn apply_17(
     mut x: i32,
 ) -> i32 {
     let b = b.as_pointer();
-    return ({ m.call(LvalueRef::bind((b).clone()), x) });
+    return { m.call(LvalueRef::bind((b).clone()), x) };
 }
 pub fn fixed_18(mut b: Ptr<Base>) -> i32 {
-    return ({ Base::v_virtual(LvalueRef::bind(b), 10) });
+    return { Base::v_virtual(LvalueRef::bind(b), 10) };
 }
 pub fn invoke_19(
     mut t: Ptr<Derived>,
     mut f: MemberFunctionPointer<FnPtr<fn(LvalueRef<Derived>) -> i32>>,
 ) -> i32 {
-    return ({ f.call(LvalueRef::bind(t)) });
+    return { f.call(LvalueRef::bind(t)) };
 }
 pub fn main() {
     __cpp2rust_init_globals();
@@ -1232,40 +1228,33 @@ fn main_0() -> i32 {
         MemberFunctionPointer::new(FnPtr::<fn(LvalueRef<Base>, i32) -> i32>::new(
             Base::v_virtual,
         ));
-    assert!(((!(m).is_null()) && (!((m).is_null()))));
+    assert!((!(m).is_null()) && (!((m).is_null())));
     printf!(
         b"%d %d\n",
-        ({ apply_17(LvalueRef::bind(b.as_pointer()), (m).clone(), 1,) }),
-        ({
+        { apply_17(LvalueRef::bind(b.as_pointer()), (m).clone(), 1,) },
+        {
             apply_17(
                 LvalueRef::bind(field_ptr!(d.as_pointer(), __base_1)),
                 (m).clone(),
                 1,
             )
-        })
+        }
     );
     let mut c: MemberFunctionPointer<FnPtr<fn(LvalueRef<Const<Base>>, i32) -> i32>> =
         MemberFunctionPointer::new(FnPtr::<fn(LvalueRef<Const<Base>>, i32) -> i32>::new(
             Base::plain,
         ));
     let cb: Ptr<Base> = field_ptr!(d.as_pointer(), __base_1);
-    printf!(b"%d\n", ({ c.call(LvalueRef::bind((cb).clone()), 3,) }));
-    printf!(
-        b"%d %d\n",
-        ({ fixed_18((b.as_pointer()),) }),
-        ({ fixed_18((field_ptr!(d.as_pointer(), __base_1)),) })
-    );
-    printf!(
-        b"%d\n",
-        ({
-            invoke_19(
-                (d.as_pointer()),
-                MemberFunctionPointer::new(FnPtr::<fn(LvalueRef<Derived>) -> i32>::new(
-                    Derived::own,
-                )),
-            )
-        })
-    );
+    printf!(b"%d\n", { c.call(LvalueRef::bind((cb).clone()), 3,) });
+    printf!(b"%d %d\n", { fixed_18(b.as_pointer(),) }, {
+        fixed_18(field_ptr!(d.as_pointer(), __base_1))
+    });
+    printf!(b"%d\n", {
+        invoke_19(
+            d.as_pointer(),
+            MemberFunctionPointer::new(FnPtr::<fn(LvalueRef<Derived>) -> i32>::new(Derived::own)),
+        )
+    });
     let mut dm: MemberFunctionPointer<FnPtr<fn(LvalueRef<Derived>, i32) -> i32>> =
         (MemberFunctionPointer::new(FnPtr::<fn(LvalueRef<Base>, i32) -> i32>::new(
             Base::v_virtual,
@@ -1274,9 +1263,9 @@ fn main_0() -> i32 {
             |__this: LvalueRef<Derived>| {
                 LvalueRef::bind((__this.as_pointer()).map_non_null(|__p| field_ptr!(__p, __base_1)))
             },
-            ((offset_of_field!(Derived, __base_1)) as isize),
+            (offset_of_field!(Derived, __base_1)) as isize,
         );
-    printf!(b"%d\n", ({ dm.call(LvalueRef::bind(d.as_pointer()), 7,) }));
+    printf!(b"%d\n", { dm.call(LvalueRef::bind(d.as_pointer()), 7,) });
     let mut dp: MemberFunctionPointer<FnPtr<fn(LvalueRef<Derived>, i32) -> i32>> =
         (MemberFunctionPointer::new(FnPtr::<fn(LvalueRef<Other>, i32) -> i32>::new(Other::other)))
             .with_object(
@@ -1285,13 +1274,13 @@ fn main_0() -> i32 {
                         (__this.as_pointer()).map_non_null(|__p| field_ptr!(__p, __base)),
                     )
                 },
-                ((offset_of_field!(Derived, __base)) as isize),
+                (offset_of_field!(Derived, __base)) as isize,
             );
-    printf!(b"%d\n", ({ dp.call(LvalueRef::bind(d.as_pointer()), 7,) }));
+    printf!(b"%d\n", { dp.call(LvalueRef::bind(d.as_pointer()), 7,) });
     assert!(
-        (m == MemberFunctionPointer::new(FnPtr::<fn(LvalueRef<Base>, i32) -> i32>::new(
+        m == MemberFunctionPointer::new(FnPtr::<fn(LvalueRef<Base>, i32) -> i32>::new(
             Base::v_virtual
-        )))
+        ))
     );
     let t: Value<Box<[Table]>> = Rc::new(RefCell::new(Box::<[_]>::from([
         Table {
@@ -1314,14 +1303,10 @@ fn main_0() -> i32 {
         ) {
             let e: Ptr<Table> = (*__begin1.borrow()).clone();
             if !((*e.upgrade().deref()).handler).is_null() {
-                printf!(
-                    b"%s %d\n",
-                    field!(e, name).cloned(),
-                    ({
-                        ({ ((*e.upgrade().deref()).handler).clone() })
-                            .call(LvalueRef::bind(field_ptr!(d.as_pointer(), __base_1)), 20)
-                    })
-                );
+                printf!(b"%s %d\n", field!(e, name).cloned(), {
+                    ({ ((*e.upgrade().deref()).handler).clone() })
+                        .call(LvalueRef::bind(field_ptr!(d.as_pointer(), __base_1)), 20)
+                });
             } else {
                 printf!(b"%s\n", field!(e, name).cloned());
             }
@@ -1329,11 +1314,11 @@ fn main_0() -> i32 {
     }
     let mut field: DataMemberPointer =
         (DataMemberPointer::from_offset(offset_of_field!(Base, k) as isize))
-            .convert(((offset_of_field!(Derived, __base_1)) as isize));
-    printf!(b"%d\n", ((d.as_pointer()).member::<i32>(field).read()));
-    object!(mut all, (CxxVector<Base>), |all| CxxVector::construct(
-        (all),
-        ((3_usize),)
+            .convert((offset_of_field!(Derived, __base_1)) as isize);
+    printf!(b"%d\n", (d.as_pointer()).member::<i32>(field).read());
+    object!(mut all, CxxVector<Base>, |all| CxxVector::construct(
+        all,
+        (3_usize,)
     ));
     let mut i: i32 = 0;
     {
@@ -1349,24 +1334,23 @@ fn main_0() -> i32 {
             field!(e, k).write(i.postfix_inc());
         }
     }
-    let f: Value<std___cpp2rust_mem_fn_int__Base_ptr__int__const_> = Rc::new(RefCell::new(
-        ({
-            mem_fn_16(MemberFunctionPointer::new(FnPtr::<
-                fn(LvalueRef<Const<Base>>, i32) -> i32,
-            >::new(Base::plain)))
-        }),
-    ));
+    let f: Value<std___cpp2rust_mem_fn_int__Base_ptr__int__const_> = Rc::new(RefCell::new({
+        mem_fn_16(MemberFunctionPointer::new(FnPtr::<
+            fn(LvalueRef<Const<Base>>, i32) -> i32,
+        >::new(Base::plain)))
+    }));
     {
         temporary!(__tmp_0: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        printf!(
-            b"%d\n",
-            ({
-                temporary!(__tmp_0 = Rc::new(RefCell::new(21)));
-                std___cpp2rust_mem_fn_int__Base_ptr__int__const_ :: operator_call_2_struct_Base_ref_int ( LvalueRef::bind(f .as_pointer() ) , LvalueRef ::bind ( (all ).element((2_usize )) ) , RvalueRef ::bind ( __tmp_0.as_pointer() ) , )
-            })
-        )
+        printf!(b"%d\n", {
+            temporary!(__tmp_0 = Rc::new(RefCell::new(21)));
+            std___cpp2rust_mem_fn_int__Base_ptr__int__const_::operator_call_2_struct_Base_ref_int(
+                LvalueRef::bind(f.as_pointer()),
+                LvalueRef::bind((all).element(2_usize)),
+                RvalueRef::bind(__tmp_0.as_pointer()),
+            )
+        })
     };
-    object!(g, (std_function_int__Base_ref__int__), |g| {
+    object!(g, std_function_int__Base_ref__int__, |g| {
         temporary!(__tmp_1: Value<MemberFunctionPointer< FnPtr<fn(LvalueRef<Base >,i32 ,) -> i32 > > > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         std_function_int__Base_ref__int__::constructor_5_1(
             g.clone(),
@@ -1379,22 +1363,19 @@ fn main_0() -> i32 {
             )),
         )
     });
-    printf!(
-        b"%d\n",
-        ({
-            std_function_int__Base_ref__int__::operator_call(
-                LvalueRef::bind(g.as_pointer()),
-                LvalueRef::bind((all).element((1_usize))),
-                1,
-            )
-        })
-    );
+    printf!(b"%d\n", {
+        std_function_int__Base_ref__int__::operator_call(
+            LvalueRef::bind(g.as_pointer()),
+            LvalueRef::bind((all).element(1_usize)),
+            1,
+        )
+    });
     let h: Value<
         std___cpp2rust_bind_int__Base_ptr__int___Derived_ptr__std___cpp2rust_placeholder_1__,
     > = Rc::new(RefCell::new({
         temporary!(__tmp_2: Value<MemberFunctionPointer< FnPtr<fn(LvalueRef<Base >,i32 ,) -> i32 > > > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_3: Value<Ptr< Derived > > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        ({
+        {
             temporary!(
                 __tmp_2 = Rc::new(RefCell::new(MemberFunctionPointer::new(FnPtr::<
                     fn(LvalueRef<Base>, i32) -> i32,
@@ -1402,29 +1383,26 @@ fn main_0() -> i32 {
                     Base::v_virtual
                 ))))
             );
-            temporary!(__tmp_3 = Rc::new(RefCell::new((d.as_pointer()))));
+            temporary!(__tmp_3 = Rc::new(RefCell::new(d.as_pointer())));
             bind_15(
                 RvalueRef::bind(__tmp_2.as_pointer()),
                 RvalueRef::bind(__tmp_3.as_pointer()),
                 LvalueRef::bind(_1_13.with(|v| v.as_pointer())),
             )
-        })
+        }
     }));
     {
         temporary!(__tmp_4: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        printf!(
-            b"%d\n",
-            ({
-                temporary!(__tmp_4 = Rc::new(RefCell::new(100)));
-                std___cpp2rust_bind_int__Base_ptr__int___Derived_ptr__std___cpp2rust_placeholder_1__ :: operator_call_2_int ( LvalueRef::bind(h .as_pointer() ) , RvalueRef ::bind ( __tmp_4.as_pointer() ) , )
-            })
-        )
+        printf!(b"%d\n", {
+            temporary!(__tmp_4 = Rc::new(RefCell::new(100)));
+            std___cpp2rust_bind_int__Base_ptr__int___Derived_ptr__std___cpp2rust_placeholder_1__ :: operator_call_2_int ( LvalueRef::bind(h .as_pointer() ) , RvalueRef ::bind ( __tmp_4.as_pointer() ) , )
+        })
     };
     {
         temporary!(__tmp_5: Value<DataMemberPointer > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         printf!(
             b"%d\n",
-            (({
+            ({
                 temporary!(
                     __tmp_5 = Rc::new(RefCell::new(DataMemberPointer::from_offset(
                         offset_of_field!(Base, k) as isize
@@ -1436,7 +1414,7 @@ fn main_0() -> i32 {
                 )
             })
             .as_pointer()
-            .read())
+            .read()
         )
     };
     0
@@ -1462,7 +1440,7 @@ pub fn type_info_of_8(mut name: Ptr<i8>) -> LvalueRef<Const<std_type_info>> {
         let mut node: Ptr<Node_21> = (*first_22.with(Value::clone).borrow()).clone();
         'loop_: while !((node).is_null()) {
             'for_body: {
-                if ({
+                if {
                     let mut __it1 =
                         ({ std_type_info::name(LvalueRef::bind(field_ptr!(node, info))) })
                             .to_c_string_iterator();
@@ -1478,7 +1456,7 @@ pub fn type_info_of_8(mut name: Ptr<i8>) -> LvalueRef<Const<std_type_info>> {
                             break 0;
                         }
                     }
-                } == 0)
+                } == 0
                 {
                     return LvalueRef::bind(field_ptr!(node, info));
                 }
@@ -1495,7 +1473,7 @@ pub fn type_info_of_8(mut name: Ptr<i8>) -> LvalueRef<Const<std_type_info>> {
         __p
     };
     first_22.with(|rc| *rc.borrow_mut() = __rhs);
-    return LvalueRef::bind(field_ptr!((*first_22.with(Value::clone).borrow()), info));
+    return LvalueRef::bind(field_ptr!(*first_22.with(Value::clone).borrow(), info));
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]

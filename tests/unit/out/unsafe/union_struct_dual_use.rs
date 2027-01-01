@@ -14,7 +14,7 @@ pub struct Inner {
     pub b: i32,
 }
 pub unsafe fn sum_inner_0(mut i: *mut Inner) -> i32 {
-    return (((*i).a) + ((*i).b));
+    return ((*i).a) + ((*i).b);
 }
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
@@ -37,10 +37,10 @@ unsafe fn main_0() -> i32 {
     let mut standalone: Inner = <Inner>::default();
     standalone.a = 3;
     standalone.b = 4;
-    assert!(((sum_inner_0((&mut standalone as *mut Inner),)) == (7)));
+    assert!((sum_inner_0(&mut standalone as *mut Inner,)) == (7));
     let mut outer: Outer = <Outer>::default();
     {
-        let mut __tmp_0 = { ((&mut outer as *mut Outer) as *mut ::libc::c_void) };
+        let mut __tmp_0 = { (&mut outer as *mut Outer) as *mut ::libc::c_void };
         let byte_0 = (__tmp_0) as *mut u8;
         for offset in 0..(::std::mem::size_of::<Outer>()) {
             *byte_0.offset(offset as isize) = (0) as u8;
@@ -49,9 +49,9 @@ unsafe fn main_0() -> i32 {
     };
     outer.u.inner.a = 3;
     outer.u.inner.b = 4;
-    assert!(((sum_inner_0((&mut outer.u.inner as *mut Inner),)) == (7)));
-    assert!((((outer.u.raw_[(0) as usize] as u8) as i32) == (3)));
-    assert!((((outer.u.raw_[(4) as usize] as u8) as i32) == (4)));
+    assert!((sum_inner_0(&mut outer.u.inner as *mut Inner,)) == (7));
+    assert!(((outer.u.raw_[(0) as usize] as u8) as i32) == (3));
+    assert!(((outer.u.raw_[(4) as usize] as u8) as i32) == (4));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

@@ -28,9 +28,9 @@ pub fn __get_cpuid_max_0(mut leaf: u32, mut sig: Ptr<u32>) -> u32 {
         __place3.write(__out3 as u32);
     };
     if !(sig).is_null() {
-        sig.write({ (*ebx.borrow()) });
+        sig.write({ *ebx.borrow() });
     }
-    return (*eax.borrow());
+    return *eax.borrow();
 }
 pub fn __get_cpuid_1(
     mut leaf: u32,
@@ -39,8 +39,8 @@ pub fn __get_cpuid_1(
     mut ecx: Ptr<u32>,
     mut edx: Ptr<u32>,
 ) -> i32 {
-    let mut max: u32 = ({ __get_cpuid_max_0((leaf & 2147483648_u32), Ptr::<u32>::null()) });
-    if ((max == 0_u32) || (max < leaf)) {
+    let mut max: u32 = { __get_cpuid_max_0(leaf & 2147483648_u32, Ptr::<u32>::null()) };
+    if (max == 0_u32) || (max < leaf) {
         return 0;
     }
     {
@@ -69,8 +69,8 @@ pub fn __get_cpuid_count_2(
     mut ecx: Ptr<u32>,
     mut edx: Ptr<u32>,
 ) -> i32 {
-    let mut max: u32 = ({ __get_cpuid_max_0((leaf & 2147483648_u32), Ptr::<u32>::null()) });
-    if ((max == 0_u32) || (max < leaf)) {
+    let mut max: u32 = { __get_cpuid_max_0(leaf & 2147483648_u32, Ptr::<u32>::null()) };
+    if (max == 0_u32) || (max < leaf) {
         return 0;
     }
     {
@@ -105,7 +105,7 @@ pub fn mulhi_3(mut a: u64, mut b: u64, mut lo: Ptr<u64>) -> u64 {
         __place0.write(__out0 as u64);
         __place1.write(__out1 as u64);
     };
-    return (*hi.borrow());
+    return *hi.borrow();
 }
 pub fn cpuid_4(mut leaf: u32, mut a: Ptr<u32>, mut b: Ptr<u32>, mut c: Ptr<u32>, mut d: Ptr<u32>) {
     {
@@ -136,7 +136,7 @@ pub fn rol_5(x: u32, mut n: u8) -> u32 {
         ::libcc2rs::safe_asm!("roll %cl, {__out0:e}", __out0 = inlateout(reg) __out0_value => __out0, in("ecx") __in1_value, options(att_syntax));
         __place0.write(__out0 as u32);
     };
-    return (*x.borrow());
+    return *x.borrow();
 }
 pub fn cas_6(mut p: Ptr<i32>, old: i32, mut neu: i32) -> i32 {
     let old: Value<i32> = Rc::new(RefCell::new(old));
@@ -156,7 +156,7 @@ pub fn cas_6(mut p: Ptr<i32>, old: i32, mut neu: i32) -> i32 {
         __place1.write((__out1_memory as u32) as i32);
         __place2.write(__out2 as i32);
     };
-    return ((*ok.borrow()) as i32);
+    return (*ok.borrow()) as i32;
 }
 pub fn cmp_7(mut a: i32, mut b: i32) -> i32 {
     let lt: Value<i32> = Rc::new(RefCell::new(0_i32));
@@ -168,7 +168,7 @@ pub fn cmp_7(mut a: i32, mut b: i32) -> i32 {
         ::libcc2rs::safe_asm!("cmpl {__in2:e}, {__in1:e}\nsetl {__out0:l}\nmovzbl {__out0:l}, {__out0:e}", __out0 = out(reg) __out0, __in1 = in(reg) __in1_value, __in2 = in(reg) __in2_value, options(att_syntax));
         __place0.write(__out0 as i32);
     };
-    return (*lt.borrow());
+    return *lt.borrow();
 }
 pub fn root_8(mut x: f64) -> f64 {
     let r: Value<f64> = Rc::new(RefCell::new(0_f64));
@@ -179,7 +179,7 @@ pub fn root_8(mut x: f64) -> f64 {
         ::libcc2rs::safe_asm!("sqrtsd {__in1}, {__out0}", __out0 = lateout(xmm_reg) __out0, __in1 = in(xmm_reg) __in1_value, options(att_syntax));
         __place0.write(__out0);
     };
-    return (*r.borrow());
+    return *r.borrow();
 }
 pub fn loop_9(n: i32) -> i32 {
     let n: Value<i32> = Rc::new(RefCell::new(n));
@@ -195,7 +195,7 @@ pub fn loop_9(n: i32) -> i32 {
         __place0.write(__out0 as i32);
         __place1.write(__out1 as i32);
     };
-    return (*s.borrow());
+    return *s.borrow();
 }
 pub fn swap16_10(x: u16) -> u16 {
     let x: Value<u16> = Rc::new(RefCell::new(x));
@@ -206,7 +206,7 @@ pub fn swap16_10(x: u16) -> u16 {
         ::libcc2rs::safe_asm!("xchgb {__out0:h}, {__out0:l}", __out0 = inlateout(reg_abcd) __out0_value => __out0, options(att_syntax));
         __place0.write(__out0 as u16);
     };
-    return (*x.borrow());
+    return *x.borrow();
 }
 pub fn add128_11(mut r: Ptr<u64>, mut a: Ptr<u64>) {
     {
@@ -240,10 +240,10 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     let lo: Value<u64> = Rc::new(RefCell::new(0_u64));
-    let mut hi: u64 = ({ mulhi_3(18446744073709551615_u64, 16_u64, (lo.as_pointer())) });
-    printf!(b"%lx %lx\n", hi, (*lo.borrow()));
+    let mut hi: u64 = { mulhi_3(18446744073709551615_u64, 16_u64, lo.as_pointer()) };
+    printf!(b"%lx %lx\n", hi, *lo.borrow());
     let r: Value<Box<[u32]>> = Rc::new(RefCell::new(Box::<[_]>::from([0_u32; 4])));
-    ({
+    {
         cpuid_4(
             0_u32,
             r.decay(),
@@ -251,22 +251,22 @@ fn main_0() -> i32 {
             r.decay().offset((2) as isize),
             r.decay().offset((3) as isize),
         )
-    });
+    };
     let v: Value<Box<[i8]>> = Rc::new(RefCell::new(Box::<[_]>::from([0_i8; 13])));
     {
         let mut __tmp_0 = { (v.decay()).to_any() };
-        (__tmp_0).memcpy(&((r.decay().offset(1)).to_any()), (4_usize));
-        ((__tmp_0).clone())
+        (__tmp_0).memcpy(&((r.decay().offset(1)).to_any()), 4_usize);
+        (__tmp_0).clone()
     };
     {
         let mut __tmp_1 = { (v.decay().offset((4) as isize)).to_any() };
-        (__tmp_1).memcpy(&((r.decay().offset(3)).to_any()), (4_usize));
-        ((__tmp_1).clone())
+        (__tmp_1).memcpy(&((r.decay().offset(3)).to_any()), 4_usize);
+        (__tmp_1).clone()
     };
     {
         let mut __tmp_2 = { (v.decay().offset((8) as isize)).to_any() };
-        (__tmp_2).memcpy(&((r.decay().offset(2)).to_any()), (4_usize));
-        ((__tmp_2).clone())
+        (__tmp_2).memcpy(&((r.decay().offset(2)).to_any()), 4_usize);
+        (__tmp_2).clone()
     };
     {
         let mut __bytes = (v.decay()).to_c_u8_bytes();
@@ -276,17 +276,17 @@ fn main_0() -> i32 {
             false => -1,
         }
     };
-    printf!(b"%x\n", ({ rol_5(2147483649_u32, 4_u8,) }));
+    printf!(b"%x\n", { rol_5(2147483649_u32, 4_u8,) });
     let x: Value<i32> = Rc::new(RefCell::new(5));
-    printf!(b"%d ", ({ cas_6((x.as_pointer()), 5, 9,) }));
-    printf!(b"%d ", (*x.borrow()));
-    printf!(b"%d\n", ({ cas_6((x.as_pointer()), 5, 1,) }));
-    printf!(b"%d %d\n", ({ cmp_7(1, 2,) }), ({ cmp_7(2, 1,) }));
+    printf!(b"%d ", { cas_6(x.as_pointer(), 5, 9,) });
+    printf!(b"%d ", *x.borrow());
+    printf!(b"%d\n", { cas_6(x.as_pointer(), 5, 1,) });
+    printf!(b"%d %d\n", { cmp_7(1, 2,) }, { cmp_7(2, 1,) });
     printf!(
         b"%g %d %x\n",
-        ({ root_8(2.25_f64,) }),
-        ({ loop_9(10,) }),
-        (({ swap16_10(4660_u16,) }) as i32)
+        { root_8(2.25_f64,) },
+        { loop_9(10,) },
+        ({ swap16_10(4660_u16,) }) as i32
     );
     let y: Value<i32> = Rc::new(RefCell::new(1));
     {
@@ -296,7 +296,7 @@ fn main_0() -> i32 {
         ::libcc2rs::safe_asm!("addl $40, ({__out0:r})\n\tsubl $2, ({__out0:r})", __out0 = in(reg) __out0, options(att_syntax));
         __place0.write((__out0_memory as u32) as i32);
     };
-    printf!(b"%d\n", (*y.borrow()));
+    printf!(b"%d\n", *y.borrow());
     {
         ::libcc2rs::safe_asm!("nop", options(att_syntax));
     };
@@ -322,11 +322,13 @@ fn main_0() -> i32 {
     };
     printf!(
         b"%d\n",
-        ((((((*hi32.borrow()) as u64) << 32) | ((*lo32.borrow()) as u64)) != 0_u64) as i32)
+        (((((*hi32.borrow()) as u64) << 32) | ((*lo32.borrow()) as u64)) != 0_u64) as i32
     );
     let a: Value<Box<[u64]>> = Rc::new(RefCell::new(Box::<[_]>::from([!0_u64, 1_u64])));
     let b: Value<Box<[u64]>> = Rc::new(RefCell::new(Box::<[_]>::from([2_u64, 3_u64])));
-    ({ add128_11(a.decay(), b.decay()) });
+    {
+        add128_11(a.decay(), b.decay())
+    };
     printf!(
         b"%lu %lu\n",
         (*a.borrow())[(0) as usize],
@@ -351,7 +353,7 @@ fn main_0() -> i32 {
         ::libcc2rs::safe_asm!("sqrtsd ({__in1:r}), {__out0}", __in1 = in(reg) __in1, __out0 = lateout(xmm_reg) __out0, options(att_syntax));
         __place0.write(__out0);
     };
-    printf!(b"%x %g\n", (array_elem!(c.as_pointer(), v, 2).read()), {
+    printf!(b"%x %g\n", array_elem!(c.as_pointer(), v, 2).read(), {
         (*c.borrow()).d
     });
     let ebx: Value<u32> = Rc::new(RefCell::new(0_u32));
@@ -365,7 +367,7 @@ fn main_0() -> i32 {
     };
     printf!(
         b"%d\n",
-        (((*ebx.borrow()) == (*r.borrow())[(1) as usize]) as i32)
+        ((*ebx.borrow()) == (*r.borrow())[(1) as usize]) as i32
     );
     let a2: Value<u32> = Rc::new(RefCell::new(0_u32));
     let b2: Value<u32> = Rc::new(RefCell::new(0_u32));
@@ -390,7 +392,7 @@ fn main_0() -> i32 {
     };
     printf!(
         b"%d\n",
-        (((*b2.borrow()) == (*r.borrow())[(1) as usize]) as i32)
+        ((*b2.borrow()) == (*r.borrow())[(1) as usize]) as i32
     );
     {
         let __place0 = a2.as_pointer();
@@ -411,7 +413,7 @@ fn main_0() -> i32 {
     };
     printf!(
         b"%d\n",
-        (((*b2.borrow()) == (*r.borrow())[(1) as usize]) as i32)
+        ((*b2.borrow()) == (*r.borrow())[(1) as usize]) as i32
     );
     let l: Value<i64> = Rc::new(RefCell::new(0_i64));
     {
@@ -421,7 +423,7 @@ fn main_0() -> i32 {
         ::libcc2rs::safe_asm!("leaq 4({__in1:r},{__in1:r},2), {__out0:r}", __out0 = lateout(reg) __out0, __in1 = in(reg) __in1_value, options(att_syntax));
         __place0.write(__out0 as i64);
     };
-    printf!(b"%ld\n", (*l.borrow()));
+    printf!(b"%ld\n", *l.borrow());
     let cw: Value<u16> = Rc::new(RefCell::new(0_u16));
     {
         let __place0 = cw.as_pointer();
@@ -430,44 +432,43 @@ fn main_0() -> i32 {
         ::libcc2rs::safe_asm!("fnstcw ({__out0:r})", __out0 = in(reg) __out0, options(att_syntax));
         __place0.write((__out0_memory as u16) as u16);
     };
-    printf!(b"%x\n", ((*cw.borrow()) as i32));
+    printf!(b"%x\n", (*cw.borrow()) as i32);
     let e0: Value<u32> = Rc::new(RefCell::new(0_u32));
     let e1: Value<u32> = Rc::new(RefCell::new(0_u32));
     let e2: Value<u32> = Rc::new(RefCell::new(0_u32));
     let e3: Value<u32> = Rc::new(RefCell::new(0_u32));
-    if (({
+    if ({
         __get_cpuid_1(
             1_u32,
-            (e0.as_pointer()),
-            (e1.as_pointer()),
-            (e2.as_pointer()),
-            (e3.as_pointer()),
+            e0.as_pointer(),
+            e1.as_pointer(),
+            e2.as_pointer(),
+            e3.as_pointer(),
         )
-    }) != 0)
+    }) != 0
     {
         printf!(
             b"%d %d\n",
-            (!(!(((*e2.borrow()) & 1048576_u32) != 0)) as i32),
-            (!(!(((*e3.borrow()) & 67108864_u32) != 0)) as i32)
+            !(!(((*e2.borrow()) & 1048576_u32) != 0)) as i32,
+            !(!(((*e3.borrow()) & 67108864_u32) != 0)) as i32
         );
     }
-    if (({
+    if ({
         __get_cpuid_count_2(
             7_u32,
             0_u32,
-            (e0.as_pointer()),
-            (e1.as_pointer()),
-            (e2.as_pointer()),
-            (e3.as_pointer()),
+            e0.as_pointer(),
+            e1.as_pointer(),
+            e2.as_pointer(),
+            e3.as_pointer(),
         )
-    }) != 0)
+    }) != 0
     {
-        printf!(b"%d\n", (!(!(((*e1.borrow()) & 32_u32) != 0)) as i32));
+        printf!(b"%d\n", !(!(((*e1.borrow()) & 32_u32) != 0)) as i32);
     }
     printf!(
         b"%d\n",
-        ((({ __get_cpuid_max_0(0_u32, Ptr::<u32>::null(),) }) == (*r.borrow())[(0) as usize])
-            as i32)
+        (({ __get_cpuid_max_0(0_u32, Ptr::<u32>::null(),) }) == (*r.borrow())[(0) as usize]) as i32
     );
     0
 }

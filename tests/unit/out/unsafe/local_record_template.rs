@@ -8,7 +8,7 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 pub unsafe fn get_0(mut t: Local_1) -> i32 {
-    return (t.x as i32);
+    return t.x as i32;
 }
 pub unsafe fn get_2(mut t: Local_3) -> i32 {
     return t.x;
@@ -17,10 +17,10 @@ pub unsafe fn get_4(mut t: Local_5) -> i32 {
     return t.x;
 }
 pub unsafe fn get_6(mut t: Local_7) -> i32 {
-    return (t.x as i32);
+    return t.x as i32;
 }
 pub unsafe fn twice_8(mut t: Local_3) -> i32 {
-    return ((t.x) * (2));
+    return (t.x) * (2);
 }
 pub unsafe fn wrap_9(mut v: i32) -> i32 {
     let mut l: Local_5 = Local_5 { x: v };
@@ -48,7 +48,7 @@ pub struct Local_7 {
 }
 pub unsafe fn other_11() -> i32 {
     let mut l: Local_1 = Local_1 { x: 3_i64, y: 4_i64 };
-    return ((get_0(l)) + (l.y as i32));
+    return (get_0(l)) + (l.y as i32);
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -67,11 +67,11 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     let mut l: Local_3 = Local_3 { x: 7 };
-    assert!(((get_2(l,)) == (7)));
-    assert!(((twice_8(l,)) == (14)));
-    assert!(((other_11()) == (7)));
-    assert!(((wrap_9(5,)) == (5)));
-    assert!(((wrap_10(6_i64,)) == (6)));
+    assert!((get_2(l,)) == (7));
+    assert!((twice_8(l,)) == (14));
+    assert!((other_11()) == (7));
+    assert!((wrap_9(5,)) == (5));
+    assert!((wrap_10(6_i64,)) == (6));
     return 0;
 }
 #[repr(C)]

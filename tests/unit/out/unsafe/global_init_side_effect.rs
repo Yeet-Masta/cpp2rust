@@ -43,7 +43,7 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut total_0)) == (11)));
+    assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut total_0)) == (11));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {

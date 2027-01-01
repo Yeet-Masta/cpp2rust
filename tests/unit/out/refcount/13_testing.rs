@@ -13,10 +13,10 @@ pub fn main() {
 fn main_0() -> i32 {
     let a: Value<i32> = Rc::new(RefCell::new(1));
     let r: Ptr<i32> = a.as_pointer();
-    let p: Value<Ptr<i32>> = Rc::new(RefCell::new((a.as_pointer())));
+    let p: Value<Ptr<i32>> = Rc::new(RefCell::new(a.as_pointer()));
     r.write(2);
     (*p.borrow()).write(3);
-    let mut p2: Ptr<Ptr<i32>> = (p.as_pointer());
+    let mut p2: Ptr<Ptr<i32>> = p.as_pointer();
     (p2.read()).write(3);
     return 0;
 }

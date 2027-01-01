@@ -21,18 +21,20 @@ fn main_0() -> i32 {
     };
     {
         let mut i: i32 = 0;
-        'loop_: while (i < 4) {
+        'loop_: while i < 4 {
             'for_body: {
                 (*sum.borrow_mut()) += i;
-                ({ escape_0(LvalueRef::bind(sum.as_pointer())) });
-                if ((*sum.borrow()) > 2) {
+                {
+                    escape_0(LvalueRef::bind(sum.as_pointer()))
+                };
+                if (*sum.borrow()) > 2 {
                     ::libcc2rs::atomic_fence();
                 }
             }
             i.prefix_inc();
         }
     }
-    printf!(b"%d\n", (*sum.borrow()));
+    printf!(b"%d\n", *sum.borrow());
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

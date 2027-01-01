@@ -9,7 +9,7 @@ use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 const _: () = assert!(true, "Small<int>");
 const _: () = assert!(
-    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    (::std::mem::size_of::<i32>()) == (4_usize),
     "sizeof(int) == 4"
 );
 #[repr(C)]
@@ -22,7 +22,7 @@ pub struct Sized_ {
 }
 impl Sized_ {
     pub unsafe fn size(this: LvalueRef<Self>) -> i32 {
-        let this = (this.as_ptr() as *mut Sized_);
+        let this = this.as_ptr() as *mut Sized_;
         return 4;
     }
 }
@@ -60,15 +60,15 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     const _: () = assert!(!(false), "!Small<long>");;
-    assert!((is_small_0()));
-    assert!((!(is_small_1())));
-    assert!((true));
-    assert!((!(false)));
-    assert!((has_size_2()));
-    assert!((!(has_size_3())));
-    assert!(((pick_4(1,)) == (1)));
-    assert!(((pick_5(1_i64,)) == (2)));
-    assert!(((pick_6(1_f32,)) == (2)));
+    assert!(is_small_0());
+    assert!(!(is_small_1()));
+    assert!(true);
+    assert!(!(false));
+    assert!(has_size_2());
+    assert!(!(has_size_3()));
+    assert!((pick_4(1,)) == (1));
+    assert!((pick_5(1_i64,)) == (2));
+    assert!((pick_6(1_f32,)) == (2));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

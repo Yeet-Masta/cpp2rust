@@ -19,18 +19,18 @@ pub struct p6_array_of_pointers_to_member_functions_HasThreeMemberFunctions {
 }
 impl p6_array_of_pointers_to_member_functions_HasThreeMemberFunctions {
     pub unsafe fn first(this: LvalueRef<Self>) {
-        let this = (this.as_ptr()
-            as *mut p6_array_of_pointers_to_member_functions_HasThreeMemberFunctions);
+        let this =
+            this.as_ptr() as *mut p6_array_of_pointers_to_member_functions_HasThreeMemberFunctions;
         (*this).first_calls.prefix_inc();
     }
     pub unsafe fn second(this: LvalueRef<Self>) {
-        let this = (this.as_ptr()
-            as *mut p6_array_of_pointers_to_member_functions_HasThreeMemberFunctions);
+        let this =
+            this.as_ptr() as *mut p6_array_of_pointers_to_member_functions_HasThreeMemberFunctions;
         (*this).second_calls.prefix_inc();
     }
     pub unsafe fn third(this: LvalueRef<Self>) {
-        let this = (this.as_ptr()
-            as *mut p6_array_of_pointers_to_member_functions_HasThreeMemberFunctions);
+        let this =
+            this.as_ptr() as *mut p6_array_of_pointers_to_member_functions_HasThreeMemberFunctions;
         (*this).third_calls.prefix_inc();
     }
     pub unsafe fn constructor_1(this: *mut Self) {
@@ -76,9 +76,9 @@ pub unsafe fn test_0() {
     let mut obj: p6_array_of_pointers_to_member_functions_HasThreeMemberFunctions =
         <p6_array_of_pointers_to_member_functions_HasThreeMemberFunctions>::default();
     functions[(0) as usize].call(LvalueRef::bind(&mut obj));
-    assert!(((obj.first_calls) == (0)));
-    assert!(((obj.second_calls) == (0)));
-    assert!(((obj.third_calls) == (1)));
+    assert!((obj.first_calls) == (0));
+    assert!((obj.second_calls) == (0));
+    assert!((obj.third_calls) == (1));
     let mut element: *mut MemberFunctionPointer<
         Option<
             unsafe fn(LvalueRef<p6_array_of_pointers_to_member_functions_HasThreeMemberFunctions>),
@@ -86,7 +86,7 @@ pub unsafe fn test_0() {
     > = functions.as_mut_ptr();
     element.prefix_inc();
     assert!(
-        ((element)
+        (element)
             == (&mut functions[(1) as usize]
                 as *mut MemberFunctionPointer<
                     Option<
@@ -96,16 +96,16 @@ pub unsafe fn test_0() {
                             >,
                         ),
                     >,
-                >))
+                >)
     );
     (*element).call(LvalueRef::bind(&mut obj));
-    assert!(((obj.first_calls) == (1)));
-    assert!(((obj.second_calls) == (0)));
-    assert!(((obj.third_calls) == (1)));
+    assert!((obj.first_calls) == (1));
+    assert!((obj.second_calls) == (0));
+    assert!((obj.third_calls) == (1));
     (*element.offset((1) as isize)).call(LvalueRef::bind(&mut obj));
-    assert!(((obj.first_calls) == (1)));
-    assert!(((obj.second_calls) == (1)));
-    assert!(((obj.third_calls) == (1)));
+    assert!((obj.first_calls) == (1));
+    assert!((obj.second_calls) == (1));
+    assert!((obj.third_calls) == (1));
 }
 pub fn main() {
     unsafe {

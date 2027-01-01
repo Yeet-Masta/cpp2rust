@@ -30,33 +30,33 @@ fn main_0() -> i32 {
     let b: Value<i32> = Rc::new(RefCell::new(3));
     printf!(
         b"%d %d\n",
-        if ((*a.borrow()) != 0) {
-            (*a.borrow())
+        if (*a.borrow()) != 0 {
+            *a.borrow()
         } else {
-            (*b.borrow())
+            *b.borrow()
         },
-        if ((*b.borrow()) != 0) {
-            (*b.borrow())
+        if (*b.borrow()) != 0 {
+            *b.borrow()
         } else {
-            (*a.borrow())
+            *a.borrow()
         }
     );
     printf!(
         b"%d %d %d\n",
         {
-            let __tmp_0 = ({ next_1(4) });
-            if (__tmp_0 != 0) { __tmp_0 } else { 9 }
+            let __tmp_0 = { next_1(4) };
+            if __tmp_0 != 0 { __tmp_0 } else { 9 }
         },
         {
-            let __tmp_1 = ({ next_1(0) });
-            if (__tmp_1 != 0) { __tmp_1 } else { 9 }
+            let __tmp_1 = { next_1(0) };
+            if __tmp_1 != 0 { __tmp_1 } else { 9 }
         },
         calls_0.with(|rc| *rc.borrow())
     );
     printf!(
         b"%s %s %d\n",
         {
-            let __tmp_2 = ({ name_2(true) });
+            let __tmp_2 = { name_2(true) };
             if !(__tmp_2.clone()).is_null() {
                 __tmp_2.clone()
             } else {
@@ -64,7 +64,7 @@ fn main_0() -> i32 {
             }
         },
         {
-            let __tmp_3 = ({ name_2(false) });
+            let __tmp_3 = { name_2(false) };
             if !(__tmp_3.clone()).is_null() {
                 __tmp_3.clone()
             } else {
@@ -73,41 +73,37 @@ fn main_0() -> i32 {
         },
         calls_0.with(|rc| *rc.borrow())
     );
-    if ((*a.borrow()) != 0) {
-        (a.as_pointer())
+    if (*a.borrow()) != 0 {
+        a.as_pointer()
     } else {
-        (b.as_pointer())
+        b.as_pointer()
     }
     .write(7);
-    printf!(b"%d %d\n", (*a.borrow()), (*b.borrow()));
+    printf!(b"%d %d\n", *a.borrow(), *b.borrow());
     let mut d: f64 = {
         let __tmp_4 = (*a.borrow_mut()).postfix_inc();
-        if (__tmp_4 != 0) {
-            (__tmp_4 as f64)
+        if __tmp_4 != 0 {
+            __tmp_4 as f64
         } else {
             2.5_f64
         }
     };
-    printf!(b"%g %d %g\n", d, { (*a.borrow()) }, {
-        let __tmp_5 = ({ next_1(2) });
-        if (__tmp_5 != 0) {
-            (__tmp_5 as f64)
+    printf!(b"%g %d %g\n", d, { *a.borrow() }, {
+        let __tmp_5 = { next_1(2) };
+        if __tmp_5 != 0 {
+            __tmp_5 as f64
         } else {
             0.5_f64
         }
     });
     let mut nested: i32 = {
-        let __tmp_6 = ({ next_1(0) });
-        if (__tmp_6 != 0) {
+        let __tmp_6 = { next_1(0) };
+        if __tmp_6 != 0 {
             __tmp_6
         } else {
             {
-                let __tmp_7 = ({ next_1(0) });
-                if (__tmp_7 != 0) {
-                    __tmp_7
-                } else {
-                    ({ next_1(6) })
-                }
+                let __tmp_7 = { next_1(0) };
+                if __tmp_7 != 0 { __tmp_7 } else { { next_1(6) } }
             }
         }
     };
@@ -116,10 +112,10 @@ fn main_0() -> i32 {
     let mut q: Ptr<i32> = if !(p).is_null() {
         (p).clone()
     } else {
-        (b.as_pointer())
+        b.as_pointer()
     };
     q.write(8);
-    printf!(b"%d\n", (*b.borrow()));
+    printf!(b"%d\n", *b.borrow());
     0
 }
 pub fn __cpp2rust_init_globals() {

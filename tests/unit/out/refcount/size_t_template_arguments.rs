@@ -21,21 +21,21 @@ pub struct A_3__4_ {
 }
 impl A_3__4_ {
     pub fn constructor_1(this: Ptr<Self>) {
-        field!(this, c).write((3_u64 as usize));
+        field!(this, c).write(3_u64 as usize);
         field!(this, l).write(4_i64);
-        field!(this, d).write((3_u64 as usize));
-        let mut p: Ptr<usize> = Ptr::alloc((3_u64 as usize));
-        field!(this, d).write({ (field!(this, d).read()).wrapping_add((p.read())) });
+        field!(this, d).write(3_u64 as usize);
+        let mut p: Ptr<usize> = Ptr::alloc(3_u64 as usize);
+        field!(this, d).write({ (field!(this, d).read()).wrapping_add(p.read()) });
         p.delete();
     }
     pub fn f(this: LvalueRef<Const<Self>>) -> usize {
         let this = this.const_cast();
-        return (3_u64 as usize);
+        return 3_u64 as usize;
     }
 }
 pub fn g_0(x: LvalueRef<Const<usize>>) -> usize {
     let x = x.const_cast();
-    return (((x.read()) as u64).wrapping_add((5_u64 as u64)) as usize);
+    return ((x.read()) as u64).wrapping_add(5_u64 as u64) as usize;
 }
 pub fn main() {
     __cpp2rust_init_globals();
@@ -50,11 +50,11 @@ fn main_0() -> i32 {
             { (*a.borrow()).c },
             { (*a.borrow()).l },
             { (*a.borrow()).d },
-            ({ A_3__4_::f(LvalueRef::bind(a.as_pointer()),) }),
-            ({
-                temporary!(__tmp_0 = Rc::new(RefCell::new((5_u64 as usize))));
+            { A_3__4_::f(LvalueRef::bind(a.as_pointer()),) },
+            {
+                temporary!(__tmp_0 = Rc::new(RefCell::new(5_u64 as usize)));
                 g_0(LvalueRef::bind(__tmp_0.as_pointer()))
-            })
+            }
         )
     };
     0

@@ -10,10 +10,10 @@ pub fn switch_in_loop_0(mut n: i32) -> i32 {
     let mut r: i32 = 0;
     {
         let mut i: i32 = 0;
-        'loop_: while (i < n) {
+        'loop_: while i < n {
             'for_body: {
                 'switch: {
-                    match { (i % 3) } {
+                    match { i % 3 } {
                         __v if __v == 0 => {
                             r += 1;
                             break 'switch;
@@ -40,7 +40,7 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    assert!((({ switch_in_loop_0(6,) }) == 72));
+    assert!(({ switch_in_loop_0(6,) }) == 72);
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

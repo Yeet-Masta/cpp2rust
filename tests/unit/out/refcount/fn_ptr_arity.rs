@@ -48,15 +48,15 @@ pub fn wide_1(
     mut a21: i32,
     mut a22: i32,
 ) -> i32 {
-    return (a1 + a22);
+    return a1 + a22;
 }
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let mut f : FnPtr<fn(i32 ,i32 ,i32 ,i32 ,i32 ,i32 ,i32 ,i32 ,i32 ,i32 ,i32 ,i32 ,i32 ,i32 ,) -> i32 > = ( FnPtr::<fn(i32 ,i32 ,i32 ,i32 ,i32 ,i32 ,i32 ,i32 ,i32 ,i32 ,i32 ,i32 ,i32 ,i32 ,) -> i32 >::new(foo_0) ) ;
-    assert!((({ f.call(1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14,) }) == 22));
+    let mut f : FnPtr<fn(i32 ,i32 ,i32 ,i32 ,i32 ,i32 ,i32 ,i32 ,i32 ,i32 ,i32 ,i32 ,i32 ,i32 ,) -> i32 > =   FnPtr::<fn(i32 ,i32 ,i32 ,i32 ,i32 ,i32 ,i32 ,i32 ,i32 ,i32 ,i32 ,i32 ,i32 ,i32 ,) -> i32 >::new(foo_0)   ;
+    assert!(({ f.call(1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14,) }) == 22);
     let mut w: FnPtr<
         fn(
             i32,
@@ -82,7 +82,7 @@ fn main_0() -> i32 {
             i32,
             i32,
         ) -> i32,
-    > = (FnPtr::<
+    > = FnPtr::<
         fn(
             i32,
             i32,
@@ -107,13 +107,13 @@ fn main_0() -> i32 {
             i32,
             i32,
         ) -> i32,
-    >::new(wide_1));
+    >::new(wide_1);
     assert!(
-        (({
+        ({
             w.call(
                 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22,
             )
-        }) == 23)
+        }) == 23
     );
     let l: Value<
         FnPtr<
@@ -180,15 +180,13 @@ fn main_0() -> i32 {
          mut a18: i32|
          -> i32 {
             {
-                return (a1 * a18);
+                return a1 * a18;
             }
         },
     )));
-    assert!(
-        ({
-            (({ (*l.borrow()).call(2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 9) }) == 18)
-        })
-    );
+    assert!({
+        ({ (*l.borrow()).call(2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 9) }) == 18
+    });
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

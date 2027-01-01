@@ -25,7 +25,7 @@ impl p1_3_not_equal_Meters {
     ) -> bool {
         let this = this.const_cast();
         let other = other.const_cast();
-        return ({ field!(this, value).read() } == { field!(other, value).read() });
+        return { field!(this, value).read() } == { field!(other, value).read() };
     }
     pub fn operator_ne(
         this: LvalueRef<Const<Self>>,
@@ -34,7 +34,7 @@ impl p1_3_not_equal_Meters {
         let this = this.const_cast();
         let other = other.const_cast();
         (*not_equal_calls_0.with(Value::clone).borrow_mut()).prefix_inc();
-        return ({ field!(this, value).read() } != { field!(other, value).read() });
+        return { field!(this, value).read() } != { field!(other, value).read() };
     }
 }
 pub fn test_1() {
@@ -44,31 +44,27 @@ pub fn test_1() {
         Rc::new(RefCell::new(p1_3_not_equal_Meters { value: 3 }));
     let four: Value<p1_3_not_equal_Meters> =
         Rc::new(RefCell::new(p1_3_not_equal_Meters { value: 4 }));
+    assert!({
+        p1_3_not_equal_Meters::operator_eq(
+            LvalueRef::bind(three.as_pointer()),
+            LvalueRef::bind(also_three.as_pointer()),
+        )
+    });
     assert!(
-        ({
-            p1_3_not_equal_Meters::operator_eq(
+        !({
+            p1_3_not_equal_Meters::operator_ne(
                 LvalueRef::bind(three.as_pointer()),
                 LvalueRef::bind(also_three.as_pointer()),
             )
         })
     );
-    assert!(
-        (!({
-            p1_3_not_equal_Meters::operator_ne(
-                LvalueRef::bind(three.as_pointer()),
-                LvalueRef::bind(also_three.as_pointer()),
-            )
-        }))
-    );
-    assert!(
-        ({
-            p1_3_not_equal_Meters::operator_ne(
-                LvalueRef::bind(three.as_pointer()),
-                LvalueRef::bind(four.as_pointer()),
-            )
-        })
-    );
-    assert!((not_equal_calls_0.with(|rc| *rc.borrow()) == 2));
+    assert!({
+        p1_3_not_equal_Meters::operator_ne(
+            LvalueRef::bind(three.as_pointer()),
+            LvalueRef::bind(four.as_pointer()),
+        )
+    });
+    assert!(not_equal_calls_0.with(|rc| *rc.borrow()) == 2);
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -83,7 +79,7 @@ impl p1_2_reversed_operands_Meters {
     pub fn operator_eq(this: LvalueRef<Const<Self>>, other: LvalueRef<Const<i32>>) -> bool {
         let this = this.const_cast();
         let other = other.const_cast();
-        return ({ field!(this, value).read() } == { (other.read()) });
+        return { field!(this, value).read() } == { other.read() };
     }
 }
 pub fn test_2() {
@@ -91,50 +87,46 @@ pub fn test_2() {
         Rc::new(RefCell::new(p1_2_reversed_operands_Meters { value: 3 }));
     {
         temporary!(__tmp_0: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        assert!(
-            ({
-                temporary!(__tmp_0 = Rc::new(RefCell::new(3)));
-                p1_2_reversed_operands_Meters::operator_eq(
-                    LvalueRef::bind(three.as_pointer()),
-                    LvalueRef::bind(__tmp_0.as_pointer()),
-                )
-            })
-        )
+        assert!({
+            temporary!(__tmp_0 = Rc::new(RefCell::new(3)));
+            p1_2_reversed_operands_Meters::operator_eq(
+                LvalueRef::bind(three.as_pointer()),
+                LvalueRef::bind(__tmp_0.as_pointer()),
+            )
+        })
     };
     {
         temporary!(__tmp_1: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        assert!(
-            ({
-                temporary!(__tmp_1 = Rc::new(RefCell::new(3)));
-                p1_2_reversed_operands_Meters::operator_eq(
-                    LvalueRef::bind(three.as_pointer()),
-                    LvalueRef::bind(__tmp_1.as_pointer()),
-                )
-            })
-        )
+        assert!({
+            temporary!(__tmp_1 = Rc::new(RefCell::new(3)));
+            p1_2_reversed_operands_Meters::operator_eq(
+                LvalueRef::bind(three.as_pointer()),
+                LvalueRef::bind(__tmp_1.as_pointer()),
+            )
+        })
     };
     {
         temporary!(__tmp_2: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
-            (!({
+            !({
                 temporary!(__tmp_2 = Rc::new(RefCell::new(4)));
                 p1_2_reversed_operands_Meters::operator_eq(
                     LvalueRef::bind(three.as_pointer()),
                     LvalueRef::bind(__tmp_2.as_pointer()),
                 )
-            }))
+            })
         )
     };
     {
         temporary!(__tmp_3: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
-            (!({
+            !({
                 temporary!(__tmp_3 = Rc::new(RefCell::new(4)));
                 p1_2_reversed_operands_Meters::operator_eq(
                     LvalueRef::bind(three.as_pointer()),
                     LvalueRef::bind(__tmp_3.as_pointer()),
                 )
-            }))
+            })
         )
     };
 }
@@ -151,22 +143,22 @@ impl p1_different_types_Meters {
     pub fn operator_eq(this: LvalueRef<Const<Self>>, other: LvalueRef<Const<i32>>) -> bool {
         let this = this.const_cast();
         let other = other.const_cast();
-        return ({ field!(this, value).read() } == { (other.read()) });
+        return { field!(this, value).read() } == { other.read() };
     }
 }
 pub fn test_3() {
     object!(
         mut lengths,
-        (CxxVector<p1_different_types_Meters>),
+        CxxVector<p1_different_types_Meters>,
         |lengths| CxxVector::construct(
-            (lengths),
+            lengths,
             (((Rc::new(RefCell::new(CxxInitializerList::new(
-                ((Rc::new(RefCell::new(Box::<[_]>::from([
+                (Rc::new(RefCell::new(Box::<[_]>::from([
                     p1_different_types_Meters { value: 1 },
                     p1_different_types_Meters { value: 2 },
                     p1_different_types_Meters { value: 3 },
                 ]))))
-                .decay()),
+                .decay(),
                 3
             ))))
             .as_pointer())
@@ -175,12 +167,12 @@ pub fn test_3() {
     );
     object!(
         found,
-        (RandomAccessIterator<p1_different_types_Meters>),
+        RandomAccessIterator<p1_different_types_Meters>,
         |found| {
             temporary!(__tmp_4: Value<RandomAccessIterator<p1_different_types_Meters> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             temporary!(__tmp_5: Value<RandomAccessIterator<p1_different_types_Meters> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             temporary!(__tmp_6: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            ({
+            {
                 temporary!(__tmp_4 = Rc::new(RefCell::new((lengths).begin())));
                 temporary!(__tmp_5 = Rc::new(RefCell::new((lengths).end())));
                 temporary!(__tmp_6 = Rc::new(RefCell::new(2)));
@@ -190,48 +182,41 @@ pub fn test_3() {
                     ParameterObject::bind(__tmp_5.as_pointer()),
                     LvalueRef::bind(__tmp_6.as_pointer()),
                 )
-            })
+            }
         }
     );
+    assert!(NotEqualComparable::is_not_equal(
+        (found.as_pointer()).bind_lvalue_const(),
+        ((Rc::new(RefCell::new((lengths).end()))).as_pointer()).bind_lvalue_const()
+    ));
     assert!(
-        (NotEqualComparable::is_not_equal(
-            (found.as_pointer()).bind_lvalue_const(),
-            ((Rc::new(RefCell::new((lengths).end()))).as_pointer()).bind_lvalue_const()
-        ))
-    );
-    assert!(
-        (field!(
+        field!(
             Indirection::indirection((found.as_pointer()).bind_lvalue_const()).as_pointer(),
             value
         )
         .read()
-            == 2)
+            == 2
     );
     {
         temporary!(__tmp_8: Value<RandomAccessIterator<p1_different_types_Meters> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_9: Value<RandomAccessIterator<p1_different_types_Meters> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_10: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_7: Value<RandomAccessIterator<p1_different_types_Meters> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        assert!(
-            (Cpp17EqualityComparable::is_equal(
-                (temporary!(
-                    __tmp_7,
-                    ({
-                        temporary!(__tmp_8 = Rc::new(RefCell::new((lengths).begin())));
-                        temporary!(__tmp_9 = Rc::new(RefCell::new((lengths).end())));
-                        temporary!(__tmp_10 = Rc::new(RefCell::new(7)));
-                        find_4(
-                            __tmp_7.as_pointer(),
-                            ParameterObject::bind(__tmp_8.as_pointer()),
-                            ParameterObject::bind(__tmp_9.as_pointer()),
-                            LvalueRef::bind(__tmp_10.as_pointer()),
-                        )
-                    })
-                ))
-                .bind_lvalue_const(),
-                ((Rc::new(RefCell::new((lengths).end()))).as_pointer()).bind_lvalue_const()
-            ))
-        )
+        assert!(Cpp17EqualityComparable::is_equal(
+            (temporary!(__tmp_7, {
+                temporary!(__tmp_8 = Rc::new(RefCell::new((lengths).begin())));
+                temporary!(__tmp_9 = Rc::new(RefCell::new((lengths).end())));
+                temporary!(__tmp_10 = Rc::new(RefCell::new(7)));
+                find_4(
+                    __tmp_7.as_pointer(),
+                    ParameterObject::bind(__tmp_8.as_pointer()),
+                    ParameterObject::bind(__tmp_9.as_pointer()),
+                    LvalueRef::bind(__tmp_10.as_pointer()),
+                )
+            }))
+            .bind_lvalue_const(),
+            ((Rc::new(RefCell::new((lengths).end()))).as_pointer()).bind_lvalue_const()
+        ))
     };
 }
 #[derive(TypeTraits)]
@@ -250,7 +235,7 @@ impl p1_not_equal_only_Code {
     ) -> bool {
         let this = this.const_cast();
         let other = other.const_cast();
-        return ({ field!(this, value).read() } != { field!(other, value).read() });
+        return { field!(this, value).read() } != { field!(other, value).read() };
     }
 }
 const _: () = assert!(!(false), "!std::equality_comparable<Code>");
@@ -259,21 +244,19 @@ pub fn test_5() {
         Rc::new(RefCell::new(p1_not_equal_only_Code { value: 1 }));
     let b: Value<p1_not_equal_only_Code> =
         Rc::new(RefCell::new(p1_not_equal_only_Code { value: 2 }));
+    assert!({
+        p1_not_equal_only_Code::operator_ne(
+            LvalueRef::bind(a.as_pointer()),
+            LvalueRef::bind(b.as_pointer()),
+        )
+    });
     assert!(
-        ({
+        !({
             p1_not_equal_only_Code::operator_ne(
                 LvalueRef::bind(a.as_pointer()),
-                LvalueRef::bind(b.as_pointer()),
+                LvalueRef::bind(a.as_pointer()),
             )
         })
-    );
-    assert!(
-        (!({
-            p1_not_equal_only_Code::operator_ne(
-                LvalueRef::bind(a.as_pointer()),
-                LvalueRef::bind(a.as_pointer()),
-            )
-        }))
     );
 }
 pub fn main() {
@@ -281,10 +264,18 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    ({ test_1() });
-    ({ test_2() });
-    ({ test_3() });
-    ({ test_5() });
+    {
+        test_1()
+    };
+    {
+        test_2()
+    };
+    {
+        test_3()
+    };
+    {
+        test_5()
+    };
     return 0;
 }
 pub fn find_4(
@@ -309,7 +300,7 @@ pub fn find_4(
     })) {
         PrefixIncrement::prefix_increment(((first).clone()).bind_lvalue()).as_pointer();
     }
-    Constructor::construct((__return.clone()), (((first).clone()).bind_rvalue(),));
+    Constructor::construct(__return.clone(), (((first).clone()).bind_rvalue(),));
     return;
 }
 impl Constructor<(LvalueRef<Const<Self>>,)> for p1_different_types_Meters {

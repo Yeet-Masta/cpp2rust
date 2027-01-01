@@ -27,16 +27,16 @@ impl S {
                 let inner: Value<FnPtr<fn(i32) -> i32>> = Rc::new(RefCell::new(lambda!(
                     {
                         let this_: Value<Ptr<S>> = Rc::new(RefCell::new((*this_.borrow()).clone()));
-                        let y: Value<i32> = Rc::new(RefCell::new((*y.borrow())));
+                        let y: Value<i32> = Rc::new(RefCell::new(*y.borrow()));
                     },
                     |mut z: i32| -> i32 {
-                        return ((field!((*this_.borrow()), v).read() + (*y.borrow())) + z);
+                        return (field!(*this_.borrow(), v).read() + (*y.borrow())) + z;
                     }
                 )));
-                return ({ (*inner.borrow()).call(1) });
+                return { (*inner.borrow()).call(1) };
             }
         )));
-        return ({ (*outer.borrow()).call(20) });
+        return { (*outer.borrow()).call(20) };
     }
 }
 pub fn main() {
@@ -54,20 +54,20 @@ fn main_0() -> i32 {
             let inner: Value<FnPtr<fn(i32) -> i32>> = Rc::new(RefCell::new(lambda!(
                 {
                     let x: Ptr<i32> = (x).clone();
-                    let y: Value<i32> = Rc::new(RefCell::new((*y.borrow())));
+                    let y: Value<i32> = Rc::new(RefCell::new(*y.borrow()));
                 },
                 |mut z: i32| -> i32 {
-                    return (((x.read()) + (*y.borrow())) + z);
+                    return ((x.read()) + (*y.borrow())) + z;
                 }
             )));
-            return ({ (*inner.borrow()).call(1) });
+            return { (*inner.borrow()).call(1) };
         }
     )));
-    assert!(({ (({ (*outer.borrow()).call(20,) }) == 31) }));
+    assert!({ ({ (*outer.borrow()).call(20,) }) == 31 });
     (*x.borrow_mut()) = 100;
-    assert!(({ (({ (*outer.borrow()).call(20,) }) == 121) }));
+    assert!({ ({ (*outer.borrow()).call(20,) }) == 121 });
     let s: Value<S> = Rc::new(RefCell::new(S { v: 5 }));
-    assert!((({ S::nested_this(LvalueRef::bind(s.as_pointer()),) }) == 26));
+    assert!(({ S::nested_this(LvalueRef::bind(s.as_pointer()),) }) == 26);
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

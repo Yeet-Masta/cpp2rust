@@ -720,8 +720,34 @@ bool ConverterRefCount::VisitArraySubscriptExpr(
 
 bool ConverterRefCount::VisitOffsetOfExpr(clang::OffsetOfExpr *expr) {
   clang::Expr::EvalResult result;
-  ENSURE(expr->EvaluateAsInt(result, ctx_));
-  EmitFresh(std::format("{}_usize", result.Val.getInt().getZExtValue()));
+  if (expr->EvaluateAsInt(result, ctx_)) {
+    EmitFresh(std::format("{}_usize", result.Val.getInt().getZExtValue()));
+    return false;
+  }
+  // An index that isn't constant.
+  auto offset = clang::CharUnits::Zero();
+  std::string indices;
+  auto type = expr->getTypeSourceInfo()->getType();
+  for (unsigned i = 0; i < expr->getNumComponents(); ++i) {
+    const clang::OffsetOfNode &node = expr->getComponent(i);
+    if (node.getKind() == clang::OffsetOfNode::Array) {
+      type = ctx_.getAsArrayType(type)->getElementType();
+      indices += std::format(
+          " + ({}) * {}",
+          ConvertOffsetIndex(expr->getIndexExpr(node.getArrayExprIndex())),
+          ctx_.getTypeSizeInChars(type).getQuantity());
+    } else if (node.getKind() == clang::OffsetOfNode::Base) {
+      auto base = node.getBase()->getType();
+      offset += ctx_.getASTRecordLayout(type->getAsRecordDecl())
+                    .getBaseClassOffset(base->getAsCXXRecordDecl());
+      type = base;
+    } else {
+      ENSURE(node.getKind() == clang::OffsetOfNode::Field);
+      offset += ctx_.toCharUnitsFromBits(ctx_.getFieldOffset(node.getField()));
+      type = node.getField()->getType();
+    }
+  }
+  EmitFresh(std::format("({}_usize{})", offset.getQuantity(), indices));
   return false;
 }
 

@@ -16,7 +16,7 @@ impl std_default_delete_A_ {
     pub fn operator_call(this: LvalueRef<Const<Self>>, mut p: Ptr<A>) {
         let this = this.const_cast();
         const _: () = assert!(true, "!is_void<T>::value");;
-        const _: () = assert!((16usize > 0_usize), "sizeof(T) > 0");;
+        const _: () = assert!(16usize > 0_usize, "sizeof(T) > 0");;
         {
             let __p = (p).clone();
             if !__p.is_null() {
@@ -37,7 +37,7 @@ impl std_default_delete_B_ {
     pub fn operator_call(this: LvalueRef<Const<Self>>, mut p: Ptr<B>) {
         let this = this.const_cast();
         const _: () = assert!(true, "!is_void<T>::value");;
-        const _: () = assert!((48usize > 0_usize), "sizeof(T) > 0");;
+        const _: () = assert!(48usize > 0_usize, "sizeof(T) > 0");;
         {
             let __p = (p).clone();
             if !__p.is_null() {
@@ -58,7 +58,7 @@ impl std_default_delete_C_ {
     pub fn operator_call(this: LvalueRef<Const<Self>>, mut p: Ptr<C>) {
         let this = this.const_cast();
         const _: () = assert!(true, "!is_void<T>::value");;
-        const _: () = assert!((16usize > 0_usize), "sizeof(T) > 0");;
+        const _: () = assert!(16usize > 0_usize, "sizeof(T) > 0");;
         {
             let __p = (p).clone();
             if !__p.is_null() {
@@ -130,12 +130,12 @@ impl std___unique_ptr_data_A_ptr__std_default_delete_A___true_ {
         let mut old: Ptr<A> = field!(this, pointer_).cloned();
         field!(this, pointer_).write((p).clone());
         if !((old).is_null()) {
-            ({
+            {
                 std___unique_ptr_data_A_ptr__std_default_delete_A___true_::__destroy(
                     LvalueRef::bind(this.clone()),
                     (old).clone(),
                 )
-            });
+            };
         }
     }
     pub fn __assign_8_struct_C_ptr_struct_std_default_delete_struct_C__1(
@@ -145,12 +145,12 @@ impl std___unique_ptr_data_A_ptr__std_default_delete_A___true_ {
     ) {
         let this = this.as_pointer();
         let _a1 = _a1.as_pointer();
-        ({
+        {
             std___unique_ptr_data_A_ptr__std_default_delete_A___true_::__reset(
                 LvalueRef::bind(this.clone()),
                 (p).clone(),
             )
-        });
+        };
     }
 }
 #[derive(TypeTraits)]
@@ -254,9 +254,7 @@ impl std_unique_ptr_A__std_default_delete_A__ {
         let other = other.as_pointer();
         std___unique_ptr_data_A_ptr__std_default_delete_A___true_::constructor_4_3(
             field_ptr!(this, data_),
-            ({
-                std_unique_ptr_A__std_default_delete_A__::release(LvalueRef::bind((other).clone()))
-            }),
+            { std_unique_ptr_A__std_default_delete_A__::release(LvalueRef::bind((other).clone())) },
             LvalueRef::bind(field_ptr!(other, data_)),
             TrueType,
         );
@@ -281,12 +279,12 @@ impl std_unique_ptr_A__std_default_delete_A__ {
     }
     pub fn reset(this: LvalueRef<Self>, mut p: Ptr<A>) {
         let this = this.as_pointer();
-        ({
+        {
             std___unique_ptr_data_A_ptr__std_default_delete_A___true_::__reset(
                 LvalueRef::bind(field_ptr!(this, data_)),
                 (p).clone(),
             )
-        });
+        };
     }
     pub fn operator_assign_11_struct_C_struct_std_default_delete_struct_C_(
         this: LvalueRef<Self>,
@@ -294,9 +292,9 @@ impl std_unique_ptr_A__std_default_delete_A__ {
     ) -> LvalueRef<std_unique_ptr_A__std_default_delete_A__> {
         let this = this.as_pointer();
         let other = other.as_pointer();
-        ({
-            std___unique_ptr_data_A_ptr__std_default_delete_A___true_::__assign_8_struct_C_ptr_struct_std_default_delete_struct_C__1 ( LvalueRef::bind(field_ptr!(this , data_) ) , (( { std_unique_ptr_C__std_default_delete_C__::release ( LvalueRef::bind((other ).clone()) , ) } ) ).map_non_null(|__p| field_ptr!(__p, __base)) , LvalueRef ::bind ( field_ptr!(other , data_) ) , )
-        });
+        {
+            std___unique_ptr_data_A_ptr__std_default_delete_A___true_::__assign_8_struct_C_ptr_struct_std_default_delete_struct_C__1 ( LvalueRef::bind(field_ptr!(this , data_) ) , (  { std_unique_ptr_C__std_default_delete_C__::release ( LvalueRef::bind((other ).clone()) , ) }   ).map_non_null(|__p| field_ptr!(__p, __base)) , LvalueRef ::bind ( field_ptr!(other , data_) ) , )
+        };
         return LvalueRef::bind((this).clone());
     }
 }
@@ -304,12 +302,12 @@ impl Destructible for std_unique_ptr_A__std_default_delete_A__ {
     fn destroy(this: LvalueRef<Self>) {
         let this = this.as_pointer();
         if !((field!(field!(this, data_), pointer_).cloned()).is_null()) {
-            ({
+            {
                 std___unique_ptr_data_A_ptr__std_default_delete_A___true_::__destroy(
                     LvalueRef::bind(field_ptr!(this, data_)),
                     field!(field!(this, data_), pointer_).cloned(),
                 )
-            });
+            };
         }
         field!(field!(this, data_), pointer_).write(Ptr::<A>::null());
     }
@@ -347,12 +345,12 @@ impl Destructible for std_unique_ptr_B__std_default_delete_B__ {
     fn destroy(this: LvalueRef<Self>) {
         let this = this.as_pointer();
         if !((field!(field!(this, data_), pointer_).cloned()).is_null()) {
-            ({
+            {
                 std___unique_ptr_data_B_ptr__std_default_delete_B___true_::__destroy(
                     LvalueRef::bind(field_ptr!(this, data_)),
                     field!(field!(this, data_), pointer_).cloned(),
                 )
-            });
+            };
         }
         field!(field!(this, data_), pointer_).write(Ptr::<B>::null());
     }
@@ -386,12 +384,12 @@ impl Destructible for std_unique_ptr_C__std_default_delete_C__ {
     fn destroy(this: LvalueRef<Self>) {
         let this = this.as_pointer();
         if !((field!(field!(this, data_), pointer_).cloned()).is_null()) {
-            ({
+            {
                 std___unique_ptr_data_C_ptr__std_default_delete_C___true_::__destroy(
                     LvalueRef::bind(field_ptr!(this, data_)),
                     field!(field!(this, data_), pointer_).cloned(),
                 )
-            });
+            };
         }
         field!(field!(this, data_), pointer_).write(Ptr::<C>::null());
     }
@@ -432,7 +430,7 @@ pub fn make_unique_2(
     let args = args.as_pointer();
     std_unique_ptr_C__std_default_delete_C__::constructor_3_1(__return.clone(), {
         let __p = Ptr::alloc(<C as ZeroInitialization>::zero_init());
-        C::constructor_1(__p.clone(), (args.read()));
+        C::constructor_1(__p.clone(), args.read());
         __p
     });
     return;
@@ -444,7 +442,7 @@ pub fn make_unique_3(
     let args = args.as_pointer();
     std_unique_ptr_C__std_default_delete_C__::constructor_3_1(__return.clone(), {
         let __p = Ptr::alloc(<C as ZeroInitialization>::zero_init());
-        C::constructor_1(__p.clone(), (args.read()));
+        C::constructor_1(__p.clone(), args.read());
         __p
     });
     return;
@@ -626,7 +624,7 @@ impl B {
         let this = this.const_cast();
         __return.write({
             let mut __s = (Ptr::<i8>::from_string_literal(b"B")).to_c_bytes();
-            __s.extend_from_slice((&(*this.upgrade().deref()).s));
+            __s.extend_from_slice(&(*this.upgrade().deref()).s);
             __s
         });
         return;
@@ -645,7 +643,7 @@ impl Destructible for B {
     fn destroy(this: LvalueRef<Self>) {
         let this = this.as_pointer();
         field!(field!(this, __base), __vptr).write(VPtr::new(&B::__VTABLE_0));
-        printf!(b"~B(%s) ", (field_ref!(this, s).decay()));
+        printf!(b"~B(%s) ", field_ref!(this, s).decay());
         Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, s)));
         Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, __base)));
     }
@@ -733,7 +731,7 @@ impl C {
     }
     pub fn who(this: LvalueRef<Const<Self>>, __return: Ptr<Vec<i8>>) {
         let this = this.const_cast();
-        __return .write ( { temporary!(__tmp_2: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));{let mut __s = (Ptr::<i8 >::from_string_literal(b"C" ) ).to_c_bytes(); __s.extend_from_slice((&(*temporary!(__tmp_2 = Rc::new(RefCell::new((field!(this , n).read() ).format_into(&mut std::fmt::NumBuffer::new()).bytes().map(|__b| __b as i8).chain([0]).collect::<Vec<_>>() ))) .upgrade().deref()) )); __s} } ) ;
+        __return .write ( { temporary!(__tmp_2: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));{let mut __s = (Ptr::<i8 >::from_string_literal(b"C" ) ).to_c_bytes(); __s.extend_from_slice( &(*temporary!(__tmp_2 = Rc::new(RefCell::new((field!(this , n).read() ).format_into(&mut std::fmt::NumBuffer::new()).bytes().map(|__b| __b as i8).chain([0]).collect::<Vec<_>>() ))) .upgrade().deref())  ); __s} } ) ;
         return;
     }
     pub fn constructor_3(this: Ptr<Self>, _a0: LvalueRef<Const<C>>) {
@@ -757,28 +755,25 @@ impl C {
 }
 pub fn make_6(__return: Ptr<std_unique_ptr_A__std_default_delete_A__>, i: i32) {
     let i: Value<i32> = Rc::new(RefCell::new(i));
-    if (((*i.borrow()) % 2) != 0) {
+    if ((*i.borrow()) % 2) != 0 {
         {
             temporary!(__tmp_4: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             temporary!(__tmp_3: Value<std_unique_ptr_B__std_default_delete_B__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             std_unique_ptr_A__std_default_delete_A__::constructor_7_2(
                 __return.clone(),
-                RvalueRef::bind(temporary!(
-                    __tmp_3,
-                    ({
-                        temporary!(
-                            __tmp_4 = Rc::new(RefCell::new(
-                                ({ (*i.borrow()) })
-                                    .format_into(&mut std::fmt::NumBuffer::new())
-                                    .bytes()
-                                    .map(|__b| __b as i8)
-                                    .chain([0])
-                                    .collect::<Vec<_>>()
-                            ))
-                        );
-                        make_unique_1(__tmp_3.as_pointer(), RvalueRef::bind(__tmp_4.as_pointer()))
-                    })
-                )),
+                RvalueRef::bind(temporary!(__tmp_3, {
+                    temporary!(
+                        __tmp_4 = Rc::new(RefCell::new(
+                            ({ *i.borrow() })
+                                .format_into(&mut std::fmt::NumBuffer::new())
+                                .bytes()
+                                .map(|__b| __b as i8)
+                                .chain([0])
+                                .collect::<Vec<_>>()
+                        ))
+                    );
+                    make_unique_1(__tmp_3.as_pointer(), RvalueRef::bind(__tmp_4.as_pointer()))
+                })),
             )
         };
         return;
@@ -787,10 +782,9 @@ pub fn make_6(__return: Ptr<std_unique_ptr_A__std_default_delete_A__>, i: i32) {
         temporary!(__tmp_5: Value<std_unique_ptr_C__std_default_delete_C__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         std_unique_ptr_A__std_default_delete_A__::constructor_7_3(
             __return.clone(),
-            RvalueRef::bind(temporary!(
-                __tmp_5,
-                ({ make_unique_2(__tmp_5.as_pointer(), LvalueRef::bind(i.as_pointer()),) })
-            )),
+            RvalueRef::bind(temporary!(__tmp_5, {
+                make_unique_2(__tmp_5.as_pointer(), LvalueRef::bind(i.as_pointer()))
+            })),
         )
     };
     return;
@@ -801,11 +795,10 @@ pub fn use_7(a: LvalueRef<Const<A>>) {
         temporary!(__tmp_6: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         printf!(
             b"%s ",
-            (temporary!(
-                __tmp_6,
-                ({ A::who_virtual(LvalueRef::bind((a).clone()), __tmp_6.as_pointer(),) })
-            )
-            .decay())
+            temporary!(__tmp_6, {
+                A::who_virtual(LvalueRef::bind((a).clone()), __tmp_6.as_pointer())
+            })
+            .decay()
         )
     };
 }
@@ -815,22 +808,17 @@ pub fn take_8(a: ParameterObject<std_unique_ptr_A__std_default_delete_A__>) {
         temporary!(__tmp_7: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         printf!(
             b"t:%s ",
-            (temporary!(
-                __tmp_7,
-                ({
-                    A::who_virtual(
-                        LvalueRef::bind(
-                            ({
-                                std_unique_ptr_A__std_default_delete_A__::operator_arrow(
-                                    LvalueRef::bind((a).clone()),
-                                )
-                            }),
-                        ),
-                        __tmp_7.as_pointer(),
-                    )
-                })
-            )
-            .decay())
+            temporary!(__tmp_7, {
+                A::who_virtual(
+                    LvalueRef::bind({
+                        std_unique_ptr_A__std_default_delete_A__::operator_arrow(LvalueRef::bind(
+                            (a).clone(),
+                        ))
+                    }),
+                    __tmp_7.as_pointer(),
+                )
+            })
+            .decay()
         )
     };
 }
@@ -841,18 +829,18 @@ pub fn main() {
 fn main_0() -> i32 {
     object!(
         mut v,
-        (CxxVector<std_unique_ptr_A__std_default_delete_A__>),
-        |v| CxxVector::construct((v), ())
+        CxxVector<std_unique_ptr_A__std_default_delete_A__>,
+        |v| CxxVector::construct(v, ())
     );
     {
         let mut i: i32 = 0;
-        'loop_: while (i < 4) {
+        'loop_: while i < 4 {
             'for_body: {
                 {
                     temporary!(__tmp_8: Value<std_unique_ptr_A__std_default_delete_A__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                     CxxVector::push_back(
-                        (&mut v),
-                        (temporary!(__tmp_8, ({ make_6(__tmp_8.as_pointer(), i,) }))).bind_rvalue(),
+                        &mut v,
+                        (temporary!(__tmp_8, { make_6(__tmp_8.as_pointer(), i,) })).bind_rvalue(),
                     )
                 };
             }
@@ -871,7 +859,7 @@ fn main_0() -> i32 {
             let p: Ptr<std_unique_ptr_A__std_default_delete_A__> =
                 (Indirection::indirection((__begin1.as_pointer()).bind_lvalue_const()))
                     .as_pointer();
-            ({
+            {
                 use_7(LvalueRef::bind(
                     ({
                         std_unique_ptr_A__std_default_delete_A__::operator_deref(LvalueRef::bind(
@@ -880,13 +868,13 @@ fn main_0() -> i32 {
                     })
                     .as_pointer(),
                 ))
-            });
+            };
             field!(
-                ({
+                {
                     std_unique_ptr_A__std_default_delete_A__::operator_arrow(LvalueRef::bind(
                         (p).clone(),
                     ))
-                }),
+                },
                 k
             )
             .with_mut(|__v| __v.postfix_inc());
@@ -895,11 +883,11 @@ fn main_0() -> i32 {
     printf!(
         b"%d\n",
         field!(
-            ({
+            {
                 std_unique_ptr_A__std_default_delete_A__::operator_arrow(LvalueRef::bind(
-                    (v).element((0_usize)),
+                    (v).element(0_usize),
                 ))
-            }),
+            },
             k
         )
         .read()
@@ -909,21 +897,18 @@ __p } ).map_non_null(|__p| field_ptr!(__p, __base)) ));
     {
         temporary!(__tmp_11: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_10: Value<std_unique_ptr_C__std_default_delete_C__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        ({
-            temporary!(
-                __tmp_10,
-                ({
-                    temporary!(__tmp_11 = Rc::new(RefCell::new(7)));
-                    make_unique_3(
-                        __tmp_10.as_pointer(),
-                        RvalueRef::bind(__tmp_11.as_pointer()),
-                    )
-                })
-            );
+        {
+            temporary!(__tmp_10, {
+                temporary!(__tmp_11 = Rc::new(RefCell::new(7)));
+                make_unique_3(
+                    __tmp_10.as_pointer(),
+                    RvalueRef::bind(__tmp_11.as_pointer()),
+                )
+            });
             std_unique_ptr_A__std_default_delete_A__ :: operator_assign_11_struct_C_struct_std_default_delete_struct_C_ ( LvalueRef::bind(p .as_pointer() ) , RvalueRef ::bind ( __tmp_10.as_pointer() ) , )
-        })
+        }
     };
-    ({
+    {
         use_7(LvalueRef::bind(
             ({
                 std_unique_ptr_A__std_default_delete_A__::operator_deref(LvalueRef::bind(
@@ -932,12 +917,12 @@ __p } ).map_non_null(|__p| field_ptr!(__p, __base)) ));
             })
             .as_pointer(),
         ))
-    });
-    ({
+    };
+    {
         std_unique_ptr_A__std_default_delete_A__::reset ( LvalueRef::bind(p .as_pointer() ) , ({ let __p = Ptr::alloc(<B  as ZeroInitialization>::zero_init()); { temporary!(__tmp_12: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));B::constructor_1(__p.clone(), ParameterObject::bind(temporary!(__tmp_12 = Rc::new(RefCell::new({let mut __bytes = (Ptr::<i8 >::from_string_literal(b"y" ) ).to_c_bytes(); __bytes.push(0); __bytes} )))) ) } ;
 __p } ).map_non_null(|__p| field_ptr!(__p, __base)) , )
-    });
-    ({
+    };
+    {
         use_7(LvalueRef::bind(
             ({
                 std_unique_ptr_A__std_default_delete_A__::operator_deref(LvalueRef::bind(
@@ -946,10 +931,10 @@ __p } ).map_non_null(|__p| field_ptr!(__p, __base)) , )
             })
             .as_pointer(),
         ))
-    });
+    };
     {
         temporary!(__tmp_13: Value<std_unique_ptr_A__std_default_delete_A__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        ({
+        {
             temporary!(
                 __tmp_13,
                 std_unique_ptr_A__std_default_delete_A__::constructor_6(
@@ -958,24 +943,26 @@ __p } ).map_non_null(|__p| field_ptr!(__p, __base)) , )
                 )
             );
             take_8(ParameterObject::bind(__tmp_13.as_pointer()))
-        })
+        }
     };
     printf!(
         b"%d\n",
-        (({ operator_eq_0(LvalueRef::bind(p.as_pointer()), Ptr::<()>::null().to_any(),) }) as i32)
+        ({ operator_eq_0(LvalueRef::bind(p.as_pointer()), Ptr::<()>::null().to_any(),) }) as i32
     );
-    object!(b, (std_unique_ptr_B__std_default_delete_B__), |b| ({
+    object!(b, std_unique_ptr_B__std_default_delete_B__, |b| ({
         make_unique_4(b.clone(), Ptr::<i8>::from_string_literal(b"z"))
     }));
     let mut raw_: Ptr<A> =
         ({ std_unique_ptr_B__std_default_delete_B__::get(LvalueRef::bind(b.as_pointer())) })
             .map_non_null(|__p| field_ptr!(__p, __base));
-    ({ use_7(LvalueRef::bind((raw_).clone())) });
+    {
+        use_7(LvalueRef::bind((raw_).clone()))
+    };
     object!(
         up,
         std_unique_ptr_A__std_default_delete_A__::constructor_7_2(RvalueRef::bind(b.as_pointer()))
     );
-    ({
+    {
         use_7(LvalueRef::bind(
             ({
                 std_unique_ptr_A__std_default_delete_A__::operator_deref(LvalueRef::bind(
@@ -984,9 +971,9 @@ __p } ).map_non_null(|__p| field_ptr!(__p, __base)) , )
             })
             .as_pointer(),
         ))
-    });
+    };
     let mut rel: Ptr<A> =
-        ({ std_unique_ptr_A__std_default_delete_A__::release(LvalueRef::bind(up.as_pointer())) });
+        { std_unique_ptr_A__std_default_delete_A__::release(LvalueRef::bind(up.as_pointer())) };
     {
         let __p = (rel).clone();
         if !__p.is_null() {
@@ -996,7 +983,7 @@ __p } ).map_non_null(|__p| field_ptr!(__p, __base)) , )
         }
     };
     printf!(b"\n");
-    CxxVector::clear((&mut v));
+    CxxVector::clear(&mut v);
     printf!(b"\n");
     0
 }

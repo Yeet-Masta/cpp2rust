@@ -49,8 +49,8 @@ impl Buf {
 }
 impl Destructible for Buf {
     unsafe fn destroy(this: LvalueRef<Self>) {
-        let this = (this.as_ptr() as *mut Buf);
-        c_free(((*this).p as *mut ::libc::c_void));
+        let this = this.as_ptr() as *mut Buf;
+        c_free((*this).p as *mut ::libc::c_void);
     }
 }
 #[repr(C)]
@@ -96,36 +96,36 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     let mut c: *mut Ctx = {
-        let __p: *mut Ctx = (c_malloc((::std::mem::size_of::<Ctx>()))).cast();
+        let __p: *mut Ctx = (c_malloc(::std::mem::size_of::<Ctx>())).cast();
         Ctx::constructor_1(__p, 3);
         __p
     };
     libc::printf(
         c"%d %d %d %d\n".as_ptr() as *const libc::c_char,
-        ((*c).a),
-        ((*c).keys[(4) as usize].cur),
-        ((*c).grid[(1) as usize][(2) as usize].next),
-        ((*c).bufs[(1) as usize].n),
+        (*c).a,
+        (*c).keys[(4) as usize].cur,
+        (*c).grid[(1) as usize][(2) as usize].next,
+        (*c).bufs[(1) as usize].n,
     );
     (*c).keys[(2) as usize].cur = 9;
-    let mut k: *mut Key = (&mut (*c).keys[(1) as usize] as *mut Key);
+    let mut k: *mut Key = &mut (*c).keys[(1) as usize] as *mut Key;
     k.prefix_inc();
-    libc::printf(c"%d\n".as_ptr() as *const libc::c_char, ((*k).cur));
-    (*c).bufs[(0) as usize].p = ((c_malloc((8_usize))) as *mut f32);
+    libc::printf(c"%d\n".as_ptr() as *const libc::c_char, (*k).cur);
+    (*c).bufs[(0) as usize].p = (c_malloc(8_usize)) as *mut f32;
     (*(*c).bufs[(0) as usize].p.offset((1) as isize)) = 2.5_f32;
     libc::printf(
         c"%g\n".as_ptr() as *const libc::c_char,
-        ((*(*c).bufs[(0) as usize].p.offset((1) as isize)) as f64),
+        (*(*c).bufs[(0) as usize].p.offset((1) as isize)) as f64,
     );
     let mut d: Ctx = (*c).clone();
     let _dtor_d = DestroyGuard::new(&raw mut d);
     d.bufs[(0) as usize].p = std::ptr::null_mut();
     libc::printf(
         c"%d\n".as_ptr() as *const libc::c_char,
-        (d.keys[(2) as usize].cur),
+        d.keys[(2) as usize].cur,
     );
     Destructible::destroy(ReferenceBinding::bind_lvalue(c));
-    c_free((c as *mut ::libc::c_void));
+    c_free(c as *mut ::libc::c_void);
     0
 }
 pub unsafe fn __cpp2rust_init_globals() {}

@@ -15,7 +15,7 @@ pub struct std_default_delete_Complexarrarr_ {}
 impl std_default_delete_Complexarrarr_ {
     pub fn operator_call_3_struct_Complex(this: LvalueRef<Const<Self>>, mut p: Ptr<Complex_>) {
         let this = this.const_cast();
-        const _: () = assert!((16usize > 0_usize), "sizeof(T) > 0");;
+        const _: () = assert!(16usize > 0_usize, "sizeof(T) > 0");;
         p.delete();
     }
 }
@@ -28,7 +28,7 @@ pub struct std_default_delete_intarrarr_ {}
 impl std_default_delete_intarrarr_ {
     pub fn operator_call_3_int(this: LvalueRef<Const<Self>>, mut p: Ptr<i32>) {
         let this = this.const_cast();
-        const _: () = assert!((::std::mem::size_of::<i32>() > 0_usize), "sizeof(T) > 0");;
+        const _: () = assert!(::std::mem::size_of::<i32>() > 0_usize, "sizeof(T) > 0");;
         p.delete();
     }
 }
@@ -115,7 +115,7 @@ impl std_unique_ptr_Complexarrarr__std_default_delete_Complexarrarr__ {
         other: RvalueRef<std_unique_ptr_Complexarrarr__std_default_delete_Complexarrarr__>,
     ) {
         let other = other.as_pointer();
-        std___unique_ptr_data_Complex_ptr__std_default_delete_Complexarrarr___true_::constructor_4_1(field_ptr!(this, data_), ( { std_unique_ptr_Complexarrarr__std_default_delete_Complexarrarr__::release ( LvalueRef::bind((other ).clone()) , ) } ) , LvalueRef::bind(field_ptr!(other , data_) ), TrueType ) ;
+        std___unique_ptr_data_Complex_ptr__std_default_delete_Complexarrarr___true_::constructor_4_1(field_ptr!(this, data_),   { std_unique_ptr_Complexarrarr__std_default_delete_Complexarrarr__::release ( LvalueRef::bind((other ).clone()) , ) }   , LvalueRef::bind(field_ptr!(other , data_) ), TrueType ) ;
     }
     pub fn operator_index(this: LvalueRef<Const<Self>>, mut i: usize) -> LvalueRef<Complex_> {
         let this = this.const_cast();
@@ -136,9 +136,9 @@ impl Destructible for std_unique_ptr_Complexarrarr__std_default_delete_Complexar
     fn destroy(this: LvalueRef<Self>) {
         let this = this.as_pointer();
         if !((field!(field!(this, data_), pointer_).cloned()).is_null()) {
-            ({
+            {
                 std___unique_ptr_data_Complex_ptr__std_default_delete_Complexarrarr___true_::__destroy ( LvalueRef::bind(field_ptr!(this , data_) ) , field!(field!(this , data_), pointer_).cloned() , )
-            });
+            };
         }
         field!(field!(this, data_), pointer_).write(Ptr::<Complex_>::null());
     }
@@ -174,12 +174,12 @@ impl Destructible for std_unique_ptr_intarrarr__std_default_delete_intarrarr__ {
     fn destroy(this: LvalueRef<Self>) {
         let this = this.as_pointer();
         if !((field!(field!(this, data_), pointer_).cloned()).is_null()) {
-            ({
+            {
                 std___unique_ptr_data_int_ptr__std_default_delete_intarrarr___true_::__destroy(
                     LvalueRef::bind(field_ptr!(this, data_)),
                     field!(field!(this, data_), pointer_).cloned(),
                 )
-            });
+            };
         }
         field!(field!(this, data_), pointer_).write(Ptr::<i32>::null());
     }
@@ -220,18 +220,18 @@ pub struct Complex_ {
     pub img: f64,
 }
 pub fn Product_2(mut z1: Complex_, mut z2: Complex_) -> Complex_ {
-    let mut ac: f64 = (z1.re * z2.re);
-    let mut bd: f64 = (z1.img * z2.img);
-    let mut ad: f64 = (z1.re * z2.img);
-    let mut bc: f64 = (z1.img * z2.re);
+    let mut ac: f64 = z1.re * z2.re;
+    let mut bd: f64 = z1.img * z2.img;
+    let mut ad: f64 = z1.re * z2.img;
+    let mut bc: f64 = z1.img * z2.re;
     return Complex_ {
         re: (ac - bd),
         img: (ad + bc),
     };
 }
 pub fn Sum_3(mut z1: Complex_, mut z2: Complex_) -> Complex_ {
-    let mut ac: f64 = (z1.re + z2.re);
-    let mut bd: f64 = (z1.img + z2.img);
+    let mut ac: f64 = z1.re + z2.re;
+    let mut bd: f64 = z1.img + z2.img;
     return Complex_ { re: ac, img: bd };
 }
 pub fn Neg_4(mut z1: Complex_) -> Complex_ {
@@ -248,11 +248,11 @@ pub fn fft_5(
     let a = a.as_pointer();
     object!(
         y,
-        (std_unique_ptr_Complexarrarr__std_default_delete_Complexarrarr__),
-        |y| ({ make_unique_0(y.clone(), (N as usize),) })
+        std_unique_ptr_Complexarrarr__std_default_delete_Complexarrarr__,
+        |y| ({ make_unique_0(y.clone(), N as usize,) })
     );
-    if (N == 1) {
-        let __rhs = Complex_ { re : field!((( { std_unique_ptr_Complexarrarr__std_default_delete_Complexarrarr__ :: operator_index ( LvalueRef::bind((a ).clone()) , 0_usize , ) } ) ).as_pointer(), re).read() , img : field!((( { std_unique_ptr_Complexarrarr__std_default_delete_Complexarrarr__ :: operator_index ( LvalueRef::bind((a ).clone()) , 0_usize , ) } ) ).as_pointer(), img).read() , } ;
+    if N == 1 {
+        let __rhs = Complex_ { re : field!((  { std_unique_ptr_Complexarrarr__std_default_delete_Complexarrarr__ :: operator_index ( LvalueRef::bind((a ).clone()) , 0_usize , ) }   ).as_pointer(), re).read() , img : field!((  { std_unique_ptr_Complexarrarr__std_default_delete_Complexarrarr__ :: operator_index ( LvalueRef::bind((a ).clone()) , 0_usize , ) }   ).as_pointer(), img).read() , } ;
         ({
             std_unique_ptr_Complexarrarr__std_default_delete_Complexarrarr__::operator_index(
                 LvalueRef::bind(y.as_pointer()),
@@ -269,100 +269,98 @@ pub fn fft_5(
     }
     object!(
         w,
-        (std_unique_ptr_Complexarrarr__std_default_delete_Complexarrarr__),
-        |w| ({ make_unique_0(w.clone(), (N as usize),) })
+        std_unique_ptr_Complexarrarr__std_default_delete_Complexarrarr__,
+        |w| ({ make_unique_0(w.clone(), N as usize,) })
     );
     {
         let mut i: i32 = 0;
-        'loop_: while (i < N) {
+        'loop_: while i < N {
             'for_body: {
                 let mut alpha: f64 =
-                    ((((-2_i32 as f64) * 3.141592653589793_f64) * (i as f64)) / (N as f64));
+                    (((-2_i32 as f64) * 3.141592653589793_f64) * (i as f64)) / (N as f64);
                 let __rhs = Complex_ {
                     re: (alpha).cos(),
                     img: (alpha).sin(),
                 };
-                (( { std_unique_ptr_Complexarrarr__std_default_delete_Complexarrarr__ :: operator_index ( LvalueRef::bind(w .as_pointer() ) , ( i as usize ) , ) } ) ).as_pointer() .write( __rhs ) ;
+                (  { std_unique_ptr_Complexarrarr__std_default_delete_Complexarrarr__ :: operator_index ( LvalueRef::bind(w .as_pointer() ) ,   i as usize   , ) }   ).as_pointer() .write( __rhs ) ;
             }
             i.postfix_inc();
         }
     }
     object!(
         A0,
-        (std_unique_ptr_Complexarrarr__std_default_delete_Complexarrarr__),
-        |A0| ({ make_unique_0(A0.clone(), ((N / 2) as usize),) })
+        std_unique_ptr_Complexarrarr__std_default_delete_Complexarrarr__,
+        |A0| ({ make_unique_0(A0.clone(), (N / 2) as usize,) })
     );
     object!(
         A1,
-        (std_unique_ptr_Complexarrarr__std_default_delete_Complexarrarr__),
-        |A1| ({ make_unique_0(A1.clone(), ((N / 2) as usize),) })
+        std_unique_ptr_Complexarrarr__std_default_delete_Complexarrarr__,
+        |A1| ({ make_unique_0(A1.clone(), (N / 2) as usize,) })
     );
     {
         let mut i: i32 = 0;
-        'loop_: while (i < (N / 2)) {
+        'loop_: while i < (N / 2) {
             'for_body: {
-                let __rhs = Complex_ { re : field!((( { std_unique_ptr_Complexarrarr__std_default_delete_Complexarrarr__ :: operator_index ( LvalueRef::bind((a ).clone()) , ( ( ( i * 2 ) ) as usize ) , ) } ) ).as_pointer(), re).read() , img : field!((( { std_unique_ptr_Complexarrarr__std_default_delete_Complexarrarr__ :: operator_index ( LvalueRef::bind((a ).clone()) , ( ( ( i * 2 ) ) as usize ) , ) } ) ).as_pointer(), img).read() , } ;
-                (( { std_unique_ptr_Complexarrarr__std_default_delete_Complexarrarr__ :: operator_index ( LvalueRef::bind(A0 .as_pointer() ) , ( i as usize ) , ) } ) ).as_pointer() .write( __rhs ) ;
-                let __rhs = Complex_ { re : field!((( { std_unique_ptr_Complexarrarr__std_default_delete_Complexarrarr__ :: operator_index ( LvalueRef::bind((a ).clone()) , ( ( ( ( i * 2 ) + 1 ) ) as usize ) , ) } ) ).as_pointer(), re).read() , img : field!((( { std_unique_ptr_Complexarrarr__std_default_delete_Complexarrarr__ :: operator_index ( LvalueRef::bind((a ).clone()) , ( ( ( ( i * 2 ) + 1 ) ) as usize ) , ) } ) ).as_pointer(), img).read() , } ;
-                (( { std_unique_ptr_Complexarrarr__std_default_delete_Complexarrarr__ :: operator_index ( LvalueRef::bind(A1 .as_pointer() ) , ( i as usize ) , ) } ) ).as_pointer() .write( __rhs ) ;
+                let __rhs = Complex_ { re : field!((  { std_unique_ptr_Complexarrarr__std_default_delete_Complexarrarr__ :: operator_index ( LvalueRef::bind((a ).clone()) ,   (   i * 2   ) as usize   , ) }   ).as_pointer(), re).read() , img : field!((  { std_unique_ptr_Complexarrarr__std_default_delete_Complexarrarr__ :: operator_index ( LvalueRef::bind((a ).clone()) ,   (   i * 2   ) as usize   , ) }   ).as_pointer(), img).read() , } ;
+                (  { std_unique_ptr_Complexarrarr__std_default_delete_Complexarrarr__ :: operator_index ( LvalueRef::bind(A0 .as_pointer() ) ,   i as usize   , ) }   ).as_pointer() .write( __rhs ) ;
+                let __rhs = Complex_ { re : field!((  { std_unique_ptr_Complexarrarr__std_default_delete_Complexarrarr__ :: operator_index ( LvalueRef::bind((a ).clone()) ,   (   ( i * 2 ) + 1   ) as usize   , ) }   ).as_pointer(), re).read() , img : field!((  { std_unique_ptr_Complexarrarr__std_default_delete_Complexarrarr__ :: operator_index ( LvalueRef::bind((a ).clone()) ,   (   ( i * 2 ) + 1   ) as usize   , ) }   ).as_pointer(), img).read() , } ;
+                (  { std_unique_ptr_Complexarrarr__std_default_delete_Complexarrarr__ :: operator_index ( LvalueRef::bind(A1 .as_pointer() ) ,   i as usize   , ) }   ).as_pointer() .write( __rhs ) ;
             }
             i.postfix_inc();
         }
     }
     object!(
         y0,
-        (std_unique_ptr_Complexarrarr__std_default_delete_Complexarrarr__),
-        |y0| ({ fft_5(y0.clone(), LvalueRef::bind(A0.as_pointer()), (N / 2),) })
+        std_unique_ptr_Complexarrarr__std_default_delete_Complexarrarr__,
+        |y0| ({ fft_5(y0.clone(), LvalueRef::bind(A0.as_pointer()), N / 2,) })
     );
     object!(
         y1,
-        (std_unique_ptr_Complexarrarr__std_default_delete_Complexarrarr__),
-        |y1| ({ fft_5(y1.clone(), LvalueRef::bind(A1.as_pointer()), (N / 2),) })
+        std_unique_ptr_Complexarrarr__std_default_delete_Complexarrarr__,
+        |y1| ({ fft_5(y1.clone(), LvalueRef::bind(A1.as_pointer()), N / 2,) })
     );
     {
         let mut k: i32 = 0;
-        'loop_: while (k < (N / 2)) {
+        'loop_: while k < (N / 2) {
             'for_body: {
-                let mut yk: Complex_ = ({
+                let mut yk: Complex_ = {
                     Sum_3(
                         {
-                            (*(( { std_unique_ptr_Complexarrarr__std_default_delete_Complexarrarr__ :: operator_index ( LvalueRef::bind(y0 .as_pointer() ) , ( k as usize ) , ) } ) ).as_pointer().upgrade().deref())
+                            *(  { std_unique_ptr_Complexarrarr__std_default_delete_Complexarrarr__ :: operator_index ( LvalueRef::bind(y0 .as_pointer() ) ,   k as usize   , ) }   ).as_pointer().upgrade().deref()
                         },
-                        ({
+                        {
                             Product_2(
                                 {
-                                    (*(( { std_unique_ptr_Complexarrarr__std_default_delete_Complexarrarr__ :: operator_index ( LvalueRef::bind(w .as_pointer() ) , ( k as usize ) , ) } ) ).as_pointer().upgrade().deref())
+                                    *(  { std_unique_ptr_Complexarrarr__std_default_delete_Complexarrarr__ :: operator_index ( LvalueRef::bind(w .as_pointer() ) ,   k as usize   , ) }   ).as_pointer().upgrade().deref()
                                 },
                                 {
-                                    (*(( { std_unique_ptr_Complexarrarr__std_default_delete_Complexarrarr__ :: operator_index ( LvalueRef::bind(y1 .as_pointer() ) , ( k as usize ) , ) } ) ).as_pointer().upgrade().deref())
+                                    *(  { std_unique_ptr_Complexarrarr__std_default_delete_Complexarrarr__ :: operator_index ( LvalueRef::bind(y1 .as_pointer() ) ,   k as usize   , ) }   ).as_pointer().upgrade().deref()
                                 },
                             )
-                        }),
+                        },
                     )
-                });
-                (( { std_unique_ptr_Complexarrarr__std_default_delete_Complexarrarr__ :: operator_index ( LvalueRef::bind(y .as_pointer() ) , ( k as usize ) , ) } ) ).as_pointer() .write( Complex_ { re : yk . re , img : yk . img , } ) ;
-                let mut yk_n2: Complex_ = ({
+                };
+                (  { std_unique_ptr_Complexarrarr__std_default_delete_Complexarrarr__ :: operator_index ( LvalueRef::bind(y .as_pointer() ) ,   k as usize   , ) }   ).as_pointer() .write( Complex_ { re : yk . re , img : yk . img , } ) ;
+                let mut yk_n2: Complex_ = {
                     Sum_3(
                         {
-                            (*(( { std_unique_ptr_Complexarrarr__std_default_delete_Complexarrarr__ :: operator_index ( LvalueRef::bind(y0 .as_pointer() ) , ( k as usize ) , ) } ) ).as_pointer().upgrade().deref())
+                            *(  { std_unique_ptr_Complexarrarr__std_default_delete_Complexarrarr__ :: operator_index ( LvalueRef::bind(y0 .as_pointer() ) ,   k as usize   , ) }   ).as_pointer().upgrade().deref()
                         },
-                        ({
-                            Neg_4(
-                                ({
-                                    Product_2(
-                                        {
-                                            (*(( { std_unique_ptr_Complexarrarr__std_default_delete_Complexarrarr__ :: operator_index ( LvalueRef::bind(w .as_pointer() ) , ( k as usize ) , ) } ) ).as_pointer().upgrade().deref())
-                                        },
-                                        {
-                                            (*(( { std_unique_ptr_Complexarrarr__std_default_delete_Complexarrarr__ :: operator_index ( LvalueRef::bind(y1 .as_pointer() ) , ( k as usize ) , ) } ) ).as_pointer().upgrade().deref())
-                                        },
-                                    )
-                                }),
-                            )
-                        }),
+                        {
+                            Neg_4({
+                                Product_2(
+                                    {
+                                        *(  { std_unique_ptr_Complexarrarr__std_default_delete_Complexarrarr__ :: operator_index ( LvalueRef::bind(w .as_pointer() ) ,   k as usize   , ) }   ).as_pointer().upgrade().deref()
+                                    },
+                                    {
+                                        *(  { std_unique_ptr_Complexarrarr__std_default_delete_Complexarrarr__ :: operator_index ( LvalueRef::bind(y1 .as_pointer() ) ,   k as usize   , ) }   ).as_pointer().upgrade().deref()
+                                    },
+                                )
+                            })
+                        },
                     )
-                });
-                (( { std_unique_ptr_Complexarrarr__std_default_delete_Complexarrarr__ :: operator_index ( LvalueRef::bind(y .as_pointer() ) , ( ( ( k + ( N / 2 ) ) ) as usize ) , ) } ) ).as_pointer() .write( Complex_ { re : yk_n2 . re , img : yk_n2 . img , } ) ;
+                };
+                (  { std_unique_ptr_Complexarrarr__std_default_delete_Complexarrarr__ :: operator_index ( LvalueRef::bind(y .as_pointer() ) ,   (   k + ( N / 2 )   ) as usize   , ) }   ).as_pointer() .write( Complex_ { re : yk_n2 . re , img : yk_n2 . img , } ) ;
             }
             k.postfix_inc();
         }
@@ -384,51 +382,51 @@ fn main_0() -> i32 {
     let mut N: i32 = 4;
     object!(
         a,
-        (std_unique_ptr_Complexarrarr__std_default_delete_Complexarrarr__),
-        |a| ({ make_unique_0(a.clone(), (N as usize),) })
+        std_unique_ptr_Complexarrarr__std_default_delete_Complexarrarr__,
+        |a| ({ make_unique_0(a.clone(), N as usize,) })
     );
     {
         let mut i: i32 = 0;
-        'loop_: while (i < N) {
+        'loop_: while i < N {
             'for_body: {
-                (( { std_unique_ptr_Complexarrarr__std_default_delete_Complexarrarr__ :: operator_index ( LvalueRef::bind(a .as_pointer() ) , ( i as usize ) , ) } ) ).as_pointer() .write( Complex_ { re : ( ( i as f64 ) + 1_f64 ) , img : 0_f64 , } ) ;
+                (  { std_unique_ptr_Complexarrarr__std_default_delete_Complexarrarr__ :: operator_index ( LvalueRef::bind(a .as_pointer() ) ,   i as usize   , ) }   ).as_pointer() .write( Complex_ { re : ( ( i as f64 ) + 1_f64 ) , img : 0_f64 , } ) ;
             }
             i.postfix_inc();
         }
     }
     object!(
         b,
-        (std_unique_ptr_Complexarrarr__std_default_delete_Complexarrarr__),
+        std_unique_ptr_Complexarrarr__std_default_delete_Complexarrarr__,
         |b| ({ fft_5(b.clone(), LvalueRef::bind(a.as_pointer()), N,) })
     );
     object!(
         reals,
-        (std_unique_ptr_intarrarr__std_default_delete_intarrarr__),
-        |reals| ({ make_unique_1(reals.clone(), (N as usize),) })
+        std_unique_ptr_intarrarr__std_default_delete_intarrarr__,
+        |reals| ({ make_unique_1(reals.clone(), N as usize,) })
     );
     object!(
         imgs,
-        (std_unique_ptr_intarrarr__std_default_delete_intarrarr__),
-        |imgs| ({ make_unique_1(imgs.clone(), (N as usize),) })
+        std_unique_ptr_intarrarr__std_default_delete_intarrarr__,
+        |imgs| ({ make_unique_1(imgs.clone(), N as usize,) })
     );
     {
         let mut i: i32 = 0;
-        'loop_: while (i < N) {
+        'loop_: while i < N {
             'for_body: {
-                let __rhs = ( ( (field!((( { std_unique_ptr_Complexarrarr__std_default_delete_Complexarrarr__ :: operator_index ( LvalueRef::bind(b .as_pointer() ) , ( i as usize ) , ) } ) ).as_pointer(), re).read() ).round() ) as i32 ) ;
+                let __rhs =   ( (field!((  { std_unique_ptr_Complexarrarr__std_default_delete_Complexarrarr__ :: operator_index ( LvalueRef::bind(b .as_pointer() ) ,   i as usize   , ) }   ).as_pointer(), re).read() ).round() ) as i32   ;
                 ({
                     std_unique_ptr_intarrarr__std_default_delete_intarrarr__::operator_index(
                         LvalueRef::bind(reals.as_pointer()),
-                        (i as usize),
+                        i as usize,
                     )
                 })
                 .as_pointer()
                 .write(__rhs);
-                let __rhs = ( ( (field!((( { std_unique_ptr_Complexarrarr__std_default_delete_Complexarrarr__ :: operator_index ( LvalueRef::bind(b .as_pointer() ) , ( i as usize ) , ) } ) ).as_pointer(), img).read() ).round() ) as i32 ) ;
+                let __rhs =   ( (field!((  { std_unique_ptr_Complexarrarr__std_default_delete_Complexarrarr__ :: operator_index ( LvalueRef::bind(b .as_pointer() ) ,   i as usize   , ) }   ).as_pointer(), img).read() ).round() ) as i32   ;
                 ({
                     std_unique_ptr_intarrarr__std_default_delete_intarrarr__::operator_index(
                         LvalueRef::bind(imgs.as_pointer()),
-                        (i as usize),
+                        i as usize,
                     )
                 })
                 .as_pointer()
@@ -438,7 +436,7 @@ fn main_0() -> i32 {
         }
     }
     assert!(
-        (((({
+        ((({
             std_unique_ptr_intarrarr__std_default_delete_intarrarr__::operator_index(
                 LvalueRef::bind(reals.as_pointer()),
                 0_usize,
@@ -509,19 +507,19 @@ fn main_0() -> i32 {
             })
             .as_pointer()
             .read())
-                == -2_i32))
+                == -2_i32)
     );
     let mut l: i64 = -5000000000_i64;
     let mut ll: i64 = -6000000000_i64;
-    assert!(((l).abs() == 5000000000_i64));
-    assert!(((ll).abs() == 6000000000_i64));
-    let mut small: i64 = (-7_i32 as i64);
-    let mut small_ll: i64 = (-8_i32 as i64);
-    let mut narrowed: i32 = (((small).abs()) as i32);
-    let mut narrowed_ll: i32 = (((small_ll).abs()) as i32);
-    assert!((narrowed == 7));
-    assert!((narrowed_ll == 8));
-    assert!((({ magnitude_6() }) == 9_i64));
+    assert!((l).abs() == 5000000000_i64);
+    assert!((ll).abs() == 6000000000_i64);
+    let mut small: i64 = -7_i32 as i64;
+    let mut small_ll: i64 = -8_i32 as i64;
+    let mut narrowed: i32 = ((small).abs()) as i32;
+    let mut narrowed_ll: i32 = ((small_ll).abs()) as i32;
+    assert!(narrowed == 7);
+    assert!(narrowed_ll == 8);
+    assert!(({ magnitude_6() }) == 9_i64);
     return 0;
 }
 impl MoveAssignable for std_unique_ptr_Complexarrarr__std_default_delete_Complexarrarr__ {

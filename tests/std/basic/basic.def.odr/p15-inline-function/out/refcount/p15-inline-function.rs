@@ -82,7 +82,7 @@ pub struct AssertsDtorCountAtExit {
 impl Destructible for AssertsDtorCountAtExit {
     fn destroy(this: LvalueRef<Self>) {
         let this = this.as_pointer();
-        assert!((dtorCount_2.with(|rc| *rc.borrow()) == field!(this, expected).read()));
+        assert!(dtorCount_2.with(|rc| *rc.borrow()) == field!(this, expected).read());
     }
 }
 pub fn instance_4() -> LvalueRef<LifetimeTracked> {
@@ -122,22 +122,28 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    assert!((ctorCount_0.with(|rc| *rc.borrow()) == 0));
-    ({ LifetimeTracked::use_(LvalueRef::bind(({ instance_4() }).as_pointer())) });
-    ({ b_use_7() });
-    assert!((ctorCount_0.with(|rc| *rc.borrow()) == 1));
-    assert!((useCount_3.with(|rc| *rc.borrow()) == 2));
-    assert!((field!(({ instance_4() }).as_pointer(), uses).read() == 2));
-    assert!(((({ instance_4() }).as_pointer()) == ({ b_address_8() })));
-    assert!((ctorCount_0.with(|rc| *rc.borrow()) == 1));
-    assert!((copyCount_1.with(|rc| *rc.borrow()) == 0));
+    assert!(ctorCount_0.with(|rc| *rc.borrow()) == 0);
+    {
+        LifetimeTracked::use_(LvalueRef::bind(({ instance_4() }).as_pointer()))
+    };
+    {
+        b_use_7()
+    };
+    assert!(ctorCount_0.with(|rc| *rc.borrow()) == 1);
+    assert!(useCount_3.with(|rc| *rc.borrow()) == 2);
+    assert!(field!(({ instance_4() }).as_pointer(), uses).read() == 2);
+    assert!((({ instance_4() }).as_pointer()) == ({ b_address_8() }));
+    assert!(ctorCount_0.with(|rc| *rc.borrow()) == 1);
+    assert!(copyCount_1.with(|rc| *rc.borrow()) == 0);
     return 0;
 }
 pub fn b_use_7() {
-    ({ LifetimeTracked::use_(LvalueRef::bind(({ instance_4() }).as_pointer())) });
+    {
+        LifetimeTracked::use_(LvalueRef::bind(({ instance_4() }).as_pointer()))
+    };
 }
 pub fn b_address_8() -> Ptr<LifetimeTracked> {
-    return (({ instance_4() }).as_pointer());
+    return ({ instance_4() }).as_pointer();
 }
 pub fn __cpp2rust_init_globals() {
     let _ = ctorCount_0.with(|_| ());

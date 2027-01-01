@@ -40,7 +40,7 @@ pub struct D {
 impl D {
     pub fn sum(this: LvalueRef<Const<Self>>) -> i32 {
         let this = this.const_cast();
-        return (field!(field!(this, __base), x).read() + field!(this, y).read());
+        return field!(field!(this, __base), x).read() + field!(this, y).read();
     }
 }
 pub fn use_0(b: LvalueRef<Const<B>>) -> i32 {
@@ -58,20 +58,24 @@ fn main_0() -> i32 {
     let d: Value<D> = Rc::new(RefCell::new(<D>::default()));
     (*d.borrow_mut()).__base.x = 1;
     (*d.borrow_mut()).y = 2;
-    ({ B::setx(LvalueRef::bind(field_ptr!(d.as_pointer(), __base)), 5) });
-    ({ inc_1((field_ptr!(d.as_pointer(), __base))) });
-    let mut b: Ptr<B> = (field_ptr!(d.as_pointer(), __base));
-    ({
+    {
+        B::setx(LvalueRef::bind(field_ptr!(d.as_pointer(), __base)), 5)
+    };
+    {
+        inc_1(field_ptr!(d.as_pointer(), __base))
+    };
+    let mut b: Ptr<B> = field_ptr!(d.as_pointer(), __base);
+    {
         B::setx(
             LvalueRef::bind((b).clone()),
-            (({ B::getx(LvalueRef::bind((b).clone())) }) + 1),
+            ({ B::getx(LvalueRef::bind((b).clone())) }) + 1,
         )
-    });
+    };
     let mut c: B = { (*d.borrow()).__base };
     printf!(
         b"%d %d %d %d\n",
-        ({ D::sum(LvalueRef::bind(d.as_pointer()),) }),
-        ({ use_0(LvalueRef::bind(field_ptr!(d.as_pointer(), __base)),) }),
+        { D::sum(LvalueRef::bind(d.as_pointer()),) },
+        { use_0(LvalueRef::bind(field_ptr!(d.as_pointer(), __base)),) },
         c.x,
         field!(
             (b).map_non_null(|__p| __p.derived_ptr::<D>(offset_of_field!(D, __base))),

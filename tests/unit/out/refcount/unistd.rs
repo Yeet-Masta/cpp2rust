@@ -10,12 +10,12 @@ pub fn test_close_0() {
     let fds: Value<Box<[i32]>> =
         Rc::new(RefCell::new((0..2).map(|_| 0_i32).collect::<Box<[i32]>>()));
     assert!(
-        ({
+        {
             let mut __tmp_0 = { fds.decay() };
             match nix::unistd::pipe() {
                 Ok((__r, __w)) => {
                     (__tmp_0).write(FdRegistry::register(__r));
-                    elem!((__tmp_0), 1).write(FdRegistry::register(__w));
+                    elem!(__tmp_0, 1).write(FdRegistry::register(__w));
                     0
                 }
                 Err(__e) => {
@@ -23,18 +23,18 @@ pub fn test_close_0() {
                     -1
                 }
             }
-        } == 0)
+        } == 0
     );
-    assert!((FdRegistry::close(({ (*fds.borrow())[(0) as usize] })) == 0));
+    assert!(FdRegistry::close({ (*fds.borrow())[(0) as usize] }) == 0);
     let buf: Value<Box<[i8]>> = Rc::new(RefCell::new((0..1).map(|_| 0_i8).collect::<Box<[i8]>>()));
     assert!(
-        (libcc2rs::c_read(
-            ({ (*fds.borrow())[(0) as usize] }),
-            ((buf.decay()).to_any()),
-            (1_usize)
-        ) == (-1_i32 as isize))
+        libcc2rs::c_read(
+            { (*fds.borrow())[(0) as usize] },
+            (buf.decay()).to_any(),
+            1_usize
+        ) == (-1_i32 as isize)
     );
-    assert!((FdRegistry::close(({ (*fds.borrow())[(1) as usize] })) == 0));
+    assert!(FdRegistry::close({ (*fds.borrow())[(1) as usize] }) == 0);
 }
 pub fn test_lseek_1() {
     let mut path: Ptr<i8> = Ptr::<i8>::from_string_literal(b"cpp2rust_lseek_test.tmp");
@@ -45,14 +45,14 @@ pub fn test_lseek_1() {
         Some(__f) => Ptr::alloc(__f),
         None => Ptr::null(),
     };
-    assert!((!((fp).is_null())));
+    assert!(!((fp).is_null()));
     match (Ptr::<i8>::from_string_literal(b"hello world"))
         .with_c_bytes(|__bytes| (fp).write_stream(__bytes) == __bytes.len())
     {
         true => 0,
         false => -1,
     };
-    assert!((libcc2rs::c_fclose(((fp).clone())) == 0));
+    assert!(libcc2rs::c_fclose((fp).clone()) == 0);
     fp = match CFile::open(
         &(path).to_c_u8_bytes(),
         &(Ptr::<i8>::from_string_literal(b"rb")).to_c_u8_bytes(),
@@ -60,18 +60,18 @@ pub fn test_lseek_1() {
         Some(__f) => Ptr::alloc(__f),
         None => Ptr::null(),
     };
-    assert!((!((fp).is_null())));
+    assert!(!((fp).is_null()));
     let mut fd: i32 = (fp).with(|__f| __f.fd);
     assert!(
-        ({
-            let __whence = match (::libc::SEEK_END) {
+        {
+            let __whence = match ::libc::SEEK_END {
                 0 => nix::unistd::Whence::SeekSet,
                 1 => nix::unistd::Whence::SeekCur,
                 2 => nix::unistd::Whence::SeekEnd,
                 __w => panic!("lseek: unsupported whence {__w}"),
             };
-            match FdRegistry::with_fd((fd), |__fd| {
-                nix::unistd::lseek(__fd, (0 as ::libc::off_t), __whence)
+            match FdRegistry::with_fd(fd, |__fd| {
+                nix::unistd::lseek(__fd, 0 as ::libc::off_t, __whence)
             }) {
                 Ok(__off) => __off,
                 Err(__e) => {
@@ -79,18 +79,18 @@ pub fn test_lseek_1() {
                     -1
                 }
             }
-        } == (11 as ::libc::off_t))
+        } == (11 as ::libc::off_t)
     );
     assert!(
-        ({
-            let __whence = match (::libc::SEEK_SET) {
+        {
+            let __whence = match ::libc::SEEK_SET {
                 0 => nix::unistd::Whence::SeekSet,
                 1 => nix::unistd::Whence::SeekCur,
                 2 => nix::unistd::Whence::SeekEnd,
                 __w => panic!("lseek: unsupported whence {__w}"),
             };
-            match FdRegistry::with_fd((fd), |__fd| {
-                nix::unistd::lseek(__fd, (6 as ::libc::off_t), __whence)
+            match FdRegistry::with_fd(fd, |__fd| {
+                nix::unistd::lseek(__fd, 6 as ::libc::off_t, __whence)
             }) {
                 Ok(__off) => __off,
                 Err(__e) => {
@@ -98,17 +98,17 @@ pub fn test_lseek_1() {
                     -1
                 }
             }
-        } == (6 as ::libc::off_t))
+        } == (6 as ::libc::off_t)
     );
     let buf: Value<Box<[i8]>> = Rc::new(RefCell::new(Box::<[_]>::from([0_i8; 8])));
-    assert!((libcc2rs::c_read((fd), ((buf.decay()).to_any()), (5_usize)) == 5_isize));
+    assert!(libcc2rs::c_read(fd, (buf.decay()).to_any(), 5_usize) == 5_isize);
     assert!(
-        (((buf.decay()).to_any()).memcmp(
+        ((buf.decay()).to_any()).memcmp(
             &((Ptr::<i8>::from_string_literal(b"world")).to_any()),
-            (5_usize)
-        ) == 0)
+            5_usize
+        ) == 0
     );
-    assert!((libcc2rs::c_fclose(((fp).clone())) == 0));
+    assert!(libcc2rs::c_fclose((fp).clone()) == 0);
     match (path).with_c_bytes(|__path| nix::unistd::unlink(__path)) {
         Ok(()) => 0,
         Err(__e) => {
@@ -126,14 +126,14 @@ pub fn test_read_2() {
         Some(__f) => Ptr::alloc(__f),
         None => Ptr::null(),
     };
-    assert!((!((fp).is_null())));
+    assert!(!((fp).is_null()));
     match (Ptr::<i8>::from_string_literal(b"hello world"))
         .with_c_bytes(|__bytes| (fp).write_stream(__bytes) == __bytes.len())
     {
         true => 0,
         false => -1,
     };
-    assert!((libcc2rs::c_fclose(((fp).clone())) == 0));
+    assert!(libcc2rs::c_fclose((fp).clone()) == 0);
     fp = match CFile::open(
         &(path).to_c_u8_bytes(),
         &(Ptr::<i8>::from_string_literal(b"rb")).to_c_u8_bytes(),
@@ -141,17 +141,17 @@ pub fn test_read_2() {
         Some(__f) => Ptr::alloc(__f),
         None => Ptr::null(),
     };
-    assert!((!((fp).is_null())));
+    assert!(!((fp).is_null()));
     let mut fd: i32 = (fp).with(|__f| __f.fd);
     let buf: Value<Box<[i8]>> = Rc::new(RefCell::new(Box::<[_]>::from([0_i8; 16])));
-    assert!((libcc2rs::c_read((fd), ((buf.decay()).to_any()), (16_usize)) == 11_isize));
+    assert!(libcc2rs::c_read(fd, (buf.decay()).to_any(), 16_usize) == 11_isize);
     assert!(
-        (((buf.decay()).to_any()).memcmp(
+        ((buf.decay()).to_any()).memcmp(
             &((Ptr::<i8>::from_string_literal(b"hello world")).to_any()),
-            (11_usize)
-        ) == 0)
+            11_usize
+        ) == 0
     );
-    assert!((libcc2rs::c_fclose(((fp).clone())) == 0));
+    assert!(libcc2rs::c_fclose((fp).clone()) == 0);
     match (path).with_c_bytes(|__path| nix::unistd::unlink(__path)) {
         Ok(()) => 0,
         Err(__e) => {
@@ -169,37 +169,37 @@ pub fn test_unlink_3() {
         Some(__f) => Ptr::alloc(__f),
         None => Ptr::null(),
     };
-    assert!((!((fp).is_null())));
-    assert!((libcc2rs::c_fclose(((fp).clone())) == 0));
+    assert!(!((fp).is_null()));
+    assert!(libcc2rs::c_fclose((fp).clone()) == 0);
     assert!(
-        (match (path).with_c_bytes(|__path| nix::unistd::unlink(__path)) {
+        match (path).with_c_bytes(|__path| nix::unistd::unlink(__path)) {
             Ok(()) => 0,
             Err(__e) => {
                 libcc2rs::cpp2rust_errno().write(__e as i32);
                 -1
             }
-        } == 0)
+        } == 0
     );
     assert!(
-        (match (path).with_c_bytes(|__path| nix::unistd::unlink(__path)) {
+        match (path).with_c_bytes(|__path| nix::unistd::unlink(__path)) {
             Ok(()) => 0,
             Err(__e) => {
                 libcc2rs::cpp2rust_errno().write(__e as i32);
                 -1
             }
-        } == -1_i32)
+        } == -1_i32
     );
 }
 pub fn test_pipe_4() {
     let fds: Value<Box<[i32]>> =
         Rc::new(RefCell::new((0..2).map(|_| 0_i32).collect::<Box<[i32]>>()));
     assert!(
-        ({
+        {
             let mut __tmp_1 = { fds.decay() };
             match nix::unistd::pipe() {
                 Ok((__r, __w)) => {
                     (__tmp_1).write(FdRegistry::register(__r));
-                    elem!((__tmp_1), 1).write(FdRegistry::register(__w));
+                    elem!(__tmp_1, 1).write(FdRegistry::register(__w));
                     0
                 }
                 Err(__e) => {
@@ -207,34 +207,30 @@ pub fn test_pipe_4() {
                     -1
                 }
             }
-        } == 0)
+        } == 0
     );
     let mut msg: Ptr<i8> = Ptr::<i8>::from_string_literal(b"world");
     assert!(
-        (libcc2rs::c_write(
-            ({ (*fds.borrow())[(1) as usize] }),
-            ((msg).to_any()),
-            (5_usize)
-        ) == 5_isize)
+        libcc2rs::c_write({ (*fds.borrow())[(1) as usize] }, (msg).to_any(), 5_usize) == 5_isize
     );
     let buf: Value<Box<[i8]>> = Rc::new(RefCell::new(Box::<[_]>::from([0_i8; 8])));
     assert!(
-        (libcc2rs::c_read(
-            ({ (*fds.borrow())[(0) as usize] }),
-            ((buf.decay()).to_any()),
-            (8_usize)
-        ) == 5_isize)
+        libcc2rs::c_read(
+            { (*fds.borrow())[(0) as usize] },
+            (buf.decay()).to_any(),
+            8_usize
+        ) == 5_isize
     );
-    assert!((((buf.decay()).to_any()).memcmp(&((msg).to_any()), (5_usize)) == 0));
-    assert!((FdRegistry::close(({ (*fds.borrow())[(1) as usize] })) == 0));
+    assert!(((buf.decay()).to_any()).memcmp(&((msg).to_any()), 5_usize) == 0);
+    assert!(FdRegistry::close({ (*fds.borrow())[(1) as usize] }) == 0);
     assert!(
-        (libcc2rs::c_read(
-            ({ (*fds.borrow())[(0) as usize] }),
-            ((buf.decay()).to_any()),
-            (8_usize)
-        ) == 0_isize)
+        libcc2rs::c_read(
+            { (*fds.borrow())[(0) as usize] },
+            (buf.decay()).to_any(),
+            8_usize
+        ) == 0_isize
     );
-    assert!((FdRegistry::close(({ (*fds.borrow())[(0) as usize] })) == 0));
+    assert!(FdRegistry::close({ (*fds.borrow())[(0) as usize] }) == 0);
 }
 pub fn test_ftruncate_5() {
     let mut path: Ptr<i8> = Ptr::<i8>::from_string_literal(b"cpp2rust_ftruncate_test.tmp");
@@ -245,28 +241,25 @@ pub fn test_ftruncate_5() {
         Some(__f) => Ptr::alloc(__f),
         None => Ptr::null(),
     };
-    assert!((!((fp).is_null())));
+    assert!(!((fp).is_null()));
     match (Ptr::<i8>::from_string_literal(b"hello world"))
         .with_c_bytes(|__bytes| (fp).write_stream(__bytes) == __bytes.len())
     {
         true => 0,
         false => -1,
     };
-    libcc2rs::c_fflush(((fp).clone()));
+    libcc2rs::c_fflush((fp).clone());
     let mut fd: i32 = (fp).with(|__f| __f.fd);
     assert!(
-        (match FdRegistry::with_fd((fd), |__fd| nix::unistd::ftruncate(
-            __fd,
-            (5 as ::libc::off_t)
-        )) {
+        match FdRegistry::with_fd(fd, |__fd| nix::unistd::ftruncate(__fd, 5 as ::libc::off_t)) {
             Ok(()) => 0,
             Err(__e) => {
                 libcc2rs::cpp2rust_errno().write(__e as i32);
                 -1
             }
-        } == 0)
+        } == 0
     );
-    assert!((libcc2rs::c_fclose(((fp).clone())) == 0));
+    assert!(libcc2rs::c_fclose((fp).clone()) == 0);
     fp = match CFile::open(
         &(path).to_c_u8_bytes(),
         &(Ptr::<i8>::from_string_literal(b"rb")).to_c_u8_bytes(),
@@ -274,18 +267,18 @@ pub fn test_ftruncate_5() {
         Some(__f) => Ptr::alloc(__f),
         None => Ptr::null(),
     };
-    assert!((!((fp).is_null())));
+    assert!(!((fp).is_null()));
     fd = (fp).with(|__f| __f.fd);
     assert!(
-        ({
-            let __whence = match (::libc::SEEK_END) {
+        {
+            let __whence = match ::libc::SEEK_END {
                 0 => nix::unistd::Whence::SeekSet,
                 1 => nix::unistd::Whence::SeekCur,
                 2 => nix::unistd::Whence::SeekEnd,
                 __w => panic!("lseek: unsupported whence {__w}"),
             };
-            match FdRegistry::with_fd((fd), |__fd| {
-                nix::unistd::lseek(__fd, (0 as ::libc::off_t), __whence)
+            match FdRegistry::with_fd(fd, |__fd| {
+                nix::unistd::lseek(__fd, 0 as ::libc::off_t, __whence)
             }) {
                 Ok(__off) => __off,
                 Err(__e) => {
@@ -293,9 +286,9 @@ pub fn test_ftruncate_5() {
                     -1
                 }
             }
-        } == (5 as ::libc::off_t))
+        } == (5 as ::libc::off_t)
     );
-    assert!((libcc2rs::c_fclose(((fp).clone())) == 0));
+    assert!(libcc2rs::c_fclose((fp).clone()) == 0);
     match (path).with_c_bytes(|__path| nix::unistd::unlink(__path)) {
         Ok(()) => 0,
         Err(__e) => {
@@ -306,46 +299,42 @@ pub fn test_ftruncate_5() {
 }
 pub fn test_open_6() {
     let mut fd: i32 = libcc2rs::c_open(
-        (Ptr::<i8>::from_string_literal(b"/dev/null")),
-        (0),
+        Ptr::<i8>::from_string_literal(b"/dev/null"),
+        0,
         Box::<[VaArg]>::from([(420).into()]),
     );
-    assert!((fd >= -1_i32));
-    if (fd >= 0) {
-        FdRegistry::close((fd));
+    assert!(fd >= -1_i32);
+    if fd >= 0 {
+        FdRegistry::close(fd);
     }
     fd = libcc2rs::c_open(
-        (Ptr::<i8>::from_string_literal(b"/dev/null")),
-        (0),
+        Ptr::<i8>::from_string_literal(b"/dev/null"),
+        0,
         Box::<[VaArg]>::from([]),
     );
-    assert!((fd >= -1_i32));
-    if (fd >= 0) {
-        FdRegistry::close((fd));
+    assert!(fd >= -1_i32);
+    if fd >= 0 {
+        FdRegistry::close(fd);
     }
 }
 pub fn test_fcntl_7() {
-    assert!((libcc2rs::c_fcntl((0), (1), Box::<[VaArg]>::from([])) >= -1_i32));
-    let mut duped: i32 = libcc2rs::c_fcntl((0), (0), Box::<[VaArg]>::from([(100).into()]));
-    assert!((duped >= -1_i32));
-    if (duped >= 0) {
-        FdRegistry::close((duped));
+    assert!(libcc2rs::c_fcntl(0, 1, Box::<[VaArg]>::from([])) >= -1_i32);
+    let mut duped: i32 = libcc2rs::c_fcntl(0, 0, Box::<[VaArg]>::from([(100).into()]));
+    assert!(duped >= -1_i32);
+    if duped >= 0 {
+        FdRegistry::close(duped);
     }
 }
 pub fn test_ioctl_8() {
     let arg: Value<i32> = Rc::new(RefCell::new(0));
     assert!(
-        (libcc2rs::c_ioctl(
-            (0),
-            (0_u64),
-            Box::<[VaArg]>::from([(arg.as_pointer()).into(),])
-        ) >= -1_i32)
+        libcc2rs::c_ioctl(0, 0_u64, Box::<[VaArg]>::from([(arg.as_pointer()).into(),])) >= -1_i32
     );
 }
 pub fn test_isatty_9() {
     printf!(
         b"%d\n",
-        match FdRegistry::with_fd((0), |__fd| nix::unistd::isatty(__fd)) {
+        match FdRegistry::with_fd(0, |__fd| nix::unistd::isatty(__fd)) {
             Ok(__tty) => __tty as i32,
             Err(__e) => {
                 libcc2rs::cpp2rust_errno().write(__e as i32);
@@ -361,7 +350,7 @@ pub fn test_gethostname_11() {
     let name: Value<Box<[i8]>> =
         Rc::new(RefCell::new((0..256).map(|_| 0_i8).collect::<Box<[i8]>>()));
     assert!(
-        ({
+        {
             let mut __tmp_2 = { name.decay() };
             match nix::unistd::gethostname() {
                 Ok(__name) => {
@@ -371,7 +360,7 @@ pub fn test_gethostname_11() {
                         .min((::std::mem::size_of::<[i8; 256]>()).saturating_sub(1));
                     if (::std::mem::size_of::<[i8; 256]>()) > 0 {
                         (__tmp_2).write_c_bytes(&__bytes[..__n]);
-                        elem!((__tmp_2), __n).write(0);
+                        elem!(__tmp_2, __n).write(0);
                     }
                     0
                 }
@@ -380,7 +369,7 @@ pub fn test_gethostname_11() {
                     -1
                 }
             }
-        } == 0)
+        } == 0
     );
     printf!(b"%s\n", name.decay());
 }
@@ -389,18 +378,42 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    ({ test_close_0() });
-    ({ test_lseek_1() });
-    ({ test_read_2() });
-    ({ test_unlink_3() });
-    ({ test_pipe_4() });
-    ({ test_ftruncate_5() });
-    ({ test_open_6() });
-    ({ test_fcntl_7() });
-    ({ test_ioctl_8() });
-    ({ test_isatty_9() });
-    ({ test_geteuid_10() });
-    ({ test_gethostname_11() });
+    {
+        test_close_0()
+    };
+    {
+        test_lseek_1()
+    };
+    {
+        test_read_2()
+    };
+    {
+        test_unlink_3()
+    };
+    {
+        test_pipe_4()
+    };
+    {
+        test_ftruncate_5()
+    };
+    {
+        test_open_6()
+    };
+    {
+        test_fcntl_7()
+    };
+    {
+        test_ioctl_8()
+    };
+    {
+        test_isatty_9()
+    };
+    {
+        test_geteuid_10()
+    };
+    {
+        test_gethostname_11()
+    };
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

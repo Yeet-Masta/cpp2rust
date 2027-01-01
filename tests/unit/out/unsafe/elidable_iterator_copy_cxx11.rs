@@ -14,14 +14,14 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    object!(v, (CxxVector<i32>), |v| Constructor::construct((v), ()));
-    CxxVector::push_back((&mut v).bind_lvalue(), (4));
-    CxxVector::push_back((&mut v).bind_lvalue(), (7));
-    object!(it, (RandomAccessIterator<i32>), |it| {
+    object!(v, CxxVector<i32>, |v| Constructor::construct(v, ()));
+    CxxVector::push_back((&mut v).bind_lvalue(), 4);
+    CxxVector::push_back((&mut v).bind_lvalue(), 7);
+    object!(it, RandomAccessIterator<i32>, |it| {
         temporary!(__tmp_1: i32 = ZeroInitialization::zero_init());
         temporary!(__tmp_2: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
         temporary!(__tmp_3: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
-        match ((temporary!(__tmp_1 = 7) as *const i32),) {
+        match (temporary!(__tmp_1 = 7) as *const i32,) {
             (__tmp_0,) => {
                 let __it = (temporary!(__tmp_2 = (v).begin()))
                     .bind_parameter_object()
@@ -38,19 +38,16 @@ unsafe fn main_0() -> i32 {
                 ) {
                     PrefixIncrement::prefix_increment(__it.bind_lvalue());
                 }
-                Constructor::construct((it), (__it.bind_rvalue(),));
+                Constructor::construct(it, (__it.bind_rvalue(),));
             }
         }
     });
+    assert!(NotEqualComparable::is_not_equal(
+        (&mut it).bind_lvalue_const(),
+        (&mut ((v).end())).bind_lvalue_const()
+    ));
     assert!(
-        (NotEqualComparable::is_not_equal(
-            (&mut it).bind_lvalue_const(),
-            (&mut ((v).end())).bind_lvalue_const()
-        ))
-    );
-    assert!(
-        ((*((Indirection::indirection((&mut it).bind_lvalue_const())).as_ptr() as *mut i32))
-            == (7))
+        (*((Indirection::indirection((&mut it).bind_lvalue_const())).as_ptr() as *mut i32)) == (7)
     );
     {
         temporary!(__tmp_4: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
@@ -121,7 +118,7 @@ unsafe fn main_0() -> i32 {
             }
         }
     };
-    assert!((((*(v).element((0_usize))) == (4)) && ((*(v).element((1_usize))) == (7))));
+    assert!(((*(v).element(0_usize)) == (4)) && ((*(v).element(1_usize)) == (7)));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

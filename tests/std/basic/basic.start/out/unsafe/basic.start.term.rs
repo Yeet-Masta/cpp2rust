@@ -19,20 +19,17 @@ pub struct Tracker {
 impl Tracker {
     pub unsafe fn constructor_1(this: *mut Self, mut tag: i32) {
         (&raw mut (*this).tag).write(tag);
-        libc::printf(c"construct %d\n".as_ptr() as *const libc::c_char, (tag));
+        libc::printf(c"construct %d\n".as_ptr() as *const libc::c_char, tag);
     }
     pub unsafe fn touch(this: LvalueRef<Const<Self>>) {
-        let this = (this.as_ptr() as *const Tracker);
-        libc::printf(c"touch %d\n".as_ptr() as *const libc::c_char, ((*this).tag));
+        let this = this.as_ptr() as *const Tracker;
+        libc::printf(c"touch %d\n".as_ptr() as *const libc::c_char, (*this).tag);
     }
 }
 impl Destructible for Tracker {
     unsafe fn destroy(this: LvalueRef<Self>) {
-        let this = (this.as_ptr() as *mut Tracker);
-        libc::printf(
-            c"destroy %d\n".as_ptr() as *const libc::c_char,
-            ((*this).tag),
-        );
+        let this = this.as_ptr() as *mut Tracker;
+        libc::printf(c"destroy %d\n".as_ptr() as *const libc::c_char, (*this).tag);
     }
 }
 #[repr(C)]
@@ -119,7 +116,7 @@ pub static mut after_7: std::cell::LazyCell<Tracker> = std::cell::LazyCell::new(
             let mut __v: Tracker = ZeroInitialization::zero_init();
             Tracker::constructor_1(
                 &raw mut __v,
-                (((*((local_static_during_global_init_4()).as_ptr() as *const Tracker)).tag) + (1)),
+                ((*((local_static_during_global_init_4()).as_ptr() as *const Tracker)).tag) + (1),
             );
             __v
         };
@@ -210,14 +207,14 @@ pub unsafe fn test_14() {
     ));
     libc::printf(
         c"trivial %d\n".as_ptr() as *const libc::c_char,
-        ((*std::cell::LazyCell::force_mut(&mut *&raw mut trivial_9)).value),
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut trivial_9)).value,
     );
     Tracker::touch(LvalueRef::bind(
         &raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut member_10)),
     ));
     libc::printf(
         c"captured %d\n".as_ptr() as *const libc::c_char,
-        ((*std::cell::LazyCell::force_mut(&mut *&raw mut capturing_11)).call()),
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut capturing_11)).call(),
     );
 }
 static mut during_init_5: std::cell::LazyCell<Tracker> = std::cell::LazyCell::new(|| unsafe {

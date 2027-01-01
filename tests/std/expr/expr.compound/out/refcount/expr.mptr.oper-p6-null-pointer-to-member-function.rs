@@ -29,6 +29,6 @@ fn main_0() -> i32 {
     let mut pmf: MemberFunctionPointer<FnPtr<fn(LvalueRef<HasMemberFunction>) -> i32>> =
         MemberFunctionPointer::null();
     let obj: Value<HasMemberFunction> = Rc::new(RefCell::new(HasMemberFunction { value: 3 }));
-    return ({ pmf.call(LvalueRef::bind(obj.as_pointer())) });
+    return { pmf.call(LvalueRef::bind(obj.as_pointer())) };
 }
 pub fn __cpp2rust_init_globals() {}

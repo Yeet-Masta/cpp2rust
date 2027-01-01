@@ -21,13 +21,13 @@ pub struct s {
     pub k: i32,
 }
 pub unsafe fn f_1(mut s: *mut s, mut i: i32) -> i32 {
-    return ((((((*s).a[(1) as usize][(i) as usize]) + (*(*s).p[(1) as usize][(1) as usize]))
+    return (((((*s).a[(1) as usize][(i) as usize]) + (*(*s).p[(1) as usize][(1) as usize]))
         + ((*s).q[(1) as usize][(2) as usize].x))
         + ((*s).a[(i) as usize][(0) as usize].postfix_inc()))
         + ({
             (*s).a[(0) as usize][(1) as usize] += 2;
             (*s).a[(0) as usize][(1) as usize]
-        }));
+        });
 }
 pub fn main() {
     unsafe {
@@ -43,11 +43,11 @@ unsafe fn main_0() -> i32 {
         k: 0_i32,
     };
     v.k = 9;
-    v.p[(1) as usize][(1) as usize] = (&mut v.k as *mut i32);
+    v.p[(1) as usize][(1) as usize] = &mut v.k as *mut i32;
     v.q[(1) as usize][(2) as usize].x = 3;
     libc::printf(
         (c"%d\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-        (f_1((&mut v as *mut s), 2)),
+        f_1(&mut v as *mut s, 2),
     );
     0
 }

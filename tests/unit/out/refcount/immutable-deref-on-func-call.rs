@@ -33,16 +33,15 @@ fn main_0() -> i32 {
     );
     field!(elem!(arr, 0), value).write(1);
     field!(elem!(arr, 1), value).write(2);
-    ({
+    {
         Item::foo(
             LvalueRef::bind(arr.offset((0) as isize)),
-            (arr.offset((1) as isize)),
+            arr.offset((1) as isize),
         )
-    });
-    let mut result: i32 =
-        (field!(elem!(arr, 0), value).read() + field!(elem!(arr, 1), value).read());
+    };
+    let mut result: i32 = field!(elem!(arr, 0), value).read() + field!(elem!(arr, 1), value).read();
     arr.delete();
-    assert!((result == 11));
+    assert!(result == 11);
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

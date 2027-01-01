@@ -11,7 +11,7 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    assert!((({ helper_0(42,) }) == 43));
+    assert!(({ helper_0(42,) }) == 43);
     return 0;
 }
 pub fn unrelated1_1() -> i32 {
@@ -27,6 +27,6 @@ pub fn helper_0(mut x: i32) -> i32 {
     &({ unrelated1_1() });
     &({ unrelated2_2() });
     &({ unrelated3_3() });
-    return (x + 1);
+    return x + 1;
 }
 pub fn __cpp2rust_init_globals() {}

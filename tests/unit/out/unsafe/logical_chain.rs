@@ -25,21 +25,21 @@ pub fn main() {
 }
 unsafe fn main_0(mut c: i32, mut v: *mut *mut libc::c_char) -> i32 {
     let mut a: i32 = c;
-    if ((((a) == (1)) && (a != 0) && (!(a != 0)))
+    if (((a) == (1)) && (a != 0) && (!(a != 0)))
         || ((a) > (0))
         || ((a) == (7))
-        || (((a) == (9)) || ((a) == (10))))
+        || (((a) == (9)) || ((a) == (10)))
     {
-        libc::puts(((c"x".as_ptr().cast_mut()).cast_const()));
+        libc::puts((c"x".as_ptr().cast_mut()).cast_const());
     }
-    let mut r: i32 = (((a != 0) || ((c) > (3)) || ((a) < (0))) as i32);
-    'loop_: while ((a != 0) && (c != 0) && (r != 0)) {
+    let mut r: i32 = ((a != 0) || ((c) > (3)) || ((a) < (0))) as i32;
+    'loop_: while (a != 0) && (c != 0) && (r != 0) {
         a = 0;
     }
     libc::printf(
         (c"%d %d\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-        (r),
-        (((a != 0) || (r != 0) || (c != 0)) as i32),
+        r,
+        ((a != 0) || (r != 0) || (c != 0)) as i32,
     );
     return 0;
 }

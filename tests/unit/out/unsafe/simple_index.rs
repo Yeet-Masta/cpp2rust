@@ -14,17 +14,17 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    object!(v, (CxxVector<bool>), |v| Constructor::construct(
-        (v),
+    object!(v, CxxVector<bool>, |v| Constructor::construct(
+        v,
         (
-            (&mut (CxxInitializerList::new((&mut ([true,]) as *const bool), 1)))
+            (&mut (CxxInitializerList::new(&mut ([true,]) as *const bool, 1)))
                 .bind_parameter_object(),
         )
     ));
-    assert!((*((v).element((0_usize)))));
-    let mut r: *mut bool = (v).element((0_usize));
-    let mut copy: *mut bool = (r);
-    assert!((*(copy)));
+    assert!(*((v).element(0_usize)));
+    let mut r: *mut bool = (v).element(0_usize);
+    let mut copy: *mut bool = r;
+    assert!(*(copy));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

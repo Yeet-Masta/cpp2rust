@@ -56,39 +56,35 @@ pub fn test_0() {
     (*obj.borrow_mut()).own = 3;
     let mut choose_base: bool = true;
     assert!(
-        (((obj.as_pointer())
-            .member::<i32>(
-                (if choose_base {
-                    (base_pm).convert(
-                        ((offset_of_field!(
-                            p7_4_base_and_derived_pointer_to_member_InheritsValue,
-                            __base_1
-                        )) as isize),
-                    )
-                } else {
-                    derived_pm
-                })
-            )
+        ((obj.as_pointer())
+            .member::<i32>(if choose_base {
+                (base_pm).convert(
+                    (offset_of_field!(
+                        p7_4_base_and_derived_pointer_to_member_InheritsValue,
+                        __base_1
+                    )) as isize,
+                )
+            } else {
+                derived_pm
+            })
             .read())
-            == 2)
+            == 2
     );
     choose_base = false;
     assert!(
-        (((obj.as_pointer())
-            .member::<i32>(
-                (if choose_base {
-                    (base_pm).convert(
-                        ((offset_of_field!(
-                            p7_4_base_and_derived_pointer_to_member_InheritsValue,
-                            __base_1
-                        )) as isize),
-                    )
-                } else {
-                    derived_pm
-                })
-            )
+        ((obj.as_pointer())
+            .member::<i32>(if choose_base {
+                (base_pm).convert(
+                    (offset_of_field!(
+                        p7_4_base_and_derived_pointer_to_member_InheritsValue,
+                        __base_1
+                    )) as isize,
+                )
+            } else {
+                derived_pm
+            })
             .read())
-            == 3)
+            == 3
     );
 }
 pub fn main() {
@@ -96,7 +92,9 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    ({ test_0() });
+    {
+        test_0()
+    };
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

@@ -24,7 +24,7 @@ impl B {
 }
 impl Destructible for B {
     unsafe fn destroy(this: LvalueRef<Self>) {
-        let this = (this.as_ptr() as *mut B);
+        let this = this.as_ptr() as *mut B;
         libc::printf(c"~B ".as_ptr() as *const libc::c_char);
     }
 }
@@ -45,7 +45,7 @@ impl M {
 }
 impl Destructible for M {
     unsafe fn destroy(this: LvalueRef<Self>) {
-        let this = (this.as_ptr() as *mut M);
+        let this = this.as_ptr() as *mut M;
         libc::printf(c"~M ".as_ptr() as *const libc::c_char);
     }
 }
@@ -68,7 +68,7 @@ impl D {
 }
 impl Destructible for D {
     unsafe fn destroy(this: LvalueRef<Self>) {
-        let this = (this.as_ptr() as *mut D);
+        let this = this.as_ptr() as *mut D;
         libc::printf(c"~D ".as_ptr() as *const libc::c_char);
         Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).m));
         Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).__base));

@@ -49,11 +49,11 @@ impl V {
         (&raw mut (*this).__vptr).write(VPtr::new(&V::__VTABLE_0));
     }
     pub unsafe fn constructor_2(this: *mut Self, _a0: LvalueRef<Const<V>>) {
-        let _a0 = (_a0.as_ptr() as *const V);
+        let _a0 = _a0.as_ptr() as *const V;
         (&raw mut (*this).__vptr).write(VPtr::new(&V::__VTABLE_0));
     }
     pub unsafe fn constructor_3(this: *mut Self, _a0: RvalueRef<V>) {
-        let _a0 = (_a0.as_ptr() as *mut V);
+        let _a0 = _a0.as_ptr() as *mut V;
         (&raw mut (*this).__vptr).write(VPtr::new(&V::__VTABLE_0));
     }
 }
@@ -67,8 +67,8 @@ pub struct A {
 }
 impl A {
     pub unsafe fn accept(this: LvalueRef<Const<Self>>, v: LvalueRef<V>) {
-        let this = (this.as_ptr() as *const A);
-        let v = (v.as_ptr() as *mut V);
+        let this = this.as_ptr() as *const A;
+        let v = v.as_ptr() as *mut V;
         V::visit_1_virtual(LvalueRef::bind(&raw mut (*v)), LvalueRef::bind(&(*this)));
     }
     pub unsafe fn constructor_1(this: *mut Self) {
@@ -90,8 +90,8 @@ pub struct B {
 }
 impl B {
     pub unsafe fn accept(this: LvalueRef<Const<Self>>, v: LvalueRef<V>) {
-        let this = (this.as_ptr() as *const B);
-        let v = (v.as_ptr() as *mut V);
+        let this = this.as_ptr() as *const B;
+        let v = v.as_ptr() as *mut V;
         V::visit_2_virtual(LvalueRef::bind(&raw mut (*v)), LvalueRef::bind(&(*this)));
     }
     pub unsafe fn constructor_1(this: *mut Self) {
@@ -117,7 +117,7 @@ impl P {
     const __VTABLE_0: V_VTable = V_VTable {
         __type: TypeInfo::of::<P>(c"1P"),
         __cast: |__this, __type| unsafe {
-            let __p = (derived_ptr!(__this, P, __base) as *mut P);
+            let __p = derived_ptr!(__this, P, __base) as *mut P;
             if __type == ::std::any::TypeId::of::<()>() {
                 return __p.cast();
             }
@@ -131,40 +131,40 @@ impl P {
         },
         visit_1: |__this, __a0| unsafe {
             P::visit_1(
-                LvalueRef::bind((derived_ptr!((__this.as_ptr() as *mut V), P, __base) as *mut P)),
+                LvalueRef::bind(derived_ptr!(__this.as_ptr() as *mut V, P, __base) as *mut P),
                 __a0,
             )
         },
         visit_2: |__this, __a0| unsafe {
             P::visit_2(
-                LvalueRef::bind((derived_ptr!((__this.as_ptr() as *mut V), P, __base) as *mut P)),
+                LvalueRef::bind(derived_ptr!(__this.as_ptr() as *mut V, P, __base) as *mut P),
                 __a0,
             )
         },
     };
     pub unsafe fn visit_1_virtual(this: LvalueRef<P>, __a0: LvalueRef<Const<A>>) {
         V::visit_1_virtual(
-            LvalueRef::bind((base_ptr!((this.as_ptr() as *mut P), __base) as *mut V)),
+            LvalueRef::bind(base_ptr!(this.as_ptr() as *mut P, __base) as *mut V),
             __a0,
         )
     }
     pub unsafe fn visit_2_virtual(this: LvalueRef<P>, __a0: LvalueRef<Const<B>>) {
         V::visit_2_virtual(
-            LvalueRef::bind((base_ptr!((this.as_ptr() as *mut P), __base) as *mut V)),
+            LvalueRef::bind(base_ptr!(this.as_ptr() as *mut P, __base) as *mut V),
             __a0,
         )
     }
 }
 impl P {
     pub unsafe fn visit_1(this: LvalueRef<Self>, a: LvalueRef<Const<A>>) {
-        let this = (this.as_ptr() as *mut P);
-        let a = (a.as_ptr() as *const A);
+        let this = this.as_ptr() as *mut P;
+        let a = a.as_ptr() as *const A;
         (*this).n += (*a).x;
     }
     pub unsafe fn visit_2(this: LvalueRef<Self>, b: LvalueRef<Const<B>>) {
-        let this = (this.as_ptr() as *mut P);
-        let b = (b.as_ptr() as *const B);
-        (*this).n += ((10) * ((*b).y));
+        let this = this.as_ptr() as *mut P;
+        let b = b.as_ptr() as *const B;
+        (*this).n += (10) * ((*b).y);
     }
     pub unsafe fn constructor_1(this: *mut Self) {
         V::constructor_1(&raw mut (*this).__base);
@@ -172,13 +172,13 @@ impl P {
         (&raw mut (*this).n).write(0);
     }
     pub unsafe fn constructor_2(this: *mut Self, _a0: LvalueRef<Const<P>>) {
-        let _a0 = (_a0.as_ptr() as *const P);
+        let _a0 = _a0.as_ptr() as *const P;
         V::constructor_2(&raw mut (*this).__base, LvalueRef::bind(&(*_a0).__base));
         (&raw mut (*this).__base.__vptr).write(VPtr::new(&P::__VTABLE_0));
         (&raw mut (*this).n).write((*_a0).n);
     }
     pub unsafe fn constructor_3(this: *mut Self, _a0: RvalueRef<P>) {
-        let _a0 = (_a0.as_ptr() as *mut P);
+        let _a0 = _a0.as_ptr() as *mut P;
         V::constructor_3(&raw mut (*this).__base, RvalueRef::bind(&mut (*_a0).__base));
         (&raw mut (*this).__base.__vptr).write(VPtr::new(&P::__VTABLE_0));
         (&raw mut (*this).n).write((*_a0).n);
@@ -197,7 +197,7 @@ impl Q {
     const __VTABLE_0: V_VTable = V_VTable {
         __type: TypeInfo::of::<Q>(c"1Q"),
         __cast: |__this, __type| unsafe {
-            let __p = (derived_ptr!(__this, Q, __base) as *mut Q);
+            let __p = derived_ptr!(__this, Q, __base) as *mut Q;
             if __type == ::std::any::TypeId::of::<()>() {
                 return __p.cast();
             }
@@ -211,34 +211,34 @@ impl Q {
         },
         visit_1: |__this, __a0| unsafe {
             Q::visit_3(
-                LvalueRef::bind((derived_ptr!((__this.as_ptr() as *mut V), Q, __base) as *mut Q)),
+                LvalueRef::bind(derived_ptr!(__this.as_ptr() as *mut V, Q, __base) as *mut Q),
                 __a0,
             )
         },
         visit_2: |__this, __a0| unsafe {
             Q::visit_1(
-                LvalueRef::bind((derived_ptr!((__this.as_ptr() as *mut V), Q, __base) as *mut Q)),
+                LvalueRef::bind(derived_ptr!(__this.as_ptr() as *mut V, Q, __base) as *mut Q),
                 __a0,
             )
         },
     };
     pub unsafe fn visit_1_virtual(this: LvalueRef<Q>, __a0: LvalueRef<Const<B>>) {
         V::visit_2_virtual(
-            LvalueRef::bind((base_ptr!((this.as_ptr() as *mut Q), __base) as *mut V)),
+            LvalueRef::bind(base_ptr!(this.as_ptr() as *mut Q, __base) as *mut V),
             __a0,
         )
     }
     pub unsafe fn visit_3_virtual(this: LvalueRef<Q>, __a0: LvalueRef<Const<A>>) {
         V::visit_1_virtual(
-            LvalueRef::bind((base_ptr!((this.as_ptr() as *mut Q), __base) as *mut V)),
+            LvalueRef::bind(base_ptr!(this.as_ptr() as *mut Q, __base) as *mut V),
             __a0,
         )
     }
 }
 impl Q {
     pub unsafe fn visit_1(this: LvalueRef<Self>, b: LvalueRef<Const<B>>) {
-        let this = (this.as_ptr() as *mut Q);
-        let b = (b.as_ptr() as *const B);
+        let this = this.as_ptr() as *mut Q;
+        let b = b.as_ptr() as *const B;
         {
             {
                 (*libcc2rs::cout_unsafe()).put_str(
@@ -246,12 +246,12 @@ impl Q {
                 );
             };
             {
-                (*libcc2rs::cout_unsafe()).put(((*b).y));
+                (*libcc2rs::cout_unsafe()).put((*b).y);
             }
         };
     }
     pub unsafe fn visit_2(this: LvalueRef<Self>, mut _a0: i32) {
-        let this = (this.as_ptr() as *mut Q);
+        let this = this.as_ptr() as *mut Q;
         {
             (*libcc2rs::cout_unsafe()).put_str(
                 ::std::ffi::CStr::from_ptr((c"int".as_ptr()) as *const libc::c_char).to_bytes(),
@@ -259,8 +259,8 @@ impl Q {
         };
     }
     pub unsafe fn visit_3(this: LvalueRef<Self>, a: LvalueRef<Const<A>>) {
-        let this = (this.as_ptr() as *mut Q);
-        let a = (a.as_ptr() as *const A);
+        let this = this.as_ptr() as *mut Q;
+        let a = a.as_ptr() as *const A;
         {
             {
                 (*libcc2rs::cout_unsafe()).put_str(
@@ -268,7 +268,7 @@ impl Q {
                 );
             };
             {
-                (*libcc2rs::cout_unsafe()).put(((*a).x));
+                (*libcc2rs::cout_unsafe()).put((*a).x);
             }
         };
     }
@@ -277,12 +277,12 @@ impl Q {
         (&raw mut (*this).__base.__vptr).write(VPtr::new(&Q::__VTABLE_0));
     }
     pub unsafe fn constructor_2(this: *mut Self, _a0: LvalueRef<Const<Q>>) {
-        let _a0 = (_a0.as_ptr() as *const Q);
+        let _a0 = _a0.as_ptr() as *const Q;
         V::constructor_2(&raw mut (*this).__base, LvalueRef::bind(&(*_a0).__base));
         (&raw mut (*this).__base.__vptr).write(VPtr::new(&Q::__VTABLE_0));
     }
     pub unsafe fn constructor_3(this: *mut Self, _a0: RvalueRef<Q>) {
-        let _a0 = (_a0.as_ptr() as *mut Q);
+        let _a0 = _a0.as_ptr() as *mut Q;
         V::constructor_3(&raw mut (*this).__base, RvalueRef::bind(&mut (*_a0).__base));
         (&raw mut (*this).__base.__vptr).write(VPtr::new(&Q::__VTABLE_0));
     }
@@ -317,10 +317,10 @@ unsafe fn main_0() -> i32 {
     Q::visit_2(LvalueRef::bind(&raw mut q), 3);
     {
         {
-            (*libcc2rs::cout_unsafe()).put((p.n));
+            (*libcc2rs::cout_unsafe()).put(p.n);
         };
         {
-            (*libcc2rs::cout_unsafe()).put(('\n' as libc::c_char));
+            (*libcc2rs::cout_unsafe()).put('\n' as libc::c_char);
         }
     };
     0

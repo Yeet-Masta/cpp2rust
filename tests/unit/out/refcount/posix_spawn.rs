@@ -119,21 +119,20 @@ pub fn __cpp2rust_set_info_2(
     field!(info, si_signo).write(sig);
     field!(info, si_code).write(code);
     field!(info, si_errno).write(error);
-    if ((code > 0) && (sig == 29)) {
+    if (code > 0) && (sig == 29) {
         field!(info, si_band).write(band);
         field!(info, si_fd).write(fd);
-    } else if ((code > 0) && ((sig == 4) || (sig == 8) || (sig == 11) || (sig == 7) || (sig == 5)))
-    {
+    } else if (code > 0) && ((sig == 4) || (sig == 8) || (sig == 11) || (sig == 7) || (sig == 5)) {
         field!(info, si_addr).write(<AnyPtr>::from_int((value) as usize));
     } else {
         field!(info, si_pid).write(pid);
-        field!(info, si_uid).write((uid as ::libc::uid_t));
-        if (code < 0) {
-            if ((value >> 32) != 0) {
+        field!(info, si_uid).write(uid as ::libc::uid_t);
+        if code < 0 {
+            if (value >> 32) != 0 {
                 sigval::sival_ptr(field_ptr!(info, si_value))
                     .write(<AnyPtr>::from_int((value) as usize));
             } else {
-                sigval::sival_int(field_ptr!(info, si_value)).write((value as i32));
+                sigval::sival_int(field_ptr!(info, si_value)).write(value as i32);
             }
         } else {
             field!(info, si_status).write(status);
@@ -152,9 +151,9 @@ pub fn __cpp2rust_handle_info_3(
     mut value: u64,
 ) {
     let info: Value<siginfo_t_struct> = <Value<siginfo_t_struct>>::default();
-    ({
+    {
         __cpp2rust_set_info_2(
-            (info.as_pointer()),
+            info.as_pointer(),
             sig,
             code,
             error,
@@ -165,22 +164,22 @@ pub fn __cpp2rust_handle_info_3(
             fd,
             value,
         )
-    });
-    ({
+    };
+    {
         ({
             let __idx0 = (sig) as usize;
             __cpp2rust_actions_1.with(|rc| rc.borrow()[__idx0].clone())
         })
-        .call(sig, (info.as_pointer()), AnyPtr::default())
-    });
+        .call(sig, info.as_pointer(), AnyPtr::default())
+    };
 }
 pub fn sigemptyset_4(mut set: Ptr<__sigset_t_struct>) -> i32 {
     {
         let mut i: u32 = 0_u32;
-        'loop_: while ({ (i as usize) } < {
+        'loop_: while { i as usize } < {
             (::std::mem::size_of::<[u64; 16]>() as usize)
-                .wrapping_div((::std::mem::size_of::<u64>() as usize))
-        }) {
+                .wrapping_div(::std::mem::size_of::<u64>() as usize)
+        } {
             'for_body: {
                 array_elem!(set, __val, i).write(0_u64);
             }
@@ -190,7 +189,7 @@ pub fn sigemptyset_4(mut set: Ptr<__sigset_t_struct>) -> i32 {
     return 0;
 }
 pub fn sigaddset_5(mut set: Ptr<__sigset_t_struct>, mut sig: i32) -> i32 {
-    if ((sig < 1) || (sig > 64) || (sig == 32) || (sig == 33)) {
+    if (sig < 1) || (sig > 64) || (sig == 32) || (sig == 33) {
         libcc2rs::cpp2rust_errno().write(libc::EINVAL);
         return -1_i32;
     }
@@ -200,11 +199,11 @@ pub fn sigaddset_5(mut set: Ptr<__sigset_t_struct>, mut sig: i32) -> i32 {
     return 0;
 }
 pub fn sigismember_6(mut set: Ptr<__sigset_t_struct>, mut sig: i32) -> i32 {
-    if ((sig < 1) || (sig > 64)) {
+    if (sig < 1) || (sig > 64) {
         libcc2rs::cpp2rust_errno().write(libc::EINVAL);
         return -1_i32;
     }
-    return ((({ array_elem!(set, __val, 0).read() } >> { (sig - 1) }) & 1_u64) as i32);
+    return (({ array_elem!(set, __val, 0).read() } >> { sig - 1 }) & 1_u64) as i32;
 }
 pub fn pthread_sigmask_7(
     mut how: i32,
@@ -214,29 +213,31 @@ pub fn pthread_sigmask_7(
     let error: Value<i32> = Rc::new(RefCell::new(0));
     let mut mask: u64 = {
         let (__mask, __error) = libcc2rs::signal_mask(
-            (if !(set).is_null() { how } else { -1_i32 }),
-            (if !(set).is_null() {
+            if !(set).is_null() { how } else { -1_i32 },
+            if !(set).is_null() {
                 array_elem!(set, __val, 0).read()
             } else {
                 0_u64
-            }),
+            },
         );
         (error.as_pointer()).write(__error);
         __mask
     };
-    if ((!((*error.borrow()) != 0)) && (!(old).is_null())) {
-        ({ sigemptyset_4((old).clone()) });
+    if (!((*error.borrow()) != 0)) && (!(old).is_null()) {
+        {
+            sigemptyset_4((old).clone())
+        };
         array_elem!(old, __val, 0).write(mask);
     }
-    return (*error.borrow());
+    return *error.borrow();
 }
 pub fn sigprocmask_8(
     mut how: i32,
     mut set: Ptr<__sigset_t_struct>,
     mut old: Ptr<__sigset_t_struct>,
 ) -> i32 {
-    let mut error: i32 = ({ pthread_sigmask_7(how, (set).clone(), (old).clone()) });
-    if (error != 0) {
+    let mut error: i32 = { pthread_sigmask_7(how, (set).clone(), (old).clone()) };
+    if error != 0 {
         libcc2rs::cpp2rust_errno().write(error);
         return -1_i32;
     }
@@ -257,43 +258,43 @@ pub fn sigaction_9(mut sig: i32, mut act: Ptr<sigaction>, mut old: Ptr<sigaction
     let mut handler: FnPtr<fn(i32)> = FnPtr::<fn(i32)>::null();
     let mut previous: FnPtr<fn(i32, Ptr<siginfo_t_struct>, AnyPtr)> =
         FnPtr::<fn(i32, Ptr<siginfo_t_struct>, AnyPtr)>::null();
-    if ((sig > 0) && (sig < 65)) {
-        previous = ({
+    if (sig > 0) && (sig < 65) {
+        previous = {
             let __idx0 = (sig) as usize;
             __cpp2rust_actions_1.with(|rc| rc.borrow()[__idx0].clone())
-        });
+        };
     }
-    if ((!(act).is_null()) && ((field!(act, sa_flags).read() & 4) != 0)) {
-        if ((sig > 0) && (sig < 65)) {
+    if (!(act).is_null()) && ((field!(act, sa_flags).read() & 4) != 0) {
+        if (sig > 0) && (sig < 65) {
             (*__cpp2rust_actions_1.with(Value::clone).borrow_mut())[(sig) as usize] =
-                (anon_0::sa_sigaction(field_ptr!(act, __sigaction_handler)).read());
+                anon_0::sa_sigaction(field_ptr!(act, __sigaction_handler)).read();
         }
         libcc2rs::set_siginfo_handler(
-            (FnPtr::<fn(i32, i32, i32, i32, u32, i32, i64, i32, u64)>::new(
-                __cpp2rust_handle_info_3,
-            )),
+            FnPtr::<fn(i32, i32, i32, i32, u32, i32, i64, i32, u64)>::new(__cpp2rust_handle_info_3),
         );
     } else if !(act).is_null() {
-        handler = (anon_0::sa_handler(field_ptr!(act, __sigaction_handler)).read());
+        handler = anon_0::sa_handler(field_ptr!(act, __sigaction_handler)).read();
     }
     handler = libcc2rs::set_signal_action(
-        (sig),
-        ((!((act).is_null())) as i32),
-        ((handler).clone()),
-        (flags.as_pointer()),
-        (mask.as_pointer()),
-        (error.as_pointer()),
+        sig,
+        (!((act).is_null())) as i32,
+        (handler).clone(),
+        flags.as_pointer(),
+        mask.as_pointer(),
+        error.as_pointer(),
     );
-    if ((*error.borrow()) != 0) {
-        let __rhs = (*error.borrow());
+    if (*error.borrow()) != 0 {
+        let __rhs = *error.borrow();
         libcc2rs::cpp2rust_errno().write(__rhs);
         return -1_i32;
     }
     if !(old).is_null() {
-        field!(old, sa_flags).write({ (*flags.borrow()) });
-        ({ sigemptyset_4((field_ptr!(old, sa_mask))) });
-        array_elem!(field_ptr!(old, sa_mask), __val, 0).write({ (*mask.borrow()) });
-        if (((*flags.borrow()) & 4) != 0) {
+        field!(old, sa_flags).write({ *flags.borrow() });
+        {
+            sigemptyset_4(field_ptr!(old, sa_mask))
+        };
+        array_elem!(field_ptr!(old, sa_mask), __val, 0).write({ *mask.borrow() });
+        if ((*flags.borrow()) & 4) != 0 {
             anon_0::sa_sigaction(field_ptr!(old, __sigaction_handler)).write((previous).clone());
             return 0;
         }
@@ -357,8 +358,12 @@ pub struct posix_spawn_file_actions_t_struct {
 pub fn posix_spawnattr_init_10(mut attr: Ptr<posix_spawnattr_t_struct>) -> i32 {
     field!(attr, __flags).write(0_i16);
     field!(attr, __pgrp).write(0);
-    ({ sigemptyset_4((field_ptr!(attr, __sd))) });
-    ({ sigemptyset_4((field_ptr!(attr, __ss))) });
+    {
+        sigemptyset_4(field_ptr!(attr, __sd))
+    };
+    {
+        sigemptyset_4(field_ptr!(attr, __ss))
+    };
     field!(field!(attr, __sp), sched_priority).write(0);
     field!(attr, __policy).write(0);
     return 0;
@@ -381,7 +386,7 @@ pub fn posix_spawnattr_getflags_13(
     return 0;
 }
 pub fn posix_spawnattr_setflags_14(mut attr: Ptr<posix_spawnattr_t_struct>, mut flags: i16) -> i32 {
-    if (((flags as i32) & !255) != 0) {
+    if ((flags as i32) & !255) != 0 {
         return libc::EINVAL;
     }
     field!(attr, __flags).write(flags);
@@ -407,17 +412,17 @@ pub fn posix_spawn_file_actions_destroy_17(
 ) -> i32 {
     {
         let mut i: i32 = 0;
-        'loop_: while ({ i } < { field!(actions, __used).read() }) {
+        'loop_: while { i } < { field!(actions, __used).read() } {
             'for_body: {
                 libcc2rs::c_free(
-                    ((field!(elem!(field!(actions, __actions).cloned(), i), __path).cloned())
-                        .to_any()),
+                    (field!(elem!(field!(actions, __actions).cloned(), i), __path).cloned())
+                        .to_any(),
                 );
             }
             i.prefix_inc();
         }
     }
-    libcc2rs::c_free(((field!(actions, __actions).cloned()).to_any()));
+    libcc2rs::c_free((field!(actions, __actions).cloned()).to_any());
     return 0;
 }
 pub fn __cpp2rust_add_action_18(
@@ -429,19 +434,19 @@ pub fn __cpp2rust_add_action_18(
     mut flags: i32,
     mut mode: u32,
 ) -> i32 {
-    if ((fd < 0) || (new_fd < 0)) {
+    if (fd < 0) || (new_fd < 0) {
         return libc::EBADF;
     }
-    if ({ field!(actions, __used).read() } == { field!(actions, __allocated).read() }) {
-        let mut count: i32 = (field!(actions, __allocated).read() + 8);
+    if { field!(actions, __used).read() } == { field!(actions, __allocated).read() } {
+        let mut count: i32 = field!(actions, __allocated).read() + 8;
         let mut larger: Ptr<__spawn_action> =
-            libcc2rs::c_calloc((count as usize), (32usize)).reinterpret_cast::<__spawn_action>();
+            libcc2rs::c_calloc(count as usize, 32usize).reinterpret_cast::<__spawn_action>();
         if !(!(larger).is_null()) {
             return libc::ENOMEM;
         }
         {
             let mut i: i32 = 0;
-            'loop_: while ({ i } < { field!(actions, __used).read() }) {
+            'loop_: while { i } < { field!(actions, __used).read() } {
                 'for_body: {
                     elem!(larger, i).write({
                         (*elem!(field!(actions, __actions).cloned(), i)
@@ -453,20 +458,20 @@ pub fn __cpp2rust_add_action_18(
                 i.prefix_inc();
             }
         }
-        libcc2rs::c_free(((field!(actions, __actions).cloned()).to_any()));
+        libcc2rs::c_free((field!(actions, __actions).cloned()).to_any());
         field!(actions, __actions).write((larger).clone());
         field!(actions, __allocated).write(count);
     }
     let mut copy: Ptr<i8> = Ptr::<i8>::null();
     if !(path).is_null() {
-        copy = libcc2rs::c_strdup(((path).clone()));
+        copy = libcc2rs::c_strdup((path).clone());
         if !(!(copy).is_null()) {
             return libc::ENOMEM;
         }
     }
-    let mut action: Ptr<__spawn_action> = (field!(actions, __actions)
+    let mut action: Ptr<__spawn_action> = field!(actions, __actions)
         .cloned()
-        .offset((field!(actions, __used).with_mut(|__v| __v.postfix_inc())) as isize));
+        .offset((field!(actions, __used).with_mut(|__v| __v.postfix_inc())) as isize);
     field!(action, __kind).write(kind);
     field!(action, __fd).write(fd);
     field!(action, __new_fd).write(new_fd);
@@ -482,128 +487,125 @@ pub fn posix_spawn_file_actions_addopen_19(
     mut flags: i32,
     mut mode: u32,
 ) -> i32 {
-    return ({ __cpp2rust_add_action_18(actions, (('o' as i32) as i8), fd, 0, path, flags, mode) });
+    return { __cpp2rust_add_action_18(actions, ('o' as i32) as i8, fd, 0, path, flags, mode) };
 }
 pub fn posix_spawn_file_actions_addclose_20(
     mut actions: Ptr<posix_spawn_file_actions_t_struct>,
     mut fd: i32,
 ) -> i32 {
-    return ({
+    return {
         __cpp2rust_add_action_18(
             actions,
-            (('c' as i32) as i8),
+            ('c' as i32) as i8,
             fd,
             0,
             Ptr::<i8>::null(),
             0,
             0_u32,
         )
-    });
+    };
 }
 pub fn posix_spawn_file_actions_adddup2_21(
     mut actions: Ptr<posix_spawn_file_actions_t_struct>,
     mut fd: i32,
     mut new_fd: i32,
 ) -> i32 {
-    return ({
+    return {
         __cpp2rust_add_action_18(
             actions,
-            (('d' as i32) as i8),
+            ('d' as i32) as i8,
             fd,
             new_fd,
             Ptr::<i8>::null(),
             0,
             0_u32,
         )
-    });
+    };
 }
 pub fn posix_spawn_file_actions_addchdir_np_22(
     mut actions: Ptr<posix_spawn_file_actions_t_struct>,
     mut path: Ptr<i8>,
 ) -> i32 {
-    return ({ __cpp2rust_add_action_18(actions, (('C' as i32) as i8), 0, 0, path, 0, 0_u32) });
+    return { __cpp2rust_add_action_18(actions, ('C' as i32) as i8, 0, 0, path, 0, 0_u32) };
 }
 pub fn __cpp2rust_do_action_23(mut action: Ptr<__spawn_action>, mut status_fd: Ptr<i32>) -> i32 {
-    let mut used: i32 = if ((field!(action, __kind).read() as i32) == ('d' as i32)) {
+    let mut used: i32 = if (field!(action, __kind).read() as i32) == ('d' as i32) {
         field!(action, __new_fd).read()
     } else {
         field!(action, __fd).read()
     };
-    if (({ used } == { (status_fd.read()) })
+    if ({ used } == { status_fd.read() })
         && ((field!(action, __kind).read() as i32) != ('f' as i32))
-        && ((field!(action, __kind).read() as i32) != ('C' as i32)))
+        && ((field!(action, __kind).read() as i32) != ('C' as i32))
     {
         let mut moved: i32 = libcc2rs::c_fcntl(
-            (status_fd.read()),
-            (1030),
+            status_fd.read(),
+            1030,
             Box::<[VaArg]>::from([(used + 1).into()]),
         );
-        if (moved < 0) {
+        if moved < 0 {
             return 0;
         }
-        FdRegistry::close((status_fd.read()));
+        FdRegistry::close(status_fd.read());
         status_fd.write(moved);
     }
     'switch: {
-        match { (field!(action, __kind).read() as i32) } {
+        match { field!(action, __kind).read() as i32 } {
             __v if __v == ('o' as i32) => {
-                FdRegistry::close((field!(action, __fd).read()));
+                FdRegistry::close(field!(action, __fd).read());
                 let mut fd: i32 = libcc2rs::c_open(
-                    (field!(action, __path).cloned()),
-                    (field!(action, __flags).read()),
+                    field!(action, __path).cloned(),
+                    field!(action, __flags).read(),
                     Box::<[VaArg]>::from([(field!(action, __mode).read()).into()]),
                 );
-                if (fd < 0) {
+                if fd < 0 {
                     return 0;
                 }
-                if ({ fd } != { field!(action, __fd).read() }) {
-                    if (libcc2rs::c_dup2((fd), (field!(action, __fd).read())) < 0) {
+                if { fd } != { field!(action, __fd).read() } {
+                    if libcc2rs::c_dup2(fd, field!(action, __fd).read()) < 0 {
                         return 0;
                     }
-                    FdRegistry::close((fd));
+                    FdRegistry::close(fd);
                 }
                 return 1;
             }
             __v if __v == ('c' as i32) => {
-                FdRegistry::close((field!(action, __fd).read()));
+                FdRegistry::close(field!(action, __fd).read());
                 return 1;
             }
             __v if __v == ('d' as i32) => {
-                if ({ field!(action, __fd).read() } == { field!(action, __new_fd).read() }) {
-                    let mut flags: i32 = libcc2rs::c_fcntl(
-                        (field!(action, __fd).read()),
-                        (1),
-                        Box::<[VaArg]>::from([]),
-                    );
-                    return (((flags >= 0)
+                if { field!(action, __fd).read() } == { field!(action, __new_fd).read() } {
+                    let mut flags: i32 =
+                        libcc2rs::c_fcntl(field!(action, __fd).read(), 1, Box::<[VaArg]>::from([]));
+                    return ((flags >= 0)
                         && (libcc2rs::c_fcntl(
-                            (field!(action, __fd).read()),
-                            (2),
+                            field!(action, __fd).read(),
+                            2,
                             Box::<[VaArg]>::from([(flags & !1).into()]),
-                        ) == 0)) as i32);
+                        ) == 0)) as i32;
                 }
-                return ((libcc2rs::c_dup2(
-                    (field!(action, __fd).read()),
-                    (field!(action, __new_fd).read()),
-                ) >= 0) as i32);
+                return (libcc2rs::c_dup2(
+                    field!(action, __fd).read(),
+                    field!(action, __new_fd).read(),
+                ) >= 0) as i32;
             }
             __v if __v == ('C' as i32) => {
-                return ((libcc2rs::c_chdir((field!(action, __path).cloned())) == 0) as i32);
+                return (libcc2rs::c_chdir(field!(action, __path).cloned()) == 0) as i32;
             }
             __v if __v == ('f' as i32) => {
-                return ((({ fchdir_foreign(field!(action, __fd).read()) }) == 0) as i32);
+                return (({ fchdir_foreign(field!(action, __fd).read()) }) == 0) as i32;
             }
             _ => {
-                let mut limit: i64 = libcc2rs::c_sysconf((4_i32));
-                if ((limit < 0_i64) || (limit > 65536_i64)) {
+                let mut limit: i64 = libcc2rs::c_sysconf(4_i32);
+                if (limit < 0_i64) || (limit > 65536_i64) {
                     limit = 65536_i64;
                 }
                 {
                     let mut fd: i32 = field!(action, __fd).read();
-                    'loop_: while ((fd as i64) < limit) {
+                    'loop_: while (fd as i64) < limit {
                         'for_body: {
-                            if ({ fd } != { (status_fd.read()) }) {
-                                FdRegistry::close((fd));
+                            if { fd } != { status_fd.read() } {
+                                FdRegistry::close(fd);
                             }
                         }
                         fd.prefix_inc();
@@ -626,111 +628,111 @@ pub fn __cpp2rust_spawn_child_24(
 ) {
     let status_fd: Value<i32> = Rc::new(RefCell::new(status_fd));
     let mut flags: i32 = if !(attr).is_null() {
-        (field!(attr, __flags).read() as i32)
+        field!(attr, __flags).read() as i32
     } else {
         0
     };
     let mut is_ready: i32 = 1;
     let mask: Value<__sigset_t_struct> = <Value<__sigset_t_struct>>::default();
-    ({ sigprocmask_8(0, Ptr::<__sigset_t_struct>::null(), (mask.as_pointer())) });
+    {
+        sigprocmask_8(0, Ptr::<__sigset_t_struct>::null(), mask.as_pointer())
+    };
     {
         let mut sig: i32 = 1;
-        'loop_: while (sig < 65) {
+        'loop_: while sig < 65 {
             'for_body: {
-                if ((sig == 9) || (sig == 19) || (sig == 32) || (sig == 33)) {
+                if (sig == 9) || (sig == 19) || (sig == 32) || (sig == 33) {
                     break 'for_body;
                 }
                 let action: Value<sigaction> = <Value<sigaction>>::default();
-                if (((flags & 4) != 0) && (({ sigismember_6((field_ptr!(attr, __sd)), sig) }) != 0))
-                {
-                    libcc2rs::set_signal_handler((sig), (FnPtr::<fn(i32)>::null()));
-                } else if ((({
-                    sigaction_9(sig, Ptr::<sigaction>::null(), (action.as_pointer()))
-                }) == 0)
+                if ((flags & 4) != 0) && (({ sigismember_6(field_ptr!(attr, __sd), sig) }) != 0) {
+                    libcc2rs::set_signal_handler(sig, FnPtr::<fn(i32)>::null());
+                } else if (({ sigaction_9(sig, Ptr::<sigaction>::null(), action.as_pointer()) })
+                    == 0)
                     && ((anon_0::sa_handler(field_ptr!(action.as_pointer(), __sigaction_handler))
                         .read())
-                        != (<FnPtr<fn(i32)>>::from_int((1) as usize))))
+                        != (<FnPtr<fn(i32)>>::from_int((1) as usize)))
                 {
-                    libcc2rs::set_signal_handler((sig), (FnPtr::<fn(i32)>::null()));
+                    libcc2rs::set_signal_handler(sig, FnPtr::<fn(i32)>::null());
                 }
             }
             sig.prefix_inc();
         }
     }
-    if ((flags & 32) != 0) {
-        is_ready = ((({
-            sched_setscheduler_foreign(0, field!(attr, __policy).read(), (field_ptr!(attr, __sp)))
-        }) >= 0) as i32);
-    } else if ((flags & 16) != 0) {
-        is_ready = ((({ sched_setparam_foreign(0, (field_ptr!(attr, __sp))) }) == 0) as i32);
+    if (flags & 32) != 0 {
+        is_ready = (({
+            sched_setscheduler_foreign(0, field!(attr, __policy).read(), field_ptr!(attr, __sp))
+        }) >= 0) as i32;
+    } else if (flags & 16) != 0 {
+        is_ready = (({ sched_setparam_foreign(0, field_ptr!(attr, __sp)) }) == 0) as i32;
     }
-    if ((is_ready != 0) && ((flags & 128) != 0)) {
-        is_ready = ((({ setsid_foreign() }) >= 0) as i32);
+    if (is_ready != 0) && ((flags & 128) != 0) {
+        is_ready = (({ setsid_foreign() }) >= 0) as i32;
     }
-    if ((is_ready != 0) && ((flags & 2) != 0)) {
-        is_ready = ((({ setpgid_foreign(0, field!(attr, __pgrp).read()) }) == 0) as i32);
+    if (is_ready != 0) && ((flags & 2) != 0) {
+        is_ready = (({ setpgid_foreign(0, field!(attr, __pgrp).read()) }) == 0) as i32;
     }
-    if ((is_ready != 0) && ((flags & 1) != 0)) {
-        is_ready = (((({ seteuid_foreign(nix::unistd::getuid().as_raw()) }) == 0)
+    if (is_ready != 0) && ((flags & 1) != 0) {
+        is_ready = ((({ seteuid_foreign(nix::unistd::getuid().as_raw()) }) == 0)
             && (({ setegid_foreign(nix::unistd::getgid().as_raw()) }) == 0))
-            as i32);
+            as i32;
     }
     {
         let mut i: i32 = 0;
-        'loop_: while ((is_ready != 0)
+        'loop_: while (is_ready != 0)
             && (!(actions).is_null())
-            && ({ i } < { field!(actions, __used).read() }))
+            && ({ i } < { field!(actions, __used).read() })
         {
             'for_body: {
-                is_ready = ({
+                is_ready = {
                     __cpp2rust_do_action_23(
-                        (field!(actions, __actions).cloned().offset((i) as isize)),
-                        (status_fd.as_pointer()),
+                        field!(actions, __actions).cloned().offset((i) as isize),
+                        status_fd.as_pointer(),
                     )
-                });
+                };
             }
             i.prefix_inc();
         }
     }
-    if (is_ready != 0) {
-        if ((flags & 8) != 0) {
+    if is_ready != 0 {
+        if (flags & 8) != 0 {
             (*mask.borrow_mut()) = field!(attr, __ss).cloned();
         }
-        ({ sigprocmask_8(2, (mask.as_pointer()), Ptr::<__sigset_t_struct>::null()) });
-        if (search != 0) {
+        ({ sigprocmask_8(2, mask.as_pointer(), Ptr::<__sigset_t_struct>::null()) });
+        if search != 0 {
             libcc2rs::c_execve(
-                ((file).clone()),
-                ((argv).clone()),
-                (if !(env).is_null() {
+                (file).clone(),
+                (argv).clone(),
+                if !(env).is_null() {
                     (env).clone()
                 } else {
-                    (libcc2rs::c_environ().read())
-                }),
+                    libcc2rs::c_environ().read()
+                },
                 true,
             );
         } else {
             libcc2rs::c_execve(
-                ((file).clone()),
-                ((argv).clone()),
-                (if !(env).is_null() {
+                (file).clone(),
+                (argv).clone(),
+                if !(env).is_null() {
                     (env).clone()
                 } else {
-                    (libcc2rs::c_environ().read())
-                }),
+                    libcc2rs::c_environ().read()
+                },
                 false,
             );
         }
     }
-    let error: Value<i32> = Rc::new(RefCell::new((libcc2rs::cpp2rust_errno().read())));
-    if (libcc2rs::c_write(
-        ({ (*status_fd.borrow()) }),
-        ((error.as_pointer()).to_any()),
-        (::std::mem::size_of::<i32>()),
-    ) < 0_isize)
+    let error: Value<i32> = Rc::new(RefCell::new(libcc2rs::cpp2rust_errno().read()));
+    if libcc2rs::c_write(
+        { *status_fd.borrow() },
+        (error.as_pointer()).to_any(),
+        ::std::mem::size_of::<i32>(),
+    ) < 0_isize
     {
-        libcc2rs::cpp2rust_quick_exit((126));
+        libcc2rs::cpp2rust_quick_exit(126);
     }
-    libcc2rs::cpp2rust_quick_exit((127));
+    libcc2rs::cpp2rust_quick_exit(127);
 }
 pub fn __cpp2rust_spawn_25(
     mut pid: Ptr<i32>,
@@ -741,19 +743,19 @@ pub fn __cpp2rust_spawn_25(
     mut env: Ptr<Ptr<i8>>,
     mut search: i32,
 ) -> i32 {
-    let mut saved: i32 = (libcc2rs::cpp2rust_errno().read());
+    let mut saved: i32 = libcc2rs::cpp2rust_errno().read();
     let status: Value<Box<[i32]>> =
         Rc::new(RefCell::new((0..2).map(|_| 0_i32).collect::<Box<[i32]>>()));
-    if (libcc2rs::c_pipe2((status.decay()), (::libc::O_CLOEXEC)) != 0) {
-        let mut error: i32 = (libcc2rs::cpp2rust_errno().read());
+    if libcc2rs::c_pipe2(status.decay(), ::libc::O_CLOEXEC) != 0 {
+        let mut error: i32 = libcc2rs::cpp2rust_errno().read();
         libcc2rs::cpp2rust_errno().write(saved);
         return error;
     }
     let mut child: i32 = libcc2rs::c_fork();
     let error: Value<i32> = Rc::new(RefCell::new(0));
-    if (child == 0) {
-        FdRegistry::close(({ (*status.borrow())[(0) as usize] }));
-        ({
+    if child == 0 {
+        FdRegistry::close({ (*status.borrow())[(0) as usize] });
+        {
             __cpp2rust_spawn_child_24(
                 { (*status.borrow())[(1) as usize] },
                 (file).clone(),
@@ -763,12 +765,12 @@ pub fn __cpp2rust_spawn_25(
                 (env).clone(),
                 search,
             )
-        });
-    } else if (child < 0) {
-        (*error.borrow_mut()) = (libcc2rs::cpp2rust_errno().read());
+        };
+    } else if child < 0 {
+        (*error.borrow_mut()) = libcc2rs::cpp2rust_errno().read();
     }
-    FdRegistry::close(({ (*status.borrow())[(1) as usize] }));
-    if (child > 0) {
+    FdRegistry::close({ (*status.borrow())[(1) as usize] });
+    if child > 0 {
         let mut size: isize = 0_isize;
         let mut __do_while = true;
         'loop_: while __do_while
@@ -776,14 +778,14 @@ pub fn __cpp2rust_spawn_25(
         {
             __do_while = false;
             size = libcc2rs::c_read(
-                ({ (*status.borrow())[(0) as usize] }),
-                ((error.as_pointer()).to_any()),
-                (::std::mem::size_of::<i32>()),
+                { (*status.borrow())[(0) as usize] },
+                (error.as_pointer()).to_any(),
+                ::std::mem::size_of::<i32>(),
             );
         }
-        if (size == (::std::mem::size_of::<i32>() as isize)) {
-            'loop_: while ((libcc2rs::c_waitpid((child), (Ptr::<i32>::null()), (0)) < 0)
-                && ((libcc2rs::cpp2rust_errno().read()) == libc::EINTR))
+        if size == (::std::mem::size_of::<i32>() as isize) {
+            'loop_: while (libcc2rs::c_waitpid(child, Ptr::<i32>::null(), 0) < 0)
+                && ((libcc2rs::cpp2rust_errno().read()) == libc::EINTR)
             {}
         } else {
             (*error.borrow_mut()) = 0;
@@ -792,9 +794,9 @@ pub fn __cpp2rust_spawn_25(
             }
         }
     }
-    FdRegistry::close(({ (*status.borrow())[(0) as usize] }));
+    FdRegistry::close({ (*status.borrow())[(0) as usize] });
     libcc2rs::cpp2rust_errno().write(saved);
-    return (*error.borrow());
+    return *error.borrow();
 }
 pub fn posix_spawn_26(
     mut pid: Ptr<i32>,
@@ -804,7 +806,7 @@ pub fn posix_spawn_26(
     mut argv: Ptr<Ptr<i8>>,
     mut env: Ptr<Ptr<i8>>,
 ) -> i32 {
-    return ({ __cpp2rust_spawn_25(pid, path, actions, attr, argv, env, 0) });
+    return { __cpp2rust_spawn_25(pid, path, actions, attr, argv, env, 0) };
 }
 pub fn posix_spawnp_27(
     mut pid: Ptr<i32>,
@@ -814,13 +816,13 @@ pub fn posix_spawnp_27(
     mut argv: Ptr<Ptr<i8>>,
     mut env: Ptr<Ptr<i8>>,
 ) -> i32 {
-    return ({ __cpp2rust_spawn_25(pid, file, actions, attr, argv, env, 1) });
+    return { __cpp2rust_spawn_25(pid, file, actions, attr, argv, env, 1) };
 }
 pub fn finish_28(mut p: i32) -> i32 {
     let status: Value<i32> = Rc::new(RefCell::new(0_i32));
-    libcc2rs::c_waitpid((p), (status.as_pointer()), (0));
-    return if (((*status.borrow()) & 127) == 0) {
-        (((*status.borrow()) & 65280) >> 8)
+    libcc2rs::c_waitpid(p, status.as_pointer(), 0);
+    return if ((*status.borrow()) & 127) == 0 {
+        ((*status.borrow()) & 65280) >> 8
     } else {
         -((*status.borrow()) & 127)
     };
@@ -843,40 +845,40 @@ fn main_0() -> i32 {
         Ptr::<i8>::from_string_literal(b"PATH=/bin:/usr/bin"),
         Ptr::<i8>::null(),
     ])));
-    let mut r: i32 = ({
+    let mut r: i32 = {
         posix_spawn_26(
-            (p.as_pointer()),
+            p.as_pointer(),
             Ptr::<i8>::from_string_literal(b"/bin/sh"),
             Ptr::<posix_spawn_file_actions_t_struct>::null(),
             Ptr::<posix_spawnattr_t_struct>::null(),
             a1.decay(),
             env.decay(),
         )
-    });
-    printf!(b"%d\n", ({ finish_28({ (*p.borrow()) },) }));
+    };
+    printf!(b"%d\n", { finish_28({ *p.borrow() },) });
     printf!(b"%d\n", r);
-    r = ({
+    r = {
         posix_spawn_26(
-            (p.as_pointer()),
+            p.as_pointer(),
             Ptr::<i8>::from_string_literal(b"/nonexistent/file"),
             Ptr::<posix_spawn_file_actions_t_struct>::null(),
             Ptr::<posix_spawnattr_t_struct>::null(),
             a1.decay(),
             env.decay(),
         )
-    });
-    printf!(b"%d\n", ((r == libc::ENOENT) as i32));
-    r = ({
+    };
+    printf!(b"%d\n", (r == libc::ENOENT) as i32);
+    r = {
         posix_spawnp_27(
-            (p.as_pointer()),
+            p.as_pointer(),
             Ptr::<i8>::from_string_literal(b"no-such-command-here"),
             Ptr::<posix_spawn_file_actions_t_struct>::null(),
             Ptr::<posix_spawnattr_t_struct>::null(),
             a1.decay(),
-            (libcc2rs::c_environ().read()),
+            libcc2rs::c_environ().read(),
         )
-    });
-    printf!(b"%d\n", ((r == libc::ENOENT) as i32));
+    };
+    printf!(b"%d\n", (r == libc::ENOENT) as i32);
     let a2: Value<Box<[Ptr<i8>]>> = Rc::new(RefCell::new(Box::<[_]>::from([
         Ptr::<i8>::from_string_literal(b"cat"),
         Ptr::<i8>::null(),
@@ -885,145 +887,169 @@ fn main_0() -> i32 {
         Rc::new(RefCell::new((0..2).map(|_| 0_i32).collect::<Box<[i32]>>()));
     let out: Value<Box<[i32]>> =
         Rc::new(RefCell::new((0..2).map(|_| 0_i32).collect::<Box<[i32]>>()));
-    libcc2rs::c_pipe2((in_.decay()), (::libc::O_CLOEXEC));
-    libcc2rs::c_pipe2((out.decay()), (::libc::O_CLOEXEC));
+    libcc2rs::c_pipe2(in_.decay(), ::libc::O_CLOEXEC);
+    libcc2rs::c_pipe2(out.decay(), ::libc::O_CLOEXEC);
     let f: Value<posix_spawn_file_actions_t_struct> =
         <Value<posix_spawn_file_actions_t_struct>>::default();
-    ({ posix_spawn_file_actions_init_16((f.as_pointer())) });
-    ({
-        posix_spawn_file_actions_adddup2_21((f.as_pointer()), { (*in_.borrow())[(0) as usize] }, 0)
-    });
-    ({
-        posix_spawn_file_actions_adddup2_21((f.as_pointer()), { (*out.borrow())[(1) as usize] }, 1)
-    });
-    ({ posix_spawn_file_actions_addclose_20((f.as_pointer()), { (*in_.borrow())[(1) as usize] }) });
-    ({
+    {
+        posix_spawn_file_actions_init_16(f.as_pointer())
+    };
+    {
+        posix_spawn_file_actions_adddup2_21(f.as_pointer(), { (*in_.borrow())[(0) as usize] }, 0)
+    };
+    {
+        posix_spawn_file_actions_adddup2_21(f.as_pointer(), { (*out.borrow())[(1) as usize] }, 1)
+    };
+    {
+        posix_spawn_file_actions_addclose_20(f.as_pointer(), { (*in_.borrow())[(1) as usize] })
+    };
+    {
         posix_spawn_file_actions_addopen_19(
-            (f.as_pointer()),
+            f.as_pointer(),
             2,
             Ptr::<i8>::from_string_literal(b"/dev/null"),
             ::libc::O_WRONLY,
             0_u32,
         )
-    });
-    r = ({
+    };
+    r = {
         posix_spawnp_27(
-            (p.as_pointer()),
+            p.as_pointer(),
             Ptr::<i8>::from_string_literal(b"cat"),
-            (f.as_pointer()),
+            f.as_pointer(),
             Ptr::<posix_spawnattr_t_struct>::null(),
             a2.decay(),
-            (libcc2rs::c_environ().read()),
+            libcc2rs::c_environ().read(),
         )
-    });
+    };
     printf!(b"%d\n", r);
-    FdRegistry::close(({ (*in_.borrow())[(0) as usize] }));
-    FdRegistry::close(({ (*out.borrow())[(1) as usize] }));
+    FdRegistry::close({ (*in_.borrow())[(0) as usize] });
+    FdRegistry::close({ (*out.borrow())[(1) as usize] });
     libcc2rs::c_write(
-        ({ (*in_.borrow())[(1) as usize] }),
-        ((Ptr::<i8>::from_string_literal(b"through cat")).to_any()),
-        (11_usize),
+        { (*in_.borrow())[(1) as usize] },
+        (Ptr::<i8>::from_string_literal(b"through cat")).to_any(),
+        11_usize,
     );
-    FdRegistry::close(({ (*in_.borrow())[(1) as usize] }));
+    FdRegistry::close({ (*in_.borrow())[(1) as usize] });
     let b: Value<Box<[i8]>> = Rc::new(RefCell::new(Box::<[_]>::from([0_i8; 32])));
     let mut n: isize = libcc2rs::c_read(
-        ({ (*out.borrow())[(0) as usize] }),
-        ((b.decay()).to_any()),
-        (::std::mem::size_of::<[i8; 32]>()),
+        { (*out.borrow())[(0) as usize] },
+        (b.decay()).to_any(),
+        ::std::mem::size_of::<[i8; 32]>(),
     );
     printf!(b"%zd %s\n", n, b.decay());
-    printf!(b"%d\n", ({ finish_28({ (*p.borrow()) },) }));
-    FdRegistry::close(({ (*out.borrow())[(0) as usize] }));
-    ({ posix_spawn_file_actions_destroy_17((f.as_pointer())) });
+    printf!(b"%d\n", { finish_28({ *p.borrow() },) });
+    FdRegistry::close({ (*out.borrow())[(0) as usize] });
+    {
+        posix_spawn_file_actions_destroy_17(f.as_pointer())
+    };
     let at: Value<posix_spawnattr_t_struct> = <Value<posix_spawnattr_t_struct>>::default();
-    ({ posix_spawnattr_init_10((at.as_pointer())) });
+    {
+        posix_spawnattr_init_10(at.as_pointer())
+    };
     let set: Value<__sigset_t_struct> = <Value<__sigset_t_struct>>::default();
-    ({ sigemptyset_4((set.as_pointer())) });
-    ({ sigaddset_5((set.as_pointer()), 15) });
-    libcc2rs::set_signal_handler((15), (<FnPtr<fn(i32)>>::from_int((1) as usize)));
-    ({ posix_spawnattr_setsigdefault_12((at.as_pointer()), (set.as_pointer())) });
-    ({ posix_spawnattr_setpgroup_15((at.as_pointer()), 0) });
-    r = ({ posix_spawnattr_setflags_14((at.as_pointer()), ((4 | 2) as i16)) });
+    {
+        sigemptyset_4(set.as_pointer())
+    };
+    {
+        sigaddset_5(set.as_pointer(), 15)
+    };
+    libcc2rs::set_signal_handler(15, <FnPtr<fn(i32)>>::from_int((1) as usize));
+    {
+        posix_spawnattr_setsigdefault_12(at.as_pointer(), set.as_pointer())
+    };
+    {
+        posix_spawnattr_setpgroup_15(at.as_pointer(), 0)
+    };
+    r = { posix_spawnattr_setflags_14(at.as_pointer(), (4 | 2) as i16) };
     let flags: Value<i16> = Rc::new(RefCell::new(0_i16));
-    ({ posix_spawnattr_getflags_13((at.as_pointer()), (flags.as_pointer())) });
-    printf!(b"%d %d\n", r, ((*flags.borrow()) as i32));
+    {
+        posix_spawnattr_getflags_13(at.as_pointer(), flags.as_pointer())
+    };
+    printf!(b"%d %d\n", r, (*flags.borrow()) as i32);
     let a3: Value<Box<[Ptr<i8>]>> = Rc::new(RefCell::new(Box::<[_]>::from([
         Ptr::<i8>::from_string_literal(b"sh"),
         Ptr::<i8>::from_string_literal(b"-c"),
         Ptr::<i8>::from_string_literal(b"kill -TERM $$; exit 4"),
         Ptr::<i8>::null(),
     ])));
-    ({
+    {
         posix_spawn_26(
-            (p.as_pointer()),
+            p.as_pointer(),
             Ptr::<i8>::from_string_literal(b"/bin/sh"),
             Ptr::<posix_spawn_file_actions_t_struct>::null(),
-            (at.as_pointer()),
+            at.as_pointer(),
             a3.decay(),
-            (libcc2rs::c_environ().read()),
+            libcc2rs::c_environ().read(),
         )
-    });
+    };
     printf!(
         b"%d\n",
-        ((({ finish_28({ (*p.borrow()) },) }) == -15_i32) as i32)
+        (({ finish_28({ *p.borrow() },) }) == -15_i32) as i32
     );
-    ({
+    {
         posix_spawn_26(
-            (p.as_pointer()),
+            p.as_pointer(),
             Ptr::<i8>::from_string_literal(b"/bin/sh"),
             Ptr::<posix_spawn_file_actions_t_struct>::null(),
             Ptr::<posix_spawnattr_t_struct>::null(),
             a3.decay(),
-            (libcc2rs::c_environ().read()),
+            libcc2rs::c_environ().read(),
         )
-    });
-    printf!(b"%d\n", ({ finish_28({ (*p.borrow()) },) }));
-    ({ posix_spawnattr_destroy_11((at.as_pointer())) });
-    ({ posix_spawn_file_actions_init_16((f.as_pointer())) });
-    ({
+    };
+    printf!(b"%d\n", { finish_28({ *p.borrow() },) });
+    {
+        posix_spawnattr_destroy_11(at.as_pointer())
+    };
+    {
+        posix_spawn_file_actions_init_16(f.as_pointer())
+    };
+    {
         posix_spawn_file_actions_addchdir_np_22(
-            (f.as_pointer()),
+            f.as_pointer(),
             Ptr::<i8>::from_string_literal(b"/"),
         )
-    });
+    };
     let a4: Value<Box<[Ptr<i8>]>> = Rc::new(RefCell::new(Box::<[_]>::from([
         Ptr::<i8>::from_string_literal(b"pwd"),
         Ptr::<i8>::null(),
     ])));
-    ({
+    {
         posix_spawnp_27(
-            (p.as_pointer()),
+            p.as_pointer(),
             Ptr::<i8>::from_string_literal(b"pwd"),
-            (f.as_pointer()),
+            f.as_pointer(),
             Ptr::<posix_spawnattr_t_struct>::null(),
             a4.decay(),
-            (libcc2rs::c_environ().read()),
+            libcc2rs::c_environ().read(),
         )
-    });
-    printf!(b"%d\n", ({ finish_28({ (*p.borrow()) },) }));
-    ({
+    };
+    printf!(b"%d\n", { finish_28({ *p.borrow() },) });
+    {
         posix_spawn_file_actions_addopen_19(
-            (f.as_pointer()),
+            f.as_pointer(),
             0,
             Ptr::<i8>::from_string_literal(b"/nonexistent"),
             ::libc::O_RDONLY,
             0_u32,
         )
-    });
-    r = ({
+    };
+    r = {
         posix_spawnp_27(
-            (p.as_pointer()),
+            p.as_pointer(),
             Ptr::<i8>::from_string_literal(b"pwd"),
-            (f.as_pointer()),
+            f.as_pointer(),
             Ptr::<posix_spawnattr_t_struct>::null(),
             a4.decay(),
-            (libcc2rs::c_environ().read()),
+            libcc2rs::c_environ().read(),
         )
-    });
-    printf!(b"%d\n", ((r == libc::ENOENT) as i32));
-    r = ({ posix_spawn_file_actions_addclose_20((f.as_pointer()), -1_i32) });
-    printf!(b"%d\n", ((r == libc::EBADF) as i32));
-    ({ posix_spawn_file_actions_destroy_17((f.as_pointer())) });
+    };
+    printf!(b"%d\n", (r == libc::ENOENT) as i32);
+    r = { posix_spawn_file_actions_addclose_20(f.as_pointer(), -1_i32) };
+    printf!(b"%d\n", (r == libc::EBADF) as i32);
+    {
+        posix_spawn_file_actions_destroy_17(f.as_pointer())
+    };
     return 0;
 }
 libcc2rs::foreign_struct!(sched_param);

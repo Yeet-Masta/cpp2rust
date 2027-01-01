@@ -42,24 +42,21 @@ pub fn main() {
 }
 fn main_0(argc: i32, argv: Ptr<Ptr<i8>>) -> i32 {
     let mut c: color = color_RED;
-    c = ((argc + 7) as color);
-    printf!(b"%d\n", (c as u32));
-    let mut v: xy_enum = (((xy_enum_X as i32) | (xy_enum_Y as i32)) as xy_enum);
+    c = (argc + 7) as color;
+    printf!(b"%d\n", c as u32);
+    let mut v: xy_enum = ((xy_enum_X as i32) | (xy_enum_Y as i32)) as xy_enum;
     v = { ((v as u32) | 8_u32) as xy_enum };
-    printf!(b"%d\n", (v as u32));
+    printf!(b"%d\n", v as u32);
     v.postfix_inc();
-    printf!(b"%d\n", (v as u32));
+    printf!(b"%d\n", v as u32);
     let mut q: p = p { c: 0_u32, v: 0_u32 };
-    printf!(b"%d %d\n", (q.c as u32), (q.v as u32));
+    printf!(b"%d %d\n", q.c as u32, q.v as u32);
     c = color_GREEN;
     c.postfix_inc();
-    printf!(
-        b"%d\n",
-        (((c as u32) == ((color_BLUE as i32) as u32)) as i32)
-    );
+    printf!(b"%d\n", ((c as u32) == ((color_BLUE as i32) as u32)) as i32);
     c = { ((c as u32).wrapping_add(2_u32)) as color };
-    printf!(b"%d\n", (c as u32));
-    switch!(match (c as u32) {
+    printf!(b"%d\n", c as u32);
+    switch!(match c as u32 {
         __v if __v == ((color_RED as i32) as u32) => {
             {
                 let mut __bytes = (Ptr::<i8>::from_string_literal(b"r")).to_c_u8_bytes();
@@ -93,11 +90,11 @@ fn main_0(argc: i32, argv: Ptr<Ptr<i8>>) -> i32 {
             };
         }
     });
-    let mut u: u32 = (v as u32);
+    let mut u: u32 = v as u32;
     printf!(
         b"%u %d\n",
         u,
-        if (((v as u32) & ((xy_enum_Y as i32) as u32)) != 0) {
+        if ((v as u32) & ((xy_enum_Y as i32) as u32)) != 0 {
             1
         } else {
             0

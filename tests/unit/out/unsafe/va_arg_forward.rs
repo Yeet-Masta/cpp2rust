@@ -11,7 +11,7 @@ pub unsafe fn inner_0(mut count: i32, mut ap: *const VaArg) -> i32 {
     let mut total: i32 = 0;
     {
         let mut i: i32 = 0;
-        'loop_: while ((i) < (count)) {
+        'loop_: while (i) < (count) {
             'for_body: {
                 total += ap.arg::<i32>();
             }
@@ -33,9 +33,9 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    assert!(((outer_1(3, Box::new([(10).into(), (20).into(), (30).into(),]))) == (60)));
-    assert!(((outer_1(1, Box::new([(42).into(),]))) == (42)));
-    assert!(((outer_1(0, Box::new([]))) == (0)));
+    assert!((outer_1(3, Box::new([(10).into(), (20).into(), (30).into(),]))) == (60));
+    assert!((outer_1(1, Box::new([(42).into(),]))) == (42));
+    assert!((outer_1(0, Box::new([]))) == (0));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

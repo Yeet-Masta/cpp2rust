@@ -16,15 +16,15 @@ fn main_0() -> i32 {
     ])));
     {
         let mut __tmp_0 = { (buf.decay().offset((2) as isize)).to_any() };
-        (__tmp_0).memcpy(&((buf.decay()).to_any()), (4_usize));
-        ((__tmp_0).clone())
+        (__tmp_0).memcpy(&((buf.decay()).to_any()), 4_usize);
+        (__tmp_0).clone()
     };
-    assert!(({ (((*buf.borrow())[(0) as usize] as i32) == 1) }));
-    assert!(({ (((*buf.borrow())[(1) as usize] as i32) == 2) }));
-    assert!(({ (((*buf.borrow())[(2) as usize] as i32) == 1) }));
-    assert!(({ (((*buf.borrow())[(3) as usize] as i32) == 2) }));
-    assert!(({ (((*buf.borrow())[(4) as usize] as i32) == 3) }));
-    assert!(({ (((*buf.borrow())[(5) as usize] as i32) == 4) }));
+    assert!({ ((*buf.borrow())[(0) as usize] as i32) == 1 });
+    assert!({ ((*buf.borrow())[(1) as usize] as i32) == 2 });
+    assert!({ ((*buf.borrow())[(2) as usize] as i32) == 1 });
+    assert!({ ((*buf.borrow())[(3) as usize] as i32) == 2 });
+    assert!({ ((*buf.borrow())[(4) as usize] as i32) == 3 });
+    assert!({ ((*buf.borrow())[(5) as usize] as i32) == 4 });
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

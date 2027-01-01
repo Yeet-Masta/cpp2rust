@@ -40,7 +40,9 @@ impl std_exception {
         __delete: |__this| {
             let __p = __this;
             Destructible::destroy(ReferenceBinding::bind_lvalue(__p.offset(0)));
-            ({ operator_delete_0(__p.to_any()) });
+            {
+                operator_delete_0(__p.to_any())
+            };
         },
         __destroy: |__this| {
             let __p = __this;
@@ -125,7 +127,9 @@ impl std_bad_alloc {
             let __p =
                 (__this).derived_ptr::<std_bad_alloc>(offset_of_field!(std_bad_alloc, __base));
             Destructible::destroy(ReferenceBinding::bind_lvalue(__p.offset(0)));
-            ({ operator_delete_0(__p.to_any()) });
+            {
+                operator_delete_0(__p.to_any())
+            };
         },
         __destroy: |__this| {
             let __p =
@@ -199,7 +203,7 @@ pub fn operator_new_4(mut n: usize) -> AnyPtr {
     (*news_1.with(Value::clone).borrow_mut()).prefix_inc();
     bytes_3.with(|rc| *rc.borrow_mut() = { (bytes_3.with(|rc| *rc.borrow())).wrapping_add(n) });
     {
-        let mut p: AnyPtr = libcc2rs::c_malloc((n));
+        let mut p: AnyPtr = libcc2rs::c_malloc(n);
         if !(p).is_null() {
             return p;
         }
@@ -222,7 +226,7 @@ pub fn operator_new_4(mut n: usize) -> AnyPtr {
 }
 pub fn operator_delete_0(mut p: AnyPtr) {
     (*deletes_2.with(Value::clone).borrow_mut()).prefix_inc();
-    libcc2rs::c_free(((p).clone()));
+    libcc2rs::c_free((p).clone());
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -254,14 +258,18 @@ impl Destructible for N {
             let __p = field!(this, l).cloned();
             if !__p.is_null() {
                 Destructible::destroy(ReferenceBinding::bind_lvalue(__p.offset(0)));
-                ({ operator_delete_0(__p.to_any()) });
+                {
+                    operator_delete_0(__p.to_any())
+                };
             }
         };
         {
             let __p = field!(this, r).cloned();
             if !__p.is_null() {
                 Destructible::destroy(ReferenceBinding::bind_lvalue(__p.offset(0)));
-                ({ operator_delete_0(__p.to_any()) });
+                {
+                    operator_delete_0(__p.to_any())
+                };
             }
         };
     }
@@ -300,7 +308,9 @@ impl B {
         __delete: |__this| {
             let __p = __this;
             Destructible::destroy(ReferenceBinding::bind_lvalue(__p.offset(0)));
-            ({ operator_delete_0(__p.to_any()) });
+            {
+                operator_delete_0(__p.to_any())
+            };
         },
         __destroy: |__this| {
             let __p = __this;
@@ -387,7 +397,9 @@ impl D {
         __delete: |__this| {
             let __p = (__this).derived_ptr::<D>(offset_of_field!(D, __base));
             Destructible::destroy(ReferenceBinding::bind_lvalue(__p.offset(0)));
-            ({ operator_delete_0(__p.to_any()) });
+            {
+                operator_delete_0(__p.to_any())
+            };
         },
         __destroy: |__this| {
             let __p = (__this).derived_ptr::<D>(offset_of_field!(D, __base));
@@ -423,7 +435,7 @@ impl D {
 impl D {
     pub fn f(this: LvalueRef<Self>) -> i32 {
         let this = this.as_pointer();
-        return (array_elem!(this, q, 3).read());
+        return array_elem!(this, q, 3).read();
     }
     pub fn constructor_2(this: Ptr<Self>, _a0: LvalueRef<Const<D>>) {
         let _a0 = _a0.const_cast();
@@ -457,34 +469,32 @@ pub fn insert_5(n: LvalueRef<Ptr<N>>, mut v: i32) {
     let n = n.as_pointer();
     if !(!(n.read()).is_null()) {
         let __rhs = {
-            let __m = ({ operator_new_4(24_usize) });
+            let __m = { operator_new_4(24_usize) };
             let __p = __m.offset(0).reinterpret_cast::<N>();
             N::constructor_1(__p.clone(), v);
             __p
         };
         n.write(__rhs);
     } else {
-        ({
+        {
             insert_5(
-                LvalueRef::bind(if ({ v } < { field!((n.read()), v).read() }) {
-                    (field_ptr!((n.read()), l))
+                LvalueRef::bind(if { v } < { field!(n.read(), v).read() } {
+                    field_ptr!(n.read(), l)
                 } else {
-                    (field_ptr!((n.read()), r))
+                    field_ptr!(n.read(), r)
                 }),
                 v,
             )
-        });
+        };
     }
 }
 pub fn depth_6(mut n: Ptr<N>) -> i32 {
     return if !(n).is_null() {
-        (1 + (if ({ ({ depth_6(field!(n, l).cloned()) }) } > {
-            ({ depth_6(field!(n, r).cloned()) })
-        }) {
-            ({ depth_6(field!(n, l).cloned()) })
+        1 + (if ({ { depth_6(field!(n, l).cloned()) } } > { { depth_6(field!(n, r).cloned()) } }) {
+            { depth_6(field!(n, l).cloned()) }
         } else {
-            ({ depth_6(field!(n, r).cloned()) })
-        }))
+            { depth_6(field!(n, r).cloned()) }
+        })
     } else {
         0
     };
@@ -497,16 +507,18 @@ fn main_0() -> i32 {
     let root: Value<Ptr<N>> = Rc::new(RefCell::new(Ptr::<N>::null()));
     {
         let mut i: i32 = 0;
-        'loop_: while (i < 50) {
+        'loop_: while i < 50 {
             'for_body: {
-                ({ insert_5(LvalueRef::bind(root.as_pointer()), ((i * 37) % 50)) });
+                {
+                    insert_5(LvalueRef::bind(root.as_pointer()), (i * 37) % 50)
+                };
             }
             i.prefix_inc();
         }
     }
     printf!(
         b"%d %d %d\n",
-        ({ depth_6({ (*root.borrow()).clone() },) }),
+        { depth_6({ (*root.borrow()).clone() },) },
         news_1.with(|rc| *rc.borrow()),
         deletes_2.with(|rc| *rc.borrow())
     );
@@ -514,7 +526,9 @@ fn main_0() -> i32 {
         let __p = (*root.borrow()).clone();
         if !__p.is_null() {
             Destructible::destroy(ReferenceBinding::bind_lvalue(__p.offset(0)));
-            ({ operator_delete_0(__p.to_any()) });
+            {
+                operator_delete_0(__p.to_any())
+            };
         }
     };
     printf!(
@@ -525,12 +539,12 @@ fn main_0() -> i32 {
     );
     let mut a: Ptr<i32> = {
         let __n = (10_usize) as usize;
-        let __m = ({ operator_new_4((__n * 4)) });
+        let __m = { operator_new_4(__n * 4) };
         __m.offset(0).reinterpret_cast::<i32>()
     };
     {
         let mut i: i32 = 0;
-        'loop_: while (i < 10) {
+        'loop_: while i < 10 {
             'for_body: {
                 elem!(a, i).write(i);
             }
@@ -539,25 +553,27 @@ fn main_0() -> i32 {
     }
     printf!(
         b"%d %d\n",
-        (elem!(a, 9).read()),
+        elem!(a, 9).read(),
         news_1.with(|rc| *rc.borrow())
     );
     {
         let __p = (a).clone();
         if !__p.is_null() {
             let __m = __p.to_any();
-            ({ operator_delete_0(__m) });
+            {
+                operator_delete_0(__m)
+            };
         }
     };
     printf!(b"%d\n", deletes_2.with(|rc| *rc.borrow()));
     let mut b: Ptr<B> = ({
-        let __m = ({ operator_new_4(24_usize) });
+        let __m = { operator_new_4(24_usize) };
         let __p = __m.offset(0).reinterpret_cast::<D>();
         D::constructor_1(__p.clone());
         __p
     })
     .map_non_null(|__p| field_ptr!(__p, __base));
-    printf!(b"%d\n", ({ B::f_virtual(LvalueRef::bind((b).clone()),) }));
+    printf!(b"%d\n", { B::f_virtual(LvalueRef::bind((b).clone()),) });
     {
         let __p = (b).clone();
         if !__p.is_null() {
@@ -571,8 +587,10 @@ fn main_0() -> i32 {
         news_1.with(|rc| *rc.borrow()),
         deletes_2.with(|rc| *rc.borrow())
     );
-    let mut p: AnyPtr = ({ operator_new_4(40_usize) });
-    ({ operator_delete_0((p).clone()) });
+    let mut p: AnyPtr = { operator_new_4(40_usize) };
+    {
+        operator_delete_0((p).clone())
+    };
     printf!(
         b"%d %d %zu\n",
         news_1.with(|rc| *rc.borrow()),
@@ -580,7 +598,7 @@ fn main_0() -> i32 {
         bytes_3.with(|rc| *rc.borrow())
     );
     let mut d: Ptr<f64> = {
-        let __m = ({ operator_new_4(8_usize) });
+        let __m = { operator_new_4(8_usize) };
         if __m.is_null() {
             __m.reinterpret_cast::<f64>()
         } else {
@@ -589,36 +607,42 @@ fn main_0() -> i32 {
             __p
         }
     };
-    printf!(b"%g %d\n", (d.read()), news_1.with(|rc| *rc.borrow()));
+    printf!(b"%g %d\n", d.read(), news_1.with(|rc| *rc.borrow()));
     {
         let __p = (d).clone();
         if !__p.is_null() {
-            ({ operator_delete_0(__p.to_any()) });
+            {
+                operator_delete_0(__p.to_any())
+            };
         }
     };
     printf!(b"%d\n", deletes_2.with(|rc| *rc.borrow()));
     let mut pp: Ptr<Ptr<i32>> = {
-        let __m = ({ operator_new_4(8_usize) });
+        let __m = { operator_new_4(8_usize) };
         let __p = __m.offset(0).reinterpret_cast::<Ptr<i32>>();
         (__p.clone()).write({
-            let __m = ({ operator_new_4(4_usize) });
+            let __m = { operator_new_4(4_usize) };
             let __p = __m.offset(0).reinterpret_cast::<i32>();
             (__p.clone()).write(6);
             __p
         });
         __p
     };
-    printf!(b"%d\n", ((pp.read()).read()));
+    printf!(b"%d\n", (pp.read()).read());
     {
-        let __p = (pp.read());
+        let __p = pp.read();
         if !__p.is_null() {
-            ({ operator_delete_0(__p.to_any()) });
+            {
+                operator_delete_0(__p.to_any())
+            };
         }
     };
     {
         let __p = (pp).clone();
         if !__p.is_null() {
-            ({ operator_delete_0(__p.to_any()) });
+            {
+                operator_delete_0(__p.to_any())
+            };
         }
     };
     printf!(

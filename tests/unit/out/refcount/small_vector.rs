@@ -77,10 +77,9 @@ impl SV_std_basic_string_char___8_ {
         field!(this, size).write(0_usize);
         field!(this, cap).write(0_usize);
         field!(this, st).write(<Buf_std_basic_string_char___8_>::default());
-        let __rhs =
-            ({ Buf_std_basic_string_char___8_::data(LvalueRef::bind(field_ptr!(this, st))) });
+        let __rhs = { Buf_std_basic_string_char___8_::data(LvalueRef::bind(field_ptr!(this, st))) };
         field!(this, ptr).write(__rhs);
-        field!(this, cap).write((8_u64 as usize));
+        field!(this, cap).write(8_u64 as usize);
     }
     pub fn constructor_2(this: Ptr<Self>, o: RvalueRef<SV_std_basic_string_char___8_>) {
         let o = o.as_pointer();
@@ -91,7 +90,7 @@ impl SV_std_basic_string_char___8_ {
         let this = this.as_pointer();
         {
             let mut i: usize = 0_usize;
-            'loop_: while (i < field!(this, size).read()) {
+            'loop_: while i < field!(this, size).read() {
                 'for_body: {
                     Destructible::destroy(ReferenceBinding::bind_lvalue(
                         field!(this, ptr).cloned().offset((i) as isize),
@@ -104,28 +103,28 @@ impl SV_std_basic_string_char___8_ {
     }
     pub fn reserve(this: LvalueRef<Self>, mut n: usize) {
         let this = this.as_pointer();
-        if (n > field!(this, cap).read()) {
-            let mut t: usize = if (field!(this, cap).read() != 0) {
+        if n > field!(this, cap).read() {
+            let mut t: usize = if field!(this, cap).read() != 0 {
                 field!(this, cap).read()
             } else {
                 1_usize
             };
-            if (t < (8_u64 as usize)) {
-                t = (8_u64 as usize);
+            if t < (8_u64 as usize) {
+                t = 8_u64 as usize;
             }
-            'loop_: while (t < n) {
+            'loop_: while t < n {
                 t <<= 1;
             }
-            let mut nb: Ptr<Vec<i8>> = if (t > (8_u64 as usize)) {
-                libcc2rs::c_malloc(((t as u64).wrapping_mul((32usize as u64)) as usize))
+            let mut nb: Ptr<Vec<i8>> = if t > (8_u64 as usize) {
+                libcc2rs::c_malloc((t as u64).wrapping_mul(32usize as u64) as usize)
                     .reinterpret_cast::<Vec<i8>>()
             } else {
-                ({ Buf_std_basic_string_char___8_::data(LvalueRef::bind(field_ptr!(this, st))) })
+                { Buf_std_basic_string_char___8_::data(LvalueRef::bind(field_ptr!(this, st))) }
             };
-            if ({ (nb).clone() } != { field!(this, ptr).cloned() }) {
+            if { (nb).clone() } != { field!(this, ptr).cloned() } {
                 {
                     let mut i: usize = 0_usize;
-                    'loop_: while (i < field!(this, size).read()) {
+                    'loop_: while i < field!(this, size).read() {
                         'for_body: {
                             {
                                 let __p = ((nb.offset((i) as isize)).to_any())
@@ -144,10 +143,10 @@ impl SV_std_basic_string_char___8_ {
                     }
                 }
             }
-            if ({ field!(this, ptr).cloned() } != {
-                ({ Buf_std_basic_string_char___8_::data(LvalueRef::bind(field_ptr!(this, st))) })
-            }) {
-                libcc2rs::c_free(((field!(this, ptr).cloned()).to_any()));
+            if { field!(this, ptr).cloned() } != {
+                { Buf_std_basic_string_char___8_::data(LvalueRef::bind(field_ptr!(this, st))) }
+            } {
+                libcc2rs::c_free((field!(this, ptr).cloned()).to_any());
             }
             field!(this, ptr).write((nb).clone());
             field!(this, cap).write(t);
@@ -156,12 +155,12 @@ impl SV_std_basic_string_char___8_ {
     pub fn push_back_8(this: LvalueRef<Self>, t: RvalueRef<Vec<i8>>) {
         let this = this.as_pointer();
         let t = t.as_pointer();
-        ({
+        {
             SV_std_basic_string_char___8_::reserve(
                 LvalueRef::bind(this.clone()),
                 (field!(this, size).read()).wrapping_add(1_usize),
             )
-        });
+        };
         {
             let __p = ((field!(this, ptr)
                 .cloned()
@@ -195,14 +194,16 @@ impl MoveAssignable for SV_std_basic_string_char___8_ {
     ) -> LvalueRef<SV_std_basic_string_char___8_> {
         let this = this.as_pointer();
         let o = o.as_pointer();
-        ({ SV_std_basic_string_char___8_::clear(LvalueRef::bind(this.clone())) });
-        if ({ field!(o, ptr).cloned() } != {
-            ({ Buf_std_basic_string_char___8_::data(LvalueRef::bind(field_ptr!(o, st))) })
-        }) {
-            if ({ field!(this, ptr).cloned() } != {
-                ({ Buf_std_basic_string_char___8_::data(LvalueRef::bind(field_ptr!(this, st))) })
-            }) {
-                libcc2rs::c_free(((field!(this, ptr).cloned()).to_any()));
+        {
+            SV_std_basic_string_char___8_::clear(LvalueRef::bind(this.clone()))
+        };
+        if { field!(o, ptr).cloned() } != {
+            { Buf_std_basic_string_char___8_::data(LvalueRef::bind(field_ptr!(o, st))) }
+        } {
+            if { field!(this, ptr).cloned() } != {
+                { Buf_std_basic_string_char___8_::data(LvalueRef::bind(field_ptr!(this, st))) }
+            } {
+                libcc2rs::c_free((field!(this, ptr).cloned()).to_any());
             }
             field!(this, ptr).write(field!(o, ptr).cloned());
             field!(this, size).write(field!(o, size).read());
@@ -214,15 +215,15 @@ impl MoveAssignable for SV_std_basic_string_char___8_ {
             };
             field!(o, size).write(__rhs);
         } else {
-            ({
+            {
                 SV_std_basic_string_char___8_::reserve(
                     LvalueRef::bind(this.clone()),
                     field!(o, size).read(),
                 )
-            });
+            };
             {
                 let mut i: usize = 0_usize;
-                'loop_: while ({ i } < { field!(o, size).read() }) {
+                'loop_: while { i } < { field!(o, size).read() } {
                     'for_body: {
                         {
                             let __p = ((field!(this, ptr).cloned().offset((i) as isize)).to_any())
@@ -249,11 +250,13 @@ impl MoveAssignable for SV_std_basic_string_char___8_ {
 impl Destructible for SV_std_basic_string_char___8_ {
     fn destroy(this: LvalueRef<Self>) {
         let this = this.as_pointer();
-        ({ SV_std_basic_string_char___8_::clear(LvalueRef::bind(this.clone())) });
-        if ({ field!(this, ptr).cloned() } != {
-            ({ Buf_std_basic_string_char___8_::data(LvalueRef::bind(field_ptr!(this, st))) })
-        }) {
-            libcc2rs::c_free(((field!(this, ptr).cloned()).to_any()));
+        {
+            SV_std_basic_string_char___8_::clear(LvalueRef::bind(this.clone()))
+        };
+        if { field!(this, ptr).cloned() } != {
+            { Buf_std_basic_string_char___8_::data(LvalueRef::bind(field_ptr!(this, st))) }
+        } {
+            libcc2rs::c_free((field!(this, ptr).cloned()).to_any());
         }
     }
 }
@@ -277,9 +280,9 @@ impl SV_unsigned_int__4_ {
         field!(this, size).write(0_usize);
         field!(this, cap).write(0_usize);
         field!(this, st).write(<Buf_unsigned_int__4_>::default());
-        let __rhs = ({ Buf_unsigned_int__4_::data(LvalueRef::bind(field_ptr!(this, st))) });
+        let __rhs = { Buf_unsigned_int__4_::data(LvalueRef::bind(field_ptr!(this, st))) };
         field!(this, ptr).write(__rhs);
-        field!(this, cap).write((4_u64 as usize));
+        field!(this, cap).write(4_u64 as usize);
     }
     pub fn constructor_2(this: Ptr<Self>, o: RvalueRef<SV_unsigned_int__4_>) {
         let o = o.as_pointer();
@@ -290,7 +293,7 @@ impl SV_unsigned_int__4_ {
         let this = this.as_pointer();
         {
             let mut i: usize = 0_usize;
-            'loop_: while (i < field!(this, size).read()) {
+            'loop_: while i < field!(this, size).read() {
                 'for_body: {}
                 i.postfix_inc();
             }
@@ -299,35 +302,35 @@ impl SV_unsigned_int__4_ {
     }
     pub fn reserve(this: LvalueRef<Self>, mut n: usize) {
         let this = this.as_pointer();
-        if (n > field!(this, cap).read()) {
-            let mut t: usize = if (field!(this, cap).read() != 0) {
+        if n > field!(this, cap).read() {
+            let mut t: usize = if field!(this, cap).read() != 0 {
                 field!(this, cap).read()
             } else {
                 1_usize
             };
-            if (t < (4_u64 as usize)) {
-                t = (4_u64 as usize);
+            if t < (4_u64 as usize) {
+                t = 4_u64 as usize;
             }
-            'loop_: while (t < n) {
+            'loop_: while t < n {
                 t <<= 1;
             }
-            let mut nb: Ptr<u32> = if (t > (4_u64 as usize)) {
+            let mut nb: Ptr<u32> = if t > (4_u64 as usize) {
                 libcc2rs::c_malloc(
-                    ((t as u64).wrapping_mul((::std::mem::size_of::<u32>() as u64)) as usize),
+                    (t as u64).wrapping_mul(::std::mem::size_of::<u32>() as u64) as usize
                 )
                 .reinterpret_cast::<u32>()
             } else {
-                ({ Buf_unsigned_int__4_::data(LvalueRef::bind(field_ptr!(this, st))) })
+                { Buf_unsigned_int__4_::data(LvalueRef::bind(field_ptr!(this, st))) }
             };
-            if ({ (nb).clone() } != { field!(this, ptr).cloned() }) {
+            if { (nb).clone() } != { field!(this, ptr).cloned() } {
                 {
                     let mut i: usize = 0_usize;
-                    'loop_: while (i < field!(this, size).read()) {
+                    'loop_: while i < field!(this, size).read() {
                         'for_body: {
                             {
                                 let __p =
                                     ((nb.offset((i) as isize)).to_any()).reinterpret_cast::<u32>();
-                                (__p.clone()).write((elem!(field!(this, ptr).cloned(), i).read()));
+                                (__p.clone()).write(elem!(field!(this, ptr).cloned(), i).read());
                                 __p
                             };
                         }
@@ -335,10 +338,10 @@ impl SV_unsigned_int__4_ {
                     }
                 }
             }
-            if ({ field!(this, ptr).cloned() } != {
-                ({ Buf_unsigned_int__4_::data(LvalueRef::bind(field_ptr!(this, st))) })
-            }) {
-                libcc2rs::c_free(((field!(this, ptr).cloned()).to_any()));
+            if { field!(this, ptr).cloned() } != {
+                { Buf_unsigned_int__4_::data(LvalueRef::bind(field_ptr!(this, st))) }
+            } {
+                libcc2rs::c_free((field!(this, ptr).cloned()).to_any());
             }
             field!(this, ptr).write((nb).clone());
             field!(this, cap).write(t);
@@ -347,19 +350,19 @@ impl SV_unsigned_int__4_ {
     pub fn push_back_8(this: LvalueRef<Self>, t: RvalueRef<u32>) {
         let this = this.as_pointer();
         let t = t.as_pointer();
-        ({
+        {
             SV_unsigned_int__4_::reserve(
                 LvalueRef::bind(this.clone()),
                 (field!(this, size).read()).wrapping_add(1_usize),
             )
-        });
+        };
         {
             let __p = ((field!(this, ptr)
                 .cloned()
                 .offset((field!(this, size).read()) as isize))
             .to_any())
             .reinterpret_cast::<u32>();
-            (__p.clone()).write((t.read()));
+            (__p.clone()).write(t.read());
             __p
         };
         field!(this, size).with_mut(|__v| __v.postfix_inc());
@@ -376,14 +379,16 @@ impl MoveAssignable for SV_unsigned_int__4_ {
     ) -> LvalueRef<SV_unsigned_int__4_> {
         let this = this.as_pointer();
         let o = o.as_pointer();
-        ({ SV_unsigned_int__4_::clear(LvalueRef::bind(this.clone())) });
-        if ({ field!(o, ptr).cloned() } != {
-            ({ Buf_unsigned_int__4_::data(LvalueRef::bind(field_ptr!(o, st))) })
-        }) {
-            if ({ field!(this, ptr).cloned() } != {
-                ({ Buf_unsigned_int__4_::data(LvalueRef::bind(field_ptr!(this, st))) })
-            }) {
-                libcc2rs::c_free(((field!(this, ptr).cloned()).to_any()));
+        {
+            SV_unsigned_int__4_::clear(LvalueRef::bind(this.clone()))
+        };
+        if { field!(o, ptr).cloned() } != {
+            { Buf_unsigned_int__4_::data(LvalueRef::bind(field_ptr!(o, st))) }
+        } {
+            if { field!(this, ptr).cloned() } != {
+                { Buf_unsigned_int__4_::data(LvalueRef::bind(field_ptr!(this, st))) }
+            } {
+                libcc2rs::c_free((field!(this, ptr).cloned()).to_any());
             }
             field!(this, ptr).write(field!(o, ptr).cloned());
             field!(this, size).write(field!(o, size).read());
@@ -395,17 +400,17 @@ impl MoveAssignable for SV_unsigned_int__4_ {
             };
             field!(o, size).write(__rhs);
         } else {
-            ({
+            {
                 SV_unsigned_int__4_::reserve(LvalueRef::bind(this.clone()), field!(o, size).read())
-            });
+            };
             {
                 let mut i: usize = 0_usize;
-                'loop_: while ({ i } < { field!(o, size).read() }) {
+                'loop_: while { i } < { field!(o, size).read() } {
                     'for_body: {
                         {
                             let __p = ((field!(this, ptr).cloned().offset((i) as isize)).to_any())
                                 .reinterpret_cast::<u32>();
-                            (__p.clone()).write((elem!(field!(o, ptr).cloned(), i).read()));
+                            (__p.clone()).write(elem!(field!(o, ptr).cloned(), i).read());
                             __p
                         };
                     }
@@ -421,11 +426,13 @@ impl MoveAssignable for SV_unsigned_int__4_ {
 impl Destructible for SV_unsigned_int__4_ {
     fn destroy(this: LvalueRef<Self>) {
         let this = this.as_pointer();
-        ({ SV_unsigned_int__4_::clear(LvalueRef::bind(this.clone())) });
-        if ({ field!(this, ptr).cloned() } != {
-            ({ Buf_unsigned_int__4_::data(LvalueRef::bind(field_ptr!(this, st))) })
-        }) {
-            libcc2rs::c_free(((field!(this, ptr).cloned()).to_any()));
+        {
+            SV_unsigned_int__4_::clear(LvalueRef::bind(this.clone()))
+        };
+        if { field!(this, ptr).cloned() } != {
+            { Buf_unsigned_int__4_::data(LvalueRef::bind(field_ptr!(this, st))) }
+        } {
+            libcc2rs::c_free((field!(this, ptr).cloned()).to_any());
         }
     }
 }
@@ -449,13 +456,13 @@ impl SV_std_pair_std_basic_string_char___int___2_ {
         field!(this, size).write(0_usize);
         field!(this, cap).write(0_usize);
         field!(this, st).write(<Buf_std_pair_std_basic_string_char___int___2_>::default());
-        let __rhs = ({
+        let __rhs = {
             Buf_std_pair_std_basic_string_char___int___2_::data(LvalueRef::bind(field_ptr!(
                 this, st
             )))
-        });
+        };
         field!(this, ptr).write(__rhs);
-        field!(this, cap).write((2_u64 as usize));
+        field!(this, cap).write(2_u64 as usize);
     }
     pub fn constructor_2(
         this: Ptr<Self>,
@@ -469,7 +476,7 @@ impl SV_std_pair_std_basic_string_char___int___2_ {
         let this = this.as_pointer();
         {
             let mut i: usize = 0_usize;
-            'loop_: while (i < field!(this, size).read()) {
+            'loop_: while i < field!(this, size).read() {
                 'for_body: {
                     Destructible::destroy(ReferenceBinding::bind_lvalue(
                         field!(this, ptr).cloned().offset((i) as isize),
@@ -482,32 +489,32 @@ impl SV_std_pair_std_basic_string_char___int___2_ {
     }
     pub fn reserve(this: LvalueRef<Self>, mut n: usize) {
         let this = this.as_pointer();
-        if (n > field!(this, cap).read()) {
-            let mut t: usize = if (field!(this, cap).read() != 0) {
+        if n > field!(this, cap).read() {
+            let mut t: usize = if field!(this, cap).read() != 0 {
                 field!(this, cap).read()
             } else {
                 1_usize
             };
-            if (t < (2_u64 as usize)) {
-                t = (2_u64 as usize);
+            if t < (2_u64 as usize) {
+                t = 2_u64 as usize;
             }
-            'loop_: while (t < n) {
+            'loop_: while t < n {
                 t <<= 1;
             }
-            let mut nb: Ptr<(Value<Vec<i8>>, Value<i32>)> = if (t > (2_u64 as usize)) {
-                libcc2rs::c_malloc(((t as u64).wrapping_mul((40usize as u64)) as usize))
+            let mut nb: Ptr<(Value<Vec<i8>>, Value<i32>)> = if t > (2_u64 as usize) {
+                libcc2rs::c_malloc((t as u64).wrapping_mul(40usize as u64) as usize)
                     .reinterpret_cast::<(Value<Vec<i8>>, Value<i32>)>()
             } else {
-                ({
+                {
                     Buf_std_pair_std_basic_string_char___int___2_::data(LvalueRef::bind(
                         field_ptr!(this, st),
                     ))
-                })
+                }
             };
-            if ({ (nb).clone() } != { field!(this, ptr).cloned() }) {
+            if { (nb).clone() } != { field!(this, ptr).cloned() } {
                 {
                     let mut i: usize = 0_usize;
-                    'loop_: while (i < field!(this, size).read()) {
+                    'loop_: while i < field!(this, size).read() {
                         'for_body: {
                             {
                                 let __p = ((nb.offset((i) as isize)).to_any()).reinterpret_cast::<(
@@ -516,7 +523,7 @@ impl SV_std_pair_std_basic_string_char___int___2_ {
                                 )>(
                                 );
                                 Constructor::construct(
-                                    (__p.clone()),
+                                    __p.clone(),
                                     ((field!(this, ptr).cloned().offset((i) as isize))
                                         .bind_rvalue(),),
                                 );
@@ -530,14 +537,14 @@ impl SV_std_pair_std_basic_string_char___int___2_ {
                     }
                 }
             }
-            if ({ field!(this, ptr).cloned() } != {
-                ({
+            if { field!(this, ptr).cloned() } != {
+                {
                     Buf_std_pair_std_basic_string_char___int___2_::data(LvalueRef::bind(
                         field_ptr!(this, st),
                     ))
-                })
-            }) {
-                libcc2rs::c_free(((field!(this, ptr).cloned()).to_any()));
+                }
+            } {
+                libcc2rs::c_free((field!(this, ptr).cloned()).to_any());
             }
             field!(this, ptr).write((nb).clone());
             field!(this, cap).write(t);
@@ -546,19 +553,19 @@ impl SV_std_pair_std_basic_string_char___int___2_ {
     pub fn push_back_8(this: LvalueRef<Self>, t: RvalueRef<(Value<Vec<i8>>, Value<i32>)>) {
         let this = this.as_pointer();
         let t = t.as_pointer();
-        ({
+        {
             SV_std_pair_std_basic_string_char___int___2_::reserve(
                 LvalueRef::bind(this.clone()),
                 (field!(this, size).read()).wrapping_add(1_usize),
             )
-        });
+        };
         {
             let __p = ((field!(this, ptr)
                 .cloned()
                 .offset((field!(this, size).read()) as isize))
             .to_any())
             .reinterpret_cast::<(Value<Vec<i8>>, Value<i32>)>();
-            Constructor::construct((__p.clone()), (((t).clone()).bind_rvalue(),));
+            Constructor::construct(__p.clone(), (((t).clone()).bind_rvalue(),));
             __p
         };
         field!(this, size).with_mut(|__v| __v.postfix_inc());
@@ -581,22 +588,24 @@ impl MoveAssignable for SV_std_pair_std_basic_string_char___int___2_ {
     ) -> LvalueRef<SV_std_pair_std_basic_string_char___int___2_> {
         let this = this.as_pointer();
         let o = o.as_pointer();
-        ({ SV_std_pair_std_basic_string_char___int___2_::clear(LvalueRef::bind(this.clone())) });
-        if ({ field!(o, ptr).cloned() } != {
-            ({
+        {
+            SV_std_pair_std_basic_string_char___int___2_::clear(LvalueRef::bind(this.clone()))
+        };
+        if { field!(o, ptr).cloned() } != {
+            {
                 Buf_std_pair_std_basic_string_char___int___2_::data(LvalueRef::bind(field_ptr!(
                     o, st
                 )))
-            })
-        }) {
-            if ({ field!(this, ptr).cloned() } != {
-                ({
+            }
+        } {
+            if { field!(this, ptr).cloned() } != {
+                {
                     Buf_std_pair_std_basic_string_char___int___2_::data(LvalueRef::bind(
                         field_ptr!(this, st),
                     ))
-                })
-            }) {
-                libcc2rs::c_free(((field!(this, ptr).cloned()).to_any()));
+                }
+            } {
+                libcc2rs::c_free((field!(this, ptr).cloned()).to_any());
             }
             field!(this, ptr).write(field!(o, ptr).cloned());
             field!(this, size).write(field!(o, size).read());
@@ -608,21 +617,21 @@ impl MoveAssignable for SV_std_pair_std_basic_string_char___int___2_ {
             };
             field!(o, size).write(__rhs);
         } else {
-            ({
+            {
                 SV_std_pair_std_basic_string_char___int___2_::reserve(
                     LvalueRef::bind(this.clone()),
                     field!(o, size).read(),
                 )
-            });
+            };
             {
                 let mut i: usize = 0_usize;
-                'loop_: while ({ i } < { field!(o, size).read() }) {
+                'loop_: while { i } < { field!(o, size).read() } {
                     'for_body: {
                         {
                             let __p = ((field!(this, ptr).cloned().offset((i) as isize)).to_any())
                                 .reinterpret_cast::<(Value<Vec<i8>>, Value<i32>)>();
                             Constructor::construct(
-                                (__p.clone()),
+                                __p.clone(),
                                 ((field!(o, ptr).cloned().offset((i) as isize)).bind_rvalue(),),
                             );
                             __p
@@ -643,15 +652,17 @@ impl MoveAssignable for SV_std_pair_std_basic_string_char___int___2_ {
 impl Destructible for SV_std_pair_std_basic_string_char___int___2_ {
     fn destroy(this: LvalueRef<Self>) {
         let this = this.as_pointer();
-        ({ SV_std_pair_std_basic_string_char___int___2_::clear(LvalueRef::bind(this.clone())) });
-        if ({ field!(this, ptr).cloned() } != {
-            ({
+        {
+            SV_std_pair_std_basic_string_char___int___2_::clear(LvalueRef::bind(this.clone()))
+        };
+        if { field!(this, ptr).cloned() } != {
+            {
                 Buf_std_pair_std_basic_string_char___int___2_::data(LvalueRef::bind(field_ptr!(
                     this, st
                 )))
-            })
-        }) {
-            libcc2rs::c_free(((field!(this, ptr).cloned()).to_any()));
+            }
+        } {
+            libcc2rs::c_free((field!(this, ptr).cloned()).to_any());
         }
     }
 }
@@ -714,23 +725,23 @@ impl Parser {
         let _dtor_e = DestroyGuard::new(&e);
         {
             temporary!(__tmp_0: Value<u32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            ({
+            {
                 temporary!(__tmp_0 = Rc::new(RefCell::new(3_u32)));
                 SV_unsigned_int__4_::push_back_8(
                     LvalueRef::bind(field_ptr!(field_ptr!(this, ir), nums)),
                     RvalueRef::bind(__tmp_0.as_pointer()),
                 )
-            })
+            }
         };
-        ({
+        {
             SV_std_basic_string_char___8_::push_back_8(
                 LvalueRef::bind(field_ptr!(field_ptr!(this, ir), ext)),
                 RvalueRef::bind(e.as_pointer()),
             )
-        });
+        };
         {
             temporary!(__tmp_1: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            ({
+            {
                 temporary!(
                     __tmp_1 = Rc::new(RefCell::new({
                         let mut __bytes = (Ptr::<i8>::from_string_literal(b"lit")).to_c_bytes();
@@ -742,28 +753,26 @@ impl Parser {
                     LvalueRef::bind(field_ptr!(field_ptr!(this, ir), ext)),
                     RvalueRef::bind(__tmp_1.as_pointer()),
                 )
-            })
+            }
         };
         {
             temporary!(__tmp_2: Value<(Value<Vec<i8>>, Value<i32>) > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            ({
+            {
                 temporary!(
                     __tmp_2 = Rc::new(RefCell::new((
-                        Rc::new(RefCell::new(
-                            ({
-                                let mut __bytes = (s).to_c_bytes();
-                                __bytes.push(0);
-                                __bytes
-                            })
-                        )),
-                        Rc::new(RefCell::new((4)))
+                        Rc::new(RefCell::new({
+                            let mut __bytes = (s).to_c_bytes();
+                            __bytes.push(0);
+                            __bytes
+                        })),
+                        Rc::new(RefCell::new(4))
                     )))
                 );
                 SV_std_pair_std_basic_string_char___int___2_::push_back_8(
                     LvalueRef::bind(field_ptr!(field_ptr!(this, ir), pairs)),
                     RvalueRef::bind(__tmp_2.as_pointer()),
                 )
-            })
+            }
         };
     }
     pub fn get(this: LvalueRef<Self>) -> LvalueRef<IR> {
@@ -904,7 +913,7 @@ impl GL {
         SV_std_basic_string_char___8_::constructor_1(field_ptr!(this, more));
         {
             temporary!(__tmp_3: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            ({
+            {
                 temporary!(
                     __tmp_3 = Rc::new(RefCell::new({
                         let mut __bytes = (Ptr::<i8>::from_string_literal(b"m")).to_c_bytes();
@@ -916,7 +925,7 @@ impl GL {
                     LvalueRef::bind(field_ptr!(this, more)),
                     RvalueRef::bind(__tmp_3.as_pointer()),
                 )
-            })
+            }
         };
     }
 }
@@ -928,14 +937,14 @@ fn main_0() -> i32 {
     object!(p, Parser::constructor_1());
     {
         let mut i: i32 = 0;
-        'loop_: while (i < 5) {
+        'loop_: while i < 5 {
             'for_body: {
-                ({
+                {
                     Parser::parse(
                         LvalueRef::bind(p.as_pointer()),
                         Ptr::<i8>::from_string_literal(b"first"),
                     )
-                });
+                };
             }
             i.prefix_inc();
         }
@@ -945,18 +954,18 @@ fn main_0() -> i32 {
             ({ Parser::get(LvalueRef::bind(p.as_pointer()),) }).as_pointer(),
             ext
         );
-        let __begin1: Value<Ptr<Vec<i8>>> = Rc::new(RefCell::new(
-            ({ SV_std_basic_string_char___8_::begin(LvalueRef::bind((__range1).clone())) }),
-        ));
-        let __end1: Value<Ptr<Vec<i8>>> = Rc::new(RefCell::new(
-            ({ SV_std_basic_string_char___8_::end(LvalueRef::bind((__range1).clone())) }),
-        ));
+        let __begin1: Value<Ptr<Vec<i8>>> = Rc::new(RefCell::new({
+            SV_std_basic_string_char___8_::begin(LvalueRef::bind((__range1).clone()))
+        }));
+        let __end1: Value<Ptr<Vec<i8>>> = Rc::new(RefCell::new({
+            SV_std_basic_string_char___8_::end(LvalueRef::bind((__range1).clone()))
+        }));
         'loop_: for _ in Iterator::new(
             (__begin1.as_pointer()).bind_lvalue(),
             (__end1.as_pointer()).bind_lvalue_const(),
         ) {
             let e: Ptr<Vec<i8>> = (*__begin1.borrow()).clone();
-            printf!(b"%s ", (e.decay()));
+            printf!(b"%s ", e.decay());
         }
     }
     {
@@ -977,7 +986,7 @@ fn main_0() -> i32 {
     };
     {
         temporary!(__tmp_4: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        ({
+        {
             temporary!(
                 __tmp_4 = Rc::new(RefCell::new({
                     let mut __bytes = (Ptr::<i8>::from_string_literal(b"x")).to_c_bytes();
@@ -989,50 +998,42 @@ fn main_0() -> i32 {
                 LvalueRef::bind(field_ptr!(field_ptr!(field_ptr!(g, __base), ir), ext)),
                 RvalueRef::bind(__tmp_4.as_pointer()),
             )
-        })
+        }
     };
     {
-        let __begin1: Value<Ptr<Vec<i8>>> = Rc::new(RefCell::new(
-            ({
-                SV_std_basic_string_char___8_::begin(LvalueRef::bind(field_ptr!(
-                    field_ptr!(field_ptr!(g, __base), ir),
-                    ext
-                )))
-            }),
-        ));
-        let __end1: Value<Ptr<Vec<i8>>> = Rc::new(RefCell::new(
-            ({
-                SV_std_basic_string_char___8_::end(LvalueRef::bind(field_ptr!(
-                    field_ptr!(field_ptr!(g, __base), ir),
-                    ext
-                )))
-            }),
-        ));
+        let __begin1: Value<Ptr<Vec<i8>>> = Rc::new(RefCell::new({
+            SV_std_basic_string_char___8_::begin(LvalueRef::bind(field_ptr!(
+                field_ptr!(field_ptr!(g, __base), ir),
+                ext
+            )))
+        }));
+        let __end1: Value<Ptr<Vec<i8>>> = Rc::new(RefCell::new({
+            SV_std_basic_string_char___8_::end(LvalueRef::bind(field_ptr!(
+                field_ptr!(field_ptr!(g, __base), ir),
+                ext
+            )))
+        }));
         'loop_: for _ in Iterator::new(
             (__begin1.as_pointer()).bind_lvalue(),
             (__end1.as_pointer()).bind_lvalue_const(),
         ) {
             let e: Ptr<Vec<i8>> = (*__begin1.borrow()).clone();
-            printf!(b"%s ", (e.decay()));
+            printf!(b"%s ", e.decay());
         }
     }
     {
-        let __begin1: Value<Ptr<(Value<Vec<i8>>, Value<i32>)>> = Rc::new(RefCell::new(
-            ({
-                SV_std_pair_std_basic_string_char___int___2_::begin(LvalueRef::bind(field_ptr!(
-                    field_ptr!(field_ptr!(g, __base), ir),
-                    pairs
-                )))
-            }),
-        ));
-        let __end1: Value<Ptr<(Value<Vec<i8>>, Value<i32>)>> = Rc::new(RefCell::new(
-            ({
-                SV_std_pair_std_basic_string_char___int___2_::end(LvalueRef::bind(field_ptr!(
-                    field_ptr!(field_ptr!(g, __base), ir),
-                    pairs
-                )))
-            }),
-        ));
+        let __begin1: Value<Ptr<(Value<Vec<i8>>, Value<i32>)>> = Rc::new(RefCell::new({
+            SV_std_pair_std_basic_string_char___int___2_::begin(LvalueRef::bind(field_ptr!(
+                field_ptr!(field_ptr!(g, __base), ir),
+                pairs
+            )))
+        }));
+        let __end1: Value<Ptr<(Value<Vec<i8>>, Value<i32>)>> = Rc::new(RefCell::new({
+            SV_std_pair_std_basic_string_char___int___2_::end(LvalueRef::bind(field_ptr!(
+                field_ptr!(field_ptr!(g, __base), ir),
+                pairs
+            )))
+        }));
         'loop_: for _ in Iterator::new(
             (__begin1.as_pointer()).bind_lvalue(),
             (__end1.as_pointer()).bind_lvalue_const(),
@@ -1040,26 +1041,26 @@ fn main_0() -> i32 {
             let e: Ptr<(Value<Vec<i8>>, Value<i32>)> = (*__begin1.borrow()).clone();
             printf!(
                 b"%s%d ",
-                ({ (*e.upgrade().deref()).0.decay() }),
-                (*(*e.upgrade().deref()).1.borrow())
+                { (*e.upgrade().deref()).0.decay() },
+                *(*e.upgrade().deref()).1.borrow()
             );
         }
     }
     printf!(
         b"%zu %zu %s\n",
-        ({
+        {
             SV_std_basic_string_char___8_::count(LvalueRef::bind(field_ptr!(
                 ({ Parser::get(LvalueRef::bind(p.as_pointer()),) }).as_pointer(),
                 ext
             )))
-        }),
-        ({
+        },
+        {
             SV_unsigned_int__4_::count(LvalueRef::bind(field_ptr!(
                 field_ptr!(field_ptr!(g, __base), ir),
                 nums
             )))
-        }),
-        (({ SV_std_basic_string_char___8_::begin(LvalueRef::bind(field_ptr!(g, more)),) }).decay())
+        },
+        ({ SV_std_basic_string_char___8_::begin(LvalueRef::bind(field_ptr!(g, more)),) }).decay()
     );
     {
         let __p = (g).clone();
@@ -1070,12 +1071,12 @@ fn main_0() -> i32 {
         }
     };
     object!(q, Parser::constructor_1());
-    ({
+    {
         Parser::parse(
             LvalueRef::bind(q.as_pointer()),
             Ptr::<i8>::from_string_literal(b"only"),
         )
-    });
+    };
     object!(
         c,
         Compiler::constructor_1(RvalueRef::bind(
@@ -1083,28 +1084,24 @@ fn main_0() -> i32 {
         ))
     );
     {
-        let __begin1: Value<Ptr<Vec<i8>>> = Rc::new(RefCell::new(
-            ({
-                SV_std_basic_string_char___8_::begin(LvalueRef::bind(field_ptr!(
-                    field_ptr!(c.as_pointer(), ir),
-                    ext
-                )))
-            }),
-        ));
-        let __end1: Value<Ptr<Vec<i8>>> = Rc::new(RefCell::new(
-            ({
-                SV_std_basic_string_char___8_::end(LvalueRef::bind(field_ptr!(
-                    field_ptr!(c.as_pointer(), ir),
-                    ext
-                )))
-            }),
-        ));
+        let __begin1: Value<Ptr<Vec<i8>>> = Rc::new(RefCell::new({
+            SV_std_basic_string_char___8_::begin(LvalueRef::bind(field_ptr!(
+                field_ptr!(c.as_pointer(), ir),
+                ext
+            )))
+        }));
+        let __end1: Value<Ptr<Vec<i8>>> = Rc::new(RefCell::new({
+            SV_std_basic_string_char___8_::end(LvalueRef::bind(field_ptr!(
+                field_ptr!(c.as_pointer(), ir),
+                ext
+            )))
+        }));
         'loop_: for _ in Iterator::new(
             (__begin1.as_pointer()).bind_lvalue(),
             (__end1.as_pointer()).bind_lvalue_const(),
         ) {
             let e: Ptr<Vec<i8>> = (*__begin1.borrow()).clone();
-            printf!(b"%s ", (e.decay()));
+            printf!(b"%s ", e.decay());
         }
     }
     {

@@ -21,8 +21,8 @@ fn main_0() -> i32 {
         Ptr::<i32>::from_string_literal(&[
             104 as i32, 101 as i32, 108 as i32, 108 as i32, 111 as i32, 0 as i32,
         ]),
-        (120 as i32),
-        (121 as i32)
+        120 as i32,
+        121 as i32
     );
     let b: Value<Box<[i8]>> = Rc::new(RefCell::new((0..20).map(|_| 0_i8).collect::<Box<[i8]>>()));
     {
@@ -39,7 +39,7 @@ fn main_0() -> i32 {
         if (::std::mem::size_of::<[i8; 20]>()) > 0 {
             let __n = ::std::cmp::min(__b.len(), (::std::mem::size_of::<[i8; 20]>()) - 1);
             (__tmp_0).write_c_bytes(&__b[..__n]);
-            elem!((__tmp_0), __n).write(0);
+            elem!(__tmp_0, __n).write(0);
         }
         __b.len() as i32
     };

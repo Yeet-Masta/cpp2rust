@@ -22,7 +22,7 @@ impl p11_defaulted_move_constructor_is_trivial_MoveOnly {
         this: *mut Self,
         _a0: RvalueRef<p11_defaulted_move_constructor_is_trivial_MoveOnly>,
     ) {
-        let _a0 = (_a0.as_ptr() as *mut p11_defaulted_move_constructor_is_trivial_MoveOnly);
+        let _a0 = _a0.as_ptr() as *mut p11_defaulted_move_constructor_is_trivial_MoveOnly;
         (&raw mut (*this).value).write((*_a0).value);
     }
 }
@@ -46,23 +46,23 @@ pub unsafe fn test_1() {
         p11_defaulted_move_constructor_is_trivial_MoveOnly::constructor_1(&raw mut __v, 7);
         __v
     });
-    assert!(((result.value) == (7)));
+    assert!((result.value) == (7));
 }
 pub unsafe fn read_by_value_2(it: ParameterObject<RandomAccessIterator<i32>>) -> i32 {
-    let it = (it.as_ptr() as *mut RandomAccessIterator<i32>);
-    return (*((Indirection::indirection((it).bind_lvalue_const())).as_ptr() as *mut i32));
+    let it = it.as_ptr() as *mut RandomAccessIterator<i32>;
+    return *((Indirection::indirection((it).bind_lvalue_const())).as_ptr() as *mut i32);
 }
 pub unsafe fn test_3() {
     temporary!(__tmp_0: [ i32 ; 3] = ZeroInitialization::zero_init());
     let mut source: CxxInitializerList<i32> =
-        CxxInitializerList::new((temporary!(__tmp_0 = [1, 2, 3,]) as *const i32), 3);
+        CxxInitializerList::new(temporary!(__tmp_0 = [1, 2, 3,]) as *const i32, 3);
     let mut moved: CxxInitializerList<i32> = source.clone();
-    assert!((((moved).size()) == (3_usize)));
-    assert!((((source).size()) == (3_usize)));
-    object!(values, (CxxVector<i32>), |values| Constructor::construct(
-        (values),
+    assert!(((moved).size()) == (3_usize));
+    assert!(((source).size()) == (3_usize));
+    object!(values, CxxVector<i32>, |values| Constructor::construct(
+        values,
         (
-            (&mut (CxxInitializerList::new((&mut ([7, 8,]) as *const i32), 2)))
+            (&mut (CxxInitializerList::new(&mut ([7, 8,]) as *const i32, 2)))
                 .bind_parameter_object(),
         )
     ));
@@ -70,29 +70,27 @@ pub unsafe fn test_3() {
     {
         temporary!(__tmp_1: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
         assert!(
-            (({
+            ({
                 temporary!(
                     __tmp_1,
-                    Constructor::construct((&raw mut __tmp_1), ((&mut it).bind_rvalue(),))
+                    Constructor::construct(&raw mut __tmp_1, ((&mut it).bind_rvalue(),))
                 );
                 read_by_value_2(ParameterObject::bind(&mut __tmp_1))
-            }) == (7))
+            }) == (7)
         )
     };
     assert!(
-        ((*((Indirection::indirection((&mut it).bind_lvalue_const())).as_ptr() as *mut i32))
-            == (7))
+        (*((Indirection::indirection((&mut it).bind_lvalue_const())).as_ptr() as *mut i32)) == (7)
     );
-    object!(moved_it, (RandomAccessIterator<i32>), |moved_it| {
-        Constructor::construct((moved_it), ((&mut it).bind_rvalue(),))
+    object!(moved_it, RandomAccessIterator<i32>, |moved_it| {
+        Constructor::construct(moved_it, ((&mut it).bind_rvalue(),))
     });
     assert!(
-        ((*((Indirection::indirection((&mut moved_it).bind_lvalue_const())).as_ptr() as *mut i32))
-            == (7))
+        (*((Indirection::indirection((&mut moved_it).bind_lvalue_const())).as_ptr() as *mut i32))
+            == (7)
     );
     assert!(
-        ((*((Indirection::indirection((&mut it).bind_lvalue_const())).as_ptr() as *mut i32))
-            == (7))
+        (*((Indirection::indirection((&mut it).bind_lvalue_const())).as_ptr() as *mut i32)) == (7)
     );
 }
 pub static mut copies_4: libcc2rs::LazyStatic<i32> = libcc2rs::LazyStatic::new(|| unsafe { 0 });
@@ -112,8 +110,8 @@ impl p14_array_member_copied_elementwise_S {
         this: *mut Self,
         other: LvalueRef<Const<p14_array_member_copied_elementwise_S>>,
     ) {
-        let other = (other.as_ptr() as *const p14_array_member_copied_elementwise_S);
-        (&raw mut (*this).value).write((((*other).value) + (100)));
+        let other = other.as_ptr() as *const p14_array_member_copied_elementwise_S;
+        (&raw mut (*this).value).write(((*other).value) + (100));
         (*libcc2rs::LazyStatic::get(&raw mut copies_4)).prefix_inc();
     }
 }
@@ -130,11 +128,11 @@ impl p14_array_member_copied_elementwise_WithArray {
         this: *mut Self,
         _a0: LvalueRef<Const<p14_array_member_copied_elementwise_WithArray>>,
     ) {
-        let _a0 = (_a0.as_ptr() as *const p14_array_member_copied_elementwise_WithArray);
+        let _a0 = _a0.as_ptr() as *const p14_array_member_copied_elementwise_WithArray;
         for __tmp_2 in 0..2 {
             p14_array_member_copied_elementwise_S::constructor_2(
                 &raw mut (*&raw mut (*this).items)[__tmp_2],
-                LvalueRef::bind(&(*_a0).items[(__tmp_2)]),
+                LvalueRef::bind(&(*_a0).items[__tmp_2]),
             );
         }
     }
@@ -142,11 +140,11 @@ impl p14_array_member_copied_elementwise_WithArray {
         this: *mut Self,
         _a0: RvalueRef<p14_array_member_copied_elementwise_WithArray>,
     ) {
-        let _a0 = (_a0.as_ptr() as *mut p14_array_member_copied_elementwise_WithArray);
+        let _a0 = _a0.as_ptr() as *mut p14_array_member_copied_elementwise_WithArray;
         for __tmp_3 in 0..2 {
             p14_array_member_copied_elementwise_S::constructor_2(
                 &raw mut (*&raw mut (*this).items)[__tmp_3],
-                LvalueRef::bind(&(*_a0).items[(__tmp_3)]),
+                LvalueRef::bind(&(*_a0).items[__tmp_3]),
             );
         }
     }
@@ -164,12 +162,12 @@ impl p14_array_member_copied_elementwise_WithGrid {
         this: *mut Self,
         _a0: LvalueRef<Const<p14_array_member_copied_elementwise_WithGrid>>,
     ) {
-        let _a0 = (_a0.as_ptr() as *const p14_array_member_copied_elementwise_WithGrid);
+        let _a0 = _a0.as_ptr() as *const p14_array_member_copied_elementwise_WithGrid;
         for __tmp_4 in 0..2 {
             for __tmp_5 in 0..2 {
                 p14_array_member_copied_elementwise_S::constructor_2(
                     &raw mut (*&raw mut (*&raw mut (*this).grid)[__tmp_4])[__tmp_5],
-                    LvalueRef::bind(&(*_a0).grid[(__tmp_4)][(__tmp_5)]),
+                    LvalueRef::bind(&(*_a0).grid[__tmp_4][__tmp_5]),
                 );
             }
         }
@@ -178,12 +176,12 @@ impl p14_array_member_copied_elementwise_WithGrid {
         this: *mut Self,
         _a0: RvalueRef<p14_array_member_copied_elementwise_WithGrid>,
     ) {
-        let _a0 = (_a0.as_ptr() as *mut p14_array_member_copied_elementwise_WithGrid);
+        let _a0 = _a0.as_ptr() as *mut p14_array_member_copied_elementwise_WithGrid;
         for __tmp_6 in 0..2 {
             for __tmp_7 in 0..2 {
                 p14_array_member_copied_elementwise_S::constructor_2(
                     &raw mut (*&raw mut (*&raw mut (*this).grid)[__tmp_6])[__tmp_7],
-                    LvalueRef::bind(&(*_a0).grid[(__tmp_6)][(__tmp_7)]),
+                    LvalueRef::bind(&(*_a0).grid[__tmp_6][__tmp_7]),
                 );
             }
         }
@@ -193,14 +191,14 @@ pub unsafe fn pass_through_5(
     __return: *mut p14_array_member_copied_elementwise_WithArray,
     holder: ParameterObject<p14_array_member_copied_elementwise_WithArray>,
 ) {
-    let holder = (holder.as_ptr() as *mut p14_array_member_copied_elementwise_WithArray);
+    let holder = holder.as_ptr() as *mut p14_array_member_copied_elementwise_WithArray;
     p14_array_member_copied_elementwise_WithArray::constructor_3(__return, RvalueRef::bind(holder));
     return;
 }
 pub unsafe fn test_6() {
     object!(
         source,
-        (p14_array_member_copied_elementwise_WithArray),
+        p14_array_member_copied_elementwise_WithArray,
         |source| {
             {
                 p14_array_member_copied_elementwise_S::constructor_1(
@@ -218,12 +216,12 @@ pub unsafe fn test_6() {
         copy,
         p14_array_member_copied_elementwise_WithArray::constructor_2(LvalueRef::bind(&source))
     );
-    assert!(((copy.items[(0) as usize].value) == (101)));
-    assert!(((copy.items[(1) as usize].value) == (102)));
-    assert!(((source.items[(0) as usize].value) == (1)));
+    assert!((copy.items[(0) as usize].value) == (101));
+    assert!((copy.items[(1) as usize].value) == (102));
+    assert!((source.items[(0) as usize].value) == (1));
     object!(
         grid_source,
-        (p14_array_member_copied_elementwise_WithGrid),
+        p14_array_member_copied_elementwise_WithGrid,
         |grid_source| {
             {
                 {
@@ -253,12 +251,12 @@ pub unsafe fn test_6() {
         grid_copy,
         p14_array_member_copied_elementwise_WithGrid::constructor_2(LvalueRef::bind(&grid_source))
     );
-    assert!(((grid_copy.grid[(0) as usize][(1) as usize].value) == (104)));
-    assert!(((grid_copy.grid[(1) as usize][(0) as usize].value) == (105)));
+    assert!((grid_copy.grid[(0) as usize][(1) as usize].value) == (104));
+    assert!((grid_copy.grid[(1) as usize][(0) as usize].value) == (105));
     {
         temporary!(__tmp_8: p14_array_member_copied_elementwise_WithArray = ZeroInitialization::zero_init());
         assert!(
-            (((*temporary!(
+            ((*temporary!(
                 __tmp_8,
                 p14_array_member_copied_elementwise_WithArray::constructor_2(
                     &raw mut __tmp_8,
@@ -267,10 +265,10 @@ pub unsafe fn test_6() {
             ))
             .items[(1) as usize]
                 .value)
-                == (102))
+                == (102)
         )
     };
-    assert!(((*libcc2rs::LazyStatic::get(&raw mut copies_4)) == (8)));
+    assert!((*libcc2rs::LazyStatic::get(&raw mut copies_4)) == (8));
 }
 pub fn main() {
     unsafe {

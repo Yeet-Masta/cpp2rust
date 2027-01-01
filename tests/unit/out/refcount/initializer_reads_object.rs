@@ -118,35 +118,35 @@ pub fn test_si1_1() {
                 __bytes
             }
         });
-        (field_ptr!(q.as_pointer(), n)).write({ (((*q.borrow()).s).len() - 1) });
+        (field_ptr!(q.as_pointer(), n)).write({ ((*q.borrow()).s).len() - 1 });
         {
-            (field_ptr!((field_ptr!(q.as_pointer(), p)), a)).write({ 1 });
-            (field_ptr!((field_ptr!(q.as_pointer(), p)), b)).write({ ({ (*q.borrow()).p.a } + 1) });
+            (field_ptr!(field_ptr!(q.as_pointer(), p), a)).write({ 1 });
+            (field_ptr!(field_ptr!(q.as_pointer(), p), b)).write({ ({ (*q.borrow()).p.a } + 1) });
         };
         {
             ((field_ptr!(q.as_pointer(), arr)).decay().offset(0)).write({ 4 });
             ((field_ptr!(q.as_pointer(), arr)).decay().offset(1))
-                .write({ ((array_elem!(q.as_pointer(), arr, 0).read()) + 1) });
+                .write({ (array_elem!(q.as_pointer(), arr, 0).read()) + 1 });
             ((field_ptr!(q.as_pointer(), arr)).decay().offset(2))
-                .write({ ((array_elem!(q.as_pointer(), arr, 1).read()) * 2) });
+                .write({ (array_elem!(q.as_pointer(), arr, 1).read()) * 2 });
         };
     };
     let _dtor_q = DestroyGuard::new(&q);
     printf!(
         b"%s %zu %d %d %d %d\n",
-        (field_ref!(q.as_pointer(), s).decay()),
+        field_ref!(q.as_pointer(), s).decay(),
         { (*q.borrow()).n },
         { (*q.borrow()).p.a },
         { (*q.borrow()).p.b },
-        (array_elem!(q.as_pointer(), arr, 1).read()),
-        (array_elem!(q.as_pointer(), arr, 2).read())
+        array_elem!(q.as_pointer(), arr, 1).read(),
+        array_elem!(q.as_pointer(), arr, 2).read()
     );
     let a: Value<Box<[i32]>> = Rc::new(RefCell::new((0..4).map(|_| 0_i32).collect::<Box<[i32]>>()));
     {
         (a.as_pointer().decay().offset(0)).write({ 1 });
-        (a.as_pointer().decay().offset(1)).write({ ((*a.borrow())[(0) as usize] + 1) });
+        (a.as_pointer().decay().offset(1)).write({ (*a.borrow())[(0) as usize] + 1 });
         (a.as_pointer().decay().offset(2))
-            .write({ ((*a.borrow())[(1) as usize] + (*a.borrow())[(0) as usize]) });
+            .write({ (*a.borrow())[(1) as usize] + (*a.borrow())[(0) as usize] });
         for __tmp_0 in 3..4 {
             (a.as_pointer().decay().offset(__tmp_0)).write({ 0_i32 });
         }
@@ -183,8 +183,8 @@ pub fn test_si1_1() {
     };
     printf!(
         b"%s %s\n",
-        (field_ref!(r.as_pointer(), min).decay()),
-        (field_ref!(r.as_pointer(), max).decay())
+        field_ref!(r.as_pointer(), min).decay(),
+        field_ref!(r.as_pointer(), max).decay()
     );
     let mut z: i32 = 3;
     let k: Value<R_int_> = <Value<R_int_> as ZeroInitialization>::zero_init();
@@ -199,7 +199,9 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    ({ test_si1_1() });
+    {
+        test_si1_1()
+    };
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

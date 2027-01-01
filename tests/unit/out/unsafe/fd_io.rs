@@ -19,22 +19,22 @@ unsafe fn main_0() -> i32 {
     let mut fd: i32 = libc::open(
         path as *const i8,
         (((::libc::O_WRONLY) | (::libc::O_CREAT)) | (::libc::O_TRUNC)) as i32,
-        (420),
+        420,
     );
-    assert!(((fd) >= (0)));
+    assert!((fd) >= (0));
     assert!(
-        ((libc::write(
-            (fd),
-            (c"hello world".as_ptr().cast_mut() as *const ::libc::c_void),
-            (11_usize)
-        )) == (11_isize))
+        (libc::write(
+            fd,
+            c"hello world".as_ptr().cast_mut() as *const ::libc::c_void,
+            11_usize
+        )) == (11_isize)
     );
-    assert!(((libc::close((fd))) == (0)));
+    assert!((libc::close(fd)) == (0));
     fd = libc::open(path as *const i8, ::libc::O_RDONLY as i32);
-    assert!(((fd) >= (0)));
-    let mut buf: [libc::c_char; 16] = [(0 as libc::c_char); 16];
+    assert!((fd) >= (0));
+    let mut buf: [libc::c_char; 16] = [0 as libc::c_char; 16];
     {
-        let mut __tmp_0 = { (buf.as_mut_ptr() as *mut ::libc::c_void) };
+        let mut __tmp_0 = { buf.as_mut_ptr() as *mut ::libc::c_void };
         let byte_0 = (__tmp_0) as *mut u8;
         for offset in 0..(::std::mem::size_of::<[libc::c_char; 16]>()) {
             *byte_0.offset(offset as isize) = (0) as u8;
@@ -42,27 +42,27 @@ unsafe fn main_0() -> i32 {
         (__tmp_0)
     };
     assert!(
-        ((libc::read(
-            (fd),
-            (buf.as_mut_ptr() as *mut ::libc::c_void),
-            (::std::mem::size_of::<[libc::c_char; 16]>())
-        )) == (11_isize))
+        (libc::read(
+            fd,
+            buf.as_mut_ptr() as *mut ::libc::c_void,
+            ::std::mem::size_of::<[libc::c_char; 16]>()
+        )) == (11_isize)
     );
     assert!(
-        ((libc::strcmp(
-            ((buf.as_mut_ptr()).cast_const()),
-            ((c"hello world".as_ptr().cast_mut()).cast_const())
-        )) == (0))
+        (libc::strcmp(
+            (buf.as_mut_ptr()).cast_const(),
+            (c"hello world".as_ptr().cast_mut()).cast_const()
+        )) == (0)
     );
     assert!(
-        ((libc::read(
-            (fd),
-            (buf.as_mut_ptr() as *mut ::libc::c_void),
-            (::std::mem::size_of::<[libc::c_char; 16]>())
-        )) == (0_isize))
+        (libc::read(
+            fd,
+            buf.as_mut_ptr() as *mut ::libc::c_void,
+            ::std::mem::size_of::<[libc::c_char; 16]>()
+        )) == (0_isize)
     );
-    assert!(((libc::close((fd))) == (0)));
-    assert!(((libc::unlink((path))) == (0)));
+    assert!((libc::close(fd)) == (0));
+    assert!((libc::unlink(path)) == (0));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

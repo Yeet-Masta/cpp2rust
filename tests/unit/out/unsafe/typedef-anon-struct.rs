@@ -27,11 +27,11 @@ pub struct Outer {
 }
 impl Outer {
     pub unsafe fn constructor_3(this: *mut Self, _a0: RvalueRef<Outer>) {
-        let _a0 = (_a0.as_ptr() as *mut Outer);
-        Constructor::construct((&raw mut (*this).runs), ((&mut (*_a0).runs).bind_rvalue(),));
+        let _a0 = _a0.as_ptr() as *mut Outer;
+        Constructor::construct(&raw mut (*this).runs, ((&mut (*_a0).runs).bind_rvalue(),));
     }
     pub unsafe fn constructor_1(this: *mut Self) {
-        Constructor::construct((&raw mut (*this).runs), ());
+        Constructor::construct(&raw mut (*this).runs, ());
     }
 }
 pub fn main() {
@@ -45,24 +45,24 @@ unsafe fn main_0() -> i32 {
     let mut info: Outer_RunInfo = <Outer_RunInfo>::default();
     info.block_idx = 1;
     info.num_extra_zero_runs = 2;
-    CxxVector::push_back((&mut o.runs).bind_lvalue(), (info));
-    assert!((((o.runs).size()) == (1_usize)));
-    assert!((((*(o.runs).element((0_usize))).block_idx) == (1)));
-    assert!((((*(o.runs).element((0_usize))).num_extra_zero_runs) == (2)));
+    CxxVector::push_back((&mut o.runs).bind_lvalue(), info);
+    assert!(((o.runs).size()) == (1_usize));
+    assert!(((*(o.runs).element(0_usize)).block_idx) == (1));
+    assert!(((*(o.runs).element(0_usize)).num_extra_zero_runs) == (2));
     return 0;
 }
 impl Constructor<(LvalueRef<Const<Self>>,)> for Outer_RunInfo {
     unsafe fn construct(__return: *mut Self, __args: (LvalueRef<Const<Self>>,)) {
         let (args,) = __args;
-        let args = (args.as_ptr() as *const Self);
-        __return.write((*args));
+        let args = args.as_ptr() as *const Self;
+        __return.write(*args);
     }
 }
 impl Constructor<(RvalueRef<Self>,)> for Outer_RunInfo {
     unsafe fn construct(__return: *mut Self, __args: (RvalueRef<Self>,)) {
         let (args,) = __args;
-        let args = (args.as_ptr() as *mut Self);
-        __return.write((*args));
+        let args = args.as_ptr() as *mut Self;
+        __return.write(*args);
     }
 }
 pub unsafe fn __cpp2rust_init_globals() {}

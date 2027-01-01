@@ -22,7 +22,7 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut alloc: *mut i32 = (Box::leak(Box::new(1)) as *mut i32);
+    let mut alloc: *mut i32 = Box::leak(Box::new(1)) as *mut i32;
     escape_0(alloc);
     {
         let __p = alloc;

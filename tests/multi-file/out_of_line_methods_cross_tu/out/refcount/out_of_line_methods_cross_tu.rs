@@ -70,7 +70,7 @@ pub struct Pair {
     pub second: i32,
 }
 pub fn pair_diff_0(mut p: Ptr<Pair>) -> i32 {
-    return ({ field!(p, first).read() } - { field!(p, second).read() });
+    return { field!(p, first).read() } - { field!(p, second).read() };
 }
 pub fn main() {
     __cpp2rust_init_globals();
@@ -78,27 +78,29 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     object!(s, S::constructor_1(1));
-    assert!((({ S::get(LvalueRef::bind(s.as_pointer()),) }) == 1));
-    ({ S::set(LvalueRef::bind(s.as_pointer()), 4) });
-    assert!((({ S::get(LvalueRef::bind(s.as_pointer()),) }) == 4));
-    assert!((({ S::add(LvalueRef::bind(s.as_pointer()), 2,) }) == 6));
+    assert!(({ S::get(LvalueRef::bind(s.as_pointer()),) }) == 1);
+    {
+        S::set(LvalueRef::bind(s.as_pointer()), 4)
+    };
+    assert!(({ S::get(LvalueRef::bind(s.as_pointer()),) }) == 4);
+    assert!(({ S::add(LvalueRef::bind(s.as_pointer()), 2,) }) == 6);
     object!(m, M::constructor_1(2));
     object!(n, M::constructor_2(RvalueRef::bind(m.as_pointer())));
-    assert!(({ (*n.borrow()).v } == 2));
+    assert!({ (*n.borrow()).v } == 2);
     object!(c, M::constructor_3(LvalueRef::bind(n.as_pointer())));
-    assert!(({ (*c.borrow()).v } == 3));
-    assert!((({ move_m_1(5,) }) == 5));
+    assert!({ (*c.borrow()).v } == 3);
+    assert!(({ move_m_1(5,) }) == 5);
     object!(d, D::constructor_1());
-    assert!((({ (*d.borrow()).n } == 0) && (({ (*d.borrow()).p.clone() }).is_null())));
+    assert!(({ (*d.borrow()).n } == 0) && (({ (*d.borrow()).p.clone() }).is_null()));
     object!(derived, Derived::constructor_1(3));
     let mut base: PtrDyn<dyn Base> = (derived.as_pointer()).to_dyn::<dyn Base>(|w| w);
-    assert!((({ (*base.upgrade().deref_mut()).apply(5,) }) == 15));
+    assert!(({ (*base.upgrade().deref_mut()).apply(5,) }) == 15);
     let pair: Value<Pair> = Rc::new(RefCell::new(Pair {
         first: 7,
         second: 3,
     }));
-    assert!((({ pair_sum_2((pair.as_pointer()),) }) == 10));
-    assert!((({ pair_diff_0((pair.as_pointer()),) }) == 4));
+    assert!(({ pair_sum_2(pair.as_pointer(),) }) == 10);
+    assert!(({ pair_diff_0(pair.as_pointer(),) }) == 4);
     return 0;
 }
 impl S {
@@ -116,7 +118,7 @@ impl M {
     }
     pub fn constructor_3(this: Ptr<Self>, o: LvalueRef<Const<M>>) {
         let o = o.const_cast();
-        field!(this, v).write((field!(o, v).read() + 1));
+        field!(this, v).write(field!(o, v).read() + 1);
     }
 }
 impl D {
@@ -161,11 +163,11 @@ pub fn move_m_1(mut x: i32) -> i32 {
     return { (*n.borrow()).v };
 }
 pub fn pair_sum_2(mut p: Ptr<Pair>) -> i32 {
-    return ({ field!(p, first).read() } + { field!(p, second).read() });
+    return { field!(p, first).read() } + { field!(p, second).read() };
 }
 impl Base for Derived {
     fn apply(&mut self, mut x: i32) -> i32 {
-        return ({ self.factor } * x);
+        return { self.factor } * x;
     }
 }
 pub fn __cpp2rust_init_globals() {}

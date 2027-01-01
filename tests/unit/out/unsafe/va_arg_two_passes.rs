@@ -13,22 +13,22 @@ pub unsafe fn sum_then_product_0(mut first: i32, __args: Box<[VaArg]>) -> i32 {
     let mut product: i32 = first;
     ap = __args.as_ptr();
     let mut val: i32 = 0_i32;
-    'loop_: while (({
+    'loop_: while ({
         val = ap.arg::<i32>();
         val
-    }) != (0))
+    }) != (0)
     {
         sum += val;
     }
     ap = __args.as_ptr();
-    'loop_: while (({
+    'loop_: while ({
         val = ap.arg::<i32>();
         val
-    }) != (0))
+    }) != (0)
     {
         product *= val;
     }
-    return ((sum) + (product));
+    return (sum) + (product);
 }
 pub fn main() {
     unsafe {
@@ -37,7 +37,7 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    assert!(((sum_then_product_0(2, Box::new([(3).into(), (4).into(), (0).into(),]))) == (33)));
+    assert!((sum_then_product_0(2, Box::new([(3).into(), (4).into(), (0).into(),]))) == (33));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

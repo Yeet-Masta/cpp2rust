@@ -7,97 +7,81 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 pub fn test_0() {
-    object!(a, (CxxVector<i32>), |a| CxxVector::construct(
-        (a.clone()),
+    object!(a, CxxVector<i32>, |a| CxxVector::construct(
+        a.clone(),
         (((Rc::new(RefCell::new(CxxInitializerList::new(
-            ((Rc::new(RefCell::new(Box::<[_]>::from([1, 2,])))).decay()),
+            (Rc::new(RefCell::new(Box::<[_]>::from([1, 2,])))).decay(),
             2
         ))))
         .as_pointer())
         .bind_parameter_object(),)
     ));
-    object!(b, (CxxVector<i32>), |b| CxxVector::construct(
-        (b.clone()),
+    object!(b, CxxVector<i32>, |b| CxxVector::construct(
+        b.clone(),
         (((Rc::new(RefCell::new(CxxInitializerList::new(
-            ((Rc::new(RefCell::new(Box::<[_]>::from([1, 3,])))).decay()),
+            (Rc::new(RefCell::new(Box::<[_]>::from([1, 3,])))).decay(),
             2
         ))))
         .as_pointer())
         .bind_parameter_object(),)
     ));
-    object!(c, (CxxVector<i32>), |c| CxxVector::construct(
-        (c.clone()),
+    object!(c, CxxVector<i32>, |c| CxxVector::construct(
+        c.clone(),
         (((Rc::new(RefCell::new(CxxInitializerList::new(
-            ((Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 0,])))).decay()),
+            (Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 0,])))).decay(),
             3
         ))))
         .as_pointer())
         .bind_parameter_object(),)
     ));
-    assert!(
-        ({
-            let __a = libcc2rs::PartialOrdering::from(
-                (CxxVector::compare_three_way(
-                    (a.as_pointer()).bind_lvalue_const(),
-                    (b.as_pointer()).bind_lvalue_const(),
-                )),
-            );
-            let __b = libcc2rs::PartialOrdering::from(
-                ({ (*libcc2rs::strong_ordering_less().upgrade().deref()) }),
-            );
-            libcc2rs::is_lt(__a) == libcc2rs::is_lt(__b)
-                && libcc2rs::is_eq(__a) == libcc2rs::is_eq(__b)
-                && libcc2rs::is_gt(__a) == libcc2rs::is_gt(__b)
-        })
-    );
-    assert!(
-        ({
-            let __a = libcc2rs::PartialOrdering::from(
-                (CxxVector::compare_three_way(
-                    (b.as_pointer()).bind_lvalue_const(),
-                    (a.as_pointer()).bind_lvalue_const(),
-                )),
-            );
-            let __b = libcc2rs::PartialOrdering::from(
-                ({ (*libcc2rs::strong_ordering_greater().upgrade().deref()) }),
-            );
-            libcc2rs::is_lt(__a) == libcc2rs::is_lt(__b)
-                && libcc2rs::is_eq(__a) == libcc2rs::is_eq(__b)
-                && libcc2rs::is_gt(__a) == libcc2rs::is_gt(__b)
-        })
-    );
-    assert!(
-        ({
-            let __a = libcc2rs::PartialOrdering::from(
-                (CxxVector::compare_three_way(
-                    (a.as_pointer()).bind_lvalue_const(),
-                    (a.as_pointer()).bind_lvalue_const(),
-                )),
-            );
-            let __b = libcc2rs::PartialOrdering::from(
-                ({ (*libcc2rs::strong_ordering_equal().upgrade().deref()) }),
-            );
-            libcc2rs::is_lt(__a) == libcc2rs::is_lt(__b)
-                && libcc2rs::is_eq(__a) == libcc2rs::is_eq(__b)
-                && libcc2rs::is_gt(__a) == libcc2rs::is_gt(__b)
-        })
-    );
-    assert!(
-        ({
-            let __a = libcc2rs::PartialOrdering::from(
-                (CxxVector::compare_three_way(
-                    (a.as_pointer()).bind_lvalue_const(),
-                    (c.as_pointer()).bind_lvalue_const(),
-                )),
-            );
-            let __b = libcc2rs::PartialOrdering::from(
-                ({ (*libcc2rs::strong_ordering_less().upgrade().deref()) }),
-            );
-            libcc2rs::is_lt(__a) == libcc2rs::is_lt(__b)
-                && libcc2rs::is_eq(__a) == libcc2rs::is_eq(__b)
-                && libcc2rs::is_gt(__a) == libcc2rs::is_gt(__b)
-        })
-    );
+    assert!({
+        let __a = libcc2rs::PartialOrdering::from(CxxVector::compare_three_way(
+            (a.as_pointer()).bind_lvalue_const(),
+            (b.as_pointer()).bind_lvalue_const(),
+        ));
+        let __b = libcc2rs::PartialOrdering::from({
+            *libcc2rs::strong_ordering_less().upgrade().deref()
+        });
+        libcc2rs::is_lt(__a) == libcc2rs::is_lt(__b)
+            && libcc2rs::is_eq(__a) == libcc2rs::is_eq(__b)
+            && libcc2rs::is_gt(__a) == libcc2rs::is_gt(__b)
+    });
+    assert!({
+        let __a = libcc2rs::PartialOrdering::from(CxxVector::compare_three_way(
+            (b.as_pointer()).bind_lvalue_const(),
+            (a.as_pointer()).bind_lvalue_const(),
+        ));
+        let __b = libcc2rs::PartialOrdering::from({
+            *libcc2rs::strong_ordering_greater().upgrade().deref()
+        });
+        libcc2rs::is_lt(__a) == libcc2rs::is_lt(__b)
+            && libcc2rs::is_eq(__a) == libcc2rs::is_eq(__b)
+            && libcc2rs::is_gt(__a) == libcc2rs::is_gt(__b)
+    });
+    assert!({
+        let __a = libcc2rs::PartialOrdering::from(CxxVector::compare_three_way(
+            (a.as_pointer()).bind_lvalue_const(),
+            (a.as_pointer()).bind_lvalue_const(),
+        ));
+        let __b = libcc2rs::PartialOrdering::from({
+            *libcc2rs::strong_ordering_equal().upgrade().deref()
+        });
+        libcc2rs::is_lt(__a) == libcc2rs::is_lt(__b)
+            && libcc2rs::is_eq(__a) == libcc2rs::is_eq(__b)
+            && libcc2rs::is_gt(__a) == libcc2rs::is_gt(__b)
+    });
+    assert!({
+        let __a = libcc2rs::PartialOrdering::from(CxxVector::compare_three_way(
+            (a.as_pointer()).bind_lvalue_const(),
+            (c.as_pointer()).bind_lvalue_const(),
+        ));
+        let __b = libcc2rs::PartialOrdering::from({
+            *libcc2rs::strong_ordering_less().upgrade().deref()
+        });
+        libcc2rs::is_lt(__a) == libcc2rs::is_lt(__b)
+            && libcc2rs::is_eq(__a) == libcc2rs::is_eq(__b)
+            && libcc2rs::is_gt(__a) == libcc2rs::is_gt(__b)
+    });
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -115,90 +99,77 @@ impl p4_less_than_comparable_elements_Key {
     ) -> bool {
         let this = this.const_cast();
         let o = o.const_cast();
-        return ({ field!(this, v).read() } < { field!(o, v).read() });
+        return { field!(this, v).read() } < { field!(o, v).read() };
     }
 }
 pub fn test_1() {
-    object!(a, (CxxVector<p4_less_than_comparable_elements_Key>), |a| {
+    object!(a, CxxVector<p4_less_than_comparable_elements_Key>, |a| {
         CxxVector::construct(
-            (a.clone()),
+            a.clone(),
             (((Rc::new(RefCell::new(CxxInitializerList::new(
-                ((Rc::new(RefCell::new(Box::<[_]>::from([
+                (Rc::new(RefCell::new(Box::<[_]>::from([
                     p4_less_than_comparable_elements_Key { v: 1 },
                     p4_less_than_comparable_elements_Key { v: 2 },
                 ]))))
-                .decay()),
+                .decay(),
                 2,
             ))))
             .as_pointer())
             .bind_parameter_object(),),
         )
     });
-    object!(b, (CxxVector<p4_less_than_comparable_elements_Key>), |b| {
+    object!(b, CxxVector<p4_less_than_comparable_elements_Key>, |b| {
         CxxVector::construct(
-            (b.clone()),
+            b.clone(),
             (((Rc::new(RefCell::new(CxxInitializerList::new(
-                ((Rc::new(RefCell::new(Box::<[_]>::from([
+                (Rc::new(RefCell::new(Box::<[_]>::from([
                     p4_less_than_comparable_elements_Key { v: 1 },
                     p4_less_than_comparable_elements_Key { v: 3 },
                 ]))))
-                .decay()),
+                .decay(),
                 2,
             ))))
             .as_pointer())
             .bind_parameter_object(),),
         )
     });
+    assert!({
+        let __a = libcc2rs::PartialOrdering::from(CxxVector::compare_three_way(
+            (a.as_pointer()).bind_lvalue_const(),
+            (b.as_pointer()).bind_lvalue_const(),
+        ));
+        let __b =
+            libcc2rs::PartialOrdering::from({ *libcc2rs::weak_ordering_less().upgrade().deref() });
+        libcc2rs::is_lt(__a) == libcc2rs::is_lt(__b)
+            && libcc2rs::is_eq(__a) == libcc2rs::is_eq(__b)
+            && libcc2rs::is_gt(__a) == libcc2rs::is_gt(__b)
+    });
+    assert!({
+        let __a = libcc2rs::PartialOrdering::from(CxxVector::compare_three_way(
+            (b.as_pointer()).bind_lvalue_const(),
+            (a.as_pointer()).bind_lvalue_const(),
+        ));
+        let __b = libcc2rs::PartialOrdering::from({
+            *libcc2rs::weak_ordering_greater().upgrade().deref()
+        });
+        libcc2rs::is_lt(__a) == libcc2rs::is_lt(__b)
+            && libcc2rs::is_eq(__a) == libcc2rs::is_eq(__b)
+            && libcc2rs::is_gt(__a) == libcc2rs::is_gt(__b)
+    });
+    assert!({
+        let __a = libcc2rs::PartialOrdering::from(CxxVector::compare_three_way(
+            (a.as_pointer()).bind_lvalue_const(),
+            (a.as_pointer()).bind_lvalue_const(),
+        ));
+        let __b = libcc2rs::PartialOrdering::from({
+            *libcc2rs::weak_ordering_equivalent().upgrade().deref()
+        });
+        libcc2rs::is_lt(__a) == libcc2rs::is_lt(__b)
+            && libcc2rs::is_eq(__a) == libcc2rs::is_eq(__b)
+            && libcc2rs::is_gt(__a) == libcc2rs::is_gt(__b)
+    });
     assert!(
-        ({
-            let __a = libcc2rs::PartialOrdering::from(
-                (CxxVector::compare_three_way(
-                    (a.as_pointer()).bind_lvalue_const(),
-                    (b.as_pointer()).bind_lvalue_const(),
-                )),
-            );
-            let __b = libcc2rs::PartialOrdering::from(
-                ({ (*libcc2rs::weak_ordering_less().upgrade().deref()) }),
-            );
-            libcc2rs::is_lt(__a) == libcc2rs::is_lt(__b)
-                && libcc2rs::is_eq(__a) == libcc2rs::is_eq(__b)
-                && libcc2rs::is_gt(__a) == libcc2rs::is_gt(__b)
-        })
-    );
-    assert!(
-        ({
-            let __a = libcc2rs::PartialOrdering::from(
-                (CxxVector::compare_three_way(
-                    (b.as_pointer()).bind_lvalue_const(),
-                    (a.as_pointer()).bind_lvalue_const(),
-                )),
-            );
-            let __b = libcc2rs::PartialOrdering::from(
-                ({ (*libcc2rs::weak_ordering_greater().upgrade().deref()) }),
-            );
-            libcc2rs::is_lt(__a) == libcc2rs::is_lt(__b)
-                && libcc2rs::is_eq(__a) == libcc2rs::is_eq(__b)
-                && libcc2rs::is_gt(__a) == libcc2rs::is_gt(__b)
-        })
-    );
-    assert!(
-        ({
-            let __a = libcc2rs::PartialOrdering::from(
-                (CxxVector::compare_three_way(
-                    (a.as_pointer()).bind_lvalue_const(),
-                    (a.as_pointer()).bind_lvalue_const(),
-                )),
-            );
-            let __b = libcc2rs::PartialOrdering::from(
-                ({ (*libcc2rs::weak_ordering_equivalent().upgrade().deref()) }),
-            );
-            libcc2rs::is_lt(__a) == libcc2rs::is_lt(__b)
-                && libcc2rs::is_eq(__a) == libcc2rs::is_eq(__b)
-                && libcc2rs::is_gt(__a) == libcc2rs::is_gt(__b)
-        })
-    );
-    assert!(
-        ((is_lt(CxxVector::compare_three_way(
+        (is_lt(CxxVector::compare_three_way(
             (a.as_pointer()).bind_lvalue_const(),
             (b.as_pointer()).bind_lvalue_const()
         ))) && (is_gt(CxxVector::compare_three_way(
@@ -210,7 +181,7 @@ pub fn test_1() {
         ))) && (is_gteq(CxxVector::compare_three_way(
             (a.as_pointer()).bind_lvalue_const(),
             (a.as_pointer()).bind_lvalue_const()
-        ))))
+        )))
     );
 }
 #[derive(TypeTraits)]
@@ -230,13 +201,13 @@ impl p4_user_three_way_elements_Version {
     ) -> libcc2rs::StrongOrdering {
         let this = this.const_cast();
         let o = o.const_cast();
-        if ({ field!(this, major).read() } < { field!(o, major).read() }) {
-            return (*libcc2rs::strong_ordering_less().upgrade().deref());
+        if { field!(this, major).read() } < { field!(o, major).read() } {
+            return *libcc2rs::strong_ordering_less().upgrade().deref();
         }
         if ({ field!(this, major).read() } > { field!(o, major).read() }) {
-            return (*libcc2rs::strong_ordering_greater().upgrade().deref());
+            return *libcc2rs::strong_ordering_greater().upgrade().deref();
         }
-        return (*libcc2rs::strong_ordering_equal().upgrade().deref());
+        return *libcc2rs::strong_ordering_equal().upgrade().deref();
     }
     pub fn operator_eq(
         this: LvalueRef<Const<Self>>,
@@ -244,58 +215,54 @@ impl p4_user_three_way_elements_Version {
     ) -> bool {
         let this = this.const_cast();
         let o = o.const_cast();
-        return ({ field!(this, major).read() } == { field!(o, major).read() });
+        return { field!(this, major).read() } == { field!(o, major).read() };
     }
 }
 pub fn test_2() {
-    object!(a, (CxxVector<p4_user_three_way_elements_Version>), |a| {
+    object!(a, CxxVector<p4_user_three_way_elements_Version>, |a| {
         CxxVector::construct(
-            (a.clone()),
+            a.clone(),
             (((Rc::new(RefCell::new(CxxInitializerList::new(
-                ((Rc::new(RefCell::new(Box::<[_]>::from([
+                (Rc::new(RefCell::new(Box::<[_]>::from([
                     p4_user_three_way_elements_Version { major: 1 },
                     p4_user_three_way_elements_Version { major: 2 },
                 ]))))
-                .decay()),
+                .decay(),
                 2,
             ))))
             .as_pointer())
             .bind_parameter_object(),),
         )
     });
-    object!(b, (CxxVector<p4_user_three_way_elements_Version>), |b| {
+    object!(b, CxxVector<p4_user_three_way_elements_Version>, |b| {
         CxxVector::construct(
-            (b.clone()),
+            b.clone(),
             (((Rc::new(RefCell::new(CxxInitializerList::new(
-                ((Rc::new(RefCell::new(Box::<[_]>::from([
+                (Rc::new(RefCell::new(Box::<[_]>::from([
                     p4_user_three_way_elements_Version { major: 1 },
                     p4_user_three_way_elements_Version { major: 3 },
                 ]))))
-                .decay()),
+                .decay(),
                 2,
             ))))
             .as_pointer())
             .bind_parameter_object(),),
         )
     });
+    assert!({
+        let __a = libcc2rs::PartialOrdering::from(CxxVector::compare_three_way(
+            (a.as_pointer()).bind_lvalue_const(),
+            (b.as_pointer()).bind_lvalue_const(),
+        ));
+        let __b = libcc2rs::PartialOrdering::from({
+            *libcc2rs::strong_ordering_less().upgrade().deref()
+        });
+        libcc2rs::is_lt(__a) == libcc2rs::is_lt(__b)
+            && libcc2rs::is_eq(__a) == libcc2rs::is_eq(__b)
+            && libcc2rs::is_gt(__a) == libcc2rs::is_gt(__b)
+    });
     assert!(
-        ({
-            let __a = libcc2rs::PartialOrdering::from(
-                (CxxVector::compare_three_way(
-                    (a.as_pointer()).bind_lvalue_const(),
-                    (b.as_pointer()).bind_lvalue_const(),
-                )),
-            );
-            let __b = libcc2rs::PartialOrdering::from(
-                ({ (*libcc2rs::strong_ordering_less().upgrade().deref()) }),
-            );
-            libcc2rs::is_lt(__a) == libcc2rs::is_lt(__b)
-                && libcc2rs::is_eq(__a) == libcc2rs::is_eq(__b)
-                && libcc2rs::is_gt(__a) == libcc2rs::is_gt(__b)
-        })
-    );
-    assert!(
-        ((!Cpp17EqualityComparable::is_equal(
+        (!Cpp17EqualityComparable::is_equal(
             (a.as_pointer()).bind_lvalue_const(),
             (b.as_pointer()).bind_lvalue_const()
         )) && (is_lt(CxxVector::compare_three_way(
@@ -304,52 +271,42 @@ pub fn test_2() {
         ))) && (is_gt(CxxVector::compare_three_way(
             (b.as_pointer()).bind_lvalue_const(),
             (a.as_pointer()).bind_lvalue_const()
-        ))))
+        )))
     );
 }
 pub fn test_3() {
-    object!(a, (CxxVector<f64>), |a| CxxVector::construct(
-        (a.clone()),
+    object!(a, CxxVector<f64>, |a| CxxVector::construct(
+        a.clone(),
         (((Rc::new(RefCell::new(CxxInitializerList::new(
-            ((Rc::new(RefCell::new(Box::<[_]>::from(
-                [((f32::NAN) as f64), 1_f64,]
-            ))))
-            .decay()),
+            (Rc::new(RefCell::new(Box::<[_]>::from([(f32::NAN) as f64, 1_f64,])))).decay(),
             2
         ))))
         .as_pointer())
         .bind_parameter_object(),)
     ));
-    object!(b, (CxxVector<f64>), |b| CxxVector::construct(
-        (b.clone()),
+    object!(b, CxxVector<f64>, |b| CxxVector::construct(
+        b.clone(),
         (((Rc::new(RefCell::new(CxxInitializerList::new(
-            ((Rc::new(RefCell::new(Box::<[_]>::from(
-                [((f32::NAN) as f64), 2_f64,]
-            ))))
-            .decay()),
+            (Rc::new(RefCell::new(Box::<[_]>::from([(f32::NAN) as f64, 2_f64,])))).decay(),
             2
         ))))
         .as_pointer())
         .bind_parameter_object(),)
     ));
+    assert!({
+        let __a = libcc2rs::PartialOrdering::from(CxxVector::compare_three_way(
+            (a.as_pointer()).bind_lvalue_const(),
+            (b.as_pointer()).bind_lvalue_const(),
+        ));
+        let __b = libcc2rs::PartialOrdering::from({
+            *libcc2rs::partial_ordering_unordered().upgrade().deref()
+        });
+        libcc2rs::is_lt(__a) == libcc2rs::is_lt(__b)
+            && libcc2rs::is_eq(__a) == libcc2rs::is_eq(__b)
+            && libcc2rs::is_gt(__a) == libcc2rs::is_gt(__b)
+    });
     assert!(
-        ({
-            let __a = libcc2rs::PartialOrdering::from(
-                (CxxVector::compare_three_way(
-                    (a.as_pointer()).bind_lvalue_const(),
-                    (b.as_pointer()).bind_lvalue_const(),
-                )),
-            );
-            let __b = libcc2rs::PartialOrdering::from(
-                ({ (*libcc2rs::partial_ordering_unordered().upgrade().deref()) }),
-            );
-            libcc2rs::is_lt(__a) == libcc2rs::is_lt(__b)
-                && libcc2rs::is_eq(__a) == libcc2rs::is_eq(__b)
-                && libcc2rs::is_gt(__a) == libcc2rs::is_gt(__b)
-        })
-    );
-    assert!(
-        ((!(is_lt(CxxVector::compare_three_way(
+        (!(is_lt(CxxVector::compare_three_way(
             (a.as_pointer()).bind_lvalue_const(),
             (b.as_pointer()).bind_lvalue_const()
         )))) && (!(is_gt(CxxVector::compare_three_way(
@@ -361,98 +318,94 @@ pub fn test_3() {
         )))) && (!(is_gteq(CxxVector::compare_three_way(
             (a.as_pointer()).bind_lvalue_const(),
             (b.as_pointer()).bind_lvalue_const()
-        )))))
+        ))))
     );
 }
 pub fn test_4() {
-    object!(a, (CxxVector<CxxVector<i32>>), |a| {
+    object!(a, CxxVector<CxxVector<i32>>, |a| {
         temporary!(__tmp_0: Value<Box<[ CxxVector<i32> ]> > = Rc::new(RefCell::new((0..2).map(|_| ZeroInitialization::zero_init()).collect())));
         CxxVector::construct(
-            (a.clone()),
+            a.clone(),
             (((Rc::new(RefCell::new(CxxInitializerList::new(
-                (temporary!(__tmp_0, {
+                temporary!(__tmp_0, {
                     CxxVector::construct(
-                        (__tmp_0.as_pointer().decay().offset(0)),
+                        __tmp_0.as_pointer().decay().offset(0),
                         (((Rc::new(RefCell::new(CxxInitializerList::new(
-                            ((Rc::new(RefCell::new(Box::<[_]>::from([1])))).decay()),
+                            (Rc::new(RefCell::new(Box::<[_]>::from([1])))).decay(),
                             1,
                         ))))
                         .as_pointer())
                         .bind_parameter_object(),),
                     );
                     CxxVector::construct(
-                        (__tmp_0.as_pointer().decay().offset(1)),
+                        __tmp_0.as_pointer().decay().offset(1),
                         (((Rc::new(RefCell::new(CxxInitializerList::new(
-                            ((Rc::new(RefCell::new(Box::<[_]>::from([2])))).decay()),
+                            (Rc::new(RefCell::new(Box::<[_]>::from([2])))).decay(),
                             1,
                         ))))
                         .as_pointer())
                         .bind_parameter_object(),),
                     );
                 })
-                .decay()),
+                .decay(),
                 2,
             ))))
             .as_pointer())
             .bind_parameter_object(),),
         )
     });
-    object!(b, (CxxVector<CxxVector<i32>>), |b| {
+    object!(b, CxxVector<CxxVector<i32>>, |b| {
         temporary!(__tmp_1: Value<Box<[ CxxVector<i32> ]> > = Rc::new(RefCell::new((0..2).map(|_| ZeroInitialization::zero_init()).collect())));
         CxxVector::construct(
-            (b.clone()),
+            b.clone(),
             (((Rc::new(RefCell::new(CxxInitializerList::new(
-                (temporary!(__tmp_1, {
+                temporary!(__tmp_1, {
                     CxxVector::construct(
-                        (__tmp_1.as_pointer().decay().offset(0)),
+                        __tmp_1.as_pointer().decay().offset(0),
                         (((Rc::new(RefCell::new(CxxInitializerList::new(
-                            ((Rc::new(RefCell::new(Box::<[_]>::from([1])))).decay()),
+                            (Rc::new(RefCell::new(Box::<[_]>::from([1])))).decay(),
                             1,
                         ))))
                         .as_pointer())
                         .bind_parameter_object(),),
                     );
                     CxxVector::construct(
-                        (__tmp_1.as_pointer().decay().offset(1)),
+                        __tmp_1.as_pointer().decay().offset(1),
                         (((Rc::new(RefCell::new(CxxInitializerList::new(
-                            ((Rc::new(RefCell::new(Box::<[_]>::from([2, 0])))).decay()),
+                            (Rc::new(RefCell::new(Box::<[_]>::from([2, 0])))).decay(),
                             2,
                         ))))
                         .as_pointer())
                         .bind_parameter_object(),),
                     );
                 })
-                .decay()),
+                .decay(),
                 2,
             ))))
             .as_pointer())
             .bind_parameter_object(),),
         )
     });
+    assert!({
+        let __a = libcc2rs::PartialOrdering::from(CxxVector::compare_three_way(
+            (a.as_pointer()).bind_lvalue_const(),
+            (b.as_pointer()).bind_lvalue_const(),
+        ));
+        let __b = libcc2rs::PartialOrdering::from({
+            *libcc2rs::strong_ordering_less().upgrade().deref()
+        });
+        libcc2rs::is_lt(__a) == libcc2rs::is_lt(__b)
+            && libcc2rs::is_eq(__a) == libcc2rs::is_eq(__b)
+            && libcc2rs::is_gt(__a) == libcc2rs::is_gt(__b)
+    });
     assert!(
-        ({
-            let __a = libcc2rs::PartialOrdering::from(
-                (CxxVector::compare_three_way(
-                    (a.as_pointer()).bind_lvalue_const(),
-                    (b.as_pointer()).bind_lvalue_const(),
-                )),
-            );
-            let __b = libcc2rs::PartialOrdering::from(
-                ({ (*libcc2rs::strong_ordering_less().upgrade().deref()) }),
-            );
-            libcc2rs::is_lt(__a) == libcc2rs::is_lt(__b)
-                && libcc2rs::is_eq(__a) == libcc2rs::is_eq(__b)
-                && libcc2rs::is_gt(__a) == libcc2rs::is_gt(__b)
-        })
-    );
-    assert!(
-        ((is_lt(CxxVector::compare_three_way(
+        (is_lt(CxxVector::compare_three_way(
             (a.as_pointer()).bind_lvalue_const(),
             (b.as_pointer()).bind_lvalue_const()
         ))) && (!Cpp17EqualityComparable::is_equal(
             (a.as_pointer()).bind_lvalue_const(),
             (b.as_pointer()).bind_lvalue_const()
-        )))
+        ))
     );
 }
 pub fn main() {
@@ -460,11 +413,21 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    ({ test_0() });
-    ({ test_1() });
-    ({ test_2() });
-    ({ test_3() });
-    ({ test_4() });
+    {
+        test_0()
+    };
+    {
+        test_1()
+    };
+    {
+        test_2()
+    };
+    {
+        test_3()
+    };
+    {
+        test_4()
+    };
     return 0;
 }
 impl Cpp17EqualityComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>>
@@ -474,9 +437,9 @@ impl Cpp17EqualityComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>
     fn equal(__return: Ptr<bool>, a: LvalueRef<Const<Self>>, b: LvalueRef<Const<Self>>) {
         let a = a.const_cast();
         let b = b.const_cast();
-        __return.write(
-            ({ Self::operator_eq(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone())) }),
-        );
+        __return.write({
+            Self::operator_eq(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone()))
+        });
     }
 }
 impl LessThanComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>>
@@ -486,9 +449,9 @@ impl LessThanComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>>
     fn less(__return: Ptr<bool>, a: LvalueRef<Const<Self>>, b: LvalueRef<Const<Self>>) {
         let a = a.const_cast();
         let b = b.const_cast();
-        __return.write(
-            ({ Self::operator_lt(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone())) }),
-        );
+        __return.write({
+            Self::operator_lt(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone()))
+        });
     }
 }
 impl ThreeWayComparable for p4_user_three_way_elements_Version {
@@ -496,7 +459,7 @@ impl ThreeWayComparable for p4_user_three_way_elements_Version {
     fn three_way(a: LvalueRef<Const<Self>>, b: LvalueRef<Const<Self>>) -> libcc2rs::StrongOrdering {
         let a = a.const_cast();
         let b = b.const_cast();
-        ({ Self::operator_cmp(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone())) })
+        { Self::operator_cmp(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone())) }
     }
 }
 impl Constructor<(LvalueRef<Const<Self>>,)> for p4_less_than_comparable_elements_Key {
@@ -534,9 +497,9 @@ impl LessThanComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>>
     fn less(__return: Ptr<bool>, a: LvalueRef<Const<Self>>, b: LvalueRef<Const<Self>>) {
         let a = a.const_cast();
         let b = b.const_cast();
-        __return.write(libcc2rs::is_lt(
-            ({ Self::operator_cmp(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone())) }),
-        ));
+        __return.write(libcc2rs::is_lt({
+            Self::operator_cmp(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone()))
+        }));
     }
 }
 impl GreaterThanComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>>
@@ -546,9 +509,9 @@ impl GreaterThanComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>>
     fn greater(__return: Ptr<bool>, a: LvalueRef<Const<Self>>, b: LvalueRef<Const<Self>>) {
         let a = a.const_cast();
         let b = b.const_cast();
-        __return.write(libcc2rs::is_gt(
-            ({ Self::operator_cmp(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone())) }),
-        ));
+        __return.write(libcc2rs::is_gt({
+            Self::operator_cmp(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone()))
+        }));
     }
 }
 impl LessEqualComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>>
@@ -558,9 +521,9 @@ impl LessEqualComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>>
     fn less_equal(__return: Ptr<bool>, a: LvalueRef<Const<Self>>, b: LvalueRef<Const<Self>>) {
         let a = a.const_cast();
         let b = b.const_cast();
-        __return.write(libcc2rs::is_lteq(
-            ({ Self::operator_cmp(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone())) }),
-        ));
+        __return.write(libcc2rs::is_lteq({
+            Self::operator_cmp(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone()))
+        }));
     }
 }
 impl GreaterEqualComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>>
@@ -570,9 +533,9 @@ impl GreaterEqualComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>
     fn greater_equal(__return: Ptr<bool>, a: LvalueRef<Const<Self>>, b: LvalueRef<Const<Self>>) {
         let a = a.const_cast();
         let b = b.const_cast();
-        __return.write(libcc2rs::is_gteq(
-            ({ Self::operator_cmp(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone())) }),
-        ));
+        __return.write(libcc2rs::is_gteq({
+            Self::operator_cmp(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone()))
+        }));
     }
 }
 impl NotEqualComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>>

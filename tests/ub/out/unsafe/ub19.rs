@@ -26,7 +26,7 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut x: *mut i32 = (Box::leak(Box::new(1)) as *mut i32);
+    let mut x: *mut i32 = Box::leak(Box::new(1)) as *mut i32;
     foo_0(x);
     return 0;
 }

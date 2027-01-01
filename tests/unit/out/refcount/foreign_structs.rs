@@ -379,17 +379,17 @@ pub struct itimerspec {
 }
 pub fn seconds_14(t: libcc2rs::Timeval) -> f64 {
     let t: Value<libcc2rs::Timeval> = Rc::new(RefCell::new(t));
-    return (({ (*t.borrow()).tv_sec } as f64) + (({ (*t.borrow()).tv_usec } as f64) / 1e+06_f64));
+    return ({ (*t.borrow()).tv_sec } as f64) + (({ (*t.borrow()).tv_usec } as f64) / 1e+06_f64);
 }
 pub fn usage_15() -> rusage {
     let u: Value<rusage> = <Value<rusage>>::default();
     {
         let mut __tmp_0 = { (u.as_pointer()).to_any() };
-        (__tmp_0).memset((0) as u8, (144usize));
-        ((__tmp_0).clone())
+        (__tmp_0).memset((0) as u8, 144usize);
+        (__tmp_0).clone()
     };
-    if (({ getrusage_foreign((0_i32), (u.as_pointer())) }) != 0) {
-        libcc2rs::c_perror((Ptr::<i8>::from_string_literal(b"getrusage")));
+    if ({ getrusage_foreign(0_i32, u.as_pointer()) }) != 0 {
+        libcc2rs::c_perror(Ptr::<i8>::from_string_literal(b"getrusage"));
     }
     return (*u.borrow()).clone();
 }
@@ -398,72 +398,73 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let u: Value<rusage> = Rc::new(RefCell::new(({ usage_15() })));
+    let u: Value<rusage> = Rc::new(RefCell::new({ usage_15() }));
     printf!(
         b"%d %d %zu\n",
-        (((anon_0::ru_maxrss(field_ptr!(u.as_pointer(), anon_0)).read()) > 0_i64) as i32),
-        ((({ seconds_14({ (*u.borrow()).ru_utime.clone() },) }) >= 0_f64) as i32),
+        ((anon_0::ru_maxrss(field_ptr!(u.as_pointer(), anon_0)).read()) > 0_i64) as i32,
+        (({ seconds_14({ (*u.borrow()).ru_utime.clone() },) }) >= 0_f64) as i32,
         144usize
     );
-    let mut h: Ptr<rusage> = libcc2rs::c_malloc((144usize)).reinterpret_cast::<rusage>();
+    let mut h: Ptr<rusage> = libcc2rs::c_malloc(144usize).reinterpret_cast::<rusage>();
     h.write({ (*u.borrow()).clone() });
     anon_0::ru_maxrss(field_ptr!(h, anon_0)).write(5_i64);
     printf!(
         b"%ld %d\n",
-        (anon_0::ru_maxrss(field_ptr!(h, anon_0)).read()),
-        (((anon_0::ru_maxrss(field_ptr!(u.as_pointer(), anon_0)).read()) != 5_i64) as i32)
+        anon_0::ru_maxrss(field_ptr!(h, anon_0)).read(),
+        ((anon_0::ru_maxrss(field_ptr!(u.as_pointer(), anon_0)).read()) != 5_i64) as i32
     );
-    libcc2rs::c_free(((h).to_any()));
+    libcc2rs::c_free((h).to_any());
     let l: Value<rlimit> = Rc::new(RefCell::new(rlimit {
         rlim_cur: 0_u64,
         rlim_max: 0_u64,
     }));
     printf!(
         b"%d %d\n",
-        ({ getrlimit_foreign((7_u32), (l.as_pointer()),) }),
-        (({ (*l.borrow()).rlim_cur } > 0_u64) as i32)
+        { getrlimit_foreign(7_u32, l.as_pointer(),) },
+        ({ (*l.borrow()).rlim_cur } > 0_u64) as i32
     );
     let t: Value<itimerval> = Rc::new(RefCell::new(itimerval {
         it_interval: Default::default(),
         it_value: ({
             let mut __record: libcc2rs::Timeval = Default::default();
-            __record.tv_sec = (100 as ::libc::time_t);
+            __record.tv_sec = 100 as ::libc::time_t;
             __record
         }),
     }));
     let old: Value<itimerval> = <Value<itimerval>>::default();
-    printf!(
-        b"%d\n",
-        ({ setitimer_foreign((0_u32), (t.as_pointer()), Ptr::<itimerval>::null(),) })
-    );
+    printf!(b"%d\n", {
+        setitimer_foreign(0_u32, t.as_pointer(), Ptr::<itimerval>::null())
+    });
     printf!(
         b"%d %d\n",
-        ({ getitimer_foreign((0_u32), (old.as_pointer()),) }),
-        (({ (*old.borrow()).it_value.tv_sec } > (90 as ::libc::time_t)) as i32)
+        { getitimer_foreign(0_u32, old.as_pointer(),) },
+        ({ (*old.borrow()).it_value.tv_sec } > (90 as ::libc::time_t)) as i32
     );
     {
         let mut __tmp_1 = { (t.as_pointer()).to_any() };
-        (__tmp_1).memset((0) as u8, (32usize));
-        ((__tmp_1).clone())
+        (__tmp_1).memset((0) as u8, 32usize);
+        (__tmp_1).clone()
     };
-    ({ setitimer_foreign((0_u32), (t.as_pointer()), (old.as_pointer())) });
+    {
+        setitimer_foreign(0_u32, t.as_pointer(), old.as_pointer())
+    };
     printf!(
         b"%d\n",
-        (({ (*old.borrow()).it_value.tv_sec } > (90 as ::libc::time_t)) as i32)
+        ({ (*old.borrow()).it_value.tv_sec } > (90 as ::libc::time_t)) as i32
     );
     let si: Value<sysinfo> = <Value<sysinfo>>::default();
     printf!(
         b"%d %d\n",
-        ({ sysinfo_foreign((si.as_pointer()),) }),
-        (({ (*si.borrow()).uptime } > 0_i64) as i32)
+        { sysinfo_foreign(si.as_pointer(),) },
+        ({ (*si.borrow()).uptime } > 0_i64) as i32
     );
     let sv: Value<libcc2rs::Statvfs> = Rc::new(RefCell::new(Default::default()));
     printf!(
         b"%d %d\n",
-        libcc2rs::c_statvfs((Ptr::<i8>::from_string_literal(b"/")), (sv.as_pointer())),
-        (({ (*sv.borrow()).f_bsize } > 0_u64) as i32)
+        libcc2rs::c_statvfs(Ptr::<i8>::from_string_literal(b"/"), sv.as_pointer()),
+        ({ (*sv.borrow()).f_bsize } > 0_u64) as i32
     );
-    let mut fd: i32 = libcc2rs::c_timerfd_create((libc::CLOCK_MONOTONIC), (0));
+    let mut fd: i32 = libcc2rs::c_timerfd_create(libc::CLOCK_MONOTONIC, 0);
     let it: Value<itimerspec> = Rc::new(RefCell::new(itimerspec {
         it_interval: Default::default(),
         it_value: ({
@@ -472,17 +473,16 @@ fn main_0() -> i32 {
             __record
         }),
     }));
-    printf!(
-        b"%d\n",
-        ({ timerfd_settime_foreign(fd, 0, (it.as_pointer()), Ptr::<itimerspec>::null(),) })
-    );
+    printf!(b"%d\n", {
+        timerfd_settime_foreign(fd, 0, it.as_pointer(), Ptr::<itimerspec>::null())
+    });
     let n: Value<u64> = Rc::new(RefCell::new(0_u64));
     printf!(
         b"%zd %d\n",
-        libcc2rs::c_read((fd), ((n.as_pointer()).to_any()), (8_usize)),
-        ((*n.borrow()) as i32)
+        libcc2rs::c_read(fd, (n.as_pointer()).to_any(), 8_usize),
+        (*n.borrow()) as i32
     );
-    let mut ep: i32 = libcc2rs::c_epoll_create1((0));
+    let mut ep: i32 = libcc2rs::c_epoll_create1(0);
     let ev: Value<epoll_event> = Rc::new(RefCell::new(epoll_event {
         events: (1_u32),
         data: {
@@ -493,12 +493,12 @@ fn main_0() -> i32 {
         },
     }));
     let p: Value<Box<[i32]>> = Rc::new(RefCell::new((0..2).map(|_| 0_i32).collect::<Box<[i32]>>()));
-    if ({
+    if {
         let mut __tmp_2 = { p.decay() };
         match nix::unistd::pipe() {
             Ok((__r, __w)) => {
                 (__tmp_2).write(FdRegistry::register(__r));
-                elem!((__tmp_2), 1).write(FdRegistry::register(__w));
+                elem!(__tmp_2, 1).write(FdRegistry::register(__w));
                 0
             }
             Err(__e) => {
@@ -506,19 +506,18 @@ fn main_0() -> i32 {
                 -1
             }
         }
-    } != 0)
+    } != 0
     {
         return 1;
     }
-    printf!(
-        b"%d\n",
-        ({ epoll_ctl_foreign(ep, 1, { (*p.borrow())[(0) as usize] }, (ev.as_pointer()),) })
-    );
-    if (libcc2rs::c_write(
-        ({ (*p.borrow())[(1) as usize] }),
-        ((Ptr::<i8>::from_string_literal(b"x")).to_any()),
-        (1_usize),
-    ) != 1_isize)
+    printf!(b"%d\n", {
+        epoll_ctl_foreign(ep, 1, { (*p.borrow())[(0) as usize] }, ev.as_pointer())
+    });
+    if libcc2rs::c_write(
+        { (*p.borrow())[(1) as usize] },
+        (Ptr::<i8>::from_string_literal(b"x")).to_any(),
+        1_usize,
+    ) != 1_isize
     {
         return 1;
     }
@@ -527,40 +526,37 @@ fn main_0() -> i32 {
             .map(|_| <epoll_event>::default())
             .collect::<Box<[epoll_event]>>(),
     ));
-    let mut k: i32 = ({ epoll_wait_foreign(ep, got.decay(), 4, 1000) });
+    let mut k: i32 = { epoll_wait_foreign(ep, got.decay(), 4, 1000) };
     printf!(
         b"%d %d %d\n",
         k,
-        (epoll_data::fd(field_ptr!(got.decay().offset(0), data)).read()),
-        (({ (*got.borrow())[(0) as usize].events } == (1_u32)) as i32)
+        epoll_data::fd(field_ptr!(got.decay().offset(0), data)).read(),
+        ({ (*got.borrow())[(0) as usize].events } == (1_u32)) as i32
     );
-    printf!(
-        b"%d\n",
-        ({
-            epoll_ctl_foreign(
-                ep,
-                2,
-                { (*p.borrow())[(0) as usize] },
-                Ptr::<epoll_event>::null(),
-            )
-        })
-    );
+    printf!(b"%d\n", {
+        epoll_ctl_foreign(
+            ep,
+            2,
+            { (*p.borrow())[(0) as usize] },
+            Ptr::<epoll_event>::null(),
+        )
+    });
     printf!(
         b"%d %d\n",
-        ({
+        {
             epoll_ctl_foreign(
                 ep,
                 2,
                 { (*p.borrow())[(0) as usize] },
                 Ptr::<epoll_event>::null(),
             )
-        }),
-        (((libcc2rs::cpp2rust_errno().read()) == libc::ENOENT) as i32)
+        },
+        ((libcc2rs::cpp2rust_errno().read()) == libc::ENOENT) as i32
     );
-    FdRegistry::close((fd));
-    FdRegistry::close((ep));
-    FdRegistry::close(({ (*p.borrow())[(0) as usize] }));
-    FdRegistry::close(({ (*p.borrow())[(1) as usize] }));
+    FdRegistry::close(fd);
+    FdRegistry::close(ep);
+    FdRegistry::close({ (*p.borrow())[(0) as usize] });
+    FdRegistry::close({ (*p.borrow())[(1) as usize] });
     return 0;
 }
 libcc2rs::foreign_struct!(rusage);

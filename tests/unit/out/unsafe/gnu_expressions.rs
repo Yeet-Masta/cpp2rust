@@ -49,20 +49,20 @@ pub unsafe fn classify_2(mut c: i32) -> i32 {
     panic!("ub: non-void function does not return a value")
 }
 pub unsafe fn kr_3(mut a: i32, mut b: libc::c_char) -> i32 {
-    return ((a) + (b as i32));
+    return (a) + (b as i32);
 }
 pub unsafe fn sum_4(mut n: i32, mut m: i32, mut a: *mut f64) -> f64 {
     let mut s: f64 = 0_f64;
     {
         let mut i: i32 = 0;
-        'loop_: while ((i) < (n)) {
+        'loop_: while (i) < (n) {
             'for_body: {
                 {
                     let mut j: i32 = 0;
-                    'loop_: while ((j) < (m)) {
+                    'loop_: while (j) < (m) {
                         'for_body: {
-                            s += (*(a.offset(((i as i64) * (m as i64)) as isize))
-                                .offset((j) as isize));
+                            s += *(a.offset(((i as i64) * (m as i64)) as isize))
+                                .offset((j) as isize);
                         }
                         j.prefix_inc();
                     }
@@ -74,7 +74,7 @@ pub unsafe fn sum_4(mut n: i32, mut m: i32, mut a: *mut f64) -> f64 {
     return s;
 }
 pub unsafe fn next_5() -> i32 {
-    return (*(*std::cell::LazyCell::force_mut(&mut *&raw mut counter_0)).prefix_inc());
+    return *(*std::cell::LazyCell::force_mut(&mut *&raw mut counter_0)).prefix_inc();
 }
 pub fn main() {
     unsafe {
@@ -86,42 +86,42 @@ unsafe fn main_0() -> i32 {
     let __frame = ::libcc2rs::Frame::default();
     libc::printf(
         (c"%d %d\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-        (*std::cell::LazyCell::force_mut(&mut *&raw mut counter_0)),
-        ({
-            let mut _a: i32 = (3);
-            let mut _b: i32 = (next_5());
-            if ((_a) > (_b)) { _a } else { _b }
-        }),
+        *std::cell::LazyCell::force_mut(&mut *&raw mut counter_0),
+        {
+            let mut _a: i32 = 3;
+            let mut _b: i32 = next_5();
+            if (_a) > (_b) { _a } else { _b }
+        },
     );
     let mut table: [i32; 6] = [7, 7, 7, 7, 0_i32, 1];
     libc::printf(
         (c"%zu %d %d\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-        (((::std::mem::size_of::<[i32; 6]>() as usize)
-            .wrapping_div((::std::mem::size_of::<i32>() as usize)) as usize)
+        ((::std::mem::size_of::<[i32; 6]>() as usize)
+            .wrapping_div(::std::mem::size_of::<i32>() as usize) as usize)
             .wrapping_add(
-                ((0_usize).wrapping_mul((::std::mem::size_of::<[libc::c_char; 1]>() as usize))
-                    as usize),
-            )),
-        (table[(2) as usize]),
-        (table[(4) as usize]),
+                (0_usize).wrapping_mul(::std::mem::size_of::<[libc::c_char; 1]>() as usize)
+                    as usize,
+            ),
+        table[(2) as usize],
+        table[(4) as usize],
     );
     libc::printf(
         (c"%s %s %s %s\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-        (c"int".as_ptr().cast_mut()),
-        (c"double".as_ptr().cast_mut()),
-        (c"char *".as_ptr().cast_mut()),
-        (c"other".as_ptr().cast_mut()),
+        c"int".as_ptr().cast_mut(),
+        c"double".as_ptr().cast_mut(),
+        c"char *".as_ptr().cast_mut(),
+        c"other".as_ptr().cast_mut(),
     );
     libc::printf(
         (c"%d%d%d%d\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-        (classify_2(('q' as i32))),
-        (classify_2(('Q' as i32))),
-        (classify_2(('5' as i32))),
-        (classify_2(('-' as i32))),
+        classify_2('q' as i32),
+        classify_2('Q' as i32),
+        classify_2('5' as i32),
+        classify_2('-' as i32),
     );
     libc::printf(
         (c"%d\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-        (kr_3(1, (('A' as i32) as libc::c_char))),
+        kr_3(1, ('A' as i32) as libc::c_char),
     );
     let mut n: i32 = 2;
     let mut m: i32 = 3;
@@ -130,14 +130,14 @@ unsafe fn main_0() -> i32 {
         .collect::<Box<[f64]>>();
     {
         let mut i: i32 = 0;
-        'loop_: while ((i) < (n)) {
+        'loop_: while (i) < (n) {
             'for_body: {
                 {
                     let mut j: i32 = 0;
-                    'loop_: while ((j) < (m)) {
+                    'loop_: while (j) < (m) {
                         'for_body: {
                             (*(vla.as_mut_ptr().offset(((i as i64) * (m as i64)) as isize))
-                                .offset((j) as isize)) = ((((i) * (m)) + (j)) as f64);
+                                .offset((j) as isize)) = (((i) * (m)) + (j)) as f64;
                         }
                         j.prefix_inc();
                     }
@@ -148,43 +148,41 @@ unsafe fn main_0() -> i32 {
     }
     libc::printf(
         (c"%g %zu %zu\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-        (sum_4(n, m, (vla.as_mut_ptr() as *mut f64))),
-        ((((n as i64) * (m as i64)) as usize)
-            .wrapping_mul((::std::mem::size_of::<f64>() as usize))),
-        (((m as i64) as usize).wrapping_mul((::std::mem::size_of::<f64>() as usize))),
+        sum_4(n, m, vla.as_mut_ptr() as *mut f64),
+        (((n as i64) * (m as i64)) as usize).wrapping_mul(::std::mem::size_of::<f64>() as usize),
+        ((m as i64) as usize).wrapping_mul(::std::mem::size_of::<f64>() as usize),
     );
-    let mut pv: *mut f64 = (vla.as_mut_ptr() as *mut f64);
+    let mut pv: *mut f64 = vla.as_mut_ptr() as *mut f64;
     libc::printf(
         (c"%g\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-        (*(pv.offset(((1_i64) * (m as i64)) as isize)).offset((2) as isize)),
+        *(pv.offset(((1_i64) * (m as i64)) as isize)).offset((2) as isize),
     );
-    let mut s: *mut libc::c_char = (__frame.alloca_unsafe(8_usize) as *mut libc::c_char);
-    libc::strcpy((s), ((c"alloca".as_ptr().cast_mut()).cast_const()));
-    libc::puts(((s).cast_const()));
+    let mut s: *mut libc::c_char = __frame.alloca_unsafe(8_usize) as *mut libc::c_char;
+    libc::strcpy(s, (c"alloca".as_ptr().cast_mut()).cast_const());
+    libc::puts((s).cast_const());
     let mut k: i32 = {
         let __tmp_0 = next_5();
-        if (__tmp_0 != 0) { __tmp_0 } else { 5 }
+        if __tmp_0 != 0 { __tmp_0 } else { 5 }
     };
-    let mut l: i32 = if (0 != 0) { 0 } else { 6 };
+    let mut l: i32 = if 0 != 0 { 0 } else { 6 };
     libc::printf(
         (c"%d %d\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-        (k),
-        (l),
+        k,
+        l,
     );
     let mut u: num = num { f: 1_f32 };
     libc::printf(
         (c"%#x\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-        (u.i),
+        u.i,
     );
-    let mut fl: *mut flex = (c_malloc(
-        ((::std::mem::size_of::<flex>() as usize).wrapping_add(
-            ((3_usize).wrapping_mul((::std::mem::size_of::<i32>() as usize)) as usize),
-        )),
-    ) as *mut flex);
+    let mut fl: *mut flex = c_malloc(
+        (::std::mem::size_of::<flex>() as usize)
+            .wrapping_add((3_usize).wrapping_mul(::std::mem::size_of::<i32>() as usize) as usize),
+    ) as *mut flex;
     (*fl).n = 3;
     {
         let mut i: i32 = 0;
-        'loop_: while ((i) < (3)) {
+        'loop_: while (i) < (3) {
             'for_body: {
                 (*(*fl).data.as_mut_ptr().add((i) as usize)) = i;
             }
@@ -193,15 +191,15 @@ unsafe fn main_0() -> i32 {
     }
     libc::printf(
         (c"%d %zu\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-        (*(*fl).data.as_mut_ptr().add((2) as usize)),
-        (::std::mem::size_of::<zero>()),
+        *(*fl).data.as_mut_ptr().add((2) as usize),
+        ::std::mem::size_of::<zero>(),
     );
-    c_free((fl as *mut ::libc::c_void));
-    let mut big: i128 = ((1 as i128) << (100));
+    c_free(fl as *mut ::libc::c_void);
+    let mut big: i128 = (1 as i128) << (100);
     libc::printf(
         (c"%llx %d\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-        (((big) >> (64)) as u64),
-        ((1_u64).leading_zeros() as i32),
+        ((big) >> (64)) as u64,
+        (1_u64).leading_zeros() as i32,
     );
     {
         goto_block!({
@@ -210,7 +208,7 @@ unsafe fn main_0() -> i32 {
                     let mut i: i32 = 0;
                     'loop_: while true {
                         'for_body: {
-                            if ((i) == (3)) {
+                            if (i) == (3) {
                                 goto!('out);
                             }
                         }
@@ -219,39 +217,39 @@ unsafe fn main_0() -> i32 {
                 }
             }
             'out: {
-                libc::puts(((c"out".as_ptr().cast_mut()).cast_const()));
+                libc::puts((c"out".as_ptr().cast_mut()).cast_const());
             }
         });
     }
     let mut x: i32 = 5;
-    x = (({
+    x = ({
         x.postfix_inc();
         x
     }) + ({
         let mut y: i32 = x;
-        ((y) * (2))
-    }));
+        (y) * (2)
+    });
     libc::printf(
         (c"%d\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-        (x),
+        x,
     );
     libc::printf(
         (c"%s\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-        (c"main".as_ptr()),
+        c"main".as_ptr(),
     );
     libc::printf(
         (c"%d %d\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-        ((255_u32).count_ones() as i32),
-        ((((x) > (1)) as i32) as i64),
+        (255_u32).count_ones() as i32,
+        (((x) > (1)) as i32) as i64,
     );
     let mut over: i32 = 0_i32;
     libc::printf(
         (c"%d".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-        (::libcc2rs::add_overflow_unsafe(2147483647, 1, (&mut over as *mut i32)) as i32),
+        ::libcc2rs::add_overflow_unsafe(2147483647, 1, &mut over as *mut i32) as i32,
     );
     libc::printf(
         (c" %d\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-        (over),
+        over,
     );
     return 0;
 }

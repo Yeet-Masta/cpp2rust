@@ -20,8 +20,8 @@ pub struct p4_1_both_null_HasTwoInts {
 pub fn test_0() {
     let mut first_null: DataMemberPointer = DataMemberPointer::null();
     let mut second_null: DataMemberPointer = DataMemberPointer::null();
-    assert!((first_null == second_null));
-    assert!((!(first_null != second_null)));
+    assert!(first_null == second_null);
+    assert!(!(first_null != second_null));
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -38,10 +38,10 @@ pub fn test_1() {
     let mut null_pm: DataMemberPointer = DataMemberPointer::null();
     let mut first_pm: DataMemberPointer =
         DataMemberPointer::from_offset(offset_of_field!(p4_2_one_null_HasTwoInts, first) as isize);
-    assert!((first_pm != null_pm));
-    assert!((!(first_pm == null_pm)));
-    assert!((null_pm != first_pm));
-    assert!((!(null_pm == first_pm)));
+    assert!(first_pm != null_pm);
+    assert!(!(first_pm == null_pm));
+    assert!(null_pm != first_pm);
+    assert!(!(null_pm == first_pm));
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -65,8 +65,8 @@ impl p4_5_members_of_same_union_HasTwoIntMembers {
 pub fn test_2() {
     let mut first_pm: DataMemberPointer = DataMemberPointer::from_offset(0);
     let mut second_pm: DataMemberPointer = DataMemberPointer::from_offset(0);
-    assert!((first_pm == second_pm));
-    assert!((!(first_pm != second_pm)));
+    assert!(first_pm == second_pm);
+    assert!(!(first_pm != second_pm));
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -92,20 +92,28 @@ pub fn test_3() {
         p4_6_data_members_HasTwoInts,
         second
     ) as isize);
-    assert!((first_pm == also_first_pm));
-    assert!((!(first_pm != also_first_pm)));
-    assert!((first_pm != second_pm));
-    assert!((!(first_pm == second_pm)));
+    assert!(first_pm == also_first_pm);
+    assert!(!(first_pm != also_first_pm));
+    assert!(first_pm != second_pm);
+    assert!(!(first_pm == second_pm));
 }
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    ({ test_0() });
-    ({ test_1() });
-    ({ test_2() });
-    ({ test_3() });
+    {
+        test_0()
+    };
+    {
+        test_1()
+    };
+    {
+        test_2()
+    };
+    {
+        test_3()
+    };
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

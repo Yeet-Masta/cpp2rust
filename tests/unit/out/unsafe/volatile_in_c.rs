@@ -46,19 +46,19 @@ unsafe fn main_0() -> i32 {
     {}
     libc::printf(
         (c"%d %d\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-        (((::libcc2rs::volatile_load_unsafe(
+        ((::libcc2rs::volatile_load_unsafe(
             &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut flag_0)),
-        )) == (14)) as i32),
-        (::libcc2rs::volatile_load_unsafe(
+        )) == (14)) as i32,
+        ::libcc2rs::volatile_load_unsafe(
             &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut counter_1)),
-        )),
+        ),
     );
     let mut d: device = device {
         status: 1_u32,
         data: 2_u32,
         regs: [3_u32, 4_u32, 5_u32, 6_u32],
     };
-    let mut p: *mut device = (&mut d as *mut device);
+    let mut p: *mut device = &mut d as *mut device;
     let mut q: *mut device = p;
     {
         let __p = &mut (*p).status;
@@ -96,32 +96,32 @@ unsafe fn main_0() -> i32 {
     };
     libc::printf(
         (c"%u %u %u %u %u %u\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-        (::libcc2rs::volatile_load_unsafe(&mut (*p).status)),
-        (d.data),
-        (::libcc2rs::volatile_load_unsafe(&mut d.regs[(0) as usize])),
-        (::libcc2rs::volatile_load_unsafe(&mut d.regs[(1) as usize])),
-        (::libcc2rs::volatile_load_unsafe(&mut d.regs[(2) as usize])),
-        (::libcc2rs::volatile_load_unsafe((r.offset((2) as isize)))),
+        ::libcc2rs::volatile_load_unsafe(&mut (*p).status),
+        d.data,
+        ::libcc2rs::volatile_load_unsafe(&mut d.regs[(0) as usize]),
+        ::libcc2rs::volatile_load_unsafe(&mut d.regs[(1) as usize]),
+        ::libcc2rs::volatile_load_unsafe(&mut d.regs[(2) as usize]),
+        ::libcc2rs::volatile_load_unsafe(r.offset((2) as isize)),
     );
     let mut pp: *mut i32 =
-        (&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut counter_1)) as *mut i32);
+        &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut counter_1)) as *mut i32;
     let mut old: i32 = {
-        let __p = (::libcc2rs::volatile_load_unsafe(&mut pp));
+        let __p = ::libcc2rs::volatile_load_unsafe(&mut pp);
         let __a = 1 as i32;
         ::libcc2rs::volatile_update_unsafe(__p, |__v: i32| __v.wrapping_sub(__a)).0
     };
     libc::printf(
         (c"%d %d %d\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-        (old),
-        (::libcc2rs::volatile_load_unsafe(::libcc2rs::volatile_load_unsafe(&mut pp))),
-        (({
+        old,
+        ::libcc2rs::volatile_load_unsafe(::libcc2rs::volatile_load_unsafe(&mut pp)),
+        ({
             let __a = 4;
             ::libcc2rs::volatile_store_unsafe(
                 &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut counter_1)),
                 __a.clone(),
             );
             __a
-        }) + (1)),
+        }) + (1),
     );
     let mut x: f64 = 1.5_f64;
     {
@@ -131,19 +131,19 @@ unsafe fn main_0() -> i32 {
     };
     libc::printf(
         (c"%g\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-        (::libcc2rs::volatile_load_unsafe(&mut x)),
+        ::libcc2rs::volatile_load_unsafe(&mut x),
     );
     let mut b: bool = true;
-    if (((::libcc2rs::volatile_load_unsafe(&mut b) as i32) != 0)
+    if ((::libcc2rs::volatile_load_unsafe(&mut b) as i32) != 0)
         && (!({
             let __a = false;
             ::libcc2rs::volatile_store_unsafe(&mut b, __a.clone());
             __a
-        })))
+        }))
     {
         libc::printf(
             (c"%d\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-            (::libcc2rs::volatile_load_unsafe(&mut b) as i32),
+            ::libcc2rs::volatile_load_unsafe(&mut b) as i32,
         );
     }
     return 0;

@@ -21,13 +21,13 @@ impl Elem {
         (&raw mut (*this).v).write(v);
     }
     pub unsafe fn constructor_2(this: *mut Self, other: LvalueRef<Const<Elem>>) {
-        let other = (other.as_ptr() as *const Elem);
-        (&raw mut (*this).v).write((((*other).v) + (100)));
+        let other = other.as_ptr() as *const Elem;
+        (&raw mut (*this).v).write(((*other).v) + (100));
         (*libcc2rs::LazyStatic::get(&raw mut copies_0)).prefix_inc();
     }
     pub unsafe fn constructor_3(this: *mut Self, other: RvalueRef<Elem>) {
-        let other = (other.as_ptr() as *mut Elem);
-        (&raw mut (*this).v).write((((*other).v) + (1000)));
+        let other = other.as_ptr() as *mut Elem;
+        (&raw mut (*this).v).write(((*other).v) + (1000));
         (*other).v = -1_i32;
         (*libcc2rs::LazyStatic::get(&raw mut moves_1)).prefix_inc();
     }
@@ -42,12 +42,12 @@ pub struct Two {
 }
 impl Two {
     pub unsafe fn constructor_2(this: *mut Self, _a0: LvalueRef<Const<Two>>) {
-        let _a0 = (_a0.as_ptr() as *const Two);
+        let _a0 = _a0.as_ptr() as *const Two;
         Elem::constructor_2(&raw mut (*this).a, LvalueRef::bind(&(*_a0).a));
         Elem::constructor_2(&raw mut (*this).b, LvalueRef::bind(&(*_a0).b));
     }
     pub unsafe fn constructor_3(this: *mut Self, _a0: RvalueRef<Two>) {
-        let _a0 = (_a0.as_ptr() as *mut Two);
+        let _a0 = _a0.as_ptr() as *mut Two;
         Elem::constructor_3(&raw mut (*this).a, RvalueRef::bind(&mut (*_a0).a));
         Elem::constructor_3(&raw mut (*this).b, RvalueRef::bind(&mut (*_a0).b));
     }
@@ -66,37 +66,37 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    object!(t, (Two), |t| {
+    object!(t, Two, |t| {
         Elem::constructor_1(&raw mut (*t).a, 1);
         Elem::constructor_1(&raw mut (*t).b, 2);
     });
-    let mut base_copies: i32 = (*libcc2rs::LazyStatic::get(&raw mut copies_0));
-    let mut base_moves: i32 = (*libcc2rs::LazyStatic::get(&raw mut moves_1));
+    let mut base_copies: i32 = *libcc2rs::LazyStatic::get(&raw mut copies_0);
+    let mut base_moves: i32 = *libcc2rs::LazyStatic::get(&raw mut moves_1);
     object!(__decomp_3, Two::constructor_2(LvalueRef::bind(&t)));
-    assert!(((*libcc2rs::LazyStatic::get(&raw mut copies_0)) == ((base_copies) + (2))));
-    assert!(((*libcc2rs::LazyStatic::get(&raw mut moves_1)) == (base_moves)));
-    assert!(((__decomp_3.a.v) == (101)));
-    assert!(((__decomp_3.b.v) == (102)));
+    assert!((*libcc2rs::LazyStatic::get(&raw mut copies_0)) == ((base_copies) + (2)));
+    assert!((*libcc2rs::LazyStatic::get(&raw mut moves_1)) == (base_moves));
+    assert!((__decomp_3.a.v) == (101));
+    assert!((__decomp_3.b.v) == (102));
     let __decomp_4: *mut Two = &mut t;
-    assert!(((*libcc2rs::LazyStatic::get(&raw mut copies_0)) == ((base_copies) + (2))));
-    assert!((((*__decomp_4).a.v) == (1)));
+    assert!((*libcc2rs::LazyStatic::get(&raw mut copies_0)) == ((base_copies) + (2)));
+    assert!(((*__decomp_4).a.v) == (1));
     (*__decomp_4).a.v = 50;
-    assert!(((t.a.v) == (50)));
+    assert!((t.a.v) == (50));
     object!(__decomp_5, Two::constructor_3(RvalueRef::bind(&mut t)));
-    assert!(((*libcc2rs::LazyStatic::get(&raw mut moves_1)) == ((base_moves) + (2))));
-    assert!(((__decomp_5.a.v) == (1050)));
-    assert!(((__decomp_5.b.v) == (1002)));
-    assert!(((t.a.v) == (-1_i32)));
-    let mut before_copies: i32 = (*libcc2rs::LazyStatic::get(&raw mut copies_0));
-    let mut before_moves: i32 = (*libcc2rs::LazyStatic::get(&raw mut moves_1));
-    object!(__decomp_6, (Two), |__decomp_6| make_two_2(__decomp_6,));
-    assert!(((*libcc2rs::LazyStatic::get(&raw mut copies_0)) == (before_copies)));
-    assert!(((*libcc2rs::LazyStatic::get(&raw mut moves_1)) == (before_moves)));
-    assert!(((__decomp_6.a.v) == (1)));
-    object!(p, ((Elem, Elem)), |p| {
+    assert!((*libcc2rs::LazyStatic::get(&raw mut moves_1)) == ((base_moves) + (2)));
+    assert!((__decomp_5.a.v) == (1050));
+    assert!((__decomp_5.b.v) == (1002));
+    assert!((t.a.v) == (-1_i32));
+    let mut before_copies: i32 = *libcc2rs::LazyStatic::get(&raw mut copies_0);
+    let mut before_moves: i32 = *libcc2rs::LazyStatic::get(&raw mut moves_1);
+    object!(__decomp_6, Two, |__decomp_6| make_two_2(__decomp_6,));
+    assert!((*libcc2rs::LazyStatic::get(&raw mut copies_0)) == (before_copies));
+    assert!((*libcc2rs::LazyStatic::get(&raw mut moves_1)) == (before_moves));
+    assert!((__decomp_6.a.v) == (1));
+    object!(p, (Elem, Elem), |p| {
         temporary!(__tmp_0: Elem = ZeroInitialization::zero_init());
         temporary!(__tmp_1: Elem = ZeroInitialization::zero_init());
-        ({
+        {
             temporary!(__tmp_0, Elem::constructor_1(&raw mut __tmp_0, 7));
             temporary!(__tmp_1, Elem::constructor_1(&raw mut __tmp_1, 8));
             pair_construct_7(
@@ -104,17 +104,17 @@ unsafe fn main_0() -> i32 {
                 RvalueRef::bind(&mut __tmp_0),
                 RvalueRef::bind(&mut __tmp_1),
             )
-        })
+        }
     });
-    before_copies = (*libcc2rs::LazyStatic::get(&raw mut copies_0));
-    object!(__decomp_8, ((Elem, Elem)), |__decomp_8| {
-        Constructor::construct((__decomp_8), ((&mut p).bind_lvalue_const(),))
+    before_copies = *libcc2rs::LazyStatic::get(&raw mut copies_0);
+    object!(__decomp_8, (Elem, Elem), |__decomp_8| {
+        Constructor::construct(__decomp_8, ((&mut p).bind_lvalue_const(),))
     });
     let x: *mut Elem = &mut *(__decomp_8).get_mut::<0>();
     let y: *mut Elem = &mut *(__decomp_8).get_mut::<1>();
-    assert!(((*libcc2rs::LazyStatic::get(&raw mut copies_0)) == ((before_copies) + (2))));
-    assert!((((*x).v) == (((p).0.v) + (100))));
-    assert!((((*y).v) == (((p).1.v) + (100))));
+    assert!((*libcc2rs::LazyStatic::get(&raw mut copies_0)) == ((before_copies) + (2)));
+    assert!(((*x).v) == (((p).0.v) + (100)));
+    assert!(((*y).v) == (((p).1.v) + (100)));
     return 0;
 }
 pub unsafe fn pair_construct_7(
@@ -122,8 +122,8 @@ pub unsafe fn pair_construct_7(
     first: RvalueRef<Elem>,
     second: RvalueRef<Elem>,
 ) {
-    let first = (first.as_ptr() as *mut Elem);
-    let second = (second.as_ptr() as *mut Elem);
+    let first = first.as_ptr() as *mut Elem;
+    let second = second.as_ptr() as *mut Elem;
     {
         Elem::constructor_3(&raw mut (*__return).0, RvalueRef::bind(first));
         Elem::constructor_3(&raw mut (*__return).1, RvalueRef::bind(second));
@@ -133,14 +133,14 @@ pub unsafe fn pair_construct_7(
 impl Constructor<(LvalueRef<Const<Self>>,)> for Elem {
     unsafe fn construct(__return: *mut Self, __args: (LvalueRef<Const<Self>>,)) {
         let (args,) = __args;
-        let args = (args.as_ptr() as *const Self);
+        let args = args.as_ptr() as *const Self;
         Elem::constructor_2(__return, LvalueRef::bind(args));
     }
 }
 impl Constructor<(RvalueRef<Self>,)> for Elem {
     unsafe fn construct(__return: *mut Self, __args: (RvalueRef<Self>,)) {
         let (args,) = __args;
-        let args = (args.as_ptr() as *mut Self);
+        let args = args.as_ptr() as *mut Self;
         Elem::constructor_3(__return, RvalueRef::bind(args));
     }
 }

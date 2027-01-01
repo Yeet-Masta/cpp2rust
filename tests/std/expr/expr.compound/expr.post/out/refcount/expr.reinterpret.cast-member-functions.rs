@@ -48,25 +48,28 @@ pub fn test_0() {
         FnPtr<fn(LvalueRef<p10_1_member_function_round_trip_CountsCalls>)>,
     > = ((converted).clone()).cast::<fn(LvalueRef<p10_1_member_function_round_trip_CountsCalls>)>();
     assert!(
-        (back
-            == MemberFunctionPointer::new(FnPtr::<
-                fn(LvalueRef<p10_1_member_function_round_trip_CountsCalls>),
-            >::new(
-                p10_1_member_function_round_trip_CountsCalls::run
-            )))
+        back == MemberFunctionPointer::new(FnPtr::<
+            fn(LvalueRef<p10_1_member_function_round_trip_CountsCalls>),
+        >::new(
+            p10_1_member_function_round_trip_CountsCalls::run
+        ))
     );
     let obj: Value<p10_1_member_function_round_trip_CountsCalls> = Rc::new(RefCell::new(
         <p10_1_member_function_round_trip_CountsCalls>::default(),
     ));
-    ({ back.call(LvalueRef::bind(obj.as_pointer())) });
-    assert!(({ (*obj.borrow()).calls } == 1));
+    {
+        back.call(LvalueRef::bind(obj.as_pointer()))
+    };
+    assert!({ (*obj.borrow()).calls } == 1);
 }
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    ({ test_0() });
+    {
+        test_0()
+    };
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

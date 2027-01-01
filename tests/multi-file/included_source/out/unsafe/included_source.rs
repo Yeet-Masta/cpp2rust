@@ -11,10 +11,10 @@ pub unsafe fn first_value_0() -> i32 {
     return 1;
 }
 pub unsafe fn square_1(mut x: i32) -> i32 {
-    return ((x) * (x));
+    return (x) * (x);
 }
 pub unsafe fn add_int_2(mut a: i32, mut b: i32) -> i32 {
-    return ((a) + (b));
+    return (a) + (b);
 }
 pub fn main() {
     unsafe {
@@ -25,13 +25,13 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     libc::printf(
         (c"%d %d\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-        (sum_of_squares_3(4)),
-        (add_int_2(square_1(3), 1)),
+        sum_of_squares_3(4),
+        add_int_2(square_1(3), 1),
     );
     libc::printf(
         (c"%d %d\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-        (first_value_0()),
-        (second_value_4()),
+        first_value_0(),
+        second_value_4(),
     );
     return 0;
 }
@@ -39,13 +39,13 @@ pub unsafe fn second_value_4() -> i32 {
     return 2;
 }
 pub unsafe fn add_int_5(mut a: i32, mut b: i32) -> i32 {
-    return ((a) + (b));
+    return (a) + (b);
 }
 pub unsafe fn sum_of_squares_3(mut n: i32) -> i32 {
     let mut sum: i32 = 0;
     {
         let mut i: i32 = 1;
-        'loop_: while ((i) <= (n)) {
+        'loop_: while (i) <= (n) {
             'for_body: {
                 sum = add_int_5(sum, square_1(i));
             }

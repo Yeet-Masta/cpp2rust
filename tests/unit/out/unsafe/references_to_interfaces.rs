@@ -45,22 +45,22 @@ impl Outer_V {
 }
 impl Outer_V {
     unsafe fn delete_virtual(__p: *mut Outer_V) {
-        let __p = (__p as *mut Outer_V);
+        let __p = __p as *mut Outer_V;
         let __f = (*__p).__vptr.get().__delete;
         __f(__p);
     }
 }
 impl Outer_V {
     unsafe fn destroy_virtual(this: LvalueRef<Outer_V>) {
-        let __p = (this.as_ptr() as *mut Outer_V);
-        let __p = (__p as *mut Outer_V);
+        let __p = this.as_ptr() as *mut Outer_V;
+        let __p = __p as *mut Outer_V;
         let __f = (*__p).__vptr.get().__destroy;
         __f(__p);
     }
 }
 impl Outer_V {
     pub unsafe fn constructor_2(this: *mut Self, _a0: LvalueRef<Const<Outer_V>>) {
-        let _a0 = (_a0.as_ptr() as *const Outer_V);
+        let _a0 = _a0.as_ptr() as *const Outer_V;
         (&raw mut (*this).__vptr).write(VPtr::new(&Outer_V::__VTABLE_0));
     }
     pub unsafe fn constructor_1(this: *mut Self) {
@@ -82,7 +82,7 @@ impl Outer_A {
     const __VTABLE_0: Outer_V_VTable = Outer_V_VTable {
         __type: TypeInfo::of::<Outer_A>(c"N5Outer1AE"),
         __cast: |__this, __type| unsafe {
-            let __p = (derived_ptr!(__this, Outer_A, __base) as *mut Outer_A);
+            let __p = derived_ptr!(__this, Outer_A, __base) as *mut Outer_A;
             if __type == ::std::any::TypeId::of::<()>() {
                 return __p.cast();
             }
@@ -95,18 +95,17 @@ impl Outer_A {
             ::core::ptr::null_mut()
         },
         __delete: |__this| unsafe {
-            let __p = (derived_ptr!(__this, Outer_A, __base) as *mut Outer_A);
+            let __p = derived_ptr!(__this, Outer_A, __base) as *mut Outer_A;
             ::std::mem::drop(Box::from_raw(__p));
         },
         __destroy: |__this| unsafe {
-            let __p = (derived_ptr!(__this, Outer_A, __base) as *mut Outer_A);
+            let __p = derived_ptr!(__this, Outer_A, __base) as *mut Outer_A;
             Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
         },
         f: |__this, __a0| unsafe {
             Outer_A::f(
                 LvalueRef::bind(
-                    (derived_ptr!((__this.as_ptr() as *mut Outer_V), Outer_A, __base)
-                        as *mut Outer_A),
+                    derived_ptr!(__this.as_ptr() as *mut Outer_V, Outer_A, __base) as *mut Outer_A,
                 ),
                 __a0,
             )
@@ -114,22 +113,22 @@ impl Outer_A {
     };
     pub unsafe fn f_virtual(this: LvalueRef<Outer_A>, __a0: i32) -> i32 {
         Outer_V::f_virtual(
-            LvalueRef::bind((base_ptr!((this.as_ptr() as *mut Outer_A), __base) as *mut Outer_V)),
+            LvalueRef::bind(base_ptr!(this.as_ptr() as *mut Outer_A, __base) as *mut Outer_V),
             __a0,
         )
     }
 }
 impl Outer_A {
     unsafe fn delete_virtual(__p: *mut Outer_A) {
-        let __p = (base_ptr!(__p, __base) as *mut Outer_V);
+        let __p = base_ptr!(__p, __base) as *mut Outer_V;
         let __f = (*__p).__vptr.get().__delete;
         __f(__p);
     }
 }
 impl Outer_A {
     unsafe fn destroy_virtual(this: LvalueRef<Outer_A>) {
-        let __p = (this.as_ptr() as *mut Outer_A);
-        let __p = (base_ptr!(__p, __base) as *mut Outer_V);
+        let __p = this.as_ptr() as *mut Outer_A;
+        let __p = base_ptr!(__p, __base) as *mut Outer_V;
         let __f = (*__p).__vptr.get().__destroy;
         __f(__p);
     }
@@ -141,17 +140,17 @@ impl Outer_A {
         (&raw mut (*this).k).write(k);
     }
     pub unsafe fn f(this: LvalueRef<Self>, mut v: i32) -> i32 {
-        let this = (this.as_ptr() as *mut Outer_A);
-        return ((v) + ((*this).k));
+        let this = this.as_ptr() as *mut Outer_A;
+        return (v) + ((*this).k);
     }
     pub unsafe fn constructor_3(this: *mut Self, _a0: LvalueRef<Const<Outer_A>>) {
-        let _a0 = (_a0.as_ptr() as *const Outer_A);
+        let _a0 = _a0.as_ptr() as *const Outer_A;
         Outer_V::constructor_2(&raw mut (*this).__base, LvalueRef::bind(&(*_a0).__base));
         (&raw mut (*this).__base.__vptr).write(VPtr::new(&Outer_A::__VTABLE_0));
         (&raw mut (*this).k).write((*_a0).k);
     }
     pub unsafe fn constructor_4(this: *mut Self, _a0: RvalueRef<Outer_A>) {
-        let _a0 = (_a0.as_ptr() as *mut Outer_A);
+        let _a0 = _a0.as_ptr() as *mut Outer_A;
         Outer_V::constructor_2(&raw mut (*this).__base, LvalueRef::bind(&mut (*_a0).__base));
         (&raw mut (*this).__base.__vptr).write(VPtr::new(&Outer_A::__VTABLE_0));
         (&raw mut (*this).k).write((*_a0).k);
@@ -174,7 +173,7 @@ pub struct Outer {
     __empty: u8,
 }
 pub unsafe fn call_0(v: LvalueRef<Outer_V>) -> i32 {
-    let v = (v.as_ptr() as *mut Outer_V);
+    let v = v.as_ptr() as *mut Outer_V;
     return Outer_V::f_virtual(LvalueRef::bind(&raw mut (*v)), 1);
 }
 pub fn main() {
@@ -188,8 +187,8 @@ unsafe fn main_0() -> i32 {
     let v: *mut Outer_V = &mut a.__base;
     libc::printf(
         c"%d %d\n".as_ptr() as *const libc::c_char,
-        (Outer_V::f_virtual(LvalueRef::bind(&raw mut (*v)), 4)),
-        (call_0(LvalueRef::bind(&mut a.__base))),
+        Outer_V::f_virtual(LvalueRef::bind(&raw mut (*v)), 4),
+        call_0(LvalueRef::bind(&mut a.__base)),
     );
     0
 }

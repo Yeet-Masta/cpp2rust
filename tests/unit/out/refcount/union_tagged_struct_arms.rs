@@ -89,30 +89,30 @@ fn main_0() -> i32 {
         .write(items_4.with(|v| v.decay()));
     field!(anon_0::list(field_ptr!(p_list.as_pointer(), v)), count).write(3_i64);
     field!(anon_0::list(field_ptr!(p_list.as_pointer(), v)), cursor).write(1_i64);
-    assert!((field!(anon_0::list(field_ptr!(p_list.as_pointer(), v)), count).read() == 3_i64));
+    assert!(field!(anon_0::list(field_ptr!(p_list.as_pointer(), v)), count).read() == 3_i64);
     assert!(
-        (((elem!(
-            (elem!(
+        ((elem!(
+            elem!(
                 field!(anon_0::list(field_ptr!(p_list.as_pointer(), v)), items).cloned(),
                 1
             )
-            .read()),
+            .read(),
             0
         )
         .read()) as i32)
-            == ('b' as i32))
+            == ('b' as i32)
     );
     let p_letters: Value<Branch> = <Value<Branch>>::default();
     (*p_letters.borrow_mut()).choice = Choice_enum_C_LETTERS;
     (*p_letters.borrow_mut()).index = 1;
-    field!(anon_0::letters(field_ptr!(p_letters.as_pointer(), v)), lo).write(('a' as i32));
-    field!(anon_0::letters(field_ptr!(p_letters.as_pointer(), v)), hi).write(('z' as i32));
-    field!(anon_0::letters(field_ptr!(p_letters.as_pointer(), v)), curr).write(('m' as i32));
+    field!(anon_0::letters(field_ptr!(p_letters.as_pointer(), v)), lo).write('a' as i32);
+    field!(anon_0::letters(field_ptr!(p_letters.as_pointer(), v)), hi).write('z' as i32);
+    field!(anon_0::letters(field_ptr!(p_letters.as_pointer(), v)), curr).write('m' as i32);
     field!(anon_0::letters(field_ptr!(p_letters.as_pointer(), v)), step).write(1_u8);
     assert!(
-        ((field!(anon_0::letters(field_ptr!(p_letters.as_pointer(), v)), hi).read()
+        (field!(anon_0::letters(field_ptr!(p_letters.as_pointer(), v)), hi).read()
             - field!(anon_0::letters(field_ptr!(p_letters.as_pointer(), v)), lo).read())
-            == 25)
+            == 25
     );
     let p_integers: Value<Branch> = <Value<Branch>>::default();
     (*p_integers.borrow_mut()).choice = Choice_enum_C_INTEGERS;
@@ -134,16 +134,14 @@ fn main_0() -> i32 {
         width
     )
     .write(3);
+    assert!(field!(anon_0::integers(field_ptr!(p_integers.as_pointer(), v)), hi).read() == 100_i64);
     assert!(
-        (field!(anon_0::integers(field_ptr!(p_integers.as_pointer(), v)), hi).read() == 100_i64)
-    );
-    assert!(
-        (field!(
+        field!(
             anon_0::integers(field_ptr!(p_integers.as_pointer(), v)),
             width
         )
         .read()
-            == 3)
+            == 3
     );
     return 0;
 }

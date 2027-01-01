@@ -19,8 +19,8 @@ pub struct B {
 }
 impl B {
     pub unsafe fn constructor_3(this: *mut Self, _a0: RvalueRef<B>) {
-        let _a0 = (_a0.as_ptr() as *mut B);
-        (&raw mut (*this).e).write(::std::mem::take((&mut (*_a0).e)));
+        let _a0 = _a0.as_ptr() as *mut B;
+        (&raw mut (*this).e).write(::std::mem::take(&mut (*_a0).e));
         let _unwind = ::libcc2rs::UnwindGuard::new({
             let this = this.clone();
             move || {
@@ -50,7 +50,7 @@ unsafe fn main_0() -> i32 {
     object!(b, B::constructor_1());
     match ::libcc2rs::catch::<()>(&["..."], || unsafe {
         ::libcc2rs::throw_unsafe(
-            (Box::leak(Box::new(3)) as *mut i32),
+            Box::leak(Box::new(3)) as *mut i32,
             "int",
             [("i", |__p| Box::new(__p))],
         );
@@ -67,20 +67,20 @@ unsafe fn main_0() -> i32 {
     object!(d, B::constructor_3(RvalueRef::bind(&mut c)));
     assign!(b = d);
     match ::libcc2rs::catch::<()>(&["i"], || unsafe {
-        libcc2rs::rethrow_exception((b.e.clone()));
+        libcc2rs::rethrow_exception(b.e.clone());
         ::libcc2rs::Flow::Next
     }) {
         Ok(::libcc2rs::Flow::Next) => {}
         Err(__caught) => {
             if let Some(__thrown) = __caught.get::<*mut i32>("i") {
-                let mut i: i32 = (*__thrown);
+                let mut i: i32 = *__thrown;
                 {
                     temporary!(__tmp_0: ExceptionPtr = ZeroInitialization::zero_init());
                     libc::printf(
                         c"%d %d %d\n".as_ptr() as *const libc::c_char,
-                        (i),
-                        (((c.e) == (*temporary!(__tmp_0 = ExceptionPtr::default()))) as i32),
-                        (((d.e) == (b.e)) as i32),
+                        i,
+                        ((c.e) == (*temporary!(__tmp_0 = ExceptionPtr::default()))) as i32,
+                        ((d.e) == (b.e)) as i32,
                     )
                 };
             } else {

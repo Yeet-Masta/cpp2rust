@@ -14,12 +14,12 @@ fn main_0() -> i32 {
     let fds: Value<Box<[i32]>> =
         Rc::new(RefCell::new((0..2).map(|_| 0_i32).collect::<Box<[i32]>>()));
     assert!(
-        ({
+        {
             let mut __tmp_0 = { fds.decay() };
             match nix::unistd::pipe() {
                 Ok((__r, __w)) => {
                     (__tmp_0).write(FdRegistry::register(__r));
-                    elem!((__tmp_0), 1).write(FdRegistry::register(__w));
+                    elem!(__tmp_0, 1).write(FdRegistry::register(__w));
                     0
                 }
                 Err(__e) => {
@@ -27,30 +27,30 @@ fn main_0() -> i32 {
                     -1
                 }
             }
-        } == 0)
+        } == 0
     );
     assert!(
-        (libcc2rs::c_write(
-            ({ (*fds.borrow())[(1) as usize] }),
-            ((Ptr::<i8>::from_string_literal(b"ab")).to_any()),
-            (2_usize)
-        ) == 2_isize)
+        libcc2rs::c_write(
+            { (*fds.borrow())[(1) as usize] },
+            (Ptr::<i8>::from_string_literal(b"ab")).to_any(),
+            2_usize
+        ) == 2_isize
     );
     let buf: Value<Box<[i8]>> = Rc::new(RefCell::new((0..4).map(|_| 0_i8).collect::<Box<[i8]>>()));
     {
         let mut __tmp_1 = { (buf.decay()).to_any() };
-        (__tmp_1).memset((0) as u8, (::std::mem::size_of::<[i8; 4]>()));
-        ((__tmp_1).clone())
+        (__tmp_1).memset((0) as u8, ::std::mem::size_of::<[i8; 4]>());
+        (__tmp_1).clone()
     };
     assert!(
-        (libcc2rs::c_read(
-            ({ (*fds.borrow())[(0) as usize] }),
-            ((buf.decay()).to_any()),
-            (::std::mem::size_of::<[i8; 4]>())
-        ) == 2_isize)
+        libcc2rs::c_read(
+            { (*fds.borrow())[(0) as usize] },
+            (buf.decay()).to_any(),
+            ::std::mem::size_of::<[i8; 4]>()
+        ) == 2_isize
     );
     assert!(
-        ({
+        {
             let mut __it1 = (buf.decay()).to_c_string_iterator();
             let mut __it2 = (Ptr::<i8>::from_string_literal(b"ab")).to_c_string_iterator();
             loop {
@@ -63,17 +63,17 @@ fn main_0() -> i32 {
                     break 0;
                 }
             }
-        } == 0)
+        } == 0
     );
-    assert!((FdRegistry::close(({ (*fds.borrow())[(1) as usize] })) == 0));
+    assert!(FdRegistry::close({ (*fds.borrow())[(1) as usize] }) == 0);
     assert!(
-        (libcc2rs::c_read(
-            ({ (*fds.borrow())[(0) as usize] }),
-            ((buf.decay()).to_any()),
-            (::std::mem::size_of::<[i8; 4]>())
-        ) == 0_isize)
+        libcc2rs::c_read(
+            { (*fds.borrow())[(0) as usize] },
+            (buf.decay()).to_any(),
+            ::std::mem::size_of::<[i8; 4]>()
+        ) == 0_isize
     );
-    assert!((FdRegistry::close(({ (*fds.borrow())[(0) as usize] })) == 0));
+    assert!(FdRegistry::close({ (*fds.borrow())[(0) as usize] }) == 0);
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

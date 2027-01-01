@@ -20,22 +20,22 @@ pub struct Item {
 pub fn Compare_0(a: LvalueRef<Const<Item>>, b: LvalueRef<Const<Item>>) -> bool {
     let a = a.const_cast();
     let b = b.const_cast();
-    return ({ field!(a, key).read() } < { field!(b, key).read() });
+    return { field!(a, key).read() } < { field!(b, key).read() };
 }
 pub fn CompareDesc_1(a: LvalueRef<Const<Item>>, b: LvalueRef<Const<Item>>) -> bool {
     let a = a.const_cast();
     let b = b.const_cast();
-    return ({ field!(a, key).read() } > { field!(b, key).read() });
+    return { field!(a, key).read() } > { field!(b, key).read() };
 }
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    object!(mut v, (CxxVector<Item>), |v| CxxVector::construct((v), ()));
-    CxxVector::push_back((&mut v), (Item { key: 3, value: 30 }));
-    CxxVector::push_back((&mut v), (Item { key: 1, value: 10 }));
-    CxxVector::push_back((&mut v), (Item { key: 2, value: 20 }));
+    object!(mut v, CxxVector<Item>, |v| CxxVector::construct(v, ()));
+    CxxVector::push_back(&mut v, Item { key: 3, value: 30 });
+    CxxVector::push_back(&mut v, Item { key: 1, value: 10 });
+    CxxVector::push_back(&mut v, Item { key: 2, value: 20 });
     stable_sort(
         ((Rc::new(RefCell::new((v).begin()))).as_pointer()).bind_parameter_object(),
         ((Rc::new(RefCell::new((v).end()))).as_pointer()).bind_parameter_object(),
@@ -45,31 +45,27 @@ fn main_0() -> i32 {
         .as_pointer())
         .bind_parameter_object(),
     );
-    assert!((field!((v).element((0_usize)), key).read() == 1));
-    assert!((field!((v).element((1_usize)), key).read() == 2));
-    assert!((field!((v).element((2_usize)), key).read() == 3));
+    assert!(field!((v).element(0_usize), key).read() == 1);
+    assert!(field!((v).element(1_usize), key).read() == 2);
+    assert!(field!((v).element(2_usize), key).read() == 3);
     stable_sort(
         ((Rc::new(RefCell::new((v).begin()))).as_pointer()).bind_parameter_object(),
         ((Rc::new(RefCell::new((v).end()))).as_pointer()).bind_parameter_object(),
-        ((Rc::new(RefCell::new(
-            (FnPtr::<fn(LvalueRef<Const<Item>>, LvalueRef<Const<Item>>) -> bool>::new(
-                CompareDesc_1,
-            )),
-        )))
+        ((Rc::new(RefCell::new(FnPtr::<
+            fn(LvalueRef<Const<Item>>, LvalueRef<Const<Item>>) -> bool,
+        >::new(CompareDesc_1))))
         .as_pointer())
         .bind_parameter_object(),
     );
-    assert!((field!((v).element((0_usize)), key).read() == 3));
-    assert!((field!((v).element((1_usize)), key).read() == 2));
-    assert!((field!((v).element((2_usize)), key).read() == 1));
-    assert!(
-        ({
-            (Compare_0)(
-                LvalueRef::bind((v).element((2_usize))),
-                LvalueRef::bind((v).element((0_usize))),
-            )
-        })
-    );
+    assert!(field!((v).element(0_usize), key).read() == 3);
+    assert!(field!((v).element(1_usize), key).read() == 2);
+    assert!(field!((v).element(2_usize), key).read() == 1);
+    assert!({
+        (Compare_0)(
+            LvalueRef::bind((v).element(2_usize)),
+            LvalueRef::bind((v).element(0_usize)),
+        )
+    });
     return 0;
 }
 impl Constructor<(RvalueRef<Self>,)> for Item {

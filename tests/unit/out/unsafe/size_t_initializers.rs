@@ -28,7 +28,7 @@ impl Default for A {
             A {
                 c: (3_u64 as usize),
                 d: (4_u64 as usize),
-                e: [(1_u64 as usize), (2_u64 as usize)],
+                e: [1_u64 as usize, 2_u64 as usize],
             }
         }
     }
@@ -54,11 +54,11 @@ unsafe fn main_0() -> i32 {
         a: (7_u64 as usize),
         b: (8_usize as u64),
     };
-    let mut p: *mut usize = (Box::leak(Box::new((5_u64 as usize))) as *mut usize);
-    let mut z: usize = (6_u64 as usize);
+    let mut p: *mut usize = Box::leak(Box::new(5_u64 as usize)) as *mut usize;
+    let mut z: usize = 6_u64 as usize;
     let mut l: FnPtr<fn() -> usize> = lambda!(
         {
-            let q: usize = (9_u64 as usize);
+            let q: usize = 9_u64 as usize;
         },
         || -> usize {
             return q;
@@ -66,14 +66,14 @@ unsafe fn main_0() -> i32 {
     );
     libc::printf(
         c"%zu %zu %zu %zu %zu %lu %zu %zu\n".as_ptr() as *const libc::c_char,
-        (a.c),
-        (a.d),
-        (a.e[(1) as usize]),
-        (*p),
-        (g.a),
-        (g.b),
-        (z),
-        (l.call()),
+        a.c,
+        a.d,
+        a.e[(1) as usize],
+        *p,
+        g.a,
+        g.b,
+        z,
+        l.call(),
     );
     {
         let __p = p;

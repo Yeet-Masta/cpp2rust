@@ -15,7 +15,7 @@ pub struct std_default_delete_intarrarr_ {}
 impl std_default_delete_intarrarr_ {
     pub fn operator_call_3_int(this: LvalueRef<Const<Self>>, mut p: Ptr<i32>) {
         let this = this.const_cast();
-        const _: () = assert!((::std::mem::size_of::<i32>() > 0_usize), "sizeof(T) > 0");;
+        const _: () = assert!(::std::mem::size_of::<i32>() > 0_usize, "sizeof(T) > 0");;
         p.delete();
     }
 }
@@ -59,12 +59,12 @@ impl std___unique_ptr_data_int_ptr__std_default_delete_intarrarr___true_ {
         let mut old: Ptr<i32> = field!(this, pointer_).cloned();
         field!(this, pointer_).write((p).clone());
         if !((old).is_null()) {
-            ({
+            {
                 std___unique_ptr_data_int_ptr__std_default_delete_intarrarr___true_::__destroy(
                     LvalueRef::bind(this.clone()),
                     (old).clone(),
                 )
-            });
+            };
         }
     }
     pub fn __assign_8_int_ptr_struct_std_default_delete_intarrarr__1(
@@ -74,12 +74,12 @@ impl std___unique_ptr_data_int_ptr__std_default_delete_intarrarr___true_ {
     ) {
         let this = this.as_pointer();
         let _a1 = _a1.as_pointer();
-        ({
+        {
             std___unique_ptr_data_int_ptr__std_default_delete_intarrarr___true_::__reset(
                 LvalueRef::bind(this.clone()),
                 (p).clone(),
             )
-        });
+        };
     }
 }
 impl std_unique_ptr_intarrarr__std_default_delete_intarrarr__ {
@@ -107,11 +107,11 @@ impl std_unique_ptr_intarrarr__std_default_delete_intarrarr__ {
         let other = other.as_pointer();
         std___unique_ptr_data_int_ptr__std_default_delete_intarrarr___true_::constructor_4_1(
             field_ptr!(this, data_),
-            ({
+            {
                 std_unique_ptr_intarrarr__std_default_delete_intarrarr__::release(LvalueRef::bind(
                     (other).clone(),
                 ))
-            }),
+            },
             LvalueRef::bind(field_ptr!(other, data_)),
             TrueType,
         );
@@ -135,12 +135,12 @@ impl Destructible for std_unique_ptr_intarrarr__std_default_delete_intarrarr__ {
     fn destroy(this: LvalueRef<Self>) {
         let this = this.as_pointer();
         if !((field!(field!(this, data_), pointer_).cloned()).is_null()) {
-            ({
+            {
                 std___unique_ptr_data_int_ptr__std_default_delete_intarrarr___true_::__destroy(
                     LvalueRef::bind(field_ptr!(this, data_)),
                     field!(field!(this, data_), pointer_).cloned(),
                 )
-            });
+            };
         }
         field!(field!(this, data_), pointer_).write(Ptr::<i32>::null());
     }
@@ -152,9 +152,9 @@ impl MoveAssignable for std_unique_ptr_intarrarr__std_default_delete_intarrarr__
     ) -> LvalueRef<std_unique_ptr_intarrarr__std_default_delete_intarrarr__> {
         let this = this.as_pointer();
         let other = other.as_pointer();
-        ({
-            std___unique_ptr_data_int_ptr__std_default_delete_intarrarr___true_::__assign_8_int_ptr_struct_std_default_delete_intarrarr__1 ( LvalueRef::bind(field_ptr!(this , data_) ) , ( { std_unique_ptr_intarrarr__std_default_delete_intarrarr__::release ( LvalueRef::bind((other ).clone()) , ) } ) , LvalueRef ::bind ( field_ptr!(other , data_) ) , )
-        });
+        {
+            std___unique_ptr_data_int_ptr__std_default_delete_intarrarr___true_::__assign_8_int_ptr_struct_std_default_delete_intarrarr__1 ( LvalueRef::bind(field_ptr!(this , data_) ) ,   { std_unique_ptr_intarrarr__std_default_delete_intarrarr__::release ( LvalueRef::bind((other ).clone()) , ) }   , LvalueRef ::bind ( field_ptr!(other , data_) ) , )
+        };
         return LvalueRef::bind((this).clone());
     }
 }
@@ -176,17 +176,17 @@ pub fn All_1(
     let arr = arr.as_pointer();
     object!(
         all,
-        (std_unique_ptr_intarrarr__std_default_delete_intarrarr__),
-        |all| ({ make_unique_0(all.clone(), (N as usize),) })
+        std_unique_ptr_intarrarr__std_default_delete_intarrarr__,
+        |all| ({ make_unique_0(all.clone(), N as usize,) })
     );
     {
         let mut i: i32 = 0;
-        'loop_: while (i < N) {
+        'loop_: while i < N {
             'for_body: {
                 ({
                     std_unique_ptr_intarrarr__std_default_delete_intarrarr__::operator_index(
                         LvalueRef::bind(all.as_pointer()),
-                        (i as usize),
+                        i as usize,
                     )
                 })
                 .as_pointer()
@@ -204,15 +204,15 @@ pub fn Consume_2(
     let arr = arr.as_pointer();
     let mut sum: i32 = 0;
     let mut i: i32 = -1_i32;
-    'loop_: while ((*i.prefix_inc()) < N) {
-        sum += (({
+    'loop_: while (*i.prefix_inc()) < N {
+        sum += ({
             std_unique_ptr_intarrarr__std_default_delete_intarrarr__::operator_index(
                 LvalueRef::bind((arr).clone()),
-                (i as usize),
+                i as usize,
             )
         })
         .as_pointer()
-        .read());
+        .read();
     }
     return sum;
 }
@@ -224,14 +224,16 @@ fn main_0() -> i32 {
     let mut N: i32 = 10;
     object!(
         arr,
-        (std_unique_ptr_intarrarr__std_default_delete_intarrarr__),
-        |arr| ({ make_unique_0(arr.clone(), (N as usize),) })
+        std_unique_ptr_intarrarr__std_default_delete_intarrarr__,
+        |arr| ({ make_unique_0(arr.clone(), N as usize,) })
     );
-    ({ All_1(LvalueRef::bind(arr.as_pointer()), N, 1) });
+    {
+        All_1(LvalueRef::bind(arr.as_pointer()), N, 1)
+    };
     {
         temporary!(__tmp_0: Value<std_unique_ptr_intarrarr__std_default_delete_intarrarr__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
-            (({
+            ({
                 temporary!(
                     __tmp_0,
                     std_unique_ptr_intarrarr__std_default_delete_intarrarr__::constructor_6(
@@ -240,7 +242,7 @@ fn main_0() -> i32 {
                     )
                 );
                 Consume_2(ParameterObject::bind(__tmp_0.as_pointer()), N)
-            }) == 10)
+            }) == 10
         )
     };
     return 0;

@@ -226,7 +226,7 @@ fn main_0() -> i32 {
     printf!(b"\n");
     {
         object!(lr, LR::constructor_1());
-        let mut l: Ptr<L> = (field_ptr!(lr.as_pointer(), __base_1));
+        let mut l: Ptr<L> = field_ptr!(lr.as_pointer(), __base_1);
         field!(l, l).write(3);
         printf!(b"%d ", { (*lr.borrow()).__base_1.l });
     }
@@ -236,7 +236,7 @@ fn main_0() -> i32 {
         printf!(b"| ");
         {
             temporary!(__tmp_0: Value<X > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            ({
+            {
                 temporary!(
                     __tmp_0,
                     X::constructor_3(
@@ -245,7 +245,7 @@ fn main_0() -> i32 {
                     )
                 );
                 byval_1(ParameterObject::bind(__tmp_0.as_pointer()))
-            })
+            }
         };
     }
     printf!(b"\n");

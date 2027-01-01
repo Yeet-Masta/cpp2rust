@@ -27,11 +27,11 @@ impl T {
                 };
                 {
                     let mut __tmp_0 = { field!(this, id).read() };
-                    libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((__tmp_0)));
+                    libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(__tmp_0));
                 }
             };
             {
-                libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((' ' as i8)));
+                libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(' ' as i8));
             }
         };
     }
@@ -47,11 +47,11 @@ impl Destructible for T {
                 };
                 {
                     let mut __tmp_1 = { field!(this, id).read() };
-                    libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((__tmp_1)));
+                    libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(__tmp_1));
                 }
             };
             {
-                libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((' ' as i8)));
+                libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(' ' as i8));
             }
         };
         field!(this, id).write(-1_i32);
@@ -78,9 +78,9 @@ pub fn f_0(mut n: i32) -> i32 {
                 let __v: Value<CxxVector<i32>> =
                     Rc::new(RefCell::new(ZeroInitialization::zero_init()));
                 CxxVector::construct(
-                    (__v.as_pointer()),
+                    __v.as_pointer(),
                     (((Rc::new(RefCell::new(CxxInitializerList::new(
-                        ((Rc::new(RefCell::new(Box::<[_]>::from([1, 2])))).decay()),
+                        (Rc::new(RefCell::new(Box::<[_]>::from([1, 2])))).decay(),
                         2,
                     ))))
                     .as_pointer())
@@ -97,31 +97,31 @@ pub fn f_0(mut n: i32) -> i32 {
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             };
             _dtor_b = Some(DestroyGuard::new(&b));
-            CxxVector::push_back((v.as_pointer()).bind_lvalue(), ({ (*i.borrow()) }));
+            CxxVector::push_back((v.as_pointer()).bind_lvalue(), { *i.borrow() });
             {
                 match (
                     {
                         {
                             let mut __tmp_3 = { { (*a.borrow()).id } };
-                            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((__tmp_3)));
+                            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(__tmp_3));
                         };
                         {
                             let mut __tmp_4 = { { (*b.borrow()).id } };
-                            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((__tmp_4)));
+                            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(__tmp_4));
                             libcc2rs::cout()
                         }
                     },
-                    { (((*v.borrow()).size()) as u64) },
+                    { ((*v.borrow()).size()) as u64 },
                 ) {
                     (__tmp_2, mut __tmp_5) => {
-                        __tmp_2.with_mut(|__v: &mut Stream| __v.put((__tmp_5)));
+                        __tmp_2.with_mut(|__v: &mut Stream| __v.put(__tmp_5));
                     }
                 };
                 {
-                    libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((' ' as i8)));
+                    libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(' ' as i8));
                 }
             };
-            if ((*(*i.borrow_mut()).prefix_inc()) < n) {
+            if (*(*i.borrow_mut()).prefix_inc()) < n {
                 {
                     _dtor_b = None;
                     goto!('again);
@@ -129,7 +129,7 @@ pub fn f_0(mut n: i32) -> i32 {
             }
             {
                 object!(c, T::constructor_1(3));
-                if ((*i.borrow()) < (n + 1)) {
+                if (*i.borrow()) < (n + 1) {
                     (*i.borrow_mut()).postfix_inc();
                     goto!('end);
                 }
@@ -139,13 +139,13 @@ pub fn f_0(mut n: i32) -> i32 {
             {
                 {
                     let mut __tmp_6 = { { (*a.borrow()).id } };
-                    libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((__tmp_6)));
+                    libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(__tmp_6));
                 };
                 {
-                    libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(('\n' as i8)));
+                    libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put('\n' as i8));
                 }
             };
-            return (((*v.borrow()).size()) as i32);
+            return ((*v.borrow()).size()) as i32;
         }
     });
     panic!("ub: non-void function does not return a value")
@@ -157,11 +157,11 @@ pub fn main() {
 fn main_0() -> i32 {
     {
         {
-            let mut __tmp_7 = { ({ f_0(3) }) };
-            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((__tmp_7)));
+            let mut __tmp_7 = { { f_0(3) } };
+            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(__tmp_7));
         };
         {
-            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(('\n' as i8)));
+            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put('\n' as i8));
         }
     };
     0

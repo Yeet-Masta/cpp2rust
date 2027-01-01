@@ -27,7 +27,7 @@ impl p4_2_elements_from_initializer_clauses_S {
         other: LvalueRef<Const<p4_2_elements_from_initializer_clauses_S>>,
     ) {
         let other = other.const_cast();
-        field!(this, value).write((field!(other, value).read() + 100));
+        field!(this, value).write(field!(other, value).read() + 100);
         (*copies_0.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
@@ -184,7 +184,7 @@ impl p4_2_elements_from_initializer_clauses_Holder {
             );
             p4_2_elements_from_initializer_clauses_S::constructor_1(
                 field_ptr!(field_ptr!(this, pair), second),
-                (v + 1),
+                v + 1,
             );
         };
     }
@@ -217,7 +217,7 @@ pub fn make_explicit_1(__return: Ptr<p4_2_elements_from_initializer_clauses_Pair
         );
         p4_2_elements_from_initializer_clauses_S::constructor_1(
             field_ptr!(__return.clone(), second),
-            (v + 1),
+            v + 1,
         );
     };
     return;
@@ -230,21 +230,21 @@ pub fn make_braced_2(__return: Ptr<p4_2_elements_from_initializer_clauses_Pair>,
         );
         p4_2_elements_from_initializer_clauses_S::constructor_1(
             field_ptr!(__return.clone(), second),
-            (v + 1),
+            v + 1,
         );
     };
     return;
 }
 pub fn sum_3(pair: LvalueRef<Const<p4_2_elements_from_initializer_clauses_Pair>>) -> i32 {
     let pair = pair.const_cast();
-    return ({ field!(field!(pair, first), value).read() } + {
+    return { field!(field!(pair, first), value).read() } + {
         field!(field!(pair, second), value).read()
-    });
+    };
 }
 pub fn test_4() {
     object!(
         local,
-        (p4_2_elements_from_initializer_clauses_Pair),
+        p4_2_elements_from_initializer_clauses_Pair,
         |local| {
             p4_2_elements_from_initializer_clauses_S::constructor_1(
                 field_ptr!(local.clone(), first),
@@ -256,11 +256,11 @@ pub fn test_4() {
             );
         }
     );
-    assert!(({ (*local.borrow()).first.value } == 1));
-    assert!(({ (*local.borrow()).second.value } == 2));
+    assert!({ (*local.borrow()).first.value } == 1);
+    assert!({ (*local.borrow()).second.value } == 2);
     object!(
         copy_list,
-        (p4_2_elements_from_initializer_clauses_Pair),
+        p4_2_elements_from_initializer_clauses_Pair,
         |copy_list| {
             p4_2_elements_from_initializer_clauses_S::constructor_1(
                 field_ptr!(copy_list.clone(), first),
@@ -272,26 +272,26 @@ pub fn test_4() {
             );
         }
     );
-    assert!(({ (*copy_list.borrow()).first.value } == 3));
-    assert!(({ (*copy_list.borrow()).second.value } == 4));
+    assert!({ (*copy_list.borrow()).first.value } == 3);
+    assert!({ (*copy_list.borrow()).second.value } == 4);
     object!(
         from_explicit,
-        (p4_2_elements_from_initializer_clauses_Pair),
+        p4_2_elements_from_initializer_clauses_Pair,
         |from_explicit| ({ make_explicit_1(from_explicit.clone(), 5,) })
     );
-    assert!(({ (*from_explicit.borrow()).first.value } == 5));
-    assert!(({ (*from_explicit.borrow()).second.value } == 6));
+    assert!({ (*from_explicit.borrow()).first.value } == 5);
+    assert!({ (*from_explicit.borrow()).second.value } == 6);
     object!(
         from_braced,
-        (p4_2_elements_from_initializer_clauses_Pair),
+        p4_2_elements_from_initializer_clauses_Pair,
         |from_braced| ({ make_braced_2(from_braced.clone(), 7,) })
     );
-    assert!(({ (*from_braced.borrow()).first.value } == 7));
-    assert!(({ (*from_braced.borrow()).second.value } == 8));
+    assert!({ (*from_braced.borrow()).first.value } == 7);
+    assert!({ (*from_braced.borrow()).second.value } == 8);
     {
         temporary!(__tmp_0: Value<p4_2_elements_from_initializer_clauses_Pair > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
-            (field!(
+            field!(
                 field!(
                     temporary!(__tmp_0, {
                         p4_2_elements_from_initializer_clauses_S::constructor_1(
@@ -308,13 +308,13 @@ pub fn test_4() {
                 value
             )
             .read()
-                == 10)
+                == 10
         )
     };
     {
         temporary!(__tmp_1: Value<p4_2_elements_from_initializer_clauses_Pair > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
-            (({
+            ({
                 temporary!(__tmp_1, {
                     p4_2_elements_from_initializer_clauses_S::constructor_1(
                         field_ptr!(__tmp_1.as_pointer(), first),
@@ -326,12 +326,12 @@ pub fn test_4() {
                     );
                 });
                 sum_3(LvalueRef::bind(__tmp_1.as_pointer()))
-            }) == 23)
+            }) == 23
         )
     };
     object!(
         mixed,
-        (p4_2_elements_from_initializer_clauses_Mixed),
+        p4_2_elements_from_initializer_clauses_Mixed,
         |mixed| {
             (field_ptr!(mixed.clone(), number)).write(13);
             p4_2_elements_from_initializer_clauses_S::constructor_1(
@@ -340,11 +340,11 @@ pub fn test_4() {
             );
         }
     );
-    assert!(({ (*mixed.borrow()).number } == 13));
-    assert!(({ (*mixed.borrow()).object.value } == 14));
+    assert!({ (*mixed.borrow()).number } == 13);
+    assert!({ (*mixed.borrow()).object.value } == 14);
     object!(
         outer,
-        (p4_2_elements_from_initializer_clauses_Outer),
+        p4_2_elements_from_initializer_clauses_Outer,
         |outer| {
             {
                 p4_2_elements_from_initializer_clauses_S::constructor_1(
@@ -362,12 +362,12 @@ pub fn test_4() {
             );
         }
     );
-    assert!(({ (*outer.borrow()).pair.first.value } == 15));
-    assert!(({ (*outer.borrow()).pair.second.value } == 16));
-    assert!(({ (*outer.borrow()).last.value } == 17));
+    assert!({ (*outer.borrow()).pair.first.value } == 15);
+    assert!({ (*outer.borrow()).pair.second.value } == 16);
+    assert!({ (*outer.borrow()).last.value } == 17);
     object!(
         elided,
-        (p4_2_elements_from_initializer_clauses_Outer),
+        p4_2_elements_from_initializer_clauses_Outer,
         |elided| {
             {
                 p4_2_elements_from_initializer_clauses_S::constructor_1(
@@ -385,18 +385,18 @@ pub fn test_4() {
             );
         }
     );
-    assert!(({ (*elided.borrow()).pair.first.value } == 18));
-    assert!(({ (*elided.borrow()).last.value } == 20));
+    assert!({ (*elided.borrow()).pair.first.value } == 18);
+    assert!({ (*elided.borrow()).last.value } == 20);
     object!(
         holder,
         p4_2_elements_from_initializer_clauses_Holder::constructor_1(21)
     );
-    assert!(({ (*holder.borrow()).pair.first.value } == 21));
-    assert!(({ (*holder.borrow()).pair.second.value } == 22));
+    assert!({ (*holder.borrow()).pair.first.value } == 21);
+    assert!({ (*holder.borrow()).pair.second.value } == 22);
     let mut yes: bool = true;
     object!(
         chosen,
-        (p4_2_elements_from_initializer_clauses_Pair),
+        p4_2_elements_from_initializer_clauses_Pair,
         |chosen| if yes {
             {
                 p4_2_elements_from_initializer_clauses_S::constructor_1(
@@ -421,7 +421,7 @@ pub fn test_4() {
             };
         }
     );
-    assert!(({ (*chosen.borrow()).first.value } == 23));
+    assert!({ (*chosen.borrow()).first.value } == 23);
     let mut allocated: Ptr<p4_2_elements_from_initializer_clauses_Pair> = {
         let __p = Ptr::alloc(
             <p4_2_elements_from_initializer_clauses_Pair as ZeroInitialization>::zero_init(),
@@ -438,9 +438,9 @@ pub fn test_4() {
         };
         __p
     };
-    assert!((field!(field!(allocated, second), value).read() == 28));
+    assert!(field!(field!(allocated, second), value).read() == 28);
     allocated.delete();
-    assert!((copies_0.with(|rc| *rc.borrow()) == 0));
+    assert!(copies_0.with(|rc| *rc.borrow()) == 0);
 }
 thread_local!(
     pub static copies_5: Value<i32> = Rc::new(RefCell::new(0));
@@ -463,7 +463,7 @@ impl p4_2_array_elements_from_initializer_clauses_S {
         other: LvalueRef<Const<p4_2_array_elements_from_initializer_clauses_S>>,
     ) {
         let other = other.const_cast();
-        field!(this, value).write((field!(other, value).read() + 100));
+        field!(this, value).write(field!(other, value).read() + 100);
         (*copies_5.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
@@ -576,8 +576,8 @@ pub fn test_7() {
             2,
         );
     };
-    assert!(({ (*items.borrow())[(0) as usize].value } == 1));
-    assert!(({ (*items.borrow())[(1) as usize].value } == 2));
+    assert!({ (*items.borrow())[(0) as usize].value } == 1);
+    assert!({ (*items.borrow())[(1) as usize].value } == 2);
     let converted: Value<Box<[p4_2_array_elements_from_initializer_clauses_S]>> = Rc::new(
         RefCell::new((0..2).map(|_| ZeroInitialization::zero_init()).collect()),
     );
@@ -591,8 +591,8 @@ pub fn test_7() {
             4,
         );
     };
-    assert!(({ (*converted.borrow())[(0) as usize].value } == 3));
-    assert!(({ (*converted.borrow())[(1) as usize].value } == 4));
+    assert!({ (*converted.borrow())[(0) as usize].value } == 3);
+    assert!({ (*converted.borrow())[(1) as usize].value } == 4);
     let pairs: Value<Box<[p4_2_array_elements_from_initializer_clauses_Pair]>> = Rc::new(
         RefCell::new((0..2).map(|_| ZeroInitialization::zero_init()).collect()),
     );
@@ -618,8 +618,8 @@ pub fn test_7() {
             );
         };
     };
-    assert!(({ (*pairs.borrow())[(0) as usize].second.value } == 6));
-    assert!(({ (*pairs.borrow())[(1) as usize].first.value } == 7));
+    assert!({ (*pairs.borrow())[(0) as usize].second.value } == 6);
+    assert!({ (*pairs.borrow())[(1) as usize].first.value } == 7);
     let grid: Value<Box<[Box<[p4_2_array_elements_from_initializer_clauses_S]>]>> =
         Rc::new(RefCell::new(
             (0..2)
@@ -648,11 +648,11 @@ pub fn test_7() {
             );
         };
     };
-    assert!(({ (*grid.borrow())[(0) as usize][(1) as usize].value } == 10));
-    assert!(({ (*grid.borrow())[(1) as usize][(0) as usize].value } == 11));
+    assert!({ (*grid.borrow())[(0) as usize][(1) as usize].value } == 10);
+    assert!({ (*grid.borrow())[(1) as usize][(0) as usize].value } == 11);
     object!(
         holder,
-        (p4_2_array_elements_from_initializer_clauses_WithArray),
+        p4_2_array_elements_from_initializer_clauses_WithArray,
         |holder| {
             {
                 p4_2_array_elements_from_initializer_clauses_S::constructor_1(
@@ -666,12 +666,12 @@ pub fn test_7() {
             };
         }
     );
-    assert!((field!(array_elem!(holder.as_pointer(), items, 0), value).read() == 13));
-    assert!((field!(array_elem!(holder.as_pointer(), items, 1), value).read() == 14));
+    assert!(field!(array_elem!(holder.as_pointer(), items, 0), value).read() == 13);
+    assert!(field!(array_elem!(holder.as_pointer(), items, 1), value).read() == 14);
     {
         temporary!(__tmp_5: Value<Box<[ p4_2_array_elements_from_initializer_clauses_S ]> > = Rc::new(RefCell::new((0..2).map(|_| ZeroInitialization::zero_init()).collect())));
         assert!(
-            (({
+            ({
                 temporary!(__tmp_5, {
                     p4_2_array_elements_from_initializer_clauses_S::constructor_1(
                         __tmp_5.as_pointer().decay().offset(0),
@@ -683,10 +683,10 @@ pub fn test_7() {
                     );
                 });
                 second_of_6(__tmp_5.decay())
-            }) == 16)
+            }) == 16
         )
     };
-    assert!((copies_5.with(|rc| *rc.borrow()) == 0));
+    assert!(copies_5.with(|rc| *rc.borrow()) == 0);
 }
 thread_local!(
     pub static copies_8: Value<i32> = Rc::new(RefCell::new(0));
@@ -709,7 +709,7 @@ impl p5_2_remaining_elements_from_empty_list_S {
         other: LvalueRef<Const<p5_2_remaining_elements_from_empty_list_S>>,
     ) {
         let other = other.const_cast();
-        field!(this, value).write((field!(other, value).read() + 100));
+        field!(this, value).write(field!(other, value).read() + 100);
         (*copies_8.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
@@ -776,9 +776,9 @@ pub fn test_9() {
             );
         }
     };
-    assert!(({ (*filled.borrow())[(0) as usize].value } == 1));
-    assert!(({ (*filled.borrow())[(1) as usize].value } == 7));
-    assert!(({ (*filled.borrow())[(3) as usize].value } == 7));
+    assert!({ (*filled.borrow())[(0) as usize].value } == 1);
+    assert!({ (*filled.borrow())[(1) as usize].value } == 7);
+    assert!({ (*filled.borrow())[(3) as usize].value } == 7);
     let empty: Value<Box<[p5_2_remaining_elements_from_empty_list_S]>> = Rc::new(RefCell::new(
         (0..3).map(|_| ZeroInitialization::zero_init()).collect(),
     ));
@@ -790,11 +790,11 @@ pub fn test_9() {
             );
         }
     };
-    assert!(({ (*empty.borrow())[(0) as usize].value } == 7));
-    assert!(({ (*empty.borrow())[(2) as usize].value } == 7));
+    assert!({ (*empty.borrow())[(0) as usize].value } == 7);
+    assert!({ (*empty.borrow())[(2) as usize].value } == 7);
     object!(
         partial,
-        (p5_2_remaining_elements_from_empty_list_Pair),
+        p5_2_remaining_elements_from_empty_list_Pair,
         |partial| {
             p5_2_remaining_elements_from_empty_list_S::constructor_1(
                 field_ptr!(partial.clone(), first),
@@ -806,8 +806,8 @@ pub fn test_9() {
             );
         }
     );
-    assert!(({ (*partial.borrow()).first.value } == 2));
-    assert!(({ (*partial.borrow()).second.value } == 7));
+    assert!({ (*partial.borrow()).first.value } == 2);
+    assert!({ (*partial.borrow()).second.value } == 7);
     let pairs: Value<Box<[p5_2_remaining_elements_from_empty_list_Pair]>> = Rc::new(RefCell::new(
         (0..3).map(|_| ZeroInitialization::zero_init()).collect(),
     ));
@@ -835,18 +835,24 @@ pub fn test_9() {
             };
         }
     };
-    assert!(({ (*pairs.borrow())[(0) as usize].second.value } == 4));
-    assert!(({ (*pairs.borrow())[(2) as usize].first.value } == 7));
-    assert!((copies_8.with(|rc| *rc.borrow()) == 0));
+    assert!({ (*pairs.borrow())[(0) as usize].second.value } == 4);
+    assert!({ (*pairs.borrow())[(2) as usize].first.value } == 7);
+    assert!(copies_8.with(|rc| *rc.borrow()) == 0);
 }
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    ({ test_4() });
-    ({ test_7() });
-    ({ test_9() });
+    {
+        test_4()
+    };
+    {
+        test_7()
+    };
+    {
+        test_9()
+    };
     return 0;
 }
 pub fn __cpp2rust_init_globals() {

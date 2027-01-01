@@ -14,8 +14,8 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    object!(v, (CxxVector<u32>), |v| Constructor::construct((v), ()));
-    let mut bytes: *mut u16 = (((v).data()) as *mut u16);
+    object!(v, CxxVector<u32>, |v| Constructor::construct(v, ()));
+    let mut bytes: *mut u16 = ((v).data()) as *mut u16;
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

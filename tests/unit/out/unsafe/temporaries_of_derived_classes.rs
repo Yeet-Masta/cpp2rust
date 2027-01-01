@@ -46,7 +46,7 @@ impl B {
             let __p = __this;
             Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
         },
-        n: |__this, __a0| unsafe { B::n(LvalueRef::bind((__this.as_ptr() as *const B)), __a0) },
+        n: |__this, __a0| unsafe { B::n(LvalueRef::bind(__this.as_ptr() as *const B), __a0) },
     };
     pub unsafe fn n_virtual(this: LvalueRef<Const<B>>, __a0: *mut Vec<libc::c_char>) {
         let __f = (*(this.as_ptr() as *const B)).__vptr.get().n;
@@ -55,25 +55,25 @@ impl B {
 }
 impl B {
     unsafe fn delete_virtual(__p: *mut B) {
-        let __p = (__p as *mut B);
+        let __p = __p as *mut B;
         let __f = (*__p).__vptr.get().__delete;
         __f(__p);
     }
 }
 impl B {
     unsafe fn destroy_virtual(this: LvalueRef<B>) {
-        let __p = (this.as_ptr() as *mut B);
-        let __p = (__p as *mut B);
+        let __p = this.as_ptr() as *mut B;
+        let __p = __p as *mut B;
         let __f = (*__p).__vptr.get().__destroy;
         __f(__p);
     }
 }
 impl B {
     pub unsafe fn n(this: LvalueRef<Const<Self>>, __return: *mut Vec<libc::c_char>) {
-        let this = (this.as_ptr() as *const B);
+        let this = this.as_ptr() as *const B;
         __return.write(
             std::slice::from_raw_parts(
-                (c"B".as_ptr()),
+                c"B".as_ptr(),
                 (0..).take_while(|&i| *(c"B".as_ptr()).add(i) != 0).count() + 1,
             )
             .to_vec(),
@@ -81,7 +81,7 @@ impl B {
         return;
     }
     pub unsafe fn constructor_2(this: *mut Self, _a0: LvalueRef<Const<B>>) {
-        let _a0 = (_a0.as_ptr() as *const B);
+        let _a0 = _a0.as_ptr() as *const B;
         (&raw mut (*this).__vptr).write(VPtr::new(&B::__VTABLE_0));
         (&raw mut (*this).b).write((*_a0).b);
     }
@@ -93,7 +93,7 @@ impl B {
 impl Destructible for B {
     unsafe fn destroy(this: LvalueRef<Self>) {
         let _noexcept = ::libcc2rs::NoExcept::new();
-        let this = (this.as_ptr() as *mut B);
+        let this = this.as_ptr() as *mut B;
         (&raw mut (*this).__vptr).write(VPtr::new(&B::__VTABLE_0));
         {
             (*libcc2rs::cout_unsafe()).put_str(
@@ -118,7 +118,7 @@ impl D {
     const __VTABLE_0: B_VTable = B_VTable {
         __type: TypeInfo::of::<D>(c"1D"),
         __cast: |__this, __type| unsafe {
-            let __p = (derived_ptr!(__this, D, __base) as *mut D);
+            let __p = derived_ptr!(__this, D, __base) as *mut D;
             if __type == ::std::any::TypeId::of::<()>() {
                 return __p.cast();
             }
@@ -131,48 +131,46 @@ impl D {
             ::core::ptr::null_mut()
         },
         __delete: |__this| unsafe {
-            let __p = (derived_ptr!(__this, D, __base) as *mut D);
+            let __p = derived_ptr!(__this, D, __base) as *mut D;
             Destructible::destroy(ReferenceBinding::bind_lvalue(__p));
             ::std::mem::drop(Box::from_raw(__p));
         },
         __destroy: |__this| unsafe {
-            let __p = (derived_ptr!(__this, D, __base) as *mut D);
+            let __p = derived_ptr!(__this, D, __base) as *mut D;
             Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
         },
         n: |__this, __a0| unsafe {
             D::n(
-                LvalueRef::bind(
-                    (derived_ptr!((__this.as_ptr() as *const B), D, __base) as *const D),
-                ),
+                LvalueRef::bind(derived_ptr!(__this.as_ptr() as *const B, D, __base) as *const D),
                 __a0,
             )
         },
     };
     pub unsafe fn n_virtual(this: LvalueRef<Const<D>>, __a0: *mut Vec<libc::c_char>) {
         B::n_virtual(
-            LvalueRef::bind((base_ptr!((this.as_ptr() as *const D), __base) as *const B)),
+            LvalueRef::bind(base_ptr!(this.as_ptr() as *const D, __base) as *const B),
             __a0,
         )
     }
 }
 impl D {
     unsafe fn delete_virtual(__p: *mut D) {
-        let __p = (base_ptr!(__p, __base) as *mut B);
+        let __p = base_ptr!(__p, __base) as *mut B;
         let __f = (*__p).__vptr.get().__delete;
         __f(__p);
     }
 }
 impl D {
     unsafe fn destroy_virtual(this: LvalueRef<D>) {
-        let __p = (this.as_ptr() as *mut D);
-        let __p = (base_ptr!(__p, __base) as *mut B);
+        let __p = this.as_ptr() as *mut D;
+        let __p = base_ptr!(__p, __base) as *mut B;
         let __f = (*__p).__vptr.get().__destroy;
         __f(__p);
     }
 }
 impl D {
     pub unsafe fn constructor_1(this: *mut Self, s: ParameterObject<Vec<libc::c_char>>) {
-        let s = (s.as_ptr() as *mut Vec<libc::c_char>);
+        let s = s.as_ptr() as *mut Vec<libc::c_char>;
         B::constructor_1(&raw mut (*this).__base);
         let _unwind = ::libcc2rs::UnwindGuard::new({
             let this = this.clone();
@@ -191,18 +189,17 @@ impl D {
         (*this).__base.b = 2;
     }
     pub unsafe fn n(this: LvalueRef<Const<Self>>, __return: *mut Vec<libc::c_char>) {
-        let this = (this.as_ptr() as *const D);
+        let this = this.as_ptr() as *const D;
         __return.write({
             let mut __s =
-                ::std::slice::from_raw_parts((c"D".as_ptr()), libc::strlen((c"D".as_ptr())))
-                    .to_vec();
-            __s.extend_from_slice((&(*this).s));
+                ::std::slice::from_raw_parts(c"D".as_ptr(), libc::strlen(c"D".as_ptr())).to_vec();
+            __s.extend_from_slice(&(*this).s);
             __s
         });
         return;
     }
     pub unsafe fn constructor_3(this: *mut Self, _a0: LvalueRef<Const<D>>) {
-        let _a0 = (_a0.as_ptr() as *const D);
+        let _a0 = _a0.as_ptr() as *const D;
         B::constructor_2(&raw mut (*this).__base, LvalueRef::bind(&(*_a0).__base));
         let _unwind = ::libcc2rs::UnwindGuard::new({
             let this = this.clone();
@@ -223,7 +220,7 @@ impl D {
 impl Destructible for D {
     unsafe fn destroy(this: LvalueRef<Self>) {
         let _noexcept = ::libcc2rs::NoExcept::new();
-        let this = (this.as_ptr() as *mut D);
+        let this = this.as_ptr() as *mut D;
         (&raw mut (*this).__base.__vptr).write(VPtr::new(&D::__VTABLE_0));
         {
             (*libcc2rs::cout_unsafe()).put_str(
@@ -238,21 +235,21 @@ impl Destructible for D {
     }
 }
 pub unsafe fn f_1(__return: *mut Vec<libc::c_char>, b: LvalueRef<Const<B>>) {
-    let b = (b.as_ptr() as *const B);
+    let b = b.as_ptr() as *const B;
     B::n_virtual(LvalueRef::bind(&raw const (*b)), __return);
     return;
 }
 pub unsafe fn g_2(__return: *mut Vec<libc::c_char>, b: RvalueRef<B>) {
-    let b = (b.as_ptr() as *mut B);
+    let b = b.as_ptr() as *mut B;
     __return.write({
-        let mut __tmp2 = ({
+        let mut __tmp2 = {
             let mut __v: Vec<libc::c_char> = ZeroInitialization::zero_init();
             B::n_virtual(LvalueRef::bind(&raw const (*b)), &raw mut __v);
             __v
-        });
+        };
         __tmp2.pop();
         __tmp2.extend_from_slice(::std::slice::from_raw_parts(
-            (c"&&".as_ptr()),
+            c"&&".as_ptr(),
             (0..).position(|i| *(c"&&".as_ptr()).add(i) == 0).unwrap(),
         ));
         __tmp2.push(0);
@@ -267,7 +264,7 @@ pub unsafe fn mk_3(__return: *mut D) {
             __return,
             ParameterObject::bind(temporary!(
                 __tmp_0 = std::slice::from_raw_parts(
-                    (c"mk".as_ptr()),
+                    c"mk".as_ptr(),
                     (0..).take_while(|&i| *(c"mk".as_ptr()).add(i) != 0).count() + 1
                 )
                 .to_vec()
@@ -344,8 +341,8 @@ impl Default for Q {
     }
 }
 pub unsafe fn h_4(m: LvalueRef<Const<M>>) -> i32 {
-    let m = (m.as_ptr() as *const M);
-    return (((*m).m) + ((*(derived_ptr!(m, Q, __base_1) as *const Q)).q));
+    let m = m.as_ptr() as *const M;
+    return ((*m).m) + ((*(derived_ptr!(m, Q, __base_1) as *const Q)).q);
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -356,12 +353,12 @@ pub struct R {
     pub r: *const B,
 }
 pub unsafe fn dflt_5(__return: *mut Vec<libc::c_char>, b: LvalueRef<Const<B>>) {
-    let b = (b.as_ptr() as *const B);
+    let b = b.as_ptr() as *const B;
     B::n_virtual(LvalueRef::bind(&raw const (*b)), __return);
     return;
 }
 pub unsafe fn pass_6(b: LvalueRef<Const<B>>) -> LvalueRef<Const<B>> {
-    let b = (b.as_ptr() as *const B);
+    let b = b.as_ptr() as *const B;
     return LvalueRef::bind(b);
 }
 pub fn main() {
@@ -378,7 +375,7 @@ unsafe fn main_0() -> i32 {
         {
             {
                 (*libcc2rs::cout_unsafe()).put_str(&string_bytes(
-                    (&(*temporary!(
+                    &(*temporary!(
                         __tmp_1,
                         f_1(
                             &raw mut __tmp_1,
@@ -389,7 +386,7 @@ unsafe fn main_0() -> i32 {
                                         &raw mut __tmp_2,
                                         ParameterObject::bind(temporary!(
                                             __tmp_3 = std::slice::from_raw_parts(
-                                                (c"x".as_ptr()),
+                                                c"x".as_ptr(),
                                                 (0..)
                                                     .take_while(|&i| *(c"x".as_ptr()).add(i) != 0)
                                                     .count()
@@ -402,11 +399,11 @@ unsafe fn main_0() -> i32 {
                                 .__base
                             ),
                         )
-                    ))),
+                    )),
                 ));
             };
             {
-                (*libcc2rs::cout_unsafe()).put((' ' as libc::c_char));
+                (*libcc2rs::cout_unsafe()).put(' ' as libc::c_char);
             }
         }
     };
@@ -419,11 +416,11 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_11: D = ZeroInitialization::zero_init());
         temporary!(__tmp_10: Vec<libc::c_char> = ZeroInitialization::zero_init());
         {
-            match (({
-                match (({
+            match ({
+                match ({
                     {
                         (*libcc2rs::cout_unsafe()).put_str(&string_bytes(
-                            (&(*temporary!(
+                            &(*temporary!(
                                 __tmp_6,
                                 f_1(
                                     &raw mut __tmp_6,
@@ -431,18 +428,18 @@ unsafe fn main_0() -> i32 {
                                         &(*(temporary!(__tmp_7, mk_3(&raw mut __tmp_7,)))).__base
                                     ),
                                 )
-                            ))),
+                            )),
                         ));
                     };
                     {
-                        (*libcc2rs::cout_unsafe()).put((' ' as libc::c_char));
+                        (*libcc2rs::cout_unsafe()).put(' ' as libc::c_char);
                         &raw mut (*libcc2rs::cout_unsafe())
                     }
-                } as *mut Stream),)
+                } as *mut Stream,)
                 {
                     (__tmp_5,) => {
                         (*__tmp_5).put_str(&string_bytes(
-                            (&(*temporary!(
+                            &(*temporary!(
                                 __tmp_8,
                                 g_2(
                                     &raw mut __tmp_8,
@@ -451,19 +448,19 @@ unsafe fn main_0() -> i32 {
                                             .__base
                                     ),
                                 )
-                            ))),
+                            )),
                         ));
                     }
                 };
                 {
-                    (*libcc2rs::cout_unsafe()).put((' ' as libc::c_char));
+                    (*libcc2rs::cout_unsafe()).put(' ' as libc::c_char);
                     &raw mut (*libcc2rs::cout_unsafe())
                 }
-            } as *mut Stream),)
+            } as *mut Stream,)
             {
                 (__tmp_4,) => {
                     (*__tmp_4).put_str(&string_bytes(
-                        (&(*temporary!(
+                        &(*temporary!(
                             __tmp_10,
                             dflt_5(
                                 &raw mut __tmp_10,
@@ -474,7 +471,7 @@ unsafe fn main_0() -> i32 {
                                             &raw mut __tmp_11,
                                             ParameterObject::bind(temporary!(
                                                 __tmp_12 = std::slice::from_raw_parts(
-                                                    (c"def".as_ptr()),
+                                                    c"def".as_ptr(),
                                                     (0..)
                                                         .take_while(
                                                             |&i| *(c"def".as_ptr()).add(i) != 0
@@ -489,12 +486,12 @@ unsafe fn main_0() -> i32 {
                                     .__base
                                 ),
                             )
-                        ))),
+                        )),
                     ));
                 }
             };
             {
-                (*libcc2rs::cout_unsafe()).put(('\n' as libc::c_char));
+                (*libcc2rs::cout_unsafe()).put('\n' as libc::c_char);
             }
         }
     };
@@ -507,7 +504,7 @@ unsafe fn main_0() -> i32 {
                 &raw mut __tmp_13,
                 ParameterObject::bind(temporary!(
                     __tmp_14 = std::slice::from_raw_parts(
-                        (c"life".as_ptr()),
+                        c"life".as_ptr(),
                         (0..)
                             .take_while(|&i| *(c"life".as_ptr()).add(i) != 0)
                             .count()
@@ -525,18 +522,18 @@ unsafe fn main_0() -> i32 {
             {
                 {
                     (*libcc2rs::cout_unsafe()).put_str(&string_bytes(
-                        (&(*temporary!(
+                        &(*temporary!(
                             __tmp_15,
                             B::n_virtual(LvalueRef::bind(&raw const (*b)), &raw mut __tmp_15,)
-                        ))),
+                        )),
                     ));
                 };
                 {
-                    (*libcc2rs::cout_unsafe()).put(((*b).b));
+                    (*libcc2rs::cout_unsafe()).put((*b).b);
                 }
             };
             {
-                (*libcc2rs::cout_unsafe()).put(('\n' as libc::c_char));
+                (*libcc2rs::cout_unsafe()).put('\n' as libc::c_char);
             }
         }
     };
@@ -547,14 +544,14 @@ unsafe fn main_0() -> i32 {
         {
             {
                 (*libcc2rs::cout_unsafe()).put_str(&string_bytes(
-                    (&(*temporary!(
+                    &(*temporary!(
                         __tmp_17,
                         B::n_virtual(LvalueRef::bind(&raw const (*c)), &raw mut __tmp_17,)
-                    ))),
+                    )),
                 ));
             };
             {
-                (*libcc2rs::cout_unsafe()).put(('\n' as libc::c_char));
+                (*libcc2rs::cout_unsafe()).put('\n' as libc::c_char);
             }
         }
     };
@@ -563,39 +560,34 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_22: Q = ZeroInitialization::zero_init());
         temporary!(__tmp_23: Q = ZeroInitialization::zero_init());
         {
-            match ((match (({
+            match (match ({
                 let mut __tmp_20 = {
                     h_4(LvalueRef::bind(
                         &(*(temporary!(__tmp_21 = <Q>::default()))).__base_1,
                     ))
                 };
                 {
-                    (*libcc2rs::cout_unsafe()).put((__tmp_20));
+                    (*libcc2rs::cout_unsafe()).put(__tmp_20);
                     &raw mut (*libcc2rs::cout_unsafe())
                 }
-            } as *mut Stream),)
+            } as *mut Stream,)
             {
                 (__tmp_19,) => {
-                    (*__tmp_19).put(
-                        (h_4(LvalueRef::bind(
-                            &(*(temporary!(__tmp_22, Q::constructor_2(&raw mut __tmp_22, 9))))
-                                .__base_1,
-                        ))),
-                    );
+                    (*__tmp_19).put(h_4(LvalueRef::bind(
+                        &(*(temporary!(__tmp_22, Q::constructor_2(&raw mut __tmp_22, 9)))).__base_1,
+                    )));
                     &raw mut (*__tmp_19)
                 }
-            } as *mut Stream),)
+            } as *mut Stream,)
             {
                 (__tmp_18,) => {
-                    (*__tmp_18).put(
-                        (h_4(LvalueRef::bind(
-                            &(*(temporary!(__tmp_23 = <Q>::default()))).__base_1,
-                        ))),
-                    );
+                    (*__tmp_18).put(h_4(LvalueRef::bind(
+                        &(*(temporary!(__tmp_23 = <Q>::default()))).__base_1,
+                    )));
                 }
             };
             {
-                (*libcc2rs::cout_unsafe()).put(('\n' as libc::c_char));
+                (*libcc2rs::cout_unsafe()).put('\n' as libc::c_char);
             }
         }
     };
@@ -610,7 +602,7 @@ unsafe fn main_0() -> i32 {
                         &raw mut __tmp_24,
                         ParameterObject::bind(temporary!(
                             __tmp_25 = std::slice::from_raw_parts(
-                                (c"agg".as_ptr()),
+                                c"agg".as_ptr(),
                                 (0..)
                                     .take_while(|&i| *(c"agg".as_ptr()).add(i) != 0)
                                     .count()
@@ -628,10 +620,10 @@ unsafe fn main_0() -> i32 {
             {
                 {
                     (*libcc2rs::cout_unsafe()).put_str(&string_bytes(
-                        (&(*temporary!(
+                        &(*temporary!(
                             __tmp_26,
                             B::n_virtual(LvalueRef::bind(&raw const (*r.r)), &raw mut __tmp_26,)
-                        ))),
+                        )),
                     ));
                 };
                 {
@@ -650,7 +642,7 @@ unsafe fn main_0() -> i32 {
         {
             {
                 (*libcc2rs::cout_unsafe()).put_str(&string_bytes(
-                    (&(*temporary!(
+                    &(*temporary!(
                         __tmp_27,
                         B::n_virtual(
                             LvalueRef::bind(
@@ -661,7 +653,7 @@ unsafe fn main_0() -> i32 {
                                             &raw mut __tmp_28,
                                             ParameterObject::bind(temporary!(
                                                 __tmp_29 = std::slice::from_raw_parts(
-                                                    (c"p".as_ptr()),
+                                                    c"p".as_ptr(),
                                                     (0..)
                                                         .take_while(
                                                             |&i| *(c"p".as_ptr()).add(i) != 0
@@ -680,11 +672,11 @@ unsafe fn main_0() -> i32 {
                             ),
                             &raw mut __tmp_27,
                         )
-                    ))),
+                    )),
                 ));
             };
             {
-                (*libcc2rs::cout_unsafe()).put(('\n' as libc::c_char));
+                (*libcc2rs::cout_unsafe()).put('\n' as libc::c_char);
             }
         }
     };
@@ -698,7 +690,7 @@ unsafe fn main_0() -> i32 {
                         __p,
                         ParameterObject::bind(temporary!(
                             __tmp_30 = std::slice::from_raw_parts(
-                                (c"t".as_ptr()),
+                                c"t".as_ptr(),
                                 (0..).take_while(|&i| *(c"t".as_ptr()).add(i) != 0).count() + 1
                             )
                             .to_vec()
@@ -710,7 +702,7 @@ unsafe fn main_0() -> i32 {
             "D",
             [
                 ("1D", |__p| Box::new(__p)),
-                ("1B", |__p| Box::new((base_ptr!(__p, __base) as *mut B))),
+                ("1B", |__p| Box::new(base_ptr!(__p, __base) as *mut B)),
             ],
         );
         ::libcc2rs::Flow::Next
@@ -724,17 +716,17 @@ unsafe fn main_0() -> i32 {
                     {
                         {
                             (*libcc2rs::cout_unsafe()).put_str(&string_bytes(
-                                (&(*temporary!(
+                                &(*temporary!(
                                     __tmp_31,
                                     B::n_virtual(
                                         LvalueRef::bind(&raw const (*e)),
                                         &raw mut __tmp_31,
                                     )
-                                ))),
+                                )),
                             ));
                         };
                         {
-                            (*libcc2rs::cout_unsafe()).put(('\n' as libc::c_char));
+                            (*libcc2rs::cout_unsafe()).put('\n' as libc::c_char);
                         }
                     }
                 };
@@ -749,10 +741,10 @@ unsafe fn main_0() -> i32 {
     {
         {
             let mut __tmp_33 = { h_4(LvalueRef::bind(m)) };
-            (*libcc2rs::cout_unsafe()).put((__tmp_33));
+            (*libcc2rs::cout_unsafe()).put(__tmp_33);
         };
         {
-            (*libcc2rs::cout_unsafe()).put(('\n' as libc::c_char));
+            (*libcc2rs::cout_unsafe()).put('\n' as libc::c_char);
         }
     };
     st_7_guard.init_unsafe(|| unsafe {
@@ -767,7 +759,7 @@ unsafe fn main_0() -> i32 {
                             &raw mut __v,
                             ParameterObject::bind(temporary!(
                                 __tmp_35 = std::slice::from_raw_parts(
-                                    (c"st".as_ptr()),
+                                    c"st".as_ptr(),
                                     (0..).take_while(|&i| *(c"st".as_ptr()).add(i) != 0).count()
                                         + 1
                                 )
@@ -792,7 +784,7 @@ unsafe fn main_0() -> i32 {
         {
             {
                 (*libcc2rs::cout_unsafe()).put_str(&string_bytes(
-                    (&(*temporary!(
+                    &(*temporary!(
                         __tmp_36,
                         B::n_virtual(
                             LvalueRef::bind(
@@ -800,18 +792,18 @@ unsafe fn main_0() -> i32 {
                             ),
                             &raw mut __tmp_36,
                         )
-                    ))),
+                    )),
                 ));
             };
             {
-                (*libcc2rs::cout_unsafe()).put(('\n' as libc::c_char));
+                (*libcc2rs::cout_unsafe()).put('\n' as libc::c_char);
             }
         }
     };
     let mut l: FnPtr<fn(*mut Vec<libc::c_char>, LvalueRef<Const<B>>)> =
         FnPtr::<fn(*mut Vec<libc::c_char>, LvalueRef<Const<B>>)>::new(
             |__return: *mut Vec<libc::c_char>, b: LvalueRef<Const<B>>| unsafe {
-                let b = (b.as_ptr() as *const B);
+                let b = b.as_ptr() as *const B;
                 B::n_virtual(LvalueRef::bind(&raw const (*b)), __return);
                 return;
             },
@@ -823,7 +815,7 @@ unsafe fn main_0() -> i32 {
         {
             {
                 (*libcc2rs::cout_unsafe()).put_str(&string_bytes(
-                    (&(*temporary!(
+                    &(*temporary!(
                         __tmp_37,
                         l.call(
                             &raw mut __tmp_37,
@@ -834,7 +826,7 @@ unsafe fn main_0() -> i32 {
                                         &raw mut __tmp_38,
                                         ParameterObject::bind(temporary!(
                                             __tmp_39 = std::slice::from_raw_parts(
-                                                (c"lam".as_ptr()),
+                                                c"lam".as_ptr(),
                                                 (0..)
                                                     .take_while(|&i| *(c"lam".as_ptr()).add(i) != 0)
                                                     .count()
@@ -847,11 +839,11 @@ unsafe fn main_0() -> i32 {
                                 .__base
                             ),
                         )
-                    ))),
+                    )),
                 ));
             };
             {
-                (*libcc2rs::cout_unsafe()).put(('\n' as libc::c_char));
+                (*libcc2rs::cout_unsafe()).put('\n' as libc::c_char);
             }
         }
     };

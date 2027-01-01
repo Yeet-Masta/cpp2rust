@@ -20,7 +20,7 @@ fn main_0() -> i32 {
         Ptr::<i8>::from_string_literal(b"str"),
         Ptr::<i8>::from_string_literal(b"other")
     );
-    printf!(b"%g %g\n", (d).sqrt(), (((9_f32).sqrt()) as f64));
+    printf!(b"%g %g\n", (d).sqrt(), ((9_f32).sqrt()) as f64);
     let mut a: i32 = 1;
     let mut b: i32 = 2;
     a = 7;

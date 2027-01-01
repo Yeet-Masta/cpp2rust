@@ -40,54 +40,60 @@ impl Holder {
     pub fn constructor_3(this: Ptr<Self>, _a0: RvalueRef<Holder>) {
         let _a0 = _a0.as_pointer();
         CxxVector::construct(
-            (field_ptr!(this, items)),
+            field_ptr!(this, items),
             ((field_ptr!(_a0, items)).bind_rvalue(),),
         );
     }
     pub fn constructor_1(this: Ptr<Self>) {
-        CxxVector::construct((field_ptr!(this, items)), ());
+        CxxVector::construct(field_ptr!(this, items), ());
     }
 }
 pub fn test_1() {
     destroyed_0.with(|rc| *rc.borrow_mut() = 0);
     {
-        object!(mut v, (CxxVector<Counted>), |v| CxxVector::construct(
-            (v),
-            ((3_usize),)
+        object!(mut v, CxxVector<Counted>, |v| CxxVector::construct(
+            v,
+            (3_usize,)
         ));
-        assert!((destroyed_0.with(|rc| *rc.borrow()) == 0));
+        assert!(destroyed_0.with(|rc| *rc.borrow()) == 0);
     }
-    assert!((destroyed_0.with(|rc| *rc.borrow()) == 3));
+    assert!(destroyed_0.with(|rc| *rc.borrow()) == 3);
 }
 pub fn test_2() {
     {
-        object!(h, (Holder), |h| {
-            CxxVector::construct((field_ptr!(h.clone(), items)), ((2_usize),));
+        object!(h, Holder, |h| {
+            CxxVector::construct(field_ptr!(h.clone(), items), (2_usize,));
         });
         destroyed_0.with(|rc| *rc.borrow_mut() = 0);
     }
-    assert!((destroyed_0.with(|rc| *rc.borrow()) == 2));
+    assert!(destroyed_0.with(|rc| *rc.borrow()) == 2);
 }
 pub fn test_3() {
     destroyed_0.with(|rc| *rc.borrow_mut() = 0);
     let mut p: Ptr<CxxVector<Counted>> = {
         let __p = Ptr::alloc(<CxxVector<Counted> as ZeroInitialization>::zero_init());
-        CxxVector::construct((__p.clone()), ((4_usize),));
+        CxxVector::construct(__p.clone(), (4_usize,));
         __p
     };
-    assert!((destroyed_0.with(|rc| *rc.borrow()) == 0));
+    assert!(destroyed_0.with(|rc| *rc.borrow()) == 0);
     Destructible::destroy(ReferenceBinding::bind_lvalue((p).clone()));
-    assert!((destroyed_0.with(|rc| *rc.borrow()) == 4));
-    libcc2rs::c_free(((p).to_any()));
+    assert!(destroyed_0.with(|rc| *rc.borrow()) == 4);
+    libcc2rs::c_free((p).to_any());
 }
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    ({ test_1() });
-    ({ test_2() });
-    ({ test_3() });
+    {
+        test_1()
+    };
+    {
+        test_2()
+    };
+    {
+        test_3()
+    };
     return 0;
 }
 impl Constructor<(LvalueRef<Const<Self>>,)> for Counted {

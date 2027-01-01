@@ -18,8 +18,8 @@ pub struct Self_ {
 }
 impl Self_ {
     pub unsafe fn get(this: LvalueRef<Const<Self>>) -> i32 {
-        let this = (this.as_ptr() as *const Self_);
-        return if ((((*this).p).cast_const()) == (this)) {
+        let this = this.as_ptr() as *const Self_;
+        return if (((*this).p).cast_const()) == (this) {
             (*this).v
         } else {
             -1_i32
@@ -91,12 +91,12 @@ pub static mut b_2: libcc2rs::LazyStatic<Loop> =
 unsafe fn __init_b_2() {
     {
         (&raw mut (*(&raw mut (*libcc2rs::LazyStatic::get(&raw mut b_2)))).next)
-            .write((&raw mut (*libcc2rs::LazyStatic::get(&raw mut a_3)) as *mut Loop));
+            .write(&raw mut (*libcc2rs::LazyStatic::get(&raw mut a_3)) as *mut Loop);
         (&raw mut (*(&raw mut (*libcc2rs::LazyStatic::get(&raw mut b_2)))).v).write(2);
     };
 }
 pub static mut self_4: libcc2rs::LazyStatic<i32> = libcc2rs::LazyStatic::new(|| unsafe {
-    (((::std::mem::size_of::<i32>() as usize).wrapping_add(1_usize)) as i32)
+    ((::std::mem::size_of::<i32>() as usize).wrapping_add(1_usize)) as i32
 });
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -111,15 +111,15 @@ pub static mut si_5: libcc2rs::LazyStatic<SI> =
 unsafe fn __init_si_5() {
     {
         (&raw mut (*(&raw mut (*libcc2rs::LazyStatic::get(&raw mut si_5)))).me)
-            .write((&raw mut (*libcc2rs::LazyStatic::get(&raw mut si_5)) as *mut SI));
+            .write(&raw mut (*libcc2rs::LazyStatic::get(&raw mut si_5)) as *mut SI);
     };
 }
 pub static mut vp_6: libcc2rs::LazyStatic<*mut ::libc::c_void> =
     libcc2rs::LazyStatic::new(|| unsafe { unsafe { <*mut ::libc::c_void>::zero_init() } });
 unsafe fn __init_vp_6() {
     (&raw mut (*libcc2rs::LazyStatic::get(&raw mut vp_6))).write(
-        ((&raw mut (*libcc2rs::LazyStatic::get(&raw mut vp_6)) as *mut *mut ::libc::c_void)
-            as *mut ::libc::c_void),
+        (&raw mut (*libcc2rs::LazyStatic::get(&raw mut vp_6)) as *mut *mut ::libc::c_void)
+            as *mut ::libc::c_void,
     );
 }
 pub fn main() {
@@ -131,32 +131,32 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     libc::printf(
         c"%d %d %d %d %d %d\n".as_ptr() as *const libc::c_char,
-        (Self_::get(LvalueRef::bind(
+        Self_::get(LvalueRef::bind(
             &raw const (*(*libcc2rs::LazyStatic::get(&raw mut ext_0))),
-        ))),
-        (Self_::get(LvalueRef::bind(
+        )),
+        Self_::get(LvalueRef::bind(
             &raw const (*(*libcc2rs::LazyStatic::get(&raw mut h_1)).r),
-        ))),
-        ((*(*libcc2rs::LazyStatic::get(&raw mut a_3)).next).v),
-        ((*(*libcc2rs::LazyStatic::get(&raw mut b_2)).next).v),
-        (*libcc2rs::LazyStatic::get(&raw mut self_4)),
-        ((((*libcc2rs::LazyStatic::get(&raw mut si_5)).me)
-            == (&raw mut (*libcc2rs::LazyStatic::get(&raw mut si_5)) as *mut SI)) as i32),
+        )),
+        (*(*libcc2rs::LazyStatic::get(&raw mut a_3)).next).v,
+        (*(*libcc2rs::LazyStatic::get(&raw mut b_2)).next).v,
+        *libcc2rs::LazyStatic::get(&raw mut self_4),
+        (((*libcc2rs::LazyStatic::get(&raw mut si_5)).me)
+            == (&raw mut (*libcc2rs::LazyStatic::get(&raw mut si_5)) as *mut SI)) as i32,
     );
     libc::printf(
         c"%d\n".as_ptr() as *const libc::c_char,
-        (((*libcc2rs::LazyStatic::get(&raw mut vp_6))
+        ((*libcc2rs::LazyStatic::get(&raw mut vp_6))
             == ((&raw mut (*libcc2rs::LazyStatic::get(&raw mut vp_6)) as *mut *mut ::libc::c_void)
-                as *mut ::libc::c_void)) as i32),
+                as *mut ::libc::c_void)) as i32,
     );
     libc::printf(
         c"%zu\n".as_ptr() as *const libc::c_char,
-        (::std::mem::offset_of!(CD, d)),
+        ::std::mem::offset_of!(CD, d),
     );
     libc::printf(
         c"%d\n".as_ptr() as *const libc::c_char,
-        ((((*libcc2rs::LazyStatic::get(&raw mut lsi_7)).me)
-            == (&raw mut (*libcc2rs::LazyStatic::get(&raw mut lsi_7)) as *mut SI)) as i32),
+        (((*libcc2rs::LazyStatic::get(&raw mut lsi_7)).me)
+            == (&raw mut (*libcc2rs::LazyStatic::get(&raw mut lsi_7)) as *mut SI)) as i32,
     );
     return 0;
 }
@@ -165,7 +165,7 @@ static mut lsi_7: libcc2rs::LazyStatic<SI> =
 unsafe fn __init_lsi_7() {
     {
         (&raw mut (*(&raw mut (*libcc2rs::LazyStatic::get(&raw mut lsi_7)))).me)
-            .write((&raw mut (*libcc2rs::LazyStatic::get(&raw mut lsi_7)) as *mut SI));
+            .write(&raw mut (*libcc2rs::LazyStatic::get(&raw mut lsi_7)) as *mut SI);
     };
 }
 pub unsafe fn __cpp2rust_init_globals() {

@@ -14,9 +14,9 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let mut x: i32 = (({ foo_0() }) + 1);
-    let mut y: i32 = ({ foo_0() });
-    assert!(((x + y) == 1));
+    let mut x: i32 = ({ foo_0() }) + 1;
+    let mut y: i32 = { foo_0() };
+    assert!((x + y) == 1);
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

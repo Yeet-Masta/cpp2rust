@@ -94,23 +94,23 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     let mut d: Ptr<Declared> = Ptr::<Declared>::null();
-    assert!(((d).is_null()));
+    assert!((d).is_null());
     let mut s: S = <S>::default();
-    assert!((s.a == 11));
-    assert!(((s.b as i32) == (true as i32)));
+    assert!(s.a == 11);
+    assert!((s.b as i32) == (true as i32));
     let mut h: Ptr<Holder> = Ptr::alloc_array(
         (0..1_usize)
             .map(|_| <Holder>::default())
             .collect::<Box<[Holder]>>(),
     );
-    assert!((field!(array_elem!(h.offset((0) as isize), items, 1), a).read() == 11));
+    assert!(field!(array_elem!(h.offset((0) as isize), items, 1), a).read() == 11);
     h.delete();
     let mut fs: Ptr<FromStatic> = Ptr::alloc_array(
         (0..2_usize)
             .map(|_| <FromStatic>::default())
             .collect::<Box<[FromStatic]>>(),
     );
-    assert!((field!(elem!(fs, 1), v).read() == 3));
+    assert!(field!(elem!(fs, 1), v).read() == 3);
     fs.delete();
     return 0;
 }

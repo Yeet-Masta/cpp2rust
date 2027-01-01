@@ -41,30 +41,30 @@ fn main_0() -> i32 {
         },
         name: i8::array_from_literal(b"parser\0\0"),
     }));
-    let mut text: Ptr<i8> = libcc2rs::c_malloc((8_usize)).reinterpret_cast::<i8>();
+    let mut text: Ptr<i8> = libcc2rs::c_malloc(8_usize).reinterpret_cast::<i8>();
     {
         let mut __s = (Ptr::<i8>::from_string_literal(b"create")).to_c_u8_bytes();
         __s.push(0);
         (text).write_c_bytes(&__s);
-        ((text).clone())
+        (text).clone()
     };
     (*p.borrow_mut()).last.text = (text).clone();
     (*p.borrow_mut()).last.length = 6;
-    libcc2rs::c_free(((text).to_any()));
+    libcc2rs::c_free((text).to_any());
     let saved: Value<Box<[i8]>> =
         Rc::new(RefCell::new((0..16).map(|_| 0_i8).collect::<Box<[i8]>>()));
     {
         let mut __tmp_0 = { (saved.decay()).to_any() };
         (__tmp_0).memcpy(
             &((field_ptr!(p.as_pointer(), last)).to_any()),
-            (::std::mem::size_of::<[i8; 16]>()),
+            ::std::mem::size_of::<[i8; 16]>(),
         );
-        ((__tmp_0).clone())
+        (__tmp_0).clone()
     };
     {
         let mut __tmp_1 = { (field_ptr!(p.as_pointer(), last)).to_any() };
-        (__tmp_1).memset((0) as u8, (16usize));
-        ((__tmp_1).clone())
+        (__tmp_1).memset((0) as u8, 16usize);
+        (__tmp_1).clone()
     };
     (*p.borrow_mut()).last.text = Ptr::<i8>::from_string_literal(b"nested");
     printf!(b"%s %d\n", { (*p.borrow()).last.text.clone() }, {
@@ -74,9 +74,9 @@ fn main_0() -> i32 {
         let mut __tmp_2 = { (field_ptr!(p.as_pointer(), last)).to_any() };
         (__tmp_2).memcpy(
             &((saved.decay()).to_any()),
-            (::std::mem::size_of::<[i8; 16]>()),
+            ::std::mem::size_of::<[i8; 16]>(),
         );
-        ((__tmp_2).clone())
+        (__tmp_2).clone()
     };
     printf!(
         b"%d %s\n",
@@ -96,9 +96,9 @@ fn main_0() -> i32 {
                 .reinterpret_cast::<i8>()
                 .offset((24_usize) as isize))
             .to_any()),
-            (8_usize),
+            8_usize,
         );
-        ((__tmp_3).clone())
+        (__tmp_3).clone()
     };
     printf!(b"%s\n", array_field_ptr!(copy.as_pointer(), name));
     return 0;

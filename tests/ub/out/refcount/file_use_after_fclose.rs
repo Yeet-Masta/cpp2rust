@@ -18,15 +18,15 @@ fn main_0() -> i32 {
         Some(__f) => Ptr::alloc(__f),
         None => Ptr::null(),
     };
-    assert!((!(fp).is_null()));
-    libcc2rs::c_fclose(((fp).clone()));
-    return if ({
+    assert!(!(fp).is_null());
+    libcc2rs::c_fclose((fp).clone());
+    return if {
         let __c = ('x' as i32) as u8;
         match (fp).write_stream(&[__c]) {
             1 => __c as i32,
             _ => -1,
         }
-    } == ('x' as i32))
+    } == ('x' as i32)
     {
         1
     } else {

@@ -118,24 +118,34 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    ({ LifetimeTracked::use_(LvalueRef::bind(member_4.with(|v| v.as_pointer()))) });
-    ({ b_use_int_6() });
-    ({ b_use_long_7() });
-    assert!(({ (*member_4.with(Value::clone).borrow()).uses } == 2));
-    assert!(({ (*member_5.with(Value::clone).borrow()).uses } == 1));
-    assert!(((member_4.with(|v| v.as_pointer())) == ({ b_int_address_8() })));
-    assert!((ctorCount_0.with(|rc| *rc.borrow()) == 2));
-    assert!((copyCount_1.with(|rc| *rc.borrow()) == 0));
+    {
+        LifetimeTracked::use_(LvalueRef::bind(member_4.with(|v| v.as_pointer())))
+    };
+    {
+        b_use_int_6()
+    };
+    {
+        b_use_long_7()
+    };
+    assert!({ (*member_4.with(Value::clone).borrow()).uses } == 2);
+    assert!({ (*member_5.with(Value::clone).borrow()).uses } == 1);
+    assert!((member_4.with(|v| v.as_pointer())) == ({ b_int_address_8() }));
+    assert!(ctorCount_0.with(|rc| *rc.borrow()) == 2);
+    assert!(copyCount_1.with(|rc| *rc.borrow()) == 0);
     return 0;
 }
 pub fn b_use_int_6() {
-    ({ LifetimeTracked::use_(LvalueRef::bind(member_4.with(|v| v.as_pointer()))) });
+    {
+        LifetimeTracked::use_(LvalueRef::bind(member_4.with(|v| v.as_pointer())))
+    };
 }
 pub fn b_use_long_7() {
-    ({ LifetimeTracked::use_(LvalueRef::bind(member_5.with(|v| v.as_pointer()))) });
+    {
+        LifetimeTracked::use_(LvalueRef::bind(member_5.with(|v| v.as_pointer())))
+    };
 }
 pub fn b_int_address_8() -> Ptr<LifetimeTracked> {
-    return (member_4.with(|v| v.as_pointer()));
+    return member_4.with(|v| v.as_pointer());
 }
 pub fn __cpp2rust_init_globals() {
     let _ = ctorCount_0.with(|_| ());

@@ -78,22 +78,22 @@ fn main_0() -> i32 {
     let ex: Value<Outer> = <Value<Outer>>::default();
     {
         let mut __tmp_0 = { (ex.as_pointer()).to_any() };
-        (__tmp_0).memset((0) as u8, (144usize));
-        ((__tmp_0).clone())
+        (__tmp_0).memset((0) as u8, 144usize);
+        (__tmp_0).clone()
     };
     (*ex.borrow_mut()).kind = 2;
     (*ex.borrow_mut()).level = 1;
     (*ex.borrow_mut()).variant = 6;
-    (*ex.borrow_mut()).len = (16usize as u32);
+    (*ex.borrow_mut()).len = 16usize as u32;
     field!(anon_1::h(field_ptr!(ex.as_pointer(), body)), code).write(2_u16);
-    array_elem!(anon_1::h(field_ptr!(ex.as_pointer(), body)), pad, 0).write((('X' as i32) as i8));
-    assert!(((field!(anon_1::h(field_ptr!(ex.as_pointer(), body)), code).read() as i32) == 2));
+    array_elem!(anon_1::h(field_ptr!(ex.as_pointer(), body)), pad, 0).write(('X' as i32) as i8);
+    assert!((field!(anon_1::h(field_ptr!(ex.as_pointer(), body)), code).read() as i32) == 2);
     assert!(
-        (((array_elem!(anon_1::h(field_ptr!(ex.as_pointer(), body)), pad, 0).read()) as i32)
-            == ('X' as i32))
+        ((array_elem!(anon_1::h(field_ptr!(ex.as_pointer(), body)), pad, 0).read()) as i32)
+            == ('X' as i32)
     );
     assert!(
-        ((field!(
+        (field!(
             anon_0::h(field_ptr!(
                 anon_1::nested(field_ptr!(ex.as_pointer(), body)),
                 view
@@ -101,7 +101,7 @@ fn main_0() -> i32 {
             code
         )
         .read() as i32)
-            == 2)
+            == 2
     );
     return 0;
 }

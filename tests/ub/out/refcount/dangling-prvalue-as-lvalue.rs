@@ -15,10 +15,10 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    object!(mut v, (CxxVector<i32>), |v| CxxVector::construct(
-        (v),
+    object!(mut v, CxxVector<i32>, |v| CxxVector::construct(
+        v,
         (((Rc::new(RefCell::new(CxxInitializerList::new(
-            ((Rc::new(RefCell::new(Box::<[_]>::from([1, 2,])))).decay()),
+            (Rc::new(RefCell::new(Box::<[_]>::from([1, 2,])))).decay(),
             2
         ))))
         .as_pointer())
@@ -36,7 +36,7 @@ fn main_0() -> i32 {
         })
         .const_cast()
     };
-    CxxVector::clear((&mut v));
-    return (b.read());
+    CxxVector::clear(&mut v);
+    return b.read();
 }
 pub fn __cpp2rust_init_globals() {}

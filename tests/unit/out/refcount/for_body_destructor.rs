@@ -19,7 +19,7 @@ pub struct Guard {
 impl Guard {
     pub fn to_bool(this: LvalueRef<Const<Self>>) -> bool {
         let this = this.const_cast();
-        return (field!(this, digit).read() != 0);
+        return field!(this, digit).read() != 0;
     }
 }
 impl Destructible for Guard {
@@ -43,13 +43,13 @@ fn main_0() -> i32 {
     printf!(b"normal/continue: ");
     {
         let i: Value<i32> = Rc::new(RefCell::new(0));
-        'loop_: while ((*i.borrow()) < 2) {
+        'loop_: while (*i.borrow()) < 2 {
             'for_body: {
                 let first: Value<Guard> = Rc::new(RefCell::new(Guard { digit: 1 }));
                 let _dtor_first = DestroyGuard::new(&first);
                 let second: Value<Guard> = Rc::new(RefCell::new(Guard { digit: 2 }));
                 let _dtor_second = DestroyGuard::new(&second);
-                if ((*i.borrow()) == 0) {
+                if (*i.borrow()) == 0 {
                     break 'for_body;
                 }
             }
@@ -59,7 +59,7 @@ fn main_0() -> i32 {
     printf!(b"\nbreak: ");
     {
         let i: Value<i32> = Rc::new(RefCell::new(0));
-        'loop_: while ((*i.borrow()) < 2) {
+        'loop_: while (*i.borrow()) < 2 {
             'for_body: {
                 let g: Value<Guard> = Rc::new(RefCell::new(Guard { digit: 3 }));
                 let _dtor_g = DestroyGuard::new(&g);
@@ -71,17 +71,17 @@ fn main_0() -> i32 {
     printf!(b"\nnested for: ");
     {
         let i: Value<i32> = Rc::new(RefCell::new(0));
-        'loop_: while ((*i.borrow()) < 1) {
+        'loop_: while (*i.borrow()) < 1 {
             'for_body: {
                 let outer: Value<Guard> = Rc::new(RefCell::new(Guard { digit: 4 }));
                 let _dtor_outer = DestroyGuard::new(&outer);
                 {
                     let j: Value<i32> = Rc::new(RefCell::new(0));
-                    'loop_: while ((*j.borrow()) < 2) {
+                    'loop_: while (*j.borrow()) < 2 {
                         'for_body: {
                             let inner: Value<Guard> = Rc::new(RefCell::new(Guard { digit: 5 }));
                             let _dtor_inner = DestroyGuard::new(&inner);
-                            if ((*j.borrow()) == 0) {
+                            if (*j.borrow()) == 0 {
                                 break 'for_body;
                             }
                             break 'loop_;
@@ -97,15 +97,15 @@ fn main_0() -> i32 {
     printf!(b"\ninner while/do/range: ");
     {
         let i: Value<i32> = Rc::new(RefCell::new(0));
-        'loop_: while ((*i.borrow()) < 1) {
+        'loop_: while (*i.borrow()) < 1 {
             'for_body: {
                 let outer: Value<Guard> = Rc::new(RefCell::new(Guard { digit: 4 }));
                 let _dtor_outer = DestroyGuard::new(&outer);
                 let mut j: i32 = 0;
-                'loop_: while ((*j.prefix_inc()) < 3) {
+                'loop_: while (*j.prefix_inc()) < 3 {
                     let inner: Value<Guard> = Rc::new(RefCell::new(Guard { digit: 5 }));
                     let _dtor_inner = DestroyGuard::new(&inner);
-                    if (j == 1) {
+                    if j == 1 {
                         continue 'loop_;
                     }
                     break;
@@ -126,10 +126,10 @@ fn main_0() -> i32 {
                         (__begin2.as_pointer()).bind_lvalue(),
                         (__end2.as_pointer()).bind_lvalue_const(),
                     ) {
-                        let mut value: i32 = ((*__begin2.borrow()).read());
+                        let mut value: i32 = (*__begin2.borrow()).read();
                         let inner: Value<Guard> = Rc::new(RefCell::new(Guard { digit: value }));
                         let _dtor_inner = DestroyGuard::new(&inner);
-                        if (value == 1) {
+                        if value == 1 {
                             continue 'loop_;
                         }
                         break;
@@ -152,7 +152,7 @@ fn main_0() -> i32 {
             'for_body: {
                 let body: Value<Guard> = Rc::new(RefCell::new(Guard { digit: 4 }));
                 let _dtor_body = DestroyGuard::new(&body);
-                if (i == 2) {
+                if i == 2 {
                     break 'for_body;
                 }
             }
@@ -167,7 +167,7 @@ fn main_0() -> i32 {
     {
         let init: Value<Guard> = Rc::new(RefCell::new(Guard { digit: 5 }));
         let _dtor_init = DestroyGuard::new(&init);
-        'loop_: while ((*i.borrow()) < 2) {
+        'loop_: while (*i.borrow()) < 2 {
             'for_body: {
                 let body: Value<Guard> = Rc::new(RefCell::new(Guard { digit: 6 }));
                 let _dtor_body = DestroyGuard::new(&body);
@@ -178,7 +178,7 @@ fn main_0() -> i32 {
     printf!(b"\nno increment: ");
     {
         let mut j: i32 = 0;
-        'loop_: while (j < 2) {
+        'loop_: while j < 2 {
             let g: Value<Guard> = Rc::new(RefCell::new(Guard {
                 digit: (*j.prefix_inc()),
             }));

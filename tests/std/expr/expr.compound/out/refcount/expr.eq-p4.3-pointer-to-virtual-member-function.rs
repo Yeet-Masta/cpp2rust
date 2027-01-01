@@ -71,6 +71,6 @@ fn main_0() -> i32 {
         MemberFunctionPointer::new(FnPtr::<fn(LvalueRef<DeclaresVirtual>)>::new(
             DeclaresVirtual::run_virtual,
         ));
-    return ((first_pmf == second_pmf) as i32);
+    return (first_pmf == second_pmf) as i32;
 }
 pub fn __cpp2rust_init_globals() {}

@@ -49,7 +49,7 @@ pub struct p1_convertible_to_Ratio {
 impl p1_convertible_to_Ratio {
     pub fn to_i32(this: LvalueRef<Const<Self>>) -> i32 {
         let this = this.const_cast();
-        return (field!(this, numerator).read() / field!(this, denominator).read());
+        return field!(this, numerator).read() / field!(this, denominator).read();
     }
 }
 const _: () = assert!(true, "std::convertible_to<int, Meters>");
@@ -59,93 +59,90 @@ pub fn to_meters_0(mut meters: p1_convertible_to_Meters) -> p1_convertible_to_Me
     return meters;
 }
 pub fn test_1() {
-    let mut meters: p1_convertible_to_Meters = ({
+    let mut meters: p1_convertible_to_Meters = {
         to_meters_0({
             let __v: Value<p1_convertible_to_Meters> =
                 Rc::new(RefCell::new(ZeroInitialization::zero_init()));
             p1_convertible_to_Meters::constructor_1(__v.as_pointer(), 7);
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         })
-    });
-    assert!((meters.value == 7));
+    };
+    assert!(meters.value == 7);
     let ratio: Value<p1_convertible_to_Ratio> = Rc::new(RefCell::new(p1_convertible_to_Ratio {
         numerator: 8,
         denominator: 4,
     }));
-    let mut value: i32 = ({ p1_convertible_to_Ratio::to_i32(LvalueRef::bind(ratio.as_pointer())) });
-    assert!((value == 2));
+    let mut value: i32 = { p1_convertible_to_Ratio::to_i32(LvalueRef::bind(ratio.as_pointer())) };
+    assert!(value == 2);
     object!(
         converted,
-        ((Value<p1_convertible_to_Meters>, Value<i32>)),
+        (Value<p1_convertible_to_Meters>, Value<i32>),
         |converted| Constructor::construct(
-            (converted.clone()),
+            converted.clone(),
             (((Rc::new(RefCell::new((
-                Rc::new(RefCell::new((3))),
-                Rc::new(RefCell::new(
-                    (p1_convertible_to_Ratio {
-                        numerator: 10,
-                        denominator: 5,
-                    })
-                ))
+                Rc::new(RefCell::new(3)),
+                Rc::new(RefCell::new(p1_convertible_to_Ratio {
+                    numerator: 10,
+                    denominator: 5,
+                }))
             ))))
             .as_pointer())
             .bind_rvalue(),)
         )
     );
-    assert!(
-        ({
-            ({ (*(*converted.borrow()).0.borrow()).value } == 3)
-                && ((*(*converted.borrow()).1.borrow()) == 2)
-        })
-    );
+    assert!({
+        ({ (*(*converted.borrow()).0.borrow()).value } == 3)
+            && ((*(*converted.borrow()).1.borrow()) == 2)
+    });
 }
 pub fn test_2() {
     let source: Value<(Value<i32>, Value<i16>)> = Rc::new(RefCell::new((
-        Rc::new(RefCell::new((1))),
-        Rc::new(RefCell::new((2 as i16))),
+        Rc::new(RefCell::new(1)),
+        Rc::new(RefCell::new(2 as i16)),
     )));
-    object!(converted, ((Value<i64>, Value<i32>)), |converted| {
-        Constructor::construct((converted.clone()), ((source.as_pointer()).bind_lvalue(),))
+    object!(converted, (Value<i64>, Value<i32>), |converted| {
+        Constructor::construct(converted.clone(), ((source.as_pointer()).bind_lvalue(),))
     });
-    assert!(
-        ({
-            ((*(*converted.borrow()).0.borrow()) == 1_i64)
-                && ((*(*converted.borrow()).1.borrow()) == 2)
-        })
-    );
-    object!(flags, ((Value<bool>, Value<f64>)), |flags| {
+    assert!({
+        ((*(*converted.borrow()).0.borrow()) == 1_i64) && ((*(*converted.borrow()).1.borrow()) == 2)
+    });
+    object!(flags, (Value<bool>, Value<f64>), |flags| {
         Constructor::construct(
-            (flags.clone()),
+            flags.clone(),
             (((Rc::new(RefCell::new((
-                Rc::new(RefCell::new((3))),
-                Rc::new(RefCell::new((4))),
+                Rc::new(RefCell::new(3)),
+                Rc::new(RefCell::new(4)),
             ))))
             .as_pointer())
             .bind_rvalue(),),
         )
     });
-    assert!(({ (*(*flags.borrow()).0.borrow()) && ((*(*flags.borrow()).1.borrow()) == 4_f64) }));
+    assert!({ (*(*flags.borrow()).0.borrow()) && ((*(*flags.borrow()).1.borrow()) == 4_f64) });
 }
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    ({ test_1() });
-    ({ test_2() });
+    {
+        test_1()
+    };
+    {
+        test_2()
+    };
     return 0;
 }
 impl Constructor<(RvalueRef<i32>,)> for p1_convertible_to_Meters {
     fn construct(__return: Ptr<Self>, __args: (RvalueRef<i32>,)) {
         let (args,) = __args;
         let args = args.as_pointer();
-        p1_convertible_to_Meters::constructor_1(__return.clone(), (args.read()));
+        p1_convertible_to_Meters::constructor_1(__return.clone(), args.read());
     }
 }
 impl ConversionFunction<i32> for p1_convertible_to_Ratio {
     fn convert(__return: Ptr<i32>, from: RvalueRef<Self>) {
         let from = from.as_pointer();
-        __return.write(({ Self::to_i32(LvalueRef::bind((from).clone())) }));
+        __return.write({ Self::to_i32(LvalueRef::bind((from).clone())) });
     }
 }
 pub fn __cpp2rust_init_globals() {}

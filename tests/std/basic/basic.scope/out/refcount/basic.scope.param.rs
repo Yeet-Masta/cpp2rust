@@ -17,14 +17,14 @@ pub struct p1_1_parameter_hides_member_in_constructor_HasMemberNamedLikeParamete
 }
 impl p1_1_parameter_hides_member_in_constructor_HasMemberNamedLikeParameter {
     pub fn constructor_1(this: Ptr<Self>, mut amount: i32) {
-        field!(this, amount).write((amount + 1));
+        field!(this, amount).write(amount + 1);
         amount += 10;
-        assert!((amount == 14));
-        assert!((field!(this, amount).read() == 5));
+        assert!(amount == 14);
+        assert!(field!(this, amount).read() == 5);
     }
     pub fn add(this: LvalueRef<Const<Self>>, mut amount: i32) -> i32 {
         let this = this.const_cast();
-        return (field!(this, amount).read() + amount);
+        return field!(this, amount).read() + amount;
     }
 }
 pub fn test_0() {
@@ -32,16 +32,16 @@ pub fn test_0() {
         object,
         p1_1_parameter_hides_member_in_constructor_HasMemberNamedLikeParameter::constructor_1(4)
     );
-    assert!(({ (*object.borrow()).amount } == 5));
+    assert!({ (*object.borrow()).amount } == 5);
     assert!(
-        (({
+        ({
             p1_1_parameter_hides_member_in_constructor_HasMemberNamedLikeParameter::add(
                 LvalueRef::bind(object.as_pointer()),
                 20,
             )
-        }) == 25)
+        }) == 25
     );
-    assert!(({ (*object.borrow()).amount } == 5));
+    assert!({ (*object.borrow()).amount } == 5);
 }
 thread_local!(
     pub static rate_1: Value<i32> = Rc::new(RefCell::new(3));
@@ -54,9 +54,9 @@ pub fn read_rate_3() -> i32 {
     return rate_1.with(|rc| *rc.borrow());
 }
 pub fn test_4() {
-    assert!((({ scale_2(5,) }) == 10));
-    assert!((rate_1.with(|rc| *rc.borrow()) == 3));
-    assert!((({ read_rate_3() }) == 3));
+    assert!(({ scale_2(5,) }) == 10);
+    assert!(rate_1.with(|rc| *rc.borrow()) == 3);
+    assert!(({ read_rate_3() }) == 3);
 }
 pub fn test_5() {
     let mut amount: i32 = 6;
@@ -73,18 +73,24 @@ pub fn test_5() {
             return amount;
         }
     )));
-    assert!(({ (({ (*add_doubled.borrow()).call(4,) }) == 8) }));
-    assert!(({ ((*total.borrow()) == 8) }));
-    assert!((amount == 6));
+    assert!({ ({ (*add_doubled.borrow()).call(4,) }) == 8 });
+    assert!({ (*total.borrow()) == 8 });
+    assert!(amount == 6);
 }
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    ({ test_0() });
-    ({ test_4() });
-    ({ test_5() });
+    {
+        test_0()
+    };
+    {
+        test_4()
+    };
+    {
+        test_5()
+    };
     return 0;
 }
 pub fn __cpp2rust_init_globals() {

@@ -61,11 +61,11 @@ impl Holder {
         let this = this.as_pointer();
         {
             CxxVector::construct(
-                (field_ptr!(__return.clone(), xs)),
+                field_ptr!(__return.clone(), xs),
                 ((field_ptr!(this, xs)).bind_rvalue(),),
             );
             CxxVector::construct(
-                (field_ptr!(__return.clone(), ys)),
+                field_ptr!(__return.clone(), ys),
                 ((field_ptr!(this, ys)).bind_rvalue(),),
             );
         };
@@ -73,18 +73,12 @@ impl Holder {
     }
     pub fn constructor_3(this: Ptr<Self>, _a0: RvalueRef<Holder>) {
         let _a0 = _a0.as_pointer();
-        CxxVector::construct(
-            (field_ptr!(this, xs)),
-            ((field_ptr!(_a0, xs)).bind_rvalue(),),
-        );
-        CxxVector::construct(
-            (field_ptr!(this, ys)),
-            ((field_ptr!(_a0, ys)).bind_rvalue(),),
-        );
+        CxxVector::construct(field_ptr!(this, xs), ((field_ptr!(_a0, xs)).bind_rvalue(),));
+        CxxVector::construct(field_ptr!(this, ys), ((field_ptr!(_a0, ys)).bind_rvalue(),));
     }
     pub fn constructor_1(this: Ptr<Self>) {
-        CxxVector::construct((field_ptr!(this, xs)), ());
-        CxxVector::construct((field_ptr!(this, ys)), ());
+        CxxVector::construct(field_ptr!(this, xs), ());
+        CxxVector::construct(field_ptr!(this, ys), ());
     }
 }
 pub fn main() {
@@ -97,41 +91,41 @@ fn main_0() -> i32 {
         __decomp_2,
         Movable_::constructor_3(RvalueRef::bind(m.as_pointer()))
     );
-    assert!((moves_1.with(|rc| *rc.borrow()) == 1));
-    assert!((copies_0.with(|rc| *rc.borrow()) == 0));
-    assert!(({ (*__decomp_2.borrow()).x } == 3));
-    assert!(({ (*__decomp_2.borrow()).y } == 4));
-    assert!(({ (*m.borrow()).x } == 0));
-    assert!(({ (*m.borrow()).y } == 0));
-    object!(h, (Holder), |h| {
+    assert!(moves_1.with(|rc| *rc.borrow()) == 1);
+    assert!(copies_0.with(|rc| *rc.borrow()) == 0);
+    assert!({ (*__decomp_2.borrow()).x } == 3);
+    assert!({ (*__decomp_2.borrow()).y } == 4);
+    assert!({ (*m.borrow()).x } == 0);
+    assert!({ (*m.borrow()).y } == 0);
+    object!(h, Holder, |h| {
         CxxVector::construct(
-            (field_ptr!(h.clone(), xs)),
+            field_ptr!(h.clone(), xs),
             (((Rc::new(RefCell::new(CxxInitializerList::new(
-                ((Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 3])))).decay()),
+                (Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 3])))).decay(),
                 3,
             ))))
             .as_pointer())
             .bind_parameter_object(),),
         );
         CxxVector::construct(
-            (field_ptr!(h.clone(), ys)),
+            field_ptr!(h.clone(), ys),
             (((Rc::new(RefCell::new(CxxInitializerList::new(
-                ((Rc::new(RefCell::new(Box::<[_]>::from([4, 5])))).decay()),
+                (Rc::new(RefCell::new(Box::<[_]>::from([4, 5])))).decay(),
                 2,
             ))))
             .as_pointer())
             .bind_parameter_object(),),
         );
     });
-    object!(__decomp_3, (Holder), |__decomp_3| ({
+    object!(__decomp_3, Holder, |__decomp_3| ({
         Holder::extract(RvalueRef::bind(h.as_pointer()), __decomp_3.clone())
     }));
-    assert!(({ (((*__decomp_3.borrow()).xs).size() == 3_usize) }));
-    assert!(({ (((*__decomp_3.borrow()).ys).size() == 2_usize) }));
-    assert!(((({ ((*__decomp_3.borrow()).xs).element((2_usize)) }).read()) == 3));
-    assert!(((({ ((*__decomp_3.borrow()).ys).element((0_usize)) }).read()) == 4));
-    assert!(({ ((*h.borrow()).xs).empty() }));
-    assert!(({ ((*h.borrow()).ys).empty() }));
+    assert!({ ((*__decomp_3.borrow()).xs).size() == 3_usize });
+    assert!({ ((*__decomp_3.borrow()).ys).size() == 2_usize });
+    assert!((({ ((*__decomp_3.borrow()).xs).element(2_usize) }).read()) == 3);
+    assert!((({ ((*__decomp_3.borrow()).ys).element(0_usize) }).read()) == 4);
+    assert!({ ((*h.borrow()).xs).empty() });
+    assert!({ ((*h.borrow()).ys).empty() });
     return 0;
 }
 pub fn __cpp2rust_init_globals() {

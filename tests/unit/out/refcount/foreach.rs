@@ -11,12 +11,12 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    object!(mut v, (CxxVector<i32>), |v| CxxVector::construct((v), ()));
+    object!(mut v, CxxVector<i32>, |v| CxxVector::construct(v, ()));
     {
         let mut i: i32 = 0;
-        'loop_: while (i < 10) {
+        'loop_: while i < 10 {
             'for_body: {
-                CxxVector::push_back((&mut v), (i));
+                CxxVector::push_back(&mut v, i);
             }
             i.prefix_inc();
         }
@@ -30,13 +30,13 @@ fn main_0() -> i32 {
             (__end1.as_pointer()).bind_lvalue_const(),
         ) {
             let mut x: i32 =
-                ((Indirection::indirection((__begin1.as_pointer()).bind_lvalue_const()))
+                (Indirection::indirection((__begin1.as_pointer()).bind_lvalue_const()))
                     .as_pointer()
-                    .read());
+                    .read();
             sum += x;
         }
     }
-    assert!((sum == 45));
+    assert!(sum == 45);
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

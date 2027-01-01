@@ -82,7 +82,7 @@ pub struct AssertsDtorCountAtExit {
 impl Destructible for AssertsDtorCountAtExit {
     fn destroy(this: LvalueRef<Self>) {
         let this = this.as_pointer();
-        assert!((dtorCount_2.with(|rc| *rc.borrow()) == field!(this, expected).read()));
+        assert!(dtorCount_2.with(|rc| *rc.borrow()) == field!(this, expected).read());
     }
 }
 #[derive(TypeTraits)]
@@ -95,20 +95,22 @@ impl X {
     pub fn h(this: LvalueRef<Self>, mut cond: bool, mut p: FnPtr<fn()>) {
         let this = this.as_pointer();
         if cond {
-            ({
+            {
                 X::h(
                     LvalueRef::bind(this.clone()),
                     false,
                     FnPtr::<fn()>::new(|| {
                         let _ = local_4.with(|_| ());
-                        ({
+                        {
                             LifetimeTracked::use_(LvalueRef::bind(local_4.with(|v| v.as_pointer())))
-                        });
+                        };
                     }),
                 )
-            });
+            };
         } else {
-            ({ p.call() });
+            {
+                p.call()
+            };
         }
     }
 }
@@ -145,37 +147,43 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    assert!((ctorCount_0.with(|rc| *rc.borrow()) == 0));
+    assert!(ctorCount_0.with(|rc| *rc.borrow()) == 0);
     let x: Value<X> = Rc::new(RefCell::new(<X>::default()));
-    ({
+    {
         X::h(
             LvalueRef::bind(x.as_pointer()),
             true,
             FnPtr::<fn()>::new(|| {
                 let _ = local_4.with(|_| ());
-                ({ LifetimeTracked::use_(LvalueRef::bind(local_4.with(|v| v.as_pointer()))) });
+                {
+                    LifetimeTracked::use_(LvalueRef::bind(local_4.with(|v| v.as_pointer())))
+                };
             }),
         )
-    });
-    assert!((ctorCount_0.with(|rc| *rc.borrow()) == 1));
-    assert!((useCount_3.with(|rc| *rc.borrow()) == 1));
-    ({ b_call_6() });
-    assert!((ctorCount_0.with(|rc| *rc.borrow()) == 1));
-    assert!((useCount_3.with(|rc| *rc.borrow()) == 2));
+    };
+    assert!(ctorCount_0.with(|rc| *rc.borrow()) == 1);
+    assert!(useCount_3.with(|rc| *rc.borrow()) == 1);
+    {
+        b_call_6()
+    };
+    assert!(ctorCount_0.with(|rc| *rc.borrow()) == 1);
+    assert!(useCount_3.with(|rc| *rc.borrow()) == 2);
     return 0;
 }
 pub fn b_call_6() {
     let x: Value<X> = Rc::new(RefCell::new(<X>::default()));
-    ({
+    {
         X::h(
             LvalueRef::bind(x.as_pointer()),
             true,
             FnPtr::<fn()>::new(|| {
                 let _ = local_4.with(|_| ());
-                ({ LifetimeTracked::use_(LvalueRef::bind(local_4.with(|v| v.as_pointer()))) });
+                {
+                    LifetimeTracked::use_(LvalueRef::bind(local_4.with(|v| v.as_pointer())))
+                };
             }),
         )
-    });
+    };
 }
 pub fn __cpp2rust_init_globals() {
     let _ = ctorCount_0.with(|_| ());

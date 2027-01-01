@@ -16,7 +16,7 @@ pub struct Log {
 }
 impl Log {
     pub unsafe fn constructor_3(this: *mut Self, _a0: RvalueRef<Log>) {
-        let _a0 = (_a0.as_ptr() as *mut Log);
+        let _a0 = _a0.as_ptr() as *mut Log;
         (&raw mut (*this).os).write(((*_a0).os).take());
         (&raw mut (*this).n).write((*_a0).n);
     }
@@ -33,22 +33,22 @@ pub struct Src {
 }
 impl Src {
     pub unsafe fn constructor_1(this: *mut Self, s: LvalueRef<Const<Vec<libc::c_char>>>) {
-        let s = (s.as_ptr() as *const Vec<libc::c_char>);
+        let s = s.as_ptr() as *const Vec<libc::c_char>;
         (&raw mut (*this).in_).write(Stream::from_bytes(
-            string_bytes((&(*s))),
+            string_bytes(&(*s)),
             (Stream::IN) | Stream::IN,
         ));
     }
     pub unsafe fn next(this: LvalueRef<Self>) -> i32 {
-        let this = (this.as_ptr() as *mut Src);
+        let this = this.as_ptr() as *mut Src;
         let mut x: i32 = -1_i32;
         {
-            ((*this).in_).extract((&mut x));
+            ((*this).in_).extract(&mut x);
         };
         return x;
     }
     pub unsafe fn constructor_4(this: *mut Self, _a0: RvalueRef<Src>) {
-        let _a0 = (_a0.as_ptr() as *mut Src);
+        let _a0 = _a0.as_ptr() as *mut Src;
         (&raw mut (*this).in_).write(((*_a0).in_).take());
     }
 }
@@ -63,24 +63,24 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_0: Vec<libc::c_char> = ZeroInitialization::zero_init());
         Stream::from_bytes(
             string_bytes(
-                (&(*temporary!(
+                &(*temporary!(
                     __tmp_0 = std::slice::from_raw_parts(
-                        (c"1 2".as_ptr()),
+                        c"1 2".as_ptr(),
                         (0..)
                             .take_while(|&i| *(c"1 2".as_ptr()).add(i) != 0)
                             .count()
                             + 1
                     )
                     .to_vec()
-                ))),
+                )),
             ),
-            ((Stream::OUT) | (Stream::IN)),
+            (Stream::OUT) | (Stream::IN),
         )
     };
     let _dtor_s = DestroyGuard::new(&raw mut s);
     let mut x: i32 = 0_i32;
     {
-        (s).extract((&mut x));
+        (s).extract(&mut x);
     };
     {
         temporary!(__tmp_2: Vec<libc::c_char> = ZeroInitialization::zero_init());
@@ -89,50 +89,50 @@ unsafe fn main_0() -> i32 {
             s = (*(temporary!(
                 __tmp_1 = Stream::from_bytes(
                     string_bytes(
-                        (&(*temporary!(
+                        &(*temporary!(
                             __tmp_2 = std::slice::from_raw_parts(
-                                (c"7 8".as_ptr()),
+                                c"7 8".as_ptr(),
                                 (0..)
                                     .take_while(|&i| *(c"7 8".as_ptr()).add(i) != 0)
                                     .count()
                                     + 1
                             )
                             .to_vec()
-                        )))
+                        ))
                     ),
-                    ((Stream::OUT) | (Stream::IN))
+                    (Stream::OUT) | (Stream::IN)
                 )
             )))
             .take();
         }
     };
     {
-        (s).extract((&mut x));
+        (s).extract(&mut x);
     };
     {
-        (*libcc2rs::cout_unsafe()).put((x));
+        (*libcc2rs::cout_unsafe()).put(x);
     };
     let mut t: Stream = Stream::from_bytes(Vec::new(), Stream::IN | Stream::OUT);
     let _dtor_t = DestroyGuard::new(&raw mut t);
     {
         (t).put_str(::std::ffi::CStr::from_ptr((c"tt".as_ptr()) as *const libc::c_char).to_bytes());
     };
-    ::std::mem::swap((&mut s), (&mut t));
+    ::std::mem::swap(&mut s, &mut t);
     {
         temporary!(__tmp_3: Vec<libc::c_char> = ZeroInitialization::zero_init());
         {
             (*libcc2rs::cout_unsafe()).put_str(&string_bytes(
-                (&(*temporary!(__tmp_3 = bytes_to_string((s).contents().to_vec())))),
+                &(*temporary!(__tmp_3 = bytes_to_string((s).contents().to_vec()))),
             ));
         }
     };
     {
-        (t).extract((&mut x));
+        (t).extract(&mut x);
     };
     {
-        (*libcc2rs::cout_unsafe()).put((x));
+        (*libcc2rs::cout_unsafe()).put(x);
     };
-    ::std::mem::swap((&mut s), (&mut t));
+    ::std::mem::swap(&mut s, &mut t);
     {
         temporary!(__tmp_4: Stream = ZeroInitialization::zero_init());
         {
@@ -150,11 +150,11 @@ unsafe fn main_0() -> i32 {
         {
             {
                 (*libcc2rs::cout_unsafe()).put_str(&string_bytes(
-                    (&(*temporary!(__tmp_5 = bytes_to_string((s).contents().to_vec())))),
+                    &(*temporary!(__tmp_5 = bytes_to_string((s).contents().to_vec()))),
                 ));
             };
             {
-                (*libcc2rs::cout_unsafe()).put(('\n' as libc::c_char));
+                (*libcc2rs::cout_unsafe()).put('\n' as libc::c_char);
             }
         }
     };
@@ -167,7 +167,7 @@ unsafe fn main_0() -> i32 {
             );
         };
         {
-            (a.os).put((1));
+            (a.os).put(1);
         }
     };
     a.n = 3;
@@ -182,15 +182,15 @@ unsafe fn main_0() -> i32 {
             {
                 {
                     (*libcc2rs::cout_unsafe()).put_str(&string_bytes(
-                        (&(*temporary!(__tmp_6 = bytes_to_string((b.os).contents().to_vec())))),
+                        &(*temporary!(__tmp_6 = bytes_to_string((b.os).contents().to_vec()))),
                     ));
                 };
                 {
-                    (*libcc2rs::cout_unsafe()).put((b.n));
+                    (*libcc2rs::cout_unsafe()).put(b.n);
                 }
             };
             {
-                (*libcc2rs::cout_unsafe()).put(('\n' as libc::c_char));
+                (*libcc2rs::cout_unsafe()).put('\n' as libc::c_char);
             }
         }
     };
@@ -200,11 +200,11 @@ unsafe fn main_0() -> i32 {
         {
             {
                 (*libcc2rs::cout_unsafe()).put_str(&string_bytes(
-                    (&(*temporary!(__tmp_7 = bytes_to_string((c.os).contents().to_vec())))),
+                    &(*temporary!(__tmp_7 = bytes_to_string((c.os).contents().to_vec()))),
                 ));
             };
             {
-                (*libcc2rs::cout_unsafe()).put(('\n' as libc::c_char));
+                (*libcc2rs::cout_unsafe()).put('\n' as libc::c_char);
             }
         }
     };
@@ -213,32 +213,32 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_9: Vec<libc::c_char> = ZeroInitialization::zero_init());
         temporary!(__tmp_10: Vec<libc::c_char> = ZeroInitialization::zero_init());
         {
-            match (({
+            match ({
                 (*libcc2rs::cout_unsafe()).put_str(&string_bytes(
-                    (&(*temporary!(__tmp_9 = bytes_to_string((a.os).contents().to_vec())))),
+                    &(*temporary!(__tmp_9 = bytes_to_string((a.os).contents().to_vec()))),
                 ));
                 &raw mut (*libcc2rs::cout_unsafe())
-            } as *mut Stream),)
+            } as *mut Stream,)
             {
                 (__tmp_8,) => {
                     (*__tmp_8).put_str(&string_bytes(
-                        (&(*temporary!(__tmp_10 = bytes_to_string((c.os).contents().to_vec())))),
+                        &(*temporary!(__tmp_10 = bytes_to_string((c.os).contents().to_vec()))),
                     ));
                 }
             };
             {
-                (*libcc2rs::cout_unsafe()).put(('\n' as libc::c_char));
+                (*libcc2rs::cout_unsafe()).put('\n' as libc::c_char);
             }
         }
     };
-    object!(v, (CxxVector<Src>), |v| Constructor::construct((v), ()));
+    object!(v, CxxVector<Src>, |v| Constructor::construct(v, ()));
     &mut *CxxVector::emplace_back(
         (&mut v).bind_lvalue(),
-        ((c"4 5".as_ptr().cast::<[libc::c_char; 4]>() as *const [libc::c_char; 4]),),
+        (c"4 5".as_ptr().cast::<[libc::c_char; 4]>() as *const [libc::c_char; 4],),
     );
     &mut *CxxVector::emplace_back(
         (&mut v).bind_lvalue(),
-        ((c"6".as_ptr().cast::<[libc::c_char; 2]>() as *const [libc::c_char; 2]),),
+        (c"6".as_ptr().cast::<[libc::c_char; 2]>() as *const [libc::c_char; 2],),
     );
     {
         temporary!(__tmp_12: Vec<libc::c_char> = ZeroInitialization::zero_init());
@@ -251,7 +251,7 @@ unsafe fn main_0() -> i32 {
                     &raw mut __tmp_11,
                     LvalueRef::bind(temporary!(
                         __tmp_12 = std::slice::from_raw_parts(
-                            (c"9 10".as_ptr()),
+                            c"9 10".as_ptr(),
                             (0..)
                                 .take_while(|&i| *(c"9 10".as_ptr()).add(i) != 0)
                                 .count()
@@ -277,10 +277,10 @@ unsafe fn main_0() -> i32 {
             {
                 {
                     let mut __tmp_13 = { Src::next(LvalueRef::bind(&raw mut (*e))) };
-                    (*libcc2rs::cout_unsafe()).put((__tmp_13));
+                    (*libcc2rs::cout_unsafe()).put(__tmp_13);
                 };
                 {
-                    (*libcc2rs::cout_unsafe()).put((' ' as libc::c_char));
+                    (*libcc2rs::cout_unsafe()).put(' ' as libc::c_char);
                 }
             };
         }
@@ -292,7 +292,7 @@ unsafe fn main_0() -> i32 {
             (temporary!(
                 __tmp_14,
                 Constructor::construct(
-                    (&raw mut __tmp_14),
+                    &raw mut __tmp_14,
                     ((&mut ((v).begin())).bind_lvalue_const(),)
                 )
             ))
@@ -300,36 +300,36 @@ unsafe fn main_0() -> i32 {
         )
     };
     {
-        match (({
-            let mut __tmp_16 = { Src::next(LvalueRef::bind(&raw mut (*(v).element((0_usize))))) };
+        match ({
+            let mut __tmp_16 = { Src::next(LvalueRef::bind(&raw mut (*(v).element(0_usize)))) };
             {
-                (*libcc2rs::cout_unsafe()).put((__tmp_16));
+                (*libcc2rs::cout_unsafe()).put(__tmp_16);
                 &raw mut (*libcc2rs::cout_unsafe())
             }
-        } as *mut Stream),)
+        } as *mut Stream,)
         {
             (__tmp_15,) => {
-                (*__tmp_15).put((Src::next(LvalueRef::bind(&raw mut (*(v).element((1_usize)))))));
+                (*__tmp_15).put(Src::next(LvalueRef::bind(&raw mut (*(v).element(1_usize)))));
             }
         };
         {
-            (*libcc2rs::cout_unsafe()).put(('\n' as libc::c_char));
+            (*libcc2rs::cout_unsafe()).put('\n' as libc::c_char);
         }
     };
     let mut i1: Stream = {
         temporary!(__tmp_17: Vec<libc::c_char> = ZeroInitialization::zero_init());
         Stream::from_bytes(
             string_bytes(
-                (&(*temporary!(
+                &(*temporary!(
                     __tmp_17 = std::slice::from_raw_parts(
-                        (c"a b".as_ptr()),
+                        c"a b".as_ptr(),
                         (0..)
                             .take_while(|&i| *(c"a b".as_ptr()).add(i) != 0)
                             .count()
                             + 1
                     )
                     .to_vec()
-                ))),
+                )),
             ),
             (Stream::IN) | Stream::IN,
         )
@@ -343,10 +343,10 @@ unsafe fn main_0() -> i32 {
     let mut w: Vec<libc::c_char> = vec![0];
     let _dtor_w = DestroyGuard::new(&raw mut w);
     {
-        (i2).extract_string((&mut w));
+        (i2).extract_string(&mut w);
     };
     {
-        (*libcc2rs::cout_unsafe()).put_str(&string_bytes((&w)));
+        (*libcc2rs::cout_unsafe()).put_str(&string_bytes(&w));
     };
     {
         temporary!(__tmp_19: Vec<libc::c_char> = ZeroInitialization::zero_init());
@@ -355,13 +355,13 @@ unsafe fn main_0() -> i32 {
             i2 = (*(temporary!(
                 __tmp_18 = Stream::from_bytes(
                     string_bytes(
-                        (&(*temporary!(
+                        &(*temporary!(
                             __tmp_19 = std::slice::from_raw_parts(
-                                (c"zz".as_ptr()),
+                                c"zz".as_ptr(),
                                 (0..).take_while(|&i| *(c"zz".as_ptr()).add(i) != 0).count() + 1
                             )
                             .to_vec()
-                        )))
+                        ))
                     ),
                     (Stream::IN) | Stream::IN
                 )
@@ -370,20 +370,20 @@ unsafe fn main_0() -> i32 {
         }
     };
     {
-        (i2).extract_string((&mut w));
+        (i2).extract_string(&mut w);
     };
     {
-        match (({
-            (*libcc2rs::cout_unsafe()).put_str(&string_bytes((&w)));
+        match ({
+            (*libcc2rs::cout_unsafe()).put_str(&string_bytes(&w));
             &raw mut (*libcc2rs::cout_unsafe())
-        } as *mut Stream),)
+        } as *mut Stream,)
         {
             (__tmp_20,) => {
-                (*__tmp_20).put(((i2).is_eof()));
+                (*__tmp_20).put((i2).is_eof());
             }
         };
         {
-            (*libcc2rs::cout_unsafe()).put(('\n' as libc::c_char));
+            (*libcc2rs::cout_unsafe()).put('\n' as libc::c_char);
         }
     };
     0
@@ -398,7 +398,7 @@ impl Cpp17EmplaceConstructible<CxxAllocator<Self>, (*const [libc::c_char; 4],), 
         __args: (*const [libc::c_char; 4],),
     ) {
         let (args,) = __args;
-        let a = (a.as_ptr() as *mut CxxAllocator<Self>);
+        let a = a.as_ptr() as *mut CxxAllocator<Self>;
         &({
             let __p: *mut Self = (p as *mut ::libc::c_void).cast();
             {
@@ -409,7 +409,7 @@ impl Cpp17EmplaceConstructible<CxxAllocator<Self>, (*const [libc::c_char; 4],), 
                         __tmp_21 = {
                             let mut __tmp_22 = { (*args).as_ptr() };
                             std::slice::from_raw_parts(
-                                (__tmp_22),
+                                __tmp_22,
                                 (0..).take_while(|&i| *(__tmp_22).add(i) != 0).count() + 1,
                             )
                             .to_vec()
@@ -430,7 +430,7 @@ impl Cpp17EmplaceConstructible<CxxAllocator<Self>, (*const [libc::c_char; 2],), 
         __args: (*const [libc::c_char; 2],),
     ) {
         let (args,) = __args;
-        let a = (a.as_ptr() as *mut CxxAllocator<Self>);
+        let a = a.as_ptr() as *mut CxxAllocator<Self>;
         &({
             let __p: *mut Self = (p as *mut ::libc::c_void).cast();
             {
@@ -441,7 +441,7 @@ impl Cpp17EmplaceConstructible<CxxAllocator<Self>, (*const [libc::c_char; 2],), 
                         __tmp_23 = {
                             let mut __tmp_24 = { (*args).as_ptr() };
                             std::slice::from_raw_parts(
-                                (__tmp_24),
+                                __tmp_24,
                                 (0..).take_while(|&i| *(__tmp_24).add(i) != 0).count() + 1,
                             )
                             .to_vec()
@@ -456,14 +456,14 @@ impl Cpp17EmplaceConstructible<CxxAllocator<Self>, (*const [libc::c_char; 2],), 
 impl Constructor<(RvalueRef<Self>,)> for Log {
     unsafe fn construct(__return: *mut Self, __args: (RvalueRef<Self>,)) {
         let (args,) = __args;
-        let args = (args.as_ptr() as *mut Self);
+        let args = args.as_ptr() as *mut Self;
         Log::constructor_3(__return, RvalueRef::bind(args));
     }
 }
 impl Constructor<(RvalueRef<Self>,)> for Src {
     unsafe fn construct(__return: *mut Self, __args: (RvalueRef<Self>,)) {
         let (args,) = __args;
-        let args = (args.as_ptr() as *mut Self);
+        let args = args.as_ptr() as *mut Self;
         Src::constructor_4(__return, RvalueRef::bind(args));
     }
 }

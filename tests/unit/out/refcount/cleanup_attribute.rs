@@ -10,18 +10,18 @@ pub fn free_text_0(mut p: Ptr<Ptr<i8>>) {
     printf!(
         b"free %s\n",
         if !(p.read()).is_null() {
-            (p.read())
+            p.read()
         } else {
             Ptr::<i8>::from_string_literal(b"-")
         }
     );
-    libcc2rs::c_free(((p.read()).to_any()));
+    libcc2rs::c_free((p.read()).to_any());
 }
 pub fn left_1(mut p: Ptr<i32>) {
-    printf!(b"left %d\n", (p.read()));
+    printf!(b"left %d\n", p.read());
 }
 pub fn text_2(mut c: i8) -> Ptr<i8> {
-    let mut p: Ptr<i8> = libcc2rs::c_malloc((2_usize)).reinterpret_cast::<i8>();
+    let mut p: Ptr<i8> = libcc2rs::c_malloc(2_usize).reinterpret_cast::<i8>();
     {
         elem!(p, 0).write(c);
         elem!(p, 1).write(0_i8)
@@ -37,40 +37,40 @@ pub fn f_3(mut n: i32) -> i32 {
         '__entry: {
             *depth.borrow_mut() = n;
             _dtor_depth = Some({
-                let __address = (depth.as_pointer());
+                let __address = depth.as_pointer();
                 ScopeGuard::new(move || {
                     left_1(__address.clone());
                 })
             });
-            *a.borrow_mut() = ({ text_2((('a' as i32) as i8)) });
+            *a.borrow_mut() = { text_2(('a' as i32) as i8) };
             _dtor_a = Some({
-                let __address = (a.as_pointer());
+                let __address = a.as_pointer();
                 ScopeGuard::new(move || {
                     free_text_0(__address.clone());
                 })
             });
-            if (n == 1) {
-                return ((*depth.borrow()) + 10);
+            if n == 1 {
+                return (*depth.borrow()) + 10;
             }
             {
                 let mut i: i32 = 0;
-                'loop_: while (i < 3) {
+                'loop_: while i < 3 {
                     'for_body: {
                         let b: Value<Ptr<i8>> =
-                            Rc::new(RefCell::new(({ text_2(((('b' as i32) + i) as i8)) })));
+                            Rc::new(RefCell::new({ text_2((('b' as i32) + i) as i8) }));
                         let _dtor_b = {
-                            let __address = (b.as_pointer());
+                            let __address = b.as_pointer();
                             ScopeGuard::new(move || {
                                 free_text_0(__address.clone());
                             })
                         };
-                        if (i == 0) {
+                        if i == 0 {
                             break 'for_body;
                         }
-                        if (n == 2) {
+                        if n == 2 {
                             break 'loop_;
                         }
-                        if (n == 3) {
+                        if n == 3 {
                             goto!('out);
                         }
                     }
@@ -81,7 +81,7 @@ pub fn f_3(mut n: i32) -> i32 {
             {
                 let c: Value<Ptr<i8>> = Rc::new(RefCell::new(Ptr::<i8>::null()));
                 let _dtor_c = {
-                    let __address = (c.as_pointer());
+                    let __address = c.as_pointer();
                     ScopeGuard::new(move || {
                         free_text_0(__address.clone());
                     })
@@ -97,7 +97,7 @@ pub fn f_3(mut n: i32) -> i32 {
                     false => -1,
                 }
             };
-            return (*depth.borrow());
+            return *depth.borrow();
         }
     });
     panic!("ub: non-void function does not return a value")
@@ -109,9 +109,9 @@ pub fn main() {
 fn main_0() -> i32 {
     {
         let mut n: i32 = 1;
-        'loop_: while (n < 5) {
+        'loop_: while n < 5 {
             'for_body: {
-                printf!(b"%d\n", ({ f_3(n,) }));
+                printf!(b"%d\n", { f_3(n,) });
             }
             n.prefix_inc();
         }

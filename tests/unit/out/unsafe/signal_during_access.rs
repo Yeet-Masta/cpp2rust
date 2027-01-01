@@ -68,25 +68,21 @@ pub unsafe fn __cpp2rust_set_info_2(
     (*info).si_signo = sig;
     (*info).si_code = code;
     (*info).si_errno = error;
-    if (((code) > (0)) && ((sig) == (29))) {
+    if ((code) > (0)) && ((sig) == (29)) {
         (*info).si_band = band;
         (*info).si_fd = fd;
-    } else if (((code) > (0))
-        && (((sig) == (4))
-            || ((sig) == (8))
-            || ((sig) == (11))
-            || ((sig) == (7))
-            || ((sig) == (5))))
+    } else if ((code) > (0))
+        && (((sig) == (4)) || ((sig) == (8)) || ((sig) == (11)) || ((sig) == (7)) || ((sig) == (5)))
     {
-        (*info).si_addr = (value as *mut ::libc::c_void);
+        (*info).si_addr = value as *mut ::libc::c_void;
     } else {
         (*info).si_pid = pid;
-        (*info).si_uid = (uid as ::libc::uid_t);
-        if ((code) < (0)) {
-            if (((value) >> (32)) != 0) {
-                (*info).si_value.sival_ptr = (value as *mut ::libc::c_void);
+        (*info).si_uid = uid as ::libc::uid_t;
+        if (code) < (0) {
+            if ((value) >> (32)) != 0 {
+                (*info).si_value.sival_ptr = value as *mut ::libc::c_void;
             } else {
-                (*info).si_value.sival_int = (value as i32);
+                (*info).si_value.sival_int = value as i32;
             }
         } else {
             (*info).si_status = status;
@@ -106,7 +102,7 @@ pub unsafe fn __cpp2rust_handle_info_3(
 ) {
     let mut info: siginfo_t_struct = <siginfo_t_struct>::default();
     __cpp2rust_set_info_2(
-        (&mut info as *mut siginfo_t_struct),
+        &mut info as *mut siginfo_t_struct,
         sig,
         code,
         error,
@@ -119,16 +115,16 @@ pub unsafe fn __cpp2rust_handle_info_3(
     );
     ((*libcc2rs::get_lazy(&raw mut __cpp2rust_actions_1))[(sig) as usize]).unwrap()(
         sig,
-        (&mut info as *mut siginfo_t_struct),
+        &mut info as *mut siginfo_t_struct,
         std::ptr::null_mut(),
     );
 }
 pub unsafe fn sigemptyset_4(mut set: *mut __sigset_t_struct) -> i32 {
     {
         let mut i: u32 = 0_u32;
-        'loop_: while ((i as usize)
+        'loop_: while (i as usize)
             < ((::std::mem::size_of::<[u64; 16]>() as usize)
-                .wrapping_div((::std::mem::size_of::<u64>() as usize))))
+                .wrapping_div(::std::mem::size_of::<u64>() as usize))
         {
             'for_body: {
                 (*set).__val[(i) as usize] = 0_u64;
@@ -148,39 +144,37 @@ pub unsafe fn sigaction_5(mut sig: i32, mut act: *const sigaction, mut old: *mut
     let mut error: i32 = 0;
     let mut handler: Option<unsafe fn(i32)> = None;
     let mut previous: Option<unsafe fn(i32, *mut siginfo_t_struct, *mut ::libc::c_void)> = None;
-    if (((sig) > (0)) && ((sig) < (65))) {
+    if ((sig) > (0)) && ((sig) < (65)) {
         previous = (*libcc2rs::get_lazy(&raw mut __cpp2rust_actions_1))[(sig) as usize];
     }
-    if ((!(act).is_null()) && ((((*act).sa_flags) & (4)) != 0)) {
-        if (((sig) > (0)) && ((sig) < (65))) {
+    if (!(act).is_null()) && ((((*act).sa_flags) & (4)) != 0) {
+        if ((sig) > (0)) && ((sig) < (65)) {
             (*libcc2rs::get_lazy(&raw mut __cpp2rust_actions_1))[(sig) as usize] =
-                ((*act).__sigaction_handler.sa_sigaction);
+                (*act).__sigaction_handler.sa_sigaction;
         }
-        libcc2rs::set_siginfo_handler_unsafe(
-            (Some(
-                __cpp2rust_handle_info_3 as unsafe fn(i32, i32, i32, i32, u32, i32, i64, i32, u64),
-            )),
-        );
+        libcc2rs::set_siginfo_handler_unsafe(Some(
+            __cpp2rust_handle_info_3 as unsafe fn(i32, i32, i32, i32, u32, i32, i64, i32, u64),
+        ));
     } else if !(act).is_null() {
-        handler = ((*act).__sigaction_handler.sa_handler);
+        handler = (*act).__sigaction_handler.sa_handler;
     }
     handler = libcc2rs::set_signal_action_unsafe(
-        (sig),
-        ((!((act).is_null())) as i32),
-        (handler),
-        (&mut flags as *mut i32),
-        (&mut mask as *mut u64),
-        (&mut error as *mut i32),
+        sig,
+        (!((act).is_null())) as i32,
+        handler,
+        &mut flags as *mut i32,
+        &mut mask as *mut u64,
+        &mut error as *mut i32,
     );
-    if (error != 0) {
+    if error != 0 {
         (*libcc2rs::cpp2rust_errno_unsafe()) = error;
         return -1_i32;
     }
     if !(old).is_null() {
         (*old).sa_flags = flags;
-        sigemptyset_4((&mut (*old).sa_mask as *mut __sigset_t_struct));
+        sigemptyset_4(&mut (*old).sa_mask as *mut __sigset_t_struct);
         (*old).sa_mask.__val[(0) as usize] = mask;
-        if (((flags) & (4)) != 0) {
+        if ((flags) & (4)) != 0 {
             ((*old).__sigaction_handler.sa_sigaction) = previous;
             return 0;
         }
@@ -198,15 +192,15 @@ pub unsafe fn h_8(mut s: i32) {
     };
     ::libcc2rs::volatile_store_unsafe(
         &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut total_7)),
-        ((::libcc2rs::volatile_load_unsafe(
+        (::libcc2rs::volatile_load_unsafe(
             &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut total_7)),
-        )) + (1_i64)),
+        )) + (1_i64),
     );
 }
 pub unsafe fn info_9(mut s: i32, mut i: *mut siginfo_t_struct, mut c: *mut ::libc::c_void) {
     {
         let __p = &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut n_6));
-        let __a = ((((*i).si_signo) == (s)) as i32);
+        let __a = (((*i).si_signo) == (s)) as i32;
         ::libcc2rs::volatile_update_unsafe(__p, |__v: i32| __v + __a);
     };
 }
@@ -225,7 +219,7 @@ unsafe fn main_0() -> i32 {
     };
     (sa.__sigaction_handler.sa_handler) = Some(h_8 as unsafe fn(i32));
     sa.sa_flags = 268435456;
-    sigemptyset_4((&mut sa.sa_mask as *mut __sigset_t_struct));
+    sigemptyset_4(&mut sa.sa_mask as *mut __sigset_t_struct);
     sigaction_5(
         14,
         (&mut sa as *mut sigaction).cast_const(),
@@ -240,7 +234,7 @@ unsafe fn main_0() -> i32 {
     (sb.__sigaction_handler.sa_sigaction) =
         Some(info_9 as unsafe fn(i32, *mut siginfo_t_struct, *mut ::libc::c_void));
     sb.sa_flags = 4;
-    sigemptyset_4((&mut sb.sa_mask as *mut __sigset_t_struct));
+    sigemptyset_4(&mut sb.sa_mask as *mut __sigset_t_struct);
     sigaction_5(
         10,
         (&mut sb as *mut sigaction).cast_const(),
@@ -248,12 +242,12 @@ unsafe fn main_0() -> i32 {
     );
     {
         let mut i: i32 = 0;
-        'loop_: while ((i) < (3)) {
+        'loop_: while (i) < (3) {
             'for_body: {
                 ualarm_foreign(200_u32, 200_u32);
-                'loop_: while ((::libcc2rs::volatile_load_unsafe(
+                'loop_: while (::libcc2rs::volatile_load_unsafe(
                     &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut n_6)),
-                )) < ((300) * ((i) + (1))))
+                )) < ((300) * ((i) + (1)))
                 {}
                 ualarm_foreign(0_u32, 0_u32);
             }
@@ -279,10 +273,10 @@ unsafe fn main_0() -> i32 {
     };
     libc::printf(
         (c"%d %ld\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-        (((before) >= (900_i64)) as i32),
-        (::libcc2rs::volatile_load_unsafe(
+        ((before) >= (900_i64)) as i32,
+        ::libcc2rs::volatile_load_unsafe(
             &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut total_7)),
-        )),
+        ),
     );
     ::libcc2rs::volatile_store_unsafe(
         &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut n_6)),
@@ -290,18 +284,18 @@ unsafe fn main_0() -> i32 {
     );
     {
         let mut i: i32 = 0;
-        'loop_: while ((i) < (1000)) {
+        'loop_: while (i) < (1000) {
             'for_body: {
-                libc::kill((libc::getpid()), (10));
+                libc::kill(libc::getpid(), 10);
             }
             i.postfix_inc();
         }
     }
     libc::printf(
         (c"%d\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-        (::libcc2rs::volatile_load_unsafe(
+        ::libcc2rs::volatile_load_unsafe(
             &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut n_6)),
-        )),
+        ),
     );
     0
 }

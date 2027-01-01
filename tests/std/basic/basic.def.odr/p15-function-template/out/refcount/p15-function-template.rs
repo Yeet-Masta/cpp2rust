@@ -82,20 +82,20 @@ pub struct AssertsDtorCountAtExit {
 impl Destructible for AssertsDtorCountAtExit {
     fn destroy(this: LvalueRef<Self>) {
         let this = this.as_pointer();
-        assert!((dtorCount_2.with(|rc| *rc.borrow()) == field!(this, expected).read()));
+        assert!(dtorCount_2.with(|rc| *rc.borrow()) == field!(this, expected).read());
     }
 }
 pub fn count_4() -> i32 {
     let _ = t_5.with(|_| ());
-    return (*(*n_6.with(Value::clone).borrow_mut()).prefix_inc());
+    return *(*n_6.with(Value::clone).borrow_mut()).prefix_inc();
 }
 pub fn count_7() -> i32 {
     let _ = t_8.with(|_| ());
-    return (*(*n_9.with(Value::clone).borrow_mut()).prefix_inc());
+    return *(*n_9.with(Value::clone).borrow_mut()).prefix_inc();
 }
 pub fn count_10() -> i32 {
     let _ = t_11.with(|_| ());
-    return (*(*n_12.with(Value::clone).borrow_mut()).prefix_inc());
+    return *(*n_12.with(Value::clone).borrow_mut()).prefix_inc();
 }
 thread_local!(
     static t_5: Value<LifetimeTracked> = {
@@ -171,17 +171,17 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    assert!((ctorCount_0.with(|rc| *rc.borrow()) == 0));
-    assert!((({ count_4() }) == 1));
-    assert!((({ b_count_local_15() }) == 1));
-    assert!((({ count_4() }) == 2));
-    assert!((({ count_7() }) == 1));
-    assert!((({ b_count_int_16() }) == 2));
-    assert!((({ count_7() }) == 3));
-    assert!((ctorCount_0.with(|rc| *rc.borrow()) == 3));
-    assert!((({ count_10() }) == 1));
-    assert!((({ b_count_long_17() }) == 2));
-    assert!((ctorCount_0.with(|rc| *rc.borrow()) == 4));
+    assert!(ctorCount_0.with(|rc| *rc.borrow()) == 0);
+    assert!(({ count_4() }) == 1);
+    assert!(({ b_count_local_15() }) == 1);
+    assert!(({ count_4() }) == 2);
+    assert!(({ count_7() }) == 1);
+    assert!(({ b_count_int_16() }) == 2);
+    assert!(({ count_7() }) == 3);
+    assert!(ctorCount_0.with(|rc| *rc.borrow()) == 3);
+    assert!(({ count_10() }) == 1);
+    assert!(({ b_count_long_17() }) == 2);
+    assert!(ctorCount_0.with(|rc| *rc.borrow()) == 4);
     return 0;
 }
 #[derive(TypeTraits)]
@@ -192,7 +192,7 @@ fn main_0() -> i32 {
 pub struct S_14 {}
 pub fn count_18() -> i32 {
     let _ = t_19.with(|_| ());
-    return (*(*n_20.with(Value::clone).borrow_mut()).prefix_inc());
+    return *(*n_20.with(Value::clone).borrow_mut()).prefix_inc();
 }
 thread_local!(
     static t_19: Value<LifetimeTracked> = {
@@ -214,13 +214,13 @@ thread_local!(
     static n_20: Value<i32> = Rc::new(RefCell::new(0));
 );
 pub fn b_count_int_16() -> i32 {
-    return ({ count_7() });
+    return { count_7() };
 }
 pub fn b_count_long_17() -> i32 {
-    return ({ count_10() });
+    return { count_10() };
 }
 pub fn b_count_local_15() -> i32 {
-    return ({ count_18() });
+    return { count_18() };
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]

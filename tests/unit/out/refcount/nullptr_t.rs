@@ -38,13 +38,13 @@ pub fn impl_3(_a0: FalseType) -> i32 {
     return 0;
 }
 pub fn g_4(mut _a0: i32) -> i32 {
-    return ((({ impl_2(TrueType) }) * 10) + ({ impl_3(FalseType) }));
+    return (({ impl_2(TrueType) }) * 10) + ({ impl_3(FalseType) });
 }
 pub fn g_5(mut _a0: f64) -> i32 {
-    return ((({ impl_3(FalseType) }) * 10) + ({ impl_3(FalseType) }));
+    return (({ impl_3(FalseType) }) * 10) + ({ impl_3(FalseType) });
 }
 pub fn g_6(mut _a0: Ptr<i32>) -> i32 {
-    return ((({ impl_3(FalseType) }) * 10) + ({ impl_2(TrueType) }));
+    return (({ impl_3(FalseType) }) * 10) + ({ impl_2(TrueType) });
 }
 pub fn is_null_7(mut p: Ptr<i32>) -> bool {
     return (p).is_null();
@@ -65,16 +65,16 @@ fn main_0() -> i32 {
     let x: Value<i32> = Rc::new(RefCell::new(0));
     printf!(
         b"%d %d %d %d\n",
-        ({ f_0(Ptr::<()>::null().to_any(),) }),
-        ({ f_1((p).clone(),) }),
-        ({ f_1((x.as_pointer()),) }),
-        ({ f_0(AnyPtr::default(),) })
+        { f_0(Ptr::<()>::null().to_any(),) },
+        { f_1((p).clone(),) },
+        { f_1(x.as_pointer(),) },
+        { f_0(AnyPtr::default(),) }
     );
     printf!(
         b"%d %d %d\n",
-        (({ (p).clone() } == { Ptr::<i32>::null() }) as i32),
-        (((c).is_null()) as i32),
-        ((AnyPtr::default() == AnyPtr::default()) as i32)
+        ({ (p).clone() } == { Ptr::<i32>::null() }) as i32,
+        ((c).is_null()) as i32,
+        (AnyPtr::default() == AnyPtr::default()) as i32
     );
     {
         temporary!(__tmp_0: Value<S > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -96,28 +96,25 @@ fn main_0() -> i32 {
             .read()
         )
     };
-    printf!(
-        b"%d %d %d\n",
-        ({ g_4(1,) }),
-        ({ g_5(1.5_f64,) }),
-        ({ g_6((x.as_pointer()),) })
-    );
+    printf!(b"%d %d %d\n", { g_4(1,) }, { g_5(1.5_f64,) }, {
+        g_6(x.as_pointer())
+    });
     printf!(
         b"%d %d\n",
-        (({ is_null_7((p).clone(),) }) as i32),
-        (({ is_null_8(Ptr::<()>::null().to_any(),) }) as i32)
+        ({ is_null_7((p).clone(),) }) as i32,
+        ({ is_null_8(Ptr::<()>::null().to_any(),) }) as i32
     );
     let five: Value<Tag<()>> = Rc::new(RefCell::new(Tag::new()));
     let t: Value<TrueType> = Rc::new(RefCell::new(TrueType));
-    let u: Value<TrueType> = Rc::new(RefCell::new((*t.borrow())));
+    let u: Value<TrueType> = Rc::new(RefCell::new(*t.borrow()));
     printf!(
         b"%d %d %d %d\n",
-        ({ integral_constant_operator_Call_9(LvalueRef::bind(five.as_pointer()),) }),
-        (5 as i32),
-        (({ integral_constant_operator_Call_10(LvalueRef::bind(t.as_pointer()),) }) as i32),
-        ((({ integral_constant_convert_11(LvalueRef::bind(u.as_pointer()),) }) as bool) as i32)
+        { integral_constant_operator_Call_9(LvalueRef::bind(five.as_pointer()),) },
+        5 as i32,
+        ({ integral_constant_operator_Call_10(LvalueRef::bind(t.as_pointer()),) }) as i32,
+        (({ integral_constant_convert_11(LvalueRef::bind(u.as_pointer()),) }) as bool) as i32
     );
-    printf!(b"%d\n", ((8usize == 8usize) as i32));
+    printf!(b"%d\n", (8usize == 8usize) as i32);
     0
 }
 pub fn integral_constant_operator_Call_9(_a0: LvalueRef<Const<Tag<()>>>) -> i32 {

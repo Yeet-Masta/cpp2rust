@@ -22,7 +22,7 @@ pub fn set_0(mut ref_: Ptr<i32>, mut val: i32) {
 }
 pub fn read_1(mut ref_: Ptr<i32>) -> i32 {
     let r: Ptr<i32> = (ref_).clone();
-    return (r.read());
+    return r.read();
 }
 pub fn main() {
     __cpp2rust_init_globals();
@@ -38,79 +38,81 @@ fn main_0() -> i32 {
     };
     {
         {
-            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(({ (*i1.borrow()) })));
+            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put({ *i1.borrow() }));
         };
         {
-            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(('\n' as i8)));
+            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put('\n' as i8));
         }
     };
     let i3: Value<i32> = Rc::new(RefCell::new(1));
     let i4: Value<i32> = Rc::new(RefCell::new(2));
     let mut ref_3: Ptr<i32> = (i3.as_pointer()).bind_lvalue().as_pointer();
     let mut ref_4: Ptr<i32> = (i4.as_pointer()).bind_lvalue().as_pointer();
-    (ref_3).write(((ref_4).read()));
+    (ref_3).write((ref_4).read());
     {
         {
             {
                 {
-                    libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(({ (*i3.borrow()) })));
+                    libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put({ *i3.borrow() }));
                 };
                 {
-                    libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((' ' as i8)));
+                    libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(' ' as i8));
                 }
             };
             {
-                libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(({ (*i4.borrow()) })));
+                libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put({ *i4.borrow() }));
             }
         };
         {
-            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(('\n' as i8)));
+            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put('\n' as i8));
         }
     };
-    ({ set_0((ref_1).clone(), 99) });
+    {
+        set_0((ref_1).clone(), 99)
+    };
     {
         match (
             {
                 {
-                    libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(({ (*i1.borrow()) })));
+                    libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put({ *i1.borrow() }));
                 };
                 {
-                    libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((' ' as i8)));
+                    libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(' ' as i8));
                     libcc2rs::cout()
                 }
             },
-            { ({ read_1((ref_1).clone()) }) },
+            { { read_1((ref_1).clone()) } },
         ) {
             (__tmp_0, mut __tmp_1) => {
-                __tmp_0.with_mut(|__v: &mut Stream| __v.put((__tmp_1)));
+                __tmp_0.with_mut(|__v: &mut Stream| __v.put(__tmp_1));
             }
         };
         {
-            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(('\n' as i8)));
+            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put('\n' as i8));
         }
     };
     let point: Value<Point> = Rc::new(RefCell::new(Point { x: 3, y: 4 }));
     let mut point_ref: Ptr<Point> = (point.as_pointer()).bind_lvalue().as_pointer();
-    field!((point_ref), x).write(30);
-    field!((point_ref), y).write(40);
+    field!(point_ref, x).write(30);
+    field!(point_ref, y).write(40);
     {
         {
             {
                 {
                     let mut __tmp_2 = { { (*point.borrow()).x } };
-                    libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((__tmp_2)));
+                    libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(__tmp_2));
                 };
                 {
-                    libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((' ' as i8)));
+                    libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(' ' as i8));
                 }
             };
             {
                 let mut __tmp_3 = { { (*point.borrow()).y } };
-                libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((__tmp_3)));
+                libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(__tmp_3));
             }
         };
         {
-            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(('\n' as i8)));
+            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put('\n' as i8));
         }
     };
     return 0;

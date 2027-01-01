@@ -21,7 +21,7 @@ pub struct Self_ {
 impl Self_ {
     pub fn get(this: LvalueRef<Const<Self>>) -> i32 {
         let this = this.const_cast();
-        return if (field!(this, p).cloned() == this) {
+        return if field!(this, p).cloned() == this {
             field!(this, v).read()
         } else {
             -1_i32
@@ -94,14 +94,13 @@ libcc2rs::shared_static!(
 );
 fn __init_b_2() {
     {
-        (field_ptr!((b_2.with(Value::clone).as_pointer()), next))
-            .write((a_3.with(|v| v.as_pointer())));
-        (field_ptr!((b_2.with(Value::clone).as_pointer()), v)).write(2);
+        (field_ptr!(b_2.with(Value::clone).as_pointer(), next)).write(a_3.with(|v| v.as_pointer()));
+        (field_ptr!(b_2.with(Value::clone).as_pointer(), v)).write(2);
     };
 }
 libcc2rs::shared_static!(
     pub static self_4: Value<i32> = Rc::new(RefCell::new(
-        (((::std::mem::size_of::<i32>() as usize).wrapping_add(1_usize)) as i32),
+        ((::std::mem::size_of::<i32>() as usize).wrapping_add(1_usize)) as i32,
     ));
 );
 #[derive(TypeTraits)]
@@ -119,8 +118,7 @@ libcc2rs::shared_static!(
 );
 fn __init_si_5() {
     {
-        (field_ptr!((si_5.with(Value::clone).as_pointer()), me))
-            .write((si_5.with(|v| v.as_pointer())));
+        (field_ptr!(si_5.with(Value::clone).as_pointer(), me)).write(si_5.with(|v| v.as_pointer()));
     };
 }
 libcc2rs::shared_static!(
@@ -136,29 +134,29 @@ pub fn main() {
 fn main_0() -> i32 {
     printf!(
         b"%d %d %d %d %d %d\n",
-        ({ Self_::get(LvalueRef::bind((ext_0.with(Ptr::clone)).clone()),) }),
-        ({
+        { Self_::get(LvalueRef::bind((ext_0.with(Ptr::clone)).clone()),) },
+        {
             Self_::get(LvalueRef::bind(
                 ({ (*h_1.with(Value::clone).borrow()).r.clone() }).clone(),
             ))
-        }),
+        },
         field!({ (*a_3.with(Value::clone).borrow()).next.clone() }, v).read(),
         field!({ (*b_2.with(Value::clone).borrow()).next.clone() }, v).read(),
         self_4.with(|rc| *rc.borrow()),
-        (({ { (*si_5.with(Value::clone).borrow()).me.clone() } } == {
-            (si_5.with(|v| v.as_pointer()))
-        }) as i32)
+        ({ { (*si_5.with(Value::clone).borrow()).me.clone() } } == {
+            si_5.with(|v| v.as_pointer())
+        }) as i32
     );
     printf!(
         b"%d\n",
-        (((*vp_6.with(Value::clone).borrow()) == (vp_6.with(|v| v.as_pointer())).to_any()) as i32)
+        ((*vp_6.with(Value::clone).borrow()) == (vp_6.with(|v| v.as_pointer())).to_any()) as i32
     );
     printf!(b"%zu\n", 4_usize);
     printf!(
         b"%d\n",
-        (({ { (*lsi_7.with(Value::clone).borrow()).me.clone() } } == {
-            (lsi_7.with(|v| v.as_pointer()))
-        }) as i32)
+        ({ { (*lsi_7.with(Value::clone).borrow()).me.clone() } } == {
+            lsi_7.with(|v| v.as_pointer())
+        }) as i32
     );
     return 0;
 }
@@ -167,8 +165,8 @@ libcc2rs::shared_static!(
 );
 fn __init_lsi_7() {
     {
-        (field_ptr!((lsi_7.with(Value::clone).as_pointer()), me))
-            .write((lsi_7.with(|v| v.as_pointer())));
+        (field_ptr!(lsi_7.with(Value::clone).as_pointer(), me))
+            .write(lsi_7.with(|v| v.as_pointer()));
     };
 }
 pub fn __cpp2rust_init_globals() {

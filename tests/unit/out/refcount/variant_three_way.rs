@@ -10,11 +10,11 @@ pub fn __invoke_0(f: RvalueRef<FnPtr<Generic>>, args: LvalueRef<f64>) -> f64 {
     let f = f.as_pointer();
     let args = args.as_pointer();
     {
-        return ({
+        return {
             ({ (*f.upgrade().deref()).clone() })
                 .spec::<fn(f64) -> f64>(0)
-                .call((args.read()))
-        });
+                .call(args.read())
+        };
     }
     panic!("ub: non-void function does not return a value")
 }
@@ -22,37 +22,37 @@ pub fn __invoke_1(f: RvalueRef<FnPtr<Generic>>, args: LvalueRef<i32>) -> i32 {
     let f = f.as_pointer();
     let args = args.as_pointer();
     {
-        return ({
+        return {
             ({ (*f.upgrade().deref()).clone() })
                 .spec::<fn(i32) -> i32>(1)
-                .call((args.read()))
-        });
+                .call(args.read())
+        };
     }
     panic!("ub: non-void function does not return a value")
 }
 libcc2rs::shared_static!(
-    pub static variant_npos_2: Value<usize> = Rc::new(RefCell::new((-1_i32 as usize)));
+    pub static variant_npos_2: Value<usize> = Rc::new(RefCell::new(-1_i32 as usize));
 );
 impl std_variant_int__double_ {
     pub fn constructor_4_1(this: Ptr<Self>, value: RvalueRef<i32>) {
         let value = value.as_pointer();
         field!(this, __all).write(<std___cpp2rust_alternatives_0__int__double_>::default());
-        field!(this, index_).write((0_u64 as usize));
+        field!(this, index_).write(0_u64 as usize);
         ({ __cpp2rust_alternative_3(LvalueRef::bind(field_ptr!(this, __all))) })
             .as_pointer()
-            .write(Ptr::alloc((value.read())));
+            .write(Ptr::alloc(value.read()));
     }
 }
 impl std_variant_int__double_ {
     pub fn constructor_4_2(this: Ptr<Self>, value: RvalueRef<f64>) {
         let value = value.as_pointer();
         field!(this, __all).write(<std___cpp2rust_alternatives_0__int__double_>::default());
-        field!(this, index_).write((1_u64 as usize));
+        field!(this, index_).write(1_u64 as usize);
         ({
             __cpp2rust_alternative_4(LvalueRef::bind(field_ptr!(field_ptr!(this, __all), __base)))
         })
         .as_pointer()
-        .write(Ptr::alloc((value.read())));
+        .write(Ptr::alloc(value.read()));
     }
 }
 libcc2rs::shared_static!(
@@ -83,7 +83,7 @@ pub struct std_variant_int__double_ {
 impl std_variant_int__double_ {
     pub fn valueless_by_exception(this: LvalueRef<Const<Self>>) -> bool {
         let this = this.const_cast();
-        return (field!(this, index_).read() == (18446744073709551615 as usize));
+        return field!(this, index_).read() == (18446744073709551615 as usize);
     }
     pub fn index(this: LvalueRef<Const<Self>>) -> usize {
         let this = this.const_cast();
@@ -92,8 +92,8 @@ impl std_variant_int__double_ {
     fn __destroy_20_0(this: LvalueRef<Self>) {
         let this = this.as_pointer();
         {
-            if (field!(this, index_).read() == (0_u64 as usize)) {
-                field!(this, index_).write((18446744073709551615 as usize));
+            if field!(this, index_).read() == (0_u64 as usize) {
+                field!(this, index_).write(18446744073709551615 as usize);
                 (({ __cpp2rust_alternative_3(LvalueRef::bind(field_ptr!(this, __all))) })
                     .as_pointer()
                     .read())
@@ -102,15 +102,17 @@ impl std_variant_int__double_ {
                     .as_pointer()
                     .write(Ptr::<i32>::null());
             } else {
-                ({ std_variant_int__double_::__destroy_20_1(LvalueRef::bind(this.clone())) });
+                {
+                    std_variant_int__double_::__destroy_20_1(LvalueRef::bind(this.clone()))
+                };
             }
         }
     }
     fn __destroy_20_1(this: LvalueRef<Self>) {
         let this = this.as_pointer();
         {
-            if (field!(this, index_).read() == (1_u64 as usize)) {
-                field!(this, index_).write((18446744073709551615 as usize));
+            if field!(this, index_).read() == (1_u64 as usize) {
+                field!(this, index_).write(18446744073709551615 as usize);
                 (({
                     __cpp2rust_alternative_4(LvalueRef::bind(field_ptr!(
                         field_ptr!(this, __all),
@@ -129,7 +131,9 @@ impl std_variant_int__double_ {
                 .as_pointer()
                 .write(Ptr::<f64>::null());
             } else {
-                ({ std_variant_int__double_::__destroy_20_2(LvalueRef::bind(this.clone())) });
+                {
+                    std_variant_int__double_::__destroy_20_2(LvalueRef::bind(this.clone()))
+                };
             }
         }
     }
@@ -141,11 +145,13 @@ impl std_variant_int__double_ {
 impl Destructible for std_variant_int__double_ {
     fn destroy(this: LvalueRef<Self>) {
         let this = this.as_pointer();
-        ({ std_variant_int__double_::__destroy_20_0(LvalueRef::bind(this.clone())) });
+        {
+            std_variant_int__double_::__destroy_20_0(LvalueRef::bind(this.clone()))
+        };
     }
 }
 libcc2rs::shared_static!(
-    pub static variant_size_v_17: Value<usize> = Rc::new(RefCell::new(((2 as u64) as usize)));
+    pub static variant_size_v_17: Value<usize> = Rc::new(RefCell::new((2 as u64) as usize));
 );
 #[derive(TypeTraits, CppRecord, Destructible, TriviallyDestructible)]
 #[byte_size(16)]
@@ -238,41 +244,41 @@ impl std_variant_int__double_ {}
 impl std_variant_int__double_ {}
 pub fn get_21(v: LvalueRef<std_variant_int__double_>) -> LvalueRef<i32> {
     let v = v.as_pointer();
-    if (({ std_variant_int__double_::index(LvalueRef::bind((v).clone())) }) != (0_u64 as usize)) {
+    if ({ std_variant_int__double_::index(LvalueRef::bind((v).clone())) }) != (0_u64 as usize) {
         std::process::abort();
     }
     return LvalueRef::bind(
-        (({ __cpp2rust_alternative_3(LvalueRef::bind(field_ptr!(v, __all))) })
+        ({ __cpp2rust_alternative_3(LvalueRef::bind(field_ptr!(v, __all))) })
             .as_pointer()
-            .read()),
+            .read(),
     );
 }
 pub fn get_22(v: LvalueRef<std_variant_int__double_>) -> LvalueRef<f64> {
     let v = v.as_pointer();
-    if (({ std_variant_int__double_::index(LvalueRef::bind((v).clone())) }) != (1_u64 as usize)) {
+    if ({ std_variant_int__double_::index(LvalueRef::bind((v).clone())) }) != (1_u64 as usize) {
         std::process::abort();
     }
     return LvalueRef::bind(
-        (({ __cpp2rust_alternative_4(LvalueRef::bind(field_ptr!(field_ptr!(v, __all), __base))) })
+        ({ __cpp2rust_alternative_4(LvalueRef::bind(field_ptr!(field_ptr!(v, __all), __base))) })
             .as_pointer()
-            .read()),
+            .read(),
     );
 }
 pub fn get_23(v: LvalueRef<Const<std_variant_int__double_>>) -> LvalueRef<Const<i32>> {
     let v = v.const_cast();
-    if (({ std_variant_int__double_::index(LvalueRef::bind((v).clone())) }) != (0_u64 as usize)) {
+    if ({ std_variant_int__double_::index(LvalueRef::bind((v).clone())) }) != (0_u64 as usize) {
         std::process::abort();
     }
-    return LvalueRef::bind(({ __cpp2rust_alternative_19(LvalueRef::bind(field_ptr!(v, __all))) }));
+    return LvalueRef::bind({ __cpp2rust_alternative_19(LvalueRef::bind(field_ptr!(v, __all))) });
 }
 pub fn get_24(v: LvalueRef<Const<std_variant_int__double_>>) -> LvalueRef<Const<f64>> {
     let v = v.const_cast();
-    if (({ std_variant_int__double_::index(LvalueRef::bind((v).clone())) }) != (1_u64 as usize)) {
+    if ({ std_variant_int__double_::index(LvalueRef::bind((v).clone())) }) != (1_u64 as usize) {
         std::process::abort();
     }
-    return LvalueRef::bind(
-        ({ __cpp2rust_alternative_20(LvalueRef::bind(field_ptr!(field_ptr!(v, __all), __base))) }),
-    );
+    return LvalueRef::bind({
+        __cpp2rust_alternative_20(LvalueRef::bind(field_ptr!(field_ptr!(v, __all), __base)))
+    });
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -287,9 +293,9 @@ impl std___cpp2rust_visitor_long__1_ {
     ) -> i64 {
         let f = f.as_pointer();
         let v = v.as_pointer();
-        return ({
+        return {
             std___cpp2rust_visitor_long__1_::visit_from_2_0_class__lambda_at_variant_three_way_cpp_12_29__class_std_variant_int__double__ref ( RvalueRef ::bind ( (f ).clone() ) , LvalueRef ::bind ( (v ).clone() ) , )
-        });
+        };
     }
     pub fn visit_from_2_0_class__lambda_at_variant_three_way_cpp_12_29__class_std_variant_int__double__ref(
         f: RvalueRef<FnPtr<Generic>>,
@@ -298,17 +304,17 @@ impl std___cpp2rust_visitor_long__1_ {
         let f = f.as_pointer();
         let v = v.as_pointer();
         {
-            if (({ std_variant_int__double_::index(LvalueRef::bind((v).clone())) })
-                != (0_u64 as usize))
+            if ({ std_variant_int__double_::index(LvalueRef::bind((v).clone())) })
+                != (0_u64 as usize)
             {
-                return ({
+                return {
                     std___cpp2rust_visitor_long__1_::visit_from_2_1_class__lambda_at_variant_three_way_cpp_12_29__class_std_variant_int__double__ref ( RvalueRef ::bind ( (f ).clone() ) , LvalueRef ::bind ( (v ).clone() ) , )
-                });
+                };
             }
         }
-        return ({
-            std___cpp2rust_visitor_long__0_::visit_1_class__lambda_at_variant_three_way_cpp_12_29__int_ref ( RvalueRef ::bind ( (f ).clone() ) , LvalueRef ::bind ( (( { get_21 ( LvalueRef ::bind ( (v ).clone() ) , ) } ) ).as_pointer() ) , )
-        });
+        return {
+            std___cpp2rust_visitor_long__0_::visit_1_class__lambda_at_variant_three_way_cpp_12_29__int_ref ( RvalueRef ::bind ( (f ).clone() ) , LvalueRef ::bind ( (  { get_21 ( LvalueRef ::bind ( (v ).clone() ) , ) }   ).as_pointer() ) , )
+        };
     }
     pub fn visit_from_2_1_class__lambda_at_variant_three_way_cpp_12_29__class_std_variant_int__double__ref(
         f: RvalueRef<FnPtr<Generic>>,
@@ -317,9 +323,9 @@ impl std___cpp2rust_visitor_long__1_ {
         let f = f.as_pointer();
         let v = v.as_pointer();
         {}
-        return ({
-            std___cpp2rust_visitor_long__0_::visit_1_class__lambda_at_variant_three_way_cpp_12_29__double_ref ( RvalueRef ::bind ( (f ).clone() ) , LvalueRef ::bind ( (( { get_22 ( LvalueRef ::bind ( (v ).clone() ) , ) } ) ).as_pointer() ) , )
-        });
+        return {
+            std___cpp2rust_visitor_long__0_::visit_1_class__lambda_at_variant_three_way_cpp_12_29__double_ref ( RvalueRef ::bind ( (f ).clone() ) , LvalueRef ::bind ( (  { get_22 ( LvalueRef ::bind ( (v ).clone() ) , ) }   ).as_pointer() ) , )
+        };
     }
 }
 #[derive(TypeTraits)]
@@ -336,12 +342,12 @@ impl std___cpp2rust_visitor_long__0_ {
         let f = f.as_pointer();
         let args = args.as_pointer();
         {
-            return (({
+            return ({
                 __invoke_1(
                     RvalueRef::bind((f).clone()),
                     LvalueRef::bind((args).clone()),
                 )
-            }) as i64);
+            }) as i64;
         }
         panic!("ub: non-void function does not return a value")
     }
@@ -352,12 +358,12 @@ impl std___cpp2rust_visitor_long__0_ {
         let f = f.as_pointer();
         let args = args.as_pointer();
         {
-            return (({
+            return ({
                 __invoke_0(
                     RvalueRef::bind((f).clone()),
                     LvalueRef::bind((args).clone()),
                 )
-            }) as i64);
+            }) as i64;
         }
         panic!("ub: non-void function does not return a value")
     }
@@ -373,9 +379,9 @@ pub fn visit_25(
     {
         std::process::abort();
     }
-    return ({
+    return {
         std___cpp2rust_visitor_long__1_::visit_1_class__lambda_at_variant_three_way_cpp_12_29__class_std_variant_int__double__ref ( RvalueRef ::bind ( (f ).clone() ) , LvalueRef ::bind ( (variants ).clone() ) , )
-    });
+    };
 }
 pub fn __cpp2rust_variant_equal_26(
     a: LvalueRef<Const<std_variant_int__double_>>,
@@ -384,25 +390,24 @@ pub fn __cpp2rust_variant_equal_26(
     let a = a.const_cast();
     let b = b.const_cast();
     {
-        if (({ std_variant_int__double_::index(LvalueRef::bind((a).clone())) }) != (0_u64 as usize))
-        {
-            return ({
+        if ({ std_variant_int__double_::index(LvalueRef::bind((a).clone())) }) != (0_u64 as usize) {
+            return {
                 __cpp2rust_variant_equal_27(
                     LvalueRef::bind((a).clone()),
                     LvalueRef::bind((b).clone()),
                 )
-            });
+            };
         }
     }
-    return ({
-        (({ get_23(LvalueRef::bind((a).clone())) })
+    return {
+        ({ get_23(LvalueRef::bind((a).clone())) })
             .const_cast()
-            .read())
+            .read()
     } == {
-        (({ get_23(LvalueRef::bind((b).clone())) })
+        ({ get_23(LvalueRef::bind((b).clone())) })
             .const_cast()
-            .read())
-    });
+            .read()
+    };
 }
 pub fn __cpp2rust_variant_equal_27(
     a: LvalueRef<Const<std_variant_int__double_>>,
@@ -411,15 +416,15 @@ pub fn __cpp2rust_variant_equal_27(
     let a = a.const_cast();
     let b = b.const_cast();
     {}
-    return ({
-        (({ get_24(LvalueRef::bind((a).clone())) })
+    return {
+        ({ get_24(LvalueRef::bind((a).clone())) })
             .const_cast()
-            .read())
+            .read()
     } == {
-        (({ get_24(LvalueRef::bind((b).clone())) })
+        ({ get_24(LvalueRef::bind((b).clone())) })
             .const_cast()
-            .read())
-    });
+            .read()
+    };
 }
 pub fn operator_eq_28(
     a: LvalueRef<Const<std_variant_int__double_>>,
@@ -427,9 +432,9 @@ pub fn operator_eq_28(
 ) -> bool {
     let a = a.const_cast();
     let b = b.const_cast();
-    if ({ ({ std_variant_int__double_::index(LvalueRef::bind((a).clone())) }) } != {
-        ({ std_variant_int__double_::index(LvalueRef::bind((b).clone())) })
-    }) {
+    if { { std_variant_int__double_::index(LvalueRef::bind((a).clone())) } } != {
+        { std_variant_int__double_::index(LvalueRef::bind((b).clone())) }
+    } {
         return false;
     }
     return ({ std_variant_int__double_::valueless_by_exception(LvalueRef::bind((a).clone())) })
@@ -444,26 +449,23 @@ pub fn __cpp2rust_variant_compare_29(
     let a = a.const_cast();
     let b = b.const_cast();
     {
-        if (({ std_variant_int__double_::index(LvalueRef::bind((a).clone())) }) != (0_u64 as usize))
-        {
-            return ({
+        if ({ std_variant_int__double_::index(LvalueRef::bind((a).clone())) }) != (0_u64 as usize) {
+            return {
                 __cpp2rust_variant_compare_30(
                     LvalueRef::bind((a).clone()),
                     LvalueRef::bind((b).clone()),
                 )
-            });
+            };
         }
     }
-    return libcc2rs::PartialOrdering::from(
-        (libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(
-            &(({ get_23(LvalueRef::bind((a).clone())) })
-                .const_cast()
-                .read()),
-            &(({ get_23(LvalueRef::bind((b).clone())) })
-                .const_cast()
-                .read()),
-        ))),
-    );
+    return libcc2rs::PartialOrdering::from(libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(
+        &(({ get_23(LvalueRef::bind((a).clone())) })
+            .const_cast()
+            .read()),
+        &(({ get_23(LvalueRef::bind((b).clone())) })
+            .const_cast()
+            .read()),
+    )));
 }
 pub fn __cpp2rust_variant_compare_30(
     a: LvalueRef<Const<std_variant_int__double_>>,
@@ -487,47 +489,47 @@ pub fn operator_cmp_31(
 ) -> libcc2rs::PartialOrdering {
     let a = a.const_cast();
     let b = b.const_cast();
-    if ({ ({ std_variant_int__double_::index(LvalueRef::bind((a).clone())) }) } != {
-        ({ std_variant_int__double_::index(LvalueRef::bind((b).clone())) })
-    }) {
-        return libcc2rs::PartialOrdering::from(
-            (libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(
+    if { { std_variant_int__double_::index(LvalueRef::bind((a).clone())) } } != {
+        { std_variant_int__double_::index(LvalueRef::bind((b).clone())) }
+    } {
+        return libcc2rs::PartialOrdering::from(libcc2rs::StrongOrdering::from(
+            std::cmp::Ord::cmp(
                 &(({ std_variant_int__double_::index(LvalueRef::bind((a).clone())) })
                     .wrapping_add(1_usize)),
                 &(({ std_variant_int__double_::index(LvalueRef::bind((b).clone())) })
                     .wrapping_add(1_usize)),
-            ))),
-        );
+            ),
+        ));
     }
-    if ({ std_variant_int__double_::valueless_by_exception(LvalueRef::bind((a).clone())) }) {
-        return libcc2rs::PartialOrdering::from(
-            ({ (*libcc2rs::strong_ordering_equal().upgrade().deref()) }),
-        );
+    if { std_variant_int__double_::valueless_by_exception(LvalueRef::bind((a).clone())) } {
+        return libcc2rs::PartialOrdering::from({
+            *libcc2rs::strong_ordering_equal().upgrade().deref()
+        });
     }
-    return ({
+    return {
         __cpp2rust_variant_compare_29(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone()))
-    });
+    };
 }
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    object!(a, (std_variant_int__double_), |a| {
+    object!(a, std_variant_int__double_, |a| {
         temporary!(__tmp_0: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         std_variant_int__double_::constructor_4_1(
             a.clone(),
             RvalueRef::bind(temporary!(__tmp_0 = Rc::new(RefCell::new(1)))),
         )
     });
-    object!(b, (std_variant_int__double_), |b| {
+    object!(b, std_variant_int__double_, |b| {
         temporary!(__tmp_1: Value<f64 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         std_variant_int__double_::constructor_4_2(
             b.clone(),
             RvalueRef::bind(temporary!(__tmp_1 = Rc::new(RefCell::new(2.5_f64)))),
         )
     });
-    object!(c, (std_variant_int__double_), |c| {
+    object!(c, std_variant_int__double_, |c| {
         temporary!(__tmp_2: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         std_variant_int__double_::constructor_4_1(
             c.clone(),
@@ -540,79 +542,73 @@ fn main_0() -> i32 {
                 match (
                     {
                         let mut __tmp_6 = {
-                            (libcc2rs::is_lt(
-                                ({
-                                    operator_cmp_31(
-                                        LvalueRef::bind(a.as_pointer()),
-                                        LvalueRef::bind(b.as_pointer()),
-                                    )
-                                }),
-                            ))
+                            libcc2rs::is_lt({
+                                operator_cmp_31(
+                                    LvalueRef::bind(a.as_pointer()),
+                                    LvalueRef::bind(b.as_pointer()),
+                                )
+                            })
                         };
-                        libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((__tmp_6)));
+                        libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(__tmp_6));
                         libcc2rs::cout()
                     },
                     {
-                        (libcc2rs::is_gt(
-                            ({
-                                operator_cmp_31(
-                                    LvalueRef::bind(c.as_pointer()),
-                                    LvalueRef::bind(a.as_pointer()),
-                                )
-                            }),
-                        ))
+                        libcc2rs::is_gt({
+                            operator_cmp_31(
+                                LvalueRef::bind(c.as_pointer()),
+                                LvalueRef::bind(a.as_pointer()),
+                            )
+                        })
                     },
                 ) {
                     (__tmp_5, mut __tmp_7) => {
-                        __tmp_5.with_mut(|__v: &mut Stream| __v.put((__tmp_7)));
+                        __tmp_5.with_mut(|__v: &mut Stream| __v.put(__tmp_7));
                         (__tmp_5).clone()
                     }
                 },
                 {
-                    (libcc2rs::is_lteq(
-                        ({
-                            operator_cmp_31(
-                                LvalueRef::bind(a.as_pointer()),
-                                LvalueRef::bind(c.as_pointer()),
-                            )
-                        }),
-                    ))
+                    libcc2rs::is_lteq({
+                        operator_cmp_31(
+                            LvalueRef::bind(a.as_pointer()),
+                            LvalueRef::bind(c.as_pointer()),
+                        )
+                    })
                 },
             ) {
                 (__tmp_4, mut __tmp_8) => {
-                    __tmp_4.with_mut(|__v: &mut Stream| __v.put((__tmp_8)));
+                    __tmp_4.with_mut(|__v: &mut Stream| __v.put(__tmp_8));
                     (__tmp_4).clone()
                 }
             },
             {
-                ({
+                {
                     operator_eq_28(
                         LvalueRef::bind(b.as_pointer()),
                         LvalueRef::bind(b.as_pointer()),
                     )
-                })
+                }
             },
         ) {
             (__tmp_3, mut __tmp_9) => {
-                __tmp_3.with_mut(|__v: &mut Stream| __v.put((__tmp_9)));
+                __tmp_3.with_mut(|__v: &mut Stream| __v.put(__tmp_9));
             }
         };
         {
-            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(('\n' as i8)));
+            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put('\n' as i8));
         }
     };
     let mut r: i64 = {
         temporary!(__tmp_10: Value<FnPtr<Generic> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        ({
+        {
             temporary!(
                 __tmp_10 = Rc::new(RefCell::new(lambda!(
                     Generic,
                     {},
                     |mut x: f64| -> f64 {
-                        return (x * 2_f64);
+                        return x * 2_f64;
                     },
                     |mut x: i32| -> i32 {
-                        return (x * 2);
+                        return x * 2;
                     }
                 )))
             );
@@ -620,14 +616,14 @@ fn main_0() -> i32 {
                 RvalueRef::bind(__tmp_10.as_pointer()),
                 LvalueRef::bind(c.as_pointer()),
             )
-        })
+        }
     };
     {
         {
-            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((r)));
+            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(r));
         };
         {
-            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(('\n' as i8)));
+            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put('\n' as i8));
         }
     };
     const _: () = assert!(

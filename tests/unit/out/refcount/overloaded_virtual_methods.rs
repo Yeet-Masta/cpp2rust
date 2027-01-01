@@ -71,12 +71,12 @@ impl A {
     pub fn accept(this: LvalueRef<Const<Self>>, v: LvalueRef<V>) {
         let this = this.const_cast();
         let v = v.as_pointer();
-        ({
+        {
             V::visit_1_virtual(
                 LvalueRef::bind((v).clone()),
                 LvalueRef::bind((this).clone()),
             )
-        });
+        };
     }
     pub fn constructor_1(this: Ptr<Self>) {
         this.write(<Self as Default>::default());
@@ -100,12 +100,12 @@ impl B {
     pub fn accept(this: LvalueRef<Const<Self>>, v: LvalueRef<V>) {
         let this = this.const_cast();
         let v = v.as_pointer();
-        ({
+        {
             V::visit_2_virtual(
                 LvalueRef::bind((v).clone()),
                 LvalueRef::bind((this).clone()),
             )
-        });
+        };
     }
     pub fn constructor_1(this: Ptr<Self>) {
         this.write(<Self as Default>::default());
@@ -190,7 +190,7 @@ impl P {
         let this = this.as_pointer();
         let b = b.const_cast();
         {
-            let __rhs = (10 * field!(b, y).read());
+            let __rhs = 10 * field!(b, y).read();
             field!(this, n).with_mut(|__v| *__v = *__v + __rhs)
         };
     }
@@ -288,7 +288,7 @@ impl Q {
             };
             {
                 let mut __tmp_0 = { field!(b, y).read() };
-                libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((__tmp_0)));
+                libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(__tmp_0));
             }
         };
     }
@@ -309,7 +309,7 @@ impl Q {
             };
             {
                 let mut __tmp_1 = { field!(a, x).read() };
-                libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((__tmp_1)));
+                libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(__tmp_1));
             }
         };
     }
@@ -343,38 +343,40 @@ fn main_0() -> i32 {
     object!(q, Q::constructor_1());
     let a: Value<A> = Rc::new(RefCell::new(<A>::default()));
     let b: Value<B> = Rc::new(RefCell::new(<B>::default()));
-    ({
+    {
         A::accept(
             LvalueRef::bind(a.as_pointer()),
             LvalueRef::bind(field_ptr!(p.as_pointer(), __base)),
         )
-    });
-    ({
+    };
+    {
         B::accept(
             LvalueRef::bind(b.as_pointer()),
             LvalueRef::bind(field_ptr!(p.as_pointer(), __base)),
         )
-    });
-    ({
+    };
+    {
         A::accept(
             LvalueRef::bind(a.as_pointer()),
             LvalueRef::bind(field_ptr!(q.as_pointer(), __base)),
         )
-    });
-    ({
+    };
+    {
         B::accept(
             LvalueRef::bind(b.as_pointer()),
             LvalueRef::bind(field_ptr!(q.as_pointer(), __base)),
         )
-    });
-    ({ Q::visit_2(LvalueRef::bind(q.as_pointer()), 3) });
+    };
+    {
+        Q::visit_2(LvalueRef::bind(q.as_pointer()), 3)
+    };
     {
         {
             let mut __tmp_2 = { { (*p.borrow()).n } };
-            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((__tmp_2)));
+            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(__tmp_2));
         };
         {
-            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(('\n' as i8)));
+            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put('\n' as i8));
         }
     };
     0

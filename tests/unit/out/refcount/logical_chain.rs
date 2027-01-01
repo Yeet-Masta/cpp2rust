@@ -28,7 +28,7 @@ pub fn main() {
 }
 fn main_0(c: i32, v: Ptr<Ptr<i8>>) -> i32 {
     let mut a: i32 = c;
-    if (((a == 1) && (a != 0) && (!(a != 0))) || (a > 0) || (a == 7) || ((a == 9) || (a == 10))) {
+    if ((a == 1) && (a != 0) && (!(a != 0))) || (a > 0) || (a == 7) || ((a == 9) || (a == 10)) {
         {
             let mut __bytes = (Ptr::<i8>::from_string_literal(b"x")).to_c_u8_bytes();
             __bytes.push(b'\n');
@@ -38,11 +38,11 @@ fn main_0(c: i32, v: Ptr<Ptr<i8>>) -> i32 {
             }
         };
     }
-    let mut r: i32 = (((a != 0) || (c > 3) || (a < 0)) as i32);
-    'loop_: while ((a != 0) && (c != 0) && (r != 0)) {
+    let mut r: i32 = ((a != 0) || (c > 3) || (a < 0)) as i32;
+    'loop_: while (a != 0) && (c != 0) && (r != 0) {
         a = 0;
     }
-    printf!(b"%d %d\n", r, (((a != 0) || (r != 0) || (c != 0)) as i32));
+    printf!(b"%d %d\n", r, ((a != 0) || (r != 0) || (c != 0)) as i32);
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

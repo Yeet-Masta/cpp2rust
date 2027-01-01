@@ -9,19 +9,19 @@ use std::rc::{Rc, Weak};
 impl std_chrono_duration_long__std_ratio_86400__1__ {
     pub fn constructor_3_1(this: Ptr<Self>, count: LvalueRef<Const<i32>>) {
         let count = count.const_cast();
-        field!(this, count_).write(((count.read()) as i64));
+        field!(this, count_).write((count.read()) as i64);
     }
 }
 impl std_chrono_duration_long__std_ratio_86400__1__ {
     pub fn constructor_3_2(this: Ptr<Self>, count: LvalueRef<Const<i64>>) {
         let count = count.const_cast();
-        field!(this, count_).write(((count.read()) as i64));
+        field!(this, count_).write((count.read()) as i64);
     }
 }
 impl std_chrono_duration_long__std_ratio_86400__1__ {
     pub fn constructor_3_3(this: Ptr<Self>, count: LvalueRef<Const<u32>>) {
         let count = count.const_cast();
-        field!(this, count_).write(((count.read()) as i64));
+        field!(this, count_).write((count.read()) as i64);
     }
 }
 #[derive(TypeTraits)]
@@ -61,7 +61,7 @@ impl std_chrono_duration_long__std_ratio_86400__1__ {
                     __v.as_pointer(),
                     LvalueRef::bind(temporary!(
                         __tmp_0 =
-                            Rc::new(RefCell::new(({ std_chrono_duration_values_long_::zero() })))
+                            Rc::new(RefCell::new({ std_chrono_duration_values_long_::zero() }))
                     )),
                 );
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
@@ -83,7 +83,7 @@ impl std_chrono_duration_values_long_ {
         return <i64>::MAX;
     }
     pub fn min() -> i64 {
-        return (-9223372036854775808 as i64);
+        return -9223372036854775808 as i64;
     }
 }
 impl std_chrono_duration_long__std_ratio_86400__1__ {}
@@ -101,11 +101,11 @@ pub struct std_chrono_day {
 }
 impl std_chrono_day {
     pub fn constructor_2(this: Ptr<Self>, mut value: u32) {
-        field!(this, value_).write((value as u8));
+        field!(this, value_).write(value as u8);
     }
     pub fn to_u32(this: LvalueRef<Const<Self>>) -> u32 {
         let this = this.const_cast();
-        return (field!(this, value_).read() as u32);
+        return field!(this, value_).read() as u32;
     }
     pub fn ok(this: LvalueRef<Const<Self>>) -> bool {
         let this = this.const_cast();
@@ -156,11 +156,11 @@ impl std_chrono_day {
     }
     pub fn operator_post_inc_7(this: LvalueRef<Self>, mut _a0: i32) -> std_chrono_day {
         let this = this.as_pointer();
-        let mut old: std_chrono_day = (*this.upgrade().deref());
+        let mut old: std_chrono_day = *this.upgrade().deref();
         {
             temporary!(__tmp_6: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             temporary!(__tmp_5: Value<std_chrono_duration_long__std_ratio_86400__1__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            ({
+            {
                 temporary!(
                     __tmp_5,
                     std_chrono_duration_long__std_ratio_86400__1__::constructor_3_1(
@@ -172,17 +172,17 @@ impl std_chrono_day {
                     LvalueRef::bind((this).clone()),
                     LvalueRef::bind(__tmp_5.as_pointer()),
                 )
-            })
+            }
         };
         return old;
     }
     pub fn operator_post_dec_8(this: LvalueRef<Self>, mut _a0: i32) -> std_chrono_day {
         let this = this.as_pointer();
-        let mut old: std_chrono_day = (*this.upgrade().deref());
+        let mut old: std_chrono_day = *this.upgrade().deref();
         {
             temporary!(__tmp_8: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             temporary!(__tmp_7: Value<std_chrono_duration_long__std_ratio_86400__1__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            ({
+            {
                 temporary!(
                     __tmp_7,
                     std_chrono_duration_long__std_ratio_86400__1__::constructor_3_1(
@@ -194,7 +194,7 @@ impl std_chrono_day {
                     LvalueRef::bind((this).clone()),
                     LvalueRef::bind(__tmp_7.as_pointer()),
                 )
-            })
+            }
         };
         return old;
     }
@@ -204,16 +204,11 @@ impl std_chrono_day {
     ) -> LvalueRef<std_chrono_day> {
         let this = this.as_pointer();
         let n = n.const_cast();
-        let __rhs = ({
-            std_chrono_day::__add(
-                (field!(this, value_).read() as u32),
-                ({
-                    std_chrono_duration_long__std_ratio_86400__1__::count(LvalueRef::bind(
-                        (n).clone(),
-                    ))
-                }),
-            )
-        });
+        let __rhs = {
+            std_chrono_day::__add(field!(this, value_).read() as u32, {
+                std_chrono_duration_long__std_ratio_86400__1__::count(LvalueRef::bind((n).clone()))
+            })
+        };
         field!(this, value_).write(__rhs);
         return LvalueRef::bind((this).clone());
     }
@@ -223,16 +218,16 @@ impl std_chrono_day {
     ) -> LvalueRef<std_chrono_day> {
         let this = this.as_pointer();
         let n = n.const_cast();
-        let __rhs = ({
+        let __rhs = {
             std_chrono_day::__add(
-                (field!(this, value_).read() as u32),
+                field!(this, value_).read() as u32,
                 -({
                     std_chrono_duration_long__std_ratio_86400__1__::count(LvalueRef::bind(
                         (n).clone(),
                     ))
                 }),
             )
-        });
+        };
         field!(this, value_).write(__rhs);
         return LvalueRef::bind((this).clone());
     }
@@ -242,9 +237,7 @@ impl std_chrono_day {
     ) -> bool {
         let this = this.const_cast();
         let other = other.const_cast();
-        return ({ (field!(this, value_).read() as i32) } == {
-            (field!(other, value_).read() as i32)
-        });
+        return { field!(this, value_).read() as i32 } == { field!(other, value_).read() as i32 };
     }
     pub fn operator_cmp(
         this: LvalueRef<Const<Self>>,
@@ -258,7 +251,7 @@ impl std_chrono_day {
         ));
     }
     fn __add(mut value: u32, mut n: i64) -> u8 {
-        return (((value as i64) + n) as u8);
+        return ((value as i64) + n) as u8;
     }
 }
 pub fn main() {
@@ -268,7 +261,7 @@ pub fn main() {
 fn main_0() -> i32 {
     let mut n: u32 = 17_u32;
     object!(d, std_chrono_day::constructor_2(n));
-    assert!((({ std_chrono_day::to_u32(LvalueRef::bind(d.as_pointer()),) }) == 17_u32));
+    assert!(({ std_chrono_day::to_u32(LvalueRef::bind(d.as_pointer()),) }) == 17_u32);
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

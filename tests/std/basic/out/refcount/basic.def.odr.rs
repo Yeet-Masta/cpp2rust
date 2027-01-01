@@ -95,7 +95,9 @@ impl Destructible for LifetimeTracked {
     }
 }
 pub fn test_5() {
-    ({ HasConstexprCtor::reset() });
+    {
+        HasConstexprCtor::reset()
+    };
     let arr: Value<Box<[HasConstexprCtor]>> = Rc::new(RefCell::new(
         (0..2).map(|_| ZeroInitialization::zero_init()).collect(),
     ));
@@ -123,12 +125,14 @@ pub fn test_5() {
                 };
             }
         })));
-    assert!((copyCount_0.with(|rc| *rc.borrow()) == 0));
-    assert!(({ (({ (*f.borrow()).call() }) == 4) }));
-    assert!((copyCount_0.with(|rc| *rc.borrow()) == 0));
+    assert!(copyCount_0.with(|rc| *rc.borrow()) == 0);
+    assert!({ ({ (*f.borrow()).call() }) == 4 });
+    assert!(copyCount_0.with(|rc| *rc.borrow()) == 0);
 }
 pub fn test_6() {
-    ({ HasConstexprCtor::reset() });
+    {
+        HasConstexprCtor::reset()
+    };
     object!(k, HasConstexprCtor::constructor_1(5));
     let f: Value<FnPtr<fn() -> i32>> =
         Rc::new(RefCell::new(FnPtr::<fn() -> i32>::new(|| -> i32 {
@@ -144,12 +148,14 @@ pub fn test_6() {
                 };
             }
         })));
-    assert!((copyCount_0.with(|rc| *rc.borrow()) == 0));
-    assert!(({ (({ (*f.borrow()).call() }) == 5) }));
-    assert!((copyCount_0.with(|rc| *rc.borrow()) == 0));
+    assert!(copyCount_0.with(|rc| *rc.borrow()) == 0);
+    assert!({ ({ (*f.borrow()).call() }) == 5 });
+    assert!(copyCount_0.with(|rc| *rc.borrow()) == 0);
 }
 pub fn test_7() {
-    ({ HasConstexprCtor::reset() });
+    {
+        HasConstexprCtor::reset()
+    };
     object!(k1, HasConstexprCtor::constructor_1(7));
     object!(k2, HasConstexprCtor::constructor_1(9));
     let f: Value<FnPtr<fn(bool) -> i32>> = Rc::new(RefCell::new(FnPtr::<fn(bool) -> i32>::new(
@@ -157,35 +163,37 @@ pub fn test_7() {
             {
                 return {
                     (if b {
-                        ({
+                        {
                             let __v: Value<HasConstexprCtor> =
                                 Rc::new(RefCell::new(ZeroInitialization::zero_init()));
                             HasConstexprCtor::constructor_1(__v.as_pointer(), 7);
                             Rc::try_unwrap(__v).ok().unwrap().into_inner()
-                        })
+                        }
                     } else {
-                        ({
+                        {
                             let __v: Value<HasConstexprCtor> =
                                 Rc::new(RefCell::new(ZeroInitialization::zero_init()));
                             HasConstexprCtor::constructor_1(__v.as_pointer(), 9);
                             Rc::try_unwrap(__v).ok().unwrap().into_inner()
-                        })
+                        }
                     })
                     .m
                 };
             }
         },
     )));
-    assert!((copyCount_0.with(|rc| *rc.borrow()) == 0));
-    assert!(({ (({ (*f.borrow()).call(true,) }) == 7) }));
-    assert!(({ (({ (*f.borrow()).call(false,) }) == 9) }));
-    assert!((copyCount_0.with(|rc| *rc.borrow()) == 0));
+    assert!(copyCount_0.with(|rc| *rc.borrow()) == 0);
+    assert!({ ({ (*f.borrow()).call(true,) }) == 7 });
+    assert!({ ({ (*f.borrow()).call(false,) }) == 9 });
+    assert!(copyCount_0.with(|rc| *rc.borrow()) == 0);
 }
 thread_local!(
     pub static left_8: Value<i32> = Rc::new(RefCell::new(0_i32));
 );
 pub fn test_9() {
-    ({ HasConstexprCtor::reset() });
+    {
+        HasConstexprCtor::reset()
+    };
     object!(k, HasConstexprCtor::constructor_1(5));
     let f: Value<FnPtr<fn() -> i32>> =
         Rc::new(RefCell::new(FnPtr::<fn() -> i32>::new(|| -> i32 {
@@ -193,22 +201,22 @@ pub fn test_9() {
                 return {
                     {
                         (*left_8.with(Value::clone).borrow_mut()).prefix_inc();
-                        ({
+                        {
                             let __v: Value<HasConstexprCtor> =
                                 Rc::new(RefCell::new(ZeroInitialization::zero_init()));
                             HasConstexprCtor::constructor_1(__v.as_pointer(), 5);
                             Rc::try_unwrap(__v).ok().unwrap().into_inner()
-                        })
+                        }
                     }
                     .m
                 };
             }
         })));
-    assert!((copyCount_0.with(|rc| *rc.borrow()) == 0));
-    assert!((left_8.with(|rc| *rc.borrow()) == 0));
-    assert!(({ (({ (*f.borrow()).call() }) == 5) }));
-    assert!((left_8.with(|rc| *rc.borrow()) == 1));
-    assert!((copyCount_0.with(|rc| *rc.borrow()) == 0));
+    assert!(copyCount_0.with(|rc| *rc.borrow()) == 0);
+    assert!(left_8.with(|rc| *rc.borrow()) == 0);
+    assert!({ ({ (*f.borrow()).call() }) == 5 });
+    assert!(left_8.with(|rc| *rc.borrow()) == 1);
+    assert!(copyCount_0.with(|rc| *rc.borrow()) == 0);
 }
 thread_local!(
     pub static derived_calls_10: Value<i32> = Rc::new(RefCell::new(0_i32));
@@ -241,8 +249,10 @@ pub fn test_11() {
     );
     let mut p: PtrDyn<dyn p4_1_pure_virtual_without_definition_HasPureVirtual> =
         (d.as_pointer()).to_dyn::<dyn p4_1_pure_virtual_without_definition_HasPureVirtual>(|w| w);
-    ({ (*p.upgrade().deref_mut()).f() });
-    assert!((derived_calls_10.with(|rc| *rc.borrow()) == 1));
+    {
+        (*p.upgrade().deref_mut()).f()
+    };
+    assert!(derived_calls_10.with(|rc| *rc.borrow()) == 1);
 }
 thread_local!(
     pub static global_12: Value<LifetimeTracked> = {
@@ -261,19 +271,27 @@ thread_local!(
     };
 );
 pub fn test_13() {
-    ({ LifetimeTracked::reset() });
+    {
+        LifetimeTracked::reset()
+    };
     let r: Ptr<LifetimeTracked> = global_12.with(|v| v.as_pointer());
     let f: Value<FnPtr<fn()>> = Rc::new(RefCell::new(FnPtr::<fn()>::new(|| {
-        ({ LifetimeTracked::use_(LvalueRef::bind((global_12.with(|v| v.as_pointer())))) });
+        {
+            LifetimeTracked::use_(LvalueRef::bind(global_12.with(|v| v.as_pointer())))
+        };
     })));
-    assert!((copyCount_2.with(|rc| *rc.borrow()) == 0));
-    ({ (*f.borrow()).call() });
-    assert!((copyCount_2.with(|rc| *rc.borrow()) == 0));
-    assert!(({ (*global_12.with(Value::clone).borrow()).uses } == 1));
-    assert!((ctorCount_1.with(|rc| *rc.borrow()) == 0));
+    assert!(copyCount_2.with(|rc| *rc.borrow()) == 0);
+    {
+        (*f.borrow()).call()
+    };
+    assert!(copyCount_2.with(|rc| *rc.borrow()) == 0);
+    assert!({ (*global_12.with(Value::clone).borrow()).uses } == 1);
+    assert!(ctorCount_1.with(|rc| *rc.borrow()) == 0);
 }
 pub fn test_14() {
-    ({ LifetimeTracked::reset() });
+    {
+        LifetimeTracked::reset()
+    };
     object!(t, LifetimeTracked::constructor_1());
     let r: Ptr<LifetimeTracked> = t.as_pointer();
     let f: Value<FnPtr<fn()>> = Rc::new(RefCell::new(lambda!(
@@ -287,31 +305,37 @@ pub fn test_14() {
             }));
         },
         || {
-            ({ LifetimeTracked::use_(LvalueRef::bind(r.as_pointer())) });
+            {
+                LifetimeTracked::use_(LvalueRef::bind(r.as_pointer()))
+            };
         }
     )));
     let _dtor_f = DestroyGuard::new(&f);
-    assert!((copyCount_2.with(|rc| *rc.borrow()) == 1));
-    ({ (*f.borrow()).call() });
-    assert!((copyCount_2.with(|rc| *rc.borrow()) == 1));
-    assert!((useCount_4.with(|rc| *rc.borrow()) == 1));
-    assert!(({ (*t.borrow()).uses } == 0));
+    assert!(copyCount_2.with(|rc| *rc.borrow()) == 1);
+    {
+        (*f.borrow()).call()
+    };
+    assert!(copyCount_2.with(|rc| *rc.borrow()) == 1);
+    assert!(useCount_4.with(|rc| *rc.borrow()) == 1);
+    assert!({ (*t.borrow()).uses } == 0);
 }
 pub fn test_15() {
     let n: Value<i32> = Rc::new(RefCell::new(5));
     let f: Value<FnPtr<fn() -> Ptr<i32>>> = Rc::new(RefCell::new(lambda!(
         {
-            let n: Value<i32> = Rc::new(RefCell::new((*n.borrow())));
+            let n: Value<i32> = Rc::new(RefCell::new(*n.borrow()));
         },
         || -> Ptr<i32> {
-            return (n.as_pointer());
+            return n.as_pointer();
         }
     )));
-    assert!(({ (({ (*f.borrow()).call() }) != (n.as_pointer())) }));
-    assert!(({ ((({ (*f.borrow()).call() }).read()) == 5) }));
+    assert!({ ({ (*f.borrow()).call() }) != (n.as_pointer()) });
+    assert!({ (({ (*f.borrow()).call() }).read()) == 5 });
 }
 pub fn test_16() {
-    ({ HasConstexprCtor::reset() });
+    {
+        HasConstexprCtor::reset()
+    };
     object!(k, HasConstexprCtor::constructor_1(5));
     let f: Value<FnPtr<fn() -> i32>> = Rc::new(RefCell::new(lambda!(
         {
@@ -331,19 +355,19 @@ pub fn test_16() {
             return { (*c.borrow()).m };
         }
     )));
-    assert!((copyCount_0.with(|rc| *rc.borrow()) == 1));
-    assert!(({ (({ (*f.borrow()).call() }) == 5) }));
-    assert!((copyCount_0.with(|rc| *rc.borrow()) == 2));
+    assert!(copyCount_0.with(|rc| *rc.borrow()) == 1);
+    assert!({ ({ (*f.borrow()).call() }) == 5 });
+    assert!(copyCount_0.with(|rc| *rc.borrow()) == 2);
 }
 pub fn test_17() {
     let mut n: i32 = 5;
     let f: Value<FnPtr<fn() -> i32>> =
         Rc::new(RefCell::new(FnPtr::<fn() -> i32>::new(|| -> i32 {
             {
-                return (5);
+                return 5;
             }
         })));
-    assert!(({ (({ (*f.borrow()).call() }) == 5) }));
+    assert!({ ({ (*f.borrow()).call() }) == 5 });
 }
 thread_local!(
     pub static copies_18: Value<i32> = Rc::new(RefCell::new(0_i32));
@@ -397,9 +421,9 @@ pub fn test_19() {
             return { (*k.borrow()).value };
         }
     )));
-    assert!((copies_18.with(|rc| *rc.borrow()) == 1));
-    assert!(({ (({ (*f.borrow()).call() }) == 5) }));
-    assert!((copies_18.with(|rc| *rc.borrow()) == 1));
+    assert!(copies_18.with(|rc| *rc.borrow()) == 1);
+    assert!({ ({ (*f.borrow()).call() }) == 5 });
+    assert!(copies_18.with(|rc| *rc.borrow()) == 1);
 }
 #[derive(TypeTraits)]
 #[is_copy_constructible]
@@ -437,10 +461,12 @@ impl p6_unevaluated_binding_needs_no_capture_HasTwoMembers {
     }
 }
 pub fn test_20() {
-    ({ LifetimeTracked::reset() });
+    {
+        LifetimeTracked::reset()
+    };
     object!(
         p,
-        (p6_unevaluated_binding_needs_no_capture_HasTwoMembers),
+        p6_unevaluated_binding_needs_no_capture_HasTwoMembers,
         |p| {
             LifetimeTracked::constructor_1(field_ptr!(p.clone(), a));
             LifetimeTracked::constructor_1(field_ptr!(p.clone(), b));
@@ -453,10 +479,10 @@ pub fn test_20() {
                 return 4usize;
             }
         })));
-    assert!((copyCount_2.with(|rc| *rc.borrow()) == 0));
-    assert!(({ (({ (*f.borrow()).call() }) == 4usize) }));
-    assert!((copyCount_2.with(|rc| *rc.borrow()) == 0));
-    assert!((useCount_4.with(|rc| *rc.borrow()) == 0));
+    assert!(copyCount_2.with(|rc| *rc.borrow()) == 0);
+    assert!({ ({ (*f.borrow()).call() }) == 4usize });
+    assert!(copyCount_2.with(|rc| *rc.borrow()) == 0);
+    assert!(useCount_4.with(|rc| *rc.borrow()) == 0);
 }
 #[derive(TypeTraits)]
 #[is_copy_constructible]
@@ -479,8 +505,10 @@ impl p7_member_access_captures_this_HasMemberUsedInLambda {
                     Rc::new(RefCell::new((this).clone()));
             },
             || -> i32 {
-                ({ LifetimeTracked::use_(LvalueRef::bind({ field_ptr!((*this_.borrow()), x) })) });
-                return field!((*this_.borrow()), n).read();
+                {
+                    LifetimeTracked::use_(LvalueRef::bind({ field_ptr!(*this_.borrow(), x) }))
+                };
+                return field!(*this_.borrow(), n).read();
             }
         );
     }
@@ -506,25 +534,25 @@ impl p7_member_access_captures_this_HasMemberUsedInLambda {
     }
 }
 pub fn test_22() {
-    ({ LifetimeTracked::reset() });
+    {
+        LifetimeTracked::reset()
+    };
     object!(
         c,
         p7_member_access_captures_this_HasMemberUsedInLambda::constructor_1()
     );
-    let f: Value<FnPtr<fn() -> i32>> = Rc::new(RefCell::new(
-        ({
-            p7_member_access_captures_this_HasMemberUsedInLambda::makeLambda(LvalueRef::bind(
-                c.as_pointer(),
-            ))
-        }),
-    ));
-    assert!((copyCount_2.with(|rc| *rc.borrow()) == 0));
-    assert!(({ (({ (*f.borrow()).call() }) == 1) }));
-    assert!(({ (*c.borrow()).x.uses } == 1));
+    let f: Value<FnPtr<fn() -> i32>> = Rc::new(RefCell::new({
+        p7_member_access_captures_this_HasMemberUsedInLambda::makeLambda(LvalueRef::bind(
+            c.as_pointer(),
+        ))
+    }));
+    assert!(copyCount_2.with(|rc| *rc.borrow()) == 0);
+    assert!({ ({ (*f.borrow()).call() }) == 1 });
+    assert!({ (*c.borrow()).x.uses } == 1);
     (*c.borrow_mut()).n = 10;
-    assert!(({ (({ (*f.borrow()).call() }) == 10) }));
-    assert!(({ (*c.borrow()).x.uses } == 2));
-    assert!((copyCount_2.with(|rc| *rc.borrow()) == 0));
+    assert!({ ({ (*f.borrow()).call() }) == 10 });
+    assert!({ (*c.borrow()).x.uses } == 2);
+    assert!(copyCount_2.with(|rc| *rc.borrow()) == 0);
 }
 #[derive(TypeTraits)]
 #[is_copy_constructible]
@@ -564,21 +592,21 @@ impl p7_unevaluated_this_needs_no_capture_HasMemberUsedInLambda {
     }
 }
 pub fn test_23() {
-    ({ LifetimeTracked::reset() });
+    {
+        LifetimeTracked::reset()
+    };
     object!(
         c,
         p7_unevaluated_this_needs_no_capture_HasMemberUsedInLambda::constructor_1()
     );
-    let f: Value<FnPtr<fn() -> usize>> = Rc::new(RefCell::new(
-        ({
-            p7_unevaluated_this_needs_no_capture_HasMemberUsedInLambda::sizer(LvalueRef::bind(
-                c.as_pointer(),
-            ))
-        }),
-    ));
-    assert!(({ (({ (*f.borrow()).call() }) == 4usize) }));
-    assert!((copyCount_2.with(|rc| *rc.borrow()) == 0));
-    assert!((useCount_4.with(|rc| *rc.borrow()) == 0));
+    let f: Value<FnPtr<fn() -> usize>> = Rc::new(RefCell::new({
+        p7_unevaluated_this_needs_no_capture_HasMemberUsedInLambda::sizer(LvalueRef::bind(
+            c.as_pointer(),
+        ))
+    }));
+    assert!({ ({ (*f.borrow()).call() }) == 4usize });
+    assert!(copyCount_2.with(|rc| *rc.borrow()) == 0);
+    assert!(useCount_4.with(|rc| *rc.borrow()) == 0);
 }
 thread_local!(
     pub static noisy_calls_24: Value<i32> = Rc::new(RefCell::new(0_i32));
@@ -588,17 +616,19 @@ pub fn noisy_25() -> i32 {
     return 1;
 }
 pub fn test_26() {
-    ({ LifetimeTracked::reset() });
-    assert!((4usize == 4usize));
-    assert!((::std::mem::size_of::<i32>() == ::std::mem::size_of::<i32>()));
-    assert!((!(false)));
-    assert!((!(false)));
+    {
+        LifetimeTracked::reset()
+    };
+    assert!(4usize == 4usize);
+    assert!(::std::mem::size_of::<i32>() == ::std::mem::size_of::<i32>());
+    assert!(!(false));
+    assert!(!(false));
     let mut n: i32 = 3;
-    assert!((n == 3));
-    assert!((noisy_calls_24.with(|rc| *rc.borrow()) == 0));
-    assert!((ctorCount_1.with(|rc| *rc.borrow()) == 0));
-    assert!((({ noisy_25() }) == 1));
-    assert!((noisy_calls_24.with(|rc| *rc.borrow()) == 1));
+    assert!(n == 3);
+    assert!(noisy_calls_24.with(|rc| *rc.borrow()) == 0);
+    assert!(ctorCount_1.with(|rc| *rc.borrow()) == 0);
+    assert!(({ noisy_25() }) == 1);
+    assert!(noisy_calls_24.with(|rc| *rc.borrow()) == 1);
 }
 thread_local!(
     pub static t_ctors_27: Value<i32> = Rc::new(RefCell::new(0_i32));
@@ -621,8 +651,8 @@ pub fn test_28() {
         p9_destructor_not_potentially_invoked_HasUndefinedDestructor::constructor_1(__p.clone());
         __p
     };
-    assert!((!((p).is_null())));
-    assert!((t_ctors_27.with(|rc| *rc.borrow()) == 1));
+    assert!(!((p).is_null()));
+    assert!(t_ctors_27.with(|rc| *rc.borrow()) == 1);
 }
 thread_local!(
     pub static ctor_calls_29: Value<i32> = Rc::new(RefCell::new(0_i32));
@@ -651,8 +681,8 @@ pub fn test_31() {
         a,
         p9_unused_copy_constructor_HasUndefinedCopyCtor::constructor_1()
     );
-    assert!((({ read_30(LvalueRef::bind(a.as_pointer()),) }) == 3));
-    assert!((ctor_calls_29.with(|rc| *rc.borrow()) == 1));
+    assert!(({ read_30(LvalueRef::bind(a.as_pointer()),) }) == 3);
+    assert!(ctor_calls_29.with(|rc| *rc.borrow()) == 1);
 }
 thread_local!(
     pub static m_ctors_32: Value<i32> = Rc::new(RefCell::new(0_i32));
@@ -703,7 +733,7 @@ pub fn test_33() {
         b,
         p9_unused_implicit_assignment_HasMemberWithUndefinedCopyAssignment::constructor_1()
     );
-    assert!((m_ctors_32.with(|rc| *rc.borrow()) == 2));
+    assert!(m_ctors_32.with(|rc| *rc.borrow()) == 2);
 }
 thread_local!(
     pub static else_runs_34: Value<i32> = Rc::new(RefCell::new(0_i32));
@@ -714,11 +744,15 @@ pub fn g_35() {
     }
 }
 pub fn test_36() {
-    ({ LifetimeTracked::reset() });
-    ({ g_35() });
-    assert!((else_runs_34.with(|rc| *rc.borrow()) == 1));
-    assert!((ctorCount_1.with(|rc| *rc.borrow()) == 0));
-    assert!((useCount_4.with(|rc| *rc.borrow()) == 0));
+    {
+        LifetimeTracked::reset()
+    };
+    {
+        g_35()
+    };
+    assert!(else_runs_34.with(|rc| *rc.borrow()) == 1);
+    assert!(ctorCount_1.with(|rc| *rc.borrow()) == 0);
+    assert!(useCount_4.with(|rc| *rc.borrow()) == 0);
 }
 thread_local!(
     pub static else_runs_37: Value<i32> = Rc::new(RefCell::new(0_i32));
@@ -734,12 +768,18 @@ pub fn g_39(mut _a0: i8) {
     }
 }
 pub fn test_40() {
-    ({ LifetimeTracked::reset() });
-    ({ g_38(1) });
-    ({ g_39(('c' as i8)) });
-    assert!((else_runs_37.with(|rc| *rc.borrow()) == 2));
-    assert!((ctorCount_1.with(|rc| *rc.borrow()) == 0));
-    assert!((useCount_4.with(|rc| *rc.borrow()) == 0));
+    {
+        LifetimeTracked::reset()
+    };
+    {
+        g_38(1)
+    };
+    {
+        g_39('c' as i8)
+    };
+    assert!(else_runs_37.with(|rc| *rc.borrow()) == 2);
+    assert!(ctorCount_1.with(|rc| *rc.borrow()) == 0);
+    assert!(useCount_4.with(|rc| *rc.borrow()) == 0);
 }
 thread_local!(
     pub static else_runs_41: Value<i32> = Rc::new(RefCell::new(0_i32));
@@ -750,11 +790,15 @@ pub fn g_43() {
     }
 }
 pub fn test_44() {
-    ({ LifetimeTracked::reset() });
-    ({ g_43() });
-    assert!((else_runs_41.with(|rc| *rc.borrow()) == 1));
-    assert!((ctorCount_1.with(|rc| *rc.borrow()) == 0));
-    assert!((useCount_4.with(|rc| *rc.borrow()) == 0));
+    {
+        LifetimeTracked::reset()
+    };
+    {
+        g_43()
+    };
+    assert!(else_runs_41.with(|rc| *rc.borrow()) == 1);
+    assert!(ctorCount_1.with(|rc| *rc.borrow()) == 0);
+    assert!(useCount_4.with(|rc| *rc.borrow()) == 0);
 }
 thread_local!(
     pub static g_calls_45: Value<i32> = Rc::new(RefCell::new(0_i32));
@@ -764,8 +808,10 @@ pub fn g_46() {
     (*g_calls_45.with(Value::clone).borrow_mut()).prefix_inc();
 }
 pub fn test_47() {
-    ({ g_46() });
-    assert!((g_calls_45.with(|rc| *rc.borrow()) == 1));
+    {
+        g_46()
+    };
+    assert!(g_calls_45.with(|rc| *rc.borrow()) == 1);
 }
 thread_local!(
     pub static x1_48: Value<Ptr<p13_pointer_to_incomplete_class_X>> = Rc::new(RefCell::new(Ptr::<
@@ -785,45 +831,89 @@ pub fn identity_50(
     return (p).clone();
 }
 pub fn test_51() {
-    assert!(({ (*x1_48.with(Value::clone).borrow()).is_null() }));
-    assert!(
-        ({
-            ({ ({ identity_50({ (*x2_49.with(Value::clone).borrow()).clone() }) }) } == {
-                (*x1_48.with(Value::clone).borrow()).clone()
-            })
+    assert!({ (*x1_48.with(Value::clone).borrow()).is_null() });
+    assert!({
+        ({ { identity_50({ (*x2_49.with(Value::clone).borrow()).clone() }) } } == {
+            (*x1_48.with(Value::clone).borrow()).clone()
         })
-    );
-    let mut pp: Ptr<Ptr<p13_pointer_to_incomplete_class_X>> = (x1_48.with(|v| v.as_pointer()));
-    assert!(((pp.read()).is_null()));
+    });
+    let mut pp: Ptr<Ptr<p13_pointer_to_incomplete_class_X>> = x1_48.with(|v| v.as_pointer());
+    assert!((pp.read()).is_null());
 }
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    ({ test_5() });
-    ({ test_6() });
-    ({ test_7() });
-    ({ test_9() });
-    ({ test_11() });
-    ({ test_13() });
-    ({ test_14() });
-    ({ test_15() });
-    ({ test_16() });
-    ({ test_17() });
-    ({ test_19() });
-    ({ test_20() });
-    ({ test_22() });
-    ({ test_23() });
-    ({ test_26() });
-    ({ test_28() });
-    ({ test_31() });
-    ({ test_33() });
-    ({ test_36() });
-    ({ test_40() });
-    ({ test_44() });
-    ({ test_47() });
-    ({ test_51() });
+    {
+        test_5()
+    };
+    {
+        test_6()
+    };
+    {
+        test_7()
+    };
+    {
+        test_9()
+    };
+    {
+        test_11()
+    };
+    {
+        test_13()
+    };
+    {
+        test_14()
+    };
+    {
+        test_15()
+    };
+    {
+        test_16()
+    };
+    {
+        test_17()
+    };
+    {
+        test_19()
+    };
+    {
+        test_20()
+    };
+    {
+        test_22()
+    };
+    {
+        test_23()
+    };
+    {
+        test_26()
+    };
+    {
+        test_28()
+    };
+    {
+        test_31()
+    };
+    {
+        test_33()
+    };
+    {
+        test_36()
+    };
+    {
+        test_40()
+    };
+    {
+        test_44()
+    };
+    {
+        test_47()
+    };
+    {
+        test_51()
+    };
     return 0;
 }
 #[derive(

@@ -89,7 +89,7 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     let c: Value<C> = Rc::new(RefCell::new(<C>::default()));
-    let mut b: Ptr<B> = (field_ptr!(c.as_pointer(), __base_1));
+    let mut b: Ptr<B> = field_ptr!(c.as_pointer(), __base_1);
     field!(b, b).write(9);
     let a: Ptr<A> = field_ptr!(c.as_pointer(), __base);
     field!(a, a).write(4);
@@ -97,14 +97,14 @@ fn main_0() -> i32 {
         b"%d %d %d %d\n",
         { { (*c.borrow()).__base }.a },
         { { (*c.borrow()).__base_1 }.b },
-        ({ A::fa(LvalueRef::bind(field_ptr!(c.as_pointer(), __base)),) }),
-        ({ B::fb(LvalueRef::bind((b).clone()),) })
+        { A::fa(LvalueRef::bind(field_ptr!(c.as_pointer(), __base)),) },
+        { B::fb(LvalueRef::bind((b).clone()),) }
     );
     let mut d: Ptr<C> = (b).map_non_null(|__p| __p.derived_ptr::<C>(offset_of_field!(C, __base_1)));
     printf!(
         b"%d %d\n",
         field!(d, c).read(),
-        (({ (b).to_any() } == { (c.as_pointer()).to_any() }) as i32)
+        ({ (b).to_any() } == { (c.as_pointer()).to_any() }) as i32
     );
     return 0;
 }

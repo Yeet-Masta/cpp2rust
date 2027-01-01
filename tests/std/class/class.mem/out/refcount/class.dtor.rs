@@ -40,11 +40,11 @@ impl p5_cv_semantics_not_applied_under_destruction_Recorder {
 impl Destructible for p5_cv_semantics_not_applied_under_destruction_Recorder {
     fn destroy(this: LvalueRef<Self>) {
         let this = this.as_pointer();
-        ({
+        {
             p5_cv_semantics_not_applied_under_destruction_Recorder::record(LvalueRef::bind(
                 this.clone(),
             ))
-        });
+        };
     }
 }
 pub fn test_2() {
@@ -65,11 +65,11 @@ pub fn test_2() {
             plain,
             p5_cv_semantics_not_applied_under_destruction_Recorder::constructor_1(4)
         );
-        assert!((next_1.with(|rc| *rc.borrow()) == 0));
+        assert!(next_1.with(|rc| *rc.borrow()) == 0);
     }
-    assert!((next_1.with(|rc| *rc.borrow()) == 4));
+    assert!(next_1.with(|rc| *rc.borrow()) == 4);
     assert!(
-        ((({
+        (({
             let __idx0 = (0) as usize;
             log_0.with(|rc| rc.borrow()[__idx0])
         }) == 14)
@@ -84,7 +84,7 @@ pub fn test_2() {
             && (({
                 let __idx0 = (3) as usize;
                 log_0.with(|rc| rc.borrow()[__idx0])
-            }) == 11))
+            }) == 11)
     );
 }
 thread_local!(
@@ -150,7 +150,9 @@ pub fn reset_6() {
     next_4.with(|rc| *rc.borrow_mut() = 0);
 }
 pub fn local_array_7() {
-    ({ reset_6() });
+    {
+        reset_6()
+    };
     {
         let elems: Value<Box<[p13_array_elements_in_reverse_order_Tracked]>> = Rc::new(
             RefCell::new((0..3).map(|_| ZeroInitialization::zero_init()).collect()),
@@ -170,11 +172,11 @@ pub fn local_array_7() {
             );
         };
         let _dtor_elems = DestroyGuard::new(&elems);
-        assert!((next_4.with(|rc| *rc.borrow()) == 0));
+        assert!(next_4.with(|rc| *rc.borrow()) == 0);
     }
-    assert!((next_4.with(|rc| *rc.borrow()) == 3));
+    assert!(next_4.with(|rc| *rc.borrow()) == 3);
     assert!(
-        ((({
+        (({
             let __idx0 = (0) as usize;
             order_3.with(|rc| rc.borrow()[__idx0])
         }) == 3)
@@ -185,11 +187,13 @@ pub fn local_array_7() {
             && (({
                 let __idx0 = (2) as usize;
                 order_3.with(|rc| rc.borrow()[__idx0])
-            }) == 1))
+            }) == 1)
     );
 }
 pub fn nested_local_array_8() {
-    ({ reset_6() });
+    {
+        reset_6()
+    };
     {
         let elems: Value<Box<[Box<[p13_array_elements_in_reverse_order_Tracked]>]>> =
             Rc::new(RefCell::new(
@@ -220,11 +224,11 @@ pub fn nested_local_array_8() {
             };
         };
         let _dtor_elems = DestroyGuard::new(&elems);
-        assert!((next_4.with(|rc| *rc.borrow()) == 0));
+        assert!(next_4.with(|rc| *rc.borrow()) == 0);
     }
-    assert!((next_4.with(|rc| *rc.borrow()) == 4));
+    assert!(next_4.with(|rc| *rc.borrow()) == 4);
     assert!(
-        ((({
+        (({
             let __idx0 = (0) as usize;
             order_3.with(|rc| rc.borrow()[__idx0])
         }) == 4)
@@ -239,36 +243,40 @@ pub fn nested_local_array_8() {
             && (({
                 let __idx0 = (3) as usize;
                 order_3.with(|rc| rc.borrow()[__idx0])
-            }) == 1))
+            }) == 1)
     );
 }
 pub fn member_array_9() {
-    ({ reset_6() });
+    {
+        reset_6()
+    };
     {
         object!(
             holder,
             p13_array_elements_in_reverse_order_Holder::constructor_1()
         );
-        assert!((next_4.with(|rc| *rc.borrow()) == 0));
+        assert!(next_4.with(|rc| *rc.borrow()) == 0);
     }
-    assert!((next_4.with(|rc| *rc.borrow()) == 2));
+    assert!(next_4.with(|rc| *rc.borrow()) == 2);
     assert!(
-        ((({
+        (({
             let __idx0 = (0) as usize;
             order_3.with(|rc| rc.borrow()[__idx0])
         }) == 2)
             && (({
                 let __idx0 = (1) as usize;
                 order_3.with(|rc| rc.borrow()[__idx0])
-            }) == 1))
+            }) == 1)
     );
 }
 pub fn array_temporary_10() {
-    ({ reset_6() });
+    {
+        reset_6()
+    };
     {
         temporary!(__tmp_0: Value<Box<[ p13_array_elements_in_reverse_order_Tracked ]> > = Rc::new(RefCell::new((0..2).map(|_| ZeroInitialization::zero_init()).collect())));
         assert!(
-            ((({
+            (({
                 temporary!(__tmp_0, {
                     p13_array_elements_in_reverse_order_Tracked::constructor_1(
                         __tmp_0.as_pointer().decay().offset(0),
@@ -281,26 +289,34 @@ pub fn array_temporary_10() {
                 });
                 id_of_5(__tmp_0.decay(), 1)
             }) == 2)
-                && (next_4.with(|rc| *rc.borrow()) == 0))
+                && (next_4.with(|rc| *rc.borrow()) == 0)
         )
     };
-    assert!((next_4.with(|rc| *rc.borrow()) == 2));
+    assert!(next_4.with(|rc| *rc.borrow()) == 2);
     assert!(
-        ((({
+        (({
             let __idx0 = (0) as usize;
             order_3.with(|rc| rc.borrow()[__idx0])
         }) == 2)
             && (({
                 let __idx0 = (1) as usize;
                 order_3.with(|rc| rc.borrow()[__idx0])
-            }) == 1))
+            }) == 1)
     );
 }
 pub fn test_11() {
-    ({ local_array_7() });
-    ({ nested_local_array_8() });
-    ({ member_array_9() });
-    ({ array_temporary_10() });
+    {
+        local_array_7()
+    };
+    {
+        nested_local_array_8()
+    };
+    {
+        member_array_9()
+    };
+    {
+        array_temporary_10()
+    };
 }
 thread_local!(
     pub static order_12: Value<Box<[i32]>> =
@@ -319,9 +335,9 @@ pub struct p14_1_static_array_Checker {}
 impl Destructible for p14_1_static_array_Checker {
     fn destroy(this: LvalueRef<Self>) {
         let this = this.as_pointer();
-        assert!((next_13.with(|rc| *rc.borrow()) == 3));
+        assert!(next_13.with(|rc| *rc.borrow()) == 3);
         assert!(
-            ((({
+            (({
                 let __idx0 = (0) as usize;
                 order_12.with(|rc| rc.borrow()[__idx0])
             }) == 3)
@@ -332,7 +348,7 @@ impl Destructible for p14_1_static_array_Checker {
                 && (({
                     let __idx0 = (2) as usize;
                     order_12.with(|rc| rc.borrow()[__idx0])
-                }) == 1))
+                }) == 1)
         );
     }
 }
@@ -394,8 +410,8 @@ thread_local!(
 );
 pub fn test_16() {
     assert!(
-        (({ (*elems_15.with(Value::clone).borrow())[(2) as usize].id } == 3)
-            && (next_13.with(|rc| *rc.borrow()) == 0))
+        ({ (*elems_15.with(Value::clone).borrow())[(2) as usize].id } == 3)
+            && (next_13.with(|rc| *rc.borrow()) == 0)
     );
 }
 pub fn main() {
@@ -403,9 +419,15 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    ({ test_2() });
-    ({ test_11() });
-    ({ test_16() });
+    {
+        test_2()
+    };
+    {
+        test_11()
+    };
+    {
+        test_16()
+    };
     return 0;
 }
 pub fn __cpp2rust_init_globals() {

@@ -27,18 +27,17 @@ pub struct W {
     pub k: [i32; 2],
 }
 pub unsafe fn sum_0(mut pos: *const f32, mut count: usize, mut stride: usize) -> f32 {
-    let mut s: usize =
-        ((stride as u64).wrapping_div((::std::mem::size_of::<f32>() as u64)) as usize);
+    let mut s: usize = (stride as u64).wrapping_div(::std::mem::size_of::<f32>() as u64) as usize;
     let mut t: f32 = 0_f32;
     {
         let mut i: usize = 0_usize;
-        'loop_: while ((i) < (count)) {
+        'loop_: while (i) < (count) {
             'for_body: {
-                t += (((*pos.offset(((i).wrapping_mul(s)) as isize))
+                t += ((*pos.offset(((i).wrapping_mul(s)) as isize))
                     + ((*pos.offset((((i).wrapping_mul(s)).wrapping_add(1_usize)) as isize))
                         * (2_f32)))
                     + ((*pos.offset((((i).wrapping_mul(s)).wrapping_add(2_usize)) as isize))
-                        * (3_f32)));
+                        * (3_f32));
             }
             i.prefix_inc();
         }
@@ -48,11 +47,11 @@ pub unsafe fn sum_0(mut pos: *const f32, mut count: usize, mut stride: usize) ->
 pub unsafe fn scale_1(mut pos: *mut f32, mut count: usize, mut stride: usize) {
     {
         let mut i: usize = 0_usize;
-        'loop_: while ((i) < (count)) {
+        'loop_: while (i) < (count) {
             'for_body: {
                 let mut p: *mut f32 = pos.offset(
                     ((i as u64).wrapping_mul(
-                        ((stride as u64).wrapping_div((::std::mem::size_of::<f32>() as u64))),
+                        (stride as u64).wrapping_div(::std::mem::size_of::<f32>() as u64),
                     )) as isize,
                 );
                 (*p.offset((0) as isize)) *= 2_f32;
@@ -66,14 +65,14 @@ pub unsafe fn total_2(mut points: *const [f32; 3], mut count: i32) -> f32 {
     let mut t: f32 = 0_f32;
     {
         let mut i: i32 = 0;
-        'loop_: while ((i) < (count)) {
+        'loop_: while (i) < (count) {
             'for_body: {
                 let mut p: *const f32 = (*points.offset((i) as isize)).as_ptr();
                 {
                     let mut axis: i32 = 0;
-                    'loop_: while ((axis) < (3)) {
+                    'loop_: while (axis) < (3) {
                         'for_body: {
-                            t += (*p.offset((axis) as isize));
+                            t += *p.offset((axis) as isize);
                         }
                         axis.prefix_inc();
                     }
@@ -105,25 +104,25 @@ unsafe fn main_0() -> i32 {
     ];
     libc::printf(
         c"%g %g\n".as_ptr() as *const libc::c_char,
-        (total_2((corners[(0) as usize].as_mut_ptr()).cast_const(), 6) as f64),
-        (total_2((corners[(1) as usize].as_mut_ptr()).cast_const(), 3) as f64),
+        total_2((corners[(0) as usize].as_mut_ptr()).cast_const(), 6) as f64,
+        total_2((corners[(1) as usize].as_mut_ptr()).cast_const(), 3) as f64,
     );
-    object!(v, (CxxVector<V>), |v| Constructor::construct((v), ()));
+    object!(v, CxxVector<V>, |v| Constructor::construct(v, ()));
     {
         let mut i: i32 = 0;
-        'loop_: while ((i) < (5)) {
+        'loop_: while (i) < (5) {
             'for_body: {
                 CxxVector::push_back(
                     (&mut v).bind_lvalue(),
-                    (V {
+                    V {
                         p: [
-                            ((i as f32) * (1_f32)),
-                            ((i as f32) * (2_f32)),
-                            ((i as f32) * (3_f32)),
+                            (i as f32) * (1_f32),
+                            (i as f32) * (2_f32),
+                            (i as f32) * (3_f32),
                         ],
                         n: [0_f32, 0_f32, 1_f32],
                         uv: [1_u16, 2_u16],
-                    }),
+                    },
                 );
             }
             i.prefix_inc();
@@ -131,38 +130,38 @@ unsafe fn main_0() -> i32 {
     }
     libc::printf(
         c"%g\n".as_ptr() as *const libc::c_char,
-        (sum_0(
-            ((*(v).element((0_usize))).p.as_mut_ptr()).cast_const(),
+        sum_0(
+            ((*(v).element(0_usize)).p.as_mut_ptr()).cast_const(),
             5_usize,
             ::std::mem::size_of::<V>(),
-        ) as f64),
+        ) as f64,
     );
     scale_1(
-        (&mut (*(v).element((0_usize))).p[(0) as usize] as *mut f32),
+        &mut (*(v).element(0_usize)).p[(0) as usize] as *mut f32,
         5_usize,
         ::std::mem::size_of::<V>(),
     );
     libc::printf(
         c"%g %g\n".as_ptr() as *const libc::c_char,
-        (sum_0(
-            ((*(v).element((0_usize))).p.as_mut_ptr()).cast_const(),
+        sum_0(
+            ((*(v).element(0_usize)).p.as_mut_ptr()).cast_const(),
             5_usize,
             ::std::mem::size_of::<V>(),
-        ) as f64),
-        ((*(v).element((4_usize))).p[(1) as usize] as f64),
+        ) as f64,
+        (*(v).element(4_usize)).p[(1) as usize] as f64,
     );
     let mut a: [V; 3] = [
-        (*(v).element((1_usize))),
-        (*(v).element((2_usize))),
-        (*(v).element((3_usize))),
+        *(v).element(1_usize),
+        *(v).element(2_usize),
+        *(v).element(3_usize),
     ];
     libc::printf(
         c"%g\n".as_ptr() as *const libc::c_char,
-        (sum_0(
+        sum_0(
             (a[(0) as usize].p.as_mut_ptr()).cast_const(),
             3_usize,
             ::std::mem::size_of::<V>(),
-        ) as f64),
+        ) as f64,
     );
     scale_1(
         a[(0) as usize].p.as_mut_ptr(),
@@ -171,25 +170,25 @@ unsafe fn main_0() -> i32 {
     );
     libc::printf(
         c"%g\n".as_ptr() as *const libc::c_char,
-        (a[(2) as usize].p[(0) as usize] as f64),
+        a[(2) as usize].p[(0) as usize] as f64,
     );
     let mut w: [W; 2] = [
         W {
-            v: (*(v).element((1_usize))),
+            v: (*(v).element(1_usize)),
             k: [1, 2],
         },
         W {
-            v: (*(v).element((2_usize))),
+            v: (*(v).element(2_usize)),
             k: [3, 4],
         },
     ];
     libc::printf(
         c"%g\n".as_ptr() as *const libc::c_char,
-        (sum_0(
+        sum_0(
             (w[(0) as usize].v.p.as_mut_ptr()).cast_const(),
             2_usize,
             ::std::mem::size_of::<W>(),
-        ) as f64),
+        ) as f64,
     );
     scale_1(
         w[(0) as usize].v.p.as_mut_ptr(),
@@ -198,7 +197,7 @@ unsafe fn main_0() -> i32 {
     );
     libc::printf(
         c"%g\n".as_ptr() as *const libc::c_char,
-        (w[(1) as usize].v.p[(0) as usize] as f64),
+        w[(1) as usize].v.p[(0) as usize] as f64,
     );
     let mut n: i32 = 3;
     let mut buf: [[u32; 3]; 3] = [
@@ -208,22 +207,22 @@ unsafe fn main_0() -> i32 {
     ];
     {
         let mut i: i32 = 2;
-        'loop_: while ((i) >= (1)) {
+        'loop_: while (i) >= (1) {
             'for_body: {
                 {
                     let mut __tmp_0 = {
-                        ((buf.as_mut_ptr().offset((i) as isize) as *mut u32) as *mut ::libc::c_void)
+                        (buf.as_mut_ptr().offset((i) as isize) as *mut u32) as *mut ::libc::c_void
                     };
                     let mut __tmp_1 = {
-                        ((buf.as_mut_ptr().offset(((i) + (1)) as isize) as *mut u32)
-                            as *const ::libc::c_void)
+                        (buf.as_mut_ptr().offset(((i) + (1)) as isize) as *mut u32)
+                            as *const ::libc::c_void
                     };
                     let mut __tmp_2 = {
                         ((((n) - (i)) - (1)) as usize)
-                            .wrapping_mul((::std::mem::size_of::<[u32; 3]>() as usize))
+                            .wrapping_mul(::std::mem::size_of::<[u32; 3]>() as usize)
                     };
                     if (__tmp_2) != 0 {
-                        ::std::ptr::copy((__tmp_1), (__tmp_0), (__tmp_2))
+                        ::std::ptr::copy(__tmp_1, __tmp_0, __tmp_2)
                     }
                     (__tmp_0)
                 };
@@ -233,19 +232,19 @@ unsafe fn main_0() -> i32 {
         }
     }
     let mut end: *mut u32 =
-        ((buf.as_mut_ptr().offset((3) as isize) as *mut u32).offset((0) as isize) as *mut u32);
+        (buf.as_mut_ptr().offset((3) as isize) as *mut u32).offset((0) as isize) as *mut u32;
     libc::printf(
         c"%u %d\n".as_ptr() as *const libc::c_char,
-        (buf[(1) as usize][(0) as usize]),
-        (((end) == (buf[(2) as usize].as_mut_ptr().offset((3) as isize))) as i32),
+        buf[(1) as usize][(0) as usize],
+        ((end) == (buf[(2) as usize].as_mut_ptr().offset((3) as isize))) as i32,
     );
     0
 }
 impl Constructor<(RvalueRef<Self>,)> for V {
     unsafe fn construct(__return: *mut Self, __args: (RvalueRef<Self>,)) {
         let (args,) = __args;
-        let args = (args.as_ptr() as *mut Self);
-        __return.write((*args));
+        let args = args.as_ptr() as *mut Self;
+        __return.write(*args);
     }
 }
 pub unsafe fn __cpp2rust_init_globals() {}

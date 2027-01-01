@@ -55,24 +55,30 @@ pub fn test_0() {
     let obj: Value<p2_pointer_to_member_function_HasTwoMemberFunctions> = Rc::new(RefCell::new(
         <p2_pointer_to_member_function_HasTwoMemberFunctions>::default(),
     ));
-    ({ pmf.call(LvalueRef::bind(obj.as_pointer()), 3) });
-    assert!(({ (*obj.borrow()).first_total } == 3));
-    assert!(({ (*obj.borrow()).second_total } == 0));
+    {
+        pmf.call(LvalueRef::bind(obj.as_pointer()), 3)
+    };
+    assert!({ (*obj.borrow()).first_total } == 3);
+    assert!({ (*obj.borrow()).second_total } == 0);
     pmf = MemberFunctionPointer::new(FnPtr::<
         fn(LvalueRef<p2_pointer_to_member_function_HasTwoMemberFunctions>, i32),
     >::new(
         p2_pointer_to_member_function_HasTwoMemberFunctions::second,
     ));
-    ({ pmf.call(LvalueRef::bind(obj.as_pointer()), 4) });
-    assert!(({ (*obj.borrow()).first_total } == 3));
-    assert!(({ (*obj.borrow()).second_total } == 4));
+    {
+        pmf.call(LvalueRef::bind(obj.as_pointer()), 4)
+    };
+    assert!({ (*obj.borrow()).first_total } == 3);
+    assert!({ (*obj.borrow()).second_total } == 4);
 }
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    ({ test_0() });
+    {
+        test_0()
+    };
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

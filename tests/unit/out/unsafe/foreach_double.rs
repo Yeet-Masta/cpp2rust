@@ -14,10 +14,10 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    object!(v, (CxxVector<i32>), |v| Constructor::construct((v), ()));
-    CxxVector::push_back((&mut v).bind_lvalue(), (1));
-    CxxVector::push_back((&mut v).bind_lvalue(), (2));
-    CxxVector::push_back((&mut v).bind_lvalue(), (3));
+    object!(v, CxxVector<i32>, |v| Constructor::construct(v, ()));
+    CxxVector::push_back((&mut v).bind_lvalue(), 1);
+    CxxVector::push_back((&mut v).bind_lvalue(), 2);
+    CxxVector::push_back((&mut v).bind_lvalue(), 3);
     let mut square: i32 = 0;
     {
         let mut __begin1: RandomAccessIterator<i32> = (v).begin();
@@ -26,8 +26,8 @@ unsafe fn main_0() -> i32 {
             (&mut __begin1).bind_lvalue(),
             (&mut __end1).bind_lvalue_const(),
         ) {
-            let mut e1: i32 = (*((Indirection::indirection((&mut __begin1).bind_lvalue_const()))
-                .as_ptr() as *mut i32));
+            let mut e1: i32 = *((Indirection::indirection((&mut __begin1).bind_lvalue_const()))
+                .as_ptr() as *mut i32);
             {
                 let mut __begin2: RandomAccessIterator<i32> = (v).begin();
                 let mut __end2: RandomAccessIterator<i32> = (v).end();
@@ -36,9 +36,9 @@ unsafe fn main_0() -> i32 {
                     (&mut __end2).bind_lvalue_const(),
                 ) {
                     let mut e2: i32 =
-                        (*((Indirection::indirection((&mut __begin2).bind_lvalue_const())).as_ptr()
-                            as *mut i32));
-                    square += ((e1) * (e2));
+                        *((Indirection::indirection((&mut __begin2).bind_lvalue_const())).as_ptr()
+                            as *mut i32);
+                    square += (e1) * (e2);
                 }
             }
         }
@@ -64,7 +64,7 @@ unsafe fn main_0() -> i32 {
                         (&mut __begin2).bind_lvalue_const(),
                     ))
                     .as_ptr() as *mut i32));
-                    square += ((*e1) * (*e2));
+                    square += (*e1) * (*e2);
                 }
             }
         }
@@ -88,7 +88,7 @@ unsafe fn main_0() -> i32 {
                     let e2: *mut i32 =
                         &mut (*((Indirection::indirection((&mut __begin2).bind_lvalue_const()))
                             .as_ptr() as *mut i32));
-                    square += ((*e1) * (*e2));
+                    square += (*e1) * (*e2);
                 }
             }
         }
@@ -113,20 +113,20 @@ unsafe fn main_0() -> i32 {
                     let e2: *mut i32 =
                         &mut (*((Indirection::indirection((&mut __begin2).bind_lvalue_const()))
                             .as_ptr() as *mut i32));
-                    square += ((*e1) * (*e2));
+                    square += (*e1) * (*e2);
                 }
             }
         }
     }
-    object!(m, (CxxVector<CxxVector<i32>>), |m| Constructor::construct(
-        (m),
+    object!(m, CxxVector<CxxVector<i32>>, |m| Constructor::construct(
+        m,
         ()
     ));
-    object!(v1, (CxxVector<i32>), |v1| Constructor::construct((v1), ()));
+    object!(v1, CxxVector<i32>, |v1| Constructor::construct(v1, ()));
     CxxVector::push_back((&mut m).bind_lvalue(), (&mut v1).bind_rvalue());
-    object!(v2, (CxxVector<i32>), |v2| Constructor::construct((v2), ()));
+    object!(v2, CxxVector<i32>, |v2| Constructor::construct(v2, ()));
     CxxVector::push_back((&mut m).bind_lvalue(), (&mut v2).bind_rvalue());
-    object!(v3, (CxxVector<i32>), |v3| Constructor::construct((v3), ()));
+    object!(v3, CxxVector<i32>, |v3| Constructor::construct(v3, ()));
     CxxVector::push_back((&mut m).bind_lvalue(), (&mut v3).bind_rvalue());
     {
         let mut __begin1: RandomAccessIterator<CxxVector<i32>> = (m).begin();
@@ -148,12 +148,12 @@ unsafe fn main_0() -> i32 {
                     let col: *mut i32 =
                         &mut (*((Indirection::indirection((&mut __begin2).bind_lvalue_const()))
                             .as_ptr() as *mut i32));
-                    square += (*col);
+                    square += *col;
                 }
             }
         }
     }
-    assert!(((square) == (144)));
+    assert!((square) == (144));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

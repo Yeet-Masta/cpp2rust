@@ -17,7 +17,7 @@ pub struct S {
 }
 impl S {
     pub unsafe fn operator_assign_1(this: LvalueRef<Self>, mut n: u32) -> LvalueRef<S> {
-        let this = (this.as_ptr() as *mut S);
+        let this = this.as_ptr() as *mut S;
         (*this).v = n;
         return LvalueRef::bind(&mut (*this));
     }
@@ -25,8 +25,8 @@ impl S {
         this: LvalueRef<Self>,
         o: LvalueRef<Const<S>>,
     ) -> LvalueRef<S> {
-        let this = (this.as_ptr() as *mut S);
-        let o = (o.as_ptr() as *const S);
+        let this = this.as_ptr() as *mut S;
+        let o = o.as_ptr() as *const S;
         (*this).v = ((*this).v).wrapping_add((*o).v);
         return LvalueRef::bind(&mut (*this));
     }
@@ -34,8 +34,8 @@ impl S {
         this: LvalueRef<Self>,
         o: LvalueRef<Const<S>>,
     ) -> LvalueRef<S> {
-        let this = (this.as_ptr() as *mut S);
-        let o = (o.as_ptr() as *const S);
+        let this = this.as_ptr() as *mut S;
+        let o = o.as_ptr() as *const S;
         (*this).v = ((*this).v).wrapping_sub((*o).v);
         return LvalueRef::bind(&mut (*this));
     }
@@ -43,8 +43,8 @@ impl S {
         this: LvalueRef<Self>,
         o: LvalueRef<Const<S>>,
     ) -> LvalueRef<S> {
-        let this = (this.as_ptr() as *mut S);
-        let o = (o.as_ptr() as *const S);
+        let this = this.as_ptr() as *mut S;
+        let o = o.as_ptr() as *const S;
         (*this).v = ((*this).v).wrapping_mul((*o).v);
         return LvalueRef::bind(&mut (*this));
     }
@@ -52,8 +52,8 @@ impl S {
         this: LvalueRef<Self>,
         o: LvalueRef<Const<S>>,
     ) -> LvalueRef<S> {
-        let this = (this.as_ptr() as *mut S);
-        let o = (o.as_ptr() as *const S);
+        let this = this.as_ptr() as *mut S;
+        let o = o.as_ptr() as *const S;
         (*this).v = ((*this).v).wrapping_div((*o).v);
         return LvalueRef::bind(&mut (*this));
     }
@@ -61,8 +61,8 @@ impl S {
         this: LvalueRef<Self>,
         o: LvalueRef<Const<S>>,
     ) -> LvalueRef<S> {
-        let this = (this.as_ptr() as *mut S);
-        let o = (o.as_ptr() as *const S);
+        let this = this.as_ptr() as *mut S;
+        let o = o.as_ptr() as *const S;
         (*this).v = ((*this).v).wrapping_rem((*o).v);
         return LvalueRef::bind(&mut (*this));
     }
@@ -70,8 +70,8 @@ impl S {
         this: LvalueRef<Self>,
         o: LvalueRef<Const<S>>,
     ) -> LvalueRef<S> {
-        let this = (this.as_ptr() as *mut S);
-        let o = (o.as_ptr() as *const S);
+        let this = this.as_ptr() as *mut S;
+        let o = o.as_ptr() as *const S;
         (*this).v &= (*o).v;
         return LvalueRef::bind(&mut (*this));
     }
@@ -79,8 +79,8 @@ impl S {
         this: LvalueRef<Self>,
         o: LvalueRef<Const<S>>,
     ) -> LvalueRef<S> {
-        let this = (this.as_ptr() as *mut S);
-        let o = (o.as_ptr() as *const S);
+        let this = this.as_ptr() as *mut S;
+        let o = o.as_ptr() as *const S;
         (*this).v |= (*o).v;
         return LvalueRef::bind(&mut (*this));
     }
@@ -88,18 +88,18 @@ impl S {
         this: LvalueRef<Self>,
         o: LvalueRef<Const<S>>,
     ) -> LvalueRef<S> {
-        let this = (this.as_ptr() as *mut S);
-        let o = (o.as_ptr() as *const S);
+        let this = this.as_ptr() as *mut S;
+        let o = o.as_ptr() as *const S;
         (*this).v ^= (*o).v;
         return LvalueRef::bind(&mut (*this));
     }
     pub unsafe fn operator_shl_assign(this: LvalueRef<Self>, mut n: i32) -> LvalueRef<S> {
-        let this = (this.as_ptr() as *mut S);
+        let this = this.as_ptr() as *mut S;
         (*this).v <<= n;
         return LvalueRef::bind(&mut (*this));
     }
     pub unsafe fn operator_shr_assign(this: LvalueRef<Self>, mut n: i32) -> LvalueRef<S> {
-        let this = (this.as_ptr() as *mut S);
+        let this = this.as_ptr() as *mut S;
         (*this).v >>= n;
         return LvalueRef::bind(&mut (*this));
     }
@@ -114,28 +114,28 @@ unsafe fn main_0() -> i32 {
     let mut a: S = S { v: 6_u32 };
     let mut b: S = S { v: 4_u32 };
     S::operator_add_assign(LvalueRef::bind(&raw mut a), LvalueRef::bind(&b));
-    assert!(((a.v) == (10_u32)));
+    assert!((a.v) == (10_u32));
     S::operator_sub_assign(LvalueRef::bind(&raw mut a), LvalueRef::bind(&b));
-    assert!(((a.v) == (6_u32)));
+    assert!((a.v) == (6_u32));
     S::operator_mul_assign(LvalueRef::bind(&raw mut a), LvalueRef::bind(&b));
-    assert!(((a.v) == (24_u32)));
+    assert!((a.v) == (24_u32));
     S::operator_div_assign(LvalueRef::bind(&raw mut a), LvalueRef::bind(&b));
-    assert!(((a.v) == (6_u32)));
+    assert!((a.v) == (6_u32));
     S::operator_rem_assign(LvalueRef::bind(&raw mut a), LvalueRef::bind(&b));
-    assert!(((a.v) == (2_u32)));
+    assert!((a.v) == (2_u32));
     S::operator_bitor_assign(LvalueRef::bind(&raw mut a), LvalueRef::bind(&b));
-    assert!(((a.v) == (6_u32)));
+    assert!((a.v) == (6_u32));
     S::operator_bitand_assign(LvalueRef::bind(&raw mut a), LvalueRef::bind(&b));
-    assert!(((a.v) == (4_u32)));
+    assert!((a.v) == (4_u32));
     S::operator_bitxor_assign(LvalueRef::bind(&raw mut a), LvalueRef::bind(&b));
-    assert!(((a.v) == (0_u32)));
+    assert!((a.v) == (0_u32));
     S::operator_assign_1(LvalueRef::bind(&raw mut a), 3_u32);
-    assert!(((a.v) == (3_u32)));
+    assert!((a.v) == (3_u32));
     S::operator_shl_assign(LvalueRef::bind(&raw mut a), 2);
-    assert!(((a.v) == (12_u32)));
+    assert!((a.v) == (12_u32));
     S::operator_shr_assign(LvalueRef::bind(&raw mut a), 1);
-    assert!(((a.v) == (6_u32)));
-    ({
+    assert!((a.v) == (6_u32));
+    {
         let _o: *const S = &b;
         S::operator_add_assign(
             LvalueRef::bind(
@@ -147,12 +147,12 @@ unsafe fn main_0() -> i32 {
             ),
             LvalueRef::bind(_o),
         )
-    });
-    assert!(((a.v) == (14_u32)));
+    };
+    assert!((a.v) == (14_u32));
     let mut c: S = S { v: 0_u32 };
-    c = (*((S::operator_assign_1(LvalueRef::bind(&raw mut a), 1_u32)).as_ptr() as *mut S));
-    assert!(((a.v) == (1_u32)));
-    assert!(((c.v) == (1_u32)));
+    c = *((S::operator_assign_1(LvalueRef::bind(&raw mut a), 1_u32)).as_ptr() as *mut S);
+    assert!((a.v) == (1_u32));
+    assert!((c.v) == (1_u32));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

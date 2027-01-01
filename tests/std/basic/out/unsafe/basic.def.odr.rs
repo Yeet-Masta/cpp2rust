@@ -24,7 +24,7 @@ impl HasConstexprCtor {
         (&raw mut (*this).m).write(v);
     }
     pub unsafe fn constructor_2(this: *mut Self, o: LvalueRef<Const<HasConstexprCtor>>) {
-        let o = (o.as_ptr() as *const HasConstexprCtor);
+        let o = o.as_ptr() as *const HasConstexprCtor;
         (&raw mut (*this).m).write((*o).m);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut copyCount_0)).prefix_inc();
     }
@@ -47,11 +47,11 @@ impl LifetimeTracked {
             (*std::cell::LazyCell::force_mut(&mut *&raw mut copyCount_2)) = {
                 (*std::cell::LazyCell::force_mut(&mut *&raw mut dtorCount_3)) = {
                     (*std::cell::LazyCell::force_mut(&mut *&raw mut useCount_4)) = 0;
-                    (*std::cell::LazyCell::force_mut(&mut *&raw mut useCount_4))
+                    *std::cell::LazyCell::force_mut(&mut *&raw mut useCount_4)
                 };
-                (*std::cell::LazyCell::force_mut(&mut *&raw mut dtorCount_3))
+                *std::cell::LazyCell::force_mut(&mut *&raw mut dtorCount_3)
             };
-            (*std::cell::LazyCell::force_mut(&mut *&raw mut copyCount_2))
+            *std::cell::LazyCell::force_mut(&mut *&raw mut copyCount_2)
         };
     }
     pub unsafe fn constructor_1(this: *mut Self) {
@@ -59,19 +59,19 @@ impl LifetimeTracked {
         (*std::cell::LazyCell::force_mut(&mut *&raw mut ctorCount_1)).prefix_inc();
     }
     pub unsafe fn constructor_2(this: *mut Self, _a0: LvalueRef<Const<LifetimeTracked>>) {
-        let _a0 = (_a0.as_ptr() as *const LifetimeTracked);
+        let _a0 = _a0.as_ptr() as *const LifetimeTracked;
         (&raw mut (*this).uses).write(0);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut copyCount_2)).prefix_inc();
     }
     pub unsafe fn use_(this: LvalueRef<Const<Self>>) {
-        let this = (this.as_ptr() as *const LifetimeTracked);
+        let this = this.as_ptr() as *const LifetimeTracked;
         (*(&raw const (*this).uses).cast_mut()).prefix_inc();
         (*std::cell::LazyCell::force_mut(&mut *&raw mut useCount_4)).prefix_inc();
     }
 }
 impl Destructible for LifetimeTracked {
     unsafe fn destroy(this: LvalueRef<Self>) {
-        let this = (this.as_ptr() as *mut LifetimeTracked);
+        let this = this.as_ptr() as *mut LifetimeTracked;
         (*std::cell::LazyCell::force_mut(&mut *&raw mut dtorCount_3)).prefix_inc();
     }
 }
@@ -95,9 +95,9 @@ pub unsafe fn test_5() {
                 .m;
         }
     });
-    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copyCount_0)) == (0)));
-    assert!(((f.call()) == (4)));
-    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copyCount_0)) == (0)));
+    assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut copyCount_0)) == (0));
+    assert!((f.call()) == (4));
+    assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut copyCount_0)) == (0));
 }
 pub unsafe fn test_6() {
     HasConstexprCtor::reset();
@@ -112,9 +112,9 @@ pub unsafe fn test_6() {
             .m;
         }
     });
-    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copyCount_0)) == (0)));
-    assert!(((f.call()) == (5)));
-    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copyCount_0)) == (0)));
+    assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut copyCount_0)) == (0));
+    assert!((f.call()) == (5));
+    assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut copyCount_0)) == (0));
 }
 pub unsafe fn test_7() {
     HasConstexprCtor::reset();
@@ -123,25 +123,25 @@ pub unsafe fn test_7() {
     let mut f: FnPtr<fn(bool) -> i32> = FnPtr::<fn(bool) -> i32>::new(|mut b: bool| -> i32 {
         unsafe {
             return (if b {
-                ({
+                {
                     let mut __v: HasConstexprCtor = ZeroInitialization::zero_init();
                     HasConstexprCtor::constructor_1(&raw mut __v, 7);
                     __v
-                })
+                }
             } else {
-                ({
+                {
                     let mut __v: HasConstexprCtor = ZeroInitialization::zero_init();
                     HasConstexprCtor::constructor_1(&raw mut __v, 9);
                     __v
-                })
+                }
             })
             .m;
         }
     });
-    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copyCount_0)) == (0)));
-    assert!(((f.call(true,)) == (7)));
-    assert!(((f.call(false,)) == (9)));
-    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copyCount_0)) == (0)));
+    assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut copyCount_0)) == (0));
+    assert!((f.call(true,)) == (7));
+    assert!((f.call(false,)) == (9));
+    assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut copyCount_0)) == (0));
 }
 pub static mut left_8: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0_i32 });
 pub unsafe fn test_9() {
@@ -151,20 +151,20 @@ pub unsafe fn test_9() {
         unsafe {
             return {
                 (*std::cell::LazyCell::force_mut(&mut *&raw mut left_8)).prefix_inc();
-                ({
+                {
                     let mut __v: HasConstexprCtor = ZeroInitialization::zero_init();
                     HasConstexprCtor::constructor_1(&raw mut __v, 5);
                     __v
-                })
+                }
             }
             .m;
         }
     });
-    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copyCount_0)) == (0)));
-    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut left_8)) == (0)));
-    assert!(((f.call()) == (5)));
-    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut left_8)) == (1)));
-    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copyCount_0)) == (0)));
+    assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut copyCount_0)) == (0));
+    assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut left_8)) == (0));
+    assert!((f.call()) == (5));
+    assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut left_8)) == (1));
+    assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut copyCount_0)) == (0));
 }
 pub static mut derived_calls_10: std::cell::LazyCell<i32> =
     std::cell::LazyCell::new(|| unsafe { 0_i32 });
@@ -199,9 +199,9 @@ pub unsafe fn test_11() {
         p4_1_pure_virtual_without_definition_OverridesPureVirtual::constructor_1()
     );
     let mut p: *mut dyn p4_1_pure_virtual_without_definition_HasPureVirtual =
-        (&mut d as *mut p4_1_pure_virtual_without_definition_OverridesPureVirtual);
+        &mut d as *mut p4_1_pure_virtual_without_definition_OverridesPureVirtual;
     (*p).f();
-    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut derived_calls_10)) == (1)));
+    assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut derived_calls_10)) == (1));
 }
 pub static mut global_12: std::cell::LazyCell<LifetimeTracked> =
     std::cell::LazyCell::new(|| unsafe {
@@ -227,11 +227,11 @@ pub unsafe fn test_13() {
             &raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut global_12)),
         ));
     });
-    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copyCount_2)) == (0)));
+    assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut copyCount_2)) == (0));
     f.call();
-    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copyCount_2)) == (0)));
-    assert!((((*std::cell::LazyCell::force_mut(&mut *&raw mut global_12)).uses) == (1)));
-    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut ctorCount_1)) == (0)));
+    assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut copyCount_2)) == (0));
+    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut global_12)).uses) == (1));
+    assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut ctorCount_1)) == (0));
 }
 pub unsafe fn test_14() {
     LifetimeTracked::reset();
@@ -251,11 +251,11 @@ pub unsafe fn test_14() {
         }
     );
     let _dtor_f = DestroyGuard::new(&raw mut f);
-    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copyCount_2)) == (1)));
+    assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut copyCount_2)) == (1));
     f.call();
-    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copyCount_2)) == (1)));
-    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut useCount_4)) == (1)));
-    assert!(((t.uses) == (0)));
+    assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut copyCount_2)) == (1));
+    assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut useCount_4)) == (1));
+    assert!((t.uses) == (0));
 }
 pub unsafe fn test_15() {
     let n: i32 = 5;
@@ -264,11 +264,11 @@ pub unsafe fn test_15() {
             let n: i32 = n;
         },
         || -> *const i32 {
-            return (&n as *const i32);
+            return &n as *const i32;
         }
     );
-    assert!(((f.call()) != (&n as *const i32)));
-    assert!(((*f.call()) == (5)));
+    assert!((f.call()) != (&n as *const i32));
+    assert!((*f.call()) == (5));
 }
 pub unsafe fn test_16() {
     HasConstexprCtor::reset();
@@ -287,18 +287,18 @@ pub unsafe fn test_16() {
             return c.m;
         }
     );
-    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copyCount_0)) == (1)));
-    assert!(((f.call()) == (5)));
-    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copyCount_0)) == (2)));
+    assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut copyCount_0)) == (1));
+    assert!((f.call()) == (5));
+    assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut copyCount_0)) == (2));
 }
 pub unsafe fn test_17() {
     let n: i32 = 5;
     let mut f: FnPtr<fn() -> i32> = FnPtr::<fn() -> i32>::new(|| -> i32 {
         unsafe {
-            return (5);
+            return 5;
         }
     });
-    assert!(((f.call()) == (5)));
+    assert!((f.call()) == (5));
 }
 pub static mut copies_18: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0_i32 });
 #[repr(C)]
@@ -319,7 +319,7 @@ impl p5_2_mutable_subobject_is_odr_used_HasMutableMember {
         this: *mut Self,
         o: LvalueRef<Const<p5_2_mutable_subobject_is_odr_used_HasMutableMember>>,
     ) {
-        let o = (o.as_ptr() as *const p5_2_mutable_subobject_is_odr_used_HasMutableMember);
+        let o = o.as_ptr() as *const p5_2_mutable_subobject_is_odr_used_HasMutableMember;
         (&raw mut (*this).value).write((*o).value);
         (&raw mut (*this).scratch).write((*o).scratch);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_18)).prefix_inc();
@@ -347,9 +347,9 @@ pub unsafe fn test_19() {
             return k.value;
         }
     );
-    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_18)) == (1)));
-    assert!(((f.call()) == (5)));
-    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_18)) == (1)));
+    assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_18)) == (1));
+    assert!((f.call()) == (5));
+    assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_18)) == (1));
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -365,7 +365,7 @@ impl p6_unevaluated_binding_needs_no_capture_HasTwoMembers {
         this: *mut Self,
         _a0: LvalueRef<Const<p6_unevaluated_binding_needs_no_capture_HasTwoMembers>>,
     ) {
-        let _a0 = (_a0.as_ptr() as *const p6_unevaluated_binding_needs_no_capture_HasTwoMembers);
+        let _a0 = _a0.as_ptr() as *const p6_unevaluated_binding_needs_no_capture_HasTwoMembers;
         LifetimeTracked::constructor_2(&raw mut (*this).a, LvalueRef::bind(&(*_a0).a));
         LifetimeTracked::constructor_2(&raw mut (*this).b, LvalueRef::bind(&(*_a0).b));
     }
@@ -373,7 +373,7 @@ impl p6_unevaluated_binding_needs_no_capture_HasTwoMembers {
         this: *mut Self,
         _a0: RvalueRef<p6_unevaluated_binding_needs_no_capture_HasTwoMembers>,
     ) {
-        let _a0 = (_a0.as_ptr() as *mut p6_unevaluated_binding_needs_no_capture_HasTwoMembers);
+        let _a0 = _a0.as_ptr() as *mut p6_unevaluated_binding_needs_no_capture_HasTwoMembers;
         LifetimeTracked::constructor_2(&raw mut (*this).a, LvalueRef::bind(&(*_a0).a));
         LifetimeTracked::constructor_2(&raw mut (*this).b, LvalueRef::bind(&(*_a0).b));
     }
@@ -386,7 +386,7 @@ pub unsafe fn test_20() {
     LifetimeTracked::reset();
     object!(
         p,
-        (p6_unevaluated_binding_needs_no_capture_HasTwoMembers),
+        p6_unevaluated_binding_needs_no_capture_HasTwoMembers,
         |p| {
             LifetimeTracked::constructor_1(&raw mut (*p).a);
             LifetimeTracked::constructor_1(&raw mut (*p).b);
@@ -398,10 +398,10 @@ pub unsafe fn test_20() {
             return ::std::mem::size_of::<LifetimeTracked>();
         }
     });
-    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copyCount_2)) == (0)));
-    assert!(((f.call()) == (::std::mem::size_of::<LifetimeTracked>())));
-    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copyCount_2)) == (0)));
-    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut useCount_4)) == (0)));
+    assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut copyCount_2)) == (0));
+    assert!((f.call()) == (::std::mem::size_of::<LifetimeTracked>()));
+    assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut copyCount_2)) == (0));
+    assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut useCount_4)) == (0));
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -414,7 +414,7 @@ pub struct p7_member_access_captures_this_HasMemberUsedInLambda {
 }
 impl p7_member_access_captures_this_HasMemberUsedInLambda {
     pub unsafe fn makeLambda(this: LvalueRef<Self>) -> FnPtr<fn() -> i32> {
-        let this = (this.as_ptr() as *mut p7_member_access_captures_this_HasMemberUsedInLambda);
+        let this = this.as_ptr() as *mut p7_member_access_captures_this_HasMemberUsedInLambda;
         return lambda!(
             {
                 let this_: *mut p7_member_access_captures_this_HasMemberUsedInLambda = this;
@@ -429,7 +429,7 @@ impl p7_member_access_captures_this_HasMemberUsedInLambda {
         this: *mut Self,
         _a0: LvalueRef<Const<p7_member_access_captures_this_HasMemberUsedInLambda>>,
     ) {
-        let _a0 = (_a0.as_ptr() as *const p7_member_access_captures_this_HasMemberUsedInLambda);
+        let _a0 = _a0.as_ptr() as *const p7_member_access_captures_this_HasMemberUsedInLambda;
         LifetimeTracked::constructor_2(&raw mut (*this).x, LvalueRef::bind(&(*_a0).x));
         (&raw mut (*this).n).write((*_a0).n);
     }
@@ -437,7 +437,7 @@ impl p7_member_access_captures_this_HasMemberUsedInLambda {
         this: *mut Self,
         _a0: RvalueRef<p7_member_access_captures_this_HasMemberUsedInLambda>,
     ) {
-        let _a0 = (_a0.as_ptr() as *mut p7_member_access_captures_this_HasMemberUsedInLambda);
+        let _a0 = _a0.as_ptr() as *mut p7_member_access_captures_this_HasMemberUsedInLambda;
         LifetimeTracked::constructor_2(&raw mut (*this).x, LvalueRef::bind(&(*_a0).x));
         (&raw mut (*this).n).write((*_a0).n);
     }
@@ -456,13 +456,13 @@ pub unsafe fn test_22() {
         p7_member_access_captures_this_HasMemberUsedInLambda::makeLambda(LvalueRef::bind(
             &raw mut c,
         ));
-    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copyCount_2)) == (0)));
-    assert!(((f.call()) == (1)));
-    assert!(((c.x.uses) == (1)));
+    assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut copyCount_2)) == (0));
+    assert!((f.call()) == (1));
+    assert!((c.x.uses) == (1));
     c.n = 10;
-    assert!(((f.call()) == (10)));
-    assert!(((c.x.uses) == (2)));
-    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copyCount_2)) == (0)));
+    assert!((f.call()) == (10));
+    assert!((c.x.uses) == (2));
+    assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut copyCount_2)) == (0));
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -474,8 +474,7 @@ pub struct p7_unevaluated_this_needs_no_capture_HasMemberUsedInLambda {
 }
 impl p7_unevaluated_this_needs_no_capture_HasMemberUsedInLambda {
     pub unsafe fn sizer(this: LvalueRef<Self>) -> FnPtr<fn() -> usize> {
-        let this =
-            (this.as_ptr() as *mut p7_unevaluated_this_needs_no_capture_HasMemberUsedInLambda);
+        let this = this.as_ptr() as *mut p7_unevaluated_this_needs_no_capture_HasMemberUsedInLambda;
         return FnPtr::<fn() -> usize>::new(|| -> usize {
             unsafe {
                 return ::std::mem::size_of::<LifetimeTracked>();
@@ -486,15 +485,14 @@ impl p7_unevaluated_this_needs_no_capture_HasMemberUsedInLambda {
         this: *mut Self,
         _a0: LvalueRef<Const<p7_unevaluated_this_needs_no_capture_HasMemberUsedInLambda>>,
     ) {
-        let _a0 =
-            (_a0.as_ptr() as *const p7_unevaluated_this_needs_no_capture_HasMemberUsedInLambda);
+        let _a0 = _a0.as_ptr() as *const p7_unevaluated_this_needs_no_capture_HasMemberUsedInLambda;
         LifetimeTracked::constructor_2(&raw mut (*this).x, LvalueRef::bind(&(*_a0).x));
     }
     pub unsafe fn constructor_3(
         this: *mut Self,
         _a0: RvalueRef<p7_unevaluated_this_needs_no_capture_HasMemberUsedInLambda>,
     ) {
-        let _a0 = (_a0.as_ptr() as *mut p7_unevaluated_this_needs_no_capture_HasMemberUsedInLambda);
+        let _a0 = _a0.as_ptr() as *mut p7_unevaluated_this_needs_no_capture_HasMemberUsedInLambda;
         LifetimeTracked::constructor_2(&raw mut (*this).x, LvalueRef::bind(&(*_a0).x));
     }
     pub unsafe fn constructor_1(this: *mut Self) {
@@ -511,9 +509,9 @@ pub unsafe fn test_23() {
         p7_unevaluated_this_needs_no_capture_HasMemberUsedInLambda::sizer(LvalueRef::bind(
             &raw mut c,
         ));
-    assert!(((f.call()) == (::std::mem::size_of::<LifetimeTracked>())));
-    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copyCount_2)) == (0)));
-    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut useCount_4)) == (0)));
+    assert!((f.call()) == (::std::mem::size_of::<LifetimeTracked>()));
+    assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut copyCount_2)) == (0));
+    assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut useCount_4)) == (0));
 }
 pub static mut noisy_calls_24: std::cell::LazyCell<i32> =
     std::cell::LazyCell::new(|| unsafe { 0_i32 });
@@ -524,17 +522,17 @@ pub unsafe fn noisy_25() -> i32 {
 pub unsafe fn test_26() {
     LifetimeTracked::reset();
     assert!(
-        ((::std::mem::size_of::<LifetimeTracked>()) == (::std::mem::size_of::<LifetimeTracked>()))
+        (::std::mem::size_of::<LifetimeTracked>()) == (::std::mem::size_of::<LifetimeTracked>())
     );
-    assert!(((::std::mem::size_of::<i32>()) == (::std::mem::size_of::<i32>())));
-    assert!((!(false)));
-    assert!((!(false)));
+    assert!((::std::mem::size_of::<i32>()) == (::std::mem::size_of::<i32>()));
+    assert!(!(false));
+    assert!(!(false));
     let mut n: i32 = 3;
-    assert!(((n) == (3)));
-    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut noisy_calls_24)) == (0)));
-    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut ctorCount_1)) == (0)));
-    assert!(((noisy_25()) == (1)));
-    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut noisy_calls_24)) == (1)));
+    assert!((n) == (3));
+    assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut noisy_calls_24)) == (0));
+    assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut ctorCount_1)) == (0));
+    assert!((noisy_25()) == (1));
+    assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut noisy_calls_24)) == (1));
 }
 pub static mut t_ctors_27: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0_i32 });
 #[repr(C)]
@@ -560,8 +558,8 @@ pub unsafe fn test_28() {
         p9_destructor_not_potentially_invoked_HasUndefinedDestructor::constructor_1(__p);
         __p
     };
-    assert!((!((p).is_null())));
-    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut t_ctors_27)) == (1)));
+    assert!(!((p).is_null()));
+    assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut t_ctors_27)) == (1));
 }
 pub static mut ctor_calls_29: std::cell::LazyCell<i32> =
     std::cell::LazyCell::new(|| unsafe { 0_i32 });
@@ -582,7 +580,7 @@ impl p9_unused_copy_constructor_HasUndefinedCopyCtor {
 pub unsafe fn read_30(
     object: LvalueRef<Const<p9_unused_copy_constructor_HasUndefinedCopyCtor>>,
 ) -> i32 {
-    let object = (object.as_ptr() as *const p9_unused_copy_constructor_HasUndefinedCopyCtor);
+    let object = object.as_ptr() as *const p9_unused_copy_constructor_HasUndefinedCopyCtor;
     return (*object).value;
 }
 pub unsafe fn test_31() {
@@ -590,8 +588,8 @@ pub unsafe fn test_31() {
         a,
         p9_unused_copy_constructor_HasUndefinedCopyCtor::constructor_1()
     );
-    assert!(((read_30(LvalueRef::bind(&a),)) == (3)));
-    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut ctor_calls_29)) == (1)));
+    assert!((read_30(LvalueRef::bind(&a),)) == (3));
+    assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut ctor_calls_29)) == (1));
 }
 pub static mut m_ctors_32: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0_i32 });
 #[repr(C)]
@@ -639,7 +637,7 @@ pub unsafe fn test_33() {
         b,
         p9_unused_implicit_assignment_HasMemberWithUndefinedCopyAssignment::constructor_1()
     );
-    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut m_ctors_32)) == (2)));
+    assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut m_ctors_32)) == (2));
 }
 pub static mut else_runs_34: std::cell::LazyCell<i32> =
     std::cell::LazyCell::new(|| unsafe { 0_i32 });
@@ -651,9 +649,9 @@ pub unsafe fn g_35() {
 pub unsafe fn test_36() {
     LifetimeTracked::reset();
     g_35();
-    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut else_runs_34)) == (1)));
-    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut ctorCount_1)) == (0)));
-    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut useCount_4)) == (0)));
+    assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut else_runs_34)) == (1));
+    assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut ctorCount_1)) == (0));
+    assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut useCount_4)) == (0));
 }
 pub static mut else_runs_37: std::cell::LazyCell<i32> =
     std::cell::LazyCell::new(|| unsafe { 0_i32 });
@@ -670,10 +668,10 @@ pub unsafe fn g_39(mut _a0: libc::c_char) {
 pub unsafe fn test_40() {
     LifetimeTracked::reset();
     g_38(1);
-    g_39(('c' as libc::c_char));
-    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut else_runs_37)) == (2)));
-    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut ctorCount_1)) == (0)));
-    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut useCount_4)) == (0)));
+    g_39('c' as libc::c_char);
+    assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut else_runs_37)) == (2));
+    assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut ctorCount_1)) == (0));
+    assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut useCount_4)) == (0));
 }
 pub static mut else_runs_41: std::cell::LazyCell<i32> =
     std::cell::LazyCell::new(|| unsafe { 0_i32 });
@@ -685,9 +683,9 @@ pub unsafe fn g_43() {
 pub unsafe fn test_44() {
     LifetimeTracked::reset();
     g_43();
-    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut else_runs_41)) == (1)));
-    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut ctorCount_1)) == (0)));
-    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut useCount_4)) == (0)));
+    assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut else_runs_41)) == (1));
+    assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut ctorCount_1)) == (0));
+    assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut useCount_4)) == (0));
 }
 pub static mut g_calls_45: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0_i32 });
 pub unsafe fn g_46() {
@@ -696,7 +694,7 @@ pub unsafe fn g_46() {
 }
 pub unsafe fn test_47() {
     g_46();
-    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut g_calls_45)) == (1)));
+    assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut g_calls_45)) == (1));
 }
 pub static mut x1_48: std::cell::LazyCell<*mut p13_pointer_to_incomplete_class_X> =
     std::cell::LazyCell::new(|| unsafe { std::ptr::null_mut() });
@@ -708,15 +706,15 @@ pub unsafe fn identity_50(
     return p;
 }
 pub unsafe fn test_51() {
-    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut x1_48)).is_null()));
+    assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut x1_48)).is_null());
     assert!(
-        ((identity_50((*std::cell::LazyCell::force_mut(&mut *&raw mut x2_49)),))
-            == (*std::cell::LazyCell::force_mut(&mut *&raw mut x1_48)))
+        (identity_50(*std::cell::LazyCell::force_mut(&mut *&raw mut x2_49),))
+            == (*std::cell::LazyCell::force_mut(&mut *&raw mut x1_48))
     );
     let mut pp: *mut *mut p13_pointer_to_incomplete_class_X =
-        (&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut x1_48))
-            as *mut *mut p13_pointer_to_incomplete_class_X);
-    assert!(((*pp).is_null()));
+        &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut x1_48))
+            as *mut *mut p13_pointer_to_incomplete_class_X;
+    assert!((*pp).is_null());
 }
 pub fn main() {
     unsafe {

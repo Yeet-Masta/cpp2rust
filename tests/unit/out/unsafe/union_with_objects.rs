@@ -28,11 +28,11 @@ impl Num {
         this.write(Num { i: ((a) + (b)) });
     }
     pub unsafe fn twice(this: LvalueRef<Const<Self>>) -> i32 {
-        let this = (this.as_ptr() as *const Num);
-        return (((*this).i) * (2));
+        let this = this.as_ptr() as *const Num;
+        return ((*this).i) * (2);
     }
     pub unsafe fn set(this: LvalueRef<Self>, mut v: i32) {
-        let this = (this.as_ptr() as *mut Num);
+        let this = this.as_ptr() as *mut Num;
         (*this).i = v;
     }
     pub unsafe fn make() -> Num {
@@ -43,14 +43,14 @@ impl Num {
         };
     }
     pub unsafe fn operator_add_assign(this: LvalueRef<Self>, mut d: i32) -> LvalueRef<Num> {
-        let this = (this.as_ptr() as *mut Num);
+        let this = this.as_ptr() as *mut Num;
         (*this).i += d;
         return LvalueRef::bind(&mut (*this));
     }
     pub unsafe fn operator_eq(this: LvalueRef<Const<Self>>, o: LvalueRef<Const<Num>>) -> bool {
-        let this = (this.as_ptr() as *const Num);
-        let o = (o.as_ptr() as *const Num);
-        return (((*this).i) == ((*o).i));
+        let this = this.as_ptr() as *const Num;
+        let o = o.as_ptr() as *const Num;
+        return ((*this).i) == ((*o).i);
     }
 }
 #[repr(C)]
@@ -68,7 +68,7 @@ impl P {
         mut x: i32,
         n: ParameterObject<Vec<libc::c_char>>,
     ) {
-        let n = (n.as_ptr() as *mut Vec<libc::c_char>);
+        let n = n.as_ptr() as *mut Vec<libc::c_char>;
         (&raw mut (*this).x).write(x);
         (&raw mut (*this).n).write((*n).clone());
         {
@@ -78,18 +78,18 @@ impl P {
                 );
             };
             {
-                (*libcc2rs::cout_unsafe()).put((x));
+                (*libcc2rs::cout_unsafe()).put(x);
             }
         };
     }
     pub unsafe fn len(this: LvalueRef<Const<Self>>) -> i32 {
-        let this = (this.as_ptr() as *const P);
-        return ((((*this).x as usize).wrapping_add((((*this).n).len() - 1))) as i32);
+        let this = this.as_ptr() as *const P;
+        return (((*this).x as usize).wrapping_add(((*this).n).len() - 1)) as i32;
     }
 }
 impl Destructible for P {
     unsafe fn destroy(this: LvalueRef<Self>) {
-        let this = (this.as_ptr() as *mut P);
+        let this = this.as_ptr() as *mut P;
         {
             {
                 (*libcc2rs::cout_unsafe()).put_str(
@@ -97,7 +97,7 @@ impl Destructible for P {
                 );
             };
             {
-                (*libcc2rs::cout_unsafe()).put(((*this).x));
+                (*libcc2rs::cout_unsafe()).put((*this).x);
             }
         };
         Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).n));
@@ -123,7 +123,7 @@ impl Cell {
                 x,
                 ParameterObject::bind(temporary!(
                     __tmp_0 = std::slice::from_raw_parts(
-                        (s),
+                        s,
                         (0..).take_while(|&i| *(s).add(i) != 0).count() + 1
                     )
                     .to_vec()
@@ -134,7 +134,7 @@ impl Cell {
 }
 impl Destructible for Cell {
     unsafe fn destroy(this: LvalueRef<Self>) {
-        let this = (this.as_ptr() as *mut Cell);
+        let this = this.as_ptr() as *mut Cell;
     }
 }
 #[repr(C)]
@@ -173,7 +173,7 @@ impl Opt {
                 x,
                 ParameterObject::bind(temporary!(
                     __tmp_1 = std::slice::from_raw_parts(
-                        (c"opt".as_ptr()),
+                        c"opt".as_ptr(),
                         (0..)
                             .take_while(|&i| *(c"opt".as_ptr()).add(i) != 0)
                             .count()
@@ -185,17 +185,17 @@ impl Opt {
         };
     }
     pub unsafe fn operator_arrow(this: LvalueRef<Self>) -> *mut P {
-        let this = (this.as_ptr() as *mut Opt);
-        return (&mut (*(&raw const (*this).anon_1.val).cast_mut().cast::<P>()) as *mut P);
+        let this = this.as_ptr() as *mut Opt;
+        return &mut (*(&raw const (*this).anon_1.val).cast_mut().cast::<P>()) as *mut P;
     }
     pub unsafe fn operator_deref(this: LvalueRef<Const<Self>>) -> LvalueRef<Const<P>> {
-        let this = (this.as_ptr() as *const Opt);
+        let this = this.as_ptr() as *const Opt;
         return LvalueRef::bind(&(*(&raw const (*this).anon_1.val).cast_mut().cast::<P>()));
     }
 }
 impl Destructible for Opt {
     unsafe fn destroy(this: LvalueRef<Self>) {
-        let this = (this.as_ptr() as *mut Opt);
+        let this = this.as_ptr() as *mut Opt;
         if (*this).has {
             <P as Destructible>::destroy(LvalueRef::bind(
                 &raw mut (*(&raw const (*this).anon_1.val).cast_mut().cast::<P>()),
@@ -217,7 +217,7 @@ impl Arr {
 }
 impl Destructible for Arr {
     unsafe fn destroy(this: LvalueRef<Self>) {
-        let this = (this.as_ptr() as *mut Arr);
+        let this = this.as_ptr() as *mut Arr;
     }
 }
 pub fn main() {
@@ -231,55 +231,57 @@ unsafe fn main_0() -> i32 {
     object!(b, Num::construct_1(1.5_f32));
     object!(c, Num::construct_2(3, 4));
     {
-        match ((match (({
+        match (match ({
             {
                 {
-                    (*libcc2rs::cout_unsafe()).put((a.i));
+                    (*libcc2rs::cout_unsafe()).put(a.i);
                 };
                 {
-                    (*libcc2rs::cout_unsafe()).put((b.f));
+                    (*libcc2rs::cout_unsafe()).put(b.f);
                 }
             };
             {
-                (*libcc2rs::cout_unsafe()).put((c.i));
+                (*libcc2rs::cout_unsafe()).put(c.i);
                 &raw mut (*libcc2rs::cout_unsafe())
             }
-        } as *mut Stream),)
+        } as *mut Stream,)
         {
             (__tmp_3,) => {
-                (*__tmp_3).put((Num::twice(LvalueRef::bind(&raw const c))));
+                (*__tmp_3).put(Num::twice(LvalueRef::bind(&raw const c)));
                 &raw mut (*__tmp_3)
             }
-        } as *mut Stream),)
+        } as *mut Stream,)
         {
             (__tmp_2,) => {
-                (*__tmp_2)
-                    .put((Num::operator_eq(LvalueRef::bind(&raw const a), LvalueRef::bind(&c))));
+                (*__tmp_2).put(Num::operator_eq(
+                    LvalueRef::bind(&raw const a),
+                    LvalueRef::bind(&c),
+                ));
             }
         };
         {
-            (*libcc2rs::cout_unsafe()).put(('\n' as libc::c_char));
+            (*libcc2rs::cout_unsafe()).put('\n' as libc::c_char);
         }
     };
     Num::set(LvalueRef::bind(&raw mut c), 5);
     Num::operator_add_assign(LvalueRef::bind(&raw mut c), 6);
     {
         {
-            match (({
-                (*libcc2rs::cout_unsafe()).put((c.i));
+            match ({
+                (*libcc2rs::cout_unsafe()).put(c.i);
                 &raw mut (*libcc2rs::cout_unsafe())
-            } as *mut Stream),)
+            } as *mut Stream,)
             {
                 (__tmp_4,) => {
-                    (*__tmp_4).put((Num::make().i));
+                    (*__tmp_4).put(Num::make().i);
                 }
             };
             {
-                (*libcc2rs::cout_unsafe()).put((b.b[(3) as usize] as i32));
+                (*libcc2rs::cout_unsafe()).put(b.b[(3) as usize] as i32);
             }
         };
         {
-            (*libcc2rs::cout_unsafe()).put(('\n' as libc::c_char));
+            (*libcc2rs::cout_unsafe()).put('\n' as libc::c_char);
         }
     };
     let mut d: Num = c;
@@ -287,21 +289,21 @@ unsafe fn main_0() -> i32 {
     {
         {
             {
-                (*libcc2rs::cout_unsafe()).put((c.i));
+                (*libcc2rs::cout_unsafe()).put(c.i);
             };
             {
-                (*libcc2rs::cout_unsafe()).put((d.i));
+                (*libcc2rs::cout_unsafe()).put(d.i);
             }
         };
         {
-            (*libcc2rs::cout_unsafe()).put(('\n' as libc::c_char));
+            (*libcc2rs::cout_unsafe()).put('\n' as libc::c_char);
         }
     };
     {
         object!(x, Cell::constructor_1());
         x.e = 4;
         {
-            (*libcc2rs::cout_unsafe()).put((x.e));
+            (*libcc2rs::cout_unsafe()).put(x.e);
         };
         {
             let __p: *mut P = ((&mut (*(&raw const x.p).cast_mut().cast::<P>()) as *mut P)
@@ -314,7 +316,7 @@ unsafe fn main_0() -> i32 {
                     2,
                     ParameterObject::bind(temporary!(
                         __tmp_5 = std::slice::from_raw_parts(
-                            (c"two".as_ptr()),
+                            c"two".as_ptr(),
                             (0..)
                                 .take_while(|&i| *(c"two".as_ptr()).add(i) != 0)
                                 .count()
@@ -333,23 +335,21 @@ unsafe fn main_0() -> i32 {
                         &raw const (*(&raw const x.p).cast_mut().cast::<P>()),
                     ))
                 };
-                (*libcc2rs::cout_unsafe()).put((__tmp_6));
+                (*libcc2rs::cout_unsafe()).put(__tmp_6);
             };
             {
-                (*libcc2rs::cout_unsafe()).put_str(&string_bytes(
-                    (&(*(&raw const x.p).cast_mut().cast::<P>()).n),
-                ));
+                (*libcc2rs::cout_unsafe())
+                    .put_str(&string_bytes(&(*(&raw const x.p).cast_mut().cast::<P>()).n));
             }
         };
         {
-            let __s = ::std::slice::from_raw_parts((c"!".as_ptr()), libc::strlen((c"!".as_ptr())))
-                .to_vec();
+            let __s =
+                ::std::slice::from_raw_parts(c"!".as_ptr(), libc::strlen(c"!".as_ptr())).to_vec();
             ((*(&raw const x.p).cast_mut().cast::<P>()).n).append_chars(&__s);
         };
         {
-            (*libcc2rs::cout_unsafe()).put_str(&string_bytes(
-                (&(*(&raw const x.p).cast_mut().cast::<P>()).n),
-            ));
+            (*libcc2rs::cout_unsafe())
+                .put_str(&string_bytes(&(*(&raw const x.p).cast_mut().cast::<P>()).n));
         };
         <P as Destructible>::destroy(LvalueRef::bind(
             &raw mut (*(&raw const x.p).cast_mut().cast::<P>()),
@@ -360,9 +360,9 @@ unsafe fn main_0() -> i32 {
                     as *mut CxxVector<i32>) as *mut ::libc::c_void)
                     .cast();
             Constructor::construct(
-                (__p),
+                __p,
                 (
-                    (&mut (CxxInitializerList::new((&mut ([1, 2, 3]) as *const i32), 3)))
+                    (&mut (CxxInitializerList::new(&mut ([1, 2, 3]) as *const i32, 3)))
                         .bind_parameter_object(),
                 ),
             );
@@ -370,71 +370,68 @@ unsafe fn main_0() -> i32 {
         };
         CxxVector::push_back(
             (&mut (*(&raw const x.v).cast_mut().cast::<CxxVector<i32>>())).bind_lvalue(),
-            (4),
+            4,
         );
-        match (({
+        match ({
             (*libcc2rs::cout_unsafe())
-                .put((((*(&raw const x.v).cast_mut().cast::<CxxVector<i32>>()).size()) as u64));
+                .put(((*(&raw const x.v).cast_mut().cast::<CxxVector<i32>>()).size()) as u64);
             &raw mut (*libcc2rs::cout_unsafe())
-        } as *mut Stream),)
+        } as *mut Stream,)
         {
             (__tmp_7,) => {
-                (*__tmp_7).put((*(*(&raw const x.v).cast_mut().cast::<CxxVector<i32>>()).back()));
+                (*__tmp_7).put(*(*(&raw const x.v).cast_mut().cast::<CxxVector<i32>>()).back());
             }
         };
         Destructible::destroy(ReferenceBinding::bind_lvalue(
             &mut (*(&raw const x.v).cast_mut().cast::<CxxVector<i32>>()),
         ));
         {
-            (*libcc2rs::cout_unsafe()).put(('\n' as libc::c_char));
+            (*libcc2rs::cout_unsafe()).put('\n' as libc::c_char);
         };
         object!(y, Cell::construct_1(9, c"nine".as_ptr()));
-        let mut q: *mut P = (&mut (*(&raw const y.p).cast_mut().cast::<P>()) as *mut P);
+        let mut q: *mut P = &mut (*(&raw const y.p).cast_mut().cast::<P>()) as *mut P;
         {
             {
-                (*libcc2rs::cout_unsafe()).put_str(&string_bytes((&(*q).n)));
+                (*libcc2rs::cout_unsafe()).put_str(&string_bytes(&(*q).n));
             };
             {
-                (*libcc2rs::cout_unsafe()).put(((*q).x));
+                (*libcc2rs::cout_unsafe()).put((*q).x);
             }
         };
         <P as Destructible>::destroy(LvalueRef::bind(&raw mut (*q)));
         {
-            (*libcc2rs::cout_unsafe()).put(('\n' as libc::c_char));
+            (*libcc2rs::cout_unsafe()).put('\n' as libc::c_char);
         };
     }
     {
         object!(o, Opt::constructor_1());
         object!(r, Opt::constructor_2(5));
-        match ((match (({
-            (*libcc2rs::cout_unsafe()).put((o.has));
+        match (match ({
+            (*libcc2rs::cout_unsafe()).put(o.has);
             &raw mut (*libcc2rs::cout_unsafe())
-        } as *mut Stream),)
+        } as *mut Stream,)
         {
             (__tmp_9,) => {
                 (*__tmp_9).put_str(&string_bytes(
-                    (&(*Opt::operator_arrow(LvalueRef::bind(&raw mut r))).n),
+                    &(*Opt::operator_arrow(LvalueRef::bind(&raw mut r))).n,
                 ));
                 &raw mut (*__tmp_9)
             }
-        } as *mut Stream),)
+        } as *mut Stream,)
         {
             (__tmp_8,) => {
-                (*__tmp_8).put(
-                    (P::len(LvalueRef::bind(
-                        &raw const (*((Opt::operator_deref(LvalueRef::bind(&raw const r))).as_ptr()
-                            as *const P)),
-                    ))),
-                );
+                (*__tmp_8).put(P::len(LvalueRef::bind(
+                    &raw const (*((Opt::operator_deref(LvalueRef::bind(&raw const r))).as_ptr()
+                        as *const P)),
+                )));
             }
         };
-        match (
-            (&mut (*Opt::operator_arrow(LvalueRef::bind(&raw mut r))).n as *mut Vec<libc::c_char>),
-        ) {
+        match (&mut (*Opt::operator_arrow(LvalueRef::bind(&raw mut r))).n as *mut Vec<libc::c_char>,)
+        {
             (__tmp_10,) => {
                 let mut __s = ::std::slice::from_raw_parts(
-                    (c"changed".as_ptr()),
-                    libc::strlen((c"changed".as_ptr())),
+                    c"changed".as_ptr(),
+                    libc::strlen(c"changed".as_ptr()),
                 )
                 .to_vec();
                 __s.push(0);
@@ -443,16 +440,16 @@ unsafe fn main_0() -> i32 {
         };
         {
             (*libcc2rs::cout_unsafe()).put_str(&string_bytes(
-                (&(*((Opt::operator_deref(LvalueRef::bind(&raw const r))).as_ptr() as *const P)).n),
+                &(*((Opt::operator_deref(LvalueRef::bind(&raw const r))).as_ptr() as *const P)).n,
             ));
         };
     }
     {
-        (*libcc2rs::cout_unsafe()).put(('\n' as libc::c_char));
+        (*libcc2rs::cout_unsafe()).put('\n' as libc::c_char);
     };
     object!(w, Arr::constructor_1());
     {
-        (*libcc2rs::cout_unsafe()).put((w.z));
+        (*libcc2rs::cout_unsafe()).put(w.z);
     };
     {
         let __p: *mut Vec<libc::c_char> =
@@ -461,7 +458,7 @@ unsafe fn main_0() -> i32 {
                 .cast();
         (__p).write(
             std::slice::from_raw_parts(
-                (c"a".as_ptr()),
+                c"a".as_ptr(),
                 (0..).take_while(|&i| *(c"a".as_ptr()).add(i) != 0).count() + 1,
             )
             .to_vec(),
@@ -475,7 +472,7 @@ unsafe fn main_0() -> i32 {
                 .cast();
         (__p).write(
             std::slice::from_raw_parts(
-                (c"bc".as_ptr()),
+                c"bc".as_ptr(),
                 (0..).take_while(|&i| *(c"bc".as_ptr()).add(i) != 0).count() + 1,
             )
             .to_vec(),
@@ -483,24 +480,24 @@ unsafe fn main_0() -> i32 {
         __p
     };
     {
-        match (({
+        match ({
             (*libcc2rs::cout_unsafe()).put_str(&string_bytes(
-                (&(*(&raw const w.s).cast_mut().cast::<[Vec<libc::c_char>; 2]>())[(0) as usize]),
+                &(*(&raw const w.s).cast_mut().cast::<[Vec<libc::c_char>; 2]>())[(0) as usize],
             ));
             &raw mut (*libcc2rs::cout_unsafe())
-        } as *mut Stream),)
+        } as *mut Stream,)
         {
             (__tmp_11,) => {
                 (*__tmp_11).put(
-                    ((((*(&raw const w.s).cast_mut().cast::<[Vec<libc::c_char>; 2]>())
+                    (((*(&raw const w.s).cast_mut().cast::<[Vec<libc::c_char>; 2]>())
                         [(1) as usize])
                         .len()
-                        - 1) as u64),
+                        - 1) as u64,
                 );
             }
         };
         {
-            (*libcc2rs::cout_unsafe()).put(('\n' as libc::c_char));
+            (*libcc2rs::cout_unsafe()).put('\n' as libc::c_char);
         }
     };
     Destructible::destroy(ReferenceBinding::bind_lvalue(

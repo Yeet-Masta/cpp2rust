@@ -17,8 +17,8 @@ pub struct std_hash_void_ptr_ {
 }
 impl std_hash_void_ptr_ {
     pub unsafe fn operator_call(this: LvalueRef<Const<Self>>, mut p: *mut ::libc::c_void) -> usize {
-        let this = (this.as_ptr() as *const std_hash_void_ptr_);
-        return (p as usize);
+        let this = this.as_ptr() as *const std_hash_void_ptr_;
+        return p as usize;
     }
 }
 #[repr(C)]
@@ -34,8 +34,8 @@ impl std_hash_std_coroutine_handle_void__ {
         this: LvalueRef<Const<Self>>,
         h: LvalueRef<Const<std_coroutine_handle_void_>>,
     ) -> usize {
-        let this = (this.as_ptr() as *const std_hash_std_coroutine_handle_void__);
-        let h = (h.as_ptr() as *const std_coroutine_handle_void_);
+        let this = this.as_ptr() as *const std_hash_std_coroutine_handle_void__;
+        let h = h.as_ptr() as *const std_coroutine_handle_void_;
         return {
             temporary!(__tmp_0: std_hash_void_ptr_ = ZeroInitialization::zero_init());
             std_hash_void_ptr_::operator_call(
@@ -59,13 +59,13 @@ impl std_equal_to_std_coroutine_handle_void__ {
         a: LvalueRef<Const<std_coroutine_handle_void_>>,
         b: LvalueRef<Const<std_coroutine_handle_void_>>,
     ) -> bool {
-        let this = (this.as_ptr() as *const std_equal_to_std_coroutine_handle_void__);
-        let a = (a.as_ptr() as *const std_coroutine_handle_void_);
-        let b = (b.as_ptr() as *const std_coroutine_handle_void_);
-        return ({
-            let _a: std_coroutine_handle_void_ = (*a);
-            operator_eq_0(_a, (*b))
-        });
+        let this = this.as_ptr() as *const std_equal_to_std_coroutine_handle_void__;
+        let a = a.as_ptr() as *const std_coroutine_handle_void_;
+        let b = b.as_ptr() as *const std_coroutine_handle_void_;
+        return {
+            let _a: std_coroutine_handle_void_ = *a;
+            operator_eq_0(_a, *b)
+        };
     }
 }
 #[repr(C)]
@@ -88,8 +88,8 @@ pub unsafe fn __cpp2rust_new_node_1(
     allocator: LvalueRef<Const<CxxAllocator<std_coroutine_handle_void_>>>,
     args: LvalueRef<Const<std_coroutine_handle_void_>>,
 ) -> *mut std___cpp2rust_hash_node_std_coroutine_handle_void__ {
-    let allocator = (allocator.as_ptr() as *const CxxAllocator<std_coroutine_handle_void_>);
-    let args = (args.as_ptr() as *const std_coroutine_handle_void_);
+    let allocator = allocator.as_ptr() as *const CxxAllocator<std_coroutine_handle_void_>;
+    let args = args.as_ptr() as *const std_coroutine_handle_void_;
     {
         return {
             let __p: *mut std___cpp2rust_hash_node_std_coroutine_handle_void__ = Box::leak(
@@ -108,8 +108,8 @@ pub unsafe fn __cpp2rust_new_node_2(
     allocator: LvalueRef<Const<CxxAllocator<std_coroutine_handle_void_>>>,
     args: LvalueRef<std_coroutine_handle_void_>,
 ) -> *mut std___cpp2rust_hash_node_std_coroutine_handle_void__ {
-    let allocator = (allocator.as_ptr() as *const CxxAllocator<std_coroutine_handle_void_>);
-    let args = (args.as_ptr() as *mut std_coroutine_handle_void_);
+    let allocator = allocator.as_ptr() as *const CxxAllocator<std_coroutine_handle_void_>;
+    let args = args.as_ptr() as *mut std_coroutine_handle_void_;
     {
         return {
             let __p: *mut std___cpp2rust_hash_node_std_coroutine_handle_void__ = Box::leak(
@@ -128,8 +128,8 @@ pub unsafe fn __cpp2rust_new_node_3(
     allocator: LvalueRef<Const<CxxAllocator<std_coroutine_handle_void_>>>,
     args: RvalueRef<std_coroutine_handle_void_>,
 ) -> *mut std___cpp2rust_hash_node_std_coroutine_handle_void__ {
-    let allocator = (allocator.as_ptr() as *const CxxAllocator<std_coroutine_handle_void_>);
-    let args = (args.as_ptr() as *mut std_coroutine_handle_void_);
+    let allocator = allocator.as_ptr() as *const CxxAllocator<std_coroutine_handle_void_>;
+    let args = args.as_ptr() as *mut std_coroutine_handle_void_;
     {
         return {
             let __p: *mut std___cpp2rust_hash_node_std_coroutine_handle_void__ = Box::leak(
@@ -148,7 +148,7 @@ pub unsafe fn __cpp2rust_delete_4(
     allocator: LvalueRef<Const<CxxAllocator<std_coroutine_handle_void_>>>,
     mut object: *mut std___cpp2rust_hash_node_std_coroutine_handle_void__,
 ) {
-    let allocator = (allocator.as_ptr() as *const CxxAllocator<std_coroutine_handle_void_>);
+    let allocator = allocator.as_ptr() as *const CxxAllocator<std_coroutine_handle_void_>;
     {
         {
             let __p = object;
@@ -162,7 +162,7 @@ pub unsafe fn __cpp2rust_copied_5(
     __return: *mut CxxAllocator<std_coroutine_handle_void_>,
     allocator: LvalueRef<Const<CxxAllocator<std_coroutine_handle_void_>>>,
 ) {
-    let allocator = (allocator.as_ptr() as *const CxxAllocator<std_coroutine_handle_void_>);
+    let allocator = allocator.as_ptr() as *const CxxAllocator<std_coroutine_handle_void_>;
     {
         __return.write(CxxAllocator::zero_init());
         return;
@@ -173,8 +173,8 @@ pub unsafe fn __cpp2rust_same_allocator_6(
     a: LvalueRef<Const<CxxAllocator<std_coroutine_handle_void_>>>,
     b: LvalueRef<Const<CxxAllocator<std_coroutine_handle_void_>>>,
 ) -> bool {
-    let a = (a.as_ptr() as *const CxxAllocator<std_coroutine_handle_void_>);
-    let b = (b.as_ptr() as *const CxxAllocator<std_coroutine_handle_void_>);
+    let a = a.as_ptr() as *const CxxAllocator<std_coroutine_handle_void_>;
+    let b = b.as_ptr() as *const CxxAllocator<std_coroutine_handle_void_>;
     {
         return true;
     }
@@ -184,8 +184,8 @@ pub unsafe fn __cpp2rust_takes_memory_7(
     a: LvalueRef<Const<CxxAllocator<std_coroutine_handle_void_>>>,
     b: LvalueRef<Const<CxxAllocator<std_coroutine_handle_void_>>>,
 ) -> bool {
-    let a = (a.as_ptr() as *const CxxAllocator<std_coroutine_handle_void_>);
-    let b = (b.as_ptr() as *const CxxAllocator<std_coroutine_handle_void_>);
+    let a = a.as_ptr() as *const CxxAllocator<std_coroutine_handle_void_>;
+    let b = b.as_ptr() as *const CxxAllocator<std_coroutine_handle_void_>;
     {
         return true;
     }
@@ -195,16 +195,16 @@ pub unsafe fn __cpp2rust_move_allocator_8(
     allocator: LvalueRef<CxxAllocator<std_coroutine_handle_void_>>,
     other: LvalueRef<CxxAllocator<std_coroutine_handle_void_>>,
 ) {
-    let allocator = (allocator.as_ptr() as *mut CxxAllocator<std_coroutine_handle_void_>);
-    let other = (other.as_ptr() as *mut CxxAllocator<std_coroutine_handle_void_>);
+    let allocator = allocator.as_ptr() as *mut CxxAllocator<std_coroutine_handle_void_>;
+    let other = other.as_ptr() as *mut CxxAllocator<std_coroutine_handle_void_>;
     {}
 }
 pub unsafe fn __cpp2rust_copy_allocator_9(
     allocator: LvalueRef<CxxAllocator<std_coroutine_handle_void_>>,
     other: LvalueRef<Const<CxxAllocator<std_coroutine_handle_void_>>>,
 ) {
-    let allocator = (allocator.as_ptr() as *mut CxxAllocator<std_coroutine_handle_void_>);
-    let other = (other.as_ptr() as *const CxxAllocator<std_coroutine_handle_void_>);
+    let allocator = allocator.as_ptr() as *mut CxxAllocator<std_coroutine_handle_void_>;
+    let other = other.as_ptr() as *const CxxAllocator<std_coroutine_handle_void_>;
     {}
 }
 #[repr(C)]
@@ -219,7 +219,7 @@ impl std___cpp2rust_key_of_set_std_coroutine_handle_void__ {
     pub unsafe fn key(
         value: LvalueRef<Const<std_coroutine_handle_void_>>,
     ) -> LvalueRef<Const<std_coroutine_handle_void_>> {
-        let value = (value.as_ptr() as *const std_coroutine_handle_void_);
+        let value = value.as_ptr() as *const std_coroutine_handle_void_;
         return LvalueRef::bind(value);
     }
 }
@@ -232,9 +232,9 @@ pub struct std___cpp2rust_node_handle_std___cpp2rust_hash_node_std_coroutine_han
     pub __node_: *mut std___cpp2rust_hash_node_std_coroutine_handle_void__,
     pub __allocator_: *mut CxxAllocator<std_coroutine_handle_void_>,
 }
-impl std___cpp2rust_node_handle_std___cpp2rust_hash_node_std_coroutine_handle_void____std_coroutine_handle_void___std_allocator_std_coroutine_handle_void___ { pub unsafe fn constructor_1(this: *mut Self, ) { this.write(<Self as Default>::default()); } pub unsafe fn constructor_3(this: *mut Self, other: RvalueRef<std___cpp2rust_node_handle_std___cpp2rust_hash_node_std_coroutine_handle_void____std_coroutine_handle_void___std_allocator_std_coroutine_handle_void___ >, ) { let other = (other.as_ptr() as *mut std___cpp2rust_node_handle_std___cpp2rust_hash_node_std_coroutine_handle_void____std_coroutine_handle_void___std_allocator_std_coroutine_handle_void___ ); (&raw mut (*this).__node_).write(( * other ) . __node_ ); (&raw mut (*this).__allocator_).write(( * other ) . __allocator_ ); ( * other ) . __node_ = std::ptr::null_mut() ;
+impl std___cpp2rust_node_handle_std___cpp2rust_hash_node_std_coroutine_handle_void____std_coroutine_handle_void___std_allocator_std_coroutine_handle_void___ { pub unsafe fn constructor_1(this: *mut Self, ) { this.write(<Self as Default>::default()); } pub unsafe fn constructor_3(this: *mut Self, other: RvalueRef<std___cpp2rust_node_handle_std___cpp2rust_hash_node_std_coroutine_handle_void____std_coroutine_handle_void___std_allocator_std_coroutine_handle_void___ >, ) { let other =  other.as_ptr() as *mut std___cpp2rust_node_handle_std___cpp2rust_hash_node_std_coroutine_handle_void____std_coroutine_handle_void___std_allocator_std_coroutine_handle_void___  ; (&raw mut (*this).__node_).write(( * other ) . __node_ ); (&raw mut (*this).__allocator_).write(( * other ) . __allocator_ ); ( * other ) . __node_ = std::ptr::null_mut() ;
 ( * other ) . __allocator_ = std::ptr::null_mut() ;
-} pub unsafe fn swap ( this: LvalueRef<Self> , other: LvalueRef<std___cpp2rust_node_handle_std___cpp2rust_hash_node_std_coroutine_handle_void____std_coroutine_handle_void___std_allocator_std_coroutine_handle_void___ >, ) { let this = (this.as_ptr() as *mut std___cpp2rust_node_handle_std___cpp2rust_hash_node_std_coroutine_handle_void____std_coroutine_handle_void___std_allocator_std_coroutine_handle_void___ ); let other = (other.as_ptr() as *mut std___cpp2rust_node_handle_std___cpp2rust_hash_node_std_coroutine_handle_void____std_coroutine_handle_void___std_allocator_std_coroutine_handle_void___ ); let mut node : *mut std___cpp2rust_hash_node_std_coroutine_handle_void__ = ( * this ) . __node_ ;
+} pub unsafe fn swap ( this: LvalueRef<Self> , other: LvalueRef<std___cpp2rust_node_handle_std___cpp2rust_hash_node_std_coroutine_handle_void____std_coroutine_handle_void___std_allocator_std_coroutine_handle_void___ >, ) { let this =  this.as_ptr() as *mut std___cpp2rust_node_handle_std___cpp2rust_hash_node_std_coroutine_handle_void____std_coroutine_handle_void___std_allocator_std_coroutine_handle_void___  ; let other =  other.as_ptr() as *mut std___cpp2rust_node_handle_std___cpp2rust_hash_node_std_coroutine_handle_void____std_coroutine_handle_void___std_allocator_std_coroutine_handle_void___  ; let mut node : *mut std___cpp2rust_hash_node_std_coroutine_handle_void__ = ( * this ) . __node_ ;
 ;
 ;
 ( * this ) . __node_ = ( * other ) . __node_ ;
@@ -245,12 +245,12 @@ let mut allocator : *mut CxxAllocator<std_coroutine_handle_void_> = ( * this ) .
 ( * this ) . __allocator_ = ( * other ) . __allocator_ ;
 ( * other ) . __allocator_ = allocator ;
 } }
-impl MoveAssignable for std___cpp2rust_node_handle_std___cpp2rust_hash_node_std_coroutine_handle_void____std_coroutine_handle_void___std_allocator_std_coroutine_handle_void___ { unsafe fn move_assign ( this: LvalueRef<Self> , other: RvalueRef<std___cpp2rust_node_handle_std___cpp2rust_hash_node_std_coroutine_handle_void____std_coroutine_handle_void___std_allocator_std_coroutine_handle_void___ >, ) -> LvalueRef<std___cpp2rust_node_handle_std___cpp2rust_hash_node_std_coroutine_handle_void____std_coroutine_handle_void___std_allocator_std_coroutine_handle_void___ > { let this = (this.as_ptr() as *mut std___cpp2rust_node_handle_std___cpp2rust_hash_node_std_coroutine_handle_void____std_coroutine_handle_void___std_allocator_std_coroutine_handle_void___ ); let other = (other.as_ptr() as *mut std___cpp2rust_node_handle_std___cpp2rust_hash_node_std_coroutine_handle_void____std_coroutine_handle_void___std_allocator_std_coroutine_handle_void___ ); object!(taken, std___cpp2rust_node_handle_std___cpp2rust_hash_node_std_coroutine_handle_void____std_coroutine_handle_void___std_allocator_std_coroutine_handle_void___::constructor_3(RvalueRef::bind(other ))); ;
+impl MoveAssignable for std___cpp2rust_node_handle_std___cpp2rust_hash_node_std_coroutine_handle_void____std_coroutine_handle_void___std_allocator_std_coroutine_handle_void___ { unsafe fn move_assign ( this: LvalueRef<Self> , other: RvalueRef<std___cpp2rust_node_handle_std___cpp2rust_hash_node_std_coroutine_handle_void____std_coroutine_handle_void___std_allocator_std_coroutine_handle_void___ >, ) -> LvalueRef<std___cpp2rust_node_handle_std___cpp2rust_hash_node_std_coroutine_handle_void____std_coroutine_handle_void___std_allocator_std_coroutine_handle_void___ > { let this =  this.as_ptr() as *mut std___cpp2rust_node_handle_std___cpp2rust_hash_node_std_coroutine_handle_void____std_coroutine_handle_void___std_allocator_std_coroutine_handle_void___  ; let other =  other.as_ptr() as *mut std___cpp2rust_node_handle_std___cpp2rust_hash_node_std_coroutine_handle_void____std_coroutine_handle_void___std_allocator_std_coroutine_handle_void___  ; object!(taken, std___cpp2rust_node_handle_std___cpp2rust_hash_node_std_coroutine_handle_void____std_coroutine_handle_void___std_allocator_std_coroutine_handle_void___::constructor_3(RvalueRef::bind(other ))); ;
 ;
 std___cpp2rust_node_handle_std___cpp2rust_hash_node_std_coroutine_handle_void____std_coroutine_handle_void___std_allocator_std_coroutine_handle_void___::swap ( LvalueRef::bind(this ) , LvalueRef ::bind ( & mut taken ) , ) ;
 return LvalueRef ::bind ( & mut ( * this ) ) ;
 } }
-impl Destructible for std___cpp2rust_node_handle_std___cpp2rust_hash_node_std_coroutine_handle_void____std_coroutine_handle_void___std_allocator_std_coroutine_handle_void___ { unsafe fn destroy ( this: LvalueRef<Self> , ) { let _noexcept = ::libcc2rs::NoExcept::new(); let this = (this.as_ptr() as *mut std___cpp2rust_node_handle_std___cpp2rust_hash_node_std_coroutine_handle_void____std_coroutine_handle_void___std_allocator_std_coroutine_handle_void___ ); if ! ( ( ( * this ) . __node_ ).is_null() ) { ( { let _allocator: *const CxxAllocator<std_coroutine_handle_void_>  = & ( * ( * this ) . __allocator_ ) ; let _object: *mut std___cpp2rust_hash_node_std_coroutine_handle_void__  = ( * this ) . __node_ ; __cpp2rust_delete_4 ( LvalueRef ::bind ( _allocator ) , _object , ) } ) ;
+impl Destructible for std___cpp2rust_node_handle_std___cpp2rust_hash_node_std_coroutine_handle_void____std_coroutine_handle_void___std_allocator_std_coroutine_handle_void___ { unsafe fn destroy ( this: LvalueRef<Self> , ) { let _noexcept = ::libcc2rs::NoExcept::new(); let this =  this.as_ptr() as *mut std___cpp2rust_node_handle_std___cpp2rust_hash_node_std_coroutine_handle_void____std_coroutine_handle_void___std_allocator_std_coroutine_handle_void___  ; if ! ( ( ( * this ) . __node_ ).is_null() ) {   { let _allocator: *const CxxAllocator<std_coroutine_handle_void_>  = & ( * ( * this ) . __allocator_ ) ; let _object: *mut std___cpp2rust_hash_node_std_coroutine_handle_void__  = ( * this ) . __node_ ; __cpp2rust_delete_4 ( LvalueRef ::bind ( _allocator ) , _object , ) }   ;
 } { let __p = ( * this ) . __allocator_ ;
 if !__p.is_null() { Destructible::destroy(ReferenceBinding::bind_lvalue(__p)) ;
 ::std::mem::drop(Box::from_raw(__p)) } } ;
@@ -262,7 +262,7 @@ impl Default for std___cpp2rust_node_handle_std___cpp2rust_hash_node_std_corouti
 #[derive(CppRecord, Destructible, Memberwise)]
 #[memberwise(move_assign)]
 pub struct std___cpp2rust_insert_return_std___cpp2rust_hash_iterator_std_coroutine_handle_void___true___std___cpp2rust_node_handle_std___cpp2rust_hash_node_std_coroutine_handle_void____std_coroutine_handle_void___std_allocator_std_coroutine_handle_void____ { pub position : std___cpp2rust_hash_iterator_std_coroutine_handle_void___true_ , pub inserted : bool , pub node : std___cpp2rust_node_handle_std___cpp2rust_hash_node_std_coroutine_handle_void____std_coroutine_handle_void___std_allocator_std_coroutine_handle_void___ , }
-impl std___cpp2rust_insert_return_std___cpp2rust_hash_iterator_std_coroutine_handle_void___true___std___cpp2rust_node_handle_std___cpp2rust_hash_node_std_coroutine_handle_void____std_coroutine_handle_void___std_allocator_std_coroutine_handle_void____ { pub unsafe fn constructor_3(this: *mut Self, _a0: RvalueRef<std___cpp2rust_insert_return_std___cpp2rust_hash_iterator_std_coroutine_handle_void___true___std___cpp2rust_node_handle_std___cpp2rust_hash_node_std_coroutine_handle_void____std_coroutine_handle_void___std_allocator_std_coroutine_handle_void____ >, ) { let _a0 = (_a0.as_ptr() as *mut std___cpp2rust_insert_return_std___cpp2rust_hash_iterator_std_coroutine_handle_void___true___std___cpp2rust_node_handle_std___cpp2rust_hash_node_std_coroutine_handle_void____std_coroutine_handle_void___std_allocator_std_coroutine_handle_void____ ); (&raw mut (*this).position).write(( * _a0 ) . position ); (&raw mut (*this).inserted).write(( * _a0 ) . inserted ); std___cpp2rust_node_handle_std___cpp2rust_hash_node_std_coroutine_handle_void____std_coroutine_handle_void___std_allocator_std_coroutine_handle_void___::constructor_3(&raw mut (*this).node, RvalueRef::bind(& mut ( * _a0 ) . node )) ;
+impl std___cpp2rust_insert_return_std___cpp2rust_hash_iterator_std_coroutine_handle_void___true___std___cpp2rust_node_handle_std___cpp2rust_hash_node_std_coroutine_handle_void____std_coroutine_handle_void___std_allocator_std_coroutine_handle_void____ { pub unsafe fn constructor_3(this: *mut Self, _a0: RvalueRef<std___cpp2rust_insert_return_std___cpp2rust_hash_iterator_std_coroutine_handle_void___true___std___cpp2rust_node_handle_std___cpp2rust_hash_node_std_coroutine_handle_void____std_coroutine_handle_void___std_allocator_std_coroutine_handle_void____ >, ) { let _a0 =  _a0.as_ptr() as *mut std___cpp2rust_insert_return_std___cpp2rust_hash_iterator_std_coroutine_handle_void___true___std___cpp2rust_node_handle_std___cpp2rust_hash_node_std_coroutine_handle_void____std_coroutine_handle_void___std_allocator_std_coroutine_handle_void____  ; (&raw mut (*this).position).write(( * _a0 ) . position ); (&raw mut (*this).inserted).write(( * _a0 ) . inserted ); std___cpp2rust_node_handle_std___cpp2rust_hash_node_std_coroutine_handle_void____std_coroutine_handle_void___std_allocator_std_coroutine_handle_void___::constructor_3(&raw mut (*this).node, RvalueRef::bind(& mut ( * _a0 ) . node )) ;
 let _unwind = ::libcc2rs::UnwindGuard::new({ let this = this.clone(); move || { Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).node));
  } }); } pub unsafe fn constructor_1(this: *mut Self, ) { this.write(<Self as Default>::default()); } }
 impl Default for std___cpp2rust_insert_return_std___cpp2rust_hash_iterator_std_coroutine_handle_void___true___std___cpp2rust_node_handle_std___cpp2rust_hash_node_std_coroutine_handle_void____std_coroutine_handle_void___std_allocator_std_coroutine_handle_void____ { fn default() -> Self { unsafe { std___cpp2rust_insert_return_std___cpp2rust_hash_iterator_std_coroutine_handle_void___true___std___cpp2rust_node_handle_std___cpp2rust_hash_node_std_coroutine_handle_void____std_coroutine_handle_void___std_allocator_std_coroutine_handle_void____ { position : <std___cpp2rust_hash_iterator_std_coroutine_handle_void___true_ >::default() , inserted : false , node : <std___cpp2rust_node_handle_std___cpp2rust_hash_node_std_coroutine_handle_void____std_coroutine_handle_void___std_allocator_std_coroutine_handle_void___ >::default() , } } } }
@@ -293,26 +293,26 @@ impl std___cpp2rust_hash_node_std_coroutine_handle_void__ {
         this: *mut Self,
         args: LvalueRef<Const<std_coroutine_handle_void_>>,
     ) {
-        let args = (args.as_ptr() as *const std_coroutine_handle_void_);
+        let args = args.as_ptr() as *const std_coroutine_handle_void_;
         (&raw mut (*this).__base).write(<std___cpp2rust_hash_link>::default());
         (&raw mut (*this).code).write(0_usize);
-        (&raw mut (*this).value).write((*args));
+        (&raw mut (*this).value).write(*args);
     }
 }
 impl std___cpp2rust_hash_node_std_coroutine_handle_void__ {
     pub unsafe fn constructor_1_2(this: *mut Self, args: LvalueRef<std_coroutine_handle_void_>) {
-        let args = (args.as_ptr() as *mut std_coroutine_handle_void_);
+        let args = args.as_ptr() as *mut std_coroutine_handle_void_;
         (&raw mut (*this).__base).write(<std___cpp2rust_hash_link>::default());
         (&raw mut (*this).code).write(0_usize);
-        (&raw mut (*this).value).write((*args));
+        (&raw mut (*this).value).write(*args);
     }
 }
 impl std___cpp2rust_hash_node_std_coroutine_handle_void__ {
     pub unsafe fn constructor_1_3(this: *mut Self, args: RvalueRef<std_coroutine_handle_void_>) {
-        let args = (args.as_ptr() as *mut std_coroutine_handle_void_);
+        let args = args.as_ptr() as *mut std_coroutine_handle_void_;
         (&raw mut (*this).__base).write(<std___cpp2rust_hash_link>::default());
         (&raw mut (*this).code).write(0_usize);
-        (&raw mut (*this).value).write((*args));
+        (&raw mut (*this).value).write(*args);
     }
 }
 #[repr(C)]
@@ -326,17 +326,16 @@ pub struct std___cpp2rust_hash_node_std_coroutine_handle_void__ {
     pub value: std_coroutine_handle_void_,
 }
 pub unsafe fn __cpp2rust_next_bucket_count_10(mut n: usize) -> usize {
-    if ((n) < (14_usize)) {
-        return ((*libcc2rs::LazyStatic::get(&raw mut small_11))[(n)] as usize);
+    if (n) < (14_usize) {
+        return (*libcc2rs::LazyStatic::get(&raw mut small_11))[n] as usize;
     }
     let mut count: usize = (::std::mem::size_of::<[u32; 239]>() as usize)
-        .wrapping_div((::std::mem::size_of::<u32>() as usize));
+        .wrapping_div(::std::mem::size_of::<u32>() as usize);
     let mut first: usize = 0_usize;
-    'loop_: while ((count) > (0_usize)) {
+    'loop_: while (count) > (0_usize) {
         let mut half: usize = (count).wrapping_div(2_usize);
-        if (((*libcc2rs::LazyStatic::get(&raw mut primes_12))[((first).wrapping_add(half))]
-            as usize)
-            < (n))
+        if ((*libcc2rs::LazyStatic::get(&raw mut primes_12))[(first).wrapping_add(half)] as usize)
+            < (n)
         {
             first = (first).wrapping_add((half).wrapping_add(1_usize));
             count = (count).wrapping_sub((half).wrapping_add(1_usize));
@@ -344,13 +343,13 @@ pub unsafe fn __cpp2rust_next_bucket_count_10(mut n: usize) -> usize {
             count = half;
         }
     }
-    return if ((first)
+    return if (first)
         < ((::std::mem::size_of::<[u32; 239]>() as usize)
-            .wrapping_div((::std::mem::size_of::<u32>() as usize))))
+            .wrapping_div(::std::mem::size_of::<u32>() as usize))
     {
-        ((*libcc2rs::LazyStatic::get(&raw mut primes_12))[(first)] as usize)
+        (*libcc2rs::LazyStatic::get(&raw mut primes_12))[first] as usize
     } else {
-        ((n) | (1_usize))
+        (n) | (1_usize)
     };
 }
 #[repr(C)]
@@ -371,8 +370,8 @@ impl std___cpp2rust_hash_iterator_std_coroutine_handle_void___true_ {
     pub unsafe fn operator_deref(
         this: LvalueRef<Const<Self>>,
     ) -> LvalueRef<Const<std_coroutine_handle_void_>> {
-        let this = (this.as_ptr()
-            as *const std___cpp2rust_hash_iterator_std_coroutine_handle_void___true_);
+        let this =
+            this.as_ptr() as *const std___cpp2rust_hash_iterator_std_coroutine_handle_void___true_;
         return LvalueRef::bind(
             &(*(derived_ptr!(
                 (*this).__link_,
@@ -386,7 +385,7 @@ impl std___cpp2rust_hash_iterator_std_coroutine_handle_void___true_ {
         this: LvalueRef<Self>,
     ) -> LvalueRef<std___cpp2rust_hash_iterator_std_coroutine_handle_void___true_> {
         let this =
-            (this.as_ptr() as *mut std___cpp2rust_hash_iterator_std_coroutine_handle_void___true_);
+            this.as_ptr() as *mut std___cpp2rust_hash_iterator_std_coroutine_handle_void___true_;
         (*this).__link_ = (*(*this).__link_).next;
         return LvalueRef::bind(&mut (*this));
     }
@@ -395,8 +394,8 @@ impl std___cpp2rust_hash_iterator_std_coroutine_handle_void___true_ {
         mut _a0: i32,
     ) -> std___cpp2rust_hash_iterator_std_coroutine_handle_void___true_ {
         let this =
-            (this.as_ptr() as *mut std___cpp2rust_hash_iterator_std_coroutine_handle_void___true_);
-        let mut old: std___cpp2rust_hash_iterator_std_coroutine_handle_void___true_ = (*this);
+            this.as_ptr() as *mut std___cpp2rust_hash_iterator_std_coroutine_handle_void___true_;
+        let mut old: std___cpp2rust_hash_iterator_std_coroutine_handle_void___true_ = *this;
         (*this).__link_ = (*(*this).__link_).next;
         return old;
     }
@@ -421,9 +420,9 @@ pub unsafe fn operator_eq_13(
     a: LvalueRef<Const<std___cpp2rust_hash_iterator_std_coroutine_handle_void___true_>>,
     b: LvalueRef<Const<std___cpp2rust_hash_iterator_std_coroutine_handle_void___true_>>,
 ) -> bool {
-    let a = (a.as_ptr() as *const std___cpp2rust_hash_iterator_std_coroutine_handle_void___true_);
-    let b = (b.as_ptr() as *const std___cpp2rust_hash_iterator_std_coroutine_handle_void___true_);
-    return (((*a).__link_) == ((*b).__link_));
+    let a = a.as_ptr() as *const std___cpp2rust_hash_iterator_std_coroutine_handle_void___true_;
+    let b = b.as_ptr() as *const std___cpp2rust_hash_iterator_std_coroutine_handle_void___true_;
+    return ((*a).__link_) == ((*b).__link_);
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -441,40 +440,40 @@ pub struct std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_h
     equal_: std_equal_to_std_coroutine_handle_void__,
     allocator_: CxxAllocator<std_coroutine_handle_void_>,
 }
-impl std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_handle_void___std___cpp2rust_key_of_set_std_coroutine_handle_void____std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void____true_ { pub unsafe fn constructor_9(this: *mut Self, values: ParameterObject<CxxInitializerList<std_coroutine_handle_void_> >, mut buckets: usize , hash: LvalueRef<Const<std_hash_std_coroutine_handle_void__ >>, equal: LvalueRef<Const<std_equal_to_std_coroutine_handle_void__ >>, allocator: LvalueRef<Const<CxxAllocator<std_coroutine_handle_void_> >>, ) { let values = (values.as_ptr() as *mut CxxInitializerList<std_coroutine_handle_void_> ); let hash = (hash.as_ptr() as *const std_hash_std_coroutine_handle_void__ ); let equal = (equal.as_ptr() as *const std_equal_to_std_coroutine_handle_void__ ); let allocator = (allocator.as_ptr() as *const CxxAllocator<std_coroutine_handle_void_> ); (&raw mut (*this).head_).write((Box::leak(Box::<std___cpp2rust_hash_link >::new(<std___cpp2rust_hash_link >::default() )) as *mut std___cpp2rust_hash_link ) ); (&raw mut (*this).buckets_).write(std::ptr::null_mut() ); (&raw mut (*this).bucket_count_).write(0_usize ); (&raw mut (*this).size_).write(0_usize ); (&raw mut (*this).max_load_factor_).write(1_f32 ); (&raw mut (*this).next_resize_).write(0_usize ); (&raw mut (*this).hash_).write(( * hash ) ); (&raw mut (*this).equal_).write(( * equal ) ); (&raw mut (*this).allocator_).write(Default::default() ); let _unwind = ::libcc2rs::UnwindGuard::new({ let this = this.clone(); move || { Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).allocator_));
+impl std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_handle_void___std___cpp2rust_key_of_set_std_coroutine_handle_void____std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void____true_ { pub unsafe fn constructor_9(this: *mut Self, values: ParameterObject<CxxInitializerList<std_coroutine_handle_void_> >, mut buckets: usize , hash: LvalueRef<Const<std_hash_std_coroutine_handle_void__ >>, equal: LvalueRef<Const<std_equal_to_std_coroutine_handle_void__ >>, allocator: LvalueRef<Const<CxxAllocator<std_coroutine_handle_void_> >>, ) { let values =  values.as_ptr() as *mut CxxInitializerList<std_coroutine_handle_void_>  ; let hash =  hash.as_ptr() as *const std_hash_std_coroutine_handle_void__  ; let equal =  equal.as_ptr() as *const std_equal_to_std_coroutine_handle_void__  ; let allocator =  allocator.as_ptr() as *const CxxAllocator<std_coroutine_handle_void_>  ; (&raw mut (*this).head_).write( Box::leak(Box::<std___cpp2rust_hash_link >::new(<std___cpp2rust_hash_link >::default() )) as *mut std___cpp2rust_hash_link   ); (&raw mut (*this).buckets_).write(std::ptr::null_mut() ); (&raw mut (*this).bucket_count_).write(0_usize ); (&raw mut (*this).size_).write(0_usize ); (&raw mut (*this).max_load_factor_).write(1_f32 ); (&raw mut (*this).next_resize_).write(0_usize ); (&raw mut (*this).hash_).write(  * hash   ); (&raw mut (*this).equal_).write(  * equal   ); (&raw mut (*this).allocator_).write(Default::default() ); let _unwind = ::libcc2rs::UnwindGuard::new({ let this = this.clone(); move || { Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).allocator_));
  } }); std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_handle_void___std___cpp2rust_key_of_set_std_coroutine_handle_void____std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void____true_::__reset ( LvalueRef::bind(this ) , 1_usize , ) ;
-( { let _first: *const std_coroutine_handle_void_  = (( * values ) ).begin() ; let _last: *const std_coroutine_handle_void_  = (( * values ) ).end() ; std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_handle_void___std___cpp2rust_key_of_set_std_coroutine_handle_void____std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void____true_::__insert_all_78_const_struct_std_coroutine_handle_void__ptr ( LvalueRef::bind(this ) , _first , _last , buckets , ) } ) ;
-} pub unsafe fn constructor_13(this: *mut Self, other: LvalueRef<Const<std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_handle_void___std___cpp2rust_key_of_set_std_coroutine_handle_void____std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void____true_ >>, ) { let other = (other.as_ptr() as *const std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_handle_void___std___cpp2rust_key_of_set_std_coroutine_handle_void____std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void____true_ ); (&raw mut (*this).head_).write((Box::leak(Box::<std___cpp2rust_hash_link >::new(<std___cpp2rust_hash_link >::default() )) as *mut std___cpp2rust_hash_link ) ); (&raw mut (*this).buckets_).write(std::ptr::null_mut() ); (&raw mut (*this).bucket_count_).write(0_usize ); (&raw mut (*this).size_).write(0_usize ); (&raw mut (*this).max_load_factor_).write(1_f32 ); (&raw mut (*this).next_resize_).write(0_usize ); (&raw mut (*this).hash_).write(( * other ) . hash_ ); (&raw mut (*this).equal_).write(( * other ) . equal_ ); __cpp2rust_copied_5 ( &raw mut (*this).allocator_ , LvalueRef ::bind ( & ( * other ) . allocator_ ) , ) ;
+  { let _first: *const std_coroutine_handle_void_  = (  * values   ).begin() ; let _last: *const std_coroutine_handle_void_  = (  * values   ).end() ; std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_handle_void___std___cpp2rust_key_of_set_std_coroutine_handle_void____std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void____true_::__insert_all_78_const_struct_std_coroutine_handle_void__ptr ( LvalueRef::bind(this ) , _first , _last , buckets , ) }   ;
+} pub unsafe fn constructor_13(this: *mut Self, other: LvalueRef<Const<std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_handle_void___std___cpp2rust_key_of_set_std_coroutine_handle_void____std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void____true_ >>, ) { let other =  other.as_ptr() as *const std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_handle_void___std___cpp2rust_key_of_set_std_coroutine_handle_void____std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void____true_  ; (&raw mut (*this).head_).write( Box::leak(Box::<std___cpp2rust_hash_link >::new(<std___cpp2rust_hash_link >::default() )) as *mut std___cpp2rust_hash_link   ); (&raw mut (*this).buckets_).write(std::ptr::null_mut() ); (&raw mut (*this).bucket_count_).write(0_usize ); (&raw mut (*this).size_).write(0_usize ); (&raw mut (*this).max_load_factor_).write(1_f32 ); (&raw mut (*this).next_resize_).write(0_usize ); (&raw mut (*this).hash_).write(( * other ) . hash_ ); (&raw mut (*this).equal_).write(( * other ) . equal_ ); __cpp2rust_copied_5 ( &raw mut (*this).allocator_ , LvalueRef ::bind ( & ( * other ) . allocator_ ) , ) ;
 let _unwind = ::libcc2rs::UnwindGuard::new({ let this = this.clone(); move || { Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).allocator_));
  } }); std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_handle_void___std___cpp2rust_key_of_set_std_coroutine_handle_void____std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void____true_::__copy_from ( LvalueRef::bind(this ) , LvalueRef ::bind ( other ) , ) ;
-} pub unsafe fn constructor_15(this: *mut Self, other: RvalueRef<std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_handle_void___std___cpp2rust_key_of_set_std_coroutine_handle_void____std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void____true_ >, ) { let other = (other.as_ptr() as *mut std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_handle_void___std___cpp2rust_key_of_set_std_coroutine_handle_void____std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void____true_ ); (&raw mut (*this).head_).write(( * other ) . head_ ); (&raw mut (*this).buckets_).write(( * other ) . buckets_ ); (&raw mut (*this).bucket_count_).write(( * other ) . bucket_count_ ); (&raw mut (*this).size_).write(( * other ) . size_ ); (&raw mut (*this).max_load_factor_).write(( * other ) . max_load_factor_ ); (&raw mut (*this).next_resize_).write(( * other ) . next_resize_ ); (&raw mut (*this).hash_).write(( * other ) . hash_ ); (&raw mut (*this).equal_).write(( * other ) . equal_ ); (&raw mut (*this).allocator_).write(Default::default() ); let _unwind = ::libcc2rs::UnwindGuard::new({ let this = this.clone(); move || { Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).allocator_));
- } }); ( * other ) . head_ = (Box::leak(Box::<std___cpp2rust_hash_link >::new(<std___cpp2rust_hash_link >::default() )) as *mut std___cpp2rust_hash_link ) ;
+} pub unsafe fn constructor_15(this: *mut Self, other: RvalueRef<std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_handle_void___std___cpp2rust_key_of_set_std_coroutine_handle_void____std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void____true_ >, ) { let other =  other.as_ptr() as *mut std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_handle_void___std___cpp2rust_key_of_set_std_coroutine_handle_void____std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void____true_  ; (&raw mut (*this).head_).write(( * other ) . head_ ); (&raw mut (*this).buckets_).write(( * other ) . buckets_ ); (&raw mut (*this).bucket_count_).write(( * other ) . bucket_count_ ); (&raw mut (*this).size_).write(( * other ) . size_ ); (&raw mut (*this).max_load_factor_).write(( * other ) . max_load_factor_ ); (&raw mut (*this).next_resize_).write(( * other ) . next_resize_ ); (&raw mut (*this).hash_).write(( * other ) . hash_ ); (&raw mut (*this).equal_).write(( * other ) . equal_ ); (&raw mut (*this).allocator_).write(Default::default() ); let _unwind = ::libcc2rs::UnwindGuard::new({ let this = this.clone(); move || { Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).allocator_));
+ } }); ( * other ) . head_ =  Box::leak(Box::<std___cpp2rust_hash_link >::new(<std___cpp2rust_hash_link >::default() )) as *mut std___cpp2rust_hash_link   ;
 ( * other ) . buckets_ = std::ptr::null_mut() ;
 ( * other ) . size_ = 0_usize ;
 ( * other ) . next_resize_ = 0_usize ;
 std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_handle_void___std___cpp2rust_key_of_set_std_coroutine_handle_void____std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void____true_::__reset ( LvalueRef::bind(&raw mut ( * other ) ) , 1_usize , ) ;
-} pub unsafe fn begin_21 ( this: LvalueRef<Self> , ) -> std___cpp2rust_hash_iterator_std_coroutine_handle_void___true_ { let this = (this.as_ptr() as *mut std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_handle_void___std___cpp2rust_key_of_set_std_coroutine_handle_void____std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void____true_ ); return { let mut __v: std___cpp2rust_hash_iterator_std_coroutine_handle_void___true_  = ZeroInitialization::zero_init(); std___cpp2rust_hash_iterator_std_coroutine_handle_void___true_::constructor_2(&raw mut __v, ( * ( * this ) . head_ ) . next ) ;
+} pub unsafe fn begin_21 ( this: LvalueRef<Self> , ) -> std___cpp2rust_hash_iterator_std_coroutine_handle_void___true_ { let this =  this.as_ptr() as *mut std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_handle_void___std___cpp2rust_key_of_set_std_coroutine_handle_void____std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void____true_  ; return { let mut __v: std___cpp2rust_hash_iterator_std_coroutine_handle_void___true_  = ZeroInitialization::zero_init(); std___cpp2rust_hash_iterator_std_coroutine_handle_void___true_::constructor_2(&raw mut __v, ( * ( * this ) . head_ ) . next ) ;
 __v } ;
-} pub unsafe fn end_24 ( this: LvalueRef<Self> , ) -> std___cpp2rust_hash_iterator_std_coroutine_handle_void___true_ { let this = (this.as_ptr() as *mut std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_handle_void___std___cpp2rust_key_of_set_std_coroutine_handle_void____std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void____true_ ); return { let mut __v: std___cpp2rust_hash_iterator_std_coroutine_handle_void___true_  = ZeroInitialization::zero_init(); std___cpp2rust_hash_iterator_std_coroutine_handle_void___true_::constructor_2(&raw mut __v, std::ptr::null_mut() ) ;
+} pub unsafe fn end_24 ( this: LvalueRef<Self> , ) -> std___cpp2rust_hash_iterator_std_coroutine_handle_void___true_ { let this =  this.as_ptr() as *mut std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_handle_void___std___cpp2rust_key_of_set_std_coroutine_handle_void____std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void____true_  ; return { let mut __v: std___cpp2rust_hash_iterator_std_coroutine_handle_void___true_  = ZeroInitialization::zero_init(); std___cpp2rust_hash_iterator_std_coroutine_handle_void___true_::constructor_2(&raw mut __v, std::ptr::null_mut() ) ;
 __v } ;
-} pub unsafe fn size ( this: LvalueRef<Const<Self>> , ) -> usize { let this = (this.as_ptr() as *const std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_handle_void___std___cpp2rust_key_of_set_std_coroutine_handle_void____std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void____true_ ); return ( * this ) . size_ ;
-} pub unsafe fn clear ( this: LvalueRef<Self> , ) { let _noexcept = ::libcc2rs::NoExcept::new(); let this = (this.as_ptr() as *mut std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_handle_void___std___cpp2rust_key_of_set_std_coroutine_handle_void____std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void____true_ ); std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_handle_void___std___cpp2rust_key_of_set_std_coroutine_handle_void____std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void____true_::__destroy ( LvalueRef::bind(this ) , ) ;
-( { let _count: usize  = ( * this ) . bucket_count_ ; std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_handle_void___std___cpp2rust_key_of_set_std_coroutine_handle_void____std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void____true_::__reset ( LvalueRef::bind(this ) , _count , ) } ) ;
-} pub unsafe fn insert_35 ( this: LvalueRef<Self> , __return: *mut (std___cpp2rust_hash_iterator_std_coroutine_handle_void___true_, bool) , value: LvalueRef<Const<std_coroutine_handle_void_ >>, ) { let this = (this.as_ptr() as *mut std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_handle_void___std___cpp2rust_key_of_set_std_coroutine_handle_void____std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void____true_ ); let value = (value.as_ptr() as *const std_coroutine_handle_void_ ); { let mut code : usize = std_hash_std_coroutine_handle_void__ :: operator_call ( LvalueRef::bind(&raw const ( * this ) . hash_ ) , LvalueRef ::bind ( ((std___cpp2rust_key_of_set_std_coroutine_handle_void__::key ( LvalueRef ::bind ( value ) , ) ).as_ptr() as *const std_coroutine_handle_void_ ) ) , ) ;
+} pub unsafe fn size ( this: LvalueRef<Const<Self>> , ) -> usize { let this =  this.as_ptr() as *const std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_handle_void___std___cpp2rust_key_of_set_std_coroutine_handle_void____std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void____true_  ; return ( * this ) . size_ ;
+} pub unsafe fn clear ( this: LvalueRef<Self> , ) { let _noexcept = ::libcc2rs::NoExcept::new(); let this =  this.as_ptr() as *mut std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_handle_void___std___cpp2rust_key_of_set_std_coroutine_handle_void____std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void____true_  ; std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_handle_void___std___cpp2rust_key_of_set_std_coroutine_handle_void____std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void____true_::__destroy ( LvalueRef::bind(this ) , ) ;
+  { let _count: usize  = ( * this ) . bucket_count_ ; std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_handle_void___std___cpp2rust_key_of_set_std_coroutine_handle_void____std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void____true_::__reset ( LvalueRef::bind(this ) , _count , ) }   ;
+} pub unsafe fn insert_35 ( this: LvalueRef<Self> , __return: *mut (std___cpp2rust_hash_iterator_std_coroutine_handle_void___true_, bool) , value: LvalueRef<Const<std_coroutine_handle_void_ >>, ) { let this =  this.as_ptr() as *mut std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_handle_void___std___cpp2rust_key_of_set_std_coroutine_handle_void____std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void____true_  ; let value =  value.as_ptr() as *const std_coroutine_handle_void_  ; { let mut code : usize = std_hash_std_coroutine_handle_void__ :: operator_call ( LvalueRef::bind(&raw const ( * this ) . hash_ ) , LvalueRef ::bind (  (std___cpp2rust_key_of_set_std_coroutine_handle_void__::key ( LvalueRef ::bind ( value ) , ) ).as_ptr() as *const std_coroutine_handle_void_   ) , ) ;
 ;
 ;
-{ let mut node : *mut std___cpp2rust_hash_node_std_coroutine_handle_void__ = std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_handle_void___std___cpp2rust_key_of_set_std_coroutine_handle_void____std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void____true_::__find_88_struct_std_coroutine_handle_void_ ( LvalueRef::bind(( this ) .cast_const() ) , LvalueRef ::bind ( ((std___cpp2rust_key_of_set_std_coroutine_handle_void__::key ( LvalueRef ::bind ( value ) , ) ).as_ptr() as *const std_coroutine_handle_void_ ) ) , code , ) ;
+{ let mut node : *mut std___cpp2rust_hash_node_std_coroutine_handle_void__ = std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_handle_void___std___cpp2rust_key_of_set_std_coroutine_handle_void____std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void____true_::__find_88_struct_std_coroutine_handle_void_ ( LvalueRef::bind(( this ) .cast_const() ) , LvalueRef ::bind (  (std___cpp2rust_key_of_set_std_coroutine_handle_void__::key ( LvalueRef ::bind ( value ) , ) ).as_ptr() as *const std_coroutine_handle_void_   ) , code , ) ;
 ;
 ;
-if ! ( node ).is_null() { __return .write ( (({ let mut __v: std___cpp2rust_hash_iterator_std_coroutine_handle_void___true_  = ZeroInitialization::zero_init(); std___cpp2rust_hash_iterator_std_coroutine_handle_void___true_::constructor_2(&raw mut __v, (base_ptr!(node , __base) as *mut std___cpp2rust_hash_link ) ) ;
-__v } ), (false )) ) ;
+if ! ( node ).is_null() { __return .write ( ( { let mut __v: std___cpp2rust_hash_iterator_std_coroutine_handle_void___true_  = ZeroInitialization::zero_init(); std___cpp2rust_hash_iterator_std_coroutine_handle_void___true_::constructor_2(&raw mut __v,  base_ptr!(node , __base) as *mut std___cpp2rust_hash_link   ) ;
+__v }  ,  false  ) ) ;
 return ;
 ;
-} } __return .write ( ((( { let _node: *mut std___cpp2rust_hash_node_std_coroutine_handle_void__  = std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_handle_void___std___cpp2rust_key_of_set_std_coroutine_handle_void____std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void____true_::__new_75_const_struct_std_coroutine_handle_void__ref ( LvalueRef::bind(( this ) .cast_const() ) , LvalueRef ::bind ( value ) , ) ; std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_handle_void___std___cpp2rust_key_of_set_std_coroutine_handle_void____std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void____true_::__attach ( LvalueRef::bind(this ) , _node , code , ) } ) ), (true )) ) ;
+} } __return .write ( (   { let _node: *mut std___cpp2rust_hash_node_std_coroutine_handle_void__  = std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_handle_void___std___cpp2rust_key_of_set_std_coroutine_handle_void____std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void____true_::__new_75_const_struct_std_coroutine_handle_void__ref ( LvalueRef::bind(( this ) .cast_const() ) , LvalueRef ::bind ( value ) , ) ; std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_handle_void___std___cpp2rust_key_of_set_std_coroutine_handle_void____std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void____true_::__attach ( LvalueRef::bind(this ) , _node , code , ) }    ,  true  ) ) ;
 return ;
 ;
-} panic!("ub: non-void function does not return a value") } unsafe fn __delete ( this: LvalueRef<Const<Self>> , mut node : *mut std___cpp2rust_hash_node_std_coroutine_handle_void__ , ) { let this = (this.as_ptr() as *const std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_handle_void___std___cpp2rust_key_of_set_std_coroutine_handle_void____std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void____true_ ); __cpp2rust_delete_4 ( LvalueRef ::bind ( & ( * this ) . allocator_ ) , node , ) ;
-} unsafe fn __swap ( this: LvalueRef<Self> , other: LvalueRef<std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_handle_void___std___cpp2rust_key_of_set_std_coroutine_handle_void____std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void____true_ >, ) { let this = (this.as_ptr() as *mut std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_handle_void___std___cpp2rust_key_of_set_std_coroutine_handle_void____std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void____true_ ); let other = (other.as_ptr() as *mut std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_handle_void___std___cpp2rust_key_of_set_std_coroutine_handle_void____std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void____true_ ); swap((& mut ( * this ) . head_ ).bind_lvalue(), (& mut ( * other ) . head_ ).bind_lvalue()) ;
+} panic!("ub: non-void function does not return a value") } unsafe fn __delete ( this: LvalueRef<Const<Self>> , mut node : *mut std___cpp2rust_hash_node_std_coroutine_handle_void__ , ) { let this =  this.as_ptr() as *const std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_handle_void___std___cpp2rust_key_of_set_std_coroutine_handle_void____std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void____true_  ; __cpp2rust_delete_4 ( LvalueRef ::bind ( & ( * this ) . allocator_ ) , node , ) ;
+} unsafe fn __swap ( this: LvalueRef<Self> , other: LvalueRef<std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_handle_void___std___cpp2rust_key_of_set_std_coroutine_handle_void____std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void____true_ >, ) { let this =  this.as_ptr() as *mut std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_handle_void___std___cpp2rust_key_of_set_std_coroutine_handle_void____std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void____true_  ; let other =  other.as_ptr() as *mut std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_handle_void___std___cpp2rust_key_of_set_std_coroutine_handle_void____std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void____true_  ; swap((& mut ( * this ) . head_ ).bind_lvalue(), (& mut ( * other ) . head_ ).bind_lvalue()) ;
 swap((& mut ( * this ) . buckets_ ).bind_lvalue(), (& mut ( * other ) . buckets_ ).bind_lvalue()) ;
 swap(((& mut ( * this ) . bucket_count_  as *mut usize).cast::<u64>()).bind_lvalue(), ((& mut ( * other ) . bucket_count_  as *mut usize).cast::<u64>()).bind_lvalue()) ;
 swap(((& mut ( * this ) . size_  as *mut usize).cast::<u64>()).bind_lvalue(), ((& mut ( * other ) . size_  as *mut usize).cast::<u64>()).bind_lvalue()) ;
@@ -482,44 +481,44 @@ swap((& mut ( * this ) . max_load_factor_ ).bind_lvalue(), (& mut ( * other ) . 
 swap(((& mut ( * this ) . next_resize_  as *mut usize).cast::<u64>()).bind_lvalue(), ((& mut ( * other ) . next_resize_  as *mut usize).cast::<u64>()).bind_lvalue()) ;
 swap((& mut ( * this ) . hash_ ).bind_lvalue(), (& mut ( * other ) . hash_ ).bind_lvalue()) ;
 swap((& mut ( * this ) . equal_ ).bind_lvalue(), (& mut ( * other ) . equal_ ).bind_lvalue()) ;
-} unsafe fn __take ( this: LvalueRef<Self> , other: LvalueRef<std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_handle_void___std___cpp2rust_key_of_set_std_coroutine_handle_void____std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void____true_ >, ) { let this = (this.as_ptr() as *mut std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_handle_void___std___cpp2rust_key_of_set_std_coroutine_handle_void____std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void____true_ ); let other = (other.as_ptr() as *mut std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_handle_void___std___cpp2rust_key_of_set_std_coroutine_handle_void____std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void____true_ ); if ( { let _a: *const CxxAllocator<std_coroutine_handle_void_>  = & ( * this ) . allocator_ ; let _b: *const CxxAllocator<std_coroutine_handle_void_>  = & ( * other ) . allocator_ ; __cpp2rust_same_allocator_6 ( LvalueRef ::bind ( _a ) , LvalueRef ::bind ( _b ) , ) } ) { std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_handle_void___std___cpp2rust_key_of_set_std_coroutine_handle_void____std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void____true_::__swap ( LvalueRef::bind(this ) , LvalueRef ::bind ( other ) , ) ;
+} unsafe fn __take ( this: LvalueRef<Self> , other: LvalueRef<std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_handle_void___std___cpp2rust_key_of_set_std_coroutine_handle_void____std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void____true_ >, ) { let this =  this.as_ptr() as *mut std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_handle_void___std___cpp2rust_key_of_set_std_coroutine_handle_void____std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void____true_  ; let other =  other.as_ptr() as *mut std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_handle_void___std___cpp2rust_key_of_set_std_coroutine_handle_void____std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void____true_  ; if   { let _a: *const CxxAllocator<std_coroutine_handle_void_>  = & ( * this ) . allocator_ ; let _b: *const CxxAllocator<std_coroutine_handle_void_>  = & ( * other ) . allocator_ ; __cpp2rust_same_allocator_6 ( LvalueRef ::bind ( _a ) , LvalueRef ::bind ( _b ) , ) }   { std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_handle_void___std___cpp2rust_key_of_set_std_coroutine_handle_void____std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void____true_::__swap ( LvalueRef::bind(this ) , LvalueRef ::bind ( other ) , ) ;
 } else { { let mut position : std___cpp2rust_hash_iterator_std_coroutine_handle_void___true_ = std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_handle_void___std___cpp2rust_key_of_set_std_coroutine_handle_void____std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void____true_::begin_21 ( LvalueRef::bind(&raw mut ( * other ) ) , ) ;
 ;
 ;
-'loop_: while { temporary!(__tmp_1: std___cpp2rust_hash_iterator_std_coroutine_handle_void___true_ = ZeroInitialization::zero_init());! ( ( { let _a: *const std___cpp2rust_hash_iterator_std_coroutine_handle_void___true_  = & position ; temporary!(__tmp_1 = std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_handle_void___std___cpp2rust_key_of_set_std_coroutine_handle_void____std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void____true_::end_24 ( LvalueRef::bind(&raw mut ( * other ) ) , ) ); operator_eq_13 ( LvalueRef ::bind ( _a ) , LvalueRef ::bind ( & mut __tmp_1 ) , ) } ) ) } { 'for_body: { { let mut __v: (std___cpp2rust_hash_iterator_std_coroutine_handle_void___true_, bool)  = ZeroInitialization::zero_init(); ( { let _node: *mut std___cpp2rust_hash_node_std_coroutine_handle_void__  = std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_handle_void___std___cpp2rust_key_of_set_std_coroutine_handle_void____std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void____true_::__new_75_struct_std_coroutine_handle_void_ ( LvalueRef::bind(( this ) .cast_const() ) , RvalueRef ::bind ( & mut ( * (&raw const ( * ((std___cpp2rust_hash_iterator_std_coroutine_handle_void___true_ :: operator_deref ( LvalueRef::bind(&raw const position ) , ) ).as_ptr() as *const std_coroutine_handle_void_ ) )  as *mut std_coroutine_handle_void_) ) ) , ) ; std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_handle_void___std___cpp2rust_key_of_set_std_coroutine_handle_void____std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void____true_::__insert_node ( LvalueRef::bind(this ) , &raw mut __v , _node , ) } ) ;
+'loop_: while { temporary!(__tmp_1: std___cpp2rust_hash_iterator_std_coroutine_handle_void___true_ = ZeroInitialization::zero_init());! (   { let _a: *const std___cpp2rust_hash_iterator_std_coroutine_handle_void___true_  = & position ; temporary!(__tmp_1 = std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_handle_void___std___cpp2rust_key_of_set_std_coroutine_handle_void____std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void____true_::end_24 ( LvalueRef::bind(&raw mut ( * other ) ) , ) ); operator_eq_13 ( LvalueRef ::bind ( _a ) , LvalueRef ::bind ( & mut __tmp_1 ) , ) }   ) } { 'for_body: { { let mut __v: (std___cpp2rust_hash_iterator_std_coroutine_handle_void___true_, bool)  = ZeroInitialization::zero_init();   { let _node: *mut std___cpp2rust_hash_node_std_coroutine_handle_void__  = std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_handle_void___std___cpp2rust_key_of_set_std_coroutine_handle_void____std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void____true_::__new_75_struct_std_coroutine_handle_void_ ( LvalueRef::bind(( this ) .cast_const() ) , RvalueRef ::bind ( & mut ( * (&raw const ( * ((std___cpp2rust_hash_iterator_std_coroutine_handle_void___true_ :: operator_deref ( LvalueRef::bind(&raw const position ) , ) ).as_ptr() as *const std_coroutine_handle_void_ ) )  as *mut std_coroutine_handle_void_) ) ) , ) ; std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_handle_void___std___cpp2rust_key_of_set_std_coroutine_handle_void____std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void____true_::__insert_node ( LvalueRef::bind(this ) , &raw mut __v , _node , ) }   ;
 } ;
 } std___cpp2rust_hash_iterator_std_coroutine_handle_void___true_ :: operator_inc_6 ( LvalueRef::bind(&raw mut position ) , ) ;
 } } std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_handle_void___std___cpp2rust_key_of_set_std_coroutine_handle_void____std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void____true_::clear ( LvalueRef::bind(&raw mut ( * other ) ) , ) ;
-} } unsafe fn __key ( mut link : *const std___cpp2rust_hash_link , ) -> LvalueRef<Const<std_coroutine_handle_void_ >> { return LvalueRef ::bind ( ((std___cpp2rust_key_of_set_std_coroutine_handle_void__::key ( LvalueRef ::bind ( & ( * (derived_ptr!(link , std___cpp2rust_hash_node_std_coroutine_handle_void__, __base) as *const std___cpp2rust_hash_node_std_coroutine_handle_void__ ) ) . value ) , ) ).as_ptr() as *const std_coroutine_handle_void_ ) ) ;
-} unsafe fn __bucket ( this: LvalueRef<Const<Self>> , mut link : *const std___cpp2rust_hash_link , ) -> usize { let this = (this.as_ptr() as *const std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_handle_void___std___cpp2rust_key_of_set_std_coroutine_handle_void____std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void____true_ ); return ( ( * (derived_ptr!(link , std___cpp2rust_hash_node_std_coroutine_handle_void__, __base) as *const std___cpp2rust_hash_node_std_coroutine_handle_void__ ) ) . code ) . wrapping_rem ( ( * this ) . bucket_count_ ) ;
-} unsafe fn __next_bucket_count ( this: LvalueRef<Self> , mut n : usize , ) -> usize { let this = (this.as_ptr() as *mut std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_handle_void___std___cpp2rust_key_of_set_std_coroutine_handle_void____std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void____true_ ); let mut count : usize = __cpp2rust_next_bucket_count_10 ( n , ) ;
+} } unsafe fn __key ( mut link : *const std___cpp2rust_hash_link , ) -> LvalueRef<Const<std_coroutine_handle_void_ >> { return LvalueRef ::bind (  (std___cpp2rust_key_of_set_std_coroutine_handle_void__::key ( LvalueRef ::bind ( & ( * (derived_ptr!(link , std___cpp2rust_hash_node_std_coroutine_handle_void__, __base) as *const std___cpp2rust_hash_node_std_coroutine_handle_void__ ) ) . value ) , ) ).as_ptr() as *const std_coroutine_handle_void_   ) ;
+} unsafe fn __bucket ( this: LvalueRef<Const<Self>> , mut link : *const std___cpp2rust_hash_link , ) -> usize { let this =  this.as_ptr() as *const std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_handle_void___std___cpp2rust_key_of_set_std_coroutine_handle_void____std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void____true_  ; return ( ( * (derived_ptr!(link , std___cpp2rust_hash_node_std_coroutine_handle_void__, __base) as *const std___cpp2rust_hash_node_std_coroutine_handle_void__ ) ) . code ) . wrapping_rem ( ( * this ) . bucket_count_ ) ;
+} unsafe fn __next_bucket_count ( this: LvalueRef<Self> , mut n : usize , ) -> usize { let this =  this.as_ptr() as *mut std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_handle_void___std___cpp2rust_key_of_set_std_coroutine_handle_void____std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void____true_  ; let mut count : usize = __cpp2rust_next_bucket_count_10 ( n , ) ;
 ;
 ;
-if ( ( n ) != ( 0_usize ) ) { ( * this ) . next_resize_ = ( ( ( ( ( count as f64 ) ) * ( ( ( * this ) . max_load_factor_ as f64 ) ) ) ) as usize ) ;
+if   ( n ) != ( 0_usize )   { ( * this ) . next_resize_ =   (   (   count as f64   ) * (   ( * this ) . max_load_factor_ as f64   )   ) as usize   ;
 } return count ;
-} unsafe fn __grow ( this: LvalueRef<Self> , mut n : usize , ) { let this = (this.as_ptr() as *mut std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_handle_void___std___cpp2rust_key_of_set_std_coroutine_handle_void____std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void____true_ ); if ( ( ( ( * this ) . size_ ) . wrapping_add ( n ) ) <= ( ( * this ) . next_resize_ ) ) { ;
+} unsafe fn __grow ( this: LvalueRef<Self> , mut n : usize , ) { let this =  this.as_ptr() as *mut std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_handle_void___std___cpp2rust_key_of_set_std_coroutine_handle_void____std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void____true_  ; if   ( ( ( * this ) . size_ ) . wrapping_add ( n ) ) <= ( ( * this ) . next_resize_ )   { ;
 return ;
 ;
 } let mut size : usize = ( ( * this ) . size_ ) . wrapping_add ( n ) ;
 ;
 ;
-if ( ( ( ( * this ) . next_resize_ ) == ( 0_usize ) ) ) && ( ( ( size ) < ( 11_usize ) ) ) { size = 11_usize ;
-} let mut needed : f64 = ( ( ( size as f64 ) ) / ( ( ( * this ) . max_load_factor_ as f64 ) ) ) ;
+if (   ( ( * this ) . next_resize_ ) == ( 0_usize )   ) && (   ( size ) < ( 11_usize )   ) { size = 11_usize ;
+} let mut needed : f64 =   (   size as f64   ) / (   ( * this ) . max_load_factor_ as f64   )   ;
 ;
 ;
-if ( ( needed ) >= ( ( ( * this ) . bucket_count_ as f64 ) ) ) { let mut count : usize = ( ( needed as usize ) ) . wrapping_add ( 1_usize ) ;
+if   ( needed ) >= (   ( * this ) . bucket_count_ as f64   )   { let mut count : usize = (   needed as usize   ) . wrapping_add ( 1_usize ) ;
 ;
 ;
-if ( ( count ) < ( ( ( * this ) . bucket_count_ ) . wrapping_mul ( 2_usize ) ) ) { count = ( ( * this ) . bucket_count_ ) . wrapping_mul ( 2_usize ) ;
+if   ( count ) < ( ( ( * this ) . bucket_count_ ) . wrapping_mul ( 2_usize ) )   { count = ( ( * this ) . bucket_count_ ) . wrapping_mul ( 2_usize ) ;
 } ( { let _count: usize  = std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_handle_void___std___cpp2rust_key_of_set_std_coroutine_handle_void____std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void____true_::__next_bucket_count ( LvalueRef::bind(this ) , count , ) ; std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_handle_void___std___cpp2rust_key_of_set_std_coroutine_handle_void____std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void____true_::__rehash ( LvalueRef::bind(this ) , _count , ) } ) ;
-} else { ( * this ) . next_resize_ = ( ( ( ( ( ( * this ) . bucket_count_ as f64 ) ) * ( ( ( * this ) . max_load_factor_ as f64 ) ) ) ) as usize ) ;
-} } unsafe fn __attach ( this: LvalueRef<Self> , mut node : *mut std___cpp2rust_hash_node_std_coroutine_handle_void__ , mut code : usize , ) -> std___cpp2rust_hash_iterator_std_coroutine_handle_void___true_ { let this = (this.as_ptr() as *mut std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_handle_void___std___cpp2rust_key_of_set_std_coroutine_handle_void____std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void____true_ ); { std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_handle_void___std___cpp2rust_key_of_set_std_coroutine_handle_void____std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void____true_::__grow ( LvalueRef::bind(this ) , 1_usize , ) ;
+} else { ( * this ) . next_resize_ =   (   (   ( * this ) . bucket_count_ as f64   ) * (   ( * this ) . max_load_factor_ as f64   )   ) as usize   ;
+} } unsafe fn __attach ( this: LvalueRef<Self> , mut node : *mut std___cpp2rust_hash_node_std_coroutine_handle_void__ , mut code : usize , ) -> std___cpp2rust_hash_iterator_std_coroutine_handle_void___true_ { let this =  this.as_ptr() as *mut std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_handle_void___std___cpp2rust_key_of_set_std_coroutine_handle_void____std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void____true_  ; { std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_handle_void___std___cpp2rust_key_of_set_std_coroutine_handle_void____std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void____true_::__grow ( LvalueRef::bind(this ) , 1_usize , ) ;
 ( * node ) . code = code ;
-( { let _bucket: usize  = ( code ) . wrapping_rem ( ( * this ) . bucket_count_ ) ; std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_handle_void___std___cpp2rust_key_of_set_std_coroutine_handle_void____std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void____true_::__link_first ( LvalueRef::bind(this ) , (base_ptr!(node , __base) as *mut std___cpp2rust_hash_link ) , _bucket , ) } ) ;
+  { let _bucket: usize  = ( code ) . wrapping_rem ( ( * this ) . bucket_count_ ) ; std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_handle_void___std___cpp2rust_key_of_set_std_coroutine_handle_void____std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void____true_::__link_first ( LvalueRef::bind(this ) ,  base_ptr!(node , __base) as *mut std___cpp2rust_hash_link   , _bucket , ) }   ;
 } ( * this ) . size_ .prefix_inc() ;
-return { let mut __v: std___cpp2rust_hash_iterator_std_coroutine_handle_void___true_  = ZeroInitialization::zero_init(); std___cpp2rust_hash_iterator_std_coroutine_handle_void___true_::constructor_2(&raw mut __v, (base_ptr!(node , __base) as *mut std___cpp2rust_hash_link ) ) ;
+return { let mut __v: std___cpp2rust_hash_iterator_std_coroutine_handle_void___true_  = ZeroInitialization::zero_init(); std___cpp2rust_hash_iterator_std_coroutine_handle_void___true_::constructor_2(&raw mut __v,  base_ptr!(node , __base) as *mut std___cpp2rust_hash_link   ) ;
 __v } ;
-} unsafe fn __link_first ( this: LvalueRef<Self> , mut link : *mut std___cpp2rust_hash_link , mut bucket : usize , ) { let this = (this.as_ptr() as *mut std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_handle_void___std___cpp2rust_key_of_set_std_coroutine_handle_void____std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void____true_ ); if ! ( ( ( * ( * this ) . buckets_ . offset ( ( bucket ) as isize ) ) ).is_null() ) { ( * link ) . next = ( * ( * ( * this ) . buckets_ . offset ( ( bucket ) as isize ) ) ) . next ;
+} unsafe fn __link_first ( this: LvalueRef<Self> , mut link : *mut std___cpp2rust_hash_link , mut bucket : usize , ) { let this =  this.as_ptr() as *mut std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_handle_void___std___cpp2rust_key_of_set_std_coroutine_handle_void____std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void____true_  ; if ! ( (   * ( * this ) . buckets_ . offset ( ( bucket ) as isize )   ).is_null() ) { ( * link ) . next = ( * ( * ( * this ) . buckets_ . offset ( ( bucket ) as isize ) ) ) . next ;
 ( * ( * ( * this ) . buckets_ . offset ( ( bucket ) as isize ) ) ) . next = link ;
 ;
 return ;
@@ -528,21 +527,21 @@ return ;
 ( * ( * this ) . head_ ) . next = link ;
 if ! ( ( ( * link ) . next ).is_null() ) { ( * ( * this ) . buckets_ . offset ( ( std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_handle_void___std___cpp2rust_key_of_set_std_coroutine_handle_void____std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void____true_::__bucket ( LvalueRef::bind(( this ) .cast_const() ) , ( ( * link ) . next ) .cast_const() , ) ) as isize ) ) = link ;
 } ( * ( * this ) . buckets_ . offset ( ( bucket ) as isize ) ) = ( * this ) . head_ ;
-} unsafe fn __insert_node ( this: LvalueRef<Self> , __return: *mut (std___cpp2rust_hash_iterator_std_coroutine_handle_void___true_, bool) , mut node : *mut std___cpp2rust_hash_node_std_coroutine_handle_void__ , ) { let this = (this.as_ptr() as *mut std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_handle_void___std___cpp2rust_key_of_set_std_coroutine_handle_void____std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void____true_ ); let mut code : usize = std_hash_std_coroutine_handle_void__ :: operator_call ( LvalueRef::bind(&raw const ( * this ) . hash_ ) , LvalueRef ::bind ( ((std___cpp2rust_key_of_set_std_coroutine_handle_void__::key ( LvalueRef ::bind ( & ( * node ) . value ) , ) ).as_ptr() as *const std_coroutine_handle_void_ ) ) , ) ;
+} unsafe fn __insert_node ( this: LvalueRef<Self> , __return: *mut (std___cpp2rust_hash_iterator_std_coroutine_handle_void___true_, bool) , mut node : *mut std___cpp2rust_hash_node_std_coroutine_handle_void__ , ) { let this =  this.as_ptr() as *mut std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_handle_void___std___cpp2rust_key_of_set_std_coroutine_handle_void____std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void____true_  ; let mut code : usize = std_hash_std_coroutine_handle_void__ :: operator_call ( LvalueRef::bind(&raw const ( * this ) . hash_ ) , LvalueRef ::bind (  (std___cpp2rust_key_of_set_std_coroutine_handle_void__::key ( LvalueRef ::bind ( & ( * node ) . value ) , ) ).as_ptr() as *const std_coroutine_handle_void_   ) , ) ;
 ;
 ;
-{ { let mut found : *mut std___cpp2rust_hash_node_std_coroutine_handle_void__ = std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_handle_void___std___cpp2rust_key_of_set_std_coroutine_handle_void____std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void____true_::__find_88_struct_std_coroutine_handle_void_ ( LvalueRef::bind(( this ) .cast_const() ) , LvalueRef ::bind ( ((std___cpp2rust_key_of_set_std_coroutine_handle_void__::key ( LvalueRef ::bind ( & ( * node ) . value ) , ) ).as_ptr() as *const std_coroutine_handle_void_ ) ) , code , ) ;
+{ { let mut found : *mut std___cpp2rust_hash_node_std_coroutine_handle_void__ = std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_handle_void___std___cpp2rust_key_of_set_std_coroutine_handle_void____std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void____true_::__find_88_struct_std_coroutine_handle_void_ ( LvalueRef::bind(( this ) .cast_const() ) , LvalueRef ::bind (  (std___cpp2rust_key_of_set_std_coroutine_handle_void__::key ( LvalueRef ::bind ( & ( * node ) . value ) , ) ).as_ptr() as *const std_coroutine_handle_void_   ) , code , ) ;
 ;
 ;
 if ! ( found ).is_null() { std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_handle_void___std___cpp2rust_key_of_set_std_coroutine_handle_void____std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void____true_::__delete ( LvalueRef::bind(( this ) .cast_const() ) , node , ) ;
-__return .write ( (({ let mut __v: std___cpp2rust_hash_iterator_std_coroutine_handle_void___true_  = ZeroInitialization::zero_init(); std___cpp2rust_hash_iterator_std_coroutine_handle_void___true_::constructor_2(&raw mut __v, (base_ptr!(found , __base) as *mut std___cpp2rust_hash_link ) ) ;
-__v } ), (false )) ) ;
+__return .write ( ( { let mut __v: std___cpp2rust_hash_iterator_std_coroutine_handle_void___true_  = ZeroInitialization::zero_init(); std___cpp2rust_hash_iterator_std_coroutine_handle_void___true_::constructor_2(&raw mut __v,  base_ptr!(found , __base) as *mut std___cpp2rust_hash_link   ) ;
+__v }  ,  false  ) ) ;
 return ;
 ;
-} } __return .write ( ((std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_handle_void___std___cpp2rust_key_of_set_std_coroutine_handle_void____std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void____true_::__attach ( LvalueRef::bind(this ) , node , code , ) ), (true )) ) ;
+} } __return .write ( ( std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_handle_void___std___cpp2rust_key_of_set_std_coroutine_handle_void____std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void____true_::__attach ( LvalueRef::bind(this ) , node , code , )  ,  true  ) ) ;
 return ;
 ;
-} panic!("ub: non-void function does not return a value") } unsafe fn __rehash ( this: LvalueRef<Self> , mut count : usize , ) { let this = (this.as_ptr() as *mut std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_handle_void___std___cpp2rust_key_of_set_std_coroutine_handle_void____std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void____true_ ); let mut link : *mut std___cpp2rust_hash_link = ( * ( * this ) . head_ ) . next ;
+} panic!("ub: non-void function does not return a value") } unsafe fn __rehash ( this: LvalueRef<Self> , mut count : usize , ) { let this =  this.as_ptr() as *mut std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_handle_void___std___cpp2rust_key_of_set_std_coroutine_handle_void____std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void____true_  ; let mut link : *mut std___cpp2rust_hash_link = ( * ( * this ) . head_ ) . next ;
 ;
 ;
 ( * ( * this ) . head_ ) . next = std::ptr::null_mut() ;
@@ -563,7 +562,7 @@ let mut bucket : usize = std___cpp2rust_hash_table_std_coroutine_handle_void___s
 } previous = link ;
 previous_bucket = bucket ;
 link = next ;
-} } unsafe fn __reset_buckets ( this: LvalueRef<Self> , mut count : usize , ) { let this = (this.as_ptr() as *mut std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_handle_void___std___cpp2rust_key_of_set_std_coroutine_handle_void____std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void____true_ ); if ( ( ( count ) != ( ( * this ) . bucket_count_ ) ) ) || ( ( ( * this ) . buckets_ ).is_null() ) { { let __p = ( * this ) . buckets_ ;
+} } unsafe fn __reset_buckets ( this: LvalueRef<Self> , mut count : usize , ) { let this =  this.as_ptr() as *mut std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_handle_void___std___cpp2rust_key_of_set_std_coroutine_handle_void____std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void____true_  ; if (   ( count ) != ( ( * this ) . bucket_count_ )   ) || ( ( ( * this ) . buckets_ ).is_null() ) { { let __p = ( * this ) . buckets_ ;
 if !__p.is_null() { ::std::mem::drop(Box::from_raw(
           ::std::slice::from_raw_parts_mut(__p,
             libcc2rs::malloc_usable_size(__p as *mut ::libc::c_void) /
@@ -573,21 +572,21 @@ if !__p.is_null() { ::std::mem::drop(Box::from_raw(
 } { let mut i : usize = 0_usize ;
 ;
 ;
-'loop_: while ( ( i ) < ( count ) ) { 'for_body: { ( * ( * this ) . buckets_ . offset ( ( i ) as isize ) ) = std::ptr::null_mut() ;
+'loop_: while   ( i ) < ( count )   { 'for_body: { ( * ( * this ) . buckets_ . offset ( ( i ) as isize ) ) = std::ptr::null_mut() ;
 } i .prefix_inc() ;
-} } } unsafe fn __reset ( this: LvalueRef<Self> , mut count : usize , ) { let this = (this.as_ptr() as *mut std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_handle_void___std___cpp2rust_key_of_set_std_coroutine_handle_void____std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void____true_ ); ( * ( * this ) . head_ ) . next = std::ptr::null_mut() ;
+} } } unsafe fn __reset ( this: LvalueRef<Self> , mut count : usize , ) { let this =  this.as_ptr() as *mut std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_handle_void___std___cpp2rust_key_of_set_std_coroutine_handle_void____std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void____true_  ; ( * ( * this ) . head_ ) . next = std::ptr::null_mut() ;
 ( * this ) . size_ = 0_usize ;
 std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_handle_void___std___cpp2rust_key_of_set_std_coroutine_handle_void____std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void____true_::__reset_buckets ( LvalueRef::bind(this ) , count , ) ;
-} unsafe fn __destroy ( this: LvalueRef<Self> , ) { let this = (this.as_ptr() as *mut std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_handle_void___std___cpp2rust_key_of_set_std_coroutine_handle_void____std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void____true_ ); let mut link : *mut std___cpp2rust_hash_link = ( * ( * this ) . head_ ) . next ;
+} unsafe fn __destroy ( this: LvalueRef<Self> , ) { let this =  this.as_ptr() as *mut std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_handle_void___std___cpp2rust_key_of_set_std_coroutine_handle_void____std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void____true_  ; let mut link : *mut std___cpp2rust_hash_link = ( * ( * this ) . head_ ) . next ;
 ;
 ;
 'loop_: while ! ( ( link ).is_null() ) { let mut next : *mut std___cpp2rust_hash_link = ( * link ) . next ;
 ;
 ;
-std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_handle_void___std___cpp2rust_key_of_set_std_coroutine_handle_void____std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void____true_::__delete ( LvalueRef::bind(( this ) .cast_const() ) , (derived_ptr!(link , std___cpp2rust_hash_node_std_coroutine_handle_void__, __base) as *mut std___cpp2rust_hash_node_std_coroutine_handle_void__ ) , ) ;
+std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_handle_void___std___cpp2rust_key_of_set_std_coroutine_handle_void____std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void____true_::__delete ( LvalueRef::bind(( this ) .cast_const() ) ,  derived_ptr!(link , std___cpp2rust_hash_node_std_coroutine_handle_void__, __base) as *mut std___cpp2rust_hash_node_std_coroutine_handle_void__   , ) ;
 link = next ;
 } ( * ( * this ) . head_ ) . next = std::ptr::null_mut() ;
-} unsafe fn __copy_from ( this: LvalueRef<Self> , other: LvalueRef<Const<std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_handle_void___std___cpp2rust_key_of_set_std_coroutine_handle_void____std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void____true_ >>, ) { let this = (this.as_ptr() as *mut std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_handle_void___std___cpp2rust_key_of_set_std_coroutine_handle_void____std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void____true_ ); let other = (other.as_ptr() as *const std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_handle_void___std___cpp2rust_key_of_set_std_coroutine_handle_void____std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void____true_ ); std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_handle_void___std___cpp2rust_key_of_set_std_coroutine_handle_void____std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void____true_::__reset ( LvalueRef::bind(this ) , ( * other ) . bucket_count_ , ) ;
+} unsafe fn __copy_from ( this: LvalueRef<Self> , other: LvalueRef<Const<std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_handle_void___std___cpp2rust_key_of_set_std_coroutine_handle_void____std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void____true_ >>, ) { let this =  this.as_ptr() as *mut std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_handle_void___std___cpp2rust_key_of_set_std_coroutine_handle_void____std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void____true_  ; let other =  other.as_ptr() as *const std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_handle_void___std___cpp2rust_key_of_set_std_coroutine_handle_void____std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void____true_  ; std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_handle_void___std___cpp2rust_key_of_set_std_coroutine_handle_void____std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void____true_::__reset ( LvalueRef::bind(this ) , ( * other ) . bucket_count_ , ) ;
 let mut last : *mut std___cpp2rust_hash_link = ( * this ) . head_ ;
 ;
 ;
@@ -598,38 +597,38 @@ let mut last : *mut std___cpp2rust_hash_link = ( * this ) . head_ ;
 ;
 ;
 ( * node ) . code = ( * (derived_ptr!(link , std___cpp2rust_hash_node_std_coroutine_handle_void__, __base) as *mut std___cpp2rust_hash_node_std_coroutine_handle_void__ ) ) . code ;
-( * last ) . next = (base_ptr!(node , __base) as *mut std___cpp2rust_hash_link ) ;
-let mut bucket : usize = std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_handle_void___std___cpp2rust_key_of_set_std_coroutine_handle_void____std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void____true_::__bucket ( LvalueRef::bind(( this ) .cast_const() ) , (base_ptr!(node , __base) as *const std___cpp2rust_hash_link ) , ) ;
+( * last ) . next =  base_ptr!(node , __base) as *mut std___cpp2rust_hash_link   ;
+let mut bucket : usize = std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_handle_void___std___cpp2rust_key_of_set_std_coroutine_handle_void____std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void____true_::__bucket ( LvalueRef::bind(( this ) .cast_const() ) ,  base_ptr!(node , __base) as *const std___cpp2rust_hash_link   , ) ;
 ;
 ;
-if ( ( * ( * this ) . buckets_ . offset ( ( bucket ) as isize ) ) ).is_null() { ( * ( * this ) . buckets_ . offset ( ( bucket ) as isize ) ) = last ;
-} last = (base_ptr!(node , __base) as *mut std___cpp2rust_hash_link ) ;
+if (   * ( * this ) . buckets_ . offset ( ( bucket ) as isize )   ).is_null() { ( * ( * this ) . buckets_ . offset ( ( bucket ) as isize ) ) = last ;
+} last =  base_ptr!(node , __base) as *mut std___cpp2rust_hash_link   ;
 } link = ( * link ) . next ;
 } } ( * this ) . size_ = ( * other ) . size_ ;
 ( * this ) . max_load_factor_ = ( * other ) . max_load_factor_ ;
 ( * this ) . next_resize_ = ( * other ) . next_resize_ ;
-} unsafe fn __new_75_const_struct_std_coroutine_handle_void__ref ( this: LvalueRef<Const<Self>> , args: LvalueRef<Const<std_coroutine_handle_void_ >>, ) -> *mut std___cpp2rust_hash_node_std_coroutine_handle_void__ { let this = (this.as_ptr() as *const std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_handle_void___std___cpp2rust_key_of_set_std_coroutine_handle_void____std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void____true_ ); let args = (args.as_ptr() as *const std_coroutine_handle_void_ ); return __cpp2rust_new_node_1 ( LvalueRef ::bind ( & ( * this ) . allocator_ ) , LvalueRef ::bind ( args ) , ) ;
-} unsafe fn __new_75_struct_std_coroutine_handle_void__ref ( this: LvalueRef<Const<Self>> , args: LvalueRef<std_coroutine_handle_void_ >, ) -> *mut std___cpp2rust_hash_node_std_coroutine_handle_void__ { let this = (this.as_ptr() as *const std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_handle_void___std___cpp2rust_key_of_set_std_coroutine_handle_void____std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void____true_ ); let args = (args.as_ptr() as *mut std_coroutine_handle_void_ ); return __cpp2rust_new_node_2 ( LvalueRef ::bind ( & ( * this ) . allocator_ ) , LvalueRef ::bind ( args ) , ) ;
-} unsafe fn __new_75_struct_std_coroutine_handle_void_ ( this: LvalueRef<Const<Self>> , args: RvalueRef<std_coroutine_handle_void_ >, ) -> *mut std___cpp2rust_hash_node_std_coroutine_handle_void__ { let this = (this.as_ptr() as *const std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_handle_void___std___cpp2rust_key_of_set_std_coroutine_handle_void____std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void____true_ ); let args = (args.as_ptr() as *mut std_coroutine_handle_void_ ); return __cpp2rust_new_node_3 ( LvalueRef ::bind ( & ( * this ) . allocator_ ) , RvalueRef ::bind ( args ) , ) ;
-} unsafe fn __insert_all_78_const_struct_std_coroutine_handle_void__ptr ( this: LvalueRef<Self> , mut first : *const std_coroutine_handle_void_ , mut last : *const std_coroutine_handle_void_ , mut buckets : usize , ) { let this = (this.as_ptr() as *mut std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_handle_void___std___cpp2rust_key_of_set_std_coroutine_handle_void____std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void____true_ ); { } ( { let _count: usize  = std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_handle_void___std___cpp2rust_key_of_set_std_coroutine_handle_void____std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void____true_::__next_bucket_count ( LvalueRef::bind(this ) , buckets , ) ; std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_handle_void___std___cpp2rust_key_of_set_std_coroutine_handle_void____std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void____true_::__reset ( LvalueRef::bind(this ) , _count , ) } ) ;
-'loop_: while ( ( first ) != ( last ) ) { { let mut __v: (std___cpp2rust_hash_iterator_std_coroutine_handle_void___true_, bool)  = ZeroInitialization::zero_init(); std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_handle_void___std___cpp2rust_key_of_set_std_coroutine_handle_void____std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void____true_::insert_35 ( LvalueRef::bind(this ) , &raw mut __v , LvalueRef ::bind ( & ( * first ) ) , ) ;
+} unsafe fn __new_75_const_struct_std_coroutine_handle_void__ref ( this: LvalueRef<Const<Self>> , args: LvalueRef<Const<std_coroutine_handle_void_ >>, ) -> *mut std___cpp2rust_hash_node_std_coroutine_handle_void__ { let this =  this.as_ptr() as *const std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_handle_void___std___cpp2rust_key_of_set_std_coroutine_handle_void____std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void____true_  ; let args =  args.as_ptr() as *const std_coroutine_handle_void_  ; return __cpp2rust_new_node_1 ( LvalueRef ::bind ( & ( * this ) . allocator_ ) , LvalueRef ::bind ( args ) , ) ;
+} unsafe fn __new_75_struct_std_coroutine_handle_void__ref ( this: LvalueRef<Const<Self>> , args: LvalueRef<std_coroutine_handle_void_ >, ) -> *mut std___cpp2rust_hash_node_std_coroutine_handle_void__ { let this =  this.as_ptr() as *const std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_handle_void___std___cpp2rust_key_of_set_std_coroutine_handle_void____std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void____true_  ; let args =  args.as_ptr() as *mut std_coroutine_handle_void_  ; return __cpp2rust_new_node_2 ( LvalueRef ::bind ( & ( * this ) . allocator_ ) , LvalueRef ::bind ( args ) , ) ;
+} unsafe fn __new_75_struct_std_coroutine_handle_void_ ( this: LvalueRef<Const<Self>> , args: RvalueRef<std_coroutine_handle_void_ >, ) -> *mut std___cpp2rust_hash_node_std_coroutine_handle_void__ { let this =  this.as_ptr() as *const std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_handle_void___std___cpp2rust_key_of_set_std_coroutine_handle_void____std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void____true_  ; let args =  args.as_ptr() as *mut std_coroutine_handle_void_  ; return __cpp2rust_new_node_3 ( LvalueRef ::bind ( & ( * this ) . allocator_ ) , RvalueRef ::bind ( args ) , ) ;
+} unsafe fn __insert_all_78_const_struct_std_coroutine_handle_void__ptr ( this: LvalueRef<Self> , mut first : *const std_coroutine_handle_void_ , mut last : *const std_coroutine_handle_void_ , mut buckets : usize , ) { let this =  this.as_ptr() as *mut std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_handle_void___std___cpp2rust_key_of_set_std_coroutine_handle_void____std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void____true_  ; { } ( { let _count: usize  = std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_handle_void___std___cpp2rust_key_of_set_std_coroutine_handle_void____std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void____true_::__next_bucket_count ( LvalueRef::bind(this ) , buckets , ) ; std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_handle_void___std___cpp2rust_key_of_set_std_coroutine_handle_void____std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void____true_::__reset ( LvalueRef::bind(this ) , _count , ) } ) ;
+'loop_: while   ( first ) != ( last )   { { let mut __v: (std___cpp2rust_hash_iterator_std_coroutine_handle_void___true_, bool)  = ZeroInitialization::zero_init(); std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_handle_void___std___cpp2rust_key_of_set_std_coroutine_handle_void____std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void____true_::insert_35 ( LvalueRef::bind(this ) , &raw mut __v , LvalueRef ::bind ( & ( * first ) ) , ) ;
 } ;
 first .prefix_inc() ;
-} } unsafe fn __find_88_struct_std_coroutine_handle_void_ ( this: LvalueRef<Const<Self>> , key: LvalueRef<Const<std_coroutine_handle_void_ >>, mut code : usize , ) -> *mut std___cpp2rust_hash_node_std_coroutine_handle_void__ { let this = (this.as_ptr() as *const std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_handle_void___std___cpp2rust_key_of_set_std_coroutine_handle_void____std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void____true_ ); let key = (key.as_ptr() as *const std_coroutine_handle_void_ ); let mut bucket : usize = ( code ) . wrapping_rem ( ( * this ) . bucket_count_ ) ;
+} } unsafe fn __find_88_struct_std_coroutine_handle_void_ ( this: LvalueRef<Const<Self>> , key: LvalueRef<Const<std_coroutine_handle_void_ >>, mut code : usize , ) -> *mut std___cpp2rust_hash_node_std_coroutine_handle_void__ { let this =  this.as_ptr() as *const std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_handle_void___std___cpp2rust_key_of_set_std_coroutine_handle_void____std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void____true_  ; let key =  key.as_ptr() as *const std_coroutine_handle_void_  ; let mut bucket : usize = ( code ) . wrapping_rem ( ( * this ) . bucket_count_ ) ;
 ;
 ;
-if ( ( * ( * this ) . buckets_ . offset ( ( bucket ) as isize ) ) ).is_null() { return std::ptr::null_mut() ;
+if (   * ( * this ) . buckets_ . offset ( ( bucket ) as isize )   ).is_null() { return std::ptr::null_mut() ;
 } let mut link : *mut std___cpp2rust_hash_link = ( * ( * ( * this ) . buckets_ . offset ( ( bucket ) as isize ) ) ) . next ;
 ;
 ;
-'loop_: while ( ! ( ( link ).is_null() ) ) && ( ( ( std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_handle_void___std___cpp2rust_key_of_set_std_coroutine_handle_void____std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void____true_::__bucket ( LvalueRef::bind(this ) , ( link ) .cast_const() , ) ) == ( bucket ) ) ) { let mut node : *mut std___cpp2rust_hash_node_std_coroutine_handle_void__ = (derived_ptr!(link , std___cpp2rust_hash_node_std_coroutine_handle_void__, __base) as *mut std___cpp2rust_hash_node_std_coroutine_handle_void__ ) ;
+'loop_: while ( ! ( ( link ).is_null() ) ) && (   ( std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_handle_void___std___cpp2rust_key_of_set_std_coroutine_handle_void____std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void____true_::__bucket ( LvalueRef::bind(this ) , ( link ) .cast_const() , ) ) == ( bucket )   ) { let mut node : *mut std___cpp2rust_hash_node_std_coroutine_handle_void__ =  derived_ptr!(link , std___cpp2rust_hash_node_std_coroutine_handle_void__, __base) as *mut std___cpp2rust_hash_node_std_coroutine_handle_void__   ;
 ;
 ;
-if ( ( ( ( * node ) . code ) == ( code ) ) ) && ( std_equal_to_std_coroutine_handle_void__ :: operator_call ( LvalueRef::bind(&raw const ( * this ) . equal_ ) , LvalueRef ::bind ( key ) , LvalueRef ::bind ( ((std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_handle_void___std___cpp2rust_key_of_set_std_coroutine_handle_void____std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void____true_::__key ( ( link ) .cast_const() , ) ).as_ptr() as *const std_coroutine_handle_void_ ) ) , ) ) { return node ;
+if (   ( ( * node ) . code ) == ( code )   ) && ( std_equal_to_std_coroutine_handle_void__ :: operator_call ( LvalueRef::bind(&raw const ( * this ) . equal_ ) , LvalueRef ::bind ( key ) , LvalueRef ::bind (  (std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_handle_void___std___cpp2rust_key_of_set_std_coroutine_handle_void____std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void____true_::__key ( ( link ) .cast_const() , ) ).as_ptr() as *const std_coroutine_handle_void_   ) , ) ) { return node ;
 } link = ( * link ) . next ;
 } return std::ptr::null_mut() ;
 } }
-impl Destructible for std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_handle_void___std___cpp2rust_key_of_set_std_coroutine_handle_void____std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void____true_ { unsafe fn destroy ( this: LvalueRef<Self> , ) { let _noexcept = ::libcc2rs::NoExcept::new(); let this = (this.as_ptr() as *mut std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_handle_void___std___cpp2rust_key_of_set_std_coroutine_handle_void____std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void____true_ ); std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_handle_void___std___cpp2rust_key_of_set_std_coroutine_handle_void____std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void____true_::__destroy ( LvalueRef::bind(this ) , ) ;
+impl Destructible for std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_handle_void___std___cpp2rust_key_of_set_std_coroutine_handle_void____std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void____true_ { unsafe fn destroy ( this: LvalueRef<Self> , ) { let _noexcept = ::libcc2rs::NoExcept::new(); let this =  this.as_ptr() as *mut std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_handle_void___std___cpp2rust_key_of_set_std_coroutine_handle_void____std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void____true_  ; std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_handle_void___std___cpp2rust_key_of_set_std_coroutine_handle_void____std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void____true_::__destroy ( LvalueRef::bind(this ) , ) ;
 { let __p = ( * this ) . buckets_ ;
 if !__p.is_null() { ::std::mem::drop(Box::from_raw(
           ::std::slice::from_raw_parts_mut(__p,
@@ -639,15 +638,15 @@ if !__p.is_null() { ::std::mem::drop(Box::from_raw(
 if !__p.is_null() { ::std::mem::drop(Box::from_raw(__p)) } } ;
 Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).allocator_));
 } }
-impl CopyAssignable for std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_handle_void___std___cpp2rust_key_of_set_std_coroutine_handle_void____std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void____true_ { unsafe fn copy_assign ( this: LvalueRef<Self> , other: LvalueRef<Const<std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_handle_void___std___cpp2rust_key_of_set_std_coroutine_handle_void____std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void____true_ >>, ) -> LvalueRef<std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_handle_void___std___cpp2rust_key_of_set_std_coroutine_handle_void____std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void____true_ > { let this = (this.as_ptr() as *mut std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_handle_void___std___cpp2rust_key_of_set_std_coroutine_handle_void____std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void____true_ ); let other = (other.as_ptr() as *const std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_handle_void___std___cpp2rust_key_of_set_std_coroutine_handle_void____std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void____true_ ); if ( ( ( this ) .cast_const() ) != ( ( other ) ) ) { std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_handle_void___std___cpp2rust_key_of_set_std_coroutine_handle_void____std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void____true_::__destroy ( LvalueRef::bind(this ) , ) ;
+impl CopyAssignable for std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_handle_void___std___cpp2rust_key_of_set_std_coroutine_handle_void____std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void____true_ { unsafe fn copy_assign ( this: LvalueRef<Self> , other: LvalueRef<Const<std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_handle_void___std___cpp2rust_key_of_set_std_coroutine_handle_void____std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void____true_ >>, ) -> LvalueRef<std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_handle_void___std___cpp2rust_key_of_set_std_coroutine_handle_void____std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void____true_ > { let this =  this.as_ptr() as *mut std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_handle_void___std___cpp2rust_key_of_set_std_coroutine_handle_void____std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void____true_  ; let other =  other.as_ptr() as *const std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_handle_void___std___cpp2rust_key_of_set_std_coroutine_handle_void____std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void____true_  ; if   ( ( this ) .cast_const() ) != (   other   )   { std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_handle_void___std___cpp2rust_key_of_set_std_coroutine_handle_void____std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void____true_::__destroy ( LvalueRef::bind(this ) , ) ;
 ( * this ) . hash_ = ( * other ) . hash_ ;
 ( * this ) . equal_ = ( * other ) . equal_ ;
-( { let _allocator: *mut CxxAllocator<std_coroutine_handle_void_>  = & mut ( * this ) . allocator_ ; let _other: *const CxxAllocator<std_coroutine_handle_void_>  = & ( * other ) . allocator_ ; __cpp2rust_copy_allocator_9 ( LvalueRef ::bind ( _allocator ) , LvalueRef ::bind ( _other ) , ) } ) ;
+  { let _allocator: *mut CxxAllocator<std_coroutine_handle_void_>  = & mut ( * this ) . allocator_ ; let _other: *const CxxAllocator<std_coroutine_handle_void_>  = & ( * other ) . allocator_ ; __cpp2rust_copy_allocator_9 ( LvalueRef ::bind ( _allocator ) , LvalueRef ::bind ( _other ) , ) }   ;
 std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_handle_void___std___cpp2rust_key_of_set_std_coroutine_handle_void____std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void____true_::__copy_from ( LvalueRef::bind(this ) , LvalueRef ::bind ( other ) , ) ;
 } return LvalueRef ::bind ( & mut ( * this ) ) ;
 } }
-impl MoveAssignable for std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_handle_void___std___cpp2rust_key_of_set_std_coroutine_handle_void____std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void____true_ { unsafe fn move_assign ( this: LvalueRef<Self> , other: RvalueRef<std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_handle_void___std___cpp2rust_key_of_set_std_coroutine_handle_void____std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void____true_ >, ) -> LvalueRef<std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_handle_void___std___cpp2rust_key_of_set_std_coroutine_handle_void____std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void____true_ > { let this = (this.as_ptr() as *mut std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_handle_void___std___cpp2rust_key_of_set_std_coroutine_handle_void____std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void____true_ ); let other = (other.as_ptr() as *mut std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_handle_void___std___cpp2rust_key_of_set_std_coroutine_handle_void____std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void____true_ ); if ( ( this ) != ( ( other ) ) ) { std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_handle_void___std___cpp2rust_key_of_set_std_coroutine_handle_void____std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void____true_::clear ( LvalueRef::bind(this ) , ) ;
-if ( { let _a: *const CxxAllocator<std_coroutine_handle_void_>  = & ( * this ) . allocator_ ; let _b: *const CxxAllocator<std_coroutine_handle_void_>  = & ( * other ) . allocator_ ; __cpp2rust_takes_memory_7 ( LvalueRef ::bind ( _a ) , LvalueRef ::bind ( _b ) , ) } ) { ( { let _allocator: *mut CxxAllocator<std_coroutine_handle_void_>  = & mut ( * this ) . allocator_ ; let _other: *mut CxxAllocator<std_coroutine_handle_void_>  = & mut ( * other ) . allocator_ ; __cpp2rust_move_allocator_8 ( LvalueRef ::bind ( _allocator ) , LvalueRef ::bind ( _other ) , ) } ) ;
+impl MoveAssignable for std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_handle_void___std___cpp2rust_key_of_set_std_coroutine_handle_void____std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void____true_ { unsafe fn move_assign ( this: LvalueRef<Self> , other: RvalueRef<std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_handle_void___std___cpp2rust_key_of_set_std_coroutine_handle_void____std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void____true_ >, ) -> LvalueRef<std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_handle_void___std___cpp2rust_key_of_set_std_coroutine_handle_void____std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void____true_ > { let this =  this.as_ptr() as *mut std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_handle_void___std___cpp2rust_key_of_set_std_coroutine_handle_void____std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void____true_  ; let other =  other.as_ptr() as *mut std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_handle_void___std___cpp2rust_key_of_set_std_coroutine_handle_void____std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void____true_  ; if   ( this ) != (   other   )   { std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_handle_void___std___cpp2rust_key_of_set_std_coroutine_handle_void____std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void____true_::clear ( LvalueRef::bind(this ) , ) ;
+if   { let _a: *const CxxAllocator<std_coroutine_handle_void_>  = & ( * this ) . allocator_ ; let _b: *const CxxAllocator<std_coroutine_handle_void_>  = & ( * other ) . allocator_ ; __cpp2rust_takes_memory_7 ( LvalueRef ::bind ( _a ) , LvalueRef ::bind ( _b ) , ) }   {   { let _allocator: *mut CxxAllocator<std_coroutine_handle_void_>  = & mut ( * this ) . allocator_ ; let _other: *mut CxxAllocator<std_coroutine_handle_void_>  = & mut ( * other ) . allocator_ ; __cpp2rust_move_allocator_8 ( LvalueRef ::bind ( _allocator ) , LvalueRef ::bind ( _other ) , ) }   ;
 std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_handle_void___std___cpp2rust_key_of_set_std_coroutine_handle_void____std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void____true_::__swap ( LvalueRef::bind(this ) , LvalueRef ::bind ( other ) , ) ;
 ( * other ) . next_resize_ = 0_usize ;
 std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_handle_void___std___cpp2rust_key_of_set_std_coroutine_handle_void____std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void____true_::__reset ( LvalueRef::bind(&raw mut ( * other ) ) , 1_usize , ) ;
@@ -923,12 +922,12 @@ impl std_coroutine_handle_void_ {
         this: LvalueRef<Self>,
         mut _a0: *mut ::libc::c_void,
     ) -> LvalueRef<std_coroutine_handle_void_> {
-        let this = (this.as_ptr() as *mut std_coroutine_handle_void_);
+        let this = this.as_ptr() as *mut std_coroutine_handle_void_;
         (*this).address_ = std::ptr::null_mut();
         return LvalueRef::bind(&mut (*this));
     }
     pub unsafe fn address(this: LvalueRef<Const<Self>>) -> *mut ::libc::c_void {
-        let this = (this.as_ptr() as *const std_coroutine_handle_void_);
+        let this = this.as_ptr() as *const std_coroutine_handle_void_;
         return (*this).address_;
     }
     pub unsafe fn from_address(mut address: *mut ::libc::c_void) -> std_coroutine_handle_void_ {
@@ -937,24 +936,24 @@ impl std_coroutine_handle_void_ {
         return result;
     }
     pub unsafe fn to_bool(this: LvalueRef<Const<Self>>) -> bool {
-        let this = (this.as_ptr() as *const std_coroutine_handle_void_);
+        let this = this.as_ptr() as *const std_coroutine_handle_void_;
         return !(((*this).address_).is_null());
     }
     pub unsafe fn done(this: LvalueRef<Const<Self>>) -> bool {
-        let this = (this.as_ptr() as *const std_coroutine_handle_void_);
-        return libcc2rs::coroutine::done(((*this).address_));
+        let this = this.as_ptr() as *const std_coroutine_handle_void_;
+        return libcc2rs::coroutine::done((*this).address_);
     }
     pub unsafe fn operator_call(this: LvalueRef<Const<Self>>) {
-        let this = (this.as_ptr() as *const std_coroutine_handle_void_);
-        libcc2rs::coroutine::resume(((*this).address_));
+        let this = this.as_ptr() as *const std_coroutine_handle_void_;
+        libcc2rs::coroutine::resume((*this).address_);
     }
     pub unsafe fn resume(this: LvalueRef<Const<Self>>) {
-        let this = (this.as_ptr() as *const std_coroutine_handle_void_);
-        libcc2rs::coroutine::resume(((*this).address_));
+        let this = this.as_ptr() as *const std_coroutine_handle_void_;
+        libcc2rs::coroutine::resume((*this).address_);
     }
     pub unsafe fn destroy(this: LvalueRef<Const<Self>>) {
-        let this = (this.as_ptr() as *const std_coroutine_handle_void_);
-        libcc2rs::coroutine::destroy(((*this).address_));
+        let this = this.as_ptr() as *const std_coroutine_handle_void_;
+        libcc2rs::coroutine::destroy((*this).address_);
     }
 }
 impl Default for std_coroutine_handle_void_ {
@@ -982,34 +981,34 @@ impl std_coroutine_handle_std_noop_coroutine_promise_ {
     pub unsafe fn to_std_coroutine_handle_void_(
         this: LvalueRef<Const<Self>>,
     ) -> std_coroutine_handle_void_ {
-        let this = (this.as_ptr() as *const std_coroutine_handle_std_noop_coroutine_promise_);
+        let this = this.as_ptr() as *const std_coroutine_handle_std_noop_coroutine_promise_;
         return std_coroutine_handle_void_::from_address((*this).address_);
     }
     pub unsafe fn to_bool(this: LvalueRef<Const<Self>>) -> bool {
-        let this = (this.as_ptr() as *const std_coroutine_handle_std_noop_coroutine_promise_);
+        let this = this.as_ptr() as *const std_coroutine_handle_std_noop_coroutine_promise_;
         return true;
     }
     pub unsafe fn done(this: LvalueRef<Const<Self>>) -> bool {
-        let this = (this.as_ptr() as *const std_coroutine_handle_std_noop_coroutine_promise_);
+        let this = this.as_ptr() as *const std_coroutine_handle_std_noop_coroutine_promise_;
         return false;
     }
     pub unsafe fn operator_call(this: LvalueRef<Const<Self>>) {
-        let this = (this.as_ptr() as *const std_coroutine_handle_std_noop_coroutine_promise_);
+        let this = this.as_ptr() as *const std_coroutine_handle_std_noop_coroutine_promise_;
     }
     pub unsafe fn resume(this: LvalueRef<Const<Self>>) {
-        let this = (this.as_ptr() as *const std_coroutine_handle_std_noop_coroutine_promise_);
+        let this = this.as_ptr() as *const std_coroutine_handle_std_noop_coroutine_promise_;
     }
     pub unsafe fn destroy(this: LvalueRef<Const<Self>>) {
-        let this = (this.as_ptr() as *const std_coroutine_handle_std_noop_coroutine_promise_);
+        let this = this.as_ptr() as *const std_coroutine_handle_std_noop_coroutine_promise_;
     }
     pub unsafe fn promise(this: LvalueRef<Const<Self>>) -> LvalueRef<std_noop_coroutine_promise> {
-        let this = (this.as_ptr() as *const std_coroutine_handle_std_noop_coroutine_promise_);
+        let this = this.as_ptr() as *const std_coroutine_handle_std_noop_coroutine_promise_;
         return LvalueRef::bind(
             &mut (*libcc2rs::LazyStatic::get(&raw mut __cpp2rust_noop_promise_14)),
         );
     }
     pub unsafe fn address(this: LvalueRef<Const<Self>>) -> *mut ::libc::c_void {
-        let this = (this.as_ptr() as *const std_coroutine_handle_std_noop_coroutine_promise_);
+        let this = this.as_ptr() as *const std_coroutine_handle_std_noop_coroutine_promise_;
         return (*this).address_;
     }
 }
@@ -1046,7 +1045,7 @@ impl std_coroutine_handle_Fire_promise_type_ {
     pub unsafe fn to_std_coroutine_handle_void_(
         this: LvalueRef<Const<Self>>,
     ) -> std_coroutine_handle_void_ {
-        let this = (this.as_ptr() as *const std_coroutine_handle_Fire_promise_type_);
+        let this = this.as_ptr() as *const std_coroutine_handle_Fire_promise_type_;
         return std_coroutine_handle_void_::from_address((*this).address_);
     }
 }
@@ -1075,10 +1074,10 @@ impl std_coroutine_handle_Counter_promise_type_ {
     pub unsafe fn from_promise(
         promise: LvalueRef<Counter_promise_type>,
     ) -> std_coroutine_handle_Counter_promise_type_ {
-        let promise = (promise.as_ptr() as *mut Counter_promise_type);
+        let promise = promise.as_ptr() as *mut Counter_promise_type;
         return std_coroutine_handle_Counter_promise_type_::from_address(
             <*mut ::libc::c_void as libcc2rs::coroutine::Handle>::from_promise(
-                ((promise) as *mut ::libc::c_void),
+                (promise) as *mut ::libc::c_void,
             ),
         );
     }
@@ -1093,26 +1092,25 @@ impl std_coroutine_handle_Counter_promise_type_ {
     pub unsafe fn to_std_coroutine_handle_void_(
         this: LvalueRef<Const<Self>>,
     ) -> std_coroutine_handle_void_ {
-        let this = (this.as_ptr() as *const std_coroutine_handle_Counter_promise_type_);
+        let this = this.as_ptr() as *const std_coroutine_handle_Counter_promise_type_;
         return std_coroutine_handle_void_::from_address((*this).address_);
     }
     pub unsafe fn done(this: LvalueRef<Const<Self>>) -> bool {
-        let this = (this.as_ptr() as *const std_coroutine_handle_Counter_promise_type_);
-        return libcc2rs::coroutine::done(((*this).address_));
+        let this = this.as_ptr() as *const std_coroutine_handle_Counter_promise_type_;
+        return libcc2rs::coroutine::done((*this).address_);
     }
     pub unsafe fn operator_call(this: LvalueRef<Const<Self>>) {
-        let this = (this.as_ptr() as *const std_coroutine_handle_Counter_promise_type_);
-        libcc2rs::coroutine::resume(((*this).address_));
+        let this = this.as_ptr() as *const std_coroutine_handle_Counter_promise_type_;
+        libcc2rs::coroutine::resume((*this).address_);
     }
     pub unsafe fn resume(this: LvalueRef<Const<Self>>) {
-        let this = (this.as_ptr() as *const std_coroutine_handle_Counter_promise_type_);
-        libcc2rs::coroutine::resume(((*this).address_));
+        let this = this.as_ptr() as *const std_coroutine_handle_Counter_promise_type_;
+        libcc2rs::coroutine::resume((*this).address_);
     }
     pub unsafe fn promise(this: LvalueRef<Const<Self>>) -> LvalueRef<Counter_promise_type> {
-        let this = (this.as_ptr() as *const std_coroutine_handle_Counter_promise_type_);
+        let this = this.as_ptr() as *const std_coroutine_handle_Counter_promise_type_;
         return LvalueRef::bind(
-            &mut (*((libcc2rs::coroutine::promise(((*this).address_)))
-                as *mut Counter_promise_type)),
+            &mut (*((libcc2rs::coroutine::promise((*this).address_)) as *mut Counter_promise_type)),
         );
     }
 }
@@ -1129,8 +1127,8 @@ pub unsafe fn operator_eq_0(
     mut a: std_coroutine_handle_void_,
     mut b: std_coroutine_handle_void_,
 ) -> bool {
-    return ((std_coroutine_handle_void_::address(LvalueRef::bind(&raw const a)))
-        == (std_coroutine_handle_void_::address(LvalueRef::bind(&raw const b))));
+    return (std_coroutine_handle_void_::address(LvalueRef::bind(&raw const a)))
+        == (std_coroutine_handle_void_::address(LvalueRef::bind(&raw const b)));
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -1155,14 +1153,14 @@ pub struct std_suspend_always {
 }
 impl std_suspend_always {
     pub unsafe fn await_ready(this: LvalueRef<Const<Self>>) -> bool {
-        let this = (this.as_ptr() as *const std_suspend_always);
+        let this = this.as_ptr() as *const std_suspend_always;
         return false;
     }
     pub unsafe fn await_suspend(this: LvalueRef<Const<Self>>, mut _a0: std_coroutine_handle_void_) {
-        let this = (this.as_ptr() as *const std_suspend_always);
+        let this = this.as_ptr() as *const std_suspend_always;
     }
     pub unsafe fn await_resume(this: LvalueRef<Const<Self>>) {
-        let this = (this.as_ptr() as *const std_suspend_always);
+        let this = this.as_ptr() as *const std_suspend_always;
     }
 }
 #[repr(C)]
@@ -1175,14 +1173,14 @@ pub struct std_suspend_never {
 }
 impl std_suspend_never {
     pub unsafe fn await_ready(this: LvalueRef<Const<Self>>) -> bool {
-        let this = (this.as_ptr() as *const std_suspend_never);
+        let this = this.as_ptr() as *const std_suspend_never;
         return true;
     }
     pub unsafe fn await_suspend(this: LvalueRef<Const<Self>>, mut _a0: std_coroutine_handle_void_) {
-        let this = (this.as_ptr() as *const std_suspend_never);
+        let this = this.as_ptr() as *const std_suspend_never;
     }
     pub unsafe fn await_resume(this: LvalueRef<Const<Self>>) {
-        let this = (this.as_ptr() as *const std_suspend_never);
+        let this = this.as_ptr() as *const std_suspend_never;
     }
 }
 #[repr(C)]
@@ -1195,12 +1193,9 @@ pub struct std_default_delete_int_ {
 }
 impl std_default_delete_int_ {
     pub unsafe fn operator_call(this: LvalueRef<Const<Self>>, mut p: *mut i32) {
-        let this = (this.as_ptr() as *const std_default_delete_int_);
+        let this = this.as_ptr() as *const std_default_delete_int_;
         const _: () = assert!(true, "!is_void<T>::value");;
-        const _: () = assert!(
-            ((::std::mem::size_of::<i32>()) > (0_usize)),
-            "sizeof(T) > 0"
-        );;
+        const _: () = assert!((::std::mem::size_of::<i32>()) > (0_usize), "sizeof(T) > 0");;
         {
             let __p = p;
             if !__p.is_null() {
@@ -1217,7 +1212,7 @@ impl std___unique_ptr_data_int_ptr__std_default_delete_int___true_ {
         mut _a2: TrueType,
     ) {
         let _a1 =
-            (_a1.as_ptr() as *mut std___unique_ptr_data_int_ptr__std_default_delete_int___true_);
+            _a1.as_ptr() as *mut std___unique_ptr_data_int_ptr__std_default_delete_int___true_;
         (&raw mut (*this).pointer_).write(p);
     }
 }
@@ -1235,7 +1230,7 @@ impl std___unique_ptr_data_int_ptr__std_default_delete_int___true_ {
     }
     pub unsafe fn __destroy(this: LvalueRef<Self>, mut p: *mut i32) {
         let this =
-            (this.as_ptr() as *mut std___unique_ptr_data_int_ptr__std_default_delete_int___true_);
+            this.as_ptr() as *mut std___unique_ptr_data_int_ptr__std_default_delete_int___true_;
         let mut deleter: std_default_delete_int_ = <std_default_delete_int_>::default();
         std_default_delete_int_::operator_call(LvalueRef::bind(&raw const deleter), p);
     }
@@ -1261,7 +1256,7 @@ impl std_unique_ptr_int__std_default_delete_int__ {
         this: *mut Self,
         other: RvalueRef<std_unique_ptr_int__std_default_delete_int__>,
     ) {
-        let other = (other.as_ptr() as *mut std_unique_ptr_int__std_default_delete_int__);
+        let other = other.as_ptr() as *mut std_unique_ptr_int__std_default_delete_int__;
         std___unique_ptr_data_int_ptr__std_default_delete_int___true_::constructor_4_1(
             &raw mut (*this).data_,
             std_unique_ptr_int__std_default_delete_int__::release(LvalueRef::bind(
@@ -1272,11 +1267,11 @@ impl std_unique_ptr_int__std_default_delete_int__ {
         );
     }
     pub unsafe fn operator_deref(this: LvalueRef<Const<Self>>) -> LvalueRef<i32> {
-        let this = (this.as_ptr() as *const std_unique_ptr_int__std_default_delete_int__);
+        let this = this.as_ptr() as *const std_unique_ptr_int__std_default_delete_int__;
         return LvalueRef::bind(&mut (*(*this).data_.pointer_));
     }
     pub unsafe fn release(this: LvalueRef<Self>) -> *mut i32 {
-        let this = (this.as_ptr() as *mut std_unique_ptr_int__std_default_delete_int__);
+        let this = this.as_ptr() as *mut std_unique_ptr_int__std_default_delete_int__;
         let mut p: *mut i32 = (*this).data_.pointer_;
         (*this).data_.pointer_ = std::ptr::null_mut();
         return p;
@@ -1285,15 +1280,15 @@ impl std_unique_ptr_int__std_default_delete_int__ {
 impl Destructible for std_unique_ptr_int__std_default_delete_int__ {
     unsafe fn destroy(this: LvalueRef<Self>) {
         let _noexcept = ::libcc2rs::NoExcept::new();
-        let this = (this.as_ptr() as *mut std_unique_ptr_int__std_default_delete_int__);
+        let this = this.as_ptr() as *mut std_unique_ptr_int__std_default_delete_int__;
         if !(((*this).data_.pointer_).is_null()) {
-            ({
+            {
                 let _p: *mut i32 = (*this).data_.pointer_;
                 std___unique_ptr_data_int_ptr__std_default_delete_int___true_::__destroy(
                     LvalueRef::bind(&raw mut (*this).data_),
                     _p,
                 )
-            });
+            };
         }
         (*this).data_.pointer_ = std::ptr::null_mut();
     }
@@ -1302,10 +1297,10 @@ pub unsafe fn make_unique_16(
     __return: *mut std_unique_ptr_int__std_default_delete_int__,
     args: RvalueRef<i32>,
 ) {
-    let args = (args.as_ptr() as *mut i32);
+    let args = args.as_ptr() as *mut i32;
     std_unique_ptr_int__std_default_delete_int__::constructor_3_1(
         __return,
-        (Box::leak(Box::new((*args))) as *mut i32),
+        Box::leak(Box::new(*args)) as *mut i32,
     );
     return;
 }
@@ -1315,11 +1310,11 @@ pub unsafe fn make_unique_16(
 #[derive(CppRecord, Destructible, Memberwise)]
 #[memberwise(copy_assign, move_assign)]
 pub struct std_unordered_set_std_coroutine_handle_void___std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void___ { pub __base : std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_handle_void___std___cpp2rust_key_of_set_std_coroutine_handle_void____std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void____true_ , }
-impl std_unordered_set_std_coroutine_handle_void___std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void___ { pub unsafe fn constructor_3(this: *mut Self, _a0: LvalueRef<Const<std_unordered_set_std_coroutine_handle_void___std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void___ >>, ) { let _a0 = (_a0.as_ptr() as *const std_unordered_set_std_coroutine_handle_void___std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void___ ); std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_handle_void___std___cpp2rust_key_of_set_std_coroutine_handle_void____std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void____true_::constructor_13(&raw mut (*this).__base, LvalueRef::bind(& ( * _a0 ) . __base )) ;
+impl std_unordered_set_std_coroutine_handle_void___std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void___ { pub unsafe fn constructor_3(this: *mut Self, _a0: LvalueRef<Const<std_unordered_set_std_coroutine_handle_void___std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void___ >>, ) { let _a0 =  _a0.as_ptr() as *const std_unordered_set_std_coroutine_handle_void___std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void___  ; std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_handle_void___std___cpp2rust_key_of_set_std_coroutine_handle_void____std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void____true_::constructor_13(&raw mut (*this).__base, LvalueRef::bind(& ( * _a0 ) . __base )) ;
 let _unwind = ::libcc2rs::UnwindGuard::new({ let this = this.clone(); move || { Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).__base));
- } }); } pub unsafe fn constructor_4(this: *mut Self, _a0: RvalueRef<std_unordered_set_std_coroutine_handle_void___std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void___ >, ) { let _a0 = (_a0.as_ptr() as *mut std_unordered_set_std_coroutine_handle_void___std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void___ ); std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_handle_void___std___cpp2rust_key_of_set_std_coroutine_handle_void____std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void____true_::constructor_15(&raw mut (*this).__base, RvalueRef::bind(& mut ( * _a0 ) . __base )) ;
+ } }); } pub unsafe fn constructor_4(this: *mut Self, _a0: RvalueRef<std_unordered_set_std_coroutine_handle_void___std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void___ >, ) { let _a0 =  _a0.as_ptr() as *mut std_unordered_set_std_coroutine_handle_void___std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void___  ; std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_handle_void___std___cpp2rust_key_of_set_std_coroutine_handle_void____std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void____true_::constructor_15(&raw mut (*this).__base, RvalueRef::bind(& mut ( * _a0 ) . __base )) ;
 let _unwind = ::libcc2rs::UnwindGuard::new({ let this = this.clone(); move || { Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).__base));
- } }); } pub unsafe fn constructor_13(this: *mut Self, __a0: ParameterObject<CxxInitializerList<std_coroutine_handle_void_> >, mut __a1: usize , __a2: LvalueRef<Const<std_hash_std_coroutine_handle_void__ >>, __a3: LvalueRef<Const<std_equal_to_std_coroutine_handle_void__ >>, __a4: LvalueRef<Const<CxxAllocator<std_coroutine_handle_void_> >>, ) { let __a0 = (__a0.as_ptr() as *mut CxxInitializerList<std_coroutine_handle_void_> ); let __a2 = (__a2.as_ptr() as *const std_hash_std_coroutine_handle_void__ ); let __a3 = (__a3.as_ptr() as *const std_equal_to_std_coroutine_handle_void__ ); let __a4 = (__a4.as_ptr() as *const CxxAllocator<std_coroutine_handle_void_> ); std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_handle_void___std___cpp2rust_key_of_set_std_coroutine_handle_void____std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void____true_::constructor_9(&raw mut (*this).__base, ParameterObject::bind(__a0) , __a1 , LvalueRef::bind(__a2 ), LvalueRef::bind(__a3 ), LvalueRef::bind(__a4 )) ;
+ } }); } pub unsafe fn constructor_13(this: *mut Self, __a0: ParameterObject<CxxInitializerList<std_coroutine_handle_void_> >, mut __a1: usize , __a2: LvalueRef<Const<std_hash_std_coroutine_handle_void__ >>, __a3: LvalueRef<Const<std_equal_to_std_coroutine_handle_void__ >>, __a4: LvalueRef<Const<CxxAllocator<std_coroutine_handle_void_> >>, ) { let __a0 =  __a0.as_ptr() as *mut CxxInitializerList<std_coroutine_handle_void_>  ; let __a2 =  __a2.as_ptr() as *const std_hash_std_coroutine_handle_void__  ; let __a3 =  __a3.as_ptr() as *const std_equal_to_std_coroutine_handle_void__  ; let __a4 =  __a4.as_ptr() as *const CxxAllocator<std_coroutine_handle_void_>  ; std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_handle_void___std___cpp2rust_key_of_set_std_coroutine_handle_void____std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void____true_::constructor_9(&raw mut (*this).__base, ParameterObject::bind(__a0) , __a1 , LvalueRef::bind(__a2 ), LvalueRef::bind(__a3 ), LvalueRef::bind(__a4 )) ;
 let _unwind = ::libcc2rs::UnwindGuard::new({ let this = this.clone(); move || { Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).__base));
  } }); } }
 #[repr(C)]
@@ -1332,22 +1327,22 @@ pub struct Fire_promise_type {
 }
 impl Fire_promise_type {
     pub unsafe fn get_return_object(this: LvalueRef<Self>) -> Fire {
-        let this = (this.as_ptr() as *mut Fire_promise_type);
+        let this = this.as_ptr() as *mut Fire_promise_type;
         return <Fire>::default();
     }
     pub unsafe fn initial_suspend(this: LvalueRef<Self>) -> std_suspend_never {
-        let this = (this.as_ptr() as *mut Fire_promise_type);
+        let this = this.as_ptr() as *mut Fire_promise_type;
         return <std_suspend_never>::default();
     }
     pub unsafe fn final_suspend(this: LvalueRef<Self>) -> std_suspend_never {
-        let this = (this.as_ptr() as *mut Fire_promise_type);
+        let this = this.as_ptr() as *mut Fire_promise_type;
         return <std_suspend_never>::default();
     }
     pub unsafe fn return_void(this: LvalueRef<Self>) {
-        let this = (this.as_ptr() as *mut Fire_promise_type);
+        let this = this.as_ptr() as *mut Fire_promise_type;
     }
     pub unsafe fn unhandled_exception(this: LvalueRef<Self>) {
-        let this = (this.as_ptr() as *mut Fire_promise_type);
+        let this = this.as_ptr() as *mut Fire_promise_type;
         ::libcc2rs::rethrow();
     }
 }
@@ -1365,7 +1360,7 @@ pub static mut queue_17: libcc2rs::LazyStatic<CxxVector<std_coroutine_handle_voi
             let __static: CxxVector<std_coroutine_handle_void_> = {
                 let mut __v: CxxVector<std_coroutine_handle_void_> =
                     ZeroInitialization::zero_init();
-                Constructor::construct((&raw mut __v), ());
+                Constructor::construct(&raw mut __v, ());
                 __v
             };
             libcc2rs::register_static_destructor(|| {
@@ -1386,21 +1381,21 @@ pub struct Yield {
 }
 impl Yield {
     pub unsafe fn await_ready(this: LvalueRef<Const<Self>>) -> bool {
-        let this = (this.as_ptr() as *const Yield);
+        let this = this.as_ptr() as *const Yield;
         return false;
     }
     pub unsafe fn await_suspend(this: LvalueRef<Self>, mut h: std_coroutine_handle_void_) -> bool {
-        let this = (this.as_ptr() as *mut Yield);
+        let this = this.as_ptr() as *mut Yield;
         if (*this).really {
             CxxVector::push_back(
                 (&mut (*libcc2rs::LazyStatic::get(&raw mut queue_17))).bind_lvalue(),
-                (h),
+                h,
             );
         }
         return (*this).really;
     }
     pub unsafe fn await_resume(this: LvalueRef<Self>) -> i32 {
-        let this = (this.as_ptr() as *mut Yield);
+        let this = this.as_ptr() as *mut Yield;
         return if (*this).really { 1 } else { 2 };
     }
 }
@@ -1414,14 +1409,14 @@ pub struct Ref {
 }
 impl Ref {
     pub unsafe fn await_ready(this: LvalueRef<Const<Self>>) -> bool {
-        let this = (this.as_ptr() as *const Ref);
+        let this = this.as_ptr() as *const Ref;
         return true;
     }
     pub unsafe fn await_suspend(this: LvalueRef<Self>, mut _a0: std_coroutine_handle_void_) {
-        let this = (this.as_ptr() as *mut Ref);
+        let this = this.as_ptr() as *mut Ref;
     }
     pub unsafe fn await_resume(this: LvalueRef<Self>) -> LvalueRef<i32> {
-        let this = (this.as_ptr() as *mut Ref);
+        let this = this.as_ptr() as *mut Ref;
         return LvalueRef::bind((*this).r);
     }
 }
@@ -1436,23 +1431,23 @@ pub struct Str {
 }
 impl Str {
     pub unsafe fn await_ready(this: LvalueRef<Const<Self>>) -> bool {
-        let this = (this.as_ptr() as *const Str);
+        let this = this.as_ptr() as *const Str;
         return false;
     }
     pub unsafe fn await_suspend(this: LvalueRef<Self>, mut h: std_coroutine_handle_void_) {
-        let this = (this.as_ptr() as *mut Str);
+        let this = this.as_ptr() as *mut Str;
         CxxVector::push_back(
             (&mut (*libcc2rs::LazyStatic::get(&raw mut queue_17))).bind_lvalue(),
-            (h),
+            h,
         );
     }
     pub unsafe fn await_resume(this: LvalueRef<Self>, __return: *mut Vec<libc::c_char>) {
-        let this = (this.as_ptr() as *mut Str);
+        let this = this.as_ptr() as *mut Str;
         __return.write({
-            let mut __tmp2 = (((*this).s).clone());
+            let mut __tmp2 = ((*this).s).clone();
             __tmp2.pop();
             __tmp2.extend_from_slice(::std::slice::from_raw_parts(
-                (c"!".as_ptr()),
+                c"!".as_ptr(),
                 (0..).position(|i| *(c"!".as_ptr()).add(i) == 0).unwrap(),
             ));
             __tmp2.push(0);
@@ -1461,8 +1456,8 @@ impl Str {
         return;
     }
     pub unsafe fn constructor_3(this: *mut Self, _a0: RvalueRef<Str>) {
-        let _a0 = (_a0.as_ptr() as *mut Str);
-        (&raw mut (*this).s).write(std::mem::replace((&mut (*_a0).s), vec![0]));
+        let _a0 = _a0.as_ptr() as *mut Str;
+        (&raw mut (*this).s).write(std::mem::replace(&mut (*_a0).s, vec![0]));
         let _unwind = ::libcc2rs::UnwindGuard::new({
             let this = this.clone();
             move || {
@@ -1489,14 +1484,14 @@ pub struct Big {
 impl Big {
     pub unsafe fn constructor_1(this: *mut Self, mut i: i32) {
         (&raw mut (*this).v).write(i);
-        libc::printf(c"Big %d\n".as_ptr() as *const libc::c_char, (i));
+        libc::printf(c"Big %d\n".as_ptr() as *const libc::c_char, i);
     }
 }
 impl Destructible for Big {
     unsafe fn destroy(this: LvalueRef<Self>) {
         let _noexcept = ::libcc2rs::NoExcept::new();
-        let this = (this.as_ptr() as *mut Big);
-        libc::printf(c"~Big %d\n".as_ptr() as *const libc::c_char, ((*this).v));
+        let this = this.as_ptr() as *mut Big;
+        libc::printf(c"~Big %d\n".as_ptr() as *const libc::c_char, (*this).v);
     }
 }
 #[repr(C)]
@@ -1509,14 +1504,14 @@ pub struct MakeBig {
 }
 impl MakeBig {
     pub unsafe fn await_ready(this: LvalueRef<Const<Self>>) -> bool {
-        let this = (this.as_ptr() as *const MakeBig);
+        let this = this.as_ptr() as *const MakeBig;
         return true;
     }
     pub unsafe fn await_suspend(this: LvalueRef<Self>, mut _a0: std_coroutine_handle_void_) {
-        let this = (this.as_ptr() as *mut MakeBig);
+        let this = this.as_ptr() as *mut MakeBig;
     }
     pub unsafe fn await_resume(this: LvalueRef<Self>, __return: *mut Big) {
-        let this = (this.as_ptr() as *mut MakeBig);
+        let this = this.as_ptr() as *mut MakeBig;
         Big::constructor_1(__return, 9);
         return;
     }
@@ -1525,7 +1520,7 @@ pub unsafe fn run_19(
     mut name: *const libc::c_char,
     p: ParameterObject<std_unique_ptr_int__std_default_delete_int__>,
 ) -> Fire {
-    let p = (p.as_ptr() as *mut std_unique_ptr_int__std_default_delete_int__);
+    let p = p.as_ptr() as *mut std_unique_ptr_int__std_default_delete_int__;
     let p = {
         let __p: *mut std_unique_ptr_int__std_default_delete_int__ = Box::leak(Box::new(
             <std_unique_ptr_int__std_default_delete_int__>::zero_init(),
@@ -1533,9 +1528,9 @@ pub unsafe fn run_19(
         std_unique_ptr_int__std_default_delete_int__::constructor_6(__p, RvalueRef::bind(p));
         __p
     };
-    let __promise = (Box::leak(Box::<Fire_promise_type>::new(<Fire_promise_type>::default()))
-        as *mut Fire_promise_type);
-    let __frame = ::libcc2rs::coroutine::Handle::create(((__promise) as *mut ::libc::c_void));
+    let __promise = Box::leak(Box::<Fire_promise_type>::new(<Fire_promise_type>::default()))
+        as *mut Fire_promise_type;
+    let __frame = ::libcc2rs::coroutine::Handle::create((__promise) as *mut ::libc::c_void);
     let __object = Fire_promise_type::get_return_object(LvalueRef::bind(&raw mut (*__promise)));
     ::libcc2rs::coroutine::start(&__frame, {
         async move {
@@ -1590,22 +1585,22 @@ pub unsafe fn run_19(
                 let __result = ::libcc2rs::coroutine::catch::<()>(&["..."], async { unsafe { { let mut x : i32 = { temporary!(__tmp_4: Yield = ZeroInitialization::zero_init());{ let __awaiter_1: *mut Yield  = temporary!(__tmp_4 = Yield { really : true , } ) ;if !(Yield::await_ready ( LvalueRef::bind(&raw const ( * __awaiter_1 ) ) , ) ){ let __await_suspend = {  move || unsafe { ::libcc2rs::coroutine::Resumption::suspend_if({ temporary!(__tmp_5: std_coroutine_handle_Fire_promise_type_ = ZeroInitialization::zero_init());Yield::await_suspend ( LvalueRef::bind(&raw mut ( * __awaiter_1 ) ) , std_coroutine_handle_Fire_promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(& ( * (temporary!(__tmp_5 = std_coroutine_handle_Fire_promise_type_::from_address ( __frame , ) ) ) ) ) , ) , ) } ) } }; ::libcc2rs::coroutine::suspend(&__frame, __await_suspend).await; } Yield::await_resume ( LvalueRef::bind(&raw mut ( * __awaiter_1 ) ) , ) } } ;
 ;
 ;
-libc:: printf ( c"%s %d\n" .as_ptr() as *const libc::c_char , ( name ) , ( x ) , ) ;
+libc:: printf ( c"%s %d\n" .as_ptr() as *const libc::c_char ,   name   ,   x   , ) ;
 { temporary!(__tmp_6: Yield = ZeroInitialization::zero_init());x = { let __awaiter_2: *mut Yield  = temporary!(__tmp_6 = Yield { really : false , } ) ;if !(Yield::await_ready ( LvalueRef::bind(&raw const ( * __awaiter_2 ) ) , ) ){ let __await_suspend = {  move || unsafe { ::libcc2rs::coroutine::Resumption::suspend_if({ temporary!(__tmp_7: std_coroutine_handle_Fire_promise_type_ = ZeroInitialization::zero_init());Yield::await_suspend ( LvalueRef::bind(&raw mut ( * __awaiter_2 ) ) , std_coroutine_handle_Fire_promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(& ( * (temporary!(__tmp_7 = std_coroutine_handle_Fire_promise_type_::from_address ( __frame , ) ) ) ) ) , ) , ) } ) } }; ::libcc2rs::coroutine::suspend(&__frame, __await_suspend).await; } Yield::await_resume ( LvalueRef::bind(&raw mut ( * __awaiter_2 ) ) , ) } } ;
-libc:: printf ( c"%s %d\n" .as_ptr() as *const libc::c_char , ( name ) , ( x ) , ) ;
+libc:: printf ( c"%s %d\n" .as_ptr() as *const libc::c_char ,   name   ,   x   , ) ;
 { temporary!(__tmp_8: Ref = ZeroInitialization::zero_init());( * ({ let __awaiter_3: *mut Ref  = temporary!(__tmp_8 = Ref { r : & mut ( * ((std_unique_ptr_int__std_default_delete_int__ :: operator_deref ( LvalueRef::bind(&raw const ( * p ) ) , ) ).as_ptr() as *mut i32 ) ) , } ) ;if !(Ref::await_ready ( LvalueRef::bind(&raw const ( * __awaiter_3 ) ) , ) ){ let __await_suspend = {  move || unsafe { { temporary!(__tmp_9: std_coroutine_handle_Fire_promise_type_ = ZeroInitialization::zero_init());Ref::await_suspend ( LvalueRef::bind(&raw mut ( * __awaiter_3 ) ) , std_coroutine_handle_Fire_promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(& ( * (temporary!(__tmp_9 = std_coroutine_handle_Fire_promise_type_::from_address ( __frame , ) ) ) ) ) , ) , ) } ; ::libcc2rs::coroutine::Resumption::Suspend } }; ::libcc2rs::coroutine::suspend(&__frame, __await_suspend).await; } ((Ref::await_resume ( LvalueRef::bind(&raw mut ( * __awaiter_3 ) ) , ) ).as_ptr() as *mut i32 )  }) ) = 42 } ;
 { temporary!(__tmp_10: Ref = ZeroInitialization::zero_init());( * ({ let __awaiter_4: *mut Ref  = temporary!(__tmp_10 = Ref { r : & mut ( * ((std_unique_ptr_int__std_default_delete_int__ :: operator_deref ( LvalueRef::bind(&raw const ( * p ) ) , ) ).as_ptr() as *mut i32 ) ) , } ) ;if !(Ref::await_ready ( LvalueRef::bind(&raw const ( * __awaiter_4 ) ) , ) ){ let __await_suspend = {  move || unsafe { { temporary!(__tmp_11: std_coroutine_handle_Fire_promise_type_ = ZeroInitialization::zero_init());Ref::await_suspend ( LvalueRef::bind(&raw mut ( * __awaiter_4 ) ) , std_coroutine_handle_Fire_promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(& ( * (temporary!(__tmp_11 = std_coroutine_handle_Fire_promise_type_::from_address ( __frame , ) ) ) ) ) , ) , ) } ; ::libcc2rs::coroutine::Resumption::Suspend } }; ::libcc2rs::coroutine::suspend(&__frame, __await_suspend).await; } ((Ref::await_resume ( LvalueRef::bind(&raw mut ( * __awaiter_4 ) ) , ) ).as_ptr() as *mut i32 )  }) ) .prefix_inc() } ;
-libc:: printf ( c"%s %d\n" .as_ptr() as *const libc::c_char , ( name ) , ( ( * ((std_unique_ptr_int__std_default_delete_int__ :: operator_deref ( LvalueRef::bind(&raw const ( * p ) ) , ) ).as_ptr() as *mut i32 ) ) ) , ) ;
+libc:: printf ( c"%s %d\n" .as_ptr() as *const libc::c_char ,   name   ,     * ((std_unique_ptr_int__std_default_delete_int__ :: operator_deref ( LvalueRef::bind(&raw const ( * p ) ) , ) ).as_ptr() as *mut i32 )     , ) ;
 let r : *mut i32 = { temporary!(__tmp_12: Ref = ZeroInitialization::zero_init());& mut ( * ({ let __awaiter_5: *mut Ref  = temporary!(__tmp_12 = Ref { r : & mut ( * ((std_unique_ptr_int__std_default_delete_int__ :: operator_deref ( LvalueRef::bind(&raw const ( * p ) ) , ) ).as_ptr() as *mut i32 ) ) , } ) ;if !(Ref::await_ready ( LvalueRef::bind(&raw const ( * __awaiter_5 ) ) , ) ){ let __await_suspend = {  move || unsafe { { temporary!(__tmp_13: std_coroutine_handle_Fire_promise_type_ = ZeroInitialization::zero_init());Ref::await_suspend ( LvalueRef::bind(&raw mut ( * __awaiter_5 ) ) , std_coroutine_handle_Fire_promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(& ( * (temporary!(__tmp_13 = std_coroutine_handle_Fire_promise_type_::from_address ( __frame , ) ) ) ) ) , ) , ) } ; ::libcc2rs::coroutine::Resumption::Suspend } }; ::libcc2rs::coroutine::suspend(&__frame, __await_suspend).await; } ((Ref::await_resume ( LvalueRef::bind(&raw mut ( * __awaiter_5 ) ) , ) ).as_ptr() as *mut i32 )  }) ) } ;
 ;
 ;
 ( * r ) .postfix_inc() ;
-object!(s, (Vec<libc::c_char> ), |s| { temporary!(__tmp_14: Str = ZeroInitialization::zero_init());{ let __awaiter_6: *mut Str  = temporary!(__tmp_14 = Str { s : std::slice::from_raw_parts((c"abc" .as_ptr() ), (0..).take_while(|&i| *(c"abc" .as_ptr() ).add(i) != 0).count() + 1).to_vec() , } ) ;if !(Str::await_ready ( LvalueRef::bind(&raw const ( * __awaiter_6 ) ) , ) ){ let __await_suspend = {  move || unsafe { { temporary!(__tmp_15: std_coroutine_handle_Fire_promise_type_ = ZeroInitialization::zero_init());Str::await_suspend ( LvalueRef::bind(&raw mut ( * __awaiter_6 ) ) , std_coroutine_handle_Fire_promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(& ( * (temporary!(__tmp_15 = std_coroutine_handle_Fire_promise_type_::from_address ( __frame , ) ) ) ) ) , ) , ) } ; ::libcc2rs::coroutine::Resumption::Suspend } }; ::libcc2rs::coroutine::suspend(&__frame, __await_suspend).await; } Str::await_resume ( LvalueRef::bind(&raw mut ( * __awaiter_6 ) ) , s , ) }  }); ;
+object!(s,  Vec<libc::c_char>  , |s| { temporary!(__tmp_14: Str = ZeroInitialization::zero_init());{ let __awaiter_6: *mut Str  = temporary!(__tmp_14 = Str { s : std::slice::from_raw_parts( c"abc" .as_ptr()  , (0..).take_while(|&i| *(c"abc" .as_ptr() ).add(i) != 0).count() + 1).to_vec() , } ) ;if !(Str::await_ready ( LvalueRef::bind(&raw const ( * __awaiter_6 ) ) , ) ){ let __await_suspend = {  move || unsafe { { temporary!(__tmp_15: std_coroutine_handle_Fire_promise_type_ = ZeroInitialization::zero_init());Str::await_suspend ( LvalueRef::bind(&raw mut ( * __awaiter_6 ) ) , std_coroutine_handle_Fire_promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(& ( * (temporary!(__tmp_15 = std_coroutine_handle_Fire_promise_type_::from_address ( __frame , ) ) ) ) ) , ) , ) } ; ::libcc2rs::coroutine::Resumption::Suspend } }; ::libcc2rs::coroutine::suspend(&__frame, __await_suspend).await; } Str::await_resume ( LvalueRef::bind(&raw mut ( * __awaiter_6 ) ) , s , ) }  }); ;
 ;
-{ temporary!(__tmp_18: Str = ZeroInitialization::zero_init());temporary!(__tmp_17: Vec<libc::c_char> = ZeroInitialization::zero_init());libc:: printf ( c"%s %s %d %zu\n" .as_ptr() as *const libc::c_char , ( name ) , ( (s ).as_ptr() ) , ( ( * ((std_unique_ptr_int__std_default_delete_int__ :: operator_deref ( LvalueRef::bind(&raw const ( * p ) ) , ) ).as_ptr() as *mut i32 ) ) ) , ( match ((temporary!(__tmp_17, { let __awaiter_7: *mut Str  = temporary!(__tmp_18 = Str { s : std::slice::from_raw_parts((c"xy" .as_ptr() ), (0..).take_while(|&i| *(c"xy" .as_ptr() ).add(i) != 0).count() + 1).to_vec() , } ) ;if !(Str::await_ready ( LvalueRef::bind(&raw const ( * __awaiter_7 ) ) , ) ){ let __await_suspend = {  move || unsafe { { temporary!(__tmp_19: std_coroutine_handle_Fire_promise_type_ = ZeroInitialization::zero_init());Str::await_suspend ( LvalueRef::bind(&raw mut ( * __awaiter_7 ) ) , std_coroutine_handle_Fire_promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(& ( * (temporary!(__tmp_19 = std_coroutine_handle_Fire_promise_type_::from_address ( __frame , ) ) ) ) ) , ) , ) } ; ::libcc2rs::coroutine::Resumption::Suspend } }; ::libcc2rs::coroutine::suspend(&__frame, __await_suspend).await; } Str::await_resume ( LvalueRef::bind(&raw mut ( * __awaiter_7 ) ) , &raw mut __tmp_17 , ) } ) as *const Vec<libc::c_char> ),) { (__tmp_16,) => { ((( * __tmp_16 ) ).len() - 1) } } ) , ) } ;
-object!(b, (Big ), |b| { temporary!(__tmp_20: MakeBig = ZeroInitialization::zero_init());{ let __awaiter_8: *mut MakeBig  = temporary!(__tmp_20 = <MakeBig >::default() ) ;if !(MakeBig::await_ready ( LvalueRef::bind(&raw const ( * __awaiter_8 ) ) , ) ){ let __await_suspend = {  move || unsafe { { temporary!(__tmp_21: std_coroutine_handle_Fire_promise_type_ = ZeroInitialization::zero_init());MakeBig::await_suspend ( LvalueRef::bind(&raw mut ( * __awaiter_8 ) ) , std_coroutine_handle_Fire_promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(& ( * (temporary!(__tmp_21 = std_coroutine_handle_Fire_promise_type_::from_address ( __frame , ) ) ) ) ) , ) , ) } ; ::libcc2rs::coroutine::Resumption::Suspend } }; ::libcc2rs::coroutine::suspend(&__frame, __await_suspend).await; } MakeBig::await_resume ( LvalueRef::bind(&raw mut ( * __awaiter_8 ) ) , b , ) }  }); ;
+{ temporary!(__tmp_18: Str = ZeroInitialization::zero_init());temporary!(__tmp_17: Vec<libc::c_char> = ZeroInitialization::zero_init());libc:: printf ( c"%s %s %d %zu\n" .as_ptr() as *const libc::c_char ,   name   ,   (s ).as_ptr()   ,     * ((std_unique_ptr_int__std_default_delete_int__ :: operator_deref ( LvalueRef::bind(&raw const ( * p ) ) , ) ).as_ptr() as *mut i32 )     ,   match ( temporary!(__tmp_17, { let __awaiter_7: *mut Str  = temporary!(__tmp_18 = Str { s : std::slice::from_raw_parts( c"xy" .as_ptr()  , (0..).take_while(|&i| *(c"xy" .as_ptr() ).add(i) != 0).count() + 1).to_vec() , } ) ;if !(Str::await_ready ( LvalueRef::bind(&raw const ( * __awaiter_7 ) ) , ) ){ let __await_suspend = {  move || unsafe { { temporary!(__tmp_19: std_coroutine_handle_Fire_promise_type_ = ZeroInitialization::zero_init());Str::await_suspend ( LvalueRef::bind(&raw mut ( * __awaiter_7 ) ) , std_coroutine_handle_Fire_promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(& ( * (temporary!(__tmp_19 = std_coroutine_handle_Fire_promise_type_::from_address ( __frame , ) ) ) ) ) , ) , ) } ; ::libcc2rs::coroutine::Resumption::Suspend } }; ::libcc2rs::coroutine::suspend(&__frame, __await_suspend).await; } Str::await_resume ( LvalueRef::bind(&raw mut ( * __awaiter_7 ) ) , &raw mut __tmp_17 , ) } ) as *const Vec<libc::c_char>  ,) { (__tmp_16,) => {  (  * __tmp_16   ).len() - 1  } }   , ) } ;
+object!(b,  Big  , |b| { temporary!(__tmp_20: MakeBig = ZeroInitialization::zero_init());{ let __awaiter_8: *mut MakeBig  = temporary!(__tmp_20 = <MakeBig >::default() ) ;if !(MakeBig::await_ready ( LvalueRef::bind(&raw const ( * __awaiter_8 ) ) , ) ){ let __await_suspend = {  move || unsafe { { temporary!(__tmp_21: std_coroutine_handle_Fire_promise_type_ = ZeroInitialization::zero_init());MakeBig::await_suspend ( LvalueRef::bind(&raw mut ( * __awaiter_8 ) ) , std_coroutine_handle_Fire_promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(& ( * (temporary!(__tmp_21 = std_coroutine_handle_Fire_promise_type_::from_address ( __frame , ) ) ) ) ) , ) , ) } ; ::libcc2rs::coroutine::Resumption::Suspend } }; ::libcc2rs::coroutine::suspend(&__frame, __await_suspend).await; } MakeBig::await_resume ( LvalueRef::bind(&raw mut ( * __awaiter_8 ) ) , b , ) }  }); ;
 ;
-{ temporary!(__tmp_23: MakeBig = ZeroInitialization::zero_init());temporary!(__tmp_22: Big = ZeroInitialization::zero_init());libc:: printf ( c"%d\n" .as_ptr() as *const libc::c_char , ( ( ( b . v ) + ( (*temporary!(__tmp_22, { let __awaiter_9: *mut MakeBig  = temporary!(__tmp_23 = <MakeBig >::default() ) ;if !(MakeBig::await_ready ( LvalueRef::bind(&raw const ( * __awaiter_9 ) ) , ) ){ let __await_suspend = {  move || unsafe { { temporary!(__tmp_24: std_coroutine_handle_Fire_promise_type_ = ZeroInitialization::zero_init());MakeBig::await_suspend ( LvalueRef::bind(&raw mut ( * __awaiter_9 ) ) , std_coroutine_handle_Fire_promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(& ( * (temporary!(__tmp_24 = std_coroutine_handle_Fire_promise_type_::from_address ( __frame , ) ) ) ) ) , ) , ) } ; ::libcc2rs::coroutine::Resumption::Suspend } }; ::libcc2rs::coroutine::suspend(&__frame, __await_suspend).await; } MakeBig::await_resume ( LvalueRef::bind(&raw mut ( * __awaiter_9 ) ) , &raw mut __tmp_22 , ) } ) ) . v ) ) ) , ) } ;
+{ temporary!(__tmp_23: MakeBig = ZeroInitialization::zero_init());temporary!(__tmp_22: Big = ZeroInitialization::zero_init());libc:: printf ( c"%d\n" .as_ptr() as *const libc::c_char ,     ( b . v ) + ( (*temporary!(__tmp_22, { let __awaiter_9: *mut MakeBig  = temporary!(__tmp_23 = <MakeBig >::default() ) ;if !(MakeBig::await_ready ( LvalueRef::bind(&raw const ( * __awaiter_9 ) ) , ) ){ let __await_suspend = {  move || unsafe { { temporary!(__tmp_24: std_coroutine_handle_Fire_promise_type_ = ZeroInitialization::zero_init());MakeBig::await_suspend ( LvalueRef::bind(&raw mut ( * __awaiter_9 ) ) , std_coroutine_handle_Fire_promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(& ( * (temporary!(__tmp_24 = std_coroutine_handle_Fire_promise_type_::from_address ( __frame , ) ) ) ) ) , ) , ) } ; ::libcc2rs::coroutine::Resumption::Suspend } }; ::libcc2rs::coroutine::suspend(&__frame, __await_suspend).await; } MakeBig::await_resume ( LvalueRef::bind(&raw mut ( * __awaiter_9 ) ) , &raw mut __tmp_22 , ) } ) ) . v )     , ) } ;
 } Fire_promise_type::return_void ( LvalueRef::bind(&raw mut ( * __promise ) ) , ) ;
 return ::libcc2rs::Flow::Return ( () ) ;
 ;
@@ -1658,10 +1653,10 @@ pub struct Obj {
 }
 impl Obj {
     pub unsafe fn member(this: LvalueRef<Self>, mut n: i32) -> Fire {
-        let this = (this.as_ptr() as *mut Obj);
-        let __promise = (Box::leak(Box::<Fire_promise_type>::new(<Fire_promise_type>::default()))
-            as *mut Fire_promise_type);
-        let __frame = ::libcc2rs::coroutine::Handle::create(((__promise) as *mut ::libc::c_void));
+        let this = this.as_ptr() as *mut Obj;
+        let __promise = Box::leak(Box::<Fire_promise_type>::new(<Fire_promise_type>::default()))
+            as *mut Fire_promise_type;
+        let __frame = ::libcc2rs::coroutine::Handle::create((__promise) as *mut ::libc::c_void);
         let __object = Fire_promise_type::get_return_object(LvalueRef::bind(&raw mut (*__promise)));
         ::libcc2rs::coroutine::start(&__frame, {
             async move {
@@ -1707,10 +1702,10 @@ impl Obj {
                     let __result = ::libcc2rs::coroutine::catch::<()>(&["..."], async { unsafe { { { let mut i : i32 = 0 ;
 ;
 ;
-'loop_: while ( ( i ) < ( n ) ) { 'for_body: { { temporary!(__tmp_29: Yield = ZeroInitialization::zero_init());{ let __awaiter_12: *mut Yield  = temporary!(__tmp_29 = Yield { really : true , } ) ;if !(Yield::await_ready ( LvalueRef::bind(&raw const ( * __awaiter_12 ) ) , ) ){ let __await_suspend = {  move || unsafe { ::libcc2rs::coroutine::Resumption::suspend_if({ temporary!(__tmp_30: std_coroutine_handle_Fire_promise_type_ = ZeroInitialization::zero_init());Yield::await_suspend ( LvalueRef::bind(&raw mut ( * __awaiter_12 ) ) , std_coroutine_handle_Fire_promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(& ( * (temporary!(__tmp_30 = std_coroutine_handle_Fire_promise_type_::from_address ( __frame , ) ) ) ) ) , ) , ) } ) } }; ::libcc2rs::coroutine::suspend(&__frame, __await_suspend).await; } Yield::await_resume ( LvalueRef::bind(&raw mut ( * __awaiter_12 ) ) , ) } } ;
+'loop_: while   ( i ) < ( n )   { 'for_body: { { temporary!(__tmp_29: Yield = ZeroInitialization::zero_init());{ let __awaiter_12: *mut Yield  = temporary!(__tmp_29 = Yield { really : true , } ) ;if !(Yield::await_ready ( LvalueRef::bind(&raw const ( * __awaiter_12 ) ) , ) ){ let __await_suspend = {  move || unsafe { ::libcc2rs::coroutine::Resumption::suspend_if({ temporary!(__tmp_30: std_coroutine_handle_Fire_promise_type_ = ZeroInitialization::zero_init());Yield::await_suspend ( LvalueRef::bind(&raw mut ( * __awaiter_12 ) ) , std_coroutine_handle_Fire_promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(& ( * (temporary!(__tmp_30 = std_coroutine_handle_Fire_promise_type_::from_address ( __frame , ) ) ) ) ) , ) , ) } ) } }; ::libcc2rs::coroutine::suspend(&__frame, __await_suspend).await; } Yield::await_resume ( LvalueRef::bind(&raw mut ( * __awaiter_12 ) ) , ) } } ;
 ( * this ) . base += i ;
 } i .postfix_inc() ;
-} } libc:: printf ( c"base %d\n" .as_ptr() as *const libc::c_char , ( ( * this ) . base ) , ) ;
+} } libc:: printf ( c"base %d\n" .as_ptr() as *const libc::c_char ,   ( * this ) . base   , ) ;
 } Fire_promise_type::return_void ( LvalueRef::bind(&raw mut ( * __promise ) ) , ) ;
 return ::libcc2rs::Flow::Return ( () ) ;
 ;
@@ -1767,9 +1762,9 @@ impl Default for Obj {
 }
 pub unsafe fn drain_20() {
     'loop_: while !((*libcc2rs::LazyStatic::get(&raw mut queue_17)).empty()) {
-        object!(q, (CxxVector<std_coroutine_handle_void_>), |q| {
+        object!(q, CxxVector<std_coroutine_handle_void_>, |q| {
             Constructor::construct(
-                (q),
+                q,
                 ((&mut (*libcc2rs::LazyStatic::get(&raw mut queue_17))).bind_rvalue(),),
             )
         });
@@ -1782,8 +1777,8 @@ pub unsafe fn drain_20() {
                 (&mut __end2).bind_lvalue_const(),
             ) {
                 let mut h: std_coroutine_handle_void_ =
-                    (*((Indirection::indirection((&mut __begin2).bind_lvalue_const())).as_ptr()
-                        as *mut std_coroutine_handle_void_));
+                    *((Indirection::indirection((&mut __begin2).bind_lvalue_const())).as_ptr()
+                        as *mut std_coroutine_handle_void_);
                 std_coroutine_handle_void_::resume(LvalueRef::bind(&raw const h));
             }
         }
@@ -1800,12 +1795,12 @@ pub struct Counter_promise_type {
 }
 impl Counter_promise_type {
     pub unsafe fn constructor_1(this: *mut Self, mut a: i32, s: LvalueRef<Vec<libc::c_char>>) {
-        let s = (s.as_ptr() as *mut Vec<libc::c_char>);
+        let s = s.as_ptr() as *mut Vec<libc::c_char>;
         (&raw mut (*this).seen).write(0);
         (&raw mut (*this).arg).write(a);
         {
             let __s =
-                ::std::slice::from_raw_parts((c"ctor".as_ptr()), libc::strlen((c"ctor".as_ptr())))
+                ::std::slice::from_raw_parts(c"ctor".as_ptr(), libc::strlen(c"ctor".as_ptr()))
                     .to_vec();
             (*s).append_chars(&__s);
         };
@@ -1813,33 +1808,33 @@ impl Counter_promise_type {
     pub unsafe fn get_return_object(
         this: LvalueRef<Self>,
     ) -> std_coroutine_handle_Counter_promise_type_ {
-        let this = (this.as_ptr() as *mut Counter_promise_type);
+        let this = this.as_ptr() as *mut Counter_promise_type;
         return std_coroutine_handle_Counter_promise_type_::from_promise(LvalueRef::bind(
             &mut (*this),
         ));
     }
     pub unsafe fn initial_suspend(this: LvalueRef<Self>) -> std_suspend_never {
-        let this = (this.as_ptr() as *mut Counter_promise_type);
+        let this = this.as_ptr() as *mut Counter_promise_type;
         return <std_suspend_never>::default();
     }
     pub unsafe fn final_suspend(this: LvalueRef<Self>) -> std_suspend_always {
-        let this = (this.as_ptr() as *mut Counter_promise_type);
+        let this = this.as_ptr() as *mut Counter_promise_type;
         return <std_suspend_always>::default();
     }
     pub unsafe fn return_value(this: LvalueRef<Self>, mut v: i32) {
-        let this = (this.as_ptr() as *mut Counter_promise_type);
+        let this = this.as_ptr() as *mut Counter_promise_type;
         (*this).seen = v;
     }
     pub unsafe fn unhandled_exception(this: LvalueRef<Self>) {
-        let this = (this.as_ptr() as *mut Counter_promise_type);
+        let this = this.as_ptr() as *mut Counter_promise_type;
     }
     pub unsafe fn await_transform(this: LvalueRef<Self>, mut v: i32) -> std_suspend_always {
-        let this = (this.as_ptr() as *mut Counter_promise_type);
-        (*this).seen += ((v) * ((*this).arg));
+        let this = this.as_ptr() as *mut Counter_promise_type;
+        (*this).seen += (v) * ((*this).arg);
         return <std_suspend_always>::default();
     }
     pub unsafe fn yield_value(this: LvalueRef<Self>, mut v: i32) -> std_suspend_always {
-        let this = (this.as_ptr() as *mut Counter_promise_type);
+        let this = this.as_ptr() as *mut Counter_promise_type;
         (*this).seen = -v;
         return <std_suspend_always>::default();
     }
@@ -1847,8 +1842,8 @@ impl Counter_promise_type {
         this: LvalueRef<Self>,
         t: RvalueRef<Yield>,
     ) -> RvalueRef<Yield> {
-        let this = (this.as_ptr() as *mut Counter_promise_type);
-        let t = (t.as_ptr() as *mut Yield);
+        let this = this.as_ptr() as *mut Counter_promise_type;
+        let t = t.as_ptr() as *mut Yield;
         return RvalueRef::bind(t);
     }
 }
@@ -1869,14 +1864,14 @@ impl Counter {
     }
 }
 pub unsafe fn count_21(mut _a0: i32, s: LvalueRef<Vec<libc::c_char>>) -> Counter {
-    let s = (s.as_ptr() as *mut Vec<libc::c_char>);
+    let s = s.as_ptr() as *mut Vec<libc::c_char>;
     let __promise = {
         let __p: *mut Counter_promise_type =
             Box::leak(Box::new(<Counter_promise_type>::zero_init()));
         Counter_promise_type::constructor_1(__p, _a0, LvalueRef::bind(s));
         __p
     };
-    let __frame = ::libcc2rs::coroutine::Handle::create(((__promise) as *mut ::libc::c_void));
+    let __frame = ::libcc2rs::coroutine::Handle::create((__promise) as *mut ::libc::c_void);
     let mut __coro_gro: std_coroutine_handle_Counter_promise_type_ =
         Counter_promise_type::get_return_object(LvalueRef::bind(&raw mut (*__promise)));
     ::libcc2rs::coroutine::start(&__frame, {
@@ -1921,13 +1916,13 @@ pub unsafe fn count_21(mut _a0: i32, s: LvalueRef<Vec<libc::c_char>>) -> Counter
                 };
                 let __result = ::libcc2rs::coroutine::catch::<()>(&["..."], async { unsafe { { { temporary!(__tmp_35: std_suspend_always = ZeroInitialization::zero_init());{ let __awaiter_15: *mut std_suspend_always  = temporary!(__tmp_35 = Counter_promise_type::await_transform ( LvalueRef::bind(&raw mut ( * __promise ) ) , 5 , ) ) ;if !(std_suspend_always::await_ready ( LvalueRef::bind(&raw const ( * __awaiter_15 ) ) , ) ){ let __await_suspend = {  move || unsafe { { temporary!(__tmp_36: std_coroutine_handle_Counter_promise_type_ = ZeroInitialization::zero_init());std_suspend_always::await_suspend ( LvalueRef::bind(&raw const ( * __awaiter_15 ) ) , std_coroutine_handle_Counter_promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(& ( * (temporary!(__tmp_36 = std_coroutine_handle_Counter_promise_type_::from_address ( __frame , ) ) ) ) ) , ) , ) } ; ::libcc2rs::coroutine::Resumption::Suspend } }; ::libcc2rs::coroutine::suspend(&__frame, __await_suspend).await; } std_suspend_always::await_resume ( LvalueRef::bind(&raw const ( * __awaiter_15 ) ) , ) } } ;
 { temporary!(__tmp_37: std_suspend_always = ZeroInitialization::zero_init());{ let __awaiter_16: *mut std_suspend_always  = temporary!(__tmp_37 = Counter_promise_type::yield_value ( LvalueRef::bind(&raw mut ( * __promise ) ) , 3 , ) ) ;if !(std_suspend_always::await_ready ( LvalueRef::bind(&raw const ( * __awaiter_16 ) ) , ) ){ let __await_suspend = {  move || unsafe { { temporary!(__tmp_38: std_coroutine_handle_Counter_promise_type_ = ZeroInitialization::zero_init());std_suspend_always::await_suspend ( LvalueRef::bind(&raw const ( * __awaiter_16 ) ) , std_coroutine_handle_Counter_promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(& ( * (temporary!(__tmp_38 = std_coroutine_handle_Counter_promise_type_::from_address ( __frame , ) ) ) ) ) , ) , ) } ; ::libcc2rs::coroutine::Resumption::Suspend } }; ::libcc2rs::coroutine::suspend(&__frame, __await_suspend).await; } std_suspend_always::await_resume ( LvalueRef::bind(&raw const ( * __awaiter_16 ) ) , ) } } ;
-switch! ( match { temporary!(__tmp_39: Yield = ZeroInitialization::zero_init());{ let __awaiter_17: *mut Yield  = ((( { temporary!(__tmp_39 = Yield { really : false , } ); Counter_promise_type::await_transform_8_struct_Yield ( LvalueRef::bind(&raw mut ( * __promise ) ) , RvalueRef ::bind ( & mut __tmp_39 ) , ) } ) ).as_ptr() as *mut Yield ) ;if !(Yield::await_ready ( LvalueRef::bind(&raw const ( * __awaiter_17 ) ) , ) ){ let __await_suspend = {  move || unsafe { ::libcc2rs::coroutine::Resumption::suspend_if({ temporary!(__tmp_40: std_coroutine_handle_Counter_promise_type_ = ZeroInitialization::zero_init());Yield::await_suspend ( LvalueRef::bind(&raw mut ( * __awaiter_17 ) ) , std_coroutine_handle_Counter_promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(& ( * (temporary!(__tmp_40 = std_coroutine_handle_Counter_promise_type_::from_address ( __frame , ) ) ) ) ) , ) , ) } ) } }; ::libcc2rs::coroutine::suspend(&__frame, __await_suspend).await; } Yield::await_resume ( LvalueRef::bind(&raw mut ( * __awaiter_17 ) ) , ) } } { __v if __v == 1  => { Counter_promise_type::return_value ( LvalueRef::bind(&raw mut ( * __promise ) ) , 1 , ) ;
+switch! ( match { temporary!(__tmp_39: Yield = ZeroInitialization::zero_init());{ let __awaiter_17: *mut Yield  =  (  { temporary!(__tmp_39 = Yield { really : false , } ); Counter_promise_type::await_transform_8_struct_Yield ( LvalueRef::bind(&raw mut ( * __promise ) ) , RvalueRef ::bind ( & mut __tmp_39 ) , ) }   ).as_ptr() as *mut Yield   ;if !(Yield::await_ready ( LvalueRef::bind(&raw const ( * __awaiter_17 ) ) , ) ){ let __await_suspend = {  move || unsafe { ::libcc2rs::coroutine::Resumption::suspend_if({ temporary!(__tmp_40: std_coroutine_handle_Counter_promise_type_ = ZeroInitialization::zero_init());Yield::await_suspend ( LvalueRef::bind(&raw mut ( * __awaiter_17 ) ) , std_coroutine_handle_Counter_promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(& ( * (temporary!(__tmp_40 = std_coroutine_handle_Counter_promise_type_::from_address ( __frame , ) ) ) ) ) , ) , ) } ) } }; ::libcc2rs::coroutine::suspend(&__frame, __await_suspend).await; } Yield::await_resume ( LvalueRef::bind(&raw mut ( * __awaiter_17 ) ) , ) } } { __v if __v == 1  => { Counter_promise_type::return_value ( LvalueRef::bind(&raw mut ( * __promise ) ) , 1 , ) ;
 return ::libcc2rs::Flow::Return ( () ) ;
 ;
-}, __v if __v == 2  => { {let __s = ::std::slice::from_raw_parts((c"two" .as_ptr() ), libc::strlen((c"two" .as_ptr() ))).to_vec(); (( * s ) ).append_chars(&__s);} ;
+}, __v if __v == 2  => { {let __s = ::std::slice::from_raw_parts( c"two" .as_ptr()  , libc::strlen( c"two" .as_ptr()  )).to_vec(); (  * s   ).append_chars(&__s);} ;
 break ;
 },  _ => {} } ) ;
-Counter_promise_type::return_value ( LvalueRef::bind(&raw mut ( * __promise ) ) , ( ( ((( * s ) ).len() - 1) ) as i32 ) , ) ;
+Counter_promise_type::return_value ( LvalueRef::bind(&raw mut ( * __promise ) ) ,   (  (  * s   ).len() - 1  ) as i32   , ) ;
 return ::libcc2rs::Flow::Return ( () ) ;
 ;
 } ; ::libcc2rs::Flow::Next } }).await;
@@ -1985,30 +1980,24 @@ unsafe fn main_0() -> i32 {
     {
         temporary!(__tmp_44: i32 = ZeroInitialization::zero_init());
         temporary!(__tmp_43: std_unique_ptr_int__std_default_delete_int__ = ZeroInitialization::zero_init());
-        ({
-            temporary!(
-                __tmp_43,
-                ({
-                    temporary!(__tmp_44 = 1);
-                    make_unique_16(&raw mut __tmp_43, RvalueRef::bind(&mut __tmp_44))
-                })
-            );
+        {
+            temporary!(__tmp_43, {
+                temporary!(__tmp_44 = 1);
+                make_unique_16(&raw mut __tmp_43, RvalueRef::bind(&mut __tmp_44))
+            });
             run_19(c"a".as_ptr(), ParameterObject::bind(&mut __tmp_43))
-        })
+        }
     };
     {
         temporary!(__tmp_46: i32 = ZeroInitialization::zero_init());
         temporary!(__tmp_45: std_unique_ptr_int__std_default_delete_int__ = ZeroInitialization::zero_init());
-        ({
-            temporary!(
-                __tmp_45,
-                ({
-                    temporary!(__tmp_46 = 2);
-                    make_unique_16(&raw mut __tmp_45, RvalueRef::bind(&mut __tmp_46))
-                })
-            );
+        {
+            temporary!(__tmp_45, {
+                temporary!(__tmp_46 = 2);
+                make_unique_16(&raw mut __tmp_45, RvalueRef::bind(&mut __tmp_46))
+            });
             run_19(c"b".as_ptr(), ParameterObject::bind(&mut __tmp_45))
-        })
+        }
     };
     let mut o: Obj = <Obj>::default();
     Obj::member(LvalueRef::bind(&raw mut o), 4);
@@ -2018,26 +2007,26 @@ unsafe fn main_0() -> i32 {
     let mut c: Counter = count_21(10, LvalueRef::bind(&mut s));
     libc::printf(
         c"%s %d\n".as_ptr() as *const libc::c_char,
-        ((s).as_ptr()),
-        ((*((std_coroutine_handle_Counter_promise_type_::promise(LvalueRef::bind(&raw const c.h)))
+        (s).as_ptr(),
+        (*((std_coroutine_handle_Counter_promise_type_::promise(LvalueRef::bind(&raw const c.h)))
             .as_ptr() as *mut Counter_promise_type))
-            .seen),
+            .seen,
     );
     std_coroutine_handle_Counter_promise_type_::operator_call(LvalueRef::bind(&raw const c.h));
     libc::printf(
         c"%d %d\n".as_ptr() as *const libc::c_char,
-        ((*((std_coroutine_handle_Counter_promise_type_::promise(LvalueRef::bind(&raw const c.h)))
+        (*((std_coroutine_handle_Counter_promise_type_::promise(LvalueRef::bind(&raw const c.h)))
             .as_ptr() as *mut Counter_promise_type))
-            .seen),
-        (std_coroutine_handle_Counter_promise_type_::done(LvalueRef::bind(&raw const c.h)) as i32),
+            .seen,
+        std_coroutine_handle_Counter_promise_type_::done(LvalueRef::bind(&raw const c.h)) as i32,
     );
     std_coroutine_handle_Counter_promise_type_::resume(LvalueRef::bind(&raw const c.h));
     libc::printf(
         c"%d %d\n".as_ptr() as *const libc::c_char,
-        ((*((std_coroutine_handle_Counter_promise_type_::promise(LvalueRef::bind(&raw const c.h)))
+        (*((std_coroutine_handle_Counter_promise_type_::promise(LvalueRef::bind(&raw const c.h)))
             .as_ptr() as *mut Counter_promise_type))
-            .seen),
-        (std_coroutine_handle_Counter_promise_type_::done(LvalueRef::bind(&raw const c.h)) as i32),
+            .seen,
+        std_coroutine_handle_Counter_promise_type_::done(LvalueRef::bind(&raw const c.h)) as i32,
     );
     let mut any: std_coroutine_handle_void_ =
         std_coroutine_handle_Counter_promise_type_::to_std_coroutine_handle_void_(LvalueRef::bind(
@@ -2045,7 +2034,7 @@ unsafe fn main_0() -> i32 {
         ));
     libc::printf(
         c"%d %d %d\n".as_ptr() as *const libc::c_char,
-        (({
+        ({
             let _a: std_coroutine_handle_void_ = any;
             operator_eq_0(
                 _a,
@@ -2053,24 +2042,29 @@ unsafe fn main_0() -> i32 {
                     LvalueRef::bind(&raw const c.h),
                 ),
             )
-        }) as i32),
-        (({
+        }) as i32,
+        ({
             let _a: std_coroutine_handle_void_ = any;
             operator_eq_0(_a, {
                 let mut __v: std_coroutine_handle_void_ = ZeroInitialization::zero_init();
                 std_coroutine_handle_void_::constructor_2(&raw mut __v, std::ptr::null_mut());
                 __v
             })
-        }) as i32),
-        (std_coroutine_handle_void_::to_bool(LvalueRef::bind(&raw const any)) as i32),
+        }) as i32,
+        std_coroutine_handle_void_::to_bool(LvalueRef::bind(&raw const any)) as i32,
     );
     let mut back: std_coroutine_handle_Counter_promise_type_ =
         std_coroutine_handle_Counter_promise_type_::from_address(
             std_coroutine_handle_void_::address(LvalueRef::bind(&raw const any)),
         );
-    libc:: printf ( c"%d\n" .as_ptr() as *const libc::c_char , ( ( * ((std_coroutine_handle_Counter_promise_type_::promise ( LvalueRef::bind(&raw const back ) , ) ).as_ptr() as *mut Counter_promise_type ) ) . arg ) , ) ;
-    object!(set, (std_unordered_set_std_coroutine_handle_void___std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void___ ), |set| { temporary!(__tmp_48: [ std_coroutine_handle_void_ ; 2] = ZeroInitialization::zero_init());temporary!(__tmp_47: CxxInitializerList<std_coroutine_handle_void_> = ZeroInitialization::zero_init());temporary!(__tmp_49: std_hash_std_coroutine_handle_void__ = ZeroInitialization::zero_init());temporary!(__tmp_50: std_equal_to_std_coroutine_handle_void__ = ZeroInitialization::zero_init());temporary!(__tmp_51: CxxAllocator<std_coroutine_handle_void_> = ZeroInitialization::zero_init());std_unordered_set_std_coroutine_handle_void___std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void___::constructor_13(set, ParameterObject::bind(temporary!(__tmp_47 = CxxInitializerList::new(((temporary!(__tmp_48 = [ any , std_coroutine_handle_Counter_promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(&raw const back ) , ) , ] )  as *const std_coroutine_handle_void_ )), 2) )) , 0_usize , LvalueRef::bind(temporary!(__tmp_49 = <std_hash_std_coroutine_handle_void__ >::default() ) ), LvalueRef::bind(temporary!(__tmp_50 = <std_equal_to_std_coroutine_handle_void__ >::default() ) ), LvalueRef::bind(temporary!(__tmp_51 = CxxAllocator::zero_init() ) ))  });
-    libc:: printf ( c"%zu\n" .as_ptr() as *const libc::c_char , ( std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_handle_void___std___cpp2rust_key_of_set_std_coroutine_handle_void____std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void____true_::size ( LvalueRef::bind(&raw const set . __base ) , ) ) , ) ;
+    libc::printf(
+        c"%d\n".as_ptr() as *const libc::c_char,
+        (*((std_coroutine_handle_Counter_promise_type_::promise(LvalueRef::bind(&raw const back)))
+            .as_ptr() as *mut Counter_promise_type))
+            .arg,
+    );
+    object!(set,  std_unordered_set_std_coroutine_handle_void___std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void___  , |set| { temporary!(__tmp_48: [ std_coroutine_handle_void_ ; 2] = ZeroInitialization::zero_init());temporary!(__tmp_47: CxxInitializerList<std_coroutine_handle_void_> = ZeroInitialization::zero_init());temporary!(__tmp_49: std_hash_std_coroutine_handle_void__ = ZeroInitialization::zero_init());temporary!(__tmp_50: std_equal_to_std_coroutine_handle_void__ = ZeroInitialization::zero_init());temporary!(__tmp_51: CxxAllocator<std_coroutine_handle_void_> = ZeroInitialization::zero_init());std_unordered_set_std_coroutine_handle_void___std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void___::constructor_13(set, ParameterObject::bind(temporary!(__tmp_47 = CxxInitializerList::new(  temporary!(__tmp_48 = [ any , std_coroutine_handle_Counter_promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(&raw const back ) , ) , ] )  as *const std_coroutine_handle_void_   , 2) )) , 0_usize , LvalueRef::bind(temporary!(__tmp_49 = <std_hash_std_coroutine_handle_void__ >::default() ) ), LvalueRef::bind(temporary!(__tmp_50 = <std_equal_to_std_coroutine_handle_void__ >::default() ) ), LvalueRef::bind(temporary!(__tmp_51 = CxxAllocator::zero_init() ) ))  });
+    libc:: printf ( c"%zu\n" .as_ptr() as *const libc::c_char ,   std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_handle_void___std___cpp2rust_key_of_set_std_coroutine_handle_void____std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void____true_::size ( LvalueRef::bind(&raw const set . __base ) , )   , ) ;
     std_coroutine_handle_void_::destroy(LvalueRef::bind(&raw const any));
     let mut captured: i32 = 7;
     let mut l: FnPtr<fn(i32) -> Fire> = lambda!(
@@ -2079,11 +2073,9 @@ unsafe fn main_0() -> i32 {
             let k: i32 = 3;
         },
         |mut a: i32| -> Fire {
-            let __promise =
-                (Box::leak(Box::<Fire_promise_type>::new(<Fire_promise_type>::default()))
-                    as *mut Fire_promise_type);
-            let __frame =
-                ::libcc2rs::coroutine::Handle::create(((__promise) as *mut ::libc::c_void));
+            let __promise = Box::leak(Box::<Fire_promise_type>::new(<Fire_promise_type>::default()))
+                as *mut Fire_promise_type;
+            let __frame = ::libcc2rs::coroutine::Handle::create((__promise) as *mut ::libc::c_void);
             let __object =
                 Fire_promise_type::get_return_object(LvalueRef::bind(&raw mut (*__promise)));
             ::libcc2rs::coroutine::start(&__frame, {
@@ -2128,7 +2120,7 @@ unsafe fn main_0() -> i32 {
                             }
                         };
                         let __result = ::libcc2rs::coroutine::catch::<()>(&["..."], async { unsafe { { { temporary!(__tmp_54: Yield = ZeroInitialization::zero_init());{ let __awaiter_20: *mut Yield  = temporary!(__tmp_54 = Yield { really : true , } ) ;if !(Yield::await_ready ( LvalueRef::bind(&raw const ( * __awaiter_20 ) ) , ) ){ let __await_suspend = {  move || unsafe { ::libcc2rs::coroutine::Resumption::suspend_if({ temporary!(__tmp_55: std_coroutine_handle_Fire_promise_type_ = ZeroInitialization::zero_init());Yield::await_suspend ( LvalueRef::bind(&raw mut ( * __awaiter_20 ) ) , std_coroutine_handle_Fire_promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(& ( * (temporary!(__tmp_55 = std_coroutine_handle_Fire_promise_type_::from_address ( __frame , ) ) ) ) ) , ) , ) } ) } }; ::libcc2rs::coroutine::suspend(&__frame, __await_suspend).await; } Yield::await_resume ( LvalueRef::bind(&raw mut ( * __awaiter_20 ) ) , ) } } ;
-( * captured ) += ( ( a ) * ( k ) ) ;
+( * captured ) +=   ( a ) * ( k )   ;
 } Fire_promise_type::return_void ( LvalueRef::bind(&raw mut ( * __promise ) ) , ) ;
 return ::libcc2rs::Flow::Return ( () ) ;
 ;
@@ -2178,14 +2170,14 @@ return ::libcc2rs::Flow::Return ( () ) ;
     l.call(2);
     l.call(3);
     drain_20();
-    libc::printf(c"%d\n".as_ptr() as *const libc::c_char, (captured));
+    libc::printf(c"%d\n".as_ptr() as *const libc::c_char, captured);
     match ::libcc2rs::catch::<()>(&["i"], || unsafe {
-        FnPtr::<fn(i32 ,) -> Fire >::new ( | mut z : i32 , | -> Fire { unsafe { let __promise = (Box::leak(Box::<Fire_promise_type >::new(<Fire_promise_type >::default() )) as *mut Fire_promise_type ) ; let __frame = ::libcc2rs::coroutine::Handle::create(( ( __promise ) as *mut ::libc::c_void ) ); let __object = Fire_promise_type::get_return_object ( LvalueRef::bind(&raw mut ( * __promise ) ) , ) ; ::libcc2rs::coroutine::start(&__frame, {  async move { unsafe { let _ = &z;let _owned___promise = ::libcc2rs::coroutine::OnDrop::new({  move || unsafe { { let __p = __promise ;
+        FnPtr::<fn(i32 ,) -> Fire >::new ( | mut z : i32 , | -> Fire { unsafe { let __promise =  Box::leak(Box::<Fire_promise_type >::new(<Fire_promise_type >::default() )) as *mut Fire_promise_type   ; let __frame = ::libcc2rs::coroutine::Handle::create(  ( __promise ) as *mut ::libc::c_void   ); let __object = Fire_promise_type::get_return_object ( LvalueRef::bind(&raw mut ( * __promise ) ) , ) ; ::libcc2rs::coroutine::start(&__frame, {  async move { unsafe { let _ = &z;let _owned___promise = ::libcc2rs::coroutine::OnDrop::new({  move || unsafe { { let __p = __promise ;
 if !__p.is_null() { ::std::mem::drop(Box::from_raw(__p)) } } ; } }); { temporary!(__tmp_58: std_suspend_never = ZeroInitialization::zero_init());{ let __awaiter_22: *mut std_suspend_never  = temporary!(__tmp_58 = Fire_promise_type::initial_suspend ( LvalueRef::bind(&raw mut ( * __promise ) ) , ) ) ;if !(std_suspend_never::await_ready ( LvalueRef::bind(&raw const ( * __awaiter_22 ) ) , ) ){ let __await_suspend = {  move || unsafe { { temporary!(__tmp_59: std_coroutine_handle_Fire_promise_type_ = ZeroInitialization::zero_init());std_suspend_never::await_suspend ( LvalueRef::bind(&raw const ( * __awaiter_22 ) ) , std_coroutine_handle_Fire_promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(& ( * (temporary!(__tmp_59 = std_coroutine_handle_Fire_promise_type_::from_address ( __frame , ) ) ) ) ) , ) , ) } ; ::libcc2rs::coroutine::Resumption::Suspend } }; ::libcc2rs::coroutine::suspend(&__frame, __await_suspend).await; } std_suspend_never::await_resume ( LvalueRef::bind(&raw const ( * __awaiter_22 ) ) , ) } } ;
 ;
 let __result = ::libcc2rs::coroutine::catch::<()>(&["..."], async { unsafe { { object!(b, Big::constructor_1(z )); ;
 ;
-::libcc2rs::throw_unsafe((Box::leak(Box::new(z )) as *mut i32 ) , "int", [("i", |__p| Box::new(__p)), ]) ;
+::libcc2rs::throw_unsafe( Box::leak(Box::new(z )) as *mut i32   , "int", [("i", |__p| Box::new(__p)), ]) ;
 Fire_promise_type::return_void ( LvalueRef::bind(&raw mut ( * __promise ) ) , ) ;
 return ::libcc2rs::Flow::Return ( () ) ;
 ;
@@ -2201,8 +2193,8 @@ return ::libcc2rs::Flow::Return ( () ) ;
         Ok(::libcc2rs::Flow::Next) => {}
         Err(__caught) => {
             if let Some(__thrown) = __caught.get::<*mut i32>("i") {
-                let mut i: i32 = (*__thrown);
-                libc::printf(c"thrown %d\n".as_ptr() as *const libc::c_char, (i));
+                let mut i: i32 = *__thrown;
+                libc::printf(c"thrown %d\n".as_ptr() as *const libc::c_char, i);
             } else {
                 unreachable!()
             }
@@ -2219,17 +2211,17 @@ return ::libcc2rs::Flow::Return ( () ) ;
         temporary!(__tmp_63: std_coroutine_handle_std_noop_coroutine_promise_ = ZeroInitialization::zero_init());
         libc::printf(
             c"%d\n".as_ptr() as *const libc::c_char,
-            (std_coroutine_handle_std_noop_coroutine_promise_::done(LvalueRef::bind(
+            std_coroutine_handle_std_noop_coroutine_promise_::done(LvalueRef::bind(
                 &(*(temporary!(__tmp_63 = noop_coroutine_15()))),
-            )) as i32),
+            )) as i32,
         )
     };
     0
 }
 impl Swappable for std___cpp2rust_hash_iterator_std_coroutine_handle_void___true_ {
     unsafe fn swap(t: LvalueRef<Self>, u: LvalueRef<Self>) {
-        let t = (t.as_ptr() as *mut Self);
-        let u = (u.as_ptr() as *mut Self);
+        let t = t.as_ptr() as *mut Self;
+        let u = u.as_ptr() as *mut Self;
         swap((t).bind_lvalue(), (u).bind_lvalue());
     }
 }
@@ -2240,7 +2232,7 @@ impl Indirection<LvalueRef<Const<Self>>>
     unsafe fn indirection(
         a: LvalueRef<Const<Self>>,
     ) -> LvalueRef<Const<std_coroutine_handle_void_>> {
-        let a = (a.as_ptr() as *const Self);
+        let a = a.as_ptr() as *const Self;
         LvalueRef::bind(
             &(*((Self::operator_deref(LvalueRef::bind(&raw const (*a)))).as_ptr()
                 as *const std_coroutine_handle_void_)),
@@ -2252,7 +2244,7 @@ impl PrefixIncrement<LvalueRef<Self>>
 {
     type PrefixIncrementResult = LvalueRef<Self>;
     unsafe fn prefix_increment(a: LvalueRef<Self>) -> LvalueRef<Self> {
-        let a = (a.as_ptr() as *mut Self);
+        let a = a.as_ptr() as *mut Self;
         LvalueRef::bind(
             &mut (*((Self::operator_inc_6(LvalueRef::bind(&raw mut (*a)))).as_ptr() as *mut Self)),
         )
@@ -2263,22 +2255,22 @@ impl PostfixIncrement<LvalueRef<Self>>
 {
     type PostfixIncrementResult = Self;
     unsafe fn postfix_increment(__return: *mut Self, a: LvalueRef<Self>) {
-        let a = (a.as_ptr() as *mut Self);
+        let a = a.as_ptr() as *mut Self;
         __return.write(Self::operator_post_inc_7(LvalueRef::bind(&raw mut (*a)), 0));
     }
 }
 impl Constructor<(RvalueRef<Self>,)> for std_hash_std_coroutine_handle_void__ {
     unsafe fn construct(__return: *mut Self, __args: (RvalueRef<Self>,)) {
         let (args,) = __args;
-        let args = (args.as_ptr() as *mut Self);
-        __return.write((*args));
+        let args = args.as_ptr() as *mut Self;
+        __return.write(*args);
     }
 }
 impl Constructor<(RvalueRef<Self>,)> for std_equal_to_std_coroutine_handle_void__ {
     unsafe fn construct(__return: *mut Self, __args: (RvalueRef<Self>,)) {
         let (args,) = __args;
-        let args = (args.as_ptr() as *mut Self);
-        __return.write((*args));
+        let args = args.as_ptr() as *mut Self;
+        __return.write(*args);
     }
 }
 impl Constructor<(LvalueRef<Const<Self>>,)>
@@ -2286,15 +2278,15 @@ impl Constructor<(LvalueRef<Const<Self>>,)>
 {
     unsafe fn construct(__return: *mut Self, __args: (LvalueRef<Const<Self>>,)) {
         let (args,) = __args;
-        let args = (args.as_ptr() as *const Self);
-        __return.write((*args));
+        let args = args.as_ptr() as *const Self;
+        __return.write(*args);
     }
 }
 impl Constructor<(LvalueRef<Const<Self>>,)> for std_coroutine_handle_void_ {
     unsafe fn construct(__return: *mut Self, __args: (LvalueRef<Const<Self>>,)) {
         let (args,) = __args;
-        let args = (args.as_ptr() as *const Self);
-        __return.write((*args));
+        let args = args.as_ptr() as *const Self;
+        __return.write(*args);
     }
 }
 impl Constructor<(RvalueRef<Self>,)>
@@ -2302,15 +2294,15 @@ impl Constructor<(RvalueRef<Self>,)>
 {
     unsafe fn construct(__return: *mut Self, __args: (RvalueRef<Self>,)) {
         let (args,) = __args;
-        let args = (args.as_ptr() as *mut Self);
-        __return.write((*args));
+        let args = args.as_ptr() as *mut Self;
+        __return.write(*args);
     }
 }
 impl Constructor<(RvalueRef<Self>,)> for std_coroutine_handle_void_ {
     unsafe fn construct(__return: *mut Self, __args: (RvalueRef<Self>,)) {
         let (args,) = __args;
-        let args = (args.as_ptr() as *mut Self);
-        __return.write((*args));
+        let args = args.as_ptr() as *mut Self;
+        __return.write(*args);
     }
 }
 impl MoveAssignable for std_unique_ptr_int__std_default_delete_int__ {

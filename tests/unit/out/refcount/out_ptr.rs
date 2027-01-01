@@ -33,23 +33,22 @@ impl std_type_info {
     pub fn before(this: LvalueRef<Const<Self>>, other: LvalueRef<Const<std_type_info>>) -> bool {
         let this = this.const_cast();
         let other = other.const_cast();
-        return (({
+        return ({
             std_type_info::__compare(
                 LvalueRef::bind(this.clone()),
                 LvalueRef::bind((other).clone()),
             )
-        }) < 0);
+        }) < 0;
     }
     pub fn hash_code(this: LvalueRef<Const<Self>>) -> usize {
         let this = this.const_cast();
-        let mut hash: usize = (14695981039346656037_u64 as usize);
+        let mut hash: usize = 14695981039346656037_u64 as usize;
         {
             let mut c: Ptr<i8> = field!(this, name_).cloned();
-            'loop_: while (((c.read()) as i32) != 0) {
+            'loop_: while ((c.read()) as i32) != 0 {
                 'for_body: {
-                    hash = ((({ hash } ^ { (((c.read()) as u8) as usize) }) as u64)
-                        .wrapping_mul((1099511628211_u64 as u64))
-                        as usize);
+                    hash = (({ hash } ^ { ((c.read()) as u8) as usize }) as u64)
+                        .wrapping_mul(1099511628211_u64 as u64) as usize;
                 }
                 c.prefix_inc();
             }
@@ -62,38 +61,41 @@ impl std_type_info {
     ) -> bool {
         let this = this.const_cast();
         let other = other.const_cast();
-        return (({
+        return ({
             std_type_info::__compare(
                 LvalueRef::bind(this.clone()),
                 LvalueRef::bind((other).clone()),
             )
-        }) == 0);
+        }) == 0;
     }
     fn __compare(this: LvalueRef<Const<Self>>, other: LvalueRef<Const<std_type_info>>) -> i32 {
         let this = this.const_cast();
         let other = other.const_cast();
         let mut a: Ptr<i8> = field!(this, name_).cloned();
         let mut b: Ptr<i8> = field!(other, name_).cloned();
-        'loop_: while (((a.read()) as i32) != 0)
-            && ({ ((a.read()) as i32) } == { ((b.read()) as i32) })
+        'loop_: while (((a.read()) as i32) != 0) && ({ (a.read()) as i32 } == { (b.read()) as i32 })
         {
             a.prefix_inc();
             b.prefix_inc();
         }
-        return ({ (((a.read()) as u8) as i32) } - { (((b.read()) as u8) as i32) });
+        return { ((a.read()) as u8) as i32 } - { ((b.read()) as u8) as i32 };
     }
 }
 pub fn __invoke_0(f: RvalueRef<FnPtr<Generic>>) {
     let f = f.as_pointer();
     {
-        ({ ({ (*f.upgrade().deref()).clone() }).spec::<fn()>(0).call() });
+        {
+            ({ (*f.upgrade().deref()).clone() }).spec::<fn()>(0).call()
+        };
         return;
     }
 }
 pub fn __invoke_1(f: RvalueRef<FnPtr<Generic>>) {
     let f = f.as_pointer();
     {
-        ({ ({ (*f.upgrade().deref()).clone() }).spec::<fn()>(0).call() });
+        {
+            ({ (*f.upgrade().deref()).clone() }).spec::<fn()>(0).call()
+        };
         return;
     }
 }
@@ -101,11 +103,11 @@ pub fn __invoke_2(f: RvalueRef<FnPtr<Generic>>, args: LvalueRef<FnPtr<fn(Ptr<i32
     let f = f.as_pointer();
     let args = args.as_pointer();
     {
-        ({
+        {
             ({ (*f.upgrade().deref()).clone() })
                 .spec::<fn(LvalueRef<FnPtr<fn(Ptr<i32>)>>)>(0)
                 .call(LvalueRef::bind((args).clone()))
-        });
+        };
         return;
     }
 }
@@ -250,7 +252,9 @@ pub fn __cpp2rust_apply_5(
 ) {
     let f = f.as_pointer();
     let t = t.as_pointer();
-    ({ __invoke_0(RvalueRef::bind((f).clone())) });
+    {
+        __invoke_0(RvalueRef::bind((f).clone()))
+    };
     return;
 }
 pub fn __cpp2rust_apply_6(
@@ -260,7 +264,9 @@ pub fn __cpp2rust_apply_6(
 ) {
     let f = f.as_pointer();
     let t = t.as_pointer();
-    ({ __invoke_1(RvalueRef::bind((f).clone())) });
+    {
+        __invoke_1(RvalueRef::bind((f).clone()))
+    };
     return;
 }
 pub fn __cpp2rust_apply_7(
@@ -270,36 +276,36 @@ pub fn __cpp2rust_apply_7(
 ) {
     let f = f.as_pointer();
     let t = t.as_pointer();
-    ({
+    {
         __invoke_2(
             RvalueRef::bind((f).clone()),
             LvalueRef::bind(({ get_4(LvalueRef::bind((t).clone())) }).as_pointer()),
         )
-    });
+    };
     return;
 }
 pub fn apply_8(f: RvalueRef<FnPtr<Generic>>, t: LvalueRef<std_tuple__>) {
     let f = f.as_pointer();
     let t = t.as_pointer();
-    ({
+    {
         __cpp2rust_apply_5(
             RvalueRef::bind((f).clone()),
             LvalueRef::bind((t).clone()),
             <std___cpp2rust_indices__>::default(),
         )
-    });
+    };
     return;
 }
 pub fn apply_9(f: RvalueRef<FnPtr<Generic>>, t: LvalueRef<std_tuple__>) {
     let f = f.as_pointer();
     let t = t.as_pointer();
-    ({
+    {
         __cpp2rust_apply_6(
             RvalueRef::bind((f).clone()),
             LvalueRef::bind((t).clone()),
             <std___cpp2rust_indices__>::default(),
         )
-    });
+    };
     return;
 }
 pub fn apply_10(
@@ -308,13 +314,13 @@ pub fn apply_10(
 ) {
     let f = f.as_pointer();
     let t = t.as_pointer();
-    ({
+    {
         __cpp2rust_apply_7(
             RvalueRef::bind((f).clone()),
             LvalueRef::bind((t).clone()),
             <std___cpp2rust_indices_0_>::default(),
         )
-    });
+    };
     return;
 }
 #[derive(TypeTraits)]
@@ -327,7 +333,7 @@ impl std_default_delete_int_ {
     pub fn operator_call(this: LvalueRef<Const<Self>>, mut p: Ptr<i32>) {
         let this = this.const_cast();
         const _: () = assert!(true, "!is_void<T>::value");;
-        const _: () = assert!((::std::mem::size_of::<i32>() > 0_usize), "sizeof(T) > 0");;
+        const _: () = assert!(::std::mem::size_of::<i32>() > 0_usize, "sizeof(T) > 0");;
         p.delete();
     }
 }
@@ -356,12 +362,12 @@ impl std___unique_ptr_data_int_ptr__std_default_delete_int___true_ {
         let mut old: Ptr<i32> = field!(this, pointer_).cloned();
         field!(this, pointer_).write((p).clone());
         if !((old).is_null()) {
-            ({
+            {
                 std___unique_ptr_data_int_ptr__std_default_delete_int___true_::__destroy(
                     LvalueRef::bind(this.clone()),
                     (old).clone(),
                 )
-            });
+            };
         }
     }
 }
@@ -403,24 +409,24 @@ impl std_unique_ptr_int__std_default_delete_int__ {
     }
     pub fn reset(this: LvalueRef<Self>, mut p: Ptr<i32>) {
         let this = this.as_pointer();
-        ({
+        {
             std___unique_ptr_data_int_ptr__std_default_delete_int___true_::__reset(
                 LvalueRef::bind(field_ptr!(this, data_)),
                 (p).clone(),
             )
-        });
+        };
     }
 }
 impl Destructible for std_unique_ptr_int__std_default_delete_int__ {
     fn destroy(this: LvalueRef<Self>) {
         let this = this.as_pointer();
         if !((field!(field!(this, data_), pointer_).cloned()).is_null()) {
-            ({
+            {
                 std___unique_ptr_data_int_ptr__std_default_delete_int___true_::__destroy(
                     LvalueRef::bind(field_ptr!(this, data_)),
                     field!(field!(this, data_), pointer_).cloned(),
                 )
-            });
+            };
         }
         field!(field!(this, data_), pointer_).write(Ptr::<i32>::null());
     }
@@ -431,7 +437,9 @@ impl std_shared_ptr_int_ {
         field!(this, pointer_).write((p).clone());
         field!(this, block_).write(({ let __p = Ptr::alloc(<std___deleter_block_int_ptr___lambda_at_out_ptr_cpp_26_21__  as ZeroInitialization>::zero_init()); std___deleter_block_int_ptr___lambda_at_out_ptr_cpp_26_21__::constructor_1(__p.clone(), (p ).clone() , LvalueRef::bind(deleter .as_pointer() )) ;
 __p } ).map_non_null(|__p| field_ptr!(__p, __base)) );
-        ({ std_shared_ptr_int_::__share_this_44_int(LvalueRef::bind(this.clone()), (p).clone()) });
+        {
+            std_shared_ptr_int_::__share_this_44_int(LvalueRef::bind(this.clone()), (p).clone())
+        };
     }
 }
 #[derive(TypeTraits)]
@@ -468,14 +476,14 @@ impl std_shared_ptr_int_ {
         let this = this.as_pointer();
         {
             temporary!(__tmp_0: Value<std_shared_ptr_int_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            ({
+            {
                 std_shared_ptr_int_::swap(
                     LvalueRef::bind(temporary!(
                         __tmp_0 = Rc::new(RefCell::new(<std_shared_ptr_int_>::default()))
                     )),
                     LvalueRef::bind((this).clone()),
                 )
-            })
+            }
         };
     }
     pub fn operator_deref(this: LvalueRef<Const<Self>>) -> LvalueRef<i32> {
@@ -491,7 +499,7 @@ impl std_shared_ptr_int_ {
         let deleter: Value<FnPtr<fn(Ptr<i32>)>> = Rc::new(RefCell::new(deleter));
         {
             temporary!(__tmp_1: Value<std_shared_ptr_int_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            ({
+            {
                 std_shared_ptr_int_::swap(
                     LvalueRef::bind(temporary!(
                         __tmp_1,
@@ -501,7 +509,7 @@ impl std_shared_ptr_int_ {
                     )),
                     LvalueRef::bind((this).clone()),
                 )
-            })
+            }
         };
     }
     fn __share_43_int_struct_std_integral_constant__Bool__false_(
@@ -515,20 +523,22 @@ impl std_shared_ptr_int_ {
     }
     fn __share_this_44_int(this: LvalueRef<Self>, mut p: Ptr<i32>) {
         let this = this.as_pointer();
-        ({
+        {
             std_shared_ptr_int_::__share_43_int_struct_std_integral_constant__Bool__false_(
                 LvalueRef::bind(this.clone()),
                 (p).clone(),
                 FalseType,
                 0_i64,
             )
-        });
+        };
     }
 }
 impl Destructible for std_shared_ptr_int_ {
     fn destroy(this: LvalueRef<Self>) {
         let this = this.as_pointer();
-        ({ std___control_block::release(field!(this, block_).cloned()) });
+        {
+            std___control_block::release(field!(this, block_).cloned())
+        };
     }
 }
 impl Default for std_shared_ptr_int_ {
@@ -622,27 +632,31 @@ impl std___control_block {
     }
     pub fn acquire(mut block: Ptr<std___control_block>) {
         if !((block).is_null()) {
-            field!(block, uses).write((field!(block, uses).read() + 1_i64));
+            field!(block, uses).write(field!(block, uses).read() + 1_i64);
         }
     }
     pub fn release(mut block: Ptr<std___control_block>) {
         if !((block).is_null()) {
-            field!(block, uses).write((field!(block, uses).read() - 1_i64));
-            if (field!(block, uses).read() == 0_i64) {
-                ({ std___control_block::dispose_virtual(LvalueRef::bind((block).clone())) });
-                ({ std___control_block::release_weak((block).clone()) });
+            field!(block, uses).write(field!(block, uses).read() - 1_i64);
+            if field!(block, uses).read() == 0_i64 {
+                {
+                    std___control_block::dispose_virtual(LvalueRef::bind((block).clone()))
+                };
+                {
+                    std___control_block::release_weak((block).clone())
+                };
             }
         }
     }
     pub fn acquire_weak(mut block: Ptr<std___control_block>) {
         if !((block).is_null()) {
-            field!(block, weak_uses).write((field!(block, weak_uses).read() + 1_i64));
+            field!(block, weak_uses).write(field!(block, weak_uses).read() + 1_i64);
         }
     }
     pub fn release_weak(mut block: Ptr<std___control_block>) {
         if !((block).is_null()) {
-            field!(block, weak_uses).write((field!(block, weak_uses).read() - 1_i64));
-            if (field!(block, weak_uses).read() == 0_i64) {
+            field!(block, weak_uses).write(field!(block, weak_uses).read() - 1_i64);
+            if field!(block, weak_uses).read() == 0_i64 {
                 {
                     let __p = (block).clone();
                     if !__p.is_null() {
@@ -815,14 +829,14 @@ impl std___deleter_block_int_ptr___lambda_at_out_ptr_cpp_26_21__ {
     }
     pub fn dispose(this: LvalueRef<Self>) {
         let this = this.as_pointer();
-        ({
+        {
             ({ ((*this.upgrade().deref()).deleter_).clone() }).call(field!(this, pointer_).cloned())
-        });
+        };
     }
     pub fn deleter(this: LvalueRef<Self>, type_: LvalueRef<Const<std_type_info>>) -> AnyPtr {
         let this = this.as_pointer();
         let type_ = type_.const_cast();
-        return if ({
+        return if {
             std_type_info::operator_eq(
                 LvalueRef::bind((type_).clone()),
                 LvalueRef::bind(
@@ -830,7 +844,7 @@ impl std___deleter_block_int_ptr___lambda_at_out_ptr_cpp_26_21__ {
                         .const_cast(),
                 ),
             )
-        }) {
+        } {
             (field_ptr!(this, deleter_)).to_any()
         } else {
             AnyPtr::default()
@@ -891,17 +905,17 @@ impl std_out_ptr_t_std_unique_ptr_int__std_default_delete_int____int_ptr_ {
         field!(this, args_).write(<std_tuple__>::default());
         field!(this, pointer_).write(Ptr::<i32>::null());
         {
-            ({
+            {
                 std_unique_ptr_int__std_default_delete_int__::reset(
                     LvalueRef::bind((smart).clone()),
                     Ptr::<i32>::null(),
                 )
-            });
+            };
         }
     }
     pub fn to_pmutpmuti32(this: LvalueRef<Const<Self>>) -> Ptr<Ptr<i32>> {
         let this = this.const_cast();
-        return (field_ptr!(this, pointer_));
+        return field_ptr!(this, pointer_);
     }
 }
 impl Destructible for std_out_ptr_t_std_unique_ptr_int__std_default_delete_int____int_ptr_ {
@@ -910,7 +924,7 @@ impl Destructible for std_out_ptr_t_std_unique_ptr_int__std_default_delete_int__
         if !((field!(this, pointer_).cloned()).is_null()) {
             {
                 temporary!(__tmp_2: Value<FnPtr<Generic> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-                ({
+                {
                     temporary!(
                         __tmp_2 = Rc::new(RefCell::new(lambda!(
                             Generic,
@@ -918,14 +932,14 @@ impl Destructible for std_out_ptr_t_std_unique_ptr_int__std_default_delete_int__
                                 let this_ : Value<Ptr< std_out_ptr_t_std_unique_ptr_int__std_default_delete_int____int_ptr_ > > = Rc::new(RefCell::new((this ).clone())) ;
                             },
                             || {
-                                ({
+                                {
                                     __store_pointer_12(
                                         LvalueRef::bind({
-                                            (field!((*this_.borrow()), smart_).cloned()).clone()
+                                            (field!(*this_.borrow(), smart_).cloned()).clone()
                                         }),
-                                        { field!((*this_.borrow()), pointer_).cloned() },
+                                        { field!(*this_.borrow(), pointer_).cloned() },
                                     )
-                                });
+                                };
                             }
                         )))
                     );
@@ -933,7 +947,7 @@ impl Destructible for std_out_ptr_t_std_unique_ptr_int__std_default_delete_int__
                         RvalueRef::bind(__tmp_2.as_pointer()),
                         LvalueRef::bind(field_ptr!(this, args_)),
                     )
-                })
+                }
             };
         }
     }
@@ -966,12 +980,14 @@ impl std_out_ptr_t_std_shared_ptr_int___int_ptr___lambda_at_out_ptr_cpp_26_21__r
         );
         field!(this, pointer_).write(Ptr::<i32>::null());
         {
-            ({ std_shared_ptr_int_::reset(LvalueRef::bind((smart).clone())) });
+            {
+                std_shared_ptr_int_::reset(LvalueRef::bind((smart).clone()))
+            };
         }
     }
     pub fn to_pmutpmuti32(this: LvalueRef<Const<Self>>) -> Ptr<Ptr<i32>> {
         let this = this.const_cast();
-        return (field_ptr!(this, pointer_));
+        return field_ptr!(this, pointer_);
     }
 }
 impl Destructible
@@ -982,7 +998,7 @@ impl Destructible
         if !((field!(this, pointer_).cloned()).is_null()) {
             {
                 temporary!(__tmp_3: Value<FnPtr<Generic> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-                ({
+                {
                     temporary!(
                         __tmp_3 = Rc::new(RefCell::new(lambda!(
                             Generic,
@@ -991,15 +1007,15 @@ impl Destructible
                             },
                             |args: LvalueRef<FnPtr<fn(Ptr<i32>)>>| {
                                 let args = args.as_pointer();
-                                ({
+                                {
                                     __store_pointer_13(
                                         LvalueRef::bind({
-                                            (field!((*this_.borrow()), smart_).cloned()).clone()
+                                            (field!(*this_.borrow(), smart_).cloned()).clone()
                                         }),
-                                        { field!((*this_.borrow()), pointer_).cloned() },
+                                        { field!(*this_.borrow(), pointer_).cloned() },
                                         LvalueRef::bind((args).clone()),
                                     )
-                                });
+                                };
                             }
                         )))
                     );
@@ -1007,7 +1023,7 @@ impl Destructible
                         RvalueRef::bind(__tmp_3.as_pointer()),
                         LvalueRef::bind(field_ptr!(this, args_)),
                     )
-                })
+                }
             };
         }
     }
@@ -1018,12 +1034,12 @@ pub fn __store_pointer_12(
 ) {
     let smart = smart.as_pointer();
     {
-        ({
+        {
             std_unique_ptr_int__std_default_delete_int__::reset(
                 LvalueRef::bind((smart).clone()),
                 pointer.reinterpret_cast::<i32>(),
             )
-        });
+        };
     }
 }
 pub fn __store_pointer_13(
@@ -1034,13 +1050,13 @@ pub fn __store_pointer_13(
     let smart = smart.as_pointer();
     let args = args.as_pointer();
     {
-        ({
+        {
             std_shared_ptr_int_::reset_27_int_class__lambda_at_out_ptr_cpp_26_21__void(
                 LvalueRef::bind((smart).clone()),
                 pointer.reinterpret_cast::<i32>(),
                 { (*args.upgrade().deref()).move_from() },
             )
-        });
+        };
     }
 }
 #[derive(TypeTraits, CppRecord)]
@@ -1066,17 +1082,17 @@ impl std_inout_ptr_t_std_unique_ptr_int__std_default_delete_int____int_ptr_ {
         field!(this, args_).write(<std_tuple__>::default());
         field!(this, pointer_).write(Ptr::<i32>::null());
         {
-            let __rhs = ({
+            let __rhs = {
                 std_unique_ptr_int__std_default_delete_int__::release(LvalueRef::bind(
                     (smart).clone(),
                 ))
-            });
+            };
             field!(this, pointer_).write(__rhs);
         }
     }
     pub fn to_pmutpmuti32(this: LvalueRef<Const<Self>>) -> Ptr<Ptr<i32>> {
         let this = this.const_cast();
-        return (field_ptr!(this, pointer_));
+        return field_ptr!(this, pointer_);
     }
 }
 impl Destructible for std_inout_ptr_t_std_unique_ptr_int__std_default_delete_int____int_ptr_ {
@@ -1085,7 +1101,7 @@ impl Destructible for std_inout_ptr_t_std_unique_ptr_int__std_default_delete_int
         if !((field!(this, pointer_).cloned()).is_null()) {
             {
                 temporary!(__tmp_4: Value<FnPtr<Generic> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-                ({
+                {
                     temporary!(
                         __tmp_4 = Rc::new(RefCell::new(lambda!(
                             Generic,
@@ -1093,14 +1109,14 @@ impl Destructible for std_inout_ptr_t_std_unique_ptr_int__std_default_delete_int
                                 let this_ : Value<Ptr< std_inout_ptr_t_std_unique_ptr_int__std_default_delete_int____int_ptr_ > > = Rc::new(RefCell::new((this ).clone())) ;
                             },
                             || {
-                                ({
+                                {
                                     __store_pointer_12(
                                         LvalueRef::bind({
-                                            (field!((*this_.borrow()), smart_).cloned()).clone()
+                                            (field!(*this_.borrow(), smart_).cloned()).clone()
                                         }),
-                                        { field!((*this_.borrow()), pointer_).cloned() },
+                                        { field!(*this_.borrow(), pointer_).cloned() },
                                     )
-                                });
+                                };
                             }
                         )))
                     );
@@ -1108,7 +1124,7 @@ impl Destructible for std_inout_ptr_t_std_unique_ptr_int__std_default_delete_int
                         RvalueRef::bind(__tmp_4.as_pointer()),
                         LvalueRef::bind(field_ptr!(this, args_)),
                     )
-                })
+                }
             };
         }
     }
@@ -1167,66 +1183,64 @@ fn main_0() -> i32 {
     );
     {
         temporary!(__tmp_5: Value<std_out_ptr_t_std_unique_ptr_int__std_default_delete_int____int_ptr_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        ({
+        {
             open_17(
-                ({
-                    std_out_ptr_t_std_unique_ptr_int__std_default_delete_int____int_ptr_::to_pmutpmuti32 ( LvalueRef::bind(temporary!(__tmp_5, ( { out_ptr_14 ( __tmp_5.as_pointer() , LvalueRef ::bind ( u .as_pointer() ) , ) } ) )) , )
-                }),
+                {
+                    std_out_ptr_t_std_unique_ptr_int__std_default_delete_int____int_ptr_::to_pmutpmuti32 ( LvalueRef::bind(temporary!(__tmp_5,   { out_ptr_14 ( __tmp_5.as_pointer() , LvalueRef ::bind ( u .as_pointer() ) , ) }   )) , )
+                },
                 4,
             )
-        })
+        }
     };
     printf!(
         b"%d\n",
-        (({
+        ({
             std_unique_ptr_int__std_default_delete_int__::operator_deref(LvalueRef::bind(
                 u.as_pointer(),
             ))
         })
         .as_pointer()
-        .read())
+        .read()
     );
     {
         temporary!(__tmp_6: Value<std_inout_ptr_t_std_unique_ptr_int__std_default_delete_int____int_ptr_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        ({
-            change_18(
-                ({
-                    std_inout_ptr_t_std_unique_ptr_int__std_default_delete_int____int_ptr_::to_pmutpmuti32 ( LvalueRef::bind(temporary!(__tmp_6, ( { inout_ptr_16 ( __tmp_6.as_pointer() , LvalueRef ::bind ( u .as_pointer() ) , ) } ) )) , )
-                }),
-            )
-        })
+        {
+            change_18({
+                std_inout_ptr_t_std_unique_ptr_int__std_default_delete_int____int_ptr_::to_pmutpmuti32 ( LvalueRef::bind(temporary!(__tmp_6,   { inout_ptr_16 ( __tmp_6.as_pointer() , LvalueRef ::bind ( u .as_pointer() ) , ) }   )) , )
+            })
+        }
     };
     printf!(
         b"%d\n",
-        (({
+        ({
             std_unique_ptr_int__std_default_delete_int__::operator_deref(LvalueRef::bind(
                 u.as_pointer(),
             ))
         })
         .as_pointer()
-        .read())
+        .read()
     );
     let s: Value<std_shared_ptr_int_> = Rc::new(RefCell::new(<std_shared_ptr_int_>::default()));
     let _dtor_s = DestroyGuard::new(&s);
     {
         temporary!(__tmp_8: Value<FnPtr<fn(Ptr< i32 > ,)> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_7: Value<std_out_ptr_t_std_shared_ptr_int___int_ptr___lambda_at_out_ptr_cpp_26_21__refref_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        ({
+        {
             open_17(
-                ({
-                    std_out_ptr_t_std_shared_ptr_int___int_ptr___lambda_at_out_ptr_cpp_26_21__refref_::to_pmutpmuti32 ( LvalueRef::bind(temporary!(__tmp_7, ( { temporary!(__tmp_8 = Rc::new(RefCell::new(FnPtr::<fn(Ptr< i32 > ,)>::new ( | mut p : Ptr< i32 > , | { { {let mut __bytes = (Ptr::<i8 >::from_string_literal(b"del" ) ).to_c_u8_bytes(); __bytes.push(b'\n'); match libcc2rs::c_stdout().write_stream(&__bytes) == __bytes.len() { true => 0, false => -1, }} ;
+                {
+                    std_out_ptr_t_std_shared_ptr_int___int_ptr___lambda_at_out_ptr_cpp_26_21__refref_::to_pmutpmuti32 ( LvalueRef::bind(temporary!(__tmp_7,   { temporary!(__tmp_8 = Rc::new(RefCell::new(FnPtr::<fn(Ptr< i32 > ,)>::new ( | mut p : Ptr< i32 > , | { { {let mut __bytes = (Ptr::<i8 >::from_string_literal(b"del" ) ).to_c_u8_bytes(); __bytes.push(b'\n'); match libcc2rs::c_stdout().write_stream(&__bytes) == __bytes.len() { true => 0, false => -1, }} ;
 p .delete() ;
-} } ) ))); out_ptr_15 ( __tmp_7.as_pointer() , LvalueRef ::bind ( s .as_pointer() ) , RvalueRef ::bind ( __tmp_8.as_pointer() ) , ) } ) )) , )
-                }),
+} } ) ))); out_ptr_15 ( __tmp_7.as_pointer() , LvalueRef ::bind ( s .as_pointer() ) , RvalueRef ::bind ( __tmp_8.as_pointer() ) , ) }   )) , )
+                },
                 5,
             )
-        })
+        }
     };
     printf!(
         b"%d\n",
-        (({ std_shared_ptr_int_::operator_deref(LvalueRef::bind(s.as_pointer()),) })
+        ({ std_shared_ptr_int_::operator_deref(LvalueRef::bind(s.as_pointer()),) })
             .as_pointer()
-            .read())
+            .read()
     );
     0
 }
@@ -1238,7 +1252,7 @@ pub fn type_info_of_11(mut name: Ptr<i8>) -> LvalueRef<Const<std_type_info>> {
         let mut node: Ptr<Node_19> = (*first_20.with(Value::clone).borrow()).clone();
         'loop_: while !((node).is_null()) {
             'for_body: {
-                if ({
+                if {
                     let mut __it1 =
                         ({ std_type_info::name(LvalueRef::bind(field_ptr!(node, info))) })
                             .to_c_string_iterator();
@@ -1254,7 +1268,7 @@ pub fn type_info_of_11(mut name: Ptr<i8>) -> LvalueRef<Const<std_type_info>> {
                             break 0;
                         }
                     }
-                } == 0)
+                } == 0
                 {
                     return LvalueRef::bind(field_ptr!(node, info));
                 }
@@ -1271,7 +1285,7 @@ pub fn type_info_of_11(mut name: Ptr<i8>) -> LvalueRef<Const<std_type_info>> {
         __p
     };
     first_20.with(|rc| *rc.borrow_mut() = __rhs);
-    return LvalueRef::bind(field_ptr!((*first_20.with(Value::clone).borrow()), info));
+    return LvalueRef::bind(field_ptr!(*first_20.with(Value::clone).borrow(), info));
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]

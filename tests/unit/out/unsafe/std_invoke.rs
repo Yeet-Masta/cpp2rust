@@ -12,43 +12,43 @@ pub unsafe fn __cpp2rust_invoke_memfun_ref_0(
     object: LvalueRef<*mut H>,
     args: RvalueRef<i32>,
 ) -> i32 {
-    let f = (f.as_ptr() as *mut MemberFunctionPointer<Option<unsafe fn(LvalueRef<H>, i32) -> i32>>);
-    let object = (object.as_ptr() as *mut *mut H);
-    let args = (args.as_ptr() as *mut i32);
-    return (*f).call(LvalueRef::bind((*object)), (*args));
+    let f = f.as_ptr() as *mut MemberFunctionPointer<Option<unsafe fn(LvalueRef<H>, i32) -> i32>>;
+    let object = object.as_ptr() as *mut *mut H;
+    let args = args.as_ptr() as *mut i32;
+    return (*f).call(LvalueRef::bind(*object), *args);
 }
 pub unsafe fn __cpp2rust_invoke_memfun_deref_1(
     f: RvalueRef<MemberFunctionPointer<Option<unsafe fn(LvalueRef<H>, i32) -> i32>>>,
     object: LvalueRef<*mut H>,
     args: RvalueRef<i32>,
 ) -> i32 {
-    let f = (f.as_ptr() as *mut MemberFunctionPointer<Option<unsafe fn(LvalueRef<H>, i32) -> i32>>);
-    let object = (object.as_ptr() as *mut *mut H);
-    let args = (args.as_ptr() as *mut i32);
-    return (*f).call(LvalueRef::bind(&mut (*(*object))), (*args));
+    let f = f.as_ptr() as *mut MemberFunctionPointer<Option<unsafe fn(LvalueRef<H>, i32) -> i32>>;
+    let object = object.as_ptr() as *mut *mut H;
+    let args = args.as_ptr() as *mut i32;
+    return (*f).call(LvalueRef::bind(&mut (*(*object))), *args);
 }
 pub unsafe fn __cpp2rust_invoke_memobj_ref_2(
     f: RvalueRef<DataMemberPointer>,
     object: LvalueRef<*mut H>,
 ) -> LvalueRef<i32> {
-    let f = (f.as_ptr() as *mut DataMemberPointer);
-    let object = (object.as_ptr() as *mut *mut H);
+    let f = f.as_ptr() as *mut DataMemberPointer;
+    let object = object.as_ptr() as *mut *mut H;
     return LvalueRef::bind(&mut (*(*object).wrapping_byte_offset((*f).offset()).cast::<i32>()));
 }
 pub unsafe fn __cpp2rust_invoke_memobj_ref_3(
     f: RvalueRef<DataMemberPointer>,
     object: LvalueRef<H>,
 ) -> LvalueRef<i32> {
-    let f = (f.as_ptr() as *mut DataMemberPointer);
-    let object = (object.as_ptr() as *mut H);
+    let f = f.as_ptr() as *mut DataMemberPointer;
+    let object = object.as_ptr() as *mut H;
     return LvalueRef::bind(&mut (*(object).wrapping_byte_offset((*f).offset()).cast::<i32>()));
 }
 pub unsafe fn __cpp2rust_invoke_memobj_deref_4(
     f: RvalueRef<DataMemberPointer>,
     object: LvalueRef<*mut H>,
 ) -> LvalueRef<i32> {
-    let f = (f.as_ptr() as *mut DataMemberPointer);
-    let object = (object.as_ptr() as *mut *mut H);
+    let f = f.as_ptr() as *mut DataMemberPointer;
+    let object = object.as_ptr() as *mut *mut H;
     return LvalueRef::bind(
         &mut (*(&mut (*(*object)) as *mut H)
             .wrapping_byte_offset((*f).offset())
@@ -59,15 +59,15 @@ pub unsafe fn __invoke_5(
     f: RvalueRef<DataMemberPointer>,
     args: LvalueRef<*mut H>,
 ) -> LvalueRef<i32> {
-    let f = (f.as_ptr() as *mut DataMemberPointer);
-    let args = (args.as_ptr() as *mut *mut H);
+    let f = f.as_ptr() as *mut DataMemberPointer;
+    let args = args.as_ptr() as *mut *mut H;
     {
         {
             {
                 {
                     return LvalueRef::bind(
-                        ((__cpp2rust_invoke_memobj_ref_2(RvalueRef::bind(f), LvalueRef::bind(args)))
-                            .as_ptr() as *mut i32),
+                        (__cpp2rust_invoke_memobj_ref_2(RvalueRef::bind(f), LvalueRef::bind(args)))
+                            .as_ptr() as *mut i32,
                     );
                 }
             }
@@ -80,9 +80,9 @@ pub unsafe fn __invoke_6(
     args_1: LvalueRef<*mut H>,
     args_2: RvalueRef<i32>,
 ) -> i32 {
-    let f = (f.as_ptr() as *mut MemberFunctionPointer<Option<unsafe fn(LvalueRef<H>, i32) -> i32>>);
-    let args_1 = (args_1.as_ptr() as *mut *mut H);
-    let args_2 = (args_2.as_ptr() as *mut i32);
+    let f = f.as_ptr() as *mut MemberFunctionPointer<Option<unsafe fn(LvalueRef<H>, i32) -> i32>>;
+    let args_1 = args_1.as_ptr() as *mut *mut H;
+    let args_2 = args_2.as_ptr() as *mut i32;
     {
         {
             return __cpp2rust_invoke_memfun_ref_0(
@@ -99,9 +99,9 @@ pub unsafe fn __invoke_7(
     args_1: LvalueRef<*mut H>,
     args_2: RvalueRef<i32>,
 ) -> i32 {
-    let f = (f.as_ptr() as *mut MemberFunctionPointer<Option<unsafe fn(LvalueRef<H>, i32) -> i32>>);
-    let args_1 = (args_1.as_ptr() as *mut *mut H);
-    let args_2 = (args_2.as_ptr() as *mut i32);
+    let f = f.as_ptr() as *mut MemberFunctionPointer<Option<unsafe fn(LvalueRef<H>, i32) -> i32>>;
+    let args_1 = args_1.as_ptr() as *mut *mut H;
+    let args_2 = args_2.as_ptr() as *mut i32;
     {
         {
             {
@@ -116,17 +116,17 @@ pub unsafe fn __invoke_7(
     panic!("ub: non-void function does not return a value")
 }
 pub unsafe fn __invoke_8(f: Option<unsafe fn(i32) -> i32>, args: RvalueRef<i32>) -> i32 {
-    let args = (args.as_ptr() as *mut i32);
+    let args = args.as_ptr() as *mut i32;
     {
-        return (f).unwrap()((*args));
+        return (f).unwrap()(*args);
     }
     panic!("ub: non-void function does not return a value")
 }
 pub unsafe fn __invoke_9(f: RvalueRef<F>, args: RvalueRef<i32>) -> i32 {
-    let f = (f.as_ptr() as *mut F);
-    let args = (args.as_ptr() as *mut i32);
+    let f = f.as_ptr() as *mut F;
+    let args = args.as_ptr() as *mut i32;
     {
-        return F::operator_call(LvalueRef::bind(&raw const (*f)), (*args));
+        return F::operator_call(LvalueRef::bind(&raw const (*f)), *args);
     }
     panic!("ub: non-void function does not return a value")
 }
@@ -134,10 +134,10 @@ pub unsafe fn __invoke_10(
     f: RvalueRef<Option<unsafe fn(i32) -> i32>>,
     args: RvalueRef<i32>,
 ) -> i32 {
-    let f = (f.as_ptr() as *mut Option<unsafe fn(i32) -> i32>);
-    let args = (args.as_ptr() as *mut i32);
+    let f = f.as_ptr() as *mut Option<unsafe fn(i32) -> i32>;
+    let args = args.as_ptr() as *mut i32;
     {
-        return (*f).unwrap()((*args));
+        return (*f).unwrap()(*args);
     }
     panic!("ub: non-void function does not return a value")
 }
@@ -145,18 +145,18 @@ pub unsafe fn __invoke_11(
     f: RvalueRef<DataMemberPointer>,
     args: LvalueRef<*mut H>,
 ) -> LvalueRef<i32> {
-    let f = (f.as_ptr() as *mut DataMemberPointer);
-    let args = (args.as_ptr() as *mut *mut H);
+    let f = f.as_ptr() as *mut DataMemberPointer;
+    let args = args.as_ptr() as *mut *mut H;
     {
         {
             {
                 {
                     return LvalueRef::bind(
-                        ((__cpp2rust_invoke_memobj_deref_4(
+                        (__cpp2rust_invoke_memobj_deref_4(
                             RvalueRef::bind(f),
                             LvalueRef::bind(args),
                         ))
-                        .as_ptr() as *mut i32),
+                        .as_ptr() as *mut i32,
                     );
                 }
             }
@@ -165,15 +165,15 @@ pub unsafe fn __invoke_11(
     panic!("ub: non-void function does not return a value")
 }
 pub unsafe fn __invoke_12(f: RvalueRef<DataMemberPointer>, args: LvalueRef<H>) -> LvalueRef<i32> {
-    let f = (f.as_ptr() as *mut DataMemberPointer);
-    let args = (args.as_ptr() as *mut H);
+    let f = f.as_ptr() as *mut DataMemberPointer;
+    let args = args.as_ptr() as *mut H;
     {
         {
             {
                 {
                     return LvalueRef::bind(
-                        ((__cpp2rust_invoke_memobj_ref_3(RvalueRef::bind(f), LvalueRef::bind(args)))
-                            .as_ptr() as *mut i32),
+                        (__cpp2rust_invoke_memobj_ref_3(RvalueRef::bind(f), LvalueRef::bind(args)))
+                            .as_ptr() as *mut i32,
                     );
                 }
             }
@@ -182,10 +182,10 @@ pub unsafe fn __invoke_12(f: RvalueRef<DataMemberPointer>, args: LvalueRef<H>) -
     panic!("ub: non-void function does not return a value")
 }
 pub unsafe fn __invoke_13(f: RvalueRef<FnPtr<fn(i32) -> i32>>, args: RvalueRef<i32>) -> i32 {
-    let f = (f.as_ptr() as *mut FnPtr<fn(i32) -> i32>);
-    let args = (args.as_ptr() as *mut i32);
+    let f = f.as_ptr() as *mut FnPtr<fn(i32) -> i32>;
+    let args = args.as_ptr() as *mut i32;
     {
-        return (*f).call((*args));
+        return (*f).call(*args);
     }
     panic!("ub: non-void function does not return a value")
 }
@@ -200,8 +200,8 @@ pub struct H {
 }
 impl H {
     pub unsafe fn get(this: LvalueRef<Self>, mut x: i32) -> i32 {
-        let this = (this.as_ptr() as *mut H);
-        return (((*this).a) + (x));
+        let this = this.as_ptr() as *mut H;
+        return ((*this).a) + (x);
     }
 }
 #[repr(C)]
@@ -214,12 +214,12 @@ pub struct F {
 }
 impl F {
     pub unsafe fn operator_call(this: LvalueRef<Const<Self>>, mut x: i32) -> i32 {
-        let this = (this.as_ptr() as *const F);
-        return ((x) * (2));
+        let this = this.as_ptr() as *const F;
+        return (x) * (2);
     }
 }
 pub unsafe fn twice_14(mut x: i32) -> i32 {
-    return ((2) * (x));
+    return (2) * (x);
 }
 pub fn main() {
     unsafe {
@@ -233,21 +233,21 @@ unsafe fn main_0() -> i32 {
     {
         temporary!(__tmp_0: DataMemberPointer = ZeroInitialization::zero_init());
         assert!(
-            ((*(({
+            (*(({
                 temporary!(
                     __tmp_0 = DataMemberPointer::from_offset(::std::mem::offset_of!(H, b) as isize)
                 );
                 invoke_15(RvalueRef::bind(&mut __tmp_0), LvalueRef::bind(&mut r))
             })
             .as_ptr() as *mut i32))
-                == (2))
+                == (2)
         )
     };
     {
         temporary!(__tmp_1: MemberFunctionPointer< Option<unsafe fn(LvalueRef<H >,i32 ,) -> i32 > > = ZeroInitialization::zero_init());
         temporary!(__tmp_2: i32 = ZeroInitialization::zero_init());
         assert!(
-            (({
+            ({
                 temporary!(
                     __tmp_1 = MemberFunctionPointer::new(Some(
                         H::get as unsafe fn(LvalueRef<H>, i32) -> i32
@@ -259,15 +259,15 @@ unsafe fn main_0() -> i32 {
                     LvalueRef::bind(&mut r),
                     RvalueRef::bind(&mut __tmp_2),
                 )
-            }) == (4))
+            }) == (4)
         )
     };
-    let mut p: *mut H = (&mut h as *mut H);
+    let mut p: *mut H = &mut h as *mut H;
     {
         temporary!(__tmp_3: MemberFunctionPointer< Option<unsafe fn(LvalueRef<H >,i32 ,) -> i32 > > = ZeroInitialization::zero_init());
         temporary!(__tmp_4: i32 = ZeroInitialization::zero_init());
         assert!(
-            (({
+            ({
                 temporary!(
                     __tmp_3 = MemberFunctionPointer::new(Some(
                         H::get as unsafe fn(LvalueRef<H>, i32) -> i32
@@ -279,47 +279,47 @@ unsafe fn main_0() -> i32 {
                     LvalueRef::bind(&mut p),
                     RvalueRef::bind(&mut __tmp_4),
                 )
-            }) == (4))
+            }) == (4)
         )
     };
     {
         temporary!(__tmp_5: i32 = ZeroInitialization::zero_init());
         assert!(
-            (({
+            ({
                 temporary!(__tmp_5 = 4);
                 invoke_18(
                     Some(twice_14 as unsafe fn(i32) -> i32),
                     RvalueRef::bind(&mut __tmp_5),
                 )
-            }) == (8))
+            }) == (8)
         )
     };
     {
         temporary!(__tmp_6: F = ZeroInitialization::zero_init());
         temporary!(__tmp_7: i32 = ZeroInitialization::zero_init());
         assert!(
-            (({
+            ({
                 temporary!(__tmp_6 = <F>::default());
                 temporary!(__tmp_7 = 4);
                 invoke_19(RvalueRef::bind(&mut __tmp_6), RvalueRef::bind(&mut __tmp_7))
-            }) == (8))
+            }) == (8)
         )
     };
     {
         temporary!(__tmp_8: Option<unsafe fn(i32 ,) -> i32 > = ZeroInitialization::zero_init());
         temporary!(__tmp_9: i32 = ZeroInitialization::zero_init());
         assert!(
-            (({
-                temporary!(__tmp_8 = (Some(twice_14 as unsafe fn(i32) -> i32)));
+            ({
+                temporary!(__tmp_8 = Some(twice_14 as unsafe fn(i32) -> i32));
                 temporary!(__tmp_9 = 4);
                 invoke_20(RvalueRef::bind(&mut __tmp_8), RvalueRef::bind(&mut __tmp_9))
-            }) == (8))
+            }) == (8)
         )
     };
     {
         temporary!(__tmp_10: DataMemberPointer = ZeroInitialization::zero_init());
         assert!(
-            ((*(({
+            (*(({
                 temporary!(
                     __tmp_10 =
                         DataMemberPointer::from_offset(::std::mem::offset_of!(H, a) as isize)
@@ -327,7 +327,7 @@ unsafe fn main_0() -> i32 {
                 invoke_21(RvalueRef::bind(&mut __tmp_10), LvalueRef::bind(&mut p))
             })
             .as_ptr() as *mut i32))
-                == (1))
+                == (1)
         )
     };
     {
@@ -340,12 +340,12 @@ unsafe fn main_0() -> i32 {
         })
         .as_ptr() as *mut i32)) = 7
     };
-    assert!(((h.a) == (7)));
+    assert!((h.a) == (7));
     {
         temporary!(__tmp_12: FnPtr<fn(i32 ,) -> i32 > = ZeroInitialization::zero_init());
         temporary!(__tmp_13: i32 = ZeroInitialization::zero_init());
         assert!(
-            (({
+            ({
                 temporary!(
                     __tmp_12 = FnPtr::<fn(i32) -> i32>::new(|mut a: i32| -> i32 {
                         unsafe {
@@ -358,7 +358,7 @@ unsafe fn main_0() -> i32 {
                     RvalueRef::bind(&mut __tmp_12),
                     RvalueRef::bind(&mut __tmp_13),
                 )
-            }) == (3))
+            }) == (3)
         )
     };
     0
@@ -367,10 +367,10 @@ pub unsafe fn invoke_15(
     f: RvalueRef<DataMemberPointer>,
     args: LvalueRef<*mut H>,
 ) -> LvalueRef<i32> {
-    let f = (f.as_ptr() as *mut DataMemberPointer);
-    let args = (args.as_ptr() as *mut *mut H);
+    let f = f.as_ptr() as *mut DataMemberPointer;
+    let args = args.as_ptr() as *mut *mut H;
     return LvalueRef::bind(
-        ((__invoke_5(RvalueRef::bind(f), LvalueRef::bind(args))).as_ptr() as *mut i32),
+        (__invoke_5(RvalueRef::bind(f), LvalueRef::bind(args))).as_ptr() as *mut i32,
     );
 }
 pub unsafe fn invoke_16(
@@ -378,9 +378,9 @@ pub unsafe fn invoke_16(
     args_1: LvalueRef<*mut H>,
     args_2: RvalueRef<i32>,
 ) -> i32 {
-    let f = (f.as_ptr() as *mut MemberFunctionPointer<Option<unsafe fn(LvalueRef<H>, i32) -> i32>>);
-    let args_1 = (args_1.as_ptr() as *mut *mut H);
-    let args_2 = (args_2.as_ptr() as *mut i32);
+    let f = f.as_ptr() as *mut MemberFunctionPointer<Option<unsafe fn(LvalueRef<H>, i32) -> i32>>;
+    let args_1 = args_1.as_ptr() as *mut *mut H;
+    let args_2 = args_2.as_ptr() as *mut i32;
     return __invoke_6(
         RvalueRef::bind(f),
         LvalueRef::bind(args_1),
@@ -392,9 +392,9 @@ pub unsafe fn invoke_17(
     args_1: LvalueRef<*mut H>,
     args_2: RvalueRef<i32>,
 ) -> i32 {
-    let f = (f.as_ptr() as *mut MemberFunctionPointer<Option<unsafe fn(LvalueRef<H>, i32) -> i32>>);
-    let args_1 = (args_1.as_ptr() as *mut *mut H);
-    let args_2 = (args_2.as_ptr() as *mut i32);
+    let f = f.as_ptr() as *mut MemberFunctionPointer<Option<unsafe fn(LvalueRef<H>, i32) -> i32>>;
+    let args_1 = args_1.as_ptr() as *mut *mut H;
+    let args_2 = args_2.as_ptr() as *mut i32;
     return __invoke_7(
         RvalueRef::bind(f),
         LvalueRef::bind(args_1),
@@ -402,39 +402,39 @@ pub unsafe fn invoke_17(
     );
 }
 pub unsafe fn invoke_18(f: Option<unsafe fn(i32) -> i32>, args: RvalueRef<i32>) -> i32 {
-    let args = (args.as_ptr() as *mut i32);
+    let args = args.as_ptr() as *mut i32;
     return __invoke_8(f, RvalueRef::bind(args));
 }
 pub unsafe fn invoke_19(f: RvalueRef<F>, args: RvalueRef<i32>) -> i32 {
-    let f = (f.as_ptr() as *mut F);
-    let args = (args.as_ptr() as *mut i32);
+    let f = f.as_ptr() as *mut F;
+    let args = args.as_ptr() as *mut i32;
     return __invoke_9(RvalueRef::bind(f), RvalueRef::bind(args));
 }
 pub unsafe fn invoke_20(f: RvalueRef<Option<unsafe fn(i32) -> i32>>, args: RvalueRef<i32>) -> i32 {
-    let f = (f.as_ptr() as *mut Option<unsafe fn(i32) -> i32>);
-    let args = (args.as_ptr() as *mut i32);
+    let f = f.as_ptr() as *mut Option<unsafe fn(i32) -> i32>;
+    let args = args.as_ptr() as *mut i32;
     return __invoke_10(RvalueRef::bind(f), RvalueRef::bind(args));
 }
 pub unsafe fn invoke_21(
     f: RvalueRef<DataMemberPointer>,
     args: LvalueRef<*mut H>,
 ) -> LvalueRef<i32> {
-    let f = (f.as_ptr() as *mut DataMemberPointer);
-    let args = (args.as_ptr() as *mut *mut H);
+    let f = f.as_ptr() as *mut DataMemberPointer;
+    let args = args.as_ptr() as *mut *mut H;
     return LvalueRef::bind(
-        ((__invoke_11(RvalueRef::bind(f), LvalueRef::bind(args))).as_ptr() as *mut i32),
+        (__invoke_11(RvalueRef::bind(f), LvalueRef::bind(args))).as_ptr() as *mut i32,
     );
 }
 pub unsafe fn invoke_22(f: RvalueRef<DataMemberPointer>, args: LvalueRef<H>) -> LvalueRef<i32> {
-    let f = (f.as_ptr() as *mut DataMemberPointer);
-    let args = (args.as_ptr() as *mut H);
+    let f = f.as_ptr() as *mut DataMemberPointer;
+    let args = args.as_ptr() as *mut H;
     return LvalueRef::bind(
-        ((__invoke_12(RvalueRef::bind(f), LvalueRef::bind(args))).as_ptr() as *mut i32),
+        (__invoke_12(RvalueRef::bind(f), LvalueRef::bind(args))).as_ptr() as *mut i32,
     );
 }
 pub unsafe fn invoke_23(f: RvalueRef<FnPtr<fn(i32) -> i32>>, args: RvalueRef<i32>) -> i32 {
-    let f = (f.as_ptr() as *mut FnPtr<fn(i32) -> i32>);
-    let args = (args.as_ptr() as *mut i32);
+    let f = f.as_ptr() as *mut FnPtr<fn(i32) -> i32>;
+    let args = args.as_ptr() as *mut i32;
     return __invoke_13(RvalueRef::bind(f), RvalueRef::bind(args));
 }
 pub unsafe fn __cpp2rust_init_globals() {}

@@ -7,10 +7,7 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 const _: () = assert!(true, "Small<int>");
-const _: () = assert!(
-    (::std::mem::size_of::<i32>() == 4_usize),
-    "sizeof(int) == 4"
-);
+const _: () = assert!(::std::mem::size_of::<i32>() == 4_usize, "sizeof(int) == 4");
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
@@ -55,15 +52,15 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     const _: () = assert!(!(false), "!Small<long>");;
-    assert!(({ is_small_0() }));
-    assert!((!({ is_small_1() })));
-    assert!((true));
-    assert!((!(false)));
-    assert!(({ has_size_2() }));
-    assert!((!({ has_size_3() })));
-    assert!((({ pick_4(1,) }) == 1));
-    assert!((({ pick_5(1_i64,) }) == 2));
-    assert!((({ pick_6(1_f32,) }) == 2));
+    assert!({ is_small_0() });
+    assert!(!({ is_small_1() }));
+    assert!(true);
+    assert!(!(false));
+    assert!({ has_size_2() });
+    assert!(!({ has_size_3() }));
+    assert!(({ pick_4(1,) }) == 1);
+    assert!(({ pick_5(1_i64,) }) == 2);
+    assert!(({ pick_6(1_f32,) }) == 2);
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

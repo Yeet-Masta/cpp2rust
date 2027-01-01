@@ -27,8 +27,8 @@ impl Counted {
     }
     pub fn constructor_2(this: Ptr<Self>, other: LvalueRef<Const<Counted>>) {
         let other = other.const_cast();
-        field!(this, x).write((field!(other, x).read() * 2));
-        field!(this, y).write((field!(other, y).read() * 2));
+        field!(this, x).write(field!(other, x).read() * 2);
+        field!(this, y).write(field!(other, y).read() * 2);
         (*copies_0.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
@@ -46,22 +46,22 @@ fn main_0() -> i32 {
         __decomp_2,
         Counted::constructor_2(LvalueRef::bind(s.as_pointer()))
     );
-    assert!((copies_0.with(|rc| *rc.borrow()) == 1));
-    assert!(({ (*__decomp_2.borrow()).x } == 2));
-    assert!(({ (*__decomp_2.borrow()).y } == 4));
+    assert!(copies_0.with(|rc| *rc.borrow()) == 1);
+    assert!({ (*__decomp_2.borrow()).x } == 2);
+    assert!({ (*__decomp_2.borrow()).y } == 4);
     let __decomp_3: Ptr<Counted> = s.as_pointer();
-    assert!((copies_0.with(|rc| *rc.borrow()) == 1));
-    assert!((field!(__decomp_3, x).read() == 1));
-    assert!((field!(__decomp_3, y).read() == 2));
+    assert!(copies_0.with(|rc| *rc.borrow()) == 1);
+    assert!(field!(__decomp_3, x).read() == 1);
+    assert!(field!(__decomp_3, y).read() == 2);
     let __decomp_4: Ptr<Counted> = s.as_pointer();
-    assert!((copies_0.with(|rc| *rc.borrow()) == 1));
-    assert!((field!(__decomp_4, x).read() == 1));
-    object!(__decomp_5, (Counted), |__decomp_5| ({
+    assert!(copies_0.with(|rc| *rc.borrow()) == 1);
+    assert!(field!(__decomp_4, x).read() == 1);
+    object!(__decomp_5, Counted, |__decomp_5| ({
         make_counted_1(__decomp_5.clone())
     }));
-    assert!((copies_0.with(|rc| *rc.borrow()) == 1));
-    assert!(({ (*__decomp_5.borrow()).x } == 5));
-    assert!(({ (*__decomp_5.borrow()).y } == 6));
+    assert!(copies_0.with(|rc| *rc.borrow()) == 1);
+    assert!({ (*__decomp_5.borrow()).x } == 5);
+    assert!({ (*__decomp_5.borrow()).y } == 6);
     return 0;
 }
 pub fn __cpp2rust_init_globals() {

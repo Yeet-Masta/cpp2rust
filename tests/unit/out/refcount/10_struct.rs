@@ -100,7 +100,7 @@ fn main_0() -> i32 {
     };
     let arr: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::<[_]>::from([3, 1, 4])));
     object!(it, Partial::constructor_2(arr.decay()));
-    if ({ { (*it.borrow()).p.clone() } } != { arr.decay() }) {
+    if { { (*it.borrow()).p.clone() } } != { arr.decay() } {
         return 1;
     }
     let mut def: Partial = <Partial>::default();

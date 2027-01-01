@@ -22,10 +22,10 @@ unsafe fn main_0() -> i32 {
         (std::mem::transmute::<usize, Option<unsafe fn(i32)>>(-1_i32 as usize));
     libc::printf(
         (c"%d %d %d %d\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-        (((a) == (std::mem::transmute::<usize, Option<unsafe fn(i32)>>(1 as usize))) as i32),
-        (((b).is_none()) as i32),
-        (((c) == (std::mem::transmute::<usize, Option<unsafe fn(i32)>>(-1_i32 as usize))) as i32),
-        (((a) == (c)) as i32),
+        ((a) == (std::mem::transmute::<usize, Option<unsafe fn(i32)>>(1 as usize))) as i32,
+        ((b).is_none()) as i32,
+        ((c) == (std::mem::transmute::<usize, Option<unsafe fn(i32)>>(-1_i32 as usize))) as i32,
+        ((a) == (c)) as i32,
     );
     return 0;
 }

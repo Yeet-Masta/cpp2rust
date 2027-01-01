@@ -18,18 +18,18 @@ fn main_0() -> i32 {
         (*p.borrow_mut()) += 1;
         (*p.borrow()).clone()
     };
-    assert!(({ (q).clone() } == { buf.decay().offset((1) as isize) }));
+    assert!({ (q).clone() } == { buf.decay().offset((1) as isize) });
     q = {
         (*p.borrow_mut()) -= 1;
         (*p.borrow()).clone()
     };
-    assert!(({ ({ (*p.borrow()).clone() } == { buf.decay() }) }));
-    assert!(({ (q).clone() } == { buf.decay() }));
+    assert!({ ({ (*p.borrow()).clone() } == { buf.decay() }) });
+    assert!({ (q).clone() } == { buf.decay() });
     (*p.borrow_mut()) += 1;
     let mut i: i32 = 0;
     q = {
         match ({ 1 }, {
-            ((p.as_pointer()).offset((i.postfix_inc()) as isize))
+            (p.as_pointer()).offset((i.postfix_inc()) as isize)
         }) {
             (__tmp_0, __tmp_1) => __tmp_1.with_mut(|__tmp_1| {
                 (*__tmp_1) = (*__tmp_1).offset(-(__tmp_0 as isize));
@@ -37,28 +37,28 @@ fn main_0() -> i32 {
             }),
         }
     };
-    assert!((i == 1));
-    assert!(({ ({ (*p.borrow()).clone() } == { buf.decay() }) }));
-    assert!(({ (q).clone() } == { buf.decay() }));
+    assert!(i == 1);
+    assert!({ ({ (*p.borrow()).clone() } == { buf.decay() }) });
+    assert!({ (q).clone() } == { buf.decay() });
     let mut out: i8 = 0_i8;
     'switch: {
         match {
-            (({
-                out = (('x' as i32) as i8);
+            ({
+                out = ('x' as i32) as i8;
                 out
-            }) as i32)
+            }) as i32
         } {
             __v if __v == ('x' as i32) => {
-                assert!((true));
+                assert!(true);
                 break 'switch;
             }
             _ => {
-                assert!((false));
+                assert!(false);
                 break 'switch;
             }
         }
     };
-    assert!(((out as i32) == ('x' as i32)));
+    assert!((out as i32) == ('x' as i32));
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

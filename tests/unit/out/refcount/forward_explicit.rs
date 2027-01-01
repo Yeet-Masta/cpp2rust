@@ -32,14 +32,14 @@ impl Tracked {
     pub fn constructor_2(this: Ptr<Self>, o: LvalueRef<Const<Tracked>>) {
         let o = o.const_cast();
         field!(this, v).write(field!(o, v).read());
-        field!(this, copies).write((field!(o, copies).read() + 1));
+        field!(this, copies).write(field!(o, copies).read() + 1);
         field!(this, moves).write(field!(o, moves).read());
     }
     pub fn constructor_3(this: Ptr<Self>, o: RvalueRef<Tracked>) {
         let o = o.as_pointer();
         field!(this, v).write(field!(o, v).read());
         field!(this, copies).write(field!(o, copies).read());
-        field!(this, moves).write((field!(o, moves).read() + 1));
+        field!(this, moves).write(field!(o, moves).read() + 1);
         field!(o, v).write(0);
     }
 }
@@ -71,59 +71,59 @@ pub fn main() {
 fn main_0() -> i32 {
     object!(a, Tracked::constructor_1(5));
     assert!(
-        ((({ chosen_overload_0(LvalueRef::bind(a.as_pointer()),) }) as i32)
-            == (Overload_kLvalueOverload as i32))
+        (({ chosen_overload_0(LvalueRef::bind(a.as_pointer()),) }) as i32)
+            == (Overload_kLvalueOverload as i32)
     );
-    assert!(({ (*a.borrow()).v } == 5));
+    assert!({ (*a.borrow()).v } == 5);
     assert!(
-        ((({ chosen_overload_1(RvalueRef::bind(a.as_pointer()),) }) as i32)
-            == (Overload_kRvalueOverload as i32))
+        (({ chosen_overload_1(RvalueRef::bind(a.as_pointer()),) }) as i32)
+            == (Overload_kRvalueOverload as i32)
     );
-    assert!(({ (*a.borrow()).v } == 5));
+    assert!({ (*a.borrow()).v } == 5);
     object!(b, Tracked::constructor_1(6));
-    object!(moved, (Tracked), |moved| {
+    object!(moved, Tracked, |moved| {
         temporary!(__tmp_0: Value<Tracked > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        ({
+        {
             temporary!(
                 __tmp_0,
                 Tracked::constructor_3(__tmp_0.as_pointer(), RvalueRef::bind(b.as_pointer()))
             );
             copy_or_move_into_param_4(moved.clone(), ParameterObject::bind(__tmp_0.as_pointer()))
-        })
+        }
     });
-    assert!(({ (*moved.borrow()).v } == 6));
-    assert!(({ (*moved.borrow()).copies } == 0));
-    assert!(({ (*moved.borrow()).moves } == 2));
-    assert!(({ (*b.borrow()).v } == 0));
+    assert!({ (*moved.borrow()).v } == 6);
+    assert!({ (*moved.borrow()).copies } == 0);
+    assert!({ (*moved.borrow()).moves } == 2);
+    assert!({ (*b.borrow()).v } == 0);
     object!(c, Tracked::constructor_1(7));
-    object!(copied, (Tracked), |copied| {
+    object!(copied, Tracked, |copied| {
         temporary!(__tmp_1: Value<Tracked > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        ({
+        {
             temporary!(
                 __tmp_1,
                 Tracked::constructor_2(__tmp_1.as_pointer(), LvalueRef::bind(c.as_pointer()))
             );
             copy_or_move_into_param_4(copied.clone(), ParameterObject::bind(__tmp_1.as_pointer()))
-        })
+        }
     });
-    assert!(({ (*copied.borrow()).v } == 7));
-    assert!(({ (*copied.borrow()).copies } == 1));
-    assert!(({ (*copied.borrow()).moves } == 1));
-    assert!(({ (*c.borrow()).v } == 7));
+    assert!({ (*copied.borrow()).v } == 7);
+    assert!({ (*copied.borrow()).copies } == 1);
+    assert!({ (*copied.borrow()).moves } == 1);
+    assert!({ (*c.borrow()).v } == 7);
     let i: Value<i32> = Rc::new(RefCell::new(8));
     assert!(
-        ((({ chosen_overload_2(LvalueRef::bind(i.as_pointer()),) }) as i32)
-            == (Overload_kIntLvalueOverload as i32))
+        (({ chosen_overload_2(LvalueRef::bind(i.as_pointer()),) }) as i32)
+            == (Overload_kIntLvalueOverload as i32)
     );
     assert!(
-        ((({ chosen_overload_3(RvalueRef::bind(i.as_pointer()),) }) as i32)
-            == (Overload_kIntRvalueOverload as i32))
+        (({ chosen_overload_3(RvalueRef::bind(i.as_pointer()),) }) as i32)
+            == (Overload_kIntRvalueOverload as i32)
     );
     assert!(
-        ((({ chosen_overload_3(RvalueRef::bind(i.as_pointer()),) }) as i32)
-            == (Overload_kIntRvalueOverload as i32))
+        (({ chosen_overload_3(RvalueRef::bind(i.as_pointer()),) }) as i32)
+            == (Overload_kIntRvalueOverload as i32)
     );
-    assert!(({ ((*i.borrow()) == 8) }));
+    assert!({ (*i.borrow()) == 8 });
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

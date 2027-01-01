@@ -18,11 +18,11 @@ pub struct S {
 impl S {
     pub fn to_i8(this: LvalueRef<Const<Self>>) -> i8 {
         let this = this.const_cast();
-        return (field!(this, v).read() as i8);
+        return field!(this, v).read() as i8;
     }
     pub fn to_u8(this: LvalueRef<Const<Self>>) -> u8 {
         let this = this.const_cast();
-        return ((field!(this, v).read() + 1) as u8);
+        return (field!(this, v).read() + 1) as u8;
     }
 }
 #[derive(TypeTraits)]
@@ -37,11 +37,11 @@ pub struct T {
 impl T {
     pub fn to_i64_1(this: LvalueRef<Const<Self>>) -> i64 {
         let this = this.const_cast();
-        return (field!(this, v).read() as i64);
+        return field!(this, v).read() as i64;
     }
     pub fn to_i64_2(this: LvalueRef<Const<Self>>) -> i64 {
         let this = this.const_cast();
-        return ((field!(this, v).read() + 1) as i64);
+        return (field!(this, v).read() + 1) as i64;
     }
 }
 pub fn main() {
@@ -50,20 +50,20 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     let s: Value<S> = Rc::new(RefCell::new(S { v: 65 }));
-    let mut a: i8 = ({ S::to_i8(LvalueRef::bind(s.as_pointer())) });
-    let mut b: u8 = ({ S::to_u8(LvalueRef::bind(s.as_pointer())) });
-    assert!(((a as i32) == (('A' as i8) as i32)));
-    assert!(((b as i32) == ((66 as u8) as i32)));
+    let mut a: i8 = { S::to_i8(LvalueRef::bind(s.as_pointer())) };
+    let mut b: u8 = { S::to_u8(LvalueRef::bind(s.as_pointer())) };
+    assert!((a as i32) == (('A' as i8) as i32));
+    assert!((b as i32) == ((66 as u8) as i32));
     assert!(
-        (((({ S::to_i8(LvalueRef::bind(s.as_pointer()),) }) as i32)
+        ((({ S::to_i8(LvalueRef::bind(s.as_pointer()),) }) as i32)
             + (({ S::to_u8(LvalueRef::bind(s.as_pointer()),) }) as i32))
-            == 131)
+            == 131
     );
     let t: Value<T> = Rc::new(RefCell::new(T { v: 3 }));
-    let mut c: i64 = ({ T::to_i64_1(LvalueRef::bind(t.as_pointer())) });
-    let mut d: i64 = ({ T::to_i64_2(LvalueRef::bind(t.as_pointer())) });
-    assert!((c == 3_i64));
-    assert!((d == 4_i64));
+    let mut c: i64 = { T::to_i64_1(LvalueRef::bind(t.as_pointer())) };
+    let mut d: i64 = { T::to_i64_2(LvalueRef::bind(t.as_pointer())) };
+    assert!(c == 3_i64);
+    assert!(d == 4_i64);
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

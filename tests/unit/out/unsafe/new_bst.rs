@@ -22,22 +22,22 @@ pub unsafe fn find_0(mut node: *mut node_t, mut value: i32) -> *mut node_t {
         return find_0((*node).left, value);
     } else if ((value) > ((*node).value)) && (!(((*node).right).is_null())) {
         return find_0((*node).right, value);
-    } else if ((value) == ((*node).value)) {
+    } else if (value) == ((*node).value) {
         return node;
     }
     return std::ptr::null_mut();
 }
 pub unsafe fn insert_1(mut node: *mut node_t, mut value: i32) -> *mut node_t {
     if (node).is_null() {
-        return (Box::leak(Box::new(node_t {
+        return Box::leak(Box::new(node_t {
             left: std::ptr::null_mut(),
             right: std::ptr::null_mut(),
             value: value,
-        })) as *mut node_t);
+        })) as *mut node_t;
     }
-    if ((value) < ((*node).value)) {
+    if (value) < ((*node).value) {
         (*node).left = insert_1((*node).left, value);
-    } else if ((value) > ((*node).value)) {
+    } else if (value) > ((*node).value) {
         (*node).right = insert_1((*node).right, value);
     }
     return node;
@@ -63,11 +63,11 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut root: *mut node_t = (Box::leak(Box::new(node_t {
+    let mut root: *mut node_t = Box::leak(Box::new(node_t {
         left: std::ptr::null_mut(),
         right: std::ptr::null_mut(),
         value: 0,
-    })) as *mut node_t);
+    })) as *mut node_t;
     root = insert_1(root, 1);
     root = insert_1(root, 2);
     root = insert_1(root, 3);
@@ -79,7 +79,7 @@ unsafe fn main_0() -> i32 {
         && (((*find_0(root, 4)).value) == (4))
         && ((find_0(root, 5)).is_null());
     del_2(root);
-    assert!((out));
+    assert!(out);
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

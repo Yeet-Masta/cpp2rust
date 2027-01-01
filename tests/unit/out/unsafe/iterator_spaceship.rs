@@ -14,10 +14,10 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    object!(v, (CxxVector<i32>), |v| Constructor::construct(
-        (v),
+    object!(v, CxxVector<i32>, |v| Constructor::construct(
+        v,
         (
-            (&mut (CxxInitializerList::new((&mut ([5, 3, 1, 4,]) as *const i32), 4)))
+            (&mut (CxxInitializerList::new(&mut ([5, 3, 1, 4,]) as *const i32, 4)))
                 .bind_parameter_object(),
         )
     ));
@@ -25,12 +25,14 @@ unsafe fn main_0() -> i32 {
     let mut b: RandomAccessIterator<i32> = (v).end();
     libc::printf(
         c"%d %d\n".as_ptr() as *const libc::c_char,
-        ((libcc2rs::is_lt(
-            (__normal_iterator_operator_Spaceship_0(LvalueRef::bind(&a), LvalueRef::bind(&b))),
-        )) as i32),
-        ((libcc2rs::is_gt(
-            (__normal_iterator_operator_Spaceship_0(LvalueRef::bind(&b), LvalueRef::bind(&a))),
-        )) as i32),
+        (libcc2rs::is_lt(__normal_iterator_operator_Spaceship_0(
+            LvalueRef::bind(&a),
+            LvalueRef::bind(&b),
+        ))) as i32,
+        (libcc2rs::is_gt(__normal_iterator_operator_Spaceship_0(
+            LvalueRef::bind(&b),
+            LvalueRef::bind(&a),
+        ))) as i32,
     );
     0
 }
@@ -38,8 +40,8 @@ pub unsafe fn __normal_iterator_operator_Spaceship_0(
     a: LvalueRef<Const<RandomAccessIterator<i32>>>,
     b: LvalueRef<Const<RandomAccessIterator<i32>>>,
 ) -> libcc2rs::StrongOrdering {
-    let a = (a.as_ptr() as *const RandomAccessIterator<i32>);
-    let b = (b.as_ptr() as *const RandomAccessIterator<i32>);
+    let a = a.as_ptr() as *const RandomAccessIterator<i32>;
+    let b = b.as_ptr() as *const RandomAccessIterator<i32>;
     return libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(
         &({
             let mut __r: isize = 0;

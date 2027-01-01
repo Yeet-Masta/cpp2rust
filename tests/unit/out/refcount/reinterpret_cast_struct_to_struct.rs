@@ -38,10 +38,10 @@ fn main_0() -> i32 {
         y: 20_u32,
     }));
     let mut pair: Ptr<Pair> = (pt.as_pointer()).reinterpret_cast::<Pair>();
-    assert!((field!(pair, first).read() == 10_u32));
-    assert!((field!(pair, second).read() == 20_u32));
+    assert!(field!(pair, first).read() == 10_u32);
+    assert!(field!(pair, second).read() == 20_u32);
     field!(pair, first).write(42_u32);
-    assert!(({ (*pt.borrow()).x } == 42_u32));
+    assert!({ (*pt.borrow()).x } == 42_u32);
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

@@ -9,19 +9,17 @@ use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 pub unsafe fn _mm_malloc_0(mut size: usize, mut align: usize) -> *mut ::libc::c_void {
     let mut result: *mut ::libc::c_void = std::ptr::null_mut();
-    if ((align) < (::std::mem::size_of::<*mut ::libc::c_void>())) {
+    if (align) < (::std::mem::size_of::<*mut ::libc::c_void>()) {
         align = ::std::mem::size_of::<*mut ::libc::c_void>();
     }
-    return if (libc::posix_memalign((&mut result as *mut *mut ::libc::c_void), (align), (size))
-        != 0)
-    {
+    return if libc::posix_memalign(&mut result as *mut *mut ::libc::c_void, align, size) != 0 {
         std::ptr::null_mut()
     } else {
         result
     };
 }
 pub unsafe fn _mm_free_1(mut p: *mut ::libc::c_void) {
-    c_free((p));
+    c_free(p);
 }
 pub unsafe fn _mm_loadu_si128_2(
     mut p: *const ::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>,
@@ -30,14 +28,14 @@ pub unsafe fn _mm_loadu_si128_2(
         <::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>>::default();
     {
         let mut __tmp_0 = {
-            ((&mut result as *mut ::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>)
-                as *mut ::libc::c_void)
+            (&mut result as *mut ::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>)
+                as *mut ::libc::c_void
         };
-        let mut __tmp_1 = { (p as *const ::libc::c_void) };
+        let mut __tmp_1 = { p as *const ::libc::c_void };
         if (::std::mem::size_of::<::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>>()) != 0 {
             ::std::ptr::copy_nonoverlapping(
-                (__tmp_1),
-                (__tmp_0),
+                __tmp_1,
+                __tmp_0,
                 (::std::mem::size_of::<::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>>()),
             )
         }
@@ -50,15 +48,15 @@ pub unsafe fn _mm_storeu_si128_3(
     mut value: ::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>,
 ) {
     {
-        let mut __tmp_2 = { (p as *mut ::libc::c_void) };
+        let mut __tmp_2 = { p as *mut ::libc::c_void };
         let mut __tmp_3 = {
-            ((&mut value as *mut ::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>)
-                as *const ::libc::c_void)
+            (&mut value as *mut ::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>)
+                as *const ::libc::c_void
         };
         if (::std::mem::size_of::<::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>>()) != 0 {
             ::std::ptr::copy_nonoverlapping(
-                (__tmp_3),
-                (__tmp_2),
+                __tmp_3,
+                __tmp_2,
                 (::std::mem::size_of::<::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>>()),
             )
         }
@@ -72,14 +70,14 @@ pub unsafe fn _mm_loadu_ps_4(
         <::libcc2rs::Vector<[f32; 4], ::libcc2rs::Align16>>::default();
     {
         let mut __tmp_4 = {
-            ((&mut result as *mut ::libcc2rs::Vector<[f32; 4], ::libcc2rs::Align16>)
-                as *mut ::libc::c_void)
+            (&mut result as *mut ::libcc2rs::Vector<[f32; 4], ::libcc2rs::Align16>)
+                as *mut ::libc::c_void
         };
-        let mut __tmp_5 = { (p as *const ::libc::c_void) };
+        let mut __tmp_5 = { p as *const ::libc::c_void };
         if (::std::mem::size_of::<::libcc2rs::Vector<[f32; 4], ::libcc2rs::Align16>>()) != 0 {
             ::std::ptr::copy_nonoverlapping(
-                (__tmp_5),
-                (__tmp_4),
+                __tmp_5,
+                __tmp_4,
                 (::std::mem::size_of::<::libcc2rs::Vector<[f32; 4], ::libcc2rs::Align16>>()),
             )
         }
@@ -95,15 +93,15 @@ pub unsafe fn _mm256_storeu_pd_6(
     mut value: ::libcc2rs::Vector<[f64; 4], ::libcc2rs::Align32>,
 ) {
     {
-        let mut __tmp_6 = { (p as *mut ::libc::c_void) };
+        let mut __tmp_6 = { p as *mut ::libc::c_void };
         let mut __tmp_7 = {
-            ((&mut value as *mut ::libcc2rs::Vector<[f64; 4], ::libcc2rs::Align32>)
-                as *const ::libc::c_void)
+            (&mut value as *mut ::libcc2rs::Vector<[f64; 4], ::libcc2rs::Align32>)
+                as *const ::libc::c_void
         };
         if (::std::mem::size_of::<::libcc2rs::Vector<[f64; 4], ::libcc2rs::Align32>>()) != 0 {
             ::std::ptr::copy_nonoverlapping(
-                (__tmp_7),
-                (__tmp_6),
+                __tmp_7,
+                __tmp_6,
                 (::std::mem::size_of::<::libcc2rs::Vector<[f64; 4], ::libcc2rs::Align32>>()),
             )
         }
@@ -115,15 +113,15 @@ pub unsafe fn _mm256_store_ps_7(
     mut value: ::libcc2rs::Vector<[f32; 8], ::libcc2rs::Align32>,
 ) {
     {
-        let mut __tmp_8 = { (p as *mut ::libc::c_void) };
+        let mut __tmp_8 = { p as *mut ::libc::c_void };
         let mut __tmp_9 = {
-            ((&mut value as *mut ::libcc2rs::Vector<[f32; 8], ::libcc2rs::Align32>)
-                as *const ::libc::c_void)
+            (&mut value as *mut ::libcc2rs::Vector<[f32; 8], ::libcc2rs::Align32>)
+                as *const ::libc::c_void
         };
         if (::std::mem::size_of::<::libcc2rs::Vector<[f32; 8], ::libcc2rs::Align32>>()) != 0 {
             ::std::ptr::copy_nonoverlapping(
-                (__tmp_9),
-                (__tmp_8),
+                __tmp_9,
+                __tmp_8,
                 (::std::mem::size_of::<::libcc2rs::Vector<[f32; 8], ::libcc2rs::Align32>>()),
             )
         }
@@ -135,15 +133,15 @@ pub unsafe fn _mm256_storeu_si256_8(
     mut value: ::libcc2rs::Vector<[i64; 4], ::libcc2rs::Align32>,
 ) {
     {
-        let mut __tmp_10 = { (p as *mut ::libc::c_void) };
+        let mut __tmp_10 = { p as *mut ::libc::c_void };
         let mut __tmp_11 = {
-            ((&mut value as *mut ::libcc2rs::Vector<[i64; 4], ::libcc2rs::Align32>)
-                as *const ::libc::c_void)
+            (&mut value as *mut ::libcc2rs::Vector<[i64; 4], ::libcc2rs::Align32>)
+                as *const ::libc::c_void
         };
         if (::std::mem::size_of::<::libcc2rs::Vector<[i64; 4], ::libcc2rs::Align32>>()) != 0 {
             ::std::ptr::copy_nonoverlapping(
-                (__tmp_11),
-                (__tmp_10),
+                __tmp_11,
+                __tmp_10,
                 (::std::mem::size_of::<::libcc2rs::Vector<[i64; 4], ::libcc2rs::Align32>>()),
             )
         }
@@ -162,9 +160,9 @@ pub unsafe fn _mm256_maskstore_ps_9(
     >((mask).clone());
     {
         let mut i: i32 = 0;
-        'loop_: while ((i) < (8)) {
+        'loop_: while (i) < (8) {
             'for_body: {
-                if ((used.lanes[(i) as usize]) < (0)) {
+                if (used.lanes[(i) as usize]) < (0) {
                     (*p.offset((i) as isize)) = lanes.lanes[(i) as usize];
                 }
             }
@@ -185,21 +183,21 @@ pub unsafe fn _mm_i32gather_epi32_10(
     >((index).clone());
     {
         let mut i: i32 = 0;
-        'loop_: while ((i) < (4)) {
+        'loop_: while (i) < (4) {
             'for_body: {
                 let mut value: i32 = 0_i32;
                 {
-                    let mut __tmp_12 = { ((&mut value as *mut i32) as *mut ::libc::c_void) };
+                    let mut __tmp_12 = { (&mut value as *mut i32) as *mut ::libc::c_void };
                     let mut __tmp_13 = {
-                        ((p as *const libc::c_char).offset(
+                        (p as *const libc::c_char).offset(
                             ((indices.lanes[(i) as usize] as i64) * (scale as i64)) as isize,
-                        ) as *const ::libc::c_void)
+                        ) as *const ::libc::c_void
                     };
                     if (::std::mem::size_of::<i32>()) != 0 {
                         ::std::ptr::copy_nonoverlapping(
-                            (__tmp_13),
-                            (__tmp_12),
-                            (::std::mem::size_of::<i32>()),
+                            __tmp_13,
+                            __tmp_12,
+                            ::std::mem::size_of::<i32>(),
                         )
                     }
                     (__tmp_12)
@@ -215,15 +213,15 @@ pub unsafe fn _mm_i32gather_epi32_10(
     >((result).clone());
 }
 pub unsafe fn _mulx_u64_11(mut a: u64, mut b: u64, mut high: *mut u64) -> u64 {
-    let mut product: u128 = (a as u128).wrapping_mul((b as u128));
-    (*high) = (((product) >> (64)) as u64);
-    return (product as u64);
+    let mut product: u128 = (a as u128).wrapping_mul(b as u128);
+    (*high) = ((product) >> (64)) as u64;
+    return product as u64;
 }
 pub unsafe fn _addcarry_u32_12(mut carry: u8, mut a: u32, mut b: u32, mut result: *mut u32) -> u8 {
-    let mut sum: u64 = ((a as u64).wrapping_add((b as u64)))
-        .wrapping_add(((((carry as i32) != (0)) as i32) as u64));
-    (*result) = (sum as u32);
-    return (((sum) >> (32)) as u8);
+    let mut sum: u64 =
+        ((a as u64).wrapping_add(b as u64)).wrapping_add((((carry as i32) != (0)) as i32) as u64);
+    (*result) = sum as u32;
+    return ((sum) >> (32)) as u8;
 }
 pub unsafe fn show_13(
     mut name: *const libc::c_char,
@@ -236,18 +234,18 @@ pub unsafe fn show_13(
     );
     libc::printf(
         (c"%s: %d %d %d %d\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-        (name),
-        (a[(0) as usize]),
-        (a[(1) as usize]),
-        (a[(2) as usize]),
-        (a[(3) as usize]),
+        name,
+        a[(0) as usize],
+        a[(1) as usize],
+        a[(2) as usize],
+        a[(3) as usize],
     );
 }
 pub unsafe fn dot_14(mut a: *const f32, mut b: *const f32, mut n: usize) -> f32 {
     let mut sum: ::libcc2rs::Vector<[f32; 4], ::libcc2rs::Align16> =
         ::libcc2rs::Vector::from(::libcc2rs::simd!(_mm_setzero_ps()));
     let mut i: usize = 0_usize;
-    'loop_: while (((i).wrapping_add(4_usize)) <= (n)) {
+    'loop_: while ((i).wrapping_add(4_usize)) <= (n) {
         'for_body: {
             sum = ::libcc2rs::Vector::from(::libcc2rs::simd!(_mm_add_ps(
                 ((sum).clone()).into(),
@@ -278,10 +276,10 @@ pub unsafe fn dot_14(mut a: *const f32, mut b: *const f32, mut n: usize) -> f32 
         ))))
         .into()
     )));
-    let mut result: f32 = (::libcc2rs::simd!(_mm_cvtss_f32(((sum).clone()).into())) as f32);
-    'loop_: while ((i) < (n)) {
+    let mut result: f32 = ::libcc2rs::simd!(_mm_cvtss_f32(((sum).clone()).into())) as f32;
+    'loop_: while (i) < (n) {
         'for_body: {
-            result += ((*a.offset((i) as isize)) * (*b.offset((i) as isize)));
+            result += (*a.offset((i) as isize)) * (*b.offset((i) as isize));
         }
         i.prefix_inc();
     }
@@ -295,15 +293,15 @@ pub unsafe fn length_15(mut s: *const libc::c_char) -> usize {
                 ((s.offset((n) as isize))
                     as *const ::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>),
             );
-            let mut mask: i32 = (::libcc2rs::simd!(_mm_movemask_epi8(
+            let mut mask: i32 = ::libcc2rs::simd!(_mm_movemask_epi8(
                 (::libcc2rs::Vector::from(::libcc2rs::simd!(_mm_cmpeq_epi8(
                     ((chunk).clone()).into(),
                     (::libcc2rs::Vector::from(::libcc2rs::simd!(_mm_setzero_si128()))).into()
                 ))))
                 .into()
-            )) as i32);
-            if (mask != 0) {
-                return (n).wrapping_add((((mask as u32).trailing_zeros() as i32) as usize));
+            )) as i32;
+            if mask != 0 {
+                return (n).wrapping_add(((mask as u32).trailing_zeros() as i32) as usize);
             }
         }
         n = (n).wrapping_add(16_usize);
@@ -321,11 +319,11 @@ unsafe fn main_0() -> i32 {
     let mut b: [f32; 10] = [0_f32; 10];
     {
         let mut i: i32 = 0;
-        'loop_: while ((i) < (10)) {
+        'loop_: while (i) < (10) {
             'for_body: {
                 {
-                    a[(i) as usize] = (i as f32);
-                    b[(i) as usize] = (((10) - (i)) as f32)
+                    a[(i) as usize] = i as f32;
+                    b[(i) as usize] = ((10) - (i)) as f32
                 };
             }
             i.prefix_inc();
@@ -333,16 +331,16 @@ unsafe fn main_0() -> i32 {
     }
     libc::printf(
         (c"%g\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-        (dot_14(
+        dot_14(
             (a.as_mut_ptr()).cast_const(),
             (b.as_mut_ptr()).cast_const(),
             10_usize,
-        ) as f64),
+        ) as f64,
     );
     let mut text : [ libc::c_char ; 64] = std::mem::transmute(*b"how long is this text?\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0") ;
     libc::printf(
         (c"%zu\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-        (length_15((text.as_mut_ptr()).cast_const())),
+        length_15((text.as_mut_ptr()).cast_const()),
     );
     let mut v: ::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16> =
         ::libcc2rs::Vector::from(::libcc2rs::simd!(_mm_set_epi32(4, 3, 2, 1)));
@@ -408,8 +406,8 @@ unsafe fn main_0() -> i32 {
     );
     libc::printf(
         (c"%d %d\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-        (::libcc2rs::simd!(_mm_extract_epi32(((v).clone()).into(), 2)) as i32),
-        (::libcc2rs::simd!(_mm_cvtsi128_si32(((v).clone()).into())) as i32),
+        ::libcc2rs::simd!(_mm_extract_epi32(((v).clone()).into(), 2)) as i32,
+        ::libcc2rs::simd!(_mm_cvtsi128_si32(((v).clone()).into())) as i32,
     );
     let mut w: ::libcc2rs::Vector<[i64; 4], ::libcc2rs::Align32> =
         ::libcc2rs::Vector::from(::libcc2rs::simd!(_mm256_setr_epi32(1, 2, 3, 4, 5, 6, 7, 8)));
@@ -429,17 +427,17 @@ unsafe fn main_0() -> i32 {
     );
     {
         let mut i: i32 = 0;
-        'loop_: while ((i) < (8)) {
+        'loop_: while (i) < (8) {
             'for_body: {
                 libc::printf(
                     (c"%d ".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-                    (out[(i) as usize]),
+                    out[(i) as usize],
                 );
             }
             i.prefix_inc();
         }
     }
-    libc::puts(((c"".as_ptr().cast_mut()).cast_const()));
+    libc::puts((c"".as_ptr().cast_mut()).cast_const());
     let mut d: ::libcc2rs::Vector<[f64; 4], ::libcc2rs::Align32> =
         ::libcc2rs::Vector::from(::libcc2rs::simd!(_mm256_fmadd_pd(
             (::libcc2rs::Vector::from(::libcc2rs::simd!(_mm256_set1_pd((2_f64) as _)))).into(),
@@ -456,17 +454,17 @@ unsafe fn main_0() -> i32 {
     _mm256_storeu_pd_6(r.as_mut_ptr(), d);
     libc::printf(
         (c"%g %g %g %g\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-        (r[(0) as usize]),
-        (r[(1) as usize]),
-        (r[(2) as usize]),
-        (r[(3) as usize]),
+        r[(0) as usize],
+        r[(1) as usize],
+        r[(2) as usize],
+        r[(3) as usize],
     );
     let mut table: [i32; 16] = [0_i32; 16];
     {
         let mut i: i32 = 0;
-        'loop_: while ((i) < (16)) {
+        'loop_: while (i) < (16) {
             'for_body: {
-                table[(i) as usize] = ((i) * (100));
+                table[(i) as usize] = (i) * (100);
             }
             i.prefix_inc();
         }
@@ -486,41 +484,41 @@ unsafe fn main_0() -> i32 {
         )));
     libc::printf(
         (c"%g %g %d\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-        (p.lanes[(0) as usize]),
-        (::libcc2rs::simd!(_mm_cvtsd_f64(
+        p.lanes[(0) as usize],
+        ::libcc2rs::simd!(_mm_cvtsd_f64(
             (::libcc2rs::Vector::from(::libcc2rs::simd!(_mm_unpackhi_pd(
                 ((p).clone()).into(),
                 ((p).clone()).into()
             ))))
             .into()
-        )) as f64),
-        (::libcc2rs::simd!(_mm_movemask_pd(
+        )) as f64,
+        ::libcc2rs::simd!(_mm_movemask_pd(
             (::libcc2rs::Vector::from(::libcc2rs::simd!(_mm_cmplt_pd(
                 ((p).clone()).into(),
                 (::libcc2rs::Vector::from(::libcc2rs::simd!(_mm_set1_pd((3.5_f64) as _)))).into()
             ))))
             .into()
-        )) as i32),
+        )) as i32,
     );
     libc::printf(
         (c"%u %d %llu\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-        (::libcc2rs::simd!(_mm_crc32_u8(0, 65)) as u32),
-        (_mm_popcnt_u32_5(255_u32)),
-        (::libcc2rs::simd!(_pext_u64(61680, 65280)) as u64),
+        ::libcc2rs::simd!(_mm_crc32_u8(0, 65)) as u32,
+        _mm_popcnt_u32_5(255_u32),
+        ::libcc2rs::simd!(_pext_u64(61680, 65280)) as u64,
     );
     let mut high: u64 = 0_u64;
-    let mut low: u64 = _mulx_u64_11(((1_u64) << (63)), 6_u64, (&mut high as *mut u64));
+    let mut low: u64 = _mulx_u64_11((1_u64) << (63), 6_u64, &mut high as *mut u64);
     libc::printf(
         (c"%llu %llu\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-        (high),
-        (low),
+        high,
+        low,
     );
     let mut sum: u32 = 0_u32;
-    let mut carry: u8 = _addcarry_u32_12(1_u8, 4294967295_u32, 1_u32, (&mut sum as *mut u32));
+    let mut carry: u8 = _addcarry_u32_12(1_u8, 4294967295_u32, 1_u32, &mut sum as *mut u32);
     libc::printf(
         (c"%u %d\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-        (sum),
-        (carry as i32),
+        sum,
+        carry as i32,
     );
     let mut key: ::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16> =
         ::libcc2rs::Vector::from(::libcc2rs::simd!(_mm_aesenc_si128(
@@ -536,7 +534,7 @@ unsafe fn main_0() -> i32 {
             8
         ))),
     );
-    let mut m: *mut f32 = (_mm_malloc_0(64_usize, 32_usize) as *mut f32);
+    let mut m: *mut f32 = _mm_malloc_0(64_usize, 32_usize) as *mut f32;
     _mm256_store_ps_7(
         m,
         ::libcc2rs::Vector::from(::libcc2rs::simd!(_mm256_set1_ps((1.5_f32) as _))),
@@ -550,18 +548,18 @@ unsafe fn main_0() -> i32 {
     );
     libc::printf(
         (c"%g %g %g\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-        ((*m.offset((0) as isize)) as f64),
-        ((*m.offset((1) as isize)) as f64),
-        ((*m.offset((7) as isize)) as f64),
+        (*m.offset((0) as isize)) as f64,
+        (*m.offset((1) as isize)) as f64,
+        (*m.offset((7) as isize)) as f64,
     );
-    _mm_free_1((m as *mut ::libc::c_void));
+    _mm_free_1(m as *mut ::libc::c_void);
     libc::printf(
         (c"%d\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-        (((((::std::arch::is_x86_feature_detected!("sse2")) as bool) as i32) != (0)) as i32),
+        ((((::std::arch::is_x86_feature_detected!("sse2")) as bool) as i32) != (0)) as i32,
     );
     {
         {
-            let _ = ((text).as_mut_ptr() as *const ::libc::c_void);
+            let _ = (text).as_mut_ptr() as *const ::libc::c_void;
         }
     };
     ::libcc2rs::simd!(_mm_pause());
@@ -628,9 +626,9 @@ unsafe fn main_0() -> i32 {
     }
     libc::printf(
         (c"%g %g %g\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-        (r0.lanes[(1) as usize] as f64),
-        (r1.lanes[(0) as usize] as f64),
-        (r3.lanes[(3) as usize] as f64),
+        r0.lanes[(1) as usize] as f64,
+        r1.lanes[(0) as usize] as f64,
+        r3.lanes[(3) as usize] as f64,
     );
     return 0;
 }

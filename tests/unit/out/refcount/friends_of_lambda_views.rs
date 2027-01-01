@@ -12,7 +12,7 @@ pub fn operator_eq_0(
 ) -> bool {
     let x = x.const_cast();
     let y = y.const_cast();
-    return ({ field!(x, cur).read() } == { field!(y, cur).read() });
+    return { field!(x, cur).read() } == { field!(y, cur).read() };
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -70,7 +70,7 @@ pub fn operator_eq_1(
 ) -> bool {
     let x = x.const_cast();
     let y = y.const_cast();
-    return ({ field!(x, cur).read() } == { field!(y, cur).read() });
+    return { field!(x, cur).read() } == { field!(y, cur).read() };
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -130,14 +130,14 @@ fn main_0() -> i32 {
     let l1: Value<FnPtr<fn(i32) -> i32>> = Rc::new(RefCell::new(FnPtr::<fn(i32) -> i32>::new(
         |mut x: i32| -> i32 {
             {
-                return (x % 2);
+                return x % 2;
             }
         },
     )));
     let l2: Value<FnPtr<fn(i32) -> i32>> = Rc::new(RefCell::new(FnPtr::<fn(i32) -> i32>::new(
         |mut x: i32| -> i32 {
             {
-                return (x % 2);
+                return x % 2;
             }
         },
     )));
@@ -158,54 +158,46 @@ fn main_0() -> i32 {
         temporary!(__tmp_3: Value<View__lambda_at_friends_of_lambda_views_cpp_18_13___It > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         printf!(
             b"%d %d\n",
-            (({
+            ({
                 temporary!(
-                    __tmp_0 = Rc::new(RefCell::new(
-                        ({
-                            View__lambda_at_friends_of_lambda_views_cpp_17_13__::begin(
-                                LvalueRef::bind(a.as_pointer()),
-                            )
-                        })
-                    ))
+                    __tmp_0 = Rc::new(RefCell::new({
+                        View__lambda_at_friends_of_lambda_views_cpp_17_13__::begin(LvalueRef::bind(
+                            a.as_pointer(),
+                        ))
+                    }))
                 );
                 temporary!(
-                    __tmp_1 = Rc::new(RefCell::new(
-                        ({
-                            View__lambda_at_friends_of_lambda_views_cpp_17_13__::end(
-                                LvalueRef::bind(a.as_pointer()),
-                            )
-                        })
-                    ))
+                    __tmp_1 = Rc::new(RefCell::new({
+                        View__lambda_at_friends_of_lambda_views_cpp_17_13__::end(LvalueRef::bind(
+                            a.as_pointer(),
+                        ))
+                    }))
                 );
                 operator_eq_0(
                     LvalueRef::bind(__tmp_0.as_pointer()),
                     LvalueRef::bind(__tmp_1.as_pointer()),
                 )
-            }) as i32),
-            (({
+            }) as i32,
+            ({
                 temporary!(
-                    __tmp_2 = Rc::new(RefCell::new(
-                        ({
-                            View__lambda_at_friends_of_lambda_views_cpp_18_13__::begin(
-                                LvalueRef::bind(b.as_pointer()),
-                            )
-                        })
-                    ))
+                    __tmp_2 = Rc::new(RefCell::new({
+                        View__lambda_at_friends_of_lambda_views_cpp_18_13__::begin(LvalueRef::bind(
+                            b.as_pointer(),
+                        ))
+                    }))
                 );
                 temporary!(
-                    __tmp_3 = Rc::new(RefCell::new(
-                        ({
-                            View__lambda_at_friends_of_lambda_views_cpp_18_13__::end(
-                                LvalueRef::bind(b.as_pointer()),
-                            )
-                        })
-                    ))
+                    __tmp_3 = Rc::new(RefCell::new({
+                        View__lambda_at_friends_of_lambda_views_cpp_18_13__::end(LvalueRef::bind(
+                            b.as_pointer(),
+                        ))
+                    }))
                 );
                 operator_eq_1(
                     LvalueRef::bind(__tmp_2.as_pointer()),
                     LvalueRef::bind(__tmp_3.as_pointer()),
                 )
-            }) as i32)
+            }) as i32
         )
     };
     0

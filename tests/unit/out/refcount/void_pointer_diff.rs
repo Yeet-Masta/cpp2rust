@@ -15,9 +15,9 @@ fn main_0() -> i32 {
     let mut p: AnyPtr = (a.decay().offset(1)).to_any();
     let mut q: AnyPtr = (a.decay().offset(3)).to_any();
     let mut r: AnyPtr = (q).clone();
-    assert!((((p).clone() - (q).clone()) as i64 == (-8_i32 as i64)));
-    assert!((((r).clone() - (p).clone()) as i64 == 8_i64));
-    assert!((((p).clone() - (p).clone()) as i64 == 0_i64));
+    assert!(((p).clone() - (q).clone()) as i64 == (-8_i32 as i64));
+    assert!(((r).clone() - (p).clone()) as i64 == 8_i64);
+    assert!(((p).clone() - (p).clone()) as i64 == 0_i64);
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

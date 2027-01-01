@@ -68,7 +68,7 @@ pub fn used_1(mut x: B) -> i32 {
     return x.v;
 }
 pub fn scaled_2(mut x: A, mut n: i32) -> i32 {
-    return (x.v * n);
+    return x.v * n;
 }
 pub fn always_given_3(mut x: NoDefault) -> i32 {
     return x.v;
@@ -88,7 +88,7 @@ impl S_NoDefault_ {
     }
     pub fn get(this: LvalueRef<Const<Self>>, mut t: NoDefault) -> i32 {
         let this = this.const_cast();
-        return (field!(this, v).read() + t.v);
+        return field!(this, v).read() + t.v;
     }
 }
 pub fn main() {
@@ -96,31 +96,31 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    assert!((({ used_0(<A>::default(),) }) == 1));
+    assert!(({ used_0(<A>::default(),) }) == 1);
     assert!(
-        (({
+        ({
             used_0({
                 let __v: Value<A> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
                 A::constructor_2(__v.as_pointer(), 5);
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             })
-        }) == 5)
+        }) == 5
     );
-    assert!((({ used_1(<B>::default(),) }) == 2));
+    assert!(({ used_1(<B>::default(),) }) == 2);
     assert!(
-        (({
+        ({
             scaled_2(
                 {
                     let __v: Value<A> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
                     A::constructor_2(__v.as_pointer(), 3);
                     Rc::try_unwrap(__v).ok().unwrap().into_inner()
                 },
-                (4usize as i32),
+                4usize as i32,
             )
-        }) == (3 * (4usize as i32)))
+        }) == (3 * (4usize as i32))
     );
     assert!(
-        (({
+        ({
             scaled_2(
                 {
                     let __v: Value<A> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
@@ -129,26 +129,26 @@ fn main_0() -> i32 {
                 },
                 2,
             )
-        }) == 6)
+        }) == 6
     );
     assert!(
-        (({
+        ({
             always_given_3({
                 let __v: Value<NoDefault> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
                 NoDefault::constructor_1(__v.as_pointer(), 3);
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             })
-        }) == 3)
+        }) == 3
     );
     object!(s, S_NoDefault_::constructor_1(1));
     assert!(
-        (({
+        ({
             S_NoDefault_::get(LvalueRef::bind(s.as_pointer()), {
                 let __v: Value<NoDefault> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
                 NoDefault::constructor_1(__v.as_pointer(), 4);
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             })
-        }) == 5)
+        }) == 5
     );
     return 0;
 }

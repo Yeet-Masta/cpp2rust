@@ -23,8 +23,8 @@ unsafe fn main_0() -> i32 {
             (&mut __begin1).bind_lvalue(),
             (&mut __end1).bind_lvalue_const(),
         ) {
-            let mut c: u8 = (*__begin1);
-            libc::printf(c"%x ".as_ptr() as *const libc::c_char, (c as u32));
+            let mut c: u8 = *__begin1;
+            libc::printf(c"%x ".as_ptr() as *const libc::c_char, c as u32);
         }
     }
     {
@@ -34,8 +34,8 @@ unsafe fn main_0() -> i32 {
             (&mut __begin1).bind_lvalue(),
             (&mut __end1).bind_lvalue_const(),
         ) {
-            let mut c: libc::c_char = (*__begin1);
-            libc::printf(c"%d ".as_ptr() as *const libc::c_char, (c as i32));
+            let mut c: libc::c_char = *__begin1;
+            libc::printf(c"%d ".as_ptr() as *const libc::c_char, c as i32);
         }
     }
     {
@@ -47,15 +47,15 @@ unsafe fn main_0() -> i32 {
             (&mut __begin1).bind_lvalue(),
             (&mut __end1).bind_lvalue_const(),
         ) {
-            let mut c: u16 = (*__begin1);
-            libc::printf(c"%d ".as_ptr() as *const libc::c_char, (c as i32));
+            let mut c: u16 = *__begin1;
+            libc::printf(c"%d ".as_ptr() as *const libc::c_char, c as i32);
         }
     }
     let r: *const [u8; 3] = &[120 as u8, 121 as u8, 0 as u8];
     libc::printf(
         c"%zu %x\n".as_ptr() as *const libc::c_char,
-        (::std::mem::size_of::<[u8; 3]>()),
-        ((*r)[(1) as usize] as u32),
+        ::std::mem::size_of::<[u8; 3]>(),
+        (*r)[(1) as usize] as u32,
     );
     {
         let mut __begin1: *const i32 = [113 as i32, 0 as i32].as_ptr();
@@ -64,8 +64,8 @@ unsafe fn main_0() -> i32 {
             (&mut __begin1).bind_lvalue(),
             (&mut __end1).bind_lvalue_const(),
         ) {
-            let mut c: i32 = (*__begin1);
-            libc::printf(c"%d\n".as_ptr() as *const libc::c_char, (c));
+            let mut c: i32 = *__begin1;
+            libc::printf(c"%d\n".as_ptr() as *const libc::c_char, c);
         }
     }
     0

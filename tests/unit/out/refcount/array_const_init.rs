@@ -47,28 +47,28 @@ thread_local!(
     pub static counter_3: Value<i32> = Rc::new(RefCell::new(0));
 );
 pub fn next_counter_4() -> i32 {
-    return (*(*counter_3.with(Value::clone).borrow_mut()).prefix_inc());
+    return *(*counter_3.with(Value::clone).borrow_mut()).prefix_inc();
 }
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    assert!(({ (*s_0.with(Value::clone).borrow()).head } == 5));
+    assert!({ (*s_0.with(Value::clone).borrow()).head } == 5);
     {
         let mut i: i32 = 0;
-        'loop_: while (i < 3) {
+        'loop_: while i < 3 {
             'for_body: {
-                assert!(((array_elem!(s_0.with(|v| v.as_pointer()), tail, i).read()) == 0));
+                assert!((array_elem!(s_0.with(|v| v.as_pointer()), tail, i).read()) == 0);
             }
             i.postfix_inc();
         }
     }
     {
         let mut i: i32 = 0;
-        'loop_: while (i < 4) {
+        'loop_: while i < 4 {
             'for_body: {
-                assert!((((array_elem!(s_0.with(|v| v.as_pointer()), buf, i).read()) as i32) == 0));
+                assert!(((array_elem!(s_0.with(|v| v.as_pointer()), buf, i).read()) as i32) == 0);
             }
             i.postfix_inc();
         }
@@ -76,65 +76,65 @@ fn main_0() -> i32 {
     let mut a: [i32; 10] = [0_i32; 10];
     {
         let mut i: i32 = 0;
-        'loop_: while (i < 10) {
+        'loop_: while i < 10 {
             'for_body: {
-                assert!((a[(i) as usize] == 0));
+                assert!(a[(i) as usize] == 0);
             }
             i.postfix_inc();
         }
     }
     let mut seven: [i32; 4] = [7, 0_i32, 0_i32, 0_i32];
-    assert!((seven[(0) as usize] == 7));
+    assert!(seven[(0) as usize] == 7);
     {
         let mut i: i32 = 1;
-        'loop_: while (i < 4) {
+        'loop_: while i < 4 {
             'for_body: {
-                assert!((seven[(i) as usize] == 0));
+                assert!(seven[(i) as usize] == 0);
             }
             i.postfix_inc();
         }
     }
     let mut b: [i32; 6] = [1, 0, 2, 0_i32, 0_i32, 0_i32];
-    assert!(((b[(0) as usize] == 1) && (b[(1) as usize] == 0) && (b[(2) as usize] == 2)));
+    assert!((b[(0) as usize] == 1) && (b[(1) as usize] == 0) && (b[(2) as usize] == 2));
     {
         let mut i: i32 = 3;
-        'loop_: while (i < 6) {
+        'loop_: while i < 6 {
             'for_body: {
-                assert!((b[(i) as usize] == 0));
+                assert!(b[(i) as usize] == 0);
             }
             i.postfix_inc();
         }
     }
     let mut d: [f64; 4] = [-0_f64, 0_f64, 0_f64, 0_f64];
-    assert!(((d[(0) as usize] == 0_f64) && (d[(3) as usize] == 0_f64)));
+    assert!((d[(0) as usize] == 0_f64) && (d[(3) as usize] == 0_f64));
     let mut p: [P; 4] = [
         P { x: 1, y: 2 },
         <P>::default(),
         <P>::default(),
         <P>::default(),
     ];
-    assert!(((p[(0) as usize].x == 1) && (p[(0) as usize].y == 2)));
-    assert!(((p[(3) as usize].x == 0) && (p[(3) as usize].y == 0)));
+    assert!((p[(0) as usize].x == 1) && (p[(0) as usize].y == 2));
+    assert!((p[(3) as usize].x == 0) && (p[(3) as usize].y == 0));
     let mut c: [i32; 5] = [
-        ({ next_counter_4() }),
-        ({ next_counter_4() }),
+        { next_counter_4() },
+        { next_counter_4() },
         0_i32,
         0_i32,
         0_i32,
     ];
-    assert!((((c[(0) as usize] + c[(1) as usize]) == 3) && (c[(4) as usize] == 0)));
+    assert!(((c[(0) as usize] + c[(1) as usize]) == 3) && (c[(4) as usize] == 0));
     let mut t: [i32; 2] = [0_i32; 2];
-    assert!(((t[(0) as usize] == 0) && (t[(1) as usize] == 0)));
+    assert!((t[(0) as usize] == 0) && (t[(1) as usize] == 0));
     let mut u: [i32; 3] = [5, 6, 0_i32];
-    assert!(((u[(0) as usize] == 5) && (u[(1) as usize] == 6) && (u[(2) as usize] == 0)));
+    assert!((u[(0) as usize] == 5) && (u[(1) as usize] == 6) && (u[(2) as usize] == 0));
     assert!(
-        (({
+        ({
             let __idx0 = (4) as usize;
             g_1.with(|rc| rc.borrow()[__idx0])
-        }) == 0)
+        }) == 0
     );
     assert!(
-        ((({
+        (({
             let __idx0 = (0) as usize;
             k_2.with(|rc| rc.borrow()[__idx0])
         }) == 3)
@@ -149,7 +149,7 @@ fn main_0() -> i32 {
             && (({
                 let __idx0 = (7) as usize;
                 k_2.with(|rc| rc.borrow()[__idx0])
-            }) == 0))
+            }) == 0)
     );
     return 0;
 }

@@ -8,21 +8,21 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 pub unsafe fn next_0() -> i32 {
-    return (*(*libcc2rs::LazyStatic::get(&raw mut counter_1)).prefix_inc());
+    return *(*libcc2rs::LazyStatic::get(&raw mut counter_1)).prefix_inc();
 }
 static mut counter_1: libcc2rs::LazyStatic<i32> = libcc2rs::LazyStatic::new(|| unsafe { 0 });
 pub unsafe fn marker_2(mut tag: u8) -> u8 {
-    return ((((tag as i32) << (3)) | (2)) as u8);
+    return (((tag as i32) << (3)) | (2)) as u8;
 }
 pub static mut signature_3: libcc2rs::LazyStatic<[u8; 3]> =
-    libcc2rs::LazyStatic::new(|| unsafe { [marker_2(1_u8), 4_u8, (('B' as libc::c_char) as u8)] });
+    libcc2rs::LazyStatic::new(|| unsafe { [marker_2(1_u8), 4_u8, ('B' as libc::c_char) as u8] });
 pub static mut single_4: libcc2rs::LazyStatic<u8> =
     libcc2rs::LazyStatic::new(|| unsafe { marker_2(2_u8) });
 pub static mut from_call_5: libcc2rs::LazyStatic<i32> =
     libcc2rs::LazyStatic::new(|| unsafe { next_0() });
 pub static mut depends_on_call_6: libcc2rs::LazyStatic<i32> =
     libcc2rs::LazyStatic::new(|| unsafe {
-        ((*libcc2rs::LazyStatic::get(&raw mut from_call_5)) + (1))
+        (*libcc2rs::LazyStatic::get(&raw mut from_call_5)) + (1)
     });
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -58,7 +58,7 @@ pub static mut str_9: libcc2rs::LazyStatic<Vec<libc::c_char>> =
     libcc2rs::LazyStatic::new(|| unsafe {
         {
             let __static: Vec<libc::c_char> = std::slice::from_raw_parts(
-                (c"abc".as_ptr()),
+                c"abc".as_ptr(),
                 (0..)
                     .take_while(|&i| *(c"abc".as_ptr()).add(i) != 0)
                     .count()
@@ -94,8 +94,8 @@ pub static mut member_10: libcc2rs::LazyStatic<i32> =
 pub unsafe fn local_static_12() -> i32 {
     libcc2rs::LazyStatic::get(&raw mut once_13);
     libcc2rs::LazyStatic::get(&raw mut local_ctor_14);
-    return ((*libcc2rs::LazyStatic::get(&raw mut once_13))
-        + ((*libcc2rs::LazyStatic::get(&raw mut local_ctor_14)).v));
+    return (*libcc2rs::LazyStatic::get(&raw mut once_13))
+        + ((*libcc2rs::LazyStatic::get(&raw mut local_ctor_14)).v);
 }
 static mut once_13: libcc2rs::LazyStatic<i32> = libcc2rs::LazyStatic::new(|| unsafe { next_0() });
 static mut local_ctor_14: libcc2rs::LazyStatic<Ctor> = libcc2rs::LazyStatic::new(|| unsafe {
@@ -136,39 +136,39 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    assert!((((*libcc2rs::LazyStatic::get(&raw mut signature_3))[(0) as usize] as i32) == (10)));
-    assert!((((*libcc2rs::LazyStatic::get(&raw mut signature_3))[(1) as usize] as i32) == (4)));
-    assert!((((*libcc2rs::LazyStatic::get(&raw mut single_4)) as i32) == (18)));
-    assert!(((*libcc2rs::LazyStatic::get(&raw mut from_call_5)) == (1)));
-    assert!(((*libcc2rs::LazyStatic::get(&raw mut depends_on_call_6)) == (2)));
-    assert!((((*libcc2rs::LazyStatic::get(&raw mut default_ctor_7)).v) == (2)));
-    assert!((((*libcc2rs::LazyStatic::get(&raw mut arg_ctor_8)).v) == (7)));
+    assert!(((*libcc2rs::LazyStatic::get(&raw mut signature_3))[(0) as usize] as i32) == (10));
+    assert!(((*libcc2rs::LazyStatic::get(&raw mut signature_3))[(1) as usize] as i32) == (4));
+    assert!(((*libcc2rs::LazyStatic::get(&raw mut single_4)) as i32) == (18));
+    assert!((*libcc2rs::LazyStatic::get(&raw mut from_call_5)) == (1));
+    assert!((*libcc2rs::LazyStatic::get(&raw mut depends_on_call_6)) == (2));
+    assert!(((*libcc2rs::LazyStatic::get(&raw mut default_ctor_7)).v) == (2));
+    assert!(((*libcc2rs::LazyStatic::get(&raw mut arg_ctor_8)).v) == (7));
     assert!(
-        ((*libcc2rs::LazyStatic::get(&raw mut str_9)) == {
+        (*libcc2rs::LazyStatic::get(&raw mut str_9)) == {
             std::slice::from_raw_parts(
-                (c"abc".as_ptr()),
+                c"abc".as_ptr(),
                 (0..)
                     .take_while(|&i| *(c"abc".as_ptr()).add(i) != 0)
                     .count()
                     + 1,
             )
             .to_vec()
-        })
+        }
     );
-    assert!(((*libcc2rs::LazyStatic::get(&raw mut member_10)) == (3)));
-    assert!((((*libcc2rs::LazyStatic::get(&raw mut inline_member_11)).v) == (5)));
-    assert!(((local_static_12()) == (7)));
-    assert!(((local_static_12()) == (7)));
+    assert!((*libcc2rs::LazyStatic::get(&raw mut member_10)) == (3));
+    assert!(((*libcc2rs::LazyStatic::get(&raw mut inline_member_11)).v) == (5));
+    assert!((local_static_12()) == (7));
+    assert!((local_static_12()) == (7));
     (*((Singleton::instance()).as_ptr() as *mut Singleton))
         .hits
         .postfix_inc();
     (*((Singleton::instance()).as_ptr() as *mut Singleton))
         .hits
         .postfix_inc();
-    assert!((((*((Singleton::instance()).as_ptr() as *mut Singleton)).hits) == (2)));
+    assert!(((*((Singleton::instance()).as_ptr() as *mut Singleton)).hits) == (2));
     assert!(
-        (((Singleton::instance()).as_ptr() as *mut Singleton)
-            == ((Singleton::instance()).as_ptr() as *mut Singleton))
+        ((Singleton::instance()).as_ptr() as *mut Singleton)
+            == ((Singleton::instance()).as_ptr() as *mut Singleton)
     );
     return 0;
 }

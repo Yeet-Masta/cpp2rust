@@ -10,7 +10,7 @@ pub fn __invoke_0(f: LvalueRef<Const<FnPtr<fn(i32) -> i32>>>, args: RvalueRef<i3
     let f = f.const_cast();
     let args = args.as_pointer();
     {
-        return ({ ({ (*f.upgrade().deref()).clone() }).call((args.read())) });
+        return { ({ (*f.upgrade().deref()).clone() }).call(args.read()) };
     }
     panic!("ub: non-void function does not return a value")
 }
@@ -19,10 +19,10 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    object!(v, (CxxVector<i32>), |v| CxxVector::construct(
-        (v.clone()),
+    object!(v, CxxVector<i32>, |v| CxxVector::construct(
+        v.clone(),
         (((Rc::new(RefCell::new(CxxInitializerList::new(
-            ((Rc::new(RefCell::new(Box::<[_]>::from([1, 2,])))).decay()),
+            (Rc::new(RefCell::new(Box::<[_]>::from([1, 2,])))).decay(),
             2
         ))))
         .as_pointer())
@@ -34,7 +34,7 @@ fn main_0() -> i32 {
             let v: Ptr<CxxVector<i32>> = v.as_pointer();
         },
         |mut i: i32| -> LvalueRef<i32> {
-            return LvalueRef::bind(({ (*v.upgrade().deref()).element((i as usize)) }));
+            return LvalueRef::bind({ (*v.upgrade().deref()).element(i as usize) });
         }
     )));
     let g: Value<FnPtr<fn() -> LvalueRef<Const<CxxVector<i32>>>>> = Rc::new(RefCell::new(lambda!(
@@ -65,26 +65,26 @@ fn main_0() -> i32 {
     ({ (*f.borrow()).call(1) })
         .as_pointer()
         .with_mut(|__v| __v.postfix_inc());
-    let mut d: i32 = (({ (*f.borrow()).call(1) }).as_pointer().read());
+    let mut d: i32 = ({ (*f.borrow()).call(1) }).as_pointer().read();
     printf!(
         b"%d %d %d %d %zu\n",
-        (({ (*v.borrow()).element((0_usize)) }).read()),
-        (({ (*v.borrow()).element((1_usize)) }).read()),
-        { (*n.borrow()) },
+        ({ (*v.borrow()).element(0_usize) }).read(),
+        ({ (*v.borrow()).element(1_usize) }).read(),
+        { *n.borrow() },
         d,
         (*({ (*g.borrow()).call() }).const_cast().upgrade().deref()).size()
     );
     let w: Ptr<CxxVector<i32>> = ({ (*g.borrow()).call() }).const_cast();
     printf!(
         b"%d\n",
-        (({ (*w.upgrade().deref()).element((0_usize)) }).read())
+        ({ (*w.upgrade().deref()).element(0_usize) }).read()
     );
-    let mut p: Ptr<i32> = (({ (*f.borrow()).call(0) }).as_pointer());
-    printf!(b"%d\n", (p.read()));
+    let mut p: Ptr<i32> = ({ (*f.borrow()).call(0) }).as_pointer();
+    printf!(b"%d\n", p.read());
     ({ (*f.borrow()).call(0) }).as_pointer().write(3);
     printf!(
         b"%d\n",
-        (({ (*w.upgrade().deref()).element((0_usize)) }).read())
+        ({ (*w.upgrade().deref()).element(0_usize) }).read()
     );
     {
         let __range1: Ptr<CxxVector<i32>> = ({ (*g.borrow()).call() }).const_cast();
@@ -97,36 +97,33 @@ fn main_0() -> i32 {
             (__end1.as_pointer()).bind_lvalue_const(),
         ) {
             let mut x: i32 =
-                ((Indirection::indirection((__begin1.as_pointer()).bind_lvalue_const()))
+                (Indirection::indirection((__begin1.as_pointer()).bind_lvalue_const()))
                     .const_cast()
-                    .read());
+                    .read();
             printf!(b"%d ", x);
         }
     }
     let h: Value<FnPtr<fn(i32) -> i32>> = Rc::new(RefCell::new(FnPtr::<fn(i32) -> i32>::new(
         |mut x: i32| -> i32 {
             {
-                return (x + 1);
+                return x + 1;
             }
         },
     )));
     let r: Value<Ptr<FnPtr<fn(i32) -> i32>>> =
-        Rc::new(RefCell::new(({ cref_1(LvalueRef::bind(h.as_pointer())) })));
+        Rc::new(RefCell::new({ cref_1(LvalueRef::bind(h.as_pointer())) }));
     {
         temporary!(__tmp_0: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        printf!(
-            b"%d\n",
-            ({
-                temporary!(__tmp_0 = Rc::new(RefCell::new(3)));
-                reference_wrapper_operator_Call_2(
-                    LvalueRef::bind(r.as_pointer()),
-                    RvalueRef::bind(__tmp_0.as_pointer()),
-                )
-            })
-        )
+        printf!(b"%d\n", {
+            temporary!(__tmp_0 = Rc::new(RefCell::new(3)));
+            reference_wrapper_operator_Call_2(
+                LvalueRef::bind(r.as_pointer()),
+                RvalueRef::bind(__tmp_0.as_pointer()),
+            )
+        })
     };
-    let mut k: Ptr<i32> = ({ cref_3(LvalueRef::bind(n.as_pointer())) });
-    printf!(b"%d\n", ((k).read()));
+    let mut k: Ptr<i32> = { cref_3(LvalueRef::bind(n.as_pointer())) };
+    printf!(b"%d\n", (k).read());
     0
 }
 pub fn cref_1(object: LvalueRef<Const<FnPtr<fn(i32) -> i32>>>) -> Ptr<FnPtr<fn(i32) -> i32>> {
@@ -143,11 +140,11 @@ pub fn reference_wrapper_operator_Call_2(
 ) -> i32 {
     let wrapper = wrapper.const_cast();
     let args = args.as_pointer();
-    return ({
+    return {
         __invoke_0(
-            LvalueRef::bind(({ (*wrapper.upgrade().deref()).clone() })),
+            LvalueRef::bind({ (*wrapper.upgrade().deref()).clone() }),
             RvalueRef::bind((args).clone()),
         )
-    });
+    };
 }
 pub fn __cpp2rust_init_globals() {}

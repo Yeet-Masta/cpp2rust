@@ -14,17 +14,17 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    object!(v, (CxxVector<i32>), |v| Constructor::construct((v), ()));
-    CxxVector::push_back((&mut v).bind_lvalue(), (10));
-    CxxVector::push_back((&mut v).bind_lvalue(), (1));
-    CxxVector::push_back((&mut v).bind_lvalue(), (9));
-    CxxVector::push_back((&mut v).bind_lvalue(), (2));
-    CxxVector::push_back((&mut v).bind_lvalue(), (8));
-    CxxVector::push_back((&mut v).bind_lvalue(), (3));
-    CxxVector::push_back((&mut v).bind_lvalue(), (7));
-    CxxVector::push_back((&mut v).bind_lvalue(), (4));
-    CxxVector::push_back((&mut v).bind_lvalue(), (5));
-    CxxVector::push_back((&mut v).bind_lvalue(), (6));
+    object!(v, CxxVector<i32>, |v| Constructor::construct(v, ()));
+    CxxVector::push_back((&mut v).bind_lvalue(), 10);
+    CxxVector::push_back((&mut v).bind_lvalue(), 1);
+    CxxVector::push_back((&mut v).bind_lvalue(), 9);
+    CxxVector::push_back((&mut v).bind_lvalue(), 2);
+    CxxVector::push_back((&mut v).bind_lvalue(), 8);
+    CxxVector::push_back((&mut v).bind_lvalue(), 3);
+    CxxVector::push_back((&mut v).bind_lvalue(), 7);
+    CxxVector::push_back((&mut v).bind_lvalue(), 4);
+    CxxVector::push_back((&mut v).bind_lvalue(), 5);
+    CxxVector::push_back((&mut v).bind_lvalue(), 6);
     {
         temporary!(__tmp_0: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
         temporary!(__tmp_1: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
@@ -71,11 +71,10 @@ unsafe fn main_0() -> i32 {
     };
     {
         let mut i: u32 = 0_u32;
-        'loop_: while ((i as usize) < (((v).size()).wrapping_sub(1_usize))) {
+        'loop_: while (i as usize) < (((v).size()).wrapping_sub(1_usize)) {
             'for_body: {
                 assert!(
-                    ((*(v).element((i as usize)))
-                        < (*(v).element((((i).wrapping_add(1_u32)) as usize))))
+                    (*(v).element(i as usize)) < (*(v).element(((i).wrapping_add(1_u32)) as usize))
                 );
             }
             i.prefix_inc();

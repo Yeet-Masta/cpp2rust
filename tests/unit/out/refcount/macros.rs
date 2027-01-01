@@ -35,7 +35,7 @@ pub fn log_1(mut file: Ptr<i8>, mut line: i32, mut func: Ptr<i8>) {
     printf!(b"%s %d %s\n", (file).clone(), line, (func).clone());
 }
 pub fn line_2() -> i32 {
-    return (14_u32 as i32);
+    return 14_u32 as i32;
 }
 pub fn function_3() -> Ptr<i8> {
     return Ptr::<i8>::from_string_literal(b"function");
@@ -51,24 +51,24 @@ fn main_0() -> i32 {
         19,
         Ptr::<i8>::from_string_literal(b"main")
     );
-    ({
+    {
         log_1(
             Ptr::<i8>::from_string_literal(b"macros.cpp"),
             20,
             Ptr::<i8>::from_string_literal(b"main"),
         )
-    });
-    assert!((21_u32 > 0_u32));
+    };
+    assert!(21_u32 > 0_u32);
     assert!(
-        (((elem!(
-            ({ base_name_0(Ptr::<i8>::from_string_literal(b"macros.cpp"),) }),
+        ((elem!(
+            { base_name_0(Ptr::<i8>::from_string_literal(b"macros.cpp"),) },
             0
         )
         .read()) as i32)
-            != (('\0' as i8) as i32))
+            != (('\0' as i8) as i32)
     );
-    assert!((({ line_2() }) > 0));
-    printf!(b"%s\n", ({ function_3() }));
+    assert!(({ line_2() }) > 0);
+    printf!(b"%s\n", { function_3() });
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

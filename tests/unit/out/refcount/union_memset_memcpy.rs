@@ -64,13 +64,13 @@ fn main_0() -> i32 {
     let c: Value<Container> = <Value<Container>>::default();
     {
         let mut __tmp_0 = { (c.as_pointer()).to_any() };
-        (__tmp_0).memset((0) as u8, (256usize));
-        ((__tmp_0).clone())
+        (__tmp_0).memset((0) as u8, 256usize);
+        (__tmp_0).clone()
     };
-    assert!(((field!(anon_0::a(field_ptr!(c.as_pointer(), view)), code).read() as i32) == 0));
-    assert!(((field!(anon_0::b(field_ptr!(c.as_pointer(), view)), lo).read() as i32) == 0));
-    assert!((((elem!(anon_0::raw_(field_ptr!(c.as_pointer(), view)), 0).read()) as i32) == 0));
-    assert!((((elem!(anon_0::raw_(field_ptr!(c.as_pointer(), view)), 255).read()) as i32) == 0));
+    assert!((field!(anon_0::a(field_ptr!(c.as_pointer(), view)), code).read() as i32) == 0);
+    assert!((field!(anon_0::b(field_ptr!(c.as_pointer(), view)), lo).read() as i32) == 0);
+    assert!(((elem!(anon_0::raw_(field_ptr!(c.as_pointer(), view)), 0).read()) as i32) == 0);
+    assert!(((elem!(anon_0::raw_(field_ptr!(c.as_pointer(), view)), 255).read()) as i32) == 0);
     let src: Value<Box<[u8]>> = Rc::new(RefCell::new(Box::<[_]>::from([0_u8; 16])));
     (*src.borrow_mut())[(0) as usize] = 2_u8;
     (*src.borrow_mut())[(2) as usize] = 80_u8;
@@ -80,28 +80,27 @@ fn main_0() -> i32 {
     (*src.borrow_mut())[(6) as usize] = 0_u8;
     (*src.borrow_mut())[(7) as usize] = 1_u8;
     let mut len: usize = 16_usize;
-    assert!((len <= ::std::mem::size_of::<[i8; 256]>()));
+    assert!(len <= ::std::mem::size_of::<[i8; 256]>());
     {
         let mut __tmp_1 = { (anon_0::raw_(field_ptr!(c.as_pointer(), view))).to_any() };
-        (__tmp_1).memcpy(&((src.decay()).to_any()), (len));
-        ((__tmp_1).clone())
+        (__tmp_1).memcpy(&((src.decay()).to_any()), len);
+        (__tmp_1).clone()
     };
-    assert!(((field!(anon_0::b(field_ptr!(c.as_pointer(), view)), code).read() as i32) == 2));
+    assert!((field!(anon_0::b(field_ptr!(c.as_pointer(), view)), code).read() as i32) == 2);
     assert!(
-        (((elem!(
-            ((field_ptr!(anon_0::b(field_ptr!(c.as_pointer(), view)), lo))
-                .reinterpret_cast::<u8>()),
+        ((elem!(
+            (field_ptr!(anon_0::b(field_ptr!(c.as_pointer(), view)), lo)).reinterpret_cast::<u8>(),
             0
         )
         .read()) as i32)
-            == 80)
+            == 80
     );
     {
         let mut __tmp_2 = { (c.as_pointer()).to_any() };
-        (__tmp_2).memset((0) as u8, (256usize));
-        ((__tmp_2).clone())
+        (__tmp_2).memset((0) as u8, 256usize);
+        (__tmp_2).clone()
     };
-    assert!(((field!(anon_0::b(field_ptr!(c.as_pointer(), view)), code).read() as i32) == 0));
+    assert!((field!(anon_0::b(field_ptr!(c.as_pointer(), view)), code).read() as i32) == 0);
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

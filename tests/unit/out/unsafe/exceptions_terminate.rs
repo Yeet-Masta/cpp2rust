@@ -19,14 +19,14 @@ pub struct Object {
 impl Destructible for Object {
     unsafe fn destroy(this: LvalueRef<Self>) {
         let _noexcept = ::libcc2rs::NoExcept::new();
-        let this = (this.as_ptr() as *mut Object);
+        let this = this.as_ptr() as *mut Object;
         libc::printf(c"destroyed\n".as_ptr() as *const libc::c_char);
     }
 }
 pub unsafe fn ends_0() {
     let _noexcept = ::libcc2rs::NoExcept::new();
     ::libcc2rs::throw_unsafe(
-        (Box::leak(Box::new(1)) as *mut i32),
+        Box::leak(Box::new(1)) as *mut i32,
         "int",
         [("i", |__p| Box::new(__p))],
     );
@@ -38,13 +38,11 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    libcc2rs::set_terminate::<Option<unsafe fn()>>(
-        (Some(|| unsafe {
-            libc::printf(c"terminate\n".as_ptr() as *const libc::c_char);
-            libc::fflush((c_stdout()));
-            libcc2rs::cpp2rust_quick_exit((0));
-        })),
-    );
+    libcc2rs::set_terminate::<Option<unsafe fn()>>(Some(|| unsafe {
+        libc::printf(c"terminate\n".as_ptr() as *const libc::c_char);
+        libc::fflush(c_stdout());
+        libcc2rs::cpp2rust_quick_exit(0);
+    }));
     match ::libcc2rs::catch::<()>(&["i"], || unsafe {
         let mut object: Object = <Object>::default();
         let _dtor_object = DestroyGuard::new(&raw mut object);

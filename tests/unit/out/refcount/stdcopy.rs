@@ -107,19 +107,20 @@ fn main_0() -> i32 {
                     PrefixIncrement::prefix_increment(__first.as_pointer().bind_lvalue());
                     PrefixIncrement::prefix_increment(__out.as_pointer().bind_lvalue());
                 }
-                Constructor::construct((__v.as_pointer()), (__out.as_pointer().bind_rvalue(),));
+                Constructor::construct(__v.as_pointer(), (__out.as_pointer().bind_rvalue(),));
             };
         }
     };
-    object!(mut widened, (CxxVector<i64>), |widened| {
-        CxxVector::construct((widened), ((3_usize), (0_i64)))
-    });
+    object!(mut widened, CxxVector<i64>, |widened| CxxVector::construct(
+        widened,
+        (3_usize, 0_i64)
+    ));
     {
         temporary!(__tmp_3: Value<RandomAccessIterator<i64> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
             let __v: Value<RandomAccessIterator<i64>> =
                 Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            ({
+            {
                 temporary!(__tmp_3 = Rc::new(RefCell::new((widened).begin())));
                 copy_0(
                     __v.as_pointer(),
@@ -127,25 +128,21 @@ fn main_0() -> i32 {
                     input.decay().offset((3) as isize),
                     ParameterObject::bind(__tmp_3.as_pointer()),
                 )
-            });
+            };
         }
     };
     assert!(
-        ((((widened).element((0_usize)).read()) == 1_i64)
-            && (((widened).element((2_usize)).read()) == 3_i64))
+        (((widened).element(0_usize).read()) == 1_i64)
+            && (((widened).element(2_usize).read()) == 3_i64)
     );
-    object!(mut constructed, (CxxVector<Degrees>), |constructed| {
+    object!(mut constructed, CxxVector<Degrees>, |constructed| {
         CxxVector::construct(
-            (constructed),
-            (
-                (3_usize),
-                ({
-                    let __v: Value<Degrees> =
-                        Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                    Degrees::constructor_1(__v.as_pointer(), 0);
-                    Rc::try_unwrap(__v).ok().unwrap().into_inner()
-                }),
-            ),
+            constructed,
+            (3_usize, {
+                let __v: Value<Degrees> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                Degrees::constructor_1(__v.as_pointer(), 0);
+                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+            }),
         )
     });
     {
@@ -153,7 +150,7 @@ fn main_0() -> i32 {
         {
             let __v: Value<RandomAccessIterator<Degrees>> =
                 Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            ({
+            {
                 temporary!(__tmp_4 = Rc::new(RefCell::new((constructed).begin())));
                 copy_1(
                     __v.as_pointer(),
@@ -161,23 +158,23 @@ fn main_0() -> i32 {
                     input.decay().offset((3) as isize),
                     ParameterObject::bind(__tmp_4.as_pointer()),
                 )
-            });
+            };
         }
     };
     assert!(
-        ((field!((constructed).element((0_usize)), value).read() == 1)
-            && (field!((constructed).element((2_usize)), value).read() == 3))
+        (field!((constructed).element(0_usize), value).read() == 1)
+            && (field!((constructed).element(2_usize), value).read() == 3)
     );
     let wide: Value<Box<[i64]>> = Rc::new(RefCell::new(Box::<[_]>::from([7_i64, 8_i64])));
-    object!(mut floating, (CxxVector<f64>), |floating| {
-        CxxVector::construct((floating), ((2_usize), (0_f64)))
+    object!(mut floating, CxxVector<f64>, |floating| {
+        CxxVector::construct(floating, (2_usize, 0_f64))
     });
     {
         temporary!(__tmp_5: Value<RandomAccessIterator<f64> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
             let __v: Value<RandomAccessIterator<f64>> =
                 Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            ({
+            {
                 temporary!(__tmp_5 = Rc::new(RefCell::new((floating).begin())));
                 copy_2(
                     __v.as_pointer(),
@@ -185,23 +182,23 @@ fn main_0() -> i32 {
                     wide.decay().offset((2) as isize),
                     ParameterObject::bind(__tmp_5.as_pointer()),
                 )
-            });
+            };
         }
     };
-    assert!((((floating).element((1_usize)).read()) == 8_f64));
+    assert!(((floating).element(1_usize).read()) == 8_f64);
     let counters: Value<Box<[Counter]>> = Rc::new(RefCell::new(Box::<[_]>::from([
         Counter { hits: 1 },
         Counter { hits: 2 },
     ])));
-    object!(mut tallies, (CxxVector<Tally>), |tallies| {
-        CxxVector::construct((tallies), ((2_usize),))
+    object!(mut tallies, CxxVector<Tally>, |tallies| {
+        CxxVector::construct(tallies, (2_usize,))
     });
     {
         temporary!(__tmp_6: Value<RandomAccessIterator<Tally> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
             let __v: Value<RandomAccessIterator<Tally>> =
                 Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            ({
+            {
                 temporary!(__tmp_6 = Rc::new(RefCell::new((tallies).begin())));
                 copy_3(
                     __v.as_pointer(),
@@ -209,13 +206,13 @@ fn main_0() -> i32 {
                     counters.decay().offset((2) as isize),
                     ParameterObject::bind(__tmp_6.as_pointer()),
                 )
-            });
+            };
         }
     };
     assert!(
-        ((field!((tallies).element((0_usize)), mutated).read())
-            && (field!((tallies).element((1_usize)), seen).read() == 2)
-            && ({ (*counters.borrow())[(1) as usize].hits } == 3))
+        (field!((tallies).element(0_usize), mutated).read())
+            && (field!((tallies).element(1_usize), seen).read() == 2)
+            && ({ (*counters.borrow())[(1) as usize].hits } == 3)
     );
     let mut const_counters: Ptr<Counter> = counters.decay();
     {
@@ -223,7 +220,7 @@ fn main_0() -> i32 {
         {
             let __v: Value<RandomAccessIterator<Tally>> =
                 Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            ({
+            {
                 temporary!(__tmp_7 = Rc::new(RefCell::new((tallies).begin())));
                 copy_4(
                     __v.as_pointer(),
@@ -231,13 +228,13 @@ fn main_0() -> i32 {
                     const_counters.offset((2) as isize),
                     ParameterObject::bind(__tmp_7.as_pointer()),
                 )
-            });
+            };
         }
     };
     assert!(
-        ((!(field!((tallies).element((0_usize)), mutated).read()))
-            && (field!((tallies).element((1_usize)), seen).read() == 3)
-            && ({ (*counters.borrow())[(1) as usize].hits } == 3))
+        (!(field!((tallies).element(0_usize), mutated).read()))
+            && (field!((tallies).element(1_usize), seen).read() == 3)
+            && ({ (*counters.borrow())[(1) as usize].hits } == 3)
     );
     return 0;
 }
@@ -248,16 +245,16 @@ pub fn copy_0(
     out: ParameterObject<RandomAccessIterator<i64>>,
 ) {
     let out = out.as_pointer();
-    'loop_: while ({ (first).clone() } != { (last).clone() }) {
+    'loop_: while { (first).clone() } != { (last).clone() } {
         'for_body: {
             (Indirection::indirection(((out).clone()).bind_lvalue_const()))
                 .as_pointer()
-                .write(((first.read()) as i64));
+                .write((first.read()) as i64);
             PrefixIncrement::prefix_increment(((out).clone()).bind_lvalue()).as_pointer();
         }
         first.prefix_inc();
     }
-    Constructor::construct((__return.clone()), (((out).clone()).bind_rvalue(),));
+    Constructor::construct(__return.clone(), (((out).clone()).bind_rvalue(),));
     return;
 }
 pub fn copy_1(
@@ -267,11 +264,11 @@ pub fn copy_1(
     out: ParameterObject<RandomAccessIterator<Degrees>>,
 ) {
     let out = out.as_pointer();
-    'loop_: while ({ (first).clone() } != { (last).clone() }) {
+    'loop_: while { (first).clone() } != { (last).clone() } {
         'for_body: {
             let __rhs = {
                 let __v: Value<Degrees> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                Degrees::constructor_1(__v.as_pointer(), (first.read()));
+                Degrees::constructor_1(__v.as_pointer(), first.read());
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             };
             (Indirection::indirection(((out).clone()).bind_lvalue_const()))
@@ -281,7 +278,7 @@ pub fn copy_1(
         }
         first.prefix_inc();
     }
-    Constructor::construct((__return.clone()), (((out).clone()).bind_rvalue(),));
+    Constructor::construct(__return.clone(), (((out).clone()).bind_rvalue(),));
     return;
 }
 pub fn copy_2(
@@ -291,16 +288,16 @@ pub fn copy_2(
     out: ParameterObject<RandomAccessIterator<f64>>,
 ) {
     let out = out.as_pointer();
-    'loop_: while ({ (first).clone() } != { (last).clone() }) {
+    'loop_: while { (first).clone() } != { (last).clone() } {
         'for_body: {
             (Indirection::indirection(((out).clone()).bind_lvalue_const()))
                 .as_pointer()
-                .write(((first.read()) as f64));
+                .write((first.read()) as f64);
             PrefixIncrement::prefix_increment(((out).clone()).bind_lvalue()).as_pointer();
         }
         first.prefix_inc();
     }
-    Constructor::construct((__return.clone()), (((out).clone()).bind_rvalue(),));
+    Constructor::construct(__return.clone(), (((out).clone()).bind_rvalue(),));
     return;
 }
 pub fn copy_3(
@@ -310,7 +307,7 @@ pub fn copy_3(
     out: ParameterObject<RandomAccessIterator<Tally>>,
 ) {
     let out = out.as_pointer();
-    'loop_: while ({ (first).clone() } != { (last).clone() }) {
+    'loop_: while { (first).clone() } != { (last).clone() } {
         'for_body: {
             Tally::operator_assign_1(
                 LvalueRef::bind(
@@ -322,7 +319,7 @@ pub fn copy_3(
         }
         first.prefix_inc();
     }
-    Constructor::construct((__return.clone()), (((out).clone()).bind_rvalue(),));
+    Constructor::construct(__return.clone(), (((out).clone()).bind_rvalue(),));
     return;
 }
 pub fn copy_4(
@@ -332,7 +329,7 @@ pub fn copy_4(
     out: ParameterObject<RandomAccessIterator<Tally>>,
 ) {
     let out = out.as_pointer();
-    'loop_: while ({ (first).clone() } != { (last).clone() }) {
+    'loop_: while { (first).clone() } != { (last).clone() } {
         'for_body: {
             Tally::operator_assign_2(
                 LvalueRef::bind(
@@ -344,7 +341,7 @@ pub fn copy_4(
         }
         first.prefix_inc();
     }
-    Constructor::construct((__return.clone()), (((out).clone()).bind_rvalue(),));
+    Constructor::construct(__return.clone(), (((out).clone()).bind_rvalue(),));
     return;
 }
 impl Constructor<(LvalueRef<Const<Self>>,)> for Degrees {

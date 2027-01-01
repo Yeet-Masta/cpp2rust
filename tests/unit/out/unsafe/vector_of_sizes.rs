@@ -14,19 +14,19 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    object!(v, (CxxVector<u64>), |v| Constructor::construct(
-        (v),
-        ((3_usize), (&mut (5_u64)).bind_lvalue_const())
+    object!(v, CxxVector<u64>, |v| Constructor::construct(
+        v,
+        (3_usize, (&mut (5_u64)).bind_lvalue_const())
     ));
     let mut n: usize = 2_usize;
-    object!(w, (CxxVector<u64>), |w| Constructor::construct(
-        (w),
+    object!(w, CxxVector<u64>, |w| Constructor::construct(
+        w,
         (
-            (n),
+            n,
             ((&mut n as *const usize).cast::<u64>()).bind_lvalue_const()
         )
     ));
-    object!(x, (CxxVector<u64>), |x| Constructor::construct((x), ((n),)));
+    object!(x, CxxVector<u64>, |x| Constructor::construct(x, (n,)));
     {
         temporary!(__tmp_0: RandomAccessIterator<u64> = ZeroInitialization::zero_init());
         CxxVector::insert_fill(
@@ -34,30 +34,30 @@ unsafe fn main_0() -> i32 {
             (temporary!(
                 __tmp_0,
                 Constructor::construct(
-                    (&raw mut __tmp_0),
+                    &raw mut __tmp_0,
                     ((&mut ((w).begin())).bind_lvalue_const(),)
                 )
             ))
             .bind_parameter_object(),
-            (n),
+            n,
             (&mut (n as u64)).bind_lvalue_const(),
         )
     };
     CxxVector::assign_fill(
         (&mut w).bind_lvalue(),
-        (n),
+        n,
         (&mut ((n).wrapping_add(1_usize) as u64)).bind_lvalue_const(),
     );
-    object!(y, (CxxVector<i32>), |y| Constructor::construct(
-        (y),
-        ((3_usize), (&mut (5)).bind_lvalue_const())
+    object!(y, CxxVector<i32>, |y| Constructor::construct(
+        y,
+        (3_usize, (&mut (5)).bind_lvalue_const())
     ));
     libc::printf(
         c"%zu %zu %zu %zu\n".as_ptr() as *const libc::c_char,
-        ((v).size()),
-        ((w).size()),
-        (*(w).element((0_usize))),
-        (((x).size()).wrapping_add((y).size())),
+        (v).size(),
+        (w).size(),
+        *(w).element(0_usize),
+        ((x).size()).wrapping_add((y).size()),
     );
     0
 }

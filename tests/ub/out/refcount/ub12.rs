@@ -15,7 +15,9 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     let mut alloc: Ptr<i32> = Ptr::alloc(1);
-    ({ escape_0((alloc).clone()) });
+    {
+        escape_0((alloc).clone())
+    };
     alloc.delete();
     return 0;
 }

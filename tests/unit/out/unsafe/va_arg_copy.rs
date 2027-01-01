@@ -15,7 +15,7 @@ pub unsafe fn sum_with_copy_0(mut count: i32, __args: Box<[VaArg]>) -> i32 {
     let mut sum1: i32 = 0;
     {
         let mut i: i32 = 0;
-        'loop_: while ((i) < (count)) {
+        'loop_: while (i) < (count) {
             'for_body: {
                 sum1 += ap.arg::<i32>();
             }
@@ -25,15 +25,15 @@ pub unsafe fn sum_with_copy_0(mut count: i32, __args: Box<[VaArg]>) -> i32 {
     let mut sum2: i32 = 0;
     {
         let mut i: i32 = 0;
-        'loop_: while ((i) < (count)) {
+        'loop_: while (i) < (count) {
             'for_body: {
                 sum2 += aq.arg::<i32>();
             }
             i.postfix_inc();
         }
     };
-    assert!(((sum1) == (sum2)));
-    return ((sum1) + (sum2));
+    assert!((sum1) == (sum2));
+    return (sum1) + (sum2);
 }
 pub fn main() {
     unsafe {
@@ -42,7 +42,7 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    assert!(((sum_with_copy_0(3, Box::new([(10).into(), (20).into(), (30).into(),]))) == (120)));
+    assert!((sum_with_copy_0(3, Box::new([(10).into(), (20).into(), (30).into(),]))) == (120));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

@@ -11,19 +11,16 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    object!(mut v, (CxxVector<u64>), |v| CxxVector::construct(
-        (v),
-        ((3_usize), (5_u64))
+    object!(mut v, CxxVector<u64>, |v| CxxVector::construct(
+        v,
+        (3_usize, 5_u64)
     ));
     let mut n: usize = 2_usize;
-    object!(w, (CxxVector<u64>), |w| CxxVector::construct(
-        (w.clone()),
-        ((n), (n as u64))
+    object!(w, CxxVector<u64>, |w| CxxVector::construct(
+        w.clone(),
+        (n, n as u64)
     ));
-    object!(mut x, (CxxVector<u64>), |x| CxxVector::construct(
-        (x),
-        ((n),)
-    ));
+    object!(mut x, CxxVector<u64>, |x| CxxVector::construct(x, (n,)));
     {
         temporary!(__tmp_0: Value<RandomAccessIterator<u64> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         CxxVector::insert_fill(
@@ -31,7 +28,7 @@ fn main_0() -> i32 {
             (temporary!(
                 __tmp_0,
                 Constructor::construct(
-                    (__tmp_0.as_pointer()),
+                    __tmp_0.as_pointer(),
                     (
                         (({ Rc::new(RefCell::new((*w.borrow()).begin())) }).as_pointer())
                             .bind_lvalue_const(),
@@ -39,24 +36,24 @@ fn main_0() -> i32 {
                 )
             ))
             .bind_parameter_object(),
-            (n),
-            (n as u64),
+            n,
+            n as u64,
         )
     };
     CxxVector::assign_fill(
         (w.as_pointer()).bind_lvalue(),
-        (n),
-        ((n).wrapping_add(1_usize) as u64),
+        n,
+        (n).wrapping_add(1_usize) as u64,
     );
-    object!(mut y, (CxxVector<i32>), |y| CxxVector::construct(
-        (y),
-        ((3_usize), (5))
+    object!(mut y, CxxVector<i32>, |y| CxxVector::construct(
+        y,
+        (3_usize, 5)
     ));
     printf!(
         b"%zu %zu %zu %zu\n",
         (v).size(),
         { (*w.borrow()).size() },
-        (({ (*w.borrow()).element((0_usize)) }).read()),
+        ({ (*w.borrow()).element(0_usize) }).read(),
         ((x).size()).wrapping_add((y).size())
     );
     0

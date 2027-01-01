@@ -15,7 +15,7 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     let mut x: f64 = 1.5_f64;
-    let mut b: [libc::c_char; 64] = [(0 as libc::c_char); 64];
+    let mut b: [libc::c_char; 64] = [0 as libc::c_char; 64];
     libcc2rs::unsafe_va::vprintf(
         (c"%Lf %.3Le %d\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
         [(x).into(), ((x) * (2_f64)).into(), (7).into()].as_ptr(),
@@ -26,7 +26,7 @@ unsafe fn main_0() -> i32 {
         (c"%.*Lg|%s".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
         [(5).into(), (x).into(), (c"s".as_ptr().cast_mut()).into()].as_ptr(),
     );
-    libc::puts(((b.as_mut_ptr()).cast_const()));
+    libc::puts((b.as_mut_ptr()).cast_const());
     let mut y: f64 = 0_f64;
     libcc2rs::unsafe_va::vsscanf(
         (c"2.25".as_ptr().cast_mut()).cast_const() as *const libc::c_char,

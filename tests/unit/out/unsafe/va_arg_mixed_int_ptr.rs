@@ -13,14 +13,14 @@ pub unsafe fn mixed_args_0(mut count: i32, __args: Box<[VaArg]>) -> i32 {
     let mut total: i32 = 0;
     {
         let mut i: i32 = 0;
-        'loop_: while ((i) < (count)) {
+        'loop_: while (i) < (count) {
             'for_body: {
                 let mut tag: i32 = ap.arg::<i32>();
-                if ((tag) == (0)) {
+                if (tag) == (0) {
                     total += ap.arg::<i32>();
                 } else {
                     let mut ptr: *mut i32 = ap.arg::<*mut i32>();
-                    total += (*ptr);
+                    total += *ptr;
                 }
             }
             i.postfix_inc();
@@ -37,7 +37,7 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     let mut x: i32 = 100;
     assert!(
-        ((mixed_args_0(
+        (mixed_args_0(
             3,
             Box::new([
                 (0).into(),
@@ -47,15 +47,15 @@ unsafe fn main_0() -> i32 {
                 (0).into(),
                 (20).into(),
             ])
-        )) == (130))
+        )) == (130)
     );
     let mut y: i32 = 50;
-    assert!(((mixed_args_0(1, Box::new([(1).into(), (&mut y as *mut i32).into(),]))) == (50)));
+    assert!((mixed_args_0(1, Box::new([(1).into(), (&mut y as *mut i32).into(),]))) == (50));
     assert!(
-        ((mixed_args_0(
+        (mixed_args_0(
             2,
             Box::new([(0).into(), (5).into(), (0).into(), (3).into(),])
-        )) == (8))
+        )) == (8)
     );
     return 0;
 }

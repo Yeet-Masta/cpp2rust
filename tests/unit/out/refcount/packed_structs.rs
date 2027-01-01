@@ -49,14 +49,14 @@ fn main_0() -> i32 {
     let b: Value<Box<[u8]>> = Rc::new(RefCell::new((0..7).map(|_| 0_u8).collect::<Box<[u8]>>()));
     {
         let mut __tmp_0 = { (b.decay()).to_any() };
-        (__tmp_0).memcpy(&((h.as_pointer()).to_any()), (7usize));
-        ((__tmp_0).clone())
+        (__tmp_0).memcpy(&((h.as_pointer()).to_any()), 7usize);
+        (__tmp_0).clone()
     };
     {
         let mut i: u32 = 0_u32;
-        'loop_: while ((i as usize) < ::std::mem::size_of::<[u8; 7]>()) {
+        'loop_: while (i as usize) < ::std::mem::size_of::<[u8; 7]>() {
             'for_body: {
-                printf!(b"%02x", ((*b.borrow())[(i) as usize] as i32));
+                printf!(b"%02x", (*b.borrow())[(i) as usize] as i32);
             }
             i.postfix_inc();
         }
@@ -69,16 +69,11 @@ fn main_0() -> i32 {
     };
     p.d += 1_f64;
     p.s[(1) as usize].postfix_inc();
-    printf!(
-        b"%c %.1f %d\n",
-        (p.a as i32),
-        p.d,
-        (p.s[(1) as usize] as i32)
-    );
-    let mut q: Ptr<H> = (h.as_pointer());
+    printf!(b"%c %.1f %d\n", p.a as i32, p.d, p.s[(1) as usize] as i32);
+    let mut q: Ptr<H> = h.as_pointer();
     field!(q, len).with_mut(|__v| __v.postfix_inc());
-    let mut lp: Ptr<u32> = (field_ptr!(q, len));
-    printf!(b"%u %u\n", field!(q, len).read(), (lp.read()));
+    let mut lp: Ptr<u32> = field_ptr!(q, len);
+    printf!(b"%u %u\n", field!(q, len).read(), lp.read());
     let al: Value<Al> = Rc::new(RefCell::new(Al {
         c: (('c' as i32) as i8),
         v: 7,
@@ -86,7 +81,7 @@ fn main_0() -> i32 {
     printf!(
         b"%d %d\n",
         { (*al.borrow()).v },
-        ((((al.as_pointer()).to_int()).wrapping_rem(16_usize)) as i32)
+        (((al.as_pointer()).to_int()).wrapping_rem(16_usize)) as i32
     );
     0
 }

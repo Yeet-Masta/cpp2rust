@@ -117,24 +117,24 @@ fn main_0() -> i32 {
         DataMemberPointer::from_offset(offset_of_field!(V, anon_0) as isize);
     let mut q: DataMemberPointer =
         DataMemberPointer::from_offset(offset_of_field!(V, anon_0) as isize);
-    printf!(b"%d\n", ((v.decay().offset(1)).member::<i32>(p).read()));
+    printf!(b"%d\n", (v.decay().offset(1)).member::<i32>(p).read());
     (v.decay().offset(1)).member::<f32>(q).write(1.5_f32);
     printf!(
         b"%g %d %s\n",
-        ((anon_0::f(field_ptr!(v.decay().offset(1), anon_0)).read()) as f64),
+        (anon_0::f(field_ptr!(v.decay().offset(1), anon_0)).read()) as f64,
         { (*v.borrow())[(1) as usize].k },
-        (field_ref!(v.decay().offset(1), name).decay())
+        field_ref!(v.decay().offset(1), name).decay()
     );
     object!(d, D::constructor_1());
     anon_0::i(field_ptr!(field_ptr!(d.as_pointer(), __base), anon_0)).write(5);
-    let mut r: DataMemberPointer = (p).convert(((offset_of_field!(D, __base)) as isize));
-    printf!(b"%d\n", ((d.as_pointer()).member::<i32>(r).read()));
+    let mut r: DataMemberPointer = (p).convert((offset_of_field!(D, __base)) as isize);
+    printf!(b"%d\n", (d.as_pointer()).member::<i32>(r).read());
     let mut vp: Ptr<V> = v.decay().offset((1) as isize);
     (vp).member::<i32>(p).write(9);
     printf!(
         b"%d %s\n",
-        (anon_0::i(field_ptr!(v.decay().offset(1), anon_0)).read()),
-        (field_ref!(v.decay().offset(1), name).decay())
+        anon_0::i(field_ptr!(v.decay().offset(1), anon_0)).read(),
+        field_ref!(v.decay().offset(1), name).decay()
     );
     let mut n: DataMemberPointer =
         DataMemberPointer::from_offset(offset_of_field!(V, name) as isize);
@@ -143,7 +143,7 @@ fn main_0() -> i32 {
         (vp).member::<Vec<i8>>(n)
             .with_mut(|__v: &mut Vec<i8>| __v.append_chars(&__s));
     };
-    printf!(b"%s\n", (field_ref!(v.decay().offset(1), name).decay()));
+    printf!(b"%s\n", field_ref!(v.decay().offset(1), name).decay());
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

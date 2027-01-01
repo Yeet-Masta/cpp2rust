@@ -52,8 +52,8 @@ impl Rec {
         (&raw mut (*this).name).write(c"nm".as_ptr());
     }
     pub unsafe fn next(this: LvalueRef<Self>) -> u64 {
-        let this = (this.as_ptr() as *mut Rec);
-        return match (&raw mut ((*this).id)) {
+        let this = this.as_ptr() as *mut Rec;
+        return match &raw mut ((*this).id) {
             __tmp_0 => {
                 let mut __tmp_1 = __tmp_0.read_unaligned();
                 let __result = *__tmp_1.prefix_inc();
@@ -63,11 +63,11 @@ impl Rec {
         };
     }
     pub unsafe fn sum(this: LvalueRef<Const<Self>>) -> f32 {
-        let this = (this.as_ptr() as *const Rec);
+        let this = this.as_ptr() as *const Rec;
         let mut s: f32 = 0_f32;
         {
             let mut i: i32 = 0;
-            'loop_: while ((i) < (3)) {
+            'loop_: while (i) < (3) {
                 'for_body: {
                     s += (*this).f[(i) as usize];
                 }
@@ -89,10 +89,10 @@ pub struct Same {
 pub unsafe fn get_0(mut p: *const u8) -> u32 {
     let mut t: u32 = 0_u32;
     {
-        let mut __tmp_2 = { ((&mut t as *mut u32) as *mut ::libc::c_void) };
-        let mut __tmp_3 = { (p as *const ::libc::c_void) };
+        let mut __tmp_2 = { (&mut t as *mut u32) as *mut ::libc::c_void };
+        let mut __tmp_3 = { p as *const ::libc::c_void };
         if (::std::mem::size_of::<u32>()) != 0 {
-            ::std::ptr::copy_nonoverlapping((__tmp_3), (__tmp_2), (::std::mem::size_of::<u32>()))
+            ::std::ptr::copy_nonoverlapping(__tmp_3, __tmp_2, ::std::mem::size_of::<u32>())
         }
         (__tmp_2)
     };
@@ -101,10 +101,10 @@ pub unsafe fn get_0(mut p: *const u8) -> u32 {
 pub unsafe fn get_1(mut p: *const u8) -> u64 {
     let mut t: u64 = 0_u64;
     {
-        let mut __tmp_4 = { ((&mut t as *mut u64) as *mut ::libc::c_void) };
-        let mut __tmp_5 = { (p as *const ::libc::c_void) };
+        let mut __tmp_4 = { (&mut t as *mut u64) as *mut ::libc::c_void };
+        let mut __tmp_5 = { p as *const ::libc::c_void };
         if (::std::mem::size_of::<u64>()) != 0 {
-            ::std::ptr::copy_nonoverlapping((__tmp_5), (__tmp_4), (::std::mem::size_of::<u64>()))
+            ::std::ptr::copy_nonoverlapping(__tmp_5, __tmp_4, ::std::mem::size_of::<u64>())
         }
         (__tmp_4)
     };
@@ -119,10 +119,10 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     libc::printf(
         c"%zu %zu %zu %zu\n".as_ptr() as *const libc::c_char,
-        (::std::mem::size_of::<Two>()),
-        (::std::mem::size_of::<Rec>()),
-        (::std::mem::size_of::<Same>()),
-        (::std::mem::align_of::<Rec>()),
+        ::std::mem::size_of::<Two>(),
+        ::std::mem::size_of::<Rec>(),
+        ::std::mem::size_of::<Same>(),
+        ::std::mem::align_of::<Rec>(),
     );
     let mut t: Two = Two {
         a: ('a' as libc::c_char),
@@ -130,7 +130,7 @@ unsafe fn main_0() -> i32 {
         c: 2.5_f64,
         d: 3_i16,
     };
-    let mut old: i32 = match (&raw mut (t.b)) {
+    let mut old: i32 = match &raw mut (t.b) {
         __tmp_6 => {
             let mut __tmp_7 = __tmp_6.read_unaligned();
             let __result = __tmp_7.postfix_inc();
@@ -138,7 +138,7 @@ unsafe fn main_0() -> i32 {
             __result
         }
     };
-    match (&raw mut (t.b)) {
+    match &raw mut (t.b) {
         __tmp_8 => {
             let mut __tmp_9 = __tmp_8.read_unaligned();
             let __result = *__tmp_9.prefix_dec();
@@ -148,7 +148,7 @@ unsafe fn main_0() -> i32 {
     };
     t.b += 5;
     t.c *= 2_f64;
-    match (&raw mut (t.c)) {
+    match &raw mut (t.c) {
         __tmp_10 => {
             let mut __tmp_11 = __tmp_10.read_unaligned();
             let __result = __tmp_11.postfix_inc();
@@ -156,21 +156,21 @@ unsafe fn main_0() -> i32 {
             __result
         }
     };
-    let mut z: i32 = ({
+    let mut z: i32 = {
         t.b = 9;
         t.b
-    });
+    };
     libc::printf(
         c"%d %d %d %.1f %d\n".as_ptr() as *const libc::c_char,
-        (old),
-        (t.b),
-        (z),
-        (t.c),
-        (t.d as i32),
+        old,
+        t.b,
+        z,
+        t.c,
+        t.d as i32,
     );
     object!(r, Rec::constructor_1());
     r.in_.y = (r.in_.y).wrapping_add(10_u32);
-    match (&raw mut (r.in_.x)) {
+    match &raw mut (r.in_.x) {
         __tmp_12 => {
             let mut __tmp_13 = __tmp_12.read_unaligned();
             let __result = __tmp_13.postfix_inc();
@@ -180,7 +180,7 @@ unsafe fn main_0() -> i32 {
     };
     r.id <<= 2;
     r.f[(1) as usize] += 0.5_f32;
-    match (&raw mut (r.f[(2) as usize])) {
+    match &raw mut (r.f[(2) as usize]) {
         __tmp_14 => {
             let mut __tmp_15 = __tmp_14.read_unaligned();
             let __result = __tmp_15.postfix_inc();
@@ -204,38 +204,38 @@ unsafe fn main_0() -> i32 {
     };
     libc::printf(
         c"%u %u %llu %.1f %d %d %s\n".as_ptr() as *const libc::c_char,
-        (r.in_.x as i32),
-        (r.in_.y),
-        (Rec::next(LvalueRef::bind(&raw mut r))),
-        (Rec::sum(LvalueRef::bind(&raw const r)) as f64),
-        (r.__bits0.bits::<u32>(0, 5) as i32),
-        (r.__bits0.bits::<u32>(5, 11) as i32),
-        (r.name),
+        r.in_.x as i32,
+        r.in_.y,
+        Rec::next(LvalueRef::bind(&raw mut r)),
+        Rec::sum(LvalueRef::bind(&raw const r)) as f64,
+        r.__bits0.bits::<u32>(0, 5) as i32,
+        r.__bits0.bits::<u32>(5, 11) as i32,
+        r.name,
     );
     let mut b: [u8; 39] = [0_u8; 39];
     {
-        let mut __tmp_19 = { (b.as_mut_ptr() as *mut ::libc::c_void) };
-        let mut __tmp_20 = { ((&mut r as *mut Rec) as *const ::libc::c_void) };
+        let mut __tmp_19 = { b.as_mut_ptr() as *mut ::libc::c_void };
+        let mut __tmp_20 = { (&mut r as *mut Rec) as *const ::libc::c_void };
         if (::std::mem::size_of::<Rec>()) != 0 {
-            ::std::ptr::copy_nonoverlapping((__tmp_20), (__tmp_19), (::std::mem::size_of::<Rec>()))
+            ::std::ptr::copy_nonoverlapping(__tmp_20, __tmp_19, ::std::mem::size_of::<Rec>())
         }
         (__tmp_19)
     };
     libc::printf(
         c"%u %llu\n".as_ptr() as *const libc::c_char,
-        (get_0((b.as_mut_ptr().offset((5) as isize)).cast_const())),
-        (get_1((b.as_mut_ptr().offset((9) as isize)).cast_const())),
+        get_0((b.as_mut_ptr().offset((5) as isize)).cast_const()),
+        get_1((b.as_mut_ptr().offset((9) as isize)).cast_const()),
     );
     let mut s: Rec = r;
     let mut in_: Inner = s.in_;
     in_.y = 1_u32;
     s.in_ = in_;
-    object!(v, (CxxVector<Rec>), |v| Constructor::construct(
-        (v),
-        ((2_usize), (&mut s).bind_lvalue_const())
+    object!(v, CxxVector<Rec>, |v| Constructor::construct(
+        v,
+        (2_usize, (&mut s).bind_lvalue_const())
     ));
-    (*(v).element((1_usize))).id = 77_u64;
-    match (&raw mut ((*(v).element((1_usize))).name)) {
+    (*(v).element(1_usize)).id = 77_u64;
+    match &raw mut ((*(v).element(1_usize)).name) {
         __tmp_21 => {
             let mut __tmp_22 = __tmp_21.read_unaligned();
             let __result = __tmp_22.postfix_inc();
@@ -245,42 +245,42 @@ unsafe fn main_0() -> i32 {
     };
     libc::printf(
         c"%u %u %llu %s\n".as_ptr() as *const libc::c_char,
-        (r.in_.y),
-        ((*(v).element((0_usize))).in_.y),
-        ((*(v).element((1_usize))).id),
-        ((*(v).element((1_usize))).name),
+        r.in_.y,
+        (*(v).element(0_usize)).in_.y,
+        (*(v).element(1_usize)).id,
+        (*(v).element(1_usize)).name,
     );
-    let mut p: *mut Rec = (&mut (*(v).element((0_usize))) as *mut Rec);
-    (*p).id = if ((*p).in_.y != 0) {
+    let mut p: *mut Rec = &mut (*(v).element(0_usize)) as *mut Rec;
+    (*p).id = if (*p).in_.y != 0 {
         ((*p).id).wrapping_add(1_u64)
     } else {
         0_u64
     };
-    let mut raw_: *mut u8 = ((&raw mut (*p).id as *mut u64) as *mut u8);
+    let mut raw_: *mut u8 = (&raw mut (*p).id as *mut u64) as *mut u8;
     libc::printf(
         c"%d\n".as_ptr() as *const libc::c_char,
-        ((*raw_.offset((0) as isize)) as i32),
+        (*raw_.offset((0) as isize)) as i32,
     );
     (*p).f[((*p).kind) as usize] = 8_f32;
     libc::printf(
         c"%.1f %d\n".as_ptr() as *const libc::c_char,
-        ((*p).f[(1) as usize] as f64),
-        (((((*p).id) > (5_u64)) && (((*p).f[(1) as usize]) < (9_f32))) as i32),
+        (*p).f[(1) as usize] as f64,
+        ((((*p).id) > (5_u64)) && (((*p).f[(1) as usize]) < (9_f32))) as i32,
     );
     0
 }
 impl Constructor<(LvalueRef<Const<Self>>,)> for Rec {
     unsafe fn construct(__return: *mut Self, __args: (LvalueRef<Const<Self>>,)) {
         let (args,) = __args;
-        let args = (args.as_ptr() as *const Self);
-        __return.write((*args));
+        let args = args.as_ptr() as *const Self;
+        __return.write(*args);
     }
 }
 impl Constructor<(RvalueRef<Self>,)> for Rec {
     unsafe fn construct(__return: *mut Self, __args: (RvalueRef<Self>,)) {
         let (args,) = __args;
-        let args = (args.as_ptr() as *mut Self);
-        __return.write((*args));
+        let args = args.as_ptr() as *mut Self;
+        __return.write(*args);
     }
 }
 pub unsafe fn __cpp2rust_init_globals() {}

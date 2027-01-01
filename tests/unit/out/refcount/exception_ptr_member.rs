@@ -63,27 +63,27 @@ fn main_0() -> i32 {
     object!(d, B::constructor_3(RvalueRef::bind(c.as_pointer())));
     assign!(b = d);
     match ::libcc2rs::catch::<()>(&["i"], || {
-        libcc2rs::rethrow_exception(({ (*b.borrow()).e.clone() }));
+        libcc2rs::rethrow_exception({ (*b.borrow()).e.clone() });
         ::libcc2rs::Flow::Next
     }) {
         Ok(::libcc2rs::Flow::Next) => {}
         Err(__caught) => {
             if let Some(__thrown) = __caught.get::<Ptr<i32>>("i") {
-                let mut i: i32 = (__thrown.read());
+                let mut i: i32 = __thrown.read();
                 {
                     temporary!(__tmp_0: Value<ExceptionPtr > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                     printf!(
                         b"%d %d %d\n",
                         i,
                         {
-                            ((((*c.borrow()).e)
+                            (((*c.borrow()).e)
                                 == (*temporary!(
                                     __tmp_0 = Rc::new(RefCell::new(ExceptionPtr::default()))
                                 )
                                 .upgrade()
-                                .deref())) as i32)
+                                .deref())) as i32
                         },
-                        ((((*d.borrow()).e) == ((*b.borrow()).e)) as i32)
+                        (((*d.borrow()).e) == ((*b.borrow()).e)) as i32
                     )
                 };
             } else {

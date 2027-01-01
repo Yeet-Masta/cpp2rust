@@ -20,7 +20,7 @@ unsafe fn main_0() -> i32 {
         (&mut (arr1.as_mut_ptr().offset((5) as isize))).bind_parameter_object(),
         (&mut (FnPtr::<fn(i32, i32) -> bool>::new(|mut x: i32, mut y: i32| -> bool {
             unsafe {
-                return ((x) < (y));
+                return (x) < (y);
             }
         })))
             .bind_parameter_object(),

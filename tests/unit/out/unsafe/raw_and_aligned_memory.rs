@@ -25,8 +25,8 @@ impl Dy {
 }
 impl Destructible for Dy {
     unsafe fn destroy(this: LvalueRef<Self>) {
-        let this = (this.as_ptr() as *mut Dy);
-        libc::printf(c"~Dy%d\n".as_ptr() as *const libc::c_char, ((*this).k));
+        let this = this.as_ptr() as *mut Dy;
+        libc::printf(c"~Dy%d\n".as_ptr() as *const libc::c_char, (*this).k);
     }
 }
 pub unsafe fn get_0() -> i32 {
@@ -46,7 +46,7 @@ pub static mut dy_1: libcc2rs::LazyStatic<Box<Dy>> = libcc2rs::LazyStatic::new(|
 unsafe fn __init_dy_1() {
     Dy::constructor_1(
         &raw mut (*&mut **libcc2rs::LazyStatic::get(&raw mut dy_1)),
-        (&raw mut (*&mut **libcc2rs::LazyStatic::get(&raw mut dy_1)) as *mut Dy),
+        &raw mut (*&mut **libcc2rs::LazyStatic::get(&raw mut dy_1)) as *mut Dy,
         get_0(),
     );
 }
@@ -62,8 +62,8 @@ pub struct Ag {
 }
 impl Ag {
     pub unsafe fn constructor_3(this: *mut Self, _a0: RvalueRef<Ag>) {
-        let _a0 = (_a0.as_ptr() as *mut Ag);
-        (&raw mut (*this).s).write(std::mem::replace((&mut (*_a0).s), vec![0]));
+        let _a0 = _a0.as_ptr() as *mut Ag;
+        (&raw mut (*this).s).write(std::mem::replace(&mut (*_a0).s, vec![0]));
         (&raw mut (*this).a).write((*_a0).a);
     }
     pub unsafe fn constructor_1(this: *mut Self) {
@@ -85,21 +85,21 @@ pub static mut ag_3: libcc2rs::LazyStatic<Ag> = libcc2rs::LazyStatic::new(|| uns
 unsafe fn __init_ag_3() {
     {
         (&raw mut (*(&raw mut (*libcc2rs::LazyStatic::get(&raw mut ag_3)))).s).write({
-            let mut __tmp2 = (std::slice::from_raw_parts(
-                (c"x".as_ptr()),
+            let mut __tmp2 = std::slice::from_raw_parts(
+                c"x".as_ptr(),
                 (0..).take_while(|&i| *(c"x".as_ptr()).add(i) != 0).count() + 1,
             )
-            .to_vec());
+            .to_vec();
             __tmp2.pop();
             __tmp2.extend_from_slice(::std::slice::from_raw_parts(
-                (c"y".as_ptr()),
+                c"y".as_ptr(),
                 (0..).position(|i| *(c"y".as_ptr()).add(i) == 0).unwrap(),
             ));
             __tmp2.push(0);
             __tmp2
         });
         (&raw mut (*(&raw mut (*libcc2rs::LazyStatic::get(&raw mut ag_3)))).a)
-            .write((&raw mut (*libcc2rs::LazyStatic::get(&raw mut ag_3)) as *mut Ag));
+            .write(&raw mut (*libcc2rs::LazyStatic::get(&raw mut ag_3)) as *mut Ag);
     };
 }
 #[repr(C, align(32))]
@@ -134,7 +134,7 @@ pub static mut si_4: libcc2rs::LazyStatic<SI> =
 unsafe fn __init_si_4() {
     {
         (&raw mut (*(&raw mut (*libcc2rs::LazyStatic::get(&raw mut si_4)))).me)
-            .write((&raw mut (*libcc2rs::LazyStatic::get(&raw mut si_4)) as *mut SI));
+            .write(&raw mut (*libcc2rs::LazyStatic::get(&raw mut si_4)) as *mut SI);
         (&raw mut (*(&raw mut (*libcc2rs::LazyStatic::get(&raw mut si_4)))).k).write(4);
     };
 }
@@ -164,8 +164,8 @@ pub struct Node {
 }
 impl Node {
     pub unsafe fn constructor_3(this: *mut Self, _a0: RvalueRef<Node>) {
-        let _a0 = (_a0.as_ptr() as *mut Node);
-        (&raw mut (*this).n).write(std::mem::replace((&mut (*_a0).n), vec![0]));
+        let _a0 = _a0.as_ptr() as *mut Node;
+        (&raw mut (*this).n).write(std::mem::replace(&mut (*_a0).n, vec![0]));
         (&raw mut (*this).up).write((*_a0).up);
     }
     pub unsafe fn constructor_1(this: *mut Self) {
@@ -177,7 +177,7 @@ pub static mut root_6: libcc2rs::LazyStatic<Node> = libcc2rs::LazyStatic::new(||
     {
         let __static: Node = Node {
             n: std::slice::from_raw_parts(
-                (c"root".as_ptr()),
+                c"root".as_ptr(),
                 (0..)
                     .take_while(|&i| *(c"root".as_ptr()).add(i) != 0)
                     .count()
@@ -198,7 +198,7 @@ pub static mut kid_7: libcc2rs::LazyStatic<Node> = libcc2rs::LazyStatic::new(|| 
     {
         let __static: Node = Node {
             n: std::slice::from_raw_parts(
-                (c"kid".as_ptr()),
+                c"kid".as_ptr(),
                 (0..)
                     .take_while(|&i| *(c"kid".as_ptr()).add(i) != 0)
                     .count()
@@ -216,16 +216,16 @@ pub static mut kid_7: libcc2rs::LazyStatic<Node> = libcc2rs::LazyStatic::new(|| 
     }
 });
 pub unsafe fn acc_8(a: LvalueRef<i32>, b: LvalueRef<i32>) {
-    let a = (a.as_ptr() as *mut i32);
-    let b = (b.as_ptr() as *mut i32);
+    let a = a.as_ptr() as *mut i32;
+    let b = b.as_ptr() as *mut i32;
     (*a) = 1;
     (*b) = 2;
-    (*a) += (*b);
-    libc::printf(c"%d %d\n".as_ptr() as *const libc::c_char, (*a), (*b));
+    (*a) += *b;
+    libc::printf(c"%d %d\n".as_ptr() as *const libc::c_char, *a, *b);
 }
 pub unsafe fn app_9(a: LvalueRef<Vec<libc::c_char>>, b: LvalueRef<Const<Vec<libc::c_char>>>) {
-    let a = (a.as_ptr() as *mut Vec<libc::c_char>);
-    let b = (b.as_ptr() as *const Vec<libc::c_char>);
+    let a = a.as_ptr() as *mut Vec<libc::c_char>;
+    let b = b.as_ptr() as *const Vec<libc::c_char>;
     {
         (*a).append_chars((*b).chars());
     };
@@ -244,23 +244,23 @@ pub struct P {
 }
 impl P {
     pub unsafe fn add(this: LvalueRef<Self>, x: LvalueRef<Const<i32>>) {
-        let this = (this.as_ptr() as *mut P);
-        let x = (x.as_ptr() as *const i32);
-        CxxVector::push_back((&mut (*this).v).bind_lvalue(), (*x));
-        CxxVector::push_back((&mut (*this).v).bind_lvalue(), (*x));
+        let this = this.as_ptr() as *mut P;
+        let x = x.as_ptr() as *const i32;
+        CxxVector::push_back((&mut (*this).v).bind_lvalue(), *x);
+        CxxVector::push_back((&mut (*this).v).bind_lvalue(), *x);
     }
     pub unsafe fn constructor_3(this: *mut Self, _a0: RvalueRef<P>) {
-        let _a0 = (_a0.as_ptr() as *mut P);
-        Constructor::construct((&raw mut (*this).v), ((&mut (*_a0).v).bind_rvalue(),));
+        let _a0 = _a0.as_ptr() as *mut P;
+        Constructor::construct(&raw mut (*this).v, ((&mut (*_a0).v).bind_rvalue(),));
     }
     pub unsafe fn constructor_1(this: *mut Self) {
-        Constructor::construct((&raw mut (*this).v), ());
+        Constructor::construct(&raw mut (*this).v, ());
     }
 }
 pub unsafe fn pick_10(a: LvalueRef<i32>, b: LvalueRef<i32>, mut c: bool) -> LvalueRef<i32> {
-    let a = (a.as_ptr() as *mut i32);
-    let b = (b.as_ptr() as *mut i32);
-    return LvalueRef::bind(if c { (a) } else { (b) });
+    let a = a.as_ptr() as *mut i32;
+    let b = b.as_ptr() as *mut i32;
+    return LvalueRef::bind(if c { a } else { b });
 }
 pub fn main() {
     unsafe {
@@ -271,14 +271,14 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     libc::printf(
         c"%d %s\n".as_ptr() as *const libc::c_char,
-        ((*(*&mut **libcc2rs::LazyStatic::get(&raw mut dy_1)).p).k),
-        (((*(*libcc2rs::LazyStatic::get(&raw mut ag_3)).a).s).as_ptr()),
+        (*(*&mut **libcc2rs::LazyStatic::get(&raw mut dy_1)).p).k,
+        ((*(*libcc2rs::LazyStatic::get(&raw mut ag_3)).a).s).as_ptr(),
     );
-    let mut p: *mut Al = (Box::leak(Box::<Al>::new(<Al>::default())) as *mut Al);
+    let mut p: *mut Al = Box::leak(Box::<Al>::new(<Al>::default())) as *mut Al;
     libc::printf(
         c"%d %d\n".as_ptr() as *const libc::c_char,
-        ((*p).v),
-        (((p as usize).wrapping_rem(32_usize)) as i32),
+        (*p).v,
+        ((p as usize).wrapping_rem(32_usize)) as i32,
     );
     {
         let __p = p;
@@ -286,8 +286,8 @@ unsafe fn main_0() -> i32 {
             ::std::mem::drop(Box::from_raw(__p))
         }
     };
-    let mut q: *mut i32 = (Box::leak(Box::new(3)) as *mut i32);
-    libc::printf(c"%d\n".as_ptr() as *const libc::c_char, (*q));
+    let mut q: *mut i32 = Box::leak(Box::new(3)) as *mut i32;
+    libc::printf(c"%d\n".as_ptr() as *const libc::c_char, *q);
     {
         let __p = q;
         if !__p.is_null() {
@@ -296,32 +296,32 @@ unsafe fn main_0() -> i32 {
     };
     libc::printf(
         c"%d %d %d\n".as_ptr() as *const libc::c_char,
-        ((*(*(*libcc2rs::LazyStatic::get(&raw mut si_4)).me).me).k),
-        ((*(*libcc2rs::LazyStatic::get(&raw mut arr_5))[(0) as usize].me).k),
-        ((*(*libcc2rs::LazyStatic::get(&raw mut arr_5))[(1) as usize].me).k),
+        (*(*(*libcc2rs::LazyStatic::get(&raw mut si_4)).me).me).k,
+        (*(*libcc2rs::LazyStatic::get(&raw mut arr_5))[(0) as usize].me).k,
+        (*(*libcc2rs::LazyStatic::get(&raw mut arr_5))[(1) as usize].me).k,
     );
     libc::printf(
         c"%s\n".as_ptr() as *const libc::c_char,
-        (((*(*libcc2rs::LazyStatic::get(&raw mut kid_7)).up).n).as_ptr()),
+        ((*(*libcc2rs::LazyStatic::get(&raw mut kid_7)).up).n).as_ptr(),
     );
     let mut z: i32 = 0_i32;
-    ({
+    {
         let _a: *mut i32 = &mut z;
         let _b: *mut i32 = &mut z;
         acc_8(LvalueRef::bind(_a), LvalueRef::bind(_b))
-    });
+    };
     let mut s: Vec<libc::c_char> = std::slice::from_raw_parts(
-        (c"ab".as_ptr()),
+        c"ab".as_ptr(),
         (0..).take_while(|&i| *(c"ab".as_ptr()).add(i) != 0).count() + 1,
     )
     .to_vec();
     let _dtor_s = DestroyGuard::new(&raw mut s);
-    ({
+    {
         let _a: *mut Vec<libc::c_char> = &mut s;
         let _b: *const Vec<libc::c_char> = &s;
         app_9(LvalueRef::bind(_a), LvalueRef::bind(_b))
-    });
-    libc::printf(c"%s\n".as_ptr() as *const libc::c_char, ((s).as_ptr()));
+    };
+    libc::printf(c"%s\n".as_ptr() as *const libc::c_char, (s).as_ptr());
     object!(pp, P::constructor_1());
     {
         temporary!(__tmp_1: [ i32 ; 1] = ZeroInitialization::zero_init());
@@ -330,22 +330,21 @@ unsafe fn main_0() -> i32 {
             CxxVector::assign_list(
                 (&mut pp.v).bind_lvalue(),
                 (temporary!(
-                    __tmp_0 =
-                        CxxInitializerList::new((temporary!(__tmp_1 = [5,]) as *const i32), 1)
+                    __tmp_0 = CxxInitializerList::new(temporary!(__tmp_1 = [5,]) as *const i32, 1)
                 ))
                 .bind_parameter_object(),
             );
         }
     };
-    CxxVector::reserve((&mut pp.v).bind_lvalue(), (9_usize));
-    ({
-        let _x: *const i32 = &(*(pp.v).element((0_usize)));
+    CxxVector::reserve((&mut pp.v).bind_lvalue(), 9_usize);
+    {
+        let _x: *const i32 = &(*(pp.v).element(0_usize));
         P::add(LvalueRef::bind(&raw mut pp), LvalueRef::bind(_x))
-    });
+    };
     libc::printf(
         c"%zu %d\n".as_ptr() as *const libc::c_char,
-        ((pp.v).size()),
-        (*(pp.v).element((2_usize))),
+        (pp.v).size(),
+        *(pp.v).element(2_usize),
     );
     let mut a: i32 = 1;
     let mut b: i32 = 2;
@@ -357,24 +356,24 @@ unsafe fn main_0() -> i32 {
         ((pick_10(LvalueRef::bind(&mut a), LvalueRef::bind(&mut b), false)).as_ptr() as *mut i32)
             .bind_lvalue(),
     );
-    libc::printf(c"%d %d\n".as_ptr() as *const libc::c_char, (a), (b));
+    libc::printf(c"%d %d\n".as_ptr() as *const libc::c_char, a, b);
     let mut raw_: *mut ::libc::c_void =
-        c_malloc(((3_usize).wrapping_mul((::std::mem::size_of::<[i32; 2]>() as usize))));
-    let mut m: *mut [i32; 2] = (raw_ as *mut [i32; 2]);
+        c_malloc((3_usize).wrapping_mul(::std::mem::size_of::<[i32; 2]>() as usize));
+    let mut m: *mut [i32; 2] = raw_ as *mut [i32; 2];
     (*m.offset((1) as isize))[(1) as usize] = 6;
     (*m.offset((2) as isize))[(0) as usize] = 5;
     libc::printf(
         c"%d %d\n".as_ptr() as *const libc::c_char,
-        ((*m.offset((1) as isize))[(1) as usize]),
-        (*((*m.offset((1) as isize)).as_mut_ptr().offset((2) as isize))),
+        (*m.offset((1) as isize))[(1) as usize],
+        *((*m.offset((1) as isize)).as_mut_ptr().offset((2) as isize)),
     );
-    c_free((raw_));
-    let mut buf: [libc::c_char; 64] = [(0 as libc::c_char); 64];
+    c_free(raw_);
+    let mut buf: [libc::c_char; 64] = [0 as libc::c_char; 64];
     let mut sp: *mut Vec<libc::c_char> = {
         let __p: *mut Vec<libc::c_char> = (buf.as_mut_ptr() as *mut ::libc::c_void).cast();
         (__p).write(
             std::slice::from_raw_parts(
-                (c"place".as_ptr()),
+                c"place".as_ptr(),
                 (0..)
                     .take_while(|&i| *(c"place".as_ptr()).add(i) != 0)
                     .count()
@@ -386,18 +385,18 @@ unsafe fn main_0() -> i32 {
     };
     libc::printf(
         c"%s\n".as_ptr() as *const libc::c_char,
-        ((*(sp).cast_const()).as_ptr()),
+        (*(sp).cast_const()).as_ptr(),
     );
     destroy_at_11(sp);
     let mut mm: [u128; 2] = [0; 2];
     libc::printf(
         c"%zu\n".as_ptr() as *const libc::c_char,
-        (::std::mem::align_of::<[u128; 2]>()),
+        ::std::mem::align_of::<[u128; 2]>(),
     );
     libcc2rs::LazyStatic::get(&raw mut ls_12);
     libc::printf(
         c"%s\n".as_ptr() as *const libc::c_char,
-        ((*(*libcc2rs::LazyStatic::get(&raw mut ls_12))).as_ptr()),
+        (*(*libcc2rs::LazyStatic::get(&raw mut ls_12))).as_ptr(),
     );
     return 0;
 }
@@ -405,7 +404,7 @@ static mut __static_tmp_0: libcc2rs::LazyStatic<Vec<libc::c_char>> =
     libcc2rs::LazyStatic::new(|| unsafe {
         {
             let __static: Vec<libc::c_char> = std::slice::from_raw_parts(
-                (c"ext".as_ptr()),
+                c"ext".as_ptr(),
                 (0..)
                     .take_while(|&i| *(c"ext".as_ptr()).add(i) != 0)
                     .count()

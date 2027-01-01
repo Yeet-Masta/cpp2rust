@@ -44,19 +44,19 @@ pub unsafe fn test_0() {
     obj.__base_1.value = 2;
     obj.own = 3;
     assert!(
-        ((*(&mut obj.__base_1 as *mut p2_object_of_derived_class_DeclaresValue
+        (*(&mut obj.__base_1 as *mut p2_object_of_derived_class_DeclaresValue
             as *mut p2_object_of_derived_class_DeclaresValue)
             .wrapping_byte_offset((pm).offset())
             .cast::<i32>())
-            == (2))
+            == (2)
     );
     (*(&mut obj.__base_1 as *mut p2_object_of_derived_class_DeclaresValue
         as *mut p2_object_of_derived_class_DeclaresValue)
         .wrapping_byte_offset((pm).offset())
         .cast::<i32>()) = 4;
-    assert!(((obj.__base_1.value) == (4)));
-    assert!(((obj.__base.preceding) == (1)));
-    assert!(((obj.own) == (3)));
+    assert!((obj.__base_1.value) == (4));
+    assert!((obj.__base.preceding) == (1));
+    assert!((obj.own) == (3));
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -95,19 +95,19 @@ pub unsafe fn test_1() {
     obj.__base_1.value = 2;
     obj.own = 3;
     let mut p: *mut p3_arrow_star_pointer_to_derived_class_InheritsValue =
-        (&mut obj as *mut p3_arrow_star_pointer_to_derived_class_InheritsValue);
+        &mut obj as *mut p3_arrow_star_pointer_to_derived_class_InheritsValue;
     assert!(
-        ((*(base_ptr!(p, __base_1) as *mut p3_arrow_star_pointer_to_derived_class_DeclaresValue)
+        (*(base_ptr!(p, __base_1) as *mut p3_arrow_star_pointer_to_derived_class_DeclaresValue)
             .wrapping_byte_offset((pm).offset())
             .cast::<i32>())
-            == (2))
+            == (2)
     );
     (*(base_ptr!(p, __base_1) as *mut p3_arrow_star_pointer_to_derived_class_DeclaresValue)
         .wrapping_byte_offset((pm).offset())
         .cast::<i32>()) = 4;
-    assert!(((obj.__base_1.value) == (4)));
-    assert!(((obj.__base.preceding) == (1)));
-    assert!(((obj.own) == (3)));
+    assert!((obj.__base_1.value) == (4));
+    assert!((obj.__base.preceding) == (1));
+    assert!((obj.own) == (3));
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -119,7 +119,7 @@ pub struct p6_member_function_call_AccumulatesCalls {
 }
 impl p6_member_function_call_AccumulatesCalls {
     pub unsafe fn add(this: LvalueRef<Self>, mut amount: i32) -> i32 {
-        let this = (this.as_ptr() as *mut p6_member_function_call_AccumulatesCalls);
+        let this = this.as_ptr() as *mut p6_member_function_call_AccumulatesCalls;
         (*this).total += amount;
         return (*this).total;
     }
@@ -143,14 +143,14 @@ pub unsafe fn test_2() {
         <p6_member_function_call_AccumulatesCalls>::default();
     let mut second: p6_member_function_call_AccumulatesCalls =
         <p6_member_function_call_AccumulatesCalls>::default();
-    assert!(((pmf.call(LvalueRef::bind(&mut first), 3,)) == (3)));
-    assert!(((first.total) == (3)));
-    assert!(((second.total) == (0)));
+    assert!((pmf.call(LvalueRef::bind(&mut first), 3,)) == (3));
+    assert!((first.total) == (3));
+    assert!((second.total) == (0));
     let mut p: *mut p6_member_function_call_AccumulatesCalls =
-        (&mut second as *mut p6_member_function_call_AccumulatesCalls);
-    assert!(((pmf.call(LvalueRef::bind(&mut (*p)), 4,)) == (4)));
-    assert!(((first.total) == (3)));
-    assert!(((second.total) == (4)));
+        &mut second as *mut p6_member_function_call_AccumulatesCalls;
+    assert!((pmf.call(LvalueRef::bind(&mut (*p)), 4,)) == (4));
+    assert!((first.total) == (3));
+    assert!((second.total) == (4));
 }
 pub static mut base_calls_3: std::cell::LazyCell<i32> =
     std::cell::LazyCell::new(|| unsafe { 0_i32 });
@@ -194,7 +194,7 @@ impl p6_pointer_to_virtual_member_function_DeclaresVirtual {
             },
             run: |__this| unsafe {
                 p6_pointer_to_virtual_member_function_DeclaresVirtual::run(LvalueRef::bind(
-                    (__this.as_ptr() as *mut p6_pointer_to_virtual_member_function_DeclaresVirtual),
+                    __this.as_ptr() as *mut p6_pointer_to_virtual_member_function_DeclaresVirtual,
                 ))
             },
         };
@@ -210,7 +210,7 @@ impl p6_pointer_to_virtual_member_function_DeclaresVirtual {
 }
 impl p6_pointer_to_virtual_member_function_DeclaresVirtual {
     pub unsafe fn run(this: LvalueRef<Self>) {
-        let this = (this.as_ptr() as *mut p6_pointer_to_virtual_member_function_DeclaresVirtual);
+        let this = this.as_ptr() as *mut p6_pointer_to_virtual_member_function_DeclaresVirtual;
         (*std::cell::LazyCell::force_mut(&mut *&raw mut base_calls_3)).prefix_inc();
     }
     pub unsafe fn constructor_1(this: *mut Self) {
@@ -222,7 +222,7 @@ impl p6_pointer_to_virtual_member_function_DeclaresVirtual {
         this: *mut Self,
         _a0: LvalueRef<Const<p6_pointer_to_virtual_member_function_DeclaresVirtual>>,
     ) {
-        let _a0 = (_a0.as_ptr() as *const p6_pointer_to_virtual_member_function_DeclaresVirtual);
+        let _a0 = _a0.as_ptr() as *const p6_pointer_to_virtual_member_function_DeclaresVirtual;
         (&raw mut (*this).__vptr).write(VPtr::new(
             &p6_pointer_to_virtual_member_function_DeclaresVirtual::__VTABLE_0,
         ));
@@ -231,7 +231,7 @@ impl p6_pointer_to_virtual_member_function_DeclaresVirtual {
         this: *mut Self,
         _a0: RvalueRef<p6_pointer_to_virtual_member_function_DeclaresVirtual>,
     ) {
-        let _a0 = (_a0.as_ptr() as *mut p6_pointer_to_virtual_member_function_DeclaresVirtual);
+        let _a0 = _a0.as_ptr() as *mut p6_pointer_to_virtual_member_function_DeclaresVirtual;
         (&raw mut (*this).__vptr).write(VPtr::new(
             &p6_pointer_to_virtual_member_function_DeclaresVirtual::__VTABLE_0,
         ));
@@ -253,12 +253,12 @@ impl p6_pointer_to_virtual_member_function_OverridesVirtual {
                 c"N37p6_pointer_to_virtual_member_function16OverridesVirtualE",
             ),
             __cast: |__this, __type| unsafe {
-                let __p = (derived_ptr!(
+                let __p = derived_ptr!(
                     __this,
                     p6_pointer_to_virtual_member_function_OverridesVirtual,
                     __base
                 )
-                    as *mut p6_pointer_to_virtual_member_function_OverridesVirtual);
+                    as *mut p6_pointer_to_virtual_member_function_OverridesVirtual;
                 if __type == ::std::any::TypeId::of::<()>() {
                     return __p.cast();
                 }
@@ -281,13 +281,13 @@ impl p6_pointer_to_virtual_member_function_OverridesVirtual {
             },
             run: |__this| unsafe {
                 p6_pointer_to_virtual_member_function_OverridesVirtual::run(LvalueRef::bind(
-                    (derived_ptr!(
-                        (__this.as_ptr()
-                            as *mut p6_pointer_to_virtual_member_function_DeclaresVirtual),
+                    derived_ptr!(
+                        __this.as_ptr()
+                            as *mut p6_pointer_to_virtual_member_function_DeclaresVirtual,
                         p6_pointer_to_virtual_member_function_OverridesVirtual,
                         __base
                     )
-                        as *mut p6_pointer_to_virtual_member_function_OverridesVirtual),
+                        as *mut p6_pointer_to_virtual_member_function_OverridesVirtual,
                 ))
             },
         };
@@ -295,16 +295,16 @@ impl p6_pointer_to_virtual_member_function_OverridesVirtual {
         this: LvalueRef<p6_pointer_to_virtual_member_function_OverridesVirtual>,
     ) {
         p6_pointer_to_virtual_member_function_DeclaresVirtual::run_virtual(LvalueRef::bind(
-            (base_ptr!(
-                (this.as_ptr() as *mut p6_pointer_to_virtual_member_function_OverridesVirtual),
+            base_ptr!(
+                this.as_ptr() as *mut p6_pointer_to_virtual_member_function_OverridesVirtual,
                 __base
-            ) as *mut p6_pointer_to_virtual_member_function_DeclaresVirtual),
+            ) as *mut p6_pointer_to_virtual_member_function_DeclaresVirtual,
         ))
     }
 }
 impl p6_pointer_to_virtual_member_function_OverridesVirtual {
     pub unsafe fn run(this: LvalueRef<Self>) {
-        let this = (this.as_ptr() as *mut p6_pointer_to_virtual_member_function_OverridesVirtual);
+        let this = this.as_ptr() as *mut p6_pointer_to_virtual_member_function_OverridesVirtual;
         (*std::cell::LazyCell::force_mut(&mut *&raw mut override_calls_4)).prefix_inc();
     }
     pub unsafe fn constructor_1(this: *mut Self) {
@@ -319,7 +319,7 @@ impl p6_pointer_to_virtual_member_function_OverridesVirtual {
         this: *mut Self,
         _a0: LvalueRef<Const<p6_pointer_to_virtual_member_function_OverridesVirtual>>,
     ) {
-        let _a0 = (_a0.as_ptr() as *const p6_pointer_to_virtual_member_function_OverridesVirtual);
+        let _a0 = _a0.as_ptr() as *const p6_pointer_to_virtual_member_function_OverridesVirtual;
         p6_pointer_to_virtual_member_function_DeclaresVirtual::constructor_2(
             &raw mut (*this).__base,
             LvalueRef::bind(&(*_a0).__base),
@@ -332,7 +332,7 @@ impl p6_pointer_to_virtual_member_function_OverridesVirtual {
         this: *mut Self,
         _a0: RvalueRef<p6_pointer_to_virtual_member_function_OverridesVirtual>,
     ) {
-        let _a0 = (_a0.as_ptr() as *mut p6_pointer_to_virtual_member_function_OverridesVirtual);
+        let _a0 = _a0.as_ptr() as *mut p6_pointer_to_virtual_member_function_OverridesVirtual;
         p6_pointer_to_virtual_member_function_DeclaresVirtual::constructor_3(
             &raw mut (*this).__base,
             RvalueRef::bind(&mut (*_a0).__base),
@@ -358,12 +358,12 @@ pub unsafe fn test_5() {
         p6_pointer_to_virtual_member_function_OverridesVirtual::constructor_1()
     );
     pmf.call(LvalueRef::bind(&mut base));
-    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut base_calls_3)) == (1)));
-    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut override_calls_4)) == (0)));
+    assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut base_calls_3)) == (1));
+    assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut override_calls_4)) == (0));
     let ref_: *mut p6_pointer_to_virtual_member_function_DeclaresVirtual = &mut overrider.__base;
     pmf.call(LvalueRef::bind(ref_));
-    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut base_calls_3)) == (1)));
-    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut override_calls_4)) == (1)));
+    assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut base_calls_3)) == (1));
+    assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut override_calls_4)) == (1));
 }
 pub fn main() {
     unsafe {

@@ -37,10 +37,10 @@ pub unsafe fn test_0() {
     obj.__base.own = 1;
     obj.value = 2;
     let base: *mut p13_derived_to_base_data_member_LacksValue = &mut obj.__base;
-    assert!(((*(base).wrapping_byte_offset((pm).offset()).cast::<i32>()) == (2)));
+    assert!((*(base).wrapping_byte_offset((pm).offset()).cast::<i32>()) == (2));
     (*(base).wrapping_byte_offset((pm).offset()).cast::<i32>()) = 3;
-    assert!(((obj.value) == (3)));
-    assert!(((obj.__base.own) == (1)));
+    assert!((obj.value) == (3));
+    assert!((obj.__base.own) == (1));
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -61,7 +61,7 @@ pub struct p13_derived_to_base_member_function_AddsIncrement {
 }
 impl p13_derived_to_base_member_function_AddsIncrement {
     pub unsafe fn increment(this: LvalueRef<Self>) {
-        let this = (this.as_ptr() as *mut p13_derived_to_base_member_function_AddsIncrement);
+        let this = this.as_ptr() as *mut p13_derived_to_base_member_function_AddsIncrement;
         (*this).value.prefix_inc();
     }
 }
@@ -82,8 +82,8 @@ pub unsafe fn test_1() {
     obj.value = 2;
     let base: *mut p13_derived_to_base_member_function_LacksIncrement = &mut obj.__base;
     pmf.call(LvalueRef::bind(base));
-    assert!(((obj.value) == (3)));
-    assert!(((obj.__base.own) == (1)));
+    assert!((obj.value) == (3));
+    assert!((obj.__base.own) == (1));
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -115,7 +115,7 @@ pub unsafe fn test_2() {
     let mut base_pm: DataMemberPointer = (derived_pm).convert(
         -((::std::mem::offset_of!(p13_null_converts_to_null_InheritsValue, __base_1)) as isize),
     );
-    assert!(((base_pm).is_null()));
+    assert!((base_pm).is_null());
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -147,26 +147,26 @@ pub unsafe fn test_3() {
         ::std::mem::offset_of!(p13_round_trip_yields_original_DeclaresValue, value) as isize,
     ))
     .convert(
-        ((::std::mem::offset_of!(p13_round_trip_yields_original_InheritsValue, __base_1)) as isize),
+        (::std::mem::offset_of!(p13_round_trip_yields_original_InheritsValue, __base_1)) as isize,
     );
     let mut base_pm: DataMemberPointer = (derived_pm).convert(
         -((::std::mem::offset_of!(p13_round_trip_yields_original_InheritsValue, __base_1))
             as isize),
     );
     assert!(
-        ((base_pm)
+        (base_pm)
             == (DataMemberPointer::from_offset(::std::mem::offset_of!(
                 p13_round_trip_yields_original_DeclaresValue,
                 value
-            ) as isize)))
+            ) as isize))
     );
     let mut obj: p13_round_trip_yields_original_DeclaresValue =
         p13_round_trip_yields_original_DeclaresValue { value: 2 };
     assert!(
-        ((*(&mut obj as *mut p13_round_trip_yields_original_DeclaresValue)
+        (*(&mut obj as *mut p13_round_trip_yields_original_DeclaresValue)
             .wrapping_byte_offset((base_pm).offset())
             .cast::<i32>())
-            == (2))
+            == (2)
     );
 }
 pub fn main() {

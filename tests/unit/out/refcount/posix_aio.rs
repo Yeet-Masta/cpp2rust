@@ -156,21 +156,20 @@ pub fn __cpp2rust_set_info_4(
     field!(info, si_signo).write(sig);
     field!(info, si_code).write(code);
     field!(info, si_errno).write(error);
-    if ((code > 0) && (sig == 29)) {
+    if (code > 0) && (sig == 29) {
         field!(info, si_band).write(band);
         field!(info, si_fd).write(fd);
-    } else if ((code > 0) && ((sig == 4) || (sig == 8) || (sig == 11) || (sig == 7) || (sig == 5)))
-    {
+    } else if (code > 0) && ((sig == 4) || (sig == 8) || (sig == 11) || (sig == 7) || (sig == 5)) {
         field!(info, si_addr).write(<AnyPtr>::from_int((value) as usize));
     } else {
         field!(info, si_pid).write(pid);
-        field!(info, si_uid).write((uid as ::libc::uid_t));
-        if (code < 0) {
-            if ((value >> 32) != 0) {
+        field!(info, si_uid).write(uid as ::libc::uid_t);
+        if code < 0 {
+            if (value >> 32) != 0 {
                 sigval::sival_ptr(field_ptr!(info, si_value))
                     .write(<AnyPtr>::from_int((value) as usize));
             } else {
-                sigval::sival_int(field_ptr!(info, si_value)).write((value as i32));
+                sigval::sival_int(field_ptr!(info, si_value)).write(value as i32);
             }
         } else {
             field!(info, si_status).write(status);
@@ -189,9 +188,9 @@ pub fn __cpp2rust_handle_info_5(
     mut value: u64,
 ) {
     let info: Value<siginfo_t_struct> = <Value<siginfo_t_struct>>::default();
-    ({
+    {
         __cpp2rust_set_info_4(
-            (info.as_pointer()),
+            info.as_pointer(),
             sig,
             code,
             error,
@@ -202,22 +201,22 @@ pub fn __cpp2rust_handle_info_5(
             fd,
             value,
         )
-    });
-    ({
+    };
+    {
         ({
             let __idx0 = (sig) as usize;
             __cpp2rust_actions_3.with(|rc| rc.borrow()[__idx0].clone())
         })
-        .call(sig, (info.as_pointer()), AnyPtr::default())
-    });
+        .call(sig, info.as_pointer(), AnyPtr::default())
+    };
 }
 pub fn sigemptyset_6(mut set: Ptr<__sigset_t_struct>) -> i32 {
     {
         let mut i: u32 = 0_u32;
-        'loop_: while ({ (i as usize) } < {
+        'loop_: while { i as usize } < {
             (::std::mem::size_of::<[u64; 16]>() as usize)
-                .wrapping_div((::std::mem::size_of::<u64>() as usize))
-        }) {
+                .wrapping_div(::std::mem::size_of::<u64>() as usize)
+        } {
             'for_body: {
                 array_elem!(set, __val, i).write(0_u64);
             }
@@ -229,8 +228,8 @@ pub fn sigemptyset_6(mut set: Ptr<__sigset_t_struct>) -> i32 {
 pub fn sigqueue_7(mut pid: i32, mut sig: i32, value: sigval) -> i32 {
     let value: Value<sigval> = Rc::new(RefCell::new(value));
     return {
-        let mut __tmp_0 = { ((sigval::sival_ptr(value.as_pointer()).read()).to_int() as u64) };
-        libcc2rs::without_foreign_turn(|| libcc2rs::queue_signal((pid), (sig), (__tmp_0)))
+        let mut __tmp_0 = { (sigval::sival_ptr(value.as_pointer()).read()).to_int() as u64 };
+        libcc2rs::without_foreign_turn(|| libcc2rs::queue_signal(pid, sig, __tmp_0))
     };
 }
 pub fn sigaction_8(mut sig: i32, mut act: Ptr<sigaction>, mut old: Ptr<sigaction>) -> i32 {
@@ -248,43 +247,43 @@ pub fn sigaction_8(mut sig: i32, mut act: Ptr<sigaction>, mut old: Ptr<sigaction
     let mut handler: FnPtr<fn(i32)> = FnPtr::<fn(i32)>::null();
     let mut previous: FnPtr<fn(i32, Ptr<siginfo_t_struct>, AnyPtr)> =
         FnPtr::<fn(i32, Ptr<siginfo_t_struct>, AnyPtr)>::null();
-    if ((sig > 0) && (sig < 65)) {
-        previous = ({
+    if (sig > 0) && (sig < 65) {
+        previous = {
             let __idx0 = (sig) as usize;
             __cpp2rust_actions_3.with(|rc| rc.borrow()[__idx0].clone())
-        });
+        };
     }
-    if ((!(act).is_null()) && ((field!(act, sa_flags).read() & 4) != 0)) {
-        if ((sig > 0) && (sig < 65)) {
+    if (!(act).is_null()) && ((field!(act, sa_flags).read() & 4) != 0) {
+        if (sig > 0) && (sig < 65) {
             (*__cpp2rust_actions_3.with(Value::clone).borrow_mut())[(sig) as usize] =
-                (anon_2::sa_sigaction(field_ptr!(act, __sigaction_handler)).read());
+                anon_2::sa_sigaction(field_ptr!(act, __sigaction_handler)).read();
         }
         libcc2rs::set_siginfo_handler(
-            (FnPtr::<fn(i32, i32, i32, i32, u32, i32, i64, i32, u64)>::new(
-                __cpp2rust_handle_info_5,
-            )),
+            FnPtr::<fn(i32, i32, i32, i32, u32, i32, i64, i32, u64)>::new(__cpp2rust_handle_info_5),
         );
     } else if !(act).is_null() {
-        handler = (anon_2::sa_handler(field_ptr!(act, __sigaction_handler)).read());
+        handler = anon_2::sa_handler(field_ptr!(act, __sigaction_handler)).read();
     }
     handler = libcc2rs::set_signal_action(
-        (sig),
-        ((!((act).is_null())) as i32),
-        ((handler).clone()),
-        (flags.as_pointer()),
-        (mask.as_pointer()),
-        (error.as_pointer()),
+        sig,
+        (!((act).is_null())) as i32,
+        (handler).clone(),
+        flags.as_pointer(),
+        mask.as_pointer(),
+        error.as_pointer(),
     );
-    if ((*error.borrow()) != 0) {
-        let __rhs = (*error.borrow());
+    if (*error.borrow()) != 0 {
+        let __rhs = *error.borrow();
         libcc2rs::cpp2rust_errno().write(__rhs);
         return -1_i32;
     }
     if !(old).is_null() {
-        field!(old, sa_flags).write({ (*flags.borrow()) });
-        ({ sigemptyset_6((field_ptr!(old, sa_mask))) });
-        array_elem!(field_ptr!(old, sa_mask), __val, 0).write({ (*mask.borrow()) });
-        if (((*flags.borrow()) & 4) != 0) {
+        field!(old, sa_flags).write({ *flags.borrow() });
+        {
+            sigemptyset_6(field_ptr!(old, sa_mask))
+        };
+        array_elem!(field_ptr!(old, sa_mask), __val, 0).write({ *mask.borrow() });
+        if ((*flags.borrow()) & 4) != 0 {
             anon_2::sa_sigaction(field_ptr!(old, __sigaction_handler)).write((previous).clone());
             return 0;
         }
@@ -308,33 +307,35 @@ pub fn __cpp2rust_run_notification_9(mut arg: AnyPtr) -> AnyPtr {
         .upgrade()
         .deref())
     .clone();
-    libcc2rs::c_free(((arg).clone()));
-    ({ notification.__function.call(notification.__value.clone()) });
+    libcc2rs::c_free((arg).clone());
+    {
+        notification.__function.call(notification.__value.clone())
+    };
     return AnyPtr::default();
 }
 pub fn __cpp2rust_notify_10(mut event: Ptr<sigevent>) {
-    if (field!(event, sigev_notify).read() == (0_i32)) {
-        ({
+    if field!(event, sigev_notify).read() == (0_i32) {
+        {
             sigqueue_7(
                 ::std::process::id() as i32,
                 field!(event, sigev_signo).read(),
                 field!(event, sigev_value).cloned(),
             )
-        });
-    } else if (field!(event, sigev_notify).read() == (2_i32)) {
+        };
+    } else if field!(event, sigev_notify).read() == (2_i32) {
         let mut notification: Ptr<__cpp2rust_notification> =
-            libcc2rs::c_malloc((16usize)).reinterpret_cast::<__cpp2rust_notification>();
+            libcc2rs::c_malloc(16usize).reinterpret_cast::<__cpp2rust_notification>();
         field!(notification, __function)
             .write(field!(field!(field!(event, _sigev_un), _sigev_thread), _function).cloned());
         field!(notification, __value).write(field!(event, sigev_value).cloned());
         let thread: Value<u64> = Rc::new(RefCell::new(0_u64));
         libcc2rs::c_pthread_create(
-            (thread.as_pointer()),
-            (Ptr::<PthreadAttr>::null()),
-            (FnPtr::<fn(AnyPtr) -> AnyPtr>::new(__cpp2rust_run_notification_9)),
-            ((notification).to_any()),
+            thread.as_pointer(),
+            Ptr::<PthreadAttr>::null(),
+            FnPtr::<fn(AnyPtr) -> AnyPtr>::new(__cpp2rust_run_notification_9),
+            (notification).to_any(),
         );
-        libcc2rs::c_pthread_detach(({ (*thread.borrow()) }));
+        libcc2rs::c_pthread_detach({ *thread.borrow() });
     }
 }
 #[derive(Clone, CppRecord, VaArg, Trivial)]
@@ -370,46 +371,48 @@ pub const anon_12_LIO_WAIT: anon_12 = 0;
 pub const anon_12_LIO_NOWAIT: anon_12 = 1;
 pub fn __cpp2rust_aio_end_13(mut cb: Ptr<aiocb>, mut result: isize) -> i32 {
     field!(cb, __return_value).write(result);
-    let __rhs = if (result < 0_isize) {
-        (libcc2rs::cpp2rust_errno().read())
+    let __rhs = if result < 0_isize {
+        libcc2rs::cpp2rust_errno().read()
     } else {
         0
     };
     field!(cb, __error_code).write(__rhs);
-    ({ __cpp2rust_notify_10((field_ptr!(cb, aio_sigevent))) });
+    {
+        __cpp2rust_notify_10(field_ptr!(cb, aio_sigevent))
+    };
     return 0;
 }
 pub fn aio_read_14(mut cb: Ptr<aiocb>) -> i32 {
     let mut n: isize = libcc2rs::c_pread(
-        (field!(cb, aio_fildes).read()),
-        (field!(cb, aio_buf).cloned()),
-        (field!(cb, aio_nbytes).read()),
-        (field!(cb, aio_offset).read() as ::libc::off_t),
+        field!(cb, aio_fildes).read(),
+        field!(cb, aio_buf).cloned(),
+        field!(cb, aio_nbytes).read(),
+        field!(cb, aio_offset).read() as ::libc::off_t,
     );
-    if ((n < 0_isize) && ((libcc2rs::cpp2rust_errno().read()) == libc::ESPIPE)) {
+    if (n < 0_isize) && ((libcc2rs::cpp2rust_errno().read()) == libc::ESPIPE) {
         n = libcc2rs::c_read(
-            (field!(cb, aio_fildes).read()),
-            (field!(cb, aio_buf).cloned()),
-            (field!(cb, aio_nbytes).read()),
+            field!(cb, aio_fildes).read(),
+            field!(cb, aio_buf).cloned(),
+            field!(cb, aio_nbytes).read(),
         );
     }
-    return ({ __cpp2rust_aio_end_13(cb, n) });
+    return { __cpp2rust_aio_end_13(cb, n) };
 }
 pub fn aio_write_15(mut cb: Ptr<aiocb>) -> i32 {
     let mut n: isize = libcc2rs::c_pwrite(
-        (field!(cb, aio_fildes).read()),
-        (field!(cb, aio_buf).cloned()),
-        (field!(cb, aio_nbytes).read()),
-        (field!(cb, aio_offset).read() as ::libc::off_t),
+        field!(cb, aio_fildes).read(),
+        field!(cb, aio_buf).cloned(),
+        field!(cb, aio_nbytes).read(),
+        field!(cb, aio_offset).read() as ::libc::off_t,
     );
-    if ((n < 0_isize) && ((libcc2rs::cpp2rust_errno().read()) == libc::ESPIPE)) {
+    if (n < 0_isize) && ((libcc2rs::cpp2rust_errno().read()) == libc::ESPIPE) {
         n = libcc2rs::c_write(
-            (field!(cb, aio_fildes).read()),
-            (field!(cb, aio_buf).cloned()),
-            (field!(cb, aio_nbytes).read()),
+            field!(cb, aio_fildes).read(),
+            field!(cb, aio_buf).cloned(),
+            field!(cb, aio_nbytes).read(),
         );
     }
-    return ({ __cpp2rust_aio_end_13(cb, n) });
+    return { __cpp2rust_aio_end_13(cb, n) };
 }
 pub fn aio_error_16(mut cb: Ptr<aiocb>) -> i32 {
     return field!(cb, __error_code).read();
@@ -430,36 +433,42 @@ pub fn lio_listio_19(
     mut count: i32,
     mut event: Ptr<sigevent>,
 ) -> i32 {
-    if ((mode != (anon_12_LIO_WAIT as i32)) && (mode != (anon_12_LIO_NOWAIT as i32))) {
+    if (mode != (anon_12_LIO_WAIT as i32)) && (mode != (anon_12_LIO_NOWAIT as i32)) {
         libcc2rs::cpp2rust_errno().write(libc::EINVAL);
         return -1_i32;
     }
     let mut failed: i32 = 0;
     {
         let mut i: i32 = 0;
-        'loop_: while (i < count) {
+        'loop_: while i < count {
             'for_body: {
-                let mut cb: Ptr<aiocb> = (elem!(list, i).read());
-                if ((!(!(cb).is_null()))
-                    || (field!(cb, aio_lio_opcode).read() == (anon_11_LIO_NOP as i32)))
+                let mut cb: Ptr<aiocb> = elem!(list, i).read();
+                if (!(!(cb).is_null()))
+                    || (field!(cb, aio_lio_opcode).read() == (anon_11_LIO_NOP as i32))
                 {
                     break 'for_body;
                 }
-                if (field!(cb, aio_lio_opcode).read() == (anon_11_LIO_READ as i32)) {
-                    ({ aio_read_14((cb).clone()) });
+                if field!(cb, aio_lio_opcode).read() == (anon_11_LIO_READ as i32) {
+                    {
+                        aio_read_14((cb).clone())
+                    };
                 } else {
-                    ({ aio_write_15((cb).clone()) });
+                    {
+                        aio_write_15((cb).clone())
+                    };
                 }
                 failed |= field!(cb, __error_code).read();
             }
             i.prefix_inc();
         }
     }
-    if (mode == (anon_12_LIO_NOWAIT as i32)) {
+    if mode == (anon_12_LIO_NOWAIT as i32) {
         if !(event).is_null() {
-            ({ __cpp2rust_notify_10((event).clone()) });
+            {
+                __cpp2rust_notify_10((event).clone())
+            };
         }
-    } else if (failed != 0) {
+    } else if failed != 0 {
         libcc2rs::cpp2rust_errno().write(libc::EIO);
         return -1_i32;
     }
@@ -470,7 +479,7 @@ libcc2rs::shared_static!(
 );
 pub fn h_21(mut s: i32, mut i: Ptr<siginfo_t_struct>, mut c: AnyPtr) {
     {
-        let __rhs = ::std::hint::black_box((sigval::sival_int(field_ptr!(i, si_value)).read()));
+        let __rhs = ::std::hint::black_box(sigval::sival_int(field_ptr!(i, si_value)).read());
         let __access = ::libcc2rs::VolatileAccess::new();
         got_20.with(|rc| *rc.borrow_mut() = __rhs)
     };
@@ -481,7 +490,7 @@ libcc2rs::shared_static!(
 pub fn f_23(v: sigval) {
     let v: Value<sigval> = Rc::new(RefCell::new(v));
     {
-        let __rhs = ::std::hint::black_box((sigval::sival_int(v.as_pointer()).read()));
+        let __rhs = ::std::hint::black_box(sigval::sival_int(v.as_pointer()).read());
         let __access = ::libcc2rs::VolatileAccess::new();
         done_22.with(|rc| *rc.borrow_mut() = __rhs)
     };
@@ -494,7 +503,7 @@ fn main_0() -> i32 {
     let name: Value<Box<[i8]>> = Rc::new(RefCell::new(i8::array_from_literal(
         b"/tmp/cpp2rust-aio-XXXXXX\0",
     )));
-    let mut fd: i32 = libcc2rs::c_mkstemp((name.decay()));
+    let mut fd: i32 = libcc2rs::c_mkstemp(name.decay());
     match (name.decay()).with_c_bytes(|__path| nix::unistd::unlink(__path)) {
         Ok(()) => 0,
         Err(__e) => {
@@ -505,26 +514,25 @@ fn main_0() -> i32 {
     let a: Value<aiocb> = <Value<aiocb>>::default();
     {
         let mut __tmp_1 = { (a.as_pointer()).to_any() };
-        (__tmp_1).memset((0) as u8, (120usize));
-        ((__tmp_1).clone())
+        (__tmp_1).memset((0) as u8, 120usize);
+        (__tmp_1).clone()
     };
     let text: Value<Box<[i8]>> = Rc::new(RefCell::new(i8::array_from_literal(b"0123456789\0")));
     (*a.borrow_mut()).aio_fildes = fd;
     (*a.borrow_mut()).aio_buf = (text.decay()).to_any();
     (*a.borrow_mut()).aio_nbytes = 10_usize;
     (*a.borrow_mut()).aio_offset = 3_i64;
-    (*a.borrow_mut()).aio_sigevent.sigev_notify = (1_i32);
-    printf!(b"%d\n", ({ aio_write_15((a.as_pointer()),) }));
-    let list: Value<Box<[Ptr<aiocb>]>> =
-        Rc::new(RefCell::new(Box::<[_]>::from([(a.as_pointer())])));
-    'loop_: while (({ aio_error_16((a.as_pointer())) }) == libc::EINPROGRESS) {
-        ({ aio_suspend_18(list.decay(), 1, Ptr::<libcc2rs::Timespec>::null()) });
+    (*a.borrow_mut()).aio_sigevent.sigev_notify = 1_i32;
+    printf!(b"%d\n", { aio_write_15(a.as_pointer(),) });
+    let list: Value<Box<[Ptr<aiocb>]>> = Rc::new(RefCell::new(Box::<[_]>::from([a.as_pointer()])));
+    'loop_: while ({ aio_error_16(a.as_pointer()) }) == libc::EINPROGRESS {
+        {
+            aio_suspend_18(list.decay(), 1, Ptr::<libcc2rs::Timespec>::null())
+        };
     }
-    printf!(
-        b"%d %zd\n",
-        ({ aio_error_16((a.as_pointer()),) }),
-        ({ aio_return_17((a.as_pointer()),) })
-    );
+    printf!(b"%d %zd\n", { aio_error_16(a.as_pointer(),) }, {
+        aio_return_17(a.as_pointer())
+    });
     let s: Value<sigaction> = Rc::new(RefCell::new(sigaction {
         __sigaction_handler: {
             let __u: Value<anon_2> =
@@ -539,30 +547,32 @@ fn main_0() -> i32 {
     anon_2::sa_sigaction(field_ptr!(s.as_pointer(), __sigaction_handler))
         .write(FnPtr::<fn(i32, Ptr<siginfo_t_struct>, AnyPtr)>::new(h_21));
     (*s.borrow_mut()).sa_flags = 4;
-    ({ sigaction_8(10, (s.as_pointer()), Ptr::<sigaction>::null()) });
+    {
+        sigaction_8(10, s.as_pointer(), Ptr::<sigaction>::null())
+    };
     let b: Value<Box<[i8]>> = Rc::new(RefCell::new(Box::<[_]>::from([0_i8; 5])));
     (*a.borrow_mut()).aio_buf = (b.decay()).to_any();
     (*a.borrow_mut()).aio_nbytes = 4_usize;
     (*a.borrow_mut()).aio_offset = 5_i64;
-    (*a.borrow_mut()).aio_sigevent.sigev_notify = (0_i32);
+    (*a.borrow_mut()).aio_sigevent.sigev_notify = 0_i32;
     (*a.borrow_mut()).aio_sigevent.sigev_signo = 10;
     sigval::sival_int(field_ptr!(
         field_ptr!(a.as_pointer(), aio_sigevent),
         sigev_value
     ))
     .write(77);
-    printf!(b"%d\n", ({ aio_read_14((a.as_pointer()),) }));
+    printf!(b"%d\n", { aio_read_14(a.as_pointer(),) });
     'loop_: while !(::libcc2rs::VolatileAccess::new().get({ got_20.with(|rc| *rc.borrow()) }) != 0)
     {
-        libcc2rs::c_usleep((1000_u32));
+        libcc2rs::c_usleep(1000_u32);
     }
     printf!(
         b"%d %zd %s\n",
         ::libcc2rs::VolatileAccess::new().get({ got_20.with(|rc| *rc.borrow()) }),
-        ({ aio_return_17((a.as_pointer()),) }),
+        { aio_return_17(a.as_pointer(),) },
         b.decay()
     );
-    (*a.borrow_mut()).aio_sigevent.sigev_notify = (2_i32);
+    (*a.borrow_mut()).aio_sigevent.sigev_notify = 2_i32;
     (*a.borrow_mut())
         .aio_sigevent
         ._sigev_un
@@ -578,10 +588,12 @@ fn main_0() -> i32 {
         sigev_value
     ))
     .write(78);
-    ({ aio_read_14((a.as_pointer())) });
+    {
+        aio_read_14(a.as_pointer())
+    };
     'loop_: while !(::libcc2rs::VolatileAccess::new().get({ done_22.with(|rc| *rc.borrow()) }) != 0)
     {
-        libcc2rs::c_usleep((1000_u32));
+        libcc2rs::c_usleep(1000_u32);
     }
     printf!(
         b"%d\n",
@@ -596,59 +608,53 @@ fn main_0() -> i32 {
     ));
     {
         let mut __tmp_2 = { (x.decay()).to_any() };
-        (__tmp_2).memset((0) as u8, (240usize));
-        ((__tmp_2).clone())
+        (__tmp_2).memset((0) as u8, 240usize);
+        (__tmp_2).clone()
     };
     let l: Value<Box<[Ptr<aiocb>]>> = Rc::new(RefCell::new(Box::<[_]>::from([
-        (x.decay().offset(0)),
+        x.decay().offset(0),
         Ptr::<aiocb>::null(),
-        (x.decay().offset(1)),
+        x.decay().offset(1),
     ])));
     {
         let mut i: i32 = 0;
-        'loop_: while (i < 2) {
+        'loop_: while i < 2 {
             'for_body: {
                 (*x.borrow_mut())[(i) as usize].aio_fildes = fd;
                 (*x.borrow_mut())[(i) as usize].aio_buf = (c.decay().offset(i).decay()).to_any();
                 (*x.borrow_mut())[(i) as usize].aio_nbytes = 2_usize;
-                (*x.borrow_mut())[(i) as usize].aio_offset = ((3 + (4 * i)) as i64);
-                (*x.borrow_mut())[(i) as usize].aio_lio_opcode = (anon_11_LIO_READ as i32);
-                (*x.borrow_mut())[(i) as usize].aio_sigevent.sigev_notify = (1_i32);
+                (*x.borrow_mut())[(i) as usize].aio_offset = (3 + (4 * i)) as i64;
+                (*x.borrow_mut())[(i) as usize].aio_lio_opcode = anon_11_LIO_READ as i32;
+                (*x.borrow_mut())[(i) as usize].aio_sigevent.sigev_notify = 1_i32;
             }
             i.prefix_inc();
         }
     }
-    printf!(
-        b"%d\n",
-        ({
-            lio_listio_19(
-                (anon_12_LIO_WAIT as i32),
-                l.decay(),
-                3,
-                Ptr::<sigevent>::null(),
-            )
-        })
-    );
+    printf!(b"%d\n", {
+        lio_listio_19(
+            anon_12_LIO_WAIT as i32,
+            l.decay(),
+            3,
+            Ptr::<sigevent>::null(),
+        )
+    });
     printf!(
         b"%s %s\n",
         c.decay().offset(0).decay(),
         c.decay().offset(1).decay()
     );
     (*x.borrow_mut())[(0) as usize].aio_fildes = 900;
+    printf!(b"%d\n", {
+        lio_listio_19(
+            anon_12_LIO_WAIT as i32,
+            l.decay(),
+            3,
+            Ptr::<sigevent>::null(),
+        )
+    });
     printf!(
         b"%d\n",
-        ({
-            lio_listio_19(
-                (anon_12_LIO_WAIT as i32),
-                l.decay(),
-                3,
-                Ptr::<sigevent>::null(),
-            )
-        })
-    );
-    printf!(
-        b"%d\n",
-        ((({ aio_error_16((x.decay().offset(0)),) }) == libc::EBADF) as i32)
+        (({ aio_error_16(x.decay().offset(0),) }) == libc::EBADF) as i32
     );
     return 0;
 }

@@ -43,13 +43,15 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    ({ handler_2(14) });
+    {
+        handler_2(14)
+    };
     'loop_: while !(::libcc2rs::VolatileAccess::new().get({ flag_0.with(|rc| *rc.borrow()) }) != 0)
     {
     }
     printf!(
         b"%d %d\n",
-        ((::libcc2rs::VolatileAccess::new().get({ flag_0.with(|rc| *rc.borrow()) }) == 14) as i32),
+        (::libcc2rs::VolatileAccess::new().get({ flag_0.with(|rc| *rc.borrow()) }) == 14) as i32,
         ::libcc2rs::VolatileAccess::new().get({ counter_1.with(|rc| *rc.borrow()) })
     );
     let d: Value<device> = Rc::new(RefCell::new(device {
@@ -57,7 +59,7 @@ fn main_0() -> i32 {
         data: 2_u32,
         regs: Box::<[_]>::from([3_u32, 4_u32, 5_u32, 6_u32]),
     }));
-    let mut p: Ptr<device> = (d.as_pointer());
+    let mut p: Ptr<device> = d.as_pointer();
     let mut q: Ptr<device> = (p).clone();
     {
         let __access = ::libcc2rs::VolatileAccess::new();
@@ -67,7 +69,7 @@ fn main_0() -> i32 {
         let __rhs = ::std::hint::black_box({
             let __access = ::libcc2rs::VolatileAccess::new();
             array_elem!(p, regs, 1).write(9_u32);
-            (array_elem!(p, regs, 1).read())
+            array_elem!(p, regs, 1).read()
         });
         let __access = ::libcc2rs::VolatileAccess::new();
         array_elem!(p, regs, 2).write(__rhs)
@@ -98,12 +100,12 @@ fn main_0() -> i32 {
         b"%u %u %u %u %u %u\n",
         ::libcc2rs::VolatileAccess::new().get({ field!(p, status).read() }),
         { (*d.borrow()).data },
-        ::libcc2rs::VolatileAccess::new().get({ (array_elem!(d.as_pointer(), regs, 0).read()) }),
-        ::libcc2rs::VolatileAccess::new().get({ (array_elem!(d.as_pointer(), regs, 1).read()) }),
-        ::libcc2rs::VolatileAccess::new().get({ (array_elem!(d.as_pointer(), regs, 2).read()) }),
-        ::libcc2rs::VolatileAccess::new().get({ ((r.offset((2) as isize)).read()) })
+        ::libcc2rs::VolatileAccess::new().get({ array_elem!(d.as_pointer(), regs, 0).read() }),
+        ::libcc2rs::VolatileAccess::new().get({ array_elem!(d.as_pointer(), regs, 1).read() }),
+        ::libcc2rs::VolatileAccess::new().get({ array_elem!(d.as_pointer(), regs, 2).read() }),
+        ::libcc2rs::VolatileAccess::new().get({ (r.offset((2) as isize)).read() })
     );
-    let mut pp: Ptr<i32> = (counter_1.with(|v| v.as_pointer()));
+    let mut pp: Ptr<i32> = counter_1.with(|v| v.as_pointer());
     let mut old: i32 = ::libcc2rs::VolatileAccess::new().get({
         let __value = ::std::hint::black_box((pp).clone()).with_mut(|__v| __v.postfix_dec());
         __value
@@ -111,24 +113,24 @@ fn main_0() -> i32 {
     printf!(
         b"%d %d %d\n",
         old,
-        ::libcc2rs::VolatileAccess::new().get({ (::std::hint::black_box((pp).clone()).read()) }),
-        (({
+        ::libcc2rs::VolatileAccess::new().get({ ::std::hint::black_box((pp).clone()).read() }),
+        ({
             let __access = ::libcc2rs::VolatileAccess::new();
             counter_1.with(|rc| *rc.borrow_mut() = 4);
             counter_1.with(|rc| *rc.borrow())
-        }) + 1)
+        }) + 1
     );
     let mut x: f64 = 1.5_f64;
     x *= 2_f64;
     printf!(b"%g\n", ::std::hint::black_box(x));
     let mut b: bool = true;
-    if (((::std::hint::black_box(b) as i32) != 0)
+    if ((::std::hint::black_box(b) as i32) != 0)
         && (!({
             b = false;
             b
-        })))
+        }))
     {
-        printf!(b"%d\n", (::std::hint::black_box(b) as i32));
+        printf!(b"%d\n", ::std::hint::black_box(b) as i32);
     }
     return 0;
 }

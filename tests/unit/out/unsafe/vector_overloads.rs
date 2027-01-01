@@ -11,7 +11,7 @@ pub unsafe fn reduce_0(mut v: ::libcc2rs::Vector<[i32; 4], ::libcc2rs::Align16>)
     let mut r: i32 = 0;
     {
         let mut i: i32 = 0;
-        'loop_: while ((i) < (4)) {
+        'loop_: while (i) < (4) {
             'for_body: {
                 r += v.lanes[(i) as usize];
             }
@@ -30,7 +30,7 @@ pub struct Color {
 }
 impl Color {
     pub unsafe fn operator_mul(this: LvalueRef<Const<Self>>, mut s: f32) -> Color {
-        let this = (this.as_ptr() as *const Color);
+        let this = this.as_ptr() as *const Color;
         return Color {
             c: (((*this).c) * (<::libcc2rs::Vector<[f32; 4], ::libcc2rs::Align16>>::splat(s))),
         };
@@ -50,37 +50,37 @@ unsafe fn main_0() -> i32 {
     let mut m: ::libcc2rs::Vector<[i32; 4], ::libcc2rs::Align16> =
         (((a).clone()).lanes_gt((b).clone())).select((a).clone(), (b).clone());
     {
-        match (({
+        match ({
             {
                 {
                     {
                         {
-                            (*libcc2rs::cout_unsafe()).put((m.lanes[(0) as usize]));
+                            (*libcc2rs::cout_unsafe()).put(m.lanes[(0) as usize]);
                         };
                         {
-                            (*libcc2rs::cout_unsafe()).put((m.lanes[(1) as usize]));
+                            (*libcc2rs::cout_unsafe()).put(m.lanes[(1) as usize]);
                         }
                     };
                     {
-                        (*libcc2rs::cout_unsafe()).put((m.lanes[(2) as usize]));
+                        (*libcc2rs::cout_unsafe()).put(m.lanes[(2) as usize]);
                     }
                 };
                 {
-                    (*libcc2rs::cout_unsafe()).put((m.lanes[(3) as usize]));
+                    (*libcc2rs::cout_unsafe()).put(m.lanes[(3) as usize]);
                 }
             };
             {
-                (*libcc2rs::cout_unsafe()).put((' ' as libc::c_char));
+                (*libcc2rs::cout_unsafe()).put(' ' as libc::c_char);
                 &raw mut (*libcc2rs::cout_unsafe())
             }
-        } as *mut Stream),)
+        } as *mut Stream,)
         {
             (__tmp_0,) => {
-                (*__tmp_0).put((reduce_0(a)));
+                (*__tmp_0).put(reduce_0(a));
             }
         };
         {
-            (*libcc2rs::cout_unsafe()).put(('\n' as libc::c_char));
+            (*libcc2rs::cout_unsafe()).put('\n' as libc::c_char);
         }
     };
     let mut n: ::libcc2rs::Vector<[i32; 4], ::libcc2rs::Align16> = ((a)
@@ -89,14 +89,14 @@ unsafe fn main_0() -> i32 {
     {
         {
             {
-                (*libcc2rs::cout_unsafe()).put((n.lanes[(0) as usize]));
+                (*libcc2rs::cout_unsafe()).put(n.lanes[(0) as usize]);
             };
             {
-                (*libcc2rs::cout_unsafe()).put((n.lanes[(1) as usize]));
+                (*libcc2rs::cout_unsafe()).put(n.lanes[(1) as usize]);
             }
         };
         {
-            (*libcc2rs::cout_unsafe()).put(('\n' as libc::c_char));
+            (*libcc2rs::cout_unsafe()).put('\n' as libc::c_char);
         }
     };
     let mut c: Color = Color {
@@ -105,35 +105,35 @@ unsafe fn main_0() -> i32 {
     c = Color::operator_mul(LvalueRef::bind(&raw const c), 2_f32);
     {
         {
-            (*libcc2rs::cout_unsafe()).put((c.c.lanes[(3) as usize]));
+            (*libcc2rs::cout_unsafe()).put(c.c.lanes[(3) as usize]);
         };
         {
-            (*libcc2rs::cout_unsafe()).put(('\n' as libc::c_char));
+            (*libcc2rs::cout_unsafe()).put('\n' as libc::c_char);
         }
     };
     object!(
         list,
         (CxxVector<::libcc2rs::Vector<[i32; 4], ::libcc2rs::Align16>>),
-        |list| Constructor::construct((list), ((3_usize), (&mut a).bind_lvalue_const()))
+        |list| Constructor::construct(list, (3_usize, (&mut a).bind_lvalue_const()))
     );
-    (*(list).element((1_usize))) += (b).clone();
+    (*(list).element(1_usize)) += (b).clone();
     {
         {
             {
-                match (({
-                    let mut __tmp_2 = { (*(list).element((1_usize))).lanes[(0) as usize] };
+                match ({
+                    let mut __tmp_2 = { (*(list).element(1_usize)).lanes[(0) as usize] };
                     {
-                        (*libcc2rs::cout_unsafe()).put((__tmp_2));
+                        (*libcc2rs::cout_unsafe()).put(__tmp_2);
                         &raw mut (*libcc2rs::cout_unsafe())
                     }
-                } as *mut Stream),)
+                } as *mut Stream,)
                 {
                     (__tmp_1,) => {
-                        (*__tmp_1).put(((*(list).element((2_usize))).lanes[(0) as usize]));
+                        (*__tmp_1).put((*(list).element(2_usize)).lanes[(0) as usize]);
                     }
                 };
                 {
-                    (*libcc2rs::cout_unsafe()).put((' ' as libc::c_char));
+                    (*libcc2rs::cout_unsafe()).put(' ' as libc::c_char);
                 }
             };
             {
@@ -144,7 +144,7 @@ unsafe fn main_0() -> i32 {
             }
         };
         {
-            (*libcc2rs::cout_unsafe()).put(('\n' as libc::c_char));
+            (*libcc2rs::cout_unsafe()).put('\n' as libc::c_char);
         }
     };
     let k: ::libcc2rs::Vector<[i32; 4], ::libcc2rs::Align16> = a;
@@ -159,10 +159,10 @@ unsafe fn main_0() -> i32 {
     {
         {
             let mut __tmp_3 = { f.call(2) };
-            (*libcc2rs::cout_unsafe()).put((__tmp_3));
+            (*libcc2rs::cout_unsafe()).put(__tmp_3);
         };
         {
-            (*libcc2rs::cout_unsafe()).put(('\n' as libc::c_char));
+            (*libcc2rs::cout_unsafe()).put('\n' as libc::c_char);
         }
     };
     0

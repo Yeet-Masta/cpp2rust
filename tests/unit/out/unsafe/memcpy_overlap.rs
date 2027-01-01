@@ -15,27 +15,27 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     let mut buf: [libc::c_char; 6] = [
-        (1 as libc::c_char),
-        (2 as libc::c_char),
-        (3 as libc::c_char),
-        (4 as libc::c_char),
-        (5 as libc::c_char),
-        (6 as libc::c_char),
+        1 as libc::c_char,
+        2 as libc::c_char,
+        3 as libc::c_char,
+        4 as libc::c_char,
+        5 as libc::c_char,
+        6 as libc::c_char,
     ];
     {
-        let mut __tmp_0 = { (buf.as_mut_ptr().offset((2) as isize) as *mut ::libc::c_void) };
-        let mut __tmp_1 = { (buf.as_mut_ptr() as *const ::libc::c_void) };
+        let mut __tmp_0 = { buf.as_mut_ptr().offset((2) as isize) as *mut ::libc::c_void };
+        let mut __tmp_1 = { buf.as_mut_ptr() as *const ::libc::c_void };
         if (4_usize) != 0 {
-            ::std::ptr::copy((__tmp_1), (__tmp_0), (4_usize))
+            ::std::ptr::copy(__tmp_1, __tmp_0, 4_usize)
         }
         (__tmp_0)
     };
-    assert!(((buf[(0) as usize] as i32) == (1)));
-    assert!(((buf[(1) as usize] as i32) == (2)));
-    assert!(((buf[(2) as usize] as i32) == (1)));
-    assert!(((buf[(3) as usize] as i32) == (2)));
-    assert!(((buf[(4) as usize] as i32) == (3)));
-    assert!(((buf[(5) as usize] as i32) == (4)));
+    assert!((buf[(0) as usize] as i32) == (1));
+    assert!((buf[(1) as usize] as i32) == (2));
+    assert!((buf[(2) as usize] as i32) == (1));
+    assert!((buf[(3) as usize] as i32) == (2));
+    assert!((buf[(4) as usize] as i32) == (3));
+    assert!((buf[(5) as usize] as i32) == (4));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

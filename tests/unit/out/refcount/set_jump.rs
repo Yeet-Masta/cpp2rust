@@ -20,10 +20,10 @@ pub struct __jmp_buf_tag {
 }
 pub fn __cpp2rust_save_mask_0(mut env: Ptr<__jmp_buf_tag>, mut save: i32) -> Ptr<u64> {
     field!(env, __mask_was_saved).write(save);
-    if (save != 0) {
+    if save != 0 {
         let error: Value<i32> = Rc::new(RefCell::new(0));
         let __rhs = {
-            let (__mask, __error) = libcc2rs::signal_mask((-1_i32), (0_u64));
+            let (__mask, __error) = libcc2rs::signal_mask(-1_i32, 0_u64);
             (error.as_pointer()).write(__error);
             __mask
         };
@@ -32,22 +32,24 @@ pub fn __cpp2rust_save_mask_0(mut env: Ptr<__jmp_buf_tag>, mut save: i32) -> Ptr
     return array_field_ptr!(env, __target);
 }
 pub fn longjmp_1(mut env: Ptr<__jmp_buf_tag>, mut value: i32) {
-    if (field!(env, __mask_was_saved).read() != 0) {
+    if field!(env, __mask_was_saved).read() != 0 {
         let error: Value<i32> = Rc::new(RefCell::new(0));
         {
-            let (__mask, __error) = libcc2rs::signal_mask((2), (field!(env, __saved_mask).read()));
+            let (__mask, __error) = libcc2rs::signal_mask(2, field!(env, __saved_mask).read());
             (error.as_pointer()).write(__error);
             __mask
         };
     }
     libcc2rs::long_jump(
-        (array_elem!(env, __target, 0).read()),
-        (array_elem!(env, __target, 1).read()),
-        (value),
+        array_elem!(env, __target, 0).read(),
+        array_elem!(env, __target, 1).read(),
+        value,
     );
 }
 pub fn siglongjmp_2(mut env: Ptr<__jmp_buf_tag>, mut value: i32) {
-    ({ longjmp_1((env).clone(), value) });
+    {
+        longjmp_1((env).clone(), value)
+    };
 }
 #[derive(Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(128)]
@@ -60,10 +62,10 @@ pub struct __sigset_t_struct {
 pub fn sigemptyset_3(mut set: Ptr<__sigset_t_struct>) -> i32 {
     {
         let mut i: u32 = 0_u32;
-        'loop_: while ({ (i as usize) } < {
+        'loop_: while { i as usize } < {
             (::std::mem::size_of::<[u64; 16]>() as usize)
-                .wrapping_div((::std::mem::size_of::<u64>() as usize))
-        }) {
+                .wrapping_div(::std::mem::size_of::<u64>() as usize)
+        } {
             'for_body: {
                 array_elem!(set, __val, i).write(0_u64);
             }
@@ -73,11 +75,11 @@ pub fn sigemptyset_3(mut set: Ptr<__sigset_t_struct>) -> i32 {
     return 0;
 }
 pub fn sigismember_4(mut set: Ptr<__sigset_t_struct>, mut sig: i32) -> i32 {
-    if ((sig < 1) || (sig > 64)) {
+    if (sig < 1) || (sig > 64) {
         libcc2rs::cpp2rust_errno().write(libc::EINVAL);
         return -1_i32;
     }
-    return ((({ array_elem!(set, __val, 0).read() } >> { (sig - 1) }) & 1_u64) as i32);
+    return (({ array_elem!(set, __val, 0).read() } >> { sig - 1 }) & 1_u64) as i32;
 }
 pub fn pthread_sigmask_5(
     mut how: i32,
@@ -87,29 +89,31 @@ pub fn pthread_sigmask_5(
     let error: Value<i32> = Rc::new(RefCell::new(0));
     let mut mask: u64 = {
         let (__mask, __error) = libcc2rs::signal_mask(
-            (if !(set).is_null() { how } else { -1_i32 }),
-            (if !(set).is_null() {
+            if !(set).is_null() { how } else { -1_i32 },
+            if !(set).is_null() {
                 array_elem!(set, __val, 0).read()
             } else {
                 0_u64
-            }),
+            },
         );
         (error.as_pointer()).write(__error);
         __mask
     };
-    if ((!((*error.borrow()) != 0)) && (!(old).is_null())) {
-        ({ sigemptyset_3((old).clone()) });
+    if (!((*error.borrow()) != 0)) && (!(old).is_null()) {
+        {
+            sigemptyset_3((old).clone())
+        };
         array_elem!(old, __val, 0).write(mask);
     }
-    return (*error.borrow());
+    return *error.borrow();
 }
 pub fn sigprocmask_6(
     mut how: i32,
     mut set: Ptr<__sigset_t_struct>,
     mut old: Ptr<__sigset_t_struct>,
 ) -> i32 {
-    let mut error: i32 = ({ pthread_sigmask_5(how, (set).clone(), (old).clone()) });
-    if (error != 0) {
+    let mut error: i32 = { pthread_sigmask_5(how, (set).clone(), (old).clone()) };
+    if error != 0 {
         libcc2rs::cpp2rust_errno().write(error);
         return -1_i32;
     }
@@ -130,10 +134,12 @@ thread_local!(
     ));
 );
 pub fn deep_9(mut n: i32) {
-    if (n == 0) {
-        ({ longjmp_1(env_7.with(|v| v.decay()), 7) });
+    if n == 0 {
+        {
+            longjmp_1(env_7.with(|v| v.decay()), 7)
+        };
     }
-    ({ deep_9((n - 1)) });
+    ({ deep_9(n - 1) });
 }
 pub fn simple_10() -> i32 {
     let r: Value<i32> = Rc::new(RefCell::new(0_i32));
@@ -147,12 +153,10 @@ pub fn simple_10() -> i32 {
                     }
                 }
                 '__setjmp_1: {
-                    *r.borrow_mut() = __jumps.set(
-                        0,
-                        ({ __cpp2rust_save_mask_0(env_7.with(|v| v.decay()), 0) }),
-                    );
-                    if ((*r.borrow()) != 0) {
-                        return ::libcc2rs::Flow::Return(((*r.borrow()) + 100));
+                    *r.borrow_mut() =
+                        __jumps.set(0, { __cpp2rust_save_mask_0(env_7.with(|v| v.decay()), 0) });
+                    if (*r.borrow()) != 0 {
+                        return ::libcc2rs::Flow::Return((*r.borrow()) + 100);
                     }
                     ({ deep_9(5) });
                     return ::libcc2rs::Flow::Return(0);
@@ -185,10 +189,7 @@ pub fn counted_11() -> i32 {
                 '__setjmp_1: {
                     'switch: {
                         match {
-                            __jumps.set(
-                                0,
-                                ({ __cpp2rust_save_mask_0(env_7.with(|v| v.decay()), 0) }),
-                            )
+                            __jumps.set(0, { __cpp2rust_save_mask_0(env_7.with(|v| v.decay()), 0) })
                         } {
                             __v if __v == 0 => {
                                 {
@@ -234,18 +235,19 @@ pub fn counted_11() -> i32 {
                             }
                         }
                     };
-                    if (::libcc2rs::VolatileAccess::new().get({ (*count.borrow()) }) < 3) {
-                        let mut c: i32 =
-                            ::libcc2rs::VolatileAccess::new().get({ (*count.borrow()) });
+                    if ::libcc2rs::VolatileAccess::new().get({ *count.borrow() }) < 3 {
+                        let mut c: i32 = ::libcc2rs::VolatileAccess::new().get({ *count.borrow() });
                         {
-                            let __rhs = ::std::hint::black_box((c + 1));
+                            let __rhs = ::std::hint::black_box(c + 1);
                             let __access = ::libcc2rs::VolatileAccess::new();
                             (*count.borrow_mut()) = __rhs
                         };
-                        ({ longjmp_1(env_7.with(|v| v.decay()), c) });
+                        {
+                            longjmp_1(env_7.with(|v| v.decay()), c)
+                        };
                     }
                     return ::libcc2rs::Flow::Return(
-                        ::libcc2rs::VolatileAccess::new().get({ (*count.borrow()) }),
+                        ::libcc2rs::VolatileAccess::new().get({ *count.borrow() }),
                     );
                 }
             });
@@ -276,18 +278,17 @@ pub fn in_loop_12() -> i32 {
                     *i.borrow_mut() = 0;
                 }
                 '__l0: {
-                    if !(::libcc2rs::VolatileAccess::new().get({ (*i.borrow()) }) < 4) {
+                    if !(::libcc2rs::VolatileAccess::new().get({ *i.borrow() }) < 4) {
                         goto!('__l2);
                     }
                 }
                 '__setjmp_1: {
-                    if (__jumps.set(
-                        0,
-                        ({ __cpp2rust_save_mask_0(env_7.with(|v| v.decay()), 0) }),
-                    ) == 0)
+                    if __jumps.set(0, { __cpp2rust_save_mask_0(env_7.with(|v| v.decay()), 0) }) == 0
                     {
-                        if ((::libcc2rs::VolatileAccess::new().get({ (*i.borrow()) }) % 2) != 0) {
-                            ({ longjmp_1(env_7.with(|v| v.decay()), 1) });
+                        if (::libcc2rs::VolatileAccess::new().get({ *i.borrow() }) % 2) != 0 {
+                            {
+                                longjmp_1(env_7.with(|v| v.decay()), 1)
+                            };
                         }
                         (*total.borrow_mut()) += 10;
                     } else {
@@ -304,7 +305,7 @@ pub fn in_loop_12() -> i32 {
                     goto!('__l0);
                 }
                 '__l2: {
-                    return ::libcc2rs::Flow::Return((*total.borrow()));
+                    return ::libcc2rs::Flow::Return(*total.borrow());
                 }
             });
             ::libcc2rs::Flow::Next
@@ -332,18 +333,24 @@ pub struct error {
 }
 pub fn fail_13(mut e: Ptr<error>, mut m: Ptr<i8>) {
     field!(e, msg).write((m).clone());
-    ({ longjmp_1(array_field_ptr!(e, buf), 1) });
+    {
+        longjmp_1(array_field_ptr!(e, buf), 1)
+    };
 }
 pub fn parse_14(mut e: Ptr<error>, mut s: Ptr<i8>) -> i32 {
     let mut v: i32 = 0;
     if !((s.read()) != 0) {
-        ({ fail_13((e).clone(), Ptr::<i8>::from_string_literal(b"empty")) });
+        {
+            fail_13((e).clone(), Ptr::<i8>::from_string_literal(b"empty"))
+        };
     }
-    'loop_: while ((s.read()) != 0) {
-        if ((((s.read()) as i32) < ('0' as i32)) || (((s.read()) as i32) > ('9' as i32))) {
-            ({ fail_13((e).clone(), Ptr::<i8>::from_string_literal(b"digit")) });
+    'loop_: while (s.read()) != 0 {
+        if (((s.read()) as i32) < ('0' as i32)) || (((s.read()) as i32) > ('9' as i32)) {
+            {
+                fail_13((e).clone(), Ptr::<i8>::from_string_literal(b"digit"))
+            };
         }
-        v = ({ (v * 10) } + { (((s.postfix_inc().read()) as i32) - ('0' as i32)) });
+        v = { v * 10 } + { ((s.postfix_inc().read()) as i32) - ('0' as i32) };
     }
     return v;
 }
@@ -363,32 +370,27 @@ pub fn nested_15(mut s: Ptr<i8>) -> i32 {
                     };
                 }
                 '__setjmp_1: {
-                    if (__jumps.set(
-                        0,
-                        ({ __cpp2rust_save_mask_0(array_field_ptr!(outer.as_pointer(), buf), 0) }),
-                    ) != 0)
+                    if __jumps.set(0, {
+                        __cpp2rust_save_mask_0(array_field_ptr!(outer.as_pointer(), buf), 0)
+                    }) != 0
                     {
                         printf!(b"outer %s\n", { (*outer.borrow()).msg.clone() });
                         return ::libcc2rs::Flow::Return(-1_i32);
                     }
                 }
                 '__setjmp_2: {
-                    if !(__jumps.set(
-                        1,
-                        ({ __cpp2rust_save_mask_0(array_field_ptr!(inner.as_pointer(), buf), 0) }),
-                    ) != 0)
+                    if !(__jumps.set(1, {
+                        __cpp2rust_save_mask_0(array_field_ptr!(inner.as_pointer(), buf), 0)
+                    }) != 0)
                     {
-                        let mut v: i32 = ({ parse_14((inner.as_pointer()), (s).clone()) });
+                        let mut v: i32 = { parse_14(inner.as_pointer(), (s).clone()) };
                         printf!(b"value %d\n", v);
                         return ::libcc2rs::Flow::Return(v);
                     }
                     printf!(b"inner %s\n", { (*inner.borrow()).msg.clone() });
-                    ({
-                        fail_13(
-                            (outer.as_pointer()),
-                            Ptr::<i8>::from_string_literal(b"again"),
-                        )
-                    });
+                    {
+                        fail_13(outer.as_pointer(), Ptr::<i8>::from_string_literal(b"again"))
+                    };
                     return ::libcc2rs::Flow::Return(0);
                 }
             });
@@ -405,7 +407,9 @@ pub fn nested_15(mut s: Ptr<i8>) -> i32 {
     panic!("ub: non-void function does not return a value")
 }
 pub fn handler_16(mut s: i32) {
-    ({ siglongjmp_2(senv_8.with(|v| v.decay()), s) });
+    {
+        siglongjmp_2(senv_8.with(|v| v.decay()), s)
+    };
 }
 pub fn from_signal_17() -> i32 {
     let s: Value<i32> = Rc::new(RefCell::new(0_i32));
@@ -418,22 +422,22 @@ pub fn from_signal_17() -> i32 {
                     if __jumps.enters(0) {
                         goto!('__setjmp_1);
                     }
-                    libcc2rs::set_signal_handler((10), (FnPtr::<fn(i32)>::new(handler_16)));
+                    libcc2rs::set_signal_handler(10, FnPtr::<fn(i32)>::new(handler_16));
                 }
                 '__setjmp_1: {
-                    *s.borrow_mut() = __jumps.set(
-                        0,
-                        ({ __cpp2rust_save_mask_0(senv_8.with(|v| v.decay()), 1) }),
-                    );
-                    if ((*s.borrow()) == 0) {
-                        libcc2rs::raise_signal((10));
+                    *s.borrow_mut() =
+                        __jumps.set(0, { __cpp2rust_save_mask_0(senv_8.with(|v| v.decay()), 1) });
+                    if (*s.borrow()) == 0 {
+                        libcc2rs::raise_signal(10);
                         return ::libcc2rs::Flow::Return(-1_i32);
                     };
-                    ({ sigprocmask_6(0, Ptr::<__sigset_t_struct>::null(), (set.as_pointer())) });
+                    {
+                        sigprocmask_6(0, Ptr::<__sigset_t_struct>::null(), set.as_pointer())
+                    };
                     return ::libcc2rs::Flow::Return(
-                        ((((*s.borrow()) == 10)
-                            && (!(({ sigismember_4((set.as_pointer()), 10) }) != 0)))
-                            as i32),
+                        (((*s.borrow()) == 10)
+                            && (!(({ sigismember_4(set.as_pointer(), 10) }) != 0)))
+                            as i32,
                     );
                 }
             });
@@ -460,16 +464,15 @@ pub fn loops_18() -> i32 {
                     }
                 }
                 '__setjmp_1: {
-                    'loop_: while (__jumps.set(
-                        0,
-                        ({ __cpp2rust_save_mask_0(env_7.with(|v| v.decay()), 0) }),
-                    ) < 3)
+                    'loop_: while __jumps
+                        .set(0, { __cpp2rust_save_mask_0(env_7.with(|v| v.decay()), 0) })
+                        < 3
                     {
-                        ({
+                        {
                             longjmp_1(env_7.with(|v| v.decay()), {
-                                (*(*n_19.with(Value::clone).borrow_mut()).prefix_inc())
+                                *(*n_19.with(Value::clone).borrow_mut()).prefix_inc()
                             })
-                        });
+                        };
                     }
                     return ::libcc2rs::Flow::Return(9);
                 }
@@ -500,10 +503,7 @@ pub fn none_20() {
                     }
                 }
                 '__setjmp_1: {
-                    if (__jumps.set(
-                        0,
-                        ({ __cpp2rust_save_mask_0(env_7.with(|v| v.decay()), 0) }),
-                    ) != 0)
+                    if __jumps.set(0, { __cpp2rust_save_mask_0(env_7.with(|v| v.decay()), 0) }) != 0
                     {
                         {
                             let mut __bytes =
@@ -543,23 +543,28 @@ fn main_0() -> i32 {
                     if __jumps.enters(0) {
                         goto!('__setjmp_1);
                     }
-                    printf!(b"%d\n", ({ simple_10() }));
-                    printf!(b"%d\n", ({ counted_11() }));
-                    printf!(b"%d\n", ({ in_loop_12() }));
-                    ({ nested_15(Ptr::<i8>::from_string_literal(b"12")) });
-                    ({ nested_15(Ptr::<i8>::from_string_literal(b"")) });
-                    ({ nested_15(Ptr::<i8>::from_string_literal(b"1x")) });
-                    printf!(b"%d\n", ({ from_signal_17() }));
-                    printf!(b"%d\n", ({ loops_18() }));
-                    ({ none_20() });
+                    printf!(b"%d\n", { simple_10() });
+                    printf!(b"%d\n", { counted_11() });
+                    printf!(b"%d\n", { in_loop_12() });
+                    {
+                        nested_15(Ptr::<i8>::from_string_literal(b"12"))
+                    };
+                    {
+                        nested_15(Ptr::<i8>::from_string_literal(b""))
+                    };
+                    {
+                        nested_15(Ptr::<i8>::from_string_literal(b"1x"))
+                    };
+                    printf!(b"%d\n", { from_signal_17() });
+                    printf!(b"%d\n", { loops_18() });
+                    {
+                        none_20()
+                    };
                 }
                 '__setjmp_1: {
-                    if (__jumps.set(
-                        0,
-                        ({ __cpp2rust_save_mask_0(env_7.with(|v| v.decay()), 0) }),
-                    ) != 0)
+                    if __jumps.set(0, { __cpp2rust_save_mask_0(env_7.with(|v| v.decay()), 0) }) != 0
                     {
-                        libcc2rs::cpp2rust_exit((0));
+                        libcc2rs::cpp2rust_exit(0);
                     }
                     ({ deep_9(2) });
                 }

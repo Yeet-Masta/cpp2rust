@@ -16,7 +16,7 @@ impl std_default_delete_Data_ {
     pub fn operator_call(this: LvalueRef<Const<Self>>, mut p: Ptr<Data>) {
         let this = this.const_cast();
         const _: () = assert!(true, "!is_void<T>::value");;
-        const _: () = assert!((4usize > 0_usize), "sizeof(T) > 0");;
+        const _: () = assert!(4usize > 0_usize, "sizeof(T) > 0");;
         p.delete();
     }
 }
@@ -57,12 +57,12 @@ impl std___unique_ptr_data_Data_ptr__std_default_delete_Data___true_ {
         let mut old: Ptr<Data> = field!(this, pointer_).cloned();
         field!(this, pointer_).write((p).clone());
         if !((old).is_null()) {
-            ({
+            {
                 std___unique_ptr_data_Data_ptr__std_default_delete_Data___true_::__destroy(
                     LvalueRef::bind(this.clone()),
                     (old).clone(),
                 )
-            });
+            };
         }
     }
     pub fn __assign_8_struct_Data_ptr_struct_std_default_delete_struct_Data__1(
@@ -72,12 +72,12 @@ impl std___unique_ptr_data_Data_ptr__std_default_delete_Data___true_ {
     ) {
         let this = this.as_pointer();
         let _a1 = _a1.as_pointer();
-        ({
+        {
             std___unique_ptr_data_Data_ptr__std_default_delete_Data___true_::__reset(
                 LvalueRef::bind(this.clone()),
                 (p).clone(),
             )
-        });
+        };
     }
 }
 impl Default for std___unique_ptr_data_Data_ptr__std_default_delete_Data___true_ {
@@ -112,11 +112,11 @@ impl std_unique_ptr_Data__std_default_delete_Data__ {
         let other = other.as_pointer();
         std___unique_ptr_data_Data_ptr__std_default_delete_Data___true_::constructor_4_1(
             field_ptr!(this, data_),
-            ({
+            {
                 std_unique_ptr_Data__std_default_delete_Data__::release(LvalueRef::bind(
                     (other).clone(),
                 ))
-            }),
+            },
             LvalueRef::bind(field_ptr!(other, data_)),
             TrueType,
         );
@@ -133,24 +133,24 @@ impl std_unique_ptr_Data__std_default_delete_Data__ {
     }
     pub fn reset(this: LvalueRef<Self>, mut p: Ptr<Data>) {
         let this = this.as_pointer();
-        ({
+        {
             std___unique_ptr_data_Data_ptr__std_default_delete_Data___true_::__reset(
                 LvalueRef::bind(field_ptr!(this, data_)),
                 (p).clone(),
             )
-        });
+        };
     }
 }
 impl Destructible for std_unique_ptr_Data__std_default_delete_Data__ {
     fn destroy(this: LvalueRef<Self>) {
         let this = this.as_pointer();
         if !((field!(field!(this, data_), pointer_).cloned()).is_null()) {
-            ({
+            {
                 std___unique_ptr_data_Data_ptr__std_default_delete_Data___true_::__destroy(
                     LvalueRef::bind(field_ptr!(this, data_)),
                     field!(field!(this, data_), pointer_).cloned(),
                 )
-            });
+            };
         }
         field!(field!(this, data_), pointer_).write(Ptr::<Data>::null());
     }
@@ -162,9 +162,9 @@ impl MoveAssignable for std_unique_ptr_Data__std_default_delete_Data__ {
     ) -> LvalueRef<std_unique_ptr_Data__std_default_delete_Data__> {
         let this = this.as_pointer();
         let other = other.as_pointer();
-        ({
-            std___unique_ptr_data_Data_ptr__std_default_delete_Data___true_::__assign_8_struct_Data_ptr_struct_std_default_delete_struct_Data__1 ( LvalueRef::bind(field_ptr!(this , data_) ) , ( { std_unique_ptr_Data__std_default_delete_Data__::release ( LvalueRef::bind((other ).clone()) , ) } ) , LvalueRef ::bind ( field_ptr!(other , data_) ) , )
-        });
+        {
+            std___unique_ptr_data_Data_ptr__std_default_delete_Data___true_::__assign_8_struct_Data_ptr_struct_std_default_delete_struct_Data__1 ( LvalueRef::bind(field_ptr!(this , data_) ) ,   { std_unique_ptr_Data__std_default_delete_Data__::release ( LvalueRef::bind((other ).clone()) , ) }   , LvalueRef ::bind ( field_ptr!(other , data_) ) , )
+        };
         return LvalueRef::bind((this).clone());
     }
 }
@@ -192,12 +192,12 @@ pub struct Holder {
 impl Holder {
     pub fn set(this: LvalueRef<Self>, mut p: Ptr<Data>) {
         let this = this.as_pointer();
-        ({
+        {
             std_unique_ptr_Data__std_default_delete_Data__::reset(
                 LvalueRef::bind(field_ptr!(this, data)),
                 (p).clone(),
             )
-        });
+        };
     }
     pub fn constructor_3(this: Ptr<Self>, _a0: RvalueRef<Holder>) {
         let _a0 = _a0.as_pointer();
@@ -216,11 +216,11 @@ libcc2rs::shared_static!(
     pub static trace_0: Value<i32> = Rc::new(RefCell::new(0));
 );
 pub fn pick_holder_1(mut h: Ptr<Holder>) -> Ptr<Holder> {
-    trace_0.with(|rc| *rc.borrow_mut() = ((trace_0.with(|rc| *rc.borrow()) * 10) + 1));
+    trace_0.with(|rc| *rc.borrow_mut() = (trace_0.with(|rc| *rc.borrow()) * 10) + 1);
     return h;
 }
 pub fn make_data_2(mut v: i32) -> Ptr<Data> {
-    trace_0.with(|rc| *rc.borrow_mut() = ((trace_0.with(|rc| *rc.borrow()) * 10) + 2));
+    trace_0.with(|rc| *rc.borrow_mut() = (trace_0.with(|rc| *rc.borrow()) * 10) + 2);
     return Ptr::alloc(Data { v: v });
 }
 pub fn main() {
@@ -230,80 +230,82 @@ pub fn main() {
 fn main_0() -> i32 {
     object!(h, Holder::constructor_1());
     (*h.borrow_mut()).n = 1;
-    let mut hp: Ptr<Holder> = (h.as_pointer());
-    ({
+    let mut hp: Ptr<Holder> = h.as_pointer();
+    {
         std_unique_ptr_Data__std_default_delete_Data__::reset(
             LvalueRef::bind(field_ptr!(hp, data)),
             Ptr::alloc(Data { v: 3 }),
         )
-    });
+    };
     assert!(
-        (field!(
-            ({
+        field!(
+            {
                 std_unique_ptr_Data__std_default_delete_Data__::operator_arrow(LvalueRef::bind(
                     field_ptr!(h.as_pointer(), data),
                 ))
-            }),
+            },
             v
         )
         .read()
-            == 3)
+            == 3
     );
-    ({ Holder::set(LvalueRef::bind(h.as_pointer()), Ptr::alloc(Data { v: 4 })) });
+    {
+        Holder::set(LvalueRef::bind(h.as_pointer()), Ptr::alloc(Data { v: 4 }))
+    };
     assert!(
-        (field!(
-            ({
+        field!(
+            {
                 std_unique_ptr_Data__std_default_delete_Data__::operator_arrow(LvalueRef::bind(
                     field_ptr!(hp, data),
                 ))
-            }),
+            },
             v
         )
         .read()
-            == 4)
+            == 4
     );
     {
         let __rhs = field!(hp, n).read();
         field!(
-            ({
+            {
                 std_unique_ptr_Data__std_default_delete_Data__::operator_arrow(LvalueRef::bind(
                     field_ptr!(hp, data),
                 ))
-            }),
+            },
             v
         )
         .with_mut(|__v| *__v = *__v + __rhs)
     };
     assert!(
-        (field!(
-            ({
+        field!(
+            {
                 std_unique_ptr_Data__std_default_delete_Data__::operator_arrow(LvalueRef::bind(
                     field_ptr!(h.as_pointer(), data),
                 ))
-            }),
+            },
             v
         )
         .read()
-            == 5)
+            == 5
     );
-    ({
+    {
         std_unique_ptr_Data__std_default_delete_Data__::reset(
-            LvalueRef::bind(field_ptr!(({ pick_holder_1((hp).clone(),) }), data)),
-            ({ make_data_2(6) }),
+            LvalueRef::bind(field_ptr!({ pick_holder_1((hp).clone(),) }, data)),
+            { make_data_2(6) },
         )
-    });
+    };
     assert!(
-        ((trace_0.with(|rc| *rc.borrow()) == 12)
+        (trace_0.with(|rc| *rc.borrow()) == 12)
             && (field!(
-                ({
+                {
                     std_unique_ptr_Data__std_default_delete_Data__::operator_arrow(LvalueRef::bind(
                         field_ptr!(h.as_pointer(), data),
                     ))
-                }),
+                },
                 v
             )
             .read()
-                == 6))
+                == 6)
     );
     return 0;
 }

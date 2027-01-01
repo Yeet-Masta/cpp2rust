@@ -49,7 +49,7 @@ pub unsafe fn wide_1(
     mut a21: i32,
     mut a22: i32,
 ) -> i32 {
-    return ((a1) + (a22));
+    return (a1) + (a22);
 }
 pub fn main() {
     unsafe {
@@ -60,7 +60,7 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     let mut f: Option<
         unsafe fn(i32, i32, i32, i32, i32, i32, i32, i32, i32, i32, i32, i32, i32, i32) -> i32,
-    > = (Some(
+    > = Some(
         foo_0
             as unsafe fn(
                 i32,
@@ -78,8 +78,8 @@ unsafe fn main_0() -> i32 {
                 i32,
                 i32,
             ) -> i32,
-    ));
-    assert!((((f).unwrap()(1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14,)) == (22)));
+    );
+    assert!(((f).unwrap()(1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14,)) == (22));
     let mut w: Option<
         unsafe fn(
             i32,
@@ -105,7 +105,7 @@ unsafe fn main_0() -> i32 {
             i32,
             i32,
         ) -> i32,
-    > = (Some(
+    > = Some(
         wide_1
             as unsafe fn(
                 i32,
@@ -131,11 +131,11 @@ unsafe fn main_0() -> i32 {
                 i32,
                 i32,
             ) -> i32,
-    ));
+    );
     assert!(
-        (((w).unwrap()(
+        ((w).unwrap()(
             1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22,
-        )) == (23))
+        )) == (23)
     );
     let mut l: FnPtr<
         fn(
@@ -200,11 +200,11 @@ unsafe fn main_0() -> i32 {
          mut a18: i32|
          -> i32 {
             unsafe {
-                return ((a1) * (a18));
+                return (a1) * (a18);
             }
         },
     );
-    assert!(((l.call(2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 9,)) == (18)));
+    assert!((l.call(2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 9,)) == (18));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

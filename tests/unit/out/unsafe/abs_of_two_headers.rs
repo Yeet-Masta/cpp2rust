@@ -17,10 +17,10 @@ unsafe fn main_0() -> i32 {
     let mut x: i32 = -3_i32;
     libc::printf(
         c"%d %d %ld %g\n".as_ptr() as *const libc::c_char,
-        ((x).abs()),
-        ((x).abs()),
-        ((-4_i64).abs()),
-        ((-2.5_f64).abs()),
+        (x).abs(),
+        (x).abs(),
+        (-4_i64).abs(),
+        (-2.5_f64).abs(),
     );
     0
 }

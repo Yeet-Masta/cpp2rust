@@ -25,11 +25,11 @@ pub fn operator_shl_0(out: LvalueRef<Stream>, p: LvalueRef<Const<Point>>) -> Lva
             {
                 {
                     {
-                        out.with_mut(|__v: &mut Stream| __v.put(('(' as i8)));
+                        out.with_mut(|__v: &mut Stream| __v.put('(' as i8));
                     };
                     {
                         let mut __tmp_0 = { field!(p, x).read() };
-                        out.with_mut(|__v: &mut Stream| __v.put((__tmp_0)));
+                        out.with_mut(|__v: &mut Stream| __v.put(__tmp_0));
                     }
                 };
                 {
@@ -39,11 +39,11 @@ pub fn operator_shl_0(out: LvalueRef<Stream>, p: LvalueRef<Const<Point>>) -> Lva
             };
             {
                 let mut __tmp_1 = { field!(p, y).read() };
-                out.with_mut(|__v: &mut Stream| __v.put((__tmp_1)));
+                out.with_mut(|__v: &mut Stream| __v.put(__tmp_1));
             }
         };
         {
-            out.with_mut(|__v: &mut Stream| __v.put((')' as i8)));
+            out.with_mut(|__v: &mut Stream| __v.put(')' as i8));
             (out).clone()
         }
     });
@@ -180,7 +180,7 @@ pub struct Builder {
 impl Builder {
     pub fn add(this: LvalueRef<Self>, mut n: i32) -> LvalueRef<Builder> {
         let this = this.as_pointer();
-        field!(this, total_).write(((field!(this, total_).read() * 2) + n));
+        field!(this, total_).write((field!(this, total_).read() * 2) + n);
         return LvalueRef::bind((this).clone());
     }
     pub fn name(this: LvalueRef<Self>, name: LvalueRef<Const<Vec<i8>>>) -> LvalueRef<Builder> {
@@ -229,8 +229,8 @@ impl Logger {
         let this = this.as_pointer();
         let value = value.const_cast();
         {
-            let mut __tmp_7 = { (value.read()) };
-            field!(this, text_).with_mut(|__v: &mut Stream| __v.put((__tmp_7)));
+            let mut __tmp_7 = { value.read() };
+            field!(this, text_).with_mut(|__v: &mut Stream| __v.put(__tmp_7));
         };
         return LvalueRef::bind((this).clone());
     }
@@ -241,8 +241,8 @@ impl Logger {
         let this = this.as_pointer();
         let value = value.const_cast();
         {
-            let mut __tmp_8 = { (value.read()) };
-            field!(this, text_).with_mut(|__v: &mut Stream| __v.put((__tmp_8)));
+            let mut __tmp_8 = { value.read() };
+            field!(this, text_).with_mut(|__v: &mut Stream| __v.put(__tmp_8));
         };
         return LvalueRef::bind((this).clone());
     }
@@ -262,8 +262,8 @@ impl Logger {
         let this = this.as_pointer();
         let value = value.const_cast();
         {
-            let mut __tmp_10 = { (value.read()) };
-            field!(this, text_).with_mut(|__v: &mut Stream| __v.put((__tmp_10)));
+            let mut __tmp_10 = { value.read() };
+            field!(this, text_).with_mut(|__v: &mut Stream| __v.put(__tmp_10));
         };
         return LvalueRef::bind((this).clone());
     }
@@ -281,7 +281,7 @@ impl Destructible for Logger {
                 { bytes_to_string(((*this.upgrade().deref()).text_).contents().to_vec()) },
             ) {
                 (__tmp_11, mut __tmp_12) => {
-                    __tmp_11.with_mut(|__v: &mut Stream| __v.put_str(&string_bytes((&__tmp_12))));
+                    __tmp_11.with_mut(|__v: &mut Stream| __v.put_str(&string_bytes(&__tmp_12)));
                 }
             };
             {
@@ -308,15 +308,15 @@ impl Destructible for Noisy {
         {
             {
                 {
-                    libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(('~' as i8)));
+                    libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put('~' as i8));
                 };
                 {
                     let mut __tmp_13 = { field!(this, id).read() };
-                    libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((__tmp_13)));
+                    libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(__tmp_13));
                 }
             };
             {
-                libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((' ' as i8)));
+                libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(' ' as i8));
             }
         };
     }
@@ -327,10 +327,10 @@ pub fn operator_shl_3(out: LvalueRef<Stream>, noisy: LvalueRef<Const<Noisy>>) ->
     return LvalueRef::bind({
         {
             let mut __tmp_14 = { field!(noisy, id).read() };
-            out.with_mut(|__v: &mut Stream| __v.put((__tmp_14)));
+            out.with_mut(|__v: &mut Stream| __v.put(__tmp_14));
         };
         {
-            out.with_mut(|__v: &mut Stream| __v.put((' ' as i8)));
+            out.with_mut(|__v: &mut Stream| __v.put(' ' as i8));
             (out).clone()
         }
     });
@@ -364,7 +364,7 @@ fn main_0() -> i32 {
     .as_pointer(),)
     {
         (__tmp_15,) => {
-            __tmp_15.with_mut(|__v: &mut Stream| __v.put(('\n' as i8)));
+            __tmp_15.with_mut(|__v: &mut Stream| __v.put('\n' as i8));
         }
     };
     let i: Value<i32> = Rc::new(RefCell::new(0));
@@ -390,7 +390,7 @@ fn main_0() -> i32 {
                     .as_pointer(),)
                     {
                         (__tmp_17,) => {
-                            __tmp_17.with_mut(|__v: &mut Stream| __v.put((' ' as i8)));
+                            __tmp_17.with_mut(|__v: &mut Stream| __v.put(' ' as i8));
                             (__tmp_17).clone()
                         }
                     };
@@ -408,7 +408,7 @@ fn main_0() -> i32 {
                 .as_pointer(),)
                 {
                     (__tmp_16,) => {
-                        __tmp_16.with_mut(|__v: &mut Stream| __v.put((' ' as i8)));
+                        __tmp_16.with_mut(|__v: &mut Stream| __v.put(' ' as i8));
                         (__tmp_16).clone()
                     }
                 };
@@ -433,7 +433,7 @@ fn main_0() -> i32 {
                 let _out: Ptr<Stream> = match (({
                     let _out: Ptr<Stream> = match (({
                         let _out: Ptr<Stream> = {
-                            __chain0.with_mut(|__v: &mut Stream| __v.put((' ' as i8)));
+                            __chain0.with_mut(|__v: &mut Stream| __v.put(' ' as i8));
                             (__chain0).clone()
                         };
                         temporary!(
@@ -450,7 +450,7 @@ fn main_0() -> i32 {
                     .as_pointer(),)
                     {
                         (__tmp_23,) => {
-                            __tmp_23.with_mut(|__v: &mut Stream| __v.put((' ' as i8)));
+                            __tmp_23.with_mut(|__v: &mut Stream| __v.put(' ' as i8));
                             (__tmp_23).clone()
                         }
                     };
@@ -468,7 +468,7 @@ fn main_0() -> i32 {
                 .as_pointer(),)
                 {
                     (__tmp_22,) => {
-                        __tmp_22.with_mut(|__v: &mut Stream| __v.put((' ' as i8)));
+                        __tmp_22.with_mut(|__v: &mut Stream| __v.put(' ' as i8));
                         (__tmp_22).clone()
                     }
                 };
@@ -486,7 +486,7 @@ fn main_0() -> i32 {
             .as_pointer(),)
             {
                 (__tmp_21,) => {
-                    __tmp_21.with_mut(|__v: &mut Stream| __v.put(('\n' as i8)));
+                    __tmp_21.with_mut(|__v: &mut Stream| __v.put('\n' as i8));
                 }
             }
         };
@@ -565,7 +565,7 @@ fn main_0() -> i32 {
         };
         {
             temporary!(__tmp_30: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            ({
+            {
                 let __object =
                     ({ Builder::add(LvalueRef::bind((__chain1).clone()), 1) }).as_pointer();
                 temporary!(
@@ -579,32 +579,32 @@ fn main_0() -> i32 {
                     LvalueRef::bind(__object),
                     LvalueRef::bind(__tmp_30.as_pointer()),
                 )
-            })
+            }
         };
     }
     {
         match ({
-            let mut __tmp_32 = { ({ Builder::total(LvalueRef::bind(builder.as_pointer())) }) };
-            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((__tmp_32)));
+            let mut __tmp_32 = { { Builder::total(LvalueRef::bind(builder.as_pointer())) } };
+            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(__tmp_32));
             libcc2rs::cout()
         },)
         {
             (__tmp_31,) => {
                 __tmp_31.with_mut(|__v: &mut Stream| {
                     __v.put_str(&string_bytes(
-                        (&(*({ Builder::names(LvalueRef::bind(builder.as_pointer())) })
+                        &(*({ Builder::names(LvalueRef::bind(builder.as_pointer())) })
                             .const_cast()
                             .upgrade()
-                            .deref())),
+                            .deref()),
                     ))
                 });
             }
         };
         {
-            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(('\n' as i8)));
+            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put('\n' as i8));
         }
     };
-    if ((*i.borrow()) == 6) {
+    if (*i.borrow()) == 6 {
         {
             let __chain0: Ptr<Builder> = ({
                 Builder::add(
@@ -642,7 +642,7 @@ fn main_0() -> i32 {
                 )
             })
             .as_pointer();
-            ({
+            {
                 Builder::add(
                     LvalueRef::bind(
                         ({
@@ -658,16 +658,16 @@ fn main_0() -> i32 {
                     ),
                     1,
                 )
-            });
+            };
         }
     }
     {
         {
-            let mut __tmp_33 = { ({ Builder::total(LvalueRef::bind(builder.as_pointer())) }) };
-            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((__tmp_33)));
+            let mut __tmp_33 = { { Builder::total(LvalueRef::bind(builder.as_pointer())) } };
+            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(__tmp_33));
         };
         {
-            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(('\n' as i8)));
+            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put('\n' as i8));
         }
     };
     {
@@ -676,7 +676,7 @@ fn main_0() -> i32 {
         temporary!(__tmp_36: Value<i8 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_37: Value<i8 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_38: Value<f64 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        ({
+        {
             let __object = ({
                 let __object = ({
                     Logger::operator_shl_2_chararr4arr(
@@ -693,7 +693,7 @@ fn main_0() -> i32 {
                                     )
                                 })
                                 .as_pointer();
-                                temporary!(__tmp_36 = Rc::new(RefCell::new((' ' as i8))));
+                                temporary!(__tmp_36 = Rc::new(RefCell::new(' ' as i8)));
                                 Logger::operator_shl_2_char(
                                     LvalueRef::bind(__object),
                                     LvalueRef::bind(__tmp_36.as_pointer()),
@@ -705,7 +705,7 @@ fn main_0() -> i32 {
                     )
                 })
                 .as_pointer();
-                temporary!(__tmp_37 = Rc::new(RefCell::new((' ' as i8))));
+                temporary!(__tmp_37 = Rc::new(RefCell::new(' ' as i8)));
                 Logger::operator_shl_2_char(
                     LvalueRef::bind(__object),
                     LvalueRef::bind(__tmp_37.as_pointer()),
@@ -717,7 +717,7 @@ fn main_0() -> i32 {
                 LvalueRef::bind(__object),
                 LvalueRef::bind(__tmp_38.as_pointer()),
             )
-        })
+        }
     };
     {
         temporary!(__tmp_40: Value<Noisy > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -740,7 +740,7 @@ fn main_0() -> i32 {
         .as_pointer(),)
         {
             (__tmp_39,) => {
-                __tmp_39.with_mut(|__v: &mut Stream| __v.put(('\n' as i8)));
+                __tmp_39.with_mut(|__v: &mut Stream| __v.put('\n' as i8));
             }
         }
     };

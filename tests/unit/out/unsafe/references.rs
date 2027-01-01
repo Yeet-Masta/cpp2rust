@@ -57,14 +57,14 @@ pub unsafe fn extended_temporaries_4(mut c: bool, mut v: i32) {
     temporary!(__tmp_5: Pair = ZeroInitialization::zero_init());
     let rvalue: *const i32 = &(*(temporary!(__tmp_5 = make_pair_1()))).y;
     std::cell::LazyCell::force(&*&raw const once_5);
-    assert!(((*field) == (2)));
-    assert!(((*nested) == (1)));
-    assert!(((*element) == (4)));
-    assert!(((*chosen) == (1)));
-    assert!(((*comma) == (1)));
-    assert!(((*rvalue) == (2)));
-    assert!(((*(*std::cell::LazyCell::force_mut(&mut *&raw mut once_5))) == (3)));
-    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut calls_0)) == (18)));
+    assert!((*field) == (2));
+    assert!((*nested) == (1));
+    assert!((*element) == (4));
+    assert!((*chosen) == (1));
+    assert!((*comma) == (1));
+    assert!((*rvalue) == (2));
+    assert!((*(*std::cell::LazyCell::force_mut(&mut *&raw mut once_5))) == (3));
+    assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut calls_0)) == (18));
 }
 static mut __static_tmp_0: std::cell::LazyCell<Pair> =
     std::cell::LazyCell::new(|| unsafe { make_pair_1() });
@@ -87,9 +87,9 @@ unsafe fn main_0() -> i32 {
     let mut x: i32 = 1;
     let r: *mut i32 = &mut x;
     (*r) = 5;
-    assert!(((x) == (5)));
+    assert!((x) == (5));
     extended_temporaries_4(true, 7);
-    assert!(((*(*std::cell::LazyCell::force_mut(&mut *&raw mut global_field_6))) == (1)));
+    assert!((*(*std::cell::LazyCell::force_mut(&mut *&raw mut global_field_6))) == (1));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {

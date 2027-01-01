@@ -19,12 +19,12 @@ pub struct S {
 }
 impl S {
     pub unsafe fn constructor_3(this: *mut Self, _a0: RvalueRef<S>) {
-        let _a0 = (_a0.as_ptr() as *mut S);
-        Constructor::construct((&raw mut (*this).v), ((&mut (*_a0).v).bind_rvalue(),));
+        let _a0 = _a0.as_ptr() as *mut S;
+        Constructor::construct(&raw mut (*this).v, ((&mut (*_a0).v).bind_rvalue(),));
         (&raw mut (*this).a).write((*_a0).a);
     }
     pub unsafe fn constructor_1(this: *mut Self) {
-        Constructor::construct((&raw mut (*this).v), ());
+        Constructor::construct(&raw mut (*this).v, ());
         (&raw mut (*this).a).write(0_i32);
     }
 }
@@ -36,7 +36,7 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     object!(s, S::constructor_1());
-    CxxVector::push_back((&mut s.v).bind_lvalue(), (1));
+    CxxVector::push_back((&mut s.v).bind_lvalue(), 1);
     {
         let mut __begin1: RandomAccessIterator<i32> = (s.v).begin();
         let mut __end1: RandomAccessIterator<i32> = (s.v).end();
@@ -44,8 +44,8 @@ unsafe fn main_0() -> i32 {
             (&mut __begin1).bind_lvalue(),
             (&mut __end1).bind_lvalue_const(),
         ) {
-            let mut e: i32 = (*((Indirection::indirection((&mut __begin1).bind_lvalue_const()))
-                .as_ptr() as *mut i32));
+            let mut e: i32 = *((Indirection::indirection((&mut __begin1).bind_lvalue_const()))
+                .as_ptr() as *mut i32);
             s.a.postfix_inc();
         }
     }

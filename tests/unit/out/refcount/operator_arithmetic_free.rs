@@ -112,7 +112,7 @@ fn main_0() -> i32 {
     let a: Value<S> = Rc::new(RefCell::new(S { v: 7 }));
     let b: Value<S> = Rc::new(RefCell::new(S { v: 2 }));
     assert!(
-        ({
+        {
             ({
                 operator_add_0(
                     LvalueRef::bind(a.as_pointer()),
@@ -120,10 +120,10 @@ fn main_0() -> i32 {
                 )
             })
             .v
-        } == 9)
+        } == 9
     );
     assert!(
-        ({
+        {
             ({
                 operator_sub_1(
                     LvalueRef::bind(a.as_pointer()),
@@ -131,10 +131,10 @@ fn main_0() -> i32 {
                 )
             })
             .v
-        } == 5)
+        } == 5
     );
     assert!(
-        ({
+        {
             ({
                 operator_mul_2(
                     LvalueRef::bind(a.as_pointer()),
@@ -142,10 +142,10 @@ fn main_0() -> i32 {
                 )
             })
             .v
-        } == 14)
+        } == 14
     );
     assert!(
-        ({
+        {
             ({
                 operator_div_3(
                     LvalueRef::bind(a.as_pointer()),
@@ -153,10 +153,10 @@ fn main_0() -> i32 {
                 )
             })
             .v
-        } == 3)
+        } == 3
     );
     assert!(
-        ({
+        {
             ({
                 operator_rem_4(
                     LvalueRef::bind(a.as_pointer()),
@@ -164,28 +164,28 @@ fn main_0() -> i32 {
                 )
             })
             .v
-        } == 1)
+        } == 1
     );
-    assert!(({ ({ operator_pos_5(LvalueRef::bind(a.as_pointer()),) }).v } == 7));
-    assert!(({ ({ operator_neg_6(LvalueRef::bind(a.as_pointer()),) }).v } == -7_i32));
+    assert!({ ({ operator_pos_5(LvalueRef::bind(a.as_pointer()),) }).v } == 7);
+    assert!({ ({ operator_neg_6(LvalueRef::bind(a.as_pointer()),) }).v } == -7_i32);
     assert!(
-        (({ operator_inc_7(LvalueRef::bind(a.as_pointer()),) })
+        ({ operator_inc_7(LvalueRef::bind(a.as_pointer()),) })
             .as_pointer()
             .with(|__s| (__s).v)
-            == 8)
+            == 8
     );
-    assert!(({ ({ operator_post_inc_8(LvalueRef::bind(a.as_pointer()), 0,) }).v } == 8));
-    assert!(({ (*a.borrow()).v } == 9));
+    assert!({ ({ operator_post_inc_8(LvalueRef::bind(a.as_pointer()), 0,) }).v } == 8);
+    assert!({ (*a.borrow()).v } == 9);
     assert!(
-        (({ operator_dec_9(LvalueRef::bind(a.as_pointer()),) })
+        ({ operator_dec_9(LvalueRef::bind(a.as_pointer()),) })
             .as_pointer()
             .with(|__s| (__s).v)
-            == 8)
+            == 8
     );
-    assert!(({ ({ operator_post_dec_10(LvalueRef::bind(a.as_pointer()), 0,) }).v } == 8));
-    assert!(({ (*a.borrow()).v } == 7));
-    assert!(({ ({ operator_add_11(LvalueRef::bind(a.as_pointer()), 1,) }).v } == 8));
-    assert!(({ ({ operator_add_12(1, LvalueRef::bind(a.as_pointer()),) }).v } == 8));
+    assert!({ ({ operator_post_dec_10(LvalueRef::bind(a.as_pointer()), 0,) }).v } == 8);
+    assert!({ (*a.borrow()).v } == 7);
+    assert!({ ({ operator_add_11(LvalueRef::bind(a.as_pointer()), 1,) }).v } == 8);
+    assert!({ ({ operator_add_12(1, LvalueRef::bind(a.as_pointer()),) }).v } == 8);
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

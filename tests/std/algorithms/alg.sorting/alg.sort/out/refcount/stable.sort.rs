@@ -23,21 +23,21 @@ pub fn by_key_0(
 ) -> bool {
     let a = a.const_cast();
     let b = b.const_cast();
-    return ({ field!(a, key).read() } < { field!(b, key).read() });
+    return { field!(a, key).read() } < { field!(b, key).read() };
 }
 pub fn test_1() {
-    object!(mut v, (CxxVector<p4_function_pointer_Item>), |v| {
+    object!(mut v, CxxVector<p4_function_pointer_Item>, |v| {
         CxxVector::construct(
-            (v),
+            v,
             (((Rc::new(RefCell::new(CxxInitializerList::new(
-                ((Rc::new(RefCell::new(Box::<[_]>::from([
+                (Rc::new(RefCell::new(Box::<[_]>::from([
                     p4_function_pointer_Item { key: 3, payload: 0 },
                     p4_function_pointer_Item { key: 1, payload: 1 },
                     p4_function_pointer_Item { key: 3, payload: 2 },
                     p4_function_pointer_Item { key: 2, payload: 3 },
                     p4_function_pointer_Item { key: 1, payload: 4 },
                 ]))))
-                .decay()),
+                .decay(),
                 5,
             ))))
             .as_pointer())
@@ -57,24 +57,24 @@ pub fn test_1() {
         .bind_parameter_object(),
     );
     assert!(
-        ((field!((v).element((0_usize)), key).read() == 1)
-            && (field!((v).element((0_usize)), payload).read() == 1))
+        (field!((v).element(0_usize), key).read() == 1)
+            && (field!((v).element(0_usize), payload).read() == 1)
     );
     assert!(
-        ((field!((v).element((1_usize)), key).read() == 1)
-            && (field!((v).element((1_usize)), payload).read() == 4))
+        (field!((v).element(1_usize), key).read() == 1)
+            && (field!((v).element(1_usize), payload).read() == 4)
     );
     assert!(
-        ((field!((v).element((2_usize)), key).read() == 2)
-            && (field!((v).element((2_usize)), payload).read() == 3))
+        (field!((v).element(2_usize), key).read() == 2)
+            && (field!((v).element(2_usize), payload).read() == 3)
     );
     assert!(
-        ((field!((v).element((3_usize)), key).read() == 3)
-            && (field!((v).element((3_usize)), payload).read() == 0))
+        (field!((v).element(3_usize), key).read() == 3)
+            && (field!((v).element(3_usize), payload).read() == 0)
     );
     assert!(
-        ((field!((v).element((4_usize)), key).read() == 3)
-            && (field!((v).element((4_usize)), payload).read() == 2))
+        (field!((v).element(4_usize), key).read() == 3)
+            && (field!((v).element(4_usize), payload).read() == 2)
     );
 }
 #[derive(TypeTraits)]
@@ -92,14 +92,14 @@ impl p4_function_object_Descending {
         let this = this.const_cast();
         let a = a.const_cast();
         let b = b.const_cast();
-        return ({ (a.read()) } > { (b.read()) });
+        return { a.read() } > { b.read() };
     }
 }
 pub fn test_2() {
-    object!(mut v, (CxxVector<i32>), |v| CxxVector::construct(
-        (v),
+    object!(mut v, CxxVector<i32>, |v| CxxVector::construct(
+        v,
         (((Rc::new(RefCell::new(CxxInitializerList::new(
-            ((Rc::new(RefCell::new(Box::<[_]>::from([2, 5, 1, 4, 3,])))).decay()),
+            (Rc::new(RefCell::new(Box::<[_]>::from([2, 5, 1, 4, 3,])))).decay(),
             5
         ))))
         .as_pointer())
@@ -112,11 +112,11 @@ pub fn test_2() {
             .bind_parameter_object(),
     );
     assert!(
-        ((((v).element((0_usize)).read()) == 5)
-            && (((v).element((1_usize)).read()) == 4)
-            && (((v).element((2_usize)).read()) == 3)
-            && (((v).element((3_usize)).read()) == 2)
-            && (((v).element((4_usize)).read()) == 1))
+        (((v).element(0_usize).read()) == 5)
+            && (((v).element(1_usize).read()) == 4)
+            && (((v).element(2_usize).read()) == 3)
+            && (((v).element(3_usize).read()) == 2)
+            && (((v).element(4_usize).read()) == 1)
     );
 }
 #[derive(TypeTraits)]
@@ -137,16 +137,16 @@ impl p4_int_result_ByRemainder {
         let this = this.const_cast();
         let a = a.const_cast();
         let b = b.const_cast();
-        return (({ ({ (a.read()) } % { field!(this, divisor).read() }) } < {
-            ({ (b.read()) } % { field!(this, divisor).read() })
-        }) as i32);
+        return ({ ({ a.read() } % { field!(this, divisor).read() }) } < {
+            ({ b.read() } % { field!(this, divisor).read() })
+        }) as i32;
     }
 }
 pub fn test_3() {
-    object!(mut v, (CxxVector<i32>), |v| CxxVector::construct(
-        (v),
+    object!(mut v, CxxVector<i32>, |v| CxxVector::construct(
+        v,
         (((Rc::new(RefCell::new(CxxInitializerList::new(
-            ((Rc::new(RefCell::new(Box::<[_]>::from([5, 3, 4, 6, 7,])))).decay()),
+            (Rc::new(RefCell::new(Box::<[_]>::from([5, 3, 4, 6, 7,])))).decay(),
             5
         ))))
         .as_pointer())
@@ -159,11 +159,11 @@ pub fn test_3() {
             .bind_parameter_object(),
     );
     assert!(
-        ((((v).element((0_usize)).read()) == 3)
-            && (((v).element((1_usize)).read()) == 6)
-            && (((v).element((2_usize)).read()) == 4)
-            && (((v).element((3_usize)).read()) == 7)
-            && (((v).element((4_usize)).read()) == 5))
+        (((v).element(0_usize).read()) == 3)
+            && (((v).element(1_usize).read()) == 6)
+            && (((v).element(2_usize).read()) == 4)
+            && (((v).element(3_usize).read()) == 7)
+            && (((v).element(4_usize).read()) == 5)
     );
 }
 pub fn main() {
@@ -171,9 +171,15 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    ({ test_1() });
-    ({ test_2() });
-    ({ test_3() });
+    {
+        test_1()
+    };
+    {
+        test_2()
+    };
+    {
+        test_3()
+    };
     return 0;
 }
 impl Invocable<(LvalueRef<i32>, LvalueRef<i32>)> for p4_function_object_Descending {
@@ -183,13 +189,13 @@ impl Invocable<(LvalueRef<i32>, LvalueRef<i32>)> for p4_function_object_Descendi
         let f = f.as_pointer();
         let args_1 = args_1.as_pointer();
         let args_2 = args_2.as_pointer();
-        ({
+        {
             Self::operator_call(
                 LvalueRef::bind((f).clone()),
                 LvalueRef::bind((args_1).clone()),
                 LvalueRef::bind((args_2).clone()),
             )
-        })
+        }
     }
 }
 impl Invocable<(LvalueRef<i32>, LvalueRef<i32>)> for p4_int_result_ByRemainder {
@@ -199,13 +205,13 @@ impl Invocable<(LvalueRef<i32>, LvalueRef<i32>)> for p4_int_result_ByRemainder {
         let f = f.as_pointer();
         let args_1 = args_1.as_pointer();
         let args_2 = args_2.as_pointer();
-        ({
+        {
             Self::operator_call(
                 LvalueRef::bind((f).clone()),
                 LvalueRef::bind((args_1).clone()),
                 LvalueRef::bind((args_2).clone()),
             )
-        })
+        }
     }
 }
 impl Constructor<(LvalueRef<Const<Self>>,)> for p4_function_pointer_Item {

@@ -23,10 +23,10 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    assert!((({ a_foo_2() }) == 1));
-    assert!((({ b_foo_4() }) == 1_f32));
-    assert!((({ a_bar_3() }) == 5));
-    assert!((({ b_bar_5() }) == 6));
+    assert!(({ a_foo_2() }) == 1);
+    assert!(({ b_foo_4() }) == 1_f32);
+    assert!(({ a_bar_3() }) == 5);
+    assert!(({ b_bar_5() }) == 6);
     return 0;
 }
 thread_local!(

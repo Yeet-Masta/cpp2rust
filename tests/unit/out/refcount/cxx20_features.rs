@@ -18,7 +18,7 @@ impl std_nullopt_t {
 impl std_optional_int_ {
     pub fn constructor_6_1(this: Ptr<Self>, value: RvalueRef<i32>) {
         let value = value.as_pointer();
-        field!(this, value_).write(Ptr::alloc((value.read())));
+        field!(this, value_).write(Ptr::alloc(value.read()));
     }
 }
 #[derive(TypeTraits)]
@@ -78,14 +78,16 @@ libcc2rs::shared_static!(
     pub static disable_sized_range_0: Value<bool> = Rc::new(RefCell::new(false));
 );
 libcc2rs::shared_static!(
-    pub static dynamic_extent_1: Value<usize> = Rc::new(RefCell::new((-1_i32 as usize)));
+    pub static dynamic_extent_1: Value<usize> = Rc::new(RefCell::new(-1_i32 as usize));
 );
 impl std_span_const_int__18446744073709551615_ {
     pub fn constructor_7_1(this: Ptr<Self>, range: LvalueRef<CxxVector<i32>>) {
         let range = range.as_pointer();
-        field!(this, data_).write(({ (*range.upgrade().deref()).data() }));
+        field!(this, data_).write({ (*range.upgrade().deref()).data() });
         field!(this, size_).write((*range.upgrade().deref()).size());
-        ({ std_span_const_int__18446744073709551615_::__check(field!(this, size_).read()) });
+        {
+            std_span_const_int__18446744073709551615_::__check(field!(this, size_).read())
+        };
     }
 }
 #[derive(TypeTraits)]
@@ -125,13 +127,13 @@ impl std_span_const_int__18446744073709551615_ {
 }
 impl std_span_const_int__18446744073709551615_ {}
 pub fn add_3(mut a: i32, mut b: i32) -> i32 {
-    return (a + b);
+    return a + b;
 }
 pub fn add_4(mut a: f64, mut b: f64) -> f64 {
-    return (a + b);
+    return a + b;
 }
 pub fn lam_5(mut x: i32) -> i32 {
-    return (x + 1);
+    return x + 1;
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -157,8 +159,8 @@ impl V {
                 Rc::new(RefCell::new(libcc2rs::StrongOrdering::from(
                     std::cmp::Ord::cmp(&(field!(this, a).read()), &(field!(_a0, a).read())),
                 )));
-            if !(libcc2rs::is_eq(({ (*cmp.borrow()) }))) {
-                return (*cmp.borrow());
+            if !(libcc2rs::is_eq({ *cmp.borrow() })) {
+                return *cmp.borrow();
             }
         }
         {
@@ -166,11 +168,11 @@ impl V {
                 Rc::new(RefCell::new(libcc2rs::StrongOrdering::from(
                     std::cmp::Ord::cmp(&(field!(this, b).read()), &(field!(_a0, b).read())),
                 )));
-            if !(libcc2rs::is_eq(({ (*cmp.borrow()) }))) {
-                return (*cmp.borrow());
+            if !(libcc2rs::is_eq({ *cmp.borrow() })) {
+                return *cmp.borrow();
             }
         }
-        return (*libcc2rs::strong_ordering_equal().upgrade().deref());
+        return *libcc2rs::strong_ordering_equal().upgrade().deref();
     }
     pub fn operator_eq(this: LvalueRef<Const<Self>>, _a0: LvalueRef<Const<V>>) -> bool {
         let this = this.const_cast();
@@ -181,19 +183,19 @@ impl V {
 }
 pub fn total_6(s: std_span_const_int__18446744073709551615_) -> i32 {
     let s: Value<std_span_const_int__18446744073709551615_> = Rc::new(RefCell::new(s));
-    return ({
+    return {
         accumulate_7(
-            ({ std_span_const_int__18446744073709551615_::begin(LvalueRef::bind(s.as_pointer())) }),
-            ({ std_span_const_int__18446744073709551615_::end(LvalueRef::bind(s.as_pointer())) }),
+            { std_span_const_int__18446744073709551615_::begin(LvalueRef::bind(s.as_pointer())) },
+            { std_span_const_int__18446744073709551615_::end(LvalueRef::bind(s.as_pointer())) },
             0,
         )
-    });
+    };
 }
 pub fn sq_8(mut x: i32) -> i32 {
-    return (x * x);
+    return x * x;
 }
 libcc2rs::shared_static!(
-    pub static gg_9: Value<i32> = Rc::new(RefCell::new(({ sq_8(4) })));
+    pub static gg_9: Value<i32> = Rc::new(RefCell::new({ sq_8(4) }));
 );
 pub type E = i32;
 pub const E_A: E = 0;
@@ -205,33 +207,31 @@ pub fn main() {
 fn main_0() -> i32 {
     printf!(
         b"%d %g %d\n",
-        ({ add_3(1, 2,) }),
-        ({ add_4(1.5_f64, 2_f64,) }),
-        ({ lam_5(3,) })
+        { add_3(1, 2,) },
+        { add_4(1.5_f64, 2_f64,) },
+        { lam_5(3,) }
     );
     let x: Value<V> = Rc::new(RefCell::new(V { a: 1, b: 2 }));
     let y: Value<V> = Rc::new(RefCell::new(V { a: 1, b: 3 }));
     printf!(
         b"%d %d\n",
-        (libcc2rs::is_lt(
-            ({
-                V::operator_cmp(
-                    LvalueRef::bind(x.as_pointer()),
-                    LvalueRef::bind(y.as_pointer()),
-                )
-            })
-        ) as i32),
-        (({
+        libcc2rs::is_lt({
+            V::operator_cmp(
+                LvalueRef::bind(x.as_pointer()),
+                LvalueRef::bind(y.as_pointer()),
+            )
+        }) as i32,
+        ({
             V::operator_eq(
                 LvalueRef::bind(x.as_pointer()),
                 LvalueRef::bind(y.as_pointer()),
             )
-        }) as i32)
+        }) as i32
     );
-    object!(v, (CxxVector<i32>), |v| CxxVector::construct(
-        (v.clone()),
+    object!(v, CxxVector<i32>, |v| CxxVector::construct(
+        v.clone(),
         (((Rc::new(RefCell::new(CxxInitializerList::new(
-            ((Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 3,])))).decay()),
+            (Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 3,])))).decay(),
             3
         ))))
         .as_pointer())
@@ -239,7 +239,7 @@ fn main_0() -> i32 {
     ));
     printf!(
         b"%d %d\n",
-        ({
+        {
             total_6({
                 let __v: Value<std_span_const_int__18446744073709551615_> =
                     Rc::new(RefCell::new(ZeroInitialization::zero_init()));
@@ -249,13 +249,13 @@ fn main_0() -> i32 {
                 );
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             })
-        }),
+        },
         gg_9.with(|rc| *rc.borrow())
     );
     let mut e: E = E_B;
-    printf!(b"%d\n", ((e == E_A) as i32));
+    printf!(b"%d\n", (e == E_A) as i32);
     {
-        object!(o, (std_optional_int_), |o| {
+        object!(o, std_optional_int_, |o| {
             temporary!(__tmp_0: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             std_optional_int_::constructor_6_1(
                 o.clone(),
@@ -283,9 +283,9 @@ fn main_0() -> i32 {
             (__end1.as_pointer()).bind_lvalue_const(),
         ) {
             let mut q: i32 =
-                ((Indirection::indirection((__begin1.as_pointer()).bind_lvalue_const()))
+                (Indirection::indirection((__begin1.as_pointer()).bind_lvalue_const()))
                     .as_pointer()
-                    .read());
+                    .read();
             s += q;
             printf!(b"%d ", s);
         }
@@ -315,9 +315,9 @@ impl Default for D_10 {
     }
 }
 pub fn accumulate_7(mut first: Ptr<i32>, mut last: Ptr<i32>, mut init: i32) -> i32 {
-    'loop_: while ({ (first).clone() } != { (last).clone() }) {
+    'loop_: while { (first).clone() } != { (last).clone() } {
         'for_body: {
-            init = ({ init } + { (first.read()) });
+            init = { init } + { first.read() };
         }
         first.prefix_inc();
     }

@@ -17,11 +17,11 @@ pub struct std_default_delete_std_vector_unsigned_char__std_allocator_unsigned_c
 }
 impl std_default_delete_std_vector_unsigned_char__std_allocator_unsigned_char___ {
     pub unsafe fn operator_call(this: LvalueRef<Const<Self>>, mut p: *mut CxxVector<u8>) {
-        let this = (this.as_ptr()
-            as *const std_default_delete_std_vector_unsigned_char__std_allocator_unsigned_char___);
+        let this = this.as_ptr()
+            as *const std_default_delete_std_vector_unsigned_char__std_allocator_unsigned_char___;
         const _: () = assert!(true, "!is_void<T>::value");;
         const _: () = assert!(
-            ((::std::mem::size_of::<CxxVector<u8>>()) > (0_usize)),
+            (::std::mem::size_of::<CxxVector<u8>>()) > (0_usize),
             "sizeof(T) > 0"
         );;
         {
@@ -42,7 +42,7 @@ pub struct std___unique_ptr_data_std_vector_unsigned_char__std_allocator_unsigne
 {
     pub pointer_: *mut CxxVector<u8>,
 }
-impl std___unique_ptr_data_std_vector_unsigned_char__std_allocator_unsigned_char___ptr__std_default_delete_std_vector_unsigned_char__std_allocator_unsigned_char_____true_ { pub unsafe fn constructor_2(this: *mut Self, mut p: *mut CxxVector<u8> , ) { (&raw mut (*this).pointer_).write(p ); } pub unsafe fn __destroy ( this: LvalueRef<Self> , mut p : *mut CxxVector<u8> , ) { let this = (this.as_ptr() as *mut std___unique_ptr_data_std_vector_unsigned_char__std_allocator_unsigned_char___ptr__std_default_delete_std_vector_unsigned_char__std_allocator_unsigned_char_____true_ ); let mut deleter : std_default_delete_std_vector_unsigned_char__std_allocator_unsigned_char___ = <std_default_delete_std_vector_unsigned_char__std_allocator_unsigned_char___ >::default() ;
+impl std___unique_ptr_data_std_vector_unsigned_char__std_allocator_unsigned_char___ptr__std_default_delete_std_vector_unsigned_char__std_allocator_unsigned_char_____true_ { pub unsafe fn constructor_2(this: *mut Self, mut p: *mut CxxVector<u8> , ) { (&raw mut (*this).pointer_).write(p ); } pub unsafe fn __destroy ( this: LvalueRef<Self> , mut p : *mut CxxVector<u8> , ) { let this =  this.as_ptr() as *mut std___unique_ptr_data_std_vector_unsigned_char__std_allocator_unsigned_char___ptr__std_default_delete_std_vector_unsigned_char__std_allocator_unsigned_char_____true_  ; let mut deleter : std_default_delete_std_vector_unsigned_char__std_allocator_unsigned_char___ = <std_default_delete_std_vector_unsigned_char__std_allocator_unsigned_char___ >::default() ;
 ;
 ;
 std_default_delete_std_vector_unsigned_char__std_allocator_unsigned_char___ :: operator_call ( LvalueRef::bind(&raw const deleter ) , p , ) ;
@@ -54,16 +54,16 @@ impl std_unique_ptr_std_vector_unsigned_char__std_allocator_unsigned_char____std
 #[is_nothrow_move_constructible]
 #[derive(CppRecord)]
 pub struct std_unique_ptr_std_vector_unsigned_char__std_allocator_unsigned_char____std_default_delete_std_vector_unsigned_char__std_allocator_unsigned_char____ { data_ : std___unique_ptr_data_std_vector_unsigned_char__std_allocator_unsigned_char___ptr__std_default_delete_std_vector_unsigned_char__std_allocator_unsigned_char_____true_ , }
-impl std_unique_ptr_std_vector_unsigned_char__std_allocator_unsigned_char____std_default_delete_std_vector_unsigned_char__std_allocator_unsigned_char____ { pub unsafe fn operator_arrow ( this: LvalueRef<Const<Self>> , ) -> *mut CxxVector<u8> { let this = (this.as_ptr() as *const std_unique_ptr_std_vector_unsigned_char__std_allocator_unsigned_char____std_default_delete_std_vector_unsigned_char__std_allocator_unsigned_char____ ); return ( * this ) . data_ . pointer_ ;
+impl std_unique_ptr_std_vector_unsigned_char__std_allocator_unsigned_char____std_default_delete_std_vector_unsigned_char__std_allocator_unsigned_char____ { pub unsafe fn operator_arrow ( this: LvalueRef<Const<Self>> , ) -> *mut CxxVector<u8> { let this =  this.as_ptr() as *const std_unique_ptr_std_vector_unsigned_char__std_allocator_unsigned_char____std_default_delete_std_vector_unsigned_char__std_allocator_unsigned_char____  ; return ( * this ) . data_ . pointer_ ;
 } }
-impl Destructible for std_unique_ptr_std_vector_unsigned_char__std_allocator_unsigned_char____std_default_delete_std_vector_unsigned_char__std_allocator_unsigned_char____ { unsafe fn destroy ( this: LvalueRef<Self> , ) { let this = (this.as_ptr() as *mut std_unique_ptr_std_vector_unsigned_char__std_allocator_unsigned_char____std_default_delete_std_vector_unsigned_char__std_allocator_unsigned_char____ ); if ! ( ( ( * this ) . data_ . pointer_ ).is_null() ) { ( { let _p: *mut CxxVector<u8>  = ( * this ) . data_ . pointer_ ; std___unique_ptr_data_std_vector_unsigned_char__std_allocator_unsigned_char___ptr__std_default_delete_std_vector_unsigned_char__std_allocator_unsigned_char_____true_::__destroy ( LvalueRef::bind(&raw mut ( * this ) . data_ ) , _p , ) } ) ;
+impl Destructible for std_unique_ptr_std_vector_unsigned_char__std_allocator_unsigned_char____std_default_delete_std_vector_unsigned_char__std_allocator_unsigned_char____ { unsafe fn destroy ( this: LvalueRef<Self> , ) { let this =  this.as_ptr() as *mut std_unique_ptr_std_vector_unsigned_char__std_allocator_unsigned_char____std_default_delete_std_vector_unsigned_char__std_allocator_unsigned_char____  ; if ! ( ( ( * this ) . data_ . pointer_ ).is_null() ) {   { let _p: *mut CxxVector<u8>  = ( * this ) . data_ . pointer_ ; std___unique_ptr_data_std_vector_unsigned_char__std_allocator_unsigned_char___ptr__std_default_delete_std_vector_unsigned_char__std_allocator_unsigned_char_____true_::__destroy ( LvalueRef::bind(&raw mut ( * this ) . data_ ) , _p , ) }   ;
 } ( * this ) . data_ . pointer_ = std::ptr::null_mut() ;
 } }
 pub unsafe fn first_0(
     u: LvalueRef<Const<std_unique_ptr_std_vector_unsigned_char__std_allocator_unsigned_char____std_default_delete_std_vector_unsigned_char__std_allocator_unsigned_char____ >>,
 ) -> *mut u8 {
-    let u = (u.as_ptr() as *const std_unique_ptr_std_vector_unsigned_char__std_allocator_unsigned_char____std_default_delete_std_vector_unsigned_char__std_allocator_unsigned_char____ );
-    return (( * std_unique_ptr_std_vector_unsigned_char__std_allocator_unsigned_char____std_default_delete_std_vector_unsigned_char__std_allocator_unsigned_char____ :: operator_arrow ( LvalueRef::bind(&raw const ( * u ) ) , ) ) ).data() ;
+    let u =  u.as_ptr() as *const std_unique_ptr_std_vector_unsigned_char__std_allocator_unsigned_char____std_default_delete_std_vector_unsigned_char__std_allocator_unsigned_char____  ;
+    return (  * std_unique_ptr_std_vector_unsigned_char__std_allocator_unsigned_char____std_default_delete_std_vector_unsigned_char__std_allocator_unsigned_char____ :: operator_arrow ( LvalueRef::bind(&raw const ( * u ) ) , )   ).data() ;
 }
 pub fn main() {
     unsafe {
@@ -72,13 +72,13 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    object!(v, std_unique_ptr_std_vector_unsigned_char__std_allocator_unsigned_char____std_default_delete_std_vector_unsigned_char__std_allocator_unsigned_char____::constructor_3_1({ let __p: *mut CxxVector<u8>  = Box::leak(Box::new(<CxxVector<u8> >::zero_init())); Constructor::construct((__p), ((3_usize ),)) ;
+    object!(v, std_unique_ptr_std_vector_unsigned_char__std_allocator_unsigned_char____std_default_delete_std_vector_unsigned_char__std_allocator_unsigned_char____::constructor_3_1({ let __p: *mut CxxVector<u8>  = Box::leak(Box::new(<CxxVector<u8> >::zero_init())); Constructor::construct( __p , ( 3_usize  ,)) ;
 __p } ));
-    let mut p : *mut u8 = (( * std_unique_ptr_std_vector_unsigned_char__std_allocator_unsigned_char____std_default_delete_std_vector_unsigned_char__std_allocator_unsigned_char____ :: operator_arrow ( LvalueRef::bind(&raw const v ) , ) ) ).data() ;
+    let mut p : *mut u8 = (  * std_unique_ptr_std_vector_unsigned_char__std_allocator_unsigned_char____std_default_delete_std_vector_unsigned_char__std_allocator_unsigned_char____ :: operator_arrow ( LvalueRef::bind(&raw const v ) , )   ).data() ;
     (*p.offset((2) as isize)) = 1_u8;
     (*first_0(LvalueRef::bind(&v)).offset((0) as isize)) = 5_u8;
-    assert!((((*p.offset((0) as isize)) as i32) == (5)));
-    assert!((((*first_0(LvalueRef::bind(&v),).offset((2) as isize)) as i32) == (1)));
+    assert!(((*p.offset((0) as isize)) as i32) == (5));
+    assert!(((*first_0(LvalueRef::bind(&v),).offset((2) as isize)) as i32) == (1));
     return 0;
 }
 impl MoveAssignable for std_unique_ptr_std_vector_unsigned_char__std_allocator_unsigned_char____std_default_delete_std_vector_unsigned_char__std_allocator_unsigned_char____ { unsafe fn move_assign(this: LvalueRef<Self>, _: RvalueRef<Self>) -> LvalueRef<Self> { unreachable!("std_unique_ptr_std_vector_unsigned_char__std_allocator_unsigned_char____std_default_delete_std_vector_unsigned_char__std_allocator_unsigned_char____::move_assign is never defined") } }

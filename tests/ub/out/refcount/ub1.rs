@@ -8,7 +8,7 @@ use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 pub fn dangling_0() -> LvalueRef<i32> {
     let x: Value<i32> = Rc::new(RefCell::new(1));
-    let mut p: Ptr<i32> = (x.as_pointer());
+    let mut p: Ptr<i32> = x.as_pointer();
     return LvalueRef::bind(p);
 }
 pub fn main() {
@@ -17,6 +17,6 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     let x: Ptr<i32> = ({ dangling_0() }).as_pointer();
-    return (x.read());
+    return x.read();
 }
 pub fn __cpp2rust_init_globals() {}

@@ -181,7 +181,7 @@ impl std_runtime_error {
     }
     pub fn what(this: LvalueRef<Const<Self>>) -> Ptr<i8> {
         let this = this.const_cast();
-        return (field_ref!(this, __what).decay());
+        return field_ref!(this, __what).decay();
     }
     pub fn constructor_4(this: Ptr<Self>, _a0: LvalueRef<Const<std_runtime_error>>) {
         let _a0 = _a0.const_cast();
@@ -231,7 +231,7 @@ impl Name {
                 __return.clone(),
                 ParameterObject::bind(temporary!(
                     __tmp_0 = Rc::new(RefCell::new({
-                        let mut r = (field!(this, text).cloned());
+                        let mut r = field!(this, text).cloned();
                         r.pop();
                         (Ptr::<i8>::from_string_literal(b"x"))
                             .with_c_str(|__s| r.extend_from_slice(__s));
@@ -337,27 +337,27 @@ impl Error {
         std_runtime_error::constructor_1(field_ptr!(this, __base), LvalueRef::bind((what).clone()));
         field!(field!(field!(this, __base), __base), __vptr).write(VPtr::new(&Error::__VTABLE_0));
         field!(this, message).write({
-            let mut __tmp2 = ({
-                let mut __s = ({
-                    let mut __tmp2 = ({
-                        let mut __tmp2 = ({
+            let mut __tmp2 = {
+                let mut __s = {
+                    let mut __tmp2 = {
+                        let mut __tmp2 = {
                             let mut __bytes =
                                 (Ptr::<i8>::from_string_literal(b"error: ")).to_c_bytes();
                             __bytes.push(0);
                             __bytes
-                        });
+                        };
                         __tmp2.pop();
                         ({ std_runtime_error::what(LvalueRef::bind(field_ptr!(this, __base))) })
                             .with_c_str(|__s| __tmp2.extend_from_slice(__s));
                         __tmp2.push(0);
                         __tmp2
-                    });
+                    };
                     __tmp2.pop();
                     (Ptr::<i8>::from_string_literal(b" ["))
                         .with_c_str(|__s| __tmp2.extend_from_slice(__s));
                     __tmp2.push(0);
                     __tmp2
-                });
+                };
                 __s.append_chars(
                     (*({ Name::get(LvalueRef::bind((name).clone())) })
                         .const_cast()
@@ -366,7 +366,7 @@ impl Error {
                     .chars(),
                 );
                 __s
-            });
+            };
             __tmp2.pop();
             (Ptr::<i8>::from_string_literal(b"]")).with_c_str(|__s| __tmp2.extend_from_slice(__s));
             __tmp2.push(0);
@@ -462,7 +462,7 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    object!(name, (Name), |name| {
+    object!(name, Name, |name| {
         temporary!(__tmp_3: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         Name::constructor_1(
             name.clone(),
@@ -478,10 +478,9 @@ fn main_0() -> i32 {
     let copy: Value<Vec<i8>> = Rc::new(RefCell::new({
         temporary!(__tmp_4: Value<Name > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         (*({
-            Name::get(LvalueRef::bind(temporary!(
-                __tmp_4,
-                ({ Name::longer(LvalueRef::bind(name.as_pointer()), __tmp_4.as_pointer(),) })
-            )))
+            Name::get(LvalueRef::bind(temporary!(__tmp_4, {
+                Name::longer(LvalueRef::bind(name.as_pointer()), __tmp_4.as_pointer())
+            })))
         })
         .const_cast()
         .upgrade()
@@ -496,33 +495,27 @@ fn main_0() -> i32 {
         temporary!(__tmp_5: Value<Name > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
             (*assigned.borrow_mut()) = {
-                ((*({
-                    Name::get(LvalueRef::bind(temporary!(
-                        __tmp_5,
-                        ({
-                            Name::longer(
-                                LvalueRef::bind(temporary!(
-                                    __tmp_6,
-                                    ({
-                                        Name::longer(
-                                            LvalueRef::bind(name.as_pointer()),
-                                            __tmp_6.as_pointer(),
-                                        )
-                                    })
-                                )),
-                                __tmp_5.as_pointer(),
-                            )
-                        })
-                    )))
+                (*({
+                    Name::get(LvalueRef::bind(temporary!(__tmp_5, {
+                        Name::longer(
+                            LvalueRef::bind(temporary!(__tmp_6, {
+                                Name::longer(
+                                    LvalueRef::bind(name.as_pointer()),
+                                    __tmp_6.as_pointer(),
+                                )
+                            })),
+                            __tmp_5.as_pointer(),
+                        )
+                    })))
                 })
                 .const_cast()
                 .upgrade()
                 .deref())
-                .clone())
+                .clone()
             };
         }
     };
-    object!(error, (Error), |error| {
+    object!(error, Error, |error| {
         temporary!(__tmp_7: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         Error::constructor_1(
             error.clone(),
@@ -537,23 +530,23 @@ fn main_0() -> i32 {
         )
     });
     object!(pair, Pair::constructor_1());
-    object!(a, (Name), |a| ({
+    object!(a, Name, |a| ({
         Pair::pick(LvalueRef::bind(pair.as_pointer()), a.clone(), true)
     }));
-    object!(b, (Name), |b| ({
+    object!(b, Name, |b| ({
         Pair::pick(LvalueRef::bind(pair.as_pointer()), b.clone(), false)
     }));
-    object!(c, (Name), |c| ({
+    object!(c, Name, |c| ({
         Pair::pick(LvalueRef::bind(pair.as_pointer()), c.clone(), true)
     }));
     printf!(
         b"%s %s %s %s %s %s\n",
-        (copy.decay()),
-        (assigned.decay()),
-        (field_ref!(error.as_pointer(), message).decay()),
-        (field_ref!(a.as_pointer(), text).decay()),
-        (field_ref!(b.as_pointer(), text).decay()),
-        (field_ref!(c.as_pointer(), text).decay())
+        copy.decay(),
+        assigned.decay(),
+        field_ref!(error.as_pointer(), message).decay(),
+        field_ref!(a.as_pointer(), text).decay(),
+        field_ref!(b.as_pointer(), text).decay(),
+        field_ref!(c.as_pointer(), text).decay()
     );
     return 0;
 }

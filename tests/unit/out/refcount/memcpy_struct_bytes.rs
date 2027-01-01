@@ -25,18 +25,18 @@ fn main_0() -> i32 {
         let mut __tmp_0 = { (buf.decay()).to_any() };
         (__tmp_0).memcpy(
             &((src.as_pointer()).to_any()),
-            (::std::mem::size_of::<[u8; 8]>()),
+            ::std::mem::size_of::<[u8; 8]>(),
         );
-        ((__tmp_0).clone())
+        (__tmp_0).clone()
     };
     let dst: Value<point> = <Value<point>>::default();
     {
         let mut __tmp_1 = { (dst.as_pointer()).to_any() };
-        (__tmp_1).memcpy(&((buf.decay()).to_any()), (8usize));
-        ((__tmp_1).clone())
+        (__tmp_1).memcpy(&((buf.decay()).to_any()), 8usize);
+        (__tmp_1).clone()
     };
-    assert!(({ (*dst.borrow()).x } == 3));
-    assert!(({ (*dst.borrow()).y } == 7));
+    assert!({ (*dst.borrow()).x } == 3);
+    assert!({ (*dst.borrow()).y } == 7);
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

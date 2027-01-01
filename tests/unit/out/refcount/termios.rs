@@ -13,16 +13,16 @@ pub fn main() {
 fn main_0() -> i32 {
     let mut path: Ptr<i8> = Ptr::<i8>::from_string_literal(b"cpp2rust_termios_test.tmp");
     let mut fd: i32 = libcc2rs::c_open(
-        ((path).clone()),
-        ((::libc::O_RDWR | ::libc::O_CREAT) | ::libc::O_TRUNC),
+        (path).clone(),
+        (::libc::O_RDWR | ::libc::O_CREAT) | ::libc::O_TRUNC,
         Box::<[VaArg]>::from([(420).into()]),
     );
-    assert!((fd >= 0));
+    assert!(fd >= 0);
     let tio: Value<libcc2rs::Termios> = Rc::new(RefCell::new(Default::default()));
     assert!(
-        ({
-            let mut __tmp_0 = { (tio.as_pointer()) };
-            match FdRegistry::with_fd((fd), |__fd| nix::sys::termios::tcgetattr(__fd)) {
+        {
+            let mut __tmp_0 = { tio.as_pointer() };
+            match FdRegistry::with_fd(fd, |__fd| nix::sys::termios::tcgetattr(__fd)) {
                 Ok(__t) => {
                     (__tmp_0).with_mut(|__dst| *__dst = Termios::from_libc(&__t.into()));
                     0
@@ -32,11 +32,11 @@ fn main_0() -> i32 {
                     -1
                 }
             }
-        } == -1_i32)
+        } == -1_i32
     );
     assert!(
-        ({
-            let __action = match (0) {
+        {
+            let __action = match 0 {
                 0 => nix::sys::termios::SetArg::TCSANOW,
                 1 => nix::sys::termios::SetArg::TCSADRAIN,
                 2 => nix::sys::termios::SetArg::TCSAFLUSH,
@@ -44,7 +44,7 @@ fn main_0() -> i32 {
             };
             let __t =
                 nix::sys::termios::Termios::from((tio.as_pointer()).with(|__src| __src.to_libc()));
-            match FdRegistry::with_fd((fd), |__fd| {
+            match FdRegistry::with_fd(fd, |__fd| {
                 nix::sys::termios::tcsetattr(__fd, __action, &__t)
             }) {
                 Ok(()) => 0,
@@ -53,17 +53,17 @@ fn main_0() -> i32 {
                     -1
                 }
             }
-        } == -1_i32)
+        } == -1_i32
     );
-    assert!((FdRegistry::close((fd)) == 0));
+    assert!(FdRegistry::close(fd) == 0);
     assert!(
-        (match (path).with_c_bytes(|__path| nix::unistd::unlink(__path)) {
+        match (path).with_c_bytes(|__path| nix::unistd::unlink(__path)) {
             Ok(()) => 0,
             Err(__e) => {
                 libcc2rs::cpp2rust_errno().write(__e as i32);
                 -1
             }
-        } == 0)
+        } == 0
     );
     return 0;
 }

@@ -64,12 +64,12 @@ impl B {
                 )),
             )
         };
-        field!(this, b).write((x * 2));
+        field!(this, b).write(x * 2);
     }
     pub fn id(this: LvalueRef<Const<Self>>) -> i32 {
         let this = this.const_cast();
-        return ((({ A::id(LvalueRef::bind(field_ptr!(this, __base))) }) * 100)
-            + field!(this, b).read());
+        return (({ A::id(LvalueRef::bind(field_ptr!(this, __base))) }) * 100)
+            + field!(this, b).read();
     }
     pub fn constructor_4(this: Ptr<Self>, _a0: RvalueRef<B>) {
         let _a0 = _a0.as_pointer();
@@ -100,8 +100,8 @@ impl C {
     }
     pub fn both(this: LvalueRef<Const<Self>>) -> i32 {
         let this = this.const_cast();
-        return ((field!(this, a).read() * 1000)
-            + field!(field!(field!(this, __base), __base), a).read());
+        return (field!(this, a).read() * 1000)
+            + field!(field!(field!(this, __base), __base), a).read();
     }
     pub fn constructor_4(this: Ptr<Self>, _a0: RvalueRef<C>) {
         let _a0 = _a0.as_pointer();
@@ -209,8 +209,8 @@ impl Base_int_ {
     }
     pub fn twice(this: LvalueRef<Self>) -> i32 {
         let this = this.as_pointer();
-        return (({ Base_int_::get(LvalueRef::bind(this.clone())) })
-            + ({ Base_int_::get(LvalueRef::bind(this.clone())) }));
+        return ({ Base_int_::get(LvalueRef::bind(this.clone())) })
+            + ({ Base_int_::get(LvalueRef::bind(this.clone())) });
     }
 }
 #[derive(TypeTraits)]
@@ -229,8 +229,8 @@ impl Base_double_ {
     }
     pub fn twice(this: LvalueRef<Self>) -> f64 {
         let this = this.as_pointer();
-        return (({ Base_double_::get(LvalueRef::bind(this.clone())) })
-            + ({ Base_double_::get(LvalueRef::bind(this.clone())) }));
+        return ({ Base_double_::get(LvalueRef::bind(this.clone())) })
+            + ({ Base_double_::get(LvalueRef::bind(this.clone())) });
     }
 }
 #[derive(TypeTraits)]
@@ -246,8 +246,8 @@ pub struct Der_int_ {
 impl Der_int_ {
     pub fn thrice(this: LvalueRef<Self>) -> i32 {
         let this = this.as_pointer();
-        return (({ Base_int_::twice(LvalueRef::bind(field_ptr!(this, __base))) })
-            + field!(field!(this, __base), v).read());
+        return ({ Base_int_::twice(LvalueRef::bind(field_ptr!(this, __base))) })
+            + field!(field!(this, __base), v).read();
     }
 }
 #[derive(TypeTraits)]
@@ -263,8 +263,8 @@ pub struct Der_double_ {
 impl Der_double_ {
     pub fn thrice(this: LvalueRef<Self>) -> f64 {
         let this = this.as_pointer();
-        return (({ Base_double_::twice(LvalueRef::bind(field_ptr!(this, __base))) })
-            + field!(field!(this, __base), v).read());
+        return ({ Base_double_::twice(LvalueRef::bind(field_ptr!(this, __base))) })
+            + field!(field!(this, __base), v).read();
     }
 }
 pub fn main() {
@@ -275,17 +275,17 @@ fn main_0() -> i32 {
     object!(c, C::constructor_1());
     printf!(
         b"%d %d %d %s\n",
-        ({ B::id(LvalueRef::bind(field_ptr!(c.as_pointer(), __base)),) }),
-        ({ C::both(LvalueRef::bind(c.as_pointer()),) }),
-        ({
+        { B::id(LvalueRef::bind(field_ptr!(c.as_pointer(), __base)),) },
+        { C::both(LvalueRef::bind(c.as_pointer()),) },
+        {
             A::id(LvalueRef::bind(field_ptr!(
                 field_ptr!(c.as_pointer(), __base),
                 __base
             )))
-        }),
-        (field_ref!(field_ptr!(field_ptr!(c.as_pointer(), __base), __base), name).decay())
+        },
+        field_ref!(field_ptr!(field_ptr!(c.as_pointer(), __base), __base), name).decay()
     );
-    let mut a: Ptr<A> = ({ up_1((c.as_pointer())) });
+    let mut a: Ptr<A> = { up_1(c.as_pointer()) };
     field!(a, a).write(9);
     {
         let __s = (Ptr::<i8>::from_string_literal(b"!")).to_c_bytes();
@@ -293,9 +293,9 @@ fn main_0() -> i32 {
     };
     printf!(
         b"%d %d %s %d\n",
-        ({ B::id(LvalueRef::bind(field_ptr!(c.as_pointer(), __base)),) }),
-        ({ C::both(LvalueRef::bind(c.as_pointer()),) }),
-        (field_ref!(field_ptr!(field_ptr!(c.as_pointer(), __base), __base), name).decay()),
+        { B::id(LvalueRef::bind(field_ptr!(c.as_pointer(), __base)),) },
+        { C::both(LvalueRef::bind(c.as_pointer()),) },
+        field_ref!(field_ptr!(field_ptr!(c.as_pointer(), __base), __base), name).decay(),
         field!(
             (a).map_non_null(|__p| __p
                 .derived_ptr::<B>(offset_of_field!(B, __base))
@@ -304,8 +304,8 @@ fn main_0() -> i32 {
         )
         .read()
     );
-    let mut n: Ptr<A> = ({ up_1(Ptr::<C>::null()) });
-    printf!(b"%d\n", (((n).is_null()) as i32));
+    let mut n: Ptr<A> = { up_1(Ptr::<C>::null()) };
+    printf!(b"%d\n", ((n).is_null()) as i32);
     let q: Value<Q> = Rc::new(RefCell::new(Q {
         __base: P { x: 1, y: 2 },
         z: 3,
@@ -321,10 +321,10 @@ fn main_0() -> i32 {
     }));
     printf!(
         b"%d %d %d %d\n",
-        ({ { (*q.borrow()).__base }.x } + { (*q.borrow()).z }),
-        ({ { (*r.borrow()).__base }.y } + { (*r.borrow()).z }),
-        ({ sum_2((field_ptr!(q.as_pointer(), __base)),) }),
-        (({ { (*t.borrow()).__base }.x } + { (*t.borrow()).z }) + { (*t.borrow()).w })
+        { { (*q.borrow()).__base }.x } + { (*q.borrow()).z },
+        { { (*r.borrow()).__base }.y } + { (*r.borrow()).z },
+        { sum_2(field_ptr!(q.as_pointer(), __base),) },
+        ({ { (*t.borrow()).__base }.x } + { (*t.borrow()).z }) + { (*t.borrow()).w }
     );
     let arr: Value<Box<[Q]>> = Rc::new(RefCell::new(Box::<[_]>::from([
         Q {
@@ -350,34 +350,31 @@ fn main_0() -> i32 {
         ) {
             let e: Ptr<Q> = (*__begin1.borrow()).clone();
             let p: Ptr<P> = field_ptr!(e, __base);
-            s += ({ field!(p, x).read() } * { field!(p, y).read() });
+            s += { field!(p, x).read() } * { field!(p, y).read() };
             field!(p, x).with_mut(|__v| __v.postfix_inc());
         }
     }
     printf!(b"%d %d\n", s, {
         { (*arr.borrow())[(2) as usize].__base }.x
     });
-    object!(mut v, (CxxVector<Q>), |v| CxxVector::construct(
-        (v),
-        ((2_usize),)
-    ));
-    field!(field!((v).element((1_usize)), __base), x).write(8);
-    field!((v).element((1_usize)), z).write(2);
-    let mut pp: Ptr<P> = (field_ptr!((v).element((1_usize)), __base));
+    object!(mut v, CxxVector<Q>, |v| CxxVector::construct(v, (2_usize,)));
+    field!(field!((v).element(1_usize), __base), x).write(8);
+    field!((v).element(1_usize), z).write(2);
+    let mut pp: Ptr<P> = field_ptr!((v).element(1_usize), __base);
     field!(pp, y).write(3);
     printf!(
         b"%d %d\n",
-        ({ sum_2((pp).clone(),) }),
+        { sum_2((pp).clone(),) },
         field!(
             (pp).map_non_null(|__p| __p.derived_ptr::<Q>(offset_of_field!(Q, __base))),
             z
         )
         .read()
     );
-    let mut sl: P = field!((v).element((1_usize)), __base).read();
+    let mut sl: P = field!((v).element(1_usize), __base).read();
     sl.x = 100;
     printf!(b"%d %d\n", sl.x, {
-        field!((v).element((1_usize)), __base).read().x
+        field!((v).element(1_usize), __base).read().x
     });
     let f: Value<F> = Rc::new(RefCell::new(<F>::default()));
     (*f.borrow_mut()).v = 3;
@@ -385,16 +382,14 @@ fn main_0() -> i32 {
     printf!(b"%d\n", { (*f.borrow()).v });
     let d: Value<Der_int_> = Rc::new(RefCell::new(<Der_int_>::default()));
     (*d.borrow_mut()).__base.v = 5;
-    printf!(
-        b"%d\n",
-        ({ Der_int_::thrice(LvalueRef::bind(d.as_pointer()),) })
-    );
+    printf!(b"%d\n", {
+        Der_int_::thrice(LvalueRef::bind(d.as_pointer()))
+    });
     let dd: Value<Der_double_> = Rc::new(RefCell::new(<Der_double_>::default()));
     (*dd.borrow_mut()).__base.v = 1.5_f64;
-    printf!(
-        b"%.1f\n",
-        ({ Der_double_::thrice(LvalueRef::bind(dd.as_pointer()),) })
-    );
+    printf!(b"%.1f\n", {
+        Der_double_::thrice(LvalueRef::bind(dd.as_pointer()))
+    });
     let mut h: Ptr<C> = {
         let __p = Ptr::alloc(<C as ZeroInitialization>::zero_init());
         C::constructor_1(__p.clone());
@@ -402,7 +397,7 @@ fn main_0() -> i32 {
     };
     let mut ha: Ptr<A> = (h).map_non_null(|__p| field_ptr!(field_ptr!(__p, __base), __base));
     field!(ha, a).write(1);
-    printf!(b"%d\n", ({ C::both(LvalueRef::bind((h).clone()),) }));
+    printf!(b"%d\n", { C::both(LvalueRef::bind((h).clone()),) });
     {
         let __p = (h).clone();
         if !__p.is_null() {
@@ -412,7 +407,7 @@ fn main_0() -> i32 {
     };
     object!(cc, C::constructor_1());
     let ca: Ptr<A> = field_ptr!(field_ptr!(cc.as_pointer(), __base), __base);
-    printf!(b"%d\n", ({ A::id(LvalueRef::bind((ca).clone()),) }));
+    printf!(b"%d\n", { A::id(LvalueRef::bind((ca).clone()),) });
     let c2: Value<C> = Rc::new(RefCell::new((*c.borrow()).clone()));
     let _dtor_c2 = DestroyGuard::new(&c2);
     (*c2.borrow_mut()).__base.__base.a = 50;
@@ -424,11 +419,11 @@ fn main_0() -> i32 {
     assign!(c2 = RvalueRef(c));
     printf!(
         b"%s\n",
-        (field_ref!(
+        field_ref!(
             field_ptr!(field_ptr!(c2.as_pointer(), __base), __base),
             name
         )
-        .decay())
+        .decay()
     );
     0
 }

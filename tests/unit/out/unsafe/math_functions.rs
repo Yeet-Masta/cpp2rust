@@ -20,17 +20,17 @@ unsafe fn main_0() -> i32 {
     let mut ip: f64 = 0_f64;
     libc::printf(
         (c"%g %d\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-        ({
-            let (__result, __out) = libcc2rs::math::frexp((x));
+        {
+            let (__result, __out) = libcc2rs::math::frexp(x);
             *(&mut e as *mut i32) = __out;
             __result
-        }),
-        (e),
+        },
+        e,
     );
     libc::printf(
         (c"%g %g\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-        ({
-            let __x = (x);
+        {
+            let __x = x;
             let __out = __x.trunc();
             *(&mut ip as *mut f64) = __out;
             if __x.is_infinite() {
@@ -38,37 +38,37 @@ unsafe fn main_0() -> i32 {
             } else {
                 (__x - __out).copysign(__x)
             }
-        }),
-        (ip),
+        },
+        ip,
     );
     libc::printf(
         (c"%g %g %g %ld\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-        (((4_f64).sqrt()) as f64),
-        ((libcc2rs::math::erff((f))) as f64),
-        ((x).mul_add((x), (1_f64))),
-        ((x).round_ties_even() as i64),
+        ((4_f64).sqrt()) as f64,
+        (libcc2rs::math::erff(f)) as f64,
+        (x).mul_add(x, 1_f64),
+        (x).round_ties_even() as i64,
     );
     libc::printf(
         (c"%d %d %d %d\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-        ((((x).is_nan() as i32) != (0)) as i32),
-        (((libcc2rs::math::isinf_sign((x) as f64)) != (0)) as i32),
-        ((((x).is_finite() as i32) != (0)) as i32),
-        ((((-x).is_sign_negative() as i32) != (0)) as i32),
+        (((x).is_nan() as i32) != (0)) as i32,
+        ((libcc2rs::math::isinf_sign((x) as f64)) != (0)) as i32,
+        (((x).is_finite() as i32) != (0)) as i32,
+        (((-x).is_sign_negative() as i32) != (0)) as i32,
     );
     libc::printf(
         (c"%d %d\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-        ((((x).is_normal() as i32) != (0)) as i32),
-        (((x) > (f as f64)) as i32),
+        (((x).is_normal() as i32) != (0)) as i32,
+        ((x) > (f as f64)) as i32,
     );
     libc::printf(
         (c"%d\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-        (((match (0_f64).classify() {
-            std::num::FpCategory::Nan => (0),
-            std::num::FpCategory::Infinite => (1),
-            std::num::FpCategory::Normal => (4),
-            std::num::FpCategory::Subnormal => (3),
-            std::num::FpCategory::Zero => (2),
-        }) == (2)) as i32),
+        ((match (0_f64).classify() {
+            std::num::FpCategory::Nan => 0,
+            std::num::FpCategory::Infinite => 1,
+            std::num::FpCategory::Normal => 4,
+            std::num::FpCategory::Subnormal => 3,
+            std::num::FpCategory::Zero => 2,
+        }) == (2)) as i32,
     );
     return 0;
 }

@@ -12,12 +12,12 @@ pub unsafe fn find_end_0(
     mut end: *const libc::c_char,
 ) -> *const libc::c_char {
     if !(!(end).is_null()) {
-        end = (-1_i32 as *const libc::c_char);
+        end = -1_i32 as *const libc::c_char;
     }
-    'loop_: while (((s) < (end))
+    'loop_: while ((s) < (end))
         && (((*s) as i32) != 0)
         && ((((*s.offset((0) as isize)) as i32) != ('#' as i32))
-            || (((*s.offset((1) as isize)) as i32) != ('#' as i32))))
+            || (((*s.offset((1) as isize)) as i32) != ('#' as i32)))
     {
         s.postfix_inc();
     }
@@ -30,43 +30,43 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut buf: [libc::c_char; 16] = [(0 as libc::c_char); 16];
+    let mut buf: [libc::c_char; 16] = [0 as libc::c_char; 16];
     libc::strcpy(
-        (buf.as_mut_ptr()),
-        ((c"local##id".as_ptr().cast_mut()).cast_const()),
+        buf.as_mut_ptr(),
+        (c"local##id".as_ptr().cast_mut()).cast_const(),
     );
     libc::printf(
         (c"%td %td %td\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-        (if ((((find_end_0(
+        if (((find_end_0(
             (c"name##id".as_ptr().cast_mut()).cast_const(),
             std::ptr::null(),
         ) as usize)
             .wrapping_sub(((0 as *mut ::libc::c_void) as *const libc::c_char) as usize)
             .cast_signed()
             / ::std::mem::size_of::<libc::c_char>().cast_signed()) as i64)
-            > (0_i64))
+            > (0_i64)
         {
             1_isize
         } else {
-            (0 as isize)
-        }),
-        (((find_end_0((buf.as_mut_ptr()).cast_const(), std::ptr::null()) as usize)
+            0 as isize
+        },
+        ((find_end_0((buf.as_mut_ptr()).cast_const(), std::ptr::null()) as usize)
             .wrapping_sub(buf.as_mut_ptr() as usize)
             .cast_signed()
-            / ::std::mem::size_of::<libc::c_char>().cast_signed()) as i64),
-        (((({
+            / ::std::mem::size_of::<libc::c_char>().cast_signed()) as i64,
+        ((({
             let _s: *const libc::c_char = (buf.as_mut_ptr()).cast_const();
             let _end: *const libc::c_char = (buf.as_mut_ptr().offset((3) as isize)).cast_const();
             find_end_0(_s, _end)
         }) as usize)
             .wrapping_sub(buf.as_mut_ptr() as usize)
             .cast_signed()
-            / ::std::mem::size_of::<libc::c_char>().cast_signed()) as i64),
+            / ::std::mem::size_of::<libc::c_char>().cast_signed()) as i64,
     );
     libc::printf(
         (c"%d %d\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-        (((1 as *mut libc::c_char) < (buf.as_mut_ptr())) as i32),
-        (((buf.as_mut_ptr()) < (-1_i32 as *mut libc::c_char)) as i32),
+        ((1 as *mut libc::c_char) < (buf.as_mut_ptr())) as i32,
+        ((buf.as_mut_ptr()) < (-1_i32 as *mut libc::c_char)) as i32,
     );
     return 0;
 }

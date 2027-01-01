@@ -26,10 +26,10 @@ pub unsafe fn apply_double_5(mut fn_: FnPtr<Generic>, mut x: f64) -> f64 {
     return fn_.spec::<fn(f64) -> f64>(1).call(x);
 }
 pub unsafe fn apply_twice_6(mut fn_: FnPtr<fn(i32) -> i32>, mut x: i32) -> i32 {
-    return ({
+    return {
         let _x: i32 = fn_.call(x);
         fn_.call(_x)
-    });
+    };
 }
 pub unsafe fn none_match_7(mut pred: FnPtr<fn(i32) -> bool>, mut a: i32, mut b: i32) -> bool {
     let mut neg_pred: FnPtr<fn(i32) -> bool> = lambda!(
@@ -55,19 +55,19 @@ unsafe fn main_0() -> i32 {
             let factor: i32 = factor;
         },
         |mut x: i32| -> i32 {
-            return ((x) * (factor));
+            return (x) * (factor);
         }
     );
-    assert!(((apply_twice_6(scale.copy_from(), 4,)) == (36)));
+    assert!((apply_twice_6(scale.copy_from(), 4,)) == (36));
     assert!(
-        ((apply_int_0(
+        (apply_int_0(
             FnPtr::<fn(i32) -> i32>::new(|mut x: i32| -> i32 {
                 unsafe {
                     return -x;
                 }
             }),
             9,
-        )) == (-9_i32))
+        )) == (-9_i32)
     );
     let mut generic_scale: FnPtr<Generic> = lambda!(
         Generic,
@@ -75,21 +75,21 @@ unsafe fn main_0() -> i32 {
             let factor: i32 = factor;
         },
         |mut x: i32| -> i32 {
-            return ((x) * (factor));
+            return (x) * (factor);
         },
         |mut x: f64| -> f64 {
-            return ((x) * (factor as f64));
+            return (x) * (factor as f64);
         }
     );
-    assert!(((apply_int_1(generic_scale.copy_from(), 4,)) == (12)));
-    assert!(((apply_double_4(generic_scale.copy_from(), 1.5_f64,)) == (4.5_f64)));
+    assert!((apply_int_1(generic_scale.copy_from(), 4,)) == (12));
+    assert!((apply_double_4(generic_scale.copy_from(), 1.5_f64,)) == (4.5_f64));
     assert!(
-        ((apply_int_2(
+        (apply_int_2(
             lambda!(Generic, {}, |mut x: i32| -> i32 {
                 return -x;
             }),
             9,
-        )) == (-9_i32))
+        )) == (-9_i32)
     );
     let mut offset: FnPtr<Generic> = lambda!(
         Generic,
@@ -97,21 +97,21 @@ unsafe fn main_0() -> i32 {
             let factor: i32 = factor;
         },
         |mut x: i32| -> i32 {
-            return ((x) + (factor));
+            return (x) + (factor);
         },
         |mut x: f64| -> f64 {
-            return ((x) + (factor as f64));
+            return (x) + (factor as f64);
         }
     );
-    assert!(((apply_int_3(offset.copy_from(), 4,)) == (7)));
-    assert!(((apply_double_5(offset.copy_from(), 1.5_f64,)) == (4.5_f64)));
+    assert!((apply_int_3(offset.copy_from(), 4,)) == (7));
+    assert!((apply_double_5(offset.copy_from(), 1.5_f64,)) == (4.5_f64));
     let mut is_even: FnPtr<fn(i32) -> bool> = FnPtr::<fn(i32) -> bool>::new(|mut x: i32| -> bool {
         unsafe {
-            return (((x) % (2)) == (0));
+            return ((x) % (2)) == (0);
         }
     });
-    assert!((none_match_7(is_even.copy_from(), 1, 3,)));
-    assert!((!(none_match_7(is_even.copy_from(), 1, 4,))));
+    assert!(none_match_7(is_even.copy_from(), 1, 3,));
+    assert!(!(none_match_7(is_even.copy_from(), 1, 4,)));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

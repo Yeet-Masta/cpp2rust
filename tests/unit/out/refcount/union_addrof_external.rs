@@ -53,14 +53,14 @@ pub fn fill_1(mut out: AnyPtr, mut cap: usize) {
     (*src.borrow_mut())[(5) as usize] = 0_u8;
     (*src.borrow_mut())[(6) as usize] = 0_u8;
     (*src.borrow_mut())[(7) as usize] = 1_u8;
-    let mut n: usize = (if (::std::mem::size_of::<[u8; 16]>() < cap) {
-        (::std::mem::size_of::<[u8; 16]>() as u64)
+    let mut n: usize = if ::std::mem::size_of::<[u8; 16]>() < cap {
+        ::std::mem::size_of::<[u8; 16]>() as u64
     } else {
-        (cap as u64)
-    } as usize);
+        cap as u64
+    } as usize;
     {
-        (out).memcpy(&((src.decay()).to_any()), (n));
-        ((out).clone())
+        (out).memcpy(&((src.decay()).to_any()), n);
+        (out).clone()
     };
 }
 pub fn main() {
@@ -71,32 +71,32 @@ fn main_0() -> i32 {
     let c: Value<Container> = <Value<Container>>::default();
     {
         let mut __tmp_0 = { (c.as_pointer()).to_any() };
-        (__tmp_0).memset((0) as u8, (128usize));
-        ((__tmp_0).clone())
+        (__tmp_0).memset((0) as u8, 128usize);
+        (__tmp_0).clone()
     };
-    ({ fill_1((field_ptr!(c.as_pointer(), view)).to_any(), 128usize) });
-    assert!(((field!(anon_0::h(field_ptr!(c.as_pointer(), view)), code).read() as i32) == 2));
+    {
+        fill_1((field_ptr!(c.as_pointer(), view)).to_any(), 128usize)
+    };
+    assert!((field!(anon_0::h(field_ptr!(c.as_pointer(), view)), code).read() as i32) == 2);
     assert!(
-        (((elem!(
-            ((field_ptr!(anon_0::h(field_ptr!(c.as_pointer(), view)), lo))
-                .reinterpret_cast::<u8>()),
+        ((elem!(
+            (field_ptr!(anon_0::h(field_ptr!(c.as_pointer(), view)), lo)).reinterpret_cast::<u8>(),
             0
         )
         .read()) as i32)
-            == 0)
+            == 0
     );
     assert!(
-        (((elem!(
-            ((field_ptr!(anon_0::h(field_ptr!(c.as_pointer(), view)), lo))
-                .reinterpret_cast::<u8>()),
+        ((elem!(
+            (field_ptr!(anon_0::h(field_ptr!(c.as_pointer(), view)), lo)).reinterpret_cast::<u8>(),
             1
         )
         .read()) as i32)
-            == 80)
+            == 80
     );
-    assert!((((elem!(anon_0::raw_(field_ptr!(c.as_pointer(), view)), 0).read()) as i32) == 2));
+    assert!(((elem!(anon_0::raw_(field_ptr!(c.as_pointer(), view)), 0).read()) as i32) == 2);
     assert!(
-        ((((elem!(anon_0::raw_(field_ptr!(c.as_pointer(), view)), 3).read()) as u8) as i32) == 80)
+        (((elem!(anon_0::raw_(field_ptr!(c.as_pointer(), view)), 3).read()) as u8) as i32) == 80
     );
     return 0;
 }

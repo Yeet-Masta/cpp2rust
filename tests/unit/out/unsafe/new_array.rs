@@ -11,9 +11,9 @@ pub unsafe fn sum_0(mut p: *mut i32, mut n: i32) -> i32 {
     let mut total: i32 = 0;
     {
         let mut i: i32 = 0;
-        'loop_: while ((i) < (n)) {
+        'loop_: while (i) < (n) {
             'for_body: {
-                total += (*p.offset((i) as isize));
+                total += *p.offset((i) as isize);
             }
             i.prefix_inc();
         }
@@ -43,14 +43,14 @@ unsafe fn main_0() -> i32 {
         Box::leak((0..4_usize).map(|_| 0_i32).collect::<Box<[i32]>>()).as_mut_ptr();
     {
         let mut i: i32 = 0;
-        'loop_: while ((i) < (4)) {
+        'loop_: while (i) < (4) {
             'for_body: {
-                (*filled.offset((i) as isize)) = ((i) + (1));
+                (*filled.offset((i) as isize)) = (i) + (1);
             }
             i.prefix_inc();
         }
     }
-    if ((sum_0(filled, 4)) != (10)) {
+    if (sum_0(filled, 4)) != (10) {
         return 1;
     }
     {

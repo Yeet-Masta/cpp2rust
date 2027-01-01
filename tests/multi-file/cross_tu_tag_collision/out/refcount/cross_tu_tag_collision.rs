@@ -22,8 +22,8 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    assert!((({ a_value_0() }) == 11));
-    assert!((({ b_value_1() }) == 2));
+    assert!(({ a_value_0() }) == 11);
+    assert!(({ b_value_1() }) == 2);
     return 0;
 }
 pub type widget_enum = u32;
@@ -32,6 +32,6 @@ pub const widget_enum_WIDGET_B: widget_enum = 1;
 pub const widget_enum_WIDGET_C: widget_enum = 2;
 pub fn b_value_1() -> i32 {
     let mut w: widget_enum = widget_enum_WIDGET_C;
-    return (w as i32);
+    return w as i32;
 }
 pub fn __cpp2rust_init_globals() {}

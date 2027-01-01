@@ -14,9 +14,9 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut element: *mut i32 = (Box::leak(Box::new(10)) as *mut i32);
+    let mut element: *mut i32 = Box::leak(Box::new(10)) as *mut i32;
     let mut ptr: *mut i32 = element.offset((1) as isize);
-    let mut out: i32 = (*ptr);
+    let mut out: i32 = *ptr;
     {
         let __p = element;
         if !__p.is_null() {

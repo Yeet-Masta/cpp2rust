@@ -23,8 +23,8 @@ pub struct G {
 }
 pub fn sum_0(mut p: Ptr<i32>, mut e: Ptr<i32>) -> i32 {
     let mut s: i32 = 0;
-    'loop_: while ({ (p).clone() } != { (e).clone() }) {
-        s += (p.postfix_inc().read());
+    'loop_: while { (p).clone() } != { (e).clone() } {
+        s += p.postfix_inc().read();
     }
     return s;
 }
@@ -49,58 +49,56 @@ pub fn main() {
 }
 fn main_0(argc: i32, _a1: Ptr<Ptr<i8>>) -> i32 {
     let a: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 3])));
-    let mut n: i32 = (argc + 2);
-    printf!(
-        b"%d %d\n",
-        ({ sum_0(a.decay(), (a.decay().offset(3)),) }),
-        ({ sum_0(a.decay(), (a.decay().offset(n)),) })
-    );
+    let mut n: i32 = argc + 2;
+    printf!(b"%d %d\n", { sum_0(a.decay(), a.decay().offset(3),) }, {
+        sum_0(a.decay(), a.decay().offset(n))
+    });
     let m: Value<Box<[Box<[i32]>]>> = Rc::new(RefCell::new(Box::<[_]>::from([
         Box::<[_]>::from([1, 2, 3]),
         Box::<[_]>::from([4, 5, 6]),
     ])));
-    let mut k: i32 = (argc + 1);
+    let mut k: i32 = argc + 1;
     printf!(
         b"%d %d %d\n",
-        ({ sum_0(m.decay().offset(1).decay(), m.decay().offset(k).decay(),) }),
-        ({
+        { sum_0(m.decay().offset(1).decay(), m.decay().offset(k).decay(),) },
+        {
             sum_0(
-                (m.decay().offset(1).decay().offset(0)),
-                (m.decay().offset(k).decay().offset(0)),
+                m.decay().offset(1).decay().offset(0),
+                m.decay().offset(k).decay().offset(0),
             )
-        }),
-        ({
+        },
+        {
             sum_0(
                 m.decay().offset(1).decay(),
-                (m.decay().offset(1).decay().offset(n)),
+                m.decay().offset(1).decay().offset(n),
             )
-        })
+        }
     );
     let g: Value<G> = Rc::new(RefCell::new(G {
         a: Box::<[_]>::from([1, 2, 3]),
         b: Box::<[_]>::from([Box::<[_]>::from([4, 5, 6]), Box::<[_]>::from([7, 8, 9])]),
     }));
-    let mut q: Ptr<G> = (g.as_pointer());
+    let mut q: Ptr<G> = g.as_pointer();
     printf!(
         b"%d %d %d\n",
-        ({
+        {
             sum_0(
                 array_field_ptr!(g.as_pointer(), a),
-                (array_field_ptr!(g.as_pointer(), a).offset((n) as isize)),
+                array_field_ptr!(g.as_pointer(), a).offset((n) as isize),
             )
-        }),
-        ({
+        },
+        {
             sum_0(
                 array_field_ptr!(q, b).offset(1).decay(),
                 array_field_ptr!(q, b).offset(k).decay(),
             )
-        }),
-        ({
+        },
+        {
             sum_0(
-                (array_field_ptr!(q, b).offset(1).decay().offset(0)),
-                (array_field_ptr!(q, b).offset(k).decay().offset(0)),
+                array_field_ptr!(q, b).offset(1).decay().offset(0),
+                array_field_ptr!(q, b).offset(k).decay().offset(0),
             )
-        })
+        }
     );
     0
 }

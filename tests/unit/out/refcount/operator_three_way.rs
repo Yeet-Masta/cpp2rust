@@ -23,18 +23,18 @@ impl S {
     ) -> libcc2rs::StrongOrdering {
         let this = this.const_cast();
         let o = o.const_cast();
-        if ({ field!(this, v).read() } < { field!(o, v).read() }) {
-            return (*libcc2rs::strong_ordering_less().upgrade().deref());
+        if { field!(this, v).read() } < { field!(o, v).read() } {
+            return *libcc2rs::strong_ordering_less().upgrade().deref();
         }
         if ({ field!(this, v).read() } > { field!(o, v).read() }) {
-            return (*libcc2rs::strong_ordering_greater().upgrade().deref());
+            return *libcc2rs::strong_ordering_greater().upgrade().deref();
         }
-        return (*libcc2rs::strong_ordering_equal().upgrade().deref());
+        return *libcc2rs::strong_ordering_equal().upgrade().deref();
     }
     pub fn operator_eq(this: LvalueRef<Const<Self>>, o: LvalueRef<Const<S>>) -> bool {
         let this = this.const_cast();
         let o = o.const_cast();
-        return ({ field!(this, v).read() } == { field!(o, v).read() });
+        return { field!(this, v).read() } == { field!(o, v).read() };
     }
 }
 #[derive(TypeTraits)]
@@ -59,16 +59,16 @@ impl Defaulted {
                 Rc::new(RefCell::new(libcc2rs::StrongOrdering::from(
                     std::cmp::Ord::cmp(&(field!(this, n).read()), &(field!(_a0, n).read())),
                 )));
-            if !(libcc2rs::is_eq(({ (*cmp.borrow()) }))) {
-                return (*cmp.borrow());
+            if !(libcc2rs::is_eq({ *cmp.borrow() })) {
+                return *cmp.borrow();
             }
         }
-        return (*libcc2rs::strong_ordering_equal().upgrade().deref());
+        return *libcc2rs::strong_ordering_equal().upgrade().deref();
     }
     pub fn operator_eq(this: LvalueRef<Const<Self>>, _a0: LvalueRef<Const<Defaulted>>) -> bool {
         let this = this.const_cast();
         let _a0 = _a0.const_cast();
-        return ({ field!(this, n).read() } == { field!(_a0, n).read() });
+        return { field!(this, n).read() } == { field!(_a0, n).read() };
     }
 }
 #[derive(TypeTraits)]
@@ -96,14 +96,14 @@ impl Descending {
     pub fn operator_eq(this: LvalueRef<Const<Self>>, o: LvalueRef<Const<Descending>>) -> bool {
         let this = this.const_cast();
         let o = o.const_cast();
-        return ({ field!(this, n).read() } == { field!(o, n).read() });
+        return { field!(this, n).read() } == { field!(o, n).read() };
     }
 }
 pub fn min_max_three_way_0() {
     let a: Value<Defaulted> = Rc::new(RefCell::new(Defaulted { n: 1 }));
     let b: Value<Defaulted> = Rc::new(RefCell::new(Defaulted { n: 2 }));
     assert!(
-        ((field!(
+        (field!(
             (libcc2rs::max(
                 (a.as_pointer()).bind_lvalue_const(),
                 (b.as_pointer()).bind_lvalue_const()
@@ -122,12 +122,12 @@ pub fn min_max_three_way_0() {
                 n
             )
             .read()
-                == 1))
+                == 1)
     );
     let c: Value<Descending> = Rc::new(RefCell::new(Descending { n: 1 }));
     let d: Value<Descending> = Rc::new(RefCell::new(Descending { n: 2 }));
     assert!(
-        ((field!(
+        (field!(
             (libcc2rs::max(
                 (c.as_pointer()).bind_lvalue_const(),
                 (d.as_pointer()).bind_lvalue_const()
@@ -146,16 +146,18 @@ pub fn min_max_three_way_0() {
                 n
             )
             .read()
-                == 2))
+                == 2)
     );
-    let e: Value<Box<[Descending]>> = Rc::new(RefCell::new(Box::<[Descending]>::from(
-        ([Descending { n: 1 }, Descending { n: 2 }]),
-    )));
-    let f: Value<Box<[Descending]>> = Rc::new(RefCell::new(Box::<[Descending]>::from(
-        ([Descending { n: 1 }, Descending { n: 3 }]),
-    )));
+    let e: Value<Box<[Descending]>> = Rc::new(RefCell::new(Box::<[Descending]>::from([
+        Descending { n: 1 },
+        Descending { n: 2 },
+    ])));
+    let f: Value<Box<[Descending]>> = Rc::new(RefCell::new(Box::<[Descending]>::from([
+        Descending { n: 1 },
+        Descending { n: 3 },
+    ])));
     assert!(
-        ((field!(
+        (field!(
             elem!(
                 (libcc2rs::max(
                     (e.as_pointer()).bind_lvalue_const(),
@@ -182,7 +184,7 @@ pub fn min_max_three_way_0() {
                 n
             )
             .read()
-                == 3))
+                == 3)
     );
 }
 pub fn main() {
@@ -192,73 +194,55 @@ pub fn main() {
 fn main_0() -> i32 {
     let a: Value<S> = Rc::new(RefCell::new(S { v: 1 }));
     let b: Value<S> = Rc::new(RefCell::new(S { v: 2 }));
+    assert!(libcc2rs::is_lt({
+        S::operator_cmp(
+            LvalueRef::bind(a.as_pointer()),
+            LvalueRef::bind(b.as_pointer()),
+        )
+    }));
+    assert!(libcc2rs::is_gt({
+        S::operator_cmp(
+            LvalueRef::bind(b.as_pointer()),
+            LvalueRef::bind(a.as_pointer()),
+        )
+    }));
+    assert!(libcc2rs::is_lteq({
+        S::operator_cmp(
+            LvalueRef::bind(a.as_pointer()),
+            LvalueRef::bind(b.as_pointer()),
+        )
+    }));
+    assert!(libcc2rs::is_gteq({
+        S::operator_cmp(
+            LvalueRef::bind(b.as_pointer()),
+            LvalueRef::bind(a.as_pointer()),
+        )
+    }));
     assert!(
-        (libcc2rs::is_lt(
-            ({
-                S::operator_cmp(
-                    LvalueRef::bind(a.as_pointer()),
-                    LvalueRef::bind(b.as_pointer()),
-                )
-            })
-        ))
-    );
-    assert!(
-        (libcc2rs::is_gt(
-            ({
-                S::operator_cmp(
-                    LvalueRef::bind(b.as_pointer()),
-                    LvalueRef::bind(a.as_pointer()),
-                )
-            })
-        ))
-    );
-    assert!(
-        (libcc2rs::is_lteq(
-            ({
-                S::operator_cmp(
-                    LvalueRef::bind(a.as_pointer()),
-                    LvalueRef::bind(b.as_pointer()),
-                )
-            })
-        ))
-    );
-    assert!(
-        (libcc2rs::is_gteq(
-            ({
-                S::operator_cmp(
-                    LvalueRef::bind(b.as_pointer()),
-                    LvalueRef::bind(a.as_pointer()),
-                )
-            })
-        ))
-    );
-    assert!(
-        (!({
+        !({
             S::operator_eq(
                 LvalueRef::bind(a.as_pointer()),
                 LvalueRef::bind(b.as_pointer()),
             )
-        }))
-    );
-    assert!(
-        ({
-            let __a = libcc2rs::PartialOrdering::from(
-                ({
-                    S::operator_cmp(
-                        LvalueRef::bind(a.as_pointer()),
-                        LvalueRef::bind(b.as_pointer()),
-                    )
-                }),
-            );
-            let __b = libcc2rs::PartialOrdering::from(
-                ({ (*libcc2rs::strong_ordering_less().upgrade().deref()) }),
-            );
-            libcc2rs::is_lt(__a) == libcc2rs::is_lt(__b)
-                && libcc2rs::is_eq(__a) == libcc2rs::is_eq(__b)
-                && libcc2rs::is_gt(__a) == libcc2rs::is_gt(__b)
         })
     );
-    ({ min_max_three_way_0() });
+    assert!({
+        let __a = libcc2rs::PartialOrdering::from({
+            S::operator_cmp(
+                LvalueRef::bind(a.as_pointer()),
+                LvalueRef::bind(b.as_pointer()),
+            )
+        });
+        let __b = libcc2rs::PartialOrdering::from({
+            *libcc2rs::strong_ordering_less().upgrade().deref()
+        });
+        libcc2rs::is_lt(__a) == libcc2rs::is_lt(__b)
+            && libcc2rs::is_eq(__a) == libcc2rs::is_eq(__b)
+            && libcc2rs::is_gt(__a) == libcc2rs::is_gt(__b)
+    });
+    {
+        min_max_three_way_0()
+    };
     return 0;
 }
 impl LessThanComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>> for Defaulted {
@@ -266,9 +250,9 @@ impl LessThanComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>> fo
     fn less(__return: Ptr<bool>, a: LvalueRef<Const<Self>>, b: LvalueRef<Const<Self>>) {
         let a = a.const_cast();
         let b = b.const_cast();
-        __return.write(libcc2rs::is_lt(
-            ({ Self::operator_cmp(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone())) }),
-        ));
+        __return.write(libcc2rs::is_lt({
+            Self::operator_cmp(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone()))
+        }));
     }
 }
 impl LessThanComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>> for Descending {
@@ -276,9 +260,9 @@ impl LessThanComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>> fo
     fn less(__return: Ptr<bool>, a: LvalueRef<Const<Self>>, b: LvalueRef<Const<Self>>) {
         let a = a.const_cast();
         let b = b.const_cast();
-        __return.write(libcc2rs::is_lt(
-            ({ Self::operator_cmp(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone())) }),
-        ));
+        __return.write(libcc2rs::is_lt({
+            Self::operator_cmp(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone()))
+        }));
     }
 }
 impl ThreeWayComparable for Descending {
@@ -286,7 +270,7 @@ impl ThreeWayComparable for Descending {
     fn three_way(a: LvalueRef<Const<Self>>, b: LvalueRef<Const<Self>>) -> libcc2rs::StrongOrdering {
         let a = a.const_cast();
         let b = b.const_cast();
-        ({ Self::operator_cmp(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone())) })
+        { Self::operator_cmp(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone())) }
     }
 }
 impl GreaterThanComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>> for Descending {
@@ -294,9 +278,9 @@ impl GreaterThanComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>>
     fn greater(__return: Ptr<bool>, a: LvalueRef<Const<Self>>, b: LvalueRef<Const<Self>>) {
         let a = a.const_cast();
         let b = b.const_cast();
-        __return.write(libcc2rs::is_gt(
-            ({ Self::operator_cmp(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone())) }),
-        ));
+        __return.write(libcc2rs::is_gt({
+            Self::operator_cmp(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone()))
+        }));
     }
 }
 impl LessEqualComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>> for Descending {
@@ -304,9 +288,9 @@ impl LessEqualComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>> f
     fn less_equal(__return: Ptr<bool>, a: LvalueRef<Const<Self>>, b: LvalueRef<Const<Self>>) {
         let a = a.const_cast();
         let b = b.const_cast();
-        __return.write(libcc2rs::is_lteq(
-            ({ Self::operator_cmp(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone())) }),
-        ));
+        __return.write(libcc2rs::is_lteq({
+            Self::operator_cmp(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone()))
+        }));
     }
 }
 impl GreaterEqualComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>> for Descending {
@@ -314,9 +298,9 @@ impl GreaterEqualComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>
     fn greater_equal(__return: Ptr<bool>, a: LvalueRef<Const<Self>>, b: LvalueRef<Const<Self>>) {
         let a = a.const_cast();
         let b = b.const_cast();
-        __return.write(libcc2rs::is_gteq(
-            ({ Self::operator_cmp(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone())) }),
-        ));
+        __return.write(libcc2rs::is_gteq({
+            Self::operator_cmp(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone()))
+        }));
     }
 }
 impl Cpp17EqualityComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>> for Descending {
@@ -324,9 +308,9 @@ impl Cpp17EqualityComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>
     fn equal(__return: Ptr<bool>, a: LvalueRef<Const<Self>>, b: LvalueRef<Const<Self>>) {
         let a = a.const_cast();
         let b = b.const_cast();
-        __return.write(
-            ({ Self::operator_eq(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone())) }),
-        );
+        __return.write({
+            Self::operator_eq(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone()))
+        });
     }
 }
 impl NotEqualComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>> for Descending {

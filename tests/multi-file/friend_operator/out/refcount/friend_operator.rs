@@ -25,69 +25,63 @@ fn main_0() -> i32 {
     let s1: Value<S> = Rc::new(RefCell::new(S { a: 1, b: 2 }));
     let s2: Value<S> = Rc::new(RefCell::new(S { a: 1, b: 2 }));
     let s3: Value<S> = Rc::new(RefCell::new(S { a: 1, b: 3 }));
+    assert!({
+        operator_eq_0(
+            LvalueRef::bind(s1.as_pointer()),
+            LvalueRef::bind(s2.as_pointer()),
+        )
+    });
+    assert!({
+        operator_ne_1(
+            LvalueRef::bind(s1.as_pointer()),
+            LvalueRef::bind(s3.as_pointer()),
+        )
+    });
     assert!(
-        ({
-            operator_eq_0(
-                LvalueRef::bind(s1.as_pointer()),
-                LvalueRef::bind(s2.as_pointer()),
-            )
-        })
-    );
-    assert!(
-        ({
-            operator_ne_1(
-                LvalueRef::bind(s1.as_pointer()),
-                LvalueRef::bind(s3.as_pointer()),
-            )
-        })
-    );
-    assert!(
-        (!({
+        !({
             operator_eq_0(
                 LvalueRef::bind(s1.as_pointer()),
                 LvalueRef::bind(s3.as_pointer()),
             )
-        }))
+        })
     );
+    assert!({
+        operator_lt_2(
+            LvalueRef::bind(s1.as_pointer()),
+            LvalueRef::bind(s3.as_pointer()),
+        )
+    });
     assert!(
-        ({
+        !({
             operator_lt_2(
-                LvalueRef::bind(s1.as_pointer()),
                 LvalueRef::bind(s3.as_pointer()),
+                LvalueRef::bind(s1.as_pointer()),
             )
         })
     );
     assert!(
-        (!({
-            operator_lt_2(
-                LvalueRef::bind(s3.as_pointer()),
-                LvalueRef::bind(s1.as_pointer()),
-            )
-        }))
-    );
-    assert!(
-        (({
+        ({
             compare_3(
                 LvalueRef::bind(s1.as_pointer()),
                 LvalueRef::bind(s3.as_pointer()),
             )
-        }) == -1_i32)
+        }) == -1_i32
     );
     assert!(
-        (({
+        ({
             compare_3(
                 LvalueRef::bind(s3.as_pointer()),
                 LvalueRef::bind(s1.as_pointer()),
             )
-        }) == 1)
+        }) == 1
     );
     assert!(
-        (({
+        ({
             compare_3(
                 LvalueRef::bind(s1.as_pointer()),
                 LvalueRef::bind(s2.as_pointer()),
             )
-        }) == 0)
+        }) == 0
     );
     return 0;
 }
@@ -112,10 +106,10 @@ pub fn operator_lt_2(x: LvalueRef<Const<S>>, y: LvalueRef<Const<S>>) -> bool {
 pub fn compare_3(x: LvalueRef<Const<S>>, y: LvalueRef<Const<S>>) -> i32 {
     let x = x.const_cast();
     let y = y.const_cast();
-    if ({ operator_lt_2(LvalueRef::bind((x).clone()), LvalueRef::bind((y).clone())) }) {
+    if { operator_lt_2(LvalueRef::bind((x).clone()), LvalueRef::bind((y).clone())) } {
         return -1_i32;
     }
-    if ({ operator_lt_2(LvalueRef::bind((y).clone()), LvalueRef::bind((x).clone())) }) {
+    if { operator_lt_2(LvalueRef::bind((y).clone()), LvalueRef::bind((x).clone())) } {
         return 1;
     }
     return 0;

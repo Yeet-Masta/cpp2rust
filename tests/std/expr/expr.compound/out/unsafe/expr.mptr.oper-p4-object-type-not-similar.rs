@@ -38,8 +38,8 @@ unsafe fn main_0() -> i32 {
         first: 3_i16,
         second: 4_i16,
     };
-    return (*(&raw mut obj as *mut HasTwoInts)
+    return *(&raw mut obj as *mut HasTwoInts)
         .wrapping_byte_offset((pm).offset())
-        .cast::<i32>());
+        .cast::<i32>();
 }
 pub unsafe fn __cpp2rust_init_globals() {}

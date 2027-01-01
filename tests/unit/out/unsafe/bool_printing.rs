@@ -24,52 +24,52 @@ unsafe fn main_0() -> i32 {
     let mut i2: i32 = 1;
     {
         {
-            (*libcc2rs::cout_unsafe()).put((true));
+            (*libcc2rs::cout_unsafe()).put(true);
         };
         {
-            (*libcc2rs::cout_unsafe()).put(('\n' as libc::c_char));
+            (*libcc2rs::cout_unsafe()).put('\n' as libc::c_char);
         }
     };
     {
         {
-            (*libcc2rs::cout_unsafe()).put((false));
+            (*libcc2rs::cout_unsafe()).put(false);
         };
         {
-            (*libcc2rs::cout_unsafe()).put(('\n' as libc::c_char));
+            (*libcc2rs::cout_unsafe()).put('\n' as libc::c_char);
         }
     };
     {
         {
-            (*libcc2rs::cout_unsafe()).put(((i1) != (i2)));
+            (*libcc2rs::cout_unsafe()).put((i1) != (i2));
         };
         {
-            (*libcc2rs::cout_unsafe()).put(('\n' as libc::c_char));
+            (*libcc2rs::cout_unsafe()).put('\n' as libc::c_char);
         }
     };
     {
         {
-            (*libcc2rs::cout_unsafe()).put(((i1) == (i2)));
+            (*libcc2rs::cout_unsafe()).put((i1) == (i2));
         };
         {
-            (*libcc2rs::cout_unsafe()).put(('\n' as libc::c_char));
+            (*libcc2rs::cout_unsafe()).put('\n' as libc::c_char);
         }
     };
     {
         {
             let mut __tmp_0 = { foo_0() };
-            (*libcc2rs::cout_unsafe()).put((__tmp_0));
+            (*libcc2rs::cout_unsafe()).put(__tmp_0);
         };
         {
-            (*libcc2rs::cout_unsafe()).put(('\n' as libc::c_char));
+            (*libcc2rs::cout_unsafe()).put('\n' as libc::c_char);
         }
     };
     {
         {
             let mut __tmp_1 = { bar_1() };
-            (*libcc2rs::cout_unsafe()).put((__tmp_1));
+            (*libcc2rs::cout_unsafe()).put(__tmp_1);
         };
         {
-            (*libcc2rs::cout_unsafe()).put(('\n' as libc::c_char));
+            (*libcc2rs::cout_unsafe()).put('\n' as libc::c_char);
         }
     };
     return 0;

@@ -14,54 +14,54 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    object!(v1, (CxxVector<bool>), |v1| Constructor::construct(
-        (v1),
+    object!(v1, CxxVector<bool>, |v1| Constructor::construct(
+        v1,
         (
-            (&mut (CxxInitializerList::new((&mut ([true,]) as *const bool), 1)))
+            (&mut (CxxInitializerList::new(&mut ([true,]) as *const bool, 1)))
                 .bind_parameter_object(),
         )
     ));
-    let mut r1: *mut bool = (v1).element((0_usize));
-    assert!(((*((v1).element((0_usize)))) && (*(r1))));
+    let mut r1: *mut bool = (v1).element(0_usize);
+    assert!((*((v1).element(0_usize))) && (*(r1)));
     {
-        *(r1) = (false);
-        (r1)
+        *(r1) = false;
+        r1
     };
-    assert!((!(*((v1).element((0_usize))))));
+    assert!(!(*((v1).element(0_usize))));
     let mut it: RandomAccessIterator<bool> = (v1).begin();
     let mut r2: *mut bool = Indirection::indirection((&mut it).bind_lvalue_const()).as_ptr();
     {
-        *(r2) = (true);
-        (r2)
+        *(r2) = true;
+        r2
     };
-    assert!((*((v1).element((0_usize)))));
+    assert!(*((v1).element(0_usize)));
     {
         temporary!(__tmp_1: *mut bool = ZeroInitialization::zero_init());
-        match ((temporary!(__tmp_1 = (v1).element((0_usize))) as *mut *mut bool),) {
+        match (temporary!(__tmp_1 = (v1).element(0_usize)) as *mut *mut bool,) {
             (__tmp_0,) => {
-                *(*__tmp_0) = (false);
-                (*__tmp_0)
+                *(*__tmp_0) = false;
+                *__tmp_0
             }
         }
     };
-    assert!((!(*((v1).element((0_usize))))));
+    assert!(!(*((v1).element(0_usize))));
     {
-        object!(v, (CxxVector<bool>), |v| Constructor::construct(
-            (v),
+        object!(v, CxxVector<bool>, |v| Constructor::construct(
+            v,
             (
-                (&mut (CxxInitializerList::new((&mut ([false, false, false,]) as *const bool), 3)))
+                (&mut (CxxInitializerList::new(&mut ([false, false, false,]) as *const bool, 3)))
                     .bind_parameter_object(),
             )
         ));
         let mut i: i32 = 0;
-        let mut b: bool =
-            *(match ((&mut ((v).element((i.postfix_inc() as usize))) as *mut *mut bool),) {
-                (__tmp_2,) => {
-                    *(*__tmp_2) = (true);
-                    (*__tmp_2)
-                }
-            });
-        assert!(((b) && ((i) == (1))));
+        let mut b: bool = *(match (&mut ((v).element(i.postfix_inc() as usize)) as *mut *mut bool,)
+        {
+            (__tmp_2,) => {
+                *(*__tmp_2) = true;
+                *__tmp_2
+            }
+        });
+        assert!((b) && ((i) == (1)));
     }
     return 0;
 }

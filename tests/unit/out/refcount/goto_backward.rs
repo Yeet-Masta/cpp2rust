@@ -17,10 +17,10 @@ pub fn retry_0(mut n: i32) -> i32 {
         'again: {
             (*count.borrow_mut()) += 1;
             (*acc.borrow_mut()) += n;
-            if ((*count.borrow()) < 3) {
+            if (*count.borrow()) < 3 {
                 goto!('again);
             }
-            return (*acc.borrow());
+            return *acc.borrow();
         }
     });
     panic!("ub: non-void function does not return a value")
@@ -30,7 +30,7 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    assert!((({ retry_0(4,) }) == 12));
+    assert!(({ retry_0(4,) }) == 12);
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

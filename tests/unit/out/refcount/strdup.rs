@@ -18,10 +18,10 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let mut d: Ptr<i8> = libcc2rs::c_strdup((Ptr::<i8>::from_string_literal(b"hello")));
-    assert!((!((d).is_null())));
+    let mut d: Ptr<i8> = libcc2rs::c_strdup(Ptr::<i8>::from_string_literal(b"hello"));
+    assert!(!((d).is_null()));
     assert!(
-        ({
+        {
             let mut __it1 = (d).to_c_string_iterator();
             let mut __it2 = (Ptr::<i8>::from_string_literal(b"hello")).to_c_string_iterator();
             loop {
@@ -34,20 +34,20 @@ fn main_0() -> i32 {
                     break 0;
                 }
             }
-        } == 0)
+        } == 0
     );
-    libcc2rs::c_free(((d).to_any()));
+    libcc2rs::c_free((d).to_any());
     let mut p: Ptr<i8> = Ptr::<i8>::from_string_literal(b"world");
     let buf: Value<Box<[i8]>> = Rc::new(RefCell::new(Box::<[_]>::from([
-        (('a' as i32) as i8),
-        (('b' as i32) as i8),
-        (('c' as i32) as i8),
-        (('\0' as i32) as i8),
+        ('a' as i32) as i8,
+        ('b' as i32) as i8,
+        ('c' as i32) as i8,
+        ('\0' as i32) as i8,
     ])));
-    let mut d2: Ptr<i8> = libcc2rs::c_strdup(((p).clone()));
-    assert!((!((d2).is_null())));
+    let mut d2: Ptr<i8> = libcc2rs::c_strdup((p).clone());
+    assert!(!((d2).is_null()));
     assert!(
-        ({
+        {
             let mut __it1 = (d2).to_c_string_iterator();
             let mut __it2 = (p).to_c_string_iterator();
             loop {
@@ -60,13 +60,13 @@ fn main_0() -> i32 {
                     break 0;
                 }
             }
-        } == 0)
+        } == 0
     );
-    libcc2rs::c_free(((d2).to_any()));
-    let mut d3: Ptr<i8> = libcc2rs::c_strdup((buf.decay()));
-    assert!((!((d3).is_null())));
+    libcc2rs::c_free((d2).to_any());
+    let mut d3: Ptr<i8> = libcc2rs::c_strdup(buf.decay());
+    assert!(!((d3).is_null()));
     assert!(
-        ({
+        {
             let mut __it1 = (d3).to_c_string_iterator();
             let mut __it2 = (buf.decay()).to_c_string_iterator();
             loop {
@@ -79,14 +79,14 @@ fn main_0() -> i32 {
                     break 0;
                 }
             }
-        } == 0)
+        } == 0
     );
-    libcc2rs::c_free(((d3).to_any()));
+    libcc2rs::c_free((d3).to_any());
     let mut d4: Ptr<i8> = Ptr::<i8>::null();
-    d4 = libcc2rs::c_strdup(((p).clone()));
-    assert!((!((d4).is_null())));
+    d4 = libcc2rs::c_strdup((p).clone());
+    assert!(!((d4).is_null()));
     assert!(
-        ({
+        {
             let mut __it1 = (d4).to_c_string_iterator();
             let mut __it2 = (p).to_c_string_iterator();
             loop {
@@ -99,18 +99,18 @@ fn main_0() -> i32 {
                     break 0;
                 }
             }
-        } == 0)
+        } == 0
     );
-    libcc2rs::c_free(((d4).to_any()));
+    libcc2rs::c_free((d4).to_any());
     let rec: Value<record> = Rc::new(RefCell::new(record {
         name: Ptr::<i8>::null(),
     }));
-    let mut r: Ptr<record> = (rec.as_pointer());
-    let __rhs = libcc2rs::c_strdup(((p).clone()));
+    let mut r: Ptr<record> = rec.as_pointer();
+    let __rhs = libcc2rs::c_strdup((p).clone());
     field!(r, name).write(__rhs);
-    assert!((!((field!(r, name).cloned()).is_null())));
+    assert!(!((field!(r, name).cloned()).is_null()));
     assert!(
-        ({
+        {
             let mut __it1 = (field!(r, name).cloned()).to_c_string_iterator();
             let mut __it2 = (p).to_c_string_iterator();
             loop {
@@ -123,9 +123,9 @@ fn main_0() -> i32 {
                     break 0;
                 }
             }
-        } == 0)
+        } == 0
     );
-    libcc2rs::c_free(((field!(r, name).cloned()).to_any()));
+    libcc2rs::c_free((field!(r, name).cloned()).to_any());
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

@@ -22,7 +22,7 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    assert!(((empty_switch_0(5,)) == (5)));
+    assert!((empty_switch_0(5,)) == (5));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

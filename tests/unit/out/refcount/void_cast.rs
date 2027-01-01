@@ -16,7 +16,7 @@ impl std_default_delete_int_ {
     pub fn operator_call(this: LvalueRef<Const<Self>>, mut p: Ptr<i32>) {
         let this = this.const_cast();
         const _: () = assert!(true, "!is_void<T>::value");;
-        const _: () = assert!((::std::mem::size_of::<i32>() > 0_usize), "sizeof(T) > 0");;
+        const _: () = assert!(::std::mem::size_of::<i32>() > 0_usize, "sizeof(T) > 0");;
         p.delete();
     }
 }
@@ -60,12 +60,12 @@ impl std___unique_ptr_data_int_ptr__std_default_delete_int___true_ {
         let mut old: Ptr<i32> = field!(this, pointer_).cloned();
         field!(this, pointer_).write((p).clone());
         if !((old).is_null()) {
-            ({
+            {
                 std___unique_ptr_data_int_ptr__std_default_delete_int___true_::__destroy(
                     LvalueRef::bind(this.clone()),
                     (old).clone(),
                 )
-            });
+            };
         }
     }
     pub fn __assign_8_int_ptr_struct_std_default_delete_int__1(
@@ -75,12 +75,12 @@ impl std___unique_ptr_data_int_ptr__std_default_delete_int___true_ {
     ) {
         let this = this.as_pointer();
         let _a1 = _a1.as_pointer();
-        ({
+        {
             std___unique_ptr_data_int_ptr__std_default_delete_int___true_::__reset(
                 LvalueRef::bind(this.clone()),
                 (p).clone(),
             )
-        });
+        };
     }
 }
 impl Default for std___unique_ptr_data_int_ptr__std_default_delete_int___true_ {
@@ -123,11 +123,11 @@ impl std_unique_ptr_int__std_default_delete_int__ {
         let other = other.as_pointer();
         std___unique_ptr_data_int_ptr__std_default_delete_int___true_::constructor_4_1(
             field_ptr!(this, data_),
-            ({
+            {
                 std_unique_ptr_int__std_default_delete_int__::release(LvalueRef::bind(
                     (other).clone(),
                 ))
-            }),
+            },
             LvalueRef::bind(field_ptr!(other, data_)),
             TrueType,
         );
@@ -147,12 +147,12 @@ impl Destructible for std_unique_ptr_int__std_default_delete_int__ {
     fn destroy(this: LvalueRef<Self>) {
         let this = this.as_pointer();
         if !((field!(field!(this, data_), pointer_).cloned()).is_null()) {
-            ({
+            {
                 std___unique_ptr_data_int_ptr__std_default_delete_int___true_::__destroy(
                     LvalueRef::bind(field_ptr!(this, data_)),
                     field!(field!(this, data_), pointer_).cloned(),
                 )
-            });
+            };
         }
         field!(field!(this, data_), pointer_).write(Ptr::<i32>::null());
     }
@@ -164,9 +164,9 @@ impl MoveAssignable for std_unique_ptr_int__std_default_delete_int__ {
     ) -> LvalueRef<std_unique_ptr_int__std_default_delete_int__> {
         let this = this.as_pointer();
         let other = other.as_pointer();
-        ({
-            std___unique_ptr_data_int_ptr__std_default_delete_int___true_::__assign_8_int_ptr_struct_std_default_delete_int__1 ( LvalueRef::bind(field_ptr!(this , data_) ) , ( { std_unique_ptr_int__std_default_delete_int__::release ( LvalueRef::bind((other ).clone()) , ) } ) , LvalueRef ::bind ( field_ptr!(other , data_) ) , )
-        });
+        {
+            std___unique_ptr_data_int_ptr__std_default_delete_int___true_::__assign_8_int_ptr_struct_std_default_delete_int__1 ( LvalueRef::bind(field_ptr!(this , data_) ) ,   { std_unique_ptr_int__std_default_delete_int__::release ( LvalueRef::bind((other ).clone()) , ) }   , LvalueRef ::bind ( field_ptr!(other , data_) ) , )
+        };
         return LvalueRef::bind((this).clone());
     }
 }
@@ -177,7 +177,7 @@ pub fn make_unique_0(
     let args = args.as_pointer();
     std_unique_ptr_int__std_default_delete_int__::constructor_3_2(
         __return.clone(),
-        Ptr::alloc((args.read())),
+        Ptr::alloc(args.read()),
     );
     return;
 }
@@ -197,12 +197,12 @@ impl NonTrivial {
     pub fn constructor_3(this: Ptr<Self>, _a0: RvalueRef<NonTrivial>) {
         let _a0 = _a0.as_pointer();
         CxxVector::construct(
-            (field_ptr!(this, data)),
+            field_ptr!(this, data),
             ((field_ptr!(_a0, data)).bind_rvalue(),),
         );
     }
     pub fn constructor_1(this: Ptr<Self>) {
-        CxxVector::construct((field_ptr!(this, data)), ());
+        CxxVector::construct(field_ptr!(this, data), ());
     }
 }
 pub fn unused_ref_param_2(x: LvalueRef<Const<NonTrivial>>) {
@@ -255,76 +255,84 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    ({ unused_param_1(42) });
+    {
+        unused_param_1(42)
+    };
     let mut y: i32 = 5;
     let mut z: i32 = {
         7
     };
-    assert!((z == 7));
+    assert!(z == 7);
     let counter: Value<i32> = Rc::new(RefCell::new(0));
     let mut w: i32 = {
         {
             (*counter.borrow_mut()) = 3
         };
-        (*counter.borrow())
+        *counter.borrow()
     };
-    assert!((w == 3));
-    assert!(({ ((*counter.borrow()) == 3) }));
+    assert!(w == 3);
+    assert!({ (*counter.borrow()) == 3 });
     &({ bump_and_return_5() });
-    assert!((side_effect_counter_4.with(|rc| *rc.borrow()) == 1));
+    assert!(side_effect_counter_4.with(|rc| *rc.borrow()) == 1);
     let mut v: i32 = {
         &({ bump_and_return_5() });
         99
     };
-    assert!((side_effect_counter_4.with(|rc| *rc.borrow()) == 2));
-    assert!((v == 99));
+    assert!(side_effect_counter_4.with(|rc| *rc.borrow()) == 2);
+    assert!(v == 99);
     {};
     {};
     let mut err: i32 = 0;
     {
         &(err = 42)
     };
-    assert!((err == 42));
+    assert!(err == 42);
     let mut chosen: i32 = {
         &(err = 7);
         123
     };
-    assert!((err == 7));
-    assert!((chosen == 123));
-    assert!((side_effect_counter_4.with(|rc| *rc.borrow()) == 2));
-    assert!((side_effect_counter_4.with(|rc| *rc.borrow()) == 2));
-    assert!((side_effect_counter_4.with(|rc| *rc.borrow()) == 2));
+    assert!(err == 7);
+    assert!(chosen == 123);
+    assert!(side_effect_counter_4.with(|rc| *rc.borrow()) == 2);
+    assert!(side_effect_counter_4.with(|rc| *rc.borrow()) == 2);
+    assert!(side_effect_counter_4.with(|rc| *rc.borrow()) == 2);
     let storage: Value<i32> = Rc::new(RefCell::new(11));
-    let mut p: Ptr<i32> = (storage.as_pointer());
+    let mut p: Ptr<i32> = storage.as_pointer();
     let mut arr: [i32; 3] = [1, 2, 3];
     let h: Value<Holder> = Rc::new(RefCell::new(Holder { field: 17 }));
-    let mut hp: Ptr<Holder> = (h.as_pointer());
+    let mut hp: Ptr<Holder> = h.as_pointer();
     object!(nt, NonTrivial::constructor_1());
-    ({ unused_ref_param_2(LvalueRef::bind(nt.as_pointer())) });
-    ({ unused_ptr_param_3((nt.as_pointer())) });
-    object!(g, (NonCopyable), |g| {
+    {
+        unused_ref_param_2(LvalueRef::bind(nt.as_pointer()))
+    };
+    {
+        unused_ptr_param_3(nt.as_pointer())
+    };
+    object!(g, NonCopyable, |g| {
         temporary!(__tmp_0: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
-            ({
+            {
                 temporary!(__tmp_0 = Rc::new(RefCell::new(9)));
                 make_unique_0(
                     field_ptr!(g.clone(), value),
                     RvalueRef::bind(__tmp_0.as_pointer()),
                 )
-            });
+            };
         }
     });
     {};
-    ({ unused_noncopyable_param_6(LvalueRef::bind(g.as_pointer())) });
+    {
+        unused_noncopyable_param_6(LvalueRef::bind(g.as_pointer()))
+    };
     assert!(
-        ((({
+        (({
             std_unique_ptr_int__std_default_delete_int__::operator_deref(LvalueRef::bind(
                 field_ptr!(g.as_pointer(), value),
             ))
         })
         .as_pointer()
         .read())
-            == 9)
+            == 9
     );
     return 0;
 }

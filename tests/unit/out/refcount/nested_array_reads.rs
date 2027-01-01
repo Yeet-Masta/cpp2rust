@@ -31,22 +31,22 @@ pub struct s {
     pub k: i32,
 }
 pub fn f_1(mut s: Ptr<s>, mut i: i32) -> i32 {
-    return ({
+    return {
         ({
             ({
                 ({ index!(index!(field!(s, a), 1), i).read() } + {
-                    (index!(index!(field!(s, p), 1), 1).cloned().read())
+                    index!(index!(field!(s, p), 1), 1).cloned().read()
                 })
             } + { field!(index!(index!(field!(s, q), 1), 2), x).read() })
         } + { index!(index!(field!(s, a), i), 0).with_mut(|__v| __v.postfix_inc()) })
     } + {
-        ({
+        {
             {
                 index!(index!(field!(s, a), 0), 1).with_mut(|__v| *__v = *__v + 2)
             };
             index!(index!(field!(s, a), 0), 1).read()
-        })
-    });
+        }
+    };
 }
 pub fn main() {
     __cpp2rust_init_globals();
@@ -76,9 +76,9 @@ fn main_0() -> i32 {
         k: 0_i32,
     }));
     (*v.borrow_mut()).k = 9;
-    (*v.borrow_mut()).p[(1) as usize][(1) as usize] = (field_ptr!(v.as_pointer(), k));
+    (*v.borrow_mut()).p[(1) as usize][(1) as usize] = field_ptr!(v.as_pointer(), k);
     (*v.borrow_mut()).q[(1) as usize][(2) as usize].x = 3;
-    printf!(b"%d\n", ({ f_1((v.as_pointer()), 2,) }));
+    printf!(b"%d\n", { f_1(v.as_pointer(), 2,) });
     0
 }
 pub fn __cpp2rust_init_globals() {}

@@ -17,8 +17,8 @@ pub struct Buf_std_basic_string_char___8_ {
 }
 impl Buf_std_basic_string_char___8_ {
     pub unsafe fn data(this: LvalueRef<Self>) -> *mut Vec<libc::c_char> {
-        let this = (this.as_ptr() as *mut Buf_std_basic_string_char___8_);
-        return ((*this).chars.as_mut_ptr() as *mut Vec<libc::c_char>);
+        let this = this.as_ptr() as *mut Buf_std_basic_string_char___8_;
+        return (*this).chars.as_mut_ptr() as *mut Vec<libc::c_char>;
     }
 }
 #[repr(C, align(4))]
@@ -31,8 +31,8 @@ pub struct Buf_unsigned_int__4_ {
 }
 impl Buf_unsigned_int__4_ {
     pub unsafe fn data(this: LvalueRef<Self>) -> *mut u32 {
-        let this = (this.as_ptr() as *mut Buf_unsigned_int__4_);
-        return ((*this).chars.as_mut_ptr() as *mut u32);
+        let this = this.as_ptr() as *mut Buf_unsigned_int__4_;
+        return (*this).chars.as_mut_ptr() as *mut u32;
     }
 }
 #[repr(C, align(8))]
@@ -45,8 +45,8 @@ pub struct Buf_std_pair_std_basic_string_char___int___2_ {
 }
 impl Buf_std_pair_std_basic_string_char___int___2_ {
     pub unsafe fn data(this: LvalueRef<Self>) -> *mut (Vec<libc::c_char>, i32) {
-        let this = (this.as_ptr() as *mut Buf_std_pair_std_basic_string_char___int___2_);
-        return ((*this).chars.as_mut_ptr() as *mut (Vec<libc::c_char>, i32));
+        let this = this.as_ptr() as *mut Buf_std_pair_std_basic_string_char___int___2_;
+        return (*this).chars.as_mut_ptr() as *mut (Vec<libc::c_char>, i32);
     }
 }
 #[repr(C)]
@@ -64,18 +64,18 @@ impl SV_std_basic_string_char___8_ {
         (&raw mut (*this).cap).write(0_usize);
         (&raw mut (*this).st).write(<Buf_std_basic_string_char___8_>::default());
         (*this).ptr = Buf_std_basic_string_char___8_::data(LvalueRef::bind(&raw mut (*this).st));
-        (*this).cap = (8_u64 as usize);
+        (*this).cap = 8_u64 as usize;
     }
     pub unsafe fn constructor_2(this: *mut Self, o: RvalueRef<SV_std_basic_string_char___8_>) {
-        let o = (o.as_ptr() as *mut SV_std_basic_string_char___8_);
+        let o = o.as_ptr() as *mut SV_std_basic_string_char___8_;
         SV_std_basic_string_char___8_::constructor_1(this);
-        assign!((*this) = RvalueRef((*o)));
+        assign!((*this) = RvalueRef(*o));
     }
     pub unsafe fn clear(this: LvalueRef<Self>) {
-        let this = (this.as_ptr() as *mut SV_std_basic_string_char___8_);
+        let this = this.as_ptr() as *mut SV_std_basic_string_char___8_;
         {
             let mut i: usize = 0_usize;
-            'loop_: while ((i) < ((*this).size)) {
+            'loop_: while (i) < ((*this).size) {
                 'for_body: {
                     Destructible::destroy(ReferenceBinding::bind_lvalue(
                         (*this).ptr.offset((i) as isize),
@@ -87,31 +87,31 @@ impl SV_std_basic_string_char___8_ {
         (*this).size = 0_usize;
     }
     pub unsafe fn reserve(this: LvalueRef<Self>, mut n: usize) {
-        let this = (this.as_ptr() as *mut SV_std_basic_string_char___8_);
-        if ((n) > ((*this).cap)) {
-            let mut t: usize = if ((*this).cap != 0) {
+        let this = this.as_ptr() as *mut SV_std_basic_string_char___8_;
+        if (n) > ((*this).cap) {
+            let mut t: usize = if (*this).cap != 0 {
                 (*this).cap
             } else {
                 1_usize
             };
-            if ((t) < (8_u64 as usize)) {
-                t = (8_u64 as usize);
+            if (t) < (8_u64 as usize) {
+                t = 8_u64 as usize;
             }
-            'loop_: while ((t) < (n)) {
+            'loop_: while (t) < (n) {
                 t <<= 1;
             }
-            let mut nb: *mut Vec<libc::c_char> = if ((t) > (8_u64 as usize)) {
-                ((c_malloc(
-                    ((t as u64).wrapping_mul((::std::mem::size_of::<Vec<libc::c_char>>() as u64))
-                        as usize),
-                )) as *mut Vec<libc::c_char>)
+            let mut nb: *mut Vec<libc::c_char> = if (t) > (8_u64 as usize) {
+                (c_malloc(
+                    (t as u64).wrapping_mul(::std::mem::size_of::<Vec<libc::c_char>>() as u64)
+                        as usize,
+                )) as *mut Vec<libc::c_char>
             } else {
                 Buf_std_basic_string_char___8_::data(LvalueRef::bind(&raw mut (*this).st))
             };
-            if ((nb) != ((*this).ptr)) {
+            if (nb) != ((*this).ptr) {
                 {
                     let mut i: usize = 0_usize;
-                    'loop_: while ((i) < ((*this).size)) {
+                    'loop_: while (i) < ((*this).size) {
                         'for_body: {
                             {
                                 let __p: *mut Vec<libc::c_char> = ((&mut (*nb.offset((i) as isize))
@@ -119,7 +119,7 @@ impl SV_std_basic_string_char___8_ {
                                     as *mut ::libc::c_void)
                                     .cast();
                                 (__p).write(std::mem::replace(
-                                    (&mut (*(*this).ptr.offset((i) as isize))),
+                                    &mut (*(*this).ptr.offset((i) as isize)),
                                     vec![0],
                                 ));
                                 __p
@@ -132,42 +132,42 @@ impl SV_std_basic_string_char___8_ {
                     }
                 }
             }
-            if (((*this).ptr)
-                != (Buf_std_basic_string_char___8_::data(LvalueRef::bind(&raw mut (*this).st))))
+            if ((*this).ptr)
+                != (Buf_std_basic_string_char___8_::data(LvalueRef::bind(&raw mut (*this).st)))
             {
-                c_free(((*this).ptr as *mut ::libc::c_void));
+                c_free((*this).ptr as *mut ::libc::c_void);
             }
             (*this).ptr = nb;
             (*this).cap = t;
         }
     }
     pub unsafe fn push_back_8(this: LvalueRef<Self>, t: RvalueRef<Vec<libc::c_char>>) {
-        let this = (this.as_ptr() as *mut SV_std_basic_string_char___8_);
-        let t = (t.as_ptr() as *mut Vec<libc::c_char>);
-        ({
+        let this = this.as_ptr() as *mut SV_std_basic_string_char___8_;
+        let t = t.as_ptr() as *mut Vec<libc::c_char>;
+        {
             let _n: usize = ((*this).size).wrapping_add(1_usize);
             SV_std_basic_string_char___8_::reserve(LvalueRef::bind(this), _n)
-        });
+        };
         {
             let __p: *mut Vec<libc::c_char> = ((&mut (*(*this).ptr.offset(((*this).size) as isize))
                 as *mut Vec<libc::c_char>)
                 as *mut ::libc::c_void)
                 .cast();
-            (__p).write(std::mem::replace((&mut (*t)), vec![0]));
+            (__p).write(std::mem::replace(&mut (*t), vec![0]));
             __p
         };
         (*this).size.postfix_inc();
     }
     pub unsafe fn begin(this: LvalueRef<Self>) -> *mut Vec<libc::c_char> {
-        let this = (this.as_ptr() as *mut SV_std_basic_string_char___8_);
+        let this = this.as_ptr() as *mut SV_std_basic_string_char___8_;
         return (*this).ptr;
     }
     pub unsafe fn end(this: LvalueRef<Self>) -> *mut Vec<libc::c_char> {
-        let this = (this.as_ptr() as *mut SV_std_basic_string_char___8_);
+        let this = this.as_ptr() as *mut SV_std_basic_string_char___8_;
         return (*this).ptr.offset(((*this).size) as isize);
     }
     pub unsafe fn count(this: LvalueRef<Const<Self>>) -> usize {
-        let this = (this.as_ptr() as *const SV_std_basic_string_char___8_);
+        let this = this.as_ptr() as *const SV_std_basic_string_char___8_;
         return (*this).size;
     }
 }
@@ -176,15 +176,14 @@ impl MoveAssignable for SV_std_basic_string_char___8_ {
         this: LvalueRef<Self>,
         o: RvalueRef<SV_std_basic_string_char___8_>,
     ) -> LvalueRef<SV_std_basic_string_char___8_> {
-        let this = (this.as_ptr() as *mut SV_std_basic_string_char___8_);
-        let o = (o.as_ptr() as *mut SV_std_basic_string_char___8_);
+        let this = this.as_ptr() as *mut SV_std_basic_string_char___8_;
+        let o = o.as_ptr() as *mut SV_std_basic_string_char___8_;
         SV_std_basic_string_char___8_::clear(LvalueRef::bind(this));
-        if (((*o).ptr) != (Buf_std_basic_string_char___8_::data(LvalueRef::bind(&raw mut (*o).st))))
-        {
-            if (((*this).ptr)
-                != (Buf_std_basic_string_char___8_::data(LvalueRef::bind(&raw mut (*this).st))))
+        if ((*o).ptr) != (Buf_std_basic_string_char___8_::data(LvalueRef::bind(&raw mut (*o).st))) {
+            if ((*this).ptr)
+                != (Buf_std_basic_string_char___8_::data(LvalueRef::bind(&raw mut (*this).st)))
             {
-                c_free(((*this).ptr as *mut ::libc::c_void));
+                c_free((*this).ptr as *mut ::libc::c_void);
             }
             (*this).ptr = (*o).ptr;
             (*this).size = (*o).size;
@@ -198,7 +197,7 @@ impl MoveAssignable for SV_std_basic_string_char___8_ {
             SV_std_basic_string_char___8_::reserve(LvalueRef::bind(this), (*o).size);
             {
                 let mut i: usize = 0_usize;
-                'loop_: while ((i) < ((*o).size)) {
+                'loop_: while (i) < ((*o).size) {
                     'for_body: {
                         {
                             let __p: *mut Vec<libc::c_char> =
@@ -207,7 +206,7 @@ impl MoveAssignable for SV_std_basic_string_char___8_ {
                                     as *mut ::libc::c_void)
                                     .cast();
                             (__p).write(std::mem::replace(
-                                (&mut (*(*o).ptr.offset((i) as isize))),
+                                &mut (*(*o).ptr.offset((i) as isize)),
                                 vec![0],
                             ));
                             __p
@@ -227,12 +226,12 @@ impl MoveAssignable for SV_std_basic_string_char___8_ {
 }
 impl Destructible for SV_std_basic_string_char___8_ {
     unsafe fn destroy(this: LvalueRef<Self>) {
-        let this = (this.as_ptr() as *mut SV_std_basic_string_char___8_);
+        let this = this.as_ptr() as *mut SV_std_basic_string_char___8_;
         SV_std_basic_string_char___8_::clear(LvalueRef::bind(this));
-        if (((*this).ptr)
-            != (Buf_std_basic_string_char___8_::data(LvalueRef::bind(&raw mut (*this).st))))
+        if ((*this).ptr)
+            != (Buf_std_basic_string_char___8_::data(LvalueRef::bind(&raw mut (*this).st)))
         {
-            c_free(((*this).ptr as *mut ::libc::c_void));
+            c_free((*this).ptr as *mut ::libc::c_void);
         }
     }
 }
@@ -251,18 +250,18 @@ impl SV_unsigned_int__4_ {
         (&raw mut (*this).cap).write(0_usize);
         (&raw mut (*this).st).write(<Buf_unsigned_int__4_>::default());
         (*this).ptr = Buf_unsigned_int__4_::data(LvalueRef::bind(&raw mut (*this).st));
-        (*this).cap = (4_u64 as usize);
+        (*this).cap = 4_u64 as usize;
     }
     pub unsafe fn constructor_2(this: *mut Self, o: RvalueRef<SV_unsigned_int__4_>) {
-        let o = (o.as_ptr() as *mut SV_unsigned_int__4_);
+        let o = o.as_ptr() as *mut SV_unsigned_int__4_;
         SV_unsigned_int__4_::constructor_1(this);
-        assign!((*this) = RvalueRef((*o)));
+        assign!((*this) = RvalueRef(*o));
     }
     pub unsafe fn clear(this: LvalueRef<Self>) {
-        let this = (this.as_ptr() as *mut SV_unsigned_int__4_);
+        let this = this.as_ptr() as *mut SV_unsigned_int__4_;
         {
             let mut i: usize = 0_usize;
-            'loop_: while ((i) < ((*this).size)) {
+            'loop_: while (i) < ((*this).size) {
                 'for_body: {}
                 i.postfix_inc();
             }
@@ -270,36 +269,35 @@ impl SV_unsigned_int__4_ {
         (*this).size = 0_usize;
     }
     pub unsafe fn reserve(this: LvalueRef<Self>, mut n: usize) {
-        let this = (this.as_ptr() as *mut SV_unsigned_int__4_);
-        if ((n) > ((*this).cap)) {
-            let mut t: usize = if ((*this).cap != 0) {
+        let this = this.as_ptr() as *mut SV_unsigned_int__4_;
+        if (n) > ((*this).cap) {
+            let mut t: usize = if (*this).cap != 0 {
                 (*this).cap
             } else {
                 1_usize
             };
-            if ((t) < (4_u64 as usize)) {
-                t = (4_u64 as usize);
+            if (t) < (4_u64 as usize) {
+                t = 4_u64 as usize;
             }
-            'loop_: while ((t) < (n)) {
+            'loop_: while (t) < (n) {
                 t <<= 1;
             }
-            let mut nb: *mut u32 = if ((t) > (4_u64 as usize)) {
-                ((c_malloc(
-                    ((t as u64).wrapping_mul((::std::mem::size_of::<u32>() as u64)) as usize),
-                )) as *mut u32)
+            let mut nb: *mut u32 = if (t) > (4_u64 as usize) {
+                (c_malloc((t as u64).wrapping_mul(::std::mem::size_of::<u32>() as u64) as usize))
+                    as *mut u32
             } else {
                 Buf_unsigned_int__4_::data(LvalueRef::bind(&raw mut (*this).st))
             };
-            if ((nb) != ((*this).ptr)) {
+            if (nb) != ((*this).ptr) {
                 {
                     let mut i: usize = 0_usize;
-                    'loop_: while ((i) < ((*this).size)) {
+                    'loop_: while (i) < ((*this).size) {
                         'for_body: {
                             {
                                 let __p: *mut u32 = ((&mut (*nb.offset((i) as isize)) as *mut u32)
                                     as *mut ::libc::c_void)
                                     .cast();
-                                (__p).write((*(*this).ptr.offset((i) as isize)));
+                                (__p).write(*(*this).ptr.offset((i) as isize));
                                 __p
                             };
                         }
@@ -307,32 +305,31 @@ impl SV_unsigned_int__4_ {
                     }
                 }
             }
-            if (((*this).ptr) != (Buf_unsigned_int__4_::data(LvalueRef::bind(&raw mut (*this).st))))
-            {
-                c_free(((*this).ptr as *mut ::libc::c_void));
+            if ((*this).ptr) != (Buf_unsigned_int__4_::data(LvalueRef::bind(&raw mut (*this).st))) {
+                c_free((*this).ptr as *mut ::libc::c_void);
             }
             (*this).ptr = nb;
             (*this).cap = t;
         }
     }
     pub unsafe fn push_back_8(this: LvalueRef<Self>, t: RvalueRef<u32>) {
-        let this = (this.as_ptr() as *mut SV_unsigned_int__4_);
-        let t = (t.as_ptr() as *mut u32);
-        ({
+        let this = this.as_ptr() as *mut SV_unsigned_int__4_;
+        let t = t.as_ptr() as *mut u32;
+        {
             let _n: usize = ((*this).size).wrapping_add(1_usize);
             SV_unsigned_int__4_::reserve(LvalueRef::bind(this), _n)
-        });
+        };
         {
             let __p: *mut u32 = ((&mut (*(*this).ptr.offset(((*this).size) as isize)) as *mut u32)
                 as *mut ::libc::c_void)
                 .cast();
-            (__p).write((*t));
+            (__p).write(*t);
             __p
         };
         (*this).size.postfix_inc();
     }
     pub unsafe fn count(this: LvalueRef<Const<Self>>) -> usize {
-        let this = (this.as_ptr() as *const SV_unsigned_int__4_);
+        let this = this.as_ptr() as *const SV_unsigned_int__4_;
         return (*this).size;
     }
 }
@@ -341,13 +338,12 @@ impl MoveAssignable for SV_unsigned_int__4_ {
         this: LvalueRef<Self>,
         o: RvalueRef<SV_unsigned_int__4_>,
     ) -> LvalueRef<SV_unsigned_int__4_> {
-        let this = (this.as_ptr() as *mut SV_unsigned_int__4_);
-        let o = (o.as_ptr() as *mut SV_unsigned_int__4_);
+        let this = this.as_ptr() as *mut SV_unsigned_int__4_;
+        let o = o.as_ptr() as *mut SV_unsigned_int__4_;
         SV_unsigned_int__4_::clear(LvalueRef::bind(this));
-        if (((*o).ptr) != (Buf_unsigned_int__4_::data(LvalueRef::bind(&raw mut (*o).st)))) {
-            if (((*this).ptr) != (Buf_unsigned_int__4_::data(LvalueRef::bind(&raw mut (*this).st))))
-            {
-                c_free(((*this).ptr as *mut ::libc::c_void));
+        if ((*o).ptr) != (Buf_unsigned_int__4_::data(LvalueRef::bind(&raw mut (*o).st))) {
+            if ((*this).ptr) != (Buf_unsigned_int__4_::data(LvalueRef::bind(&raw mut (*this).st))) {
+                c_free((*this).ptr as *mut ::libc::c_void);
             }
             (*this).ptr = (*o).ptr;
             (*this).size = (*o).size;
@@ -361,14 +357,14 @@ impl MoveAssignable for SV_unsigned_int__4_ {
             SV_unsigned_int__4_::reserve(LvalueRef::bind(this), (*o).size);
             {
                 let mut i: usize = 0_usize;
-                'loop_: while ((i) < ((*o).size)) {
+                'loop_: while (i) < ((*o).size) {
                     'for_body: {
                         {
                             let __p: *mut u32 = ((&mut (*(*this).ptr.offset((i) as isize))
                                 as *mut u32)
                                 as *mut ::libc::c_void)
                                 .cast();
-                            (__p).write((*(*o).ptr.offset((i) as isize)));
+                            (__p).write(*(*o).ptr.offset((i) as isize));
                             __p
                         };
                     }
@@ -383,10 +379,10 @@ impl MoveAssignable for SV_unsigned_int__4_ {
 }
 impl Destructible for SV_unsigned_int__4_ {
     unsafe fn destroy(this: LvalueRef<Self>) {
-        let this = (this.as_ptr() as *mut SV_unsigned_int__4_);
+        let this = this.as_ptr() as *mut SV_unsigned_int__4_;
         SV_unsigned_int__4_::clear(LvalueRef::bind(this));
-        if (((*this).ptr) != (Buf_unsigned_int__4_::data(LvalueRef::bind(&raw mut (*this).st)))) {
-            c_free(((*this).ptr as *mut ::libc::c_void));
+        if ((*this).ptr) != (Buf_unsigned_int__4_::data(LvalueRef::bind(&raw mut (*this).st))) {
+            c_free((*this).ptr as *mut ::libc::c_void);
         }
     }
 }
@@ -407,21 +403,21 @@ impl SV_std_pair_std_basic_string_char___int___2_ {
         (*this).ptr = Buf_std_pair_std_basic_string_char___int___2_::data(LvalueRef::bind(
             &raw mut (*this).st,
         ));
-        (*this).cap = (2_u64 as usize);
+        (*this).cap = 2_u64 as usize;
     }
     pub unsafe fn constructor_2(
         this: *mut Self,
         o: RvalueRef<SV_std_pair_std_basic_string_char___int___2_>,
     ) {
-        let o = (o.as_ptr() as *mut SV_std_pair_std_basic_string_char___int___2_);
+        let o = o.as_ptr() as *mut SV_std_pair_std_basic_string_char___int___2_;
         SV_std_pair_std_basic_string_char___int___2_::constructor_1(this);
-        assign!((*this) = RvalueRef((*o)));
+        assign!((*this) = RvalueRef(*o));
     }
     pub unsafe fn clear(this: LvalueRef<Self>) {
-        let this = (this.as_ptr() as *mut SV_std_pair_std_basic_string_char___int___2_);
+        let this = this.as_ptr() as *mut SV_std_pair_std_basic_string_char___int___2_;
         {
             let mut i: usize = 0_usize;
-            'loop_: while ((i) < ((*this).size)) {
+            'loop_: while (i) < ((*this).size) {
                 'for_body: {
                     Destructible::destroy(ReferenceBinding::bind_lvalue(
                         (*this).ptr.offset((i) as isize),
@@ -433,34 +429,34 @@ impl SV_std_pair_std_basic_string_char___int___2_ {
         (*this).size = 0_usize;
     }
     pub unsafe fn reserve(this: LvalueRef<Self>, mut n: usize) {
-        let this = (this.as_ptr() as *mut SV_std_pair_std_basic_string_char___int___2_);
-        if ((n) > ((*this).cap)) {
-            let mut t: usize = if ((*this).cap != 0) {
+        let this = this.as_ptr() as *mut SV_std_pair_std_basic_string_char___int___2_;
+        if (n) > ((*this).cap) {
+            let mut t: usize = if (*this).cap != 0 {
                 (*this).cap
             } else {
                 1_usize
             };
-            if ((t) < (2_u64 as usize)) {
-                t = (2_u64 as usize);
+            if (t) < (2_u64 as usize) {
+                t = 2_u64 as usize;
             }
-            'loop_: while ((t) < (n)) {
+            'loop_: while (t) < (n) {
                 t <<= 1;
             }
-            let mut nb: *mut (Vec<libc::c_char>, i32) = if ((t) > (2_u64 as usize)) {
-                ((c_malloc(
-                    ((t as u64)
-                        .wrapping_mul((::std::mem::size_of::<(Vec<libc::c_char>, i32)>() as u64))
-                        as usize),
-                )) as *mut (Vec<libc::c_char>, i32))
+            let mut nb: *mut (Vec<libc::c_char>, i32) = if (t) > (2_u64 as usize) {
+                (c_malloc(
+                    (t as u64)
+                        .wrapping_mul(::std::mem::size_of::<(Vec<libc::c_char>, i32)>() as u64)
+                        as usize,
+                )) as *mut (Vec<libc::c_char>, i32)
             } else {
                 Buf_std_pair_std_basic_string_char___int___2_::data(LvalueRef::bind(
                     &raw mut (*this).st,
                 ))
             };
-            if ((nb) != ((*this).ptr)) {
+            if (nb) != ((*this).ptr) {
                 {
                     let mut i: usize = 0_usize;
-                    'loop_: while ((i) < ((*this).size)) {
+                    'loop_: while (i) < ((*this).size) {
                         'for_body: {
                             {
                                 let __p: *mut (Vec<libc::c_char>, i32) = ((&mut (*nb
@@ -469,7 +465,7 @@ impl SV_std_pair_std_basic_string_char___int___2_ {
                                     as *mut ::libc::c_void)
                                     .cast();
                                 Constructor::construct(
-                                    (__p),
+                                    __p,
                                     (((*this).ptr.offset((i) as isize)).bind_rvalue(),),
                                 );
                                 __p
@@ -482,40 +478,40 @@ impl SV_std_pair_std_basic_string_char___int___2_ {
                     }
                 }
             }
-            if (((*this).ptr)
+            if ((*this).ptr)
                 != (Buf_std_pair_std_basic_string_char___int___2_::data(LvalueRef::bind(
                     &raw mut (*this).st,
-                ))))
+                )))
             {
-                c_free(((*this).ptr as *mut ::libc::c_void));
+                c_free((*this).ptr as *mut ::libc::c_void);
             }
             (*this).ptr = nb;
             (*this).cap = t;
         }
     }
     pub unsafe fn push_back_8(this: LvalueRef<Self>, t: RvalueRef<(Vec<libc::c_char>, i32)>) {
-        let this = (this.as_ptr() as *mut SV_std_pair_std_basic_string_char___int___2_);
-        let t = (t.as_ptr() as *mut (Vec<libc::c_char>, i32));
-        ({
+        let this = this.as_ptr() as *mut SV_std_pair_std_basic_string_char___int___2_;
+        let t = t.as_ptr() as *mut (Vec<libc::c_char>, i32);
+        {
             let _n: usize = ((*this).size).wrapping_add(1_usize);
             SV_std_pair_std_basic_string_char___int___2_::reserve(LvalueRef::bind(this), _n)
-        });
+        };
         {
             let __p: *mut (Vec<libc::c_char>, i32) =
                 ((&mut (*(*this).ptr.offset(((*this).size) as isize))
                     as *mut (Vec<libc::c_char>, i32)) as *mut ::libc::c_void)
                     .cast();
-            Constructor::construct((__p), ((t).bind_rvalue(),));
+            Constructor::construct(__p, ((t).bind_rvalue(),));
             __p
         };
         (*this).size.postfix_inc();
     }
     pub unsafe fn begin(this: LvalueRef<Self>) -> *mut (Vec<libc::c_char>, i32) {
-        let this = (this.as_ptr() as *mut SV_std_pair_std_basic_string_char___int___2_);
+        let this = this.as_ptr() as *mut SV_std_pair_std_basic_string_char___int___2_;
         return (*this).ptr;
     }
     pub unsafe fn end(this: LvalueRef<Self>) -> *mut (Vec<libc::c_char>, i32) {
-        let this = (this.as_ptr() as *mut SV_std_pair_std_basic_string_char___int___2_);
+        let this = this.as_ptr() as *mut SV_std_pair_std_basic_string_char___int___2_;
         return (*this).ptr.offset(((*this).size) as isize);
     }
 }
@@ -524,20 +520,20 @@ impl MoveAssignable for SV_std_pair_std_basic_string_char___int___2_ {
         this: LvalueRef<Self>,
         o: RvalueRef<SV_std_pair_std_basic_string_char___int___2_>,
     ) -> LvalueRef<SV_std_pair_std_basic_string_char___int___2_> {
-        let this = (this.as_ptr() as *mut SV_std_pair_std_basic_string_char___int___2_);
-        let o = (o.as_ptr() as *mut SV_std_pair_std_basic_string_char___int___2_);
+        let this = this.as_ptr() as *mut SV_std_pair_std_basic_string_char___int___2_;
+        let o = o.as_ptr() as *mut SV_std_pair_std_basic_string_char___int___2_;
         SV_std_pair_std_basic_string_char___int___2_::clear(LvalueRef::bind(this));
-        if (((*o).ptr)
+        if ((*o).ptr)
             != (Buf_std_pair_std_basic_string_char___int___2_::data(LvalueRef::bind(
                 &raw mut (*o).st,
-            ))))
+            )))
         {
-            if (((*this).ptr)
+            if ((*this).ptr)
                 != (Buf_std_pair_std_basic_string_char___int___2_::data(LvalueRef::bind(
                     &raw mut (*this).st,
-                ))))
+                )))
             {
-                c_free(((*this).ptr as *mut ::libc::c_void));
+                c_free((*this).ptr as *mut ::libc::c_void);
             }
             (*this).ptr = (*o).ptr;
             (*this).size = (*o).size;
@@ -551,7 +547,7 @@ impl MoveAssignable for SV_std_pair_std_basic_string_char___int___2_ {
             SV_std_pair_std_basic_string_char___int___2_::reserve(LvalueRef::bind(this), (*o).size);
             {
                 let mut i: usize = 0_usize;
-                'loop_: while ((i) < ((*o).size)) {
+                'loop_: while (i) < ((*o).size) {
                     'for_body: {
                         {
                             let __p: *mut (Vec<libc::c_char>, i32) =
@@ -560,7 +556,7 @@ impl MoveAssignable for SV_std_pair_std_basic_string_char___int___2_ {
                                     as *mut ::libc::c_void)
                                     .cast();
                             Constructor::construct(
-                                (__p),
+                                __p,
                                 (((*o).ptr.offset((i) as isize)).bind_rvalue(),),
                             );
                             __p
@@ -580,14 +576,14 @@ impl MoveAssignable for SV_std_pair_std_basic_string_char___int___2_ {
 }
 impl Destructible for SV_std_pair_std_basic_string_char___int___2_ {
     unsafe fn destroy(this: LvalueRef<Self>) {
-        let this = (this.as_ptr() as *mut SV_std_pair_std_basic_string_char___int___2_);
+        let this = this.as_ptr() as *mut SV_std_pair_std_basic_string_char___int___2_;
         SV_std_pair_std_basic_string_char___int___2_::clear(LvalueRef::bind(this));
-        if (((*this).ptr)
+        if ((*this).ptr)
             != (Buf_std_pair_std_basic_string_char___int___2_::data(LvalueRef::bind(
                 &raw mut (*this).st,
-            ))))
+            )))
         {
-            c_free(((*this).ptr as *mut ::libc::c_void));
+            c_free((*this).ptr as *mut ::libc::c_void);
         }
     }
 }
@@ -602,7 +598,7 @@ pub struct IR {
 }
 impl IR {
     pub unsafe fn constructor_3(this: *mut Self, _a0: RvalueRef<IR>) {
-        let _a0 = (_a0.as_ptr() as *mut IR);
+        let _a0 = _a0.as_ptr() as *mut IR;
         (&raw mut (*this).a).write((*_a0).a);
         SV_std_basic_string_char___8_::constructor_2(
             &raw mut (*this).ext,
@@ -632,20 +628,20 @@ pub struct Parser {
 }
 impl Parser {
     pub unsafe fn parse(this: LvalueRef<Self>, mut s: *const libc::c_char) {
-        let this = (this.as_ptr() as *mut Parser);
+        let this = this.as_ptr() as *mut Parser;
         let mut e: Vec<libc::c_char> =
-            std::slice::from_raw_parts((s), (0..).take_while(|&i| *(s).add(i) != 0).count() + 1)
+            std::slice::from_raw_parts(s, (0..).take_while(|&i| *(s).add(i) != 0).count() + 1)
                 .to_vec();
         let _dtor_e = DestroyGuard::new(&raw mut e);
         {
             temporary!(__tmp_0: u32 = ZeroInitialization::zero_init());
-            ({
+            {
                 temporary!(__tmp_0 = 3_u32);
                 SV_unsigned_int__4_::push_back_8(
                     LvalueRef::bind(&raw mut (*this).ir.nums),
                     RvalueRef::bind(&mut __tmp_0),
                 )
-            })
+            }
         };
         SV_std_basic_string_char___8_::push_back_8(
             LvalueRef::bind(&raw mut (*this).ir.ext),
@@ -653,10 +649,10 @@ impl Parser {
         );
         {
             temporary!(__tmp_1: Vec<libc::c_char> = ZeroInitialization::zero_init());
-            ({
+            {
                 temporary!(
                     __tmp_1 = std::slice::from_raw_parts(
-                        (c"lit".as_ptr()),
+                        c"lit".as_ptr(),
                         (0..)
                             .take_while(|&i| *(c"lit".as_ptr()).add(i) != 0)
                             .count()
@@ -668,37 +664,37 @@ impl Parser {
                     LvalueRef::bind(&raw mut (*this).ir.ext),
                     RvalueRef::bind(&mut __tmp_1),
                 )
-            })
+            }
         };
         {
             temporary!(__tmp_2: (Vec<libc::c_char>, i32) = ZeroInitialization::zero_init());
-            ({
+            {
                 temporary!(
                     __tmp_2 = (
-                        (std::slice::from_raw_parts(
-                            (s),
+                        std::slice::from_raw_parts(
+                            s,
                             (0..).take_while(|&i| *(s).add(i) != 0).count() + 1
                         )
-                        .to_vec()),
-                        (4)
+                        .to_vec(),
+                        4
                     )
                 );
                 SV_std_pair_std_basic_string_char___int___2_::push_back_8(
                     LvalueRef::bind(&raw mut (*this).ir.pairs),
                     RvalueRef::bind(&mut __tmp_2),
                 )
-            })
+            }
         };
     }
     pub unsafe fn get(this: LvalueRef<Self>) -> LvalueRef<IR> {
-        let this = (this.as_ptr() as *mut Parser);
+        let this = this.as_ptr() as *mut Parser;
         return LvalueRef::bind(&mut (*this).ir);
     }
     pub unsafe fn constructor_1(this: *mut Self) {
         IR::constructor_1(&raw mut (*this).ir);
     }
     pub unsafe fn constructor_3(this: *mut Self, _a0: RvalueRef<Parser>) {
-        let _a0 = (_a0.as_ptr() as *mut Parser);
+        let _a0 = _a0.as_ptr() as *mut Parser;
         IR::constructor_3(&raw mut (*this).ir, RvalueRef::bind(&mut (*_a0).ir));
     }
 }
@@ -741,22 +737,22 @@ impl Compiler {
 }
 impl Compiler {
     unsafe fn delete_virtual(__p: *mut Compiler) {
-        let __p = (__p as *mut Compiler);
+        let __p = __p as *mut Compiler;
         let __f = (*__p).__vptr.get().__delete;
         __f(__p);
     }
 }
 impl Compiler {
     unsafe fn destroy_virtual(this: LvalueRef<Compiler>) {
-        let __p = (this.as_ptr() as *mut Compiler);
-        let __p = (__p as *mut Compiler);
+        let __p = this.as_ptr() as *mut Compiler;
+        let __p = __p as *mut Compiler;
         let __f = (*__p).__vptr.get().__destroy;
         __f(__p);
     }
 }
 impl Compiler {
     pub unsafe fn constructor_1(this: *mut Self, i: RvalueRef<IR>) {
-        let i = (i.as_ptr() as *mut IR);
+        let i = i.as_ptr() as *mut IR;
         (&raw mut (*this).__vptr).write(VPtr::new(&Compiler::__VTABLE_0));
         IR::constructor_3(&raw mut (*this).ir, RvalueRef::bind(i));
     }
@@ -772,7 +768,7 @@ impl GL {
     const __VTABLE_0: Compiler_VTable = Compiler_VTable {
         __type: TypeInfo::of::<GL>(c"2GL"),
         __cast: |__this, __type| unsafe {
-            let __p = (derived_ptr!(__this, GL, __base) as *mut GL);
+            let __p = derived_ptr!(__this, GL, __base) as *mut GL;
             if __type == ::std::any::TypeId::of::<()>() {
                 return __p.cast();
             }
@@ -785,43 +781,43 @@ impl GL {
             ::core::ptr::null_mut()
         },
         __delete: |__this| unsafe {
-            let __p = (derived_ptr!(__this, GL, __base) as *mut GL);
+            let __p = derived_ptr!(__this, GL, __base) as *mut GL;
             Destructible::destroy(ReferenceBinding::bind_lvalue(__p));
             ::std::mem::drop(Box::from_raw(__p));
         },
         __destroy: |__this| unsafe {
-            let __p = (derived_ptr!(__this, GL, __base) as *mut GL);
+            let __p = derived_ptr!(__this, GL, __base) as *mut GL;
             Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
         },
     };
 }
 impl GL {
     unsafe fn delete_virtual(__p: *mut GL) {
-        let __p = (base_ptr!(__p, __base) as *mut Compiler);
+        let __p = base_ptr!(__p, __base) as *mut Compiler;
         let __f = (*__p).__vptr.get().__delete;
         __f(__p);
     }
 }
 impl GL {
     unsafe fn destroy_virtual(this: LvalueRef<GL>) {
-        let __p = (this.as_ptr() as *mut GL);
-        let __p = (base_ptr!(__p, __base) as *mut Compiler);
+        let __p = this.as_ptr() as *mut GL;
+        let __p = base_ptr!(__p, __base) as *mut Compiler;
         let __f = (*__p).__vptr.get().__destroy;
         __f(__p);
     }
 }
 impl GL {
     pub unsafe fn constructor_1(this: *mut Self, i: RvalueRef<IR>) {
-        let i = (i.as_ptr() as *mut IR);
+        let i = i.as_ptr() as *mut IR;
         Compiler::constructor_1(&raw mut (*this).__base, RvalueRef::bind(i));
         (&raw mut (*this).__base.__vptr).write(VPtr::new(&GL::__VTABLE_0));
         SV_std_basic_string_char___8_::constructor_1(&raw mut (*this).more);
         {
             temporary!(__tmp_3: Vec<libc::c_char> = ZeroInitialization::zero_init());
-            ({
+            {
                 temporary!(
                     __tmp_3 = std::slice::from_raw_parts(
-                        (c"m".as_ptr()),
+                        c"m".as_ptr(),
                         (0..).take_while(|&i| *(c"m".as_ptr()).add(i) != 0).count() + 1
                     )
                     .to_vec()
@@ -830,7 +826,7 @@ impl GL {
                     LvalueRef::bind(&raw mut (*this).more),
                     RvalueRef::bind(&mut __tmp_3),
                 )
-            })
+            }
         };
     }
 }
@@ -844,7 +840,7 @@ unsafe fn main_0() -> i32 {
     object!(p, Parser::constructor_1());
     {
         let mut i: i32 = 0;
-        'loop_: while ((i) < (5)) {
+        'loop_: while (i) < (5) {
             'for_body: {
                 Parser::parse(LvalueRef::bind(&raw mut p), c"first".as_ptr());
             }
@@ -863,24 +859,24 @@ unsafe fn main_0() -> i32 {
             (&mut __end1).bind_lvalue_const(),
         ) {
             let e: *mut Vec<libc::c_char> = &mut (*__begin1);
-            libc::printf(c"%s ".as_ptr() as *const libc::c_char, ((*e).as_ptr()));
+            libc::printf(c"%s ".as_ptr() as *const libc::c_char, (*e).as_ptr());
         }
     }
-    libc::puts((c"".as_ptr()));
+    libc::puts(c"".as_ptr());
     let mut g: *mut GL = {
         let __p: *mut GL = Box::leak(Box::new(<GL>::zero_init()));
         GL::constructor_1(
             __p,
-            RvalueRef::bind(((Parser::get(LvalueRef::bind(&raw mut p))).as_ptr() as *mut IR)),
+            RvalueRef::bind((Parser::get(LvalueRef::bind(&raw mut p))).as_ptr() as *mut IR),
         );
         __p
     };
     {
         temporary!(__tmp_4: Vec<libc::c_char> = ZeroInitialization::zero_init());
-        ({
+        {
             temporary!(
                 __tmp_4 = std::slice::from_raw_parts(
-                    (c"x".as_ptr()),
+                    c"x".as_ptr(),
                     (0..).take_while(|&i| *(c"x".as_ptr()).add(i) != 0).count() + 1
                 )
                 .to_vec()
@@ -889,7 +885,7 @@ unsafe fn main_0() -> i32 {
                 LvalueRef::bind(&raw mut (*g).__base.ir.ext),
                 RvalueRef::bind(&mut __tmp_4),
             )
-        })
+        }
     };
     {
         let mut __begin1: *mut Vec<libc::c_char> =
@@ -901,7 +897,7 @@ unsafe fn main_0() -> i32 {
             (&mut __end1).bind_lvalue_const(),
         ) {
             let e: *mut Vec<libc::c_char> = &mut (*__begin1);
-            libc::printf(c"%s ".as_ptr() as *const libc::c_char, ((*e).as_ptr()));
+            libc::printf(c"%s ".as_ptr() as *const libc::c_char, (*e).as_ptr());
         }
     }
     {
@@ -920,25 +916,24 @@ unsafe fn main_0() -> i32 {
             let e: *mut (Vec<libc::c_char>, i32) = &mut (*__begin1);
             libc::printf(
                 c"%s%d ".as_ptr() as *const libc::c_char,
-                (((*e).0).as_ptr()),
-                ((*e).1),
+                ((*e).0).as_ptr(),
+                (*e).1,
             );
         }
     }
     libc::printf(
         c"%zu %zu %s\n".as_ptr() as *const libc::c_char,
-        (SV_std_basic_string_char___8_::count(LvalueRef::bind(
+        SV_std_basic_string_char___8_::count(LvalueRef::bind(
             &raw const (*((Parser::get(LvalueRef::bind(&raw mut p))).as_ptr() as *mut IR)).ext,
-        ))),
-        (SV_unsigned_int__4_::count(LvalueRef::bind(&raw const (*g).__base.ir.nums))),
-        ((*(SV_std_basic_string_char___8_::begin(LvalueRef::bind(&raw mut (*g).more)))
-            .cast_const())
-        .as_ptr()),
+        )),
+        SV_unsigned_int__4_::count(LvalueRef::bind(&raw const (*g).__base.ir.nums)),
+        (*(SV_std_basic_string_char___8_::begin(LvalueRef::bind(&raw mut (*g).more))).cast_const())
+            .as_ptr(),
     );
     {
         let __p = g;
         if !__p.is_null() {
-            let __p = (base_ptr!(__p, __base) as *mut Compiler);
+            let __p = base_ptr!(__p, __base) as *mut Compiler;
             let __f = (*__p).__vptr.get().__delete;
             __f(__p);
         }
@@ -948,7 +943,7 @@ unsafe fn main_0() -> i32 {
     object!(
         c,
         Compiler::constructor_1(RvalueRef::bind(
-            ((Parser::get(LvalueRef::bind(&raw mut q),)).as_ptr() as *mut IR)
+            (Parser::get(LvalueRef::bind(&raw mut q),)).as_ptr() as *mut IR
         ))
     );
     {
@@ -961,10 +956,10 @@ unsafe fn main_0() -> i32 {
             (&mut __end1).bind_lvalue_const(),
         ) {
             let e: *mut Vec<libc::c_char> = &mut (*__begin1);
-            libc::printf(c"%s ".as_ptr() as *const libc::c_char, ((*e).as_ptr()));
+            libc::printf(c"%s ".as_ptr() as *const libc::c_char, (*e).as_ptr());
         }
     }
-    libc::puts((c"".as_ptr()));
+    libc::puts(c"".as_ptr());
     0
 }
 pub unsafe fn __cpp2rust_init_globals() {}

@@ -84,39 +84,39 @@ unsafe fn main_0() -> i32 {
     };
     libc::printf(
         (c"%zu %zu %zu %zu\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-        (::std::mem::size_of::<PA>()),
-        (::std::mem::size_of::<Hold>()),
-        (4_usize),
-        (::std::mem::align_of::<Hold>()),
+        ::std::mem::size_of::<PA>(),
+        ::std::mem::size_of::<Hold>(),
+        4_usize,
+        ::std::mem::align_of::<Hold>(),
     );
     libc::printf(
         (c"%zu %zu %zu\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-        (::std::mem::offset_of!(Hold, p)),
-        (::std::mem::offset_of!(Hold, y)),
-        (::std::mem::offset_of!(Hold, q)),
+        ::std::mem::offset_of!(Hold, p),
+        ::std::mem::offset_of!(Hold, y),
+        ::std::mem::offset_of!(Hold, q),
     );
     libc::printf(
         (c"%d %d\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-        (h.q[(1) as usize].b as i32),
-        (h.p.d as i32),
+        h.q[(1) as usize].b as i32,
+        h.p.d as i32,
     );
     libc::printf(
         (c"%zu %zu %zu %zu\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-        (::std::mem::size_of::<In>()),
-        (::std::mem::offset_of!(In, i)),
-        (::std::mem::size_of::<Pr>()),
-        (::std::mem::size_of::<HP>()),
+        ::std::mem::size_of::<In>(),
+        ::std::mem::offset_of!(In, i),
+        ::std::mem::size_of::<Pr>(),
+        ::std::mem::size_of::<HP>(),
     );
     let mut z: PA = h.q[(0) as usize];
     z.b = 77_i16;
     libc::printf(
         (c"%d %d %d\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-        (z.b as i32),
-        (z.c as i32),
-        ((*((&mut h as *mut Hold) as *mut libc::c_char).offset(
-            (((::std::mem::offset_of!(Hold, q) as usize).wrapping_add(5_usize) as usize)
+        z.b as i32,
+        z.c as i32,
+        (*((&mut h as *mut Hold) as *mut libc::c_char).offset(
+            ((((::std::mem::offset_of!(Hold, q)) as usize).wrapping_add(5_usize) as usize)
                 .wrapping_add(3_usize)) as isize,
-        )) as i32),
+        )) as i32,
     );
     return 0;
 }

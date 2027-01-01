@@ -15,55 +15,55 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     let mut buf: [libc::c_char; 6] = [
-        ('a' as libc::c_char),
-        ('b' as libc::c_char),
-        ('\0' as libc::c_char),
-        ('c' as libc::c_char),
-        ('d' as libc::c_char),
-        ('\0' as libc::c_char),
+        'a' as libc::c_char,
+        'b' as libc::c_char,
+        '\0' as libc::c_char,
+        'c' as libc::c_char,
+        'd' as libc::c_char,
+        '\0' as libc::c_char,
     ];
-    libc::fputs(((buf.as_mut_ptr()).cast_const()), (c_stdout()));
-    libc::fputc((('|' as libc::c_char) as i32), (c_stdout()));
-    libc::puts(((buf.as_mut_ptr()).cast_const()));
+    libc::fputs((buf.as_mut_ptr()).cast_const(), c_stdout());
+    libc::fputc(('|' as libc::c_char) as i32, c_stdout());
+    libc::puts((buf.as_mut_ptr()).cast_const());
     let mut s: Vec<libc::c_char> = {
         let mut __tmp_0 = { (buf.as_mut_ptr()).cast_const() };
         std::slice::from_raw_parts(
-            (__tmp_0),
+            __tmp_0,
             (0..).take_while(|&i| *(__tmp_0).add(i) != 0).count() + 1,
         )
         .to_vec()
     };
     let _dtor_s = DestroyGuard::new(&raw mut s);
-    libc::printf(c"%zu\n".as_ptr() as *const libc::c_char, ((s).len() - 1));
+    libc::printf(c"%zu\n".as_ptr() as *const libc::c_char, (s).len() - 1);
     libc::printf(
         c"%zu %zu\n".as_ptr() as *const libc::c_char,
-        (libc::strlen(((buf.as_mut_ptr()).cast_const()))),
-        ({
+        libc::strlen((buf.as_mut_ptr()).cast_const()),
+        {
             let mut __tmp_1 = { (buf.as_mut_ptr()).cast_const() };
             match (s).iter().rposition(|&c| {
-                ::std::ffi::CStr::from_ptr((__tmp_1))
+                ::std::ffi::CStr::from_ptr(__tmp_1)
                     .to_bytes()
                     .contains(&(c as u8))
             }) {
                 Some(idx) => idx,
                 None => usize::MAX,
             }
-        }),
+        },
     );
     let mut lit: *const libc::c_char = (&[
-        (120 as libc::c_char),
-        (121 as libc::c_char),
-        (0 as libc::c_char),
-        (122 as libc::c_char),
-        (119 as libc::c_char),
-        (0 as libc::c_char),
+        120 as libc::c_char,
+        121 as libc::c_char,
+        0 as libc::c_char,
+        122 as libc::c_char,
+        119 as libc::c_char,
+        0 as libc::c_char,
     ])
         .as_ptr();
     let mut t: Vec<libc::c_char> =
-        std::slice::from_raw_parts((lit), (0..).take_while(|&i| *(lit).add(i) != 0).count() + 1)
+        std::slice::from_raw_parts(lit, (0..).take_while(|&i| *(lit).add(i) != 0).count() + 1)
             .to_vec();
     let _dtor_t = DestroyGuard::new(&raw mut t);
-    libc::printf(c"%zu\n".as_ptr() as *const libc::c_char, ((t).len() - 1));
+    libc::printf(c"%zu\n".as_ptr() as *const libc::c_char, (t).len() - 1);
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

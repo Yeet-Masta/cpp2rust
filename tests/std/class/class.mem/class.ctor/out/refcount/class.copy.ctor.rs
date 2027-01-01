@@ -42,35 +42,35 @@ pub fn pass_0(
     };
 }
 pub fn test_1() {
-    let mut result: p11_defaulted_move_constructor_is_trivial_MoveOnly = ({
+    let mut result: p11_defaulted_move_constructor_is_trivial_MoveOnly = {
         pass_0({
             let __v: Value<p11_defaulted_move_constructor_is_trivial_MoveOnly> =
                 Rc::new(RefCell::new(ZeroInitialization::zero_init()));
             p11_defaulted_move_constructor_is_trivial_MoveOnly::constructor_1(__v.as_pointer(), 7);
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         })
-    });
-    assert!((result.value == 7));
+    };
+    assert!(result.value == 7);
 }
 pub fn read_by_value_2(it: ParameterObject<RandomAccessIterator<i32>>) -> i32 {
     let it = it.as_pointer();
-    return ((Indirection::indirection(((it).clone()).bind_lvalue_const()))
+    return (Indirection::indirection(((it).clone()).bind_lvalue_const()))
         .as_pointer()
-        .read());
+        .read();
 }
 pub fn test_3() {
     temporary!(__tmp_0: Value<Box<[ i32 ]> > = Rc::new(RefCell::new((0..3).map(|_| ZeroInitialization::zero_init()).collect())));
     let source: Value<CxxInitializerList<i32>> = Rc::new(RefCell::new(CxxInitializerList::new(
-        (temporary!(__tmp_0 = Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 3,])))).decay()),
+        temporary!(__tmp_0 = Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 3,])))).decay(),
         3,
     )));
     let moved: Value<CxxInitializerList<i32>> = Rc::new(RefCell::new((*source.borrow()).clone()));
-    assert!(({ ((*moved.borrow()).size() == 3_usize) }));
-    assert!(({ ((*source.borrow()).size() == 3_usize) }));
-    object!(mut values, (CxxVector<i32>), |values| CxxVector::construct(
-        (values),
+    assert!({ (*moved.borrow()).size() == 3_usize });
+    assert!({ (*source.borrow()).size() == 3_usize });
+    object!(mut values, CxxVector<i32>, |values| CxxVector::construct(
+        values,
         (((Rc::new(RefCell::new(CxxInitializerList::new(
-            ((Rc::new(RefCell::new(Box::<[_]>::from([7, 8,])))).decay()),
+            (Rc::new(RefCell::new(Box::<[_]>::from([7, 8,])))).decay(),
             2
         ))))
         .as_pointer())
@@ -80,38 +80,38 @@ pub fn test_3() {
     {
         temporary!(__tmp_1: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
-            (({
+            ({
                 temporary!(
                     __tmp_1,
                     Constructor::construct(
-                        (__tmp_1.as_pointer()),
+                        __tmp_1.as_pointer(),
                         ((it.as_pointer()).bind_rvalue(),)
                     )
                 );
                 read_by_value_2(ParameterObject::bind(__tmp_1.as_pointer()))
-            }) == 7)
+            }) == 7
         )
     };
     assert!(
-        (((Indirection::indirection((it.as_pointer()).bind_lvalue_const()))
+        ((Indirection::indirection((it.as_pointer()).bind_lvalue_const()))
             .as_pointer()
             .read())
-            == 7)
+            == 7
     );
-    object!(moved_it, (RandomAccessIterator<i32>), |moved_it| {
-        Constructor::construct((moved_it.clone()), ((it.as_pointer()).bind_rvalue(),))
+    object!(moved_it, RandomAccessIterator<i32>, |moved_it| {
+        Constructor::construct(moved_it.clone(), ((it.as_pointer()).bind_rvalue(),))
     });
     assert!(
-        (((Indirection::indirection((moved_it.as_pointer()).bind_lvalue_const()))
+        ((Indirection::indirection((moved_it.as_pointer()).bind_lvalue_const()))
             .as_pointer()
             .read())
-            == 7)
+            == 7
     );
     assert!(
-        (((Indirection::indirection((it.as_pointer()).bind_lvalue_const()))
+        ((Indirection::indirection((it.as_pointer()).bind_lvalue_const()))
             .as_pointer()
             .read())
-            == 7)
+            == 7
     );
 }
 libcc2rs::shared_static!(
@@ -135,7 +135,7 @@ impl p14_array_member_copied_elementwise_S {
         other: LvalueRef<Const<p14_array_member_copied_elementwise_S>>,
     ) {
         let other = other.const_cast();
-        field!(this, value).write((field!(other, value).read() + 100));
+        field!(this, value).write(field!(other, value).read() + 100);
         (*copies_4.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
@@ -249,7 +249,7 @@ pub fn pass_through_5(
 pub fn test_6() {
     object!(
         source,
-        (p14_array_member_copied_elementwise_WithArray),
+        p14_array_member_copied_elementwise_WithArray,
         |source| {
             {
                 p14_array_member_copied_elementwise_S::constructor_1(
@@ -269,12 +269,12 @@ pub fn test_6() {
             source.as_pointer()
         ))
     );
-    assert!((field!(array_elem!(copy.as_pointer(), items, 0), value).read() == 101));
-    assert!((field!(array_elem!(copy.as_pointer(), items, 1), value).read() == 102));
-    assert!((field!(array_elem!(source.as_pointer(), items, 0), value).read() == 1));
+    assert!(field!(array_elem!(copy.as_pointer(), items, 0), value).read() == 101);
+    assert!(field!(array_elem!(copy.as_pointer(), items, 1), value).read() == 102);
+    assert!(field!(array_elem!(source.as_pointer(), items, 0), value).read() == 1);
     object!(
         grid_source,
-        (p14_array_member_copied_elementwise_WithGrid),
+        p14_array_member_copied_elementwise_WithGrid,
         |grid_source| {
             {
                 {
@@ -322,12 +322,12 @@ pub fn test_6() {
             grid_source.as_pointer()
         ))
     );
-    assert!(({ (*grid_copy.borrow()).grid[(0) as usize][(1) as usize].value } == 104));
-    assert!(({ (*grid_copy.borrow()).grid[(1) as usize][(0) as usize].value } == 105));
+    assert!({ (*grid_copy.borrow()).grid[(0) as usize][(1) as usize].value } == 104);
+    assert!({ (*grid_copy.borrow()).grid[(1) as usize][(0) as usize].value } == 105);
     {
         temporary!(__tmp_8: Value<p14_array_member_copied_elementwise_WithArray > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
-            (field!(
+            field!(
                 array_elem!(
                     temporary!(
                         __tmp_8,
@@ -342,19 +342,25 @@ pub fn test_6() {
                 value
             )
             .read()
-                == 102)
+                == 102
         )
     };
-    assert!((copies_4.with(|rc| *rc.borrow()) == 8));
+    assert!(copies_4.with(|rc| *rc.borrow()) == 8);
 }
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    ({ test_1() });
-    ({ test_3() });
-    ({ test_6() });
+    {
+        test_1()
+    };
+    {
+        test_3()
+    };
+    {
+        test_6()
+    };
     return 0;
 }
 pub fn __cpp2rust_init_globals() {

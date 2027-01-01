@@ -236,7 +236,7 @@ fn main_0() -> i32 {
     let mut vec_: i32 = 0;
     let mut l: loop_ = loop_ { t: type_ { v: 3 } };
     let mut t: type_ = l.t;
-    return ({
+    return {
         foo_0(
             0,
             0,
@@ -276,8 +276,8 @@ fn main_0() -> i32 {
             0,
             0,
             0,
-            (t.v - 3),
+            t.v - 3,
         )
-    });
+    };
 }
 pub fn __cpp2rust_init_globals() {}

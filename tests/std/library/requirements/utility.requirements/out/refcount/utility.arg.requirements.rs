@@ -48,12 +48,12 @@ impl std_less_table29_member_operator_Version_ {
         let this = this.const_cast();
         let a = a.const_cast();
         let b = b.const_cast();
-        return ({
+        return {
             table29_member_operator_Version::operator_lt(
                 LvalueRef::bind((a).clone()),
                 LvalueRef::bind((b).clone()),
             )
-        });
+        };
     }
 }
 #[derive(TypeTraits)]
@@ -79,7 +79,7 @@ pub fn __cpp2rust_new_node_0(
     {
         return {
             let __p = Ptr::alloc(<std___cpp2rust_tree_node_std_pair_const_table29_member_operator_Version__int__  as ZeroInitialization>::zero_init());
-            std___cpp2rust_tree_node_std_pair_const_table29_member_operator_Version__int__::constructor_2_1(__p.clone(), { (*args_1.upgrade().deref())  }, LvalueRef::bind((args_2 ).clone() )) ;
+            std___cpp2rust_tree_node_std_pair_const_table29_member_operator_Version__int__::constructor_2_1(__p.clone(), {  *args_1.upgrade().deref()   }, LvalueRef::bind((args_2 ).clone() )) ;
             __p
         };
     }
@@ -216,10 +216,10 @@ field!(other, __allocator_) .write( (allocator ).clone() ) ;
 } }
 impl MoveAssignable for std___cpp2rust_node_handle_std___cpp2rust_tree_node_std_pair_const_table29_member_operator_Version__int____std_pair_const_table29_member_operator_Version__int___std_allocator_std_pair_const_table29_member_operator_Version__int___ { fn move_assign ( this: LvalueRef<Self> , other: RvalueRef<std___cpp2rust_node_handle_std___cpp2rust_tree_node_std_pair_const_table29_member_operator_Version__int____std_pair_const_table29_member_operator_Version__int___std_allocator_std_pair_const_table29_member_operator_Version__int___ >, ) -> LvalueRef<std___cpp2rust_node_handle_std___cpp2rust_tree_node_std_pair_const_table29_member_operator_Version__int____std_pair_const_table29_member_operator_Version__int___std_allocator_std_pair_const_table29_member_operator_Version__int___ > { let this = this.as_pointer(); let other = other.as_pointer(); object!(taken, std___cpp2rust_node_handle_std___cpp2rust_tree_node_std_pair_const_table29_member_operator_Version__int____std_pair_const_table29_member_operator_Version__int___std_allocator_std_pair_const_table29_member_operator_Version__int___::constructor_3(RvalueRef::bind((other ).clone() ))); ;
 ;
-( { std___cpp2rust_node_handle_std___cpp2rust_tree_node_std_pair_const_table29_member_operator_Version__int____std_pair_const_table29_member_operator_Version__int___std_allocator_std_pair_const_table29_member_operator_Version__int___::swap ( LvalueRef::bind(this.clone()) , LvalueRef ::bind ( taken .as_pointer() ) , ) } ) ;
+  { std___cpp2rust_node_handle_std___cpp2rust_tree_node_std_pair_const_table29_member_operator_Version__int____std_pair_const_table29_member_operator_Version__int___std_allocator_std_pair_const_table29_member_operator_Version__int___::swap ( LvalueRef::bind(this.clone()) , LvalueRef ::bind ( taken .as_pointer() ) , ) }   ;
 return LvalueRef ::bind ( (this ).clone() ) ;
 } }
-impl Destructible for std___cpp2rust_node_handle_std___cpp2rust_tree_node_std_pair_const_table29_member_operator_Version__int____std_pair_const_table29_member_operator_Version__int___std_allocator_std_pair_const_table29_member_operator_Version__int___ { fn destroy ( this: LvalueRef<Self> , ) { let this = this.as_pointer(); if ! ( ( field!(this , __node_).cloned() ).is_null() ) { ( { __cpp2rust_delete_3 ( LvalueRef ::bind ( field!(this , __allocator_).cloned() ) , field!(this , __node_).cloned() , ) } ) ;
+impl Destructible for std___cpp2rust_node_handle_std___cpp2rust_tree_node_std_pair_const_table29_member_operator_Version__int____std_pair_const_table29_member_operator_Version__int___std_allocator_std_pair_const_table29_member_operator_Version__int___ { fn destroy ( this: LvalueRef<Self> , ) { let this = this.as_pointer(); if ! ( ( field!(this , __node_).cloned() ).is_null() ) {   { __cpp2rust_delete_3 ( LvalueRef ::bind ( field!(this , __allocator_).cloned() ) , field!(this , __node_).cloned() , ) }   ;
 } { let __p = field!(this , __allocator_).cloned() ;
 if !__p.is_null() { Destructible::destroy(ReferenceBinding::bind_lvalue(__p.clone())); __p.delete(); } } ;
 } }
@@ -276,7 +276,7 @@ impl std___cpp2rust_tree_node_std_pair_const_table29_member_operator_Version__in
         let args = args.const_cast();
         field!(this, __base).write(<std___cpp2rust_tree_link>::default());
         Constructor::construct(
-            (field_ptr!(this, value)),
+            field_ptr!(this, value),
             (((args).clone()).bind_lvalue_const(),),
         );
     }
@@ -288,7 +288,7 @@ impl std___cpp2rust_tree_node_std_pair_const_table29_member_operator_Version__in
     ) {
         let args = args.as_pointer();
         field!(this, __base).write(<std___cpp2rust_tree_link>::default());
-        Constructor::construct((field_ptr!(this, value)), (((args).clone()).bind_rvalue(),));
+        Constructor::construct(field_ptr!(this, value), (((args).clone()).bind_rvalue(),));
     }
 }
 impl std___cpp2rust_tree_node_std_pair_const_table29_member_operator_Version__int__ {
@@ -301,7 +301,7 @@ impl std___cpp2rust_tree_node_std_pair_const_table29_member_operator_Version__in
         field!(this, __base).write(<std___cpp2rust_tree_link>::default());
         {
             ((field_ptr!(this, value)).with(|__p| __p.0.as_pointer()))
-                .write((*key.upgrade().deref()));
+                .write(*key.upgrade().deref());
             ((field_ptr!(this, value)).with(|__p| __p.1.as_pointer())).write(0_i32);
         };
     }
@@ -330,11 +330,11 @@ pub fn __cpp2rust_tree_next_9(
         return (link).clone();
     }
     let mut parent: Ptr<std___cpp2rust_tree_link> = field!(link, parent).cloned();
-    'loop_: while ({ (link).clone() } == { field!(parent, right).cloned() }) {
+    'loop_: while { (link).clone() } == { field!(parent, right).cloned() } {
         link = (parent).clone();
         parent = field!(parent, parent).cloned();
     }
-    return if ({ field!(link, right).cloned() } != { (parent).clone() }) {
+    return if { field!(link, right).cloned() } != { (parent).clone() } {
         (parent).clone()
     } else {
         (link).clone()
@@ -357,7 +357,7 @@ pub fn __cpp2rust_tree_previous_10(
         return (link).clone();
     }
     let mut parent: Ptr<std___cpp2rust_tree_link> = field!(link, parent).cloned();
-    'loop_: while ({ (link).clone() } == { field!(parent, left).cloned() }) {
+    'loop_: while { (link).clone() } == { field!(parent, left).cloned() } {
         link = (parent).clone();
         parent = field!(parent, parent).cloned();
     }
@@ -369,9 +369,9 @@ pub fn __cpp2rust_tree_replace_11(
     mut to: Ptr<std___cpp2rust_tree_link>,
 ) {
     let mut parent: Ptr<std___cpp2rust_tree_link> = field!(from, parent).cloned();
-    if ({ (parent).clone() } == { (header).clone() }) {
+    if { (parent).clone() } == { (header).clone() } {
         field!(header, parent).write((to).clone());
-    } else if ({ (from).clone() } == { field!(parent, left).cloned() }) {
+    } else if { (from).clone() } == { field!(parent, left).cloned() } {
         field!(parent, left).write((to).clone());
     } else {
         field!(parent, right).write((to).clone());
@@ -416,18 +416,18 @@ pub fn __cpp2rust_tree_insert_14(
     field!(link, left).write(Ptr::<std___cpp2rust_tree_link>::null());
     field!(link, right).write(Ptr::<std___cpp2rust_tree_link>::null());
     field!(link, red).write(true);
-    if ({ (parent).clone() } == { (header).clone() }) {
+    if { (parent).clone() } == { (header).clone() } {
         field!(header, parent).write((link).clone());
         field!(header, left).write((link).clone());
         field!(header, right).write((link).clone());
     } else if left {
         field!(parent, left).write((link).clone());
-        if ({ (parent).clone() } == { field!(header, left).cloned() }) {
+        if { (parent).clone() } == { field!(header, left).cloned() } {
             field!(header, left).write((link).clone());
         }
     } else {
         field!(parent, right).write((link).clone());
-        if ({ (parent).clone() } == { field!(header, right).cloned() }) {
+        if { (parent).clone() } == { field!(header, right).cloned() } {
             field!(header, right).write((link).clone());
         }
     }
@@ -436,8 +436,7 @@ pub fn __cpp2rust_tree_insert_14(
     {
         parent = field!(link, parent).cloned();
         let mut grandparent: Ptr<std___cpp2rust_tree_link> = field!(parent, parent).cloned();
-        let mut parent_left: bool =
-            ({ (parent).clone() } == { field!(grandparent, left).cloned() });
+        let mut parent_left: bool = { (parent).clone() } == { field!(grandparent, left).cloned() };
         let mut uncle: Ptr<std___cpp2rust_tree_link> = if parent_left {
             field!(grandparent, right).cloned()
         } else {
@@ -451,23 +450,31 @@ pub fn __cpp2rust_tree_insert_14(
             continue 'loop_;
         }
         if parent_left {
-            if ({ (link).clone() } == { field!(parent, right).cloned() }) {
-                ({ __cpp2rust_tree_rotate_left_12((header).clone(), (parent).clone()) });
+            if { (link).clone() } == { field!(parent, right).cloned() } {
+                {
+                    __cpp2rust_tree_rotate_left_12((header).clone(), (parent).clone())
+                };
                 link = (parent).clone();
                 parent = field!(link, parent).cloned();
             }
             field!(parent, red).write(false);
             field!(grandparent, red).write(true);
-            ({ __cpp2rust_tree_rotate_right_13((header).clone(), (grandparent).clone()) });
+            {
+                __cpp2rust_tree_rotate_right_13((header).clone(), (grandparent).clone())
+            };
         } else {
-            if ({ (link).clone() } == { field!(parent, left).cloned() }) {
-                ({ __cpp2rust_tree_rotate_right_13((header).clone(), (parent).clone()) });
+            if { (link).clone() } == { field!(parent, left).cloned() } {
+                {
+                    __cpp2rust_tree_rotate_right_13((header).clone(), (parent).clone())
+                };
                 link = (parent).clone();
                 parent = field!(link, parent).cloned();
             }
             field!(parent, red).write(false);
             field!(grandparent, red).write(true);
-            ({ __cpp2rust_tree_rotate_left_12((header).clone(), (grandparent).clone()) });
+            {
+                __cpp2rust_tree_rotate_left_12((header).clone(), (grandparent).clone())
+            };
         }
     }
     field!(field!(header, parent).cloned(), red).write(false);
@@ -500,7 +507,7 @@ impl std___cpp2rust_tree_iterator_std_pair_const_table29_member_operator_Version
         this: LvalueRef<Const<Self>>,
     ) -> Ptr<(Value<table29_member_operator_Version>, Value<i32>)> {
         let this = this.const_cast();
-        return ( field_ptr!((field!(this , __link_).cloned() ).map_non_null(|__p| __p.derived_ptr::<std___cpp2rust_tree_node_std_pair_const_table29_member_operator_Version__int__>(offset_of_field!(std___cpp2rust_tree_node_std_pair_const_table29_member_operator_Version__int__, __base))) , value) ) ;
+        return   field_ptr!((field!(this , __link_).cloned() ).map_non_null(|__p| __p.derived_ptr::<std___cpp2rust_tree_node_std_pair_const_table29_member_operator_Version__int__>(offset_of_field!(std___cpp2rust_tree_node_std_pair_const_table29_member_operator_Version__int__, __base))) , value)   ;
     }
     pub fn operator_inc_6(
         this: LvalueRef<Self>,
@@ -508,7 +515,7 @@ impl std___cpp2rust_tree_iterator_std_pair_const_table29_member_operator_Version
         std___cpp2rust_tree_iterator_std_pair_const_table29_member_operator_Version__int___false_,
     > {
         let this = this.as_pointer();
-        let __rhs = ({ __cpp2rust_tree_next_9(field!(this, __link_).cloned()) });
+        let __rhs = { __cpp2rust_tree_next_9(field!(this, __link_).cloned()) };
         field!(this, __link_).write(__rhs);
         return LvalueRef::bind((this).clone());
     }
@@ -518,8 +525,8 @@ impl std___cpp2rust_tree_iterator_std_pair_const_table29_member_operator_Version
     ) -> std___cpp2rust_tree_iterator_std_pair_const_table29_member_operator_Version__int___false_
     {
         let this = this.as_pointer();
-        let mut old : std___cpp2rust_tree_iterator_std_pair_const_table29_member_operator_Version__int___false_ = (( * this .upgrade().deref() ) ).clone() ;
-        let __rhs = ({ __cpp2rust_tree_next_9(field!(this, __link_).cloned()) });
+        let mut old : std___cpp2rust_tree_iterator_std_pair_const_table29_member_operator_Version__int___false_ = (  * this .upgrade().deref()   ).clone() ;
+        let __rhs = { __cpp2rust_tree_next_9(field!(this, __link_).cloned()) };
         field!(this, __link_).write(__rhs);
         return old;
     }
@@ -578,7 +585,7 @@ pub fn operator_eq_15(
 ) -> bool {
     let a = a.const_cast();
     let b = b.const_cast();
-    return ({ field!(a, __link_).cloned() } == { field!(b, __link_).cloned() });
+    return { field!(a, __link_).cloned() } == { field!(b, __link_).cloned() };
 }
 #[derive(TypeTraits)]
 #[is_copy_constructible]
@@ -598,36 +605,36 @@ pub struct std___cpp2rust_tree_table29_member_operator_Version__std_pair_const_t
     #[byte_size(1)]
     allocator_: CxxAllocator<(Value<table29_member_operator_Version>, Value<i32>)>,
 }
-impl std___cpp2rust_tree_table29_member_operator_Version__std_pair_const_table29_member_operator_Version__int___std___cpp2rust_key_of_map_table29_member_operator_Version__int___std_less_table29_member_operator_Version___std_allocator_std_pair_const_table29_member_operator_Version__int____true_ { pub  fn constructor_1(this: Ptr<Self>, ) { field!(this, header_).write(Ptr::alloc( <std___cpp2rust_tree_link >::default() ) ); field!(this, size_).write(0_usize ); field!(this, compare_).write(<std_less_table29_member_operator_Version_ >::default() ); field!(this, allocator_).write(CxxAllocator::zero_init() ); ( { std___cpp2rust_tree_table29_member_operator_Version__std_pair_const_table29_member_operator_Version__int___std___cpp2rust_key_of_map_table29_member_operator_Version__int___std_less_table29_member_operator_Version___std_allocator_std_pair_const_table29_member_operator_Version__int____true_::__reset ( LvalueRef::bind(this.clone()) , ) } ) ;
-} pub  fn constructor_10(this: Ptr<Self>, other: LvalueRef<Const<std___cpp2rust_tree_table29_member_operator_Version__std_pair_const_table29_member_operator_Version__int___std___cpp2rust_key_of_map_table29_member_operator_Version__int___std_less_table29_member_operator_Version___std_allocator_std_pair_const_table29_member_operator_Version__int____true_ >>, ) { let other = other.const_cast(); field!(this, header_).write(Ptr::alloc( <std___cpp2rust_tree_link >::default() ) ); field!(this, size_).write(0_usize ); field!(this, compare_).write(field!(other, compare_).read() ); ( { __cpp2rust_copied_4 ( field_ptr!(this, allocator_) , LvalueRef ::bind ( field_ptr!(other , allocator_) ) , ) } ) ;
-( { std___cpp2rust_tree_table29_member_operator_Version__std_pair_const_table29_member_operator_Version__int___std___cpp2rust_key_of_map_table29_member_operator_Version__int___std_less_table29_member_operator_Version___std_allocator_std_pair_const_table29_member_operator_Version__int____true_::__reset ( LvalueRef::bind(this.clone()) , ) } ) ;
-( { std___cpp2rust_tree_table29_member_operator_Version__std_pair_const_table29_member_operator_Version__int___std___cpp2rust_key_of_map_table29_member_operator_Version__int___std_less_table29_member_operator_Version___std_allocator_std_pair_const_table29_member_operator_Version__int____true_::__copy_from ( LvalueRef::bind(this.clone()) , LvalueRef ::bind ( (other ).clone() ) , ) } ) ;
+impl std___cpp2rust_tree_table29_member_operator_Version__std_pair_const_table29_member_operator_Version__int___std___cpp2rust_key_of_map_table29_member_operator_Version__int___std_less_table29_member_operator_Version___std_allocator_std_pair_const_table29_member_operator_Version__int____true_ { pub  fn constructor_1(this: Ptr<Self>, ) { field!(this, header_).write(Ptr::alloc( <std___cpp2rust_tree_link >::default() ) ); field!(this, size_).write(0_usize ); field!(this, compare_).write(<std_less_table29_member_operator_Version_ >::default() ); field!(this, allocator_).write(CxxAllocator::zero_init() );   { std___cpp2rust_tree_table29_member_operator_Version__std_pair_const_table29_member_operator_Version__int___std___cpp2rust_key_of_map_table29_member_operator_Version__int___std_less_table29_member_operator_Version___std_allocator_std_pair_const_table29_member_operator_Version__int____true_::__reset ( LvalueRef::bind(this.clone()) , ) }   ;
+} pub  fn constructor_10(this: Ptr<Self>, other: LvalueRef<Const<std___cpp2rust_tree_table29_member_operator_Version__std_pair_const_table29_member_operator_Version__int___std___cpp2rust_key_of_map_table29_member_operator_Version__int___std_less_table29_member_operator_Version___std_allocator_std_pair_const_table29_member_operator_Version__int____true_ >>, ) { let other = other.const_cast(); field!(this, header_).write(Ptr::alloc( <std___cpp2rust_tree_link >::default() ) ); field!(this, size_).write(0_usize ); field!(this, compare_).write(field!(other, compare_).read() );   { __cpp2rust_copied_4 ( field_ptr!(this, allocator_) , LvalueRef ::bind ( field_ptr!(other , allocator_) ) , ) }   ;
+  { std___cpp2rust_tree_table29_member_operator_Version__std_pair_const_table29_member_operator_Version__int___std___cpp2rust_key_of_map_table29_member_operator_Version__int___std_less_table29_member_operator_Version___std_allocator_std_pair_const_table29_member_operator_Version__int____true_::__reset ( LvalueRef::bind(this.clone()) , ) }   ;
+  { std___cpp2rust_tree_table29_member_operator_Version__std_pair_const_table29_member_operator_Version__int___std___cpp2rust_key_of_map_table29_member_operator_Version__int___std_less_table29_member_operator_Version___std_allocator_std_pair_const_table29_member_operator_Version__int____true_::__copy_from ( LvalueRef::bind(this.clone()) , LvalueRef ::bind ( (other ).clone() ) , ) }   ;
 } pub  fn constructor_12(this: Ptr<Self>, other: RvalueRef<std___cpp2rust_tree_table29_member_operator_Version__std_pair_const_table29_member_operator_Version__int___std___cpp2rust_key_of_map_table29_member_operator_Version__int___std_less_table29_member_operator_Version___std_allocator_std_pair_const_table29_member_operator_Version__int____true_ >, ) { let other = other.as_pointer(); field!(this, header_).write(field!(other, header_).cloned() ); field!(this, size_).write(field!(other, size_).read() ); field!(this, compare_).write(field!(other, compare_).read() ); field!(this, allocator_).write(Default::default() ); let __rhs = Ptr::alloc( <std___cpp2rust_tree_link >::default() ) ;
 field!(other, header_) .write( __rhs ) ;
-( { std___cpp2rust_tree_table29_member_operator_Version__std_pair_const_table29_member_operator_Version__int___std___cpp2rust_key_of_map_table29_member_operator_Version__int___std_less_table29_member_operator_Version___std_allocator_std_pair_const_table29_member_operator_Version__int____true_::__reset ( LvalueRef::bind((other ).clone()) , ) } ) ;
+  { std___cpp2rust_tree_table29_member_operator_Version__std_pair_const_table29_member_operator_Version__int___std___cpp2rust_key_of_map_table29_member_operator_Version__int___std_less_table29_member_operator_Version___std_allocator_std_pair_const_table29_member_operator_Version__int____true_::__reset ( LvalueRef::bind((other ).clone()) , ) }   ;
 } pub fn begin_18 ( this: LvalueRef<Self> , ) -> std___cpp2rust_tree_iterator_std_pair_const_table29_member_operator_Version__int___false_ { let this = this.as_pointer(); return { let __v: Value<std___cpp2rust_tree_iterator_std_pair_const_table29_member_operator_Version__int___false_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())); std___cpp2rust_tree_iterator_std_pair_const_table29_member_operator_Version__int___false_::constructor_2(__v.as_pointer(), field!(field!(this , header_).cloned() , left).cloned() ) ;
 Rc::try_unwrap(__v).ok().unwrap().into_inner() } ;
 } pub fn end_21 ( this: LvalueRef<Self> , ) -> std___cpp2rust_tree_iterator_std_pair_const_table29_member_operator_Version__int___false_ { let this = this.as_pointer(); return { let __v: Value<std___cpp2rust_tree_iterator_std_pair_const_table29_member_operator_Version__int___false_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())); std___cpp2rust_tree_iterator_std_pair_const_table29_member_operator_Version__int___false_::constructor_2(__v.as_pointer(), field!(this , header_).cloned() ) ;
 Rc::try_unwrap(__v).ok().unwrap().into_inner() } ;
 } pub fn size ( this: LvalueRef<Const<Self>> , ) -> usize { let this = this.const_cast(); return field!(this , size_).read() ;
-} pub fn clear ( this: LvalueRef<Self> , ) { let this = this.as_pointer(); ( { std___cpp2rust_tree_table29_member_operator_Version__std_pair_const_table29_member_operator_Version__int___std___cpp2rust_key_of_map_table29_member_operator_Version__int___std_less_table29_member_operator_Version___std_allocator_std_pair_const_table29_member_operator_Version__int____true_::__destroy ( LvalueRef::bind(this.clone()) , field!(field!(this , header_).cloned() , parent).cloned() , ) } ) ;
-( { std___cpp2rust_tree_table29_member_operator_Version__std_pair_const_table29_member_operator_Version__int___std___cpp2rust_key_of_map_table29_member_operator_Version__int___std_less_table29_member_operator_Version___std_allocator_std_pair_const_table29_member_operator_Version__int____true_::__reset ( LvalueRef::bind(this.clone()) , ) } ) ;
-} pub fn lower_bound_58 ( this: LvalueRef<Self> , key: LvalueRef<Const<table29_member_operator_Version >>, ) -> std___cpp2rust_tree_iterator_std_pair_const_table29_member_operator_Version__int___false_ { let this = this.as_pointer(); let key = key.const_cast(); return { let __v: Value<std___cpp2rust_tree_iterator_std_pair_const_table29_member_operator_Version__int___false_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())); std___cpp2rust_tree_iterator_std_pair_const_table29_member_operator_Version__int___false_::constructor_2(__v.as_pointer(), ( { std___cpp2rust_tree_table29_member_operator_Version__std_pair_const_table29_member_operator_Version__int___std___cpp2rust_key_of_map_table29_member_operator_Version__int___std_less_table29_member_operator_Version___std_allocator_std_pair_const_table29_member_operator_Version__int____true_::__lower_bound_79_struct_table29_member_operator_Version ( LvalueRef::bind(this.clone()) , LvalueRef ::bind ( (key ).clone() ) , ) } ) ) ;
+} pub fn clear ( this: LvalueRef<Self> , ) { let this = this.as_pointer();   { std___cpp2rust_tree_table29_member_operator_Version__std_pair_const_table29_member_operator_Version__int___std___cpp2rust_key_of_map_table29_member_operator_Version__int___std_less_table29_member_operator_Version___std_allocator_std_pair_const_table29_member_operator_Version__int____true_::__destroy ( LvalueRef::bind(this.clone()) , field!(field!(this , header_).cloned() , parent).cloned() , ) }   ;
+  { std___cpp2rust_tree_table29_member_operator_Version__std_pair_const_table29_member_operator_Version__int___std___cpp2rust_key_of_map_table29_member_operator_Version__int___std_less_table29_member_operator_Version___std_allocator_std_pair_const_table29_member_operator_Version__int____true_::__reset ( LvalueRef::bind(this.clone()) , ) }   ;
+} pub fn lower_bound_58 ( this: LvalueRef<Self> , key: LvalueRef<Const<table29_member_operator_Version >>, ) -> std___cpp2rust_tree_iterator_std_pair_const_table29_member_operator_Version__int___false_ { let this = this.as_pointer(); let key = key.const_cast(); return { let __v: Value<std___cpp2rust_tree_iterator_std_pair_const_table29_member_operator_Version__int___false_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())); std___cpp2rust_tree_iterator_std_pair_const_table29_member_operator_Version__int___false_::constructor_2(__v.as_pointer(),   { std___cpp2rust_tree_table29_member_operator_Version__std_pair_const_table29_member_operator_Version__int___std___cpp2rust_key_of_map_table29_member_operator_Version__int___std_less_table29_member_operator_Version___std_allocator_std_pair_const_table29_member_operator_Version__int____true_::__lower_bound_79_struct_table29_member_operator_Version ( LvalueRef::bind(this.clone()) , LvalueRef ::bind ( (key ).clone() ) , ) }   ) ;
 Rc::try_unwrap(__v).ok().unwrap().into_inner() } ;
-} fn __delete ( this: LvalueRef<Const<Self>> , mut node : Ptr< std___cpp2rust_tree_node_std_pair_const_table29_member_operator_Version__int__ > , ) { let this = this.const_cast(); ( { __cpp2rust_delete_3 ( LvalueRef ::bind ( field_ptr!(this , allocator_) ) , (node ).clone() , ) } ) ;
-} fn __take ( this: LvalueRef<Self> , other: LvalueRef<std___cpp2rust_tree_table29_member_operator_Version__std_pair_const_table29_member_operator_Version__int___std___cpp2rust_key_of_map_table29_member_operator_Version__int___std_less_table29_member_operator_Version___std_allocator_std_pair_const_table29_member_operator_Version__int____true_ >, ) { let this = this.as_pointer(); let other = other.as_pointer(); if ( { __cpp2rust_same_allocator_5 ( LvalueRef ::bind ( field_ptr!(this , allocator_) ) , LvalueRef ::bind ( field_ptr!(other , allocator_) ) , ) } ) { swap((field_ptr!(this , header_) ).bind_lvalue(), (field_ptr!(other , header_) ).bind_lvalue()) ;
+} fn __delete ( this: LvalueRef<Const<Self>> , mut node : Ptr< std___cpp2rust_tree_node_std_pair_const_table29_member_operator_Version__int__ > , ) { let this = this.const_cast();   { __cpp2rust_delete_3 ( LvalueRef ::bind ( field_ptr!(this , allocator_) ) , (node ).clone() , ) }   ;
+} fn __take ( this: LvalueRef<Self> , other: LvalueRef<std___cpp2rust_tree_table29_member_operator_Version__std_pair_const_table29_member_operator_Version__int___std___cpp2rust_key_of_map_table29_member_operator_Version__int___std_less_table29_member_operator_Version___std_allocator_std_pair_const_table29_member_operator_Version__int____true_ >, ) { let this = this.as_pointer(); let other = other.as_pointer(); if   { __cpp2rust_same_allocator_5 ( LvalueRef ::bind ( field_ptr!(this , allocator_) ) , LvalueRef ::bind ( field_ptr!(other , allocator_) ) , ) }   { swap((field_ptr!(this , header_) ).bind_lvalue(), (field_ptr!(other , header_) ).bind_lvalue()) ;
 swap(((field_ptr!(this , size_) ).reinterpret_cast::<u64 >()).bind_lvalue(), ((field_ptr!(other , size_) ).reinterpret_cast::<u64 >()).bind_lvalue()) ;
 ;
 return ;
 ;
-} { let position : Value<std___cpp2rust_tree_iterator_std_pair_const_table29_member_operator_Version__int___false_ > = Rc::new(RefCell::new(( { std___cpp2rust_tree_table29_member_operator_Version__std_pair_const_table29_member_operator_Version__int___std___cpp2rust_key_of_map_table29_member_operator_Version__int___std_less_table29_member_operator_Version___std_allocator_std_pair_const_table29_member_operator_Version__int____true_::begin_18 ( LvalueRef::bind((other ).clone()) , ) } ) )) ;
+} { let position : Value<std___cpp2rust_tree_iterator_std_pair_const_table29_member_operator_Version__int___false_ > = Rc::new(RefCell::new(  { std___cpp2rust_tree_table29_member_operator_Version__std_pair_const_table29_member_operator_Version__int___std___cpp2rust_key_of_map_table29_member_operator_Version__int___std_less_table29_member_operator_Version___std_allocator_std_pair_const_table29_member_operator_Version__int____true_::begin_18 ( LvalueRef::bind((other ).clone()) , ) }   )) ;
 ;
 ;
-'loop_: while { temporary!(__tmp_0: Value<std___cpp2rust_tree_iterator_std_pair_const_table29_member_operator_Version__int___false_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));! ( ( { temporary!(__tmp_0 = Rc::new(RefCell::new(( { std___cpp2rust_tree_table29_member_operator_Version__std_pair_const_table29_member_operator_Version__int___std___cpp2rust_key_of_map_table29_member_operator_Version__int___std_less_table29_member_operator_Version___std_allocator_std_pair_const_table29_member_operator_Version__int____true_::end_21 ( LvalueRef::bind((other ).clone()) , ) } ) ))); operator_eq_15 ( LvalueRef ::bind ( position .as_pointer() ) , LvalueRef ::bind ( __tmp_0.as_pointer() ) , ) } ) ) } { 'for_body: { { temporary!(__tmp_1: Value<std___cpp2rust_tree_iterator_std_pair_const_table29_member_operator_Version__int___false_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));( { std___cpp2rust_tree_table29_member_operator_Version__std_pair_const_table29_member_operator_Version__int___std___cpp2rust_key_of_map_table29_member_operator_Version__int___std_less_table29_member_operator_Version___std_allocator_std_pair_const_table29_member_operator_Version__int____true_::__insert_hint ( LvalueRef::bind(this.clone()) , { let __v: Value<std___cpp2rust_tree_iterator_std_pair_const_table29_member_operator_Version__int___true_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())); std___cpp2rust_tree_iterator_std_pair_const_table29_member_operator_Version__int___true_::constructor_3_1(__v.as_pointer(), LvalueRef::bind(temporary!(__tmp_1 = Rc::new(RefCell::new(( { std___cpp2rust_tree_table29_member_operator_Version__std_pair_const_table29_member_operator_Version__int___std___cpp2rust_key_of_map_table29_member_operator_Version__int___std_less_table29_member_operator_Version___std_allocator_std_pair_const_table29_member_operator_Version__int____true_::end_21 ( LvalueRef::bind(this.clone()) , ) } ) ))) )) ;
-Rc::try_unwrap(__v).ok().unwrap().into_inner() } , ( { std___cpp2rust_tree_table29_member_operator_Version__std_pair_const_table29_member_operator_Version__int___std___cpp2rust_key_of_map_table29_member_operator_Version__int___std_less_table29_member_operator_Version___std_allocator_std_pair_const_table29_member_operator_Version__int____true_::__new_75_struct_std_pair_const_struct_table29_member_operator_Version__int_ ( LvalueRef::bind(this.clone()) , RvalueRef ::bind ( (( { std___cpp2rust_tree_iterator_std_pair_const_table29_member_operator_Version__int___false_ :: operator_deref ( LvalueRef::bind(position .as_pointer() ) , ) } ) ).as_pointer() ) , ) } ) , ) } ) } ;
+'loop_: while { temporary!(__tmp_0: Value<std___cpp2rust_tree_iterator_std_pair_const_table29_member_operator_Version__int___false_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));! (   { temporary!(__tmp_0 = Rc::new(RefCell::new(  { std___cpp2rust_tree_table29_member_operator_Version__std_pair_const_table29_member_operator_Version__int___std___cpp2rust_key_of_map_table29_member_operator_Version__int___std_less_table29_member_operator_Version___std_allocator_std_pair_const_table29_member_operator_Version__int____true_::end_21 ( LvalueRef::bind((other ).clone()) , ) }   ))); operator_eq_15 ( LvalueRef ::bind ( position .as_pointer() ) , LvalueRef ::bind ( __tmp_0.as_pointer() ) , ) }   ) } { 'for_body: { { temporary!(__tmp_1: Value<std___cpp2rust_tree_iterator_std_pair_const_table29_member_operator_Version__int___false_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));  { std___cpp2rust_tree_table29_member_operator_Version__std_pair_const_table29_member_operator_Version__int___std___cpp2rust_key_of_map_table29_member_operator_Version__int___std_less_table29_member_operator_Version___std_allocator_std_pair_const_table29_member_operator_Version__int____true_::__insert_hint ( LvalueRef::bind(this.clone()) , { let __v: Value<std___cpp2rust_tree_iterator_std_pair_const_table29_member_operator_Version__int___true_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())); std___cpp2rust_tree_iterator_std_pair_const_table29_member_operator_Version__int___true_::constructor_3_1(__v.as_pointer(), LvalueRef::bind(temporary!(__tmp_1 = Rc::new(RefCell::new(  { std___cpp2rust_tree_table29_member_operator_Version__std_pair_const_table29_member_operator_Version__int___std___cpp2rust_key_of_map_table29_member_operator_Version__int___std_less_table29_member_operator_Version___std_allocator_std_pair_const_table29_member_operator_Version__int____true_::end_21 ( LvalueRef::bind(this.clone()) , ) }   ))) )) ;
+Rc::try_unwrap(__v).ok().unwrap().into_inner() } ,   { std___cpp2rust_tree_table29_member_operator_Version__std_pair_const_table29_member_operator_Version__int___std___cpp2rust_key_of_map_table29_member_operator_Version__int___std_less_table29_member_operator_Version___std_allocator_std_pair_const_table29_member_operator_Version__int____true_::__new_75_struct_std_pair_const_struct_table29_member_operator_Version__int_ ( LvalueRef::bind(this.clone()) , RvalueRef ::bind ( (  { std___cpp2rust_tree_iterator_std_pair_const_table29_member_operator_Version__int___false_ :: operator_deref ( LvalueRef::bind(position .as_pointer() ) , ) }   ).as_pointer() ) , ) }   , ) }   } ;
 } std___cpp2rust_tree_iterator_std_pair_const_table29_member_operator_Version__int___false_ :: operator_inc_6 ( LvalueRef::bind(position .as_pointer() ) , ) ;
 } } ( { std___cpp2rust_tree_table29_member_operator_Version__std_pair_const_table29_member_operator_Version__int___std___cpp2rust_key_of_map_table29_member_operator_Version__int___std_less_table29_member_operator_Version___std_allocator_std_pair_const_table29_member_operator_Version__int____true_::clear ( LvalueRef::bind((other ).clone()) , ) } ) ;
-} fn __key ( mut link : Ptr< std___cpp2rust_tree_link > , ) -> LvalueRef<Const<table29_member_operator_Version >> { return LvalueRef ::bind ( (( { std___cpp2rust_key_of_map_table29_member_operator_Version__int_::key ( LvalueRef ::bind ( field_ptr!((link ).map_non_null(|__p| __p.derived_ptr::<std___cpp2rust_tree_node_std_pair_const_table29_member_operator_Version__int__>(offset_of_field!(std___cpp2rust_tree_node_std_pair_const_table29_member_operator_Version__int__, __base))) , value) ) , ) } ) ).const_cast() ) ;
+} fn __key ( mut link : Ptr< std___cpp2rust_tree_link > , ) -> LvalueRef<Const<table29_member_operator_Version >> { return LvalueRef ::bind ( (  { std___cpp2rust_key_of_map_table29_member_operator_Version__int_::key ( LvalueRef ::bind ( field_ptr!((link ).map_non_null(|__p| __p.derived_ptr::<std___cpp2rust_tree_node_std_pair_const_table29_member_operator_Version__int__>(offset_of_field!(std___cpp2rust_tree_node_std_pair_const_table29_member_operator_Version__int__, __base))) , value) ) , ) }   ).const_cast() ) ;
 } fn __unique_parent ( this: LvalueRef<Const<Self>> , key: LvalueRef<Const<table29_member_operator_Version >>, ) -> Ptr< std___cpp2rust_tree_link > { let this = this.const_cast(); let key = key.const_cast(); let mut parent : Ptr< std___cpp2rust_tree_link > = field!(this , header_).cloned() ;
 ;
 ;
@@ -638,99 +645,99 @@ let mut left : bool = true ;
 ;
 ;
 'loop_: while ! ( ( link ).is_null() ) { parent = (link ).clone() ;
-left = ( { std_less_table29_member_operator_Version_ :: operator_call ( LvalueRef::bind(field_ptr!(this , compare_) ) , LvalueRef ::bind ( (key ).clone() ) , LvalueRef ::bind ( (( { std___cpp2rust_tree_table29_member_operator_Version__std_pair_const_table29_member_operator_Version__int___std___cpp2rust_key_of_map_table29_member_operator_Version__int___std_less_table29_member_operator_Version___std_allocator_std_pair_const_table29_member_operator_Version__int____true_::__key ( (link ).clone() , ) } ) ).const_cast() ) , ) } ) ;
+left =   { std_less_table29_member_operator_Version_ :: operator_call ( LvalueRef::bind(field_ptr!(this , compare_) ) , LvalueRef ::bind ( (key ).clone() ) , LvalueRef ::bind ( (  { std___cpp2rust_tree_table29_member_operator_Version__std_pair_const_table29_member_operator_Version__int___std___cpp2rust_key_of_map_table29_member_operator_Version__int___std_less_table29_member_operator_Version___std_allocator_std_pair_const_table29_member_operator_Version__int____true_::__key ( (link ).clone() , ) }   ).const_cast() ) , ) }   ;
 link = if left { field!(link , left).cloned() } else { field!(link , right).cloned() } ;
 } let mut previous : Ptr< std___cpp2rust_tree_link > = (parent ).clone() ;
 ;
 ;
-if left { if ({ (parent ).clone() } == { field!(field!(this , header_).cloned() , left).cloned()  }) { return (parent ).clone() ;
-} previous = ( { __cpp2rust_tree_previous_10 ( (parent ).clone() , ) } ) ;
-} return if ( { std_less_table29_member_operator_Version_ :: operator_call ( LvalueRef::bind(field_ptr!(this , compare_) ) , LvalueRef ::bind ( (( { std___cpp2rust_tree_table29_member_operator_Version__std_pair_const_table29_member_operator_Version__int___std___cpp2rust_key_of_map_table29_member_operator_Version__int___std_less_table29_member_operator_Version___std_allocator_std_pair_const_table29_member_operator_Version__int____true_::__key ( previous , ) } ) ).const_cast() ) , LvalueRef ::bind ( (key ).clone() ) , ) } ) { parent } else { Ptr::<std___cpp2rust_tree_link>::null() } ;
-} fn __attach ( this: LvalueRef<Self> , mut parent : Ptr< std___cpp2rust_tree_link > , mut node : Ptr< std___cpp2rust_tree_node_std_pair_const_table29_member_operator_Version__int__ > , ) -> std___cpp2rust_tree_iterator_std_pair_const_table29_member_operator_Version__int___false_ { let this = this.as_pointer(); let mut left : bool = ( ({ (parent ).clone() } == { field!(this , header_).cloned()  }) ) || ( ( { std_less_table29_member_operator_Version_ :: operator_call ( LvalueRef::bind(field_ptr!(this , compare_) ) , LvalueRef ::bind ( (( { std___cpp2rust_key_of_map_table29_member_operator_Version__int_::key ( LvalueRef ::bind ( field_ptr!(node , value) ) , ) } ) ).const_cast() ) , LvalueRef ::bind ( (( { std___cpp2rust_tree_table29_member_operator_Version__std_pair_const_table29_member_operator_Version__int___std___cpp2rust_key_of_map_table29_member_operator_Version__int___std_less_table29_member_operator_Version___std_allocator_std_pair_const_table29_member_operator_Version__int____true_::__key ( (parent ).clone() , ) } ) ).const_cast() ) , ) } ) ) ;
+if left { if  { (parent ).clone() } == { field!(field!(this , header_).cloned() , left).cloned()  }  { return (parent ).clone() ;
+} previous =   { __cpp2rust_tree_previous_10 ( (parent ).clone() , ) }   ;
+} return if   { std_less_table29_member_operator_Version_ :: operator_call ( LvalueRef::bind(field_ptr!(this , compare_) ) , LvalueRef ::bind ( (  { std___cpp2rust_tree_table29_member_operator_Version__std_pair_const_table29_member_operator_Version__int___std___cpp2rust_key_of_map_table29_member_operator_Version__int___std_less_table29_member_operator_Version___std_allocator_std_pair_const_table29_member_operator_Version__int____true_::__key ( previous , ) }   ).const_cast() ) , LvalueRef ::bind ( (key ).clone() ) , ) }   { parent } else { Ptr::<std___cpp2rust_tree_link>::null() } ;
+} fn __attach ( this: LvalueRef<Self> , mut parent : Ptr< std___cpp2rust_tree_link > , mut node : Ptr< std___cpp2rust_tree_node_std_pair_const_table29_member_operator_Version__int__ > , ) -> std___cpp2rust_tree_iterator_std_pair_const_table29_member_operator_Version__int___false_ { let this = this.as_pointer(); let mut left : bool = (  { (parent ).clone() } == { field!(this , header_).cloned()  }  ) || (   { std_less_table29_member_operator_Version_ :: operator_call ( LvalueRef::bind(field_ptr!(this , compare_) ) , LvalueRef ::bind ( (  { std___cpp2rust_key_of_map_table29_member_operator_Version__int_::key ( LvalueRef ::bind ( field_ptr!(node , value) ) , ) }   ).const_cast() ) , LvalueRef ::bind ( (  { std___cpp2rust_tree_table29_member_operator_Version__std_pair_const_table29_member_operator_Version__int___std___cpp2rust_key_of_map_table29_member_operator_Version__int___std_less_table29_member_operator_Version___std_allocator_std_pair_const_table29_member_operator_Version__int____true_::__key ( (parent ).clone() , ) }   ).const_cast() ) , ) }   ) ;
 ;
 ;
-( { __cpp2rust_tree_insert_14 ( field!(this , header_).cloned() , (parent ).clone() , left , (node ).map_non_null(|__p| field_ptr!(__p, __base)) , ) } ) ;
+  { __cpp2rust_tree_insert_14 ( field!(this , header_).cloned() , (parent ).clone() , left , (node ).map_non_null(|__p| field_ptr!(__p, __base)) , ) }   ;
 field!(this , size_) .with_mut(|__v| { __v. prefix_inc (); }) ;
 return { let __v: Value<std___cpp2rust_tree_iterator_std_pair_const_table29_member_operator_Version__int___false_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())); std___cpp2rust_tree_iterator_std_pair_const_table29_member_operator_Version__int___false_::constructor_2(__v.as_pointer(), (node ).map_non_null(|__p| field_ptr!(__p, __base)) ) ;
 Rc::try_unwrap(__v).ok().unwrap().into_inner() } ;
-} fn __insert_node ( this: LvalueRef<Self> , __return: Ptr< (Value<std___cpp2rust_tree_iterator_std_pair_const_table29_member_operator_Version__int___false_>, Value<bool>) > , mut node : Ptr< std___cpp2rust_tree_node_std_pair_const_table29_member_operator_Version__int__ > , ) { let this = this.as_pointer(); { let mut parent : Ptr< std___cpp2rust_tree_link > = ( { std___cpp2rust_tree_table29_member_operator_Version__std_pair_const_table29_member_operator_Version__int___std___cpp2rust_key_of_map_table29_member_operator_Version__int___std_less_table29_member_operator_Version___std_allocator_std_pair_const_table29_member_operator_Version__int____true_::__unique_parent ( LvalueRef::bind(this.clone()) , LvalueRef ::bind ( (( { std___cpp2rust_key_of_map_table29_member_operator_Version__int_::key ( LvalueRef ::bind ( field_ptr!(node , value) ) , ) } ) ).const_cast() ) , ) } ) ;
+} fn __insert_node ( this: LvalueRef<Self> , __return: Ptr< (Value<std___cpp2rust_tree_iterator_std_pair_const_table29_member_operator_Version__int___false_>, Value<bool>) > , mut node : Ptr< std___cpp2rust_tree_node_std_pair_const_table29_member_operator_Version__int__ > , ) { let this = this.as_pointer(); { let mut parent : Ptr< std___cpp2rust_tree_link > =   { std___cpp2rust_tree_table29_member_operator_Version__std_pair_const_table29_member_operator_Version__int___std___cpp2rust_key_of_map_table29_member_operator_Version__int___std_less_table29_member_operator_Version___std_allocator_std_pair_const_table29_member_operator_Version__int____true_::__unique_parent ( LvalueRef::bind(this.clone()) , LvalueRef ::bind ( (  { std___cpp2rust_key_of_map_table29_member_operator_Version__int_::key ( LvalueRef ::bind ( field_ptr!(node , value) ) , ) }   ).const_cast() ) , ) }   ;
 ;
 ;
-if ( parent ).is_null() { let mut position : std___cpp2rust_tree_iterator_std_pair_const_table29_member_operator_Version__int___false_ = ( { std___cpp2rust_tree_table29_member_operator_Version__std_pair_const_table29_member_operator_Version__int___std___cpp2rust_key_of_map_table29_member_operator_Version__int___std_less_table29_member_operator_Version___std_allocator_std_pair_const_table29_member_operator_Version__int____true_::lower_bound_58 ( LvalueRef::bind(this.clone()) , LvalueRef ::bind ( (( { std___cpp2rust_key_of_map_table29_member_operator_Version__int_::key ( LvalueRef ::bind ( field_ptr!(node , value) ) , ) } ) ).const_cast() ) , ) } ) ;
+if ( parent ).is_null() { let mut position : std___cpp2rust_tree_iterator_std_pair_const_table29_member_operator_Version__int___false_ =   { std___cpp2rust_tree_table29_member_operator_Version__std_pair_const_table29_member_operator_Version__int___std___cpp2rust_key_of_map_table29_member_operator_Version__int___std_less_table29_member_operator_Version___std_allocator_std_pair_const_table29_member_operator_Version__int____true_::lower_bound_58 ( LvalueRef::bind(this.clone()) , LvalueRef ::bind ( (  { std___cpp2rust_key_of_map_table29_member_operator_Version__int_::key ( LvalueRef ::bind ( field_ptr!(node , value) ) , ) }   ).const_cast() ) , ) }   ;
 ;
 ;
-( { std___cpp2rust_tree_table29_member_operator_Version__std_pair_const_table29_member_operator_Version__int___std___cpp2rust_key_of_map_table29_member_operator_Version__int___std_less_table29_member_operator_Version___std_allocator_std_pair_const_table29_member_operator_Version__int____true_::__delete ( LvalueRef::bind(this.clone()) , (node ).clone() , ) } ) ;
-__return .write ( (Rc::new(RefCell::new(((position ).clone()))), Rc::new(RefCell::new((false )))) ) ;
+  { std___cpp2rust_tree_table29_member_operator_Version__std_pair_const_table29_member_operator_Version__int___std___cpp2rust_key_of_map_table29_member_operator_Version__int___std_less_table29_member_operator_Version___std_allocator_std_pair_const_table29_member_operator_Version__int____true_::__delete ( LvalueRef::bind(this.clone()) , (node ).clone() , ) }   ;
+__return .write ( (Rc::new(RefCell::new( (position ).clone() )), Rc::new(RefCell::new( false  ))) ) ;
 return ;
 ;
-} __return .write ( (Rc::new(RefCell::new((( { std___cpp2rust_tree_table29_member_operator_Version__std_pair_const_table29_member_operator_Version__int___std___cpp2rust_key_of_map_table29_member_operator_Version__int___std_less_table29_member_operator_Version___std_allocator_std_pair_const_table29_member_operator_Version__int____true_::__attach ( LvalueRef::bind(this.clone()) , (parent ).clone() , (node ).clone() , ) } ) ))), Rc::new(RefCell::new((true )))) ) ;
+} __return .write ( (Rc::new(RefCell::new(   { std___cpp2rust_tree_table29_member_operator_Version__std_pair_const_table29_member_operator_Version__int___std___cpp2rust_key_of_map_table29_member_operator_Version__int___std_less_table29_member_operator_Version___std_allocator_std_pair_const_table29_member_operator_Version__int____true_::__attach ( LvalueRef::bind(this.clone()) , (parent ).clone() , (node ).clone() , ) }    )), Rc::new(RefCell::new( true  ))) ) ;
 return ;
 ;
-} panic!("ub: non-void function does not return a value") } fn __insert_hint ( this: LvalueRef<Self> , mut hint : std___cpp2rust_tree_iterator_std_pair_const_table29_member_operator_Version__int___true_ , mut node : Ptr< std___cpp2rust_tree_node_std_pair_const_table29_member_operator_Version__int__ > , ) -> std___cpp2rust_tree_iterator_std_pair_const_table29_member_operator_Version__int___false_ { let this = this.as_pointer(); { return { temporary!(__tmp_2: Value<(Value<std___cpp2rust_tree_iterator_std_pair_const_table29_member_operator_Version__int___false_>, Value<bool>) > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));((*((*temporary!(__tmp_2, ( { std___cpp2rust_tree_table29_member_operator_Version__std_pair_const_table29_member_operator_Version__int___std___cpp2rust_key_of_map_table29_member_operator_Version__int___std_less_table29_member_operator_Version___std_allocator_std_pair_const_table29_member_operator_Version__int____true_::__insert_node ( LvalueRef::bind(this.clone()) , __tmp_2.as_pointer() , node , ) } ) ) .upgrade().deref()) ).0.borrow()) ).clone() } ;
+} panic!("ub: non-void function does not return a value") } fn __insert_hint ( this: LvalueRef<Self> , mut hint : std___cpp2rust_tree_iterator_std_pair_const_table29_member_operator_Version__int___true_ , mut node : Ptr< std___cpp2rust_tree_node_std_pair_const_table29_member_operator_Version__int__ > , ) -> std___cpp2rust_tree_iterator_std_pair_const_table29_member_operator_Version__int___false_ { let this = this.as_pointer(); { return { temporary!(__tmp_2: Value<(Value<std___cpp2rust_tree_iterator_std_pair_const_table29_member_operator_Version__int___false_>, Value<bool>) > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));( *( *temporary!(__tmp_2,   { std___cpp2rust_tree_table29_member_operator_Version__std_pair_const_table29_member_operator_Version__int___std___cpp2rust_key_of_map_table29_member_operator_Version__int___std_less_table29_member_operator_Version___std_allocator_std_pair_const_table29_member_operator_Version__int____true_::__insert_node ( LvalueRef::bind(this.clone()) , __tmp_2.as_pointer() , node , ) }   ) .upgrade().deref()  ).0.borrow()  ).clone() } ;
 } panic!("ub: non-void function does not return a value") } fn __reset ( this: LvalueRef<Self> , ) { let this = this.as_pointer(); field!(field!(this , header_).cloned() , parent) .write( Ptr::<std___cpp2rust_tree_link>::null() ) ;
 field!(field!(this , header_).cloned() , left) .write( field!(this , header_).cloned() ) ;
 field!(field!(this , header_).cloned() , right) .write( field!(this , header_).cloned() ) ;
 field!(this , size_) .write( 0_usize ) ;
-} fn __destroy ( this: LvalueRef<Self> , mut link : Ptr< std___cpp2rust_tree_link > , ) { let this = this.as_pointer(); 'loop_: while ! ( ( link ).is_null() ) { ( { std___cpp2rust_tree_table29_member_operator_Version__std_pair_const_table29_member_operator_Version__int___std___cpp2rust_key_of_map_table29_member_operator_Version__int___std_less_table29_member_operator_Version___std_allocator_std_pair_const_table29_member_operator_Version__int____true_::__destroy ( LvalueRef::bind(this.clone()) , field!(link , right).cloned() , ) } ) ;
+} fn __destroy ( this: LvalueRef<Self> , mut link : Ptr< std___cpp2rust_tree_link > , ) { let this = this.as_pointer(); 'loop_: while ! ( ( link ).is_null() ) {   { std___cpp2rust_tree_table29_member_operator_Version__std_pair_const_table29_member_operator_Version__int___std___cpp2rust_key_of_map_table29_member_operator_Version__int___std_less_table29_member_operator_Version___std_allocator_std_pair_const_table29_member_operator_Version__int____true_::__destroy ( LvalueRef::bind(this.clone()) , field!(link , right).cloned() , ) }   ;
 let mut left : Ptr< std___cpp2rust_tree_link > = field!(link , left).cloned() ;
 ;
 ;
-( { std___cpp2rust_tree_table29_member_operator_Version__std_pair_const_table29_member_operator_Version__int___std___cpp2rust_key_of_map_table29_member_operator_Version__int___std_less_table29_member_operator_Version___std_allocator_std_pair_const_table29_member_operator_Version__int____true_::__delete ( LvalueRef::bind(this.clone()) , (link ).map_non_null(|__p| __p.derived_ptr::<std___cpp2rust_tree_node_std_pair_const_table29_member_operator_Version__int__>(offset_of_field!(std___cpp2rust_tree_node_std_pair_const_table29_member_operator_Version__int__, __base))) , ) } ) ;
+  { std___cpp2rust_tree_table29_member_operator_Version__std_pair_const_table29_member_operator_Version__int___std___cpp2rust_key_of_map_table29_member_operator_Version__int___std_less_table29_member_operator_Version___std_allocator_std_pair_const_table29_member_operator_Version__int____true_::__delete ( LvalueRef::bind(this.clone()) , (link ).map_non_null(|__p| __p.derived_ptr::<std___cpp2rust_tree_node_std_pair_const_table29_member_operator_Version__int__>(offset_of_field!(std___cpp2rust_tree_node_std_pair_const_table29_member_operator_Version__int__, __base))) , ) }   ;
 link = (left ).clone() ;
 } } fn __copy ( this: LvalueRef<Self> , mut from : Ptr< std___cpp2rust_tree_link > , mut parent : Ptr< std___cpp2rust_tree_link > , ) -> Ptr< std___cpp2rust_tree_link > { let this = this.as_pointer(); let mut top : Ptr< std___cpp2rust_tree_link > = Ptr::<std___cpp2rust_tree_link>::null() ;
 ;
 ;
-'loop_: while ! ( ( from ).is_null() ) { let mut link : Ptr< std___cpp2rust_tree_link > = (( { std___cpp2rust_tree_table29_member_operator_Version__std_pair_const_table29_member_operator_Version__int___std___cpp2rust_key_of_map_table29_member_operator_Version__int___std_less_table29_member_operator_Version___std_allocator_std_pair_const_table29_member_operator_Version__int____true_::__new_75_const_struct_std_pair_const_struct_table29_member_operator_Version__int__ref ( LvalueRef::bind(this.clone()) , LvalueRef ::bind ( field_ptr!((from ).map_non_null(|__p| __p.derived_ptr::<std___cpp2rust_tree_node_std_pair_const_table29_member_operator_Version__int__>(offset_of_field!(std___cpp2rust_tree_node_std_pair_const_table29_member_operator_Version__int__, __base))) , value) ) , ) } ) ).map_non_null(|__p| field_ptr!(__p, __base)) ;
+'loop_: while ! ( ( from ).is_null() ) { let mut link : Ptr< std___cpp2rust_tree_link > = (  { std___cpp2rust_tree_table29_member_operator_Version__std_pair_const_table29_member_operator_Version__int___std___cpp2rust_key_of_map_table29_member_operator_Version__int___std_less_table29_member_operator_Version___std_allocator_std_pair_const_table29_member_operator_Version__int____true_::__new_75_const_struct_std_pair_const_struct_table29_member_operator_Version__int__ref ( LvalueRef::bind(this.clone()) , LvalueRef ::bind ( field_ptr!((from ).map_non_null(|__p| __p.derived_ptr::<std___cpp2rust_tree_node_std_pair_const_table29_member_operator_Version__int__>(offset_of_field!(std___cpp2rust_tree_node_std_pair_const_table29_member_operator_Version__int__, __base))) , value) ) , ) }   ).map_non_null(|__p| field_ptr!(__p, __base)) ;
 ;
 ;
 field!(link , red) .write( field!(from , red).read() ) ;
 field!(link , parent) .write( (parent ).clone() ) ;
 if ( top ).is_null() { top = (link ).clone() ;
 } else { field!(parent , left) .write( (link ).clone() ) ;
-} let __rhs = ( { std___cpp2rust_tree_table29_member_operator_Version__std_pair_const_table29_member_operator_Version__int___std___cpp2rust_key_of_map_table29_member_operator_Version__int___std_less_table29_member_operator_Version___std_allocator_std_pair_const_table29_member_operator_Version__int____true_::__copy ( LvalueRef::bind(this.clone()) , field!(from , right).cloned() , (link ).clone() , ) } ) ;
+} let __rhs =   { std___cpp2rust_tree_table29_member_operator_Version__std_pair_const_table29_member_operator_Version__int___std___cpp2rust_key_of_map_table29_member_operator_Version__int___std_less_table29_member_operator_Version___std_allocator_std_pair_const_table29_member_operator_Version__int____true_::__copy ( LvalueRef::bind(this.clone()) , field!(from , right).cloned() , (link ).clone() , ) }   ;
 field!(link , right) .write( __rhs ) ;
 parent = (link ).clone() ;
 from = field!(from , left).cloned() ;
 } return (top ).clone() ;
-} fn __copy_from ( this: LvalueRef<Self> , other: LvalueRef<Const<std___cpp2rust_tree_table29_member_operator_Version__std_pair_const_table29_member_operator_Version__int___std___cpp2rust_key_of_map_table29_member_operator_Version__int___std_less_table29_member_operator_Version___std_allocator_std_pair_const_table29_member_operator_Version__int____true_ >>, ) { let this = this.as_pointer(); let other = other.const_cast(); if ( field!(other, size_).read() == 0_usize ) { ;
+} fn __copy_from ( this: LvalueRef<Self> , other: LvalueRef<Const<std___cpp2rust_tree_table29_member_operator_Version__std_pair_const_table29_member_operator_Version__int___std___cpp2rust_key_of_map_table29_member_operator_Version__int___std_less_table29_member_operator_Version___std_allocator_std_pair_const_table29_member_operator_Version__int____true_ >>, ) { let this = this.as_pointer(); let other = other.const_cast(); if   field!(other, size_).read() == 0_usize   { ;
 return ;
 ;
-} let __rhs = ( { std___cpp2rust_tree_table29_member_operator_Version__std_pair_const_table29_member_operator_Version__int___std___cpp2rust_key_of_map_table29_member_operator_Version__int___std_less_table29_member_operator_Version___std_allocator_std_pair_const_table29_member_operator_Version__int____true_::__copy ( LvalueRef::bind(this.clone()) , field!(field!(other, header_).cloned() , parent).cloned() , field!(this , header_).cloned() , ) } ) ;
+} let __rhs =   { std___cpp2rust_tree_table29_member_operator_Version__std_pair_const_table29_member_operator_Version__int___std___cpp2rust_key_of_map_table29_member_operator_Version__int___std_less_table29_member_operator_Version___std_allocator_std_pair_const_table29_member_operator_Version__int____true_::__copy ( LvalueRef::bind(this.clone()) , field!(field!(other, header_).cloned() , parent).cloned() , field!(this , header_).cloned() , ) }   ;
 field!(field!(this , header_).cloned() , parent) .write( __rhs ) ;
 field!(field!(this , header_).cloned() , left) .write( field!(field!(this , header_).cloned() , parent).cloned() ) ;
 'loop_: while ! ( ( field!(field!(field!(this , header_).cloned() , left).cloned() , left).cloned() ).is_null() ) { field!(field!(this , header_).cloned() , left) .write( field!(field!(field!(this , header_).cloned() , left).cloned() , left).cloned() ) ;
 } field!(field!(this , header_).cloned() , right) .write( field!(field!(this , header_).cloned() , parent).cloned() ) ;
 'loop_: while ! ( ( field!(field!(field!(this , header_).cloned() , right).cloned() , right).cloned() ).is_null() ) { field!(field!(this , header_).cloned() , right) .write( field!(field!(field!(this , header_).cloned() , right).cloned() , right).cloned() ) ;
 } field!(this , size_) .write( field!(other, size_).read() ) ;
-} fn __new_75_struct_std___cpp2rust_mapped_const_struct_table29_member_operator_Version_ref ( this: LvalueRef<Const<Self>> , args_0: RvalueRef<std___cpp2rust_mapped >, args_1: LvalueRef<Const<table29_member_operator_Version >>, ) -> Ptr< std___cpp2rust_tree_node_std_pair_const_table29_member_operator_Version__int__ > { let this = this.const_cast(); let args_0 = args_0.as_pointer(); let args_1 = args_1.const_cast(); return ( { __cpp2rust_new_node_0 ( LvalueRef ::bind ( field_ptr!(this , allocator_) ) , RvalueRef ::bind ( (args_0 ).clone() ) , LvalueRef ::bind ( (args_1 ).clone() ) , ) } ) ;
-} fn __new_75_const_struct_std_pair_const_struct_table29_member_operator_Version__int__ref ( this: LvalueRef<Const<Self>> , args: LvalueRef<Const<(Value<table29_member_operator_Version>, Value<i32>) >>, ) -> Ptr< std___cpp2rust_tree_node_std_pair_const_table29_member_operator_Version__int__ > { let this = this.const_cast(); let args = args.const_cast(); return ( { __cpp2rust_new_node_1 ( LvalueRef ::bind ( field_ptr!(this , allocator_) ) , LvalueRef ::bind ( (args ).clone() ) , ) } ) ;
-} fn __new_75_struct_std_pair_const_struct_table29_member_operator_Version__int_ ( this: LvalueRef<Const<Self>> , args: RvalueRef<(Value<table29_member_operator_Version>, Value<i32>) >, ) -> Ptr< std___cpp2rust_tree_node_std_pair_const_table29_member_operator_Version__int__ > { let this = this.const_cast(); let args = args.as_pointer(); return ( { __cpp2rust_new_node_2 ( LvalueRef ::bind ( field_ptr!(this , allocator_) ) , RvalueRef ::bind ( (args ).clone() ) , ) } ) ;
+} fn __new_75_struct_std___cpp2rust_mapped_const_struct_table29_member_operator_Version_ref ( this: LvalueRef<Const<Self>> , args_0: RvalueRef<std___cpp2rust_mapped >, args_1: LvalueRef<Const<table29_member_operator_Version >>, ) -> Ptr< std___cpp2rust_tree_node_std_pair_const_table29_member_operator_Version__int__ > { let this = this.const_cast(); let args_0 = args_0.as_pointer(); let args_1 = args_1.const_cast(); return   { __cpp2rust_new_node_0 ( LvalueRef ::bind ( field_ptr!(this , allocator_) ) , RvalueRef ::bind ( (args_0 ).clone() ) , LvalueRef ::bind ( (args_1 ).clone() ) , ) }   ;
+} fn __new_75_const_struct_std_pair_const_struct_table29_member_operator_Version__int__ref ( this: LvalueRef<Const<Self>> , args: LvalueRef<Const<(Value<table29_member_operator_Version>, Value<i32>) >>, ) -> Ptr< std___cpp2rust_tree_node_std_pair_const_table29_member_operator_Version__int__ > { let this = this.const_cast(); let args = args.const_cast(); return   { __cpp2rust_new_node_1 ( LvalueRef ::bind ( field_ptr!(this , allocator_) ) , LvalueRef ::bind ( (args ).clone() ) , ) }   ;
+} fn __new_75_struct_std_pair_const_struct_table29_member_operator_Version__int_ ( this: LvalueRef<Const<Self>> , args: RvalueRef<(Value<table29_member_operator_Version>, Value<i32>) >, ) -> Ptr< std___cpp2rust_tree_node_std_pair_const_table29_member_operator_Version__int__ > { let this = this.const_cast(); let args = args.as_pointer(); return   { __cpp2rust_new_node_2 ( LvalueRef ::bind ( field_ptr!(this , allocator_) ) , RvalueRef ::bind ( (args ).clone() ) , ) }   ;
 } fn __lower_bound_79_struct_table29_member_operator_Version ( this: LvalueRef<Const<Self>> , key: LvalueRef<Const<table29_member_operator_Version >>, ) -> Ptr< std___cpp2rust_tree_link > { let this = this.const_cast(); let key = key.const_cast(); let mut bound : Ptr< std___cpp2rust_tree_link > = field!(this , header_).cloned() ;
 ;
 ;
 let mut link : Ptr< std___cpp2rust_tree_link > = field!(field!(this , header_).cloned() , parent).cloned() ;
 ;
 ;
-'loop_: while ! ( ( link ).is_null() ) { if ! ( ( { std_less_table29_member_operator_Version_ :: operator_call ( LvalueRef::bind(field_ptr!(this , compare_) ) , LvalueRef ::bind ( (( { std___cpp2rust_tree_table29_member_operator_Version__std_pair_const_table29_member_operator_Version__int___std___cpp2rust_key_of_map_table29_member_operator_Version__int___std_less_table29_member_operator_Version___std_allocator_std_pair_const_table29_member_operator_Version__int____true_::__key ( (link ).clone() , ) } ) ).const_cast() ) , LvalueRef ::bind ( (key ).clone() ) , ) } ) ) { bound = (link ).clone() ;
+'loop_: while ! ( ( link ).is_null() ) { if ! (   { std_less_table29_member_operator_Version_ :: operator_call ( LvalueRef::bind(field_ptr!(this , compare_) ) , LvalueRef ::bind ( (  { std___cpp2rust_tree_table29_member_operator_Version__std_pair_const_table29_member_operator_Version__int___std___cpp2rust_key_of_map_table29_member_operator_Version__int___std_less_table29_member_operator_Version___std_allocator_std_pair_const_table29_member_operator_Version__int____true_::__key ( (link ).clone() , ) }   ).const_cast() ) , LvalueRef ::bind ( (key ).clone() ) , ) }   ) { bound = (link ).clone() ;
 link = field!(link , left).cloned() ;
 } else { link = field!(link , right).cloned() ;
 } } return (bound ).clone() ;
 } }
-impl Destructible for std___cpp2rust_tree_table29_member_operator_Version__std_pair_const_table29_member_operator_Version__int___std___cpp2rust_key_of_map_table29_member_operator_Version__int___std_less_table29_member_operator_Version___std_allocator_std_pair_const_table29_member_operator_Version__int____true_ { fn destroy ( this: LvalueRef<Self> , ) { let this = this.as_pointer(); ( { std___cpp2rust_tree_table29_member_operator_Version__std_pair_const_table29_member_operator_Version__int___std___cpp2rust_key_of_map_table29_member_operator_Version__int___std_less_table29_member_operator_Version___std_allocator_std_pair_const_table29_member_operator_Version__int____true_::__destroy ( LvalueRef::bind(this.clone()) , field!(field!(this , header_).cloned() , parent).cloned() , ) } ) ;
+impl Destructible for std___cpp2rust_tree_table29_member_operator_Version__std_pair_const_table29_member_operator_Version__int___std___cpp2rust_key_of_map_table29_member_operator_Version__int___std_less_table29_member_operator_Version___std_allocator_std_pair_const_table29_member_operator_Version__int____true_ { fn destroy ( this: LvalueRef<Self> , ) { let this = this.as_pointer();   { std___cpp2rust_tree_table29_member_operator_Version__std_pair_const_table29_member_operator_Version__int___std___cpp2rust_key_of_map_table29_member_operator_Version__int___std_less_table29_member_operator_Version___std_allocator_std_pair_const_table29_member_operator_Version__int____true_::__destroy ( LvalueRef::bind(this.clone()) , field!(field!(this , header_).cloned() , parent).cloned() , ) }   ;
 field!(this , header_).cloned() .delete() ;
 Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, allocator_)));
 } }
-impl CopyAssignable for std___cpp2rust_tree_table29_member_operator_Version__std_pair_const_table29_member_operator_Version__int___std___cpp2rust_key_of_map_table29_member_operator_Version__int___std_less_table29_member_operator_Version___std_allocator_std_pair_const_table29_member_operator_Version__int____true_ { fn copy_assign ( this: LvalueRef<Self> , other: LvalueRef<Const<std___cpp2rust_tree_table29_member_operator_Version__std_pair_const_table29_member_operator_Version__int___std___cpp2rust_key_of_map_table29_member_operator_Version__int___std_less_table29_member_operator_Version___std_allocator_std_pair_const_table29_member_operator_Version__int____true_ >>, ) -> LvalueRef<std___cpp2rust_tree_table29_member_operator_Version__std_pair_const_table29_member_operator_Version__int___std___cpp2rust_key_of_map_table29_member_operator_Version__int___std_less_table29_member_operator_Version___std_allocator_std_pair_const_table29_member_operator_Version__int____true_ > { let this = this.as_pointer(); let other = other.const_cast(); if ( this != ( other ) ) { ( { std___cpp2rust_tree_table29_member_operator_Version__std_pair_const_table29_member_operator_Version__int___std___cpp2rust_key_of_map_table29_member_operator_Version__int___std_less_table29_member_operator_Version___std_allocator_std_pair_const_table29_member_operator_Version__int____true_::clear ( LvalueRef::bind(this.clone()) , ) } ) ;
+impl CopyAssignable for std___cpp2rust_tree_table29_member_operator_Version__std_pair_const_table29_member_operator_Version__int___std___cpp2rust_key_of_map_table29_member_operator_Version__int___std_less_table29_member_operator_Version___std_allocator_std_pair_const_table29_member_operator_Version__int____true_ { fn copy_assign ( this: LvalueRef<Self> , other: LvalueRef<Const<std___cpp2rust_tree_table29_member_operator_Version__std_pair_const_table29_member_operator_Version__int___std___cpp2rust_key_of_map_table29_member_operator_Version__int___std_less_table29_member_operator_Version___std_allocator_std_pair_const_table29_member_operator_Version__int____true_ >>, ) -> LvalueRef<std___cpp2rust_tree_table29_member_operator_Version__std_pair_const_table29_member_operator_Version__int___std___cpp2rust_key_of_map_table29_member_operator_Version__int___std_less_table29_member_operator_Version___std_allocator_std_pair_const_table29_member_operator_Version__int____true_ > { let this = this.as_pointer(); let other = other.const_cast(); if   this != ( other )   {   { std___cpp2rust_tree_table29_member_operator_Version__std_pair_const_table29_member_operator_Version__int___std___cpp2rust_key_of_map_table29_member_operator_Version__int___std_less_table29_member_operator_Version___std_allocator_std_pair_const_table29_member_operator_Version__int____true_::clear ( LvalueRef::bind(this.clone()) , ) }   ;
 field!(this , compare_) .write( field!(other, compare_).read() ) ;
-( { __cpp2rust_copy_allocator_8 ( LvalueRef ::bind ( field_ptr!(this , allocator_) ) , LvalueRef ::bind ( field_ptr!(other , allocator_) ) , ) } ) ;
-( { std___cpp2rust_tree_table29_member_operator_Version__std_pair_const_table29_member_operator_Version__int___std___cpp2rust_key_of_map_table29_member_operator_Version__int___std_less_table29_member_operator_Version___std_allocator_std_pair_const_table29_member_operator_Version__int____true_::__copy_from ( LvalueRef::bind(this.clone()) , LvalueRef ::bind ( (other ).clone() ) , ) } ) ;
+  { __cpp2rust_copy_allocator_8 ( LvalueRef ::bind ( field_ptr!(this , allocator_) ) , LvalueRef ::bind ( field_ptr!(other , allocator_) ) , ) }   ;
+  { std___cpp2rust_tree_table29_member_operator_Version__std_pair_const_table29_member_operator_Version__int___std___cpp2rust_key_of_map_table29_member_operator_Version__int___std_less_table29_member_operator_Version___std_allocator_std_pair_const_table29_member_operator_Version__int____true_::__copy_from ( LvalueRef::bind(this.clone()) , LvalueRef ::bind ( (other ).clone() ) , ) }   ;
 } return LvalueRef ::bind ( (this ).clone() ) ;
 } }
-impl MoveAssignable for std___cpp2rust_tree_table29_member_operator_Version__std_pair_const_table29_member_operator_Version__int___std___cpp2rust_key_of_map_table29_member_operator_Version__int___std_less_table29_member_operator_Version___std_allocator_std_pair_const_table29_member_operator_Version__int____true_ { fn move_assign ( this: LvalueRef<Self> , other: RvalueRef<std___cpp2rust_tree_table29_member_operator_Version__std_pair_const_table29_member_operator_Version__int___std___cpp2rust_key_of_map_table29_member_operator_Version__int___std_less_table29_member_operator_Version___std_allocator_std_pair_const_table29_member_operator_Version__int____true_ >, ) -> LvalueRef<std___cpp2rust_tree_table29_member_operator_Version__std_pair_const_table29_member_operator_Version__int___std___cpp2rust_key_of_map_table29_member_operator_Version__int___std_less_table29_member_operator_Version___std_allocator_std_pair_const_table29_member_operator_Version__int____true_ > { let this = this.as_pointer(); let other = other.as_pointer(); if ( this != ( other ) ) { ( { std___cpp2rust_tree_table29_member_operator_Version__std_pair_const_table29_member_operator_Version__int___std___cpp2rust_key_of_map_table29_member_operator_Version__int___std_less_table29_member_operator_Version___std_allocator_std_pair_const_table29_member_operator_Version__int____true_::clear ( LvalueRef::bind(this.clone()) , ) } ) ;
-if ( { __cpp2rust_takes_memory_6 ( LvalueRef ::bind ( field_ptr!(this , allocator_) ) , LvalueRef ::bind ( field_ptr!(other , allocator_) ) , ) } ) { ( { __cpp2rust_move_allocator_7 ( LvalueRef ::bind ( field_ptr!(this , allocator_) ) , LvalueRef ::bind ( field_ptr!(other , allocator_) ) , ) } ) ;
+impl MoveAssignable for std___cpp2rust_tree_table29_member_operator_Version__std_pair_const_table29_member_operator_Version__int___std___cpp2rust_key_of_map_table29_member_operator_Version__int___std_less_table29_member_operator_Version___std_allocator_std_pair_const_table29_member_operator_Version__int____true_ { fn move_assign ( this: LvalueRef<Self> , other: RvalueRef<std___cpp2rust_tree_table29_member_operator_Version__std_pair_const_table29_member_operator_Version__int___std___cpp2rust_key_of_map_table29_member_operator_Version__int___std_less_table29_member_operator_Version___std_allocator_std_pair_const_table29_member_operator_Version__int____true_ >, ) -> LvalueRef<std___cpp2rust_tree_table29_member_operator_Version__std_pair_const_table29_member_operator_Version__int___std___cpp2rust_key_of_map_table29_member_operator_Version__int___std_less_table29_member_operator_Version___std_allocator_std_pair_const_table29_member_operator_Version__int____true_ > { let this = this.as_pointer(); let other = other.as_pointer(); if   this != ( other )   {   { std___cpp2rust_tree_table29_member_operator_Version__std_pair_const_table29_member_operator_Version__int___std___cpp2rust_key_of_map_table29_member_operator_Version__int___std_less_table29_member_operator_Version___std_allocator_std_pair_const_table29_member_operator_Version__int____true_::clear ( LvalueRef::bind(this.clone()) , ) }   ;
+if   { __cpp2rust_takes_memory_6 ( LvalueRef ::bind ( field_ptr!(this , allocator_) ) , LvalueRef ::bind ( field_ptr!(other , allocator_) ) , ) }   {   { __cpp2rust_move_allocator_7 ( LvalueRef ::bind ( field_ptr!(this , allocator_) ) , LvalueRef ::bind ( field_ptr!(other , allocator_) ) , ) }   ;
 swap((field_ptr!(this , header_) ).bind_lvalue(), (field_ptr!(other , header_) ).bind_lvalue()) ;
 swap(((field_ptr!(this , size_) ).reinterpret_cast::<u64 >()).bind_lvalue(), ((field_ptr!(other , size_) ).reinterpret_cast::<u64 >()).bind_lvalue()) ;
-} else { ( { std___cpp2rust_tree_table29_member_operator_Version__std_pair_const_table29_member_operator_Version__int___std___cpp2rust_key_of_map_table29_member_operator_Version__int___std_less_table29_member_operator_Version___std_allocator_std_pair_const_table29_member_operator_Version__int____true_::__take ( LvalueRef::bind(this.clone()) , LvalueRef ::bind ( (other ).clone() ) , ) } ) ;
+} else {   { std___cpp2rust_tree_table29_member_operator_Version__std_pair_const_table29_member_operator_Version__int___std___cpp2rust_key_of_map_table29_member_operator_Version__int___std_less_table29_member_operator_Version___std_allocator_std_pair_const_table29_member_operator_Version__int____true_::__take ( LvalueRef::bind(this.clone()) , LvalueRef ::bind ( (other ).clone() ) , ) }   ;
 } field!(this , compare_) .write( field!(other, compare_).read() ) ;
 } return LvalueRef ::bind ( (this ).clone() ) ;
 } }
@@ -753,19 +760,19 @@ impl std_map_table29_member_operator_Version__int__value_compare {}
 #[byte_size(24)]
 pub struct std_map_table29_member_operator_Version__int__std_less_table29_member_operator_Version___std_allocator_std_pair_const_table29_member_operator_Version__int___ { #[offset(0)] #[byte_size(24)] pub __base : std___cpp2rust_tree_table29_member_operator_Version__std_pair_const_table29_member_operator_Version__int___std___cpp2rust_key_of_map_table29_member_operator_Version__int___std_less_table29_member_operator_Version___std_allocator_std_pair_const_table29_member_operator_Version__int____true_ , }
 impl std_map_table29_member_operator_Version__int__std_less_table29_member_operator_Version___std_allocator_std_pair_const_table29_member_operator_Version__int___ { pub  fn constructor_1(this: Ptr<Self>, ) { std___cpp2rust_tree_table29_member_operator_Version__std_pair_const_table29_member_operator_Version__int___std___cpp2rust_key_of_map_table29_member_operator_Version__int___std_less_table29_member_operator_Version___std_allocator_std_pair_const_table29_member_operator_Version__int____true_::constructor_1(field_ptr!(this, __base)) ;
-} pub fn operator_index_3 ( this: LvalueRef<Self> , key: LvalueRef<Const<table29_member_operator_Version >>, ) -> LvalueRef<i32 > { let this = this.as_pointer(); let key = key.const_cast(); return LvalueRef ::bind ( { temporary!(__tmp_4: Value<(Value<std___cpp2rust_tree_iterator_std_pair_const_table29_member_operator_Version__int___false_>, Value<bool>) > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));temporary!(__tmp_3: Value<std___cpp2rust_tree_iterator_std_pair_const_table29_member_operator_Version__int___false_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));(( * ( { std___cpp2rust_tree_iterator_std_pair_const_table29_member_operator_Version__int___false_ :: operator_arrow ( LvalueRef::bind(temporary!(__tmp_3 = Rc::new(RefCell::new(((*((*temporary!(__tmp_4, ( { std_map_table29_member_operator_Version__int__std_less_table29_member_operator_Version___std_allocator_std_pair_const_table29_member_operator_Version__int___::try_emplace_8 ( LvalueRef::bind(this.clone()) , __tmp_4.as_pointer() , LvalueRef ::bind ( (key ).clone() ) , ) } ) ) .upgrade().deref()) ).0.borrow()) ).clone())))) , ) } ) .upgrade().deref() ) ).1 .as_pointer() } ) ;
+} pub fn operator_index_3 ( this: LvalueRef<Self> , key: LvalueRef<Const<table29_member_operator_Version >>, ) -> LvalueRef<i32 > { let this = this.as_pointer(); let key = key.const_cast(); return LvalueRef ::bind ( { temporary!(__tmp_4: Value<(Value<std___cpp2rust_tree_iterator_std_pair_const_table29_member_operator_Version__int___false_>, Value<bool>) > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));temporary!(__tmp_3: Value<std___cpp2rust_tree_iterator_std_pair_const_table29_member_operator_Version__int___false_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));(  * ( { std___cpp2rust_tree_iterator_std_pair_const_table29_member_operator_Version__int___false_ :: operator_arrow ( LvalueRef::bind(temporary!(__tmp_3 = Rc::new(RefCell::new(( *( *temporary!(__tmp_4,   { std_map_table29_member_operator_Version__int__std_less_table29_member_operator_Version___std_allocator_std_pair_const_table29_member_operator_Version__int___::try_emplace_8 ( LvalueRef::bind(this.clone()) , __tmp_4.as_pointer() , LvalueRef ::bind ( (key ).clone() ) , ) }   ) .upgrade().deref()  ).0.borrow()  ).clone())))) , ) } ) .upgrade().deref()   ).1 .as_pointer() } ) ;
 } pub  fn constructor_3(this: Ptr<Self>, _a0: LvalueRef<Const<std_map_table29_member_operator_Version__int__std_less_table29_member_operator_Version___std_allocator_std_pair_const_table29_member_operator_Version__int___ >>, ) { let _a0 = _a0.const_cast(); std___cpp2rust_tree_table29_member_operator_Version__std_pair_const_table29_member_operator_Version__int___std___cpp2rust_key_of_map_table29_member_operator_Version__int___std_less_table29_member_operator_Version___std_allocator_std_pair_const_table29_member_operator_Version__int____true_::constructor_10(field_ptr!(this, __base), LvalueRef::bind(field_ptr!(_a0 , __base) )) ;
 } pub  fn constructor_4(this: Ptr<Self>, _a0: RvalueRef<std_map_table29_member_operator_Version__int__std_less_table29_member_operator_Version___std_allocator_std_pair_const_table29_member_operator_Version__int___ >, ) { let _a0 = _a0.as_pointer(); std___cpp2rust_tree_table29_member_operator_Version__std_pair_const_table29_member_operator_Version__int___std___cpp2rust_key_of_map_table29_member_operator_Version__int___std_less_table29_member_operator_Version___std_allocator_std_pair_const_table29_member_operator_Version__int____true_::constructor_12(field_ptr!(this, __base), RvalueRef::bind(field_ptr!(_a0 , __base) )) ;
-} pub fn try_emplace_8 ( this: LvalueRef<Self> , __return: Ptr< (Value<std___cpp2rust_tree_iterator_std_pair_const_table29_member_operator_Version__int___false_>, Value<bool>) > , key: LvalueRef<Const<table29_member_operator_Version >>, ) { let this = this.as_pointer(); let key = key.const_cast(); ( { std_map_table29_member_operator_Version__int__std_less_table29_member_operator_Version___std_allocator_std_pair_const_table29_member_operator_Version__int___::__try_emplace_12_const_struct_table29_member_operator_Version_ref ( LvalueRef::bind(this.clone()) , __return.clone() , LvalueRef ::bind ( (key ).clone() ) , ) } ) ;
+} pub fn try_emplace_8 ( this: LvalueRef<Self> , __return: Ptr< (Value<std___cpp2rust_tree_iterator_std_pair_const_table29_member_operator_Version__int___false_>, Value<bool>) > , key: LvalueRef<Const<table29_member_operator_Version >>, ) { let this = this.as_pointer(); let key = key.const_cast();   { std_map_table29_member_operator_Version__int__std_less_table29_member_operator_Version___std_allocator_std_pair_const_table29_member_operator_Version__int___::__try_emplace_12_const_struct_table29_member_operator_Version_ref ( LvalueRef::bind(this.clone()) , __return.clone() , LvalueRef ::bind ( (key ).clone() ) , ) }   ;
 return ;
 ;
-} fn __try_emplace_12_const_struct_table29_member_operator_Version_ref ( this: LvalueRef<Self> , __return: Ptr< (Value<std___cpp2rust_tree_iterator_std_pair_const_table29_member_operator_Version__int___false_>, Value<bool>) > , key: LvalueRef<Const<table29_member_operator_Version >>, ) { let this = this.as_pointer(); let key = key.const_cast(); let mut parent : Ptr< std___cpp2rust_tree_link > = ( { std___cpp2rust_tree_table29_member_operator_Version__std_pair_const_table29_member_operator_Version__int___std___cpp2rust_key_of_map_table29_member_operator_Version__int___std_less_table29_member_operator_Version___std_allocator_std_pair_const_table29_member_operator_Version__int____true_::__unique_parent ( LvalueRef::bind(field_ptr!(this , __base) ) , LvalueRef ::bind ( (key ).clone() ) , ) } ) ;
+} fn __try_emplace_12_const_struct_table29_member_operator_Version_ref ( this: LvalueRef<Self> , __return: Ptr< (Value<std___cpp2rust_tree_iterator_std_pair_const_table29_member_operator_Version__int___false_>, Value<bool>) > , key: LvalueRef<Const<table29_member_operator_Version >>, ) { let this = this.as_pointer(); let key = key.const_cast(); let mut parent : Ptr< std___cpp2rust_tree_link > =   { std___cpp2rust_tree_table29_member_operator_Version__std_pair_const_table29_member_operator_Version__int___std___cpp2rust_key_of_map_table29_member_operator_Version__int___std_less_table29_member_operator_Version___std_allocator_std_pair_const_table29_member_operator_Version__int____true_::__unique_parent ( LvalueRef::bind(field_ptr!(this , __base) ) , LvalueRef ::bind ( (key ).clone() ) , ) }   ;
 ;
 ;
-if ( parent ).is_null() { __return .write ( (Rc::new(RefCell::new((( { std___cpp2rust_tree_table29_member_operator_Version__std_pair_const_table29_member_operator_Version__int___std___cpp2rust_key_of_map_table29_member_operator_Version__int___std_less_table29_member_operator_Version___std_allocator_std_pair_const_table29_member_operator_Version__int____true_::lower_bound_58 ( LvalueRef::bind(field_ptr!(this , __base) ) , LvalueRef ::bind ( (key ).clone() ) , ) } ) ))), Rc::new(RefCell::new((false )))) ) ;
+if ( parent ).is_null() { __return .write ( (Rc::new(RefCell::new(   { std___cpp2rust_tree_table29_member_operator_Version__std_pair_const_table29_member_operator_Version__int___std___cpp2rust_key_of_map_table29_member_operator_Version__int___std_less_table29_member_operator_Version___std_allocator_std_pair_const_table29_member_operator_Version__int____true_::lower_bound_58 ( LvalueRef::bind(field_ptr!(this , __base) ) , LvalueRef ::bind ( (key ).clone() ) , ) }    )), Rc::new(RefCell::new( false  ))) ) ;
 return ;
 ;
-} __return .write ( { temporary!(__tmp_5: Value<std___cpp2rust_mapped > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));(Rc::new(RefCell::new((( { std___cpp2rust_tree_table29_member_operator_Version__std_pair_const_table29_member_operator_Version__int___std___cpp2rust_key_of_map_table29_member_operator_Version__int___std_less_table29_member_operator_Version___std_allocator_std_pair_const_table29_member_operator_Version__int____true_::__attach ( LvalueRef::bind(field_ptr!(this , __base) ) , (parent ).clone() , ( { temporary!(__tmp_5 = Rc::new(RefCell::new(<std___cpp2rust_mapped >::default() ))); std___cpp2rust_tree_table29_member_operator_Version__std_pair_const_table29_member_operator_Version__int___std___cpp2rust_key_of_map_table29_member_operator_Version__int___std_less_table29_member_operator_Version___std_allocator_std_pair_const_table29_member_operator_Version__int____true_::__new_75_struct_std___cpp2rust_mapped_const_struct_table29_member_operator_Version_ref ( LvalueRef::bind(field_ptr!(this , __base) ) , RvalueRef ::bind ( __tmp_5.as_pointer() ) , LvalueRef ::bind ( (key ).clone() ) , ) } ) , ) } ) ))), Rc::new(RefCell::new((true )))) } ) ;
+} __return .write ( { temporary!(__tmp_5: Value<std___cpp2rust_mapped > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));(Rc::new(RefCell::new(   { std___cpp2rust_tree_table29_member_operator_Version__std_pair_const_table29_member_operator_Version__int___std___cpp2rust_key_of_map_table29_member_operator_Version__int___std_less_table29_member_operator_Version___std_allocator_std_pair_const_table29_member_operator_Version__int____true_::__attach ( LvalueRef::bind(field_ptr!(this , __base) ) , (parent ).clone() ,   { temporary!(__tmp_5 = Rc::new(RefCell::new(<std___cpp2rust_mapped >::default() ))); std___cpp2rust_tree_table29_member_operator_Version__std_pair_const_table29_member_operator_Version__int___std___cpp2rust_key_of_map_table29_member_operator_Version__int___std_less_table29_member_operator_Version___std_allocator_std_pair_const_table29_member_operator_Version__int____true_::__new_75_struct_std___cpp2rust_mapped_const_struct_table29_member_operator_Version_ref ( LvalueRef::bind(field_ptr!(this , __base) ) , RvalueRef ::bind ( __tmp_5.as_pointer() ) , LvalueRef ::bind ( (key ).clone() ) , ) }   , ) }    )), Rc::new(RefCell::new( true  ))) } ) ;
 return ;
 ;
 } }
@@ -785,24 +792,24 @@ impl table28_equal_operator_Ticket {
     ) -> bool {
         let this = this.const_cast();
         let other = other.const_cast();
-        return ({ field!(this, number).read() } == { field!(other, number).read() });
+        return { field!(this, number).read() } == { field!(other, number).read() };
     }
 }
 pub fn test_16() {
     object!(
         mut tickets,
-        (CxxVector<table28_equal_operator_Ticket>),
+        CxxVector<table28_equal_operator_Ticket>,
         |tickets| CxxVector::construct(
-            (tickets),
+            tickets,
             (((Rc::new(RefCell::new(CxxInitializerList::new(
-                ((Rc::new(RefCell::new(Box::<[_]>::from([
+                (Rc::new(RefCell::new(Box::<[_]>::from([
                     table28_equal_operator_Ticket { number: 4 },
                     table28_equal_operator_Ticket { number: 4 },
                     table28_equal_operator_Ticket { number: 7 },
                     table28_equal_operator_Ticket { number: 9 },
                     table28_equal_operator_Ticket { number: 9 },
                 ]))))
-                .decay()),
+                .decay(),
                 5
             ))))
             .as_pointer())
@@ -815,77 +822,22 @@ pub fn test_16() {
         temporary!(__tmp_9: Value<table28_equal_operator_Ticket > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_6: Value<RandomAccessIterator<table28_equal_operator_Ticket> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
-            (field!(
+            field!(
                 Indirection::indirection(
-                    (temporary!(
-                        __tmp_6,
-                        ({
-                            temporary!(
-                                __tmp_9 = Rc::new(RefCell::new(table28_equal_operator_Ticket {
-                                    number: 7,
-                                }))
-                            );
-                            {
-                                let __it = (temporary!(
-                                    __tmp_7 = Rc::new(RefCell::new((tickets).begin()))
-                                ))
-                                .bind_parameter_object();
-                                let __last =
-                                    (temporary!(__tmp_8 = Rc::new(RefCell::new((tickets).end()))))
-                                        .bind_parameter_object();
-                                let __value = <table28_equal_operator_Ticket>::reference_from(
-                                    (__tmp_9.as_pointer()).bind_lvalue_const(),
-                                );
-                                while NotEqualComparable::is_not_equal(
-                                    __it.as_pointer().bind_lvalue_const(),
-                                    __last.as_pointer().bind_lvalue_const(),
-                                ) && !Cpp17EqualityComparable::is_equal(
-                                    Indirection::indirection(__it.as_pointer().bind_lvalue_const()),
-                                    __value.clone(),
-                                ) {
-                                    PrefixIncrement::prefix_increment(
-                                        __it.as_pointer().bind_lvalue(),
-                                    );
-                                }
-                                Constructor::construct(
-                                    (__tmp_6.as_pointer()),
-                                    (__it.as_pointer().bind_rvalue(),),
-                                );
-                            }
-                        })
-                    ))
-                    .bind_lvalue_const()
-                )
-                .as_pointer(),
-                number
-            )
-            .read()
-                == 7)
-        )
-    };
-    {
-        temporary!(__tmp_11: Value<RandomAccessIterator<table28_equal_operator_Ticket> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        temporary!(__tmp_12: Value<RandomAccessIterator<table28_equal_operator_Ticket> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        temporary!(__tmp_13: Value<table28_equal_operator_Ticket > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        temporary!(__tmp_10: Value<RandomAccessIterator<table28_equal_operator_Ticket> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        assert!(
-            (Cpp17EqualityComparable::is_equal(
-                (temporary!(
-                    __tmp_10,
-                    ({
+                    (temporary!(__tmp_6, {
                         temporary!(
-                            __tmp_13 =
-                                Rc::new(RefCell::new(table28_equal_operator_Ticket { number: 5 }))
+                            __tmp_9 =
+                                Rc::new(RefCell::new(table28_equal_operator_Ticket { number: 7 }))
                         );
                         {
                             let __it =
-                                (temporary!(__tmp_11 = Rc::new(RefCell::new((tickets).begin()))))
+                                (temporary!(__tmp_7 = Rc::new(RefCell::new((tickets).begin()))))
                                     .bind_parameter_object();
                             let __last =
-                                (temporary!(__tmp_12 = Rc::new(RefCell::new((tickets).end()))))
+                                (temporary!(__tmp_8 = Rc::new(RefCell::new((tickets).end()))))
                                     .bind_parameter_object();
                             let __value = <table28_equal_operator_Ticket>::reference_from(
-                                (__tmp_13.as_pointer()).bind_lvalue_const(),
+                                (__tmp_9.as_pointer()).bind_lvalue_const(),
                             );
                             while NotEqualComparable::is_not_equal(
                                 __it.as_pointer().bind_lvalue_const(),
@@ -897,20 +849,60 @@ pub fn test_16() {
                                 PrefixIncrement::prefix_increment(__it.as_pointer().bind_lvalue());
                             }
                             Constructor::construct(
-                                (__tmp_10.as_pointer()),
+                                __tmp_6.as_pointer(),
                                 (__it.as_pointer().bind_rvalue(),),
                             );
                         }
-                    })
-                ))
-                .bind_lvalue_const(),
-                ((Rc::new(RefCell::new((tickets).end()))).as_pointer()).bind_lvalue_const()
-            ))
+                    }))
+                    .bind_lvalue_const()
+                )
+                .as_pointer(),
+                number
+            )
+            .read()
+                == 7
         )
+    };
+    {
+        temporary!(__tmp_11: Value<RandomAccessIterator<table28_equal_operator_Ticket> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_12: Value<RandomAccessIterator<table28_equal_operator_Ticket> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_13: Value<table28_equal_operator_Ticket > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_10: Value<RandomAccessIterator<table28_equal_operator_Ticket> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        assert!(Cpp17EqualityComparable::is_equal(
+            (temporary!(__tmp_10, {
+                temporary!(
+                    __tmp_13 = Rc::new(RefCell::new(table28_equal_operator_Ticket { number: 5 }))
+                );
+                {
+                    let __it = (temporary!(__tmp_11 = Rc::new(RefCell::new((tickets).begin()))))
+                        .bind_parameter_object();
+                    let __last = (temporary!(__tmp_12 = Rc::new(RefCell::new((tickets).end()))))
+                        .bind_parameter_object();
+                    let __value = <table28_equal_operator_Ticket>::reference_from(
+                        (__tmp_13.as_pointer()).bind_lvalue_const(),
+                    );
+                    while NotEqualComparable::is_not_equal(
+                        __it.as_pointer().bind_lvalue_const(),
+                        __last.as_pointer().bind_lvalue_const(),
+                    ) && !Cpp17EqualityComparable::is_equal(
+                        Indirection::indirection(__it.as_pointer().bind_lvalue_const()),
+                        __value.clone(),
+                    ) {
+                        PrefixIncrement::prefix_increment(__it.as_pointer().bind_lvalue());
+                    }
+                    Constructor::construct(
+                        __tmp_10.as_pointer(),
+                        (__it.as_pointer().bind_rvalue(),),
+                    );
+                }
+            }))
+            .bind_lvalue_const(),
+            ((Rc::new(RefCell::new((tickets).end()))).as_pointer()).bind_lvalue_const()
+        ))
     };
     object!(
         last,
-        (RandomAccessIterator<table28_equal_operator_Ticket>),
+        RandomAccessIterator<table28_equal_operator_Ticket>,
         |last| {
             temporary!(__tmp_14: Value<RandomAccessIterator<table28_equal_operator_Ticket> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             temporary!(__tmp_15: Value<RandomAccessIterator<table28_equal_operator_Ticket> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -923,7 +915,7 @@ pub fn test_16() {
                     __it.as_pointer().bind_lvalue_const(),
                     __last.as_pointer().bind_lvalue_const(),
                 ) {
-                    Constructor::construct((last.clone()), (__last.as_pointer().bind_rvalue(),));
+                    Constructor::construct(last.clone(), (__last.as_pointer().bind_rvalue(),));
                 } else {
                     object!(
                         __write,
@@ -951,30 +943,26 @@ pub fn test_16() {
                         PrefixIncrement::prefix_increment(__it.as_pointer().bind_lvalue());
                     }
                     PrefixIncrement::prefix_increment(__write.as_pointer().bind_lvalue());
-                    Constructor::construct((last.clone()), (__write.as_pointer().bind_rvalue(),));
+                    Constructor::construct(last.clone(), (__write.as_pointer().bind_rvalue(),));
                 }
             }
         }
     );
     assert!(
-        ((field!((tickets).element((0_usize)), number).read() == 4)
-            && (field!((tickets).element((1_usize)), number).read() == 7)
-            && (field!((tickets).element((2_usize)), number).read() == 9))
+        (field!((tickets).element(0_usize), number).read() == 4)
+            && (field!((tickets).element(1_usize), number).read() == 7)
+            && (field!((tickets).element(2_usize), number).read() == 9)
     );
     PrefixIncrement::prefix_increment((last.as_pointer()).bind_lvalue()).as_pointer();
-    assert!(
-        (NotEqualComparable::is_not_equal(
-            (last.as_pointer()).bind_lvalue_const(),
-            ((Rc::new(RefCell::new((tickets).end()))).as_pointer()).bind_lvalue_const()
-        ))
-    );
+    assert!(NotEqualComparable::is_not_equal(
+        (last.as_pointer()).bind_lvalue_const(),
+        ((Rc::new(RefCell::new((tickets).end()))).as_pointer()).bind_lvalue_const()
+    ));
     PrefixIncrement::prefix_increment((last.as_pointer()).bind_lvalue()).as_pointer();
-    assert!(
-        (Cpp17EqualityComparable::is_equal(
-            (last.as_pointer()).bind_lvalue_const(),
-            ((Rc::new(RefCell::new((tickets).end()))).as_pointer()).bind_lvalue_const()
-        ))
-    );
+    assert!(Cpp17EqualityComparable::is_equal(
+        (last.as_pointer()).bind_lvalue_const(),
+        ((Rc::new(RefCell::new((tickets).end()))).as_pointer()).bind_lvalue_const()
+    ));
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -1030,23 +1018,23 @@ impl table28_result_convertible_to_bool_Badge {
         let this = this.const_cast();
         let other = other.const_cast();
         return table28_result_convertible_to_bool_Truth {
-            value: ({ field!(this, id).read() } == { (other.read()) }),
+            value: ({ field!(this, id).read() } == { other.read() }),
         };
     }
 }
 pub fn test_17() {
     object!(
         mut tickets,
-        (CxxVector<table28_result_convertible_to_bool_Ticket>),
+        CxxVector<table28_result_convertible_to_bool_Ticket>,
         |tickets| CxxVector::construct(
-            (tickets),
+            tickets,
             (((Rc::new(RefCell::new(CxxInitializerList::new(
-                ((Rc::new(RefCell::new(Box::<[_]>::from([
+                (Rc::new(RefCell::new(Box::<[_]>::from([
                     table28_result_convertible_to_bool_Ticket { number: 4 },
                     table28_result_convertible_to_bool_Ticket { number: 7 },
                     table28_result_convertible_to_bool_Ticket { number: 9 },
                 ]))))
-                .decay()),
+                .decay(),
                 3
             ))))
             .as_pointer())
@@ -1059,81 +1047,25 @@ pub fn test_17() {
         temporary!(__tmp_19: Value<table28_result_convertible_to_bool_Ticket > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_16: Value<RandomAccessIterator<table28_result_convertible_to_bool_Ticket> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
-            (field!(
+            field!(
                 Indirection::indirection(
-                    (temporary!(
-                        __tmp_16,
-                        ({
-                            temporary!(
-                                __tmp_19 = Rc::new(RefCell::new(
-                                    table28_result_convertible_to_bool_Ticket { number: 9 }
-                                ))
-                            );
-                            {
-                                let __it = (temporary!(
-                                    __tmp_17 = Rc::new(RefCell::new((tickets).begin()))
-                                ))
-                                .bind_parameter_object();
-                                let __last =
-                                    (temporary!(__tmp_18 = Rc::new(RefCell::new((tickets).end()))))
-                                        .bind_parameter_object();
-                                let __value =
-                                    <table28_result_convertible_to_bool_Ticket>::reference_from(
-                                        (__tmp_19.as_pointer()).bind_lvalue_const(),
-                                    );
-                                while NotEqualComparable::is_not_equal(
-                                    __it.as_pointer().bind_lvalue_const(),
-                                    __last.as_pointer().bind_lvalue_const(),
-                                ) && !Cpp17EqualityComparable::is_equal(
-                                    Indirection::indirection(__it.as_pointer().bind_lvalue_const()),
-                                    __value.clone(),
-                                ) {
-                                    PrefixIncrement::prefix_increment(
-                                        __it.as_pointer().bind_lvalue(),
-                                    );
-                                }
-                                Constructor::construct(
-                                    (__tmp_16.as_pointer()),
-                                    (__it.as_pointer().bind_rvalue(),),
-                                );
-                            }
-                        })
-                    ))
-                    .bind_lvalue_const()
-                )
-                .as_pointer(),
-                number
-            )
-            .read()
-                == 9)
-        )
-    };
-    {
-        temporary!(__tmp_21: Value<RandomAccessIterator<table28_result_convertible_to_bool_Ticket> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        temporary!(__tmp_22: Value<RandomAccessIterator<table28_result_convertible_to_bool_Ticket> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        temporary!(__tmp_23: Value<table28_result_convertible_to_bool_Ticket > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        temporary!(__tmp_20: Value<RandomAccessIterator<table28_result_convertible_to_bool_Ticket> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        assert!(
-            (Cpp17EqualityComparable::is_equal(
-                (temporary!(
-                    __tmp_20,
-                    ({
+                    (temporary!(__tmp_16, {
                         temporary!(
-                            __tmp_23 =
+                            __tmp_19 =
                                 Rc::new(RefCell::new(table28_result_convertible_to_bool_Ticket {
-                                    number: 5,
+                                    number: 9,
                                 }))
                         );
                         {
                             let __it =
-                                (temporary!(__tmp_21 = Rc::new(RefCell::new((tickets).begin()))))
+                                (temporary!(__tmp_17 = Rc::new(RefCell::new((tickets).begin()))))
                                     .bind_parameter_object();
                             let __last =
-                                (temporary!(__tmp_22 = Rc::new(RefCell::new((tickets).end()))))
+                                (temporary!(__tmp_18 = Rc::new(RefCell::new((tickets).end()))))
                                     .bind_parameter_object();
                             let __value =
                                 <table28_result_convertible_to_bool_Ticket>::reference_from(
-                                    (__tmp_23.as_pointer()).bind_lvalue_const(),
+                                    (__tmp_19.as_pointer()).bind_lvalue_const(),
                                 );
                             while NotEqualComparable::is_not_equal(
                                 __it.as_pointer().bind_lvalue_const(),
@@ -1145,29 +1077,71 @@ pub fn test_17() {
                                 PrefixIncrement::prefix_increment(__it.as_pointer().bind_lvalue());
                             }
                             Constructor::construct(
-                                (__tmp_20.as_pointer()),
+                                __tmp_16.as_pointer(),
                                 (__it.as_pointer().bind_rvalue(),),
                             );
                         }
-                    })
-                ))
-                .bind_lvalue_const(),
-                ((Rc::new(RefCell::new((tickets).end()))).as_pointer()).bind_lvalue_const()
-            ))
+                    }))
+                    .bind_lvalue_const()
+                )
+                .as_pointer(),
+                number
+            )
+            .read()
+                == 9
         )
+    };
+    {
+        temporary!(__tmp_21: Value<RandomAccessIterator<table28_result_convertible_to_bool_Ticket> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_22: Value<RandomAccessIterator<table28_result_convertible_to_bool_Ticket> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_23: Value<table28_result_convertible_to_bool_Ticket > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_20: Value<RandomAccessIterator<table28_result_convertible_to_bool_Ticket> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        assert!(Cpp17EqualityComparable::is_equal(
+            (temporary!(__tmp_20, {
+                temporary!(
+                    __tmp_23 = Rc::new(RefCell::new(table28_result_convertible_to_bool_Ticket {
+                        number: 5,
+                    }))
+                );
+                {
+                    let __it = (temporary!(__tmp_21 = Rc::new(RefCell::new((tickets).begin()))))
+                        .bind_parameter_object();
+                    let __last = (temporary!(__tmp_22 = Rc::new(RefCell::new((tickets).end()))))
+                        .bind_parameter_object();
+                    let __value = <table28_result_convertible_to_bool_Ticket>::reference_from(
+                        (__tmp_23.as_pointer()).bind_lvalue_const(),
+                    );
+                    while NotEqualComparable::is_not_equal(
+                        __it.as_pointer().bind_lvalue_const(),
+                        __last.as_pointer().bind_lvalue_const(),
+                    ) && !Cpp17EqualityComparable::is_equal(
+                        Indirection::indirection(__it.as_pointer().bind_lvalue_const()),
+                        __value.clone(),
+                    ) {
+                        PrefixIncrement::prefix_increment(__it.as_pointer().bind_lvalue());
+                    }
+                    Constructor::construct(
+                        __tmp_20.as_pointer(),
+                        (__it.as_pointer().bind_rvalue(),),
+                    );
+                }
+            }))
+            .bind_lvalue_const(),
+            ((Rc::new(RefCell::new((tickets).end()))).as_pointer()).bind_lvalue_const()
+        ))
     };
     object!(
         mut badges,
-        (CxxVector<table28_result_convertible_to_bool_Badge>),
+        CxxVector<table28_result_convertible_to_bool_Badge>,
         |badges| CxxVector::construct(
-            (badges),
+            badges,
             (((Rc::new(RefCell::new(CxxInitializerList::new(
-                ((Rc::new(RefCell::new(Box::<[_]>::from([
+                (Rc::new(RefCell::new(Box::<[_]>::from([
                     table28_result_convertible_to_bool_Badge { id: 1 },
                     table28_result_convertible_to_bool_Badge { id: 2 },
                     table28_result_convertible_to_bool_Badge { id: 3 },
                 ]))))
-                .decay()),
+                .decay(),
                 3
             ))))
             .as_pointer())
@@ -1180,29 +1154,26 @@ pub fn test_17() {
         temporary!(__tmp_27: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_24: Value<RandomAccessIterator<table28_result_convertible_to_bool_Badge> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
-            (field!(
+            field!(
                 Indirection::indirection(
-                    (temporary!(
-                        __tmp_24,
-                        ({
-                            temporary!(__tmp_25 = Rc::new(RefCell::new((badges).begin())));
-                            temporary!(__tmp_26 = Rc::new(RefCell::new((badges).end())));
-                            temporary!(__tmp_27 = Rc::new(RefCell::new(2)));
-                            find_18(
-                                __tmp_24.as_pointer(),
-                                ParameterObject::bind(__tmp_25.as_pointer()),
-                                ParameterObject::bind(__tmp_26.as_pointer()),
-                                LvalueRef::bind(__tmp_27.as_pointer()),
-                            )
-                        })
-                    ))
+                    (temporary!(__tmp_24, {
+                        temporary!(__tmp_25 = Rc::new(RefCell::new((badges).begin())));
+                        temporary!(__tmp_26 = Rc::new(RefCell::new((badges).end())));
+                        temporary!(__tmp_27 = Rc::new(RefCell::new(2)));
+                        find_18(
+                            __tmp_24.as_pointer(),
+                            ParameterObject::bind(__tmp_25.as_pointer()),
+                            ParameterObject::bind(__tmp_26.as_pointer()),
+                            LvalueRef::bind(__tmp_27.as_pointer()),
+                        )
+                    }))
                     .bind_lvalue_const()
                 )
                 .as_pointer(),
                 id
             )
             .read()
-                == 2)
+                == 2
         )
     };
     {
@@ -1210,26 +1181,21 @@ pub fn test_17() {
         temporary!(__tmp_30: Value<RandomAccessIterator<table28_result_convertible_to_bool_Badge> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_31: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_28: Value<RandomAccessIterator<table28_result_convertible_to_bool_Badge> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        assert!(
-            (Cpp17EqualityComparable::is_equal(
-                (temporary!(
-                    __tmp_28,
-                    ({
-                        temporary!(__tmp_29 = Rc::new(RefCell::new((badges).begin())));
-                        temporary!(__tmp_30 = Rc::new(RefCell::new((badges).end())));
-                        temporary!(__tmp_31 = Rc::new(RefCell::new(8)));
-                        find_18(
-                            __tmp_28.as_pointer(),
-                            ParameterObject::bind(__tmp_29.as_pointer()),
-                            ParameterObject::bind(__tmp_30.as_pointer()),
-                            LvalueRef::bind(__tmp_31.as_pointer()),
-                        )
-                    })
-                ))
-                .bind_lvalue_const(),
-                ((Rc::new(RefCell::new((badges).end()))).as_pointer()).bind_lvalue_const()
-            ))
-        )
+        assert!(Cpp17EqualityComparable::is_equal(
+            (temporary!(__tmp_28, {
+                temporary!(__tmp_29 = Rc::new(RefCell::new((badges).begin())));
+                temporary!(__tmp_30 = Rc::new(RefCell::new((badges).end())));
+                temporary!(__tmp_31 = Rc::new(RefCell::new(8)));
+                find_18(
+                    __tmp_28.as_pointer(),
+                    ParameterObject::bind(__tmp_29.as_pointer()),
+                    ParameterObject::bind(__tmp_30.as_pointer()),
+                    LvalueRef::bind(__tmp_31.as_pointer()),
+                )
+            }))
+            .bind_lvalue_const(),
+            ((Rc::new(RefCell::new((badges).end()))).as_pointer()).bind_lvalue_const()
+        ))
     };
 }
 libcc2rs::shared_static!(
@@ -1271,7 +1237,7 @@ pub fn test_20() {
             minor: 0,
         }));
     assert!(
-        (field!(
+        field!(
             (libcc2rs::max(
                 (old_version.as_pointer()).bind_lvalue_const(),
                 (new_version.as_pointer()).bind_lvalue_const()
@@ -1280,10 +1246,10 @@ pub fn test_20() {
             major
         )
         .read()
-            == 2)
+            == 2
     );
     assert!(
-        (field!(
+        field!(
             (libcc2rs::min(
                 (old_version.as_pointer()).bind_lvalue_const(),
                 (new_version.as_pointer()).bind_lvalue_const()
@@ -1292,21 +1258,21 @@ pub fn test_20() {
             major
         )
         .read()
-            == 1)
+            == 1
     );
-    assert!((less_calls_19.with(|rc| *rc.borrow()) == 2));
+    assert!(less_calls_19.with(|rc| *rc.borrow()) == 2);
     object!(
         mut versions,
-        (CxxVector<table29_member_operator_Version>),
+        CxxVector<table29_member_operator_Version>,
         |versions| CxxVector::construct(
-            (versions),
+            versions,
             (((Rc::new(RefCell::new(CxxInitializerList::new(
-                ((Rc::new(RefCell::new(Box::<[_]>::from([
+                (Rc::new(RefCell::new(Box::<[_]>::from([
                     table29_member_operator_Version { major: 2, minor: 1 },
                     table29_member_operator_Version { major: 1, minor: 9 },
                     table29_member_operator_Version { major: 2, minor: 0 },
                 ]))))
-                .decay()),
+                .decay(),
                 3
             ))))
             .as_pointer())
@@ -1342,23 +1308,23 @@ pub fn test_20() {
         }
     };
     assert!(
-        ((field!((versions).element((0_usize)), major).read() == 1)
-            && (field!((versions).element((0_usize)), minor).read() == 9))
+        (field!((versions).element(0_usize), major).read() == 1)
+            && (field!((versions).element(0_usize), minor).read() == 9)
     );
     assert!(
-        ((field!((versions).element((1_usize)), major).read() == 2)
-            && (field!((versions).element((1_usize)), minor).read() == 0))
+        (field!((versions).element(1_usize), major).read() == 2)
+            && (field!((versions).element(1_usize), minor).read() == 0)
     );
     assert!(
-        ((field!((versions).element((2_usize)), major).read() == 2)
-            && (field!((versions).element((2_usize)), minor).read() == 1))
+        (field!((versions).element(2_usize), major).read() == 2)
+            && (field!((versions).element(2_usize), minor).read() == 1)
     );
     {
         temporary!(__tmp_35: Value<RandomAccessIterator<table29_member_operator_Version> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_36: Value<RandomAccessIterator<table29_member_operator_Version> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_34: Value<RandomAccessIterator<table29_member_operator_Version> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
-            (field!(
+            field!(
                 Indirection::indirection(
                     (temporary!(__tmp_34, {
                         let __it =
@@ -1399,7 +1365,7 @@ pub fn test_20() {
                             }
                         }
                         Constructor::construct(
-                            (__tmp_34.as_pointer()),
+                            __tmp_34.as_pointer(),
                             (__best.as_pointer().bind_rvalue(),),
                         );
                     }))
@@ -1409,25 +1375,25 @@ pub fn test_20() {
                 minor
             )
             .read()
-                == 1)
+                == 1
         )
     };
     object!(downloads, std_map_table29_member_operator_Version__int__std_less_table29_member_operator_Version___std_allocator_std_pair_const_table29_member_operator_Version__int___::constructor_1());
-    (( { std_map_table29_member_operator_Version__int__std_less_table29_member_operator_Version___std_allocator_std_pair_const_table29_member_operator_Version__int___ :: operator_index_3 ( LvalueRef::bind(downloads .as_pointer() ) , LvalueRef ::bind ( new_version .as_pointer() ) , ) } ) ).as_pointer() .write( 7 ) ;
-    (( { std_map_table29_member_operator_Version__int__std_less_table29_member_operator_Version___std_allocator_std_pair_const_table29_member_operator_Version__int___ :: operator_index_3 ( LvalueRef::bind(downloads .as_pointer() ) , LvalueRef ::bind ( old_version .as_pointer() ) , ) } ) ).as_pointer() .write( 3 ) ;
+    (  { std_map_table29_member_operator_Version__int__std_less_table29_member_operator_Version___std_allocator_std_pair_const_table29_member_operator_Version__int___ :: operator_index_3 ( LvalueRef::bind(downloads .as_pointer() ) , LvalueRef ::bind ( new_version .as_pointer() ) , ) }   ).as_pointer() .write( 7 ) ;
+    (  { std_map_table29_member_operator_Version__int__std_less_table29_member_operator_Version___std_allocator_std_pair_const_table29_member_operator_Version__int___ :: operator_index_3 ( LvalueRef::bind(downloads .as_pointer() ) , LvalueRef ::bind ( old_version .as_pointer() ) , ) }   ).as_pointer() .write( 3 ) ;
     {
-        (( { std_map_table29_member_operator_Version__int__std_less_table29_member_operator_Version___std_allocator_std_pair_const_table29_member_operator_Version__int___ :: operator_index_3 ( LvalueRef::bind(downloads .as_pointer() ) , LvalueRef ::bind ( new_version .as_pointer() ) , ) } ) ).as_pointer().with_mut(|__v| *__v = *__v + 1 )
+        (  { std_map_table29_member_operator_Version__int__std_less_table29_member_operator_Version___std_allocator_std_pair_const_table29_member_operator_Version__int___ :: operator_index_3 ( LvalueRef::bind(downloads .as_pointer() ) , LvalueRef ::bind ( new_version .as_pointer() ) , ) }   ).as_pointer().with_mut(|__v| *__v = *__v + 1 )
     };
     assert!(
-        (({
+        ({
             std___cpp2rust_tree_table29_member_operator_Version__std_pair_const_table29_member_operator_Version__int___std___cpp2rust_key_of_map_table29_member_operator_Version__int___std_less_table29_member_operator_Version___std_allocator_std_pair_const_table29_member_operator_Version__int____true_::size ( LvalueRef::bind(field_ptr!(downloads .as_pointer() , __base) ) , )
-        }) == 2_usize)
+        }) == 2_usize
     );
     {
         temporary!(__tmp_37: Value<std___cpp2rust_tree_iterator_std_pair_const_table29_member_operator_Version__int___false_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        assert!((( (*(( * ( { std___cpp2rust_tree_iterator_std_pair_const_table29_member_operator_Version__int___false_ :: operator_arrow ( LvalueRef::bind(temporary!(__tmp_37 = Rc::new(RefCell::new(( { std___cpp2rust_tree_table29_member_operator_Version__std_pair_const_table29_member_operator_Version__int___std___cpp2rust_key_of_map_table29_member_operator_Version__int___std_less_table29_member_operator_Version___std_allocator_std_pair_const_table29_member_operator_Version__int____true_::begin_18 ( LvalueRef::bind(field_ptr!(downloads .as_pointer() , __base) ) , ) } ) )))) , ) } ) .upgrade().deref() ) ).1.borrow()) == 3 ) ))
+        assert!(   (*(  * ( { std___cpp2rust_tree_iterator_std_pair_const_table29_member_operator_Version__int___false_ :: operator_arrow ( LvalueRef::bind(temporary!(__tmp_37 = Rc::new(RefCell::new(  { std___cpp2rust_tree_table29_member_operator_Version__std_pair_const_table29_member_operator_Version__int___std___cpp2rust_key_of_map_table29_member_operator_Version__int___std_less_table29_member_operator_Version___std_allocator_std_pair_const_table29_member_operator_Version__int____true_::begin_18 ( LvalueRef::bind(field_ptr!(downloads .as_pointer() , __base) ) , ) }   )))) , ) } ) .upgrade().deref()   ).1.borrow()) == 3    )
     };
-    assert!((( ((( { std_map_table29_member_operator_Version__int__std_less_table29_member_operator_Version___std_allocator_std_pair_const_table29_member_operator_Version__int___ :: operator_index_3 ( LvalueRef::bind(downloads .as_pointer() ) , LvalueRef ::bind ( new_version .as_pointer() ) , ) } ) ).as_pointer().read()) == 8 ) ));
+    assert!(   ((  { std_map_table29_member_operator_Version__int__std_less_table29_member_operator_Version___std_allocator_std_pair_const_table29_member_operator_Version__int___ :: operator_index_3 ( LvalueRef::bind(downloads .as_pointer() ) , LvalueRef ::bind ( new_version .as_pointer() ) , ) }   ).as_pointer().read()) == 8    );
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -1444,7 +1410,7 @@ impl table29_other_operator_shapes_Weight {
         mut other: table29_other_operator_shapes_Weight,
     ) -> bool {
         let this = this.const_cast();
-        return (field!(this, grams).read() < other.grams);
+        return field!(this, grams).read() < other.grams;
     }
 }
 #[derive(TypeTraits)]
@@ -1462,7 +1428,7 @@ pub fn operator_lt_21(
 ) -> bool {
     let lhs = lhs.const_cast();
     let rhs = rhs.const_cast();
-    return ({ field!(lhs, millimeters).read() } < { field!(rhs, millimeters).read() });
+    return { field!(lhs, millimeters).read() } < { field!(rhs, millimeters).read() };
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -1510,11 +1476,11 @@ impl table29_other_operator_shapes_Length {
                     &(field!(_a0, meters).read()),
                 )),
             ));
-            if !(libcc2rs::is_eq(({ (*cmp.borrow()) }))) {
-                return (*cmp.borrow());
+            if !(libcc2rs::is_eq({ *cmp.borrow() })) {
+                return *cmp.borrow();
             }
         }
-        return (*libcc2rs::strong_ordering_equal().upgrade().deref());
+        return *libcc2rs::strong_ordering_equal().upgrade().deref();
     }
     pub fn operator_eq(
         this: LvalueRef<Const<Self>>,
@@ -1522,7 +1488,7 @@ impl table29_other_operator_shapes_Length {
     ) -> bool {
         let this = this.const_cast();
         let _a0 = _a0.const_cast();
-        return ({ field!(this, meters).read() } == { field!(_a0, meters).read() });
+        return { field!(this, meters).read() } == { field!(_a0, meters).read() };
     }
 }
 pub fn test_22() {
@@ -1530,7 +1496,7 @@ pub fn test_22() {
         temporary!(__tmp_38: Value<table29_other_operator_shapes_Weight > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_39: Value<table29_other_operator_shapes_Weight > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
-            (field!(
+            field!(
                 (libcc2rs::max(
                     (temporary!(
                         __tmp_38 = Rc::new(RefCell::new(table29_other_operator_shapes_Weight {
@@ -1549,14 +1515,14 @@ pub fn test_22() {
                 grams
             )
             .read()
-                == 5)
+                == 5
         )
     };
     {
         temporary!(__tmp_40: Value<table29_other_operator_shapes_Height > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_41: Value<table29_other_operator_shapes_Height > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
-            (field!(
+            field!(
                 (libcc2rs::min(
                     (temporary!(
                         __tmp_40 = Rc::new(RefCell::new(table29_other_operator_shapes_Height {
@@ -1575,14 +1541,14 @@ pub fn test_22() {
                 millimeters
             )
             .read()
-                == 30)
+                == 30
         )
     };
     {
         temporary!(__tmp_42: Value<table29_other_operator_shapes_Depth > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_43: Value<table29_other_operator_shapes_Depth > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
-            (field!(
+            field!(
                 (libcc2rs::max(
                     (temporary!(
                         __tmp_42 = Rc::new(RefCell::new(table29_other_operator_shapes_Depth {
@@ -1601,14 +1567,14 @@ pub fn test_22() {
                 millimeters
             )
             .read()
-                == 7)
+                == 7
         )
     };
     {
         temporary!(__tmp_44: Value<table29_other_operator_shapes_Length > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_45: Value<table29_other_operator_shapes_Length > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
-            (field!(
+            field!(
                 (libcc2rs::min(
                     (temporary!(
                         __tmp_44 = Rc::new(RefCell::new(table29_other_operator_shapes_Length {
@@ -1627,7 +1593,7 @@ pub fn test_22() {
                 meters
             )
             .read()
-                == 2)
+                == 2
         )
     };
 }
@@ -1673,7 +1639,7 @@ pub fn test_23() {
         temporary!(__tmp_46: Value<table29_result_convertible_to_bool_Priority > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_47: Value<table29_result_convertible_to_bool_Priority > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
-            (field!(
+            field!(
                 (libcc2rs::max(
                     (temporary!(
                         __tmp_46 =
@@ -1694,14 +1660,14 @@ pub fn test_23() {
                 level
             )
             .read()
-                == 6)
+                == 6
         )
     };
     {
         temporary!(__tmp_48: Value<table29_result_convertible_to_bool_Priority > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_49: Value<table29_result_convertible_to_bool_Priority > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
-            (field!(
+            field!(
                 (libcc2rs::min(
                     (temporary!(
                         __tmp_48 =
@@ -1722,21 +1688,21 @@ pub fn test_23() {
                 level
             )
             .read()
-                == 2)
+                == 2
         )
     };
     object!(
         mut priorities,
-        (CxxVector<table29_result_convertible_to_bool_Priority>),
+        CxxVector<table29_result_convertible_to_bool_Priority>,
         |priorities| CxxVector::construct(
-            (priorities),
+            priorities,
             (((Rc::new(RefCell::new(CxxInitializerList::new(
-                ((Rc::new(RefCell::new(Box::<[_]>::from([
+                (Rc::new(RefCell::new(Box::<[_]>::from([
                     table29_result_convertible_to_bool_Priority { level: 5 },
                     table29_result_convertible_to_bool_Priority { level: 1 },
                     table29_result_convertible_to_bool_Priority { level: 3 },
                 ]))))
-                .decay()),
+                .decay(),
                 3
             ))))
             .as_pointer())
@@ -1771,15 +1737,15 @@ pub fn test_23() {
             reorder(__order, __at);
         }
     };
-    assert!((field!((priorities).element((0_usize)), level).read() == 1));
-    assert!((field!((priorities).element((1_usize)), level).read() == 3));
-    assert!((field!((priorities).element((2_usize)), level).read() == 5));
+    assert!(field!((priorities).element(0_usize), level).read() == 1);
+    assert!(field!((priorities).element(1_usize), level).read() == 3);
+    assert!(field!((priorities).element(2_usize), level).read() == 5);
     {
         temporary!(__tmp_53: Value<RandomAccessIterator<table29_result_convertible_to_bool_Priority> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_54: Value<RandomAccessIterator<table29_result_convertible_to_bool_Priority> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_52: Value<RandomAccessIterator<table29_result_convertible_to_bool_Priority> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
-            (field!(
+            field!(
                 Indirection::indirection(
                     (temporary!(__tmp_52, {
                         let __it =
@@ -1820,7 +1786,7 @@ pub fn test_23() {
                             }
                         }
                         Constructor::construct(
-                            (__tmp_52.as_pointer()),
+                            __tmp_52.as_pointer(),
                             (__best.as_pointer().bind_rvalue(),),
                         );
                     }))
@@ -1830,7 +1796,7 @@ pub fn test_23() {
                 level
             )
             .read()
-                == 5)
+                == 5
         )
     };
 }
@@ -1850,93 +1816,93 @@ impl pairs_spec_p3_members_order_pairs_Rank {
     ) -> bool {
         let this = this.const_cast();
         let other = other.const_cast();
-        return ({ field!(this, value).read() } < { field!(other, value).read() });
+        return { field!(this, value).read() } < { field!(other, value).read() };
     }
 }
 pub fn test_24() {
     let low: Value<(Value<pairs_spec_p3_members_order_pairs_Rank>, Value<i32>)> =
         Rc::new(RefCell::new((
-            Rc::new(RefCell::new(
-                (pairs_spec_p3_members_order_pairs_Rank { value: 1 }),
-            )),
-            Rc::new(RefCell::new((9))),
+            Rc::new(RefCell::new(pairs_spec_p3_members_order_pairs_Rank {
+                value: 1,
+            })),
+            Rc::new(RefCell::new(9)),
         )));
     let high: Value<(Value<pairs_spec_p3_members_order_pairs_Rank>, Value<i32>)> =
         Rc::new(RefCell::new((
-            Rc::new(RefCell::new(
-                (pairs_spec_p3_members_order_pairs_Rank { value: 2 }),
-            )),
-            Rc::new(RefCell::new((0))),
+            Rc::new(RefCell::new(pairs_spec_p3_members_order_pairs_Rank {
+                value: 2,
+            })),
+            Rc::new(RefCell::new(0)),
         )));
     let high_later: Value<(Value<pairs_spec_p3_members_order_pairs_Rank>, Value<i32>)> =
         Rc::new(RefCell::new((
-            Rc::new(RefCell::new(
-                (pairs_spec_p3_members_order_pairs_Rank { value: 2 }),
-            )),
-            Rc::new(RefCell::new((5))),
+            Rc::new(RefCell::new(pairs_spec_p3_members_order_pairs_Rank {
+                value: 2,
+            })),
+            Rc::new(RefCell::new(5)),
         )));
+    assert!(LessThanComparable::is_less(
+        (low.as_pointer()).bind_lvalue_const(),
+        (high.as_pointer()).bind_lvalue_const()
+    ));
+    assert!(LessThanComparable::is_less(
+        (high.as_pointer()).bind_lvalue_const(),
+        (high_later.as_pointer()).bind_lvalue_const()
+    ));
+    assert!(LessThanComparable::is_less(
+        (low.as_pointer()).bind_lvalue_const(),
+        (high_later.as_pointer()).bind_lvalue_const()
+    ));
+    assert!(!LessThanComparable::is_less(
+        (high.as_pointer()).bind_lvalue_const(),
+        (low.as_pointer()).bind_lvalue_const()
+    ));
+    assert!(!LessThanComparable::is_less(
+        (high_later.as_pointer()).bind_lvalue_const(),
+        (high.as_pointer()).bind_lvalue_const()
+    ));
     assert!(
-        (LessThanComparable::is_less(
-            (low.as_pointer()).bind_lvalue_const(),
-            (high.as_pointer()).bind_lvalue_const()
-        ))
-    );
-    assert!(
-        (LessThanComparable::is_less(
-            (high.as_pointer()).bind_lvalue_const(),
-            (high_later.as_pointer()).bind_lvalue_const()
-        ))
-    );
-    assert!(
-        (LessThanComparable::is_less(
-            (low.as_pointer()).bind_lvalue_const(),
-            (high_later.as_pointer()).bind_lvalue_const()
-        ))
-    );
-    assert!(
-        (!LessThanComparable::is_less(
-            (high.as_pointer()).bind_lvalue_const(),
-            (low.as_pointer()).bind_lvalue_const()
-        ))
-    );
-    assert!(
-        (!LessThanComparable::is_less(
-            (high_later.as_pointer()).bind_lvalue_const(),
-            (high.as_pointer()).bind_lvalue_const()
-        ))
-    );
-    assert!(
-        (!(LessThanComparable::is_less(
+        !(LessThanComparable::is_less(
             (high.as_pointer()).bind_lvalue_const(),
             (low.as_pointer()).bind_lvalue_const()
-        )))
+        ))
     );
-    assert!(
-        ({
-            ((*(*(libcc2rs::max(
-                (low.as_pointer()).bind_lvalue_const(),
-                (high.as_pointer()).bind_lvalue_const(),
-            ))
-            .const_cast()
-            .upgrade()
-            .deref())
-            .1
-            .borrow())
-                == 0)
-        })
-    );
+    assert!({
+        (*(*(libcc2rs::max(
+            (low.as_pointer()).bind_lvalue_const(),
+            (high.as_pointer()).bind_lvalue_const(),
+        ))
+        .const_cast()
+        .upgrade()
+        .deref())
+        .1
+        .borrow())
+            == 0
+    });
 }
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    ({ test_16() });
-    ({ test_17() });
-    ({ test_20() });
-    ({ test_22() });
-    ({ test_23() });
-    ({ test_24() });
+    {
+        test_16()
+    };
+    {
+        test_17()
+    };
+    {
+        test_20()
+    };
+    {
+        test_22()
+    };
+    {
+        test_23()
+    };
+    {
+        test_24()
+    };
     return 0;
 }
 pub fn find_18(
@@ -1955,23 +1921,21 @@ pub fn find_18(
             ((last).clone()).bind_lvalue_const(),
         )) && (!({
             table28_result_convertible_to_bool_Truth::to_bool(LvalueRef::bind(temporary!(
-                __tmp_55 = Rc::new(RefCell::new(
-                    ({
-                        table28_result_convertible_to_bool_Badge::operator_eq(
-                            LvalueRef::bind(
-                                (Indirection::indirection(((first).clone()).bind_lvalue_const()))
-                                    .as_pointer(),
-                            ),
-                            LvalueRef::bind((value).clone()),
-                        )
-                    })
-                ))
+                __tmp_55 = Rc::new(RefCell::new({
+                    table28_result_convertible_to_bool_Badge::operator_eq(
+                        LvalueRef::bind(
+                            (Indirection::indirection(((first).clone()).bind_lvalue_const()))
+                                .as_pointer(),
+                        ),
+                        LvalueRef::bind((value).clone()),
+                    )
+                }))
             )))
         }))
     } {
         PrefixIncrement::prefix_increment(((first).clone()).bind_lvalue()).as_pointer();
     }
-    Constructor::construct((__return.clone()), (((first).clone()).bind_rvalue(),));
+    Constructor::construct(__return.clone(), (((first).clone()).bind_rvalue(),));
     return;
 }
 impl Cpp17EqualityComparable<Self, LvalueRef<Self>, LvalueRef<Const<Self>>>
@@ -1981,9 +1945,9 @@ impl Cpp17EqualityComparable<Self, LvalueRef<Self>, LvalueRef<Const<Self>>>
     fn equal(__return: Ptr<bool>, a: LvalueRef<Self>, b: LvalueRef<Const<Self>>) {
         let a = a.as_pointer();
         let b = b.const_cast();
-        __return.write(
-            ({ Self::operator_eq(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone())) }),
-        );
+        __return.write({
+            Self::operator_eq(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone()))
+        });
     }
 }
 impl Cpp17EqualityComparable<Self, LvalueRef<Self>, LvalueRef<Self>>
@@ -1993,9 +1957,9 @@ impl Cpp17EqualityComparable<Self, LvalueRef<Self>, LvalueRef<Self>>
     fn equal(__return: Ptr<bool>, a: LvalueRef<Self>, b: LvalueRef<Self>) {
         let a = a.as_pointer();
         let b = b.as_pointer();
-        __return.write(
-            ({ Self::operator_eq(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone())) }),
-        );
+        __return.write({
+            Self::operator_eq(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone()))
+        });
     }
 }
 impl AssignableFrom<LvalueRef<Self>> for table28_equal_operator_Ticket {
@@ -2022,9 +1986,9 @@ impl Cpp17EqualityComparable<Self, LvalueRef<Self>, LvalueRef<Const<Self>>>
     ) {
         let a = a.as_pointer();
         let b = b.const_cast();
-        __return.write(
-            ({ Self::operator_eq(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone())) }),
-        );
+        __return.write({
+            Self::operator_eq(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone()))
+        });
     }
 }
 impl LessThanComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>>
@@ -2034,9 +1998,9 @@ impl LessThanComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>>
     fn less(__return: Ptr<bool>, a: LvalueRef<Const<Self>>, b: LvalueRef<Const<Self>>) {
         let a = a.const_cast();
         let b = b.const_cast();
-        __return.write(
-            ({ Self::operator_lt(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone())) }),
-        );
+        __return.write({
+            Self::operator_lt(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone()))
+        });
     }
 }
 impl LessThanComparable<Self, LvalueRef<Self>, LvalueRef<Self>>
@@ -2046,9 +2010,9 @@ impl LessThanComparable<Self, LvalueRef<Self>, LvalueRef<Self>>
     fn less(__return: Ptr<bool>, a: LvalueRef<Self>, b: LvalueRef<Self>) {
         let a = a.as_pointer();
         let b = b.as_pointer();
-        __return.write(
-            ({ Self::operator_lt(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone())) }),
-        );
+        __return.write({
+            Self::operator_lt(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone()))
+        });
     }
 }
 impl LessThanComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>>
@@ -2058,7 +2022,7 @@ impl LessThanComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>>
     fn less(__return: Ptr<bool>, a: LvalueRef<Const<Self>>, b: LvalueRef<Const<Self>>) {
         let a = a.const_cast();
         let b = b.const_cast();
-        __return.write(({ Self::operator_lt(LvalueRef::bind((a).clone()), b.read()) }));
+        __return.write({ Self::operator_lt(LvalueRef::bind((a).clone()), b.read()) });
     }
 }
 impl LessThanComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>>
@@ -2068,9 +2032,8 @@ impl LessThanComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>>
     fn less(__return: Ptr<bool>, a: LvalueRef<Const<Self>>, b: LvalueRef<Const<Self>>) {
         let a = a.const_cast();
         let b = b.const_cast();
-        __return.write(
-            ({ operator_lt_21(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone())) }),
-        );
+        __return
+            .write({ operator_lt_21(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone())) });
     }
 }
 impl LessThanComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>>
@@ -2080,9 +2043,9 @@ impl LessThanComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>>
     fn less(__return: Ptr<bool>, a: LvalueRef<Const<Self>>, b: LvalueRef<Const<Self>>) {
         let a = a.const_cast();
         let b = b.const_cast();
-        __return.write(libcc2rs::is_lt(
-            ({ Self::operator_cmp(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone())) }),
-        ));
+        __return.write(libcc2rs::is_lt({
+            Self::operator_cmp(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone()))
+        }));
     }
 }
 impl LessThanComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>>
@@ -2092,9 +2055,9 @@ impl LessThanComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>>
     fn less(__return: Ptr<bool>, a: LvalueRef<Const<Self>>, b: LvalueRef<Const<Self>>) {
         let a = a.const_cast();
         let b = b.const_cast();
-        __return.write(libcc2rs::is_lt(
-            ({ Self::operator_cmp(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone())) }),
-        ));
+        __return.write(libcc2rs::is_lt({
+            Self::operator_cmp(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone()))
+        }));
     }
 }
 impl LessThanComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>>
@@ -2108,9 +2071,9 @@ impl LessThanComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>>
     ) {
         let a = a.const_cast();
         let b = b.const_cast();
-        __return.write(
-            ({ Self::operator_lt(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone())) }),
-        );
+        __return.write({
+            Self::operator_lt(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone()))
+        });
     }
 }
 impl LessThanComparable<Self, LvalueRef<Self>, LvalueRef<Self>>
@@ -2124,9 +2087,9 @@ impl LessThanComparable<Self, LvalueRef<Self>, LvalueRef<Self>>
     ) {
         let a = a.as_pointer();
         let b = b.as_pointer();
-        __return.write(
-            ({ Self::operator_lt(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone())) }),
-        );
+        __return.write({
+            Self::operator_lt(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone()))
+        });
     }
 }
 impl LessThanComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>>
@@ -2136,9 +2099,9 @@ impl LessThanComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>>
     fn less(__return: Ptr<bool>, a: LvalueRef<Const<Self>>, b: LvalueRef<Const<Self>>) {
         let a = a.const_cast();
         let b = b.const_cast();
-        __return.write(
-            ({ Self::operator_lt(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone())) }),
-        );
+        __return.write({
+            Self::operator_lt(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone()))
+        });
     }
 }
 impl Swappable
@@ -2176,7 +2139,7 @@ impl PostfixIncrement<LvalueRef<Self>>
     type PostfixIncrementResult = Self;
     fn postfix_increment(__return: Ptr<Self>, a: LvalueRef<Self>) {
         let a = a.as_pointer();
-        __return.write(({ Self::operator_post_inc_7(LvalueRef::bind((a).clone()), 0) }));
+        __return.write({ Self::operator_post_inc_7(LvalueRef::bind((a).clone()), 0) });
     }
 }
 impl Constructor<(LvalueRef<Const<Self>>,)> for table29_member_operator_Version {
@@ -2196,13 +2159,13 @@ impl Constructor<(RvalueRef<Const<Self>>,)> for table29_member_operator_Version 
 impl ConvertibleTo<bool> for table28_result_convertible_to_bool_Truth {
     fn convert(__return: Ptr<bool>, from: RvalueRef<Self>) {
         let from = from.as_pointer();
-        __return.write(({ Self::to_bool(LvalueRef::bind((from).clone())) }));
+        __return.write({ Self::to_bool(LvalueRef::bind((from).clone())) });
     }
 }
 impl ConvertibleTo<bool> for table29_result_convertible_to_bool_Truth {
     fn convert(__return: Ptr<bool>, from: RvalueRef<Self>) {
         let from = from.as_pointer();
-        __return.write(({ Self::to_bool(LvalueRef::bind((from).clone())) }));
+        __return.write({ Self::to_bool(LvalueRef::bind((from).clone())) });
     }
 }
 impl Constructor<(LvalueRef<Const<Self>>,)>

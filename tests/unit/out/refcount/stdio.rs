@@ -57,10 +57,10 @@ pub fn test_fputs_1() {
         }
     };
     let buf: Value<Box<[i8]>> = Rc::new(RefCell::new(Box::<[_]>::from([
-        (('b' as i32) as i8),
-        (('u' as i32) as i8),
-        (('f' as i32) as i8),
-        (('\0' as i32) as i8),
+        ('b' as i32) as i8,
+        ('u' as i32) as i8,
+        ('f' as i32) as i8,
+        ('\0' as i32) as i8,
     ])));
     match (buf.decay())
         .with_c_bytes(|__bytes| (libcc2rs::c_stdout()).write_stream(__bytes) == __bytes.len())
@@ -96,9 +96,9 @@ pub fn test_puts_2() {
     };
 }
 pub fn test_fileno_3() {
-    assert!(((libcc2rs::c_stdin()).with(|__f| __f.fd) == 0));
-    assert!(((libcc2rs::c_stdout()).with(|__f| __f.fd) == 1));
-    assert!(((libcc2rs::c_stderr()).with(|__f| __f.fd) == 2));
+    assert!((libcc2rs::c_stdin()).with(|__f| __f.fd) == 0);
+    assert!((libcc2rs::c_stdout()).with(|__f| __f.fd) == 1);
+    assert!((libcc2rs::c_stderr()).with(|__f| __f.fd) == 2);
     let mut file: Ptr<i8> = Ptr::<i8>::from_string_literal(b"cpp2rust_fileno_test.tmp");
     let mut fp: Ptr<CFile> = match CFile::open(
         &(file).to_c_u8_bytes(),
@@ -107,17 +107,17 @@ pub fn test_fileno_3() {
         Some(__f) => Ptr::alloc(__f),
         None => Ptr::null(),
     };
-    assert!((!((fp).is_null())));
-    assert!(((fp).with(|__f| __f.fd) > 2));
-    libcc2rs::c_fclose(((fp).clone()));
+    assert!(!((fp).is_null()));
+    assert!((fp).with(|__f| __f.fd) > 2);
+    libcc2rs::c_fclose((fp).clone());
     assert!(
-        (match (file).with_c_bytes(|__path| nix::unistd::unlink(__path)) {
+        match (file).with_c_bytes(|__path| nix::unistd::unlink(__path)) {
             Ok(()) => 0,
             Err(__e) => {
                 libcc2rs::cpp2rust_errno().write(__e as i32);
                 -1
             }
-        } == 0)
+        } == 0
     );
 }
 pub fn main() {
@@ -125,10 +125,18 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    ({ test_fputc_0() });
-    ({ test_fputs_1() });
-    ({ test_puts_2() });
-    ({ test_fileno_3() });
+    {
+        test_fputc_0()
+    };
+    {
+        test_fputs_1()
+    };
+    {
+        test_puts_2()
+    };
+    {
+        test_fileno_3()
+    };
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

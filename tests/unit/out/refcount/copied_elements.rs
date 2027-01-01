@@ -75,12 +75,12 @@ impl Vec_Res_ {
     }
     pub fn make(this: LvalueRef<Self>, mut n: usize) {
         let this = this.as_pointer();
-        let __rhs = libcc2rs::c_malloc(((n as u64).wrapping_mul((40usize as u64)) as usize))
+        let __rhs = libcc2rs::c_malloc((n as u64).wrapping_mul(40usize as u64) as usize)
             .reinterpret_cast::<Res>();
         field!(this, ptr).write(__rhs);
         {
             let mut i: usize = 0_usize;
-            'loop_: while (i < n) {
+            'loop_: while i < n {
                 'for_body: {
                     {
                         let __p = ((field!(this, ptr).cloned().offset((i) as isize)).to_any())
@@ -99,17 +99,17 @@ impl CopyAssignable for Vec_Res_ {
     fn copy_assign(this: LvalueRef<Self>, o: LvalueRef<Const<Vec_Res_>>) -> LvalueRef<Vec_Res_> {
         let this = this.as_pointer();
         let o = o.const_cast();
-        if (this == (o)) {
+        if this == (o) {
             return LvalueRef::bind((this).clone());
         }
         let __rhs = libcc2rs::c_malloc(
-            ((field!(o, size).read() as u64).wrapping_mul((40usize as u64)) as usize),
+            (field!(o, size).read() as u64).wrapping_mul(40usize as u64) as usize,
         )
         .reinterpret_cast::<Res>();
         field!(this, ptr).write(__rhs);
         {
             let mut i: usize = 0_usize;
-            'loop_: while ({ i } < { field!(o, size).read() }) {
+            'loop_: while { i } < { field!(o, size).read() } {
                 'for_body: {
                     {
                         let __p = ((field!(this, ptr).cloned().offset((i) as isize)).to_any())
@@ -132,7 +132,7 @@ impl Destructible for Vec_Res_ {
         let this = this.as_pointer();
         {
             let mut i: usize = 0_usize;
-            'loop_: while (i < field!(this, size).read()) {
+            'loop_: while i < field!(this, size).read() {
                 'for_body: {
                     Destructible::destroy(ReferenceBinding::bind_lvalue(
                         field!(this, ptr).cloned().offset((i) as isize),
@@ -141,7 +141,7 @@ impl Destructible for Vec_Res_ {
                 i.postfix_inc();
             }
         }
-        libcc2rs::c_free(((field!(this, ptr).cloned()).to_any()));
+        libcc2rs::c_free((field!(this, ptr).cloned()).to_any());
     }
 }
 impl Default for Vec_Res_ {
@@ -208,25 +208,25 @@ fn main_0() -> i32 {
         };
         let v: Value<Slice> = Rc::new(RefCell::new(Slice { ptr: r.decay() }));
         let t: Value<Copier_Res_> = Rc::new(RefCell::new(Copier_Res_ { ptr: r.decay() }));
-        let mut a: Ptr<Res> = ({ c1_1(LvalueRef::bind(v.as_pointer()), 1) });
-        let mut b: Ptr<Res> = ({
+        let mut a: Ptr<Res> = { c1_1(LvalueRef::bind(v.as_pointer()), 1) };
+        let mut b: Ptr<Res> = {
             Copier_Res_::copy(
                 LvalueRef::bind(t.as_pointer()),
                 LvalueRef::bind(t.as_pointer()),
                 1,
             )
-        });
-        let mut c: Ptr<Res> = ({
+        };
+        let mut c: Ptr<Res> = {
             Copier_Res_::copy2(
                 LvalueRef::bind(t.as_pointer()),
                 r.decay().offset((1) as isize),
             )
-        });
+        };
         printf!(
             b"%s%s%s\n",
-            (field_ref!(a, name).decay()),
-            (field_ref!(b, name).decay()),
-            (field_ref!(c, name).decay())
+            field_ref!(a, name).decay(),
+            field_ref!(b, name).decay(),
+            field_ref!(c, name).decay()
         );
         {
             let __p = (a).clone();
@@ -252,7 +252,9 @@ fn main_0() -> i32 {
     }
     let a: Value<Vec_Res_> = Rc::new(RefCell::new(<Vec_Res_>::default()));
     let _dtor_a = DestroyGuard::new(&a);
-    ({ Vec_Res_::make(LvalueRef::bind(a.as_pointer()), 2_usize) });
+    {
+        Vec_Res_::make(LvalueRef::bind(a.as_pointer()), 2_usize)
+    };
     {
         let __s = (Ptr::<i8>::from_string_literal(b"x")).to_c_bytes();
         field!(elem!({ (*a.borrow()).ptr.clone() }, 0), name)
@@ -272,9 +274,9 @@ fn main_0() -> i32 {
     };
     printf!(
         b"%s %s %s %u\n",
-        (field_ref!({ (*a.borrow()).ptr.clone() }.offset((0) as isize), name).decay()),
-        (field_ref!({ (*b.borrow()).ptr.clone() }.offset((0) as isize), name).decay()),
-        (field_ref!({ (*b.borrow()).ptr.clone() }.offset((1) as isize), name).decay()),
+        field_ref!({ (*a.borrow()).ptr.clone() }.offset((0) as isize), name).decay(),
+        field_ref!({ (*b.borrow()).ptr.clone() }.offset((0) as isize), name).decay(),
+        field_ref!({ (*b.borrow()).ptr.clone() }.offset((1) as isize), name).decay(),
         field!(field!(elem!({ (*b.borrow()).ptr.clone() }, 1), id), v).read()
     );
     0

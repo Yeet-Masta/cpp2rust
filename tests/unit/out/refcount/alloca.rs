@@ -17,13 +17,13 @@ pub struct P {
 pub fn sum_0(mut n: i32) -> i32 {
     let __frame = ::libcc2rs::Frame::default();
     let mut a: Ptr<i32> = __frame
-        .alloca((n as usize).wrapping_mul((::std::mem::size_of::<i32>() as usize)))
+        .alloca((n as usize).wrapping_mul(::std::mem::size_of::<i32>() as usize))
         .reinterpret_cast::<i32>();
     {
         let mut i: i32 = 0;
-        'loop_: while (i < n) {
+        'loop_: while i < n {
             'for_body: {
-                elem!(a, i).write((i * i));
+                elem!(a, i).write(i * i);
             }
             i.postfix_inc();
         }
@@ -31,9 +31,9 @@ pub fn sum_0(mut n: i32) -> i32 {
     let mut s: i32 = 0;
     {
         let mut i: i32 = 0;
-        'loop_: while (i < n) {
+        'loop_: while i < n {
             'for_body: {
-                s += (elem!(a, i).read());
+                s += elem!(a, i).read();
             }
             i.postfix_inc();
         }
@@ -46,17 +46,17 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     let __frame = ::libcc2rs::Frame::default();
-    printf!(b"%d\n", ({ sum_0(10,) }));
+    printf!(b"%d\n", { sum_0(10,) });
     let mut s: Ptr<i8> = __frame.alloca(20_usize).reinterpret_cast::<i8>();
     {
         let mut __s = (Ptr::<i8>::from_string_literal(b"hello")).to_c_u8_bytes();
         __s.push(0);
         (s).write_c_bytes(&__s);
-        ((s).clone())
+        (s).clone()
     };
     printf!(b"%s\n", (s).clone());
     let mut p: Ptr<P> = __frame
-        .alloca((2_usize).wrapping_mul((16usize as usize)))
+        .alloca((2_usize).wrapping_mul(16usize as usize))
         .reinterpret_cast::<P>();
     field!(elem!(p, 1), b).write(2.5_f64);
     field!(elem!(p, 1), a).write(3);
@@ -67,13 +67,13 @@ fn main_0() -> i32 {
     );
     {
         let mut i: i32 = 0;
-        'loop_: while (i < 3) {
+        'loop_: while i < 3 {
             'for_body: {
                 let mut l: Ptr<i64> = __frame
                     .alloca(::std::mem::size_of::<i64>())
                     .reinterpret_cast::<i64>();
-                l.write((i as i64));
-                printf!(b"%ld ", (l.read()));
+                l.write(i as i64);
+                printf!(b"%ld ", l.read());
             }
             i.postfix_inc();
         }

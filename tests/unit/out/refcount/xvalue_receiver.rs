@@ -21,7 +21,7 @@ impl O {
     }
     pub fn constructor_2(this: Ptr<Self>, o: LvalueRef<Const<O>>) {
         let o = o.const_cast();
-        field!(this, v).write((field!(o, v).read() + 1));
+        field!(this, v).write(field!(o, v).read() + 1);
     }
 }
 #[derive(TypeTraits, CppRecord)]
@@ -38,7 +38,7 @@ impl R {
     }
     pub fn to_O(this: LvalueRef<Self>, __return: Ptr<O>) {
         let this = this.as_pointer();
-        O::constructor_1(__return.clone(), (field!(this, p).cloned().read()));
+        O::constructor_1(__return.clone(), field!(this, p).cloned().read());
         return;
     }
 }
@@ -65,7 +65,7 @@ impl S {
     }
     pub fn to_i32(this: LvalueRef<Const<Self>>) -> i32 {
         let this = this.const_cast();
-        return (array_elem!(this, p, 0).read());
+        return array_elem!(this, p, 0).read();
     }
     pub fn get(this: RvalueRef<Self>) -> i32 {
         let this = this.as_pointer();
@@ -79,12 +79,14 @@ impl S {
 pub fn f_0(__return: Ptr<O>, x: i32) {
     let x: Value<i32> = Rc::new(RefCell::new(x));
     object!(r, R::constructor_1(LvalueRef::bind(x.as_pointer())));
-    ({ R::to_O(LvalueRef::bind(r.as_pointer()), __return.clone()) });
+    {
+        R::to_O(LvalueRef::bind(r.as_pointer()), __return.clone())
+    };
     return;
 }
 pub fn g_1(mut x: i32) -> i32 {
     object!(r, S::constructor_1(x));
-    return ({ S::to_i32(LvalueRef::bind(r.as_pointer())) });
+    return { S::to_i32(LvalueRef::bind(r.as_pointer())) };
 }
 pub fn main() {
     __cpp2rust_init_globals();
@@ -95,19 +97,19 @@ fn main_0() -> i32 {
         temporary!(__tmp_0: Value<O > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         printf!(
             b"%d %d\n",
-            field!(temporary!(__tmp_0, ({ f_0(__tmp_0.as_pointer(), 4,) })), v).read(),
-            ({ g_1(5,) })
+            field!(temporary!(__tmp_0, { f_0(__tmp_0.as_pointer(), 4,) }), v).read(),
+            { g_1(5,) }
         )
     };
     object!(s, S::constructor_1(7));
-    let mut a: i32 = ({ S::get(RvalueRef::bind(s.as_pointer())) });
-    a += ({ S::get(RvalueRef::bind(s.as_pointer())) });
+    let mut a: i32 = { S::get(RvalueRef::bind(s.as_pointer())) };
+    a += { S::get(RvalueRef::bind(s.as_pointer())) };
     {
         ({ S::ref_(LvalueRef::bind(s.as_pointer())) })
             .as_pointer()
             .with_mut(|__v| *__v = *__v + 10)
     };
-    printf!(b"%d %d\n", a, (array_elem!(s.as_pointer(), p, 0).read()));
+    printf!(b"%d %d\n", a, array_elem!(s.as_pointer(), p, 0).read());
     0
 }
 pub fn __cpp2rust_init_globals() {}

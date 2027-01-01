@@ -34,7 +34,7 @@ impl Owner {
                 }));
             },
             || -> i32 {
-                return ({ (*self_.borrow()).p.clone() }.read());
+                return { (*self_.borrow()).p.clone() }.read();
             }
         );
     }
@@ -61,15 +61,15 @@ fn main_0() -> i32 {
             }));
         },
         || -> i32 {
-            return ({ (*h.borrow()).p.clone() }.read());
+            return { (*h.borrow()).p.clone() }.read();
         }
     )));
     let _dtor_f = DestroyGuard::new(&f);
-    assert!((({ (*o.borrow()).p.clone() }).is_null()));
-    assert!(({ (({ (*f.borrow()).call() }) == 5) }));
+    assert!(({ (*o.borrow()).p.clone() }).is_null());
+    assert!({ ({ (*f.borrow()).call() }) == 5 });
     let g: Value<FnPtr<fn() -> i32>> = Rc::new(RefCell::new((*f.borrow()).move_from()));
     let _dtor_g = DestroyGuard::new(&g);
-    assert!(({ (({ (*g.borrow()).call() }) == 5) }));
+    assert!({ ({ (*g.borrow()).call() }) == 5 });
     let total: Value<i32> = Rc::new(RefCell::new(0));
     let consume: Value<FnPtr<fn()>> = Rc::new(RefCell::new(lambda!(
         {
@@ -83,23 +83,27 @@ fn main_0() -> i32 {
         },
         || {
             {
-                let __rhs = ({ (*h.borrow()).p.clone() }.read());
+                let __rhs = { (*h.borrow()).p.clone() }.read();
                 total.with_mut(|__v| *__v = *__v + __rhs)
             };
             { (*h.borrow()).p.clone() }.write(0);
         }
     )));
     let _dtor_consume = DestroyGuard::new(&consume);
-    ({ (*consume.borrow()).call() });
-    ({ (*consume.borrow()).call() });
-    assert!(({ ((*total.borrow()) == 7) }));
+    {
+        (*consume.borrow()).call()
+    };
+    {
+        (*consume.borrow()).call()
+    };
+    assert!({ (*total.borrow()) == 7 });
     object!(o2, Owner::constructor_1(9));
-    let t: Value<FnPtr<fn() -> i32>> = Rc::new(RefCell::new(
-        ({ Owner::take(LvalueRef::bind(o2.as_pointer())) }),
-    ));
+    let t: Value<FnPtr<fn() -> i32>> = Rc::new(RefCell::new({
+        Owner::take(LvalueRef::bind(o2.as_pointer()))
+    }));
     let _dtor_t = DestroyGuard::new(&t);
-    assert!((({ (*o2.borrow()).p.clone() }).is_null()));
-    assert!(({ (({ (*t.borrow()).call() }) == 9) }));
+    assert!(({ (*o2.borrow()).p.clone() }).is_null());
+    assert!({ ({ (*t.borrow()).call() }) == 9 });
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

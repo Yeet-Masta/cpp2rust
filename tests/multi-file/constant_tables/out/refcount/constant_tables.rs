@@ -14,13 +14,13 @@ fn main_0() -> i32 {
     let mut hash: u32 = 1_u32;
     {
         let mut i: i32 = 0;
-        'loop_: while (i < 4096) {
+        'loop_: while i < 4096 {
             'for_body: {
                 hash = ((hash).wrapping_mul(31_u32)).wrapping_add(
-                    (({
+                    ({
                         let __idx0 = (i) as usize;
                         large_0.with(|rc| rc.borrow()[__idx0])
-                    }) as u32),
+                    }) as u32,
                 );
             }
             i.prefix_inc();
@@ -29,11 +29,11 @@ fn main_0() -> i32 {
     printf!(
         b"%u %d %d\n",
         hash,
-        ({
+        {
             let __idx0 = (1) as usize;
             small_1.with(|rc| rc.borrow()[__idx0])
-        }),
-        ((*pointer_2.with(Value::clone).borrow()).read())
+        },
+        (*pointer_2.with(Value::clone).borrow()).read()
     );
     0
 }
@@ -275,8 +275,7 @@ thread_local!(
     pub static value_3: Value<i32> = Rc::new(RefCell::new(42));
 );
 thread_local!(
-    pub static pointer_2: Value<Ptr<i32>> =
-        Rc::new(RefCell::new((value_3.with(|v| v.as_pointer()))));
+    pub static pointer_2: Value<Ptr<i32>> = Rc::new(RefCell::new(value_3.with(|v| v.as_pointer())));
 );
 pub fn __cpp2rust_init_globals() {
     let _ = small_1.with(|_| ());

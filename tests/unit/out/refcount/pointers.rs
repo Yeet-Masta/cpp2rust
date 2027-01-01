@@ -26,21 +26,25 @@ impl Test {
     }
     pub fn as_ptr(this: LvalueRef<Self>) -> Ptr<i32> {
         let this = this.as_pointer();
-        return (field_ptr!(this, x));
+        return field_ptr!(this, x);
     }
     pub fn update(this: LvalueRef<Self>, mut x: i32, mut y: i32) {
         let this = this.as_pointer();
-        field!(this, x).write((x + y));
+        field!(this, x).write(x + y);
     }
 }
 pub fn Update_0(mut t: Ptr<Test>) -> Ptr<Test> {
     let mut x: i32 = 1;
     let mut y: i32 = 2;
     x.prefix_inc();
-    ({ Test::update(LvalueRef::bind((t).clone()), x, y) });
+    {
+        Test::update(LvalueRef::bind((t).clone()), x, y)
+    };
     x = t.with(|__s| (__s).x);
     y = field!(t, x).read();
-    ({ Test::update(LvalueRef::bind((t).clone()), x, y) });
+    {
+        Test::update(LvalueRef::bind((t).clone()), x, y)
+    };
     return t;
 }
 pub fn main() {
@@ -49,7 +53,7 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     let t1: Value<Test> = Rc::new(RefCell::new(Test { x: 100 }));
-    let mut t2: Ptr<Test> = ({ Update_0((t1.as_pointer())) });
+    let mut t2: Ptr<Test> = { Update_0(t1.as_pointer()) };
     let mut t3: Ptr<Test> = Ptr::<Test>::null();
     t3 = (t2).clone();
     field!(t3, x).write(15);
@@ -57,8 +61,8 @@ fn main_0() -> i32 {
         ({ Test::as_ptr(LvalueRef::bind((t3).clone())) }).with_mut(|__v| *__v = *__v + 10)
     };
     assert!(
-        (({ ({ field!(t3, x).read() } + { field!(t2, x).read() }) } + { { (*t1.borrow()).x } })
-            == 75)
+        ({ ({ field!(t3, x).read() } + { field!(t2, x).read() }) } + { { (*t1.borrow()).x } })
+            == 75
     );
     return 0;
 }

@@ -16,7 +16,7 @@ impl std_default_delete_node_t_ {
     pub fn operator_call(this: LvalueRef<Const<Self>>, mut p: Ptr<node_t>) {
         let this = this.const_cast();
         const _: () = assert!(true, "!is_void<T>::value");;
-        const _: () = assert!((24usize > 0_usize), "sizeof(T) > 0");;
+        const _: () = assert!(24usize > 0_usize, "sizeof(T) > 0");;
         p.delete();
     }
 }
@@ -71,12 +71,12 @@ impl Destructible for std_unique_ptr_node_t__std_default_delete_node_t__ {
     fn destroy(this: LvalueRef<Self>) {
         let this = this.as_pointer();
         if !((field!(field!(this, data_), pointer_).cloned()).is_null()) {
-            ({
+            {
                 std___unique_ptr_data_node_t_ptr__std_default_delete_node_t___true_::__destroy(
                     LvalueRef::bind(field_ptr!(this, data_)),
                     field!(field!(this, data_), pointer_).cloned(),
                 )
-            });
+            };
         }
         field!(field!(this, data_), pointer_).write(Ptr::<node_t>::null());
     }
@@ -109,12 +109,12 @@ pub struct node_t {
 pub fn find_1(mut node: Ptr<node_t>, mut value: i32) -> Ptr<node_t> {
     if ({ value } < { field!(node, value).read() }) && (!((field!(node, left).cloned()).is_null()))
     {
-        return ({ find_1(field!(node, left).cloned(), value) });
+        return { find_1(field!(node, left).cloned(), value) };
     } else if ({ value } > { field!(node, value).read() })
         && (!((field!(node, right).cloned()).is_null()))
     {
-        return ({ find_1(field!(node, right).cloned(), value) });
-    } else if ({ value } == { field!(node, value).read() }) {
+        return { find_1(field!(node, right).cloned(), value) };
+    } else if { value } == { field!(node, value).read() } {
         return node;
     }
     return Ptr::<node_t>::null();
@@ -123,11 +123,11 @@ pub fn insert_2(mut node: Ptr<node_t>, mut new_node: Ptr<node_t>) -> Ptr<node_t>
     if (node).is_null() {
         return new_node;
     }
-    if ({ field!(new_node, value).read() } < { field!(node, value).read() }) {
-        let __rhs = ({ insert_2(field!(node, left).cloned(), (new_node).clone()) });
+    if { field!(new_node, value).read() } < { field!(node, value).read() } {
+        let __rhs = { insert_2(field!(node, left).cloned(), (new_node).clone()) };
         field!(node, left).write(__rhs);
     } else if ({ field!(new_node, value).read() } > { field!(node, value).read() }) {
-        let __rhs = ({ insert_2(field!(node, right).cloned(), (new_node).clone()) });
+        let __rhs = { insert_2(field!(node, right).cloned(), (new_node).clone()) };
         field!(node, right).write(__rhs);
     }
     return node;
@@ -139,10 +139,10 @@ pub fn main() {
 fn main_0() -> i32 {
     object!(
         tree,
-        (std_unique_ptr_node_t__std_default_delete_node_t__),
+        std_unique_ptr_node_t__std_default_delete_node_t__,
         |tree| {
             temporary!(__tmp_0: Value<node_t > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            ({
+            {
                 temporary!(
                     __tmp_0 = Rc::new(RefCell::new(node_t {
                         left: Ptr::<node_t>::null(),
@@ -151,15 +151,15 @@ fn main_0() -> i32 {
                     }))
                 );
                 make_unique_0(tree.clone(), RvalueRef::bind(__tmp_0.as_pointer()))
-            })
+            }
         }
     );
     object!(
         n1,
-        (std_unique_ptr_node_t__std_default_delete_node_t__),
+        std_unique_ptr_node_t__std_default_delete_node_t__,
         |n1| {
             temporary!(__tmp_1: Value<node_t > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            ({
+            {
                 temporary!(
                     __tmp_1 = Rc::new(RefCell::new(node_t {
                         left: Ptr::<node_t>::null(),
@@ -168,15 +168,15 @@ fn main_0() -> i32 {
                     }))
                 );
                 make_unique_0(n1.clone(), RvalueRef::bind(__tmp_1.as_pointer()))
-            })
+            }
         }
     );
     object!(
         n2,
-        (std_unique_ptr_node_t__std_default_delete_node_t__),
+        std_unique_ptr_node_t__std_default_delete_node_t__,
         |n2| {
             temporary!(__tmp_2: Value<node_t > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            ({
+            {
                 temporary!(
                     __tmp_2 = Rc::new(RefCell::new(node_t {
                         left: Ptr::<node_t>::null(),
@@ -185,15 +185,15 @@ fn main_0() -> i32 {
                     }))
                 );
                 make_unique_0(n2.clone(), RvalueRef::bind(__tmp_2.as_pointer()))
-            })
+            }
         }
     );
     object!(
         n3,
-        (std_unique_ptr_node_t__std_default_delete_node_t__),
+        std_unique_ptr_node_t__std_default_delete_node_t__,
         |n3| {
             temporary!(__tmp_3: Value<node_t > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            ({
+            {
                 temporary!(
                     __tmp_3 = Rc::new(RefCell::new(node_t {
                         left: Ptr::<node_t>::null(),
@@ -202,15 +202,15 @@ fn main_0() -> i32 {
                     }))
                 );
                 make_unique_0(n3.clone(), RvalueRef::bind(__tmp_3.as_pointer()))
-            })
+            }
         }
     );
     object!(
         n4,
-        (std_unique_ptr_node_t__std_default_delete_node_t__),
+        std_unique_ptr_node_t__std_default_delete_node_t__,
         |n4| {
             temporary!(__tmp_4: Value<node_t > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            ({
+            {
                 temporary!(
                     __tmp_4 = Rc::new(RefCell::new(node_t {
                         left: Ptr::<node_t>::null(),
@@ -219,66 +219,66 @@ fn main_0() -> i32 {
                     }))
                 );
                 make_unique_0(n4.clone(), RvalueRef::bind(__tmp_4.as_pointer()))
-            })
+            }
         }
     );
-    let mut ptr1: Ptr<node_t> = (({
+    let mut ptr1: Ptr<node_t> = ({
         std_unique_ptr_node_t__std_default_delete_node_t__::operator_deref(LvalueRef::bind(
             tree.as_pointer(),
         ))
     })
-    .as_pointer());
-    ptr1 = ({
+    .as_pointer();
+    ptr1 = {
         insert_2(
             (ptr1).clone(),
-            (({
+            ({
                 std_unique_ptr_node_t__std_default_delete_node_t__::operator_deref(LvalueRef::bind(
                     n1.as_pointer(),
                 ))
             })
-            .as_pointer()),
+            .as_pointer(),
         )
-    });
-    ptr1 = ({
+    };
+    ptr1 = {
         insert_2(
             (ptr1).clone(),
-            (({
+            ({
                 std_unique_ptr_node_t__std_default_delete_node_t__::operator_deref(LvalueRef::bind(
                     n2.as_pointer(),
                 ))
             })
-            .as_pointer()),
+            .as_pointer(),
         )
-    });
-    ptr1 = ({
+    };
+    ptr1 = {
         insert_2(
             (ptr1).clone(),
-            (({
+            ({
                 std_unique_ptr_node_t__std_default_delete_node_t__::operator_deref(LvalueRef::bind(
                     n3.as_pointer(),
                 ))
             })
-            .as_pointer()),
+            .as_pointer(),
         )
-    });
-    ptr1 = ({
+    };
+    ptr1 = {
         insert_2(
             (ptr1).clone(),
-            (({
+            ({
                 std_unique_ptr_node_t__std_default_delete_node_t__::operator_deref(LvalueRef::bind(
                     n4.as_pointer(),
                 ))
             })
-            .as_pointer()),
+            .as_pointer(),
         )
-    });
+    };
     assert!(
-        ((field!(({ find_1((ptr1).clone(), 0,) }), value).read() == 0)
-            && (field!(({ find_1((ptr1).clone(), 1,) }), value).read() == 1)
-            && (field!(({ find_1((ptr1).clone(), 2,) }), value).read() == 2)
-            && (field!(({ find_1((ptr1).clone(), 3,) }), value).read() == 3)
-            && (field!(({ find_1((ptr1).clone(), 4,) }), value).read() == 4)
-            && (({ find_1((ptr1).clone(), 5,) }).is_null()))
+        (field!({ find_1((ptr1).clone(), 0,) }, value).read() == 0)
+            && (field!({ find_1((ptr1).clone(), 1,) }, value).read() == 1)
+            && (field!({ find_1((ptr1).clone(), 2,) }, value).read() == 2)
+            && (field!({ find_1((ptr1).clone(), 3,) }, value).read() == 3)
+            && (field!({ find_1((ptr1).clone(), 4,) }, value).read() == 4)
+            && (({ find_1((ptr1).clone(), 5,) }).is_null())
     );
     return 0;
 }

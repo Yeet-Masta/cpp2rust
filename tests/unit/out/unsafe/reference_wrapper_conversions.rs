@@ -25,15 +25,15 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     let mut h: H = H { a: 1, b: 2 };
     let mut r: *mut H = (&mut h).bind_lvalue().as_ptr();
-    let x: *mut H = (r);
+    let x: *mut H = r;
     (*x).a = 5;
-    assert!(((h.a) == (5)));
+    assert!((h.a) == (5));
     (*(r)).b = 9;
-    assert!(((h.b) == (9)));
+    assert!((h.b) == (9));
     let mut m: DataMemberPointer =
         DataMemberPointer::from_offset(::std::mem::offset_of!(H, a) as isize);
-    assert!(((*(r).wrapping_byte_offset((m).offset()).cast::<i32>()) == (5)));
-    assert!((((*(r)).b) == (9)));
+    assert!((*(r).wrapping_byte_offset((m).offset()).cast::<i32>()) == (5));
+    assert!(((*(r)).b) == (9));
     0
 }
 pub unsafe fn __cpp2rust_init_globals() {}

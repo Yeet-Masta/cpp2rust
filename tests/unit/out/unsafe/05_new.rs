@@ -25,7 +25,7 @@ pub struct D {
 }
 impl D {
     pub unsafe fn operator_call(this: LvalueRef<Const<Self>>, mut ptr: *const A) {
-        let this = (this.as_ptr() as *const D);
+        let this = this.as_ptr() as *const D;
         {
             let __p = ptr;
             if !__p.is_null() {
@@ -41,7 +41,7 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut d: *mut i32 = (Box::leak(Box::new(0)) as *mut i32);
+    let mut d: *mut i32 = Box::leak(Box::new(0)) as *mut i32;
     (*d) = 5;
     {
         let __p = d;

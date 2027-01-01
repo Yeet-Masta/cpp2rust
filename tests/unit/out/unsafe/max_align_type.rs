@@ -27,28 +27,28 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     let mut u: Al = <Al>::default();
-    u.c[(0) as usize] = (3 as libc::c_char);
+    u.c[(0) as usize] = 3 as libc::c_char;
     libc::printf(
         (c"%d %d\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-        (u.c[(0) as usize] as i32),
-        (((::std::mem::size_of::<Al>()) >= (32_usize)) as i32),
+        u.c[(0) as usize] as i32,
+        ((::std::mem::size_of::<Al>()) >= (32_usize)) as i32,
     );
     let mut r: R = R { n: 4, m: [0; 2] };
     libc::printf(
         (c"%d\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-        (r.n),
+        r.n,
     );
-    let mut p: *mut [u128; 2] = (c_malloc((::std::mem::size_of::<[u128; 2]>())) as *mut [u128; 2]);
+    let mut p: *mut [u128; 2] = c_malloc(::std::mem::size_of::<[u128; 2]>()) as *mut [u128; 2];
     libc::printf(
         (c"%d\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-        ((((p as usize).wrapping_rem(8_usize)) == (0_usize)) as i32),
+        (((p as usize).wrapping_rem(8_usize)) == (0_usize)) as i32,
     );
-    c_free((p as *mut ::libc::c_void));
-    let mut a: *mut ::libc::c_void = ((&mut r as *mut R) as *mut ::libc::c_void);
-    let mut b: *mut ::libc::c_void = ((&mut r.n as *mut i32) as *mut ::libc::c_void);
+    c_free(p as *mut ::libc::c_void);
+    let mut a: *mut ::libc::c_void = (&mut r as *mut R) as *mut ::libc::c_void;
+    let mut b: *mut ::libc::c_void = (&mut r.n as *mut i32) as *mut ::libc::c_void;
     libc::printf(
         (c"%d\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-        (((a) == (b)) as i32),
+        ((a) == (b)) as i32,
     );
     return 0;
 }

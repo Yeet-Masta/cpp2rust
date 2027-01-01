@@ -29,12 +29,12 @@ impl M {
     pub fn constructor_2(this: Ptr<Self>, o: RvalueRef<M>) {
         let o = o.as_pointer();
         field!(this, s).write(field!(o, s).with_mut(|__v: &mut Vec<i8>| __v.take_chars()));
-        field!(this, moves).write((field!(o, moves).read() + 1));
+        field!(this, moves).write(field!(o, moves).read() + 1);
     }
     pub fn constructor_3(this: Ptr<Self>, o: LvalueRef<Const<M>>) {
         let o = o.const_cast();
         field!(this, s).write(((*o.upgrade().deref()).s).clone());
-        field!(this, moves).write((field!(o, moves).read() + 100));
+        field!(this, moves).write(field!(o, moves).read() + 100);
     }
 }
 #[derive(TypeTraits)]
@@ -59,7 +59,7 @@ impl B {
     pub fn constructor_2(this: Ptr<Self>, mut a: i32, y: ParameterObject<M>) {
         let y = y.as_pointer();
         field!(this, s).write(((*y.upgrade().deref()).s).clone());
-        field!(this, m).write((field!(y, moves).read() + a));
+        field!(this, m).write(field!(y, moves).read() + a);
     }
     pub fn constructor_5(this: Ptr<Self>, _a0: RvalueRef<B>) {
         let _a0 = _a0.as_pointer();
@@ -114,19 +114,19 @@ pub struct Swap {
 pub fn sw_1(x: LvalueRef<i32>, y: LvalueRef<i32>) {
     let x = x.as_pointer();
     let y = y.as_pointer();
-    let mut t: i32 = (x.read());
-    x.write((y.read()));
+    let mut t: i32 = x.read();
+    x.write(y.read());
     y.write(t);
 }
 pub fn acc_2(p: LvalueRef<Swap>, q: LvalueRef<i32>) {
     let p = p.as_pointer();
     let q = q.as_pointer();
     {
-        let __rhs = (q.read());
+        let __rhs = q.read();
         field!(p, a).with_mut(|__v| *__v = *__v + __rhs)
     };
     {
-        let __rhs = (q.read());
+        let __rhs = q.read();
         field!(p, a).with_mut(|__v| *__v = *__v + __rhs)
     };
 }
@@ -168,33 +168,33 @@ pub fn go_3(mut k: i32) -> i32 {
         'again: {
             *t.borrow_mut() = {
                 let __v: Value<T> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                T::constructor_1(__v.as_pointer(), { (*i.borrow()) });
+                T::constructor_1(__v.as_pointer(), { *i.borrow() });
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             };
             _dtor_t = Some(DestroyGuard::new(&t));
-            *p.borrow_mut() = ({ T::me(LvalueRef::bind(t.as_pointer())) });
-            if ((*i.borrow_mut()).postfix_inc() < k) {
+            *p.borrow_mut() = { T::me(LvalueRef::bind(t.as_pointer())) };
+            if (*i.borrow_mut()).postfix_inc() < k {
                 {
                     _dtor_t = None;
                     goto!('again);
                 };
             }
-            if ({ (*p.borrow()).clone() } != { (t.as_pointer()) }) {
+            if { (*p.borrow()).clone() } != { t.as_pointer() } {
                 printf!(b"moved! ");
             }
-            if ((*i.borrow()) > 5) {
+            if (*i.borrow()) > 5 {
                 goto!('end);
             }
             {
                 object!(u, T::constructor_1(100));
-                if ((*i.borrow()) == 2) {
+                if (*i.borrow()) == 2 {
                     goto!('end);
                 }
             }
         }
         'end: {
             printf!(b"end\n");
-            return (*i.borrow());
+            return *i.borrow();
         }
     });
     panic!("ub: non-void function does not return a value")
@@ -204,7 +204,7 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    object!(d, (D), |d| {
+    object!(d, D, |d| {
         temporary!(__tmp_0: Value<M > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         D::constructor_4(
             d.clone(),
@@ -216,11 +216,11 @@ fn main_0() -> i32 {
     });
     printf!(
         b"%s %d %d\n",
-        (field_ref!(field_ptr!(d.as_pointer(), __base), s).decay()),
+        field_ref!(field_ptr!(d.as_pointer(), __base), s).decay(),
         { (*d.borrow()).__base.m },
         { (*d.borrow()).e }
     );
-    object!(f, (D), |f| {
+    object!(f, D, |f| {
         temporary!(__tmp_1: Value<M > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         D::constructor_5(
             f.clone(),
@@ -233,26 +233,30 @@ fn main_0() -> i32 {
     });
     printf!(
         b"%s %d\n",
-        (field_ref!(field_ptr!(f.as_pointer(), __base), s).decay()),
+        field_ref!(field_ptr!(f.as_pointer(), __base), s).decay(),
         { (*f.borrow()).__base.m }
     );
     let x: Value<i32> = Rc::new(RefCell::new(4));
-    ({
+    {
         sw_1(
             LvalueRef::bind(x.as_pointer()),
             LvalueRef::bind(x.as_pointer()),
         )
-    });
+    };
     let s: Value<Swap> = Rc::new(RefCell::new(Swap { a: 2, b: 3 }));
-    ({
+    {
         acc_2(
             LvalueRef::bind(s.as_pointer()),
             LvalueRef::bind(field_ptr!(s.as_pointer(), a)),
         )
-    });
-    printf!(b"%d %d\n", (*x.borrow()), { (*s.borrow()).a });
-    ({ go_3(1) });
-    ({ go_3(2) });
+    };
+    printf!(b"%d %d\n", *x.borrow(), { (*s.borrow()).a });
+    {
+        go_3(1)
+    };
+    {
+        go_3(2)
+    };
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

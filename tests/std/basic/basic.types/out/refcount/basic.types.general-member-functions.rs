@@ -60,8 +60,8 @@ pub fn test_0() {
         Rc::new(RefCell::new((0..16).map(|_| 0_u8).collect::<Box<[u8]>>()));
     {
         let mut __tmp_0 = { (bytes.decay()).to_any() };
-        (__tmp_0 ).memcpy(&((( pmf .as_pointer() ) ).to_any() ), (::std::mem::size_of::<MemberFunctionPointer< Option<unsafe fn(LvalueRef<p2_pointer_to_member_function_bytes_round_trip_HasTwoMemberFunctions >,)> >>() ));
-        ((__tmp_0).clone())
+        (__tmp_0 ).memcpy(&((  pmf .as_pointer()   ).to_any() ),  ::std::mem::size_of::<MemberFunctionPointer< Option<unsafe fn(LvalueRef<p2_pointer_to_member_function_bytes_round_trip_HasTwoMemberFunctions >,)> >>()  );
+        (__tmp_0).clone()
     };
     (*pmf.borrow_mut()) = MemberFunctionPointer::new(FnPtr::<
         fn(LvalueRef<p2_pointer_to_member_function_bytes_round_trip_HasTwoMemberFunctions>),
@@ -70,30 +70,26 @@ pub fn test_0() {
     ));
     {
         let mut __tmp_1 = { (pmf.as_pointer()).to_any() };
-        (__tmp_1 ).memcpy(&((bytes .decay() ).to_any() ), (::std::mem::size_of::<MemberFunctionPointer< Option<unsafe fn(LvalueRef<p2_pointer_to_member_function_bytes_round_trip_HasTwoMemberFunctions >,)> >>() ));
-        ((__tmp_1).clone())
+        (__tmp_1 ).memcpy(&((bytes .decay() ).to_any() ),  ::std::mem::size_of::<MemberFunctionPointer< Option<unsafe fn(LvalueRef<p2_pointer_to_member_function_bytes_round_trip_HasTwoMemberFunctions >,)> >>()  );
+        (__tmp_1).clone()
     };
-    assert!(
-        ({
-            ((*pmf.borrow())
-                == MemberFunctionPointer::new(FnPtr::<
-                    fn(
-                        LvalueRef<
-                            p2_pointer_to_member_function_bytes_round_trip_HasTwoMemberFunctions,
-                        >,
-                    ),
-                >::new(
-                    p2_pointer_to_member_function_bytes_round_trip_HasTwoMemberFunctions::second,
-                )))
-        })
-    );
+    assert!({
+        (*pmf.borrow())
+            == MemberFunctionPointer::new(FnPtr::<
+                fn(LvalueRef<p2_pointer_to_member_function_bytes_round_trip_HasTwoMemberFunctions>),
+            >::new(
+                p2_pointer_to_member_function_bytes_round_trip_HasTwoMemberFunctions::second,
+            ))
+    });
     let obj: Value<p2_pointer_to_member_function_bytes_round_trip_HasTwoMemberFunctions> =
         Rc::new(RefCell::new(
             <p2_pointer_to_member_function_bytes_round_trip_HasTwoMemberFunctions>::default(),
         ));
-    ({ (*pmf.borrow()).call(LvalueRef::bind(obj.as_pointer())) });
-    assert!(({ (*obj.borrow()).first_calls } == 0));
-    assert!(({ (*obj.borrow()).second_calls } == 1));
+    {
+        (*pmf.borrow()).call(LvalueRef::bind(obj.as_pointer()))
+    };
+    assert!({ (*obj.borrow()).first_calls } == 0);
+    assert!({ (*obj.borrow()).second_calls } == 1);
     let null_pmf: Value<
         MemberFunctionPointer<
             FnPtr<
@@ -103,8 +99,8 @@ pub fn test_0() {
     > = Rc::new(RefCell::new(MemberFunctionPointer::null()));
     {
         let mut __tmp_2 = { (bytes.decay()).to_any() };
-        (__tmp_2 ).memcpy(&((( null_pmf .as_pointer() ) ).to_any() ), (::std::mem::size_of::<MemberFunctionPointer< Option<unsafe fn(LvalueRef<p2_pointer_to_member_function_bytes_round_trip_HasTwoMemberFunctions >,)> >>() ));
-        ((__tmp_2).clone())
+        (__tmp_2 ).memcpy(&((  null_pmf .as_pointer()   ).to_any() ),  ::std::mem::size_of::<MemberFunctionPointer< Option<unsafe fn(LvalueRef<p2_pointer_to_member_function_bytes_round_trip_HasTwoMemberFunctions >,)> >>()  );
+        (__tmp_2).clone()
     };
     (*null_pmf.borrow_mut()) = MemberFunctionPointer::new(FnPtr::<
         fn(LvalueRef<p2_pointer_to_member_function_bytes_round_trip_HasTwoMemberFunctions>),
@@ -113,10 +109,10 @@ pub fn test_0() {
     ));
     {
         let mut __tmp_3 = { (null_pmf.as_pointer()).to_any() };
-        (__tmp_3 ).memcpy(&((bytes .decay() ).to_any() ), (::std::mem::size_of::<MemberFunctionPointer< Option<unsafe fn(LvalueRef<p2_pointer_to_member_function_bytes_round_trip_HasTwoMemberFunctions >,)> >>() ));
-        ((__tmp_3).clone())
+        (__tmp_3 ).memcpy(&((bytes .decay() ).to_any() ),  ::std::mem::size_of::<MemberFunctionPointer< Option<unsafe fn(LvalueRef<p2_pointer_to_member_function_bytes_round_trip_HasTwoMemberFunctions >,)> >>()  );
+        (__tmp_3).clone()
     };
-    assert!(({ (*null_pmf.borrow()).is_null() }));
+    assert!({ (*null_pmf.borrow()).is_null() });
 }
 thread_local!(
     pub static base_calls_1: Value<i32> = Rc::new(RefCell::new(0_i32));
@@ -330,8 +326,8 @@ pub fn test_3() {
         Rc::new(RefCell::new((0..16).map(|_| 0_u8).collect::<Box<[u8]>>()));
     {
         let mut __tmp_4 = { (bytes.decay()).to_any() };
-        (__tmp_4 ).memcpy(&((( pmf .as_pointer() ) ).to_any() ), (::std::mem::size_of::<MemberFunctionPointer< Option<unsafe fn(LvalueRef<p2_pointer_to_virtual_member_function_bytes_round_trip_DeclaresVirtual >,)> >>() ));
-        ((__tmp_4).clone())
+        (__tmp_4 ).memcpy(&((  pmf .as_pointer()   ).to_any() ),  ::std::mem::size_of::<MemberFunctionPointer< Option<unsafe fn(LvalueRef<p2_pointer_to_virtual_member_function_bytes_round_trip_DeclaresVirtual >,)> >>()  );
+        (__tmp_4).clone()
     };
     (*pmf.borrow_mut()) = MemberFunctionPointer::new(FnPtr::<
         fn(LvalueRef<p2_pointer_to_virtual_member_function_bytes_round_trip_DeclaresVirtual>),
@@ -340,8 +336,8 @@ pub fn test_3() {
     ));
     {
         let mut __tmp_5 = { (pmf.as_pointer()).to_any() };
-        (__tmp_5 ).memcpy(&((bytes .decay() ).to_any() ), (::std::mem::size_of::<MemberFunctionPointer< Option<unsafe fn(LvalueRef<p2_pointer_to_virtual_member_function_bytes_round_trip_DeclaresVirtual >,)> >>() ));
-        ((__tmp_5).clone())
+        (__tmp_5 ).memcpy(&((bytes .decay() ).to_any() ),  ::std::mem::size_of::<MemberFunctionPointer< Option<unsafe fn(LvalueRef<p2_pointer_to_virtual_member_function_bytes_round_trip_DeclaresVirtual >,)> >>()  );
+        (__tmp_5).clone()
     };
     object!(
         overrider,
@@ -349,9 +345,11 @@ pub fn test_3() {
     );
     let ref_: Ptr<p2_pointer_to_virtual_member_function_bytes_round_trip_DeclaresVirtual> =
         field_ptr!(overrider.as_pointer(), __base);
-    ({ (*pmf.borrow()).call(LvalueRef::bind((ref_).clone())) });
-    assert!((base_calls_1.with(|rc| *rc.borrow()) == 0));
-    assert!((override_calls_2.with(|rc| *rc.borrow()) == 1));
+    {
+        (*pmf.borrow()).call(LvalueRef::bind((ref_).clone()))
+    };
+    assert!(base_calls_1.with(|rc| *rc.borrow()) == 0);
+    assert!(override_calls_2.with(|rc| *rc.borrow()) == 1);
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -401,21 +399,28 @@ pub fn test_4() {
     ));
     {
         let mut __tmp_6 = { (destination.as_pointer()).to_any() };
-        (__tmp_6).memcpy(&((source.as_pointer()).to_any()), (24usize));
-        ((__tmp_6).clone())
+        (__tmp_6).memcpy(&((source.as_pointer()).to_any()), 24usize);
+        (__tmp_6).clone()
     };
     assert!(
-        ({ (*destination.borrow()).data }
+        { (*destination.borrow()).data }
             == DataMemberPointer::from_offset(offset_of_field!(
                 p3_class_holding_pointers_to_members_bytes_copied_HasValueAndIncrement,
                 value
-            ) as isize))
+            ) as isize)
     );
-    assert!(
-        ({
-            ( (*destination.borrow()) . function == MemberFunctionPointer::new ( FnPtr::<fn(LvalueRef<p3_class_holding_pointers_to_members_bytes_copied_HasValueAndIncrement >,)>::new(p3_class_holding_pointers_to_members_bytes_copied_HasValueAndIncrement::increment) ) )
-        })
-    );
+    assert!({
+        (*destination.borrow()).function
+            == MemberFunctionPointer::new(FnPtr::<
+                fn(
+                    LvalueRef<
+                        p3_class_holding_pointers_to_members_bytes_copied_HasValueAndIncrement,
+                    >,
+                ),
+            >::new(
+                p3_class_holding_pointers_to_members_bytes_copied_HasValueAndIncrement::increment,
+            ))
+    });
     let obj: Value<p3_class_holding_pointers_to_members_bytes_copied_HasValueAndIncrement> =
         Rc::new(RefCell::new(
             p3_class_holding_pointers_to_members_bytes_copied_HasValueAndIncrement {
@@ -423,14 +428,16 @@ pub fn test_4() {
                 value: 2,
             },
         ));
-    ({ ({ ((*destination.borrow()).function).clone() }).call(LvalueRef::bind(obj.as_pointer())) });
+    {
+        ({ ((*destination.borrow()).function).clone() }).call(LvalueRef::bind(obj.as_pointer()))
+    };
     assert!(
-        (((obj.as_pointer())
+        ((obj.as_pointer())
             .member::<i32>({ (*destination.borrow()).data })
             .read())
-            == 3)
+            == 3
     );
-    assert!(({ (*obj.borrow()).padding } == 1));
+    assert!({ (*obj.borrow()).padding } == 1);
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -475,36 +482,46 @@ pub fn test_5() {
     let destination : Value<MemberFunctionPointer< FnPtr<fn(LvalueRef<p3_pointer_to_member_function_bytes_copied_to_other_object_HasTwoMemberFunctions >,)> > > = Rc::new(RefCell::new(MemberFunctionPointer::new ( FnPtr::<fn(LvalueRef<p3_pointer_to_member_function_bytes_copied_to_other_object_HasTwoMemberFunctions >,)>::new(p3_pointer_to_member_function_bytes_copied_to_other_object_HasTwoMemberFunctions::first) ) )) ;
     {
         let mut __tmp_7 = { (destination.as_pointer()).to_any() };
-        (__tmp_7 ).memcpy(&((( source .as_pointer() ) ).to_any() ), (::std::mem::size_of::<MemberFunctionPointer< Option<unsafe fn(LvalueRef<p3_pointer_to_member_function_bytes_copied_to_other_object_HasTwoMemberFunctions >,)> >>() ));
-        ((__tmp_7).clone())
+        (__tmp_7 ).memcpy(&((  source .as_pointer()   ).to_any() ),  ::std::mem::size_of::<MemberFunctionPointer< Option<unsafe fn(LvalueRef<p3_pointer_to_member_function_bytes_copied_to_other_object_HasTwoMemberFunctions >,)> >>()  );
+        (__tmp_7).clone()
     };
-    assert!(({ ((*destination.borrow()) == (*source.borrow())) }));
+    assert!({ (*destination.borrow()) == (*source.borrow()) });
     let obj: Value<
         p3_pointer_to_member_function_bytes_copied_to_other_object_HasTwoMemberFunctions,
     > = Rc::new(RefCell::new(
         <p3_pointer_to_member_function_bytes_copied_to_other_object_HasTwoMemberFunctions>::default(
         ),
     ));
-    ({ (*destination.borrow()).call(LvalueRef::bind(obj.as_pointer())) });
-    assert!(({ (*obj.borrow()).first_calls } == 0));
-    assert!(({ (*obj.borrow()).second_calls } == 1));
+    {
+        (*destination.borrow()).call(LvalueRef::bind(obj.as_pointer()))
+    };
+    assert!({ (*obj.borrow()).first_calls } == 0);
+    assert!({ (*obj.borrow()).second_calls } == 1);
     let null_source : Value<MemberFunctionPointer< FnPtr<fn(LvalueRef<p3_pointer_to_member_function_bytes_copied_to_other_object_HasTwoMemberFunctions >,)> > > = Rc::new(RefCell::new(MemberFunctionPointer::null() )) ;
     {
         let mut __tmp_8 = { (destination.as_pointer()).to_any() };
-        (__tmp_8 ).memcpy(&((( null_source .as_pointer() ) ).to_any() ), (::std::mem::size_of::<MemberFunctionPointer< Option<unsafe fn(LvalueRef<p3_pointer_to_member_function_bytes_copied_to_other_object_HasTwoMemberFunctions >,)> >>() ));
-        ((__tmp_8).clone())
+        (__tmp_8 ).memcpy(&((  null_source .as_pointer()   ).to_any() ),  ::std::mem::size_of::<MemberFunctionPointer< Option<unsafe fn(LvalueRef<p3_pointer_to_member_function_bytes_copied_to_other_object_HasTwoMemberFunctions >,)> >>()  );
+        (__tmp_8).clone()
     };
-    assert!(({ (*destination.borrow()).is_null() }));
+    assert!({ (*destination.borrow()).is_null() });
 }
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    ({ test_0() });
-    ({ test_3() });
-    ({ test_4() });
-    ({ test_5() });
+    {
+        test_0()
+    };
+    {
+        test_3()
+    };
+    {
+        test_4()
+    };
+    {
+        test_5()
+    };
     return 0;
 }
 pub fn __cpp2rust_init_globals() {

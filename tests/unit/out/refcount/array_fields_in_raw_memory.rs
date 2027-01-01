@@ -56,7 +56,7 @@ impl Buf {
 impl Destructible for Buf {
     fn destroy(this: LvalueRef<Self>) {
         let this = this.as_pointer();
-        libcc2rs::c_free(((field!(this, p).cloned()).to_any()));
+        libcc2rs::c_free((field!(this, p).cloned()).to_any());
     }
 }
 #[derive(TypeTraits)]
@@ -109,7 +109,7 @@ impl Ctx {
         array_elem!(this, plain, 0).write(1);
         let __rhs = {
             array_elem!(this, plain, 2).write(2);
-            (array_elem!(this, plain, 2).read())
+            array_elem!(this, plain, 2).read()
         };
         array_elem!(this, plain, 1).write(__rhs);
     }
@@ -120,7 +120,7 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     let mut c: Ptr<Ctx> = {
-        let __p = (libcc2rs::c_malloc((184usize))).reinterpret_cast::<Ctx>();
+        let __p = (libcc2rs::c_malloc(184usize)).reinterpret_cast::<Ctx>();
         Ctx::constructor_1(__p.clone(), 3);
         __p
     };
@@ -132,15 +132,15 @@ fn main_0() -> i32 {
         field!(array_elem!(c, bufs, 1), n).read()
     );
     field!(array_elem!(c, keys, 2), cur).write(9);
-    let mut k: Ptr<Key> = (array_field_ptr!(c, keys).offset((1) as isize));
+    let mut k: Ptr<Key> = array_field_ptr!(c, keys).offset((1) as isize);
     k.prefix_inc();
     printf!(b"%d\n", field!(k, cur).read());
-    let __rhs = libcc2rs::c_malloc((8_usize)).reinterpret_cast::<f32>();
+    let __rhs = libcc2rs::c_malloc(8_usize).reinterpret_cast::<f32>();
     field!(array_elem!(c, bufs, 0), p).write(__rhs);
     elem!(field!(array_elem!(c, bufs, 0), p).cloned(), 1).write(2.5_f32);
     printf!(
         b"%g\n",
-        ((elem!(field!(array_elem!(c, bufs, 0), p).cloned(), 1).read()) as f64)
+        (elem!(field!(array_elem!(c, bufs, 0), p).cloned(), 1).read()) as f64
     );
     let d: Value<Ctx> = Rc::new(RefCell::new((*c.upgrade().deref()).clone()));
     let _dtor_d = DestroyGuard::new(&d);
@@ -150,7 +150,7 @@ fn main_0() -> i32 {
         field!(array_elem!(d.as_pointer(), keys, 2), cur).read()
     );
     Destructible::destroy(ReferenceBinding::bind_lvalue((c).clone()));
-    libcc2rs::c_free(((c).to_any()));
+    libcc2rs::c_free((c).to_any());
     0
 }
 pub fn __cpp2rust_init_globals() {}

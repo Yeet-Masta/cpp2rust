@@ -14,7 +14,7 @@ use std::rc::{Rc, Weak};
 pub struct Static {}
 impl Static {
     pub fn operator_call(mut a: i32, mut b: i32) -> i32 {
-        return (a * b);
+        return a * b;
     }
 }
 #[derive(TypeTraits)]
@@ -34,17 +34,17 @@ impl S {
     }
     pub fn operator_call_2(this: LvalueRef<Const<Self>>, mut a: i32) -> i32 {
         let this = this.const_cast();
-        return (field!(this, v).read() + a);
+        return field!(this, v).read() + a;
     }
     pub fn operator_call_3(this: LvalueRef<Const<Self>>, mut a: i32, mut b: i32) -> i32 {
         let this = this.const_cast();
-        return ((field!(this, v).read() + a) + b);
+        return (field!(this, v).read() + a) + b;
     }
     pub fn operator_comma(this: LvalueRef<Const<Self>>, o: LvalueRef<Const<S>>) -> S {
         let this = this.const_cast();
         let o = o.const_cast();
         return S {
-            v: ({ (field!(this, v).read() * 10) } + { field!(o, v).read() }),
+            v: ({ field!(this, v).read() * 10 } + { field!(o, v).read() }),
         };
     }
     pub fn to_i32(this: LvalueRef<Const<Self>>) -> i32 {
@@ -53,7 +53,7 @@ impl S {
     }
     pub fn to_bool(this: LvalueRef<Const<Self>>) -> bool {
         let this = this.const_cast();
-        return (field!(this, v).read() != 0);
+        return field!(this, v).read() != 0;
     }
 }
 pub fn main() {
@@ -63,11 +63,11 @@ pub fn main() {
 fn main_0() -> i32 {
     let s: Value<S> = Rc::new(RefCell::new(S { v: 3 }));
     let t: Value<S> = Rc::new(RefCell::new(S { v: 4 }));
-    assert!((({ S::operator_call_1(LvalueRef::bind(s.as_pointer()),) }) == 3));
-    assert!((({ S::operator_call_2(LvalueRef::bind(s.as_pointer()), 1,) }) == 4));
-    assert!((({ S::operator_call_3(LvalueRef::bind(s.as_pointer()), 1, 2,) }) == 6));
+    assert!(({ S::operator_call_1(LvalueRef::bind(s.as_pointer()),) }) == 3);
+    assert!(({ S::operator_call_2(LvalueRef::bind(s.as_pointer()), 1,) }) == 4);
+    assert!(({ S::operator_call_3(LvalueRef::bind(s.as_pointer()), 1, 2,) }) == 6);
     assert!(
-        ({
+        {
             ({
                 S::operator_comma(
                     LvalueRef::bind(s.as_pointer()),
@@ -75,45 +75,45 @@ fn main_0() -> i32 {
                 )
             })
             .v
-        } == 34)
+        } == 34
     );
-    let mut i: i32 = ({ S::to_i32(LvalueRef::bind(s.as_pointer())) });
-    assert!((i == 3));
-    assert!(((({ S::to_i32(LvalueRef::bind(s.as_pointer()),) }) + 1) == 4));
-    if ({ S::to_bool(LvalueRef::bind(s.as_pointer())) }) {
-        assert!(({ S::to_bool(LvalueRef::bind(s.as_pointer()),) }));
+    let mut i: i32 = { S::to_i32(LvalueRef::bind(s.as_pointer())) };
+    assert!(i == 3);
+    assert!((({ S::to_i32(LvalueRef::bind(s.as_pointer()),) }) + 1) == 4);
+    if { S::to_bool(LvalueRef::bind(s.as_pointer())) } {
+        assert!({ S::to_bool(LvalueRef::bind(s.as_pointer()),) });
     } else {
-        assert!((false));
+        assert!(false);
     }
     let z: Value<S> = Rc::new(RefCell::new(S { v: 0 }));
-    assert!(({ S::to_bool(LvalueRef::bind(s.as_pointer()),) }));
-    assert!((!({ S::to_bool(LvalueRef::bind(z.as_pointer()),) })));
+    assert!({ S::to_bool(LvalueRef::bind(s.as_pointer()),) });
+    assert!(!({ S::to_bool(LvalueRef::bind(z.as_pointer()),) }));
     assert!(
-        (({ S::to_bool(LvalueRef::bind(s.as_pointer()),) })
-            && (!({ S::to_bool(LvalueRef::bind(z.as_pointer()),) })))
+        ({ S::to_bool(LvalueRef::bind(s.as_pointer()),) })
+            && (!({ S::to_bool(LvalueRef::bind(z.as_pointer()),) }))
     );
     let st: Value<Static> = Rc::new(RefCell::new(<Static>::default()));
-    assert!((({ Static::operator_call(6, 7,) }) == 42));
+    assert!(({ Static::operator_call(6, 7,) }) == 42);
     {
         temporary!(__tmp_0: Value<S > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
-            (({
+            ({
                 S::operator_call_1(LvalueRef::bind(temporary!(
                     __tmp_0 = Rc::new(RefCell::new(S { v: 5 }))
                 )))
-            }) == 5)
+            }) == 5
         )
     };
     {
         temporary!(__tmp_1: Value<S > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
-            (({
+            ({
                 S::operator_call_3(
                     LvalueRef::bind(temporary!(__tmp_1 = Rc::new(RefCell::new(S { v: 5 })))),
                     1,
                     1,
                 )
-            }) == 7)
+            }) == 7
         )
     };
     return 0;

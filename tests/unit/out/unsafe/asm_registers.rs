@@ -40,8 +40,8 @@ pub unsafe fn __get_cpuid_1(
     mut ecx: *mut u32,
     mut edx: *mut u32,
 ) -> i32 {
-    let mut max: u32 = __get_cpuid_max_0(((leaf) & (2147483648_u32)), std::ptr::null_mut());
-    if (((max) == (0_u32)) || ((max) < (leaf))) {
+    let mut max: u32 = __get_cpuid_max_0((leaf) & (2147483648_u32), std::ptr::null_mut());
+    if ((max) == (0_u32)) || ((max) < (leaf)) {
         return 0;
     }
     {
@@ -70,8 +70,8 @@ pub unsafe fn __get_cpuid_count_2(
     mut ecx: *mut u32,
     mut edx: *mut u32,
 ) -> i32 {
-    let mut max: u32 = __get_cpuid_max_0(((leaf) & (2147483648_u32)), std::ptr::null_mut());
-    if (((max) == (0_u32)) || ((max) < (leaf))) {
+    let mut max: u32 = __get_cpuid_max_0((leaf) & (2147483648_u32), std::ptr::null_mut());
+    if ((max) == (0_u32)) || ((max) < (leaf)) {
         return 0;
     }
     {
@@ -158,7 +158,7 @@ pub unsafe fn cas_6(mut p: *mut i32, mut old: i32, mut neu: i32) -> i32 {
         *__place0 = __out0 as u8;
         *__place2 = __out2 as i32;
     };
-    return (ok as i32);
+    return ok as i32;
 }
 pub unsafe fn cmp_7(mut a: i32, mut b: i32) -> i32 {
     let mut lt: i32 = 0_i32;
@@ -237,73 +237,73 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     let mut lo: u64 = 0_u64;
-    let mut hi: u64 = mulhi_3(18446744073709551615_u64, 16_u64, (&mut lo as *mut u64));
+    let mut hi: u64 = mulhi_3(18446744073709551615_u64, 16_u64, &mut lo as *mut u64);
     libc::printf(
         (c"%lx %lx\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-        (hi),
-        (lo),
+        hi,
+        lo,
     );
     let mut r: [u32; 4] = [0_u32; 4];
-    ({
+    {
         let _a: *mut u32 = r.as_mut_ptr();
         let _b: *mut u32 = r.as_mut_ptr().offset((1) as isize);
         let _c: *mut u32 = r.as_mut_ptr().offset((2) as isize);
         let _d: *mut u32 = r.as_mut_ptr().offset((3) as isize);
         cpuid_4(0_u32, _a, _b, _c, _d)
-    });
-    let mut v: [libc::c_char; 13] = [(0 as libc::c_char); 13];
+    };
+    let mut v: [libc::c_char; 13] = [0 as libc::c_char; 13];
     {
-        let mut __tmp_0 = { (v.as_mut_ptr() as *mut ::libc::c_void) };
-        let mut __tmp_1 = { ((&mut r[(1) as usize] as *mut u32) as *const ::libc::c_void) };
+        let mut __tmp_0 = { v.as_mut_ptr() as *mut ::libc::c_void };
+        let mut __tmp_1 = { (&mut r[(1) as usize] as *mut u32) as *const ::libc::c_void };
         if (4_usize) != 0 {
-            ::std::ptr::copy_nonoverlapping((__tmp_1), (__tmp_0), (4_usize))
+            ::std::ptr::copy_nonoverlapping(__tmp_1, __tmp_0, 4_usize)
         }
         (__tmp_0)
     };
     {
-        let mut __tmp_2 = { (v.as_mut_ptr().offset((4) as isize) as *mut ::libc::c_void) };
-        let mut __tmp_3 = { ((&mut r[(3) as usize] as *mut u32) as *const ::libc::c_void) };
+        let mut __tmp_2 = { v.as_mut_ptr().offset((4) as isize) as *mut ::libc::c_void };
+        let mut __tmp_3 = { (&mut r[(3) as usize] as *mut u32) as *const ::libc::c_void };
         if (4_usize) != 0 {
-            ::std::ptr::copy_nonoverlapping((__tmp_3), (__tmp_2), (4_usize))
+            ::std::ptr::copy_nonoverlapping(__tmp_3, __tmp_2, 4_usize)
         }
         (__tmp_2)
     };
     {
-        let mut __tmp_4 = { (v.as_mut_ptr().offset((8) as isize) as *mut ::libc::c_void) };
-        let mut __tmp_5 = { ((&mut r[(2) as usize] as *mut u32) as *const ::libc::c_void) };
+        let mut __tmp_4 = { v.as_mut_ptr().offset((8) as isize) as *mut ::libc::c_void };
+        let mut __tmp_5 = { (&mut r[(2) as usize] as *mut u32) as *const ::libc::c_void };
         if (4_usize) != 0 {
-            ::std::ptr::copy_nonoverlapping((__tmp_5), (__tmp_4), (4_usize))
+            ::std::ptr::copy_nonoverlapping(__tmp_5, __tmp_4, 4_usize)
         }
         (__tmp_4)
     };
-    libc::puts(((v.as_mut_ptr()).cast_const()));
+    libc::puts((v.as_mut_ptr()).cast_const());
     libc::printf(
         (c"%x\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-        (rol_5(2147483649_u32, 4_u8)),
+        rol_5(2147483649_u32, 4_u8),
     );
     let mut x: i32 = 5;
     libc::printf(
         (c"%d ".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-        (cas_6((&mut x as *mut i32), 5, 9)),
+        cas_6(&mut x as *mut i32, 5, 9),
     );
     libc::printf(
         (c"%d ".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-        (x),
+        x,
     );
     libc::printf(
         (c"%d\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-        (cas_6((&mut x as *mut i32), 5, 1)),
+        cas_6(&mut x as *mut i32, 5, 1),
     );
     libc::printf(
         (c"%d %d\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-        (cmp_7(1, 2)),
-        (cmp_7(2, 1)),
+        cmp_7(1, 2),
+        cmp_7(2, 1),
     );
     libc::printf(
         (c"%g %d %x\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-        (root_8(2.25_f64)),
-        (loop_9(10)),
-        (swap16_10(4660_u16) as i32),
+        root_8(2.25_f64),
+        loop_9(10),
+        swap16_10(4660_u16) as i32,
     );
     let mut y: i32 = 1;
     {
@@ -312,7 +312,7 @@ unsafe fn main_0() -> i32 {
     };
     libc::printf(
         (c"%d\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-        (y),
+        y,
     );
     {
         ::core::arch::asm!("nop", options(att_syntax));
@@ -339,15 +339,15 @@ unsafe fn main_0() -> i32 {
     };
     libc::printf(
         (c"%d\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-        (((((hi32 as u64) << (32)) | (lo32 as u64)) != (0_u64)) as i32),
+        ((((hi32 as u64) << (32)) | (lo32 as u64)) != (0_u64)) as i32,
     );
     let mut a: [u64; 2] = [!0_u64, 1_u64];
     let mut b: [u64; 2] = [2_u64, 3_u64];
     add128_11(a.as_mut_ptr(), (b.as_mut_ptr()).cast_const());
     libc::printf(
         (c"%lu %lu\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-        (a[(0) as usize]),
-        (a[(1) as usize]),
+        a[(0) as usize],
+        a[(1) as usize],
     );
     let mut c: C = C {
         v: [1_u32, 2_u32, 3_u32, 4_u32],
@@ -369,8 +369,8 @@ unsafe fn main_0() -> i32 {
     };
     libc::printf(
         (c"%x %g\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-        (c.v[(2) as usize]),
-        (c.d),
+        c.v[(2) as usize],
+        c.d,
     );
     let mut ebx: u32 = 0_u32;
     {
@@ -383,7 +383,7 @@ unsafe fn main_0() -> i32 {
     };
     libc::printf(
         (c"%d\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-        (((ebx) == (r[(1) as usize])) as i32),
+        ((ebx) == (r[(1) as usize])) as i32,
     );
     let mut a2: u32 = 0_u32;
     let mut b2: u32 = 0_u32;
@@ -408,7 +408,7 @@ unsafe fn main_0() -> i32 {
     };
     libc::printf(
         (c"%d\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-        (((b2) == (r[(1) as usize])) as i32),
+        ((b2) == (r[(1) as usize])) as i32,
     );
     {
         let __place0 = &raw mut *(&mut a2);
@@ -429,7 +429,7 @@ unsafe fn main_0() -> i32 {
     };
     libc::printf(
         (c"%d\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-        (((b2) == (r[(1) as usize])) as i32),
+        ((b2) == (r[(1) as usize])) as i32,
     );
     let mut l: i64 = 0_i64;
     {
@@ -441,7 +441,7 @@ unsafe fn main_0() -> i32 {
     };
     libc::printf(
         (c"%ld\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-        (l),
+        l,
     );
     let mut cw: u16 = 0_u16;
     {
@@ -450,43 +450,43 @@ unsafe fn main_0() -> i32 {
     };
     libc::printf(
         (c"%x\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-        (cw as i32),
+        cw as i32,
     );
     let mut e0: u32 = 0_u32;
     let mut e1: u32 = 0_u32;
     let mut e2: u32 = 0_u32;
     let mut e3: u32 = 0_u32;
-    if (__get_cpuid_1(
+    if __get_cpuid_1(
         1_u32,
-        (&mut e0 as *mut u32),
-        (&mut e1 as *mut u32),
-        (&mut e2 as *mut u32),
-        (&mut e3 as *mut u32),
-    ) != 0)
+        &mut e0 as *mut u32,
+        &mut e1 as *mut u32,
+        &mut e2 as *mut u32,
+        &mut e3 as *mut u32,
+    ) != 0
     {
         libc::printf(
             (c"%d %d\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-            (!(!(((e2) & (1048576_u32)) != 0)) as i32),
-            (!(!(((e3) & (67108864_u32)) != 0)) as i32),
+            !(!(((e2) & (1048576_u32)) != 0)) as i32,
+            !(!(((e3) & (67108864_u32)) != 0)) as i32,
         );
     }
-    if (__get_cpuid_count_2(
+    if __get_cpuid_count_2(
         7_u32,
         0_u32,
-        (&mut e0 as *mut u32),
-        (&mut e1 as *mut u32),
-        (&mut e2 as *mut u32),
-        (&mut e3 as *mut u32),
-    ) != 0)
+        &mut e0 as *mut u32,
+        &mut e1 as *mut u32,
+        &mut e2 as *mut u32,
+        &mut e3 as *mut u32,
+    ) != 0
     {
         libc::printf(
             (c"%d\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-            (!(!(((e1) & (32_u32)) != 0)) as i32),
+            !(!(((e1) & (32_u32)) != 0)) as i32,
         );
     }
     libc::printf(
         (c"%d\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-        (((__get_cpuid_max_0(0_u32, std::ptr::null_mut())) == (r[(0) as usize])) as i32),
+        ((__get_cpuid_max_0(0_u32, std::ptr::null_mut())) == (r[(0) as usize])) as i32,
     );
     0
 }

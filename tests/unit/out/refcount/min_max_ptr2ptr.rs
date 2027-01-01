@@ -13,20 +13,20 @@ pub fn main() {
 fn main_0() -> i32 {
     let a: Value<i32> = Rc::new(RefCell::new(10));
     let b: Value<i32> = Rc::new(RefCell::new(20));
-    let pa: Value<Ptr<i32>> = Rc::new(RefCell::new((a.as_pointer())));
-    let pb: Value<Ptr<i32>> = Rc::new(RefCell::new((b.as_pointer())));
-    let mut ppa: Ptr<Ptr<i32>> = (pa.as_pointer());
-    let mut ppb: Ptr<Ptr<i32>> = (pb.as_pointer());
-    let mut r1: i32 = libcc2rs::max(((ppa.read()).read()), ((ppb.read()).read()));
-    let mut r2: i32 = libcc2rs::min(((ppa.read()).read()), ((ppb.read()).read()));
-    assert!(((r1 + r2) == 30));
+    let pa: Value<Ptr<i32>> = Rc::new(RefCell::new(a.as_pointer()));
+    let pb: Value<Ptr<i32>> = Rc::new(RefCell::new(b.as_pointer()));
+    let mut ppa: Ptr<Ptr<i32>> = pa.as_pointer();
+    let mut ppb: Ptr<Ptr<i32>> = pb.as_pointer();
+    let mut r1: i32 = libcc2rs::max((ppa.read()).read(), (ppb.read()).read());
+    let mut r2: i32 = libcc2rs::min((ppa.read()).read(), (ppb.read()).read());
+    assert!((r1 + r2) == 30);
     let values: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::<[_]>::from([2, 1])));
-    let mut low: Ptr<i32> = (values.decay().offset(0));
-    let mut high: Ptr<i32> = (values.decay().offset(1));
-    assert!(({ libcc2rs::min(((low).clone()), ((high).clone())) } == { (low).clone() }));
-    assert!(({ libcc2rs::min(((high).clone()), ((low).clone())) } == { (low).clone() }));
-    assert!(({ libcc2rs::max(((low).clone()), ((high).clone())) } == { (high).clone() }));
-    assert!(({ libcc2rs::max(((high).clone()), ((low).clone())) } == { (high).clone() }));
+    let mut low: Ptr<i32> = values.decay().offset(0);
+    let mut high: Ptr<i32> = values.decay().offset(1);
+    assert!({ libcc2rs::min((low).clone(), (high).clone()) } == { (low).clone() });
+    assert!({ libcc2rs::min((high).clone(), (low).clone()) } == { (low).clone() });
+    assert!({ libcc2rs::max((low).clone(), (high).clone()) } == { (high).clone() });
+    assert!({ libcc2rs::max((high).clone(), (low).clone()) } == { (high).clone() });
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

@@ -25,11 +25,11 @@ impl LifetimeTracked {
             (*std::cell::LazyCell::force_mut(&mut *&raw mut copyCount_1)) = {
                 (*std::cell::LazyCell::force_mut(&mut *&raw mut dtorCount_2)) = {
                     (*std::cell::LazyCell::force_mut(&mut *&raw mut useCount_3)) = 0;
-                    (*std::cell::LazyCell::force_mut(&mut *&raw mut useCount_3))
+                    *std::cell::LazyCell::force_mut(&mut *&raw mut useCount_3)
                 };
-                (*std::cell::LazyCell::force_mut(&mut *&raw mut dtorCount_2))
+                *std::cell::LazyCell::force_mut(&mut *&raw mut dtorCount_2)
             };
-            (*std::cell::LazyCell::force_mut(&mut *&raw mut copyCount_1))
+            *std::cell::LazyCell::force_mut(&mut *&raw mut copyCount_1)
         };
     }
     pub unsafe fn constructor_1(this: *mut Self) {
@@ -37,19 +37,19 @@ impl LifetimeTracked {
         (*std::cell::LazyCell::force_mut(&mut *&raw mut ctorCount_0)).prefix_inc();
     }
     pub unsafe fn constructor_2(this: *mut Self, _a0: LvalueRef<Const<LifetimeTracked>>) {
-        let _a0 = (_a0.as_ptr() as *const LifetimeTracked);
+        let _a0 = _a0.as_ptr() as *const LifetimeTracked;
         (&raw mut (*this).uses).write(0);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut copyCount_1)).prefix_inc();
     }
     pub unsafe fn use_(this: LvalueRef<Const<Self>>) {
-        let this = (this.as_ptr() as *const LifetimeTracked);
+        let this = this.as_ptr() as *const LifetimeTracked;
         (*(&raw const (*this).uses).cast_mut()).prefix_inc();
         (*std::cell::LazyCell::force_mut(&mut *&raw mut useCount_3)).prefix_inc();
     }
 }
 impl Destructible for LifetimeTracked {
     unsafe fn destroy(this: LvalueRef<Self>) {
-        let this = (this.as_ptr() as *mut LifetimeTracked);
+        let this = this.as_ptr() as *mut LifetimeTracked;
         (*std::cell::LazyCell::force_mut(&mut *&raw mut dtorCount_2)).prefix_inc();
     }
 }
@@ -69,13 +69,13 @@ pub struct p1_1_condition_variable_visible_in_else_ConvertsToBool {
 }
 impl p1_1_condition_variable_visible_in_else_ConvertsToBool {
     pub unsafe fn to_bool(this: LvalueRef<Const<Self>>) -> bool {
-        let this = (this.as_ptr() as *const p1_1_condition_variable_visible_in_else_ConvertsToBool);
-        return (((*this).value) != (0));
+        let this = this.as_ptr() as *const p1_1_condition_variable_visible_in_else_ConvertsToBool;
+        return ((*this).value) != (0);
     }
 }
 impl Destructible for p1_1_condition_variable_visible_in_else_ConvertsToBool {
     unsafe fn destroy(this: LvalueRef<Self>) {
-        let this = (this.as_ptr() as *mut p1_1_condition_variable_visible_in_else_ConvertsToBool);
+        let this = this.as_ptr() as *mut p1_1_condition_variable_visible_in_else_ConvertsToBool;
         (*std::cell::LazyCell::force_mut(&mut *&raw mut dtorCount_6)).prefix_inc();
     }
 }
@@ -90,13 +90,13 @@ pub unsafe fn test_7() {
             (*std::cell::LazyCell::force_mut(&mut *&raw mut then_runs_4)).prefix_inc();
         } else {
             (*std::cell::LazyCell::force_mut(&mut *&raw mut else_runs_5)).prefix_inc();
-            assert!(((condition.value) == (0)));
-            assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut dtorCount_6)) == (0)));
+            assert!((condition.value) == (0));
+            assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut dtorCount_6)) == (0));
         }
     }
-    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut then_runs_4)) == (0)));
-    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut else_runs_5)) == (1)));
-    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut dtorCount_6)) == (1)));
+    assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut then_runs_4)) == (0));
+    assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut else_runs_5)) == (1));
+    assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut dtorCount_6)) == (1));
     {
         let mut condition: p1_1_condition_variable_visible_in_else_ConvertsToBool =
             p1_1_condition_variable_visible_in_else_ConvertsToBool { value: 6 };
@@ -105,15 +105,15 @@ pub unsafe fn test_7() {
             &raw const condition,
         )) {
             (*std::cell::LazyCell::force_mut(&mut *&raw mut then_runs_4)).prefix_inc();
-            assert!(((condition.value) == (6)));
-            assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut dtorCount_6)) == (1)));
+            assert!((condition.value) == (6));
+            assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut dtorCount_6)) == (1));
         } else {
             (*std::cell::LazyCell::force_mut(&mut *&raw mut else_runs_5)).prefix_inc();
         }
     }
-    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut then_runs_4)) == (1)));
-    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut else_runs_5)) == (1)));
-    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut dtorCount_6)) == (2)));
+    assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut then_runs_4)) == (1));
+    assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut else_runs_5)) == (1));
+    assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut dtorCount_6)) == (2));
 }
 pub unsafe fn test_8() {
     let mut index: i32 = 42;
@@ -121,7 +121,7 @@ pub unsafe fn test_8() {
     let mut sum: i32 = 0;
     {
         let mut index: i32 = 0;
-        'loop_: while ((index) < (3)) {
+        'loop_: while (index) < (3) {
             'for_body: {
                 iterations.prefix_inc();
                 sum += index;
@@ -129,70 +129,70 @@ pub unsafe fn test_8() {
             index.prefix_inc();
         }
     }
-    assert!(((iterations) == (3)));
-    assert!(((sum) == (3)));
-    assert!(((index) == (42)));
+    assert!((iterations) == (3));
+    assert!((sum) == (3));
+    assert!((index) == (42));
 }
 pub unsafe fn test_9() {
     LifetimeTracked::reset();
     object!(scoped, LifetimeTracked::constructor_1());
-    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut ctorCount_0)) == (1)));
+    assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut ctorCount_0)) == (1));
     {
         let mut index: i32 = 0;
-        'loop_: while ((index) < (3)) {
+        'loop_: while (index) < (3) {
             'for_body: {
                 object!(scoped, LifetimeTracked::constructor_1());
             }
             index.prefix_inc();
         }
     }
-    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut ctorCount_0)) == (4)));
-    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut dtorCount_2)) == (3)));
-    if ((*std::cell::LazyCell::force_mut(&mut *&raw mut ctorCount_0)) == (4)) {
+    assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut ctorCount_0)) == (4));
+    assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut dtorCount_2)) == (3));
+    if (*std::cell::LazyCell::force_mut(&mut *&raw mut ctorCount_0)) == (4) {
         object!(scoped, LifetimeTracked::constructor_1());
     }
-    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut ctorCount_0)) == (5)));
-    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut dtorCount_2)) == (4)));
-    if ((*std::cell::LazyCell::force_mut(&mut *&raw mut ctorCount_0)) == (0)) {
+    assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut ctorCount_0)) == (5));
+    assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut dtorCount_2)) == (4));
+    if (*std::cell::LazyCell::force_mut(&mut *&raw mut ctorCount_0)) == (0) {
     } else {
         object!(scoped, LifetimeTracked::constructor_1());
     }
-    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut ctorCount_0)) == (6)));
-    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut dtorCount_2)) == (5)));
+    assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut ctorCount_0)) == (6));
+    assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut dtorCount_2)) == (5));
     LifetimeTracked::use_(LvalueRef::bind(&raw const scoped));
-    assert!(((scoped.uses) == (1)));
+    assert!((scoped.uses) == (1));
 }
 pub unsafe fn test_10() {
     let mut depth: i32 = 1;
-    let mut outermost: *mut i32 = (&mut depth as *mut i32);
+    let mut outermost: *mut i32 = &mut depth as *mut i32;
     {
         let mut depth: i32 = 2;
         (*outermost) += 10;
-        assert!(((depth) == (2)));
+        assert!((depth) == (2));
         {
             let mut depth: i32 = 3;
             (*outermost) += 100;
-            assert!(((depth) == (3)));
+            assert!((depth) == (3));
         }
-        assert!(((depth) == (2)));
+        assert!((depth) == (2));
     }
-    assert!(((depth) == (111)));
+    assert!((depth) == (111));
 }
 pub unsafe fn test_11() {
     LifetimeTracked::reset();
     object!(tracked, LifetimeTracked::constructor_1());
     {
         object!(tracked, LifetimeTracked::constructor_1());
-        assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut ctorCount_0)) == (2)));
+        assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut ctorCount_0)) == (2));
         LifetimeTracked::use_(LvalueRef::bind(&raw const tracked));
-        assert!(((tracked.uses) == (1)));
-        assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut dtorCount_2)) == (0)));
+        assert!((tracked.uses) == (1));
+        assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut dtorCount_2)) == (0));
     }
-    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut dtorCount_2)) == (1)));
-    assert!(((tracked.uses) == (0)));
+    assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut dtorCount_2)) == (1));
+    assert!((tracked.uses) == (0));
     LifetimeTracked::use_(LvalueRef::bind(&raw const tracked));
-    assert!(((tracked.uses) == (1)));
-    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut useCount_3)) == (2)));
+    assert!((tracked.uses) == (1));
+    assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut useCount_3)) == (2));
 }
 pub unsafe fn test_12() {
     let mut outer_iterations: i32 = 0;
@@ -200,11 +200,11 @@ pub unsafe fn test_12() {
     let mut sum: i32 = 0;
     {
         let mut index: i32 = 0;
-        'loop_: while ((index) < (2)) {
+        'loop_: while (index) < (2) {
             'for_body: {
                 {
                     let mut index: i32 = 10;
-                    'loop_: while ((index) < (13)) {
+                    'loop_: while (index) < (13) {
                         'for_body: {
                             inner_iterations.prefix_inc();
                             sum += index;
@@ -219,9 +219,9 @@ pub unsafe fn test_12() {
             };
         }
     }
-    assert!(((outer_iterations) == (2)));
-    assert!(((inner_iterations) == (6)));
-    assert!(((sum) == (66)));
+    assert!((outer_iterations) == (2));
+    assert!((inner_iterations) == (6));
+    assert!((sum) == (66));
 }
 pub static mut inner_then_runs_13: std::cell::LazyCell<i32> =
     std::cell::LazyCell::new(|| unsafe { 0_i32 });
@@ -232,26 +232,26 @@ pub static mut outer_else_runs_15: std::cell::LazyCell<i32> =
 pub unsafe fn test_16() {
     {
         let mut choice: i32 = 4;
-        if (choice != 0) {
+        if choice != 0 {
             {
                 let mut choice: i32 = 0;
-                if (choice != 0) {
+                if choice != 0 {
                     (*std::cell::LazyCell::force_mut(&mut *&raw mut inner_then_runs_13))
                         .prefix_inc();
                 } else {
                     (*std::cell::LazyCell::force_mut(&mut *&raw mut inner_else_runs_14))
                         .prefix_inc();
-                    assert!(((choice) == (0)));
+                    assert!((choice) == (0));
                 }
             }
         } else {
             (*std::cell::LazyCell::force_mut(&mut *&raw mut outer_else_runs_15)).prefix_inc();
-            assert!(((choice) == (0)));
+            assert!((choice) == (0));
         }
     }
-    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut inner_then_runs_13)) == (0)));
-    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut inner_else_runs_14)) == (1)));
-    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut outer_else_runs_15)) == (0)));
+    assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut inner_then_runs_13)) == (0));
+    assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut inner_else_runs_14)) == (1));
+    assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut outer_else_runs_15)) == (0));
 }
 pub fn main() {
     unsafe {

@@ -7,46 +7,46 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 pub fn second_row_0() -> Ptr<i32> {
-    object!(mut rows, (CxxVector<CxxVector<i32>>), |rows| {
+    object!(mut rows, CxxVector<CxxVector<i32>>, |rows| {
         temporary!(__tmp_0: Value<Box<[ CxxVector<i32> ]> > = Rc::new(RefCell::new((0..2).map(|_| ZeroInitialization::zero_init()).collect())));
         CxxVector::construct(
-            (rows),
+            rows,
             (((Rc::new(RefCell::new(CxxInitializerList::new(
-                (temporary!(__tmp_0, {
+                temporary!(__tmp_0, {
                     CxxVector::construct(
-                        (__tmp_0.as_pointer().decay().offset(0)),
+                        __tmp_0.as_pointer().decay().offset(0),
                         (((Rc::new(RefCell::new(CxxInitializerList::new(
-                            ((Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 3])))).decay()),
+                            (Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 3])))).decay(),
                             3,
                         ))))
                         .as_pointer())
                         .bind_parameter_object(),),
                     );
                     CxxVector::construct(
-                        (__tmp_0.as_pointer().decay().offset(1)),
+                        __tmp_0.as_pointer().decay().offset(1),
                         (((Rc::new(RefCell::new(CxxInitializerList::new(
-                            ((Rc::new(RefCell::new(Box::<[_]>::from([4, 5, 6])))).decay()),
+                            (Rc::new(RefCell::new(Box::<[_]>::from([4, 5, 6])))).decay(),
                             3,
                         ))))
                         .as_pointer())
                         .bind_parameter_object(),),
                     );
                 })
-                .decay()),
+                .decay(),
                 2,
             ))))
             .as_pointer())
             .bind_parameter_object(),),
         )
     });
-    return ({ (*(rows).element((1_usize)).upgrade().deref()).data() });
+    return { (*(rows).element(1_usize).upgrade().deref()).data() };
 }
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let mut p: Ptr<i32> = ({ second_row_0() });
-    return (elem!(p, 0).read());
+    let mut p: Ptr<i32> = { second_row_0() };
+    return elem!(p, 0).read();
 }
 pub fn __cpp2rust_init_globals() {}

@@ -85,12 +85,12 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    object!(mut v, (CxxVector<Pair>), |v| {
+    object!(mut v, CxxVector<Pair>, |v| {
         temporary!(__tmp_0: Value<Box<[ Pair ]> > = Rc::new(RefCell::new((0..3).map(|_| ZeroInitialization::zero_init()).collect())));
         CxxVector::construct(
-            (v),
+            v,
             (((Rc::new(RefCell::new(CxxInitializerList::new(
-                (temporary!(
+                temporary!(
                     __tmp_0 = Rc::new(RefCell::new(Box::<[_]>::from([
                         Pair {
                             image_id: 1,
@@ -127,7 +127,7 @@ fn main_0() -> i32 {
                         },
                     ])))
                 )
-                .decay()),
+                .decay(),
                 3,
             ))))
             .as_pointer())
@@ -158,10 +158,10 @@ fn main_0() -> i32 {
         value: 4,
     }));
     let _dtor_pair = DestroyGuard::new(&pair);
-    object!(it, (RandomAccessIterator<Pair>), |it| {
+    object!(it, RandomAccessIterator<Pair>, |it| {
         temporary!(__tmp_1: Value<RandomAccessIterator<Pair> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_2: Value<RandomAccessIterator<Pair> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        ({
+        {
             temporary!(__tmp_1 = Rc::new(RefCell::new((v).begin())));
             temporary!(__tmp_2 = Rc::new(RefCell::new((v).end())));
             find_if_1(
@@ -171,29 +171,27 @@ fn main_0() -> i32 {
                 {
                     lambda!(
                         {
-                            let image_id: Value<i32> = Rc::new(RefCell::new((*image_id.borrow())));
+                            let image_id: Value<i32> = Rc::new(RefCell::new(*image_id.borrow()));
                             let sampler_id: Value<i32> =
-                                Rc::new(RefCell::new((*sampler_id.borrow())));
+                                Rc::new(RefCell::new(*sampler_id.borrow()));
                         },
                         |p: LvalueRef<Const<Pair>>| -> bool {
                             let p = p.const_cast();
-                            return ({ field!(p, image_id).read() } == { (*image_id.borrow()) })
-                                && ({ field!(p, sampler_id).read() } == {
-                                    (*sampler_id.borrow())
-                                });
+                            return ({ field!(p, image_id).read() } == { *image_id.borrow() })
+                                && ({ field!(p, sampler_id).read() } == { *sampler_id.borrow() });
                         }
                     )
                 },
             )
-        })
+        }
     });
     printf!(
         b"%s\n",
-        (field_ref!(
+        field_ref!(
             Indirection::indirection((it.as_pointer()).bind_lvalue_const()).as_pointer(),
             name
         )
-        .decay())
+        .decay()
     );
     let set: Value<FnPtr<fn(LvalueRef<Pair>, LvalueRef<Outer>) -> usize>> = Rc::new(RefCell::new(
         lambda!(
@@ -215,7 +213,7 @@ fn main_0() -> i32 {
                         field!(p, name).write(
                             (temporary!(
                                 __tmp_3 = Rc::new(RefCell::new({
-                                    let mut __s = ({ (*name.upgrade().deref()).clone() });
+                                    let mut __s = { (*name.upgrade().deref()).clone() };
                                     __s.append_chars(((*p.upgrade().deref()).name).chars());
                                     __s
                                 }))
@@ -224,24 +222,24 @@ fn main_0() -> i32 {
                         );
                     }
                 };
-                array_elem!(p, counts, (counts.read())).write((counts.read()));
+                array_elem!(p, counts, counts.read()).write(counts.read());
                 {
-                    let __rhs = (value.read());
+                    let __rhs = value.read();
                     field!(o, value).with_mut(|__v| *__v = *__v + __rhs)
                 };
                 {
                     let __rhs = field!(field!(pair, pair), image_id).read();
                     field!(field!(o, pair), image_id).with_mut(|__v| *__v = *__v + __rhs)
                 };
-                let mut q: Ptr<i32> = (field_ptr!(p, sampler_id));
+                let mut q: Ptr<i32> = field_ptr!(p, sampler_id);
                 {
-                    let __rhs = (sampler_id.read());
+                    let __rhs = sampler_id.read();
                     q.with_mut(|__v| *__v = *__v + __rhs)
                 };
                 {
                     image_id.with_mut(|__v| *__v = *__v + field!(pair, value).read())
                 };
-                return (4_usize as usize).wrapping_add(((value.read()) as usize));
+                return (4_usize as usize).wrapping_add((value.read()) as usize);
             }
         ),
     ));
@@ -262,73 +260,73 @@ fn main_0() -> i32 {
     printf!(
         b"%zu %zu\n",
         {
-            ({
+            {
                 (*set.borrow()).call(
-                    LvalueRef::bind((v).element((0_usize))),
+                    LvalueRef::bind((v).element(0_usize)),
                     LvalueRef::bind(o.as_pointer()),
                 )
-            })
+            }
         },
-        ({
+        {
             (*set.borrow()).call(
                 LvalueRef::bind(
                     (Indirection::indirection((it.as_pointer()).bind_lvalue_const())).as_pointer(),
                 ),
                 LvalueRef::bind(o.as_pointer()),
             )
-        })
+        }
     );
     let nested: Value<FnPtr<fn() -> i32>> = Rc::new(RefCell::new(lambda!(
         {
-            let value: Value<i32> = Rc::new(RefCell::new((*value.borrow())));
+            let value: Value<i32> = Rc::new(RefCell::new(*value.borrow()));
             let name: Ptr<Vec<i8>> = name.as_pointer();
             let o: Ptr<Outer> = o.as_pointer();
         },
         || -> i32 {
-            return ({
+            return {
                 ({
                     (lambda!(
                         {
-                            let value: Value<i32> = Rc::new(RefCell::new((*value.borrow())));
+                            let value: Value<i32> = Rc::new(RefCell::new(*value.borrow()));
                             let name: Ptr<Vec<i8>> = (name).clone();
                         },
                         |o: Ptr<Outer>| -> i32 {
                             let o: Value<Ptr<Outer>> = Rc::new(RefCell::new(o));
-                            field!((*o.borrow()), value).write({ (*value.borrow()) });
+                            field!(*o.borrow(), value).write({ *value.borrow() });
                             {
                                 let mut __tmp_4 = { (*name.upgrade().deref()).clone() };
-                                field!(field!((*o.borrow()), pair), name).with_mut(
+                                field!(field!(*o.borrow(), pair), name).with_mut(
                                     |__v: &mut Vec<i8>| __v.append_chars((__tmp_4).chars()),
                                 );
                             };
-                            return ({
+                            return {
                                 ({
                                     (lambda!(
                                         {
                                             let o: Value<Ptr<Outer>> =
                                                 Rc::new(RefCell::new((*o.borrow()).clone()));
                                             let value: Value<i32> =
-                                                Rc::new(RefCell::new((*value.borrow())));
+                                                Rc::new(RefCell::new(*value.borrow()));
                                         },
                                         || -> i32 {
-                                            return ({ field!((*o.borrow()), value).read() } + {
-                                                (*value.borrow())
-                                            });
+                                            return { field!(*o.borrow(), value).read() } + {
+                                                *value.borrow()
+                                            };
                                         }
                                     ))
                                     .clone()
                                 })
                                 .call()
-                            });
+                            };
                         }
                     ))
                     .clone()
                 })
                 .call((o).clone())
-            });
+            };
         }
     )));
-    printf!(b"%d\n", ({ (*nested.borrow()).call() }));
+    printf!(b"%d\n", { (*nested.borrow()).call() });
     {
         let __begin1: Value<RandomAccessIterator<Pair>> = Rc::new(RefCell::new((v).begin()));
         let __end1: Value<RandomAccessIterator<Pair>> = Rc::new(RefCell::new((v).end()));
@@ -343,8 +341,8 @@ fn main_0() -> i32 {
                 b"%d %d %s %d\n",
                 field!(p, image_id).read(),
                 field!(p, sampler_id).read(),
-                (field_ref!(p, name).decay()),
-                (array_elem!(p, counts, 1).read())
+                field_ref!(p, name).decay(),
+                array_elem!(p, counts, 1).read()
             );
         }
     }
@@ -352,9 +350,9 @@ fn main_0() -> i32 {
         b"%d %d %s %d %s\n",
         { (*o.borrow()).pair.image_id },
         { (*o.borrow()).value },
-        (field_ref!(field_ptr!(o.as_pointer(), pair), name).decay()),
-        (*image_id.borrow()),
-        (name.decay())
+        field_ref!(field_ptr!(o.as_pointer(), pair), name).decay(),
+        *image_id.borrow(),
+        name.decay()
     );
     0
 }
@@ -377,7 +375,7 @@ pub fn find_if_1(
     })) {
         PrefixIncrement::prefix_increment(((first).clone()).bind_lvalue()).as_pointer();
     }
-    Constructor::construct((__return.clone()), (((first).clone()).bind_rvalue(),));
+    Constructor::construct(__return.clone(), (((first).clone()).bind_rvalue(),));
     return;
 }
 impl Constructor<(LvalueRef<Const<Self>>,)> for Pair {

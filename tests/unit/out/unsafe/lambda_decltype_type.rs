@@ -19,7 +19,7 @@ pub struct Sorted__lambda_at_lambda_decltype_type_cpp_22_18__ {
 }
 impl Sorted__lambda_at_lambda_decltype_type_cpp_22_18__ {
     pub unsafe fn insert(this: LvalueRef<Self>, mut v: i32) {
-        let this = (this.as_ptr() as *mut Sorted__lambda_at_lambda_decltype_type_cpp_22_18__);
+        let this = this.as_ptr() as *mut Sorted__lambda_at_lambda_decltype_type_cpp_22_18__;
         let mut i: i32 = (*this).size;
         'loop_: while ((i) > (0))
             && ({
@@ -39,7 +39,7 @@ impl Sorted__lambda_at_lambda_decltype_type_cpp_22_18__ {
         (&raw mut (*this).cmp).write(FnPtr::<fn(i32, i32) -> bool>::new(
             |mut a: i32, mut b: i32| -> bool {
                 unsafe {
-                    return ((a) > (b));
+                    return (a) > (b);
                 }
             },
         ));
@@ -57,7 +57,7 @@ pub struct Sorted__lambda_at_lambda_decltype_type_cpp_19_23__ {
 }
 impl Sorted__lambda_at_lambda_decltype_type_cpp_19_23__ {
     pub unsafe fn insert(this: LvalueRef<Self>, mut v: i32) {
-        let this = (this.as_ptr() as *mut Sorted__lambda_at_lambda_decltype_type_cpp_19_23__);
+        let this = this.as_ptr() as *mut Sorted__lambda_at_lambda_decltype_type_cpp_19_23__;
         let mut i: i32 = (*this).size;
         'loop_: while ((i) > (0))
             && ({
@@ -77,7 +77,7 @@ impl Sorted__lambda_at_lambda_decltype_type_cpp_19_23__ {
         (&raw mut (*this).cmp).write(FnPtr::<fn(i32, i32) -> bool>::new(
             |mut a: i32, mut b: i32| -> bool {
                 unsafe {
-                    return ((a) < (b));
+                    return (a) < (b);
                 }
             },
         ));
@@ -93,7 +93,7 @@ unsafe fn main_0() -> i32 {
     let mut greater: FnPtr<fn(i32, i32) -> bool> =
         FnPtr::<fn(i32, i32) -> bool>::new(|mut a: i32, mut b: i32| -> bool {
             unsafe {
-                return ((a) > (b));
+                return (a) > (b);
             }
         });
     object!(
@@ -103,9 +103,9 @@ unsafe fn main_0() -> i32 {
     Sorted__lambda_at_lambda_decltype_type_cpp_22_18__::insert(LvalueRef::bind(&raw mut desc), 2);
     Sorted__lambda_at_lambda_decltype_type_cpp_22_18__::insert(LvalueRef::bind(&raw mut desc), 7);
     Sorted__lambda_at_lambda_decltype_type_cpp_22_18__::insert(LvalueRef::bind(&raw mut desc), 4);
-    assert!(((desc.items[(0) as usize]) == (7)));
-    assert!(((desc.items[(1) as usize]) == (4)));
-    assert!(((desc.items[(2) as usize]) == (2)));
+    assert!((desc.items[(0) as usize]) == (7));
+    assert!((desc.items[(1) as usize]) == (4));
+    assert!((desc.items[(2) as usize]) == (2));
     object!(
         asc,
         Sorted__lambda_at_lambda_decltype_type_cpp_19_23__::constructor_1()
@@ -113,32 +113,32 @@ unsafe fn main_0() -> i32 {
     Sorted__lambda_at_lambda_decltype_type_cpp_19_23__::insert(LvalueRef::bind(&raw mut asc), 2);
     Sorted__lambda_at_lambda_decltype_type_cpp_19_23__::insert(LvalueRef::bind(&raw mut asc), 7);
     Sorted__lambda_at_lambda_decltype_type_cpp_19_23__::insert(LvalueRef::bind(&raw mut asc), 4);
-    assert!(((asc.items[(0) as usize]) == (2)));
-    assert!(((asc.items[(1) as usize]) == (4)));
-    assert!(((asc.items[(2) as usize]) == (7)));
+    assert!((asc.items[(0) as usize]) == (2));
+    assert!((asc.items[(1) as usize]) == (4));
+    assert!((asc.items[(2) as usize]) == (7));
     let mut fresh: FnPtr<fn(i32, i32) -> bool> =
         FnPtr::<fn(i32, i32) -> bool>::new(|mut a: i32, mut b: i32| -> bool {
             unsafe {
-                return ((a) > (b));
+                return (a) > (b);
             }
         });
-    assert!((fresh.call(3, 1,) as bool));
-    assert!((!(fresh.call(1, 3,))));
+    assert!(fresh.call(3, 1,) as bool);
+    assert!(!(fresh.call(1, 3,)));
     let mut assigned: FnPtr<fn(i32, i32) -> bool> =
         FnPtr::<fn(i32, i32) -> bool>::new(|mut a: i32, mut b: i32| -> bool {
             unsafe {
-                return ((a) > (b));
+                return (a) > (b);
             }
         });
     assigned = (greater).clone();
-    assert!((assigned.call(5, 4,) as bool));
+    assert!(assigned.call(5, 4,) as bool);
     let mut less: FnPtr<fn(i32, i32) -> bool> =
         FnPtr::<fn(i32, i32) -> bool>::new(|mut a: i32, mut b: i32| -> bool {
             unsafe {
-                return ((a) < (b));
+                return (a) < (b);
             }
         });
-    assert!((less.call(1, 3,) as bool));
+    assert!(less.call(1, 3,) as bool);
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

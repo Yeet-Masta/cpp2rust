@@ -11,10 +11,10 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    object!(mut v, (CxxVector<i32>), |v| CxxVector::construct(
-        (v),
+    object!(mut v, CxxVector<i32>, |v| CxxVector::construct(
+        v,
         (((Rc::new(RefCell::new(CxxInitializerList::new(
-            ((Rc::new(RefCell::new(Box::<[_]>::from([5, 3, 1, 4,])))).decay()),
+            (Rc::new(RefCell::new(Box::<[_]>::from([5, 3, 1, 4,])))).decay(),
             4
         ))))
         .as_pointer())
@@ -24,22 +24,18 @@ fn main_0() -> i32 {
     let b: Value<RandomAccessIterator<i32>> = Rc::new(RefCell::new((v).end()));
     printf!(
         b"%d %d\n",
-        ((libcc2rs::is_lt(
-            ({
-                __normal_iterator_operator_Spaceship_0(
-                    LvalueRef::bind(a.as_pointer()),
-                    LvalueRef::bind(b.as_pointer()),
-                )
-            })
-        )) as i32),
-        ((libcc2rs::is_gt(
-            ({
-                __normal_iterator_operator_Spaceship_0(
-                    LvalueRef::bind(b.as_pointer()),
-                    LvalueRef::bind(a.as_pointer()),
-                )
-            })
-        )) as i32)
+        (libcc2rs::is_lt({
+            __normal_iterator_operator_Spaceship_0(
+                LvalueRef::bind(a.as_pointer()),
+                LvalueRef::bind(b.as_pointer()),
+            )
+        })) as i32,
+        (libcc2rs::is_gt({
+            __normal_iterator_operator_Spaceship_0(
+                LvalueRef::bind(b.as_pointer()),
+                LvalueRef::bind(a.as_pointer()),
+            )
+        })) as i32
     );
     0
 }

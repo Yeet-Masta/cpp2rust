@@ -35,16 +35,16 @@ pub unsafe fn test_1() {
     obj.before = 1;
     obj.anon_0.as_int = 2;
     assert!(
-        ((*(&mut obj as *mut p3_1_anonymous_union_member_HasAnonymousUnion)
+        (*(&mut obj as *mut p3_1_anonymous_union_member_HasAnonymousUnion)
             .wrapping_byte_offset((pm).offset())
             .cast::<i32>())
-            == (2))
+            == (2)
     );
     (*(&mut obj as *mut p3_1_anonymous_union_member_HasAnonymousUnion)
         .wrapping_byte_offset((pm).offset())
         .cast::<i32>()) = 3;
-    assert!(((obj.anon_0.as_int) == (3)));
-    assert!(((obj.before) == (1)));
+    assert!((obj.anon_0.as_int) == (3));
+    assert!((obj.before) == (1));
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -71,10 +71,10 @@ pub unsafe fn test_2() {
     let mut base: p3_1_member_named_through_derived_class_DeclaresValue =
         p3_1_member_named_through_derived_class_DeclaresValue { value: 3 };
     assert!(
-        ((*(&mut base as *mut p3_1_member_named_through_derived_class_DeclaresValue)
+        (*(&mut base as *mut p3_1_member_named_through_derived_class_DeclaresValue)
             .wrapping_byte_offset((pm).offset())
             .cast::<i32>())
-            == (3))
+            == (3)
     );
     let mut derived: p3_1_member_named_through_derived_class_InheritsValue =
         p3_1_member_named_through_derived_class_InheritsValue {
@@ -82,11 +82,11 @@ pub unsafe fn test_2() {
             own: 5,
         };
     assert!(
-        ((*(&mut derived.__base as *mut p3_1_member_named_through_derived_class_DeclaresValue
+        (*(&mut derived.__base as *mut p3_1_member_named_through_derived_class_DeclaresValue
             as *mut p3_1_member_named_through_derived_class_DeclaresValue)
             .wrapping_byte_offset((pm).offset())
             .cast::<i32>())
-            == (4))
+            == (4)
     );
 }
 pub fn main() {

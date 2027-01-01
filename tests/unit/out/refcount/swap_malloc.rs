@@ -12,7 +12,7 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     let mut buf: Ptr<i32> =
-        libcc2rs::c_malloc(((3_usize).wrapping_mul((::std::mem::size_of::<i32>() as usize))))
+        libcc2rs::c_malloc((3_usize).wrapping_mul(::std::mem::size_of::<i32>() as usize))
             .reinterpret_cast::<i32>();
     elem!(buf, 0).write(1);
     elem!(buf, 1).write(2);
@@ -22,29 +22,29 @@ fn main_0() -> i32 {
         (buf.offset((2) as isize)).bind_lvalue(),
     );
     assert!(
-        (((elem!(buf, 0).read()) == 3)
+        ((elem!(buf, 0).read()) == 3)
             && ((elem!(buf, 1).read()) == 2)
-            && ((elem!(buf, 2).read()) == 1))
+            && ((elem!(buf, 2).read()) == 1)
     );
     swap(
         (buf.offset((1) as isize)).bind_lvalue(),
         (buf.offset((1) as isize)).bind_lvalue(),
     );
-    assert!(((elem!(buf, 1).read()) == 2));
+    assert!((elem!(buf, 1).read()) == 2);
     let local: Value<i32> = Rc::new(RefCell::new(4));
     swap(
         (buf.offset((1) as isize)).bind_lvalue(),
         (local.as_pointer()).bind_lvalue(),
     );
-    assert!(({ ((elem!(buf, 1).read()) == 4) && ((*local.borrow()) == 2) }));
+    assert!({ ((elem!(buf, 1).read()) == 4) && ((*local.borrow()) == 2) });
     let mut other: Ptr<i32> =
-        libcc2rs::c_malloc((::std::mem::size_of::<i32>())).reinterpret_cast::<i32>();
+        libcc2rs::c_malloc(::std::mem::size_of::<i32>()).reinterpret_cast::<i32>();
     other.write(5);
     swap(
         ((buf).clone()).bind_lvalue(),
         ((other).clone()).bind_lvalue(),
     );
-    assert!((((elem!(buf, 0).read()) == 5) && ((other.read()) == 3)));
+    assert!(((elem!(buf, 0).read()) == 5) && ((other.read()) == 3));
     let mut bytes: Ptr<u8> = buf.reinterpret_cast::<u8>();
     elem!(bytes, 0).write(170_u8);
     elem!(bytes, 4).write(187_u8);
@@ -53,7 +53,7 @@ fn main_0() -> i32 {
         (bytes.offset((4) as isize)).bind_lvalue(),
     );
     assert!(
-        ((((elem!(bytes, 0).read()) as i32) == 187) && (((elem!(bytes, 4).read()) as i32) == 170))
+        (((elem!(bytes, 0).read()) as i32) == 187) && (((elem!(bytes, 4).read()) as i32) == 170)
     );
     let words: Value<Box<[u32]>> =
         Rc::new(RefCell::new(Box::<[_]>::from([16909060_u32, 84281096_u32])));
@@ -62,27 +62,22 @@ fn main_0() -> i32 {
         (halves.offset((0) as isize)).bind_lvalue(),
         (halves.offset((3) as isize)).bind_lvalue(),
     );
-    assert!(
-        ({
-            ((*words.borrow())[(0) as usize] == 16909574_u32)
-                && ((*words.borrow())[(1) as usize] == 50595592_u32)
-        })
-    );
+    assert!({
+        ((*words.borrow())[(0) as usize] == 16909574_u32)
+            && ((*words.borrow())[(1) as usize] == 50595592_u32)
+    });
     let s1: Value<i32> = Rc::new(RefCell::new(1));
     let s2: Value<i32> = Rc::new(RefCell::new(2));
-    let mut sp: Ptr<i32> = (s1.as_pointer());
-    let mut sq: Ptr<i32> = (s2.as_pointer());
-    swap((&mut sp), (&mut sq));
-    assert!(
-        (({ (sp).clone() } == { (s2.as_pointer()) })
-            && ({ (sq).clone() } == { (s1.as_pointer()) }))
-    );
-    assert!(({ ((*s1.borrow()) == 1) && ((*s2.borrow()) == 2) }));
+    let mut sp: Ptr<i32> = s1.as_pointer();
+    let mut sq: Ptr<i32> = s2.as_pointer();
+    swap(&mut sp, &mut sq);
+    assert!(({ (sp).clone() } == { s2.as_pointer() }) && ({ (sq).clone() } == { s1.as_pointer() }));
+    assert!({ ((*s1.borrow()) == 1) && ((*s2.borrow()) == 2) });
     let mut null_ptr: Ptr<i32> = Ptr::<i32>::null();
-    swap((&mut null_ptr), (&mut sp));
-    assert!((({ (null_ptr).clone() } == { (s2.as_pointer()) }) && ((sp).is_null())));
-    libcc2rs::c_free(((other).to_any()));
-    libcc2rs::c_free(((buf).to_any()));
+    swap(&mut null_ptr, &mut sp);
+    assert!(({ (null_ptr).clone() } == { s2.as_pointer() }) && ((sp).is_null()));
+    libcc2rs::c_free((other).to_any());
+    libcc2rs::c_free((buf).to_any());
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

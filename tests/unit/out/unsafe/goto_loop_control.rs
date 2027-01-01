@@ -11,14 +11,14 @@ pub unsafe fn loopctl_0() -> i32 {
     let mut sum: i32 = 0;
     {
         let mut i: i32 = 0;
-        'loop_: while ((i) < (5)) {
+        'loop_: while (i) < (5) {
             'for_body: {
                 goto_block!({
                     '__entry: {
-                        if ((i) == (1)) {
+                        if (i) == (1) {
                             break 'for_body;
                         }
-                        if ((i) == (4)) {
+                        if (i) == (4) {
                             break 'loop_;
                         }
                         goto!('add);
@@ -40,7 +40,7 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    assert!(((loopctl_0()) == (3)));
+    assert!((loopctl_0()) == (3));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

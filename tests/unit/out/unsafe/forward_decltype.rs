@@ -26,51 +26,51 @@ impl Tracked {
         (&raw mut (*this).moves).write(0);
     }
     pub unsafe fn constructor_2(this: *mut Self, o: LvalueRef<Const<Tracked>>) {
-        let o = (o.as_ptr() as *const Tracked);
+        let o = o.as_ptr() as *const Tracked;
         (&raw mut (*this).v).write((*o).v);
-        (&raw mut (*this).copies).write((((*o).copies) + (1)));
+        (&raw mut (*this).copies).write(((*o).copies) + (1));
         (&raw mut (*this).moves).write((*o).moves);
     }
     pub unsafe fn constructor_3(this: *mut Self, o: RvalueRef<Tracked>) {
-        let o = (o.as_ptr() as *mut Tracked);
+        let o = o.as_ptr() as *mut Tracked;
         (&raw mut (*this).v).write((*o).v);
         (&raw mut (*this).copies).write((*o).copies);
-        (&raw mut (*this).moves).write((((*o).moves) + (1)));
+        (&raw mut (*this).moves).write(((*o).moves) + (1));
         (*o).v = 0;
     }
 }
 pub unsafe fn chosen_overload_0(_a0: LvalueRef<Const<Tracked>>) -> Overload {
-    let _a0 = (_a0.as_ptr() as *const Tracked);
+    let _a0 = _a0.as_ptr() as *const Tracked;
     return Overload_kLvalueOverload;
 }
 pub unsafe fn chosen_overload_1(_a0: RvalueRef<Tracked>) -> Overload {
-    let _a0 = (_a0.as_ptr() as *mut Tracked);
+    let _a0 = _a0.as_ptr() as *mut Tracked;
     return Overload_kRvalueOverload;
 }
 pub unsafe fn forward_by_decltype_2(x: LvalueRef<Tracked>) -> Overload {
-    let x = (x.as_ptr() as *mut Tracked);
+    let x = x.as_ptr() as *mut Tracked;
     return chosen_overload_0(LvalueRef::bind(x));
 }
 pub unsafe fn forward_by_decltype_3(x: RvalueRef<Tracked>) -> Overload {
-    let x = (x.as_ptr() as *mut Tracked);
+    let x = x.as_ptr() as *mut Tracked;
     return chosen_overload_1(RvalueRef::bind(x));
 }
 pub unsafe fn forward_abbreviated_4(x: LvalueRef<Tracked>) -> Overload {
-    let x = (x.as_ptr() as *mut Tracked);
+    let x = x.as_ptr() as *mut Tracked;
     return chosen_overload_0(LvalueRef::bind(x));
 }
 pub unsafe fn forward_abbreviated_5(x: RvalueRef<Tracked>) -> Overload {
-    let x = (x.as_ptr() as *mut Tracked);
+    let x = x.as_ptr() as *mut Tracked;
     return chosen_overload_1(RvalueRef::bind(x));
 }
 pub unsafe fn forward_abbreviated_pack_6(
     args_0: LvalueRef<Tracked>,
     args_1: RvalueRef<Tracked>,
 ) -> i32 {
-    let args_0 = (args_0.as_ptr() as *mut Tracked);
-    let args_1 = (args_1.as_ptr() as *mut Tracked);
-    return ((chosen_overload_0(LvalueRef::bind(args_0)) as i32)
-        + (chosen_overload_1(RvalueRef::bind(args_1)) as i32));
+    let args_0 = args_0.as_ptr() as *mut Tracked;
+    let args_1 = args_1.as_ptr() as *mut Tracked;
+    return (chosen_overload_0(LvalueRef::bind(args_0)) as i32)
+        + (chosen_overload_1(RvalueRef::bind(args_1)) as i32);
 }
 pub fn main() {
     unsafe {
@@ -81,47 +81,47 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     object!(a, Tracked::constructor_1(3));
     assert!(
-        ((forward_by_decltype_2(LvalueRef::bind(&mut a),) as i32)
-            == (Overload_kLvalueOverload as i32))
+        (forward_by_decltype_2(LvalueRef::bind(&mut a),) as i32)
+            == (Overload_kLvalueOverload as i32)
     );
-    assert!(((a.v) == (3)));
+    assert!((a.v) == (3));
     {
         temporary!(__tmp_0: Tracked = ZeroInitialization::zero_init());
         assert!(
-            ((({
+            (({
                 temporary!(__tmp_0, Tracked::constructor_1(&raw mut __tmp_0, 4));
                 forward_by_decltype_3(RvalueRef::bind(&mut __tmp_0))
             }) as i32)
-                == (Overload_kRvalueOverload as i32))
+                == (Overload_kRvalueOverload as i32)
         )
     };
     object!(b, Tracked::constructor_1(5));
     assert!(
-        ((forward_abbreviated_4(LvalueRef::bind(&mut b),) as i32)
-            == (Overload_kLvalueOverload as i32))
+        (forward_abbreviated_4(LvalueRef::bind(&mut b),) as i32)
+            == (Overload_kLvalueOverload as i32)
     );
-    assert!(((b.v) == (5)));
+    assert!((b.v) == (5));
     {
         temporary!(__tmp_1: Tracked = ZeroInitialization::zero_init());
         assert!(
-            ((({
+            (({
                 temporary!(__tmp_1, Tracked::constructor_1(&raw mut __tmp_1, 6));
                 forward_abbreviated_5(RvalueRef::bind(&mut __tmp_1))
             }) as i32)
-                == (Overload_kRvalueOverload as i32))
+                == (Overload_kRvalueOverload as i32)
         )
     };
     object!(c, Tracked::constructor_1(7));
     {
         temporary!(__tmp_2: Tracked = ZeroInitialization::zero_init());
         assert!(
-            (({
+            ({
                 temporary!(__tmp_2, Tracked::constructor_1(&raw mut __tmp_2, 8));
                 forward_abbreviated_pack_6(LvalueRef::bind(&mut c), RvalueRef::bind(&mut __tmp_2))
-            }) == ((Overload_kLvalueOverload as i32) + (Overload_kRvalueOverload as i32)))
+            }) == ((Overload_kLvalueOverload as i32) + (Overload_kRvalueOverload as i32))
         )
     };
-    assert!(((c.v) == (7)));
+    assert!((c.v) == (7));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

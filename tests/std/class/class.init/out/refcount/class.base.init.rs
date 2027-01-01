@@ -20,7 +20,7 @@ pub struct p13_3_member_reads_earlier_member_Pair {
 impl p13_3_member_reads_earlier_member_Pair {
     pub fn constructor_1(this: Ptr<Self>, mut first: i32) {
         field!(this, first).write(first);
-        field!(this, second).write((field!(this, first).read() + 1));
+        field!(this, second).write(field!(this, first).read() + 1);
     }
 }
 pub fn test_0() {
@@ -28,15 +28,17 @@ pub fn test_0() {
         pair,
         p13_3_member_reads_earlier_member_Pair::constructor_1(5)
     );
-    assert!(({ (*pair.borrow()).first } == 5));
-    assert!(({ (*pair.borrow()).second } == 6));
+    assert!({ (*pair.borrow()).first } == 5);
+    assert!({ (*pair.borrow()).second } == 6);
 }
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    ({ test_0() });
+    {
+        test_0()
+    };
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

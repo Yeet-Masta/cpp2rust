@@ -10,7 +10,7 @@ use std::rc::Rc;
 pub unsafe fn on_trap_0(mut s: i32) {
     libc::printf(
         (c"trap %d\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-        (((s) == (5)) as i32),
+        ((s) == (5)) as i32,
     );
 }
 pub fn main() {
@@ -20,9 +20,9 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    libcc2rs::set_signal_handler_unsafe((5), (Some(on_trap_0 as unsafe fn(i32))));
+    libcc2rs::set_signal_handler_unsafe(5, Some(on_trap_0 as unsafe fn(i32)));
     libcc2rs::raise_signal_unsafe(libc::SIGTRAP);
-    libc::puts(((c"after".as_ptr().cast_mut()).cast_const()));
+    libc::puts((c"after".as_ptr().cast_mut()).cast_const());
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

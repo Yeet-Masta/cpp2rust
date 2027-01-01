@@ -13,7 +13,7 @@ impl Handle_ {
         other: LvalueRef<Const<Handle_>>,
         mut next: *mut One,
     ) {
-        let other = (other.as_ptr() as *const Handle_);
+        let other = other.as_ptr() as *const Handle_;
         (&raw mut (*this).p).write((*other).p.offset(((*next).value) as isize));
         {
             let __p = next;
@@ -29,7 +29,7 @@ impl Handle_ {
         other: LvalueRef<Const<Handle_>>,
         mut next: *mut Two,
     ) {
-        let other = (other.as_ptr() as *const Handle_);
+        let other = other.as_ptr() as *const Handle_;
         (&raw mut (*this).p).write((*other).p.offset(((*next).value) as isize));
         {
             let __p = next;
@@ -51,39 +51,39 @@ impl Handle_ {
         this.write(<Self as Default>::default());
     }
     pub unsafe fn constructor_2(this: *mut Self, other: LvalueRef<Const<Handle_>>) {
-        let other = (other.as_ptr() as *const Handle_);
+        let other = other.as_ptr() as *const Handle_;
         (&raw mut (*this).p).write((*other).p);
     }
     pub unsafe fn get_7_struct_One(this: LvalueRef<Const<Self>>, mut next: *mut One) -> i32 {
-        let this = (this.as_ptr() as *const Handle_);
-        return ((((((*this).p as usize)
+        let this = this.as_ptr() as *const Handle_;
+        return (((((*this).p as usize)
             .wrapping_sub(
                 (*std::cell::LazyCell::force_mut(&mut *&raw mut cells_0)).as_mut_ptr() as usize,
             )
             .cast_signed()
             / ::std::mem::size_of::<i32>().cast_signed()) as i64) as i32)
-            + ((*next).value));
+            + ((*next).value);
     }
     pub unsafe fn get_7_struct_Two(this: LvalueRef<Const<Self>>, mut next: *mut Two) -> i32 {
-        let this = (this.as_ptr() as *const Handle_);
-        return ((((((*this).p as usize)
+        let this = this.as_ptr() as *const Handle_;
+        return (((((*this).p as usize)
             .wrapping_sub(
                 (*std::cell::LazyCell::force_mut(&mut *&raw mut cells_0)).as_mut_ptr() as usize,
             )
             .cast_signed()
             / ::std::mem::size_of::<i32>().cast_signed()) as i64) as i32)
-            + ((*next).value));
+            + ((*next).value);
     }
 }
 impl CopyAssignable for Handle_ {
     unsafe fn copy_assign(this: LvalueRef<Self>, src: LvalueRef<Const<Self>>) -> LvalueRef<Self> {
-        Handle_::copy_assign(this, LvalueRef::bind((src.as_ptr() as *const Handle_)));
+        Handle_::copy_assign(this, LvalueRef::bind(src.as_ptr() as *const Handle_));
         this
     }
 }
 impl MoveAssignable for Handle_ {
     unsafe fn move_assign(this: LvalueRef<Self>, src: RvalueRef<Self>) -> LvalueRef<Self> {
-        Handle_::copy_assign(this, LvalueRef::bind((src.as_ptr() as *mut Handle_)));
+        Handle_::copy_assign(this, LvalueRef::bind(src.as_ptr() as *mut Handle_));
         this
     }
 }
@@ -139,8 +139,8 @@ impl Handle_ {
         this: LvalueRef<Self>,
         other: LvalueRef<Const<Handle_>>,
     ) -> LvalueRef<Const<Handle_>> {
-        let this = (this.as_ptr() as *mut Handle_);
-        let other = (other.as_ptr() as *const Handle_);
+        let this = this.as_ptr() as *mut Handle_;
+        let other = other.as_ptr() as *const Handle_;
         (*this).p = (*other).p;
         return LvalueRef::bind(&(*this));
     }
@@ -150,9 +150,9 @@ impl Handle_ {
         this: LvalueRef<Const<Self>>,
         other: LvalueRef<Const<Handle_>>,
     ) -> bool {
-        let this = (this.as_ptr() as *const Handle_);
-        let other = (other.as_ptr() as *const Handle_);
-        return (((*this).p) == ((*other).p));
+        let this = this.as_ptr() as *const Handle_;
+        let other = other.as_ptr() as *const Handle_;
+        return ((*this).p) == ((*other).p);
     }
 }
 impl Handle_ {
@@ -160,9 +160,9 @@ impl Handle_ {
         this: LvalueRef<Const<Self>>,
         other: LvalueRef<Const<Handle_>>,
     ) -> bool {
-        let this = (this.as_ptr() as *const Handle_);
-        let other = (other.as_ptr() as *const Handle_);
-        return (((*this).p) < ((*other).p));
+        let this = this.as_ptr() as *const Handle_;
+        let other = other.as_ptr() as *const Handle_;
+        return ((*this).p) < ((*other).p);
     }
 }
 pub fn main() {
@@ -177,37 +177,35 @@ unsafe fn main_0() -> i32 {
         b,
         Handle_::constructor_3_1(
             LvalueRef::bind(&a),
-            (Box::leak(Box::<One>::new(<One>::default())) as *mut One)
+            Box::leak(Box::<One>::new(<One>::default())) as *mut One
         )
     );
     object!(
         c,
         Handle_::constructor_3_2(
             LvalueRef::bind(&b),
-            (Box::leak(Box::<Two>::new(<Two>::default())) as *mut Two)
+            Box::leak(Box::<Two>::new(<Two>::default())) as *mut Two
         )
     );
     let mut one: One = <One>::default();
     let mut two: Two = <Two>::default();
     assert!(
-        ((Handle_::get_7_struct_One(LvalueRef::bind(&raw const c), (&mut one as *mut One),))
-            == (4))
+        (Handle_::get_7_struct_One(LvalueRef::bind(&raw const c), &mut one as *mut One,)) == (4)
     );
     assert!(
-        ((Handle_::get_7_struct_Two(LvalueRef::bind(&raw const c), (&mut two as *mut Two),))
-            == (5))
+        (Handle_::get_7_struct_Two(LvalueRef::bind(&raw const c), &mut two as *mut Two,)) == (5)
     );
     assert!(
-        ((Handle_::operator_lt(LvalueRef::bind(&raw const a), LvalueRef::bind(&b),))
+        (Handle_::operator_lt(LvalueRef::bind(&raw const a), LvalueRef::bind(&b),))
             && (!(Handle_::operator_lt(LvalueRef::bind(&raw const c), LvalueRef::bind(&b),)))
-            && (!(Handle_::operator_eq(LvalueRef::bind(&raw const a), LvalueRef::bind(&b),))))
+            && (!(Handle_::operator_eq(LvalueRef::bind(&raw const a), LvalueRef::bind(&b),)))
     );
     let assigned: *const Handle_ =
         &(*((Handle_::copy_assign(LvalueRef::bind(&raw mut a), LvalueRef::bind(&c))).as_ptr()
             as *const Handle_));
     assert!(
-        ((Handle_::operator_eq(LvalueRef::bind(&raw const a), LvalueRef::bind(&c),))
-            && ((assigned) == ((&mut a as *mut Handle_).cast_const())))
+        (Handle_::operator_eq(LvalueRef::bind(&raw const a), LvalueRef::bind(&c),))
+            && ((assigned) == ((&mut a as *mut Handle_).cast_const()))
     );
     return 0;
 }

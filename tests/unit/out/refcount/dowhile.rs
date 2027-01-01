@@ -26,7 +26,7 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    assert!((({ dowhile_0(0,) }) == 202));
+    assert!(({ dowhile_0(0,) }) == 202);
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

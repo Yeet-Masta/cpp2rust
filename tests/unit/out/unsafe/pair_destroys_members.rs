@@ -20,27 +20,26 @@ impl std_type_info {
         (&raw mut (*this).name_).write(name);
     }
     pub unsafe fn name(this: LvalueRef<Const<Self>>) -> *const libc::c_char {
-        let this = (this.as_ptr() as *const std_type_info);
+        let this = this.as_ptr() as *const std_type_info;
         return (*this).name_;
     }
     pub unsafe fn before(
         this: LvalueRef<Const<Self>>,
         other: LvalueRef<Const<std_type_info>>,
     ) -> bool {
-        let this = (this.as_ptr() as *const std_type_info);
-        let other = (other.as_ptr() as *const std_type_info);
-        return ((std_type_info::__compare(LvalueRef::bind(this), LvalueRef::bind(other))) < (0));
+        let this = this.as_ptr() as *const std_type_info;
+        let other = other.as_ptr() as *const std_type_info;
+        return (std_type_info::__compare(LvalueRef::bind(this), LvalueRef::bind(other))) < (0);
     }
     pub unsafe fn hash_code(this: LvalueRef<Const<Self>>) -> usize {
-        let this = (this.as_ptr() as *const std_type_info);
-        let mut hash: usize = (14695981039346656037_u64 as usize);
+        let this = this.as_ptr() as *const std_type_info;
+        let mut hash: usize = 14695981039346656037_u64 as usize;
         {
             let mut c: *const libc::c_char = (*this).name_;
-            'loop_: while (((*c) as i32) != (0)) {
+            'loop_: while ((*c) as i32) != (0) {
                 'for_body: {
-                    hash = ((((hash) ^ (((*c) as u8) as usize)) as u64)
-                        .wrapping_mul((1099511628211_u64 as u64))
-                        as usize);
+                    hash = (((hash) ^ (((*c) as u8) as usize)) as u64)
+                        .wrapping_mul(1099511628211_u64 as u64) as usize;
                 }
                 c.prefix_inc();
             }
@@ -51,31 +50,31 @@ impl std_type_info {
         this: LvalueRef<Const<Self>>,
         other: LvalueRef<Const<std_type_info>>,
     ) -> bool {
-        let this = (this.as_ptr() as *const std_type_info);
-        let other = (other.as_ptr() as *const std_type_info);
-        return ((std_type_info::__compare(LvalueRef::bind(this), LvalueRef::bind(other))) == (0));
+        let this = this.as_ptr() as *const std_type_info;
+        let other = other.as_ptr() as *const std_type_info;
+        return (std_type_info::__compare(LvalueRef::bind(this), LvalueRef::bind(other))) == (0);
     }
     pub unsafe fn operator_ne(
         this: LvalueRef<Const<Self>>,
         other: LvalueRef<Const<std_type_info>>,
     ) -> bool {
-        let this = (this.as_ptr() as *const std_type_info);
-        let other = (other.as_ptr() as *const std_type_info);
-        return ((std_type_info::__compare(LvalueRef::bind(this), LvalueRef::bind(other))) != (0));
+        let this = this.as_ptr() as *const std_type_info;
+        let other = other.as_ptr() as *const std_type_info;
+        return (std_type_info::__compare(LvalueRef::bind(this), LvalueRef::bind(other))) != (0);
     }
     unsafe fn __compare(
         this: LvalueRef<Const<Self>>,
         other: LvalueRef<Const<std_type_info>>,
     ) -> i32 {
-        let this = (this.as_ptr() as *const std_type_info);
-        let other = (other.as_ptr() as *const std_type_info);
+        let this = this.as_ptr() as *const std_type_info;
+        let other = other.as_ptr() as *const std_type_info;
         let mut a: *const libc::c_char = (*this).name_;
         let mut b: *const libc::c_char = (*other).name_;
         'loop_: while (((*a) as i32) != (0)) && (((*a) as i32) == ((*b) as i32)) {
             a.prefix_inc();
             b.prefix_inc();
         }
-        return ((((*a) as u8) as i32) - (((*b) as u8) as i32));
+        return (((*a) as u8) as i32) - (((*b) as u8) as i32);
     }
 }
 impl std_shared_ptr_T_ {
@@ -96,7 +95,7 @@ pub struct std_shared_ptr_T_ {
 }
 impl std_shared_ptr_T_ {
     pub unsafe fn constructor_11(this: *mut Self, other: RvalueRef<std_shared_ptr_T_>) {
-        let other = (other.as_ptr() as *mut std_shared_ptr_T_);
+        let other = other.as_ptr() as *mut std_shared_ptr_T_;
         (&raw mut (*this).pointer_).write((*other).pointer_);
         (&raw mut (*this).block_).write((*other).block_);
         (*other).pointer_ = std::ptr::null_mut();
@@ -107,19 +106,17 @@ impl std_shared_ptr_T_ {
         mut _a1: FalseType,
     ) -> *mut std___control_block {
         const _: () = assert!(true, "!is_void<U>::value");;
-        const _: () = assert!(((::std::mem::size_of::<T>()) > (0_usize)), "sizeof(U) > 0");;
+        const _: () = assert!((::std::mem::size_of::<T>()) > (0_usize), "sizeof(U) > 0");;
         match ::libcc2rs::catch::<*mut std___control_block>(&["..."], || unsafe {
-            return ::libcc2rs::Flow::Return(
-                (base_ptr!(
-                    {
-                        let __p: *mut std___pointer_block_T_ =
-                            Box::leak(Box::new(<std___pointer_block_T_>::zero_init()));
-                        std___pointer_block_T_::constructor_1(__p, p);
-                        __p
-                    },
-                    __base
-                ) as *mut std___control_block),
-            );
+            return ::libcc2rs::Flow::Return(base_ptr!(
+                {
+                    let __p: *mut std___pointer_block_T_ =
+                        Box::leak(Box::new(<std___pointer_block_T_>::zero_init()));
+                    std___pointer_block_T_::constructor_1(__p, p);
+                    __p
+                },
+                __base
+            ) as *mut std___control_block);
             ::libcc2rs::Flow::Next
         }) {
             Ok(::libcc2rs::Flow::Next) => {}
@@ -146,10 +143,10 @@ impl std_shared_ptr_T_ {
         mut _a1: FalseType,
         mut _a2: i64,
     ) {
-        let this = (this.as_ptr() as *mut std_shared_ptr_T_);
+        let this = this.as_ptr() as *mut std_shared_ptr_T_;
     }
     unsafe fn __share_this_43_struct_T(this: LvalueRef<Self>, mut p: *mut T) {
-        let this = (this.as_ptr() as *mut std_shared_ptr_T_);
+        let this = this.as_ptr() as *mut std_shared_ptr_T_;
         std_shared_ptr_T_::__share_42_struct_T_struct_std_integral_constant__Bool__false_(
             LvalueRef::bind(this),
             p,
@@ -160,7 +157,7 @@ impl std_shared_ptr_T_ {
 }
 impl Destructible for std_shared_ptr_T_ {
     unsafe fn destroy(this: LvalueRef<Self>) {
-        let this = (this.as_ptr() as *mut std_shared_ptr_T_);
+        let this = this.as_ptr() as *mut std_shared_ptr_T_;
         std___control_block::release((*this).block_);
     }
 }
@@ -201,7 +198,7 @@ impl std___control_block {
         dispose: |__this| pure_virtual_call(),
         deleter: |__this, __a0| unsafe {
             std___control_block::deleter(
-                LvalueRef::bind((__this.as_ptr() as *mut std___control_block)),
+                LvalueRef::bind(__this.as_ptr() as *mut std___control_block),
                 __a0,
             )
         },
@@ -226,15 +223,15 @@ impl std___control_block {
 }
 impl std___control_block {
     unsafe fn delete_virtual(__p: *mut std___control_block) {
-        let __p = (__p as *mut std___control_block);
+        let __p = __p as *mut std___control_block;
         let __f = (*__p).__vptr.get().__delete;
         __f(__p);
     }
 }
 impl std___control_block {
     unsafe fn destroy_virtual(this: LvalueRef<std___control_block>) {
-        let __p = (this.as_ptr() as *mut std___control_block);
-        let __p = (__p as *mut std___control_block);
+        let __p = this.as_ptr() as *mut std___control_block;
+        let __p = __p as *mut std___control_block;
         let __f = (*__p).__vptr.get().__destroy;
         __f(__p);
     }
@@ -249,19 +246,19 @@ impl std___control_block {
         this: LvalueRef<Self>,
         _a0: LvalueRef<Const<std_type_info>>,
     ) -> *mut ::libc::c_void {
-        let this = (this.as_ptr() as *mut std___control_block);
-        let _a0 = (_a0.as_ptr() as *const std_type_info);
+        let this = this.as_ptr() as *mut std___control_block;
+        let _a0 = _a0.as_ptr() as *const std_type_info;
         return std::ptr::null_mut();
     }
     pub unsafe fn acquire(mut block: *mut std___control_block) {
         if !((block).is_null()) {
-            (*block).uses = (((*block).uses) + (1_i64));
+            (*block).uses = ((*block).uses) + (1_i64);
         }
     }
     pub unsafe fn release(mut block: *mut std___control_block) {
         if !((block).is_null()) {
-            (*block).uses = (((*block).uses) - (1_i64));
-            if (((*block).uses) == (0_i64)) {
+            (*block).uses = ((*block).uses) - (1_i64);
+            if ((*block).uses) == (0_i64) {
                 std___control_block::dispose_virtual(LvalueRef::bind(&raw mut (*block)));
                 std___control_block::release_weak(block);
             }
@@ -269,17 +266,17 @@ impl std___control_block {
     }
     pub unsafe fn acquire_weak(mut block: *mut std___control_block) {
         if !((block).is_null()) {
-            (*block).weak_uses = (((*block).weak_uses) + (1_i64));
+            (*block).weak_uses = ((*block).weak_uses) + (1_i64);
         }
     }
     pub unsafe fn release_weak(mut block: *mut std___control_block) {
         if !((block).is_null()) {
-            (*block).weak_uses = (((*block).weak_uses) - (1_i64));
-            if (((*block).weak_uses) == (0_i64)) {
+            (*block).weak_uses = ((*block).weak_uses) - (1_i64);
+            if ((*block).weak_uses) == (0_i64) {
                 {
                     let __p = block;
                     if !__p.is_null() {
-                        let __p = (__p as *mut std___control_block);
+                        let __p = __p as *mut std___control_block;
                         let __f = (*__p).__vptr.get().__delete;
                         __f(__p);
                     }
@@ -288,7 +285,7 @@ impl std___control_block {
         }
     }
     pub unsafe fn constructor_3(this: *mut Self, _a0: LvalueRef<Const<std___control_block>>) {
-        let _a0 = (_a0.as_ptr() as *const std___control_block);
+        let _a0 = _a0.as_ptr() as *const std___control_block;
         (&raw mut (*this).__vptr).write(VPtr::new(&std___control_block::__VTABLE_0));
         (&raw mut (*this).uses).write((*_a0).uses);
         (&raw mut (*this).weak_uses).write((*_a0).weak_uses);
@@ -296,7 +293,7 @@ impl std___control_block {
 }
 impl Destructible for std___control_block {
     unsafe fn destroy(this: LvalueRef<Self>) {
-        let this = (this.as_ptr() as *mut std___control_block);
+        let this = this.as_ptr() as *mut std___control_block;
         (&raw mut (*this).__vptr).write(VPtr::new(&std___control_block::__VTABLE_0));
     }
     unsafe fn delete_object(this: *mut Self) {
@@ -318,8 +315,8 @@ impl std___pointer_block_T_ {
     const __VTABLE_0: std___control_block_VTable = std___control_block_VTable {
         __type: TypeInfo::of::<std___pointer_block_T_>(c"St15__pointer_blockI1TE"),
         __cast: |__this, __type| unsafe {
-            let __p = (derived_ptr!(__this, std___pointer_block_T_, __base)
-                as *mut std___pointer_block_T_);
+            let __p =
+                derived_ptr!(__this, std___pointer_block_T_, __base) as *mut std___pointer_block_T_;
             if __type == ::std::any::TypeId::of::<()>() {
                 return __p.cast();
             }
@@ -332,50 +329,49 @@ impl std___pointer_block_T_ {
             ::core::ptr::null_mut()
         },
         __delete: |__this| unsafe {
-            let __p = (derived_ptr!(__this, std___pointer_block_T_, __base)
-                as *mut std___pointer_block_T_);
+            let __p =
+                derived_ptr!(__this, std___pointer_block_T_, __base) as *mut std___pointer_block_T_;
             Destructible::destroy(ReferenceBinding::bind_lvalue(__p));
             ::std::mem::drop(Box::from_raw(__p));
         },
         __destroy: |__this| unsafe {
-            let __p = (derived_ptr!(__this, std___pointer_block_T_, __base)
-                as *mut std___pointer_block_T_);
+            let __p =
+                derived_ptr!(__this, std___pointer_block_T_, __base) as *mut std___pointer_block_T_;
             Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
         },
         dispose: |__this| unsafe {
-            std___pointer_block_T_::dispose(LvalueRef::bind(
-                (derived_ptr!(
-                    (__this.as_ptr() as *mut std___control_block),
-                    std___pointer_block_T_,
-                    __base
-                ) as *mut std___pointer_block_T_),
-            ))
+            std___pointer_block_T_::dispose(LvalueRef::bind(derived_ptr!(
+                __this.as_ptr() as *mut std___control_block,
+                std___pointer_block_T_,
+                __base
+            )
+                as *mut std___pointer_block_T_))
         },
         deleter: |__this, __a0| unsafe {
             std___control_block::deleter(
-                LvalueRef::bind((__this.as_ptr() as *mut std___control_block)),
+                LvalueRef::bind(__this.as_ptr() as *mut std___control_block),
                 __a0,
             )
         },
     };
     pub unsafe fn dispose_virtual(this: LvalueRef<std___pointer_block_T_>) {
-        std___control_block::dispose_virtual(LvalueRef::bind(
-            (base_ptr!((this.as_ptr() as *mut std___pointer_block_T_), __base)
-                as *mut std___control_block),
-        ))
+        std___control_block::dispose_virtual(LvalueRef::bind(base_ptr!(
+            this.as_ptr() as *mut std___pointer_block_T_,
+            __base
+        ) as *mut std___control_block))
     }
 }
 impl std___pointer_block_T_ {
     unsafe fn delete_virtual(__p: *mut std___pointer_block_T_) {
-        let __p = (base_ptr!(__p, __base) as *mut std___control_block);
+        let __p = base_ptr!(__p, __base) as *mut std___control_block;
         let __f = (*__p).__vptr.get().__delete;
         __f(__p);
     }
 }
 impl std___pointer_block_T_ {
     unsafe fn destroy_virtual(this: LvalueRef<std___pointer_block_T_>) {
-        let __p = (this.as_ptr() as *mut std___pointer_block_T_);
-        let __p = (base_ptr!(__p, __base) as *mut std___control_block);
+        let __p = this.as_ptr() as *mut std___pointer_block_T_;
+        let __p = base_ptr!(__p, __base) as *mut std___control_block;
         let __f = (*__p).__vptr.get().__destroy;
         __f(__p);
     }
@@ -387,7 +383,7 @@ impl std___pointer_block_T_ {
         (&raw mut (*this).pointer_).write(p);
     }
     pub unsafe fn dispose(this: LvalueRef<Self>) {
-        let this = (this.as_ptr() as *mut std___pointer_block_T_);
+        let this = this.as_ptr() as *mut std___pointer_block_T_;
         {
             let __p = (*this).pointer_;
             if !__p.is_null() {
@@ -397,7 +393,7 @@ impl std___pointer_block_T_ {
         };
     }
     pub unsafe fn constructor_3(this: *mut Self, _a0: LvalueRef<Const<std___pointer_block_T_>>) {
-        let _a0 = (_a0.as_ptr() as *const std___pointer_block_T_);
+        let _a0 = _a0.as_ptr() as *const std___pointer_block_T_;
         std___control_block::constructor_3(
             &raw mut (*this).__base,
             LvalueRef::bind(&(*_a0).__base),
@@ -406,7 +402,7 @@ impl std___pointer_block_T_ {
         (&raw mut (*this).pointer_).write((*_a0).pointer_);
     }
     pub unsafe fn constructor_4(this: *mut Self, _a0: RvalueRef<std___pointer_block_T_>) {
-        let _a0 = (_a0.as_ptr() as *mut std___pointer_block_T_);
+        let _a0 = _a0.as_ptr() as *mut std___pointer_block_T_;
         std___control_block::constructor_3(
             &raw mut (*this).__base,
             LvalueRef::bind(&mut (*_a0).__base),
@@ -417,10 +413,10 @@ impl std___pointer_block_T_ {
 }
 impl std_shared_ptr_T_ {}
 pub unsafe fn make_shared_0(__return: *mut std_shared_ptr_T_, args: RvalueRef<i32>) {
-    let args = (args.as_ptr() as *mut i32);
+    let args = args.as_ptr() as *mut i32;
     let mut p: *mut T = {
         let __p: *mut T = Box::leak(Box::new(<T>::zero_init()));
-        T::constructor_1(__p, (*args));
+        T::constructor_1(__p, *args);
         __p
     };
     std_shared_ptr_T_::constructor_3_1(__return, p);
@@ -437,18 +433,18 @@ pub struct T {
 impl T {
     pub unsafe fn constructor_1(this: *mut Self, mut v: i32) {
         (&raw mut (*this).v).write(v);
-        libc::printf(c"T%d ".as_ptr() as *const libc::c_char, (v));
+        libc::printf(c"T%d ".as_ptr() as *const libc::c_char, v);
     }
     pub unsafe fn constructor_2(this: *mut Self, o: LvalueRef<Const<T>>) {
-        let o = (o.as_ptr() as *const T);
+        let o = o.as_ptr() as *const T;
         (&raw mut (*this).v).write((*o).v);
-        libc::printf(c"c%d ".as_ptr() as *const libc::c_char, ((*this).v));
+        libc::printf(c"c%d ".as_ptr() as *const libc::c_char, (*this).v);
     }
 }
 impl Destructible for T {
     unsafe fn destroy(this: LvalueRef<Self>) {
-        let this = (this.as_ptr() as *mut T);
-        libc::printf(c"~%d ".as_ptr() as *const libc::c_char, ((*this).v));
+        let this = this.as_ptr() as *mut T;
+        libc::printf(c"~%d ".as_ptr() as *const libc::c_char, (*this).v);
     }
 }
 pub fn main() {
@@ -459,10 +455,10 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     {
-        object!(p, ((i32, T)), |p| {
+        object!(p, (i32, T), |p| {
             temporary!(__tmp_0: i32 = ZeroInitialization::zero_init());
             temporary!(__tmp_1: i32 = ZeroInitialization::zero_init());
-            ({
+            {
                 temporary!(__tmp_0 = 1);
                 temporary!(__tmp_1 = 2);
                 pair_construct_1(
@@ -470,25 +466,25 @@ unsafe fn main_0() -> i32 {
                     RvalueRef::bind(&mut __tmp_0),
                     RvalueRef::bind(&mut __tmp_1),
                 )
-            })
+            }
         });
         libc::printf(c"| ".as_ptr() as *const libc::c_char);
-        object!(q, ((T, T)), |q| {
+        object!(q, (T, T), |q| {
             temporary!(__tmp_2: i32 = ZeroInitialization::zero_init());
-            ({
+            {
                 temporary!(__tmp_2 = 4);
                 pair_construct_2(
                     q,
                     LvalueRef::bind(&mut (p).1),
                     RvalueRef::bind(&mut __tmp_2),
                 )
-            })
+            }
         });
         libc::printf(c"| ".as_ptr() as *const libc::c_char);
-        object!(r, ((i32, T)), |r| {
+        object!(r, (i32, T), |r| {
             temporary!(__tmp_3: i32 = ZeroInitialization::zero_init());
             temporary!(__tmp_4: T = ZeroInitialization::zero_init());
-            ({
+            {
                 temporary!(__tmp_3 = 1);
                 temporary!(__tmp_4, T::constructor_1(&raw mut __tmp_4, 5));
                 make_pair_3(
@@ -496,40 +492,34 @@ unsafe fn main_0() -> i32 {
                     RvalueRef::bind(&mut __tmp_3),
                     RvalueRef::bind(&mut __tmp_4),
                 )
-            })
+            }
         });
         libc::printf(c"| ".as_ptr() as *const libc::c_char);
     }
     libc::printf(c"\n".as_ptr() as *const libc::c_char);
     {
-        object!(p, ((i32, std_shared_ptr_T_)), |p| {
+        object!(p, (i32, std_shared_ptr_T_), |p| {
             temporary!(__tmp_5: i32 = ZeroInitialization::zero_init());
             temporary!(__tmp_7: i32 = ZeroInitialization::zero_init());
             temporary!(__tmp_6: std_shared_ptr_T_ = ZeroInitialization::zero_init());
-            ({
+            {
                 temporary!(__tmp_5 = 1);
-                temporary!(
-                    __tmp_6,
-                    ({
-                        temporary!(__tmp_7 = 3);
-                        make_shared_0(&raw mut __tmp_6, RvalueRef::bind(&mut __tmp_7))
-                    })
-                );
+                temporary!(__tmp_6, {
+                    temporary!(__tmp_7 = 3);
+                    make_shared_0(&raw mut __tmp_6, RvalueRef::bind(&mut __tmp_7))
+                });
                 pair_construct_4(
                     p,
                     RvalueRef::bind(&mut __tmp_5),
                     RvalueRef::bind(&mut __tmp_6),
                 )
-            })
+            }
         });
     }
     libc::printf(c"\n".as_ptr() as *const libc::c_char);
     {
-        object!(v, (CxxVector<(i32, T)>), |v| Constructor::construct(
-            (v),
-            ()
-        ));
-        CxxVector::reserve((&mut v).bind_lvalue(), (3_usize));
+        object!(v, CxxVector<(i32, T)>, |v| Constructor::construct(v, ()));
+        CxxVector::reserve((&mut v).bind_lvalue(), 3_usize);
         &mut *CxxVector::emplace_back(
             (&mut v).bind_lvalue(),
             (
@@ -543,18 +533,15 @@ unsafe fn main_0() -> i32 {
             temporary!(__tmp_8: (i32, T) = ZeroInitialization::zero_init());
             CxxVector::push_back(
                 (&mut v).bind_lvalue(),
-                (temporary!(
-                    __tmp_8,
-                    ({
-                        temporary!(__tmp_9 = 2);
-                        temporary!(__tmp_10 = 8);
-                        pair_construct_1(
-                            &raw mut __tmp_8,
-                            RvalueRef::bind(&mut __tmp_9),
-                            RvalueRef::bind(&mut __tmp_10),
-                        )
-                    })
-                ))
+                (temporary!(__tmp_8, {
+                    temporary!(__tmp_9 = 2);
+                    temporary!(__tmp_10 = 8);
+                    pair_construct_1(
+                        &raw mut __tmp_8,
+                        RvalueRef::bind(&mut __tmp_9),
+                        RvalueRef::bind(&mut __tmp_10),
+                    )
+                }))
                 .bind_rvalue(),
             )
         };
@@ -564,8 +551,8 @@ unsafe fn main_0() -> i32 {
     0
 }
 pub unsafe fn make_pair_3(__return: *mut (i32, T), x: RvalueRef<i32>, y: RvalueRef<T>) {
-    let x = (x.as_ptr() as *mut i32);
-    let y = (y.as_ptr() as *mut T);
+    let x = x.as_ptr() as *mut i32;
+    let y = y.as_ptr() as *mut T;
     {
         pair_construct_5(__return, RvalueRef::bind(x), RvalueRef::bind(y));
         return;
@@ -577,20 +564,20 @@ pub unsafe fn pair_construct_1(
     first: RvalueRef<i32>,
     second: RvalueRef<i32>,
 ) {
-    let first = (first.as_ptr() as *mut i32);
-    let second = (second.as_ptr() as *mut i32);
+    let first = first.as_ptr() as *mut i32;
+    let second = second.as_ptr() as *mut i32;
     {
-        (&raw mut (*__return).0).write((*first));
-        T::constructor_1(&raw mut (*__return).1, (*second));
+        (&raw mut (*__return).0).write(*first);
+        T::constructor_1(&raw mut (*__return).1, *second);
     };
     return;
 }
 pub unsafe fn pair_construct_2(__return: *mut (T, T), first: LvalueRef<T>, second: RvalueRef<i32>) {
-    let first = (first.as_ptr() as *mut T);
-    let second = (second.as_ptr() as *mut i32);
+    let first = first.as_ptr() as *mut T;
+    let second = second.as_ptr() as *mut i32;
     {
         T::constructor_2(&raw mut (*__return).0, LvalueRef::bind(first));
-        T::constructor_1(&raw mut (*__return).1, (*second));
+        T::constructor_1(&raw mut (*__return).1, *second);
     };
     return;
 }
@@ -599,10 +586,10 @@ pub unsafe fn pair_construct_4(
     first: RvalueRef<i32>,
     second: RvalueRef<std_shared_ptr_T_>,
 ) {
-    let first = (first.as_ptr() as *mut i32);
-    let second = (second.as_ptr() as *mut std_shared_ptr_T_);
+    let first = first.as_ptr() as *mut i32;
+    let second = second.as_ptr() as *mut std_shared_ptr_T_;
     {
-        (&raw mut (*__return).0).write((*first));
+        (&raw mut (*__return).0).write(*first);
         std_shared_ptr_T_::constructor_11(&raw mut (*__return).1, RvalueRef::bind(second));
     };
     return;
@@ -612,10 +599,10 @@ pub unsafe fn pair_construct_5(
     first: RvalueRef<i32>,
     second: RvalueRef<T>,
 ) {
-    let first = (first.as_ptr() as *mut i32);
-    let second = (second.as_ptr() as *mut T);
+    let first = first.as_ptr() as *mut i32;
+    let second = second.as_ptr() as *mut T;
     {
-        (&raw mut (*__return).0).write((*first));
+        (&raw mut (*__return).0).write(*first);
         T::constructor_2(&raw mut (*__return).1, LvalueRef::bind(second));
     };
     return;
@@ -634,19 +621,16 @@ impl
         __args: (RvalueRef<i32>, RvalueRef<i32>),
     ) {
         let (args_2, args_3) = __args;
-        let a = (a.as_ptr() as *mut CxxAllocator<(i32, T)>);
-        let args_2 = (args_2.as_ptr() as *mut i32);
-        let args_3 = (args_3.as_ptr() as *mut i32);
+        let a = a.as_ptr() as *mut CxxAllocator<(i32, T)>;
+        let args_2 = args_2.as_ptr() as *mut i32;
+        let args_3 = args_3.as_ptr() as *mut i32;
         &({
             let __p: *mut (i32, T) = (p as *mut ::libc::c_void).cast();
-            (__p).write((
-                (*args_2),
-                ({
-                    let mut __v: T = ZeroInitialization::zero_init();
-                    T::constructor_1(&raw mut __v, (*args_3));
-                    __v
-                }),
-            ));
+            (__p).write((*args_2, {
+                let mut __v: T = ZeroInitialization::zero_init();
+                T::constructor_1(&raw mut __v, *args_3);
+                __v
+            }));
             __p
         });
     }
@@ -654,14 +638,14 @@ impl
 impl Constructor<(RvalueRef<Self>,)> for T {
     unsafe fn construct(__return: *mut Self, __args: (RvalueRef<Self>,)) {
         let (args,) = __args;
-        let args = (args.as_ptr() as *mut Self);
+        let args = args.as_ptr() as *mut Self;
         T::constructor_2(__return, LvalueRef::bind(args));
     }
 }
 impl Constructor<(LvalueRef<Const<Self>>,)> for T {
     unsafe fn construct(__return: *mut Self, __args: (LvalueRef<Const<Self>>,)) {
         let (args,) = __args;
-        let args = (args.as_ptr() as *const Self);
+        let args = args.as_ptr() as *const Self;
         T::constructor_2(__return, LvalueRef::bind(args));
     }
 }

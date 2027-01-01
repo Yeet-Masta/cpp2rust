@@ -21,7 +21,7 @@ impl H_long_ {
     }
     pub fn constructor_3(this: Ptr<Self>, o: RvalueRef<H_long_>) {
         let o = o.as_pointer();
-        field!(this, p).write({ temporary!(__tmp_0: Value<AnyPtr > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));( { temporary!(__tmp_0 = Rc::new(RefCell::new(Ptr::<()>::null().to_any() ))); exchange_0 ( LvalueRef ::bind ( field_ptr!(o , p) ) , RvalueRef ::bind ( __tmp_0.as_pointer() ) , ) } ) } );
+        field!(this, p).write({ temporary!(__tmp_0: Value<AnyPtr > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));  { temporary!(__tmp_0 = Rc::new(RefCell::new(Ptr::<()>::null().to_any() ))); exchange_0 ( LvalueRef ::bind ( field_ptr!(o , p) ) , RvalueRef ::bind ( __tmp_0.as_pointer() ) , ) }   } );
     }
     pub fn copy_assign(this: LvalueRef<Self>, o: ParameterObject<H_long_>) -> LvalueRef<H_long_> {
         let o = o.as_pointer();
@@ -37,7 +37,7 @@ impl Destructible for H_long_ {
     fn destroy(this: LvalueRef<Self>) {
         let this = this.as_pointer();
         if !(field!(this, p).cloned()).is_null() {
-            printf!(b"~%d ", ((field!(this, p).cloned().read()) as i32));
+            printf!(b"~%d ", (field!(this, p).cloned().read()) as i32);
             field!(this, p).cloned().delete();
         }
     }
@@ -70,7 +70,7 @@ impl H_int_ {
     }
     pub fn constructor_3(this: Ptr<Self>, o: RvalueRef<H_int_>) {
         let o = o.as_pointer();
-        field!(this, p).write({ temporary!(__tmp_1: Value<AnyPtr > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));( { temporary!(__tmp_1 = Rc::new(RefCell::new(Ptr::<()>::null().to_any() ))); exchange_1 ( LvalueRef ::bind ( field_ptr!(o , p) ) , RvalueRef ::bind ( __tmp_1.as_pointer() ) , ) } ) } );
+        field!(this, p).write({ temporary!(__tmp_1: Value<AnyPtr > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));  { temporary!(__tmp_1 = Rc::new(RefCell::new(Ptr::<()>::null().to_any() ))); exchange_1 ( LvalueRef ::bind ( field_ptr!(o , p) ) , RvalueRef ::bind ( __tmp_1.as_pointer() ) , ) }   } );
     }
     pub fn copy_assign(this: LvalueRef<Self>, o: ParameterObject<H_int_>) -> LvalueRef<H_int_> {
         let o = o.as_pointer();
@@ -86,7 +86,7 @@ impl Destructible for H_int_ {
     fn destroy(this: LvalueRef<Self>) {
         let this = this.as_pointer();
         if !(field!(this, p).cloned()).is_null() {
-            printf!(b"~%d ", ((field!(this, p).cloned().read()) as i32));
+            printf!(b"~%d ", (field!(this, p).cloned().read()) as i32);
             field!(this, p).cloned().delete();
         }
     }
@@ -119,7 +119,7 @@ impl C {
     }
     pub fn constructor_2(this: Ptr<Self>, o: LvalueRef<Const<C>>) {
         let o = o.const_cast();
-        field!(this, p).write(Ptr::alloc(((field!(o, p).cloned().read()) + 100)));
+        field!(this, p).write(Ptr::alloc((field!(o, p).cloned().read()) + 100));
     }
     pub fn copy_assign(this: LvalueRef<Self>, o: ParameterObject<C>) -> LvalueRef<C> {
         let o = o.as_pointer();
@@ -134,7 +134,7 @@ impl C {
 impl Destructible for C {
     fn destroy(this: LvalueRef<Self>) {
         let this = this.as_pointer();
-        printf!(b"~%d ", (field!(this, p).cloned().read()));
+        printf!(b"~%d ", field!(this, p).cloned().read());
         field!(this, p).cloned().delete();
     }
 }
@@ -189,7 +189,7 @@ fn main_0() -> i32 {
     object!(b, H_int_::constructor_1(Ptr::alloc(2)));
     {
         temporary!(__tmp_2: Value<H_int_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        ({
+        {
             temporary!(
                 __tmp_2,
                 H_int_::constructor_3(__tmp_2.as_pointer(), RvalueRef::bind(b.as_pointer()))
@@ -198,16 +198,16 @@ fn main_0() -> i32 {
                 LvalueRef::bind(a.as_pointer()),
                 ParameterObject::bind(__tmp_2.as_pointer()),
             )
-        })
+        }
     };
     printf!(
         b"%d %d\n",
-        ({ (*a.borrow()).p.clone() }.read()),
-        ((({ (*b.borrow()).p.clone() }).is_null()) as i32)
+        { (*a.borrow()).p.clone() }.read(),
+        (({ (*b.borrow()).p.clone() }).is_null()) as i32
     );
     {
         temporary!(__tmp_3: Value<H_int_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        ({
+        {
             temporary!(
                 __tmp_3,
                 H_int_::constructor_1(__tmp_3.as_pointer(), Ptr::alloc(3))
@@ -216,29 +216,33 @@ fn main_0() -> i32 {
                 LvalueRef::bind(a.as_pointer()),
                 ParameterObject::bind(__tmp_3.as_pointer()),
             )
-        })
+        }
     };
-    printf!(b"%d\n", ({ (*a.borrow()).p.clone() }.read()));
-    object!(x, (Holder), |x| {
-        ({ make_2(field_ptr!(x.clone(), h), 5_i64) });
+    printf!(b"%d\n", { (*a.borrow()).p.clone() }.read());
+    object!(x, Holder, |x| {
+        {
+            make_2(field_ptr!(x.clone(), h), 5_i64)
+        };
         C::constructor_1(field_ptr!(x.clone(), c), 6);
     });
-    object!(y, (Holder), |y| {
-        ({ make_2(field_ptr!(y.clone(), h), 7_i64) });
+    object!(y, Holder, |y| {
+        {
+            make_2(field_ptr!(y.clone(), h), 7_i64)
+        };
         C::constructor_1(field_ptr!(y.clone(), c), 8);
     });
     assign!(x = RvalueRef(y));
     printf!(
         b"%ld %d %d\n",
-        ({ (*x.borrow()).h.p.clone() }.read()),
-        ({ (*x.borrow()).c.p.clone() }.read()),
-        ((({ (*y.borrow()).h.p.clone() }).is_null()) as i32)
+        { (*x.borrow()).h.p.clone() }.read(),
+        { (*x.borrow()).c.p.clone() }.read(),
+        (({ (*y.borrow()).h.p.clone() }).is_null()) as i32
     );
     object!(c, C::constructor_1(9));
     object!(d, C::constructor_1(10));
     {
         temporary!(__tmp_4: Value<C > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        ({
+        {
             temporary!(
                 __tmp_4,
                 C::constructor_2(__tmp_4.as_pointer(), LvalueRef::bind(d.as_pointer()))
@@ -247,12 +251,12 @@ fn main_0() -> i32 {
                 LvalueRef::bind(c.as_pointer()),
                 ParameterObject::bind(__tmp_4.as_pointer()),
             )
-        })
+        }
     };
-    printf!(b"%d\n", ({ (*c.borrow()).p.clone() }.read()));
+    printf!(b"%d\n", { (*c.borrow()).p.clone() }.read());
     {
         temporary!(__tmp_5: Value<C > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        ({
+        {
             temporary!(
                 __tmp_5,
                 C::constructor_2(__tmp_5.as_pointer(), LvalueRef::bind(d.as_pointer()))
@@ -261,20 +265,20 @@ fn main_0() -> i32 {
                 LvalueRef::bind(c.as_pointer()),
                 ParameterObject::bind(__tmp_5.as_pointer()),
             )
-        })
+        }
     };
-    printf!(b"%d\n", ({ (*c.borrow()).p.clone() }.read()));
+    printf!(b"%d\n", { (*c.borrow()).p.clone() }.read());
     {
         temporary!(__tmp_6: Value<C > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        ({
+        {
             temporary!(__tmp_6, C::constructor_1(__tmp_6.as_pointer(), 11));
             C::copy_assign(
                 LvalueRef::bind(c.as_pointer()),
                 ParameterObject::bind(__tmp_6.as_pointer()),
             )
-        })
+        }
     };
-    printf!(b"%d\n", ({ (*c.borrow()).p.clone() }.read()));
+    printf!(b"%d\n", { (*c.borrow()).p.clone() }.read());
     0
 }
 #[derive(TypeTraits)]
@@ -326,14 +330,14 @@ libcc2rs::shared_static!(
 pub fn exchange_0(object: LvalueRef<Ptr<i64>>, value: RvalueRef<AnyPtr>) -> Ptr<i64> {
     let object = object.as_pointer();
     let value = value.as_pointer();
-    let mut old: Ptr<i64> = (object.read());
+    let mut old: Ptr<i64> = object.read();
     object.write(Ptr::<i64>::null());
     return old;
 }
 pub fn exchange_1(object: LvalueRef<Ptr<i32>>, value: RvalueRef<AnyPtr>) -> Ptr<i32> {
     let object = object.as_pointer();
     let value = value.as_pointer();
-    let mut old: Ptr<i32> = (object.read());
+    let mut old: Ptr<i32> = object.read();
     object.write(Ptr::<i32>::null());
     return old;
 }

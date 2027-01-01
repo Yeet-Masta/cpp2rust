@@ -25,8 +25,8 @@ pub fn main() {
 fn main_0() -> i32 {
     let s: Value<pair> = <Value<pair>>::default();
     assert!(
-        (array_field_ptr!(s.as_pointer(), a).offset((4) as isize)
-            == array_field_ptr!(s.as_pointer(), b))
+        array_field_ptr!(s.as_pointer(), a).offset((4) as isize)
+            == array_field_ptr!(s.as_pointer(), b)
     );
     return 0;
 }

@@ -29,17 +29,17 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    libcc2rs::set_terminate(
-        (FnPtr::<fn()>::new(|| {
-            printf!(b"terminate\n");
-            libcc2rs::c_fflush((libcc2rs::c_stdout()));
-            libcc2rs::cpp2rust_quick_exit((0));
-        })),
-    );
+    libcc2rs::set_terminate(FnPtr::<fn()>::new(|| {
+        printf!(b"terminate\n");
+        libcc2rs::c_fflush(libcc2rs::c_stdout());
+        libcc2rs::cpp2rust_quick_exit(0);
+    }));
     match ::libcc2rs::catch::<()>(&["i"], || {
         let object: Value<Object> = Rc::new(RefCell::new(<Object>::default()));
         let _dtor_object = DestroyGuard::new(&object);
-        ({ ends_0() });
+        {
+            ends_0()
+        };
         ::libcc2rs::Flow::Next
     }) {
         Ok(::libcc2rs::Flow::Next) => {}

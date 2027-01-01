@@ -381,6 +381,9 @@ public:
 
   std::string GetBaseFieldPath(llvm::ArrayRef<clang::FieldDecl *> path);
 
+  // An index in the member of an offsetof.
+  std::string ConvertOffsetIndex(clang::Expr *index);
+
   // The pointer that object, a pointer, has to its virtual base in field.
   virtual std::string GetVirtualBase(const std::string &object,
                                      const clang::FieldDecl *field);

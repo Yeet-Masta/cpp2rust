@@ -27,12 +27,9 @@ impl Default for Foo {
     }
 }
 pub unsafe fn test_0() {
-    object!(v, (CxxVector<Foo>), |v| Constructor::construct(
-        (v),
-        ((2_usize),)
-    ));
-    assert!(((((*(v).element((0_usize))).v) == (0)) && (((*(v).element((0_usize))).w) == (7))));
-    assert!(((((*(v).element((1_usize))).v) == (0)) && (((*(v).element((1_usize))).w) == (7))));
+    object!(v, CxxVector<Foo>, |v| Constructor::construct(v, (2_usize,)));
+    assert!((((*(v).element(0_usize)).v) == (0)) && (((*(v).element(0_usize)).w) == (7)));
+    assert!((((*(v).element(1_usize)).v) == (0)) && (((*(v).element(1_usize)).w) == (7)));
 }
 pub fn main() {
     unsafe {

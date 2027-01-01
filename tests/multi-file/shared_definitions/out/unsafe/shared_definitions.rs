@@ -26,9 +26,9 @@ pub struct lib_Parser {
 }
 impl lib_Parser {
     pub unsafe fn next(this: LvalueRef<Self>, mut mode: lib_Mode) -> lib_Mode {
-        let this = (this.as_ptr() as *mut lib_Parser);
+        let this = this.as_ptr() as *mut lib_Parser;
         (*this).state = lib_Parser_State_kEnd;
-        return if ((mode) == (lib_Mode_kFast)) {
+        return if (mode) == (lib_Mode_kFast) {
             lib_Mode_kSlow
         } else {
             lib_Mode_kFast
@@ -48,17 +48,17 @@ impl Default for lib_Parser {
     }
 }
 pub unsafe fn message_0(mut error: lib_Error) -> *const libc::c_char {
-    return if ((error as i32) == (lib_Error_kBad as i32)) {
+    return if (error as i32) == (lib_Error_kBad as i32) {
         c"bad".as_ptr()
     } else {
         c"ok".as_ptr()
     };
 }
 pub unsafe fn counter_1() -> i32 {
-    return (*(*std::cell::LazyCell::force_mut(&mut *&raw mut count_2)).prefix_inc());
+    return *(*std::cell::LazyCell::force_mut(&mut *&raw mut count_2)).prefix_inc();
 }
 pub unsafe fn twice_3(mut value: i32) -> i32 {
-    return ((value) + (value));
+    return (value) + (value);
 }
 static mut count_2: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 pub unsafe fn local_4() -> i32 {
@@ -74,23 +74,23 @@ unsafe fn main_0() -> i32 {
     let mut parser: lib_Parser = <lib_Parser>::default();
     libc::printf(
         c"%d %d\n".as_ptr() as *const libc::c_char,
-        (lib_Parser::next(LvalueRef::bind(&raw mut parser), lib_Mode_kFast) as i32),
-        (parser.state as i32),
+        lib_Parser::next(LvalueRef::bind(&raw mut parser), lib_Mode_kFast) as i32,
+        parser.state as i32,
     );
     libc::printf(
         c"%s %d %d\n".as_ptr() as *const libc::c_char,
-        (message_0(lib_Error_kBad)),
-        (counter_1()),
-        (twice_3(4)),
+        message_0(lib_Error_kBad),
+        counter_1(),
+        twice_3(4),
     );
     libc::printf(
         c"%d\n".as_ptr() as *const libc::c_char,
-        (other_5(lib_Error_kNone) as i32),
+        other_5(lib_Error_kNone) as i32,
     );
     libc::printf(
         c"%d %d\n".as_ptr() as *const libc::c_char,
-        (counter_1()),
-        (local_4()),
+        counter_1(),
+        local_4(),
     );
     0
 }
@@ -101,11 +101,11 @@ pub unsafe fn other_5(mut error: lib_Error) -> lib_Mode {
     let mut parser: lib_Parser = <lib_Parser>::default();
     libc::printf(
         c"%s %d %d %d %d\n".as_ptr() as *const libc::c_char,
-        (message_0(error)),
-        (counter_1()),
-        (local_6()),
-        (twice_3(5)),
-        (parser.state as i32),
+        message_0(error),
+        counter_1(),
+        local_6(),
+        twice_3(5),
+        parser.state as i32,
     );
     return lib_Parser::next(LvalueRef::bind(&raw mut parser), lib_Mode_kFast);
 }

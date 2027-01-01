@@ -17,22 +17,22 @@ fn main_0() -> i32 {
             .map(|_| CxxVector::zero_init())
             .collect::<Box<[CxxVector<i32>]>>(),
     );
-    CxxVector::push_back((p.offset((1) as isize)).bind_lvalue(), (2));
+    CxxVector::push_back((p.offset((1) as isize)).bind_lvalue(), 2);
     {
         match (
             {
-                let mut __tmp_1 = { (((*elem!(p, 1).upgrade().deref()).size()) as u64) };
-                libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((__tmp_1)));
+                let mut __tmp_1 = { ((*elem!(p, 1).upgrade().deref()).size()) as u64 };
+                libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(__tmp_1));
                 libcc2rs::cout()
             },
-            { (((*elem!(p, 0).upgrade().deref()).size()) as u64) },
+            { ((*elem!(p, 0).upgrade().deref()).size()) as u64 },
         ) {
             (__tmp_0, mut __tmp_2) => {
-                __tmp_0.with_mut(|__v: &mut Stream| __v.put((__tmp_2)));
+                __tmp_0.with_mut(|__v: &mut Stream| __v.put(__tmp_2));
             }
         };
         {
-            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(('\n' as i8)));
+            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put('\n' as i8));
         }
     };
     {
@@ -67,14 +67,14 @@ fn main_0() -> i32 {
         {
             libcc2rs::cout().with_mut(|__v: &mut Stream| {
                 __v.put_str(&string_bytes(
-                    (&(*({ (*elem!(q, 2).upgrade().deref()).element((0_usize)) })
+                    &(*({ (*elem!(q, 2).upgrade().deref()).element(0_usize) })
                         .upgrade()
-                        .deref())),
+                        .deref()),
                 ))
             });
         };
         {
-            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(('\n' as i8)));
+            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put('\n' as i8));
         }
     };
     {

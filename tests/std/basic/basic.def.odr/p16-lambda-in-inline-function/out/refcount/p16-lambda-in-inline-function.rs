@@ -82,22 +82,26 @@ pub struct AssertsDtorCountAtExit {
 impl Destructible for AssertsDtorCountAtExit {
     fn destroy(this: LvalueRef<Self>) {
         let this = this.as_pointer();
-        assert!((dtorCount_2.with(|rc| *rc.borrow()) == field!(this, expected).read()));
+        assert!(dtorCount_2.with(|rc| *rc.borrow()) == field!(this, expected).read());
     }
 }
 pub fn f_4(mut cond: bool, mut p: FnPtr<fn()>) {
     if cond {
-        ({
+        {
             f_4(
                 false,
                 FnPtr::<fn()>::new(|| {
                     let _ = local_5.with(|_| ());
-                    ({ LifetimeTracked::use_(LvalueRef::bind(local_5.with(|v| v.as_pointer()))) });
+                    {
+                        LifetimeTracked::use_(LvalueRef::bind(local_5.with(|v| v.as_pointer())))
+                    };
                 }),
             )
-        });
+        };
     } else {
-        ({ p.call() });
+        {
+            p.call()
+        };
     }
 }
 thread_local!(
@@ -133,17 +137,23 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    assert!((ctorCount_0.with(|rc| *rc.borrow()) == 0));
-    ({ f_4(true, FnPtr::<fn()>::null()) });
-    assert!((ctorCount_0.with(|rc| *rc.borrow()) == 1));
-    assert!((useCount_3.with(|rc| *rc.borrow()) == 1));
-    ({ b_call_7() });
-    assert!((ctorCount_0.with(|rc| *rc.borrow()) == 1));
-    assert!((useCount_3.with(|rc| *rc.borrow()) == 2));
+    assert!(ctorCount_0.with(|rc| *rc.borrow()) == 0);
+    {
+        f_4(true, FnPtr::<fn()>::null())
+    };
+    assert!(ctorCount_0.with(|rc| *rc.borrow()) == 1);
+    assert!(useCount_3.with(|rc| *rc.borrow()) == 1);
+    {
+        b_call_7()
+    };
+    assert!(ctorCount_0.with(|rc| *rc.borrow()) == 1);
+    assert!(useCount_3.with(|rc| *rc.borrow()) == 2);
     return 0;
 }
 pub fn b_call_7() {
-    ({ f_4(true, FnPtr::<fn()>::null()) });
+    {
+        f_4(true, FnPtr::<fn()>::null())
+    };
 }
 pub fn __cpp2rust_init_globals() {
     let _ = ctorCount_0.with(|_| ());

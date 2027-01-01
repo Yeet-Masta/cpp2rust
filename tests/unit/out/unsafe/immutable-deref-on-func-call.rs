@@ -17,7 +17,7 @@ pub struct Item {
 }
 impl Item {
     pub unsafe fn foo(this: LvalueRef<Self>, mut other: *mut Item) {
-        let this = (this.as_ptr() as *mut Item);
+        let this = this.as_ptr() as *mut Item;
         (*other).value = 10;
     }
 }
@@ -36,15 +36,14 @@ unsafe fn main_0() -> i32 {
     .as_mut_ptr();
     (*arr.offset((0) as isize)).value = 1;
     (*arr.offset((1) as isize)).value = 2;
-    ({
-        let _other: *mut Item = (&mut (*arr.offset((1) as isize)) as *mut Item);
+    {
+        let _other: *mut Item = &mut (*arr.offset((1) as isize)) as *mut Item;
         Item::foo(
             LvalueRef::bind(&raw mut (*arr.offset((0) as isize))),
             _other,
         )
-    });
-    let mut result: i32 =
-        (((*arr.offset((0) as isize)).value) + ((*arr.offset((1) as isize)).value));
+    };
+    let mut result: i32 = ((*arr.offset((0) as isize)).value) + ((*arr.offset((1) as isize)).value);
     {
         let __p = arr;
         if !__p.is_null() {
@@ -55,7 +54,7 @@ unsafe fn main_0() -> i32 {
             )))
         }
     };
-    assert!(((result) == (11)));
+    assert!((result) == (11));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

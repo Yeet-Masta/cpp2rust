@@ -15,7 +15,7 @@ pub struct std_default_delete_Edgearrarr_ {}
 impl std_default_delete_Edgearrarr_ {
     pub fn operator_call_3_struct_Edge(this: LvalueRef<Const<Self>>, mut p: Ptr<Edge>) {
         let this = this.const_cast();
-        const _: () = assert!((16usize > 0_usize), "sizeof(T) > 0");;
+        const _: () = assert!(16usize > 0_usize, "sizeof(T) > 0");;
         p.delete();
     }
 }
@@ -28,7 +28,7 @@ pub struct std_default_delete_intarrarr_ {}
 impl std_default_delete_intarrarr_ {
     pub fn operator_call_3_int(this: LvalueRef<Const<Self>>, mut p: Ptr<i32>) {
         let this = this.const_cast();
-        const _: () = assert!((::std::mem::size_of::<i32>() > 0_usize), "sizeof(T) > 0");;
+        const _: () = assert!(::std::mem::size_of::<i32>() > 0_usize, "sizeof(T) > 0");;
         p.delete();
     }
 }
@@ -75,12 +75,12 @@ impl std___unique_ptr_data_Edge_ptr__std_default_delete_Edgearrarr___true_ {
         let mut old: Ptr<Edge> = field!(this, pointer_).cloned();
         field!(this, pointer_).write((p).clone());
         if !((old).is_null()) {
-            ({
+            {
                 std___unique_ptr_data_Edge_ptr__std_default_delete_Edgearrarr___true_::__destroy(
                     LvalueRef::bind(this.clone()),
                     (old).clone(),
                 )
-            });
+            };
         }
     }
     pub fn __assign_8_struct_Edge_ptr_struct_std_default_delete_struct_Edgearrarr__1(
@@ -90,12 +90,12 @@ impl std___unique_ptr_data_Edge_ptr__std_default_delete_Edgearrarr___true_ {
     ) {
         let this = this.as_pointer();
         let _a1 = _a1.as_pointer();
-        ({
+        {
             std___unique_ptr_data_Edge_ptr__std_default_delete_Edgearrarr___true_::__reset(
                 LvalueRef::bind(this.clone()),
                 (p).clone(),
             )
-        });
+        };
     }
 }
 impl Default for std___unique_ptr_data_Edge_ptr__std_default_delete_Edgearrarr___true_ {
@@ -150,12 +150,12 @@ impl std___unique_ptr_data_int_ptr__std_default_delete_intarrarr___true_ {
         let mut old: Ptr<i32> = field!(this, pointer_).cloned();
         field!(this, pointer_).write((p).clone());
         if !((old).is_null()) {
-            ({
+            {
                 std___unique_ptr_data_int_ptr__std_default_delete_intarrarr___true_::__destroy(
                     LvalueRef::bind(this.clone()),
                     (old).clone(),
                 )
-            });
+            };
         }
     }
     pub fn __assign_8_int_ptr_struct_std_default_delete_intarrarr__1(
@@ -165,12 +165,12 @@ impl std___unique_ptr_data_int_ptr__std_default_delete_intarrarr___true_ {
     ) {
         let this = this.as_pointer();
         let _a1 = _a1.as_pointer();
-        ({
+        {
             std___unique_ptr_data_int_ptr__std_default_delete_intarrarr___true_::__reset(
                 LvalueRef::bind(this.clone()),
                 (p).clone(),
             )
-        });
+        };
     }
 }
 impl Default for std___unique_ptr_data_int_ptr__std_default_delete_intarrarr___true_ {
@@ -214,11 +214,11 @@ impl std_unique_ptr_Edgearrarr__std_default_delete_Edgearrarr__ {
         let other = other.as_pointer();
         std___unique_ptr_data_Edge_ptr__std_default_delete_Edgearrarr___true_::constructor_4_1(
             field_ptr!(this, data_),
-            ({
+            {
                 std_unique_ptr_Edgearrarr__std_default_delete_Edgearrarr__::release(
                     LvalueRef::bind((other).clone()),
                 )
-            }),
+            },
             LvalueRef::bind(field_ptr!(other, data_)),
             TrueType,
         );
@@ -242,12 +242,12 @@ impl Destructible for std_unique_ptr_Edgearrarr__std_default_delete_Edgearrarr__
     fn destroy(this: LvalueRef<Self>) {
         let this = this.as_pointer();
         if !((field!(field!(this, data_), pointer_).cloned()).is_null()) {
-            ({
+            {
                 std___unique_ptr_data_Edge_ptr__std_default_delete_Edgearrarr___true_::__destroy(
                     LvalueRef::bind(field_ptr!(this, data_)),
                     field!(field!(this, data_), pointer_).cloned(),
                 )
-            });
+            };
         }
         field!(field!(this, data_), pointer_).write(Ptr::<Edge>::null());
     }
@@ -259,9 +259,9 @@ impl MoveAssignable for std_unique_ptr_Edgearrarr__std_default_delete_Edgearrarr
     ) -> LvalueRef<std_unique_ptr_Edgearrarr__std_default_delete_Edgearrarr__> {
         let this = this.as_pointer();
         let other = other.as_pointer();
-        ({
-            std___unique_ptr_data_Edge_ptr__std_default_delete_Edgearrarr___true_::__assign_8_struct_Edge_ptr_struct_std_default_delete_struct_Edgearrarr__1 ( LvalueRef::bind(field_ptr!(this , data_) ) , ( { std_unique_ptr_Edgearrarr__std_default_delete_Edgearrarr__::release ( LvalueRef::bind((other ).clone()) , ) } ) , LvalueRef ::bind ( field_ptr!(other , data_) ) , )
-        });
+        {
+            std___unique_ptr_data_Edge_ptr__std_default_delete_Edgearrarr___true_::__assign_8_struct_Edge_ptr_struct_std_default_delete_struct_Edgearrarr__1 ( LvalueRef::bind(field_ptr!(this , data_) ) ,   { std_unique_ptr_Edgearrarr__std_default_delete_Edgearrarr__::release ( LvalueRef::bind((other ).clone()) , ) }   , LvalueRef ::bind ( field_ptr!(other , data_) ) , )
+        };
         return LvalueRef::bind((this).clone());
     }
 }
@@ -297,11 +297,11 @@ impl std_unique_ptr_intarrarr__std_default_delete_intarrarr__ {
         let other = other.as_pointer();
         std___unique_ptr_data_int_ptr__std_default_delete_intarrarr___true_::constructor_4_1(
             field_ptr!(this, data_),
-            ({
+            {
                 std_unique_ptr_intarrarr__std_default_delete_intarrarr__::release(LvalueRef::bind(
                     (other).clone(),
                 ))
-            }),
+            },
             LvalueRef::bind(field_ptr!(other, data_)),
             TrueType,
         );
@@ -325,12 +325,12 @@ impl Destructible for std_unique_ptr_intarrarr__std_default_delete_intarrarr__ {
     fn destroy(this: LvalueRef<Self>) {
         let this = this.as_pointer();
         if !((field!(field!(this, data_), pointer_).cloned()).is_null()) {
-            ({
+            {
                 std___unique_ptr_data_int_ptr__std_default_delete_intarrarr___true_::__destroy(
                     LvalueRef::bind(field_ptr!(this, data_)),
                     field!(field!(this, data_), pointer_).cloned(),
                 )
-            });
+            };
         }
         field!(field!(this, data_), pointer_).write(Ptr::<i32>::null());
     }
@@ -342,9 +342,9 @@ impl MoveAssignable for std_unique_ptr_intarrarr__std_default_delete_intarrarr__
     ) -> LvalueRef<std_unique_ptr_intarrarr__std_default_delete_intarrarr__> {
         let this = this.as_pointer();
         let other = other.as_pointer();
-        ({
-            std___unique_ptr_data_int_ptr__std_default_delete_intarrarr___true_::__assign_8_int_ptr_struct_std_default_delete_intarrarr__1 ( LvalueRef::bind(field_ptr!(this , data_) ) , ( { std_unique_ptr_intarrarr__std_default_delete_intarrarr__::release ( LvalueRef::bind((other ).clone()) , ) } ) , LvalueRef ::bind ( field_ptr!(other , data_) ) , )
-        });
+        {
+            std___unique_ptr_data_int_ptr__std_default_delete_intarrarr___true_::__assign_8_int_ptr_struct_std_default_delete_intarrarr__1 ( LvalueRef::bind(field_ptr!(this , data_) ) ,   { std_unique_ptr_intarrarr__std_default_delete_intarrarr__::release ( LvalueRef::bind((other ).clone()) , ) }   , LvalueRef ::bind ( field_ptr!(other , data_) ) , )
+        };
         return LvalueRef::bind((this).clone());
     }
 }
@@ -394,18 +394,18 @@ pub fn partition_2(
     let pivot: Ptr<Edge> = ({
         std_unique_ptr_Edgearrarr__std_default_delete_Edgearrarr__::operator_index(
             LvalueRef::bind((arr).clone()),
-            (start as usize),
+            start as usize,
         )
     })
     .as_pointer();
     let mut count: i32 = 0;
     {
-        let mut i: i32 = (start + 1);
-        'loop_: while (i <= end) {
+        let mut i: i32 = start + 1;
+        'loop_: while i <= end {
             'for_body: {
-                if ({
-                    field!((( { std_unique_ptr_Edgearrarr__std_default_delete_Edgearrarr__ :: operator_index ( LvalueRef::bind((arr ).clone()) , ( i as usize ) , ) } ) ).as_pointer(), weight).read()
-                } <= { field!(pivot, weight).read() })
+                if {
+                    field!((  { std_unique_ptr_Edgearrarr__std_default_delete_Edgearrarr__ :: operator_index ( LvalueRef::bind((arr ).clone()) ,   i as usize   , ) }   ).as_pointer(), weight).read()
+                } <= { field!(pivot, weight).read() }
                 {
                     count.postfix_inc();
                 }
@@ -413,13 +413,13 @@ pub fn partition_2(
             i.prefix_inc();
         }
     }
-    let mut pidx: i32 = (start + count);
+    let mut pidx: i32 = start + count;
     let mut tmp: Edge = Edge {
         u: field!(
             ({
                 std_unique_ptr_Edgearrarr__std_default_delete_Edgearrarr__::operator_index(
                     LvalueRef::bind((arr).clone()),
-                    (pidx as usize),
+                    pidx as usize,
                 )
             })
             .as_pointer(),
@@ -430,7 +430,7 @@ pub fn partition_2(
             ({
                 std_unique_ptr_Edgearrarr__std_default_delete_Edgearrarr__::operator_index(
                     LvalueRef::bind((arr).clone()),
-                    (pidx as usize),
+                    pidx as usize,
                 )
             })
             .as_pointer(),
@@ -441,7 +441,7 @@ pub fn partition_2(
             ({
                 std_unique_ptr_Edgearrarr__std_default_delete_Edgearrarr__::operator_index(
                     LvalueRef::bind((arr).clone()),
-                    (pidx as usize),
+                    pidx as usize,
                 )
             })
             .as_pointer(),
@@ -454,7 +454,7 @@ pub fn partition_2(
             ({
                 std_unique_ptr_Edgearrarr__std_default_delete_Edgearrarr__::operator_index(
                     LvalueRef::bind((arr).clone()),
-                    (start as usize),
+                    start as usize,
                 )
             })
             .as_pointer(),
@@ -465,7 +465,7 @@ pub fn partition_2(
             ({
                 std_unique_ptr_Edgearrarr__std_default_delete_Edgearrarr__::operator_index(
                     LvalueRef::bind((arr).clone()),
-                    (start as usize),
+                    start as usize,
                 )
             })
             .as_pointer(),
@@ -476,7 +476,7 @@ pub fn partition_2(
             ({
                 std_unique_ptr_Edgearrarr__std_default_delete_Edgearrarr__::operator_index(
                     LvalueRef::bind((arr).clone()),
-                    (start as usize),
+                    start as usize,
                 )
             })
             .as_pointer(),
@@ -487,7 +487,7 @@ pub fn partition_2(
     ({
         std_unique_ptr_Edgearrarr__std_default_delete_Edgearrarr__::operator_index(
             LvalueRef::bind((arr).clone()),
-            (pidx as usize),
+            pidx as usize,
         )
     })
     .as_pointer()
@@ -495,7 +495,7 @@ pub fn partition_2(
     ({
         std_unique_ptr_Edgearrarr__std_default_delete_Edgearrarr__::operator_index(
             LvalueRef::bind((arr).clone()),
-            (start as usize),
+            start as usize,
         )
     })
     .as_pointer()
@@ -507,19 +507,19 @@ pub fn partition_2(
     let mut i: i32 = start;
     let mut j: i32 = end;
     'loop_: while (i < pidx) && (j > pidx) {
-        'loop_: while ({
+        'loop_: while {
             field!(
                 ({
                     std_unique_ptr_Edgearrarr__std_default_delete_Edgearrarr__::operator_index(
                         LvalueRef::bind((arr).clone()),
-                        (i as usize),
+                        i as usize,
                     )
                 })
                 .as_pointer(),
                 weight
             )
             .read()
-        } <= { field!(pivot, weight).read() })
+        } <= { field!(pivot, weight).read() }
         {
             i.prefix_inc();
         }
@@ -528,7 +528,7 @@ pub fn partition_2(
                 ({
                     std_unique_ptr_Edgearrarr__std_default_delete_Edgearrarr__::operator_index(
                         LvalueRef::bind((arr).clone()),
-                        (j as usize),
+                        j as usize,
                     )
                 })
                 .as_pointer(),
@@ -545,7 +545,7 @@ pub fn partition_2(
                     ({
                         std_unique_ptr_Edgearrarr__std_default_delete_Edgearrarr__::operator_index(
                             LvalueRef::bind((arr).clone()),
-                            (i as usize),
+                            i as usize,
                         )
                     })
                     .as_pointer(),
@@ -556,7 +556,7 @@ pub fn partition_2(
                     ({
                         std_unique_ptr_Edgearrarr__std_default_delete_Edgearrarr__::operator_index(
                             LvalueRef::bind((arr).clone()),
-                            (i as usize),
+                            i as usize,
                         )
                     })
                     .as_pointer(),
@@ -567,7 +567,7 @@ pub fn partition_2(
                     ({
                         std_unique_ptr_Edgearrarr__std_default_delete_Edgearrarr__::operator_index(
                             LvalueRef::bind((arr).clone()),
-                            (i as usize),
+                            i as usize,
                         )
                     })
                     .as_pointer(),
@@ -580,7 +580,7 @@ pub fn partition_2(
                     ({
                         std_unique_ptr_Edgearrarr__std_default_delete_Edgearrarr__::operator_index(
                             LvalueRef::bind((arr).clone()),
-                            (j as usize),
+                            j as usize,
                         )
                     })
                     .as_pointer(),
@@ -591,7 +591,7 @@ pub fn partition_2(
                     ({
                         std_unique_ptr_Edgearrarr__std_default_delete_Edgearrarr__::operator_index(
                             LvalueRef::bind((arr).clone()),
-                            (j as usize),
+                            j as usize,
                         )
                     })
                     .as_pointer(),
@@ -602,7 +602,7 @@ pub fn partition_2(
                     ({
                         std_unique_ptr_Edgearrarr__std_default_delete_Edgearrarr__::operator_index(
                             LvalueRef::bind((arr).clone()),
-                            (j as usize),
+                            j as usize,
                         )
                     })
                     .as_pointer(),
@@ -613,7 +613,7 @@ pub fn partition_2(
             ({
                 std_unique_ptr_Edgearrarr__std_default_delete_Edgearrarr__::operator_index(
                     LvalueRef::bind((arr).clone()),
-                    (i as usize),
+                    i as usize,
                 )
             })
             .as_pointer()
@@ -621,7 +621,7 @@ pub fn partition_2(
             ({
                 std_unique_ptr_Edgearrarr__std_default_delete_Edgearrarr__::operator_index(
                     LvalueRef::bind((arr).clone()),
-                    (j as usize),
+                    j as usize,
                 )
             })
             .as_pointer()
@@ -642,12 +642,16 @@ pub fn quicksort_3(
     mut end: i32,
 ) {
     let arr = arr.as_pointer();
-    if (start >= end) {
+    if start >= end {
         return;
     }
-    let mut p: i32 = ({ partition_2(LvalueRef::bind((arr).clone()), start, end) });
-    ({ quicksort_3(LvalueRef::bind((arr).clone()), start, (p - 1)) });
-    ({ quicksort_3(LvalueRef::bind((arr).clone()), (p + 1), end) });
+    let mut p: i32 = { partition_2(LvalueRef::bind((arr).clone()), start, end) };
+    {
+        quicksort_3(LvalueRef::bind((arr).clone()), start, p - 1)
+    };
+    {
+        quicksort_3(LvalueRef::bind((arr).clone()), p + 1, end)
+    };
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -669,12 +673,12 @@ impl DisjointSet {
         let this = this.as_pointer();
         {
             let mut i: i32 = 0;
-            'loop_: while (i < field!(this, n).read()) {
+            'loop_: while i < field!(this, n).read() {
                 'for_body: {
                     ({
                         std_unique_ptr_intarrarr__std_default_delete_intarrarr__::operator_index(
                             LvalueRef::bind(field_ptr!(this, parent)),
-                            (i as usize),
+                            i as usize,
                         )
                     })
                     .as_pointer()
@@ -682,7 +686,7 @@ impl DisjointSet {
                     ({
                         std_unique_ptr_intarrarr__std_default_delete_intarrarr__::operator_index(
                             LvalueRef::bind(field_ptr!(this, rank)),
-                            (i as usize),
+                            i as usize,
                         )
                     })
                     .as_pointer()
@@ -694,58 +698,58 @@ impl DisjointSet {
     }
     pub fn find(this: LvalueRef<Self>, mut x: i32) -> i32 {
         let this = this.as_pointer();
-        if ((({
+        if (({
             std_unique_ptr_intarrarr__std_default_delete_intarrarr__::operator_index(
                 LvalueRef::bind(field_ptr!(this, parent)),
-                (x as usize),
+                x as usize,
             )
         })
         .as_pointer()
         .read())
-            != x)
+            != x
         {
-            let __rhs = ({
+            let __rhs = {
                 DisjointSet::find(
                     LvalueRef::bind(this.clone()),
-                    (({
+                    ({
                         std_unique_ptr_intarrarr__std_default_delete_intarrarr__::operator_index(
                             LvalueRef::bind(field_ptr!(this, parent)),
-                            (x as usize),
+                            x as usize,
                         )
                     })
                     .as_pointer()
-                    .read()),
+                    .read(),
                 )
-            });
+            };
             ({
                 std_unique_ptr_intarrarr__std_default_delete_intarrarr__::operator_index(
                     LvalueRef::bind(field_ptr!(this, parent)),
-                    (x as usize),
+                    x as usize,
                 )
             })
             .as_pointer()
             .write(__rhs);
         }
-        return (({
+        return ({
             std_unique_ptr_intarrarr__std_default_delete_intarrarr__::operator_index(
                 LvalueRef::bind(field_ptr!(this, parent)),
-                (x as usize),
+                x as usize,
             )
         })
         .as_pointer()
-        .read());
+        .read();
     }
     pub fn merge(this: LvalueRef<Self>, mut x: i32, mut y: i32) {
         let this = this.as_pointer();
-        let mut xset: i32 = ({ DisjointSet::find(LvalueRef::bind(this.clone()), x) });
-        let mut yset: i32 = ({ DisjointSet::find(LvalueRef::bind(this.clone()), y) });
-        if (xset == yset) {
+        let mut xset: i32 = { DisjointSet::find(LvalueRef::bind(this.clone()), x) };
+        let mut yset: i32 = { DisjointSet::find(LvalueRef::bind(this.clone()), y) };
+        if xset == yset {
             return;
         }
-        if ((({
+        if (({
             std_unique_ptr_intarrarr__std_default_delete_intarrarr__::operator_index(
                 LvalueRef::bind(field_ptr!(this, rank)),
-                (xset as usize),
+                xset as usize,
             )
         })
         .as_pointer()
@@ -753,24 +757,24 @@ impl DisjointSet {
             < (({
                 std_unique_ptr_intarrarr__std_default_delete_intarrarr__::operator_index(
                     LvalueRef::bind(field_ptr!(this, rank)),
-                    (yset as usize),
+                    yset as usize,
                 )
             })
             .as_pointer()
-            .read()))
+            .read())
         {
             ({
                 std_unique_ptr_intarrarr__std_default_delete_intarrarr__::operator_index(
                     LvalueRef::bind(field_ptr!(this, parent)),
-                    (xset as usize),
+                    xset as usize,
                 )
             })
             .as_pointer()
             .write(yset);
-        } else if ((({
+        } else if (({
             std_unique_ptr_intarrarr__std_default_delete_intarrarr__::operator_index(
                 LvalueRef::bind(field_ptr!(this, rank)),
-                (xset as usize),
+                xset as usize,
             )
         })
         .as_pointer()
@@ -778,16 +782,16 @@ impl DisjointSet {
             > (({
                 std_unique_ptr_intarrarr__std_default_delete_intarrarr__::operator_index(
                     LvalueRef::bind(field_ptr!(this, rank)),
-                    (yset as usize),
+                    yset as usize,
                 )
             })
             .as_pointer()
-            .read()))
+            .read())
         {
             ({
                 std_unique_ptr_intarrarr__std_default_delete_intarrarr__::operator_index(
                     LvalueRef::bind(field_ptr!(this, parent)),
-                    (yset as usize),
+                    yset as usize,
                 )
             })
             .as_pointer()
@@ -796,24 +800,24 @@ impl DisjointSet {
             ({
                 std_unique_ptr_intarrarr__std_default_delete_intarrarr__::operator_index(
                     LvalueRef::bind(field_ptr!(this, parent)),
-                    (yset as usize),
+                    yset as usize,
                 )
             })
             .as_pointer()
             .write(xset);
-            let __rhs = ((({
+            let __rhs = (({
                 std_unique_ptr_intarrarr__std_default_delete_intarrarr__::operator_index(
                     LvalueRef::bind(field_ptr!(this, rank)),
-                    (xset as usize),
+                    xset as usize,
                 )
             })
             .as_pointer()
             .read())
-                + 1);
+                + 1;
             ({
                 std_unique_ptr_intarrarr__std_default_delete_intarrarr__::operator_index(
                     LvalueRef::bind(field_ptr!(this, rank)),
-                    (xset as usize),
+                    xset as usize,
                 )
             })
             .as_pointer()
@@ -876,39 +880,41 @@ impl Graph {
 }
 pub fn MSTKruskal_4(graph: LvalueRef<Graph>) -> f64 {
     let graph = graph.as_pointer();
-    ({
+    {
         quicksort_3(
             LvalueRef::bind(field_ptr!(graph, edges)),
             0,
-            (field!(graph, E).read() - 1),
+            field!(graph, E).read() - 1,
         )
-    });
-    object!(set, (DisjointSet), |set| {
-        ({
+    };
+    object!(set, DisjointSet, |set| {
+        {
             make_unique_0(
                 field_ptr!(set.clone(), rank),
-                (field!(graph, V).read() as usize),
+                field!(graph, V).read() as usize,
             )
-        });
-        ({
+        };
+        {
             make_unique_0(
                 field_ptr!(set.clone(), parent),
-                (field!(graph, V).read() as usize),
+                field!(graph, V).read() as usize,
             )
-        });
+        };
         (field_ptr!(set.clone(), n)).write(field!(graph, V).read());
     });
-    ({ DisjointSet::makeSet(LvalueRef::bind(set.as_pointer())) });
+    {
+        DisjointSet::makeSet(LvalueRef::bind(set.as_pointer()))
+    };
     let mut total_weight: f64 = 0_f64;
     {
         let mut i: i32 = 0;
-        'loop_: while ({ i } < { field!(graph, E).read() }) {
+        'loop_: while { i } < { field!(graph, E).read() } {
             'for_body: {
                 let mut x: i32 = field!(
                     ({
                         std_unique_ptr_Edgearrarr__std_default_delete_Edgearrarr__::operator_index(
                             LvalueRef::bind(field_ptr!(graph, edges)),
-                            (i as usize),
+                            i as usize,
                         )
                     })
                     .as_pointer(),
@@ -919,7 +925,7 @@ pub fn MSTKruskal_4(graph: LvalueRef<Graph>) -> f64 {
                     ({
                         std_unique_ptr_Edgearrarr__std_default_delete_Edgearrarr__::operator_index(
                             LvalueRef::bind(field_ptr!(graph, edges)),
-                            (i as usize),
+                            i as usize,
                         )
                     })
                     .as_pointer(),
@@ -930,17 +936,19 @@ pub fn MSTKruskal_4(graph: LvalueRef<Graph>) -> f64 {
                     ({
                         std_unique_ptr_Edgearrarr__std_default_delete_Edgearrarr__::operator_index(
                             LvalueRef::bind(field_ptr!(graph, edges)),
-                            (i as usize),
+                            i as usize,
                         )
                     })
                     .as_pointer(),
                     weight
                 )
                 .read();
-                if (({ DisjointSet::find(LvalueRef::bind(set.as_pointer()), x) })
-                    != ({ DisjointSet::find(LvalueRef::bind(set.as_pointer()), y) }))
+                if ({ DisjointSet::find(LvalueRef::bind(set.as_pointer()), x) })
+                    != ({ DisjointSet::find(LvalueRef::bind(set.as_pointer()), y) })
                 {
-                    ({ DisjointSet::merge(LvalueRef::bind(set.as_pointer()), x, y) });
+                    {
+                        DisjointSet::merge(LvalueRef::bind(set.as_pointer()), x, y)
+                    };
                     total_weight += w;
                 }
             }
@@ -956,8 +964,10 @@ pub fn main() {
 fn main_0() -> i32 {
     let mut V: i32 = 4;
     let mut E: i32 = 5;
-    object!(graph, (Graph), |graph| {
-        ({ make_unique_1(field_ptr!(graph.clone(), edges), (E as usize)) });
+    object!(graph, Graph, |graph| {
+        {
+            make_unique_1(field_ptr!(graph.clone(), edges), E as usize)
+        };
         (field_ptr!(graph.clone(), V)).write(V);
         (field_ptr!(graph.clone(), E)).write(E);
     });
@@ -1021,8 +1031,8 @@ fn main_0() -> i32 {
         v: 3,
         weight: 5_f64,
     });
-    let mut total_weight: f64 = ({ MSTKruskal_4(LvalueRef::bind(graph.as_pointer())) });
-    assert!((total_weight == 19_f64));
+    let mut total_weight: f64 = { MSTKruskal_4(LvalueRef::bind(graph.as_pointer())) };
+    assert!(total_weight == 19_f64);
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

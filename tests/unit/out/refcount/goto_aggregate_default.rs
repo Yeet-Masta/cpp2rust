@@ -31,13 +31,13 @@ pub fn agg_0(mut n: i32) -> i32 {
     goto_block!({
         '__entry: {
             *total.borrow_mut() = 0;
-            if (n < 0) {
+            if n < 0 {
                 goto!('out);
             }
             (*total.borrow_mut()) = 1;
         }
         'out: {
-            return (*total.borrow());
+            return *total.borrow();
         }
     });
     panic!("ub: non-void function does not return a value")
@@ -47,8 +47,8 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    assert!((({ agg_0(-1_i32,) }) == 0));
-    assert!((({ agg_0(1,) }) == 1));
+    assert!(({ agg_0(-1_i32,) }) == 0);
+    assert!(({ agg_0(1,) }) == 1);
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

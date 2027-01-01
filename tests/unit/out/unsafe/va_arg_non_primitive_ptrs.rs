@@ -32,7 +32,7 @@ pub unsafe fn dispatch_0(mut option: i32, __args: Box<[VaArg]>) -> i32 {
             }
             __v if __v == (opt_OPT_FILE as i32) => {
                 let mut f: *mut ::libc::FILE = ap.arg::<*mut ::libc::FILE>();
-                result = ((!((f).is_null())) as i32);
+                result = (!((f).is_null())) as i32;
                 break 'switch;
             }
             __v if __v == (opt_OPT_NODE as i32) => {
@@ -60,37 +60,37 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     let mut s: *const libc::c_char = std::ptr::null();
     assert!(
-        ((dispatch_0(
-            (opt_OPT_STRING_OUT as i32),
+        (dispatch_0(
+            opt_OPT_STRING_OUT as i32,
             Box::new([(&mut s as *mut *const libc::c_char).into(),])
-        )) == (1))
+        )) == (1)
     );
-    assert!((!((s).is_null())));
-    assert!(((dispatch_0((opt_OPT_FILE as i32), Box::new([(c_stdout()).into(),]))) == (1)));
+    assert!(!((s).is_null()));
+    assert!((dispatch_0(opt_OPT_FILE as i32, Box::new([(c_stdout()).into(),]))) == (1));
     assert!(
-        ((dispatch_0(
-            (opt_OPT_FILE as i32),
+        (dispatch_0(
+            opt_OPT_FILE as i32,
             Box::new([((0 as *mut ::libc::c_void) as *mut ::libc::FILE).into(),])
-        )) == (0))
+        )) == (0)
     );
     let mut head: node = node {
         data: 42,
         next: std::ptr::null_mut(),
     };
     assert!(
-        ((dispatch_0(
-            (opt_OPT_NODE as i32),
+        (dispatch_0(
+            opt_OPT_NODE as i32,
             Box::new([(&mut head as *mut node).into(),])
-        )) == (42))
+        )) == (42)
     );
-    let mut outp: *mut node = (&mut head as *mut node);
+    let mut outp: *mut node = &mut head as *mut node;
     assert!(
-        ((dispatch_0(
-            (opt_OPT_NODE_OUT as i32),
+        (dispatch_0(
+            opt_OPT_NODE_OUT as i32,
             Box::new([(&mut outp as *mut *mut node).into(),])
-        )) == (2))
+        )) == (2)
     );
-    assert!(((outp).is_null()));
+    assert!((outp).is_null());
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

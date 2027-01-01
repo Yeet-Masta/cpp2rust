@@ -9,12 +9,12 @@ use std::rc::{Rc, Weak};
 pub fn operator_eq_0(x: LvalueRef<Const<S>>, y: LvalueRef<Const<S>>) -> bool {
     let x = x.const_cast();
     let y = y.const_cast();
-    return ({ field!(x, data_).read() } == { field!(y, data_).read() });
+    return { field!(x, data_).read() } == { field!(y, data_).read() };
 }
 pub fn operator_lt_1(x: LvalueRef<Const<S>>, y: LvalueRef<Const<S>>) -> bool {
     let x = x.const_cast();
     let y = y.const_cast();
-    return ({ field!(x, data_).read() } < { field!(y, data_).read() });
+    return { field!(x, data_).read() } < { field!(y, data_).read() };
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -41,29 +41,25 @@ fn main_0() -> i32 {
     object!(a, S::constructor_1(1));
     object!(b, S::constructor_1(2));
     object!(c, S::constructor_1(1));
+    assert!({
+        operator_eq_0(
+            LvalueRef::bind(a.as_pointer()),
+            LvalueRef::bind(c.as_pointer()),
+        )
+    });
+    assert!({
+        operator_lt_1(
+            LvalueRef::bind(a.as_pointer()),
+            LvalueRef::bind(b.as_pointer()),
+        )
+    });
     assert!(
-        ({
-            operator_eq_0(
-                LvalueRef::bind(a.as_pointer()),
-                LvalueRef::bind(c.as_pointer()),
-            )
-        })
-    );
-    assert!(
-        ({
-            operator_lt_1(
-                LvalueRef::bind(a.as_pointer()),
-                LvalueRef::bind(b.as_pointer()),
-            )
-        })
-    );
-    assert!(
-        (!({
+        !({
             operator_lt_1(
                 LvalueRef::bind(b.as_pointer()),
                 LvalueRef::bind(a.as_pointer()),
             )
-        }))
+        })
     );
     return 0;
 }

@@ -28,18 +28,18 @@ impl T {
                     );
                 };
                 {
-                    (*libcc2rs::cout_unsafe()).put(((*this).id));
+                    (*libcc2rs::cout_unsafe()).put((*this).id);
                 }
             };
             {
-                (*libcc2rs::cout_unsafe()).put((' ' as libc::c_char));
+                (*libcc2rs::cout_unsafe()).put(' ' as libc::c_char);
             }
         };
     }
 }
 impl Destructible for T {
     unsafe fn destroy(this: LvalueRef<Self>) {
-        let this = (this.as_ptr() as *mut T);
+        let this = this.as_ptr() as *mut T;
         {
             {
                 {
@@ -49,11 +49,11 @@ impl Destructible for T {
                     );
                 };
                 {
-                    (*libcc2rs::cout_unsafe()).put(((*this).id));
+                    (*libcc2rs::cout_unsafe()).put((*this).id);
                 }
             };
             {
-                (*libcc2rs::cout_unsafe()).put((' ' as libc::c_char));
+                (*libcc2rs::cout_unsafe()).put(' ' as libc::c_char);
             }
         };
         (*this).id = -1_i32;
@@ -75,7 +75,7 @@ impl B {
 }
 impl Destructible for B {
     unsafe fn destroy(this: LvalueRef<Self>) {
-        let this = (this.as_ptr() as *mut B);
+        let this = this.as_ptr() as *mut B;
         {
             (*libcc2rs::cout_unsafe()).put_str(
                 ::std::ffi::CStr::from_ptr((c"B ".as_ptr()) as *const libc::c_char).to_bytes(),
@@ -104,13 +104,13 @@ impl M {
 }
 impl Destructible for M {
     unsafe fn destroy(this: LvalueRef<Self>) {
-        let this = (this.as_ptr() as *mut M);
+        let this = this.as_ptr() as *mut M;
         '__body: {
             object!(l, T::constructor_1(8));
-            if (((*this).n) == (1)) {
+            if ((*this).n) == (1) {
                 break '__body;
             }
-            if (((*this).n) == (2)) {
+            if ((*this).n) == (2) {
                 object!(k, T::constructor_1(7));
                 {
                     (*libcc2rs::cout_unsafe()).put_str(
@@ -172,22 +172,22 @@ impl V {
 }
 impl V {
     unsafe fn delete_virtual(__p: *mut V) {
-        let __p = (__p as *mut V);
+        let __p = __p as *mut V;
         let __f = (*__p).__vptr.get().__delete;
         __f(__p);
     }
 }
 impl V {
     unsafe fn destroy_virtual(this: LvalueRef<V>) {
-        let __p = (this.as_ptr() as *mut V);
-        let __p = (__p as *mut V);
+        let __p = this.as_ptr() as *mut V;
+        let __p = __p as *mut V;
         let __f = (*__p).__vptr.get().__destroy;
         __f(__p);
     }
 }
 impl V {
     pub unsafe fn constructor_2(this: *mut Self, _a0: LvalueRef<Const<V>>) {
-        let _a0 = (_a0.as_ptr() as *const V);
+        let _a0 = _a0.as_ptr() as *const V;
         (&raw mut (*this).__vptr).write(VPtr::new(&V::__VTABLE_0));
         (&raw mut (*this).t).write((*_a0).t.clone());
     }
@@ -198,7 +198,7 @@ impl V {
 }
 impl Destructible for V {
     unsafe fn destroy(this: LvalueRef<Self>) {
-        let this = (this.as_ptr() as *mut V);
+        let this = this.as_ptr() as *mut V;
         (&raw mut (*this).__vptr).write(VPtr::new(&V::__VTABLE_0));
         '__body: {
             object!(l, T::constructor_1(2));
@@ -228,7 +228,7 @@ impl W {
     const __VTABLE_0: V_VTable = V_VTable {
         __type: TypeInfo::of::<W>(c"1W"),
         __cast: |__this, __type| unsafe {
-            let __p = (derived_ptr!(__this, W, __base) as *mut W);
+            let __p = derived_ptr!(__this, W, __base) as *mut W;
             if __type == ::std::any::TypeId::of::<()>() {
                 return __p.cast();
             }
@@ -241,34 +241,34 @@ impl W {
             ::core::ptr::null_mut()
         },
         __delete: |__this| unsafe {
-            let __p = (derived_ptr!(__this, W, __base) as *mut W);
+            let __p = derived_ptr!(__this, W, __base) as *mut W;
             Destructible::destroy(ReferenceBinding::bind_lvalue(__p));
             ::std::mem::drop(Box::from_raw(__p));
         },
         __destroy: |__this| unsafe {
-            let __p = (derived_ptr!(__this, W, __base) as *mut W);
+            let __p = derived_ptr!(__this, W, __base) as *mut W;
             Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
         },
     };
 }
 impl W {
     unsafe fn delete_virtual(__p: *mut W) {
-        let __p = (base_ptr!(__p, __base) as *mut V);
+        let __p = base_ptr!(__p, __base) as *mut V;
         let __f = (*__p).__vptr.get().__delete;
         __f(__p);
     }
 }
 impl W {
     unsafe fn destroy_virtual(this: LvalueRef<W>) {
-        let __p = (this.as_ptr() as *mut W);
-        let __p = (base_ptr!(__p, __base) as *mut V);
+        let __p = this.as_ptr() as *mut W;
+        let __p = base_ptr!(__p, __base) as *mut V;
         let __f = (*__p).__vptr.get().__destroy;
         __f(__p);
     }
 }
 impl W {
     pub unsafe fn constructor_2(this: *mut Self, _a0: LvalueRef<Const<W>>) {
-        let _a0 = (_a0.as_ptr() as *const W);
+        let _a0 = _a0.as_ptr() as *const W;
         V::constructor_2(&raw mut (*this).__base, LvalueRef::bind(&(*_a0).__base));
         (&raw mut (*this).__base.__vptr).write(VPtr::new(&W::__VTABLE_0));
         (&raw mut (*this).w).write((*_a0).w.clone());
@@ -281,11 +281,11 @@ impl W {
 }
 impl Destructible for W {
     unsafe fn destroy(this: LvalueRef<Self>) {
-        let this = (this.as_ptr() as *mut W);
+        let this = this.as_ptr() as *mut W;
         (&raw mut (*this).__base.__vptr).write(VPtr::new(&W::__VTABLE_0));
         '__body: {
             object!(l, T::constructor_1(5));
-            if ((*this).__base.t.id != 0) {
+            if (*this).__base.t.id != 0 {
                 break '__body;
             }
         }
@@ -305,13 +305,13 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     {
         let mut i: i32 = 0;
-        'loop_: while ((i) < (4)) {
+        'loop_: while (i) < (4) {
             'for_body: {
                 {
                     object!(m, M::constructor_1(i));
                 }
                 {
-                    (*libcc2rs::cout_unsafe()).put(('\n' as libc::c_char));
+                    (*libcc2rs::cout_unsafe()).put('\n' as libc::c_char);
                 };
             }
             i.postfix_inc();
@@ -320,24 +320,24 @@ unsafe fn main_0() -> i32 {
     {
         object!(w, W::constructor_1());
     }
-    let mut v: *mut V = (base_ptr!(
+    let mut v: *mut V = base_ptr!(
         {
             let __p: *mut W = Box::leak(Box::new(<W>::zero_init()));
             W::constructor_1(__p);
             __p
         },
         __base
-    ) as *mut V);
+    ) as *mut V;
     {
         let __p = v;
         if !__p.is_null() {
-            let __p = (__p as *mut V);
+            let __p = __p as *mut V;
             let __f = (*__p).__vptr.get().__delete;
             __f(__p);
         }
     };
     {
-        (*libcc2rs::cout_unsafe()).put(('\n' as libc::c_char));
+        (*libcc2rs::cout_unsafe()).put('\n' as libc::c_char);
     };
     0
 }

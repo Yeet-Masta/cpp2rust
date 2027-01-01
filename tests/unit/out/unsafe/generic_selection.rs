@@ -18,15 +18,15 @@ unsafe fn main_0() -> i32 {
     let mut d: f64 = 4_f64;
     libc::printf(
         (c"%s %s %s %s\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-        (c"int".as_ptr().cast_mut()),
-        (c"double".as_ptr().cast_mut()),
-        (c"str".as_ptr().cast_mut()),
-        (c"other".as_ptr().cast_mut()),
+        c"int".as_ptr().cast_mut(),
+        c"double".as_ptr().cast_mut(),
+        c"str".as_ptr().cast_mut(),
+        c"other".as_ptr().cast_mut(),
     );
     libc::printf(
         (c"%g %g\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-        ((d).sqrt()),
-        (((9_f32).sqrt()) as f64),
+        (d).sqrt(),
+        ((9_f32).sqrt()) as f64,
     );
     let mut a: i32 = 1;
     let mut b: i32 = 2;
@@ -34,14 +34,14 @@ unsafe fn main_0() -> i32 {
     b = 9;
     libc::printf(
         (c"%d %d\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-        (a),
-        (b),
+        a,
+        b,
     );
     libc::printf(
         (c"%d %d %d\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-        ((f64::NAN).is_nan() as i32),
-        ((f32::NAN).is_nan() as i32),
-        ((f64::NAN).is_nan() as i32),
+        (f64::NAN).is_nan() as i32,
+        (f32::NAN).is_nan() as i32,
+        (f64::NAN).is_nan() as i32,
     );
     return 0;
 }

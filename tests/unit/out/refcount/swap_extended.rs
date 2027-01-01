@@ -16,7 +16,7 @@ impl std_default_delete_int_ {
     pub fn operator_call(this: LvalueRef<Const<Self>>, mut p: Ptr<i32>) {
         let this = this.const_cast();
         const _: () = assert!(true, "!is_void<T>::value");;
-        const _: () = assert!((::std::mem::size_of::<i32>() > 0_usize), "sizeof(T) > 0");;
+        const _: () = assert!(::std::mem::size_of::<i32>() > 0_usize, "sizeof(T) > 0");;
         p.delete();
     }
 }
@@ -68,12 +68,12 @@ impl Destructible for std_unique_ptr_int__std_default_delete_int__ {
     fn destroy(this: LvalueRef<Self>) {
         let this = this.as_pointer();
         if !((field!(field!(this, data_), pointer_).cloned()).is_null()) {
-            ({
+            {
                 std___unique_ptr_data_int_ptr__std_default_delete_int___true_::__destroy(
                     LvalueRef::bind(field_ptr!(this, data_)),
                     field!(field!(this, data_), pointer_).cloned(),
                 )
-            });
+            };
         }
         field!(field!(this, data_), pointer_).write(Ptr::<i32>::null());
     }
@@ -85,7 +85,7 @@ pub fn make_unique_0(
     let args = args.as_pointer();
     std_unique_ptr_int__std_default_delete_int__::constructor_3_1(
         __return.clone(),
-        Ptr::alloc((args.read())),
+        Ptr::alloc(args.read()),
     );
     return;
 }
@@ -93,15 +93,15 @@ pub fn identity_1(mut x: i32) -> i32 {
     return x;
 }
 pub fn swap_by_ptr_2(mut a: Ptr<i32>, mut b: Ptr<i32>) {
-    let mut tmp: i32 = (a.read());
-    a.write((b.read()));
+    let mut tmp: i32 = a.read();
+    a.write(b.read());
     b.write(tmp);
 }
 pub fn swap_by_ref_3(a: LvalueRef<i32>, b: LvalueRef<i32>) {
     let a = a.as_pointer();
     let b = b.as_pointer();
-    let mut tmp: i32 = (a.read());
-    a.write((b.read()));
+    let mut tmp: i32 = a.read();
+    a.write(b.read());
     b.write(tmp);
 }
 pub fn main() {
@@ -112,52 +112,54 @@ fn main_0() -> i32 {
     let mut x: i32 = 0;
     {
         {
-            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((x)));
+            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(x));
         };
         {
-            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(('\n' as i8)));
+            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put('\n' as i8));
         }
     };
     let mut a: i32 = 1;
-    let mut b: i32 = ({ identity_1(a) });
+    let mut b: i32 = { identity_1(a) };
     {
         {
-            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((b)));
+            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(b));
         };
         {
-            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(('\n' as i8)));
+            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put('\n' as i8));
         }
     };
     let c: Value<i32> = Rc::new(RefCell::new(2));
-    let mut p: Ptr<i32> = (c.as_pointer());
+    let mut p: Ptr<i32> = c.as_pointer();
     {
         {
-            let mut __tmp_0 = { (p.read()) };
-            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((__tmp_0)));
+            let mut __tmp_0 = { p.read() };
+            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(__tmp_0));
         };
         {
-            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(('\n' as i8)));
+            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put('\n' as i8));
         }
     };
     let d: Value<i32> = Rc::new(RefCell::new(3));
     let e: Value<i32> = Rc::new(RefCell::new(4));
-    ({ swap_by_ptr_2((d.as_pointer()), (e.as_pointer())) });
+    {
+        swap_by_ptr_2(d.as_pointer(), e.as_pointer())
+    };
     let f: Value<i32> = Rc::new(RefCell::new(4));
     let g: Value<i32> = Rc::new(RefCell::new(5));
-    ({
+    {
         swap_by_ref_3(
             LvalueRef::bind(f.as_pointer()),
             LvalueRef::bind(g.as_pointer()),
         )
-    });
+    };
     let mut h: Ptr<i32> = Ptr::alloc(6);
     {
         {
-            let mut __tmp_1 = { (h.read()) };
-            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((__tmp_1)));
+            let mut __tmp_1 = { h.read() };
+            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(__tmp_1));
         };
         {
-            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(('\n' as i8)));
+            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put('\n' as i8));
         }
     };
     h.delete();
@@ -166,76 +168,78 @@ fn main_0() -> i32 {
         {
             {
                 {
-                    let mut __tmp_2 = { (elem!(i, 0).read()) };
-                    libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((__tmp_2)));
+                    let mut __tmp_2 = { elem!(i, 0).read() };
+                    libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(__tmp_2));
                 };
                 {
-                    libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((' ' as i8)));
+                    libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(' ' as i8));
                 }
             };
             {
-                let mut __tmp_3 = { (elem!(i, 1).read()) };
-                libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((__tmp_3)));
+                let mut __tmp_3 = { elem!(i, 1).read() };
+                libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(__tmp_3));
             }
         };
         {
-            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(('\n' as i8)));
+            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put('\n' as i8));
         }
     };
     i.delete();
-    ({ swap_by_ptr_2(Ptr::alloc(7), Ptr::alloc(8)) });
-    ({
+    {
+        swap_by_ptr_2(Ptr::alloc(7), Ptr::alloc(8))
+    };
+    {
         swap_by_ptr_2(
             Ptr::alloc(7).offset((0) as isize),
             Ptr::alloc(8).offset((0) as isize),
         )
-    });
-    ({
+    };
+    {
         swap_by_ref_3(
             LvalueRef::bind(Ptr::alloc(9)),
             LvalueRef::bind(Ptr::alloc(10)),
         )
-    });
-    ({
+    };
+    {
         swap_by_ref_3(
             LvalueRef::bind((Ptr::alloc(9)).offset((0) as isize)),
             LvalueRef::bind((Ptr::alloc(10)).offset((0) as isize)),
         )
-    });
+    };
     object!(
         j,
         std_unique_ptr_int__std_default_delete_int__::constructor_3_1(Ptr::alloc(11))
     );
     let mut k: Ptr<i32> =
-        ({ std_unique_ptr_int__std_default_delete_int__::get(LvalueRef::bind(j.as_pointer())) });
+        { std_unique_ptr_int__std_default_delete_int__::get(LvalueRef::bind(j.as_pointer())) };
     {
         {
-            let mut __tmp_4 = { (k.read()) };
-            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((__tmp_4)));
+            let mut __tmp_4 = { k.read() };
+            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(__tmp_4));
         };
         {
-            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(('\n' as i8)));
+            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put('\n' as i8));
         }
     };
-    object!(l, (std_unique_ptr_int__std_default_delete_int__), |l| {
+    object!(l, std_unique_ptr_int__std_default_delete_int__, |l| {
         temporary!(__tmp_5: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        ({
+        {
             temporary!(__tmp_5 = Rc::new(RefCell::new(11)));
             make_unique_0(l.clone(), RvalueRef::bind(__tmp_5.as_pointer()))
-        })
+        }
     });
     let mut m: Ptr<i32> =
-        ({ std_unique_ptr_int__std_default_delete_int__::get(LvalueRef::bind(l.as_pointer())) });
+        { std_unique_ptr_int__std_default_delete_int__::get(LvalueRef::bind(l.as_pointer())) };
     {
         {
-            let mut __tmp_6 = { (m.read()) };
-            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((__tmp_6)));
+            let mut __tmp_6 = { m.read() };
+            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(__tmp_6));
         };
         {
-            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(('\n' as i8)));
+            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put('\n' as i8));
         }
     };
-    assert!(({ ((*c.borrow()) == 2) }));
+    assert!({ (*c.borrow()) == 2 });
     return 0;
 }
 impl MoveAssignable for std_unique_ptr_int__std_default_delete_int__ {

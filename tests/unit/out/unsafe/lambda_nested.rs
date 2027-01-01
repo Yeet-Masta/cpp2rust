@@ -17,7 +17,7 @@ pub struct S {
 }
 impl S {
     pub unsafe fn nested_this(this: LvalueRef<Self>) -> i32 {
-        let this = (this.as_ptr() as *mut S);
+        let this = this.as_ptr() as *mut S;
         let mut outer: FnPtr<fn(i32) -> i32> = lambda!(
             {
                 let this_: *mut S = this;
@@ -29,7 +29,7 @@ impl S {
                         let y: i32 = y;
                     },
                     |mut z: i32| -> i32 {
-                        return ((((*this_).v) + (y)) + (z));
+                        return (((*this_).v) + (y)) + (z);
                     }
                 );
                 return inner.call(1);
@@ -57,17 +57,17 @@ unsafe fn main_0() -> i32 {
                     let y: i32 = y;
                 },
                 |mut z: i32| -> i32 {
-                    return (((*x) + (y)) + (z));
+                    return ((*x) + (y)) + (z);
                 }
             );
             return inner.call(1);
         }
     );
-    assert!(((outer.call(20,)) == (31)));
+    assert!((outer.call(20,)) == (31));
     x = 100;
-    assert!(((outer.call(20,)) == (121)));
+    assert!((outer.call(20,)) == (121));
     let mut s: S = S { v: 5 };
-    assert!(((S::nested_this(LvalueRef::bind(&raw mut s),)) == (26)));
+    assert!((S::nested_this(LvalueRef::bind(&raw mut s),)) == (26));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

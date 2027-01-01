@@ -20,8 +20,8 @@ impl p1_default_member_initializer_names_object_Holder {
     pub unsafe fn constructor_1(this: *mut Self, mut value: i32) {
         (&raw mut (*this).self_).write(this);
         (&raw mut (*this).value).write(value);
-        assert!((((*this).self_) == (this)));
-        assert!((((*(*this).self_).value) == (value)));
+        assert!(((*this).self_) == (this));
+        assert!(((*(*this).self_).value) == (value));
     }
 }
 pub unsafe fn test_0() {
@@ -29,7 +29,7 @@ pub unsafe fn test_0() {
         holder,
         p1_default_member_initializer_names_object_Holder::constructor_1(4)
     );
-    assert!(((holder.value) == (4)));
+    assert!((holder.value) == (4));
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -44,9 +44,9 @@ impl p1_mem_initializer_names_object_Holder {
     pub unsafe fn constructor_1(this: *mut Self, mut value: i32) {
         (&raw mut (*this).self_).write(this);
         (&raw mut (*this).value).write(value);
-        assert!((((*this).self_) == (this)));
+        assert!(((*this).self_) == (this));
         (*(*this).self_).value += 1;
-        assert!((((*this).value) == ((value) + (1))));
+        assert!(((*this).value) == ((value) + (1)));
     }
 }
 pub unsafe fn test_1() {
@@ -54,7 +54,7 @@ pub unsafe fn test_1() {
         holder,
         p1_mem_initializer_names_object_Holder::constructor_1(4)
     );
-    assert!(((holder.value) == (5)));
+    assert!((holder.value) == (5));
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -70,8 +70,8 @@ impl p1_this_is_a_copy_of_the_pointer_Node {
         this: LvalueRef<Self>,
         cursor: LvalueRef<*mut p1_this_is_a_copy_of_the_pointer_Node>,
     ) -> i32 {
-        let this = (this.as_ptr() as *mut p1_this_is_a_copy_of_the_pointer_Node);
-        let cursor = (cursor.as_ptr() as *mut *mut p1_this_is_a_copy_of_the_pointer_Node);
+        let this = this.as_ptr() as *mut p1_this_is_a_copy_of_the_pointer_Node;
+        let cursor = cursor.as_ptr() as *mut *mut p1_this_is_a_copy_of_the_pointer_Node;
         (*cursor) = (*this).next;
         return (*this).value;
     }
@@ -86,17 +86,17 @@ pub unsafe fn test_2() {
         next: (&mut second as *mut p1_this_is_a_copy_of_the_pointer_Node),
     };
     let mut cursor: *mut p1_this_is_a_copy_of_the_pointer_Node =
-        (&mut first as *mut p1_this_is_a_copy_of_the_pointer_Node);
+        &mut first as *mut p1_this_is_a_copy_of_the_pointer_Node;
     assert!(
-        (({
+        ({
             let _cursor: *mut *mut p1_this_is_a_copy_of_the_pointer_Node = &mut cursor;
             p1_this_is_a_copy_of_the_pointer_Node::advance(
                 LvalueRef::bind(&raw mut (*cursor)),
                 LvalueRef::bind(_cursor),
             )
-        }) == (1))
+        }) == (1)
     );
-    assert!(((cursor) == (&mut second as *mut p1_this_is_a_copy_of_the_pointer_Node)));
+    assert!((cursor) == (&mut second as *mut p1_this_is_a_copy_of_the_pointer_Node));
 }
 pub fn main() {
     unsafe {

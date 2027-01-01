@@ -42,7 +42,7 @@ pub struct I_int__false_ {
 pub fn operator_eq_0(a: LvalueRef<Const<I_int__true_>>, b: LvalueRef<Const<I_int__true_>>) -> bool {
     let a = a.const_cast();
     let b = b.const_cast();
-    return ({ field!(a, p).cloned() } == { field!(b, p).cloned() });
+    return { field!(a, p).cloned() } == { field!(b, p).cloned() };
 }
 pub fn operator_eq_1(
     a: LvalueRef<Const<I_int__false_>>,
@@ -50,7 +50,7 @@ pub fn operator_eq_1(
 ) -> bool {
     let a = a.const_cast();
     let b = b.const_cast();
-    return ({ field!(a, p).cloned() } == { field!(b, p).cloned() });
+    return { field!(a, p).cloned() } == { field!(b, p).cloned() };
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -86,11 +86,10 @@ fn main_0() -> i32 {
         a: Box::<[_]>::from([1, 2, 3]),
     }));
     {
-        let __begin1: Value<I_int__true_> = Rc::new(RefCell::new(
-            ({ R::begin(LvalueRef::bind(r.as_pointer())) }),
-        ));
+        let __begin1: Value<I_int__true_> =
+            Rc::new(RefCell::new({ R::begin(LvalueRef::bind(r.as_pointer())) }));
         let __end1: Value<I_int__true_> =
-            Rc::new(RefCell::new(({ R::end(LvalueRef::bind(r.as_pointer())) })));
+            Rc::new(RefCell::new({ R::end(LvalueRef::bind(r.as_pointer())) }));
         'loop_: while !({
             operator_eq_0(
                 LvalueRef::bind(__begin1.as_pointer()),
@@ -99,9 +98,9 @@ fn main_0() -> i32 {
         }) {
             'for_body: {
                 let mut x: i32 =
-                    (({ I_int__true_::operator_deref(LvalueRef::bind(__begin1.as_pointer())) })
+                    ({ I_int__true_::operator_deref(LvalueRef::bind(__begin1.as_pointer())) })
                         .const_cast()
-                        .read());
+                        .read();
                 printf!(b"%d ", x);
             }
             I_int__true_::operator_inc(LvalueRef::bind(__begin1.as_pointer()));
@@ -117,42 +116,36 @@ fn main_0() -> i32 {
         temporary!(__tmp_3: Value<I_int__true_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         printf!(
             b"%d %d %d\n",
-            ((!({
+            (!({
                 temporary!(
-                    __tmp_0 = Rc::new(RefCell::new(({ R::end(LvalueRef::bind(r.as_pointer()),) })))
+                    __tmp_0 = Rc::new(RefCell::new({ R::end(LvalueRef::bind(r.as_pointer()),) }))
                 );
                 operator_eq_1(
                     LvalueRef::bind(i.as_pointer()),
                     LvalueRef::bind(__tmp_0.as_pointer()),
                 )
-            })) as i32),
-            (({
+            })) as i32,
+            ({
                 temporary!(
-                    __tmp_1 = Rc::new(RefCell::new(
-                        ({ R::begin(LvalueRef::bind(r.as_pointer()),) })
-                    ))
+                    __tmp_1 = Rc::new(RefCell::new({ R::begin(LvalueRef::bind(r.as_pointer()),) }))
                 );
                 operator_eq_1(
                     LvalueRef::bind(i.as_pointer()),
                     LvalueRef::bind(__tmp_1.as_pointer()),
                 )
-            }) as i32),
-            ((!({
+            }) as i32,
+            (!({
                 temporary!(
-                    __tmp_2 = Rc::new(RefCell::new(
-                        ({ R::begin(LvalueRef::bind(r.as_pointer()),) })
-                    ))
+                    __tmp_2 = Rc::new(RefCell::new({ R::begin(LvalueRef::bind(r.as_pointer()),) }))
                 );
                 temporary!(
-                    __tmp_3 = Rc::new(RefCell::new(
-                        ({ R::begin(LvalueRef::bind(r.as_pointer()),) })
-                    ))
+                    __tmp_3 = Rc::new(RefCell::new({ R::begin(LvalueRef::bind(r.as_pointer()),) }))
                 );
                 operator_eq_0(
                     LvalueRef::bind(__tmp_2.as_pointer()),
                     LvalueRef::bind(__tmp_3.as_pointer()),
                 )
-            })) as i32)
+            })) as i32
         )
     };
     return 0;

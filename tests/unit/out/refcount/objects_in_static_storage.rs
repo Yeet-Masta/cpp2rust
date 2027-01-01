@@ -77,11 +77,11 @@ impl Env {
     pub fn constructor_1(this: Ptr<Self>) {
         field!(this, __vptr).write(VPtr::new(&Env::__VTABLE_0));
         field!(this, value).write(7);
-        field!(this, self_).write((field_ptr!(this, value)));
+        field!(this, self_).write(field_ptr!(this, value));
     }
     pub fn get(this: LvalueRef<Self>) -> i32 {
         let this = this.as_pointer();
-        return (field!(this, self_).cloned().read());
+        return field!(this, self_).cloned().read();
     }
     pub fn set(this: LvalueRef<Self>, mut v: i32) {
         let this = this.as_pointer();
@@ -172,7 +172,7 @@ impl Derived {
 impl Derived {
     pub fn get(this: LvalueRef<Self>) -> i32 {
         let this = this.as_pointer();
-        return (({ Env::get(LvalueRef::bind(field_ptr!(this, __base))) }) * 10);
+        return ({ Env::get(LvalueRef::bind(field_ptr!(this, __base))) }) * 10;
     }
     pub fn constructor_2(this: Ptr<Self>, _a0: LvalueRef<Const<Derived>>) {
         let _a0 = _a0.const_cast();
@@ -246,7 +246,7 @@ impl Bytes_Derived_ {
 }
 pub fn first_1() -> Ptr<Env> {
     let _ = s_2.with(|_| ());
-    return ({ Single_Derived_::env(LvalueRef::bind(s_2.with(|v| v.as_pointer()))) });
+    return { Single_Derived_::env(LvalueRef::bind(s_2.with(|v| v.as_pointer()))) };
 }
 thread_local!(
     static s_2: Value<Single_Derived_> = {
@@ -423,7 +423,7 @@ impl Less {
 impl Less {
     pub fn compare(this: LvalueRef<Const<Self>>, mut a: i32, mut b: i32) -> i32 {
         let this = this.const_cast();
-        return ((a < b) as i32);
+        return (a < b) as i32;
     }
     pub fn constructor_2(this: Ptr<Self>, _a0: LvalueRef<Const<Less>>) {
         let _a0 = _a0.const_cast();
@@ -498,48 +498,49 @@ pub fn main() {
 fn main_0() -> i32 {
     printf!(
         b"%d %d\n",
-        ({ Compare_::compare_virtual(LvalueRef::bind(({ less_6() })), 1, 2,) }),
-        ({ Compare_::base_virtual(LvalueRef::bind(({ less_6() })),) })
+        { Compare_::compare_virtual(LvalueRef::bind({ less_6() }), 1, 2,) },
+        { Compare_::base_virtual(LvalueRef::bind({ less_6() }),) }
     );
-    ({ Env::set(LvalueRef::bind(({ first_1() })), 3) });
-    ({ Env::set(LvalueRef::bind(({ second_3() })), 4) });
-    ({
+    {
+        Env::set(LvalueRef::bind({ first_1() }), 3)
+    };
+    {
+        Env::set(LvalueRef::bind({ second_3() }), 4)
+    };
+    {
         Env::set(
             LvalueRef::bind(field_ptr!(
-                ({ Bytes_Derived_::env(LvalueRef::bind(global_8.with(|v| v.as_pointer())),) }),
+                { Bytes_Derived_::env(LvalueRef::bind(global_8.with(|v| v.as_pointer())),) },
                 __base
             )),
             5,
         )
-    });
+    };
     printf!(
         b"%d %d %d\n",
-        ({ Env::get_virtual(LvalueRef::bind(({ first_1() })),) }),
-        ({ Env::get_virtual(LvalueRef::bind(({ second_3() })),) }),
-        ({
-            Derived::get_virtual(LvalueRef::bind(
-                ({ Bytes_Derived_::env(LvalueRef::bind(global_8.with(|v| v.as_pointer()))) }),
-            ))
-        })
+        { Env::get_virtual(LvalueRef::bind({ first_1() }),) },
+        { Env::get_virtual(LvalueRef::bind({ second_3() }),) },
+        {
+            Derived::get_virtual(LvalueRef::bind({
+                Bytes_Derived_::env(LvalueRef::bind(global_8.with(|v| v.as_pointer())))
+            }))
+        }
     );
     object!(local, Bytes_Derived_::constructor_1());
-    ({
+    {
         Env::set(
             LvalueRef::bind(field_ptr!(
-                ({ Bytes_Derived_::env(LvalueRef::bind(local.as_pointer()),) }),
+                { Bytes_Derived_::env(LvalueRef::bind(local.as_pointer()),) },
                 __base
             )),
             6,
         )
+    };
+    printf!(b"%d\n", {
+        Derived::get_virtual(LvalueRef::bind({
+            Bytes_Derived_::env(LvalueRef::bind(local.as_pointer()))
+        }))
     });
-    printf!(
-        b"%d\n",
-        ({
-            Derived::get_virtual(LvalueRef::bind(
-                ({ Bytes_Derived_::env(LvalueRef::bind(local.as_pointer())) }),
-            ))
-        })
-    );
     0
 }
 #[derive(TypeTraits)]

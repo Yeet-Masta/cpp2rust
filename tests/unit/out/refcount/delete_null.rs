@@ -122,14 +122,14 @@ fn main_0() -> i32 {
         }
     };
     {
-        let __p = ({ get_null_3() });
+        let __p = { get_null_3() };
         if !__p.is_null() {
             Destructible::destroy(ReferenceBinding::bind_lvalue(__p.clone()));
             __p.delete();
         }
     };
     {
-        let __p = ({ get_null_3() });
+        let __p = { get_null_3() };
         if !__p.is_null() {
             for __i in (0..__p.len()).rev() {
                 Destructible::destroy(ReferenceBinding::bind_lvalue(__p.offset(__i as isize)));
@@ -137,9 +137,9 @@ fn main_0() -> i32 {
             __p.delete();
         }
     };
-    assert!((dtors_0.with(|rc| *rc.borrow()) == 0));
-    assert!((sum_1.with(|rc| *rc.borrow()) == 0));
-    assert!((calls_2.with(|rc| *rc.borrow()) == 2));
+    assert!(dtors_0.with(|rc| *rc.borrow()) == 0);
+    assert!(sum_1.with(|rc| *rc.borrow()) == 0);
+    assert!(calls_2.with(|rc| *rc.borrow()) == 2);
     let mut live_c: Ptr<Counter> = Ptr::alloc(Counter { x: 1 });
     {
         let __p = (live_c).clone();
@@ -166,8 +166,8 @@ fn main_0() -> i32 {
             __p.delete();
         }
     };
-    assert!((dtors_0.with(|rc| *rc.borrow()) == 1));
-    assert!((sum_1.with(|rc| *rc.borrow()) == 17));
+    assert!(dtors_0.with(|rc| *rc.borrow()) == 1);
+    assert!(sum_1.with(|rc| *rc.borrow()) == 17);
     printf!(
         b"dtors=%d sum=%d calls=%d\n",
         dtors_0.with(|rc| *rc.borrow()),

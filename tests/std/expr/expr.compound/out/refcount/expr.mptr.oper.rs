@@ -24,12 +24,12 @@ pub fn test_0() {
         first: 3,
         second: 4,
     }));
-    let mut p: Ptr<p3_arrow_star_HasTwoInts> = (obj.as_pointer());
-    assert!((((p).member::<i32>(pm).read()) == 4));
+    let mut p: Ptr<p3_arrow_star_HasTwoInts> = obj.as_pointer();
+    assert!(((p).member::<i32>(pm).read()) == 4);
     (p).member::<i32>(pm).write(5);
-    assert!(({ (*obj.borrow()).second } == 5));
-    assert!(({ (*obj.borrow()).first } == 3));
-    assert!((((p).member::<i32>(pm)) == ((p).member::<i32>(pm))));
+    assert!({ (*obj.borrow()).second } == 5);
+    assert!({ (*obj.borrow()).first } == 3);
+    assert!(((p).member::<i32>(pm)) == ((p).member::<i32>(pm)));
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -56,13 +56,13 @@ libcc2rs::shared_static!(
 );
 pub fn select_object_5() -> LvalueRef<p4_object_expression_sequenced_first_HasValue> {
     object_stamp_2.with(|rc| {
-        *rc.borrow_mut() = { (*(*sequence_1.with(Value::clone).borrow_mut()).prefix_inc()) }
+        *rc.borrow_mut() = { *(*sequence_1.with(Value::clone).borrow_mut()).prefix_inc() }
     });
     return LvalueRef::bind(object_4.with(|v| v.as_pointer()));
 }
 pub fn select_member_6() -> DataMemberPointer {
     member_stamp_3.with(|rc| {
-        *rc.borrow_mut() = { (*(*sequence_1.with(Value::clone).borrow_mut()).prefix_inc()) }
+        *rc.borrow_mut() = { *(*sequence_1.with(Value::clone).borrow_mut()).prefix_inc() }
     });
     return DataMemberPointer::from_offset(offset_of_field!(
         p4_object_expression_sequenced_first_HasValue,
@@ -71,13 +71,13 @@ pub fn select_member_6() -> DataMemberPointer {
 }
 pub fn test_7() {
     assert!(
-        (((({ select_object_5() }).as_pointer())
-            .member::<i32>(({ select_member_6() }))
+        ((({ select_object_5() }).as_pointer())
+            .member::<i32>({ select_member_6() })
             .read())
-            == 7)
+            == 7
     );
-    assert!((object_stamp_2.with(|rc| *rc.borrow()) == 1));
-    assert!((member_stamp_3.with(|rc| *rc.borrow()) == 2));
+    assert!(object_stamp_2.with(|rc| *rc.borrow()) == 1);
+    assert!(member_stamp_3.with(|rc| *rc.borrow()) == 2);
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -101,11 +101,11 @@ pub fn test_8() {
             second: 4,
         },
     ));
-    assert!((((obj.as_pointer()).member::<i32>(pm)) == (field_ptr!(obj.as_pointer(), second))));
+    assert!(((obj.as_pointer()).member::<i32>(pm)) == (field_ptr!(obj.as_pointer(), second)));
     let ref_: Ptr<i32> = (obj.as_pointer()).member::<i32>(pm);
     ref_.write(5);
-    assert!(({ (*obj.borrow()).second } == 5));
-    assert!(({ (*obj.borrow()).first } == 3));
+    assert!({ (*obj.borrow()).second } == 5);
+    assert!({ (*obj.borrow()).first } == 3);
 }
 libcc2rs::shared_static!(
     pub static copyCount_9: Value<i32> = Rc::new(RefCell::new(0));
@@ -180,8 +180,8 @@ pub fn test_11() {
                 .member::<p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves>(pm)
         ))
     );
-    assert!((copyCount_9.with(|rc| *rc.borrow()) == 1));
-    assert!((moveCount_10.with(|rc| *rc.borrow()) == 0));
+    assert!(copyCount_9.with(|rc| *rc.borrow()) == 1);
+    assert!(moveCount_10.with(|rc| *rc.borrow()) == 0);
     object!(
         from_xvalue,
         p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves::constructor_3(RvalueRef::bind(
@@ -189,18 +189,26 @@ pub fn test_11() {
                 .member::<p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves>(pm)
         ))
     );
-    assert!((copyCount_9.with(|rc| *rc.borrow()) == 1));
-    assert!((moveCount_10.with(|rc| *rc.borrow()) == 1));
+    assert!(copyCount_9.with(|rc| *rc.borrow()) == 1);
+    assert!(moveCount_10.with(|rc| *rc.borrow()) == 1);
 }
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    ({ test_0() });
-    ({ test_7() });
-    ({ test_8() });
-    ({ test_11() });
+    {
+        test_0()
+    };
+    {
+        test_7()
+    };
+    {
+        test_8()
+    };
+    {
+        test_11()
+    };
     return 0;
 }
 pub fn __cpp2rust_init_globals() {

@@ -23,7 +23,7 @@ impl std_plus_void_ {
         let a = a.as_pointer();
         let b = b.as_pointer();
         __return.write({
-            let mut __s = ({ (*a.upgrade().deref()).clone() });
+            let mut __s = { (*a.upgrade().deref()).clone() };
             __s.append_chars((*b.upgrade().deref()).chars());
             __s
         });
@@ -37,7 +37,7 @@ impl std_plus_void_ {
         let this = this.const_cast();
         let a = a.as_pointer();
         let b = b.as_pointer();
-        return ({ ((a.read()) as i32) } + { ((b.read()) as i32) });
+        return { (a.read()) as i32 } + { (b.read()) as i32 };
     }
     pub fn operator_call_1_int_ref_int_ref(
         this: LvalueRef<Const<Self>>,
@@ -47,7 +47,7 @@ impl std_plus_void_ {
         let this = this.const_cast();
         let a = a.as_pointer();
         let b = b.as_pointer();
-        return ({ (a.read()) } + { (b.read()) });
+        return { a.read() } + { b.read() };
     }
     pub fn operator_call_1_int_ref__Bool(
         this: LvalueRef<Const<Self>>,
@@ -57,7 +57,7 @@ impl std_plus_void_ {
         let this = this.const_cast();
         let a = a.as_pointer();
         let b = b.as_pointer();
-        return ({ (a.read()) } + { ((b.read()) as i32) });
+        return { a.read() } + { (b.read()) as i32 };
     }
     pub fn operator_call_1_class_std_basic_string_char__class_std_basic_string_char_(
         this: LvalueRef<Const<Self>>,
@@ -69,7 +69,7 @@ impl std_plus_void_ {
         let a = a.as_pointer();
         let b = b.as_pointer();
         __return.write({
-            let mut __s = (a.with_mut(|__v: &mut Vec<i8>| __v.take_chars()));
+            let mut __s = a.with_mut(|__v: &mut Vec<i8>| __v.take_chars());
             __s.append_chars((*b.upgrade().deref()).chars());
             __s
         });
@@ -85,7 +85,7 @@ impl std_plus_void_ {
         let a = a.as_pointer();
         let b = b.as_pointer();
         __return.write({
-            let mut __s = ({ (*a.upgrade().deref()).clone() });
+            let mut __s = { (*a.upgrade().deref()).clone() };
             __s.append_chars((*b.upgrade().deref()).chars());
             __s
         });
@@ -99,7 +99,7 @@ impl std_plus_void_ {
         let this = this.const_cast();
         let a = a.as_pointer();
         let b = b.as_pointer();
-        return ({ (a.read()) } + { (b.read()) });
+        return { a.read() } + { b.read() };
     }
     pub fn operator_call_1_int_ref_int(
         this: LvalueRef<Const<Self>>,
@@ -109,7 +109,7 @@ impl std_plus_void_ {
         let this = this.const_cast();
         let a = a.as_pointer();
         let b = b.as_pointer();
-        return ({ (a.read()) } + { (b.read()) });
+        return { a.read() } + { b.read() };
     }
     pub fn operator_call_1_class_std_basic_string_char__class_std_basic_string_char__ref(
         this: LvalueRef<Const<Self>>,
@@ -121,7 +121,7 @@ impl std_plus_void_ {
         let a = a.as_pointer();
         let b = b.as_pointer();
         __return.write({
-            let mut __s = (a.with_mut(|__v: &mut Vec<i8>| __v.take_chars()));
+            let mut __s = a.with_mut(|__v: &mut Vec<i8>| __v.take_chars());
             __s.append_chars((*b.upgrade().deref()).chars());
             __s
         });
@@ -135,7 +135,7 @@ impl std_plus_void_ {
         let this = this.const_cast();
         let a = a.as_pointer();
         let b = b.as_pointer();
-        return ({ (a.read()) } + { ((b.read()) as i32) });
+        return { a.read() } + { (b.read()) as i32 };
     }
     pub fn operator_call_1_int_int_ref(
         this: LvalueRef<Const<Self>>,
@@ -145,7 +145,7 @@ impl std_plus_void_ {
         let this = this.const_cast();
         let a = a.as_pointer();
         let b = b.as_pointer();
-        return ({ (a.read()) } + { (b.read()) });
+        return { a.read() } + { b.read() };
     }
 }
 #[derive(TypeTraits)]
@@ -173,7 +173,7 @@ impl std_equal_to_void_ {
         let this = this.const_cast();
         let a = a.as_pointer();
         let b = b.as_pointer();
-        return ({ (a.read()) } == { (b.read()) });
+        return { a.read() } == { b.read() };
     }
 }
 pub fn P_0(x: LvalueRef<Const<Vec<i8>>>) {
@@ -181,10 +181,10 @@ pub fn P_0(x: LvalueRef<Const<Vec<i8>>>) {
     {
         {
             libcc2rs::cout()
-                .with_mut(|__v: &mut Stream| __v.put_str(&string_bytes((&(*x.upgrade().deref())))));
+                .with_mut(|__v: &mut Stream| __v.put_str(&string_bytes(&(*x.upgrade().deref()))));
         };
         {
-            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((' ' as i8)));
+            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(' ' as i8));
         }
     };
 }
@@ -192,18 +192,18 @@ pub fn P_1(x: LvalueRef<Const<i32>>) {
     let x = x.const_cast();
     {
         {
-            let mut __tmp_0 = { (x.read()) };
-            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((__tmp_0)));
+            let mut __tmp_0 = { x.read() };
+            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(__tmp_0));
         };
         {
-            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((' ' as i8)));
+            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(' ' as i8));
         }
     };
 }
 pub fn show_2(c: LvalueRef<Const<CxxVector<Vec<i8>>>>) {
     let c = c.const_cast();
     {
-        libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(('[' as i8)));
+        libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put('[' as i8));
     };
     {
         let __begin0: Value<RandomAccessIterator<Vec<i8>>> =
@@ -220,11 +220,11 @@ pub fn show_2(c: LvalueRef<Const<CxxVector<Vec<i8>>>>) {
             {
                 {
                     libcc2rs::cout().with_mut(|__v: &mut Stream| {
-                        __v.put_str(&string_bytes((&(*x.upgrade().deref()))))
+                        __v.put_str(&string_bytes(&(*x.upgrade().deref())))
                     });
                 };
                 {
-                    libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((' ' as i8)));
+                    libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(' ' as i8));
                 }
             };
         }
@@ -237,7 +237,7 @@ pub fn show_2(c: LvalueRef<Const<CxxVector<Vec<i8>>>>) {
 pub fn show_3(c: LvalueRef<Const<CxxVector<i32>>>) {
     let c = c.const_cast();
     {
-        libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(('[' as i8)));
+        libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put('[' as i8));
     };
     {
         let __begin0: Value<RandomAccessIterator<i32>> =
@@ -253,11 +253,11 @@ pub fn show_3(c: LvalueRef<Const<CxxVector<i32>>>) {
                     .const_cast();
             {
                 {
-                    let mut __tmp_1 = { (x.read()) };
-                    libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((__tmp_1)));
+                    let mut __tmp_1 = { x.read() };
+                    libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(__tmp_1));
                 };
                 {
-                    libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((' ' as i8)));
+                    libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(' ' as i8));
                 }
             };
         }
@@ -271,53 +271,56 @@ pub fn run_4(values: LvalueRef<Const<CxxVector<Vec<i8>>>>, last: LvalueRef<Const
     let values = values.const_cast();
     let last = last.const_cast();
     {
-        object!(v, (CxxVector<Vec<i8>>), |v| CxxVector::construct(
-            (v.clone()),
+        object!(v, CxxVector<Vec<i8>>, |v| CxxVector::construct(
+            v.clone(),
             (((values).clone()).bind_lvalue_const(),)
         ));
-        object!(o, (CxxVector<Vec<i8>>), |o| CxxVector::construct(
-            (o.clone()),
-            (({ (*v.borrow()).size() }),)
+        object!(o, CxxVector<Vec<i8>>, |o| CxxVector::construct(
+            o.clone(),
+            ({ (*v.borrow()).size() },)
         ));
-        object!(w, (CxxVector<Vec<i8>>), |w| CxxVector::construct(
-            (w.clone()),
+        object!(w, CxxVector<Vec<i8>>, |w| CxxVector::construct(
+            w.clone(),
             ()
         ));
         {
             temporary!(__tmp_3: Value<RandomAccessIterator<Vec<i8>> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             temporary!(__tmp_4: Value<RandomAccessIterator<Vec<i8>> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             temporary!(__tmp_2: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            ({
-                temporary!(
-                    __tmp_2,
-                    ({
-                        temporary!(__tmp_3 = Rc::new(RefCell::new((*v.borrow()).begin())));
-                        temporary!(__tmp_4 = Rc::new(RefCell::new((*v.borrow()).end())));
-                        reduce_5(
-                            __tmp_2.as_pointer(),
-                            ParameterObject::bind(__tmp_3.as_pointer()),
-                            ParameterObject::bind(__tmp_4.as_pointer()),
-                        )
-                    })
-                );
+            {
+                temporary!(__tmp_2, {
+                    temporary!(__tmp_3 = Rc::new(RefCell::new((*v.borrow()).begin())));
+                    temporary!(__tmp_4 = Rc::new(RefCell::new((*v.borrow()).end())));
+                    reduce_5(
+                        __tmp_2.as_pointer(),
+                        ParameterObject::bind(__tmp_3.as_pointer()),
+                        ParameterObject::bind(__tmp_4.as_pointer()),
+                    )
+                });
                 P_0(LvalueRef::bind(__tmp_2.as_pointer()))
-            })
+            }
         };
-        ({ show_2(LvalueRef::bind(v.as_pointer())) });
-        ({ show_2(LvalueRef::bind(o.as_pointer())) });
-        ({ show_2(LvalueRef::bind(w.as_pointer())) });
+        {
+            show_2(LvalueRef::bind(v.as_pointer()))
+        };
+        {
+            show_2(LvalueRef::bind(o.as_pointer()))
+        };
+        {
+            show_2(LvalueRef::bind(w.as_pointer()))
+        };
     }
     {
-        object!(v, (CxxVector<Vec<i8>>), |v| CxxVector::construct(
-            (v.clone()),
+        object!(v, CxxVector<Vec<i8>>, |v| CxxVector::construct(
+            v.clone(),
             (((values).clone()).bind_lvalue_const(),)
         ));
-        object!(o, (CxxVector<Vec<i8>>), |o| CxxVector::construct(
-            (o.clone()),
-            (({ (*v.borrow()).size() }),)
+        object!(o, CxxVector<Vec<i8>>, |o| CxxVector::construct(
+            o.clone(),
+            ({ (*v.borrow()).size() },)
         ));
-        object!(w, (CxxVector<Vec<i8>>), |w| CxxVector::construct(
-            (w.clone()),
+        object!(w, CxxVector<Vec<i8>>, |w| CxxVector::construct(
+            w.clone(),
             ()
         ));
         {
@@ -325,42 +328,43 @@ pub fn run_4(values: LvalueRef<Const<CxxVector<Vec<i8>>>>, last: LvalueRef<Const
             temporary!(__tmp_7: Value<RandomAccessIterator<Vec<i8>> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             temporary!(__tmp_8: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             temporary!(__tmp_5: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            ({
-                temporary!(
-                    __tmp_5,
-                    ({
-                        temporary!(__tmp_6 = Rc::new(RefCell::new((*v.borrow()).begin())));
-                        temporary!(__tmp_7 = Rc::new(RefCell::new((*v.borrow()).end())));
-                        temporary!(
-                            __tmp_8 = Rc::new(RefCell::new((*last.upgrade().deref()).clone()))
-                        );
-                        reduce_6(
-                            __tmp_5.as_pointer(),
-                            ParameterObject::bind(__tmp_6.as_pointer()),
-                            ParameterObject::bind(__tmp_7.as_pointer()),
-                            ParameterObject::bind(__tmp_8.as_pointer()),
-                            <std_plus_void_>::default(),
-                        )
-                    })
-                );
+            {
+                temporary!(__tmp_5, {
+                    temporary!(__tmp_6 = Rc::new(RefCell::new((*v.borrow()).begin())));
+                    temporary!(__tmp_7 = Rc::new(RefCell::new((*v.borrow()).end())));
+                    temporary!(__tmp_8 = Rc::new(RefCell::new((*last.upgrade().deref()).clone())));
+                    reduce_6(
+                        __tmp_5.as_pointer(),
+                        ParameterObject::bind(__tmp_6.as_pointer()),
+                        ParameterObject::bind(__tmp_7.as_pointer()),
+                        ParameterObject::bind(__tmp_8.as_pointer()),
+                        <std_plus_void_>::default(),
+                    )
+                });
                 P_0(LvalueRef::bind(__tmp_5.as_pointer()))
-            })
+            }
         };
-        ({ show_2(LvalueRef::bind(v.as_pointer())) });
-        ({ show_2(LvalueRef::bind(o.as_pointer())) });
-        ({ show_2(LvalueRef::bind(w.as_pointer())) });
+        {
+            show_2(LvalueRef::bind(v.as_pointer()))
+        };
+        {
+            show_2(LvalueRef::bind(o.as_pointer()))
+        };
+        {
+            show_2(LvalueRef::bind(w.as_pointer()))
+        };
     }
     {
-        object!(v, (CxxVector<Vec<i8>>), |v| CxxVector::construct(
-            (v.clone()),
+        object!(v, CxxVector<Vec<i8>>, |v| CxxVector::construct(
+            v.clone(),
             (((values).clone()).bind_lvalue_const(),)
         ));
-        object!(o, (CxxVector<Vec<i8>>), |o| CxxVector::construct(
-            (o.clone()),
-            (({ (*v.borrow()).size() }),)
+        object!(o, CxxVector<Vec<i8>>, |o| CxxVector::construct(
+            o.clone(),
+            ({ (*v.borrow()).size() },)
         ));
-        object!(w, (CxxVector<Vec<i8>>), |w| CxxVector::construct(
-            (w.clone()),
+        object!(w, CxxVector<Vec<i8>>, |w| CxxVector::construct(
+            w.clone(),
             ()
         ));
         {
@@ -368,42 +372,46 @@ pub fn run_4(values: LvalueRef<Const<CxxVector<Vec<i8>>>>, last: LvalueRef<Const
             temporary!(__tmp_11: Value<RandomAccessIterator<Vec<i8>> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             temporary!(__tmp_12: Value<RandomAccessIterator<Vec<i8>> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             temporary!(__tmp_9: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            ({
+            {
                 temporary!(
-                    __tmp_9 = Rc::new(RefCell::new(
-                        ({
-                            temporary!(__tmp_10 = Rc::new(RefCell::new((*v.borrow()).begin())));
-                            temporary!(__tmp_11 = Rc::new(RefCell::new((*v.borrow()).end())));
-                            temporary!(__tmp_12 = Rc::new(RefCell::new((*v.borrow()).begin())));
-                            transform_reduce_7(
-                                ParameterObject::bind(__tmp_10.as_pointer()),
-                                ParameterObject::bind(__tmp_11.as_pointer()),
-                                ParameterObject::bind(__tmp_12.as_pointer()),
-                                0,
-                                <std_plus_void_>::default(),
-                                <std_equal_to_void_>::default(),
-                            )
-                        })
-                    ))
+                    __tmp_9 = Rc::new(RefCell::new({
+                        temporary!(__tmp_10 = Rc::new(RefCell::new((*v.borrow()).begin())));
+                        temporary!(__tmp_11 = Rc::new(RefCell::new((*v.borrow()).end())));
+                        temporary!(__tmp_12 = Rc::new(RefCell::new((*v.borrow()).begin())));
+                        transform_reduce_7(
+                            ParameterObject::bind(__tmp_10.as_pointer()),
+                            ParameterObject::bind(__tmp_11.as_pointer()),
+                            ParameterObject::bind(__tmp_12.as_pointer()),
+                            0,
+                            <std_plus_void_>::default(),
+                            <std_equal_to_void_>::default(),
+                        )
+                    }))
                 );
                 P_1(LvalueRef::bind(__tmp_9.as_pointer()))
-            })
+            }
         };
-        ({ show_2(LvalueRef::bind(v.as_pointer())) });
-        ({ show_2(LvalueRef::bind(o.as_pointer())) });
-        ({ show_2(LvalueRef::bind(w.as_pointer())) });
+        {
+            show_2(LvalueRef::bind(v.as_pointer()))
+        };
+        {
+            show_2(LvalueRef::bind(o.as_pointer()))
+        };
+        {
+            show_2(LvalueRef::bind(w.as_pointer()))
+        };
     }
     {
-        object!(v, (CxxVector<Vec<i8>>), |v| CxxVector::construct(
-            (v.clone()),
+        object!(v, CxxVector<Vec<i8>>, |v| CxxVector::construct(
+            v.clone(),
             (((values).clone()).bind_lvalue_const(),)
         ));
-        object!(o, (CxxVector<Vec<i8>>), |o| CxxVector::construct(
-            (o.clone()),
-            (({ (*v.borrow()).size() }),)
+        object!(o, CxxVector<Vec<i8>>, |o| CxxVector::construct(
+            o.clone(),
+            ({ (*v.borrow()).size() },)
         ));
-        object!(w, (CxxVector<Vec<i8>>), |w| CxxVector::construct(
-            (w.clone()),
+        object!(w, CxxVector<Vec<i8>>, |w| CxxVector::construct(
+            w.clone(),
             ()
         ));
         {
@@ -411,55 +419,56 @@ pub fn run_4(values: LvalueRef<Const<CxxVector<Vec<i8>>>>, last: LvalueRef<Const
             temporary!(__tmp_15: Value<RandomAccessIterator<Vec<i8>> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             temporary!(__tmp_16: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             temporary!(__tmp_13: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            ({
-                temporary!(
-                    __tmp_13,
-                    ({
-                        temporary!(__tmp_14 = Rc::new(RefCell::new((*v.borrow()).begin())));
-                        temporary!(__tmp_15 = Rc::new(RefCell::new((*v.borrow()).end())));
-                        temporary!(
-                            __tmp_16 = Rc::new(RefCell::new((*last.upgrade().deref()).clone()))
-                        );
-                        transform_reduce_8(
-                            __tmp_13.as_pointer(),
-                            ParameterObject::bind(__tmp_14.as_pointer()),
-                            ParameterObject::bind(__tmp_15.as_pointer()),
-                            ParameterObject::bind(__tmp_16.as_pointer()),
-                            <std_plus_void_>::default(),
-                            {
-                                FnPtr::<fn(Ptr<Vec<i8>>, LvalueRef<Const<Vec<i8>>>)>::new(
-                                    |__return: Ptr<Vec<i8>>, x: LvalueRef<Const<Vec<i8>>>| {
-                                        let x = x.const_cast();
-                                        __return.write({
-                                            let mut __s = ({ (*x.upgrade().deref()).clone() });
-                                            __s.append_chars((*x.upgrade().deref()).chars());
-                                            __s
-                                        });
-                                        return;
-                                    },
-                                )
-                            },
-                        )
-                    })
-                );
+            {
+                temporary!(__tmp_13, {
+                    temporary!(__tmp_14 = Rc::new(RefCell::new((*v.borrow()).begin())));
+                    temporary!(__tmp_15 = Rc::new(RefCell::new((*v.borrow()).end())));
+                    temporary!(__tmp_16 = Rc::new(RefCell::new((*last.upgrade().deref()).clone())));
+                    transform_reduce_8(
+                        __tmp_13.as_pointer(),
+                        ParameterObject::bind(__tmp_14.as_pointer()),
+                        ParameterObject::bind(__tmp_15.as_pointer()),
+                        ParameterObject::bind(__tmp_16.as_pointer()),
+                        <std_plus_void_>::default(),
+                        {
+                            FnPtr::<fn(Ptr<Vec<i8>>, LvalueRef<Const<Vec<i8>>>)>::new(
+                                |__return: Ptr<Vec<i8>>, x: LvalueRef<Const<Vec<i8>>>| {
+                                    let x = x.const_cast();
+                                    __return.write({
+                                        let mut __s = { (*x.upgrade().deref()).clone() };
+                                        __s.append_chars((*x.upgrade().deref()).chars());
+                                        __s
+                                    });
+                                    return;
+                                },
+                            )
+                        },
+                    )
+                });
                 P_0(LvalueRef::bind(__tmp_13.as_pointer()))
-            })
+            }
         };
-        ({ show_2(LvalueRef::bind(v.as_pointer())) });
-        ({ show_2(LvalueRef::bind(o.as_pointer())) });
-        ({ show_2(LvalueRef::bind(w.as_pointer())) });
+        {
+            show_2(LvalueRef::bind(v.as_pointer()))
+        };
+        {
+            show_2(LvalueRef::bind(o.as_pointer()))
+        };
+        {
+            show_2(LvalueRef::bind(w.as_pointer()))
+        };
     }
     {
-        object!(v, (CxxVector<Vec<i8>>), |v| CxxVector::construct(
-            (v.clone()),
+        object!(v, CxxVector<Vec<i8>>, |v| CxxVector::construct(
+            v.clone(),
             (((values).clone()).bind_lvalue_const(),)
         ));
-        object!(o, (CxxVector<Vec<i8>>), |o| CxxVector::construct(
-            (o.clone()),
-            (({ (*v.borrow()).size() }),)
+        object!(o, CxxVector<Vec<i8>>, |o| CxxVector::construct(
+            o.clone(),
+            ({ (*v.borrow()).size() },)
         ));
-        object!(w, (CxxVector<Vec<i8>>), |w| CxxVector::construct(
-            (w.clone()),
+        object!(w, CxxVector<Vec<i8>>, |w| CxxVector::construct(
+            w.clone(),
             ()
         ));
         {
@@ -469,7 +478,7 @@ pub fn run_4(values: LvalueRef<Const<CxxVector<Vec<i8>>>>, last: LvalueRef<Const
             {
                 let __v: Value<RandomAccessIterator<Vec<i8>>> =
                     Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                ({
+                {
                     temporary!(__tmp_17 = Rc::new(RefCell::new((*v.borrow()).begin())));
                     temporary!(__tmp_18 = Rc::new(RefCell::new((*v.borrow()).end())));
                     temporary!(__tmp_19 = Rc::new(RefCell::new((*o.borrow()).begin())));
@@ -479,24 +488,30 @@ pub fn run_4(values: LvalueRef<Const<CxxVector<Vec<i8>>>>, last: LvalueRef<Const
                         ParameterObject::bind(__tmp_18.as_pointer()),
                         ParameterObject::bind(__tmp_19.as_pointer()),
                     )
-                });
+                };
             }
         };
-        ({ show_2(LvalueRef::bind(v.as_pointer())) });
-        ({ show_2(LvalueRef::bind(o.as_pointer())) });
-        ({ show_2(LvalueRef::bind(w.as_pointer())) });
+        {
+            show_2(LvalueRef::bind(v.as_pointer()))
+        };
+        {
+            show_2(LvalueRef::bind(o.as_pointer()))
+        };
+        {
+            show_2(LvalueRef::bind(w.as_pointer()))
+        };
     }
     {
-        object!(v, (CxxVector<Vec<i8>>), |v| CxxVector::construct(
-            (v.clone()),
+        object!(v, CxxVector<Vec<i8>>, |v| CxxVector::construct(
+            v.clone(),
             (((values).clone()).bind_lvalue_const(),)
         ));
-        object!(o, (CxxVector<Vec<i8>>), |o| CxxVector::construct(
-            (o.clone()),
-            (({ (*v.borrow()).size() }),)
+        object!(o, CxxVector<Vec<i8>>, |o| CxxVector::construct(
+            o.clone(),
+            ({ (*v.borrow()).size() },)
         ));
-        object!(w, (CxxVector<Vec<i8>>), |w| CxxVector::construct(
-            (w.clone()),
+        object!(w, CxxVector<Vec<i8>>, |w| CxxVector::construct(
+            w.clone(),
             ()
         ));
         {
@@ -506,7 +521,7 @@ pub fn run_4(values: LvalueRef<Const<CxxVector<Vec<i8>>>>, last: LvalueRef<Const
             {
                 let __v: Value<RandomAccessIterator<Vec<i8>>> =
                     Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                ({
+                {
                     temporary!(__tmp_20 = Rc::new(RefCell::new((*v.borrow()).begin())));
                     temporary!(__tmp_21 = Rc::new(RefCell::new((*v.borrow()).end())));
                     temporary!(__tmp_22 = Rc::new(RefCell::new((*o.borrow()).begin())));
@@ -517,24 +532,30 @@ pub fn run_4(values: LvalueRef<Const<CxxVector<Vec<i8>>>>, last: LvalueRef<Const
                         ParameterObject::bind(__tmp_22.as_pointer()),
                         <std_plus_void_>::default(),
                     )
-                });
+                };
             }
         };
-        ({ show_2(LvalueRef::bind(v.as_pointer())) });
-        ({ show_2(LvalueRef::bind(o.as_pointer())) });
-        ({ show_2(LvalueRef::bind(w.as_pointer())) });
+        {
+            show_2(LvalueRef::bind(v.as_pointer()))
+        };
+        {
+            show_2(LvalueRef::bind(o.as_pointer()))
+        };
+        {
+            show_2(LvalueRef::bind(w.as_pointer()))
+        };
     }
     {
-        object!(v, (CxxVector<Vec<i8>>), |v| CxxVector::construct(
-            (v.clone()),
+        object!(v, CxxVector<Vec<i8>>, |v| CxxVector::construct(
+            v.clone(),
             (((values).clone()).bind_lvalue_const(),)
         ));
-        object!(o, (CxxVector<Vec<i8>>), |o| CxxVector::construct(
-            (o.clone()),
-            (({ (*v.borrow()).size() }),)
+        object!(o, CxxVector<Vec<i8>>, |o| CxxVector::construct(
+            o.clone(),
+            ({ (*v.borrow()).size() },)
         ));
-        object!(w, (CxxVector<Vec<i8>>), |w| CxxVector::construct(
-            (w.clone()),
+        object!(w, CxxVector<Vec<i8>>, |w| CxxVector::construct(
+            w.clone(),
             ()
         ));
         {
@@ -545,7 +566,7 @@ pub fn run_4(values: LvalueRef<Const<CxxVector<Vec<i8>>>>, last: LvalueRef<Const
             {
                 let __v: Value<RandomAccessIterator<Vec<i8>>> =
                     Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                ({
+                {
                     temporary!(__tmp_23 = Rc::new(RefCell::new((*v.borrow()).begin())));
                     temporary!(__tmp_24 = Rc::new(RefCell::new((*v.borrow()).end())));
                     temporary!(__tmp_25 = Rc::new(RefCell::new((*o.borrow()).begin())));
@@ -558,24 +579,30 @@ pub fn run_4(values: LvalueRef<Const<CxxVector<Vec<i8>>>>, last: LvalueRef<Const
                         <std_plus_void_>::default(),
                         ParameterObject::bind(__tmp_26.as_pointer()),
                     )
-                });
+                };
             }
         };
-        ({ show_2(LvalueRef::bind(v.as_pointer())) });
-        ({ show_2(LvalueRef::bind(o.as_pointer())) });
-        ({ show_2(LvalueRef::bind(w.as_pointer())) });
+        {
+            show_2(LvalueRef::bind(v.as_pointer()))
+        };
+        {
+            show_2(LvalueRef::bind(o.as_pointer()))
+        };
+        {
+            show_2(LvalueRef::bind(w.as_pointer()))
+        };
     }
     {
-        object!(v, (CxxVector<Vec<i8>>), |v| CxxVector::construct(
-            (v.clone()),
+        object!(v, CxxVector<Vec<i8>>, |v| CxxVector::construct(
+            v.clone(),
             (((values).clone()).bind_lvalue_const(),)
         ));
-        object!(o, (CxxVector<Vec<i8>>), |o| CxxVector::construct(
-            (o.clone()),
-            (({ (*v.borrow()).size() }),)
+        object!(o, CxxVector<Vec<i8>>, |o| CxxVector::construct(
+            o.clone(),
+            ({ (*v.borrow()).size() },)
         ));
-        object!(w, (CxxVector<Vec<i8>>), |w| CxxVector::construct(
-            (w.clone()),
+        object!(w, CxxVector<Vec<i8>>, |w| CxxVector::construct(
+            w.clone(),
             ()
         ));
         {
@@ -586,7 +613,7 @@ pub fn run_4(values: LvalueRef<Const<CxxVector<Vec<i8>>>>, last: LvalueRef<Const
             {
                 let __v: Value<RandomAccessIterator<Vec<i8>>> =
                     Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                ({
+                {
                     temporary!(__tmp_27 = Rc::new(RefCell::new((*v.borrow()).begin())));
                     temporary!(__tmp_28 = Rc::new(RefCell::new((*v.borrow()).end())));
                     temporary!(__tmp_29 = Rc::new(RefCell::new((*o.borrow()).begin())));
@@ -598,24 +625,30 @@ pub fn run_4(values: LvalueRef<Const<CxxVector<Vec<i8>>>>, last: LvalueRef<Const
                         ParameterObject::bind(__tmp_29.as_pointer()),
                         ParameterObject::bind(__tmp_30.as_pointer()),
                     )
-                });
+                };
             }
         };
-        ({ show_2(LvalueRef::bind(v.as_pointer())) });
-        ({ show_2(LvalueRef::bind(o.as_pointer())) });
-        ({ show_2(LvalueRef::bind(w.as_pointer())) });
+        {
+            show_2(LvalueRef::bind(v.as_pointer()))
+        };
+        {
+            show_2(LvalueRef::bind(o.as_pointer()))
+        };
+        {
+            show_2(LvalueRef::bind(w.as_pointer()))
+        };
     }
     {
-        object!(v, (CxxVector<Vec<i8>>), |v| CxxVector::construct(
-            (v.clone()),
+        object!(v, CxxVector<Vec<i8>>, |v| CxxVector::construct(
+            v.clone(),
             (((values).clone()).bind_lvalue_const(),)
         ));
-        object!(o, (CxxVector<Vec<i8>>), |o| CxxVector::construct(
-            (o.clone()),
-            (({ (*v.borrow()).size() }),)
+        object!(o, CxxVector<Vec<i8>>, |o| CxxVector::construct(
+            o.clone(),
+            ({ (*v.borrow()).size() },)
         ));
-        object!(w, (CxxVector<Vec<i8>>), |w| CxxVector::construct(
-            (w.clone()),
+        object!(w, CxxVector<Vec<i8>>, |w| CxxVector::construct(
+            w.clone(),
             ()
         ));
         {
@@ -626,7 +659,7 @@ pub fn run_4(values: LvalueRef<Const<CxxVector<Vec<i8>>>>, last: LvalueRef<Const
             {
                 let __v: Value<RandomAccessIterator<Vec<i8>>> =
                     Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                ({
+                {
                     temporary!(__tmp_31 = Rc::new(RefCell::new((*v.borrow()).begin())));
                     temporary!(__tmp_32 = Rc::new(RefCell::new((*v.borrow()).end())));
                     temporary!(__tmp_33 = Rc::new(RefCell::new((*o.borrow()).begin())));
@@ -639,24 +672,30 @@ pub fn run_4(values: LvalueRef<Const<CxxVector<Vec<i8>>>>, last: LvalueRef<Const
                         ParameterObject::bind(__tmp_34.as_pointer()),
                         <std_plus_void_>::default(),
                     )
-                });
+                };
             }
         };
-        ({ show_2(LvalueRef::bind(v.as_pointer())) });
-        ({ show_2(LvalueRef::bind(o.as_pointer())) });
-        ({ show_2(LvalueRef::bind(w.as_pointer())) });
+        {
+            show_2(LvalueRef::bind(v.as_pointer()))
+        };
+        {
+            show_2(LvalueRef::bind(o.as_pointer()))
+        };
+        {
+            show_2(LvalueRef::bind(w.as_pointer()))
+        };
     }
     {
-        object!(v, (CxxVector<Vec<i8>>), |v| CxxVector::construct(
-            (v.clone()),
+        object!(v, CxxVector<Vec<i8>>, |v| CxxVector::construct(
+            v.clone(),
             (((values).clone()).bind_lvalue_const(),)
         ));
-        object!(o, (CxxVector<Vec<i8>>), |o| CxxVector::construct(
-            (o.clone()),
-            (({ (*v.borrow()).size() }),)
+        object!(o, CxxVector<Vec<i8>>, |o| CxxVector::construct(
+            o.clone(),
+            ({ (*v.borrow()).size() },)
         ));
-        object!(w, (CxxVector<Vec<i8>>), |w| CxxVector::construct(
-            (w.clone()),
+        object!(w, CxxVector<Vec<i8>>, |w| CxxVector::construct(
+            w.clone(),
             ()
         ));
         {
@@ -666,7 +705,7 @@ pub fn run_4(values: LvalueRef<Const<CxxVector<Vec<i8>>>>, last: LvalueRef<Const
             {
                 let __v: Value<RandomAccessIterator<Vec<i8>>> =
                     Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                ({
+                {
                     temporary!(__tmp_35 = Rc::new(RefCell::new((*v.borrow()).begin())));
                     temporary!(__tmp_36 = Rc::new(RefCell::new((*v.borrow()).end())));
                     temporary!(__tmp_37 = Rc::new(RefCell::new((*o.borrow()).begin())));
@@ -681,7 +720,7 @@ pub fn run_4(values: LvalueRef<Const<CxxVector<Vec<i8>>>>, last: LvalueRef<Const
                                 |__return: Ptr<Vec<i8>>, x: LvalueRef<Const<Vec<i8>>>| {
                                     let x = x.const_cast();
                                     __return.write({
-                                        let mut __s = ({ (*x.upgrade().deref()).clone() });
+                                        let mut __s = { (*x.upgrade().deref()).clone() };
                                         __s.append_chars((*x.upgrade().deref()).chars());
                                         __s
                                     });
@@ -690,24 +729,30 @@ pub fn run_4(values: LvalueRef<Const<CxxVector<Vec<i8>>>>, last: LvalueRef<Const
                             )
                         },
                     )
-                });
+                };
             }
         };
-        ({ show_2(LvalueRef::bind(v.as_pointer())) });
-        ({ show_2(LvalueRef::bind(o.as_pointer())) });
-        ({ show_2(LvalueRef::bind(w.as_pointer())) });
+        {
+            show_2(LvalueRef::bind(v.as_pointer()))
+        };
+        {
+            show_2(LvalueRef::bind(o.as_pointer()))
+        };
+        {
+            show_2(LvalueRef::bind(w.as_pointer()))
+        };
     }
     {
-        object!(v, (CxxVector<Vec<i8>>), |v| CxxVector::construct(
-            (v.clone()),
+        object!(v, CxxVector<Vec<i8>>, |v| CxxVector::construct(
+            v.clone(),
             (((values).clone()).bind_lvalue_const(),)
         ));
-        object!(o, (CxxVector<Vec<i8>>), |o| CxxVector::construct(
-            (o.clone()),
-            (({ (*v.borrow()).size() }),)
+        object!(o, CxxVector<Vec<i8>>, |o| CxxVector::construct(
+            o.clone(),
+            ({ (*v.borrow()).size() },)
         ));
-        object!(w, (CxxVector<Vec<i8>>), |w| CxxVector::construct(
-            (w.clone()),
+        object!(w, CxxVector<Vec<i8>>, |w| CxxVector::construct(
+            w.clone(),
             ()
         ));
         {
@@ -718,7 +763,7 @@ pub fn run_4(values: LvalueRef<Const<CxxVector<Vec<i8>>>>, last: LvalueRef<Const
             {
                 let __v: Value<RandomAccessIterator<Vec<i8>>> =
                     Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                ({
+                {
                     temporary!(__tmp_38 = Rc::new(RefCell::new((*v.borrow()).begin())));
                     temporary!(__tmp_39 = Rc::new(RefCell::new((*v.borrow()).end())));
                     temporary!(__tmp_40 = Rc::new(RefCell::new((*o.borrow()).begin())));
@@ -734,7 +779,7 @@ pub fn run_4(values: LvalueRef<Const<CxxVector<Vec<i8>>>>, last: LvalueRef<Const
                                 |__return: Ptr<Vec<i8>>, x: LvalueRef<Const<Vec<i8>>>| {
                                     let x = x.const_cast();
                                     __return.write({
-                                        let mut __s = ({ (*x.upgrade().deref()).clone() });
+                                        let mut __s = { (*x.upgrade().deref()).clone() };
                                         __s.append_chars((*x.upgrade().deref()).chars());
                                         __s
                                     });
@@ -744,24 +789,30 @@ pub fn run_4(values: LvalueRef<Const<CxxVector<Vec<i8>>>>, last: LvalueRef<Const
                         },
                         ParameterObject::bind(__tmp_41.as_pointer()),
                     )
-                });
+                };
             }
         };
-        ({ show_2(LvalueRef::bind(v.as_pointer())) });
-        ({ show_2(LvalueRef::bind(o.as_pointer())) });
-        ({ show_2(LvalueRef::bind(w.as_pointer())) });
+        {
+            show_2(LvalueRef::bind(v.as_pointer()))
+        };
+        {
+            show_2(LvalueRef::bind(o.as_pointer()))
+        };
+        {
+            show_2(LvalueRef::bind(w.as_pointer()))
+        };
     }
     {
-        object!(v, (CxxVector<Vec<i8>>), |v| CxxVector::construct(
-            (v.clone()),
+        object!(v, CxxVector<Vec<i8>>, |v| CxxVector::construct(
+            v.clone(),
             (((values).clone()).bind_lvalue_const(),)
         ));
-        object!(o, (CxxVector<Vec<i8>>), |o| CxxVector::construct(
-            (o.clone()),
-            (({ (*v.borrow()).size() }),)
+        object!(o, CxxVector<Vec<i8>>, |o| CxxVector::construct(
+            o.clone(),
+            ({ (*v.borrow()).size() },)
         ));
-        object!(w, (CxxVector<Vec<i8>>), |w| CxxVector::construct(
-            (w.clone()),
+        object!(w, CxxVector<Vec<i8>>, |w| CxxVector::construct(
+            w.clone(),
             ()
         ));
         {
@@ -772,7 +823,7 @@ pub fn run_4(values: LvalueRef<Const<CxxVector<Vec<i8>>>>, last: LvalueRef<Const
             {
                 let __v: Value<RandomAccessIterator<Vec<i8>>> =
                     Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                ({
+                {
                     temporary!(__tmp_42 = Rc::new(RefCell::new((*v.borrow()).begin())));
                     temporary!(__tmp_43 = Rc::new(RefCell::new((*v.borrow()).end())));
                     temporary!(__tmp_44 = Rc::new(RefCell::new((*o.borrow()).begin())));
@@ -789,7 +840,7 @@ pub fn run_4(values: LvalueRef<Const<CxxVector<Vec<i8>>>>, last: LvalueRef<Const
                                 |__return: Ptr<Vec<i8>>, x: LvalueRef<Const<Vec<i8>>>| {
                                     let x = x.const_cast();
                                     __return.write({
-                                        let mut __s = ({ (*x.upgrade().deref()).clone() });
+                                        let mut __s = { (*x.upgrade().deref()).clone() };
                                         __s.append_chars((*x.upgrade().deref()).chars());
                                         __s
                                     });
@@ -798,24 +849,30 @@ pub fn run_4(values: LvalueRef<Const<CxxVector<Vec<i8>>>>, last: LvalueRef<Const
                             )
                         },
                     )
-                });
+                };
             }
         };
-        ({ show_2(LvalueRef::bind(v.as_pointer())) });
-        ({ show_2(LvalueRef::bind(o.as_pointer())) });
-        ({ show_2(LvalueRef::bind(w.as_pointer())) });
+        {
+            show_2(LvalueRef::bind(v.as_pointer()))
+        };
+        {
+            show_2(LvalueRef::bind(o.as_pointer()))
+        };
+        {
+            show_2(LvalueRef::bind(w.as_pointer()))
+        };
     }
     {
-        object!(v, (CxxVector<Vec<i8>>), |v| CxxVector::construct(
-            (v.clone()),
+        object!(v, CxxVector<Vec<i8>>, |v| CxxVector::construct(
+            v.clone(),
             (((values).clone()).bind_lvalue_const(),)
         ));
-        object!(o, (CxxVector<Vec<i8>>), |o| CxxVector::construct(
-            (o.clone()),
-            (({ (*v.borrow()).size() }),)
+        object!(o, CxxVector<Vec<i8>>, |o| CxxVector::construct(
+            o.clone(),
+            ({ (*v.borrow()).size() },)
         ));
-        object!(w, (CxxVector<Vec<i8>>), |w| CxxVector::construct(
-            (w.clone()),
+        object!(w, CxxVector<Vec<i8>>, |w| CxxVector::construct(
+            w.clone(),
             ()
         ));
         {
@@ -825,7 +882,7 @@ pub fn run_4(values: LvalueRef<Const<CxxVector<Vec<i8>>>>, last: LvalueRef<Const
             {
                 let __v: Value<RandomAccessIterator<Vec<i8>>> =
                     Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                ({
+                {
                     temporary!(__tmp_46 = Rc::new(RefCell::new((*v.borrow()).begin())));
                     temporary!(__tmp_47 = Rc::new(RefCell::new((*v.borrow()).end())));
                     temporary!(__tmp_48 = Rc::new(RefCell::new((*o.borrow()).begin())));
@@ -835,24 +892,30 @@ pub fn run_4(values: LvalueRef<Const<CxxVector<Vec<i8>>>>, last: LvalueRef<Const
                         ParameterObject::bind(__tmp_47.as_pointer()),
                         ParameterObject::bind(__tmp_48.as_pointer()),
                     )
-                });
+                };
             }
         };
-        ({ show_2(LvalueRef::bind(v.as_pointer())) });
-        ({ show_2(LvalueRef::bind(o.as_pointer())) });
-        ({ show_2(LvalueRef::bind(w.as_pointer())) });
+        {
+            show_2(LvalueRef::bind(v.as_pointer()))
+        };
+        {
+            show_2(LvalueRef::bind(o.as_pointer()))
+        };
+        {
+            show_2(LvalueRef::bind(w.as_pointer()))
+        };
     }
     {
-        object!(v, (CxxVector<Vec<i8>>), |v| CxxVector::construct(
-            (v.clone()),
+        object!(v, CxxVector<Vec<i8>>, |v| CxxVector::construct(
+            v.clone(),
             (((values).clone()).bind_lvalue_const(),)
         ));
-        object!(o, (CxxVector<Vec<i8>>), |o| CxxVector::construct(
-            (o.clone()),
-            (({ (*v.borrow()).size() }),)
+        object!(o, CxxVector<Vec<i8>>, |o| CxxVector::construct(
+            o.clone(),
+            ({ (*v.borrow()).size() },)
         ));
-        object!(w, (CxxVector<Vec<i8>>), |w| CxxVector::construct(
-            (w.clone()),
+        object!(w, CxxVector<Vec<i8>>, |w| CxxVector::construct(
+            w.clone(),
             ()
         ));
         {
@@ -862,7 +925,7 @@ pub fn run_4(values: LvalueRef<Const<CxxVector<Vec<i8>>>>, last: LvalueRef<Const
             {
                 let __v: Value<RandomAccessIterator<Vec<i8>>> =
                     Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                ({
+                {
                     temporary!(__tmp_49 = Rc::new(RefCell::new((*v.borrow()).begin())));
                     temporary!(__tmp_50 = Rc::new(RefCell::new((*v.borrow()).end())));
                     temporary!(__tmp_51 = Rc::new(RefCell::new((*o.borrow()).begin())));
@@ -886,7 +949,7 @@ pub fn run_4(values: LvalueRef<Const<CxxVector<Vec<i8>>>>, last: LvalueRef<Const
                                         let a = a.const_cast();
                                         let b = b.const_cast();
                                         __return.write({
-                                            let mut __s = ({ (*b.upgrade().deref()).clone() });
+                                            let mut __s = { (*b.upgrade().deref()).clone() };
                                             __s.append_chars((*a.upgrade().deref()).chars());
                                             __s
                                         });
@@ -896,24 +959,30 @@ pub fn run_4(values: LvalueRef<Const<CxxVector<Vec<i8>>>>, last: LvalueRef<Const
                             )
                         },
                     )
-                });
+                };
             }
         };
-        ({ show_2(LvalueRef::bind(v.as_pointer())) });
-        ({ show_2(LvalueRef::bind(o.as_pointer())) });
-        ({ show_2(LvalueRef::bind(w.as_pointer())) });
+        {
+            show_2(LvalueRef::bind(v.as_pointer()))
+        };
+        {
+            show_2(LvalueRef::bind(o.as_pointer()))
+        };
+        {
+            show_2(LvalueRef::bind(w.as_pointer()))
+        };
     }
     {
-        object!(v, (CxxVector<Vec<i8>>), |v| CxxVector::construct(
-            (v.clone()),
+        object!(v, CxxVector<Vec<i8>>, |v| CxxVector::construct(
+            v.clone(),
             (((values).clone()).bind_lvalue_const(),)
         ));
-        object!(o, (CxxVector<Vec<i8>>), |o| CxxVector::construct(
-            (o.clone()),
-            (({ (*v.borrow()).size() }),)
+        object!(o, CxxVector<Vec<i8>>, |o| CxxVector::construct(
+            o.clone(),
+            ({ (*v.borrow()).size() },)
         ));
-        object!(w, (CxxVector<Vec<i8>>), |w| CxxVector::construct(
-            (w.clone()),
+        object!(w, CxxVector<Vec<i8>>, |w| CxxVector::construct(
+            w.clone(),
             ()
         ));
         {
@@ -923,7 +992,7 @@ pub fn run_4(values: LvalueRef<Const<CxxVector<Vec<i8>>>>, last: LvalueRef<Const
             {
                 let __v: Value<RandomAccessIterator<Vec<i8>>> =
                     Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                ({
+                {
                     temporary!(__tmp_52 = Rc::new(RefCell::new((*v.borrow()).begin())));
                     temporary!(__tmp_53 = Rc::new(RefCell::new((*v.borrow()).end())));
                     temporary!(__tmp_54 = Rc::new(RefCell::new((*o.borrow()).begin())));
@@ -934,196 +1003,203 @@ pub fn run_4(values: LvalueRef<Const<CxxVector<Vec<i8>>>>, last: LvalueRef<Const
                         ParameterObject::bind(__tmp_54.as_pointer()),
                         <std_plus_void_>::default(),
                     )
-                });
+                };
             }
         };
-        ({ show_2(LvalueRef::bind(v.as_pointer())) });
-        ({ show_2(LvalueRef::bind(o.as_pointer())) });
-        ({ show_2(LvalueRef::bind(w.as_pointer())) });
+        {
+            show_2(LvalueRef::bind(v.as_pointer()))
+        };
+        {
+            show_2(LvalueRef::bind(o.as_pointer()))
+        };
+        {
+            show_2(LvalueRef::bind(w.as_pointer()))
+        };
     }
 }
 pub fn run_20(values: LvalueRef<Const<CxxVector<i32>>>, last: LvalueRef<Const<i32>>) {
     let values = values.const_cast();
     let last = last.const_cast();
     {
-        object!(v, (CxxVector<i32>), |v| CxxVector::construct(
-            (v.clone()),
+        object!(v, CxxVector<i32>, |v| CxxVector::construct(
+            v.clone(),
             (((values).clone()).bind_lvalue_const(),)
         ));
-        object!(o, (CxxVector<i32>), |o| CxxVector::construct(
-            (o.clone()),
-            (({ (*v.borrow()).size() }),)
+        object!(o, CxxVector<i32>, |o| CxxVector::construct(
+            o.clone(),
+            ({ (*v.borrow()).size() },)
         ));
-        object!(w, (CxxVector<i32>), |w| CxxVector::construct(
-            (w.clone()),
-            ()
-        ));
+        object!(w, CxxVector<i32>, |w| CxxVector::construct(w.clone(), ()));
         {
             temporary!(__tmp_56: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             temporary!(__tmp_57: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             temporary!(__tmp_55: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            ({
+            {
                 temporary!(
-                    __tmp_55 = Rc::new(RefCell::new(
-                        ({
-                            temporary!(__tmp_56 = Rc::new(RefCell::new((*v.borrow()).begin())));
-                            temporary!(__tmp_57 = Rc::new(RefCell::new((*v.borrow()).end())));
-                            reduce_21(
-                                ParameterObject::bind(__tmp_56.as_pointer()),
-                                ParameterObject::bind(__tmp_57.as_pointer()),
-                            )
-                        })
-                    ))
+                    __tmp_55 = Rc::new(RefCell::new({
+                        temporary!(__tmp_56 = Rc::new(RefCell::new((*v.borrow()).begin())));
+                        temporary!(__tmp_57 = Rc::new(RefCell::new((*v.borrow()).end())));
+                        reduce_21(
+                            ParameterObject::bind(__tmp_56.as_pointer()),
+                            ParameterObject::bind(__tmp_57.as_pointer()),
+                        )
+                    }))
                 );
                 P_1(LvalueRef::bind(__tmp_55.as_pointer()))
-            })
+            }
         };
-        ({ show_3(LvalueRef::bind(v.as_pointer())) });
-        ({ show_3(LvalueRef::bind(o.as_pointer())) });
-        ({ show_3(LvalueRef::bind(w.as_pointer())) });
+        {
+            show_3(LvalueRef::bind(v.as_pointer()))
+        };
+        {
+            show_3(LvalueRef::bind(o.as_pointer()))
+        };
+        {
+            show_3(LvalueRef::bind(w.as_pointer()))
+        };
     }
     {
-        object!(v, (CxxVector<i32>), |v| CxxVector::construct(
-            (v.clone()),
+        object!(v, CxxVector<i32>, |v| CxxVector::construct(
+            v.clone(),
             (((values).clone()).bind_lvalue_const(),)
         ));
-        object!(o, (CxxVector<i32>), |o| CxxVector::construct(
-            (o.clone()),
-            (({ (*v.borrow()).size() }),)
+        object!(o, CxxVector<i32>, |o| CxxVector::construct(
+            o.clone(),
+            ({ (*v.borrow()).size() },)
         ));
-        object!(w, (CxxVector<i32>), |w| CxxVector::construct(
-            (w.clone()),
-            ()
-        ));
+        object!(w, CxxVector<i32>, |w| CxxVector::construct(w.clone(), ()));
         {
             temporary!(__tmp_59: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             temporary!(__tmp_60: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             temporary!(__tmp_58: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            ({
+            {
                 temporary!(
-                    __tmp_58 = Rc::new(RefCell::new(
-                        ({
-                            temporary!(__tmp_59 = Rc::new(RefCell::new((*v.borrow()).begin())));
-                            temporary!(__tmp_60 = Rc::new(RefCell::new((*v.borrow()).end())));
-                            reduce_22(
-                                ParameterObject::bind(__tmp_59.as_pointer()),
-                                ParameterObject::bind(__tmp_60.as_pointer()),
-                                (last.read()),
-                                <std_plus_void_>::default(),
-                            )
-                        })
-                    ))
+                    __tmp_58 = Rc::new(RefCell::new({
+                        temporary!(__tmp_59 = Rc::new(RefCell::new((*v.borrow()).begin())));
+                        temporary!(__tmp_60 = Rc::new(RefCell::new((*v.borrow()).end())));
+                        reduce_22(
+                            ParameterObject::bind(__tmp_59.as_pointer()),
+                            ParameterObject::bind(__tmp_60.as_pointer()),
+                            last.read(),
+                            <std_plus_void_>::default(),
+                        )
+                    }))
                 );
                 P_1(LvalueRef::bind(__tmp_58.as_pointer()))
-            })
+            }
         };
-        ({ show_3(LvalueRef::bind(v.as_pointer())) });
-        ({ show_3(LvalueRef::bind(o.as_pointer())) });
-        ({ show_3(LvalueRef::bind(w.as_pointer())) });
+        {
+            show_3(LvalueRef::bind(v.as_pointer()))
+        };
+        {
+            show_3(LvalueRef::bind(o.as_pointer()))
+        };
+        {
+            show_3(LvalueRef::bind(w.as_pointer()))
+        };
     }
     {
-        object!(v, (CxxVector<i32>), |v| CxxVector::construct(
-            (v.clone()),
+        object!(v, CxxVector<i32>, |v| CxxVector::construct(
+            v.clone(),
             (((values).clone()).bind_lvalue_const(),)
         ));
-        object!(o, (CxxVector<i32>), |o| CxxVector::construct(
-            (o.clone()),
-            (({ (*v.borrow()).size() }),)
+        object!(o, CxxVector<i32>, |o| CxxVector::construct(
+            o.clone(),
+            ({ (*v.borrow()).size() },)
         ));
-        object!(w, (CxxVector<i32>), |w| CxxVector::construct(
-            (w.clone()),
-            ()
-        ));
+        object!(w, CxxVector<i32>, |w| CxxVector::construct(w.clone(), ()));
         {
             temporary!(__tmp_62: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             temporary!(__tmp_63: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             temporary!(__tmp_64: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             temporary!(__tmp_61: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            ({
+            {
                 temporary!(
-                    __tmp_61 = Rc::new(RefCell::new(
-                        ({
-                            temporary!(__tmp_62 = Rc::new(RefCell::new((*v.borrow()).begin())));
-                            temporary!(__tmp_63 = Rc::new(RefCell::new((*v.borrow()).end())));
-                            temporary!(__tmp_64 = Rc::new(RefCell::new((*v.borrow()).begin())));
-                            transform_reduce_23(
-                                ParameterObject::bind(__tmp_62.as_pointer()),
-                                ParameterObject::bind(__tmp_63.as_pointer()),
-                                ParameterObject::bind(__tmp_64.as_pointer()),
-                                0,
-                                <std_plus_void_>::default(),
-                                <std_equal_to_void_>::default(),
-                            )
-                        })
-                    ))
+                    __tmp_61 = Rc::new(RefCell::new({
+                        temporary!(__tmp_62 = Rc::new(RefCell::new((*v.borrow()).begin())));
+                        temporary!(__tmp_63 = Rc::new(RefCell::new((*v.borrow()).end())));
+                        temporary!(__tmp_64 = Rc::new(RefCell::new((*v.borrow()).begin())));
+                        transform_reduce_23(
+                            ParameterObject::bind(__tmp_62.as_pointer()),
+                            ParameterObject::bind(__tmp_63.as_pointer()),
+                            ParameterObject::bind(__tmp_64.as_pointer()),
+                            0,
+                            <std_plus_void_>::default(),
+                            <std_equal_to_void_>::default(),
+                        )
+                    }))
                 );
                 P_1(LvalueRef::bind(__tmp_61.as_pointer()))
-            })
+            }
         };
-        ({ show_3(LvalueRef::bind(v.as_pointer())) });
-        ({ show_3(LvalueRef::bind(o.as_pointer())) });
-        ({ show_3(LvalueRef::bind(w.as_pointer())) });
+        {
+            show_3(LvalueRef::bind(v.as_pointer()))
+        };
+        {
+            show_3(LvalueRef::bind(o.as_pointer()))
+        };
+        {
+            show_3(LvalueRef::bind(w.as_pointer()))
+        };
     }
     {
-        object!(v, (CxxVector<i32>), |v| CxxVector::construct(
-            (v.clone()),
+        object!(v, CxxVector<i32>, |v| CxxVector::construct(
+            v.clone(),
             (((values).clone()).bind_lvalue_const(),)
         ));
-        object!(o, (CxxVector<i32>), |o| CxxVector::construct(
-            (o.clone()),
-            (({ (*v.borrow()).size() }),)
+        object!(o, CxxVector<i32>, |o| CxxVector::construct(
+            o.clone(),
+            ({ (*v.borrow()).size() },)
         ));
-        object!(w, (CxxVector<i32>), |w| CxxVector::construct(
-            (w.clone()),
-            ()
-        ));
+        object!(w, CxxVector<i32>, |w| CxxVector::construct(w.clone(), ()));
         {
             temporary!(__tmp_66: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             temporary!(__tmp_67: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             temporary!(__tmp_65: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            ({
+            {
                 temporary!(
-                    __tmp_65 = Rc::new(RefCell::new(
-                        ({
-                            temporary!(__tmp_66 = Rc::new(RefCell::new((*v.borrow()).begin())));
-                            temporary!(__tmp_67 = Rc::new(RefCell::new((*v.borrow()).end())));
-                            transform_reduce_24(
-                                ParameterObject::bind(__tmp_66.as_pointer()),
-                                ParameterObject::bind(__tmp_67.as_pointer()),
-                                (last.read()),
-                                <std_plus_void_>::default(),
-                                FnPtr::<fn(LvalueRef<Const<i32>>) -> i32>::new(
-                                    |x: LvalueRef<Const<i32>>| -> i32 {
-                                        {
-                                            let x = x.const_cast();
-                                            return ((x.read()) + (x.read()));
-                                        }
-                                    },
-                                ),
-                            )
-                        })
-                    ))
+                    __tmp_65 = Rc::new(RefCell::new({
+                        temporary!(__tmp_66 = Rc::new(RefCell::new((*v.borrow()).begin())));
+                        temporary!(__tmp_67 = Rc::new(RefCell::new((*v.borrow()).end())));
+                        transform_reduce_24(
+                            ParameterObject::bind(__tmp_66.as_pointer()),
+                            ParameterObject::bind(__tmp_67.as_pointer()),
+                            last.read(),
+                            <std_plus_void_>::default(),
+                            FnPtr::<fn(LvalueRef<Const<i32>>) -> i32>::new(
+                                |x: LvalueRef<Const<i32>>| -> i32 {
+                                    {
+                                        let x = x.const_cast();
+                                        return (x.read()) + (x.read());
+                                    }
+                                },
+                            ),
+                        )
+                    }))
                 );
                 P_1(LvalueRef::bind(__tmp_65.as_pointer()))
-            })
+            }
         };
-        ({ show_3(LvalueRef::bind(v.as_pointer())) });
-        ({ show_3(LvalueRef::bind(o.as_pointer())) });
-        ({ show_3(LvalueRef::bind(w.as_pointer())) });
+        {
+            show_3(LvalueRef::bind(v.as_pointer()))
+        };
+        {
+            show_3(LvalueRef::bind(o.as_pointer()))
+        };
+        {
+            show_3(LvalueRef::bind(w.as_pointer()))
+        };
     }
     {
-        object!(v, (CxxVector<i32>), |v| CxxVector::construct(
-            (v.clone()),
+        object!(v, CxxVector<i32>, |v| CxxVector::construct(
+            v.clone(),
             (((values).clone()).bind_lvalue_const(),)
         ));
-        object!(o, (CxxVector<i32>), |o| CxxVector::construct(
-            (o.clone()),
-            (({ (*v.borrow()).size() }),)
+        object!(o, CxxVector<i32>, |o| CxxVector::construct(
+            o.clone(),
+            ({ (*v.borrow()).size() },)
         ));
-        object!(w, (CxxVector<i32>), |w| CxxVector::construct(
-            (w.clone()),
-            ()
-        ));
+        object!(w, CxxVector<i32>, |w| CxxVector::construct(w.clone(), ()));
         {
             temporary!(__tmp_68: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             temporary!(__tmp_69: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -1131,7 +1207,7 @@ pub fn run_20(values: LvalueRef<Const<CxxVector<i32>>>, last: LvalueRef<Const<i3
             {
                 let __v: Value<RandomAccessIterator<i32>> =
                     Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                ({
+                {
                     temporary!(__tmp_68 = Rc::new(RefCell::new((*v.borrow()).begin())));
                     temporary!(__tmp_69 = Rc::new(RefCell::new((*v.borrow()).end())));
                     temporary!(__tmp_70 = Rc::new(RefCell::new((*o.borrow()).begin())));
@@ -1141,26 +1217,29 @@ pub fn run_20(values: LvalueRef<Const<CxxVector<i32>>>, last: LvalueRef<Const<i3
                         ParameterObject::bind(__tmp_69.as_pointer()),
                         ParameterObject::bind(__tmp_70.as_pointer()),
                     )
-                });
+                };
             }
         };
-        ({ show_3(LvalueRef::bind(v.as_pointer())) });
-        ({ show_3(LvalueRef::bind(o.as_pointer())) });
-        ({ show_3(LvalueRef::bind(w.as_pointer())) });
+        {
+            show_3(LvalueRef::bind(v.as_pointer()))
+        };
+        {
+            show_3(LvalueRef::bind(o.as_pointer()))
+        };
+        {
+            show_3(LvalueRef::bind(w.as_pointer()))
+        };
     }
     {
-        object!(v, (CxxVector<i32>), |v| CxxVector::construct(
-            (v.clone()),
+        object!(v, CxxVector<i32>, |v| CxxVector::construct(
+            v.clone(),
             (((values).clone()).bind_lvalue_const(),)
         ));
-        object!(o, (CxxVector<i32>), |o| CxxVector::construct(
-            (o.clone()),
-            (({ (*v.borrow()).size() }),)
+        object!(o, CxxVector<i32>, |o| CxxVector::construct(
+            o.clone(),
+            ({ (*v.borrow()).size() },)
         ));
-        object!(w, (CxxVector<i32>), |w| CxxVector::construct(
-            (w.clone()),
-            ()
-        ));
+        object!(w, CxxVector<i32>, |w| CxxVector::construct(w.clone(), ()));
         {
             temporary!(__tmp_71: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             temporary!(__tmp_72: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -1168,7 +1247,7 @@ pub fn run_20(values: LvalueRef<Const<CxxVector<i32>>>, last: LvalueRef<Const<i3
             {
                 let __v: Value<RandomAccessIterator<i32>> =
                     Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                ({
+                {
                     temporary!(__tmp_71 = Rc::new(RefCell::new((*v.borrow()).begin())));
                     temporary!(__tmp_72 = Rc::new(RefCell::new((*v.borrow()).end())));
                     temporary!(__tmp_73 = Rc::new(RefCell::new((*o.borrow()).begin())));
@@ -1179,26 +1258,29 @@ pub fn run_20(values: LvalueRef<Const<CxxVector<i32>>>, last: LvalueRef<Const<i3
                         ParameterObject::bind(__tmp_73.as_pointer()),
                         <std_plus_void_>::default(),
                     )
-                });
+                };
             }
         };
-        ({ show_3(LvalueRef::bind(v.as_pointer())) });
-        ({ show_3(LvalueRef::bind(o.as_pointer())) });
-        ({ show_3(LvalueRef::bind(w.as_pointer())) });
+        {
+            show_3(LvalueRef::bind(v.as_pointer()))
+        };
+        {
+            show_3(LvalueRef::bind(o.as_pointer()))
+        };
+        {
+            show_3(LvalueRef::bind(w.as_pointer()))
+        };
     }
     {
-        object!(v, (CxxVector<i32>), |v| CxxVector::construct(
-            (v.clone()),
+        object!(v, CxxVector<i32>, |v| CxxVector::construct(
+            v.clone(),
             (((values).clone()).bind_lvalue_const(),)
         ));
-        object!(o, (CxxVector<i32>), |o| CxxVector::construct(
-            (o.clone()),
-            (({ (*v.borrow()).size() }),)
+        object!(o, CxxVector<i32>, |o| CxxVector::construct(
+            o.clone(),
+            ({ (*v.borrow()).size() },)
         ));
-        object!(w, (CxxVector<i32>), |w| CxxVector::construct(
-            (w.clone()),
-            ()
-        ));
+        object!(w, CxxVector<i32>, |w| CxxVector::construct(w.clone(), ()));
         {
             temporary!(__tmp_74: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             temporary!(__tmp_75: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -1206,7 +1288,7 @@ pub fn run_20(values: LvalueRef<Const<CxxVector<i32>>>, last: LvalueRef<Const<i3
             {
                 let __v: Value<RandomAccessIterator<i32>> =
                     Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                ({
+                {
                     temporary!(__tmp_74 = Rc::new(RefCell::new((*v.borrow()).begin())));
                     temporary!(__tmp_75 = Rc::new(RefCell::new((*v.borrow()).end())));
                     temporary!(__tmp_76 = Rc::new(RefCell::new((*o.borrow()).begin())));
@@ -1216,28 +1298,31 @@ pub fn run_20(values: LvalueRef<Const<CxxVector<i32>>>, last: LvalueRef<Const<i3
                         ParameterObject::bind(__tmp_75.as_pointer()),
                         ParameterObject::bind(__tmp_76.as_pointer()),
                         <std_plus_void_>::default(),
-                        (last.read()),
+                        last.read(),
                     )
-                });
+                };
             }
         };
-        ({ show_3(LvalueRef::bind(v.as_pointer())) });
-        ({ show_3(LvalueRef::bind(o.as_pointer())) });
-        ({ show_3(LvalueRef::bind(w.as_pointer())) });
+        {
+            show_3(LvalueRef::bind(v.as_pointer()))
+        };
+        {
+            show_3(LvalueRef::bind(o.as_pointer()))
+        };
+        {
+            show_3(LvalueRef::bind(w.as_pointer()))
+        };
     }
     {
-        object!(v, (CxxVector<i32>), |v| CxxVector::construct(
-            (v.clone()),
+        object!(v, CxxVector<i32>, |v| CxxVector::construct(
+            v.clone(),
             (((values).clone()).bind_lvalue_const(),)
         ));
-        object!(o, (CxxVector<i32>), |o| CxxVector::construct(
-            (o.clone()),
-            (({ (*v.borrow()).size() }),)
+        object!(o, CxxVector<i32>, |o| CxxVector::construct(
+            o.clone(),
+            ({ (*v.borrow()).size() },)
         ));
-        object!(w, (CxxVector<i32>), |w| CxxVector::construct(
-            (w.clone()),
-            ()
-        ));
+        object!(w, CxxVector<i32>, |w| CxxVector::construct(w.clone(), ()));
         {
             temporary!(__tmp_77: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             temporary!(__tmp_78: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -1245,7 +1330,7 @@ pub fn run_20(values: LvalueRef<Const<CxxVector<i32>>>, last: LvalueRef<Const<i3
             {
                 let __v: Value<RandomAccessIterator<i32>> =
                     Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                ({
+                {
                     temporary!(__tmp_77 = Rc::new(RefCell::new((*v.borrow()).begin())));
                     temporary!(__tmp_78 = Rc::new(RefCell::new((*v.borrow()).end())));
                     temporary!(__tmp_79 = Rc::new(RefCell::new((*o.borrow()).begin())));
@@ -1254,28 +1339,31 @@ pub fn run_20(values: LvalueRef<Const<CxxVector<i32>>>, last: LvalueRef<Const<i3
                         ParameterObject::bind(__tmp_77.as_pointer()),
                         ParameterObject::bind(__tmp_78.as_pointer()),
                         ParameterObject::bind(__tmp_79.as_pointer()),
-                        (last.read()),
+                        last.read(),
                     )
-                });
+                };
             }
         };
-        ({ show_3(LvalueRef::bind(v.as_pointer())) });
-        ({ show_3(LvalueRef::bind(o.as_pointer())) });
-        ({ show_3(LvalueRef::bind(w.as_pointer())) });
+        {
+            show_3(LvalueRef::bind(v.as_pointer()))
+        };
+        {
+            show_3(LvalueRef::bind(o.as_pointer()))
+        };
+        {
+            show_3(LvalueRef::bind(w.as_pointer()))
+        };
     }
     {
-        object!(v, (CxxVector<i32>), |v| CxxVector::construct(
-            (v.clone()),
+        object!(v, CxxVector<i32>, |v| CxxVector::construct(
+            v.clone(),
             (((values).clone()).bind_lvalue_const(),)
         ));
-        object!(o, (CxxVector<i32>), |o| CxxVector::construct(
-            (o.clone()),
-            (({ (*v.borrow()).size() }),)
+        object!(o, CxxVector<i32>, |o| CxxVector::construct(
+            o.clone(),
+            ({ (*v.borrow()).size() },)
         ));
-        object!(w, (CxxVector<i32>), |w| CxxVector::construct(
-            (w.clone()),
-            ()
-        ));
+        object!(w, CxxVector<i32>, |w| CxxVector::construct(w.clone(), ()));
         {
             temporary!(__tmp_80: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             temporary!(__tmp_81: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -1283,7 +1371,7 @@ pub fn run_20(values: LvalueRef<Const<CxxVector<i32>>>, last: LvalueRef<Const<i3
             {
                 let __v: Value<RandomAccessIterator<i32>> =
                     Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                ({
+                {
                     temporary!(__tmp_80 = Rc::new(RefCell::new((*v.borrow()).begin())));
                     temporary!(__tmp_81 = Rc::new(RefCell::new((*v.borrow()).end())));
                     temporary!(__tmp_82 = Rc::new(RefCell::new((*o.borrow()).begin())));
@@ -1292,29 +1380,32 @@ pub fn run_20(values: LvalueRef<Const<CxxVector<i32>>>, last: LvalueRef<Const<i3
                         ParameterObject::bind(__tmp_80.as_pointer()),
                         ParameterObject::bind(__tmp_81.as_pointer()),
                         ParameterObject::bind(__tmp_82.as_pointer()),
-                        (last.read()),
+                        last.read(),
                         <std_plus_void_>::default(),
                     )
-                });
+                };
             }
         };
-        ({ show_3(LvalueRef::bind(v.as_pointer())) });
-        ({ show_3(LvalueRef::bind(o.as_pointer())) });
-        ({ show_3(LvalueRef::bind(w.as_pointer())) });
+        {
+            show_3(LvalueRef::bind(v.as_pointer()))
+        };
+        {
+            show_3(LvalueRef::bind(o.as_pointer()))
+        };
+        {
+            show_3(LvalueRef::bind(w.as_pointer()))
+        };
     }
     {
-        object!(v, (CxxVector<i32>), |v| CxxVector::construct(
-            (v.clone()),
+        object!(v, CxxVector<i32>, |v| CxxVector::construct(
+            v.clone(),
             (((values).clone()).bind_lvalue_const(),)
         ));
-        object!(o, (CxxVector<i32>), |o| CxxVector::construct(
-            (o.clone()),
-            (({ (*v.borrow()).size() }),)
+        object!(o, CxxVector<i32>, |o| CxxVector::construct(
+            o.clone(),
+            ({ (*v.borrow()).size() },)
         ));
-        object!(w, (CxxVector<i32>), |w| CxxVector::construct(
-            (w.clone()),
-            ()
-        ));
+        object!(w, CxxVector<i32>, |w| CxxVector::construct(w.clone(), ()));
         {
             temporary!(__tmp_83: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             temporary!(__tmp_84: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -1322,7 +1413,7 @@ pub fn run_20(values: LvalueRef<Const<CxxVector<i32>>>, last: LvalueRef<Const<i3
             {
                 let __v: Value<RandomAccessIterator<i32>> =
                     Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                ({
+                {
                     temporary!(__tmp_83 = Rc::new(RefCell::new((*v.borrow()).begin())));
                     temporary!(__tmp_84 = Rc::new(RefCell::new((*v.borrow()).end())));
                     temporary!(__tmp_85 = Rc::new(RefCell::new((*o.borrow()).begin())));
@@ -1336,31 +1427,34 @@ pub fn run_20(values: LvalueRef<Const<CxxVector<i32>>>, last: LvalueRef<Const<i3
                             |x: LvalueRef<Const<i32>>| -> i32 {
                                 {
                                     let x = x.const_cast();
-                                    return ((x.read()) + (x.read()));
+                                    return (x.read()) + (x.read());
                                 }
                             },
                         ),
                     )
-                });
+                };
             }
         };
-        ({ show_3(LvalueRef::bind(v.as_pointer())) });
-        ({ show_3(LvalueRef::bind(o.as_pointer())) });
-        ({ show_3(LvalueRef::bind(w.as_pointer())) });
+        {
+            show_3(LvalueRef::bind(v.as_pointer()))
+        };
+        {
+            show_3(LvalueRef::bind(o.as_pointer()))
+        };
+        {
+            show_3(LvalueRef::bind(w.as_pointer()))
+        };
     }
     {
-        object!(v, (CxxVector<i32>), |v| CxxVector::construct(
-            (v.clone()),
+        object!(v, CxxVector<i32>, |v| CxxVector::construct(
+            v.clone(),
             (((values).clone()).bind_lvalue_const(),)
         ));
-        object!(o, (CxxVector<i32>), |o| CxxVector::construct(
-            (o.clone()),
-            (({ (*v.borrow()).size() }),)
+        object!(o, CxxVector<i32>, |o| CxxVector::construct(
+            o.clone(),
+            ({ (*v.borrow()).size() },)
         ));
-        object!(w, (CxxVector<i32>), |w| CxxVector::construct(
-            (w.clone()),
-            ()
-        ));
+        object!(w, CxxVector<i32>, |w| CxxVector::construct(w.clone(), ()));
         {
             temporary!(__tmp_86: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             temporary!(__tmp_87: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -1368,7 +1462,7 @@ pub fn run_20(values: LvalueRef<Const<CxxVector<i32>>>, last: LvalueRef<Const<i3
             {
                 let __v: Value<RandomAccessIterator<i32>> =
                     Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                ({
+                {
                     temporary!(__tmp_86 = Rc::new(RefCell::new((*v.borrow()).begin())));
                     temporary!(__tmp_87 = Rc::new(RefCell::new((*v.borrow()).end())));
                     temporary!(__tmp_88 = Rc::new(RefCell::new((*o.borrow()).begin())));
@@ -1382,32 +1476,35 @@ pub fn run_20(values: LvalueRef<Const<CxxVector<i32>>>, last: LvalueRef<Const<i3
                             |x: LvalueRef<Const<i32>>| -> i32 {
                                 {
                                     let x = x.const_cast();
-                                    return ((x.read()) + (x.read()));
+                                    return (x.read()) + (x.read());
                                 }
                             },
                         ),
-                        (last.read()),
+                        last.read(),
                     )
-                });
+                };
             }
         };
-        ({ show_3(LvalueRef::bind(v.as_pointer())) });
-        ({ show_3(LvalueRef::bind(o.as_pointer())) });
-        ({ show_3(LvalueRef::bind(w.as_pointer())) });
+        {
+            show_3(LvalueRef::bind(v.as_pointer()))
+        };
+        {
+            show_3(LvalueRef::bind(o.as_pointer()))
+        };
+        {
+            show_3(LvalueRef::bind(w.as_pointer()))
+        };
     }
     {
-        object!(v, (CxxVector<i32>), |v| CxxVector::construct(
-            (v.clone()),
+        object!(v, CxxVector<i32>, |v| CxxVector::construct(
+            v.clone(),
             (((values).clone()).bind_lvalue_const(),)
         ));
-        object!(o, (CxxVector<i32>), |o| CxxVector::construct(
-            (o.clone()),
-            (({ (*v.borrow()).size() }),)
+        object!(o, CxxVector<i32>, |o| CxxVector::construct(
+            o.clone(),
+            ({ (*v.borrow()).size() },)
         ));
-        object!(w, (CxxVector<i32>), |w| CxxVector::construct(
-            (w.clone()),
-            ()
-        ));
+        object!(w, CxxVector<i32>, |w| CxxVector::construct(w.clone(), ()));
         {
             temporary!(__tmp_89: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             temporary!(__tmp_90: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -1415,7 +1512,7 @@ pub fn run_20(values: LvalueRef<Const<CxxVector<i32>>>, last: LvalueRef<Const<i3
             {
                 let __v: Value<RandomAccessIterator<i32>> =
                     Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                ({
+                {
                     temporary!(__tmp_89 = Rc::new(RefCell::new((*v.borrow()).begin())));
                     temporary!(__tmp_90 = Rc::new(RefCell::new((*v.borrow()).end())));
                     temporary!(__tmp_91 = Rc::new(RefCell::new((*o.borrow()).begin())));
@@ -1424,37 +1521,40 @@ pub fn run_20(values: LvalueRef<Const<CxxVector<i32>>>, last: LvalueRef<Const<i3
                         ParameterObject::bind(__tmp_89.as_pointer()),
                         ParameterObject::bind(__tmp_90.as_pointer()),
                         ParameterObject::bind(__tmp_91.as_pointer()),
-                        (last.read()),
+                        last.read(),
                         <std_plus_void_>::default(),
                         FnPtr::<fn(LvalueRef<Const<i32>>) -> i32>::new(
                             |x: LvalueRef<Const<i32>>| -> i32 {
                                 {
                                     let x = x.const_cast();
-                                    return ((x.read()) + (x.read()));
+                                    return (x.read()) + (x.read());
                                 }
                             },
                         ),
                     )
-                });
+                };
             }
         };
-        ({ show_3(LvalueRef::bind(v.as_pointer())) });
-        ({ show_3(LvalueRef::bind(o.as_pointer())) });
-        ({ show_3(LvalueRef::bind(w.as_pointer())) });
+        {
+            show_3(LvalueRef::bind(v.as_pointer()))
+        };
+        {
+            show_3(LvalueRef::bind(o.as_pointer()))
+        };
+        {
+            show_3(LvalueRef::bind(w.as_pointer()))
+        };
     }
     {
-        object!(v, (CxxVector<i32>), |v| CxxVector::construct(
-            (v.clone()),
+        object!(v, CxxVector<i32>, |v| CxxVector::construct(
+            v.clone(),
             (((values).clone()).bind_lvalue_const(),)
         ));
-        object!(o, (CxxVector<i32>), |o| CxxVector::construct(
-            (o.clone()),
-            (({ (*v.borrow()).size() }),)
+        object!(o, CxxVector<i32>, |o| CxxVector::construct(
+            o.clone(),
+            ({ (*v.borrow()).size() },)
         ));
-        object!(w, (CxxVector<i32>), |w| CxxVector::construct(
-            (w.clone()),
-            ()
-        ));
+        object!(w, CxxVector<i32>, |w| CxxVector::construct(w.clone(), ()));
         {
             temporary!(__tmp_92: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             temporary!(__tmp_93: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -1462,7 +1562,7 @@ pub fn run_20(values: LvalueRef<Const<CxxVector<i32>>>, last: LvalueRef<Const<i3
             {
                 let __v: Value<RandomAccessIterator<i32>> =
                     Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                ({
+                {
                     temporary!(__tmp_92 = Rc::new(RefCell::new((*v.borrow()).begin())));
                     temporary!(__tmp_93 = Rc::new(RefCell::new((*v.borrow()).end())));
                     temporary!(__tmp_94 = Rc::new(RefCell::new((*o.borrow()).begin())));
@@ -1472,26 +1572,29 @@ pub fn run_20(values: LvalueRef<Const<CxxVector<i32>>>, last: LvalueRef<Const<i3
                         ParameterObject::bind(__tmp_93.as_pointer()),
                         ParameterObject::bind(__tmp_94.as_pointer()),
                     )
-                });
+                };
             }
         };
-        ({ show_3(LvalueRef::bind(v.as_pointer())) });
-        ({ show_3(LvalueRef::bind(o.as_pointer())) });
-        ({ show_3(LvalueRef::bind(w.as_pointer())) });
+        {
+            show_3(LvalueRef::bind(v.as_pointer()))
+        };
+        {
+            show_3(LvalueRef::bind(o.as_pointer()))
+        };
+        {
+            show_3(LvalueRef::bind(w.as_pointer()))
+        };
     }
     {
-        object!(v, (CxxVector<i32>), |v| CxxVector::construct(
-            (v.clone()),
+        object!(v, CxxVector<i32>, |v| CxxVector::construct(
+            v.clone(),
             (((values).clone()).bind_lvalue_const(),)
         ));
-        object!(o, (CxxVector<i32>), |o| CxxVector::construct(
-            (o.clone()),
-            (({ (*v.borrow()).size() }),)
+        object!(o, CxxVector<i32>, |o| CxxVector::construct(
+            o.clone(),
+            ({ (*v.borrow()).size() },)
         ));
-        object!(w, (CxxVector<i32>), |w| CxxVector::construct(
-            (w.clone()),
-            ()
-        ));
+        object!(w, CxxVector<i32>, |w| CxxVector::construct(w.clone(), ()));
         {
             temporary!(__tmp_95: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             temporary!(__tmp_96: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -1499,7 +1602,7 @@ pub fn run_20(values: LvalueRef<Const<CxxVector<i32>>>, last: LvalueRef<Const<i3
             {
                 let __v: Value<RandomAccessIterator<i32>> =
                     Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                ({
+                {
                     temporary!(__tmp_95 = Rc::new(RefCell::new((*v.borrow()).begin())));
                     temporary!(__tmp_96 = Rc::new(RefCell::new((*v.borrow()).end())));
                     temporary!(__tmp_97 = Rc::new(RefCell::new((*o.borrow()).begin())));
@@ -1513,31 +1616,34 @@ pub fn run_20(values: LvalueRef<Const<CxxVector<i32>>>, last: LvalueRef<Const<i3
                                 {
                                     let a = a.const_cast();
                                     let b = b.const_cast();
-                                    return ({ (b.read()) } + { (a.read()) });
+                                    return { b.read() } + { a.read() };
                                 }
                             },
                         ),
                     )
-                });
+                };
             }
         };
-        ({ show_3(LvalueRef::bind(v.as_pointer())) });
-        ({ show_3(LvalueRef::bind(o.as_pointer())) });
-        ({ show_3(LvalueRef::bind(w.as_pointer())) });
+        {
+            show_3(LvalueRef::bind(v.as_pointer()))
+        };
+        {
+            show_3(LvalueRef::bind(o.as_pointer()))
+        };
+        {
+            show_3(LvalueRef::bind(w.as_pointer()))
+        };
     }
     {
-        object!(v, (CxxVector<i32>), |v| CxxVector::construct(
-            (v.clone()),
+        object!(v, CxxVector<i32>, |v| CxxVector::construct(
+            v.clone(),
             (((values).clone()).bind_lvalue_const(),)
         ));
-        object!(o, (CxxVector<i32>), |o| CxxVector::construct(
-            (o.clone()),
-            (({ (*v.borrow()).size() }),)
+        object!(o, CxxVector<i32>, |o| CxxVector::construct(
+            o.clone(),
+            ({ (*v.borrow()).size() },)
         ));
-        object!(w, (CxxVector<i32>), |w| CxxVector::construct(
-            (w.clone()),
-            ()
-        ));
+        object!(w, CxxVector<i32>, |w| CxxVector::construct(w.clone(), ()));
         {
             temporary!(__tmp_98: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             temporary!(__tmp_99: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -1545,7 +1651,7 @@ pub fn run_20(values: LvalueRef<Const<CxxVector<i32>>>, last: LvalueRef<Const<i3
             {
                 let __v: Value<RandomAccessIterator<i32>> =
                     Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                ({
+                {
                     temporary!(__tmp_98 = Rc::new(RefCell::new((*v.borrow()).begin())));
                     temporary!(__tmp_99 = Rc::new(RefCell::new((*v.borrow()).end())));
                     temporary!(__tmp_100 = Rc::new(RefCell::new((*o.borrow()).begin())));
@@ -1556,12 +1662,18 @@ pub fn run_20(values: LvalueRef<Const<CxxVector<i32>>>, last: LvalueRef<Const<i3
                         ParameterObject::bind(__tmp_100.as_pointer()),
                         <std_plus_void_>::default(),
                     )
-                });
+                };
             }
         };
-        ({ show_3(LvalueRef::bind(v.as_pointer())) });
-        ({ show_3(LvalueRef::bind(o.as_pointer())) });
-        ({ show_3(LvalueRef::bind(w.as_pointer())) });
+        {
+            show_3(LvalueRef::bind(v.as_pointer()))
+        };
+        {
+            show_3(LvalueRef::bind(o.as_pointer()))
+        };
+        {
+            show_3(LvalueRef::bind(w.as_pointer()))
+        };
     }
 }
 pub fn main() {
@@ -1573,13 +1685,13 @@ fn main_0() -> i32 {
         temporary!(__tmp_102: Value<Box<[ Vec<i8> ]> > = Rc::new(RefCell::new((0..6).map(|_| ZeroInitialization::zero_init()).collect())));
         temporary!(__tmp_101: Value<CxxVector<Vec<i8>> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_103: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        ({
+        {
             temporary!(
                 __tmp_101,
                 CxxVector::construct(
-                    (__tmp_101.as_pointer()),
+                    __tmp_101.as_pointer(),
                     (((Rc::new(RefCell::new(CxxInitializerList::new(
-                        (temporary!(
+                        temporary!(
                             __tmp_102 = Rc::new(RefCell::new(Box::<[_]>::from([
                                 {
                                     let mut __bytes =
@@ -1619,7 +1731,7 @@ fn main_0() -> i32 {
                                 },
                             ])))
                         )
-                        .decay()),
+                        .decay(),
                         6
                     ))))
                     .as_pointer())
@@ -1637,18 +1749,18 @@ fn main_0() -> i32 {
                 LvalueRef::bind(__tmp_101.as_pointer()),
                 LvalueRef::bind(__tmp_103.as_pointer()),
             )
-        })
+        }
     };
     {
         temporary!(__tmp_104: Value<CxxVector<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_105: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        ({
+        {
             temporary!(
                 __tmp_104,
                 CxxVector::construct(
-                    (__tmp_104.as_pointer()),
+                    __tmp_104.as_pointer(),
                     (((Rc::new(RefCell::new(CxxInitializerList::new(
-                        ((Rc::new(RefCell::new(Box::<[_]>::from([4, 2, 2, 1, 5, 3,])))).decay()),
+                        (Rc::new(RefCell::new(Box::<[_]>::from([4, 2, 2, 1, 5, 3,])))).decay(),
                         6
                     ))))
                     .as_pointer())
@@ -1660,7 +1772,7 @@ fn main_0() -> i32 {
                 LvalueRef::bind(__tmp_104.as_pointer()),
                 LvalueRef::bind(__tmp_105.as_pointer()),
             )
-        })
+        }
     };
     0
 }
@@ -1683,7 +1795,7 @@ pub fn reduce_5(
                 {
                     (*sum.borrow_mut()) = (temporary!(
                         __tmp_106 = Rc::new(RefCell::new({
-                            let mut __s = ({ (*sum.borrow_mut()).take_chars() });
+                            let mut __s = { (*sum.borrow_mut()).take_chars() };
                             __s.append_chars(
                                 (*(Indirection::indirection(
                                     ((first).clone()).bind_lvalue_const(),
@@ -1717,10 +1829,10 @@ pub fn reduce_21(
         ((last).clone()).bind_lvalue_const(),
     ) {
         'for_body: {
-            sum = (sum
+            sum = sum
                 + ((Indirection::indirection(((first).clone()).bind_lvalue_const()))
                     .as_pointer()
-                    .read()));
+                    .read());
         }
         PrefixIncrement::prefix_increment(((first).clone()).bind_lvalue()).as_pointer();
     }
@@ -1769,7 +1881,7 @@ pub fn reduce_22(
         ((last).clone()).bind_lvalue_const(),
     ) {
         'for_body: {
-            let __rhs = ({
+            let __rhs = {
                 std_plus_void_::operator_call_1_int_int_ref(
                     LvalueRef::bind(op.as_pointer()),
                     RvalueRef::bind(init.as_pointer()),
@@ -1778,12 +1890,12 @@ pub fn reduce_22(
                             .as_pointer(),
                     ),
                 )
-            });
+            };
             (*init.borrow_mut()) = __rhs;
         }
         PrefixIncrement::prefix_increment(((first).clone()).bind_lvalue()).as_pointer();
     }
-    return (*init.borrow());
+    return *init.borrow();
 }
 pub fn transform_reduce_7(
     first1: ParameterObject<RandomAccessIterator<Vec<i8>>>,
@@ -1806,27 +1918,25 @@ pub fn transform_reduce_7(
         'for_body: {
             {
                 temporary!(__tmp_108: Value<bool > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-                let __rhs = ({
+                let __rhs = {
                     temporary!(
-                        __tmp_108 = Rc::new(RefCell::new(
-                            ({
-                                std_equal_to_void_ :: operator_call_1_class_std_basic_string_char__ref_class_std_basic_string_char__ref ( LvalueRef::bind(op2 .as_pointer() ) , LvalueRef ::bind ( (Indirection::indirection(((first1 ).clone()).bind_lvalue_const())).as_pointer() ) , LvalueRef ::bind ( (Indirection::indirection(((first2 ).clone()).bind_lvalue_const())).as_pointer() ) , )
-                            })
-                        ))
+                        __tmp_108 = Rc::new(RefCell::new({
+                            std_equal_to_void_ :: operator_call_1_class_std_basic_string_char__ref_class_std_basic_string_char__ref ( LvalueRef::bind(op2 .as_pointer() ) , LvalueRef ::bind ( (Indirection::indirection(((first1 ).clone()).bind_lvalue_const())).as_pointer() ) , LvalueRef ::bind ( (Indirection::indirection(((first2 ).clone()).bind_lvalue_const())).as_pointer() ) , )
+                        }))
                     );
                     std_plus_void_::operator_call_1_int__Bool(
                         LvalueRef::bind(op1.as_pointer()),
                         RvalueRef::bind(init.as_pointer()),
                         RvalueRef::bind(__tmp_108.as_pointer()),
                     )
-                });
+                };
                 (*init.borrow_mut()) = __rhs
             };
             PrefixIncrement::prefix_increment(((first2).clone()).bind_lvalue()).as_pointer();
         }
         PrefixIncrement::prefix_increment(((first1).clone()).bind_lvalue()).as_pointer();
     }
-    return (*init.borrow());
+    return *init.borrow();
 }
 pub fn transform_reduce_23(
     first1: ParameterObject<RandomAccessIterator<i32>>,
@@ -1849,41 +1959,39 @@ pub fn transform_reduce_23(
         'for_body: {
             {
                 temporary!(__tmp_109: Value<bool > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-                let __rhs = ({
+                let __rhs = {
                     temporary!(
-                        __tmp_109 = Rc::new(RefCell::new(
-                            ({
-                                std_equal_to_void_::operator_call_1_int_ref_int_ref(
-                                    LvalueRef::bind(op2.as_pointer()),
-                                    LvalueRef::bind(
-                                        (Indirection::indirection(
-                                            ((first1).clone()).bind_lvalue_const(),
-                                        ))
-                                        .as_pointer(),
-                                    ),
-                                    LvalueRef::bind(
-                                        (Indirection::indirection(
-                                            ((first2).clone()).bind_lvalue_const(),
-                                        ))
-                                        .as_pointer(),
-                                    ),
-                                )
-                            })
-                        ))
+                        __tmp_109 = Rc::new(RefCell::new({
+                            std_equal_to_void_::operator_call_1_int_ref_int_ref(
+                                LvalueRef::bind(op2.as_pointer()),
+                                LvalueRef::bind(
+                                    (Indirection::indirection(
+                                        ((first1).clone()).bind_lvalue_const(),
+                                    ))
+                                    .as_pointer(),
+                                ),
+                                LvalueRef::bind(
+                                    (Indirection::indirection(
+                                        ((first2).clone()).bind_lvalue_const(),
+                                    ))
+                                    .as_pointer(),
+                                ),
+                            )
+                        }))
                     );
                     std_plus_void_::operator_call_1_int__Bool(
                         LvalueRef::bind(op1.as_pointer()),
                         RvalueRef::bind(init.as_pointer()),
                         RvalueRef::bind(__tmp_109.as_pointer()),
                     )
-                });
+                };
                 (*init.borrow_mut()) = __rhs
             };
             PrefixIncrement::prefix_increment(((first2).clone()).bind_lvalue()).as_pointer();
         }
         PrefixIncrement::prefix_increment(((first1).clone()).bind_lvalue()).as_pointer();
     }
-    return (*init.borrow());
+    return *init.borrow();
 }
 pub fn transform_reduce_8(
     __return: Ptr<Vec<i8>>,
@@ -1907,7 +2015,7 @@ pub fn transform_reduce_8(
                 temporary!(__tmp_111: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                 temporary!(__tmp_110: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                 {
-                    init .write( (temporary!(__tmp_110, ( { temporary!(__tmp_111, ( { (*op2.borrow()) .call ( __tmp_111.as_pointer() , LvalueRef ::bind ( (Indirection::indirection(((first ).clone()).bind_lvalue_const())).as_pointer() ) , ) } ) ); std_plus_void_ :: operator_call_1_class_std_basic_string_char__class_std_basic_string_char_ ( LvalueRef::bind(op1 .as_pointer() ) , __tmp_110.as_pointer() , RvalueRef ::bind ( (init ).clone() ) , RvalueRef ::bind ( __tmp_111.as_pointer() ) , ) } ) ) ).with_mut(|__v: &mut Vec<i8>| __v.take_chars()) ) ;
+                    init .write( (temporary!(__tmp_110,   { temporary!(__tmp_111,   { (*op2.borrow()) .call ( __tmp_111.as_pointer() , LvalueRef ::bind ( (Indirection::indirection(((first ).clone()).bind_lvalue_const())).as_pointer() ) , ) }   ); std_plus_void_ :: operator_call_1_class_std_basic_string_char__class_std_basic_string_char_ ( LvalueRef::bind(op1 .as_pointer() ) , __tmp_110.as_pointer() , RvalueRef ::bind ( (init ).clone() ) , RvalueRef ::bind ( __tmp_111.as_pointer() ) , ) }   ) ).with_mut(|__v: &mut Vec<i8>| __v.take_chars()) ) ;
                 }
             };
         }
@@ -1935,31 +2043,27 @@ pub fn transform_reduce_24(
         'for_body: {
             {
                 temporary!(__tmp_112: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-                let __rhs = ({
+                let __rhs = {
                     temporary!(
-                        __tmp_112 = Rc::new(RefCell::new(
-                            ({
-                                (*op2.borrow()).call(LvalueRef::bind(
-                                    (Indirection::indirection(
-                                        ((first).clone()).bind_lvalue_const(),
-                                    ))
+                        __tmp_112 = Rc::new(RefCell::new({
+                            (*op2.borrow()).call(LvalueRef::bind(
+                                (Indirection::indirection(((first).clone()).bind_lvalue_const()))
                                     .as_pointer(),
-                                ))
-                            })
-                        ))
+                            ))
+                        }))
                     );
                     std_plus_void_::operator_call_1_int_int(
                         LvalueRef::bind(op1.as_pointer()),
                         RvalueRef::bind(init.as_pointer()),
                         RvalueRef::bind(__tmp_112.as_pointer()),
                     )
-                });
+                };
                 (*init.borrow_mut()) = __rhs
             };
         }
         PrefixIncrement::prefix_increment(((first).clone()).bind_lvalue()).as_pointer();
     }
-    return (*init.borrow());
+    return *init.borrow();
 }
 pub fn transform_exclusive_scan_16(
     __return: Ptr<RandomAccessIterator<Vec<i8>>>,
@@ -1987,7 +2091,7 @@ pub fn transform_exclusive_scan_16(
                 temporary!(__tmp_114: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                 temporary!(__tmp_113: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                 {
-                    init .write( (temporary!(__tmp_113, ( { temporary!(__tmp_114, ( { (*op2.borrow()) .call ( __tmp_114.as_pointer() , LvalueRef ::bind ( (Indirection::indirection(((first ).clone()).bind_lvalue_const())).as_pointer() ) , ) } ) ); std_plus_void_ :: operator_call_1_class_std_basic_string_char__class_std_basic_string_char_ ( LvalueRef::bind(op1 .as_pointer() ) , __tmp_113.as_pointer() , RvalueRef ::bind ( (init ).clone() ) , RvalueRef ::bind ( __tmp_114.as_pointer() ) , ) } ) ) ).with_mut(|__v: &mut Vec<i8>| __v.take_chars()) ) ;
+                    init .write( (temporary!(__tmp_113,   { temporary!(__tmp_114,   { (*op2.borrow()) .call ( __tmp_114.as_pointer() , LvalueRef ::bind ( (Indirection::indirection(((first ).clone()).bind_lvalue_const())).as_pointer() ) , ) }   ); std_plus_void_ :: operator_call_1_class_std_basic_string_char__class_std_basic_string_char_ ( LvalueRef::bind(op1 .as_pointer() ) , __tmp_113.as_pointer() , RvalueRef ::bind ( (init ).clone() ) , RvalueRef ::bind ( __tmp_114.as_pointer() ) , ) }   ) ).with_mut(|__v: &mut Vec<i8>| __v.take_chars()) ) ;
                 }
             };
             match ((Indirection::indirection(((out).clone()).bind_lvalue_const())).as_pointer(),) {
@@ -1999,7 +2103,7 @@ pub fn transform_exclusive_scan_16(
         }
         PrefixIncrement::prefix_increment(((first).clone()).bind_lvalue()).as_pointer();
     }
-    Constructor::construct((__return.clone()), (((out).clone()).bind_rvalue(),));
+    Constructor::construct(__return.clone(), (((out).clone()).bind_rvalue(),));
     return;
 }
 pub fn transform_exclusive_scan_32(
@@ -2022,28 +2126,24 @@ pub fn transform_exclusive_scan_32(
         ((last).clone()).bind_lvalue_const(),
     ) {
         'for_body: {
-            let mut sum: i32 = (*init.borrow());
+            let mut sum: i32 = *init.borrow();
             {
                 temporary!(__tmp_116: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-                let __rhs = ({
+                let __rhs = {
                     temporary!(
-                        __tmp_116 = Rc::new(RefCell::new(
-                            ({
-                                (*op2.borrow()).call(LvalueRef::bind(
-                                    (Indirection::indirection(
-                                        ((first).clone()).bind_lvalue_const(),
-                                    ))
+                        __tmp_116 = Rc::new(RefCell::new({
+                            (*op2.borrow()).call(LvalueRef::bind(
+                                (Indirection::indirection(((first).clone()).bind_lvalue_const()))
                                     .as_pointer(),
-                                ))
-                            })
-                        ))
+                            ))
+                        }))
                     );
                     std_plus_void_::operator_call_1_int_int(
                         LvalueRef::bind(op1.as_pointer()),
                         RvalueRef::bind(init.as_pointer()),
                         RvalueRef::bind(__tmp_116.as_pointer()),
                     )
-                });
+                };
                 (*init.borrow_mut()) = __rhs
             };
             (Indirection::indirection(((out).clone()).bind_lvalue_const()))
@@ -2053,7 +2153,7 @@ pub fn transform_exclusive_scan_32(
         }
         PrefixIncrement::prefix_increment(((first).clone()).bind_lvalue()).as_pointer();
     }
-    Constructor::construct((__return.clone()), (((out).clone()).bind_rvalue(),));
+    Constructor::construct(__return.clone(), (((out).clone()).bind_rvalue(),));
     return;
 }
 pub fn transform_inclusive_scan_15(
@@ -2080,19 +2180,19 @@ pub fn transform_inclusive_scan_15(
                 temporary!(__tmp_118: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                 temporary!(__tmp_117: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                 {
-                    init .write( (temporary!(__tmp_117, ( { temporary!(__tmp_118, ( { (*op2.borrow()) .call ( __tmp_118.as_pointer() , LvalueRef ::bind ( (Indirection::indirection(((first ).clone()).bind_lvalue_const())).as_pointer() ) , ) } ) ); std_plus_void_ :: operator_call_1_class_std_basic_string_char__class_std_basic_string_char_ ( LvalueRef::bind(op1 .as_pointer() ) , __tmp_117.as_pointer() , RvalueRef ::bind ( (init ).clone() ) , RvalueRef ::bind ( __tmp_118.as_pointer() ) , ) } ) ) ).with_mut(|__v: &mut Vec<i8>| __v.take_chars()) ) ;
+                    init .write( (temporary!(__tmp_117,   { temporary!(__tmp_118,   { (*op2.borrow()) .call ( __tmp_118.as_pointer() , LvalueRef ::bind ( (Indirection::indirection(((first ).clone()).bind_lvalue_const())).as_pointer() ) , ) }   ); std_plus_void_ :: operator_call_1_class_std_basic_string_char__class_std_basic_string_char_ ( LvalueRef::bind(op1 .as_pointer() ) , __tmp_117.as_pointer() , RvalueRef ::bind ( (init ).clone() ) , RvalueRef ::bind ( __tmp_118.as_pointer() ) , ) }   ) ).with_mut(|__v: &mut Vec<i8>| __v.take_chars()) ) ;
                 }
             };
             match ((Indirection::indirection(((out).clone()).bind_lvalue_const())).as_pointer(),) {
                 (__tmp_119,) => {
-                    __tmp_119.write(({ (*init.upgrade().deref()).clone() }));
+                    __tmp_119.write({ (*init.upgrade().deref()).clone() });
                 }
             };
             PrefixIncrement::prefix_increment(((out).clone()).bind_lvalue()).as_pointer();
         }
         PrefixIncrement::prefix_increment(((first).clone()).bind_lvalue()).as_pointer();
     }
-    Constructor::construct((__return.clone()), (((out).clone()).bind_rvalue(),));
+    Constructor::construct(__return.clone(), (((out).clone()).bind_rvalue(),));
     return;
 }
 pub fn transform_inclusive_scan_31(
@@ -2117,35 +2217,31 @@ pub fn transform_inclusive_scan_31(
         'for_body: {
             {
                 temporary!(__tmp_120: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-                let __rhs = ({
+                let __rhs = {
                     temporary!(
-                        __tmp_120 = Rc::new(RefCell::new(
-                            ({
-                                (*op2.borrow()).call(LvalueRef::bind(
-                                    (Indirection::indirection(
-                                        ((first).clone()).bind_lvalue_const(),
-                                    ))
+                        __tmp_120 = Rc::new(RefCell::new({
+                            (*op2.borrow()).call(LvalueRef::bind(
+                                (Indirection::indirection(((first).clone()).bind_lvalue_const()))
                                     .as_pointer(),
-                                ))
-                            })
-                        ))
+                            ))
+                        }))
                     );
                     std_plus_void_::operator_call_1_int_int(
                         LvalueRef::bind(op1.as_pointer()),
                         RvalueRef::bind(init.as_pointer()),
                         RvalueRef::bind(__tmp_120.as_pointer()),
                     )
-                });
+                };
                 (*init.borrow_mut()) = __rhs
             };
             (Indirection::indirection(((out).clone()).bind_lvalue_const()))
                 .as_pointer()
-                .write({ (*init.borrow()) });
+                .write({ *init.borrow() });
             PrefixIncrement::prefix_increment(((out).clone()).bind_lvalue()).as_pointer();
         }
         PrefixIncrement::prefix_increment(((first).clone()).bind_lvalue()).as_pointer();
     }
-    Constructor::construct((__return.clone()), (((out).clone()).bind_rvalue(),));
+    Constructor::construct(__return.clone(), (((out).clone()).bind_rvalue(),));
     return;
 }
 pub fn transform_inclusive_scan_14(
@@ -2165,10 +2261,10 @@ pub fn transform_inclusive_scan_14(
         ((first).clone()).bind_lvalue_const(),
         ((last).clone()).bind_lvalue_const(),
     ) {
-        Constructor::construct((__return.clone()), (((out).clone()).bind_rvalue(),));
+        Constructor::construct(__return.clone(), (((out).clone()).bind_rvalue(),));
         return;
     }
-    object!(sum, (Vec<i8>), |sum| ({
+    object!(sum, Vec<i8>, |sum| ({
         (*op2.borrow()).call(
             sum.clone(),
             LvalueRef::bind(
@@ -2178,7 +2274,7 @@ pub fn transform_inclusive_scan_14(
     }));
     match ((Indirection::indirection(((out).clone()).bind_lvalue_const())).as_pointer(),) {
         (__tmp_121,) => {
-            __tmp_121.write(({ (*sum.borrow()).clone() }));
+            __tmp_121.write({ (*sum.borrow()).clone() });
         }
     };
     PrefixIncrement::prefix_increment(((out).clone()).bind_lvalue()).as_pointer();
@@ -2192,19 +2288,19 @@ pub fn transform_inclusive_scan_14(
                 temporary!(__tmp_123: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                 temporary!(__tmp_122: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                 {
-                    (*sum.borrow_mut()) = (temporary!(__tmp_122, ( { temporary!(__tmp_123, ( { (*op2.borrow()) .call ( __tmp_123.as_pointer() , LvalueRef ::bind ( (Indirection::indirection(((first ).clone()).bind_lvalue_const())).as_pointer() ) , ) } ) ); std_plus_void_ :: operator_call_1_class_std_basic_string_char__class_std_basic_string_char_ ( LvalueRef::bind(op1 .as_pointer() ) , __tmp_122.as_pointer() , RvalueRef ::bind ( sum .as_pointer() ) , RvalueRef ::bind ( __tmp_123.as_pointer() ) , ) } ) ) ).with_mut(|__v: &mut Vec<i8>| __v.take_chars()) ;
+                    (*sum.borrow_mut()) = (temporary!(__tmp_122,   { temporary!(__tmp_123,   { (*op2.borrow()) .call ( __tmp_123.as_pointer() , LvalueRef ::bind ( (Indirection::indirection(((first ).clone()).bind_lvalue_const())).as_pointer() ) , ) }   ); std_plus_void_ :: operator_call_1_class_std_basic_string_char__class_std_basic_string_char_ ( LvalueRef::bind(op1 .as_pointer() ) , __tmp_122.as_pointer() , RvalueRef ::bind ( sum .as_pointer() ) , RvalueRef ::bind ( __tmp_123.as_pointer() ) , ) }   ) ).with_mut(|__v: &mut Vec<i8>| __v.take_chars()) ;
                 }
             };
             match ((Indirection::indirection(((out).clone()).bind_lvalue_const())).as_pointer(),) {
                 (__tmp_124,) => {
-                    __tmp_124.write(({ (*sum.borrow()).clone() }));
+                    __tmp_124.write({ (*sum.borrow()).clone() });
                 }
             };
             PrefixIncrement::prefix_increment(((out).clone()).bind_lvalue()).as_pointer();
         }
         PrefixIncrement::prefix_increment(((first).clone()).bind_lvalue()).as_pointer();
     }
-    Constructor::construct((__return.clone()), (((out).clone()).bind_rvalue(),));
+    Constructor::construct(__return.clone(), (((out).clone()).bind_rvalue(),));
     return;
 }
 pub fn transform_inclusive_scan_30(
@@ -2224,19 +2320,17 @@ pub fn transform_inclusive_scan_30(
         ((first).clone()).bind_lvalue_const(),
         ((last).clone()).bind_lvalue_const(),
     ) {
-        Constructor::construct((__return.clone()), (((out).clone()).bind_rvalue(),));
+        Constructor::construct(__return.clone(), (((out).clone()).bind_rvalue(),));
         return;
     }
-    let sum: Value<i32> = Rc::new(RefCell::new(
-        ({
-            (*op2.borrow()).call(LvalueRef::bind(
-                (Indirection::indirection(((first).clone()).bind_lvalue_const())).as_pointer(),
-            ))
-        }),
-    ));
+    let sum: Value<i32> = Rc::new(RefCell::new({
+        (*op2.borrow()).call(LvalueRef::bind(
+            (Indirection::indirection(((first).clone()).bind_lvalue_const())).as_pointer(),
+        ))
+    }));
     (Indirection::indirection(((out).clone()).bind_lvalue_const()))
         .as_pointer()
-        .write({ (*sum.borrow()) });
+        .write({ *sum.borrow() });
     PrefixIncrement::prefix_increment(((out).clone()).bind_lvalue()).as_pointer();
     PrefixIncrement::prefix_increment(((first).clone()).bind_lvalue()).as_pointer();
     'loop_: while NotEqualComparable::is_not_equal(
@@ -2246,35 +2340,31 @@ pub fn transform_inclusive_scan_30(
         'for_body: {
             {
                 temporary!(__tmp_125: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-                let __rhs = ({
+                let __rhs = {
                     temporary!(
-                        __tmp_125 = Rc::new(RefCell::new(
-                            ({
-                                (*op2.borrow()).call(LvalueRef::bind(
-                                    (Indirection::indirection(
-                                        ((first).clone()).bind_lvalue_const(),
-                                    ))
+                        __tmp_125 = Rc::new(RefCell::new({
+                            (*op2.borrow()).call(LvalueRef::bind(
+                                (Indirection::indirection(((first).clone()).bind_lvalue_const()))
                                     .as_pointer(),
-                                ))
-                            })
-                        ))
+                            ))
+                        }))
                     );
                     std_plus_void_::operator_call_1_int_int(
                         LvalueRef::bind(op1.as_pointer()),
                         RvalueRef::bind(sum.as_pointer()),
                         RvalueRef::bind(__tmp_125.as_pointer()),
                     )
-                });
+                };
                 (*sum.borrow_mut()) = __rhs
             };
             (Indirection::indirection(((out).clone()).bind_lvalue_const()))
                 .as_pointer()
-                .write({ (*sum.borrow()) });
+                .write({ *sum.borrow() });
             PrefixIncrement::prefix_increment(((out).clone()).bind_lvalue()).as_pointer();
         }
         PrefixIncrement::prefix_increment(((first).clone()).bind_lvalue()).as_pointer();
     }
-    Constructor::construct((__return.clone()), (((out).clone()).bind_rvalue(),));
+    Constructor::construct(__return.clone(), (((out).clone()).bind_rvalue(),));
     return;
 }
 pub fn exclusive_scan_13(
@@ -2312,7 +2402,7 @@ pub fn exclusive_scan_13(
         }
         PrefixIncrement::prefix_increment(((first).clone()).bind_lvalue()).as_pointer();
     }
-    Constructor::construct((__return.clone()), (((out).clone()).bind_rvalue(),));
+    Constructor::construct(__return.clone(), (((out).clone()).bind_rvalue(),));
     return;
 }
 pub fn exclusive_scan_29(
@@ -2333,8 +2423,8 @@ pub fn exclusive_scan_29(
         ((last).clone()).bind_lvalue_const(),
     ) {
         'for_body: {
-            let mut sum: i32 = (*init.borrow());
-            let __rhs = ({
+            let mut sum: i32 = *init.borrow();
+            let __rhs = {
                 std_plus_void_::operator_call_1_int_int_ref(
                     LvalueRef::bind(op.as_pointer()),
                     RvalueRef::bind(init.as_pointer()),
@@ -2343,7 +2433,7 @@ pub fn exclusive_scan_29(
                             .as_pointer(),
                     ),
                 )
-            });
+            };
             (*init.borrow_mut()) = __rhs;
             (Indirection::indirection(((out).clone()).bind_lvalue_const()))
                 .as_pointer()
@@ -2352,7 +2442,7 @@ pub fn exclusive_scan_29(
         }
         PrefixIncrement::prefix_increment(((first).clone()).bind_lvalue()).as_pointer();
     }
-    Constructor::construct((__return.clone()), (((out).clone()).bind_rvalue(),));
+    Constructor::construct(__return.clone(), (((out).clone()).bind_rvalue(),));
     return;
 }
 pub fn exclusive_scan_12(
@@ -2379,7 +2469,7 @@ pub fn exclusive_scan_12(
                     init.write(
                         (temporary!(
                             __tmp_128 = Rc::new(RefCell::new({
-                                let mut __s = (init.with_mut(|__v: &mut Vec<i8>| __v.take_chars()));
+                                let mut __s = init.with_mut(|__v: &mut Vec<i8>| __v.take_chars());
                                 __s.append_chars(
                                     (*(Indirection::indirection(
                                         ((first).clone()).bind_lvalue_const(),
@@ -2405,7 +2495,7 @@ pub fn exclusive_scan_12(
         }
         PrefixIncrement::prefix_increment(((first).clone()).bind_lvalue()).as_pointer();
     }
-    Constructor::construct((__return.clone()), (((out).clone()).bind_rvalue(),));
+    Constructor::construct(__return.clone(), (((out).clone()).bind_rvalue(),));
     return;
 }
 pub fn exclusive_scan_28(
@@ -2424,10 +2514,10 @@ pub fn exclusive_scan_28(
     ) {
         'for_body: {
             let mut sum: i32 = init;
-            init = (init
+            init = init
                 + ((Indirection::indirection(((first).clone()).bind_lvalue_const()))
                     .as_pointer()
-                    .read()));
+                    .read());
             (Indirection::indirection(((out).clone()).bind_lvalue_const()))
                 .as_pointer()
                 .write(sum);
@@ -2435,7 +2525,7 @@ pub fn exclusive_scan_28(
         }
         PrefixIncrement::prefix_increment(((first).clone()).bind_lvalue()).as_pointer();
     }
-    Constructor::construct((__return.clone()), (((out).clone()).bind_rvalue(),));
+    Constructor::construct(__return.clone(), (((out).clone()).bind_rvalue(),));
     return;
 }
 pub fn inclusive_scan_11(
@@ -2464,14 +2554,14 @@ pub fn inclusive_scan_11(
             };
             match ((Indirection::indirection(((out).clone()).bind_lvalue_const())).as_pointer(),) {
                 (__tmp_131,) => {
-                    __tmp_131.write(({ (*init.upgrade().deref()).clone() }));
+                    __tmp_131.write({ (*init.upgrade().deref()).clone() });
                 }
             };
             PrefixIncrement::prefix_increment(((out).clone()).bind_lvalue()).as_pointer();
         }
         PrefixIncrement::prefix_increment(((first).clone()).bind_lvalue()).as_pointer();
     }
-    Constructor::construct((__return.clone()), (((out).clone()).bind_rvalue(),));
+    Constructor::construct(__return.clone(), (((out).clone()).bind_rvalue(),));
     return;
 }
 pub fn inclusive_scan_27(
@@ -2492,7 +2582,7 @@ pub fn inclusive_scan_27(
         ((last).clone()).bind_lvalue_const(),
     ) {
         'for_body: {
-            let __rhs = ({
+            let __rhs = {
                 std_plus_void_::operator_call_1_int_int_ref(
                     LvalueRef::bind(op.as_pointer()),
                     RvalueRef::bind(init.as_pointer()),
@@ -2501,16 +2591,16 @@ pub fn inclusive_scan_27(
                             .as_pointer(),
                     ),
                 )
-            });
+            };
             (*init.borrow_mut()) = __rhs;
             (Indirection::indirection(((out).clone()).bind_lvalue_const()))
                 .as_pointer()
-                .write({ (*init.borrow()) });
+                .write({ *init.borrow() });
             PrefixIncrement::prefix_increment(((out).clone()).bind_lvalue()).as_pointer();
         }
         PrefixIncrement::prefix_increment(((first).clone()).bind_lvalue()).as_pointer();
     }
-    Constructor::construct((__return.clone()), (((out).clone()).bind_rvalue(),));
+    Constructor::construct(__return.clone(), (((out).clone()).bind_rvalue(),));
     return;
 }
 pub fn inclusive_scan_10(
@@ -2528,7 +2618,7 @@ pub fn inclusive_scan_10(
         ((first).clone()).bind_lvalue_const(),
         ((last).clone()).bind_lvalue_const(),
     ) {
-        Constructor::construct((__return.clone()), (((out).clone()).bind_rvalue(),));
+        Constructor::construct(__return.clone(), (((out).clone()).bind_rvalue(),));
         return;
     }
     let sum: Value<Vec<i8>> = Rc::new(RefCell::new(
@@ -2541,7 +2631,7 @@ pub fn inclusive_scan_10(
     let _dtor_sum = DestroyGuard::new(&sum);
     match ((Indirection::indirection(((out).clone()).bind_lvalue_const())).as_pointer(),) {
         (__tmp_132,) => {
-            __tmp_132.write(({ (*sum.borrow()).clone() }));
+            __tmp_132.write({ (*sum.borrow()).clone() });
         }
     };
     PrefixIncrement::prefix_increment(((out).clone()).bind_lvalue()).as_pointer();
@@ -2559,14 +2649,14 @@ pub fn inclusive_scan_10(
             };
             match ((Indirection::indirection(((out).clone()).bind_lvalue_const())).as_pointer(),) {
                 (__tmp_134,) => {
-                    __tmp_134.write(({ (*sum.borrow()).clone() }));
+                    __tmp_134.write({ (*sum.borrow()).clone() });
                 }
             };
             PrefixIncrement::prefix_increment(((out).clone()).bind_lvalue()).as_pointer();
         }
         PrefixIncrement::prefix_increment(((first).clone()).bind_lvalue()).as_pointer();
     }
-    Constructor::construct((__return.clone()), (((out).clone()).bind_rvalue(),));
+    Constructor::construct(__return.clone(), (((out).clone()).bind_rvalue(),));
     return;
 }
 pub fn inclusive_scan_26(
@@ -2584,17 +2674,17 @@ pub fn inclusive_scan_26(
         ((first).clone()).bind_lvalue_const(),
         ((last).clone()).bind_lvalue_const(),
     ) {
-        Constructor::construct((__return.clone()), (((out).clone()).bind_rvalue(),));
+        Constructor::construct(__return.clone(), (((out).clone()).bind_rvalue(),));
         return;
     }
     let sum: Value<i32> = Rc::new(RefCell::new(
-        ((Indirection::indirection(((first).clone()).bind_lvalue_const()))
+        (Indirection::indirection(((first).clone()).bind_lvalue_const()))
             .as_pointer()
-            .read()),
+            .read(),
     ));
     (Indirection::indirection(((out).clone()).bind_lvalue_const()))
         .as_pointer()
-        .write({ (*sum.borrow()) });
+        .write({ *sum.borrow() });
     PrefixIncrement::prefix_increment(((out).clone()).bind_lvalue()).as_pointer();
     PrefixIncrement::prefix_increment(((first).clone()).bind_lvalue()).as_pointer();
     'loop_: while NotEqualComparable::is_not_equal(
@@ -2602,7 +2692,7 @@ pub fn inclusive_scan_26(
         ((last).clone()).bind_lvalue_const(),
     ) {
         'for_body: {
-            let __rhs = ({
+            let __rhs = {
                 std_plus_void_::operator_call_1_int_int_ref(
                     LvalueRef::bind(op.as_pointer()),
                     RvalueRef::bind(sum.as_pointer()),
@@ -2611,16 +2701,16 @@ pub fn inclusive_scan_26(
                             .as_pointer(),
                     ),
                 )
-            });
+            };
             (*sum.borrow_mut()) = __rhs;
             (Indirection::indirection(((out).clone()).bind_lvalue_const()))
                 .as_pointer()
-                .write({ (*sum.borrow()) });
+                .write({ *sum.borrow() });
             PrefixIncrement::prefix_increment(((out).clone()).bind_lvalue()).as_pointer();
         }
         PrefixIncrement::prefix_increment(((first).clone()).bind_lvalue()).as_pointer();
     }
-    Constructor::construct((__return.clone()), (((out).clone()).bind_rvalue(),));
+    Constructor::construct(__return.clone(), (((out).clone()).bind_rvalue(),));
     return;
 }
 pub fn inclusive_scan_9(
@@ -2636,7 +2726,7 @@ pub fn inclusive_scan_9(
         ((first).clone()).bind_lvalue_const(),
         ((last).clone()).bind_lvalue_const(),
     ) {
-        Constructor::construct((__return.clone()), (((out).clone()).bind_rvalue(),));
+        Constructor::construct(__return.clone(), (((out).clone()).bind_rvalue(),));
         return;
     }
     let sum: Value<Vec<i8>> = Rc::new(RefCell::new(
@@ -2649,7 +2739,7 @@ pub fn inclusive_scan_9(
     let _dtor_sum = DestroyGuard::new(&sum);
     match ((Indirection::indirection(((out).clone()).bind_lvalue_const())).as_pointer(),) {
         (__tmp_135,) => {
-            __tmp_135.write(({ (*sum.borrow()).clone() }));
+            __tmp_135.write({ (*sum.borrow()).clone() });
         }
     };
     PrefixIncrement::prefix_increment(((out).clone()).bind_lvalue()).as_pointer();
@@ -2664,7 +2754,7 @@ pub fn inclusive_scan_9(
                 {
                     (*sum.borrow_mut()) = (temporary!(
                         __tmp_136 = Rc::new(RefCell::new({
-                            let mut __s = ({ (*sum.borrow_mut()).take_chars() });
+                            let mut __s = { (*sum.borrow_mut()).take_chars() };
                             __s.append_chars(
                                 (*(Indirection::indirection(
                                     ((first).clone()).bind_lvalue_const(),
@@ -2682,14 +2772,14 @@ pub fn inclusive_scan_9(
             };
             match ((Indirection::indirection(((out).clone()).bind_lvalue_const())).as_pointer(),) {
                 (__tmp_137,) => {
-                    __tmp_137.write(({ (*sum.borrow()).clone() }));
+                    __tmp_137.write({ (*sum.borrow()).clone() });
                 }
             };
             PrefixIncrement::prefix_increment(((out).clone()).bind_lvalue()).as_pointer();
         }
         PrefixIncrement::prefix_increment(((first).clone()).bind_lvalue()).as_pointer();
     }
-    Constructor::construct((__return.clone()), (((out).clone()).bind_rvalue(),));
+    Constructor::construct(__return.clone(), (((out).clone()).bind_rvalue(),));
     return;
 }
 pub fn inclusive_scan_25(
@@ -2705,12 +2795,12 @@ pub fn inclusive_scan_25(
         ((first).clone()).bind_lvalue_const(),
         ((last).clone()).bind_lvalue_const(),
     ) {
-        Constructor::construct((__return.clone()), (((out).clone()).bind_rvalue(),));
+        Constructor::construct(__return.clone(), (((out).clone()).bind_rvalue(),));
         return;
     }
-    let mut sum: i32 = ((Indirection::indirection(((first).clone()).bind_lvalue_const()))
+    let mut sum: i32 = (Indirection::indirection(((first).clone()).bind_lvalue_const()))
         .as_pointer()
-        .read());
+        .read();
     (Indirection::indirection(((out).clone()).bind_lvalue_const()))
         .as_pointer()
         .write(sum);
@@ -2721,10 +2811,10 @@ pub fn inclusive_scan_25(
         ((last).clone()).bind_lvalue_const(),
     ) {
         'for_body: {
-            sum = (sum
+            sum = sum
                 + ((Indirection::indirection(((first).clone()).bind_lvalue_const()))
                     .as_pointer()
-                    .read()));
+                    .read());
             (Indirection::indirection(((out).clone()).bind_lvalue_const()))
                 .as_pointer()
                 .write(sum);
@@ -2732,7 +2822,7 @@ pub fn inclusive_scan_25(
         }
         PrefixIncrement::prefix_increment(((first).clone()).bind_lvalue()).as_pointer();
     }
-    Constructor::construct((__return.clone()), (((out).clone()).bind_rvalue(),));
+    Constructor::construct(__return.clone(), (((out).clone()).bind_rvalue(),));
     return;
 }
 pub fn partial_sum_17(
@@ -2748,7 +2838,7 @@ pub fn partial_sum_17(
         ((first).clone()).bind_lvalue_const(),
         ((last).clone()).bind_lvalue_const(),
     ) {
-        Constructor::construct((__return.clone()), (((out).clone()).bind_rvalue(),));
+        Constructor::construct(__return.clone(), (((out).clone()).bind_rvalue(),));
         return;
     }
     let sum: Value<Vec<i8>> = Rc::new(RefCell::new(
@@ -2761,7 +2851,7 @@ pub fn partial_sum_17(
     let _dtor_sum = DestroyGuard::new(&sum);
     match ((Indirection::indirection(((out).clone()).bind_lvalue_const())).as_pointer(),) {
         (__tmp_138,) => {
-            __tmp_138.write(({ (*sum.borrow()).clone() }));
+            __tmp_138.write({ (*sum.borrow()).clone() });
         }
     };
     PrefixIncrement::prefix_increment(((out).clone()).bind_lvalue()).as_pointer();
@@ -2776,7 +2866,7 @@ pub fn partial_sum_17(
                 {
                     (*sum.borrow_mut()) = (temporary!(
                         __tmp_139 = Rc::new(RefCell::new({
-                            let mut __s = ({ (*sum.borrow_mut()).take_chars() });
+                            let mut __s = { (*sum.borrow_mut()).take_chars() };
                             __s.append_chars(
                                 (*(Indirection::indirection(
                                     ((first).clone()).bind_lvalue_const(),
@@ -2794,14 +2884,14 @@ pub fn partial_sum_17(
             };
             match ((Indirection::indirection(((out).clone()).bind_lvalue_const())).as_pointer(),) {
                 (__tmp_140,) => {
-                    __tmp_140.write(({ (*sum.borrow()).clone() }));
+                    __tmp_140.write({ (*sum.borrow()).clone() });
                 }
             };
             PrefixIncrement::prefix_increment(((out).clone()).bind_lvalue()).as_pointer();
         }
         PrefixIncrement::prefix_increment(((first).clone()).bind_lvalue()).as_pointer();
     }
-    Constructor::construct((__return.clone()), (((out).clone()).bind_rvalue(),));
+    Constructor::construct(__return.clone(), (((out).clone()).bind_rvalue(),));
     return;
 }
 pub fn partial_sum_33(
@@ -2817,12 +2907,12 @@ pub fn partial_sum_33(
         ((first).clone()).bind_lvalue_const(),
         ((last).clone()).bind_lvalue_const(),
     ) {
-        Constructor::construct((__return.clone()), (((out).clone()).bind_rvalue(),));
+        Constructor::construct(__return.clone(), (((out).clone()).bind_rvalue(),));
         return;
     }
-    let mut sum: i32 = ((Indirection::indirection(((first).clone()).bind_lvalue_const()))
+    let mut sum: i32 = (Indirection::indirection(((first).clone()).bind_lvalue_const()))
         .as_pointer()
-        .read());
+        .read();
     (Indirection::indirection(((out).clone()).bind_lvalue_const()))
         .as_pointer()
         .write(sum);
@@ -2833,10 +2923,10 @@ pub fn partial_sum_33(
         ((last).clone()).bind_lvalue_const(),
     ) {
         'for_body: {
-            sum = (sum
+            sum = sum
                 + ((Indirection::indirection(((first).clone()).bind_lvalue_const()))
                     .as_pointer()
-                    .read()));
+                    .read());
             (Indirection::indirection(((out).clone()).bind_lvalue_const()))
                 .as_pointer()
                 .write(sum);
@@ -2844,7 +2934,7 @@ pub fn partial_sum_33(
         }
         PrefixIncrement::prefix_increment(((first).clone()).bind_lvalue()).as_pointer();
     }
-    Constructor::construct((__return.clone()), (((out).clone()).bind_rvalue(),));
+    Constructor::construct(__return.clone(), (((out).clone()).bind_rvalue(),));
     return;
 }
 pub fn partial_sum_18(
@@ -2863,7 +2953,7 @@ pub fn partial_sum_18(
         ((first).clone()).bind_lvalue_const(),
         ((last).clone()).bind_lvalue_const(),
     ) {
-        Constructor::construct((__return.clone()), (((out).clone()).bind_rvalue(),));
+        Constructor::construct(__return.clone(), (((out).clone()).bind_rvalue(),));
         return;
     }
     let sum: Value<Vec<i8>> = Rc::new(RefCell::new(
@@ -2876,7 +2966,7 @@ pub fn partial_sum_18(
     let _dtor_sum = DestroyGuard::new(&sum);
     match ((Indirection::indirection(((out).clone()).bind_lvalue_const())).as_pointer(),) {
         (__tmp_141,) => {
-            __tmp_141.write(({ (*sum.borrow()).clone() }));
+            __tmp_141.write({ (*sum.borrow()).clone() });
         }
     };
     PrefixIncrement::prefix_increment(((out).clone()).bind_lvalue()).as_pointer();
@@ -2889,34 +2979,29 @@ pub fn partial_sum_18(
             {
                 temporary!(__tmp_142: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                 {
-                    (*sum.borrow_mut()) = (temporary!(
-                        __tmp_142,
-                        ({
-                            (*op.borrow()).call(
-                                __tmp_142.as_pointer(),
-                                LvalueRef::bind(sum.as_pointer()),
-                                LvalueRef::bind(
-                                    (Indirection::indirection(
-                                        ((first).clone()).bind_lvalue_const(),
-                                    ))
+                    (*sum.borrow_mut()) = (temporary!(__tmp_142, {
+                        (*op.borrow()).call(
+                            __tmp_142.as_pointer(),
+                            LvalueRef::bind(sum.as_pointer()),
+                            LvalueRef::bind(
+                                (Indirection::indirection(((first).clone()).bind_lvalue_const()))
                                     .as_pointer(),
-                                ),
-                            )
-                        })
-                    ))
+                            ),
+                        )
+                    }))
                     .with_mut(|__v: &mut Vec<i8>| __v.take_chars());
                 }
             };
             match ((Indirection::indirection(((out).clone()).bind_lvalue_const())).as_pointer(),) {
                 (__tmp_143,) => {
-                    __tmp_143.write(({ (*sum.borrow()).clone() }));
+                    __tmp_143.write({ (*sum.borrow()).clone() });
                 }
             };
             PrefixIncrement::prefix_increment(((out).clone()).bind_lvalue()).as_pointer();
         }
         PrefixIncrement::prefix_increment(((first).clone()).bind_lvalue()).as_pointer();
     }
-    Constructor::construct((__return.clone()), (((out).clone()).bind_rvalue(),));
+    Constructor::construct(__return.clone(), (((out).clone()).bind_rvalue(),));
     return;
 }
 pub fn partial_sum_34(
@@ -2935,17 +3020,17 @@ pub fn partial_sum_34(
         ((first).clone()).bind_lvalue_const(),
         ((last).clone()).bind_lvalue_const(),
     ) {
-        Constructor::construct((__return.clone()), (((out).clone()).bind_rvalue(),));
+        Constructor::construct(__return.clone(), (((out).clone()).bind_rvalue(),));
         return;
     }
     let sum: Value<i32> = Rc::new(RefCell::new(
-        ((Indirection::indirection(((first).clone()).bind_lvalue_const()))
+        (Indirection::indirection(((first).clone()).bind_lvalue_const()))
             .as_pointer()
-            .read()),
+            .read(),
     ));
     (Indirection::indirection(((out).clone()).bind_lvalue_const()))
         .as_pointer()
-        .write({ (*sum.borrow()) });
+        .write({ *sum.borrow() });
     PrefixIncrement::prefix_increment(((out).clone()).bind_lvalue()).as_pointer();
     PrefixIncrement::prefix_increment(((first).clone()).bind_lvalue()).as_pointer();
     'loop_: while NotEqualComparable::is_not_equal(
@@ -2953,7 +3038,7 @@ pub fn partial_sum_34(
         ((last).clone()).bind_lvalue_const(),
     ) {
         'for_body: {
-            let __rhs = ({
+            let __rhs = {
                 (*op.borrow()).call(
                     LvalueRef::bind(sum.as_pointer()),
                     LvalueRef::bind(
@@ -2961,16 +3046,16 @@ pub fn partial_sum_34(
                             .as_pointer(),
                     ),
                 )
-            });
+            };
             (*sum.borrow_mut()) = __rhs;
             (Indirection::indirection(((out).clone()).bind_lvalue_const()))
                 .as_pointer()
-                .write({ (*sum.borrow()) });
+                .write({ *sum.borrow() });
             PrefixIncrement::prefix_increment(((out).clone()).bind_lvalue()).as_pointer();
         }
         PrefixIncrement::prefix_increment(((first).clone()).bind_lvalue()).as_pointer();
     }
-    Constructor::construct((__return.clone()), (((out).clone()).bind_rvalue(),));
+    Constructor::construct(__return.clone(), (((out).clone()).bind_rvalue(),));
     return;
 }
 pub fn adjacent_difference_19(
@@ -2988,7 +3073,7 @@ pub fn adjacent_difference_19(
         ((first).clone()).bind_lvalue_const(),
         ((last).clone()).bind_lvalue_const(),
     ) {
-        Constructor::construct((__return.clone()), (((out).clone()).bind_rvalue(),));
+        Constructor::construct(__return.clone(), (((out).clone()).bind_rvalue(),));
         return;
     }
     let previous: Value<Vec<i8>> = Rc::new(RefCell::new(
@@ -3001,7 +3086,7 @@ pub fn adjacent_difference_19(
     let _dtor_previous = DestroyGuard::new(&previous);
     match ((Indirection::indirection(((out).clone()).bind_lvalue_const())).as_pointer(),) {
         (__tmp_144,) => {
-            __tmp_144.write(({ (*previous.borrow()).clone() }));
+            __tmp_144.write({ (*previous.borrow()).clone() });
         }
     };
     PrefixIncrement::prefix_increment(((out).clone()).bind_lvalue()).as_pointer();
@@ -3031,7 +3116,7 @@ pub fn adjacent_difference_19(
         }
         PrefixIncrement::prefix_increment(((first).clone()).bind_lvalue()).as_pointer();
     }
-    Constructor::construct((__return.clone()), (((out).clone()).bind_rvalue(),));
+    Constructor::construct(__return.clone(), (((out).clone()).bind_rvalue(),));
     return;
 }
 pub fn adjacent_difference_35(
@@ -3049,17 +3134,17 @@ pub fn adjacent_difference_35(
         ((first).clone()).bind_lvalue_const(),
         ((last).clone()).bind_lvalue_const(),
     ) {
-        Constructor::construct((__return.clone()), (((out).clone()).bind_rvalue(),));
+        Constructor::construct(__return.clone(), (((out).clone()).bind_rvalue(),));
         return;
     }
     let previous: Value<i32> = Rc::new(RefCell::new(
-        ((Indirection::indirection(((first).clone()).bind_lvalue_const()))
+        (Indirection::indirection(((first).clone()).bind_lvalue_const()))
             .as_pointer()
-            .read()),
+            .read(),
     ));
     (Indirection::indirection(((out).clone()).bind_lvalue_const()))
         .as_pointer()
-        .write({ (*previous.borrow()) });
+        .write({ *previous.borrow() });
     PrefixIncrement::prefix_increment(((out).clone()).bind_lvalue()).as_pointer();
     PrefixIncrement::prefix_increment(((first).clone()).bind_lvalue()).as_pointer();
     'loop_: while NotEqualComparable::is_not_equal(
@@ -3068,26 +3153,26 @@ pub fn adjacent_difference_35(
     ) {
         'for_body: {
             let value: Value<i32> = Rc::new(RefCell::new(
-                ((Indirection::indirection(((first).clone()).bind_lvalue_const()))
+                (Indirection::indirection(((first).clone()).bind_lvalue_const()))
                     .as_pointer()
-                    .read()),
+                    .read(),
             ));
-            let __rhs = ({
+            let __rhs = {
                 std_plus_void_::operator_call_1_int_ref_int(
                     LvalueRef::bind(op.as_pointer()),
                     LvalueRef::bind(value.as_pointer()),
                     RvalueRef::bind(previous.as_pointer()),
                 )
-            });
+            };
             (Indirection::indirection(((out).clone()).bind_lvalue_const()))
                 .as_pointer()
                 .write(__rhs);
-            (*previous.borrow_mut()) = (*value.borrow());
+            (*previous.borrow_mut()) = *value.borrow();
             PrefixIncrement::prefix_increment(((out).clone()).bind_lvalue()).as_pointer();
         }
         PrefixIncrement::prefix_increment(((first).clone()).bind_lvalue()).as_pointer();
     }
-    Constructor::construct((__return.clone()), (((out).clone()).bind_rvalue(),));
+    Constructor::construct(__return.clone(), (((out).clone()).bind_rvalue(),));
     return;
 }
 pub fn __cpp2rust_init_globals() {}

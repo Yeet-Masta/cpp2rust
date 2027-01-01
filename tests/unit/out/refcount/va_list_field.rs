@@ -15,7 +15,7 @@ pub fn sum_0(n: i32, __args: Box<[VaArg]>) -> i32 {
     let mut total: i32 = 0;
     {
         let mut i: i32 = 0;
-        'loop_: while (i < (*n.borrow())) {
+        'loop_: while i < (*n.borrow()) {
             'for_body: {
                 total += { (*guard.borrow()).ap.clone() }.with_mut(|__v| __v.arg::<i32>());
             }
@@ -59,7 +59,7 @@ pub fn sum_ptr_2(n: i32, __args: Box<[VaArg]>) -> i32 {
     let mut total: i32 = 0;
     {
         let mut i: i32 = 0;
-        'loop_: while (i < (*n.borrow())) {
+        'loop_: while i < (*n.borrow()) {
             'for_body: {
                 total += cursor.ap.with_mut(|__v| __v.arg::<i32>());
             }
@@ -83,8 +83,8 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    assert!((({ sum_0(3, Box::new([(1).into(), (2).into(), (3).into(),])) }) == 6));
-    assert!((({ sum_ptr_2(2, Box::new([(4).into(), (5).into(),])) }) == 9));
+    assert!(({ sum_0(3, Box::new([(1).into(), (2).into(), (3).into(),])) }) == 6);
+    assert!(({ sum_ptr_2(2, Box::new([(4).into(), (5).into(),])) }) == 9);
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

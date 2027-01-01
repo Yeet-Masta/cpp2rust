@@ -36,13 +36,13 @@ pub unsafe fn impl_3(mut _a0: FalseType) -> i32 {
     return 0;
 }
 pub unsafe fn g_4(mut _a0: i32) -> i32 {
-    return (((impl_2(TrueType)) * (10)) + (impl_3(FalseType)));
+    return ((impl_2(TrueType)) * (10)) + (impl_3(FalseType));
 }
 pub unsafe fn g_5(mut _a0: f64) -> i32 {
-    return (((impl_3(FalseType)) * (10)) + (impl_3(FalseType)));
+    return ((impl_3(FalseType)) * (10)) + (impl_3(FalseType));
 }
 pub unsafe fn g_6(mut _a0: *mut i32) -> i32 {
-    return (((impl_3(FalseType)) * (10)) + (impl_2(TrueType)));
+    return ((impl_3(FalseType)) * (10)) + (impl_2(TrueType));
 }
 pub unsafe fn is_null_7(mut p: *mut i32) -> bool {
     return (p).is_null();
@@ -64,69 +64,69 @@ unsafe fn main_0() -> i32 {
     let mut x: i32 = 0;
     libc::printf(
         c"%d %d %d %d\n".as_ptr() as *const libc::c_char,
-        (f_0(std::ptr::null_mut())),
-        (f_1(p)),
-        (f_1((&mut x as *mut i32))),
-        (f_0(std::ptr::null_mut::<::libc::c_void>())),
+        f_0(std::ptr::null_mut()),
+        f_1(p),
+        f_1(&mut x as *mut i32),
+        f_0(std::ptr::null_mut::<::libc::c_void>()),
     );
     libc::printf(
         c"%d %d %d\n".as_ptr() as *const libc::c_char,
-        (((p) == (std::ptr::null_mut())) as i32),
-        (((c).is_null()) as i32),
-        (((std::ptr::null_mut::<::libc::c_void>()) == (std::ptr::null_mut::<::libc::c_void>()))
-            as i32),
+        ((p) == (std::ptr::null_mut())) as i32,
+        ((c).is_null()) as i32,
+        ((std::ptr::null_mut::<::libc::c_void>()) == (std::ptr::null_mut::<::libc::c_void>()))
+            as i32,
     );
     {
         temporary!(__tmp_0: S = ZeroInitialization::zero_init());
         temporary!(__tmp_1: S = ZeroInitialization::zero_init());
         libc::printf(
             c"%d %d\n".as_ptr() as *const libc::c_char,
-            ((*temporary!(
+            (*temporary!(
                 __tmp_0,
                 S::constructor_1(&raw mut __tmp_0, std::ptr::null_mut())
             ))
-            .v),
-            ((*temporary!(__tmp_1, S::constructor_2(&raw mut __tmp_1, p))).v),
+            .v,
+            (*temporary!(__tmp_1, S::constructor_2(&raw mut __tmp_1, p))).v,
         )
     };
     libc::printf(
         c"%d %d %d\n".as_ptr() as *const libc::c_char,
-        (g_4(1)),
-        (g_5(1.5_f64)),
-        (g_6((&mut x as *mut i32))),
+        g_4(1),
+        g_5(1.5_f64),
+        g_6(&mut x as *mut i32),
     );
     libc::printf(
         c"%d %d\n".as_ptr() as *const libc::c_char,
-        (is_null_7(p) as i32),
-        (is_null_8(std::ptr::null_mut()) as i32),
+        is_null_7(p) as i32,
+        is_null_8(std::ptr::null_mut()) as i32,
     );
     let mut five: Tag<()> = Tag::new();
     let mut t: TrueType = TrueType;
     let mut u: TrueType = t;
     libc::printf(
         c"%d %d %d %d\n".as_ptr() as *const libc::c_char,
-        (integral_constant_operator_Call_9(LvalueRef::bind(&five))),
-        (5 as i32),
-        (integral_constant_operator_Call_10(LvalueRef::bind(&t)) as i32),
-        ((integral_constant_convert_11(LvalueRef::bind(&u)) as bool) as i32),
+        integral_constant_operator_Call_9(LvalueRef::bind(&five)),
+        5 as i32,
+        integral_constant_operator_Call_10(LvalueRef::bind(&t)) as i32,
+        (integral_constant_convert_11(LvalueRef::bind(&u)) as bool) as i32,
     );
     libc::printf(
         c"%d\n".as_ptr() as *const libc::c_char,
-        (((::std::mem::size_of::<*mut ::libc::c_void>())
-            == (::std::mem::size_of::<*mut ::libc::c_void>())) as i32),
+        ((::std::mem::size_of::<*mut ::libc::c_void>())
+            == (::std::mem::size_of::<*mut ::libc::c_void>())) as i32,
     );
     0
 }
 pub unsafe fn integral_constant_operator_Call_9(_a0: LvalueRef<Const<Tag<()>>>) -> i32 {
-    let _a0 = (_a0.as_ptr() as *const Tag<()>);
+    let _a0 = _a0.as_ptr() as *const Tag<()>;
     return 5;
 }
 pub unsafe fn integral_constant_operator_Call_10(_a0: LvalueRef<Const<TrueType>>) -> bool {
-    let _a0 = (_a0.as_ptr() as *const TrueType);
+    let _a0 = _a0.as_ptr() as *const TrueType;
     return true;
 }
 pub unsafe fn integral_constant_convert_11(_a0: LvalueRef<Const<TrueType>>) -> bool {
-    let _a0 = (_a0.as_ptr() as *const TrueType);
+    let _a0 = _a0.as_ptr() as *const TrueType;
     return true;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

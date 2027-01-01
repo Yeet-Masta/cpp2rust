@@ -12,16 +12,16 @@ pub unsafe fn for_test_0(n: i32) -> i32 {
     {
         let mut i: i32 = 0;
         let mut j: i32 = 0;
-        'loop_: while ((i) < (n)) {
+        'loop_: while (i) < (n) {
             'for_body: {
                 x += 1;
-                if ((x) == (100)) {
+                if (x) == (100) {
                     break 'loop_;
                 }
                 {
                     let mut k: i32 = 0;
                     let mut w: i32 = 0;
-                    'loop_: while ((w) < (j)) {
+                    'loop_: while (w) < (j) {
                         'for_body: {
                             break 'loop_;
                         }
@@ -34,7 +34,7 @@ pub unsafe fn for_test_0(n: i32) -> i32 {
                         };
                     }
                 }
-                x = ((x) + (1));
+                x = (x) + (1);
             }
             {
                 j = i;
@@ -51,7 +51,7 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    assert!(((for_test_0(200,)) == (400)));
+    assert!((for_test_0(200,)) == (400));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

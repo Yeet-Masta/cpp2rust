@@ -20,27 +20,27 @@ pub fn main() {
 fn main_0() -> i32 {
     let x: Value<i32> = Rc::new(RefCell::new(5));
     let y: Value<i32> = Rc::new(RefCell::new(
-        (({ foo_1(LvalueRef::bind(x.as_pointer())) })
+        ({ foo_1(LvalueRef::bind(x.as_pointer())) })
             .as_pointer()
-            .read()),
+            .read(),
     ));
     let z: Ptr<i32> = ({ foo_1(LvalueRef::bind(x.as_pointer())) }).as_pointer();
     assert!(
-        (({
+        ({
             ({
-                ((({ foo_1(LvalueRef::bind(x.as_pointer())) })
+                (({ foo_1(LvalueRef::bind(x.as_pointer())) })
                     .as_pointer()
                     .read())
                     + (({ foo_1(LvalueRef::bind(y.as_pointer())) })
                         .as_pointer()
-                        .read()))
+                        .read())
             } + {
-                (({ foo_1(LvalueRef::bind((z).clone())) })
+                ({ foo_1(LvalueRef::bind((z).clone())) })
                     .as_pointer()
-                    .read())
+                    .read()
             })
-        } + { ({ bar_0() }) })
-            == 16)
+        } + { { bar_0() } })
+            == 16
     );
     return 0;
 }

@@ -19,12 +19,12 @@ unsafe fn main_0() -> i32 {
     let mut fd: i32 = libc::open(
         path as *const i8,
         (((::libc::O_RDWR) | (::libc::O_CREAT)) | (::libc::O_TRUNC)) as i32,
-        (420),
+        420,
     );
-    assert!(((fd) >= (0)));
-    assert!(((libc::isatty((fd))) == (0)));
-    assert!(((libc::close((fd))) == (0)));
-    assert!(((libc::unlink((path))) == (0)));
+    assert!((fd) >= (0));
+    assert!((libc::isatty(fd)) == (0));
+    assert!((libc::close(fd)) == (0));
+    assert!((libc::unlink(path)) == (0));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

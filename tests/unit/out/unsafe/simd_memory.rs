@@ -14,14 +14,14 @@ pub unsafe fn _mm_load_pd_0(
         <::libcc2rs::Vector<[f64; 2], ::libcc2rs::Align16>>::default();
     {
         let mut __tmp_0 = {
-            ((&mut result as *mut ::libcc2rs::Vector<[f64; 2], ::libcc2rs::Align16>)
-                as *mut ::libc::c_void)
+            (&mut result as *mut ::libcc2rs::Vector<[f64; 2], ::libcc2rs::Align16>)
+                as *mut ::libc::c_void
         };
-        let mut __tmp_1 = { (p as *const ::libc::c_void) };
+        let mut __tmp_1 = { p as *const ::libc::c_void };
         if (::std::mem::size_of::<::libcc2rs::Vector<[f64; 2], ::libcc2rs::Align16>>()) != 0 {
             ::std::ptr::copy_nonoverlapping(
-                (__tmp_1),
-                (__tmp_0),
+                __tmp_1,
+                __tmp_0,
                 (::std::mem::size_of::<::libcc2rs::Vector<[f64; 2], ::libcc2rs::Align16>>()),
             )
         }
@@ -36,14 +36,14 @@ pub unsafe fn _mm_loadu_pd_1(
         <::libcc2rs::Vector<[f64; 2], ::libcc2rs::Align16>>::default();
     {
         let mut __tmp_2 = {
-            ((&mut result as *mut ::libcc2rs::Vector<[f64; 2], ::libcc2rs::Align16>)
-                as *mut ::libc::c_void)
+            (&mut result as *mut ::libcc2rs::Vector<[f64; 2], ::libcc2rs::Align16>)
+                as *mut ::libc::c_void
         };
-        let mut __tmp_3 = { (p as *const ::libc::c_void) };
+        let mut __tmp_3 = { p as *const ::libc::c_void };
         if (::std::mem::size_of::<::libcc2rs::Vector<[f64; 2], ::libcc2rs::Align16>>()) != 0 {
             ::std::ptr::copy_nonoverlapping(
-                (__tmp_3),
-                (__tmp_2),
+                __tmp_3,
+                __tmp_2,
                 (::std::mem::size_of::<::libcc2rs::Vector<[f64; 2], ::libcc2rs::Align16>>()),
             )
         }
@@ -73,14 +73,14 @@ pub unsafe fn _mm_loadh_pd_5(
     mut a: ::libcc2rs::Vector<[f64; 2], ::libcc2rs::Align16>,
     mut p: *const f64,
 ) -> ::libcc2rs::Vector<[f64; 2], ::libcc2rs::Align16> {
-    a.lanes[(1) as usize] = (*p);
+    a.lanes[(1) as usize] = *p;
     return a;
 }
 pub unsafe fn _mm_loadl_pd_6(
     mut a: ::libcc2rs::Vector<[f64; 2], ::libcc2rs::Align16>,
     mut p: *const f64,
 ) -> ::libcc2rs::Vector<[f64; 2], ::libcc2rs::Align16> {
-    a.lanes[(0) as usize] = (*p);
+    a.lanes[(0) as usize] = *p;
     return a;
 }
 pub unsafe fn _mm_store_sd_7(
@@ -106,15 +106,15 @@ pub unsafe fn _mm_store_pd_10(
     mut value: ::libcc2rs::Vector<[f64; 2], ::libcc2rs::Align16>,
 ) {
     {
-        let mut __tmp_4 = { (p as *mut ::libc::c_void) };
+        let mut __tmp_4 = { p as *mut ::libc::c_void };
         let mut __tmp_5 = {
-            ((&mut value as *mut ::libcc2rs::Vector<[f64; 2], ::libcc2rs::Align16>)
-                as *const ::libc::c_void)
+            (&mut value as *mut ::libcc2rs::Vector<[f64; 2], ::libcc2rs::Align16>)
+                as *const ::libc::c_void
         };
         if (::std::mem::size_of::<::libcc2rs::Vector<[f64; 2], ::libcc2rs::Align16>>()) != 0 {
             ::std::ptr::copy_nonoverlapping(
-                (__tmp_5),
-                (__tmp_4),
+                __tmp_5,
+                __tmp_4,
                 (::std::mem::size_of::<::libcc2rs::Vector<[f64; 2], ::libcc2rs::Align16>>()),
             )
         }
@@ -126,15 +126,15 @@ pub unsafe fn _mm_storeu_pd_11(
     mut value: ::libcc2rs::Vector<[f64; 2], ::libcc2rs::Align16>,
 ) {
     {
-        let mut __tmp_6 = { (p as *mut ::libc::c_void) };
+        let mut __tmp_6 = { p as *mut ::libc::c_void };
         let mut __tmp_7 = {
-            ((&mut value as *mut ::libcc2rs::Vector<[f64; 2], ::libcc2rs::Align16>)
-                as *const ::libc::c_void)
+            (&mut value as *mut ::libcc2rs::Vector<[f64; 2], ::libcc2rs::Align16>)
+                as *const ::libc::c_void
         };
         if (::std::mem::size_of::<::libcc2rs::Vector<[f64; 2], ::libcc2rs::Align16>>()) != 0 {
             ::std::ptr::copy_nonoverlapping(
-                (__tmp_7),
-                (__tmp_6),
+                __tmp_7,
+                __tmp_6,
                 (::std::mem::size_of::<::libcc2rs::Vector<[f64; 2], ::libcc2rs::Align16>>()),
             )
         }
@@ -147,7 +147,7 @@ pub unsafe fn _mm_store1_pd_12(
 ) {
     (*p.offset((0) as isize)) = {
         (*p.offset((1) as isize)) = value.lanes[(0) as usize];
-        (*p.offset((1) as isize))
+        *p.offset((1) as isize)
     };
 }
 pub unsafe fn _mm_store_pd1_13(
@@ -156,7 +156,7 @@ pub unsafe fn _mm_store_pd1_13(
 ) {
     (*p.offset((0) as isize)) = {
         (*p.offset((1) as isize)) = value.lanes[(0) as usize];
-        (*p.offset((1) as isize))
+        *p.offset((1) as isize)
     };
 }
 pub unsafe fn _mm_storer_pd_14(
@@ -173,14 +173,14 @@ pub unsafe fn _mm_load_si128_15(
         <::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>>::default();
     {
         let mut __tmp_8 = {
-            ((&mut result as *mut ::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>)
-                as *mut ::libc::c_void)
+            (&mut result as *mut ::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>)
+                as *mut ::libc::c_void
         };
-        let mut __tmp_9 = { (p as *const ::libc::c_void) };
+        let mut __tmp_9 = { p as *const ::libc::c_void };
         if (::std::mem::size_of::<::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>>()) != 0 {
             ::std::ptr::copy_nonoverlapping(
-                (__tmp_9),
-                (__tmp_8),
+                __tmp_9,
+                __tmp_8,
                 (::std::mem::size_of::<::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>>()),
             )
         }
@@ -195,14 +195,14 @@ pub unsafe fn _mm_loadu_si128_16(
         <::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>>::default();
     {
         let mut __tmp_10 = {
-            ((&mut result as *mut ::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>)
-                as *mut ::libc::c_void)
+            (&mut result as *mut ::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>)
+                as *mut ::libc::c_void
         };
-        let mut __tmp_11 = { (p as *const ::libc::c_void) };
+        let mut __tmp_11 = { p as *const ::libc::c_void };
         if (::std::mem::size_of::<::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>>()) != 0 {
             ::std::ptr::copy_nonoverlapping(
-                (__tmp_11),
-                (__tmp_10),
+                __tmp_11,
+                __tmp_10,
                 (::std::mem::size_of::<::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>>()),
             )
         }
@@ -215,9 +215,9 @@ pub unsafe fn _mm_loadu_si64_17(
 ) -> ::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16> {
     let mut value: i64 = 0_i64;
     {
-        let mut __tmp_12 = { ((&mut value as *mut i64) as *mut ::libc::c_void) };
+        let mut __tmp_12 = { (&mut value as *mut i64) as *mut ::libc::c_void };
         if (::std::mem::size_of::<i64>()) != 0 {
-            ::std::ptr::copy_nonoverlapping((p), (__tmp_12), (::std::mem::size_of::<i64>()))
+            ::std::ptr::copy_nonoverlapping(p, __tmp_12, ::std::mem::size_of::<i64>())
         }
         (__tmp_12)
     };
@@ -232,11 +232,11 @@ pub unsafe fn _mm_storeu_si64_18(
 ) {
     {
         let mut __tmp_13 = {
-            ((&mut value as *mut ::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>)
-                as *const ::libc::c_void)
+            (&mut value as *mut ::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>)
+                as *const ::libc::c_void
         };
         if (8_usize) != 0 {
-            ::std::ptr::copy_nonoverlapping((__tmp_13), (p), (8_usize))
+            ::std::ptr::copy_nonoverlapping(__tmp_13, p, 8_usize)
         }
         (p)
     };
@@ -246,9 +246,9 @@ pub unsafe fn _mm_loadu_si32_19(
 ) -> ::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16> {
     let mut value: i32 = 0_i32;
     {
-        let mut __tmp_14 = { ((&mut value as *mut i32) as *mut ::libc::c_void) };
+        let mut __tmp_14 = { (&mut value as *mut i32) as *mut ::libc::c_void };
         if (::std::mem::size_of::<i32>()) != 0 {
-            ::std::ptr::copy_nonoverlapping((p), (__tmp_14), (::std::mem::size_of::<i32>()))
+            ::std::ptr::copy_nonoverlapping(p, __tmp_14, ::std::mem::size_of::<i32>())
         }
         (__tmp_14)
     };
@@ -263,11 +263,11 @@ pub unsafe fn _mm_storeu_si32_20(
 ) {
     {
         let mut __tmp_15 = {
-            ((&mut value as *mut ::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>)
-                as *const ::libc::c_void)
+            (&mut value as *mut ::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>)
+                as *const ::libc::c_void
         };
         if (4_usize) != 0 {
-            ::std::ptr::copy_nonoverlapping((__tmp_15), (p), (4_usize))
+            ::std::ptr::copy_nonoverlapping(__tmp_15, p, 4_usize)
         }
         (p)
     };
@@ -277,9 +277,9 @@ pub unsafe fn _mm_loadu_si16_21(
 ) -> ::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16> {
     let mut value: i16 = 0_i16;
     {
-        let mut __tmp_16 = { ((&mut value as *mut i16) as *mut ::libc::c_void) };
+        let mut __tmp_16 = { (&mut value as *mut i16) as *mut ::libc::c_void };
         if (::std::mem::size_of::<i16>()) != 0 {
-            ::std::ptr::copy_nonoverlapping((p), (__tmp_16), (::std::mem::size_of::<i16>()))
+            ::std::ptr::copy_nonoverlapping(p, __tmp_16, ::std::mem::size_of::<i16>())
         }
         (__tmp_16)
     };
@@ -294,11 +294,11 @@ pub unsafe fn _mm_storeu_si16_22(
 ) {
     {
         let mut __tmp_17 = {
-            ((&mut value as *mut ::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>)
-                as *const ::libc::c_void)
+            (&mut value as *mut ::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>)
+                as *const ::libc::c_void
         };
         if (2_usize) != 0 {
-            ::std::ptr::copy_nonoverlapping((__tmp_17), (p), (2_usize))
+            ::std::ptr::copy_nonoverlapping(__tmp_17, p, 2_usize)
         }
         (p)
     };
@@ -306,20 +306,20 @@ pub unsafe fn _mm_storeu_si16_22(
 pub unsafe fn _mm_loadl_epi64_23(
     mut p: *const ::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>,
 ) -> ::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16> {
-    return _mm_loadu_si64_17((p as *const ::libc::c_void));
+    return _mm_loadu_si64_17(p as *const ::libc::c_void);
 }
 pub unsafe fn _mm_storel_epi64_24(
     mut p: *mut ::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>,
     mut value: ::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>,
 ) {
     {
-        let mut __tmp_18 = { (p as *mut ::libc::c_void) };
+        let mut __tmp_18 = { p as *mut ::libc::c_void };
         let mut __tmp_19 = {
-            ((&mut value as *mut ::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>)
-                as *const ::libc::c_void)
+            (&mut value as *mut ::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>)
+                as *const ::libc::c_void
         };
         if (8_usize) != 0 {
-            ::std::ptr::copy_nonoverlapping((__tmp_19), (__tmp_18), (8_usize))
+            ::std::ptr::copy_nonoverlapping(__tmp_19, __tmp_18, 8_usize)
         }
         (__tmp_18)
     };
@@ -329,15 +329,15 @@ pub unsafe fn _mm_store_si128_25(
     mut value: ::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>,
 ) {
     {
-        let mut __tmp_20 = { (p as *mut ::libc::c_void) };
+        let mut __tmp_20 = { p as *mut ::libc::c_void };
         let mut __tmp_21 = {
-            ((&mut value as *mut ::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>)
-                as *const ::libc::c_void)
+            (&mut value as *mut ::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>)
+                as *const ::libc::c_void
         };
         if (::std::mem::size_of::<::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>>()) != 0 {
             ::std::ptr::copy_nonoverlapping(
-                (__tmp_21),
-                (__tmp_20),
+                __tmp_21,
+                __tmp_20,
                 (::std::mem::size_of::<::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>>()),
             )
         }
@@ -349,15 +349,15 @@ pub unsafe fn _mm_storeu_si128_26(
     mut value: ::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>,
 ) {
     {
-        let mut __tmp_22 = { (p as *mut ::libc::c_void) };
+        let mut __tmp_22 = { p as *mut ::libc::c_void };
         let mut __tmp_23 = {
-            ((&mut value as *mut ::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>)
-                as *const ::libc::c_void)
+            (&mut value as *mut ::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>)
+                as *const ::libc::c_void
         };
         if (::std::mem::size_of::<::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>>()) != 0 {
             ::std::ptr::copy_nonoverlapping(
-                (__tmp_23),
-                (__tmp_22),
+                __tmp_23,
+                __tmp_22,
                 (::std::mem::size_of::<::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>>()),
             )
         }
@@ -370,13 +370,13 @@ pub unsafe fn _mm_stream_pd_27(
 ) {
     {
         let mut __tmp_24 = {
-            ((&mut value as *mut ::libcc2rs::Vector<[f64; 2], ::libcc2rs::Align16>)
-                as *const ::libc::c_void)
+            (&mut value as *mut ::libcc2rs::Vector<[f64; 2], ::libcc2rs::Align16>)
+                as *const ::libc::c_void
         };
         if (::std::mem::size_of::<::libcc2rs::Vector<[f64; 2], ::libcc2rs::Align16>>()) != 0 {
             ::std::ptr::copy_nonoverlapping(
-                (__tmp_24),
-                (p),
+                __tmp_24,
+                p,
                 (::std::mem::size_of::<::libcc2rs::Vector<[f64; 2], ::libcc2rs::Align16>>()),
             )
         }
@@ -389,13 +389,13 @@ pub unsafe fn _mm_stream_si128_28(
 ) {
     {
         let mut __tmp_25 = {
-            ((&mut value as *mut ::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>)
-                as *const ::libc::c_void)
+            (&mut value as *mut ::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>)
+                as *const ::libc::c_void
         };
         if (::std::mem::size_of::<::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>>()) != 0 {
             ::std::ptr::copy_nonoverlapping(
-                (__tmp_25),
-                (p),
+                __tmp_25,
+                p,
                 (::std::mem::size_of::<::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>>()),
             )
         }
@@ -404,18 +404,18 @@ pub unsafe fn _mm_stream_si128_28(
 }
 pub unsafe fn _mm_stream_si32_29(mut p: *mut ::libc::c_void, mut value: i32) {
     {
-        let mut __tmp_26 = { ((&mut value as *mut i32) as *const ::libc::c_void) };
+        let mut __tmp_26 = { (&mut value as *mut i32) as *const ::libc::c_void };
         if (::std::mem::size_of::<i32>()) != 0 {
-            ::std::ptr::copy_nonoverlapping((__tmp_26), (p), (::std::mem::size_of::<i32>()))
+            ::std::ptr::copy_nonoverlapping(__tmp_26, p, ::std::mem::size_of::<i32>())
         }
         (p)
     };
 }
 pub unsafe fn _mm_stream_si64_30(mut p: *mut ::libc::c_void, mut value: i64) {
     {
-        let mut __tmp_27 = { ((&mut value as *mut i64) as *const ::libc::c_void) };
+        let mut __tmp_27 = { (&mut value as *mut i64) as *const ::libc::c_void };
         if (::std::mem::size_of::<i64>()) != 0 {
-            ::std::ptr::copy_nonoverlapping((__tmp_27), (p), (::std::mem::size_of::<i64>()))
+            ::std::ptr::copy_nonoverlapping(__tmp_27, p, ::std::mem::size_of::<i64>())
         }
         (p)
     };
@@ -437,9 +437,9 @@ pub unsafe fn _mm_maskmoveu_si128_31(
         >((mask).clone());
     {
         let mut i: i32 = 0;
-        'loop_: while ((i) < (16)) {
+        'loop_: while (i) < (16) {
             'for_body: {
-                if ((used.lanes[(i) as usize] as i32) < (0)) {
+                if (used.lanes[(i) as usize] as i32) < (0) {
                     (*p.offset((i) as isize)) = bytes.lanes[(i) as usize];
                 }
             }
@@ -454,14 +454,14 @@ pub unsafe fn _mm_load_ps_32(
         <::libcc2rs::Vector<[f32; 4], ::libcc2rs::Align16>>::default();
     {
         let mut __tmp_28 = {
-            ((&mut result as *mut ::libcc2rs::Vector<[f32; 4], ::libcc2rs::Align16>)
-                as *mut ::libc::c_void)
+            (&mut result as *mut ::libcc2rs::Vector<[f32; 4], ::libcc2rs::Align16>)
+                as *mut ::libc::c_void
         };
-        let mut __tmp_29 = { (p as *const ::libc::c_void) };
+        let mut __tmp_29 = { p as *const ::libc::c_void };
         if (::std::mem::size_of::<::libcc2rs::Vector<[f32; 4], ::libcc2rs::Align16>>()) != 0 {
             ::std::ptr::copy_nonoverlapping(
-                (__tmp_29),
-                (__tmp_28),
+                __tmp_29,
+                __tmp_28,
                 (::std::mem::size_of::<::libcc2rs::Vector<[f32; 4], ::libcc2rs::Align16>>()),
             )
         }
@@ -476,14 +476,14 @@ pub unsafe fn _mm_loadu_ps_33(
         <::libcc2rs::Vector<[f32; 4], ::libcc2rs::Align16>>::default();
     {
         let mut __tmp_30 = {
-            ((&mut result as *mut ::libcc2rs::Vector<[f32; 4], ::libcc2rs::Align16>)
-                as *mut ::libc::c_void)
+            (&mut result as *mut ::libcc2rs::Vector<[f32; 4], ::libcc2rs::Align16>)
+                as *mut ::libc::c_void
         };
-        let mut __tmp_31 = { (p as *const ::libc::c_void) };
+        let mut __tmp_31 = { p as *const ::libc::c_void };
         if (::std::mem::size_of::<::libcc2rs::Vector<[f32; 4], ::libcc2rs::Align16>>()) != 0 {
             ::std::ptr::copy_nonoverlapping(
-                (__tmp_31),
-                (__tmp_30),
+                __tmp_31,
+                __tmp_30,
                 (::std::mem::size_of::<::libcc2rs::Vector<[f32; 4], ::libcc2rs::Align16>>()),
             )
         }
@@ -522,15 +522,15 @@ pub unsafe fn _mm_store_ps_38(
     mut value: ::libcc2rs::Vector<[f32; 4], ::libcc2rs::Align16>,
 ) {
     {
-        let mut __tmp_32 = { (p as *mut ::libc::c_void) };
+        let mut __tmp_32 = { p as *mut ::libc::c_void };
         let mut __tmp_33 = {
-            ((&mut value as *mut ::libcc2rs::Vector<[f32; 4], ::libcc2rs::Align16>)
-                as *const ::libc::c_void)
+            (&mut value as *mut ::libcc2rs::Vector<[f32; 4], ::libcc2rs::Align16>)
+                as *const ::libc::c_void
         };
         if (::std::mem::size_of::<::libcc2rs::Vector<[f32; 4], ::libcc2rs::Align16>>()) != 0 {
             ::std::ptr::copy_nonoverlapping(
-                (__tmp_33),
-                (__tmp_32),
+                __tmp_33,
+                __tmp_32,
                 (::std::mem::size_of::<::libcc2rs::Vector<[f32; 4], ::libcc2rs::Align16>>()),
             )
         }
@@ -542,15 +542,15 @@ pub unsafe fn _mm_storeu_ps_39(
     mut value: ::libcc2rs::Vector<[f32; 4], ::libcc2rs::Align16>,
 ) {
     {
-        let mut __tmp_34 = { (p as *mut ::libc::c_void) };
+        let mut __tmp_34 = { p as *mut ::libc::c_void };
         let mut __tmp_35 = {
-            ((&mut value as *mut ::libcc2rs::Vector<[f32; 4], ::libcc2rs::Align16>)
-                as *const ::libc::c_void)
+            (&mut value as *mut ::libcc2rs::Vector<[f32; 4], ::libcc2rs::Align16>)
+                as *const ::libc::c_void
         };
         if (::std::mem::size_of::<::libcc2rs::Vector<[f32; 4], ::libcc2rs::Align16>>()) != 0 {
             ::std::ptr::copy_nonoverlapping(
-                (__tmp_35),
-                (__tmp_34),
+                __tmp_35,
+                __tmp_34,
                 (::std::mem::size_of::<::libcc2rs::Vector<[f32; 4], ::libcc2rs::Align16>>()),
             )
         }
@@ -563,13 +563,13 @@ pub unsafe fn _mm_stream_ps_40(
 ) {
     {
         let mut __tmp_36 = {
-            ((&mut value as *mut ::libcc2rs::Vector<[f32; 4], ::libcc2rs::Align16>)
-                as *const ::libc::c_void)
+            (&mut value as *mut ::libcc2rs::Vector<[f32; 4], ::libcc2rs::Align16>)
+                as *const ::libc::c_void
         };
         if (::std::mem::size_of::<::libcc2rs::Vector<[f32; 4], ::libcc2rs::Align16>>()) != 0 {
             ::std::ptr::copy_nonoverlapping(
-                (__tmp_36),
-                (p),
+                __tmp_36,
+                p,
                 (::std::mem::size_of::<::libcc2rs::Vector<[f32; 4], ::libcc2rs::Align16>>()),
             )
         }
@@ -584,11 +584,11 @@ pub unsafe fn _mm_store1_ps_41(
         (*p.offset((1) as isize)) = {
             (*p.offset((2) as isize)) = {
                 (*p.offset((3) as isize)) = value.lanes[(0) as usize];
-                (*p.offset((3) as isize))
+                *p.offset((3) as isize)
             };
-            (*p.offset((2) as isize))
+            *p.offset((2) as isize)
         };
-        (*p.offset((1) as isize))
+        *p.offset((1) as isize)
     };
 }
 pub unsafe fn _mm_store_ps1_42(
@@ -599,11 +599,11 @@ pub unsafe fn _mm_store_ps1_42(
         (*p.offset((1) as isize)) = {
             (*p.offset((2) as isize)) = {
                 (*p.offset((3) as isize)) = value.lanes[(0) as usize];
-                (*p.offset((3) as isize))
+                *p.offset((3) as isize)
             };
-            (*p.offset((2) as isize))
+            *p.offset((2) as isize)
         };
-        (*p.offset((1) as isize))
+        *p.offset((1) as isize)
     };
 }
 pub unsafe fn _mm_storer_ps_43(
@@ -612,7 +612,7 @@ pub unsafe fn _mm_storer_ps_43(
 ) {
     {
         let mut i: i32 = 0;
-        'loop_: while ((i) < (4)) {
+        'loop_: while (i) < (4) {
             'for_body: {
                 (*p.offset((i) as isize)) = value.lanes[((3) - (i)) as usize];
             }
@@ -627,14 +627,14 @@ pub unsafe fn _mm_lddqu_si128_44(
         <::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>>::default();
     {
         let mut __tmp_37 = {
-            ((&mut result as *mut ::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>)
-                as *mut ::libc::c_void)
+            (&mut result as *mut ::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>)
+                as *mut ::libc::c_void
         };
-        let mut __tmp_38 = { (p as *const ::libc::c_void) };
+        let mut __tmp_38 = { p as *const ::libc::c_void };
         if (::std::mem::size_of::<::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>>()) != 0 {
             ::std::ptr::copy_nonoverlapping(
-                (__tmp_38),
-                (__tmp_37),
+                __tmp_38,
+                __tmp_37,
                 (::std::mem::size_of::<::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>>()),
             )
         }
@@ -685,14 +685,14 @@ pub unsafe fn _mm256_load_pd_51(
         <::libcc2rs::Vector<[f64; 4], ::libcc2rs::Align32>>::default();
     {
         let mut __tmp_39 = {
-            ((&mut result as *mut ::libcc2rs::Vector<[f64; 4], ::libcc2rs::Align32>)
-                as *mut ::libc::c_void)
+            (&mut result as *mut ::libcc2rs::Vector<[f64; 4], ::libcc2rs::Align32>)
+                as *mut ::libc::c_void
         };
-        let mut __tmp_40 = { (p as *const ::libc::c_void) };
+        let mut __tmp_40 = { p as *const ::libc::c_void };
         if (::std::mem::size_of::<::libcc2rs::Vector<[f64; 4], ::libcc2rs::Align32>>()) != 0 {
             ::std::ptr::copy_nonoverlapping(
-                (__tmp_40),
-                (__tmp_39),
+                __tmp_40,
+                __tmp_39,
                 (::std::mem::size_of::<::libcc2rs::Vector<[f64; 4], ::libcc2rs::Align32>>()),
             )
         }
@@ -705,15 +705,15 @@ pub unsafe fn _mm256_store_pd_52(
     mut value: ::libcc2rs::Vector<[f64; 4], ::libcc2rs::Align32>,
 ) {
     {
-        let mut __tmp_41 = { (p as *mut ::libc::c_void) };
+        let mut __tmp_41 = { p as *mut ::libc::c_void };
         let mut __tmp_42 = {
-            ((&mut value as *mut ::libcc2rs::Vector<[f64; 4], ::libcc2rs::Align32>)
-                as *const ::libc::c_void)
+            (&mut value as *mut ::libcc2rs::Vector<[f64; 4], ::libcc2rs::Align32>)
+                as *const ::libc::c_void
         };
         if (::std::mem::size_of::<::libcc2rs::Vector<[f64; 4], ::libcc2rs::Align32>>()) != 0 {
             ::std::ptr::copy_nonoverlapping(
-                (__tmp_42),
-                (__tmp_41),
+                __tmp_42,
+                __tmp_41,
                 (::std::mem::size_of::<::libcc2rs::Vector<[f64; 4], ::libcc2rs::Align32>>()),
             )
         }
@@ -727,14 +727,14 @@ pub unsafe fn _mm256_loadu_pd_53(
         <::libcc2rs::Vector<[f64; 4], ::libcc2rs::Align32>>::default();
     {
         let mut __tmp_43 = {
-            ((&mut result as *mut ::libcc2rs::Vector<[f64; 4], ::libcc2rs::Align32>)
-                as *mut ::libc::c_void)
+            (&mut result as *mut ::libcc2rs::Vector<[f64; 4], ::libcc2rs::Align32>)
+                as *mut ::libc::c_void
         };
-        let mut __tmp_44 = { (p as *const ::libc::c_void) };
+        let mut __tmp_44 = { p as *const ::libc::c_void };
         if (::std::mem::size_of::<::libcc2rs::Vector<[f64; 4], ::libcc2rs::Align32>>()) != 0 {
             ::std::ptr::copy_nonoverlapping(
-                (__tmp_44),
-                (__tmp_43),
+                __tmp_44,
+                __tmp_43,
                 (::std::mem::size_of::<::libcc2rs::Vector<[f64; 4], ::libcc2rs::Align32>>()),
             )
         }
@@ -747,15 +747,15 @@ pub unsafe fn _mm256_storeu_pd_54(
     mut value: ::libcc2rs::Vector<[f64; 4], ::libcc2rs::Align32>,
 ) {
     {
-        let mut __tmp_45 = { (p as *mut ::libc::c_void) };
+        let mut __tmp_45 = { p as *mut ::libc::c_void };
         let mut __tmp_46 = {
-            ((&mut value as *mut ::libcc2rs::Vector<[f64; 4], ::libcc2rs::Align32>)
-                as *const ::libc::c_void)
+            (&mut value as *mut ::libcc2rs::Vector<[f64; 4], ::libcc2rs::Align32>)
+                as *const ::libc::c_void
         };
         if (::std::mem::size_of::<::libcc2rs::Vector<[f64; 4], ::libcc2rs::Align32>>()) != 0 {
             ::std::ptr::copy_nonoverlapping(
-                (__tmp_46),
-                (__tmp_45),
+                __tmp_46,
+                __tmp_45,
                 (::std::mem::size_of::<::libcc2rs::Vector<[f64; 4], ::libcc2rs::Align32>>()),
             )
         }
@@ -768,13 +768,13 @@ pub unsafe fn _mm256_stream_pd_55(
 ) {
     {
         let mut __tmp_47 = {
-            ((&mut value as *mut ::libcc2rs::Vector<[f64; 4], ::libcc2rs::Align32>)
-                as *const ::libc::c_void)
+            (&mut value as *mut ::libcc2rs::Vector<[f64; 4], ::libcc2rs::Align32>)
+                as *const ::libc::c_void
         };
         if (::std::mem::size_of::<::libcc2rs::Vector<[f64; 4], ::libcc2rs::Align32>>()) != 0 {
             ::std::ptr::copy_nonoverlapping(
-                (__tmp_47),
-                (p),
+                __tmp_47,
+                p,
                 (::std::mem::size_of::<::libcc2rs::Vector<[f64; 4], ::libcc2rs::Align32>>()),
             )
         }
@@ -788,14 +788,14 @@ pub unsafe fn _mm256_load_ps_56(
         <::libcc2rs::Vector<[f32; 8], ::libcc2rs::Align32>>::default();
     {
         let mut __tmp_48 = {
-            ((&mut result as *mut ::libcc2rs::Vector<[f32; 8], ::libcc2rs::Align32>)
-                as *mut ::libc::c_void)
+            (&mut result as *mut ::libcc2rs::Vector<[f32; 8], ::libcc2rs::Align32>)
+                as *mut ::libc::c_void
         };
-        let mut __tmp_49 = { (p as *const ::libc::c_void) };
+        let mut __tmp_49 = { p as *const ::libc::c_void };
         if (::std::mem::size_of::<::libcc2rs::Vector<[f32; 8], ::libcc2rs::Align32>>()) != 0 {
             ::std::ptr::copy_nonoverlapping(
-                (__tmp_49),
-                (__tmp_48),
+                __tmp_49,
+                __tmp_48,
                 (::std::mem::size_of::<::libcc2rs::Vector<[f32; 8], ::libcc2rs::Align32>>()),
             )
         }
@@ -808,15 +808,15 @@ pub unsafe fn _mm256_store_ps_57(
     mut value: ::libcc2rs::Vector<[f32; 8], ::libcc2rs::Align32>,
 ) {
     {
-        let mut __tmp_50 = { (p as *mut ::libc::c_void) };
+        let mut __tmp_50 = { p as *mut ::libc::c_void };
         let mut __tmp_51 = {
-            ((&mut value as *mut ::libcc2rs::Vector<[f32; 8], ::libcc2rs::Align32>)
-                as *const ::libc::c_void)
+            (&mut value as *mut ::libcc2rs::Vector<[f32; 8], ::libcc2rs::Align32>)
+                as *const ::libc::c_void
         };
         if (::std::mem::size_of::<::libcc2rs::Vector<[f32; 8], ::libcc2rs::Align32>>()) != 0 {
             ::std::ptr::copy_nonoverlapping(
-                (__tmp_51),
-                (__tmp_50),
+                __tmp_51,
+                __tmp_50,
                 (::std::mem::size_of::<::libcc2rs::Vector<[f32; 8], ::libcc2rs::Align32>>()),
             )
         }
@@ -830,14 +830,14 @@ pub unsafe fn _mm256_loadu_ps_58(
         <::libcc2rs::Vector<[f32; 8], ::libcc2rs::Align32>>::default();
     {
         let mut __tmp_52 = {
-            ((&mut result as *mut ::libcc2rs::Vector<[f32; 8], ::libcc2rs::Align32>)
-                as *mut ::libc::c_void)
+            (&mut result as *mut ::libcc2rs::Vector<[f32; 8], ::libcc2rs::Align32>)
+                as *mut ::libc::c_void
         };
-        let mut __tmp_53 = { (p as *const ::libc::c_void) };
+        let mut __tmp_53 = { p as *const ::libc::c_void };
         if (::std::mem::size_of::<::libcc2rs::Vector<[f32; 8], ::libcc2rs::Align32>>()) != 0 {
             ::std::ptr::copy_nonoverlapping(
-                (__tmp_53),
-                (__tmp_52),
+                __tmp_53,
+                __tmp_52,
                 (::std::mem::size_of::<::libcc2rs::Vector<[f32; 8], ::libcc2rs::Align32>>()),
             )
         }
@@ -850,15 +850,15 @@ pub unsafe fn _mm256_storeu_ps_59(
     mut value: ::libcc2rs::Vector<[f32; 8], ::libcc2rs::Align32>,
 ) {
     {
-        let mut __tmp_54 = { (p as *mut ::libc::c_void) };
+        let mut __tmp_54 = { p as *mut ::libc::c_void };
         let mut __tmp_55 = {
-            ((&mut value as *mut ::libcc2rs::Vector<[f32; 8], ::libcc2rs::Align32>)
-                as *const ::libc::c_void)
+            (&mut value as *mut ::libcc2rs::Vector<[f32; 8], ::libcc2rs::Align32>)
+                as *const ::libc::c_void
         };
         if (::std::mem::size_of::<::libcc2rs::Vector<[f32; 8], ::libcc2rs::Align32>>()) != 0 {
             ::std::ptr::copy_nonoverlapping(
-                (__tmp_55),
-                (__tmp_54),
+                __tmp_55,
+                __tmp_54,
                 (::std::mem::size_of::<::libcc2rs::Vector<[f32; 8], ::libcc2rs::Align32>>()),
             )
         }
@@ -871,13 +871,13 @@ pub unsafe fn _mm256_stream_ps_60(
 ) {
     {
         let mut __tmp_56 = {
-            ((&mut value as *mut ::libcc2rs::Vector<[f32; 8], ::libcc2rs::Align32>)
-                as *const ::libc::c_void)
+            (&mut value as *mut ::libcc2rs::Vector<[f32; 8], ::libcc2rs::Align32>)
+                as *const ::libc::c_void
         };
         if (::std::mem::size_of::<::libcc2rs::Vector<[f32; 8], ::libcc2rs::Align32>>()) != 0 {
             ::std::ptr::copy_nonoverlapping(
-                (__tmp_56),
-                (p),
+                __tmp_56,
+                p,
                 (::std::mem::size_of::<::libcc2rs::Vector<[f32; 8], ::libcc2rs::Align32>>()),
             )
         }
@@ -891,14 +891,14 @@ pub unsafe fn _mm256_load_si256_61(
         <::libcc2rs::Vector<[i64; 4], ::libcc2rs::Align32>>::default();
     {
         let mut __tmp_57 = {
-            ((&mut result as *mut ::libcc2rs::Vector<[i64; 4], ::libcc2rs::Align32>)
-                as *mut ::libc::c_void)
+            (&mut result as *mut ::libcc2rs::Vector<[i64; 4], ::libcc2rs::Align32>)
+                as *mut ::libc::c_void
         };
-        let mut __tmp_58 = { (p as *const ::libc::c_void) };
+        let mut __tmp_58 = { p as *const ::libc::c_void };
         if (::std::mem::size_of::<::libcc2rs::Vector<[i64; 4], ::libcc2rs::Align32>>()) != 0 {
             ::std::ptr::copy_nonoverlapping(
-                (__tmp_58),
-                (__tmp_57),
+                __tmp_58,
+                __tmp_57,
                 (::std::mem::size_of::<::libcc2rs::Vector<[i64; 4], ::libcc2rs::Align32>>()),
             )
         }
@@ -913,14 +913,14 @@ pub unsafe fn _mm256_loadu_si256_62(
         <::libcc2rs::Vector<[i64; 4], ::libcc2rs::Align32>>::default();
     {
         let mut __tmp_59 = {
-            ((&mut result as *mut ::libcc2rs::Vector<[i64; 4], ::libcc2rs::Align32>)
-                as *mut ::libc::c_void)
+            (&mut result as *mut ::libcc2rs::Vector<[i64; 4], ::libcc2rs::Align32>)
+                as *mut ::libc::c_void
         };
-        let mut __tmp_60 = { (p as *const ::libc::c_void) };
+        let mut __tmp_60 = { p as *const ::libc::c_void };
         if (::std::mem::size_of::<::libcc2rs::Vector<[i64; 4], ::libcc2rs::Align32>>()) != 0 {
             ::std::ptr::copy_nonoverlapping(
-                (__tmp_60),
-                (__tmp_59),
+                __tmp_60,
+                __tmp_59,
                 (::std::mem::size_of::<::libcc2rs::Vector<[i64; 4], ::libcc2rs::Align32>>()),
             )
         }
@@ -935,14 +935,14 @@ pub unsafe fn _mm256_lddqu_si256_63(
         <::libcc2rs::Vector<[i64; 4], ::libcc2rs::Align32>>::default();
     {
         let mut __tmp_61 = {
-            ((&mut result as *mut ::libcc2rs::Vector<[i64; 4], ::libcc2rs::Align32>)
-                as *mut ::libc::c_void)
+            (&mut result as *mut ::libcc2rs::Vector<[i64; 4], ::libcc2rs::Align32>)
+                as *mut ::libc::c_void
         };
-        let mut __tmp_62 = { (p as *const ::libc::c_void) };
+        let mut __tmp_62 = { p as *const ::libc::c_void };
         if (::std::mem::size_of::<::libcc2rs::Vector<[i64; 4], ::libcc2rs::Align32>>()) != 0 {
             ::std::ptr::copy_nonoverlapping(
-                (__tmp_62),
-                (__tmp_61),
+                __tmp_62,
+                __tmp_61,
                 (::std::mem::size_of::<::libcc2rs::Vector<[i64; 4], ::libcc2rs::Align32>>()),
             )
         }
@@ -955,15 +955,15 @@ pub unsafe fn _mm256_store_si256_64(
     mut value: ::libcc2rs::Vector<[i64; 4], ::libcc2rs::Align32>,
 ) {
     {
-        let mut __tmp_63 = { (p as *mut ::libc::c_void) };
+        let mut __tmp_63 = { p as *mut ::libc::c_void };
         let mut __tmp_64 = {
-            ((&mut value as *mut ::libcc2rs::Vector<[i64; 4], ::libcc2rs::Align32>)
-                as *const ::libc::c_void)
+            (&mut value as *mut ::libcc2rs::Vector<[i64; 4], ::libcc2rs::Align32>)
+                as *const ::libc::c_void
         };
         if (::std::mem::size_of::<::libcc2rs::Vector<[i64; 4], ::libcc2rs::Align32>>()) != 0 {
             ::std::ptr::copy_nonoverlapping(
-                (__tmp_64),
-                (__tmp_63),
+                __tmp_64,
+                __tmp_63,
                 (::std::mem::size_of::<::libcc2rs::Vector<[i64; 4], ::libcc2rs::Align32>>()),
             )
         }
@@ -975,15 +975,15 @@ pub unsafe fn _mm256_storeu_si256_65(
     mut value: ::libcc2rs::Vector<[i64; 4], ::libcc2rs::Align32>,
 ) {
     {
-        let mut __tmp_65 = { (p as *mut ::libc::c_void) };
+        let mut __tmp_65 = { p as *mut ::libc::c_void };
         let mut __tmp_66 = {
-            ((&mut value as *mut ::libcc2rs::Vector<[i64; 4], ::libcc2rs::Align32>)
-                as *const ::libc::c_void)
+            (&mut value as *mut ::libcc2rs::Vector<[i64; 4], ::libcc2rs::Align32>)
+                as *const ::libc::c_void
         };
         if (::std::mem::size_of::<::libcc2rs::Vector<[i64; 4], ::libcc2rs::Align32>>()) != 0 {
             ::std::ptr::copy_nonoverlapping(
-                (__tmp_66),
-                (__tmp_65),
+                __tmp_66,
+                __tmp_65,
                 (::std::mem::size_of::<::libcc2rs::Vector<[i64; 4], ::libcc2rs::Align32>>()),
             )
         }
@@ -996,13 +996,13 @@ pub unsafe fn _mm256_stream_si256_66(
 ) {
     {
         let mut __tmp_67 = {
-            ((&mut value as *mut ::libcc2rs::Vector<[i64; 4], ::libcc2rs::Align32>)
-                as *const ::libc::c_void)
+            (&mut value as *mut ::libcc2rs::Vector<[i64; 4], ::libcc2rs::Align32>)
+                as *const ::libc::c_void
         };
         if (::std::mem::size_of::<::libcc2rs::Vector<[i64; 4], ::libcc2rs::Align32>>()) != 0 {
             ::std::ptr::copy_nonoverlapping(
-                (__tmp_67),
-                (p),
+                __tmp_67,
+                p,
                 (::std::mem::size_of::<::libcc2rs::Vector<[i64; 4], ::libcc2rs::Align32>>()),
             )
         }
@@ -1021,10 +1021,10 @@ pub unsafe fn _mm_maskload_ps_67(
     >((mask).clone());
     {
         let mut i: i32 = 0;
-        'loop_: while ((i) < (4)) {
+        'loop_: while (i) < (4) {
             'for_body: {
-                if ((used.lanes[(i) as usize]) < (0)) {
-                    result.lanes[(i) as usize] = (*p.offset((i) as isize));
+                if (used.lanes[(i) as usize]) < (0) {
+                    result.lanes[(i) as usize] = *p.offset((i) as isize);
                 }
             }
             i.prefix_inc();
@@ -1044,9 +1044,9 @@ pub unsafe fn _mm_maskstore_ps_68(
     >((mask).clone());
     {
         let mut i: i32 = 0;
-        'loop_: while ((i) < (4)) {
+        'loop_: while (i) < (4) {
             'for_body: {
-                if ((used.lanes[(i) as usize]) < (0)) {
+                if (used.lanes[(i) as usize]) < (0) {
                     (*p.offset((i) as isize)) = lanes.lanes[(i) as usize];
                 }
             }
@@ -1063,10 +1063,10 @@ pub unsafe fn _mm_maskload_pd_69(
     let mut used: ::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16> = (mask).clone();
     {
         let mut i: i32 = 0;
-        'loop_: while ((i) < (2)) {
+        'loop_: while (i) < (2) {
             'for_body: {
-                if ((used.lanes[(i) as usize]) < (0_i64)) {
-                    result.lanes[(i) as usize] = (*p.offset((i) as isize));
+                if (used.lanes[(i) as usize]) < (0_i64) {
+                    result.lanes[(i) as usize] = *p.offset((i) as isize);
                 }
             }
             i.prefix_inc();
@@ -1083,9 +1083,9 @@ pub unsafe fn _mm_maskstore_pd_70(
     let mut used: ::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16> = (mask).clone();
     {
         let mut i: i32 = 0;
-        'loop_: while ((i) < (2)) {
+        'loop_: while (i) < (2) {
             'for_body: {
-                if ((used.lanes[(i) as usize]) < (0_i64)) {
+                if (used.lanes[(i) as usize]) < (0_i64) {
                     (*p.offset((i) as isize)) = lanes.lanes[(i) as usize];
                 }
             }
@@ -1105,10 +1105,10 @@ pub unsafe fn _mm256_maskload_ps_71(
     >((mask).clone());
     {
         let mut i: i32 = 0;
-        'loop_: while ((i) < (8)) {
+        'loop_: while (i) < (8) {
             'for_body: {
-                if ((used.lanes[(i) as usize]) < (0)) {
-                    result.lanes[(i) as usize] = (*p.offset((i) as isize));
+                if (used.lanes[(i) as usize]) < (0) {
+                    result.lanes[(i) as usize] = *p.offset((i) as isize);
                 }
             }
             i.prefix_inc();
@@ -1128,9 +1128,9 @@ pub unsafe fn _mm256_maskstore_ps_72(
     >((mask).clone());
     {
         let mut i: i32 = 0;
-        'loop_: while ((i) < (8)) {
+        'loop_: while (i) < (8) {
             'for_body: {
-                if ((used.lanes[(i) as usize]) < (0)) {
+                if (used.lanes[(i) as usize]) < (0) {
                     (*p.offset((i) as isize)) = lanes.lanes[(i) as usize];
                 }
             }
@@ -1147,10 +1147,10 @@ pub unsafe fn _mm256_maskload_pd_73(
     let mut used: ::libcc2rs::Vector<[i64; 4], ::libcc2rs::Align32> = (mask).clone();
     {
         let mut i: i32 = 0;
-        'loop_: while ((i) < (4)) {
+        'loop_: while (i) < (4) {
             'for_body: {
-                if ((used.lanes[(i) as usize]) < (0_i64)) {
-                    result.lanes[(i) as usize] = (*p.offset((i) as isize));
+                if (used.lanes[(i) as usize]) < (0_i64) {
+                    result.lanes[(i) as usize] = *p.offset((i) as isize);
                 }
             }
             i.prefix_inc();
@@ -1167,9 +1167,9 @@ pub unsafe fn _mm256_maskstore_pd_74(
     let mut used: ::libcc2rs::Vector<[i64; 4], ::libcc2rs::Align32> = (mask).clone();
     {
         let mut i: i32 = 0;
-        'loop_: while ((i) < (4)) {
+        'loop_: while (i) < (4) {
             'for_body: {
-                if ((used.lanes[(i) as usize]) < (0_i64)) {
+                if (used.lanes[(i) as usize]) < (0_i64) {
                     (*p.offset((i) as isize)) = lanes.lanes[(i) as usize];
                 }
             }
@@ -1278,10 +1278,10 @@ pub unsafe fn _mm_maskload_epi32_82(
     >((mask).clone());
     {
         let mut i: i32 = 0;
-        'loop_: while ((i) < (4)) {
+        'loop_: while (i) < (4) {
             'for_body: {
-                if ((used.lanes[(i) as usize]) < (0)) {
-                    result.lanes[(i) as usize] = (*p.offset((i) as isize));
+                if (used.lanes[(i) as usize]) < (0) {
+                    result.lanes[(i) as usize] = *p.offset((i) as isize);
                 }
             }
             i.prefix_inc();
@@ -1307,9 +1307,9 @@ pub unsafe fn _mm_maskstore_epi32_83(
     >((mask).clone());
     {
         let mut i: i32 = 0;
-        'loop_: while ((i) < (4)) {
+        'loop_: while (i) < (4) {
             'for_body: {
-                if ((used.lanes[(i) as usize]) < (0)) {
+                if (used.lanes[(i) as usize]) < (0) {
                     (*p.offset((i) as isize)) = lanes.lanes[(i) as usize];
                 }
             }
@@ -1326,10 +1326,10 @@ pub unsafe fn _mm_maskload_epi64_84(
     let mut used: ::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16> = (mask).clone();
     {
         let mut i: i32 = 0;
-        'loop_: while ((i) < (2)) {
+        'loop_: while (i) < (2) {
             'for_body: {
-                if ((used.lanes[(i) as usize]) < (0_i64)) {
-                    result.lanes[(i) as usize] = (*p.offset((i) as isize));
+                if (used.lanes[(i) as usize]) < (0_i64) {
+                    result.lanes[(i) as usize] = *p.offset((i) as isize);
                 }
             }
             i.prefix_inc();
@@ -1346,9 +1346,9 @@ pub unsafe fn _mm_maskstore_epi64_85(
     let mut used: ::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16> = (mask).clone();
     {
         let mut i: i32 = 0;
-        'loop_: while ((i) < (2)) {
+        'loop_: while (i) < (2) {
             'for_body: {
-                if ((used.lanes[(i) as usize]) < (0_i64)) {
+                if (used.lanes[(i) as usize]) < (0_i64) {
                     (*p.offset((i) as isize)) = lanes.lanes[(i) as usize];
                 }
             }
@@ -1368,10 +1368,10 @@ pub unsafe fn _mm256_maskload_epi32_86(
     >((mask).clone());
     {
         let mut i: i32 = 0;
-        'loop_: while ((i) < (8)) {
+        'loop_: while (i) < (8) {
             'for_body: {
-                if ((used.lanes[(i) as usize]) < (0)) {
-                    result.lanes[(i) as usize] = (*p.offset((i) as isize));
+                if (used.lanes[(i) as usize]) < (0) {
+                    result.lanes[(i) as usize] = *p.offset((i) as isize);
                 }
             }
             i.prefix_inc();
@@ -1397,9 +1397,9 @@ pub unsafe fn _mm256_maskstore_epi32_87(
     >((mask).clone());
     {
         let mut i: i32 = 0;
-        'loop_: while ((i) < (8)) {
+        'loop_: while (i) < (8) {
             'for_body: {
-                if ((used.lanes[(i) as usize]) < (0)) {
+                if (used.lanes[(i) as usize]) < (0) {
                     (*p.offset((i) as isize)) = lanes.lanes[(i) as usize];
                 }
             }
@@ -1416,10 +1416,10 @@ pub unsafe fn _mm256_maskload_epi64_88(
     let mut used: ::libcc2rs::Vector<[i64; 4], ::libcc2rs::Align32> = (mask).clone();
     {
         let mut i: i32 = 0;
-        'loop_: while ((i) < (4)) {
+        'loop_: while (i) < (4) {
             'for_body: {
-                if ((used.lanes[(i) as usize]) < (0_i64)) {
-                    result.lanes[(i) as usize] = (*p.offset((i) as isize));
+                if (used.lanes[(i) as usize]) < (0_i64) {
+                    result.lanes[(i) as usize] = *p.offset((i) as isize);
                 }
             }
             i.prefix_inc();
@@ -1436,9 +1436,9 @@ pub unsafe fn _mm256_maskstore_epi64_89(
     let mut used: ::libcc2rs::Vector<[i64; 4], ::libcc2rs::Align32> = (mask).clone();
     {
         let mut i: i32 = 0;
-        'loop_: while ((i) < (4)) {
+        'loop_: while (i) < (4) {
             'for_body: {
-                if ((used.lanes[(i) as usize]) < (0_i64)) {
+                if (used.lanes[(i) as usize]) < (0_i64) {
                     (*p.offset((i) as isize)) = lanes.lanes[(i) as usize];
                 }
             }
@@ -1469,23 +1469,23 @@ pub unsafe fn _mm_mask_i32gather_epi32_90(
     >((mask).clone());
     {
         let mut i: i32 = 0;
-        'loop_: while ((i) < (4)) {
+        'loop_: while (i) < (4) {
             'for_body: {
                 result.lanes[(i) as usize] = others.lanes[(i) as usize];
-                if ((used.lanes[(i) as usize]) < (0)) {
+                if (used.lanes[(i) as usize]) < (0) {
                     let mut value: i32 = 0_i32;
                     {
-                        let mut __tmp_68 = { ((&mut value as *mut i32) as *mut ::libc::c_void) };
+                        let mut __tmp_68 = { (&mut value as *mut i32) as *mut ::libc::c_void };
                         let mut __tmp_69 = {
-                            ((p as *const libc::c_char).offset(
+                            (p as *const libc::c_char).offset(
                                 ((indices.lanes[(i) as usize] as i64) * (scale as i64)) as isize,
-                            ) as *const ::libc::c_void)
+                            ) as *const ::libc::c_void
                         };
                         if (::std::mem::size_of::<i32>()) != 0 {
                             ::std::ptr::copy_nonoverlapping(
-                                (__tmp_69),
-                                (__tmp_68),
-                                (::std::mem::size_of::<i32>()),
+                                __tmp_69,
+                                __tmp_68,
+                                ::std::mem::size_of::<i32>(),
                             )
                         }
                         (__tmp_68)
@@ -1514,21 +1514,21 @@ pub unsafe fn _mm_i32gather_epi32_91(
     >((index).clone());
     {
         let mut i: i32 = 0;
-        'loop_: while ((i) < (4)) {
+        'loop_: while (i) < (4) {
             'for_body: {
                 let mut value: i32 = 0_i32;
                 {
-                    let mut __tmp_70 = { ((&mut value as *mut i32) as *mut ::libc::c_void) };
+                    let mut __tmp_70 = { (&mut value as *mut i32) as *mut ::libc::c_void };
                     let mut __tmp_71 = {
-                        ((p as *const libc::c_char).offset(
+                        (p as *const libc::c_char).offset(
                             ((indices.lanes[(i) as usize] as i64) * (scale as i64)) as isize,
-                        ) as *const ::libc::c_void)
+                        ) as *const ::libc::c_void
                     };
                     if (::std::mem::size_of::<i32>()) != 0 {
                         ::std::ptr::copy_nonoverlapping(
-                            (__tmp_71),
-                            (__tmp_70),
-                            (::std::mem::size_of::<i32>()),
+                            __tmp_71,
+                            __tmp_70,
+                            ::std::mem::size_of::<i32>(),
                         )
                     }
                     (__tmp_70)
@@ -1560,23 +1560,23 @@ pub unsafe fn _mm_mask_i32gather_epi64_92(
     let mut used: ::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16> = (mask).clone();
     {
         let mut i: i32 = 0;
-        'loop_: while ((i) < (2)) {
+        'loop_: while (i) < (2) {
             'for_body: {
                 result.lanes[(i) as usize] = others.lanes[(i) as usize];
-                if ((used.lanes[(i) as usize]) < (0_i64)) {
+                if (used.lanes[(i) as usize]) < (0_i64) {
                     let mut value: i64 = 0_i64;
                     {
-                        let mut __tmp_72 = { ((&mut value as *mut i64) as *mut ::libc::c_void) };
+                        let mut __tmp_72 = { (&mut value as *mut i64) as *mut ::libc::c_void };
                         let mut __tmp_73 = {
-                            ((p as *const libc::c_char).offset(
+                            (p as *const libc::c_char).offset(
                                 ((indices.lanes[(i) as usize] as i64) * (scale as i64)) as isize,
-                            ) as *const ::libc::c_void)
+                            ) as *const ::libc::c_void
                         };
                         if (::std::mem::size_of::<i64>()) != 0 {
                             ::std::ptr::copy_nonoverlapping(
-                                (__tmp_73),
-                                (__tmp_72),
-                                (::std::mem::size_of::<i64>()),
+                                __tmp_73,
+                                __tmp_72,
+                                ::std::mem::size_of::<i64>(),
                             )
                         }
                         (__tmp_72)
@@ -1602,21 +1602,21 @@ pub unsafe fn _mm_i32gather_epi64_93(
     >((index).clone());
     {
         let mut i: i32 = 0;
-        'loop_: while ((i) < (2)) {
+        'loop_: while (i) < (2) {
             'for_body: {
                 let mut value: i64 = 0_i64;
                 {
-                    let mut __tmp_74 = { ((&mut value as *mut i64) as *mut ::libc::c_void) };
+                    let mut __tmp_74 = { (&mut value as *mut i64) as *mut ::libc::c_void };
                     let mut __tmp_75 = {
-                        ((p as *const libc::c_char).offset(
+                        (p as *const libc::c_char).offset(
                             ((indices.lanes[(i) as usize] as i64) * (scale as i64)) as isize,
-                        ) as *const ::libc::c_void)
+                        ) as *const ::libc::c_void
                     };
                     if (::std::mem::size_of::<i64>()) != 0 {
                         ::std::ptr::copy_nonoverlapping(
-                            (__tmp_75),
-                            (__tmp_74),
-                            (::std::mem::size_of::<i64>()),
+                            __tmp_75,
+                            __tmp_74,
+                            ::std::mem::size_of::<i64>(),
                         )
                     }
                     (__tmp_74)
@@ -1648,23 +1648,23 @@ pub unsafe fn _mm_mask_i32gather_ps_94(
     >((mask).clone());
     {
         let mut i: i32 = 0;
-        'loop_: while ((i) < (4)) {
+        'loop_: while (i) < (4) {
             'for_body: {
                 result.lanes[(i) as usize] = others.lanes[(i) as usize];
-                if ((used.lanes[(i) as usize]) < (0)) {
+                if (used.lanes[(i) as usize]) < (0) {
                     let mut value: f32 = 0_f32;
                     {
-                        let mut __tmp_76 = { ((&mut value as *mut f32) as *mut ::libc::c_void) };
+                        let mut __tmp_76 = { (&mut value as *mut f32) as *mut ::libc::c_void };
                         let mut __tmp_77 = {
-                            ((p as *const libc::c_char).offset(
+                            (p as *const libc::c_char).offset(
                                 ((indices.lanes[(i) as usize] as i64) * (scale as i64)) as isize,
-                            ) as *const ::libc::c_void)
+                            ) as *const ::libc::c_void
                         };
                         if (::std::mem::size_of::<f32>()) != 0 {
                             ::std::ptr::copy_nonoverlapping(
-                                (__tmp_77),
-                                (__tmp_76),
-                                (::std::mem::size_of::<f32>()),
+                                __tmp_77,
+                                __tmp_76,
+                                ::std::mem::size_of::<f32>(),
                             )
                         }
                         (__tmp_76)
@@ -1690,21 +1690,21 @@ pub unsafe fn _mm_i32gather_ps_95(
     >((index).clone());
     {
         let mut i: i32 = 0;
-        'loop_: while ((i) < (4)) {
+        'loop_: while (i) < (4) {
             'for_body: {
                 let mut value: f32 = 0_f32;
                 {
-                    let mut __tmp_78 = { ((&mut value as *mut f32) as *mut ::libc::c_void) };
+                    let mut __tmp_78 = { (&mut value as *mut f32) as *mut ::libc::c_void };
                     let mut __tmp_79 = {
-                        ((p as *const libc::c_char).offset(
+                        (p as *const libc::c_char).offset(
                             ((indices.lanes[(i) as usize] as i64) * (scale as i64)) as isize,
-                        ) as *const ::libc::c_void)
+                        ) as *const ::libc::c_void
                     };
                     if (::std::mem::size_of::<f32>()) != 0 {
                         ::std::ptr::copy_nonoverlapping(
-                            (__tmp_79),
-                            (__tmp_78),
-                            (::std::mem::size_of::<f32>()),
+                            __tmp_79,
+                            __tmp_78,
+                            ::std::mem::size_of::<f32>(),
                         )
                     }
                     (__tmp_78)
@@ -1736,23 +1736,23 @@ pub unsafe fn _mm_mask_i32gather_pd_96(
     >((mask).clone());
     {
         let mut i: i32 = 0;
-        'loop_: while ((i) < (2)) {
+        'loop_: while (i) < (2) {
             'for_body: {
                 result.lanes[(i) as usize] = others.lanes[(i) as usize];
-                if ((used.lanes[(i) as usize]) < (0_i64)) {
+                if (used.lanes[(i) as usize]) < (0_i64) {
                     let mut value: f64 = 0_f64;
                     {
-                        let mut __tmp_80 = { ((&mut value as *mut f64) as *mut ::libc::c_void) };
+                        let mut __tmp_80 = { (&mut value as *mut f64) as *mut ::libc::c_void };
                         let mut __tmp_81 = {
-                            ((p as *const libc::c_char).offset(
+                            (p as *const libc::c_char).offset(
                                 ((indices.lanes[(i) as usize] as i64) * (scale as i64)) as isize,
-                            ) as *const ::libc::c_void)
+                            ) as *const ::libc::c_void
                         };
                         if (::std::mem::size_of::<f64>()) != 0 {
                             ::std::ptr::copy_nonoverlapping(
-                                (__tmp_81),
-                                (__tmp_80),
-                                (::std::mem::size_of::<f64>()),
+                                __tmp_81,
+                                __tmp_80,
+                                ::std::mem::size_of::<f64>(),
                             )
                         }
                         (__tmp_80)
@@ -1778,21 +1778,21 @@ pub unsafe fn _mm_i32gather_pd_97(
     >((index).clone());
     {
         let mut i: i32 = 0;
-        'loop_: while ((i) < (2)) {
+        'loop_: while (i) < (2) {
             'for_body: {
                 let mut value: f64 = 0_f64;
                 {
-                    let mut __tmp_82 = { ((&mut value as *mut f64) as *mut ::libc::c_void) };
+                    let mut __tmp_82 = { (&mut value as *mut f64) as *mut ::libc::c_void };
                     let mut __tmp_83 = {
-                        ((p as *const libc::c_char).offset(
+                        (p as *const libc::c_char).offset(
                             ((indices.lanes[(i) as usize] as i64) * (scale as i64)) as isize,
-                        ) as *const ::libc::c_void)
+                        ) as *const ::libc::c_void
                     };
                     if (::std::mem::size_of::<f64>()) != 0 {
                         ::std::ptr::copy_nonoverlapping(
-                            (__tmp_83),
-                            (__tmp_82),
-                            (::std::mem::size_of::<f64>()),
+                            __tmp_83,
+                            __tmp_82,
+                            ::std::mem::size_of::<f64>(),
                         )
                     }
                     (__tmp_82)
@@ -1824,23 +1824,23 @@ pub unsafe fn _mm_mask_i64gather_epi32_98(
     >((mask).clone());
     {
         let mut i: i32 = 0;
-        'loop_: while ((i) < (2)) {
+        'loop_: while (i) < (2) {
             'for_body: {
                 result.lanes[(i) as usize] = others.lanes[(i) as usize];
-                if ((used.lanes[(i) as usize]) < (0)) {
+                if (used.lanes[(i) as usize]) < (0) {
                     let mut value: i32 = 0_i32;
                     {
-                        let mut __tmp_84 = { ((&mut value as *mut i32) as *mut ::libc::c_void) };
+                        let mut __tmp_84 = { (&mut value as *mut i32) as *mut ::libc::c_void };
                         let mut __tmp_85 = {
-                            ((p as *const libc::c_char)
+                            (p as *const libc::c_char)
                                 .offset(((indices.lanes[(i) as usize]) * (scale as i64)) as isize)
-                                as *const ::libc::c_void)
+                                as *const ::libc::c_void
                         };
                         if (::std::mem::size_of::<i32>()) != 0 {
                             ::std::ptr::copy_nonoverlapping(
-                                (__tmp_85),
-                                (__tmp_84),
-                                (::std::mem::size_of::<i32>()),
+                                __tmp_85,
+                                __tmp_84,
+                                ::std::mem::size_of::<i32>(),
                             )
                         }
                         (__tmp_84)
@@ -1866,21 +1866,21 @@ pub unsafe fn _mm_i64gather_epi32_99(
     let mut indices: ::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16> = (index).clone();
     {
         let mut i: i32 = 0;
-        'loop_: while ((i) < (2)) {
+        'loop_: while (i) < (2) {
             'for_body: {
                 let mut value: i32 = 0_i32;
                 {
-                    let mut __tmp_86 = { ((&mut value as *mut i32) as *mut ::libc::c_void) };
+                    let mut __tmp_86 = { (&mut value as *mut i32) as *mut ::libc::c_void };
                     let mut __tmp_87 = {
-                        ((p as *const libc::c_char)
+                        (p as *const libc::c_char)
                             .offset(((indices.lanes[(i) as usize]) * (scale as i64)) as isize)
-                            as *const ::libc::c_void)
+                            as *const ::libc::c_void
                     };
                     if (::std::mem::size_of::<i32>()) != 0 {
                         ::std::ptr::copy_nonoverlapping(
-                            (__tmp_87),
-                            (__tmp_86),
-                            (::std::mem::size_of::<i32>()),
+                            __tmp_87,
+                            __tmp_86,
+                            ::std::mem::size_of::<i32>(),
                         )
                     }
                     (__tmp_86)
@@ -1909,23 +1909,23 @@ pub unsafe fn _mm_mask_i64gather_epi64_100(
     let mut used: ::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16> = (mask).clone();
     {
         let mut i: i32 = 0;
-        'loop_: while ((i) < (2)) {
+        'loop_: while (i) < (2) {
             'for_body: {
                 result.lanes[(i) as usize] = others.lanes[(i) as usize];
-                if ((used.lanes[(i) as usize]) < (0_i64)) {
+                if (used.lanes[(i) as usize]) < (0_i64) {
                     let mut value: i64 = 0_i64;
                     {
-                        let mut __tmp_88 = { ((&mut value as *mut i64) as *mut ::libc::c_void) };
+                        let mut __tmp_88 = { (&mut value as *mut i64) as *mut ::libc::c_void };
                         let mut __tmp_89 = {
-                            ((p as *const libc::c_char)
+                            (p as *const libc::c_char)
                                 .offset(((indices.lanes[(i) as usize]) * (scale as i64)) as isize)
-                                as *const ::libc::c_void)
+                                as *const ::libc::c_void
                         };
                         if (::std::mem::size_of::<i64>()) != 0 {
                             ::std::ptr::copy_nonoverlapping(
-                                (__tmp_89),
-                                (__tmp_88),
-                                (::std::mem::size_of::<i64>()),
+                                __tmp_89,
+                                __tmp_88,
+                                ::std::mem::size_of::<i64>(),
                             )
                         }
                         (__tmp_88)
@@ -1948,21 +1948,21 @@ pub unsafe fn _mm_i64gather_epi64_101(
     let mut indices: ::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16> = (index).clone();
     {
         let mut i: i32 = 0;
-        'loop_: while ((i) < (2)) {
+        'loop_: while (i) < (2) {
             'for_body: {
                 let mut value: i64 = 0_i64;
                 {
-                    let mut __tmp_90 = { ((&mut value as *mut i64) as *mut ::libc::c_void) };
+                    let mut __tmp_90 = { (&mut value as *mut i64) as *mut ::libc::c_void };
                     let mut __tmp_91 = {
-                        ((p as *const libc::c_char)
+                        (p as *const libc::c_char)
                             .offset(((indices.lanes[(i) as usize]) * (scale as i64)) as isize)
-                            as *const ::libc::c_void)
+                            as *const ::libc::c_void
                     };
                     if (::std::mem::size_of::<i64>()) != 0 {
                         ::std::ptr::copy_nonoverlapping(
-                            (__tmp_91),
-                            (__tmp_90),
-                            (::std::mem::size_of::<i64>()),
+                            __tmp_91,
+                            __tmp_90,
+                            ::std::mem::size_of::<i64>(),
                         )
                     }
                     (__tmp_90)
@@ -1991,23 +1991,23 @@ pub unsafe fn _mm_mask_i64gather_ps_102(
     >((mask).clone());
     {
         let mut i: i32 = 0;
-        'loop_: while ((i) < (2)) {
+        'loop_: while (i) < (2) {
             'for_body: {
                 result.lanes[(i) as usize] = others.lanes[(i) as usize];
-                if ((used.lanes[(i) as usize]) < (0)) {
+                if (used.lanes[(i) as usize]) < (0) {
                     let mut value: f32 = 0_f32;
                     {
-                        let mut __tmp_92 = { ((&mut value as *mut f32) as *mut ::libc::c_void) };
+                        let mut __tmp_92 = { (&mut value as *mut f32) as *mut ::libc::c_void };
                         let mut __tmp_93 = {
-                            ((p as *const libc::c_char)
+                            (p as *const libc::c_char)
                                 .offset(((indices.lanes[(i) as usize]) * (scale as i64)) as isize)
-                                as *const ::libc::c_void)
+                                as *const ::libc::c_void
                         };
                         if (::std::mem::size_of::<f32>()) != 0 {
                             ::std::ptr::copy_nonoverlapping(
-                                (__tmp_93),
-                                (__tmp_92),
-                                (::std::mem::size_of::<f32>()),
+                                __tmp_93,
+                                __tmp_92,
+                                ::std::mem::size_of::<f32>(),
                             )
                         }
                         (__tmp_92)
@@ -2030,21 +2030,21 @@ pub unsafe fn _mm_i64gather_ps_103(
     let mut indices: ::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16> = (index).clone();
     {
         let mut i: i32 = 0;
-        'loop_: while ((i) < (2)) {
+        'loop_: while (i) < (2) {
             'for_body: {
                 let mut value: f32 = 0_f32;
                 {
-                    let mut __tmp_94 = { ((&mut value as *mut f32) as *mut ::libc::c_void) };
+                    let mut __tmp_94 = { (&mut value as *mut f32) as *mut ::libc::c_void };
                     let mut __tmp_95 = {
-                        ((p as *const libc::c_char)
+                        (p as *const libc::c_char)
                             .offset(((indices.lanes[(i) as usize]) * (scale as i64)) as isize)
-                            as *const ::libc::c_void)
+                            as *const ::libc::c_void
                     };
                     if (::std::mem::size_of::<f32>()) != 0 {
                         ::std::ptr::copy_nonoverlapping(
-                            (__tmp_95),
-                            (__tmp_94),
-                            (::std::mem::size_of::<f32>()),
+                            __tmp_95,
+                            __tmp_94,
+                            ::std::mem::size_of::<f32>(),
                         )
                     }
                     (__tmp_94)
@@ -2073,23 +2073,23 @@ pub unsafe fn _mm_mask_i64gather_pd_104(
     >((mask).clone());
     {
         let mut i: i32 = 0;
-        'loop_: while ((i) < (2)) {
+        'loop_: while (i) < (2) {
             'for_body: {
                 result.lanes[(i) as usize] = others.lanes[(i) as usize];
-                if ((used.lanes[(i) as usize]) < (0_i64)) {
+                if (used.lanes[(i) as usize]) < (0_i64) {
                     let mut value: f64 = 0_f64;
                     {
-                        let mut __tmp_96 = { ((&mut value as *mut f64) as *mut ::libc::c_void) };
+                        let mut __tmp_96 = { (&mut value as *mut f64) as *mut ::libc::c_void };
                         let mut __tmp_97 = {
-                            ((p as *const libc::c_char)
+                            (p as *const libc::c_char)
                                 .offset(((indices.lanes[(i) as usize]) * (scale as i64)) as isize)
-                                as *const ::libc::c_void)
+                                as *const ::libc::c_void
                         };
                         if (::std::mem::size_of::<f64>()) != 0 {
                             ::std::ptr::copy_nonoverlapping(
-                                (__tmp_97),
-                                (__tmp_96),
-                                (::std::mem::size_of::<f64>()),
+                                __tmp_97,
+                                __tmp_96,
+                                ::std::mem::size_of::<f64>(),
                             )
                         }
                         (__tmp_96)
@@ -2112,21 +2112,21 @@ pub unsafe fn _mm_i64gather_pd_105(
     let mut indices: ::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16> = (index).clone();
     {
         let mut i: i32 = 0;
-        'loop_: while ((i) < (2)) {
+        'loop_: while (i) < (2) {
             'for_body: {
                 let mut value: f64 = 0_f64;
                 {
-                    let mut __tmp_98 = { ((&mut value as *mut f64) as *mut ::libc::c_void) };
+                    let mut __tmp_98 = { (&mut value as *mut f64) as *mut ::libc::c_void };
                     let mut __tmp_99 = {
-                        ((p as *const libc::c_char)
+                        (p as *const libc::c_char)
                             .offset(((indices.lanes[(i) as usize]) * (scale as i64)) as isize)
-                            as *const ::libc::c_void)
+                            as *const ::libc::c_void
                     };
                     if (::std::mem::size_of::<f64>()) != 0 {
                         ::std::ptr::copy_nonoverlapping(
-                            (__tmp_99),
-                            (__tmp_98),
-                            (::std::mem::size_of::<f64>()),
+                            __tmp_99,
+                            __tmp_98,
+                            ::std::mem::size_of::<f64>(),
                         )
                     }
                     (__tmp_98)
@@ -2161,23 +2161,23 @@ pub unsafe fn _mm256_mask_i32gather_epi32_106(
     >((mask).clone());
     {
         let mut i: i32 = 0;
-        'loop_: while ((i) < (8)) {
+        'loop_: while (i) < (8) {
             'for_body: {
                 result.lanes[(i) as usize] = others.lanes[(i) as usize];
-                if ((used.lanes[(i) as usize]) < (0)) {
+                if (used.lanes[(i) as usize]) < (0) {
                     let mut value: i32 = 0_i32;
                     {
-                        let mut __tmp_100 = { ((&mut value as *mut i32) as *mut ::libc::c_void) };
+                        let mut __tmp_100 = { (&mut value as *mut i32) as *mut ::libc::c_void };
                         let mut __tmp_101 = {
-                            ((p as *const libc::c_char).offset(
+                            (p as *const libc::c_char).offset(
                                 ((indices.lanes[(i) as usize] as i64) * (scale as i64)) as isize,
-                            ) as *const ::libc::c_void)
+                            ) as *const ::libc::c_void
                         };
                         if (::std::mem::size_of::<i32>()) != 0 {
                             ::std::ptr::copy_nonoverlapping(
-                                (__tmp_101),
-                                (__tmp_100),
-                                (::std::mem::size_of::<i32>()),
+                                __tmp_101,
+                                __tmp_100,
+                                ::std::mem::size_of::<i32>(),
                             )
                         }
                         (__tmp_100)
@@ -2206,21 +2206,21 @@ pub unsafe fn _mm256_i32gather_epi32_107(
     >((index).clone());
     {
         let mut i: i32 = 0;
-        'loop_: while ((i) < (8)) {
+        'loop_: while (i) < (8) {
             'for_body: {
                 let mut value: i32 = 0_i32;
                 {
-                    let mut __tmp_102 = { ((&mut value as *mut i32) as *mut ::libc::c_void) };
+                    let mut __tmp_102 = { (&mut value as *mut i32) as *mut ::libc::c_void };
                     let mut __tmp_103 = {
-                        ((p as *const libc::c_char).offset(
+                        (p as *const libc::c_char).offset(
                             ((indices.lanes[(i) as usize] as i64) * (scale as i64)) as isize,
-                        ) as *const ::libc::c_void)
+                        ) as *const ::libc::c_void
                     };
                     if (::std::mem::size_of::<i32>()) != 0 {
                         ::std::ptr::copy_nonoverlapping(
-                            (__tmp_103),
-                            (__tmp_102),
-                            (::std::mem::size_of::<i32>()),
+                            __tmp_103,
+                            __tmp_102,
+                            ::std::mem::size_of::<i32>(),
                         )
                     }
                     (__tmp_102)
@@ -2252,23 +2252,23 @@ pub unsafe fn _mm256_mask_i32gather_epi64_108(
     let mut used: ::libcc2rs::Vector<[i64; 4], ::libcc2rs::Align32> = (mask).clone();
     {
         let mut i: i32 = 0;
-        'loop_: while ((i) < (4)) {
+        'loop_: while (i) < (4) {
             'for_body: {
                 result.lanes[(i) as usize] = others.lanes[(i) as usize];
-                if ((used.lanes[(i) as usize]) < (0_i64)) {
+                if (used.lanes[(i) as usize]) < (0_i64) {
                     let mut value: i64 = 0_i64;
                     {
-                        let mut __tmp_104 = { ((&mut value as *mut i64) as *mut ::libc::c_void) };
+                        let mut __tmp_104 = { (&mut value as *mut i64) as *mut ::libc::c_void };
                         let mut __tmp_105 = {
-                            ((p as *const libc::c_char).offset(
+                            (p as *const libc::c_char).offset(
                                 ((indices.lanes[(i) as usize] as i64) * (scale as i64)) as isize,
-                            ) as *const ::libc::c_void)
+                            ) as *const ::libc::c_void
                         };
                         if (::std::mem::size_of::<i64>()) != 0 {
                             ::std::ptr::copy_nonoverlapping(
-                                (__tmp_105),
-                                (__tmp_104),
-                                (::std::mem::size_of::<i64>()),
+                                __tmp_105,
+                                __tmp_104,
+                                ::std::mem::size_of::<i64>(),
                             )
                         }
                         (__tmp_104)
@@ -2294,21 +2294,21 @@ pub unsafe fn _mm256_i32gather_epi64_109(
     >((index).clone());
     {
         let mut i: i32 = 0;
-        'loop_: while ((i) < (4)) {
+        'loop_: while (i) < (4) {
             'for_body: {
                 let mut value: i64 = 0_i64;
                 {
-                    let mut __tmp_106 = { ((&mut value as *mut i64) as *mut ::libc::c_void) };
+                    let mut __tmp_106 = { (&mut value as *mut i64) as *mut ::libc::c_void };
                     let mut __tmp_107 = {
-                        ((p as *const libc::c_char).offset(
+                        (p as *const libc::c_char).offset(
                             ((indices.lanes[(i) as usize] as i64) * (scale as i64)) as isize,
-                        ) as *const ::libc::c_void)
+                        ) as *const ::libc::c_void
                     };
                     if (::std::mem::size_of::<i64>()) != 0 {
                         ::std::ptr::copy_nonoverlapping(
-                            (__tmp_107),
-                            (__tmp_106),
-                            (::std::mem::size_of::<i64>()),
+                            __tmp_107,
+                            __tmp_106,
+                            ::std::mem::size_of::<i64>(),
                         )
                     }
                     (__tmp_106)
@@ -2340,23 +2340,23 @@ pub unsafe fn _mm256_mask_i32gather_ps_110(
     >((mask).clone());
     {
         let mut i: i32 = 0;
-        'loop_: while ((i) < (8)) {
+        'loop_: while (i) < (8) {
             'for_body: {
                 result.lanes[(i) as usize] = others.lanes[(i) as usize];
-                if ((used.lanes[(i) as usize]) < (0)) {
+                if (used.lanes[(i) as usize]) < (0) {
                     let mut value: f32 = 0_f32;
                     {
-                        let mut __tmp_108 = { ((&mut value as *mut f32) as *mut ::libc::c_void) };
+                        let mut __tmp_108 = { (&mut value as *mut f32) as *mut ::libc::c_void };
                         let mut __tmp_109 = {
-                            ((p as *const libc::c_char).offset(
+                            (p as *const libc::c_char).offset(
                                 ((indices.lanes[(i) as usize] as i64) * (scale as i64)) as isize,
-                            ) as *const ::libc::c_void)
+                            ) as *const ::libc::c_void
                         };
                         if (::std::mem::size_of::<f32>()) != 0 {
                             ::std::ptr::copy_nonoverlapping(
-                                (__tmp_109),
-                                (__tmp_108),
-                                (::std::mem::size_of::<f32>()),
+                                __tmp_109,
+                                __tmp_108,
+                                ::std::mem::size_of::<f32>(),
                             )
                         }
                         (__tmp_108)
@@ -2382,21 +2382,21 @@ pub unsafe fn _mm256_i32gather_ps_111(
     >((index).clone());
     {
         let mut i: i32 = 0;
-        'loop_: while ((i) < (8)) {
+        'loop_: while (i) < (8) {
             'for_body: {
                 let mut value: f32 = 0_f32;
                 {
-                    let mut __tmp_110 = { ((&mut value as *mut f32) as *mut ::libc::c_void) };
+                    let mut __tmp_110 = { (&mut value as *mut f32) as *mut ::libc::c_void };
                     let mut __tmp_111 = {
-                        ((p as *const libc::c_char).offset(
+                        (p as *const libc::c_char).offset(
                             ((indices.lanes[(i) as usize] as i64) * (scale as i64)) as isize,
-                        ) as *const ::libc::c_void)
+                        ) as *const ::libc::c_void
                     };
                     if (::std::mem::size_of::<f32>()) != 0 {
                         ::std::ptr::copy_nonoverlapping(
-                            (__tmp_111),
-                            (__tmp_110),
-                            (::std::mem::size_of::<f32>()),
+                            __tmp_111,
+                            __tmp_110,
+                            ::std::mem::size_of::<f32>(),
                         )
                     }
                     (__tmp_110)
@@ -2428,23 +2428,23 @@ pub unsafe fn _mm256_mask_i32gather_pd_112(
     >((mask).clone());
     {
         let mut i: i32 = 0;
-        'loop_: while ((i) < (4)) {
+        'loop_: while (i) < (4) {
             'for_body: {
                 result.lanes[(i) as usize] = others.lanes[(i) as usize];
-                if ((used.lanes[(i) as usize]) < (0_i64)) {
+                if (used.lanes[(i) as usize]) < (0_i64) {
                     let mut value: f64 = 0_f64;
                     {
-                        let mut __tmp_112 = { ((&mut value as *mut f64) as *mut ::libc::c_void) };
+                        let mut __tmp_112 = { (&mut value as *mut f64) as *mut ::libc::c_void };
                         let mut __tmp_113 = {
-                            ((p as *const libc::c_char).offset(
+                            (p as *const libc::c_char).offset(
                                 ((indices.lanes[(i) as usize] as i64) * (scale as i64)) as isize,
-                            ) as *const ::libc::c_void)
+                            ) as *const ::libc::c_void
                         };
                         if (::std::mem::size_of::<f64>()) != 0 {
                             ::std::ptr::copy_nonoverlapping(
-                                (__tmp_113),
-                                (__tmp_112),
-                                (::std::mem::size_of::<f64>()),
+                                __tmp_113,
+                                __tmp_112,
+                                ::std::mem::size_of::<f64>(),
                             )
                         }
                         (__tmp_112)
@@ -2470,21 +2470,21 @@ pub unsafe fn _mm256_i32gather_pd_113(
     >((index).clone());
     {
         let mut i: i32 = 0;
-        'loop_: while ((i) < (4)) {
+        'loop_: while (i) < (4) {
             'for_body: {
                 let mut value: f64 = 0_f64;
                 {
-                    let mut __tmp_114 = { ((&mut value as *mut f64) as *mut ::libc::c_void) };
+                    let mut __tmp_114 = { (&mut value as *mut f64) as *mut ::libc::c_void };
                     let mut __tmp_115 = {
-                        ((p as *const libc::c_char).offset(
+                        (p as *const libc::c_char).offset(
                             ((indices.lanes[(i) as usize] as i64) * (scale as i64)) as isize,
-                        ) as *const ::libc::c_void)
+                        ) as *const ::libc::c_void
                     };
                     if (::std::mem::size_of::<f64>()) != 0 {
                         ::std::ptr::copy_nonoverlapping(
-                            (__tmp_115),
-                            (__tmp_114),
-                            (::std::mem::size_of::<f64>()),
+                            __tmp_115,
+                            __tmp_114,
+                            ::std::mem::size_of::<f64>(),
                         )
                     }
                     (__tmp_114)
@@ -2516,23 +2516,23 @@ pub unsafe fn _mm256_mask_i64gather_epi32_114(
     >((mask).clone());
     {
         let mut i: i32 = 0;
-        'loop_: while ((i) < (4)) {
+        'loop_: while (i) < (4) {
             'for_body: {
                 result.lanes[(i) as usize] = others.lanes[(i) as usize];
-                if ((used.lanes[(i) as usize]) < (0)) {
+                if (used.lanes[(i) as usize]) < (0) {
                     let mut value: i32 = 0_i32;
                     {
-                        let mut __tmp_116 = { ((&mut value as *mut i32) as *mut ::libc::c_void) };
+                        let mut __tmp_116 = { (&mut value as *mut i32) as *mut ::libc::c_void };
                         let mut __tmp_117 = {
-                            ((p as *const libc::c_char)
+                            (p as *const libc::c_char)
                                 .offset(((indices.lanes[(i) as usize]) * (scale as i64)) as isize)
-                                as *const ::libc::c_void)
+                                as *const ::libc::c_void
                         };
                         if (::std::mem::size_of::<i32>()) != 0 {
                             ::std::ptr::copy_nonoverlapping(
-                                (__tmp_117),
-                                (__tmp_116),
-                                (::std::mem::size_of::<i32>()),
+                                __tmp_117,
+                                __tmp_116,
+                                ::std::mem::size_of::<i32>(),
                             )
                         }
                         (__tmp_116)
@@ -2558,21 +2558,21 @@ pub unsafe fn _mm256_i64gather_epi32_115(
     let mut indices: ::libcc2rs::Vector<[i64; 4], ::libcc2rs::Align32> = (index).clone();
     {
         let mut i: i32 = 0;
-        'loop_: while ((i) < (4)) {
+        'loop_: while (i) < (4) {
             'for_body: {
                 let mut value: i32 = 0_i32;
                 {
-                    let mut __tmp_118 = { ((&mut value as *mut i32) as *mut ::libc::c_void) };
+                    let mut __tmp_118 = { (&mut value as *mut i32) as *mut ::libc::c_void };
                     let mut __tmp_119 = {
-                        ((p as *const libc::c_char)
+                        (p as *const libc::c_char)
                             .offset(((indices.lanes[(i) as usize]) * (scale as i64)) as isize)
-                            as *const ::libc::c_void)
+                            as *const ::libc::c_void
                     };
                     if (::std::mem::size_of::<i32>()) != 0 {
                         ::std::ptr::copy_nonoverlapping(
-                            (__tmp_119),
-                            (__tmp_118),
-                            (::std::mem::size_of::<i32>()),
+                            __tmp_119,
+                            __tmp_118,
+                            ::std::mem::size_of::<i32>(),
                         )
                     }
                     (__tmp_118)
@@ -2601,23 +2601,23 @@ pub unsafe fn _mm256_mask_i64gather_epi64_116(
     let mut used: ::libcc2rs::Vector<[i64; 4], ::libcc2rs::Align32> = (mask).clone();
     {
         let mut i: i32 = 0;
-        'loop_: while ((i) < (4)) {
+        'loop_: while (i) < (4) {
             'for_body: {
                 result.lanes[(i) as usize] = others.lanes[(i) as usize];
-                if ((used.lanes[(i) as usize]) < (0_i64)) {
+                if (used.lanes[(i) as usize]) < (0_i64) {
                     let mut value: i64 = 0_i64;
                     {
-                        let mut __tmp_120 = { ((&mut value as *mut i64) as *mut ::libc::c_void) };
+                        let mut __tmp_120 = { (&mut value as *mut i64) as *mut ::libc::c_void };
                         let mut __tmp_121 = {
-                            ((p as *const libc::c_char)
+                            (p as *const libc::c_char)
                                 .offset(((indices.lanes[(i) as usize]) * (scale as i64)) as isize)
-                                as *const ::libc::c_void)
+                                as *const ::libc::c_void
                         };
                         if (::std::mem::size_of::<i64>()) != 0 {
                             ::std::ptr::copy_nonoverlapping(
-                                (__tmp_121),
-                                (__tmp_120),
-                                (::std::mem::size_of::<i64>()),
+                                __tmp_121,
+                                __tmp_120,
+                                ::std::mem::size_of::<i64>(),
                             )
                         }
                         (__tmp_120)
@@ -2640,21 +2640,21 @@ pub unsafe fn _mm256_i64gather_epi64_117(
     let mut indices: ::libcc2rs::Vector<[i64; 4], ::libcc2rs::Align32> = (index).clone();
     {
         let mut i: i32 = 0;
-        'loop_: while ((i) < (4)) {
+        'loop_: while (i) < (4) {
             'for_body: {
                 let mut value: i64 = 0_i64;
                 {
-                    let mut __tmp_122 = { ((&mut value as *mut i64) as *mut ::libc::c_void) };
+                    let mut __tmp_122 = { (&mut value as *mut i64) as *mut ::libc::c_void };
                     let mut __tmp_123 = {
-                        ((p as *const libc::c_char)
+                        (p as *const libc::c_char)
                             .offset(((indices.lanes[(i) as usize]) * (scale as i64)) as isize)
-                            as *const ::libc::c_void)
+                            as *const ::libc::c_void
                     };
                     if (::std::mem::size_of::<i64>()) != 0 {
                         ::std::ptr::copy_nonoverlapping(
-                            (__tmp_123),
-                            (__tmp_122),
-                            (::std::mem::size_of::<i64>()),
+                            __tmp_123,
+                            __tmp_122,
+                            ::std::mem::size_of::<i64>(),
                         )
                     }
                     (__tmp_122)
@@ -2683,23 +2683,23 @@ pub unsafe fn _mm256_mask_i64gather_ps_118(
     >((mask).clone());
     {
         let mut i: i32 = 0;
-        'loop_: while ((i) < (4)) {
+        'loop_: while (i) < (4) {
             'for_body: {
                 result.lanes[(i) as usize] = others.lanes[(i) as usize];
-                if ((used.lanes[(i) as usize]) < (0)) {
+                if (used.lanes[(i) as usize]) < (0) {
                     let mut value: f32 = 0_f32;
                     {
-                        let mut __tmp_124 = { ((&mut value as *mut f32) as *mut ::libc::c_void) };
+                        let mut __tmp_124 = { (&mut value as *mut f32) as *mut ::libc::c_void };
                         let mut __tmp_125 = {
-                            ((p as *const libc::c_char)
+                            (p as *const libc::c_char)
                                 .offset(((indices.lanes[(i) as usize]) * (scale as i64)) as isize)
-                                as *const ::libc::c_void)
+                                as *const ::libc::c_void
                         };
                         if (::std::mem::size_of::<f32>()) != 0 {
                             ::std::ptr::copy_nonoverlapping(
-                                (__tmp_125),
-                                (__tmp_124),
-                                (::std::mem::size_of::<f32>()),
+                                __tmp_125,
+                                __tmp_124,
+                                ::std::mem::size_of::<f32>(),
                             )
                         }
                         (__tmp_124)
@@ -2722,21 +2722,21 @@ pub unsafe fn _mm256_i64gather_ps_119(
     let mut indices: ::libcc2rs::Vector<[i64; 4], ::libcc2rs::Align32> = (index).clone();
     {
         let mut i: i32 = 0;
-        'loop_: while ((i) < (4)) {
+        'loop_: while (i) < (4) {
             'for_body: {
                 let mut value: f32 = 0_f32;
                 {
-                    let mut __tmp_126 = { ((&mut value as *mut f32) as *mut ::libc::c_void) };
+                    let mut __tmp_126 = { (&mut value as *mut f32) as *mut ::libc::c_void };
                     let mut __tmp_127 = {
-                        ((p as *const libc::c_char)
+                        (p as *const libc::c_char)
                             .offset(((indices.lanes[(i) as usize]) * (scale as i64)) as isize)
-                            as *const ::libc::c_void)
+                            as *const ::libc::c_void
                     };
                     if (::std::mem::size_of::<f32>()) != 0 {
                         ::std::ptr::copy_nonoverlapping(
-                            (__tmp_127),
-                            (__tmp_126),
-                            (::std::mem::size_of::<f32>()),
+                            __tmp_127,
+                            __tmp_126,
+                            ::std::mem::size_of::<f32>(),
                         )
                     }
                     (__tmp_126)
@@ -2765,23 +2765,23 @@ pub unsafe fn _mm256_mask_i64gather_pd_120(
     >((mask).clone());
     {
         let mut i: i32 = 0;
-        'loop_: while ((i) < (4)) {
+        'loop_: while (i) < (4) {
             'for_body: {
                 result.lanes[(i) as usize] = others.lanes[(i) as usize];
-                if ((used.lanes[(i) as usize]) < (0_i64)) {
+                if (used.lanes[(i) as usize]) < (0_i64) {
                     let mut value: f64 = 0_f64;
                     {
-                        let mut __tmp_128 = { ((&mut value as *mut f64) as *mut ::libc::c_void) };
+                        let mut __tmp_128 = { (&mut value as *mut f64) as *mut ::libc::c_void };
                         let mut __tmp_129 = {
-                            ((p as *const libc::c_char)
+                            (p as *const libc::c_char)
                                 .offset(((indices.lanes[(i) as usize]) * (scale as i64)) as isize)
-                                as *const ::libc::c_void)
+                                as *const ::libc::c_void
                         };
                         if (::std::mem::size_of::<f64>()) != 0 {
                             ::std::ptr::copy_nonoverlapping(
-                                (__tmp_129),
-                                (__tmp_128),
-                                (::std::mem::size_of::<f64>()),
+                                __tmp_129,
+                                __tmp_128,
+                                ::std::mem::size_of::<f64>(),
                             )
                         }
                         (__tmp_128)
@@ -2804,21 +2804,21 @@ pub unsafe fn _mm256_i64gather_pd_121(
     let mut indices: ::libcc2rs::Vector<[i64; 4], ::libcc2rs::Align32> = (index).clone();
     {
         let mut i: i32 = 0;
-        'loop_: while ((i) < (4)) {
+        'loop_: while (i) < (4) {
             'for_body: {
                 let mut value: f64 = 0_f64;
                 {
-                    let mut __tmp_130 = { ((&mut value as *mut f64) as *mut ::libc::c_void) };
+                    let mut __tmp_130 = { (&mut value as *mut f64) as *mut ::libc::c_void };
                     let mut __tmp_131 = {
-                        ((p as *const libc::c_char)
+                        (p as *const libc::c_char)
                             .offset(((indices.lanes[(i) as usize]) * (scale as i64)) as isize)
-                            as *const ::libc::c_void)
+                            as *const ::libc::c_void
                     };
                     if (::std::mem::size_of::<f64>()) != 0 {
                         ::std::ptr::copy_nonoverlapping(
-                            (__tmp_131),
-                            (__tmp_130),
-                            (::std::mem::size_of::<f64>()),
+                            __tmp_131,
+                            __tmp_130,
+                            ::std::mem::size_of::<f64>(),
                         )
                     }
                     (__tmp_130)
@@ -2831,20 +2831,20 @@ pub unsafe fn _mm256_i64gather_pd_121(
     return (result).clone();
 }
 pub unsafe fn _mulx_u32_122(mut a: u32, mut b: u32, mut high: *mut u32) -> u32 {
-    let mut product: u64 = (a as u64).wrapping_mul((b as u64));
-    (*high) = (((product) >> (32)) as u32);
-    return (product as u32);
+    let mut product: u64 = (a as u64).wrapping_mul(b as u64);
+    (*high) = ((product) >> (32)) as u32;
+    return product as u32;
 }
 pub unsafe fn _mulx_u64_123(mut a: u64, mut b: u64, mut high: *mut u64) -> u64 {
-    let mut product: u128 = (a as u128).wrapping_mul((b as u128));
-    (*high) = (((product) >> (64)) as u64);
-    return (product as u64);
+    let mut product: u128 = (a as u128).wrapping_mul(b as u128);
+    (*high) = ((product) >> (64)) as u64;
+    return product as u64;
 }
 pub unsafe fn _addcarry_u32_124(mut carry: u8, mut a: u32, mut b: u32, mut result: *mut u32) -> u8 {
-    let mut sum: u64 = ((a as u64).wrapping_add((b as u64)))
-        .wrapping_add(((((carry as i32) != (0)) as i32) as u64));
-    (*result) = (sum as u32);
-    return (((sum) >> (32)) as u8);
+    let mut sum: u64 =
+        ((a as u64).wrapping_add(b as u64)).wrapping_add((((carry as i32) != (0)) as i32) as u64);
+    (*result) = sum as u32;
+    return ((sum) >> (32)) as u8;
 }
 pub unsafe fn _subborrow_u32_125(
     mut borrow: u8,
@@ -2852,16 +2852,16 @@ pub unsafe fn _subborrow_u32_125(
     mut b: u32,
     mut result: *mut u32,
 ) -> u8 {
-    let mut difference: u64 = ((a as u64).wrapping_sub((b as u64)))
-        .wrapping_sub(((((borrow as i32) != (0)) as i32) as u64));
-    (*result) = (difference as u32);
-    return (((((difference) >> (32)) != (0_u64)) as i32) as u8);
+    let mut difference: u64 =
+        ((a as u64).wrapping_sub(b as u64)).wrapping_sub((((borrow as i32) != (0)) as i32) as u64);
+    (*result) = difference as u32;
+    return ((((difference) >> (32)) != (0_u64)) as i32) as u8;
 }
 pub unsafe fn _addcarry_u64_126(mut carry: u8, mut a: u64, mut b: u64, mut result: *mut u64) -> u8 {
-    let mut sum: u128 = ((a as u128).wrapping_add((b as u128)))
-        .wrapping_add(((((carry as i32) != (0)) as i32) as u128));
-    (*result) = (sum as u64);
-    return (((sum) >> (64)) as u8);
+    let mut sum: u128 = ((a as u128).wrapping_add(b as u128))
+        .wrapping_add((((carry as i32) != (0)) as i32) as u128);
+    (*result) = sum as u64;
+    return ((sum) >> (64)) as u8;
 }
 pub unsafe fn _subborrow_u64_127(
     mut borrow: u8,
@@ -2869,10 +2869,10 @@ pub unsafe fn _subborrow_u64_127(
     mut b: u64,
     mut result: *mut u64,
 ) -> u8 {
-    let mut difference: u128 = ((a as u128).wrapping_sub((b as u128)))
-        .wrapping_sub(((((borrow as i32) != (0)) as i32) as u128));
-    (*result) = (difference as u64);
-    return (((((difference) >> (64)) != (0_u128)) as i32) as u8);
+    let mut difference: u128 = ((a as u128).wrapping_sub(b as u128))
+        .wrapping_sub((((borrow as i32) != (0)) as i32) as u128);
+    (*result) = difference as u64;
+    return ((((difference) >> (64)) != (0_u128)) as i32) as u8;
 }
 pub unsafe fn _addcarryx_u32_128(
     mut carry: u8,
@@ -2893,20 +2893,20 @@ pub unsafe fn _addcarryx_u64_129(
 pub unsafe fn _loadbe_i16_130(mut p: *const ::libc::c_void) -> i16 {
     let mut value: u16 = 0_u16;
     {
-        let mut __tmp_132 = { ((&mut value as *mut u16) as *mut ::libc::c_void) };
+        let mut __tmp_132 = { (&mut value as *mut u16) as *mut ::libc::c_void };
         if (::std::mem::size_of::<u16>()) != 0 {
-            ::std::ptr::copy_nonoverlapping((p), (__tmp_132), (::std::mem::size_of::<u16>()))
+            ::std::ptr::copy_nonoverlapping(p, __tmp_132, ::std::mem::size_of::<u16>())
         }
         (__tmp_132)
     };
-    return (((value).swap_bytes()) as i16);
+    return ((value).swap_bytes()) as i16;
 }
 pub unsafe fn _storebe_i16_131(mut p: *mut ::libc::c_void, mut value: i16) {
     let mut swapped: u16 = (value as u16).swap_bytes();
     {
-        let mut __tmp_133 = { ((&mut swapped as *mut u16) as *const ::libc::c_void) };
+        let mut __tmp_133 = { (&mut swapped as *mut u16) as *const ::libc::c_void };
         if (::std::mem::size_of::<u16>()) != 0 {
-            ::std::ptr::copy_nonoverlapping((__tmp_133), (p), (::std::mem::size_of::<u16>()))
+            ::std::ptr::copy_nonoverlapping(__tmp_133, p, ::std::mem::size_of::<u16>())
         }
         (p)
     };
@@ -2914,20 +2914,20 @@ pub unsafe fn _storebe_i16_131(mut p: *mut ::libc::c_void, mut value: i16) {
 pub unsafe fn _loadbe_i32_132(mut p: *const ::libc::c_void) -> i32 {
     let mut value: u32 = 0_u32;
     {
-        let mut __tmp_134 = { ((&mut value as *mut u32) as *mut ::libc::c_void) };
+        let mut __tmp_134 = { (&mut value as *mut u32) as *mut ::libc::c_void };
         if (::std::mem::size_of::<u32>()) != 0 {
-            ::std::ptr::copy_nonoverlapping((p), (__tmp_134), (::std::mem::size_of::<u32>()))
+            ::std::ptr::copy_nonoverlapping(p, __tmp_134, ::std::mem::size_of::<u32>())
         }
         (__tmp_134)
     };
-    return (((value).swap_bytes()) as i32);
+    return ((value).swap_bytes()) as i32;
 }
 pub unsafe fn _storebe_i32_133(mut p: *mut ::libc::c_void, mut value: i32) {
     let mut swapped: u32 = (value as u32).swap_bytes();
     {
-        let mut __tmp_135 = { ((&mut swapped as *mut u32) as *const ::libc::c_void) };
+        let mut __tmp_135 = { (&mut swapped as *mut u32) as *const ::libc::c_void };
         if (::std::mem::size_of::<u32>()) != 0 {
-            ::std::ptr::copy_nonoverlapping((__tmp_135), (p), (::std::mem::size_of::<u32>()))
+            ::std::ptr::copy_nonoverlapping(__tmp_135, p, ::std::mem::size_of::<u32>())
         }
         (p)
     };
@@ -2935,20 +2935,20 @@ pub unsafe fn _storebe_i32_133(mut p: *mut ::libc::c_void, mut value: i32) {
 pub unsafe fn _loadbe_i64_134(mut p: *const ::libc::c_void) -> i64 {
     let mut value: u64 = 0_u64;
     {
-        let mut __tmp_136 = { ((&mut value as *mut u64) as *mut ::libc::c_void) };
+        let mut __tmp_136 = { (&mut value as *mut u64) as *mut ::libc::c_void };
         if (::std::mem::size_of::<u64>()) != 0 {
-            ::std::ptr::copy_nonoverlapping((p), (__tmp_136), (::std::mem::size_of::<u64>()))
+            ::std::ptr::copy_nonoverlapping(p, __tmp_136, ::std::mem::size_of::<u64>())
         }
         (__tmp_136)
     };
-    return (((value).swap_bytes()) as i64);
+    return ((value).swap_bytes()) as i64;
 }
 pub unsafe fn _storebe_i64_135(mut p: *mut ::libc::c_void, mut value: i64) {
     let mut swapped: u64 = (value as u64).swap_bytes();
     {
-        let mut __tmp_137 = { ((&mut swapped as *mut u64) as *const ::libc::c_void) };
+        let mut __tmp_137 = { (&mut swapped as *mut u64) as *const ::libc::c_void };
         if (::std::mem::size_of::<u64>()) != 0 {
-            ::std::ptr::copy_nonoverlapping((__tmp_137), (p), (::std::mem::size_of::<u64>()))
+            ::std::ptr::copy_nonoverlapping(__tmp_137, p, ::std::mem::size_of::<u64>())
         }
         (p)
     };
@@ -2956,30 +2956,30 @@ pub unsafe fn _storebe_i64_135(mut p: *mut ::libc::c_void, mut value: i64) {
 pub unsafe fn show_136(mut name: *const libc::c_char, mut p: *const ::libc::c_void, mut n: i32) {
     let mut b: [u8; 64] = [0_u8; 64];
     {
-        let mut __tmp_138 = { (b.as_mut_ptr() as *mut ::libc::c_void) };
-        let mut __tmp_139 = { (n as usize) };
+        let mut __tmp_138 = { b.as_mut_ptr() as *mut ::libc::c_void };
+        let mut __tmp_139 = { n as usize };
         if (__tmp_139) != 0 {
-            ::std::ptr::copy_nonoverlapping((p), (__tmp_138), (__tmp_139))
+            ::std::ptr::copy_nonoverlapping(p, __tmp_138, __tmp_139)
         }
         (__tmp_138)
     };
     libc::printf(
         (c"%s ".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-        (name),
+        name,
     );
     {
         let mut i: i32 = 0;
-        'loop_: while ((i) < (n)) {
+        'loop_: while (i) < (n) {
             'for_body: {
                 libc::printf(
                     (c"%02x".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-                    (b[(i) as usize] as i32),
+                    b[(i) as usize] as i32,
                 );
             }
             i.prefix_inc();
         }
     }
-    libc::puts(((c"".as_ptr().cast_mut()).cast_const()));
+    libc::puts((c"".as_ptr().cast_mut()).cast_const());
 }
 pub static mut v128i_137: std::cell::LazyCell<
     [::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>; 3],
@@ -3018,11 +3018,11 @@ pub static mut mem2_144: std::cell::LazyCell<[u8; 128]> =
 pub unsafe fn reset_145() {
     {
         let mut i: i32 = 0;
-        'loop_: while ((i) < (128)) {
+        'loop_: while (i) < (128) {
             'for_body: {
                 {
                     (*libcc2rs::get_lazy(&raw mut mem_143))[(i) as usize] =
-                        ((((i) * (7)) + (1)) as u8);
+                        (((i) * (7)) + (1)) as u8;
                     (*libcc2rs::get_lazy(&raw mut mem2_144))[(i) as usize] = 17_u8
                 };
             }
@@ -3042,93 +3042,93 @@ unsafe fn main_0() -> i32 {
     let mut d: [f64; 12] = [0_f64; 12];
     {
         let mut i: i32 = 0;
-        'loop_: while ((i) < (96)) {
+        'loop_: while (i) < (96) {
             'for_body: {
-                bytes[(i) as usize] = ((((i) * (37)) + ((i) >> (3))) as i8);
+                bytes[(i) as usize] = (((i) * (37)) + ((i) >> (3))) as i8;
             }
             i.prefix_inc();
         }
     }
     {
         let mut i: i32 = 0;
-        'loop_: while ((i) < (24)) {
+        'loop_: while (i) < (24) {
             'for_body: {
-                f[(i) as usize] = ((((i) - (9)) as f32) * (1.75_f32));
+                f[(i) as usize] = (((i) - (9)) as f32) * (1.75_f32);
             }
             i.prefix_inc();
         }
     }
     {
         let mut i: i32 = 0;
-        'loop_: while ((i) < (12)) {
+        'loop_: while (i) < (12) {
             'for_body: {
-                d[(i) as usize] = ((((i) - (4)) as f64) * (2.25_f64));
+                d[(i) as usize] = (((i) - (4)) as f64) * (2.25_f64);
             }
             i.prefix_inc();
         }
     }
     {
-        let mut __tmp_140 = { (bytes.as_mut_ptr() as *const ::libc::c_void) };
+        let mut __tmp_140 = { bytes.as_mut_ptr() as *const ::libc::c_void };
         if (::std::mem::size_of::<[::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>; 3]>()) != 0 {
             ::std::ptr::copy_nonoverlapping(
-                (__tmp_140),
-                ((*libcc2rs::get_lazy(&raw mut v128i_137)).as_mut_ptr() as *mut ::libc::c_void),
-                (::std::mem::size_of::<[::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>; 3]>()),
+                __tmp_140,
+                (*libcc2rs::get_lazy(&raw mut v128i_137)).as_mut_ptr() as *mut ::libc::c_void,
+                ::std::mem::size_of::<[::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>; 3]>(),
             )
         }
         ((*libcc2rs::get_lazy(&raw mut v128i_137)).as_mut_ptr() as *mut ::libc::c_void)
     };
     {
-        let mut __tmp_141 = { (bytes.as_mut_ptr() as *const ::libc::c_void) };
+        let mut __tmp_141 = { bytes.as_mut_ptr() as *const ::libc::c_void };
         if (::std::mem::size_of::<[::libcc2rs::Vector<[i64; 4], ::libcc2rs::Align32>; 3]>()) != 0 {
             ::std::ptr::copy_nonoverlapping(
-                (__tmp_141),
-                ((*libcc2rs::get_lazy(&raw mut v256i_140)).as_mut_ptr() as *mut ::libc::c_void),
-                (::std::mem::size_of::<[::libcc2rs::Vector<[i64; 4], ::libcc2rs::Align32>; 3]>()),
+                __tmp_141,
+                (*libcc2rs::get_lazy(&raw mut v256i_140)).as_mut_ptr() as *mut ::libc::c_void,
+                ::std::mem::size_of::<[::libcc2rs::Vector<[i64; 4], ::libcc2rs::Align32>; 3]>(),
             )
         }
         ((*libcc2rs::get_lazy(&raw mut v256i_140)).as_mut_ptr() as *mut ::libc::c_void)
     };
     {
-        let mut __tmp_142 = { (f.as_mut_ptr() as *const ::libc::c_void) };
+        let mut __tmp_142 = { f.as_mut_ptr() as *const ::libc::c_void };
         if (::std::mem::size_of::<[::libcc2rs::Vector<[f32; 4], ::libcc2rs::Align16>; 3]>()) != 0 {
             ::std::ptr::copy_nonoverlapping(
-                (__tmp_142),
-                ((*libcc2rs::get_lazy(&raw mut v128_138)).as_mut_ptr() as *mut ::libc::c_void),
-                (::std::mem::size_of::<[::libcc2rs::Vector<[f32; 4], ::libcc2rs::Align16>; 3]>()),
+                __tmp_142,
+                (*libcc2rs::get_lazy(&raw mut v128_138)).as_mut_ptr() as *mut ::libc::c_void,
+                ::std::mem::size_of::<[::libcc2rs::Vector<[f32; 4], ::libcc2rs::Align16>; 3]>(),
             )
         }
         ((*libcc2rs::get_lazy(&raw mut v128_138)).as_mut_ptr() as *mut ::libc::c_void)
     };
     {
-        let mut __tmp_143 = { (f.as_mut_ptr() as *const ::libc::c_void) };
+        let mut __tmp_143 = { f.as_mut_ptr() as *const ::libc::c_void };
         if (::std::mem::size_of::<[::libcc2rs::Vector<[f32; 8], ::libcc2rs::Align32>; 3]>()) != 0 {
             ::std::ptr::copy_nonoverlapping(
-                (__tmp_143),
-                ((*libcc2rs::get_lazy(&raw mut v256_141)).as_mut_ptr() as *mut ::libc::c_void),
-                (::std::mem::size_of::<[::libcc2rs::Vector<[f32; 8], ::libcc2rs::Align32>; 3]>()),
+                __tmp_143,
+                (*libcc2rs::get_lazy(&raw mut v256_141)).as_mut_ptr() as *mut ::libc::c_void,
+                ::std::mem::size_of::<[::libcc2rs::Vector<[f32; 8], ::libcc2rs::Align32>; 3]>(),
             )
         }
         ((*libcc2rs::get_lazy(&raw mut v256_141)).as_mut_ptr() as *mut ::libc::c_void)
     };
     {
-        let mut __tmp_144 = { (d.as_mut_ptr() as *const ::libc::c_void) };
+        let mut __tmp_144 = { d.as_mut_ptr() as *const ::libc::c_void };
         if (::std::mem::size_of::<[::libcc2rs::Vector<[f64; 2], ::libcc2rs::Align16>; 3]>()) != 0 {
             ::std::ptr::copy_nonoverlapping(
-                (__tmp_144),
-                ((*libcc2rs::get_lazy(&raw mut v128d_139)).as_mut_ptr() as *mut ::libc::c_void),
-                (::std::mem::size_of::<[::libcc2rs::Vector<[f64; 2], ::libcc2rs::Align16>; 3]>()),
+                __tmp_144,
+                (*libcc2rs::get_lazy(&raw mut v128d_139)).as_mut_ptr() as *mut ::libc::c_void,
+                ::std::mem::size_of::<[::libcc2rs::Vector<[f64; 2], ::libcc2rs::Align16>; 3]>(),
             )
         }
         ((*libcc2rs::get_lazy(&raw mut v128d_139)).as_mut_ptr() as *mut ::libc::c_void)
     };
     {
-        let mut __tmp_145 = { (d.as_mut_ptr() as *const ::libc::c_void) };
+        let mut __tmp_145 = { d.as_mut_ptr() as *const ::libc::c_void };
         if (::std::mem::size_of::<[::libcc2rs::Vector<[f64; 4], ::libcc2rs::Align32>; 3]>()) != 0 {
             ::std::ptr::copy_nonoverlapping(
-                (__tmp_145),
-                ((*libcc2rs::get_lazy(&raw mut v256d_142)).as_mut_ptr() as *mut ::libc::c_void),
-                (::std::mem::size_of::<[::libcc2rs::Vector<[f64; 4], ::libcc2rs::Align32>; 3]>()),
+                __tmp_145,
+                (*libcc2rs::get_lazy(&raw mut v256d_142)).as_mut_ptr() as *mut ::libc::c_void,
+                ::std::mem::size_of::<[::libcc2rs::Vector<[f64; 4], ::libcc2rs::Align32>; 3]>(),
             )
         }
         ((*libcc2rs::get_lazy(&raw mut v256d_142)).as_mut_ptr() as *mut ::libc::c_void)
@@ -3147,16 +3147,16 @@ unsafe fn main_0() -> i32 {
             250_u8,
             5_u32,
             250_u32,
-            ((*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *mut u32),
+            (*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *mut u32,
         );
-        ({
-            let _p: *const ::libc::c_void = ((&mut r as *mut u8) as *const ::libc::c_void);
-            let _n: i32 = (::std::mem::size_of::<u8>() as i32);
+        {
+            let _p: *const ::libc::c_void = (&mut r as *mut u8) as *const ::libc::c_void;
+            let _n: i32 = ::std::mem::size_of::<u8>() as i32;
             show_136((c"_addcarry_u32".as_ptr().cast_mut()).cast_const(), _p, _n)
-        });
+        };
         show_136(
             (c"+".as_ptr().cast_mut()).cast_const(),
-            ((*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void),
+            (*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void,
             8,
         );
     }
@@ -3166,16 +3166,16 @@ unsafe fn main_0() -> i32 {
             250_u8,
             5_u32,
             250_u32,
-            ((*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *mut u32),
+            (*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *mut u32,
         );
-        ({
-            let _p: *const ::libc::c_void = ((&mut r as *mut u8) as *const ::libc::c_void);
-            let _n: i32 = (::std::mem::size_of::<u8>() as i32);
+        {
+            let _p: *const ::libc::c_void = (&mut r as *mut u8) as *const ::libc::c_void;
+            let _n: i32 = ::std::mem::size_of::<u8>() as i32;
             show_136((c"_subborrow_u32".as_ptr().cast_mut()).cast_const(), _p, _n)
-        });
+        };
         show_136(
             (c"+".as_ptr().cast_mut()).cast_const(),
-            ((*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void),
+            (*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void,
             8,
         );
     }
@@ -3185,16 +3185,16 @@ unsafe fn main_0() -> i32 {
             250_u8,
             5_u64,
             250_u64,
-            ((*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *mut u64),
+            (*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *mut u64,
         );
-        ({
-            let _p: *const ::libc::c_void = ((&mut r as *mut u8) as *const ::libc::c_void);
-            let _n: i32 = (::std::mem::size_of::<u8>() as i32);
+        {
+            let _p: *const ::libc::c_void = (&mut r as *mut u8) as *const ::libc::c_void;
+            let _n: i32 = ::std::mem::size_of::<u8>() as i32;
             show_136((c"_addcarry_u64".as_ptr().cast_mut()).cast_const(), _p, _n)
-        });
+        };
         show_136(
             (c"+".as_ptr().cast_mut()).cast_const(),
-            ((*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void),
+            (*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void,
             8,
         );
     }
@@ -3204,16 +3204,16 @@ unsafe fn main_0() -> i32 {
             250_u8,
             5_u64,
             250_u64,
-            ((*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *mut u64),
+            (*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *mut u64,
         );
-        ({
-            let _p: *const ::libc::c_void = ((&mut r as *mut u8) as *const ::libc::c_void);
-            let _n: i32 = (::std::mem::size_of::<u8>() as i32);
+        {
+            let _p: *const ::libc::c_void = (&mut r as *mut u8) as *const ::libc::c_void;
+            let _n: i32 = ::std::mem::size_of::<u8>() as i32;
             show_136((c"_subborrow_u64".as_ptr().cast_mut()).cast_const(), _p, _n)
-        });
+        };
         show_136(
             (c"+".as_ptr().cast_mut()).cast_const(),
-            ((*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void),
+            (*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void,
             8,
         );
     }
@@ -3223,16 +3223,16 @@ unsafe fn main_0() -> i32 {
             250_u8,
             5_u32,
             250_u32,
-            ((*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *mut u32),
+            (*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *mut u32,
         );
-        ({
-            let _p: *const ::libc::c_void = ((&mut r as *mut u8) as *const ::libc::c_void);
-            let _n: i32 = (::std::mem::size_of::<u8>() as i32);
+        {
+            let _p: *const ::libc::c_void = (&mut r as *mut u8) as *const ::libc::c_void;
+            let _n: i32 = ::std::mem::size_of::<u8>() as i32;
             show_136((c"_addcarryx_u32".as_ptr().cast_mut()).cast_const(), _p, _n)
-        });
+        };
         show_136(
             (c"+".as_ptr().cast_mut()).cast_const(),
-            ((*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void),
+            (*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void,
             8,
         );
     }
@@ -3242,30 +3242,30 @@ unsafe fn main_0() -> i32 {
             250_u8,
             5_u64,
             250_u64,
-            ((*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *mut u64),
+            (*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *mut u64,
         );
-        ({
-            let _p: *const ::libc::c_void = ((&mut r as *mut u8) as *const ::libc::c_void);
-            let _n: i32 = (::std::mem::size_of::<u8>() as i32);
+        {
+            let _p: *const ::libc::c_void = (&mut r as *mut u8) as *const ::libc::c_void;
+            let _n: i32 = ::std::mem::size_of::<u8>() as i32;
             show_136((c"_addcarryx_u64".as_ptr().cast_mut()).cast_const(), _p, _n)
-        });
+        };
         show_136(
             (c"+".as_ptr().cast_mut()).cast_const(),
-            ((*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void),
+            (*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void,
             8,
         );
     }
     reset_145();
     {
         let mut r: ::libcc2rs::Vector<[i64; 4], ::libcc2rs::Align32> = _mm256_stream_load_si256_81(
-            (((*libcc2rs::get_lazy(&raw mut mem_143))
+            ((*libcc2rs::get_lazy(&raw mut mem_143))
                 .as_mut_ptr()
-                .offset((0) as isize)) as *const ::libc::c_void),
+                .offset((0) as isize)) as *const ::libc::c_void,
         );
-        ({
-            let _p: *const ::libc::c_void = ((&mut r
+        {
+            let _p: *const ::libc::c_void = (&mut r
                 as *mut ::libcc2rs::Vector<[i64; 4], ::libcc2rs::Align32>)
-                as *const ::libc::c_void);
+                as *const ::libc::c_void;
             let _n: i32 =
                 (::std::mem::size_of::<::libcc2rs::Vector<[i64; 4], ::libcc2rs::Align32>>() as i32);
             show_136(
@@ -3273,25 +3273,25 @@ unsafe fn main_0() -> i32 {
                 _p,
                 _n,
             )
-        });
+        };
         show_136(
             (c"+".as_ptr().cast_mut()).cast_const(),
-            ((*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void),
+            (*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void,
             8,
         );
     }
     reset_145();
     {
         let mut r: ::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16> = _mm_maskload_epi32_82(
-            (((*libcc2rs::get_lazy(&raw mut mem_143))
+            ((*libcc2rs::get_lazy(&raw mut mem_143))
                 .as_mut_ptr()
-                .offset((0) as isize)) as *const i32),
+                .offset((0) as isize)) as *const i32,
             (*libcc2rs::get_lazy(&raw mut v128i_137))[(0) as usize],
         );
-        ({
-            let _p: *const ::libc::c_void = ((&mut r
+        {
+            let _p: *const ::libc::c_void = (&mut r
                 as *mut ::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>)
-                as *const ::libc::c_void);
+                as *const ::libc::c_void;
             let _n: i32 =
                 (::std::mem::size_of::<::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>>() as i32);
             show_136(
@@ -3299,44 +3299,44 @@ unsafe fn main_0() -> i32 {
                 _p,
                 _n,
             )
-        });
+        };
         show_136(
             (c"+".as_ptr().cast_mut()).cast_const(),
-            ((*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void),
+            (*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void,
             8,
         );
     }
     reset_145();
-    ({
+    {
         let _mask: ::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16> =
             (*libcc2rs::get_lazy(&raw mut v128i_137))[(0) as usize];
         let _value: ::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16> =
             (*libcc2rs::get_lazy(&raw mut v128i_137))[(1) as usize];
         _mm_maskstore_epi32_83(
-            (((*libcc2rs::get_lazy(&raw mut mem2_144))
+            ((*libcc2rs::get_lazy(&raw mut mem2_144))
                 .as_mut_ptr()
-                .offset((0) as isize)) as *mut i32),
+                .offset((0) as isize)) as *mut i32,
             _mask,
             _value,
         )
-    });
+    };
     show_136(
         (c"_mm_maskstore_epi32".as_ptr().cast_mut()).cast_const(),
-        ((*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void),
+        (*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void,
         64,
     );
     reset_145();
     {
         let mut r: ::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16> = _mm_maskload_epi64_84(
-            (((*libcc2rs::get_lazy(&raw mut mem_143))
+            ((*libcc2rs::get_lazy(&raw mut mem_143))
                 .as_mut_ptr()
-                .offset((0) as isize)) as *const i64),
+                .offset((0) as isize)) as *const i64,
             (*libcc2rs::get_lazy(&raw mut v128i_137))[(0) as usize],
         );
-        ({
-            let _p: *const ::libc::c_void = ((&mut r
+        {
+            let _p: *const ::libc::c_void = (&mut r
                 as *mut ::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>)
-                as *const ::libc::c_void);
+                as *const ::libc::c_void;
             let _n: i32 =
                 (::std::mem::size_of::<::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>>() as i32);
             show_136(
@@ -3344,44 +3344,44 @@ unsafe fn main_0() -> i32 {
                 _p,
                 _n,
             )
-        });
+        };
         show_136(
             (c"+".as_ptr().cast_mut()).cast_const(),
-            ((*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void),
+            (*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void,
             8,
         );
     }
     reset_145();
-    ({
+    {
         let _mask: ::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16> =
             (*libcc2rs::get_lazy(&raw mut v128i_137))[(0) as usize];
         let _value: ::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16> =
             (*libcc2rs::get_lazy(&raw mut v128i_137))[(1) as usize];
         _mm_maskstore_epi64_85(
-            (((*libcc2rs::get_lazy(&raw mut mem2_144))
+            ((*libcc2rs::get_lazy(&raw mut mem2_144))
                 .as_mut_ptr()
-                .offset((0) as isize)) as *mut i64),
+                .offset((0) as isize)) as *mut i64,
             _mask,
             _value,
         )
-    });
+    };
     show_136(
         (c"_mm_maskstore_epi64".as_ptr().cast_mut()).cast_const(),
-        ((*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void),
+        (*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void,
         64,
     );
     reset_145();
     {
         let mut r: ::libcc2rs::Vector<[i64; 4], ::libcc2rs::Align32> = _mm256_maskload_epi32_86(
-            (((*libcc2rs::get_lazy(&raw mut mem_143))
+            ((*libcc2rs::get_lazy(&raw mut mem_143))
                 .as_mut_ptr()
-                .offset((0) as isize)) as *const i32),
+                .offset((0) as isize)) as *const i32,
             (*libcc2rs::get_lazy(&raw mut v256i_140))[(0) as usize],
         );
-        ({
-            let _p: *const ::libc::c_void = ((&mut r
+        {
+            let _p: *const ::libc::c_void = (&mut r
                 as *mut ::libcc2rs::Vector<[i64; 4], ::libcc2rs::Align32>)
-                as *const ::libc::c_void);
+                as *const ::libc::c_void;
             let _n: i32 =
                 (::std::mem::size_of::<::libcc2rs::Vector<[i64; 4], ::libcc2rs::Align32>>() as i32);
             show_136(
@@ -3389,44 +3389,44 @@ unsafe fn main_0() -> i32 {
                 _p,
                 _n,
             )
-        });
+        };
         show_136(
             (c"+".as_ptr().cast_mut()).cast_const(),
-            ((*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void),
+            (*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void,
             8,
         );
     }
     reset_145();
-    ({
+    {
         let _mask: ::libcc2rs::Vector<[i64; 4], ::libcc2rs::Align32> =
             (*libcc2rs::get_lazy(&raw mut v256i_140))[(0) as usize];
         let _value: ::libcc2rs::Vector<[i64; 4], ::libcc2rs::Align32> =
             (*libcc2rs::get_lazy(&raw mut v256i_140))[(1) as usize];
         _mm256_maskstore_epi32_87(
-            (((*libcc2rs::get_lazy(&raw mut mem2_144))
+            ((*libcc2rs::get_lazy(&raw mut mem2_144))
                 .as_mut_ptr()
-                .offset((0) as isize)) as *mut i32),
+                .offset((0) as isize)) as *mut i32,
             _mask,
             _value,
         )
-    });
+    };
     show_136(
         (c"_mm256_maskstore_epi32".as_ptr().cast_mut()).cast_const(),
-        ((*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void),
+        (*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void,
         64,
     );
     reset_145();
     {
         let mut r: ::libcc2rs::Vector<[i64; 4], ::libcc2rs::Align32> = _mm256_maskload_epi64_88(
-            (((*libcc2rs::get_lazy(&raw mut mem_143))
+            ((*libcc2rs::get_lazy(&raw mut mem_143))
                 .as_mut_ptr()
-                .offset((0) as isize)) as *const i64),
+                .offset((0) as isize)) as *const i64,
             (*libcc2rs::get_lazy(&raw mut v256i_140))[(0) as usize],
         );
-        ({
-            let _p: *const ::libc::c_void = ((&mut r
+        {
+            let _p: *const ::libc::c_void = (&mut r
                 as *mut ::libcc2rs::Vector<[i64; 4], ::libcc2rs::Align32>)
-                as *const ::libc::c_void);
+                as *const ::libc::c_void;
             let _n: i32 =
                 (::std::mem::size_of::<::libcc2rs::Vector<[i64; 4], ::libcc2rs::Align32>>() as i32);
             show_136(
@@ -3434,53 +3434,53 @@ unsafe fn main_0() -> i32 {
                 _p,
                 _n,
             )
-        });
+        };
         show_136(
             (c"+".as_ptr().cast_mut()).cast_const(),
-            ((*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void),
+            (*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void,
             8,
         );
     }
     reset_145();
-    ({
+    {
         let _mask: ::libcc2rs::Vector<[i64; 4], ::libcc2rs::Align32> =
             (*libcc2rs::get_lazy(&raw mut v256i_140))[(0) as usize];
         let _value: ::libcc2rs::Vector<[i64; 4], ::libcc2rs::Align32> =
             (*libcc2rs::get_lazy(&raw mut v256i_140))[(1) as usize];
         _mm256_maskstore_epi64_89(
-            (((*libcc2rs::get_lazy(&raw mut mem2_144))
+            ((*libcc2rs::get_lazy(&raw mut mem2_144))
                 .as_mut_ptr()
-                .offset((0) as isize)) as *mut i64),
+                .offset((0) as isize)) as *mut i64,
             _mask,
             _value,
         )
-    });
+    };
     show_136(
         (c"_mm256_maskstore_epi64".as_ptr().cast_mut()).cast_const(),
-        ((*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void),
+        (*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void,
         64,
     );
     reset_145();
     {
-        let mut r: ::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16> = ({
+        let mut r: ::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16> = {
             let _other: ::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16> =
                 (*libcc2rs::get_lazy(&raw mut v128i_137))[(0) as usize];
             let _mask: ::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16> =
                 (*libcc2rs::get_lazy(&raw mut v128i_137))[(1) as usize];
             _mm_mask_i32gather_epi32_90(
                 _other,
-                (((*libcc2rs::get_lazy(&raw mut mem_143))
+                ((*libcc2rs::get_lazy(&raw mut mem_143))
                     .as_mut_ptr()
-                    .offset((0) as isize)) as *const i32),
+                    .offset((0) as isize)) as *const i32,
                 i4,
                 _mask,
                 4,
             )
-        });
-        ({
-            let _p: *const ::libc::c_void = ((&mut r
+        };
+        {
+            let _p: *const ::libc::c_void = (&mut r
                 as *mut ::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>)
-                as *const ::libc::c_void);
+                as *const ::libc::c_void;
             let _n: i32 =
                 (::std::mem::size_of::<::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>>() as i32);
             show_136(
@@ -3488,26 +3488,26 @@ unsafe fn main_0() -> i32 {
                 _p,
                 _n,
             )
-        });
+        };
         show_136(
             (c"+".as_ptr().cast_mut()).cast_const(),
-            ((*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void),
+            (*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void,
             8,
         );
     }
     reset_145();
     {
         let mut r: ::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16> = _mm_i32gather_epi32_91(
-            (((*libcc2rs::get_lazy(&raw mut mem_143))
+            ((*libcc2rs::get_lazy(&raw mut mem_143))
                 .as_mut_ptr()
-                .offset((0) as isize)) as *const i32),
+                .offset((0) as isize)) as *const i32,
             i4,
             4,
         );
-        ({
-            let _p: *const ::libc::c_void = ((&mut r
+        {
+            let _p: *const ::libc::c_void = (&mut r
                 as *mut ::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>)
-                as *const ::libc::c_void);
+                as *const ::libc::c_void;
             let _n: i32 =
                 (::std::mem::size_of::<::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>>() as i32);
             show_136(
@@ -3515,34 +3515,34 @@ unsafe fn main_0() -> i32 {
                 _p,
                 _n,
             )
-        });
+        };
         show_136(
             (c"+".as_ptr().cast_mut()).cast_const(),
-            ((*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void),
+            (*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void,
             8,
         );
     }
     reset_145();
     {
-        let mut r: ::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16> = ({
+        let mut r: ::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16> = {
             let _other: ::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16> =
                 (*libcc2rs::get_lazy(&raw mut v128i_137))[(0) as usize];
             let _mask: ::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16> =
                 (*libcc2rs::get_lazy(&raw mut v128i_137))[(1) as usize];
             _mm_mask_i32gather_epi64_92(
                 _other,
-                (((*libcc2rs::get_lazy(&raw mut mem_143))
+                ((*libcc2rs::get_lazy(&raw mut mem_143))
                     .as_mut_ptr()
-                    .offset((0) as isize)) as *const i64),
+                    .offset((0) as isize)) as *const i64,
                 i4,
                 _mask,
                 8,
             )
-        });
-        ({
-            let _p: *const ::libc::c_void = ((&mut r
+        };
+        {
+            let _p: *const ::libc::c_void = (&mut r
                 as *mut ::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>)
-                as *const ::libc::c_void);
+                as *const ::libc::c_void;
             let _n: i32 =
                 (::std::mem::size_of::<::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>>() as i32);
             show_136(
@@ -3550,26 +3550,26 @@ unsafe fn main_0() -> i32 {
                 _p,
                 _n,
             )
-        });
+        };
         show_136(
             (c"+".as_ptr().cast_mut()).cast_const(),
-            ((*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void),
+            (*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void,
             8,
         );
     }
     reset_145();
     {
         let mut r: ::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16> = _mm_i32gather_epi64_93(
-            (((*libcc2rs::get_lazy(&raw mut mem_143))
+            ((*libcc2rs::get_lazy(&raw mut mem_143))
                 .as_mut_ptr()
-                .offset((0) as isize)) as *const i64),
+                .offset((0) as isize)) as *const i64,
             i4,
             8,
         );
-        ({
-            let _p: *const ::libc::c_void = ((&mut r
+        {
+            let _p: *const ::libc::c_void = (&mut r
                 as *mut ::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>)
-                as *const ::libc::c_void);
+                as *const ::libc::c_void;
             let _n: i32 =
                 (::std::mem::size_of::<::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>>() as i32);
             show_136(
@@ -3577,34 +3577,34 @@ unsafe fn main_0() -> i32 {
                 _p,
                 _n,
             )
-        });
+        };
         show_136(
             (c"+".as_ptr().cast_mut()).cast_const(),
-            ((*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void),
+            (*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void,
             8,
         );
     }
     reset_145();
     {
-        let mut r: ::libcc2rs::Vector<[f32; 4], ::libcc2rs::Align16> = ({
+        let mut r: ::libcc2rs::Vector<[f32; 4], ::libcc2rs::Align16> = {
             let _other: ::libcc2rs::Vector<[f32; 4], ::libcc2rs::Align16> =
                 (*libcc2rs::get_lazy(&raw mut v128_138))[(0) as usize];
             let _mask: ::libcc2rs::Vector<[f32; 4], ::libcc2rs::Align16> =
                 (*libcc2rs::get_lazy(&raw mut v128_138))[(1) as usize];
             _mm_mask_i32gather_ps_94(
                 _other,
-                (((*libcc2rs::get_lazy(&raw mut mem_143))
+                ((*libcc2rs::get_lazy(&raw mut mem_143))
                     .as_mut_ptr()
-                    .offset((0) as isize)) as *const f32),
+                    .offset((0) as isize)) as *const f32,
                 i4,
                 _mask,
                 4,
             )
-        });
-        ({
-            let _p: *const ::libc::c_void = ((&mut r
+        };
+        {
+            let _p: *const ::libc::c_void = (&mut r
                 as *mut ::libcc2rs::Vector<[f32; 4], ::libcc2rs::Align16>)
-                as *const ::libc::c_void);
+                as *const ::libc::c_void;
             let _n: i32 =
                 (::std::mem::size_of::<::libcc2rs::Vector<[f32; 4], ::libcc2rs::Align16>>() as i32);
             show_136(
@@ -3612,26 +3612,26 @@ unsafe fn main_0() -> i32 {
                 _p,
                 _n,
             )
-        });
+        };
         show_136(
             (c"+".as_ptr().cast_mut()).cast_const(),
-            ((*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void),
+            (*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void,
             8,
         );
     }
     reset_145();
     {
         let mut r: ::libcc2rs::Vector<[f32; 4], ::libcc2rs::Align16> = _mm_i32gather_ps_95(
-            (((*libcc2rs::get_lazy(&raw mut mem_143))
+            ((*libcc2rs::get_lazy(&raw mut mem_143))
                 .as_mut_ptr()
-                .offset((0) as isize)) as *const f32),
+                .offset((0) as isize)) as *const f32,
             i4,
             4,
         );
-        ({
-            let _p: *const ::libc::c_void = ((&mut r
+        {
+            let _p: *const ::libc::c_void = (&mut r
                 as *mut ::libcc2rs::Vector<[f32; 4], ::libcc2rs::Align16>)
-                as *const ::libc::c_void);
+                as *const ::libc::c_void;
             let _n: i32 =
                 (::std::mem::size_of::<::libcc2rs::Vector<[f32; 4], ::libcc2rs::Align16>>() as i32);
             show_136(
@@ -3639,34 +3639,34 @@ unsafe fn main_0() -> i32 {
                 _p,
                 _n,
             )
-        });
+        };
         show_136(
             (c"+".as_ptr().cast_mut()).cast_const(),
-            ((*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void),
+            (*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void,
             8,
         );
     }
     reset_145();
     {
-        let mut r: ::libcc2rs::Vector<[f64; 2], ::libcc2rs::Align16> = ({
+        let mut r: ::libcc2rs::Vector<[f64; 2], ::libcc2rs::Align16> = {
             let _other: ::libcc2rs::Vector<[f64; 2], ::libcc2rs::Align16> =
                 (*libcc2rs::get_lazy(&raw mut v128d_139))[(0) as usize];
             let _mask: ::libcc2rs::Vector<[f64; 2], ::libcc2rs::Align16> =
                 (*libcc2rs::get_lazy(&raw mut v128d_139))[(1) as usize];
             _mm_mask_i32gather_pd_96(
                 _other,
-                (((*libcc2rs::get_lazy(&raw mut mem_143))
+                ((*libcc2rs::get_lazy(&raw mut mem_143))
                     .as_mut_ptr()
-                    .offset((0) as isize)) as *const f64),
+                    .offset((0) as isize)) as *const f64,
                 i4,
                 _mask,
                 8,
             )
-        });
-        ({
-            let _p: *const ::libc::c_void = ((&mut r
+        };
+        {
+            let _p: *const ::libc::c_void = (&mut r
                 as *mut ::libcc2rs::Vector<[f64; 2], ::libcc2rs::Align16>)
-                as *const ::libc::c_void);
+                as *const ::libc::c_void;
             let _n: i32 =
                 (::std::mem::size_of::<::libcc2rs::Vector<[f64; 2], ::libcc2rs::Align16>>() as i32);
             show_136(
@@ -3674,26 +3674,26 @@ unsafe fn main_0() -> i32 {
                 _p,
                 _n,
             )
-        });
+        };
         show_136(
             (c"+".as_ptr().cast_mut()).cast_const(),
-            ((*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void),
+            (*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void,
             8,
         );
     }
     reset_145();
     {
         let mut r: ::libcc2rs::Vector<[f64; 2], ::libcc2rs::Align16> = _mm_i32gather_pd_97(
-            (((*libcc2rs::get_lazy(&raw mut mem_143))
+            ((*libcc2rs::get_lazy(&raw mut mem_143))
                 .as_mut_ptr()
-                .offset((0) as isize)) as *const f64),
+                .offset((0) as isize)) as *const f64,
             i4,
             8,
         );
-        ({
-            let _p: *const ::libc::c_void = ((&mut r
+        {
+            let _p: *const ::libc::c_void = (&mut r
                 as *mut ::libcc2rs::Vector<[f64; 2], ::libcc2rs::Align16>)
-                as *const ::libc::c_void);
+                as *const ::libc::c_void;
             let _n: i32 =
                 (::std::mem::size_of::<::libcc2rs::Vector<[f64; 2], ::libcc2rs::Align16>>() as i32);
             show_136(
@@ -3701,34 +3701,34 @@ unsafe fn main_0() -> i32 {
                 _p,
                 _n,
             )
-        });
+        };
         show_136(
             (c"+".as_ptr().cast_mut()).cast_const(),
-            ((*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void),
+            (*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void,
             8,
         );
     }
     reset_145();
     {
-        let mut r: ::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16> = ({
+        let mut r: ::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16> = {
             let _other: ::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16> =
                 (*libcc2rs::get_lazy(&raw mut v128i_137))[(0) as usize];
             let _mask: ::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16> =
                 (*libcc2rs::get_lazy(&raw mut v128i_137))[(1) as usize];
             _mm_mask_i64gather_epi32_98(
                 _other,
-                (((*libcc2rs::get_lazy(&raw mut mem_143))
+                ((*libcc2rs::get_lazy(&raw mut mem_143))
                     .as_mut_ptr()
-                    .offset((0) as isize)) as *const i32),
+                    .offset((0) as isize)) as *const i32,
                 l2,
                 _mask,
                 4,
             )
-        });
-        ({
-            let _p: *const ::libc::c_void = ((&mut r
+        };
+        {
+            let _p: *const ::libc::c_void = (&mut r
                 as *mut ::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>)
-                as *const ::libc::c_void);
+                as *const ::libc::c_void;
             let _n: i32 =
                 (::std::mem::size_of::<::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>>() as i32);
             show_136(
@@ -3736,26 +3736,26 @@ unsafe fn main_0() -> i32 {
                 _p,
                 _n,
             )
-        });
+        };
         show_136(
             (c"+".as_ptr().cast_mut()).cast_const(),
-            ((*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void),
+            (*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void,
             8,
         );
     }
     reset_145();
     {
         let mut r: ::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16> = _mm_i64gather_epi32_99(
-            (((*libcc2rs::get_lazy(&raw mut mem_143))
+            ((*libcc2rs::get_lazy(&raw mut mem_143))
                 .as_mut_ptr()
-                .offset((0) as isize)) as *const i32),
+                .offset((0) as isize)) as *const i32,
             l2,
             4,
         );
-        ({
-            let _p: *const ::libc::c_void = ((&mut r
+        {
+            let _p: *const ::libc::c_void = (&mut r
                 as *mut ::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>)
-                as *const ::libc::c_void);
+                as *const ::libc::c_void;
             let _n: i32 =
                 (::std::mem::size_of::<::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>>() as i32);
             show_136(
@@ -3763,34 +3763,34 @@ unsafe fn main_0() -> i32 {
                 _p,
                 _n,
             )
-        });
+        };
         show_136(
             (c"+".as_ptr().cast_mut()).cast_const(),
-            ((*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void),
+            (*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void,
             8,
         );
     }
     reset_145();
     {
-        let mut r: ::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16> = ({
+        let mut r: ::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16> = {
             let _other: ::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16> =
                 (*libcc2rs::get_lazy(&raw mut v128i_137))[(0) as usize];
             let _mask: ::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16> =
                 (*libcc2rs::get_lazy(&raw mut v128i_137))[(1) as usize];
             _mm_mask_i64gather_epi64_100(
                 _other,
-                (((*libcc2rs::get_lazy(&raw mut mem_143))
+                ((*libcc2rs::get_lazy(&raw mut mem_143))
                     .as_mut_ptr()
-                    .offset((0) as isize)) as *const i64),
+                    .offset((0) as isize)) as *const i64,
                 l2,
                 _mask,
                 8,
             )
-        });
-        ({
-            let _p: *const ::libc::c_void = ((&mut r
+        };
+        {
+            let _p: *const ::libc::c_void = (&mut r
                 as *mut ::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>)
-                as *const ::libc::c_void);
+                as *const ::libc::c_void;
             let _n: i32 =
                 (::std::mem::size_of::<::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>>() as i32);
             show_136(
@@ -3798,26 +3798,26 @@ unsafe fn main_0() -> i32 {
                 _p,
                 _n,
             )
-        });
+        };
         show_136(
             (c"+".as_ptr().cast_mut()).cast_const(),
-            ((*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void),
+            (*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void,
             8,
         );
     }
     reset_145();
     {
         let mut r: ::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16> = _mm_i64gather_epi64_101(
-            (((*libcc2rs::get_lazy(&raw mut mem_143))
+            ((*libcc2rs::get_lazy(&raw mut mem_143))
                 .as_mut_ptr()
-                .offset((0) as isize)) as *const i64),
+                .offset((0) as isize)) as *const i64,
             l2,
             8,
         );
-        ({
-            let _p: *const ::libc::c_void = ((&mut r
+        {
+            let _p: *const ::libc::c_void = (&mut r
                 as *mut ::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>)
-                as *const ::libc::c_void);
+                as *const ::libc::c_void;
             let _n: i32 =
                 (::std::mem::size_of::<::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>>() as i32);
             show_136(
@@ -3825,34 +3825,34 @@ unsafe fn main_0() -> i32 {
                 _p,
                 _n,
             )
-        });
+        };
         show_136(
             (c"+".as_ptr().cast_mut()).cast_const(),
-            ((*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void),
+            (*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void,
             8,
         );
     }
     reset_145();
     {
-        let mut r: ::libcc2rs::Vector<[f32; 4], ::libcc2rs::Align16> = ({
+        let mut r: ::libcc2rs::Vector<[f32; 4], ::libcc2rs::Align16> = {
             let _other: ::libcc2rs::Vector<[f32; 4], ::libcc2rs::Align16> =
                 (*libcc2rs::get_lazy(&raw mut v128_138))[(0) as usize];
             let _mask: ::libcc2rs::Vector<[f32; 4], ::libcc2rs::Align16> =
                 (*libcc2rs::get_lazy(&raw mut v128_138))[(1) as usize];
             _mm_mask_i64gather_ps_102(
                 _other,
-                (((*libcc2rs::get_lazy(&raw mut mem_143))
+                ((*libcc2rs::get_lazy(&raw mut mem_143))
                     .as_mut_ptr()
-                    .offset((0) as isize)) as *const f32),
+                    .offset((0) as isize)) as *const f32,
                 l2,
                 _mask,
                 4,
             )
-        });
-        ({
-            let _p: *const ::libc::c_void = ((&mut r
+        };
+        {
+            let _p: *const ::libc::c_void = (&mut r
                 as *mut ::libcc2rs::Vector<[f32; 4], ::libcc2rs::Align16>)
-                as *const ::libc::c_void);
+                as *const ::libc::c_void;
             let _n: i32 =
                 (::std::mem::size_of::<::libcc2rs::Vector<[f32; 4], ::libcc2rs::Align16>>() as i32);
             show_136(
@@ -3860,26 +3860,26 @@ unsafe fn main_0() -> i32 {
                 _p,
                 _n,
             )
-        });
+        };
         show_136(
             (c"+".as_ptr().cast_mut()).cast_const(),
-            ((*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void),
+            (*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void,
             8,
         );
     }
     reset_145();
     {
         let mut r: ::libcc2rs::Vector<[f32; 4], ::libcc2rs::Align16> = _mm_i64gather_ps_103(
-            (((*libcc2rs::get_lazy(&raw mut mem_143))
+            ((*libcc2rs::get_lazy(&raw mut mem_143))
                 .as_mut_ptr()
-                .offset((0) as isize)) as *const f32),
+                .offset((0) as isize)) as *const f32,
             l2,
             4,
         );
-        ({
-            let _p: *const ::libc::c_void = ((&mut r
+        {
+            let _p: *const ::libc::c_void = (&mut r
                 as *mut ::libcc2rs::Vector<[f32; 4], ::libcc2rs::Align16>)
-                as *const ::libc::c_void);
+                as *const ::libc::c_void;
             let _n: i32 =
                 (::std::mem::size_of::<::libcc2rs::Vector<[f32; 4], ::libcc2rs::Align16>>() as i32);
             show_136(
@@ -3887,34 +3887,34 @@ unsafe fn main_0() -> i32 {
                 _p,
                 _n,
             )
-        });
+        };
         show_136(
             (c"+".as_ptr().cast_mut()).cast_const(),
-            ((*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void),
+            (*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void,
             8,
         );
     }
     reset_145();
     {
-        let mut r: ::libcc2rs::Vector<[f64; 2], ::libcc2rs::Align16> = ({
+        let mut r: ::libcc2rs::Vector<[f64; 2], ::libcc2rs::Align16> = {
             let _other: ::libcc2rs::Vector<[f64; 2], ::libcc2rs::Align16> =
                 (*libcc2rs::get_lazy(&raw mut v128d_139))[(0) as usize];
             let _mask: ::libcc2rs::Vector<[f64; 2], ::libcc2rs::Align16> =
                 (*libcc2rs::get_lazy(&raw mut v128d_139))[(1) as usize];
             _mm_mask_i64gather_pd_104(
                 _other,
-                (((*libcc2rs::get_lazy(&raw mut mem_143))
+                ((*libcc2rs::get_lazy(&raw mut mem_143))
                     .as_mut_ptr()
-                    .offset((0) as isize)) as *const f64),
+                    .offset((0) as isize)) as *const f64,
                 l2,
                 _mask,
                 8,
             )
-        });
-        ({
-            let _p: *const ::libc::c_void = ((&mut r
+        };
+        {
+            let _p: *const ::libc::c_void = (&mut r
                 as *mut ::libcc2rs::Vector<[f64; 2], ::libcc2rs::Align16>)
-                as *const ::libc::c_void);
+                as *const ::libc::c_void;
             let _n: i32 =
                 (::std::mem::size_of::<::libcc2rs::Vector<[f64; 2], ::libcc2rs::Align16>>() as i32);
             show_136(
@@ -3922,26 +3922,26 @@ unsafe fn main_0() -> i32 {
                 _p,
                 _n,
             )
-        });
+        };
         show_136(
             (c"+".as_ptr().cast_mut()).cast_const(),
-            ((*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void),
+            (*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void,
             8,
         );
     }
     reset_145();
     {
         let mut r: ::libcc2rs::Vector<[f64; 2], ::libcc2rs::Align16> = _mm_i64gather_pd_105(
-            (((*libcc2rs::get_lazy(&raw mut mem_143))
+            ((*libcc2rs::get_lazy(&raw mut mem_143))
                 .as_mut_ptr()
-                .offset((0) as isize)) as *const f64),
+                .offset((0) as isize)) as *const f64,
             l2,
             8,
         );
-        ({
-            let _p: *const ::libc::c_void = ((&mut r
+        {
+            let _p: *const ::libc::c_void = (&mut r
                 as *mut ::libcc2rs::Vector<[f64; 2], ::libcc2rs::Align16>)
-                as *const ::libc::c_void);
+                as *const ::libc::c_void;
             let _n: i32 =
                 (::std::mem::size_of::<::libcc2rs::Vector<[f64; 2], ::libcc2rs::Align16>>() as i32);
             show_136(
@@ -3949,34 +3949,34 @@ unsafe fn main_0() -> i32 {
                 _p,
                 _n,
             )
-        });
+        };
         show_136(
             (c"+".as_ptr().cast_mut()).cast_const(),
-            ((*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void),
+            (*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void,
             8,
         );
     }
     reset_145();
     {
-        let mut r: ::libcc2rs::Vector<[i64; 4], ::libcc2rs::Align32> = ({
+        let mut r: ::libcc2rs::Vector<[i64; 4], ::libcc2rs::Align32> = {
             let _other: ::libcc2rs::Vector<[i64; 4], ::libcc2rs::Align32> =
                 (*libcc2rs::get_lazy(&raw mut v256i_140))[(0) as usize];
             let _mask: ::libcc2rs::Vector<[i64; 4], ::libcc2rs::Align32> =
                 (*libcc2rs::get_lazy(&raw mut v256i_140))[(1) as usize];
             _mm256_mask_i32gather_epi32_106(
                 _other,
-                (((*libcc2rs::get_lazy(&raw mut mem_143))
+                ((*libcc2rs::get_lazy(&raw mut mem_143))
                     .as_mut_ptr()
-                    .offset((0) as isize)) as *const i32),
+                    .offset((0) as isize)) as *const i32,
                 i8,
                 _mask,
                 4,
             )
-        });
-        ({
-            let _p: *const ::libc::c_void = ((&mut r
+        };
+        {
+            let _p: *const ::libc::c_void = (&mut r
                 as *mut ::libcc2rs::Vector<[i64; 4], ::libcc2rs::Align32>)
-                as *const ::libc::c_void);
+                as *const ::libc::c_void;
             let _n: i32 =
                 (::std::mem::size_of::<::libcc2rs::Vector<[i64; 4], ::libcc2rs::Align32>>() as i32);
             show_136(
@@ -3984,26 +3984,26 @@ unsafe fn main_0() -> i32 {
                 _p,
                 _n,
             )
-        });
+        };
         show_136(
             (c"+".as_ptr().cast_mut()).cast_const(),
-            ((*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void),
+            (*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void,
             8,
         );
     }
     reset_145();
     {
         let mut r: ::libcc2rs::Vector<[i64; 4], ::libcc2rs::Align32> = _mm256_i32gather_epi32_107(
-            (((*libcc2rs::get_lazy(&raw mut mem_143))
+            ((*libcc2rs::get_lazy(&raw mut mem_143))
                 .as_mut_ptr()
-                .offset((0) as isize)) as *const i32),
+                .offset((0) as isize)) as *const i32,
             i8,
             4,
         );
-        ({
-            let _p: *const ::libc::c_void = ((&mut r
+        {
+            let _p: *const ::libc::c_void = (&mut r
                 as *mut ::libcc2rs::Vector<[i64; 4], ::libcc2rs::Align32>)
-                as *const ::libc::c_void);
+                as *const ::libc::c_void;
             let _n: i32 =
                 (::std::mem::size_of::<::libcc2rs::Vector<[i64; 4], ::libcc2rs::Align32>>() as i32);
             show_136(
@@ -4011,34 +4011,34 @@ unsafe fn main_0() -> i32 {
                 _p,
                 _n,
             )
-        });
+        };
         show_136(
             (c"+".as_ptr().cast_mut()).cast_const(),
-            ((*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void),
+            (*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void,
             8,
         );
     }
     reset_145();
     {
-        let mut r: ::libcc2rs::Vector<[i64; 4], ::libcc2rs::Align32> = ({
+        let mut r: ::libcc2rs::Vector<[i64; 4], ::libcc2rs::Align32> = {
             let _other: ::libcc2rs::Vector<[i64; 4], ::libcc2rs::Align32> =
                 (*libcc2rs::get_lazy(&raw mut v256i_140))[(0) as usize];
             let _mask: ::libcc2rs::Vector<[i64; 4], ::libcc2rs::Align32> =
                 (*libcc2rs::get_lazy(&raw mut v256i_140))[(1) as usize];
             _mm256_mask_i32gather_epi64_108(
                 _other,
-                (((*libcc2rs::get_lazy(&raw mut mem_143))
+                ((*libcc2rs::get_lazy(&raw mut mem_143))
                     .as_mut_ptr()
-                    .offset((0) as isize)) as *const i64),
+                    .offset((0) as isize)) as *const i64,
                 i4,
                 _mask,
                 8,
             )
-        });
-        ({
-            let _p: *const ::libc::c_void = ((&mut r
+        };
+        {
+            let _p: *const ::libc::c_void = (&mut r
                 as *mut ::libcc2rs::Vector<[i64; 4], ::libcc2rs::Align32>)
-                as *const ::libc::c_void);
+                as *const ::libc::c_void;
             let _n: i32 =
                 (::std::mem::size_of::<::libcc2rs::Vector<[i64; 4], ::libcc2rs::Align32>>() as i32);
             show_136(
@@ -4046,26 +4046,26 @@ unsafe fn main_0() -> i32 {
                 _p,
                 _n,
             )
-        });
+        };
         show_136(
             (c"+".as_ptr().cast_mut()).cast_const(),
-            ((*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void),
+            (*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void,
             8,
         );
     }
     reset_145();
     {
         let mut r: ::libcc2rs::Vector<[i64; 4], ::libcc2rs::Align32> = _mm256_i32gather_epi64_109(
-            (((*libcc2rs::get_lazy(&raw mut mem_143))
+            ((*libcc2rs::get_lazy(&raw mut mem_143))
                 .as_mut_ptr()
-                .offset((0) as isize)) as *const i64),
+                .offset((0) as isize)) as *const i64,
             i4,
             8,
         );
-        ({
-            let _p: *const ::libc::c_void = ((&mut r
+        {
+            let _p: *const ::libc::c_void = (&mut r
                 as *mut ::libcc2rs::Vector<[i64; 4], ::libcc2rs::Align32>)
-                as *const ::libc::c_void);
+                as *const ::libc::c_void;
             let _n: i32 =
                 (::std::mem::size_of::<::libcc2rs::Vector<[i64; 4], ::libcc2rs::Align32>>() as i32);
             show_136(
@@ -4073,34 +4073,34 @@ unsafe fn main_0() -> i32 {
                 _p,
                 _n,
             )
-        });
+        };
         show_136(
             (c"+".as_ptr().cast_mut()).cast_const(),
-            ((*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void),
+            (*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void,
             8,
         );
     }
     reset_145();
     {
-        let mut r: ::libcc2rs::Vector<[f32; 8], ::libcc2rs::Align32> = ({
+        let mut r: ::libcc2rs::Vector<[f32; 8], ::libcc2rs::Align32> = {
             let _other: ::libcc2rs::Vector<[f32; 8], ::libcc2rs::Align32> =
                 (*libcc2rs::get_lazy(&raw mut v256_141))[(0) as usize];
             let _mask: ::libcc2rs::Vector<[f32; 8], ::libcc2rs::Align32> =
                 (*libcc2rs::get_lazy(&raw mut v256_141))[(1) as usize];
             _mm256_mask_i32gather_ps_110(
                 _other,
-                (((*libcc2rs::get_lazy(&raw mut mem_143))
+                ((*libcc2rs::get_lazy(&raw mut mem_143))
                     .as_mut_ptr()
-                    .offset((0) as isize)) as *const f32),
+                    .offset((0) as isize)) as *const f32,
                 i8,
                 _mask,
                 4,
             )
-        });
-        ({
-            let _p: *const ::libc::c_void = ((&mut r
+        };
+        {
+            let _p: *const ::libc::c_void = (&mut r
                 as *mut ::libcc2rs::Vector<[f32; 8], ::libcc2rs::Align32>)
-                as *const ::libc::c_void);
+                as *const ::libc::c_void;
             let _n: i32 =
                 (::std::mem::size_of::<::libcc2rs::Vector<[f32; 8], ::libcc2rs::Align32>>() as i32);
             show_136(
@@ -4108,26 +4108,26 @@ unsafe fn main_0() -> i32 {
                 _p,
                 _n,
             )
-        });
+        };
         show_136(
             (c"+".as_ptr().cast_mut()).cast_const(),
-            ((*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void),
+            (*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void,
             8,
         );
     }
     reset_145();
     {
         let mut r: ::libcc2rs::Vector<[f32; 8], ::libcc2rs::Align32> = _mm256_i32gather_ps_111(
-            (((*libcc2rs::get_lazy(&raw mut mem_143))
+            ((*libcc2rs::get_lazy(&raw mut mem_143))
                 .as_mut_ptr()
-                .offset((0) as isize)) as *const f32),
+                .offset((0) as isize)) as *const f32,
             i8,
             4,
         );
-        ({
-            let _p: *const ::libc::c_void = ((&mut r
+        {
+            let _p: *const ::libc::c_void = (&mut r
                 as *mut ::libcc2rs::Vector<[f32; 8], ::libcc2rs::Align32>)
-                as *const ::libc::c_void);
+                as *const ::libc::c_void;
             let _n: i32 =
                 (::std::mem::size_of::<::libcc2rs::Vector<[f32; 8], ::libcc2rs::Align32>>() as i32);
             show_136(
@@ -4135,34 +4135,34 @@ unsafe fn main_0() -> i32 {
                 _p,
                 _n,
             )
-        });
+        };
         show_136(
             (c"+".as_ptr().cast_mut()).cast_const(),
-            ((*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void),
+            (*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void,
             8,
         );
     }
     reset_145();
     {
-        let mut r: ::libcc2rs::Vector<[f64; 4], ::libcc2rs::Align32> = ({
+        let mut r: ::libcc2rs::Vector<[f64; 4], ::libcc2rs::Align32> = {
             let _other: ::libcc2rs::Vector<[f64; 4], ::libcc2rs::Align32> =
                 (*libcc2rs::get_lazy(&raw mut v256d_142))[(0) as usize];
             let _mask: ::libcc2rs::Vector<[f64; 4], ::libcc2rs::Align32> =
                 (*libcc2rs::get_lazy(&raw mut v256d_142))[(1) as usize];
             _mm256_mask_i32gather_pd_112(
                 _other,
-                (((*libcc2rs::get_lazy(&raw mut mem_143))
+                ((*libcc2rs::get_lazy(&raw mut mem_143))
                     .as_mut_ptr()
-                    .offset((0) as isize)) as *const f64),
+                    .offset((0) as isize)) as *const f64,
                 i4,
                 _mask,
                 8,
             )
-        });
-        ({
-            let _p: *const ::libc::c_void = ((&mut r
+        };
+        {
+            let _p: *const ::libc::c_void = (&mut r
                 as *mut ::libcc2rs::Vector<[f64; 4], ::libcc2rs::Align32>)
-                as *const ::libc::c_void);
+                as *const ::libc::c_void;
             let _n: i32 =
                 (::std::mem::size_of::<::libcc2rs::Vector<[f64; 4], ::libcc2rs::Align32>>() as i32);
             show_136(
@@ -4170,26 +4170,26 @@ unsafe fn main_0() -> i32 {
                 _p,
                 _n,
             )
-        });
+        };
         show_136(
             (c"+".as_ptr().cast_mut()).cast_const(),
-            ((*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void),
+            (*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void,
             8,
         );
     }
     reset_145();
     {
         let mut r: ::libcc2rs::Vector<[f64; 4], ::libcc2rs::Align32> = _mm256_i32gather_pd_113(
-            (((*libcc2rs::get_lazy(&raw mut mem_143))
+            ((*libcc2rs::get_lazy(&raw mut mem_143))
                 .as_mut_ptr()
-                .offset((0) as isize)) as *const f64),
+                .offset((0) as isize)) as *const f64,
             i4,
             8,
         );
-        ({
-            let _p: *const ::libc::c_void = ((&mut r
+        {
+            let _p: *const ::libc::c_void = (&mut r
                 as *mut ::libcc2rs::Vector<[f64; 4], ::libcc2rs::Align32>)
-                as *const ::libc::c_void);
+                as *const ::libc::c_void;
             let _n: i32 =
                 (::std::mem::size_of::<::libcc2rs::Vector<[f64; 4], ::libcc2rs::Align32>>() as i32);
             show_136(
@@ -4197,34 +4197,34 @@ unsafe fn main_0() -> i32 {
                 _p,
                 _n,
             )
-        });
+        };
         show_136(
             (c"+".as_ptr().cast_mut()).cast_const(),
-            ((*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void),
+            (*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void,
             8,
         );
     }
     reset_145();
     {
-        let mut r: ::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16> = ({
+        let mut r: ::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16> = {
             let _other: ::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16> =
                 (*libcc2rs::get_lazy(&raw mut v128i_137))[(0) as usize];
             let _mask: ::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16> =
                 (*libcc2rs::get_lazy(&raw mut v128i_137))[(1) as usize];
             _mm256_mask_i64gather_epi32_114(
                 _other,
-                (((*libcc2rs::get_lazy(&raw mut mem_143))
+                ((*libcc2rs::get_lazy(&raw mut mem_143))
                     .as_mut_ptr()
-                    .offset((0) as isize)) as *const i32),
+                    .offset((0) as isize)) as *const i32,
                 l4,
                 _mask,
                 4,
             )
-        });
-        ({
-            let _p: *const ::libc::c_void = ((&mut r
+        };
+        {
+            let _p: *const ::libc::c_void = (&mut r
                 as *mut ::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>)
-                as *const ::libc::c_void);
+                as *const ::libc::c_void;
             let _n: i32 =
                 (::std::mem::size_of::<::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>>() as i32);
             show_136(
@@ -4232,26 +4232,26 @@ unsafe fn main_0() -> i32 {
                 _p,
                 _n,
             )
-        });
+        };
         show_136(
             (c"+".as_ptr().cast_mut()).cast_const(),
-            ((*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void),
+            (*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void,
             8,
         );
     }
     reset_145();
     {
         let mut r: ::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16> = _mm256_i64gather_epi32_115(
-            (((*libcc2rs::get_lazy(&raw mut mem_143))
+            ((*libcc2rs::get_lazy(&raw mut mem_143))
                 .as_mut_ptr()
-                .offset((0) as isize)) as *const i32),
+                .offset((0) as isize)) as *const i32,
             l4,
             4,
         );
-        ({
-            let _p: *const ::libc::c_void = ((&mut r
+        {
+            let _p: *const ::libc::c_void = (&mut r
                 as *mut ::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>)
-                as *const ::libc::c_void);
+                as *const ::libc::c_void;
             let _n: i32 =
                 (::std::mem::size_of::<::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>>() as i32);
             show_136(
@@ -4259,34 +4259,34 @@ unsafe fn main_0() -> i32 {
                 _p,
                 _n,
             )
-        });
+        };
         show_136(
             (c"+".as_ptr().cast_mut()).cast_const(),
-            ((*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void),
+            (*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void,
             8,
         );
     }
     reset_145();
     {
-        let mut r: ::libcc2rs::Vector<[i64; 4], ::libcc2rs::Align32> = ({
+        let mut r: ::libcc2rs::Vector<[i64; 4], ::libcc2rs::Align32> = {
             let _other: ::libcc2rs::Vector<[i64; 4], ::libcc2rs::Align32> =
                 (*libcc2rs::get_lazy(&raw mut v256i_140))[(0) as usize];
             let _mask: ::libcc2rs::Vector<[i64; 4], ::libcc2rs::Align32> =
                 (*libcc2rs::get_lazy(&raw mut v256i_140))[(1) as usize];
             _mm256_mask_i64gather_epi64_116(
                 _other,
-                (((*libcc2rs::get_lazy(&raw mut mem_143))
+                ((*libcc2rs::get_lazy(&raw mut mem_143))
                     .as_mut_ptr()
-                    .offset((0) as isize)) as *const i64),
+                    .offset((0) as isize)) as *const i64,
                 l4,
                 _mask,
                 8,
             )
-        });
-        ({
-            let _p: *const ::libc::c_void = ((&mut r
+        };
+        {
+            let _p: *const ::libc::c_void = (&mut r
                 as *mut ::libcc2rs::Vector<[i64; 4], ::libcc2rs::Align32>)
-                as *const ::libc::c_void);
+                as *const ::libc::c_void;
             let _n: i32 =
                 (::std::mem::size_of::<::libcc2rs::Vector<[i64; 4], ::libcc2rs::Align32>>() as i32);
             show_136(
@@ -4294,26 +4294,26 @@ unsafe fn main_0() -> i32 {
                 _p,
                 _n,
             )
-        });
+        };
         show_136(
             (c"+".as_ptr().cast_mut()).cast_const(),
-            ((*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void),
+            (*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void,
             8,
         );
     }
     reset_145();
     {
         let mut r: ::libcc2rs::Vector<[i64; 4], ::libcc2rs::Align32> = _mm256_i64gather_epi64_117(
-            (((*libcc2rs::get_lazy(&raw mut mem_143))
+            ((*libcc2rs::get_lazy(&raw mut mem_143))
                 .as_mut_ptr()
-                .offset((0) as isize)) as *const i64),
+                .offset((0) as isize)) as *const i64,
             l4,
             8,
         );
-        ({
-            let _p: *const ::libc::c_void = ((&mut r
+        {
+            let _p: *const ::libc::c_void = (&mut r
                 as *mut ::libcc2rs::Vector<[i64; 4], ::libcc2rs::Align32>)
-                as *const ::libc::c_void);
+                as *const ::libc::c_void;
             let _n: i32 =
                 (::std::mem::size_of::<::libcc2rs::Vector<[i64; 4], ::libcc2rs::Align32>>() as i32);
             show_136(
@@ -4321,34 +4321,34 @@ unsafe fn main_0() -> i32 {
                 _p,
                 _n,
             )
-        });
+        };
         show_136(
             (c"+".as_ptr().cast_mut()).cast_const(),
-            ((*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void),
+            (*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void,
             8,
         );
     }
     reset_145();
     {
-        let mut r: ::libcc2rs::Vector<[f32; 4], ::libcc2rs::Align16> = ({
+        let mut r: ::libcc2rs::Vector<[f32; 4], ::libcc2rs::Align16> = {
             let _other: ::libcc2rs::Vector<[f32; 4], ::libcc2rs::Align16> =
                 (*libcc2rs::get_lazy(&raw mut v128_138))[(0) as usize];
             let _mask: ::libcc2rs::Vector<[f32; 4], ::libcc2rs::Align16> =
                 (*libcc2rs::get_lazy(&raw mut v128_138))[(1) as usize];
             _mm256_mask_i64gather_ps_118(
                 _other,
-                (((*libcc2rs::get_lazy(&raw mut mem_143))
+                ((*libcc2rs::get_lazy(&raw mut mem_143))
                     .as_mut_ptr()
-                    .offset((0) as isize)) as *const f32),
+                    .offset((0) as isize)) as *const f32,
                 l4,
                 _mask,
                 4,
             )
-        });
-        ({
-            let _p: *const ::libc::c_void = ((&mut r
+        };
+        {
+            let _p: *const ::libc::c_void = (&mut r
                 as *mut ::libcc2rs::Vector<[f32; 4], ::libcc2rs::Align16>)
-                as *const ::libc::c_void);
+                as *const ::libc::c_void;
             let _n: i32 =
                 (::std::mem::size_of::<::libcc2rs::Vector<[f32; 4], ::libcc2rs::Align16>>() as i32);
             show_136(
@@ -4356,26 +4356,26 @@ unsafe fn main_0() -> i32 {
                 _p,
                 _n,
             )
-        });
+        };
         show_136(
             (c"+".as_ptr().cast_mut()).cast_const(),
-            ((*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void),
+            (*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void,
             8,
         );
     }
     reset_145();
     {
         let mut r: ::libcc2rs::Vector<[f32; 4], ::libcc2rs::Align16> = _mm256_i64gather_ps_119(
-            (((*libcc2rs::get_lazy(&raw mut mem_143))
+            ((*libcc2rs::get_lazy(&raw mut mem_143))
                 .as_mut_ptr()
-                .offset((0) as isize)) as *const f32),
+                .offset((0) as isize)) as *const f32,
             l4,
             4,
         );
-        ({
-            let _p: *const ::libc::c_void = ((&mut r
+        {
+            let _p: *const ::libc::c_void = (&mut r
                 as *mut ::libcc2rs::Vector<[f32; 4], ::libcc2rs::Align16>)
-                as *const ::libc::c_void);
+                as *const ::libc::c_void;
             let _n: i32 =
                 (::std::mem::size_of::<::libcc2rs::Vector<[f32; 4], ::libcc2rs::Align16>>() as i32);
             show_136(
@@ -4383,34 +4383,34 @@ unsafe fn main_0() -> i32 {
                 _p,
                 _n,
             )
-        });
+        };
         show_136(
             (c"+".as_ptr().cast_mut()).cast_const(),
-            ((*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void),
+            (*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void,
             8,
         );
     }
     reset_145();
     {
-        let mut r: ::libcc2rs::Vector<[f64; 4], ::libcc2rs::Align32> = ({
+        let mut r: ::libcc2rs::Vector<[f64; 4], ::libcc2rs::Align32> = {
             let _other: ::libcc2rs::Vector<[f64; 4], ::libcc2rs::Align32> =
                 (*libcc2rs::get_lazy(&raw mut v256d_142))[(0) as usize];
             let _mask: ::libcc2rs::Vector<[f64; 4], ::libcc2rs::Align32> =
                 (*libcc2rs::get_lazy(&raw mut v256d_142))[(1) as usize];
             _mm256_mask_i64gather_pd_120(
                 _other,
-                (((*libcc2rs::get_lazy(&raw mut mem_143))
+                ((*libcc2rs::get_lazy(&raw mut mem_143))
                     .as_mut_ptr()
-                    .offset((0) as isize)) as *const f64),
+                    .offset((0) as isize)) as *const f64,
                 l4,
                 _mask,
                 8,
             )
-        });
-        ({
-            let _p: *const ::libc::c_void = ((&mut r
+        };
+        {
+            let _p: *const ::libc::c_void = (&mut r
                 as *mut ::libcc2rs::Vector<[f64; 4], ::libcc2rs::Align32>)
-                as *const ::libc::c_void);
+                as *const ::libc::c_void;
             let _n: i32 =
                 (::std::mem::size_of::<::libcc2rs::Vector<[f64; 4], ::libcc2rs::Align32>>() as i32);
             show_136(
@@ -4418,26 +4418,26 @@ unsafe fn main_0() -> i32 {
                 _p,
                 _n,
             )
-        });
+        };
         show_136(
             (c"+".as_ptr().cast_mut()).cast_const(),
-            ((*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void),
+            (*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void,
             8,
         );
     }
     reset_145();
     {
         let mut r: ::libcc2rs::Vector<[f64; 4], ::libcc2rs::Align32> = _mm256_i64gather_pd_121(
-            (((*libcc2rs::get_lazy(&raw mut mem_143))
+            ((*libcc2rs::get_lazy(&raw mut mem_143))
                 .as_mut_ptr()
-                .offset((0) as isize)) as *const f64),
+                .offset((0) as isize)) as *const f64,
             l4,
             8,
         );
-        ({
-            let _p: *const ::libc::c_void = ((&mut r
+        {
+            let _p: *const ::libc::c_void = (&mut r
                 as *mut ::libcc2rs::Vector<[f64; 4], ::libcc2rs::Align32>)
-                as *const ::libc::c_void);
+                as *const ::libc::c_void;
             let _n: i32 =
                 (::std::mem::size_of::<::libcc2rs::Vector<[f64; 4], ::libcc2rs::Align32>>() as i32);
             show_136(
@@ -4445,24 +4445,24 @@ unsafe fn main_0() -> i32 {
                 _p,
                 _n,
             )
-        });
+        };
         show_136(
             (c"+".as_ptr().cast_mut()).cast_const(),
-            ((*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void),
+            (*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void,
             8,
         );
     }
     reset_145();
     {
         let mut r: ::libcc2rs::Vector<[f32; 4], ::libcc2rs::Align16> = _mm_broadcast_ss_46(
-            (((*libcc2rs::get_lazy(&raw mut mem_143))
+            ((*libcc2rs::get_lazy(&raw mut mem_143))
                 .as_mut_ptr()
-                .offset((0) as isize)) as *const f32),
+                .offset((0) as isize)) as *const f32,
         );
-        ({
-            let _p: *const ::libc::c_void = ((&mut r
+        {
+            let _p: *const ::libc::c_void = (&mut r
                 as *mut ::libcc2rs::Vector<[f32; 4], ::libcc2rs::Align16>)
-                as *const ::libc::c_void);
+                as *const ::libc::c_void;
             let _n: i32 =
                 (::std::mem::size_of::<::libcc2rs::Vector<[f32; 4], ::libcc2rs::Align16>>() as i32);
             show_136(
@@ -4470,24 +4470,24 @@ unsafe fn main_0() -> i32 {
                 _p,
                 _n,
             )
-        });
+        };
         show_136(
             (c"+".as_ptr().cast_mut()).cast_const(),
-            ((*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void),
+            (*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void,
             8,
         );
     }
     reset_145();
     {
         let mut r: ::libcc2rs::Vector<[f32; 8], ::libcc2rs::Align32> = _mm256_broadcast_ss_47(
-            (((*libcc2rs::get_lazy(&raw mut mem_143))
+            ((*libcc2rs::get_lazy(&raw mut mem_143))
                 .as_mut_ptr()
-                .offset((0) as isize)) as *const f32),
+                .offset((0) as isize)) as *const f32,
         );
-        ({
-            let _p: *const ::libc::c_void = ((&mut r
+        {
+            let _p: *const ::libc::c_void = (&mut r
                 as *mut ::libcc2rs::Vector<[f32; 8], ::libcc2rs::Align32>)
-                as *const ::libc::c_void);
+                as *const ::libc::c_void;
             let _n: i32 =
                 (::std::mem::size_of::<::libcc2rs::Vector<[f32; 8], ::libcc2rs::Align32>>() as i32);
             show_136(
@@ -4495,24 +4495,24 @@ unsafe fn main_0() -> i32 {
                 _p,
                 _n,
             )
-        });
+        };
         show_136(
             (c"+".as_ptr().cast_mut()).cast_const(),
-            ((*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void),
+            (*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void,
             8,
         );
     }
     reset_145();
     {
         let mut r: ::libcc2rs::Vector<[f64; 4], ::libcc2rs::Align32> = _mm256_broadcast_sd_48(
-            (((*libcc2rs::get_lazy(&raw mut mem_143))
+            ((*libcc2rs::get_lazy(&raw mut mem_143))
                 .as_mut_ptr()
-                .offset((0) as isize)) as *const f64),
+                .offset((0) as isize)) as *const f64,
         );
-        ({
-            let _p: *const ::libc::c_void = ((&mut r
+        {
+            let _p: *const ::libc::c_void = (&mut r
                 as *mut ::libcc2rs::Vector<[f64; 4], ::libcc2rs::Align32>)
-                as *const ::libc::c_void);
+                as *const ::libc::c_void;
             let _n: i32 =
                 (::std::mem::size_of::<::libcc2rs::Vector<[f64; 4], ::libcc2rs::Align32>>() as i32);
             show_136(
@@ -4520,10 +4520,10 @@ unsafe fn main_0() -> i32 {
                 _p,
                 _n,
             )
-        });
+        };
         show_136(
             (c"+".as_ptr().cast_mut()).cast_const(),
-            ((*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void),
+            (*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void,
             8,
         );
     }
@@ -4535,10 +4535,10 @@ unsafe fn main_0() -> i32 {
                 .offset((0) as isize))
                 as *const ::libcc2rs::Vector<[f64; 2], ::libcc2rs::Align16>),
         );
-        ({
-            let _p: *const ::libc::c_void = ((&mut r
+        {
+            let _p: *const ::libc::c_void = (&mut r
                 as *mut ::libcc2rs::Vector<[f64; 4], ::libcc2rs::Align32>)
-                as *const ::libc::c_void);
+                as *const ::libc::c_void;
             let _n: i32 =
                 (::std::mem::size_of::<::libcc2rs::Vector<[f64; 4], ::libcc2rs::Align32>>() as i32);
             show_136(
@@ -4546,10 +4546,10 @@ unsafe fn main_0() -> i32 {
                 _p,
                 _n,
             )
-        });
+        };
         show_136(
             (c"+".as_ptr().cast_mut()).cast_const(),
-            ((*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void),
+            (*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void,
             8,
         );
     }
@@ -4561,10 +4561,10 @@ unsafe fn main_0() -> i32 {
                 .offset((0) as isize))
                 as *const ::libcc2rs::Vector<[f32; 4], ::libcc2rs::Align16>),
         );
-        ({
-            let _p: *const ::libc::c_void = ((&mut r
+        {
+            let _p: *const ::libc::c_void = (&mut r
                 as *mut ::libcc2rs::Vector<[f32; 8], ::libcc2rs::Align32>)
-                as *const ::libc::c_void);
+                as *const ::libc::c_void;
             let _n: i32 =
                 (::std::mem::size_of::<::libcc2rs::Vector<[f32; 8], ::libcc2rs::Align32>>() as i32);
             show_136(
@@ -4572,57 +4572,57 @@ unsafe fn main_0() -> i32 {
                 _p,
                 _n,
             )
-        });
+        };
         show_136(
             (c"+".as_ptr().cast_mut()).cast_const(),
-            ((*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void),
+            (*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void,
             8,
         );
     }
     reset_145();
     {
         let mut r: ::libcc2rs::Vector<[f64; 4], ::libcc2rs::Align32> = _mm256_load_pd_51(
-            (((*libcc2rs::get_lazy(&raw mut mem_143))
+            ((*libcc2rs::get_lazy(&raw mut mem_143))
                 .as_mut_ptr()
-                .offset((0) as isize)) as *const f64),
+                .offset((0) as isize)) as *const f64,
         );
-        ({
-            let _p: *const ::libc::c_void = ((&mut r
+        {
+            let _p: *const ::libc::c_void = (&mut r
                 as *mut ::libcc2rs::Vector<[f64; 4], ::libcc2rs::Align32>)
-                as *const ::libc::c_void);
+                as *const ::libc::c_void;
             let _n: i32 =
                 (::std::mem::size_of::<::libcc2rs::Vector<[f64; 4], ::libcc2rs::Align32>>() as i32);
             show_136((c"_mm256_load_pd".as_ptr().cast_mut()).cast_const(), _p, _n)
-        });
+        };
         show_136(
             (c"+".as_ptr().cast_mut()).cast_const(),
-            ((*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void),
+            (*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void,
             8,
         );
     }
     reset_145();
     _mm256_store_pd_52(
-        (((*libcc2rs::get_lazy(&raw mut mem2_144))
+        ((*libcc2rs::get_lazy(&raw mut mem2_144))
             .as_mut_ptr()
-            .offset((0) as isize)) as *mut f64),
+            .offset((0) as isize)) as *mut f64,
         (*libcc2rs::get_lazy(&raw mut v256d_142))[(0) as usize],
     );
     show_136(
         (c"_mm256_store_pd".as_ptr().cast_mut()).cast_const(),
-        ((*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void),
+        (*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void,
         64,
     );
     reset_145();
     {
         let mut r: ::libcc2rs::Vector<[f64; 4], ::libcc2rs::Align32> = _mm256_loadu_pd_53(
-            (((*libcc2rs::get_lazy(&raw mut mem_143))
+            ((*libcc2rs::get_lazy(&raw mut mem_143))
                 .as_mut_ptr()
-                .offset((0) as isize)) as *const f64),
+                .offset((0) as isize)) as *const f64,
         );
-        ({
-            let _p: *const ::libc::c_void = ((&mut r
+        {
+            let _p: *const ::libc::c_void = (&mut r
                 as *mut ::libcc2rs::Vector<[f64; 4], ::libcc2rs::Align32>)
-                as *const ::libc::c_void);
+                as *const ::libc::c_void;
             let _n: i32 =
                 (::std::mem::size_of::<::libcc2rs::Vector<[f64; 4], ::libcc2rs::Align32>>() as i32);
             show_136(
@@ -4630,81 +4630,81 @@ unsafe fn main_0() -> i32 {
                 _p,
                 _n,
             )
-        });
+        };
         show_136(
             (c"+".as_ptr().cast_mut()).cast_const(),
-            ((*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void),
+            (*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void,
             8,
         );
     }
     reset_145();
     _mm256_storeu_pd_54(
-        (((*libcc2rs::get_lazy(&raw mut mem2_144))
+        ((*libcc2rs::get_lazy(&raw mut mem2_144))
             .as_mut_ptr()
-            .offset((0) as isize)) as *mut f64),
+            .offset((0) as isize)) as *mut f64,
         (*libcc2rs::get_lazy(&raw mut v256d_142))[(0) as usize],
     );
     show_136(
         (c"_mm256_storeu_pd".as_ptr().cast_mut()).cast_const(),
-        ((*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void),
+        (*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void,
         64,
     );
     reset_145();
     _mm256_stream_pd_55(
-        (((*libcc2rs::get_lazy(&raw mut mem2_144))
+        ((*libcc2rs::get_lazy(&raw mut mem2_144))
             .as_mut_ptr()
-            .offset((0) as isize)) as *mut ::libc::c_void),
+            .offset((0) as isize)) as *mut ::libc::c_void,
         (*libcc2rs::get_lazy(&raw mut v256d_142))[(0) as usize],
     );
     show_136(
         (c"_mm256_stream_pd".as_ptr().cast_mut()).cast_const(),
-        ((*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void),
+        (*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void,
         64,
     );
     reset_145();
     {
         let mut r: ::libcc2rs::Vector<[f32; 8], ::libcc2rs::Align32> = _mm256_load_ps_56(
-            (((*libcc2rs::get_lazy(&raw mut mem_143))
+            ((*libcc2rs::get_lazy(&raw mut mem_143))
                 .as_mut_ptr()
-                .offset((0) as isize)) as *const f32),
+                .offset((0) as isize)) as *const f32,
         );
-        ({
-            let _p: *const ::libc::c_void = ((&mut r
+        {
+            let _p: *const ::libc::c_void = (&mut r
                 as *mut ::libcc2rs::Vector<[f32; 8], ::libcc2rs::Align32>)
-                as *const ::libc::c_void);
+                as *const ::libc::c_void;
             let _n: i32 =
                 (::std::mem::size_of::<::libcc2rs::Vector<[f32; 8], ::libcc2rs::Align32>>() as i32);
             show_136((c"_mm256_load_ps".as_ptr().cast_mut()).cast_const(), _p, _n)
-        });
+        };
         show_136(
             (c"+".as_ptr().cast_mut()).cast_const(),
-            ((*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void),
+            (*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void,
             8,
         );
     }
     reset_145();
     _mm256_store_ps_57(
-        (((*libcc2rs::get_lazy(&raw mut mem2_144))
+        ((*libcc2rs::get_lazy(&raw mut mem2_144))
             .as_mut_ptr()
-            .offset((0) as isize)) as *mut f32),
+            .offset((0) as isize)) as *mut f32,
         (*libcc2rs::get_lazy(&raw mut v256_141))[(0) as usize],
     );
     show_136(
         (c"_mm256_store_ps".as_ptr().cast_mut()).cast_const(),
-        ((*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void),
+        (*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void,
         64,
     );
     reset_145();
     {
         let mut r: ::libcc2rs::Vector<[f32; 8], ::libcc2rs::Align32> = _mm256_loadu_ps_58(
-            (((*libcc2rs::get_lazy(&raw mut mem_143))
+            ((*libcc2rs::get_lazy(&raw mut mem_143))
                 .as_mut_ptr()
-                .offset((0) as isize)) as *const f32),
+                .offset((0) as isize)) as *const f32,
         );
-        ({
-            let _p: *const ::libc::c_void = ((&mut r
+        {
+            let _p: *const ::libc::c_void = (&mut r
                 as *mut ::libcc2rs::Vector<[f32; 8], ::libcc2rs::Align32>)
-                as *const ::libc::c_void);
+                as *const ::libc::c_void;
             let _n: i32 =
                 (::std::mem::size_of::<::libcc2rs::Vector<[f32; 8], ::libcc2rs::Align32>>() as i32);
             show_136(
@@ -4712,35 +4712,35 @@ unsafe fn main_0() -> i32 {
                 _p,
                 _n,
             )
-        });
+        };
         show_136(
             (c"+".as_ptr().cast_mut()).cast_const(),
-            ((*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void),
+            (*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void,
             8,
         );
     }
     reset_145();
     _mm256_storeu_ps_59(
-        (((*libcc2rs::get_lazy(&raw mut mem2_144))
+        ((*libcc2rs::get_lazy(&raw mut mem2_144))
             .as_mut_ptr()
-            .offset((0) as isize)) as *mut f32),
+            .offset((0) as isize)) as *mut f32,
         (*libcc2rs::get_lazy(&raw mut v256_141))[(0) as usize],
     );
     show_136(
         (c"_mm256_storeu_ps".as_ptr().cast_mut()).cast_const(),
-        ((*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void),
+        (*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void,
         64,
     );
     reset_145();
     _mm256_stream_ps_60(
-        (((*libcc2rs::get_lazy(&raw mut mem2_144))
+        ((*libcc2rs::get_lazy(&raw mut mem2_144))
             .as_mut_ptr()
-            .offset((0) as isize)) as *mut ::libc::c_void),
+            .offset((0) as isize)) as *mut ::libc::c_void,
         (*libcc2rs::get_lazy(&raw mut v256_141))[(0) as usize],
     );
     show_136(
         (c"_mm256_stream_ps".as_ptr().cast_mut()).cast_const(),
-        ((*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void),
+        (*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void,
         64,
     );
     reset_145();
@@ -4751,10 +4751,10 @@ unsafe fn main_0() -> i32 {
                 .offset((0) as isize))
                 as *const ::libcc2rs::Vector<[i64; 4], ::libcc2rs::Align32>),
         );
-        ({
-            let _p: *const ::libc::c_void = ((&mut r
+        {
+            let _p: *const ::libc::c_void = (&mut r
                 as *mut ::libcc2rs::Vector<[i64; 4], ::libcc2rs::Align32>)
-                as *const ::libc::c_void);
+                as *const ::libc::c_void;
             let _n: i32 =
                 (::std::mem::size_of::<::libcc2rs::Vector<[i64; 4], ::libcc2rs::Align32>>() as i32);
             show_136(
@@ -4762,10 +4762,10 @@ unsafe fn main_0() -> i32 {
                 _p,
                 _n,
             )
-        });
+        };
         show_136(
             (c"+".as_ptr().cast_mut()).cast_const(),
-            ((*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void),
+            (*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void,
             8,
         );
     }
@@ -4777,10 +4777,10 @@ unsafe fn main_0() -> i32 {
                 .offset((0) as isize))
                 as *const ::libcc2rs::Vector<[i64; 4], ::libcc2rs::Align32>),
         );
-        ({
-            let _p: *const ::libc::c_void = ((&mut r
+        {
+            let _p: *const ::libc::c_void = (&mut r
                 as *mut ::libcc2rs::Vector<[i64; 4], ::libcc2rs::Align32>)
-                as *const ::libc::c_void);
+                as *const ::libc::c_void;
             let _n: i32 =
                 (::std::mem::size_of::<::libcc2rs::Vector<[i64; 4], ::libcc2rs::Align32>>() as i32);
             show_136(
@@ -4788,10 +4788,10 @@ unsafe fn main_0() -> i32 {
                 _p,
                 _n,
             )
-        });
+        };
         show_136(
             (c"+".as_ptr().cast_mut()).cast_const(),
-            ((*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void),
+            (*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void,
             8,
         );
     }
@@ -4803,10 +4803,10 @@ unsafe fn main_0() -> i32 {
                 .offset((0) as isize))
                 as *const ::libcc2rs::Vector<[i64; 4], ::libcc2rs::Align32>),
         );
-        ({
-            let _p: *const ::libc::c_void = ((&mut r
+        {
+            let _p: *const ::libc::c_void = (&mut r
                 as *mut ::libcc2rs::Vector<[i64; 4], ::libcc2rs::Align32>)
-                as *const ::libc::c_void);
+                as *const ::libc::c_void;
             let _n: i32 =
                 (::std::mem::size_of::<::libcc2rs::Vector<[i64; 4], ::libcc2rs::Align32>>() as i32);
             show_136(
@@ -4814,10 +4814,10 @@ unsafe fn main_0() -> i32 {
                 _p,
                 _n,
             )
-        });
+        };
         show_136(
             (c"+".as_ptr().cast_mut()).cast_const(),
-            ((*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void),
+            (*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void,
             8,
         );
     }
@@ -4831,7 +4831,7 @@ unsafe fn main_0() -> i32 {
     );
     show_136(
         (c"_mm256_store_si256".as_ptr().cast_mut()).cast_const(),
-        ((*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void),
+        (*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void,
         64,
     );
     reset_145();
@@ -4844,33 +4844,33 @@ unsafe fn main_0() -> i32 {
     );
     show_136(
         (c"_mm256_storeu_si256".as_ptr().cast_mut()).cast_const(),
-        ((*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void),
+        (*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void,
         64,
     );
     reset_145();
     _mm256_stream_si256_66(
-        (((*libcc2rs::get_lazy(&raw mut mem2_144))
+        ((*libcc2rs::get_lazy(&raw mut mem2_144))
             .as_mut_ptr()
-            .offset((0) as isize)) as *mut ::libc::c_void),
+            .offset((0) as isize)) as *mut ::libc::c_void,
         (*libcc2rs::get_lazy(&raw mut v256i_140))[(0) as usize],
     );
     show_136(
         (c"_mm256_stream_si256".as_ptr().cast_mut()).cast_const(),
-        ((*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void),
+        (*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void,
         64,
     );
     reset_145();
     {
         let mut r: ::libcc2rs::Vector<[f32; 4], ::libcc2rs::Align16> = _mm_maskload_ps_67(
-            (((*libcc2rs::get_lazy(&raw mut mem_143))
+            ((*libcc2rs::get_lazy(&raw mut mem_143))
                 .as_mut_ptr()
-                .offset((0) as isize)) as *const f32),
+                .offset((0) as isize)) as *const f32,
             (*libcc2rs::get_lazy(&raw mut v128i_137))[(0) as usize],
         );
-        ({
-            let _p: *const ::libc::c_void = ((&mut r
+        {
+            let _p: *const ::libc::c_void = (&mut r
                 as *mut ::libcc2rs::Vector<[f32; 4], ::libcc2rs::Align16>)
-                as *const ::libc::c_void);
+                as *const ::libc::c_void;
             let _n: i32 =
                 (::std::mem::size_of::<::libcc2rs::Vector<[f32; 4], ::libcc2rs::Align16>>() as i32);
             show_136(
@@ -4878,38 +4878,38 @@ unsafe fn main_0() -> i32 {
                 _p,
                 _n,
             )
-        });
+        };
         show_136(
             (c"+".as_ptr().cast_mut()).cast_const(),
-            ((*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void),
+            (*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void,
             8,
         );
     }
     reset_145();
     _mm_maskstore_ps_68(
-        (((*libcc2rs::get_lazy(&raw mut mem2_144))
+        ((*libcc2rs::get_lazy(&raw mut mem2_144))
             .as_mut_ptr()
-            .offset((0) as isize)) as *mut f32),
+            .offset((0) as isize)) as *mut f32,
         (*libcc2rs::get_lazy(&raw mut v128i_137))[(0) as usize],
         (*libcc2rs::get_lazy(&raw mut v128_138))[(1) as usize],
     );
     show_136(
         (c"_mm_maskstore_ps".as_ptr().cast_mut()).cast_const(),
-        ((*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void),
+        (*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void,
         64,
     );
     reset_145();
     {
         let mut r: ::libcc2rs::Vector<[f64; 2], ::libcc2rs::Align16> = _mm_maskload_pd_69(
-            (((*libcc2rs::get_lazy(&raw mut mem_143))
+            ((*libcc2rs::get_lazy(&raw mut mem_143))
                 .as_mut_ptr()
-                .offset((0) as isize)) as *const f64),
+                .offset((0) as isize)) as *const f64,
             (*libcc2rs::get_lazy(&raw mut v128i_137))[(0) as usize],
         );
-        ({
-            let _p: *const ::libc::c_void = ((&mut r
+        {
+            let _p: *const ::libc::c_void = (&mut r
                 as *mut ::libcc2rs::Vector<[f64; 2], ::libcc2rs::Align16>)
-                as *const ::libc::c_void);
+                as *const ::libc::c_void;
             let _n: i32 =
                 (::std::mem::size_of::<::libcc2rs::Vector<[f64; 2], ::libcc2rs::Align16>>() as i32);
             show_136(
@@ -4917,38 +4917,38 @@ unsafe fn main_0() -> i32 {
                 _p,
                 _n,
             )
-        });
+        };
         show_136(
             (c"+".as_ptr().cast_mut()).cast_const(),
-            ((*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void),
+            (*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void,
             8,
         );
     }
     reset_145();
     _mm_maskstore_pd_70(
-        (((*libcc2rs::get_lazy(&raw mut mem2_144))
+        ((*libcc2rs::get_lazy(&raw mut mem2_144))
             .as_mut_ptr()
-            .offset((0) as isize)) as *mut f64),
+            .offset((0) as isize)) as *mut f64,
         (*libcc2rs::get_lazy(&raw mut v128i_137))[(0) as usize],
         (*libcc2rs::get_lazy(&raw mut v128d_139))[(1) as usize],
     );
     show_136(
         (c"_mm_maskstore_pd".as_ptr().cast_mut()).cast_const(),
-        ((*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void),
+        (*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void,
         64,
     );
     reset_145();
     {
         let mut r: ::libcc2rs::Vector<[f32; 8], ::libcc2rs::Align32> = _mm256_maskload_ps_71(
-            (((*libcc2rs::get_lazy(&raw mut mem_143))
+            ((*libcc2rs::get_lazy(&raw mut mem_143))
                 .as_mut_ptr()
-                .offset((0) as isize)) as *const f32),
+                .offset((0) as isize)) as *const f32,
             (*libcc2rs::get_lazy(&raw mut v256i_140))[(0) as usize],
         );
-        ({
-            let _p: *const ::libc::c_void = ((&mut r
+        {
+            let _p: *const ::libc::c_void = (&mut r
                 as *mut ::libcc2rs::Vector<[f32; 8], ::libcc2rs::Align32>)
-                as *const ::libc::c_void);
+                as *const ::libc::c_void;
             let _n: i32 =
                 (::std::mem::size_of::<::libcc2rs::Vector<[f32; 8], ::libcc2rs::Align32>>() as i32);
             show_136(
@@ -4956,38 +4956,38 @@ unsafe fn main_0() -> i32 {
                 _p,
                 _n,
             )
-        });
+        };
         show_136(
             (c"+".as_ptr().cast_mut()).cast_const(),
-            ((*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void),
+            (*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void,
             8,
         );
     }
     reset_145();
     _mm256_maskstore_ps_72(
-        (((*libcc2rs::get_lazy(&raw mut mem2_144))
+        ((*libcc2rs::get_lazy(&raw mut mem2_144))
             .as_mut_ptr()
-            .offset((0) as isize)) as *mut f32),
+            .offset((0) as isize)) as *mut f32,
         (*libcc2rs::get_lazy(&raw mut v256i_140))[(0) as usize],
         (*libcc2rs::get_lazy(&raw mut v256_141))[(1) as usize],
     );
     show_136(
         (c"_mm256_maskstore_ps".as_ptr().cast_mut()).cast_const(),
-        ((*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void),
+        (*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void,
         64,
     );
     reset_145();
     {
         let mut r: ::libcc2rs::Vector<[f64; 4], ::libcc2rs::Align32> = _mm256_maskload_pd_73(
-            (((*libcc2rs::get_lazy(&raw mut mem_143))
+            ((*libcc2rs::get_lazy(&raw mut mem_143))
                 .as_mut_ptr()
-                .offset((0) as isize)) as *const f64),
+                .offset((0) as isize)) as *const f64,
             (*libcc2rs::get_lazy(&raw mut v256i_140))[(0) as usize],
         );
-        ({
-            let _p: *const ::libc::c_void = ((&mut r
+        {
+            let _p: *const ::libc::c_void = (&mut r
                 as *mut ::libcc2rs::Vector<[f64; 4], ::libcc2rs::Align32>)
-                as *const ::libc::c_void);
+                as *const ::libc::c_void;
             let _n: i32 =
                 (::std::mem::size_of::<::libcc2rs::Vector<[f64; 4], ::libcc2rs::Align32>>() as i32);
             show_136(
@@ -4995,41 +4995,41 @@ unsafe fn main_0() -> i32 {
                 _p,
                 _n,
             )
-        });
+        };
         show_136(
             (c"+".as_ptr().cast_mut()).cast_const(),
-            ((*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void),
+            (*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void,
             8,
         );
     }
     reset_145();
     _mm256_maskstore_pd_74(
-        (((*libcc2rs::get_lazy(&raw mut mem2_144))
+        ((*libcc2rs::get_lazy(&raw mut mem2_144))
             .as_mut_ptr()
-            .offset((0) as isize)) as *mut f64),
+            .offset((0) as isize)) as *mut f64,
         (*libcc2rs::get_lazy(&raw mut v256i_140))[(0) as usize],
         (*libcc2rs::get_lazy(&raw mut v256d_142))[(1) as usize],
     );
     show_136(
         (c"_mm256_maskstore_pd".as_ptr().cast_mut()).cast_const(),
-        ((*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void),
+        (*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void,
         64,
     );
     reset_145();
     {
-        let mut r: ::libcc2rs::Vector<[f32; 8], ::libcc2rs::Align32> = ({
-            let _high: *const f32 = (((*libcc2rs::get_lazy(&raw mut mem_143))
+        let mut r: ::libcc2rs::Vector<[f32; 8], ::libcc2rs::Align32> = {
+            let _high: *const f32 = ((*libcc2rs::get_lazy(&raw mut mem_143))
                 .as_mut_ptr()
-                .offset((0) as isize)) as *const f32);
-            let _low: *const f32 = (((*libcc2rs::get_lazy(&raw mut mem_143))
+                .offset((0) as isize)) as *const f32;
+            let _low: *const f32 = ((*libcc2rs::get_lazy(&raw mut mem_143))
                 .as_mut_ptr()
-                .offset((32) as isize)) as *const f32);
+                .offset((32) as isize)) as *const f32;
             _mm256_loadu2_m128_75(_high, _low)
-        });
-        ({
-            let _p: *const ::libc::c_void = ((&mut r
+        };
+        {
+            let _p: *const ::libc::c_void = (&mut r
                 as *mut ::libcc2rs::Vector<[f32; 8], ::libcc2rs::Align32>)
-                as *const ::libc::c_void);
+                as *const ::libc::c_void;
             let _n: i32 =
                 (::std::mem::size_of::<::libcc2rs::Vector<[f32; 8], ::libcc2rs::Align32>>() as i32);
             show_136(
@@ -5037,47 +5037,47 @@ unsafe fn main_0() -> i32 {
                 _p,
                 _n,
             )
-        });
+        };
         show_136(
             (c"+".as_ptr().cast_mut()).cast_const(),
-            ((*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void),
+            (*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void,
             8,
         );
     }
     reset_145();
-    ({
-        let _high: *mut f32 = (((*libcc2rs::get_lazy(&raw mut mem2_144))
+    {
+        let _high: *mut f32 = ((*libcc2rs::get_lazy(&raw mut mem2_144))
             .as_mut_ptr()
-            .offset((0) as isize)) as *mut f32);
-        let _low: *mut f32 = (((*libcc2rs::get_lazy(&raw mut mem2_144))
+            .offset((0) as isize)) as *mut f32;
+        let _low: *mut f32 = ((*libcc2rs::get_lazy(&raw mut mem2_144))
             .as_mut_ptr()
-            .offset((32) as isize)) as *mut f32);
+            .offset((32) as isize)) as *mut f32;
         _mm256_storeu2_m128_76(
             _high,
             _low,
             (*libcc2rs::get_lazy(&raw mut v256_141))[(0) as usize],
         )
-    });
+    };
     show_136(
         (c"_mm256_storeu2_m128".as_ptr().cast_mut()).cast_const(),
-        ((*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void),
+        (*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void,
         64,
     );
     reset_145();
     {
-        let mut r: ::libcc2rs::Vector<[f64; 4], ::libcc2rs::Align32> = ({
-            let _high: *const f64 = (((*libcc2rs::get_lazy(&raw mut mem_143))
+        let mut r: ::libcc2rs::Vector<[f64; 4], ::libcc2rs::Align32> = {
+            let _high: *const f64 = ((*libcc2rs::get_lazy(&raw mut mem_143))
                 .as_mut_ptr()
-                .offset((0) as isize)) as *const f64);
-            let _low: *const f64 = (((*libcc2rs::get_lazy(&raw mut mem_143))
+                .offset((0) as isize)) as *const f64;
+            let _low: *const f64 = ((*libcc2rs::get_lazy(&raw mut mem_143))
                 .as_mut_ptr()
-                .offset((32) as isize)) as *const f64);
+                .offset((32) as isize)) as *const f64;
             _mm256_loadu2_m128d_77(_high, _low)
-        });
-        ({
-            let _p: *const ::libc::c_void = ((&mut r
+        };
+        {
+            let _p: *const ::libc::c_void = (&mut r
                 as *mut ::libcc2rs::Vector<[f64; 4], ::libcc2rs::Align32>)
-                as *const ::libc::c_void);
+                as *const ::libc::c_void;
             let _n: i32 =
                 (::std::mem::size_of::<::libcc2rs::Vector<[f64; 4], ::libcc2rs::Align32>>() as i32);
             show_136(
@@ -5085,35 +5085,35 @@ unsafe fn main_0() -> i32 {
                 _p,
                 _n,
             )
-        });
+        };
         show_136(
             (c"+".as_ptr().cast_mut()).cast_const(),
-            ((*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void),
+            (*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void,
             8,
         );
     }
     reset_145();
-    ({
-        let _high: *mut f64 = (((*libcc2rs::get_lazy(&raw mut mem2_144))
+    {
+        let _high: *mut f64 = ((*libcc2rs::get_lazy(&raw mut mem2_144))
             .as_mut_ptr()
-            .offset((0) as isize)) as *mut f64);
-        let _low: *mut f64 = (((*libcc2rs::get_lazy(&raw mut mem2_144))
+            .offset((0) as isize)) as *mut f64;
+        let _low: *mut f64 = ((*libcc2rs::get_lazy(&raw mut mem2_144))
             .as_mut_ptr()
-            .offset((32) as isize)) as *mut f64);
+            .offset((32) as isize)) as *mut f64;
         _mm256_storeu2_m128d_78(
             _high,
             _low,
             (*libcc2rs::get_lazy(&raw mut v256d_142))[(0) as usize],
         )
-    });
+    };
     show_136(
         (c"_mm256_storeu2_m128d".as_ptr().cast_mut()).cast_const(),
-        ((*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void),
+        (*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void,
         64,
     );
     reset_145();
     {
-        let mut r: ::libcc2rs::Vector<[i64; 4], ::libcc2rs::Align32> = ({
+        let mut r: ::libcc2rs::Vector<[i64; 4], ::libcc2rs::Align32> = {
             let _high: *const ::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16> =
                 (((*libcc2rs::get_lazy(&raw mut mem_143))
                     .as_mut_ptr()
@@ -5125,11 +5125,11 @@ unsafe fn main_0() -> i32 {
                     .offset((32) as isize))
                     as *const ::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>);
             _mm256_loadu2_m128i_79(_high, _low)
-        });
-        ({
-            let _p: *const ::libc::c_void = ((&mut r
+        };
+        {
+            let _p: *const ::libc::c_void = (&mut r
                 as *mut ::libcc2rs::Vector<[i64; 4], ::libcc2rs::Align32>)
-                as *const ::libc::c_void);
+                as *const ::libc::c_void;
             let _n: i32 =
                 (::std::mem::size_of::<::libcc2rs::Vector<[i64; 4], ::libcc2rs::Align32>>() as i32);
             show_136(
@@ -5137,15 +5137,15 @@ unsafe fn main_0() -> i32 {
                 _p,
                 _n,
             )
-        });
+        };
         show_136(
             (c"+".as_ptr().cast_mut()).cast_const(),
-            ((*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void),
+            (*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void,
             8,
         );
     }
     reset_145();
-    ({
+    {
         let _high: *mut ::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16> =
             (((*libcc2rs::get_lazy(&raw mut mem2_144))
                 .as_mut_ptr()
@@ -5161,10 +5161,10 @@ unsafe fn main_0() -> i32 {
             _low,
             (*libcc2rs::get_lazy(&raw mut v256i_140))[(0) as usize],
         )
-    });
+    };
     show_136(
         (c"_mm256_storeu2_m128i".as_ptr().cast_mut()).cast_const(),
-        ((*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void),
+        (*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void,
         64,
     );
     reset_145();
@@ -5172,16 +5172,16 @@ unsafe fn main_0() -> i32 {
         let mut r: u32 = _mulx_u32_122(
             250_u32,
             5_u32,
-            ((*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *mut u32),
+            (*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *mut u32,
         );
-        ({
-            let _p: *const ::libc::c_void = ((&mut r as *mut u32) as *const ::libc::c_void);
-            let _n: i32 = (::std::mem::size_of::<u32>() as i32);
+        {
+            let _p: *const ::libc::c_void = (&mut r as *mut u32) as *const ::libc::c_void;
+            let _n: i32 = ::std::mem::size_of::<u32>() as i32;
             show_136((c"_mulx_u32".as_ptr().cast_mut()).cast_const(), _p, _n)
-        });
+        };
         show_136(
             (c"+".as_ptr().cast_mut()).cast_const(),
-            ((*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void),
+            (*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void,
             8,
         );
     }
@@ -5190,121 +5190,121 @@ unsafe fn main_0() -> i32 {
         let mut r: u64 = _mulx_u64_123(
             250_u64,
             5_u64,
-            ((*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *mut u64),
+            (*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *mut u64,
         );
-        ({
-            let _p: *const ::libc::c_void = ((&mut r as *mut u64) as *const ::libc::c_void);
-            let _n: i32 = (::std::mem::size_of::<u64>() as i32);
+        {
+            let _p: *const ::libc::c_void = (&mut r as *mut u64) as *const ::libc::c_void;
+            let _n: i32 = ::std::mem::size_of::<u64>() as i32;
             show_136((c"_mulx_u64".as_ptr().cast_mut()).cast_const(), _p, _n)
-        });
+        };
         show_136(
             (c"+".as_ptr().cast_mut()).cast_const(),
-            ((*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void),
+            (*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void,
             8,
         );
     }
     reset_145();
     {
         let mut r: ::libcc2rs::Vector<[f64; 2], ::libcc2rs::Align16> = _mm_load_pd_0(
-            (((*libcc2rs::get_lazy(&raw mut mem_143))
+            ((*libcc2rs::get_lazy(&raw mut mem_143))
                 .as_mut_ptr()
-                .offset((0) as isize)) as *const f64),
+                .offset((0) as isize)) as *const f64,
         );
-        ({
-            let _p: *const ::libc::c_void = ((&mut r
+        {
+            let _p: *const ::libc::c_void = (&mut r
                 as *mut ::libcc2rs::Vector<[f64; 2], ::libcc2rs::Align16>)
-                as *const ::libc::c_void);
+                as *const ::libc::c_void;
             let _n: i32 =
                 (::std::mem::size_of::<::libcc2rs::Vector<[f64; 2], ::libcc2rs::Align16>>() as i32);
             show_136((c"_mm_load_pd".as_ptr().cast_mut()).cast_const(), _p, _n)
-        });
+        };
         show_136(
             (c"+".as_ptr().cast_mut()).cast_const(),
-            ((*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void),
+            (*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void,
             8,
         );
     }
     reset_145();
     {
         let mut r: ::libcc2rs::Vector<[f64; 2], ::libcc2rs::Align16> = _mm_loadu_pd_1(
-            (((*libcc2rs::get_lazy(&raw mut mem_143))
+            ((*libcc2rs::get_lazy(&raw mut mem_143))
                 .as_mut_ptr()
-                .offset((0) as isize)) as *const f64),
+                .offset((0) as isize)) as *const f64,
         );
-        ({
-            let _p: *const ::libc::c_void = ((&mut r
+        {
+            let _p: *const ::libc::c_void = (&mut r
                 as *mut ::libcc2rs::Vector<[f64; 2], ::libcc2rs::Align16>)
-                as *const ::libc::c_void);
+                as *const ::libc::c_void;
             let _n: i32 =
                 (::std::mem::size_of::<::libcc2rs::Vector<[f64; 2], ::libcc2rs::Align16>>() as i32);
             show_136((c"_mm_loadu_pd".as_ptr().cast_mut()).cast_const(), _p, _n)
-        });
+        };
         show_136(
             (c"+".as_ptr().cast_mut()).cast_const(),
-            ((*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void),
+            (*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void,
             8,
         );
     }
     reset_145();
     {
         let mut r: ::libcc2rs::Vector<[f64; 2], ::libcc2rs::Align16> = _mm_load1_pd_2(
-            (((*libcc2rs::get_lazy(&raw mut mem_143))
+            ((*libcc2rs::get_lazy(&raw mut mem_143))
                 .as_mut_ptr()
-                .offset((0) as isize)) as *const f64),
+                .offset((0) as isize)) as *const f64,
         );
-        ({
-            let _p: *const ::libc::c_void = ((&mut r
+        {
+            let _p: *const ::libc::c_void = (&mut r
                 as *mut ::libcc2rs::Vector<[f64; 2], ::libcc2rs::Align16>)
-                as *const ::libc::c_void);
+                as *const ::libc::c_void;
             let _n: i32 =
                 (::std::mem::size_of::<::libcc2rs::Vector<[f64; 2], ::libcc2rs::Align16>>() as i32);
             show_136((c"_mm_load1_pd".as_ptr().cast_mut()).cast_const(), _p, _n)
-        });
+        };
         show_136(
             (c"+".as_ptr().cast_mut()).cast_const(),
-            ((*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void),
+            (*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void,
             8,
         );
     }
     reset_145();
     {
         let mut r: ::libcc2rs::Vector<[f64; 2], ::libcc2rs::Align16> = _mm_loadr_pd_3(
-            (((*libcc2rs::get_lazy(&raw mut mem_143))
+            ((*libcc2rs::get_lazy(&raw mut mem_143))
                 .as_mut_ptr()
-                .offset((0) as isize)) as *const f64),
+                .offset((0) as isize)) as *const f64,
         );
-        ({
-            let _p: *const ::libc::c_void = ((&mut r
+        {
+            let _p: *const ::libc::c_void = (&mut r
                 as *mut ::libcc2rs::Vector<[f64; 2], ::libcc2rs::Align16>)
-                as *const ::libc::c_void);
+                as *const ::libc::c_void;
             let _n: i32 =
                 (::std::mem::size_of::<::libcc2rs::Vector<[f64; 2], ::libcc2rs::Align16>>() as i32);
             show_136((c"_mm_loadr_pd".as_ptr().cast_mut()).cast_const(), _p, _n)
-        });
+        };
         show_136(
             (c"+".as_ptr().cast_mut()).cast_const(),
-            ((*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void),
+            (*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void,
             8,
         );
     }
     reset_145();
     {
         let mut r: ::libcc2rs::Vector<[f64; 2], ::libcc2rs::Align16> = _mm_load_sd_4(
-            (((*libcc2rs::get_lazy(&raw mut mem_143))
+            ((*libcc2rs::get_lazy(&raw mut mem_143))
                 .as_mut_ptr()
-                .offset((0) as isize)) as *const f64),
+                .offset((0) as isize)) as *const f64,
         );
-        ({
-            let _p: *const ::libc::c_void = ((&mut r
+        {
+            let _p: *const ::libc::c_void = (&mut r
                 as *mut ::libcc2rs::Vector<[f64; 2], ::libcc2rs::Align16>)
-                as *const ::libc::c_void);
+                as *const ::libc::c_void;
             let _n: i32 =
                 (::std::mem::size_of::<::libcc2rs::Vector<[f64; 2], ::libcc2rs::Align16>>() as i32);
             show_136((c"_mm_load_sd".as_ptr().cast_mut()).cast_const(), _p, _n)
-        });
+        };
         show_136(
             (c"+".as_ptr().cast_mut()).cast_const(),
-            ((*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void),
+            (*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void,
             8,
         );
     }
@@ -5312,21 +5312,21 @@ unsafe fn main_0() -> i32 {
     {
         let mut r: ::libcc2rs::Vector<[f64; 2], ::libcc2rs::Align16> = _mm_loadh_pd_5(
             (*libcc2rs::get_lazy(&raw mut v128d_139))[(0) as usize],
-            (((*libcc2rs::get_lazy(&raw mut mem_143))
+            ((*libcc2rs::get_lazy(&raw mut mem_143))
                 .as_mut_ptr()
-                .offset((0) as isize)) as *const f64),
+                .offset((0) as isize)) as *const f64,
         );
-        ({
-            let _p: *const ::libc::c_void = ((&mut r
+        {
+            let _p: *const ::libc::c_void = (&mut r
                 as *mut ::libcc2rs::Vector<[f64; 2], ::libcc2rs::Align16>)
-                as *const ::libc::c_void);
+                as *const ::libc::c_void;
             let _n: i32 =
                 (::std::mem::size_of::<::libcc2rs::Vector<[f64; 2], ::libcc2rs::Align16>>() as i32);
             show_136((c"_mm_loadh_pd".as_ptr().cast_mut()).cast_const(), _p, _n)
-        });
+        };
         show_136(
             (c"+".as_ptr().cast_mut()).cast_const(),
-            ((*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void),
+            (*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void,
             8,
         );
     }
@@ -5334,118 +5334,118 @@ unsafe fn main_0() -> i32 {
     {
         let mut r: ::libcc2rs::Vector<[f64; 2], ::libcc2rs::Align16> = _mm_loadl_pd_6(
             (*libcc2rs::get_lazy(&raw mut v128d_139))[(0) as usize],
-            (((*libcc2rs::get_lazy(&raw mut mem_143))
+            ((*libcc2rs::get_lazy(&raw mut mem_143))
                 .as_mut_ptr()
-                .offset((0) as isize)) as *const f64),
+                .offset((0) as isize)) as *const f64,
         );
-        ({
-            let _p: *const ::libc::c_void = ((&mut r
+        {
+            let _p: *const ::libc::c_void = (&mut r
                 as *mut ::libcc2rs::Vector<[f64; 2], ::libcc2rs::Align16>)
-                as *const ::libc::c_void);
+                as *const ::libc::c_void;
             let _n: i32 =
                 (::std::mem::size_of::<::libcc2rs::Vector<[f64; 2], ::libcc2rs::Align16>>() as i32);
             show_136((c"_mm_loadl_pd".as_ptr().cast_mut()).cast_const(), _p, _n)
-        });
+        };
         show_136(
             (c"+".as_ptr().cast_mut()).cast_const(),
-            ((*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void),
+            (*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void,
             8,
         );
     }
     reset_145();
     _mm_store_sd_7(
-        (((*libcc2rs::get_lazy(&raw mut mem2_144))
+        ((*libcc2rs::get_lazy(&raw mut mem2_144))
             .as_mut_ptr()
-            .offset((0) as isize)) as *mut f64),
+            .offset((0) as isize)) as *mut f64,
         (*libcc2rs::get_lazy(&raw mut v128d_139))[(0) as usize],
     );
     show_136(
         (c"_mm_store_sd".as_ptr().cast_mut()).cast_const(),
-        ((*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void),
+        (*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void,
         64,
     );
     reset_145();
     _mm_storel_pd_8(
-        (((*libcc2rs::get_lazy(&raw mut mem2_144))
+        ((*libcc2rs::get_lazy(&raw mut mem2_144))
             .as_mut_ptr()
-            .offset((0) as isize)) as *mut f64),
+            .offset((0) as isize)) as *mut f64,
         (*libcc2rs::get_lazy(&raw mut v128d_139))[(0) as usize],
     );
     show_136(
         (c"_mm_storel_pd".as_ptr().cast_mut()).cast_const(),
-        ((*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void),
+        (*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void,
         64,
     );
     reset_145();
     _mm_storeh_pd_9(
-        (((*libcc2rs::get_lazy(&raw mut mem2_144))
+        ((*libcc2rs::get_lazy(&raw mut mem2_144))
             .as_mut_ptr()
-            .offset((0) as isize)) as *mut f64),
+            .offset((0) as isize)) as *mut f64,
         (*libcc2rs::get_lazy(&raw mut v128d_139))[(0) as usize],
     );
     show_136(
         (c"_mm_storeh_pd".as_ptr().cast_mut()).cast_const(),
-        ((*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void),
+        (*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void,
         64,
     );
     reset_145();
     _mm_store_pd_10(
-        (((*libcc2rs::get_lazy(&raw mut mem2_144))
+        ((*libcc2rs::get_lazy(&raw mut mem2_144))
             .as_mut_ptr()
-            .offset((0) as isize)) as *mut f64),
+            .offset((0) as isize)) as *mut f64,
         (*libcc2rs::get_lazy(&raw mut v128d_139))[(0) as usize],
     );
     show_136(
         (c"_mm_store_pd".as_ptr().cast_mut()).cast_const(),
-        ((*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void),
+        (*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void,
         64,
     );
     reset_145();
     _mm_storeu_pd_11(
-        (((*libcc2rs::get_lazy(&raw mut mem2_144))
+        ((*libcc2rs::get_lazy(&raw mut mem2_144))
             .as_mut_ptr()
-            .offset((0) as isize)) as *mut f64),
+            .offset((0) as isize)) as *mut f64,
         (*libcc2rs::get_lazy(&raw mut v128d_139))[(0) as usize],
     );
     show_136(
         (c"_mm_storeu_pd".as_ptr().cast_mut()).cast_const(),
-        ((*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void),
+        (*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void,
         64,
     );
     reset_145();
     _mm_store1_pd_12(
-        (((*libcc2rs::get_lazy(&raw mut mem2_144))
+        ((*libcc2rs::get_lazy(&raw mut mem2_144))
             .as_mut_ptr()
-            .offset((0) as isize)) as *mut f64),
+            .offset((0) as isize)) as *mut f64,
         (*libcc2rs::get_lazy(&raw mut v128d_139))[(0) as usize],
     );
     show_136(
         (c"_mm_store1_pd".as_ptr().cast_mut()).cast_const(),
-        ((*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void),
+        (*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void,
         64,
     );
     reset_145();
     _mm_store_pd1_13(
-        (((*libcc2rs::get_lazy(&raw mut mem2_144))
+        ((*libcc2rs::get_lazy(&raw mut mem2_144))
             .as_mut_ptr()
-            .offset((0) as isize)) as *mut f64),
+            .offset((0) as isize)) as *mut f64,
         (*libcc2rs::get_lazy(&raw mut v128d_139))[(0) as usize],
     );
     show_136(
         (c"_mm_store_pd1".as_ptr().cast_mut()).cast_const(),
-        ((*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void),
+        (*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void,
         64,
     );
     reset_145();
     _mm_storer_pd_14(
-        (((*libcc2rs::get_lazy(&raw mut mem2_144))
+        ((*libcc2rs::get_lazy(&raw mut mem2_144))
             .as_mut_ptr()
-            .offset((0) as isize)) as *mut f64),
+            .offset((0) as isize)) as *mut f64,
         (*libcc2rs::get_lazy(&raw mut v128d_139))[(0) as usize],
     );
     show_136(
         (c"_mm_storer_pd".as_ptr().cast_mut()).cast_const(),
-        ((*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void),
+        (*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void,
         64,
     );
     reset_145();
@@ -5456,17 +5456,17 @@ unsafe fn main_0() -> i32 {
                 .offset((0) as isize))
                 as *const ::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>),
         );
-        ({
-            let _p: *const ::libc::c_void = ((&mut r
+        {
+            let _p: *const ::libc::c_void = (&mut r
                 as *mut ::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>)
-                as *const ::libc::c_void);
+                as *const ::libc::c_void;
             let _n: i32 =
                 (::std::mem::size_of::<::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>>() as i32);
             show_136((c"_mm_load_si128".as_ptr().cast_mut()).cast_const(), _p, _n)
-        });
+        };
         show_136(
             (c"+".as_ptr().cast_mut()).cast_const(),
-            ((*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void),
+            (*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void,
             8,
         );
     }
@@ -5478,10 +5478,10 @@ unsafe fn main_0() -> i32 {
                 .offset((0) as isize))
                 as *const ::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>),
         );
-        ({
-            let _p: *const ::libc::c_void = ((&mut r
+        {
+            let _p: *const ::libc::c_void = (&mut r
                 as *mut ::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>)
-                as *const ::libc::c_void);
+                as *const ::libc::c_void;
             let _n: i32 =
                 (::std::mem::size_of::<::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>>() as i32);
             show_136(
@@ -5489,110 +5489,110 @@ unsafe fn main_0() -> i32 {
                 _p,
                 _n,
             )
-        });
+        };
         show_136(
             (c"+".as_ptr().cast_mut()).cast_const(),
-            ((*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void),
+            (*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void,
             8,
         );
     }
     reset_145();
     {
         let mut r: ::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16> = _mm_loadu_si64_17(
-            (((*libcc2rs::get_lazy(&raw mut mem_143))
+            ((*libcc2rs::get_lazy(&raw mut mem_143))
                 .as_mut_ptr()
-                .offset((0) as isize)) as *const ::libc::c_void),
+                .offset((0) as isize)) as *const ::libc::c_void,
         );
-        ({
-            let _p: *const ::libc::c_void = ((&mut r
+        {
+            let _p: *const ::libc::c_void = (&mut r
                 as *mut ::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>)
-                as *const ::libc::c_void);
+                as *const ::libc::c_void;
             let _n: i32 =
                 (::std::mem::size_of::<::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>>() as i32);
             show_136((c"_mm_loadu_si64".as_ptr().cast_mut()).cast_const(), _p, _n)
-        });
+        };
         show_136(
             (c"+".as_ptr().cast_mut()).cast_const(),
-            ((*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void),
+            (*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void,
             8,
         );
     }
     reset_145();
     _mm_storeu_si64_18(
-        (((*libcc2rs::get_lazy(&raw mut mem2_144))
+        ((*libcc2rs::get_lazy(&raw mut mem2_144))
             .as_mut_ptr()
-            .offset((0) as isize)) as *mut ::libc::c_void),
+            .offset((0) as isize)) as *mut ::libc::c_void,
         (*libcc2rs::get_lazy(&raw mut v128i_137))[(0) as usize],
     );
     show_136(
         (c"_mm_storeu_si64".as_ptr().cast_mut()).cast_const(),
-        ((*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void),
+        (*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void,
         64,
     );
     reset_145();
     {
         let mut r: ::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16> = _mm_loadu_si32_19(
-            (((*libcc2rs::get_lazy(&raw mut mem_143))
+            ((*libcc2rs::get_lazy(&raw mut mem_143))
                 .as_mut_ptr()
-                .offset((0) as isize)) as *const ::libc::c_void),
+                .offset((0) as isize)) as *const ::libc::c_void,
         );
-        ({
-            let _p: *const ::libc::c_void = ((&mut r
+        {
+            let _p: *const ::libc::c_void = (&mut r
                 as *mut ::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>)
-                as *const ::libc::c_void);
+                as *const ::libc::c_void;
             let _n: i32 =
                 (::std::mem::size_of::<::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>>() as i32);
             show_136((c"_mm_loadu_si32".as_ptr().cast_mut()).cast_const(), _p, _n)
-        });
+        };
         show_136(
             (c"+".as_ptr().cast_mut()).cast_const(),
-            ((*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void),
+            (*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void,
             8,
         );
     }
     reset_145();
     _mm_storeu_si32_20(
-        (((*libcc2rs::get_lazy(&raw mut mem2_144))
+        ((*libcc2rs::get_lazy(&raw mut mem2_144))
             .as_mut_ptr()
-            .offset((0) as isize)) as *mut ::libc::c_void),
+            .offset((0) as isize)) as *mut ::libc::c_void,
         (*libcc2rs::get_lazy(&raw mut v128i_137))[(0) as usize],
     );
     show_136(
         (c"_mm_storeu_si32".as_ptr().cast_mut()).cast_const(),
-        ((*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void),
+        (*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void,
         64,
     );
     reset_145();
     {
         let mut r: ::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16> = _mm_loadu_si16_21(
-            (((*libcc2rs::get_lazy(&raw mut mem_143))
+            ((*libcc2rs::get_lazy(&raw mut mem_143))
                 .as_mut_ptr()
-                .offset((0) as isize)) as *const ::libc::c_void),
+                .offset((0) as isize)) as *const ::libc::c_void,
         );
-        ({
-            let _p: *const ::libc::c_void = ((&mut r
+        {
+            let _p: *const ::libc::c_void = (&mut r
                 as *mut ::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>)
-                as *const ::libc::c_void);
+                as *const ::libc::c_void;
             let _n: i32 =
                 (::std::mem::size_of::<::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>>() as i32);
             show_136((c"_mm_loadu_si16".as_ptr().cast_mut()).cast_const(), _p, _n)
-        });
+        };
         show_136(
             (c"+".as_ptr().cast_mut()).cast_const(),
-            ((*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void),
+            (*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void,
             8,
         );
     }
     reset_145();
     _mm_storeu_si16_22(
-        (((*libcc2rs::get_lazy(&raw mut mem2_144))
+        ((*libcc2rs::get_lazy(&raw mut mem2_144))
             .as_mut_ptr()
-            .offset((0) as isize)) as *mut ::libc::c_void),
+            .offset((0) as isize)) as *mut ::libc::c_void,
         (*libcc2rs::get_lazy(&raw mut v128i_137))[(0) as usize],
     );
     show_136(
         (c"_mm_storeu_si16".as_ptr().cast_mut()).cast_const(),
-        ((*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void),
+        (*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void,
         64,
     );
     reset_145();
@@ -5603,10 +5603,10 @@ unsafe fn main_0() -> i32 {
                 .offset((0) as isize))
                 as *const ::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>),
         );
-        ({
-            let _p: *const ::libc::c_void = ((&mut r
+        {
+            let _p: *const ::libc::c_void = (&mut r
                 as *mut ::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>)
-                as *const ::libc::c_void);
+                as *const ::libc::c_void;
             let _n: i32 =
                 (::std::mem::size_of::<::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>>() as i32);
             show_136(
@@ -5614,10 +5614,10 @@ unsafe fn main_0() -> i32 {
                 _p,
                 _n,
             )
-        });
+        };
         show_136(
             (c"+".as_ptr().cast_mut()).cast_const(),
-            ((*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void),
+            (*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void,
             8,
         );
     }
@@ -5631,7 +5631,7 @@ unsafe fn main_0() -> i32 {
     );
     show_136(
         (c"_mm_storel_epi64".as_ptr().cast_mut()).cast_const(),
-        ((*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void),
+        (*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void,
         64,
     );
     reset_145();
@@ -5644,7 +5644,7 @@ unsafe fn main_0() -> i32 {
     );
     show_136(
         (c"_mm_store_si128".as_ptr().cast_mut()).cast_const(),
-        ((*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void),
+        (*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void,
         64,
     );
     reset_145();
@@ -5657,59 +5657,59 @@ unsafe fn main_0() -> i32 {
     );
     show_136(
         (c"_mm_storeu_si128".as_ptr().cast_mut()).cast_const(),
-        ((*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void),
+        (*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void,
         64,
     );
     reset_145();
     _mm_stream_pd_27(
-        (((*libcc2rs::get_lazy(&raw mut mem2_144))
+        ((*libcc2rs::get_lazy(&raw mut mem2_144))
             .as_mut_ptr()
-            .offset((0) as isize)) as *mut ::libc::c_void),
+            .offset((0) as isize)) as *mut ::libc::c_void,
         (*libcc2rs::get_lazy(&raw mut v128d_139))[(0) as usize],
     );
     show_136(
         (c"_mm_stream_pd".as_ptr().cast_mut()).cast_const(),
-        ((*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void),
+        (*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void,
         64,
     );
     reset_145();
     _mm_stream_si128_28(
-        (((*libcc2rs::get_lazy(&raw mut mem2_144))
+        ((*libcc2rs::get_lazy(&raw mut mem2_144))
             .as_mut_ptr()
-            .offset((0) as isize)) as *mut ::libc::c_void),
+            .offset((0) as isize)) as *mut ::libc::c_void,
         (*libcc2rs::get_lazy(&raw mut v128i_137))[(0) as usize],
     );
     show_136(
         (c"_mm_stream_si128".as_ptr().cast_mut()).cast_const(),
-        ((*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void),
+        (*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void,
         64,
     );
     reset_145();
     _mm_stream_si32_29(
-        (((*libcc2rs::get_lazy(&raw mut mem2_144))
+        ((*libcc2rs::get_lazy(&raw mut mem2_144))
             .as_mut_ptr()
-            .offset((0) as isize)) as *mut ::libc::c_void),
+            .offset((0) as isize)) as *mut ::libc::c_void,
         250,
     );
     show_136(
         (c"_mm_stream_si32".as_ptr().cast_mut()).cast_const(),
-        ((*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void),
+        (*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void,
         64,
     );
     reset_145();
     _mm_stream_si64_30(
-        (((*libcc2rs::get_lazy(&raw mut mem2_144))
+        ((*libcc2rs::get_lazy(&raw mut mem2_144))
             .as_mut_ptr()
-            .offset((0) as isize)) as *mut ::libc::c_void),
+            .offset((0) as isize)) as *mut ::libc::c_void,
         250_i64,
     );
     show_136(
         (c"_mm_stream_si64".as_ptr().cast_mut()).cast_const(),
-        ((*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void),
+        (*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void,
         64,
     );
     reset_145();
-    ({
+    {
         let _value: ::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16> =
             (*libcc2rs::get_lazy(&raw mut v128i_137))[(0) as usize];
         let _mask: ::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16> =
@@ -5717,104 +5717,104 @@ unsafe fn main_0() -> i32 {
         _mm_maskmoveu_si128_31(
             _value,
             _mask,
-            (((*libcc2rs::get_lazy(&raw mut mem2_144))
+            ((*libcc2rs::get_lazy(&raw mut mem2_144))
                 .as_mut_ptr()
-                .offset((0) as isize)) as *mut libc::c_char),
+                .offset((0) as isize)) as *mut libc::c_char,
         )
-    });
+    };
     show_136(
         (c"_mm_maskmoveu_si128".as_ptr().cast_mut()).cast_const(),
-        ((*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void),
+        (*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void,
         64,
     );
     reset_145();
     {
         let mut r: i16 = _loadbe_i16_130(
-            (((*libcc2rs::get_lazy(&raw mut mem_143))
+            ((*libcc2rs::get_lazy(&raw mut mem_143))
                 .as_mut_ptr()
-                .offset((0) as isize)) as *const ::libc::c_void),
+                .offset((0) as isize)) as *const ::libc::c_void,
         );
-        ({
-            let _p: *const ::libc::c_void = ((&mut r as *mut i16) as *const ::libc::c_void);
-            let _n: i32 = (::std::mem::size_of::<i16>() as i32);
+        {
+            let _p: *const ::libc::c_void = (&mut r as *mut i16) as *const ::libc::c_void;
+            let _n: i32 = ::std::mem::size_of::<i16>() as i32;
             show_136((c"_loadbe_i16".as_ptr().cast_mut()).cast_const(), _p, _n)
-        });
+        };
         show_136(
             (c"+".as_ptr().cast_mut()).cast_const(),
-            ((*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void),
+            (*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void,
             8,
         );
     }
     reset_145();
     _storebe_i16_131(
-        (((*libcc2rs::get_lazy(&raw mut mem2_144))
+        ((*libcc2rs::get_lazy(&raw mut mem2_144))
             .as_mut_ptr()
-            .offset((0) as isize)) as *mut ::libc::c_void),
+            .offset((0) as isize)) as *mut ::libc::c_void,
         250_i16,
     );
     show_136(
         (c"_storebe_i16".as_ptr().cast_mut()).cast_const(),
-        ((*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void),
+        (*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void,
         64,
     );
     reset_145();
     {
         let mut r: i32 = _loadbe_i32_132(
-            (((*libcc2rs::get_lazy(&raw mut mem_143))
+            ((*libcc2rs::get_lazy(&raw mut mem_143))
                 .as_mut_ptr()
-                .offset((0) as isize)) as *const ::libc::c_void),
+                .offset((0) as isize)) as *const ::libc::c_void,
         );
-        ({
-            let _p: *const ::libc::c_void = ((&mut r as *mut i32) as *const ::libc::c_void);
-            let _n: i32 = (::std::mem::size_of::<i32>() as i32);
+        {
+            let _p: *const ::libc::c_void = (&mut r as *mut i32) as *const ::libc::c_void;
+            let _n: i32 = ::std::mem::size_of::<i32>() as i32;
             show_136((c"_loadbe_i32".as_ptr().cast_mut()).cast_const(), _p, _n)
-        });
+        };
         show_136(
             (c"+".as_ptr().cast_mut()).cast_const(),
-            ((*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void),
+            (*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void,
             8,
         );
     }
     reset_145();
     _storebe_i32_133(
-        (((*libcc2rs::get_lazy(&raw mut mem2_144))
+        ((*libcc2rs::get_lazy(&raw mut mem2_144))
             .as_mut_ptr()
-            .offset((0) as isize)) as *mut ::libc::c_void),
+            .offset((0) as isize)) as *mut ::libc::c_void,
         250,
     );
     show_136(
         (c"_storebe_i32".as_ptr().cast_mut()).cast_const(),
-        ((*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void),
+        (*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void,
         64,
     );
     reset_145();
     {
         let mut r: i64 = _loadbe_i64_134(
-            (((*libcc2rs::get_lazy(&raw mut mem_143))
+            ((*libcc2rs::get_lazy(&raw mut mem_143))
                 .as_mut_ptr()
-                .offset((0) as isize)) as *const ::libc::c_void),
+                .offset((0) as isize)) as *const ::libc::c_void,
         );
-        ({
-            let _p: *const ::libc::c_void = ((&mut r as *mut i64) as *const ::libc::c_void);
-            let _n: i32 = (::std::mem::size_of::<i64>() as i32);
+        {
+            let _p: *const ::libc::c_void = (&mut r as *mut i64) as *const ::libc::c_void;
+            let _n: i32 = ::std::mem::size_of::<i64>() as i32;
             show_136((c"_loadbe_i64".as_ptr().cast_mut()).cast_const(), _p, _n)
-        });
+        };
         show_136(
             (c"+".as_ptr().cast_mut()).cast_const(),
-            ((*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void),
+            (*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void,
             8,
         );
     }
     reset_145();
     _storebe_i64_135(
-        (((*libcc2rs::get_lazy(&raw mut mem2_144))
+        ((*libcc2rs::get_lazy(&raw mut mem2_144))
             .as_mut_ptr()
-            .offset((0) as isize)) as *mut ::libc::c_void),
+            .offset((0) as isize)) as *mut ::libc::c_void,
         250_i64,
     );
     show_136(
         (c"_storebe_i64".as_ptr().cast_mut()).cast_const(),
-        ((*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void),
+        (*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void,
         64,
     );
     reset_145();
@@ -5825,10 +5825,10 @@ unsafe fn main_0() -> i32 {
                 .offset((0) as isize))
                 as *const ::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>),
         );
-        ({
-            let _p: *const ::libc::c_void = ((&mut r
+        {
+            let _p: *const ::libc::c_void = (&mut r
                 as *mut ::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>)
-                as *const ::libc::c_void);
+                as *const ::libc::c_void;
             let _n: i32 =
                 (::std::mem::size_of::<::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>>() as i32);
             show_136(
@@ -5836,24 +5836,24 @@ unsafe fn main_0() -> i32 {
                 _p,
                 _n,
             )
-        });
+        };
         show_136(
             (c"+".as_ptr().cast_mut()).cast_const(),
-            ((*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void),
+            (*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void,
             8,
         );
     }
     reset_145();
     {
         let mut r: ::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16> = _mm_stream_load_si128_45(
-            (((*libcc2rs::get_lazy(&raw mut mem_143))
+            ((*libcc2rs::get_lazy(&raw mut mem_143))
                 .as_mut_ptr()
-                .offset((0) as isize)) as *const ::libc::c_void),
+                .offset((0) as isize)) as *const ::libc::c_void,
         );
-        ({
-            let _p: *const ::libc::c_void = ((&mut r
+        {
+            let _p: *const ::libc::c_void = (&mut r
                 as *mut ::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>)
-                as *const ::libc::c_void);
+                as *const ::libc::c_void;
             let _n: i32 =
                 (::std::mem::size_of::<::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>>() as i32);
             show_136(
@@ -5861,200 +5861,200 @@ unsafe fn main_0() -> i32 {
                 _p,
                 _n,
             )
-        });
+        };
         show_136(
             (c"+".as_ptr().cast_mut()).cast_const(),
-            ((*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void),
+            (*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void,
             8,
         );
     }
     reset_145();
     {
         let mut r: ::libcc2rs::Vector<[f32; 4], ::libcc2rs::Align16> = _mm_load_ps_32(
-            (((*libcc2rs::get_lazy(&raw mut mem_143))
+            ((*libcc2rs::get_lazy(&raw mut mem_143))
                 .as_mut_ptr()
-                .offset((0) as isize)) as *const f32),
+                .offset((0) as isize)) as *const f32,
         );
-        ({
-            let _p: *const ::libc::c_void = ((&mut r
+        {
+            let _p: *const ::libc::c_void = (&mut r
                 as *mut ::libcc2rs::Vector<[f32; 4], ::libcc2rs::Align16>)
-                as *const ::libc::c_void);
+                as *const ::libc::c_void;
             let _n: i32 =
                 (::std::mem::size_of::<::libcc2rs::Vector<[f32; 4], ::libcc2rs::Align16>>() as i32);
             show_136((c"_mm_load_ps".as_ptr().cast_mut()).cast_const(), _p, _n)
-        });
+        };
         show_136(
             (c"+".as_ptr().cast_mut()).cast_const(),
-            ((*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void),
+            (*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void,
             8,
         );
     }
     reset_145();
     {
         let mut r: ::libcc2rs::Vector<[f32; 4], ::libcc2rs::Align16> = _mm_loadu_ps_33(
-            (((*libcc2rs::get_lazy(&raw mut mem_143))
+            ((*libcc2rs::get_lazy(&raw mut mem_143))
                 .as_mut_ptr()
-                .offset((0) as isize)) as *const f32),
+                .offset((0) as isize)) as *const f32,
         );
-        ({
-            let _p: *const ::libc::c_void = ((&mut r
+        {
+            let _p: *const ::libc::c_void = (&mut r
                 as *mut ::libcc2rs::Vector<[f32; 4], ::libcc2rs::Align16>)
-                as *const ::libc::c_void);
+                as *const ::libc::c_void;
             let _n: i32 =
                 (::std::mem::size_of::<::libcc2rs::Vector<[f32; 4], ::libcc2rs::Align16>>() as i32);
             show_136((c"_mm_loadu_ps".as_ptr().cast_mut()).cast_const(), _p, _n)
-        });
+        };
         show_136(
             (c"+".as_ptr().cast_mut()).cast_const(),
-            ((*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void),
+            (*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void,
             8,
         );
     }
     reset_145();
     {
         let mut r: ::libcc2rs::Vector<[f32; 4], ::libcc2rs::Align16> = _mm_load_ss_34(
-            (((*libcc2rs::get_lazy(&raw mut mem_143))
+            ((*libcc2rs::get_lazy(&raw mut mem_143))
                 .as_mut_ptr()
-                .offset((0) as isize)) as *const f32),
+                .offset((0) as isize)) as *const f32,
         );
-        ({
-            let _p: *const ::libc::c_void = ((&mut r
+        {
+            let _p: *const ::libc::c_void = (&mut r
                 as *mut ::libcc2rs::Vector<[f32; 4], ::libcc2rs::Align16>)
-                as *const ::libc::c_void);
+                as *const ::libc::c_void;
             let _n: i32 =
                 (::std::mem::size_of::<::libcc2rs::Vector<[f32; 4], ::libcc2rs::Align16>>() as i32);
             show_136((c"_mm_load_ss".as_ptr().cast_mut()).cast_const(), _p, _n)
-        });
+        };
         show_136(
             (c"+".as_ptr().cast_mut()).cast_const(),
-            ((*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void),
+            (*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void,
             8,
         );
     }
     reset_145();
     {
         let mut r: ::libcc2rs::Vector<[f32; 4], ::libcc2rs::Align16> = _mm_load1_ps_35(
-            (((*libcc2rs::get_lazy(&raw mut mem_143))
+            ((*libcc2rs::get_lazy(&raw mut mem_143))
                 .as_mut_ptr()
-                .offset((0) as isize)) as *const f32),
+                .offset((0) as isize)) as *const f32,
         );
-        ({
-            let _p: *const ::libc::c_void = ((&mut r
+        {
+            let _p: *const ::libc::c_void = (&mut r
                 as *mut ::libcc2rs::Vector<[f32; 4], ::libcc2rs::Align16>)
-                as *const ::libc::c_void);
+                as *const ::libc::c_void;
             let _n: i32 =
                 (::std::mem::size_of::<::libcc2rs::Vector<[f32; 4], ::libcc2rs::Align16>>() as i32);
             show_136((c"_mm_load1_ps".as_ptr().cast_mut()).cast_const(), _p, _n)
-        });
+        };
         show_136(
             (c"+".as_ptr().cast_mut()).cast_const(),
-            ((*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void),
+            (*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void,
             8,
         );
     }
     reset_145();
     {
         let mut r: ::libcc2rs::Vector<[f32; 4], ::libcc2rs::Align16> = _mm_loadr_ps_36(
-            (((*libcc2rs::get_lazy(&raw mut mem_143))
+            ((*libcc2rs::get_lazy(&raw mut mem_143))
                 .as_mut_ptr()
-                .offset((0) as isize)) as *const f32),
+                .offset((0) as isize)) as *const f32,
         );
-        ({
-            let _p: *const ::libc::c_void = ((&mut r
+        {
+            let _p: *const ::libc::c_void = (&mut r
                 as *mut ::libcc2rs::Vector<[f32; 4], ::libcc2rs::Align16>)
-                as *const ::libc::c_void);
+                as *const ::libc::c_void;
             let _n: i32 =
                 (::std::mem::size_of::<::libcc2rs::Vector<[f32; 4], ::libcc2rs::Align16>>() as i32);
             show_136((c"_mm_loadr_ps".as_ptr().cast_mut()).cast_const(), _p, _n)
-        });
+        };
         show_136(
             (c"+".as_ptr().cast_mut()).cast_const(),
-            ((*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void),
+            (*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void,
             8,
         );
     }
     reset_145();
     _mm_store_ss_37(
-        (((*libcc2rs::get_lazy(&raw mut mem2_144))
+        ((*libcc2rs::get_lazy(&raw mut mem2_144))
             .as_mut_ptr()
-            .offset((0) as isize)) as *mut f32),
+            .offset((0) as isize)) as *mut f32,
         (*libcc2rs::get_lazy(&raw mut v128_138))[(0) as usize],
     );
     show_136(
         (c"_mm_store_ss".as_ptr().cast_mut()).cast_const(),
-        ((*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void),
+        (*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void,
         64,
     );
     reset_145();
     _mm_store_ps_38(
-        (((*libcc2rs::get_lazy(&raw mut mem2_144))
+        ((*libcc2rs::get_lazy(&raw mut mem2_144))
             .as_mut_ptr()
-            .offset((0) as isize)) as *mut f32),
+            .offset((0) as isize)) as *mut f32,
         (*libcc2rs::get_lazy(&raw mut v128_138))[(0) as usize],
     );
     show_136(
         (c"_mm_store_ps".as_ptr().cast_mut()).cast_const(),
-        ((*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void),
+        (*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void,
         64,
     );
     reset_145();
     _mm_storeu_ps_39(
-        (((*libcc2rs::get_lazy(&raw mut mem2_144))
+        ((*libcc2rs::get_lazy(&raw mut mem2_144))
             .as_mut_ptr()
-            .offset((0) as isize)) as *mut f32),
+            .offset((0) as isize)) as *mut f32,
         (*libcc2rs::get_lazy(&raw mut v128_138))[(0) as usize],
     );
     show_136(
         (c"_mm_storeu_ps".as_ptr().cast_mut()).cast_const(),
-        ((*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void),
+        (*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void,
         64,
     );
     reset_145();
     _mm_stream_ps_40(
-        (((*libcc2rs::get_lazy(&raw mut mem2_144))
+        ((*libcc2rs::get_lazy(&raw mut mem2_144))
             .as_mut_ptr()
-            .offset((0) as isize)) as *mut ::libc::c_void),
+            .offset((0) as isize)) as *mut ::libc::c_void,
         (*libcc2rs::get_lazy(&raw mut v128_138))[(0) as usize],
     );
     show_136(
         (c"_mm_stream_ps".as_ptr().cast_mut()).cast_const(),
-        ((*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void),
+        (*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void,
         64,
     );
     reset_145();
     _mm_store1_ps_41(
-        (((*libcc2rs::get_lazy(&raw mut mem2_144))
+        ((*libcc2rs::get_lazy(&raw mut mem2_144))
             .as_mut_ptr()
-            .offset((0) as isize)) as *mut f32),
+            .offset((0) as isize)) as *mut f32,
         (*libcc2rs::get_lazy(&raw mut v128_138))[(0) as usize],
     );
     show_136(
         (c"_mm_store1_ps".as_ptr().cast_mut()).cast_const(),
-        ((*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void),
+        (*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void,
         64,
     );
     reset_145();
     _mm_store_ps1_42(
-        (((*libcc2rs::get_lazy(&raw mut mem2_144))
+        ((*libcc2rs::get_lazy(&raw mut mem2_144))
             .as_mut_ptr()
-            .offset((0) as isize)) as *mut f32),
+            .offset((0) as isize)) as *mut f32,
         (*libcc2rs::get_lazy(&raw mut v128_138))[(0) as usize],
     );
     show_136(
         (c"_mm_store_ps1".as_ptr().cast_mut()).cast_const(),
-        ((*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void),
+        (*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void,
         64,
     );
     reset_145();
     _mm_storer_ps_43(
-        (((*libcc2rs::get_lazy(&raw mut mem2_144))
+        ((*libcc2rs::get_lazy(&raw mut mem2_144))
             .as_mut_ptr()
-            .offset((0) as isize)) as *mut f32),
+            .offset((0) as isize)) as *mut f32,
         (*libcc2rs::get_lazy(&raw mut v128_138))[(0) as usize],
     );
     show_136(
         (c"_mm_storer_ps".as_ptr().cast_mut()).cast_const(),
-        ((*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void),
+        (*libcc2rs::get_lazy(&raw mut mem2_144)).as_mut_ptr() as *const ::libc::c_void,
         64,
     );
     return 0;

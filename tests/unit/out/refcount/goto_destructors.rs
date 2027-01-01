@@ -16,7 +16,7 @@ impl std_default_delete_T_ {
     pub fn operator_call(this: LvalueRef<Const<Self>>, mut p: Ptr<T>) {
         let this = this.const_cast();
         const _: () = assert!(true, "!is_void<T>::value");;
-        const _: () = assert!((4usize > 0_usize), "sizeof(T) > 0");;
+        const _: () = assert!(4usize > 0_usize, "sizeof(T) > 0");;
         {
             let __p = (p).clone();
             if !__p.is_null() {
@@ -79,12 +79,12 @@ impl Destructible for std_unique_ptr_T__std_default_delete_T__ {
         let _noexcept = ::libcc2rs::NoExcept::new();
         let this = this.as_pointer();
         if !((field!(field!(this, data_), pointer_).cloned()).is_null()) {
-            ({
+            {
                 std___unique_ptr_data_T_ptr__std_default_delete_T___true_::__destroy(
                     LvalueRef::bind(field_ptr!(this, data_)),
                     field!(field!(this, data_), pointer_).cloned(),
                 )
-            });
+            };
         }
         field!(field!(this, data_), pointer_).write(Ptr::<T>::null());
     }
@@ -96,7 +96,7 @@ pub fn make_unique_0(
     let args = args.as_pointer();
     std_unique_ptr_T__std_default_delete_T__::constructor_3_1(__return.clone(), {
         let __p = Ptr::alloc(<T as ZeroInitialization>::zero_init());
-        T::constructor_1(__p.clone(), (args.read()));
+        T::constructor_1(__p.clone(), args.read());
         __p
     });
     return;
@@ -122,17 +122,17 @@ impl T {
                 };
                 {
                     let mut __tmp_0 = { field!(this, id).read() };
-                    libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((__tmp_0)));
+                    libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(__tmp_0));
                 }
             };
             {
-                libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((' ' as i8)));
+                libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(' ' as i8));
             }
         };
     }
     pub fn to_bool(this: LvalueRef<Const<Self>>) -> bool {
         let this = this.const_cast();
-        return (field!(this, id).read() > 0);
+        return field!(this, id).read() > 0;
     }
 }
 impl Destructible for T {
@@ -147,11 +147,11 @@ impl Destructible for T {
                 };
                 {
                     let mut __tmp_1 = { field!(this, id).read() };
-                    libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((__tmp_1)));
+                    libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(__tmp_1));
                 }
             };
             {
-                libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((' ' as i8)));
+                libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(' ' as i8));
             }
         };
         field!(this, id).write(-1_i32);
@@ -198,7 +198,7 @@ impl Destructible for M {
                     _dtor_l = Some(DestroyGuard::new(&l));
                 }
                 'again: {
-                    if ((*i.borrow_mut()).postfix_inc() < 2) {
+                    if (*i.borrow_mut()).postfix_inc() < 2 {
                         object!(k, T::constructor_1(7));
                         goto!('again);
                     }
@@ -217,19 +217,19 @@ pub fn loops_1(mut n: i32) {
         '__entry: {
             {
                 object!(a, T::constructor_1(1));
-                'loop_: while ({ (*a.borrow()).id } < n) {
+                'loop_: while { (*a.borrow()).id } < n {
                     'for_body: {
                         object!(b, T::constructor_1(2));
                         {
                             let mut i: i32 = 0;
-                            'loop_: while (i < 4) {
+                            'loop_: while i < 4 {
                                 'for_body: {
                                     object!(c, T::constructor_1(3));
                                     object!(d, T::constructor_1(4));
-                                    if (i == 0) {
+                                    if i == 0 {
                                         break 'for_body;
                                     }
-                                    if ({ (*a.borrow()).id } == 1) {
+                                    if { (*a.borrow()).id } == 1 {
                                         break 'loop_;
                                     }
                                     {
@@ -238,10 +238,10 @@ pub fn loops_1(mut n: i32) {
                                         libcc2rs::cout()
                                             .with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
                                     };
-                                    if ({ (*a.borrow()).id } == 3) {
+                                    if { (*a.borrow()).id } == 3 {
                                         goto!('out);
                                     }
-                                    if (i > 5) {
+                                    if i > 5 {
                                         break 'loop_;
                                     }
                                 }
@@ -278,10 +278,10 @@ pub fn sw_2(mut n: i32) -> i32 {
                 {
                     let __v: Value<std_unique_ptr_T__std_default_delete_T__> =
                         Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                    ({
+                    {
                         temporary!(__tmp_2 = Rc::new(RefCell::new(5)));
                         make_unique_0(__v.as_pointer(), RvalueRef::bind(__tmp_2.as_pointer()))
-                    });
+                    };
                     Rc::try_unwrap(__v).ok().unwrap().into_inner()
                 }
             };
@@ -290,16 +290,16 @@ pub fn sw_2(mut n: i32) -> i32 {
                 __v if __v == 0 => {
                     {
                         object!(a, T::constructor_1(6));
-                        if (field!(
-                            ({
+                        if field!(
+                            {
                                 std_unique_ptr_T__std_default_delete_T__::operator_arrow(
                                     LvalueRef::bind(p.as_pointer()),
                                 )
-                            }),
+                            },
                             id
                         )
                         .read()
-                            != 0)
+                            != 0
                         {
                             goto!('two);
                         }
@@ -335,11 +335,11 @@ pub fn sw_2(mut n: i32) -> i32 {
             }
             {
                 object!(f, T::constructor_1(12));
-                if ({
+                if {
                     std_unique_ptr_T__std_default_delete_T__::to_bool(LvalueRef::bind(
                         p.as_pointer(),
                     ))
-                }) {
+                } {
                     goto!('end);
                 }
             }
@@ -355,11 +355,11 @@ pub fn sw_2(mut n: i32) -> i32 {
         '__l1: {
             _dtor_e = None;
             return field!(
-                ({
+                {
                     std_unique_ptr_T__std_default_delete_T__::operator_arrow(LvalueRef::bind(
                         p.as_pointer(),
                     ))
-                }),
+                },
                 id
             )
             .read();
@@ -390,17 +390,13 @@ pub fn thrower_3(mut n: i32) {
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             };
             _dtor_b = Some(DestroyGuard::new(&b));
-            if ((*i.borrow_mut()).postfix_inc() < n) {
+            if (*i.borrow_mut()).postfix_inc() < n {
                 {
                     _dtor_b = None;
                     goto!('again);
                 };
             }
-            ::libcc2rs::throw(
-                Ptr::alloc((*i.borrow())),
-                "int",
-                [("i", |__p| Box::new(__p))],
-            );
+            ::libcc2rs::throw(Ptr::alloc(*i.borrow()), "int", [("i", |__p| Box::new(__p))]);
         }
     });
 }
@@ -427,10 +423,10 @@ pub fn trying_4(mut n: i32) -> i32 {
             _dtor_b = Some(DestroyGuard::new(&b));
             match ::libcc2rs::catch::<i32>(&["..."], || {
                 object!(c, T::constructor_1(3));
-                if (n.postfix_dec() > 0) {
+                if n.postfix_dec() > 0 {
                     return ::libcc2rs::Flow::Goto(0);
                 }
-                if (n == -1_i32) {
+                if n == -1_i32 {
                     return ::libcc2rs::Flow::Return(5);
                 };
                 ::libcc2rs::Flow::Next
@@ -458,19 +454,23 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    ({ loops_1(1) });
-    ({ loops_1(4) });
+    {
+        loops_1(1)
+    };
+    {
+        loops_1(4)
+    };
     {
         let mut i: i32 = 0;
-        'loop_: while (i < 4) {
+        'loop_: while i < 4 {
             'for_body: {
                 {
                     {
-                        let mut __tmp_3 = { ({ sw_2(i) }) };
-                        libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((__tmp_3)));
+                        let mut __tmp_3 = { { sw_2(i) } };
+                        libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(__tmp_3));
                     };
                     {
-                        libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(('\n' as i8)));
+                        libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put('\n' as i8));
                     }
                 };
             }
@@ -481,22 +481,24 @@ fn main_0() -> i32 {
         object!(m, M::constructor_1());
     }
     {
-        libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(('\n' as i8)));
+        libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put('\n' as i8));
     };
     match ::libcc2rs::catch::<()>(&["i"], || {
-        ({ thrower_3(2) });
+        {
+            thrower_3(2)
+        };
         ::libcc2rs::Flow::Next
     }) {
         Ok(::libcc2rs::Flow::Next) => {}
         Err(__caught) => {
             if let Some(__thrown) = __caught.get::<Ptr<i32>>("i") {
-                let mut i: i32 = (__thrown.read());
+                let mut i: i32 = __thrown.read();
                 {
                     {
-                        libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((i)));
+                        libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(i));
                     };
                     {
-                        libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(('\n' as i8)));
+                        libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put('\n' as i8));
                     }
                 };
             } else {
@@ -507,11 +509,11 @@ fn main_0() -> i32 {
     };
     {
         {
-            let mut __tmp_4 = { ({ trying_4(2) }) };
-            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((__tmp_4)));
+            let mut __tmp_4 = { { trying_4(2) } };
+            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(__tmp_4));
         };
         {
-            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(('\n' as i8)));
+            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put('\n' as i8));
         }
     };
     let l: Value<FnPtr<fn(i32) -> i32>> = Rc::new(RefCell::new(FnPtr::<fn(i32) -> i32>::new(
@@ -539,7 +541,7 @@ fn main_0() -> i32 {
                             Rc::try_unwrap(__v).ok().unwrap().into_inner()
                         };
                         _dtor_w = Some(DestroyGuard::new(&w));
-                        if (k.postfix_dec() != 0) {
+                        if k.postfix_dec() != 0 {
                             {
                                 _dtor_w = None;
                                 goto!('re);
@@ -554,11 +556,11 @@ fn main_0() -> i32 {
     )));
     {
         {
-            let mut __tmp_5 = { ({ (*l.borrow()).call(2) }) };
-            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((__tmp_5)));
+            let mut __tmp_5 = { { (*l.borrow()).call(2) } };
+            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(__tmp_5));
         };
         {
-            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(('\n' as i8)));
+            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put('\n' as i8));
         }
     };
     0

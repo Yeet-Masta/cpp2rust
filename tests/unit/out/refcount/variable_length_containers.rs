@@ -20,7 +20,7 @@ impl Noisy {
     pub fn constructor_1(this: Ptr<Self>) {
         field!(this, v).write(3);
         {
-            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(('+' as i8)));
+            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put('+' as i8));
         };
     }
 }
@@ -28,7 +28,7 @@ impl Destructible for Noisy {
     fn destroy(this: LvalueRef<Self>) {
         let this = this.as_pointer();
         {
-            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(('-' as i8)));
+            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put('-' as i8));
         };
     }
 }
@@ -36,9 +36,9 @@ pub fn total_0(mut p: Ptr<i32>, mut n: i32) -> i32 {
     let mut s: i32 = 0_i32;
     {
         let mut i: i32 = 0;
-        'loop_: while (i < n) {
+        'loop_: while i < n {
             'for_body: {
-                s += (elem!(p, i).read());
+                s += elem!(p, i).read();
             }
             i.prefix_inc();
         }
@@ -52,7 +52,7 @@ pub fn main() {
 fn main_0() -> i32 {
     let n: Value<i32> = Rc::new(RefCell::new(0_i32));
     (*n.borrow_mut()) = 5;
-    let __length0: Value<i64> = Rc::new(RefCell::new(((*n.borrow()) as i64)));
+    let __length0: Value<i64> = Rc::new(RefCell::new((*n.borrow()) as i64));
     let __array1: Value<Box<[i32]>> = Rc::new(RefCell::new(
         (0..(*__length0.borrow()))
             .map(|_| 0_i32)
@@ -61,9 +61,9 @@ fn main_0() -> i32 {
     let a: Value<Ptr<i32>> = Rc::new(RefCell::new(__array1.decay()));
     {
         let mut i: i32 = 0;
-        'loop_: while (i < (*n.borrow())) {
+        'loop_: while i < (*n.borrow()) {
             'for_body: {
-                elem!((*a.borrow()), i).write(((i * 7) % 5));
+                elem!(*a.borrow(), i).write((i * 7) % 5);
             }
             i.prefix_inc();
         }
@@ -104,35 +104,35 @@ fn main_0() -> i32 {
         let __end1: Value<Ptr<i32>> = Rc::new(RefCell::new(
             __range1.offset(
                 ((((*__length0.borrow()) as usize)
-                    .wrapping_mul((::std::mem::size_of::<i32>() as usize)))
-                .wrapping_div((::std::mem::size_of::<i32>() as usize))) as isize,
+                    .wrapping_mul(::std::mem::size_of::<i32>() as usize))
+                .wrapping_div(::std::mem::size_of::<i32>() as usize)) as isize,
             ),
         ));
         'loop_: for _ in Iterator::new(
             (__begin1.as_pointer()).bind_lvalue(),
             (__end1.as_pointer()).bind_lvalue_const(),
         ) {
-            let mut x: i32 = ((*__begin1.borrow()).read());
+            let mut x: i32 = (*__begin1.borrow()).read();
             {
                 {
-                    libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((x)));
+                    libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(x));
                 };
                 {
-                    libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((' ' as i8)));
+                    libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(' ' as i8));
                 }
             };
         }
     }
     {
         {
-            let mut __tmp_2 = { ({ total_0({ (*a.borrow()).clone() }, { (*n.borrow()) }) }) };
-            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((__tmp_2)));
+            let mut __tmp_2 = { { total_0({ (*a.borrow()).clone() }, { *n.borrow() }) } };
+            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(__tmp_2));
         };
         {
-            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(('\n' as i8)));
+            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put('\n' as i8));
         }
     };
-    let mut __length2: i64 = ((*n.borrow()) as i64);
+    let mut __length2: i64 = (*n.borrow()) as i64;
     let mut __array3: Ptr<Vec<i8>> = Ptr::alloc_array(
         (0..(__length2 as usize))
             .map(|_| vec![0])
@@ -166,12 +166,10 @@ fn main_0() -> i32 {
     {
         let mut __range1: Ptr<Vec<i8>> = (s).clone();
         let __begin1: Value<Ptr<Vec<i8>>> = Rc::new(RefCell::new((__range1).clone()));
-        let __end1: Value<Ptr<Vec<i8>>> = Rc::new(RefCell::new(
-            __range1.offset(
-                (((__length2 as usize).wrapping_mul((32usize as usize)))
-                    .wrapping_div((32usize as usize))) as isize,
-            ),
-        ));
+        let __end1: Value<Ptr<Vec<i8>>> = Rc::new(RefCell::new(__range1.offset(
+            (((__length2 as usize).wrapping_mul(32usize as usize)).wrapping_div(32usize as usize))
+                as isize,
+        )));
         'loop_: for _ in Iterator::new(
             (__begin1.as_pointer()).bind_lvalue(),
             (__end1.as_pointer()).bind_lvalue_const(),
@@ -180,25 +178,25 @@ fn main_0() -> i32 {
             {
                 {
                     {
-                        libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(('[' as i8)));
+                        libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put('[' as i8));
                     };
                     {
                         libcc2rs::cout().with_mut(|__v: &mut Stream| {
-                            __v.put_str(&string_bytes((&(*t.upgrade().deref()))))
+                            __v.put_str(&string_bytes(&(*t.upgrade().deref())))
                         });
                     }
                 };
                 {
-                    libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((']' as i8)));
+                    libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(']' as i8));
                 }
             };
         }
     }
     {
-        libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(('\n' as i8)));
+        libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put('\n' as i8));
     };
     {
-        let mut __length4: i64 = ((3 + (((*n.borrow()) > 4) as i32)) as i64);
+        let mut __length4: i64 = (3 + (((*n.borrow()) > 4) as i32)) as i64;
         let mut __array5: Ptr<Noisy> = {
             let __n = (__length4 as usize) as usize;
             let __p = Ptr::alloc_array(
@@ -230,15 +228,15 @@ fn main_0() -> i32 {
         let mut many: Ptr<Noisy> = (__array5).clone();
         {
             let mut __tmp_3 = { field!(elem!(many, 2), v).read() };
-            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((__tmp_3)));
+            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(__tmp_3));
         };
     }
     {
-        libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(('\n' as i8)));
+        libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put('\n' as i8));
     };
     let mut m: i32 = 3;
-    let mut __length6: i64 = ((*n.borrow()) as i64);
-    let mut __length7: i64 = (m as i64);
+    let mut __length6: i64 = (*n.borrow()) as i64;
+    let mut __length7: i64 = m as i64;
     let dp: Value<Box<[i64]>> = Rc::new(RefCell::new(
         (0..(__length6 * __length7))
             .map(|_| 0_i64)
@@ -246,32 +244,32 @@ fn main_0() -> i32 {
     ));
     {
         let mut i: i32 = 0;
-        'loop_: while (i < (*n.borrow())) {
+        'loop_: while i < (*n.borrow()) {
             'for_body: {
                 {
                     let mut j: i32 = 0;
-                    'loop_: while (j < m) {
+                    'loop_: while j < m {
                         'for_body: {
-                            elem!((dp.decay().offset(((i as i64) * __length7) as isize)), j).write(
+                            elem!(dp.decay().offset(((i as i64) * __length7) as isize), j).write(
                                 if (i != 0) || (j != 0) {
-                                    ((if (i != 0) {
-                                        (elem!(
-                                            (dp.decay()
-                                                .offset((((i - 1) as i64) * __length7) as isize)),
+                                    (if i != 0 {
+                                        elem!(
+                                            dp.decay()
+                                                .offset((((i - 1) as i64) * __length7) as isize),
                                             j
                                         )
-                                        .read())
+                                        .read()
                                     } else {
                                         0_i64
-                                    }) + (if (j != 0) {
-                                        (elem!(
-                                            (dp.decay().offset(((i as i64) * __length7) as isize)),
-                                            (j - 1)
+                                    }) + (if j != 0 {
+                                        elem!(
+                                            dp.decay().offset(((i as i64) * __length7) as isize),
+                                            j - 1
                                         )
-                                        .read())
+                                        .read()
                                     } else {
                                         0_i64
-                                    }))
+                                    })
                                 } else {
                                     1_i64
                                 },
@@ -289,56 +287,56 @@ fn main_0() -> i32 {
             {
                 {
                     let mut __tmp_4 = {
-                        (elem!(
-                            (dp.decay()
-                                .offset(((((*n.borrow()) - 1) as i64) * __length7) as isize)),
-                            (m - 1)
+                        elem!(
+                            dp.decay()
+                                .offset(((((*n.borrow()) - 1) as i64) * __length7) as isize),
+                            m - 1
                         )
-                        .read())
+                        .read()
                     };
-                    libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((__tmp_4)));
+                    libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(__tmp_4));
                 };
                 {
-                    libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((' ' as i8)));
+                    libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(' ' as i8));
                 }
             };
             {
                 libcc2rs::cout().with_mut(|__v: &mut Stream| {
                     __v.put(
-                        ((((__length6 * __length7) as usize)
-                            .wrapping_mul((::std::mem::size_of::<i64>() as usize)))
-                            as u64),
+                        (((__length6 * __length7) as usize)
+                            .wrapping_mul(::std::mem::size_of::<i64>() as usize))
+                            as u64,
                     )
                 });
             }
         };
         {
-            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(('\n' as i8)));
+            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put('\n' as i8));
         }
     };
     {
         let mut __range1: Ptr<i64> = dp.decay();
         let __begin1: Value<Ptr<i64>> = Rc::new(RefCell::new((__range1).clone()));
         let __end1: Value<Ptr<i64>> = Rc::new(RefCell::new(
-            (__range1.offset(
+            __range1.offset(
                 ((((((__length6 * __length7) as usize)
-                    .wrapping_mul((::std::mem::size_of::<i64>() as usize)))
+                    .wrapping_mul(::std::mem::size_of::<i64>() as usize))
                 .wrapping_div(
-                    ((__length7 as usize).wrapping_mul((::std::mem::size_of::<i64>() as usize))),
+                    (__length7 as usize).wrapping_mul(::std::mem::size_of::<i64>() as usize),
                 )) as i64)
                     * __length7) as isize,
-            )),
+            ),
         ));
-        'loop_: while ({ (*__begin1.borrow()).clone() } != { (*__end1.borrow()).clone() }) {
+        'loop_: while { (*__begin1.borrow()).clone() } != { (*__end1.borrow()).clone() } {
             'for_body: {
                 let mut row: Ptr<i64> = (*__begin1.borrow()).clone();
                 {
                     {
-                        let mut __tmp_5 = { (elem!(row, 1).read()) };
-                        libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((__tmp_5)));
+                        let mut __tmp_5 = { elem!(row, 1).read() };
+                        libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(__tmp_5));
                     };
                     {
-                        libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((' ' as i8)));
+                        libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(' ' as i8));
                     }
                 };
             }
@@ -346,9 +344,9 @@ fn main_0() -> i32 {
         }
     }
     {
-        libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(('\n' as i8)));
+        libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put('\n' as i8));
     };
-    let mut __length8: i64 = ((*n.borrow()) as i64);
+    let mut __length8: i64 = (*n.borrow()) as i64;
     let mut __array9: Ptr<CxxVector<i32>> = Ptr::alloc_array(
         (0..(__length8 as usize))
             .map(|_| CxxVector::zero_init())
@@ -371,52 +369,52 @@ fn main_0() -> i32 {
         })
     };
     let mut g: Ptr<CxxVector<i32>> = (__array9).clone();
-    CxxVector::push_back((g.offset((2) as isize)).bind_lvalue(), (4));
-    CxxVector::push_back((g.offset((2) as isize)).bind_lvalue(), (5));
+    CxxVector::push_back((g.offset((2) as isize)).bind_lvalue(), 4);
+    CxxVector::push_back((g.offset((2) as isize)).bind_lvalue(), 5);
     {
         match (
             {
-                let mut __tmp_7 = { (((*elem!(g, 2).upgrade().deref()).size()) as u64) };
-                libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((__tmp_7)));
+                let mut __tmp_7 = { ((*elem!(g, 2).upgrade().deref()).size()) as u64 };
+                libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(__tmp_7));
                 libcc2rs::cout()
             },
-            { (((*elem!(g, 0).upgrade().deref()).size()) as u64) },
+            { ((*elem!(g, 0).upgrade().deref()).size()) as u64 },
         ) {
             (__tmp_6, mut __tmp_8) => {
-                __tmp_6.with_mut(|__v: &mut Stream| __v.put((__tmp_8)));
+                __tmp_6.with_mut(|__v: &mut Stream| __v.put(__tmp_8));
             }
         };
         {
-            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(('\n' as i8)));
+            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put('\n' as i8));
         }
     };
     let f: Value<FnPtr<fn(i32) -> i32>> = Rc::new(RefCell::new(lambda!(
         {
             let a: Ptr<Ptr<i32>> = a.as_pointer();
             let n: Ptr<i32> = n.as_pointer();
-            let __length0: Value<i64> = Rc::new(RefCell::new((*__length0.borrow())));
+            let __length0: Value<i64> = Rc::new(RefCell::new(*__length0.borrow()));
         },
         |mut i: i32| -> i32 {
-            return ({ (elem!((a.read()), i).read()) } + { (n.read()) });
+            return { elem!(a.read(), i).read() } + { n.read() };
         }
     )));
     {
         {
-            let mut __tmp_9 = { ({ (*f.borrow()).call(2) }) };
-            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((__tmp_9)));
+            let mut __tmp_9 = { { (*f.borrow()).call(2) } };
+            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(__tmp_9));
         };
         {
-            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(('\n' as i8)));
+            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put('\n' as i8));
         }
     };
-    object!(mut v, (CxxVector<i32>), |v| CxxVector::construct_range(
-        (v),
+    object!(mut v, CxxVector<i32>, |v| CxxVector::construct_range(
+        v,
         ((Rc::new(RefCell::new((*a.borrow()).clone()))).as_pointer()).bind_parameter_object(),
         ((Rc::new(RefCell::new(
             (*a.borrow()).offset(
                 ((((*__length0.borrow()) as usize)
-                    .wrapping_mul((::std::mem::size_of::<i32>() as usize)))
-                .wrapping_div((::std::mem::size_of::<i32>() as usize))) as isize
+                    .wrapping_mul(::std::mem::size_of::<i32>() as usize))
+                .wrapping_div(::std::mem::size_of::<i32>() as usize)) as isize
             )
         )))
         .as_pointer())
@@ -429,8 +427,8 @@ fn main_0() -> i32 {
         {
             match (
                 {
-                    let mut __tmp_11 = { (((v).size()) as u64) };
-                    libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((__tmp_11)));
+                    let mut __tmp_11 = { ((v).size()) as u64 };
+                    libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(__tmp_11));
                     libcc2rs::cout()
                 },
                 {
@@ -480,7 +478,7 @@ fn main_0() -> i32 {
                                 }
                             }
                             Constructor::construct(
-                                (__v.as_pointer()),
+                                __v.as_pointer(),
                                 (__best.as_pointer().bind_rvalue(),),
                             );
                         };
@@ -490,15 +488,15 @@ fn main_0() -> i32 {
                 },
             ) {
                 (__tmp_10, mut __tmp_12) => {
-                    __tmp_10.with_mut(|__v: &mut Stream| __v.put((__tmp_12)));
+                    __tmp_10.with_mut(|__v: &mut Stream| __v.put(__tmp_12));
                 }
             };
             {
-                libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(('\n' as i8)));
+                libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put('\n' as i8));
             }
         }
     };
-    let mut __length10: i64 = (((*n.borrow()) + 1) as i64);
+    let mut __length10: i64 = ((*n.borrow()) + 1) as i64;
     let seen: Value<Box<[bool]>> = Rc::new(RefCell::new(
         (0..__length10).map(|_| false).collect::<Box<[bool]>>(),
     ));
@@ -516,7 +514,7 @@ fn main_0() -> i32 {
                 ))
             ))
             .bind_parameter_object();
-            let __value = <bool>::reference_from((false));
+            let __value = <bool>::reference_from(false);
             while NotEqualComparable::is_not_equal(
                 __it.as_pointer().bind_lvalue_const(),
                 __last.as_pointer().bind_lvalue_const(),
@@ -535,7 +533,7 @@ fn main_0() -> i32 {
         {
             {
                 let mut __tmp_17 = {
-                    (({
+                    ({
                         temporary!(__tmp_18 = Rc::new(RefCell::new(true)));
                         count_1(
                             seen.decay(),
@@ -546,12 +544,12 @@ fn main_0() -> i32 {
                             },
                             LvalueRef::bind(__tmp_18.as_pointer()),
                         )
-                    }) as i64)
+                    }) as i64
                 };
-                libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((__tmp_17)));
+                libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(__tmp_17));
             };
             {
-                libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(('\n' as i8)));
+                libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put('\n' as i8));
             }
         }
     };
@@ -560,9 +558,9 @@ fn main_0() -> i32 {
 pub fn count_1(mut first: Ptr<bool>, mut last: Ptr<bool>, value: LvalueRef<Const<bool>>) -> isize {
     let value = value.const_cast();
     let mut n: isize = 0_isize;
-    'loop_: while ({ (first).clone() } != { (last).clone() }) {
+    'loop_: while { (first).clone() } != { (last).clone() } {
         'for_body: {
-            if ({ ((first.read()) as i32) } == { ((value.read()) as i32) }) {
+            if { (first.read()) as i32 } == { (value.read()) as i32 } {
                 n.prefix_inc();
             }
         }

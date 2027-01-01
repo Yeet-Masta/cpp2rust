@@ -7,50 +7,50 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 pub fn test_0() {
-    object!(a, (CxxVector<i32>), |a| CxxVector::construct(
-        (a.clone()),
+    object!(a, CxxVector<i32>, |a| CxxVector::construct(
+        a.clone(),
         (((Rc::new(RefCell::new(CxxInitializerList::new(
-            ((Rc::new(RefCell::new(Box::<[_]>::from([1, 2,])))).decay()),
+            (Rc::new(RefCell::new(Box::<[_]>::from([1, 2,])))).decay(),
             2
         ))))
         .as_pointer())
         .bind_parameter_object(),)
     ));
-    object!(b, (CxxVector<i32>), |b| CxxVector::construct(
-        (b.clone()),
+    object!(b, CxxVector<i32>, |b| CxxVector::construct(
+        b.clone(),
         (((Rc::new(RefCell::new(CxxInitializerList::new(
-            ((Rc::new(RefCell::new(Box::<[_]>::from([1, 2,])))).decay()),
+            (Rc::new(RefCell::new(Box::<[_]>::from([1, 2,])))).decay(),
             2
         ))))
         .as_pointer())
         .bind_parameter_object(),)
     ));
-    object!(c, (CxxVector<i32>), |c| CxxVector::construct(
-        (c.clone()),
+    object!(c, CxxVector<i32>, |c| CxxVector::construct(
+        c.clone(),
         (((Rc::new(RefCell::new(CxxInitializerList::new(
-            ((Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 3,])))).decay()),
+            (Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 3,])))).decay(),
             3
         ))))
         .as_pointer())
         .bind_parameter_object(),)
     ));
     assert!(
-        ((Cpp17EqualityComparable::is_equal(
+        (Cpp17EqualityComparable::is_equal(
             (a.as_pointer()).bind_lvalue_const(),
             (b.as_pointer()).bind_lvalue_const()
         )) && (!(NotEqualComparable::is_not_equal(
             (a.as_pointer()).bind_lvalue_const(),
             (b.as_pointer()).bind_lvalue_const()
-        ))))
+        )))
     );
     assert!(
-        ((NotEqualComparable::is_not_equal(
+        (NotEqualComparable::is_not_equal(
             (a.as_pointer()).bind_lvalue_const(),
             (c.as_pointer()).bind_lvalue_const()
         )) && (!(Cpp17EqualityComparable::is_equal(
             (a.as_pointer()).bind_lvalue_const(),
             (c.as_pointer()).bind_lvalue_const()
-        ))))
+        )))
     );
 }
 #[derive(TypeTraits)]
@@ -66,52 +66,52 @@ impl ordering_Key {
     pub fn operator_lt(this: LvalueRef<Const<Self>>, o: LvalueRef<Const<ordering_Key>>) -> bool {
         let this = this.const_cast();
         let o = o.const_cast();
-        return ({ field!(this, v).read() } < { field!(o, v).read() });
+        return { field!(this, v).read() } < { field!(o, v).read() };
     }
 }
 pub fn test_1() {
-    object!(a, (CxxVector<ordering_Key>), |a| CxxVector::construct(
-        (a.clone()),
+    object!(a, CxxVector<ordering_Key>, |a| CxxVector::construct(
+        a.clone(),
         (((Rc::new(RefCell::new(CxxInitializerList::new(
-            ((Rc::new(RefCell::new(Box::<[_]>::from([
+            (Rc::new(RefCell::new(Box::<[_]>::from([
                 ordering_Key { v: 1 },
                 ordering_Key { v: 2 },
             ]))))
-            .decay()),
+            .decay(),
             2
         ))))
         .as_pointer())
         .bind_parameter_object(),)
     ));
-    object!(b, (CxxVector<ordering_Key>), |b| CxxVector::construct(
-        (b.clone()),
+    object!(b, CxxVector<ordering_Key>, |b| CxxVector::construct(
+        b.clone(),
         (((Rc::new(RefCell::new(CxxInitializerList::new(
-            ((Rc::new(RefCell::new(Box::<[_]>::from([
+            (Rc::new(RefCell::new(Box::<[_]>::from([
                 ordering_Key { v: 1 },
                 ordering_Key { v: 3 },
             ]))))
-            .decay()),
+            .decay(),
             2
         ))))
         .as_pointer())
         .bind_parameter_object(),)
     ));
-    object!(c, (CxxVector<ordering_Key>), |c| CxxVector::construct(
-        (c.clone()),
+    object!(c, CxxVector<ordering_Key>, |c| CxxVector::construct(
+        c.clone(),
         (((Rc::new(RefCell::new(CxxInitializerList::new(
-            ((Rc::new(RefCell::new(Box::<[_]>::from([
+            (Rc::new(RefCell::new(Box::<[_]>::from([
                 ordering_Key { v: 1 },
                 ordering_Key { v: 2 },
                 ordering_Key { v: 0 },
             ]))))
-            .decay()),
+            .decay(),
             3
         ))))
         .as_pointer())
         .bind_parameter_object(),)
     ));
     assert!(
-        ((LessThanComparable::is_less(
+        (LessThanComparable::is_less(
             (a.as_pointer()).bind_lvalue_const(),
             (b.as_pointer()).bind_lvalue_const()
         )) && (!(LessThanComparable::is_less(
@@ -120,19 +120,19 @@ pub fn test_1() {
         ))) && (LessThanComparable::is_less(
             (a.as_pointer()).bind_lvalue_const(),
             (c.as_pointer()).bind_lvalue_const()
-        )))
+        ))
     );
     assert!(
-        ((GreaterThanComparable::is_greater(
+        (GreaterThanComparable::is_greater(
             (b.as_pointer()).bind_lvalue_const(),
             (a.as_pointer()).bind_lvalue_const()
         )) && (!(GreaterThanComparable::is_greater(
             (a.as_pointer()).bind_lvalue_const(),
             (b.as_pointer()).bind_lvalue_const()
-        ))))
+        )))
     );
     assert!(
-        ((LessEqualComparable::is_less_equal(
+        (LessEqualComparable::is_less_equal(
             (a.as_pointer()).bind_lvalue_const(),
             (a.as_pointer()).bind_lvalue_const()
         )) && (LessEqualComparable::is_less_equal(
@@ -141,10 +141,10 @@ pub fn test_1() {
         )) && (!(LessEqualComparable::is_less_equal(
             (b.as_pointer()).bind_lvalue_const(),
             (a.as_pointer()).bind_lvalue_const()
-        ))))
+        )))
     );
     assert!(
-        ((GreaterEqualComparable::is_greater_equal(
+        (GreaterEqualComparable::is_greater_equal(
             (a.as_pointer()).bind_lvalue_const(),
             (a.as_pointer()).bind_lvalue_const()
         )) && (GreaterEqualComparable::is_greater_equal(
@@ -153,36 +153,30 @@ pub fn test_1() {
         )) && (!(GreaterEqualComparable::is_greater_equal(
             (a.as_pointer()).bind_lvalue_const(),
             (b.as_pointer()).bind_lvalue_const()
-        ))))
+        )))
     );
 }
 pub fn test_2() {
-    object!(a, (CxxVector<f64>), |a| CxxVector::construct(
-        (a.clone()),
+    object!(a, CxxVector<f64>, |a| CxxVector::construct(
+        a.clone(),
         (((Rc::new(RefCell::new(CxxInitializerList::new(
-            ((Rc::new(RefCell::new(Box::<[_]>::from(
-                [((f32::NAN) as f64), 1_f64,]
-            ))))
-            .decay()),
+            (Rc::new(RefCell::new(Box::<[_]>::from([(f32::NAN) as f64, 1_f64,])))).decay(),
             2
         ))))
         .as_pointer())
         .bind_parameter_object(),)
     ));
-    object!(b, (CxxVector<f64>), |b| CxxVector::construct(
-        (b.clone()),
+    object!(b, CxxVector<f64>, |b| CxxVector::construct(
+        b.clone(),
         (((Rc::new(RefCell::new(CxxInitializerList::new(
-            ((Rc::new(RefCell::new(Box::<[_]>::from(
-                [((f32::NAN) as f64), 2_f64,]
-            ))))
-            .decay()),
+            (Rc::new(RefCell::new(Box::<[_]>::from([(f32::NAN) as f64, 2_f64,])))).decay(),
             2
         ))))
         .as_pointer())
         .bind_parameter_object(),)
     ));
     assert!(
-        ((LessThanComparable::is_less(
+        (LessThanComparable::is_less(
             (a.as_pointer()).bind_lvalue_const(),
             (b.as_pointer()).bind_lvalue_const()
         )) && (GreaterThanComparable::is_greater(
@@ -194,7 +188,7 @@ pub fn test_2() {
         )) && (!(GreaterEqualComparable::is_greater_equal(
             (a.as_pointer()).bind_lvalue_const(),
             (b.as_pointer()).bind_lvalue_const()
-        ))))
+        )))
     );
 }
 pub fn main() {
@@ -202,9 +196,15 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    ({ test_0() });
-    ({ test_1() });
-    ({ test_2() });
+    {
+        test_0()
+    };
+    {
+        test_1()
+    };
+    {
+        test_2()
+    };
     return 0;
 }
 impl LessThanComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>> for ordering_Key {
@@ -212,9 +212,9 @@ impl LessThanComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>> fo
     fn less(__return: Ptr<bool>, a: LvalueRef<Const<Self>>, b: LvalueRef<Const<Self>>) {
         let a = a.const_cast();
         let b = b.const_cast();
-        __return.write(
-            ({ Self::operator_lt(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone())) }),
-        );
+        __return.write({
+            Self::operator_lt(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone()))
+        });
     }
 }
 impl Constructor<(LvalueRef<Const<Self>>,)> for ordering_Key {

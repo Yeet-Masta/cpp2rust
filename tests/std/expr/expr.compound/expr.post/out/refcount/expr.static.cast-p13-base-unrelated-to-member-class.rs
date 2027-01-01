@@ -44,10 +44,10 @@ pub fn main() {
 fn main_0() -> i32 {
     let mut derived_pm: DataMemberPointer =
         (DataMemberPointer::from_offset(offset_of_field!(DeclaresValue, value) as isize))
-            .convert(((offset_of_field!(InheritsBoth, __base)) as isize));
+            .convert((offset_of_field!(InheritsBoth, __base)) as isize);
     let mut unrelated_pm: DataMemberPointer =
         (derived_pm).convert(-((offset_of_field!(InheritsBoth, __base_1)) as isize));
     let obj: Value<Unrelated> = Rc::new(RefCell::new(Unrelated { other: 1 }));
-    return ((obj.as_pointer()).member::<i32>(unrelated_pm).read());
+    return (obj.as_pointer()).member::<i32>(unrelated_pm).read();
 }
 pub fn __cpp2rust_init_globals() {}

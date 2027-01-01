@@ -349,7 +349,7 @@ impl S {
         let o = o.const_cast();
         field!(this, k).write(field!(o, k).read());
         field!(this, anon_6).write(<anon_6>::default());
-        if ((field!(this, k).read() as i32) == (anon_8_T as i32)) {
+        if (field!(this, k).read() as i32) == (anon_8_T as i32) {
             {
                 let __p =
                     ((anon_6::t(field_ptr!(this, anon_6))).to_any()).reinterpret_cast::<Vec<i8>>();
@@ -358,14 +358,14 @@ impl S {
                 __p
             };
         } else {
-            anon_6::i(field_ptr!(this, anon_6)).write((anon_6::i(field_ptr!(o, anon_6)).read()));
+            anon_6::i(field_ptr!(this, anon_6)).write(anon_6::i(field_ptr!(o, anon_6)).read());
         }
     }
 }
 impl Destructible for S {
     fn destroy(this: LvalueRef<Self>) {
         let this = this.as_pointer();
-        if ((field!(this, k).read() as i32) == (anon_8_T as i32)) {
+        if (field!(this, k).read() as i32) == (anon_8_T as i32) {
             Destructible::destroy(ReferenceBinding::bind_lvalue(
                 (anon_6::t(field_ptr!(this, anon_6))).clone(),
             ));
@@ -385,22 +385,22 @@ fn main_0() -> i32 {
         {
             {
                 {
-                    let mut __tmp_0 = { (anon_0::i(field_ptr!(a.as_pointer(), anon_0)).read()) };
-                    libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((__tmp_0)));
+                    let mut __tmp_0 = { anon_0::i(field_ptr!(a.as_pointer(), anon_0)).read() };
+                    libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(__tmp_0));
                 };
                 {
-                    let mut __tmp_1 = { (anon_0::d(field_ptr!(b.as_pointer(), anon_0)).read()) };
-                    libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((__tmp_1)));
+                    let mut __tmp_1 = { anon_0::d(field_ptr!(b.as_pointer(), anon_0)).read() };
+                    libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(__tmp_1));
                 }
             };
             {
-                let mut __tmp_2 = { (anon_0::s(field_ptr!(c.as_pointer(), anon_0)).read()) };
+                let mut __tmp_2 = { anon_0::s(field_ptr!(c.as_pointer(), anon_0)).read() };
                 let __bytes = (__tmp_2).to_c_u8_bytes();
                 libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
             }
         };
         {
-            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(('\n' as i8)));
+            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put('\n' as i8));
         }
     };
     object!(d, B::constructor_1());
@@ -412,27 +412,27 @@ fn main_0() -> i32 {
                         let mut __tmp_3 = {
                             field!(anon_1::anon_2(field_ptr!(d.as_pointer(), anon_1)), x).read()
                         };
-                        libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((__tmp_3)));
+                        libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(__tmp_3));
                     };
                     {
                         let mut __tmp_4 = {
                             field!(anon_1::anon_2(field_ptr!(d.as_pointer(), anon_1)), y).read()
                         };
-                        libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((__tmp_4)));
+                        libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(__tmp_4));
                     }
                 };
                 {
                     let mut __tmp_5 = { { (*d.borrow()).anon_3.p } };
-                    libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((__tmp_5)));
+                    libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(__tmp_5));
                 }
             };
             {
                 let mut __tmp_6 = { { (*d.borrow()).anon_3.q } };
-                libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((__tmp_6)));
+                libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(__tmp_6));
             }
         };
         {
-            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(('\n' as i8)));
+            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put('\n' as i8));
         }
     };
     object!(e, B::constructor_2(7_i64));
@@ -440,21 +440,21 @@ fn main_0() -> i32 {
         {
             {
                 {
-                    let mut __tmp_7 = { (anon_1::both(field_ptr!(e.as_pointer(), anon_1)).read()) };
-                    libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((__tmp_7)));
+                    let mut __tmp_7 = { anon_1::both(field_ptr!(e.as_pointer(), anon_1)).read() };
+                    libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(__tmp_7));
                 };
                 {
                     let mut __tmp_8 = { { (*e.borrow()).anon_3.p } };
-                    libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((__tmp_8)));
+                    libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(__tmp_8));
                 }
             };
             {
                 let mut __tmp_9 = { { (*e.borrow()).anon_3.q } };
-                libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((__tmp_9)));
+                libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(__tmp_9));
             }
         };
         {
-            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(('\n' as i8)));
+            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put('\n' as i8));
         }
     };
     let f: Value<C> = Rc::new(RefCell::new(C {
@@ -467,25 +467,25 @@ fn main_0() -> i32 {
         {
             {
                 {
-                    let mut __tmp_10 = { (anon_4::a(field_ptr!(f.as_pointer(), anon_4)).read()) };
-                    libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((__tmp_10)));
+                    let mut __tmp_10 = { anon_4::a(field_ptr!(f.as_pointer(), anon_4)).read() };
+                    libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(__tmp_10));
                 };
                 {
-                    let mut __tmp_11 = { (anon_5::a(field_ptr!(g.as_pointer(), anon_5)).read()) };
-                    libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((__tmp_11)));
+                    let mut __tmp_11 = { anon_5::a(field_ptr!(g.as_pointer(), anon_5)).read() };
+                    libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(__tmp_11));
                 }
             };
             {
-                let mut __tmp_12 = { (anon_5::f(field_ptr!(h.as_pointer(), anon_5)).read()) };
-                libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((__tmp_12)));
+                let mut __tmp_12 = { anon_5::f(field_ptr!(h.as_pointer(), anon_5)).read() };
+                libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(__tmp_12));
             }
         };
         {
-            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(('\n' as i8)));
+            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put('\n' as i8));
         }
     };
     object!(s, S::constructor_1(4));
-    object!(t, (S), |t| {
+    object!(t, S, |t| {
         temporary!(__tmp_13: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         S::constructor_2(
             t.clone(),
@@ -503,15 +503,15 @@ fn main_0() -> i32 {
         {
             {
                 {
-                    let mut __tmp_14 = { (anon_6::i(field_ptr!(s.as_pointer(), anon_6)).read()) };
-                    libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((__tmp_14)));
+                    let mut __tmp_14 = { anon_6::i(field_ptr!(s.as_pointer(), anon_6)).read() };
+                    libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(__tmp_14));
                 };
                 {
                     libcc2rs::cout().with_mut(|__v: &mut Stream| {
                         __v.put_str(&string_bytes(
-                            (&(*anon_6::t(field_ptr!(t.as_pointer(), anon_6))
+                            &(*anon_6::t(field_ptr!(t.as_pointer(), anon_6))
                                 .upgrade()
-                                .deref())),
+                                .deref()),
                         ))
                     });
                 }
@@ -519,15 +519,15 @@ fn main_0() -> i32 {
             {
                 libcc2rs::cout().with_mut(|__v: &mut Stream| {
                     __v.put_str(&string_bytes(
-                        (&(*anon_6::t(field_ptr!(u.as_pointer(), anon_6))
+                        &(*anon_6::t(field_ptr!(u.as_pointer(), anon_6))
                             .upgrade()
-                            .deref())),
+                            .deref()),
                     ))
                 });
             }
         };
         {
-            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(('\n' as i8)));
+            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put('\n' as i8));
         }
     };
     0

@@ -78,8 +78,10 @@ impl Shape {
         let n = n.as_pointer();
         field!(this, __vptr).write(VPtr::new(&Shape::__VTABLE_0));
         field!(this, name).write((*n.upgrade().deref()).clone());
-        printf!(b"S(%s) ", (field_ref!(this, name).decay()));
-        ({ Shape::hello_virtual(LvalueRef::bind(this.clone())) });
+        printf!(b"S(%s) ", field_ref!(this, name).decay());
+        {
+            Shape::hello_virtual(LvalueRef::bind(this.clone()))
+        };
     }
     pub fn hello(this: LvalueRef<Const<Self>>) {
         let this = this.const_cast();
@@ -87,11 +89,11 @@ impl Shape {
     }
     pub fn scaled(this: LvalueRef<Const<Self>>, mut k: f64) -> f64 {
         let this = this.const_cast();
-        return (({ Shape::area_virtual(LvalueRef::bind(this.clone())) }) * k);
+        return ({ Shape::area_virtual(LvalueRef::bind(this.clone())) }) * k;
     }
     pub fn twice(this: LvalueRef<Const<Self>>) -> f64 {
         let this = this.const_cast();
-        return ({ Shape::scaled_virtual(LvalueRef::bind(this.clone()), 2_f64) });
+        return { Shape::scaled_virtual(LvalueRef::bind(this.clone()), 2_f64) };
     }
     pub fn constructor_3(this: Ptr<Self>, _a0: LvalueRef<Const<Shape>>) {
         let _a0 = _a0.const_cast();
@@ -103,8 +105,10 @@ impl Destructible for Shape {
     fn destroy(this: LvalueRef<Self>) {
         let this = this.as_pointer();
         field!(this, __vptr).write(VPtr::new(&Shape::__VTABLE_0));
-        printf!(b"~S(%s) ", (field_ref!(this, name).decay()));
-        ({ Shape::hello_virtual(LvalueRef::bind(this.clone())) });
+        printf!(b"~S(%s) ", field_ref!(this, name).decay());
+        {
+            Shape::hello_virtual(LvalueRef::bind(this.clone()))
+        };
         Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, name)));
     }
     fn delete_object(this: Ptr<Self>) {
@@ -205,7 +209,9 @@ impl Sq {
         };
         field!(field!(this, __base), __vptr).write(VPtr::new(&Sq::__VTABLE_0));
         field!(this, s).write(s);
-        ({ Sq::hello_virtual(LvalueRef::bind(this.clone())) });
+        {
+            Sq::hello_virtual(LvalueRef::bind(this.clone()))
+        };
     }
     pub fn hello(this: LvalueRef<Const<Self>>) {
         let this = this.const_cast();
@@ -213,7 +219,7 @@ impl Sq {
     }
     pub fn area(this: LvalueRef<Const<Self>>) -> f64 {
         let this = this.const_cast();
-        return (field!(this, s).read() * field!(this, s).read());
+        return field!(this, s).read() * field!(this, s).read();
     }
     pub fn constructor_3(this: Ptr<Self>, _a0: LvalueRef<Const<Sq>>) {
         let _a0 = _a0.const_cast();
@@ -353,20 +359,20 @@ impl Cube {
     pub fn constructor_1(this: Ptr<Self>, mut s: f64) {
         Sq::constructor_1(field_ptr!(this, __base), s);
         field!(field!(field!(this, __base), __base), __vptr).write(VPtr::new(&Cube::__VTABLE_0));
-        CxxVector::construct((field_ptr!(this, v)), ((3_usize), (1)));
+        CxxVector::construct(field_ptr!(this, v), (3_usize, 1));
     }
     pub fn area(this: LvalueRef<Const<Self>>) -> f64 {
         let this = this.const_cast();
-        return (6_f64 * ({ Sq::area(LvalueRef::bind(field_ptr!(this, __base))) }));
+        return 6_f64 * ({ Sq::area(LvalueRef::bind(field_ptr!(this, __base))) });
     }
     pub fn scaled(this: LvalueRef<Const<Self>>, mut k: f64) -> f64 {
         let this = this.const_cast();
-        return (({
+        return ({
             Shape::scaled(
                 LvalueRef::bind(field_ptr!(field_ptr!(this, __base), __base)),
                 k,
             )
-        }) + ((((*this.upgrade().deref()).v).size()) as f64));
+        }) + ((((*this.upgrade().deref()).v).size()) as f64);
     }
     pub fn hello(this: LvalueRef<Const<Self>>) {
         let this = this.const_cast();
@@ -380,7 +386,7 @@ impl Cube {
         );
         field!(field!(field!(this, __base), __base), __vptr).write(VPtr::new(&Cube::__VTABLE_0));
         CxxVector::construct(
-            (field_ptr!(this, v)),
+            field_ptr!(this, v),
             ((field_ptr!(_a0, v)).bind_lvalue_const(),),
         );
     }
@@ -391,7 +397,7 @@ impl Cube {
             LvalueRef::bind(field_ptr!(_a0, __base)),
         );
         field!(field!(field!(this, __base), __base), __vptr).write(VPtr::new(&Cube::__VTABLE_0));
-        CxxVector::construct((field_ptr!(this, v)), ((field_ptr!(_a0, v)).bind_rvalue(),));
+        CxxVector::construct(field_ptr!(this, v), ((field_ptr!(_a0, v)).bind_rvalue(),));
     }
 }
 #[derive(TypeTraits)]
@@ -633,11 +639,12 @@ impl Both {
     }
     pub fn print(this: LvalueRef<Self>, mut s: Ptr<i8>) {
         let this = this.as_pointer();
-        ({ Printer::print(LvalueRef::bind(field_ptr!(this, __base)), (s).clone()) });
-        printf!(
-            b"both%.0f ",
-            ({ Both::area_virtual(LvalueRef::bind(this.clone()),) })
-        );
+        {
+            Printer::print(LvalueRef::bind(field_ptr!(this, __base)), (s).clone())
+        };
+        printf!(b"both%.0f ", {
+            Both::area_virtual(LvalueRef::bind(this.clone()))
+        });
     }
     pub fn area(this: LvalueRef<Const<Self>>) -> f64 {
         let this = this.const_cast();
@@ -705,14 +712,16 @@ fn main_0() -> i32 {
                 (__begin1.as_pointer()).bind_lvalue(),
                 (__end1.as_pointer()).bind_lvalue_const(),
             ) {
-                let mut q: Ptr<Shape> = ((*__begin1.borrow()).read());
+                let mut q: Ptr<Shape> = (*__begin1.borrow()).read();
                 printf!(
                     b"%.0f %.0f %.0f ",
-                    ({ Shape::area_virtual(LvalueRef::bind((q).clone()),) }),
-                    ({ Shape::scaled_virtual(LvalueRef::bind((q).clone()), 3_f64,) }),
-                    ({ Shape::twice(LvalueRef::bind((q).clone()),) })
+                    { Shape::area_virtual(LvalueRef::bind((q).clone()),) },
+                    { Shape::scaled_virtual(LvalueRef::bind((q).clone()), 3_f64,) },
+                    { Shape::twice(LvalueRef::bind((q).clone()),) }
                 );
-                ({ Shape::hello_virtual(LvalueRef::bind((q).clone())) });
+                {
+                    Shape::hello_virtual(LvalueRef::bind((q).clone()))
+                };
             }
         }
         printf!(b"\n");
@@ -724,7 +733,7 @@ fn main_0() -> i32 {
                 (__begin1.as_pointer()).bind_lvalue(),
                 (__end1.as_pointer()).bind_lvalue_const(),
             ) {
-                let mut q: Ptr<Shape> = ((*__begin1.borrow()).read());
+                let mut q: Ptr<Shape> = (*__begin1.borrow()).read();
                 {
                     let __p = (q).clone();
                     if !__p.is_null() {
@@ -740,21 +749,21 @@ fn main_0() -> i32 {
     {
         object!(b, Both::constructor_1());
         let p: Ptr<Printer> = field_ptr!(b.as_pointer(), __base);
-        ({
+        {
             Printer::print_virtual(
                 LvalueRef::bind((p).clone()),
                 Ptr::<i8>::from_string_literal(b"x"),
             )
-        });
-        let mut pp: Ptr<Printer> = (field_ptr!(b.as_pointer(), __base));
-        ({
+        };
+        let mut pp: Ptr<Printer> = field_ptr!(b.as_pointer(), __base);
+        {
             Printer::print_virtual(
                 LvalueRef::bind((pp).clone()),
                 Ptr::<i8>::from_string_literal(b"y"),
             )
-        });
+        };
         let s: Ptr<Shape> = field_ptr!(field_ptr!(b.as_pointer(), __base_1), __base);
-        printf!(b"%.0f ", ({ Shape::twice(LvalueRef::bind((s).clone()),) }));
+        printf!(b"%.0f ", { Shape::twice(LvalueRef::bind((s).clone()),) });
         let mut bb: Ptr<Both> = {
             let __p = (s).clone();
             if __p.is_null() {
@@ -766,15 +775,15 @@ fn main_0() -> i32 {
                     .map_or(Ptr::<Both>::null(), |__r| *__r.downcast().unwrap())
             }
         };
-        ({
+        {
             Both::print_virtual(
                 LvalueRef::bind((bb).clone()),
                 Ptr::<i8>::from_string_literal(b"z"),
             )
-        });
+        };
         printf!(
             b"%d ",
-            ((({
+            (({
                 let __p = (s).clone();
                 if __p.is_null() {
                     Ptr::<Cube>::null()
@@ -785,7 +794,7 @@ fn main_0() -> i32 {
                         .map_or(Ptr::<Cube>::null(), |__r| *__r.downcast().unwrap())
                 }
             })
-            .is_null()) as i32)
+            .is_null()) as i32
         );
         let mut side: Ptr<Printer> = {
             let __p = (s).clone();
@@ -798,12 +807,12 @@ fn main_0() -> i32 {
                     .map_or(Ptr::<Printer>::null(), |__r| *__r.downcast().unwrap())
             }
         };
-        ({
+        {
             Printer::print_virtual(
                 LvalueRef::bind((side).clone()),
                 Ptr::<i8>::from_string_literal(b"w"),
             )
-        });
+        };
         let sq: Ptr<Sq> = {
             let __p = {
                 let __p = (p).clone();
@@ -823,31 +832,31 @@ fn main_0() -> i32 {
     }
     printf!(b"\n");
     {
-        object!(mut v, (CxxVector<Ptr<Shape>>), |v| CxxVector::construct(
-            (v),
+        object!(mut v, CxxVector<Ptr<Shape>>, |v| CxxVector::construct(
+            v,
             ()
         ));
         {
             let mut i: i32 = 1;
-            'loop_: while (i < 4) {
+            'loop_: while i < 4 {
                 'for_body: {
                     CxxVector::push_back(
-                        (&mut v),
-                        ((if ((i % 2) != 0) {
+                        &mut v,
+                        (if (i % 2) != 0 {
                             ({
                                 let __p = Ptr::alloc(<Cube as ZeroInitialization>::zero_init());
-                                Cube::constructor_1(__p.clone(), (i as f64));
+                                Cube::constructor_1(__p.clone(), i as f64);
                                 __p
                             })
                             .map_non_null(|__p| field_ptr!(__p, __base))
                         } else {
                             {
                                 let __p = Ptr::alloc(<Sq as ZeroInitialization>::zero_init());
-                                Sq::constructor_1(__p.clone(), (i as f64));
+                                Sq::constructor_1(__p.clone(), i as f64);
                                 __p
                             }
                         })
-                        .map_non_null(|__p| field_ptr!(__p, __base))),
+                        .map_non_null(|__p| field_ptr!(__p, __base)),
                     );
                 }
                 i.postfix_inc();
@@ -856,12 +865,12 @@ fn main_0() -> i32 {
         let mut t: f64 = 0_f64;
         {
             let mut i: usize = 0_usize;
-            'loop_: while (i < (v).size()) {
+            'loop_: while i < (v).size() {
                 'for_body: {
-                    t += ({ Shape::area_virtual(LvalueRef::bind(((v).element((i)).read()))) });
+                    t += { Shape::area_virtual(LvalueRef::bind((v).element(i).read())) };
                     {
                         let mut c: Ptr<Cube> = {
-                            let __p = ((v).element((i)).read());
+                            let __p = (v).element(i).read();
                             if __p.is_null() {
                                 Ptr::<Cube>::null()
                             } else {
@@ -872,7 +881,7 @@ fn main_0() -> i32 {
                             }
                         };
                         if !(c).is_null() {
-                            t += ((((*c.upgrade().deref()).v).size()) as f64);
+                            t += (((*c.upgrade().deref()).v).size()) as f64;
                         }
                     }
                 }
@@ -889,9 +898,9 @@ fn main_0() -> i32 {
                 (__end1.as_pointer()).bind_lvalue_const(),
             ) {
                 let mut s: Ptr<Shape> =
-                    ((Indirection::indirection((__begin1.as_pointer()).bind_lvalue_const()))
+                    (Indirection::indirection((__begin1.as_pointer()).bind_lvalue_const()))
                         .as_pointer()
-                        .read());
+                        .read();
                 {
                     let __p = (s).clone();
                     if !__p.is_null() {
@@ -911,12 +920,12 @@ fn main_0() -> i32 {
             __p
         })
         .map_non_null(|__p| field_ptr!(__p, __base));
-        ({
+        {
             Printer::print_virtual(
                 LvalueRef::bind((p).clone()),
                 Ptr::<i8>::from_string_literal(b"d"),
             )
-        });
+        };
         {
             let __p = (p).clone();
             if !__p.is_null() {
@@ -932,20 +941,20 @@ fn main_0() -> i32 {
         object!(c, Cube::constructor_1(5_f64));
         assign!(a = *field_ptr!(c.as_pointer(), __base));
         let r: Ptr<Shape> = field_ptr!(a.as_pointer(), __base);
-        printf!(
-            b"%.0f ",
-            ({ Shape::area_virtual(LvalueRef::bind((r).clone()),) })
-        );
+        printf!(b"%.0f ", {
+            Shape::area_virtual(LvalueRef::bind((r).clone()))
+        });
         object!(
             cp,
             Sq::constructor_3(LvalueRef::bind(field_ptr!(c.as_pointer(), __base)))
         );
         let r2: Ptr<Shape> = field_ptr!(cp.as_pointer(), __base);
-        printf!(
-            b"%.0f ",
-            ({ Shape::area_virtual(LvalueRef::bind((r2).clone()),) })
-        );
-        ({ Shape::hello_virtual(LvalueRef::bind((r).clone())) });
+        printf!(b"%.0f ", {
+            Shape::area_virtual(LvalueRef::bind((r2).clone()))
+        });
+        {
+            Shape::hello_virtual(LvalueRef::bind((r).clone()))
+        };
     }
     printf!(b"\n");
     0

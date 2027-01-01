@@ -32,12 +32,12 @@ impl Outer {
     pub fn constructor_3(this: Ptr<Self>, _a0: RvalueRef<Outer>) {
         let _a0 = _a0.as_pointer();
         CxxVector::construct(
-            (field_ptr!(this, runs)),
+            field_ptr!(this, runs),
             ((field_ptr!(_a0, runs)).bind_rvalue(),),
         );
     }
     pub fn constructor_1(this: Ptr<Self>) {
-        CxxVector::construct((field_ptr!(this, runs)), ());
+        CxxVector::construct(field_ptr!(this, runs), ());
     }
 }
 pub fn main() {
@@ -49,16 +49,16 @@ fn main_0() -> i32 {
     let mut info: Outer_RunInfo = <Outer_RunInfo>::default();
     info.block_idx = 1;
     info.num_extra_zero_runs = 2;
-    CxxVector::push_back((field_ptr!(o.as_pointer(), runs)).bind_lvalue(), (info));
-    assert!(({ (((*o.borrow()).runs).size() == 1_usize) }));
-    assert!((field!(({ ((*o.borrow()).runs).element((0_usize)) }), block_idx).read() == 1));
+    CxxVector::push_back((field_ptr!(o.as_pointer(), runs)).bind_lvalue(), info);
+    assert!({ ((*o.borrow()).runs).size() == 1_usize });
+    assert!(field!({ ((*o.borrow()).runs).element(0_usize) }, block_idx).read() == 1);
     assert!(
-        (field!(
-            ({ ((*o.borrow()).runs).element((0_usize)) }),
+        field!(
+            { ((*o.borrow()).runs).element(0_usize) },
             num_extra_zero_runs
         )
         .read()
-            == 2)
+            == 2
     );
     return 0;
 }

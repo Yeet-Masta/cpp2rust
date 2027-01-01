@@ -17,12 +17,9 @@ pub struct std_default_delete_int_ {
 }
 impl std_default_delete_int_ {
     pub unsafe fn operator_call(this: LvalueRef<Const<Self>>, mut p: *mut i32) {
-        let this = (this.as_ptr() as *const std_default_delete_int_);
+        let this = this.as_ptr() as *const std_default_delete_int_;
         const _: () = assert!(true, "!is_void<T>::value");;
-        const _: () = assert!(
-            ((::std::mem::size_of::<i32>()) > (0_usize)),
-            "sizeof(T) > 0"
-        );;
+        const _: () = assert!((::std::mem::size_of::<i32>()) > (0_usize), "sizeof(T) > 0");;
         {
             let __p = p;
             if !__p.is_null() {
@@ -39,7 +36,7 @@ impl std___unique_ptr_data_int_ptr__std_default_delete_int___true_ {
         mut _a2: TrueType,
     ) {
         let _a1 =
-            (_a1.as_ptr() as *mut std___unique_ptr_data_int_ptr__std_default_delete_int___true_);
+            _a1.as_ptr() as *mut std___unique_ptr_data_int_ptr__std_default_delete_int___true_;
         (&raw mut (*this).pointer_).write(p);
     }
 }
@@ -57,13 +54,13 @@ impl std___unique_ptr_data_int_ptr__std_default_delete_int___true_ {
     }
     pub unsafe fn __destroy(this: LvalueRef<Self>, mut p: *mut i32) {
         let this =
-            (this.as_ptr() as *mut std___unique_ptr_data_int_ptr__std_default_delete_int___true_);
+            this.as_ptr() as *mut std___unique_ptr_data_int_ptr__std_default_delete_int___true_;
         let mut deleter: std_default_delete_int_ = <std_default_delete_int_>::default();
         std_default_delete_int_::operator_call(LvalueRef::bind(&raw const deleter), p);
     }
     pub unsafe fn __reset(this: LvalueRef<Self>, mut p: *mut i32) {
         let this =
-            (this.as_ptr() as *mut std___unique_ptr_data_int_ptr__std_default_delete_int___true_);
+            this.as_ptr() as *mut std___unique_ptr_data_int_ptr__std_default_delete_int___true_;
         let mut old: *mut i32 = (*this).pointer_;
         (*this).pointer_ = p;
         if !((old).is_null()) {
@@ -79,9 +76,9 @@ impl std___unique_ptr_data_int_ptr__std_default_delete_int___true_ {
         _a1: LvalueRef<std___unique_ptr_data_int_ptr__std_default_delete_int___true_>,
     ) {
         let this =
-            (this.as_ptr() as *mut std___unique_ptr_data_int_ptr__std_default_delete_int___true_);
+            this.as_ptr() as *mut std___unique_ptr_data_int_ptr__std_default_delete_int___true_;
         let _a1 =
-            (_a1.as_ptr() as *mut std___unique_ptr_data_int_ptr__std_default_delete_int___true_);
+            _a1.as_ptr() as *mut std___unique_ptr_data_int_ptr__std_default_delete_int___true_;
         std___unique_ptr_data_int_ptr__std_default_delete_int___true_::__reset(
             LvalueRef::bind(this),
             p,
@@ -108,7 +105,7 @@ impl std_unique_ptr_int__std_default_delete_int__ {
         this: *mut Self,
         other: RvalueRef<std_unique_ptr_int__std_default_delete_int__>,
     ) {
-        let other = (other.as_ptr() as *mut std_unique_ptr_int__std_default_delete_int__);
+        let other = other.as_ptr() as *mut std_unique_ptr_int__std_default_delete_int__;
         std___unique_ptr_data_int_ptr__std_default_delete_int___true_::constructor_4_1(
             &raw mut (*this).data_,
             std_unique_ptr_int__std_default_delete_int__::release(LvalueRef::bind(
@@ -119,15 +116,15 @@ impl std_unique_ptr_int__std_default_delete_int__ {
         );
     }
     pub unsafe fn operator_deref(this: LvalueRef<Const<Self>>) -> LvalueRef<i32> {
-        let this = (this.as_ptr() as *const std_unique_ptr_int__std_default_delete_int__);
+        let this = this.as_ptr() as *const std_unique_ptr_int__std_default_delete_int__;
         return LvalueRef::bind(&mut (*(*this).data_.pointer_));
     }
     pub unsafe fn to_bool(this: LvalueRef<Const<Self>>) -> bool {
-        let this = (this.as_ptr() as *const std_unique_ptr_int__std_default_delete_int__);
+        let this = this.as_ptr() as *const std_unique_ptr_int__std_default_delete_int__;
         return !(((*this).data_.pointer_).is_null());
     }
     pub unsafe fn release(this: LvalueRef<Self>) -> *mut i32 {
-        let this = (this.as_ptr() as *mut std_unique_ptr_int__std_default_delete_int__);
+        let this = this.as_ptr() as *mut std_unique_ptr_int__std_default_delete_int__;
         let mut p: *mut i32 = (*this).data_.pointer_;
         (*this).data_.pointer_ = std::ptr::null_mut();
         return p;
@@ -135,15 +132,15 @@ impl std_unique_ptr_int__std_default_delete_int__ {
 }
 impl Destructible for std_unique_ptr_int__std_default_delete_int__ {
     unsafe fn destroy(this: LvalueRef<Self>) {
-        let this = (this.as_ptr() as *mut std_unique_ptr_int__std_default_delete_int__);
+        let this = this.as_ptr() as *mut std_unique_ptr_int__std_default_delete_int__;
         if !(((*this).data_.pointer_).is_null()) {
-            ({
+            {
                 let _p: *mut i32 = (*this).data_.pointer_;
                 std___unique_ptr_data_int_ptr__std_default_delete_int___true_::__destroy(
                     LvalueRef::bind(&raw mut (*this).data_),
                     _p,
                 )
-            });
+            };
         }
         (*this).data_.pointer_ = std::ptr::null_mut();
     }
@@ -153,16 +150,16 @@ impl MoveAssignable for std_unique_ptr_int__std_default_delete_int__ {
         this: LvalueRef<Self>,
         other: RvalueRef<std_unique_ptr_int__std_default_delete_int__>,
     ) -> LvalueRef<std_unique_ptr_int__std_default_delete_int__> {
-        let this = (this.as_ptr() as *mut std_unique_ptr_int__std_default_delete_int__);
-        let other = (other.as_ptr() as *mut std_unique_ptr_int__std_default_delete_int__);
-        ({
+        let this = this.as_ptr() as *mut std_unique_ptr_int__std_default_delete_int__;
+        let other = other.as_ptr() as *mut std_unique_ptr_int__std_default_delete_int__;
+        {
             let _p: *mut i32 = std_unique_ptr_int__std_default_delete_int__::release(
                 LvalueRef::bind(&raw mut (*other)),
             );
             let _arg1: *mut std___unique_ptr_data_int_ptr__std_default_delete_int___true_ =
                 &mut (*other).data_;
             std___unique_ptr_data_int_ptr__std_default_delete_int___true_::__assign_8_int_ptr_struct_std_default_delete_int__1 ( LvalueRef::bind(&raw mut ( * this ) . data_ ) , _p , LvalueRef ::bind ( _arg1 ) , )
-        });
+        };
         return LvalueRef::bind(&mut (*this));
     }
 }
@@ -170,7 +167,7 @@ pub unsafe fn operator_eq_0(
     p: LvalueRef<Const<std_unique_ptr_int__std_default_delete_int__>>,
     mut _a1: *mut ::libc::c_void,
 ) -> bool {
-    let p = (p.as_ptr() as *const std_unique_ptr_int__std_default_delete_int__);
+    let p = p.as_ptr() as *const std_unique_ptr_int__std_default_delete_int__;
     return !(std_unique_ptr_int__std_default_delete_int__::to_bool(LvalueRef::bind(
         &raw const (*p),
     )));
@@ -185,7 +182,7 @@ pub struct p38_insert_range_by_conversion_function_Ratio {
 }
 impl p38_insert_range_by_conversion_function_Ratio {
     pub unsafe fn to_i32(this: LvalueRef<Const<Self>>) -> i32 {
-        let this = (this.as_ptr() as *const p38_insert_range_by_conversion_function_Ratio);
+        let this = this.as_ptr() as *const p38_insert_range_by_conversion_function_Ratio;
         return (*this).num;
     }
 }
@@ -194,8 +191,8 @@ pub unsafe fn test_1() {
         p38_insert_range_by_conversion_function_Ratio { num: 1 },
         p38_insert_range_by_conversion_function_Ratio { num: 2 },
     ];
-    object!(longs, (CxxVector<i64>), |longs| Constructor::construct(
-        (longs),
+    object!(longs, CxxVector<i64>, |longs| Constructor::construct(
+        longs,
         ()
     ));
     {
@@ -205,7 +202,7 @@ pub unsafe fn test_1() {
             (temporary!(
                 __tmp_0,
                 Constructor::construct(
-                    (&raw mut __tmp_0),
+                    &raw mut __tmp_0,
                     ((&mut ((longs).end())).bind_lvalue_const(),)
                 )
             ))
@@ -214,9 +211,7 @@ pub unsafe fn test_1() {
             (&mut (ratios.as_mut_ptr().offset((2) as isize))).bind_parameter_object(),
         )
     };
-    assert!(
-        (((*(longs).element((0_usize))) == (1_i64)) && ((*(longs).element((1_usize))) == (2_i64)))
-    );
+    assert!(((*(longs).element(0_usize)) == (1_i64)) && ((*(longs).element(1_usize)) == (2_i64)));
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -228,12 +223,12 @@ pub struct p38_insert_range_best_conversion_function_Level {
 }
 impl p38_insert_range_best_conversion_function_Level {
     pub unsafe fn to_i16(this: LvalueRef<Const<Self>>) -> i16 {
-        let this = (this.as_ptr() as *const p38_insert_range_best_conversion_function_Level);
-        return ((*this).raw_ as i16);
+        let this = this.as_ptr() as *const p38_insert_range_best_conversion_function_Level;
+        return (*this).raw_ as i16;
     }
     pub unsafe fn to_i64(this: LvalueRef<Const<Self>>) -> i64 {
-        let this = (this.as_ptr() as *const p38_insert_range_best_conversion_function_Level);
-        return (((*this).raw_ as i64) * (100_i64));
+        let this = this.as_ptr() as *const p38_insert_range_best_conversion_function_Level;
+        return ((*this).raw_ as i64) * (100_i64);
     }
 }
 pub unsafe fn test_2() {
@@ -241,8 +236,8 @@ pub unsafe fn test_2() {
         p38_insert_range_best_conversion_function_Level { raw_: 3 },
         p38_insert_range_best_conversion_function_Level { raw_: 4 },
     ];
-    object!(ints, (CxxVector<i32>), |ints| Constructor::construct(
-        (ints),
+    object!(ints, CxxVector<i32>, |ints| Constructor::construct(
+        ints,
         ()
     ));
     {
@@ -252,7 +247,7 @@ pub unsafe fn test_2() {
             (temporary!(
                 __tmp_1,
                 Constructor::construct(
-                    (&raw mut __tmp_1),
+                    &raw mut __tmp_1,
                     ((&mut ((ints).end())).bind_lvalue_const(),)
                 )
             ))
@@ -261,13 +256,13 @@ pub unsafe fn test_2() {
             (&mut (levels.as_mut_ptr().offset((2) as isize))).bind_parameter_object(),
         )
     };
-    assert!((((*(ints).element((0_usize))) == (3)) && ((*(ints).element((1_usize))) == (4))));
+    assert!(((*(ints).element(0_usize)) == (3)) && ((*(ints).element(1_usize)) == (4)));
 }
 pub unsafe fn test_3() {
-    object!(v, (CxxVector<i32>), |v| Constructor::construct(
-        (v),
+    object!(v, CxxVector<i32>, |v| Constructor::construct(
+        v,
         (
-            (&mut (CxxInitializerList::new((&mut ([1, 2, 3,]) as *const i32), 3)))
+            (&mut (CxxInitializerList::new(&mut ([1, 2, 3,]) as *const i32, 3)))
                 .bind_parameter_object(),
         )
     ));
@@ -275,24 +270,22 @@ pub unsafe fn test_3() {
         temporary!(__tmp_3: [ i32 ; 2] = ZeroInitialization::zero_init());
         temporary!(__tmp_2: CxxInitializerList<i32> = ZeroInitialization::zero_init());
         assert!(
-            (((*{
+            ((*{
                 CxxVector::assign_list(
                     (&mut v).bind_lvalue(),
                     (temporary!(
-                        __tmp_2 = CxxInitializerList::new(
-                            (temporary!(__tmp_3 = [4, 5,]) as *const i32),
-                            2
-                        )
+                        __tmp_2 =
+                            CxxInitializerList::new(temporary!(__tmp_3 = [4, 5,]) as *const i32, 2)
                     ))
                     .bind_parameter_object(),
                 );
                 &mut (v)
             })
             .size())
-                == (2_usize))
+                == (2_usize)
         )
     };
-    assert!((((*(v).element((0_usize))) == (4)) && ((*(v).element((1_usize))) == (5))));
+    assert!(((*(v).element(0_usize)) == (4)) && ((*(v).element(1_usize)) == (5)));
     {
         temporary!(__tmp_5: [ i32 ; 4] = ZeroInitialization::zero_init());
         temporary!(__tmp_4: CxxInitializerList<i32> = ZeroInitialization::zero_init());
@@ -301,7 +294,7 @@ pub unsafe fn test_3() {
                 (&mut v).bind_lvalue(),
                 (temporary!(
                     __tmp_4 = CxxInitializerList::new(
-                        (temporary!(__tmp_5 = [6, 7, 8, 9,]) as *const i32),
+                        temporary!(__tmp_5 = [6, 7, 8, 9,]) as *const i32,
                         4
                     )
                 ))
@@ -310,24 +303,24 @@ pub unsafe fn test_3() {
         }
     };
     assert!(
-        ((((v).size()) == (4_usize))
-            && ((*(v).element((0_usize))) == (6))
-            && ((*(v).element((3_usize))) == (9)))
+        (((v).size()) == (4_usize))
+            && ((*(v).element(0_usize)) == (6))
+            && ((*(v).element(3_usize)) == (9))
     );
 }
 pub unsafe fn test_4() {
     object!(
         source,
-        ((std_unique_ptr_int__std_default_delete_int__, i32)),
+        (std_unique_ptr_int__std_default_delete_int__, i32),
         |source| {
             temporary!(__tmp_6: std_unique_ptr_int__std_default_delete_int__ = ZeroInitialization::zero_init());
             temporary!(__tmp_7: i32 = ZeroInitialization::zero_init());
-            ({
+            {
                 temporary!(
                     __tmp_6,
                     std_unique_ptr_int__std_default_delete_int__::constructor_3_1(
                         &raw mut __tmp_6,
-                        (Box::leak(Box::new(1)) as *mut i32)
+                        Box::leak(Box::new(1)) as *mut i32
                     )
                 );
                 temporary!(__tmp_7 = 2);
@@ -336,13 +329,13 @@ pub unsafe fn test_4() {
                     RvalueRef::bind(&mut __tmp_6),
                     RvalueRef::bind(&mut __tmp_7),
                 )
-            })
+            }
         }
     );
     object!(
         pairs,
-        (CxxVector<(std_unique_ptr_int__std_default_delete_int__, i32)>),
-        |pairs| Constructor::construct((pairs), ())
+        CxxVector<(std_unique_ptr_int__std_default_delete_int__, i32)>,
+        |pairs| Constructor::construct(pairs, ())
     );
     {
         temporary!(__tmp_8: RandomAccessIterator<(std_unique_ptr_int__std_default_delete_int__, i32)> = ZeroInitialization::zero_init());
@@ -351,7 +344,7 @@ pub unsafe fn test_4() {
             (temporary!(
                 __tmp_8,
                 Constructor::construct(
-                    (&raw mut __tmp_8),
+                    &raw mut __tmp_8,
                     ((&mut ((pairs).end())).bind_lvalue_const(),)
                 )
             ))
@@ -360,25 +353,23 @@ pub unsafe fn test_4() {
         )
     };
     assert!(
-        ((*((std_unique_ptr_int__std_default_delete_int__::operator_deref(LvalueRef::bind(
-            &raw const (*(pairs).element((0_usize))).0
+        (*((std_unique_ptr_int__std_default_delete_int__::operator_deref(LvalueRef::bind(
+            &raw const (*(pairs).element(0_usize)).0
         ),))
         .as_ptr() as *mut i32))
-            == (1))
+            == (1)
     );
-    assert!(
-        ({
-            let _p: *const std_unique_ptr_int__std_default_delete_int__ = &(source).0;
-            operator_eq_0(LvalueRef::bind(_p), std::ptr::null_mut())
-        })
-    );
-    assert!((((source).1) == (2)));
+    assert!({
+        let _p: *const std_unique_ptr_int__std_default_delete_int__ = &(source).0;
+        operator_eq_0(LvalueRef::bind(_p), std::ptr::null_mut())
+    });
+    assert!(((source).1) == (2));
 }
 pub unsafe fn test_6() {
-    object!(v, (CxxVector<i32>), |v| Constructor::construct(
-        (v),
+    object!(v, CxxVector<i32>, |v| Constructor::construct(
+        v,
         (
-            (&mut (CxxInitializerList::new((&mut ([1, 2, 3, 4, 5,]) as *const i32), 5)))
+            (&mut (CxxInitializerList::new(&mut ([1, 2, 3, 4, 5,]) as *const i32, 5)))
                 .bind_parameter_object(),
         )
     ));
@@ -392,11 +383,11 @@ pub unsafe fn test_6() {
             (temporary!(
                 __tmp_9,
                 Constructor::construct(
-                    (&raw mut __tmp_9),
+                    &raw mut __tmp_9,
                     ((temporary!(
                         __tmp_10,
                         Addition::addition(
-                            (&raw mut __tmp_10),
+                            &raw mut __tmp_10,
                             (&mut ((v).begin())).bind_lvalue_const(),
                             (&(1_isize)).bind_lvalue_const()
                         )
@@ -408,11 +399,11 @@ pub unsafe fn test_6() {
             (temporary!(
                 __tmp_11,
                 Constructor::construct(
-                    (&raw mut __tmp_11),
+                    &raw mut __tmp_11,
                     ((temporary!(
                         __tmp_12,
                         Addition::addition(
-                            (&raw mut __tmp_12),
+                            &raw mut __tmp_12,
                             (&mut ((v).begin())).bind_lvalue_const(),
                             (&(3_isize)).bind_lvalue_const()
                         )
@@ -426,12 +417,12 @@ pub unsafe fn test_6() {
     {
         temporary!(__tmp_13: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
         assert!(
-            ((Cpp17EqualityComparable::is_equal(
+            (Cpp17EqualityComparable::is_equal(
                 (&mut it).bind_lvalue_const(),
                 (temporary!(
                     __tmp_13,
                     Addition::addition(
-                        (&raw mut __tmp_13),
+                        &raw mut __tmp_13,
                         (&mut ((v).begin())).bind_lvalue_const(),
                         (&(1_isize)).bind_lvalue_const()
                     )
@@ -439,26 +430,26 @@ pub unsafe fn test_6() {
                 .bind_lvalue_const()
             )) && ((*((Indirection::indirection((&mut it).bind_lvalue_const())).as_ptr()
                 as *mut i32))
-                == (4)))
+                == (4))
         )
     };
     assert!(
-        ((((v).size()) == (3_usize))
-            && ((*(v).element((0_usize))) == (1))
-            && ((*(v).element((1_usize))) == (4))
-            && ((*(v).element((2_usize))) == (5)))
+        (((v).size()) == (3_usize))
+            && ((*(v).element(0_usize)) == (1))
+            && ((*(v).element(1_usize)) == (4))
+            && ((*(v).element(2_usize)) == (5))
     );
     {
         temporary!(__tmp_14: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
         temporary!(__tmp_15: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
         assert!(
-            ((Cpp17EqualityComparable::is_equal(
+            (Cpp17EqualityComparable::is_equal(
                 (&mut (CxxVector::erase_range(
                     (&mut v).bind_lvalue(),
                     (temporary!(
                         __tmp_14,
                         Constructor::construct(
-                            (&raw mut __tmp_14),
+                            &raw mut __tmp_14,
                             ((&mut ((v).begin())).bind_lvalue_const(),)
                         )
                     ))
@@ -466,7 +457,7 @@ pub unsafe fn test_6() {
                     (temporary!(
                         __tmp_15,
                         Constructor::construct(
-                            (&raw mut __tmp_15),
+                            &raw mut __tmp_15,
                             ((&mut ((v).begin())).bind_lvalue_const(),)
                         )
                     ))
@@ -474,7 +465,7 @@ pub unsafe fn test_6() {
                 )))
                     .bind_lvalue_const(),
                 (&mut ((v).begin())).bind_lvalue_const()
-            )) && (((v).size()) == (3_usize)))
+            )) && (((v).size()) == (3_usize))
         )
     };
     {
@@ -488,11 +479,11 @@ pub unsafe fn test_6() {
                 (temporary!(
                     __tmp_16,
                     Constructor::construct(
-                        (&raw mut __tmp_16),
+                        &raw mut __tmp_16,
                         ((temporary!(
                             __tmp_17,
                             Addition::addition(
-                                (&raw mut __tmp_17),
+                                &raw mut __tmp_17,
                                 (&mut ((v).begin())).bind_lvalue_const(),
                                 (&(1_isize)).bind_lvalue_const()
                             )
@@ -504,7 +495,7 @@ pub unsafe fn test_6() {
                 (temporary!(
                     __tmp_18,
                     Constructor::construct(
-                        (&raw mut __tmp_18),
+                        &raw mut __tmp_18,
                         ((&mut ((v).end())).bind_lvalue_const(),)
                     )
                 ))
@@ -515,18 +506,18 @@ pub unsafe fn test_6() {
         .as_ptr()
     };
     assert!(
-        ((Cpp17EqualityComparable::is_equal(
+        (Cpp17EqualityComparable::is_equal(
             (&mut it).bind_lvalue_const(),
             (&mut ((v).end())).bind_lvalue_const()
-        )) && (((v).size()) == (1_usize)))
+        )) && (((v).size()) == (1_usize))
     );
 }
 pub unsafe fn test_7() {
     let mut src: [i32; 5] = [1, 2, 3, 4, 5];
-    object!(v, (CxxVector<i32>), |v| Constructor::construct(
-        (v),
+    object!(v, CxxVector<i32>, |v| Constructor::construct(
+        v,
         (
-            (&mut (CxxInitializerList::new((&mut ([7, 8,]) as *const i32), 2)))
+            (&mut (CxxInitializerList::new(&mut ([7, 8,]) as *const i32, 2)))
                 .bind_parameter_object(),
         )
     ));
@@ -536,9 +527,9 @@ pub unsafe fn test_7() {
         (&mut (src.as_mut_ptr().offset((5) as isize))).bind_parameter_object(),
     );
     assert!(
-        ((((v).size()) == (5_usize))
-            && ((*(v).element((0_usize))) == (1))
-            && ((*(v).element((4_usize))) == (5)))
+        (((v).size()) == (5_usize))
+            && ((*(v).element(0_usize)) == (1))
+            && ((*(v).element(4_usize)) == (5))
     );
     CxxVector::assign_iterators(
         (&mut v).bind_lvalue(),
@@ -546,25 +537,25 @@ pub unsafe fn test_7() {
         (&mut (src.as_mut_ptr().offset((3) as isize))).bind_parameter_object(),
     );
     assert!(
-        ((((v).size()) == (2_usize))
-            && ((*(v).element((0_usize))) == (2))
-            && ((*(v).element((1_usize))) == (3)))
+        (((v).size()) == (2_usize))
+            && ((*(v).element(0_usize)) == (2))
+            && ((*(v).element(1_usize)) == (3))
     );
-    assert!((((v).capacity()) >= (5_usize)));
+    assert!(((v).capacity()) >= (5_usize));
     CxxVector::assign_iterators(
         (&mut v).bind_lvalue(),
         (&mut (src.as_mut_ptr())).bind_parameter_object(),
         (&mut (src.as_mut_ptr().offset((4) as isize))).bind_parameter_object(),
     );
     assert!(
-        ((((v).size()) == (4_usize))
-            && ((*(v).element((0_usize))) == (1))
-            && ((*(v).element((3_usize))) == (4)))
+        (((v).size()) == (4_usize))
+            && ((*(v).element(0_usize)) == (1))
+            && ((*(v).element(3_usize)) == (4))
     );
-    object!(other, (CxxVector<i32>), |other| Constructor::construct(
-        (other),
+    object!(other, CxxVector<i32>, |other| Constructor::construct(
+        other,
         (
-            (&mut (CxxInitializerList::new((&mut ([9, 10, 11,]) as *const i32), 3)))
+            (&mut (CxxInitializerList::new(&mut ([9, 10, 11,]) as *const i32, 3)))
                 .bind_parameter_object(),
         )
     ));
@@ -574,16 +565,16 @@ pub unsafe fn test_7() {
         (&mut ((other).end())).bind_parameter_object(),
     );
     assert!(
-        ((((v).size()) == (3_usize))
-            && ((*(v).element((0_usize))) == (9))
-            && ((*(v).element((2_usize))) == (11)))
+        (((v).size()) == (3_usize))
+            && ((*(v).element(0_usize)) == (9))
+            && ((*(v).element(2_usize)) == (11))
     );
     CxxVector::assign_iterators(
         (&mut v).bind_lvalue(),
         (&mut (src.as_mut_ptr())).bind_parameter_object(),
         (&mut (src.as_mut_ptr())).bind_parameter_object(),
     );
-    assert!(((v).empty()));
+    assert!((v).empty());
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -595,13 +586,13 @@ pub struct p63_assign_input_iterators_Input {
 }
 impl p63_assign_input_iterators_Input {
     pub unsafe fn operator_deref(this: LvalueRef<Const<Self>>) -> LvalueRef<i32> {
-        let this = (this.as_ptr() as *const p63_assign_input_iterators_Input);
+        let this = this.as_ptr() as *const p63_assign_input_iterators_Input;
         return LvalueRef::bind(&mut (*(*this).p));
     }
     pub unsafe fn operator_inc_2(
         this: LvalueRef<Self>,
     ) -> LvalueRef<p63_assign_input_iterators_Input> {
-        let this = (this.as_ptr() as *mut p63_assign_input_iterators_Input);
+        let this = this.as_ptr() as *mut p63_assign_input_iterators_Input;
         (*this).p.prefix_inc();
         return LvalueRef::bind(&mut (*this));
     }
@@ -609,8 +600,8 @@ impl p63_assign_input_iterators_Input {
         this: LvalueRef<Self>,
         mut _a0: i32,
     ) -> p63_assign_input_iterators_Input {
-        let this = (this.as_ptr() as *mut p63_assign_input_iterators_Input);
-        let mut old: p63_assign_input_iterators_Input = (*this);
+        let this = this.as_ptr() as *mut p63_assign_input_iterators_Input;
+        let mut old: p63_assign_input_iterators_Input = *this;
         (*this).p.prefix_inc();
         return old;
     }
@@ -618,17 +609,17 @@ impl p63_assign_input_iterators_Input {
         this: LvalueRef<Const<Self>>,
         other: LvalueRef<Const<p63_assign_input_iterators_Input>>,
     ) -> bool {
-        let this = (this.as_ptr() as *const p63_assign_input_iterators_Input);
-        let other = (other.as_ptr() as *const p63_assign_input_iterators_Input);
-        return (((*this).p) == ((*other).p));
+        let this = this.as_ptr() as *const p63_assign_input_iterators_Input;
+        let other = other.as_ptr() as *const p63_assign_input_iterators_Input;
+        return ((*this).p) == ((*other).p);
     }
     pub unsafe fn operator_ne(
         this: LvalueRef<Const<Self>>,
         other: LvalueRef<Const<p63_assign_input_iterators_Input>>,
     ) -> bool {
-        let this = (this.as_ptr() as *const p63_assign_input_iterators_Input);
-        let other = (other.as_ptr() as *const p63_assign_input_iterators_Input);
-        return (((*this).p) != ((*other).p));
+        let this = this.as_ptr() as *const p63_assign_input_iterators_Input;
+        let other = other.as_ptr() as *const p63_assign_input_iterators_Input;
+        return ((*this).p) != ((*other).p);
     }
 }
 impl IteratorTraits for p63_assign_input_iterators_Input {
@@ -640,10 +631,10 @@ impl IteratorTraits for p63_assign_input_iterators_Input {
 }
 pub unsafe fn test_8() {
     let mut src: [i32; 5] = [1, 2, 3, 4, 5];
-    object!(v, (CxxVector<i32>), |v| Constructor::construct(
-        (v),
+    object!(v, CxxVector<i32>, |v| Constructor::construct(
+        v,
         (
-            (&mut (CxxInitializerList::new((&mut ([7, 8,]) as *const i32), 2)))
+            (&mut (CxxInitializerList::new(&mut ([7, 8,]) as *const i32, 2)))
                 .bind_parameter_object(),
         )
     ));
@@ -659,9 +650,9 @@ pub unsafe fn test_8() {
             .bind_parameter_object(),
     );
     assert!(
-        ((((v).size()) == (5_usize))
-            && ((*(v).element((0_usize))) == (1))
-            && ((*(v).element((4_usize))) == (5)))
+        (((v).size()) == (5_usize))
+            && ((*(v).element(0_usize)) == (1))
+            && ((*(v).element(4_usize)) == (5))
     );
     CxxVector::assign_iterators(
         (&mut v).bind_lvalue(),
@@ -675,9 +666,9 @@ pub unsafe fn test_8() {
             .bind_parameter_object(),
     );
     assert!(
-        ((((v).size()) == (2_usize))
-            && ((*(v).element((0_usize))) == (2))
-            && ((*(v).element((1_usize))) == (3)))
+        (((v).size()) == (2_usize))
+            && ((*(v).element(0_usize)) == (2))
+            && ((*(v).element(1_usize)) == (3))
     );
     CxxVector::assign_iterators(
         (&mut v).bind_lvalue(),
@@ -690,34 +681,34 @@ pub unsafe fn test_8() {
         }))
             .bind_parameter_object(),
     );
-    assert!(((v).empty()));
+    assert!((v).empty());
 }
 pub unsafe fn test_9() {
-    object!(v, (CxxVector<i32>), |v| Constructor::construct(
-        (v),
+    object!(v, CxxVector<i32>, |v| Constructor::construct(
+        v,
         (
-            (&mut (CxxInitializerList::new((&mut ([1, 2, 3,]) as *const i32), 3)))
+            (&mut (CxxInitializerList::new(&mut ([1, 2, 3,]) as *const i32, 3)))
                 .bind_parameter_object(),
         )
     ));
     CxxVector::assign_list(
         (&mut v).bind_lvalue(),
-        (&mut (CxxInitializerList::new((&mut ([4, 5]) as *const i32), 2))).bind_parameter_object(),
+        (&mut (CxxInitializerList::new(&mut ([4, 5]) as *const i32, 2))).bind_parameter_object(),
     );
     assert!(
-        ((((v).size()) == (2_usize))
-            && ((*(v).element((0_usize))) == (4))
-            && ((*(v).element((1_usize))) == (5)))
+        (((v).size()) == (2_usize))
+            && ((*(v).element(0_usize)) == (4))
+            && ((*(v).element(1_usize)) == (5))
     );
     CxxVector::assign_list(
         (&mut v).bind_lvalue(),
-        (&mut (CxxInitializerList::new((&mut ([6, 7, 8, 9]) as *const i32), 4)))
+        (&mut (CxxInitializerList::new(&mut ([6, 7, 8, 9]) as *const i32, 4)))
             .bind_parameter_object(),
     );
     assert!(
-        ((((v).size()) == (4_usize))
-            && ((*(v).element((0_usize))) == (6))
-            && ((*(v).element((3_usize))) == (9)))
+        (((v).size()) == (4_usize))
+            && ((*(v).element(0_usize)) == (6))
+            && ((*(v).element(3_usize)) == (9))
     );
 }
 #[repr(C)]
@@ -732,7 +723,7 @@ impl p67_assign_fill_Element {
         (&raw mut (*this).value).write(value);
     }
     pub unsafe fn constructor_2(this: *mut Self, other: LvalueRef<Const<p67_assign_fill_Element>>) {
-        let other = (other.as_ptr() as *const p67_assign_fill_Element);
+        let other = other.as_ptr() as *const p67_assign_fill_Element;
         (&raw mut (*this).value).write((*other).value);
     }
 }
@@ -741,15 +732,15 @@ impl CopyAssignable for p67_assign_fill_Element {
         this: LvalueRef<Self>,
         other: LvalueRef<Const<p67_assign_fill_Element>>,
     ) -> LvalueRef<p67_assign_fill_Element> {
-        let this = (this.as_ptr() as *mut p67_assign_fill_Element);
-        let other = (other.as_ptr() as *const p67_assign_fill_Element);
+        let this = this.as_ptr() as *mut p67_assign_fill_Element;
+        let other = other.as_ptr() as *const p67_assign_fill_Element;
         (*this).value = (*other).value;
         return LvalueRef::bind(&mut (*this));
     }
 }
 pub unsafe fn test_10() {
-    object!(v, (CxxVector<p67_assign_fill_Element>), |v| {
-        Constructor::construct((v), ())
+    object!(v, CxxVector<p67_assign_fill_Element>, |v| {
+        Constructor::construct(v, ())
     });
     {
         temporary!(__tmp_19: p67_assign_fill_Element = ZeroInitialization::zero_init());
@@ -777,7 +768,7 @@ pub unsafe fn test_10() {
         temporary!(__tmp_21: p67_assign_fill_Element = ZeroInitialization::zero_init());
         CxxVector::assign_fill(
             (&mut v).bind_lvalue(),
-            (3_usize),
+            3_usize,
             (temporary!(
                 __tmp_21,
                 p67_assign_fill_Element::constructor_1(&raw mut __tmp_21, 7)
@@ -786,15 +777,15 @@ pub unsafe fn test_10() {
         )
     };
     assert!(
-        ((((v).size()) == (3_usize))
-            && (((*(v).element((0_usize))).value) == (7))
-            && (((*(v).element((2_usize))).value) == (7)))
+        (((v).size()) == (3_usize))
+            && (((*(v).element(0_usize)).value) == (7))
+            && (((*(v).element(2_usize)).value) == (7))
     );
     {
         temporary!(__tmp_22: p67_assign_fill_Element = ZeroInitialization::zero_init());
         CxxVector::assign_fill(
             (&mut v).bind_lvalue(),
-            (1_usize),
+            1_usize,
             (temporary!(
                 __tmp_22,
                 p67_assign_fill_Element::constructor_1(&raw mut __tmp_22, 8)
@@ -802,12 +793,12 @@ pub unsafe fn test_10() {
             .bind_lvalue_const(),
         )
     };
-    assert!(((((v).size()) == (1_usize)) && (((*(v).element((0_usize))).value) == (8))));
+    assert!((((v).size()) == (1_usize)) && (((*(v).element(0_usize)).value) == (8)));
     {
         temporary!(__tmp_23: p67_assign_fill_Element = ZeroInitialization::zero_init());
         CxxVector::assign_fill(
             (&mut v).bind_lvalue(),
-            (5_usize),
+            5_usize,
             (temporary!(
                 __tmp_23,
                 p67_assign_fill_Element::constructor_1(&raw mut __tmp_23, 9)
@@ -816,35 +807,35 @@ pub unsafe fn test_10() {
         )
     };
     assert!(
-        ((((v).size()) == (5_usize))
-            && (((*(v).element((0_usize))).value) == (9))
-            && (((*(v).element((4_usize))).value) == (9)))
+        (((v).size()) == (5_usize))
+            && (((*(v).element(0_usize)).value) == (9))
+            && (((*(v).element(4_usize)).value) == (9))
     );
 }
 pub unsafe fn test_11() {
-    object!(v, (CxxVector<i32>), |v| Constructor::construct(
-        (v),
+    object!(v, CxxVector<i32>, |v| Constructor::construct(
+        v,
         (
-            (&mut (CxxInitializerList::new((&mut ([4, 5,]) as *const i32), 2)))
+            (&mut (CxxInitializerList::new(&mut ([4, 5,]) as *const i32, 2)))
                 .bind_parameter_object(),
         )
     ));
     let first: *const i32 = &*(v).front();
-    assert!((((*first) == (4)) && ((*(v).front()) == (*(v).element((0_usize))))));
+    assert!(((*first) == (4)) && ((*(v).front()) == (*(v).element(0_usize))));
 }
 pub unsafe fn test_12() {
     object!(
         source,
-        ((std_unique_ptr_int__std_default_delete_int__, i32)),
+        (std_unique_ptr_int__std_default_delete_int__, i32),
         |source| {
             temporary!(__tmp_24: std_unique_ptr_int__std_default_delete_int__ = ZeroInitialization::zero_init());
             temporary!(__tmp_25: i32 = ZeroInitialization::zero_init());
-            ({
+            {
                 temporary!(
                     __tmp_24,
                     std_unique_ptr_int__std_default_delete_int__::constructor_3_1(
                         &raw mut __tmp_24,
-                        (Box::leak(Box::new(1)) as *mut i32)
+                        Box::leak(Box::new(1)) as *mut i32
                     )
                 );
                 temporary!(__tmp_25 = 2);
@@ -853,29 +844,27 @@ pub unsafe fn test_12() {
                     RvalueRef::bind(&mut __tmp_24),
                     RvalueRef::bind(&mut __tmp_25),
                 )
-            })
+            }
         }
     );
     object!(
         pairs,
-        (CxxVector<(std_unique_ptr_int__std_default_delete_int__, i32)>),
-        |pairs| Constructor::construct((pairs), ())
+        CxxVector<(std_unique_ptr_int__std_default_delete_int__, i32)>,
+        |pairs| Constructor::construct(pairs, ())
     );
     CxxVector::push_back((&mut pairs).bind_lvalue(), (&mut source).bind_rvalue());
     assert!(
-        ((*((std_unique_ptr_int__std_default_delete_int__::operator_deref(LvalueRef::bind(
-            &raw const (*(pairs).element((0_usize))).0
+        (*((std_unique_ptr_int__std_default_delete_int__::operator_deref(LvalueRef::bind(
+            &raw const (*(pairs).element(0_usize)).0
         ),))
         .as_ptr() as *mut i32))
-            == (1))
+            == (1)
     );
-    assert!(
-        ({
-            let _p: *const std_unique_ptr_int__std_default_delete_int__ = &(source).0;
-            operator_eq_0(LvalueRef::bind(_p), std::ptr::null_mut())
-        })
-    );
-    assert!((((source).1) == (2)));
+    assert!({
+        let _p: *const std_unique_ptr_int__std_default_delete_int__ = &(source).0;
+        operator_eq_0(LvalueRef::bind(_p), std::ptr::null_mut())
+    });
+    assert!(((source).1) == (2));
 }
 pub fn main() {
     unsafe {
@@ -902,40 +891,40 @@ pub unsafe fn pair_construct_5(
     first: RvalueRef<std_unique_ptr_int__std_default_delete_int__>,
     second: RvalueRef<i32>,
 ) {
-    let first = (first.as_ptr() as *mut std_unique_ptr_int__std_default_delete_int__);
-    let second = (second.as_ptr() as *mut i32);
+    let first = first.as_ptr() as *mut std_unique_ptr_int__std_default_delete_int__;
+    let second = second.as_ptr() as *mut i32;
     {
         std_unique_ptr_int__std_default_delete_int__::constructor_6(
             &raw mut (*__return).0,
             RvalueRef::bind(first),
         );
-        (&raw mut (*__return).1).write((*second));
+        (&raw mut (*__return).1).write(*second);
     };
     return;
 }
 impl ConversionFunction<i64> for p38_insert_range_by_conversion_function_Ratio {
     unsafe fn convert(__return: *mut i64, from: RvalueRef<Self>) {
-        let from = (from.as_ptr() as *mut Self);
-        __return.write((Self::to_i32(LvalueRef::bind(&raw const (*from))) as i64));
+        let from = from.as_ptr() as *mut Self;
+        __return.write(Self::to_i32(LvalueRef::bind(&raw const (*from))) as i64);
     }
 }
 impl ConversionFunction<i32> for p38_insert_range_best_conversion_function_Level {
     unsafe fn convert(__return: *mut i32, from: RvalueRef<Self>) {
-        let from = (from.as_ptr() as *mut Self);
-        __return.write((Self::to_i16(LvalueRef::bind(&raw const (*from))) as i32));
+        let from = from.as_ptr() as *mut Self;
+        __return.write(Self::to_i16(LvalueRef::bind(&raw const (*from))) as i32);
     }
 }
 impl Swappable for p63_assign_input_iterators_Input {
     unsafe fn swap(t: LvalueRef<Self>, u: LvalueRef<Self>) {
-        let t = (t.as_ptr() as *mut Self);
-        let u = (u.as_ptr() as *mut Self);
+        let t = t.as_ptr() as *mut Self;
+        let u = u.as_ptr() as *mut Self;
         swap((t).bind_lvalue(), (u).bind_lvalue());
     }
 }
 impl Indirection<LvalueRef<Const<Self>>> for p63_assign_input_iterators_Input {
     type IndirectionResult = LvalueRef<i32>;
     unsafe fn indirection(a: LvalueRef<Const<Self>>) -> LvalueRef<i32> {
-        let a = (a.as_ptr() as *const Self);
+        let a = a.as_ptr() as *const Self;
         LvalueRef::bind(
             &mut (*((Self::operator_deref(LvalueRef::bind(&raw const (*a)))).as_ptr() as *mut i32)),
         )
@@ -944,7 +933,7 @@ impl Indirection<LvalueRef<Const<Self>>> for p63_assign_input_iterators_Input {
 impl PrefixIncrement<LvalueRef<Self>> for p63_assign_input_iterators_Input {
     type PrefixIncrementResult = LvalueRef<Self>;
     unsafe fn prefix_increment(a: LvalueRef<Self>) -> LvalueRef<Self> {
-        let a = (a.as_ptr() as *mut Self);
+        let a = a.as_ptr() as *mut Self;
         LvalueRef::bind(
             &mut (*((Self::operator_inc_2(LvalueRef::bind(&raw mut (*a)))).as_ptr() as *mut Self)),
         )
@@ -953,28 +942,28 @@ impl PrefixIncrement<LvalueRef<Self>> for p63_assign_input_iterators_Input {
 impl PostfixIncrement<LvalueRef<Self>> for p63_assign_input_iterators_Input {
     type PostfixIncrementResult = Self;
     unsafe fn postfix_increment(__return: *mut Self, a: LvalueRef<Self>) {
-        let a = (a.as_ptr() as *mut Self);
+        let a = a.as_ptr() as *mut Self;
         __return.write(Self::operator_post_inc_3(LvalueRef::bind(&raw mut (*a)), 0));
     }
 }
 impl Constructor<(RvalueRef<Self>,)> for p67_assign_fill_Element {
     unsafe fn construct(__return: *mut Self, __args: (RvalueRef<Self>,)) {
         let (args,) = __args;
-        let args = (args.as_ptr() as *mut Self);
+        let args = args.as_ptr() as *mut Self;
         p67_assign_fill_Element::constructor_2(__return, LvalueRef::bind(args));
     }
 }
 impl Constructor<(LvalueRef<Const<Self>>,)> for p67_assign_fill_Element {
     unsafe fn construct(__return: *mut Self, __args: (LvalueRef<Const<Self>>,)) {
         let (args,) = __args;
-        let args = (args.as_ptr() as *const Self);
+        let args = args.as_ptr() as *const Self;
         p67_assign_fill_Element::constructor_2(__return, LvalueRef::bind(args));
     }
 }
 impl Constructor<(RvalueRef<Self>,)> for std_unique_ptr_int__std_default_delete_int__ {
     unsafe fn construct(__return: *mut Self, __args: (RvalueRef<Self>,)) {
         let (args,) = __args;
-        let args = (args.as_ptr() as *mut Self);
+        let args = args.as_ptr() as *mut Self;
         std_unique_ptr_int__std_default_delete_int__::constructor_6(
             __return,
             RvalueRef::bind(args),
@@ -984,8 +973,8 @@ impl Constructor<(RvalueRef<Self>,)> for std_unique_ptr_int__std_default_delete_
 impl Constructor<(LvalueRef<Const<Self>>,)> for p63_assign_input_iterators_Input {
     unsafe fn construct(__return: *mut Self, __args: (LvalueRef<Const<Self>>,)) {
         let (args,) = __args;
-        let args = (args.as_ptr() as *const Self);
-        __return.write((*args));
+        let args = args.as_ptr() as *const Self;
+        __return.write(*args);
     }
 }
 impl Cpp17EqualityComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>>
@@ -993,8 +982,8 @@ impl Cpp17EqualityComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>
 {
     type EqualResult = bool;
     unsafe fn equal(__return: *mut bool, a: LvalueRef<Const<Self>>, b: LvalueRef<Const<Self>>) {
-        let a = (a.as_ptr() as *const Self);
-        let b = (b.as_ptr() as *const Self);
+        let a = a.as_ptr() as *const Self;
+        let b = b.as_ptr() as *const Self;
         __return.write(Self::operator_eq(
             LvalueRef::bind(&raw const (*a)),
             LvalueRef::bind(b),
@@ -1006,8 +995,8 @@ impl NotEqualComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>>
 {
     type NotEqualResult = bool;
     unsafe fn not_equal(__return: *mut bool, a: LvalueRef<Const<Self>>, b: LvalueRef<Const<Self>>) {
-        let a = (a.as_ptr() as *const Self);
-        let b = (b.as_ptr() as *const Self);
+        let a = a.as_ptr() as *const Self;
+        let b = b.as_ptr() as *const Self;
         __return.write(Self::operator_ne(
             LvalueRef::bind(&raw const (*a)),
             LvalueRef::bind(b),
@@ -1017,8 +1006,8 @@ impl NotEqualComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>>
 impl Constructor<(RvalueRef<Self>,)> for p63_assign_input_iterators_Input {
     unsafe fn construct(__return: *mut Self, __args: (RvalueRef<Self>,)) {
         let (args,) = __args;
-        let args = (args.as_ptr() as *mut Self);
-        __return.write((*args));
+        let args = args.as_ptr() as *mut Self;
+        __return.write(*args);
     }
 }
 pub unsafe fn __cpp2rust_init_globals() {}

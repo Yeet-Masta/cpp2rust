@@ -40,41 +40,41 @@ pub fn main() {
 fn main_0() -> i32 {
     let mut tail_size: usize = 32_usize;
     let mut n: Ptr<node> =
-        libcc2rs::c_malloc(((24usize as u64).wrapping_add((tail_size as u64)) as usize))
+        libcc2rs::c_malloc((24usize as u64).wrapping_add(tail_size as u64) as usize)
             .reinterpret_cast::<node>();
     field!(n, len).write(tail_size);
     {
         let mut i: usize = 0_usize;
-        'loop_: while (i < tail_size) {
+        'loop_: while i < tail_size {
             'for_body: {
-                elem!(anon_0::bytes(field_ptr!(n, x)), i).write(((i & 255_usize) as u8));
+                elem!(anon_0::bytes(field_ptr!(n, x)), i).write((i & 255_usize) as u8);
             }
             i.postfix_inc();
         }
     }
     {
         let mut i: usize = 0_usize;
-        'loop_: while (i < tail_size) {
+        'loop_: while i < tail_size {
             'for_body: {
                 assert!(
-                    ({ ((elem!(anon_0::bytes(field_ptr!(n, x)), i).read()) as i32) } == {
-                        (((i & 255_usize) as u8) as i32)
-                    })
+                    { (elem!(anon_0::bytes(field_ptr!(n, x)), i).read()) as i32 } == {
+                        ((i & 255_usize) as u8) as i32
+                    }
                 );
             }
             i.postfix_inc();
         }
     }
-    let mut p: Ptr<u8> = (anon_0::bytes(field_ptr!(n, x)).offset((10) as isize));
-    assert!((((p.read()) as i32) == 10));
+    let mut p: Ptr<u8> = anon_0::bytes(field_ptr!(n, x)).offset((10) as isize);
+    assert!(((p.read()) as i32) == 10);
     p.write(170_u8);
-    assert!((((elem!(anon_0::bytes(field_ptr!(n, x)), 10).read()) as i32) == 170));
+    assert!(((elem!(anon_0::bytes(field_ptr!(n, x)), 10).read()) as i32) == 170);
     field!(n, pos).write(20_usize);
-    let mut q: Ptr<u8> = (anon_0::bytes(field_ptr!(n, x)).offset((field!(n, pos).read()) as isize));
-    assert!((((q.read()) as i32) == 20));
+    let mut q: Ptr<u8> = anon_0::bytes(field_ptr!(n, x)).offset((field!(n, pos).read()) as isize);
+    assert!(((q.read()) as i32) == 20);
     q.write(187_u8);
-    assert!((((q.read()) as i32) == 187));
-    libcc2rs::c_free(((n).to_any()));
+    assert!(((q.read()) as i32) == 187);
+    libcc2rs::c_free((n).to_any());
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

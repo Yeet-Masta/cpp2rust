@@ -17,9 +17,9 @@ pub struct std_default_delete_T_ {
 }
 impl std_default_delete_T_ {
     pub unsafe fn operator_call(this: LvalueRef<Const<Self>>, mut p: *mut T) {
-        let this = (this.as_ptr() as *const std_default_delete_T_);
+        let this = this.as_ptr() as *const std_default_delete_T_;
         const _: () = assert!(true, "!is_void<T>::value");;
-        const _: () = assert!(((::std::mem::size_of::<T>()) > (0_usize)), "sizeof(T) > 0");;
+        const _: () = assert!((::std::mem::size_of::<T>()) > (0_usize), "sizeof(T) > 0");;
         {
             let __p = p;
             if !__p.is_null() {
@@ -42,8 +42,7 @@ impl std___unique_ptr_data_T_ptr__std_default_delete_T___true_ {
         (&raw mut (*this).pointer_).write(p);
     }
     pub unsafe fn __destroy(this: LvalueRef<Self>, mut p: *mut T) {
-        let this =
-            (this.as_ptr() as *mut std___unique_ptr_data_T_ptr__std_default_delete_T___true_);
+        let this = this.as_ptr() as *mut std___unique_ptr_data_T_ptr__std_default_delete_T___true_;
         let mut deleter: std_default_delete_T_ = <std_default_delete_T_>::default();
         std_default_delete_T_::operator_call(LvalueRef::bind(&raw const deleter), p);
     }
@@ -65,26 +64,26 @@ pub struct std_unique_ptr_T__std_default_delete_T__ {
 }
 impl std_unique_ptr_T__std_default_delete_T__ {
     pub unsafe fn operator_arrow(this: LvalueRef<Const<Self>>) -> *mut T {
-        let this = (this.as_ptr() as *const std_unique_ptr_T__std_default_delete_T__);
+        let this = this.as_ptr() as *const std_unique_ptr_T__std_default_delete_T__;
         return (*this).data_.pointer_;
     }
     pub unsafe fn to_bool(this: LvalueRef<Const<Self>>) -> bool {
-        let this = (this.as_ptr() as *const std_unique_ptr_T__std_default_delete_T__);
+        let this = this.as_ptr() as *const std_unique_ptr_T__std_default_delete_T__;
         return !(((*this).data_.pointer_).is_null());
     }
 }
 impl Destructible for std_unique_ptr_T__std_default_delete_T__ {
     unsafe fn destroy(this: LvalueRef<Self>) {
         let _noexcept = ::libcc2rs::NoExcept::new();
-        let this = (this.as_ptr() as *mut std_unique_ptr_T__std_default_delete_T__);
+        let this = this.as_ptr() as *mut std_unique_ptr_T__std_default_delete_T__;
         if !(((*this).data_.pointer_).is_null()) {
-            ({
+            {
                 let _p: *mut T = (*this).data_.pointer_;
                 std___unique_ptr_data_T_ptr__std_default_delete_T___true_::__destroy(
                     LvalueRef::bind(&raw mut (*this).data_),
                     _p,
                 )
-            });
+            };
         }
         (*this).data_.pointer_ = std::ptr::null_mut();
     }
@@ -93,10 +92,10 @@ pub unsafe fn make_unique_0(
     __return: *mut std_unique_ptr_T__std_default_delete_T__,
     args: RvalueRef<i32>,
 ) {
-    let args = (args.as_ptr() as *mut i32);
+    let args = args.as_ptr() as *mut i32;
     std_unique_ptr_T__std_default_delete_T__::constructor_3_1(__return, {
         let __p: *mut T = Box::leak(Box::new(<T>::zero_init()));
-        T::constructor_1(__p, (*args));
+        T::constructor_1(__p, *args);
         __p
     });
     return;
@@ -122,23 +121,23 @@ impl T {
                     );
                 };
                 {
-                    (*libcc2rs::cout_unsafe()).put(((*this).id));
+                    (*libcc2rs::cout_unsafe()).put((*this).id);
                 }
             };
             {
-                (*libcc2rs::cout_unsafe()).put((' ' as libc::c_char));
+                (*libcc2rs::cout_unsafe()).put(' ' as libc::c_char);
             }
         };
     }
     pub unsafe fn to_bool(this: LvalueRef<Const<Self>>) -> bool {
-        let this = (this.as_ptr() as *const T);
-        return (((*this).id) > (0));
+        let this = this.as_ptr() as *const T;
+        return ((*this).id) > (0);
     }
 }
 impl Destructible for T {
     unsafe fn destroy(this: LvalueRef<Self>) {
         let _noexcept = ::libcc2rs::NoExcept::new();
-        let this = (this.as_ptr() as *mut T);
+        let this = this.as_ptr() as *mut T;
         {
             {
                 {
@@ -148,11 +147,11 @@ impl Destructible for T {
                     );
                 };
                 {
-                    (*libcc2rs::cout_unsafe()).put(((*this).id));
+                    (*libcc2rs::cout_unsafe()).put((*this).id);
                 }
             };
             {
-                (*libcc2rs::cout_unsafe()).put((' ' as libc::c_char));
+                (*libcc2rs::cout_unsafe()).put(' ' as libc::c_char);
             }
         };
         (*this).id = -1_i32;
@@ -181,7 +180,7 @@ impl M {
 impl Destructible for M {
     unsafe fn destroy(this: LvalueRef<Self>) {
         let _noexcept = ::libcc2rs::NoExcept::new();
-        let this = (this.as_ptr() as *mut M);
+        let this = this.as_ptr() as *mut M;
         '__body: {
             let mut i: i32 = 0_i32;
             let mut l: T = unsafe { <T>::zero_init() };
@@ -197,7 +196,7 @@ impl Destructible for M {
                     _dtor_l = Some(DestroyGuard::new(&raw mut l));
                 }
                 'again: {
-                    if ((i.postfix_inc()) < (2)) {
+                    if (i.postfix_inc()) < (2) {
                         object!(k, T::constructor_1(7));
                         goto!('again);
                     }
@@ -218,19 +217,19 @@ pub unsafe fn loops_1(mut n: i32) {
         '__entry: {
             {
                 object!(a, T::constructor_1(1));
-                'loop_: while ((a.id) < (n)) {
+                'loop_: while (a.id) < (n) {
                     'for_body: {
                         object!(b, T::constructor_1(2));
                         {
                             let mut i: i32 = 0;
-                            'loop_: while ((i) < (4)) {
+                            'loop_: while (i) < (4) {
                                 'for_body: {
                                     object!(c, T::constructor_1(3));
                                     object!(d, T::constructor_1(4));
-                                    if ((i) == (0)) {
+                                    if (i) == (0) {
                                         break 'for_body;
                                     }
-                                    if ((a.id) == (1)) {
+                                    if (a.id) == (1) {
                                         break 'loop_;
                                     }
                                     {
@@ -241,10 +240,10 @@ pub unsafe fn loops_1(mut n: i32) {
                                             .to_bytes(),
                                         );
                                     };
-                                    if ((a.id) == (3)) {
+                                    if (a.id) == (3) {
                                         goto!('out);
                                     }
-                                    if ((i) > (5)) {
+                                    if (i) > (5) {
                                         break 'loop_;
                                     }
                                 }
@@ -285,10 +284,10 @@ pub unsafe fn sw_2(mut n: i32) -> i32 {
                 {
                     let mut __v: std_unique_ptr_T__std_default_delete_T__ =
                         ZeroInitialization::zero_init();
-                    ({
+                    {
                         temporary!(__tmp_0 = 5);
                         make_unique_0(&raw mut __v, RvalueRef::bind(&mut __tmp_0))
-                    });
+                    };
                     __v
                 }
             };
@@ -297,10 +296,10 @@ pub unsafe fn sw_2(mut n: i32) -> i32 {
                 __v if __v == 0 => {
                     {
                         object!(a, T::constructor_1(6));
-                        if ((*std_unique_ptr_T__std_default_delete_T__::operator_arrow(
+                        if (*std_unique_ptr_T__std_default_delete_T__::operator_arrow(
                             LvalueRef::bind(&raw const p),
                         ))
-                        .id != 0)
+                        .id != 0
                         {
                             goto!('two);
                         }
@@ -389,14 +388,14 @@ pub unsafe fn thrower_3(mut n: i32) {
                 __v
             };
             _dtor_b = Some(DestroyGuard::new(&raw mut b));
-            if ((i.postfix_inc()) < (n)) {
+            if (i.postfix_inc()) < (n) {
                 {
                     _dtor_b = None;
                     goto!('again);
                 };
             }
             ::libcc2rs::throw_unsafe(
-                (Box::leak(Box::new(i)) as *mut i32),
+                Box::leak(Box::new(i)) as *mut i32,
                 "int",
                 [("i", |__p| Box::new(__p))],
             );
@@ -426,10 +425,10 @@ pub unsafe fn trying_4(mut n: i32) -> i32 {
             _dtor_b = Some(DestroyGuard::new(&raw mut b));
             match ::libcc2rs::catch::<i32>(&["..."], || unsafe {
                 object!(c, T::constructor_1(3));
-                if ((n.postfix_dec()) > (0)) {
+                if (n.postfix_dec()) > (0) {
                     return ::libcc2rs::Flow::Goto(0);
                 }
-                if ((n) == (-1_i32)) {
+                if (n) == (-1_i32) {
                     return ::libcc2rs::Flow::Return(5);
                 };
                 ::libcc2rs::Flow::Next
@@ -463,15 +462,15 @@ unsafe fn main_0() -> i32 {
     loops_1(4);
     {
         let mut i: i32 = 0;
-        'loop_: while ((i) < (4)) {
+        'loop_: while (i) < (4) {
             'for_body: {
                 {
                     {
                         let mut __tmp_1 = { sw_2(i) };
-                        (*libcc2rs::cout_unsafe()).put((__tmp_1));
+                        (*libcc2rs::cout_unsafe()).put(__tmp_1);
                     };
                     {
-                        (*libcc2rs::cout_unsafe()).put(('\n' as libc::c_char));
+                        (*libcc2rs::cout_unsafe()).put('\n' as libc::c_char);
                     }
                 };
             }
@@ -482,7 +481,7 @@ unsafe fn main_0() -> i32 {
         object!(m, M::constructor_1());
     }
     {
-        (*libcc2rs::cout_unsafe()).put(('\n' as libc::c_char));
+        (*libcc2rs::cout_unsafe()).put('\n' as libc::c_char);
     };
     match ::libcc2rs::catch::<()>(&["i"], || unsafe {
         thrower_3(2);
@@ -491,13 +490,13 @@ unsafe fn main_0() -> i32 {
         Ok(::libcc2rs::Flow::Next) => {}
         Err(__caught) => {
             if let Some(__thrown) = __caught.get::<*mut i32>("i") {
-                let mut i: i32 = (*__thrown);
+                let mut i: i32 = *__thrown;
                 {
                     {
-                        (*libcc2rs::cout_unsafe()).put((i));
+                        (*libcc2rs::cout_unsafe()).put(i);
                     };
                     {
-                        (*libcc2rs::cout_unsafe()).put(('\n' as libc::c_char));
+                        (*libcc2rs::cout_unsafe()).put('\n' as libc::c_char);
                     }
                 };
             } else {
@@ -509,10 +508,10 @@ unsafe fn main_0() -> i32 {
     {
         {
             let mut __tmp_2 = { trying_4(2) };
-            (*libcc2rs::cout_unsafe()).put((__tmp_2));
+            (*libcc2rs::cout_unsafe()).put(__tmp_2);
         };
         {
-            (*libcc2rs::cout_unsafe()).put(('\n' as libc::c_char));
+            (*libcc2rs::cout_unsafe()).put('\n' as libc::c_char);
         }
     };
     let mut l: FnPtr<fn(i32) -> i32> = FnPtr::<fn(i32) -> i32>::new(|mut k: i32| -> i32 {
@@ -537,7 +536,7 @@ unsafe fn main_0() -> i32 {
                         __v
                     };
                     _dtor_w = Some(DestroyGuard::new(&raw mut w));
-                    if (k.postfix_dec() != 0) {
+                    if k.postfix_dec() != 0 {
                         {
                             _dtor_w = None;
                             goto!('re);
@@ -552,10 +551,10 @@ unsafe fn main_0() -> i32 {
     {
         {
             let mut __tmp_3 = { l.call(2) };
-            (*libcc2rs::cout_unsafe()).put((__tmp_3));
+            (*libcc2rs::cout_unsafe()).put(__tmp_3);
         };
         {
-            (*libcc2rs::cout_unsafe()).put(('\n' as libc::c_char));
+            (*libcc2rs::cout_unsafe()).put('\n' as libc::c_char);
         }
     };
     0

@@ -99,7 +99,7 @@ impl Base {
     pub fn constructor_2(this: Ptr<Self>, o: LvalueRef<Const<Base>>) {
         let o = o.const_cast();
         field!(this, __vptr).write(VPtr::new(&Base::__VTABLE_0));
-        field!(this, v).write((field!(o, v).read() + 100));
+        field!(this, v).write(field!(o, v).read() + 100);
         printf!(b"copy\n");
     }
 }
@@ -320,11 +320,7 @@ impl Deleg {
                 Destructible::destroy(ReferenceBinding::bind_lvalue(this.clone()));
             }
         });
-        ::libcc2rs::throw(
-            Ptr::alloc(('c' as i8)),
-            "char",
-            [("c", |__p| Box::new(__p))],
-        );
+        ::libcc2rs::throw(Ptr::alloc('c' as i8), "char", [("c", |__p| Box::new(__p))]);
     }
 }
 pub fn f_0(mut k: i32) -> i32 {
@@ -375,7 +371,7 @@ pub fn f_0(mut k: i32) -> i32 {
                     let _ = d_1.with(|_| ());
                 });
                 ::libcc2rs::throw(
-                    Ptr::alloc((d_1.with(|v| v.as_pointer()))),
+                    Ptr::alloc(d_1.with(|v| v.as_pointer())),
                     "Derived *",
                     [
                         ("P7Derived", |__p| Box::new(__p)),
@@ -433,19 +429,19 @@ static d_1_guard: libcc2rs::StaticGuard = libcc2rs::StaticGuard::new();
 pub fn g_2(mut k: i32) -> i32 {
     {
         let mut i: i32 = 0;
-        'loop_: while (i < 3) {
+        'loop_: while i < 3 {
             'for_body: {
                 match ::libcc2rs::catch::<i32>(&["i"], || {
-                    if (i == k) {
-                        return ::libcc2rs::Flow::Return((i * 10));
+                    if i == k {
+                        return ::libcc2rs::Flow::Return(i * 10);
                     }
-                    if (i == 0) {
+                    if i == 0 {
                         return ::libcc2rs::Flow::Continue;
                     }
                     if (k == 9) && (i == 1) {
                         return ::libcc2rs::Flow::Break;
                     }
-                    if (k == 8) {
+                    if k == 8 {
                         ::libcc2rs::throw(Ptr::alloc(i), "int", [("i", |__p| Box::new(__p))]);
                     };
                     ::libcc2rs::Flow::Next
@@ -462,9 +458,9 @@ pub fn g_2(mut k: i32) -> i32 {
                     }
                     Err(__caught) => {
                         if let Some(__thrown) = __caught.get::<Ptr<i32>>("i") {
-                            let mut e: i32 = (__thrown.read());
+                            let mut e: i32 = __thrown.read();
                             printf!(b"loop %d\n", e);
-                            if (e == 2) {
+                            if e == 2 {
                                 return -2_i32;
                             }
                         } else {
@@ -482,17 +478,18 @@ pub fn g_2(mut k: i32) -> i32 {
 pub fn nested_3() {
     match ::libcc2rs::catch::<()>(&["4Base"], || {
         match ::libcc2rs::catch::<()>(&["7Derived"], || {
-            ({ f_0(0) });
+            {
+                f_0(0)
+            };
             ::libcc2rs::Flow::Next
         }) {
             Ok(::libcc2rs::Flow::Next) => {}
             Err(__caught) => {
                 if let Some(__thrown) = __caught.get::<Ptr<Derived>>("7Derived") {
                     let d: Ptr<Derived> = (__thrown).clone();
-                    printf!(
-                        b"inner %d\n",
-                        ({ Derived::id_virtual(LvalueRef::bind((d).clone()),) })
-                    );
+                    printf!(b"inner %d\n", {
+                        Derived::id_virtual(LvalueRef::bind((d).clone()))
+                    });
                     ::libcc2rs::rethrow();
                 } else {
                     unreachable!()
@@ -508,7 +505,7 @@ pub fn nested_3() {
                 let b: Ptr<Base> = (__thrown).clone();
                 printf!(
                     b"outer %d %d\n",
-                    ({ Base::id_virtual(LvalueRef::bind((b).clone()),) }),
+                    { Base::id_virtual(LvalueRef::bind((b).clone()),) },
                     field!(b, v).read()
                 );
             } else {
@@ -519,7 +516,9 @@ pub fn nested_3() {
     };
     match ::libcc2rs::catch::<()>(&["..."], || {
         match ::libcc2rs::catch::<()>(&["i"], || {
-            ({ f_0(2) });
+            {
+                f_0(2)
+            };
             ::libcc2rs::Flow::Next
         }) {
             Ok(::libcc2rs::Flow::Next) => {}
@@ -548,8 +547,8 @@ pub fn nested_3() {
             Ok(::libcc2rs::Flow::Next) => {}
             Err(__caught) => {
                 if let Some(__thrown) = __caught.get::<Ptr<i32>>("i") {
-                    let mut a: i32 = (__thrown.read());
-                    ::libcc2rs::throw(Ptr::alloc((a + 1)), "int", [("i", |__p| Box::new(__p))]);
+                    let mut a: i32 = __thrown.read();
+                    ::libcc2rs::throw(Ptr::alloc(a + 1), "int", [("i", |__p| Box::new(__p))]);
                 } else {
                     unreachable!()
                 }
@@ -561,7 +560,7 @@ pub fn nested_3() {
         Ok(::libcc2rs::Flow::Next) => {}
         Err(__caught) => {
             if let Some(__thrown) = __caught.get::<Ptr<i32>>("i") {
-                let mut b: i32 = (__thrown.read());
+                let mut b: i32 = __thrown.read();
                 printf!(b"%d\n", b);
             } else {
                 unreachable!()
@@ -577,10 +576,10 @@ pub fn main() {
 fn main_0() -> i32 {
     {
         let mut k: i32 = 0;
-        'loop_: while (k < 8) {
+        'loop_: while k < 8 {
             'for_body: {
                 match ::libcc2rs::catch::<()>(&["4Base", "PKc", "d", "PK4Base", "i", "..."], || {
-                    printf!(b"f %d\n", ({ f_0(k,) }));
+                    printf!(b"f %d\n", { f_0(k,) });
                     ::libcc2rs::Flow::Next
                 }) {
                     Ok(::libcc2rs::Flow::Next) => {}
@@ -589,24 +588,24 @@ fn main_0() -> i32 {
                             let b: Ptr<Base> = (__thrown).clone();
                             printf!(
                                 b"base %d %d\n",
-                                ({ Base::id_virtual(LvalueRef::bind((b).clone()),) }),
+                                { Base::id_virtual(LvalueRef::bind((b).clone()),) },
                                 field!(b, v).read()
                             );
                         } else if let Some(__thrown) = __caught.get::<Ptr<Ptr<i8>>>("PKc") {
-                            let mut s: Ptr<i8> = (__thrown.read());
+                            let mut s: Ptr<i8> = __thrown.read();
                             printf!(b"str %s\n", (s).clone());
                         } else if let Some(__thrown) = __caught.get::<Ptr<f64>>("d") {
-                            let mut d: f64 = (__thrown.read());
+                            let mut d: f64 = __thrown.read();
                             printf!(b"dbl %g\n", d);
                         } else if let Some(__thrown) = __caught.get::<Ptr<Ptr<Base>>>("PK4Base") {
-                            let mut p: Ptr<Base> = (__thrown.read());
+                            let mut p: Ptr<Base> = __thrown.read();
                             printf!(
                                 b"ptr %d %d\n",
-                                ({ Base::id_virtual(LvalueRef::bind((p).clone()),) }),
+                                { Base::id_virtual(LvalueRef::bind((p).clone()),) },
                                 field!(p, v).read()
                             );
                         } else if let Some(__thrown) = __caught.get::<Ptr<i32>>("i") {
-                            let mut i: i32 = (__thrown.read());
+                            let mut i: i32 = __thrown.read();
                             printf!(b"int %d\n", i);
                         } else {
                             printf!(b"...\n");
@@ -619,7 +618,9 @@ fn main_0() -> i32 {
         }
     }
     match ::libcc2rs::catch::<()>(&["4Base"], || {
-        ({ f_0(0) });
+        {
+            f_0(0)
+        };
         ::libcc2rs::Flow::Next
     }) {
         Ok(::libcc2rs::Flow::Next) => {}
@@ -628,7 +629,7 @@ fn main_0() -> i32 {
                 object!(b, Base::constructor_2(LvalueRef::bind((__thrown).clone())));
                 printf!(
                     b"sliced %d %d\n",
-                    ({ Base::id_virtual(LvalueRef::bind(b.as_pointer()),) }),
+                    { Base::id_virtual(LvalueRef::bind(b.as_pointer()),) },
                     { (*b.borrow()).v }
                 );
             } else {
@@ -642,21 +643,21 @@ fn main_0() -> i32 {
         temporary!(__tmp_0: Value<CxxInitializerList<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         let __range1: Ptr<CxxInitializerList<i32>> = temporary!(
             __tmp_0 = Rc::new(RefCell::new(CxxInitializerList::new(
-                (temporary!(__tmp_1 = Rc::new(RefCell::new(Box::<[_]>::from([0, 1, 2, 8, 9,]))))
-                    .decay()),
+                temporary!(__tmp_1 = Rc::new(RefCell::new(Box::<[_]>::from([0, 1, 2, 8, 9,]))))
+                    .decay(),
                 5
             )))
         );
         let __begin1: Value<Ptr<i32>> =
-            Rc::new(RefCell::new(({ (*__range1.upgrade().deref()).begin() })));
+            Rc::new(RefCell::new({ (*__range1.upgrade().deref()).begin() }));
         let __end1: Value<Ptr<i32>> =
-            Rc::new(RefCell::new(({ (*__range1.upgrade().deref()).end() })));
+            Rc::new(RefCell::new({ (*__range1.upgrade().deref()).end() }));
         'loop_: for _ in Iterator::new(
             (__begin1.as_pointer()).bind_lvalue(),
             (__end1.as_pointer()).bind_lvalue_const(),
         ) {
-            let mut k: i32 = ((*__begin1.borrow()).read());
-            printf!(b"g %d\n", ({ g_2(k,) }));
+            let mut k: i32 = (*__begin1.borrow()).read();
+            printf!(b"g %d\n", { g_2(k,) });
         }
     }
     ({ nested_3() });

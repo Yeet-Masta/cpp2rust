@@ -50,22 +50,22 @@ impl Base {
 }
 impl Base {
     unsafe fn delete_virtual(__p: *mut Base) {
-        let __p = (__p as *mut Base);
+        let __p = __p as *mut Base;
         let __f = (*__p).__vptr.get().__delete;
         __f(__p);
     }
 }
 impl Base {
     unsafe fn destroy_virtual(this: LvalueRef<Base>) {
-        let __p = (this.as_ptr() as *mut Base);
-        let __p = (__p as *mut Base);
+        let __p = this.as_ptr() as *mut Base;
+        let __p = __p as *mut Base;
         let __f = (*__p).__vptr.get().__destroy;
         __f(__p);
     }
 }
 impl Base {
     pub unsafe fn constructor_2(this: *mut Self, _a0: LvalueRef<Const<Base>>) {
-        let _a0 = (_a0.as_ptr() as *const Base);
+        let _a0 = _a0.as_ptr() as *const Base;
         (&raw mut (*this).__vptr).write(VPtr::new(&Base::__VTABLE_0));
         (&raw mut (*this).value).write((*_a0).value);
         (&raw mut (*this).self_).write((*_a0).self_);
@@ -78,7 +78,7 @@ impl Base {
 }
 impl Destructible for Base {
     unsafe fn destroy(this: LvalueRef<Self>) {
-        let this = (this.as_ptr() as *mut Base);
+        let this = this.as_ptr() as *mut Base;
         (&raw mut (*this).__vptr).write(VPtr::new(&Base::__VTABLE_0));
     }
     unsafe fn delete_object(this: *mut Self) {
@@ -102,7 +102,7 @@ impl Derived {
     const __VTABLE_0: Base_VTable = Base_VTable {
         __type: TypeInfo::of::<Derived>(c"7Derived"),
         __cast: |__this, __type| unsafe {
-            let __p = (VirtualBase::<Base>::owner(__this as *mut _) as *mut Derived);
+            let __p = VirtualBase::<Base>::owner(__this as *mut _) as *mut Derived;
             if __type == ::std::any::TypeId::of::<()>() {
                 return __p.cast();
             }
@@ -115,27 +115,27 @@ impl Derived {
             ::core::ptr::null_mut()
         },
         __delete: |__this| unsafe {
-            let __p = (VirtualBase::<Base>::owner(__this as *mut _) as *mut Derived);
+            let __p = VirtualBase::<Base>::owner(__this as *mut _) as *mut Derived;
             Destructible::destroy(ReferenceBinding::bind_lvalue(__p));
             ::std::mem::drop(Box::from_raw(__p));
         },
         __destroy: |__this| unsafe {
-            let __p = (VirtualBase::<Base>::owner(__this as *mut _) as *mut Derived);
+            let __p = VirtualBase::<Base>::owner(__this as *mut _) as *mut Derived;
             Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
         },
     };
 }
 impl Derived {
     unsafe fn delete_virtual(__p: *mut Derived) {
-        let __p = (virtual_base_ptr!(__p, __vbase_ptr) as *mut Base);
+        let __p = virtual_base_ptr!(__p, __vbase_ptr) as *mut Base;
         let __f = (*__p).__vptr.get().__delete;
         __f(__p);
     }
 }
 impl Derived {
     unsafe fn destroy_virtual(this: LvalueRef<Derived>) {
-        let __p = (this.as_ptr() as *mut Derived);
-        let __p = (virtual_base_ptr!(__p, __vbase_ptr) as *mut Base);
+        let __p = this.as_ptr() as *mut Derived;
+        let __p = virtual_base_ptr!(__p, __vbase_ptr) as *mut Base;
         let __f = (*__p).__vptr.get().__destroy;
         __f(__p);
     }
@@ -158,11 +158,11 @@ impl Derived {
         (&raw mut (*this).added).write(added);
     }
     pub unsafe fn sum(this: LvalueRef<Const<Self>>) -> i32 {
-        let this = (this.as_ptr() as *const Derived);
-        return if ((((*(*this).__vbase_ptr).self_).cast_const())
-            == (&(*(*this).__vbase_ptr) as *const Base))
+        let this = this.as_ptr() as *const Derived;
+        return if (((*(*this).__vbase_ptr).self_).cast_const())
+            == (&(*(*this).__vbase_ptr) as *const Base)
         {
-            (((*(*this).__vbase_ptr).value) + ((*this).added))
+            ((*(*this).__vbase_ptr).value) + ((*this).added)
         } else {
             -1_i32
         };
@@ -175,7 +175,7 @@ impl Derived {
         __complete: bool,
         _a0: LvalueRef<Const<Derived>>,
     ) {
-        let _a0 = (_a0.as_ptr() as *const Derived);
+        let _a0 = _a0.as_ptr() as *const Derived;
         (&raw mut (*this).__vbase_ptr).write(VirtualBase::init(
             &raw mut (*this).__vbase,
             __complete,
@@ -192,7 +192,7 @@ impl Derived {
         Self::constructor_4_base(this, true, _a0)
     }
     pub unsafe fn constructor_4_base(this: *mut Self, __complete: bool, _a0: RvalueRef<Derived>) {
-        let _a0 = (_a0.as_ptr() as *mut Derived);
+        let _a0 = _a0.as_ptr() as *mut Derived;
         (&raw mut (*this).__vbase_ptr).write(VirtualBase::init(
             &raw mut (*this).__vbase,
             __complete,
@@ -221,16 +221,16 @@ impl List {
         (&raw mut (*this).previous).write(this);
     }
     pub unsafe fn empty(this: LvalueRef<Const<Self>>) -> bool {
-        let this = (this.as_ptr() as *const List);
-        return ((((*this).next).cast_const()) == (this));
+        let this = this.as_ptr() as *const List;
+        return (((*this).next).cast_const()) == (this);
     }
     pub unsafe fn insert(this: LvalueRef<Self>, node: LvalueRef<List>) {
-        let this = (this.as_ptr() as *mut List);
-        let node = (node.as_ptr() as *mut List);
+        let this = this.as_ptr() as *mut List;
+        let node = node.as_ptr() as *mut List;
         (*node).next = (*this).next;
         (*node).previous = this;
-        (*(*this).next).previous = (node);
-        (*this).next = (node);
+        (*(*this).next).previous = node;
+        (*this).next = node;
     }
 }
 #[repr(C)]
@@ -244,15 +244,15 @@ pub struct Buffer {
 }
 impl Buffer {
     pub unsafe fn constructor_1(this: *mut Self) {
-        (&raw mut (*this).chars).write([(0 as libc::c_char); 4]);
+        (&raw mut (*this).chars).write([0 as libc::c_char; 4]);
         (&raw mut (*this).end).write((*this).chars.as_mut_ptr());
     }
     pub unsafe fn push(this: LvalueRef<Self>, mut c: libc::c_char) {
-        let this = (this.as_ptr() as *mut Buffer);
+        let this = this.as_ptr() as *mut Buffer;
         (*(*this).end.postfix_inc()) = c;
     }
     pub unsafe fn size(this: LvalueRef<Const<Self>>) -> i64 {
-        let this = (this.as_ptr() as *const Buffer);
+        let this = this.as_ptr() as *const Buffer;
         return (((*this).end as usize)
             .wrapping_sub((*this).chars.as_ptr() as usize)
             .cast_signed()
@@ -288,14 +288,14 @@ pub struct Registered {
 }
 impl Registered {
     pub unsafe fn constructor_1(this: *mut Self, mut id: i32) {
-        (&raw mut (*this).next).write((*std::cell::LazyCell::force_mut(&mut *&raw mut first_0)));
+        (&raw mut (*this).next).write(*std::cell::LazyCell::force_mut(&mut *&raw mut first_0));
         (&raw mut (*this).id).write(id);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut first_0)) = this;
     }
 }
 impl Destructible for Registered {
     unsafe fn destroy(this: LvalueRef<Self>) {
-        let this = (this.as_ptr() as *mut Registered);
+        let this = this.as_ptr() as *mut Registered;
         (*std::cell::LazyCell::force_mut(&mut *&raw mut first_0)) = std::ptr::null_mut();
     }
 }
@@ -403,11 +403,11 @@ pub unsafe fn count_9() -> i32 {
         LvalueRef::bind(
             &raw mut (*&mut **std::cell::LazyCell::force_mut(&mut *&raw mut buffer_10)),
         ),
-        ('a' as libc::c_char),
+        'a' as libc::c_char,
     );
-    return (Buffer::size(LvalueRef::bind(
+    return Buffer::size(LvalueRef::bind(
         &raw const (*&mut **std::cell::LazyCell::force_mut(&mut *&raw mut buffer_10)),
-    )) as i32);
+    )) as i32;
 }
 static mut buffer_10: std::cell::LazyCell<Box<Buffer>> = std::cell::LazyCell::new(|| unsafe {
     {
@@ -424,74 +424,70 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     assert!(
-        ((Derived::sum(LvalueRef::bind(
+        (Derived::sum(LvalueRef::bind(
             &raw const (*&mut **std::cell::LazyCell::force_mut(&mut *&raw mut one_1))
-        ),)) == (10))
+        ),)) == (10)
     );
     assert!(
-        ((Derived::sum(LvalueRef::bind(
+        (Derived::sum(LvalueRef::bind(
             &raw const (*&mut **std::cell::LazyCell::force_mut(&mut *&raw mut two_2))
-        ),)) == (11))
+        ),)) == (11)
     );
-    assert!(
-        (List::empty(LvalueRef::bind(
-            &raw const (*&mut **std::cell::LazyCell::force_mut(&mut *&raw mut list_3))
-        ),))
-    );
+    assert!(List::empty(LvalueRef::bind(
+        &raw const (*&mut **std::cell::LazyCell::force_mut(&mut *&raw mut list_3))
+    ),));
     object!(node, List::constructor_1());
     List::insert(
         LvalueRef::bind(&raw mut (*&mut **std::cell::LazyCell::force_mut(&mut *&raw mut list_3))),
         LvalueRef::bind(&mut node),
     );
     assert!(
-        ((!(List::empty(LvalueRef::bind(
+        (!(List::empty(LvalueRef::bind(
             &raw const (*&mut **std::cell::LazyCell::force_mut(&mut *&raw mut list_3))
         ),)))
             && ((node.next)
                 == (&raw mut (*&mut **std::cell::LazyCell::force_mut(&mut *&raw mut list_3))
                     as *mut List))
             && (((*&mut **std::cell::LazyCell::force_mut(&mut *&raw mut list_3)).previous)
-                == (&mut node as *mut List)))
+                == (&mut node as *mut List))
     );
     assert!(
-        ((List::empty(LvalueRef::bind(
+        (List::empty(LvalueRef::bind(
             &raw const (*&mut **std::cell::LazyCell::force_mut(&mut *&raw mut pair_4))
                 [(0) as usize]
         ),)) && (List::empty(LvalueRef::bind(
             &raw const (*&mut **std::cell::LazyCell::force_mut(&mut *&raw mut pair_4))
                 [(1) as usize]
-        ),)))
-    );
-    assert!(
-        (List::empty(LvalueRef::bind(
-            &raw const (*&mut **std::cell::LazyCell::force_mut(&mut *&raw mut list_8))
         ),))
     );
+    assert!(List::empty(LvalueRef::bind(
+        &raw const (*&mut **std::cell::LazyCell::force_mut(&mut *&raw mut list_8))
+    ),));
     Buffer::push(
         LvalueRef::bind(
             &raw mut (*&mut **std::cell::LazyCell::force_mut(&mut *&raw mut holder_5)).buffer,
         ),
-        ('x' as libc::c_char),
+        'x' as libc::c_char,
     );
     assert!(
-        (((Buffer::size(LvalueRef::bind(
+        ((Buffer::size(LvalueRef::bind(
             &raw const (*&mut **std::cell::LazyCell::force_mut(&mut *&raw mut holder_5)).buffer
         ),)) == (1_i64))
             && (((*&mut **std::cell::LazyCell::force_mut(&mut *&raw mut holder_5))
                 .buffer
                 .chars[(0) as usize] as i32)
-                == (('x' as libc::c_char) as i32)))
+                == (('x' as libc::c_char) as i32))
     );
     assert!(
-        (((*std::cell::LazyCell::force_mut(&mut *&raw mut first_0))
+        ((*std::cell::LazyCell::force_mut(&mut *&raw mut first_0))
             == (&raw mut (*&mut **std::cell::LazyCell::force_mut(&mut *&raw mut r2_7))
                 as *mut Registered))
             && (((*&mut **std::cell::LazyCell::force_mut(&mut *&raw mut r2_7)).next)
                 == (&raw mut (*&mut **std::cell::LazyCell::force_mut(&mut *&raw mut r1_6))
                     as *mut Registered))
-            && (((*&mut **std::cell::LazyCell::force_mut(&mut *&raw mut r1_6)).next).is_null()))
+            && (((*&mut **std::cell::LazyCell::force_mut(&mut *&raw mut r1_6)).next).is_null())
     );
-    assert!((((count_9()) == (1)) && ((count_9()) == (2))));
+    assert!(((count_9()) == (1)) && ((count_9()) == (2)));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {

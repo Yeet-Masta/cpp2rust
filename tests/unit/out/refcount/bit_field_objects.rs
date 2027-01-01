@@ -16,7 +16,7 @@ impl std_default_delete_Agg_ {
     pub fn operator_call(this: LvalueRef<Const<Self>>, mut p: Ptr<Agg>) {
         let this = this.const_cast();
         const _: () = assert!(true, "!is_void<T>::value");;
-        const _: () = assert!((72usize > 0_usize), "sizeof(T) > 0");;
+        const _: () = assert!(72usize > 0_usize, "sizeof(T) > 0");;
         {
             let __p = (p).clone();
             if !__p.is_null() {
@@ -75,12 +75,12 @@ impl Destructible for std_unique_ptr_Agg__std_default_delete_Agg__ {
     fn destroy(this: LvalueRef<Self>) {
         let this = this.as_pointer();
         if !((field!(field!(this, data_), pointer_).cloned()).is_null()) {
-            ({
+            {
                 std___unique_ptr_data_Agg_ptr__std_default_delete_Agg___true_::__destroy(
                     LvalueRef::bind(field_ptr!(this, data_)),
                     field!(field!(this, data_), pointer_).cloned(),
                 )
-            });
+            };
         }
         field!(field!(this, data_), pointer_).write(Ptr::<Agg>::null());
     }
@@ -128,7 +128,7 @@ impl Item {
         match ({ true }, &(this)) {
             (__value, __object) => __object.with_mut(|__s| __s.live = __value),
         };
-        match ({ (((p) << 28) >> 28) }, &(this)) {
+        match ({ ((p) << 28) >> 28 }, &(this)) {
             (__value, __object) => __object.with_mut(|__s| __s.prio = __value),
         };
         field!(this, note).write({
@@ -153,14 +153,14 @@ impl Item {
     pub fn constructor_5(this: Ptr<Self>, _a0: RvalueRef<Item>) {
         let _a0 = _a0.as_pointer();
         field!(this, name).write(field!(_a0, name).with_mut(|__v: &mut Vec<i8>| __v.take_chars()));
-        match ({ (({ (*_a0.upgrade().deref()).id }) & 0x3ff) }, &(this)) {
+        match ({ ({ (*_a0.upgrade().deref()).id }) & 0x3ff }, &(this)) {
             (__value, __object) => __object.with_mut(|__s| __s.id = __value),
         };
         match ({ { (*_a0.upgrade().deref()).live } }, &(this)) {
             (__value, __object) => __object.with_mut(|__s| __s.live = __value),
         };
         match (
-            { ((({ (*_a0.upgrade().deref()).prio }) << 28) >> 28) },
+            { (({ (*_a0.upgrade().deref()).prio }) << 28) >> 28 },
             &(this),
         ) {
             (__value, __object) => __object.with_mut(|__s| __s.prio = __value),
@@ -192,10 +192,10 @@ impl Agg {
     pub fn constructor_3(this: Ptr<Self>, _a0: RvalueRef<Agg>) {
         let _a0 = _a0.as_pointer();
         field!(this, s).write(field!(_a0, s).with_mut(|__v: &mut Vec<i8>| __v.take_chars()));
-        match ({ (({ (*_a0.upgrade().deref()).a }) & 0x7) }, &(this)) {
+        match ({ ({ (*_a0.upgrade().deref()).a }) & 0x7 }, &(this)) {
             (__value, __object) => __object.with_mut(|__s| __s.a = __value),
         };
-        match ({ (({ (*_a0.upgrade().deref()).b }) & 0x1fff) }, &(this)) {
+        match ({ ({ (*_a0.upgrade().deref()).b }) & 0x1fff }, &(this)) {
             (__value, __object) => __object.with_mut(|__s| __s.b = __value),
         };
         field!(this, t).write(field!(_a0, t).with_mut(|__v: &mut Vec<i8>| __v.take_chars()));
@@ -319,8 +319,8 @@ impl Cmp {
                     &(field!(_a0, a).read() as i32),
                 )),
             ));
-            if !(libcc2rs::is_eq(({ (*cmp.borrow()) }))) {
-                return (*cmp.borrow());
+            if !(libcc2rs::is_eq({ *cmp.borrow() })) {
+                return *cmp.borrow();
             }
         }
         {
@@ -328,16 +328,16 @@ impl Cmp {
                 Rc::new(RefCell::new(libcc2rs::StrongOrdering::from(
                     std::cmp::Ord::cmp(&(field!(this, b).read()), &(field!(_a0, b).read())),
                 )));
-            if !(libcc2rs::is_eq(({ (*cmp.borrow()) }))) {
-                return (*cmp.borrow());
+            if !(libcc2rs::is_eq({ *cmp.borrow() })) {
+                return *cmp.borrow();
             }
         }
-        return (*libcc2rs::strong_ordering_equal().upgrade().deref());
+        return *libcc2rs::strong_ordering_equal().upgrade().deref();
     }
     pub fn operator_eq(this: LvalueRef<Const<Self>>, _a0: LvalueRef<Const<Cmp>>) -> bool {
         let this = this.const_cast();
         let _a0 = _a0.const_cast();
-        return ({ (field!(this, a).read() as i32) } == { (field!(_a0, a).read() as i32) })
+        return ({ field!(this, a).read() as i32 } == { field!(_a0, a).read() as i32 })
             && ({ field!(this, b).read() } == { field!(_a0, b).read() });
     }
 }
@@ -354,7 +354,7 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    object!(i, (Item), |i| {
+    object!(i, Item, |i| {
         temporary!(__tmp_0: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         Item::constructor_1(
             i.clone(),
@@ -371,11 +371,11 @@ fn main_0() -> i32 {
     object!(j, Item::constructor_2());
     printf!(
         b"%s %u %d %d %s %d\n",
-        (field_ref!(i.as_pointer(), name).decay()),
-        ({ (*i.borrow()).id } as i32),
-        ({ (*i.borrow()).live } as i32),
+        field_ref!(i.as_pointer(), name).decay(),
+        { (*i.borrow()).id } as i32,
+        { (*i.borrow()).live } as i32,
         { (*i.borrow()).prio },
-        (field_ref!(i.as_pointer(), note).decay()),
+        field_ref!(i.as_pointer(), note).decay(),
         { (*j.borrow()).prio }
     );
     {
@@ -383,29 +383,29 @@ fn main_0() -> i32 {
             ({ pick_3(LvalueRef::bind(i.as_pointer())) }).as_pointer()
         }) {
             (__tmp_1, __tmp_2) => __tmp_2.with_mut(|__tmp_2| {
-                (*__tmp_2).id = (((((*__tmp_2).id as i32) + __tmp_1) as u32) & 0x3ff);
+                (*__tmp_2).id = ((((*__tmp_2).id as i32) + __tmp_1) as u32) & 0x3ff;
             }),
         }
     };
     {
         match (
             {
-                (((field!(
+                ((field!(
                     ({ pick_3(LvalueRef::bind(i.as_pointer()),) }).as_pointer(),
                     id
                 )
                 .read() as i32)
-                    + 1) as u32)
+                    + 1) as u32
             },
             { ({ pick_3(LvalueRef::bind(i.as_pointer())) }).as_pointer() },
         ) {
             (__tmp_3, __tmp_4) => __tmp_4.with_mut(|__tmp_4| {
-                (*__tmp_4).id = ((__tmp_3) & 0x3ff);
+                (*__tmp_4).id = (__tmp_3) & 0x3ff;
             }),
         }
     };
     {
-        match ({ (side_2.with(|rc| *rc.borrow()) > 5) }, {
+        match ({ side_2.with(|rc| *rc.borrow()) > 5 }, {
             ({ pick_3(LvalueRef::bind(i.as_pointer())) }).as_pointer()
         }) {
             (__tmp_5, __tmp_6) => __tmp_6.with_mut(|__tmp_6| {
@@ -415,8 +415,8 @@ fn main_0() -> i32 {
     };
     printf!(
         b"%u %d %d\n",
-        ({ (*i.borrow()).id } as i32),
-        ({ (*i.borrow()).live } as i32),
+        { (*i.borrow()).id } as i32,
+        { (*i.borrow()).live } as i32,
         side_2.with(|rc| *rc.borrow())
     );
     let a: Value<Agg> = Rc::new(RefCell::new(Agg {
@@ -439,57 +439,57 @@ fn main_0() -> i32 {
     {
         match ({}, { c.as_pointer() }) {
             (_, __tmp_7) => __tmp_7.with_mut(|__tmp_7| {
-                (*__tmp_7).b = (((*__tmp_7).b.wrapping_add(1)) & 0x1fff);
+                (*__tmp_7).b = ((*__tmp_7).b.wrapping_add(1)) & 0x1fff;
             }),
         }
     };
-    object!(p, (std_unique_ptr_Agg__std_default_delete_Agg__), |p| ({
+    object!(p, std_unique_ptr_Agg__std_default_delete_Agg__, |p| ({
         make_unique_0(p.clone(), LvalueRef::bind(c.as_pointer()))
     }));
     {
         match ({ 7 }, {
-            ({
+            {
                 std_unique_ptr_Agg__std_default_delete_Agg__::operator_arrow(LvalueRef::bind(
                     p.as_pointer(),
                 ))
-            })
+            }
         }) {
             (__tmp_8, __tmp_9) => __tmp_9.with_mut(|__tmp_9| {
-                (*__tmp_9).a = (((((*__tmp_9).a as i32) ^ __tmp_8) as u32) & 0x7);
+                (*__tmp_9).a = ((((*__tmp_9).a as i32) ^ __tmp_8) as u32) & 0x7;
             }),
         }
     };
     printf!(
         b"%u %u %s %u %u\n",
-        ({ (*a.borrow()).a } as i32),
-        ({ (*a.borrow()).b } as i32),
-        (field_ref!(
-            ({
+        { (*a.borrow()).a } as i32,
+        { (*a.borrow()).b } as i32,
+        field_ref!(
+            {
                 std_unique_ptr_Agg__std_default_delete_Agg__::operator_arrow(LvalueRef::bind(
                     p.as_pointer(),
                 ))
-            }),
+            },
             t
         )
-        .decay()),
-        (field!(
-            ({
+        .decay(),
+        field!(
+            {
                 std_unique_ptr_Agg__std_default_delete_Agg__::operator_arrow(LvalueRef::bind(
                     p.as_pointer(),
                 ))
-            }),
+            },
             a
         )
-        .read() as i32),
-        (field!(
-            ({
+        .read() as i32,
+        field!(
+            {
                 std_unique_ptr_Agg__std_default_delete_Agg__::operator_arrow(LvalueRef::bind(
                     p.as_pointer(),
                 ))
-            }),
+            },
             b
         )
-        .read() as i32)
+        .read() as i32
     );
     let o: Value<Outer> = Rc::new(RefCell::new(Outer {
         k: 1,
@@ -499,11 +499,11 @@ fn main_0() -> i32 {
         ]),
         next: Ptr::<Outer_In>::null(),
     }));
-    (*o.borrow_mut()).next = (array_field_ptr!(o.as_pointer(), in_).offset((1) as isize));
+    (*o.borrow_mut()).next = array_field_ptr!(o.as_pointer(), in_).offset((1) as isize);
     {
         match ({ 700 }, { { (*o.borrow()).next.clone() } }) {
             (__tmp_10, __tmp_11) => __tmp_11.with_mut(|__tmp_11| {
-                (*__tmp_11).q = (((((*__tmp_11).q as i32) * __tmp_10) as u32) & 0xfff);
+                (*__tmp_11).q = ((((*__tmp_11).q as i32) * __tmp_10) as u32) & 0xfff;
             }),
         }
     };
@@ -514,7 +514,7 @@ fn main_0() -> i32 {
                     match ({}, { { (*o.borrow()).next.clone() } }) {
                         (_, __tmp_12) => __tmp_12.with_mut(|__tmp_12| {
                             let __old = (*__tmp_12).p;
-                            (*__tmp_12).p = (((*__tmp_12).p.wrapping_sub(1)) & 0xf);
+                            (*__tmp_12).p = ((*__tmp_12).p.wrapping_sub(1)) & 0xf;
                             __old
                         }),
                     }
@@ -524,15 +524,15 @@ fn main_0() -> i32 {
             { array_field_ptr!(o.as_pointer(), in_).offset((0) as isize) },
         ) {
             (__tmp_13, __tmp_14) => __tmp_14.with_mut(|__tmp_14| {
-                (*__tmp_14).p = ((__tmp_13) & 0xf);
+                (*__tmp_14).p = (__tmp_13) & 0xf;
             }),
         }
     };
     printf!(
         b"%d %d %d %zu\n",
-        (field!(array_elem!(o.as_pointer(), in_, 0), p).read() as i32),
-        (field!(array_elem!(o.as_pointer(), in_, 1), q).read() as i32),
-        (field!(array_elem!(o.as_pointer(), in_, 1), p).read() as i32),
+        field!(array_elem!(o.as_pointer(), in_, 0), p).read() as i32,
+        field!(array_elem!(o.as_pointer(), in_, 1), q).read() as i32,
+        field!(array_elem!(o.as_pointer(), in_, 1), p).read() as i32,
         24usize
     );
     printf!(b"%zu %zu %zu %zu\n", 8usize, 4usize, 24usize, 4usize);
@@ -546,37 +546,37 @@ fn main_0() -> i32 {
     {
         match ({ 5_u64 }, &mut (w.b)) {
             (__tmp_15, __tmp_16) => {
-                (*__tmp_16) = (((*__tmp_16) | __tmp_15) & 0x1ffffffff);
+                (*__tmp_16) = ((*__tmp_16) | __tmp_15) & 0x1ffffffff;
             }
         }
     };
     {
         match ({ 78 }, &mut (w.c)) {
             (__tmp_17, __tmp_18) => {
-                (*__tmp_18) = (((((*__tmp_18) as i32) - __tmp_17) as u64) & 0x7fffffff);
+                (*__tmp_18) = ((((*__tmp_18) as i32) - __tmp_17) as u64) & 0x7fffffff;
             }
         }
     };
-    printf!(b"%llx %llx %llx %d\n", w.a, w.b, w.c, (w.z as i32));
+    printf!(b"%llx %llx %llx %d\n", w.a, w.b, w.c, w.z as i32);
     let t: Value<T_5_> = Rc::new(RefCell::new(<T_5_>::default()));
     {
         match ({ 33_u32 }, { t.as_pointer() }) {
             (__tmp_19, __tmp_20) => __tmp_20.with_mut(|__tmp_20| {
-                (*__tmp_20).lo = ((__tmp_19) & 0x1f);
+                (*__tmp_20).lo = (__tmp_19) & 0x1f;
             }),
         }
     };
     {
         match ({ !0_u32 }, { t.as_pointer() }) {
             (__tmp_21, __tmp_22) => __tmp_22.with_mut(|__tmp_22| {
-                (*__tmp_22).hi = ((__tmp_21) & 0x7ffffff);
+                (*__tmp_22).hi = (__tmp_21) & 0x7ffffff;
             }),
         }
     };
     printf!(
         b"%u %u\n",
-        ({ (*t.borrow()).lo } as i32),
-        ({ (*t.borrow()).hi } as i32)
+        { (*t.borrow()).lo } as i32,
+        { (*t.borrow()).hi } as i32
     );
     let x: Value<Cmp> = Rc::new(RefCell::new(Cmp {
         a: 1_u32,
@@ -585,30 +585,28 @@ fn main_0() -> i32 {
     let y: Value<Cmp> = Rc::new(RefCell::new(Cmp { a: 1_u32, b: 3 }));
     printf!(
         b"%d %d\n",
-        (libcc2rs::is_lt(
-            ({
-                Cmp::operator_cmp(
-                    LvalueRef::bind(x.as_pointer()),
-                    LvalueRef::bind(y.as_pointer()),
-                )
-            })
-        ) as i32),
-        (({
+        libcc2rs::is_lt({
+            Cmp::operator_cmp(
+                LvalueRef::bind(x.as_pointer()),
+                LvalueRef::bind(y.as_pointer()),
+            )
+        }) as i32,
+        ({
             Cmp::operator_eq(
                 LvalueRef::bind(x.as_pointer()),
                 LvalueRef::bind(y.as_pointer()),
             )
-        }) as i32)
+        }) as i32
     );
-    object!(mut v, (CxxVector<Item>), |v| CxxVector::construct((v), ()));
+    object!(mut v, CxxVector<Item>, |v| CxxVector::construct(v, ()));
     CxxVector::emplace_back(
-        (&mut v),
+        &mut v,
         (
             Ptr::<i8>::from_string_literal(b"a"),
             <RvalueRef<i32>>::bind((Rc::new(RefCell::new(1))).as_pointer()),
         ),
     );
-    CxxVector::push_back((&mut v), (j.as_pointer()).bind_lvalue_const());
+    CxxVector::push_back(&mut v, (j.as_pointer()).bind_lvalue_const());
     {
         let __begin1: Value<RandomAccessIterator<Item>> = Rc::new(RefCell::new((v).begin()));
         let __end1: Value<RandomAccessIterator<Item>> = Rc::new(RefCell::new((v).end()));
@@ -622,7 +620,7 @@ fn main_0() -> i32 {
             {
                 match ({ 2 }, &(e)) {
                     (__tmp_23, __tmp_24) => __tmp_24.with_mut(|__tmp_24| {
-                        (*__tmp_24).id = (((((*__tmp_24).id as i32) / __tmp_23) as u32) & 0x3ff);
+                        (*__tmp_24).id = ((((*__tmp_24).id as i32) / __tmp_23) as u32) & 0x3ff;
                     }),
                 }
             };
@@ -630,44 +628,46 @@ fn main_0() -> i32 {
     }
     printf!(
         b"%u %d\n",
-        (field!((v).element((1_usize)), id).read() as i32),
-        field!((v).element((0_usize)), prio).read()
+        field!((v).element(1_usize), id).read() as i32,
+        field!((v).element(0_usize), prio).read()
     );
     let f: Value<FnPtr<fn() -> u32>> = Rc::new(RefCell::new(lambda!(
         {
-            let t: Value<T_5_> = Rc::new(RefCell::new((*t.borrow())));
+            let t: Value<T_5_> = Rc::new(RefCell::new(*t.borrow()));
         },
         || -> u32 {
             {
                 match ({}, { t.as_pointer() }) {
                     (_, __tmp_25) => __tmp_25.with_mut(|__tmp_25| {
-                        (*__tmp_25).lo = (((*__tmp_25).lo.wrapping_add(1)) & 0x1f);
+                        (*__tmp_25).lo = ((*__tmp_25).lo.wrapping_add(1)) & 0x1f;
                     }),
                 }
             };
             return { (*t.borrow()).lo };
         }
     )));
-    ({ (*f.borrow()).call() });
-    printf!(b"%u\n", ({ (*f.borrow()).call() }));
-    let mut n: i32 = (if w.z {
+    {
+        (*f.borrow()).call()
+    };
+    printf!(b"%u\n", { (*f.borrow()).call() });
+    let mut n: i32 = if w.z {
         { (*t.borrow()).lo }
     } else {
         { (*t.borrow()).hi }
-    } as i32);
+    } as i32;
     let mut b: bool = (!(w.z)) || ({ (*t.borrow()).lo } != 0);
     &({
         {
             match ({ 7_u32 }, { t.as_pointer() }) {
                 (__tmp_26, __tmp_27) => __tmp_27.with_mut(|__tmp_27| {
-                    (*__tmp_27).lo = ((__tmp_26) & 0x1f);
+                    (*__tmp_27).lo = (__tmp_26) & 0x1f;
                 }),
             }
         };
         {
             match ({ 1_u32 }, { t.as_pointer() }) {
                 (__tmp_28, __tmp_29) => __tmp_29.with_mut(|__tmp_29| {
-                    (*__tmp_29).hi = ((__tmp_28) & 0x7ffffff);
+                    (*__tmp_29).hi = (__tmp_28) & 0x7ffffff;
                 }),
             }
         }
@@ -675,40 +675,37 @@ fn main_0() -> i32 {
     printf!(
         b"%d %d %u\n",
         n,
-        (b as i32),
-        (({ (*t.borrow()).lo } as i32) + ({ (*t.borrow()).hi } as i32))
+        b as i32,
+        ({ (*t.borrow()).lo } as i32) + ({ (*t.borrow()).hi } as i32)
     );
     let __decomp_4: Ptr<Agg> = a.as_pointer();
     {
         match ({ 2_u32 }, &(__decomp_4)) {
             (__tmp_30, __tmp_31) => __tmp_31.with_mut(|__tmp_31| {
-                (*__tmp_31).a = ((__tmp_30) & 0x7);
+                (*__tmp_31).a = (__tmp_30) & 0x7;
             }),
         }
     };
     {
         match ({ 1 }, &(__decomp_4)) {
             (__tmp_32, __tmp_33) => __tmp_33.with_mut(|__tmp_33| {
-                (*__tmp_33).b = (((((*__tmp_33).b as i32) + __tmp_32) as u32) & 0x1fff);
+                (*__tmp_33).b = ((((*__tmp_33).b as i32) + __tmp_32) as u32) & 0x1fff;
             }),
         }
     };
-    printf!(
-        b"%u %u\n",
-        ({ (*a.borrow()).a } as i32),
-        ({ (*a.borrow()).b } as i32)
-    );
+    printf!(b"%u %u\n", { (*a.borrow()).a } as i32, { (*a.borrow()).b }
+        as i32);
     let _ = sw_5.with(|_| ());
     {
         match ({ ({ k_6.with(|rc| *rc.borrow()).b } as u64) }, {
             sw_5.with(|v| v.as_pointer())
         }) {
             (__tmp_34, __tmp_35) => __tmp_35.with_mut(|__tmp_35| {
-                (*__tmp_35).b = ((__tmp_34) & 0x1ffffffff);
+                (*__tmp_35).b = (__tmp_34) & 0x1ffffffff;
             }),
         }
     };
-    printf!(b"%d\n", ({ sw_5.with(|rc| *rc.borrow()).b } as i32));
+    printf!(b"%d\n", { sw_5.with(|rc| *rc.borrow()).b } as i32);
     0
 }
 libcc2rs::shared_static!(
@@ -742,7 +739,7 @@ impl Cpp17EmplaceConstructible<CxxAllocator<Self>, (Ptr<i8>, RvalueRef<i32>), Or
                             __bytes
                         }))
                     )),
-                    (args_3.read()),
+                    args_3.read(),
                 )
             };
             __p

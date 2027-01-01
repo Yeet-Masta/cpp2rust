@@ -15,7 +15,7 @@ pub struct std_default_delete_intarrarr_ {}
 impl std_default_delete_intarrarr_ {
     pub fn operator_call_3_int(this: LvalueRef<Const<Self>>, mut p: Ptr<i32>) {
         let this = this.const_cast();
-        const _: () = assert!((::std::mem::size_of::<i32>() > 0_usize), "sizeof(T) > 0");;
+        const _: () = assert!(::std::mem::size_of::<i32>() > 0_usize, "sizeof(T) > 0");;
         p.delete();
     }
 }
@@ -31,7 +31,7 @@ impl std_default_delete_std_unique_ptr_intarrarr__std_default_delete_intarrarr__
         mut p: Ptr<std_unique_ptr_intarrarr__std_default_delete_intarrarr__>,
     ) {
         let this = this.const_cast();
-        const _: () = assert!((8usize > 0_usize), "sizeof(T) > 0");;
+        const _: () = assert!(8usize > 0_usize, "sizeof(T) > 0");;
         {
             let __p = (p).clone();
             if !__p.is_null() {
@@ -92,12 +92,12 @@ impl std___unique_ptr_data_int_ptr__std_default_delete_intarrarr___true_ {
         let mut old: Ptr<i32> = field!(this, pointer_).cloned();
         field!(this, pointer_).write((p).clone());
         if !((old).is_null()) {
-            ({
+            {
                 std___unique_ptr_data_int_ptr__std_default_delete_intarrarr___true_::__destroy(
                     LvalueRef::bind(this.clone()),
                     (old).clone(),
                 )
-            });
+            };
         }
     }
     pub fn __assign_8_int_ptr_struct_std_default_delete_intarrarr__1(
@@ -107,12 +107,12 @@ impl std___unique_ptr_data_int_ptr__std_default_delete_intarrarr___true_ {
     ) {
         let this = this.as_pointer();
         let _a1 = _a1.as_pointer();
-        ({
+        {
             std___unique_ptr_data_int_ptr__std_default_delete_intarrarr___true_::__reset(
                 LvalueRef::bind(this.clone()),
                 (p).clone(),
             )
-        });
+        };
     }
 }
 impl Default for std___unique_ptr_data_int_ptr__std_default_delete_intarrarr___true_ {
@@ -168,12 +168,12 @@ impl Destructible for std_unique_ptr_intarrarr__std_default_delete_intarrarr__ {
     fn destroy(this: LvalueRef<Self>) {
         let this = this.as_pointer();
         if !((field!(field!(this, data_), pointer_).cloned()).is_null()) {
-            ({
+            {
                 std___unique_ptr_data_int_ptr__std_default_delete_intarrarr___true_::__destroy(
                     LvalueRef::bind(field_ptr!(this, data_)),
                     field!(field!(this, data_), pointer_).cloned(),
                 )
-            });
+            };
         }
         field!(field!(this, data_), pointer_).write(Ptr::<i32>::null());
     }
@@ -185,9 +185,9 @@ impl MoveAssignable for std_unique_ptr_intarrarr__std_default_delete_intarrarr__
     ) -> LvalueRef<std_unique_ptr_intarrarr__std_default_delete_intarrarr__> {
         let this = this.as_pointer();
         let other = other.as_pointer();
-        ({
-            std___unique_ptr_data_int_ptr__std_default_delete_intarrarr___true_::__assign_8_int_ptr_struct_std_default_delete_intarrarr__1 ( LvalueRef::bind(field_ptr!(this , data_) ) , ( { std_unique_ptr_intarrarr__std_default_delete_intarrarr__::release ( LvalueRef::bind((other ).clone()) , ) } ) , LvalueRef ::bind ( field_ptr!(other , data_) ) , )
-        });
+        {
+            std___unique_ptr_data_int_ptr__std_default_delete_intarrarr___true_::__assign_8_int_ptr_struct_std_default_delete_intarrarr__1 ( LvalueRef::bind(field_ptr!(this , data_) ) ,   { std_unique_ptr_intarrarr__std_default_delete_intarrarr__::release ( LvalueRef::bind((other ).clone()) , ) }   , LvalueRef ::bind ( field_ptr!(other , data_) ) , )
+        };
         return LvalueRef::bind((this).clone());
     }
 }
@@ -198,7 +198,7 @@ impl std_unique_ptr_std_unique_ptr_intarrarr__std_default_delete_intarrarr__arra
 #[derive(CppRecord)]
 #[byte_size(8)]
 pub struct std_unique_ptr_std_unique_ptr_intarrarr__std_default_delete_intarrarr__arrarr__std_default_delete_std_unique_ptr_intarrarr__std_default_delete_intarrarr__arrarr__ { #[offset(0)] #[byte_size(8)] data_ : std___unique_ptr_data_std_unique_ptr_intarrarr__std_default_delete_intarrarr___ptr__std_default_delete_std_unique_ptr_intarrarr__std_default_delete_intarrarr__arrarr___true_ , }
-impl std_unique_ptr_std_unique_ptr_intarrarr__std_default_delete_intarrarr__arrarr__std_default_delete_std_unique_ptr_intarrarr__std_default_delete_intarrarr__arrarr__ { pub  fn constructor_6(this: Ptr<Self>, other: RvalueRef<std_unique_ptr_std_unique_ptr_intarrarr__std_default_delete_intarrarr__arrarr__std_default_delete_std_unique_ptr_intarrarr__std_default_delete_intarrarr__arrarr__ >, ) { let other = other.as_pointer(); std___unique_ptr_data_std_unique_ptr_intarrarr__std_default_delete_intarrarr___ptr__std_default_delete_std_unique_ptr_intarrarr__std_default_delete_intarrarr__arrarr___true_::constructor_4_1(field_ptr!(this, data_), ( { std_unique_ptr_std_unique_ptr_intarrarr__std_default_delete_intarrarr__arrarr__std_default_delete_std_unique_ptr_intarrarr__std_default_delete_intarrarr__arrarr__::release ( LvalueRef::bind((other ).clone()) , ) } ) , LvalueRef::bind(field_ptr!(other , data_) ), TrueType ) ;
+impl std_unique_ptr_std_unique_ptr_intarrarr__std_default_delete_intarrarr__arrarr__std_default_delete_std_unique_ptr_intarrarr__std_default_delete_intarrarr__arrarr__ { pub  fn constructor_6(this: Ptr<Self>, other: RvalueRef<std_unique_ptr_std_unique_ptr_intarrarr__std_default_delete_intarrarr__arrarr__std_default_delete_std_unique_ptr_intarrarr__std_default_delete_intarrarr__arrarr__ >, ) { let other = other.as_pointer(); std___unique_ptr_data_std_unique_ptr_intarrarr__std_default_delete_intarrarr___ptr__std_default_delete_std_unique_ptr_intarrarr__std_default_delete_intarrarr__arrarr___true_::constructor_4_1(field_ptr!(this, data_),   { std_unique_ptr_std_unique_ptr_intarrarr__std_default_delete_intarrarr__arrarr__std_default_delete_std_unique_ptr_intarrarr__std_default_delete_intarrarr__arrarr__::release ( LvalueRef::bind((other ).clone()) , ) }   , LvalueRef::bind(field_ptr!(other , data_) ), TrueType ) ;
 } pub fn operator_index ( this: LvalueRef<Const<Self>> , mut i : usize , ) -> LvalueRef<std_unique_ptr_intarrarr__std_default_delete_intarrarr__ > { let this = this.const_cast(); return LvalueRef ::bind ( field!(field!(this , data_), pointer_).cloned() . offset ( ( i ) as isize ) ) ;
 } pub fn release ( this: LvalueRef<Self> , ) -> Ptr< std_unique_ptr_intarrarr__std_default_delete_intarrarr__ > { let this = this.as_pointer(); let mut p : Ptr< std_unique_ptr_intarrarr__std_default_delete_intarrarr__ > = field!(field!(this , data_), pointer_).cloned() ;
 ;
@@ -206,7 +206,7 @@ impl std_unique_ptr_std_unique_ptr_intarrarr__std_default_delete_intarrarr__arra
 field!(field!(this , data_), pointer_) .write( Ptr::<std_unique_ptr_intarrarr__std_default_delete_intarrarr__>::null() ) ;
 return p ;
 } }
-impl Destructible for std_unique_ptr_std_unique_ptr_intarrarr__std_default_delete_intarrarr__arrarr__std_default_delete_std_unique_ptr_intarrarr__std_default_delete_intarrarr__arrarr__ { fn destroy ( this: LvalueRef<Self> , ) { let this = this.as_pointer(); if ! ( ( field!(field!(this , data_), pointer_).cloned() ).is_null() ) { ( { std___unique_ptr_data_std_unique_ptr_intarrarr__std_default_delete_intarrarr___ptr__std_default_delete_std_unique_ptr_intarrarr__std_default_delete_intarrarr__arrarr___true_::__destroy ( LvalueRef::bind(field_ptr!(this , data_) ) , field!(field!(this , data_), pointer_).cloned() , ) } ) ;
+impl Destructible for std_unique_ptr_std_unique_ptr_intarrarr__std_default_delete_intarrarr__arrarr__std_default_delete_std_unique_ptr_intarrarr__std_default_delete_intarrarr__arrarr__ { fn destroy ( this: LvalueRef<Self> , ) { let this = this.as_pointer(); if ! ( ( field!(field!(this , data_), pointer_).cloned() ).is_null() ) {   { std___unique_ptr_data_std_unique_ptr_intarrarr__std_default_delete_intarrarr___ptr__std_default_delete_std_unique_ptr_intarrarr__std_default_delete_intarrarr__arrarr___true_::__destroy ( LvalueRef::bind(field_ptr!(this , data_) ) , field!(field!(this , data_), pointer_).cloned() , ) }   ;
 } field!(field!(this , data_), pointer_) .write( Ptr::<std_unique_ptr_intarrarr__std_default_delete_intarrarr__>::null() ) ;
 } }
 pub fn make_unique_0(
@@ -233,26 +233,25 @@ pub fn matalloc_2(
     mut p: i32,
     mut e: i32,
 ) {
-    object!(m, (std_unique_ptr_std_unique_ptr_intarrarr__std_default_delete_intarrarr__arrarr__std_default_delete_std_unique_ptr_intarrarr__std_default_delete_intarrarr__arrarr__ ), |m| ( { make_unique_0 ( m.clone() , ( n as usize ) , ) } ) );
+    object!(m,  std_unique_ptr_std_unique_ptr_intarrarr__std_default_delete_intarrarr__arrarr__std_default_delete_std_unique_ptr_intarrarr__std_default_delete_intarrarr__arrarr__  , |m| ( { make_unique_0 ( m.clone() ,   n as usize   , ) } ) );
     {
         let mut i: i32 = 0;
-        'loop_: while (i < n) {
+        'loop_: while i < n {
             'for_body: {
                 {
                     temporary!(__tmp_0: Value<std_unique_ptr_intarrarr__std_default_delete_intarrarr__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-                    ({
-                        temporary!(
-                            __tmp_0,
-                            ({ make_unique_1(__tmp_0.as_pointer(), (p as usize),) })
-                        );
-                        assign!(*(( { std_unique_ptr_std_unique_ptr_intarrarr__std_default_delete_intarrarr__arrarr__std_default_delete_std_unique_ptr_intarrarr__std_default_delete_intarrarr__arrarr__ :: operator_index ( LvalueRef::bind(m .as_pointer() ) , ( i as usize ) , ) } ) ).as_pointer()  = RvalueRef(__tmp_0))
-                    })
+                    {
+                        temporary!(__tmp_0, {
+                            make_unique_1(__tmp_0.as_pointer(), p as usize)
+                        });
+                        assign!(*(  { std_unique_ptr_std_unique_ptr_intarrarr__std_default_delete_intarrarr__arrarr__std_default_delete_std_unique_ptr_intarrarr__std_default_delete_intarrarr__arrarr__ :: operator_index ( LvalueRef::bind(m .as_pointer() ) ,   i as usize   , ) }   ).as_pointer()  = RvalueRef(__tmp_0))
+                    }
                 };
                 {
                     let mut j: i32 = 0;
-                    'loop_: while (j < p) {
+                    'loop_: while j < p {
                         'for_body: {
-                            (( { std_unique_ptr_intarrarr__std_default_delete_intarrarr__ :: operator_index ( LvalueRef::bind((( { std_unique_ptr_std_unique_ptr_intarrarr__std_default_delete_intarrarr__arrarr__std_default_delete_std_unique_ptr_intarrarr__std_default_delete_intarrarr__arrarr__ :: operator_index ( LvalueRef::bind(m .as_pointer() ) , ( i as usize ) , ) } ) ).as_pointer() ) , ( j as usize ) , ) } ) ).as_pointer() .write( e ) ;
+                            (  { std_unique_ptr_intarrarr__std_default_delete_intarrarr__ :: operator_index ( LvalueRef::bind((  { std_unique_ptr_std_unique_ptr_intarrarr__std_default_delete_intarrarr__arrarr__std_default_delete_std_unique_ptr_intarrarr__std_default_delete_intarrarr__arrarr__ :: operator_index ( LvalueRef::bind(m .as_pointer() ) ,   i as usize   , ) }   ).as_pointer() ) ,   j as usize   , ) }   ).as_pointer() .write( e ) ;
                         }
                         j.prefix_inc();
                     }
@@ -275,26 +274,26 @@ pub fn matmul_3(
 ) {
     let m1 = m1.as_pointer();
     let m2 = m2.as_pointer();
-    object!(m3, (std_unique_ptr_std_unique_ptr_intarrarr__std_default_delete_intarrarr__arrarr__std_default_delete_std_unique_ptr_intarrarr__std_default_delete_intarrarr__arrarr__ ), |m3| ( { matalloc_2 ( m3.clone() , n1 , p2 , 0 , ) } ) );
+    object!(m3,  std_unique_ptr_std_unique_ptr_intarrarr__std_default_delete_intarrarr__arrarr__std_default_delete_std_unique_ptr_intarrarr__std_default_delete_intarrarr__arrarr__  , |m3| ( { matalloc_2 ( m3.clone() , n1 , p2 , 0 , ) } ) );
     {
         let mut i: i32 = 0;
-        'loop_: while (i < n1) {
+        'loop_: while i < n1 {
             'for_body: {
                 {
                     let mut j: i32 = 0;
                     let mut sum: i32 = 0;
-                    'loop_: while (j < p2) {
+                    'loop_: while j < p2 {
                         'for_body: {
                             {
                                 let mut k: i32 = 0;
-                                'loop_: while (k < p1) {
+                                'loop_: while k < p1 {
                                     'for_body: {
-                                        sum += ( ((( { std_unique_ptr_intarrarr__std_default_delete_intarrarr__ :: operator_index ( LvalueRef::bind((( { std_unique_ptr_std_unique_ptr_intarrarr__std_default_delete_intarrarr__arrarr__std_default_delete_std_unique_ptr_intarrarr__std_default_delete_intarrarr__arrarr__ :: operator_index ( LvalueRef::bind((m1 ).clone()) , ( i as usize ) , ) } ) ).as_pointer() ) , ( k as usize ) , ) } ) ).as_pointer().read()) * ((( { std_unique_ptr_intarrarr__std_default_delete_intarrarr__ :: operator_index ( LvalueRef::bind((( { std_unique_ptr_std_unique_ptr_intarrarr__std_default_delete_intarrarr__arrarr__std_default_delete_std_unique_ptr_intarrarr__std_default_delete_intarrarr__arrarr__ :: operator_index ( LvalueRef::bind((m2 ).clone()) , ( k as usize ) , ) } ) ).as_pointer() ) , ( j as usize ) , ) } ) ).as_pointer().read()) ) ;
+                                        sum +=   ((  { std_unique_ptr_intarrarr__std_default_delete_intarrarr__ :: operator_index ( LvalueRef::bind((  { std_unique_ptr_std_unique_ptr_intarrarr__std_default_delete_intarrarr__arrarr__std_default_delete_std_unique_ptr_intarrarr__std_default_delete_intarrarr__arrarr__ :: operator_index ( LvalueRef::bind((m1 ).clone()) ,   i as usize   , ) }   ).as_pointer() ) ,   k as usize   , ) }   ).as_pointer().read()) * ((  { std_unique_ptr_intarrarr__std_default_delete_intarrarr__ :: operator_index ( LvalueRef::bind((  { std_unique_ptr_std_unique_ptr_intarrarr__std_default_delete_intarrarr__arrarr__std_default_delete_std_unique_ptr_intarrarr__std_default_delete_intarrarr__arrarr__ :: operator_index ( LvalueRef::bind((m2 ).clone()) ,   k as usize   , ) }   ).as_pointer() ) ,   j as usize   , ) }   ).as_pointer().read())   ;
                                     }
                                     k.prefix_inc();
                                 }
                             }
-                            (( { std_unique_ptr_intarrarr__std_default_delete_intarrarr__ :: operator_index ( LvalueRef::bind((( { std_unique_ptr_std_unique_ptr_intarrarr__std_default_delete_intarrarr__arrarr__std_default_delete_std_unique_ptr_intarrarr__std_default_delete_intarrarr__arrarr__ :: operator_index ( LvalueRef::bind(m3 .as_pointer() ) , ( i as usize ) , ) } ) ).as_pointer() ) , ( j as usize ) , ) } ) ).as_pointer() .write( sum ) ;
+                            (  { std_unique_ptr_intarrarr__std_default_delete_intarrarr__ :: operator_index ( LvalueRef::bind((  { std_unique_ptr_std_unique_ptr_intarrarr__std_default_delete_intarrarr__arrarr__std_default_delete_std_unique_ptr_intarrarr__std_default_delete_intarrarr__arrarr__ :: operator_index ( LvalueRef::bind(m3 .as_pointer() ) ,   i as usize   , ) }   ).as_pointer() ) ,   j as usize   , ) }   ).as_pointer() .write( sum ) ;
                         }
                         j.prefix_inc();
                     }
@@ -313,10 +312,10 @@ pub fn main() {
 fn main_0() -> i32 {
     let mut n: i32 = 1;
     let mut p: i32 = 10;
-    object!(m1, (std_unique_ptr_std_unique_ptr_intarrarr__std_default_delete_intarrarr__arrarr__std_default_delete_std_unique_ptr_intarrarr__std_default_delete_intarrarr__arrarr__ ), |m1| ( { matalloc_2 ( m1.clone() , n , p , 1 , ) } ) );
-    object!(m2, (std_unique_ptr_std_unique_ptr_intarrarr__std_default_delete_intarrarr__arrarr__std_default_delete_std_unique_ptr_intarrarr__std_default_delete_intarrarr__arrarr__ ), |m2| ( { matalloc_2 ( m2.clone() , p , n , 2 , ) } ) );
-    object!(m3, (std_unique_ptr_std_unique_ptr_intarrarr__std_default_delete_intarrarr__arrarr__std_default_delete_std_unique_ptr_intarrarr__std_default_delete_intarrarr__arrarr__ ), |m3| { temporary!(__tmp_1: Value<std_unique_ptr_std_unique_ptr_intarrarr__std_default_delete_intarrarr__arrarr__std_default_delete_std_unique_ptr_intarrarr__std_default_delete_intarrarr__arrarr__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));temporary!(__tmp_2: Value<std_unique_ptr_std_unique_ptr_intarrarr__std_default_delete_intarrarr__arrarr__std_default_delete_std_unique_ptr_intarrarr__std_default_delete_intarrarr__arrarr__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));( { temporary!(__tmp_1, std_unique_ptr_std_unique_ptr_intarrarr__std_default_delete_intarrarr__arrarr__std_default_delete_std_unique_ptr_intarrarr__std_default_delete_intarrarr__arrarr__::constructor_6(__tmp_1.as_pointer(), RvalueRef::bind(m1 .as_pointer() )) ); temporary!(__tmp_2, std_unique_ptr_std_unique_ptr_intarrarr__std_default_delete_intarrarr__arrarr__std_default_delete_std_unique_ptr_intarrarr__std_default_delete_intarrarr__arrarr__::constructor_6(__tmp_2.as_pointer(), RvalueRef::bind(m2 .as_pointer() )) ); matmul_3 ( m3.clone() , ParameterObject::bind(__tmp_1.as_pointer()) , n , p , ParameterObject::bind(__tmp_2.as_pointer()) , p , n , ) } )  });
-    assert!((( ((( { std_unique_ptr_intarrarr__std_default_delete_intarrarr__ :: operator_index ( LvalueRef::bind((( { std_unique_ptr_std_unique_ptr_intarrarr__std_default_delete_intarrarr__arrarr__std_default_delete_std_unique_ptr_intarrarr__std_default_delete_intarrarr__arrarr__ :: operator_index ( LvalueRef::bind(m3 .as_pointer() ) , 0_usize , ) } ) ).as_pointer() ) , 0_usize , ) } ) ).as_pointer().read()) == 20 ) ));
+    object!(m1,  std_unique_ptr_std_unique_ptr_intarrarr__std_default_delete_intarrarr__arrarr__std_default_delete_std_unique_ptr_intarrarr__std_default_delete_intarrarr__arrarr__  , |m1| ( { matalloc_2 ( m1.clone() , n , p , 1 , ) } ) );
+    object!(m2,  std_unique_ptr_std_unique_ptr_intarrarr__std_default_delete_intarrarr__arrarr__std_default_delete_std_unique_ptr_intarrarr__std_default_delete_intarrarr__arrarr__  , |m2| ( { matalloc_2 ( m2.clone() , p , n , 2 , ) } ) );
+    object!(m3,  std_unique_ptr_std_unique_ptr_intarrarr__std_default_delete_intarrarr__arrarr__std_default_delete_std_unique_ptr_intarrarr__std_default_delete_intarrarr__arrarr__  , |m3| { temporary!(__tmp_1: Value<std_unique_ptr_std_unique_ptr_intarrarr__std_default_delete_intarrarr__arrarr__std_default_delete_std_unique_ptr_intarrarr__std_default_delete_intarrarr__arrarr__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));temporary!(__tmp_2: Value<std_unique_ptr_std_unique_ptr_intarrarr__std_default_delete_intarrarr__arrarr__std_default_delete_std_unique_ptr_intarrarr__std_default_delete_intarrarr__arrarr__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));  { temporary!(__tmp_1, std_unique_ptr_std_unique_ptr_intarrarr__std_default_delete_intarrarr__arrarr__std_default_delete_std_unique_ptr_intarrarr__std_default_delete_intarrarr__arrarr__::constructor_6(__tmp_1.as_pointer(), RvalueRef::bind(m1 .as_pointer() )) ); temporary!(__tmp_2, std_unique_ptr_std_unique_ptr_intarrarr__std_default_delete_intarrarr__arrarr__std_default_delete_std_unique_ptr_intarrarr__std_default_delete_intarrarr__arrarr__::constructor_6(__tmp_2.as_pointer(), RvalueRef::bind(m2 .as_pointer() )) ); matmul_3 ( m3.clone() , ParameterObject::bind(__tmp_1.as_pointer()) , n , p , ParameterObject::bind(__tmp_2.as_pointer()) , p , n , ) }    });
+    assert!(   ((  { std_unique_ptr_intarrarr__std_default_delete_intarrarr__ :: operator_index ( LvalueRef::bind((  { std_unique_ptr_std_unique_ptr_intarrarr__std_default_delete_intarrarr__arrarr__std_default_delete_std_unique_ptr_intarrarr__std_default_delete_intarrarr__arrarr__ :: operator_index ( LvalueRef::bind(m3 .as_pointer() ) , 0_usize , ) }   ).as_pointer() ) , 0_usize , ) }   ).as_pointer().read()) == 20    );
     return 0;
 }
 impl MoveAssignable for std_unique_ptr_std_unique_ptr_intarrarr__std_default_delete_intarrarr__arrarr__std_default_delete_std_unique_ptr_intarrarr__std_default_delete_intarrarr__arrarr__ { fn move_assign(this: LvalueRef<Self>, _: RvalueRef<Self>) -> LvalueRef<Self> { unreachable!("std_unique_ptr_std_unique_ptr_intarrarr__std_default_delete_intarrarr__arrarr__std_default_delete_std_unique_ptr_intarrarr__std_default_delete_intarrarr__arrarr__::move_assign is never defined") } }

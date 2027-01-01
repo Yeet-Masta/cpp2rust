@@ -17,7 +17,7 @@ pub struct p10_1_member_function_round_trip_CountsCalls {
 }
 impl p10_1_member_function_round_trip_CountsCalls {
     pub unsafe fn run(this: LvalueRef<Self>) {
-        let this = (this.as_ptr() as *mut p10_1_member_function_round_trip_CountsCalls);
+        let this = this.as_ptr() as *mut p10_1_member_function_round_trip_CountsCalls;
         (*this).calls.prefix_inc();
     }
     pub unsafe fn constructor_1(this: *mut Self) {
@@ -50,16 +50,16 @@ pub unsafe fn test_0() {
     > = (converted)
         .convert::<unsafe fn(LvalueRef<p10_1_member_function_round_trip_CountsCalls>)>(0);
     assert!(
-        ((back)
+        (back)
             == (MemberFunctionPointer::new(Some(
                 p10_1_member_function_round_trip_CountsCalls::run
                     as unsafe fn(LvalueRef<p10_1_member_function_round_trip_CountsCalls>)
-            ))))
+            )))
     );
     let mut obj: p10_1_member_function_round_trip_CountsCalls =
         <p10_1_member_function_round_trip_CountsCalls>::default();
     back.call(LvalueRef::bind(&mut obj));
-    assert!(((obj.calls) == (1)));
+    assert!((obj.calls) == (1));
 }
 pub fn main() {
     unsafe {

@@ -22,23 +22,23 @@ unsafe fn main_0() -> i32 {
         .as_ptr()
         .cast_mut())
         .cast_const() as *const i32,
-        (5),
-        ([119 as i32, 105 as i32, 100 as i32, 101 as i32, 0 as i32]
+        5,
+        [119 as i32, 105 as i32, 100 as i32, 101 as i32, 0 as i32]
             .as_ptr()
-            .cast_mut()),
-        (c"narrow".as_ptr().cast_mut()),
+            .cast_mut(),
+        c"narrow".as_ptr().cast_mut(),
     );
     libcc2rs::c_api::fputws(
-        (([
+        ([
             108 as i32, 105 as i32, 110 as i32, 101 as i32, 10 as i32, 0 as i32,
         ]
         .as_ptr()
         .cast_mut())
-        .cast_const()),
-        (c_stdout()),
+        .cast_const(),
+        c_stdout(),
     );
-    libcc2rs::c_api::putwc((120 as i32), c_stdout());
-    libcc2rs::c_api::fputwc((10 as i32), (c_stdout()));
+    libcc2rs::c_api::putwc(120 as i32, c_stdout());
+    libcc2rs::c_api::fputwc(10 as i32, c_stdout());
     libcc2rs::c_api::fwprintf(
         c_stdout() as *mut ::libc::FILE,
         ([
@@ -47,7 +47,7 @@ unsafe fn main_0() -> i32 {
         .as_ptr()
         .cast_mut())
         .cast_const() as *const i32,
-        (2.25_f64),
+        2.25_f64,
     );
     return 0;
 }

@@ -41,7 +41,7 @@ thread_local!(
 impl Destructible for W {
     fn destroy(this: LvalueRef<Self>) {
         let this = this.as_pointer();
-        printf!(b"~W %d\n", (field!(this, own_).read() as i32));
+        printf!(b"~W %d\n", field!(this, own_).read() as i32);
     }
 }
 pub fn main() {
@@ -53,8 +53,8 @@ fn main_0() -> i32 {
     printf!(
         b"%d %d %d\n",
         { (*w.borrow()).n_ },
-        ({ (*w.borrow()).own_ } as i32),
-        (elem!({ (*w.borrow()).b_.clone() }, 2).read())
+        { (*w.borrow()).own_ } as i32,
+        elem!({ (*w.borrow()).b_.clone() }, 2).read()
     );
     0
 }

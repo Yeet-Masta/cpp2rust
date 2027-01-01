@@ -53,22 +53,22 @@ impl Outer_Visitor {
 }
 impl Outer_Visitor {
     unsafe fn delete_virtual(__p: *mut Outer_Visitor) {
-        let __p = (__p as *mut Outer_Visitor);
+        let __p = __p as *mut Outer_Visitor;
         let __f = (*__p).__vptr.get().__delete;
         __f(__p);
     }
 }
 impl Outer_Visitor {
     unsafe fn destroy_virtual(this: LvalueRef<Outer_Visitor>) {
-        let __p = (this.as_ptr() as *mut Outer_Visitor);
-        let __p = (__p as *mut Outer_Visitor);
+        let __p = this.as_ptr() as *mut Outer_Visitor;
+        let __p = __p as *mut Outer_Visitor;
         let __f = (*__p).__vptr.get().__destroy;
         __f(__p);
     }
 }
 impl Outer_Visitor {
     pub unsafe fn constructor_2(this: *mut Self, _a0: LvalueRef<Const<Outer_Visitor>>) {
-        let _a0 = (_a0.as_ptr() as *const Outer_Visitor);
+        let _a0 = _a0.as_ptr() as *const Outer_Visitor;
         (&raw mut (*this).__vptr).write(VPtr::new(&Outer_Visitor::__VTABLE_0));
     }
     pub unsafe fn constructor_1(this: *mut Self) {
@@ -90,7 +90,7 @@ impl Outer_Adder {
     const __VTABLE_0: Outer_Visitor_VTable = Outer_Visitor_VTable {
         __type: TypeInfo::of::<Outer_Adder>(c"N5Outer5AdderE"),
         __cast: |__this, __type| unsafe {
-            let __p = (derived_ptr!(__this, Outer_Adder, __base) as *mut Outer_Adder);
+            let __p = derived_ptr!(__this, Outer_Adder, __base) as *mut Outer_Adder;
             if __type == ::std::any::TypeId::of::<()>() {
                 return __p.cast();
             }
@@ -103,19 +103,20 @@ impl Outer_Adder {
             ::core::ptr::null_mut()
         },
         __delete: |__this| unsafe {
-            let __p = (derived_ptr!(__this, Outer_Adder, __base) as *mut Outer_Adder);
+            let __p = derived_ptr!(__this, Outer_Adder, __base) as *mut Outer_Adder;
             ::std::mem::drop(Box::from_raw(__p));
         },
         __destroy: |__this| unsafe {
-            let __p = (derived_ptr!(__this, Outer_Adder, __base) as *mut Outer_Adder);
+            let __p = derived_ptr!(__this, Outer_Adder, __base) as *mut Outer_Adder;
             Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
         },
         visit: |__this, __a0| unsafe {
             Outer_Adder::visit(
-                LvalueRef::bind(
-                    (derived_ptr!((__this.as_ptr() as *mut Outer_Visitor), Outer_Adder, __base)
-                        as *mut Outer_Adder),
-                ),
+                LvalueRef::bind(derived_ptr!(
+                    __this.as_ptr() as *mut Outer_Visitor,
+                    Outer_Adder,
+                    __base
+                ) as *mut Outer_Adder),
                 __a0,
             )
         },
@@ -123,7 +124,7 @@ impl Outer_Adder {
     pub unsafe fn visit_virtual(this: LvalueRef<Outer_Adder>, __a0: i32) -> i32 {
         Outer_Visitor::visit_virtual(
             LvalueRef::bind(
-                (base_ptr!((this.as_ptr() as *mut Outer_Adder), __base) as *mut Outer_Visitor),
+                base_ptr!(this.as_ptr() as *mut Outer_Adder, __base) as *mut Outer_Visitor
             ),
             __a0,
         )
@@ -131,28 +132,28 @@ impl Outer_Adder {
 }
 impl Outer_Adder {
     unsafe fn delete_virtual(__p: *mut Outer_Adder) {
-        let __p = (base_ptr!(__p, __base) as *mut Outer_Visitor);
+        let __p = base_ptr!(__p, __base) as *mut Outer_Visitor;
         let __f = (*__p).__vptr.get().__delete;
         __f(__p);
     }
 }
 impl Outer_Adder {
     unsafe fn destroy_virtual(this: LvalueRef<Outer_Adder>) {
-        let __p = (this.as_ptr() as *mut Outer_Adder);
-        let __p = (base_ptr!(__p, __base) as *mut Outer_Visitor);
+        let __p = this.as_ptr() as *mut Outer_Adder;
+        let __p = base_ptr!(__p, __base) as *mut Outer_Visitor;
         let __f = (*__p).__vptr.get().__destroy;
         __f(__p);
     }
 }
 impl Outer_Adder {
     pub unsafe fn constructor_3(this: *mut Self, _a0: LvalueRef<Const<Outer_Adder>>) {
-        let _a0 = (_a0.as_ptr() as *const Outer_Adder);
+        let _a0 = _a0.as_ptr() as *const Outer_Adder;
         Outer_Visitor::constructor_2(&raw mut (*this).__base, LvalueRef::bind(&(*_a0).__base));
         (&raw mut (*this).__base.__vptr).write(VPtr::new(&Outer_Adder::__VTABLE_0));
         (&raw mut (*this).amount).write((*_a0).amount);
     }
     pub unsafe fn constructor_4(this: *mut Self, _a0: RvalueRef<Outer_Adder>) {
-        let _a0 = (_a0.as_ptr() as *mut Outer_Adder);
+        let _a0 = _a0.as_ptr() as *mut Outer_Adder;
         Outer_Visitor::constructor_2(&raw mut (*this).__base, LvalueRef::bind(&mut (*_a0).__base));
         (&raw mut (*this).__base.__vptr).write(VPtr::new(&Outer_Adder::__VTABLE_0));
         (&raw mut (*this).amount).write((*_a0).amount);
@@ -185,18 +186,18 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     let mut outer: Outer = <Outer>::default();
     {
-        object!(lock, (Outer_Lock), |lock| Outer::lock(
+        object!(lock, Outer_Lock, |lock| Outer::lock(
             LvalueRef::bind(&raw mut outer),
             lock,
         ));
-        libc::printf(c"%d\n".as_ptr() as *const libc::c_char, (outer.count));
+        libc::printf(c"%d\n".as_ptr() as *const libc::c_char, outer.count);
     }
     object!(adder, Outer_Adder::constructor_1(3));
     let visitor: *mut Outer_Visitor = &mut adder.__base;
     libc::printf(
         c"%d %d\n".as_ptr() as *const libc::c_char,
-        (outer.count),
-        (Outer_Visitor::visit_virtual(LvalueRef::bind(&raw mut (*visitor)), 4)),
+        outer.count,
+        Outer_Visitor::visit_virtual(LvalueRef::bind(&raw mut (*visitor)), 4),
     );
     0
 }
@@ -206,7 +207,7 @@ impl Outer_Lock {
         (*(*this).count_).prefix_inc();
     }
     pub unsafe fn constructor_2(this: *mut Self, other: RvalueRef<Outer_Lock>) {
-        let other = (other.as_ptr() as *mut Outer_Lock);
+        let other = other.as_ptr() as *mut Outer_Lock;
         (&raw mut (*this).count_).write((*other).count_);
         (*other).count_ = std::ptr::null_mut();
     }
@@ -220,7 +221,7 @@ impl Outer_Adder {
 }
 impl Destructible for Outer_Lock {
     unsafe fn destroy(this: LvalueRef<Self>) {
-        let this = (this.as_ptr() as *mut Outer_Lock);
+        let this = this.as_ptr() as *mut Outer_Lock;
         if !((*this).count_).is_null() {
             (*(*this).count_).prefix_dec();
         }
@@ -228,14 +229,14 @@ impl Destructible for Outer_Lock {
 }
 impl Outer_Adder {
     pub unsafe fn visit(this: LvalueRef<Self>, mut value: i32) -> i32 {
-        let this = (this.as_ptr() as *mut Outer_Adder);
-        return ((value) + ((*this).amount));
+        let this = this.as_ptr() as *mut Outer_Adder;
+        return (value) + ((*this).amount);
     }
 }
 impl Outer {
     pub unsafe fn lock(this: LvalueRef<Self>, __return: *mut Outer_Lock) {
-        let this = (this.as_ptr() as *mut Outer);
-        Outer_Lock::constructor_1(__return, (&mut (*this).count as *mut i32));
+        let this = this.as_ptr() as *mut Outer;
+        Outer_Lock::constructor_1(__return, &mut (*this).count as *mut i32);
         return;
     }
 }

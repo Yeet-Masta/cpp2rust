@@ -67,7 +67,7 @@ impl S {
     }
     pub fn twice(this: LvalueRef<Const<Self>>) -> i32 {
         let this = this.const_cast();
-        return (field!(this, id).read() * 2);
+        return field!(this, id).read() * 2;
     }
     pub fn constructor_3(this: Ptr<Self>, _a0: LvalueRef<Const<S>>) {
         let _a0 = _a0.const_cast();
@@ -160,7 +160,7 @@ impl Q {
     }
     pub fn area(this: LvalueRef<Const<Self>>) -> f64 {
         let this = this.const_cast();
-        return (field!(this, s).read() * field!(this, s).read());
+        return field!(this, s).read() * field!(this, s).read();
     }
     pub fn constructor_3(this: Ptr<Self>, _a0: LvalueRef<Const<Q>>) {
         let _a0 = _a0.const_cast();
@@ -187,12 +187,12 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     object!(q, Q::constructor_1(7, 3_f64));
-    let mut p: Ptr<S> = (field_ptr!(q.as_pointer(), __base));
+    let mut p: Ptr<S> = field_ptr!(q.as_pointer(), __base);
     printf!(
         b"%d %.1f %d\n",
         field!(p, id).read(),
-        ({ S::area_virtual(LvalueRef::bind((p).clone()),) }),
-        ({ S::twice(LvalueRef::bind((p).clone()),) })
+        { S::area_virtual(LvalueRef::bind((p).clone()),) },
+        { S::twice(LvalueRef::bind((p).clone()),) }
     );
     return 0;
 }

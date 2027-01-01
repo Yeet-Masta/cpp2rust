@@ -69,7 +69,7 @@ impl Default for Simple_int_ {
 }
 impl Box_int_ {
     pub fn constructor_2_1(this: Ptr<Self>, mut u: f64, mut n: i32) {
-        field!(this, k).write(((u as i32) + n));
+        field!(this, k).write((u as i32) + n);
     }
 }
 #[derive(TypeTraits)]
@@ -101,12 +101,12 @@ fn main_0() -> i32 {
     object!(b, Box_int_::constructor_1(1));
     object!(c, Box_int_::constructor_2_1(2.5_f64, 3));
     let l: Value<List_int_> = Rc::new(RefCell::new(<List_int_>::default()));
-    object!(it, List_int__Iter::constructor_1((l.as_pointer())));
+    object!(it, List_int__Iter::constructor_1(l.as_pointer()));
     let mut s: Simple_int_ = <Simple_int_>::default();
     object!(i, Simple_int__Iter::constructor_1(4));
     printf!(
         b"%d %d %d\n",
-        ({ List_int__Iter::n(LvalueRef::bind(it.as_pointer()),) }),
+        { List_int__Iter::n(LvalueRef::bind(it.as_pointer()),) },
         s.a,
         { (*i.borrow()).n_ }
     );

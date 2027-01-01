@@ -20,11 +20,11 @@ impl Chain {
     }
     pub fn constructor_2(this: Ptr<Self>, o: LvalueRef<Const<Chain>>) {
         let o = o.const_cast();
-        field!(this, v).write((field!(o, v).read() + 100));
+        field!(this, v).write(field!(o, v).read() + 100);
     }
     pub fn constructor_3(this: Ptr<Self>, o: RvalueRef<Chain>) {
         let o = o.as_pointer();
-        field!(this, v).write((field!(o, v).read() + 1));
+        field!(this, v).write(field!(o, v).read() + 1);
         field!(o, v).write(0);
     }
     pub fn add_4(this: LvalueRef<Self>, mut n: i32) -> LvalueRef<Chain> {
@@ -66,13 +66,13 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     object!(a, Chain::constructor_1(1));
-    ({
+    {
         Chain::add_4(
             LvalueRef::bind(({ Chain::add_4(LvalueRef::bind(a.as_pointer()), 1) }).as_pointer()),
             1,
         )
-    });
-    assert!(({ (*a.borrow()).v } == 3));
+    };
+    assert!({ (*a.borrow()).v } == 3);
     object!(b0, Chain::constructor_1(5));
     object!(
         b,
@@ -88,10 +88,10 @@ fn main_0() -> i32 {
             .as_pointer()
         ))
     );
-    assert!((({ (*b.borrow()).v } == 8) && ({ (*b0.borrow()).v } == 0)));
-    object!(c, (Chain), |c| {
+    assert!(({ (*b.borrow()).v } == 8) && ({ (*b0.borrow()).v } == 0));
+    object!(c, Chain, |c| {
         temporary!(__tmp_0: Value<Chain > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        ({
+        {
             Chain::take(
                 RvalueRef::bind(temporary!(
                     __tmp_0,
@@ -99,18 +99,18 @@ fn main_0() -> i32 {
                 )),
                 c.clone(),
             )
-        })
+        }
     });
-    assert!(({ (*c.borrow()).v } == 11));
-    object!(d, (Chain), |d| ({
+    assert!({ (*c.borrow()).v } == 11);
+    object!(d, Chain, |d| ({
         Chain::copy(LvalueRef::bind(c.as_pointer()), d.clone())
     }));
-    assert!((({ (*d.borrow()).v } == 111) && ({ (*c.borrow()).v } == 11)));
+    assert!(({ (*d.borrow()).v } == 111) && ({ (*c.borrow()).v } == 11));
     object!(g, Chain::constructor_1(20));
     {
         temporary!(__tmp_1: Value<Chain > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
-            (({
+            ({
                 temporary!(
                     __tmp_1,
                     Chain::constructor_3(
@@ -121,14 +121,14 @@ fn main_0() -> i32 {
                     )
                 );
                 consume_0(ParameterObject::bind(__tmp_1.as_pointer()))
-            }) == 21)
+            }) == 21
         )
     };
     object!(e, Chain::constructor_1(30));
-    object!(f, (Chain), |f| ({
+    object!(f, Chain, |f| ({
         Chain::take(RvalueRef::bind(e.as_pointer()), f.clone())
     }));
-    assert!((({ (*f.borrow()).v } == 31) && ({ (*e.borrow()).v } == 0)));
+    assert!(({ (*f.borrow()).v } == 31) && ({ (*e.borrow()).v } == 0));
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

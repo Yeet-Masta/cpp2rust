@@ -19,11 +19,11 @@ pub struct Element {
 }
 impl Destructible for Element {
     unsafe fn destroy(this: LvalueRef<Self>) {
-        let this = (this.as_ptr() as *mut Element);
+        let this = this.as_ptr() as *mut Element;
         libc::printf(
             c"%ld:%ld ".as_ptr() as *const libc::c_char,
-            ((*this).id),
-            ((*this).value),
+            (*this).id,
+            (*this).value,
         );
     }
 }

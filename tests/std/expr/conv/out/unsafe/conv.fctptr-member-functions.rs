@@ -17,7 +17,7 @@ pub struct p1_pointer_to_noexcept_member_function_HasNoexceptMember {
 }
 impl p1_pointer_to_noexcept_member_function_HasNoexceptMember {
     pub unsafe fn run(this: LvalueRef<Self>) {
-        let this = (this.as_ptr() as *mut p1_pointer_to_noexcept_member_function_HasNoexceptMember);
+        let this = this.as_ptr() as *mut p1_pointer_to_noexcept_member_function_HasNoexceptMember;
         (*this).calls.prefix_inc();
     }
     pub unsafe fn constructor_1(this: *mut Self) {
@@ -42,7 +42,7 @@ pub unsafe fn test_0() {
     let mut obj: p1_pointer_to_noexcept_member_function_HasNoexceptMember =
         <p1_pointer_to_noexcept_member_function_HasNoexceptMember>::default();
     pmf.call(LvalueRef::bind(&mut obj));
-    assert!(((obj.calls) == (1)));
+    assert!((obj.calls) == (1));
 }
 pub fn main() {
     unsafe {

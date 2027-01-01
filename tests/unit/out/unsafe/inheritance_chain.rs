@@ -17,11 +17,11 @@ pub struct B {
 }
 impl B {
     pub unsafe fn getx(this: LvalueRef<Const<Self>>) -> i32 {
-        let this = (this.as_ptr() as *const B);
+        let this = this.as_ptr() as *const B;
         return (*this).x;
     }
     pub unsafe fn setx(this: LvalueRef<Self>, mut v: i32) {
-        let this = (this.as_ptr() as *mut B);
+        let this = this.as_ptr() as *mut B;
         (*this).x = v;
     }
 }
@@ -36,12 +36,12 @@ pub struct D {
 }
 impl D {
     pub unsafe fn sum(this: LvalueRef<Const<Self>>) -> i32 {
-        let this = (this.as_ptr() as *const D);
-        return (((*this).__base.x) + ((*this).y));
+        let this = this.as_ptr() as *const D;
+        return ((*this).__base.x) + ((*this).y);
     }
 }
 pub unsafe fn use_0(b: LvalueRef<Const<B>>) -> i32 {
-    let b = (b.as_ptr() as *const B);
+    let b = b.as_ptr() as *const B;
     return (*b).x;
 }
 pub unsafe fn inc_1(mut b: *mut B) {
@@ -58,19 +58,19 @@ unsafe fn main_0() -> i32 {
     d.__base.x = 1;
     d.y = 2;
     B::setx(LvalueRef::bind(&raw mut d.__base), 5);
-    inc_1((&mut d.__base as *mut B));
-    let mut b: *mut B = (&mut d.__base as *mut B);
-    ({
-        let _v: i32 = ((B::getx(LvalueRef::bind(&raw const (*(b).cast_const())))) + (1));
+    inc_1(&mut d.__base as *mut B);
+    let mut b: *mut B = &mut d.__base as *mut B;
+    {
+        let _v: i32 = (B::getx(LvalueRef::bind(&raw const (*(b).cast_const())))) + (1);
         B::setx(LvalueRef::bind(&raw mut (*b)), _v)
-    });
+    };
     let mut c: B = d.__base;
     libc::printf(
         c"%d %d %d %d\n".as_ptr() as *const libc::c_char,
-        (D::sum(LvalueRef::bind(&raw const d))),
-        (use_0(LvalueRef::bind(&d.__base))),
-        (c.x),
-        ((*(derived_ptr!(b, D, __base) as *mut D)).y),
+        D::sum(LvalueRef::bind(&raw const d)),
+        use_0(LvalueRef::bind(&d.__base)),
+        c.x,
+        (*(derived_ptr!(b, D, __base) as *mut D)).y,
     );
     return 0;
 }

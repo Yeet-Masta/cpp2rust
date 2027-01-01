@@ -8,7 +8,7 @@ use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 pub fn strlen_0(mut s: Ptr<i8>) -> usize {
     let mut count: usize = 0_usize;
-    'loop_: while ((s.postfix_inc().read()) != 0) {
+    'loop_: while (s.postfix_inc().read()) != 0 {
         count.prefix_inc();
     }
     return count;
@@ -19,10 +19,8 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     let s: Value<Box<[i8]>> = Rc::new(RefCell::new(Box::<[_]>::from([
-        ('s' as i8),
-        ('t' as i8),
-        ('r' as i8),
+        's' as i8, 't' as i8, 'r' as i8,
     ])));
-    return (({ strlen_0(s.decay()) }) as i32);
+    return ({ strlen_0(s.decay()) }) as i32;
 }
 pub fn __cpp2rust_init_globals() {}

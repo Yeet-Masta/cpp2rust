@@ -22,12 +22,12 @@ impl Elem {
         (&raw mut (*this).v).write(v);
     }
     pub unsafe fn constructor_2(this: *mut Self, o: LvalueRef<Const<Elem>>) {
-        let o = (o.as_ptr() as *const Elem);
+        let o = o.as_ptr() as *const Elem;
         (&raw mut (*this).v).write((*o).v);
         (*libcc2rs::LazyStatic::get(&raw mut copies_0)).prefix_inc();
     }
     pub unsafe fn constructor_3(this: *mut Self, o: RvalueRef<Elem>) {
-        let o = (o.as_ptr() as *mut Elem);
+        let o = o.as_ptr() as *mut Elem;
         (&raw mut (*this).v).write((*o).v);
         (*libcc2rs::LazyStatic::get(&raw mut moves_1)).prefix_inc();
     }
@@ -39,8 +39,8 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    object!(v, (CxxVector<Elem>), |v| Constructor::construct((v), ()));
-    CxxVector::reserve((&mut v).bind_lvalue(), (4_usize));
+    object!(v, CxxVector<Elem>, |v| Constructor::construct(v, ()));
+    CxxVector::reserve((&mut v).bind_lvalue(), 4_usize);
     object!(a, Elem::constructor_1(1));
     object!(b, Elem::constructor_1(2));
     {
@@ -49,10 +49,7 @@ unsafe fn main_0() -> i32 {
             (&mut v).bind_lvalue(),
             (temporary!(
                 __tmp_0,
-                Constructor::construct(
-                    (&raw mut __tmp_0),
-                    ((&mut ((v).end())).bind_lvalue_const(),)
-                )
+                Constructor::construct(&raw mut __tmp_0, ((&mut ((v).end())).bind_lvalue_const(),))
             ))
             .bind_parameter_object(),
             (&mut a).bind_rvalue(),
@@ -64,10 +61,7 @@ unsafe fn main_0() -> i32 {
             (&mut v).bind_lvalue(),
             (temporary!(
                 __tmp_1,
-                Constructor::construct(
-                    (&raw mut __tmp_1),
-                    ((&mut ((v).end())).bind_lvalue_const(),)
-                )
+                Constructor::construct(&raw mut __tmp_1, ((&mut ((v).end())).bind_lvalue_const(),))
             ))
             .bind_parameter_object(),
             (&mut b).bind_lvalue_const(),
@@ -75,28 +69,28 @@ unsafe fn main_0() -> i32 {
     };
     let mut ok: bool = ((*libcc2rs::LazyStatic::get(&raw mut copies_0)) == (1))
         && ((*libcc2rs::LazyStatic::get(&raw mut moves_1)) == (1))
-        && (((*(v).element((0_usize))).v) == (1))
-        && (((*(v).element((1_usize))).v) == (2));
-    let mut pa: *mut Elem = (&mut a as *mut Elem);
+        && (((*(v).element(0_usize)).v) == (1))
+        && (((*(v).element(1_usize)).v) == (2));
+    let mut pa: *mut Elem = &mut a as *mut Elem;
     libc::printf(
         c"%d %d %d\n".as_ptr() as *const libc::c_char,
-        (*libcc2rs::LazyStatic::get(&raw mut copies_0)),
-        (*libcc2rs::LazyStatic::get(&raw mut moves_1)),
-        ((*pa).v),
+        *libcc2rs::LazyStatic::get(&raw mut copies_0),
+        *libcc2rs::LazyStatic::get(&raw mut moves_1),
+        (*pa).v,
     );
     return if ok { 0 } else { 1 };
 }
 impl Constructor<(RvalueRef<Self>,)> for Elem {
     unsafe fn construct(__return: *mut Self, __args: (RvalueRef<Self>,)) {
         let (args,) = __args;
-        let args = (args.as_ptr() as *mut Self);
+        let args = args.as_ptr() as *mut Self;
         Elem::constructor_3(__return, RvalueRef::bind(args));
     }
 }
 impl Constructor<(LvalueRef<Const<Self>>,)> for Elem {
     unsafe fn construct(__return: *mut Self, __args: (LvalueRef<Const<Self>>,)) {
         let (args,) = __args;
-        let args = (args.as_ptr() as *const Self);
+        let args = args.as_ptr() as *const Self;
         Elem::constructor_2(__return, LvalueRef::bind(args));
     }
 }

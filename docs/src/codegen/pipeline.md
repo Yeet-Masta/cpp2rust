@@ -51,5 +51,11 @@ flowchart TD
 - After the last unit, `Converter::EmitOpaqueRecords` appends `pub struct Name;`
   for every record type that was referenced but never defined, so types only
   used behind pointers still compile.
+- Then `RemoveRedundantParens` (`cpp2rust/converter/parens.cpp`) removes the
+  parentheses around whole expressions. rustc's lint `unused_parens` copies the
+  rest of the file for each of them, even if the lint is allowed, which takes
+  time that is quadratic in the size of the program. An edge case that the pass
+  can't tell apart, like a parenthesized expression after a block, which may be
+  a call, stays as it is.
 - A failing `rustfmt` is reported as an error, but the unformatted file stays on
   disk for inspection.

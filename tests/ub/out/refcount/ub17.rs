@@ -12,7 +12,7 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     let x: Value<i32> = Rc::new(RefCell::new(1));
-    let mut p: Ptr<i32> = (x.as_pointer());
+    let mut p: Ptr<i32> = x.as_pointer();
     p.delete();
     return 0;
 }

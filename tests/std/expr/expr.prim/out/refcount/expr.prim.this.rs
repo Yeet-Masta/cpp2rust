@@ -22,8 +22,8 @@ impl p1_default_member_initializer_names_object_Holder {
     pub fn constructor_1(this: Ptr<Self>, mut value: i32) {
         field!(this, self_).write((this).clone());
         field!(this, value).write(value);
-        assert!((field!(this, self_).cloned() == this));
-        assert!(({ field!(field!(this, self_).cloned(), value).read() } == { value }));
+        assert!(field!(this, self_).cloned() == this);
+        assert!({ field!(field!(this, self_).cloned(), value).read() } == { value });
     }
 }
 pub fn test_0() {
@@ -31,7 +31,7 @@ pub fn test_0() {
         holder,
         p1_default_member_initializer_names_object_Holder::constructor_1(4)
     );
-    assert!(({ (*holder.borrow()).value } == 4));
+    assert!({ (*holder.borrow()).value } == 4);
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -49,11 +49,11 @@ impl p1_mem_initializer_names_object_Holder {
     pub fn constructor_1(this: Ptr<Self>, mut value: i32) {
         field!(this, self_).write((this).clone());
         field!(this, value).write(value);
-        assert!((field!(this, self_).cloned() == this));
+        assert!(field!(this, self_).cloned() == this);
         {
             field!(field!(this, self_).cloned(), value).with_mut(|__v| *__v = *__v + 1)
         };
-        assert!((field!(this, value).read() == (value + 1)));
+        assert!(field!(this, value).read() == (value + 1));
     }
 }
 pub fn test_1() {
@@ -61,7 +61,7 @@ pub fn test_1() {
         holder,
         p1_mem_initializer_names_object_Holder::constructor_1(4)
     );
-    assert!(({ (*holder.borrow()).value } == 5));
+    assert!({ (*holder.borrow()).value } == 5);
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -98,25 +98,31 @@ pub fn test_2() {
             next: (second.as_pointer()),
         }));
     let cursor: Value<Ptr<p1_this_is_a_copy_of_the_pointer_Node>> =
-        Rc::new(RefCell::new((first.as_pointer())));
+        Rc::new(RefCell::new(first.as_pointer()));
     assert!(
-        (({
+        ({
             p1_this_is_a_copy_of_the_pointer_Node::advance(
                 LvalueRef::bind({ (*cursor.borrow()).clone() }),
                 LvalueRef::bind(cursor.as_pointer()),
             )
-        }) == 1)
+        }) == 1
     );
-    assert!(({ ({ (*cursor.borrow()).clone() } == { (second.as_pointer()) }) }));
+    assert!({ ({ (*cursor.borrow()).clone() } == { second.as_pointer() }) });
 }
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    ({ test_0() });
-    ({ test_1() });
-    ({ test_2() });
+    {
+        test_0()
+    };
+    {
+        test_1()
+    };
+    {
+        test_2()
+    };
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

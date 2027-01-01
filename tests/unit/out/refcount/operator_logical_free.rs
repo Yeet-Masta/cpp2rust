@@ -17,7 +17,7 @@ pub struct S {
 }
 pub fn operator_not_0(a: LvalueRef<Const<S>>) -> bool {
     let a = a.const_cast();
-    return (field!(a, v).read() == 0);
+    return field!(a, v).read() == 0;
 }
 pub fn operator_and_1(a: LvalueRef<Const<S>>, b: LvalueRef<Const<S>>) -> bool {
     let a = a.const_cast();
@@ -36,39 +36,35 @@ pub fn main() {
 fn main_0() -> i32 {
     let t: Value<S> = Rc::new(RefCell::new(S { v: 1 }));
     let f: Value<S> = Rc::new(RefCell::new(S { v: 0 }));
-    assert!(({ operator_not_0(LvalueRef::bind(f.as_pointer()),) }));
-    assert!((!({ operator_not_0(LvalueRef::bind(t.as_pointer()),) })));
+    assert!({ operator_not_0(LvalueRef::bind(f.as_pointer()),) });
+    assert!(!({ operator_not_0(LvalueRef::bind(t.as_pointer()),) }));
+    assert!({
+        operator_and_1(
+            LvalueRef::bind(t.as_pointer()),
+            LvalueRef::bind(t.as_pointer()),
+        )
+    });
     assert!(
-        ({
+        !({
             operator_and_1(
-                LvalueRef::bind(t.as_pointer()),
-                LvalueRef::bind(t.as_pointer()),
-            )
-        })
-    );
-    assert!(
-        (!({
-            operator_and_1(
-                LvalueRef::bind(t.as_pointer()),
-                LvalueRef::bind(f.as_pointer()),
-            )
-        }))
-    );
-    assert!(
-        ({
-            operator_or_2(
                 LvalueRef::bind(t.as_pointer()),
                 LvalueRef::bind(f.as_pointer()),
             )
         })
     );
+    assert!({
+        operator_or_2(
+            LvalueRef::bind(t.as_pointer()),
+            LvalueRef::bind(f.as_pointer()),
+        )
+    });
     assert!(
-        (!({
+        !({
             operator_or_2(
                 LvalueRef::bind(f.as_pointer()),
                 LvalueRef::bind(f.as_pointer()),
             )
-        }))
+        })
     );
     return 0;
 }

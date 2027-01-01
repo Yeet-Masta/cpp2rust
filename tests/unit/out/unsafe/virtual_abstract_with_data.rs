@@ -45,15 +45,15 @@ impl S {
 }
 impl S {
     unsafe fn delete_virtual(__p: *mut S) {
-        let __p = (__p as *mut S);
+        let __p = __p as *mut S;
         let __f = (*__p).__vptr.get().__delete;
         __f(__p);
     }
 }
 impl S {
     unsafe fn destroy_virtual(this: LvalueRef<S>) {
-        let __p = (this.as_ptr() as *mut S);
-        let __p = (__p as *mut S);
+        let __p = this.as_ptr() as *mut S;
+        let __p = __p as *mut S;
         let __f = (*__p).__vptr.get().__destroy;
         __f(__p);
     }
@@ -64,18 +64,18 @@ impl S {
         (&raw mut (*this).id).write(i);
     }
     pub unsafe fn twice(this: LvalueRef<Const<Self>>) -> i32 {
-        let this = (this.as_ptr() as *const S);
-        return (((*this).id) * (2));
+        let this = this.as_ptr() as *const S;
+        return ((*this).id) * (2);
     }
     pub unsafe fn constructor_3(this: *mut Self, _a0: LvalueRef<Const<S>>) {
-        let _a0 = (_a0.as_ptr() as *const S);
+        let _a0 = _a0.as_ptr() as *const S;
         (&raw mut (*this).__vptr).write(VPtr::new(&S::__VTABLE_0));
         (&raw mut (*this).id).write((*_a0).id);
     }
 }
 impl Destructible for S {
     unsafe fn destroy(this: LvalueRef<Self>) {
-        let this = (this.as_ptr() as *mut S);
+        let this = this.as_ptr() as *mut S;
         (&raw mut (*this).__vptr).write(VPtr::new(&S::__VTABLE_0));
     }
     unsafe fn delete_object(this: *mut Self) {
@@ -97,7 +97,7 @@ impl Q {
     const __VTABLE_0: S_VTable = S_VTable {
         __type: TypeInfo::of::<Q>(c"1Q"),
         __cast: |__this, __type| unsafe {
-            let __p = (derived_ptr!(__this, Q, __base) as *mut Q);
+            let __p = derived_ptr!(__this, Q, __base) as *mut Q;
             if __type == ::std::any::TypeId::of::<()>() {
                 return __p.cast();
             }
@@ -110,37 +110,37 @@ impl Q {
             ::core::ptr::null_mut()
         },
         __delete: |__this| unsafe {
-            let __p = (derived_ptr!(__this, Q, __base) as *mut Q);
+            let __p = derived_ptr!(__this, Q, __base) as *mut Q;
             Destructible::destroy(ReferenceBinding::bind_lvalue(__p));
             ::std::mem::drop(Box::from_raw(__p));
         },
         __destroy: |__this| unsafe {
-            let __p = (derived_ptr!(__this, Q, __base) as *mut Q);
+            let __p = derived_ptr!(__this, Q, __base) as *mut Q;
             Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
         },
         area: |__this| unsafe {
             Q::area(LvalueRef::bind(
-                (derived_ptr!((__this.as_ptr() as *const S), Q, __base) as *const Q),
+                derived_ptr!(__this.as_ptr() as *const S, Q, __base) as *const Q,
             ))
         },
     };
     pub unsafe fn area_virtual(this: LvalueRef<Const<Q>>) -> f64 {
         S::area_virtual(LvalueRef::bind(
-            (base_ptr!((this.as_ptr() as *const Q), __base) as *const S),
+            base_ptr!(this.as_ptr() as *const Q, __base) as *const S,
         ))
     }
 }
 impl Q {
     unsafe fn delete_virtual(__p: *mut Q) {
-        let __p = (base_ptr!(__p, __base) as *mut S);
+        let __p = base_ptr!(__p, __base) as *mut S;
         let __f = (*__p).__vptr.get().__delete;
         __f(__p);
     }
 }
 impl Q {
     unsafe fn destroy_virtual(this: LvalueRef<Q>) {
-        let __p = (this.as_ptr() as *mut Q);
-        let __p = (base_ptr!(__p, __base) as *mut S);
+        let __p = this.as_ptr() as *mut Q;
+        let __p = base_ptr!(__p, __base) as *mut S;
         let __f = (*__p).__vptr.get().__destroy;
         __f(__p);
     }
@@ -152,17 +152,17 @@ impl Q {
         (&raw mut (*this).s).write(s);
     }
     pub unsafe fn area(this: LvalueRef<Const<Self>>) -> f64 {
-        let this = (this.as_ptr() as *const Q);
-        return (((*this).s) * ((*this).s));
+        let this = this.as_ptr() as *const Q;
+        return ((*this).s) * ((*this).s);
     }
     pub unsafe fn constructor_3(this: *mut Self, _a0: LvalueRef<Const<Q>>) {
-        let _a0 = (_a0.as_ptr() as *const Q);
+        let _a0 = _a0.as_ptr() as *const Q;
         S::constructor_3(&raw mut (*this).__base, LvalueRef::bind(&(*_a0).__base));
         (&raw mut (*this).__base.__vptr).write(VPtr::new(&Q::__VTABLE_0));
         (&raw mut (*this).s).write((*_a0).s);
     }
     pub unsafe fn constructor_4(this: *mut Self, _a0: RvalueRef<Q>) {
-        let _a0 = (_a0.as_ptr() as *mut Q);
+        let _a0 = _a0.as_ptr() as *mut Q;
         S::constructor_3(&raw mut (*this).__base, LvalueRef::bind(&mut (*_a0).__base));
         (&raw mut (*this).__base.__vptr).write(VPtr::new(&Q::__VTABLE_0));
         (&raw mut (*this).s).write((*_a0).s);
@@ -176,12 +176,12 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     object!(q, Q::constructor_1(7, 3_f64));
-    let mut p: *mut S = (&mut q.__base as *mut S);
+    let mut p: *mut S = &mut q.__base as *mut S;
     libc::printf(
         c"%d %.1f %d\n".as_ptr() as *const libc::c_char,
-        ((*p).id),
-        (S::area_virtual(LvalueRef::bind(&raw const (*(p).cast_const())))),
-        (S::twice(LvalueRef::bind(&raw const (*(p).cast_const())))),
+        (*p).id,
+        S::area_virtual(LvalueRef::bind(&raw const (*(p).cast_const()))),
+        S::twice(LvalueRef::bind(&raw const (*(p).cast_const()))),
     );
     return 0;
 }

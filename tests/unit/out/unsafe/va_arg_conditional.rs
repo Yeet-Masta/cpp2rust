@@ -12,7 +12,7 @@ pub unsafe fn conditional_log_0(
     mut fmt: *const libc::c_char,
     __args: Box<[VaArg]>,
 ) -> i32 {
-    if (verbose != 0) {
+    if verbose != 0 {
         let mut ap: *const VaArg = ::std::ptr::null();
         ap = __args.as_ptr();
         let mut result: i32 = ap.arg::<i32>();
@@ -28,18 +28,18 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     assert!(
-        ((conditional_log_0(
+        (conditional_log_0(
             1,
             (c"%d".as_ptr().cast_mut()).cast_const(),
             Box::new([(42).into(),])
-        )) == (42))
+        )) == (42)
     );
     assert!(
-        ((conditional_log_0(
+        (conditional_log_0(
             0,
             (c"%d".as_ptr().cast_mut()).cast_const(),
             Box::new([(99).into(),])
-        )) == (-1_i32))
+        )) == (-1_i32)
     );
     return 0;
 }

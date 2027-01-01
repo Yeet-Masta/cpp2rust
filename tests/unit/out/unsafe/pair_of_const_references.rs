@@ -19,37 +19,37 @@ pub struct S {
 }
 impl S {
     pub unsafe fn constructor_3(this: *mut Self, _a0: RvalueRef<S>) {
-        let _a0 = (_a0.as_ptr() as *mut S);
-        Constructor::construct((&raw mut (*this).k), ((&mut (*_a0).k).bind_rvalue(),));
-        Constructor::construct((&raw mut (*this).v), ((&mut (*_a0).v).bind_rvalue(),));
+        let _a0 = _a0.as_ptr() as *mut S;
+        Constructor::construct(&raw mut (*this).k, ((&mut (*_a0).k).bind_rvalue(),));
+        Constructor::construct(&raw mut (*this).v, ((&mut (*_a0).v).bind_rvalue(),));
     }
     pub unsafe fn constructor_1(this: *mut Self) {
         Constructor::construct(
-            (&raw mut (*this).k),
+            &raw mut (*this).k,
             (
-                (&mut (CxxInitializerList::new((&mut ([1, 2]) as *const i32), 2)))
+                (&mut (CxxInitializerList::new(&mut ([1, 2]) as *const i32, 2)))
                     .bind_parameter_object(),
             ),
         );
         {
             temporary!(__tmp_0: [ Vec<libc::c_char> ; 2] = ZeroInitialization::zero_init());
             Constructor::construct(
-                (&raw mut (*this).v),
+                &raw mut (*this).v,
                 ((&mut (CxxInitializerList::new(
-                    (temporary!(
+                    temporary!(
                         __tmp_0 = [
                             std::slice::from_raw_parts(
-                                (c"a".as_ptr()),
+                                c"a".as_ptr(),
                                 (0..).take_while(|&i| *(c"a".as_ptr()).add(i) != 0).count() + 1
                             )
                             .to_vec(),
                             std::slice::from_raw_parts(
-                                (c"b".as_ptr()),
+                                c"b".as_ptr(),
                                 (0..).take_while(|&i| *(c"b".as_ptr()).add(i) != 0).count() + 1
                             )
                             .to_vec(),
                         ]
-                    ) as *const Vec<libc::c_char>),
+                    ) as *const Vec<libc::c_char>,
                     2,
                 )))
                     .bind_parameter_object(),),
@@ -62,10 +62,10 @@ pub unsafe fn at_0(
     s: LvalueRef<Const<S>>,
     mut i: i32,
 ) {
-    let s = (s.as_ptr() as *const S);
+    let s = s.as_ptr() as *const S;
     __return.write((
-        (&*((*s).k).element((i as usize))).bind_lvalue_const(),
-        (&*((*s).v).element((i as usize))).bind_lvalue_const(),
+        (&*((*s).k).element(i as usize)).bind_lvalue_const(),
+        (&*((*s).v).element(i as usize)).bind_lvalue_const(),
     ));
     return;
 }
@@ -74,10 +74,10 @@ pub unsafe fn mut_1(
     s: LvalueRef<S>,
     mut i: i32,
 ) {
-    let s = (s.as_ptr() as *mut S);
+    let s = s.as_ptr() as *mut S;
     __return.write((
-        (&mut *((*s).k).element((i as usize))).bind_lvalue_const(),
-        (&mut *((*s).v).element((i as usize))).bind_lvalue(),
+        (&mut *((*s).k).element(i as usize)).bind_lvalue_const(),
+        (&mut *((*s).v).element(i as usize)).bind_lvalue(),
     ));
     return;
 }
@@ -91,148 +91,145 @@ unsafe fn main_0() -> i32 {
     object!(s, S::constructor_1());
     object!(
         __decomp_2,
-        ((LvalueRef<Const<i32>>, LvalueRef<Const<Vec<libc::c_char>>>)),
+        (LvalueRef<Const<i32>>, LvalueRef<Const<Vec<libc::c_char>>>),
         |__decomp_2| at_0(__decomp_2, LvalueRef::bind(&s), 0,)
     );
-    let a: *const i32 = ((*(&mut *(__decomp_2).get_mut::<0>())).as_ptr() as *const i32);
+    let a: *const i32 = (*(&mut *(__decomp_2).get_mut::<0>())).as_ptr() as *const i32;
     let b: *const Vec<libc::c_char> =
-        ((*(&mut *(__decomp_2).get_mut::<1>())).as_ptr() as *const Vec<libc::c_char>);
+        (*(&mut *(__decomp_2).get_mut::<1>())).as_ptr() as *const Vec<libc::c_char>;
     {
         {
             {
-                (*libcc2rs::cout_unsafe()).put((*a));
+                (*libcc2rs::cout_unsafe()).put(*a);
             };
             {
-                (*libcc2rs::cout_unsafe()).put_str(&string_bytes((&(*b))));
+                (*libcc2rs::cout_unsafe()).put_str(&string_bytes(&(*b)));
             }
         };
         {
-            (*libcc2rs::cout_unsafe()).put(('\n' as libc::c_char));
+            (*libcc2rs::cout_unsafe()).put('\n' as libc::c_char);
         }
     };
     {
         object!(
             __decomp_3,
-            ((LvalueRef<Const<i32>>, LvalueRef<Const<Vec<libc::c_char>>>)),
+            (LvalueRef<Const<i32>>, LvalueRef<Const<Vec<libc::c_char>>>),
             |__decomp_3| at_0(__decomp_3, LvalueRef::bind(&s), 1,)
         );
-        let k: *const i32 = ((*(&*(__decomp_3).get::<0>())).as_ptr() as *const i32);
+        let k: *const i32 = (*(&*(__decomp_3).get::<0>())).as_ptr() as *const i32;
         let v: *const Vec<libc::c_char> =
-            ((*(&*(__decomp_3).get::<1>())).as_ptr() as *const Vec<libc::c_char>);
+            (*(&*(__decomp_3).get::<1>())).as_ptr() as *const Vec<libc::c_char>;
         {
             {
                 {
-                    (*libcc2rs::cout_unsafe()).put((*k));
+                    (*libcc2rs::cout_unsafe()).put(*k);
                 };
                 {
-                    (*libcc2rs::cout_unsafe()).put_str(&string_bytes((&(*v))));
+                    (*libcc2rs::cout_unsafe()).put_str(&string_bytes(&(*v)));
                 }
             };
             {
-                (*libcc2rs::cout_unsafe()).put(('\n' as libc::c_char));
+                (*libcc2rs::cout_unsafe()).put('\n' as libc::c_char);
             }
         };
     }
     object!(
         __decomp_4,
-        ((LvalueRef<Const<i32>>, LvalueRef<Vec<libc::c_char>>)),
+        (LvalueRef<Const<i32>>, LvalueRef<Vec<libc::c_char>>),
         |__decomp_4| mut_1(__decomp_4, LvalueRef::bind(&mut s), 1,)
     );
-    let k: *const i32 = ((*(&mut *(__decomp_4).get_mut::<0>())).as_ptr() as *const i32);
+    let k: *const i32 = (*(&mut *(__decomp_4).get_mut::<0>())).as_ptr() as *const i32;
     let v: *mut Vec<libc::c_char> =
-        ((*(&mut *(__decomp_4).get_mut::<1>())).as_ptr() as *mut Vec<libc::c_char>);
+        (*(&mut *(__decomp_4).get_mut::<1>())).as_ptr() as *mut Vec<libc::c_char>;
     {
-        let __s =
-            ::std::slice::from_raw_parts((c"x".as_ptr()), libc::strlen((c"x".as_ptr()))).to_vec();
+        let __s = ::std::slice::from_raw_parts(c"x".as_ptr(), libc::strlen(c"x".as_ptr())).to_vec();
         (*v).append_chars(&__s);
     };
     {
-        match (({
-            (*libcc2rs::cout_unsafe()).put((*k));
+        match ({
+            (*libcc2rs::cout_unsafe()).put(*k);
             &raw mut (*libcc2rs::cout_unsafe())
-        } as *mut Stream),)
+        } as *mut Stream,)
         {
             (__tmp_1,) => {
-                (*__tmp_1).put_str(&string_bytes((&(*(s.v).element((1_usize))))));
+                (*__tmp_1).put_str(&string_bytes(&(*(s.v).element(1_usize))));
             }
         };
         {
-            (*libcc2rs::cout_unsafe()).put(('\n' as libc::c_char));
+            (*libcc2rs::cout_unsafe()).put('\n' as libc::c_char);
         }
     };
     object!(
         p,
-        ((LvalueRef<Const<i32>>, LvalueRef<Vec<libc::c_char>>)),
+        (LvalueRef<Const<i32>>, LvalueRef<Vec<libc::c_char>>),
         |p| mut_1(p, LvalueRef::bind(&mut s), 0,)
     );
     {
         let mut __s =
-            ::std::slice::from_raw_parts((c"q".as_ptr()), libc::strlen((c"q".as_ptr()))).to_vec();
+            ::std::slice::from_raw_parts(c"q".as_ptr(), libc::strlen(c"q".as_ptr())).to_vec();
         __s.push(0);
         (*((p).1.as_ptr() as *mut Vec<libc::c_char>)) = __s;
     };
     {
-        match (({
+        match ({
             {
-                (*libcc2rs::cout_unsafe()).put((*((p).0.as_ptr() as *const i32)));
+                (*libcc2rs::cout_unsafe()).put(*((p).0.as_ptr() as *const i32));
             };
             {
                 (*libcc2rs::cout_unsafe()).put_str(&string_bytes(
-                    (&(*((p).1.as_ptr() as *mut Vec<libc::c_char>))),
+                    &(*((p).1.as_ptr() as *mut Vec<libc::c_char>)),
                 ));
                 &raw mut (*libcc2rs::cout_unsafe())
             }
-        } as *mut Stream),)
+        } as *mut Stream,)
         {
             (__tmp_2,) => {
-                (*__tmp_2).put_str(&string_bytes((&(*(s.v).element((0_usize))))));
+                (*__tmp_2).put_str(&string_bytes(&(*(s.v).element(0_usize))));
             }
         };
         {
-            (*libcc2rs::cout_unsafe()).put(('\n' as libc::c_char));
+            (*libcc2rs::cout_unsafe()).put('\n' as libc::c_char);
         }
     };
     object!(
         c,
-        ((LvalueRef<Const<i32>>, LvalueRef<Const<Vec<libc::c_char>>>)),
-        |c| Constructor::construct((c), ((&mut p).bind_lvalue_const(),))
+        (LvalueRef<Const<i32>>, LvalueRef<Const<Vec<libc::c_char>>>),
+        |c| Constructor::construct(c, ((&mut p).bind_lvalue_const(),))
     );
     {
-        match (({
-            (*libcc2rs::cout_unsafe()).put((*((c).0.as_ptr() as *const i32)));
+        match ({
+            (*libcc2rs::cout_unsafe()).put(*((c).0.as_ptr() as *const i32));
             &raw mut (*libcc2rs::cout_unsafe())
-        } as *mut Stream),)
+        } as *mut Stream,)
         {
             (__tmp_3,) => {
-                (*__tmp_3)
-                    .put((((*((c).1.as_ptr() as *const Vec<libc::c_char>)).len() - 1) as u64));
+                (*__tmp_3).put(((*((c).1.as_ptr() as *const Vec<libc::c_char>)).len() - 1) as u64);
             }
         };
         {
-            (*libcc2rs::cout_unsafe()).put(('\n' as libc::c_char));
+            (*libcc2rs::cout_unsafe()).put('\n' as libc::c_char);
         }
     };
-    object!(copy, ((i32, Vec<libc::c_char>)), |copy| {
-        Constructor::construct((copy), ((&mut c).bind_lvalue_const(),))
+    object!(copy, (i32, Vec<libc::c_char>), |copy| {
+        Constructor::construct(copy, ((&mut c).bind_lvalue_const(),))
     });
     {
-        let __s =
-            ::std::slice::from_raw_parts((c"z".as_ptr()), libc::strlen((c"z".as_ptr()))).to_vec();
+        let __s = ::std::slice::from_raw_parts(c"z".as_ptr(), libc::strlen(c"z".as_ptr())).to_vec();
         ((copy).1).append_chars(&__s);
     };
     {
         {
             {
-                (*libcc2rs::cout_unsafe()).put_str(&string_bytes((&(copy).1)));
+                (*libcc2rs::cout_unsafe()).put_str(&string_bytes(&(copy).1));
             };
             {
                 (*libcc2rs::cout_unsafe()).put_str(&string_bytes(
-                    (&(*((c).1.as_ptr() as *const Vec<libc::c_char>))),
+                    &(*((c).1.as_ptr() as *const Vec<libc::c_char>)),
                 ));
             }
         };
         {
-            (*libcc2rs::cout_unsafe()).put(('\n' as libc::c_char));
+            (*libcc2rs::cout_unsafe()).put('\n' as libc::c_char);
         }
     };
     0

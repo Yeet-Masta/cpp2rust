@@ -20,17 +20,17 @@ pub unsafe fn operator_shl_0(
     out: LvalueRef<Stream>,
     p: LvalueRef<Const<Point>>,
 ) -> LvalueRef<Stream> {
-    let out = (out.as_ptr() as *mut Stream);
-    let p = (p.as_ptr() as *const Point);
+    let out = out.as_ptr() as *mut Stream;
+    let p = p.as_ptr() as *const Point;
     return LvalueRef::bind(
-        &mut (*match (({
+        &mut (*match ({
             {
                 {
                     {
-                        (*out).put(('(' as libc::c_char));
+                        (*out).put('(' as libc::c_char);
                     };
                     {
-                        (*out).put(((*p).x));
+                        (*out).put((*p).x);
                     }
                 };
                 {
@@ -41,13 +41,13 @@ pub unsafe fn operator_shl_0(
                 }
             };
             {
-                (*out).put(((*p).y));
+                (*out).put((*p).y);
                 &raw mut (*out)
             }
-        } as *mut Stream),)
+        } as *mut Stream,)
         {
             (__tmp_0,) => {
-                (*__tmp_0).put((')' as libc::c_char));
+                (*__tmp_0).put(')' as libc::c_char);
                 &mut (*__tmp_0)
             }
         }),
@@ -65,12 +65,12 @@ pub unsafe fn operator_shl_1(
     out: LvalueRef<Stream>,
     line: LvalueRef<Const<Line>>,
 ) -> LvalueRef<Stream> {
-    let out = (out.as_ptr() as *mut Stream);
-    let line = (line.as_ptr() as *const Line);
+    let out = out.as_ptr() as *mut Stream;
+    let line = line.as_ptr() as *const Line;
     {
         let __chain0: *mut Stream = &mut (*(({
-            let _out: *mut Stream = &mut (*match (((({
-                let _out: *mut Stream = &mut (*match (((({
+            let _out: *mut Stream = &mut (*match ((({
+                let _out: *mut Stream = &mut (*match ((({
                     let _out: *mut Stream = out;
                     operator_shl_0(
                         LvalueRef::bind(_out),
@@ -78,7 +78,7 @@ pub unsafe fn operator_shl_1(
                     )
                 })
                 .as_ptr() as *mut Stream)
-                    as *mut Stream),)
+                    as *mut Stream,)
                 {
                     (__tmp_2,) => {
                         (*__tmp_2).put_str(
@@ -92,7 +92,7 @@ pub unsafe fn operator_shl_1(
                 operator_shl_0(LvalueRef::bind(_out), LvalueRef::bind(_p))
             })
             .as_ptr() as *mut Stream)
-                as *mut Stream),)
+                as *mut Stream,)
             {
                 (__tmp_1,) => {
                     (*__tmp_1).put_str(
@@ -107,8 +107,8 @@ pub unsafe fn operator_shl_1(
         })
         .as_ptr() as *mut Stream));
         let __chain1: *mut Stream = &mut (*(({
-            let _out: *mut Stream = &mut (*match (((({
-                let _out: *mut Stream = &mut (*match (((({
+            let _out: *mut Stream = &mut (*match ((({
+                let _out: *mut Stream = &mut (*match ((({
                     let _out: *mut Stream = &mut (*{
                         (*__chain0).put_str(
                             ::std::ffi::CStr::from_ptr((c"->".as_ptr()) as *const libc::c_char)
@@ -122,7 +122,7 @@ pub unsafe fn operator_shl_1(
                     )
                 })
                 .as_ptr() as *mut Stream)
-                    as *mut Stream),)
+                    as *mut Stream,)
                 {
                     (__tmp_4,) => {
                         (*__tmp_4).put_str(
@@ -136,7 +136,7 @@ pub unsafe fn operator_shl_1(
                 operator_shl_0(LvalueRef::bind(_out), LvalueRef::bind(_p))
             })
             .as_ptr() as *mut Stream)
-                as *mut Stream),)
+                as *mut Stream,)
             {
                 (__tmp_3,) => {
                     (*__tmp_3).put_str(
@@ -180,33 +180,33 @@ pub struct Builder {
 }
 impl Builder {
     pub unsafe fn add(this: LvalueRef<Self>, mut n: i32) -> LvalueRef<Builder> {
-        let this = (this.as_ptr() as *mut Builder);
-        (*this).total_ = ((((*this).total_) * (2)) + (n));
+        let this = this.as_ptr() as *mut Builder;
+        (*this).total_ = (((*this).total_) * (2)) + (n);
         return LvalueRef::bind(&mut (*this));
     }
     pub unsafe fn name(
         this: LvalueRef<Self>,
         name: LvalueRef<Const<Vec<libc::c_char>>>,
     ) -> LvalueRef<Builder> {
-        let this = (this.as_ptr() as *mut Builder);
-        let name = (name.as_ptr() as *const Vec<libc::c_char>);
+        let this = this.as_ptr() as *mut Builder;
+        let name = name.as_ptr() as *const Vec<libc::c_char>;
         {
             ((*this).names_).append_chars((*name).chars());
         };
         return LvalueRef::bind(&mut (*this));
     }
     pub unsafe fn total(this: LvalueRef<Const<Self>>) -> i32 {
-        let this = (this.as_ptr() as *const Builder);
+        let this = this.as_ptr() as *const Builder;
         return (*this).total_;
     }
     pub unsafe fn names(this: LvalueRef<Const<Self>>) -> LvalueRef<Const<Vec<libc::c_char>>> {
-        let this = (this.as_ptr() as *const Builder);
+        let this = this.as_ptr() as *const Builder;
         return LvalueRef::bind(&(*this).names_);
     }
     pub unsafe fn constructor_3(this: *mut Self, _a0: RvalueRef<Builder>) {
-        let _a0 = (_a0.as_ptr() as *mut Builder);
+        let _a0 = _a0.as_ptr() as *mut Builder;
         (&raw mut (*this).total_).write((*_a0).total_);
-        (&raw mut (*this).names_).write(std::mem::replace((&mut (*_a0).names_), vec![0]));
+        (&raw mut (*this).names_).write(std::mem::replace(&mut (*_a0).names_, vec![0]));
     }
     pub unsafe fn constructor_1(this: *mut Self) {
         (&raw mut (*this).total_).write(0);
@@ -226,10 +226,10 @@ impl Logger {
         this: LvalueRef<Self>,
         value: LvalueRef<Const<i32>>,
     ) -> LvalueRef<Logger> {
-        let this = (this.as_ptr() as *mut Logger);
-        let value = (value.as_ptr() as *const i32);
+        let this = this.as_ptr() as *mut Logger;
+        let value = value.as_ptr() as *const i32;
         {
-            ((*this).text_).put((*value));
+            ((*this).text_).put(*value);
         };
         return LvalueRef::bind(&mut (*this));
     }
@@ -237,10 +237,10 @@ impl Logger {
         this: LvalueRef<Self>,
         value: LvalueRef<Const<libc::c_char>>,
     ) -> LvalueRef<Logger> {
-        let this = (this.as_ptr() as *mut Logger);
-        let value = (value.as_ptr() as *const libc::c_char);
+        let this = this.as_ptr() as *mut Logger;
+        let value = value.as_ptr() as *const libc::c_char;
         {
-            ((*this).text_).put((*value));
+            ((*this).text_).put(*value);
         };
         return LvalueRef::bind(&mut (*this));
     }
@@ -248,7 +248,7 @@ impl Logger {
         this: LvalueRef<Self>,
         value: *const [libc::c_char; 4],
     ) -> LvalueRef<Logger> {
-        let this = (this.as_ptr() as *mut Logger);
+        let this = this.as_ptr() as *mut Logger;
         {
             ((*this).text_).put_str(
                 ::std::ffi::CStr::from_ptr(((*value).as_ptr()) as *const libc::c_char).to_bytes(),
@@ -260,33 +260,33 @@ impl Logger {
         this: LvalueRef<Self>,
         value: LvalueRef<Const<f64>>,
     ) -> LvalueRef<Logger> {
-        let this = (this.as_ptr() as *mut Logger);
-        let value = (value.as_ptr() as *const f64);
+        let this = this.as_ptr() as *mut Logger;
+        let value = value.as_ptr() as *const f64;
         {
-            ((*this).text_).put((*value));
+            ((*this).text_).put(*value);
         };
         return LvalueRef::bind(&mut (*this));
     }
 }
 impl Destructible for Logger {
     unsafe fn destroy(this: LvalueRef<Self>) {
-        let this = (this.as_ptr() as *mut Logger);
+        let this = this.as_ptr() as *mut Logger;
         {
             temporary!(__tmp_6: Vec<libc::c_char> = ZeroInitialization::zero_init());
             {
-                match (({
+                match ({
                     (*libcc2rs::cout_unsafe()).put_str(
                         ::std::ffi::CStr::from_ptr((c"[".as_ptr()) as *const libc::c_char)
                             .to_bytes(),
                     );
                     &raw mut (*libcc2rs::cout_unsafe())
-                } as *mut Stream),)
+                } as *mut Stream,)
                 {
                     (__tmp_5,) => {
                         (*__tmp_5).put_str(&string_bytes(
-                            (&(*temporary!(
+                            &(*temporary!(
                                 __tmp_6 = bytes_to_string(((*this).text_).contents().to_vec())
-                            ))),
+                            )),
                         ));
                     }
                 };
@@ -312,18 +312,18 @@ pub struct Noisy {
 }
 impl Destructible for Noisy {
     unsafe fn destroy(this: LvalueRef<Self>) {
-        let this = (this.as_ptr() as *mut Noisy);
+        let this = this.as_ptr() as *mut Noisy;
         {
             {
                 {
-                    (*libcc2rs::cout_unsafe()).put(('~' as libc::c_char));
+                    (*libcc2rs::cout_unsafe()).put('~' as libc::c_char);
                 };
                 {
-                    (*libcc2rs::cout_unsafe()).put(((*this).id));
+                    (*libcc2rs::cout_unsafe()).put((*this).id);
                 }
             };
             {
-                (*libcc2rs::cout_unsafe()).put((' ' as libc::c_char));
+                (*libcc2rs::cout_unsafe()).put(' ' as libc::c_char);
             }
         };
     }
@@ -332,24 +332,24 @@ pub unsafe fn operator_shl_3(
     out: LvalueRef<Stream>,
     noisy: LvalueRef<Const<Noisy>>,
 ) -> LvalueRef<Stream> {
-    let out = (out.as_ptr() as *mut Stream);
-    let noisy = (noisy.as_ptr() as *const Noisy);
+    let out = out.as_ptr() as *mut Stream;
+    let noisy = noisy.as_ptr() as *const Noisy;
     return LvalueRef::bind(
-        &mut (*match (({
-            (*out).put(((*noisy).id));
+        &mut (*match ({
+            (*out).put((*noisy).id);
             &raw mut (*out)
-        } as *mut Stream),)
+        } as *mut Stream,)
         {
             (__tmp_7,) => {
-                (*__tmp_7).put((' ' as libc::c_char));
+                (*__tmp_7).put(' ' as libc::c_char);
                 &mut (*__tmp_7)
             }
         }),
     );
 }
 pub unsafe fn next_4(i: LvalueRef<i32>) -> i32 {
-    let i = (i.as_ptr() as *mut i32);
-    return (*(*i).prefix_inc());
+    let i = i.as_ptr() as *mut i32;
+    return *(*i).prefix_inc();
 }
 pub fn main() {
     unsafe {
@@ -369,14 +369,14 @@ unsafe fn main_0() -> i32 {
             Point { x: 12, y: 13 },
         ],
     };
-    match (((({
+    match ((({
         let _out: *mut Stream = &mut (*libcc2rs::cout_unsafe());
         operator_shl_1(LvalueRef::bind(_out), LvalueRef::bind(&line))
     })
-    .as_ptr() as *mut Stream) as *mut Stream),)
+    .as_ptr() as *mut Stream) as *mut Stream,)
     {
         (__tmp_8,) => {
-            (*__tmp_8).put(('\n' as libc::c_char));
+            (*__tmp_8).put('\n' as libc::c_char);
         }
     };
     let mut i: i32 = 0;
@@ -386,8 +386,8 @@ unsafe fn main_0() -> i32 {
             temporary!(__tmp_12: Point = ZeroInitialization::zero_init());
             temporary!(__tmp_13: Point = ZeroInitialization::zero_init());
             &mut (*(({
-                let _out: *mut Stream = &mut (*match (((({
-                    let _out: *mut Stream = &mut (*match (((({
+                let _out: *mut Stream = &mut (*match ((({
+                    let _out: *mut Stream = &mut (*match ((({
                         let _out: *mut Stream = &mut (*libcc2rs::cout_unsafe());
                         temporary!(
                             __tmp_11 = Point {
@@ -399,10 +399,10 @@ unsafe fn main_0() -> i32 {
                     })
                     .as_ptr()
                         as *mut Stream)
-                        as *mut Stream),)
+                        as *mut Stream,)
                     {
                         (__tmp_10,) => {
-                            (*__tmp_10).put((' ' as libc::c_char));
+                            (*__tmp_10).put(' ' as libc::c_char);
                             &mut (*__tmp_10)
                         }
                     });
@@ -415,10 +415,10 @@ unsafe fn main_0() -> i32 {
                     operator_shl_0(LvalueRef::bind(_out), LvalueRef::bind(&mut __tmp_12))
                 })
                 .as_ptr() as *mut Stream)
-                    as *mut Stream),)
+                    as *mut Stream,)
                 {
                     (__tmp_9,) => {
-                        (*__tmp_9).put((' ' as libc::c_char));
+                        (*__tmp_9).put(' ' as libc::c_char);
                         &mut (*__tmp_9)
                     }
                 });
@@ -436,11 +436,11 @@ unsafe fn main_0() -> i32 {
             temporary!(__tmp_17: Point = ZeroInitialization::zero_init());
             temporary!(__tmp_18: Point = ZeroInitialization::zero_init());
             temporary!(__tmp_19: Point = ZeroInitialization::zero_init());
-            match (((({
-                let _out: *mut Stream = &mut (*match (((({
-                    let _out: *mut Stream = &mut (*match (((({
+            match ((({
+                let _out: *mut Stream = &mut (*match ((({
+                    let _out: *mut Stream = &mut (*match ((({
                         let _out: *mut Stream = &mut (*{
-                            (*__chain0).put((' ' as libc::c_char));
+                            (*__chain0).put(' ' as libc::c_char);
                             &mut (*__chain0)
                         });
                         temporary!(
@@ -453,10 +453,10 @@ unsafe fn main_0() -> i32 {
                     })
                     .as_ptr()
                         as *mut Stream)
-                        as *mut Stream),)
+                        as *mut Stream,)
                     {
                         (__tmp_16,) => {
-                            (*__tmp_16).put((' ' as libc::c_char));
+                            (*__tmp_16).put(' ' as libc::c_char);
                             &mut (*__tmp_16)
                         }
                     });
@@ -469,10 +469,10 @@ unsafe fn main_0() -> i32 {
                     operator_shl_0(LvalueRef::bind(_out), LvalueRef::bind(&mut __tmp_18))
                 })
                 .as_ptr() as *mut Stream)
-                    as *mut Stream),)
+                    as *mut Stream,)
                 {
                     (__tmp_15,) => {
-                        (*__tmp_15).put((' ' as libc::c_char));
+                        (*__tmp_15).put(' ' as libc::c_char);
                         &mut (*__tmp_15)
                     }
                 });
@@ -484,10 +484,10 @@ unsafe fn main_0() -> i32 {
                 );
                 operator_shl_0(LvalueRef::bind(_out), LvalueRef::bind(&mut __tmp_19))
             })
-            .as_ptr() as *mut Stream) as *mut Stream),)
+            .as_ptr() as *mut Stream) as *mut Stream,)
             {
                 (__tmp_14,) => {
-                    (*__tmp_14).put(('\n' as libc::c_char));
+                    (*__tmp_14).put('\n' as libc::c_char);
                 }
             }
         };
@@ -496,7 +496,7 @@ unsafe fn main_0() -> i32 {
     {
         let __chain0: *mut Builder = {
             temporary!(__tmp_20: Vec<libc::c_char> = ZeroInitialization::zero_init());
-            ((Builder::add(
+            (Builder::add(
                 LvalueRef::bind(
                     &raw mut (*(({
                         let __object =
@@ -504,7 +504,7 @@ unsafe fn main_0() -> i32 {
                                 .as_ptr() as *mut Builder));
                         temporary!(
                             __tmp_20 = std::slice::from_raw_parts(
-                                (c"a".as_ptr()),
+                                c"a".as_ptr(),
                                 (0..).take_while(|&i| *(c"a".as_ptr()).add(i) != 0).count() + 1
                             )
                             .to_vec()
@@ -515,18 +515,18 @@ unsafe fn main_0() -> i32 {
                 ),
                 0,
             ))
-            .as_ptr() as *mut Builder)
+            .as_ptr() as *mut Builder
         };
         let __chain1: *mut Builder = {
             temporary!(__tmp_21: Vec<libc::c_char> = ZeroInitialization::zero_init());
             temporary!(__tmp_22: Vec<libc::c_char> = ZeroInitialization::zero_init());
-            (({
+            ({
                 let __object = &raw mut (*((Builder::add(
                     LvalueRef::bind(
                         &raw mut (*(({
                             temporary!(
                                 __tmp_21 = std::slice::from_raw_parts(
-                                    (c"b".as_ptr()),
+                                    c"b".as_ptr(),
                                     (0..).take_while(|&i| *(c"b".as_ptr()).add(i) != 0).count() + 1
                                 )
                                 .to_vec()
@@ -543,54 +543,54 @@ unsafe fn main_0() -> i32 {
                 .as_ptr() as *mut Builder));
                 temporary!(
                     __tmp_22 = std::slice::from_raw_parts(
-                        (c"c".as_ptr()),
+                        c"c".as_ptr(),
                         (0..).take_while(|&i| *(c"c".as_ptr()).add(i) != 0).count() + 1
                     )
                     .to_vec()
                 );
                 Builder::name(LvalueRef::bind(__object), LvalueRef::bind(&mut __tmp_22))
             })
-            .as_ptr() as *mut Builder)
+            .as_ptr() as *mut Builder
         };
         {
             temporary!(__tmp_23: Vec<libc::c_char> = ZeroInitialization::zero_init());
-            ({
+            {
                 let __object = &raw mut (*((Builder::add(LvalueRef::bind(&raw mut (*__chain1)), 1))
                     .as_ptr() as *mut Builder));
                 temporary!(
                     __tmp_23 = std::slice::from_raw_parts(
-                        (c"d".as_ptr()),
+                        c"d".as_ptr(),
                         (0..).take_while(|&i| *(c"d".as_ptr()).add(i) != 0).count() + 1
                     )
                     .to_vec()
                 );
                 Builder::name(LvalueRef::bind(__object), LvalueRef::bind(&mut __tmp_23))
-            })
+            }
         };
     }
     {
-        match (({
+        match ({
             let mut __tmp_25 = { Builder::total(LvalueRef::bind(&raw const builder)) };
             {
-                (*libcc2rs::cout_unsafe()).put((__tmp_25));
+                (*libcc2rs::cout_unsafe()).put(__tmp_25);
                 &raw mut (*libcc2rs::cout_unsafe())
             }
-        } as *mut Stream),)
+        } as *mut Stream,)
         {
             (__tmp_24,) => {
                 (*__tmp_24).put_str(&string_bytes(
-                    (&(*((Builder::names(LvalueRef::bind(&raw const builder))).as_ptr()
-                        as *const Vec<libc::c_char>))),
+                    &(*((Builder::names(LvalueRef::bind(&raw const builder))).as_ptr()
+                        as *const Vec<libc::c_char>)),
                 ));
             }
         };
         {
-            (*libcc2rs::cout_unsafe()).put(('\n' as libc::c_char));
+            (*libcc2rs::cout_unsafe()).put('\n' as libc::c_char);
         }
     };
-    if ((i) == (6)) {
+    if (i) == (6) {
         {
-            let __chain0: *mut Builder = ((Builder::add(
+            let __chain0: *mut Builder = (Builder::add(
                 LvalueRef::bind(
                     &raw mut (*((Builder::add(
                         LvalueRef::bind(
@@ -603,8 +603,8 @@ unsafe fn main_0() -> i32 {
                 ),
                 1,
             ))
-            .as_ptr() as *mut Builder);
-            let __chain1: *mut Builder = ((Builder::add(
+            .as_ptr() as *mut Builder;
+            let __chain1: *mut Builder = (Builder::add(
                 LvalueRef::bind(
                     &raw mut (*((Builder::add(
                         LvalueRef::bind(
@@ -617,7 +617,7 @@ unsafe fn main_0() -> i32 {
                 ),
                 1,
             ))
-            .as_ptr() as *mut Builder);
+            .as_ptr() as *mut Builder;
             Builder::add(
                 LvalueRef::bind(
                     &raw mut (*((Builder::add(
@@ -636,10 +636,10 @@ unsafe fn main_0() -> i32 {
     {
         {
             let mut __tmp_26 = { Builder::total(LvalueRef::bind(&raw const builder)) };
-            (*libcc2rs::cout_unsafe()).put((__tmp_26));
+            (*libcc2rs::cout_unsafe()).put(__tmp_26);
         };
         {
-            (*libcc2rs::cout_unsafe()).put(('\n' as libc::c_char));
+            (*libcc2rs::cout_unsafe()).put('\n' as libc::c_char);
         }
     };
     {
@@ -648,7 +648,7 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_29: libc::c_char = ZeroInitialization::zero_init());
         temporary!(__tmp_30: libc::c_char = ZeroInitialization::zero_init());
         temporary!(__tmp_31: f64 = ZeroInitialization::zero_init());
-        ({
+        {
             let __object = &raw mut (*(({
                 let __object = &raw mut (*((Logger::operator_shl_2_chararr4arr(
                     LvalueRef::bind(
@@ -667,7 +667,7 @@ unsafe fn main_0() -> i32 {
                             })
                             .as_ptr()
                                 as *mut Logger));
-                            temporary!(__tmp_29 = (' ' as libc::c_char));
+                            temporary!(__tmp_29 = ' ' as libc::c_char);
                             Logger::operator_shl_2_char(
                                 LvalueRef::bind(__object),
                                 LvalueRef::bind(&mut __tmp_29),
@@ -678,7 +678,7 @@ unsafe fn main_0() -> i32 {
                     &std::mem::transmute(*b"two\0"),
                 ))
                 .as_ptr() as *mut Logger));
-                temporary!(__tmp_30 = (' ' as libc::c_char));
+                temporary!(__tmp_30 = ' ' as libc::c_char);
                 Logger::operator_shl_2_char(
                     LvalueRef::bind(__object),
                     LvalueRef::bind(&mut __tmp_30),
@@ -687,12 +687,12 @@ unsafe fn main_0() -> i32 {
             .as_ptr() as *mut Logger));
             temporary!(__tmp_31 = 3.5_f64);
             Logger::operator_shl_2_double(LvalueRef::bind(__object), LvalueRef::bind(&mut __tmp_31))
-        })
+        }
     };
     {
         temporary!(__tmp_33: Noisy = ZeroInitialization::zero_init());
         temporary!(__tmp_34: Noisy = ZeroInitialization::zero_init());
-        match (((({
+        match ((({
             let _out: *mut Stream = &mut (*(({
                 let _out: *mut Stream = &mut (*libcc2rs::cout_unsafe());
                 temporary!(__tmp_33 = Noisy { id: 1 });
@@ -702,10 +702,10 @@ unsafe fn main_0() -> i32 {
             temporary!(__tmp_34 = Noisy { id: 2 });
             operator_shl_3(LvalueRef::bind(_out), LvalueRef::bind(&mut __tmp_34))
         })
-        .as_ptr() as *mut Stream) as *mut Stream),)
+        .as_ptr() as *mut Stream) as *mut Stream,)
         {
             (__tmp_32,) => {
-                (*__tmp_32).put(('\n' as libc::c_char));
+                (*__tmp_32).put('\n' as libc::c_char);
             }
         }
     };

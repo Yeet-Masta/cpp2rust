@@ -41,20 +41,20 @@ pub unsafe fn call_once_4(mut n: *mut node, mut m: *mut node) -> *mut node {
     return pick_2(n, m);
 }
 pub unsafe fn call_twice_5(mut n: *mut node) -> *mut node {
-    return ({
+    return {
         let _a: *mut node = n;
         let _b: *mut node = n;
         pick_2(_a, _b)
-    });
+    };
 }
 pub unsafe fn next_of_6(mut n: *mut node) -> *mut node {
     return (*n).next;
 }
 pub unsafe fn ret_global_7() -> *mut node {
-    return (*std::cell::LazyCell::force_mut(&mut *&raw mut global_node_0));
+    return *std::cell::LazyCell::force_mut(&mut *&raw mut global_node_0);
 }
 pub unsafe fn address_taken_8(mut n: *mut node) -> *mut node {
-    let mut pp: *mut *mut node = (&mut n as *mut *mut node);
+    let mut pp: *mut *mut node = &mut n as *mut *mut node;
     return if !(*pp).is_null() {
         n
     } else {
@@ -71,23 +71,23 @@ pub unsafe fn ret_struct_param_10(mut p: pair_t) -> pair_t {
     return p;
 }
 pub unsafe fn ret_struct_ref_11(p: LvalueRef<pair_t>) -> pair_t {
-    let p = (p.as_ptr() as *mut pair_t);
-    return (*p);
+    let p = p.as_ptr() as *mut pair_t;
+    return *p;
 }
 pub unsafe fn ret_vec_12(__return: *mut CxxVector<i32>, v: ParameterObject<CxxVector<i32>>) {
-    let v = (v.as_ptr() as *mut CxxVector<i32>);
-    Constructor::construct((__return), ((v).bind_rvalue(),));
+    let v = v.as_ptr() as *mut CxxVector<i32>;
+    Constructor::construct(__return, ((v).bind_rvalue(),));
     return;
 }
 pub unsafe fn ret_vec_local_13(__return: *mut CxxVector<i32>) {
-    object!(v, (CxxVector<i32>), |v| Constructor::construct((v), ()));
-    CxxVector::push_back((&mut v).bind_lvalue(), (1));
-    Constructor::construct((__return), ((&mut v).bind_rvalue(),));
+    object!(v, CxxVector<i32>, |v| Constructor::construct(v, ()));
+    CxxVector::push_back((&mut v).bind_lvalue(), 1);
+    Constructor::construct(__return, ((&mut v).bind_rvalue(),));
     return;
 }
 pub unsafe fn ret_loop_14(mut n: *mut node) -> *mut node {
     'loop_: while !((*n).next).is_null() {
-        if (((*n).value) == (2)) {
+        if ((*n).value) == (2) {
             return n;
         }
         n = (*n).next;
@@ -113,36 +113,33 @@ unsafe fn main_0() -> i32 {
         value: 1,
         next: (&mut b as *mut node),
     };
-    (*std::cell::LazyCell::force_mut(&mut *&raw mut global_node_0)) = (&mut a as *mut node);
-    assert!(((id_1((&mut a as *mut node),)) == (&mut a as *mut node)));
-    assert!(((local_ptr_3((&mut a as *mut node),)) == (&mut b as *mut node)));
-    assert!(((call_once_4(std::ptr::null_mut(), (&mut b as *mut node),)) == (&mut b as *mut node)));
-    assert!(((call_twice_5((&mut c as *mut node),)) == (&mut c as *mut node)));
-    assert!(((next_of_6((&mut b as *mut node),)) == (&mut c as *mut node)));
-    assert!(((ret_global_7()) == (&mut a as *mut node)));
-    assert!(((address_taken_8((&mut a as *mut node),)) == (&mut a as *mut node)));
-    let mut p: pair_t = ret_struct_9(4, (&mut a as *mut node));
-    assert!((((p.a) == (4)) && ((p.n) == (&mut a as *mut node))));
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut global_node_0)) = &mut a as *mut node;
+    assert!((id_1(&mut a as *mut node,)) == (&mut a as *mut node));
+    assert!((local_ptr_3(&mut a as *mut node,)) == (&mut b as *mut node));
+    assert!((call_once_4(std::ptr::null_mut(), &mut b as *mut node,)) == (&mut b as *mut node));
+    assert!((call_twice_5(&mut c as *mut node,)) == (&mut c as *mut node));
+    assert!((next_of_6(&mut b as *mut node,)) == (&mut c as *mut node));
+    assert!((ret_global_7()) == (&mut a as *mut node));
+    assert!((address_taken_8(&mut a as *mut node,)) == (&mut a as *mut node));
+    let mut p: pair_t = ret_struct_9(4, &mut a as *mut node);
+    assert!(((p.a) == (4)) && ((p.n) == (&mut a as *mut node)));
     let mut q: pair_t = ret_struct_param_10(p);
-    assert!((((q.a) == (4)) && ((q.n) == (&mut a as *mut node))));
+    assert!(((q.a) == (4)) && ((q.n) == (&mut a as *mut node)));
     let mut r: pair_t = ret_struct_ref_11(LvalueRef::bind(&mut q));
-    assert!((((r.a) == (4)) && ((r.n) == (&mut a as *mut node))));
+    assert!(((r.a) == (4)) && ((r.n) == (&mut a as *mut node)));
     {
         temporary!(__tmp_1: CxxVector<i32> = ZeroInitialization::zero_init());
         temporary!(__tmp_0: CxxVector<i32> = ZeroInitialization::zero_init());
         assert!(
-            (((*temporary!(
-                __tmp_0,
-                ({
-                    temporary!(__tmp_1, ret_vec_local_13(&raw mut __tmp_1,));
-                    ret_vec_12(&raw mut __tmp_0, ParameterObject::bind(&mut __tmp_1))
-                })
-            ))
+            ((*temporary!(__tmp_0, {
+                temporary!(__tmp_1, ret_vec_local_13(&raw mut __tmp_1,));
+                ret_vec_12(&raw mut __tmp_0, ParameterObject::bind(&mut __tmp_1))
+            }))
             .size())
-                == (1_usize))
+                == (1_usize)
         )
     };
-    assert!(((ret_loop_14((&mut a as *mut node),)) == (&mut b as *mut node)));
+    assert!((ret_loop_14(&mut a as *mut node,)) == (&mut b as *mut node));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {

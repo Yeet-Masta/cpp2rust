@@ -196,18 +196,16 @@ pub fn main() {
 fn main_0() -> i32 {
     let outer: Value<Outer> = Rc::new(RefCell::new(<Outer>::default()));
     {
-        object!(lock, (Outer_Lock), |lock| ({
+        object!(lock, Outer_Lock, |lock| ({
             Outer::lock(LvalueRef::bind(outer.as_pointer()), lock.clone())
         }));
         printf!(b"%d\n", { (*outer.borrow()).count });
     }
     object!(adder, Outer_Adder::constructor_1(3));
     let visitor: Ptr<Outer_Visitor> = field_ptr!(adder.as_pointer(), __base);
-    printf!(
-        b"%d %d\n",
-        { (*outer.borrow()).count },
-        ({ Outer_Visitor::visit_virtual(LvalueRef::bind((visitor).clone()), 4,) })
-    );
+    printf!(b"%d %d\n", { (*outer.borrow()).count }, {
+        Outer_Visitor::visit_virtual(LvalueRef::bind((visitor).clone()), 4)
+    });
     0
 }
 impl Outer_Lock {
@@ -243,13 +241,13 @@ impl Destructible for Outer_Lock {
 impl Outer_Adder {
     pub fn visit(this: LvalueRef<Self>, mut value: i32) -> i32 {
         let this = this.as_pointer();
-        return (value + field!(this, amount).read());
+        return value + field!(this, amount).read();
     }
 }
 impl Outer {
     pub fn lock(this: LvalueRef<Self>, __return: Ptr<Outer_Lock>) {
         let this = this.as_pointer();
-        Outer_Lock::constructor_1(__return.clone(), (field_ptr!(this, count)));
+        Outer_Lock::constructor_1(__return.clone(), field_ptr!(this, count));
         return;
     }
 }

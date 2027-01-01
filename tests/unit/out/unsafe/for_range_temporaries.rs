@@ -8,7 +8,7 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 pub unsafe fn sum_0(l: ParameterObject<CxxInitializerList<i32>>) -> i32 {
-    let l = (l.as_ptr() as *mut CxxInitializerList<i32>);
+    let l = l.as_ptr() as *mut CxxInitializerList<i32>;
     let mut s: i32 = 0;
     {
         let mut __begin1: *const i32 = (*l).begin();
@@ -17,7 +17,7 @@ pub unsafe fn sum_0(l: ParameterObject<CxxInitializerList<i32>>) -> i32 {
             (&mut __begin1).bind_lvalue(),
             (&mut __end1).bind_lvalue_const(),
         ) {
-            let mut x: i32 = (*__begin1);
+            let mut x: i32 = *__begin1;
             s += x;
         }
     }
@@ -25,9 +25,9 @@ pub unsafe fn sum_0(l: ParameterObject<CxxInitializerList<i32>>) -> i32 {
 }
 pub unsafe fn mk_1(__return: *mut CxxVector<i32>) {
     Constructor::construct(
-        (__return),
+        __return,
         (
-            (&mut (CxxInitializerList::new((&mut ([4, 5]) as *const i32), 2)))
+            (&mut (CxxInitializerList::new(&mut ([4, 5]) as *const i32, 2)))
                 .bind_parameter_object(),
         ),
     );
@@ -44,7 +44,7 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_1: [ i32 ; 3] = ZeroInitialization::zero_init());
         temporary!(__tmp_0: CxxInitializerList<i32> = ZeroInitialization::zero_init());
         let __range1: *mut CxxInitializerList<i32> = temporary!(
-            __tmp_0 = CxxInitializerList::new((temporary!(__tmp_1 = [5, 2, 8,]) as *const i32), 3)
+            __tmp_0 = CxxInitializerList::new(temporary!(__tmp_1 = [5, 2, 8,]) as *const i32, 3)
         );
         let mut __begin1: *const i32 = (*__range1).begin();
         let mut __end1: *const i32 = (*__range1).end();
@@ -52,8 +52,8 @@ unsafe fn main_0() -> i32 {
             (&mut __begin1).bind_lvalue(),
             (&mut __end1).bind_lvalue_const(),
         ) {
-            let mut k: i32 = (*__begin1);
-            libc::printf(c"%d ".as_ptr() as *const libc::c_char, (k));
+            let mut k: i32 = *__begin1;
+            libc::printf(c"%d ".as_ptr() as *const libc::c_char, k);
         }
     }
     {
@@ -61,20 +61,20 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_2: CxxInitializerList<Vec<libc::c_char>> = ZeroInitialization::zero_init());
         let __range1: *mut CxxInitializerList<Vec<libc::c_char>> = temporary!(
             __tmp_2 = CxxInitializerList::new(
-                (temporary!(
+                temporary!(
                     __tmp_3 = [
                         std::slice::from_raw_parts(
-                            (c"a".as_ptr()),
+                            c"a".as_ptr(),
                             (0..).take_while(|&i| *(c"a".as_ptr()).add(i) != 0).count() + 1
                         )
                         .to_vec(),
                         std::slice::from_raw_parts(
-                            (c"b".as_ptr()),
+                            c"b".as_ptr(),
                             (0..).take_while(|&i| *(c"b".as_ptr()).add(i) != 0).count() + 1
                         )
                         .to_vec(),
                     ]
-                ) as *const Vec<libc::c_char>),
+                ) as *const Vec<libc::c_char>,
                 2
             )
         );
@@ -85,7 +85,7 @@ unsafe fn main_0() -> i32 {
             (&mut __end1).bind_lvalue_const(),
         ) {
             let s: *const Vec<libc::c_char> = &(*__begin1);
-            libc::printf(c"%s ".as_ptr() as *const libc::c_char, ((*s).as_ptr()));
+            libc::printf(c"%s ".as_ptr() as *const libc::c_char, (*s).as_ptr());
         }
     }
     {
@@ -93,8 +93,7 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_4: CxxInitializerList<*const libc::c_char> = ZeroInitialization::zero_init());
         let __range1: *mut CxxInitializerList<*const libc::c_char> = temporary!(
             __tmp_4 = CxxInitializerList::new(
-                (temporary!(__tmp_5 = [c"x".as_ptr(), c"y".as_ptr(),])
-                    as *const *const libc::c_char),
+                temporary!(__tmp_5 = [c"x".as_ptr(), c"y".as_ptr(),]) as *const *const libc::c_char,
                 2
             )
         );
@@ -104,8 +103,8 @@ unsafe fn main_0() -> i32 {
             (&mut __begin1).bind_lvalue(),
             (&mut __end1).bind_lvalue_const(),
         ) {
-            let mut s: *const libc::c_char = (*__begin1);
-            libc::printf(c"%s ".as_ptr() as *const libc::c_char, (s));
+            let mut s: *const libc::c_char = *__begin1;
+            libc::printf(c"%s ".as_ptr() as *const libc::c_char, s);
         }
     }
     {
@@ -117,14 +116,14 @@ unsafe fn main_0() -> i32 {
             (&mut __begin1).bind_lvalue(),
             (&mut __end1).bind_lvalue_const(),
         ) {
-            let mut x: i32 = (*((Indirection::indirection((&mut __begin1).bind_lvalue_const()))
-                .as_ptr() as *mut i32));
-            libc::printf(c"%d ".as_ptr() as *const libc::c_char, (x));
+            let mut x: i32 = *((Indirection::indirection((&mut __begin1).bind_lvalue_const()))
+                .as_ptr() as *mut i32);
+            libc::printf(c"%d ".as_ptr() as *const libc::c_char, x);
         }
     }
     temporary!(__tmp_7: [ i32 ; 3] = ZeroInitialization::zero_init());
     let mut l: CxxInitializerList<i32> =
-        CxxInitializerList::new((temporary!(__tmp_7 = [1, 2, 3,]) as *const i32), 3);
+        CxxInitializerList::new(temporary!(__tmp_7 = [1, 2, 3,]) as *const i32, 3);
     {
         let mut __begin1: *const i32 = (l).begin();
         let mut __end1: *const i32 = (l).end();
@@ -132,8 +131,8 @@ unsafe fn main_0() -> i32 {
             (&mut __begin1).bind_lvalue(),
             (&mut __end1).bind_lvalue_const(),
         ) {
-            let mut i: i32 = (*__begin1);
-            libc::printf(c"%d ".as_ptr() as *const libc::c_char, (i));
+            let mut i: i32 = *__begin1;
+            libc::printf(c"%d ".as_ptr() as *const libc::c_char, i);
         }
     }
     {
@@ -142,23 +141,23 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_10: CxxInitializerList<i32> = ZeroInitialization::zero_init());
         libc::printf(
             c"%d %d\n".as_ptr() as *const libc::c_char,
-            ({
+            {
                 temporary!(
                     __tmp_8 =
-                        CxxInitializerList::new((temporary!(__tmp_9 = [1, 2,]) as *const i32), 2)
+                        CxxInitializerList::new(temporary!(__tmp_9 = [1, 2,]) as *const i32, 2)
                 );
                 sum_0(ParameterObject::bind(&mut __tmp_8))
-            }),
-            ({
+            },
+            {
                 temporary!(__tmp_10 = l.clone());
                 sum_0(ParameterObject::bind(&mut __tmp_10))
-            }),
+            },
         )
     };
     temporary!(__tmp_12: [ i32 ; 2] = ZeroInitialization::zero_init());
     temporary!(__tmp_11: CxxInitializerList<i32> = ZeroInitialization::zero_init());
     let r: *mut CxxInitializerList<i32> = temporary!(
-        __tmp_11 = CxxInitializerList::new((temporary!(__tmp_12 = [7, 8,]) as *const i32), 2)
+        __tmp_11 = CxxInitializerList::new(temporary!(__tmp_12 = [7, 8,]) as *const i32, 2)
     );
     {
         let mut __begin1: *const i32 = (*r).begin();
@@ -167,13 +166,13 @@ unsafe fn main_0() -> i32 {
             (&mut __begin1).bind_lvalue(),
             (&mut __end1).bind_lvalue_const(),
         ) {
-            let mut i: i32 = (*__begin1);
-            libc::printf(c"%d ".as_ptr() as *const libc::c_char, (i));
+            let mut i: i32 = *__begin1;
+            libc::printf(c"%d ".as_ptr() as *const libc::c_char, i);
         }
     }
     temporary!(__tmp_13: i32 = ZeroInitialization::zero_init());
-    let m: *const i32 = temporary!(__tmp_13 = ((3) + (4)));
-    libc::printf(c"%d\n".as_ptr() as *const libc::c_char, (*m));
+    let m: *const i32 = temporary!(__tmp_13 = (3) + (4));
+    libc::printf(c"%d\n".as_ptr() as *const libc::c_char, *m);
     0
 }
 pub unsafe fn __cpp2rust_init_globals() {}

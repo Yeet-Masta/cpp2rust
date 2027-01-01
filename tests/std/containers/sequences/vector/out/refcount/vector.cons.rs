@@ -28,17 +28,17 @@ impl Default for Foo {
     }
 }
 pub fn test_0() {
-    object!(mut v, (CxxVector<Foo>), |v| CxxVector::construct(
-        (v),
-        ((2_usize),)
+    object!(mut v, CxxVector<Foo>, |v| CxxVector::construct(
+        v,
+        (2_usize,)
     ));
     assert!(
-        ((field!((v).element((0_usize)), v).read() == 0)
-            && (field!((v).element((0_usize)), w).read() == 7))
+        (field!((v).element(0_usize), v).read() == 0)
+            && (field!((v).element(0_usize), w).read() == 7)
     );
     assert!(
-        ((field!((v).element((1_usize)), v).read() == 0)
-            && (field!((v).element((1_usize)), w).read() == 7))
+        (field!((v).element(1_usize), v).read() == 0)
+            && (field!((v).element(1_usize), w).read() == 7)
     );
 }
 pub fn main() {
@@ -46,7 +46,9 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    ({ test_0() });
+    {
+        test_0()
+    };
     return 0;
 }
 impl Constructor<()> for Foo {

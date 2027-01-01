@@ -49,7 +49,7 @@ pub fn exit_from_nested_call_1() {
         (*local_static_2.with(Value::clone).borrow()).tag
     });
     object!(automatic, Tracker::constructor_1(3));
-    libcc2rs::cpp2rust_exit((0));
+    libcc2rs::cpp2rust_exit(0);
 }
 thread_local!(
     static local_static_2: Value<Tracker> = {
@@ -71,7 +71,9 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    ({ exit_from_nested_call_1() });
+    {
+        exit_from_nested_call_1()
+    };
     printf!(b"not reached\n");
     return 0;
 }

@@ -48,10 +48,10 @@ pub fn local_ptr_3(mut n: Ptr<node>) -> Ptr<node> {
     return p;
 }
 pub fn call_once_4(mut n: Ptr<node>, mut m: Ptr<node>) -> Ptr<node> {
-    return ({ pick_2(n, m) });
+    return { pick_2(n, m) };
 }
 pub fn call_twice_5(mut n: Ptr<node>) -> Ptr<node> {
-    return ({ pick_2((n).clone(), (n).clone()) });
+    return { pick_2((n).clone(), (n).clone()) };
 }
 pub fn next_of_6(mut n: Ptr<node>) -> Ptr<node> {
     return field!(n, next).cloned();
@@ -61,7 +61,7 @@ pub fn ret_global_7() -> Ptr<node> {
 }
 pub fn address_taken_8(n: Ptr<node>) -> Ptr<node> {
     let n: Value<Ptr<node>> = Rc::new(RefCell::new(n));
-    let mut pp: Ptr<Ptr<node>> = (n.as_pointer());
+    let mut pp: Ptr<Ptr<node>> = n.as_pointer();
     return if !(pp.read()).is_null() {
         (*n.borrow()).clone()
     } else {
@@ -83,21 +83,18 @@ pub fn ret_struct_ref_11(p: LvalueRef<pair_t>) -> pair_t {
 }
 pub fn ret_vec_12(__return: Ptr<CxxVector<i32>>, v: ParameterObject<CxxVector<i32>>) {
     let v = v.as_pointer();
-    CxxVector::construct((__return.clone()), (((v).clone()).bind_rvalue(),));
+    CxxVector::construct(__return.clone(), (((v).clone()).bind_rvalue(),));
     return;
 }
 pub fn ret_vec_local_13(__return: Ptr<CxxVector<i32>>) {
-    object!(v, (CxxVector<i32>), |v| CxxVector::construct(
-        (v.clone()),
-        ()
-    ));
-    CxxVector::push_back((v.as_pointer()).bind_lvalue(), (1));
-    CxxVector::construct((__return.clone()), ((v.as_pointer()).bind_rvalue(),));
+    object!(v, CxxVector<i32>, |v| CxxVector::construct(v.clone(), ()));
+    CxxVector::push_back((v.as_pointer()).bind_lvalue(), 1);
+    CxxVector::construct(__return.clone(), ((v.as_pointer()).bind_rvalue(),));
     return;
 }
 pub fn ret_loop_14(mut n: Ptr<node>) -> Ptr<node> {
     'loop_: while !(field!(n, next).cloned()).is_null() {
-        if (field!(n, value).read() == 2) {
+        if field!(n, value).read() == 2 {
             return n;
         }
         n = field!(n, next).cloned();
@@ -121,43 +118,38 @@ fn main_0() -> i32 {
         value: 1,
         next: (b.as_pointer()),
     }));
-    global_node_0.with(|rc| *rc.borrow_mut() = (a.as_pointer()));
-    assert!((({ id_1((a.as_pointer()),) }) == (a.as_pointer())));
-    assert!((({ local_ptr_3((a.as_pointer()),) }) == (b.as_pointer())));
-    assert!((({ call_once_4(Ptr::<node>::null(), (b.as_pointer()),) }) == (b.as_pointer())));
-    assert!((({ call_twice_5((c.as_pointer()),) }) == (c.as_pointer())));
-    assert!((({ next_of_6((b.as_pointer()),) }) == (c.as_pointer())));
-    assert!((({ ret_global_7() }) == (a.as_pointer())));
-    assert!((({ address_taken_8((a.as_pointer()),) }) == (a.as_pointer())));
-    let mut p: pair_t = ({ ret_struct_9(4, (a.as_pointer())) });
-    assert!(((p.a == 4) && ({ (p.n).clone() } == { (a.as_pointer()) })));
-    let q: Value<pair_t> = Rc::new(RefCell::new(({ ret_struct_param_10((p).clone()) })));
-    assert!(
-        (({ (*q.borrow()).a } == 4) && ({ { (*q.borrow()).n.clone() } } == { (a.as_pointer()) }))
-    );
-    let mut r: pair_t = ({ ret_struct_ref_11(LvalueRef::bind(q.as_pointer())) });
-    assert!(((r.a == 4) && ({ (r.n).clone() } == { (a.as_pointer()) })));
+    global_node_0.with(|rc| *rc.borrow_mut() = a.as_pointer());
+    assert!(({ id_1(a.as_pointer(),) }) == (a.as_pointer()));
+    assert!(({ local_ptr_3(a.as_pointer(),) }) == (b.as_pointer()));
+    assert!(({ call_once_4(Ptr::<node>::null(), b.as_pointer(),) }) == (b.as_pointer()));
+    assert!(({ call_twice_5(c.as_pointer(),) }) == (c.as_pointer()));
+    assert!(({ next_of_6(b.as_pointer(),) }) == (c.as_pointer()));
+    assert!(({ ret_global_7() }) == (a.as_pointer()));
+    assert!(({ address_taken_8(a.as_pointer(),) }) == (a.as_pointer()));
+    let mut p: pair_t = { ret_struct_9(4, a.as_pointer()) };
+    assert!((p.a == 4) && ({ (p.n).clone() } == { a.as_pointer() }));
+    let q: Value<pair_t> = Rc::new(RefCell::new({ ret_struct_param_10((p).clone()) }));
+    assert!(({ (*q.borrow()).a } == 4) && ({ { (*q.borrow()).n.clone() } } == { a.as_pointer() }));
+    let mut r: pair_t = { ret_struct_ref_11(LvalueRef::bind(q.as_pointer())) };
+    assert!((r.a == 4) && ({ (r.n).clone() } == { a.as_pointer() }));
     {
         temporary!(__tmp_1: Value<CxxVector<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_0: Value<CxxVector<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
-            ((*temporary!(
-                __tmp_0,
-                ({
-                    temporary!(__tmp_1, ({ ret_vec_local_13(__tmp_1.as_pointer(),) }));
-                    ret_vec_12(
-                        __tmp_0.as_pointer(),
-                        ParameterObject::bind(__tmp_1.as_pointer()),
-                    )
-                })
-            )
+            (*temporary!(__tmp_0, {
+                temporary!(__tmp_1, { ret_vec_local_13(__tmp_1.as_pointer(),) });
+                ret_vec_12(
+                    __tmp_0.as_pointer(),
+                    ParameterObject::bind(__tmp_1.as_pointer()),
+                )
+            })
             .upgrade()
             .deref())
             .size()
-                == 1_usize)
+                == 1_usize
         )
     };
-    assert!((({ ret_loop_14((a.as_pointer()),) }) == (b.as_pointer())));
+    assert!(({ ret_loop_14(a.as_pointer(),) }) == (b.as_pointer()));
     return 0;
 }
 pub fn __cpp2rust_init_globals() {

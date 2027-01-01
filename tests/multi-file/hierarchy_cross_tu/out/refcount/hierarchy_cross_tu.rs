@@ -78,15 +78,15 @@ impl Destructible for Shape {
 }
 pub fn area_of_0(shape: LvalueRef<Const<Shape>>) -> i32 {
     let shape = shape.const_cast();
-    return ({ Shape::area_virtual(LvalueRef::bind((shape).clone())) });
+    return { Shape::area_virtual(LvalueRef::bind((shape).clone())) };
 }
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let mut square: Ptr<Shape> = ({ make_square_1(3) });
-    assert!((({ area_of_0(LvalueRef::bind((square).clone()),) }) == 9));
+    let mut square: Ptr<Shape> = { make_square_1(3) };
+    assert!(({ area_of_0(LvalueRef::bind((square).clone()),) }) == 9);
     {
         let __p = (square).clone();
         if !__p.is_null() {
@@ -95,7 +95,7 @@ fn main_0() -> i32 {
             __f(__p);
         }
     };
-    assert!((({ use_circle_2() }) == 12));
+    assert!(({ use_circle_2() }) == 12);
     return 0;
 }
 #[derive(TypeTraits)]
@@ -174,7 +174,7 @@ impl Square {
     }
     pub fn area(this: LvalueRef<Const<Self>>) -> i32 {
         let this = this.const_cast();
-        return (field!(this, side).read() * field!(this, side).read());
+        return field!(this, side).read() * field!(this, side).read();
     }
     pub fn constructor_3(this: Ptr<Self>, _a0: LvalueRef<Const<Square>>) {
         let _a0 = _a0.const_cast();
@@ -266,7 +266,7 @@ impl Circle {
 impl Circle {
     pub fn area(this: LvalueRef<Const<Self>>) -> i32 {
         let this = this.const_cast();
-        return ((3 * field!(this, radius).read()) * field!(this, radius).read());
+        return (3 * field!(this, radius).read()) * field!(this, radius).read();
     }
     pub fn constructor_2(this: Ptr<Self>, _a0: LvalueRef<Const<Circle>>) {
         let _a0 = _a0.const_cast();
@@ -322,7 +322,7 @@ pub fn use_circle_2() -> i32 {
     {
         -1_i32
     } else {
-        ({ Shape::area_virtual(LvalueRef::bind((shape).clone())) })
+        { Shape::area_virtual(LvalueRef::bind((shape).clone())) }
     };
     {
         let __p = (shape).clone();

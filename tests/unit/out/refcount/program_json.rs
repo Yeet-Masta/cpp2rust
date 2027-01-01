@@ -78,16 +78,16 @@ pub fn fail_2(mut ps: Ptr<parser_struct>, fmt: Ptr<i8>, __args: Box<[VaArg]>) ->
     (*ap.borrow_mut()) = __args.decay();
     if !(array_elem!(ps, err, 0).read() != 0) {
         libcc2rs::c_vsnprintf(
-            (array_field_ptr!(ps, err)),
-            (::std::mem::size_of::<[i8; 64]>()),
-            ({ (*fmt.borrow()).clone() }),
-            ({ (*ap.borrow()).clone() }),
+            array_field_ptr!(ps, err),
+            ::std::mem::size_of::<[i8; 64]>(),
+            { (*fmt.borrow()).clone() },
+            { (*ap.borrow()).clone() },
         );
     };
     return Ptr::<json>::null();
 }
 pub fn mk_3(mut t: jtype_enum) -> Ptr<json> {
-    let mut j: Ptr<json> = libcc2rs::c_calloc((1_usize), (40usize)).reinterpret_cast::<json>();
+    let mut j: Ptr<json> = libcc2rs::c_calloc(1_usize, 40usize).reinterpret_cast::<json>();
     if !(!(j).is_null()) {
         std::process::abort();
     }
@@ -95,8 +95,8 @@ pub fn mk_3(mut t: jtype_enum) -> Ptr<json> {
     return j;
 }
 pub fn ws_4(mut p: Ptr<parser_struct>) {
-    'loop_: while ((((field!(p, p).cloned().read()) as i32) != 0)
-        && (libcc2rs::ctype::isspace((((field!(p, p).cloned().read()) as u8) as i32)) != 0))
+    'loop_: while (((field!(p, p).cloned().read()) as i32) != 0)
+        && (libcc2rs::ctype::isspace(((field!(p, p).cloned().read()) as u8) as i32) != 0)
     {
         field!(p, p).with_mut(|__v| __v.postfix_inc());
     }
@@ -106,9 +106,9 @@ pub fn jfree_5(mut j: Ptr<json>) {
         return;
     }
     'switch: {
-        match { (field!(j, type_).read() as u32) } {
+        match { field!(j, type_).read() as u32 } {
             __v if __v == ((jtype_enum_J_STR as i32) as u32) => {
-                libcc2rs::c_free(((anon_0::s(field_ptr!(j, u)).read()).to_any()));
+                libcc2rs::c_free((anon_0::s(field_ptr!(j, u)).read()).to_any());
                 break 'switch;
             }
             __v if __v == ((jtype_enum_J_ARR as i32) as u32)
@@ -116,30 +116,27 @@ pub fn jfree_5(mut j: Ptr<json>) {
             {
                 {
                     let mut i: usize = 0_usize;
-                    'loop_: while ({ i } < { field!(anon_0::c(field_ptr!(j, u)), len).read() }) {
+                    'loop_: while { i } < { field!(anon_0::c(field_ptr!(j, u)), len).read() } {
                         'for_body: {
-                            ({
+                            {
                                 jfree_5(
-                                    (elem!(field!(anon_0::c(field_ptr!(j, u)), items).cloned(), i)
-                                        .read()),
+                                    elem!(field!(anon_0::c(field_ptr!(j, u)), items).cloned(), i)
+                                        .read(),
                                 )
-                            });
+                            };
                             if !(field!(anon_0::c(field_ptr!(j, u)), keys).cloned()).is_null() {
                                 libcc2rs::c_free(
-                                    ((elem!(
-                                        field!(anon_0::c(field_ptr!(j, u)), keys).cloned(),
-                                        i
-                                    )
-                                    .read())
-                                    .to_any()),
+                                    (elem!(field!(anon_0::c(field_ptr!(j, u)), keys).cloned(), i)
+                                        .read())
+                                    .to_any(),
                                 );
                             }
                         }
                         i.postfix_inc();
                     }
                 }
-                libcc2rs::c_free(((field!(anon_0::c(field_ptr!(j, u)), items).cloned()).to_any()));
-                libcc2rs::c_free(((field!(anon_0::c(field_ptr!(j, u)), keys).cloned()).to_any()));
+                libcc2rs::c_free((field!(anon_0::c(field_ptr!(j, u)), items).cloned()).to_any());
+                libcc2rs::c_free((field!(anon_0::c(field_ptr!(j, u)), keys).cloned()).to_any());
                 break 'switch;
             }
             _ => {
@@ -147,31 +144,31 @@ pub fn jfree_5(mut j: Ptr<json>) {
             }
         }
     };
-    libcc2rs::c_free(((j).to_any()));
+    libcc2rs::c_free((j).to_any());
 }
 pub fn push_6(mut c: Ptr<json>, mut k: Ptr<i8>, mut v: Ptr<json>) {
-    if ({ field!(anon_0::c(field_ptr!(c, u)), len).read() } == {
+    if { field!(anon_0::c(field_ptr!(c, u)), len).read() } == {
         field!(anon_0::c(field_ptr!(c, u)), cap).read()
-    }) {
+    } {
         field!(anon_0::c(field_ptr!(c, u)), cap).write(
-            if (field!(anon_0::c(field_ptr!(c, u)), cap).read() != 0) {
+            if field!(anon_0::c(field_ptr!(c, u)), cap).read() != 0 {
                 (field!(anon_0::c(field_ptr!(c, u)), cap).read()).wrapping_mul(2_usize)
             } else {
                 2_usize
             },
         );
         let __rhs = libcc2rs::c_realloc(
-            ((field!(anon_0::c(field_ptr!(c, u)), items).cloned()).to_any()),
-            ((field!(anon_0::c(field_ptr!(c, u)), cap).read() as u64).wrapping_mul((8usize as u64))
-                as usize),
+            (field!(anon_0::c(field_ptr!(c, u)), items).cloned()).to_any(),
+            (field!(anon_0::c(field_ptr!(c, u)), cap).read() as u64).wrapping_mul(8usize as u64)
+                as usize,
         )
         .reinterpret_cast::<Ptr<json>>();
         field!(anon_0::c(field_ptr!(c, u)), items).write(__rhs);
-        if ((field!(c, type_).read() as u32) == ((jtype_enum_J_OBJ as i32) as u32)) {
+        if (field!(c, type_).read() as u32) == ((jtype_enum_J_OBJ as i32) as u32) {
             let __rhs = libcc2rs::c_realloc(
-                ((field!(anon_0::c(field_ptr!(c, u)), keys).cloned()).to_any()),
-                ((field!(anon_0::c(field_ptr!(c, u)), cap).read() as u64)
-                    .wrapping_mul((8usize as u64)) as usize),
+                (field!(anon_0::c(field_ptr!(c, u)), keys).cloned()).to_any(),
+                (field!(anon_0::c(field_ptr!(c, u)), cap).read() as u64).wrapping_mul(8usize as u64)
+                    as usize,
             )
             .reinterpret_cast::<Ptr<i8>>();
             field!(anon_0::c(field_ptr!(c, u)), keys).write(__rhs);
@@ -191,47 +188,47 @@ pub fn push_6(mut c: Ptr<json>, mut k: Ptr<i8>, mut v: Ptr<json>) {
     .write((v).clone());
 }
 pub fn str_7(mut p: Ptr<parser_struct>) -> Ptr<i8> {
-    if (((field!(p, p).cloned().read()) as i32) != ('\"' as i32)) {
-        ({
+    if ((field!(p, p).cloned().read()) as i32) != ('\"' as i32) {
+        {
             fail_2(
                 (p).clone(),
                 Ptr::<i8>::from_string_literal(b"expected string near \'%.5s\'"),
                 Box::new([(field!(p, p).cloned()).into()]),
             )
-        });
+        };
         return Ptr::<i8>::null();
     }
     let mut s: Ptr<i8> = field!(p, p).with_mut(|__v| __v.prefix_inc().clone());
     let mut n: usize = 0_usize;
-    'loop_: while ((((field!(p, p).cloned().read()) as i32) != 0)
-        && (((field!(p, p).cloned().read()) as i32) != ('\"' as i32)))
+    'loop_: while (((field!(p, p).cloned().read()) as i32) != 0)
+        && (((field!(p, p).cloned().read()) as i32) != ('\"' as i32))
     {
-        if (((field!(p, p).cloned().read()) as i32) == ('\\' as i32)) {
+        if ((field!(p, p).cloned().read()) as i32) == ('\\' as i32) {
             field!(p, p).with_mut(|__v| __v.postfix_inc());
         }
         field!(p, p).with_mut(|__v| __v.postfix_inc());
         n.postfix_inc();
     }
-    let mut out: Ptr<i8> = libcc2rs::c_malloc(((n).wrapping_add(1_usize))).reinterpret_cast::<i8>();
+    let mut out: Ptr<i8> = libcc2rs::c_malloc((n).wrapping_add(1_usize)).reinterpret_cast::<i8>();
     let mut w: Ptr<i8> = (out).clone();
-    'loop_: while ({ (s).clone() } < { field!(p, p).cloned() }) {
+    'loop_: while { (s).clone() } < { field!(p, p).cloned() } {
         'for_body: {
-            if (((s.read()) as i32) == ('\\' as i32)) {
-                switch!(match (((*s.prefix_inc()).read()) as i32) {
+            if ((s.read()) as i32) == ('\\' as i32) {
+                switch!(match ((*s.prefix_inc()).read()) as i32 {
                     __v if __v == ('n' as i32) => {
-                        w.postfix_inc().write((('\n' as i32) as i8));
+                        w.postfix_inc().write(('\n' as i32) as i8);
                         break;
                     }
                     __v if __v == ('t' as i32) => {
-                        w.postfix_inc().write((('\t' as i32) as i8));
+                        w.postfix_inc().write(('\t' as i32) as i8);
                         break;
                     }
                     _ => {
-                        w.postfix_inc().write((s.read()));
+                        w.postfix_inc().write(s.read());
                     }
                 });
             } else {
-                w.postfix_inc().write((s.read()));
+                w.postfix_inc().write(s.read());
             }
         }
         s.postfix_inc();
@@ -245,77 +242,85 @@ pub fn value_8(mut p: Ptr<parser_struct>) -> Ptr<json> {
     let c: Value<i8> = Rc::new(RefCell::new(0_i8));
     goto_block!({
         '__entry: {
-            ({ ws_4((p).clone()) });
-            if (field!(p, depth).with_mut(|__v| __v.prefix_inc().clone()) > 16) {
-                return ({ fail_2(p, Ptr::<i8>::from_string_literal(b"too deep"), Box::new([])) });
+            {
+                ws_4((p).clone())
+            };
+            if field!(p, depth).with_mut(|__v| __v.prefix_inc().clone()) > 16 {
+                return { fail_2(p, Ptr::<i8>::from_string_literal(b"too deep"), Box::new([])) };
             }
             *j.borrow_mut() = Ptr::<json>::null();
-            *c.borrow_mut() = (field!(p, p).cloned().read());
-            if (((*c.borrow()) as i32) == ('\"' as i32)) {
-                let mut s: Ptr<i8> = ({ str_7((p).clone()) });
+            *c.borrow_mut() = field!(p, p).cloned().read();
+            if ((*c.borrow()) as i32) == ('\"' as i32) {
+                let mut s: Ptr<i8> = { str_7((p).clone()) };
                 if !(s).is_null() {
-                    let __rhs = ({ mk_3(jtype_enum_J_STR) });
+                    let __rhs = { mk_3(jtype_enum_J_STR) };
                     (*j.borrow_mut()) = __rhs;
-                    anon_0::s(field_ptr!((*j.borrow()), u)).write((s).clone());
+                    anon_0::s(field_ptr!(*j.borrow(), u)).write((s).clone());
                 }
-            } else if ((((*c.borrow()) as i32) == ('[' as i32))
-                || (((*c.borrow()) as i32) == ('{' as i32)))
+            } else if (((*c.borrow()) as i32) == ('[' as i32))
+                || (((*c.borrow()) as i32) == ('{' as i32))
             {
-                let mut close: i8 = (if (((*c.borrow()) as i32) == ('[' as i32)) {
-                    (']' as i32)
+                let mut close: i8 = if ((*c.borrow()) as i32) == ('[' as i32) {
+                    ']' as i32
                 } else {
-                    ('}' as i32)
-                } as i8);
-                let __rhs = ({
+                    '}' as i32
+                } as i8;
+                let __rhs = {
                     mk_3(
-                        ((if (((*c.borrow()) as i32) == ('[' as i32)) {
-                            (jtype_enum_J_ARR as i32)
+                        (if ((*c.borrow()) as i32) == ('[' as i32) {
+                            jtype_enum_J_ARR as i32
                         } else {
-                            (jtype_enum_J_OBJ as i32)
-                        }) as jtype_enum),
+                            jtype_enum_J_OBJ as i32
+                        }) as jtype_enum,
                     )
-                });
+                };
                 (*j.borrow_mut()) = __rhs;
                 field!(p, p).with_mut(|__v| __v.postfix_inc());
-                ({ ws_4((p).clone()) });
-                if ({ ((field!(p, p).cloned().read()) as i32) } == { (close as i32) }) {
+                {
+                    ws_4((p).clone())
+                };
+                if { (field!(p, p).cloned().read()) as i32 } == { close as i32 } {
                     field!(p, p).with_mut(|__v| __v.postfix_inc());
                 } else {
                     'loop_: while true {
                         let mut k: Ptr<i8> = Ptr::<i8>::null();
-                        ({ ws_4((p).clone()) });
-                        if ((close as i32) == ('}' as i32)) {
-                            k = ({ str_7((p).clone()) });
+                        {
+                            ws_4((p).clone())
+                        };
+                        if (close as i32) == ('}' as i32) {
+                            k = { str_7((p).clone()) };
                             if !(!(k).is_null()) {
                                 goto!('bad);
                             }
                             ({ ws_4((p).clone()) });
-                            if (((field!(p, p).with_mut(|__v| __v.postfix_inc()).read()) as i32)
-                                != (':' as i32))
+                            if ((field!(p, p).with_mut(|__v| __v.postfix_inc()).read()) as i32)
+                                != (':' as i32)
                             {
-                                libcc2rs::c_free(((k).to_any()));
-                                ({
+                                libcc2rs::c_free((k).to_any());
+                                {
                                     fail_2(
                                         (p).clone(),
                                         Ptr::<i8>::from_string_literal(b"expected \':\'"),
                                         Box::new([]),
                                     )
-                                });
+                                };
                                 goto!('bad);
                             }
                         }
-                        let mut v: Ptr<json> = ({ value_8((p).clone()) });
+                        let mut v: Ptr<json> = { value_8((p).clone()) };
                         if !(!(v).is_null()) {
-                            libcc2rs::c_free(((k).to_any()));
+                            libcc2rs::c_free((k).to_any());
                             goto!('bad);
                         }
                         ({ push_6({ (*j.borrow()).clone() }, (k).clone(), (v).clone()) });
-                        ({ ws_4((p).clone()) });
-                        if (((field!(p, p).cloned().read()) as i32) == (',' as i32)) {
+                        {
+                            ws_4((p).clone())
+                        };
+                        if ((field!(p, p).cloned().read()) as i32) == (',' as i32) {
                             field!(p, p).with_mut(|__v| __v.postfix_inc());
                             continue 'loop_;
                         }
-                        if ({ ((field!(p, p).cloned().read()) as i32) } == { (close as i32) }) {
+                        if { (field!(p, p).cloned().read()) as i32 } == { close as i32 } {
                             field!(p, p).with_mut(|__v| __v.postfix_inc());
                             break;
                         }
@@ -329,13 +334,11 @@ pub fn value_8(mut p: Ptr<parser_struct>) -> Ptr<json> {
                         goto!('bad);
                     }
                 }
-            } else if ((!({
-                let mut __it1 = (field!(p, p).cloned())
-                    .to_c_string_iterator()
-                    .take((4_usize));
+            } else if (!({
+                let mut __it1 = (field!(p, p).cloned()).to_c_string_iterator().take(4_usize);
                 let mut __it2 = (Ptr::<i8>::from_string_literal(b"true"))
                     .to_c_string_iterator()
-                    .take((4_usize));
+                    .take(4_usize);
                 loop {
                     let __c1 = __it1.next();
                     let __c2 = __it2.next();
@@ -348,12 +351,10 @@ pub fn value_8(mut p: Ptr<parser_struct>) -> Ptr<json> {
                 }
             } != 0))
                 || (!({
-                    let mut __it1 = (field!(p, p).cloned())
-                        .to_c_string_iterator()
-                        .take((4_usize));
+                    let mut __it1 = (field!(p, p).cloned()).to_c_string_iterator().take(4_usize);
                     let mut __it2 = (Ptr::<i8>::from_string_literal(b"null"))
                         .to_c_string_iterator()
-                        .take((4_usize));
+                        .take(4_usize);
                     loop {
                         let __c1 = __it1.next();
                         let __c2 = __it2.next();
@@ -365,31 +366,29 @@ pub fn value_8(mut p: Ptr<parser_struct>) -> Ptr<json> {
                             break 0;
                         }
                     }
-                } != 0)))
+                } != 0))
             {
-                let __rhs = ({
+                let __rhs = {
                     mk_3(
-                        ((if (((*c.borrow()) as i32) == ('t' as i32)) {
-                            (jtype_enum_J_BOOL as i32)
+                        (if ((*c.borrow()) as i32) == ('t' as i32) {
+                            jtype_enum_J_BOOL as i32
                         } else {
-                            (jtype_enum_J_NULL as i32)
-                        }) as jtype_enum),
+                            jtype_enum_J_NULL as i32
+                        }) as jtype_enum,
                     )
-                });
+                };
                 (*j.borrow_mut()) = __rhs;
-                anon_0::b(field_ptr!((*j.borrow()), u))
-                    .write({ (((*c.borrow()) as i32) == ('t' as i32)) });
+                anon_0::b(field_ptr!(*j.borrow(), u))
+                    .write({ ((*c.borrow()) as i32) == ('t' as i32) });
                 {
                     let _ptr = field!(p, p);
                     _ptr.write(_ptr.read() + 4)
                 };
             } else if !({
-                let mut __it1 = (field!(p, p).cloned())
-                    .to_c_string_iterator()
-                    .take((5_usize));
+                let mut __it1 = (field!(p, p).cloned()).to_c_string_iterator().take(5_usize);
                 let mut __it2 = (Ptr::<i8>::from_string_literal(b"false"))
                     .to_c_string_iterator()
-                    .take((5_usize));
+                    .take(5_usize);
                 loop {
                     let __c1 = __it1.next();
                     let __c2 = __it2.next();
@@ -402,7 +401,7 @@ pub fn value_8(mut p: Ptr<parser_struct>) -> Ptr<json> {
                 }
             } != 0)
             {
-                let __rhs = ({ mk_3(jtype_enum_J_BOOL) });
+                let __rhs = { mk_3(jtype_enum_J_BOOL) };
                 (*j.borrow_mut()) = __rhs;
                 {
                     let _ptr = field!(p, p);
@@ -410,9 +409,9 @@ pub fn value_8(mut p: Ptr<parser_struct>) -> Ptr<json> {
                 };
             } else {
                 let end: Value<Ptr<i8>> = Rc::new(RefCell::new(Ptr::<i8>::null()));
-                let mut d: f64 = libcc2rs::c_strtod((field!(p, p).cloned()), (end.as_pointer()));
-                if ({ (*end.borrow()).clone() } == { field!(p, p).cloned() }) {
-                    return ({
+                let mut d: f64 = libcc2rs::c_strtod(field!(p, p).cloned(), end.as_pointer());
+                if { (*end.borrow()).clone() } == { field!(p, p).cloned() } {
+                    return {
                         fail_2(
                             p,
                             Ptr::<i8>::from_string_literal(b"unexpected \'%c\' (%d)"),
@@ -421,18 +420,20 @@ pub fn value_8(mut p: Ptr<parser_struct>) -> Ptr<json> {
                                 ((*c.borrow()) as i32).into(),
                             ]),
                         )
-                    });
+                    };
                 }
-                let __rhs = ({ mk_3(jtype_enum_J_NUM) });
+                let __rhs = { mk_3(jtype_enum_J_NUM) };
                 (*j.borrow_mut()) = __rhs;
-                anon_0::n(field_ptr!((*j.borrow()), u)).write(d);
+                anon_0::n(field_ptr!(*j.borrow(), u)).write(d);
                 field!(p, p).write({ (*end.borrow()).clone() });
             }
             field!(p, depth).with_mut(|__v| __v.postfix_dec());
             return (*j.borrow()).clone();
         }
         'bad: {
-            ({ jfree_5({ (*j.borrow()).clone() }) });
+            {
+                jfree_5({ (*j.borrow()).clone() })
+            };
             return Ptr::<json>::null();
         }
     });
@@ -440,7 +441,7 @@ pub fn value_8(mut p: Ptr<parser_struct>) -> Ptr<json> {
 }
 pub fn out_9(mut buf: Ptr<i8>, mut n: usize, mut j: Ptr<json>) -> i32 {
     let mut w: i32 = 0;
-    switch!(match (field!(j, type_).read() as u32) {
+    switch!(match field!(j, type_).read() as u32 {
         __v if __v == ((jtype_enum_J_NULL as i32) as u32) => {
             w += {
                 let mut __tmp_0 = {
@@ -452,7 +453,7 @@ pub fn out_9(mut buf: Ptr<i8>, mut n: usize, mut j: Ptr<json>) -> i32 {
                 };
                 let mut __tmp_1 = {
                     if !(buf).is_null() {
-                        (n).wrapping_sub((w as usize))
+                        (n).wrapping_sub(w as usize)
                     } else {
                         0_usize
                     }
@@ -462,7 +463,7 @@ pub fn out_9(mut buf: Ptr<i8>, mut n: usize, mut j: Ptr<json>) -> i32 {
                 if (__tmp_1) > 0 {
                     let __n = ::std::cmp::min(__b.len(), (__tmp_1) - 1);
                     (__tmp_0).write_c_bytes(&__b[..__n]);
-                    elem!((__tmp_0), __n).write(0);
+                    elem!(__tmp_0, __n).write(0);
                 }
                 __b.len() as i32
             };
@@ -479,7 +480,7 @@ pub fn out_9(mut buf: Ptr<i8>, mut n: usize, mut j: Ptr<json>) -> i32 {
                 };
                 let mut __tmp_3 = {
                     if !(buf).is_null() {
-                        (n).wrapping_sub((w as usize))
+                        (n).wrapping_sub(w as usize)
                     } else {
                         0_usize
                     }
@@ -487,8 +488,8 @@ pub fn out_9(mut buf: Ptr<i8>, mut n: usize, mut j: Ptr<json>) -> i32 {
                 let __b = (Ptr::<i8>::from_string_literal(b"%s")).with_c_bytes(|__fmt| {
                     libcc2rs::format_c(
                         __fmt,
-                        &Box::<[VaArg]>::from([(if (((anon_0::b(field_ptr!(j, u)).read()) as i32)
-                            != 0)
+                        &Box::<[VaArg]>::from([(if ((anon_0::b(field_ptr!(j, u)).read()) as i32)
+                            != 0
                         {
                             Ptr::<i8>::from_string_literal(b"true")
                         } else {
@@ -500,7 +501,7 @@ pub fn out_9(mut buf: Ptr<i8>, mut n: usize, mut j: Ptr<json>) -> i32 {
                 if (__tmp_3) > 0 {
                     let __n = ::std::cmp::min(__b.len(), (__tmp_3) - 1);
                     (__tmp_2).write_c_bytes(&__b[..__n]);
-                    elem!((__tmp_2), __n).write(0);
+                    elem!(__tmp_2, __n).write(0);
                 }
                 __b.len() as i32
             };
@@ -517,7 +518,7 @@ pub fn out_9(mut buf: Ptr<i8>, mut n: usize, mut j: Ptr<json>) -> i32 {
                 };
                 let mut __tmp_5 = {
                     if !(buf).is_null() {
-                        (n).wrapping_sub((w as usize))
+                        (n).wrapping_sub(w as usize)
                     } else {
                         0_usize
                     }
@@ -531,7 +532,7 @@ pub fn out_9(mut buf: Ptr<i8>, mut n: usize, mut j: Ptr<json>) -> i32 {
                 if (__tmp_5) > 0 {
                     let __n = ::std::cmp::min(__b.len(), (__tmp_5) - 1);
                     (__tmp_4).write_c_bytes(&__b[..__n]);
-                    elem!((__tmp_4), __n).write(0);
+                    elem!(__tmp_4, __n).write(0);
                 }
                 __b.len() as i32
             };
@@ -548,7 +549,7 @@ pub fn out_9(mut buf: Ptr<i8>, mut n: usize, mut j: Ptr<json>) -> i32 {
                 };
                 let mut __tmp_7 = {
                     if !(buf).is_null() {
-                        (n).wrapping_sub((w as usize))
+                        (n).wrapping_sub(w as usize)
                     } else {
                         0_usize
                     }
@@ -562,7 +563,7 @@ pub fn out_9(mut buf: Ptr<i8>, mut n: usize, mut j: Ptr<json>) -> i32 {
                 if (__tmp_7) > 0 {
                     let __n = ::std::cmp::min(__b.len(), (__tmp_7) - 1);
                     (__tmp_6).write_c_bytes(&__b[..__n]);
-                    elem!((__tmp_6), __n).write(0);
+                    elem!(__tmp_6, __n).write(0);
                 }
                 __b.len() as i32
             };
@@ -579,7 +580,7 @@ pub fn out_9(mut buf: Ptr<i8>, mut n: usize, mut j: Ptr<json>) -> i32 {
                 };
                 let mut __tmp_9 = {
                     if !(buf).is_null() {
-                        (n).wrapping_sub((w as usize))
+                        (n).wrapping_sub(w as usize)
                     } else {
                         0_usize
                     }
@@ -587,12 +588,12 @@ pub fn out_9(mut buf: Ptr<i8>, mut n: usize, mut j: Ptr<json>) -> i32 {
                 let __b = (Ptr::<i8>::from_string_literal(b"%c")).with_c_bytes(|__fmt| {
                     libcc2rs::format_c(
                         __fmt,
-                        &Box::<[VaArg]>::from([(if ((field!(j, type_).read() as u32)
-                            == ((jtype_enum_J_ARR as i32) as u32))
+                        &Box::<[VaArg]>::from([(if (field!(j, type_).read() as u32)
+                            == ((jtype_enum_J_ARR as i32) as u32)
                         {
-                            ('[' as i32)
+                            '[' as i32
                         } else {
-                            ('{' as i32)
+                            '{' as i32
                         })
                         .into()]),
                     )
@@ -600,15 +601,15 @@ pub fn out_9(mut buf: Ptr<i8>, mut n: usize, mut j: Ptr<json>) -> i32 {
                 if (__tmp_9) > 0 {
                     let __n = ::std::cmp::min(__b.len(), (__tmp_9) - 1);
                     (__tmp_8).write_c_bytes(&__b[..__n]);
-                    elem!((__tmp_8), __n).write(0);
+                    elem!(__tmp_8, __n).write(0);
                 }
                 __b.len() as i32
             };
             {
                 let mut i: usize = 0_usize;
-                'loop_: while ({ i } < { field!(anon_0::c(field_ptr!(j, u)), len).read() }) {
+                'loop_: while { i } < { field!(anon_0::c(field_ptr!(j, u)), len).read() } {
                     'for_body: {
-                        if (i != 0) {
+                        if i != 0 {
                             w += {
                                 let mut __tmp_10 = {
                                     if !(buf).is_null() {
@@ -619,7 +620,7 @@ pub fn out_9(mut buf: Ptr<i8>, mut n: usize, mut j: Ptr<json>) -> i32 {
                                 };
                                 let mut __tmp_11 = {
                                     if !(buf).is_null() {
-                                        (n).wrapping_sub((w as usize))
+                                        (n).wrapping_sub(w as usize)
                                     } else {
                                         0_usize
                                     }
@@ -631,13 +632,12 @@ pub fn out_9(mut buf: Ptr<i8>, mut n: usize, mut j: Ptr<json>) -> i32 {
                                 if (__tmp_11) > 0 {
                                     let __n = ::std::cmp::min(__b.len(), (__tmp_11) - 1);
                                     (__tmp_10).write_c_bytes(&__b[..__n]);
-                                    elem!((__tmp_10), __n).write(0);
+                                    elem!(__tmp_10, __n).write(0);
                                 }
                                 __b.len() as i32
                             };
                         }
-                        if ((field!(j, type_).read() as u32) == ((jtype_enum_J_OBJ as i32) as u32))
-                        {
+                        if (field!(j, type_).read() as u32) == ((jtype_enum_J_OBJ as i32) as u32) {
                             w += {
                                 let mut __tmp_12 = {
                                     if !(buf).is_null() {
@@ -648,7 +648,7 @@ pub fn out_9(mut buf: Ptr<i8>, mut n: usize, mut j: Ptr<json>) -> i32 {
                                 };
                                 let mut __tmp_13 = {
                                     if !(buf).is_null() {
-                                        (n).wrapping_sub((w as usize))
+                                        (n).wrapping_sub(w as usize)
                                     } else {
                                         0_usize
                                     }
@@ -668,12 +668,12 @@ pub fn out_9(mut buf: Ptr<i8>, mut n: usize, mut j: Ptr<json>) -> i32 {
                                 if (__tmp_13) > 0 {
                                     let __n = ::std::cmp::min(__b.len(), (__tmp_13) - 1);
                                     (__tmp_12).write_c_bytes(&__b[..__n]);
-                                    elem!((__tmp_12), __n).write(0);
+                                    elem!(__tmp_12, __n).write(0);
                                 }
                                 __b.len() as i32
                             };
                         }
-                        w += ({
+                        w += {
                             out_9(
                                 if !(buf).is_null() {
                                     buf.offset((w) as isize)
@@ -681,14 +681,14 @@ pub fn out_9(mut buf: Ptr<i8>, mut n: usize, mut j: Ptr<json>) -> i32 {
                                     Ptr::<i8>::null()
                                 },
                                 if !(buf).is_null() {
-                                    (n).wrapping_sub((w as usize))
+                                    (n).wrapping_sub(w as usize)
                                 } else {
                                     0_usize
                                 },
-                                (elem!(field!(anon_0::c(field_ptr!(j, u)), items).cloned(), i)
-                                    .read()),
+                                elem!(field!(anon_0::c(field_ptr!(j, u)), items).cloned(), i)
+                                    .read(),
                             )
-                        });
+                        };
                     }
                     i.postfix_inc();
                 }
@@ -703,7 +703,7 @@ pub fn out_9(mut buf: Ptr<i8>, mut n: usize, mut j: Ptr<json>) -> i32 {
                 };
                 let mut __tmp_15 = {
                     if !(buf).is_null() {
-                        (n).wrapping_sub((w as usize))
+                        (n).wrapping_sub(w as usize)
                     } else {
                         0_usize
                     }
@@ -711,12 +711,12 @@ pub fn out_9(mut buf: Ptr<i8>, mut n: usize, mut j: Ptr<json>) -> i32 {
                 let __b = (Ptr::<i8>::from_string_literal(b"%c")).with_c_bytes(|__fmt| {
                     libcc2rs::format_c(
                         __fmt,
-                        &Box::<[VaArg]>::from([(if ((field!(j, type_).read() as u32)
-                            == ((jtype_enum_J_ARR as i32) as u32))
+                        &Box::<[VaArg]>::from([(if (field!(j, type_).read() as u32)
+                            == ((jtype_enum_J_ARR as i32) as u32)
                         {
-                            (']' as i32)
+                            ']' as i32
                         } else {
-                            ('}' as i32)
+                            '}' as i32
                         })
                         .into()]),
                     )
@@ -724,7 +724,7 @@ pub fn out_9(mut buf: Ptr<i8>, mut n: usize, mut j: Ptr<json>) -> i32 {
                 if (__tmp_15) > 0 {
                     let __n = ::std::cmp::min(__b.len(), (__tmp_15) - 1);
                     (__tmp_14).write_c_bytes(&__b[..__n]);
-                    elem!((__tmp_14), __n).write(0);
+                    elem!(__tmp_14, __n).write(0);
                 }
                 __b.len() as i32
             };
@@ -735,10 +735,10 @@ pub fn out_9(mut buf: Ptr<i8>, mut n: usize, mut j: Ptr<json>) -> i32 {
 pub fn cmp_10(mut a: AnyPtr, mut b: AnyPtr) -> i32 {
     let mut x: Ptr<Ptr<json>> = a.reinterpret_cast::<Ptr<json>>();
     let mut y: Ptr<Ptr<json>> = b.reinterpret_cast::<Ptr<json>>();
-    let mut d: f64 = ({ (anon_0::n(field_ptr!((x.read()), u)).read()) } - {
-        (anon_0::n(field_ptr!((y.read()), u)).read())
-    });
-    return (((d > 0_f64) as i32) - ((d < 0_f64) as i32));
+    let mut d: f64 = { anon_0::n(field_ptr!(x.read(), u)).read() } - {
+        anon_0::n(field_ptr!(y.read(), u)).read()
+    };
+    return ((d > 0_f64) as i32) - ((d < 0_f64) as i32);
 }
 pub fn main() {
     __cpp2rust_init_globals();
@@ -758,53 +758,56 @@ fn main_0() -> i32 {
     ])));
     {
         let mut i: usize = 0_usize;
-        'loop_: while (i < (56usize as usize).wrapping_div((8usize as usize))) {
+        'loop_: while i < (56usize as usize).wrapping_div(8usize as usize) {
             'for_body: {
                 let p: Value<parser_struct> = Rc::new(RefCell::new(parser_struct {
                     p: ((*tests.borrow())[(i) as usize]).clone(),
                     err: Box::<[_]>::from([0; 64]),
                     depth: 0_i32,
                 }));
-                let mut j: Ptr<json> = ({ value_8((p.as_pointer())) });
+                let mut j: Ptr<json> = { value_8(p.as_pointer()) };
                 if !(!(j).is_null()) {
                     printf!(b"error: %s\n", array_field_ptr!(p.as_pointer(), err));
                     break 'for_body;
                 }
-                if ((field!(j, type_).read() as u32) == ((jtype_enum_J_OBJ as i32) as u32)) {
+                if (field!(j, type_).read() as u32) == ((jtype_enum_J_OBJ as i32) as u32) {
                     {
-                        let __compare = (FnPtr::<fn(AnyPtr, AnyPtr) -> i32>::new(cmp_10));
+                        let __compare = FnPtr::<fn(AnyPtr, AnyPtr) -> i32>::new(cmp_10);
                         libcc2rs::c_sort(
-                            ((field!(
+                            (field!(
                                 anon_0::c(field_ptr!(
-                                    (elem!(field!(anon_0::c(field_ptr!(j, u)), items).cloned(), 0)
-                                        .read()),
+                                    elem!(field!(anon_0::c(field_ptr!(j, u)), items).cloned(), 0)
+                                        .read(),
                                     u
                                 )),
                                 items
                             )
                             .cloned())
-                            .to_any()),
-                            (field!(
+                            .to_any(),
+                            field!(
                                 anon_0::c(field_ptr!(
-                                    (elem!(field!(anon_0::c(field_ptr!(j, u)), items).cloned(), 0)
-                                        .read()),
+                                    elem!(field!(anon_0::c(field_ptr!(j, u)), items).cloned(), 0)
+                                        .read(),
                                     u
                                 )),
                                 len
                             )
-                            .read()),
-                            (8usize),
+                            .read(),
+                            8usize,
                             |__a, __b| __compare.call(__a, __b),
                         )
                     };
                 }
-                let mut n: i32 = ({ out_9(Ptr::<i8>::null(), 0_usize, (j).clone()) });
-                let mut b: Ptr<i8> =
-                    libcc2rs::c_malloc(((n + 1) as usize)).reinterpret_cast::<i8>();
-                ({ out_9((b).clone(), ((n + 1) as usize), (j).clone()) });
+                let mut n: i32 = { out_9(Ptr::<i8>::null(), 0_usize, (j).clone()) };
+                let mut b: Ptr<i8> = libcc2rs::c_malloc((n + 1) as usize).reinterpret_cast::<i8>();
+                {
+                    out_9((b).clone(), (n + 1) as usize, (j).clone())
+                };
                 printf!(b"%d %s\n", n, (b).clone());
-                libcc2rs::c_free(((b).to_any()));
-                ({ jfree_5((j).clone()) });
+                libcc2rs::c_free((b).to_any());
+                {
+                    jfree_5((j).clone())
+                };
             }
             i.postfix_inc();
         }

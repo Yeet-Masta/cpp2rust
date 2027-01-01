@@ -17,32 +17,32 @@ pub struct T {
 impl T {
     pub unsafe fn constructor_1(this: *mut Self, mut n: *const libc::c_char) {
         (&raw mut (*this).n).write(n);
-        libc::printf(c"+%s ".as_ptr() as *const libc::c_char, (n));
+        libc::printf(c"+%s ".as_ptr() as *const libc::c_char, n);
     }
     pub unsafe fn constructor_2(this: *mut Self, o: LvalueRef<Const<T>>) {
-        let o = (o.as_ptr() as *const T);
+        let o = o.as_ptr() as *const T;
         (&raw mut (*this).n).write((*o).n);
-        libc::printf(c"c%s ".as_ptr() as *const libc::c_char, ((*this).n));
+        libc::printf(c"c%s ".as_ptr() as *const libc::c_char, (*this).n);
     }
     pub unsafe fn constructor_3(this: *mut Self, o: RvalueRef<T>) {
-        let o = (o.as_ptr() as *mut T);
+        let o = o.as_ptr() as *mut T;
         (&raw mut (*this).n).write((*o).n);
-        libc::printf(c"m%s ".as_ptr() as *const libc::c_char, ((*this).n));
+        libc::printf(c"m%s ".as_ptr() as *const libc::c_char, (*this).n);
     }
 }
 impl CopyAssignable for T {
     unsafe fn copy_assign(this: LvalueRef<Self>, o: LvalueRef<Const<T>>) -> LvalueRef<T> {
-        let this = (this.as_ptr() as *mut T);
-        let o = (o.as_ptr() as *const T);
-        libc::printf(c"=%s ".as_ptr() as *const libc::c_char, ((*o).n));
+        let this = this.as_ptr() as *mut T;
+        let o = o.as_ptr() as *const T;
+        libc::printf(c"=%s ".as_ptr() as *const libc::c_char, (*o).n);
         (*this).n = (*o).n;
         return LvalueRef::bind(&mut (*this));
     }
 }
 impl Destructible for T {
     unsafe fn destroy(this: LvalueRef<Self>) {
-        let this = (this.as_ptr() as *mut T);
-        libc::printf(c"-%s ".as_ptr() as *const libc::c_char, ((*this).n));
+        let this = this.as_ptr() as *mut T;
+        libc::printf(c"-%s ".as_ptr() as *const libc::c_char, (*this).n);
     }
 }
 #[repr(C)]
@@ -61,14 +61,14 @@ impl X {
         libc::printf(c"X() ".as_ptr() as *const libc::c_char);
     }
     pub unsafe fn constructor_3(this: *mut Self, _a0: LvalueRef<Const<X>>) {
-        let _a0 = (_a0.as_ptr() as *const X);
+        let _a0 = _a0.as_ptr() as *const X;
         T::constructor_2(&raw mut (*this).__base, LvalueRef::bind(&(*_a0).__base));
         T::constructor_2(&raw mut (*this).m, LvalueRef::bind(&(*_a0).m));
     }
 }
 impl Destructible for X {
     unsafe fn destroy(this: LvalueRef<Self>) {
-        let this = (this.as_ptr() as *mut X);
+        let this = this.as_ptr() as *mut X;
         libc::printf(c"~X ".as_ptr() as *const libc::c_char);
         Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).m));
         Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).__base));
@@ -92,7 +92,7 @@ impl Y {
         libc::printf(c"Y() ".as_ptr() as *const libc::c_char);
     }
     pub unsafe fn constructor_2(this: *mut Self, o: LvalueRef<Const<Y>>) {
-        let o = (o.as_ptr() as *const Y);
+        let o = o.as_ptr() as *const Y;
         X::constructor_3(&raw mut (*this).__base, LvalueRef::bind(&(*o).__base));
         T::constructor_2(&raw mut (*this).k, LvalueRef::bind(&(*o).k));
         (&raw mut (*this).v).write((*o).v);
@@ -115,7 +115,7 @@ impl L {
 }
 impl Destructible for L {
     unsafe fn destroy(this: LvalueRef<Self>) {
-        let this = (this.as_ptr() as *mut L);
+        let this = this.as_ptr() as *mut L;
         libc::printf(c"~L ".as_ptr() as *const libc::c_char);
     }
 }
@@ -136,7 +136,7 @@ impl R {
 }
 impl Destructible for R {
     unsafe fn destroy(this: LvalueRef<Self>) {
-        let this = (this.as_ptr() as *mut R);
+        let this = this.as_ptr() as *mut R;
         libc::printf(c"~R ".as_ptr() as *const libc::c_char);
     }
 }
@@ -158,7 +158,7 @@ impl LR {
         libc::printf(c"LR ".as_ptr() as *const libc::c_char);
     }
     pub unsafe fn constructor_3(this: *mut Self, _a0: LvalueRef<Const<LR>>) {
-        let _a0 = (_a0.as_ptr() as *const LR);
+        let _a0 = _a0.as_ptr() as *const LR;
         (&raw mut (*this).__base).write((*_a0).__base.clone());
         (&raw mut (*this).__base_1).write((*_a0).__base_1.clone());
         T::constructor_2(&raw mut (*this).t, LvalueRef::bind(&(*_a0).t));
@@ -166,7 +166,7 @@ impl LR {
 }
 impl Destructible for LR {
     unsafe fn destroy(this: LvalueRef<Self>) {
-        let this = (this.as_ptr() as *mut LR);
+        let this = this.as_ptr() as *mut LR;
         libc::printf(c"~LR ".as_ptr() as *const libc::c_char);
         Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).t));
         Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).__base_1));
@@ -180,7 +180,7 @@ pub unsafe fn make_0(__return: *mut Y) {
     return;
 }
 pub unsafe fn byval_1(x: ParameterObject<X>) {
-    let x = (x.as_ptr() as *mut X);
+    let x = x.as_ptr() as *mut X;
     libc::printf(c"in ".as_ptr() as *const libc::c_char);
 }
 pub fn main() {
@@ -201,9 +201,9 @@ unsafe fn main_0() -> i32 {
     libc::printf(c"\n".as_ptr() as *const libc::c_char);
     {
         object!(lr, LR::constructor_1());
-        let mut l: *mut L = (&mut lr.__base_1 as *mut L);
+        let mut l: *mut L = &mut lr.__base_1 as *mut L;
         (*l).l = 3;
-        libc::printf(c"%d ".as_ptr() as *const libc::c_char, (lr.__base_1.l));
+        libc::printf(c"%d ".as_ptr() as *const libc::c_char, lr.__base_1.l);
     }
     libc::printf(c"\n".as_ptr() as *const libc::c_char);
     {
@@ -211,13 +211,13 @@ unsafe fn main_0() -> i32 {
         libc::printf(c"| ".as_ptr() as *const libc::c_char);
         {
             temporary!(__tmp_0: X = ZeroInitialization::zero_init());
-            ({
+            {
                 temporary!(
                     __tmp_0,
                     X::constructor_3(&raw mut __tmp_0, LvalueRef::bind(&y.__base))
                 );
                 byval_1(ParameterObject::bind(&mut __tmp_0))
-            })
+            }
         };
     }
     libc::printf(c"\n".as_ptr() as *const libc::c_char);

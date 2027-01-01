@@ -21,10 +21,10 @@ thread_local!(
 );
 fn __init_head_0() {
     {
-        (field_ptr!((head_0.with(Value::clone).as_pointer()), next))
-            .write((head_0.with(|v| v.as_pointer())));
-        (field_ptr!((head_0.with(Value::clone).as_pointer()), prev))
-            .write((head_0.with(|v| v.as_pointer())));
+        (field_ptr!(head_0.with(Value::clone).as_pointer(), next))
+            .write(head_0.with(|v| v.as_pointer()));
+        (field_ptr!(head_0.with(Value::clone).as_pointer(), prev))
+            .write(head_0.with(|v| v.as_pointer()));
     };
 }
 thread_local!(
@@ -32,10 +32,10 @@ thread_local!(
 );
 fn __init_other_1() {
     {
-        (field_ptr!((other_1.with(Value::clone).as_pointer()), next))
-            .write((other_1.with(|v| v.as_pointer())));
-        (field_ptr!((other_1.with(Value::clone).as_pointer()), prev))
-            .write((other_1.with(|v| v.as_pointer())));
+        (field_ptr!(other_1.with(Value::clone).as_pointer(), next))
+            .write(other_1.with(|v| v.as_pointer()));
+        (field_ptr!(other_1.with(Value::clone).as_pointer(), prev))
+            .write(other_1.with(|v| v.as_pointer()));
     };
 }
 pub fn add_2(mut n: Ptr<list>, mut h: Ptr<list>) {
@@ -71,7 +71,7 @@ thread_local!(
     pub static rt_4: Value<tree> = Rc::new(RefCell::new(tree {
         n: Ptr::<i8>::from_string_literal(b"rt"),
         up: Ptr::<tree>::null(),
-        kid: Box::<[_]>::from([(lf_3.with(|v| v.as_pointer())), Ptr::<tree>::null()]),
+        kid: Box::<[_]>::from([lf_3.with(|v| v.as_pointer()), Ptr::<tree>::null()]),
     }));
 );
 thread_local!(
@@ -79,11 +79,10 @@ thread_local!(
 );
 fn __init_lf_3() {
     {
-        (field_ptr!((lf_3.with(Value::clone).as_pointer()), n))
+        (field_ptr!(lf_3.with(Value::clone).as_pointer(), n))
             .write(Ptr::<i8>::from_string_literal(b"lf"));
-        (field_ptr!((lf_3.with(Value::clone).as_pointer()), up))
-            .write((rt_4.with(|v| v.as_pointer())));
-        (field_ptr!((lf_3.with(Value::clone).as_pointer()), kid))
+        (field_ptr!(lf_3.with(Value::clone).as_pointer(), up)).write(rt_4.with(|v| v.as_pointer()));
+        (field_ptr!(lf_3.with(Value::clone).as_pointer(), kid))
             .write(Box::<[_]>::from([Ptr::<tree>::null(), Ptr::<tree>::null()]));
     };
 }
@@ -141,11 +140,11 @@ pub fn count_11(mut h: Ptr<list>) -> i32 {
     let mut c: i32 = 0;
     {
         let mut p: Ptr<list> = field!(h, next).cloned();
-        'loop_: while ({ (p).clone() } != { (h).clone() }) {
+        'loop_: while { (p).clone() } != { (h).clone() } {
             'for_body: {
                 c += field!(
-                    ((p.reinterpret_cast::<i8>().offset(-((8_usize) as isize)))
-                        .reinterpret_cast::<item>()),
+                    (p.reinterpret_cast::<i8>().offset(-((8_usize) as isize)))
+                        .reinterpret_cast::<item>(),
                     v
                 )
                 .read();
@@ -157,8 +156,8 @@ pub fn count_11(mut h: Ptr<list>) -> i32 {
 }
 pub fn once_12() -> i32 {
     let mut p: Ptr<list> = { (*loc_13.with(Value::clone).borrow()).next.clone() };
-    return if ({ p } == { (loc_13.with(|v| v.as_pointer())) }) {
-        (*(*n_14.with(Value::clone).borrow_mut()).prefix_inc())
+    return if { p } == { loc_13.with(|v| v.as_pointer()) } {
+        *(*n_14.with(Value::clone).borrow_mut()).prefix_inc()
     } else {
         -1_i32
     };
@@ -168,10 +167,10 @@ thread_local!(
 );
 fn __init_loc_13() {
     {
-        (field_ptr!((loc_13.with(Value::clone).as_pointer()), next))
-            .write((loc_13.with(|v| v.as_pointer())));
-        (field_ptr!((loc_13.with(Value::clone).as_pointer()), prev))
-            .write((loc_13.with(|v| v.as_pointer())));
+        (field_ptr!(loc_13.with(Value::clone).as_pointer(), next))
+            .write(loc_13.with(|v| v.as_pointer()));
+        (field_ptr!(loc_13.with(Value::clone).as_pointer(), prev))
+            .write(loc_13.with(|v| v.as_pointer()));
     };
 }
 thread_local!(
@@ -190,31 +189,27 @@ fn main_0() -> i32 {
         v: 6,
         l: <list>::default(),
     }));
-    printf!(b"%d\n", ({ count_11((head_0.with(|v| v.as_pointer())),) }));
-    ({
+    printf!(b"%d\n", { count_11(head_0.with(|v| v.as_pointer()),) });
+    {
         add_2(
-            (field_ptr!(a.as_pointer(), l)),
-            (head_0.with(|v| v.as_pointer())),
+            field_ptr!(a.as_pointer(), l),
+            head_0.with(|v| v.as_pointer()),
         )
-    });
-    ({
+    };
+    {
         add_2(
-            (field_ptr!(b.as_pointer(), l)),
-            (head_0.with(|v| v.as_pointer())),
+            field_ptr!(b.as_pointer(), l),
+            head_0.with(|v| v.as_pointer()),
         )
-    });
+    };
     printf!(
         b"%d %d\n",
-        ({ count_11((head_0.with(|v| v.as_pointer())),) }),
-        ({ count_11((other_1.with(|v| v.as_pointer())),) })
+        { count_11(head_0.with(|v| v.as_pointer()),) },
+        { count_11(other_1.with(|v| v.as_pointer()),) }
     );
     printf!(
         b"%s %s %s\n",
-        field!(
-            (array_elem!(rt_4.with(|v| v.as_pointer()), kid, 0).read()),
-            n
-        )
-        .cloned(),
+        field!(array_elem!(rt_4.with(|v| v.as_pointer()), kid, 0).read(), n).cloned(),
         field!({ (*lf_3.with(Value::clone).borrow()).up.clone() }, n).cloned(),
         field!(
             field!(
@@ -228,8 +223,8 @@ fn main_0() -> i32 {
     );
     printf!(
         b"%d %zu %d\n",
-        (((*self_5.with(Value::clone).borrow()) == (self_5.with(|v| v.as_pointer())).to_any())
-            as i32),
+        ((*self_5.with(Value::clone).borrow()) == (self_5.with(|v| v.as_pointer())).to_any())
+            as i32,
         sz_8.with(|rc| *rc.borrow()),
         field!(
             field!(
@@ -241,18 +236,18 @@ fn main_0() -> i32 {
         )
         .read()
     );
-    printf!(b"%d %d\n", ({ once_12() }), ({ once_12() }));
-    elem!((*cur_10.with(Value::clone).borrow()), 0).write((('x' as i32) as i8));
+    printf!(b"%d %d\n", { once_12() }, { once_12() });
+    elem!(*cur_10.with(Value::clone).borrow(), 0).write(('x' as i32) as i8);
     printf!(
         b"%c %d\n",
-        (({
-            let __idx0 = (1) as usize;
-            buf_9.with(|rc| rc.borrow()[__idx0])
-        }) as i32),
         ({
             let __idx0 = (1) as usize;
+            buf_9.with(|rc| rc.borrow()[__idx0])
+        }) as i32,
+        {
+            let __idx0 = (1) as usize;
             arr_6.with(|rc| rc.borrow()[__idx0])
-        })
+        }
     );
     return 0;
 }

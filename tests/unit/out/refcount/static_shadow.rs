@@ -10,7 +10,7 @@ thread_local!(
     pub static value_0: Value<i32> = Rc::new(RefCell::new(5));
 );
 pub fn param_shadow_1(mut value: i32) -> i32 {
-    return (value + 1);
+    return value + 1;
 }
 pub fn local_shadow_2() -> i32 {
     let mut value: i32 = 99;
@@ -24,9 +24,9 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    assert!((({ param_shadow_1(10,) }) == 11));
-    assert!((({ local_shadow_2() }) == 99));
-    assert!((({ read_global_3() }) == 5));
+    assert!(({ param_shadow_1(10,) }) == 11);
+    assert!(({ local_shadow_2() }) == 99);
+    assert!(({ read_global_3() }) == 5);
     return 0;
 }
 pub fn __cpp2rust_init_globals() {

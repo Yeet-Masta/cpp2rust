@@ -21,7 +21,7 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     let obj: Value<XX> = Rc::new(RefCell::new(<XX>::default()));
-    let mut ptr: Ptr<XX> = (obj.as_pointer());
+    let mut ptr: Ptr<XX> = obj.as_pointer();
     field!(ptr, x).write(2);
     let mut c: bool = false;
     let mut r: i32 = if c {
@@ -29,8 +29,8 @@ fn main_0() -> i32 {
     } else {
         field!(ptr, x).read()
     };
-    let mut p: Ptr<i32> = (field_ptr!(obj.as_pointer(), x));
-    assert!((({ (p.read()) } + { r }) == 4));
+    let mut p: Ptr<i32> = field_ptr!(obj.as_pointer(), x);
+    assert!(({ p.read() } + { r }) == 4);
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

@@ -166,29 +166,31 @@ fn main_0() -> i32 {
         __p
     };
     printf!(b"%d\n", field!(U::t(u.as_pointer()), v).read());
-    ({ <T as Destructible>::destroy(LvalueRef::bind((U::t(u.as_pointer())).clone())) });
+    {
+        <T as Destructible>::destroy(LvalueRef::bind((U::t(u.as_pointer())).clone()))
+    };
     U::i(u.as_pointer()).write(7);
-    printf!(b"%d\n", (U::i(u.as_pointer()).read()));
+    printf!(b"%d\n", U::i(u.as_pointer()).read());
     let n: Value<N> = Rc::new(RefCell::new(<N>::default()));
     anon_0::a(field_ptr!(n.as_pointer(), anon_0)).write(131073);
     (*n.borrow_mut()).k = 1;
     printf!(
         b"%d %d\n",
-        (field!(anon_0::anon_1(field_ptr!(n.as_pointer(), anon_0)), lo).read() as i32),
-        (field!(anon_0::anon_1(field_ptr!(n.as_pointer(), anon_0)), hi).read() as i32)
+        field!(anon_0::anon_1(field_ptr!(n.as_pointer(), anon_0)), lo).read() as i32,
+        field!(anon_0::anon_1(field_ptr!(n.as_pointer(), anon_0)), hi).read() as i32
     );
     let m: Value<N> = Rc::new(RefCell::new((*n.borrow()).clone()));
     field!(anon_0::anon_1(field_ptr!(m.as_pointer(), anon_0)), hi).write(9_i16);
     printf!(
         b"%x %x\n",
-        (anon_0::a(field_ptr!(m.as_pointer(), anon_0)).read()),
-        (anon_0::a(field_ptr!(n.as_pointer(), anon_0)).read())
+        anon_0::a(field_ptr!(m.as_pointer(), anon_0)).read(),
+        anon_0::a(field_ptr!(n.as_pointer(), anon_0)).read()
     );
     let w: Value<W> = Rc::new(RefCell::new(<W>::default()));
     W::b(w.as_pointer()).write(anon_3 { tag: 2, d: 1.5_f64 });
     printf!(
         b"%d %g\n",
-        (W::tag(w.as_pointer()).read()),
+        W::tag(w.as_pointer()).read(),
         field!(W::b(w.as_pointer()), d).read()
     );
     W::a(w.as_pointer()).write(anon_2 { tag: 1, x: 4 });

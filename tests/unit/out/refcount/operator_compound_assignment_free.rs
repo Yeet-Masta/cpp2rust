@@ -97,60 +97,60 @@ fn main_0() -> i32 {
         LvalueRef::bind(a.as_pointer()),
         LvalueRef::bind(b.as_pointer()),
     );
-    assert!(({ (*a.borrow()).v } == 10_u32));
+    assert!({ (*a.borrow()).v } == 10_u32);
     operator_sub_assign_1(
         LvalueRef::bind(a.as_pointer()),
         LvalueRef::bind(b.as_pointer()),
     );
-    assert!(({ (*a.borrow()).v } == 6_u32));
+    assert!({ (*a.borrow()).v } == 6_u32);
     operator_mul_assign_2(
         LvalueRef::bind(a.as_pointer()),
         LvalueRef::bind(b.as_pointer()),
     );
-    assert!(({ (*a.borrow()).v } == 24_u32));
+    assert!({ (*a.borrow()).v } == 24_u32);
     operator_div_assign_3(
         LvalueRef::bind(a.as_pointer()),
         LvalueRef::bind(b.as_pointer()),
     );
-    assert!(({ (*a.borrow()).v } == 6_u32));
+    assert!({ (*a.borrow()).v } == 6_u32);
     operator_rem_assign_4(
         LvalueRef::bind(a.as_pointer()),
         LvalueRef::bind(b.as_pointer()),
     );
-    assert!(({ (*a.borrow()).v } == 2_u32));
+    assert!({ (*a.borrow()).v } == 2_u32);
     operator_bitor_assign_6(
         LvalueRef::bind(a.as_pointer()),
         LvalueRef::bind(b.as_pointer()),
     );
-    assert!(({ (*a.borrow()).v } == 6_u32));
+    assert!({ (*a.borrow()).v } == 6_u32);
     operator_bitand_assign_5(
         LvalueRef::bind(a.as_pointer()),
         LvalueRef::bind(b.as_pointer()),
     );
-    assert!(({ (*a.borrow()).v } == 4_u32));
+    assert!({ (*a.borrow()).v } == 4_u32);
     operator_bitxor_assign_7(
         LvalueRef::bind(a.as_pointer()),
         LvalueRef::bind(b.as_pointer()),
     );
-    assert!(({ (*a.borrow()).v } == 0_u32));
+    assert!({ (*a.borrow()).v } == 0_u32);
     (*a.borrow_mut()).v = 3_u32;
     operator_shl_assign_8(LvalueRef::bind(a.as_pointer()), 2);
-    assert!(({ (*a.borrow()).v } == 12_u32));
+    assert!({ (*a.borrow()).v } == 12_u32);
     operator_shr_assign_9(LvalueRef::bind(a.as_pointer()), 1);
-    assert!(({ (*a.borrow()).v } == 6_u32));
+    assert!({ (*a.borrow()).v } == 6_u32);
     operator_add_assign_0(
         LvalueRef::bind(
-            (({
+            ({
                 operator_add_assign_0(
                     LvalueRef::bind(a.as_pointer()),
                     LvalueRef::bind(b.as_pointer()),
                 )
             })
-            .as_pointer()),
+            .as_pointer(),
         ),
         LvalueRef::bind(b.as_pointer()),
     );
-    assert!(({ (*a.borrow()).v } == 14_u32));
+    assert!({ (*a.borrow()).v } == 14_u32);
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

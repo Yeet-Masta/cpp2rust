@@ -40,10 +40,10 @@ pub fn test_0() {
     (*obj.borrow_mut()).value = 2;
     let base: Ptr<p13_derived_to_base_data_member_LacksValue> =
         field_ptr!(obj.as_pointer(), __base);
-    assert!((((base).member::<i32>(pm).read()) == 2));
+    assert!(((base).member::<i32>(pm).read()) == 2);
     (base).member::<i32>(pm).write(3);
-    assert!(({ (*obj.borrow()).value } == 3));
-    assert!(({ { (*obj.borrow()).__base }.own } == 1));
+    assert!({ (*obj.borrow()).value } == 3);
+    assert!({ { (*obj.borrow()).__base }.own } == 1);
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -100,9 +100,11 @@ pub fn test_1() {
     (*obj.borrow_mut()).value = 2;
     let base: Ptr<p13_derived_to_base_member_function_LacksIncrement> =
         field_ptr!(obj.as_pointer(), __base);
-    ({ pmf.call(LvalueRef::bind((base).clone())) });
-    assert!(({ (*obj.borrow()).value } == 3));
-    assert!(({ { (*obj.borrow()).__base }.own } == 1));
+    {
+        pmf.call(LvalueRef::bind((base).clone()))
+    };
+    assert!({ (*obj.borrow()).value } == 3);
+    assert!({ { (*obj.borrow()).__base }.own } == 1);
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -139,7 +141,7 @@ pub fn test_2() {
     let mut derived_pm: DataMemberPointer = DataMemberPointer::null();
     let mut base_pm: DataMemberPointer = (derived_pm)
         .convert(-((offset_of_field!(p13_null_converts_to_null_InheritsValue, __base_1)) as isize));
-    assert!(((base_pm).is_null()));
+    assert!((base_pm).is_null());
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -177,32 +179,40 @@ pub fn test_3() {
         p13_round_trip_yields_original_DeclaresValue,
         value
     ) as isize))
-    .convert(((offset_of_field!(p13_round_trip_yields_original_InheritsValue, __base_1)) as isize));
+    .convert((offset_of_field!(p13_round_trip_yields_original_InheritsValue, __base_1)) as isize);
     let mut base_pm: DataMemberPointer = (derived_pm).convert(
         -((offset_of_field!(p13_round_trip_yields_original_InheritsValue, __base_1)) as isize),
     );
     assert!(
-        (base_pm
+        base_pm
             == DataMemberPointer::from_offset(offset_of_field!(
                 p13_round_trip_yields_original_DeclaresValue,
                 value
-            ) as isize))
+            ) as isize)
     );
     let obj: Value<p13_round_trip_yields_original_DeclaresValue> =
         Rc::new(RefCell::new(p13_round_trip_yields_original_DeclaresValue {
             value: 2,
         }));
-    assert!((((obj.as_pointer()).member::<i32>(base_pm).read()) == 2));
+    assert!(((obj.as_pointer()).member::<i32>(base_pm).read()) == 2);
 }
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    ({ test_0() });
-    ({ test_1() });
-    ({ test_2() });
-    ({ test_3() });
+    {
+        test_0()
+    };
+    {
+        test_1()
+    };
+    {
+        test_2()
+    };
+    {
+        test_3()
+    };
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

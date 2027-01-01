@@ -66,7 +66,7 @@ pub unsafe fn used_1(mut x: B) -> i32 {
     return x.v;
 }
 pub unsafe fn scaled_2(mut x: A, mut n: i32) -> i32 {
-    return ((x.v) * (n));
+    return (x.v) * (n);
 }
 pub unsafe fn always_given_3(mut x: NoDefault) -> i32 {
     return x.v;
@@ -84,8 +84,8 @@ impl S_NoDefault_ {
         (&raw mut (*this).v).write(v);
     }
     pub unsafe fn get(this: LvalueRef<Const<Self>>, mut t: NoDefault) -> i32 {
-        let this = (this.as_ptr() as *const S_NoDefault_);
-        return (((*this).v) + (t.v));
+        let this = this.as_ptr() as *const S_NoDefault_;
+        return ((*this).v) + (t.v);
     }
 }
 pub fn main() {
@@ -95,49 +95,49 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    assert!(((used_0(<A>::default(),)) == (1)));
+    assert!((used_0(<A>::default(),)) == (1));
     assert!(
-        ((used_0({
+        (used_0({
             let mut __v: A = ZeroInitialization::zero_init();
             A::constructor_2(&raw mut __v, 5);
             __v
-        },)) == (5))
+        },)) == (5)
     );
-    assert!(((used_1(<B>::default(),)) == (2)));
+    assert!((used_1(<B>::default(),)) == (2));
     assert!(
-        ((scaled_2(
+        (scaled_2(
             {
                 let mut __v: A = ZeroInitialization::zero_init();
                 A::constructor_2(&raw mut __v, 3);
                 __v
             },
-            (::std::mem::size_of::<A>() as i32),
-        )) == ((3) * (::std::mem::size_of::<A>() as i32)))
+            ::std::mem::size_of::<A>() as i32,
+        )) == ((3) * (::std::mem::size_of::<A>() as i32))
     );
     assert!(
-        ((scaled_2(
+        (scaled_2(
             {
                 let mut __v: A = ZeroInitialization::zero_init();
                 A::constructor_2(&raw mut __v, 3);
                 __v
             },
             2,
-        )) == (6))
+        )) == (6)
     );
     assert!(
-        ((always_given_3({
+        (always_given_3({
             let mut __v: NoDefault = ZeroInitialization::zero_init();
             NoDefault::constructor_1(&raw mut __v, 3);
             __v
-        },)) == (3))
+        },)) == (3)
     );
     object!(s, S_NoDefault_::constructor_1(1));
     assert!(
-        ((S_NoDefault_::get(LvalueRef::bind(&raw const s), {
+        (S_NoDefault_::get(LvalueRef::bind(&raw const s), {
             let mut __v: NoDefault = ZeroInitialization::zero_init();
             NoDefault::constructor_1(&raw mut __v, 4);
             __v
-        },)) == (5))
+        },)) == (5)
     );
     return 0;
 }

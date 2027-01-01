@@ -77,12 +77,10 @@ fn main_0() -> i32 {
     ])));
     {
         let mut __tmp_0 = { (buf.decay()).to_any() };
-        (__tmp_0).memcpy(&((p.decay()).to_any()), (16usize));
-        ((__tmp_0).clone())
+        (__tmp_0).memcpy(&((p.decay()).to_any()), 16usize);
+        (__tmp_0).clone()
     };
-    assert!(
-        ({ (((*buf.borrow())[((8usize as usize).wrapping_add(4_usize)) as usize] as i32) == 6) })
-    );
+    assert!({ ((*buf.borrow())[((8usize as usize).wrapping_add(4_usize)) as usize] as i32) == 6 });
     let p2: Value<Box<[packed]>> = Rc::new(RefCell::new(
         (0..2)
             .map(|_| <packed>::default())
@@ -90,14 +88,14 @@ fn main_0() -> i32 {
     ));
     {
         let mut __tmp_1 = { (p2.decay()).to_any() };
-        (__tmp_1).memcpy(&((buf.decay()).to_any()), (16usize));
-        ((__tmp_1).clone())
+        (__tmp_1).memcpy(&((buf.decay()).to_any()), 16usize);
+        (__tmp_1).clone()
     };
     assert!(
-        (({ (*p2.borrow())[(1) as usize].a } == 5)
+        ({ (*p2.borrow())[(1) as usize].a } == 5)
             && (({ (*p2.borrow())[(1) as usize].b } as i32) == 6)
             && (({ (*p2.borrow())[(1) as usize].c } as i32) == 7)
-            && (({ (*p2.borrow())[(1) as usize].d } as i32) == 8))
+            && (({ (*p2.borrow())[(1) as usize].d } as i32) == 8)
     );
     let r: Value<Box<[reordered]>> = Rc::new(RefCell::new(Box::<[_]>::from([
         reordered {
@@ -113,12 +111,10 @@ fn main_0() -> i32 {
     ])));
     {
         let mut __tmp_2 = { (buf.decay()).to_any() };
-        (__tmp_2).memcpy(&((r.decay()).to_any()), (24usize));
-        ((__tmp_2).clone())
+        (__tmp_2).memcpy(&((r.decay()).to_any()), 24usize);
+        (__tmp_2).clone()
     };
-    assert!(
-        ({ (((*buf.borrow())[((12usize as usize).wrapping_add(8_usize)) as usize] as i32) == 6) })
-    );
+    assert!({ ((*buf.borrow())[((12usize as usize).wrapping_add(8_usize)) as usize] as i32) == 6 });
     let r2: Value<Box<[reordered]>> = Rc::new(RefCell::new(
         (0..2)
             .map(|_| <reordered>::default())
@@ -126,13 +122,13 @@ fn main_0() -> i32 {
     ));
     {
         let mut __tmp_3 = { (r2.decay()).to_any() };
-        (__tmp_3).memcpy(&((buf.decay()).to_any()), (24usize));
-        ((__tmp_3).clone())
+        (__tmp_3).memcpy(&((buf.decay()).to_any()), 24usize);
+        (__tmp_3).clone()
     };
     assert!(
-        ((({ (*r2.borrow())[(1) as usize].a } as i32) == 4)
+        (({ (*r2.borrow())[(1) as usize].a } as i32) == 4)
             && ({ (*r2.borrow())[(1) as usize].b } == 5)
-            && (({ (*r2.borrow())[(1) as usize].c } as i32) == 6))
+            && (({ (*r2.borrow())[(1) as usize].c } as i32) == 6)
     );
     let n: Value<Box<[nested]>> = Rc::new(RefCell::new(Box::<[_]>::from([
         nested {
@@ -152,12 +148,12 @@ fn main_0() -> i32 {
     ])));
     {
         let mut __tmp_4 = { (buf.decay()).to_any() };
-        (__tmp_4).memcpy(&((n.decay()).to_any()), (48usize));
-        ((__tmp_4).clone())
+        (__tmp_4).memcpy(&((n.decay()).to_any()), 48usize);
+        (__tmp_4).clone()
     };
-    assert!(
-        ({ (((*buf.borrow())[((24usize as usize).wrapping_add(16_usize)) as usize] as i32) == 6) })
-    );
+    assert!({
+        ((*buf.borrow())[((24usize as usize).wrapping_add(16_usize)) as usize] as i32) == 6
+    });
     let n2: Value<Box<[nested]>> = Rc::new(RefCell::new(
         (0..2)
             .map(|_| <nested>::default())
@@ -165,13 +161,13 @@ fn main_0() -> i32 {
     ));
     {
         let mut __tmp_5 = { (n2.decay()).to_any() };
-        (__tmp_5).memcpy(&((buf.decay()).to_any()), (48usize));
-        ((__tmp_5).clone())
+        (__tmp_5).memcpy(&((buf.decay()).to_any()), 48usize);
+        (__tmp_5).clone()
     };
     assert!(
-        ((({ (*n2.borrow())[(1) as usize].t.a } as i32) == 4)
+        (({ (*n2.borrow())[(1) as usize].t.a } as i32) == 4)
             && ({ (*n2.borrow())[(1) as usize].t.b } == 5.5_f64)
-            && (({ (*n2.borrow())[(1) as usize].c } as i32) == 6))
+            && (({ (*n2.borrow())[(1) as usize].c } as i32) == 6)
     );
     let a: Value<Box<[array]>> = Rc::new(RefCell::new(Box::<[_]>::from([
         array {
@@ -185,27 +181,24 @@ fn main_0() -> i32 {
     ])));
     {
         let mut __tmp_6 = { (buf.decay()).to_any() };
-        (__tmp_6).memcpy(&((a.decay()).to_any()), (16usize));
-        ((__tmp_6).clone())
+        (__tmp_6).memcpy(&((a.decay()).to_any()), 16usize);
+        (__tmp_6).clone()
     };
-    assert!(
-        ({
-            (((*buf.borrow())[((8usize as usize).wrapping_add(1_usize)) as usize] as i32)
-                == ('d' as i32))
-        })
-    );
+    assert!({
+        ((*buf.borrow())[((8usize as usize).wrapping_add(1_usize)) as usize] as i32) == ('d' as i32)
+    });
     let a2: Value<Box<[array]>> = Rc::new(RefCell::new(
         (0..2).map(|_| <array>::default()).collect::<Box<[array]>>(),
     ));
     {
         let mut __tmp_7 = { (a2.decay()).to_any() };
-        (__tmp_7).memcpy(&((buf.decay()).to_any()), (16usize));
-        ((__tmp_7).clone())
+        (__tmp_7).memcpy(&((buf.decay()).to_any()), 16usize);
+        (__tmp_7).clone()
     };
     assert!(
-        ((((array_elem!(a2.decay().offset(1), name, 1).read()) as i32) == ('d' as i32))
+        (((array_elem!(a2.decay().offset(1), name, 1).read()) as i32) == ('d' as i32))
             && (((array_elem!(a2.decay().offset(1), name, 2).read()) as i32) == 0)
-            && ({ (*a2.borrow())[(1) as usize].x } == 2))
+            && ({ (*a2.borrow())[(1) as usize].x } == 2)
     );
     return 0;
 }

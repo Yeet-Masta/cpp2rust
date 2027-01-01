@@ -21,7 +21,7 @@ pub unsafe fn test_0() {
         increment.call();
         return n;
     });
-    assert!(((increment_twice.spec::<fn(i32) -> i32>(0).call(3,)) == (5)));
+    assert!((increment_twice.spec::<fn(i32) -> i32>(0).call(3,)) == (5));
 }
 pub fn main() {
     unsafe {

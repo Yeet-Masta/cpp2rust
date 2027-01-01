@@ -27,15 +27,15 @@ pub struct Graph {
 }
 impl Graph {
     pub unsafe fn push(this: LvalueRef<Const<Self>>, mut src: u32, mut dst: u32) {
-        let this = (this.as_ptr() as *const Graph);
-        (*(*this).adj.offset((src) as isize)) = (Box::leak(Box::new(GraphNode {
+        let this = this.as_ptr() as *const Graph;
+        (*(*this).adj.offset((src) as isize)) = Box::leak(Box::new(GraphNode {
             dst: dst,
             next: (*(*this).adj.offset((src) as isize)),
-        })) as *mut GraphNode);
-        (*(*this).adj.offset((dst) as isize)) = (Box::leak(Box::new(GraphNode {
+        })) as *mut GraphNode;
+        (*(*this).adj.offset((dst) as isize)) = Box::leak(Box::new(GraphNode {
             dst: src,
             next: (*(*this).adj.offset((dst) as isize)),
-        })) as *mut GraphNode);
+        })) as *mut GraphNode;
     }
 }
 #[repr(C)]
@@ -94,7 +94,7 @@ unsafe fn main_0() -> i32 {
     };
     let mut arr: [i32; 3] = [3, 1, 4];
     object!(it, Partial::constructor_2(arr.as_mut_ptr()));
-    if ((it.p) != (arr.as_mut_ptr())) {
+    if (it.p) != (arr.as_mut_ptr()) {
         return 1;
     }
     let mut def: Partial = <Partial>::default();

@@ -51,41 +51,38 @@ pub fn main() {
 fn main_0() -> i32 {
     let s: Value<S> = Rc::new(RefCell::new(S { v: 7 }));
     assert!(
-        ((({ S::f_1(LvalueRef::bind(s.as_pointer()),) }) as i32)
-            == (Overload_kMutableOverload as i32))
+        (({ S::f_1(LvalueRef::bind(s.as_pointer()),) }) as i32)
+            == (Overload_kMutableOverload as i32)
     );
     assert!(
-        ((({ S::f_2(LvalueRef::bind(s.as_pointer()),) }) as i32)
-            == (Overload_kConstOverload as i32))
+        (({ S::f_2(LvalueRef::bind(s.as_pointer()),) }) as i32) == (Overload_kConstOverload as i32)
     );
     assert!(
-        ((({ g_0(LvalueRef::bind(s.as_pointer()),) }) as i32)
-            == (Overload_kMutableOverload as i32))
+        (({ g_0(LvalueRef::bind(s.as_pointer()),) }) as i32) == (Overload_kMutableOverload as i32)
     );
     assert!(
-        ((({ g_1(LvalueRef::bind(s.as_pointer()),) }) as i32) == (Overload_kConstOverload as i32))
+        (({ g_1(LvalueRef::bind(s.as_pointer()),) }) as i32) == (Overload_kConstOverload as i32)
     );
     ({ S::value_ref_3(LvalueRef::bind(s.as_pointer())) })
         .as_pointer()
         .write(9);
-    assert!(({ (*s.borrow()).v } == 9));
+    assert!({ (*s.borrow()).v } == 9);
     assert!(
-        ((({ S::value_ref_4(LvalueRef::bind(s.as_pointer()),) })
+        (({ S::value_ref_4(LvalueRef::bind(s.as_pointer()),) })
             .const_cast()
             .read())
-            == 9)
+            == 9
     );
     let cs: Ptr<S> = s.as_pointer();
     assert!(
-        ((({ S::f_2(LvalueRef::bind((cs).clone()),) }) as i32) == (Overload_kConstOverload as i32))
+        (({ S::f_2(LvalueRef::bind((cs).clone()),) }) as i32) == (Overload_kConstOverload as i32)
     );
-    assert!((field!(cs, v).read() == 9));
-    let mut p: Ptr<S> = (s.as_pointer());
+    assert!(field!(cs, v).read() == 9);
+    let mut p: Ptr<S> = s.as_pointer();
     field!(p, v).write(11);
-    assert!(({ (*s.borrow()).v } == 11));
+    assert!({ (*s.borrow()).v } == 11);
     assert!(
-        ((({ S::f_1(LvalueRef::bind((p).clone()),) }) as i32)
-            == (Overload_kMutableOverload as i32))
+        (({ S::f_1(LvalueRef::bind((p).clone()),) }) as i32) == (Overload_kMutableOverload as i32)
     );
     return 0;
 }

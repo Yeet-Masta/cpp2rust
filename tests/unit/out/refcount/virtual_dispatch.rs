@@ -77,7 +77,7 @@ impl B {
     }
     pub fn g(this: LvalueRef<Self>) -> i32 {
         let this = this.as_pointer();
-        return (({ B::f_virtual(LvalueRef::bind(this.clone())) }) + 100);
+        return ({ B::f_virtual(LvalueRef::bind(this.clone())) }) + 100;
     }
     pub fn constructor_2(this: Ptr<Self>, _a0: LvalueRef<Const<B>>) {
         let _a0 = _a0.const_cast();
@@ -169,7 +169,7 @@ impl D {
 impl D {
     pub fn f(this: LvalueRef<Self>) -> i32 {
         let this = this.as_pointer();
-        return (field!(field!(this, __base), x).read() + field!(this, y).read());
+        return field!(field!(this, __base), x).read() + field!(this, y).read();
     }
     pub fn constructor_2(this: Ptr<Self>, _a0: LvalueRef<Const<D>>) {
         let _a0 = _a0.const_cast();
@@ -279,7 +279,7 @@ impl E {
 impl E {
     pub fn f(this: LvalueRef<Self>) -> i32 {
         let this = this.as_pointer();
-        return (({ D::f(LvalueRef::bind(field_ptr!(this, __base))) }) * 10);
+        return ({ D::f(LvalueRef::bind(field_ptr!(this, __base))) }) * 10;
     }
     pub fn constructor_1(this: Ptr<Self>) {
         D::constructor_1(field_ptr!(this, __base));
@@ -304,7 +304,7 @@ impl E {
 }
 pub fn call_0(b: LvalueRef<B>) -> i32 {
     let b = b.as_pointer();
-    return ({ B::f_virtual(LvalueRef::bind((b).clone())) });
+    return { B::f_virtual(LvalueRef::bind((b).clone())) };
 }
 pub fn main() {
     __cpp2rust_init_globals();
@@ -315,19 +315,19 @@ fn main_0() -> i32 {
     object!(d, D::constructor_1());
     object!(e, E::constructor_1());
     let mut p: [Ptr<B>; 3] = [
-        (b.as_pointer()),
-        (field_ptr!(d.as_pointer(), __base)),
-        (field_ptr!(field_ptr!(e.as_pointer(), __base), __base)),
+        b.as_pointer(),
+        field_ptr!(d.as_pointer(), __base),
+        field_ptr!(field_ptr!(e.as_pointer(), __base), __base),
     ];
     {
         let mut i: i32 = 0;
-        'loop_: while (i < 3) {
+        'loop_: while i < 3 {
             'for_body: {
                 printf!(
                     b"%d %d %d\n",
-                    ({ B::f_virtual(LvalueRef::bind((p[(i) as usize]).clone()),) }),
-                    ({ call_0(LvalueRef::bind((p[(i) as usize]).clone()),) }),
-                    ({ B::g(LvalueRef::bind((p[(i) as usize]).clone()),) })
+                    { B::f_virtual(LvalueRef::bind((p[(i) as usize]).clone()),) },
+                    { call_0(LvalueRef::bind((p[(i) as usize]).clone()),) },
+                    { B::g(LvalueRef::bind((p[(i) as usize]).clone()),) }
                 );
             }
             i.postfix_inc();

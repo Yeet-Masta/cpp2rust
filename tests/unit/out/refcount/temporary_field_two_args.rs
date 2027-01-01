@@ -21,12 +21,12 @@ impl Inner {
     pub fn constructor_3(this: Ptr<Self>, _a0: RvalueRef<Inner>) {
         let _a0 = _a0.as_pointer();
         CxxVector::construct(
-            (field_ptr!(this, values)),
+            field_ptr!(this, values),
             ((field_ptr!(_a0, values)).bind_rvalue(),),
         );
     }
     pub fn constructor_1(this: Ptr<Self>) {
-        CxxVector::construct((field_ptr!(this, values)), ());
+        CxxVector::construct(field_ptr!(this, values), ());
     }
 }
 #[derive(TypeTraits)]
@@ -47,7 +47,7 @@ impl Outer {
     pub fn constructor_3(this: Ptr<Self>, _a0: RvalueRef<Outer>) {
         let _a0 = _a0.as_pointer();
         CxxVector::construct(
-            (field_ptr!(this, values)),
+            field_ptr!(this, values),
             ((field_ptr!(_a0, values)).bind_rvalue(),),
         );
         Inner::constructor_3(
@@ -56,16 +56,16 @@ impl Outer {
         );
     }
     pub fn constructor_1(this: Ptr<Self>) {
-        CxxVector::construct((field_ptr!(this, values)), ());
+        CxxVector::construct(field_ptr!(this, values), ());
         Inner::constructor_1(field_ptr!(this, inner));
     }
 }
 pub fn make_0(__return: Ptr<Outer>) {
     {
         CxxVector::construct(
-            (field_ptr!(__return.clone(), values)),
+            field_ptr!(__return.clone(), values),
             (((Rc::new(RefCell::new(CxxInitializerList::new(
-                ((Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 3])))).decay()),
+                (Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 3])))).decay(),
                 3,
             ))))
             .as_pointer())
@@ -73,9 +73,9 @@ pub fn make_0(__return: Ptr<Outer>) {
         );
         {
             CxxVector::construct(
-                (field_ptr!(field_ptr!(__return.clone(), inner), values)),
+                field_ptr!(field_ptr!(__return.clone(), inner), values),
                 (((Rc::new(RefCell::new(CxxInitializerList::new(
-                    ((Rc::new(RefCell::new(Box::<[_]>::from([4, 5, 6])))).decay()),
+                    (Rc::new(RefCell::new(Box::<[_]>::from([4, 5, 6])))).decay(),
                     3,
                 ))))
                 .as_pointer())
@@ -88,9 +88,9 @@ pub fn make_0(__return: Ptr<Outer>) {
 pub fn two_1(a: LvalueRef<Const<CxxVector<i32>>>, b: LvalueRef<Const<CxxVector<i32>>>) -> i32 {
     let a = a.const_cast();
     let b = b.const_cast();
-    return ({ (({ (*a.upgrade().deref()).element((0_usize)) }).read()) } + {
-        (({ (*b.upgrade().deref()).element((2_usize)) }).read())
-    });
+    return { ({ (*a.upgrade().deref()).element(0_usize) }).read() } + {
+        ({ (*b.upgrade().deref()).element(2_usize) }).read()
+    };
 }
 pub fn main() {
     __cpp2rust_init_globals();
@@ -100,23 +100,20 @@ fn main_0() -> i32 {
     {
         temporary!(__tmp_1: Value<Outer > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_3: Value<Outer > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        printf!(
-            b"%d\n",
-            ({
-                two_1(
-                    LvalueRef::bind(
-                        (match temporary!(__tmp_1, ({ make_0(__tmp_1.as_pointer(),) })) {
-                            __tmp_0 => field_ptr!(__tmp_0, values),
-                        }),
-                    ),
-                    LvalueRef::bind(
-                        (match temporary!(__tmp_3, ({ make_0(__tmp_3.as_pointer(),) })) {
-                            __tmp_2 => field_ptr!(field_ptr!(__tmp_2, inner), values),
-                        }),
-                    ),
-                )
-            })
-        )
+        printf!(b"%d\n", {
+            two_1(
+                LvalueRef::bind(
+                    match temporary!(__tmp_1, { make_0(__tmp_1.as_pointer(),) }) {
+                        __tmp_0 => field_ptr!(__tmp_0, values),
+                    },
+                ),
+                LvalueRef::bind(
+                    match temporary!(__tmp_3, { make_0(__tmp_3.as_pointer(),) }) {
+                        __tmp_2 => field_ptr!(field_ptr!(__tmp_2, inner), values),
+                    },
+                ),
+            )
+        })
     };
     return 0;
 }

@@ -17,15 +17,15 @@ pub struct p1_1_parameter_hides_member_in_constructor_HasMemberNamedLikeParamete
 }
 impl p1_1_parameter_hides_member_in_constructor_HasMemberNamedLikeParameter {
     pub unsafe fn constructor_1(this: *mut Self, mut amount: i32) {
-        (&raw mut (*this).amount).write(((amount) + (1)));
+        (&raw mut (*this).amount).write((amount) + (1));
         amount += 10;
-        assert!(((amount) == (14)));
-        assert!((((*this).amount) == (5)));
+        assert!((amount) == (14));
+        assert!(((*this).amount) == (5));
     }
     pub unsafe fn add(this: LvalueRef<Const<Self>>, mut amount: i32) -> i32 {
-        let this = (this.as_ptr()
-            as *const p1_1_parameter_hides_member_in_constructor_HasMemberNamedLikeParameter);
-        return (((*this).amount) + (amount));
+        let this = this.as_ptr()
+            as *const p1_1_parameter_hides_member_in_constructor_HasMemberNamedLikeParameter;
+        return ((*this).amount) + (amount);
     }
 }
 pub unsafe fn test_0() {
@@ -33,14 +33,14 @@ pub unsafe fn test_0() {
         object,
         p1_1_parameter_hides_member_in_constructor_HasMemberNamedLikeParameter::constructor_1(4)
     );
-    assert!(((object.amount) == (5)));
+    assert!((object.amount) == (5));
     assert!(
-        ((p1_1_parameter_hides_member_in_constructor_HasMemberNamedLikeParameter::add(
+        (p1_1_parameter_hides_member_in_constructor_HasMemberNamedLikeParameter::add(
             LvalueRef::bind(&raw const object),
             20,
-        )) == (25))
+        )) == (25)
     );
-    assert!(((object.amount) == (5)));
+    assert!((object.amount) == (5));
 }
 pub static mut rate_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 3 });
 pub unsafe fn scale_2(mut rate: i32) -> i32 {
@@ -48,12 +48,12 @@ pub unsafe fn scale_2(mut rate: i32) -> i32 {
     return rate;
 }
 pub unsafe fn read_rate_3() -> i32 {
-    return (*std::cell::LazyCell::force_mut(&mut *&raw mut rate_1));
+    return *std::cell::LazyCell::force_mut(&mut *&raw mut rate_1);
 }
 pub unsafe fn test_4() {
-    assert!(((scale_2(5,)) == (10)));
-    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut rate_1)) == (3)));
-    assert!(((read_rate_3()) == (3)));
+    assert!((scale_2(5,)) == (10));
+    assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut rate_1)) == (3));
+    assert!((read_rate_3()) == (3));
 }
 pub unsafe fn test_5() {
     let mut amount: i32 = 6;
@@ -68,9 +68,9 @@ pub unsafe fn test_5() {
             return amount;
         }
     );
-    assert!(((add_doubled.call(4,)) == (8)));
-    assert!(((total) == (8)));
-    assert!(((amount) == (6)));
+    assert!((add_doubled.call(4,)) == (8));
+    assert!((total) == (8));
+    assert!((amount) == (6));
 }
 pub fn main() {
     unsafe {

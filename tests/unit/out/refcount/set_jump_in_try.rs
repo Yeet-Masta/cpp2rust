@@ -23,10 +23,10 @@ pub struct __jmp_buf_tag {
 }
 pub fn __cpp2rust_save_mask_0(mut env: Ptr<__jmp_buf_tag>, mut save: i32) -> Ptr<u64> {
     field!(env, __mask_was_saved).write(save);
-    if (save != 0) {
+    if save != 0 {
         let error: Value<i32> = Rc::new(RefCell::new(0));
         let __rhs = {
-            let (__mask, __error) = libcc2rs::signal_mask((-1_i32), (0_u64));
+            let (__mask, __error) = libcc2rs::signal_mask(-1_i32, 0_u64);
             (error.as_pointer()).write(__error);
             __mask
         };
@@ -35,18 +35,18 @@ pub fn __cpp2rust_save_mask_0(mut env: Ptr<__jmp_buf_tag>, mut save: i32) -> Ptr
     return array_field_ptr!(env, __target);
 }
 pub fn longjmp_1(mut env: Ptr<__jmp_buf_tag>, mut value: i32) {
-    if (field!(env, __mask_was_saved).read() != 0) {
+    if field!(env, __mask_was_saved).read() != 0 {
         let error: Value<i32> = Rc::new(RefCell::new(0));
         {
-            let (__mask, __error) = libcc2rs::signal_mask((2), (field!(env, __saved_mask).read()));
+            let (__mask, __error) = libcc2rs::signal_mask(2, field!(env, __saved_mask).read());
             (error.as_pointer()).write(__error);
             __mask
         };
     }
     libcc2rs::long_jump(
-        (array_elem!(env, __target, 0).read()),
-        (array_elem!(env, __target, 1).read()),
-        (value),
+        array_elem!(env, __target, 0).read(),
+        array_elem!(env, __target, 1).read(),
+        value,
     );
 }
 libcc2rs::shared_static!(
@@ -80,9 +80,9 @@ pub fn run_3(mut x: i32) -> i32 {
                         let __v: Value<CxxVector<i32>> =
                             Rc::new(RefCell::new(ZeroInitialization::zero_init()));
                         CxxVector::construct(
-                            (__v.as_pointer()),
+                            __v.as_pointer(),
                             (((Rc::new(RefCell::new(CxxInitializerList::new(
-                                ((Rc::new(RefCell::new(Box::<[_]>::from([1, 2])))).decay()),
+                                (Rc::new(RefCell::new(Box::<[_]>::from([1, 2])))).decay(),
                                 2,
                             ))))
                             .as_pointer())
@@ -93,42 +93,42 @@ pub fn run_3(mut x: i32) -> i32 {
                     _dtor_v = Some(DestroyGuard::new(&v));
                 }
                 '__setjmp_1: {
-                    *r.borrow_mut() = __jumps.set(
-                        0,
-                        ({ __cpp2rust_save_mask_0(env_2.with(|v| v.decay()), 0) }),
-                    );
+                    *r.borrow_mut() =
+                        __jumps.set(0, { __cpp2rust_save_mask_0(env_2.with(|v| v.decay()), 0) });
                     {
-                        (*s.borrow_mut()).append_chars(&[('!' as i8)]);
+                        (*s.borrow_mut()).append_chars(&['!' as i8]);
                     };
-                    CxxVector::push_back((v.as_pointer()).bind_lvalue(), ({ (*r.borrow()) }));
-                    if ((*r.borrow()) < x) {
-                        ({ longjmp_1(env_2.with(|v| v.decay()), { ((*r.borrow()) + 1) }) });
+                    CxxVector::push_back((v.as_pointer()).bind_lvalue(), { *r.borrow() });
+                    if (*r.borrow()) < x {
+                        {
+                            longjmp_1(env_2.with(|v| v.decay()), { (*r.borrow()) + 1 })
+                        };
                     }
                     {
                         {
                             match (
                                 {
                                     libcc2rs::cout().with_mut(|__v: &mut Stream| {
-                                        __v.put_str(&string_bytes((&(*s.borrow()))))
+                                        __v.put_str(&string_bytes(&(*s.borrow())))
                                     });
                                     libcc2rs::cout()
                                 },
-                                { (((*v.borrow()).size()) as u64) },
+                                { ((*v.borrow()).size()) as u64 },
                             ) {
                                 (__tmp_0, mut __tmp_1) => {
-                                    __tmp_0.with_mut(|__v: &mut Stream| __v.put((__tmp_1)));
+                                    __tmp_0.with_mut(|__v: &mut Stream| __v.put(__tmp_1));
                                 }
                             };
                             {
                                 libcc2rs::cout()
-                                    .with_mut(|__v: &mut Stream| __v.put(({ (*r.borrow()) })));
+                                    .with_mut(|__v: &mut Stream| __v.put({ *r.borrow() }));
                             }
                         };
                         {
-                            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(('\n' as i8)));
+                            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put('\n' as i8));
                         }
                     };
-                    return ::libcc2rs::Flow::Return((*r.borrow()));
+                    return ::libcc2rs::Flow::Return(*r.borrow());
                 }
             });
             ::libcc2rs::Flow::Next
@@ -150,11 +150,11 @@ pub fn main() {
 fn main_0() -> i32 {
     {
         {
-            let mut __tmp_2 = { ({ run_3(3) }) };
-            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((__tmp_2)));
+            let mut __tmp_2 = { { run_3(3) } };
+            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(__tmp_2));
         };
         {
-            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(('\n' as i8)));
+            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put('\n' as i8));
         }
     };
     match ::libcc2rs::catch::<()>(&["i"], || {
@@ -168,10 +168,8 @@ fn main_0() -> i32 {
                         }
                     }
                     '__setjmp_1: {
-                        if (__jumps.set(
-                            0,
-                            ({ __cpp2rust_save_mask_0(env_2.with(|v| v.decay()), 0) }),
-                        ) == 0)
+                        if __jumps.set(0, { __cpp2rust_save_mask_0(env_2.with(|v| v.decay()), 0) })
+                            == 0
                         {
                             ::libcc2rs::throw(Ptr::alloc(5), "int", [("i", |__p| Box::new(__p))]);
                         }
@@ -189,13 +187,13 @@ fn main_0() -> i32 {
         Ok(::libcc2rs::Flow::Next) => {}
         Err(__caught) => {
             if let Some(__thrown) = __caught.get::<Ptr<i32>>("i") {
-                let mut e: i32 = (__thrown.read());
+                let mut e: i32 = __thrown.read();
                 {
                     {
-                        libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((e)));
+                        libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(e));
                     };
                     {
-                        libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(('\n' as i8)));
+                        libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put('\n' as i8));
                     }
                 };
             } else {

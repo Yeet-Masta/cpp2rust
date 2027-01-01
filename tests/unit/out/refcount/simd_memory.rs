@@ -15,7 +15,7 @@ pub fn _mm_load_pd_0(mut p: Ptr<f64>) -> ::libcc2rs::Vector<[f64; 2], ::libcc2rs
             &((p).to_any()),
             (::std::mem::size_of::<::libcc2rs::Vector<[f64; 2], ::libcc2rs::Align16>>()),
         );
-        ((__tmp_0).clone())
+        (__tmp_0).clone()
     };
     return (*result.borrow()).clone();
 }
@@ -28,7 +28,7 @@ pub fn _mm_loadu_pd_1(mut p: Ptr<f64>) -> ::libcc2rs::Vector<[f64; 2], ::libcc2r
             &((p).to_any()),
             (::std::mem::size_of::<::libcc2rs::Vector<[f64; 2], ::libcc2rs::Align16>>()),
         );
-        ((__tmp_1).clone())
+        (__tmp_1).clone()
     };
     return (*result.borrow()).clone();
 }
@@ -49,7 +49,7 @@ pub fn _mm_loadh_pd_5(
     mut p: Ptr<f64>,
 ) -> ::libcc2rs::Vector<[f64; 2], ::libcc2rs::Align16> {
     let a: Value<::libcc2rs::Vector<[f64; 2], ::libcc2rs::Align16>> = Rc::new(RefCell::new(a));
-    (*a.borrow_mut()).lanes[(1) as usize] = (p.read());
+    (*a.borrow_mut()).lanes[(1) as usize] = p.read();
     return (*a.borrow()).clone();
 }
 pub fn _mm_loadl_pd_6(
@@ -57,7 +57,7 @@ pub fn _mm_loadl_pd_6(
     mut p: Ptr<f64>,
 ) -> ::libcc2rs::Vector<[f64; 2], ::libcc2rs::Align16> {
     let a: Value<::libcc2rs::Vector<[f64; 2], ::libcc2rs::Align16>> = Rc::new(RefCell::new(a));
-    (*a.borrow_mut()).lanes[(0) as usize] = (p.read());
+    (*a.borrow_mut()).lanes[(0) as usize] = p.read();
     return (*a.borrow()).clone();
 }
 pub fn _mm_store_sd_7(mut p: Ptr<f64>, value: ::libcc2rs::Vector<[f64; 2], ::libcc2rs::Align16>) {
@@ -84,7 +84,7 @@ pub fn _mm_store_pd_10(mut p: Ptr<f64>, value: ::libcc2rs::Vector<[f64; 2], ::li
             &((value.as_pointer()).to_any()),
             (::std::mem::size_of::<::libcc2rs::Vector<[f64; 2], ::libcc2rs::Align16>>()),
         );
-        ((__tmp_2).clone())
+        (__tmp_2).clone()
     };
 }
 pub fn _mm_storeu_pd_11(mut p: Ptr<f64>, value: ::libcc2rs::Vector<[f64; 2], ::libcc2rs::Align16>) {
@@ -96,7 +96,7 @@ pub fn _mm_storeu_pd_11(mut p: Ptr<f64>, value: ::libcc2rs::Vector<[f64; 2], ::l
             &((value.as_pointer()).to_any()),
             (::std::mem::size_of::<::libcc2rs::Vector<[f64; 2], ::libcc2rs::Align16>>()),
         );
-        ((__tmp_3).clone())
+        (__tmp_3).clone()
     };
 }
 pub fn _mm_store1_pd_12(mut p: Ptr<f64>, value: ::libcc2rs::Vector<[f64; 2], ::libcc2rs::Align16>) {
@@ -104,7 +104,7 @@ pub fn _mm_store1_pd_12(mut p: Ptr<f64>, value: ::libcc2rs::Vector<[f64; 2], ::l
         Rc::new(RefCell::new(value));
     let __rhs = {
         elem!(p, 1).write({ (*value.borrow()).lanes[(0) as usize] });
-        (elem!(p, 1).read())
+        elem!(p, 1).read()
     };
     elem!(p, 0).write(__rhs);
 }
@@ -113,7 +113,7 @@ pub fn _mm_store_pd1_13(mut p: Ptr<f64>, value: ::libcc2rs::Vector<[f64; 2], ::l
         Rc::new(RefCell::new(value));
     let __rhs = {
         elem!(p, 1).write({ (*value.borrow()).lanes[(0) as usize] });
-        (elem!(p, 1).read())
+        elem!(p, 1).read()
     };
     elem!(p, 0).write(__rhs);
 }
@@ -134,7 +134,7 @@ pub fn _mm_load_si128_15(
             &((p).to_any()),
             (::std::mem::size_of::<::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>>()),
         );
-        ((__tmp_4).clone())
+        (__tmp_4).clone()
     };
     return (*result.borrow()).clone();
 }
@@ -149,7 +149,7 @@ pub fn _mm_loadu_si128_16(
             &((p).to_any()),
             (::std::mem::size_of::<::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>>()),
         );
-        ((__tmp_5).clone())
+        (__tmp_5).clone()
     };
     return (*result.borrow()).clone();
 }
@@ -157,8 +157,8 @@ pub fn _mm_loadu_si64_17(mut p: AnyPtr) -> ::libcc2rs::Vector<[i64; 2], ::libcc2
     let value: Value<i64> = Rc::new(RefCell::new(0_i64));
     {
         let mut __tmp_6 = { (value.as_pointer()).to_any() };
-        (__tmp_6).memcpy(&(p), (::std::mem::size_of::<i64>()));
-        ((__tmp_6).clone())
+        (__tmp_6).memcpy(&(p), ::std::mem::size_of::<i64>());
+        (__tmp_6).clone()
     };
     return ::libcc2rs::Vector::from(::libcc2rs::simd!(_mm_set_epi64x(
         0,
@@ -169,16 +169,16 @@ pub fn _mm_storeu_si64_18(mut p: AnyPtr, value: ::libcc2rs::Vector<[i64; 2], ::l
     let value: Value<::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>> =
         Rc::new(RefCell::new(value));
     {
-        (p).memcpy(&((value.as_pointer()).to_any()), (8_usize));
-        ((p).clone())
+        (p).memcpy(&((value.as_pointer()).to_any()), 8_usize);
+        (p).clone()
     };
 }
 pub fn _mm_loadu_si32_19(mut p: AnyPtr) -> ::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16> {
     let value: Value<i32> = Rc::new(RefCell::new(0_i32));
     {
         let mut __tmp_7 = { (value.as_pointer()).to_any() };
-        (__tmp_7).memcpy(&(p), (::std::mem::size_of::<i32>()));
-        ((__tmp_7).clone())
+        (__tmp_7).memcpy(&(p), ::std::mem::size_of::<i32>());
+        (__tmp_7).clone()
     };
     return ::libcc2rs::Vector::from(::libcc2rs::simd!(_mm_set_epi64x(
         0,
@@ -189,16 +189,16 @@ pub fn _mm_storeu_si32_20(mut p: AnyPtr, value: ::libcc2rs::Vector<[i64; 2], ::l
     let value: Value<::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>> =
         Rc::new(RefCell::new(value));
     {
-        (p).memcpy(&((value.as_pointer()).to_any()), (4_usize));
-        ((p).clone())
+        (p).memcpy(&((value.as_pointer()).to_any()), 4_usize);
+        (p).clone()
     };
 }
 pub fn _mm_loadu_si16_21(mut p: AnyPtr) -> ::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16> {
     let value: Value<i16> = Rc::new(RefCell::new(0_i16));
     {
         let mut __tmp_8 = { (value.as_pointer()).to_any() };
-        (__tmp_8).memcpy(&(p), (::std::mem::size_of::<i16>()));
-        ((__tmp_8).clone())
+        (__tmp_8).memcpy(&(p), ::std::mem::size_of::<i16>());
+        (__tmp_8).clone()
     };
     return ::libcc2rs::Vector::from(::libcc2rs::simd!(_mm_set_epi64x(
         0,
@@ -209,14 +209,14 @@ pub fn _mm_storeu_si16_22(mut p: AnyPtr, value: ::libcc2rs::Vector<[i64; 2], ::l
     let value: Value<::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>> =
         Rc::new(RefCell::new(value));
     {
-        (p).memcpy(&((value.as_pointer()).to_any()), (2_usize));
-        ((p).clone())
+        (p).memcpy(&((value.as_pointer()).to_any()), 2_usize);
+        (p).clone()
     };
 }
 pub fn _mm_loadl_epi64_23(
     mut p: Ptr<::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>>,
 ) -> ::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16> {
-    return ({ _mm_loadu_si64_17((p).to_any()) });
+    return { _mm_loadu_si64_17((p).to_any()) };
 }
 pub fn _mm_storel_epi64_24(
     mut p: Ptr<::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>>,
@@ -226,8 +226,8 @@ pub fn _mm_storel_epi64_24(
         Rc::new(RefCell::new(value));
     {
         let mut __tmp_9 = { (p).to_any() };
-        (__tmp_9).memcpy(&((value.as_pointer()).to_any()), (8_usize));
-        ((__tmp_9).clone())
+        (__tmp_9).memcpy(&((value.as_pointer()).to_any()), 8_usize);
+        (__tmp_9).clone()
     };
 }
 pub fn _mm_store_si128_25(
@@ -242,7 +242,7 @@ pub fn _mm_store_si128_25(
             &((value.as_pointer()).to_any()),
             (::std::mem::size_of::<::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>>()),
         );
-        ((__tmp_10).clone())
+        (__tmp_10).clone()
     };
 }
 pub fn _mm_storeu_si128_26(
@@ -257,7 +257,7 @@ pub fn _mm_storeu_si128_26(
             &((value.as_pointer()).to_any()),
             (::std::mem::size_of::<::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>>()),
         );
-        ((__tmp_11).clone())
+        (__tmp_11).clone()
     };
 }
 pub fn _mm_stream_pd_27(mut p: AnyPtr, value: ::libcc2rs::Vector<[f64; 2], ::libcc2rs::Align16>) {
@@ -268,7 +268,7 @@ pub fn _mm_stream_pd_27(mut p: AnyPtr, value: ::libcc2rs::Vector<[f64; 2], ::lib
             &((value.as_pointer()).to_any()),
             (::std::mem::size_of::<::libcc2rs::Vector<[f64; 2], ::libcc2rs::Align16>>()),
         );
-        ((p).clone())
+        (p).clone()
     };
 }
 pub fn _mm_stream_si128_28(
@@ -282,7 +282,7 @@ pub fn _mm_stream_si128_28(
             &((value.as_pointer()).to_any()),
             (::std::mem::size_of::<::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>>()),
         );
-        ((p).clone())
+        (p).clone()
     };
 }
 pub fn _mm_stream_si32_29(mut p: AnyPtr, value: i32) {
@@ -290,9 +290,9 @@ pub fn _mm_stream_si32_29(mut p: AnyPtr, value: i32) {
     {
         (p).memcpy(
             &((value.as_pointer()).to_any()),
-            (::std::mem::size_of::<i32>()),
+            ::std::mem::size_of::<i32>(),
         );
-        ((p).clone())
+        (p).clone()
     };
 }
 pub fn _mm_stream_si64_30(mut p: AnyPtr, value: i64) {
@@ -300,9 +300,9 @@ pub fn _mm_stream_si64_30(mut p: AnyPtr, value: i64) {
     {
         (p).memcpy(
             &((value.as_pointer()).to_any()),
-            (::std::mem::size_of::<i64>()),
+            ::std::mem::size_of::<i64>(),
         );
-        ((p).clone())
+        (p).clone()
     };
 }
 pub fn _mm_maskmoveu_si128_31(
@@ -326,9 +326,9 @@ pub fn _mm_maskmoveu_si128_31(
         >((*mask.borrow()).clone())));
     {
         let mut i: i32 = 0;
-        'loop_: while (i < 16) {
+        'loop_: while i < 16 {
             'for_body: {
-                if (((*used.borrow()).lanes[(i) as usize] as i32) < 0) {
+                if ((*used.borrow()).lanes[(i) as usize] as i32) < 0 {
                     elem!(p, i).write({ (*bytes.borrow()).lanes[(i) as usize] });
                 }
             }
@@ -345,7 +345,7 @@ pub fn _mm_load_ps_32(mut p: Ptr<f32>) -> ::libcc2rs::Vector<[f32; 4], ::libcc2r
             &((p).to_any()),
             (::std::mem::size_of::<::libcc2rs::Vector<[f32; 4], ::libcc2rs::Align16>>()),
         );
-        ((__tmp_12).clone())
+        (__tmp_12).clone()
     };
     return (*result.borrow()).clone();
 }
@@ -358,7 +358,7 @@ pub fn _mm_loadu_ps_33(mut p: Ptr<f32>) -> ::libcc2rs::Vector<[f32; 4], ::libcc2
             &((p).to_any()),
             (::std::mem::size_of::<::libcc2rs::Vector<[f32; 4], ::libcc2rs::Align16>>()),
         );
-        ((__tmp_13).clone())
+        (__tmp_13).clone()
     };
     return (*result.borrow()).clone();
 }
@@ -390,7 +390,7 @@ pub fn _mm_store_ps_38(mut p: Ptr<f32>, value: ::libcc2rs::Vector<[f32; 4], ::li
             &((value.as_pointer()).to_any()),
             (::std::mem::size_of::<::libcc2rs::Vector<[f32; 4], ::libcc2rs::Align16>>()),
         );
-        ((__tmp_14).clone())
+        (__tmp_14).clone()
     };
 }
 pub fn _mm_storeu_ps_39(mut p: Ptr<f32>, value: ::libcc2rs::Vector<[f32; 4], ::libcc2rs::Align16>) {
@@ -402,7 +402,7 @@ pub fn _mm_storeu_ps_39(mut p: Ptr<f32>, value: ::libcc2rs::Vector<[f32; 4], ::l
             &((value.as_pointer()).to_any()),
             (::std::mem::size_of::<::libcc2rs::Vector<[f32; 4], ::libcc2rs::Align16>>()),
         );
-        ((__tmp_15).clone())
+        (__tmp_15).clone()
     };
 }
 pub fn _mm_stream_ps_40(mut p: AnyPtr, value: ::libcc2rs::Vector<[f32; 4], ::libcc2rs::Align16>) {
@@ -413,7 +413,7 @@ pub fn _mm_stream_ps_40(mut p: AnyPtr, value: ::libcc2rs::Vector<[f32; 4], ::lib
             &((value.as_pointer()).to_any()),
             (::std::mem::size_of::<::libcc2rs::Vector<[f32; 4], ::libcc2rs::Align16>>()),
         );
-        ((p).clone())
+        (p).clone()
     };
 }
 pub fn _mm_store1_ps_41(mut p: Ptr<f32>, value: ::libcc2rs::Vector<[f32; 4], ::libcc2rs::Align16>) {
@@ -423,13 +423,13 @@ pub fn _mm_store1_ps_41(mut p: Ptr<f32>, value: ::libcc2rs::Vector<[f32; 4], ::l
         let __rhs = {
             let __rhs = {
                 elem!(p, 3).write({ (*value.borrow()).lanes[(0) as usize] });
-                (elem!(p, 3).read())
+                elem!(p, 3).read()
             };
             elem!(p, 2).write(__rhs);
-            (elem!(p, 2).read())
+            elem!(p, 2).read()
         };
         elem!(p, 1).write(__rhs);
-        (elem!(p, 1).read())
+        elem!(p, 1).read()
     };
     elem!(p, 0).write(__rhs);
 }
@@ -440,13 +440,13 @@ pub fn _mm_store_ps1_42(mut p: Ptr<f32>, value: ::libcc2rs::Vector<[f32; 4], ::l
         let __rhs = {
             let __rhs = {
                 elem!(p, 3).write({ (*value.borrow()).lanes[(0) as usize] });
-                (elem!(p, 3).read())
+                elem!(p, 3).read()
             };
             elem!(p, 2).write(__rhs);
-            (elem!(p, 2).read())
+            elem!(p, 2).read()
         };
         elem!(p, 1).write(__rhs);
-        (elem!(p, 1).read())
+        elem!(p, 1).read()
     };
     elem!(p, 0).write(__rhs);
 }
@@ -455,7 +455,7 @@ pub fn _mm_storer_ps_43(mut p: Ptr<f32>, value: ::libcc2rs::Vector<[f32; 4], ::l
         Rc::new(RefCell::new(value));
     {
         let mut i: i32 = 0;
-        'loop_: while (i < 4) {
+        'loop_: while i < 4 {
             'for_body: {
                 elem!(p, i).write({ (*value.borrow()).lanes[(3 - i) as usize] });
             }
@@ -474,16 +474,16 @@ pub fn _mm_lddqu_si128_44(
             &((p).to_any()),
             (::std::mem::size_of::<::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>>()),
         );
-        ((__tmp_16).clone())
+        (__tmp_16).clone()
     };
     return (*result.borrow()).clone();
 }
 pub fn _mm_stream_load_si128_45(
     mut p: AnyPtr,
 ) -> ::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16> {
-    return ({
+    return {
         _mm_load_si128_15(p.reinterpret_cast::<::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>>())
-    });
+    };
 }
 pub fn _mm_broadcast_ss_46(mut p: Ptr<f32>) -> ::libcc2rs::Vector<[f32; 4], ::libcc2rs::Align16> {
     return ::libcc2rs::Vector::from(::libcc2rs::simd!(_mm_set1_ps((p.read()) as _)));
@@ -523,7 +523,7 @@ pub fn _mm256_load_pd_51(mut p: Ptr<f64>) -> ::libcc2rs::Vector<[f64; 4], ::libc
             &((p).to_any()),
             (::std::mem::size_of::<::libcc2rs::Vector<[f64; 4], ::libcc2rs::Align32>>()),
         );
-        ((__tmp_17).clone())
+        (__tmp_17).clone()
     };
     return (*result.borrow()).clone();
 }
@@ -539,7 +539,7 @@ pub fn _mm256_store_pd_52(
             &((value.as_pointer()).to_any()),
             (::std::mem::size_of::<::libcc2rs::Vector<[f64; 4], ::libcc2rs::Align32>>()),
         );
-        ((__tmp_18).clone())
+        (__tmp_18).clone()
     };
 }
 pub fn _mm256_loadu_pd_53(mut p: Ptr<f64>) -> ::libcc2rs::Vector<[f64; 4], ::libcc2rs::Align32> {
@@ -551,7 +551,7 @@ pub fn _mm256_loadu_pd_53(mut p: Ptr<f64>) -> ::libcc2rs::Vector<[f64; 4], ::lib
             &((p).to_any()),
             (::std::mem::size_of::<::libcc2rs::Vector<[f64; 4], ::libcc2rs::Align32>>()),
         );
-        ((__tmp_19).clone())
+        (__tmp_19).clone()
     };
     return (*result.borrow()).clone();
 }
@@ -567,7 +567,7 @@ pub fn _mm256_storeu_pd_54(
             &((value.as_pointer()).to_any()),
             (::std::mem::size_of::<::libcc2rs::Vector<[f64; 4], ::libcc2rs::Align32>>()),
         );
-        ((__tmp_20).clone())
+        (__tmp_20).clone()
     };
 }
 pub fn _mm256_stream_pd_55(
@@ -581,7 +581,7 @@ pub fn _mm256_stream_pd_55(
             &((value.as_pointer()).to_any()),
             (::std::mem::size_of::<::libcc2rs::Vector<[f64; 4], ::libcc2rs::Align32>>()),
         );
-        ((p).clone())
+        (p).clone()
     };
 }
 pub fn _mm256_load_ps_56(mut p: Ptr<f32>) -> ::libcc2rs::Vector<[f32; 8], ::libcc2rs::Align32> {
@@ -593,7 +593,7 @@ pub fn _mm256_load_ps_56(mut p: Ptr<f32>) -> ::libcc2rs::Vector<[f32; 8], ::libc
             &((p).to_any()),
             (::std::mem::size_of::<::libcc2rs::Vector<[f32; 8], ::libcc2rs::Align32>>()),
         );
-        ((__tmp_21).clone())
+        (__tmp_21).clone()
     };
     return (*result.borrow()).clone();
 }
@@ -609,7 +609,7 @@ pub fn _mm256_store_ps_57(
             &((value.as_pointer()).to_any()),
             (::std::mem::size_of::<::libcc2rs::Vector<[f32; 8], ::libcc2rs::Align32>>()),
         );
-        ((__tmp_22).clone())
+        (__tmp_22).clone()
     };
 }
 pub fn _mm256_loadu_ps_58(mut p: Ptr<f32>) -> ::libcc2rs::Vector<[f32; 8], ::libcc2rs::Align32> {
@@ -621,7 +621,7 @@ pub fn _mm256_loadu_ps_58(mut p: Ptr<f32>) -> ::libcc2rs::Vector<[f32; 8], ::lib
             &((p).to_any()),
             (::std::mem::size_of::<::libcc2rs::Vector<[f32; 8], ::libcc2rs::Align32>>()),
         );
-        ((__tmp_23).clone())
+        (__tmp_23).clone()
     };
     return (*result.borrow()).clone();
 }
@@ -637,7 +637,7 @@ pub fn _mm256_storeu_ps_59(
             &((value.as_pointer()).to_any()),
             (::std::mem::size_of::<::libcc2rs::Vector<[f32; 8], ::libcc2rs::Align32>>()),
         );
-        ((__tmp_24).clone())
+        (__tmp_24).clone()
     };
 }
 pub fn _mm256_stream_ps_60(
@@ -651,7 +651,7 @@ pub fn _mm256_stream_ps_60(
             &((value.as_pointer()).to_any()),
             (::std::mem::size_of::<::libcc2rs::Vector<[f32; 8], ::libcc2rs::Align32>>()),
         );
-        ((p).clone())
+        (p).clone()
     };
 }
 pub fn _mm256_load_si256_61(
@@ -665,7 +665,7 @@ pub fn _mm256_load_si256_61(
             &((p).to_any()),
             (::std::mem::size_of::<::libcc2rs::Vector<[i64; 4], ::libcc2rs::Align32>>()),
         );
-        ((__tmp_25).clone())
+        (__tmp_25).clone()
     };
     return (*result.borrow()).clone();
 }
@@ -680,7 +680,7 @@ pub fn _mm256_loadu_si256_62(
             &((p).to_any()),
             (::std::mem::size_of::<::libcc2rs::Vector<[i64; 4], ::libcc2rs::Align32>>()),
         );
-        ((__tmp_26).clone())
+        (__tmp_26).clone()
     };
     return (*result.borrow()).clone();
 }
@@ -695,7 +695,7 @@ pub fn _mm256_lddqu_si256_63(
             &((p).to_any()),
             (::std::mem::size_of::<::libcc2rs::Vector<[i64; 4], ::libcc2rs::Align32>>()),
         );
-        ((__tmp_27).clone())
+        (__tmp_27).clone()
     };
     return (*result.borrow()).clone();
 }
@@ -711,7 +711,7 @@ pub fn _mm256_store_si256_64(
             &((value.as_pointer()).to_any()),
             (::std::mem::size_of::<::libcc2rs::Vector<[i64; 4], ::libcc2rs::Align32>>()),
         );
-        ((__tmp_28).clone())
+        (__tmp_28).clone()
     };
 }
 pub fn _mm256_storeu_si256_65(
@@ -726,7 +726,7 @@ pub fn _mm256_storeu_si256_65(
             &((value.as_pointer()).to_any()),
             (::std::mem::size_of::<::libcc2rs::Vector<[i64; 4], ::libcc2rs::Align32>>()),
         );
-        ((__tmp_29).clone())
+        (__tmp_29).clone()
     };
 }
 pub fn _mm256_stream_si256_66(
@@ -740,7 +740,7 @@ pub fn _mm256_stream_si256_66(
             &((value.as_pointer()).to_any()),
             (::std::mem::size_of::<::libcc2rs::Vector<[i64; 4], ::libcc2rs::Align32>>()),
         );
-        ((p).clone())
+        (p).clone()
     };
 }
 pub fn _mm_maskload_ps_67(
@@ -761,10 +761,10 @@ pub fn _mm_maskload_ps_67(
         >((*mask.borrow()).clone())));
     {
         let mut i: i32 = 0;
-        'loop_: while (i < 4) {
+        'loop_: while i < 4 {
             'for_body: {
-                if ((*used.borrow()).lanes[(i) as usize] < 0) {
-                    (*result.borrow_mut()).lanes[(i) as usize] = (elem!(p, i).read());
+                if (*used.borrow()).lanes[(i) as usize] < 0 {
+                    (*result.borrow_mut()).lanes[(i) as usize] = elem!(p, i).read();
                 }
             }
             i.prefix_inc();
@@ -790,9 +790,9 @@ pub fn _mm_maskstore_ps_68(
         >((*mask.borrow()).clone())));
     {
         let mut i: i32 = 0;
-        'loop_: while (i < 4) {
+        'loop_: while i < 4 {
             'for_body: {
-                if ((*used.borrow()).lanes[(i) as usize] < 0) {
+                if (*used.borrow()).lanes[(i) as usize] < 0 {
                     elem!(p, i).write({ (*lanes.borrow()).lanes[(i) as usize] });
                 }
             }
@@ -815,10 +815,10 @@ pub fn _mm_maskload_pd_69(
         Rc::new(RefCell::new((*mask.borrow()).clone()));
     {
         let mut i: i32 = 0;
-        'loop_: while (i < 2) {
+        'loop_: while i < 2 {
             'for_body: {
-                if ((*used.borrow()).lanes[(i) as usize] < 0_i64) {
-                    (*result.borrow_mut()).lanes[(i) as usize] = (elem!(p, i).read());
+                if (*used.borrow()).lanes[(i) as usize] < 0_i64 {
+                    (*result.borrow_mut()).lanes[(i) as usize] = elem!(p, i).read();
                 }
             }
             i.prefix_inc();
@@ -841,9 +841,9 @@ pub fn _mm_maskstore_pd_70(
         Rc::new(RefCell::new((*mask.borrow()).clone()));
     {
         let mut i: i32 = 0;
-        'loop_: while (i < 2) {
+        'loop_: while i < 2 {
             'for_body: {
-                if ((*used.borrow()).lanes[(i) as usize] < 0_i64) {
+                if (*used.borrow()).lanes[(i) as usize] < 0_i64 {
                     elem!(p, i).write({ (*lanes.borrow()).lanes[(i) as usize] });
                 }
             }
@@ -869,10 +869,10 @@ pub fn _mm256_maskload_ps_71(
         >((*mask.borrow()).clone())));
     {
         let mut i: i32 = 0;
-        'loop_: while (i < 8) {
+        'loop_: while i < 8 {
             'for_body: {
-                if ((*used.borrow()).lanes[(i) as usize] < 0) {
-                    (*result.borrow_mut()).lanes[(i) as usize] = (elem!(p, i).read());
+                if (*used.borrow()).lanes[(i) as usize] < 0 {
+                    (*result.borrow_mut()).lanes[(i) as usize] = elem!(p, i).read();
                 }
             }
             i.prefix_inc();
@@ -898,9 +898,9 @@ pub fn _mm256_maskstore_ps_72(
         >((*mask.borrow()).clone())));
     {
         let mut i: i32 = 0;
-        'loop_: while (i < 8) {
+        'loop_: while i < 8 {
             'for_body: {
-                if ((*used.borrow()).lanes[(i) as usize] < 0) {
+                if (*used.borrow()).lanes[(i) as usize] < 0 {
                     elem!(p, i).write({ (*lanes.borrow()).lanes[(i) as usize] });
                 }
             }
@@ -923,10 +923,10 @@ pub fn _mm256_maskload_pd_73(
         Rc::new(RefCell::new((*mask.borrow()).clone()));
     {
         let mut i: i32 = 0;
-        'loop_: while (i < 4) {
+        'loop_: while i < 4 {
             'for_body: {
-                if ((*used.borrow()).lanes[(i) as usize] < 0_i64) {
-                    (*result.borrow_mut()).lanes[(i) as usize] = (elem!(p, i).read());
+                if (*used.borrow()).lanes[(i) as usize] < 0_i64 {
+                    (*result.borrow_mut()).lanes[(i) as usize] = elem!(p, i).read();
                 }
             }
             i.prefix_inc();
@@ -949,9 +949,9 @@ pub fn _mm256_maskstore_pd_74(
         Rc::new(RefCell::new((*mask.borrow()).clone()));
     {
         let mut i: i32 = 0;
-        'loop_: while (i < 4) {
+        'loop_: while i < 4 {
             'for_body: {
-                if ((*used.borrow()).lanes[(i) as usize] < 0_i64) {
+                if (*used.borrow()).lanes[(i) as usize] < 0_i64 {
                     elem!(p, i).write({ (*lanes.borrow()).lanes[(i) as usize] });
                 }
             }
@@ -975,21 +975,21 @@ pub fn _mm256_storeu2_m128_76(
 ) {
     let value: Value<::libcc2rs::Vector<[f32; 8], ::libcc2rs::Align32>> =
         Rc::new(RefCell::new(value));
-    ({
+    {
         _mm_storeu_ps_39((low).clone(), {
             ::libcc2rs::Vector::from(::libcc2rs::simd!(_mm256_castps256_ps128(
                 ((*value.borrow()).clone()).into()
             )))
         })
-    });
-    ({
+    };
+    {
         _mm_storeu_ps_39((high).clone(), {
             ::libcc2rs::Vector::from(::libcc2rs::simd!(_mm256_extractf128_ps(
                 ((*value.borrow()).clone()).into(),
                 1
             )))
         })
-    });
+    };
 }
 pub fn _mm256_loadu2_m128d_77(
     mut high: Ptr<f64>,
@@ -1007,21 +1007,21 @@ pub fn _mm256_storeu2_m128d_78(
 ) {
     let value: Value<::libcc2rs::Vector<[f64; 4], ::libcc2rs::Align32>> =
         Rc::new(RefCell::new(value));
-    ({
+    {
         _mm_storeu_pd_11((low).clone(), {
             ::libcc2rs::Vector::from(::libcc2rs::simd!(_mm256_castpd256_pd128(
                 ((*value.borrow()).clone()).into()
             )))
         })
-    });
-    ({
+    };
+    {
         _mm_storeu_pd_11((high).clone(), {
             ::libcc2rs::Vector::from(::libcc2rs::simd!(_mm256_extractf128_pd(
                 ((*value.borrow()).clone()).into(),
                 1
             )))
         })
-    });
+    };
 }
 pub fn _mm256_loadu2_m128i_79(
     mut high: Ptr<::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>>,
@@ -1039,30 +1039,30 @@ pub fn _mm256_storeu2_m128i_80(
 ) {
     let value: Value<::libcc2rs::Vector<[i64; 4], ::libcc2rs::Align32>> =
         Rc::new(RefCell::new(value));
-    ({
+    {
         _mm_storeu_si128_26((low).clone(), {
             ::libcc2rs::Vector::from(::libcc2rs::simd!(_mm256_castsi256_si128(
                 ((*value.borrow()).clone()).into()
             )))
         })
-    });
-    ({
+    };
+    {
         _mm_storeu_si128_26((high).clone(), {
             ::libcc2rs::Vector::from(::libcc2rs::simd!(_mm256_extractf128_si256(
                 ((*value.borrow()).clone()).into(),
                 1
             )))
         })
-    });
+    };
 }
 pub fn _mm256_stream_load_si256_81(
     mut p: AnyPtr,
 ) -> ::libcc2rs::Vector<[i64; 4], ::libcc2rs::Align32> {
-    return ({
+    return {
         _mm256_load_si256_61(
             p.reinterpret_cast::<::libcc2rs::Vector<[i64; 4], ::libcc2rs::Align32>>(),
         )
-    });
+    };
 }
 pub fn _mm_maskload_epi32_82(
     mut p: Ptr<i32>,
@@ -1082,10 +1082,10 @@ pub fn _mm_maskload_epi32_82(
         >((*mask.borrow()).clone())));
     {
         let mut i: i32 = 0;
-        'loop_: while (i < 4) {
+        'loop_: while i < 4 {
             'for_body: {
-                if ((*used.borrow()).lanes[(i) as usize] < 0) {
-                    (*result.borrow_mut()).lanes[(i) as usize] = (elem!(p, i).read());
+                if (*used.borrow()).lanes[(i) as usize] < 0 {
+                    (*result.borrow_mut()).lanes[(i) as usize] = elem!(p, i).read();
                 }
             }
             i.prefix_inc();
@@ -1117,9 +1117,9 @@ pub fn _mm_maskstore_epi32_83(
         >((*mask.borrow()).clone())));
     {
         let mut i: i32 = 0;
-        'loop_: while (i < 4) {
+        'loop_: while i < 4 {
             'for_body: {
-                if ((*used.borrow()).lanes[(i) as usize] < 0) {
+                if (*used.borrow()).lanes[(i) as usize] < 0 {
                     elem!(p, i).write({ (*lanes.borrow()).lanes[(i) as usize] });
                 }
             }
@@ -1142,10 +1142,10 @@ pub fn _mm_maskload_epi64_84(
         Rc::new(RefCell::new((*mask.borrow()).clone()));
     {
         let mut i: i32 = 0;
-        'loop_: while (i < 2) {
+        'loop_: while i < 2 {
             'for_body: {
-                if ((*used.borrow()).lanes[(i) as usize] < 0_i64) {
-                    (*result.borrow_mut()).lanes[(i) as usize] = (elem!(p, i).read());
+                if (*used.borrow()).lanes[(i) as usize] < 0_i64 {
+                    (*result.borrow_mut()).lanes[(i) as usize] = elem!(p, i).read();
                 }
             }
             i.prefix_inc();
@@ -1168,9 +1168,9 @@ pub fn _mm_maskstore_epi64_85(
         Rc::new(RefCell::new((*mask.borrow()).clone()));
     {
         let mut i: i32 = 0;
-        'loop_: while (i < 2) {
+        'loop_: while i < 2 {
             'for_body: {
-                if ((*used.borrow()).lanes[(i) as usize] < 0_i64) {
+                if (*used.borrow()).lanes[(i) as usize] < 0_i64 {
                     elem!(p, i).write({ (*lanes.borrow()).lanes[(i) as usize] });
                 }
             }
@@ -1196,10 +1196,10 @@ pub fn _mm256_maskload_epi32_86(
         >((*mask.borrow()).clone())));
     {
         let mut i: i32 = 0;
-        'loop_: while (i < 8) {
+        'loop_: while i < 8 {
             'for_body: {
-                if ((*used.borrow()).lanes[(i) as usize] < 0) {
-                    (*result.borrow_mut()).lanes[(i) as usize] = (elem!(p, i).read());
+                if (*used.borrow()).lanes[(i) as usize] < 0 {
+                    (*result.borrow_mut()).lanes[(i) as usize] = elem!(p, i).read();
                 }
             }
             i.prefix_inc();
@@ -1231,9 +1231,9 @@ pub fn _mm256_maskstore_epi32_87(
         >((*mask.borrow()).clone())));
     {
         let mut i: i32 = 0;
-        'loop_: while (i < 8) {
+        'loop_: while i < 8 {
             'for_body: {
-                if ((*used.borrow()).lanes[(i) as usize] < 0) {
+                if (*used.borrow()).lanes[(i) as usize] < 0 {
                     elem!(p, i).write({ (*lanes.borrow()).lanes[(i) as usize] });
                 }
             }
@@ -1256,10 +1256,10 @@ pub fn _mm256_maskload_epi64_88(
         Rc::new(RefCell::new((*mask.borrow()).clone()));
     {
         let mut i: i32 = 0;
-        'loop_: while (i < 4) {
+        'loop_: while i < 4 {
             'for_body: {
-                if ((*used.borrow()).lanes[(i) as usize] < 0_i64) {
-                    (*result.borrow_mut()).lanes[(i) as usize] = (elem!(p, i).read());
+                if (*used.borrow()).lanes[(i) as usize] < 0_i64 {
+                    (*result.borrow_mut()).lanes[(i) as usize] = elem!(p, i).read();
                 }
             }
             i.prefix_inc();
@@ -1282,9 +1282,9 @@ pub fn _mm256_maskstore_epi64_89(
         Rc::new(RefCell::new((*mask.borrow()).clone()));
     {
         let mut i: i32 = 0;
-        'loop_: while (i < 4) {
+        'loop_: while i < 4 {
             'for_body: {
-                if ((*used.borrow()).lanes[(i) as usize] < 0_i64) {
+                if (*used.borrow()).lanes[(i) as usize] < 0_i64 {
                     elem!(p, i).write({ (*lanes.borrow()).lanes[(i) as usize] });
                 }
             }
@@ -1327,11 +1327,11 @@ pub fn _mm_mask_i32gather_epi32_90(
         >((*mask.borrow()).clone())));
     {
         let mut i: i32 = 0;
-        'loop_: while (i < 4) {
+        'loop_: while i < 4 {
             'for_body: {
                 (*result.borrow_mut()).lanes[(i) as usize] =
                     { (*others.borrow()).lanes[(i) as usize] };
-                if ((*used.borrow()).lanes[(i) as usize] < 0) {
+                if (*used.borrow()).lanes[(i) as usize] < 0 {
                     let value: Value<i32> = Rc::new(RefCell::new(0_i32));
                     {
                         let mut __tmp_30 = { (value.as_pointer()).to_any() };
@@ -1344,11 +1344,11 @@ pub fn _mm_mask_i32gather_epi32_90(
                                 ))
                                 .to_any()
                             }),
-                            (::std::mem::size_of::<i32>()),
+                            ::std::mem::size_of::<i32>(),
                         );
-                        ((__tmp_30).clone())
+                        (__tmp_30).clone()
                     };
-                    (*result.borrow_mut()).lanes[(i) as usize] = { (*value.borrow()) };
+                    (*result.borrow_mut()).lanes[(i) as usize] = { *value.borrow() };
                 }
             }
             i.prefix_inc();
@@ -1378,7 +1378,7 @@ pub fn _mm_i32gather_epi32_91(
         >((*index.borrow()).clone())));
     {
         let mut i: i32 = 0;
-        'loop_: while (i < 4) {
+        'loop_: while i < 4 {
             'for_body: {
                 let value: Value<i32> = Rc::new(RefCell::new(0_i32));
                 {
@@ -1391,11 +1391,11 @@ pub fn _mm_i32gather_epi32_91(
                             ))
                             .to_any()
                         }),
-                        (::std::mem::size_of::<i32>()),
+                        ::std::mem::size_of::<i32>(),
                     );
-                    ((__tmp_31).clone())
+                    (__tmp_31).clone()
                 };
-                (*result.borrow_mut()).lanes[(i) as usize] = { (*value.borrow()) };
+                (*result.borrow_mut()).lanes[(i) as usize] = { *value.borrow() };
             }
             i.prefix_inc();
         }
@@ -1434,11 +1434,11 @@ pub fn _mm_mask_i32gather_epi64_92(
         Rc::new(RefCell::new((*mask.borrow()).clone()));
     {
         let mut i: i32 = 0;
-        'loop_: while (i < 2) {
+        'loop_: while i < 2 {
             'for_body: {
                 (*result.borrow_mut()).lanes[(i) as usize] =
                     { (*others.borrow()).lanes[(i) as usize] };
-                if ((*used.borrow()).lanes[(i) as usize] < 0_i64) {
+                if (*used.borrow()).lanes[(i) as usize] < 0_i64 {
                     let value: Value<i64> = Rc::new(RefCell::new(0_i64));
                     {
                         let mut __tmp_32 = { (value.as_pointer()).to_any() };
@@ -1451,11 +1451,11 @@ pub fn _mm_mask_i32gather_epi64_92(
                                 ))
                                 .to_any()
                             }),
-                            (::std::mem::size_of::<i64>()),
+                            ::std::mem::size_of::<i64>(),
                         );
-                        ((__tmp_32).clone())
+                        (__tmp_32).clone()
                     };
-                    (*result.borrow_mut()).lanes[(i) as usize] = { (*value.borrow()) };
+                    (*result.borrow_mut()).lanes[(i) as usize] = { *value.borrow() };
                 }
             }
             i.prefix_inc();
@@ -1482,7 +1482,7 @@ pub fn _mm_i32gather_epi64_93(
         >((*index.borrow()).clone())));
     {
         let mut i: i32 = 0;
-        'loop_: while (i < 2) {
+        'loop_: while i < 2 {
             'for_body: {
                 let value: Value<i64> = Rc::new(RefCell::new(0_i64));
                 {
@@ -1495,11 +1495,11 @@ pub fn _mm_i32gather_epi64_93(
                             ))
                             .to_any()
                         }),
-                        (::std::mem::size_of::<i64>()),
+                        ::std::mem::size_of::<i64>(),
                     );
-                    ((__tmp_33).clone())
+                    (__tmp_33).clone()
                 };
-                (*result.borrow_mut()).lanes[(i) as usize] = { (*value.borrow()) };
+                (*result.borrow_mut()).lanes[(i) as usize] = { *value.borrow() };
             }
             i.prefix_inc();
         }
@@ -1538,11 +1538,11 @@ pub fn _mm_mask_i32gather_ps_94(
         >((*mask.borrow()).clone())));
     {
         let mut i: i32 = 0;
-        'loop_: while (i < 4) {
+        'loop_: while i < 4 {
             'for_body: {
                 (*result.borrow_mut()).lanes[(i) as usize] =
                     { (*others.borrow()).lanes[(i) as usize] };
-                if ((*used.borrow()).lanes[(i) as usize] < 0) {
+                if (*used.borrow()).lanes[(i) as usize] < 0 {
                     let value: Value<f32> = Rc::new(RefCell::new(0_f32));
                     {
                         let mut __tmp_34 = { (value.as_pointer()).to_any() };
@@ -1555,11 +1555,11 @@ pub fn _mm_mask_i32gather_ps_94(
                                 ))
                                 .to_any()
                             }),
-                            (::std::mem::size_of::<f32>()),
+                            ::std::mem::size_of::<f32>(),
                         );
-                        ((__tmp_34).clone())
+                        (__tmp_34).clone()
                     };
-                    (*result.borrow_mut()).lanes[(i) as usize] = { (*value.borrow()) };
+                    (*result.borrow_mut()).lanes[(i) as usize] = { *value.borrow() };
                 }
             }
             i.prefix_inc();
@@ -1586,7 +1586,7 @@ pub fn _mm_i32gather_ps_95(
         >((*index.borrow()).clone())));
     {
         let mut i: i32 = 0;
-        'loop_: while (i < 4) {
+        'loop_: while i < 4 {
             'for_body: {
                 let value: Value<f32> = Rc::new(RefCell::new(0_f32));
                 {
@@ -1599,11 +1599,11 @@ pub fn _mm_i32gather_ps_95(
                             ))
                             .to_any()
                         }),
-                        (::std::mem::size_of::<f32>()),
+                        ::std::mem::size_of::<f32>(),
                     );
-                    ((__tmp_35).clone())
+                    (__tmp_35).clone()
                 };
-                (*result.borrow_mut()).lanes[(i) as usize] = { (*value.borrow()) };
+                (*result.borrow_mut()).lanes[(i) as usize] = { *value.borrow() };
             }
             i.prefix_inc();
         }
@@ -1642,11 +1642,11 @@ pub fn _mm_mask_i32gather_pd_96(
         >((*mask.borrow()).clone())));
     {
         let mut i: i32 = 0;
-        'loop_: while (i < 2) {
+        'loop_: while i < 2 {
             'for_body: {
                 (*result.borrow_mut()).lanes[(i) as usize] =
                     { (*others.borrow()).lanes[(i) as usize] };
-                if ((*used.borrow()).lanes[(i) as usize] < 0_i64) {
+                if (*used.borrow()).lanes[(i) as usize] < 0_i64 {
                     let value: Value<f64> = Rc::new(RefCell::new(0_f64));
                     {
                         let mut __tmp_36 = { (value.as_pointer()).to_any() };
@@ -1659,11 +1659,11 @@ pub fn _mm_mask_i32gather_pd_96(
                                 ))
                                 .to_any()
                             }),
-                            (::std::mem::size_of::<f64>()),
+                            ::std::mem::size_of::<f64>(),
                         );
-                        ((__tmp_36).clone())
+                        (__tmp_36).clone()
                     };
-                    (*result.borrow_mut()).lanes[(i) as usize] = { (*value.borrow()) };
+                    (*result.borrow_mut()).lanes[(i) as usize] = { *value.borrow() };
                 }
             }
             i.prefix_inc();
@@ -1690,7 +1690,7 @@ pub fn _mm_i32gather_pd_97(
         >((*index.borrow()).clone())));
     {
         let mut i: i32 = 0;
-        'loop_: while (i < 2) {
+        'loop_: while i < 2 {
             'for_body: {
                 let value: Value<f64> = Rc::new(RefCell::new(0_f64));
                 {
@@ -1703,11 +1703,11 @@ pub fn _mm_i32gather_pd_97(
                             ))
                             .to_any()
                         }),
-                        (::std::mem::size_of::<f64>()),
+                        ::std::mem::size_of::<f64>(),
                     );
-                    ((__tmp_37).clone())
+                    (__tmp_37).clone()
                 };
-                (*result.borrow_mut()).lanes[(i) as usize] = { (*value.borrow()) };
+                (*result.borrow_mut()).lanes[(i) as usize] = { *value.borrow() };
             }
             i.prefix_inc();
         }
@@ -1746,11 +1746,11 @@ pub fn _mm_mask_i64gather_epi32_98(
         >((*mask.borrow()).clone())));
     {
         let mut i: i32 = 0;
-        'loop_: while (i < 2) {
+        'loop_: while i < 2 {
             'for_body: {
                 (*result.borrow_mut()).lanes[(i) as usize] =
                     { (*others.borrow()).lanes[(i) as usize] };
-                if ((*used.borrow()).lanes[(i) as usize] < 0) {
+                if (*used.borrow()).lanes[(i) as usize] < 0 {
                     let value: Value<i32> = Rc::new(RefCell::new(0_i32));
                     {
                         let mut __tmp_38 = { (value.as_pointer()).to_any() };
@@ -1762,11 +1762,11 @@ pub fn _mm_mask_i64gather_epi32_98(
                                 ))
                                 .to_any()
                             }),
-                            (::std::mem::size_of::<i32>()),
+                            ::std::mem::size_of::<i32>(),
                         );
-                        ((__tmp_38).clone())
+                        (__tmp_38).clone()
                     };
-                    (*result.borrow_mut()).lanes[(i) as usize] = { (*value.borrow()) };
+                    (*result.borrow_mut()).lanes[(i) as usize] = { *value.borrow() };
                 }
             }
             i.prefix_inc();
@@ -1793,7 +1793,7 @@ pub fn _mm_i64gather_epi32_99(
         Rc::new(RefCell::new((*index.borrow()).clone()));
     {
         let mut i: i32 = 0;
-        'loop_: while (i < 2) {
+        'loop_: while i < 2 {
             'for_body: {
                 let value: Value<i32> = Rc::new(RefCell::new(0_i32));
                 {
@@ -1805,11 +1805,11 @@ pub fn _mm_i64gather_epi32_99(
                             ))
                             .to_any()
                         }),
-                        (::std::mem::size_of::<i32>()),
+                        ::std::mem::size_of::<i32>(),
                     );
-                    ((__tmp_39).clone())
+                    (__tmp_39).clone()
                 };
-                (*result.borrow_mut()).lanes[(i) as usize] = { (*value.borrow()) };
+                (*result.borrow_mut()).lanes[(i) as usize] = { *value.borrow() };
             }
             i.prefix_inc();
         }
@@ -1845,11 +1845,11 @@ pub fn _mm_mask_i64gather_epi64_100(
         Rc::new(RefCell::new((*mask.borrow()).clone()));
     {
         let mut i: i32 = 0;
-        'loop_: while (i < 2) {
+        'loop_: while i < 2 {
             'for_body: {
                 (*result.borrow_mut()).lanes[(i) as usize] =
                     { (*others.borrow()).lanes[(i) as usize] };
-                if ((*used.borrow()).lanes[(i) as usize] < 0_i64) {
+                if (*used.borrow()).lanes[(i) as usize] < 0_i64 {
                     let value: Value<i64> = Rc::new(RefCell::new(0_i64));
                     {
                         let mut __tmp_40 = { (value.as_pointer()).to_any() };
@@ -1861,11 +1861,11 @@ pub fn _mm_mask_i64gather_epi64_100(
                                 ))
                                 .to_any()
                             }),
-                            (::std::mem::size_of::<i64>()),
+                            ::std::mem::size_of::<i64>(),
                         );
-                        ((__tmp_40).clone())
+                        (__tmp_40).clone()
                     };
-                    (*result.borrow_mut()).lanes[(i) as usize] = { (*value.borrow()) };
+                    (*result.borrow_mut()).lanes[(i) as usize] = { *value.borrow() };
                 }
             }
             i.prefix_inc();
@@ -1889,7 +1889,7 @@ pub fn _mm_i64gather_epi64_101(
         Rc::new(RefCell::new((*index.borrow()).clone()));
     {
         let mut i: i32 = 0;
-        'loop_: while (i < 2) {
+        'loop_: while i < 2 {
             'for_body: {
                 let value: Value<i64> = Rc::new(RefCell::new(0_i64));
                 {
@@ -1901,11 +1901,11 @@ pub fn _mm_i64gather_epi64_101(
                             ))
                             .to_any()
                         }),
-                        (::std::mem::size_of::<i64>()),
+                        ::std::mem::size_of::<i64>(),
                     );
-                    ((__tmp_41).clone())
+                    (__tmp_41).clone()
                 };
-                (*result.borrow_mut()).lanes[(i) as usize] = { (*value.borrow()) };
+                (*result.borrow_mut()).lanes[(i) as usize] = { *value.borrow() };
             }
             i.prefix_inc();
         }
@@ -1941,11 +1941,11 @@ pub fn _mm_mask_i64gather_ps_102(
         >((*mask.borrow()).clone())));
     {
         let mut i: i32 = 0;
-        'loop_: while (i < 2) {
+        'loop_: while i < 2 {
             'for_body: {
                 (*result.borrow_mut()).lanes[(i) as usize] =
                     { (*others.borrow()).lanes[(i) as usize] };
-                if ((*used.borrow()).lanes[(i) as usize] < 0) {
+                if (*used.borrow()).lanes[(i) as usize] < 0 {
                     let value: Value<f32> = Rc::new(RefCell::new(0_f32));
                     {
                         let mut __tmp_42 = { (value.as_pointer()).to_any() };
@@ -1957,11 +1957,11 @@ pub fn _mm_mask_i64gather_ps_102(
                                 ))
                                 .to_any()
                             }),
-                            (::std::mem::size_of::<f32>()),
+                            ::std::mem::size_of::<f32>(),
                         );
-                        ((__tmp_42).clone())
+                        (__tmp_42).clone()
                     };
-                    (*result.borrow_mut()).lanes[(i) as usize] = { (*value.borrow()) };
+                    (*result.borrow_mut()).lanes[(i) as usize] = { *value.borrow() };
                 }
             }
             i.prefix_inc();
@@ -1985,7 +1985,7 @@ pub fn _mm_i64gather_ps_103(
         Rc::new(RefCell::new((*index.borrow()).clone()));
     {
         let mut i: i32 = 0;
-        'loop_: while (i < 2) {
+        'loop_: while i < 2 {
             'for_body: {
                 let value: Value<f32> = Rc::new(RefCell::new(0_f32));
                 {
@@ -1997,11 +1997,11 @@ pub fn _mm_i64gather_ps_103(
                             ))
                             .to_any()
                         }),
-                        (::std::mem::size_of::<f32>()),
+                        ::std::mem::size_of::<f32>(),
                     );
-                    ((__tmp_43).clone())
+                    (__tmp_43).clone()
                 };
-                (*result.borrow_mut()).lanes[(i) as usize] = { (*value.borrow()) };
+                (*result.borrow_mut()).lanes[(i) as usize] = { *value.borrow() };
             }
             i.prefix_inc();
         }
@@ -2037,11 +2037,11 @@ pub fn _mm_mask_i64gather_pd_104(
         >((*mask.borrow()).clone())));
     {
         let mut i: i32 = 0;
-        'loop_: while (i < 2) {
+        'loop_: while i < 2 {
             'for_body: {
                 (*result.borrow_mut()).lanes[(i) as usize] =
                     { (*others.borrow()).lanes[(i) as usize] };
-                if ((*used.borrow()).lanes[(i) as usize] < 0_i64) {
+                if (*used.borrow()).lanes[(i) as usize] < 0_i64 {
                     let value: Value<f64> = Rc::new(RefCell::new(0_f64));
                     {
                         let mut __tmp_44 = { (value.as_pointer()).to_any() };
@@ -2053,11 +2053,11 @@ pub fn _mm_mask_i64gather_pd_104(
                                 ))
                                 .to_any()
                             }),
-                            (::std::mem::size_of::<f64>()),
+                            ::std::mem::size_of::<f64>(),
                         );
-                        ((__tmp_44).clone())
+                        (__tmp_44).clone()
                     };
-                    (*result.borrow_mut()).lanes[(i) as usize] = { (*value.borrow()) };
+                    (*result.borrow_mut()).lanes[(i) as usize] = { *value.borrow() };
                 }
             }
             i.prefix_inc();
@@ -2081,7 +2081,7 @@ pub fn _mm_i64gather_pd_105(
         Rc::new(RefCell::new((*index.borrow()).clone()));
     {
         let mut i: i32 = 0;
-        'loop_: while (i < 2) {
+        'loop_: while i < 2 {
             'for_body: {
                 let value: Value<f64> = Rc::new(RefCell::new(0_f64));
                 {
@@ -2093,11 +2093,11 @@ pub fn _mm_i64gather_pd_105(
                             ))
                             .to_any()
                         }),
-                        (::std::mem::size_of::<f64>()),
+                        ::std::mem::size_of::<f64>(),
                     );
-                    ((__tmp_45).clone())
+                    (__tmp_45).clone()
                 };
-                (*result.borrow_mut()).lanes[(i) as usize] = { (*value.borrow()) };
+                (*result.borrow_mut()).lanes[(i) as usize] = { *value.borrow() };
             }
             i.prefix_inc();
         }
@@ -2139,11 +2139,11 @@ pub fn _mm256_mask_i32gather_epi32_106(
         >((*mask.borrow()).clone())));
     {
         let mut i: i32 = 0;
-        'loop_: while (i < 8) {
+        'loop_: while i < 8 {
             'for_body: {
                 (*result.borrow_mut()).lanes[(i) as usize] =
                     { (*others.borrow()).lanes[(i) as usize] };
-                if ((*used.borrow()).lanes[(i) as usize] < 0) {
+                if (*used.borrow()).lanes[(i) as usize] < 0 {
                     let value: Value<i32> = Rc::new(RefCell::new(0_i32));
                     {
                         let mut __tmp_46 = { (value.as_pointer()).to_any() };
@@ -2156,11 +2156,11 @@ pub fn _mm256_mask_i32gather_epi32_106(
                                 ))
                                 .to_any()
                             }),
-                            (::std::mem::size_of::<i32>()),
+                            ::std::mem::size_of::<i32>(),
                         );
-                        ((__tmp_46).clone())
+                        (__tmp_46).clone()
                     };
-                    (*result.borrow_mut()).lanes[(i) as usize] = { (*value.borrow()) };
+                    (*result.borrow_mut()).lanes[(i) as usize] = { *value.borrow() };
                 }
             }
             i.prefix_inc();
@@ -2190,7 +2190,7 @@ pub fn _mm256_i32gather_epi32_107(
         >((*index.borrow()).clone())));
     {
         let mut i: i32 = 0;
-        'loop_: while (i < 8) {
+        'loop_: while i < 8 {
             'for_body: {
                 let value: Value<i32> = Rc::new(RefCell::new(0_i32));
                 {
@@ -2203,11 +2203,11 @@ pub fn _mm256_i32gather_epi32_107(
                             ))
                             .to_any()
                         }),
-                        (::std::mem::size_of::<i32>()),
+                        ::std::mem::size_of::<i32>(),
                     );
-                    ((__tmp_47).clone())
+                    (__tmp_47).clone()
                 };
-                (*result.borrow_mut()).lanes[(i) as usize] = { (*value.borrow()) };
+                (*result.borrow_mut()).lanes[(i) as usize] = { *value.borrow() };
             }
             i.prefix_inc();
         }
@@ -2246,11 +2246,11 @@ pub fn _mm256_mask_i32gather_epi64_108(
         Rc::new(RefCell::new((*mask.borrow()).clone()));
     {
         let mut i: i32 = 0;
-        'loop_: while (i < 4) {
+        'loop_: while i < 4 {
             'for_body: {
                 (*result.borrow_mut()).lanes[(i) as usize] =
                     { (*others.borrow()).lanes[(i) as usize] };
-                if ((*used.borrow()).lanes[(i) as usize] < 0_i64) {
+                if (*used.borrow()).lanes[(i) as usize] < 0_i64 {
                     let value: Value<i64> = Rc::new(RefCell::new(0_i64));
                     {
                         let mut __tmp_48 = { (value.as_pointer()).to_any() };
@@ -2263,11 +2263,11 @@ pub fn _mm256_mask_i32gather_epi64_108(
                                 ))
                                 .to_any()
                             }),
-                            (::std::mem::size_of::<i64>()),
+                            ::std::mem::size_of::<i64>(),
                         );
-                        ((__tmp_48).clone())
+                        (__tmp_48).clone()
                     };
-                    (*result.borrow_mut()).lanes[(i) as usize] = { (*value.borrow()) };
+                    (*result.borrow_mut()).lanes[(i) as usize] = { *value.borrow() };
                 }
             }
             i.prefix_inc();
@@ -2294,7 +2294,7 @@ pub fn _mm256_i32gather_epi64_109(
         >((*index.borrow()).clone())));
     {
         let mut i: i32 = 0;
-        'loop_: while (i < 4) {
+        'loop_: while i < 4 {
             'for_body: {
                 let value: Value<i64> = Rc::new(RefCell::new(0_i64));
                 {
@@ -2307,11 +2307,11 @@ pub fn _mm256_i32gather_epi64_109(
                             ))
                             .to_any()
                         }),
-                        (::std::mem::size_of::<i64>()),
+                        ::std::mem::size_of::<i64>(),
                     );
-                    ((__tmp_49).clone())
+                    (__tmp_49).clone()
                 };
-                (*result.borrow_mut()).lanes[(i) as usize] = { (*value.borrow()) };
+                (*result.borrow_mut()).lanes[(i) as usize] = { *value.borrow() };
             }
             i.prefix_inc();
         }
@@ -2350,11 +2350,11 @@ pub fn _mm256_mask_i32gather_ps_110(
         >((*mask.borrow()).clone())));
     {
         let mut i: i32 = 0;
-        'loop_: while (i < 8) {
+        'loop_: while i < 8 {
             'for_body: {
                 (*result.borrow_mut()).lanes[(i) as usize] =
                     { (*others.borrow()).lanes[(i) as usize] };
-                if ((*used.borrow()).lanes[(i) as usize] < 0) {
+                if (*used.borrow()).lanes[(i) as usize] < 0 {
                     let value: Value<f32> = Rc::new(RefCell::new(0_f32));
                     {
                         let mut __tmp_50 = { (value.as_pointer()).to_any() };
@@ -2367,11 +2367,11 @@ pub fn _mm256_mask_i32gather_ps_110(
                                 ))
                                 .to_any()
                             }),
-                            (::std::mem::size_of::<f32>()),
+                            ::std::mem::size_of::<f32>(),
                         );
-                        ((__tmp_50).clone())
+                        (__tmp_50).clone()
                     };
-                    (*result.borrow_mut()).lanes[(i) as usize] = { (*value.borrow()) };
+                    (*result.borrow_mut()).lanes[(i) as usize] = { *value.borrow() };
                 }
             }
             i.prefix_inc();
@@ -2398,7 +2398,7 @@ pub fn _mm256_i32gather_ps_111(
         >((*index.borrow()).clone())));
     {
         let mut i: i32 = 0;
-        'loop_: while (i < 8) {
+        'loop_: while i < 8 {
             'for_body: {
                 let value: Value<f32> = Rc::new(RefCell::new(0_f32));
                 {
@@ -2411,11 +2411,11 @@ pub fn _mm256_i32gather_ps_111(
                             ))
                             .to_any()
                         }),
-                        (::std::mem::size_of::<f32>()),
+                        ::std::mem::size_of::<f32>(),
                     );
-                    ((__tmp_51).clone())
+                    (__tmp_51).clone()
                 };
-                (*result.borrow_mut()).lanes[(i) as usize] = { (*value.borrow()) };
+                (*result.borrow_mut()).lanes[(i) as usize] = { *value.borrow() };
             }
             i.prefix_inc();
         }
@@ -2454,11 +2454,11 @@ pub fn _mm256_mask_i32gather_pd_112(
         >((*mask.borrow()).clone())));
     {
         let mut i: i32 = 0;
-        'loop_: while (i < 4) {
+        'loop_: while i < 4 {
             'for_body: {
                 (*result.borrow_mut()).lanes[(i) as usize] =
                     { (*others.borrow()).lanes[(i) as usize] };
-                if ((*used.borrow()).lanes[(i) as usize] < 0_i64) {
+                if (*used.borrow()).lanes[(i) as usize] < 0_i64 {
                     let value: Value<f64> = Rc::new(RefCell::new(0_f64));
                     {
                         let mut __tmp_52 = { (value.as_pointer()).to_any() };
@@ -2471,11 +2471,11 @@ pub fn _mm256_mask_i32gather_pd_112(
                                 ))
                                 .to_any()
                             }),
-                            (::std::mem::size_of::<f64>()),
+                            ::std::mem::size_of::<f64>(),
                         );
-                        ((__tmp_52).clone())
+                        (__tmp_52).clone()
                     };
-                    (*result.borrow_mut()).lanes[(i) as usize] = { (*value.borrow()) };
+                    (*result.borrow_mut()).lanes[(i) as usize] = { *value.borrow() };
                 }
             }
             i.prefix_inc();
@@ -2502,7 +2502,7 @@ pub fn _mm256_i32gather_pd_113(
         >((*index.borrow()).clone())));
     {
         let mut i: i32 = 0;
-        'loop_: while (i < 4) {
+        'loop_: while i < 4 {
             'for_body: {
                 let value: Value<f64> = Rc::new(RefCell::new(0_f64));
                 {
@@ -2515,11 +2515,11 @@ pub fn _mm256_i32gather_pd_113(
                             ))
                             .to_any()
                         }),
-                        (::std::mem::size_of::<f64>()),
+                        ::std::mem::size_of::<f64>(),
                     );
-                    ((__tmp_53).clone())
+                    (__tmp_53).clone()
                 };
-                (*result.borrow_mut()).lanes[(i) as usize] = { (*value.borrow()) };
+                (*result.borrow_mut()).lanes[(i) as usize] = { *value.borrow() };
             }
             i.prefix_inc();
         }
@@ -2558,11 +2558,11 @@ pub fn _mm256_mask_i64gather_epi32_114(
         >((*mask.borrow()).clone())));
     {
         let mut i: i32 = 0;
-        'loop_: while (i < 4) {
+        'loop_: while i < 4 {
             'for_body: {
                 (*result.borrow_mut()).lanes[(i) as usize] =
                     { (*others.borrow()).lanes[(i) as usize] };
-                if ((*used.borrow()).lanes[(i) as usize] < 0) {
+                if (*used.borrow()).lanes[(i) as usize] < 0 {
                     let value: Value<i32> = Rc::new(RefCell::new(0_i32));
                     {
                         let mut __tmp_54 = { (value.as_pointer()).to_any() };
@@ -2574,11 +2574,11 @@ pub fn _mm256_mask_i64gather_epi32_114(
                                 ))
                                 .to_any()
                             }),
-                            (::std::mem::size_of::<i32>()),
+                            ::std::mem::size_of::<i32>(),
                         );
-                        ((__tmp_54).clone())
+                        (__tmp_54).clone()
                     };
-                    (*result.borrow_mut()).lanes[(i) as usize] = { (*value.borrow()) };
+                    (*result.borrow_mut()).lanes[(i) as usize] = { *value.borrow() };
                 }
             }
             i.prefix_inc();
@@ -2605,7 +2605,7 @@ pub fn _mm256_i64gather_epi32_115(
         Rc::new(RefCell::new((*index.borrow()).clone()));
     {
         let mut i: i32 = 0;
-        'loop_: while (i < 4) {
+        'loop_: while i < 4 {
             'for_body: {
                 let value: Value<i32> = Rc::new(RefCell::new(0_i32));
                 {
@@ -2617,11 +2617,11 @@ pub fn _mm256_i64gather_epi32_115(
                             ))
                             .to_any()
                         }),
-                        (::std::mem::size_of::<i32>()),
+                        ::std::mem::size_of::<i32>(),
                     );
-                    ((__tmp_55).clone())
+                    (__tmp_55).clone()
                 };
-                (*result.borrow_mut()).lanes[(i) as usize] = { (*value.borrow()) };
+                (*result.borrow_mut()).lanes[(i) as usize] = { *value.borrow() };
             }
             i.prefix_inc();
         }
@@ -2657,11 +2657,11 @@ pub fn _mm256_mask_i64gather_epi64_116(
         Rc::new(RefCell::new((*mask.borrow()).clone()));
     {
         let mut i: i32 = 0;
-        'loop_: while (i < 4) {
+        'loop_: while i < 4 {
             'for_body: {
                 (*result.borrow_mut()).lanes[(i) as usize] =
                     { (*others.borrow()).lanes[(i) as usize] };
-                if ((*used.borrow()).lanes[(i) as usize] < 0_i64) {
+                if (*used.borrow()).lanes[(i) as usize] < 0_i64 {
                     let value: Value<i64> = Rc::new(RefCell::new(0_i64));
                     {
                         let mut __tmp_56 = { (value.as_pointer()).to_any() };
@@ -2673,11 +2673,11 @@ pub fn _mm256_mask_i64gather_epi64_116(
                                 ))
                                 .to_any()
                             }),
-                            (::std::mem::size_of::<i64>()),
+                            ::std::mem::size_of::<i64>(),
                         );
-                        ((__tmp_56).clone())
+                        (__tmp_56).clone()
                     };
-                    (*result.borrow_mut()).lanes[(i) as usize] = { (*value.borrow()) };
+                    (*result.borrow_mut()).lanes[(i) as usize] = { *value.borrow() };
                 }
             }
             i.prefix_inc();
@@ -2701,7 +2701,7 @@ pub fn _mm256_i64gather_epi64_117(
         Rc::new(RefCell::new((*index.borrow()).clone()));
     {
         let mut i: i32 = 0;
-        'loop_: while (i < 4) {
+        'loop_: while i < 4 {
             'for_body: {
                 let value: Value<i64> = Rc::new(RefCell::new(0_i64));
                 {
@@ -2713,11 +2713,11 @@ pub fn _mm256_i64gather_epi64_117(
                             ))
                             .to_any()
                         }),
-                        (::std::mem::size_of::<i64>()),
+                        ::std::mem::size_of::<i64>(),
                     );
-                    ((__tmp_57).clone())
+                    (__tmp_57).clone()
                 };
-                (*result.borrow_mut()).lanes[(i) as usize] = { (*value.borrow()) };
+                (*result.borrow_mut()).lanes[(i) as usize] = { *value.borrow() };
             }
             i.prefix_inc();
         }
@@ -2753,11 +2753,11 @@ pub fn _mm256_mask_i64gather_ps_118(
         >((*mask.borrow()).clone())));
     {
         let mut i: i32 = 0;
-        'loop_: while (i < 4) {
+        'loop_: while i < 4 {
             'for_body: {
                 (*result.borrow_mut()).lanes[(i) as usize] =
                     { (*others.borrow()).lanes[(i) as usize] };
-                if ((*used.borrow()).lanes[(i) as usize] < 0) {
+                if (*used.borrow()).lanes[(i) as usize] < 0 {
                     let value: Value<f32> = Rc::new(RefCell::new(0_f32));
                     {
                         let mut __tmp_58 = { (value.as_pointer()).to_any() };
@@ -2769,11 +2769,11 @@ pub fn _mm256_mask_i64gather_ps_118(
                                 ))
                                 .to_any()
                             }),
-                            (::std::mem::size_of::<f32>()),
+                            ::std::mem::size_of::<f32>(),
                         );
-                        ((__tmp_58).clone())
+                        (__tmp_58).clone()
                     };
-                    (*result.borrow_mut()).lanes[(i) as usize] = { (*value.borrow()) };
+                    (*result.borrow_mut()).lanes[(i) as usize] = { *value.borrow() };
                 }
             }
             i.prefix_inc();
@@ -2797,7 +2797,7 @@ pub fn _mm256_i64gather_ps_119(
         Rc::new(RefCell::new((*index.borrow()).clone()));
     {
         let mut i: i32 = 0;
-        'loop_: while (i < 4) {
+        'loop_: while i < 4 {
             'for_body: {
                 let value: Value<f32> = Rc::new(RefCell::new(0_f32));
                 {
@@ -2809,11 +2809,11 @@ pub fn _mm256_i64gather_ps_119(
                             ))
                             .to_any()
                         }),
-                        (::std::mem::size_of::<f32>()),
+                        ::std::mem::size_of::<f32>(),
                     );
-                    ((__tmp_59).clone())
+                    (__tmp_59).clone()
                 };
-                (*result.borrow_mut()).lanes[(i) as usize] = { (*value.borrow()) };
+                (*result.borrow_mut()).lanes[(i) as usize] = { *value.borrow() };
             }
             i.prefix_inc();
         }
@@ -2849,11 +2849,11 @@ pub fn _mm256_mask_i64gather_pd_120(
         >((*mask.borrow()).clone())));
     {
         let mut i: i32 = 0;
-        'loop_: while (i < 4) {
+        'loop_: while i < 4 {
             'for_body: {
                 (*result.borrow_mut()).lanes[(i) as usize] =
                     { (*others.borrow()).lanes[(i) as usize] };
-                if ((*used.borrow()).lanes[(i) as usize] < 0_i64) {
+                if (*used.borrow()).lanes[(i) as usize] < 0_i64 {
                     let value: Value<f64> = Rc::new(RefCell::new(0_f64));
                     {
                         let mut __tmp_60 = { (value.as_pointer()).to_any() };
@@ -2865,11 +2865,11 @@ pub fn _mm256_mask_i64gather_pd_120(
                                 ))
                                 .to_any()
                             }),
-                            (::std::mem::size_of::<f64>()),
+                            ::std::mem::size_of::<f64>(),
                         );
-                        ((__tmp_60).clone())
+                        (__tmp_60).clone()
                     };
-                    (*result.borrow_mut()).lanes[(i) as usize] = { (*value.borrow()) };
+                    (*result.borrow_mut()).lanes[(i) as usize] = { *value.borrow() };
                 }
             }
             i.prefix_inc();
@@ -2893,7 +2893,7 @@ pub fn _mm256_i64gather_pd_121(
         Rc::new(RefCell::new((*index.borrow()).clone()));
     {
         let mut i: i32 = 0;
-        'loop_: while (i < 4) {
+        'loop_: while i < 4 {
             'for_body: {
                 let value: Value<f64> = Rc::new(RefCell::new(0_f64));
                 {
@@ -2905,11 +2905,11 @@ pub fn _mm256_i64gather_pd_121(
                             ))
                             .to_any()
                         }),
-                        (::std::mem::size_of::<f64>()),
+                        ::std::mem::size_of::<f64>(),
                     );
-                    ((__tmp_61).clone())
+                    (__tmp_61).clone()
                 };
-                (*result.borrow_mut()).lanes[(i) as usize] = { (*value.borrow()) };
+                (*result.borrow_mut()).lanes[(i) as usize] = { *value.borrow() };
             }
             i.prefix_inc();
         }
@@ -2917,115 +2917,115 @@ pub fn _mm256_i64gather_pd_121(
     return (*result.borrow()).clone();
 }
 pub fn _mulx_u32_122(mut a: u32, mut b: u32, mut high: Ptr<u32>) -> u32 {
-    let mut product: u64 = (a as u64).wrapping_mul((b as u64));
-    high.write(((product >> 32) as u32));
-    return (product as u32);
+    let mut product: u64 = (a as u64).wrapping_mul(b as u64);
+    high.write((product >> 32) as u32);
+    return product as u32;
 }
 pub fn _mulx_u64_123(mut a: u64, mut b: u64, mut high: Ptr<u64>) -> u64 {
-    let mut product: u128 = (a as u128).wrapping_mul((b as u128));
-    high.write(((product >> 64) as u64));
-    return (product as u64);
+    let mut product: u128 = (a as u128).wrapping_mul(b as u128);
+    high.write((product >> 64) as u64);
+    return product as u64;
 }
 pub fn _addcarry_u32_124(mut carry: u8, mut a: u32, mut b: u32, mut result: Ptr<u32>) -> u8 {
     let mut sum: u64 =
-        ((a as u64).wrapping_add((b as u64))).wrapping_add(((((carry as i32) != 0) as i32) as u64));
-    result.write((sum as u32));
-    return ((sum >> 32) as u8);
+        ((a as u64).wrapping_add(b as u64)).wrapping_add((((carry as i32) != 0) as i32) as u64);
+    result.write(sum as u32);
+    return (sum >> 32) as u8;
 }
 pub fn _subborrow_u32_125(mut borrow: u8, mut a: u32, mut b: u32, mut result: Ptr<u32>) -> u8 {
-    let mut difference: u64 = ((a as u64).wrapping_sub((b as u64)))
-        .wrapping_sub(((((borrow as i32) != 0) as i32) as u64));
-    result.write((difference as u32));
-    return ((((difference >> 32) != 0_u64) as i32) as u8);
+    let mut difference: u64 =
+        ((a as u64).wrapping_sub(b as u64)).wrapping_sub((((borrow as i32) != 0) as i32) as u64);
+    result.write(difference as u32);
+    return (((difference >> 32) != 0_u64) as i32) as u8;
 }
 pub fn _addcarry_u64_126(mut carry: u8, mut a: u64, mut b: u64, mut result: Ptr<u64>) -> u8 {
-    let mut sum: u128 = ((a as u128).wrapping_add((b as u128)))
-        .wrapping_add(((((carry as i32) != 0) as i32) as u128));
-    result.write((sum as u64));
-    return ((sum >> 64) as u8);
+    let mut sum: u128 =
+        ((a as u128).wrapping_add(b as u128)).wrapping_add((((carry as i32) != 0) as i32) as u128);
+    result.write(sum as u64);
+    return (sum >> 64) as u8;
 }
 pub fn _subborrow_u64_127(mut borrow: u8, mut a: u64, mut b: u64, mut result: Ptr<u64>) -> u8 {
-    let mut difference: u128 = ((a as u128).wrapping_sub((b as u128)))
-        .wrapping_sub(((((borrow as i32) != 0) as i32) as u128));
-    result.write((difference as u64));
-    return ((((difference >> 64) != 0_u128) as i32) as u8);
+    let mut difference: u128 =
+        ((a as u128).wrapping_sub(b as u128)).wrapping_sub((((borrow as i32) != 0) as i32) as u128);
+    result.write(difference as u64);
+    return (((difference >> 64) != 0_u128) as i32) as u8;
 }
 pub fn _addcarryx_u32_128(mut carry: u8, mut a: u32, mut b: u32, mut result: Ptr<u32>) -> u8 {
-    return ({ _addcarry_u32_124(carry, a, b, result) });
+    return { _addcarry_u32_124(carry, a, b, result) };
 }
 pub fn _addcarryx_u64_129(mut carry: u8, mut a: u64, mut b: u64, mut result: Ptr<u64>) -> u8 {
-    return ({ _addcarry_u64_126(carry, a, b, result) });
+    return { _addcarry_u64_126(carry, a, b, result) };
 }
 pub fn _loadbe_i16_130(mut p: AnyPtr) -> i16 {
     let value: Value<u16> = Rc::new(RefCell::new(0_u16));
     {
         let mut __tmp_62 = { (value.as_pointer()).to_any() };
-        (__tmp_62).memcpy(&(p), (::std::mem::size_of::<u16>()));
-        ((__tmp_62).clone())
+        (__tmp_62).memcpy(&(p), ::std::mem::size_of::<u16>());
+        (__tmp_62).clone()
     };
-    return ((({ (*value.borrow()) }).swap_bytes()) as i16);
+    return (({ *value.borrow() }).swap_bytes()) as i16;
 }
 pub fn _storebe_i16_131(mut p: AnyPtr, mut value: i16) {
     let swapped: Value<u16> = Rc::new(RefCell::new((value as u16).swap_bytes()));
     {
         (p).memcpy(
             &((swapped.as_pointer()).to_any()),
-            (::std::mem::size_of::<u16>()),
+            ::std::mem::size_of::<u16>(),
         );
-        ((p).clone())
+        (p).clone()
     };
 }
 pub fn _loadbe_i32_132(mut p: AnyPtr) -> i32 {
     let value: Value<u32> = Rc::new(RefCell::new(0_u32));
     {
         let mut __tmp_63 = { (value.as_pointer()).to_any() };
-        (__tmp_63).memcpy(&(p), (::std::mem::size_of::<u32>()));
-        ((__tmp_63).clone())
+        (__tmp_63).memcpy(&(p), ::std::mem::size_of::<u32>());
+        (__tmp_63).clone()
     };
-    return ((({ (*value.borrow()) }).swap_bytes()) as i32);
+    return (({ *value.borrow() }).swap_bytes()) as i32;
 }
 pub fn _storebe_i32_133(mut p: AnyPtr, mut value: i32) {
     let swapped: Value<u32> = Rc::new(RefCell::new((value as u32).swap_bytes()));
     {
         (p).memcpy(
             &((swapped.as_pointer()).to_any()),
-            (::std::mem::size_of::<u32>()),
+            ::std::mem::size_of::<u32>(),
         );
-        ((p).clone())
+        (p).clone()
     };
 }
 pub fn _loadbe_i64_134(mut p: AnyPtr) -> i64 {
     let value: Value<u64> = Rc::new(RefCell::new(0_u64));
     {
         let mut __tmp_64 = { (value.as_pointer()).to_any() };
-        (__tmp_64).memcpy(&(p), (::std::mem::size_of::<u64>()));
-        ((__tmp_64).clone())
+        (__tmp_64).memcpy(&(p), ::std::mem::size_of::<u64>());
+        (__tmp_64).clone()
     };
-    return ((({ (*value.borrow()) }).swap_bytes()) as i64);
+    return (({ *value.borrow() }).swap_bytes()) as i64;
 }
 pub fn _storebe_i64_135(mut p: AnyPtr, mut value: i64) {
     let swapped: Value<u64> = Rc::new(RefCell::new((value as u64).swap_bytes()));
     {
         (p).memcpy(
             &((swapped.as_pointer()).to_any()),
-            (::std::mem::size_of::<u64>()),
+            ::std::mem::size_of::<u64>(),
         );
-        ((p).clone())
+        (p).clone()
     };
 }
 pub fn show_136(mut name: Ptr<i8>, mut p: AnyPtr, mut n: i32) {
     let b: Value<Box<[u8]>> = Rc::new(RefCell::new((0..64).map(|_| 0_u8).collect::<Box<[u8]>>()));
     {
         let mut __tmp_65 = { (b.decay()).to_any() };
-        (__tmp_65).memcpy(&(p), (n as usize));
-        ((__tmp_65).clone())
+        (__tmp_65).memcpy(&(p), n as usize);
+        (__tmp_65).clone()
     };
     printf!(b"%s ", (name).clone());
     {
         let mut i: i32 = 0;
-        'loop_: while (i < n) {
+        'loop_: while i < n {
             'for_body: {
-                printf!(b"%02x", ((*b.borrow())[(i) as usize] as i32));
+                printf!(b"%02x", (*b.borrow())[(i) as usize] as i32);
             }
             i.prefix_inc();
         }
@@ -3098,11 +3098,10 @@ thread_local!(
 pub fn reset_145() {
     {
         let mut i: i32 = 0;
-        'loop_: while (i < 128) {
+        'loop_: while i < 128 {
             'for_body: {
                 {
-                    (*mem_143.with(Value::clone).borrow_mut())[(i) as usize] =
-                        (((i * 7) + 1) as u8);
+                    (*mem_143.with(Value::clone).borrow_mut())[(i) as usize] = ((i * 7) + 1) as u8;
                     (*mem2_144.with(Value::clone).borrow_mut())[(i) as usize] = 17_u8
                 };
             }
@@ -3123,27 +3122,27 @@ fn main_0() -> i32 {
         Rc::new(RefCell::new((0..12).map(|_| 0_f64).collect::<Box<[f64]>>()));
     {
         let mut i: i32 = 0;
-        'loop_: while (i < 96) {
+        'loop_: while i < 96 {
             'for_body: {
-                (*bytes.borrow_mut())[(i) as usize] = (((i * 37) + (i >> 3)) as i8);
+                (*bytes.borrow_mut())[(i) as usize] = ((i * 37) + (i >> 3)) as i8;
             }
             i.prefix_inc();
         }
     }
     {
         let mut i: i32 = 0;
-        'loop_: while (i < 24) {
+        'loop_: while i < 24 {
             'for_body: {
-                (*f.borrow_mut())[(i) as usize] = (((i - 9) as f32) * 1.75_f32);
+                (*f.borrow_mut())[(i) as usize] = ((i - 9) as f32) * 1.75_f32;
             }
             i.prefix_inc();
         }
     }
     {
         let mut i: i32 = 0;
-        'loop_: while (i < 12) {
+        'loop_: while i < 12 {
             'for_body: {
-                (*d.borrow_mut())[(i) as usize] = (((i - 4) as f64) * 2.25_f64);
+                (*d.borrow_mut())[(i) as usize] = ((i - 4) as f64) * 2.25_f64;
             }
             i.prefix_inc();
         }
@@ -3151,44 +3150,44 @@ fn main_0() -> i32 {
     {
         ((v128i_137.with(|v| v.decay())).to_any()).memcpy(
             &((bytes.decay()).to_any()),
-            (::std::mem::size_of::<[::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>; 3]>()),
+            ::std::mem::size_of::<[::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>; 3]>(),
         );
-        ((v128i_137.with(|v| v.decay())).to_any())
+        (v128i_137.with(|v| v.decay())).to_any()
     };
     {
         ((v256i_140.with(|v| v.decay())).to_any()).memcpy(
             &((bytes.decay()).to_any()),
-            (::std::mem::size_of::<[::libcc2rs::Vector<[i64; 4], ::libcc2rs::Align32>; 3]>()),
+            ::std::mem::size_of::<[::libcc2rs::Vector<[i64; 4], ::libcc2rs::Align32>; 3]>(),
         );
-        ((v256i_140.with(|v| v.decay())).to_any())
+        (v256i_140.with(|v| v.decay())).to_any()
     };
     {
         ((v128_138.with(|v| v.decay())).to_any()).memcpy(
             &((f.decay()).to_any()),
-            (::std::mem::size_of::<[::libcc2rs::Vector<[f32; 4], ::libcc2rs::Align16>; 3]>()),
+            ::std::mem::size_of::<[::libcc2rs::Vector<[f32; 4], ::libcc2rs::Align16>; 3]>(),
         );
-        ((v128_138.with(|v| v.decay())).to_any())
+        (v128_138.with(|v| v.decay())).to_any()
     };
     {
         ((v256_141.with(|v| v.decay())).to_any()).memcpy(
             &((f.decay()).to_any()),
-            (::std::mem::size_of::<[::libcc2rs::Vector<[f32; 8], ::libcc2rs::Align32>; 3]>()),
+            ::std::mem::size_of::<[::libcc2rs::Vector<[f32; 8], ::libcc2rs::Align32>; 3]>(),
         );
-        ((v256_141.with(|v| v.decay())).to_any())
+        (v256_141.with(|v| v.decay())).to_any()
     };
     {
         ((v128d_139.with(|v| v.decay())).to_any()).memcpy(
             &((d.decay()).to_any()),
-            (::std::mem::size_of::<[::libcc2rs::Vector<[f64; 2], ::libcc2rs::Align16>; 3]>()),
+            ::std::mem::size_of::<[::libcc2rs::Vector<[f64; 2], ::libcc2rs::Align16>; 3]>(),
         );
-        ((v128d_139.with(|v| v.decay())).to_any())
+        (v128d_139.with(|v| v.decay())).to_any()
     };
     {
         ((v256d_142.with(|v| v.decay())).to_any()).memcpy(
             &((d.decay()).to_any()),
-            (::std::mem::size_of::<[::libcc2rs::Vector<[f64; 4], ::libcc2rs::Align32>; 3]>()),
+            ::std::mem::size_of::<[::libcc2rs::Vector<[f64; 4], ::libcc2rs::Align32>; 3]>(),
         );
-        ((v256d_142.with(|v| v.decay())).to_any())
+        (v256d_142.with(|v| v.decay())).to_any()
     };
     let i4: Value<::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>> = Rc::new(RefCell::new(
         ::libcc2rs::Vector::from(::libcc2rs::simd!(_mm_setr_epi32(3, 0, 5, 2))),
@@ -3202,1906 +3201,1820 @@ fn main_0() -> i32 {
     let l4: Value<::libcc2rs::Vector<[i64; 4], ::libcc2rs::Align32>> = Rc::new(RefCell::new(
         ::libcc2rs::Vector::from(::libcc2rs::simd!(_mm256_setr_epi64x(3, 0, 5, 2))),
     ));
-    ({ reset_145() });
     {
-        let r: Value<u8> = Rc::new(RefCell::new(
-            ({
-                _addcarry_u32_124(
-                    250_u8,
-                    5_u32,
-                    250_u32,
-                    mem2_144.with(|v| v.decay()).reinterpret_cast::<u32>(),
-                )
-            }),
-        ));
-        ({
+        reset_145()
+    };
+    {
+        let r: Value<u8> = Rc::new(RefCell::new({
+            _addcarry_u32_124(
+                250_u8,
+                5_u32,
+                250_u32,
+                mem2_144.with(|v| v.decay()).reinterpret_cast::<u32>(),
+            )
+        }));
+        {
             show_136(
                 Ptr::<i8>::from_string_literal(b"_addcarry_u32"),
                 (r.as_pointer()).to_any(),
-                (::std::mem::size_of::<u8>() as i32),
+                ::std::mem::size_of::<u8>() as i32,
             )
-        });
-        ({
+        };
+        {
             show_136(
                 Ptr::<i8>::from_string_literal(b"+"),
                 (mem2_144.with(|v| v.decay())).to_any(),
                 8,
             )
-        });
+        };
     }
     ({ reset_145() });
     {
-        let r: Value<u8> = Rc::new(RefCell::new(
-            ({
-                _subborrow_u32_125(
-                    250_u8,
-                    5_u32,
-                    250_u32,
-                    mem2_144.with(|v| v.decay()).reinterpret_cast::<u32>(),
-                )
-            }),
-        ));
-        ({
+        let r: Value<u8> = Rc::new(RefCell::new({
+            _subborrow_u32_125(
+                250_u8,
+                5_u32,
+                250_u32,
+                mem2_144.with(|v| v.decay()).reinterpret_cast::<u32>(),
+            )
+        }));
+        {
             show_136(
                 Ptr::<i8>::from_string_literal(b"_subborrow_u32"),
                 (r.as_pointer()).to_any(),
-                (::std::mem::size_of::<u8>() as i32),
+                ::std::mem::size_of::<u8>() as i32,
             )
-        });
-        ({
+        };
+        {
             show_136(
                 Ptr::<i8>::from_string_literal(b"+"),
                 (mem2_144.with(|v| v.decay())).to_any(),
                 8,
             )
-        });
+        };
     }
     ({ reset_145() });
     {
-        let r: Value<u8> = Rc::new(RefCell::new(
-            ({
-                _addcarry_u64_126(
-                    250_u8,
-                    5_u64,
-                    250_u64,
-                    mem2_144.with(|v| v.decay()).reinterpret_cast::<u64>(),
-                )
-            }),
-        ));
-        ({
+        let r: Value<u8> = Rc::new(RefCell::new({
+            _addcarry_u64_126(
+                250_u8,
+                5_u64,
+                250_u64,
+                mem2_144.with(|v| v.decay()).reinterpret_cast::<u64>(),
+            )
+        }));
+        {
             show_136(
                 Ptr::<i8>::from_string_literal(b"_addcarry_u64"),
                 (r.as_pointer()).to_any(),
-                (::std::mem::size_of::<u8>() as i32),
+                ::std::mem::size_of::<u8>() as i32,
             )
-        });
-        ({
+        };
+        {
             show_136(
                 Ptr::<i8>::from_string_literal(b"+"),
                 (mem2_144.with(|v| v.decay())).to_any(),
                 8,
             )
-        });
+        };
     }
     ({ reset_145() });
     {
-        let r: Value<u8> = Rc::new(RefCell::new(
-            ({
-                _subborrow_u64_127(
-                    250_u8,
-                    5_u64,
-                    250_u64,
-                    mem2_144.with(|v| v.decay()).reinterpret_cast::<u64>(),
-                )
-            }),
-        ));
-        ({
+        let r: Value<u8> = Rc::new(RefCell::new({
+            _subborrow_u64_127(
+                250_u8,
+                5_u64,
+                250_u64,
+                mem2_144.with(|v| v.decay()).reinterpret_cast::<u64>(),
+            )
+        }));
+        {
             show_136(
                 Ptr::<i8>::from_string_literal(b"_subborrow_u64"),
                 (r.as_pointer()).to_any(),
-                (::std::mem::size_of::<u8>() as i32),
+                ::std::mem::size_of::<u8>() as i32,
             )
-        });
-        ({
+        };
+        {
             show_136(
                 Ptr::<i8>::from_string_literal(b"+"),
                 (mem2_144.with(|v| v.decay())).to_any(),
                 8,
             )
-        });
+        };
     }
     ({ reset_145() });
     {
-        let r: Value<u8> = Rc::new(RefCell::new(
-            ({
-                _addcarryx_u32_128(
-                    250_u8,
-                    5_u32,
-                    250_u32,
-                    mem2_144.with(|v| v.decay()).reinterpret_cast::<u32>(),
-                )
-            }),
-        ));
-        ({
+        let r: Value<u8> = Rc::new(RefCell::new({
+            _addcarryx_u32_128(
+                250_u8,
+                5_u32,
+                250_u32,
+                mem2_144.with(|v| v.decay()).reinterpret_cast::<u32>(),
+            )
+        }));
+        {
             show_136(
                 Ptr::<i8>::from_string_literal(b"_addcarryx_u32"),
                 (r.as_pointer()).to_any(),
-                (::std::mem::size_of::<u8>() as i32),
+                ::std::mem::size_of::<u8>() as i32,
             )
-        });
-        ({
+        };
+        {
             show_136(
                 Ptr::<i8>::from_string_literal(b"+"),
                 (mem2_144.with(|v| v.decay())).to_any(),
                 8,
             )
-        });
+        };
     }
     ({ reset_145() });
     {
-        let r: Value<u8> = Rc::new(RefCell::new(
-            ({
-                _addcarryx_u64_129(
-                    250_u8,
-                    5_u64,
-                    250_u64,
-                    mem2_144.with(|v| v.decay()).reinterpret_cast::<u64>(),
-                )
-            }),
-        ));
-        ({
+        let r: Value<u8> = Rc::new(RefCell::new({
+            _addcarryx_u64_129(
+                250_u8,
+                5_u64,
+                250_u64,
+                mem2_144.with(|v| v.decay()).reinterpret_cast::<u64>(),
+            )
+        }));
+        {
             show_136(
                 Ptr::<i8>::from_string_literal(b"_addcarryx_u64"),
                 (r.as_pointer()).to_any(),
-                (::std::mem::size_of::<u8>() as i32),
+                ::std::mem::size_of::<u8>() as i32,
             )
-        });
-        ({
+        };
+        {
             show_136(
                 Ptr::<i8>::from_string_literal(b"+"),
                 (mem2_144.with(|v| v.decay())).to_any(),
                 8,
             )
-        });
+        };
     }
     ({ reset_145() });
     {
-        let r: Value<::libcc2rs::Vector<[i64; 4], ::libcc2rs::Align32>> = Rc::new(RefCell::new(
-            ({
-                _mm256_stream_load_si256_81(
-                    (mem_143.with(|v| v.decay()).offset((0) as isize)).to_any(),
-                )
-            }),
-        ));
-        ({
+        let r: Value<::libcc2rs::Vector<[i64; 4], ::libcc2rs::Align32>> = Rc::new(RefCell::new({
+            _mm256_stream_load_si256_81((mem_143.with(|v| v.decay()).offset((0) as isize)).to_any())
+        }));
+        {
             show_136(
                 Ptr::<i8>::from_string_literal(b"_mm256_stream_load_si256"),
                 (r.as_pointer()).to_any(),
                 (::std::mem::size_of::<::libcc2rs::Vector<[i64; 4], ::libcc2rs::Align32>>() as i32),
             )
-        });
-        ({
+        };
+        {
             show_136(
                 Ptr::<i8>::from_string_literal(b"+"),
                 (mem2_144.with(|v| v.decay())).to_any(),
                 8,
             )
-        });
+        };
     }
     ({ reset_145() });
     {
-        let r: Value<::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>> = Rc::new(RefCell::new(
-            ({
-                _mm_maskload_epi32_82(
-                    (mem_143.with(|v| v.decay()).offset((0) as isize)).reinterpret_cast::<i32>(),
-                    { ((*v128i_137.with(Value::clone).borrow())[(0) as usize]).clone() },
-                )
-            }),
-        ));
-        ({
+        let r: Value<::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>> = Rc::new(RefCell::new({
+            _mm_maskload_epi32_82(
+                (mem_143.with(|v| v.decay()).offset((0) as isize)).reinterpret_cast::<i32>(),
+                { ((*v128i_137.with(Value::clone).borrow())[(0) as usize]).clone() },
+            )
+        }));
+        {
             show_136(
                 Ptr::<i8>::from_string_literal(b"_mm_maskload_epi32"),
                 (r.as_pointer()).to_any(),
                 (::std::mem::size_of::<::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>>() as i32),
             )
-        });
-        ({
+        };
+        {
             show_136(
                 Ptr::<i8>::from_string_literal(b"+"),
                 (mem2_144.with(|v| v.decay())).to_any(),
                 8,
             )
-        });
+        };
     }
     ({ reset_145() });
-    ({
+    {
         _mm_maskstore_epi32_83(
             (mem2_144.with(|v| v.decay()).offset((0) as isize)).reinterpret_cast::<i32>(),
             { ((*v128i_137.with(Value::clone).borrow())[(0) as usize]).clone() },
             { ((*v128i_137.with(Value::clone).borrow())[(1) as usize]).clone() },
         )
-    });
-    ({
+    };
+    {
         show_136(
             Ptr::<i8>::from_string_literal(b"_mm_maskstore_epi32"),
             (mem2_144.with(|v| v.decay())).to_any(),
             64,
         )
-    });
-    ({ reset_145() });
+    };
     {
-        let r: Value<::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>> = Rc::new(RefCell::new(
-            ({
-                _mm_maskload_epi64_84(
-                    (mem_143.with(|v| v.decay()).offset((0) as isize)).reinterpret_cast::<i64>(),
-                    { ((*v128i_137.with(Value::clone).borrow())[(0) as usize]).clone() },
-                )
-            }),
-        ));
-        ({
+        reset_145()
+    };
+    {
+        let r: Value<::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>> = Rc::new(RefCell::new({
+            _mm_maskload_epi64_84(
+                (mem_143.with(|v| v.decay()).offset((0) as isize)).reinterpret_cast::<i64>(),
+                { ((*v128i_137.with(Value::clone).borrow())[(0) as usize]).clone() },
+            )
+        }));
+        {
             show_136(
                 Ptr::<i8>::from_string_literal(b"_mm_maskload_epi64"),
                 (r.as_pointer()).to_any(),
                 (::std::mem::size_of::<::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>>() as i32),
             )
-        });
-        ({
+        };
+        {
             show_136(
                 Ptr::<i8>::from_string_literal(b"+"),
                 (mem2_144.with(|v| v.decay())).to_any(),
                 8,
             )
-        });
+        };
     }
     ({ reset_145() });
-    ({
+    {
         _mm_maskstore_epi64_85(
             (mem2_144.with(|v| v.decay()).offset((0) as isize)).reinterpret_cast::<i64>(),
             { ((*v128i_137.with(Value::clone).borrow())[(0) as usize]).clone() },
             { ((*v128i_137.with(Value::clone).borrow())[(1) as usize]).clone() },
         )
-    });
-    ({
+    };
+    {
         show_136(
             Ptr::<i8>::from_string_literal(b"_mm_maskstore_epi64"),
             (mem2_144.with(|v| v.decay())).to_any(),
             64,
         )
-    });
-    ({ reset_145() });
+    };
     {
-        let r: Value<::libcc2rs::Vector<[i64; 4], ::libcc2rs::Align32>> = Rc::new(RefCell::new(
-            ({
-                _mm256_maskload_epi32_86(
-                    (mem_143.with(|v| v.decay()).offset((0) as isize)).reinterpret_cast::<i32>(),
-                    { ((*v256i_140.with(Value::clone).borrow())[(0) as usize]).clone() },
-                )
-            }),
-        ));
-        ({
+        reset_145()
+    };
+    {
+        let r: Value<::libcc2rs::Vector<[i64; 4], ::libcc2rs::Align32>> = Rc::new(RefCell::new({
+            _mm256_maskload_epi32_86(
+                (mem_143.with(|v| v.decay()).offset((0) as isize)).reinterpret_cast::<i32>(),
+                { ((*v256i_140.with(Value::clone).borrow())[(0) as usize]).clone() },
+            )
+        }));
+        {
             show_136(
                 Ptr::<i8>::from_string_literal(b"_mm256_maskload_epi32"),
                 (r.as_pointer()).to_any(),
                 (::std::mem::size_of::<::libcc2rs::Vector<[i64; 4], ::libcc2rs::Align32>>() as i32),
             )
-        });
-        ({
+        };
+        {
             show_136(
                 Ptr::<i8>::from_string_literal(b"+"),
                 (mem2_144.with(|v| v.decay())).to_any(),
                 8,
             )
-        });
+        };
     }
     ({ reset_145() });
-    ({
+    {
         _mm256_maskstore_epi32_87(
             (mem2_144.with(|v| v.decay()).offset((0) as isize)).reinterpret_cast::<i32>(),
             { ((*v256i_140.with(Value::clone).borrow())[(0) as usize]).clone() },
             { ((*v256i_140.with(Value::clone).borrow())[(1) as usize]).clone() },
         )
-    });
-    ({
+    };
+    {
         show_136(
             Ptr::<i8>::from_string_literal(b"_mm256_maskstore_epi32"),
             (mem2_144.with(|v| v.decay())).to_any(),
             64,
         )
-    });
-    ({ reset_145() });
+    };
     {
-        let r: Value<::libcc2rs::Vector<[i64; 4], ::libcc2rs::Align32>> = Rc::new(RefCell::new(
-            ({
-                _mm256_maskload_epi64_88(
-                    (mem_143.with(|v| v.decay()).offset((0) as isize)).reinterpret_cast::<i64>(),
-                    { ((*v256i_140.with(Value::clone).borrow())[(0) as usize]).clone() },
-                )
-            }),
-        ));
-        ({
+        reset_145()
+    };
+    {
+        let r: Value<::libcc2rs::Vector<[i64; 4], ::libcc2rs::Align32>> = Rc::new(RefCell::new({
+            _mm256_maskload_epi64_88(
+                (mem_143.with(|v| v.decay()).offset((0) as isize)).reinterpret_cast::<i64>(),
+                { ((*v256i_140.with(Value::clone).borrow())[(0) as usize]).clone() },
+            )
+        }));
+        {
             show_136(
                 Ptr::<i8>::from_string_literal(b"_mm256_maskload_epi64"),
                 (r.as_pointer()).to_any(),
                 (::std::mem::size_of::<::libcc2rs::Vector<[i64; 4], ::libcc2rs::Align32>>() as i32),
             )
-        });
-        ({
+        };
+        {
             show_136(
                 Ptr::<i8>::from_string_literal(b"+"),
                 (mem2_144.with(|v| v.decay())).to_any(),
                 8,
             )
-        });
+        };
     }
     ({ reset_145() });
-    ({
+    {
         _mm256_maskstore_epi64_89(
             (mem2_144.with(|v| v.decay()).offset((0) as isize)).reinterpret_cast::<i64>(),
             { ((*v256i_140.with(Value::clone).borrow())[(0) as usize]).clone() },
             { ((*v256i_140.with(Value::clone).borrow())[(1) as usize]).clone() },
         )
-    });
-    ({
+    };
+    {
         show_136(
             Ptr::<i8>::from_string_literal(b"_mm256_maskstore_epi64"),
             (mem2_144.with(|v| v.decay())).to_any(),
             64,
         )
-    });
-    ({ reset_145() });
+    };
     {
-        let r: Value<::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>> = Rc::new(RefCell::new(
-            ({
-                _mm_mask_i32gather_epi32_90(
-                    { ((*v128i_137.with(Value::clone).borrow())[(0) as usize]).clone() },
-                    (mem_143.with(|v| v.decay()).offset((0) as isize)).reinterpret_cast::<i32>(),
-                    { (*i4.borrow()).clone() },
-                    { ((*v128i_137.with(Value::clone).borrow())[(1) as usize]).clone() },
-                    4,
-                )
-            }),
-        ));
-        ({
+        reset_145()
+    };
+    {
+        let r: Value<::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>> = Rc::new(RefCell::new({
+            _mm_mask_i32gather_epi32_90(
+                { ((*v128i_137.with(Value::clone).borrow())[(0) as usize]).clone() },
+                (mem_143.with(|v| v.decay()).offset((0) as isize)).reinterpret_cast::<i32>(),
+                { (*i4.borrow()).clone() },
+                { ((*v128i_137.with(Value::clone).borrow())[(1) as usize]).clone() },
+                4,
+            )
+        }));
+        {
             show_136(
                 Ptr::<i8>::from_string_literal(b"_mm_mask_i32gather_epi32"),
                 (r.as_pointer()).to_any(),
                 (::std::mem::size_of::<::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>>() as i32),
             )
-        });
-        ({
+        };
+        {
             show_136(
                 Ptr::<i8>::from_string_literal(b"+"),
                 (mem2_144.with(|v| v.decay())).to_any(),
                 8,
             )
-        });
+        };
     }
     ({ reset_145() });
     {
-        let r: Value<::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>> = Rc::new(RefCell::new(
-            ({
-                _mm_i32gather_epi32_91(
-                    (mem_143.with(|v| v.decay()).offset((0) as isize)).reinterpret_cast::<i32>(),
-                    { (*i4.borrow()).clone() },
-                    4,
-                )
-            }),
-        ));
-        ({
+        let r: Value<::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>> = Rc::new(RefCell::new({
+            _mm_i32gather_epi32_91(
+                (mem_143.with(|v| v.decay()).offset((0) as isize)).reinterpret_cast::<i32>(),
+                { (*i4.borrow()).clone() },
+                4,
+            )
+        }));
+        {
             show_136(
                 Ptr::<i8>::from_string_literal(b"_mm_i32gather_epi32"),
                 (r.as_pointer()).to_any(),
                 (::std::mem::size_of::<::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>>() as i32),
             )
-        });
-        ({
+        };
+        {
             show_136(
                 Ptr::<i8>::from_string_literal(b"+"),
                 (mem2_144.with(|v| v.decay())).to_any(),
                 8,
             )
-        });
+        };
     }
     ({ reset_145() });
     {
-        let r: Value<::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>> = Rc::new(RefCell::new(
-            ({
-                _mm_mask_i32gather_epi64_92(
-                    { ((*v128i_137.with(Value::clone).borrow())[(0) as usize]).clone() },
-                    (mem_143.with(|v| v.decay()).offset((0) as isize)).reinterpret_cast::<i64>(),
-                    { (*i4.borrow()).clone() },
-                    { ((*v128i_137.with(Value::clone).borrow())[(1) as usize]).clone() },
-                    8,
-                )
-            }),
-        ));
-        ({
+        let r: Value<::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>> = Rc::new(RefCell::new({
+            _mm_mask_i32gather_epi64_92(
+                { ((*v128i_137.with(Value::clone).borrow())[(0) as usize]).clone() },
+                (mem_143.with(|v| v.decay()).offset((0) as isize)).reinterpret_cast::<i64>(),
+                { (*i4.borrow()).clone() },
+                { ((*v128i_137.with(Value::clone).borrow())[(1) as usize]).clone() },
+                8,
+            )
+        }));
+        {
             show_136(
                 Ptr::<i8>::from_string_literal(b"_mm_mask_i32gather_epi64"),
                 (r.as_pointer()).to_any(),
                 (::std::mem::size_of::<::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>>() as i32),
             )
-        });
-        ({
+        };
+        {
             show_136(
                 Ptr::<i8>::from_string_literal(b"+"),
                 (mem2_144.with(|v| v.decay())).to_any(),
                 8,
             )
-        });
+        };
     }
     ({ reset_145() });
     {
-        let r: Value<::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>> = Rc::new(RefCell::new(
-            ({
-                _mm_i32gather_epi64_93(
-                    (mem_143.with(|v| v.decay()).offset((0) as isize)).reinterpret_cast::<i64>(),
-                    { (*i4.borrow()).clone() },
-                    8,
-                )
-            }),
-        ));
-        ({
+        let r: Value<::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>> = Rc::new(RefCell::new({
+            _mm_i32gather_epi64_93(
+                (mem_143.with(|v| v.decay()).offset((0) as isize)).reinterpret_cast::<i64>(),
+                { (*i4.borrow()).clone() },
+                8,
+            )
+        }));
+        {
             show_136(
                 Ptr::<i8>::from_string_literal(b"_mm_i32gather_epi64"),
                 (r.as_pointer()).to_any(),
                 (::std::mem::size_of::<::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>>() as i32),
             )
-        });
-        ({
+        };
+        {
             show_136(
                 Ptr::<i8>::from_string_literal(b"+"),
                 (mem2_144.with(|v| v.decay())).to_any(),
                 8,
             )
-        });
+        };
     }
     ({ reset_145() });
     {
-        let r: Value<::libcc2rs::Vector<[f32; 4], ::libcc2rs::Align16>> = Rc::new(RefCell::new(
-            ({
-                _mm_mask_i32gather_ps_94(
-                    { ((*v128_138.with(Value::clone).borrow())[(0) as usize]).clone() },
-                    (mem_143.with(|v| v.decay()).offset((0) as isize)).reinterpret_cast::<f32>(),
-                    { (*i4.borrow()).clone() },
-                    { ((*v128_138.with(Value::clone).borrow())[(1) as usize]).clone() },
-                    4,
-                )
-            }),
-        ));
-        ({
+        let r: Value<::libcc2rs::Vector<[f32; 4], ::libcc2rs::Align16>> = Rc::new(RefCell::new({
+            _mm_mask_i32gather_ps_94(
+                { ((*v128_138.with(Value::clone).borrow())[(0) as usize]).clone() },
+                (mem_143.with(|v| v.decay()).offset((0) as isize)).reinterpret_cast::<f32>(),
+                { (*i4.borrow()).clone() },
+                { ((*v128_138.with(Value::clone).borrow())[(1) as usize]).clone() },
+                4,
+            )
+        }));
+        {
             show_136(
                 Ptr::<i8>::from_string_literal(b"_mm_mask_i32gather_ps"),
                 (r.as_pointer()).to_any(),
                 (::std::mem::size_of::<::libcc2rs::Vector<[f32; 4], ::libcc2rs::Align16>>() as i32),
             )
-        });
-        ({
+        };
+        {
             show_136(
                 Ptr::<i8>::from_string_literal(b"+"),
                 (mem2_144.with(|v| v.decay())).to_any(),
                 8,
             )
-        });
+        };
     }
     ({ reset_145() });
     {
-        let r: Value<::libcc2rs::Vector<[f32; 4], ::libcc2rs::Align16>> = Rc::new(RefCell::new(
-            ({
-                _mm_i32gather_ps_95(
-                    (mem_143.with(|v| v.decay()).offset((0) as isize)).reinterpret_cast::<f32>(),
-                    { (*i4.borrow()).clone() },
-                    4,
-                )
-            }),
-        ));
-        ({
+        let r: Value<::libcc2rs::Vector<[f32; 4], ::libcc2rs::Align16>> = Rc::new(RefCell::new({
+            _mm_i32gather_ps_95(
+                (mem_143.with(|v| v.decay()).offset((0) as isize)).reinterpret_cast::<f32>(),
+                { (*i4.borrow()).clone() },
+                4,
+            )
+        }));
+        {
             show_136(
                 Ptr::<i8>::from_string_literal(b"_mm_i32gather_ps"),
                 (r.as_pointer()).to_any(),
                 (::std::mem::size_of::<::libcc2rs::Vector<[f32; 4], ::libcc2rs::Align16>>() as i32),
             )
-        });
-        ({
+        };
+        {
             show_136(
                 Ptr::<i8>::from_string_literal(b"+"),
                 (mem2_144.with(|v| v.decay())).to_any(),
                 8,
             )
-        });
+        };
     }
     ({ reset_145() });
     {
-        let r: Value<::libcc2rs::Vector<[f64; 2], ::libcc2rs::Align16>> = Rc::new(RefCell::new(
-            ({
-                _mm_mask_i32gather_pd_96(
-                    { ((*v128d_139.with(Value::clone).borrow())[(0) as usize]).clone() },
-                    (mem_143.with(|v| v.decay()).offset((0) as isize)).reinterpret_cast::<f64>(),
-                    { (*i4.borrow()).clone() },
-                    { ((*v128d_139.with(Value::clone).borrow())[(1) as usize]).clone() },
-                    8,
-                )
-            }),
-        ));
-        ({
+        let r: Value<::libcc2rs::Vector<[f64; 2], ::libcc2rs::Align16>> = Rc::new(RefCell::new({
+            _mm_mask_i32gather_pd_96(
+                { ((*v128d_139.with(Value::clone).borrow())[(0) as usize]).clone() },
+                (mem_143.with(|v| v.decay()).offset((0) as isize)).reinterpret_cast::<f64>(),
+                { (*i4.borrow()).clone() },
+                { ((*v128d_139.with(Value::clone).borrow())[(1) as usize]).clone() },
+                8,
+            )
+        }));
+        {
             show_136(
                 Ptr::<i8>::from_string_literal(b"_mm_mask_i32gather_pd"),
                 (r.as_pointer()).to_any(),
                 (::std::mem::size_of::<::libcc2rs::Vector<[f64; 2], ::libcc2rs::Align16>>() as i32),
             )
-        });
-        ({
+        };
+        {
             show_136(
                 Ptr::<i8>::from_string_literal(b"+"),
                 (mem2_144.with(|v| v.decay())).to_any(),
                 8,
             )
-        });
+        };
     }
     ({ reset_145() });
     {
-        let r: Value<::libcc2rs::Vector<[f64; 2], ::libcc2rs::Align16>> = Rc::new(RefCell::new(
-            ({
-                _mm_i32gather_pd_97(
-                    (mem_143.with(|v| v.decay()).offset((0) as isize)).reinterpret_cast::<f64>(),
-                    { (*i4.borrow()).clone() },
-                    8,
-                )
-            }),
-        ));
-        ({
+        let r: Value<::libcc2rs::Vector<[f64; 2], ::libcc2rs::Align16>> = Rc::new(RefCell::new({
+            _mm_i32gather_pd_97(
+                (mem_143.with(|v| v.decay()).offset((0) as isize)).reinterpret_cast::<f64>(),
+                { (*i4.borrow()).clone() },
+                8,
+            )
+        }));
+        {
             show_136(
                 Ptr::<i8>::from_string_literal(b"_mm_i32gather_pd"),
                 (r.as_pointer()).to_any(),
                 (::std::mem::size_of::<::libcc2rs::Vector<[f64; 2], ::libcc2rs::Align16>>() as i32),
             )
-        });
-        ({
+        };
+        {
             show_136(
                 Ptr::<i8>::from_string_literal(b"+"),
                 (mem2_144.with(|v| v.decay())).to_any(),
                 8,
             )
-        });
+        };
     }
     ({ reset_145() });
     {
-        let r: Value<::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>> = Rc::new(RefCell::new(
-            ({
-                _mm_mask_i64gather_epi32_98(
-                    { ((*v128i_137.with(Value::clone).borrow())[(0) as usize]).clone() },
-                    (mem_143.with(|v| v.decay()).offset((0) as isize)).reinterpret_cast::<i32>(),
-                    { (*l2.borrow()).clone() },
-                    { ((*v128i_137.with(Value::clone).borrow())[(1) as usize]).clone() },
-                    4,
-                )
-            }),
-        ));
-        ({
+        let r: Value<::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>> = Rc::new(RefCell::new({
+            _mm_mask_i64gather_epi32_98(
+                { ((*v128i_137.with(Value::clone).borrow())[(0) as usize]).clone() },
+                (mem_143.with(|v| v.decay()).offset((0) as isize)).reinterpret_cast::<i32>(),
+                { (*l2.borrow()).clone() },
+                { ((*v128i_137.with(Value::clone).borrow())[(1) as usize]).clone() },
+                4,
+            )
+        }));
+        {
             show_136(
                 Ptr::<i8>::from_string_literal(b"_mm_mask_i64gather_epi32"),
                 (r.as_pointer()).to_any(),
                 (::std::mem::size_of::<::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>>() as i32),
             )
-        });
-        ({
+        };
+        {
             show_136(
                 Ptr::<i8>::from_string_literal(b"+"),
                 (mem2_144.with(|v| v.decay())).to_any(),
                 8,
             )
-        });
+        };
     }
     ({ reset_145() });
     {
-        let r: Value<::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>> = Rc::new(RefCell::new(
-            ({
-                _mm_i64gather_epi32_99(
-                    (mem_143.with(|v| v.decay()).offset((0) as isize)).reinterpret_cast::<i32>(),
-                    { (*l2.borrow()).clone() },
-                    4,
-                )
-            }),
-        ));
-        ({
+        let r: Value<::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>> = Rc::new(RefCell::new({
+            _mm_i64gather_epi32_99(
+                (mem_143.with(|v| v.decay()).offset((0) as isize)).reinterpret_cast::<i32>(),
+                { (*l2.borrow()).clone() },
+                4,
+            )
+        }));
+        {
             show_136(
                 Ptr::<i8>::from_string_literal(b"_mm_i64gather_epi32"),
                 (r.as_pointer()).to_any(),
                 (::std::mem::size_of::<::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>>() as i32),
             )
-        });
-        ({
+        };
+        {
             show_136(
                 Ptr::<i8>::from_string_literal(b"+"),
                 (mem2_144.with(|v| v.decay())).to_any(),
                 8,
             )
-        });
+        };
     }
     ({ reset_145() });
     {
-        let r: Value<::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>> = Rc::new(RefCell::new(
-            ({
-                _mm_mask_i64gather_epi64_100(
-                    { ((*v128i_137.with(Value::clone).borrow())[(0) as usize]).clone() },
-                    (mem_143.with(|v| v.decay()).offset((0) as isize)).reinterpret_cast::<i64>(),
-                    { (*l2.borrow()).clone() },
-                    { ((*v128i_137.with(Value::clone).borrow())[(1) as usize]).clone() },
-                    8,
-                )
-            }),
-        ));
-        ({
+        let r: Value<::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>> = Rc::new(RefCell::new({
+            _mm_mask_i64gather_epi64_100(
+                { ((*v128i_137.with(Value::clone).borrow())[(0) as usize]).clone() },
+                (mem_143.with(|v| v.decay()).offset((0) as isize)).reinterpret_cast::<i64>(),
+                { (*l2.borrow()).clone() },
+                { ((*v128i_137.with(Value::clone).borrow())[(1) as usize]).clone() },
+                8,
+            )
+        }));
+        {
             show_136(
                 Ptr::<i8>::from_string_literal(b"_mm_mask_i64gather_epi64"),
                 (r.as_pointer()).to_any(),
                 (::std::mem::size_of::<::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>>() as i32),
             )
-        });
-        ({
+        };
+        {
             show_136(
                 Ptr::<i8>::from_string_literal(b"+"),
                 (mem2_144.with(|v| v.decay())).to_any(),
                 8,
             )
-        });
+        };
     }
     ({ reset_145() });
     {
-        let r: Value<::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>> = Rc::new(RefCell::new(
-            ({
-                _mm_i64gather_epi64_101(
-                    (mem_143.with(|v| v.decay()).offset((0) as isize)).reinterpret_cast::<i64>(),
-                    { (*l2.borrow()).clone() },
-                    8,
-                )
-            }),
-        ));
-        ({
+        let r: Value<::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>> = Rc::new(RefCell::new({
+            _mm_i64gather_epi64_101(
+                (mem_143.with(|v| v.decay()).offset((0) as isize)).reinterpret_cast::<i64>(),
+                { (*l2.borrow()).clone() },
+                8,
+            )
+        }));
+        {
             show_136(
                 Ptr::<i8>::from_string_literal(b"_mm_i64gather_epi64"),
                 (r.as_pointer()).to_any(),
                 (::std::mem::size_of::<::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>>() as i32),
             )
-        });
-        ({
+        };
+        {
             show_136(
                 Ptr::<i8>::from_string_literal(b"+"),
                 (mem2_144.with(|v| v.decay())).to_any(),
                 8,
             )
-        });
+        };
     }
     ({ reset_145() });
     {
-        let r: Value<::libcc2rs::Vector<[f32; 4], ::libcc2rs::Align16>> = Rc::new(RefCell::new(
-            ({
-                _mm_mask_i64gather_ps_102(
-                    { ((*v128_138.with(Value::clone).borrow())[(0) as usize]).clone() },
-                    (mem_143.with(|v| v.decay()).offset((0) as isize)).reinterpret_cast::<f32>(),
-                    { (*l2.borrow()).clone() },
-                    { ((*v128_138.with(Value::clone).borrow())[(1) as usize]).clone() },
-                    4,
-                )
-            }),
-        ));
-        ({
+        let r: Value<::libcc2rs::Vector<[f32; 4], ::libcc2rs::Align16>> = Rc::new(RefCell::new({
+            _mm_mask_i64gather_ps_102(
+                { ((*v128_138.with(Value::clone).borrow())[(0) as usize]).clone() },
+                (mem_143.with(|v| v.decay()).offset((0) as isize)).reinterpret_cast::<f32>(),
+                { (*l2.borrow()).clone() },
+                { ((*v128_138.with(Value::clone).borrow())[(1) as usize]).clone() },
+                4,
+            )
+        }));
+        {
             show_136(
                 Ptr::<i8>::from_string_literal(b"_mm_mask_i64gather_ps"),
                 (r.as_pointer()).to_any(),
                 (::std::mem::size_of::<::libcc2rs::Vector<[f32; 4], ::libcc2rs::Align16>>() as i32),
             )
-        });
-        ({
+        };
+        {
             show_136(
                 Ptr::<i8>::from_string_literal(b"+"),
                 (mem2_144.with(|v| v.decay())).to_any(),
                 8,
             )
-        });
+        };
     }
     ({ reset_145() });
     {
-        let r: Value<::libcc2rs::Vector<[f32; 4], ::libcc2rs::Align16>> = Rc::new(RefCell::new(
-            ({
-                _mm_i64gather_ps_103(
-                    (mem_143.with(|v| v.decay()).offset((0) as isize)).reinterpret_cast::<f32>(),
-                    { (*l2.borrow()).clone() },
-                    4,
-                )
-            }),
-        ));
-        ({
+        let r: Value<::libcc2rs::Vector<[f32; 4], ::libcc2rs::Align16>> = Rc::new(RefCell::new({
+            _mm_i64gather_ps_103(
+                (mem_143.with(|v| v.decay()).offset((0) as isize)).reinterpret_cast::<f32>(),
+                { (*l2.borrow()).clone() },
+                4,
+            )
+        }));
+        {
             show_136(
                 Ptr::<i8>::from_string_literal(b"_mm_i64gather_ps"),
                 (r.as_pointer()).to_any(),
                 (::std::mem::size_of::<::libcc2rs::Vector<[f32; 4], ::libcc2rs::Align16>>() as i32),
             )
-        });
-        ({
+        };
+        {
             show_136(
                 Ptr::<i8>::from_string_literal(b"+"),
                 (mem2_144.with(|v| v.decay())).to_any(),
                 8,
             )
-        });
+        };
     }
     ({ reset_145() });
     {
-        let r: Value<::libcc2rs::Vector<[f64; 2], ::libcc2rs::Align16>> = Rc::new(RefCell::new(
-            ({
-                _mm_mask_i64gather_pd_104(
-                    { ((*v128d_139.with(Value::clone).borrow())[(0) as usize]).clone() },
-                    (mem_143.with(|v| v.decay()).offset((0) as isize)).reinterpret_cast::<f64>(),
-                    { (*l2.borrow()).clone() },
-                    { ((*v128d_139.with(Value::clone).borrow())[(1) as usize]).clone() },
-                    8,
-                )
-            }),
-        ));
-        ({
+        let r: Value<::libcc2rs::Vector<[f64; 2], ::libcc2rs::Align16>> = Rc::new(RefCell::new({
+            _mm_mask_i64gather_pd_104(
+                { ((*v128d_139.with(Value::clone).borrow())[(0) as usize]).clone() },
+                (mem_143.with(|v| v.decay()).offset((0) as isize)).reinterpret_cast::<f64>(),
+                { (*l2.borrow()).clone() },
+                { ((*v128d_139.with(Value::clone).borrow())[(1) as usize]).clone() },
+                8,
+            )
+        }));
+        {
             show_136(
                 Ptr::<i8>::from_string_literal(b"_mm_mask_i64gather_pd"),
                 (r.as_pointer()).to_any(),
                 (::std::mem::size_of::<::libcc2rs::Vector<[f64; 2], ::libcc2rs::Align16>>() as i32),
             )
-        });
-        ({
+        };
+        {
             show_136(
                 Ptr::<i8>::from_string_literal(b"+"),
                 (mem2_144.with(|v| v.decay())).to_any(),
                 8,
             )
-        });
+        };
     }
     ({ reset_145() });
     {
-        let r: Value<::libcc2rs::Vector<[f64; 2], ::libcc2rs::Align16>> = Rc::new(RefCell::new(
-            ({
-                _mm_i64gather_pd_105(
-                    (mem_143.with(|v| v.decay()).offset((0) as isize)).reinterpret_cast::<f64>(),
-                    { (*l2.borrow()).clone() },
-                    8,
-                )
-            }),
-        ));
-        ({
+        let r: Value<::libcc2rs::Vector<[f64; 2], ::libcc2rs::Align16>> = Rc::new(RefCell::new({
+            _mm_i64gather_pd_105(
+                (mem_143.with(|v| v.decay()).offset((0) as isize)).reinterpret_cast::<f64>(),
+                { (*l2.borrow()).clone() },
+                8,
+            )
+        }));
+        {
             show_136(
                 Ptr::<i8>::from_string_literal(b"_mm_i64gather_pd"),
                 (r.as_pointer()).to_any(),
                 (::std::mem::size_of::<::libcc2rs::Vector<[f64; 2], ::libcc2rs::Align16>>() as i32),
             )
-        });
-        ({
+        };
+        {
             show_136(
                 Ptr::<i8>::from_string_literal(b"+"),
                 (mem2_144.with(|v| v.decay())).to_any(),
                 8,
             )
-        });
+        };
     }
     ({ reset_145() });
     {
-        let r: Value<::libcc2rs::Vector<[i64; 4], ::libcc2rs::Align32>> = Rc::new(RefCell::new(
-            ({
-                _mm256_mask_i32gather_epi32_106(
-                    { ((*v256i_140.with(Value::clone).borrow())[(0) as usize]).clone() },
-                    (mem_143.with(|v| v.decay()).offset((0) as isize)).reinterpret_cast::<i32>(),
-                    { (*i8.borrow()).clone() },
-                    { ((*v256i_140.with(Value::clone).borrow())[(1) as usize]).clone() },
-                    4,
-                )
-            }),
-        ));
-        ({
+        let r: Value<::libcc2rs::Vector<[i64; 4], ::libcc2rs::Align32>> = Rc::new(RefCell::new({
+            _mm256_mask_i32gather_epi32_106(
+                { ((*v256i_140.with(Value::clone).borrow())[(0) as usize]).clone() },
+                (mem_143.with(|v| v.decay()).offset((0) as isize)).reinterpret_cast::<i32>(),
+                { (*i8.borrow()).clone() },
+                { ((*v256i_140.with(Value::clone).borrow())[(1) as usize]).clone() },
+                4,
+            )
+        }));
+        {
             show_136(
                 Ptr::<i8>::from_string_literal(b"_mm256_mask_i32gather_epi32"),
                 (r.as_pointer()).to_any(),
                 (::std::mem::size_of::<::libcc2rs::Vector<[i64; 4], ::libcc2rs::Align32>>() as i32),
             )
-        });
-        ({
+        };
+        {
             show_136(
                 Ptr::<i8>::from_string_literal(b"+"),
                 (mem2_144.with(|v| v.decay())).to_any(),
                 8,
             )
-        });
+        };
     }
     ({ reset_145() });
     {
-        let r: Value<::libcc2rs::Vector<[i64; 4], ::libcc2rs::Align32>> = Rc::new(RefCell::new(
-            ({
-                _mm256_i32gather_epi32_107(
-                    (mem_143.with(|v| v.decay()).offset((0) as isize)).reinterpret_cast::<i32>(),
-                    { (*i8.borrow()).clone() },
-                    4,
-                )
-            }),
-        ));
-        ({
+        let r: Value<::libcc2rs::Vector<[i64; 4], ::libcc2rs::Align32>> = Rc::new(RefCell::new({
+            _mm256_i32gather_epi32_107(
+                (mem_143.with(|v| v.decay()).offset((0) as isize)).reinterpret_cast::<i32>(),
+                { (*i8.borrow()).clone() },
+                4,
+            )
+        }));
+        {
             show_136(
                 Ptr::<i8>::from_string_literal(b"_mm256_i32gather_epi32"),
                 (r.as_pointer()).to_any(),
                 (::std::mem::size_of::<::libcc2rs::Vector<[i64; 4], ::libcc2rs::Align32>>() as i32),
             )
-        });
-        ({
+        };
+        {
             show_136(
                 Ptr::<i8>::from_string_literal(b"+"),
                 (mem2_144.with(|v| v.decay())).to_any(),
                 8,
             )
-        });
+        };
     }
     ({ reset_145() });
     {
-        let r: Value<::libcc2rs::Vector<[i64; 4], ::libcc2rs::Align32>> = Rc::new(RefCell::new(
-            ({
-                _mm256_mask_i32gather_epi64_108(
-                    { ((*v256i_140.with(Value::clone).borrow())[(0) as usize]).clone() },
-                    (mem_143.with(|v| v.decay()).offset((0) as isize)).reinterpret_cast::<i64>(),
-                    { (*i4.borrow()).clone() },
-                    { ((*v256i_140.with(Value::clone).borrow())[(1) as usize]).clone() },
-                    8,
-                )
-            }),
-        ));
-        ({
+        let r: Value<::libcc2rs::Vector<[i64; 4], ::libcc2rs::Align32>> = Rc::new(RefCell::new({
+            _mm256_mask_i32gather_epi64_108(
+                { ((*v256i_140.with(Value::clone).borrow())[(0) as usize]).clone() },
+                (mem_143.with(|v| v.decay()).offset((0) as isize)).reinterpret_cast::<i64>(),
+                { (*i4.borrow()).clone() },
+                { ((*v256i_140.with(Value::clone).borrow())[(1) as usize]).clone() },
+                8,
+            )
+        }));
+        {
             show_136(
                 Ptr::<i8>::from_string_literal(b"_mm256_mask_i32gather_epi64"),
                 (r.as_pointer()).to_any(),
                 (::std::mem::size_of::<::libcc2rs::Vector<[i64; 4], ::libcc2rs::Align32>>() as i32),
             )
-        });
-        ({
+        };
+        {
             show_136(
                 Ptr::<i8>::from_string_literal(b"+"),
                 (mem2_144.with(|v| v.decay())).to_any(),
                 8,
             )
-        });
+        };
     }
     ({ reset_145() });
     {
-        let r: Value<::libcc2rs::Vector<[i64; 4], ::libcc2rs::Align32>> = Rc::new(RefCell::new(
-            ({
-                _mm256_i32gather_epi64_109(
-                    (mem_143.with(|v| v.decay()).offset((0) as isize)).reinterpret_cast::<i64>(),
-                    { (*i4.borrow()).clone() },
-                    8,
-                )
-            }),
-        ));
-        ({
+        let r: Value<::libcc2rs::Vector<[i64; 4], ::libcc2rs::Align32>> = Rc::new(RefCell::new({
+            _mm256_i32gather_epi64_109(
+                (mem_143.with(|v| v.decay()).offset((0) as isize)).reinterpret_cast::<i64>(),
+                { (*i4.borrow()).clone() },
+                8,
+            )
+        }));
+        {
             show_136(
                 Ptr::<i8>::from_string_literal(b"_mm256_i32gather_epi64"),
                 (r.as_pointer()).to_any(),
                 (::std::mem::size_of::<::libcc2rs::Vector<[i64; 4], ::libcc2rs::Align32>>() as i32),
             )
-        });
-        ({
+        };
+        {
             show_136(
                 Ptr::<i8>::from_string_literal(b"+"),
                 (mem2_144.with(|v| v.decay())).to_any(),
                 8,
             )
-        });
+        };
     }
     ({ reset_145() });
     {
-        let r: Value<::libcc2rs::Vector<[f32; 8], ::libcc2rs::Align32>> = Rc::new(RefCell::new(
-            ({
-                _mm256_mask_i32gather_ps_110(
-                    { ((*v256_141.with(Value::clone).borrow())[(0) as usize]).clone() },
-                    (mem_143.with(|v| v.decay()).offset((0) as isize)).reinterpret_cast::<f32>(),
-                    { (*i8.borrow()).clone() },
-                    { ((*v256_141.with(Value::clone).borrow())[(1) as usize]).clone() },
-                    4,
-                )
-            }),
-        ));
-        ({
+        let r: Value<::libcc2rs::Vector<[f32; 8], ::libcc2rs::Align32>> = Rc::new(RefCell::new({
+            _mm256_mask_i32gather_ps_110(
+                { ((*v256_141.with(Value::clone).borrow())[(0) as usize]).clone() },
+                (mem_143.with(|v| v.decay()).offset((0) as isize)).reinterpret_cast::<f32>(),
+                { (*i8.borrow()).clone() },
+                { ((*v256_141.with(Value::clone).borrow())[(1) as usize]).clone() },
+                4,
+            )
+        }));
+        {
             show_136(
                 Ptr::<i8>::from_string_literal(b"_mm256_mask_i32gather_ps"),
                 (r.as_pointer()).to_any(),
                 (::std::mem::size_of::<::libcc2rs::Vector<[f32; 8], ::libcc2rs::Align32>>() as i32),
             )
-        });
-        ({
+        };
+        {
             show_136(
                 Ptr::<i8>::from_string_literal(b"+"),
                 (mem2_144.with(|v| v.decay())).to_any(),
                 8,
             )
-        });
+        };
     }
     ({ reset_145() });
     {
-        let r: Value<::libcc2rs::Vector<[f32; 8], ::libcc2rs::Align32>> = Rc::new(RefCell::new(
-            ({
-                _mm256_i32gather_ps_111(
-                    (mem_143.with(|v| v.decay()).offset((0) as isize)).reinterpret_cast::<f32>(),
-                    { (*i8.borrow()).clone() },
-                    4,
-                )
-            }),
-        ));
-        ({
+        let r: Value<::libcc2rs::Vector<[f32; 8], ::libcc2rs::Align32>> = Rc::new(RefCell::new({
+            _mm256_i32gather_ps_111(
+                (mem_143.with(|v| v.decay()).offset((0) as isize)).reinterpret_cast::<f32>(),
+                { (*i8.borrow()).clone() },
+                4,
+            )
+        }));
+        {
             show_136(
                 Ptr::<i8>::from_string_literal(b"_mm256_i32gather_ps"),
                 (r.as_pointer()).to_any(),
                 (::std::mem::size_of::<::libcc2rs::Vector<[f32; 8], ::libcc2rs::Align32>>() as i32),
             )
-        });
-        ({
+        };
+        {
             show_136(
                 Ptr::<i8>::from_string_literal(b"+"),
                 (mem2_144.with(|v| v.decay())).to_any(),
                 8,
             )
-        });
+        };
     }
     ({ reset_145() });
     {
-        let r: Value<::libcc2rs::Vector<[f64; 4], ::libcc2rs::Align32>> = Rc::new(RefCell::new(
-            ({
-                _mm256_mask_i32gather_pd_112(
-                    { ((*v256d_142.with(Value::clone).borrow())[(0) as usize]).clone() },
-                    (mem_143.with(|v| v.decay()).offset((0) as isize)).reinterpret_cast::<f64>(),
-                    { (*i4.borrow()).clone() },
-                    { ((*v256d_142.with(Value::clone).borrow())[(1) as usize]).clone() },
-                    8,
-                )
-            }),
-        ));
-        ({
+        let r: Value<::libcc2rs::Vector<[f64; 4], ::libcc2rs::Align32>> = Rc::new(RefCell::new({
+            _mm256_mask_i32gather_pd_112(
+                { ((*v256d_142.with(Value::clone).borrow())[(0) as usize]).clone() },
+                (mem_143.with(|v| v.decay()).offset((0) as isize)).reinterpret_cast::<f64>(),
+                { (*i4.borrow()).clone() },
+                { ((*v256d_142.with(Value::clone).borrow())[(1) as usize]).clone() },
+                8,
+            )
+        }));
+        {
             show_136(
                 Ptr::<i8>::from_string_literal(b"_mm256_mask_i32gather_pd"),
                 (r.as_pointer()).to_any(),
                 (::std::mem::size_of::<::libcc2rs::Vector<[f64; 4], ::libcc2rs::Align32>>() as i32),
             )
-        });
-        ({
+        };
+        {
             show_136(
                 Ptr::<i8>::from_string_literal(b"+"),
                 (mem2_144.with(|v| v.decay())).to_any(),
                 8,
             )
-        });
+        };
     }
     ({ reset_145() });
     {
-        let r: Value<::libcc2rs::Vector<[f64; 4], ::libcc2rs::Align32>> = Rc::new(RefCell::new(
-            ({
-                _mm256_i32gather_pd_113(
-                    (mem_143.with(|v| v.decay()).offset((0) as isize)).reinterpret_cast::<f64>(),
-                    { (*i4.borrow()).clone() },
-                    8,
-                )
-            }),
-        ));
-        ({
+        let r: Value<::libcc2rs::Vector<[f64; 4], ::libcc2rs::Align32>> = Rc::new(RefCell::new({
+            _mm256_i32gather_pd_113(
+                (mem_143.with(|v| v.decay()).offset((0) as isize)).reinterpret_cast::<f64>(),
+                { (*i4.borrow()).clone() },
+                8,
+            )
+        }));
+        {
             show_136(
                 Ptr::<i8>::from_string_literal(b"_mm256_i32gather_pd"),
                 (r.as_pointer()).to_any(),
                 (::std::mem::size_of::<::libcc2rs::Vector<[f64; 4], ::libcc2rs::Align32>>() as i32),
             )
-        });
-        ({
+        };
+        {
             show_136(
                 Ptr::<i8>::from_string_literal(b"+"),
                 (mem2_144.with(|v| v.decay())).to_any(),
                 8,
             )
-        });
+        };
     }
     ({ reset_145() });
     {
-        let r: Value<::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>> = Rc::new(RefCell::new(
-            ({
-                _mm256_mask_i64gather_epi32_114(
-                    { ((*v128i_137.with(Value::clone).borrow())[(0) as usize]).clone() },
-                    (mem_143.with(|v| v.decay()).offset((0) as isize)).reinterpret_cast::<i32>(),
-                    { (*l4.borrow()).clone() },
-                    { ((*v128i_137.with(Value::clone).borrow())[(1) as usize]).clone() },
-                    4,
-                )
-            }),
-        ));
-        ({
+        let r: Value<::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>> = Rc::new(RefCell::new({
+            _mm256_mask_i64gather_epi32_114(
+                { ((*v128i_137.with(Value::clone).borrow())[(0) as usize]).clone() },
+                (mem_143.with(|v| v.decay()).offset((0) as isize)).reinterpret_cast::<i32>(),
+                { (*l4.borrow()).clone() },
+                { ((*v128i_137.with(Value::clone).borrow())[(1) as usize]).clone() },
+                4,
+            )
+        }));
+        {
             show_136(
                 Ptr::<i8>::from_string_literal(b"_mm256_mask_i64gather_epi32"),
                 (r.as_pointer()).to_any(),
                 (::std::mem::size_of::<::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>>() as i32),
             )
-        });
-        ({
+        };
+        {
             show_136(
                 Ptr::<i8>::from_string_literal(b"+"),
                 (mem2_144.with(|v| v.decay())).to_any(),
                 8,
             )
-        });
+        };
     }
     ({ reset_145() });
     {
-        let r: Value<::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>> = Rc::new(RefCell::new(
-            ({
-                _mm256_i64gather_epi32_115(
-                    (mem_143.with(|v| v.decay()).offset((0) as isize)).reinterpret_cast::<i32>(),
-                    { (*l4.borrow()).clone() },
-                    4,
-                )
-            }),
-        ));
-        ({
+        let r: Value<::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>> = Rc::new(RefCell::new({
+            _mm256_i64gather_epi32_115(
+                (mem_143.with(|v| v.decay()).offset((0) as isize)).reinterpret_cast::<i32>(),
+                { (*l4.borrow()).clone() },
+                4,
+            )
+        }));
+        {
             show_136(
                 Ptr::<i8>::from_string_literal(b"_mm256_i64gather_epi32"),
                 (r.as_pointer()).to_any(),
                 (::std::mem::size_of::<::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>>() as i32),
             )
-        });
-        ({
+        };
+        {
             show_136(
                 Ptr::<i8>::from_string_literal(b"+"),
                 (mem2_144.with(|v| v.decay())).to_any(),
                 8,
             )
-        });
+        };
     }
     ({ reset_145() });
     {
-        let r: Value<::libcc2rs::Vector<[i64; 4], ::libcc2rs::Align32>> = Rc::new(RefCell::new(
-            ({
-                _mm256_mask_i64gather_epi64_116(
-                    { ((*v256i_140.with(Value::clone).borrow())[(0) as usize]).clone() },
-                    (mem_143.with(|v| v.decay()).offset((0) as isize)).reinterpret_cast::<i64>(),
-                    { (*l4.borrow()).clone() },
-                    { ((*v256i_140.with(Value::clone).borrow())[(1) as usize]).clone() },
-                    8,
-                )
-            }),
-        ));
-        ({
+        let r: Value<::libcc2rs::Vector<[i64; 4], ::libcc2rs::Align32>> = Rc::new(RefCell::new({
+            _mm256_mask_i64gather_epi64_116(
+                { ((*v256i_140.with(Value::clone).borrow())[(0) as usize]).clone() },
+                (mem_143.with(|v| v.decay()).offset((0) as isize)).reinterpret_cast::<i64>(),
+                { (*l4.borrow()).clone() },
+                { ((*v256i_140.with(Value::clone).borrow())[(1) as usize]).clone() },
+                8,
+            )
+        }));
+        {
             show_136(
                 Ptr::<i8>::from_string_literal(b"_mm256_mask_i64gather_epi64"),
                 (r.as_pointer()).to_any(),
                 (::std::mem::size_of::<::libcc2rs::Vector<[i64; 4], ::libcc2rs::Align32>>() as i32),
             )
-        });
-        ({
+        };
+        {
             show_136(
                 Ptr::<i8>::from_string_literal(b"+"),
                 (mem2_144.with(|v| v.decay())).to_any(),
                 8,
             )
-        });
+        };
     }
     ({ reset_145() });
     {
-        let r: Value<::libcc2rs::Vector<[i64; 4], ::libcc2rs::Align32>> = Rc::new(RefCell::new(
-            ({
-                _mm256_i64gather_epi64_117(
-                    (mem_143.with(|v| v.decay()).offset((0) as isize)).reinterpret_cast::<i64>(),
-                    { (*l4.borrow()).clone() },
-                    8,
-                )
-            }),
-        ));
-        ({
+        let r: Value<::libcc2rs::Vector<[i64; 4], ::libcc2rs::Align32>> = Rc::new(RefCell::new({
+            _mm256_i64gather_epi64_117(
+                (mem_143.with(|v| v.decay()).offset((0) as isize)).reinterpret_cast::<i64>(),
+                { (*l4.borrow()).clone() },
+                8,
+            )
+        }));
+        {
             show_136(
                 Ptr::<i8>::from_string_literal(b"_mm256_i64gather_epi64"),
                 (r.as_pointer()).to_any(),
                 (::std::mem::size_of::<::libcc2rs::Vector<[i64; 4], ::libcc2rs::Align32>>() as i32),
             )
-        });
-        ({
+        };
+        {
             show_136(
                 Ptr::<i8>::from_string_literal(b"+"),
                 (mem2_144.with(|v| v.decay())).to_any(),
                 8,
             )
-        });
+        };
     }
     ({ reset_145() });
     {
-        let r: Value<::libcc2rs::Vector<[f32; 4], ::libcc2rs::Align16>> = Rc::new(RefCell::new(
-            ({
-                _mm256_mask_i64gather_ps_118(
-                    { ((*v128_138.with(Value::clone).borrow())[(0) as usize]).clone() },
-                    (mem_143.with(|v| v.decay()).offset((0) as isize)).reinterpret_cast::<f32>(),
-                    { (*l4.borrow()).clone() },
-                    { ((*v128_138.with(Value::clone).borrow())[(1) as usize]).clone() },
-                    4,
-                )
-            }),
-        ));
-        ({
+        let r: Value<::libcc2rs::Vector<[f32; 4], ::libcc2rs::Align16>> = Rc::new(RefCell::new({
+            _mm256_mask_i64gather_ps_118(
+                { ((*v128_138.with(Value::clone).borrow())[(0) as usize]).clone() },
+                (mem_143.with(|v| v.decay()).offset((0) as isize)).reinterpret_cast::<f32>(),
+                { (*l4.borrow()).clone() },
+                { ((*v128_138.with(Value::clone).borrow())[(1) as usize]).clone() },
+                4,
+            )
+        }));
+        {
             show_136(
                 Ptr::<i8>::from_string_literal(b"_mm256_mask_i64gather_ps"),
                 (r.as_pointer()).to_any(),
                 (::std::mem::size_of::<::libcc2rs::Vector<[f32; 4], ::libcc2rs::Align16>>() as i32),
             )
-        });
-        ({
+        };
+        {
             show_136(
                 Ptr::<i8>::from_string_literal(b"+"),
                 (mem2_144.with(|v| v.decay())).to_any(),
                 8,
             )
-        });
+        };
     }
     ({ reset_145() });
     {
-        let r: Value<::libcc2rs::Vector<[f32; 4], ::libcc2rs::Align16>> = Rc::new(RefCell::new(
-            ({
-                _mm256_i64gather_ps_119(
-                    (mem_143.with(|v| v.decay()).offset((0) as isize)).reinterpret_cast::<f32>(),
-                    { (*l4.borrow()).clone() },
-                    4,
-                )
-            }),
-        ));
-        ({
+        let r: Value<::libcc2rs::Vector<[f32; 4], ::libcc2rs::Align16>> = Rc::new(RefCell::new({
+            _mm256_i64gather_ps_119(
+                (mem_143.with(|v| v.decay()).offset((0) as isize)).reinterpret_cast::<f32>(),
+                { (*l4.borrow()).clone() },
+                4,
+            )
+        }));
+        {
             show_136(
                 Ptr::<i8>::from_string_literal(b"_mm256_i64gather_ps"),
                 (r.as_pointer()).to_any(),
                 (::std::mem::size_of::<::libcc2rs::Vector<[f32; 4], ::libcc2rs::Align16>>() as i32),
             )
-        });
-        ({
+        };
+        {
             show_136(
                 Ptr::<i8>::from_string_literal(b"+"),
                 (mem2_144.with(|v| v.decay())).to_any(),
                 8,
             )
-        });
+        };
     }
     ({ reset_145() });
     {
-        let r: Value<::libcc2rs::Vector<[f64; 4], ::libcc2rs::Align32>> = Rc::new(RefCell::new(
-            ({
-                _mm256_mask_i64gather_pd_120(
-                    { ((*v256d_142.with(Value::clone).borrow())[(0) as usize]).clone() },
-                    (mem_143.with(|v| v.decay()).offset((0) as isize)).reinterpret_cast::<f64>(),
-                    { (*l4.borrow()).clone() },
-                    { ((*v256d_142.with(Value::clone).borrow())[(1) as usize]).clone() },
-                    8,
-                )
-            }),
-        ));
-        ({
+        let r: Value<::libcc2rs::Vector<[f64; 4], ::libcc2rs::Align32>> = Rc::new(RefCell::new({
+            _mm256_mask_i64gather_pd_120(
+                { ((*v256d_142.with(Value::clone).borrow())[(0) as usize]).clone() },
+                (mem_143.with(|v| v.decay()).offset((0) as isize)).reinterpret_cast::<f64>(),
+                { (*l4.borrow()).clone() },
+                { ((*v256d_142.with(Value::clone).borrow())[(1) as usize]).clone() },
+                8,
+            )
+        }));
+        {
             show_136(
                 Ptr::<i8>::from_string_literal(b"_mm256_mask_i64gather_pd"),
                 (r.as_pointer()).to_any(),
                 (::std::mem::size_of::<::libcc2rs::Vector<[f64; 4], ::libcc2rs::Align32>>() as i32),
             )
-        });
-        ({
+        };
+        {
             show_136(
                 Ptr::<i8>::from_string_literal(b"+"),
                 (mem2_144.with(|v| v.decay())).to_any(),
                 8,
             )
-        });
+        };
     }
     ({ reset_145() });
     {
-        let r: Value<::libcc2rs::Vector<[f64; 4], ::libcc2rs::Align32>> = Rc::new(RefCell::new(
-            ({
-                _mm256_i64gather_pd_121(
-                    (mem_143.with(|v| v.decay()).offset((0) as isize)).reinterpret_cast::<f64>(),
-                    { (*l4.borrow()).clone() },
-                    8,
-                )
-            }),
-        ));
-        ({
+        let r: Value<::libcc2rs::Vector<[f64; 4], ::libcc2rs::Align32>> = Rc::new(RefCell::new({
+            _mm256_i64gather_pd_121(
+                (mem_143.with(|v| v.decay()).offset((0) as isize)).reinterpret_cast::<f64>(),
+                { (*l4.borrow()).clone() },
+                8,
+            )
+        }));
+        {
             show_136(
                 Ptr::<i8>::from_string_literal(b"_mm256_i64gather_pd"),
                 (r.as_pointer()).to_any(),
                 (::std::mem::size_of::<::libcc2rs::Vector<[f64; 4], ::libcc2rs::Align32>>() as i32),
             )
-        });
-        ({
+        };
+        {
             show_136(
                 Ptr::<i8>::from_string_literal(b"+"),
                 (mem2_144.with(|v| v.decay())).to_any(),
                 8,
             )
-        });
+        };
     }
     ({ reset_145() });
     {
-        let r: Value<::libcc2rs::Vector<[f32; 4], ::libcc2rs::Align16>> = Rc::new(RefCell::new(
-            ({
-                _mm_broadcast_ss_46(
-                    (mem_143.with(|v| v.decay()).offset((0) as isize)).reinterpret_cast::<f32>(),
-                )
-            }),
-        ));
-        ({
+        let r: Value<::libcc2rs::Vector<[f32; 4], ::libcc2rs::Align16>> = Rc::new(RefCell::new({
+            _mm_broadcast_ss_46(
+                (mem_143.with(|v| v.decay()).offset((0) as isize)).reinterpret_cast::<f32>(),
+            )
+        }));
+        {
             show_136(
                 Ptr::<i8>::from_string_literal(b"_mm_broadcast_ss"),
                 (r.as_pointer()).to_any(),
                 (::std::mem::size_of::<::libcc2rs::Vector<[f32; 4], ::libcc2rs::Align16>>() as i32),
             )
-        });
-        ({
+        };
+        {
             show_136(
                 Ptr::<i8>::from_string_literal(b"+"),
                 (mem2_144.with(|v| v.decay())).to_any(),
                 8,
             )
-        });
+        };
     }
     ({ reset_145() });
     {
-        let r: Value<::libcc2rs::Vector<[f32; 8], ::libcc2rs::Align32>> = Rc::new(RefCell::new(
-            ({
-                _mm256_broadcast_ss_47(
-                    (mem_143.with(|v| v.decay()).offset((0) as isize)).reinterpret_cast::<f32>(),
-                )
-            }),
-        ));
-        ({
+        let r: Value<::libcc2rs::Vector<[f32; 8], ::libcc2rs::Align32>> = Rc::new(RefCell::new({
+            _mm256_broadcast_ss_47(
+                (mem_143.with(|v| v.decay()).offset((0) as isize)).reinterpret_cast::<f32>(),
+            )
+        }));
+        {
             show_136(
                 Ptr::<i8>::from_string_literal(b"_mm256_broadcast_ss"),
                 (r.as_pointer()).to_any(),
                 (::std::mem::size_of::<::libcc2rs::Vector<[f32; 8], ::libcc2rs::Align32>>() as i32),
             )
-        });
-        ({
+        };
+        {
             show_136(
                 Ptr::<i8>::from_string_literal(b"+"),
                 (mem2_144.with(|v| v.decay())).to_any(),
                 8,
             )
-        });
+        };
     }
     ({ reset_145() });
     {
-        let r: Value<::libcc2rs::Vector<[f64; 4], ::libcc2rs::Align32>> = Rc::new(RefCell::new(
-            ({
-                _mm256_broadcast_sd_48(
-                    (mem_143.with(|v| v.decay()).offset((0) as isize)).reinterpret_cast::<f64>(),
-                )
-            }),
-        ));
-        ({
+        let r: Value<::libcc2rs::Vector<[f64; 4], ::libcc2rs::Align32>> = Rc::new(RefCell::new({
+            _mm256_broadcast_sd_48(
+                (mem_143.with(|v| v.decay()).offset((0) as isize)).reinterpret_cast::<f64>(),
+            )
+        }));
+        {
             show_136(
                 Ptr::<i8>::from_string_literal(b"_mm256_broadcast_sd"),
                 (r.as_pointer()).to_any(),
                 (::std::mem::size_of::<::libcc2rs::Vector<[f64; 4], ::libcc2rs::Align32>>() as i32),
             )
-        });
-        ({
+        };
+        {
             show_136(
                 Ptr::<i8>::from_string_literal(b"+"),
                 (mem2_144.with(|v| v.decay())).to_any(),
                 8,
             )
-        });
+        };
     }
     ({ reset_145() });
     {
-        let r: Value<::libcc2rs::Vector<[f64; 4], ::libcc2rs::Align32>> = Rc::new(RefCell::new(
-            ({
-                _mm256_broadcast_pd_49(
-                    (mem_143.with(|v| v.decay()).offset((0) as isize))
-                        .reinterpret_cast::<::libcc2rs::Vector<[f64; 2], ::libcc2rs::Align16>>(),
-                )
-            }),
-        ));
-        ({
+        let r: Value<::libcc2rs::Vector<[f64; 4], ::libcc2rs::Align32>> = Rc::new(RefCell::new({
+            _mm256_broadcast_pd_49(
+                (mem_143.with(|v| v.decay()).offset((0) as isize))
+                    .reinterpret_cast::<::libcc2rs::Vector<[f64; 2], ::libcc2rs::Align16>>(),
+            )
+        }));
+        {
             show_136(
                 Ptr::<i8>::from_string_literal(b"_mm256_broadcast_pd"),
                 (r.as_pointer()).to_any(),
                 (::std::mem::size_of::<::libcc2rs::Vector<[f64; 4], ::libcc2rs::Align32>>() as i32),
             )
-        });
-        ({
+        };
+        {
             show_136(
                 Ptr::<i8>::from_string_literal(b"+"),
                 (mem2_144.with(|v| v.decay())).to_any(),
                 8,
             )
-        });
+        };
     }
     ({ reset_145() });
     {
-        let r: Value<::libcc2rs::Vector<[f32; 8], ::libcc2rs::Align32>> = Rc::new(RefCell::new(
-            ({
-                _mm256_broadcast_ps_50(
-                    (mem_143.with(|v| v.decay()).offset((0) as isize))
-                        .reinterpret_cast::<::libcc2rs::Vector<[f32; 4], ::libcc2rs::Align16>>(),
-                )
-            }),
-        ));
-        ({
+        let r: Value<::libcc2rs::Vector<[f32; 8], ::libcc2rs::Align32>> = Rc::new(RefCell::new({
+            _mm256_broadcast_ps_50(
+                (mem_143.with(|v| v.decay()).offset((0) as isize))
+                    .reinterpret_cast::<::libcc2rs::Vector<[f32; 4], ::libcc2rs::Align16>>(),
+            )
+        }));
+        {
             show_136(
                 Ptr::<i8>::from_string_literal(b"_mm256_broadcast_ps"),
                 (r.as_pointer()).to_any(),
                 (::std::mem::size_of::<::libcc2rs::Vector<[f32; 8], ::libcc2rs::Align32>>() as i32),
             )
-        });
-        ({
+        };
+        {
             show_136(
                 Ptr::<i8>::from_string_literal(b"+"),
                 (mem2_144.with(|v| v.decay())).to_any(),
                 8,
             )
-        });
+        };
     }
     ({ reset_145() });
     {
-        let r: Value<::libcc2rs::Vector<[f64; 4], ::libcc2rs::Align32>> = Rc::new(RefCell::new(
-            ({
-                _mm256_load_pd_51(
-                    (mem_143.with(|v| v.decay()).offset((0) as isize)).reinterpret_cast::<f64>(),
-                )
-            }),
-        ));
-        ({
+        let r: Value<::libcc2rs::Vector<[f64; 4], ::libcc2rs::Align32>> = Rc::new(RefCell::new({
+            _mm256_load_pd_51(
+                (mem_143.with(|v| v.decay()).offset((0) as isize)).reinterpret_cast::<f64>(),
+            )
+        }));
+        {
             show_136(
                 Ptr::<i8>::from_string_literal(b"_mm256_load_pd"),
                 (r.as_pointer()).to_any(),
                 (::std::mem::size_of::<::libcc2rs::Vector<[f64; 4], ::libcc2rs::Align32>>() as i32),
             )
-        });
-        ({
+        };
+        {
             show_136(
                 Ptr::<i8>::from_string_literal(b"+"),
                 (mem2_144.with(|v| v.decay())).to_any(),
                 8,
             )
-        });
+        };
     }
     ({ reset_145() });
-    ({
+    {
         _mm256_store_pd_52(
             (mem2_144.with(|v| v.decay()).offset((0) as isize)).reinterpret_cast::<f64>(),
             { ((*v256d_142.with(Value::clone).borrow())[(0) as usize]).clone() },
         )
-    });
-    ({
+    };
+    {
         show_136(
             Ptr::<i8>::from_string_literal(b"_mm256_store_pd"),
             (mem2_144.with(|v| v.decay())).to_any(),
             64,
         )
-    });
-    ({ reset_145() });
+    };
     {
-        let r: Value<::libcc2rs::Vector<[f64; 4], ::libcc2rs::Align32>> = Rc::new(RefCell::new(
-            ({
-                _mm256_loadu_pd_53(
-                    (mem_143.with(|v| v.decay()).offset((0) as isize)).reinterpret_cast::<f64>(),
-                )
-            }),
-        ));
-        ({
+        reset_145()
+    };
+    {
+        let r: Value<::libcc2rs::Vector<[f64; 4], ::libcc2rs::Align32>> = Rc::new(RefCell::new({
+            _mm256_loadu_pd_53(
+                (mem_143.with(|v| v.decay()).offset((0) as isize)).reinterpret_cast::<f64>(),
+            )
+        }));
+        {
             show_136(
                 Ptr::<i8>::from_string_literal(b"_mm256_loadu_pd"),
                 (r.as_pointer()).to_any(),
                 (::std::mem::size_of::<::libcc2rs::Vector<[f64; 4], ::libcc2rs::Align32>>() as i32),
             )
-        });
-        ({
+        };
+        {
             show_136(
                 Ptr::<i8>::from_string_literal(b"+"),
                 (mem2_144.with(|v| v.decay())).to_any(),
                 8,
             )
-        });
+        };
     }
     ({ reset_145() });
-    ({
+    {
         _mm256_storeu_pd_54(
             (mem2_144.with(|v| v.decay()).offset((0) as isize)).reinterpret_cast::<f64>(),
             { ((*v256d_142.with(Value::clone).borrow())[(0) as usize]).clone() },
         )
-    });
-    ({
+    };
+    {
         show_136(
             Ptr::<i8>::from_string_literal(b"_mm256_storeu_pd"),
             (mem2_144.with(|v| v.decay())).to_any(),
             64,
         )
-    });
-    ({ reset_145() });
-    ({
+    };
+    {
+        reset_145()
+    };
+    {
         _mm256_stream_pd_55(
             (mem2_144.with(|v| v.decay()).offset((0) as isize)).to_any(),
             { ((*v256d_142.with(Value::clone).borrow())[(0) as usize]).clone() },
         )
-    });
-    ({
+    };
+    {
         show_136(
             Ptr::<i8>::from_string_literal(b"_mm256_stream_pd"),
             (mem2_144.with(|v| v.decay())).to_any(),
             64,
         )
-    });
-    ({ reset_145() });
+    };
     {
-        let r: Value<::libcc2rs::Vector<[f32; 8], ::libcc2rs::Align32>> = Rc::new(RefCell::new(
-            ({
-                _mm256_load_ps_56(
-                    (mem_143.with(|v| v.decay()).offset((0) as isize)).reinterpret_cast::<f32>(),
-                )
-            }),
-        ));
-        ({
+        reset_145()
+    };
+    {
+        let r: Value<::libcc2rs::Vector<[f32; 8], ::libcc2rs::Align32>> = Rc::new(RefCell::new({
+            _mm256_load_ps_56(
+                (mem_143.with(|v| v.decay()).offset((0) as isize)).reinterpret_cast::<f32>(),
+            )
+        }));
+        {
             show_136(
                 Ptr::<i8>::from_string_literal(b"_mm256_load_ps"),
                 (r.as_pointer()).to_any(),
                 (::std::mem::size_of::<::libcc2rs::Vector<[f32; 8], ::libcc2rs::Align32>>() as i32),
             )
-        });
-        ({
+        };
+        {
             show_136(
                 Ptr::<i8>::from_string_literal(b"+"),
                 (mem2_144.with(|v| v.decay())).to_any(),
                 8,
             )
-        });
+        };
     }
     ({ reset_145() });
-    ({
+    {
         _mm256_store_ps_57(
             (mem2_144.with(|v| v.decay()).offset((0) as isize)).reinterpret_cast::<f32>(),
             { ((*v256_141.with(Value::clone).borrow())[(0) as usize]).clone() },
         )
-    });
-    ({
+    };
+    {
         show_136(
             Ptr::<i8>::from_string_literal(b"_mm256_store_ps"),
             (mem2_144.with(|v| v.decay())).to_any(),
             64,
         )
-    });
-    ({ reset_145() });
+    };
     {
-        let r: Value<::libcc2rs::Vector<[f32; 8], ::libcc2rs::Align32>> = Rc::new(RefCell::new(
-            ({
-                _mm256_loadu_ps_58(
-                    (mem_143.with(|v| v.decay()).offset((0) as isize)).reinterpret_cast::<f32>(),
-                )
-            }),
-        ));
-        ({
+        reset_145()
+    };
+    {
+        let r: Value<::libcc2rs::Vector<[f32; 8], ::libcc2rs::Align32>> = Rc::new(RefCell::new({
+            _mm256_loadu_ps_58(
+                (mem_143.with(|v| v.decay()).offset((0) as isize)).reinterpret_cast::<f32>(),
+            )
+        }));
+        {
             show_136(
                 Ptr::<i8>::from_string_literal(b"_mm256_loadu_ps"),
                 (r.as_pointer()).to_any(),
                 (::std::mem::size_of::<::libcc2rs::Vector<[f32; 8], ::libcc2rs::Align32>>() as i32),
             )
-        });
-        ({
+        };
+        {
             show_136(
                 Ptr::<i8>::from_string_literal(b"+"),
                 (mem2_144.with(|v| v.decay())).to_any(),
                 8,
             )
-        });
+        };
     }
     ({ reset_145() });
-    ({
+    {
         _mm256_storeu_ps_59(
             (mem2_144.with(|v| v.decay()).offset((0) as isize)).reinterpret_cast::<f32>(),
             { ((*v256_141.with(Value::clone).borrow())[(0) as usize]).clone() },
         )
-    });
-    ({
+    };
+    {
         show_136(
             Ptr::<i8>::from_string_literal(b"_mm256_storeu_ps"),
             (mem2_144.with(|v| v.decay())).to_any(),
             64,
         )
-    });
-    ({ reset_145() });
-    ({
+    };
+    {
+        reset_145()
+    };
+    {
         _mm256_stream_ps_60(
             (mem2_144.with(|v| v.decay()).offset((0) as isize)).to_any(),
             { ((*v256_141.with(Value::clone).borrow())[(0) as usize]).clone() },
         )
-    });
-    ({
+    };
+    {
         show_136(
             Ptr::<i8>::from_string_literal(b"_mm256_stream_ps"),
             (mem2_144.with(|v| v.decay())).to_any(),
             64,
         )
-    });
-    ({ reset_145() });
+    };
     {
-        let r: Value<::libcc2rs::Vector<[i64; 4], ::libcc2rs::Align32>> = Rc::new(RefCell::new(
-            ({
-                _mm256_load_si256_61(
-                    (mem_143.with(|v| v.decay()).offset((0) as isize))
-                        .reinterpret_cast::<::libcc2rs::Vector<[i64; 4], ::libcc2rs::Align32>>(),
-                )
-            }),
-        ));
-        ({
+        reset_145()
+    };
+    {
+        let r: Value<::libcc2rs::Vector<[i64; 4], ::libcc2rs::Align32>> = Rc::new(RefCell::new({
+            _mm256_load_si256_61(
+                (mem_143.with(|v| v.decay()).offset((0) as isize))
+                    .reinterpret_cast::<::libcc2rs::Vector<[i64; 4], ::libcc2rs::Align32>>(),
+            )
+        }));
+        {
             show_136(
                 Ptr::<i8>::from_string_literal(b"_mm256_load_si256"),
                 (r.as_pointer()).to_any(),
                 (::std::mem::size_of::<::libcc2rs::Vector<[i64; 4], ::libcc2rs::Align32>>() as i32),
             )
-        });
-        ({
+        };
+        {
             show_136(
                 Ptr::<i8>::from_string_literal(b"+"),
                 (mem2_144.with(|v| v.decay())).to_any(),
                 8,
             )
-        });
+        };
     }
     ({ reset_145() });
     {
-        let r: Value<::libcc2rs::Vector<[i64; 4], ::libcc2rs::Align32>> = Rc::new(RefCell::new(
-            ({
-                _mm256_loadu_si256_62(
-                    (mem_143.with(|v| v.decay()).offset((0) as isize))
-                        .reinterpret_cast::<::libcc2rs::Vector<[i64; 4], ::libcc2rs::Align32>>(),
-                )
-            }),
-        ));
-        ({
+        let r: Value<::libcc2rs::Vector<[i64; 4], ::libcc2rs::Align32>> = Rc::new(RefCell::new({
+            _mm256_loadu_si256_62(
+                (mem_143.with(|v| v.decay()).offset((0) as isize))
+                    .reinterpret_cast::<::libcc2rs::Vector<[i64; 4], ::libcc2rs::Align32>>(),
+            )
+        }));
+        {
             show_136(
                 Ptr::<i8>::from_string_literal(b"_mm256_loadu_si256"),
                 (r.as_pointer()).to_any(),
                 (::std::mem::size_of::<::libcc2rs::Vector<[i64; 4], ::libcc2rs::Align32>>() as i32),
             )
-        });
-        ({
+        };
+        {
             show_136(
                 Ptr::<i8>::from_string_literal(b"+"),
                 (mem2_144.with(|v| v.decay())).to_any(),
                 8,
             )
-        });
+        };
     }
     ({ reset_145() });
     {
-        let r: Value<::libcc2rs::Vector<[i64; 4], ::libcc2rs::Align32>> = Rc::new(RefCell::new(
-            ({
-                _mm256_lddqu_si256_63(
-                    (mem_143.with(|v| v.decay()).offset((0) as isize))
-                        .reinterpret_cast::<::libcc2rs::Vector<[i64; 4], ::libcc2rs::Align32>>(),
-                )
-            }),
-        ));
-        ({
+        let r: Value<::libcc2rs::Vector<[i64; 4], ::libcc2rs::Align32>> = Rc::new(RefCell::new({
+            _mm256_lddqu_si256_63(
+                (mem_143.with(|v| v.decay()).offset((0) as isize))
+                    .reinterpret_cast::<::libcc2rs::Vector<[i64; 4], ::libcc2rs::Align32>>(),
+            )
+        }));
+        {
             show_136(
                 Ptr::<i8>::from_string_literal(b"_mm256_lddqu_si256"),
                 (r.as_pointer()).to_any(),
                 (::std::mem::size_of::<::libcc2rs::Vector<[i64; 4], ::libcc2rs::Align32>>() as i32),
             )
-        });
-        ({
+        };
+        {
             show_136(
                 Ptr::<i8>::from_string_literal(b"+"),
                 (mem2_144.with(|v| v.decay())).to_any(),
                 8,
             )
-        });
+        };
     }
     ({ reset_145() });
-    ({
+    {
         _mm256_store_si256_64(
             (mem2_144.with(|v| v.decay()).offset((0) as isize))
                 .reinterpret_cast::<::libcc2rs::Vector<[i64; 4], ::libcc2rs::Align32>>(),
             { ((*v256i_140.with(Value::clone).borrow())[(0) as usize]).clone() },
         )
-    });
-    ({
+    };
+    {
         show_136(
             Ptr::<i8>::from_string_literal(b"_mm256_store_si256"),
             (mem2_144.with(|v| v.decay())).to_any(),
             64,
         )
-    });
-    ({ reset_145() });
-    ({
+    };
+    {
+        reset_145()
+    };
+    {
         _mm256_storeu_si256_65(
             (mem2_144.with(|v| v.decay()).offset((0) as isize))
                 .reinterpret_cast::<::libcc2rs::Vector<[i64; 4], ::libcc2rs::Align32>>(),
             { ((*v256i_140.with(Value::clone).borrow())[(0) as usize]).clone() },
         )
-    });
-    ({
+    };
+    {
         show_136(
             Ptr::<i8>::from_string_literal(b"_mm256_storeu_si256"),
             (mem2_144.with(|v| v.decay())).to_any(),
             64,
         )
-    });
-    ({ reset_145() });
-    ({
+    };
+    {
+        reset_145()
+    };
+    {
         _mm256_stream_si256_66(
             (mem2_144.with(|v| v.decay()).offset((0) as isize)).to_any(),
             { ((*v256i_140.with(Value::clone).borrow())[(0) as usize]).clone() },
         )
-    });
-    ({
+    };
+    {
         show_136(
             Ptr::<i8>::from_string_literal(b"_mm256_stream_si256"),
             (mem2_144.with(|v| v.decay())).to_any(),
             64,
         )
-    });
-    ({ reset_145() });
+    };
     {
-        let r: Value<::libcc2rs::Vector<[f32; 4], ::libcc2rs::Align16>> = Rc::new(RefCell::new(
-            ({
-                _mm_maskload_ps_67(
-                    (mem_143.with(|v| v.decay()).offset((0) as isize)).reinterpret_cast::<f32>(),
-                    { ((*v128i_137.with(Value::clone).borrow())[(0) as usize]).clone() },
-                )
-            }),
-        ));
-        ({
+        reset_145()
+    };
+    {
+        let r: Value<::libcc2rs::Vector<[f32; 4], ::libcc2rs::Align16>> = Rc::new(RefCell::new({
+            _mm_maskload_ps_67(
+                (mem_143.with(|v| v.decay()).offset((0) as isize)).reinterpret_cast::<f32>(),
+                { ((*v128i_137.with(Value::clone).borrow())[(0) as usize]).clone() },
+            )
+        }));
+        {
             show_136(
                 Ptr::<i8>::from_string_literal(b"_mm_maskload_ps"),
                 (r.as_pointer()).to_any(),
                 (::std::mem::size_of::<::libcc2rs::Vector<[f32; 4], ::libcc2rs::Align16>>() as i32),
             )
-        });
-        ({
+        };
+        {
             show_136(
                 Ptr::<i8>::from_string_literal(b"+"),
                 (mem2_144.with(|v| v.decay())).to_any(),
                 8,
             )
-        });
+        };
     }
     ({ reset_145() });
-    ({
+    {
         _mm_maskstore_ps_68(
             (mem2_144.with(|v| v.decay()).offset((0) as isize)).reinterpret_cast::<f32>(),
             { ((*v128i_137.with(Value::clone).borrow())[(0) as usize]).clone() },
             { ((*v128_138.with(Value::clone).borrow())[(1) as usize]).clone() },
         )
-    });
-    ({
+    };
+    {
         show_136(
             Ptr::<i8>::from_string_literal(b"_mm_maskstore_ps"),
             (mem2_144.with(|v| v.decay())).to_any(),
             64,
         )
-    });
-    ({ reset_145() });
+    };
     {
-        let r: Value<::libcc2rs::Vector<[f64; 2], ::libcc2rs::Align16>> = Rc::new(RefCell::new(
-            ({
-                _mm_maskload_pd_69(
-                    (mem_143.with(|v| v.decay()).offset((0) as isize)).reinterpret_cast::<f64>(),
-                    { ((*v128i_137.with(Value::clone).borrow())[(0) as usize]).clone() },
-                )
-            }),
-        ));
-        ({
+        reset_145()
+    };
+    {
+        let r: Value<::libcc2rs::Vector<[f64; 2], ::libcc2rs::Align16>> = Rc::new(RefCell::new({
+            _mm_maskload_pd_69(
+                (mem_143.with(|v| v.decay()).offset((0) as isize)).reinterpret_cast::<f64>(),
+                { ((*v128i_137.with(Value::clone).borrow())[(0) as usize]).clone() },
+            )
+        }));
+        {
             show_136(
                 Ptr::<i8>::from_string_literal(b"_mm_maskload_pd"),
                 (r.as_pointer()).to_any(),
                 (::std::mem::size_of::<::libcc2rs::Vector<[f64; 2], ::libcc2rs::Align16>>() as i32),
             )
-        });
-        ({
+        };
+        {
             show_136(
                 Ptr::<i8>::from_string_literal(b"+"),
                 (mem2_144.with(|v| v.decay())).to_any(),
                 8,
             )
-        });
+        };
     }
     ({ reset_145() });
-    ({
+    {
         _mm_maskstore_pd_70(
             (mem2_144.with(|v| v.decay()).offset((0) as isize)).reinterpret_cast::<f64>(),
             { ((*v128i_137.with(Value::clone).borrow())[(0) as usize]).clone() },
             { ((*v128d_139.with(Value::clone).borrow())[(1) as usize]).clone() },
         )
-    });
-    ({
+    };
+    {
         show_136(
             Ptr::<i8>::from_string_literal(b"_mm_maskstore_pd"),
             (mem2_144.with(|v| v.decay())).to_any(),
             64,
         )
-    });
-    ({ reset_145() });
+    };
     {
-        let r: Value<::libcc2rs::Vector<[f32; 8], ::libcc2rs::Align32>> = Rc::new(RefCell::new(
-            ({
-                _mm256_maskload_ps_71(
-                    (mem_143.with(|v| v.decay()).offset((0) as isize)).reinterpret_cast::<f32>(),
-                    { ((*v256i_140.with(Value::clone).borrow())[(0) as usize]).clone() },
-                )
-            }),
-        ));
-        ({
+        reset_145()
+    };
+    {
+        let r: Value<::libcc2rs::Vector<[f32; 8], ::libcc2rs::Align32>> = Rc::new(RefCell::new({
+            _mm256_maskload_ps_71(
+                (mem_143.with(|v| v.decay()).offset((0) as isize)).reinterpret_cast::<f32>(),
+                { ((*v256i_140.with(Value::clone).borrow())[(0) as usize]).clone() },
+            )
+        }));
+        {
             show_136(
                 Ptr::<i8>::from_string_literal(b"_mm256_maskload_ps"),
                 (r.as_pointer()).to_any(),
                 (::std::mem::size_of::<::libcc2rs::Vector<[f32; 8], ::libcc2rs::Align32>>() as i32),
             )
-        });
-        ({
+        };
+        {
             show_136(
                 Ptr::<i8>::from_string_literal(b"+"),
                 (mem2_144.with(|v| v.decay())).to_any(),
                 8,
             )
-        });
+        };
     }
     ({ reset_145() });
-    ({
+    {
         _mm256_maskstore_ps_72(
             (mem2_144.with(|v| v.decay()).offset((0) as isize)).reinterpret_cast::<f32>(),
             { ((*v256i_140.with(Value::clone).borrow())[(0) as usize]).clone() },
             { ((*v256_141.with(Value::clone).borrow())[(1) as usize]).clone() },
         )
-    });
-    ({
+    };
+    {
         show_136(
             Ptr::<i8>::from_string_literal(b"_mm256_maskstore_ps"),
             (mem2_144.with(|v| v.decay())).to_any(),
             64,
         )
-    });
-    ({ reset_145() });
+    };
     {
-        let r: Value<::libcc2rs::Vector<[f64; 4], ::libcc2rs::Align32>> = Rc::new(RefCell::new(
-            ({
-                _mm256_maskload_pd_73(
-                    (mem_143.with(|v| v.decay()).offset((0) as isize)).reinterpret_cast::<f64>(),
-                    { ((*v256i_140.with(Value::clone).borrow())[(0) as usize]).clone() },
-                )
-            }),
-        ));
-        ({
+        reset_145()
+    };
+    {
+        let r: Value<::libcc2rs::Vector<[f64; 4], ::libcc2rs::Align32>> = Rc::new(RefCell::new({
+            _mm256_maskload_pd_73(
+                (mem_143.with(|v| v.decay()).offset((0) as isize)).reinterpret_cast::<f64>(),
+                { ((*v256i_140.with(Value::clone).borrow())[(0) as usize]).clone() },
+            )
+        }));
+        {
             show_136(
                 Ptr::<i8>::from_string_literal(b"_mm256_maskload_pd"),
                 (r.as_pointer()).to_any(),
                 (::std::mem::size_of::<::libcc2rs::Vector<[f64; 4], ::libcc2rs::Align32>>() as i32),
             )
-        });
-        ({
+        };
+        {
             show_136(
                 Ptr::<i8>::from_string_literal(b"+"),
                 (mem2_144.with(|v| v.decay())).to_any(),
                 8,
             )
-        });
+        };
     }
     ({ reset_145() });
-    ({
+    {
         _mm256_maskstore_pd_74(
             (mem2_144.with(|v| v.decay()).offset((0) as isize)).reinterpret_cast::<f64>(),
             { ((*v256i_140.with(Value::clone).borrow())[(0) as usize]).clone() },
             { ((*v256d_142.with(Value::clone).borrow())[(1) as usize]).clone() },
         )
-    });
-    ({
+    };
+    {
         show_136(
             Ptr::<i8>::from_string_literal(b"_mm256_maskstore_pd"),
             (mem2_144.with(|v| v.decay())).to_any(),
             64,
         )
-    });
-    ({ reset_145() });
+    };
     {
-        let r: Value<::libcc2rs::Vector<[f32; 8], ::libcc2rs::Align32>> = Rc::new(RefCell::new(
-            ({
-                _mm256_loadu2_m128_75(
-                    (mem_143.with(|v| v.decay()).offset((0) as isize)).reinterpret_cast::<f32>(),
-                    (mem_143.with(|v| v.decay()).offset((32) as isize)).reinterpret_cast::<f32>(),
-                )
-            }),
-        ));
-        ({
+        reset_145()
+    };
+    {
+        let r: Value<::libcc2rs::Vector<[f32; 8], ::libcc2rs::Align32>> = Rc::new(RefCell::new({
+            _mm256_loadu2_m128_75(
+                (mem_143.with(|v| v.decay()).offset((0) as isize)).reinterpret_cast::<f32>(),
+                (mem_143.with(|v| v.decay()).offset((32) as isize)).reinterpret_cast::<f32>(),
+            )
+        }));
+        {
             show_136(
                 Ptr::<i8>::from_string_literal(b"_mm256_loadu2_m128"),
                 (r.as_pointer()).to_any(),
                 (::std::mem::size_of::<::libcc2rs::Vector<[f32; 8], ::libcc2rs::Align32>>() as i32),
             )
-        });
-        ({
+        };
+        {
             show_136(
                 Ptr::<i8>::from_string_literal(b"+"),
                 (mem2_144.with(|v| v.decay())).to_any(),
                 8,
             )
-        });
+        };
     }
     ({ reset_145() });
-    ({
+    {
         _mm256_storeu2_m128_76(
             (mem2_144.with(|v| v.decay()).offset((0) as isize)).reinterpret_cast::<f32>(),
             (mem2_144.with(|v| v.decay()).offset((32) as isize)).reinterpret_cast::<f32>(),
             { ((*v256_141.with(Value::clone).borrow())[(0) as usize]).clone() },
         )
-    });
-    ({
+    };
+    {
         show_136(
             Ptr::<i8>::from_string_literal(b"_mm256_storeu2_m128"),
             (mem2_144.with(|v| v.decay())).to_any(),
             64,
         )
-    });
-    ({ reset_145() });
+    };
     {
-        let r: Value<::libcc2rs::Vector<[f64; 4], ::libcc2rs::Align32>> = Rc::new(RefCell::new(
-            ({
-                _mm256_loadu2_m128d_77(
-                    (mem_143.with(|v| v.decay()).offset((0) as isize)).reinterpret_cast::<f64>(),
-                    (mem_143.with(|v| v.decay()).offset((32) as isize)).reinterpret_cast::<f64>(),
-                )
-            }),
-        ));
-        ({
+        reset_145()
+    };
+    {
+        let r: Value<::libcc2rs::Vector<[f64; 4], ::libcc2rs::Align32>> = Rc::new(RefCell::new({
+            _mm256_loadu2_m128d_77(
+                (mem_143.with(|v| v.decay()).offset((0) as isize)).reinterpret_cast::<f64>(),
+                (mem_143.with(|v| v.decay()).offset((32) as isize)).reinterpret_cast::<f64>(),
+            )
+        }));
+        {
             show_136(
                 Ptr::<i8>::from_string_literal(b"_mm256_loadu2_m128d"),
                 (r.as_pointer()).to_any(),
                 (::std::mem::size_of::<::libcc2rs::Vector<[f64; 4], ::libcc2rs::Align32>>() as i32),
             )
-        });
-        ({
+        };
+        {
             show_136(
                 Ptr::<i8>::from_string_literal(b"+"),
                 (mem2_144.with(|v| v.decay())).to_any(),
                 8,
             )
-        });
+        };
     }
     ({ reset_145() });
-    ({
+    {
         _mm256_storeu2_m128d_78(
             (mem2_144.with(|v| v.decay()).offset((0) as isize)).reinterpret_cast::<f64>(),
             (mem2_144.with(|v| v.decay()).offset((32) as isize)).reinterpret_cast::<f64>(),
             { ((*v256d_142.with(Value::clone).borrow())[(0) as usize]).clone() },
         )
-    });
-    ({
+    };
+    {
         show_136(
             Ptr::<i8>::from_string_literal(b"_mm256_storeu2_m128d"),
             (mem2_144.with(|v| v.decay())).to_any(),
             64,
         )
-    });
-    ({ reset_145() });
+    };
     {
-        let r: Value<::libcc2rs::Vector<[i64; 4], ::libcc2rs::Align32>> = Rc::new(RefCell::new(
-            ({
-                _mm256_loadu2_m128i_79(
-                    (mem_143.with(|v| v.decay()).offset((0) as isize))
-                        .reinterpret_cast::<::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>>(),
-                    (mem_143.with(|v| v.decay()).offset((32) as isize))
-                        .reinterpret_cast::<::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>>(),
-                )
-            }),
-        ));
-        ({
+        reset_145()
+    };
+    {
+        let r: Value<::libcc2rs::Vector<[i64; 4], ::libcc2rs::Align32>> = Rc::new(RefCell::new({
+            _mm256_loadu2_m128i_79(
+                (mem_143.with(|v| v.decay()).offset((0) as isize))
+                    .reinterpret_cast::<::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>>(),
+                (mem_143.with(|v| v.decay()).offset((32) as isize))
+                    .reinterpret_cast::<::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>>(),
+            )
+        }));
+        {
             show_136(
                 Ptr::<i8>::from_string_literal(b"_mm256_loadu2_m128i"),
                 (r.as_pointer()).to_any(),
                 (::std::mem::size_of::<::libcc2rs::Vector<[i64; 4], ::libcc2rs::Align32>>() as i32),
             )
-        });
-        ({
+        };
+        {
             show_136(
                 Ptr::<i8>::from_string_literal(b"+"),
                 (mem2_144.with(|v| v.decay())).to_any(),
                 8,
             )
-        });
+        };
     }
     ({ reset_145() });
-    ({
+    {
         _mm256_storeu2_m128i_80(
             (mem2_144.with(|v| v.decay()).offset((0) as isize))
                 .reinterpret_cast::<::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>>(),
@@ -5109,1010 +5022,1028 @@ fn main_0() -> i32 {
                 .reinterpret_cast::<::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>>(),
             { ((*v256i_140.with(Value::clone).borrow())[(0) as usize]).clone() },
         )
-    });
-    ({
+    };
+    {
         show_136(
             Ptr::<i8>::from_string_literal(b"_mm256_storeu2_m128i"),
             (mem2_144.with(|v| v.decay())).to_any(),
             64,
         )
-    });
-    ({ reset_145() });
+    };
     {
-        let r: Value<u32> = Rc::new(RefCell::new(
-            ({
-                _mulx_u32_122(
-                    250_u32,
-                    5_u32,
-                    mem2_144.with(|v| v.decay()).reinterpret_cast::<u32>(),
-                )
-            }),
-        ));
-        ({
+        reset_145()
+    };
+    {
+        let r: Value<u32> = Rc::new(RefCell::new({
+            _mulx_u32_122(
+                250_u32,
+                5_u32,
+                mem2_144.with(|v| v.decay()).reinterpret_cast::<u32>(),
+            )
+        }));
+        {
             show_136(
                 Ptr::<i8>::from_string_literal(b"_mulx_u32"),
                 (r.as_pointer()).to_any(),
-                (::std::mem::size_of::<u32>() as i32),
+                ::std::mem::size_of::<u32>() as i32,
             )
-        });
-        ({
+        };
+        {
             show_136(
                 Ptr::<i8>::from_string_literal(b"+"),
                 (mem2_144.with(|v| v.decay())).to_any(),
                 8,
             )
-        });
+        };
     }
     ({ reset_145() });
     {
-        let r: Value<u64> = Rc::new(RefCell::new(
-            ({
-                _mulx_u64_123(
-                    250_u64,
-                    5_u64,
-                    mem2_144.with(|v| v.decay()).reinterpret_cast::<u64>(),
-                )
-            }),
-        ));
-        ({
+        let r: Value<u64> = Rc::new(RefCell::new({
+            _mulx_u64_123(
+                250_u64,
+                5_u64,
+                mem2_144.with(|v| v.decay()).reinterpret_cast::<u64>(),
+            )
+        }));
+        {
             show_136(
                 Ptr::<i8>::from_string_literal(b"_mulx_u64"),
                 (r.as_pointer()).to_any(),
-                (::std::mem::size_of::<u64>() as i32),
+                ::std::mem::size_of::<u64>() as i32,
             )
-        });
-        ({
+        };
+        {
             show_136(
                 Ptr::<i8>::from_string_literal(b"+"),
                 (mem2_144.with(|v| v.decay())).to_any(),
                 8,
             )
-        });
+        };
     }
     ({ reset_145() });
     {
-        let r: Value<::libcc2rs::Vector<[f64; 2], ::libcc2rs::Align16>> = Rc::new(RefCell::new(
-            ({
-                _mm_load_pd_0(
-                    (mem_143.with(|v| v.decay()).offset((0) as isize)).reinterpret_cast::<f64>(),
-                )
-            }),
-        ));
-        ({
+        let r: Value<::libcc2rs::Vector<[f64; 2], ::libcc2rs::Align16>> = Rc::new(RefCell::new({
+            _mm_load_pd_0(
+                (mem_143.with(|v| v.decay()).offset((0) as isize)).reinterpret_cast::<f64>(),
+            )
+        }));
+        {
             show_136(
                 Ptr::<i8>::from_string_literal(b"_mm_load_pd"),
                 (r.as_pointer()).to_any(),
                 (::std::mem::size_of::<::libcc2rs::Vector<[f64; 2], ::libcc2rs::Align16>>() as i32),
             )
-        });
-        ({
+        };
+        {
             show_136(
                 Ptr::<i8>::from_string_literal(b"+"),
                 (mem2_144.with(|v| v.decay())).to_any(),
                 8,
             )
-        });
+        };
     }
     ({ reset_145() });
     {
-        let r: Value<::libcc2rs::Vector<[f64; 2], ::libcc2rs::Align16>> = Rc::new(RefCell::new(
-            ({
-                _mm_loadu_pd_1(
-                    (mem_143.with(|v| v.decay()).offset((0) as isize)).reinterpret_cast::<f64>(),
-                )
-            }),
-        ));
-        ({
+        let r: Value<::libcc2rs::Vector<[f64; 2], ::libcc2rs::Align16>> = Rc::new(RefCell::new({
+            _mm_loadu_pd_1(
+                (mem_143.with(|v| v.decay()).offset((0) as isize)).reinterpret_cast::<f64>(),
+            )
+        }));
+        {
             show_136(
                 Ptr::<i8>::from_string_literal(b"_mm_loadu_pd"),
                 (r.as_pointer()).to_any(),
                 (::std::mem::size_of::<::libcc2rs::Vector<[f64; 2], ::libcc2rs::Align16>>() as i32),
             )
-        });
-        ({
+        };
+        {
             show_136(
                 Ptr::<i8>::from_string_literal(b"+"),
                 (mem2_144.with(|v| v.decay())).to_any(),
                 8,
             )
-        });
+        };
     }
     ({ reset_145() });
     {
-        let r: Value<::libcc2rs::Vector<[f64; 2], ::libcc2rs::Align16>> = Rc::new(RefCell::new(
-            ({
-                _mm_load1_pd_2(
-                    (mem_143.with(|v| v.decay()).offset((0) as isize)).reinterpret_cast::<f64>(),
-                )
-            }),
-        ));
-        ({
+        let r: Value<::libcc2rs::Vector<[f64; 2], ::libcc2rs::Align16>> = Rc::new(RefCell::new({
+            _mm_load1_pd_2(
+                (mem_143.with(|v| v.decay()).offset((0) as isize)).reinterpret_cast::<f64>(),
+            )
+        }));
+        {
             show_136(
                 Ptr::<i8>::from_string_literal(b"_mm_load1_pd"),
                 (r.as_pointer()).to_any(),
                 (::std::mem::size_of::<::libcc2rs::Vector<[f64; 2], ::libcc2rs::Align16>>() as i32),
             )
-        });
-        ({
+        };
+        {
             show_136(
                 Ptr::<i8>::from_string_literal(b"+"),
                 (mem2_144.with(|v| v.decay())).to_any(),
                 8,
             )
-        });
+        };
     }
     ({ reset_145() });
     {
-        let r: Value<::libcc2rs::Vector<[f64; 2], ::libcc2rs::Align16>> = Rc::new(RefCell::new(
-            ({
-                _mm_loadr_pd_3(
-                    (mem_143.with(|v| v.decay()).offset((0) as isize)).reinterpret_cast::<f64>(),
-                )
-            }),
-        ));
-        ({
+        let r: Value<::libcc2rs::Vector<[f64; 2], ::libcc2rs::Align16>> = Rc::new(RefCell::new({
+            _mm_loadr_pd_3(
+                (mem_143.with(|v| v.decay()).offset((0) as isize)).reinterpret_cast::<f64>(),
+            )
+        }));
+        {
             show_136(
                 Ptr::<i8>::from_string_literal(b"_mm_loadr_pd"),
                 (r.as_pointer()).to_any(),
                 (::std::mem::size_of::<::libcc2rs::Vector<[f64; 2], ::libcc2rs::Align16>>() as i32),
             )
-        });
-        ({
+        };
+        {
             show_136(
                 Ptr::<i8>::from_string_literal(b"+"),
                 (mem2_144.with(|v| v.decay())).to_any(),
                 8,
             )
-        });
+        };
     }
     ({ reset_145() });
     {
-        let r: Value<::libcc2rs::Vector<[f64; 2], ::libcc2rs::Align16>> = Rc::new(RefCell::new(
-            ({
-                _mm_load_sd_4(
-                    (mem_143.with(|v| v.decay()).offset((0) as isize)).reinterpret_cast::<f64>(),
-                )
-            }),
-        ));
-        ({
+        let r: Value<::libcc2rs::Vector<[f64; 2], ::libcc2rs::Align16>> = Rc::new(RefCell::new({
+            _mm_load_sd_4(
+                (mem_143.with(|v| v.decay()).offset((0) as isize)).reinterpret_cast::<f64>(),
+            )
+        }));
+        {
             show_136(
                 Ptr::<i8>::from_string_literal(b"_mm_load_sd"),
                 (r.as_pointer()).to_any(),
                 (::std::mem::size_of::<::libcc2rs::Vector<[f64; 2], ::libcc2rs::Align16>>() as i32),
             )
-        });
-        ({
+        };
+        {
             show_136(
                 Ptr::<i8>::from_string_literal(b"+"),
                 (mem2_144.with(|v| v.decay())).to_any(),
                 8,
             )
-        });
+        };
     }
     ({ reset_145() });
     {
-        let r: Value<::libcc2rs::Vector<[f64; 2], ::libcc2rs::Align16>> = Rc::new(RefCell::new(
-            ({
-                _mm_loadh_pd_5(
-                    { ((*v128d_139.with(Value::clone).borrow())[(0) as usize]).clone() },
-                    (mem_143.with(|v| v.decay()).offset((0) as isize)).reinterpret_cast::<f64>(),
-                )
-            }),
-        ));
-        ({
+        let r: Value<::libcc2rs::Vector<[f64; 2], ::libcc2rs::Align16>> = Rc::new(RefCell::new({
+            _mm_loadh_pd_5(
+                { ((*v128d_139.with(Value::clone).borrow())[(0) as usize]).clone() },
+                (mem_143.with(|v| v.decay()).offset((0) as isize)).reinterpret_cast::<f64>(),
+            )
+        }));
+        {
             show_136(
                 Ptr::<i8>::from_string_literal(b"_mm_loadh_pd"),
                 (r.as_pointer()).to_any(),
                 (::std::mem::size_of::<::libcc2rs::Vector<[f64; 2], ::libcc2rs::Align16>>() as i32),
             )
-        });
-        ({
+        };
+        {
             show_136(
                 Ptr::<i8>::from_string_literal(b"+"),
                 (mem2_144.with(|v| v.decay())).to_any(),
                 8,
             )
-        });
+        };
     }
     ({ reset_145() });
     {
-        let r: Value<::libcc2rs::Vector<[f64; 2], ::libcc2rs::Align16>> = Rc::new(RefCell::new(
-            ({
-                _mm_loadl_pd_6(
-                    { ((*v128d_139.with(Value::clone).borrow())[(0) as usize]).clone() },
-                    (mem_143.with(|v| v.decay()).offset((0) as isize)).reinterpret_cast::<f64>(),
-                )
-            }),
-        ));
-        ({
+        let r: Value<::libcc2rs::Vector<[f64; 2], ::libcc2rs::Align16>> = Rc::new(RefCell::new({
+            _mm_loadl_pd_6(
+                { ((*v128d_139.with(Value::clone).borrow())[(0) as usize]).clone() },
+                (mem_143.with(|v| v.decay()).offset((0) as isize)).reinterpret_cast::<f64>(),
+            )
+        }));
+        {
             show_136(
                 Ptr::<i8>::from_string_literal(b"_mm_loadl_pd"),
                 (r.as_pointer()).to_any(),
                 (::std::mem::size_of::<::libcc2rs::Vector<[f64; 2], ::libcc2rs::Align16>>() as i32),
             )
-        });
-        ({
+        };
+        {
             show_136(
                 Ptr::<i8>::from_string_literal(b"+"),
                 (mem2_144.with(|v| v.decay())).to_any(),
                 8,
             )
-        });
+        };
     }
     ({ reset_145() });
-    ({
+    {
         _mm_store_sd_7(
             (mem2_144.with(|v| v.decay()).offset((0) as isize)).reinterpret_cast::<f64>(),
             { ((*v128d_139.with(Value::clone).borrow())[(0) as usize]).clone() },
         )
-    });
-    ({
+    };
+    {
         show_136(
             Ptr::<i8>::from_string_literal(b"_mm_store_sd"),
             (mem2_144.with(|v| v.decay())).to_any(),
             64,
         )
-    });
-    ({ reset_145() });
-    ({
+    };
+    {
+        reset_145()
+    };
+    {
         _mm_storel_pd_8(
             (mem2_144.with(|v| v.decay()).offset((0) as isize)).reinterpret_cast::<f64>(),
             { ((*v128d_139.with(Value::clone).borrow())[(0) as usize]).clone() },
         )
-    });
-    ({
+    };
+    {
         show_136(
             Ptr::<i8>::from_string_literal(b"_mm_storel_pd"),
             (mem2_144.with(|v| v.decay())).to_any(),
             64,
         )
-    });
-    ({ reset_145() });
-    ({
+    };
+    {
+        reset_145()
+    };
+    {
         _mm_storeh_pd_9(
             (mem2_144.with(|v| v.decay()).offset((0) as isize)).reinterpret_cast::<f64>(),
             { ((*v128d_139.with(Value::clone).borrow())[(0) as usize]).clone() },
         )
-    });
-    ({
+    };
+    {
         show_136(
             Ptr::<i8>::from_string_literal(b"_mm_storeh_pd"),
             (mem2_144.with(|v| v.decay())).to_any(),
             64,
         )
-    });
-    ({ reset_145() });
-    ({
+    };
+    {
+        reset_145()
+    };
+    {
         _mm_store_pd_10(
             (mem2_144.with(|v| v.decay()).offset((0) as isize)).reinterpret_cast::<f64>(),
             { ((*v128d_139.with(Value::clone).borrow())[(0) as usize]).clone() },
         )
-    });
-    ({
+    };
+    {
         show_136(
             Ptr::<i8>::from_string_literal(b"_mm_store_pd"),
             (mem2_144.with(|v| v.decay())).to_any(),
             64,
         )
-    });
-    ({ reset_145() });
-    ({
+    };
+    {
+        reset_145()
+    };
+    {
         _mm_storeu_pd_11(
             (mem2_144.with(|v| v.decay()).offset((0) as isize)).reinterpret_cast::<f64>(),
             { ((*v128d_139.with(Value::clone).borrow())[(0) as usize]).clone() },
         )
-    });
-    ({
+    };
+    {
         show_136(
             Ptr::<i8>::from_string_literal(b"_mm_storeu_pd"),
             (mem2_144.with(|v| v.decay())).to_any(),
             64,
         )
-    });
-    ({ reset_145() });
-    ({
+    };
+    {
+        reset_145()
+    };
+    {
         _mm_store1_pd_12(
             (mem2_144.with(|v| v.decay()).offset((0) as isize)).reinterpret_cast::<f64>(),
             { ((*v128d_139.with(Value::clone).borrow())[(0) as usize]).clone() },
         )
-    });
-    ({
+    };
+    {
         show_136(
             Ptr::<i8>::from_string_literal(b"_mm_store1_pd"),
             (mem2_144.with(|v| v.decay())).to_any(),
             64,
         )
-    });
-    ({ reset_145() });
-    ({
+    };
+    {
+        reset_145()
+    };
+    {
         _mm_store_pd1_13(
             (mem2_144.with(|v| v.decay()).offset((0) as isize)).reinterpret_cast::<f64>(),
             { ((*v128d_139.with(Value::clone).borrow())[(0) as usize]).clone() },
         )
-    });
-    ({
+    };
+    {
         show_136(
             Ptr::<i8>::from_string_literal(b"_mm_store_pd1"),
             (mem2_144.with(|v| v.decay())).to_any(),
             64,
         )
-    });
-    ({ reset_145() });
-    ({
+    };
+    {
+        reset_145()
+    };
+    {
         _mm_storer_pd_14(
             (mem2_144.with(|v| v.decay()).offset((0) as isize)).reinterpret_cast::<f64>(),
             { ((*v128d_139.with(Value::clone).borrow())[(0) as usize]).clone() },
         )
-    });
-    ({
+    };
+    {
         show_136(
             Ptr::<i8>::from_string_literal(b"_mm_storer_pd"),
             (mem2_144.with(|v| v.decay())).to_any(),
             64,
         )
-    });
-    ({ reset_145() });
+    };
     {
-        let r: Value<::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>> = Rc::new(RefCell::new(
-            ({
-                _mm_load_si128_15(
-                    (mem_143.with(|v| v.decay()).offset((0) as isize))
-                        .reinterpret_cast::<::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>>(),
-                )
-            }),
-        ));
-        ({
+        reset_145()
+    };
+    {
+        let r: Value<::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>> = Rc::new(RefCell::new({
+            _mm_load_si128_15(
+                (mem_143.with(|v| v.decay()).offset((0) as isize))
+                    .reinterpret_cast::<::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>>(),
+            )
+        }));
+        {
             show_136(
                 Ptr::<i8>::from_string_literal(b"_mm_load_si128"),
                 (r.as_pointer()).to_any(),
                 (::std::mem::size_of::<::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>>() as i32),
             )
-        });
-        ({
+        };
+        {
             show_136(
                 Ptr::<i8>::from_string_literal(b"+"),
                 (mem2_144.with(|v| v.decay())).to_any(),
                 8,
             )
-        });
+        };
     }
     ({ reset_145() });
     {
-        let r: Value<::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>> = Rc::new(RefCell::new(
-            ({
-                _mm_loadu_si128_16(
-                    (mem_143.with(|v| v.decay()).offset((0) as isize))
-                        .reinterpret_cast::<::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>>(),
-                )
-            }),
-        ));
-        ({
+        let r: Value<::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>> = Rc::new(RefCell::new({
+            _mm_loadu_si128_16(
+                (mem_143.with(|v| v.decay()).offset((0) as isize))
+                    .reinterpret_cast::<::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>>(),
+            )
+        }));
+        {
             show_136(
                 Ptr::<i8>::from_string_literal(b"_mm_loadu_si128"),
                 (r.as_pointer()).to_any(),
                 (::std::mem::size_of::<::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>>() as i32),
             )
-        });
-        ({
+        };
+        {
             show_136(
                 Ptr::<i8>::from_string_literal(b"+"),
                 (mem2_144.with(|v| v.decay())).to_any(),
                 8,
             )
-        });
+        };
     }
     ({ reset_145() });
     {
-        let r: Value<::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>> = Rc::new(RefCell::new(
-            ({ _mm_loadu_si64_17((mem_143.with(|v| v.decay()).offset((0) as isize)).to_any()) }),
-        ));
-        ({
+        let r: Value<::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>> = Rc::new(RefCell::new({
+            _mm_loadu_si64_17((mem_143.with(|v| v.decay()).offset((0) as isize)).to_any())
+        }));
+        {
             show_136(
                 Ptr::<i8>::from_string_literal(b"_mm_loadu_si64"),
                 (r.as_pointer()).to_any(),
                 (::std::mem::size_of::<::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>>() as i32),
             )
-        });
-        ({
+        };
+        {
             show_136(
                 Ptr::<i8>::from_string_literal(b"+"),
                 (mem2_144.with(|v| v.decay())).to_any(),
                 8,
             )
-        });
+        };
     }
     ({ reset_145() });
-    ({
+    {
         _mm_storeu_si64_18(
             (mem2_144.with(|v| v.decay()).offset((0) as isize)).to_any(),
             { ((*v128i_137.with(Value::clone).borrow())[(0) as usize]).clone() },
         )
-    });
-    ({
+    };
+    {
         show_136(
             Ptr::<i8>::from_string_literal(b"_mm_storeu_si64"),
             (mem2_144.with(|v| v.decay())).to_any(),
             64,
         )
-    });
-    ({ reset_145() });
+    };
     {
-        let r: Value<::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>> = Rc::new(RefCell::new(
-            ({ _mm_loadu_si32_19((mem_143.with(|v| v.decay()).offset((0) as isize)).to_any()) }),
-        ));
-        ({
+        reset_145()
+    };
+    {
+        let r: Value<::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>> = Rc::new(RefCell::new({
+            _mm_loadu_si32_19((mem_143.with(|v| v.decay()).offset((0) as isize)).to_any())
+        }));
+        {
             show_136(
                 Ptr::<i8>::from_string_literal(b"_mm_loadu_si32"),
                 (r.as_pointer()).to_any(),
                 (::std::mem::size_of::<::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>>() as i32),
             )
-        });
-        ({
+        };
+        {
             show_136(
                 Ptr::<i8>::from_string_literal(b"+"),
                 (mem2_144.with(|v| v.decay())).to_any(),
                 8,
             )
-        });
+        };
     }
     ({ reset_145() });
-    ({
+    {
         _mm_storeu_si32_20(
             (mem2_144.with(|v| v.decay()).offset((0) as isize)).to_any(),
             { ((*v128i_137.with(Value::clone).borrow())[(0) as usize]).clone() },
         )
-    });
-    ({
+    };
+    {
         show_136(
             Ptr::<i8>::from_string_literal(b"_mm_storeu_si32"),
             (mem2_144.with(|v| v.decay())).to_any(),
             64,
         )
-    });
-    ({ reset_145() });
+    };
     {
-        let r: Value<::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>> = Rc::new(RefCell::new(
-            ({ _mm_loadu_si16_21((mem_143.with(|v| v.decay()).offset((0) as isize)).to_any()) }),
-        ));
-        ({
+        reset_145()
+    };
+    {
+        let r: Value<::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>> = Rc::new(RefCell::new({
+            _mm_loadu_si16_21((mem_143.with(|v| v.decay()).offset((0) as isize)).to_any())
+        }));
+        {
             show_136(
                 Ptr::<i8>::from_string_literal(b"_mm_loadu_si16"),
                 (r.as_pointer()).to_any(),
                 (::std::mem::size_of::<::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>>() as i32),
             )
-        });
-        ({
+        };
+        {
             show_136(
                 Ptr::<i8>::from_string_literal(b"+"),
                 (mem2_144.with(|v| v.decay())).to_any(),
                 8,
             )
-        });
+        };
     }
     ({ reset_145() });
-    ({
+    {
         _mm_storeu_si16_22(
             (mem2_144.with(|v| v.decay()).offset((0) as isize)).to_any(),
             { ((*v128i_137.with(Value::clone).borrow())[(0) as usize]).clone() },
         )
-    });
-    ({
+    };
+    {
         show_136(
             Ptr::<i8>::from_string_literal(b"_mm_storeu_si16"),
             (mem2_144.with(|v| v.decay())).to_any(),
             64,
         )
-    });
-    ({ reset_145() });
+    };
     {
-        let r: Value<::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>> = Rc::new(RefCell::new(
-            ({
-                _mm_loadl_epi64_23(
-                    (mem_143.with(|v| v.decay()).offset((0) as isize))
-                        .reinterpret_cast::<::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>>(),
-                )
-            }),
-        ));
-        ({
+        reset_145()
+    };
+    {
+        let r: Value<::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>> = Rc::new(RefCell::new({
+            _mm_loadl_epi64_23(
+                (mem_143.with(|v| v.decay()).offset((0) as isize))
+                    .reinterpret_cast::<::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>>(),
+            )
+        }));
+        {
             show_136(
                 Ptr::<i8>::from_string_literal(b"_mm_loadl_epi64"),
                 (r.as_pointer()).to_any(),
                 (::std::mem::size_of::<::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>>() as i32),
             )
-        });
-        ({
+        };
+        {
             show_136(
                 Ptr::<i8>::from_string_literal(b"+"),
                 (mem2_144.with(|v| v.decay())).to_any(),
                 8,
             )
-        });
+        };
     }
     ({ reset_145() });
-    ({
+    {
         _mm_storel_epi64_24(
             (mem2_144.with(|v| v.decay()).offset((0) as isize))
                 .reinterpret_cast::<::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>>(),
             { ((*v128i_137.with(Value::clone).borrow())[(0) as usize]).clone() },
         )
-    });
-    ({
+    };
+    {
         show_136(
             Ptr::<i8>::from_string_literal(b"_mm_storel_epi64"),
             (mem2_144.with(|v| v.decay())).to_any(),
             64,
         )
-    });
-    ({ reset_145() });
-    ({
+    };
+    {
+        reset_145()
+    };
+    {
         _mm_store_si128_25(
             (mem2_144.with(|v| v.decay()).offset((0) as isize))
                 .reinterpret_cast::<::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>>(),
             { ((*v128i_137.with(Value::clone).borrow())[(0) as usize]).clone() },
         )
-    });
-    ({
+    };
+    {
         show_136(
             Ptr::<i8>::from_string_literal(b"_mm_store_si128"),
             (mem2_144.with(|v| v.decay())).to_any(),
             64,
         )
-    });
-    ({ reset_145() });
-    ({
+    };
+    {
+        reset_145()
+    };
+    {
         _mm_storeu_si128_26(
             (mem2_144.with(|v| v.decay()).offset((0) as isize))
                 .reinterpret_cast::<::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>>(),
             { ((*v128i_137.with(Value::clone).borrow())[(0) as usize]).clone() },
         )
-    });
-    ({
+    };
+    {
         show_136(
             Ptr::<i8>::from_string_literal(b"_mm_storeu_si128"),
             (mem2_144.with(|v| v.decay())).to_any(),
             64,
         )
-    });
-    ({ reset_145() });
-    ({
+    };
+    {
+        reset_145()
+    };
+    {
         _mm_stream_pd_27(
             (mem2_144.with(|v| v.decay()).offset((0) as isize)).to_any(),
             { ((*v128d_139.with(Value::clone).borrow())[(0) as usize]).clone() },
         )
-    });
-    ({
+    };
+    {
         show_136(
             Ptr::<i8>::from_string_literal(b"_mm_stream_pd"),
             (mem2_144.with(|v| v.decay())).to_any(),
             64,
         )
-    });
-    ({ reset_145() });
-    ({
+    };
+    {
+        reset_145()
+    };
+    {
         _mm_stream_si128_28(
             (mem2_144.with(|v| v.decay()).offset((0) as isize)).to_any(),
             { ((*v128i_137.with(Value::clone).borrow())[(0) as usize]).clone() },
         )
-    });
-    ({
+    };
+    {
         show_136(
             Ptr::<i8>::from_string_literal(b"_mm_stream_si128"),
             (mem2_144.with(|v| v.decay())).to_any(),
             64,
         )
-    });
-    ({ reset_145() });
-    ({
+    };
+    {
+        reset_145()
+    };
+    {
         _mm_stream_si32_29(
             (mem2_144.with(|v| v.decay()).offset((0) as isize)).to_any(),
             250,
         )
-    });
-    ({
+    };
+    {
         show_136(
             Ptr::<i8>::from_string_literal(b"_mm_stream_si32"),
             (mem2_144.with(|v| v.decay())).to_any(),
             64,
         )
-    });
-    ({ reset_145() });
-    ({
+    };
+    {
+        reset_145()
+    };
+    {
         _mm_stream_si64_30(
             (mem2_144.with(|v| v.decay()).offset((0) as isize)).to_any(),
             250_i64,
         )
-    });
-    ({
+    };
+    {
         show_136(
             Ptr::<i8>::from_string_literal(b"_mm_stream_si64"),
             (mem2_144.with(|v| v.decay())).to_any(),
             64,
         )
-    });
-    ({ reset_145() });
-    ({
+    };
+    {
+        reset_145()
+    };
+    {
         _mm_maskmoveu_si128_31(
             { ((*v128i_137.with(Value::clone).borrow())[(0) as usize]).clone() },
             { ((*v128i_137.with(Value::clone).borrow())[(1) as usize]).clone() },
             (mem2_144.with(|v| v.decay()).offset((0) as isize)).reinterpret_cast::<i8>(),
         )
-    });
-    ({
+    };
+    {
         show_136(
             Ptr::<i8>::from_string_literal(b"_mm_maskmoveu_si128"),
             (mem2_144.with(|v| v.decay())).to_any(),
             64,
         )
-    });
-    ({ reset_145() });
+    };
     {
-        let r: Value<i16> = Rc::new(RefCell::new(
-            ({ _loadbe_i16_130((mem_143.with(|v| v.decay()).offset((0) as isize)).to_any()) }),
-        ));
-        ({
+        reset_145()
+    };
+    {
+        let r: Value<i16> = Rc::new(RefCell::new({
+            _loadbe_i16_130((mem_143.with(|v| v.decay()).offset((0) as isize)).to_any())
+        }));
+        {
             show_136(
                 Ptr::<i8>::from_string_literal(b"_loadbe_i16"),
                 (r.as_pointer()).to_any(),
-                (::std::mem::size_of::<i16>() as i32),
+                ::std::mem::size_of::<i16>() as i32,
             )
-        });
-        ({
+        };
+        {
             show_136(
                 Ptr::<i8>::from_string_literal(b"+"),
                 (mem2_144.with(|v| v.decay())).to_any(),
                 8,
             )
-        });
+        };
     }
     ({ reset_145() });
-    ({
+    {
         _storebe_i16_131(
             (mem2_144.with(|v| v.decay()).offset((0) as isize)).to_any(),
             250_i16,
         )
-    });
-    ({
+    };
+    {
         show_136(
             Ptr::<i8>::from_string_literal(b"_storebe_i16"),
             (mem2_144.with(|v| v.decay())).to_any(),
             64,
         )
-    });
-    ({ reset_145() });
+    };
     {
-        let r: Value<i32> = Rc::new(RefCell::new(
-            ({ _loadbe_i32_132((mem_143.with(|v| v.decay()).offset((0) as isize)).to_any()) }),
-        ));
-        ({
+        reset_145()
+    };
+    {
+        let r: Value<i32> = Rc::new(RefCell::new({
+            _loadbe_i32_132((mem_143.with(|v| v.decay()).offset((0) as isize)).to_any())
+        }));
+        {
             show_136(
                 Ptr::<i8>::from_string_literal(b"_loadbe_i32"),
                 (r.as_pointer()).to_any(),
-                (::std::mem::size_of::<i32>() as i32),
+                ::std::mem::size_of::<i32>() as i32,
             )
-        });
-        ({
+        };
+        {
             show_136(
                 Ptr::<i8>::from_string_literal(b"+"),
                 (mem2_144.with(|v| v.decay())).to_any(),
                 8,
             )
-        });
+        };
     }
     ({ reset_145() });
-    ({
+    {
         _storebe_i32_133(
             (mem2_144.with(|v| v.decay()).offset((0) as isize)).to_any(),
             250,
         )
-    });
-    ({
+    };
+    {
         show_136(
             Ptr::<i8>::from_string_literal(b"_storebe_i32"),
             (mem2_144.with(|v| v.decay())).to_any(),
             64,
         )
-    });
-    ({ reset_145() });
+    };
     {
-        let r: Value<i64> = Rc::new(RefCell::new(
-            ({ _loadbe_i64_134((mem_143.with(|v| v.decay()).offset((0) as isize)).to_any()) }),
-        ));
-        ({
+        reset_145()
+    };
+    {
+        let r: Value<i64> = Rc::new(RefCell::new({
+            _loadbe_i64_134((mem_143.with(|v| v.decay()).offset((0) as isize)).to_any())
+        }));
+        {
             show_136(
                 Ptr::<i8>::from_string_literal(b"_loadbe_i64"),
                 (r.as_pointer()).to_any(),
-                (::std::mem::size_of::<i64>() as i32),
+                ::std::mem::size_of::<i64>() as i32,
             )
-        });
-        ({
+        };
+        {
             show_136(
                 Ptr::<i8>::from_string_literal(b"+"),
                 (mem2_144.with(|v| v.decay())).to_any(),
                 8,
             )
-        });
+        };
     }
     ({ reset_145() });
-    ({
+    {
         _storebe_i64_135(
             (mem2_144.with(|v| v.decay()).offset((0) as isize)).to_any(),
             250_i64,
         )
-    });
-    ({
+    };
+    {
         show_136(
             Ptr::<i8>::from_string_literal(b"_storebe_i64"),
             (mem2_144.with(|v| v.decay())).to_any(),
             64,
         )
-    });
-    ({ reset_145() });
+    };
     {
-        let r: Value<::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>> = Rc::new(RefCell::new(
-            ({
-                _mm_lddqu_si128_44(
-                    (mem_143.with(|v| v.decay()).offset((0) as isize))
-                        .reinterpret_cast::<::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>>(),
-                )
-            }),
-        ));
-        ({
+        reset_145()
+    };
+    {
+        let r: Value<::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>> = Rc::new(RefCell::new({
+            _mm_lddqu_si128_44(
+                (mem_143.with(|v| v.decay()).offset((0) as isize))
+                    .reinterpret_cast::<::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>>(),
+            )
+        }));
+        {
             show_136(
                 Ptr::<i8>::from_string_literal(b"_mm_lddqu_si128"),
                 (r.as_pointer()).to_any(),
                 (::std::mem::size_of::<::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>>() as i32),
             )
-        });
-        ({
+        };
+        {
             show_136(
                 Ptr::<i8>::from_string_literal(b"+"),
                 (mem2_144.with(|v| v.decay())).to_any(),
                 8,
             )
-        });
+        };
     }
     ({ reset_145() });
     {
-        let r: Value<::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>> = Rc::new(RefCell::new(
-            ({
-                _mm_stream_load_si128_45(
-                    (mem_143.with(|v| v.decay()).offset((0) as isize)).to_any(),
-                )
-            }),
-        ));
-        ({
+        let r: Value<::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>> = Rc::new(RefCell::new({
+            _mm_stream_load_si128_45((mem_143.with(|v| v.decay()).offset((0) as isize)).to_any())
+        }));
+        {
             show_136(
                 Ptr::<i8>::from_string_literal(b"_mm_stream_load_si128"),
                 (r.as_pointer()).to_any(),
                 (::std::mem::size_of::<::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>>() as i32),
             )
-        });
-        ({
+        };
+        {
             show_136(
                 Ptr::<i8>::from_string_literal(b"+"),
                 (mem2_144.with(|v| v.decay())).to_any(),
                 8,
             )
-        });
+        };
     }
     ({ reset_145() });
     {
-        let r: Value<::libcc2rs::Vector<[f32; 4], ::libcc2rs::Align16>> = Rc::new(RefCell::new(
-            ({
-                _mm_load_ps_32(
-                    (mem_143.with(|v| v.decay()).offset((0) as isize)).reinterpret_cast::<f32>(),
-                )
-            }),
-        ));
-        ({
+        let r: Value<::libcc2rs::Vector<[f32; 4], ::libcc2rs::Align16>> = Rc::new(RefCell::new({
+            _mm_load_ps_32(
+                (mem_143.with(|v| v.decay()).offset((0) as isize)).reinterpret_cast::<f32>(),
+            )
+        }));
+        {
             show_136(
                 Ptr::<i8>::from_string_literal(b"_mm_load_ps"),
                 (r.as_pointer()).to_any(),
                 (::std::mem::size_of::<::libcc2rs::Vector<[f32; 4], ::libcc2rs::Align16>>() as i32),
             )
-        });
-        ({
+        };
+        {
             show_136(
                 Ptr::<i8>::from_string_literal(b"+"),
                 (mem2_144.with(|v| v.decay())).to_any(),
                 8,
             )
-        });
+        };
     }
     ({ reset_145() });
     {
-        let r: Value<::libcc2rs::Vector<[f32; 4], ::libcc2rs::Align16>> = Rc::new(RefCell::new(
-            ({
-                _mm_loadu_ps_33(
-                    (mem_143.with(|v| v.decay()).offset((0) as isize)).reinterpret_cast::<f32>(),
-                )
-            }),
-        ));
-        ({
+        let r: Value<::libcc2rs::Vector<[f32; 4], ::libcc2rs::Align16>> = Rc::new(RefCell::new({
+            _mm_loadu_ps_33(
+                (mem_143.with(|v| v.decay()).offset((0) as isize)).reinterpret_cast::<f32>(),
+            )
+        }));
+        {
             show_136(
                 Ptr::<i8>::from_string_literal(b"_mm_loadu_ps"),
                 (r.as_pointer()).to_any(),
                 (::std::mem::size_of::<::libcc2rs::Vector<[f32; 4], ::libcc2rs::Align16>>() as i32),
             )
-        });
-        ({
+        };
+        {
             show_136(
                 Ptr::<i8>::from_string_literal(b"+"),
                 (mem2_144.with(|v| v.decay())).to_any(),
                 8,
             )
-        });
+        };
     }
     ({ reset_145() });
     {
-        let r: Value<::libcc2rs::Vector<[f32; 4], ::libcc2rs::Align16>> = Rc::new(RefCell::new(
-            ({
-                _mm_load_ss_34(
-                    (mem_143.with(|v| v.decay()).offset((0) as isize)).reinterpret_cast::<f32>(),
-                )
-            }),
-        ));
-        ({
+        let r: Value<::libcc2rs::Vector<[f32; 4], ::libcc2rs::Align16>> = Rc::new(RefCell::new({
+            _mm_load_ss_34(
+                (mem_143.with(|v| v.decay()).offset((0) as isize)).reinterpret_cast::<f32>(),
+            )
+        }));
+        {
             show_136(
                 Ptr::<i8>::from_string_literal(b"_mm_load_ss"),
                 (r.as_pointer()).to_any(),
                 (::std::mem::size_of::<::libcc2rs::Vector<[f32; 4], ::libcc2rs::Align16>>() as i32),
             )
-        });
-        ({
+        };
+        {
             show_136(
                 Ptr::<i8>::from_string_literal(b"+"),
                 (mem2_144.with(|v| v.decay())).to_any(),
                 8,
             )
-        });
+        };
     }
     ({ reset_145() });
     {
-        let r: Value<::libcc2rs::Vector<[f32; 4], ::libcc2rs::Align16>> = Rc::new(RefCell::new(
-            ({
-                _mm_load1_ps_35(
-                    (mem_143.with(|v| v.decay()).offset((0) as isize)).reinterpret_cast::<f32>(),
-                )
-            }),
-        ));
-        ({
+        let r: Value<::libcc2rs::Vector<[f32; 4], ::libcc2rs::Align16>> = Rc::new(RefCell::new({
+            _mm_load1_ps_35(
+                (mem_143.with(|v| v.decay()).offset((0) as isize)).reinterpret_cast::<f32>(),
+            )
+        }));
+        {
             show_136(
                 Ptr::<i8>::from_string_literal(b"_mm_load1_ps"),
                 (r.as_pointer()).to_any(),
                 (::std::mem::size_of::<::libcc2rs::Vector<[f32; 4], ::libcc2rs::Align16>>() as i32),
             )
-        });
-        ({
+        };
+        {
             show_136(
                 Ptr::<i8>::from_string_literal(b"+"),
                 (mem2_144.with(|v| v.decay())).to_any(),
                 8,
             )
-        });
+        };
     }
     ({ reset_145() });
     {
-        let r: Value<::libcc2rs::Vector<[f32; 4], ::libcc2rs::Align16>> = Rc::new(RefCell::new(
-            ({
-                _mm_loadr_ps_36(
-                    (mem_143.with(|v| v.decay()).offset((0) as isize)).reinterpret_cast::<f32>(),
-                )
-            }),
-        ));
-        ({
+        let r: Value<::libcc2rs::Vector<[f32; 4], ::libcc2rs::Align16>> = Rc::new(RefCell::new({
+            _mm_loadr_ps_36(
+                (mem_143.with(|v| v.decay()).offset((0) as isize)).reinterpret_cast::<f32>(),
+            )
+        }));
+        {
             show_136(
                 Ptr::<i8>::from_string_literal(b"_mm_loadr_ps"),
                 (r.as_pointer()).to_any(),
                 (::std::mem::size_of::<::libcc2rs::Vector<[f32; 4], ::libcc2rs::Align16>>() as i32),
             )
-        });
-        ({
+        };
+        {
             show_136(
                 Ptr::<i8>::from_string_literal(b"+"),
                 (mem2_144.with(|v| v.decay())).to_any(),
                 8,
             )
-        });
+        };
     }
     ({ reset_145() });
-    ({
+    {
         _mm_store_ss_37(
             (mem2_144.with(|v| v.decay()).offset((0) as isize)).reinterpret_cast::<f32>(),
             { ((*v128_138.with(Value::clone).borrow())[(0) as usize]).clone() },
         )
-    });
-    ({
+    };
+    {
         show_136(
             Ptr::<i8>::from_string_literal(b"_mm_store_ss"),
             (mem2_144.with(|v| v.decay())).to_any(),
             64,
         )
-    });
-    ({ reset_145() });
-    ({
+    };
+    {
+        reset_145()
+    };
+    {
         _mm_store_ps_38(
             (mem2_144.with(|v| v.decay()).offset((0) as isize)).reinterpret_cast::<f32>(),
             { ((*v128_138.with(Value::clone).borrow())[(0) as usize]).clone() },
         )
-    });
-    ({
+    };
+    {
         show_136(
             Ptr::<i8>::from_string_literal(b"_mm_store_ps"),
             (mem2_144.with(|v| v.decay())).to_any(),
             64,
         )
-    });
-    ({ reset_145() });
-    ({
+    };
+    {
+        reset_145()
+    };
+    {
         _mm_storeu_ps_39(
             (mem2_144.with(|v| v.decay()).offset((0) as isize)).reinterpret_cast::<f32>(),
             { ((*v128_138.with(Value::clone).borrow())[(0) as usize]).clone() },
         )
-    });
-    ({
+    };
+    {
         show_136(
             Ptr::<i8>::from_string_literal(b"_mm_storeu_ps"),
             (mem2_144.with(|v| v.decay())).to_any(),
             64,
         )
-    });
-    ({ reset_145() });
-    ({
+    };
+    {
+        reset_145()
+    };
+    {
         _mm_stream_ps_40(
             (mem2_144.with(|v| v.decay()).offset((0) as isize)).to_any(),
             { ((*v128_138.with(Value::clone).borrow())[(0) as usize]).clone() },
         )
-    });
-    ({
+    };
+    {
         show_136(
             Ptr::<i8>::from_string_literal(b"_mm_stream_ps"),
             (mem2_144.with(|v| v.decay())).to_any(),
             64,
         )
-    });
-    ({ reset_145() });
-    ({
+    };
+    {
+        reset_145()
+    };
+    {
         _mm_store1_ps_41(
             (mem2_144.with(|v| v.decay()).offset((0) as isize)).reinterpret_cast::<f32>(),
             { ((*v128_138.with(Value::clone).borrow())[(0) as usize]).clone() },
         )
-    });
-    ({
+    };
+    {
         show_136(
             Ptr::<i8>::from_string_literal(b"_mm_store1_ps"),
             (mem2_144.with(|v| v.decay())).to_any(),
             64,
         )
-    });
-    ({ reset_145() });
-    ({
+    };
+    {
+        reset_145()
+    };
+    {
         _mm_store_ps1_42(
             (mem2_144.with(|v| v.decay()).offset((0) as isize)).reinterpret_cast::<f32>(),
             { ((*v128_138.with(Value::clone).borrow())[(0) as usize]).clone() },
         )
-    });
-    ({
+    };
+    {
         show_136(
             Ptr::<i8>::from_string_literal(b"_mm_store_ps1"),
             (mem2_144.with(|v| v.decay())).to_any(),
             64,
         )
-    });
-    ({ reset_145() });
-    ({
+    };
+    {
+        reset_145()
+    };
+    {
         _mm_storer_ps_43(
             (mem2_144.with(|v| v.decay()).offset((0) as isize)).reinterpret_cast::<f32>(),
             { ((*v128_138.with(Value::clone).borrow())[(0) as usize]).clone() },
         )
-    });
-    ({
+    };
+    {
         show_136(
             Ptr::<i8>::from_string_literal(b"_mm_storer_ps"),
             (mem2_144.with(|v| v.decay())).to_any(),
             64,
         )
-    });
+    };
     return 0;
 }
 pub fn __cpp2rust_init_globals() {

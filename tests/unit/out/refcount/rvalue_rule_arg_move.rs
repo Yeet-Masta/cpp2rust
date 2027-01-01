@@ -41,11 +41,8 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    object!(v, (CxxVector<Elem>), |v| CxxVector::construct(
-        (v.clone()),
-        ()
-    ));
-    CxxVector::reserve((v.as_pointer()).bind_lvalue(), (4_usize));
+    object!(v, CxxVector<Elem>, |v| CxxVector::construct(v.clone(), ()));
+    CxxVector::reserve((v.as_pointer()).bind_lvalue(), 4_usize);
     object!(a, Elem::constructor_1(1));
     object!(b, Elem::constructor_1(2));
     {
@@ -55,7 +52,7 @@ fn main_0() -> i32 {
             (temporary!(
                 __tmp_0,
                 Constructor::construct(
-                    (__tmp_0.as_pointer()),
+                    __tmp_0.as_pointer(),
                     (
                         (({ Rc::new(RefCell::new((*v.borrow()).end())) }).as_pointer())
                             .bind_lvalue_const(),
@@ -73,7 +70,7 @@ fn main_0() -> i32 {
             (temporary!(
                 __tmp_1,
                 Constructor::construct(
-                    (__tmp_1.as_pointer()),
+                    __tmp_1.as_pointer(),
                     (
                         (({ Rc::new(RefCell::new((*v.borrow()).end())) }).as_pointer())
                             .bind_lvalue_const(),
@@ -86,9 +83,9 @@ fn main_0() -> i32 {
     };
     let mut ok: bool = (copies_0.with(|rc| *rc.borrow()) == 1)
         && (moves_1.with(|rc| *rc.borrow()) == 1)
-        && (field!(({ (*v.borrow()).element((0_usize)) }), v).read() == 1)
-        && (field!(({ (*v.borrow()).element((1_usize)) }), v).read() == 2);
-    let mut pa: Ptr<Elem> = (a.as_pointer());
+        && (field!({ (*v.borrow()).element(0_usize) }, v).read() == 1)
+        && (field!({ (*v.borrow()).element(1_usize) }, v).read() == 2);
+    let mut pa: Ptr<Elem> = a.as_pointer();
     printf!(
         b"%d %d %d\n",
         copies_0.with(|rc| *rc.borrow()),

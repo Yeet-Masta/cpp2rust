@@ -35,7 +35,7 @@ impl DeclaresVirtual {
             ::core::ptr::null_mut()
         },
         run: |__this| unsafe {
-            DeclaresVirtual::run(LvalueRef::bind((__this.as_ptr() as *mut DeclaresVirtual)))
+            DeclaresVirtual::run(LvalueRef::bind(__this.as_ptr() as *mut DeclaresVirtual))
         },
     };
     pub unsafe fn run_virtual(this: LvalueRef<DeclaresVirtual>) {
@@ -45,17 +45,17 @@ impl DeclaresVirtual {
 }
 impl DeclaresVirtual {
     pub unsafe fn run(this: LvalueRef<Self>) {
-        let this = (this.as_ptr() as *mut DeclaresVirtual);
+        let this = this.as_ptr() as *mut DeclaresVirtual;
     }
     pub unsafe fn constructor_1(this: *mut Self) {
         (&raw mut (*this).__vptr).write(VPtr::new(&DeclaresVirtual::__VTABLE_0));
     }
     pub unsafe fn constructor_2(this: *mut Self, _a0: LvalueRef<Const<DeclaresVirtual>>) {
-        let _a0 = (_a0.as_ptr() as *const DeclaresVirtual);
+        let _a0 = _a0.as_ptr() as *const DeclaresVirtual;
         (&raw mut (*this).__vptr).write(VPtr::new(&DeclaresVirtual::__VTABLE_0));
     }
     pub unsafe fn constructor_3(this: *mut Self, _a0: RvalueRef<DeclaresVirtual>) {
-        let _a0 = (_a0.as_ptr() as *mut DeclaresVirtual);
+        let _a0 = _a0.as_ptr() as *mut DeclaresVirtual;
         (&raw mut (*this).__vptr).write(VPtr::new(&DeclaresVirtual::__VTABLE_0));
     }
 }
@@ -74,6 +74,6 @@ unsafe fn main_0() -> i32 {
         MemberFunctionPointer::new(Some(
             DeclaresVirtual::run_virtual as unsafe fn(LvalueRef<DeclaresVirtual>),
         ));
-    return (((first_pmf) == (second_pmf)) as i32);
+    return ((first_pmf) == (second_pmf)) as i32;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

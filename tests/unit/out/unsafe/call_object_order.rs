@@ -20,7 +20,7 @@ impl I {
         (&raw mut (*this).v).write(v);
     }
     pub unsafe fn constructor_2(this: *mut Self, o: LvalueRef<Const<I>>) {
-        let o = (o.as_ptr() as *const I);
+        let o = o.as_ptr() as *const I;
         (&raw mut (*this).v).write((*o).v);
     }
 }
@@ -37,13 +37,13 @@ impl C {
         (&raw mut (*this).v).write(v);
     }
     pub unsafe fn constructor_2(this: *mut Self, o: LvalueRef<Const<C>>) {
-        let o = (o.as_ptr() as *const C);
+        let o = o.as_ptr() as *const C;
         (&raw mut (*this).v).write((*o).v);
     }
 }
 impl Destructible for C {
     unsafe fn destroy(this: LvalueRef<Self>) {
-        let this = (this.as_ptr() as *mut C);
+        let this = this.as_ptr() as *mut C;
     }
 }
 #[repr(C)]
@@ -56,20 +56,20 @@ pub struct B {
 }
 impl B {
     pub unsafe fn f(this: LvalueRef<Self>, i: ParameterObject<I>, mut k: i32) -> i32 {
-        let i = (i.as_ptr() as *mut I);
-        let this = (this.as_ptr() as *mut B);
-        return ((((*this).base) + ((*i).v)) + (k));
+        let i = i.as_ptr() as *mut I;
+        let this = this.as_ptr() as *mut B;
+        return (((*this).base) + ((*i).v)) + (k);
     }
     pub unsafe fn g(this: LvalueRef<Self>, i: ParameterObject<C>, k: LvalueRef<Const<i32>>) -> i32 {
-        let i = (i.as_ptr() as *mut C);
-        let this = (this.as_ptr() as *mut B);
-        let k = (k.as_ptr() as *const i32);
-        return ((((*this).base) + ((*i).v)) + (*k));
+        let i = i.as_ptr() as *mut C;
+        let this = this.as_ptr() as *mut B;
+        let k = k.as_ptr() as *const i32;
+        return (((*this).base) + ((*i).v)) + (*k);
     }
     pub unsafe fn h(this: LvalueRef<Self>, i: LvalueRef<Const<I>>) -> i32 {
-        let this = (this.as_ptr() as *mut B);
-        let i = (i.as_ptr() as *const I);
-        return (((*this).base) + ((*i).v));
+        let this = this.as_ptr() as *mut B;
+        let i = i.as_ptr() as *const I;
+        return ((*this).base) + ((*i).v);
     }
 }
 #[repr(C)]
@@ -89,12 +89,12 @@ pub unsafe fn rd_1(mut b: *mut D) -> *mut D {
     return b;
 }
 pub unsafe fn rr_2(b: LvalueRef<B>) -> LvalueRef<B> {
-    let b = (b.as_ptr() as *mut B);
+    let b = b.as_ptr() as *mut B;
     libc::printf(c"r ".as_ptr() as *const libc::c_char);
     return LvalueRef::bind(b);
 }
 pub unsafe fn a_3(mut x: i32) -> i32 {
-    libc::printf(c"a%d ".as_ptr() as *const libc::c_char, (x));
+    libc::printf(c"a%d ".as_ptr() as *const libc::c_char, x);
     return x;
 }
 pub fn main() {
@@ -109,108 +109,87 @@ unsafe fn main_0() -> i32 {
     d.__base.base = 2;
     {
         temporary!(__tmp_0: I = ZeroInitialization::zero_init());
-        libc::printf(
-            c"%d\n".as_ptr() as *const libc::c_char,
-            ({
-                let __object = &raw mut (*rb_0((&mut b as *mut B)));
-                temporary!(__tmp_0, I::constructor_1(&raw mut __tmp_0, a_3(3,)));
-                let _k: i32 = a_3(4);
-                B::f(
-                    LvalueRef::bind(__object),
-                    ParameterObject::bind(&mut __tmp_0),
-                    _k,
-                )
-            }),
-        )
+        libc::printf(c"%d\n".as_ptr() as *const libc::c_char, {
+            let __object = &raw mut (*rb_0(&mut b as *mut B));
+            temporary!(__tmp_0, I::constructor_1(&raw mut __tmp_0, a_3(3,)));
+            let _k: i32 = a_3(4);
+            B::f(
+                LvalueRef::bind(__object),
+                ParameterObject::bind(&mut __tmp_0),
+                _k,
+            )
+        })
     };
     {
         temporary!(__tmp_1: C = ZeroInitialization::zero_init());
         temporary!(__tmp_2: i32 = ZeroInitialization::zero_init());
-        libc::printf(
-            c"%d\n".as_ptr() as *const libc::c_char,
-            ({
-                let __object = &raw mut (*rb_0((&mut b as *mut B)));
-                temporary!(__tmp_1, C::constructor_1(&raw mut __tmp_1, a_3(3,)));
-                temporary!(__tmp_2 = a_3(4,));
-                B::g(
-                    LvalueRef::bind(__object),
-                    ParameterObject::bind(&mut __tmp_1),
-                    LvalueRef::bind(&mut __tmp_2),
-                )
-            }),
-        )
+        libc::printf(c"%d\n".as_ptr() as *const libc::c_char, {
+            let __object = &raw mut (*rb_0(&mut b as *mut B));
+            temporary!(__tmp_1, C::constructor_1(&raw mut __tmp_1, a_3(3,)));
+            temporary!(__tmp_2 = a_3(4,));
+            B::g(
+                LvalueRef::bind(__object),
+                ParameterObject::bind(&mut __tmp_1),
+                LvalueRef::bind(&mut __tmp_2),
+            )
+        })
     };
     {
         temporary!(__tmp_3: I = ZeroInitialization::zero_init());
-        libc::printf(
-            c"%d\n".as_ptr() as *const libc::c_char,
-            ({
-                let __object = &raw mut (*rb_0((&mut b as *mut B)));
-                temporary!(__tmp_3, I::constructor_1(&raw mut __tmp_3, a_3(3,)));
-                B::h(LvalueRef::bind(__object), LvalueRef::bind(&mut __tmp_3))
-            }),
-        )
+        libc::printf(c"%d\n".as_ptr() as *const libc::c_char, {
+            let __object = &raw mut (*rb_0(&mut b as *mut B));
+            temporary!(__tmp_3, I::constructor_1(&raw mut __tmp_3, a_3(3,)));
+            B::h(LvalueRef::bind(__object), LvalueRef::bind(&mut __tmp_3))
+        })
     };
     {
         temporary!(__tmp_4: I = ZeroInitialization::zero_init());
-        libc::printf(
-            c"%d\n".as_ptr() as *const libc::c_char,
-            ({
-                let __object = &raw mut (*rd_1((&mut d as *mut D))).__base;
-                temporary!(__tmp_4, I::constructor_1(&raw mut __tmp_4, a_3(3,)));
-                let _k: i32 = a_3(4);
-                B::f(
-                    LvalueRef::bind(__object),
-                    ParameterObject::bind(&mut __tmp_4),
-                    _k,
-                )
-            }),
-        )
+        libc::printf(c"%d\n".as_ptr() as *const libc::c_char, {
+            let __object = &raw mut (*rd_1(&mut d as *mut D)).__base;
+            temporary!(__tmp_4, I::constructor_1(&raw mut __tmp_4, a_3(3,)));
+            let _k: i32 = a_3(4);
+            B::f(
+                LvalueRef::bind(__object),
+                ParameterObject::bind(&mut __tmp_4),
+                _k,
+            )
+        })
     };
     {
         temporary!(__tmp_5: C = ZeroInitialization::zero_init());
         temporary!(__tmp_6: i32 = ZeroInitialization::zero_init());
-        libc::printf(
-            c"%d\n".as_ptr() as *const libc::c_char,
-            ({
-                let __object = &raw mut (*rd_1((&mut d as *mut D))).__base;
-                temporary!(__tmp_5, C::constructor_1(&raw mut __tmp_5, a_3(3,)));
-                temporary!(__tmp_6 = a_3(4,));
-                B::g(
-                    LvalueRef::bind(__object),
-                    ParameterObject::bind(&mut __tmp_5),
-                    LvalueRef::bind(&mut __tmp_6),
-                )
-            }),
-        )
+        libc::printf(c"%d\n".as_ptr() as *const libc::c_char, {
+            let __object = &raw mut (*rd_1(&mut d as *mut D)).__base;
+            temporary!(__tmp_5, C::constructor_1(&raw mut __tmp_5, a_3(3,)));
+            temporary!(__tmp_6 = a_3(4,));
+            B::g(
+                LvalueRef::bind(__object),
+                ParameterObject::bind(&mut __tmp_5),
+                LvalueRef::bind(&mut __tmp_6),
+            )
+        })
     };
     {
         temporary!(__tmp_7: I = ZeroInitialization::zero_init());
-        libc::printf(
-            c"%d\n".as_ptr() as *const libc::c_char,
-            ({
-                let __object = &raw mut (*rd_1((&mut d as *mut D))).__base;
-                temporary!(__tmp_7, I::constructor_1(&raw mut __tmp_7, a_3(3,)));
-                B::h(LvalueRef::bind(__object), LvalueRef::bind(&mut __tmp_7))
-            }),
-        )
+        libc::printf(c"%d\n".as_ptr() as *const libc::c_char, {
+            let __object = &raw mut (*rd_1(&mut d as *mut D)).__base;
+            temporary!(__tmp_7, I::constructor_1(&raw mut __tmp_7, a_3(3,)));
+            B::h(LvalueRef::bind(__object), LvalueRef::bind(&mut __tmp_7))
+        })
     };
     {
         temporary!(__tmp_8: C = ZeroInitialization::zero_init());
         temporary!(__tmp_9: i32 = ZeroInitialization::zero_init());
-        libc::printf(
-            c"%d\n".as_ptr() as *const libc::c_char,
-            ({
-                let __object = &raw mut (*((rr_2(LvalueRef::bind(&mut b))).as_ptr() as *mut B));
-                temporary!(__tmp_8, C::constructor_1(&raw mut __tmp_8, a_3(3,)));
-                temporary!(__tmp_9 = a_3(4,));
-                B::g(
-                    LvalueRef::bind(__object),
-                    ParameterObject::bind(&mut __tmp_8),
-                    LvalueRef::bind(&mut __tmp_9),
-                )
-            }),
-        )
+        libc::printf(c"%d\n".as_ptr() as *const libc::c_char, {
+            let __object = &raw mut (*((rr_2(LvalueRef::bind(&mut b))).as_ptr() as *mut B));
+            temporary!(__tmp_8, C::constructor_1(&raw mut __tmp_8, a_3(3,)));
+            temporary!(__tmp_9 = a_3(4,));
+            B::g(
+                LvalueRef::bind(__object),
+                ParameterObject::bind(&mut __tmp_8),
+                LvalueRef::bind(&mut __tmp_9),
+            )
+        })
     };
     0
 }
@@ -243,7 +222,7 @@ impl V {
             ::core::ptr::null_mut()
         },
         f: |__this, __a0, __a1| unsafe {
-            V::f(LvalueRef::bind((__this.as_ptr() as *mut V)), __a0, __a1)
+            V::f(LvalueRef::bind(__this.as_ptr() as *mut V), __a0, __a1)
         },
     };
     pub unsafe fn f_virtual(
@@ -257,22 +236,22 @@ impl V {
 }
 impl V {
     pub unsafe fn f(this: LvalueRef<Self>, i: ParameterObject<I>, k: LvalueRef<Const<i32>>) -> i32 {
-        let i = (i.as_ptr() as *mut I);
-        let this = (this.as_ptr() as *mut V);
-        let k = (k.as_ptr() as *const i32);
-        return ((((*this).b) + ((*i).v)) + (*k));
+        let i = i.as_ptr() as *mut I;
+        let this = this.as_ptr() as *mut V;
+        let k = k.as_ptr() as *const i32;
+        return (((*this).b) + ((*i).v)) + (*k);
     }
     pub unsafe fn constructor_1(this: *mut Self) {
         (&raw mut (*this).__vptr).write(VPtr::new(&V::__VTABLE_0));
         (&raw mut (*this).b).write(0_i32);
     }
     pub unsafe fn constructor_2(this: *mut Self, _a0: LvalueRef<Const<V>>) {
-        let _a0 = (_a0.as_ptr() as *const V);
+        let _a0 = _a0.as_ptr() as *const V;
         (&raw mut (*this).__vptr).write(VPtr::new(&V::__VTABLE_0));
         (&raw mut (*this).b).write((*_a0).b);
     }
     pub unsafe fn constructor_3(this: *mut Self, _a0: RvalueRef<V>) {
-        let _a0 = (_a0.as_ptr() as *mut V);
+        let _a0 = _a0.as_ptr() as *mut V;
         (&raw mut (*this).__vptr).write(VPtr::new(&V::__VTABLE_0));
         (&raw mut (*this).b).write((*_a0).b);
     }
@@ -290,7 +269,7 @@ impl W {
     const __VTABLE_0: V_VTable = V_VTable {
         __type: TypeInfo::of::<W>(c"1W"),
         __cast: |__this, __type| unsafe {
-            let __p = (derived_ptr!(__this, W, __base) as *mut W);
+            let __p = derived_ptr!(__this, W, __base) as *mut W;
             if __type == ::std::any::TypeId::of::<()>() {
                 return __p.cast();
             }
@@ -304,7 +283,7 @@ impl W {
         },
         f: |__this, __a0, __a1| unsafe {
             W::f(
-                LvalueRef::bind((derived_ptr!((__this.as_ptr() as *mut V), W, __base) as *mut W)),
+                LvalueRef::bind(derived_ptr!(__this.as_ptr() as *mut V, W, __base) as *mut W),
                 __a0,
                 __a1,
             )
@@ -316,7 +295,7 @@ impl W {
         __a1: LvalueRef<Const<i32>>,
     ) -> i32 {
         V::f_virtual(
-            LvalueRef::bind((base_ptr!((this.as_ptr() as *mut W), __base) as *mut V)),
+            LvalueRef::bind(base_ptr!(this.as_ptr() as *mut W, __base) as *mut V),
             __a0,
             __a1,
         )
@@ -324,22 +303,22 @@ impl W {
 }
 impl W {
     pub unsafe fn f(this: LvalueRef<Self>, i: ParameterObject<I>, k: LvalueRef<Const<i32>>) -> i32 {
-        let i = (i.as_ptr() as *mut I);
-        let this = (this.as_ptr() as *mut W);
-        let k = (k.as_ptr() as *const i32);
-        return (((*i).v) * (*k));
+        let i = i.as_ptr() as *mut I;
+        let this = this.as_ptr() as *mut W;
+        let k = k.as_ptr() as *const i32;
+        return ((*i).v) * (*k);
     }
     pub unsafe fn constructor_1(this: *mut Self) {
         V::constructor_1(&raw mut (*this).__base);
         (&raw mut (*this).__base.__vptr).write(VPtr::new(&W::__VTABLE_0));
     }
     pub unsafe fn constructor_2(this: *mut Self, _a0: LvalueRef<Const<W>>) {
-        let _a0 = (_a0.as_ptr() as *const W);
+        let _a0 = _a0.as_ptr() as *const W;
         V::constructor_2(&raw mut (*this).__base, LvalueRef::bind(&(*_a0).__base));
         (&raw mut (*this).__base.__vptr).write(VPtr::new(&W::__VTABLE_0));
     }
     pub unsafe fn constructor_3(this: *mut Self, _a0: RvalueRef<W>) {
-        let _a0 = (_a0.as_ptr() as *mut W);
+        let _a0 = _a0.as_ptr() as *mut W;
         V::constructor_3(&raw mut (*this).__base, RvalueRef::bind(&mut (*_a0).__base));
         (&raw mut (*this).__base.__vptr).write(VPtr::new(&W::__VTABLE_0));
     }
@@ -358,32 +337,32 @@ pub struct O {
 }
 impl O {
     pub unsafe fn operator_shl(this: LvalueRef<Self>, i: ParameterObject<I>) -> LvalueRef<O> {
-        let i = (i.as_ptr() as *mut I);
-        let this = (this.as_ptr() as *mut O);
+        let i = i.as_ptr() as *mut I;
+        let this = this.as_ptr() as *mut O;
         (*this).n += (*i).v;
         return LvalueRef::bind(&mut (*this));
     }
     pub unsafe fn operator_index(this: LvalueRef<Self>, i: ParameterObject<I>) -> i32 {
-        let i = (i.as_ptr() as *mut I);
-        let this = (this.as_ptr() as *mut O);
-        return (((*this).n) + ((*i).v));
+        let i = i.as_ptr() as *mut I;
+        let this = this.as_ptr() as *mut O;
+        return ((*this).n) + ((*i).v);
     }
     pub unsafe fn operator_call(
         this: LvalueRef<Self>,
         i: ParameterObject<I>,
         j: LvalueRef<Const<i32>>,
     ) -> i32 {
-        let i = (i.as_ptr() as *mut I);
-        let this = (this.as_ptr() as *mut O);
-        let j = (j.as_ptr() as *const i32);
-        return ((((*this).n) + ((*i).v)) + (*j));
+        let i = i.as_ptr() as *mut I;
+        let this = this.as_ptr() as *mut O;
+        let j = j.as_ptr() as *const i32;
+        return (((*this).n) + ((*i).v)) + (*j);
     }
     pub unsafe fn operator_add_assign(
         this: LvalueRef<Self>,
         i: ParameterObject<I>,
     ) -> LvalueRef<O> {
-        let i = (i.as_ptr() as *mut I);
-        let this = (this.as_ptr() as *mut O);
+        let i = i.as_ptr() as *mut I;
+        let this = this.as_ptr() as *mut O;
         (*this).n += (*i).v;
         return LvalueRef::bind(&mut (*this));
     }
@@ -415,24 +394,24 @@ impl Default for F {
     }
 }
 pub unsafe fn operator_shl_5(f: LvalueRef<F>, x: LvalueRef<Const<i32>>) -> LvalueRef<F> {
-    let f = (f.as_ptr() as *mut F);
-    let x = (x.as_ptr() as *const i32);
-    (*f).n += (*x);
+    let f = f.as_ptr() as *mut F;
+    let x = x.as_ptr() as *const i32;
+    (*f).n += *x;
     return LvalueRef::bind(f);
 }
 pub unsafe fn operator_shr_6(f: LvalueRef<F>, x: ParameterObject<I>) -> LvalueRef<F> {
-    let x = (x.as_ptr() as *mut I);
-    let f = (f.as_ptr() as *mut F);
+    let x = x.as_ptr() as *mut I;
+    let f = f.as_ptr() as *mut F;
     (*f).n += (*x).v;
     return LvalueRef::bind(f);
 }
 pub unsafe fn ro_7(o: LvalueRef<O>) -> LvalueRef<O> {
-    let o = (o.as_ptr() as *mut O);
+    let o = o.as_ptr() as *mut O;
     libc::printf(c"r ".as_ptr() as *const libc::c_char);
     return LvalueRef::bind(o);
 }
 pub unsafe fn rf_8(o: LvalueRef<F>) -> LvalueRef<F> {
-    let o = (o.as_ptr() as *mut F);
+    let o = o.as_ptr() as *mut F;
     libc::printf(c"r ".as_ptr() as *const libc::c_char);
     return LvalueRef::bind(o);
 }
@@ -452,25 +431,22 @@ impl Run {
         {
             temporary!(__tmp_10: I = ZeroInitialization::zero_init());
             temporary!(__tmp_11: i32 = ZeroInitialization::zero_init());
-            libc::printf(
-                c"%d\n".as_ptr() as *const libc::c_char,
-                ({
-                    let __object = &raw mut (*rv_4((&mut w.__base as *mut V)));
-                    temporary!(__tmp_10, I::constructor_1(&raw mut __tmp_10, a_3(3,)));
-                    temporary!(__tmp_11 = a_3(4,));
-                    V::f_virtual(
-                        LvalueRef::bind(__object),
-                        ParameterObject::bind(&mut __tmp_10),
-                        LvalueRef::bind(&mut __tmp_11),
-                    )
-                }),
-            )
+            libc::printf(c"%d\n".as_ptr() as *const libc::c_char, {
+                let __object = &raw mut (*rv_4(&mut w.__base as *mut V));
+                temporary!(__tmp_10, I::constructor_1(&raw mut __tmp_10, a_3(3,)));
+                temporary!(__tmp_11 = a_3(4,));
+                V::f_virtual(
+                    LvalueRef::bind(__object),
+                    ParameterObject::bind(&mut __tmp_10),
+                    LvalueRef::bind(&mut __tmp_11),
+                )
+            })
         };
         let mut o: O = <O>::default();
         {
             temporary!(__tmp_12: I = ZeroInitialization::zero_init());
             temporary!(__tmp_13: I = ZeroInitialization::zero_init());
-            ({
+            {
                 let __object = &raw mut (*(({
                     let __object = &raw mut (*((ro_7(LvalueRef::bind(&mut o))).as_ptr() as *mut O));
                     temporary!(__tmp_12, I::constructor_1(&raw mut __tmp_12, a_3(1,)));
@@ -485,42 +461,36 @@ impl Run {
                     LvalueRef::bind(__object),
                     ParameterObject::bind(&mut __tmp_13),
                 )
-            })
+            }
         };
         {
             temporary!(__tmp_14: I = ZeroInitialization::zero_init());
-            libc::printf(
-                c"%d\n".as_ptr() as *const libc::c_char,
-                ({
-                    let __object = &raw mut (*((ro_7(LvalueRef::bind(&mut o))).as_ptr() as *mut O));
-                    temporary!(__tmp_14, I::constructor_1(&raw mut __tmp_14, a_3(3,)));
-                    O::operator_index(
-                        LvalueRef::bind(__object),
-                        ParameterObject::bind(&mut __tmp_14),
-                    )
-                }),
-            )
+            libc::printf(c"%d\n".as_ptr() as *const libc::c_char, {
+                let __object = &raw mut (*((ro_7(LvalueRef::bind(&mut o))).as_ptr() as *mut O));
+                temporary!(__tmp_14, I::constructor_1(&raw mut __tmp_14, a_3(3,)));
+                O::operator_index(
+                    LvalueRef::bind(__object),
+                    ParameterObject::bind(&mut __tmp_14),
+                )
+            })
         };
         {
             temporary!(__tmp_15: I = ZeroInitialization::zero_init());
             temporary!(__tmp_16: i32 = ZeroInitialization::zero_init());
-            libc::printf(
-                c"%d\n".as_ptr() as *const libc::c_char,
-                ({
-                    let __object = &raw mut (*((ro_7(LvalueRef::bind(&mut o))).as_ptr() as *mut O));
-                    temporary!(__tmp_15, I::constructor_1(&raw mut __tmp_15, a_3(4,)));
-                    temporary!(__tmp_16 = a_3(5,));
-                    O::operator_call(
-                        LvalueRef::bind(__object),
-                        ParameterObject::bind(&mut __tmp_15),
-                        LvalueRef::bind(&mut __tmp_16),
-                    )
-                }),
-            )
+            libc::printf(c"%d\n".as_ptr() as *const libc::c_char, {
+                let __object = &raw mut (*((ro_7(LvalueRef::bind(&mut o))).as_ptr() as *mut O));
+                temporary!(__tmp_15, I::constructor_1(&raw mut __tmp_15, a_3(4,)));
+                temporary!(__tmp_16 = a_3(5,));
+                O::operator_call(
+                    LvalueRef::bind(__object),
+                    ParameterObject::bind(&mut __tmp_15),
+                    LvalueRef::bind(&mut __tmp_16),
+                )
+            })
         };
         {
             temporary!(__tmp_17: I = ZeroInitialization::zero_init());
-            ({
+            {
                 temporary!(__tmp_17, I::constructor_1(&raw mut __tmp_17, a_3(6,)));
                 O::operator_add_assign(
                     LvalueRef::bind(
@@ -528,39 +498,39 @@ impl Run {
                     ),
                     ParameterObject::bind(&mut __tmp_17),
                 )
-            })
+            }
         };
-        libc::printf(c"%d\n".as_ptr() as *const libc::c_char, (o.n));
+        libc::printf(c"%d\n".as_ptr() as *const libc::c_char, o.n);
         let mut f: F = <F>::default();
         {
             temporary!(__tmp_18: i32 = ZeroInitialization::zero_init());
             temporary!(__tmp_19: i32 = ZeroInitialization::zero_init());
-            ({
+            {
                 let _f: *mut F = &mut (*(({
-                    let _f: *mut F = ((rf_8(LvalueRef::bind(&mut f))).as_ptr() as *mut F);
+                    let _f: *mut F = (rf_8(LvalueRef::bind(&mut f))).as_ptr() as *mut F;
                     temporary!(__tmp_18 = a_3(1,));
                     operator_shl_5(LvalueRef::bind(_f), LvalueRef::bind(&mut __tmp_18))
                 })
                 .as_ptr() as *mut F));
                 temporary!(__tmp_19 = a_3(2,));
                 operator_shl_5(LvalueRef::bind(_f), LvalueRef::bind(&mut __tmp_19))
-            })
+            }
         };
         {
             temporary!(__tmp_20: I = ZeroInitialization::zero_init());
             temporary!(__tmp_21: I = ZeroInitialization::zero_init());
-            ({
+            {
                 let _f: *mut F = &mut (*(({
-                    let _f: *mut F = ((rf_8(LvalueRef::bind(&mut f))).as_ptr() as *mut F);
+                    let _f: *mut F = (rf_8(LvalueRef::bind(&mut f))).as_ptr() as *mut F;
                     temporary!(__tmp_20, I::constructor_1(&raw mut __tmp_20, a_3(3,)));
                     operator_shr_6(LvalueRef::bind(_f), ParameterObject::bind(&mut __tmp_20))
                 })
                 .as_ptr() as *mut F));
                 temporary!(__tmp_21, I::constructor_1(&raw mut __tmp_21, a_3(4,)));
                 operator_shr_6(LvalueRef::bind(_f), ParameterObject::bind(&mut __tmp_21))
-            })
+            }
         };
-        libc::printf(c"%d\n".as_ptr() as *const libc::c_char, (f.n));
+        libc::printf(c"%d\n".as_ptr() as *const libc::c_char, f.n);
     }
 }
 pub static mut run_9: std::cell::LazyCell<Run> = std::cell::LazyCell::new(|| unsafe {

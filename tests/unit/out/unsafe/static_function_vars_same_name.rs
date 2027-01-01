@@ -8,11 +8,11 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 pub unsafe fn a_0() -> i32 {
-    return (*std::cell::LazyCell::force_mut(&mut *&raw mut i_1));
+    return *std::cell::LazyCell::force_mut(&mut *&raw mut i_1);
 }
 static mut i_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 1 });
 pub unsafe fn b_2() -> i32 {
-    return (*std::cell::LazyCell::force_mut(&mut *&raw mut i_3));
+    return *std::cell::LazyCell::force_mut(&mut *&raw mut i_3);
 }
 static mut i_3: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 2 });
 pub fn main() {
@@ -22,8 +22,8 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    assert!(((a_0()) == (1)));
-    assert!(((b_2()) == (2)));
+    assert!((a_0()) == (1));
+    assert!((b_2()) == (2));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

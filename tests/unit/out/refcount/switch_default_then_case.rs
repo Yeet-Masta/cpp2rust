@@ -31,10 +31,10 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    assert!((({ default_then_case_0(1,) }) == 1));
-    assert!((({ default_then_case_0(2,) }) == 77));
-    assert!((({ default_then_case_0(3,) }) == 3));
-    assert!((({ default_then_case_0(99,) }) == 77));
+    assert!(({ default_then_case_0(1,) }) == 1);
+    assert!(({ default_then_case_0(2,) }) == 77);
+    assert!(({ default_then_case_0(3,) }) == 3);
+    assert!(({ default_then_case_0(99,) }) == 77);
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

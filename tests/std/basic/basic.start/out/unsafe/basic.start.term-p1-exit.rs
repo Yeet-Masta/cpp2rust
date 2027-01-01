@@ -19,16 +19,13 @@ pub struct Tracker {
 impl Tracker {
     pub unsafe fn constructor_1(this: *mut Self, mut tag: i32) {
         (&raw mut (*this).tag).write(tag);
-        libc::printf(c"construct %d\n".as_ptr() as *const libc::c_char, (tag));
+        libc::printf(c"construct %d\n".as_ptr() as *const libc::c_char, tag);
     }
 }
 impl Destructible for Tracker {
     unsafe fn destroy(this: LvalueRef<Self>) {
-        let this = (this.as_ptr() as *mut Tracker);
-        libc::printf(
-            c"destroy %d\n".as_ptr() as *const libc::c_char,
-            ((*this).tag),
-        );
+        let this = this.as_ptr() as *mut Tracker;
+        libc::printf(c"destroy %d\n".as_ptr() as *const libc::c_char, (*this).tag);
     }
 }
 pub static mut global_0: std::cell::LazyCell<Tracker> = std::cell::LazyCell::new(|| unsafe {
@@ -50,10 +47,10 @@ pub unsafe fn exit_from_nested_call_1() {
     std::cell::LazyCell::force(&*&raw const local_static_2);
     libc::printf(
         c"local static %d\n".as_ptr() as *const libc::c_char,
-        ((*std::cell::LazyCell::force_mut(&mut *&raw mut local_static_2)).tag),
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut local_static_2)).tag,
     );
     object!(automatic, Tracker::constructor_1(3));
-    libcc2rs::cpp2rust_exit((0));
+    libcc2rs::cpp2rust_exit(0);
 }
 static mut local_static_2: std::cell::LazyCell<Tracker> = std::cell::LazyCell::new(|| unsafe {
     {

@@ -75,15 +75,15 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     object!(s, S::constructor_1());
-    assert!(({ (*s.borrow()).a } == 1));
-    assert!((({ (*s.borrow()).b } as i32) == 2));
-    assert!(({ (*s.borrow()).c.x } == 3));
-    assert!(({ (*s.borrow()).c.y } == 4));
-    assert!(({ (*s.borrow()).d.x } == 3));
-    assert!(({ (*s.borrow()).d.y } == 4));
+    assert!({ (*s.borrow()).a } == 1);
+    assert!(({ (*s.borrow()).b } as i32) == 2);
+    assert!({ (*s.borrow()).c.x } == 3);
+    assert!({ (*s.borrow()).c.y } == 4);
+    assert!({ (*s.borrow()).d.x } == 3);
+    assert!({ (*s.borrow()).d.y } == 4);
     object!(boxed, Boxed_int_::constructor_1(5, 9));
-    assert!(({ (*boxed.borrow()).v } == 5));
-    assert!(({ (*boxed.borrow()).tag } == 9));
+    assert!({ (*boxed.borrow()).v } == 5);
+    assert!({ (*boxed.borrow()).tag } == 9);
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

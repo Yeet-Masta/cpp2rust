@@ -23,13 +23,13 @@ pub unsafe fn test_0() {
     ) as isize);
     let mut bytes: [u8; 8] = [0_u8; 8];
     {
-        let mut __tmp_0 = { (bytes.as_mut_ptr() as *mut ::libc::c_void) };
-        let mut __tmp_1 = { ((&mut pm as *mut DataMemberPointer) as *const ::libc::c_void) };
+        let mut __tmp_0 = { bytes.as_mut_ptr() as *mut ::libc::c_void };
+        let mut __tmp_1 = { (&mut pm as *mut DataMemberPointer) as *const ::libc::c_void };
         if (::std::mem::size_of::<DataMemberPointer>()) != 0 {
             ::std::ptr::copy_nonoverlapping(
-                (__tmp_1),
-                (__tmp_0),
-                (::std::mem::size_of::<DataMemberPointer>()),
+                __tmp_1,
+                __tmp_0,
+                ::std::mem::size_of::<DataMemberPointer>(),
             )
         }
         (__tmp_0)
@@ -39,23 +39,22 @@ pub unsafe fn test_0() {
         first
     ) as isize);
     {
-        let mut __tmp_2 = { ((&mut pm as *mut DataMemberPointer) as *mut ::libc::c_void) };
-        let mut __tmp_3 = { (bytes.as_mut_ptr() as *const ::libc::c_void) };
+        let mut __tmp_2 = { (&mut pm as *mut DataMemberPointer) as *mut ::libc::c_void };
+        let mut __tmp_3 = { bytes.as_mut_ptr() as *const ::libc::c_void };
         if (::std::mem::size_of::<DataMemberPointer>()) != 0 {
             ::std::ptr::copy_nonoverlapping(
-                (__tmp_3),
-                (__tmp_2),
-                (::std::mem::size_of::<DataMemberPointer>()),
+                __tmp_3,
+                __tmp_2,
+                ::std::mem::size_of::<DataMemberPointer>(),
             )
         }
         (__tmp_2)
     };
     assert!(
-        ((pm)
-            == (DataMemberPointer::from_offset(::std::mem::offset_of!(
-                p2_pointer_to_data_member_bytes_round_trip_HasTwoInts,
-                second
-            ) as isize)))
+        (pm) == (DataMemberPointer::from_offset(::std::mem::offset_of!(
+            p2_pointer_to_data_member_bytes_round_trip_HasTwoInts,
+            second
+        ) as isize))
     );
     let mut obj: p2_pointer_to_data_member_bytes_round_trip_HasTwoInts =
         p2_pointer_to_data_member_bytes_round_trip_HasTwoInts {
@@ -63,20 +62,20 @@ pub unsafe fn test_0() {
             second: 4,
         };
     assert!(
-        ((*(&mut obj as *mut p2_pointer_to_data_member_bytes_round_trip_HasTwoInts)
+        (*(&mut obj as *mut p2_pointer_to_data_member_bytes_round_trip_HasTwoInts)
             .wrapping_byte_offset((pm).offset())
             .cast::<i32>())
-            == (4))
+            == (4)
     );
     let mut null_pm: DataMemberPointer = DataMemberPointer::null();
     {
-        let mut __tmp_4 = { (bytes.as_mut_ptr() as *mut ::libc::c_void) };
-        let mut __tmp_5 = { ((&mut null_pm as *mut DataMemberPointer) as *const ::libc::c_void) };
+        let mut __tmp_4 = { bytes.as_mut_ptr() as *mut ::libc::c_void };
+        let mut __tmp_5 = { (&mut null_pm as *mut DataMemberPointer) as *const ::libc::c_void };
         if (::std::mem::size_of::<DataMemberPointer>()) != 0 {
             ::std::ptr::copy_nonoverlapping(
-                (__tmp_5),
-                (__tmp_4),
-                (::std::mem::size_of::<DataMemberPointer>()),
+                __tmp_5,
+                __tmp_4,
+                ::std::mem::size_of::<DataMemberPointer>(),
             )
         }
         (__tmp_4)
@@ -86,18 +85,18 @@ pub unsafe fn test_0() {
         first
     ) as isize);
     {
-        let mut __tmp_6 = { ((&mut null_pm as *mut DataMemberPointer) as *mut ::libc::c_void) };
-        let mut __tmp_7 = { (bytes.as_mut_ptr() as *const ::libc::c_void) };
+        let mut __tmp_6 = { (&mut null_pm as *mut DataMemberPointer) as *mut ::libc::c_void };
+        let mut __tmp_7 = { bytes.as_mut_ptr() as *const ::libc::c_void };
         if (::std::mem::size_of::<DataMemberPointer>()) != 0 {
             ::std::ptr::copy_nonoverlapping(
-                (__tmp_7),
-                (__tmp_6),
-                (::std::mem::size_of::<DataMemberPointer>()),
+                __tmp_7,
+                __tmp_6,
+                ::std::mem::size_of::<DataMemberPointer>(),
             )
         }
         (__tmp_6)
     };
-    assert!(((null_pm).is_null()));
+    assert!((null_pm).is_null());
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -119,45 +118,44 @@ pub unsafe fn test_1() {
             first
         ) as isize);
     {
-        let mut __tmp_8 = { ((&mut destination as *mut DataMemberPointer) as *mut ::libc::c_void) };
-        let mut __tmp_9 = { ((&mut source as *mut DataMemberPointer) as *const ::libc::c_void) };
+        let mut __tmp_8 = { (&mut destination as *mut DataMemberPointer) as *mut ::libc::c_void };
+        let mut __tmp_9 = { (&mut source as *mut DataMemberPointer) as *const ::libc::c_void };
         if (::std::mem::size_of::<DataMemberPointer>()) != 0 {
             ::std::ptr::copy_nonoverlapping(
-                (__tmp_9),
-                (__tmp_8),
-                (::std::mem::size_of::<DataMemberPointer>()),
+                __tmp_9,
+                __tmp_8,
+                ::std::mem::size_of::<DataMemberPointer>(),
             )
         }
         (__tmp_8)
     };
-    assert!(((destination) == (source)));
+    assert!((destination) == (source));
     let mut obj: p3_pointer_to_data_member_bytes_copied_to_other_object_HasTwoInts =
         p3_pointer_to_data_member_bytes_copied_to_other_object_HasTwoInts {
             first: 3,
             second: 4,
         };
     assert!(
-        ((*(&mut obj as *mut p3_pointer_to_data_member_bytes_copied_to_other_object_HasTwoInts)
+        (*(&mut obj as *mut p3_pointer_to_data_member_bytes_copied_to_other_object_HasTwoInts)
             .wrapping_byte_offset((destination).offset())
             .cast::<i32>())
-            == (4))
+            == (4)
     );
     let mut null_source: DataMemberPointer = DataMemberPointer::null();
     {
-        let mut __tmp_10 =
-            { ((&mut destination as *mut DataMemberPointer) as *mut ::libc::c_void) };
+        let mut __tmp_10 = { (&mut destination as *mut DataMemberPointer) as *mut ::libc::c_void };
         let mut __tmp_11 =
-            { ((&mut null_source as *mut DataMemberPointer) as *const ::libc::c_void) };
+            { (&mut null_source as *mut DataMemberPointer) as *const ::libc::c_void };
         if (::std::mem::size_of::<DataMemberPointer>()) != 0 {
             ::std::ptr::copy_nonoverlapping(
-                (__tmp_11),
-                (__tmp_10),
-                (::std::mem::size_of::<DataMemberPointer>()),
+                __tmp_11,
+                __tmp_10,
+                ::std::mem::size_of::<DataMemberPointer>(),
             )
         }
         (__tmp_10)
     };
-    assert!(((destination).is_null()));
+    assert!((destination).is_null());
 }
 pub fn main() {
     unsafe {

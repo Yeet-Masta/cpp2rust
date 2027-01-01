@@ -207,23 +207,22 @@ impl std_type_info {
     pub fn before(this: LvalueRef<Const<Self>>, other: LvalueRef<Const<std_type_info>>) -> bool {
         let this = this.const_cast();
         let other = other.const_cast();
-        return (({
+        return ({
             std_type_info::__compare(
                 LvalueRef::bind(this.clone()),
                 LvalueRef::bind((other).clone()),
             )
-        }) < 0);
+        }) < 0;
     }
     pub fn hash_code(this: LvalueRef<Const<Self>>) -> usize {
         let this = this.const_cast();
-        let mut hash: usize = (14695981039346656037_u64 as usize);
+        let mut hash: usize = 14695981039346656037_u64 as usize;
         {
             let mut c: Ptr<i8> = field!(this, name_).cloned();
-            'loop_: while (((c.read()) as i32) != 0) {
+            'loop_: while ((c.read()) as i32) != 0 {
                 'for_body: {
-                    hash = ((({ hash } ^ { (((c.read()) as u8) as usize) }) as u64)
-                        .wrapping_mul((1099511628211_u64 as u64))
-                        as usize);
+                    hash = (({ hash } ^ { ((c.read()) as u8) as usize }) as u64)
+                        .wrapping_mul(1099511628211_u64 as u64) as usize;
                 }
                 c.prefix_inc();
             }
@@ -236,25 +235,24 @@ impl std_type_info {
     ) -> bool {
         let this = this.const_cast();
         let other = other.const_cast();
-        return (({
+        return ({
             std_type_info::__compare(
                 LvalueRef::bind(this.clone()),
                 LvalueRef::bind((other).clone()),
             )
-        }) == 0);
+        }) == 0;
     }
     fn __compare(this: LvalueRef<Const<Self>>, other: LvalueRef<Const<std_type_info>>) -> i32 {
         let this = this.const_cast();
         let other = other.const_cast();
         let mut a: Ptr<i8> = field!(this, name_).cloned();
         let mut b: Ptr<i8> = field!(other, name_).cloned();
-        'loop_: while (((a.read()) as i32) != 0)
-            && ({ ((a.read()) as i32) } == { ((b.read()) as i32) })
+        'loop_: while (((a.read()) as i32) != 0) && ({ (a.read()) as i32 } == { (b.read()) as i32 })
         {
             a.prefix_inc();
             b.prefix_inc();
         }
-        return ({ (((a.read()) as u8) as i32) } - { (((b.read()) as u8) as i32) });
+        return { ((a.read()) as u8) as i32 } - { ((b.read()) as u8) as i32 };
     }
 }
 #[derive(TypeTraits)]
@@ -269,7 +267,7 @@ impl std_default_delete_Pool_Noisy__Slotarrarr_ {
         mut p: Ptr<Pool_Noisy__Slot>,
     ) {
         let this = this.const_cast();
-        const _: () = assert!((40usize > 0_usize), "sizeof(T) > 0");;
+        const _: () = assert!(40usize > 0_usize, "sizeof(T) > 0");;
         {
             let __p = (p).clone();
             if !__p.is_null() {
@@ -368,7 +366,7 @@ impl std_unique_ptr_Pool_Noisy__Slotarrarr__std_default_delete_Pool_Noisy__Slota
         >,
     ) {
         let other = other.as_pointer();
-        std___unique_ptr_data_Pool_Noisy__Slot_ptr__std_default_delete_Pool_Noisy__Slotarrarr___true_::constructor_4_1(field_ptr!(this, data_), ( { std_unique_ptr_Pool_Noisy__Slotarrarr__std_default_delete_Pool_Noisy__Slotarrarr__::release ( LvalueRef::bind((other ).clone()) , ) } ) , LvalueRef::bind(field_ptr!(other , data_) ), TrueType ) ;
+        std___unique_ptr_data_Pool_Noisy__Slot_ptr__std_default_delete_Pool_Noisy__Slotarrarr___true_::constructor_4_1(field_ptr!(this, data_),   { std_unique_ptr_Pool_Noisy__Slotarrarr__std_default_delete_Pool_Noisy__Slotarrarr__::release ( LvalueRef::bind((other ).clone()) , ) }   , LvalueRef::bind(field_ptr!(other , data_) ), TrueType ) ;
     }
     pub fn operator_index(
         this: LvalueRef<Const<Self>>,
@@ -394,9 +392,9 @@ impl Destructible
     fn destroy(this: LvalueRef<Self>) {
         let this = this.as_pointer();
         if !((field!(field!(this, data_), pointer_).cloned()).is_null()) {
-            ({
+            {
                 std___unique_ptr_data_Pool_Noisy__Slot_ptr__std_default_delete_Pool_Noisy__Slotarrarr___true_::__destroy ( LvalueRef::bind(field_ptr!(this , data_) ) , field!(field!(this , data_), pointer_).cloned() , )
-            });
+            };
         }
         field!(field!(this, data_), pointer_).write(Ptr::<Pool_Noisy__Slot>::null());
     }
@@ -435,12 +433,12 @@ impl Destructible for std_unique_ptr_Noisy__Pool_Noisy__Del_ {
     fn destroy(this: LvalueRef<Self>) {
         let this = this.as_pointer();
         if !((field!(field!(this, data_), pointer_).cloned()).is_null()) {
-            ({
+            {
                 std___unique_ptr_data_Noisy_ptr__Pool_Noisy__Del__false_::__destroy(
                     LvalueRef::bind(field_ptr!(this, data_)),
                     field!(field!(this, data_), pointer_).cloned(),
                 )
-            });
+            };
         }
         field!(field!(this, data_), pointer_).write(Ptr::<Noisy>::null());
     }
@@ -504,19 +502,19 @@ impl Arena {
     fn raw_(this: LvalueRef<Self>, mut n: usize, mut al: usize) -> AnyPtr {
         let this = this.as_pointer();
         if !(field!(this, h_).cloned()).is_null() {
-            let mut o: usize = ({
-                (((field!(field!(this, h_).cloned(), used).read()).wrapping_add(al))
-                    .wrapping_sub(1_usize))
-            } & { !((al).wrapping_sub(1_usize)) });
-            if ({ (o).wrapping_add(n) } <= { field!(field!(this, h_).cloned(), cap).read() }) {
+            let mut o: usize = {
+                ((field!(field!(this, h_).cloned(), used).read()).wrapping_add(al))
+                    .wrapping_sub(1_usize)
+            } & { !((al).wrapping_sub(1_usize)) };
+            if { (o).wrapping_add(n) } <= { field!(field!(this, h_).cloned(), cap).read() } {
                 field!(field!(this, h_).cloned(), used).write((o).wrapping_add(n));
                 return (array_field_ptr!(field!(this, h_).cloned(), data).offset((o) as isize))
                     .to_any();
             }
         }
-        let mut cap: usize = ((libcc2rs::max(((n).wrapping_add(al) as u64), (256_u64))) as usize);
+        let mut cap: usize = (libcc2rs::max((n).wrapping_add(al) as u64, 256_u64)) as usize;
         let mut b: Ptr<Arena_Block> =
-            libcc2rs::c_malloc(((48usize as u64).wrapping_add((cap as u64)) as usize))
+            libcc2rs::c_malloc((48usize as u64).wrapping_add(cap as u64) as usize)
                 .reinterpret_cast::<Arena_Block>();
         if !(!(b).is_null()) {
             ::libcc2rs::throw(
@@ -538,7 +536,7 @@ impl Arena {
         field!(b, used).write(0_usize);
         field!(b, cap).write(cap);
         field!(this, h_).write((b).clone());
-        return ({ Arena::raw_(LvalueRef::bind(this.clone()), n, al) });
+        return { Arena::raw_(LvalueRef::bind(this.clone()), n, al) };
     }
     pub fn constructor_1(this: Ptr<Self>) {
         this.write(<Self as Default>::default());
@@ -557,7 +555,7 @@ impl Arena {
                 temporary!(__tmp_0: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                 Noisy::constructor_1(
                     __p.clone(),
-                    (a_0.read()),
+                    a_0.read(),
                     ParameterObject::bind(temporary!(
                         __tmp_0 = Rc::new(RefCell::new({
                             let mut __bytes = (a_1).to_c_bytes();
@@ -575,11 +573,11 @@ impl Arena {
                     .reinterpret_cast::<Arena_Fin>();
                 (__p.clone()).write(Arena_Fin {
                     f: FnPtr::<fn(AnyPtr)>::new(|mut q: AnyPtr| {
-                        ({
+                        {
                             <Noisy as Destructible>::destroy(LvalueRef::bind(
                                 q.reinterpret_cast::<Noisy>(),
                             ))
-                        });
+                        };
                     }),
                     p: (p).to_any(),
                     next: field!(this, fin_).cloned(),
@@ -616,7 +614,7 @@ impl Arena {
                 )
             })
             .reinterpret_cast::<f64>();
-            (__p.clone()).write((a.read()));
+            (__p.clone()).write(a.read());
             __p
         };
         {}
@@ -628,23 +626,23 @@ impl Destructible for Arena {
         let this = this.as_pointer();
         'loop_: while !(field!(this, fin_).cloned()).is_null() {
             'for_body: {
-                ({
+                {
                     field!(field!(this, fin_).cloned(), f)
                         .cloned()
                         .call(field!(field!(this, fin_).cloned(), p).cloned())
-                });
+                };
             }
             field!(this, fin_).write(field!(field!(this, fin_).cloned(), next).cloned());
         }
         'loop_: while !(field!(this, h_).cloned()).is_null() {
             libcc2rs::c_free(
-                (({
+                ({
                     exchange_1(
                         LvalueRef::bind(field_ptr!(this, h_)),
                         LvalueRef::bind(field_ptr!(field!(this, h_).cloned(), next)),
                     )
                 })
-                .to_any()),
+                .to_any(),
             );
         }
     }
@@ -685,21 +683,21 @@ impl Destructible for Noisy {
             {
                 {
                     {
-                        libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(('~' as i8)));
+                        libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put('~' as i8));
                     };
                     {
                         let mut __tmp_1 = { field!(this, id).read() };
-                        libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((__tmp_1)));
+                        libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(__tmp_1));
                     }
                 };
                 {
                     libcc2rs::cout().with_mut(|__v: &mut Stream| {
-                        __v.put_str(&string_bytes((&(*this.upgrade().deref()).s)))
+                        __v.put_str(&string_bytes(&(*this.upgrade().deref()).s))
                     });
                 }
             };
             {
-                libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((' ' as i8)));
+                libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(' ' as i8));
             }
         };
         Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, s)));
@@ -754,7 +752,9 @@ pub struct Pool_Noisy__Del {
 impl Pool_Noisy__Del {
     pub fn operator_call(this: LvalueRef<Const<Self>>, mut t: Ptr<Noisy>) {
         let this = this.const_cast();
-        ({ <Noisy as Destructible>::destroy(LvalueRef::bind((t).clone())) });
+        {
+            <Noisy as Destructible>::destroy(LvalueRef::bind((t).clone()))
+        };
         let mut s: Ptr<Pool_Noisy__Slot> = t.reinterpret_cast::<Pool_Noisy__Slot>();
         Pool_Noisy__Slot::next(s.clone()).write(field!(field!(this, p).cloned(), free_).cloned());
         field!(field!(this, p).cloned(), free_).write((s).clone());
@@ -783,13 +783,13 @@ impl Pool_Noisy_ {
     pub fn constructor_3(this: Ptr<Self>, _a0: RvalueRef<Pool_Noisy_>) {
         let _a0 = _a0.as_pointer();
         CxxVector::construct(
-            (field_ptr!(this, chunks_)),
+            field_ptr!(this, chunks_),
             ((field_ptr!(_a0, chunks_)).bind_rvalue(),),
         );
         field!(this, free_).write({ (*_a0.upgrade().deref()).free_.clone() });
     }
     pub fn constructor_1(this: Ptr<Self>) {
-        CxxVector::construct((field_ptr!(this, chunks_)), ());
+        CxxVector::construct(field_ptr!(this, chunks_), ());
         field!(this, free_).write(Ptr::<Pool_Noisy__Slot>::null());
     }
     pub fn get_1_int_const_char__ref_arr2arr(
@@ -805,15 +805,15 @@ impl Pool_Noisy_ {
                 temporary!(__tmp_2: Value<std_unique_ptr_Pool_Noisy__Slotarrarr__std_default_delete_Pool_Noisy__Slotarrarr__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                 CxxVector::push_back(
                     (field_ptr!(this, chunks_)).bind_lvalue(),
-                    (temporary!(__tmp_2, ({ make_unique_0(__tmp_2.as_pointer(), 4_usize,) })))
+                    (temporary!(__tmp_2, { make_unique_0(__tmp_2.as_pointer(), 4_usize,) }))
                         .bind_rvalue(),
                 )
             };
             {
                 let mut i: i32 = 0;
-                'loop_: while (i < 4) {
+                'loop_: while i < 4 {
                     'for_body: {
-                        let s : Ptr< Pool_Noisy__Slot > = (( { std_unique_ptr_Pool_Noisy__Slotarrarr__std_default_delete_Pool_Noisy__Slotarrarr__ :: operator_index ( LvalueRef::bind(({ ((*this .upgrade().deref()) . chunks_ ).back() }) ) , ( i as usize ) , ) } ) ).as_pointer() ;
+                        let s : Ptr< Pool_Noisy__Slot > = (  { std_unique_ptr_Pool_Noisy__Slotarrarr__std_default_delete_Pool_Noisy__Slotarrarr__ :: operator_index ( LvalueRef::bind( { ((*this .upgrade().deref()) . chunks_ ).back() }  ) ,   i as usize   , ) }   ).as_pointer() ;
                         Pool_Noisy__Slot::next(s.clone()).write(field!(this, free_).cloned());
                         field!(this, free_).write((s).clone());
                     }
@@ -822,7 +822,7 @@ impl Pool_Noisy_ {
             }
         }
         let mut s: Ptr<Pool_Noisy__Slot> = field!(this, free_).cloned();
-        field!(this, free_).write((Pool_Noisy__Slot::next(s.clone()).read()));
+        field!(this, free_).write(Pool_Noisy__Slot::next(s.clone()).read());
         {
             temporary!(__tmp_4: Value<Pool_Noisy__Del > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             std_unique_ptr_Noisy__Pool_Noisy__Del_::constructor_5_1(
@@ -834,7 +834,7 @@ impl Pool_Noisy_ {
                         temporary!(__tmp_3: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                         Noisy::constructor_1(
                             __p.clone(),
-                            (a_0.read()),
+                            a_0.read(),
                             ParameterObject::bind(temporary!(
                                 __tmp_3 = Rc::new(RefCell::new({
                                     let mut __bytes = (a_1).to_c_bytes();
@@ -863,7 +863,7 @@ impl Any {
             let __rhs = ({
                 let __p =
                     ((array_field_ptr!(this, buf_)).to_any()).reinterpret_cast::<Any_Model_int_>();
-                Any_Model_int_::constructor_1(__p.clone(), (v.read()));
+                Any_Model_int_::constructor_1(__p.clone(), v.read());
                 __p
             })
             .map_non_null(|__p| field_ptr!(__p, __base));
@@ -1047,7 +1047,7 @@ impl Any_Model_int_ {
     }
     pub fn clone(this: LvalueRef<Const<Self>>, mut b: AnyPtr) -> Ptr<Any_Base> {
         let this = this.const_cast();
-        return (if (16usize <= 32_usize) {
+        return (if 16usize <= 32_usize {
             {
                 let __p = (b).reinterpret_cast::<Any_Model_int_>();
                 Any_Model_int_::constructor_1(__p.clone(), field!(this, v).read());
@@ -1193,8 +1193,8 @@ impl Any_Model_std_basic_string_char__std_char_traits_char___std_allocator_char_
     }
     pub fn clone(this: LvalueRef<Const<Self>>, mut b: AnyPtr) -> Ptr<Any_Base> {
         let this = this.const_cast();
-        return (if ( 40usize <= 32_usize ) { { let __p = (b ).reinterpret_cast::<Any_Model_std_basic_string_char__std_char_traits_char___std_allocator_char___ >(); { temporary!(__tmp_6: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));Any_Model_std_basic_string_char__std_char_traits_char___std_allocator_char___::constructor_1(__p.clone(), ParameterObject::bind(temporary!(__tmp_6 = Rc::new(RefCell::new((((*this .upgrade().deref()) . v ) ).clone())))) ) } ;
-__p } } else { { let __p = Ptr::alloc(<Any_Model_std_basic_string_char__std_char_traits_char___std_allocator_char___  as ZeroInitialization>::zero_init()); { temporary!(__tmp_7: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));Any_Model_std_basic_string_char__std_char_traits_char___std_allocator_char___::constructor_1(__p.clone(), ParameterObject::bind(temporary!(__tmp_7 = Rc::new(RefCell::new((((*this .upgrade().deref()) . v ) ).clone())))) ) } ;
+        return (if   40usize <= 32_usize   { { let __p = (b ).reinterpret_cast::<Any_Model_std_basic_string_char__std_char_traits_char___std_allocator_char___ >(); { temporary!(__tmp_6: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));Any_Model_std_basic_string_char__std_char_traits_char___std_allocator_char___::constructor_1(__p.clone(), ParameterObject::bind(temporary!(__tmp_6 = Rc::new(RefCell::new(( (*this .upgrade().deref()) . v   ).clone())))) ) } ;
+__p } } else { { let __p = Ptr::alloc(<Any_Model_std_basic_string_char__std_char_traits_char___std_allocator_char___  as ZeroInitialization>::zero_init()); { temporary!(__tmp_7: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));Any_Model_std_basic_string_char__std_char_traits_char___std_allocator_char___::constructor_1(__p.clone(), ParameterObject::bind(temporary!(__tmp_7 = Rc::new(RefCell::new(( (*this .upgrade().deref()) . v   ).clone())))) ) } ;
 __p } } ).map_non_null(|__p| field_ptr!(__p, __base)) ;
     }
     pub fn type_(this: LvalueRef<Const<Self>>) -> LvalueRef<Const<std_type_info>> {
@@ -1253,16 +1253,16 @@ pub struct Any {
 impl Any {
     fn local(this: LvalueRef<Const<Self>>) -> bool {
         let this = this.const_cast();
-        return ({ field!(this, p_).cloned().reinterpret_cast::<u8>() } == {
+        return { field!(this, p_).cloned().reinterpret_cast::<u8>() } == {
             array_field_ptr!(this, buf_)
-        });
+        };
     }
     fn reset(this: LvalueRef<Self>) {
         let this = this.as_pointer();
         if !(!(field!(this, p_).cloned()).is_null()) {
             return;
         }
-        if ({ Any::local(LvalueRef::bind(this.clone())) }) {
+        if { Any::local(LvalueRef::bind(this.clone())) } {
         } else {
             {
                 let __p = field!(this, p_).cloned();
@@ -1282,12 +1282,12 @@ impl Any {
         let o = o.const_cast();
         field!(this, buf_).write((0..32).map(|_| Default::default()).collect::<Box<[u8]>>());
         field!(this, p_).write(if !(field!(o, p_).cloned()).is_null() {
-            ({
+            {
                 Any_Base::clone_virtual(
                     LvalueRef::bind(field!(o, p_).cloned()),
                     (array_field_ptr!(this, buf_)).to_any(),
                 )
-            })
+            }
         } else {
             Ptr::<Any_Base>::null()
         });
@@ -1311,7 +1311,7 @@ impl Any {
                     ),
                 )
             }) {
-            ( field_ref!((field!(this , p_).cloned() ).map_non_null(|__p| __p.derived_ptr::<Any_Model_std_basic_string_char__std_char_traits_char___std_allocator_char___>(offset_of_field!(Any_Model_std_basic_string_char__std_char_traits_char___std_allocator_char___, __base))) , v).as_pointer() )
+            field_ref!((field!(this , p_).cloned() ).map_non_null(|__p| __p.derived_ptr::<Any_Model_std_basic_string_char__std_char_traits_char___std_allocator_char___>(offset_of_field!(Any_Model_std_basic_string_char__std_char_traits_char___std_allocator_char___, __base))) , v).as_pointer()
         } else {
             Ptr::<Vec<i8>>::null()
         };
@@ -1330,11 +1330,11 @@ impl Any {
                     ),
                 )
             }) {
-            (field_ptr!(
+            field_ptr!(
                 (field!(this, p_).cloned()).map_non_null(|__p| __p
                     .derived_ptr::<Any_Model_int_>(offset_of_field!(Any_Model_int_, __base))),
                 v
-            ))
+            )
         } else {
             Ptr::<i32>::null()
         };
@@ -1344,15 +1344,17 @@ impl CopyAssignable for Any {
     fn copy_assign(this: LvalueRef<Self>, o: LvalueRef<Const<Any>>) -> LvalueRef<Any> {
         let this = this.as_pointer();
         let o = o.const_cast();
-        if (this != (o)) {
-            ({ Any::reset(LvalueRef::bind(this.clone())) });
+        if this != (o) {
+            {
+                Any::reset(LvalueRef::bind(this.clone()))
+            };
             let __rhs = if !(field!(o, p_).cloned()).is_null() {
-                ({
+                {
                     Any_Base::clone_virtual(
                         LvalueRef::bind(field!(o, p_).cloned()),
                         (array_field_ptr!(this, buf_)).to_any(),
                     )
-                })
+                }
             } else {
                 Ptr::<Any_Base>::null()
             };
@@ -1364,7 +1366,9 @@ impl CopyAssignable for Any {
 impl Destructible for Any {
     fn destroy(this: LvalueRef<Self>) {
         let this = this.as_pointer();
-        ({ Any::reset(LvalueRef::bind(this.clone())) });
+        {
+            Any::reset(LvalueRef::bind(this.clone()))
+        };
     }
 }
 impl Default for Any {
@@ -1473,10 +1477,10 @@ impl Destructible for Shared_Noisy___lambda_at_program_allocators_cpp_220_16__ {
         if (!(field!(this, c_).cloned()).is_null())
             && (field!(field!(this, c_).cloned(), n).with_mut(|__v| __v.prefix_dec().clone()) == 0)
         {
-            ({
+            {
                 ({ ((*field!(this, c_).cloned().upgrade().deref()).d).clone() })
                     .call(field!(this, p_).cloned())
-            });
+            };
             field!(this, c_).cloned().delete();
         }
     }
@@ -1521,38 +1525,38 @@ fn main_0() -> i32 {
         let _dtor_a = DestroyGuard::new(&a);
         let mut n: Ptr<Noisy> = {
             temporary!(__tmp_8: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            ({
+            {
                 temporary!(__tmp_8 = Rc::new(RefCell::new(1)));
                 Arena::make_5_struct_Noisy_int_const_char__ref_arr4arr(
                     LvalueRef::bind(a.as_pointer()),
                     RvalueRef::bind(__tmp_8.as_pointer()),
                     Ptr::<i8>::from_string_literal(b"one"),
                 )
-            })
+            }
         };
         let mut arr: Ptr<Box<[i32]>> =
-            ({ Arena::make_5_struct_std_array_int__60_(LvalueRef::bind(a.as_pointer())) });
+            { Arena::make_5_struct_std_array_int__60_(LvalueRef::bind(a.as_pointer())) };
         elem!((arr).decay(), 59_usize).write(5);
         {
             temporary!(__tmp_9: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            ({
+            {
                 temporary!(__tmp_9 = Rc::new(RefCell::new(2)));
                 Arena::make_5_struct_Noisy_int_const_char__ref_arr4arr(
                     LvalueRef::bind(a.as_pointer()),
                     RvalueRef::bind(__tmp_9.as_pointer()),
                     Ptr::<i8>::from_string_literal(b"two"),
                 )
-            })
+            }
         };
         let mut d: Ptr<f64> = {
             temporary!(__tmp_10: Value<f64 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            ({
+            {
                 temporary!(__tmp_10 = Rc::new(RefCell::new(2.5_f64)));
                 Arena::make_5_double_double(
                     LvalueRef::bind(a.as_pointer()),
                     RvalueRef::bind(__tmp_10.as_pointer()),
                 )
-            })
+            }
         };
         {
             {
@@ -1560,43 +1564,42 @@ fn main_0() -> i32 {
                     match (
                         {
                             libcc2rs::cout().with_mut(|__v: &mut Stream| {
-                                __v.put_str(&string_bytes((&(*n.upgrade().deref()).s)))
+                                __v.put_str(&string_bytes(&(*n.upgrade().deref()).s))
                             });
                             libcc2rs::cout()
                         },
-                        { (elem!((arr).decay(), 59_usize).read()) },
+                        { elem!((arr).decay(), 59_usize).read() },
                     ) {
                         (__tmp_11, mut __tmp_12) => {
-                            __tmp_11.with_mut(|__v: &mut Stream| __v.put((__tmp_12)));
+                            __tmp_11.with_mut(|__v: &mut Stream| __v.put(__tmp_12));
                         }
                     };
                     {
-                        let mut __tmp_13 = { (d.read()) };
-                        libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((__tmp_13)));
+                        let mut __tmp_13 = { d.read() };
+                        libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(__tmp_13));
                     }
                 };
                 {
                     libcc2rs::cout().with_mut(|__v: &mut Stream| {
                         __v.put(
-                            ((d.to_int() as u64)
-                                .wrapping_rem((::std::mem::align_of::<f64>() as u64))),
+                            (d.to_int() as u64).wrapping_rem(::std::mem::align_of::<f64>() as u64),
                         )
                     });
                 }
             };
             {
-                libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(('\n' as i8)));
+                libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put('\n' as i8));
             }
         };
     }
     {
-        libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(('\n' as i8)));
+        libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put('\n' as i8));
     };
     {
         object!(p, Pool_Noisy_::constructor_1());
-        object!(x, (std_unique_ptr_Noisy__Pool_Noisy__Del_), |x| {
+        object!(x, std_unique_ptr_Noisy__Pool_Noisy__Del_, |x| {
             temporary!(__tmp_14: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            ({
+            {
                 temporary!(__tmp_14 = Rc::new(RefCell::new(3)));
                 Pool_Noisy_::get_1_int_const_char__ref_arr2arr(
                     LvalueRef::bind(p.as_pointer()),
@@ -1604,12 +1607,12 @@ fn main_0() -> i32 {
                     RvalueRef::bind(__tmp_14.as_pointer()),
                     Ptr::<i8>::from_string_literal(b"x"),
                 )
-            })
+            }
         });
         {
-            object!(y, (std_unique_ptr_Noisy__Pool_Noisy__Del_), |y| {
+            object!(y, std_unique_ptr_Noisy__Pool_Noisy__Del_, |y| {
                 temporary!(__tmp_15: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-                ({
+                {
                     temporary!(__tmp_15 = Rc::new(RefCell::new(4)));
                     Pool_Noisy_::get_1_int_const_char__ref_arr2arr(
                         LvalueRef::bind(p.as_pointer()),
@@ -1617,12 +1620,12 @@ fn main_0() -> i32 {
                         RvalueRef::bind(__tmp_15.as_pointer()),
                         Ptr::<i8>::from_string_literal(b"y"),
                     )
-                })
+                }
             });
         }
-        object!(z, (std_unique_ptr_Noisy__Pool_Noisy__Del_), |z| {
+        object!(z, std_unique_ptr_Noisy__Pool_Noisy__Del_, |z| {
             temporary!(__tmp_16: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            ({
+            {
                 temporary!(__tmp_16 = Rc::new(RefCell::new(5)));
                 Pool_Noisy_::get_1_int_const_char__ref_arr2arr(
                     LvalueRef::bind(p.as_pointer()),
@@ -1630,67 +1633,66 @@ fn main_0() -> i32 {
                     RvalueRef::bind(__tmp_16.as_pointer()),
                     Ptr::<i8>::from_string_literal(b"z"),
                 )
-            })
+            }
         });
         {
             match (
                 match (
                     {
                         let mut __tmp_19 =
-                            { (({ Pool_Noisy_::chunks(LvalueRef::bind(p.as_pointer())) }) as u64) };
-                        libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((__tmp_19)));
+                            { ({ Pool_Noisy_::chunks(LvalueRef::bind(p.as_pointer())) }) as u64 };
+                        libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(__tmp_19));
                         libcc2rs::cout()
                     },
                     {
                         field!(
-                            ({
+                            {
                                 std_unique_ptr_Noisy__Pool_Noisy__Del_::operator_arrow(
                                     LvalueRef::bind(x.as_pointer()),
                                 )
-                            }),
+                            },
                             s
                         )
                         .cloned()
                     },
                 ) {
                     (__tmp_18, mut __tmp_20) => {
-                        __tmp_18
-                            .with_mut(|__v: &mut Stream| __v.put_str(&string_bytes((&__tmp_20))));
+                        __tmp_18.with_mut(|__v: &mut Stream| __v.put_str(&string_bytes(&__tmp_20)));
                         (__tmp_18).clone()
                     }
                 },
                 {
                     field!(
-                        ({
+                        {
                             std_unique_ptr_Noisy__Pool_Noisy__Del_::operator_arrow(LvalueRef::bind(
                                 z.as_pointer(),
                             ))
-                        }),
+                        },
                         s
                     )
                     .cloned()
                 },
             ) {
                 (__tmp_17, mut __tmp_21) => {
-                    __tmp_17.with_mut(|__v: &mut Stream| __v.put_str(&string_bytes((&__tmp_21))));
+                    __tmp_17.with_mut(|__v: &mut Stream| __v.put_str(&string_bytes(&__tmp_21)));
                 }
             };
             {
-                libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(('\n' as i8)));
+                libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put('\n' as i8));
             }
         };
     }
     {
-        libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(('\n' as i8)));
+        libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put('\n' as i8));
     };
-    object!(a, (Any), |a| {
+    object!(a, Any, |a| {
         temporary!(__tmp_22: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         Any::constructor_2_1(
             a.clone(),
             RvalueRef::bind(temporary!(__tmp_22 = Rc::new(RefCell::new(5)))),
         )
     });
-    object!(b, (Any), |b| {
+    object!(b, Any, |b| {
         temporary!(__tmp_23: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         Any::constructor_2_2(
             b.clone(),
@@ -1707,7 +1709,7 @@ fn main_0() -> i32 {
         )
     });
     object!(c, Any::constructor_3(LvalueRef::bind(b.as_pointer())));
-    match (({ Any::get_8_class_std_basic_string_char_(LvalueRef::bind(c.as_pointer())) }),) {
+    match ({ Any::get_8_class_std_basic_string_char_(LvalueRef::bind(c.as_pointer())) },) {
         (__tmp_24,) => {
             let __s = (Ptr::<i8>::from_string_literal(b"!")).to_c_bytes();
             __tmp_24.with_mut(|__v: &mut Vec<i8>| __v.append_chars(&__s));
@@ -1719,30 +1721,28 @@ fn main_0() -> i32 {
             match (
                 {
                     let mut __tmp_27 = {
-                        (((*({
+                        ((*({
                             Any::get_8_class_std_basic_string_char_(LvalueRef::bind(a.as_pointer()))
                         })
                         .upgrade()
                         .deref())
                         .len()
-                            - 1) as u64)
+                            - 1) as u64
                     };
-                    libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((__tmp_27)));
+                    libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(__tmp_27));
                     libcc2rs::cout()
                 },
-                { (({ Any::get_8_int(LvalueRef::bind(b.as_pointer())) }).is_null()) },
+                { ({ Any::get_8_int(LvalueRef::bind(b.as_pointer())) }).is_null() },
             ) {
                 (__tmp_26, mut __tmp_28) => {
-                    __tmp_26.with_mut(|__v: &mut Stream| __v.put((__tmp_28)));
+                    __tmp_26.with_mut(|__v: &mut Stream| __v.put(__tmp_28));
                     (__tmp_26).clone()
                 }
             },
             {
                 ({
                     let mut __tmp_30 = {
-                        ({
-                            Any::get_8_class_std_basic_string_char_(LvalueRef::bind(b.as_pointer()))
-                        })
+                        { Any::get_8_class_std_basic_string_char_(LvalueRef::bind(b.as_pointer())) }
                     };
                     let __n = (*__tmp_30.upgrade().deref()).len() - 2;
                     __tmp_30.decay().offset((__n) as isize)
@@ -1751,11 +1751,11 @@ fn main_0() -> i32 {
             },
         ) {
             (__tmp_25, mut __tmp_29) => {
-                __tmp_25.with_mut(|__v: &mut Stream| __v.put((__tmp_29)));
+                __tmp_25.with_mut(|__v: &mut Stream| __v.put(__tmp_29));
             }
         };
         {
-            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(('\n' as i8)));
+            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put('\n' as i8));
         }
     };
     {
@@ -1813,7 +1813,7 @@ fn main_0() -> i32 {
         );
         {
             temporary!(__tmp_32: Value<Shared_Noisy___lambda_at_program_allocators_cpp_220_16__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            ({
+            {
                 temporary!(
                     __tmp_32,
                     Shared_Noisy___lambda_at_program_allocators_cpp_220_16__::constructor_2(
@@ -1825,36 +1825,36 @@ fn main_0() -> i32 {
                     LvalueRef::bind(t.as_pointer()),
                     ParameterObject::bind(__tmp_32.as_pointer()),
                 )
-            })
+            }
         };
         {
             match (
                 {
                     let mut __tmp_34 = {
-                        ({
+                        {
                             Shared_Noisy___lambda_at_program_allocators_cpp_220_16__::count(
                                 LvalueRef::bind(t.as_pointer()),
                             )
-                        })
+                        }
                     };
-                    libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((__tmp_34)));
+                    libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(__tmp_34));
                     libcc2rs::cout()
                 },
                 {
-                    field!(( { Shared_Noisy___lambda_at_program_allocators_cpp_220_16__ :: operator_arrow ( LvalueRef::bind(u .as_pointer() ) , ) } ) , id).read()
+                    field!(  { Shared_Noisy___lambda_at_program_allocators_cpp_220_16__ :: operator_arrow ( LvalueRef::bind(u .as_pointer() ) , ) }   , id).read()
                 },
             ) {
                 (__tmp_33, mut __tmp_35) => {
-                    __tmp_33.with_mut(|__v: &mut Stream| __v.put((__tmp_35)));
+                    __tmp_33.with_mut(|__v: &mut Stream| __v.put(__tmp_35));
                 }
             };
             {
-                libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(('\n' as i8)));
+                libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put('\n' as i8));
             }
         };
     }
     {
-        libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(('\n' as i8)));
+        libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put('\n' as i8));
     };
     let raw_: Value<Box<[u8]>> = Rc::new(RefCell::new(
         (0..16).map(|_| Default::default()).collect::<Box<[u8]>>(),
@@ -1862,14 +1862,14 @@ fn main_0() -> i32 {
     let v: Value<u32> = Rc::new(RefCell::new(16909060_u32));
     {
         let mut __tmp_36 = { (raw_.decay().offset((1) as isize)).to_any() };
-        (__tmp_36).memcpy(&((v.as_pointer()).to_any()), (4_usize));
-        ((__tmp_36).clone())
+        (__tmp_36).memcpy(&((v.as_pointer()).to_any()), 4_usize);
+        (__tmp_36).clone()
     };
     let h: Value<u16> = Rc::new(RefCell::new(0_u16));
     {
         let mut __tmp_37 = { (h.as_pointer()).to_any() };
-        (__tmp_37).memcpy(&((raw_.decay().offset((1) as isize)).to_any()), (2_usize));
-        ((__tmp_37).clone())
+        (__tmp_37).memcpy(&((raw_.decay().offset((1) as isize)).to_any()), 2_usize);
+        (__tmp_37).clone()
     };
     {
         match (
@@ -1880,24 +1880,24 @@ fn main_0() -> i32 {
                     });
                 };
                 {
-                    libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(({ (*h.borrow()) })));
+                    libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put({ *h.borrow() }));
                     libcc2rs::cout()
                 }
             },
-            { ({ to_integer_4(({ (*raw_.borrow())[(4) as usize] }) | (240_u8)) }) },
+            { { to_integer_4(({ (*raw_.borrow())[(4) as usize] }) | (240_u8)) } },
         ) {
             (__tmp_38, mut __tmp_39) => {
-                __tmp_38.with_mut(|__v: &mut Stream| __v.put((__tmp_39)));
+                __tmp_38.with_mut(|__v: &mut Stream| __v.put(__tmp_39));
             }
         };
         {
-            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(('\n' as i8)));
+            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put('\n' as i8));
         }
     };
     0
 }
 pub fn to_integer_4(mut b: u8) -> i32 {
-    return (b as i32);
+    return b as i32;
 }
 pub fn exchange_1(
     object: LvalueRef<Ptr<Arena_Block>>,
@@ -1905,8 +1905,8 @@ pub fn exchange_1(
 ) -> Ptr<Arena_Block> {
     let object = object.as_pointer();
     let value = value.as_pointer();
-    let mut old: Ptr<Arena_Block> = (object.read());
-    object.write((value.read()));
+    let mut old: Ptr<Arena_Block> = object.read();
+    object.write(value.read());
     return old;
 }
 pub fn type_info_of_3(mut name: Ptr<i8>) -> LvalueRef<Const<std_type_info>> {
@@ -1917,7 +1917,7 @@ pub fn type_info_of_3(mut name: Ptr<i8>) -> LvalueRef<Const<std_type_info>> {
         let mut node: Ptr<Node_5> = (*first_6.with(Value::clone).borrow()).clone();
         'loop_: while !((node).is_null()) {
             'for_body: {
-                if ({
+                if {
                     let mut __it1 =
                         ({ std_type_info::name(LvalueRef::bind(field_ptr!(node, info))) })
                             .to_c_string_iterator();
@@ -1933,7 +1933,7 @@ pub fn type_info_of_3(mut name: Ptr<i8>) -> LvalueRef<Const<std_type_info>> {
                             break 0;
                         }
                     }
-                } == 0)
+                } == 0
                 {
                     return LvalueRef::bind(field_ptr!(node, info));
                 }
@@ -1950,7 +1950,7 @@ pub fn type_info_of_3(mut name: Ptr<i8>) -> LvalueRef<Const<std_type_info>> {
         __p
     };
     first_6.with(|rc| *rc.borrow_mut() = __rhs);
-    return LvalueRef::bind(field_ptr!((*first_6.with(Value::clone).borrow()), info));
+    return LvalueRef::bind(field_ptr!(*first_6.with(Value::clone).borrow(), info));
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]

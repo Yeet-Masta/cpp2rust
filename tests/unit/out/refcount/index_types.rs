@@ -10,18 +10,18 @@ pub fn last_0(s: LvalueRef<Vec<i8>>) -> i8 {
     let s = s.as_pointer();
     {
         let mut i: usize = 0_usize;
-        'loop_: while (i < 1_usize) {
+        'loop_: while i < 1_usize {
             'for_body: {
                 index!(
                     s,
-                    ((3_u64 as u64).wrapping_sub(1_u64) as u64).wrapping_sub((i as u64))
+                    ((3_u64 as u64).wrapping_sub(1_u64) as u64).wrapping_sub(i as u64)
                 )
-                .write(('x' as i8));
+                .write('x' as i8);
             }
             i.prefix_inc();
         }
     }
-    return (index!(s, (3_u64 as u64).wrapping_sub(1_u64)).read());
+    return index!(s, (3_u64 as u64).wrapping_sub(1_u64)).read();
 }
 pub fn main() {
     __cpp2rust_init_globals();
@@ -34,10 +34,10 @@ fn main_0() -> i32 {
         __bytes
     }));
     let _dtor_s = DestroyGuard::new(&s);
-    object!(mut v, (CxxVector<i32>), |v| CxxVector::construct(
-        (v),
+    object!(mut v, CxxVector<i32>, |v| CxxVector::construct(
+        v,
         (((Rc::new(RefCell::new(CxxInitializerList::new(
-            ((Rc::new(RefCell::new(Box::<[_]>::from([1, 2,])))).decay()),
+            (Rc::new(RefCell::new(Box::<[_]>::from([1, 2,])))).decay(),
             2
         ))))
         .as_pointer())
@@ -45,17 +45,17 @@ fn main_0() -> i32 {
     ));
     let mut i: u64 = 1_u64;
     let mut j: u64 = 0_u64;
-    (v).element((i as usize)).write(5);
+    (v).element(i as usize).write(5);
     {
-        (v).element((((j).wrapping_add(1_u64)) as usize))
+        (v).element(((j).wrapping_add(1_u64)) as usize)
             .with_mut(|__v| *__v = *__v + 1)
     };
-    (*s.borrow_mut())[((i).wrapping_add(1_u64)) as usize] = ('d' as i8);
-    return (((((v).element((i as usize)).read()) - 6)
+    (*s.borrow_mut())[((i).wrapping_add(1_u64)) as usize] = 'd' as i8;
+    return ((((v).element(i as usize).read()) - 6)
         + (((({ last_0(LvalueRef::bind(s.as_pointer())) }) as i32) != (('x' as i8) as i32))
             as i32))
         + ((({ (*s.borrow())[((2_u64 as u64).wrapping_sub(i)) as usize] } as i32)
-            != (('b' as i8) as i32)) as i32));
+            != (('b' as i8) as i32)) as i32);
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -76,33 +76,33 @@ impl A {
         let this = this.as_pointer();
         CxxVector::resize(
             (field_ptr!(this, v)).bind_lvalue(),
-            ((i).wrapping_add(2_u64) as usize),
+            (i).wrapping_add(2_u64) as usize,
         );
-        return (((((((({ ((*this.upgrade().deref()).v).element((i as usize)) }).read())
-            + (({ ((*this.upgrade().deref()).v).at((i as usize)) }).read()))
+        return ((((((({ ((*this.upgrade().deref()).v).element(i as usize) }).read())
+            + (({ ((*this.upgrade().deref()).v).at(i as usize) }).read()))
             + ((vec_elem!(this, s, i).read()) as i32))
             + (i).count_ones() as i32)
             + (8_u32).trailing_zeros() as i32)
             + {
-                let __x: i32 = (0);
+                let __x: i32 = 0;
                 if __x == 0 {
                     0
                 } else {
                     __x.trailing_zeros() as i32 + 1
                 }
             })
-            + ((7_u32).count_ones() % 2) as i32);
+            + ((7_u32).count_ones() % 2) as i32;
     }
     pub fn constructor_3(this: Ptr<Self>, _a0: RvalueRef<A>) {
         let _a0 = _a0.as_pointer();
-        CxxVector::construct((field_ptr!(this, v)), ((field_ptr!(_a0, v)).bind_rvalue(),));
+        CxxVector::construct(field_ptr!(this, v), ((field_ptr!(_a0, v)).bind_rvalue(),));
         field!(this, s).write(field!(_a0, s).with_mut(|__v: &mut Vec<i8>| __v.take_chars()));
     }
     pub fn constructor_1(this: Ptr<Self>) {
         CxxVector::construct(
-            (field_ptr!(this, v)),
+            field_ptr!(this, v),
             (((Rc::new(RefCell::new(CxxInitializerList::new(
-                ((Rc::new(RefCell::new(Box::<[_]>::from([3, 4])))).decay()),
+                (Rc::new(RefCell::new(Box::<[_]>::from([3, 4])))).decay(),
                 2,
             ))))
             .as_pointer())
@@ -138,10 +138,9 @@ libcc2rs::shared_static!(
 pub struct P {}
 impl P {
     pub fn constructor_1(this: Ptr<Self>) {
-        printf!(
-            b"%d\n",
-            ({ A::f(LvalueRef::bind(a_2.with(|v| v.as_pointer())), 1_u64,) })
-        );
+        printf!(b"%d\n", {
+            A::f(LvalueRef::bind(a_2.with(|v| v.as_pointer())), 1_u64)
+        });
     }
 }
 libcc2rs::shared_static!(

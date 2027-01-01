@@ -110,10 +110,10 @@ impl std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_
         let value = value.const_cast();
         {
             let mut __tmp_0 = { field!(this, container_).cloned() };
-            let mut __tmp_1 = { (value.read()) };
+            let mut __tmp_1 = { value.read() };
             __tmp_0.with_mut(|__b0| {
                 (*__b0).pop();
-                (*__b0).push((__tmp_1));
+                (*__b0).push(__tmp_1);
                 (*__b0).push(0)
             })
         };
@@ -282,31 +282,31 @@ pub fn to_chars_2(
 ) -> std_to_chars_result {
     let mut digits: [i8; 33] = [0_i8; 33];
     let mut size: i32 = 0;
-    let mut negative: bool = (value < 0);
+    let mut negative: bool = value < 0;
     let mut __do_while = true;
     'loop_: while __do_while || (value != 0) {
         __do_while = false;
-        let mut digit: i32 = (value % base);
-        if (digit < 0) {
+        let mut digit: i32 = value % base;
+        if digit < 0 {
             digit = -digit;
         }
-        digits[(size.postfix_inc()) as usize] = (if (digit < 10) {
-            ((('0' as i8) as i32) + digit)
+        digits[(size.postfix_inc()) as usize] = if digit < 10 {
+            (('0' as i8) as i32) + digit
         } else {
-            (((('a' as i8) as i32) + digit) - 10)
-        } as i8);
-        value = ((value / base) as i32);
+            ((('a' as i8) as i32) + digit) - 10
+        } as i8;
+        value = (value / base) as i32;
     }
     if negative {
-        digits[(size.postfix_inc()) as usize] = ('-' as i8);
+        digits[(size.postfix_inc()) as usize] = '-' as i8;
     }
-    if ({ ((last).clone() - (first).clone()) as i64 } < { (size as i64) }) {
+    if { ((last).clone() - (first).clone()) as i64 } < { size as i64 } {
         return std_to_chars_result {
             ptr: (last).clone(),
             ec: std_errc_value_too_large,
         };
     }
-    'loop_: while (size > 0) {
+    'loop_: while size > 0 {
         first
             .postfix_inc()
             .write(digits[(*size.prefix_dec()) as usize]);
@@ -317,13 +317,13 @@ pub fn to_chars_2(
     };
 }
 pub fn __charconv_parse_3(mut s: Ptr<i8>, mut end: Ptr<Ptr<i8>>, mut _a2: f32) -> f32 {
-    return libcc2rs::c_strtof(((s).clone()), ((end).clone()));
+    return libcc2rs::c_strtof((s).clone(), (end).clone());
 }
 pub fn __charconv_parse_4(mut s: Ptr<i8>, mut end: Ptr<Ptr<i8>>, mut _a2: f64) -> f64 {
-    return libcc2rs::c_strtod(((s).clone()), ((end).clone()));
+    return libcc2rs::c_strtod((s).clone(), (end).clone());
 }
 pub fn __charconv_parse_5(mut s: Ptr<i8>, mut end: Ptr<Ptr<i8>>, mut _a2: f64) -> f64 {
-    return libcc2rs::c_strtod(((s).clone()), ((end).clone()));
+    return libcc2rs::c_strtod((s).clone(), (end).clone());
 }
 pub fn __charconv_print_6(
     mut s: Ptr<i8>,
@@ -333,11 +333,7 @@ pub fn __charconv_print_6(
     mut value: f64,
 ) -> i32 {
     let spec: Value<Box<[i8]>> = Rc::new(RefCell::new(Box::<[_]>::from([
-        ('%' as i8),
-        ('.' as i8),
-        ('*' as i8),
-        format,
-        ('\0' as i8),
+        '%' as i8, '.' as i8, '*' as i8, format, '\0' as i8,
     ])));
     return {
         let __b = (spec.decay()).with_c_bytes(|__fmt| {
@@ -349,7 +345,7 @@ pub fn __charconv_print_6(
         if (n) > 0 {
             let __n = ::std::cmp::min(__b.len(), (n) - 1);
             (s).write_c_bytes(&__b[..__n]);
-            elem!((s), __n).write(0);
+            elem!(s, __n).write(0);
         }
         __b.len() as i32
     };
@@ -362,12 +358,7 @@ pub fn __charconv_print_7(
     mut value: f64,
 ) -> i32 {
     let spec: Value<Box<[i8]>> = Rc::new(RefCell::new(Box::<[_]>::from([
-        ('%' as i8),
-        ('.' as i8),
-        ('*' as i8),
-        ('L' as i8),
-        format,
-        ('\0' as i8),
+        '%' as i8, '.' as i8, '*' as i8, 'L' as i8, format, '\0' as i8,
     ])));
     return {
         let __b = (spec.decay()).with_c_bytes(|__fmt| {
@@ -379,7 +370,7 @@ pub fn __charconv_print_7(
         if (n) > 0 {
             let __n = ::std::cmp::min(__b.len(), (n) - 1);
             (s).write_c_bytes(&__b[..__n]);
-            elem!((s), __n).write(0);
+            elem!(s, __n).write(0);
         }
         __b.len() as i32
     };
@@ -401,21 +392,21 @@ pub struct std___charconv_decimal {
 }
 pub fn __charconv_next_8(mut text: Ptr<i8>) -> bool {
     let mut p: Ptr<i8> = (text).clone();
-    'loop_: while (((p.read()) as i32) != (('e' as i8) as i32)) {
+    'loop_: while ((p.read()) as i32) != (('e' as i8) as i32) {
         p.prefix_inc();
     }
-    'loop_: while ({ (p).clone() } != { (text).clone() }) {
+    'loop_: while { (p).clone() } != { (text).clone() } {
         p.prefix_dec();
-        if (((p.read()) as i32) == (('.' as i8) as i32)) {
+        if ((p.read()) as i32) == (('.' as i8) as i32) {
             continue 'loop_;
         }
-        if (((p.read()) as i32) != (('9' as i8) as i32)) {
+        if ((p.read()) as i32) != (('9' as i8) as i32) {
             p.with_mut(|__v| {
                 __v.prefix_inc();
             });
             return true;
         }
-        p.write(('0' as i8));
+        p.write('0' as i8);
     }
     return false;
 }
@@ -424,24 +415,24 @@ pub fn __charconv_shortest_9(mut value: f32) -> std___charconv_decimal {
     let text: Value<Box<[i8]>> =
         Rc::new(RefCell::new((0..64).map(|_| 0_i8).collect::<Box<[i8]>>()));
     let exponent: Value<i32> = Rc::new(RefCell::new(0));
-    let mut power: bool = ({
-        let (__result, __out) = libcc2rs::math::frexpf((value));
+    let mut power: bool = {
+        let (__result, __out) = libcc2rs::math::frexpf(value);
         (exponent.as_pointer()).write(__out);
         __result
-    } == (0.5_f64 as f32));
+    } == (0.5_f64 as f32);
     {
         let mut precision: i32 = 0;
         'loop_: while true {
             'for_body: {
-                ({
+                {
                     __charconv_print_6(
                         text.decay(),
                         ::std::mem::size_of::<[i8; 64]>(),
-                        ('e' as i8),
+                        'e' as i8,
                         precision,
-                        (value as f64),
+                        value as f64,
                     )
-                });
+                };
                 if (precision >= 36)
                     || (({ __charconv_parse_3(text.decay(), Ptr::<Ptr<i8>>::null(), 0_f32) })
                         == value)
@@ -460,17 +451,17 @@ pub fn __charconv_shortest_9(mut value: f32) -> std___charconv_decimal {
         }
     }
     let mut p: Ptr<i8> = text.decay();
-    'loop_: while (((p.read()) as i32) != (('e' as i8) as i32)) {
+    'loop_: while ((p.read()) as i32) != (('e' as i8) as i32) {
         'for_body: {
             if (((p.read()) as i32) >= (('0' as i8) as i32))
                 && (((p.read()) as i32) <= (('9' as i8) as i32))
             {
-                result.digits[(result.size.postfix_inc()) as usize] = (p.read());
+                result.digits[(result.size.postfix_inc()) as usize] = p.read();
             }
         }
         p.prefix_inc();
     }
-    result.exponent = (libcc2rs::c_strtol((p.offset((1) as isize)), Ptr::null(), 10) as i32 + 1);
+    result.exponent = libcc2rs::c_strtol(p.offset((1) as isize), Ptr::null(), 10) as i32 + 1;
     'loop_: while (result.size > 1)
         && ((result.digits[(result.size - 1) as usize] as i32) == (('0' as i8) as i32))
     {
@@ -483,24 +474,24 @@ pub fn __charconv_shortest_10(mut value: f64) -> std___charconv_decimal {
     let text: Value<Box<[i8]>> =
         Rc::new(RefCell::new((0..64).map(|_| 0_i8).collect::<Box<[i8]>>()));
     let exponent: Value<i32> = Rc::new(RefCell::new(0));
-    let mut power: bool = ({
-        let (__result, __out) = libcc2rs::math::frexp((value));
+    let mut power: bool = {
+        let (__result, __out) = libcc2rs::math::frexp(value);
         (exponent.as_pointer()).write(__out);
         __result
-    } == 0.5_f64);
+    } == 0.5_f64;
     {
         let mut precision: i32 = 0;
         'loop_: while true {
             'for_body: {
-                ({
+                {
                     __charconv_print_6(
                         text.decay(),
                         ::std::mem::size_of::<[i8; 64]>(),
-                        ('e' as i8),
+                        'e' as i8,
                         precision,
-                        (value as f64),
+                        value as f64,
                     )
-                });
+                };
                 if (precision >= 36)
                     || (({ __charconv_parse_4(text.decay(), Ptr::<Ptr<i8>>::null(), 0_f64) })
                         == value)
@@ -519,17 +510,17 @@ pub fn __charconv_shortest_10(mut value: f64) -> std___charconv_decimal {
         }
     }
     let mut p: Ptr<i8> = text.decay();
-    'loop_: while (((p.read()) as i32) != (('e' as i8) as i32)) {
+    'loop_: while ((p.read()) as i32) != (('e' as i8) as i32) {
         'for_body: {
             if (((p.read()) as i32) >= (('0' as i8) as i32))
                 && (((p.read()) as i32) <= (('9' as i8) as i32))
             {
-                result.digits[(result.size.postfix_inc()) as usize] = (p.read());
+                result.digits[(result.size.postfix_inc()) as usize] = p.read();
             }
         }
         p.prefix_inc();
     }
-    result.exponent = (libcc2rs::c_strtol((p.offset((1) as isize)), Ptr::null(), 10) as i32 + 1);
+    result.exponent = libcc2rs::c_strtol(p.offset((1) as isize), Ptr::null(), 10) as i32 + 1;
     'loop_: while (result.size > 1)
         && ((result.digits[(result.size - 1) as usize] as i32) == (('0' as i8) as i32))
     {
@@ -542,24 +533,24 @@ pub fn __charconv_shortest_11(mut value: f64) -> std___charconv_decimal {
     let text: Value<Box<[i8]>> =
         Rc::new(RefCell::new((0..64).map(|_| 0_i8).collect::<Box<[i8]>>()));
     let exponent: Value<i32> = Rc::new(RefCell::new(0));
-    let mut power: bool = ({
-        let (__result, __out) = libcc2rs::math::frexp((value));
+    let mut power: bool = {
+        let (__result, __out) = libcc2rs::math::frexp(value);
         (exponent.as_pointer()).write(__out);
         __result
-    } == 0.5_f64);
+    } == 0.5_f64;
     {
         let mut precision: i32 = 0;
         'loop_: while true {
             'for_body: {
-                ({
+                {
                     __charconv_print_7(
                         text.decay(),
                         ::std::mem::size_of::<[i8; 64]>(),
-                        ('e' as i8),
+                        'e' as i8,
                         precision,
-                        (value as f64),
+                        value as f64,
                     )
-                });
+                };
                 if (precision >= 36)
                     || (({ __charconv_parse_5(text.decay(), Ptr::<Ptr<i8>>::null(), 0_f64) })
                         == value)
@@ -578,17 +569,17 @@ pub fn __charconv_shortest_11(mut value: f64) -> std___charconv_decimal {
         }
     }
     let mut p: Ptr<i8> = text.decay();
-    'loop_: while (((p.read()) as i32) != (('e' as i8) as i32)) {
+    'loop_: while ((p.read()) as i32) != (('e' as i8) as i32) {
         'for_body: {
             if (((p.read()) as i32) >= (('0' as i8) as i32))
                 && (((p.read()) as i32) <= (('9' as i8) as i32))
             {
-                result.digits[(result.size.postfix_inc()) as usize] = (p.read());
+                result.digits[(result.size.postfix_inc()) as usize] = p.read();
             }
         }
         p.prefix_inc();
     }
-    result.exponent = (libcc2rs::c_strtol((p.offset((1) as isize)), Ptr::null(), 10) as i32 + 1);
+    result.exponent = libcc2rs::c_strtol(p.offset((1) as isize), Ptr::null(), 10) as i32 + 1;
     'loop_: while (result.size > 1)
         && ((result.digits[(result.size - 1) as usize] as i32) == (('0' as i8) as i32))
     {
@@ -614,7 +605,7 @@ pub struct std___charconv_output {
 impl std___charconv_output {
     pub fn put_1(this: LvalueRef<Self>, mut c: i8) {
         let this = this.as_pointer();
-        if ({ field!(this, first).cloned() } == { field!(this, last).cloned() }) {
+        if { field!(this, first).cloned() } == { field!(this, last).cloned() } {
             field!(this, failed).write(true);
         } else {
             field!(this, first)
@@ -624,9 +615,11 @@ impl std___charconv_output {
     }
     pub fn put_2(this: LvalueRef<Self>, mut s: Ptr<i8>) {
         let this = this.as_pointer();
-        'loop_: while (((s.read()) as i32) != (('\0' as i8) as i32)) {
+        'loop_: while ((s.read()) as i32) != (('\0' as i8) as i32) {
             'for_body: {
-                ({ std___charconv_output::put_1(LvalueRef::bind(this.clone()), (s.read())) });
+                {
+                    std___charconv_output::put_1(LvalueRef::bind(this.clone()), s.read())
+                };
             }
             s.prefix_inc();
         }
@@ -654,25 +647,27 @@ pub fn __charconv_put_special_12(
     let out = out.as_pointer();
     let value = value.as_pointer();
     if (value.read()).is_sign_negative() {
-        ({ std___charconv_output::put_1(LvalueRef::bind((out).clone()), ('-' as i8)) });
+        {
+            std___charconv_output::put_1(LvalueRef::bind((out).clone()), '-' as i8)
+        };
         value.write(-(value.read()));
     }
     if (value.read()).is_nan() {
-        ({
+        {
             std___charconv_output::put_2(
                 LvalueRef::bind((out).clone()),
                 Ptr::<i8>::from_string_literal(b"nan"),
             )
-        });
+        };
         return true;
     }
     if (value.read()).is_infinite() {
-        ({
+        {
             std___charconv_output::put_2(
                 LvalueRef::bind((out).clone()),
                 Ptr::<i8>::from_string_literal(b"inf"),
             )
-        });
+        };
         return true;
     }
     return false;
@@ -684,25 +679,27 @@ pub fn __charconv_put_special_13(
     let out = out.as_pointer();
     let value = value.as_pointer();
     if (value.read()).is_sign_negative() {
-        ({ std___charconv_output::put_1(LvalueRef::bind((out).clone()), ('-' as i8)) });
+        {
+            std___charconv_output::put_1(LvalueRef::bind((out).clone()), '-' as i8)
+        };
         value.write(-(value.read()));
     }
     if (value.read()).is_nan() {
-        ({
+        {
             std___charconv_output::put_2(
                 LvalueRef::bind((out).clone()),
                 Ptr::<i8>::from_string_literal(b"nan"),
             )
-        });
+        };
         return true;
     }
     if (value.read()).is_infinite() {
-        ({
+        {
             std___charconv_output::put_2(
                 LvalueRef::bind((out).clone()),
                 Ptr::<i8>::from_string_literal(b"inf"),
             )
-        });
+        };
         return true;
     }
     return false;
@@ -714,25 +711,27 @@ pub fn __charconv_put_special_14(
     let out = out.as_pointer();
     let value = value.as_pointer();
     if (value.read()).is_sign_negative() {
-        ({ std___charconv_output::put_1(LvalueRef::bind((out).clone()), ('-' as i8)) });
+        {
+            std___charconv_output::put_1(LvalueRef::bind((out).clone()), '-' as i8)
+        };
         value.write(-(value.read()));
     }
     if (value.read()).is_nan() {
-        ({
+        {
             std___charconv_output::put_2(
                 LvalueRef::bind((out).clone()),
                 Ptr::<i8>::from_string_literal(b"nan"),
             )
-        });
+        };
         return true;
     }
     if (value.read()).is_infinite() {
-        ({
+        {
             std___charconv_output::put_2(
                 LvalueRef::bind((out).clone()),
                 Ptr::<i8>::from_string_literal(b"inf"),
             )
-        });
+        };
         return true;
     }
     return false;
@@ -744,17 +743,15 @@ pub fn __charconv_put_exponent_15(
     mut min_digits: i32,
 ) {
     let out = out.as_pointer();
-    ({ std___charconv_output::put_1(LvalueRef::bind((out).clone()), letter) });
-    ({
+    {
+        std___charconv_output::put_1(LvalueRef::bind((out).clone()), letter)
+    };
+    {
         std___charconv_output::put_1(
             LvalueRef::bind((out).clone()),
-            if (exponent < 0) {
-                ('-' as i8)
-            } else {
-                ('+' as i8)
-            },
+            if exponent < 0 { '-' as i8 } else { '+' as i8 },
         )
-    });
+    };
     let digits: Value<Box<[i8]>> =
         Rc::new(RefCell::new((0..8).map(|_| 0_i8).collect::<Box<[i8]>>()));
     let mut end: Ptr<i8> = {
@@ -764,21 +761,25 @@ pub fn __charconv_put_exponent_15(
                 digits
                     .decay()
                     .offset((::std::mem::size_of::<[i8; 8]>()) as isize),
-                if (exponent < 0) { -exponent } else { exponent },
+                if exponent < 0 { -exponent } else { exponent },
                 10,
             )
         })
         .ptr
         .clone()
     };
-    if ({ ((end).clone() - digits.decay()) as i64 } < { (min_digits as i64) }) {
-        ({ std___charconv_output::put_1(LvalueRef::bind((out).clone()), ('0' as i8)) });
+    if { ((end).clone() - digits.decay()) as i64 } < { min_digits as i64 } {
+        {
+            std___charconv_output::put_1(LvalueRef::bind((out).clone()), '0' as i8)
+        };
     }
     {
         let mut p: Ptr<i8> = digits.decay();
-        'loop_: while ({ (p).clone() } != { (end).clone() }) {
+        'loop_: while { (p).clone() } != { (end).clone() } {
             'for_body: {
-                ({ std___charconv_output::put_1(LvalueRef::bind((out).clone()), (p.read())) });
+                {
+                    std___charconv_output::put_1(LvalueRef::bind((out).clone()), p.read())
+                };
             }
             p.prefix_inc();
         }
@@ -793,7 +794,7 @@ pub fn __charconv_put_hex_16(
     let mut scale: i32 = 0;
     if (precision < 0) && (value != 0_f32) && (value < f32::MIN_POSITIVE) {
         scale = 200;
-        value = libcc2rs::math::scalbnf((value), (scale));
+        value = libcc2rs::math::scalbnf(value, scale);
     }
     let text: Value<Box<[i8]>> =
         Rc::new(RefCell::new((0..64).map(|_| 0_i8).collect::<Box<[i8]>>()));
@@ -804,10 +805,10 @@ pub fn __charconv_put_hex_16(
     };
     let mut p: Ptr<i8> = text.decay();
     let mut exponent: i32 = 0;
-    if (precision > 40) {
+    if precision > 40 {
         precision = 40;
     }
-    if (precision < 0) {
+    if precision < 0 {
         {
             let mut __tmp_2 = { text.decay() };
             let __b = (format).with_c_bytes(|__fmt| {
@@ -816,45 +817,48 @@ pub fn __charconv_put_hex_16(
             if (::std::mem::size_of::<[i8; 64]>()) > 0 {
                 let __n = ::std::cmp::min(__b.len(), (::std::mem::size_of::<[i8; 64]>()) - 1);
                 (__tmp_2).write_c_bytes(&__b[..__n]);
-                elem!((__tmp_2), __n).write(0);
+                elem!(__tmp_2, __n).write(0);
             }
             __b.len() as i32
         };
     } else {
-        ({
+        {
             __charconv_print_6(
                 text.decay(),
                 ::std::mem::size_of::<[i8; 64]>(),
-                ('a' as i8),
+                'a' as i8,
                 precision,
-                (value as f64),
+                value as f64,
             )
-        });
+        };
     }
     if (true) && (precision >= 0) && (value != 0_f32) && (value < f32::MIN_POSITIVE) {
-        ({
+        {
             __charconv_print_6(
                 text.decay(),
                 ::std::mem::size_of::<[i8; 64]>(),
-                ('a' as i8),
+                'a' as i8,
                 precision,
-                (1_f64 + libcc2rs::math::scalbn((value as f64), (126))),
+                1_f64 + libcc2rs::math::scalbn(value as f64, 126),
             )
-        });
+        };
         (*text.borrow_mut())[(2) as usize] =
             { (((*text.borrow())[(2) as usize] as i32) - 1) as i8 };
         scale = 126;
     }
     p += 2;
-    'loop_: while (((p.read()) as i32) != (('p' as i8) as i32)) {
+    'loop_: while ((p.read()) as i32) != (('p' as i8) as i32) {
         'for_body: {
-            ({ std___charconv_output::put_1(LvalueRef::bind((out).clone()), (p.read())) });
+            {
+                std___charconv_output::put_1(LvalueRef::bind((out).clone()), p.read())
+            };
         }
         p.prefix_inc();
     }
-    exponent =
-        ({ libcc2rs::c_strtol((p.offset((1) as isize)), Ptr::null(), 10) as i32 } - { scale });
-    ({ __charconv_put_exponent_15(LvalueRef::bind((out).clone()), ('p' as i8), exponent, 1) });
+    exponent = { libcc2rs::c_strtol(p.offset((1) as isize), Ptr::null(), 10) as i32 } - { scale };
+    {
+        __charconv_put_exponent_15(LvalueRef::bind((out).clone()), 'p' as i8, exponent, 1)
+    };
 }
 pub fn __charconv_put_hex_17(
     out: LvalueRef<std___charconv_output>,
@@ -865,7 +869,7 @@ pub fn __charconv_put_hex_17(
     let mut scale: i32 = 0;
     if (precision < 0) && (value != 0_f64) && (value < f64::MIN_POSITIVE) {
         scale = 200;
-        value = libcc2rs::math::scalbn((value), (scale));
+        value = libcc2rs::math::scalbn(value, scale);
     }
     let text: Value<Box<[i8]>> =
         Rc::new(RefCell::new((0..64).map(|_| 0_i8).collect::<Box<[i8]>>()));
@@ -876,10 +880,10 @@ pub fn __charconv_put_hex_17(
     };
     let mut p: Ptr<i8> = text.decay();
     let mut exponent: i32 = 0;
-    if (precision > 40) {
+    if precision > 40 {
         precision = 40;
     }
-    if (precision < 0) {
+    if precision < 0 {
         {
             let mut __tmp_3 = { text.decay() };
             let __b = (format).with_c_bytes(|__fmt| {
@@ -888,32 +892,35 @@ pub fn __charconv_put_hex_17(
             if (::std::mem::size_of::<[i8; 64]>()) > 0 {
                 let __n = ::std::cmp::min(__b.len(), (::std::mem::size_of::<[i8; 64]>()) - 1);
                 (__tmp_3).write_c_bytes(&__b[..__n]);
-                elem!((__tmp_3), __n).write(0);
+                elem!(__tmp_3, __n).write(0);
             }
             __b.len() as i32
         };
     } else {
-        ({
+        {
             __charconv_print_6(
                 text.decay(),
                 ::std::mem::size_of::<[i8; 64]>(),
-                ('a' as i8),
+                'a' as i8,
                 precision,
-                (value as f64),
+                value as f64,
             )
-        });
+        };
     }
     {}
     p += 2;
-    'loop_: while (((p.read()) as i32) != (('p' as i8) as i32)) {
+    'loop_: while ((p.read()) as i32) != (('p' as i8) as i32) {
         'for_body: {
-            ({ std___charconv_output::put_1(LvalueRef::bind((out).clone()), (p.read())) });
+            {
+                std___charconv_output::put_1(LvalueRef::bind((out).clone()), p.read())
+            };
         }
         p.prefix_inc();
     }
-    exponent =
-        ({ libcc2rs::c_strtol((p.offset((1) as isize)), Ptr::null(), 10) as i32 } - { scale });
-    ({ __charconv_put_exponent_15(LvalueRef::bind((out).clone()), ('p' as i8), exponent, 1) });
+    exponent = { libcc2rs::c_strtol(p.offset((1) as isize), Ptr::null(), 10) as i32 } - { scale };
+    {
+        __charconv_put_exponent_15(LvalueRef::bind((out).clone()), 'p' as i8, exponent, 1)
+    };
 }
 pub fn __charconv_put_hex_18(
     out: LvalueRef<std___charconv_output>,
@@ -924,7 +931,7 @@ pub fn __charconv_put_hex_18(
     let mut scale: i32 = 0;
     if (precision < 0) && (value != 0_f64) && (value < f64::MIN_POSITIVE) {
         scale = 200;
-        value = libcc2rs::math::scalbn((value), (scale));
+        value = libcc2rs::math::scalbn(value, scale);
     }
     let text: Value<Box<[i8]>> =
         Rc::new(RefCell::new((0..64).map(|_| 0_i8).collect::<Box<[i8]>>()));
@@ -935,10 +942,10 @@ pub fn __charconv_put_hex_18(
     };
     let mut p: Ptr<i8> = text.decay();
     let mut exponent: i32 = 0;
-    if (precision > 40) {
+    if precision > 40 {
         precision = 40;
     }
-    if (precision < 0) {
+    if precision < 0 {
         {
             let mut __tmp_4 = { text.decay() };
             let __b = (format).with_c_bytes(|__fmt| {
@@ -947,32 +954,35 @@ pub fn __charconv_put_hex_18(
             if (::std::mem::size_of::<[i8; 64]>()) > 0 {
                 let __n = ::std::cmp::min(__b.len(), (::std::mem::size_of::<[i8; 64]>()) - 1);
                 (__tmp_4).write_c_bytes(&__b[..__n]);
-                elem!((__tmp_4), __n).write(0);
+                elem!(__tmp_4, __n).write(0);
             }
             __b.len() as i32
         };
     } else {
-        ({
+        {
             __charconv_print_7(
                 text.decay(),
                 ::std::mem::size_of::<[i8; 64]>(),
-                ('a' as i8),
+                'a' as i8,
                 precision,
-                (value as f64),
+                value as f64,
             )
-        });
+        };
     }
     {}
     p += 2;
-    'loop_: while (((p.read()) as i32) != (('p' as i8) as i32)) {
+    'loop_: while ((p.read()) as i32) != (('p' as i8) as i32) {
         'for_body: {
-            ({ std___charconv_output::put_1(LvalueRef::bind((out).clone()), (p.read())) });
+            {
+                std___charconv_output::put_1(LvalueRef::bind((out).clone()), p.read())
+            };
         }
         p.prefix_inc();
     }
-    exponent =
-        ({ libcc2rs::c_strtol((p.offset((1) as isize)), Ptr::null(), 10) as i32 } - { scale });
-    ({ __charconv_put_exponent_15(LvalueRef::bind((out).clone()), ('p' as i8), exponent, 1) });
+    exponent = { libcc2rs::c_strtol(p.offset((1) as isize), Ptr::null(), 10) as i32 } - { scale };
+    {
+        __charconv_put_exponent_15(LvalueRef::bind((out).clone()), 'p' as i8, exponent, 1)
+    };
 }
 pub fn __charconv_to_chars_19(
     mut first: Ptr<i8>,
@@ -987,141 +997,143 @@ pub fn __charconv_to_chars_19(
         last: (last).clone(),
         failed: false,
     }));
-    if ({
+    if {
         __charconv_put_special_12(
             LvalueRef::bind(out.as_pointer()),
             LvalueRef::bind(value.as_pointer()),
         )
-    }) {
-        return ({ std___charconv_output::result(LvalueRef::bind(out.as_pointer())) });
+    } {
+        return { std___charconv_output::result(LvalueRef::bind(out.as_pointer())) };
     }
-    if (format == std_chars_format_hex) {
-        ({
+    if format == std_chars_format_hex {
+        {
             __charconv_put_hex_16(
                 LvalueRef::bind(out.as_pointer()),
-                { (*value.borrow()) },
+                { *value.borrow() },
                 -1_i32,
             )
-        });
-        return ({ std___charconv_output::result(LvalueRef::bind(out.as_pointer())) });
+        };
+        return { std___charconv_output::result(LvalueRef::bind(out.as_pointer())) };
     }
-    let mut decimal: std___charconv_decimal = ({ __charconv_shortest_9({ (*value.borrow()) }) });
-    let mut exponent: i32 = if ((*value.borrow()) == 0_f32) {
+    let mut decimal: std___charconv_decimal = { __charconv_shortest_9({ *value.borrow() }) };
+    let mut exponent: i32 = if (*value.borrow()) == 0_f32 {
         0
     } else {
-        (decimal.exponent - 1)
+        decimal.exponent - 1
     };
-    let mut scientific: bool = (format == std_chars_format_scientific);
+    let mut scientific: bool = format == std_chars_format_scientific;
     if plain {
-        let mut point: i32 = ((decimal.size > 1) as i32);
-        let mut with_exponent: i32 = ((decimal.size + point)
+        let mut point: i32 = (decimal.size > 1) as i32;
+        let mut with_exponent: i32 = (decimal.size + point)
             + (if (exponent >= 100) || (exponent <= -100_i32) {
                 5
             } else {
                 4
-            }));
-        let mut without: i32 = if (exponent < 0) {
-            ((decimal.size + 1) - exponent)
+            });
+        let mut without: i32 = if exponent < 0 {
+            (decimal.size + 1) - exponent
         } else {
-            if ((exponent + 1) >= decimal.size) {
-                (exponent + 1)
+            if (exponent + 1) >= decimal.size {
+                exponent + 1
             } else {
-                (decimal.size + 1)
+                decimal.size + 1
             }
         };
-        scientific = (with_exponent < without);
-    } else if (format == std_chars_format_general) {
+        scientific = with_exponent < without;
+    } else if format == std_chars_format_general {
         scientific = (exponent < -4_i32) || (exponent >= 6);
     }
     if scientific {
-        ({
+        {
             std___charconv_output::put_1(
                 LvalueRef::bind(out.as_pointer()),
                 decimal.digits[(0) as usize],
             )
-        });
-        if (decimal.size > 1) {
-            ({ std___charconv_output::put_1(LvalueRef::bind(out.as_pointer()), ('.' as i8)) });
+        };
+        if decimal.size > 1 {
+            {
+                std___charconv_output::put_1(LvalueRef::bind(out.as_pointer()), '.' as i8)
+            };
             {
                 let mut i: i32 = 1;
-                'loop_: while (i < decimal.size) {
+                'loop_: while i < decimal.size {
                     'for_body: {
-                        ({
+                        {
                             std___charconv_output::put_1(
                                 LvalueRef::bind(out.as_pointer()),
                                 decimal.digits[(i) as usize],
                             )
-                        });
+                        };
                     }
                     i.prefix_inc();
                 }
             }
         }
-        ({
-            __charconv_put_exponent_15(LvalueRef::bind(out.as_pointer()), ('e' as i8), exponent, 2)
-        });
-    } else if (exponent < 0) {
-        ({
+        ({ __charconv_put_exponent_15(LvalueRef::bind(out.as_pointer()), 'e' as i8, exponent, 2) });
+    } else if exponent < 0 {
+        {
             std___charconv_output::put_2(
                 LvalueRef::bind(out.as_pointer()),
                 Ptr::<i8>::from_string_literal(b"0."),
             )
-        });
+        };
         {
             let mut i: i32 = -1_i32;
-            'loop_: while (i > exponent) {
+            'loop_: while i > exponent {
                 'for_body: {
-                    ({
-                        std___charconv_output::put_1(LvalueRef::bind(out.as_pointer()), ('0' as i8))
-                    });
+                    {
+                        std___charconv_output::put_1(LvalueRef::bind(out.as_pointer()), '0' as i8)
+                    };
                 }
                 i.prefix_dec();
             }
         }
         {
             let mut i: i32 = 0;
-            'loop_: while (i < decimal.size) {
+            'loop_: while i < decimal.size {
                 'for_body: {
-                    ({
+                    {
                         std___charconv_output::put_1(
                             LvalueRef::bind(out.as_pointer()),
                             decimal.digits[(i) as usize],
                         )
-                    });
+                    };
                 }
                 i.prefix_inc();
             }
         }
-    } else if ((exponent + 1) > decimal.size) {
-        let mut size: i32 = ({
-            __charconv_print_6(Ptr::<i8>::null(), 0_usize, ('f' as i8), 0, {
-                ((*value.borrow()) as f64)
+    } else if (exponent + 1) > decimal.size {
+        let mut size: i32 = {
+            __charconv_print_6(Ptr::<i8>::null(), 0_usize, 'f' as i8, 0, {
+                (*value.borrow()) as f64
             })
-        });
+        };
         let mut text: Ptr<i8> = Ptr::alloc_array(
             (0..((size + 1) as usize))
                 .map(|_| 0_i8)
                 .collect::<Box<[i8]>>(),
         );
-        ({
-            __charconv_print_6((text).clone(), ((size + 1) as usize), ('f' as i8), 0, {
-                ((*value.borrow()) as f64)
+        {
+            __charconv_print_6((text).clone(), (size + 1) as usize, 'f' as i8, 0, {
+                (*value.borrow()) as f64
             })
-        });
-        ({ std___charconv_output::put_2(LvalueRef::bind(out.as_pointer()), (text).clone()) });
+        };
+        {
+            std___charconv_output::put_2(LvalueRef::bind(out.as_pointer()), (text).clone())
+        };
         text.delete();
     } else {
         {
             let mut i: i32 = 0;
-            'loop_: while (i < decimal.size) {
+            'loop_: while i < decimal.size {
                 'for_body: {
-                    if (i == (exponent + 1)) {
-                        ({
+                    if i == (exponent + 1) {
+                        {
                             std___charconv_output::put_1(
                                 LvalueRef::bind(out.as_pointer()),
-                                ('.' as i8),
+                                '.' as i8,
                             )
-                        });
+                        };
                     }
                     ({
                         std___charconv_output::put_1(
@@ -1134,7 +1146,7 @@ pub fn __charconv_to_chars_19(
             }
         }
     }
-    return ({ std___charconv_output::result(LvalueRef::bind(out.as_pointer())) });
+    return { std___charconv_output::result(LvalueRef::bind(out.as_pointer())) };
 }
 pub fn __charconv_to_chars_20(
     mut first: Ptr<i8>,
@@ -1149,141 +1161,143 @@ pub fn __charconv_to_chars_20(
         last: (last).clone(),
         failed: false,
     }));
-    if ({
+    if {
         __charconv_put_special_13(
             LvalueRef::bind(out.as_pointer()),
             LvalueRef::bind(value.as_pointer()),
         )
-    }) {
-        return ({ std___charconv_output::result(LvalueRef::bind(out.as_pointer())) });
+    } {
+        return { std___charconv_output::result(LvalueRef::bind(out.as_pointer())) };
     }
-    if (format == std_chars_format_hex) {
-        ({
+    if format == std_chars_format_hex {
+        {
             __charconv_put_hex_17(
                 LvalueRef::bind(out.as_pointer()),
-                { (*value.borrow()) },
+                { *value.borrow() },
                 -1_i32,
             )
-        });
-        return ({ std___charconv_output::result(LvalueRef::bind(out.as_pointer())) });
+        };
+        return { std___charconv_output::result(LvalueRef::bind(out.as_pointer())) };
     }
-    let mut decimal: std___charconv_decimal = ({ __charconv_shortest_10({ (*value.borrow()) }) });
-    let mut exponent: i32 = if ((*value.borrow()) == 0_f64) {
+    let mut decimal: std___charconv_decimal = { __charconv_shortest_10({ *value.borrow() }) };
+    let mut exponent: i32 = if (*value.borrow()) == 0_f64 {
         0
     } else {
-        (decimal.exponent - 1)
+        decimal.exponent - 1
     };
-    let mut scientific: bool = (format == std_chars_format_scientific);
+    let mut scientific: bool = format == std_chars_format_scientific;
     if plain {
-        let mut point: i32 = ((decimal.size > 1) as i32);
-        let mut with_exponent: i32 = ((decimal.size + point)
+        let mut point: i32 = (decimal.size > 1) as i32;
+        let mut with_exponent: i32 = (decimal.size + point)
             + (if (exponent >= 100) || (exponent <= -100_i32) {
                 5
             } else {
                 4
-            }));
-        let mut without: i32 = if (exponent < 0) {
-            ((decimal.size + 1) - exponent)
+            });
+        let mut without: i32 = if exponent < 0 {
+            (decimal.size + 1) - exponent
         } else {
-            if ((exponent + 1) >= decimal.size) {
-                (exponent + 1)
+            if (exponent + 1) >= decimal.size {
+                exponent + 1
             } else {
-                (decimal.size + 1)
+                decimal.size + 1
             }
         };
-        scientific = (with_exponent < without);
-    } else if (format == std_chars_format_general) {
+        scientific = with_exponent < without;
+    } else if format == std_chars_format_general {
         scientific = (exponent < -4_i32) || (exponent >= 6);
     }
     if scientific {
-        ({
+        {
             std___charconv_output::put_1(
                 LvalueRef::bind(out.as_pointer()),
                 decimal.digits[(0) as usize],
             )
-        });
-        if (decimal.size > 1) {
-            ({ std___charconv_output::put_1(LvalueRef::bind(out.as_pointer()), ('.' as i8)) });
+        };
+        if decimal.size > 1 {
+            {
+                std___charconv_output::put_1(LvalueRef::bind(out.as_pointer()), '.' as i8)
+            };
             {
                 let mut i: i32 = 1;
-                'loop_: while (i < decimal.size) {
+                'loop_: while i < decimal.size {
                     'for_body: {
-                        ({
+                        {
                             std___charconv_output::put_1(
                                 LvalueRef::bind(out.as_pointer()),
                                 decimal.digits[(i) as usize],
                             )
-                        });
+                        };
                     }
                     i.prefix_inc();
                 }
             }
         }
-        ({
-            __charconv_put_exponent_15(LvalueRef::bind(out.as_pointer()), ('e' as i8), exponent, 2)
-        });
-    } else if (exponent < 0) {
-        ({
+        ({ __charconv_put_exponent_15(LvalueRef::bind(out.as_pointer()), 'e' as i8, exponent, 2) });
+    } else if exponent < 0 {
+        {
             std___charconv_output::put_2(
                 LvalueRef::bind(out.as_pointer()),
                 Ptr::<i8>::from_string_literal(b"0."),
             )
-        });
+        };
         {
             let mut i: i32 = -1_i32;
-            'loop_: while (i > exponent) {
+            'loop_: while i > exponent {
                 'for_body: {
-                    ({
-                        std___charconv_output::put_1(LvalueRef::bind(out.as_pointer()), ('0' as i8))
-                    });
+                    {
+                        std___charconv_output::put_1(LvalueRef::bind(out.as_pointer()), '0' as i8)
+                    };
                 }
                 i.prefix_dec();
             }
         }
         {
             let mut i: i32 = 0;
-            'loop_: while (i < decimal.size) {
+            'loop_: while i < decimal.size {
                 'for_body: {
-                    ({
+                    {
                         std___charconv_output::put_1(
                             LvalueRef::bind(out.as_pointer()),
                             decimal.digits[(i) as usize],
                         )
-                    });
+                    };
                 }
                 i.prefix_inc();
             }
         }
-    } else if ((exponent + 1) > decimal.size) {
-        let mut size: i32 = ({
-            __charconv_print_6(Ptr::<i8>::null(), 0_usize, ('f' as i8), 0, {
-                ((*value.borrow()) as f64)
+    } else if (exponent + 1) > decimal.size {
+        let mut size: i32 = {
+            __charconv_print_6(Ptr::<i8>::null(), 0_usize, 'f' as i8, 0, {
+                (*value.borrow()) as f64
             })
-        });
+        };
         let mut text: Ptr<i8> = Ptr::alloc_array(
             (0..((size + 1) as usize))
                 .map(|_| 0_i8)
                 .collect::<Box<[i8]>>(),
         );
-        ({
-            __charconv_print_6((text).clone(), ((size + 1) as usize), ('f' as i8), 0, {
-                ((*value.borrow()) as f64)
+        {
+            __charconv_print_6((text).clone(), (size + 1) as usize, 'f' as i8, 0, {
+                (*value.borrow()) as f64
             })
-        });
-        ({ std___charconv_output::put_2(LvalueRef::bind(out.as_pointer()), (text).clone()) });
+        };
+        {
+            std___charconv_output::put_2(LvalueRef::bind(out.as_pointer()), (text).clone())
+        };
         text.delete();
     } else {
         {
             let mut i: i32 = 0;
-            'loop_: while (i < decimal.size) {
+            'loop_: while i < decimal.size {
                 'for_body: {
-                    if (i == (exponent + 1)) {
-                        ({
+                    if i == (exponent + 1) {
+                        {
                             std___charconv_output::put_1(
                                 LvalueRef::bind(out.as_pointer()),
-                                ('.' as i8),
+                                '.' as i8,
                             )
-                        });
+                        };
                     }
                     ({
                         std___charconv_output::put_1(
@@ -1296,7 +1310,7 @@ pub fn __charconv_to_chars_20(
             }
         }
     }
-    return ({ std___charconv_output::result(LvalueRef::bind(out.as_pointer())) });
+    return { std___charconv_output::result(LvalueRef::bind(out.as_pointer())) };
 }
 pub fn __charconv_to_chars_21(
     mut first: Ptr<i8>,
@@ -1311,141 +1325,143 @@ pub fn __charconv_to_chars_21(
         last: (last).clone(),
         failed: false,
     }));
-    if ({
+    if {
         __charconv_put_special_14(
             LvalueRef::bind(out.as_pointer()),
             LvalueRef::bind(value.as_pointer()),
         )
-    }) {
-        return ({ std___charconv_output::result(LvalueRef::bind(out.as_pointer())) });
+    } {
+        return { std___charconv_output::result(LvalueRef::bind(out.as_pointer())) };
     }
-    if (format == std_chars_format_hex) {
-        ({
+    if format == std_chars_format_hex {
+        {
             __charconv_put_hex_18(
                 LvalueRef::bind(out.as_pointer()),
-                { (*value.borrow()) },
+                { *value.borrow() },
                 -1_i32,
             )
-        });
-        return ({ std___charconv_output::result(LvalueRef::bind(out.as_pointer())) });
+        };
+        return { std___charconv_output::result(LvalueRef::bind(out.as_pointer())) };
     }
-    let mut decimal: std___charconv_decimal = ({ __charconv_shortest_11({ (*value.borrow()) }) });
-    let mut exponent: i32 = if ((*value.borrow()) == 0_f64) {
+    let mut decimal: std___charconv_decimal = { __charconv_shortest_11({ *value.borrow() }) };
+    let mut exponent: i32 = if (*value.borrow()) == 0_f64 {
         0
     } else {
-        (decimal.exponent - 1)
+        decimal.exponent - 1
     };
-    let mut scientific: bool = (format == std_chars_format_scientific);
+    let mut scientific: bool = format == std_chars_format_scientific;
     if plain {
-        let mut point: i32 = ((decimal.size > 1) as i32);
-        let mut with_exponent: i32 = ((decimal.size + point)
+        let mut point: i32 = (decimal.size > 1) as i32;
+        let mut with_exponent: i32 = (decimal.size + point)
             + (if (exponent >= 100) || (exponent <= -100_i32) {
                 5
             } else {
                 4
-            }));
-        let mut without: i32 = if (exponent < 0) {
-            ((decimal.size + 1) - exponent)
+            });
+        let mut without: i32 = if exponent < 0 {
+            (decimal.size + 1) - exponent
         } else {
-            if ((exponent + 1) >= decimal.size) {
-                (exponent + 1)
+            if (exponent + 1) >= decimal.size {
+                exponent + 1
             } else {
-                (decimal.size + 1)
+                decimal.size + 1
             }
         };
-        scientific = (with_exponent < without);
-    } else if (format == std_chars_format_general) {
+        scientific = with_exponent < without;
+    } else if format == std_chars_format_general {
         scientific = (exponent < -4_i32) || (exponent >= 6);
     }
     if scientific {
-        ({
+        {
             std___charconv_output::put_1(
                 LvalueRef::bind(out.as_pointer()),
                 decimal.digits[(0) as usize],
             )
-        });
-        if (decimal.size > 1) {
-            ({ std___charconv_output::put_1(LvalueRef::bind(out.as_pointer()), ('.' as i8)) });
+        };
+        if decimal.size > 1 {
+            {
+                std___charconv_output::put_1(LvalueRef::bind(out.as_pointer()), '.' as i8)
+            };
             {
                 let mut i: i32 = 1;
-                'loop_: while (i < decimal.size) {
+                'loop_: while i < decimal.size {
                     'for_body: {
-                        ({
+                        {
                             std___charconv_output::put_1(
                                 LvalueRef::bind(out.as_pointer()),
                                 decimal.digits[(i) as usize],
                             )
-                        });
+                        };
                     }
                     i.prefix_inc();
                 }
             }
         }
-        ({
-            __charconv_put_exponent_15(LvalueRef::bind(out.as_pointer()), ('e' as i8), exponent, 2)
-        });
-    } else if (exponent < 0) {
-        ({
+        ({ __charconv_put_exponent_15(LvalueRef::bind(out.as_pointer()), 'e' as i8, exponent, 2) });
+    } else if exponent < 0 {
+        {
             std___charconv_output::put_2(
                 LvalueRef::bind(out.as_pointer()),
                 Ptr::<i8>::from_string_literal(b"0."),
             )
-        });
+        };
         {
             let mut i: i32 = -1_i32;
-            'loop_: while (i > exponent) {
+            'loop_: while i > exponent {
                 'for_body: {
-                    ({
-                        std___charconv_output::put_1(LvalueRef::bind(out.as_pointer()), ('0' as i8))
-                    });
+                    {
+                        std___charconv_output::put_1(LvalueRef::bind(out.as_pointer()), '0' as i8)
+                    };
                 }
                 i.prefix_dec();
             }
         }
         {
             let mut i: i32 = 0;
-            'loop_: while (i < decimal.size) {
+            'loop_: while i < decimal.size {
                 'for_body: {
-                    ({
+                    {
                         std___charconv_output::put_1(
                             LvalueRef::bind(out.as_pointer()),
                             decimal.digits[(i) as usize],
                         )
-                    });
+                    };
                 }
                 i.prefix_inc();
             }
         }
-    } else if ((exponent + 1) > decimal.size) {
-        let mut size: i32 = ({
-            __charconv_print_7(Ptr::<i8>::null(), 0_usize, ('f' as i8), 0, {
-                ((*value.borrow()) as f64)
+    } else if (exponent + 1) > decimal.size {
+        let mut size: i32 = {
+            __charconv_print_7(Ptr::<i8>::null(), 0_usize, 'f' as i8, 0, {
+                (*value.borrow()) as f64
             })
-        });
+        };
         let mut text: Ptr<i8> = Ptr::alloc_array(
             (0..((size + 1) as usize))
                 .map(|_| 0_i8)
                 .collect::<Box<[i8]>>(),
         );
-        ({
-            __charconv_print_7((text).clone(), ((size + 1) as usize), ('f' as i8), 0, {
-                ((*value.borrow()) as f64)
+        {
+            __charconv_print_7((text).clone(), (size + 1) as usize, 'f' as i8, 0, {
+                (*value.borrow()) as f64
             })
-        });
-        ({ std___charconv_output::put_2(LvalueRef::bind(out.as_pointer()), (text).clone()) });
+        };
+        {
+            std___charconv_output::put_2(LvalueRef::bind(out.as_pointer()), (text).clone())
+        };
         text.delete();
     } else {
         {
             let mut i: i32 = 0;
-            'loop_: while (i < decimal.size) {
+            'loop_: while i < decimal.size {
                 'for_body: {
-                    if (i == (exponent + 1)) {
-                        ({
+                    if i == (exponent + 1) {
+                        {
                             std___charconv_output::put_1(
                                 LvalueRef::bind(out.as_pointer()),
-                                ('.' as i8),
+                                '.' as i8,
                             )
-                        });
+                        };
                     }
                     ({
                         std___charconv_output::put_1(
@@ -1458,7 +1474,7 @@ pub fn __charconv_to_chars_21(
             }
         }
     }
-    return ({ std___charconv_output::result(LvalueRef::bind(out.as_pointer())) });
+    return { std___charconv_output::result(LvalueRef::bind(out.as_pointer())) };
 }
 pub fn __charconv_to_chars_22(
     mut first: Ptr<i8>,
@@ -1473,54 +1489,56 @@ pub fn __charconv_to_chars_22(
         last: (last).clone(),
         failed: false,
     }));
-    if ({
+    if {
         __charconv_put_special_12(
             LvalueRef::bind(out.as_pointer()),
             LvalueRef::bind(value.as_pointer()),
         )
-    }) {
-        return ({ std___charconv_output::result(LvalueRef::bind(out.as_pointer())) });
+    } {
+        return { std___charconv_output::result(LvalueRef::bind(out.as_pointer())) };
     }
-    if (precision < 0) {
+    if precision < 0 {
         precision = 6;
     }
-    if (format == std_chars_format_hex) {
-        ({
+    if format == std_chars_format_hex {
+        {
             __charconv_put_hex_16(
                 LvalueRef::bind(out.as_pointer()),
-                { (*value.borrow()) },
+                { *value.borrow() },
                 precision,
             )
-        });
-        return ({ std___charconv_output::result(LvalueRef::bind(out.as_pointer())) });
+        };
+        return { std___charconv_output::result(LvalueRef::bind(out.as_pointer())) };
     };
-    let mut letter: i8 = if (format == std_chars_format_scientific) {
-        ('e' as i8)
+    let mut letter: i8 = if format == std_chars_format_scientific {
+        'e' as i8
     } else {
-        if (format == std_chars_format_fixed) {
-            ('f' as i8)
+        if format == std_chars_format_fixed {
+            'f' as i8
         } else {
-            ('g' as i8)
+            'g' as i8
         }
     };
-    let mut size: i32 = ({
+    let mut size: i32 = {
         __charconv_print_6(Ptr::<i8>::null(), 0_usize, letter, precision, {
-            ((*value.borrow()) as f64)
+            (*value.borrow()) as f64
         })
-    });
+    };
     let mut text: Ptr<i8> = Ptr::alloc_array(
         (0..((size + 1) as usize))
             .map(|_| 0_i8)
             .collect::<Box<[i8]>>(),
     );
-    ({
-        __charconv_print_6((text).clone(), ((size + 1) as usize), letter, precision, {
-            ((*value.borrow()) as f64)
+    {
+        __charconv_print_6((text).clone(), (size + 1) as usize, letter, precision, {
+            (*value.borrow()) as f64
         })
-    });
-    ({ std___charconv_output::put_2(LvalueRef::bind(out.as_pointer()), (text).clone()) });
+    };
+    {
+        std___charconv_output::put_2(LvalueRef::bind(out.as_pointer()), (text).clone())
+    };
     text.delete();
-    return ({ std___charconv_output::result(LvalueRef::bind(out.as_pointer())) });
+    return { std___charconv_output::result(LvalueRef::bind(out.as_pointer())) };
 }
 pub fn __charconv_to_chars_23(
     mut first: Ptr<i8>,
@@ -1535,54 +1553,56 @@ pub fn __charconv_to_chars_23(
         last: (last).clone(),
         failed: false,
     }));
-    if ({
+    if {
         __charconv_put_special_13(
             LvalueRef::bind(out.as_pointer()),
             LvalueRef::bind(value.as_pointer()),
         )
-    }) {
-        return ({ std___charconv_output::result(LvalueRef::bind(out.as_pointer())) });
+    } {
+        return { std___charconv_output::result(LvalueRef::bind(out.as_pointer())) };
     }
-    if (precision < 0) {
+    if precision < 0 {
         precision = 6;
     }
-    if (format == std_chars_format_hex) {
-        ({
+    if format == std_chars_format_hex {
+        {
             __charconv_put_hex_17(
                 LvalueRef::bind(out.as_pointer()),
-                { (*value.borrow()) },
+                { *value.borrow() },
                 precision,
             )
-        });
-        return ({ std___charconv_output::result(LvalueRef::bind(out.as_pointer())) });
+        };
+        return { std___charconv_output::result(LvalueRef::bind(out.as_pointer())) };
     };
-    let mut letter: i8 = if (format == std_chars_format_scientific) {
-        ('e' as i8)
+    let mut letter: i8 = if format == std_chars_format_scientific {
+        'e' as i8
     } else {
-        if (format == std_chars_format_fixed) {
-            ('f' as i8)
+        if format == std_chars_format_fixed {
+            'f' as i8
         } else {
-            ('g' as i8)
+            'g' as i8
         }
     };
-    let mut size: i32 = ({
+    let mut size: i32 = {
         __charconv_print_6(Ptr::<i8>::null(), 0_usize, letter, precision, {
-            ((*value.borrow()) as f64)
+            (*value.borrow()) as f64
         })
-    });
+    };
     let mut text: Ptr<i8> = Ptr::alloc_array(
         (0..((size + 1) as usize))
             .map(|_| 0_i8)
             .collect::<Box<[i8]>>(),
     );
-    ({
-        __charconv_print_6((text).clone(), ((size + 1) as usize), letter, precision, {
-            ((*value.borrow()) as f64)
+    {
+        __charconv_print_6((text).clone(), (size + 1) as usize, letter, precision, {
+            (*value.borrow()) as f64
         })
-    });
-    ({ std___charconv_output::put_2(LvalueRef::bind(out.as_pointer()), (text).clone()) });
+    };
+    {
+        std___charconv_output::put_2(LvalueRef::bind(out.as_pointer()), (text).clone())
+    };
     text.delete();
-    return ({ std___charconv_output::result(LvalueRef::bind(out.as_pointer())) });
+    return { std___charconv_output::result(LvalueRef::bind(out.as_pointer())) };
 }
 pub fn __charconv_to_chars_24(
     mut first: Ptr<i8>,
@@ -1597,57 +1617,59 @@ pub fn __charconv_to_chars_24(
         last: (last).clone(),
         failed: false,
     }));
-    if ({
+    if {
         __charconv_put_special_14(
             LvalueRef::bind(out.as_pointer()),
             LvalueRef::bind(value.as_pointer()),
         )
-    }) {
-        return ({ std___charconv_output::result(LvalueRef::bind(out.as_pointer())) });
+    } {
+        return { std___charconv_output::result(LvalueRef::bind(out.as_pointer())) };
     }
-    if (precision < 0) {
+    if precision < 0 {
         precision = 6;
     }
-    if (format == std_chars_format_hex) {
-        ({
+    if format == std_chars_format_hex {
+        {
             __charconv_put_hex_18(
                 LvalueRef::bind(out.as_pointer()),
-                { (*value.borrow()) },
+                { *value.borrow() },
                 precision,
             )
-        });
-        return ({ std___charconv_output::result(LvalueRef::bind(out.as_pointer())) });
+        };
+        return { std___charconv_output::result(LvalueRef::bind(out.as_pointer())) };
     };
-    let mut letter: i8 = if (format == std_chars_format_scientific) {
-        ('e' as i8)
+    let mut letter: i8 = if format == std_chars_format_scientific {
+        'e' as i8
     } else {
-        if (format == std_chars_format_fixed) {
-            ('f' as i8)
+        if format == std_chars_format_fixed {
+            'f' as i8
         } else {
-            ('g' as i8)
+            'g' as i8
         }
     };
-    let mut size: i32 = ({
+    let mut size: i32 = {
         __charconv_print_7(Ptr::<i8>::null(), 0_usize, letter, precision, {
-            ((*value.borrow()) as f64)
+            (*value.borrow()) as f64
         })
-    });
+    };
     let mut text: Ptr<i8> = Ptr::alloc_array(
         (0..((size + 1) as usize))
             .map(|_| 0_i8)
             .collect::<Box<[i8]>>(),
     );
-    ({
-        __charconv_print_7((text).clone(), ((size + 1) as usize), letter, precision, {
-            ((*value.borrow()) as f64)
+    {
+        __charconv_print_7((text).clone(), (size + 1) as usize, letter, precision, {
+            (*value.borrow()) as f64
         })
-    });
-    ({ std___charconv_output::put_2(LvalueRef::bind(out.as_pointer()), (text).clone()) });
+    };
+    {
+        std___charconv_output::put_2(LvalueRef::bind(out.as_pointer()), (text).clone())
+    };
     text.delete();
-    return ({ std___charconv_output::result(LvalueRef::bind(out.as_pointer())) });
+    return { std___charconv_output::result(LvalueRef::bind(out.as_pointer())) };
 }
 pub fn to_chars_25(mut first: Ptr<i8>, mut last: Ptr<i8>, mut value: f32) -> std_to_chars_result {
-    return ({ __charconv_to_chars_19(first, last, value, <std_chars_format>::default(), true) });
+    return { __charconv_to_chars_19(first, last, value, <std_chars_format>::default(), true) };
 }
 pub fn to_chars_26(
     mut first: Ptr<i8>,
@@ -1655,7 +1677,7 @@ pub fn to_chars_26(
     mut value: f32,
     mut format: std_chars_format,
 ) -> std_to_chars_result {
-    return ({ __charconv_to_chars_19(first, last, value, format, false) });
+    return { __charconv_to_chars_19(first, last, value, format, false) };
 }
 pub fn to_chars_27(
     mut first: Ptr<i8>,
@@ -1664,10 +1686,10 @@ pub fn to_chars_27(
     mut format: std_chars_format,
     mut precision: i32,
 ) -> std_to_chars_result {
-    return ({ __charconv_to_chars_22(first, last, value, format, precision) });
+    return { __charconv_to_chars_22(first, last, value, format, precision) };
 }
 pub fn to_chars_28(mut first: Ptr<i8>, mut last: Ptr<i8>, mut value: f64) -> std_to_chars_result {
-    return ({ __charconv_to_chars_20(first, last, value, <std_chars_format>::default(), true) });
+    return { __charconv_to_chars_20(first, last, value, <std_chars_format>::default(), true) };
 }
 pub fn to_chars_29(
     mut first: Ptr<i8>,
@@ -1675,7 +1697,7 @@ pub fn to_chars_29(
     mut value: f64,
     mut format: std_chars_format,
 ) -> std_to_chars_result {
-    return ({ __charconv_to_chars_20(first, last, value, format, false) });
+    return { __charconv_to_chars_20(first, last, value, format, false) };
 }
 pub fn to_chars_30(
     mut first: Ptr<i8>,
@@ -1684,10 +1706,10 @@ pub fn to_chars_30(
     mut format: std_chars_format,
     mut precision: i32,
 ) -> std_to_chars_result {
-    return ({ __charconv_to_chars_23(first, last, value, format, precision) });
+    return { __charconv_to_chars_23(first, last, value, format, precision) };
 }
 pub fn to_chars_31(mut first: Ptr<i8>, mut last: Ptr<i8>, mut value: f64) -> std_to_chars_result {
-    return ({ __charconv_to_chars_21(first, last, value, <std_chars_format>::default(), true) });
+    return { __charconv_to_chars_21(first, last, value, <std_chars_format>::default(), true) };
 }
 pub fn to_chars_32(
     mut first: Ptr<i8>,
@@ -1695,7 +1717,7 @@ pub fn to_chars_32(
     mut value: f64,
     mut format: std_chars_format,
 ) -> std_to_chars_result {
-    return ({ __charconv_to_chars_21(first, last, value, format, false) });
+    return { __charconv_to_chars_21(first, last, value, format, false) };
 }
 pub fn to_chars_33(
     mut first: Ptr<i8>,
@@ -1704,20 +1726,20 @@ pub fn to_chars_33(
     mut format: std_chars_format,
     mut precision: i32,
 ) -> std_to_chars_result {
-    return ({ __charconv_to_chars_24(first, last, value, format, precision) });
+    return { __charconv_to_chars_24(first, last, value, format, precision) };
 }
 impl std_basic_string_view_char__std_char_traits_char__ {
     pub fn constructor_5_1(this: Ptr<Self>, mut first: Ptr<i8>, mut last: Ptr<i8>) {
-        field!(this, data_).write(if ({ (first).clone() } == { (last).clone() }) {
+        field!(this, data_).write(if { (first).clone() } == { (last).clone() } {
             Ptr::<i8>::null()
         } else {
             (first).clone()
         });
-        field!(this, size_).write(((((last).clone() - (first).clone()) as i64) as usize));
+        field!(this, size_).write((((last).clone() - (first).clone()) as i64) as usize);
     }
 }
 libcc2rs::shared_static!(
-    pub static npos_34: Value<usize> = Rc::new(RefCell::new((-1_i32 as usize)));
+    pub static npos_34: Value<usize> = Rc::new(RefCell::new(-1_i32 as usize));
 );
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -1742,9 +1764,9 @@ impl std_basic_string_view_char__std_char_traits_char__ {
     }
     pub fn constructor_4(this: Ptr<Self>, mut chars: Ptr<i8>) {
         field!(this, data_).write((chars).clone());
-        field!(this, size_).write(
-            ({ std_basic_string_view_char__std_char_traits_char__::__length((chars).clone()) }),
-        );
+        field!(this, size_).write({
+            std_basic_string_view_char__std_char_traits_char__::__length((chars).clone())
+        });
     }
     pub fn begin(this: LvalueRef<Const<Self>>) -> Ptr<i8> {
         let this = this.const_cast();
@@ -1774,12 +1796,12 @@ impl std_basic_string_view_char__std_char_traits_char__ {
         mut n: usize,
     ) -> std_basic_string_view_char__std_char_traits_char__ {
         let this = this.const_cast();
-        if (pos > field!(this, size_).read()) {
-            ({
+        if pos > field!(this, size_).read() {
+            {
                 throwing___throw_out_of_range_35(Ptr::<i8>::from_string_literal(
                     b"basic_string_view::substr",
                 ))
-            });
+            };
         }
         return {
             let __v: Value<std_basic_string_view_char__std_char_traits_char__> =
@@ -1787,7 +1809,7 @@ impl std_basic_string_view_char__std_char_traits_char__ {
             std_basic_string_view_char__std_char_traits_char__::constructor_3(
                 __v.as_pointer(),
                 field!(this, data_).cloned().offset((pos) as isize),
-                if (n < (field!(this, size_).read()).wrapping_sub(pos)) {
+                if n < (field!(this, size_).read()).wrapping_sub(pos) {
                     n
                 } else {
                     (field!(this, size_).read()).wrapping_sub(pos)
@@ -1800,20 +1822,20 @@ impl std_basic_string_view_char__std_char_traits_char__ {
         let _noexcept = ::libcc2rs::NoExcept::new();
         let this = this.const_cast();
         let c: Value<i8> = Rc::new(RefCell::new(c));
-        'loop_: while (pos < field!(this, size_).read()) {
+        'loop_: while pos < field!(this, size_).read() {
             'for_body: {
-                if ({
+                if {
                     char_traits_eq_36(
                         LvalueRef::bind(field!(this, data_).cloned().offset((pos) as isize)),
                         LvalueRef::bind(c.as_pointer()),
                     )
-                }) {
+                } {
                     return pos;
                 }
             }
             pos.prefix_inc();
         }
-        return (18446744073709551615 as usize);
+        return 18446744073709551615 as usize;
     }
     fn __length(mut chars: Ptr<i8>) -> usize {
         let mut n: usize = 0_usize;
@@ -1957,7 +1979,7 @@ impl std_logic_error {
     }
     pub fn what(this: LvalueRef<Const<Self>>) -> Ptr<i8> {
         let this = this.const_cast();
-        return (field_ref!(this, __what).decay());
+        return field_ref!(this, __what).decay();
     }
     pub fn constructor_4(this: Ptr<Self>, _a0: LvalueRef<Const<std_logic_error>>) {
         let _a0 = _a0.const_cast();
@@ -2248,7 +2270,7 @@ impl std_runtime_error {
     }
     pub fn what(this: LvalueRef<Const<Self>>) -> Ptr<i8> {
         let this = this.const_cast();
-        return (field_ref!(this, __what).decay());
+        return field_ref!(this, __what).decay();
     }
     pub fn constructor_4(this: Ptr<Self>, _a0: LvalueRef<Const<std_runtime_error>>) {
         let _a0 = _a0.const_cast();
@@ -2472,20 +2494,16 @@ impl std_basic_format_parse_context_char_ {
     ) {
         let format: Value<std_basic_string_view_char__std_char_traits_char__> =
             Rc::new(RefCell::new(format));
-        field!(this, _M_begin).write(
-            ({
-                std_basic_string_view_char__std_char_traits_char__::begin(LvalueRef::bind(
-                    format.as_pointer(),
-                ))
-            }),
-        );
-        field!(this, _M_end).write(
-            ({
-                std_basic_string_view_char__std_char_traits_char__::end(LvalueRef::bind(
-                    format.as_pointer(),
-                ))
-            }),
-        );
+        field!(this, _M_begin).write({
+            std_basic_string_view_char__std_char_traits_char__::begin(LvalueRef::bind(
+                format.as_pointer(),
+            ))
+        });
+        field!(this, _M_end).write({
+            std_basic_string_view_char__std_char_traits_char__::end(LvalueRef::bind(
+                format.as_pointer(),
+            ))
+        });
         field!(this, _M_next).write(0_usize);
         field!(this, _M_indexing).write(0);
     }
@@ -2503,26 +2521,26 @@ impl std_basic_format_parse_context_char_ {
     }
     pub fn next_arg_id(this: LvalueRef<Self>) -> usize {
         let this = this.as_pointer();
-        ({
+        {
             std_basic_format_parse_context_char_::_M_set_indexing(LvalueRef::bind(this.clone()), 1)
-        });
+        };
         return field!(this, _M_next).with_mut(|__v| __v.postfix_inc());
     }
     pub fn check_arg_id(this: LvalueRef<Self>, mut _a0: usize) {
         let this = this.as_pointer();
-        ({
+        {
             std_basic_format_parse_context_char_::_M_set_indexing(LvalueRef::bind(this.clone()), 2)
-        });
+        };
     }
     fn _M_set_indexing(this: LvalueRef<Self>, mut indexing: i32) {
         let this = this.as_pointer();
         if (field!(this, _M_indexing).read() != 0) && (field!(this, _M_indexing).read() != indexing)
         {
-            ({
+            {
                 __throw_format_error_38(Ptr::<i8>::from_string_literal(
                     b"format error: conflicting indexing style in format string",
                 ))
-            });
+            };
         }
         field!(this, _M_indexing).write(indexing);
     }
@@ -2553,9 +2571,9 @@ impl std_formatter_bool__char_ {
             != (('s' as i8) as i32))
             && ((field!(field!(field!(this, __base), _M_spec), type_).read() as i32) != 0)
         {
-            return ({
-                std___format___integer_formatter_char___s__::_M_format_value_5_unsigned_int_class_std_back_insert_iterator_class_std_basic_string_char___ ( LvalueRef::bind(field_ptr!(this , __base) ) , ( value as u32 ) , LvalueRef ::bind ( (context ).clone() ) , )
-            });
+            return {
+                std___format___integer_formatter_char___s__::_M_format_value_5_unsigned_int_class_std_back_insert_iterator_class_std_basic_string_char___ ( LvalueRef::bind(field_ptr!(this , __base) ) ,   value as u32   , LvalueRef ::bind ( (context ).clone() ) , )
+            };
         }
         object!(
             name,
@@ -2565,29 +2583,29 @@ impl std_formatter_bool__char_ {
                 Ptr::<i8>::from_string_literal(b"false")
             })
         );
-        object!(text, (Vec<i8>), |text| {
+        object!(text, Vec<i8>, |text| {
             temporary!(__tmp_6: Value<CxxAllocator<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            ({
+            {
                 temporary!(__tmp_6 = Rc::new(RefCell::new(CxxAllocator::zero_init())));
                 basic_string_construct_39(
                     text.clone(),
-                    ({
+                    {
                         std_basic_string_view_char__std_char_traits_char__::begin(LvalueRef::bind(
                             name.as_pointer(),
                         ))
-                    }),
-                    ({
+                    },
+                    {
                         std_basic_string_view_char__std_char_traits_char__::end(LvalueRef::bind(
                             name.as_pointer(),
                         ))
-                    }),
+                    },
                     LvalueRef::bind(__tmp_6.as_pointer()),
                 )
-            })
+            }
         });
-        return ({
-            std___format___integer_formatter_char___s__::_M_format_text_2_class_std_back_insert_iterator_class_std_basic_string_char___ ( LvalueRef::bind(field_ptr!(this , __base) ) , ( { basic_string_convert_40 ( LvalueRef ::bind ( text .as_pointer() ) , ) } ) , LvalueRef ::bind ( (context ).clone() ) , )
-        });
+        return {
+            std___format___integer_formatter_char___s__::_M_format_text_2_class_std_back_insert_iterator_class_std_basic_string_char___ ( LvalueRef::bind(field_ptr!(this , __base) ) ,   { basic_string_convert_40 ( LvalueRef ::bind ( text .as_pointer() ) , ) }   , LvalueRef ::bind ( (context ).clone() ) , )
+        };
     }
 }
 impl Default for std_formatter_bool__char_ {
@@ -2627,13 +2645,13 @@ impl std_formatter_char__char_ {
                 == (('?' as i8) as i32))
             || ((field!(field!(field!(this, __base), _M_spec), type_).read() as i32) == 0)
         {
-            return ({
+            return {
                 std___format___integer_formatter_char___c__::_M_format_char_3_class_std_back_insert_iterator_class_std_basic_string_char___ ( LvalueRef::bind(field_ptr!(this , __base) ) , c , LvalueRef ::bind ( (context ).clone() ) , )
-            });
+            };
         }
-        return ({
-            std___format___integer_formatter_char___c__::_M_format_value_5_unsigned_char_class_std_back_insert_iterator_class_std_basic_string_char___ ( LvalueRef::bind(field_ptr!(this , __base) ) , ( c as u8 ) , LvalueRef ::bind ( (context ).clone() ) , )
-        });
+        return {
+            std___format___integer_formatter_char___c__::_M_format_value_5_unsigned_char_class_std_back_insert_iterator_class_std_basic_string_char___ ( LvalueRef::bind(field_ptr!(this , __base) ) ,   c as u8   , LvalueRef ::bind ( (context ).clone() ) , )
+        };
     }
 }
 impl Default for std_formatter_char__char_ {
@@ -2667,9 +2685,9 @@ impl std_formatter___int128__char_ {
     {
         let this = this.const_cast();
         let context = context.as_pointer();
-        return ({
+        return {
             std___format___integer_formatter_char___d__::_M_format_value_5___int128_class_std_back_insert_iterator_class_std_basic_string_char___ ( LvalueRef::bind(field_ptr!(this , __base) ) , value , LvalueRef ::bind ( (context ).clone() ) , )
-        });
+        };
     }
 }
 impl Default for std_formatter___int128__char_ {
@@ -2703,9 +2721,9 @@ impl std_formatter_unsigned___int128__char_ {
     {
         let this = this.const_cast();
         let context = context.as_pointer();
-        return ({
+        return {
             std___format___integer_formatter_char___d__::_M_format_value_5_unsigned___int128_class_std_back_insert_iterator_class_std_basic_string_char___ ( LvalueRef::bind(field_ptr!(this , __base) ) , value , LvalueRef ::bind ( (context ).clone() ) , )
-        });
+        };
     }
 }
 impl Default for std_formatter_unsigned___int128__char_ {
@@ -2739,9 +2757,9 @@ impl std_formatter_float__char_ {
     {
         let this = this.const_cast();
         let context = context.as_pointer();
-        return ({
+        return {
             std___format___float_formatter_char_::_M_format_value_2_float_class_std_back_insert_iterator_class_std_basic_string_char___ ( LvalueRef::bind(field_ptr!(this , __base) ) , value , LvalueRef ::bind ( (context ).clone() ) , )
-        });
+        };
     }
 }
 impl Default for std_formatter_float__char_ {
@@ -2775,9 +2793,9 @@ impl std_formatter_double__char_ {
     {
         let this = this.const_cast();
         let context = context.as_pointer();
-        return ({
+        return {
             std___format___float_formatter_char_::_M_format_value_2_double_class_std_back_insert_iterator_class_std_basic_string_char___ ( LvalueRef::bind(field_ptr!(this , __base) ) , value , LvalueRef ::bind ( (context ).clone() ) , )
-        });
+        };
     }
 }
 impl Default for std_formatter_double__char_ {
@@ -2811,9 +2829,9 @@ impl std_formatter_long_double__char_ {
     {
         let this = this.const_cast();
         let context = context.as_pointer();
-        return ({
+        return {
             std___format___float_formatter_char_::_M_format_value_2_long_double_class_std_back_insert_iterator_class_std_basic_string_char___ ( LvalueRef::bind(field_ptr!(this , __base) ) , value , LvalueRef ::bind ( (context ).clone() ) , )
-        });
+        };
     }
 }
 impl Default for std_formatter_long_double__char_ {
@@ -2849,10 +2867,10 @@ impl std_formatter_std_basic_string_view_char__std_char_traits_char____char_ {
         let context = context.as_pointer();
         let text: Value<std_basic_string_view_char__std_char_traits_char__> =
             Rc::new(RefCell::new(text));
-        return ({
-            std___format___string_formatter_char_::format_2_class_std_back_insert_iterator_class_std_basic_string_char___ ( LvalueRef::bind(field_ptr!(this , __base) ) , { let __v: Value<std_basic_string_view_char__std_char_traits_char__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())); std_basic_string_view_char__std_char_traits_char__::constructor_3(__v.as_pointer(), ( { std_basic_string_view_char__std_char_traits_char__::data ( LvalueRef::bind(text .as_pointer() ) , ) } ) , ( { std_basic_string_view_char__std_char_traits_char__::size ( LvalueRef::bind(text .as_pointer() ) , ) } ) ) ;
+        return {
+            std___format___string_formatter_char_::format_2_class_std_back_insert_iterator_class_std_basic_string_char___ ( LvalueRef::bind(field_ptr!(this , __base) ) , { let __v: Value<std_basic_string_view_char__std_char_traits_char__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())); std_basic_string_view_char__std_char_traits_char__::constructor_3(__v.as_pointer(),   { std_basic_string_view_char__std_char_traits_char__::data ( LvalueRef::bind(text .as_pointer() ) , ) }   ,   { std_basic_string_view_char__std_char_traits_char__::size ( LvalueRef::bind(text .as_pointer() ) , ) }   ) ;
 Rc::try_unwrap(__v).ok().unwrap().into_inner() } , LvalueRef ::bind ( (context ).clone() ) , )
-        });
+        };
     }
 }
 impl Default for std_formatter_std_basic_string_view_char__std_char_traits_char____char_ {
@@ -2885,23 +2903,22 @@ impl std_formatter_const_void_ptr__char_ {
             parser,
             std___format___spec_parser_char_::constructor_1(LvalueRef::bind((context).clone()))
         );
-        ({
+        {
             std___format___spec_parser_char_::fill_and_align(LvalueRef::bind(parser.as_pointer()))
-        });
-        let __rhs = ({
-            std___format___spec_parser_char_::flag(
-                LvalueRef::bind(parser.as_pointer()),
-                ('0' as i8),
-            )
-        });
+        };
+        let __rhs = {
+            std___format___spec_parser_char_::flag(LvalueRef::bind(parser.as_pointer()), '0' as i8)
+        };
         (*parser.borrow_mut()).spec.zero = __rhs;
-        ({ std___format___spec_parser_char_::width(LvalueRef::bind(parser.as_pointer())) });
-        ({
+        {
+            std___format___spec_parser_char_::width(LvalueRef::bind(parser.as_pointer()))
+        };
+        {
             std___format___spec_parser_char_::type_(
                 LvalueRef::bind(parser.as_pointer()),
                 Ptr::<i8>::from_string_literal(b"pP"),
             )
-        });
+        };
         field!(this, _M_spec).write({ (*parser.borrow()).spec });
         return { (*parser.borrow()).first.clone() };
     }
@@ -2921,23 +2938,23 @@ impl std_formatter_const_void_ptr__char_ {
         let mut end: Ptr<i8> = buffer
             .decay()
             .offset((::std::mem::size_of::<[i8; 18]>()) as isize);
-        let mut begin: Ptr<i8> = ({
+        let mut begin: Ptr<i8> = {
             __write_digits_41(
                 (end).clone(),
-                ((pointer.to_int() as u64) as u128),
+                (pointer.to_int() as u64) as u128,
                 16_u32,
-                ((field!(field!(this, _M_spec), type_).read() as i32) == (('P' as i8) as i32)),
+                (field!(field!(this, _M_spec), type_).read() as i32) == (('P' as i8) as i32),
             )
-        });
+        };
         (*begin.prefix_dec()).write(
-            if ((field!(field!(this, _M_spec), type_).read() as i32) == (('P' as i8) as i32)) {
-                ('X' as i8)
+            if (field!(field!(this, _M_spec), type_).read() as i32) == (('P' as i8) as i32) {
+                'X' as i8
             } else {
-                ('x' as i8)
+                'x' as i8
             },
         );
-        (*begin.prefix_dec()).write(('0' as i8));
-        return ({
+        (*begin.prefix_dec()).write('0' as i8);
+        return {
             __write_number_42(
                 {
                     let __v: Value<std_basic_string_view_char__std_char_traits_char__> =
@@ -2945,7 +2962,7 @@ impl std_formatter_const_void_ptr__char_ {
                     std_basic_string_view_char__std_char_traits_char__::constructor_3(
                         __v.as_pointer(),
                         (begin).clone(),
-                        ((((end).clone() - (begin).clone()) as i64) as usize),
+                        (((end).clone() - (begin).clone()) as i64) as usize,
                     );
                     Rc::try_unwrap(__v).ok().unwrap().into_inner()
                 },
@@ -2954,7 +2971,7 @@ impl std_formatter_const_void_ptr__char_ {
                 LvalueRef::bind((context).clone()),
                 LvalueRef::bind(field_ptr!(this, _M_spec)),
             )
-        });
+        };
     }
 }
 impl Default for std_formatter_const_void_ptr__char_ {
@@ -2972,7 +2989,7 @@ impl Default for std_formatter_const_void_ptr__char_ {
 #[derive(Clone, CppRecord, VaArg, TriviallyCopyable)]
 #[byte_size(16)]
 pub struct std_basic_format_arg_std_basic_format_context_std_back_insert_iterator_std_basic_string_char____char___handle { #[offset(0)] #[byte_size(8)] _M_object : AnyPtr , #[offset(8)] #[byte_size(8)] _M_format : FnPtr<fn(LvalueRef<std_basic_format_parse_context_char_ >,LvalueRef<std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char_ >,AnyPtr ,)> , }
-impl std_basic_format_arg_std_basic_format_context_std_back_insert_iterator_std_basic_string_char____char___handle { pub fn format ( this: LvalueRef<Const<Self>> , parse: LvalueRef<std_basic_format_parse_context_char_ >, context: LvalueRef<std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char_ >, ) { let this = this.const_cast(); let parse = parse.as_pointer(); let context = context.as_pointer(); ( { field!(this , _M_format).cloned() .call ( LvalueRef ::bind ( (parse ).clone() ) , LvalueRef ::bind ( (context ).clone() ) , field!(this , _M_object).cloned() , ) } ) ;
+impl std_basic_format_arg_std_basic_format_context_std_back_insert_iterator_std_basic_string_char____char___handle { pub fn format ( this: LvalueRef<Const<Self>> , parse: LvalueRef<std_basic_format_parse_context_char_ >, context: LvalueRef<std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char_ >, ) { let this = this.const_cast(); let parse = parse.as_pointer(); let context = context.as_pointer();   { field!(this , _M_format).cloned() .call ( LvalueRef ::bind ( (parse ).clone() ) , LvalueRef ::bind ( (context ).clone() ) , field!(this , _M_object).cloned() , ) }   ;
 } pub  fn constructor_1(this: Ptr<Self>, ) { this.write(<Self as Default>::default()); } }
 impl Default for std_basic_format_arg_std_basic_format_context_std_back_insert_iterator_std_basic_string_char____char___handle { fn default() -> Self { { std_basic_format_arg_std_basic_format_context_std_back_insert_iterator_std_basic_string_char____char___handle { _M_object : AnyPtr::default() , _M_format : FnPtr::<fn(LvalueRef<std_basic_format_parse_context_char_ >,LvalueRef<std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char_ >,AnyPtr ,)>::null() , } } } }
 #[derive(TypeTraits)]
@@ -2983,35 +3000,35 @@ impl Default for std_basic_format_arg_std_basic_format_context_std_back_insert_i
 pub struct std_basic_format_arg_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char__ { #[offset(0)] #[byte_size(4)] _M_kind : std___format___kind , #[offset(4)] _M_char : i8 , #[offset(16)] _M_signed : i128 , #[offset(32)] _M_unsigned : u128 , #[offset(48)] #[byte_size(16)] _M_real : f64 , #[offset(64)] #[byte_size(16)] _M_text : std_basic_string_view_char__std_char_traits_char__ , #[offset(80)] #[byte_size(8)] _M_pointer : AnyPtr , #[offset(88)] #[byte_size(16)] _M_handle : std_basic_format_arg_std_basic_format_context_std_back_insert_iterator_std_basic_string_char____char___handle , }
 impl std_basic_format_arg_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char__ { pub  fn constructor_1(this: Ptr<Self>, ) { this.write(<Self as Default>::default()); } pub fn _M_format ( this: LvalueRef<Const<Self>> , parse: LvalueRef<std_basic_format_parse_context_char_ >, context: LvalueRef<std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char_ >, ) { let this = this.const_cast(); let parse = parse.as_pointer(); let context = context.as_pointer(); ;
 ;
-switch! ( match field!(this , _M_kind).read() { __v if __v == std___format___kind_none  => { ( { __invalid_arg_id_43 ( ) } ) ;
-}, __v if __v == std___format___kind_boolean  => { ( { std_basic_format_arg_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char__::_S_format_6__Bool ( ( field!(this , _M_unsigned).read() != 0_u128 ) , LvalueRef ::bind ( (parse ).clone() ) , LvalueRef ::bind ( (context ).clone() ) , ) } ) ;
+switch! ( match field!(this , _M_kind).read() { __v if __v == std___format___kind_none  => {   { __invalid_arg_id_43 ( ) }   ;
+}, __v if __v == std___format___kind_boolean  => {   { std_basic_format_arg_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char__::_S_format_6__Bool (   field!(this , _M_unsigned).read() != 0_u128   , LvalueRef ::bind ( (parse ).clone() ) , LvalueRef ::bind ( (context ).clone() ) , ) }   ;
 return ;
 ;
-}, __v if __v == std___format___kind_character  => { ( { std_basic_format_arg_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char__::_S_format_6_char ( field!(this , _M_char).read() , LvalueRef ::bind ( (parse ).clone() ) , LvalueRef ::bind ( (context ).clone() ) , ) } ) ;
+}, __v if __v == std___format___kind_character  => {   { std_basic_format_arg_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char__::_S_format_6_char ( field!(this , _M_char).read() , LvalueRef ::bind ( (parse ).clone() ) , LvalueRef ::bind ( (context ).clone() ) , ) }   ;
 return ;
 ;
-}, __v if __v == std___format___kind_integer || __v == std___format___kind_long_integer || __v == std___format___kind_widest_integer  => { ( { std_basic_format_arg_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char__::_S_format_6___int128 ( field!(this , _M_signed).read() , LvalueRef ::bind ( (parse ).clone() ) , LvalueRef ::bind ( (context ).clone() ) , ) } ) ;
+}, __v if __v == std___format___kind_integer || __v == std___format___kind_long_integer || __v == std___format___kind_widest_integer  => {   { std_basic_format_arg_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char__::_S_format_6___int128 ( field!(this , _M_signed).read() , LvalueRef ::bind ( (parse ).clone() ) , LvalueRef ::bind ( (context ).clone() ) , ) }   ;
 return ;
 ;
-}, __v if __v == std___format___kind_unsigned_integer || __v == std___format___kind_unsigned_long_integer || __v == std___format___kind_unsigned_widest_integer  => { ( { std_basic_format_arg_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char__::_S_format_6_unsigned___int128 ( field!(this , _M_unsigned).read() , LvalueRef ::bind ( (parse ).clone() ) , LvalueRef ::bind ( (context ).clone() ) , ) } ) ;
+}, __v if __v == std___format___kind_unsigned_integer || __v == std___format___kind_unsigned_long_integer || __v == std___format___kind_unsigned_widest_integer  => {   { std_basic_format_arg_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char__::_S_format_6_unsigned___int128 ( field!(this , _M_unsigned).read() , LvalueRef ::bind ( (parse ).clone() ) , LvalueRef ::bind ( (context ).clone() ) , ) }   ;
 return ;
 ;
-}, __v if __v == std___format___kind_single  => { ( { std_basic_format_arg_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char__::_S_format_6_float ( ( field!(this , _M_real).read() as f32 ) , LvalueRef ::bind ( (parse ).clone() ) , LvalueRef ::bind ( (context ).clone() ) , ) } ) ;
+}, __v if __v == std___format___kind_single  => {   { std_basic_format_arg_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char__::_S_format_6_float (   field!(this , _M_real).read() as f32   , LvalueRef ::bind ( (parse ).clone() ) , LvalueRef ::bind ( (context ).clone() ) , ) }   ;
 return ;
 ;
-}, __v if __v == std___format___kind_real  => { ( { std_basic_format_arg_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char__::_S_format_6_double ( field!(this , _M_real).read() , LvalueRef ::bind ( (parse ).clone() ) , LvalueRef ::bind ( (context ).clone() ) , ) } ) ;
+}, __v if __v == std___format___kind_real  => {   { std_basic_format_arg_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char__::_S_format_6_double ( field!(this , _M_real).read() , LvalueRef ::bind ( (parse ).clone() ) , LvalueRef ::bind ( (context ).clone() ) , ) }   ;
 return ;
 ;
-}, __v if __v == std___format___kind_long_real  => { ( { std_basic_format_arg_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char__::_S_format_6_long_double ( field!(this , _M_real).read() , LvalueRef ::bind ( (parse ).clone() ) , LvalueRef ::bind ( (context ).clone() ) , ) } ) ;
+}, __v if __v == std___format___kind_long_real  => {   { std_basic_format_arg_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char__::_S_format_6_long_double ( field!(this , _M_real).read() , LvalueRef ::bind ( (parse ).clone() ) , LvalueRef ::bind ( (context ).clone() ) , ) }   ;
 return ;
 ;
-}, __v if __v == std___format___kind_c_string || __v == std___format___kind_string  => { ( { std_basic_format_arg_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char__::_S_format_6_class_std_basic_string_view_char_ ( field!(this , _M_text).cloned() , LvalueRef ::bind ( (parse ).clone() ) , LvalueRef ::bind ( (context ).clone() ) , ) } ) ;
+}, __v if __v == std___format___kind_c_string || __v == std___format___kind_string  => {   { std_basic_format_arg_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char__::_S_format_6_class_std_basic_string_view_char_ ( field!(this , _M_text).cloned() , LvalueRef ::bind ( (parse ).clone() ) , LvalueRef ::bind ( (context ).clone() ) , ) }   ;
 return ;
 ;
-}, __v if __v == std___format___kind_pointer  => { ( { std_basic_format_arg_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char__::_S_format_6_const_void_ptr ( field!(this , _M_pointer).cloned() , LvalueRef ::bind ( (parse ).clone() ) , LvalueRef ::bind ( (context ).clone() ) , ) } ) ;
+}, __v if __v == std___format___kind_pointer  => {   { std_basic_format_arg_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char__::_S_format_6_const_void_ptr ( field!(this , _M_pointer).cloned() , LvalueRef ::bind ( (parse ).clone() ) , LvalueRef ::bind ( (context ).clone() ) , ) }   ;
 return ;
 ;
-}, __v if __v == std___format___kind_handle  => { ( { std_basic_format_arg_std_basic_format_context_std_back_insert_iterator_std_basic_string_char____char___handle::format ( LvalueRef::bind(field_ptr!(this , _M_handle) ) , LvalueRef ::bind ( (parse ).clone() ) , LvalueRef ::bind ( (context ).clone() ) , ) } ) ;
+}, __v if __v == std___format___kind_handle  => {   { std_basic_format_arg_std_basic_format_context_std_back_insert_iterator_std_basic_string_char____char___handle::format ( LvalueRef::bind(field_ptr!(this , _M_handle) ) , LvalueRef ::bind ( (parse ).clone() ) , LvalueRef ::bind ( (context ).clone() ) , ) }   ;
 },  _ => {} } ) ;
 } pub fn _S_make_3_int ( value: LvalueRef<i32 >, ) -> std_basic_format_arg_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char__ { let value = value.as_pointer(); ;
 ;
@@ -3020,8 +3037,8 @@ return ;
 let mut arg : std_basic_format_arg_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char__ = <std_basic_format_arg_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char__ >::default() ;
 ;
 ;
-{ { { { { arg . _M_kind = if ( ::std::mem::size_of::<i32>() <= ::std::mem::size_of::<i32>() ) { std___format___kind_integer } else { if ( ::std::mem::size_of::<i32>() <= ::std::mem::size_of::<i64>() ) { std___format___kind_long_integer } else { std___format___kind_widest_integer } } ;
-arg . _M_signed = ( (value.read()) as i128 ) ;
+{ { { { { arg . _M_kind = if   ::std::mem::size_of::<i32>() <= ::std::mem::size_of::<i32>()   { std___format___kind_integer } else { if   ::std::mem::size_of::<i32>() <= ::std::mem::size_of::<i64>()   { std___format___kind_long_integer } else { std___format___kind_widest_integer } } ;
+arg . _M_signed =   (value.read()) as i128   ;
 } } } } } return arg ;
 } pub fn _S_make_3_const_char_ptr ( value: LvalueRef<Ptr< i8 > >, ) -> std_basic_format_arg_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char__ { let value = value.as_pointer(); ;
 ;
@@ -3031,7 +3048,7 @@ let mut arg : std_basic_format_arg_std_basic_format_context_std_back_insert_iter
 ;
 ;
 { { { { { { { { arg . _M_kind = std___format___kind_c_string ;
-arg . _M_text = { let __v: Value<std_basic_string_view_char__std_char_traits_char__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())); std_basic_string_view_char__std_char_traits_char__::constructor_4(__v.as_pointer(), (value.read()) ) ;
+arg . _M_text = { let __v: Value<std_basic_string_view_char__std_char_traits_char__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())); std_basic_string_view_char__std_char_traits_char__::constructor_4(__v.as_pointer(),  value.read()  ) ;
 Rc::try_unwrap(__v).ok().unwrap().into_inner() } ;
 } } } } } } } } return arg ;
 } pub fn _S_make_3__Bool ( value: LvalueRef<bool >, ) -> std_basic_format_arg_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char__ { let value = value.as_pointer(); ;
@@ -3042,7 +3059,7 @@ let mut arg : std_basic_format_arg_std_basic_format_context_std_back_insert_iter
 ;
 ;
 { arg . _M_kind = std___format___kind_boolean ;
-arg . _M_unsigned = ( (value.read()) as u128 ) ;
+arg . _M_unsigned =   (value.read()) as u128   ;
 } return arg ;
 } pub fn _S_make_3_char ( value: LvalueRef<i8 >, ) -> std_basic_format_arg_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char__ { let value = value.as_pointer(); ;
 ;
@@ -3052,7 +3069,7 @@ let mut arg : std_basic_format_arg_std_basic_format_context_std_back_insert_iter
 ;
 ;
 { { arg . _M_kind = std___format___kind_character ;
-arg . _M_char = (value.read()) ;
+arg . _M_char =  value.read()  ;
 } } return arg ;
 } pub fn _S_make_3_double ( value: LvalueRef<f64 >, ) -> std_basic_format_arg_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char__ { let value = value.as_pointer(); ;
 ;
@@ -3062,114 +3079,114 @@ let mut arg : std_basic_format_arg_std_basic_format_context_std_back_insert_iter
 ;
 ;
 { { { { { { arg . _M_kind = std___format___kind_real ;
-arg . _M_real = (value.read()) ;
+arg . _M_real =  value.read()  ;
 } } } } } } return arg ;
 } pub fn _M_visit_4_class__lambda_at_format_1267_23_ ( this: LvalueRef<Const<Self>> , visitor: RvalueRef<FnPtr<Generic> >, ) -> usize { let this = this.const_cast(); let visitor = visitor.as_pointer(); ;
 ;
 'switch: { match { field!(this , _M_kind).read()  } { __v if __v == std___format___kind_none  => { break 'switch ;
-}, __v if __v == std___format___kind_boolean  => { return ( { ({ ((*visitor.upgrade().deref()) ).clone() }) .spec::<fn(bool ,) -> usize >(0) .call ( ( field!(this , _M_unsigned).read() != 0_u128 ) , ) } ) ;
-}, __v if __v == std___format___kind_character  => { return ( { ({ ((*visitor.upgrade().deref()) ).clone() }) .spec::<fn(i8 ,) -> usize >(1) .call ( field!(this , _M_char).read() , ) } ) ;
-}, __v if __v == std___format___kind_integer  => { return ( { ({ ((*visitor.upgrade().deref()) ).clone() }) .spec::<fn(i32 ,) -> usize >(2) .call ( ( field!(this , _M_signed).read() as i32 ) , ) } ) ;
-}, __v if __v == std___format___kind_unsigned_integer  => { return ( { ({ ((*visitor.upgrade().deref()) ).clone() }) .spec::<fn(u32 ,) -> usize >(3) .call ( ( field!(this , _M_unsigned).read() as u32 ) , ) } ) ;
-}, __v if __v == std___format___kind_long_integer  => { return ( { ({ ((*visitor.upgrade().deref()) ).clone() }) .spec::<fn(i64 ,) -> usize >(4) .call ( ( field!(this , _M_signed).read() as i64 ) , ) } ) ;
-}, __v if __v == std___format___kind_unsigned_long_integer  => { return ( { ({ ((*visitor.upgrade().deref()) ).clone() }) .spec::<fn(u64 ,) -> usize >(5) .call ( ( field!(this , _M_unsigned).read() as u64 ) , ) } ) ;
-}, __v if __v == std___format___kind_widest_integer  => { return ( { ({ ((*visitor.upgrade().deref()) ).clone() }) .spec::<fn(i128 ,) -> usize >(6) .call ( field!(this , _M_signed).read() , ) } ) ;
-}, __v if __v == std___format___kind_unsigned_widest_integer  => { return ( { ({ ((*visitor.upgrade().deref()) ).clone() }) .spec::<fn(u128 ,) -> usize >(7) .call ( field!(this , _M_unsigned).read() , ) } ) ;
-}, __v if __v == std___format___kind_single  => { return ( { ({ ((*visitor.upgrade().deref()) ).clone() }) .spec::<fn(f32 ,) -> usize >(8) .call ( ( field!(this , _M_real).read() as f32 ) , ) } ) ;
-}, __v if __v == std___format___kind_real  => { return ( { ({ ((*visitor.upgrade().deref()) ).clone() }) .spec::<fn(f64 ,) -> usize >(9) .call ( field!(this , _M_real).read() , ) } ) ;
-}, __v if __v == std___format___kind_long_real  => { return ( { ({ ((*visitor.upgrade().deref()) ).clone() }) .spec::<fn(f64 ,) -> usize >(10) .call ( field!(this , _M_real).read() , ) } ) ;
-}, __v if __v == std___format___kind_c_string  => { return ( { ({ ((*visitor.upgrade().deref()) ).clone() }) .spec::<fn(Ptr< i8 > ,) -> usize >(11) .call ( ( { std_basic_string_view_char__std_char_traits_char__::data ( LvalueRef::bind(field_ptr!(this , _M_text) ) , ) } ) , ) } ) ;
-}, __v if __v == std___format___kind_string  => { return ( { ({ ((*visitor.upgrade().deref()) ).clone() }) .spec::<fn(std_basic_string_view_char__std_char_traits_char__ ,) -> usize >(12) .call ( field!(this , _M_text).cloned() , ) } ) ;
-}, __v if __v == std___format___kind_pointer  => { return ( { ({ ((*visitor.upgrade().deref()) ).clone() }) .spec::<fn(AnyPtr ,) -> usize >(13) .call ( field!(this , _M_pointer).cloned() , ) } ) ;
-}, __v if __v == std___format___kind_handle  => { return ( { ({ ((*visitor.upgrade().deref()) ).clone() }) .spec::<fn(std_basic_format_arg_std_basic_format_context_std_back_insert_iterator_std_basic_string_char____char___handle ,) -> usize >(14) .call ( field!(this , _M_handle).cloned() , ) } ) ;
+}, __v if __v == std___format___kind_boolean  => { return   { ({ ( *visitor.upgrade().deref()  ).clone() }) .spec::<fn(bool ,) -> usize >(0) .call (   field!(this , _M_unsigned).read() != 0_u128   , ) }   ;
+}, __v if __v == std___format___kind_character  => { return   { ({ ( *visitor.upgrade().deref()  ).clone() }) .spec::<fn(i8 ,) -> usize >(1) .call ( field!(this , _M_char).read() , ) }   ;
+}, __v if __v == std___format___kind_integer  => { return   { ({ ( *visitor.upgrade().deref()  ).clone() }) .spec::<fn(i32 ,) -> usize >(2) .call (   field!(this , _M_signed).read() as i32   , ) }   ;
+}, __v if __v == std___format___kind_unsigned_integer  => { return   { ({ ( *visitor.upgrade().deref()  ).clone() }) .spec::<fn(u32 ,) -> usize >(3) .call (   field!(this , _M_unsigned).read() as u32   , ) }   ;
+}, __v if __v == std___format___kind_long_integer  => { return   { ({ ( *visitor.upgrade().deref()  ).clone() }) .spec::<fn(i64 ,) -> usize >(4) .call (   field!(this , _M_signed).read() as i64   , ) }   ;
+}, __v if __v == std___format___kind_unsigned_long_integer  => { return   { ({ ( *visitor.upgrade().deref()  ).clone() }) .spec::<fn(u64 ,) -> usize >(5) .call (   field!(this , _M_unsigned).read() as u64   , ) }   ;
+}, __v if __v == std___format___kind_widest_integer  => { return   { ({ ( *visitor.upgrade().deref()  ).clone() }) .spec::<fn(i128 ,) -> usize >(6) .call ( field!(this , _M_signed).read() , ) }   ;
+}, __v if __v == std___format___kind_unsigned_widest_integer  => { return   { ({ ( *visitor.upgrade().deref()  ).clone() }) .spec::<fn(u128 ,) -> usize >(7) .call ( field!(this , _M_unsigned).read() , ) }   ;
+}, __v if __v == std___format___kind_single  => { return   { ({ ( *visitor.upgrade().deref()  ).clone() }) .spec::<fn(f32 ,) -> usize >(8) .call (   field!(this , _M_real).read() as f32   , ) }   ;
+}, __v if __v == std___format___kind_real  => { return   { ({ ( *visitor.upgrade().deref()  ).clone() }) .spec::<fn(f64 ,) -> usize >(9) .call ( field!(this , _M_real).read() , ) }   ;
+}, __v if __v == std___format___kind_long_real  => { return   { ({ ( *visitor.upgrade().deref()  ).clone() }) .spec::<fn(f64 ,) -> usize >(10) .call ( field!(this , _M_real).read() , ) }   ;
+}, __v if __v == std___format___kind_c_string  => { return   { ({ ( *visitor.upgrade().deref()  ).clone() }) .spec::<fn(Ptr< i8 > ,) -> usize >(11) .call (   { std_basic_string_view_char__std_char_traits_char__::data ( LvalueRef::bind(field_ptr!(this , _M_text) ) , ) }   , ) }   ;
+}, __v if __v == std___format___kind_string  => { return   { ({ ( *visitor.upgrade().deref()  ).clone() }) .spec::<fn(std_basic_string_view_char__std_char_traits_char__ ,) -> usize >(12) .call ( field!(this , _M_text).cloned() , ) }   ;
+}, __v if __v == std___format___kind_pointer  => { return   { ({ ( *visitor.upgrade().deref()  ).clone() }) .spec::<fn(AnyPtr ,) -> usize >(13) .call ( field!(this , _M_pointer).cloned() , ) }   ;
+}, __v if __v == std___format___kind_handle  => { return   { ({ ( *visitor.upgrade().deref()  ).clone() }) .spec::<fn(std_basic_format_arg_std_basic_format_context_std_back_insert_iterator_std_basic_string_char____char___handle ,) -> usize >(14) .call ( field!(this , _M_handle).cloned() , ) }   ;
 },  _ => {} } } ;
-return ( { ({ ((*visitor.upgrade().deref()) ).clone() }) .spec::<fn(std_monostate ,) -> usize >(15) .call ( <std_monostate >::default() , ) } ) ;
+return   { ({ ( *visitor.upgrade().deref()  ).clone() }) .spec::<fn(std_monostate ,) -> usize >(15) .call ( <std_monostate >::default() , ) }   ;
 } fn _S_format_6__Bool ( mut value : bool , parse: LvalueRef<std_basic_format_parse_context_char_ >, context: LvalueRef<std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char_ >, ) { let parse = parse.as_pointer(); let context = context.as_pointer(); let formatter : Value<std_formatter_bool__char_ > = Rc::new(RefCell::new(<std_formatter_bool__char_ >::default() )) ;
 ;
 ;
-( { std_basic_format_parse_context_char_::advance_to ( LvalueRef::bind((parse ).clone()) , ( { std___format___integer_formatter_char___s__::parse ( LvalueRef::bind(field_ptr!(formatter .as_pointer() , __base) ) , LvalueRef ::bind ( (parse ).clone() ) , ) } ) , ) } ) ;
-( { std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char_::advance_to ( LvalueRef::bind((context ).clone()) , ( { std_formatter_bool__char_::format_1_class_std_back_insert_iterator_class_std_basic_string_char___ ( LvalueRef::bind(formatter .as_pointer() ) , value , LvalueRef ::bind ( (context ).clone() ) , ) } ) , ) } ) ;
+  { std_basic_format_parse_context_char_::advance_to ( LvalueRef::bind((parse ).clone()) ,   { std___format___integer_formatter_char___s__::parse ( LvalueRef::bind(field_ptr!(formatter .as_pointer() , __base) ) , LvalueRef ::bind ( (parse ).clone() ) , ) }   , ) }   ;
+  { std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char_::advance_to ( LvalueRef::bind((context ).clone()) ,   { std_formatter_bool__char_::format_1_class_std_back_insert_iterator_class_std_basic_string_char___ ( LvalueRef::bind(formatter .as_pointer() ) , value , LvalueRef ::bind ( (context ).clone() ) , ) }   , ) }   ;
 } fn _S_format_6_char ( mut value : i8 , parse: LvalueRef<std_basic_format_parse_context_char_ >, context: LvalueRef<std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char_ >, ) { let parse = parse.as_pointer(); let context = context.as_pointer(); let formatter : Value<std_formatter_char__char_ > = Rc::new(RefCell::new(<std_formatter_char__char_ >::default() )) ;
 ;
 ;
-( { std_basic_format_parse_context_char_::advance_to ( LvalueRef::bind((parse ).clone()) , ( { std___format___integer_formatter_char___c__::parse ( LvalueRef::bind(field_ptr!(formatter .as_pointer() , __base) ) , LvalueRef ::bind ( (parse ).clone() ) , ) } ) , ) } ) ;
-( { std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char_::advance_to ( LvalueRef::bind((context ).clone()) , ( { std_formatter_char__char_::format_1_class_std_back_insert_iterator_class_std_basic_string_char___ ( LvalueRef::bind(formatter .as_pointer() ) , value , LvalueRef ::bind ( (context ).clone() ) , ) } ) , ) } ) ;
+  { std_basic_format_parse_context_char_::advance_to ( LvalueRef::bind((parse ).clone()) ,   { std___format___integer_formatter_char___c__::parse ( LvalueRef::bind(field_ptr!(formatter .as_pointer() , __base) ) , LvalueRef ::bind ( (parse ).clone() ) , ) }   , ) }   ;
+  { std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char_::advance_to ( LvalueRef::bind((context ).clone()) ,   { std_formatter_char__char_::format_1_class_std_back_insert_iterator_class_std_basic_string_char___ ( LvalueRef::bind(formatter .as_pointer() ) , value , LvalueRef ::bind ( (context ).clone() ) , ) }   , ) }   ;
 } fn _S_format_6___int128 ( mut value : i128 , parse: LvalueRef<std_basic_format_parse_context_char_ >, context: LvalueRef<std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char_ >, ) { let parse = parse.as_pointer(); let context = context.as_pointer(); let formatter : Value<std_formatter___int128__char_ > = Rc::new(RefCell::new(<std_formatter___int128__char_ >::default() )) ;
 ;
 ;
-( { std_basic_format_parse_context_char_::advance_to ( LvalueRef::bind((parse ).clone()) , ( { std___format___integer_formatter_char___d__::parse ( LvalueRef::bind(field_ptr!(formatter .as_pointer() , __base) ) , LvalueRef ::bind ( (parse ).clone() ) , ) } ) , ) } ) ;
-( { std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char_::advance_to ( LvalueRef::bind((context ).clone()) , ( { std_formatter___int128__char_::format_1_class_std_back_insert_iterator_class_std_basic_string_char___ ( LvalueRef::bind(formatter .as_pointer() ) , value , LvalueRef ::bind ( (context ).clone() ) , ) } ) , ) } ) ;
+  { std_basic_format_parse_context_char_::advance_to ( LvalueRef::bind((parse ).clone()) ,   { std___format___integer_formatter_char___d__::parse ( LvalueRef::bind(field_ptr!(formatter .as_pointer() , __base) ) , LvalueRef ::bind ( (parse ).clone() ) , ) }   , ) }   ;
+  { std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char_::advance_to ( LvalueRef::bind((context ).clone()) ,   { std_formatter___int128__char_::format_1_class_std_back_insert_iterator_class_std_basic_string_char___ ( LvalueRef::bind(formatter .as_pointer() ) , value , LvalueRef ::bind ( (context ).clone() ) , ) }   , ) }   ;
 } fn _S_format_6_unsigned___int128 ( mut value : u128 , parse: LvalueRef<std_basic_format_parse_context_char_ >, context: LvalueRef<std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char_ >, ) { let parse = parse.as_pointer(); let context = context.as_pointer(); let formatter : Value<std_formatter_unsigned___int128__char_ > = Rc::new(RefCell::new(<std_formatter_unsigned___int128__char_ >::default() )) ;
 ;
 ;
-( { std_basic_format_parse_context_char_::advance_to ( LvalueRef::bind((parse ).clone()) , ( { std___format___integer_formatter_char___d__::parse ( LvalueRef::bind(field_ptr!(formatter .as_pointer() , __base) ) , LvalueRef ::bind ( (parse ).clone() ) , ) } ) , ) } ) ;
-( { std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char_::advance_to ( LvalueRef::bind((context ).clone()) , ( { std_formatter_unsigned___int128__char_::format_1_class_std_back_insert_iterator_class_std_basic_string_char___ ( LvalueRef::bind(formatter .as_pointer() ) , value , LvalueRef ::bind ( (context ).clone() ) , ) } ) , ) } ) ;
+  { std_basic_format_parse_context_char_::advance_to ( LvalueRef::bind((parse ).clone()) ,   { std___format___integer_formatter_char___d__::parse ( LvalueRef::bind(field_ptr!(formatter .as_pointer() , __base) ) , LvalueRef ::bind ( (parse ).clone() ) , ) }   , ) }   ;
+  { std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char_::advance_to ( LvalueRef::bind((context ).clone()) ,   { std_formatter_unsigned___int128__char_::format_1_class_std_back_insert_iterator_class_std_basic_string_char___ ( LvalueRef::bind(formatter .as_pointer() ) , value , LvalueRef ::bind ( (context ).clone() ) , ) }   , ) }   ;
 } fn _S_format_6_float ( mut value : f32 , parse: LvalueRef<std_basic_format_parse_context_char_ >, context: LvalueRef<std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char_ >, ) { let parse = parse.as_pointer(); let context = context.as_pointer(); let formatter : Value<std_formatter_float__char_ > = Rc::new(RefCell::new(<std_formatter_float__char_ >::default() )) ;
 ;
 ;
-( { std_basic_format_parse_context_char_::advance_to ( LvalueRef::bind((parse ).clone()) , ( { std___format___float_formatter_char_::parse ( LvalueRef::bind(field_ptr!(formatter .as_pointer() , __base) ) , LvalueRef ::bind ( (parse ).clone() ) , ) } ) , ) } ) ;
-( { std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char_::advance_to ( LvalueRef::bind((context ).clone()) , ( { std_formatter_float__char_::format_1_class_std_back_insert_iterator_class_std_basic_string_char___ ( LvalueRef::bind(formatter .as_pointer() ) , value , LvalueRef ::bind ( (context ).clone() ) , ) } ) , ) } ) ;
+  { std_basic_format_parse_context_char_::advance_to ( LvalueRef::bind((parse ).clone()) ,   { std___format___float_formatter_char_::parse ( LvalueRef::bind(field_ptr!(formatter .as_pointer() , __base) ) , LvalueRef ::bind ( (parse ).clone() ) , ) }   , ) }   ;
+  { std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char_::advance_to ( LvalueRef::bind((context ).clone()) ,   { std_formatter_float__char_::format_1_class_std_back_insert_iterator_class_std_basic_string_char___ ( LvalueRef::bind(formatter .as_pointer() ) , value , LvalueRef ::bind ( (context ).clone() ) , ) }   , ) }   ;
 } fn _S_format_6_double ( mut value : f64 , parse: LvalueRef<std_basic_format_parse_context_char_ >, context: LvalueRef<std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char_ >, ) { let parse = parse.as_pointer(); let context = context.as_pointer(); let formatter : Value<std_formatter_double__char_ > = Rc::new(RefCell::new(<std_formatter_double__char_ >::default() )) ;
 ;
 ;
-( { std_basic_format_parse_context_char_::advance_to ( LvalueRef::bind((parse ).clone()) , ( { std___format___float_formatter_char_::parse ( LvalueRef::bind(field_ptr!(formatter .as_pointer() , __base) ) , LvalueRef ::bind ( (parse ).clone() ) , ) } ) , ) } ) ;
-( { std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char_::advance_to ( LvalueRef::bind((context ).clone()) , ( { std_formatter_double__char_::format_1_class_std_back_insert_iterator_class_std_basic_string_char___ ( LvalueRef::bind(formatter .as_pointer() ) , value , LvalueRef ::bind ( (context ).clone() ) , ) } ) , ) } ) ;
+  { std_basic_format_parse_context_char_::advance_to ( LvalueRef::bind((parse ).clone()) ,   { std___format___float_formatter_char_::parse ( LvalueRef::bind(field_ptr!(formatter .as_pointer() , __base) ) , LvalueRef ::bind ( (parse ).clone() ) , ) }   , ) }   ;
+  { std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char_::advance_to ( LvalueRef::bind((context ).clone()) ,   { std_formatter_double__char_::format_1_class_std_back_insert_iterator_class_std_basic_string_char___ ( LvalueRef::bind(formatter .as_pointer() ) , value , LvalueRef ::bind ( (context ).clone() ) , ) }   , ) }   ;
 } fn _S_format_6_long_double ( mut value : f64 , parse: LvalueRef<std_basic_format_parse_context_char_ >, context: LvalueRef<std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char_ >, ) { let parse = parse.as_pointer(); let context = context.as_pointer(); let formatter : Value<std_formatter_long_double__char_ > = Rc::new(RefCell::new(<std_formatter_long_double__char_ >::default() )) ;
 ;
 ;
-( { std_basic_format_parse_context_char_::advance_to ( LvalueRef::bind((parse ).clone()) , ( { std___format___float_formatter_char_::parse ( LvalueRef::bind(field_ptr!(formatter .as_pointer() , __base) ) , LvalueRef ::bind ( (parse ).clone() ) , ) } ) , ) } ) ;
-( { std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char_::advance_to ( LvalueRef::bind((context ).clone()) , ( { std_formatter_long_double__char_::format_1_class_std_back_insert_iterator_class_std_basic_string_char___ ( LvalueRef::bind(formatter .as_pointer() ) , value , LvalueRef ::bind ( (context ).clone() ) , ) } ) , ) } ) ;
+  { std_basic_format_parse_context_char_::advance_to ( LvalueRef::bind((parse ).clone()) ,   { std___format___float_formatter_char_::parse ( LvalueRef::bind(field_ptr!(formatter .as_pointer() , __base) ) , LvalueRef ::bind ( (parse ).clone() ) , ) }   , ) }   ;
+  { std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char_::advance_to ( LvalueRef::bind((context ).clone()) ,   { std_formatter_long_double__char_::format_1_class_std_back_insert_iterator_class_std_basic_string_char___ ( LvalueRef::bind(formatter .as_pointer() ) , value , LvalueRef ::bind ( (context ).clone() ) , ) }   , ) }   ;
 } fn _S_format_6_class_std_basic_string_view_char_ ( mut value : std_basic_string_view_char__std_char_traits_char__ , parse: LvalueRef<std_basic_format_parse_context_char_ >, context: LvalueRef<std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char_ >, ) { let parse = parse.as_pointer(); let context = context.as_pointer(); let formatter : Value<std_formatter_std_basic_string_view_char__std_char_traits_char____char_ > = Rc::new(RefCell::new(<std_formatter_std_basic_string_view_char__std_char_traits_char____char_ >::default() )) ;
 ;
 ;
-( { std_basic_format_parse_context_char_::advance_to ( LvalueRef::bind((parse ).clone()) , ( { std___format___string_formatter_char_::parse ( LvalueRef::bind(field_ptr!(formatter .as_pointer() , __base) ) , LvalueRef ::bind ( (parse ).clone() ) , ) } ) , ) } ) ;
-( { std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char_::advance_to ( LvalueRef::bind((context ).clone()) , ( { std_formatter_std_basic_string_view_char__std_char_traits_char____char_::format_1_class_std_back_insert_iterator_class_std_basic_string_char___ ( LvalueRef::bind(formatter .as_pointer() ) , (value ).clone() , LvalueRef ::bind ( (context ).clone() ) , ) } ) , ) } ) ;
+  { std_basic_format_parse_context_char_::advance_to ( LvalueRef::bind((parse ).clone()) ,   { std___format___string_formatter_char_::parse ( LvalueRef::bind(field_ptr!(formatter .as_pointer() , __base) ) , LvalueRef ::bind ( (parse ).clone() ) , ) }   , ) }   ;
+  { std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char_::advance_to ( LvalueRef::bind((context ).clone()) ,   { std_formatter_std_basic_string_view_char__std_char_traits_char____char_::format_1_class_std_back_insert_iterator_class_std_basic_string_char___ ( LvalueRef::bind(formatter .as_pointer() ) , (value ).clone() , LvalueRef ::bind ( (context ).clone() ) , ) }   , ) }   ;
 } fn _S_format_6_const_void_ptr ( mut value : AnyPtr , parse: LvalueRef<std_basic_format_parse_context_char_ >, context: LvalueRef<std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char_ >, ) { let parse = parse.as_pointer(); let context = context.as_pointer(); let formatter : Value<std_formatter_const_void_ptr__char_ > = Rc::new(RefCell::new(<std_formatter_const_void_ptr__char_ >::default() )) ;
 ;
 ;
-( { std_basic_format_parse_context_char_::advance_to ( LvalueRef::bind((parse ).clone()) , ( { std_formatter_const_void_ptr__char_::parse ( LvalueRef::bind(formatter .as_pointer() ) , LvalueRef ::bind ( (parse ).clone() ) , ) } ) , ) } ) ;
-( { std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char_::advance_to ( LvalueRef::bind((context ).clone()) , ( { std_formatter_const_void_ptr__char_::format_2_class_std_back_insert_iterator_class_std_basic_string_char___ ( LvalueRef::bind(formatter .as_pointer() ) , (value ).clone() , LvalueRef ::bind ( (context ).clone() ) , ) } ) , ) } ) ;
+  { std_basic_format_parse_context_char_::advance_to ( LvalueRef::bind((parse ).clone()) ,   { std_formatter_const_void_ptr__char_::parse ( LvalueRef::bind(formatter .as_pointer() ) , LvalueRef ::bind ( (parse ).clone() ) , ) }   , ) }   ;
+  { std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char_::advance_to ( LvalueRef::bind((context ).clone()) ,   { std_formatter_const_void_ptr__char_::format_2_class_std_back_insert_iterator_class_std_basic_string_char___ ( LvalueRef::bind(formatter .as_pointer() ) , (value ).clone() , LvalueRef ::bind ( (context ).clone() ) , ) }   , ) }   ;
 } }
 impl Default for std_basic_format_arg_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char__ { fn default() -> Self { { std_basic_format_arg_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char__ { _M_kind : std___format___kind_none , _M_char : 0_i8 , _M_signed : 0_i128 , _M_unsigned : 0_u128 , _M_real : 0_f64 , _M_text : <std_basic_string_view_char__std_char_traits_char__ >::default() , _M_pointer : AnyPtr::default() , _M_handle : <std_basic_format_arg_std_basic_format_context_std_back_insert_iterator_std_basic_string_char____char___handle >::default() , } } } }
-impl std_basic_format_args_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char__ { pub  fn constructor_2_1(this: Ptr<Self>, store: LvalueRef<Const<std___format___arg_store_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char___2_ >>, ) { let store = store.const_cast(); field!(this, _M_args).write(array_field_ptr!(store , _M_args) ); field!(this, _M_size).write(( 2_u64 as usize ) ); } }
-impl std_basic_format_args_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char__ { pub  fn constructor_2_2(this: Ptr<Self>, store: LvalueRef<Const<std___format___arg_store_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char___1_ >>, ) { let store = store.const_cast(); field!(this, _M_args).write(array_field_ptr!(store , _M_args) ); field!(this, _M_size).write(( 1_u64 as usize ) ); } }
-impl std_basic_format_args_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char__ { pub  fn constructor_2_3(this: Ptr<Self>, store: LvalueRef<Const<std___format___arg_store_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char___0_ >>, ) { let store = store.const_cast(); field!(this, _M_args).write(array_field_ptr!(store , _M_args) ); field!(this, _M_size).write(( 0_u64 as usize ) ); } }
+impl std_basic_format_args_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char__ { pub  fn constructor_2_1(this: Ptr<Self>, store: LvalueRef<Const<std___format___arg_store_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char___2_ >>, ) { let store = store.const_cast(); field!(this, _M_args).write(array_field_ptr!(store , _M_args) ); field!(this, _M_size).write(  2_u64 as usize   ); } }
+impl std_basic_format_args_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char__ { pub  fn constructor_2_2(this: Ptr<Self>, store: LvalueRef<Const<std___format___arg_store_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char___1_ >>, ) { let store = store.const_cast(); field!(this, _M_args).write(array_field_ptr!(store , _M_args) ); field!(this, _M_size).write(  1_u64 as usize   ); } }
+impl std_basic_format_args_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char__ { pub  fn constructor_2_3(this: Ptr<Self>, store: LvalueRef<Const<std___format___arg_store_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char___0_ >>, ) { let store = store.const_cast(); field!(this, _M_args).write(array_field_ptr!(store , _M_args) ); field!(this, _M_size).write(  0_u64 as usize   ); } }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
 #[derive(Clone, CppRecord, VaArg, TriviallyCopyable)]
 #[byte_size(16)]
 pub struct std_basic_format_args_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char__ { #[offset(0)] #[byte_size(8)] _M_args : Ptr< std_basic_format_arg_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char__ > , #[offset(8)] _M_size : usize , }
-impl std_basic_format_args_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char__ { pub  fn constructor_1(this: Ptr<Self>, ) { this.write(<Self as Default>::default()); } pub fn get ( this: LvalueRef<Const<Self>> , mut i : usize , ) -> std_basic_format_arg_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char__ { let this = this.const_cast(); return if ( i < field!(this , _M_size).read() ) { ((*elem!(field!(this , _M_args).cloned() , i ) .upgrade().deref()) ).clone() } else { <std_basic_format_arg_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char__ >::default() } ;
+impl std_basic_format_args_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char__ { pub  fn constructor_1(this: Ptr<Self>, ) { this.write(<Self as Default>::default()); } pub fn get ( this: LvalueRef<Const<Self>> , mut i : usize , ) -> std_basic_format_arg_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char__ { let this = this.const_cast(); return if   i < field!(this , _M_size).read()   { ( *elem!(field!(this , _M_args).cloned() , i ) .upgrade().deref()  ).clone() } else { <std_basic_format_arg_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char__ >::default() } ;
 } }
 impl Default for std_basic_format_args_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char__ { fn default() -> Self { { std_basic_format_args_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char__ { _M_args : Ptr::<std_basic_format_arg_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char__>::null() , _M_size : 0_usize , } } } }
 #[derive(TypeTraits, CppRecord, Destructible, TriviallyDestructible)]
 #[byte_size(24)]
 pub struct std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char_ { #[offset(0)] #[byte_size(16)] _M_args : std_basic_format_args_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char__ , #[offset(16)] #[byte_size(8)] _M_out : std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char___ , }
-impl std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char_ { pub  fn constructor_1(this: Ptr<Self>, mut args: std_basic_format_args_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char__ , mut out: std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char___ , ) { field!(this, _M_args).write((args ).clone() ); field!(this, _M_out).write((out ).clone() ); } pub fn arg ( this: LvalueRef<Const<Self>> , mut id : usize , ) -> std_basic_format_arg_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char__ { let this = this.const_cast(); return ( { std_basic_format_args_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char__::get ( LvalueRef::bind(field_ptr!(this , _M_args) ) , id , ) } ) ;
+impl std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char_ { pub  fn constructor_1(this: Ptr<Self>, mut args: std_basic_format_args_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char__ , mut out: std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char___ , ) { field!(this, _M_args).write((args ).clone() ); field!(this, _M_out).write((out ).clone() ); } pub fn arg ( this: LvalueRef<Const<Self>> , mut id : usize , ) -> std_basic_format_arg_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char__ { let this = this.const_cast(); return   { std_basic_format_args_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char__::get ( LvalueRef::bind(field_ptr!(this , _M_args) ) , id , ) }   ;
 } pub fn out ( this: LvalueRef<Self> , ) -> std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char___ { let this = this.as_pointer(); return ((*this .upgrade().deref()) . _M_out ).clone() ;
 } pub fn advance_to ( this: LvalueRef<Self> , mut it : std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char___ , ) { let this = this.as_pointer(); field!(this , _M_out) .write( (it ).clone() ) ;
 } }
 pub fn __unmatched_left_brace_44() {
-    ({
+    {
         __throw_format_error_38(Ptr::<i8>::from_string_literal(
             b"format error: unmatched \'{\' in format string",
         ))
-    });
+    };
 }
 pub fn __invalid_arg_id_43() {
-    ({
+    {
         __throw_format_error_38(Ptr::<i8>::from_string_literal(
             b"format error: invalid arg-id in format string",
         ))
-    });
+    };
 }
 pub fn __invalid_spec_45() {
-    ({
+    {
         __throw_format_error_38(Ptr::<i8>::from_string_literal(
             b"format error: failed to parse format-spec",
         ))
-    });
+    };
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -3193,59 +3210,59 @@ pub fn __decode_46(
             let text: Ptr<std_basic_string_view_char__std_char_traits_char__> = text.as_pointer();
         },
         |mut j: usize| -> u32 {
-            return if (j
+            return if j
                 < ({
                     std_basic_string_view_char__std_char_traits_char__::size(LvalueRef::bind(
                         (text).clone(),
                     ))
-                })) {
-                (((({
+                }) {
+                ((({
                     std_basic_string_view_char__std_char_traits_char__::operator_index(
                         LvalueRef::bind((text).clone()),
                         j,
                     )
                 })
                 .const_cast()
-                .read()) as u8) as u32)
+                .read()) as u8) as u32
             } else {
                 0_u32
             };
         }
     )));
-    let mut first: u32 = ({ (*unit.borrow()).call(i) });
+    let mut first: u32 = { (*unit.borrow()).call(i) };
     {
-        let mut size: i32 = if (first < 194_u32) {
+        let mut size: i32 = if first < 194_u32 {
             1
         } else {
-            if (first < 224_u32) {
+            if first < 224_u32 {
                 2
             } else {
-                if (first < 240_u32) {
+                if first < 240_u32 {
                     3
                 } else {
-                    if (first < 245_u32) { 4 } else { 1 }
+                    if first < 245_u32 { 4 } else { 1 }
                 }
             }
         };
-        if (size == 1) {
+        if size == 1 {
             return std___format___code_point {
-                value: if (first < 128_u32) { first } else { 65533_u32 },
+                value: if first < 128_u32 { first } else { 65533_u32 },
                 size: 1,
             };
         }
-        let mut value: u32 = (first & ((127 >> size) as u32));
+        let mut value: u32 = first & ((127 >> size) as u32);
         {
             let mut j: i32 = 1;
-            'loop_: while (j < size) {
+            'loop_: while j < size {
                 'for_body: {
-                    let mut next: u32 = ({ (*unit.borrow()).call((i).wrapping_add((j as usize))) });
-                    if ((next & 192_u32) != 128_u32) {
+                    let mut next: u32 = { (*unit.borrow()).call((i).wrapping_add(j as usize)) };
+                    if (next & 192_u32) != 128_u32 {
                         return std___format___code_point {
                             value: 65533_u32,
                             size: j,
                         };
                     }
-                    value = ((value << 6) | (next & 63_u32));
+                    value = (value << 6) | (next & 63_u32);
                 }
                 j.prefix_inc();
             }
@@ -3264,85 +3281,85 @@ pub fn __append_47(out: LvalueRef<Vec<i8>>, mut c: u32) {
     let out = out.as_pointer();
     if (c < 128_u32) || (::std::mem::size_of::<i8>() != 1_usize) {
         {
-            let mut __tmp_7 = { (c as i8) };
+            let mut __tmp_7 = { c as i8 };
             out.with_mut(|__b0| {
                 (*__b0).pop();
-                (*__b0).push((__tmp_7));
+                (*__b0).push(__tmp_7);
                 (*__b0).push(0)
             })
         };
-    } else if (c < 2048_u32) {
+    } else if c < 2048_u32 {
         {
-            let mut __tmp_8 = { ((192_u32 | (c >> 6)) as i8) };
+            let mut __tmp_8 = { (192_u32 | (c >> 6)) as i8 };
             out.with_mut(|__b0| {
                 (*__b0).pop();
-                (*__b0).push((__tmp_8));
-                (*__b0).push(0)
-            })
-        };
-        {
-            let mut __tmp_9 = { ((128_u32 | (c & 63_u32)) as i8) };
-            out.with_mut(|__b0| {
-                (*__b0).pop();
-                (*__b0).push((__tmp_9));
-                (*__b0).push(0)
-            })
-        };
-    } else if (c < 65536_u32) {
-        {
-            let mut __tmp_10 = { ((224_u32 | (c >> 12)) as i8) };
-            out.with_mut(|__b0| {
-                (*__b0).pop();
-                (*__b0).push((__tmp_10));
+                (*__b0).push(__tmp_8);
                 (*__b0).push(0)
             })
         };
         {
-            let mut __tmp_11 = { ((128_u32 | ((c >> 6) & 63_u32)) as i8) };
+            let mut __tmp_9 = { (128_u32 | (c & 63_u32)) as i8 };
             out.with_mut(|__b0| {
                 (*__b0).pop();
-                (*__b0).push((__tmp_11));
+                (*__b0).push(__tmp_9);
+                (*__b0).push(0)
+            })
+        };
+    } else if c < 65536_u32 {
+        {
+            let mut __tmp_10 = { (224_u32 | (c >> 12)) as i8 };
+            out.with_mut(|__b0| {
+                (*__b0).pop();
+                (*__b0).push(__tmp_10);
                 (*__b0).push(0)
             })
         };
         {
-            let mut __tmp_12 = { ((128_u32 | (c & 63_u32)) as i8) };
+            let mut __tmp_11 = { (128_u32 | ((c >> 6) & 63_u32)) as i8 };
             out.with_mut(|__b0| {
                 (*__b0).pop();
-                (*__b0).push((__tmp_12));
+                (*__b0).push(__tmp_11);
+                (*__b0).push(0)
+            })
+        };
+        {
+            let mut __tmp_12 = { (128_u32 | (c & 63_u32)) as i8 };
+            out.with_mut(|__b0| {
+                (*__b0).pop();
+                (*__b0).push(__tmp_12);
                 (*__b0).push(0)
             })
         };
     } else {
         {
-            let mut __tmp_13 = { ((240_u32 | (c >> 18)) as i8) };
+            let mut __tmp_13 = { (240_u32 | (c >> 18)) as i8 };
             out.with_mut(|__b0| {
                 (*__b0).pop();
-                (*__b0).push((__tmp_13));
+                (*__b0).push(__tmp_13);
                 (*__b0).push(0)
             })
         };
         {
-            let mut __tmp_14 = { ((128_u32 | ((c >> 12) & 63_u32)) as i8) };
+            let mut __tmp_14 = { (128_u32 | ((c >> 12) & 63_u32)) as i8 };
             out.with_mut(|__b0| {
                 (*__b0).pop();
-                (*__b0).push((__tmp_14));
+                (*__b0).push(__tmp_14);
                 (*__b0).push(0)
             })
         };
         {
-            let mut __tmp_15 = { ((128_u32 | ((c >> 6) & 63_u32)) as i8) };
+            let mut __tmp_15 = { (128_u32 | ((c >> 6) & 63_u32)) as i8 };
             out.with_mut(|__b0| {
                 (*__b0).pop();
-                (*__b0).push((__tmp_15));
+                (*__b0).push(__tmp_15);
                 (*__b0).push(0)
             })
         };
         {
-            let mut __tmp_16 = { ((128_u32 | (c & 63_u32)) as i8) };
+            let mut __tmp_16 = { (128_u32 | (c & 63_u32)) as i8 };
             out.with_mut(|__b0| {
                 (*__b0).pop();
-                (*__b0).push((__tmp_16));
+                (*__b0).push(__tmp_16);
                 (*__b0).push(0)
             })
         };
@@ -3482,27 +3499,27 @@ pub fn __truncate_50(
     let mut i: usize = 0_usize;
     let mut joined: bool = false;
     let mut flag: bool = false;
-    'loop_: while ({ i } < {
-        ({
+    'loop_: while { i } < {
+        {
             std_basic_string_view_char__std_char_traits_char__::size(LvalueRef::bind(
                 (text).clone(),
             ))
-        })
-    }) {
-        let mut c: std___format___code_point = ({ __decode_46(text.read(), i) });
+        }
+    } {
+        let mut c: std___format___code_point = { __decode_46(text.read(), i) };
         let mut region: bool = (c.value >= 127462_u32) && (c.value <= 127487_u32);
         if (i == 0_usize)
             || (!(({ __extends_grapheme_49(c.value) }) || (joined) || ((region) && (flag))))
         {
-            let mut added: usize = (if ({ __is_wide_48(c.value) }) { 2 } else { 1 } as usize);
-            if (added > (limit).wrapping_sub(width)) {
-                let __rhs = ({
+            let mut added: usize = if { __is_wide_48(c.value) } { 2 } else { 1 } as usize;
+            if added > (limit).wrapping_sub(width) {
+                let __rhs = {
                     std_basic_string_view_char__std_char_traits_char__::substr(
                         LvalueRef::bind((text).clone()),
                         0_usize,
                         i,
                     )
-                });
+                };
                 text.write(__rhs);
                 break;
             }
@@ -3511,16 +3528,18 @@ pub fn __truncate_50(
         } else {
             flag = false;
         }
-        joined = (c.value == 8205_u32);
-        i = { (i).wrapping_add((c.size as usize)) };
+        joined = c.value == 8205_u32;
+        i = { (i).wrapping_add(c.size as usize) };
     }
     return width;
 }
 pub fn __pad_51(out: LvalueRef<Vec<i8>>, mut n: usize, mut fill: u32) {
     let out = out.as_pointer();
-    'loop_: while (n != 0_usize) {
+    'loop_: while n != 0_usize {
         'for_body: {
-            ({ __append_47(LvalueRef::bind((out).clone()), fill) });
+            {
+                __append_47(LvalueRef::bind((out).clone()), fill)
+            };
         }
         n.prefix_dec();
     }
@@ -3531,7 +3550,7 @@ pub fn __int_from_arg_52(
     let arg = arg.const_cast();
     return {
         temporary!(__tmp_17: Value<FnPtr<Generic> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        ({
+        {
             temporary!(__tmp_17 = Rc::new(RefCell::new(lambda! ( Generic , { } , | mut value : bool , | -> usize { ;
 ;
 { { } } ( { __throw_format_error_38 ( Ptr::<i8 >::from_string_literal(b"format error: argument used for width or precision must be a non-negative integer" ) , ) } ) ;
@@ -3540,19 +3559,19 @@ panic!("ub: non-void function does not return a value") } , | mut value : i8 , |
 { { } } ( { __throw_format_error_38 ( Ptr::<i8 >::from_string_literal(b"format error: argument used for width or precision must be a non-negative integer" ) , ) } ) ;
 panic!("ub: non-void function does not return a value") } , | mut value : i32 , | -> usize { ;
 ;
-{ { if ( value >= 0 ) { return ( value as usize ) ;
+{ { if   value >= 0   { return   value as usize   ;
 } } } ( { __throw_format_error_38 ( Ptr::<i8 >::from_string_literal(b"format error: argument used for width or precision must be a non-negative integer" ) , ) } ) ;
 panic!("ub: non-void function does not return a value") } , | mut value : u32 , | -> usize { ;
 ;
-{ { if ( value >= 0_u32 ) { return ( value as usize ) ;
+{ { if   value >= 0_u32   { return   value as usize   ;
 } } } ( { __throw_format_error_38 ( Ptr::<i8 >::from_string_literal(b"format error: argument used for width or precision must be a non-negative integer" ) , ) } ) ;
 panic!("ub: non-void function does not return a value") } , | mut value : i64 , | -> usize { ;
 ;
-{ { if ( value >= 0_i64 ) { return ( value as usize ) ;
+{ { if   value >= 0_i64   { return   value as usize   ;
 } } } ( { __throw_format_error_38 ( Ptr::<i8 >::from_string_literal(b"format error: argument used for width or precision must be a non-negative integer" ) , ) } ) ;
 panic!("ub: non-void function does not return a value") } , | mut value : u64 , | -> usize { ;
 ;
-{ { if ( value >= 0_u64 ) { return ( value as usize ) ;
+{ { if   value >= 0_u64   { return   value as usize   ;
 } } } ( { __throw_format_error_38 ( Ptr::<i8 >::from_string_literal(b"format error: argument used for width or precision must be a non-negative integer" ) , ) } ) ;
 panic!("ub: non-void function does not return a value") } , | mut value : i128 , | -> usize { ;
 ;
@@ -3583,11 +3602,11 @@ panic!("ub: non-void function does not return a value") } , | mut value : std_ba
 { { } } ( { __throw_format_error_38 ( Ptr::<i8 >::from_string_literal(b"format error: argument used for width or precision must be a non-negative integer" ) , ) } ) ;
 panic!("ub: non-void function does not return a value") } , | mut value : std_monostate , | -> usize { ;
 ;
-{ ( { __invalid_arg_id_43 ( ) } ) ;
+{   { __invalid_arg_id_43 ( ) }   ;
 } ( { __throw_format_error_38 ( Ptr::<i8 >::from_string_literal(b"format error: argument used for width or precision must be a non-negative integer" ) , ) } ) ;
 panic!("ub: non-void function does not return a value") } ) )));
             std_basic_format_arg_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char__::_M_visit_4_class__lambda_at_format_1267_23_ ( LvalueRef::bind((arg ).clone()) , RvalueRef ::bind ( __tmp_17.as_pointer() ) , )
-        })
+        }
     };
 }
 #[derive(TypeTraits)]
@@ -3636,16 +3655,14 @@ impl std___format___spec {
         return {
             temporary!(__tmp_18: Value<std_basic_format_arg_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             if field!(this, width_is_arg).read() {
-                ({
+                {
                     temporary!(
-                        __tmp_18 = Rc::new(RefCell::new(
-                            ({
-                                std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char_::arg ( LvalueRef::bind((context ).clone()) , field!(this , width).read() , )
-                            })
-                        ))
+                        __tmp_18 = Rc::new(RefCell::new({
+                            std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char_::arg ( LvalueRef::bind((context ).clone()) , field!(this , width).read() , )
+                        }))
                     );
                     __int_from_arg_52(LvalueRef::bind(__tmp_18.as_pointer()))
-                })
+                }
             } else {
                 field!(this, width).read()
             }
@@ -3660,16 +3677,14 @@ impl std___format___spec {
         return {
             temporary!(__tmp_19: Value<std_basic_format_arg_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             if field!(this, precision_is_arg).read() {
-                ({
+                {
                     temporary!(
-                        __tmp_19 = Rc::new(RefCell::new(
-                            ({
-                                std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char_::arg ( LvalueRef::bind((context ).clone()) , field!(this , precision).read() , )
-                            })
-                        ))
+                        __tmp_19 = Rc::new(RefCell::new({
+                            std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char_::arg ( LvalueRef::bind((context ).clone()) , field!(this , precision).read() , )
+                        }))
                     );
                     __int_from_arg_52(LvalueRef::bind(__tmp_19.as_pointer()))
-                })
+                }
             } else {
                 field!(this, precision).read()
             }
@@ -3726,12 +3741,12 @@ impl std___format___spec_parser_char_ {
     ) {
         let context = context.as_pointer();
         field!(this, context).write((context).clone());
-        field!(this, first).write(
-            ({ std_basic_format_parse_context_char_::begin(LvalueRef::bind((context).clone())) }),
-        );
-        field!(this, last).write(
-            ({ std_basic_format_parse_context_char_::end(LvalueRef::bind((context).clone())) }),
-        );
+        field!(this, first).write({
+            std_basic_format_parse_context_char_::begin(LvalueRef::bind((context).clone()))
+        });
+        field!(this, last).write({
+            std_basic_format_parse_context_char_::end(LvalueRef::bind((context).clone()))
+        });
         field!(this, spec).write(<std___format___spec>::default());
     }
     pub fn done(this: LvalueRef<Const<Self>>) -> bool {
@@ -3744,9 +3759,9 @@ impl std___format___spec_parser_char_ {
             || ((c as i32) == (('>' as i8) as i32))
             || ((c as i32) == (('^' as i8) as i32))
         {
-            (c as i8)
+            c as i8
         } else {
-            ('\0' as i8)
+            '\0' as i8
         };
     }
     pub fn fill_and_align(this: LvalueRef<Self>) {
@@ -3764,8 +3779,8 @@ impl std___format___spec_parser_char_ {
             )
         );
         let mut c: std___format___code_point =
-            ({ __decode_46({ (*text.borrow()).clone() }, 0_usize) });
-        let mut size: usize = (c.size as usize);
+            { __decode_46({ (*text.borrow()).clone() }, 0_usize) };
+        let mut size: usize = c.size as usize;
         if (size
             < ({
                 std_basic_string_view_char__std_char_traits_char__::size(LvalueRef::bind(
@@ -3774,42 +3789,41 @@ impl std___format___spec_parser_char_ {
             }))
             && (({
                 std___format___spec_parser_char_::to_align(
-                    (({
+                    ({
                         std_basic_string_view_char__std_char_traits_char__::operator_index(
                             LvalueRef::bind(text.as_pointer()),
                             size,
                         )
                     })
                     .const_cast()
-                    .read()),
+                    .read(),
                 )
             }) != 0)
         {
             field!(field!(this, spec), fill).write(c.value);
-            let __rhs = ({
+            let __rhs = {
                 std___format___spec_parser_char_::to_align(
-                    (({
+                    ({
                         std_basic_string_view_char__std_char_traits_char__::operator_index(
                             LvalueRef::bind(text.as_pointer()),
                             size,
                         )
                     })
                     .const_cast()
-                    .read()),
+                    .read(),
                 )
-            });
+            };
             field!(field!(this, spec), align).write(__rhs);
             {
                 let _ptr = field!(this, first);
                 _ptr.write(_ptr.read() + (size).wrapping_add(1_usize))
             };
-        } else if (({
-            std___format___spec_parser_char_::to_align((field!(this, first).cloned().read()))
-        }) != 0)
+        } else if ({
+            std___format___spec_parser_char_::to_align(field!(this, first).cloned().read())
+        }) != 0
         {
-            let __rhs = ({
-                std___format___spec_parser_char_::to_align((field!(this, first).cloned().read()))
-            });
+            let __rhs =
+                { std___format___spec_parser_char_::to_align(field!(this, first).cloned().read()) };
             field!(field!(this, spec), align).write(__rhs);
             field!(this, first).with_mut(|__v| {
                 __v.prefix_inc();
@@ -3823,7 +3837,7 @@ impl std___format___spec_parser_char_ {
                 || (((field!(this, first).cloned().read()) as i32) == (('-' as i8) as i32))
                 || (((field!(this, first).cloned().read()) as i32) == ((' ' as i8) as i32)))
         {
-            field!(field!(this, spec), sign).write(((field!(this, first).cloned().read()) as i8));
+            field!(field!(this, spec), sign).write((field!(this, first).cloned().read()) as i8);
             field!(this, first).with_mut(|__v| {
                 __v.prefix_inc();
             });
@@ -3832,7 +3846,7 @@ impl std___format___spec_parser_char_ {
     pub fn flag(this: LvalueRef<Self>, mut c: i8) -> bool {
         let this = this.as_pointer();
         if ({ std___format___spec_parser_char_::done(LvalueRef::bind(this.clone())) })
-            || ({ ((field!(this, first).cloned().read()) as i32) } != { (c as i32) })
+            || ({ (field!(this, first).cloned().read()) as i32 } != { c as i32 })
         {
             return false;
         }
@@ -3845,19 +3859,19 @@ impl std___format___spec_parser_char_ {
         let this = this.as_pointer();
         let mut value: usize = 0_usize;
         'loop_: while ({ field!(this, first).cloned() } != { field!(this, last).cloned() })
-            && ({ __is_digit_53((field!(this, first).cloned().read())) })
+            && ({ __is_digit_53(field!(this, first).cloned().read()) })
         {
             'for_body: {
                 value = ((value).wrapping_mul(10_usize)).wrapping_add(
-                    ((((field!(this, first).cloned().read()) as i32) - (('0' as i8) as i32))
-                        as usize),
+                    (((field!(this, first).cloned().read()) as i32) - (('0' as i8) as i32))
+                        as usize,
                 );
-                if (value > 65535_usize) {
-                    ({
+                if value > 65535_usize {
+                    {
                         __throw_format_error_38(Ptr::<i8>::from_string_literal(
                             b"format error: invalid width or precision in format-spec",
                         ))
-                    });
+                    };
                 }
             }
             field!(this, first).with_mut(|__v| {
@@ -3874,40 +3888,43 @@ impl std___format___spec_parser_char_ {
         let this = this.as_pointer();
         let value = value.as_pointer();
         let is_arg = is_arg.as_pointer();
-        if ({ field!(this, first).cloned() } == { field!(this, last).cloned() }) {
+        if { field!(this, first).cloned() } == { field!(this, last).cloned() } {
             return false;
         }
-        if ({ __is_digit_53((field!(this, first).cloned().read())) }) {
+        if { __is_digit_53(field!(this, first).cloned().read()) } {
             let __rhs =
-                ({ std___format___spec_parser_char_::integer(LvalueRef::bind(this.clone())) });
+                { std___format___spec_parser_char_::integer(LvalueRef::bind(this.clone())) };
             value.write(__rhs);
             return true;
         }
-        if (((field!(this, first).cloned().read()) as i32) != (('{' as i8) as i32)) {
+        if ((field!(this, first).cloned().read()) as i32) != (('{' as i8) as i32) {
             return false;
         }
         is_arg.write(true);
         field!(this, first).with_mut(|__v| {
             __v.prefix_inc();
         });
-        if ({ field!(this, first).cloned() } == { field!(this, last).cloned() }) {
-            ({ __unmatched_left_brace_44() });
+        if { field!(this, first).cloned() } == { field!(this, last).cloned() } {
+            {
+                __unmatched_left_brace_44()
+            };
         }
-        if (((field!(this, first).cloned().read()) as i32) == (('}' as i8) as i32)) {
-            let __rhs = ({
+        if ((field!(this, first).cloned().read()) as i32) == (('}' as i8) as i32) {
+            let __rhs = {
                 std_basic_format_parse_context_char_::next_arg_id(LvalueRef::bind(
                     (field!(this, context).cloned()).clone(),
                 ))
-            });
+            };
             value.write(__rhs);
         } else {
-            let __rhs =
-                ({ std___format___spec_parser_char_::arg_id(LvalueRef::bind(this.clone())) });
+            let __rhs = { std___format___spec_parser_char_::arg_id(LvalueRef::bind(this.clone())) };
             value.write(__rhs);
             if ({ field!(this, first).cloned() } == { field!(this, last).cloned() })
                 || (((field!(this, first).cloned().read()) as i32) != (('}' as i8) as i32))
             {
-                ({ __invalid_arg_id_43() });
+                {
+                    __invalid_arg_id_43()
+                };
             }
         }
         field!(this, first).with_mut(|__v| {
@@ -3919,25 +3936,29 @@ impl std___format___spec_parser_char_ {
         let this = this.as_pointer();
         let mut id: usize = 0_usize;
         if ({ field!(this, first).cloned() } == { field!(this, last).cloned() })
-            || (!({ __is_digit_53((field!(this, first).cloned().read())) }))
+            || (!({ __is_digit_53(field!(this, first).cloned().read()) }))
         {
-            ({ __invalid_arg_id_43() });
+            {
+                __invalid_arg_id_43()
+            };
         }
-        if (((field!(this, first).cloned().read()) as i32) == (('0' as i8) as i32)) {
+        if ((field!(this, first).cloned().read()) as i32) == (('0' as i8) as i32) {
             field!(this, first).with_mut(|__v| {
                 __v.prefix_inc();
             });
         } else {
             'loop_: while ({ field!(this, first).cloned() } != { field!(this, last).cloned() })
-                && ({ __is_digit_53((field!(this, first).cloned().read())) })
+                && ({ __is_digit_53(field!(this, first).cloned().read()) })
             {
                 'for_body: {
                     id = ((id).wrapping_mul(10_usize)).wrapping_add(
-                        ((((field!(this, first).cloned().read()) as i32) - (('0' as i8) as i32))
-                            as usize),
+                        (((field!(this, first).cloned().read()) as i32) - (('0' as i8) as i32))
+                            as usize,
                     );
-                    if (id > 65535_usize) {
-                        ({ __invalid_arg_id_43() });
+                    if id > 65535_usize {
+                        {
+                            __invalid_arg_id_43()
+                        };
                     }
                 }
                 field!(this, first).with_mut(|__v| {
@@ -3955,29 +3976,28 @@ impl std___format___spec_parser_char_ {
     }
     pub fn width(this: LvalueRef<Self>) {
         let this = this.as_pointer();
-        if ({ std___format___spec_parser_char_::done(LvalueRef::bind(this.clone())) }) {
+        if { std___format___spec_parser_char_::done(LvalueRef::bind(this.clone())) } {
             return;
         }
-        if (((field!(this, first).cloned().read()) as i32) == (('0' as i8) as i32)) {
-            ({
+        if ((field!(this, first).cloned().read()) as i32) == (('0' as i8) as i32) {
+            {
                 __throw_format_error_38(Ptr::<i8>::from_string_literal(
                     b"format error: width must be non-zero in format string",
                 ))
-            });
+            };
         }
-        let __rhs = ({
+        let __rhs = {
             std___format___spec_parser_char_::width_or_precision(
                 LvalueRef::bind(this.clone()),
                 LvalueRef::bind(field_ptr!(field_ptr!(this, spec), width)),
                 LvalueRef::bind(field_ptr!(field_ptr!(this, spec), width_is_arg)),
             )
-        });
+        };
         field!(field!(this, spec), has_width).write(__rhs);
     }
     pub fn precision(this: LvalueRef<Self>) {
         let this = this.as_pointer();
-        if !({ std___format___spec_parser_char_::flag(LvalueRef::bind(this.clone()), ('.' as i8)) })
-        {
+        if !({ std___format___spec_parser_char_::flag(LvalueRef::bind(this.clone()), '.' as i8) }) {
             return;
         }
         if !({
@@ -3987,25 +4007,23 @@ impl std___format___spec_parser_char_ {
                 LvalueRef::bind(field_ptr!(field_ptr!(this, spec), precision_is_arg)),
             )
         }) {
-            ({
+            {
                 __throw_format_error_38(Ptr::<i8>::from_string_literal(
                     b"format error: missing precision after \'.\' in format string",
                 ))
-            });
+            };
         }
         field!(field!(this, spec), has_precision).write(true);
     }
     pub fn type_(this: LvalueRef<Self>, mut types: Ptr<i8>) {
         let this = this.as_pointer();
-        if ({ std___format___spec_parser_char_::done(LvalueRef::bind(this.clone())) }) {
+        if { std___format___spec_parser_char_::done(LvalueRef::bind(this.clone())) } {
             return;
         }
-        'loop_: while (((types.read()) as i32) != (('\0' as i8) as i32)) {
+        'loop_: while ((types.read()) as i32) != (('\0' as i8) as i32) {
             'for_body: {
-                if ({ ((field!(this, first).cloned().read()) as i32) } == {
-                    ((types.read()) as i32)
-                }) {
-                    field!(field!(this, spec), type_).write((types.read()));
+                if { (field!(this, first).cloned().read()) as i32 } == { (types.read()) as i32 } {
+                    field!(field!(this, spec), type_).write(types.read());
                     field!(this, first).with_mut(|__v| {
                         __v.prefix_inc();
                     });
@@ -4015,7 +4033,9 @@ impl std___format___spec_parser_char_ {
             types.prefix_inc();
         }
         if !({ std___format___spec_parser_char_::done(LvalueRef::bind(this.clone())) }) {
-            ({ __invalid_spec_45() });
+            {
+                __invalid_spec_45()
+            };
         }
     }
 }
@@ -4031,44 +4051,40 @@ pub fn __write_padded_54(
     let spec = spec.const_cast();
     let text: Value<std_basic_string_view_char__std_char_traits_char__> =
         Rc::new(RefCell::new(text));
-    let mut width: usize = ({
+    let mut width: usize = {
         std___format___spec::_M_get_width_1_class_std_basic_format_context_class_std_back_insert_iterator_class_std_basic_string_char_____char_ ( LvalueRef::bind((spec ).clone()) , LvalueRef ::bind ( (context ).clone() ) , )
-    });
-    let out : Value<std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char___ > = Rc::new(RefCell::new(( { std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char_::out ( LvalueRef::bind((context ).clone()) , ) } ) )) ;
-    if (width <= text_width) {
+    };
+    let out : Value<std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char___ > = Rc::new(RefCell::new(  { std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char_::out ( LvalueRef::bind((context ).clone()) , ) }   )) ;
+    if width <= text_width {
         {
-            let __begin0: Value<Ptr<i8>> = Rc::new(RefCell::new(
-                ({
-                    std_basic_string_view_char__std_char_traits_char__::begin(LvalueRef::bind(
-                        text.as_pointer(),
-                    ))
-                }),
-            ));
-            let __end0: Value<Ptr<i8>> = Rc::new(RefCell::new(
-                ({
-                    std_basic_string_view_char__std_char_traits_char__::end(LvalueRef::bind(
-                        text.as_pointer(),
-                    ))
-                }),
-            ));
+            let __begin0: Value<Ptr<i8>> = Rc::new(RefCell::new({
+                std_basic_string_view_char__std_char_traits_char__::begin(LvalueRef::bind(
+                    text.as_pointer(),
+                ))
+            }));
+            let __end0: Value<Ptr<i8>> = Rc::new(RefCell::new({
+                std_basic_string_view_char__std_char_traits_char__::end(LvalueRef::bind(
+                    text.as_pointer(),
+                ))
+            }));
             'loop_: for _ in Iterator::new(
                 (__begin0.as_pointer()).bind_lvalue(),
                 (__end0.as_pointer()).bind_lvalue_const(),
             ) {
-                let c: Value<i8> = Rc::new(RefCell::new(((*__begin0.borrow()).read())));
+                let c: Value<i8> = Rc::new(RefCell::new((*__begin0.borrow()).read()));
                 {
                     temporary!(__tmp_20: Value<std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char___ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-                    std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char___ :: operator_assign_2 ( LvalueRef::bind((( { std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char___ :: operator_deref ( LvalueRef::bind(temporary!(__tmp_20 = Rc::new(RefCell::new(( { std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char___ :: operator_post_inc_6 ( LvalueRef::bind(out .as_pointer() ) , 0 , ) } ) )))) , ) } ) ).as_pointer() ) , LvalueRef ::bind ( c .as_pointer() ) , )
+                    std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char___ :: operator_assign_2 ( LvalueRef::bind((  { std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char___ :: operator_deref ( LvalueRef::bind(temporary!(__tmp_20 = Rc::new(RefCell::new(  { std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char___ :: operator_post_inc_6 ( LvalueRef::bind(out .as_pointer() ) , 0 , ) }   )))) , ) }   ).as_pointer() ) , LvalueRef ::bind ( c .as_pointer() ) , )
                 };
             }
         }
         return (*out.borrow()).clone();
     }
     let mut padding: usize = (width).wrapping_sub(text_width);
-    let mut before: usize = if ((align as i32) == (('>' as i8) as i32)) {
+    let mut before: usize = if (align as i32) == (('>' as i8) as i32) {
         padding
     } else {
-        if ((align as i32) == (('^' as i8) as i32)) {
+        if (align as i32) == (('^' as i8) as i32) {
             (padding).wrapping_div(2_usize)
         } else {
             0_usize
@@ -4076,23 +4092,25 @@ pub fn __write_padded_54(
     };
     let padded: Value<Vec<i8>> = Rc::new(RefCell::new(vec![0]));
     let _dtor_padded = DestroyGuard::new(&padded);
-    ({ __pad_51(LvalueRef::bind(padded.as_pointer()), before, fill) });
-    ({
+    {
+        __pad_51(LvalueRef::bind(padded.as_pointer()), before, fill)
+    };
+    {
         basic_string_append_55(
             LvalueRef::bind(padded.as_pointer()),
             LvalueRef::bind(text.as_pointer()),
         )
-    });
-    ({
+    };
+    {
         __pad_51(
             LvalueRef::bind(padded.as_pointer()),
             (padding).wrapping_sub(before),
             fill,
         )
-    });
+    };
     {
         let __begin0: Value<RandomAccessIterator<i8>> =
-            Rc::new(RefCell::new(RandomAccessIterator::Vec((padded.decay()))));
+            Rc::new(RefCell::new(RandomAccessIterator::Vec(padded.decay())));
         let __end0: Value<RandomAccessIterator<i8>> = Rc::new(RefCell::new(
             RandomAccessIterator::Vec((padded.decay()).to_last()),
         ));
@@ -4101,13 +4119,13 @@ pub fn __write_padded_54(
             (__end0.as_pointer()).bind_lvalue_const(),
         ) {
             let c: Value<i8> = Rc::new(RefCell::new(
-                ((Indirection::indirection((__begin0.as_pointer()).bind_lvalue_const()))
+                (Indirection::indirection((__begin0.as_pointer()).bind_lvalue_const()))
                     .as_pointer()
-                    .read()),
+                    .read(),
             ));
             {
                 temporary!(__tmp_21: Value<std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char___ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-                std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char___ :: operator_assign_2 ( LvalueRef::bind((( { std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char___ :: operator_deref ( LvalueRef::bind(temporary!(__tmp_21 = Rc::new(RefCell::new(( { std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char___ :: operator_post_inc_6 ( LvalueRef::bind(out .as_pointer() ) , 0 , ) } ) )))) , ) } ) ).as_pointer() ) , LvalueRef ::bind ( c .as_pointer() ) , )
+                std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char___ :: operator_assign_2 ( LvalueRef::bind((  { std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char___ :: operator_deref ( LvalueRef::bind(temporary!(__tmp_21 = Rc::new(RefCell::new(  { std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char___ :: operator_post_inc_6 ( LvalueRef::bind(out .as_pointer() ) , 0 , ) }   )))) , ) }   ).as_pointer() ) , LvalueRef ::bind ( c .as_pointer() ) , )
             };
         }
     }
@@ -4124,59 +4142,59 @@ pub fn __write_number_42(
     let spec = spec.const_cast();
     let number: Value<std_basic_string_view_char__std_char_traits_char__> =
         Rc::new(RefCell::new(number));
-    object!(text, (Vec<i8>), |text| {
+    object!(text, Vec<i8>, |text| {
         temporary!(__tmp_22: Value<CxxAllocator<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        ({
+        {
             temporary!(__tmp_22 = Rc::new(RefCell::new(CxxAllocator::zero_init())));
             basic_string_construct_39(
                 text.clone(),
-                ({
+                {
                     std_basic_string_view_char__std_char_traits_char__::begin(LvalueRef::bind(
                         number.as_pointer(),
                     ))
-                }),
-                ({
+                },
+                {
                     std_basic_string_view_char__std_char_traits_char__::end(LvalueRef::bind(
                         number.as_pointer(),
                     ))
-                }),
+                },
                 LvalueRef::bind(__tmp_22.as_pointer()),
             )
-        })
+        }
     });
     if (!(field!(spec, align).read() != 0)) && (field!(spec, zero).read()) && (pads_with_zeros) {
-        let mut width: usize = ({
+        let mut width: usize = {
             std___format___spec::_M_get_width_1_class_std_basic_format_context_class_std_back_insert_iterator_class_std_basic_string_char_____char_ ( LvalueRef::bind((spec ).clone()) , LvalueRef ::bind ( (context ).clone() ) , )
-        });
-        if (width > ((*text.borrow()).len() - 1)) {
-            ({
+        };
+        if width > ((*text.borrow()).len() - 1) {
+            {
                 throwing_basic_string_insert_56(
                     LvalueRef::bind(text.as_pointer()),
                     prefix,
-                    { (width).wrapping_sub(((*text.borrow()).len() - 1)) },
-                    (('0' as i8) as i8),
+                    { (width).wrapping_sub((*text.borrow()).len() - 1) },
+                    ('0' as i8) as i8,
                 )
-            });
+            };
         }
     }
-    return ({
+    return {
         __write_padded_54(
-            ({ basic_string_convert_40(LvalueRef::bind(text.as_pointer())) }),
-            { ((*text.borrow()).len() - 1) },
+            { basic_string_convert_40(LvalueRef::bind(text.as_pointer())) },
+            { (*text.borrow()).len() - 1 },
             LvalueRef::bind((context).clone()),
             LvalueRef::bind((spec).clone()),
-            if (field!(spec, align).read() != 0) {
+            if field!(spec, align).read() != 0 {
                 field!(spec, align).read()
             } else {
-                ('>' as i8)
+                '>' as i8
             },
-            if (field!(spec, align).read() != 0) {
+            if field!(spec, align).read() != 0 {
                 field!(spec, fill).read()
             } else {
-                (32 as u32)
+                32 as u32
             },
         )
-    });
+    };
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -4199,17 +4217,21 @@ impl std___format___string_formatter_char_ {
             parser,
             std___format___spec_parser_char_::constructor_1(LvalueRef::bind((context).clone()))
         );
-        ({
+        {
             std___format___spec_parser_char_::fill_and_align(LvalueRef::bind(parser.as_pointer()))
-        });
-        ({ std___format___spec_parser_char_::width(LvalueRef::bind(parser.as_pointer())) });
-        ({ std___format___spec_parser_char_::precision(LvalueRef::bind(parser.as_pointer())) });
-        ({
+        };
+        {
+            std___format___spec_parser_char_::width(LvalueRef::bind(parser.as_pointer()))
+        };
+        {
+            std___format___spec_parser_char_::precision(LvalueRef::bind(parser.as_pointer()))
+        };
+        {
             std___format___spec_parser_char_::type_(
                 LvalueRef::bind(parser.as_pointer()),
                 Ptr::<i8>::from_string_literal(b"s"),
             )
-        });
+        };
         field!(this, _M_spec).write({ (*parser.borrow()).spec });
         return { (*parser.borrow()).first.clone() };
     }
@@ -4224,9 +4246,9 @@ impl std___format___string_formatter_char_ {
     {
         let this = this.const_cast();
         let context = context.as_pointer();
-        return ({
+        return {
             std___format___string_formatter_char_::_M_format_3_class_std_back_insert_iterator_class_std_basic_string_char___ ( LvalueRef::bind(this.clone()) , text , LvalueRef ::bind ( (context ).clone() ) , )
-        });
+        };
     }
     fn _M_format_3_class_std_back_insert_iterator_class_std_basic_string_char___(
         this: LvalueRef<Const<Self>>,
@@ -4242,33 +4264,33 @@ impl std___format___string_formatter_char_ {
         if (field!(field!(this, _M_spec), has_width).read())
             || (field!(field!(this, _M_spec), has_precision).read())
         {
-            width = ({
+            width = {
                 __truncate_50(
                     LvalueRef::bind(text.as_pointer()),
                     if field!(field!(this, _M_spec), has_precision).read() {
-                        ({
+                        {
                             std___format___spec::_M_get_precision_2_class_std_basic_format_context_class_std_back_insert_iterator_class_std_basic_string_char_____char_ ( LvalueRef::bind(field_ptr!(this , _M_spec) ) , LvalueRef ::bind ( (context ).clone() ) , )
-                        })
+                        }
                     } else {
-                        (-1_i32 as usize)
+                        -1_i32 as usize
                     },
                 )
-            });
+            };
         }
-        return ({
+        return {
             __write_padded_54(
                 { (*text.borrow()).clone() },
                 width,
                 LvalueRef::bind((context).clone()),
                 LvalueRef::bind(field_ptr!(this, _M_spec)),
-                if (field!(field!(this, _M_spec), align).read() != 0) {
+                if field!(field!(this, _M_spec), align).read() != 0 {
                     field!(field!(this, _M_spec), align).read()
                 } else {
-                    ('<' as i8)
+                    '<' as i8
                 },
                 field!(field!(this, _M_spec), fill).read(),
             )
-        });
+        };
     }
 }
 impl Default for std___format___string_formatter_char_ {
@@ -4287,31 +4309,26 @@ pub fn __write_digits_41(mut end: Ptr<i8>, mut value: u128, mut base: u32, upper
             let upper: Ptr<bool> = upper.as_pointer();
         },
         |mut n: u32| -> i8 {
-            return (if (n < 10_u32) {
+            return if n < 10_u32 {
                 (('0' as i8) as u32).wrapping_add(n)
             } else {
-                (((if (upper.read()) {
-                    ('A' as i8)
-                } else {
-                    ('a' as i8)
-                }) as u32)
-                    .wrapping_add(n))
-                .wrapping_sub(10_u32)
-            } as i8);
+                (((if upper.read() { 'A' as i8 } else { 'a' as i8 }) as u32).wrapping_add(n))
+                    .wrapping_sub(10_u32)
+            } as i8;
         }
     )));
-    'loop_: while (value > ((<u64>::MAX) as u128)) {
-        let __rhs = ({ (*digit.borrow()).call((((value).wrapping_rem((base as u128))) as u32)) });
+    'loop_: while value > ((<u64>::MAX) as u128) {
+        let __rhs = { (*digit.borrow()).call(((value).wrapping_rem(base as u128)) as u32) };
         (*end.prefix_dec()).write(__rhs);
-        value = { (value).wrapping_div((base as u128)) };
+        value = { (value).wrapping_div(base as u128) };
     }
-    let mut rest: u64 = (value as u64);
+    let mut rest: u64 = value as u64;
     let mut __do_while = true;
     'loop_: while __do_while || (rest != 0_u64) {
         __do_while = false;
-        let __rhs = ({ (*digit.borrow()).call((((rest).wrapping_rem((base as u64))) as u32)) });
+        let __rhs = { (*digit.borrow()).call(((rest).wrapping_rem(base as u64)) as u32) };
         (*end.prefix_dec()).write(__rhs);
-        rest = { (rest).wrapping_div((base as u64)) };
+        rest = { (rest).wrapping_div(base as u64) };
     }
     return end;
 }
@@ -4336,45 +4353,40 @@ impl std___format___integer_formatter_char___s__ {
             parser,
             std___format___spec_parser_char_::constructor_1(LvalueRef::bind((context).clone()))
         );
-        ({
+        {
             std___format___spec_parser_char_::fill_and_align(LvalueRef::bind(parser.as_pointer()))
-        });
-        ({ std___format___spec_parser_char_::sign(LvalueRef::bind(parser.as_pointer())) });
-        let __rhs = ({
-            std___format___spec_parser_char_::flag(
-                LvalueRef::bind(parser.as_pointer()),
-                ('#' as i8),
-            )
-        });
+        };
+        {
+            std___format___spec_parser_char_::sign(LvalueRef::bind(parser.as_pointer()))
+        };
+        let __rhs = {
+            std___format___spec_parser_char_::flag(LvalueRef::bind(parser.as_pointer()), '#' as i8)
+        };
         (*parser.borrow_mut()).spec.alternate = __rhs;
-        let __rhs = ({
-            std___format___spec_parser_char_::flag(
-                LvalueRef::bind(parser.as_pointer()),
-                ('0' as i8),
-            )
-        });
+        let __rhs = {
+            std___format___spec_parser_char_::flag(LvalueRef::bind(parser.as_pointer()), '0' as i8)
+        };
         (*parser.borrow_mut()).spec.zero = __rhs;
-        ({ std___format___spec_parser_char_::width(LvalueRef::bind(parser.as_pointer())) });
-        let __rhs = ({
-            std___format___spec_parser_char_::flag(
-                LvalueRef::bind(parser.as_pointer()),
-                ('L' as i8),
-            )
-        });
+        {
+            std___format___spec_parser_char_::width(LvalueRef::bind(parser.as_pointer()))
+        };
+        let __rhs = {
+            std___format___spec_parser_char_::flag(LvalueRef::bind(parser.as_pointer()), 'L' as i8)
+        };
         (*parser.borrow_mut()).spec.localized = __rhs;
-        ({
+        {
             std___format___spec_parser_char_::type_(
                 LvalueRef::bind(parser.as_pointer()),
-                if ((('s' as i8) as i32) == (('s' as i8) as i32)) {
+                if (('s' as i8) as i32) == (('s' as i8) as i32) {
                     Ptr::<i8>::from_string_literal(b"bBdoxXs")
                 } else {
                     Ptr::<i8>::from_string_literal(b"bBcdoxX")
                 },
             )
-        });
+        };
         field!(this, _M_spec).write({ (*parser.borrow()).spec });
-        if ((field!(field!(this, _M_spec), type_).read() as i32) == 0) {
-            field!(field!(this, _M_spec), type_).write(('s' as i8));
+        if (field!(field!(this, _M_spec), type_).read() as i32) == 0 {
+            field!(field!(this, _M_spec), type_).write('s' as i8);
         }
         if ((('s' as i8) as i32) != (('d' as i8) as i32))
             && (((field!(field!(this, _M_spec), type_).read() as i32) == (('s' as i8) as i32))
@@ -4383,13 +4395,13 @@ impl std___format___integer_formatter_char___s__ {
                 || (field!(field!(this, _M_spec), alternate).read())
                 || (field!(field!(this, _M_spec), zero).read()))
         {
-            ({
-                __throw_format_error_38(if ((('s' as i8) as i32) == (('s' as i8) as i32)) {
+            {
+                __throw_format_error_38(if (('s' as i8) as i32) == (('s' as i8) as i32) {
                     Ptr::<i8 >::from_string_literal(b"format error: format-spec contains invalid formatting options for \'bool\'" )
                 } else {
                     Ptr::<i8 >::from_string_literal(b"format error: format-spec contains invalid formatting options for \'charT\'" )
                 })
-            });
+            };
         }
         return { (*parser.borrow()).first.clone() };
     }
@@ -4406,24 +4418,24 @@ impl std___format___integer_formatter_char___s__ {
         let context = context.as_pointer();
         let text: Value<std_basic_string_view_char__std_char_traits_char__> =
             Rc::new(RefCell::new(text));
-        return ({
+        return {
             __write_padded_54(
                 { (*text.borrow()).clone() },
-                ({
+                {
                     std_basic_string_view_char__std_char_traits_char__::size(LvalueRef::bind(
                         text.as_pointer(),
                     ))
-                }),
+                },
                 LvalueRef::bind((context).clone()),
                 LvalueRef::bind(field_ptr!(this, _M_spec)),
-                if (field!(field!(this, _M_spec), align).read() != 0) {
+                if field!(field!(this, _M_spec), align).read() != 0 {
                     field!(field!(this, _M_spec), align).read()
                 } else {
-                    ('<' as i8)
+                    '<' as i8
                 },
                 field!(field!(this, _M_spec), fill).read(),
             )
-        });
+        };
     }
     pub fn _M_format_char_3_class_std_back_insert_iterator_class_std_basic_string_char___(
         this: LvalueRef<Const<Self>>,
@@ -4434,10 +4446,10 @@ impl std___format___integer_formatter_char___s__ {
         let this = this.const_cast();
         let context = context.as_pointer();
         let c: Value<i8> = Rc::new(RefCell::new(c));
-        return ({
-            std___format___integer_formatter_char___s__::_M_format_text_2_class_std_back_insert_iterator_class_std_basic_string_char___ ( LvalueRef::bind(this.clone()) , { let __v: Value<std_basic_string_view_char__std_char_traits_char__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())); std_basic_string_view_char__std_char_traits_char__::constructor_3(__v.as_pointer(), ( c .as_pointer() ) , 1_usize ) ;
+        return {
+            std___format___integer_formatter_char___s__::_M_format_text_2_class_std_back_insert_iterator_class_std_basic_string_char___ ( LvalueRef::bind(this.clone()) , { let __v: Value<std_basic_string_view_char__std_char_traits_char__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())); std_basic_string_view_char__std_char_traits_char__::constructor_3(__v.as_pointer(),   c .as_pointer()   , 1_usize ) ;
 Rc::try_unwrap(__v).ok().unwrap().into_inner() } , LvalueRef ::bind ( (context ).clone() ) , )
-        });
+        };
     }
     pub fn _M_format_integer_4_class_std_back_insert_iterator_class_std_basic_string_char___(
         this: LvalueRef<Const<Self>>,
@@ -4449,35 +4461,35 @@ Rc::try_unwrap(__v).ok().unwrap().into_inner() } , LvalueRef ::bind ( (context )
         let this = this.const_cast();
         let context = context.as_pointer();
         let mut type_: i8 = field!(field!(this, _M_spec), type_).read();
-        if ((type_ as i32) == (('c' as i8) as i32)) {
-            let mut limit: u128 = ((<i8>::MAX) as u128);
+        if (type_ as i32) == (('c' as i8) as i32) {
+            let mut limit: u128 = (<i8>::MAX) as u128;
             if if negative {
                 (!(true)) || (value > (limit).wrapping_add(1_u128))
             } else {
-                (value > limit)
+                value > limit
             } {
-                ({
+                {
                     __throw_format_error_38(Ptr::<i8>::from_string_literal(
                         b"format error: integer not representable as character",
                     ))
-                });
+                };
             }
-            let mut c: i8 = (value as i8);
-            return ({
-                std___format___integer_formatter_char___s__::_M_format_char_3_class_std_back_insert_iterator_class_std_basic_string_char___ ( LvalueRef::bind(this.clone()) , if negative { ( - ( c as i32 ) as i8 ) } else { c } , LvalueRef ::bind ( (context ).clone() ) , )
-            });
+            let mut c: i8 = value as i8;
+            return {
+                std___format___integer_formatter_char___s__::_M_format_char_3_class_std_back_insert_iterator_class_std_basic_string_char___ ( LvalueRef::bind(this.clone()) , if negative {   - ( c as i32 ) as i8   } else { c } , LvalueRef ::bind ( (context ).clone() ) , )
+            };
         }
         let buffer: Value<Box<[i8]>> =
             Rc::new(RefCell::new((0..131).map(|_| 0_i8).collect::<Box<[i8]>>()));
         let mut end: Ptr<i8> = buffer
             .decay()
             .offset((::std::mem::size_of::<[i8; 131]>()) as isize);
-        let mut base: u32 = (if ((type_ as i32) == (('b' as i8) as i32))
+        let mut base: u32 = if ((type_ as i32) == (('b' as i8) as i32))
             || ((type_ as i32) == (('B' as i8) as i32))
         {
             2
         } else {
-            if ((type_ as i32) == (('o' as i8) as i32)) {
+            if (type_ as i32) == (('o' as i8) as i32) {
                 8
             } else {
                 if ((type_ as i32) == (('x' as i8) as i32))
@@ -4488,33 +4500,33 @@ Rc::try_unwrap(__v).ok().unwrap().into_inner() } , LvalueRef ::bind ( (context )
                     10
                 }
             }
-        } as u32);
-        let mut digits: Ptr<i8> = ({
+        } as u32;
+        let mut digits: Ptr<i8> = {
             __write_digits_41(
                 (end).clone(),
                 value,
                 base,
-                ((type_ as i32) == (('X' as i8) as i32)),
+                (type_ as i32) == (('X' as i8) as i32),
             )
-        });
+        };
         let mut begin: Ptr<i8> = (digits).clone();
         if (field!(field!(this, _M_spec), alternate).read())
             && (base != 10_u32)
             && (!((base == 8_u32) && (value == 0_u128)))
         {
-            if (base != 8_u32) {
+            if base != 8_u32 {
                 (*begin.prefix_dec()).write(type_);
             }
-            (*begin.prefix_dec()).write(('0' as i8));
+            (*begin.prefix_dec()).write('0' as i8);
         }
         if negative {
-            (*begin.prefix_dec()).write(('-' as i8));
+            (*begin.prefix_dec()).write('-' as i8);
         } else if ((field!(field!(this, _M_spec), sign).read() as i32) == (('+' as i8) as i32))
             || ((field!(field!(this, _M_spec), sign).read() as i32) == ((' ' as i8) as i32))
         {
             (*begin.prefix_dec()).write(field!(field!(this, _M_spec), sign).read());
         }
-        return ({
+        return {
             __write_number_42(
                 {
                     let __v: Value<std_basic_string_view_char__std_char_traits_char__> =
@@ -4522,16 +4534,16 @@ Rc::try_unwrap(__v).ok().unwrap().into_inner() } , LvalueRef ::bind ( (context )
                     std_basic_string_view_char__std_char_traits_char__::constructor_3(
                         __v.as_pointer(),
                         (begin).clone(),
-                        ((((end).clone() - (begin).clone()) as i64) as usize),
+                        (((end).clone() - (begin).clone()) as i64) as usize,
                     );
                     Rc::try_unwrap(__v).ok().unwrap().into_inner()
                 },
-                (((digits - (begin).clone()) as i64) as usize),
+                ((digits - (begin).clone()) as i64) as usize,
                 true,
                 LvalueRef::bind((context).clone()),
                 LvalueRef::bind(field_ptr!(this, _M_spec)),
             )
-        });
+        };
     }
     pub fn _M_format_value_5_unsigned_int_class_std_back_insert_iterator_class_std_basic_string_char___(
         this: LvalueRef<Const<Self>>,
@@ -4541,11 +4553,11 @@ Rc::try_unwrap(__v).ok().unwrap().into_inner() } , LvalueRef ::bind ( (context )
     {
         let this = this.const_cast();
         let context = context.as_pointer();
-        let mut magnitude: u128 = (value as u128);
-        let mut negative: bool = (value < 0_u32);
-        return ({
+        let mut magnitude: u128 = value as u128;
+        let mut negative: bool = value < 0_u32;
+        return {
             std___format___integer_formatter_char___s__::_M_format_integer_4_class_std_back_insert_iterator_class_std_basic_string_char___ ( LvalueRef::bind(this.clone()) , negative , if negative { ( 0_u128 ) . wrapping_sub ( magnitude ) } else { magnitude } , LvalueRef ::bind ( (context ).clone() ) , )
-        });
+        };
     }
 }
 impl Default for std___format___integer_formatter_char___s__ {
@@ -4578,45 +4590,40 @@ impl std___format___integer_formatter_char___c__ {
             parser,
             std___format___spec_parser_char_::constructor_1(LvalueRef::bind((context).clone()))
         );
-        ({
+        {
             std___format___spec_parser_char_::fill_and_align(LvalueRef::bind(parser.as_pointer()))
-        });
-        ({ std___format___spec_parser_char_::sign(LvalueRef::bind(parser.as_pointer())) });
-        let __rhs = ({
-            std___format___spec_parser_char_::flag(
-                LvalueRef::bind(parser.as_pointer()),
-                ('#' as i8),
-            )
-        });
+        };
+        {
+            std___format___spec_parser_char_::sign(LvalueRef::bind(parser.as_pointer()))
+        };
+        let __rhs = {
+            std___format___spec_parser_char_::flag(LvalueRef::bind(parser.as_pointer()), '#' as i8)
+        };
         (*parser.borrow_mut()).spec.alternate = __rhs;
-        let __rhs = ({
-            std___format___spec_parser_char_::flag(
-                LvalueRef::bind(parser.as_pointer()),
-                ('0' as i8),
-            )
-        });
+        let __rhs = {
+            std___format___spec_parser_char_::flag(LvalueRef::bind(parser.as_pointer()), '0' as i8)
+        };
         (*parser.borrow_mut()).spec.zero = __rhs;
-        ({ std___format___spec_parser_char_::width(LvalueRef::bind(parser.as_pointer())) });
-        let __rhs = ({
-            std___format___spec_parser_char_::flag(
-                LvalueRef::bind(parser.as_pointer()),
-                ('L' as i8),
-            )
-        });
+        {
+            std___format___spec_parser_char_::width(LvalueRef::bind(parser.as_pointer()))
+        };
+        let __rhs = {
+            std___format___spec_parser_char_::flag(LvalueRef::bind(parser.as_pointer()), 'L' as i8)
+        };
         (*parser.borrow_mut()).spec.localized = __rhs;
-        ({
+        {
             std___format___spec_parser_char_::type_(
                 LvalueRef::bind(parser.as_pointer()),
-                if ((('c' as i8) as i32) == (('s' as i8) as i32)) {
+                if (('c' as i8) as i32) == (('s' as i8) as i32) {
                     Ptr::<i8>::from_string_literal(b"bBdoxXs")
                 } else {
                     Ptr::<i8>::from_string_literal(b"bBcdoxX")
                 },
             )
-        });
+        };
         field!(this, _M_spec).write({ (*parser.borrow()).spec });
-        if ((field!(field!(this, _M_spec), type_).read() as i32) == 0) {
-            field!(field!(this, _M_spec), type_).write(('c' as i8));
+        if (field!(field!(this, _M_spec), type_).read() as i32) == 0 {
+            field!(field!(this, _M_spec), type_).write('c' as i8);
         }
         if ((('c' as i8) as i32) != (('d' as i8) as i32))
             && (((field!(field!(this, _M_spec), type_).read() as i32) == (('c' as i8) as i32))
@@ -4625,13 +4632,13 @@ impl std___format___integer_formatter_char___c__ {
                 || (field!(field!(this, _M_spec), alternate).read())
                 || (field!(field!(this, _M_spec), zero).read()))
         {
-            ({
-                __throw_format_error_38(if ((('c' as i8) as i32) == (('s' as i8) as i32)) {
+            {
+                __throw_format_error_38(if (('c' as i8) as i32) == (('s' as i8) as i32) {
                     Ptr::<i8 >::from_string_literal(b"format error: format-spec contains invalid formatting options for \'bool\'" )
                 } else {
                     Ptr::<i8 >::from_string_literal(b"format error: format-spec contains invalid formatting options for \'charT\'" )
                 })
-            });
+            };
         }
         return { (*parser.borrow()).first.clone() };
     }
@@ -4648,24 +4655,24 @@ impl std___format___integer_formatter_char___c__ {
         let context = context.as_pointer();
         let text: Value<std_basic_string_view_char__std_char_traits_char__> =
             Rc::new(RefCell::new(text));
-        return ({
+        return {
             __write_padded_54(
                 { (*text.borrow()).clone() },
-                ({
+                {
                     std_basic_string_view_char__std_char_traits_char__::size(LvalueRef::bind(
                         text.as_pointer(),
                     ))
-                }),
+                },
                 LvalueRef::bind((context).clone()),
                 LvalueRef::bind(field_ptr!(this, _M_spec)),
-                if (field!(field!(this, _M_spec), align).read() != 0) {
+                if field!(field!(this, _M_spec), align).read() != 0 {
                     field!(field!(this, _M_spec), align).read()
                 } else {
-                    ('<' as i8)
+                    '<' as i8
                 },
                 field!(field!(this, _M_spec), fill).read(),
             )
-        });
+        };
     }
     pub fn _M_format_char_3_class_std_back_insert_iterator_class_std_basic_string_char___(
         this: LvalueRef<Const<Self>>,
@@ -4676,10 +4683,10 @@ impl std___format___integer_formatter_char___c__ {
         let this = this.const_cast();
         let context = context.as_pointer();
         let c: Value<i8> = Rc::new(RefCell::new(c));
-        return ({
-            std___format___integer_formatter_char___c__::_M_format_text_2_class_std_back_insert_iterator_class_std_basic_string_char___ ( LvalueRef::bind(this.clone()) , { let __v: Value<std_basic_string_view_char__std_char_traits_char__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())); std_basic_string_view_char__std_char_traits_char__::constructor_3(__v.as_pointer(), ( c .as_pointer() ) , 1_usize ) ;
+        return {
+            std___format___integer_formatter_char___c__::_M_format_text_2_class_std_back_insert_iterator_class_std_basic_string_char___ ( LvalueRef::bind(this.clone()) , { let __v: Value<std_basic_string_view_char__std_char_traits_char__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())); std_basic_string_view_char__std_char_traits_char__::constructor_3(__v.as_pointer(),   c .as_pointer()   , 1_usize ) ;
 Rc::try_unwrap(__v).ok().unwrap().into_inner() } , LvalueRef ::bind ( (context ).clone() ) , )
-        });
+        };
     }
     pub fn _M_format_integer_4_class_std_back_insert_iterator_class_std_basic_string_char___(
         this: LvalueRef<Const<Self>>,
@@ -4691,35 +4698,35 @@ Rc::try_unwrap(__v).ok().unwrap().into_inner() } , LvalueRef ::bind ( (context )
         let this = this.const_cast();
         let context = context.as_pointer();
         let mut type_: i8 = field!(field!(this, _M_spec), type_).read();
-        if ((type_ as i32) == (('c' as i8) as i32)) {
-            let mut limit: u128 = ((<i8>::MAX) as u128);
+        if (type_ as i32) == (('c' as i8) as i32) {
+            let mut limit: u128 = (<i8>::MAX) as u128;
             if if negative {
                 (!(true)) || (value > (limit).wrapping_add(1_u128))
             } else {
-                (value > limit)
+                value > limit
             } {
-                ({
+                {
                     __throw_format_error_38(Ptr::<i8>::from_string_literal(
                         b"format error: integer not representable as character",
                     ))
-                });
+                };
             }
-            let mut c: i8 = (value as i8);
-            return ({
-                std___format___integer_formatter_char___c__::_M_format_char_3_class_std_back_insert_iterator_class_std_basic_string_char___ ( LvalueRef::bind(this.clone()) , if negative { ( - ( c as i32 ) as i8 ) } else { c } , LvalueRef ::bind ( (context ).clone() ) , )
-            });
+            let mut c: i8 = value as i8;
+            return {
+                std___format___integer_formatter_char___c__::_M_format_char_3_class_std_back_insert_iterator_class_std_basic_string_char___ ( LvalueRef::bind(this.clone()) , if negative {   - ( c as i32 ) as i8   } else { c } , LvalueRef ::bind ( (context ).clone() ) , )
+            };
         }
         let buffer: Value<Box<[i8]>> =
             Rc::new(RefCell::new((0..131).map(|_| 0_i8).collect::<Box<[i8]>>()));
         let mut end: Ptr<i8> = buffer
             .decay()
             .offset((::std::mem::size_of::<[i8; 131]>()) as isize);
-        let mut base: u32 = (if ((type_ as i32) == (('b' as i8) as i32))
+        let mut base: u32 = if ((type_ as i32) == (('b' as i8) as i32))
             || ((type_ as i32) == (('B' as i8) as i32))
         {
             2
         } else {
-            if ((type_ as i32) == (('o' as i8) as i32)) {
+            if (type_ as i32) == (('o' as i8) as i32) {
                 8
             } else {
                 if ((type_ as i32) == (('x' as i8) as i32))
@@ -4730,33 +4737,33 @@ Rc::try_unwrap(__v).ok().unwrap().into_inner() } , LvalueRef ::bind ( (context )
                     10
                 }
             }
-        } as u32);
-        let mut digits: Ptr<i8> = ({
+        } as u32;
+        let mut digits: Ptr<i8> = {
             __write_digits_41(
                 (end).clone(),
                 value,
                 base,
-                ((type_ as i32) == (('X' as i8) as i32)),
+                (type_ as i32) == (('X' as i8) as i32),
             )
-        });
+        };
         let mut begin: Ptr<i8> = (digits).clone();
         if (field!(field!(this, _M_spec), alternate).read())
             && (base != 10_u32)
             && (!((base == 8_u32) && (value == 0_u128)))
         {
-            if (base != 8_u32) {
+            if base != 8_u32 {
                 (*begin.prefix_dec()).write(type_);
             }
-            (*begin.prefix_dec()).write(('0' as i8));
+            (*begin.prefix_dec()).write('0' as i8);
         }
         if negative {
-            (*begin.prefix_dec()).write(('-' as i8));
+            (*begin.prefix_dec()).write('-' as i8);
         } else if ((field!(field!(this, _M_spec), sign).read() as i32) == (('+' as i8) as i32))
             || ((field!(field!(this, _M_spec), sign).read() as i32) == ((' ' as i8) as i32))
         {
             (*begin.prefix_dec()).write(field!(field!(this, _M_spec), sign).read());
         }
-        return ({
+        return {
             __write_number_42(
                 {
                     let __v: Value<std_basic_string_view_char__std_char_traits_char__> =
@@ -4764,16 +4771,16 @@ Rc::try_unwrap(__v).ok().unwrap().into_inner() } , LvalueRef ::bind ( (context )
                     std_basic_string_view_char__std_char_traits_char__::constructor_3(
                         __v.as_pointer(),
                         (begin).clone(),
-                        ((((end).clone() - (begin).clone()) as i64) as usize),
+                        (((end).clone() - (begin).clone()) as i64) as usize,
                     );
                     Rc::try_unwrap(__v).ok().unwrap().into_inner()
                 },
-                (((digits - (begin).clone()) as i64) as usize),
+                ((digits - (begin).clone()) as i64) as usize,
                 true,
                 LvalueRef::bind((context).clone()),
                 LvalueRef::bind(field_ptr!(this, _M_spec)),
             )
-        });
+        };
     }
     pub fn _M_format_value_5_unsigned_char_class_std_back_insert_iterator_class_std_basic_string_char___(
         this: LvalueRef<Const<Self>>,
@@ -4783,11 +4790,11 @@ Rc::try_unwrap(__v).ok().unwrap().into_inner() } , LvalueRef ::bind ( (context )
     {
         let this = this.const_cast();
         let context = context.as_pointer();
-        let mut magnitude: u128 = (value as u128);
-        let mut negative: bool = ((value as i32) < 0);
-        return ({
+        let mut magnitude: u128 = value as u128;
+        let mut negative: bool = (value as i32) < 0;
+        return {
             std___format___integer_formatter_char___c__::_M_format_integer_4_class_std_back_insert_iterator_class_std_basic_string_char___ ( LvalueRef::bind(this.clone()) , negative , if negative { ( 0_u128 ) . wrapping_sub ( magnitude ) } else { magnitude } , LvalueRef ::bind ( (context ).clone() ) , )
-        });
+        };
     }
 }
 impl Default for std___format___integer_formatter_char___c__ {
@@ -4820,45 +4827,40 @@ impl std___format___integer_formatter_char___d__ {
             parser,
             std___format___spec_parser_char_::constructor_1(LvalueRef::bind((context).clone()))
         );
-        ({
+        {
             std___format___spec_parser_char_::fill_and_align(LvalueRef::bind(parser.as_pointer()))
-        });
-        ({ std___format___spec_parser_char_::sign(LvalueRef::bind(parser.as_pointer())) });
-        let __rhs = ({
-            std___format___spec_parser_char_::flag(
-                LvalueRef::bind(parser.as_pointer()),
-                ('#' as i8),
-            )
-        });
+        };
+        {
+            std___format___spec_parser_char_::sign(LvalueRef::bind(parser.as_pointer()))
+        };
+        let __rhs = {
+            std___format___spec_parser_char_::flag(LvalueRef::bind(parser.as_pointer()), '#' as i8)
+        };
         (*parser.borrow_mut()).spec.alternate = __rhs;
-        let __rhs = ({
-            std___format___spec_parser_char_::flag(
-                LvalueRef::bind(parser.as_pointer()),
-                ('0' as i8),
-            )
-        });
+        let __rhs = {
+            std___format___spec_parser_char_::flag(LvalueRef::bind(parser.as_pointer()), '0' as i8)
+        };
         (*parser.borrow_mut()).spec.zero = __rhs;
-        ({ std___format___spec_parser_char_::width(LvalueRef::bind(parser.as_pointer())) });
-        let __rhs = ({
-            std___format___spec_parser_char_::flag(
-                LvalueRef::bind(parser.as_pointer()),
-                ('L' as i8),
-            )
-        });
+        {
+            std___format___spec_parser_char_::width(LvalueRef::bind(parser.as_pointer()))
+        };
+        let __rhs = {
+            std___format___spec_parser_char_::flag(LvalueRef::bind(parser.as_pointer()), 'L' as i8)
+        };
         (*parser.borrow_mut()).spec.localized = __rhs;
-        ({
+        {
             std___format___spec_parser_char_::type_(
                 LvalueRef::bind(parser.as_pointer()),
-                if ((('d' as i8) as i32) == (('s' as i8) as i32)) {
+                if (('d' as i8) as i32) == (('s' as i8) as i32) {
                     Ptr::<i8>::from_string_literal(b"bBdoxXs")
                 } else {
                     Ptr::<i8>::from_string_literal(b"bBcdoxX")
                 },
             )
-        });
+        };
         field!(this, _M_spec).write({ (*parser.borrow()).spec });
-        if ((field!(field!(this, _M_spec), type_).read() as i32) == 0) {
-            field!(field!(this, _M_spec), type_).write(('d' as i8));
+        if (field!(field!(this, _M_spec), type_).read() as i32) == 0 {
+            field!(field!(this, _M_spec), type_).write('d' as i8);
         }
         {}
         return { (*parser.borrow()).first.clone() };
@@ -4876,24 +4878,24 @@ impl std___format___integer_formatter_char___d__ {
         let context = context.as_pointer();
         let text: Value<std_basic_string_view_char__std_char_traits_char__> =
             Rc::new(RefCell::new(text));
-        return ({
+        return {
             __write_padded_54(
                 { (*text.borrow()).clone() },
-                ({
+                {
                     std_basic_string_view_char__std_char_traits_char__::size(LvalueRef::bind(
                         text.as_pointer(),
                     ))
-                }),
+                },
                 LvalueRef::bind((context).clone()),
                 LvalueRef::bind(field_ptr!(this, _M_spec)),
-                if (field!(field!(this, _M_spec), align).read() != 0) {
+                if field!(field!(this, _M_spec), align).read() != 0 {
                     field!(field!(this, _M_spec), align).read()
                 } else {
-                    ('<' as i8)
+                    '<' as i8
                 },
                 field!(field!(this, _M_spec), fill).read(),
             )
-        });
+        };
     }
     pub fn _M_format_char_3_class_std_back_insert_iterator_class_std_basic_string_char___(
         this: LvalueRef<Const<Self>>,
@@ -4904,10 +4906,10 @@ impl std___format___integer_formatter_char___d__ {
         let this = this.const_cast();
         let context = context.as_pointer();
         let c: Value<i8> = Rc::new(RefCell::new(c));
-        return ({
-            std___format___integer_formatter_char___d__::_M_format_text_2_class_std_back_insert_iterator_class_std_basic_string_char___ ( LvalueRef::bind(this.clone()) , { let __v: Value<std_basic_string_view_char__std_char_traits_char__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())); std_basic_string_view_char__std_char_traits_char__::constructor_3(__v.as_pointer(), ( c .as_pointer() ) , 1_usize ) ;
+        return {
+            std___format___integer_formatter_char___d__::_M_format_text_2_class_std_back_insert_iterator_class_std_basic_string_char___ ( LvalueRef::bind(this.clone()) , { let __v: Value<std_basic_string_view_char__std_char_traits_char__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())); std_basic_string_view_char__std_char_traits_char__::constructor_3(__v.as_pointer(),   c .as_pointer()   , 1_usize ) ;
 Rc::try_unwrap(__v).ok().unwrap().into_inner() } , LvalueRef ::bind ( (context ).clone() ) , )
-        });
+        };
     }
     pub fn _M_format_integer_4_class_std_back_insert_iterator_class_std_basic_string_char___(
         this: LvalueRef<Const<Self>>,
@@ -4919,35 +4921,35 @@ Rc::try_unwrap(__v).ok().unwrap().into_inner() } , LvalueRef ::bind ( (context )
         let this = this.const_cast();
         let context = context.as_pointer();
         let mut type_: i8 = field!(field!(this, _M_spec), type_).read();
-        if ((type_ as i32) == (('c' as i8) as i32)) {
-            let mut limit: u128 = ((<i8>::MAX) as u128);
+        if (type_ as i32) == (('c' as i8) as i32) {
+            let mut limit: u128 = (<i8>::MAX) as u128;
             if if negative {
                 (!(true)) || (value > (limit).wrapping_add(1_u128))
             } else {
-                (value > limit)
+                value > limit
             } {
-                ({
+                {
                     __throw_format_error_38(Ptr::<i8>::from_string_literal(
                         b"format error: integer not representable as character",
                     ))
-                });
+                };
             }
-            let mut c: i8 = (value as i8);
-            return ({
-                std___format___integer_formatter_char___d__::_M_format_char_3_class_std_back_insert_iterator_class_std_basic_string_char___ ( LvalueRef::bind(this.clone()) , if negative { ( - ( c as i32 ) as i8 ) } else { c } , LvalueRef ::bind ( (context ).clone() ) , )
-            });
+            let mut c: i8 = value as i8;
+            return {
+                std___format___integer_formatter_char___d__::_M_format_char_3_class_std_back_insert_iterator_class_std_basic_string_char___ ( LvalueRef::bind(this.clone()) , if negative {   - ( c as i32 ) as i8   } else { c } , LvalueRef ::bind ( (context ).clone() ) , )
+            };
         }
         let buffer: Value<Box<[i8]>> =
             Rc::new(RefCell::new((0..131).map(|_| 0_i8).collect::<Box<[i8]>>()));
         let mut end: Ptr<i8> = buffer
             .decay()
             .offset((::std::mem::size_of::<[i8; 131]>()) as isize);
-        let mut base: u32 = (if ((type_ as i32) == (('b' as i8) as i32))
+        let mut base: u32 = if ((type_ as i32) == (('b' as i8) as i32))
             || ((type_ as i32) == (('B' as i8) as i32))
         {
             2
         } else {
-            if ((type_ as i32) == (('o' as i8) as i32)) {
+            if (type_ as i32) == (('o' as i8) as i32) {
                 8
             } else {
                 if ((type_ as i32) == (('x' as i8) as i32))
@@ -4958,33 +4960,33 @@ Rc::try_unwrap(__v).ok().unwrap().into_inner() } , LvalueRef ::bind ( (context )
                     10
                 }
             }
-        } as u32);
-        let mut digits: Ptr<i8> = ({
+        } as u32;
+        let mut digits: Ptr<i8> = {
             __write_digits_41(
                 (end).clone(),
                 value,
                 base,
-                ((type_ as i32) == (('X' as i8) as i32)),
+                (type_ as i32) == (('X' as i8) as i32),
             )
-        });
+        };
         let mut begin: Ptr<i8> = (digits).clone();
         if (field!(field!(this, _M_spec), alternate).read())
             && (base != 10_u32)
             && (!((base == 8_u32) && (value == 0_u128)))
         {
-            if (base != 8_u32) {
+            if base != 8_u32 {
                 (*begin.prefix_dec()).write(type_);
             }
-            (*begin.prefix_dec()).write(('0' as i8));
+            (*begin.prefix_dec()).write('0' as i8);
         }
         if negative {
-            (*begin.prefix_dec()).write(('-' as i8));
+            (*begin.prefix_dec()).write('-' as i8);
         } else if ((field!(field!(this, _M_spec), sign).read() as i32) == (('+' as i8) as i32))
             || ((field!(field!(this, _M_spec), sign).read() as i32) == ((' ' as i8) as i32))
         {
             (*begin.prefix_dec()).write(field!(field!(this, _M_spec), sign).read());
         }
-        return ({
+        return {
             __write_number_42(
                 {
                     let __v: Value<std_basic_string_view_char__std_char_traits_char__> =
@@ -4992,16 +4994,16 @@ Rc::try_unwrap(__v).ok().unwrap().into_inner() } , LvalueRef ::bind ( (context )
                     std_basic_string_view_char__std_char_traits_char__::constructor_3(
                         __v.as_pointer(),
                         (begin).clone(),
-                        ((((end).clone() - (begin).clone()) as i64) as usize),
+                        (((end).clone() - (begin).clone()) as i64) as usize,
                     );
                     Rc::try_unwrap(__v).ok().unwrap().into_inner()
                 },
-                (((digits - (begin).clone()) as i64) as usize),
+                ((digits - (begin).clone()) as i64) as usize,
                 true,
                 LvalueRef::bind((context).clone()),
                 LvalueRef::bind(field_ptr!(this, _M_spec)),
             )
-        });
+        };
     }
     pub fn _M_format_value_5___int128_class_std_back_insert_iterator_class_std_basic_string_char___(
         this: LvalueRef<Const<Self>>,
@@ -5011,11 +5013,11 @@ Rc::try_unwrap(__v).ok().unwrap().into_inner() } , LvalueRef ::bind ( (context )
     {
         let this = this.const_cast();
         let context = context.as_pointer();
-        let mut magnitude: u128 = (value as u128);
-        let mut negative: bool = (value < 0_i128);
-        return ({
+        let mut magnitude: u128 = value as u128;
+        let mut negative: bool = value < 0_i128;
+        return {
             std___format___integer_formatter_char___d__::_M_format_integer_4_class_std_back_insert_iterator_class_std_basic_string_char___ ( LvalueRef::bind(this.clone()) , negative , if negative { ( 0_u128 ) . wrapping_sub ( magnitude ) } else { magnitude } , LvalueRef ::bind ( (context ).clone() ) , )
-        });
+        };
     }
     pub fn _M_format_value_5_unsigned___int128_class_std_back_insert_iterator_class_std_basic_string_char___(
         this: LvalueRef<Const<Self>>,
@@ -5025,11 +5027,11 @@ Rc::try_unwrap(__v).ok().unwrap().into_inner() } , LvalueRef ::bind ( (context )
     {
         let this = this.const_cast();
         let context = context.as_pointer();
-        let mut magnitude: u128 = (value as u128);
-        let mut negative: bool = (value < 0_u128);
-        return ({
+        let mut magnitude: u128 = value as u128;
+        let mut negative: bool = value < 0_u128;
+        return {
             std___format___integer_formatter_char___d__::_M_format_integer_4_class_std_back_insert_iterator_class_std_basic_string_char___ ( LvalueRef::bind(this.clone()) , negative , if negative { ( 0_u128 ) . wrapping_sub ( magnitude ) } else { magnitude } , LvalueRef ::bind ( (context ).clone() ) , )
-        });
+        };
     }
 }
 impl Default for std___format___integer_formatter_char___d__ {
@@ -5062,39 +5064,36 @@ impl std___format___float_formatter_char_ {
             parser,
             std___format___spec_parser_char_::constructor_1(LvalueRef::bind((context).clone()))
         );
-        ({
+        {
             std___format___spec_parser_char_::fill_and_align(LvalueRef::bind(parser.as_pointer()))
-        });
-        ({ std___format___spec_parser_char_::sign(LvalueRef::bind(parser.as_pointer())) });
-        let __rhs = ({
-            std___format___spec_parser_char_::flag(
-                LvalueRef::bind(parser.as_pointer()),
-                ('#' as i8),
-            )
-        });
+        };
+        {
+            std___format___spec_parser_char_::sign(LvalueRef::bind(parser.as_pointer()))
+        };
+        let __rhs = {
+            std___format___spec_parser_char_::flag(LvalueRef::bind(parser.as_pointer()), '#' as i8)
+        };
         (*parser.borrow_mut()).spec.alternate = __rhs;
-        let __rhs = ({
-            std___format___spec_parser_char_::flag(
-                LvalueRef::bind(parser.as_pointer()),
-                ('0' as i8),
-            )
-        });
+        let __rhs = {
+            std___format___spec_parser_char_::flag(LvalueRef::bind(parser.as_pointer()), '0' as i8)
+        };
         (*parser.borrow_mut()).spec.zero = __rhs;
-        ({ std___format___spec_parser_char_::width(LvalueRef::bind(parser.as_pointer())) });
-        ({ std___format___spec_parser_char_::precision(LvalueRef::bind(parser.as_pointer())) });
-        let __rhs = ({
-            std___format___spec_parser_char_::flag(
-                LvalueRef::bind(parser.as_pointer()),
-                ('L' as i8),
-            )
-        });
+        {
+            std___format___spec_parser_char_::width(LvalueRef::bind(parser.as_pointer()))
+        };
+        {
+            std___format___spec_parser_char_::precision(LvalueRef::bind(parser.as_pointer()))
+        };
+        let __rhs = {
+            std___format___spec_parser_char_::flag(LvalueRef::bind(parser.as_pointer()), 'L' as i8)
+        };
         (*parser.borrow_mut()).spec.localized = __rhs;
-        ({
+        {
             std___format___spec_parser_char_::type_(
                 LvalueRef::bind(parser.as_pointer()),
                 Ptr::<i8>::from_string_literal(b"aAeEfFgG"),
             )
-        });
+        };
         field!(this, _M_spec).write({ (*parser.borrow()).spec });
         return { (*parser.borrow()).first.clone() };
     }
@@ -5103,8 +5102,8 @@ impl std___format___float_formatter_char_ {
         return if ((field!(field!(this, _M_spec), type_).read() as i32) >= (('A' as i8) as i32))
             && ((field!(field!(this, _M_spec), type_).read() as i32) <= (('G' as i8) as i32))
         {
-            ((((field!(field!(this, _M_spec), type_).read() as i32) - (('A' as i8) as i32))
-                + (('a' as i8) as i32)) as i8)
+            (((field!(field!(this, _M_spec), type_).read() as i32) - (('A' as i8) as i32))
+                + (('a' as i8) as i32)) as i8
         } else {
             field!(field!(this, _M_spec), type_).read()
         };
@@ -5119,50 +5118,50 @@ impl std___format___float_formatter_char_ {
         let text = text.as_pointer();
         let mut exponent: usize = {
             let mut __tmp_23 = {
-                if ((({
+                if (({
                     std___format___float_formatter_char_::_M_type(LvalueRef::bind(this.clone()))
                 }) as i32)
-                    == (('a' as i8) as i32))
+                    == (('a' as i8) as i32)
                 {
-                    ('p' as i8)
+                    'p' as i8
                 } else {
-                    ('e' as i8)
+                    'e' as i8
                 }
             };
-            (*text.upgrade().deref()).find_chars(&[(__tmp_23)], (0_usize))
+            (*text.upgrade().deref()).find_chars(&[__tmp_23], 0_usize)
         };
-        if (exponent == usize::MAX) {
+        if exponent == usize::MAX {
             exponent = {
                 let mut __tmp_24 = {
-                    if ((({
+                    if (({
                         std___format___float_formatter_char_::_M_type(LvalueRef::bind(this.clone()))
                     }) as i32)
-                        == (('a' as i8) as i32))
+                        == (('a' as i8) as i32)
                     {
-                        ('P' as i8)
+                        'P' as i8
                     } else {
-                        ('E' as i8)
+                        'E' as i8
                     }
                 };
-                (*text.upgrade().deref()).find_chars(&[(__tmp_24)], (0_usize))
+                (*text.upgrade().deref()).find_chars(&[__tmp_24], 0_usize)
             };
         }
-        if (exponent == usize::MAX) {
-            exponent = ((*text.upgrade().deref()).len() - 1);
+        if exponent == usize::MAX {
+            exponent = (*text.upgrade().deref()).len() - 1;
         }
         let mut digits: usize = 0_usize;
         let mut significant: bool = false;
         let mut point: bool = false;
         {
             let mut i: usize = prefix;
-            'loop_: while (i < exponent) {
+            'loop_: while i < exponent {
                 'for_body: {
-                    if (((index!(text, i).read()) as i32) == (('.' as i8) as i32)) {
+                    if ((index!(text, i).read()) as i32) == (('.' as i8) as i32) {
                         point = true;
                     } else {
                         significant = (significant)
                             || (((index!(text, i).read()) as i32) != (('0' as i8) as i32));
-                        digits = { (digits).wrapping_add((significant as usize)) };
+                        digits = { (digits).wrapping_add(significant as usize) };
                     }
                 }
                 i.prefix_inc();
@@ -5176,19 +5175,19 @@ impl std___format___float_formatter_char_ {
         if !(point) {
             added.with_mut(|__b0| {
                 (*__b0).pop();
-                (*__b0).push(('.' as i8));
+                (*__b0).push('.' as i8);
                 (*__b0).push(0)
             });
         }
-        if ((({ std___format___float_formatter_char_::_M_type(LvalueRef::bind(this.clone())) })
+        if (({ std___format___float_formatter_char_::_M_type(LvalueRef::bind(this.clone())) })
             as i32)
-            == (('g' as i8) as i32))
+            == (('g' as i8) as i32)
         {
-            'loop_: while (digits < precision) {
+            'loop_: while digits < precision {
                 'for_body: {
                     added.with_mut(|__b0| {
                         (*__b0).pop();
-                        (*__b0).push(('0' as i8));
+                        (*__b0).push('0' as i8);
                         (*__b0).push(0)
                     });
                 }
@@ -5215,18 +5214,18 @@ impl std___format___float_formatter_char_ {
         let this = this.const_cast();
         let context = context.as_pointer();
         let mut precision: usize = if field!(field!(this, _M_spec), has_precision).read() {
-            ({
+            {
                 std___format___spec::_M_get_precision_2_class_std_basic_format_context_class_std_back_insert_iterator_class_std_basic_string_char_____char_ ( LvalueRef::bind(field_ptr!(this , _M_spec) ) , LvalueRef ::bind ( (context ).clone() ) , )
-            })
+            }
         } else {
             6_usize
         };
-        object!(text, (Vec<i8>), |text| ({
+        object!(text, Vec<i8>, |text| ({
             std___format___float_formatter_char_::_M_convert_4_float(
                 LvalueRef::bind(this.clone()),
                 text.clone(),
                 value,
-                (precision as i32),
+                precision as i32,
             )
         }));
         if ((field!(field!(this, _M_spec), type_).read() as i32) >= (('A' as i8) as i32))
@@ -5234,7 +5233,7 @@ impl std___format___float_formatter_char_ {
         {
             {
                 let __begin4: Value<RandomAccessIterator<i8>> =
-                    Rc::new(RefCell::new(RandomAccessIterator::Vec((text.decay()))));
+                    Rc::new(RefCell::new(RandomAccessIterator::Vec(text.decay())));
                 let __end4: Value<RandomAccessIterator<i8>> = Rc::new(RefCell::new(
                     RandomAccessIterator::Vec((text.decay()).to_last()),
                 ));
@@ -5249,8 +5248,8 @@ impl std___format___float_formatter_char_ {
                         && (((c.read()) as i32) <= (('z' as i8) as i32))
                     {
                         c.write(
-                            (((((c.read()) as i32) - (('a' as i8) as i32)) + (('A' as i8) as i32))
-                                as i8),
+                            ((((c.read()) as i32) - (('a' as i8) as i32)) + (('A' as i8) as i32))
+                                as i8,
                         );
                     }
                 }
@@ -5265,13 +5264,13 @@ impl std___format___float_formatter_char_ {
                 {
                     let __v: Value<RandomAccessIterator<i8>> =
                         Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                    ({
+                    {
                         temporary!(
                             __tmp_25,
                             Constructor::construct(
-                                (__tmp_25.as_pointer()),
+                                __tmp_25.as_pointer(),
                                 (((Rc::new(RefCell::new(RandomAccessIterator::Vec(
-                                    (text.decay())
+                                    text.decay()
                                 ))))
                                 .as_pointer())
                                 .bind_lvalue_const(),)
@@ -5283,34 +5282,34 @@ impl std___format___float_formatter_char_ {
                             ParameterObject::bind(__tmp_25.as_pointer()),
                             field!(field!(this, _M_spec), sign).read(),
                         )
-                    });
+                    };
                 }
             };
         }
-        let mut prefix: usize = (((!((*text.borrow()).len() <= 1))
+        let mut prefix: usize = ((!((*text.borrow()).len() <= 1))
             && ((({ (*text.borrow())[0_usize] } as i32) == (('-' as i8) as i32))
                 || (({ (*text.borrow())[0_usize] } as i32) == (('+' as i8) as i32))
                 || (({ (*text.borrow())[0_usize] } as i32) == ((' ' as i8) as i32))))
-            as usize);
+            as usize;
         if (field!(field!(this, _M_spec), alternate).read()) && ((value).is_finite()) {
-            ({
+            {
                 std___format___float_formatter_char_::_M_complete(
                     LvalueRef::bind(this.clone()),
                     LvalueRef::bind(text.as_pointer()),
                     prefix,
                     precision,
                 )
-            });
+            };
         }
-        return ({
+        return {
             __write_number_42(
-                ({ basic_string_convert_40(LvalueRef::bind(text.as_pointer())) }),
+                { basic_string_convert_40(LvalueRef::bind(text.as_pointer())) },
                 prefix,
                 (value).is_finite(),
                 LvalueRef::bind((context).clone()),
                 LvalueRef::bind(field_ptr!(this, _M_spec)),
             )
-        });
+        };
     }
     pub fn _M_format_value_2_double_class_std_back_insert_iterator_class_std_basic_string_char___(
         this: LvalueRef<Const<Self>>,
@@ -5321,18 +5320,18 @@ impl std___format___float_formatter_char_ {
         let this = this.const_cast();
         let context = context.as_pointer();
         let mut precision: usize = if field!(field!(this, _M_spec), has_precision).read() {
-            ({
+            {
                 std___format___spec::_M_get_precision_2_class_std_basic_format_context_class_std_back_insert_iterator_class_std_basic_string_char_____char_ ( LvalueRef::bind(field_ptr!(this , _M_spec) ) , LvalueRef ::bind ( (context ).clone() ) , )
-            })
+            }
         } else {
             6_usize
         };
-        object!(text, (Vec<i8>), |text| ({
+        object!(text, Vec<i8>, |text| ({
             std___format___float_formatter_char_::_M_convert_4_double(
                 LvalueRef::bind(this.clone()),
                 text.clone(),
                 value,
-                (precision as i32),
+                precision as i32,
             )
         }));
         if ((field!(field!(this, _M_spec), type_).read() as i32) >= (('A' as i8) as i32))
@@ -5340,7 +5339,7 @@ impl std___format___float_formatter_char_ {
         {
             {
                 let __begin4: Value<RandomAccessIterator<i8>> =
-                    Rc::new(RefCell::new(RandomAccessIterator::Vec((text.decay()))));
+                    Rc::new(RefCell::new(RandomAccessIterator::Vec(text.decay())));
                 let __end4: Value<RandomAccessIterator<i8>> = Rc::new(RefCell::new(
                     RandomAccessIterator::Vec((text.decay()).to_last()),
                 ));
@@ -5355,8 +5354,8 @@ impl std___format___float_formatter_char_ {
                         && (((c.read()) as i32) <= (('z' as i8) as i32))
                     {
                         c.write(
-                            (((((c.read()) as i32) - (('a' as i8) as i32)) + (('A' as i8) as i32))
-                                as i8),
+                            ((((c.read()) as i32) - (('a' as i8) as i32)) + (('A' as i8) as i32))
+                                as i8,
                         );
                     }
                 }
@@ -5371,13 +5370,13 @@ impl std___format___float_formatter_char_ {
                 {
                     let __v: Value<RandomAccessIterator<i8>> =
                         Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                    ({
+                    {
                         temporary!(
                             __tmp_26,
                             Constructor::construct(
-                                (__tmp_26.as_pointer()),
+                                __tmp_26.as_pointer(),
                                 (((Rc::new(RefCell::new(RandomAccessIterator::Vec(
-                                    (text.decay())
+                                    text.decay()
                                 ))))
                                 .as_pointer())
                                 .bind_lvalue_const(),)
@@ -5389,34 +5388,34 @@ impl std___format___float_formatter_char_ {
                             ParameterObject::bind(__tmp_26.as_pointer()),
                             field!(field!(this, _M_spec), sign).read(),
                         )
-                    });
+                    };
                 }
             };
         }
-        let mut prefix: usize = (((!((*text.borrow()).len() <= 1))
+        let mut prefix: usize = ((!((*text.borrow()).len() <= 1))
             && ((({ (*text.borrow())[0_usize] } as i32) == (('-' as i8) as i32))
                 || (({ (*text.borrow())[0_usize] } as i32) == (('+' as i8) as i32))
                 || (({ (*text.borrow())[0_usize] } as i32) == ((' ' as i8) as i32))))
-            as usize);
+            as usize;
         if (field!(field!(this, _M_spec), alternate).read()) && ((value).is_finite()) {
-            ({
+            {
                 std___format___float_formatter_char_::_M_complete(
                     LvalueRef::bind(this.clone()),
                     LvalueRef::bind(text.as_pointer()),
                     prefix,
                     precision,
                 )
-            });
+            };
         }
-        return ({
+        return {
             __write_number_42(
-                ({ basic_string_convert_40(LvalueRef::bind(text.as_pointer())) }),
+                { basic_string_convert_40(LvalueRef::bind(text.as_pointer())) },
                 prefix,
                 (value).is_finite(),
                 LvalueRef::bind((context).clone()),
                 LvalueRef::bind(field_ptr!(this, _M_spec)),
             )
-        });
+        };
     }
     pub fn _M_format_value_2_long_double_class_std_back_insert_iterator_class_std_basic_string_char___(
         this: LvalueRef<Const<Self>>,
@@ -5427,18 +5426,18 @@ impl std___format___float_formatter_char_ {
         let this = this.const_cast();
         let context = context.as_pointer();
         let mut precision: usize = if field!(field!(this, _M_spec), has_precision).read() {
-            ({
+            {
                 std___format___spec::_M_get_precision_2_class_std_basic_format_context_class_std_back_insert_iterator_class_std_basic_string_char_____char_ ( LvalueRef::bind(field_ptr!(this , _M_spec) ) , LvalueRef ::bind ( (context ).clone() ) , )
-            })
+            }
         } else {
             6_usize
         };
-        object!(text, (Vec<i8>), |text| ({
+        object!(text, Vec<i8>, |text| ({
             std___format___float_formatter_char_::_M_convert_4_long_double(
                 LvalueRef::bind(this.clone()),
                 text.clone(),
                 value,
-                (precision as i32),
+                precision as i32,
             )
         }));
         if ((field!(field!(this, _M_spec), type_).read() as i32) >= (('A' as i8) as i32))
@@ -5446,7 +5445,7 @@ impl std___format___float_formatter_char_ {
         {
             {
                 let __begin4: Value<RandomAccessIterator<i8>> =
-                    Rc::new(RefCell::new(RandomAccessIterator::Vec((text.decay()))));
+                    Rc::new(RefCell::new(RandomAccessIterator::Vec(text.decay())));
                 let __end4: Value<RandomAccessIterator<i8>> = Rc::new(RefCell::new(
                     RandomAccessIterator::Vec((text.decay()).to_last()),
                 ));
@@ -5461,8 +5460,8 @@ impl std___format___float_formatter_char_ {
                         && (((c.read()) as i32) <= (('z' as i8) as i32))
                     {
                         c.write(
-                            (((((c.read()) as i32) - (('a' as i8) as i32)) + (('A' as i8) as i32))
-                                as i8),
+                            ((((c.read()) as i32) - (('a' as i8) as i32)) + (('A' as i8) as i32))
+                                as i8,
                         );
                     }
                 }
@@ -5477,13 +5476,13 @@ impl std___format___float_formatter_char_ {
                 {
                     let __v: Value<RandomAccessIterator<i8>> =
                         Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                    ({
+                    {
                         temporary!(
                             __tmp_27,
                             Constructor::construct(
-                                (__tmp_27.as_pointer()),
+                                __tmp_27.as_pointer(),
                                 (((Rc::new(RefCell::new(RandomAccessIterator::Vec(
-                                    (text.decay())
+                                    text.decay()
                                 ))))
                                 .as_pointer())
                                 .bind_lvalue_const(),)
@@ -5495,34 +5494,34 @@ impl std___format___float_formatter_char_ {
                             ParameterObject::bind(__tmp_27.as_pointer()),
                             field!(field!(this, _M_spec), sign).read(),
                         )
-                    });
+                    };
                 }
             };
         }
-        let mut prefix: usize = (((!((*text.borrow()).len() <= 1))
+        let mut prefix: usize = ((!((*text.borrow()).len() <= 1))
             && ((({ (*text.borrow())[0_usize] } as i32) == (('-' as i8) as i32))
                 || (({ (*text.borrow())[0_usize] } as i32) == (('+' as i8) as i32))
                 || (({ (*text.borrow())[0_usize] } as i32) == ((' ' as i8) as i32))))
-            as usize);
+            as usize;
         if (field!(field!(this, _M_spec), alternate).read()) && ((value).is_finite()) {
-            ({
+            {
                 std___format___float_formatter_char_::_M_complete(
                     LvalueRef::bind(this.clone()),
                     LvalueRef::bind(text.as_pointer()),
                     prefix,
                     precision,
                 )
-            });
+            };
         }
-        return ({
+        return {
             __write_number_42(
-                ({ basic_string_convert_40(LvalueRef::bind(text.as_pointer())) }),
+                { basic_string_convert_40(LvalueRef::bind(text.as_pointer())) },
                 prefix,
                 (value).is_finite(),
                 LvalueRef::bind((context).clone()),
                 LvalueRef::bind(field_ptr!(this, _M_spec)),
             )
-        });
+        };
     }
     fn _M_convert_4_float(
         this: LvalueRef<Const<Self>>,
@@ -5532,14 +5531,14 @@ impl std___format___float_formatter_char_ {
     ) {
         let this = this.const_cast();
         let mut type_: i8 =
-            ({ std___format___float_formatter_char_::_M_type(LvalueRef::bind(this.clone())) });
-        let mut format: std_chars_format = if ((type_ as i32) == (('a' as i8) as i32)) {
+            { std___format___float_formatter_char_::_M_type(LvalueRef::bind(this.clone())) };
+        let mut format: std_chars_format = if (type_ as i32) == (('a' as i8) as i32) {
             std_chars_format_hex
         } else {
-            if ((type_ as i32) == (('e' as i8) as i32)) {
+            if (type_ as i32) == (('e' as i8) as i32) {
                 std_chars_format_scientific
             } else {
-                if ((type_ as i32) == (('f' as i8) as i32)) {
+                if (type_ as i32) == (('f' as i8) as i32) {
                     std_chars_format_fixed
                 } else {
                     std_chars_format_general
@@ -5557,13 +5556,13 @@ impl std___format___float_formatter_char_ {
                         (*__b0).resize((size) as usize, 0);
                         (*__b0).push(0)
                     });
-                    let mut begin: Ptr<i8> = (text.decay());
+                    let mut begin: Ptr<i8> = text.decay();
                     let mut end: Ptr<i8> = begin.offset((size) as isize);
                     let mut result: std_to_chars_result =
                         if (field!(field!(this, _M_spec), has_precision).read())
                             || (((type_ as i32) != 0) && ((type_ as i32) != (('a' as i8) as i32)))
                         {
-                            ({
+                            {
                                 to_chars_27(
                                     (begin).clone(),
                                     (end).clone(),
@@ -5571,18 +5570,18 @@ impl std___format___float_formatter_char_ {
                                     format,
                                     precision,
                                 )
-                            })
+                            }
                         } else {
-                            if ((type_ as i32) == (('a' as i8) as i32)) {
-                                ({ to_chars_26((begin).clone(), (end).clone(), value, format) })
+                            if (type_ as i32) == (('a' as i8) as i32) {
+                                { to_chars_26((begin).clone(), (end).clone(), value, format) }
                             } else {
-                                ({ to_chars_25((begin).clone(), (end).clone(), value) })
+                                { to_chars_25((begin).clone(), (end).clone(), value) }
                             }
                         };
-                    if (result.ec == <std_errc>::default()) {
+                    if result.ec == <std_errc>::default() {
                         {
                             let mut __tmp_28 =
-                                { ((((result.ptr).clone() - (begin).clone()) as i64) as usize) };
+                                { (((result.ptr).clone() - (begin).clone()) as i64) as usize };
                             text.with_mut(|__b0| {
                                 (*__b0).pop();
                                 (*__b0).resize((__tmp_28) as usize, 0);
@@ -5606,14 +5605,14 @@ impl std___format___float_formatter_char_ {
     ) {
         let this = this.const_cast();
         let mut type_: i8 =
-            ({ std___format___float_formatter_char_::_M_type(LvalueRef::bind(this.clone())) });
-        let mut format: std_chars_format = if ((type_ as i32) == (('a' as i8) as i32)) {
+            { std___format___float_formatter_char_::_M_type(LvalueRef::bind(this.clone())) };
+        let mut format: std_chars_format = if (type_ as i32) == (('a' as i8) as i32) {
             std_chars_format_hex
         } else {
-            if ((type_ as i32) == (('e' as i8) as i32)) {
+            if (type_ as i32) == (('e' as i8) as i32) {
                 std_chars_format_scientific
             } else {
-                if ((type_ as i32) == (('f' as i8) as i32)) {
+                if (type_ as i32) == (('f' as i8) as i32) {
                     std_chars_format_fixed
                 } else {
                     std_chars_format_general
@@ -5631,13 +5630,13 @@ impl std___format___float_formatter_char_ {
                         (*__b0).resize((size) as usize, 0);
                         (*__b0).push(0)
                     });
-                    let mut begin: Ptr<i8> = (text.decay());
+                    let mut begin: Ptr<i8> = text.decay();
                     let mut end: Ptr<i8> = begin.offset((size) as isize);
                     let mut result: std_to_chars_result =
                         if (field!(field!(this, _M_spec), has_precision).read())
                             || (((type_ as i32) != 0) && ((type_ as i32) != (('a' as i8) as i32)))
                         {
-                            ({
+                            {
                                 to_chars_30(
                                     (begin).clone(),
                                     (end).clone(),
@@ -5645,18 +5644,18 @@ impl std___format___float_formatter_char_ {
                                     format,
                                     precision,
                                 )
-                            })
+                            }
                         } else {
-                            if ((type_ as i32) == (('a' as i8) as i32)) {
-                                ({ to_chars_29((begin).clone(), (end).clone(), value, format) })
+                            if (type_ as i32) == (('a' as i8) as i32) {
+                                { to_chars_29((begin).clone(), (end).clone(), value, format) }
                             } else {
-                                ({ to_chars_28((begin).clone(), (end).clone(), value) })
+                                { to_chars_28((begin).clone(), (end).clone(), value) }
                             }
                         };
-                    if (result.ec == <std_errc>::default()) {
+                    if result.ec == <std_errc>::default() {
                         {
                             let mut __tmp_29 =
-                                { ((((result.ptr).clone() - (begin).clone()) as i64) as usize) };
+                                { (((result.ptr).clone() - (begin).clone()) as i64) as usize };
                             text.with_mut(|__b0| {
                                 (*__b0).pop();
                                 (*__b0).resize((__tmp_29) as usize, 0);
@@ -5680,14 +5679,14 @@ impl std___format___float_formatter_char_ {
     ) {
         let this = this.const_cast();
         let mut type_: i8 =
-            ({ std___format___float_formatter_char_::_M_type(LvalueRef::bind(this.clone())) });
-        let mut format: std_chars_format = if ((type_ as i32) == (('a' as i8) as i32)) {
+            { std___format___float_formatter_char_::_M_type(LvalueRef::bind(this.clone())) };
+        let mut format: std_chars_format = if (type_ as i32) == (('a' as i8) as i32) {
             std_chars_format_hex
         } else {
-            if ((type_ as i32) == (('e' as i8) as i32)) {
+            if (type_ as i32) == (('e' as i8) as i32) {
                 std_chars_format_scientific
             } else {
-                if ((type_ as i32) == (('f' as i8) as i32)) {
+                if (type_ as i32) == (('f' as i8) as i32) {
                     std_chars_format_fixed
                 } else {
                     std_chars_format_general
@@ -5705,13 +5704,13 @@ impl std___format___float_formatter_char_ {
                         (*__b0).resize((size) as usize, 0);
                         (*__b0).push(0)
                     });
-                    let mut begin: Ptr<i8> = (text.decay());
+                    let mut begin: Ptr<i8> = text.decay();
                     let mut end: Ptr<i8> = begin.offset((size) as isize);
                     let mut result: std_to_chars_result =
                         if (field!(field!(this, _M_spec), has_precision).read())
                             || (((type_ as i32) != 0) && ((type_ as i32) != (('a' as i8) as i32)))
                         {
-                            ({
+                            {
                                 to_chars_33(
                                     (begin).clone(),
                                     (end).clone(),
@@ -5719,18 +5718,18 @@ impl std___format___float_formatter_char_ {
                                     format,
                                     precision,
                                 )
-                            })
+                            }
                         } else {
-                            if ((type_ as i32) == (('a' as i8) as i32)) {
-                                ({ to_chars_32((begin).clone(), (end).clone(), value, format) })
+                            if (type_ as i32) == (('a' as i8) as i32) {
+                                { to_chars_32((begin).clone(), (end).clone(), value, format) }
                             } else {
-                                ({ to_chars_31((begin).clone(), (end).clone(), value) })
+                                { to_chars_31((begin).clone(), (end).clone(), value) }
                             }
                         };
-                    if (result.ec == <std_errc>::default()) {
+                    if result.ec == <std_errc>::default() {
                         {
                             let mut __tmp_30 =
-                                { ((((result.ptr).clone() - (begin).clone()) as i64) as usize) };
+                                { (((result.ptr).clone() - (begin).clone()) as i64) as usize };
                             text.with_mut(|__b0| {
                                 (*__b0).pop();
                                 (*__b0).resize((__tmp_30) as usize, 0);
@@ -5802,32 +5801,32 @@ impl std_basic_format_args_std_basic_format_context_std_back_insert_iterator_std
 impl std_basic_format_args_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char__ { }pub fn make_format_args_59 ( args_0: LvalueRef<i32 >, args_1: LvalueRef<i32 >, ) -> std___format___arg_store_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char___2_{
     let args_0 = args_0.as_pointer();
     let args_1 = args_1.as_pointer();
-    return std___format___arg_store_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char___2_ { _M_args : Box::<[_]>::from( [ ( { std_basic_format_arg_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char__::_S_make_3_int ( LvalueRef ::bind ( (args_0 ).clone() ) , ) } ) , ( { std_basic_format_arg_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char__::_S_make_3_int ( LvalueRef ::bind ( (args_1 ).clone() ) , ) } ) , ] ) , } ;
+    return std___format___arg_store_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char___2_ { _M_args : Box::<[_]>::from( [   { std_basic_format_arg_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char__::_S_make_3_int ( LvalueRef ::bind ( (args_0 ).clone() ) , ) }   ,   { std_basic_format_arg_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char__::_S_make_3_int ( LvalueRef ::bind ( (args_1 ).clone() ) , ) }   , ] ) , } ;
 }pub fn make_format_args_60 ( args_0: LvalueRef<i32 >, args_1: LvalueRef<Ptr< i8 > >, ) -> std___format___arg_store_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char___2_{
     let args_0 = args_0.as_pointer();
     let args_1 = args_1.as_pointer();
-    return std___format___arg_store_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char___2_ { _M_args : Box::<[_]>::from( [ ( { std_basic_format_arg_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char__::_S_make_3_int ( LvalueRef ::bind ( (args_0 ).clone() ) , ) } ) , ( { std_basic_format_arg_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char__::_S_make_3_const_char_ptr ( LvalueRef ::bind ( (args_1 ).clone() ) , ) } ) , ] ) , } ;
+    return std___format___arg_store_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char___2_ { _M_args : Box::<[_]>::from( [   { std_basic_format_arg_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char__::_S_make_3_int ( LvalueRef ::bind ( (args_0 ).clone() ) , ) }   ,   { std_basic_format_arg_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char__::_S_make_3_const_char_ptr ( LvalueRef ::bind ( (args_1 ).clone() ) , ) }   , ] ) , } ;
 }pub fn make_format_args_61 ( args: LvalueRef<i32 >, ) -> std___format___arg_store_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char___1_{
     let args = args.as_pointer();
-    return std___format___arg_store_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char___1_ { _M_args : Box::<[_]>::from( [ ( { std_basic_format_arg_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char__::_S_make_3_int ( LvalueRef ::bind ( (args ).clone() ) , ) } ) , ] ) , } ;
+    return std___format___arg_store_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char___1_ { _M_args : Box::<[_]>::from( [   { std_basic_format_arg_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char__::_S_make_3_int ( LvalueRef ::bind ( (args ).clone() ) , ) }   , ] ) , } ;
 }pub fn make_format_args_62 ( args: LvalueRef<bool >, ) -> std___format___arg_store_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char___1_{
     let args = args.as_pointer();
-    return std___format___arg_store_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char___1_ { _M_args : Box::<[_]>::from( [ ( { std_basic_format_arg_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char__::_S_make_3__Bool ( LvalueRef ::bind ( (args ).clone() ) , ) } ) , ] ) , } ;
+    return std___format___arg_store_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char___1_ { _M_args : Box::<[_]>::from( [   { std_basic_format_arg_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char__::_S_make_3__Bool ( LvalueRef ::bind ( (args ).clone() ) , ) }   , ] ) , } ;
 }pub fn make_format_args_63 ( args: LvalueRef<i8 >, ) -> std___format___arg_store_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char___1_{
     let args = args.as_pointer();
-    return std___format___arg_store_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char___1_ { _M_args : Box::<[_]>::from( [ ( { std_basic_format_arg_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char__::_S_make_3_char ( LvalueRef ::bind ( (args ).clone() ) , ) } ) , ] ) , } ;
+    return std___format___arg_store_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char___1_ { _M_args : Box::<[_]>::from( [   { std_basic_format_arg_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char__::_S_make_3_char ( LvalueRef ::bind ( (args ).clone() ) , ) }   , ] ) , } ;
 }pub fn make_format_args_64 ( args: LvalueRef<f64 >, ) -> std___format___arg_store_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char___1_{
     let args = args.as_pointer();
-    return std___format___arg_store_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char___1_ { _M_args : Box::<[_]>::from( [ ( { std_basic_format_arg_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char__::_S_make_3_double ( LvalueRef ::bind ( (args ).clone() ) , ) } ) , ] ) , } ;
+    return std___format___arg_store_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char___1_ { _M_args : Box::<[_]>::from( [   { std_basic_format_arg_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char__::_S_make_3_double ( LvalueRef ::bind ( (args ).clone() ) , ) }   , ] ) , } ;
 }pub fn make_format_args_65 ( ) -> std___format___arg_store_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char___0_{
     return std___format___arg_store_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char___0_ { _M_args : Box::<[_]>::from( [ <std_basic_format_arg_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char__ >::default() , ] ) , } ;
 }pub fn make_format_args_66 ( args_0: LvalueRef<Ptr< i8 > >, args_1: LvalueRef<f64 >, ) -> std___format___arg_store_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char___2_{
     let args_0 = args_0.as_pointer();
     let args_1 = args_1.as_pointer();
-    return std___format___arg_store_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char___2_ { _M_args : Box::<[_]>::from( [ ( { std_basic_format_arg_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char__::_S_make_3_const_char_ptr ( LvalueRef ::bind ( (args_0 ).clone() ) , ) } ) , ( { std_basic_format_arg_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char__::_S_make_3_double ( LvalueRef ::bind ( (args_1 ).clone() ) , ) } ) , ] ) , } ;
+    return std___format___arg_store_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char___2_ { _M_args : Box::<[_]>::from( [   { std_basic_format_arg_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char__::_S_make_3_const_char_ptr ( LvalueRef ::bind ( (args_0 ).clone() ) , ) }   ,   { std_basic_format_arg_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char__::_S_make_3_double ( LvalueRef ::bind ( (args_1 ).clone() ) , ) }   , ] ) , } ;
 }pub fn make_format_args_67 ( args: LvalueRef<Ptr< i8 > >, ) -> std___format___arg_store_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char___1_{
     let args = args.as_pointer();
-    return std___format___arg_store_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char___1_ { _M_args : Box::<[_]>::from( [ ( { std_basic_format_arg_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char__::_S_make_3_const_char_ptr ( LvalueRef ::bind ( (args ).clone() ) , ) } ) , ] ) , } ;
+    return std___format___arg_store_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char___1_ { _M_args : Box::<[_]>::from( [   { std_basic_format_arg_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char__::_S_make_3_const_char_ptr ( LvalueRef ::bind ( (args ).clone() ) , ) }   , ] ) , } ;
 }
 pub fn __format_to_68(
     out: LvalueRef<Vec<i8>>,
@@ -5839,120 +5838,122 @@ pub fn __format_to_68(
         parse,
         std_basic_format_parse_context_char_::constructor_1((format).clone(), 0_usize)
     );
-    object!(context, std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char_::constructor_1((args ).clone() , ( { back_inserter_0 ( LvalueRef ::bind ( (out ).clone() ) , ) } ) ));
-    'loop_: while (({
+    object!(context, std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char_::constructor_1((args ).clone() ,   { back_inserter_0 ( LvalueRef ::bind ( (out ).clone() ) , ) }   ));
+    'loop_: while ({
         std_basic_format_parse_context_char_::begin(LvalueRef::bind(parse.as_pointer()))
     }) != ({
         std_basic_format_parse_context_char_::end(LvalueRef::bind(parse.as_pointer()))
-    })) {
+    }) {
         let mut it: Ptr<i8> =
-            ({ std_basic_format_parse_context_char_::begin(LvalueRef::bind(parse.as_pointer())) });
-        let mut c: i8 = (it.read());
+            { std_basic_format_parse_context_char_::begin(LvalueRef::bind(parse.as_pointer())) };
+        let mut c: i8 = it.read();
         if ((c as i32) != (('{' as i8) as i32)) && ((c as i32) != (('}' as i8) as i32)) {
             {
                 let mut __tmp_31 = { c };
                 out.with_mut(|__b0| {
                     (*__b0).pop();
-                    (*__b0).push((__tmp_31));
+                    (*__b0).push(__tmp_31);
                     (*__b0).push(0)
                 })
             };
-            ({
+            {
                 std_basic_format_parse_context_char_::advance_to(
                     LvalueRef::bind(parse.as_pointer()),
                     it.offset((1) as isize),
                 )
-            });
+            };
             continue 'loop_;
         }
         it.prefix_inc();
         if ({ (it).clone() } != {
-            ({ std_basic_format_parse_context_char_::end(LvalueRef::bind(parse.as_pointer())) })
-        }) && ({ ((it.read()) as i32) } == { (c as i32) })
+            { std_basic_format_parse_context_char_::end(LvalueRef::bind(parse.as_pointer())) }
+        }) && ({ (it.read()) as i32 } == { c as i32 })
         {
             {
                 let mut __tmp_32 = { c };
                 out.with_mut(|__b0| {
                     (*__b0).pop();
-                    (*__b0).push((__tmp_32));
+                    (*__b0).push(__tmp_32);
                     (*__b0).push(0)
                 })
             };
-            ({
+            {
                 std_basic_format_parse_context_char_::advance_to(
                     LvalueRef::bind(parse.as_pointer()),
                     it.offset((1) as isize),
                 )
-            });
+            };
             continue 'loop_;
         }
-        if ((c as i32) == (('}' as i8) as i32)) {
-            ({
+        if (c as i32) == (('}' as i8) as i32) {
+            {
                 __throw_format_error_38(Ptr::<i8>::from_string_literal(
                     b"format error: unmatched \'}\' in format string",
                 ))
-            });
+            };
         }
         if {
             temporary!(__tmp_33: Value<std_basic_string_view_char__std_char_traits_char__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             ({
-                ({
+                {
                     std_basic_string_view_char__std_char_traits_char__::find_45(
                         LvalueRef::bind(temporary!(
                             __tmp_33,
                             std_basic_string_view_char__std_char_traits_char__::constructor_5_1(
                                 __tmp_33.as_pointer(),
                                 (it).clone(),
-                                ({
+                                {
                                     std_basic_format_parse_context_char_::end(LvalueRef::bind(
                                         parse.as_pointer(),
                                     ))
-                                })
+                                }
                             )
                         )),
-                        ('}' as i8),
+                        '}' as i8,
                         0_usize,
                     )
-                })
-            } == { (18446744073709551615 as usize) })
+                }
+            } == { 18446744073709551615 as usize })
         } {
-            ({ __unmatched_left_brace_44() });
+            {
+                __unmatched_left_brace_44()
+            };
         }
         let mut id: usize = 0_usize;
         if (((it.read()) as i32) == (('}' as i8) as i32))
             || (((it.read()) as i32) == ((':' as i8) as i32))
         {
-            id = ({
+            id = {
                 std_basic_format_parse_context_char_::next_arg_id(LvalueRef::bind(
                     parse.as_pointer(),
                 ))
-            });
+            };
         } else {
-            ({
+            {
                 std_basic_format_parse_context_char_::advance_to(
                     LvalueRef::bind(parse.as_pointer()),
                     (it).clone(),
                 )
-            });
+            };
             object!(
                 parser,
                 std___format___spec_parser_char_::constructor_1(LvalueRef::bind(
                     parse.as_pointer()
                 ))
             );
-            id = ({
-                std___format___spec_parser_char_::arg_id(LvalueRef::bind(parser.as_pointer()))
-            });
+            id = { std___format___spec_parser_char_::arg_id(LvalueRef::bind(parser.as_pointer())) };
             it = { (*parser.borrow()).first.clone() };
             if ({ (it).clone() } == {
-                ({ std_basic_format_parse_context_char_::end(LvalueRef::bind(parse.as_pointer())) })
+                { std_basic_format_parse_context_char_::end(LvalueRef::bind(parse.as_pointer())) }
             }) || ((((it.read()) as i32) != (('}' as i8) as i32))
                 && (((it.read()) as i32) != ((':' as i8) as i32)))
             {
-                ({ __invalid_arg_id_43() });
+                {
+                    __invalid_arg_id_43()
+                };
             }
         }
-        if (((it.read()) as i32) == ((':' as i8) as i32)) {
+        if ((it.read()) as i32) == ((':' as i8) as i32) {
             it.prefix_inc();
         }
         ({
@@ -5963,9 +5964,9 @@ pub fn __format_to_68(
         });
         {
             temporary!(__tmp_34: Value<std_basic_format_arg_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            ({
-                std_basic_format_arg_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char__::_M_format ( LvalueRef::bind(temporary!(__tmp_34 = Rc::new(RefCell::new(( { std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char_::arg ( LvalueRef::bind(context .as_pointer() ) , id , ) } ) )))) , LvalueRef ::bind ( parse .as_pointer() ) , LvalueRef ::bind ( context .as_pointer() ) , )
-            })
+            {
+                std_basic_format_arg_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char__::_M_format ( LvalueRef::bind(temporary!(__tmp_34 = Rc::new(RefCell::new(  { std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char_::arg ( LvalueRef::bind(context .as_pointer() ) , id , ) }   )))) , LvalueRef ::bind ( parse .as_pointer() ) , LvalueRef ::bind ( context .as_pointer() ) , )
+            }
         };
         if (({ std_basic_format_parse_context_char_::begin(LvalueRef::bind(parse.as_pointer())) })
             == ({ std_basic_format_parse_context_char_::end(LvalueRef::bind(parse.as_pointer())) }))
@@ -5975,7 +5976,9 @@ pub fn __format_to_68(
             .read()) as i32)
                 != (('}' as i8) as i32))
         {
-            ({ __unmatched_left_brace_44() });
+            {
+                __unmatched_left_brace_44()
+            };
         }
         ({
             std_basic_format_parse_context_char_::advance_to(
@@ -5995,13 +5998,13 @@ pub fn vformat_69(
 ) {
     let out: Value<Vec<i8>> = Rc::new(RefCell::new(vec![0]));
     let _dtor_out = DestroyGuard::new(&out);
-    ({
+    {
         __format_to_68(
             LvalueRef::bind(out.as_pointer()),
             (format).clone(),
             (args).clone(),
         )
-    });
+    };
     __return.write((*out.borrow_mut()).take_chars());
     return;
 }
@@ -6010,24 +6013,24 @@ pub fn bad_70(f: std_basic_string_view_char__std_char_traits_char__, a_1: i32, a
     let a_1: Value<i32> = Rc::new(RefCell::new(a_1));
     let a_2: Value<i32> = Rc::new(RefCell::new(a_2));
     match ::libcc2rs::catch::<()>(&["St12format_error"], || {
-        object!(s, (Vec<i8>), |s| {
+        object!(s, Vec<i8>, |s| {
             temporary!(__tmp_35: Value<std___format___arg_store_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char___2_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            ({
+            {
                 vformat_69(s.clone(), { (*f.borrow()).clone() }, {
                     let __v: Value<std_basic_format_args_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                    std_basic_format_args_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char__::constructor_2_1(__v.as_pointer(), LvalueRef::bind(temporary!(__tmp_35 = Rc::new(RefCell::new(( { make_format_args_59 ( LvalueRef ::bind ( a_1 .as_pointer() ) , LvalueRef ::bind ( a_2 .as_pointer() ) , ) } ) ))) )) ;
+                    std_basic_format_args_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char__::constructor_2_1(__v.as_pointer(), LvalueRef::bind(temporary!(__tmp_35 = Rc::new(RefCell::new(  { make_format_args_59 ( LvalueRef ::bind ( a_1 .as_pointer() ) , LvalueRef ::bind ( a_2 .as_pointer() ) , ) }   ))) )) ;
                     Rc::try_unwrap(__v).ok().unwrap().into_inner()
                 })
-            })
+            }
         });
         printf!(
             b"%s: no error %s\n",
-            ({
+            {
                 std_basic_string_view_char__std_char_traits_char__::data(LvalueRef::bind(
                     f.as_pointer(),
                 ))
-            }),
-            (s.decay())
+            },
+            s.decay()
         );
         ::libcc2rs::Flow::Next
     }) {
@@ -6037,12 +6040,12 @@ pub fn bad_70(f: std_basic_string_view_char__std_char_traits_char__, a_1: i32, a
                 let e: Ptr<std_format_error> = (__thrown).clone();
                 printf!(
                     b"%s: [%s]\n",
-                    ({
+                    {
                         std_basic_string_view_char__std_char_traits_char__::data(LvalueRef::bind(
                             f.as_pointer(),
                         ))
-                    }),
-                    ({ std_runtime_error::what_virtual(LvalueRef::bind(field_ptr!(e, __base)),) })
+                    },
+                    { std_runtime_error::what_virtual(LvalueRef::bind(field_ptr!(e, __base)),) }
                 );
             } else {
                 unreachable!()
@@ -6056,24 +6059,24 @@ pub fn bad_71(f: std_basic_string_view_char__std_char_traits_char__, a_1: i32, a
     let a_1: Value<i32> = Rc::new(RefCell::new(a_1));
     let a_2: Value<Ptr<i8>> = Rc::new(RefCell::new(a_2));
     match ::libcc2rs::catch::<()>(&["St12format_error"], || {
-        object!(s, (Vec<i8>), |s| {
+        object!(s, Vec<i8>, |s| {
             temporary!(__tmp_36: Value<std___format___arg_store_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char___2_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            ({
+            {
                 vformat_69(s.clone(), { (*f.borrow()).clone() }, {
                     let __v: Value<std_basic_format_args_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                    std_basic_format_args_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char__::constructor_2_1(__v.as_pointer(), LvalueRef::bind(temporary!(__tmp_36 = Rc::new(RefCell::new(( { make_format_args_60 ( LvalueRef ::bind ( a_1 .as_pointer() ) , LvalueRef ::bind ( a_2 .as_pointer() ) , ) } ) ))) )) ;
+                    std_basic_format_args_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char__::constructor_2_1(__v.as_pointer(), LvalueRef::bind(temporary!(__tmp_36 = Rc::new(RefCell::new(  { make_format_args_60 ( LvalueRef ::bind ( a_1 .as_pointer() ) , LvalueRef ::bind ( a_2 .as_pointer() ) , ) }   ))) )) ;
                     Rc::try_unwrap(__v).ok().unwrap().into_inner()
                 })
-            })
+            }
         });
         printf!(
             b"%s: no error %s\n",
-            ({
+            {
                 std_basic_string_view_char__std_char_traits_char__::data(LvalueRef::bind(
                     f.as_pointer(),
                 ))
-            }),
-            (s.decay())
+            },
+            s.decay()
         );
         ::libcc2rs::Flow::Next
     }) {
@@ -6083,12 +6086,12 @@ pub fn bad_71(f: std_basic_string_view_char__std_char_traits_char__, a_1: i32, a
                 let e: Ptr<std_format_error> = (__thrown).clone();
                 printf!(
                     b"%s: [%s]\n",
-                    ({
+                    {
                         std_basic_string_view_char__std_char_traits_char__::data(LvalueRef::bind(
                             f.as_pointer(),
                         ))
-                    }),
-                    ({ std_runtime_error::what_virtual(LvalueRef::bind(field_ptr!(e, __base)),) })
+                    },
+                    { std_runtime_error::what_virtual(LvalueRef::bind(field_ptr!(e, __base)),) }
                 );
             } else {
                 unreachable!()
@@ -6101,24 +6104,24 @@ pub fn bad_72(f: std_basic_string_view_char__std_char_traits_char__, a: i32) {
     let f: Value<std_basic_string_view_char__std_char_traits_char__> = Rc::new(RefCell::new(f));
     let a: Value<i32> = Rc::new(RefCell::new(a));
     match ::libcc2rs::catch::<()>(&["St12format_error"], || {
-        object!(s, (Vec<i8>), |s| {
+        object!(s, Vec<i8>, |s| {
             temporary!(__tmp_37: Value<std___format___arg_store_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char___1_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            ({
+            {
                 vformat_69(s.clone(), { (*f.borrow()).clone() }, {
                     let __v: Value<std_basic_format_args_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                    std_basic_format_args_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char__::constructor_2_2(__v.as_pointer(), LvalueRef::bind(temporary!(__tmp_37 = Rc::new(RefCell::new(( { make_format_args_61 ( LvalueRef ::bind ( a .as_pointer() ) , ) } ) ))) )) ;
+                    std_basic_format_args_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char__::constructor_2_2(__v.as_pointer(), LvalueRef::bind(temporary!(__tmp_37 = Rc::new(RefCell::new(  { make_format_args_61 ( LvalueRef ::bind ( a .as_pointer() ) , ) }   ))) )) ;
                     Rc::try_unwrap(__v).ok().unwrap().into_inner()
                 })
-            })
+            }
         });
         printf!(
             b"%s: no error %s\n",
-            ({
+            {
                 std_basic_string_view_char__std_char_traits_char__::data(LvalueRef::bind(
                     f.as_pointer(),
                 ))
-            }),
-            (s.decay())
+            },
+            s.decay()
         );
         ::libcc2rs::Flow::Next
     }) {
@@ -6128,12 +6131,12 @@ pub fn bad_72(f: std_basic_string_view_char__std_char_traits_char__, a: i32) {
                 let e: Ptr<std_format_error> = (__thrown).clone();
                 printf!(
                     b"%s: [%s]\n",
-                    ({
+                    {
                         std_basic_string_view_char__std_char_traits_char__::data(LvalueRef::bind(
                             f.as_pointer(),
                         ))
-                    }),
-                    ({ std_runtime_error::what_virtual(LvalueRef::bind(field_ptr!(e, __base)),) })
+                    },
+                    { std_runtime_error::what_virtual(LvalueRef::bind(field_ptr!(e, __base)),) }
                 );
             } else {
                 unreachable!()
@@ -6146,24 +6149,24 @@ pub fn bad_73(f: std_basic_string_view_char__std_char_traits_char__, a: bool) {
     let f: Value<std_basic_string_view_char__std_char_traits_char__> = Rc::new(RefCell::new(f));
     let a: Value<bool> = Rc::new(RefCell::new(a));
     match ::libcc2rs::catch::<()>(&["St12format_error"], || {
-        object!(s, (Vec<i8>), |s| {
+        object!(s, Vec<i8>, |s| {
             temporary!(__tmp_38: Value<std___format___arg_store_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char___1_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            ({
+            {
                 vformat_69(s.clone(), { (*f.borrow()).clone() }, {
                     let __v: Value<std_basic_format_args_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                    std_basic_format_args_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char__::constructor_2_2(__v.as_pointer(), LvalueRef::bind(temporary!(__tmp_38 = Rc::new(RefCell::new(( { make_format_args_62 ( LvalueRef ::bind ( a .as_pointer() ) , ) } ) ))) )) ;
+                    std_basic_format_args_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char__::constructor_2_2(__v.as_pointer(), LvalueRef::bind(temporary!(__tmp_38 = Rc::new(RefCell::new(  { make_format_args_62 ( LvalueRef ::bind ( a .as_pointer() ) , ) }   ))) )) ;
                     Rc::try_unwrap(__v).ok().unwrap().into_inner()
                 })
-            })
+            }
         });
         printf!(
             b"%s: no error %s\n",
-            ({
+            {
                 std_basic_string_view_char__std_char_traits_char__::data(LvalueRef::bind(
                     f.as_pointer(),
                 ))
-            }),
-            (s.decay())
+            },
+            s.decay()
         );
         ::libcc2rs::Flow::Next
     }) {
@@ -6173,12 +6176,12 @@ pub fn bad_73(f: std_basic_string_view_char__std_char_traits_char__, a: bool) {
                 let e: Ptr<std_format_error> = (__thrown).clone();
                 printf!(
                     b"%s: [%s]\n",
-                    ({
+                    {
                         std_basic_string_view_char__std_char_traits_char__::data(LvalueRef::bind(
                             f.as_pointer(),
                         ))
-                    }),
-                    ({ std_runtime_error::what_virtual(LvalueRef::bind(field_ptr!(e, __base)),) })
+                    },
+                    { std_runtime_error::what_virtual(LvalueRef::bind(field_ptr!(e, __base)),) }
                 );
             } else {
                 unreachable!()
@@ -6191,24 +6194,24 @@ pub fn bad_74(f: std_basic_string_view_char__std_char_traits_char__, a: i8) {
     let f: Value<std_basic_string_view_char__std_char_traits_char__> = Rc::new(RefCell::new(f));
     let a: Value<i8> = Rc::new(RefCell::new(a));
     match ::libcc2rs::catch::<()>(&["St12format_error"], || {
-        object!(s, (Vec<i8>), |s| {
+        object!(s, Vec<i8>, |s| {
             temporary!(__tmp_39: Value<std___format___arg_store_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char___1_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            ({
+            {
                 vformat_69(s.clone(), { (*f.borrow()).clone() }, {
                     let __v: Value<std_basic_format_args_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                    std_basic_format_args_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char__::constructor_2_2(__v.as_pointer(), LvalueRef::bind(temporary!(__tmp_39 = Rc::new(RefCell::new(( { make_format_args_63 ( LvalueRef ::bind ( a .as_pointer() ) , ) } ) ))) )) ;
+                    std_basic_format_args_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char__::constructor_2_2(__v.as_pointer(), LvalueRef::bind(temporary!(__tmp_39 = Rc::new(RefCell::new(  { make_format_args_63 ( LvalueRef ::bind ( a .as_pointer() ) , ) }   ))) )) ;
                     Rc::try_unwrap(__v).ok().unwrap().into_inner()
                 })
-            })
+            }
         });
         printf!(
             b"%s: no error %s\n",
-            ({
+            {
                 std_basic_string_view_char__std_char_traits_char__::data(LvalueRef::bind(
                     f.as_pointer(),
                 ))
-            }),
-            (s.decay())
+            },
+            s.decay()
         );
         ::libcc2rs::Flow::Next
     }) {
@@ -6218,12 +6221,12 @@ pub fn bad_74(f: std_basic_string_view_char__std_char_traits_char__, a: i8) {
                 let e: Ptr<std_format_error> = (__thrown).clone();
                 printf!(
                     b"%s: [%s]\n",
-                    ({
+                    {
                         std_basic_string_view_char__std_char_traits_char__::data(LvalueRef::bind(
                             f.as_pointer(),
                         ))
-                    }),
-                    ({ std_runtime_error::what_virtual(LvalueRef::bind(field_ptr!(e, __base)),) })
+                    },
+                    { std_runtime_error::what_virtual(LvalueRef::bind(field_ptr!(e, __base)),) }
                 );
             } else {
                 unreachable!()
@@ -6236,24 +6239,24 @@ pub fn bad_75(f: std_basic_string_view_char__std_char_traits_char__, a: f64) {
     let f: Value<std_basic_string_view_char__std_char_traits_char__> = Rc::new(RefCell::new(f));
     let a: Value<f64> = Rc::new(RefCell::new(a));
     match ::libcc2rs::catch::<()>(&["St12format_error"], || {
-        object!(s, (Vec<i8>), |s| {
+        object!(s, Vec<i8>, |s| {
             temporary!(__tmp_40: Value<std___format___arg_store_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char___1_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            ({
+            {
                 vformat_69(s.clone(), { (*f.borrow()).clone() }, {
                     let __v: Value<std_basic_format_args_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                    std_basic_format_args_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char__::constructor_2_2(__v.as_pointer(), LvalueRef::bind(temporary!(__tmp_40 = Rc::new(RefCell::new(( { make_format_args_64 ( LvalueRef ::bind ( a .as_pointer() ) , ) } ) ))) )) ;
+                    std_basic_format_args_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char__::constructor_2_2(__v.as_pointer(), LvalueRef::bind(temporary!(__tmp_40 = Rc::new(RefCell::new(  { make_format_args_64 ( LvalueRef ::bind ( a .as_pointer() ) , ) }   ))) )) ;
                     Rc::try_unwrap(__v).ok().unwrap().into_inner()
                 })
-            })
+            }
         });
         printf!(
             b"%s: no error %s\n",
-            ({
+            {
                 std_basic_string_view_char__std_char_traits_char__::data(LvalueRef::bind(
                     f.as_pointer(),
                 ))
-            }),
-            (s.decay())
+            },
+            s.decay()
         );
         ::libcc2rs::Flow::Next
     }) {
@@ -6263,12 +6266,12 @@ pub fn bad_75(f: std_basic_string_view_char__std_char_traits_char__, a: f64) {
                 let e: Ptr<std_format_error> = (__thrown).clone();
                 printf!(
                     b"%s: [%s]\n",
-                    ({
+                    {
                         std_basic_string_view_char__std_char_traits_char__::data(LvalueRef::bind(
                             f.as_pointer(),
                         ))
-                    }),
-                    ({ std_runtime_error::what_virtual(LvalueRef::bind(field_ptr!(e, __base)),) })
+                    },
+                    { std_runtime_error::what_virtual(LvalueRef::bind(field_ptr!(e, __base)),) }
                 );
             } else {
                 unreachable!()
@@ -6280,24 +6283,24 @@ pub fn bad_75(f: std_basic_string_view_char__std_char_traits_char__, a: f64) {
 pub fn bad_76(f: std_basic_string_view_char__std_char_traits_char__) {
     let f: Value<std_basic_string_view_char__std_char_traits_char__> = Rc::new(RefCell::new(f));
     match ::libcc2rs::catch::<()>(&["St12format_error"], || {
-        object!(s, (Vec<i8>), |s| {
+        object!(s, Vec<i8>, |s| {
             temporary!(__tmp_41: Value<std___format___arg_store_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char___0_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            ({
+            {
                 vformat_69(s.clone(), { (*f.borrow()).clone() }, {
                     let __v: Value<std_basic_format_args_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                    std_basic_format_args_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char__::constructor_2_3(__v.as_pointer(), LvalueRef::bind(temporary!(__tmp_41 = Rc::new(RefCell::new(( { make_format_args_65 ( ) } ) ))) )) ;
+                    std_basic_format_args_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char__::constructor_2_3(__v.as_pointer(), LvalueRef::bind(temporary!(__tmp_41 = Rc::new(RefCell::new(  { make_format_args_65 ( ) }   ))) )) ;
                     Rc::try_unwrap(__v).ok().unwrap().into_inner()
                 })
-            })
+            }
         });
         printf!(
             b"%s: no error %s\n",
-            ({
+            {
                 std_basic_string_view_char__std_char_traits_char__::data(LvalueRef::bind(
                     f.as_pointer(),
                 ))
-            }),
-            (s.decay())
+            },
+            s.decay()
         );
         ::libcc2rs::Flow::Next
     }) {
@@ -6307,12 +6310,12 @@ pub fn bad_76(f: std_basic_string_view_char__std_char_traits_char__) {
                 let e: Ptr<std_format_error> = (__thrown).clone();
                 printf!(
                     b"%s: [%s]\n",
-                    ({
+                    {
                         std_basic_string_view_char__std_char_traits_char__::data(LvalueRef::bind(
                             f.as_pointer(),
                         ))
-                    }),
-                    ({ std_runtime_error::what_virtual(LvalueRef::bind(field_ptr!(e, __base)),) })
+                    },
+                    { std_runtime_error::what_virtual(LvalueRef::bind(field_ptr!(e, __base)),) }
                 );
             } else {
                 unreachable!()
@@ -6326,24 +6329,24 @@ pub fn bad_77(f: std_basic_string_view_char__std_char_traits_char__, a_1: Ptr<i8
     let a_1: Value<Ptr<i8>> = Rc::new(RefCell::new(a_1));
     let a_2: Value<f64> = Rc::new(RefCell::new(a_2));
     match ::libcc2rs::catch::<()>(&["St12format_error"], || {
-        object!(s, (Vec<i8>), |s| {
+        object!(s, Vec<i8>, |s| {
             temporary!(__tmp_42: Value<std___format___arg_store_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char___2_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            ({
+            {
                 vformat_69(s.clone(), { (*f.borrow()).clone() }, {
                     let __v: Value<std_basic_format_args_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                    std_basic_format_args_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char__::constructor_2_1(__v.as_pointer(), LvalueRef::bind(temporary!(__tmp_42 = Rc::new(RefCell::new(( { make_format_args_66 ( LvalueRef ::bind ( a_1 .as_pointer() ) , LvalueRef ::bind ( a_2 .as_pointer() ) , ) } ) ))) )) ;
+                    std_basic_format_args_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char__::constructor_2_1(__v.as_pointer(), LvalueRef::bind(temporary!(__tmp_42 = Rc::new(RefCell::new(  { make_format_args_66 ( LvalueRef ::bind ( a_1 .as_pointer() ) , LvalueRef ::bind ( a_2 .as_pointer() ) , ) }   ))) )) ;
                     Rc::try_unwrap(__v).ok().unwrap().into_inner()
                 })
-            })
+            }
         });
         printf!(
             b"%s: no error %s\n",
-            ({
+            {
                 std_basic_string_view_char__std_char_traits_char__::data(LvalueRef::bind(
                     f.as_pointer(),
                 ))
-            }),
-            (s.decay())
+            },
+            s.decay()
         );
         ::libcc2rs::Flow::Next
     }) {
@@ -6353,12 +6356,12 @@ pub fn bad_77(f: std_basic_string_view_char__std_char_traits_char__, a_1: Ptr<i8
                 let e: Ptr<std_format_error> = (__thrown).clone();
                 printf!(
                     b"%s: [%s]\n",
-                    ({
+                    {
                         std_basic_string_view_char__std_char_traits_char__::data(LvalueRef::bind(
                             f.as_pointer(),
                         ))
-                    }),
-                    ({ std_runtime_error::what_virtual(LvalueRef::bind(field_ptr!(e, __base)),) })
+                    },
+                    { std_runtime_error::what_virtual(LvalueRef::bind(field_ptr!(e, __base)),) }
                 );
             } else {
                 unreachable!()
@@ -6371,24 +6374,24 @@ pub fn bad_78(f: std_basic_string_view_char__std_char_traits_char__, a: Ptr<i8>)
     let f: Value<std_basic_string_view_char__std_char_traits_char__> = Rc::new(RefCell::new(f));
     let a: Value<Ptr<i8>> = Rc::new(RefCell::new(a));
     match ::libcc2rs::catch::<()>(&["St12format_error"], || {
-        object!(s, (Vec<i8>), |s| {
+        object!(s, Vec<i8>, |s| {
             temporary!(__tmp_43: Value<std___format___arg_store_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char___1_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            ({
+            {
                 vformat_69(s.clone(), { (*f.borrow()).clone() }, {
                     let __v: Value<std_basic_format_args_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                    std_basic_format_args_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char__::constructor_2_2(__v.as_pointer(), LvalueRef::bind(temporary!(__tmp_43 = Rc::new(RefCell::new(( { make_format_args_67 ( LvalueRef ::bind ( a .as_pointer() ) , ) } ) ))) )) ;
+                    std_basic_format_args_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char__::constructor_2_2(__v.as_pointer(), LvalueRef::bind(temporary!(__tmp_43 = Rc::new(RefCell::new(  { make_format_args_67 ( LvalueRef ::bind ( a .as_pointer() ) , ) }   ))) )) ;
                     Rc::try_unwrap(__v).ok().unwrap().into_inner()
                 })
-            })
+            }
         });
         printf!(
             b"%s: no error %s\n",
-            ({
+            {
                 std_basic_string_view_char__std_char_traits_char__::data(LvalueRef::bind(
                     f.as_pointer(),
                 ))
-            }),
-            (s.decay())
+            },
+            s.decay()
         );
         ::libcc2rs::Flow::Next
     }) {
@@ -6398,12 +6401,12 @@ pub fn bad_78(f: std_basic_string_view_char__std_char_traits_char__, a: Ptr<i8>)
                 let e: Ptr<std_format_error> = (__thrown).clone();
                 printf!(
                     b"%s: [%s]\n",
-                    ({
+                    {
                         std_basic_string_view_char__std_char_traits_char__::data(LvalueRef::bind(
                             f.as_pointer(),
                         ))
-                    }),
-                    ({ std_runtime_error::what_virtual(LvalueRef::bind(field_ptr!(e, __base)),) })
+                    },
+                    { std_runtime_error::what_virtual(LvalueRef::bind(field_ptr!(e, __base)),) }
                 );
             } else {
                 unreachable!()
@@ -6417,7 +6420,7 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    ({
+    {
         bad_70(
             {
                 let __v: Value<std_basic_string_view_char__std_char_traits_char__> =
@@ -6431,8 +6434,8 @@ fn main_0() -> i32 {
             1,
             -1_i32,
         )
-    });
-    ({
+    };
+    {
         bad_71(
             {
                 let __v: Value<std_basic_string_view_char__std_char_traits_char__> =
@@ -6446,8 +6449,8 @@ fn main_0() -> i32 {
             1,
             Ptr::<i8>::from_string_literal(b"a"),
         )
-    });
-    ({
+    };
+    {
         bad_72(
             {
                 let __v: Value<std_basic_string_view_char__std_char_traits_char__> =
@@ -6460,8 +6463,8 @@ fn main_0() -> i32 {
             },
             1000,
         )
-    });
-    ({
+    };
+    {
         bad_73(
             {
                 let __v: Value<std_basic_string_view_char__std_char_traits_char__> =
@@ -6474,8 +6477,8 @@ fn main_0() -> i32 {
             },
             true,
         )
-    });
-    ({
+    };
+    {
         bad_74(
             {
                 let __v: Value<std_basic_string_view_char__std_char_traits_char__> =
@@ -6486,10 +6489,10 @@ fn main_0() -> i32 {
                 );
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             },
-            ('a' as i8),
+            'a' as i8,
         )
-    });
-    ({
+    };
+    {
         bad_75(
             {
                 let __v: Value<std_basic_string_view_char__std_char_traits_char__> =
@@ -6502,8 +6505,8 @@ fn main_0() -> i32 {
             },
             1_f64,
         )
-    });
-    ({
+    };
+    {
         bad_72(
             {
                 let __v: Value<std_basic_string_view_char__std_char_traits_char__> =
@@ -6516,8 +6519,8 @@ fn main_0() -> i32 {
             },
             1,
         )
-    });
-    ({
+    };
+    {
         bad_72(
             {
                 let __v: Value<std_basic_string_view_char__std_char_traits_char__> =
@@ -6530,8 +6533,8 @@ fn main_0() -> i32 {
             },
             1,
         )
-    });
-    ({
+    };
+    {
         bad_72(
             {
                 let __v: Value<std_basic_string_view_char__std_char_traits_char__> =
@@ -6544,8 +6547,8 @@ fn main_0() -> i32 {
             },
             1,
         )
-    });
-    ({
+    };
+    {
         bad_72(
             {
                 let __v: Value<std_basic_string_view_char__std_char_traits_char__> =
@@ -6558,8 +6561,8 @@ fn main_0() -> i32 {
             },
             1,
         )
-    });
-    ({
+    };
+    {
         bad_72(
             {
                 let __v: Value<std_basic_string_view_char__std_char_traits_char__> =
@@ -6572,8 +6575,8 @@ fn main_0() -> i32 {
             },
             1,
         )
-    });
-    ({
+    };
+    {
         bad_72(
             {
                 let __v: Value<std_basic_string_view_char__std_char_traits_char__> =
@@ -6586,8 +6589,8 @@ fn main_0() -> i32 {
             },
             1,
         )
-    });
-    ({
+    };
+    {
         bad_76({
             let __v: Value<std_basic_string_view_char__std_char_traits_char__> =
                 Rc::new(RefCell::new(ZeroInitialization::zero_init()));
@@ -6597,8 +6600,8 @@ fn main_0() -> i32 {
             );
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         })
-    });
-    ({
+    };
+    {
         bad_72(
             {
                 let __v: Value<std_basic_string_view_char__std_char_traits_char__> =
@@ -6611,8 +6614,8 @@ fn main_0() -> i32 {
             },
             1,
         )
-    });
-    ({
+    };
+    {
         bad_72(
             {
                 let __v: Value<std_basic_string_view_char__std_char_traits_char__> =
@@ -6625,8 +6628,8 @@ fn main_0() -> i32 {
             },
             1,
         )
-    });
-    ({
+    };
+    {
         bad_70(
             {
                 let __v: Value<std_basic_string_view_char__std_char_traits_char__> =
@@ -6640,8 +6643,8 @@ fn main_0() -> i32 {
             1,
             2,
         )
-    });
-    ({
+    };
+    {
         bad_70(
             {
                 let __v: Value<std_basic_string_view_char__std_char_traits_char__> =
@@ -6655,8 +6658,8 @@ fn main_0() -> i32 {
             1,
             2,
         )
-    });
-    ({
+    };
+    {
         bad_72(
             {
                 let __v: Value<std_basic_string_view_char__std_char_traits_char__> =
@@ -6669,8 +6672,8 @@ fn main_0() -> i32 {
             },
             1,
         )
-    });
-    ({
+    };
+    {
         bad_77(
             {
                 let __v: Value<std_basic_string_view_char__std_char_traits_char__> =
@@ -6684,8 +6687,8 @@ fn main_0() -> i32 {
             Ptr::<i8>::from_string_literal(b"abc"),
             2_f64,
         )
-    });
-    ({
+    };
+    {
         bad_72(
             {
                 let __v: Value<std_basic_string_view_char__std_char_traits_char__> =
@@ -6698,8 +6701,8 @@ fn main_0() -> i32 {
             },
             1,
         )
-    });
-    ({
+    };
+    {
         bad_78(
             {
                 let __v: Value<std_basic_string_view_char__std_char_traits_char__> =
@@ -6712,8 +6715,8 @@ fn main_0() -> i32 {
             },
             Ptr::<i8>::from_string_literal(b"a"),
         )
-    });
-    ({
+    };
+    {
         bad_70(
             {
                 let __v: Value<std_basic_string_view_char__std_char_traits_char__> =
@@ -6727,8 +6730,8 @@ fn main_0() -> i32 {
             1,
             2,
         )
-    });
-    ({
+    };
+    {
         bad_72(
             {
                 let __v: Value<std_basic_string_view_char__std_char_traits_char__> =
@@ -6741,8 +6744,8 @@ fn main_0() -> i32 {
             },
             1,
         )
-    });
-    ({
+    };
+    {
         bad_72(
             {
                 let __v: Value<std_basic_string_view_char__std_char_traits_char__> =
@@ -6755,8 +6758,8 @@ fn main_0() -> i32 {
             },
             1,
         )
-    });
-    ({
+    };
+    {
         bad_72(
             {
                 let __v: Value<std_basic_string_view_char__std_char_traits_char__> =
@@ -6769,8 +6772,8 @@ fn main_0() -> i32 {
             },
             1,
         )
-    });
-    ({
+    };
+    {
         bad_72(
             {
                 let __v: Value<std_basic_string_view_char__std_char_traits_char__> =
@@ -6783,8 +6786,8 @@ fn main_0() -> i32 {
             },
             1,
         )
-    });
-    ({
+    };
+    {
         bad_72(
             {
                 let __v: Value<std_basic_string_view_char__std_char_traits_char__> =
@@ -6797,8 +6800,8 @@ fn main_0() -> i32 {
             },
             1,
         )
-    });
-    ({
+    };
+    {
         bad_72(
             {
                 let __v: Value<std_basic_string_view_char__std_char_traits_char__> =
@@ -6811,8 +6814,8 @@ fn main_0() -> i32 {
             },
             1,
         )
-    });
-    ({
+    };
+    {
         bad_78(
             {
                 let __v: Value<std_basic_string_view_char__std_char_traits_char__> =
@@ -6825,8 +6828,8 @@ fn main_0() -> i32 {
             },
             Ptr::<i8>::from_string_literal(b"a"),
         )
-    });
-    ({
+    };
+    {
         bad_78(
             {
                 let __v: Value<std_basic_string_view_char__std_char_traits_char__> =
@@ -6839,8 +6842,8 @@ fn main_0() -> i32 {
             },
             Ptr::<i8>::from_string_literal(b"a"),
         )
-    });
-    ({
+    };
+    {
         bad_72(
             {
                 let __v: Value<std_basic_string_view_char__std_char_traits_char__> =
@@ -6853,7 +6856,7 @@ fn main_0() -> i32 {
             },
             1,
         )
-    });
+    };
     0
 }
 pub fn throwing___throw_out_of_range_35(mut what: Ptr<i8>) {
@@ -6884,13 +6887,13 @@ pub fn basic_string_construct_39(
     let _a2 = _a2.const_cast();
     let string: Value<Vec<i8>> = Rc::new(RefCell::new(vec![0]));
     let _dtor_string = DestroyGuard::new(&string);
-    'loop_: while ({ (first).clone() } != { (last).clone() }) {
+    'loop_: while { (first).clone() } != { (last).clone() } {
         'for_body: {
             {
-                let mut __tmp_44 = { (first.read()) };
+                let mut __tmp_44 = { first.read() };
                 string.with_mut(|__b0| {
                     (*__b0).pop();
-                    (*__b0).push((__tmp_44));
+                    (*__b0).push(__tmp_44);
                     (*__b0).push(0)
                 })
             };
@@ -6912,7 +6915,7 @@ pub fn basic_string_insert_79(
         ({
             temporary!(
                 __tmp_45 = Rc::new(RefCell::new(
-                    vec![(c); (n) as usize]
+                    vec![c; (n) as usize]
                         .iter()
                         .cloned()
                         .chain(std::iter::once(0))
@@ -6938,8 +6941,8 @@ pub fn basic_string_insert_58(
     let self_ = self_.as_pointer();
     let mut pos: usize = {
         temporary!(__tmp_47: Value<RandomAccessIterator<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        ((match (temporary!(
-            __tmp_47 = Rc::new(RefCell::new(RandomAccessIterator::Vec((self_.decay()))))
+        (match (temporary!(
+            __tmp_47 = Rc::new(RefCell::new(RandomAccessIterator::Vec(self_.decay())))
         ),)
         {
             (__tmp_46,) => {
@@ -6951,14 +6954,14 @@ pub fn basic_string_insert_58(
                 );
                 __r.as_pointer().read()
             }
-        }) as usize)
+        }) as usize
     };
     {
         temporary!(__tmp_48: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        ({
+        {
             temporary!(
                 __tmp_48 = Rc::new(RefCell::new(
-                    vec![(c); (1_usize) as usize]
+                    vec![c; (1_usize) as usize]
                         .iter()
                         .cloned()
                         .chain(std::iter::once(0))
@@ -6970,16 +6973,16 @@ pub fn basic_string_insert_58(
                 pos,
                 LvalueRef::bind(__tmp_48.as_pointer()),
             )
-        })
+        }
     };
     {
         temporary!(__tmp_49: Value<RandomAccessIterator<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
-            let __n: Value<isize> = Rc::new(RefCell::new((pos as isize)));
+            let __n: Value<isize> = Rc::new(RefCell::new(pos as isize));
             Addition::addition(
-                (__return.clone()),
+                __return.clone(),
                 (temporary!(
-                    __tmp_49 = Rc::new(RefCell::new(RandomAccessIterator::Vec((self_.decay()))))
+                    __tmp_49 = Rc::new(RefCell::new(RandomAccessIterator::Vec(self_.decay())))
                 ))
                 .bind_lvalue_const(),
                 __n.as_pointer().bind_lvalue_const(),
@@ -6997,8 +7000,8 @@ pub fn basic_string_convert_40(
             Rc::new(RefCell::new(ZeroInitialization::zero_init()));
         std_basic_string_view_char__std_char_traits_char__::constructor_3(
             __v.as_pointer(),
-            (self_.decay()),
-            { ((*self_.upgrade().deref()).len() - 1) },
+            self_.decay(),
+            { (*self_.upgrade().deref()).len() - 1 },
         );
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     };
@@ -7011,20 +7014,20 @@ pub fn basic_string_append_55(
     let view = view.const_cast();
     return LvalueRef::bind({
         let mut __tmp_50 = {
-            ({
+            {
                 std_basic_string_view_char__std_char_traits_char__::data(LvalueRef::bind(
                     (view).clone(),
                 ))
-            })
+            }
         };
         let mut __tmp_51 = {
-            ({
+            {
                 std_basic_string_view_char__std_char_traits_char__::size(LvalueRef::bind(
                     (view).clone(),
                 ))
-            })
+            }
         };
-        let __s = (__tmp_50).with_slice((__tmp_51), |__s| __s.to_vec());
+        let __s = (__tmp_50).with_slice(__tmp_51, |__s| __s.to_vec());
         self_.with_mut(|__v: &mut Vec<i8>| __v.append_chars(&__s));
         (self_).clone()
     });
@@ -7032,52 +7035,50 @@ pub fn basic_string_append_55(
 pub fn char_traits_eq_36(a: LvalueRef<Const<i8>>, b: LvalueRef<Const<i8>>) -> bool {
     let a = a.const_cast();
     let b = b.const_cast();
-    return ({ ((a.read()) as i32) } == { ((b.read()) as i32) });
+    return { (a.read()) as i32 } == { (b.read()) as i32 };
 }
 pub fn check_position_80(self_: LvalueRef<Const<Vec<i8>>>, mut pos: usize, mut name: Ptr<i8>) {
     let self_ = self_.const_cast();
-    if ({ pos } > { ((*self_.upgrade().deref()).len() - 1) }) {
+    if ({ pos } > { (*self_.upgrade().deref()).len() - 1 }) {
         {
             temporary!(__tmp_53: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             temporary!(__tmp_54: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             temporary!(__tmp_52: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            ({
+            {
                 throwing___throw_out_of_range_35(
-                    (temporary!(
-                        __tmp_52 = Rc::new(RefCell::new(
-                            ({
-                                let mut __tmp2 = ({
-                                    let mut __s = ({
-                                        let mut __tmp2 = ({
-                                            let mut __s = ({
-                                                let mut __tmp2 = ({
-                                                    let mut __tmp2 = ({
-                                                        let mut __bytes =
-                                                            (Ptr::<i8>::from_string_literal(
-                                                                b"basic_string::",
-                                                            ))
-                                                            .to_c_bytes();
-                                                        __bytes.push(0);
-                                                        __bytes
-                                                    });
-                                                    __tmp2.pop();
-                                                    (name).with_c_str(|__s| {
-                                                        __tmp2.extend_from_slice(__s)
-                                                    });
-                                                    __tmp2.push(0);
-                                                    __tmp2
-                                                });
+                    temporary!(
+                        __tmp_52 = Rc::new(RefCell::new({
+                            let mut __tmp2 = {
+                                let mut __s = {
+                                    let mut __tmp2 = {
+                                        let mut __s = {
+                                            let mut __tmp2 = {
+                                                let mut __tmp2 = {
+                                                    let mut __bytes =
+                                                        (Ptr::<i8>::from_string_literal(
+                                                            b"basic_string::",
+                                                        ))
+                                                        .to_c_bytes();
+                                                    __bytes.push(0);
+                                                    __bytes
+                                                };
                                                 __tmp2.pop();
-                                                (Ptr::<i8>::from_string_literal(
-                                                    b": __pos (which is ",
-                                                ))
-                                                .with_c_str(|__s| __tmp2.extend_from_slice(__s));
+                                                (name).with_c_str(|__s| {
+                                                    __tmp2.extend_from_slice(__s)
+                                                });
                                                 __tmp2.push(0);
                                                 __tmp2
-                                            });
-                                            __s.append_chars(
-                                                (*temporary!(
-                                                    __tmp_53 = Rc::new(RefCell::new(
+                                            };
+                                            __tmp2.pop();
+                                            (Ptr::<i8>::from_string_literal(b": __pos (which is "))
+                                                .with_c_str(|__s| __tmp2.extend_from_slice(__s));
+                                            __tmp2.push(0);
+                                            __tmp2
+                                        };
+                                        __s.append_chars(
+                                            (*temporary!(
+                                                __tmp_53 =
+                                                    Rc::new(RefCell::new(
                                                         (pos as u64)
                                                             .format_into(
                                                                 &mut std::fmt::NumBuffer::new()
@@ -7087,51 +7088,48 @@ pub fn check_position_80(self_: LvalueRef<Const<Vec<i8>>>, mut pos: usize, mut n
                                                             .chain([0])
                                                             .collect::<Vec<_>>()
                                                     ))
-                                                )
-                                                .upgrade()
-                                                .deref())
-                                                .chars(),
-                                            );
-                                            __s
-                                        });
-                                        __tmp2.pop();
-                                        (Ptr::<i8>::from_string_literal(
-                                            b") > this->size() (which is ",
-                                        ))
-                                        .with_c_str(|__s| __tmp2.extend_from_slice(__s));
-                                        __tmp2.push(0);
-                                        __tmp2
-                                    });
-                                    __s.append_chars(
-                                        (*temporary!(
-                                            __tmp_54 = Rc::new(RefCell::new(
-                                                ({
-                                                    (((*self_.upgrade().deref()).len() - 1) as u64)
-                                                })
+                                            )
+                                            .upgrade()
+                                            .deref())
+                                            .chars(),
+                                        );
+                                        __s
+                                    };
+                                    __tmp2.pop();
+                                    (Ptr::<i8>::from_string_literal(
+                                        b") > this->size() (which is ",
+                                    ))
+                                    .with_c_str(|__s| __tmp2.extend_from_slice(__s));
+                                    __tmp2.push(0);
+                                    __tmp2
+                                };
+                                __s.append_chars(
+                                    (*temporary!(
+                                        __tmp_54 = Rc::new(RefCell::new(
+                                            ({ ((*self_.upgrade().deref()).len() - 1) as u64 })
                                                 .format_into(&mut std::fmt::NumBuffer::new())
                                                 .bytes()
                                                 .map(|__b| __b as i8)
                                                 .chain([0])
                                                 .collect::<Vec<_>>()
-                                            ))
-                                        )
-                                        .upgrade()
-                                        .deref())
-                                        .chars(),
-                                    );
-                                    __s
-                                });
-                                __tmp2.pop();
-                                (Ptr::<i8>::from_string_literal(b")"))
-                                    .with_c_str(|__s| __tmp2.extend_from_slice(__s));
-                                __tmp2.push(0);
-                                __tmp2
-                            })
-                        ))
+                                        ))
+                                    )
+                                    .upgrade()
+                                    .deref())
+                                    .chars(),
+                                );
+                                __s
+                            };
+                            __tmp2.pop();
+                            (Ptr::<i8>::from_string_literal(b")"))
+                                .with_c_str(|__s| __tmp2.extend_from_slice(__s));
+                            __tmp2.push(0);
+                            __tmp2
+                        }))
                     )
-                    .decay()),
+                    .decay(),
                 )
-            })
+            }
         };
     }
 }
@@ -7142,16 +7140,16 @@ pub fn throwing_basic_string_insert_57(
 ) -> LvalueRef<Vec<i8>> {
     let self_ = self_.as_pointer();
     let other = other.const_cast();
-    ({
+    {
         check_position_80(
             LvalueRef::bind((self_).clone()),
             pos,
             Ptr::<i8>::from_string_literal(b"insert"),
         )
-    });
+    };
     return LvalueRef::bind({
         let mut __tmp_55 = { (*other.upgrade().deref()).clone() };
-        self_.with_mut(|__v: &mut Vec<i8>| __v.insert_chars((pos), (__tmp_55).chars()));
+        self_.with_mut(|__v: &mut Vec<i8>| __v.insert_chars(pos, (__tmp_55).chars()));
         (self_).clone()
     });
 }
@@ -7162,13 +7160,13 @@ pub fn throwing_basic_string_insert_56(
     mut c: i8,
 ) -> LvalueRef<Vec<i8>> {
     let self_ = self_.as_pointer();
-    ({
+    {
         check_position_80(
             LvalueRef::bind((self_).clone()),
             pos,
             Ptr::<i8>::from_string_literal(b"insert"),
         )
-    });
+    };
     return LvalueRef::bind(
         ({ basic_string_insert_79(LvalueRef::bind((self_).clone()), pos, n, c) }).as_pointer(),
     );

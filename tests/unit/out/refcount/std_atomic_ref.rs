@@ -40,22 +40,20 @@ pub struct std___cpp2rust_atomic_scalar_int__std___cpp2rust_atomic_reference_int
 impl std___cpp2rust_atomic_scalar_int__std___cpp2rust_atomic_reference_int__ {
     pub fn load(this: LvalueRef<Const<Self>>, mut _a0: std_memory_order) -> i32 {
         let this = this.const_cast();
-        return ::libcc2rs::atomic_load(
-            ({
-                std___cpp2rust_atomic_reference_int_::__object(LvalueRef::bind(field_ptr!(
-                    this, __base
-                )))
-            }),
-        );
+        return ::libcc2rs::atomic_load({
+            std___cpp2rust_atomic_reference_int_::__object(LvalueRef::bind(field_ptr!(
+                this, __base
+            )))
+        });
     }
     pub fn store(this: LvalueRef<Self>, mut value: i32, mut _a1: std_memory_order) {
         let this = this.as_pointer();
         ::libcc2rs::atomic_store(
-            ({
+            {
                 std___cpp2rust_atomic_reference_int_::__object(LvalueRef::bind(field_ptr!(
                     this, __base
                 )))
-            }),
+            },
             value,
         );
     }
@@ -77,13 +75,9 @@ impl std___cpp2rust_atomic_scalar_int__std___cpp2rust_atomic_object_int__ {
     }
     pub fn load(this: LvalueRef<Const<Self>>, mut _a0: std_memory_order) -> i32 {
         let this = this.const_cast();
-        return ::libcc2rs::atomic_load(
-            ({
-                std___cpp2rust_atomic_object_int_::__object(LvalueRef::bind(field_ptr!(
-                    this, __base
-                )))
-            }),
-        );
+        return ::libcc2rs::atomic_load({
+            std___cpp2rust_atomic_object_int_::__object(LvalueRef::bind(field_ptr!(this, __base)))
+        });
     }
 }
 impl Default for std___cpp2rust_atomic_scalar_int__std___cpp2rust_atomic_object_int__ {
@@ -119,12 +113,12 @@ impl std___cpp2rust_atomic_integer_int__std___cpp2rust_atomic_reference_int__ {
     pub fn operator_add_assign(this: LvalueRef<Self>, mut n: i32) -> i32 {
         let this = this.as_pointer();
         return {
-            let __p = ({
+            let __p = {
                 std___cpp2rust_atomic_reference_int_::__object(LvalueRef::bind(field_ptr!(
                     field_ptr!(this, __base),
                     __base
                 )))
-            });
+            };
             let __a = n;
             ::libcc2rs::atomic_update(__p, |__v: i32| __v.wrapping_add(__a)).1
         };
@@ -172,7 +166,7 @@ impl std___cpp2rust_atomic_object_int_ {
     }
     fn __object(this: LvalueRef<Const<Self>>) -> Ptr<i32> {
         let this = this.const_cast();
-        return (field_ptr!(this, value_));
+        return field_ptr!(this, value_);
     }
 }
 impl Default for std___cpp2rust_atomic_object_int_ {
@@ -197,18 +191,15 @@ impl std_atomic_int_ {
         let this = this.const_cast();
         let old: Value<i32> = Rc::new(RefCell::new(old));
         'loop_: while true {
-            let value: Value<i32> = Rc::new(RefCell::new(
-                ({
-                    std___cpp2rust_atomic_scalar_int__std___cpp2rust_atomic_object_int__::load(
-                        LvalueRef::bind(field_ptr!(field_ptr!(this, __base), __base)),
-                        memory_order_seq_cst_0.with(|rc| *rc.borrow()),
-                    )
-                }),
-            ));
-            if (((value.as_pointer()).to_any()).memcmp(
-                &((old.as_pointer()).to_any()),
-                (::std::mem::size_of::<i32>()),
-            ) != 0)
+            let value: Value<i32> = Rc::new(RefCell::new({
+                std___cpp2rust_atomic_scalar_int__std___cpp2rust_atomic_object_int__::load(
+                    LvalueRef::bind(field_ptr!(field_ptr!(this, __base), __base)),
+                    memory_order_seq_cst_0.with(|rc| *rc.borrow()),
+                )
+            }));
+            if ((value.as_pointer()).to_any())
+                .memcmp(&((old.as_pointer()).to_any()), ::std::mem::size_of::<i32>())
+                != 0
             {
                 return;
             }
@@ -288,25 +279,25 @@ impl std_atomic_flag {
     }
     pub fn test_and_set(this: LvalueRef<Self>, mut _a0: std_memory_order) -> bool {
         let this = this.as_pointer();
-        return ::libcc2rs::atomic_exchange((field_ptr!(this, value_)), true);
+        return ::libcc2rs::atomic_exchange(field_ptr!(this, value_), true);
     }
     pub fn clear(this: LvalueRef<Self>, mut _a0: std_memory_order) {
         let this = this.as_pointer();
-        ::libcc2rs::atomic_store((field_ptr!(this, value_)), false);
+        ::libcc2rs::atomic_store(field_ptr!(this, value_), false);
     }
     pub fn test(this: LvalueRef<Const<Self>>, mut _a0: std_memory_order) -> bool {
         let this = this.const_cast();
-        return ::libcc2rs::atomic_load((field_ptr!(this, value_)));
+        return ::libcc2rs::atomic_load(field_ptr!(this, value_));
     }
     pub fn wait(this: LvalueRef<Const<Self>>, mut old: bool, mut _a1: std_memory_order) {
         let this = this.const_cast();
-        'loop_: while ((({
+        'loop_: while (({
             std_atomic_flag::test(
                 LvalueRef::bind(this.clone()),
                 memory_order_seq_cst_0.with(|rc| *rc.borrow()),
             )
         }) as i32)
-            == (old as i32))
+            == (old as i32)
         {
             {
                 libcc2rs::yield_turn();
@@ -340,59 +331,58 @@ fn main_0() -> i32 {
         LvalueRef::bind(field_ptr!(r.as_pointer(), __base)),
         3,
     );
-    ({
+    {
         std___cpp2rust_atomic_scalar_int__std___cpp2rust_atomic_reference_int__::store(
             LvalueRef::bind(field_ptr!(field_ptr!(r.as_pointer(), __base), __base)),
-            (({
+            ({
                 std___cpp2rust_atomic_scalar_int__std___cpp2rust_atomic_reference_int__::load(
                     LvalueRef::bind(field_ptr!(field_ptr!(r.as_pointer(), __base), __base)),
                     memory_order_seq_cst_0.with(|rc| *rc.borrow()),
                 )
-            }) * 2),
+            }) * 2,
             memory_order_seq_cst_0.with(|rc| *rc.borrow()),
         )
-    });
-    printf!(b"%d\n", (*x.borrow()));
+    };
+    printf!(b"%d\n", *x.borrow());
     let a: Value<std_atomic_int_> = Rc::new(RefCell::new(<std_atomic_int_>::default()));
-    ({
+    {
         std_atomic_int_::wait(
             LvalueRef::bind(a.as_pointer()),
             1,
             memory_order_seq_cst_0.with(|rc| *rc.borrow()),
         )
+    };
+    {
+        std_atomic_int_::notify_all(LvalueRef::bind(a.as_pointer()))
+    };
+    printf!(b"%d\n", {
+        std___cpp2rust_atomic_scalar_int__std___cpp2rust_atomic_object_int__::load(
+            LvalueRef::bind(field_ptr!(field_ptr!(a.as_pointer(), __base), __base)),
+            memory_order_seq_cst_0.with(|rc| *rc.borrow()),
+        )
     });
-    ({ std_atomic_int_::notify_all(LvalueRef::bind(a.as_pointer())) });
-    printf!(
-        b"%d\n",
-        ({
-            std___cpp2rust_atomic_scalar_int__std___cpp2rust_atomic_object_int__::load(
-                LvalueRef::bind(field_ptr!(field_ptr!(a.as_pointer(), __base), __base)),
-                memory_order_seq_cst_0.with(|rc| *rc.borrow()),
-            )
-        })
-    );
     let f: Value<std_atomic_flag> = Rc::new(RefCell::new(<std_atomic_flag>::default()));
-    ({
+    {
         std_atomic_flag::test_and_set(
             LvalueRef::bind(f.as_pointer()),
             memory_order_seq_cst_0.with(|rc| *rc.borrow()),
         )
-    });
-    ({
+    };
+    {
         std_atomic_flag::wait(
             LvalueRef::bind(f.as_pointer()),
             false,
             memory_order_seq_cst_0.with(|rc| *rc.borrow()),
         )
-    });
+    };
     printf!(
         b"%d\n",
-        (({
+        ({
             std_atomic_flag::test(
                 LvalueRef::bind(f.as_pointer()),
                 memory_order_seq_cst_0.with(|rc| *rc.borrow()),
             )
-        }) as i32)
+        }) as i32
     );
     0
 }

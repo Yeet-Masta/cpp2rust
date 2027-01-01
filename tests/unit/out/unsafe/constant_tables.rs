@@ -3662,7 +3662,7 @@ pub static mut mixed_2: libcc2rs::LazyStatic<[Mixed; 384]> = libcc2rs::LazyStati
     },
 ]);
 pub unsafe fn next_3(mut i: i32) -> i64 {
-    return (*(*libcc2rs::LazyStatic::get(&raw mut big_4))[(i) as usize].prefix_inc());
+    return *(*libcc2rs::LazyStatic::get(&raw mut big_4))[(i) as usize].prefix_inc();
 }
 static mut big_4: libcc2rs::LazyStatic<[i64; 4096]> = libcc2rs::LazyStatic::constant([
     -3000000000,
@@ -7779,8 +7779,8 @@ unsafe fn main_0() -> i32 {
             (&mut __begin1).bind_lvalue(),
             (&mut __end1).bind_lvalue_const(),
         ) {
-            let mut n: u32 = (*__begin1);
-            hash = ((hash).wrapping_mul(31_u64)).wrapping_add((n as u64));
+            let mut n: u32 = *__begin1;
+            hash = ((hash).wrapping_mul(31_u64)).wrapping_add(n as u64);
         }
     }
     {
@@ -7801,8 +7801,8 @@ unsafe fn main_0() -> i32 {
                     (&mut __begin2).bind_lvalue(),
                     (&mut __end2).bind_lvalue_const(),
                 ) {
-                    let mut n: u16 = (*__begin2);
-                    hash = ((hash).wrapping_mul(33_u64)).wrapping_add((n as u64));
+                    let mut n: u16 = *__begin2;
+                    hash = ((hash).wrapping_mul(33_u64)).wrapping_add(n as u64);
                 }
             }
         }
@@ -7818,13 +7818,13 @@ unsafe fn main_0() -> i32 {
             (&mut __end1).bind_lvalue_const(),
         ) {
             let m: *mut Mixed = &mut (*__begin1);
-            hash = (((((((hash).wrapping_mul(31_u64)).wrapping_add(((*m).a as u64)))
-                .wrapping_add(((*m).b as u64)))
-            .wrapping_add(((*m).s[(3) as usize] as u64)))
-            .wrapping_add(((*m).s[(4) as usize] as u64)))
-            .wrapping_add(((*m).s[(7) as usize] as u64)))
-            .wrapping_add(((*m).c as u64));
-            sum += (((*m).d) + ((*m).f as f64));
+            hash = (((((((hash).wrapping_mul(31_u64)).wrapping_add((*m).a as u64))
+                .wrapping_add((*m).b as u64))
+            .wrapping_add((*m).s[(3) as usize] as u64))
+            .wrapping_add((*m).s[(4) as usize] as u64))
+            .wrapping_add((*m).s[(7) as usize] as u64))
+            .wrapping_add((*m).c as u64);
+            sum += ((*m).d) + ((*m).f as f64);
             (*m).a = 1_i8;
         }
     }
@@ -7833,21 +7833,21 @@ unsafe fn main_0() -> i32 {
         ((*libcc2rs::LazyStatic::get(&raw mut grid_1))[(3) as usize].as_mut_ptr()).cast_const();
     libc::printf(
         c"%llx %.10g %d %d\n".as_ptr() as *const libc::c_char,
-        (hash),
-        (sum),
-        ((*row.offset((4) as isize)) as i32),
-        ((*libcc2rs::LazyStatic::get(&raw mut mixed_2))[(5) as usize].a as i32),
+        hash,
+        sum,
+        (*row.offset((4) as isize)) as i32,
+        (*libcc2rs::LazyStatic::get(&raw mut mixed_2))[(5) as usize].a as i32,
     );
     libc::printf(
         c"%ld %ld %ld\n".as_ptr() as *const libc::c_char,
-        (next_3(3)),
-        (next_3(3)),
-        (next_3(4000)),
+        next_3(3),
+        next_3(3),
+        next_3(4000),
     );
     libc::printf(
         c"%zu %zu\n".as_ptr() as *const libc::c_char,
-        (::std::mem::size_of::<[u32; 4096]>()),
-        (::std::mem::size_of::<[Mixed; 384]>()),
+        ::std::mem::size_of::<[u32; 4096]>(),
+        ::std::mem::size_of::<[Mixed; 384]>(),
     );
     0
 }

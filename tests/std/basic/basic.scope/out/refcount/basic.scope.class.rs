@@ -45,25 +45,25 @@ pub fn test_1() {
         <p1_member_hides_namespace_variable_HasBalance>::default(),
     ));
     assert!(
-        (({
+        ({
             p1_member_hides_namespace_variable_HasBalance::deposit(
                 LvalueRef::bind(object.as_pointer()),
                 3,
             )
-        }) == 10)
+        }) == 10
     );
-    assert!(({ (*object.borrow()).balance } == 10));
-    assert!((balance_0.with(|rc| *rc.borrow()) == 50));
+    assert!({ (*object.borrow()).balance } == 10);
+    assert!(balance_0.with(|rc| *rc.borrow()) == 50);
     assert!(
-        (({
+        ({
             p1_member_hides_namespace_variable_HasBalance::deposit_globally(
                 LvalueRef::bind(object.as_pointer()),
                 4,
             )
-        }) == 54)
+        }) == 54
     );
-    assert!(({ (*object.borrow()).balance } == 10));
-    assert!((balance_0.with(|rc| *rc.borrow()) == 54));
+    assert!({ (*object.borrow()).balance } == 10);
+    assert!(balance_0.with(|rc| *rc.borrow()) == 54);
 }
 thread_local!(
     pub static initial_2: Value<i32> = Rc::new(RefCell::new(100));
@@ -91,7 +91,7 @@ thread_local!(
     pub static initial_3: Value<i32> = Rc::new(RefCell::new(6));
 );
 thread_local!(
-    pub static total_4: Value<i32> = Rc::new(RefCell::new((initial_3.with(|rc| *rc.borrow()) + 1)));
+    pub static total_4: Value<i32> = Rc::new(RefCell::new(initial_3.with(|rc| *rc.borrow()) + 1));
 );
 impl p1_out_of_class_definition_is_in_class_scope_HasStaticTotal {
     pub fn add(this: LvalueRef<Self>, mut amount: i32) -> i32 {
@@ -104,29 +104,33 @@ impl p1_out_of_class_definition_is_in_class_scope_HasStaticTotal {
     }
 }
 pub fn test_5() {
-    assert!((total_4.with(|rc| *rc.borrow()) == 7));
+    assert!(total_4.with(|rc| *rc.borrow()) == 7);
     let object: Value<p1_out_of_class_definition_is_in_class_scope_HasStaticTotal> = Rc::new(
         RefCell::new(<p1_out_of_class_definition_is_in_class_scope_HasStaticTotal>::default()),
     );
     assert!(
-        (({
+        ({
             p1_out_of_class_definition_is_in_class_scope_HasStaticTotal::add(
                 LvalueRef::bind(object.as_pointer()),
                 4,
             )
-        }) == 5)
+        }) == 5
     );
-    assert!((total_4.with(|rc| *rc.borrow()) == 13));
-    assert!((initial_3.with(|rc| *rc.borrow()) == 6));
-    assert!((initial_2.with(|rc| *rc.borrow()) == 100));
+    assert!(total_4.with(|rc| *rc.borrow()) == 13);
+    assert!(initial_3.with(|rc| *rc.borrow()) == 6);
+    assert!(initial_2.with(|rc| *rc.borrow()) == 100);
 }
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    ({ test_1() });
-    ({ test_5() });
+    {
+        test_1()
+    };
+    {
+        test_5()
+    };
     return 0;
 }
 pub fn __cpp2rust_init_globals() {

@@ -60,32 +60,35 @@ pub fn test_2() {
             destroyed_1.with(|rc| *rc.borrow())
         }
     });
-    let mut storage: AnyPtr = libcc2rs::c_malloc((8usize));
+    let mut storage: AnyPtr = libcc2rs::c_malloc(8usize);
     let mut p: Ptr<Counted> = {
         let __p = (storage).reinterpret_cast::<Counted>();
         Counted::constructor_2(__p.clone(), 5);
         __p
     };
-    assert!(({ (p).to_any() } == { (storage).clone() }));
+    assert!({ (p).to_any() } == { (storage).clone() });
     assert!(
-        ((constructed_0.with(|rc| *rc.borrow()) == 1)
-            && (destroyed_1.with(|rc| *rc.borrow()) == 0))
+        (constructed_0.with(|rc| *rc.borrow()) == 1) && (destroyed_1.with(|rc| *rc.borrow()) == 0)
     );
-    assert!(((field!(p, v).read() == 5) && (field!(p, w).read() == 7)));
+    assert!((field!(p, v).read() == 5) && (field!(p, w).read() == 7));
     field!(p, v).write(6);
-    assert!((field!(storage.reinterpret_cast::<Counted>(), v).read() == 6));
-    ({ <Counted as Destructible>::destroy(LvalueRef::bind((p).clone())) });
-    assert!((destroyed_1.with(|rc| *rc.borrow()) == 1));
+    assert!(field!(storage.reinterpret_cast::<Counted>(), v).read() == 6);
+    {
+        <Counted as Destructible>::destroy(LvalueRef::bind((p).clone()))
+    };
+    assert!(destroyed_1.with(|rc| *rc.borrow()) == 1);
     let mut q: Ptr<Counted> = {
         let __p = (storage).reinterpret_cast::<Counted>();
         Counted::constructor_1(__p.clone());
         __p
     };
-    assert!(({ (q).to_any() } == { (storage).clone() }));
-    assert!(((field!(q, v).read() == 1) && (constructed_0.with(|rc| *rc.borrow()) == 2)));
-    ({ <Counted as Destructible>::destroy(LvalueRef::bind((q).clone())) });
-    assert!((destroyed_1.with(|rc| *rc.borrow()) == 2));
-    libcc2rs::c_free(((storage).clone()));
+    assert!({ (q).to_any() } == { (storage).clone() });
+    assert!((field!(q, v).read() == 1) && (constructed_0.with(|rc| *rc.borrow()) == 2));
+    {
+        <Counted as Destructible>::destroy(LvalueRef::bind((q).clone()))
+    };
+    assert!(destroyed_1.with(|rc| *rc.borrow()) == 2);
+    libcc2rs::c_free((storage).clone());
 }
 pub fn test_3() {
     constructed_0.with(|rc| {
@@ -96,27 +99,29 @@ pub fn test_3() {
     });
     {
         object!(object, Counted::constructor_2(3));
-        ({ <Counted as Destructible>::destroy(LvalueRef::bind(object.as_pointer())) });
+        {
+            <Counted as Destructible>::destroy(LvalueRef::bind(object.as_pointer()))
+        };
         {
             let __p = ((object.as_pointer()).to_any()).reinterpret_cast::<Counted>();
             Counted::constructor_2(__p.clone(), 4);
             __p
         };
-        assert!(({ (*object.borrow()).v } == 4));
+        assert!({ (*object.borrow()).v } == 4);
         assert!(
-            ((constructed_0.with(|rc| *rc.borrow()) == 2)
-                && (destroyed_1.with(|rc| *rc.borrow()) == 1))
+            (constructed_0.with(|rc| *rc.borrow()) == 2)
+                && (destroyed_1.with(|rc| *rc.borrow()) == 1)
         );
     }
-    assert!((destroyed_1.with(|rc| *rc.borrow()) == 2));
+    assert!(destroyed_1.with(|rc| *rc.borrow()) == 2);
     let x: Value<i32> = Rc::new(RefCell::new(1));
-    let mut y: i32 = (*x.borrow());
+    let mut y: i32 = *x.borrow();
     {
         let __p = ((x.as_pointer()).to_any()).reinterpret_cast::<i32>();
         (__p.clone()).write(2);
         __p
     };
-    assert!(({ (y == 1) && ((*x.borrow()) == 2) }));
+    assert!({ (y == 1) && ((*x.borrow()) == 2) });
 }
 pub fn test_4() {
     object!(object, Counted::constructor_2(3));
@@ -124,49 +129,57 @@ pub fn test_4() {
         let __p = ((object.as_pointer()).to_any()).reinterpret_cast::<Counted>();
         Counted::constructor_2(
             __p.clone(),
-            ({ (*object.borrow()).v } + { (*object.borrow()).w }),
+            { (*object.borrow()).v } + { (*object.borrow()).w },
         );
         __p
     };
-    assert!(((field!(p, v).read() == 10) && (field!(p, w).read() == 7)));
+    assert!((field!(p, v).read() == 10) && (field!(p, w).read() == 7));
 }
 pub fn test_5() {
-    let mut storage: AnyPtr = libcc2rs::c_malloc((8usize));
+    let mut storage: AnyPtr = libcc2rs::c_malloc(8usize);
     let mut i: Ptr<i32> = {
         let __p = (storage).reinterpret_cast::<i32>();
         __p
     };
     i.write(8);
-    assert!(((i.read()) == 8));
+    assert!((i.read()) == 8);
     i = {
         let __p = (storage).reinterpret_cast::<i32>();
         (__p.clone()).write(0_i32);
         __p
     };
-    assert!(((i.read()) == 0));
+    assert!((i.read()) == 0);
     let mut pod: Ptr<Pod> = {
         let __p = (storage).reinterpret_cast::<Pod>();
         (__p.clone()).write(Pod { a: 1, b: 2 });
         __p
     };
-    assert!(((field!(pod, a).read() == 1) && (field!(pod, b).read() == 2)));
+    assert!((field!(pod, a).read() == 1) && (field!(pod, b).read() == 2));
     pod = {
         let __p = (storage).reinterpret_cast::<Pod>();
         (__p.clone()).write(<Pod>::default());
         __p
     };
-    assert!(((field!(pod, a).read() == 0) && (field!(pod, b).read() == 0)));
-    libcc2rs::c_free(((storage).clone()));
+    assert!((field!(pod, a).read() == 0) && (field!(pod, b).read() == 0));
+    libcc2rs::c_free((storage).clone());
 }
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    ({ test_2() });
-    ({ test_3() });
-    ({ test_4() });
-    ({ test_5() });
+    {
+        test_2()
+    };
+    {
+        test_3()
+    };
+    {
+        test_4()
+    };
+    {
+        test_5()
+    };
     return 0;
 }
 pub fn __cpp2rust_init_globals() {

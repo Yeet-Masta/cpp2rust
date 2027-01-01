@@ -21,9 +21,9 @@ pub fn test_time_0() {
             -1
         }
     };
-    let t2: Value<::libc::time_t> = Rc::new(RefCell::new((0 as ::libc::time_t)));
+    let t2: Value<::libc::time_t> = Rc::new(RefCell::new(0 as ::libc::time_t));
     let mut t3: ::libc::time_t = {
-        let mut __tmp_0 = { (t2.as_pointer()) };
+        let mut __tmp_0 = { t2.as_pointer() };
         match nix::time::clock_gettime(nix::time::ClockId::CLOCK_REALTIME) {
             Ok(__ts) => {
                 let __s = __ts.tv_sec();
@@ -38,21 +38,21 @@ pub fn test_time_0() {
             }
         }
     };
-    assert!((t1 > (1500000000 as ::libc::time_t)));
-    assert!(({ ((*t2.borrow()) == t3) }));
-    assert!((t3 >= t1));
+    assert!(t1 > (1500000000 as ::libc::time_t));
+    assert!({ (*t2.borrow()) == t3 });
+    assert!(t3 >= t1);
 }
 pub fn print_tm_1(t: ::libc::time_t) {
     let t: Value<::libc::time_t> = Rc::new(RefCell::new(t));
     let tm: Value<libcc2rs::Tm> = Rc::new(RefCell::new(Default::default()));
     assert!(
-        (!(({
-            let mut __tmp_1 = { (tm.as_pointer()) };
+        !(({
+            let mut __tmp_1 = { tm.as_pointer() };
             match jiff::Timestamp::from_second((t.as_pointer()).read()) {
                 Ok(__ts) => {
                     let __dt = __ts.to_zoned(jiff::tz::TimeZone::UTC);
                     (__tmp_1).with_mut(|__tm| *__tm = Tm::from_zoned(&__dt));
-                    ((__tmp_1).clone())
+                    (__tmp_1).clone()
                 }
                 Err(_) => {
                     libcc2rs::cpp2rust_errno().write(::libc::EOVERFLOW);
@@ -60,7 +60,7 @@ pub fn print_tm_1(t: ::libc::time_t) {
                 }
             }
         })
-        .is_null()))
+        .is_null())
     );
     printf!(
         b"%d-%d-%d %d:%d:%d wday=%d yday=%d %s gmtoff=%ld isdst=%d\n",
@@ -78,23 +78,43 @@ pub fn print_tm_1(t: ::libc::time_t) {
     );
 }
 pub fn test_gmtime_r_2() {
-    ({ print_tm_1((0 as ::libc::time_t)) });
-    ({ print_tm_1((1 as ::libc::time_t)) });
-    ({ print_tm_1((86399 as ::libc::time_t)) });
-    ({ print_tm_1((86400 as ::libc::time_t)) });
-    ({ print_tm_1((951782400 as ::libc::time_t)) });
-    ({ print_tm_1((951868799 as ::libc::time_t)) });
-    ({ print_tm_1((1704067199 as ::libc::time_t)) });
-    ({ print_tm_1((1704067200 as ::libc::time_t)) });
-    ({ print_tm_1((1721126096 as ::libc::time_t)) });
-    ({ print_tm_1((4102444800_i64 as ::libc::time_t)) });
+    {
+        print_tm_1(0 as ::libc::time_t)
+    };
+    {
+        print_tm_1(1 as ::libc::time_t)
+    };
+    {
+        print_tm_1(86399 as ::libc::time_t)
+    };
+    {
+        print_tm_1(86400 as ::libc::time_t)
+    };
+    {
+        print_tm_1(951782400 as ::libc::time_t)
+    };
+    {
+        print_tm_1(951868799 as ::libc::time_t)
+    };
+    {
+        print_tm_1(1704067199 as ::libc::time_t)
+    };
+    {
+        print_tm_1(1704067200 as ::libc::time_t)
+    };
+    {
+        print_tm_1(1721126096 as ::libc::time_t)
+    };
+    {
+        print_tm_1(4102444800_i64 as ::libc::time_t)
+    };
 }
 pub fn print_local_tm_3(t: ::libc::time_t) {
     let t: Value<::libc::time_t> = Rc::new(RefCell::new(t));
     let tm: Value<libcc2rs::Tm> = Rc::new(RefCell::new(Default::default()));
     assert!(
-        (!(({
-            let mut __tmp_2 = { (tm.as_pointer()) };
+        !(({
+            let mut __tmp_2 = { tm.as_pointer() };
             match jiff::Timestamp::from_second((t.as_pointer()).read()) {
                 Ok(__ts) => {
                     let __dt = __ts.to_zoned(jiff::tz::TimeZone::system());
@@ -105,7 +125,7 @@ pub fn print_local_tm_3(t: ::libc::time_t) {
                         __tm.tm_isdst = __isdst;
                         __tm.tm_zone = Ptr::alloc_c_str(__info.abbreviation().as_bytes());
                     });
-                    ((__tmp_2).clone())
+                    (__tmp_2).clone()
                 }
                 Err(_) => {
                     libcc2rs::cpp2rust_errno().write(::libc::EOVERFLOW);
@@ -113,7 +133,7 @@ pub fn print_local_tm_3(t: ::libc::time_t) {
                 }
             }
         })
-        .is_null()))
+        .is_null())
     );
     printf!(
         b"%d-%d-%d %d:%d:%d wday=%d yday=%d %s gmtoff=%ld isdst=%d\n",
@@ -131,23 +151,33 @@ pub fn print_local_tm_3(t: ::libc::time_t) {
     );
 }
 pub fn test_localtime_r_4() {
-    ({ print_local_tm_3((0 as ::libc::time_t)) });
-    ({ print_local_tm_3((951782400 as ::libc::time_t)) });
-    ({ print_local_tm_3((1704067199 as ::libc::time_t)) });
-    ({ print_local_tm_3((1721126096 as ::libc::time_t)) });
-    ({ print_local_tm_3((1735689600 as ::libc::time_t)) });
+    {
+        print_local_tm_3(0 as ::libc::time_t)
+    };
+    {
+        print_local_tm_3(951782400 as ::libc::time_t)
+    };
+    {
+        print_local_tm_3(1704067199 as ::libc::time_t)
+    };
+    {
+        print_local_tm_3(1721126096 as ::libc::time_t)
+    };
+    {
+        print_local_tm_3(1735689600 as ::libc::time_t)
+    };
 }
 pub fn test_strftime_5() {
-    let t: Value<::libc::time_t> = Rc::new(RefCell::new((1721126096 as ::libc::time_t)));
+    let t: Value<::libc::time_t> = Rc::new(RefCell::new(1721126096 as ::libc::time_t));
     let tm: Value<libcc2rs::Tm> = Rc::new(RefCell::new(Default::default()));
     assert!(
-        (!(({
-            let mut __tmp_3 = { (tm.as_pointer()) };
+        !(({
+            let mut __tmp_3 = { tm.as_pointer() };
             match jiff::Timestamp::from_second((t.as_pointer()).read()) {
                 Ok(__ts) => {
                     let __dt = __ts.to_zoned(jiff::tz::TimeZone::UTC);
                     (__tmp_3).with_mut(|__tm| *__tm = Tm::from_zoned(&__dt));
-                    ((__tmp_3).clone())
+                    (__tmp_3).clone()
                 }
                 Err(_) => {
                     libcc2rs::cpp2rust_errno().write(::libc::EOVERFLOW);
@@ -155,11 +185,11 @@ pub fn test_strftime_5() {
                 }
             }
         })
-        .is_null()))
+        .is_null())
     );
     let buf: Value<Box<[i8]>> = Rc::new(RefCell::new((0..64).map(|_| 0_i8).collect::<Box<[i8]>>()));
     assert!(
-        ({
+        {
             let mut __tmp_4 = { buf.decay() };
             let __dt = (tm.as_pointer()).with(|__tm| __tm.to_civil());
             let __text = match __dt {
@@ -181,14 +211,14 @@ pub fn test_strftime_5() {
                 0
             } else {
                 (__tmp_4).write_c_bytes(&__text);
-                elem!((__tmp_4), __text.len()).write(0);
+                elem!(__tmp_4, __text.len()).write(0);
                 __text.len()
             }
-        } > 0_usize)
+        } > 0_usize
     );
     printf!(b"%s\n", buf.decay());
     assert!(
-        ({
+        {
             let mut __tmp_5 = { buf.decay() };
             let __dt = (tm.as_pointer()).with(|__tm| __tm.to_civil());
             let __text = match __dt {
@@ -210,14 +240,14 @@ pub fn test_strftime_5() {
                 0
             } else {
                 (__tmp_5).write_c_bytes(&__text);
-                elem!((__tmp_5), __text.len()).write(0);
+                elem!(__tmp_5, __text.len()).write(0);
                 __text.len()
             }
-        } > 0_usize)
+        } > 0_usize
     );
     printf!(b"%s\n", buf.decay());
     assert!(
-        ({
+        {
             let mut __tmp_6 = { buf.decay() };
             let __dt = (tm.as_pointer()).with(|__tm| __tm.to_civil());
             let __text = match __dt {
@@ -239,14 +269,14 @@ pub fn test_strftime_5() {
                 0
             } else {
                 (__tmp_6).write_c_bytes(&__text);
-                elem!((__tmp_6), __text.len()).write(0);
+                elem!(__tmp_6, __text.len()).write(0);
                 __text.len()
             }
-        } > 0_usize)
+        } > 0_usize
     );
     printf!(b"%s\n", buf.decay());
     assert!(
-        ({
+        {
             let mut __tmp_7 = { buf.decay() };
             let __dt = (tm.as_pointer()).with(|__tm| __tm.to_civil());
             let __text = match __dt {
@@ -266,14 +296,14 @@ pub fn test_strftime_5() {
                 0
             } else {
                 (__tmp_7).write_c_bytes(&__text);
-                elem!((__tmp_7), __text.len()).write(0);
+                elem!(__tmp_7, __text.len()).write(0);
                 __text.len()
             }
-        } > 0_usize)
+        } > 0_usize
     );
     printf!(b"%s\n", buf.decay());
     assert!(
-        ({
+        {
             let mut __tmp_8 = { buf.decay() };
             let __dt = (tm.as_pointer()).with(|__tm| __tm.to_civil());
             let __text = match __dt {
@@ -295,13 +325,13 @@ pub fn test_strftime_5() {
                 0
             } else {
                 (__tmp_8).write_c_bytes(&__text);
-                elem!((__tmp_8), __text.len()).write(0);
+                elem!(__tmp_8, __text.len()).write(0);
                 __text.len()
             }
-        } == 7_usize)
+        } == 7_usize
     );
     assert!(
-        ({
+        {
             let mut __it1 = (buf.decay()).to_c_string_iterator();
             let mut __it2 =
                 (Ptr::<i8>::from_string_literal(b"\xff2024\xc3\xa9")).to_c_string_iterator();
@@ -315,12 +345,12 @@ pub fn test_strftime_5() {
                     break 0;
                 }
             }
-        } == 0)
+        } == 0
     );
     let small: Value<Box<[i8]>> =
         Rc::new(RefCell::new((0..4).map(|_| 0_i8).collect::<Box<[i8]>>()));
     assert!(
-        ({
+        {
             let mut __tmp_9 = { small.decay() };
             let __dt = (tm.as_pointer()).with(|__tm| __tm.to_civil());
             let __text = match __dt {
@@ -340,10 +370,10 @@ pub fn test_strftime_5() {
                 0
             } else {
                 (__tmp_9).write_c_bytes(&__text);
-                elem!((__tmp_9), __text.len()).write(0);
+                elem!(__tmp_9, __text.len()).write(0);
                 __text.len()
             }
-        } == 0_usize)
+        } == 0_usize
     );
 }
 pub fn main() {
@@ -351,10 +381,18 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    ({ test_time_0() });
-    ({ test_gmtime_r_2() });
-    ({ test_localtime_r_4() });
-    ({ test_strftime_5() });
+    {
+        test_time_0()
+    };
+    {
+        test_gmtime_r_2()
+    };
+    {
+        test_localtime_r_4()
+    };
+    {
+        test_strftime_5()
+    };
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

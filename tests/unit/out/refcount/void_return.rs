@@ -19,7 +19,7 @@ pub fn f1_0(
             let __first = (temporary!(
                 __tmp_0,
                 Constructor::construct(
-                    (__tmp_0.as_pointer()),
+                    __tmp_0.as_pointer(),
                     (((first).clone()).bind_lvalue_const(),)
                 )
             ))
@@ -27,7 +27,7 @@ pub fn f1_0(
             let __last = (temporary!(
                 __tmp_1,
                 Constructor::construct(
-                    (__tmp_1.as_pointer()),
+                    __tmp_1.as_pointer(),
                     (((last).clone()).bind_lvalue_const(),)
                 )
             ))
@@ -90,10 +90,10 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    object!(mut v, (CxxVector<i32>), |v| CxxVector::construct(
-        (v),
+    object!(mut v, CxxVector<i32>, |v| CxxVector::construct(
+        v,
         (((Rc::new(RefCell::new(CxxInitializerList::new(
-            ((Rc::new(RefCell::new(Box::<[_]>::from([1, 3, 0, 2, 8, 7,])))).decay()),
+            (Rc::new(RefCell::new(Box::<[_]>::from([1, 3, 0, 2, 8, 7,])))).decay(),
             6
         ))))
         .as_pointer())
@@ -102,17 +102,19 @@ fn main_0() -> i32 {
     {
         temporary!(__tmp_4: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_5: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        ({
+        {
             temporary!(__tmp_4 = Rc::new(RefCell::new((v).begin())));
             temporary!(__tmp_5 = Rc::new(RefCell::new((v).end())));
             f1_0(
                 ParameterObject::bind(__tmp_4.as_pointer()),
                 ParameterObject::bind(__tmp_5.as_pointer()),
             )
-        })
+        }
     };
     let a: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 3])));
-    ({ f1_1(a.decay(), a.decay().offset((2) as isize)) });
+    {
+        f1_1(a.decay(), a.decay().offset((2) as isize))
+    };
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

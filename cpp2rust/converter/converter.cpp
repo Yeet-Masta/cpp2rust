@@ -9179,20 +9179,60 @@ bool Converter::VisitSizeOfPackExpr(clang::SizeOfPackExpr *expr) {
   return false;
 }
 
+std::string Converter::ConvertOffsetIndex(clang::Expr *index) {
+  clang::Expr::EvalResult result;
+  return index->EvaluateAsInt(result, ctx_)
+             ? std::format("{}_usize", result.Val.getInt().getZExtValue())
+             : std::format("({}) as usize", ConvertFreshRValue(index));
+}
+
 bool Converter::VisitOffsetOfExpr(clang::OffsetOfExpr *expr) {
+  // offset_of! has no indices, so each is an offset in the type of the array
+  // that is added.
+  std::string offset;
+  auto add = [&](const std::string &term) {
+    offset += (offset.empty() ? "" : " + ") + term;
+  };
+  auto type = expr->getTypeSourceInfo()->getType();
   std::string member_path;
+  auto add_members = [&](clang::QualType root) {
+    if (!member_path.empty()) {
+      add(std::format("::std::mem::offset_of!({}, {})",
+                      GetUnsafeTypeAsString(root), member_path));
+      member_path.clear();
+    }
+  };
+  auto add_member = [&](clang::FieldDecl *field) {
+    member_path +=
+        (member_path.empty() ? "" : ".") + GetNamedDeclAsString(field);
+  };
+  auto root = type;
   for (unsigned i = 0; i < expr->getNumComponents(); ++i) {
     const clang::OffsetOfNode &node = expr->getComponent(i);
-    ENSURE(node.getKind() == clang::OffsetOfNode::Field);
-    if (!member_path.empty()) {
-      member_path += '.';
+    if (node.getKind() == clang::OffsetOfNode::Array) {
+      add_members(root);
+      type = ctx_.getAsArrayType(type)->getElementType();
+      root = type;
+      add(std::format(
+          "{} * ::std::mem::size_of::<{}>()",
+          ConvertOffsetIndex(expr->getIndexExpr(node.getArrayExprIndex())),
+          GetUnsafeTypeAsString(type)));
+    } else if (node.getKind() == clang::OffsetOfNode::Base) {
+      auto base = node.getBase()->getType();
+      // One without data has no field.
+      if (auto *field =
+              GetBaseField(type->getAsCXXRecordDecl(), node.getBase())) {
+        add_member(field);
+      }
+      type = base;
+    } else {
+      ENSURE(node.getKind() == clang::OffsetOfNode::Field);
+      add_member(node.getField());
+      type = node.getField()->getType();
     }
-    member_path += GetNamedDeclAsString(node.getField());
   }
-  EmitFresh(
-      std::format("::std::mem::offset_of!({}, {})",
-                  GetUnsafeTypeAsString(expr->getTypeSourceInfo()->getType()),
-                  member_path));
+  add_members(root);
+  EmitFresh(offset.contains(" ") ? std::format("({})", offset) : offset);
   return false;
 }
 
@@ -10102,9 +10142,9 @@ void Converter::ConvertCXXMethodDecls(
     bool (*predicate)(clang::CXXMethodDecl *)) {
   bool first = true;
   auto convert_method = [&](clang::CXXMethodDecl *method) {
-    // An explicit specialization outside of the class is visited there.
-    if (method->getPrimaryTemplate() && method->isOutOfLine() &&
-        !method->isTemplateInstantiation()) {
+    // An explicit specialization outside of the class, of a member template or
+    // of a member of a class template, is visited there.
+    if (method->isOutOfLine() && !method->isTemplateInstantiation()) {
       return;
     }
     if (predicate(method) && !GetMethodTrait(method)) {

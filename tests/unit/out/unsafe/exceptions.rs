@@ -19,8 +19,8 @@ pub struct G {
 impl Destructible for G {
     unsafe fn destroy(this: LvalueRef<Self>) {
         let _noexcept = ::libcc2rs::NoExcept::new();
-        let this = (this.as_ptr() as *mut G);
-        libc::printf(c"~%s\n".as_ptr() as *const libc::c_char, ((*this).n));
+        let this = this.as_ptr() as *mut G;
+        libc::printf(c"~%s\n".as_ptr() as *const libc::c_char, (*this).n);
     }
 }
 #[repr(C)]
@@ -61,7 +61,7 @@ impl Base {
             let __p = __this;
             Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
         },
-        id: |__this| unsafe { Base::id(LvalueRef::bind((__this.as_ptr() as *const Base))) },
+        id: |__this| unsafe { Base::id(LvalueRef::bind(__this.as_ptr() as *const Base)) },
     };
     pub unsafe fn id_virtual(this: LvalueRef<Const<Base>>) -> i32 {
         let __f = (*(this.as_ptr() as *const Base)).__vptr.get().id;
@@ -70,15 +70,15 @@ impl Base {
 }
 impl Base {
     unsafe fn delete_virtual(__p: *mut Base) {
-        let __p = (__p as *mut Base);
+        let __p = __p as *mut Base;
         let __f = (*__p).__vptr.get().__delete;
         __f(__p);
     }
 }
 impl Base {
     unsafe fn destroy_virtual(this: LvalueRef<Base>) {
-        let __p = (this.as_ptr() as *mut Base);
-        let __p = (__p as *mut Base);
+        let __p = this.as_ptr() as *mut Base;
+        let __p = __p as *mut Base;
         let __f = (*__p).__vptr.get().__destroy;
         __f(__p);
     }
@@ -89,22 +89,22 @@ impl Base {
         (&raw mut (*this).v).write(v);
     }
     pub unsafe fn id(this: LvalueRef<Const<Self>>) -> i32 {
-        let this = (this.as_ptr() as *const Base);
+        let this = this.as_ptr() as *const Base;
         return 1;
     }
     pub unsafe fn constructor_2(this: *mut Self, o: LvalueRef<Const<Base>>) {
-        let o = (o.as_ptr() as *const Base);
+        let o = o.as_ptr() as *const Base;
         (&raw mut (*this).__vptr).write(VPtr::new(&Base::__VTABLE_0));
-        (&raw mut (*this).v).write((((*o).v) + (100)));
+        (&raw mut (*this).v).write(((*o).v) + (100));
         libc::printf(c"copy\n".as_ptr() as *const libc::c_char);
     }
 }
 impl Destructible for Base {
     unsafe fn destroy(this: LvalueRef<Self>) {
         let _noexcept = ::libcc2rs::NoExcept::new();
-        let this = (this.as_ptr() as *mut Base);
+        let this = this.as_ptr() as *mut Base;
         (&raw mut (*this).__vptr).write(VPtr::new(&Base::__VTABLE_0));
-        libc::printf(c"~Base %d\n".as_ptr() as *const libc::c_char, ((*this).v));
+        libc::printf(c"~Base %d\n".as_ptr() as *const libc::c_char, (*this).v);
     }
     unsafe fn delete_object(this: *mut Self) {
         Self::delete_virtual(this)
@@ -124,7 +124,7 @@ impl Derived {
     const __VTABLE_0: Base_VTable = Base_VTable {
         __type: TypeInfo::of::<Derived>(c"7Derived"),
         __cast: |__this, __type| unsafe {
-            let __p = (derived_ptr!(__this, Derived, __base) as *mut Derived);
+            let __p = derived_ptr!(__this, Derived, __base) as *mut Derived;
             if __type == ::std::any::TypeId::of::<()>() {
                 return __p.cast();
             }
@@ -137,37 +137,39 @@ impl Derived {
             ::core::ptr::null_mut()
         },
         __delete: |__this| unsafe {
-            let __p = (derived_ptr!(__this, Derived, __base) as *mut Derived);
+            let __p = derived_ptr!(__this, Derived, __base) as *mut Derived;
             Destructible::destroy(ReferenceBinding::bind_lvalue(__p));
             ::std::mem::drop(Box::from_raw(__p));
         },
         __destroy: |__this| unsafe {
-            let __p = (derived_ptr!(__this, Derived, __base) as *mut Derived);
+            let __p = derived_ptr!(__this, Derived, __base) as *mut Derived;
             Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
         },
         id: |__this| unsafe {
-            Derived::id(LvalueRef::bind(
-                (derived_ptr!((__this.as_ptr() as *const Base), Derived, __base) as *const Derived),
-            ))
+            Derived::id(LvalueRef::bind(derived_ptr!(
+                __this.as_ptr() as *const Base,
+                Derived,
+                __base
+            ) as *const Derived))
         },
     };
     pub unsafe fn id_virtual(this: LvalueRef<Const<Derived>>) -> i32 {
         Base::id_virtual(LvalueRef::bind(
-            (base_ptr!((this.as_ptr() as *const Derived), __base) as *const Base),
+            base_ptr!(this.as_ptr() as *const Derived, __base) as *const Base,
         ))
     }
 }
 impl Derived {
     unsafe fn delete_virtual(__p: *mut Derived) {
-        let __p = (base_ptr!(__p, __base) as *mut Base);
+        let __p = base_ptr!(__p, __base) as *mut Base;
         let __f = (*__p).__vptr.get().__delete;
         __f(__p);
     }
 }
 impl Derived {
     unsafe fn destroy_virtual(this: LvalueRef<Derived>) {
-        let __p = (this.as_ptr() as *mut Derived);
-        let __p = (base_ptr!(__p, __base) as *mut Base);
+        let __p = this.as_ptr() as *mut Derived;
+        let __p = base_ptr!(__p, __base) as *mut Base;
         let __f = (*__p).__vptr.get().__destroy;
         __f(__p);
     }
@@ -193,11 +195,11 @@ impl Derived {
         });
     }
     pub unsafe fn id(this: LvalueRef<Const<Self>>) -> i32 {
-        let this = (this.as_ptr() as *const Derived);
+        let this = this.as_ptr() as *const Derived;
         return 2;
     }
     pub unsafe fn constructor_3(this: *mut Self, _a0: LvalueRef<Const<Derived>>) {
-        let _a0 = (_a0.as_ptr() as *const Derived);
+        let _a0 = _a0.as_ptr() as *const Derived;
         Base::constructor_2(&raw mut (*this).__base, LvalueRef::bind(&(*_a0).__base));
         let _unwind = ::libcc2rs::UnwindGuard::new({
             let this = this.clone();
@@ -215,7 +217,7 @@ impl Derived {
         });
     }
     pub unsafe fn constructor_4(this: *mut Self, _a0: RvalueRef<Derived>) {
-        let _a0 = (_a0.as_ptr() as *mut Derived);
+        let _a0 = _a0.as_ptr() as *mut Derived;
         Base::constructor_2(&raw mut (*this).__base, LvalueRef::bind(&mut (*_a0).__base));
         let _unwind = ::libcc2rs::UnwindGuard::new({
             let this = this.clone();
@@ -261,7 +263,7 @@ impl Member {
         });
         if t {
             ::libcc2rs::throw_unsafe(
-                (Box::leak(Box::new(7)) as *mut i32),
+                Box::leak(Box::new(7)) as *mut i32,
                 "int",
                 [("i", |__p| Box::new(__p))],
             );
@@ -297,7 +299,7 @@ impl Deleg {
             }
         });
         ::libcc2rs::throw_unsafe(
-            (Box::leak(Box::new(('c' as libc::c_char))) as *mut libc::c_char),
+            Box::leak(Box::new('c' as libc::c_char)) as *mut libc::c_char,
             "char",
             [("c", |__p| Box::new(__p))],
         );
@@ -317,15 +319,13 @@ pub unsafe fn f_0(mut k: i32) -> i32 {
                 "Derived",
                 [
                     ("7Derived", |__p| Box::new(__p)),
-                    ("4Base", |__p| {
-                        Box::new((base_ptr!(__p, __base) as *mut Base))
-                    }),
+                    ("4Base", |__p| Box::new(base_ptr!(__p, __base) as *mut Base)),
                 ],
             );
         }
         __v if __v == 1 => {
             ::libcc2rs::throw_unsafe(
-                (Box::leak(Box::new(c"text".as_ptr())) as *mut *const libc::c_char),
+                Box::leak(Box::new(c"text".as_ptr())) as *mut *const libc::c_char,
                 "const char *",
                 [
                     ("PKc", |__p| Box::new(__p)),
@@ -337,7 +337,7 @@ pub unsafe fn f_0(mut k: i32) -> i32 {
         }
         __v if __v == 2 => {
             ::libcc2rs::throw_unsafe(
-                (Box::leak(Box::new(2.5_f64)) as *mut f64),
+                Box::leak(Box::new(2.5_f64)) as *mut f64,
                 "double",
                 [("d", |__p| Box::new(__p))],
             );
@@ -354,10 +354,10 @@ pub unsafe fn f_0(mut k: i32) -> i32 {
                     std::cell::LazyCell::force(&*&raw const d_1);
                 });
                 ::libcc2rs::throw_unsafe(
-                    (Box::leak(Box::new(
-                        (&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut d_1))
-                            as *mut Derived),
-                    )) as *mut *mut Derived),
+                    Box::leak(Box::new(
+                        &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut d_1))
+                            as *mut Derived,
+                    )) as *mut *mut Derived,
                     "Derived *",
                     [
                         ("P7Derived", |__p| Box::new(__p)),
@@ -366,12 +366,12 @@ pub unsafe fn f_0(mut k: i32) -> i32 {
                         }),
                         ("P4Base", |__p| {
                             Box::new(Box::into_raw(Box::new(
-                                (base_ptr!((*__p), __base) as *mut Base) as *mut Base,
+                                (base_ptr!(*__p, __base) as *mut Base) as *mut Base,
                             )))
                         }),
                         ("PK4Base", |__p| {
                             Box::new(Box::into_raw(Box::new(
-                                (base_ptr!((*__p), __base) as *mut Base) as *const Base,
+                                (base_ptr!(*__p, __base) as *mut Base) as *const Base,
                             )))
                         }),
                         ("Pv", |__p| {
@@ -421,21 +421,21 @@ static d_1_guard: libcc2rs::StaticGuard = libcc2rs::StaticGuard::new();
 pub unsafe fn g_2(mut k: i32) -> i32 {
     {
         let mut i: i32 = 0;
-        'loop_: while ((i) < (3)) {
+        'loop_: while (i) < (3) {
             'for_body: {
                 match ::libcc2rs::catch::<i32>(&["i"], || unsafe {
-                    if ((i) == (k)) {
-                        return ::libcc2rs::Flow::Return(((i) * (10)));
+                    if (i) == (k) {
+                        return ::libcc2rs::Flow::Return((i) * (10));
                     }
-                    if ((i) == (0)) {
+                    if (i) == (0) {
                         return ::libcc2rs::Flow::Continue;
                     }
                     if ((k) == (9)) && ((i) == (1)) {
                         return ::libcc2rs::Flow::Break;
                     }
-                    if ((k) == (8)) {
+                    if (k) == (8) {
                         ::libcc2rs::throw_unsafe(
-                            (Box::leak(Box::new(i)) as *mut i32),
+                            Box::leak(Box::new(i)) as *mut i32,
                             "int",
                             [("i", |__p| Box::new(__p))],
                         );
@@ -454,9 +454,9 @@ pub unsafe fn g_2(mut k: i32) -> i32 {
                     }
                     Err(__caught) => {
                         if let Some(__thrown) = __caught.get::<*mut i32>("i") {
-                            let mut e: i32 = (*__thrown);
-                            libc::printf(c"loop %d\n".as_ptr() as *const libc::c_char, (e));
-                            if ((e) == (2)) {
+                            let mut e: i32 = *__thrown;
+                            libc::printf(c"loop %d\n".as_ptr() as *const libc::c_char, e);
+                            if (e) == (2) {
                                 return -2_i32;
                             }
                         } else {
@@ -483,7 +483,7 @@ pub unsafe fn nested_3() {
                     let d: *const Derived = __thrown;
                     libc::printf(
                         c"inner %d\n".as_ptr() as *const libc::c_char,
-                        (Derived::id_virtual(LvalueRef::bind(&raw const (*d)))),
+                        Derived::id_virtual(LvalueRef::bind(&raw const (*d))),
                     );
                     ::libcc2rs::rethrow();
                 } else {
@@ -500,8 +500,8 @@ pub unsafe fn nested_3() {
                 let b: *mut Base = __thrown;
                 libc::printf(
                     c"outer %d %d\n".as_ptr() as *const libc::c_char,
-                    (Base::id_virtual(LvalueRef::bind(&raw const (*b)))),
-                    ((*b).v),
+                    Base::id_virtual(LvalueRef::bind(&raw const (*b))),
+                    (*b).v,
                 );
             } else {
                 unreachable!()
@@ -535,7 +535,7 @@ pub unsafe fn nested_3() {
     match ::libcc2rs::catch::<()>(&["i"], || unsafe {
         match ::libcc2rs::catch::<()>(&["i"], || unsafe {
             ::libcc2rs::throw_unsafe(
-                (Box::leak(Box::new(1)) as *mut i32),
+                Box::leak(Box::new(1)) as *mut i32,
                 "int",
                 [("i", |__p| Box::new(__p))],
             );
@@ -544,9 +544,9 @@ pub unsafe fn nested_3() {
             Ok(::libcc2rs::Flow::Next) => {}
             Err(__caught) => {
                 if let Some(__thrown) = __caught.get::<*mut i32>("i") {
-                    let mut a: i32 = (*__thrown);
+                    let mut a: i32 = *__thrown;
                     ::libcc2rs::throw_unsafe(
-                        (Box::leak(Box::new(((a) + (1)))) as *mut i32),
+                        Box::leak(Box::new((a) + (1))) as *mut i32,
                         "int",
                         [("i", |__p| Box::new(__p))],
                     );
@@ -561,8 +561,8 @@ pub unsafe fn nested_3() {
         Ok(::libcc2rs::Flow::Next) => {}
         Err(__caught) => {
             if let Some(__thrown) = __caught.get::<*mut i32>("i") {
-                let mut b: i32 = (*__thrown);
-                libc::printf(c"%d\n".as_ptr() as *const libc::c_char, (b));
+                let mut b: i32 = *__thrown;
+                libc::printf(c"%d\n".as_ptr() as *const libc::c_char, b);
             } else {
                 unreachable!()
             }
@@ -579,12 +579,12 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     {
         let mut k: i32 = 0;
-        'loop_: while ((k) < (8)) {
+        'loop_: while (k) < (8) {
             'for_body: {
                 match ::libcc2rs::catch::<()>(
                     &["4Base", "PKc", "d", "PK4Base", "i", "..."],
                     || unsafe {
-                        libc::printf(c"f %d\n".as_ptr() as *const libc::c_char, (f_0(k)));
+                        libc::printf(c"f %d\n".as_ptr() as *const libc::c_char, f_0(k));
                         ::libcc2rs::Flow::Next
                     },
                 ) {
@@ -594,27 +594,27 @@ unsafe fn main_0() -> i32 {
                             let b: *const Base = __thrown;
                             libc::printf(
                                 c"base %d %d\n".as_ptr() as *const libc::c_char,
-                                (Base::id_virtual(LvalueRef::bind(&raw const (*b)))),
-                                ((*b).v),
+                                Base::id_virtual(LvalueRef::bind(&raw const (*b))),
+                                (*b).v,
                             );
                         } else if let Some(__thrown) =
                             __caught.get::<*mut *const libc::c_char>("PKc")
                         {
-                            let mut s: *const libc::c_char = (*__thrown);
-                            libc::printf(c"str %s\n".as_ptr() as *const libc::c_char, (s));
+                            let mut s: *const libc::c_char = *__thrown;
+                            libc::printf(c"str %s\n".as_ptr() as *const libc::c_char, s);
                         } else if let Some(__thrown) = __caught.get::<*mut f64>("d") {
-                            let mut d: f64 = (*__thrown);
-                            libc::printf(c"dbl %g\n".as_ptr() as *const libc::c_char, (d));
+                            let mut d: f64 = *__thrown;
+                            libc::printf(c"dbl %g\n".as_ptr() as *const libc::c_char, d);
                         } else if let Some(__thrown) = __caught.get::<*mut *const Base>("PK4Base") {
-                            let mut p: *const Base = (*__thrown);
+                            let mut p: *const Base = *__thrown;
                             libc::printf(
                                 c"ptr %d %d\n".as_ptr() as *const libc::c_char,
-                                (Base::id_virtual(LvalueRef::bind(&raw const (*p)))),
-                                ((*p).v),
+                                Base::id_virtual(LvalueRef::bind(&raw const (*p))),
+                                (*p).v,
                             );
                         } else if let Some(__thrown) = __caught.get::<*mut i32>("i") {
-                            let mut i: i32 = (*__thrown);
-                            libc::printf(c"int %d\n".as_ptr() as *const libc::c_char, (i));
+                            let mut i: i32 = *__thrown;
+                            libc::printf(c"int %d\n".as_ptr() as *const libc::c_char, i);
                         } else {
                             libc::printf(c"...\n".as_ptr() as *const libc::c_char);
                         }
@@ -635,8 +635,8 @@ unsafe fn main_0() -> i32 {
                 object!(b, Base::constructor_2(LvalueRef::bind(__thrown)));
                 libc::printf(
                     c"sliced %d %d\n".as_ptr() as *const libc::c_char,
-                    (Base::id_virtual(LvalueRef::bind(&raw const b))),
-                    (b.v),
+                    Base::id_virtual(LvalueRef::bind(&raw const b)),
+                    b.v,
                 );
             } else {
                 unreachable!()
@@ -649,7 +649,7 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_0: CxxInitializerList<i32> = ZeroInitialization::zero_init());
         let __range1: *mut CxxInitializerList<i32> = temporary!(
             __tmp_0 =
-                CxxInitializerList::new((temporary!(__tmp_1 = [0, 1, 2, 8, 9,]) as *const i32), 5)
+                CxxInitializerList::new(temporary!(__tmp_1 = [0, 1, 2, 8, 9,]) as *const i32, 5)
         );
         let mut __begin1: *const i32 = (*__range1).begin();
         let mut __end1: *const i32 = (*__range1).end();
@@ -657,8 +657,8 @@ unsafe fn main_0() -> i32 {
             (&mut __begin1).bind_lvalue(),
             (&mut __end1).bind_lvalue_const(),
         ) {
-            let mut k: i32 = (*__begin1);
-            libc::printf(c"g %d\n".as_ptr() as *const libc::c_char, (g_2(k)));
+            let mut k: i32 = *__begin1;
+            libc::printf(c"g %d\n".as_ptr() as *const libc::c_char, g_2(k));
         }
     }
     nested_3();

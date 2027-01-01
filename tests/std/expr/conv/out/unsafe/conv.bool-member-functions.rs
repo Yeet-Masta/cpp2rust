@@ -18,7 +18,7 @@ pub struct p1_pointer_to_member_HasTwoInts {
 }
 impl p1_pointer_to_member_HasTwoInts {
     pub unsafe fn run(this: LvalueRef<Self>) {
-        let this = (this.as_ptr() as *mut p1_pointer_to_member_HasTwoInts);
+        let this = this.as_ptr() as *mut p1_pointer_to_member_HasTwoInts;
     }
 }
 pub unsafe fn test_0() {
@@ -41,15 +41,15 @@ pub unsafe fn test_0() {
             as unsafe fn(LvalueRef<p1_pointer_to_member_HasTwoInts>),
     ));
     let mut null_as_bool: bool = !(null_pm).is_null();
-    assert!((!(null_as_bool)));
+    assert!(!(null_as_bool));
     let mut first_as_bool: bool = !(first_pm).is_null();
-    assert!((first_as_bool));
+    assert!(first_as_bool);
     let mut second_as_bool: bool = !(second_pm).is_null();
-    assert!((second_as_bool));
+    assert!(second_as_bool);
     let mut null_function_as_bool: bool = !(null_pmf).is_null();
-    assert!((!(null_function_as_bool)));
+    assert!(!(null_function_as_bool));
     let mut run_as_bool: bool = !(run_pmf).is_null();
-    assert!((run_as_bool));
+    assert!(run_as_bool);
 }
 pub fn main() {
     unsafe {

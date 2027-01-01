@@ -22,7 +22,7 @@ impl List_int__Iter {
         (&raw mut (*this).n_).write(3);
     }
     pub unsafe fn n(this: LvalueRef<Const<Self>>) -> i32 {
-        let this = (this.as_ptr() as *const List_int__Iter);
+        let this = this.as_ptr() as *const List_int__Iter;
         return (*this).n_;
     }
 }
@@ -67,7 +67,7 @@ impl Default for Simple_int_ {
 }
 impl Box_int_ {
     pub unsafe fn constructor_2_1(this: *mut Self, mut u: f64, mut n: i32) {
-        (&raw mut (*this).k).write(((u as i32) + (n)));
+        (&raw mut (*this).k).write((u as i32) + (n));
     }
 }
 #[repr(C)]
@@ -86,8 +86,8 @@ impl Box_int_ {
 }
 impl Destructible for Box_int_ {
     unsafe fn destroy(this: LvalueRef<Self>) {
-        let this = (this.as_ptr() as *mut Box_int_);
-        libc::printf(c"~%d\n".as_ptr() as *const libc::c_char, ((*this).k));
+        let this = this.as_ptr() as *mut Box_int_;
+        libc::printf(c"~%d\n".as_ptr() as *const libc::c_char, (*this).k);
     }
 }
 pub fn main() {
@@ -108,9 +108,9 @@ unsafe fn main_0() -> i32 {
     object!(i, Simple_int__Iter::constructor_1(4));
     libc::printf(
         c"%d %d %d\n".as_ptr() as *const libc::c_char,
-        (List_int__Iter::n(LvalueRef::bind(&raw const it))),
-        (s.a),
-        (i.n_),
+        List_int__Iter::n(LvalueRef::bind(&raw const it)),
+        s.a,
+        i.n_,
     );
     0
 }

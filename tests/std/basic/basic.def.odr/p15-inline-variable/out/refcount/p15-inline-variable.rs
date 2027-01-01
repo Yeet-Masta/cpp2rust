@@ -82,7 +82,7 @@ pub struct AssertsDtorCountAtExit {
 impl Destructible for AssertsDtorCountAtExit {
     fn destroy(this: LvalueRef<Self>) {
         let this = this.as_pointer();
-        assert!((dtorCount_2.with(|rc| *rc.borrow()) == field!(this, expected).read()));
+        assert!(dtorCount_2.with(|rc| *rc.borrow()) == field!(this, expected).read());
     }
 }
 thread_local!(
@@ -118,20 +118,26 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    ({ LifetimeTracked::use_(LvalueRef::bind(shared_5.with(|v| v.as_pointer()))) });
-    ({ b_use_6() });
-    assert!((ctorCount_0.with(|rc| *rc.borrow()) == 1));
-    assert!((useCount_3.with(|rc| *rc.borrow()) == 2));
-    assert!(({ (*shared_5.with(Value::clone).borrow()).uses } == 2));
-    assert!(((shared_5.with(|v| v.as_pointer())) == ({ b_address_7() })));
-    assert!((copyCount_1.with(|rc| *rc.borrow()) == 0));
+    {
+        LifetimeTracked::use_(LvalueRef::bind(shared_5.with(|v| v.as_pointer())))
+    };
+    {
+        b_use_6()
+    };
+    assert!(ctorCount_0.with(|rc| *rc.borrow()) == 1);
+    assert!(useCount_3.with(|rc| *rc.borrow()) == 2);
+    assert!({ (*shared_5.with(Value::clone).borrow()).uses } == 2);
+    assert!((shared_5.with(|v| v.as_pointer())) == ({ b_address_7() }));
+    assert!(copyCount_1.with(|rc| *rc.borrow()) == 0);
     return 0;
 }
 pub fn b_use_6() {
-    ({ LifetimeTracked::use_(LvalueRef::bind(shared_5.with(|v| v.as_pointer()))) });
+    {
+        LifetimeTracked::use_(LvalueRef::bind(shared_5.with(|v| v.as_pointer())))
+    };
 }
 pub fn b_address_7() -> Ptr<LifetimeTracked> {
-    return (shared_5.with(|v| v.as_pointer()));
+    return shared_5.with(|v| v.as_pointer());
 }
 pub fn __cpp2rust_init_globals() {
     let _ = ctorCount_0.with(|_| ());

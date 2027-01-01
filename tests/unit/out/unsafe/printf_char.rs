@@ -14,26 +14,26 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut c: libc::c_char = (('a' as i32) as libc::c_char);
+    let mut c: libc::c_char = ('a' as i32) as libc::c_char;
     let mut n: i32 = 3;
     libc::printf(
         (c"%c\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-        (c as i32),
+        c as i32,
     );
     libc::printf(
         (c"%d %c\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-        (n),
-        (c as i32),
+        n,
+        c as i32,
     );
     libc::printf(
         (c"100%% %c\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-        (c as i32),
+        c as i32,
     );
     libc::printf(
         (c"%c%c%d\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-        (c as i32),
-        ((c as i32) + (1)),
-        (n),
+        c as i32,
+        (c as i32) + (1),
+        n,
     );
     return 0;
 }

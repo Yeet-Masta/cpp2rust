@@ -15,8 +15,8 @@ fn main_0() -> i32 {
         Box::<[_]>::from([1, 2, 3]),
         Box::<[_]>::from([4, 5, 6]),
     ])));
-    return (((rows.decay().offset(1).decay()
+    return ((rows.decay().offset(1).decay()
         - ((rows.decay().offset(0).decay().offset(0)).offset((2) as isize))) as i64)
-        as i32);
+        as i32;
 }
 pub fn __cpp2rust_init_globals() {}

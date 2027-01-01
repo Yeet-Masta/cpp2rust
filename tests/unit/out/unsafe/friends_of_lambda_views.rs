@@ -11,9 +11,9 @@ pub unsafe fn operator_eq_0(
     x: LvalueRef<Const<View__lambda_at_friends_of_lambda_views_cpp_17_13___It>>,
     y: LvalueRef<Const<View__lambda_at_friends_of_lambda_views_cpp_17_13___It>>,
 ) -> bool {
-    let x = (x.as_ptr() as *const View__lambda_at_friends_of_lambda_views_cpp_17_13___It);
-    let y = (y.as_ptr() as *const View__lambda_at_friends_of_lambda_views_cpp_17_13___It);
-    return (((*x).cur) == ((*y).cur));
+    let x = x.as_ptr() as *const View__lambda_at_friends_of_lambda_views_cpp_17_13___It;
+    let y = y.as_ptr() as *const View__lambda_at_friends_of_lambda_views_cpp_17_13___It;
+    return ((*x).cur) == ((*y).cur);
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -40,7 +40,7 @@ impl View__lambda_at_friends_of_lambda_views_cpp_17_13__ {
     pub unsafe fn begin(
         this: LvalueRef<Self>,
     ) -> View__lambda_at_friends_of_lambda_views_cpp_17_13___It {
-        let this = (this.as_ptr() as *mut View__lambda_at_friends_of_lambda_views_cpp_17_13__);
+        let this = this.as_ptr() as *mut View__lambda_at_friends_of_lambda_views_cpp_17_13__;
         return {
             let mut __v: View__lambda_at_friends_of_lambda_views_cpp_17_13___It =
                 ZeroInitialization::zero_init();
@@ -51,7 +51,7 @@ impl View__lambda_at_friends_of_lambda_views_cpp_17_13__ {
     pub unsafe fn end(
         this: LvalueRef<Self>,
     ) -> View__lambda_at_friends_of_lambda_views_cpp_17_13___It {
-        let this = (this.as_ptr() as *mut View__lambda_at_friends_of_lambda_views_cpp_17_13__);
+        let this = this.as_ptr() as *mut View__lambda_at_friends_of_lambda_views_cpp_17_13__;
         return {
             let mut __v: View__lambda_at_friends_of_lambda_views_cpp_17_13___It =
                 ZeroInitialization::zero_init();
@@ -64,9 +64,9 @@ pub unsafe fn operator_eq_1(
     x: LvalueRef<Const<View__lambda_at_friends_of_lambda_views_cpp_18_13___It>>,
     y: LvalueRef<Const<View__lambda_at_friends_of_lambda_views_cpp_18_13___It>>,
 ) -> bool {
-    let x = (x.as_ptr() as *const View__lambda_at_friends_of_lambda_views_cpp_18_13___It);
-    let y = (y.as_ptr() as *const View__lambda_at_friends_of_lambda_views_cpp_18_13___It);
-    return (((*x).cur) == ((*y).cur));
+    let x = x.as_ptr() as *const View__lambda_at_friends_of_lambda_views_cpp_18_13___It;
+    let y = y.as_ptr() as *const View__lambda_at_friends_of_lambda_views_cpp_18_13___It;
+    return ((*x).cur) == ((*y).cur);
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -93,7 +93,7 @@ impl View__lambda_at_friends_of_lambda_views_cpp_18_13__ {
     pub unsafe fn begin(
         this: LvalueRef<Self>,
     ) -> View__lambda_at_friends_of_lambda_views_cpp_18_13___It {
-        let this = (this.as_ptr() as *mut View__lambda_at_friends_of_lambda_views_cpp_18_13__);
+        let this = this.as_ptr() as *mut View__lambda_at_friends_of_lambda_views_cpp_18_13__;
         return {
             let mut __v: View__lambda_at_friends_of_lambda_views_cpp_18_13___It =
                 ZeroInitialization::zero_init();
@@ -104,7 +104,7 @@ impl View__lambda_at_friends_of_lambda_views_cpp_18_13__ {
     pub unsafe fn end(
         this: LvalueRef<Self>,
     ) -> View__lambda_at_friends_of_lambda_views_cpp_18_13___It {
-        let this = (this.as_ptr() as *mut View__lambda_at_friends_of_lambda_views_cpp_18_13__);
+        let this = this.as_ptr() as *mut View__lambda_at_friends_of_lambda_views_cpp_18_13__;
         return {
             let mut __v: View__lambda_at_friends_of_lambda_views_cpp_18_13___It =
                 ZeroInitialization::zero_init();
@@ -122,12 +122,12 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     let mut l1: FnPtr<fn(i32) -> i32> = FnPtr::<fn(i32) -> i32>::new(|mut x: i32| -> i32 {
         unsafe {
-            return ((x) % (2));
+            return (x) % (2);
         }
     });
     let mut l2: FnPtr<fn(i32) -> i32> = FnPtr::<fn(i32) -> i32>::new(|mut x: i32| -> i32 {
         unsafe {
-            return ((x) % (2));
+            return (x) % (2);
         }
     });
     let mut a: View__lambda_at_friends_of_lambda_views_cpp_17_13__ =
@@ -141,7 +141,7 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_3: View__lambda_at_friends_of_lambda_views_cpp_18_13___It = ZeroInitialization::zero_init());
         libc::printf(
             c"%d %d\n".as_ptr() as *const libc::c_char,
-            (({
+            ({
                 temporary!(
                     __tmp_0 = View__lambda_at_friends_of_lambda_views_cpp_17_13__::begin(
                         LvalueRef::bind(&raw mut a),
@@ -153,8 +153,8 @@ unsafe fn main_0() -> i32 {
                     )
                 );
                 operator_eq_0(LvalueRef::bind(&mut __tmp_0), LvalueRef::bind(&mut __tmp_1))
-            }) as i32),
-            (({
+            }) as i32,
+            ({
                 temporary!(
                     __tmp_2 = View__lambda_at_friends_of_lambda_views_cpp_18_13__::begin(
                         LvalueRef::bind(&raw mut b),
@@ -166,7 +166,7 @@ unsafe fn main_0() -> i32 {
                     )
                 );
                 operator_eq_1(LvalueRef::bind(&mut __tmp_2), LvalueRef::bind(&mut __tmp_3))
-            }) as i32),
+            }) as i32,
         )
     };
     0

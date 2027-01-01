@@ -149,7 +149,7 @@ impl P {
 impl P {
     pub fn on(this: LvalueRef<Self>, mut x: i32) -> i32 {
         let this = this.as_pointer();
-        return (x + 1);
+        return x + 1;
     }
     pub fn constructor_2(this: Ptr<Self>, _a0: LvalueRef<Const<P>>) {
         let _a0 = _a0.const_cast();
@@ -226,26 +226,22 @@ pub fn main() {
 fn main_0() -> i32 {
     object!(x, P::constructor_1());
     let a: Value<Q_Obs_> = Rc::new(RefCell::new(<Q_Obs_>::default()));
-    object!(
-        b,
-        Q_Obs_::constructor_2((field_ptr!(x.as_pointer(), __base)))
-    );
-    ({
+    object!(b, Q_Obs_::constructor_2(field_ptr!(x.as_pointer(), __base)));
+    {
         Q_Obs_::swap(
             LvalueRef::bind(a.as_pointer()),
             LvalueRef::bind(b.as_pointer()),
         )
-    });
+    };
     printf!(
         b"%d %d\n",
-        ({ Obs::on_virtual(LvalueRef::bind({ (*a.borrow()).p.clone() }), 3,) }),
-        ((({ (*b.borrow()).p.clone() }).is_null()) as i32)
+        { Obs::on_virtual(LvalueRef::bind({ (*a.borrow()).p.clone() }), 3,) },
+        (({ (*b.borrow()).p.clone() }).is_null()) as i32
     );
-    ({ Q_Obs_::reset(LvalueRef::bind(a.as_pointer())) });
-    printf!(
-        b"%d\n",
-        (!(!({ (*a.borrow()).p.clone() }).is_null()) as i32)
-    );
+    {
+        Q_Obs_::reset(LvalueRef::bind(a.as_pointer()))
+    };
+    printf!(b"%d\n", !(!({ (*a.borrow()).p.clone() }).is_null()) as i32);
     0
 }
 pub fn __cpp2rust_init_globals() {}

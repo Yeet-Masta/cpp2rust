@@ -11,21 +11,21 @@ pub unsafe fn f1_0(
     first: ParameterObject<RandomAccessIterator<i32>>,
     last: ParameterObject<RandomAccessIterator<i32>>,
 ) {
-    let first = (first.as_ptr() as *mut RandomAccessIterator<i32>);
-    let last = (last.as_ptr() as *mut RandomAccessIterator<i32>);
+    let first = first.as_ptr() as *mut RandomAccessIterator<i32>;
+    let last = last.as_ptr() as *mut RandomAccessIterator<i32>;
     {
         temporary!(__tmp_0: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
         temporary!(__tmp_1: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
         {
             let __first = (temporary!(
                 __tmp_0,
-                Constructor::construct((&raw mut __tmp_0), ((first).bind_lvalue_const(),))
+                Constructor::construct(&raw mut __tmp_0, ((first).bind_lvalue_const(),))
             ))
             .bind_parameter_object()
             .as_ptr();
             let __last = (temporary!(
                 __tmp_1,
-                Constructor::construct((&raw mut __tmp_1), ((last).bind_lvalue_const(),))
+                Constructor::construct(&raw mut __tmp_1, ((last).bind_lvalue_const(),))
             ))
             .bind_parameter_object()
             .as_ptr();
@@ -119,31 +119,31 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    object!(v, (CxxVector<i32>), |v| Constructor::construct(
-        (v),
+    object!(v, CxxVector<i32>, |v| Constructor::construct(
+        v,
         (
-            (&mut (CxxInitializerList::new((&mut ([1, 3, 0, 2, 8, 7,]) as *const i32), 6)))
+            (&mut (CxxInitializerList::new(&mut ([1, 3, 0, 2, 8, 7,]) as *const i32, 6)))
                 .bind_parameter_object(),
         )
     ));
     {
         temporary!(__tmp_4: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
         temporary!(__tmp_5: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
-        ({
+        {
             temporary!(__tmp_4 = (v).begin());
             temporary!(__tmp_5 = (v).end());
             f1_0(
                 ParameterObject::bind(&mut __tmp_4),
                 ParameterObject::bind(&mut __tmp_5),
             )
-        })
+        }
     };
     let mut a: [i32; 3] = [1, 2, 3];
-    ({
+    {
         let _first: *mut i32 = a.as_mut_ptr();
         let _last: *mut i32 = a.as_mut_ptr().offset((2) as isize);
         f1_1(_first, _last)
-    });
+    };
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

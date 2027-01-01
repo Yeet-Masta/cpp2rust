@@ -12,7 +12,7 @@ pub unsafe fn begin_0(arr_: *mut [i32; 3]) -> *mut i32 {
 }
 impl V_intarr3arr_ {
     pub unsafe fn constructor_1_1(this: *mut Self, t: *mut [i32; 3]) {
-        (&raw mut (*this).r).write((t));
+        (&raw mut (*this).r).write(t);
     }
 }
 #[repr(C)]
@@ -25,26 +25,26 @@ pub struct V_intarr3arr_ {
 }
 impl V_intarr3arr_ {
     pub unsafe fn begin(this: LvalueRef<Const<Self>>) -> *mut i32 {
-        let this = (this.as_ptr() as *const V_intarr3arr_);
+        let this = this.as_ptr() as *const V_intarr3arr_;
         return begin_0(&mut (*(*this).r));
     }
     pub unsafe fn base(this: LvalueRef<Const<Self>>) -> *mut [i32; 3] {
-        let this = (this.as_ptr() as *const V_intarr3arr_);
+        let this = this.as_ptr() as *const V_intarr3arr_;
         return &mut (*(*this).r);
     }
 }
 pub unsafe fn test_aa_1() {
     let mut a: [i32; 3] = [1, 2, 3];
-    let mut p: *mut [i32; 3] = (&mut a as *mut [i32; 3]);
+    let mut p: *mut [i32; 3] = &mut a as *mut [i32; 3];
     (*p)[(1) as usize] = 7;
-    libc::printf(c"%d ".as_ptr() as *const libc::c_char, (a[(1) as usize]));
-    let mut q: *mut [i32; 3] = (&mut a as *mut [i32; 3]);
+    libc::printf(c"%d ".as_ptr() as *const libc::c_char, a[(1) as usize]);
+    let mut q: *mut [i32; 3] = &mut a as *mut [i32; 3];
     (*q)[(2) as usize] = 8;
     object!(v, V_intarr3arr_::constructor_1_1(&mut a));
     libc::printf(
         c"%d %d\n".as_ptr() as *const libc::c_char,
-        (*(V_intarr3arr_::begin(LvalueRef::bind(&raw const v)).offset((1) as isize))),
-        ((*V_intarr3arr_::base(LvalueRef::bind(&raw const v)))[(2) as usize]),
+        *(V_intarr3arr_::begin(LvalueRef::bind(&raw const v)).offset((1) as isize)),
+        (*V_intarr3arr_::base(LvalueRef::bind(&raw const v)))[(2) as usize],
     );
 }
 pub fn main() {

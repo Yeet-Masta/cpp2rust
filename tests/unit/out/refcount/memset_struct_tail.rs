@@ -27,45 +27,42 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let mut p: Ptr<S> = libcc2rs::c_malloc((32usize)).reinterpret_cast::<S>();
-    assert!((!((p).is_null())));
+    let mut p: Ptr<S> = libcc2rs::c_malloc(32usize).reinterpret_cast::<S>();
+    assert!(!((p).is_null()));
     {
         let mut __tmp_0 = { (p).to_any() };
-        (__tmp_0).memset((255) as u8, (32usize));
-        ((__tmp_0).clone())
+        (__tmp_0).memset((255) as u8, 32usize);
+        (__tmp_0).clone()
     };
     field!(p, keep).write(7);
     {
         let mut __tmp_1 = { (field_ptr!(p, a)).to_any() };
-        (__tmp_1).memset(
-            (0) as u8,
-            ((32usize as usize).wrapping_sub((4_usize as usize))),
-        );
-        ((__tmp_1).clone())
+        (__tmp_1).memset((0) as u8, (32usize as usize).wrapping_sub(4_usize as usize));
+        (__tmp_1).clone()
     };
-    assert!((field!(p, keep).read() == 7));
+    assert!(field!(p, keep).read() == 7);
     assert!(
-        ((field!(p, a).read() == 0)
+        (field!(p, a).read() == 0)
             && (field!(p, b).read() == 0_i64)
             && ((array_elem!(p, c, 4).read() as i32) == 0)
-            && (field!(p, last).read() == 0))
+            && (field!(p, last).read() == 0)
     );
     field!(p, a).write(1);
     field!(p, b).write(2_i64);
-    array_elem!(p, c, 0).write((('x' as i32) as i8));
+    array_elem!(p, c, 0).write(('x' as i32) as i8);
     field!(p, last).write(3);
     {
         let mut __tmp_2 = { (field_ptr!(p, b)).to_any() };
         (__tmp_2).memset(
             (0) as u8,
-            ((24_usize as usize).wrapping_sub((8_usize as usize))),
+            (24_usize as usize).wrapping_sub(8_usize as usize),
         );
-        ((__tmp_2).clone())
+        (__tmp_2).clone()
     };
-    assert!(((field!(p, keep).read() == 7) && (field!(p, a).read() == 1)));
-    assert!(((field!(p, b).read() == 0_i64) && ((array_elem!(p, c, 0).read() as i32) == 0)));
-    assert!((field!(p, last).read() == 3));
-    libcc2rs::c_free(((p).to_any()));
+    assert!((field!(p, keep).read() == 7) && (field!(p, a).read() == 1));
+    assert!((field!(p, b).read() == 0_i64) && ((array_elem!(p, c, 0).read() as i32) == 0));
+    assert!(field!(p, last).read() == 3);
+    libcc2rs::c_free((p).to_any());
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

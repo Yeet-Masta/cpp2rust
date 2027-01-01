@@ -71,7 +71,7 @@ pub fn operator_eq_3(
 ) -> bool {
     let a = a.const_cast();
     let b = b.const_cast();
-    return ({ field!(a, id).read() } == { field!(b, id).read() });
+    return { field!(a, id).read() } == { field!(b, id).read() };
 }
 pub fn operator_eq_4(
     a: LvalueRef<Const<Alloc_int__std_integral_constant_bool__false___std_integral_constant_bool__false___std_integral_constant_bool__false__ >>,
@@ -79,7 +79,7 @@ pub fn operator_eq_4(
 ) -> bool {
     let a = a.const_cast();
     let b = b.const_cast();
-    return ({ field!(a, id).read() } == { field!(b, id).read() });
+    return { field!(a, id).read() } == { field!(b, id).read() };
 }
 pub fn operator_eq_5(
     a: LvalueRef<Const<Alloc_int__std_integral_constant_bool__false___std_integral_constant_bool__true___std_integral_constant_bool__false__ >>,
@@ -87,110 +87,110 @@ pub fn operator_eq_5(
 ) -> bool {
     let a = a.const_cast();
     let b = b.const_cast();
-    return ({ field!(a, id).read() } == { field!(b, id).read() });
+    return { field!(a, id).read() } == { field!(b, id).read() };
 }
 pub fn test_6() {
     next_id_2.with(|rc| *rc.borrow_mut() = 1);
     {
-        object!(mut v, (CxxVector<i32, Alloc_int__std_integral_constant_bool__false___std_integral_constant_bool__false___std_integral_constant_bool__false__> ), |v| CxxVector::construct((v), ()) );
-        CxxVector::reserve((&mut v), (4_usize));
+        object!(mut v, (CxxVector<i32, Alloc_int__std_integral_constant_bool__false___std_integral_constant_bool__false___std_integral_constant_bool__false__> ), |v| CxxVector::construct( v , ()) );
+        CxxVector::reserve(&mut v, 4_usize);
         CxxVector::push_back(
-            (&mut v),
+            &mut v,
             ((Rc::new(RefCell::new(1))).as_pointer()).bind_rvalue(),
         );
         CxxVector::push_back(
-            (&mut v),
+            &mut v,
             ((Rc::new(RefCell::new(2))).as_pointer()).bind_rvalue(),
         );
         CxxVector::push_back(
-            (&mut v),
+            &mut v,
             ((Rc::new(RefCell::new(3))).as_pointer()).bind_rvalue(),
         );
         assert!(
-            (({
+            ({
                 let __idx0 = (1) as usize;
                 allocations_0.with(|rc| rc.borrow()[__idx0])
-            }) == 1)
+            }) == 1
         );
         assert!(
-            (({
+            ({
                 let __idx0 = (1) as usize;
                 deallocations_1.with(|rc| rc.borrow()[__idx0])
-            }) == 0)
+            }) == 0
         );
     }
     assert!(
-        (({
+        ({
             let __idx0 = (1) as usize;
             deallocations_1.with(|rc| rc.borrow()[__idx0])
-        }) == 1)
+        }) == 1
     );
 }
 pub fn test_7() {
     next_id_2.with(|rc| *rc.borrow_mut() = 2);
-    object!(v, (CxxVector<i32, Alloc_int__std_integral_constant_bool__false___std_integral_constant_bool__false___std_integral_constant_bool__false__> ), |v| CxxVector::construct((v.clone()), ()) );
+    object!(v, (CxxVector<i32, Alloc_int__std_integral_constant_bool__false___std_integral_constant_bool__false___std_integral_constant_bool__false__> ), |v| CxxVector::construct( v.clone() , ()) );
     CxxVector::push_back(
         (v.as_pointer()).bind_lvalue(),
         ((Rc::new(RefCell::new(1))).as_pointer()).bind_rvalue(),
     );
     next_id_2.with(|rc| *rc.borrow_mut() = 3);
-    object!(mut w, (CxxVector<i32, Alloc_int__std_integral_constant_bool__false___std_integral_constant_bool__false___std_integral_constant_bool__false__> ), |w| CxxVector::construct((w), ((v .as_pointer() ).bind_lvalue_const(),)) );
-    assert!((((w).element((0_usize)).read()) == 1));
+    object!(mut w, (CxxVector<i32, Alloc_int__std_integral_constant_bool__false___std_integral_constant_bool__false___std_integral_constant_bool__false__> ), |w| CxxVector::construct( w , ((v .as_pointer() ).bind_lvalue_const(),)) );
+    assert!(((w).element(0_usize).read()) == 1);
     assert!(
-        (({
+        ({
             let __idx0 = (2) as usize;
             allocations_0.with(|rc| rc.borrow()[__idx0])
-        }) == 2)
+        }) == 2
     );
     assert!(
-        (({
+        ({
             let __idx0 = (3) as usize;
             allocations_0.with(|rc| rc.borrow()[__idx0])
-        }) == 0)
+        }) == 0
     );
 }
 pub fn test_8() {
     next_id_2.with(|rc| *rc.borrow_mut() = 4);
-    object!(v, (CxxVector<i32, Alloc_int__std_integral_constant_bool__false___std_integral_constant_bool__false___std_integral_constant_bool__false__> ), |v| CxxVector::construct((v.clone()), ()) );
+    object!(v, (CxxVector<i32, Alloc_int__std_integral_constant_bool__false___std_integral_constant_bool__false___std_integral_constant_bool__false__> ), |v| CxxVector::construct( v.clone() , ()) );
     CxxVector::push_back(
         (v.as_pointer()).bind_lvalue(),
         ((Rc::new(RefCell::new(1))).as_pointer()).bind_rvalue(),
     );
     next_id_2.with(|rc| *rc.borrow_mut() = 5);
-    object!(mut w, (CxxVector<i32, Alloc_int__std_integral_constant_bool__false___std_integral_constant_bool__false___std_integral_constant_bool__false__> ), |w| CxxVector::construct((w), ((v .as_pointer() ).bind_rvalue(),)) );
+    object!(mut w, (CxxVector<i32, Alloc_int__std_integral_constant_bool__false___std_integral_constant_bool__false___std_integral_constant_bool__false__> ), |w| CxxVector::construct( w , ((v .as_pointer() ).bind_rvalue(),)) );
     assert!(
-        (({
+        ({
             let __idx0 = (4) as usize;
             allocations_0.with(|rc| rc.borrow()[__idx0])
-        }) == 1)
+        }) == 1
     );
     CxxVector::push_back(
-        (&mut w),
+        &mut w,
         ((Rc::new(RefCell::new(2))).as_pointer()).bind_rvalue(),
     );
-    assert!(((((w).element((0_usize)).read()) == 1) && (((w).element((1_usize)).read()) == 2)));
+    assert!((((w).element(0_usize).read()) == 1) && (((w).element(1_usize).read()) == 2));
     assert!(
-        (({
+        ({
             let __idx0 = (4) as usize;
             allocations_0.with(|rc| rc.borrow()[__idx0])
-        }) == 2)
+        }) == 2
     );
     assert!(
-        (({
+        ({
             let __idx0 = (5) as usize;
             allocations_0.with(|rc| rc.borrow()[__idx0])
-        }) == 0)
+        }) == 0
     );
 }
 pub fn test_9() {
     next_id_2.with(|rc| *rc.borrow_mut() = 6);
-    object!(a, (CxxVector<i32, Alloc_int__std_integral_constant_bool__true___std_integral_constant_bool__false___std_integral_constant_bool__false__> ), |a| CxxVector::construct((a.clone()), ()) );
+    object!(a, (CxxVector<i32, Alloc_int__std_integral_constant_bool__true___std_integral_constant_bool__false___std_integral_constant_bool__false__> ), |a| CxxVector::construct( a.clone() , ()) );
     CxxVector::push_back(
         (a.as_pointer()).bind_lvalue(),
         ((Rc::new(RefCell::new(1))).as_pointer()).bind_rvalue(),
     );
     next_id_2.with(|rc| *rc.borrow_mut() = 7);
-    object!(b, (CxxVector<i32, Alloc_int__std_integral_constant_bool__true___std_integral_constant_bool__false___std_integral_constant_bool__false__> ), |b| CxxVector::construct((b.clone()), ()) );
+    object!(b, (CxxVector<i32, Alloc_int__std_integral_constant_bool__true___std_integral_constant_bool__false___std_integral_constant_bool__false__> ), |b| CxxVector::construct( b.clone() , ()) );
     CxxVector::push_back(
         (b.as_pointer()).bind_lvalue(),
         ((Rc::new(RefCell::new(2))).as_pointer()).bind_rvalue(),
@@ -205,37 +205,37 @@ pub fn test_9() {
     )
     .as_pointer();
     assert!(
-        (((({ (*a.borrow()).element((0_usize)) }).read()) == 2)
-            && ((({ (*a.borrow()).element((1_usize)) }).read()) == 3))
+        ((({ (*a.borrow()).element(0_usize) }).read()) == 2)
+            && ((({ (*a.borrow()).element(1_usize) }).read()) == 3)
     );
     assert!(
-        (({
+        ({
             let __idx0 = (6) as usize;
             deallocations_1.with(|rc| rc.borrow()[__idx0])
-        }) == 1)
+        }) == 1
     );
     assert!(
-        (({
+        ({
             let __idx0 = (6) as usize;
             allocations_0.with(|rc| rc.borrow()[__idx0])
-        }) == 1)
+        }) == 1
     );
     assert!(
-        (({
+        ({
             let __idx0 = (7) as usize;
             allocations_0.with(|rc| rc.borrow()[__idx0])
-        }) == 3)
+        }) == 3
     );
 }
 pub fn test_10() {
     next_id_2.with(|rc| *rc.borrow_mut() = 8);
-    object!(a, (CxxVector<i32, Alloc_int__std_integral_constant_bool__false___std_integral_constant_bool__false___std_integral_constant_bool__false__> ), |a| CxxVector::construct((a.clone()), ()) );
+    object!(a, (CxxVector<i32, Alloc_int__std_integral_constant_bool__false___std_integral_constant_bool__false___std_integral_constant_bool__false__> ), |a| CxxVector::construct( a.clone() , ()) );
     CxxVector::push_back(
         (a.as_pointer()).bind_lvalue(),
         ((Rc::new(RefCell::new(1))).as_pointer()).bind_rvalue(),
     );
     next_id_2.with(|rc| *rc.borrow_mut() = 9);
-    object!(b, (CxxVector<i32, Alloc_int__std_integral_constant_bool__false___std_integral_constant_bool__false___std_integral_constant_bool__false__> ), |b| CxxVector::construct((b.clone()), ()) );
+    object!(b, (CxxVector<i32, Alloc_int__std_integral_constant_bool__false___std_integral_constant_bool__false___std_integral_constant_bool__false__> ), |b| CxxVector::construct( b.clone() , ()) );
     CxxVector::push_back(
         (b.as_pointer()).bind_lvalue(),
         ((Rc::new(RefCell::new(2))).as_pointer()).bind_rvalue(),
@@ -250,81 +250,81 @@ pub fn test_10() {
     )
     .as_pointer();
     assert!(
-        (((({ (*a.borrow()).element((0_usize)) }).read()) == 2)
-            && ((({ (*a.borrow()).element((1_usize)) }).read()) == 3))
+        ((({ (*a.borrow()).element(0_usize) }).read()) == 2)
+            && ((({ (*a.borrow()).element(1_usize) }).read()) == 3)
     );
     assert!(
-        (({
+        ({
             let __idx0 = (8) as usize;
             allocations_0.with(|rc| rc.borrow()[__idx0])
-        }) == 2)
+        }) == 2
     );
     assert!(
-        (({
+        ({
             let __idx0 = (8) as usize;
             deallocations_1.with(|rc| rc.borrow()[__idx0])
-        }) == 1)
+        }) == 1
     );
     assert!(
-        (({
+        ({
             let __idx0 = (9) as usize;
             allocations_0.with(|rc| rc.borrow()[__idx0])
-        }) == 2)
+        }) == 2
     );
 }
 pub fn test_11() {
     next_id_2.with(|rc| *rc.borrow_mut() = 10);
-    object!(a, (CxxVector<i32, Alloc_int__std_integral_constant_bool__false___std_integral_constant_bool__true___std_integral_constant_bool__false__> ), |a| CxxVector::construct((a.clone()), ()) );
+    object!(a, (CxxVector<i32, Alloc_int__std_integral_constant_bool__false___std_integral_constant_bool__true___std_integral_constant_bool__false__> ), |a| CxxVector::construct( a.clone() , ()) );
     CxxVector::push_back(
         (a.as_pointer()).bind_lvalue(),
         ((Rc::new(RefCell::new(1))).as_pointer()).bind_rvalue(),
     );
     next_id_2.with(|rc| *rc.borrow_mut() = 11);
-    object!(b, (CxxVector<i32, Alloc_int__std_integral_constant_bool__false___std_integral_constant_bool__true___std_integral_constant_bool__false__> ), |b| CxxVector::construct((b.clone()), ()) );
+    object!(b, (CxxVector<i32, Alloc_int__std_integral_constant_bool__false___std_integral_constant_bool__true___std_integral_constant_bool__false__> ), |b| CxxVector::construct( b.clone() , ()) );
     CxxVector::push_back(
         (b.as_pointer()).bind_lvalue(),
         ((Rc::new(RefCell::new(2))).as_pointer()).bind_rvalue(),
     );
-    let mut p: Ptr<i32> = ({ (*b.borrow()).data() });
+    let mut p: Ptr<i32> = { (*b.borrow()).data() };
     MoveAssignable::move_assign(
         (a.as_pointer()).bind_lvalue(),
         (b.as_pointer()).bind_rvalue(),
     )
     .as_pointer();
-    assert!(({ ({ (*a.borrow()).data() }) } == { (p).clone() }));
-    assert!(((({ (*a.borrow()).element((0_usize)) }).read()) == 2));
+    assert!({ { (*a.borrow()).data() } } == { (p).clone() });
+    assert!((({ (*a.borrow()).element(0_usize) }).read()) == 2);
     assert!(
-        (({
+        ({
             let __idx0 = (10) as usize;
             deallocations_1.with(|rc| rc.borrow()[__idx0])
-        }) == 1)
+        }) == 1
     );
     CxxVector::push_back(
         (a.as_pointer()).bind_lvalue(),
         ((Rc::new(RefCell::new(3))).as_pointer()).bind_rvalue(),
     );
     assert!(
-        (((({ (*a.borrow()).element((0_usize)) }).read()) == 2)
-            && ((({ (*a.borrow()).element((1_usize)) }).read()) == 3))
+        ((({ (*a.borrow()).element(0_usize) }).read()) == 2)
+            && ((({ (*a.borrow()).element(1_usize) }).read()) == 3)
     );
     assert!(
-        (({
+        ({
             let __idx0 = (10) as usize;
             allocations_0.with(|rc| rc.borrow()[__idx0])
-        }) == 1)
+        }) == 1
     );
     assert!(
-        (({
+        ({
             let __idx0 = (11) as usize;
             allocations_0.with(|rc| rc.borrow()[__idx0])
-        }) == 2)
+        }) == 2
     );
 }
 pub fn test_12() {
-    object!(mut v, (CxxVector<i32>), |v| CxxVector::construct(
-        (v),
+    object!(mut v, CxxVector<i32>, |v| CxxVector::construct(
+        v,
         (((Rc::new(RefCell::new(CxxInitializerList::new(
-            ((Rc::new(RefCell::new(Box::<[_]>::from([1, 2,])))).decay()),
+            (Rc::new(RefCell::new(Box::<[_]>::from([1, 2,])))).decay(),
             2
         ))))
         .as_pointer())
@@ -333,63 +333,58 @@ pub fn test_12() {
     {
         temporary!(__tmp_0: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
-            (((Indirection::indirection(
+            ((Indirection::indirection(
                 (temporary!(__tmp_0 = Rc::new(RefCell::new((v).begin())))).bind_lvalue_const()
             ))
             .const_cast()
             .read())
-                == 1)
+                == 1
         )
     };
     {
         temporary!(__tmp_2: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_1: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        assert!(
-            (Cpp17EqualityComparable::is_equal(
-                (temporary!(__tmp_1, {
-                    let __n: Value<isize> = Rc::new(RefCell::new((2_isize)));
-                    Addition::addition(
-                        (__tmp_1.as_pointer()),
-                        (temporary!(__tmp_2 = Rc::new(RefCell::new((v).begin()))))
-                            .bind_lvalue_const(),
-                        __n.as_pointer().bind_lvalue_const(),
-                    )
-                }))
-                .bind_lvalue_const(),
-                ((Rc::new(RefCell::new((v).end()))).as_pointer()).bind_lvalue_const()
-            ))
-        )
+        assert!(Cpp17EqualityComparable::is_equal(
+            (temporary!(__tmp_1, {
+                let __n: Value<isize> = Rc::new(RefCell::new(2_isize));
+                Addition::addition(
+                    __tmp_1.as_pointer(),
+                    (temporary!(__tmp_2 = Rc::new(RefCell::new((v).begin())))).bind_lvalue_const(),
+                    __n.as_pointer().bind_lvalue_const(),
+                )
+            }))
+            .bind_lvalue_const(),
+            ((Rc::new(RefCell::new((v).end()))).as_pointer()).bind_lvalue_const()
+        ))
     };
-    object!(mut empty, (CxxVector<i32>), |empty| CxxVector::construct(
-        (empty),
+    object!(mut empty, CxxVector<i32>, |empty| CxxVector::construct(
+        empty,
         ()
     ));
-    assert!(
-        (Cpp17EqualityComparable::is_equal(
-            ((Rc::new(RefCell::new((empty).begin()))).as_pointer()).bind_lvalue_const(),
-            ((Rc::new(RefCell::new((empty).end()))).as_pointer()).bind_lvalue_const()
-        ))
-    );
+    assert!(Cpp17EqualityComparable::is_equal(
+        ((Rc::new(RefCell::new((empty).begin()))).as_pointer()).bind_lvalue_const(),
+        ((Rc::new(RefCell::new((empty).end()))).as_pointer()).bind_lvalue_const()
+    ));
 }
 pub fn test_13() {
-    object!(mut v, (CxxVector<i32>), |v| CxxVector::construct(
-        (v),
+    object!(mut v, CxxVector<i32>, |v| CxxVector::construct(
+        v,
         (((Rc::new(RefCell::new(CxxInitializerList::new(
-            ((Rc::new(RefCell::new(Box::<[_]>::from([1, 2,])))).decay()),
+            (Rc::new(RefCell::new(Box::<[_]>::from([1, 2,])))).decay(),
             2
         ))))
         .as_pointer())
         .bind_parameter_object(),)
     ));
-    assert!(((v).max_size() >= (v).size()));
+    assert!((v).max_size() >= (v).size());
     {
         temporary!(__tmp_3: Value<CxxVector<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
-            ((v).max_size()
-                == (*temporary!(__tmp_3, CxxVector::construct((__tmp_3.as_pointer()), ()))
+            (v).max_size()
+                == (*temporary!(__tmp_3, CxxVector::construct(__tmp_3.as_pointer(), ()))
                     .upgrade()
                     .deref())
-                .max_size())
+                .max_size()
         )
     };
 }
@@ -398,50 +393,66 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    ({ test_6() });
-    ({ test_7() });
-    ({ test_8() });
-    ({ test_9() });
-    ({ test_10() });
-    ({ test_11() });
-    ({ test_12() });
-    ({ test_13() });
+    {
+        test_6()
+    };
+    {
+        test_7()
+    };
+    {
+        test_8()
+    };
+    {
+        test_9()
+    };
+    {
+        test_10()
+    };
+    {
+        test_11()
+    };
+    {
+        test_12()
+    };
+    {
+        test_13()
+    };
     return 0;
 }
-impl Cpp17EqualityComparable<Self , LvalueRef<Const<Self >>, LvalueRef<Const<Self >>> for Alloc_int__std_integral_constant_bool__true___std_integral_constant_bool__false___std_integral_constant_bool__false__ { type EqualResult = bool ; fn equal ( __return: Ptr< bool > , a: LvalueRef<Const<Self >>, b: LvalueRef<Const<Self >>, ) { let a = a.const_cast(); let b = b.const_cast(); __return .write ( ( { operator_eq_3 ( LvalueRef ::bind ( (a ).clone() ) , LvalueRef ::bind ( (b ).clone() ) , ) } ) ) ;
+impl Cpp17EqualityComparable<Self , LvalueRef<Const<Self >>, LvalueRef<Const<Self >>> for Alloc_int__std_integral_constant_bool__true___std_integral_constant_bool__false___std_integral_constant_bool__false__ { type EqualResult = bool ; fn equal ( __return: Ptr< bool > , a: LvalueRef<Const<Self >>, b: LvalueRef<Const<Self >>, ) { let a = a.const_cast(); let b = b.const_cast(); __return .write (   { operator_eq_3 ( LvalueRef ::bind ( (a ).clone() ) , LvalueRef ::bind ( (b ).clone() ) , ) }   ) ;
 } }
-impl Cpp17EqualityComparable<Self , LvalueRef<Const<Self >>, LvalueRef<Const<Self >>> for Alloc_int__std_integral_constant_bool__false___std_integral_constant_bool__false___std_integral_constant_bool__false__ { type EqualResult = bool ; fn equal ( __return: Ptr< bool > , a: LvalueRef<Const<Self >>, b: LvalueRef<Const<Self >>, ) { let a = a.const_cast(); let b = b.const_cast(); __return .write ( ( { operator_eq_4 ( LvalueRef ::bind ( (a ).clone() ) , LvalueRef ::bind ( (b ).clone() ) , ) } ) ) ;
+impl Cpp17EqualityComparable<Self , LvalueRef<Const<Self >>, LvalueRef<Const<Self >>> for Alloc_int__std_integral_constant_bool__false___std_integral_constant_bool__false___std_integral_constant_bool__false__ { type EqualResult = bool ; fn equal ( __return: Ptr< bool > , a: LvalueRef<Const<Self >>, b: LvalueRef<Const<Self >>, ) { let a = a.const_cast(); let b = b.const_cast(); __return .write (   { operator_eq_4 ( LvalueRef ::bind ( (a ).clone() ) , LvalueRef ::bind ( (b ).clone() ) , ) }   ) ;
 } }
-impl Cpp17EqualityComparable<Self , LvalueRef<Const<Self >>, LvalueRef<Const<Self >>> for Alloc_int__std_integral_constant_bool__false___std_integral_constant_bool__true___std_integral_constant_bool__false__ { type EqualResult = bool ; fn equal ( __return: Ptr< bool > , a: LvalueRef<Const<Self >>, b: LvalueRef<Const<Self >>, ) { let a = a.const_cast(); let b = b.const_cast(); __return .write ( ( { operator_eq_5 ( LvalueRef ::bind ( (a ).clone() ) , LvalueRef ::bind ( (b ).clone() ) , ) } ) ) ;
+impl Cpp17EqualityComparable<Self , LvalueRef<Const<Self >>, LvalueRef<Const<Self >>> for Alloc_int__std_integral_constant_bool__false___std_integral_constant_bool__true___std_integral_constant_bool__false__ { type EqualResult = bool ; fn equal ( __return: Ptr< bool > , a: LvalueRef<Const<Self >>, b: LvalueRef<Const<Self >>, ) { let a = a.const_cast(); let b = b.const_cast(); __return .write (   { operator_eq_5 ( LvalueRef ::bind ( (a ).clone() ) , LvalueRef ::bind ( (b ).clone() ) , ) }   ) ;
 } }
 impl Cpp17AllocatorDestroy<i32 > for Alloc_int__std_integral_constant_bool__false___std_integral_constant_bool__false___std_integral_constant_bool__false__ { }
-impl Cpp17Allocator for Alloc_int__std_integral_constant_bool__false___std_integral_constant_bool__false___std_integral_constant_bool__false__ { type ValueType = i32 ; type DifferenceType = isize ; type SizeType = usize ; type PropagateOnContainerCopyAssignment = FalseType ; type PropagateOnContainerMoveAssignment = FalseType ; type PropagateOnContainerSwap = FalseType ; type IsAlwaysEqual = FalseType ; fn allocate ( a: LvalueRef<Self >, n: usize , ) -> Ptr< i32 > { let a = a.as_pointer(); ( { Self::allocate ( LvalueRef::bind((a ).clone()) , n , ) } ) } fn deallocate ( a: LvalueRef<Self >, p: Ptr< i32 > , n: usize , ) { let a = a.as_pointer(); & ( ( { Self::deallocate ( LvalueRef::bind((a ).clone()) , (p ).clone() , n , ) } ) ) ;
+impl Cpp17Allocator for Alloc_int__std_integral_constant_bool__false___std_integral_constant_bool__false___std_integral_constant_bool__false__ { type ValueType = i32 ; type DifferenceType = isize ; type SizeType = usize ; type PropagateOnContainerCopyAssignment = FalseType ; type PropagateOnContainerMoveAssignment = FalseType ; type PropagateOnContainerSwap = FalseType ; type IsAlwaysEqual = FalseType ; fn allocate ( a: LvalueRef<Self >, n: usize , ) -> Ptr< i32 > { let a = a.as_pointer();   { Self::allocate ( LvalueRef::bind((a ).clone()) , n , ) }   } fn deallocate ( a: LvalueRef<Self >, p: Ptr< i32 > , n: usize , ) { let a = a.as_pointer(); & (   { Self::deallocate ( LvalueRef::bind((a ).clone()) , (p ).clone() , n , ) }   ) ;
 } }
 impl Constructor<()> for Alloc_int__std_integral_constant_bool__false___std_integral_constant_bool__false___std_integral_constant_bool__false__ { fn construct ( __return: Ptr< Self > , __args: () ) { let () = __args; __return .write ( <Self >::default() ) ;
 } }
-impl Cpp17AllocatorConstruct<i32 , (RvalueRef<i32 >,)> for Alloc_int__std_integral_constant_bool__false___std_integral_constant_bool__false___std_integral_constant_bool__false__ { fn construct_at ( __return: Ptr< i32 > , a: LvalueRef<Self >, __args: (RvalueRef<i32 >,) ) { let (args,) = __args; let a = a.as_pointer(); let args = args.as_pointer(); __return .write ( (args.read()) ) ;
+impl Cpp17AllocatorConstruct<i32 , (RvalueRef<i32 >,)> for Alloc_int__std_integral_constant_bool__false___std_integral_constant_bool__false___std_integral_constant_bool__false__ { fn construct_at ( __return: Ptr< i32 > , a: LvalueRef<Self >, __args: (RvalueRef<i32 >,) ) { let (args,) = __args; let a = a.as_pointer(); let args = args.as_pointer(); __return .write (  args.read()  ) ;
 } }
-impl Cpp17AllocatorConstruct<i32 , (LvalueRef<Const<i32 >>,)> for Alloc_int__std_integral_constant_bool__false___std_integral_constant_bool__false___std_integral_constant_bool__false__ { fn construct_at ( __return: Ptr< i32 > , a: LvalueRef<Self >, __args: (LvalueRef<Const<i32 >>,) ) { let (args,) = __args; let a = a.as_pointer(); let args = args.const_cast(); __return .write ( (args.read()) ) ;
+impl Cpp17AllocatorConstruct<i32 , (LvalueRef<Const<i32 >>,)> for Alloc_int__std_integral_constant_bool__false___std_integral_constant_bool__false___std_integral_constant_bool__false__ { fn construct_at ( __return: Ptr< i32 > , a: LvalueRef<Self >, __args: (LvalueRef<Const<i32 >>,) ) { let (args,) = __args; let a = a.as_pointer(); let args = args.const_cast(); __return .write (  args.read()  ) ;
 } }
 impl Constructor<(LvalueRef<Const<Self >>,)> for Alloc_int__std_integral_constant_bool__false___std_integral_constant_bool__false___std_integral_constant_bool__false__ { fn construct ( __return: Ptr< Self > , __args: (LvalueRef<Const<Self >>,) ) { let (args,) = __args; let args = args.const_cast(); __return .write ( args.read() ) ;
 } }
 impl Constructor<(RvalueRef<Self >,)> for Alloc_int__std_integral_constant_bool__false___std_integral_constant_bool__false___std_integral_constant_bool__false__ { fn construct ( __return: Ptr< Self > , __args: (RvalueRef<Self >,) ) { let (args,) = __args; let args = args.as_pointer(); __return .write ( args.read() ) ;
 } }
 impl Cpp17AllocatorDestroy<i32 > for Alloc_int__std_integral_constant_bool__true___std_integral_constant_bool__false___std_integral_constant_bool__false__ { }
-impl Cpp17Allocator for Alloc_int__std_integral_constant_bool__true___std_integral_constant_bool__false___std_integral_constant_bool__false__ { type ValueType = i32 ; type DifferenceType = isize ; type SizeType = usize ; type PropagateOnContainerCopyAssignment = TrueType ; type PropagateOnContainerMoveAssignment = FalseType ; type PropagateOnContainerSwap = FalseType ; type IsAlwaysEqual = FalseType ; fn allocate ( a: LvalueRef<Self >, n: usize , ) -> Ptr< i32 > { let a = a.as_pointer(); ( { Self::allocate ( LvalueRef::bind((a ).clone()) , n , ) } ) } fn deallocate ( a: LvalueRef<Self >, p: Ptr< i32 > , n: usize , ) { let a = a.as_pointer(); & ( ( { Self::deallocate ( LvalueRef::bind((a ).clone()) , (p ).clone() , n , ) } ) ) ;
+impl Cpp17Allocator for Alloc_int__std_integral_constant_bool__true___std_integral_constant_bool__false___std_integral_constant_bool__false__ { type ValueType = i32 ; type DifferenceType = isize ; type SizeType = usize ; type PropagateOnContainerCopyAssignment = TrueType ; type PropagateOnContainerMoveAssignment = FalseType ; type PropagateOnContainerSwap = FalseType ; type IsAlwaysEqual = FalseType ; fn allocate ( a: LvalueRef<Self >, n: usize , ) -> Ptr< i32 > { let a = a.as_pointer();   { Self::allocate ( LvalueRef::bind((a ).clone()) , n , ) }   } fn deallocate ( a: LvalueRef<Self >, p: Ptr< i32 > , n: usize , ) { let a = a.as_pointer(); & (   { Self::deallocate ( LvalueRef::bind((a ).clone()) , (p ).clone() , n , ) }   ) ;
 } }
 impl Constructor<()> for Alloc_int__std_integral_constant_bool__true___std_integral_constant_bool__false___std_integral_constant_bool__false__ { fn construct ( __return: Ptr< Self > , __args: () ) { let () = __args; __return .write ( <Self >::default() ) ;
 } }
-impl Cpp17AllocatorConstruct<i32 , (RvalueRef<i32 >,)> for Alloc_int__std_integral_constant_bool__true___std_integral_constant_bool__false___std_integral_constant_bool__false__ { fn construct_at ( __return: Ptr< i32 > , a: LvalueRef<Self >, __args: (RvalueRef<i32 >,) ) { let (args,) = __args; let a = a.as_pointer(); let args = args.as_pointer(); __return .write ( (args.read()) ) ;
+impl Cpp17AllocatorConstruct<i32 , (RvalueRef<i32 >,)> for Alloc_int__std_integral_constant_bool__true___std_integral_constant_bool__false___std_integral_constant_bool__false__ { fn construct_at ( __return: Ptr< i32 > , a: LvalueRef<Self >, __args: (RvalueRef<i32 >,) ) { let (args,) = __args; let a = a.as_pointer(); let args = args.as_pointer(); __return .write (  args.read()  ) ;
 } }
-impl Cpp17AllocatorConstruct<i32 , (LvalueRef<Const<i32 >>,)> for Alloc_int__std_integral_constant_bool__true___std_integral_constant_bool__false___std_integral_constant_bool__false__ { fn construct_at ( __return: Ptr< i32 > , a: LvalueRef<Self >, __args: (LvalueRef<Const<i32 >>,) ) { let (args,) = __args; let a = a.as_pointer(); let args = args.const_cast(); __return .write ( (args.read()) ) ;
+impl Cpp17AllocatorConstruct<i32 , (LvalueRef<Const<i32 >>,)> for Alloc_int__std_integral_constant_bool__true___std_integral_constant_bool__false___std_integral_constant_bool__false__ { fn construct_at ( __return: Ptr< i32 > , a: LvalueRef<Self >, __args: (LvalueRef<Const<i32 >>,) ) { let (args,) = __args; let a = a.as_pointer(); let args = args.const_cast(); __return .write (  args.read()  ) ;
 } }
 impl Cpp17AllocatorDestroy<i32 > for Alloc_int__std_integral_constant_bool__false___std_integral_constant_bool__true___std_integral_constant_bool__false__ { }
-impl Cpp17Allocator for Alloc_int__std_integral_constant_bool__false___std_integral_constant_bool__true___std_integral_constant_bool__false__ { type ValueType = i32 ; type DifferenceType = isize ; type SizeType = usize ; type PropagateOnContainerCopyAssignment = FalseType ; type PropagateOnContainerMoveAssignment = TrueType ; type PropagateOnContainerSwap = FalseType ; type IsAlwaysEqual = FalseType ; fn allocate ( a: LvalueRef<Self >, n: usize , ) -> Ptr< i32 > { let a = a.as_pointer(); ( { Self::allocate ( LvalueRef::bind((a ).clone()) , n , ) } ) } fn deallocate ( a: LvalueRef<Self >, p: Ptr< i32 > , n: usize , ) { let a = a.as_pointer(); & ( ( { Self::deallocate ( LvalueRef::bind((a ).clone()) , (p ).clone() , n , ) } ) ) ;
+impl Cpp17Allocator for Alloc_int__std_integral_constant_bool__false___std_integral_constant_bool__true___std_integral_constant_bool__false__ { type ValueType = i32 ; type DifferenceType = isize ; type SizeType = usize ; type PropagateOnContainerCopyAssignment = FalseType ; type PropagateOnContainerMoveAssignment = TrueType ; type PropagateOnContainerSwap = FalseType ; type IsAlwaysEqual = FalseType ; fn allocate ( a: LvalueRef<Self >, n: usize , ) -> Ptr< i32 > { let a = a.as_pointer();   { Self::allocate ( LvalueRef::bind((a ).clone()) , n , ) }   } fn deallocate ( a: LvalueRef<Self >, p: Ptr< i32 > , n: usize , ) { let a = a.as_pointer(); & (   { Self::deallocate ( LvalueRef::bind((a ).clone()) , (p ).clone() , n , ) }   ) ;
 } }
 impl Constructor<()> for Alloc_int__std_integral_constant_bool__false___std_integral_constant_bool__true___std_integral_constant_bool__false__ { fn construct ( __return: Ptr< Self > , __args: () ) { let () = __args; __return .write ( <Self >::default() ) ;
 } }
-impl Cpp17AllocatorConstruct<i32 , (RvalueRef<i32 >,)> for Alloc_int__std_integral_constant_bool__false___std_integral_constant_bool__true___std_integral_constant_bool__false__ { fn construct_at ( __return: Ptr< i32 > , a: LvalueRef<Self >, __args: (RvalueRef<i32 >,) ) { let (args,) = __args; let a = a.as_pointer(); let args = args.as_pointer(); __return .write ( (args.read()) ) ;
+impl Cpp17AllocatorConstruct<i32 , (RvalueRef<i32 >,)> for Alloc_int__std_integral_constant_bool__false___std_integral_constant_bool__true___std_integral_constant_bool__false__ { fn construct_at ( __return: Ptr< i32 > , a: LvalueRef<Self >, __args: (RvalueRef<i32 >,) ) { let (args,) = __args; let a = a.as_pointer(); let args = args.as_pointer(); __return .write (  args.read()  ) ;
 } }
 impl Constructor<(LvalueRef<Const<Self >>,)> for Alloc_int__std_integral_constant_bool__true___std_integral_constant_bool__false___std_integral_constant_bool__false__ { fn construct ( __return: Ptr< Self > , __args: (LvalueRef<Const<Self >>,) ) { let (args,) = __args; let args = args.const_cast(); __return .write ( args.read() ) ;
 } }

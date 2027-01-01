@@ -21,7 +21,7 @@ pub struct Counter {
 }
 impl Destructible for Counter {
     unsafe fn destroy(this: LvalueRef<Self>) {
-        let this = (this.as_ptr() as *mut Counter);
+        let this = this.as_ptr() as *mut Counter;
         (*std::cell::LazyCell::force_mut(&mut *&raw mut dtors_0)) += 1;
     }
 }
@@ -36,7 +36,7 @@ pub struct Reader {
 }
 impl Destructible for Reader {
     unsafe fn destroy(this: LvalueRef<Self>) {
-        let this = (this.as_ptr() as *mut Reader);
+        let this = this.as_ptr() as *mut Reader;
         (*std::cell::LazyCell::force_mut(&mut *&raw mut sum_1)) += (*this).x;
     }
 }
@@ -134,10 +134,10 @@ unsafe fn main_0() -> i32 {
             ::std::mem::drop(Box::from_raw(::std::slice::from_raw_parts_mut(__p, __n)))
         }
     };
-    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut dtors_0)) == (0)));
-    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut sum_1)) == (0)));
-    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut calls_2)) == (2)));
-    let mut live_c: *mut Counter = (Box::leak(Box::new(Counter { x: 1 })) as *mut Counter);
+    assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut dtors_0)) == (0));
+    assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut sum_1)) == (0));
+    assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut calls_2)) == (2));
+    let mut live_c: *mut Counter = Box::leak(Box::new(Counter { x: 1 })) as *mut Counter;
     {
         let __p = live_c;
         if !__p.is_null() {
@@ -145,7 +145,7 @@ unsafe fn main_0() -> i32 {
             ::std::mem::drop(Box::from_raw(__p))
         }
     };
-    let mut live_r: *mut Reader = (Box::leak(Box::new(Reader { x: 10 })) as *mut Reader);
+    let mut live_r: *mut Reader = Box::leak(Box::new(Reader { x: 10 })) as *mut Reader;
     {
         let __p = live_r;
         if !__p.is_null() {
@@ -153,9 +153,9 @@ unsafe fn main_0() -> i32 {
             ::std::mem::drop(Box::from_raw(__p))
         }
     };
-    let mut live_w: *mut Wrapper = (Box::leak(Box::new(Wrapper {
+    let mut live_w: *mut Wrapper = Box::leak(Box::new(Wrapper {
         inner: Reader { x: 7 },
-    })) as *mut Wrapper);
+    })) as *mut Wrapper;
     {
         let __p = live_w;
         if !__p.is_null() {
@@ -163,13 +163,13 @@ unsafe fn main_0() -> i32 {
             ::std::mem::drop(Box::from_raw(__p))
         }
     };
-    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut dtors_0)) == (1)));
-    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut sum_1)) == (17)));
+    assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut dtors_0)) == (1));
+    assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut sum_1)) == (17));
     libc::printf(
         c"dtors=%d sum=%d calls=%d\n".as_ptr() as *const libc::c_char,
-        (*std::cell::LazyCell::force_mut(&mut *&raw mut dtors_0)),
-        (*std::cell::LazyCell::force_mut(&mut *&raw mut sum_1)),
-        (*std::cell::LazyCell::force_mut(&mut *&raw mut calls_2)),
+        *std::cell::LazyCell::force_mut(&mut *&raw mut dtors_0),
+        *std::cell::LazyCell::force_mut(&mut *&raw mut sum_1),
+        *std::cell::LazyCell::force_mut(&mut *&raw mut calls_2),
     );
     return 0;
 }

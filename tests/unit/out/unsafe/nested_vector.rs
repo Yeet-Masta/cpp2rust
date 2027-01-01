@@ -19,16 +19,16 @@ pub struct Node {
 }
 impl Node {
     pub unsafe fn constructor_3(this: *mut Self, _a0: RvalueRef<Node>) {
-        let _a0 = (_a0.as_ptr() as *mut Node);
+        let _a0 = _a0.as_ptr() as *mut Node;
         (&raw mut (*this).value).write((*_a0).value);
         Constructor::construct(
-            (&raw mut (*this).children),
+            &raw mut (*this).children,
             ((&mut (*_a0).children).bind_rvalue(),),
         );
     }
     pub unsafe fn constructor_1(this: *mut Self) {
         (&raw mut (*this).value).write(0);
-        Constructor::construct((&raw mut (*this).children), ());
+        Constructor::construct(&raw mut (*this).children, ());
     }
 }
 #[repr(C)]
@@ -42,18 +42,15 @@ pub struct Even {
 }
 impl Even {
     pub unsafe fn constructor_2(this: *mut Self, _a0: LvalueRef<Const<Even>>) {
-        let _a0 = (_a0.as_ptr() as *const Even);
-        Constructor::construct(
-            (&raw mut (*this).next),
-            ((&(*_a0).next).bind_lvalue_const(),),
-        );
+        let _a0 = _a0.as_ptr() as *const Even;
+        Constructor::construct(&raw mut (*this).next, ((&(*_a0).next).bind_lvalue_const(),));
     }
     pub unsafe fn constructor_3(this: *mut Self, _a0: RvalueRef<Even>) {
-        let _a0 = (_a0.as_ptr() as *mut Even);
-        Constructor::construct((&raw mut (*this).next), ((&mut (*_a0).next).bind_rvalue(),));
+        let _a0 = _a0.as_ptr() as *mut Even;
+        Constructor::construct(&raw mut (*this).next, ((&mut (*_a0).next).bind_rvalue(),));
     }
     pub unsafe fn constructor_1(this: *mut Self) {
-        Constructor::construct((&raw mut (*this).next), ());
+        Constructor::construct(&raw mut (*this).next, ());
     }
 }
 #[repr(C)]
@@ -68,16 +65,16 @@ pub struct Odd {
 impl Odd {
     pub unsafe fn constructor_1(this: *mut Self) {
         (&raw mut (*this).copies).write(0);
-        Constructor::construct((&raw mut (*this).next), ());
+        Constructor::construct(&raw mut (*this).next, ());
     }
     pub unsafe fn constructor_2(this: *mut Self, o: LvalueRef<Const<Odd>>) {
-        let o = (o.as_ptr() as *const Odd);
-        (&raw mut (*this).copies).write((((*o).copies) + (1)));
-        Constructor::construct((&raw mut (*this).next), ((&(*o).next).bind_lvalue_const(),));
+        let o = o.as_ptr() as *const Odd;
+        (&raw mut (*this).copies).write(((*o).copies) + (1));
+        Constructor::construct(&raw mut (*this).next, ((&(*o).next).bind_lvalue_const(),));
     }
 }
 pub unsafe fn sum_0(node: LvalueRef<Const<Node>>) -> i32 {
-    let node = (node.as_ptr() as *const Node);
+    let node = node.as_ptr() as *const Node;
     let mut result: i32 = (*node).value;
     {
         let mut __begin1: RandomAccessIterator<Node> = ((*node).children).begin();
@@ -104,7 +101,7 @@ pub unsafe fn recursive_types_1() {
             (temporary!(__tmp_0, Node::constructor_1(&raw mut __tmp_0))).bind_rvalue(),
         )
     };
-    (*(child.children).element((0_usize))).value = 5;
+    (*(child.children).element(0_usize)).value = 5;
     object!(root, Node::constructor_1());
     CxxVector::push_back(
         (&mut root.children).bind_lvalue(),
@@ -116,9 +113,9 @@ pub unsafe fn recursive_types_1() {
     );
     let mut copy: Node = root.clone();
     let _dtor_copy = DestroyGuard::new(&raw mut copy);
-    (*((*(copy.children).element((1_usize))).children).element((0_usize))).value = 10;
+    (*((*(copy.children).element(1_usize)).children).element(0_usize)).value = 10;
     assert!(
-        (((sum_0(LvalueRef::bind(&root),)) == (14)) && ((sum_0(LvalueRef::bind(&copy),)) == (19)))
+        ((sum_0(LvalueRef::bind(&root),)) == (14)) && ((sum_0(LvalueRef::bind(&copy),)) == (19))
     );
     object!(even, Even::constructor_1());
     {
@@ -128,11 +125,11 @@ pub unsafe fn recursive_types_1() {
             (temporary!(__tmp_1, Odd::constructor_1(&raw mut __tmp_1))).bind_rvalue(),
         )
     };
-    assert!((((*(even.next).element((0_usize))).copies) == (1)));
+    assert!(((*(even.next).element(0_usize)).copies) == (1));
     object!(other, Even::constructor_2(LvalueRef::bind(&even)));
     assert!(
-        ((((*(other.next).element((0_usize))).copies) == (2))
-            && (((*(even.next).element((0_usize))).copies) == (1)))
+        (((*(other.next).element(0_usize)).copies) == (2))
+            && (((*(even.next).element(0_usize)).copies) == (1))
     );
 }
 pub fn main() {
@@ -142,62 +139,58 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    object!(
+    object!(v1, CxxVector<CxxVector<i32>>, |v1| Constructor::construct(
         v1,
-        (CxxVector<CxxVector<i32>>),
-        |v1| Constructor::construct((v1), ())
-    );
-    object!(v2, (CxxVector<i32>), |v2| Constructor::construct(
-        (v2),
-        (
-            (&mut (CxxInitializerList::new((&mut ([1,]) as *const i32), 1)))
-                .bind_parameter_object(),
-        )
+        ()
+    ));
+    object!(v2, CxxVector<i32>, |v2| Constructor::construct(
+        v2,
+        ((&mut (CxxInitializerList::new(&mut ([1,]) as *const i32, 1))).bind_parameter_object(),)
     ));
     CxxVector::push_back((&mut v1).bind_lvalue(), (&mut v2).bind_lvalue_const());
-    assert!(((*(*(v1).back()).at((0_usize))) == (1)));
+    assert!((*(*(v1).back()).at(0_usize)) == (1));
     recursive_types_1();
     return 0;
 }
 impl Constructor<(LvalueRef<Const<Self>>,)> for Node {
     unsafe fn construct(__return: *mut Self, __args: (LvalueRef<Const<Self>>,)) {
         let (args,) = __args;
-        let args = (args.as_ptr() as *const Self);
+        let args = args.as_ptr() as *const Self;
         __return.write((*args).clone());
     }
 }
 impl Constructor<(LvalueRef<Const<Self>>,)> for Odd {
     unsafe fn construct(__return: *mut Self, __args: (LvalueRef<Const<Self>>,)) {
         let (args,) = __args;
-        let args = (args.as_ptr() as *const Self);
+        let args = args.as_ptr() as *const Self;
         Odd::constructor_2(__return, LvalueRef::bind(args));
     }
 }
 impl Constructor<(LvalueRef<Const<Self>>,)> for Even {
     unsafe fn construct(__return: *mut Self, __args: (LvalueRef<Const<Self>>,)) {
         let (args,) = __args;
-        let args = (args.as_ptr() as *const Self);
+        let args = args.as_ptr() as *const Self;
         Even::constructor_2(__return, LvalueRef::bind(args));
     }
 }
 impl Constructor<(RvalueRef<Self>,)> for Node {
     unsafe fn construct(__return: *mut Self, __args: (RvalueRef<Self>,)) {
         let (args,) = __args;
-        let args = (args.as_ptr() as *mut Self);
+        let args = args.as_ptr() as *mut Self;
         Node::constructor_3(__return, RvalueRef::bind(args));
     }
 }
 impl Constructor<(RvalueRef<Self>,)> for Odd {
     unsafe fn construct(__return: *mut Self, __args: (RvalueRef<Self>,)) {
         let (args,) = __args;
-        let args = (args.as_ptr() as *mut Self);
+        let args = args.as_ptr() as *mut Self;
         Odd::constructor_2(__return, LvalueRef::bind(args));
     }
 }
 impl Constructor<(RvalueRef<Self>,)> for Even {
     unsafe fn construct(__return: *mut Self, __args: (RvalueRef<Self>,)) {
         let (args,) = __args;
-        let args = (args.as_ptr() as *mut Self);
+        let args = args.as_ptr() as *mut Self;
         Even::constructor_3(__return, RvalueRef::bind(args));
     }
 }

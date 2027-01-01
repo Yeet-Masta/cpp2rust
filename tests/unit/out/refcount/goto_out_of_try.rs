@@ -38,19 +38,19 @@ pub fn f_0(mut x: i32) -> i32 {
         '__entry: {
             {
                 let mut i: i32 = 0;
-                'loop_: while (i < 3) {
+                'loop_: while i < 3 {
                     'for_body: {
                         goto_block!({
                             '__entry: {
                                 match ::libcc2rs::catch::<()>(&["i"], || {
                                     object!(t, T::constructor_1(i));
-                                    if (i == x) {
+                                    if i == x {
                                         return ::libcc2rs::Flow::Goto(0);
                                     }
-                                    if (x == 7) {
+                                    if x == 7 {
                                         return ::libcc2rs::Flow::Goto(1);
                                     }
-                                    if (x == 8) {
+                                    if x == 8 {
                                         ::libcc2rs::throw(
                                             Ptr::alloc(1),
                                             "int",
@@ -68,7 +68,7 @@ pub fn f_0(mut x: i32) -> i32 {
                                     }
                                     Err(__caught) => {
                                         if let Some(__thrown) = __caught.get::<Ptr<i32>>("i") {
-                                            if (i != 0) {
+                                            if i != 0 {
                                                 goto!('out);
                                             }
                                         } else {
@@ -103,7 +103,7 @@ pub fn g_1(mut n: i32) -> i32 {
         }
         'again: {
             {
-                object!(a, T::constructor_1({ (*k.borrow()) }));
+                object!(a, T::constructor_1({ *k.borrow() }));
                 let s: Value<Vec<i8>> = Rc::new(RefCell::new({
                     let mut __bytes = (Ptr::<i8>::from_string_literal(b"x")).to_c_bytes();
                     __bytes.push(0);
@@ -114,12 +114,12 @@ pub fn g_1(mut n: i32) -> i32 {
                     let __s = (Ptr::<i8>::from_string_literal(b"y")).to_c_bytes();
                     (*s.borrow_mut()).append_chars(&__s);
                 };
-                if ((*(*k.borrow_mut()).prefix_inc()) < n) {
+                if (*(*k.borrow_mut()).prefix_inc()) < n {
                     goto!('again);
                 }
-                printf!(b"%s ", (s.decay()));
+                printf!(b"%s ", s.decay());
             }
-            return (*k.borrow());
+            return *k.borrow();
         }
     });
     panic!("ub: non-void function does not return a value")
@@ -137,7 +137,7 @@ pub fn h_2(mut n: i32) -> i32 {
         'again: {
             *a.borrow_mut() = {
                 let __v: Value<T> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                T::constructor_1(__v.as_pointer(), { (*k.borrow()) });
+                T::constructor_1(__v.as_pointer(), { *k.borrow() });
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             };
             _dtor_a = Some(DestroyGuard::new(&a));
@@ -151,15 +151,15 @@ pub fn h_2(mut n: i32) -> i32 {
                 let __s = (Ptr::<i8>::from_string_literal(b"y")).to_c_bytes();
                 (*s.borrow_mut()).append_chars(&__s);
             };
-            if ((*(*k.borrow_mut()).prefix_inc()) < n) {
+            if (*(*k.borrow_mut()).prefix_inc()) < n {
                 {
                     _dtor_s = None;
                     _dtor_a = None;
                     goto!('again);
                 };
             }
-            printf!(b"%s ", (s.decay()));
-            return (*k.borrow());
+            printf!(b"%s ", s.decay());
+            return *k.borrow();
         }
     });
     panic!("ub: non-void function does not return a value")
@@ -171,10 +171,10 @@ pub fn two_3(mut n: i32) -> i32 {
                 goto_block!({
                     '__entry: {
                         match ::libcc2rs::catch::<()>(&["i"], || {
-                            if (n == 1) {
+                            if n == 1 {
                                 return ::libcc2rs::Flow::Goto(0);
                             }
-                            if (n == 2) {
+                            if n == 2 {
                                 return ::libcc2rs::Flow::Goto(1);
                             };
                             ::libcc2rs::Flow::Next
@@ -222,15 +222,10 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    printf!(b"%d %d %d\n", ({ f_0(1,) }), ({ f_0(7,) }), ({ f_0(8,) }));
-    printf!(b"%d\n", ({ g_1(3,) }));
-    printf!(b"%d\n", ({ h_2(3,) }));
-    printf!(
-        b"%d %d %d\n",
-        ({ two_3(0,) }),
-        ({ two_3(1,) }),
-        ({ two_3(2,) })
-    );
+    printf!(b"%d %d %d\n", { f_0(1,) }, { f_0(7,) }, { f_0(8,) });
+    printf!(b"%d\n", { g_1(3,) });
+    printf!(b"%d\n", { h_2(3,) });
+    printf!(b"%d %d %d\n", { two_3(0,) }, { two_3(1,) }, { two_3(2,) });
     0
 }
 pub fn __cpp2rust_init_globals() {}

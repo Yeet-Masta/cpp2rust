@@ -12,42 +12,42 @@ pub fn test_s6_addr_access_0() {
         1_u8,
     ])));
     let addr: Value<libcc2rs::In6Addr> = Rc::new(RefCell::new(Default::default()));
-    let mut ap: Ptr<libcc2rs::In6Addr> = (addr.as_pointer());
+    let mut ap: Ptr<libcc2rs::In6Addr> = addr.as_pointer();
     {
-        let mut __tmp_0 = { (In6Addr::s6_addr((addr.as_pointer()))).to_any() };
-        (__tmp_0).memcpy(&((loopback.decay()).to_any()), (16_usize));
-        ((__tmp_0).clone())
+        let mut __tmp_0 = { (In6Addr::s6_addr(addr.as_pointer())).to_any() };
+        (__tmp_0).memcpy(&((loopback.decay()).to_any()), 16_usize);
+        (__tmp_0).clone()
     };
     assert!(
-        (((In6Addr::s6_addr(((ap).clone()))).to_any())
-            .memcmp(&((loopback.decay()).to_any()), (16_usize))
-            == 0)
+        ((In6Addr::s6_addr((ap).clone())).to_any())
+            .memcmp(&((loopback.decay()).to_any()), 16_usize)
+            == 0
     );
-    elem!(In6Addr::s6_addr((addr.as_pointer())), 0).write(32_u8);
-    elem!(In6Addr::s6_addr(((ap).clone())), 1).write(1_u8);
+    elem!(In6Addr::s6_addr(addr.as_pointer()), 0).write(32_u8);
+    elem!(In6Addr::s6_addr((ap).clone()), 1).write(1_u8);
     assert!(
-        ((((elem!(In6Addr::s6_addr((addr.as_pointer())), 0).read()) as i32) == 32)
-            && (((elem!(In6Addr::s6_addr(((ap).clone())), 1).read()) as i32) == 1))
+        (((elem!(In6Addr::s6_addr(addr.as_pointer()), 0).read()) as i32) == 32)
+            && (((elem!(In6Addr::s6_addr((ap).clone()), 1).read()) as i32) == 1)
     );
-    elem!(In6Addr::s6_addr((addr.as_pointer())), 15)
-        .write({ (((elem!(In6Addr::s6_addr((addr.as_pointer())), 15).read()) as i32) + 4) as u8 });
-    elem!(In6Addr::s6_addr(((ap).clone())), 15).with_mut(|__v| __v.postfix_inc());
-    assert!((((elem!(In6Addr::s6_addr((addr.as_pointer())), 15).read()) as i32) == 6));
-    let mut bytes: Ptr<u8> = In6Addr::s6_addr((addr.as_pointer()));
+    elem!(In6Addr::s6_addr(addr.as_pointer()), 15)
+        .write({ (((elem!(In6Addr::s6_addr(addr.as_pointer()), 15).read()) as i32) + 4) as u8 });
+    elem!(In6Addr::s6_addr((ap).clone()), 15).with_mut(|__v| __v.postfix_inc());
+    assert!(((elem!(In6Addr::s6_addr(addr.as_pointer()), 15).read()) as i32) == 6);
+    let mut bytes: Ptr<u8> = In6Addr::s6_addr(addr.as_pointer());
     elem!(bytes, 2).write(7_u8);
-    assert!((((elem!(In6Addr::s6_addr(((ap).clone())), 2).read()) as i32) == 7));
-    let mut fourth: Ptr<u8> = (In6Addr::s6_addr(((ap).clone())).offset((3) as isize));
+    assert!(((elem!(In6Addr::s6_addr((ap).clone()), 2).read()) as i32) == 7);
+    let mut fourth: Ptr<u8> = In6Addr::s6_addr((ap).clone()).offset((3) as isize);
     fourth.write(8_u8);
-    assert!((((elem!(In6Addr::s6_addr((addr.as_pointer())), 3).read()) as i32) == 8));
+    assert!(((elem!(In6Addr::s6_addr(addr.as_pointer()), 3).read()) as i32) == 8);
     {
-        let mut __tmp_1 = { (In6Addr::s6_addr(((ap).clone()))).to_any() };
-        (__tmp_1).memcpy(&((loopback.decay()).to_any()), (16_usize));
-        ((__tmp_1).clone())
+        let mut __tmp_1 = { (In6Addr::s6_addr((ap).clone())).to_any() };
+        (__tmp_1).memcpy(&((loopback.decay()).to_any()), 16_usize);
+        (__tmp_1).clone()
     };
     assert!(
-        (((In6Addr::s6_addr((addr.as_pointer()))).to_any())
-            .memcmp(&((loopback.decay()).to_any()), (16_usize))
-            == 0)
+        ((In6Addr::s6_addr(addr.as_pointer())).to_any())
+            .memcmp(&((loopback.decay()).to_any()), 16_usize)
+            == 0
     );
 }
 pub fn main() {
@@ -55,10 +55,12 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    ({ test_s6_addr_access_0() });
+    {
+        test_s6_addr_access_0()
+    };
     let buf: Value<Box<[u8]>> = Rc::new(RefCell::new((0..16).map(|_| 0_u8).collect::<Box<[u8]>>()));
     assert!(
-        ({
+        {
             let mut __tmp_2 = { (buf.decay()).to_any() };
             if (libc::AF_INET) == libc::AF_INET {
                 match (Ptr::<i8>::from_string_literal(b"1.2.3.4")).with_c_bytes(|__s| {
@@ -88,18 +90,16 @@ fn main_0() -> i32 {
                 libcc2rs::cpp2rust_errno().write(::libc::EAFNOSUPPORT);
                 -1
             }
-        } == 1)
+        } == 1
     );
+    assert!({
+        (((*buf.borrow())[(0) as usize] as i32) == 1)
+            && (((*buf.borrow())[(1) as usize] as i32) == 2)
+            && (((*buf.borrow())[(2) as usize] as i32) == 3)
+            && (((*buf.borrow())[(3) as usize] as i32) == 4)
+    });
     assert!(
-        ({
-            ((((*buf.borrow())[(0) as usize] as i32) == 1)
-                && (((*buf.borrow())[(1) as usize] as i32) == 2)
-                && (((*buf.borrow())[(2) as usize] as i32) == 3)
-                && (((*buf.borrow())[(3) as usize] as i32) == 4))
-        })
-    );
-    assert!(
-        ({
+        {
             let mut __tmp_3 = { (buf.decay()).to_any() };
             if (libc::AF_INET) == libc::AF_INET {
                 match (Ptr::<i8>::from_string_literal(b"999.1.1.1")).with_c_bytes(|__s| {
@@ -129,10 +129,10 @@ fn main_0() -> i32 {
                 libcc2rs::cpp2rust_errno().write(::libc::EAFNOSUPPORT);
                 -1
             }
-        } == 0)
+        } == 0
     );
     assert!(
-        ({
+        {
             let mut __tmp_4 = { (buf.decay()).to_any() };
             if (libc::AF_INET) == libc::AF_INET {
                 match (Ptr::<i8>::from_string_literal(b"not an ip")).with_c_bytes(|__s| {
@@ -162,10 +162,10 @@ fn main_0() -> i32 {
                 libcc2rs::cpp2rust_errno().write(::libc::EAFNOSUPPORT);
                 -1
             }
-        } == 0)
+        } == 0
     );
     assert!(
-        ({
+        {
             let mut __tmp_5 = { (buf.decay()).to_any() };
             if (libc::AF_INET6) == libc::AF_INET {
                 match (Ptr::<i8>::from_string_literal(b"::1")).with_c_bytes(|__s| {
@@ -195,16 +195,14 @@ fn main_0() -> i32 {
                 libcc2rs::cpp2rust_errno().write(::libc::EAFNOSUPPORT);
                 -1
             }
-        } == 1)
+        } == 1
     );
+    assert!({
+        (((*buf.borrow())[(0) as usize] as i32) == 0)
+            && (((*buf.borrow())[(15) as usize] as i32) == 1)
+    });
     assert!(
-        ({
-            ((((*buf.borrow())[(0) as usize] as i32) == 0)
-                && (((*buf.borrow())[(15) as usize] as i32) == 1))
-        })
-    );
-    assert!(
-        ({
+        {
             let mut __tmp_6 = { (buf.decay()).to_any() };
             if (libc::AF_INET6) == libc::AF_INET {
                 match (Ptr::<i8>::from_string_literal(b"2001:db8::5")).with_c_bytes(|__s| {
@@ -234,20 +232,18 @@ fn main_0() -> i32 {
                 libcc2rs::cpp2rust_errno().write(::libc::EAFNOSUPPORT);
                 -1
             }
-        } == 1)
+        } == 1
     );
-    assert!(
-        ({
-            ((((*buf.borrow())[(0) as usize] as i32) == 32)
-                && (((*buf.borrow())[(1) as usize] as i32) == 1)
-                && (((*buf.borrow())[(15) as usize] as i32) == 5))
-        })
-    );
+    assert!({
+        (((*buf.borrow())[(0) as usize] as i32) == 32)
+            && (((*buf.borrow())[(1) as usize] as i32) == 1)
+            && (((*buf.borrow())[(15) as usize] as i32) == 5)
+    });
     let text: Value<Box<[i8]>> =
         Rc::new(RefCell::new((0..64).map(|_| 0_i8).collect::<Box<[i8]>>()));
     let four: Value<Box<[u8]>> = Rc::new(RefCell::new(Box::<[_]>::from([10_u8, 0_u8, 0_u8, 1_u8])));
     assert!(
-        ({
+        {
             let mut __it1 = ({
                 let mut __tmp_7 = { (four.decay()).to_any() };
                 let mut __tmp_8 = { text.decay() };
@@ -271,8 +267,8 @@ fn main_0() -> i32 {
                     {
                         let __n = __s.len();
                         (__tmp_8).write_c_bytes(__s.as_bytes());
-                        elem!((__tmp_8), __n).write(0);
-                        ((__tmp_8).clone())
+                        elem!(__tmp_8, __n).write(0);
+                        (__tmp_8).clone()
                     }
                     Some(_) => {
                         libcc2rs::cpp2rust_errno().write(::libc::ENOSPC);
@@ -296,12 +292,12 @@ fn main_0() -> i32 {
                     break 0;
                 }
             }
-        } == 0)
+        } == 0
     );
     let sixteen: Value<Box<[u8]>> = Rc::new(RefCell::new(Box::<[_]>::from([0_u8; 16])));
     (*sixteen.borrow_mut())[(15) as usize] = 1_u8;
     assert!(
-        ({
+        {
             let mut __it1 = ({
                 let mut __tmp_9 = { (sixteen.decay()).to_any() };
                 let mut __tmp_10 = { text.decay() };
@@ -325,8 +321,8 @@ fn main_0() -> i32 {
                     {
                         let __n = __s.len();
                         (__tmp_10).write_c_bytes(__s.as_bytes());
-                        elem!((__tmp_10), __n).write(0);
-                        ((__tmp_10).clone())
+                        elem!(__tmp_10, __n).write(0);
+                        (__tmp_10).clone()
                     }
                     Some(_) => {
                         libcc2rs::cpp2rust_errno().write(::libc::ENOSPC);
@@ -350,10 +346,10 @@ fn main_0() -> i32 {
                     break 0;
                 }
             }
-        } == 0)
+        } == 0
     );
     assert!(
-        (({
+        ({
             let mut __tmp_11 = { (four.decay()).to_any() };
             let mut __tmp_12 = { text.decay() };
             let __text = if (libc::AF_INET) == libc::AF_INET {
@@ -373,8 +369,8 @@ fn main_0() -> i32 {
                 Some(__s) if (__s.len() as u32) < (4 as libc::socklen_t) => {
                     let __n = __s.len();
                     (__tmp_12).write_c_bytes(__s.as_bytes());
-                    elem!((__tmp_12), __n).write(0);
-                    ((__tmp_12).clone())
+                    elem!(__tmp_12, __n).write(0);
+                    (__tmp_12).clone()
                 }
                 Some(_) => {
                     libcc2rs::cpp2rust_errno().write(::libc::ENOSPC);
@@ -386,7 +382,7 @@ fn main_0() -> i32 {
                 }
             }
         })
-        .is_null())
+        .is_null()
     );
     return 0;
 }

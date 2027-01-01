@@ -35,8 +35,10 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     let p: Value<S_int_> = Rc::new(RefCell::new(<S_int_>::default()));
-    ({ S_int_::set(LvalueRef::bind(p.as_pointer()), 3) });
-    assert!((({ f_0((p.as_pointer()),) }) == 3));
+    {
+        S_int_::set(LvalueRef::bind(p.as_pointer()), 3)
+    };
+    assert!(({ f_0(p.as_pointer(),) }) == 3);
     return 0;
 }
 impl S_int_ {
@@ -46,6 +48,6 @@ impl S_int_ {
     }
 }
 pub fn f_0(mut p: Ptr<S_int_>) -> i32 {
-    return ({ S_int_::get(LvalueRef::bind(p)) });
+    return { S_int_::get(LvalueRef::bind(p)) };
 }
 pub fn __cpp2rust_init_globals() {}

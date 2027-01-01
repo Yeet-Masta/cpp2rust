@@ -8,8 +8,8 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 pub unsafe fn read_0(value: LvalueRef<Const<i32>>) -> i32 {
-    let value = (value.as_ptr() as *const i32);
-    return (*value);
+    let value = value.as_ptr() as *const i32;
+    return *value;
 }
 pub static mut selected_1: libcc2rs::LazyStatic<i32> = libcc2rs::LazyStatic::new(|| unsafe {
     {
@@ -19,8 +19,8 @@ pub static mut selected_1: libcc2rs::LazyStatic<i32> = libcc2rs::LazyStatic::new
             temporary!(__tmp_0 = 0);
             temporary!(__tmp_1 = 0);
             {
-                let __a: *const _ = (&mut __tmp_0);
-                let __b: *const _ = (&mut __tmp_1);
+                let __a: *const _ = &mut __tmp_0;
+                let __b: *const _ = &mut __tmp_1;
                 if LessThanComparable::is_less(__b.bind_lvalue_const(), __a.bind_lvalue_const()) {
                     __b
                 } else {
@@ -36,58 +36,58 @@ pub static mut assigned_4: libcc2rs::LazyStatic<i32> = libcc2rs::LazyStatic::new
     {
         temporary!(__tmp_2: i32 = ZeroInitialization::zero_init());
         temporary!(__tmp_3: i32 = ZeroInitialization::zero_init());
-        ({
+        {
             (*libcc2rs::LazyStatic::get(&raw mut x_2)) = {
                 temporary!(__tmp_2 = 5);
                 temporary!(__tmp_3 = 6);
-                (*{
-                    let __a: *const _ = (&mut __tmp_2);
-                    let __b: *const _ = (&mut __tmp_3);
+                *{
+                    let __a: *const _ = &mut __tmp_2;
+                    let __b: *const _ = &mut __tmp_3;
                     if LessThanComparable::is_less(__b.bind_lvalue_const(), __a.bind_lvalue_const())
                     {
                         __b
                     } else {
                         __a
                     }
-                })
+                }
             };
-            (*libcc2rs::LazyStatic::get(&raw mut x_2))
-        })
+            *libcc2rs::LazyStatic::get(&raw mut x_2)
+        }
     }
 });
 pub static mut accumulated_5: libcc2rs::LazyStatic<i32> = libcc2rs::LazyStatic::new(|| unsafe {
     {
         temporary!(__tmp_4: i32 = ZeroInitialization::zero_init());
         temporary!(__tmp_5: i32 = ZeroInitialization::zero_init());
-        ({
+        {
             (*libcc2rs::LazyStatic::get(&raw mut y_3)) += {
                 temporary!(__tmp_4 = 1);
                 temporary!(__tmp_5 = 2);
-                (*{
-                    let __a: *const _ = (&mut __tmp_4);
-                    let __b: *const _ = (&mut __tmp_5);
+                *{
+                    let __a: *const _ = &mut __tmp_4;
+                    let __b: *const _ = &mut __tmp_5;
                     if LessThanComparable::is_less(__a.bind_lvalue_const(), __b.bind_lvalue_const())
                     {
                         __b
                     } else {
                         __a
                     }
-                })
+                }
             };
-            (*libcc2rs::LazyStatic::get(&raw mut y_3))
-        })
+            *libcc2rs::LazyStatic::get(&raw mut y_3)
+        }
     }
 });
 pub static mut call_assigned_6: libcc2rs::LazyStatic<i32> = libcc2rs::LazyStatic::new(|| unsafe {
     {
         temporary!(__tmp_6: i32 = ZeroInitialization::zero_init());
-        ({
-            (*libcc2rs::LazyStatic::get(&raw mut x_2)) = ({
+        {
+            (*libcc2rs::LazyStatic::get(&raw mut x_2)) = {
                 temporary!(__tmp_6 = 5);
                 read_0(LvalueRef::bind(&mut __tmp_6))
-            });
-            (*libcc2rs::LazyStatic::get(&raw mut x_2))
-        })
+            };
+            *libcc2rs::LazyStatic::get(&raw mut x_2)
+        }
     }
 });
 #[repr(C)]
@@ -102,7 +102,7 @@ pub unsafe fn read_array_7(value: *const [i32; 1]) -> i32 {
     return (*value)[(0) as usize];
 }
 pub unsafe fn read_record_8(value: LvalueRef<Const<Item>>) -> i32 {
-    let value = (value.as_ptr() as *const Item);
+    let value = value.as_ptr() as *const Item;
     return (*value).value;
 }
 pub static mut aggregate_selected_9: libcc2rs::LazyStatic<i32> =
@@ -114,14 +114,14 @@ pub static mut aggregate_selected_9: libcc2rs::LazyStatic<i32> =
             temporary!(__tmp_11: i32 = ZeroInitialization::zero_init());
             temporary!(__tmp_12: i32 = ZeroInitialization::zero_init());
             temporary!(__tmp_10: Item = ZeroInitialization::zero_init());
-            (({
+            ({
                 temporary!(
                     __tmp_7 = [{
                         temporary!(__tmp_8 = 3);
                         temporary!(__tmp_9 = 4);
-                        (*{
-                            let __a: *const _ = (&mut __tmp_8);
-                            let __b: *const _ = (&mut __tmp_9);
+                        *{
+                            let __a: *const _ = &mut __tmp_8;
+                            let __b: *const _ = &mut __tmp_9;
                             if LessThanComparable::is_less(
                                 __b.bind_lvalue_const(),
                                 __a.bind_lvalue_const(),
@@ -130,7 +130,7 @@ pub static mut aggregate_selected_9: libcc2rs::LazyStatic<i32> =
                             } else {
                                 __a
                             }
-                        })
+                        }
                     },]
                 );
                 read_array_7(&mut __tmp_7)
@@ -140,9 +140,9 @@ pub static mut aggregate_selected_9: libcc2rs::LazyStatic<i32> =
                         value: {
                             temporary!(__tmp_11 = 5);
                             temporary!(__tmp_12 = 6);
-                            (*{
-                                let __a: *const _ = (&mut __tmp_11);
-                                let __b: *const _ = (&mut __tmp_12);
+                            *{
+                                let __a: *const _ = &mut __tmp_11;
+                                let __b: *const _ = &mut __tmp_12;
                                 if LessThanComparable::is_less(
                                     __a.bind_lvalue_const(),
                                     __b.bind_lvalue_const(),
@@ -151,12 +151,12 @@ pub static mut aggregate_selected_9: libcc2rs::LazyStatic<i32> =
                                 } else {
                                     __a
                                 }
-                            })
+                            }
                         },
                     }
                 );
                 read_record_8(LvalueRef::bind(&mut __tmp_10))
-            }))
+            })
         }
     });
 pub static mut left_10: libcc2rs::LazyStatic<u64> = libcc2rs::LazyStatic::new(|| unsafe { 3_u64 });
@@ -166,40 +166,40 @@ pub static mut mapped_selected_12: libcc2rs::LazyStatic<usize> =
     libcc2rs::LazyStatic::new(|| unsafe {
         {
             temporary!(__tmp_13: u64 = ZeroInitialization::zero_init());
-            (({
-                temporary!(__tmp_13 = ((*libcc2rs::LazyStatic::get(&raw mut right_11)) as u64));
-                (*{
-                    let __a: *const _ = (&mut (*libcc2rs::LazyStatic::get(&raw mut left_10)));
-                    let __b: *const _ = (&mut __tmp_13);
+            ({
+                temporary!(__tmp_13 = (*libcc2rs::LazyStatic::get(&raw mut right_11)) as u64);
+                *{
+                    let __a: *const _ = &mut (*libcc2rs::LazyStatic::get(&raw mut left_10));
+                    let __b: *const _ = &mut __tmp_13;
                     if LessThanComparable::is_less(__b.bind_lvalue_const(), __a.bind_lvalue_const())
                     {
                         __b
                     } else {
                         __a
                     }
-                })
-            }) as usize)
+                }
+            }) as usize
         }
     });
 pub unsafe fn get_13() -> usize {
     libcc2rs::LazyStatic::get(&raw mut value_14);
-    return (*libcc2rs::LazyStatic::get(&raw mut value_14));
+    return *libcc2rs::LazyStatic::get(&raw mut value_14);
 }
 static mut value_14: libcc2rs::LazyStatic<usize> = libcc2rs::LazyStatic::new(|| unsafe {
     {
         temporary!(__tmp_14: u64 = ZeroInitialization::zero_init());
-        (({
-            temporary!(__tmp_14 = ((*libcc2rs::LazyStatic::get(&raw mut right_11)) as u64));
-            (*{
-                let __a: *const _ = (&mut (*libcc2rs::LazyStatic::get(&raw mut left_10)));
-                let __b: *const _ = (&mut __tmp_14);
+        ({
+            temporary!(__tmp_14 = (*libcc2rs::LazyStatic::get(&raw mut right_11)) as u64);
+            *{
+                let __a: *const _ = &mut (*libcc2rs::LazyStatic::get(&raw mut left_10));
+                let __b: *const _ = &mut __tmp_14;
                 if LessThanComparable::is_less(__a.bind_lvalue_const(), __b.bind_lvalue_const()) {
                     __b
                 } else {
                     __a
                 }
-            })
-        }) as usize)
+            }
+        }) as usize
     }
 });
 #[repr(C)]
@@ -214,7 +214,7 @@ pub struct Pair {
 pub unsafe fn make_15(mut n: i32) -> Pair {
     return Pair {
         first: n,
-        rest: [((n) + (1)), ((n) + (2))],
+        rest: [(n) + (1), (n) + (2)],
     };
 }
 pub fn main() {
@@ -224,29 +224,29 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    assert!(((*libcc2rs::LazyStatic::get(&raw mut selected_1)) == (0)));
-    assert!(((*libcc2rs::LazyStatic::get(&raw mut assigned_4)) == (5)));
-    assert!(((*libcc2rs::LazyStatic::get(&raw mut accumulated_5)) == (2)));
-    assert!(((*libcc2rs::LazyStatic::get(&raw mut call_assigned_6)) == (5)));
-    assert!(((*libcc2rs::LazyStatic::get(&raw mut aggregate_selected_9)) == (9)));
+    assert!((*libcc2rs::LazyStatic::get(&raw mut selected_1)) == (0));
+    assert!((*libcc2rs::LazyStatic::get(&raw mut assigned_4)) == (5));
+    assert!((*libcc2rs::LazyStatic::get(&raw mut accumulated_5)) == (2));
+    assert!((*libcc2rs::LazyStatic::get(&raw mut call_assigned_6)) == (5));
+    assert!((*libcc2rs::LazyStatic::get(&raw mut aggregate_selected_9)) == (9));
     libcc2rs::LazyStatic::get(&raw mut aggregate_static_16);
-    assert!(((*libcc2rs::LazyStatic::get(&raw mut aggregate_static_16)) == (17)));
-    assert!(((*libcc2rs::LazyStatic::get(&raw mut mapped_selected_12)) == (3_usize)));
-    assert!(((get_13()) == (7_usize)));
+    assert!((*libcc2rs::LazyStatic::get(&raw mut aggregate_static_16)) == (17));
+    assert!((*libcc2rs::LazyStatic::get(&raw mut mapped_selected_12)) == (3_usize));
+    assert!((get_13()) == (7_usize));
     {
         let mut choose: i32 = 0;
-        'loop_: while ((choose) < (2)) {
+        'loop_: while (choose) < (2) {
             'for_body: {
-                object!(v, (CxxVector<i32>), |v| Constructor::construct((v), ()));
+                object!(v, CxxVector<i32>, |v| Constructor::construct(v, ()));
                 CxxVector::push_back(
                     (&mut v).bind_lvalue(),
-                    (if (choose != 0) {
+                    if choose != 0 {
                         make_15(1).first
                     } else {
                         make_15(2).rest[(1) as usize]
-                    }),
+                    },
                 );
-                assert!(((*(v).element((0_usize))) == (if (choose != 0) { 1 } else { 4 })));
+                assert!((*(v).element(0_usize)) == (if choose != 0 { 1 } else { 4 }));
             }
             choose.prefix_inc();
         }
@@ -261,14 +261,14 @@ static mut aggregate_static_16: libcc2rs::LazyStatic<i32> = libcc2rs::LazyStatic
         temporary!(__tmp_19: i32 = ZeroInitialization::zero_init());
         temporary!(__tmp_20: i32 = ZeroInitialization::zero_init());
         temporary!(__tmp_18: Item = ZeroInitialization::zero_init());
-        (({
+        ({
             temporary!(
                 __tmp_15 = [{
                     temporary!(__tmp_16 = 7);
                     temporary!(__tmp_17 = 8);
-                    (*{
-                        let __a: *const _ = (&mut __tmp_16);
-                        let __b: *const _ = (&mut __tmp_17);
+                    *{
+                        let __a: *const _ = &mut __tmp_16;
+                        let __b: *const _ = &mut __tmp_17;
                         if LessThanComparable::is_less(
                             __a.bind_lvalue_const(),
                             __b.bind_lvalue_const(),
@@ -277,7 +277,7 @@ static mut aggregate_static_16: libcc2rs::LazyStatic<i32> = libcc2rs::LazyStatic
                         } else {
                             __a
                         }
-                    })
+                    }
                 },]
             );
             read_array_7(&mut __tmp_15)
@@ -287,9 +287,9 @@ static mut aggregate_static_16: libcc2rs::LazyStatic<i32> = libcc2rs::LazyStatic
                     value: {
                         temporary!(__tmp_19 = 9);
                         temporary!(__tmp_20 = 10);
-                        (*{
-                            let __a: *const _ = (&mut __tmp_19);
-                            let __b: *const _ = (&mut __tmp_20);
+                        *{
+                            let __a: *const _ = &mut __tmp_19;
+                            let __b: *const _ = &mut __tmp_20;
                             if LessThanComparable::is_less(
                                 __b.bind_lvalue_const(),
                                 __a.bind_lvalue_const(),
@@ -298,12 +298,12 @@ static mut aggregate_static_16: libcc2rs::LazyStatic<i32> = libcc2rs::LazyStatic
                             } else {
                                 __a
                             }
-                        })
+                        }
                     },
                 }
             );
             read_record_8(LvalueRef::bind(&mut __tmp_18))
-        }))
+        })
     }
 });
 pub unsafe fn __cpp2rust_init_globals() {

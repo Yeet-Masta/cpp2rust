@@ -20,19 +20,19 @@ unsafe fn main_0() -> i32 {
             .map(|_| ZeroInitialization::zero_init())
             .collect::<Box<[CxxVector<i32>]>>(),
     ));
-    CxxVector::push_back((p.offset((1) as isize)).bind_lvalue(), (2));
+    CxxVector::push_back((p.offset((1) as isize)).bind_lvalue(), 2);
     {
-        match (({
-            (*libcc2rs::cout_unsafe()).put((((*p.offset((1) as isize)).size()) as u64));
+        match ({
+            (*libcc2rs::cout_unsafe()).put(((*p.offset((1) as isize)).size()) as u64);
             &raw mut (*libcc2rs::cout_unsafe())
-        } as *mut Stream),)
+        } as *mut Stream,)
         {
             (__tmp_0,) => {
-                (*__tmp_0).put((((*p.offset((0) as isize)).size()) as u64));
+                (*__tmp_0).put(((*p.offset((0) as isize)).size()) as u64);
             }
         };
         {
-            (*libcc2rs::cout_unsafe()).put(('\n' as libc::c_char));
+            (*libcc2rs::cout_unsafe()).put('\n' as libc::c_char);
         }
     };
     {
@@ -56,7 +56,7 @@ unsafe fn main_0() -> i32 {
             (q.offset((2) as isize)).bind_lvalue(),
             (temporary!(
                 __tmp_1 = std::slice::from_raw_parts(
-                    (c"a".as_ptr()),
+                    c"a".as_ptr(),
                     (0..).take_while(|&i| *(c"a".as_ptr()).add(i) != 0).count() + 1
                 )
                 .to_vec()
@@ -67,11 +67,11 @@ unsafe fn main_0() -> i32 {
     {
         {
             (*libcc2rs::cout_unsafe()).put_str(&string_bytes(
-                (&(*(*q.offset((2) as isize)).element((0_usize)))),
+                &(*(*q.offset((2) as isize)).element(0_usize)),
             ));
         };
         {
-            (*libcc2rs::cout_unsafe()).put(('\n' as libc::c_char));
+            (*libcc2rs::cout_unsafe()).put('\n' as libc::c_char);
         }
     };
     {

@@ -8,10 +8,12 @@
 #include <clang/Tooling/Tooling.h>
 
 #include <filesystem>
+#include <utility>
 
 #include "compat/platform_flags.h"
 #include "converter/converter.h"
 #include "converter/models/converter_refcount.h"
+#include "converter/parens.h"
 #include "converter/stream_library.h"
 #include "frontend_action.h"
 
@@ -53,7 +55,7 @@ std::string TranspileSrc(std::string_view cc_code, Model model,
   Converter::EmitDeferredImpls(rs_code);
   Converter::EmitGlobalInits(model, rs_code);
   Converter::EmitRecursionLimit(rs_code);
-  return rs_code;
+  return RemoveRedundantParens(std::move(rs_code));
 }
 
 std::string TranspileDir(std::string_view build_dir, Model model,
@@ -122,6 +124,6 @@ std::string TranspileDir(std::string_view build_dir, Model model,
   Converter::EmitDeferredImpls(rs_code);
   Converter::EmitGlobalInits(model, rs_code);
   Converter::EmitRecursionLimit(rs_code);
-  return rs_code;
+  return RemoveRedundantParens(std::move(rs_code));
 }
 } // namespace cpp2rust

@@ -27,23 +27,22 @@ impl std_type_info {
     pub fn before(this: LvalueRef<Const<Self>>, other: LvalueRef<Const<std_type_info>>) -> bool {
         let this = this.const_cast();
         let other = other.const_cast();
-        return (({
+        return ({
             std_type_info::__compare(
                 LvalueRef::bind(this.clone()),
                 LvalueRef::bind((other).clone()),
             )
-        }) < 0);
+        }) < 0;
     }
     pub fn hash_code(this: LvalueRef<Const<Self>>) -> usize {
         let this = this.const_cast();
-        let mut hash: usize = (14695981039346656037_u64 as usize);
+        let mut hash: usize = 14695981039346656037_u64 as usize;
         {
             let mut c: Ptr<i8> = field!(this, name_).cloned();
-            'loop_: while (((c.read()) as i32) != 0) {
+            'loop_: while ((c.read()) as i32) != 0 {
                 'for_body: {
-                    hash = ((({ hash } ^ { (((c.read()) as u8) as usize) }) as u64)
-                        .wrapping_mul((1099511628211_u64 as u64))
-                        as usize);
+                    hash = (({ hash } ^ { ((c.read()) as u8) as usize }) as u64)
+                        .wrapping_mul(1099511628211_u64 as u64) as usize;
                 }
                 c.prefix_inc();
             }
@@ -56,12 +55,12 @@ impl std_type_info {
     ) -> bool {
         let this = this.const_cast();
         let other = other.const_cast();
-        return (({
+        return ({
             std_type_info::__compare(
                 LvalueRef::bind(this.clone()),
                 LvalueRef::bind((other).clone()),
             )
-        }) == 0);
+        }) == 0;
     }
     pub fn operator_ne(
         this: LvalueRef<Const<Self>>,
@@ -69,43 +68,46 @@ impl std_type_info {
     ) -> bool {
         let this = this.const_cast();
         let other = other.const_cast();
-        return (({
+        return ({
             std_type_info::__compare(
                 LvalueRef::bind(this.clone()),
                 LvalueRef::bind((other).clone()),
             )
-        }) != 0);
+        }) != 0;
     }
     fn __compare(this: LvalueRef<Const<Self>>, other: LvalueRef<Const<std_type_info>>) -> i32 {
         let this = this.const_cast();
         let other = other.const_cast();
         let mut a: Ptr<i8> = field!(this, name_).cloned();
         let mut b: Ptr<i8> = field!(other, name_).cloned();
-        'loop_: while (((a.read()) as i32) != 0)
-            && ({ ((a.read()) as i32) } == { ((b.read()) as i32) })
+        'loop_: while (((a.read()) as i32) != 0) && ({ (a.read()) as i32 } == { (b.read()) as i32 })
         {
             a.prefix_inc();
             b.prefix_inc();
         }
-        return ({ (((a.read()) as u8) as i32) } - { (((b.read()) as u8) as i32) });
+        return { ((a.read()) as u8) as i32 } - { ((b.read()) as u8) as i32 };
     }
 }
 impl std_function_void____ {
     pub fn constructor_5_1(this: Ptr<Self>, f: RvalueRef<FnPtr<fn()>>) {
         let f = f.as_pointer();
-        field!(this, callable_).write(( { std_function_void____::make_17_class__lambda_at_lambdas_of_template_instances_cpp_9_18_ ( RvalueRef ::bind ( (f ).clone() ) , ) } ) );
+        field!(this, callable_).write({
+            std_function_void____::make_17_class__lambda_at_lambdas_of_template_instances_cpp_9_18_(
+                RvalueRef::bind((f).clone()),
+            )
+        });
     }
 }
 impl std_function_void____ {
     pub fn constructor_5_2(this: Ptr<Self>, f: RvalueRef<FnPtr<fn()>>) {
         let f = f.as_pointer();
-        field!(this, callable_).write(( { std_function_void____::make_17_class__lambda_at_lambdas_of_template_instances_cpp_9_18__2 ( RvalueRef ::bind ( (f ).clone() ) , ) } ) );
+        field!(this, callable_).write(  { std_function_void____::make_17_class__lambda_at_lambdas_of_template_instances_cpp_9_18__2 ( RvalueRef ::bind ( (f ).clone() ) , ) }   );
     }
 }
 impl std_function_void____ {
     pub fn constructor_5_3(this: Ptr<Self>, f: RvalueRef<FnPtr<fn()>>) {
         let f = f.as_pointer();
-        field!(this, callable_).write(( { std_function_void____::make_17_class__lambda_at_lambdas_of_template_instances_cpp_9_18__3 ( RvalueRef ::bind ( (f ).clone() ) , ) } ) );
+        field!(this, callable_).write(  { std_function_void____::make_17_class__lambda_at_lambdas_of_template_instances_cpp_9_18__3 ( RvalueRef ::bind ( (f ).clone() ) , ) }   );
     }
 }
 #[derive(TypeTraits)]
@@ -177,7 +179,11 @@ impl Destructible for std_function_void____ {
 impl std_function_int____ {
     pub fn constructor_5_1(this: Ptr<Self>, f: RvalueRef<FnPtr<fn() -> i32>>) {
         let f = f.as_pointer();
-        field!(this, callable_).write(( { std_function_int____::make_17_class__lambda_at_lambdas_of_template_instances_cpp_14_12_ ( RvalueRef ::bind ( (f ).clone() ) , ) } ) );
+        field!(this, callable_).write({
+            std_function_int____::make_17_class__lambda_at_lambdas_of_template_instances_cpp_14_12_(
+                RvalueRef::bind((f).clone()),
+            )
+        });
     }
 }
 #[derive(TypeTraits)]
@@ -196,11 +202,11 @@ impl std_function_int____ {
         if (field!(this, callable_).cloned()).is_null() {
             std::process::abort();
         }
-        return ({
+        return {
             std___cpp2rust_callable_base_int_::call_virtual(LvalueRef::bind(
                 field!(this, callable_).cloned(),
             ))
-        });
+        };
     }
     fn make_17_class__lambda_at_lambdas_of_template_instances_cpp_14_12_(
         f: RvalueRef<FnPtr<fn() -> i32>>,
@@ -227,7 +233,7 @@ impl Destructible for std_function_int____ {
 impl std_function_double____ {
     pub fn constructor_5_1(this: Ptr<Self>, f: RvalueRef<FnPtr<fn() -> f64>>) {
         let f = f.as_pointer();
-        field!(this, callable_).write(( { std_function_double____::make_17_class__lambda_at_lambdas_of_template_instances_cpp_14_12_ ( RvalueRef ::bind ( (f ).clone() ) , ) } ) );
+        field!(this, callable_).write(  { std_function_double____::make_17_class__lambda_at_lambdas_of_template_instances_cpp_14_12_ ( RvalueRef ::bind ( (f ).clone() ) , ) }   );
     }
 }
 #[derive(TypeTraits)]
@@ -246,11 +252,11 @@ impl std_function_double____ {
         if (field!(this, callable_).cloned()).is_null() {
             std::process::abort();
         }
-        return ({
+        return {
             std___cpp2rust_callable_base_double_::call_virtual(LvalueRef::bind(
                 field!(this, callable_).cloned(),
             ))
-        });
+        };
     }
     fn make_17_class__lambda_at_lambdas_of_template_instances_cpp_14_12_(
         f: RvalueRef<FnPtr<fn() -> f64>>,
@@ -277,7 +283,7 @@ impl Destructible for std_function_double____ {
 impl std_function_int__int__ {
     pub fn constructor_5_1(this: Ptr<Self>, f: RvalueRef<FnPtr<fn(i32) -> i32>>) {
         let f = f.as_pointer();
-        field!(this, callable_).write(( { std_function_int__int__::make_17_class__lambda_at_lambdas_of_template_instances_cpp_18_10_ ( RvalueRef ::bind ( (f ).clone() ) , ) } ) );
+        field!(this, callable_).write(  { std_function_int__int__::make_17_class__lambda_at_lambdas_of_template_instances_cpp_18_10_ ( RvalueRef ::bind ( (f ).clone() ) , ) }   );
     }
 }
 #[derive(TypeTraits)]
@@ -296,12 +302,12 @@ impl std_function_int__int__ {
         if (field!(this, callable_).cloned()).is_null() {
             std::process::abort();
         }
-        return ({
+        return {
             std___cpp2rust_callable_base_int__int_::call_virtual(
                 LvalueRef::bind(field!(this, callable_).cloned()),
                 args,
             )
-        });
+        };
     }
     fn make_17_class__lambda_at_lambdas_of_template_instances_cpp_18_10_(
         f: RvalueRef<FnPtr<fn(i32) -> i32>>,
@@ -328,7 +334,7 @@ impl Destructible for std_function_int__int__ {
 impl std_function_double__double__ {
     pub fn constructor_5_1(this: Ptr<Self>, f: RvalueRef<FnPtr<fn(f64) -> f64>>) {
         let f = f.as_pointer();
-        field!(this, callable_).write(( { std_function_double__double__::make_17_class__lambda_at_lambdas_of_template_instances_cpp_18_10_ ( RvalueRef ::bind ( (f ).clone() ) , ) } ) );
+        field!(this, callable_).write(  { std_function_double__double__::make_17_class__lambda_at_lambdas_of_template_instances_cpp_18_10_ ( RvalueRef ::bind ( (f ).clone() ) , ) }   );
     }
 }
 #[derive(TypeTraits)]
@@ -347,12 +353,12 @@ impl std_function_double__double__ {
         if (field!(this, callable_).cloned()).is_null() {
             std::process::abort();
         }
-        return ({
+        return {
             std___cpp2rust_callable_base_double__double_::call_virtual(
                 LvalueRef::bind(field!(this, callable_).cloned()),
                 args,
             )
-        });
+        };
     }
     fn make_17_class__lambda_at_lambdas_of_template_instances_cpp_18_10_(
         f: RvalueRef<FnPtr<fn(f64) -> f64>>,
@@ -1007,7 +1013,9 @@ impl std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_9_18__
     pub fn call(this: LvalueRef<Self>) {
         let this = this.as_pointer();
         {
-            ({ ({ ((*this.upgrade().deref()).f_).clone() }).call() });
+            {
+                ({ ((*this.upgrade().deref()).f_).clone() }).call()
+            };
             return;
         }
     }
@@ -1176,7 +1184,9 @@ impl std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_9_18__
     pub fn call(this: LvalueRef<Self>) {
         let this = this.as_pointer();
         {
-            ({ ({ ((*this.upgrade().deref()).f_).clone() }).call() });
+            {
+                ({ ((*this.upgrade().deref()).f_).clone() }).call()
+            };
             return;
         }
     }
@@ -1346,7 +1356,9 @@ impl std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_9_18__
     pub fn call(this: LvalueRef<Self>) {
         let this = this.as_pointer();
         {
-            ({ ({ ((*this.upgrade().deref()).f_).clone() }).call() });
+            {
+                ({ ((*this.upgrade().deref()).f_).clone() }).call()
+            };
             return;
         }
     }
@@ -1513,7 +1525,7 @@ impl std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_14_12_
     pub fn call(this: LvalueRef<Self>) -> i32 {
         let this = this.as_pointer();
         {
-            return ({ ({ ((*this.upgrade().deref()).f_).clone() }).call() });
+            return { ({ ((*this.upgrade().deref()).f_).clone() }).call() };
         }
         panic!("ub: non-void function does not return a value")
     }
@@ -1639,7 +1651,7 @@ impl std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_14_12_
     pub fn call(this: LvalueRef<Self>) -> f64 {
         let this = this.as_pointer();
         {
-            return ({ ({ ((*this.upgrade().deref()).f_).clone() }).call() });
+            return { ({ ((*this.upgrade().deref()).f_).clone() }).call() };
         }
         panic!("ub: non-void function does not return a value")
     }
@@ -1763,7 +1775,7 @@ impl std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_18_10_
     pub fn call(this: LvalueRef<Self>, mut args: i32) -> i32 {
         let this = this.as_pointer();
         {
-            return ({ ({ ((*this.upgrade().deref()).f_).clone() }).call(args) });
+            return { ({ ((*this.upgrade().deref()).f_).clone() }).call(args) };
         }
         panic!("ub: non-void function does not return a value")
     }
@@ -1882,7 +1894,7 @@ impl std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_18_10_
     pub fn call(this: LvalueRef<Self>, mut args: f64) -> f64 {
         let this = this.as_pointer();
         {
-            return ({ ({ ((*this.upgrade().deref()).f_).clone() }).call(args) });
+            return { ({ ((*this.upgrade().deref()).f_).clone() }).call(args) };
         }
         panic!("ub: non-void function does not return a value")
     }
@@ -1930,7 +1942,7 @@ libcc2rs::shared_static!(
         let __static: Value<CxxVector<std_function_void____>> = Rc::new(RefCell::new({
             let __v: Value<CxxVector<std_function_void____>> =
                 Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            CxxVector::construct((__v.as_pointer()), ());
+            CxxVector::construct(__v.as_pointer(), ());
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         }));
         libcc2rs::register_static_destructor(|| {
@@ -1948,16 +1960,15 @@ pub fn add_2(t: i32) {
         (<RvalueRef<FnPtr<fn()>>>::bind(
             (Rc::new(RefCell::new(lambda!(
                 {
-                    let t: Value<i32> = Rc::new(RefCell::new((*t.borrow())));
+                    let t: Value<i32> = Rc::new(RefCell::new(*t.borrow()));
                 },
                 || {
                     {
                         {
-                            libcc2rs::cout()
-                                .with_mut(|__v: &mut Stream| __v.put(({ (*t.borrow()) })));
+                            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put({ *t.borrow() }));
                         };
                         {
-                            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(('\n' as i8)));
+                            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put('\n' as i8));
                         }
                     };
                 }
@@ -1982,7 +1993,7 @@ pub fn add_3(t: Ptr<i8>) {
                             libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
                         };
                         {
-                            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(('\n' as i8)));
+                            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put('\n' as i8));
                         }
                     };
                 }
@@ -1998,16 +2009,15 @@ pub fn add_4(t: f64) {
         (<RvalueRef<FnPtr<fn()>>>::bind(
             (Rc::new(RefCell::new(lambda!(
                 {
-                    let t: Value<f64> = Rc::new(RefCell::new((*t.borrow())));
+                    let t: Value<f64> = Rc::new(RefCell::new(*t.borrow()));
                 },
                 || {
                     {
                         {
-                            libcc2rs::cout()
-                                .with_mut(|__v: &mut Stream| __v.put(({ (*t.borrow()) })));
+                            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put({ *t.borrow() }));
                         };
                         {
-                            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(('\n' as i8)));
+                            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put('\n' as i8));
                         }
                     };
                 }
@@ -2038,7 +2048,7 @@ impl Box_int_ {
                             let this_: Value<Ptr<Box_int_>> = Rc::new(RefCell::new((this).clone()));
                         },
                         || -> i32 {
-                            return field!((*this_.borrow()), v).read();
+                            return field!(*this_.borrow(), v).read();
                         }
                     )))
                 )),
@@ -2070,7 +2080,7 @@ impl Box_double_ {
                                 Rc::new(RefCell::new((this).clone()));
                         },
                         || -> f64 {
-                            return field!((*this_.borrow()), v).read();
+                            return field!(*this_.borrow(), v).read();
                         }
                     )))
                 )),
@@ -2083,10 +2093,10 @@ pub fn adder_5(a: i32) -> FnPtr<fn(i32) -> i32> {
     let a: Value<i32> = Rc::new(RefCell::new(a));
     return lambda!(
         {
-            let a: Value<i32> = Rc::new(RefCell::new((*a.borrow())));
+            let a: Value<i32> = Rc::new(RefCell::new(*a.borrow()));
         },
         |mut b: i32| -> i32 {
-            return ((*a.borrow()) + b);
+            return (*a.borrow()) + b;
         }
     );
 }
@@ -2094,10 +2104,10 @@ pub fn adder_6(a: f64) -> FnPtr<fn(f64) -> f64> {
     let a: Value<f64> = Rc::new(RefCell::new(a));
     return lambda!(
         {
-            let a: Value<f64> = Rc::new(RefCell::new((*a.borrow())));
+            let a: Value<f64> = Rc::new(RefCell::new(*a.borrow()));
         },
         |mut b: f64| -> f64 {
-            return ((*a.borrow()) + b);
+            return (*a.borrow()) + b;
         }
     );
 }
@@ -2106,9 +2116,15 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    ({ add_2(1) });
-    ({ add_3(Ptr::<i8>::from_string_literal(b"two")) });
-    ({ add_4(3.5_f64) });
+    {
+        add_2(1)
+    };
+    {
+        add_3(Ptr::<i8>::from_string_literal(b"two"))
+    };
+    {
+        add_4(3.5_f64)
+    };
     {
         let __begin1: Value<RandomAccessIterator<std_function_void____>> =
             Rc::new(RefCell::new((*q_1.with(Value::clone).borrow()).begin()));
@@ -2133,59 +2149,57 @@ fn main_0() -> i32 {
             match (
                 {
                     let mut __tmp_3 = {
-                        ({
+                        {
                             std_function_int____::operator_call(LvalueRef::bind(temporary!(
                                 __tmp_4,
-                                ({
+                                {
                                     Box_int_::get(
                                         LvalueRef::bind(a.as_pointer()),
                                         __tmp_4.as_pointer(),
                                     )
-                                })
+                                }
                             )))
-                        })
+                        }
                     };
-                    libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((__tmp_3)));
+                    libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(__tmp_3));
                     libcc2rs::cout()
                 },
                 {
-                    ({
+                    {
                         std_function_double____::operator_call(LvalueRef::bind(temporary!(
                             __tmp_6,
-                            ({
+                            {
                                 Box_double_::get(
                                     LvalueRef::bind(b.as_pointer()),
                                     __tmp_6.as_pointer(),
                                 )
-                            })
+                            }
                         )))
-                    })
+                    }
                 },
             ) {
                 (__tmp_2, mut __tmp_5) => {
-                    __tmp_2.with_mut(|__v: &mut Stream| __v.put((__tmp_5)));
+                    __tmp_2.with_mut(|__v: &mut Stream| __v.put(__tmp_5));
                 }
             };
             {
-                libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(('\n' as i8)));
+                libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put('\n' as i8));
             }
         }
     };
-    object!(x, (std_function_int__int__), |x| {
+    object!(x, std_function_int__int__, |x| {
         temporary!(__tmp_7: Value<FnPtr<fn(i32 ,) -> i32 > > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         std_function_int__int__::constructor_5_1(
             x.clone(),
-            RvalueRef::bind(temporary!(
-                __tmp_7 = Rc::new(RefCell::new(({ adder_5(1,) })))
-            )),
+            RvalueRef::bind(temporary!(__tmp_7 = Rc::new(RefCell::new({ adder_5(1,) })))),
         )
     });
-    object!(y, (std_function_double__double__), |y| {
+    object!(y, std_function_double__double__, |y| {
         temporary!(__tmp_8: Value<FnPtr<fn(f64 ,) -> f64 > > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         std_function_double__double__::constructor_5_1(
             y.clone(),
             RvalueRef::bind(temporary!(
-                __tmp_8 = Rc::new(RefCell::new(({ adder_6(1.5_f64,) })))
+                __tmp_8 = Rc::new(RefCell::new({ adder_6(1.5_f64,) }))
             )),
         )
     });
@@ -2193,26 +2207,26 @@ fn main_0() -> i32 {
         match (
             {
                 let mut __tmp_10 = {
-                    ({ std_function_int__int__::operator_call(LvalueRef::bind(x.as_pointer()), 2) })
+                    { std_function_int__int__::operator_call(LvalueRef::bind(x.as_pointer()), 2) }
                 };
-                libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((__tmp_10)));
+                libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(__tmp_10));
                 libcc2rs::cout()
             },
             {
-                ({
+                {
                     std_function_double__double__::operator_call(
                         LvalueRef::bind(y.as_pointer()),
                         2_f64,
                     )
-                })
+                }
             },
         ) {
             (__tmp_9, mut __tmp_11) => {
-                __tmp_9.with_mut(|__v: &mut Stream| __v.put((__tmp_11)));
+                __tmp_9.with_mut(|__v: &mut Stream| __v.put(__tmp_11));
             }
         };
         {
-            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(('\n' as i8)));
+            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put('\n' as i8));
         }
     };
     0
@@ -2225,7 +2239,7 @@ pub fn type_info_of_0(mut name: Ptr<i8>) -> LvalueRef<Const<std_type_info>> {
         let mut node: Ptr<Node_7> = (*first_8.with(Value::clone).borrow()).clone();
         'loop_: while !((node).is_null()) {
             'for_body: {
-                if ({
+                if {
                     let mut __it1 =
                         ({ std_type_info::name(LvalueRef::bind(field_ptr!(node, info))) })
                             .to_c_string_iterator();
@@ -2241,7 +2255,7 @@ pub fn type_info_of_0(mut name: Ptr<i8>) -> LvalueRef<Const<std_type_info>> {
                             break 0;
                         }
                     }
-                } == 0)
+                } == 0
                 {
                     return LvalueRef::bind(field_ptr!(node, info));
                 }
@@ -2258,7 +2272,7 @@ pub fn type_info_of_0(mut name: Ptr<i8>) -> LvalueRef<Const<std_type_info>> {
         __p
     };
     first_8.with(|rc| *rc.borrow_mut() = __rhs);
-    return LvalueRef::bind(field_ptr!((*first_8.with(Value::clone).borrow()), info));
+    return LvalueRef::bind(field_ptr!(*first_8.with(Value::clone).borrow(), info));
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]

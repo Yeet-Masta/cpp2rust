@@ -35,7 +35,7 @@ thread_local!(
 pub struct S_int_ {}
 pub fn mine_4(mut n: usize) -> AnyPtr {
     printf!(b"mine %zu\n", n);
-    return libcc2rs::c_malloc((n));
+    return libcc2rs::c_malloc(n);
 }
 pub fn main() {
     __cpp2rust_init_globals();
@@ -48,22 +48,30 @@ fn main_0() -> i32 {
     };
     let mut p: Ptr<i32> = ({ a.take.call(8_usize) }).reinterpret_cast::<i32>();
     elem!(p, 1).write(4);
-    printf!(b"%d\n", (elem!(p, 1).read()));
-    ({ a.give.call((p).to_any()) });
+    printf!(b"%d\n", elem!(p, 1).read());
+    {
+        a.give.call((p).to_any())
+    };
     let mut q: Ptr<i32> =
         ({ (*take_0.with(Value::clone).borrow()).call(4_usize) }).reinterpret_cast::<i32>();
     q.write(5);
-    printf!(b"%d\n", (q.read()));
-    ({ (*give_2.with(Value::clone).borrow()).call((q).to_any()) });
+    printf!(b"%d\n", q.read());
+    {
+        (*give_2.with(Value::clone).borrow()).call((q).to_any())
+    };
     take_0.with(|rc| *rc.borrow_mut() = FnPtr::<fn(usize) -> AnyPtr>::new(mine_4));
     give_2.with(|rc| *rc.borrow_mut() = FnPtr::<fn(AnyPtr)>::new(c_free));
     q = ({ (*take_0.with(Value::clone).borrow()).call(4_usize) }).reinterpret_cast::<i32>();
     q.write(6);
-    printf!(b"%d\n", (q.read()));
-    ({ (*give_2.with(Value::clone).borrow()).call((q).to_any()) });
+    printf!(b"%d\n", q.read());
+    {
+        (*give_2.with(Value::clone).borrow()).call((q).to_any())
+    };
     a.take = FnPtr::<fn(usize) -> AnyPtr>::new(c_malloc);
     a.give = FnPtr::<fn(AnyPtr)>::new(c_free);
-    ({ a.give.call(({ a.take.call(3_usize) })) });
+    {
+        a.give.call({ a.take.call(3_usize) })
+    };
     0
 }
 pub fn __cpp2rust_init_globals() {

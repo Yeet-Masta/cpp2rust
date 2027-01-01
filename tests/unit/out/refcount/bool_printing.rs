@@ -21,52 +21,52 @@ fn main_0() -> i32 {
     let mut i2: i32 = 1;
     {
         {
-            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((true)));
+            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(true));
         };
         {
-            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(('\n' as i8)));
+            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put('\n' as i8));
         }
     };
     {
         {
-            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((false)));
+            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(false));
         };
         {
-            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(('\n' as i8)));
+            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put('\n' as i8));
         }
     };
     {
         {
-            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((i1 != i2)));
+            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(i1 != i2));
         };
         {
-            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(('\n' as i8)));
+            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put('\n' as i8));
         }
     };
     {
         {
-            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((i1 == i2)));
+            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(i1 == i2));
         };
         {
-            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(('\n' as i8)));
+            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put('\n' as i8));
         }
     };
     {
         {
-            let mut __tmp_0 = { ({ foo_0() }) };
-            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((__tmp_0)));
+            let mut __tmp_0 = { { foo_0() } };
+            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(__tmp_0));
         };
         {
-            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(('\n' as i8)));
+            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put('\n' as i8));
         }
     };
     {
         {
-            let mut __tmp_1 = { ({ bar_1() }) };
-            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((__tmp_1)));
+            let mut __tmp_1 = { { bar_1() } };
+            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(__tmp_1));
         };
         {
-            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(('\n' as i8)));
+            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put('\n' as i8));
         }
     };
     return 0;

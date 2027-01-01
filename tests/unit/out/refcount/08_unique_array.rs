@@ -15,7 +15,7 @@ pub struct std_default_delete_intarrarr_ {}
 impl std_default_delete_intarrarr_ {
     pub fn operator_call_3_int(this: LvalueRef<Const<Self>>, mut p: Ptr<i32>) {
         let this = this.const_cast();
-        const _: () = assert!((::std::mem::size_of::<i32>() > 0_usize), "sizeof(T) > 0");;
+        const _: () = assert!(::std::mem::size_of::<i32>() > 0_usize, "sizeof(T) > 0");;
         p.delete();
     }
 }
@@ -78,12 +78,12 @@ impl Destructible for std_unique_ptr_intarrarr__std_default_delete_intarrarr__ {
     fn destroy(this: LvalueRef<Self>) {
         let this = this.as_pointer();
         if !((field!(field!(this, data_), pointer_).cloned()).is_null()) {
-            ({
+            {
                 std___unique_ptr_data_int_ptr__std_default_delete_intarrarr___true_::__destroy(
                     LvalueRef::bind(field_ptr!(this, data_)),
                     field!(field!(this, data_), pointer_).cloned(),
                 )
-            });
+            };
         }
         field!(field!(this, data_), pointer_).write(Ptr::<i32>::null());
     }
@@ -105,7 +105,7 @@ pub fn main() {
 fn main_0() -> i32 {
     object!(
         g,
-        (std_unique_ptr_intarrarr__std_default_delete_intarrarr__),
+        std_unique_ptr_intarrarr__std_default_delete_intarrarr__,
         |g| ({ make_unique_0(g.clone(), 2_usize,) })
     );
     ({
@@ -124,15 +124,15 @@ fn main_0() -> i32 {
     })
     .as_pointer()
     .write(12);
-    let mut g_ptr: Ptr<i32> = ({
+    let mut g_ptr: Ptr<i32> = {
         std_unique_ptr_intarrarr__std_default_delete_intarrarr__::get(LvalueRef::bind(
             g.as_pointer(),
         ))
-    });
+    };
     elem!(g_ptr, 0).write(13);
     elem!(g_ptr, 1).write(14);
     assert!(
-        (((({
+        ((({
             std_unique_ptr_intarrarr__std_default_delete_intarrarr__::operator_index(
                 LvalueRef::bind(g.as_pointer()),
                 0_usize,
@@ -148,7 +148,7 @@ fn main_0() -> i32 {
             })
             .as_pointer()
             .read()))
-            == 27)
+            == 27
     );
     return 0;
 }

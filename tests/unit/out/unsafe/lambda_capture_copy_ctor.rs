@@ -20,14 +20,14 @@ impl Counted {
         this.write(<Self as Default>::default());
     }
     pub unsafe fn constructor_2(this: *mut Self, o: LvalueRef<Const<Counted>>) {
-        let o = (o.as_ptr() as *const Counted);
-        (&raw mut (*this).copies).write((((*o).copies) + (1)));
+        let o = o.as_ptr() as *const Counted;
+        (&raw mut (*this).copies).write(((*o).copies) + (1));
         (&raw mut (*this).moves).write((*o).moves);
     }
     pub unsafe fn constructor_3(this: *mut Self, o: RvalueRef<Counted>) {
-        let o = (o.as_ptr() as *mut Counted);
+        let o = o.as_ptr() as *mut Counted;
         (&raw mut (*this).copies).write((*o).copies);
-        (&raw mut (*this).moves).write((((*o).moves) + (1)));
+        (&raw mut (*this).moves).write(((*o).moves) + (1));
     }
 }
 impl Default for Counted {
@@ -53,17 +53,17 @@ impl Dropped {
         this.write(<Self as Default>::default());
     }
     pub unsafe fn constructor_2(this: *mut Self, _a0: LvalueRef<Const<Dropped>>) {
-        let _a0 = (_a0.as_ptr() as *const Dropped);
+        let _a0 = _a0.as_ptr() as *const Dropped;
         (&raw mut (*this).__empty).write(0);
     }
     pub unsafe fn constructor_3(this: *mut Self, _a0: RvalueRef<Dropped>) {
-        let _a0 = (_a0.as_ptr() as *mut Dropped);
+        let _a0 = _a0.as_ptr() as *mut Dropped;
         (&raw mut (*this).__empty).write(0);
     }
 }
 impl Destructible for Dropped {
     unsafe fn destroy(this: LvalueRef<Self>) {
-        let this = (this.as_ptr() as *mut Dropped);
+        let this = this.as_ptr() as *mut Dropped;
         (*libcc2rs::LazyStatic::get(&raw mut drops_0)).postfix_inc();
     }
 }
@@ -91,15 +91,15 @@ unsafe fn main_0() -> i32 {
             };
         },
         || -> i32 {
-            return (((c.copies) * (10)) + (c.moves));
+            return ((c.copies) * (10)) + (c.moves);
         }
     );
-    assert!(((f.call()) == (10)));
+    assert!((f.call()) == (10));
     let mut g: FnPtr<fn() -> i32> = f.copy_from();
-    assert!(((g.call()) == (20)));
-    assert!(((f.call()) == (10)));
+    assert!((g.call()) == (20));
+    assert!((f.call()) == (10));
     let mut h: FnPtr<fn() -> i32> = f.move_from();
-    assert!(((h.call()) == (11)));
+    assert!((h.call()) == (11));
     let mut returned: i32 = {
         temporary!(__tmp_0: Counted = ZeroInitialization::zero_init());
         (*temporary!(
@@ -123,7 +123,7 @@ unsafe fn main_0() -> i32 {
         ))
         .copies
     };
-    assert!(((returned) == (2)));
+    assert!((returned) == (2));
     let mut arr: [Counted; 2] = std::array::from_fn::<_, 2, _>(|_| <Counted>::default());
     let mut a: FnPtr<fn() -> i32> = lambda!(
         {
@@ -134,21 +134,21 @@ unsafe fn main_0() -> i32 {
                 for __tmp_1 in 0..2 {
                     Counted::constructor_2(
                         &raw mut (*&raw mut __v)[__tmp_1],
-                        LvalueRef::bind(&arr[(__tmp_1)]),
+                        LvalueRef::bind(&arr[__tmp_1]),
                     );
                 }
                 __v
             };
         },
         || -> i32 {
-            return ((arr[(0) as usize].copies) + (arr[(1) as usize].copies));
+            return (arr[(0) as usize].copies) + (arr[(1) as usize].copies);
         }
     );
-    assert!(((a.call()) == (2)));
+    assert!((a.call()) == (2));
     let mut a2: FnPtr<fn() -> i32> = a.copy_from();
-    assert!(((a2.call()) == (4)));
+    assert!((a2.call()) == (4));
     let mut a3: FnPtr<fn() -> i32> = a.move_from();
-    assert!(((a3.call()) == (2)));
+    assert!((a3.call()) == (2));
     {
         let mut m: FnPtr<fn()> = lambda!(
             {
@@ -162,7 +162,7 @@ unsafe fn main_0() -> i32 {
         let mut m2: FnPtr<fn()> = m.move_from();
         let _dtor_m2 = DestroyGuard::new(&raw mut m2);
     }
-    assert!(((*libcc2rs::LazyStatic::get(&raw mut drops_0)) == (2)));
+    assert!((*libcc2rs::LazyStatic::get(&raw mut drops_0)) == (2));
     {
         let mut k: FnPtr<fn()> = lambda!(
             {
@@ -176,7 +176,7 @@ unsafe fn main_0() -> i32 {
         let mut k2: FnPtr<fn()> = k.copy_from();
         let _dtor_k2 = DestroyGuard::new(&raw mut k2);
     }
-    assert!(((*libcc2rs::LazyStatic::get(&raw mut drops_0)) == (4)));
+    assert!((*libcc2rs::LazyStatic::get(&raw mut drops_0)) == (4));
     {
         let mut inner: FnPtr<fn()> = lambda!(
             {
@@ -195,7 +195,7 @@ unsafe fn main_0() -> i32 {
         );
         let _dtor_outer = DestroyGuard::new(&raw mut outer);
     }
-    assert!(((*libcc2rs::LazyStatic::get(&raw mut drops_0)) == (6)));
+    assert!((*libcc2rs::LazyStatic::get(&raw mut drops_0)) == (6));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {

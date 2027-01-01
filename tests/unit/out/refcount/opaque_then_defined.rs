@@ -37,8 +37,8 @@ fn main_0() -> i32 {
         head: (n.as_pointer()),
         size: 1,
     };
-    assert!((field!(l.head, value).read() == 42));
-    assert!((l.size == 1));
+    assert!(field!(l.head, value).read() == 42);
+    assert!(l.size == 1);
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

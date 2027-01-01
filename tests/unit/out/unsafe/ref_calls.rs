@@ -11,7 +11,7 @@ pub unsafe fn bar_0() -> i32 {
     return 1;
 }
 pub unsafe fn foo_1(x: LvalueRef<i32>) -> LvalueRef<i32> {
-    let x = (x.as_ptr() as *mut i32);
+    let x = x.as_ptr() as *mut i32;
     return LvalueRef::bind(x);
 }
 pub fn main() {
@@ -22,14 +22,14 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     let mut x: i32 = 5;
-    let mut y: i32 = (*((foo_1(LvalueRef::bind(&mut x))).as_ptr() as *mut i32));
-    let z: *mut i32 = ((foo_1(LvalueRef::bind(&mut x))).as_ptr() as *mut i32);
+    let mut y: i32 = *((foo_1(LvalueRef::bind(&mut x))).as_ptr() as *mut i32);
+    let z: *mut i32 = (foo_1(LvalueRef::bind(&mut x))).as_ptr() as *mut i32;
     assert!(
-        (((((*((foo_1(LvalueRef::bind(&mut x),)).as_ptr() as *mut i32))
+        ((((*((foo_1(LvalueRef::bind(&mut x),)).as_ptr() as *mut i32))
             + (*((foo_1(LvalueRef::bind(&mut y),)).as_ptr() as *mut i32)))
             + (*((foo_1(LvalueRef::bind(z),)).as_ptr() as *mut i32)))
             + (bar_0()))
-            == (16))
+            == (16)
     );
     return 0;
 }

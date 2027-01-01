@@ -40,10 +40,10 @@ pub static mut storage_0: std::cell::LazyCell<[i32; 4]> =
     std::cell::LazyCell::new(|| unsafe { [1, 2, 3, 4] });
 impl Destructible for W {
     unsafe fn destroy(this: LvalueRef<Self>) {
-        let this = (this.as_ptr() as *mut W);
+        let this = this.as_ptr() as *mut W;
         libc::printf(
             c"~W %d\n".as_ptr() as *const libc::c_char,
-            ((*this).own_ as i32),
+            (*this).own_ as i32,
         );
     }
 }
@@ -57,9 +57,9 @@ unsafe fn main_0() -> i32 {
     object!(w, W::constructor_1(3));
     libc::printf(
         c"%d %d %d\n".as_ptr() as *const libc::c_char,
-        (w.n_),
-        (w.own_ as i32),
-        (*w.b_.offset((2) as isize)),
+        w.n_,
+        w.own_ as i32,
+        *w.b_.offset((2) as isize),
     );
     0
 }

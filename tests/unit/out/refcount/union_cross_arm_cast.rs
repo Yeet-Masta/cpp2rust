@@ -68,36 +68,36 @@ fn main_0() -> i32 {
     let c: Value<Container> = <Value<Container>>::default();
     {
         let mut __tmp_0 = { (c.as_pointer()).to_any() };
-        (__tmp_0).memset((0) as u8, (68usize));
-        ((__tmp_0).clone())
+        (__tmp_0).memset((0) as u8, 68usize);
+        (__tmp_0).clone()
     };
     field!(anon_0::a(field_ptr!(c.as_pointer(), u)), code).write(10_u16);
-    (*c.borrow_mut()).len = (28usize as u32);
+    (*c.borrow_mut()).len = 28usize as u32;
     field!(
-        ((anon_0::a(field_ptr!(c.as_pointer(), u)))
+        (anon_0::a(field_ptr!(c.as_pointer(), u)))
             .to_any()
-            .reinterpret_cast::<shape_b>()),
+            .reinterpret_cast::<shape_b>(),
         tail
     )
     .write(3735928559_u32);
-    assert!((field!(anon_0::b(field_ptr!(c.as_pointer(), u)), tail).read() == 3735928559_u32));
-    assert!(((field!(anon_0::b(field_ptr!(c.as_pointer(), u)), code).read() as i32) == 10));
+    assert!(field!(anon_0::b(field_ptr!(c.as_pointer(), u)), tail).read() == 3735928559_u32);
+    assert!((field!(anon_0::b(field_ptr!(c.as_pointer(), u)), code).read() as i32) == 10);
     field!(anon_0::b(field_ptr!(c.as_pointer(), u)), lo).write(8080_u16);
     assert!(
-        (((elem!(
-            ((anon_0::raw_(field_ptr!(c.as_pointer(), u))).reinterpret_cast::<u8>()),
+        ((elem!(
+            (anon_0::raw_(field_ptr!(c.as_pointer(), u))).reinterpret_cast::<u8>(),
             2
         )
         .read()) as i32)
-            == 144)
+            == 144
     );
     assert!(
-        (((elem!(
-            ((anon_0::raw_(field_ptr!(c.as_pointer(), u))).reinterpret_cast::<u8>()),
+        ((elem!(
+            (anon_0::raw_(field_ptr!(c.as_pointer(), u))).reinterpret_cast::<u8>(),
             3
         )
         .read()) as i32)
-            == 31)
+            == 31
     );
     return 0;
 }

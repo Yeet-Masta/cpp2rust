@@ -19,7 +19,7 @@ pub struct Counted {
 }
 impl Destructible for Counted {
     unsafe fn destroy(this: LvalueRef<Self>) {
-        let this = (this.as_ptr() as *mut Counted);
+        let this = this.as_ptr() as *mut Counted;
         (*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_0)).postfix_inc();
     }
 }
@@ -34,47 +34,44 @@ pub struct Holder {
 }
 impl Holder {
     pub unsafe fn constructor_3(this: *mut Self, _a0: RvalueRef<Holder>) {
-        let _a0 = (_a0.as_ptr() as *mut Holder);
-        Constructor::construct(
-            (&raw mut (*this).items),
-            ((&mut (*_a0).items).bind_rvalue(),),
-        );
+        let _a0 = _a0.as_ptr() as *mut Holder;
+        Constructor::construct(&raw mut (*this).items, ((&mut (*_a0).items).bind_rvalue(),));
     }
     pub unsafe fn constructor_1(this: *mut Self) {
-        Constructor::construct((&raw mut (*this).items), ());
+        Constructor::construct(&raw mut (*this).items, ());
     }
 }
 pub unsafe fn test_1() {
     (*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_0)) = 0;
     {
-        object!(v, (CxxVector<Counted>), |v| Constructor::construct(
-            (v),
-            ((3_usize),)
+        object!(v, CxxVector<Counted>, |v| Constructor::construct(
+            v,
+            (3_usize,)
         ));
-        assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_0)) == (0)));
+        assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_0)) == (0));
     }
-    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_0)) == (3)));
+    assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_0)) == (3));
 }
 pub unsafe fn test_2() {
     {
-        object!(h, (Holder), |h| {
-            Constructor::construct((&raw mut (*h).items), ((2_usize),));
+        object!(h, Holder, |h| {
+            Constructor::construct(&raw mut (*h).items, (2_usize,));
         });
         (*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_0)) = 0;
     }
-    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_0)) == (2)));
+    assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_0)) == (2));
 }
 pub unsafe fn test_3() {
     (*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_0)) = 0;
     let mut p: *mut CxxVector<Counted> = {
         let __p: *mut CxxVector<Counted> = Box::leak(Box::new(<CxxVector<Counted>>::zero_init()));
-        Constructor::construct((__p), ((4_usize),));
+        Constructor::construct(__p, (4_usize,));
         __p
     };
-    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_0)) == (0)));
+    assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_0)) == (0));
     Destructible::destroy(ReferenceBinding::bind_lvalue(p));
-    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_0)) == (4)));
-    c_free((p as *mut ::libc::c_void));
+    assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_0)) == (4));
+    c_free(p as *mut ::libc::c_void);
 }
 pub fn main() {
     unsafe {
@@ -91,7 +88,7 @@ unsafe fn main_0() -> i32 {
 impl Constructor<(LvalueRef<Const<Self>>,)> for Counted {
     unsafe fn construct(__return: *mut Self, __args: (LvalueRef<Const<Self>>,)) {
         let (args,) = __args;
-        let args = (args.as_ptr() as *const Self);
+        let args = args.as_ptr() as *const Self;
         __return.write((*args).clone());
     }
 }
@@ -104,7 +101,7 @@ impl Constructor<()> for Counted {
 impl Constructor<(RvalueRef<Self>,)> for Counted {
     unsafe fn construct(__return: *mut Self, __args: (RvalueRef<Self>,)) {
         let (args,) = __args;
-        let args = (args.as_ptr() as *mut Self);
+        let args = args.as_ptr() as *mut Self;
         __return.write((*args).clone());
     }
 }

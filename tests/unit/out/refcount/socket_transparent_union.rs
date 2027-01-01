@@ -13,22 +13,22 @@ pub fn main() {
 fn main_0() -> i32 {
     let mut fd: i32 = 0;
     let ssloc: Value<libcc2rs::SockaddrStorage> = Rc::new(RefCell::new(Default::default()));
-    let slen: Value<libc::socklen_t> = Rc::new(RefCell::new((128usize as libc::socklen_t)));
+    let slen: Value<libc::socklen_t> = Rc::new(RefCell::new(128usize as libc::socklen_t));
     assert!(
-        (libcc2rs::c_getsockname(
-            (fd),
-            ((ssloc.as_pointer()).reinterpret_cast::<libcc2rs::Sockaddr>()),
-            (slen.as_pointer())
-        ) == -1_i32)
+        libcc2rs::c_getsockname(
+            fd,
+            (ssloc.as_pointer()).reinterpret_cast::<libcc2rs::Sockaddr>(),
+            slen.as_pointer()
+        ) == -1_i32
     );
     let sin: Value<libcc2rs::SockaddrIn> = Rc::new(RefCell::new(Default::default()));
-    let inlen: Value<libc::socklen_t> = Rc::new(RefCell::new((16usize as libc::socklen_t)));
+    let inlen: Value<libc::socklen_t> = Rc::new(RefCell::new(16usize as libc::socklen_t));
     assert!(
-        (libcc2rs::c_getsockname(
-            (fd),
-            ((sin.as_pointer()).reinterpret_cast::<libcc2rs::Sockaddr>()),
-            (inlen.as_pointer())
-        ) == -1_i32)
+        libcc2rs::c_getsockname(
+            fd,
+            (sin.as_pointer()).reinterpret_cast::<libcc2rs::Sockaddr>(),
+            inlen.as_pointer()
+        ) == -1_i32
     );
     return 0;
 }

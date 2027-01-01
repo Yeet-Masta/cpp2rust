@@ -82,9 +82,9 @@ impl Rec {
         let mut s: f32 = 0_f32;
         {
             let mut i: i32 = 0;
-            'loop_: while (i < 3) {
+            'loop_: while i < 3 {
                 'for_body: {
-                    s += (array_elem!(this, f, i).read());
+                    s += array_elem!(this, f, i).read();
                 }
                 i.postfix_inc();
             }
@@ -107,19 +107,19 @@ pub fn get_0(mut p: Ptr<u8>) -> u32 {
     let t: Value<u32> = Rc::new(RefCell::new(0_u32));
     {
         let mut __tmp_0 = { (t.as_pointer()).to_any() };
-        (__tmp_0).memcpy(&((p).to_any()), (::std::mem::size_of::<u32>()));
-        ((__tmp_0).clone())
+        (__tmp_0).memcpy(&((p).to_any()), ::std::mem::size_of::<u32>());
+        (__tmp_0).clone()
     };
-    return (*t.borrow());
+    return *t.borrow();
 }
 pub fn get_1(mut p: Ptr<u8>) -> u64 {
     let t: Value<u64> = Rc::new(RefCell::new(0_u64));
     {
         let mut __tmp_1 = { (t.as_pointer()).to_any() };
-        (__tmp_1).memcpy(&((p).to_any()), (::std::mem::size_of::<u64>()));
-        ((__tmp_1).clone())
+        (__tmp_1).memcpy(&((p).to_any()), ::std::mem::size_of::<u64>());
+        (__tmp_1).clone()
     };
-    return (*t.borrow());
+    return *t.borrow();
 }
 pub fn main() {
     __cpp2rust_init_globals();
@@ -138,11 +138,11 @@ fn main_0() -> i32 {
     t.b += 5;
     t.c *= 2_f64;
     t.c.postfix_inc();
-    let mut z: i32 = ({
+    let mut z: i32 = {
         t.b = 9;
         t.b
-    });
-    printf!(b"%d %d %d %.1f %d\n", old, t.b, z, t.c, (t.d as i32));
+    };
+    printf!(b"%d %d %d %.1f %d\n", old, t.b, z, t.c, t.d as i32);
     object!(r, Rec::constructor_1());
     (*r.borrow_mut()).in_.y = { ({ (*r.borrow()).in_.y }).wrapping_add(10_u32) };
     (*r.borrow_mut()).in_.x.postfix_inc();
@@ -154,68 +154,66 @@ fn main_0() -> i32 {
     {
         match ({ 30 }, { r.as_pointer() }) {
             (__tmp_2, __tmp_3) => __tmp_3.with_mut(|__tmp_3| {
-                (*__tmp_3).flags = (((((*__tmp_3).flags as i32) + __tmp_2) as u32) & 0x1f);
+                (*__tmp_3).flags = ((((*__tmp_3).flags as i32) + __tmp_2) as u32) & 0x1f;
             }),
         }
     };
     {
         match ({}, { r.as_pointer() }) {
             (_, __tmp_4) => __tmp_4.with_mut(|__tmp_4| {
-                (*__tmp_4).rest = (((*__tmp_4).rest.wrapping_sub(1)) & 0x7ff);
+                (*__tmp_4).rest = ((*__tmp_4).rest.wrapping_sub(1)) & 0x7ff;
             }),
         }
     };
     printf!(
         b"%u %u %llu %.1f %d %d %s\n",
-        ({ (*r.borrow()).in_.x } as i32),
+        { (*r.borrow()).in_.x } as i32,
         { (*r.borrow()).in_.y },
-        ({ Rec::next(LvalueRef::bind(r.as_pointer()),) }),
-        (({ Rec::sum(LvalueRef::bind(r.as_pointer()),) }) as f64),
-        ({ (*r.borrow()).flags } as i32),
-        ({ (*r.borrow()).rest } as i32),
+        { Rec::next(LvalueRef::bind(r.as_pointer()),) },
+        ({ Rec::sum(LvalueRef::bind(r.as_pointer()),) }) as f64,
+        { (*r.borrow()).flags } as i32,
+        { (*r.borrow()).rest } as i32,
         { (*r.borrow()).name.clone() }
     );
     let b: Value<Box<[u8]>> = Rc::new(RefCell::new((0..39).map(|_| 0_u8).collect::<Box<[u8]>>()));
     {
         let mut __tmp_5 = { (b.decay()).to_any() };
-        (__tmp_5).memcpy(&((r.as_pointer()).to_any()), (39usize));
-        ((__tmp_5).clone())
+        (__tmp_5).memcpy(&((r.as_pointer()).to_any()), 39usize);
+        (__tmp_5).clone()
     };
-    printf!(
-        b"%u %llu\n",
-        ({ get_0(b.decay().offset((5) as isize),) }),
-        ({ get_1(b.decay().offset((9) as isize),) })
-    );
+    printf!(b"%u %llu\n", { get_0(b.decay().offset((5) as isize),) }, {
+        get_1(b.decay().offset((9) as isize))
+    });
     let mut s: Rec = (*r.borrow()).clone();
     let mut in_: Inner = s.in_;
     in_.y = 1_u32;
     s.in_ = in_;
-    object!(mut v, (CxxVector<Rec>), |v| CxxVector::construct(
-        (v),
-        ((2_usize), ((s).clone()))
+    object!(mut v, CxxVector<Rec>, |v| CxxVector::construct(
+        v,
+        (2_usize, (s).clone())
     ));
-    field!((v).element((1_usize)), id).write(77_u64);
-    field!((v).element((1_usize)), name).with_mut(|__v| __v.postfix_inc());
+    field!((v).element(1_usize), id).write(77_u64);
+    field!((v).element(1_usize), name).with_mut(|__v| __v.postfix_inc());
     printf!(
         b"%u %u %llu %s\n",
         { (*r.borrow()).in_.y },
-        field!(field!((v).element((0_usize)), in_), y).read(),
-        field!((v).element((1_usize)), id).read(),
-        field!((v).element((1_usize)), name).cloned()
+        field!(field!((v).element(0_usize), in_), y).read(),
+        field!((v).element(1_usize), id).read(),
+        field!((v).element(1_usize), name).cloned()
     );
-    let mut p: Ptr<Rec> = ((v).element((0_usize)));
-    field!(p, id).write(if (field!(field!(p, in_), y).read() != 0) {
+    let mut p: Ptr<Rec> = (v).element(0_usize);
+    field!(p, id).write(if field!(field!(p, in_), y).read() != 0 {
         (field!(p, id).read()).wrapping_add(1_u64)
     } else {
         0_u64
     });
     let mut raw_: Ptr<u8> = (field_ptr!(p, id)).reinterpret_cast::<u8>();
-    printf!(b"%d\n", ((elem!(raw_, 0).read()) as i32));
+    printf!(b"%d\n", (elem!(raw_, 0).read()) as i32);
     array_elem!(p, f, field!(p, kind).read()).write(8_f32);
     printf!(
         b"%.1f %d\n",
-        (array_elem!(p, f, 1).read() as f64),
-        (((field!(p, id).read() > 5_u64) && (array_elem!(p, f, 1).read() < 9_f32)) as i32)
+        array_elem!(p, f, 1).read() as f64,
+        ((field!(p, id).read() > 5_u64) && (array_elem!(p, f, 1).read() < 9_f32)) as i32
     );
     0
 }

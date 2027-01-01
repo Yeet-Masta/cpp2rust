@@ -31,8 +31,8 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    assert!((({ default_first_0(1,) }) == 1));
-    assert!((({ default_first_0(99,) }) == 7));
+    assert!(({ default_first_0(1,) }) == 1);
+    assert!(({ default_first_0(99,) }) == 7);
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

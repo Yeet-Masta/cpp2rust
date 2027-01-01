@@ -17,10 +17,10 @@ pub struct std_default_delete_Inner_ {
 }
 impl std_default_delete_Inner_ {
     pub unsafe fn operator_call(this: LvalueRef<Const<Self>>, mut p: *mut Inner) {
-        let this = (this.as_ptr() as *const std_default_delete_Inner_);
+        let this = this.as_ptr() as *const std_default_delete_Inner_;
         const _: () = assert!(true, "!is_void<T>::value");;
         const _: () = assert!(
-            ((::std::mem::size_of::<Inner>()) > (0_usize)),
+            (::std::mem::size_of::<Inner>()) > (0_usize),
             "sizeof(T) > 0"
         );;
         {
@@ -41,10 +41,10 @@ pub struct std_default_delete_Outer_ {
 }
 impl std_default_delete_Outer_ {
     pub unsafe fn operator_call(this: LvalueRef<Const<Self>>, mut p: *mut Outer) {
-        let this = (this.as_ptr() as *const std_default_delete_Outer_);
+        let this = this.as_ptr() as *const std_default_delete_Outer_;
         const _: () = assert!(true, "!is_void<T>::value");;
         const _: () = assert!(
-            ((::std::mem::size_of::<Outer>()) > (0_usize)),
+            (::std::mem::size_of::<Outer>()) > (0_usize),
             "sizeof(T) > 0"
         );;
         {
@@ -66,12 +66,9 @@ pub struct std_default_delete_int_ {
 }
 impl std_default_delete_int_ {
     pub unsafe fn operator_call(this: LvalueRef<Const<Self>>, mut p: *mut i32) {
-        let this = (this.as_ptr() as *const std_default_delete_int_);
+        let this = this.as_ptr() as *const std_default_delete_int_;
         const _: () = assert!(true, "!is_void<T>::value");;
-        const _: () = assert!(
-            ((::std::mem::size_of::<i32>()) > (0_usize)),
-            "sizeof(T) > 0"
-        );;
+        const _: () = assert!((::std::mem::size_of::<i32>()) > (0_usize), "sizeof(T) > 0");;
         {
             let __p = p;
             if !__p.is_null() {
@@ -87,8 +84,8 @@ impl std___unique_ptr_data_Inner_ptr__std_default_delete_Inner___true_ {
         _a1: LvalueRef<std___unique_ptr_data_Inner_ptr__std_default_delete_Inner___true_>,
         mut _a2: TrueType,
     ) {
-        let _a1 = (_a1.as_ptr()
-            as *mut std___unique_ptr_data_Inner_ptr__std_default_delete_Inner___true_);
+        let _a1 =
+            _a1.as_ptr() as *mut std___unique_ptr_data_Inner_ptr__std_default_delete_Inner___true_;
         (&raw mut (*this).pointer_).write(p);
     }
 }
@@ -108,14 +105,14 @@ impl std___unique_ptr_data_Inner_ptr__std_default_delete_Inner___true_ {
         (&raw mut (*this).pointer_).write(p);
     }
     pub unsafe fn __destroy(this: LvalueRef<Self>, mut p: *mut Inner) {
-        let this = (this.as_ptr()
-            as *mut std___unique_ptr_data_Inner_ptr__std_default_delete_Inner___true_);
+        let this =
+            this.as_ptr() as *mut std___unique_ptr_data_Inner_ptr__std_default_delete_Inner___true_;
         let mut deleter: std_default_delete_Inner_ = <std_default_delete_Inner_>::default();
         std_default_delete_Inner_::operator_call(LvalueRef::bind(&raw const deleter), p);
     }
     pub unsafe fn __reset(this: LvalueRef<Self>, mut p: *mut Inner) {
-        let this = (this.as_ptr()
-            as *mut std___unique_ptr_data_Inner_ptr__std_default_delete_Inner___true_);
+        let this =
+            this.as_ptr() as *mut std___unique_ptr_data_Inner_ptr__std_default_delete_Inner___true_;
         let mut old: *mut Inner = (*this).pointer_;
         (*this).pointer_ = p;
         if !((old).is_null()) {
@@ -130,10 +127,10 @@ impl std___unique_ptr_data_Inner_ptr__std_default_delete_Inner___true_ {
         mut p: *mut Inner,
         _a1: LvalueRef<std___unique_ptr_data_Inner_ptr__std_default_delete_Inner___true_>,
     ) {
-        let this = (this.as_ptr()
-            as *mut std___unique_ptr_data_Inner_ptr__std_default_delete_Inner___true_);
-        let _a1 = (_a1.as_ptr()
-            as *mut std___unique_ptr_data_Inner_ptr__std_default_delete_Inner___true_);
+        let this =
+            this.as_ptr() as *mut std___unique_ptr_data_Inner_ptr__std_default_delete_Inner___true_;
+        let _a1 =
+            _a1.as_ptr() as *mut std___unique_ptr_data_Inner_ptr__std_default_delete_Inner___true_;
         std___unique_ptr_data_Inner_ptr__std_default_delete_Inner___true_::__reset(
             LvalueRef::bind(this),
             p,
@@ -162,8 +159,8 @@ impl std___unique_ptr_data_Outer_ptr__std_default_delete_Outer___true_ {
         (&raw mut (*this).pointer_).write(p);
     }
     pub unsafe fn __destroy(this: LvalueRef<Self>, mut p: *mut Outer) {
-        let this = (this.as_ptr()
-            as *mut std___unique_ptr_data_Outer_ptr__std_default_delete_Outer___true_);
+        let this =
+            this.as_ptr() as *mut std___unique_ptr_data_Outer_ptr__std_default_delete_Outer___true_;
         let mut deleter: std_default_delete_Outer_ = <std_default_delete_Outer_>::default();
         std_default_delete_Outer_::operator_call(LvalueRef::bind(&raw const deleter), p);
     }
@@ -182,7 +179,7 @@ impl std___unique_ptr_data_int_ptr__std_default_delete_int___true_ {
     }
     pub unsafe fn __destroy(this: LvalueRef<Self>, mut p: *mut i32) {
         let this =
-            (this.as_ptr() as *mut std___unique_ptr_data_int_ptr__std_default_delete_int___true_);
+            this.as_ptr() as *mut std___unique_ptr_data_int_ptr__std_default_delete_int___true_;
         let mut deleter: std_default_delete_int_ = <std_default_delete_int_>::default();
         std_default_delete_int_::operator_call(LvalueRef::bind(&raw const deleter), p);
     }
@@ -213,7 +210,7 @@ impl std_unique_ptr_Inner__std_default_delete_Inner__ {
         this: *mut Self,
         other: RvalueRef<std_unique_ptr_Inner__std_default_delete_Inner__>,
     ) {
-        let other = (other.as_ptr() as *mut std_unique_ptr_Inner__std_default_delete_Inner__);
+        let other = other.as_ptr() as *mut std_unique_ptr_Inner__std_default_delete_Inner__;
         std___unique_ptr_data_Inner_ptr__std_default_delete_Inner___true_::constructor_4_1(
             &raw mut (*this).data_,
             std_unique_ptr_Inner__std_default_delete_Inner__::release(LvalueRef::bind(
@@ -224,11 +221,11 @@ impl std_unique_ptr_Inner__std_default_delete_Inner__ {
         );
     }
     pub unsafe fn operator_arrow(this: LvalueRef<Const<Self>>) -> *mut Inner {
-        let this = (this.as_ptr() as *const std_unique_ptr_Inner__std_default_delete_Inner__);
+        let this = this.as_ptr() as *const std_unique_ptr_Inner__std_default_delete_Inner__;
         return (*this).data_.pointer_;
     }
     pub unsafe fn release(this: LvalueRef<Self>) -> *mut Inner {
-        let this = (this.as_ptr() as *mut std_unique_ptr_Inner__std_default_delete_Inner__);
+        let this = this.as_ptr() as *mut std_unique_ptr_Inner__std_default_delete_Inner__;
         let mut p: *mut Inner = (*this).data_.pointer_;
         (*this).data_.pointer_ = std::ptr::null_mut();
         return p;
@@ -236,15 +233,15 @@ impl std_unique_ptr_Inner__std_default_delete_Inner__ {
 }
 impl Destructible for std_unique_ptr_Inner__std_default_delete_Inner__ {
     unsafe fn destroy(this: LvalueRef<Self>) {
-        let this = (this.as_ptr() as *mut std_unique_ptr_Inner__std_default_delete_Inner__);
+        let this = this.as_ptr() as *mut std_unique_ptr_Inner__std_default_delete_Inner__;
         if !(((*this).data_.pointer_).is_null()) {
-            ({
+            {
                 let _p: *mut Inner = (*this).data_.pointer_;
                 std___unique_ptr_data_Inner_ptr__std_default_delete_Inner___true_::__destroy(
                     LvalueRef::bind(&raw mut (*this).data_),
                     _p,
                 )
-            });
+            };
         }
         (*this).data_.pointer_ = std::ptr::null_mut();
     }
@@ -254,16 +251,16 @@ impl MoveAssignable for std_unique_ptr_Inner__std_default_delete_Inner__ {
         this: LvalueRef<Self>,
         other: RvalueRef<std_unique_ptr_Inner__std_default_delete_Inner__>,
     ) -> LvalueRef<std_unique_ptr_Inner__std_default_delete_Inner__> {
-        let this = (this.as_ptr() as *mut std_unique_ptr_Inner__std_default_delete_Inner__);
-        let other = (other.as_ptr() as *mut std_unique_ptr_Inner__std_default_delete_Inner__);
-        ({
+        let this = this.as_ptr() as *mut std_unique_ptr_Inner__std_default_delete_Inner__;
+        let other = other.as_ptr() as *mut std_unique_ptr_Inner__std_default_delete_Inner__;
+        {
             let _p: *mut Inner = std_unique_ptr_Inner__std_default_delete_Inner__::release(
                 LvalueRef::bind(&raw mut (*other)),
             );
             let _arg1: *mut std___unique_ptr_data_Inner_ptr__std_default_delete_Inner___true_ =
                 &mut (*other).data_;
             std___unique_ptr_data_Inner_ptr__std_default_delete_Inner___true_::__assign_8_struct_Inner_ptr_struct_std_default_delete_struct_Inner__1 ( LvalueRef::bind(&raw mut ( * this ) . data_ ) , _p , LvalueRef ::bind ( _arg1 ) , )
-        });
+        };
         return LvalueRef::bind(&mut (*this));
     }
 }
@@ -284,21 +281,21 @@ pub struct std_unique_ptr_Outer__std_default_delete_Outer__ {
 }
 impl std_unique_ptr_Outer__std_default_delete_Outer__ {
     pub unsafe fn operator_arrow(this: LvalueRef<Const<Self>>) -> *mut Outer {
-        let this = (this.as_ptr() as *const std_unique_ptr_Outer__std_default_delete_Outer__);
+        let this = this.as_ptr() as *const std_unique_ptr_Outer__std_default_delete_Outer__;
         return (*this).data_.pointer_;
     }
 }
 impl Destructible for std_unique_ptr_Outer__std_default_delete_Outer__ {
     unsafe fn destroy(this: LvalueRef<Self>) {
-        let this = (this.as_ptr() as *mut std_unique_ptr_Outer__std_default_delete_Outer__);
+        let this = this.as_ptr() as *mut std_unique_ptr_Outer__std_default_delete_Outer__;
         if !(((*this).data_.pointer_).is_null()) {
-            ({
+            {
                 let _p: *mut Outer = (*this).data_.pointer_;
                 std___unique_ptr_data_Outer_ptr__std_default_delete_Outer___true_::__destroy(
                     LvalueRef::bind(&raw mut (*this).data_),
                     _p,
                 )
-            });
+            };
         }
         (*this).data_.pointer_ = std::ptr::null_mut();
     }
@@ -320,21 +317,21 @@ pub struct std_unique_ptr_int__std_default_delete_int__ {
 }
 impl std_unique_ptr_int__std_default_delete_int__ {
     pub unsafe fn operator_deref(this: LvalueRef<Const<Self>>) -> LvalueRef<i32> {
-        let this = (this.as_ptr() as *const std_unique_ptr_int__std_default_delete_int__);
+        let this = this.as_ptr() as *const std_unique_ptr_int__std_default_delete_int__;
         return LvalueRef::bind(&mut (*(*this).data_.pointer_));
     }
 }
 impl Destructible for std_unique_ptr_int__std_default_delete_int__ {
     unsafe fn destroy(this: LvalueRef<Self>) {
-        let this = (this.as_ptr() as *mut std_unique_ptr_int__std_default_delete_int__);
+        let this = this.as_ptr() as *mut std_unique_ptr_int__std_default_delete_int__;
         if !(((*this).data_.pointer_).is_null()) {
-            ({
+            {
                 let _p: *mut i32 = (*this).data_.pointer_;
                 std___unique_ptr_data_int_ptr__std_default_delete_int___true_::__destroy(
                     LvalueRef::bind(&raw mut (*this).data_),
                     _p,
                 )
-            });
+            };
         }
         (*this).data_.pointer_ = std::ptr::null_mut();
     }
@@ -343,10 +340,10 @@ pub unsafe fn make_unique_0(
     __return: *mut std_unique_ptr_Inner__std_default_delete_Inner__,
     args: RvalueRef<Inner>,
 ) {
-    let args = (args.as_ptr() as *mut Inner);
+    let args = args.as_ptr() as *mut Inner;
     std_unique_ptr_Inner__std_default_delete_Inner__::constructor_3_2(
         __return,
-        (Box::leak(Box::new((*args))) as *mut Inner),
+        Box::leak(Box::new(*args)) as *mut Inner,
     );
     return;
 }
@@ -354,7 +351,7 @@ pub unsafe fn make_unique_1(
     __return: *mut std_unique_ptr_Outer__std_default_delete_Outer__,
     args: RvalueRef<Outer>,
 ) {
-    let args = (args.as_ptr() as *mut Outer);
+    let args = args.as_ptr() as *mut Outer;
     std_unique_ptr_Outer__std_default_delete_Outer__::constructor_3_1(__return, {
         let __p: *mut Outer = Box::leak(Box::new(<Outer>::zero_init()));
         Outer::constructor_3(__p, RvalueRef::bind(args));
@@ -366,10 +363,10 @@ pub unsafe fn make_unique_2(
     __return: *mut std_unique_ptr_int__std_default_delete_int__,
     args: RvalueRef<i32>,
 ) {
-    let args = (args.as_ptr() as *mut i32);
+    let args = args.as_ptr() as *mut i32;
     std_unique_ptr_int__std_default_delete_int__::constructor_3_1(
         __return,
-        (Box::leak(Box::new((*args))) as *mut i32),
+        Box::leak(Box::new(*args)) as *mut i32,
     );
     return;
 }
@@ -392,7 +389,7 @@ pub struct Outer {
 }
 impl Outer {
     pub unsafe fn constructor_3(this: *mut Self, _a0: RvalueRef<Outer>) {
-        let _a0 = (_a0.as_ptr() as *mut Outer);
+        let _a0 = _a0.as_ptr() as *mut Outer;
         std_unique_ptr_Inner__std_default_delete_Inner__::constructor_6(
             &raw mut (*this).inner,
             RvalueRef::bind(&mut (*_a0).inner),
@@ -409,21 +406,21 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    object!(o, (std_unique_ptr_Outer__std_default_delete_Outer__), |o| {
+    object!(o, std_unique_ptr_Outer__std_default_delete_Outer__, |o| {
         temporary!(__tmp_1: Inner = ZeroInitialization::zero_init());
         temporary!(__tmp_0: Outer = ZeroInitialization::zero_init());
-        ({
+        {
             temporary!(__tmp_0, {
-                ({
+                {
                     temporary!(__tmp_1 = Inner { x: 10, y: 20 });
                     make_unique_0(
                         &raw mut (*&raw mut __tmp_0).inner,
                         RvalueRef::bind(&mut __tmp_1),
                     )
-                });
+                };
             });
             make_unique_1(o, RvalueRef::bind(&mut __tmp_0))
-        })
+        }
     });
     (*std_unique_ptr_Inner__std_default_delete_Inner__::operator_arrow(LvalueRef::bind(
         &raw const (*std_unique_ptr_Outer__std_default_delete_Outer__::operator_arrow(
@@ -432,48 +429,48 @@ unsafe fn main_0() -> i32 {
         .inner,
     )))
     .x += 5;
-    let mut sum: i32 = (((*std_unique_ptr_Inner__std_default_delete_Inner__::operator_arrow(
-        LvalueRef::bind(
-            &raw const (*std_unique_ptr_Outer__std_default_delete_Outer__::operator_arrow(
-                LvalueRef::bind(&raw const o),
-            ))
-            .inner,
-        ),
-    ))
-    .x)
-        + ((*std_unique_ptr_Inner__std_default_delete_Inner__::operator_arrow(LvalueRef::bind(
+    let mut sum: i32 =
+        ((*std_unique_ptr_Inner__std_default_delete_Inner__::operator_arrow(LvalueRef::bind(
             &raw const (*std_unique_ptr_Outer__std_default_delete_Outer__::operator_arrow(
                 LvalueRef::bind(&raw const o),
             ))
             .inner,
         )))
-        .y));
-    object!(a, (std_unique_ptr_int__std_default_delete_int__), |a| {
+        .x) + ((*std_unique_ptr_Inner__std_default_delete_Inner__::operator_arrow(
+            LvalueRef::bind(
+                &raw const (*std_unique_ptr_Outer__std_default_delete_Outer__::operator_arrow(
+                    LvalueRef::bind(&raw const o),
+                ))
+                .inner,
+            ),
+        ))
+        .y);
+    object!(a, std_unique_ptr_int__std_default_delete_int__, |a| {
         temporary!(__tmp_2: i32 = ZeroInitialization::zero_init());
-        ({
+        {
             temporary!(__tmp_2 = 100);
             make_unique_2(a, RvalueRef::bind(&mut __tmp_2))
-        })
+        }
     });
-    object!(b, (std_unique_ptr_int__std_default_delete_int__), |b| {
+    object!(b, std_unique_ptr_int__std_default_delete_int__, |b| {
         temporary!(__tmp_3: i32 = ZeroInitialization::zero_init());
-        ({
+        {
             temporary!(__tmp_3 = 0);
             make_unique_2(b, RvalueRef::bind(&mut __tmp_3))
-        })
+        }
     });
     (*((std_unique_ptr_int__std_default_delete_int__::operator_deref(LvalueRef::bind(&raw const b)))
-        .as_ptr() as *mut i32)) = (*((std_unique_ptr_int__std_default_delete_int__::operator_deref(
+        .as_ptr() as *mut i32)) = *((std_unique_ptr_int__std_default_delete_int__::operator_deref(
         LvalueRef::bind(&raw const a),
     ))
-    .as_ptr() as *mut i32));
+    .as_ptr() as *mut i32);
     assert!(
-        (((sum)
+        ((sum)
             + (*((std_unique_ptr_int__std_default_delete_int__::operator_deref(LvalueRef::bind(
                 &raw const b
             ),))
             .as_ptr() as *mut i32)))
-            == (135))
+            == (135)
     );
     return 0;
 }

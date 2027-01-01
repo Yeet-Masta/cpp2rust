@@ -29,11 +29,11 @@ pub fn test_0() {
             before: 1,
             elements: Box::<[_]>::from([2, 3, 4]),
         }));
-    assert!((((obj.as_pointer()).member::<Box<[i32]>>(pm).read())[(0) as usize] == 2));
-    assert!((((obj.as_pointer()).member::<Box<[i32]>>(pm).read())[(2) as usize] == 4));
+    assert!(((obj.as_pointer()).member::<Box<[i32]>>(pm).read())[(0) as usize] == 2);
+    assert!(((obj.as_pointer()).member::<Box<[i32]>>(pm).read())[(2) as usize] == 4);
     index!((obj.as_pointer()).member::<Box<[i32]>>(pm), 1).write(7);
-    assert!(((array_elem!(obj.as_pointer(), elements, 1).read()) == 7));
-    assert!(({ (*obj.borrow()).before } == 1));
+    assert!((array_elem!(obj.as_pointer(), elements, 1).read()) == 7);
+    assert!({ (*obj.borrow()).before } == 1);
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -56,18 +56,18 @@ pub fn test_1() {
             first: 3,
             second: 4,
         }));
-    assert!((((obj.as_pointer()).member::<i32>(pm).read()) == 3));
+    assert!(((obj.as_pointer()).member::<i32>(pm).read()) == 3);
     (obj.as_pointer()).member::<i32>(pm).write(5);
-    assert!(({ (*obj.borrow()).first } == 5));
-    assert!(({ (*obj.borrow()).second } == 4));
+    assert!({ (*obj.borrow()).first } == 5);
+    assert!({ (*obj.borrow()).second } == 4);
     pm = DataMemberPointer::from_offset(offset_of_field!(
         p2_pointer_to_data_member_HasTwoInts,
         second
     ) as isize);
-    assert!((((obj.as_pointer()).member::<i32>(pm).read()) == 4));
+    assert!(((obj.as_pointer()).member::<i32>(pm).read()) == 4);
     (obj.as_pointer()).member::<i32>(pm).write(6);
-    assert!(({ (*obj.borrow()).first } == 5));
-    assert!(({ (*obj.borrow()).second } == 6));
+    assert!({ (*obj.borrow()).first } == 5);
+    assert!({ (*obj.borrow()).second } == 6);
 }
 thread_local!(
     pub static pm_2: Value<DataMemberPointer> = Rc::new(RefCell::new(DataMemberPointer::null()));
@@ -84,7 +84,7 @@ pub struct p2_pointer_to_member_of_incomplete_class_CompletedLater {
     pub second: i32,
 }
 pub fn test_3() {
-    assert!(((pm_2.with(|rc| *rc.borrow())).is_null()));
+    assert!((pm_2.with(|rc| *rc.borrow())).is_null());
     pm_2.with(|rc| {
         *rc.borrow_mut() = DataMemberPointer::from_offset(offset_of_field!(
             p2_pointer_to_member_of_incomplete_class_CompletedLater,
@@ -98,10 +98,10 @@ pub fn test_3() {
         }),
     );
     assert!(
-        (((obj.as_pointer())
+        ((obj.as_pointer())
             .member::<i32>(pm_2.with(|rc| *rc.borrow()))
             .read())
-            == 4)
+            == 4
     );
 }
 #[derive(TypeTraits)]
@@ -146,10 +146,10 @@ pub fn test_4() {
         }),
     );
     assert!(
-        (((obj.as_pointer())
-            .member::<i32>(((holder.as_pointer()).member::<DataMemberPointer>(pm).read()))
+        ((obj.as_pointer())
+            .member::<i32>((holder.as_pointer()).member::<DataMemberPointer>(pm).read())
             .read())
-            == 4)
+            == 4
     );
     (holder.as_pointer())
         .member::<DataMemberPointer>(pm)
@@ -158,10 +158,10 @@ pub fn test_4() {
             first
         ) as isize));
     assert!(
-        (((obj.as_pointer())
-            .member::<i32>(({ (*holder.borrow()).selector }))
+        ((obj.as_pointer())
+            .member::<i32>({ (*holder.borrow()).selector })
             .read())
-            == 3)
+            == 3
     );
 }
 pub fn main() {
@@ -169,10 +169,18 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    ({ test_0() });
-    ({ test_1() });
-    ({ test_3() });
-    ({ test_4() });
+    {
+        test_0()
+    };
+    {
+        test_1()
+    };
+    {
+        test_3()
+    };
+    {
+        test_4()
+    };
     return 0;
 }
 pub fn __cpp2rust_init_globals() {

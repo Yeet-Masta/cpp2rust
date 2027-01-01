@@ -32,7 +32,7 @@ impl Default for A {
             A {
                 c: (3_u64 as usize),
                 d: (4_u64 as usize),
-                e: Box::<[_]>::from([(1_u64 as usize), (2_u64 as usize)]),
+                e: Box::<[_]>::from([1_u64 as usize, 2_u64 as usize]),
             }
         }
     }
@@ -58,14 +58,14 @@ fn main_0() -> i32 {
         a: (7_u64 as usize),
         b: (8_usize as u64),
     };
-    let mut p: Ptr<usize> = Ptr::alloc((5_u64 as usize));
-    let mut z: usize = (6_u64 as usize);
+    let mut p: Ptr<usize> = Ptr::alloc(5_u64 as usize);
+    let mut z: usize = 6_u64 as usize;
     let l: Value<FnPtr<fn() -> usize>> = Rc::new(RefCell::new(lambda!(
         {
-            let q: Value<usize> = Rc::new(RefCell::new((9_u64 as usize)));
+            let q: Value<usize> = Rc::new(RefCell::new(9_u64 as usize));
         },
         || -> usize {
-            return (*q.borrow());
+            return *q.borrow();
         }
     )));
     printf!(
@@ -73,11 +73,11 @@ fn main_0() -> i32 {
         a.c,
         a.d,
         a.e[(1) as usize],
-        (p.read()),
+        p.read(),
         g.a,
         g.b,
         z,
-        ({ (*l.borrow()).call() })
+        { (*l.borrow()).call() }
     );
     p.delete();
     0

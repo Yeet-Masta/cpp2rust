@@ -72,7 +72,7 @@ pub fn get_1(c: LvalueRef<Const<Cookie>>) -> i32 {
     return field!(c, x).read();
 }
 pub fn first_2(mut p: Ptr<i32>) -> i32 {
-    return (elem!(p, 0).read());
+    return elem!(p, 0).read();
 }
 pub fn consume_3(cookie: LvalueRef<Const<Cookie>>) -> i32 {
     let cookie = cookie.const_cast();
@@ -80,10 +80,10 @@ pub fn consume_3(cookie: LvalueRef<Const<Cookie>>) -> i32 {
     let mut sum: i32 = 0;
     {
         let mut i: i32 = 0;
-        'loop_: while (i < 4) {
+        'loop_: while i < 4 {
             'for_body: {
-                elem!(c.data, i).write(({ (elem!(c.in_, i).read()) } * { c.x }));
-                sum += (elem!(c.data, i).read());
+                elem!(c.data, i).write({ elem!(c.in_, i).read() } * { c.x });
+                sum += elem!(c.data, i).read();
             }
             i.prefix_inc();
         }
@@ -91,10 +91,12 @@ pub fn consume_3(cookie: LvalueRef<Const<Cookie>>) -> i32 {
     c.x = sum;
     c.inner.a += c.x;
     c.arr[(1) as usize] = c.inner.a;
-    let __rhs = ({ c.arr[(1) as usize] } + { ({ first_2((c.in_).clone()) }) });
+    let __rhs = { c.arr[(1) as usize] } + { { first_2((c.in_).clone()) } };
     c.data.write(__rhs);
-    ({ set_0(c.data.offset((1) as isize), ({ first_2((c.data).clone()) })) });
-    return (c.x + c.inner.b);
+    {
+        set_0(c.data.offset((1) as isize), { first_2((c.data).clone()) })
+    };
+    return c.x + c.inner.b;
 }
 pub fn main() {
     __cpp2rust_init_globals();
@@ -109,26 +111,28 @@ fn main_0() -> i32 {
     (*cookie.borrow_mut()).in_ = in_.decay();
     (*cookie.borrow_mut()).inner.a = 1;
     (*cookie.borrow_mut()).inner.b = 3;
-    assert!((({ consume_3(LvalueRef::bind(cookie.as_pointer()),) }) == 23));
-    assert!(
-        ({
-            ((*data.borrow())[(0) as usize] == 22)
-                && ((*data.borrow())[(1) as usize] == 22)
-                && ((*data.borrow())[(3) as usize] == 8)
-        })
-    );
-    assert!((({ get_1(LvalueRef::bind(cookie.as_pointer()),) }) == 2));
+    assert!(({ consume_3(LvalueRef::bind(cookie.as_pointer()),) }) == 23);
+    assert!({
+        ((*data.borrow())[(0) as usize] == 22)
+            && ((*data.borrow())[(1) as usize] == 22)
+            && ((*data.borrow())[(3) as usize] == 8)
+    });
+    assert!(({ get_1(LvalueRef::bind(cookie.as_pointer()),) }) == 2);
     let mut local: Inner = <Inner>::default();
     local.a = 4;
-    local.b = (local.a * 2);
+    local.b = local.a * 2;
     local.a.postfix_inc();
-    assert!(((local.a + local.b) == 13));
+    assert!((local.a + local.b) == 13);
     let field_addr: Value<Inner> = Rc::new(RefCell::new(Inner { a: 0, b: 0 }));
-    ({ set_0((field_ptr!(field_addr.as_pointer(), b)), 7) });
-    assert!(({ (*field_addr.borrow()).b } == 7));
+    {
+        set_0(field_ptr!(field_addr.as_pointer(), b), 7)
+    };
+    assert!({ (*field_addr.borrow()).b } == 7);
     let counter: Value<Counter> = Rc::new(RefCell::new(<Counter>::default()));
-    ({ Counter::inc(LvalueRef::bind(counter.as_pointer())) });
-    assert!(({ (*counter.borrow()).n } == 1));
+    {
+        Counter::inc(LvalueRef::bind(counter.as_pointer()))
+    };
+    assert!({ (*counter.borrow()).n } == 1);
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

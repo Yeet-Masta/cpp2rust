@@ -11,7 +11,7 @@ pub fn begin_0(arr_: Ptr<i32>) -> Ptr<i32> {
 }
 impl V_intarr3arr_ {
     pub fn constructor_1_1(this: Ptr<Self>, t: Ptr<i32>) {
-        field!(this, r).write((t.to_array(3)));
+        field!(this, r).write(t.to_array(3));
     }
 }
 #[derive(TypeTraits)]
@@ -27,7 +27,7 @@ pub struct V_intarr3arr_ {
 impl V_intarr3arr_ {
     pub fn begin(this: LvalueRef<Const<Self>>) -> Ptr<i32> {
         let this = this.const_cast();
-        return ({ begin_0(field!(this, r).cloned().decay()) });
+        return { begin_0(field!(this, r).cloned().decay()) };
     }
     pub fn base(this: LvalueRef<Const<Self>>) -> Ptr<i32> {
         let this = this.const_cast();
@@ -36,21 +36,16 @@ impl V_intarr3arr_ {
 }
 pub fn test_aa_1() {
     let a: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 3])));
-    let mut p: Ptr<Box<[i32]>> = (a.as_pointer());
+    let mut p: Ptr<Box<[i32]>> = a.as_pointer();
     index!(p, 1).write(7);
     printf!(b"%d ", (*a.borrow())[(1) as usize]);
-    let mut q: Ptr<Box<[i32]>> = (a.as_pointer());
+    let mut q: Ptr<Box<[i32]>> = a.as_pointer();
     index!(q, 2).write(8);
     object!(v, V_intarr3arr_::constructor_1_1(a.decay()));
     printf!(
         b"%d %d\n",
-        ((({ V_intarr3arr_::begin(LvalueRef::bind(v.as_pointer()),) }).offset((1) as isize))
-            .read()),
-        (elem!(
-            ({ V_intarr3arr_::base(LvalueRef::bind(v.as_pointer()),) }),
-            2
-        )
-        .read())
+        (({ V_intarr3arr_::begin(LvalueRef::bind(v.as_pointer()),) }).offset((1) as isize)).read(),
+        elem!({ V_intarr3arr_::base(LvalueRef::bind(v.as_pointer()),) }, 2).read()
     );
 }
 pub fn main() {
@@ -58,7 +53,9 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    ({ test_aa_1() });
+    {
+        test_aa_1()
+    };
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

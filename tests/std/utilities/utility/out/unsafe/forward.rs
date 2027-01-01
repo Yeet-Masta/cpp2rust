@@ -10,8 +10,8 @@ use std::rc::Rc;
 pub unsafe fn test_0() {
     let mut source: i32 = 1;
     let mut target: i32 = source;
-    assert!(((target) == (1)));
-    assert!(((source) == (1)));
+    assert!((target) == (1));
+    assert!((source) == (1));
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -26,28 +26,25 @@ pub unsafe fn test_1() {
     let mut source: p9_move_trivially_copyable_Point =
         p9_move_trivially_copyable_Point { x: 1, y: 2 };
     let mut target: p9_move_trivially_copyable_Point = source;
-    assert!((((target.x) == (1)) && ((target.y) == (2))));
-    assert!((((source.x) == (1)) && ((source.y) == (2))));
+    assert!(((target.x) == (1)) && ((target.y) == (2)));
+    assert!(((source.x) == (1)) && ((source.y) == (2)));
     let mut assigned: p9_move_trivially_copyable_Point =
         p9_move_trivially_copyable_Point { x: 0, y: 0 };
     let mut other: p9_move_trivially_copyable_Point =
         p9_move_trivially_copyable_Point { x: 3, y: 4 };
     assigned = other;
-    assert!((((assigned.x) == (3)) && ((assigned.y) == (4))));
-    assert!((((other.x) == (3)) && ((other.y) == (4))));
+    assert!(((assigned.x) == (3)) && ((assigned.y) == (4)));
+    assert!(((other.x) == (3)) && ((other.y) == (4)));
     object!(
         points,
-        (CxxVector<p9_move_trivially_copyable_Point>),
-        |points| Constructor::construct((points), ())
+        CxxVector<p9_move_trivially_copyable_Point>,
+        |points| Constructor::construct(points, ())
     );
     let mut element: p9_move_trivially_copyable_Point =
         p9_move_trivially_copyable_Point { x: 5, y: 6 };
-    CxxVector::push_back((&mut points).bind_lvalue(), (element));
-    assert!(
-        ((((*(points).element((0_usize))).x) == (5))
-            && (((*(points).element((0_usize))).y) == (6)))
-    );
-    assert!((((element.x) == (5)) && ((element.y) == (6))));
+    CxxVector::push_back((&mut points).bind_lvalue(), element);
+    assert!((((*(points).element(0_usize)).x) == (5)) && (((*(points).element(0_usize)).y) == (6)));
+    assert!(((element.x) == (5)) && ((element.y) == (6)));
 }
 #[repr(C)]
 #[derive(TypeTraits, CppRecord, Destructible, TriviallyDestructible)]
@@ -59,7 +56,7 @@ impl p10_move_constructor_A {
         (&raw mut (*this).value).write(value);
     }
     pub unsafe fn constructor_2(this: *mut Self, other: RvalueRef<p10_move_constructor_A>) {
-        let other = (other.as_ptr() as *mut p10_move_constructor_A);
+        let other = other.as_ptr() as *mut p10_move_constructor_A;
         (&raw mut (*this).value).write((*other).value);
         (*other).value = 0;
     }
@@ -70,15 +67,15 @@ pub unsafe fn test_2() {
         target,
         p10_move_constructor_A::constructor_2(RvalueRef::bind(&mut source))
     );
-    assert!(((target.value) == (1)));
-    assert!(((source.value) == (0)));
-    object!(values, (CxxVector<p10_move_constructor_A>), |values| {
-        Constructor::construct((values), ())
+    assert!((target.value) == (1));
+    assert!((source.value) == (0));
+    object!(values, CxxVector<p10_move_constructor_A>, |values| {
+        Constructor::construct(values, ())
     });
     object!(element, p10_move_constructor_A::constructor_1(2));
     CxxVector::push_back((&mut values).bind_lvalue(), (&mut element).bind_rvalue());
-    assert!((((*(values).element((0_usize))).value) == (2)));
-    assert!(((element.value) == (0)));
+    assert!(((*(values).element(0_usize)).value) == (2));
+    assert!((element.value) == (0));
 }
 pub fn main() {
     unsafe {
@@ -95,14 +92,14 @@ unsafe fn main_0() -> i32 {
 impl Constructor<(RvalueRef<Self>,)> for p9_move_trivially_copyable_Point {
     unsafe fn construct(__return: *mut Self, __args: (RvalueRef<Self>,)) {
         let (args,) = __args;
-        let args = (args.as_ptr() as *mut Self);
-        __return.write((*args));
+        let args = args.as_ptr() as *mut Self;
+        __return.write(*args);
     }
 }
 impl Constructor<(RvalueRef<Self>,)> for p10_move_constructor_A {
     unsafe fn construct(__return: *mut Self, __args: (RvalueRef<Self>,)) {
         let (args,) = __args;
-        let args = (args.as_ptr() as *mut Self);
+        let args = args.as_ptr() as *mut Self;
         p10_move_constructor_A::constructor_2(__return, RvalueRef::bind(args));
     }
 }

@@ -20,11 +20,11 @@ pub struct Q {
 }
 impl Q {
     pub unsafe fn f(this: LvalueRef<Self>) -> i32 {
-        let this = (this.as_ptr() as *mut Q);
+        let this = this.as_ptr() as *mut Q;
         return ((*this).p).0;
     }
     pub unsafe fn constructor_1(this: *mut Self) {
-        (&raw mut (*this).p).write(((7), (8)));
+        (&raw mut (*this).p).write((7, 8));
     }
 }
 #[repr(C)]
@@ -38,19 +38,19 @@ pub struct N_Bz_int_ {
 }
 impl N_Bz_int_ {
     pub unsafe fn low(this: LvalueRef<Const<Self>>, k: LvalueRef<Const<i32>>) -> usize {
-        let this = (this.as_ptr() as *const N_Bz_int_);
-        let k = (k.as_ptr() as *const i32);
-        return (if ((*k) > (5)) { 1 } else { 2 } as usize);
+        let this = this.as_ptr() as *const N_Bz_int_;
+        let k = k.as_ptr() as *const i32;
+        return if (*k) > (5) { 1 } else { 2 } as usize;
     }
     pub unsafe fn constructor_3(this: *mut Self, _a0: RvalueRef<N_Bz_int_>) {
-        let _a0 = (_a0.as_ptr() as *mut N_Bz_int_);
-        Constructor::construct((&raw mut (*this).v), ((&mut (*_a0).v).bind_rvalue(),));
+        let _a0 = _a0.as_ptr() as *mut N_Bz_int_;
+        Constructor::construct(&raw mut (*this).v, ((&mut (*_a0).v).bind_rvalue(),));
     }
     pub unsafe fn constructor_1(this: *mut Self) {
         Constructor::construct(
-            (&raw mut (*this).v),
+            &raw mut (*this).v,
             (
-                (&mut (CxxInitializerList::new((&mut ([1, 2, 3]) as *const i32), 3)))
+                (&mut (CxxInitializerList::new(&mut ([1, 2, 3]) as *const i32, 3)))
                     .bind_parameter_object(),
             ),
         );
@@ -70,12 +70,12 @@ impl N_Mz_int_ {
         this: LvalueRef<Self>,
         k: LvalueRef<Const<i32>>,
     ) -> LvalueRef<i32> {
-        let this = (this.as_ptr() as *mut N_Mz_int_);
-        let k = (k.as_ptr() as *const i32);
+        let this = this.as_ptr() as *mut N_Mz_int_;
+        let k = k.as_ptr() as *const i32;
         return LvalueRef::bind({
             temporary!(__tmp_1: (u64, bool) = ZeroInitialization::zero_init());
             &mut (*match ({
-                (((*temporary!(
+                ((*temporary!(
                     __tmp_1,
                     N_Mz_int_::tr_3_const_int_ref(
                         LvalueRef::bind(this),
@@ -83,10 +83,10 @@ impl N_Mz_int_ {
                         LvalueRef::bind(k),
                     )
                 ))
-                .0) as usize)
+                .0) as usize
             },)
             {
-                (mut __tmp_0,) => &mut *((*this).__base.v).element((__tmp_0)),
+                (mut __tmp_0,) => &mut *((*this).__base.v).element(__tmp_0),
             })
         });
     }
@@ -94,7 +94,7 @@ impl N_Mz_int_ {
         N_Bz_int_::constructor_1(&raw mut (*this).__base);
     }
     pub unsafe fn constructor_3(this: *mut Self, _a0: RvalueRef<N_Mz_int_>) {
-        let _a0 = (_a0.as_ptr() as *mut N_Mz_int_);
+        let _a0 = _a0.as_ptr() as *mut N_Mz_int_;
         N_Bz_int_::constructor_3(&raw mut (*this).__base, RvalueRef::bind(&mut (*_a0).__base));
     }
     unsafe fn tr_3_const_int_ref(
@@ -102,17 +102,17 @@ impl N_Mz_int_ {
         __return: *mut (u64, bool),
         k: LvalueRef<Const<i32>>,
     ) {
-        let this = (this.as_ptr() as *mut N_Mz_int_);
-        let k = (k.as_ptr() as *const i32);
+        let this = this.as_ptr() as *mut N_Mz_int_;
+        let k = k.as_ptr() as *const i32;
         let mut position: usize = N_Bz_int_::low(
             LvalueRef::bind(&raw const (*this).__base),
             LvalueRef::bind(k),
         );
-        if ((position) < (2_usize)) {
-            __return.write(((position as u64), (false)));
+        if (position) < (2_usize) {
+            __return.write((position as u64, false));
             return;
         }
-        __return.write(((position as u64), (true)));
+        __return.write((position as u64, true));
         return;
     }
 }
@@ -128,48 +128,48 @@ unsafe fn main_0() -> i32 {
     {
         {
             let mut __tmp_2 = { Q::f(LvalueRef::bind(&raw mut q)) };
-            (*libcc2rs::cout_unsafe()).put((__tmp_2));
+            (*libcc2rs::cout_unsafe()).put(__tmp_2);
         };
         {
-            (*libcc2rs::cout_unsafe()).put(((q.p).0));
+            (*libcc2rs::cout_unsafe()).put((q.p).0);
         }
     };
     {
         temporary!(__tmp_5: i32 = ZeroInitialization::zero_init());
         temporary!(__tmp_6: i32 = ZeroInitialization::zero_init());
         {
-            match (({
+            match ({
                 let mut __tmp_4 = {
-                    (*(({
+                    *(({
                         temporary!(__tmp_5 = 3);
                         N_Mz_int_::operator_index(
                             LvalueRef::bind(&raw mut m),
                             LvalueRef::bind(&mut __tmp_5),
                         )
                     })
-                    .as_ptr() as *mut i32))
+                    .as_ptr() as *mut i32)
                 };
                 {
-                    (*libcc2rs::cout_unsafe()).put((__tmp_4));
+                    (*libcc2rs::cout_unsafe()).put(__tmp_4);
                     &raw mut (*libcc2rs::cout_unsafe())
                 }
-            } as *mut Stream),)
+            } as *mut Stream,)
             {
                 (__tmp_3,) => {
                     (*__tmp_3).put(
-                        (*(({
+                        *(({
                             temporary!(__tmp_6 = 9);
                             N_Mz_int_::operator_index(
                                 LvalueRef::bind(&raw mut m),
                                 LvalueRef::bind(&mut __tmp_6),
                             )
                         })
-                        .as_ptr() as *mut i32)),
+                        .as_ptr() as *mut i32),
                     );
                 }
             };
             {
-                (*libcc2rs::cout_unsafe()).put(('\n' as libc::c_char));
+                (*libcc2rs::cout_unsafe()).put('\n' as libc::c_char);
             }
         }
     };

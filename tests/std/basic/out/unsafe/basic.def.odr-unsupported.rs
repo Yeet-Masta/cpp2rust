@@ -24,7 +24,7 @@ impl HasConstexprCtor {
         (&raw mut (*this).m).write(v);
     }
     pub unsafe fn constructor_2(this: *mut Self, o: LvalueRef<Const<HasConstexprCtor>>) {
-        let o = (o.as_ptr() as *const HasConstexprCtor);
+        let o = o.as_ptr() as *const HasConstexprCtor;
         (&raw mut (*this).m).write((*o).m);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut copyCount_0)).prefix_inc();
     }
@@ -47,11 +47,11 @@ impl LifetimeTracked {
             (*std::cell::LazyCell::force_mut(&mut *&raw mut copyCount_2)) = {
                 (*std::cell::LazyCell::force_mut(&mut *&raw mut dtorCount_3)) = {
                     (*std::cell::LazyCell::force_mut(&mut *&raw mut useCount_4)) = 0;
-                    (*std::cell::LazyCell::force_mut(&mut *&raw mut useCount_4))
+                    *std::cell::LazyCell::force_mut(&mut *&raw mut useCount_4)
                 };
-                (*std::cell::LazyCell::force_mut(&mut *&raw mut dtorCount_3))
+                *std::cell::LazyCell::force_mut(&mut *&raw mut dtorCount_3)
             };
-            (*std::cell::LazyCell::force_mut(&mut *&raw mut copyCount_2))
+            *std::cell::LazyCell::force_mut(&mut *&raw mut copyCount_2)
         };
     }
     pub unsafe fn constructor_1(this: *mut Self) {
@@ -59,19 +59,19 @@ impl LifetimeTracked {
         (*std::cell::LazyCell::force_mut(&mut *&raw mut ctorCount_1)).prefix_inc();
     }
     pub unsafe fn constructor_2(this: *mut Self, _a0: LvalueRef<Const<LifetimeTracked>>) {
-        let _a0 = (_a0.as_ptr() as *const LifetimeTracked);
+        let _a0 = _a0.as_ptr() as *const LifetimeTracked;
         (&raw mut (*this).uses).write(0);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut copyCount_2)).prefix_inc();
     }
     pub unsafe fn use_(this: LvalueRef<Const<Self>>) {
-        let this = (this.as_ptr() as *const LifetimeTracked);
+        let this = this.as_ptr() as *const LifetimeTracked;
         (*(&raw const (*this).uses).cast_mut()).prefix_inc();
         (*std::cell::LazyCell::force_mut(&mut *&raw mut useCount_4)).prefix_inc();
     }
 }
 impl Destructible for LifetimeTracked {
     unsafe fn destroy(this: LvalueRef<Self>) {
-        let this = (this.as_ptr() as *mut LifetimeTracked);
+        let this = this.as_ptr() as *mut LifetimeTracked;
         (*std::cell::LazyCell::force_mut(&mut *&raw mut dtorCount_3)).prefix_inc();
     }
 }
@@ -82,7 +82,7 @@ pub unsafe fn test_5() {
         DataMemberPointer::from_offset(::std::mem::offset_of!(HasConstexprCtor, m) as isize);
     let mut f: FnPtr<fn() -> i32> = FnPtr::<fn() -> i32>::new(|| -> i32 {
         unsafe {
-            return (*(&({
+            return *(&({
                 let mut __v: HasConstexprCtor = ZeroInitialization::zero_init();
                 HasConstexprCtor::constructor_1(&raw mut __v, 5);
                 __v
@@ -93,12 +93,12 @@ pub unsafe fn test_5() {
                     ))
                     .offset(),
                 )
-                .cast::<i32>());
+                .cast::<i32>();
         }
     });
-    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copyCount_0)) == (0)));
-    assert!(((f.call()) == (5)));
-    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copyCount_0)) == (0)));
+    assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut copyCount_0)) == (0));
+    assert!((f.call()) == (5));
+    assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut copyCount_0)) == (0));
 }
 pub static mut derived_calls_6: std::cell::LazyCell<i32> =
     std::cell::LazyCell::new(|| unsafe { 0_i32 });
@@ -154,7 +154,7 @@ impl p4_1_pure_virtual_member_pointer_HasPureVirtual {
         this: *mut Self,
         _a0: LvalueRef<Const<p4_1_pure_virtual_member_pointer_HasPureVirtual>>,
     ) {
-        let _a0 = (_a0.as_ptr() as *const p4_1_pure_virtual_member_pointer_HasPureVirtual);
+        let _a0 = _a0.as_ptr() as *const p4_1_pure_virtual_member_pointer_HasPureVirtual;
         (&raw mut (*this).__vptr).write(VPtr::new(
             &p4_1_pure_virtual_member_pointer_HasPureVirtual::__VTABLE_0,
         ));
@@ -163,7 +163,7 @@ impl p4_1_pure_virtual_member_pointer_HasPureVirtual {
         this: *mut Self,
         _a0: RvalueRef<p4_1_pure_virtual_member_pointer_HasPureVirtual>,
     ) {
-        let _a0 = (_a0.as_ptr() as *mut p4_1_pure_virtual_member_pointer_HasPureVirtual);
+        let _a0 = _a0.as_ptr() as *mut p4_1_pure_virtual_member_pointer_HasPureVirtual;
         (&raw mut (*this).__vptr).write(VPtr::new(
             &p4_1_pure_virtual_member_pointer_HasPureVirtual::__VTABLE_0,
         ));
@@ -185,12 +185,12 @@ impl p4_1_pure_virtual_member_pointer_OverridesPureVirtual {
                 c"N32p4_1_pure_virtual_member_pointer20OverridesPureVirtualE",
             ),
             __cast: |__this, __type| unsafe {
-                let __p = (derived_ptr!(
+                let __p = derived_ptr!(
                     __this,
                     p4_1_pure_virtual_member_pointer_OverridesPureVirtual,
                     __base
                 )
-                    as *mut p4_1_pure_virtual_member_pointer_OverridesPureVirtual);
+                    as *mut p4_1_pure_virtual_member_pointer_OverridesPureVirtual;
                 if __type == ::std::any::TypeId::of::<()>() {
                     return __p.cast();
                 }
@@ -211,29 +211,28 @@ impl p4_1_pure_virtual_member_pointer_OverridesPureVirtual {
             },
             f: |__this| unsafe {
                 p4_1_pure_virtual_member_pointer_OverridesPureVirtual::f(LvalueRef::bind(
-                    (derived_ptr!(
-                        (__this.as_ptr() as *mut p4_1_pure_virtual_member_pointer_HasPureVirtual),
+                    derived_ptr!(
+                        __this.as_ptr() as *mut p4_1_pure_virtual_member_pointer_HasPureVirtual,
                         p4_1_pure_virtual_member_pointer_OverridesPureVirtual,
                         __base
                     )
-                        as *mut p4_1_pure_virtual_member_pointer_OverridesPureVirtual),
+                        as *mut p4_1_pure_virtual_member_pointer_OverridesPureVirtual,
                 ))
             },
         };
     pub unsafe fn f_virtual(
         this: LvalueRef<p4_1_pure_virtual_member_pointer_OverridesPureVirtual>,
     ) {
-        p4_1_pure_virtual_member_pointer_HasPureVirtual::f_virtual(LvalueRef::bind(
-            (base_ptr!(
-                (this.as_ptr() as *mut p4_1_pure_virtual_member_pointer_OverridesPureVirtual),
-                __base
-            ) as *mut p4_1_pure_virtual_member_pointer_HasPureVirtual),
-        ))
+        p4_1_pure_virtual_member_pointer_HasPureVirtual::f_virtual(LvalueRef::bind(base_ptr!(
+            this.as_ptr() as *mut p4_1_pure_virtual_member_pointer_OverridesPureVirtual,
+            __base
+        )
+            as *mut p4_1_pure_virtual_member_pointer_HasPureVirtual))
     }
 }
 impl p4_1_pure_virtual_member_pointer_OverridesPureVirtual {
     pub unsafe fn f(this: LvalueRef<Self>) {
-        let this = (this.as_ptr() as *mut p4_1_pure_virtual_member_pointer_OverridesPureVirtual);
+        let this = this.as_ptr() as *mut p4_1_pure_virtual_member_pointer_OverridesPureVirtual;
         (*std::cell::LazyCell::force_mut(&mut *&raw mut derived_calls_6)).prefix_inc();
     }
     pub unsafe fn constructor_1(this: *mut Self) {
@@ -246,7 +245,7 @@ impl p4_1_pure_virtual_member_pointer_OverridesPureVirtual {
         this: *mut Self,
         _a0: LvalueRef<Const<p4_1_pure_virtual_member_pointer_OverridesPureVirtual>>,
     ) {
-        let _a0 = (_a0.as_ptr() as *const p4_1_pure_virtual_member_pointer_OverridesPureVirtual);
+        let _a0 = _a0.as_ptr() as *const p4_1_pure_virtual_member_pointer_OverridesPureVirtual;
         p4_1_pure_virtual_member_pointer_HasPureVirtual::constructor_2(
             &raw mut (*this).__base,
             LvalueRef::bind(&(*_a0).__base),
@@ -259,7 +258,7 @@ impl p4_1_pure_virtual_member_pointer_OverridesPureVirtual {
         this: *mut Self,
         _a0: RvalueRef<p4_1_pure_virtual_member_pointer_OverridesPureVirtual>,
     ) {
-        let _a0 = (_a0.as_ptr() as *mut p4_1_pure_virtual_member_pointer_OverridesPureVirtual);
+        let _a0 = _a0.as_ptr() as *mut p4_1_pure_virtual_member_pointer_OverridesPureVirtual;
         p4_1_pure_virtual_member_pointer_HasPureVirtual::constructor_3(
             &raw mut (*this).__base,
             RvalueRef::bind(&mut (*_a0).__base),
@@ -281,9 +280,9 @@ pub unsafe fn test_7() {
         p4_1_pure_virtual_member_pointer_OverridesPureVirtual::constructor_1()
     );
     let mut p: *mut p4_1_pure_virtual_member_pointer_HasPureVirtual =
-        (&mut d.__base as *mut p4_1_pure_virtual_member_pointer_HasPureVirtual);
+        &mut d.__base as *mut p4_1_pure_virtual_member_pointer_HasPureVirtual;
     pm.call(LvalueRef::bind(&mut (*p)));
-    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut derived_calls_6)) == (1)));
+    assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut derived_calls_6)) == (1));
 }
 pub static mut base_calls_8: std::cell::LazyCell<i32> =
     std::cell::LazyCell::new(|| unsafe { 0_i32 });
@@ -341,7 +340,7 @@ impl p4_1_pure_virtual_qualified_call_HasPureVirtual {
         this: *mut Self,
         _a0: LvalueRef<Const<p4_1_pure_virtual_qualified_call_HasPureVirtual>>,
     ) {
-        let _a0 = (_a0.as_ptr() as *const p4_1_pure_virtual_qualified_call_HasPureVirtual);
+        let _a0 = _a0.as_ptr() as *const p4_1_pure_virtual_qualified_call_HasPureVirtual;
         (&raw mut (*this).__vptr).write(VPtr::new(
             &p4_1_pure_virtual_qualified_call_HasPureVirtual::__VTABLE_0,
         ));
@@ -350,7 +349,7 @@ impl p4_1_pure_virtual_qualified_call_HasPureVirtual {
         this: *mut Self,
         _a0: RvalueRef<p4_1_pure_virtual_qualified_call_HasPureVirtual>,
     ) {
-        let _a0 = (_a0.as_ptr() as *mut p4_1_pure_virtual_qualified_call_HasPureVirtual);
+        let _a0 = _a0.as_ptr() as *mut p4_1_pure_virtual_qualified_call_HasPureVirtual;
         (&raw mut (*this).__vptr).write(VPtr::new(
             &p4_1_pure_virtual_qualified_call_HasPureVirtual::__VTABLE_0,
         ));
@@ -358,7 +357,7 @@ impl p4_1_pure_virtual_qualified_call_HasPureVirtual {
 }
 impl p4_1_pure_virtual_qualified_call_HasPureVirtual {
     pub unsafe fn f(this: LvalueRef<Self>) {
-        let this = (this.as_ptr() as *mut p4_1_pure_virtual_qualified_call_HasPureVirtual);
+        let this = this.as_ptr() as *mut p4_1_pure_virtual_qualified_call_HasPureVirtual;
         (*std::cell::LazyCell::force_mut(&mut *&raw mut base_calls_8)).prefix_inc();
     }
 }
@@ -378,12 +377,12 @@ impl p4_1_pure_virtual_qualified_call_OverridesPureVirtual {
                 c"N32p4_1_pure_virtual_qualified_call20OverridesPureVirtualE",
             ),
             __cast: |__this, __type| unsafe {
-                let __p = (derived_ptr!(
+                let __p = derived_ptr!(
                     __this,
                     p4_1_pure_virtual_qualified_call_OverridesPureVirtual,
                     __base
                 )
-                    as *mut p4_1_pure_virtual_qualified_call_OverridesPureVirtual);
+                    as *mut p4_1_pure_virtual_qualified_call_OverridesPureVirtual;
                 if __type == ::std::any::TypeId::of::<()>() {
                     return __p.cast();
                 }
@@ -404,29 +403,28 @@ impl p4_1_pure_virtual_qualified_call_OverridesPureVirtual {
             },
             f: |__this| unsafe {
                 p4_1_pure_virtual_qualified_call_OverridesPureVirtual::f(LvalueRef::bind(
-                    (derived_ptr!(
-                        (__this.as_ptr() as *mut p4_1_pure_virtual_qualified_call_HasPureVirtual),
+                    derived_ptr!(
+                        __this.as_ptr() as *mut p4_1_pure_virtual_qualified_call_HasPureVirtual,
                         p4_1_pure_virtual_qualified_call_OverridesPureVirtual,
                         __base
                     )
-                        as *mut p4_1_pure_virtual_qualified_call_OverridesPureVirtual),
+                        as *mut p4_1_pure_virtual_qualified_call_OverridesPureVirtual,
                 ))
             },
         };
     pub unsafe fn f_virtual(
         this: LvalueRef<p4_1_pure_virtual_qualified_call_OverridesPureVirtual>,
     ) {
-        p4_1_pure_virtual_qualified_call_HasPureVirtual::f_virtual(LvalueRef::bind(
-            (base_ptr!(
-                (this.as_ptr() as *mut p4_1_pure_virtual_qualified_call_OverridesPureVirtual),
-                __base
-            ) as *mut p4_1_pure_virtual_qualified_call_HasPureVirtual),
-        ))
+        p4_1_pure_virtual_qualified_call_HasPureVirtual::f_virtual(LvalueRef::bind(base_ptr!(
+            this.as_ptr() as *mut p4_1_pure_virtual_qualified_call_OverridesPureVirtual,
+            __base
+        )
+            as *mut p4_1_pure_virtual_qualified_call_HasPureVirtual))
     }
 }
 impl p4_1_pure_virtual_qualified_call_OverridesPureVirtual {
     pub unsafe fn f(this: LvalueRef<Self>) {
-        let this = (this.as_ptr() as *mut p4_1_pure_virtual_qualified_call_OverridesPureVirtual);
+        let this = this.as_ptr() as *mut p4_1_pure_virtual_qualified_call_OverridesPureVirtual;
         (*std::cell::LazyCell::force_mut(&mut *&raw mut derived_calls_9)).prefix_inc();
         p4_1_pure_virtual_qualified_call_HasPureVirtual::f(LvalueRef::bind(
             &raw mut (*this).__base,
@@ -442,7 +440,7 @@ impl p4_1_pure_virtual_qualified_call_OverridesPureVirtual {
         this: *mut Self,
         _a0: LvalueRef<Const<p4_1_pure_virtual_qualified_call_OverridesPureVirtual>>,
     ) {
-        let _a0 = (_a0.as_ptr() as *const p4_1_pure_virtual_qualified_call_OverridesPureVirtual);
+        let _a0 = _a0.as_ptr() as *const p4_1_pure_virtual_qualified_call_OverridesPureVirtual;
         p4_1_pure_virtual_qualified_call_HasPureVirtual::constructor_2(
             &raw mut (*this).__base,
             LvalueRef::bind(&(*_a0).__base),
@@ -455,7 +453,7 @@ impl p4_1_pure_virtual_qualified_call_OverridesPureVirtual {
         this: *mut Self,
         _a0: RvalueRef<p4_1_pure_virtual_qualified_call_OverridesPureVirtual>,
     ) {
-        let _a0 = (_a0.as_ptr() as *mut p4_1_pure_virtual_qualified_call_OverridesPureVirtual);
+        let _a0 = _a0.as_ptr() as *mut p4_1_pure_virtual_qualified_call_OverridesPureVirtual;
         p4_1_pure_virtual_qualified_call_HasPureVirtual::constructor_3(
             &raw mut (*this).__base,
             RvalueRef::bind(&mut (*_a0).__base),
@@ -471,13 +469,13 @@ pub unsafe fn test_10() {
         p4_1_pure_virtual_qualified_call_OverridesPureVirtual::constructor_1()
     );
     let mut p: *mut p4_1_pure_virtual_qualified_call_HasPureVirtual =
-        (&mut d.__base as *mut p4_1_pure_virtual_qualified_call_HasPureVirtual);
+        &mut d.__base as *mut p4_1_pure_virtual_qualified_call_HasPureVirtual;
     p4_1_pure_virtual_qualified_call_HasPureVirtual::f_virtual(LvalueRef::bind(&raw mut (*p)));
-    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut derived_calls_9)) == (1)));
-    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut base_calls_8)) == (1)));
+    assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut derived_calls_9)) == (1));
+    assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut base_calls_8)) == (1));
     p4_1_pure_virtual_qualified_call_HasPureVirtual::f(LvalueRef::bind(&raw mut d.__base));
-    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut derived_calls_9)) == (1)));
-    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut base_calls_8)) == (2)));
+    assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut derived_calls_9)) == (1));
+    assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut base_calls_8)) == (2));
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -493,7 +491,7 @@ impl p6_evaluated_binding_is_captured_HasTwoMembers {
         this: *mut Self,
         _a0: LvalueRef<Const<p6_evaluated_binding_is_captured_HasTwoMembers>>,
     ) {
-        let _a0 = (_a0.as_ptr() as *const p6_evaluated_binding_is_captured_HasTwoMembers);
+        let _a0 = _a0.as_ptr() as *const p6_evaluated_binding_is_captured_HasTwoMembers;
         LifetimeTracked::constructor_2(&raw mut (*this).a, LvalueRef::bind(&(*_a0).a));
         LifetimeTracked::constructor_2(&raw mut (*this).b, LvalueRef::bind(&(*_a0).b));
     }
@@ -501,7 +499,7 @@ impl p6_evaluated_binding_is_captured_HasTwoMembers {
         this: *mut Self,
         _a0: RvalueRef<p6_evaluated_binding_is_captured_HasTwoMembers>,
     ) {
-        let _a0 = (_a0.as_ptr() as *mut p6_evaluated_binding_is_captured_HasTwoMembers);
+        let _a0 = _a0.as_ptr() as *mut p6_evaluated_binding_is_captured_HasTwoMembers;
         LifetimeTracked::constructor_2(&raw mut (*this).a, LvalueRef::bind(&(*_a0).a));
         LifetimeTracked::constructor_2(&raw mut (*this).b, LvalueRef::bind(&(*_a0).b));
     }
@@ -512,13 +510,13 @@ impl p6_evaluated_binding_is_captured_HasTwoMembers {
 }
 pub unsafe fn test_11() {
     LifetimeTracked::reset();
-    object!(p, (p6_evaluated_binding_is_captured_HasTwoMembers), |p| {
+    object!(p, p6_evaluated_binding_is_captured_HasTwoMembers, |p| {
         LifetimeTracked::constructor_1(&raw mut (*p).a);
         LifetimeTracked::constructor_1(&raw mut (*p).b);
     });
-    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut ctorCount_1)) == (2)));
+    assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut ctorCount_1)) == (2));
     let __decomp_12: *mut p6_evaluated_binding_is_captured_HasTwoMembers = &mut p;
-    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copyCount_2)) == (0)));
+    assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut copyCount_2)) == (0));
     let mut f: FnPtr<fn()> = lambda!(
         {
             #[copy_constructor(LifetimeTracked::constructor_2)]
@@ -533,11 +531,11 @@ pub unsafe fn test_11() {
         }
     );
     let _dtor_f = DestroyGuard::new(&raw mut f);
-    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copyCount_2)) == (1)));
+    assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut copyCount_2)) == (1));
     f.call();
-    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copyCount_2)) == (1)));
-    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut useCount_4)) == (1)));
-    assert!(((p.a.uses) == (0)));
+    assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut copyCount_2)) == (1));
+    assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut useCount_4)) == (1));
+    assert!((p.a.uses) == (0));
 }
 pub fn main() {
     unsafe {

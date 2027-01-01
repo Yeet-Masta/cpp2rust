@@ -44,33 +44,29 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut p: *mut libc::c_char = (((*std::cell::LazyCell::force_mut(&mut *&raw mut o_5)).al)
-        .unwrap()(4_usize) as *mut libc::c_char);
-    libc::strcpy((p), ((c"abc".as_ptr().cast_mut()).cast_const()));
+    let mut p: *mut libc::c_char = ((*std::cell::LazyCell::force_mut(&mut *&raw mut o_5)).al)
+        .unwrap()(4_usize) as *mut libc::c_char;
+    libc::strcpy(p, (c"abc".as_ptr().cast_mut()).cast_const());
     libc::printf(
         (c"%d %c%c %g %zu\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-        (((*std::cell::LazyCell::force_mut(&mut *&raw mut t_0))[(0) as usize]).unwrap()(
+        ((*std::cell::LazyCell::force_mut(&mut *&raw mut t_0))[(0) as usize]).unwrap()(
             (c"a".as_ptr().cast_mut()).cast_const(),
             (c"a".as_ptr().cast_mut()).cast_const(),
-        )),
-        (((*std::cell::LazyCell::force_mut(&mut *&raw mut u_2))[(0) as usize]).unwrap()(
-            ('x' as i32),
-        )),
-        (((*std::cell::LazyCell::force_mut(&mut *&raw mut u_2))[(1) as usize]).unwrap()(
-            ('Y' as i32),
-        )),
-        (((*std::cell::LazyCell::force_mut(&mut *&raw mut o_5)).m).unwrap()(9_f64)),
-        (((*std::cell::LazyCell::force_mut(&mut *&raw mut o_5)).len).unwrap()((p).cast_const())),
+        ),
+        ((*std::cell::LazyCell::force_mut(&mut *&raw mut u_2))[(0) as usize]).unwrap()('x' as i32),
+        ((*std::cell::LazyCell::force_mut(&mut *&raw mut u_2))[(1) as usize]).unwrap()('Y' as i32),
+        ((*std::cell::LazyCell::force_mut(&mut *&raw mut o_5)).m).unwrap()(9_f64),
+        ((*std::cell::LazyCell::force_mut(&mut *&raw mut o_5)).len).unwrap()((p).cast_const()),
     );
-    ((*std::cell::LazyCell::force_mut(&mut *&raw mut o_5)).fr).unwrap()((p as *mut ::libc::c_void));
+    ((*std::cell::LazyCell::force_mut(&mut *&raw mut o_5)).fr).unwrap()(p as *mut ::libc::c_void);
     let mut c: Option<unsafe fn(*const libc::c_char, *const libc::c_char) -> i32> =
         Some(strcmp_pointer_1 as unsafe fn(*const libc::c_char, *const libc::c_char) -> i32);
     libc::printf(
         (c"%d\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-        ((((c).unwrap()(
+        (((c).unwrap()(
             (c"b".as_ptr().cast_mut()).cast_const(),
             (c"a".as_ptr().cast_mut()).cast_const(),
-        )) > (0)) as i32),
+        )) > (0)) as i32,
     );
     return 0;
 }
@@ -78,23 +74,23 @@ pub unsafe fn strcmp_pointer_1(
     mut arg0: *const libc::c_char,
     mut arg1: *const libc::c_char,
 ) -> i32 {
-    return libc::strcmp((arg0), (arg1));
+    return libc::strcmp(arg0, arg1);
 }
 pub unsafe fn toupper_pointer_3(mut arg0: i32) -> i32 {
     return if (0..=255).contains(&(arg0)) {
         ((arg0) as u8).to_ascii_uppercase() as i32
     } else {
-        (arg0)
+        arg0
     };
 }
 pub unsafe fn tolower_pointer_4(mut arg0: i32) -> i32 {
-    return libcc2rs::ctype::tolower((arg0));
+    return libcc2rs::ctype::tolower(arg0);
 }
 pub unsafe fn sqrt_pointer_8(mut arg0: f64) -> f64 {
     return (arg0).sqrt();
 }
 pub unsafe fn strlen_pointer_9(mut arg0: *const libc::c_char) -> usize {
-    return libc::strlen((arg0));
+    return libc::strlen(arg0);
 }
 pub unsafe fn __cpp2rust_init_globals() {
     std::cell::LazyCell::force(&*&raw const t_0);

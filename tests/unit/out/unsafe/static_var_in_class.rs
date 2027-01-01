@@ -18,8 +18,8 @@ pub struct C {
 }
 impl C {
     pub unsafe fn get(this: LvalueRef<Self>) -> i32 {
-        let this = (this.as_ptr() as *mut C);
-        return (*std::cell::LazyCell::force_mut(&mut *&raw mut inner_const_0));
+        let this = this.as_ptr() as *mut C;
+        return *std::cell::LazyCell::force_mut(&mut *&raw mut inner_const_0);
     }
 }
 pub static mut inner_const_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 2 });
@@ -35,7 +35,7 @@ pub struct S {
 }
 impl S {
     pub unsafe fn f() -> i32 {
-        return (*std::cell::LazyCell::force_mut(&mut *&raw mut counter_2));
+        return *std::cell::LazyCell::force_mut(&mut *&raw mut counter_2);
     }
 }
 pub static mut counter_2: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 10 });
@@ -47,21 +47,21 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     let mut c: C = <C>::default();
-    assert!(((C::get(LvalueRef::bind(&raw mut c),)) == (1)));
-    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut inner_const_1)) == (2)));
+    assert!((C::get(LvalueRef::bind(&raw mut c),)) == (1));
+    assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut inner_const_1)) == (2));
     let mut s: S = <S>::default();
-    let mut p: *mut S = (&mut s as *mut S);
-    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut inner_const_1)) == (2)));
-    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut inner_const_1)) == (2)));
-    assert!(((anon_3_kValue as i32) == (3)));
-    assert!(((anon_3_kValue as i32) == (3)));
+    let mut p: *mut S = &mut s as *mut S;
+    assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut inner_const_1)) == (2));
+    assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut inner_const_1)) == (2));
+    assert!((anon_3_kValue as i32) == (3));
+    assert!((anon_3_kValue as i32) == (3));
     (*std::cell::LazyCell::force_mut(&mut *&raw mut counter_2)) = 20;
-    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut counter_2)) == (20)));
+    assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut counter_2)) == (20));
     (*std::cell::LazyCell::force_mut(&mut *&raw mut counter_2)) += 5;
-    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut counter_2)) == (25)));
-    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut counter_2)) == (25)));
-    assert!(((S::f()) == (25)));
-    assert!(((S::f()) == (25)));
+    assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut counter_2)) == (25));
+    assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut counter_2)) == (25));
+    assert!((S::f()) == (25));
+    assert!((S::f()) == (25));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {

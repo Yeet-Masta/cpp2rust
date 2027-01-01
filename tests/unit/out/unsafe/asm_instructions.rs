@@ -72,11 +72,11 @@ pub unsafe fn cas_3(mut p: *mut i32, mut old: i32, mut neu: i32) -> i32 {
         *__place0 = __out0 as u8;
         *__place2 = __out2 as i32;
     };
-    return (ok as i32);
+    return ok as i32;
 }
 pub unsafe fn sys_write_4(mut fd: i32, mut buf: *const ::libc::c_void, mut n: usize) -> i64 {
     let mut ret: i64 = 0_i64;
-    let mut rdi: i64 = (fd as i64);
+    let mut rdi: i64 = fd as i64;
     {
         let __place0 = &raw mut *(&mut ret);
         let __out0_value = (1 as i64) as u64;
@@ -189,95 +189,95 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     let mut lo: u64 = 0_u64;
-    let mut hi: u64 = mulhi_0(18446744073709551615_u64, 16_u64, (&mut lo as *mut u64));
+    let mut hi: u64 = mulhi_0(18446744073709551615_u64, 16_u64, &mut lo as *mut u64);
     libc::printf(
         (c"%lx %lx\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-        (hi),
-        (lo),
+        hi,
+        lo,
     );
     let mut r: [u32; 4] = [0_u32; 4];
-    ({
+    {
         let _a: *mut u32 = r.as_mut_ptr();
         let _b: *mut u32 = r.as_mut_ptr().offset((1) as isize);
         let _c: *mut u32 = r.as_mut_ptr().offset((2) as isize);
         let _d: *mut u32 = r.as_mut_ptr().offset((3) as isize);
         cpuid_1(0_u32, _a, _b, _c, _d)
-    });
-    let mut v: [libc::c_char; 13] = [(0 as libc::c_char); 13];
+    };
+    let mut v: [libc::c_char; 13] = [0 as libc::c_char; 13];
     {
-        let mut __tmp_0 = { (v.as_mut_ptr() as *mut ::libc::c_void) };
-        let mut __tmp_1 = { ((&mut r[(1) as usize] as *mut u32) as *const ::libc::c_void) };
+        let mut __tmp_0 = { v.as_mut_ptr() as *mut ::libc::c_void };
+        let mut __tmp_1 = { (&mut r[(1) as usize] as *mut u32) as *const ::libc::c_void };
         if (4_usize) != 0 {
-            ::std::ptr::copy_nonoverlapping((__tmp_1), (__tmp_0), (4_usize))
+            ::std::ptr::copy_nonoverlapping(__tmp_1, __tmp_0, 4_usize)
         }
         (__tmp_0)
     };
     {
-        let mut __tmp_2 = { (v.as_mut_ptr().offset((4) as isize) as *mut ::libc::c_void) };
-        let mut __tmp_3 = { ((&mut r[(3) as usize] as *mut u32) as *const ::libc::c_void) };
+        let mut __tmp_2 = { v.as_mut_ptr().offset((4) as isize) as *mut ::libc::c_void };
+        let mut __tmp_3 = { (&mut r[(3) as usize] as *mut u32) as *const ::libc::c_void };
         if (4_usize) != 0 {
-            ::std::ptr::copy_nonoverlapping((__tmp_3), (__tmp_2), (4_usize))
+            ::std::ptr::copy_nonoverlapping(__tmp_3, __tmp_2, 4_usize)
         }
         (__tmp_2)
     };
     {
-        let mut __tmp_4 = { (v.as_mut_ptr().offset((8) as isize) as *mut ::libc::c_void) };
-        let mut __tmp_5 = { ((&mut r[(2) as usize] as *mut u32) as *const ::libc::c_void) };
+        let mut __tmp_4 = { v.as_mut_ptr().offset((8) as isize) as *mut ::libc::c_void };
+        let mut __tmp_5 = { (&mut r[(2) as usize] as *mut u32) as *const ::libc::c_void };
         if (4_usize) != 0 {
-            ::std::ptr::copy_nonoverlapping((__tmp_5), (__tmp_4), (4_usize))
+            ::std::ptr::copy_nonoverlapping(__tmp_5, __tmp_4, 4_usize)
         }
         (__tmp_4)
     };
     libc::printf(
         (c"%zu %d\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-        (libc::strlen(((v.as_mut_ptr()).cast_const()))),
-        (((r[(0) as usize]) > (0_u32)) as i32),
+        libc::strlen((v.as_mut_ptr()).cast_const()),
+        ((r[(0) as usize]) > (0_u32)) as i32,
     );
     libc::printf(
         (c"%x\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-        (rol_2(2147483649_u32, 4_u8)),
+        rol_2(2147483649_u32, 4_u8),
     );
     let mut x: i32 = 5;
     libc::printf(
         (c"%d %d %d\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-        (cas_3((&mut x as *mut i32), 5, 9)),
-        (x),
-        (cas_3((&mut x as *mut i32), 5, 1)),
+        cas_3(&mut x as *mut i32, 5, 9),
+        x,
+        cas_3(&mut x as *mut i32, 5, 1),
     );
-    libc::fflush((c_stdout()));
+    libc::fflush(c_stdout());
     libc::printf(
         (c"%ld\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-        (sys_write_4(
+        sys_write_4(
             1,
-            (c"raw\n".as_ptr().cast_mut() as *const ::libc::c_void),
+            c"raw\n".as_ptr().cast_mut() as *const ::libc::c_void,
             4_usize,
-        )),
+        ),
     );
     libc::printf(
         (c"%zu\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-        (my_strlen_5((c"hello".as_ptr().cast_mut()).cast_const())),
+        my_strlen_5((c"hello".as_ptr().cast_mut()).cast_const()),
     );
-    let mut b: [libc::c_char; 6] = [(0 as libc::c_char); 6];
+    let mut b: [libc::c_char; 6] = [0 as libc::c_char; 6];
     copy_6(
-        (b.as_mut_ptr() as *mut ::libc::c_void),
-        (c"world".as_ptr().cast_mut() as *const ::libc::c_void),
+        b.as_mut_ptr() as *mut ::libc::c_void,
+        c"world".as_ptr().cast_mut() as *const ::libc::c_void,
         6_usize,
     );
-    libc::puts(((b.as_mut_ptr()).cast_const()));
+    libc::puts((b.as_mut_ptr()).cast_const());
     libc::printf(
         (c"%d %d\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-        (cmp_7(1, 2)),
-        (cmp_7(2, 1)),
+        cmp_7(1, 2),
+        cmp_7(2, 1),
     );
     libc::printf(
         (c"%g %d %x\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-        (root_8(2.25_f64)),
-        (loop_9(10)),
-        (swap16_10(4660_u16) as i32),
+        root_8(2.25_f64),
+        loop_9(10),
+        swap16_10(4660_u16) as i32,
     );
     libc::printf(
         (c"%d\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-        (twice_asm_11(21)),
+        twice_asm_11(21),
     );
     let mut y: i32 = 1;
     {
@@ -286,7 +286,7 @@ unsafe fn main_0() -> i32 {
     };
     libc::printf(
         (c"%d\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-        (y),
+        y,
     );
     {
         ::core::arch::asm!("nop", options(att_syntax));
@@ -303,7 +303,7 @@ unsafe fn main_0() -> i32 {
     };
     libc::printf(
         (c"%d\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-        (out),
+        out,
     );
     let mut lo32: u32 = 0_u32;
     let mut hi32: u32 = 0_u32;
@@ -318,7 +318,7 @@ unsafe fn main_0() -> i32 {
     };
     libc::printf(
         (c"%d\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-        (((((hi32 as u64) << (32)) | (lo32 as u64)) != (0_u64)) as i32),
+        ((((hi32 as u64) << (32)) | (lo32 as u64)) != (0_u64)) as i32,
     );
     return 0;
 }

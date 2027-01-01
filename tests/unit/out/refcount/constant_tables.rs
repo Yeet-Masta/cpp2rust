@@ -1202,7 +1202,7 @@ thread_local!(
     };
 );
 pub fn next_3(mut i: i32) -> i64 {
-    return (*(*big_4.with(Value::clone).borrow_mut())[(i) as usize].prefix_inc());
+    return *(*big_4.with(Value::clone).borrow_mut())[(i) as usize].prefix_inc();
 }
 thread_local!(
     static big_4: Value<Box<[i64]>> = {
@@ -5322,8 +5322,8 @@ fn main_0() -> i32 {
             (__begin1.as_pointer()).bind_lvalue(),
             (__end1.as_pointer()).bind_lvalue_const(),
         ) {
-            let mut n: u32 = ((*__begin1.borrow()).read());
-            hash = ((hash).wrapping_mul(31_u64)).wrapping_add((n as u64));
+            let mut n: u32 = (*__begin1.borrow()).read();
+            hash = ((hash).wrapping_mul(31_u64)).wrapping_add(n as u64);
         }
     }
     {
@@ -5343,8 +5343,8 @@ fn main_0() -> i32 {
                     (__begin2.as_pointer()).bind_lvalue(),
                     (__end2.as_pointer()).bind_lvalue_const(),
                 ) {
-                    let mut n: u16 = ((*__begin2.borrow()).read());
-                    hash = ((hash).wrapping_mul(33_u64)).wrapping_add((n as u64));
+                    let mut n: u16 = (*__begin2.borrow()).read();
+                    hash = ((hash).wrapping_mul(33_u64)).wrapping_add(n as u64);
                 }
             }
         }
@@ -5360,14 +5360,13 @@ fn main_0() -> i32 {
             (__end1.as_pointer()).bind_lvalue_const(),
         ) {
             let m: Ptr<Mixed> = (*__begin1.borrow()).clone();
-            hash = (((((((hash).wrapping_mul(31_u64))
-                .wrapping_add((field!(m, a).read() as u64)))
-            .wrapping_add((field!(m, b).read() as u64)))
-            .wrapping_add(((array_elem!(m, s, 3).read()) as u64)))
-            .wrapping_add(((array_elem!(m, s, 4).read()) as u64)))
-            .wrapping_add(((array_elem!(m, s, 7).read()) as u64)))
-            .wrapping_add((field!(m, c).read() as u64));
-            sum += ({ field!(m, d).read() } + { (field!(m, f).read() as f64) });
+            hash = (((((((hash).wrapping_mul(31_u64)).wrapping_add(field!(m, a).read() as u64))
+                .wrapping_add(field!(m, b).read() as u64))
+            .wrapping_add((array_elem!(m, s, 3).read()) as u64))
+            .wrapping_add((array_elem!(m, s, 4).read()) as u64))
+            .wrapping_add((array_elem!(m, s, 7).read()) as u64))
+            .wrapping_add(field!(m, c).read() as u64);
+            sum += { field!(m, d).read() } + { field!(m, f).read() as f64 };
             field!(m, a).write(1_i8);
         }
     }
@@ -5377,15 +5376,12 @@ fn main_0() -> i32 {
         b"%llx %.10g %d %d\n",
         hash,
         sum,
-        ((elem!(row, 4).read()) as i32),
-        ({ (*mixed_2.with(Value::clone).borrow())[(5) as usize].a } as i32)
+        (elem!(row, 4).read()) as i32,
+        { (*mixed_2.with(Value::clone).borrow())[(5) as usize].a } as i32
     );
-    printf!(
-        b"%ld %ld %ld\n",
-        ({ next_3(3,) }),
-        ({ next_3(3,) }),
-        ({ next_3(4000,) })
-    );
+    printf!(b"%ld %ld %ld\n", { next_3(3,) }, { next_3(3,) }, {
+        next_3(4000)
+    });
     printf!(
         b"%zu %zu\n",
         ::std::mem::size_of::<[u32; 4096]>(),

@@ -26,7 +26,7 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    assert!(((only_default_0(1,)) == (42)));
+    assert!((only_default_0(1,)) == (42));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

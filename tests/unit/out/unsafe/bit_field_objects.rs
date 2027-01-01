@@ -17,12 +17,9 @@ pub struct std_default_delete_Agg_ {
 }
 impl std_default_delete_Agg_ {
     pub unsafe fn operator_call(this: LvalueRef<Const<Self>>, mut p: *mut Agg) {
-        let this = (this.as_ptr() as *const std_default_delete_Agg_);
+        let this = this.as_ptr() as *const std_default_delete_Agg_;
         const _: () = assert!(true, "!is_void<T>::value");;
-        const _: () = assert!(
-            ((::std::mem::size_of::<Agg>()) > (0_usize)),
-            "sizeof(T) > 0"
-        );;
+        const _: () = assert!((::std::mem::size_of::<Agg>()) > (0_usize), "sizeof(T) > 0");;
         {
             let __p = p;
             if !__p.is_null() {
@@ -46,7 +43,7 @@ impl std___unique_ptr_data_Agg_ptr__std_default_delete_Agg___true_ {
     }
     pub unsafe fn __destroy(this: LvalueRef<Self>, mut p: *mut Agg) {
         let this =
-            (this.as_ptr() as *mut std___unique_ptr_data_Agg_ptr__std_default_delete_Agg___true_);
+            this.as_ptr() as *mut std___unique_ptr_data_Agg_ptr__std_default_delete_Agg___true_;
         let mut deleter: std_default_delete_Agg_ = <std_default_delete_Agg_>::default();
         std_default_delete_Agg_::operator_call(LvalueRef::bind(&raw const deleter), p);
     }
@@ -69,21 +66,21 @@ pub struct std_unique_ptr_Agg__std_default_delete_Agg__ {
 }
 impl std_unique_ptr_Agg__std_default_delete_Agg__ {
     pub unsafe fn operator_arrow(this: LvalueRef<Const<Self>>) -> *mut Agg {
-        let this = (this.as_ptr() as *const std_unique_ptr_Agg__std_default_delete_Agg__);
+        let this = this.as_ptr() as *const std_unique_ptr_Agg__std_default_delete_Agg__;
         return (*this).data_.pointer_;
     }
 }
 impl Destructible for std_unique_ptr_Agg__std_default_delete_Agg__ {
     unsafe fn destroy(this: LvalueRef<Self>) {
-        let this = (this.as_ptr() as *mut std_unique_ptr_Agg__std_default_delete_Agg__);
+        let this = this.as_ptr() as *mut std_unique_ptr_Agg__std_default_delete_Agg__;
         if !(((*this).data_.pointer_).is_null()) {
-            ({
+            {
                 let _p: *mut Agg = (*this).data_.pointer_;
                 std___unique_ptr_data_Agg_ptr__std_default_delete_Agg___true_::__destroy(
                     LvalueRef::bind(&raw mut (*this).data_),
                     _p,
                 )
-            });
+            };
         }
         (*this).data_.pointer_ = std::ptr::null_mut();
     }
@@ -92,10 +89,10 @@ pub unsafe fn make_unique_0(
     __return: *mut std_unique_ptr_Agg__std_default_delete_Agg__,
     args: LvalueRef<Agg>,
 ) {
-    let args = (args.as_ptr() as *mut Agg);
+    let args = args.as_ptr() as *mut Agg;
     std_unique_ptr_Agg__std_default_delete_Agg__::constructor_3_1(
         __return,
-        (Box::leak(Box::new((*args).clone())) as *mut Agg),
+        Box::leak(Box::new((*args).clone())) as *mut Agg,
     );
     return;
 }
@@ -116,15 +113,15 @@ impl Item {
         n: ParameterObject<Vec<libc::c_char>>,
         mut p: i32,
     ) {
-        let n = (n.as_ptr() as *mut Vec<libc::c_char>);
-        (&raw mut (*this).name).write(std::mem::replace((&mut (*n)), vec![0]));
+        let n = n.as_ptr() as *mut Vec<libc::c_char>;
+        (&raw mut (*this).name).write(std::mem::replace(&mut (*n), vec![0]));
         (&raw mut (*this).__bits0).write([0; 8]);
         (*this).__bits0.set_bits::<u32>(0, 10, 700_u32);
         (*this).__bits0.set_bits::<bool>(10, 1, true);
         (*this).__bits0.set_bits::<i32>(11, 4, p);
         (&raw mut (*this).note).write(
             std::slice::from_raw_parts(
-                (c"n".as_ptr()),
+                c"n".as_ptr(),
                 (0..).take_while(|&i| *(c"n".as_ptr()).add(i) != 0).count() + 1,
             )
             .to_vec(),
@@ -139,8 +136,8 @@ impl Item {
         (&raw mut (*this).note).write(vec![0]);
     }
     pub unsafe fn constructor_5(this: *mut Self, _a0: RvalueRef<Item>) {
-        let _a0 = (_a0.as_ptr() as *mut Item);
-        (&raw mut (*this).name).write(std::mem::replace((&mut (*_a0).name), vec![0]));
+        let _a0 = _a0.as_ptr() as *mut Item;
+        (&raw mut (*this).name).write(std::mem::replace(&mut (*_a0).name, vec![0]));
         (&raw mut (*this).__bits0).write([0; 8]);
         (*this)
             .__bits0
@@ -151,7 +148,7 @@ impl Item {
         (*this)
             .__bits0
             .set_bits::<i32>(11, 4, (*_a0).__bits0.bits::<i32>(11, 4));
-        (&raw mut (*this).note).write(std::mem::replace((&mut (*_a0).note), vec![0]));
+        (&raw mut (*this).note).write(std::mem::replace(&mut (*_a0).note, vec![0]));
     }
 }
 #[repr(C)]
@@ -167,8 +164,8 @@ pub struct Agg {
 }
 impl Agg {
     pub unsafe fn constructor_3(this: *mut Self, _a0: RvalueRef<Agg>) {
-        let _a0 = (_a0.as_ptr() as *mut Agg);
-        (&raw mut (*this).s).write(std::mem::replace((&mut (*_a0).s), vec![0]));
+        let _a0 = _a0.as_ptr() as *mut Agg;
+        (&raw mut (*this).s).write(std::mem::replace(&mut (*_a0).s, vec![0]));
         (&raw mut (*this).__bits0).write([0; 8]);
         (*this)
             .__bits0
@@ -176,7 +173,7 @@ impl Agg {
         (*this)
             .__bits0
             .set_bits::<u32>(3, 13, (*_a0).__bits0.bits::<u32>(3, 13));
-        (&raw mut (*this).t).write(std::mem::replace((&mut (*_a0).t), vec![0]));
+        (&raw mut (*this).t).write(std::mem::replace(&mut (*_a0).t, vec![0]));
     }
     pub unsafe fn constructor_1(this: *mut Self) {
         (&raw mut (*this).s).write(vec![0]);
@@ -251,15 +248,15 @@ impl Cmp {
         this: LvalueRef<Const<Self>>,
         _a0: LvalueRef<Const<Cmp>>,
     ) -> libcc2rs::StrongOrdering {
-        let this = (this.as_ptr() as *const Cmp);
-        let _a0 = (_a0.as_ptr() as *const Cmp);
+        let this = this.as_ptr() as *const Cmp;
+        let _a0 = _a0.as_ptr() as *const Cmp;
         {
             let mut cmp: libcc2rs::StrongOrdering =
                 libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(
                     &((*this).__bits0.bits::<u32>(0, 2) as i32),
                     &((*_a0).__bits0.bits::<u32>(0, 2) as i32),
                 ));
-            if !(libcc2rs::is_eq((cmp))) {
+            if !(libcc2rs::is_eq(cmp)) {
                 return cmp;
             }
         }
@@ -269,15 +266,15 @@ impl Cmp {
                     &((*this).__bits0.bits::<i32>(2, 6)),
                     &((*_a0).__bits0.bits::<i32>(2, 6)),
                 ));
-            if !(libcc2rs::is_eq((cmp))) {
+            if !(libcc2rs::is_eq(cmp)) {
                 return cmp;
             }
         }
-        return (libcc2rs::STRONG_ORDERING_EQUAL);
+        return libcc2rs::STRONG_ORDERING_EQUAL;
     }
     pub unsafe fn operator_eq(this: LvalueRef<Const<Self>>, _a0: LvalueRef<Const<Cmp>>) -> bool {
-        let this = (this.as_ptr() as *const Cmp);
-        let _a0 = (_a0.as_ptr() as *const Cmp);
+        let this = this.as_ptr() as *const Cmp;
+        let _a0 = _a0.as_ptr() as *const Cmp;
         return (((*this).__bits0.bits::<u32>(0, 2) as i32)
             == ((*_a0).__bits0.bits::<u32>(0, 2) as i32))
             && (((*this).__bits0.bits::<i32>(2, 6)) == ((*_a0).__bits0.bits::<i32>(2, 6)));
@@ -285,7 +282,7 @@ impl Cmp {
 }
 pub static mut side_2: libcc2rs::LazyStatic<i32> = libcc2rs::LazyStatic::new(|| unsafe { 0 });
 pub unsafe fn pick_3(i: LvalueRef<Item>) -> LvalueRef<Item> {
-    let i = (i.as_ptr() as *mut Item);
+    let i = i.as_ptr() as *mut Item;
     (*libcc2rs::LazyStatic::get(&raw mut side_2)).prefix_inc();
     return LvalueRef::bind(i);
 }
@@ -296,13 +293,13 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    object!(i, (Item), |i| {
+    object!(i, Item, |i| {
         temporary!(__tmp_0: Vec<libc::c_char> = ZeroInitialization::zero_init());
         Item::constructor_1(
             i,
             ParameterObject::bind(temporary!(
                 __tmp_0 = std::slice::from_raw_parts(
-                    (c"x".as_ptr()),
+                    c"x".as_ptr(),
                     (0..).take_while(|&i| *(c"x".as_ptr()).add(i) != 0).count() + 1
                 )
                 .to_vec()
@@ -313,12 +310,12 @@ unsafe fn main_0() -> i32 {
     object!(j, Item::constructor_2());
     libc::printf(
         c"%s %u %d %d %s %d\n".as_ptr() as *const libc::c_char,
-        ((i.name).as_ptr()),
-        (i.__bits0.bits::<u32>(0, 10) as i32),
-        (i.__bits0.bits::<bool>(10, 1) as i32),
-        (i.__bits0.bits::<i32>(11, 4)),
-        ((i.note).as_ptr()),
-        (j.__bits0.bits::<i32>(11, 4)),
+        (i.name).as_ptr(),
+        i.__bits0.bits::<u32>(0, 10) as i32,
+        i.__bits0.bits::<bool>(10, 1) as i32,
+        i.__bits0.bits::<i32>(11, 4),
+        (i.note).as_ptr(),
+        j.__bits0.bits::<i32>(11, 4),
     );
     match (
         { 400 },
@@ -334,10 +331,10 @@ unsafe fn main_0() -> i32 {
     };
     match (
         {
-            ((((*((pick_3(LvalueRef::bind(&mut i))).as_ptr() as *mut Item))
+            (((*((pick_3(LvalueRef::bind(&mut i))).as_ptr() as *mut Item))
                 .__bits0
                 .bits::<u32>(0, 10) as i32)
-                + (1)) as u32)
+                + (1)) as u32
         },
         &mut ((*((pick_3(LvalueRef::bind(&mut i))).as_ptr() as *mut Item)).__bits0),
     ) {
@@ -346,7 +343,7 @@ unsafe fn main_0() -> i32 {
         }
     };
     match (
-        { ((*libcc2rs::LazyStatic::get(&raw mut side_2)) > (5)) },
+        { (*libcc2rs::LazyStatic::get(&raw mut side_2)) > (5) },
         &mut ((*((pick_3(LvalueRef::bind(&mut i))).as_ptr() as *mut Item)).__bits0),
     ) {
         (__tmp_5, __tmp_6) => {
@@ -355,21 +352,21 @@ unsafe fn main_0() -> i32 {
     };
     libc::printf(
         c"%u %d %d\n".as_ptr() as *const libc::c_char,
-        (i.__bits0.bits::<u32>(0, 10) as i32),
-        (i.__bits0.bits::<bool>(10, 1) as i32),
-        (*libcc2rs::LazyStatic::get(&raw mut side_2)),
+        i.__bits0.bits::<u32>(0, 10) as i32,
+        i.__bits0.bits::<bool>(10, 1) as i32,
+        *libcc2rs::LazyStatic::get(&raw mut side_2),
     );
     let mut a: Agg = Agg {
         s: std::slice::from_raw_parts(
-            (c"s".as_ptr()),
+            c"s".as_ptr(),
             (0..).take_while(|&i| *(c"s".as_ptr()).add(i) != 0).count() + 1,
         )
         .to_vec(),
         __bits0: [0u8; 8]
-            .with_bits::<u32>(0, 3, (((9) & (7)) as u32))
+            .with_bits::<u32>(0, 3, ((9) & (7)) as u32)
             .with_bits::<u32>(3, 13, 5000_u32),
         t: std::slice::from_raw_parts(
-            (c"t".as_ptr()),
+            c"t".as_ptr(),
             (0..).take_while(|&i| *(c"t".as_ptr()).add(i) != 0).count() + 1,
         )
         .to_vec(),
@@ -382,7 +379,7 @@ unsafe fn main_0() -> i32 {
             (*__tmp_7).set_bits::<u32>(3, 13, (*__tmp_7).bits::<u32>(3, 13).wrapping_add(1));
         }
     };
-    object!(p, (std_unique_ptr_Agg__std_default_delete_Agg__), |p| {
+    object!(p, std_unique_ptr_Agg__std_default_delete_Agg__, |p| {
         make_unique_0(p, LvalueRef::bind(&mut c))
     });
     match (
@@ -402,23 +399,23 @@ unsafe fn main_0() -> i32 {
     };
     libc::printf(
         c"%u %u %s %u %u\n".as_ptr() as *const libc::c_char,
-        (a.__bits0.bits::<u32>(0, 3) as i32),
-        (a.__bits0.bits::<u32>(3, 13) as i32),
-        (((*std_unique_ptr_Agg__std_default_delete_Agg__::operator_arrow(LvalueRef::bind(
+        a.__bits0.bits::<u32>(0, 3) as i32,
+        a.__bits0.bits::<u32>(3, 13) as i32,
+        ((*std_unique_ptr_Agg__std_default_delete_Agg__::operator_arrow(LvalueRef::bind(
             &raw const p,
         )))
         .t)
-            .as_ptr()),
-        ((*std_unique_ptr_Agg__std_default_delete_Agg__::operator_arrow(LvalueRef::bind(
+            .as_ptr(),
+        (*std_unique_ptr_Agg__std_default_delete_Agg__::operator_arrow(LvalueRef::bind(
             &raw const p,
         )))
         .__bits0
-        .bits::<u32>(0, 3) as i32),
-        ((*std_unique_ptr_Agg__std_default_delete_Agg__::operator_arrow(LvalueRef::bind(
+        .bits::<u32>(0, 3) as i32,
+        (*std_unique_ptr_Agg__std_default_delete_Agg__::operator_arrow(LvalueRef::bind(
             &raw const p,
         )))
         .__bits0
-        .bits::<u32>(3, 13) as i32),
+        .bits::<u32>(3, 13) as i32,
     );
     let mut o: Outer = Outer {
         k: 1,
@@ -436,7 +433,7 @@ unsafe fn main_0() -> i32 {
         ],
         next: std::ptr::null_mut(),
     };
-    o.next = (&mut o.in_[(1) as usize] as *mut Outer_In);
+    o.next = &mut o.in_[(1) as usize] as *mut Outer_In;
     match ({ 700 }, &mut ((*o.next).__bits0)) {
         (__tmp_10, __tmp_11) => {
             (*__tmp_11).set_bits::<u32>(
@@ -469,22 +466,22 @@ unsafe fn main_0() -> i32 {
     };
     libc::printf(
         c"%d %d %d %zu\n".as_ptr() as *const libc::c_char,
-        (o.in_[(0) as usize].__bits0.bits::<u32>(0, 4) as i32),
-        (o.in_[(1) as usize].__bits0.bits::<u32>(4, 12) as i32),
-        (o.in_[(1) as usize].__bits0.bits::<u32>(0, 4) as i32),
-        (::std::mem::size_of::<Outer>()),
+        o.in_[(0) as usize].__bits0.bits::<u32>(0, 4) as i32,
+        o.in_[(1) as usize].__bits0.bits::<u32>(4, 12) as i32,
+        o.in_[(1) as usize].__bits0.bits::<u32>(0, 4) as i32,
+        ::std::mem::size_of::<Outer>(),
     );
     libc::printf(
         c"%zu %zu %zu %zu\n".as_ptr() as *const libc::c_char,
-        (::std::mem::size_of::<Only>()),
-        (::std::mem::size_of::<Lead>()),
-        (::std::mem::size_of::<Wide>()),
-        (::std::mem::size_of::<T_5_>()),
+        ::std::mem::size_of::<Only>(),
+        ::std::mem::size_of::<Lead>(),
+        ::std::mem::size_of::<Wide>(),
+        ::std::mem::size_of::<T_5_>(),
     );
     let mut w: Wide = Wide {
         __bits0: [0u8; 17]
             .with_bits::<u64>(0, 64, !0_u64)
-            .with_bits::<u64>(64, 33, ((1_u64) << (32)))
+            .with_bits::<u64>(64, 33, (1_u64) << (32))
             .with_bits::<u64>(97, 31, 77_u64)
             .with_bits::<bool>(128, 1, true),
     };
@@ -509,10 +506,10 @@ unsafe fn main_0() -> i32 {
     };
     libc::printf(
         c"%llx %llx %llx %d\n".as_ptr() as *const libc::c_char,
-        (w.__bits0.bits::<u64>(0, 64)),
-        (w.__bits0.bits::<u64>(64, 33)),
-        (w.__bits0.bits::<u64>(97, 31)),
-        (w.__bits0.bits::<bool>(128, 1) as i32),
+        w.__bits0.bits::<u64>(0, 64),
+        w.__bits0.bits::<u64>(64, 33),
+        w.__bits0.bits::<u64>(97, 31),
+        w.__bits0.bits::<bool>(128, 1) as i32,
     );
     let mut t: T_5_ = <T_5_>::default();
     match ({ 33_u32 }, &mut (t.__bits0)) {
@@ -527,8 +524,8 @@ unsafe fn main_0() -> i32 {
     };
     libc::printf(
         c"%u %u\n".as_ptr() as *const libc::c_char,
-        (t.__bits0.bits::<u32>(0, 5) as i32),
-        (t.__bits0.bits::<u32>(5, 27) as i32),
+        t.__bits0.bits::<u32>(0, 5) as i32,
+        t.__bits0.bits::<u32>(5, 27) as i32,
     );
     let mut x: Cmp = Cmp {
         __bits0: [0u8; 1]
@@ -542,15 +539,17 @@ unsafe fn main_0() -> i32 {
     };
     libc::printf(
         c"%d %d\n".as_ptr() as *const libc::c_char,
-        (libcc2rs::is_lt((Cmp::operator_cmp(LvalueRef::bind(&raw const x), LvalueRef::bind(&y))))
-            as i32),
-        (Cmp::operator_eq(LvalueRef::bind(&raw const x), LvalueRef::bind(&y)) as i32),
+        libcc2rs::is_lt(Cmp::operator_cmp(
+            LvalueRef::bind(&raw const x),
+            LvalueRef::bind(&y),
+        )) as i32,
+        Cmp::operator_eq(LvalueRef::bind(&raw const x), LvalueRef::bind(&y)) as i32,
     );
-    object!(v, (CxxVector<Item>), |v| Constructor::construct((v), ()));
+    object!(v, CxxVector<Item>, |v| Constructor::construct(v, ()));
     &mut *CxxVector::emplace_back(
         (&mut v).bind_lvalue(),
         (
-            (c"a".as_ptr().cast::<[libc::c_char; 2]>() as *const [libc::c_char; 2]),
+            c"a".as_ptr().cast::<[libc::c_char; 2]>() as *const [libc::c_char; 2],
             <RvalueRef<i32>>::bind(&mut (1)),
         ),
     );
@@ -578,8 +577,8 @@ unsafe fn main_0() -> i32 {
     }
     libc::printf(
         c"%u %d\n".as_ptr() as *const libc::c_char,
-        ((*(v).element((1_usize))).__bits0.bits::<u32>(0, 10) as i32),
-        ((*(v).element((0_usize))).__bits0.bits::<i32>(11, 4)),
+        (*(v).element(1_usize)).__bits0.bits::<u32>(0, 10) as i32,
+        (*(v).element(0_usize)).__bits0.bits::<i32>(11, 4),
     );
     let mut f: FnPtr<fn() -> u32> = lambda!(
         {
@@ -599,12 +598,12 @@ unsafe fn main_0() -> i32 {
         }
     );
     f.call();
-    libc::printf(c"%u\n".as_ptr() as *const libc::c_char, (f.call()));
-    let mut n: i32 = (if w.__bits0.bits::<bool>(128, 1) {
+    libc::printf(c"%u\n".as_ptr() as *const libc::c_char, f.call());
+    let mut n: i32 = if w.__bits0.bits::<bool>(128, 1) {
         t.__bits0.bits::<u32>(0, 5)
     } else {
         t.__bits0.bits::<u32>(5, 27)
-    } as i32);
+    } as i32;
     let mut b: bool = (!(w.__bits0.bits::<bool>(128, 1))) || (t.__bits0.bits::<u32>(0, 5) != 0);
     &({
         match ({ 7_u32 }, &mut (t.__bits0)) {
@@ -620,9 +619,9 @@ unsafe fn main_0() -> i32 {
     });
     libc::printf(
         c"%d %d %u\n".as_ptr() as *const libc::c_char,
-        (n),
-        (b as i32),
-        ((t.__bits0.bits::<u32>(0, 5) as i32) + (t.__bits0.bits::<u32>(5, 27) as i32)),
+        n,
+        b as i32,
+        (t.__bits0.bits::<u32>(0, 5) as i32) + (t.__bits0.bits::<u32>(5, 27) as i32),
     );
     let __decomp_4: *mut Agg = &mut a;
     match ({ 2_u32 }, &mut ((*__decomp_4).__bits0)) {
@@ -641,15 +640,15 @@ unsafe fn main_0() -> i32 {
     };
     libc::printf(
         c"%u %u\n".as_ptr() as *const libc::c_char,
-        (a.__bits0.bits::<u32>(0, 3) as i32),
-        (a.__bits0.bits::<u32>(3, 13) as i32),
+        a.__bits0.bits::<u32>(0, 3) as i32,
+        a.__bits0.bits::<u32>(3, 13) as i32,
     );
     libcc2rs::LazyStatic::get(&raw mut sw_5);
     match (
         {
-            ((*libcc2rs::LazyStatic::get(&raw mut k_6))
+            (*libcc2rs::LazyStatic::get(&raw mut k_6))
                 .__bits0
-                .bits::<i32>(2, 6) as u64)
+                .bits::<i32>(2, 6) as u64
         },
         &mut ((*libcc2rs::LazyStatic::get(&raw mut sw_5)).__bits0),
     ) {
@@ -659,9 +658,9 @@ unsafe fn main_0() -> i32 {
     };
     libc::printf(
         c"%d\n".as_ptr() as *const libc::c_char,
-        ((*libcc2rs::LazyStatic::get(&raw mut sw_5))
+        (*libcc2rs::LazyStatic::get(&raw mut sw_5))
             .__bits0
-            .bits::<u64>(64, 33) as i32),
+            .bits::<u64>(64, 33) as i32,
     );
     0
 }
@@ -688,8 +687,8 @@ impl
         __args: (*const [libc::c_char; 2], RvalueRef<i32>),
     ) {
         let (args_2, args_3) = __args;
-        let a = (a.as_ptr() as *mut CxxAllocator<Self>);
-        let args_3 = (args_3.as_ptr() as *mut i32);
+        let a = a.as_ptr() as *mut CxxAllocator<Self>;
+        let args_3 = args_3.as_ptr() as *mut i32;
         &({
             let __p: *mut Self = (p as *mut ::libc::c_void).cast();
             {
@@ -700,13 +699,13 @@ impl
                         __tmp_38 = {
                             let mut __tmp_39 = { (*args_2).as_ptr() };
                             std::slice::from_raw_parts(
-                                (__tmp_39),
+                                __tmp_39,
                                 (0..).take_while(|&i| *(__tmp_39).add(i) != 0).count() + 1,
                             )
                             .to_vec()
                         }
                     )),
-                    (*args_3),
+                    *args_3,
                 )
             };
             __p
@@ -716,14 +715,14 @@ impl
 impl Constructor<(RvalueRef<Self>,)> for Item {
     unsafe fn construct(__return: *mut Self, __args: (RvalueRef<Self>,)) {
         let (args,) = __args;
-        let args = (args.as_ptr() as *mut Self);
+        let args = args.as_ptr() as *mut Self;
         Item::constructor_5(__return, RvalueRef::bind(args));
     }
 }
 impl Constructor<(LvalueRef<Const<Self>>,)> for Item {
     unsafe fn construct(__return: *mut Self, __args: (LvalueRef<Const<Self>>,)) {
         let (args,) = __args;
-        let args = (args.as_ptr() as *const Self);
+        let args = args.as_ptr() as *const Self;
         __return.write((*args).clone());
     }
 }

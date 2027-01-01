@@ -21,7 +21,7 @@ pub unsafe fn sleeper_3(mut arg: *mut ::libc::c_void) -> *mut ::libc::c_void {
         &mut (*libcc2rs::LazyStatic::get(&raw mut handled_0)),
     ) != 0)
     {
-        libc::usleep((500_u32));
+        libc::usleep(500_u32);
     }
     return std::ptr::null_mut();
 }
@@ -34,20 +34,20 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     let mut t: u64 = 0_u64;
     let mut self_: u64 = 0_u64;
-    libcc2rs::set_signal_handler_unsafe((10), (Some(h_2 as unsafe fn(i32))));
+    libcc2rs::set_signal_handler_unsafe(10, Some(h_2 as unsafe fn(i32)));
     libcc2rs::c_pthread_create_unsafe(
-        (&mut t as *mut u64),
-        (std::ptr::null()),
-        (Some(sleeper_3 as unsafe fn(*mut ::libc::c_void) -> *mut ::libc::c_void)),
-        ((&mut self_ as *mut u64) as *mut ::libc::c_void),
+        &mut t as *mut u64,
+        std::ptr::null(),
+        Some(sleeper_3 as unsafe fn(*mut ::libc::c_void) -> *mut ::libc::c_void),
+        (&mut self_ as *mut u64) as *mut ::libc::c_void,
     );
-    libc::usleep((2000_u32));
+    libc::usleep(2000_u32);
     pthread_kill_foreign(t, 10);
-    libc::pthread_join((t), (std::ptr::null_mut()));
+    libc::pthread_join(t, std::ptr::null_mut());
     libc::printf(
         (c"%d %d\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-        (((*libcc2rs::LazyStatic::get(&raw mut handled_by_1)) == (t)) as i32),
-        (((self_) == (t)) as i32),
+        ((*libcc2rs::LazyStatic::get(&raw mut handled_by_1)) == (t)) as i32,
+        ((self_) == (t)) as i32,
     );
     return 0;
 }

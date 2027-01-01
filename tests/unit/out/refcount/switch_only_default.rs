@@ -23,7 +23,7 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    assert!((({ only_default_0(1,) }) == 42));
+    assert!(({ only_default_0(1,) }) == 42);
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

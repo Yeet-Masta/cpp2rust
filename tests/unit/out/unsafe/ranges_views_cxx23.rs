@@ -20,16 +20,16 @@ impl std_identity {
         this: LvalueRef<Const<Self>>,
         t_: LvalueRef<u64>,
     ) -> LvalueRef<u64> {
-        let this = (this.as_ptr() as *const std_identity);
-        let t_ = (t_.as_ptr() as *mut u64);
+        let this = this.as_ptr() as *const std_identity;
+        let t_ = t_.as_ptr() as *mut u64;
         return LvalueRef::bind(t_);
     }
     pub unsafe fn operator_call_1_int_ref(
         this: LvalueRef<Const<Self>>,
         t_: LvalueRef<i32>,
     ) -> LvalueRef<i32> {
-        let this = (this.as_ptr() as *const std_identity);
-        let t_ = (t_.as_ptr() as *mut i32);
+        let this = this.as_ptr() as *const std_identity;
+        let t_ = t_.as_ptr() as *mut i32;
         return LvalueRef::bind(t_);
     }
 }
@@ -47,11 +47,11 @@ impl std_ranges_less {
         t_: LvalueRef<u64>,
         u_: LvalueRef<u64>,
     ) -> bool {
-        let this = (this.as_ptr() as *const std_ranges_less);
-        let t_ = (t_.as_ptr() as *mut u64);
-        let u_ = (u_.as_ptr() as *mut u64);
+        let this = this.as_ptr() as *const std_ranges_less;
+        let t_ = t_.as_ptr() as *mut u64;
+        let u_ = u_.as_ptr() as *mut u64;
         {
-            return ((*t_) < (*u_));
+            return (*t_) < (*u_);
         }
         panic!("ub: non-void function does not return a value")
     }
@@ -265,8 +265,8 @@ impl std_ranges___imove__IterMove {
         this: LvalueRef<Const<Self>>,
         e_: LvalueRef<Const<RandomAccessIterator<i32>>>,
     ) -> RvalueRef<i32> {
-        let this = (this.as_ptr() as *const std_ranges___imove__IterMove);
-        let e_ = (e_.as_ptr() as *const RandomAccessIterator<i32>);
+        let this = this.as_ptr() as *const std_ranges___imove__IterMove;
+        let e_ = e_.as_ptr() as *const RandomAccessIterator<i32>;
         {
             {
                 return RvalueRef::bind(
@@ -281,8 +281,8 @@ impl std_ranges___imove__IterMove {
         this: LvalueRef<Const<Self>>,
         e_: LvalueRef<Const<RandomAccessIterator<libc::c_char>>>,
     ) -> RvalueRef<libc::c_char> {
-        let this = (this.as_ptr() as *const std_ranges___imove__IterMove);
-        let e_ = (e_.as_ptr() as *const RandomAccessIterator<libc::c_char>);
+        let this = this.as_ptr() as *const std_ranges___imove__IterMove;
+        let e_ = e_.as_ptr() as *const RandomAccessIterator<libc::c_char>;
         {
             {
                 return RvalueRef::bind(
@@ -362,20 +362,20 @@ impl std_move_iterator___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_
         panic!("ub: non-void function does not return a value")
     }
     pub unsafe fn constructor_2(this: *mut Self, base: ParameterObject<RandomAccessIterator<i32>>) {
-        let base = (base.as_ptr() as *mut RandomAccessIterator<i32>);
-        Constructor::construct((&raw mut (*this).base_), ((base).bind_rvalue(),));
+        let base = base.as_ptr() as *mut RandomAccessIterator<i32>;
+        Constructor::construct(&raw mut (*this).base_, ((base).bind_rvalue(),));
     }
     pub unsafe fn base_6(
         this: LvalueRef<Const<Self>>,
     ) -> LvalueRef<Const<RandomAccessIterator<i32>>> {
-        let this = (this.as_ptr() as *const std_move_iterator___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____ );
+        let this =  this.as_ptr() as *const std_move_iterator___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____  ;
         return LvalueRef::bind(&(*this).base_);
     }
     pub unsafe fn operator_deref(this: LvalueRef<Const<Self>>) -> RvalueRef<i32> {
-        let this = (this.as_ptr() as *const std_move_iterator___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____ );
+        let this =  this.as_ptr() as *const std_move_iterator___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____  ;
         return RvalueRef ::bind ( & mut ( * ((std_ranges___imove__IterMove :: operator_call_2_const_class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int____ref ( LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut iter_move_1)) ) , LvalueRef ::bind ( & ( * this ) . base_ ) , ) ).as_ptr() as *mut i32 ) ) ) ;
     }    pub unsafe fn operator_inc_11 ( this: LvalueRef<Self> , ) -> LvalueRef<std_move_iterator___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____ >{
-        let this = (this.as_ptr() as *mut std_move_iterator___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____ );
+        let this =  this.as_ptr() as *mut std_move_iterator___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____  ;
         PrefixIncrement::prefix_increment((&mut (*this).base_).bind_lvalue()).as_ptr();
         return LvalueRef::bind(&mut (*this));
     }
@@ -393,9 +393,9 @@ pub unsafe fn operator_eq_2(
     a: LvalueRef<Const<std_move_iterator___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____ >>,
     b: LvalueRef<Const<std_move_iterator___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____ >>,
 ) -> bool {
-    let a = (a.as_ptr() as *const std_move_iterator___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____ );
-    let b = (b.as_ptr() as *const std_move_iterator___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____ );
-    return Cpp17EqualityComparable::is_equal((((std_move_iterator___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____::base_6 ( LvalueRef::bind(&raw const ( * a ) ) , ) ).as_ptr() as *const RandomAccessIterator<i32> ) ).bind_lvalue_const(), (((std_move_iterator___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____::base_6 ( LvalueRef::bind(&raw const ( * b ) ) , ) ).as_ptr() as *const RandomAccessIterator<i32> ) ).bind_lvalue_const()) ;
+    let a =  a.as_ptr() as *const std_move_iterator___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____  ;
+    let b =  b.as_ptr() as *const std_move_iterator___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____  ;
+    return Cpp17EqualityComparable::is_equal(( (std_move_iterator___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____::base_6 ( LvalueRef::bind(&raw const ( * a ) ) , ) ).as_ptr() as *const RandomAccessIterator<i32>   ).bind_lvalue_const(), ( (std_move_iterator___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____::base_6 ( LvalueRef::bind(&raw const ( * b ) ) , ) ).as_ptr() as *const RandomAccessIterator<i32>   ).bind_lvalue_const()) ;
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -410,8 +410,8 @@ pub unsafe fn __invoke_3(
     f: LvalueRef<Const<std_ranges___access__Begin>>,
     args: LvalueRef<Const<std_ranges_ref_view_std_vector_int__std_allocator_int___>>,
 ) {
-    let f = (f.as_ptr() as *const std_ranges___access__Begin);
-    let args = (args.as_ptr() as *const std_ranges_ref_view_std_vector_int__std_allocator_int___);
+    let f = f.as_ptr() as *const std_ranges___access__Begin;
+    let args = args.as_ptr() as *const std_ranges_ref_view_std_vector_int__std_allocator_int___;
     {
         std_ranges___access__Begin :: operator_call_2_const_class_std_ranges_ref_view_class_std_vector_int____ref ( LvalueRef::bind(&raw const ( * f ) ) , __return , LvalueRef ::bind ( args ) , ) ;
         return;
@@ -423,19 +423,18 @@ pub unsafe fn __invoke_4(
     f: LvalueRef<Const<std_ranges___access__Begin>>,
     args: LvalueRef<Const<std_ranges_ref_view_std_vector_char__std_allocator_char___>>,
 ) {
-    let f = (f.as_ptr() as *const std_ranges___access__Begin);
-    let args = (args.as_ptr() as *const std_ranges_ref_view_std_vector_char__std_allocator_char___);
+    let f = f.as_ptr() as *const std_ranges___access__Begin;
+    let args = args.as_ptr() as *const std_ranges_ref_view_std_vector_char__std_allocator_char___;
     {
         std_ranges___access__Begin :: operator_call_2_const_class_std_ranges_ref_view_class_std_vector_char____ref ( LvalueRef::bind(&raw const ( * f ) ) , __return , LvalueRef ::bind ( args ) , ) ;
         return;
     }
     panic!("ub: non-void function does not return a value")
 }pub unsafe fn __invoke_5 ( f: RvalueRef<FnPtr<Generic> >, args_1: LvalueRef<Const<std_ranges_ref_view_std_vector_int__std_allocator_int___ >>, args_2: LvalueRef<Const<std_ranges_ref_view_std_vector_char__std_allocator_char___ >>, ) -> std_tuple___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____{
-    let f = (f.as_ptr() as *mut FnPtr<Generic>);
-    let args_1 =
-        (args_1.as_ptr() as *const std_ranges_ref_view_std_vector_int__std_allocator_int___);
+    let f = f.as_ptr() as *mut FnPtr<Generic>;
+    let args_1 = args_1.as_ptr() as *const std_ranges_ref_view_std_vector_int__std_allocator_int___;
     let args_2 =
-        (args_2.as_ptr() as *const std_ranges_ref_view_std_vector_char__std_allocator_char___);
+        args_2.as_ptr() as *const std_ranges_ref_view_std_vector_char__std_allocator_char___;
     {
         return ( * f ) .spec::<fn(LvalueRef<Const<std_ranges_ref_view_std_vector_int__std_allocator_int___ >>,LvalueRef<Const<std_ranges_ref_view_std_vector_char__std_allocator_char___ >>,) -> std_tuple___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____ >(0) .call ( LvalueRef ::bind ( args_1 ) , LvalueRef ::bind ( args_2 ) , ) ;
     }
@@ -445,8 +444,8 @@ pub unsafe fn __invoke_6(
     f: LvalueRef<FnPtr<Generic>>,
     args: LvalueRef<Const<RandomAccessIterator<i32>>>,
 ) -> LvalueRef<i32> {
-    let f = (f.as_ptr() as *mut FnPtr<Generic>);
-    let args = (args.as_ptr() as *const RandomAccessIterator<i32>);
+    let f = f.as_ptr() as *mut FnPtr<Generic>;
+    let args = args.as_ptr() as *const RandomAccessIterator<i32>;
     {
         return LvalueRef::bind(
             &mut (*(((*f)
@@ -461,8 +460,8 @@ pub unsafe fn __invoke_7(
     f: LvalueRef<FnPtr<Generic>>,
     args: LvalueRef<Const<RandomAccessIterator<libc::c_char>>>,
 ) -> LvalueRef<libc::c_char> {
-    let f = (f.as_ptr() as *mut FnPtr<Generic>);
-    let args = (args.as_ptr() as *const RandomAccessIterator<libc::c_char>);
+    let f = f.as_ptr() as *mut FnPtr<Generic>;
+    let args = args.as_ptr() as *const RandomAccessIterator<libc::c_char>;
     {
         return LvalueRef ::bind ( & mut ( * ((( * f ) .spec::<fn(LvalueRef<Const<RandomAccessIterator<libc::c_char> >>,) -> LvalueRef<libc::c_char >>(1) .call ( LvalueRef ::bind ( args ) , ) ).as_ptr() as *mut libc::c_char ) ) ) ;
     }
@@ -473,9 +472,9 @@ pub unsafe fn __invoke_8(
     args_1: LvalueRef<Const<RandomAccessIterator<i32>>>,
     args_2: LvalueRef<Const<RandomAccessIterator<libc::c_char>>>,
 ) -> std_tuple_int_ref__char_ref_ {
-    let f = (f.as_ptr() as *mut FnPtr<Generic>);
-    let args_1 = (args_1.as_ptr() as *const RandomAccessIterator<i32>);
-    let args_2 = (args_2.as_ptr() as *const RandomAccessIterator<libc::c_char>);
+    let f = f.as_ptr() as *mut FnPtr<Generic>;
+    let args_1 = args_1.as_ptr() as *const RandomAccessIterator<i32>;
+    let args_2 = args_2.as_ptr() as *const RandomAccessIterator<libc::c_char>;
     {
         return (*f)
             .spec::<fn(
@@ -490,10 +489,10 @@ pub unsafe fn __invoke_9(
     f: LvalueRef<Const<std_ranges___access__Size>>,
     args: LvalueRef<Const<std_ranges_ref_view_std_vector_int__std_allocator_int___>>,
 ) -> u64 {
-    let f = (f.as_ptr() as *const std_ranges___access__Size);
-    let args = (args.as_ptr() as *const std_ranges_ref_view_std_vector_int__std_allocator_int___);
+    let f = f.as_ptr() as *const std_ranges___access__Size;
+    let args = args.as_ptr() as *const std_ranges_ref_view_std_vector_int__std_allocator_int___;
     {
-        return ( std_ranges___access__Size :: operator_call_2_const_class_std_ranges_ref_view_class_std_vector_int____ref ( LvalueRef::bind(&raw const ( * f ) ) , LvalueRef ::bind ( args ) , ) as u64 ) ;
+        return   std_ranges___access__Size :: operator_call_2_const_class_std_ranges_ref_view_class_std_vector_int____ref ( LvalueRef::bind(&raw const ( * f ) ) , LvalueRef ::bind ( args ) , ) as u64   ;
     }
     panic!("ub: non-void function does not return a value")
 }
@@ -501,10 +500,10 @@ pub unsafe fn __invoke_10(
     f: LvalueRef<Const<std_ranges___access__Size>>,
     args: LvalueRef<Const<std_ranges_ref_view_std_vector_char__std_allocator_char___>>,
 ) -> u64 {
-    let f = (f.as_ptr() as *const std_ranges___access__Size);
-    let args = (args.as_ptr() as *const std_ranges_ref_view_std_vector_char__std_allocator_char___);
+    let f = f.as_ptr() as *const std_ranges___access__Size;
+    let args = args.as_ptr() as *const std_ranges_ref_view_std_vector_char__std_allocator_char___;
     {
-        return ( std_ranges___access__Size :: operator_call_2_const_class_std_ranges_ref_view_class_std_vector_char____ref ( LvalueRef::bind(&raw const ( * f ) ) , LvalueRef ::bind ( args ) , ) as u64 ) ;
+        return   std_ranges___access__Size :: operator_call_2_const_class_std_ranges_ref_view_class_std_vector_char____ref ( LvalueRef::bind(&raw const ( * f ) ) , LvalueRef ::bind ( args ) , ) as u64   ;
     }
     panic!("ub: non-void function does not return a value")
 }
@@ -513,11 +512,10 @@ pub unsafe fn __invoke_11(
     args_1: LvalueRef<Const<std_ranges_ref_view_std_vector_int__std_allocator_int___>>,
     args_2: LvalueRef<Const<std_ranges_ref_view_std_vector_char__std_allocator_char___>>,
 ) -> std_tuple_unsigned_long__unsigned_long_ {
-    let f = (f.as_ptr() as *mut FnPtr<Generic>);
-    let args_1 =
-        (args_1.as_ptr() as *const std_ranges_ref_view_std_vector_int__std_allocator_int___);
+    let f = f.as_ptr() as *mut FnPtr<Generic>;
+    let args_1 = args_1.as_ptr() as *const std_ranges_ref_view_std_vector_int__std_allocator_int___;
     let args_2 =
-        (args_2.as_ptr() as *const std_ranges_ref_view_std_vector_char__std_allocator_char___);
+        args_2.as_ptr() as *const std_ranges_ref_view_std_vector_char__std_allocator_char___;
     {
         return (*f)
             .spec::<fn(
@@ -529,8 +527,8 @@ pub unsafe fn __invoke_11(
     panic!("ub: non-void function does not return a value")
 }
 pub unsafe fn __invoke_12(f: LvalueRef<std_identity>, args: LvalueRef<u64>) -> LvalueRef<u64> {
-    let f = (f.as_ptr() as *mut std_identity);
-    let args = (args.as_ptr() as *mut u64);
+    let f = f.as_ptr() as *mut std_identity;
+    let args = args.as_ptr() as *mut u64;
     {
         return LvalueRef::bind(
             &mut (*((std_identity::operator_call_1_unsigned_long_ref(
@@ -547,11 +545,11 @@ pub unsafe fn __invoke_13(
     args_1: LvalueRef<u64>,
     args_2: LvalueRef<u64>,
 ) -> bool {
-    let f = (f.as_ptr() as *mut std_ranges_less);
-    let args_1 = (args_1.as_ptr() as *mut u64);
-    let args_2 = (args_2.as_ptr() as *mut u64);
+    let f = f.as_ptr() as *mut std_ranges_less;
+    let args_1 = args_1.as_ptr() as *mut u64;
+    let args_2 = args_2.as_ptr() as *mut u64;
     {
-        return ({
+        return {
             let _t_: *mut u64 = args_1;
             let _u_: *mut u64 = args_2;
             std_ranges_less::operator_call_1_unsigned_long_ref_unsigned_long_ref(
@@ -559,7 +557,7 @@ pub unsafe fn __invoke_13(
                 LvalueRef::bind(_t_),
                 LvalueRef::bind(_u_),
             )
-        });
+        };
     }
     panic!("ub: non-void function does not return a value")
 }
@@ -568,15 +566,15 @@ pub unsafe fn __invoke_14(
     args_1: RvalueRef<u64>,
     args_2: RvalueRef<u64>,
 ) -> u64 {
-    let f = (f.as_ptr() as *mut FnPtr<Generic>);
-    let args_1 = (args_1.as_ptr() as *mut u64);
-    let args_2 = (args_2.as_ptr() as *mut u64);
+    let f = f.as_ptr() as *mut FnPtr<Generic>;
+    let args_1 = args_1.as_ptr() as *mut u64;
+    let args_2 = args_2.as_ptr() as *mut u64;
     {
-        return ({
-            let _sizes_0: u64 = (*args_1);
-            let _sizes_1: u64 = (*args_2);
+        return {
+            let _sizes_0: u64 = *args_1;
+            let _sizes_1: u64 = *args_2;
             (*f).spec::<fn(u64, u64) -> u64>(0).call(_sizes_0, _sizes_1)
-        });
+        };
     }
     panic!("ub: non-void function does not return a value")
 }
@@ -584,8 +582,8 @@ pub unsafe fn __invoke_15(
     f: LvalueRef<FnPtr<Generic>>,
     args: LvalueRef<RandomAccessIterator<libc::c_char>>,
 ) {
-    let f = (f.as_ptr() as *mut FnPtr<Generic>);
-    let args = (args.as_ptr() as *mut RandomAccessIterator<libc::c_char>);
+    let f = f.as_ptr() as *mut FnPtr<Generic>;
+    let args = args.as_ptr() as *mut RandomAccessIterator<libc::c_char>;
     {
         (*f).spec::<fn(LvalueRef<RandomAccessIterator<libc::c_char>>)>(0)
             .call(LvalueRef::bind(args));
@@ -596,8 +594,8 @@ pub unsafe fn __invoke_16(
     f: LvalueRef<FnPtr<Generic>>,
     args: LvalueRef<RandomAccessIterator<i32>>,
 ) {
-    let f = (f.as_ptr() as *mut FnPtr<Generic>);
-    let args = (args.as_ptr() as *mut RandomAccessIterator<i32>);
+    let f = f.as_ptr() as *mut FnPtr<Generic>;
+    let args = args.as_ptr() as *mut RandomAccessIterator<i32>;
     {
         (*f).spec::<fn(LvalueRef<RandomAccessIterator<i32>>)>(1)
             .call(LvalueRef::bind(args));
@@ -609,9 +607,9 @@ pub unsafe fn __invoke_17(
     args_1: LvalueRef<RandomAccessIterator<i32>>,
     args_2: LvalueRef<RandomAccessIterator<libc::c_char>>,
 ) {
-    let f = (f.as_ptr() as *mut FnPtr<Generic>);
-    let args_1 = (args_1.as_ptr() as *mut RandomAccessIterator<i32>);
-    let args_2 = (args_2.as_ptr() as *mut RandomAccessIterator<libc::c_char>);
+    let f = f.as_ptr() as *mut FnPtr<Generic>;
+    let args_1 = args_1.as_ptr() as *mut RandomAccessIterator<i32>;
+    let args_2 = args_2.as_ptr() as *mut RandomAccessIterator<libc::c_char>;
     {
         ( * f ) .spec::<fn(LvalueRef<RandomAccessIterator<i32> >,LvalueRef<RandomAccessIterator<libc::c_char> >,)>(0) .call ( LvalueRef ::bind ( args_1 ) , LvalueRef ::bind ( args_2 ) , ) ;
         return;
@@ -621,8 +619,8 @@ pub unsafe fn __invoke_18(
     f: LvalueRef<FnPtr<Generic>>,
     args: LvalueRef<RandomAccessIterator<libc::c_char>>,
 ) {
-    let f = (f.as_ptr() as *mut FnPtr<Generic>);
-    let args = (args.as_ptr() as *mut RandomAccessIterator<libc::c_char>);
+    let f = f.as_ptr() as *mut FnPtr<Generic>;
+    let args = args.as_ptr() as *mut RandomAccessIterator<libc::c_char>;
     {
         (*f).spec::<fn(LvalueRef<RandomAccessIterator<libc::c_char>>)>(0)
             .call(LvalueRef::bind(args));
@@ -633,8 +631,8 @@ pub unsafe fn __invoke_19(
     f: LvalueRef<FnPtr<Generic>>,
     args: LvalueRef<RandomAccessIterator<i32>>,
 ) {
-    let f = (f.as_ptr() as *mut FnPtr<Generic>);
-    let args = (args.as_ptr() as *mut RandomAccessIterator<i32>);
+    let f = f.as_ptr() as *mut FnPtr<Generic>;
+    let args = args.as_ptr() as *mut RandomAccessIterator<i32>;
     {
         (*f).spec::<fn(LvalueRef<RandomAccessIterator<i32>>)>(1)
             .call(LvalueRef::bind(args));
@@ -646,9 +644,9 @@ pub unsafe fn __invoke_20(
     args_1: LvalueRef<RandomAccessIterator<i32>>,
     args_2: LvalueRef<RandomAccessIterator<libc::c_char>>,
 ) {
-    let f = (f.as_ptr() as *mut FnPtr<Generic>);
-    let args_1 = (args_1.as_ptr() as *mut RandomAccessIterator<i32>);
-    let args_2 = (args_2.as_ptr() as *mut RandomAccessIterator<libc::c_char>);
+    let f = f.as_ptr() as *mut FnPtr<Generic>;
+    let args_1 = args_1.as_ptr() as *mut RandomAccessIterator<i32>;
+    let args_2 = args_2.as_ptr() as *mut RandomAccessIterator<libc::c_char>;
     {
         ( * f ) .spec::<fn(LvalueRef<RandomAccessIterator<i32> >,LvalueRef<RandomAccessIterator<libc::c_char> >,)>(0) .call ( LvalueRef ::bind ( args_1 ) , LvalueRef ::bind ( args_2 ) , ) ;
         return;
@@ -658,8 +656,8 @@ pub unsafe fn __invoke_21(
     f: LvalueRef<FnPtr<Generic>>,
     args: LvalueRef<Const<RandomAccessIterator<i32>>>,
 ) -> LvalueRef<i32> {
-    let f = (f.as_ptr() as *mut FnPtr<Generic>);
-    let args = (args.as_ptr() as *const RandomAccessIterator<i32>);
+    let f = f.as_ptr() as *mut FnPtr<Generic>;
+    let args = args.as_ptr() as *const RandomAccessIterator<i32>;
     {
         return LvalueRef::bind(
             &mut (*(((*f)
@@ -675,11 +673,11 @@ pub unsafe fn __invoke_22(
     args_1: LvalueRef<Const<RandomAccessIterator<i32>>>,
     args_2: LvalueRef<Const<RandomAccessIterator<i32>>>,
 ) -> std_tuple_int_ref__int_ref_ {
-    let f = (f.as_ptr() as *mut FnPtr<Generic>);
-    let args_1 = (args_1.as_ptr() as *const RandomAccessIterator<i32>);
-    let args_2 = (args_2.as_ptr() as *const RandomAccessIterator<i32>);
+    let f = f.as_ptr() as *mut FnPtr<Generic>;
+    let args_1 = args_1.as_ptr() as *const RandomAccessIterator<i32>;
+    let args_2 = args_2.as_ptr() as *const RandomAccessIterator<i32>;
     {
-        return ({
+        return {
             let _elts__0: *const RandomAccessIterator<i32> = args_1;
             let _elts__1: *const RandomAccessIterator<i32> = args_2;
             (*f).spec::<fn(
@@ -687,7 +685,7 @@ pub unsafe fn __invoke_22(
                 LvalueRef<Const<RandomAccessIterator<i32>>>,
             ) -> std_tuple_int_ref__int_ref_>(0)
                 .call(LvalueRef::bind(_elts__0), LvalueRef::bind(_elts__1))
-        });
+        };
     }
     panic!("ub: non-void function does not return a value")
 }
@@ -695,8 +693,8 @@ pub unsafe fn __invoke_23(
     f: LvalueRef<FnPtr<Generic>>,
     args: LvalueRef<Const<RandomAccessIterator<i32>>>,
 ) -> LvalueRef<i32> {
-    let f = (f.as_ptr() as *mut FnPtr<Generic>);
-    let args = (args.as_ptr() as *const RandomAccessIterator<i32>);
+    let f = f.as_ptr() as *mut FnPtr<Generic>;
+    let args = args.as_ptr() as *const RandomAccessIterator<i32>;
     {
         return LvalueRef::bind(
             &mut (*(((*f)
@@ -711,8 +709,8 @@ pub unsafe fn __invoke_24(
     f: LvalueRef<FnPtr<Generic>>,
     args: LvalueRef<Const<RandomAccessIterator<libc::c_char>>>,
 ) -> LvalueRef<libc::c_char> {
-    let f = (f.as_ptr() as *mut FnPtr<Generic>);
-    let args = (args.as_ptr() as *const RandomAccessIterator<libc::c_char>);
+    let f = f.as_ptr() as *mut FnPtr<Generic>;
+    let args = args.as_ptr() as *const RandomAccessIterator<libc::c_char>;
     {
         return LvalueRef ::bind ( & mut ( * ((( * f ) .spec::<fn(LvalueRef<Const<RandomAccessIterator<libc::c_char> >>,) -> LvalueRef<libc::c_char >>(1) .call ( LvalueRef ::bind ( args ) , ) ).as_ptr() as *mut libc::c_char ) ) ) ;
     }
@@ -723,9 +721,9 @@ pub unsafe fn __invoke_25(
     args_1: LvalueRef<Const<RandomAccessIterator<i32>>>,
     args_2: LvalueRef<Const<RandomAccessIterator<libc::c_char>>>,
 ) -> std_tuple_int_ref__char_ref_ {
-    let f = (f.as_ptr() as *mut FnPtr<Generic>);
-    let args_1 = (args_1.as_ptr() as *const RandomAccessIterator<i32>);
-    let args_2 = (args_2.as_ptr() as *const RandomAccessIterator<libc::c_char>);
+    let f = f.as_ptr() as *mut FnPtr<Generic>;
+    let args_1 = args_1.as_ptr() as *const RandomAccessIterator<i32>;
+    let args_2 = args_2.as_ptr() as *const RandomAccessIterator<libc::c_char>;
     {
         return (*f)
             .spec::<fn(
@@ -737,8 +735,8 @@ pub unsafe fn __invoke_25(
     panic!("ub: non-void function does not return a value")
 }
 pub unsafe fn __invoke_26(f: LvalueRef<std_identity>, args: LvalueRef<i32>) -> LvalueRef<i32> {
-    let f = (f.as_ptr() as *mut std_identity);
-    let args = (args.as_ptr() as *mut i32);
+    let f = f.as_ptr() as *mut std_identity;
+    let args = args.as_ptr() as *mut i32;
     {
         return LvalueRef::bind(
             &mut (*((std_identity::operator_call_1_int_ref(
@@ -755,16 +753,16 @@ pub unsafe fn __invoke_27(
     args_1: LvalueRef<i32>,
     args_2: LvalueRef<i32>,
 ) -> bool {
-    let f = (f.as_ptr() as *mut FnPtr<Generic>);
-    let args_1 = (args_1.as_ptr() as *mut i32);
-    let args_2 = (args_2.as_ptr() as *mut i32);
+    let f = f.as_ptr() as *mut FnPtr<Generic>;
+    let args_1 = args_1.as_ptr() as *mut i32;
+    let args_2 = args_2.as_ptr() as *mut i32;
     {
-        return ({
+        return {
             let _x_: *mut i32 = args_1;
             let _y_: *mut i32 = args_2;
             (*f).spec::<fn(LvalueRef<i32>, LvalueRef<i32>) -> bool>(0)
                 .call(LvalueRef::bind(_x_), LvalueRef::bind(_y_))
-        });
+        };
     }
     panic!("ub: non-void function does not return a value")
 }
@@ -772,8 +770,8 @@ pub unsafe fn __invoke_28(
     f: LvalueRef<Const<std_ranges___imove__IterMove>>,
     args: LvalueRef<Const<RandomAccessIterator<i32>>>,
 ) -> RvalueRef<i32> {
-    let f = (f.as_ptr() as *const std_ranges___imove__IterMove);
-    let args = (args.as_ptr() as *const RandomAccessIterator<i32>);
+    let f = f.as_ptr() as *const std_ranges___imove__IterMove;
+    let args = args.as_ptr() as *const RandomAccessIterator<i32>;
     {
         return RvalueRef ::bind ( & mut ( * ((std_ranges___imove__IterMove :: operator_call_2_const_class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int____ref ( LvalueRef::bind(&raw const ( * f ) ) , LvalueRef ::bind ( args ) , ) ).as_ptr() as *mut i32 ) ) ) ;
     }
@@ -783,8 +781,8 @@ pub unsafe fn __invoke_29(
     f: LvalueRef<Const<std_ranges___imove__IterMove>>,
     args: LvalueRef<Const<RandomAccessIterator<libc::c_char>>>,
 ) -> RvalueRef<libc::c_char> {
-    let f = (f.as_ptr() as *const std_ranges___imove__IterMove);
-    let args = (args.as_ptr() as *const RandomAccessIterator<libc::c_char>);
+    let f = f.as_ptr() as *const std_ranges___imove__IterMove;
+    let args = args.as_ptr() as *const RandomAccessIterator<libc::c_char>;
     {
         return RvalueRef ::bind ( & mut ( * ((std_ranges___imove__IterMove :: operator_call_2_const_class___gnu_cxx___normal_iterator_char_ptr__class_std_vector_char____ref ( LvalueRef::bind(&raw const ( * f ) ) , LvalueRef ::bind ( args ) , ) ).as_ptr() as *mut libc::c_char ) ) ) ;
     }
@@ -795,9 +793,9 @@ pub unsafe fn __invoke_30(
     args_1: LvalueRef<Const<RandomAccessIterator<i32>>>,
     args_2: LvalueRef<Const<RandomAccessIterator<libc::c_char>>>,
 ) -> std_tuple_int_refref__char_refref_ {
-    let f = (f.as_ptr() as *mut FnPtr<Generic>);
-    let args_1 = (args_1.as_ptr() as *const RandomAccessIterator<i32>);
-    let args_2 = (args_2.as_ptr() as *const RandomAccessIterator<libc::c_char>);
+    let f = f.as_ptr() as *mut FnPtr<Generic>;
+    let args_1 = args_1.as_ptr() as *const RandomAccessIterator<i32>;
+    let args_2 = args_2.as_ptr() as *const RandomAccessIterator<libc::c_char>;
     {
         return (*f)
             .spec::<fn(
@@ -813,11 +811,11 @@ pub unsafe fn __invoke_31(
     args_1: LvalueRef<i32>,
     args_2: LvalueRef<libc::c_char>,
 ) -> i32 {
-    let f = (f.as_ptr() as *mut FnPtr<fn(i32, libc::c_char) -> i32>);
-    let args_1 = (args_1.as_ptr() as *mut i32);
-    let args_2 = (args_2.as_ptr() as *mut libc::c_char);
+    let f = f.as_ptr() as *mut FnPtr<fn(i32, libc::c_char) -> i32>;
+    let args_1 = args_1.as_ptr() as *mut i32;
+    let args_2 = args_2.as_ptr() as *mut libc::c_char;
     {
-        return (*f).call((*args_1), (*args_2));
+        return (*f).call(*args_1, *args_2);
     }
     panic!("ub: non-void function does not return a value")
 }
@@ -826,9 +824,9 @@ pub unsafe fn __invoke_32(
     args_1: LvalueRef<Const<RandomAccessIterator<i32>>>,
     args_2: LvalueRef<Const<RandomAccessIterator<libc::c_char>>>,
 ) -> i32 {
-    let f = (f.as_ptr() as *mut FnPtr<Generic>);
-    let args_1 = (args_1.as_ptr() as *const RandomAccessIterator<i32>);
-    let args_2 = (args_2.as_ptr() as *const RandomAccessIterator<libc::c_char>);
+    let f = f.as_ptr() as *mut FnPtr<Generic>;
+    let args_1 = args_1.as_ptr() as *const RandomAccessIterator<i32>;
+    let args_2 = args_2.as_ptr() as *const RandomAccessIterator<libc::c_char>;
     {
         return (*f)
             .spec::<fn(
@@ -844,15 +842,15 @@ pub unsafe fn __invoke_33(
     args_1: LvalueRef<i32>,
     args_2: LvalueRef<i32>,
 ) -> i32 {
-    let f = (f.as_ptr() as *mut FnPtr<fn(i32, i32) -> i32>);
-    let args_1 = (args_1.as_ptr() as *mut i32);
-    let args_2 = (args_2.as_ptr() as *mut i32);
+    let f = f.as_ptr() as *mut FnPtr<fn(i32, i32) -> i32>;
+    let args_1 = args_1.as_ptr() as *mut i32;
+    let args_2 = args_2.as_ptr() as *mut i32;
     {
-        return ({
-            let _x: i32 = (*args_1);
-            let _y: i32 = (*args_2);
+        return {
+            let _x: i32 = *args_1;
+            let _y: i32 = *args_2;
             (*f).call(_x, _y)
-        });
+        };
     }
     panic!("ub: non-void function does not return a value")
 }
@@ -861,11 +859,11 @@ pub unsafe fn __invoke_34(
     args_1: LvalueRef<Const<RandomAccessIterator<i32>>>,
     args_2: LvalueRef<Const<RandomAccessIterator<i32>>>,
 ) -> i32 {
-    let f = (f.as_ptr() as *mut FnPtr<Generic>);
-    let args_1 = (args_1.as_ptr() as *const RandomAccessIterator<i32>);
-    let args_2 = (args_2.as_ptr() as *const RandomAccessIterator<i32>);
+    let f = f.as_ptr() as *mut FnPtr<Generic>;
+    let args_1 = args_1.as_ptr() as *const RandomAccessIterator<i32>;
+    let args_2 = args_2.as_ptr() as *const RandomAccessIterator<i32>;
     {
-        return ({
+        return {
             let _iters__0: *const RandomAccessIterator<i32> = args_1;
             let _iters__1: *const RandomAccessIterator<i32> = args_2;
             (*f).spec::<fn(
@@ -873,7 +871,7 @@ pub unsafe fn __invoke_34(
                 LvalueRef<Const<RandomAccessIterator<i32>>>,
             ) -> i32>(0)
                 .call(LvalueRef::bind(_iters__0), LvalueRef::bind(_iters__1))
-        });
+        };
     }
     panic!("ub: non-void function does not return a value")
 }
@@ -881,8 +879,8 @@ pub unsafe fn __invoke_35(
     f: LvalueRef<FnPtr<Generic>>,
     args: LvalueRef<Const<RandomAccessIterator<i32>>>,
 ) -> LvalueRef<i32> {
-    let f = (f.as_ptr() as *mut FnPtr<Generic>);
-    let args = (args.as_ptr() as *const RandomAccessIterator<i32>);
+    let f = f.as_ptr() as *mut FnPtr<Generic>;
+    let args = args.as_ptr() as *const RandomAccessIterator<i32>;
     {
         return LvalueRef::bind(
             &mut (*(((*f)
@@ -897,8 +895,8 @@ pub unsafe fn __invoke_36(
     f: LvalueRef<FnPtr<Generic>>,
     args: LvalueRef<Const<RandomAccessIterator<libc::c_char>>>,
 ) -> LvalueRef<libc::c_char> {
-    let f = (f.as_ptr() as *mut FnPtr<Generic>);
-    let args = (args.as_ptr() as *const RandomAccessIterator<libc::c_char>);
+    let f = f.as_ptr() as *mut FnPtr<Generic>;
+    let args = args.as_ptr() as *const RandomAccessIterator<libc::c_char>;
     {
         return LvalueRef ::bind ( & mut ( * ((( * f ) .spec::<fn(LvalueRef<Const<RandomAccessIterator<libc::c_char> >>,) -> LvalueRef<libc::c_char >>(1) .call ( LvalueRef ::bind ( args ) , ) ).as_ptr() as *mut libc::c_char ) ) ) ;
     }
@@ -909,9 +907,9 @@ pub unsafe fn __invoke_37(
     args_1: LvalueRef<Const<RandomAccessIterator<i32>>>,
     args_2: LvalueRef<Const<RandomAccessIterator<libc::c_char>>>,
 ) -> std_tuple_int_ref__char_ref_ {
-    let f = (f.as_ptr() as *mut FnPtr<Generic>);
-    let args_1 = (args_1.as_ptr() as *const RandomAccessIterator<i32>);
-    let args_2 = (args_2.as_ptr() as *const RandomAccessIterator<libc::c_char>);
+    let f = f.as_ptr() as *mut FnPtr<Generic>;
+    let args_1 = args_1.as_ptr() as *const RandomAccessIterator<i32>;
+    let args_2 = args_2.as_ptr() as *const RandomAccessIterator<libc::c_char>;
     {
         return (*f)
             .spec::<fn(
@@ -927,11 +925,11 @@ pub unsafe fn __invoke_38(
     args_1: LvalueRef<i32>,
     args_2: LvalueRef<libc::c_char>,
 ) -> i32 {
-    let f = (f.as_ptr() as *const FnPtr<fn(i32, libc::c_char) -> i32>);
-    let args_1 = (args_1.as_ptr() as *mut i32);
-    let args_2 = (args_2.as_ptr() as *mut libc::c_char);
+    let f = f.as_ptr() as *const FnPtr<fn(i32, libc::c_char) -> i32>;
+    let args_1 = args_1.as_ptr() as *mut i32;
+    let args_2 = args_2.as_ptr() as *mut libc::c_char;
     {
-        return (*f).call((*args_1), (*args_2));
+        return (*f).call(*args_1, *args_2);
     }
     panic!("ub: non-void function does not return a value")
 }
@@ -940,9 +938,9 @@ pub unsafe fn __invoke_39(
     args_1: LvalueRef<Const<RandomAccessIterator<i32>>>,
     args_2: LvalueRef<Const<RandomAccessIterator<libc::c_char>>>,
 ) -> i32 {
-    let f = (f.as_ptr() as *mut FnPtr<Generic>);
-    let args_1 = (args_1.as_ptr() as *const RandomAccessIterator<i32>);
-    let args_2 = (args_2.as_ptr() as *const RandomAccessIterator<libc::c_char>);
+    let f = f.as_ptr() as *mut FnPtr<Generic>;
+    let args_1 = args_1.as_ptr() as *const RandomAccessIterator<i32>;
+    let args_2 = args_2.as_ptr() as *const RandomAccessIterator<libc::c_char>;
     {
         return (*f)
             .spec::<fn(
@@ -957,8 +955,8 @@ pub unsafe fn __invoke_40(
     f: LvalueRef<FnPtr<Generic>>,
     args: LvalueRef<Const<RandomAccessIterator<i32>>>,
 ) -> LvalueRef<i32> {
-    let f = (f.as_ptr() as *mut FnPtr<Generic>);
-    let args = (args.as_ptr() as *const RandomAccessIterator<i32>);
+    let f = f.as_ptr() as *mut FnPtr<Generic>;
+    let args = args.as_ptr() as *const RandomAccessIterator<i32>;
     {
         return LvalueRef::bind(
             &mut (*(((*f)
@@ -974,11 +972,11 @@ pub unsafe fn __invoke_41(
     args_1: LvalueRef<Const<RandomAccessIterator<i32>>>,
     args_2: LvalueRef<Const<RandomAccessIterator<i32>>>,
 ) -> std_tuple_int_ref__int_ref_ {
-    let f = (f.as_ptr() as *mut FnPtr<Generic>);
-    let args_1 = (args_1.as_ptr() as *const RandomAccessIterator<i32>);
-    let args_2 = (args_2.as_ptr() as *const RandomAccessIterator<i32>);
+    let f = f.as_ptr() as *mut FnPtr<Generic>;
+    let args_1 = args_1.as_ptr() as *const RandomAccessIterator<i32>;
+    let args_2 = args_2.as_ptr() as *const RandomAccessIterator<i32>;
     {
-        return ({
+        return {
             let _elts__0: *const RandomAccessIterator<i32> = args_1;
             let _elts__1: *const RandomAccessIterator<i32> = args_2;
             (*f).spec::<fn(
@@ -986,7 +984,7 @@ pub unsafe fn __invoke_41(
                 LvalueRef<Const<RandomAccessIterator<i32>>>,
             ) -> std_tuple_int_ref__int_ref_>(0)
                 .call(LvalueRef::bind(_elts__0), LvalueRef::bind(_elts__1))
-        });
+        };
     }
     panic!("ub: non-void function does not return a value")
 }
@@ -995,15 +993,15 @@ pub unsafe fn __invoke_42(
     args_1: LvalueRef<i32>,
     args_2: LvalueRef<i32>,
 ) -> i32 {
-    let f = (f.as_ptr() as *const FnPtr<fn(i32, i32) -> i32>);
-    let args_1 = (args_1.as_ptr() as *mut i32);
-    let args_2 = (args_2.as_ptr() as *mut i32);
+    let f = f.as_ptr() as *const FnPtr<fn(i32, i32) -> i32>;
+    let args_1 = args_1.as_ptr() as *mut i32;
+    let args_2 = args_2.as_ptr() as *mut i32;
     {
-        return ({
-            let _x: i32 = (*args_1);
-            let _y: i32 = (*args_2);
+        return {
+            let _x: i32 = *args_1;
+            let _y: i32 = *args_2;
             (*f).call(_x, _y)
-        });
+        };
     }
     panic!("ub: non-void function does not return a value")
 }
@@ -1012,11 +1010,11 @@ pub unsafe fn __invoke_43(
     args_1: LvalueRef<Const<RandomAccessIterator<i32>>>,
     args_2: LvalueRef<Const<RandomAccessIterator<i32>>>,
 ) -> i32 {
-    let f = (f.as_ptr() as *mut FnPtr<Generic>);
-    let args_1 = (args_1.as_ptr() as *const RandomAccessIterator<i32>);
-    let args_2 = (args_2.as_ptr() as *const RandomAccessIterator<i32>);
+    let f = f.as_ptr() as *mut FnPtr<Generic>;
+    let args_1 = args_1.as_ptr() as *const RandomAccessIterator<i32>;
+    let args_2 = args_2.as_ptr() as *const RandomAccessIterator<i32>;
     {
-        return ({
+        return {
             let _iters__0: *const RandomAccessIterator<i32> = args_1;
             let _iters__1: *const RandomAccessIterator<i32> = args_2;
             (*f).spec::<fn(
@@ -1024,7 +1022,7 @@ pub unsafe fn __invoke_43(
                 LvalueRef<Const<RandomAccessIterator<i32>>>,
             ) -> i32>(0)
                 .call(LvalueRef::bind(_iters__0), LvalueRef::bind(_iters__1))
-        });
+        };
     }
     panic!("ub: non-void function does not return a value")
 }
@@ -1036,8 +1034,8 @@ pub unsafe fn __invoke_43(
 pub struct std_allocator_arg_t {
     __empty: u8,
 }
-impl std___cpp2rust_tuple_elements_0__std_ranges_ref_view_std_vector_int__std_allocator_int_____std_ranges_ref_view_std_vector_char__std_allocator_char____ { pub unsafe fn constructor_2_1(this: *mut Self, mut tag: std___cpp2rust_elements_tag , first: RvalueRef<std_ranges_ref_view_std_vector_int__std_allocator_int___ >, rest: RvalueRef<std_ranges_ref_view_std_vector_char__std_allocator_char___ >, ) { let first = (first.as_ptr() as *mut std_ranges_ref_view_std_vector_int__std_allocator_int___ ); let rest = (rest.as_ptr() as *mut std_ranges_ref_view_std_vector_char__std_allocator_char___ ); std___cpp2rust_tuple_elements_1__std_ranges_ref_view_std_vector_char__std_allocator_char____::constructor_2_1(&raw mut (*this).__base, tag , RvalueRef::bind(rest )) ;
-(&raw mut (*this).element).write(( * first ) ); } }
+impl std___cpp2rust_tuple_elements_0__std_ranges_ref_view_std_vector_int__std_allocator_int_____std_ranges_ref_view_std_vector_char__std_allocator_char____ { pub unsafe fn constructor_2_1(this: *mut Self, mut tag: std___cpp2rust_elements_tag , first: RvalueRef<std_ranges_ref_view_std_vector_int__std_allocator_int___ >, rest: RvalueRef<std_ranges_ref_view_std_vector_char__std_allocator_char___ >, ) { let first =  first.as_ptr() as *mut std_ranges_ref_view_std_vector_int__std_allocator_int___  ; let rest =  rest.as_ptr() as *mut std_ranges_ref_view_std_vector_char__std_allocator_char___  ; std___cpp2rust_tuple_elements_1__std_ranges_ref_view_std_vector_char__std_allocator_char____::constructor_2_1(&raw mut (*this).__base, tag , RvalueRef::bind(rest )) ;
+(&raw mut (*this).element).write(  * first   ); } }
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -1052,9 +1050,9 @@ impl std___cpp2rust_tuple_elements_1__std_ranges_ref_view_std_vector_char__std_a
         first: RvalueRef<std_ranges_ref_view_std_vector_char__std_allocator_char___>,
     ) {
         let first =
-            (first.as_ptr() as *mut std_ranges_ref_view_std_vector_char__std_allocator_char___);
+            first.as_ptr() as *mut std_ranges_ref_view_std_vector_char__std_allocator_char___;
         (&raw mut (*this).__base).write(<std___cpp2rust_tuple_elements_2_>::default());
-        (&raw mut (*this).element).write((*first));
+        (&raw mut (*this).element).write(*first);
     }
 }
 #[repr(C)]
@@ -1086,8 +1084,8 @@ impl Default for std___cpp2rust_tuple_elements_2_ {
         unsafe { std___cpp2rust_tuple_elements_2_ { __empty: 0 } }
     }
 }
-impl std___cpp2rust_tuple_elements_0____gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____ { pub unsafe fn constructor_2_1(this: *mut Self, mut tag: std___cpp2rust_elements_tag , first: RvalueRef<RandomAccessIterator<i32> >, rest: RvalueRef<RandomAccessIterator<libc::c_char> >, ) { let first = (first.as_ptr() as *mut RandomAccessIterator<i32> ); let rest = (rest.as_ptr() as *mut RandomAccessIterator<libc::c_char> ); std___cpp2rust_tuple_elements_1____gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____::constructor_2_1(&raw mut (*this).__base, tag , RvalueRef::bind(rest )) ;
-Constructor::construct((&raw mut (*this).element), ((first ).bind_rvalue(),)) ;
+impl std___cpp2rust_tuple_elements_0____gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____ { pub unsafe fn constructor_2_1(this: *mut Self, mut tag: std___cpp2rust_elements_tag , first: RvalueRef<RandomAccessIterator<i32> >, rest: RvalueRef<RandomAccessIterator<libc::c_char> >, ) { let first =  first.as_ptr() as *mut RandomAccessIterator<i32>  ; let rest =  rest.as_ptr() as *mut RandomAccessIterator<libc::c_char>  ; std___cpp2rust_tuple_elements_1____gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____::constructor_2_1(&raw mut (*this).__base, tag , RvalueRef::bind(rest )) ;
+Constructor::construct( &raw mut (*this).element , ((first ).bind_rvalue(),)) ;
 } }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -1097,7 +1095,7 @@ Constructor::construct((&raw mut (*this).element), ((first ).bind_rvalue(),)) ;
 pub struct std___cpp2rust_tuple_elements_0____gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____ { pub __base : std___cpp2rust_tuple_elements_1____gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____ , pub element : RandomAccessIterator<i32> , }
 impl std___cpp2rust_tuple_elements_0____gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____ { pub unsafe fn constructor_1(this: *mut Self, ) { std___cpp2rust_tuple_elements_1____gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____::constructor_1(&raw mut (*this).__base) ;
 (&raw mut (*this).element).write(RandomAccessIterator::default() ); } }
-impl std___cpp2rust_tuple_elements_1____gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____ { pub unsafe fn constructor_2_1(this: *mut Self, mut _a0: std___cpp2rust_elements_tag , first: RvalueRef<RandomAccessIterator<libc::c_char> >, ) { let first = (first.as_ptr() as *mut RandomAccessIterator<libc::c_char> ); (&raw mut (*this).__base).write(<std___cpp2rust_tuple_elements_2_ >::default() ); Constructor::construct((&raw mut (*this).element), ((first ).bind_rvalue(),)) ;
+impl std___cpp2rust_tuple_elements_1____gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____ { pub unsafe fn constructor_2_1(this: *mut Self, mut _a0: std___cpp2rust_elements_tag , first: RvalueRef<RandomAccessIterator<libc::c_char> >, ) { let first =  first.as_ptr() as *mut RandomAccessIterator<libc::c_char>  ; (&raw mut (*this).__base).write(<std___cpp2rust_tuple_elements_2_ >::default() ); Constructor::construct( &raw mut (*this).element , ((first ).bind_rvalue(),)) ;
 } }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -1117,8 +1115,8 @@ impl std___cpp2rust_tuple_elements_0__int_ref__char_ref_ {
         first: LvalueRef<i32>,
         rest: LvalueRef<libc::c_char>,
     ) {
-        let first = (first.as_ptr() as *mut i32);
-        let rest = (rest.as_ptr() as *mut libc::c_char);
+        let first = first.as_ptr() as *mut i32;
+        let rest = rest.as_ptr() as *mut libc::c_char;
         std___cpp2rust_tuple_elements_1__char_ref_::constructor_2_1(
             &raw mut (*this).__base,
             tag,
@@ -1143,7 +1141,7 @@ impl std___cpp2rust_tuple_elements_1__char_ref_ {
         mut _a0: std___cpp2rust_elements_tag,
         first: LvalueRef<libc::c_char>,
     ) {
-        let first = (first.as_ptr() as *mut libc::c_char);
+        let first = first.as_ptr() as *mut libc::c_char;
         (&raw mut (*this).__base).write(<std___cpp2rust_tuple_elements_2_>::default());
         (&raw mut (*this).element).write(first);
     }
@@ -1165,14 +1163,14 @@ impl std___cpp2rust_tuple_elements_0__unsigned_long__unsigned_long_ {
         first: RvalueRef<u64>,
         rest: RvalueRef<u64>,
     ) {
-        let first = (first.as_ptr() as *mut u64);
-        let rest = (rest.as_ptr() as *mut u64);
+        let first = first.as_ptr() as *mut u64;
+        let rest = rest.as_ptr() as *mut u64;
         std___cpp2rust_tuple_elements_1__unsigned_long_::constructor_2_1(
             &raw mut (*this).__base,
             tag,
             RvalueRef::bind(rest),
         );
-        (&raw mut (*this).element).write((*first));
+        (&raw mut (*this).element).write(*first);
     }
 }
 #[repr(C)]
@@ -1191,9 +1189,9 @@ impl std___cpp2rust_tuple_elements_1__unsigned_long_ {
         mut _a0: std___cpp2rust_elements_tag,
         first: RvalueRef<u64>,
     ) {
-        let first = (first.as_ptr() as *mut u64);
+        let first = first.as_ptr() as *mut u64;
         (&raw mut (*this).__base).write(<std___cpp2rust_tuple_elements_2_>::default());
-        (&raw mut (*this).element).write((*first));
+        (&raw mut (*this).element).write(*first);
     }
 }
 #[repr(C)]
@@ -1213,14 +1211,14 @@ impl std___cpp2rust_tuple_elements_0__long__int_ref_ {
         first: LvalueRef<Const<i64>>,
         rest: LvalueRef<i32>,
     ) {
-        let first = (first.as_ptr() as *const i64);
-        let rest = (rest.as_ptr() as *mut i32);
+        let first = first.as_ptr() as *const i64;
+        let rest = rest.as_ptr() as *mut i32;
         std___cpp2rust_tuple_elements_1__int_ref_::constructor_2_1(
             &raw mut (*this).__base,
             tag,
             LvalueRef::bind(rest),
         );
-        (&raw mut (*this).element).write((*first));
+        (&raw mut (*this).element).write(*first);
     }
 }
 #[repr(C)]
@@ -1239,7 +1237,7 @@ impl std___cpp2rust_tuple_elements_1__int_ref_ {
         mut _a0: std___cpp2rust_elements_tag,
         first: LvalueRef<i32>,
     ) {
-        let first = (first.as_ptr() as *mut i32);
+        let first = first.as_ptr() as *mut i32;
         (&raw mut (*this).__base).write(<std___cpp2rust_tuple_elements_2_>::default());
         (&raw mut (*this).element).write(first);
     }
@@ -1261,8 +1259,8 @@ impl std___cpp2rust_tuple_elements_0__int_ref__int_ref_ {
         first: LvalueRef<i32>,
         rest: LvalueRef<i32>,
     ) {
-        let first = (first.as_ptr() as *mut i32);
-        let rest = (rest.as_ptr() as *mut i32);
+        let first = first.as_ptr() as *mut i32;
+        let rest = rest.as_ptr() as *mut i32;
         std___cpp2rust_tuple_elements_1__int_ref_::constructor_2_1(
             &raw mut (*this).__base,
             tag,
@@ -1288,8 +1286,8 @@ impl std___cpp2rust_tuple_elements_0__int_refref__char_refref_ {
         first: RvalueRef<i32>,
         rest: RvalueRef<libc::c_char>,
     ) {
-        let first = (first.as_ptr() as *mut i32);
-        let rest = (rest.as_ptr() as *mut libc::c_char);
+        let first = first.as_ptr() as *mut i32;
+        let rest = rest.as_ptr() as *mut libc::c_char;
         std___cpp2rust_tuple_elements_1__char_refref_::constructor_2_1(
             &raw mut (*this).__base,
             tag,
@@ -1311,7 +1309,7 @@ impl std___cpp2rust_tuple_elements_0__int_refref__char_refref_ {
         this: *mut Self,
         _a0: RvalueRef<std___cpp2rust_tuple_elements_0__int_refref__char_refref_>,
     ) {
-        let _a0 = (_a0.as_ptr() as *mut std___cpp2rust_tuple_elements_0__int_refref__char_refref_);
+        let _a0 = _a0.as_ptr() as *mut std___cpp2rust_tuple_elements_0__int_refref__char_refref_;
         std___cpp2rust_tuple_elements_1__char_refref_::constructor_7(
             &raw mut (*this).__base,
             RvalueRef::bind(&mut (*_a0).__base),
@@ -1325,7 +1323,7 @@ impl std___cpp2rust_tuple_elements_1__char_refref_ {
         mut _a0: std___cpp2rust_elements_tag,
         first: RvalueRef<libc::c_char>,
     ) {
-        let first = (first.as_ptr() as *mut libc::c_char);
+        let first = first.as_ptr() as *mut libc::c_char;
         (&raw mut (*this).__base).write(<std___cpp2rust_tuple_elements_2_>::default());
         (&raw mut (*this).element).write(first);
     }
@@ -1343,7 +1341,7 @@ impl std___cpp2rust_tuple_elements_1__char_refref_ {
         this: *mut Self,
         _a0: RvalueRef<std___cpp2rust_tuple_elements_1__char_refref_>,
     ) {
-        let _a0 = (_a0.as_ptr() as *mut std___cpp2rust_tuple_elements_1__char_refref_);
+        let _a0 = _a0.as_ptr() as *mut std___cpp2rust_tuple_elements_1__char_refref_;
         (&raw mut (*this).__base).write((*_a0).__base);
         (&raw mut (*this).element).write((*_a0).element);
     }
@@ -1378,80 +1376,80 @@ pub struct std_tuple_size_std_tuple___gnu_cxx___normal_iterator_int_ptr__std_vec
 pub unsafe fn __cpp2rust_element_45(
     elements: LvalueRef<std___cpp2rust_tuple_elements_0____gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____ >,
 ) -> LvalueRef<RandomAccessIterator<i32>> {
-    let elements = (elements.as_ptr() as *mut std___cpp2rust_tuple_elements_0____gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____ );
+    let elements =  elements.as_ptr() as *mut std___cpp2rust_tuple_elements_0____gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____  ;
     return LvalueRef::bind(&mut (*elements).element);
 }
 pub unsafe fn __cpp2rust_element_46(
     elements: LvalueRef<std___cpp2rust_tuple_elements_1____gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____ >,
 ) -> LvalueRef<RandomAccessIterator<libc::c_char>> {
-    let elements = (elements.as_ptr() as *mut std___cpp2rust_tuple_elements_1____gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____ );
+    let elements =  elements.as_ptr() as *mut std___cpp2rust_tuple_elements_1____gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____  ;
     return LvalueRef::bind(&mut (*elements).element);
 }
 pub unsafe fn __cpp2rust_element_47(
     elements: LvalueRef<std___cpp2rust_tuple_elements_0__unsigned_long__unsigned_long_>,
 ) -> LvalueRef<u64> {
     let elements =
-        (elements.as_ptr() as *mut std___cpp2rust_tuple_elements_0__unsigned_long__unsigned_long_);
+        elements.as_ptr() as *mut std___cpp2rust_tuple_elements_0__unsigned_long__unsigned_long_;
     return LvalueRef::bind(&mut (*elements).element);
 }
 pub unsafe fn __cpp2rust_element_48(
     elements: LvalueRef<std___cpp2rust_tuple_elements_1__unsigned_long_>,
 ) -> LvalueRef<u64> {
-    let elements = (elements.as_ptr() as *mut std___cpp2rust_tuple_elements_1__unsigned_long_);
+    let elements = elements.as_ptr() as *mut std___cpp2rust_tuple_elements_1__unsigned_long_;
     return LvalueRef::bind(&mut (*elements).element);
 }
 pub unsafe fn __cpp2rust_element_49(
     elements: LvalueRef<std___cpp2rust_tuple_elements_0__int_ref__char_ref_>,
 ) -> LvalueRef<i32> {
-    let elements = (elements.as_ptr() as *mut std___cpp2rust_tuple_elements_0__int_ref__char_ref_);
+    let elements = elements.as_ptr() as *mut std___cpp2rust_tuple_elements_0__int_ref__char_ref_;
     return LvalueRef::bind((*elements).element);
 }
 pub unsafe fn __cpp2rust_element_50(
     elements: LvalueRef<std___cpp2rust_tuple_elements_1__char_ref_>,
 ) -> LvalueRef<libc::c_char> {
-    let elements = (elements.as_ptr() as *mut std___cpp2rust_tuple_elements_1__char_ref_);
+    let elements = elements.as_ptr() as *mut std___cpp2rust_tuple_elements_1__char_ref_;
     return LvalueRef::bind((*elements).element);
 }
 pub unsafe fn __cpp2rust_element_51(
     elements: LvalueRef<std___cpp2rust_tuple_elements_0__long__int_ref_>,
 ) -> LvalueRef<i64> {
-    let elements = (elements.as_ptr() as *mut std___cpp2rust_tuple_elements_0__long__int_ref_);
+    let elements = elements.as_ptr() as *mut std___cpp2rust_tuple_elements_0__long__int_ref_;
     return LvalueRef::bind(&mut (*elements).element);
 }
 pub unsafe fn __cpp2rust_element_52(
     elements: LvalueRef<std___cpp2rust_tuple_elements_1__int_ref_>,
 ) -> LvalueRef<i32> {
-    let elements = (elements.as_ptr() as *mut std___cpp2rust_tuple_elements_1__int_ref_);
+    let elements = elements.as_ptr() as *mut std___cpp2rust_tuple_elements_1__int_ref_;
     return LvalueRef::bind((*elements).element);
 }
 pub unsafe fn __cpp2rust_element_53(
     elements: LvalueRef<std___cpp2rust_tuple_elements_0__int_ref__int_ref_>,
 ) -> LvalueRef<i32> {
-    let elements = (elements.as_ptr() as *mut std___cpp2rust_tuple_elements_0__int_ref__int_ref_);
+    let elements = elements.as_ptr() as *mut std___cpp2rust_tuple_elements_0__int_ref__int_ref_;
     return LvalueRef::bind((*elements).element);
 }
 pub unsafe fn __cpp2rust_element_54(
     elements: LvalueRef<Const<std___cpp2rust_tuple_elements_0__std_ranges_ref_view_std_vector_int__std_allocator_int_____std_ranges_ref_view_std_vector_char__std_allocator_char____ >>,
 ) -> LvalueRef<Const<std_ranges_ref_view_std_vector_int__std_allocator_int___>> {
-    let elements = (elements.as_ptr() as *const std___cpp2rust_tuple_elements_0__std_ranges_ref_view_std_vector_int__std_allocator_int_____std_ranges_ref_view_std_vector_char__std_allocator_char____ );
+    let elements =  elements.as_ptr() as *const std___cpp2rust_tuple_elements_0__std_ranges_ref_view_std_vector_int__std_allocator_int_____std_ranges_ref_view_std_vector_char__std_allocator_char____  ;
     return LvalueRef::bind(&(*elements).element);
 }
 pub unsafe fn __cpp2rust_element_55(
     elements: LvalueRef<Const<std___cpp2rust_tuple_elements_1__std_ranges_ref_view_std_vector_char__std_allocator_char____ >>,
 ) -> LvalueRef<Const<std_ranges_ref_view_std_vector_char__std_allocator_char___>> {
-    let elements = (elements.as_ptr() as *const std___cpp2rust_tuple_elements_1__std_ranges_ref_view_std_vector_char__std_allocator_char____ );
+    let elements =  elements.as_ptr() as *const std___cpp2rust_tuple_elements_1__std_ranges_ref_view_std_vector_char__std_allocator_char____  ;
     return LvalueRef::bind(&(*elements).element);
 }
 pub unsafe fn __cpp2rust_element_56(
     elements: LvalueRef<Const<std___cpp2rust_tuple_elements_0____gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____ >>,
 ) -> LvalueRef<Const<RandomAccessIterator<i32>>> {
-    let elements = (elements.as_ptr() as *const std___cpp2rust_tuple_elements_0____gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____ );
+    let elements =  elements.as_ptr() as *const std___cpp2rust_tuple_elements_0____gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____  ;
     return LvalueRef::bind(&(*elements).element);
 }
 pub unsafe fn __cpp2rust_element_57(
     elements: LvalueRef<Const<std___cpp2rust_tuple_elements_1____gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____ >>,
 ) -> LvalueRef<Const<RandomAccessIterator<libc::c_char>>> {
-    let elements = (elements.as_ptr() as *const std___cpp2rust_tuple_elements_1____gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____ );
+    let elements =  elements.as_ptr() as *const std___cpp2rust_tuple_elements_1____gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____  ;
     return LvalueRef::bind(&(*elements).element);
 }
 #[repr(C)]
@@ -1468,8 +1466,8 @@ impl std_tuple__ {
         this.write(<Self as Default>::default());
     }
     pub unsafe fn swap(this: LvalueRef<Self>, _a0: LvalueRef<std_tuple__>) {
-        let this = (this.as_ptr() as *mut std_tuple__);
-        let _a0 = (_a0.as_ptr() as *mut std_tuple__);
+        let this = this.as_ptr() as *mut std_tuple__;
+        let _a0 = _a0.as_ptr() as *mut std_tuple__;
     }
 }
 impl Default for std_tuple__ {
@@ -1477,7 +1475,7 @@ impl Default for std_tuple__ {
         unsafe { std_tuple__ { __empty: 0 } }
     }
 }
-impl std_tuple_std_ranges_ref_view_std_vector_int__std_allocator_int_____std_ranges_ref_view_std_vector_char__std_allocator_char____ { pub unsafe fn constructor_3_1(this: *mut Self, values_0: RvalueRef<std_ranges_ref_view_std_vector_int__std_allocator_int___ >, values_1: RvalueRef<std_ranges_ref_view_std_vector_char__std_allocator_char___ >, ) { let values_0 = (values_0.as_ptr() as *mut std_ranges_ref_view_std_vector_int__std_allocator_int___ ); let values_1 = (values_1.as_ptr() as *mut std_ranges_ref_view_std_vector_char__std_allocator_char___ ); std___cpp2rust_tuple_elements_0__std_ranges_ref_view_std_vector_int__std_allocator_int_____std_ranges_ref_view_std_vector_char__std_allocator_char____::constructor_2_1(&raw mut (*this).__elements, <std___cpp2rust_elements_tag >::default() , RvalueRef::bind(values_0 ), RvalueRef::bind(values_1 )) ;
+impl std_tuple_std_ranges_ref_view_std_vector_int__std_allocator_int_____std_ranges_ref_view_std_vector_char__std_allocator_char____ { pub unsafe fn constructor_3_1(this: *mut Self, values_0: RvalueRef<std_ranges_ref_view_std_vector_int__std_allocator_int___ >, values_1: RvalueRef<std_ranges_ref_view_std_vector_char__std_allocator_char___ >, ) { let values_0 =  values_0.as_ptr() as *mut std_ranges_ref_view_std_vector_int__std_allocator_int___  ; let values_1 =  values_1.as_ptr() as *mut std_ranges_ref_view_std_vector_char__std_allocator_char___  ; std___cpp2rust_tuple_elements_0__std_ranges_ref_view_std_vector_int__std_allocator_int_____std_ranges_ref_view_std_vector_char__std_allocator_char____::constructor_2_1(&raw mut (*this).__elements, <std___cpp2rust_elements_tag >::default() , RvalueRef::bind(values_0 ), RvalueRef::bind(values_1 )) ;
 } }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -1487,7 +1485,7 @@ impl std_tuple_std_ranges_ref_view_std_vector_int__std_allocator_int_____std_ran
 pub struct std_tuple_std_ranges_ref_view_std_vector_int__std_allocator_int_____std_ranges_ref_view_std_vector_char__std_allocator_char____ { pub __elements : std___cpp2rust_tuple_elements_0__std_ranges_ref_view_std_vector_int__std_allocator_int_____std_ranges_ref_view_std_vector_char__std_allocator_char____ , }
 impl std_tuple___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____ { pub unsafe fn constructor_1_1(this: *mut Self, ) { std___cpp2rust_tuple_elements_0____gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____::constructor_1(&raw mut (*this).__elements) ;
 } }
-impl std_tuple___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____ { pub unsafe fn constructor_3_2(this: *mut Self, values_0: RvalueRef<RandomAccessIterator<i32> >, values_1: RvalueRef<RandomAccessIterator<libc::c_char> >, ) { let values_0 = (values_0.as_ptr() as *mut RandomAccessIterator<i32> ); let values_1 = (values_1.as_ptr() as *mut RandomAccessIterator<libc::c_char> ); std___cpp2rust_tuple_elements_0____gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____::constructor_2_1(&raw mut (*this).__elements, <std___cpp2rust_elements_tag >::default() , RvalueRef::bind(values_0 ), RvalueRef::bind(values_1 )) ;
+impl std_tuple___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____ { pub unsafe fn constructor_3_2(this: *mut Self, values_0: RvalueRef<RandomAccessIterator<i32> >, values_1: RvalueRef<RandomAccessIterator<libc::c_char> >, ) { let values_0 =  values_0.as_ptr() as *mut RandomAccessIterator<i32>  ; let values_1 =  values_1.as_ptr() as *mut RandomAccessIterator<libc::c_char>  ; std___cpp2rust_tuple_elements_0____gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____::constructor_2_1(&raw mut (*this).__elements, <std___cpp2rust_elements_tag >::default() , RvalueRef::bind(values_0 ), RvalueRef::bind(values_1 )) ;
 } }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -1502,8 +1500,8 @@ impl std_tuple_int_ref__char_ref_ {
         values_0: LvalueRef<i32>,
         values_1: LvalueRef<libc::c_char>,
     ) {
-        let values_0 = (values_0.as_ptr() as *mut i32);
-        let values_1 = (values_1.as_ptr() as *mut libc::c_char);
+        let values_0 = values_0.as_ptr() as *mut i32;
+        let values_1 = values_1.as_ptr() as *mut libc::c_char;
         std___cpp2rust_tuple_elements_0__int_ref__char_ref_::constructor_2_1(
             &raw mut (*this).__elements,
             <std___cpp2rust_elements_tag>::default(),
@@ -1527,8 +1525,8 @@ impl std_tuple_unsigned_long__unsigned_long_ {
         values_0: RvalueRef<u64>,
         values_1: RvalueRef<u64>,
     ) {
-        let values_0 = (values_0.as_ptr() as *mut u64);
-        let values_1 = (values_1.as_ptr() as *mut u64);
+        let values_0 = values_0.as_ptr() as *mut u64;
+        let values_1 = values_1.as_ptr() as *mut u64;
         std___cpp2rust_tuple_elements_0__unsigned_long__unsigned_long_::constructor_2_1(
             &raw mut (*this).__elements,
             <std___cpp2rust_elements_tag>::default(),
@@ -1552,8 +1550,8 @@ impl std_tuple_long__int_ref_ {
         values_0: LvalueRef<Const<i64>>,
         values_1: LvalueRef<i32>,
     ) {
-        let values_0 = (values_0.as_ptr() as *const i64);
-        let values_1 = (values_1.as_ptr() as *mut i32);
+        let values_0 = values_0.as_ptr() as *const i64;
+        let values_1 = values_1.as_ptr() as *mut i32;
         std___cpp2rust_tuple_elements_0__long__int_ref_::constructor_2_1(
             &raw mut (*this).__elements,
             <std___cpp2rust_elements_tag>::default(),
@@ -1577,8 +1575,8 @@ impl std_tuple_int_ref__int_ref_ {
         values_0: LvalueRef<i32>,
         values_1: LvalueRef<i32>,
     ) {
-        let values_0 = (values_0.as_ptr() as *mut i32);
-        let values_1 = (values_1.as_ptr() as *mut i32);
+        let values_0 = values_0.as_ptr() as *mut i32;
+        let values_1 = values_1.as_ptr() as *mut i32;
         std___cpp2rust_tuple_elements_0__int_ref__int_ref_::constructor_2_1(
             &raw mut (*this).__elements,
             <std___cpp2rust_elements_tag>::default(),
@@ -1602,8 +1600,8 @@ impl std_tuple_int_refref__char_refref_ {
         values_0: RvalueRef<i32>,
         values_1: RvalueRef<libc::c_char>,
     ) {
-        let values_0 = (values_0.as_ptr() as *mut i32);
-        let values_1 = (values_1.as_ptr() as *mut libc::c_char);
+        let values_0 = values_0.as_ptr() as *mut i32;
+        let values_1 = values_1.as_ptr() as *mut libc::c_char;
         std___cpp2rust_tuple_elements_0__int_refref__char_refref_::constructor_2_1(
             &raw mut (*this).__elements,
             <std___cpp2rust_elements_tag>::default(),
@@ -1625,7 +1623,7 @@ impl std_tuple_int_refref__char_refref_ {
         this: *mut Self,
         _a0: RvalueRef<std_tuple_int_refref__char_refref_>,
     ) {
-        let _a0 = (_a0.as_ptr() as *mut std_tuple_int_refref__char_refref_);
+        let _a0 = _a0.as_ptr() as *mut std_tuple_int_refref__char_refref_;
         std___cpp2rust_tuple_elements_0__int_refref__char_refref_::constructor_7(
             &raw mut (*this).__elements,
             RvalueRef::bind(&mut (*_a0).__elements),
@@ -1635,200 +1633,197 @@ impl std_tuple_int_refref__char_refref_ {
 pub unsafe fn get_58(
     t: LvalueRef<std_tuple___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____ >,
 ) -> LvalueRef<RandomAccessIterator<i32>> {
-    let t = (t.as_ptr() as *mut std_tuple___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____ );
+    let t =  t.as_ptr() as *mut std_tuple___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____  ;
     return LvalueRef::bind(
-        ((__cpp2rust_element_45(LvalueRef::bind(&mut (*t).__elements))).as_ptr()
-            as *mut RandomAccessIterator<i32>),
+        (__cpp2rust_element_45(LvalueRef::bind(&mut (*t).__elements))).as_ptr()
+            as *mut RandomAccessIterator<i32>,
     );
 }
 pub unsafe fn get_59(
     t: LvalueRef<std_tuple___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____ >,
 ) -> LvalueRef<RandomAccessIterator<libc::c_char>> {
-    let t = (t.as_ptr() as *mut std_tuple___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____ );
+    let t =  t.as_ptr() as *mut std_tuple___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____  ;
     return LvalueRef::bind(
-        ((__cpp2rust_element_46(LvalueRef::bind(&mut (*t).__elements.__base))).as_ptr()
-            as *mut RandomAccessIterator<libc::c_char>),
+        (__cpp2rust_element_46(LvalueRef::bind(&mut (*t).__elements.__base))).as_ptr()
+            as *mut RandomAccessIterator<libc::c_char>,
     );
 }
 pub unsafe fn get_60(
     t: LvalueRef<Const<std_tuple_std_ranges_ref_view_std_vector_int__std_allocator_int_____std_ranges_ref_view_std_vector_char__std_allocator_char____ >>,
 ) -> LvalueRef<Const<std_ranges_ref_view_std_vector_int__std_allocator_int___>> {
-    let t = (t.as_ptr() as *const std_tuple_std_ranges_ref_view_std_vector_int__std_allocator_int_____std_ranges_ref_view_std_vector_char__std_allocator_char____ );
+    let t =  t.as_ptr() as *const std_tuple_std_ranges_ref_view_std_vector_int__std_allocator_int_____std_ranges_ref_view_std_vector_char__std_allocator_char____  ;
     return LvalueRef::bind(
-        ((__cpp2rust_element_54(LvalueRef::bind(&(*t).__elements))).as_ptr()
-            as *const std_ranges_ref_view_std_vector_int__std_allocator_int___),
+        (__cpp2rust_element_54(LvalueRef::bind(&(*t).__elements))).as_ptr()
+            as *const std_ranges_ref_view_std_vector_int__std_allocator_int___,
     );
 }
 pub unsafe fn get_61(
     t: LvalueRef<Const<std_tuple_std_ranges_ref_view_std_vector_int__std_allocator_int_____std_ranges_ref_view_std_vector_char__std_allocator_char____ >>,
 ) -> LvalueRef<Const<std_ranges_ref_view_std_vector_char__std_allocator_char___>> {
-    let t = (t.as_ptr() as *const std_tuple_std_ranges_ref_view_std_vector_int__std_allocator_int_____std_ranges_ref_view_std_vector_char__std_allocator_char____ );
+    let t =  t.as_ptr() as *const std_tuple_std_ranges_ref_view_std_vector_int__std_allocator_int_____std_ranges_ref_view_std_vector_char__std_allocator_char____  ;
     return LvalueRef::bind(
-        ((__cpp2rust_element_55(LvalueRef::bind(&(*t).__elements.__base))).as_ptr()
-            as *const std_ranges_ref_view_std_vector_char__std_allocator_char___),
+        (__cpp2rust_element_55(LvalueRef::bind(&(*t).__elements.__base))).as_ptr()
+            as *const std_ranges_ref_view_std_vector_char__std_allocator_char___,
     );
 }
 pub unsafe fn get_62(
     t: LvalueRef<Const<std_tuple___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____ >>,
 ) -> LvalueRef<Const<RandomAccessIterator<i32>>> {
-    let t = (t.as_ptr() as *const std_tuple___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____ );
+    let t =  t.as_ptr() as *const std_tuple___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____  ;
     return LvalueRef::bind(
-        ((__cpp2rust_element_56(LvalueRef::bind(&(*t).__elements))).as_ptr()
-            as *const RandomAccessIterator<i32>),
+        (__cpp2rust_element_56(LvalueRef::bind(&(*t).__elements))).as_ptr()
+            as *const RandomAccessIterator<i32>,
     );
 }
 pub unsafe fn get_63(
     t: LvalueRef<Const<std_tuple___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____ >>,
 ) -> LvalueRef<Const<RandomAccessIterator<libc::c_char>>> {
-    let t = (t.as_ptr() as *const std_tuple___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____ );
+    let t =  t.as_ptr() as *const std_tuple___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____  ;
     return LvalueRef::bind(
-        ((__cpp2rust_element_57(LvalueRef::bind(&(*t).__elements.__base))).as_ptr()
-            as *const RandomAccessIterator<libc::c_char>),
+        (__cpp2rust_element_57(LvalueRef::bind(&(*t).__elements.__base))).as_ptr()
+            as *const RandomAccessIterator<libc::c_char>,
     );
 }
 pub unsafe fn get_64(t: RvalueRef<std_tuple_unsigned_long__unsigned_long_>) -> RvalueRef<u64> {
-    let t = (t.as_ptr() as *mut std_tuple_unsigned_long__unsigned_long_);
+    let t = t.as_ptr() as *mut std_tuple_unsigned_long__unsigned_long_;
     return RvalueRef::bind(
-        ((__cpp2rust_element_47(LvalueRef::bind(&mut (*t).__elements))).as_ptr() as *mut u64),
+        (__cpp2rust_element_47(LvalueRef::bind(&mut (*t).__elements))).as_ptr() as *mut u64,
     );
 }
 pub unsafe fn get_65(t: RvalueRef<std_tuple_unsigned_long__unsigned_long_>) -> RvalueRef<u64> {
-    let t = (t.as_ptr() as *mut std_tuple_unsigned_long__unsigned_long_);
+    let t = t.as_ptr() as *mut std_tuple_unsigned_long__unsigned_long_;
     return RvalueRef::bind(
-        ((__cpp2rust_element_48(LvalueRef::bind(&mut (*t).__elements.__base))).as_ptr()
-            as *mut u64),
+        (__cpp2rust_element_48(LvalueRef::bind(&mut (*t).__elements.__base))).as_ptr() as *mut u64,
     );
 }
 pub unsafe fn get_66(t: RvalueRef<std_tuple_int_ref__char_ref_>) -> LvalueRef<i32> {
-    let t = (t.as_ptr() as *mut std_tuple_int_ref__char_ref_);
+    let t = t.as_ptr() as *mut std_tuple_int_ref__char_ref_;
     return LvalueRef::bind(
-        ((__cpp2rust_element_49(LvalueRef::bind(&mut (*t).__elements))).as_ptr() as *mut i32),
+        (__cpp2rust_element_49(LvalueRef::bind(&mut (*t).__elements))).as_ptr() as *mut i32,
     );
 }
 pub unsafe fn get_67(t: RvalueRef<std_tuple_int_ref__char_ref_>) -> LvalueRef<libc::c_char> {
-    let t = (t.as_ptr() as *mut std_tuple_int_ref__char_ref_);
+    let t = t.as_ptr() as *mut std_tuple_int_ref__char_ref_;
     return LvalueRef::bind(
-        ((__cpp2rust_element_50(LvalueRef::bind(&mut (*t).__elements.__base))).as_ptr()
-            as *mut libc::c_char),
+        (__cpp2rust_element_50(LvalueRef::bind(&mut (*t).__elements.__base))).as_ptr()
+            as *mut libc::c_char,
     );
 }
 pub unsafe fn get_68(t: RvalueRef<std_tuple_long__int_ref_>) -> RvalueRef<i64> {
-    let t = (t.as_ptr() as *mut std_tuple_long__int_ref_);
+    let t = t.as_ptr() as *mut std_tuple_long__int_ref_;
     return RvalueRef::bind(
-        ((__cpp2rust_element_51(LvalueRef::bind(&mut (*t).__elements))).as_ptr() as *mut i64),
+        (__cpp2rust_element_51(LvalueRef::bind(&mut (*t).__elements))).as_ptr() as *mut i64,
     );
 }
 pub unsafe fn get_69(t: RvalueRef<std_tuple_long__int_ref_>) -> LvalueRef<i32> {
-    let t = (t.as_ptr() as *mut std_tuple_long__int_ref_);
+    let t = t.as_ptr() as *mut std_tuple_long__int_ref_;
     return LvalueRef::bind(
-        ((__cpp2rust_element_52(LvalueRef::bind(&mut (*t).__elements.__base))).as_ptr()
-            as *mut i32),
+        (__cpp2rust_element_52(LvalueRef::bind(&mut (*t).__elements.__base))).as_ptr() as *mut i32,
     );
 }
 pub unsafe fn get_70(t: RvalueRef<std_tuple_int_ref__int_ref_>) -> LvalueRef<i32> {
-    let t = (t.as_ptr() as *mut std_tuple_int_ref__int_ref_);
+    let t = t.as_ptr() as *mut std_tuple_int_ref__int_ref_;
     return LvalueRef::bind(
-        ((__cpp2rust_element_53(LvalueRef::bind(&mut (*t).__elements))).as_ptr() as *mut i32),
+        (__cpp2rust_element_53(LvalueRef::bind(&mut (*t).__elements))).as_ptr() as *mut i32,
     );
 }
 pub unsafe fn get_71(t: RvalueRef<std_tuple_int_ref__int_ref_>) -> LvalueRef<i32> {
-    let t = (t.as_ptr() as *mut std_tuple_int_ref__int_ref_);
+    let t = t.as_ptr() as *mut std_tuple_int_ref__int_ref_;
     return LvalueRef::bind(
-        ((__cpp2rust_element_52(LvalueRef::bind(&mut (*t).__elements.__base))).as_ptr()
-            as *mut i32),
+        (__cpp2rust_element_52(LvalueRef::bind(&mut (*t).__elements.__base))).as_ptr() as *mut i32,
     );
 }pub unsafe fn __cpp2rust_apply_72 ( f: RvalueRef<FnPtr<Generic> >, t: LvalueRef<Const<std_tuple_std_ranges_ref_view_std_vector_int__std_allocator_int_____std_ranges_ref_view_std_vector_char__std_allocator_char____ >>, mut _a2 : std___cpp2rust_indices_0__1_ , ) -> std_tuple___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____{
-    let f = (f.as_ptr() as *mut FnPtr<Generic>);
-    let t = (t.as_ptr() as *const std_tuple_std_ranges_ref_view_std_vector_int__std_allocator_int_____std_ranges_ref_view_std_vector_char__std_allocator_char____ );
-    return ({
+    let f = f.as_ptr() as *mut FnPtr<Generic>;
+    let t =  t.as_ptr() as *const std_tuple_std_ranges_ref_view_std_vector_int__std_allocator_int_____std_ranges_ref_view_std_vector_char__std_allocator_char____  ;
+    return {
         let _args_1: *const std_ranges_ref_view_std_vector_int__std_allocator_int___ =
-            ((get_60(LvalueRef::bind(t))).as_ptr()
-                as *const std_ranges_ref_view_std_vector_int__std_allocator_int___);
+            (get_60(LvalueRef::bind(t))).as_ptr()
+                as *const std_ranges_ref_view_std_vector_int__std_allocator_int___;
         let _args_2: *const std_ranges_ref_view_std_vector_char__std_allocator_char___ =
-            ((get_61(LvalueRef::bind(t))).as_ptr()
-                as *const std_ranges_ref_view_std_vector_char__std_allocator_char___);
+            (get_61(LvalueRef::bind(t))).as_ptr()
+                as *const std_ranges_ref_view_std_vector_char__std_allocator_char___;
         __invoke_5(
             RvalueRef::bind(f),
             LvalueRef::bind(_args_1),
             LvalueRef::bind(_args_2),
         )
-    });
+    };
 }
 pub unsafe fn __cpp2rust_apply_73(
     f: RvalueRef<FnPtr<Generic>>,
     t: LvalueRef<Const<std_tuple___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____ >>,
     mut _a2: std___cpp2rust_indices_0__1_,
 ) -> std_tuple_int_ref__char_ref_ {
-    let f = (f.as_ptr() as *mut FnPtr<Generic>);
-    let t = (t.as_ptr() as *const std_tuple___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____ );
-    return ({
+    let f = f.as_ptr() as *mut FnPtr<Generic>;
+    let t =  t.as_ptr() as *const std_tuple___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____  ;
+    return {
         let _args_1: *const RandomAccessIterator<i32> =
-            ((get_62(LvalueRef::bind(t))).as_ptr() as *const RandomAccessIterator<i32>);
+            (get_62(LvalueRef::bind(t))).as_ptr() as *const RandomAccessIterator<i32>;
         let _args_2: *const RandomAccessIterator<libc::c_char> =
-            ((get_63(LvalueRef::bind(t))).as_ptr() as *const RandomAccessIterator<libc::c_char>);
+            (get_63(LvalueRef::bind(t))).as_ptr() as *const RandomAccessIterator<libc::c_char>;
         __invoke_8(
             RvalueRef::bind(f),
             LvalueRef::bind(_args_1),
             LvalueRef::bind(_args_2),
         )
-    });
+    };
 }
 pub unsafe fn __cpp2rust_apply_74(
     f: RvalueRef<FnPtr<Generic>>,
     t: LvalueRef<Const<std_tuple_std_ranges_ref_view_std_vector_int__std_allocator_int_____std_ranges_ref_view_std_vector_char__std_allocator_char____ >>,
     mut _a2: std___cpp2rust_indices_0__1_,
 ) -> std_tuple_unsigned_long__unsigned_long_ {
-    let f = (f.as_ptr() as *mut FnPtr<Generic>);
-    let t = (t.as_ptr() as *const std_tuple_std_ranges_ref_view_std_vector_int__std_allocator_int_____std_ranges_ref_view_std_vector_char__std_allocator_char____ );
-    return ({
+    let f = f.as_ptr() as *mut FnPtr<Generic>;
+    let t =  t.as_ptr() as *const std_tuple_std_ranges_ref_view_std_vector_int__std_allocator_int_____std_ranges_ref_view_std_vector_char__std_allocator_char____  ;
+    return {
         let _args_1: *const std_ranges_ref_view_std_vector_int__std_allocator_int___ =
-            ((get_60(LvalueRef::bind(t))).as_ptr()
-                as *const std_ranges_ref_view_std_vector_int__std_allocator_int___);
+            (get_60(LvalueRef::bind(t))).as_ptr()
+                as *const std_ranges_ref_view_std_vector_int__std_allocator_int___;
         let _args_2: *const std_ranges_ref_view_std_vector_char__std_allocator_char___ =
-            ((get_61(LvalueRef::bind(t))).as_ptr()
-                as *const std_ranges_ref_view_std_vector_char__std_allocator_char___);
+            (get_61(LvalueRef::bind(t))).as_ptr()
+                as *const std_ranges_ref_view_std_vector_char__std_allocator_char___;
         __invoke_11(
             RvalueRef::bind(f),
             LvalueRef::bind(_args_1),
             LvalueRef::bind(_args_2),
         )
-    });
+    };
 }
 pub unsafe fn __cpp2rust_apply_75(
     f: RvalueRef<FnPtr<Generic>>,
     t: RvalueRef<std_tuple_unsigned_long__unsigned_long_>,
     mut _a2: std___cpp2rust_indices_0__1_,
 ) -> u64 {
-    let f = (f.as_ptr() as *mut FnPtr<Generic>);
-    let t = (t.as_ptr() as *mut std_tuple_unsigned_long__unsigned_long_);
-    return ({
-        let _args_1: *mut u64 = ((get_64(RvalueRef::bind(t))).as_ptr() as *mut u64);
-        let _args_2: *mut u64 = ((get_65(RvalueRef::bind(t))).as_ptr() as *mut u64);
+    let f = f.as_ptr() as *mut FnPtr<Generic>;
+    let t = t.as_ptr() as *mut std_tuple_unsigned_long__unsigned_long_;
+    return {
+        let _args_1: *mut u64 = (get_64(RvalueRef::bind(t))).as_ptr() as *mut u64;
+        let _args_2: *mut u64 = (get_65(RvalueRef::bind(t))).as_ptr() as *mut u64;
         __invoke_14(
             RvalueRef::bind(f),
             RvalueRef::bind(_args_1),
             RvalueRef::bind(_args_2),
         )
-    });
+    };
 }
 pub unsafe fn __cpp2rust_apply_76(
     f: RvalueRef<FnPtr<Generic>>,
     t: LvalueRef<std_tuple___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____ >,
     mut _a2: std___cpp2rust_indices_0__1_,
 ) {
-    let f = (f.as_ptr() as *mut FnPtr<Generic>);
-    let t = (t.as_ptr() as *mut std_tuple___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____ );
-    ({
+    let f = f.as_ptr() as *mut FnPtr<Generic>;
+    let t =  t.as_ptr() as *mut std_tuple___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____  ;
+    {
         let _args_1: *mut RandomAccessIterator<i32> =
-            ((get_58(LvalueRef::bind(t))).as_ptr() as *mut RandomAccessIterator<i32>);
+            (get_58(LvalueRef::bind(t))).as_ptr() as *mut RandomAccessIterator<i32>;
         let _args_2: *mut RandomAccessIterator<libc::c_char> =
-            ((get_59(LvalueRef::bind(t))).as_ptr() as *mut RandomAccessIterator<libc::c_char>);
+            (get_59(LvalueRef::bind(t))).as_ptr() as *mut RandomAccessIterator<libc::c_char>;
         __invoke_17(
             RvalueRef::bind(f),
             LvalueRef::bind(_args_1),
             LvalueRef::bind(_args_2),
         )
-    });
+    };
     return;
 }
 pub unsafe fn __cpp2rust_apply_77(
@@ -1836,19 +1831,19 @@ pub unsafe fn __cpp2rust_apply_77(
     t: LvalueRef<std_tuple___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____ >,
     mut _a2: std___cpp2rust_indices_0__1_,
 ) {
-    let f = (f.as_ptr() as *mut FnPtr<Generic>);
-    let t = (t.as_ptr() as *mut std_tuple___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____ );
-    ({
+    let f = f.as_ptr() as *mut FnPtr<Generic>;
+    let t =  t.as_ptr() as *mut std_tuple___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____  ;
+    {
         let _args_1: *mut RandomAccessIterator<i32> =
-            ((get_58(LvalueRef::bind(t))).as_ptr() as *mut RandomAccessIterator<i32>);
+            (get_58(LvalueRef::bind(t))).as_ptr() as *mut RandomAccessIterator<i32>;
         let _args_2: *mut RandomAccessIterator<libc::c_char> =
-            ((get_59(LvalueRef::bind(t))).as_ptr() as *mut RandomAccessIterator<libc::c_char>);
+            (get_59(LvalueRef::bind(t))).as_ptr() as *mut RandomAccessIterator<libc::c_char>;
         __invoke_20(
             RvalueRef::bind(f),
             LvalueRef::bind(_args_1),
             LvalueRef::bind(_args_2),
         )
-    });
+    };
     return;
 }
 pub unsafe fn __cpp2rust_apply_78(
@@ -1856,9 +1851,9 @@ pub unsafe fn __cpp2rust_apply_78(
     t: LvalueRef<Const<[RandomAccessIterator<i32>; 2]>>,
     mut _a2: std___cpp2rust_indices_0__1_,
 ) -> std_tuple_int_ref__int_ref_ {
-    let f = (f.as_ptr() as *mut FnPtr<Generic>);
-    let t = (t.as_ptr() as *const [RandomAccessIterator<i32>; 2]);
-    return ({
+    let f = f.as_ptr() as *mut FnPtr<Generic>;
+    let t = t.as_ptr() as *const [RandomAccessIterator<i32>; 2];
+    return {
         let _args_1: *const RandomAccessIterator<i32> = &raw const (&(*t))[0];
         let _args_2: *const RandomAccessIterator<i32> = &raw const (&(*t))[1];
         __invoke_22(
@@ -1866,73 +1861,73 @@ pub unsafe fn __cpp2rust_apply_78(
             LvalueRef::bind(_args_1),
             LvalueRef::bind(_args_2),
         )
-    });
+    };
 }
 pub unsafe fn __cpp2rust_apply_79(
     f: RvalueRef<FnPtr<Generic>>,
     t: LvalueRef<Const<std_tuple___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____ >>,
     mut _a2: std___cpp2rust_indices_0__1_,
 ) -> std_tuple_int_ref__char_ref_ {
-    let f = (f.as_ptr() as *mut FnPtr<Generic>);
-    let t = (t.as_ptr() as *const std_tuple___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____ );
-    return ({
+    let f = f.as_ptr() as *mut FnPtr<Generic>;
+    let t =  t.as_ptr() as *const std_tuple___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____  ;
+    return {
         let _args_1: *const RandomAccessIterator<i32> =
-            ((get_62(LvalueRef::bind(t))).as_ptr() as *const RandomAccessIterator<i32>);
+            (get_62(LvalueRef::bind(t))).as_ptr() as *const RandomAccessIterator<i32>;
         let _args_2: *const RandomAccessIterator<libc::c_char> =
-            ((get_63(LvalueRef::bind(t))).as_ptr() as *const RandomAccessIterator<libc::c_char>);
+            (get_63(LvalueRef::bind(t))).as_ptr() as *const RandomAccessIterator<libc::c_char>;
         __invoke_25(
             RvalueRef::bind(f),
             LvalueRef::bind(_args_1),
             LvalueRef::bind(_args_2),
         )
-    });
+    };
 }
 pub unsafe fn __cpp2rust_apply_80(
     f: RvalueRef<FnPtr<Generic>>,
     t: LvalueRef<Const<std_tuple___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____ >>,
     mut _a2: std___cpp2rust_indices_0__1_,
 ) -> std_tuple_int_refref__char_refref_ {
-    let f = (f.as_ptr() as *mut FnPtr<Generic>);
-    let t = (t.as_ptr() as *const std_tuple___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____ );
-    return ({
+    let f = f.as_ptr() as *mut FnPtr<Generic>;
+    let t =  t.as_ptr() as *const std_tuple___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____  ;
+    return {
         let _args_1: *const RandomAccessIterator<i32> =
-            ((get_62(LvalueRef::bind(t))).as_ptr() as *const RandomAccessIterator<i32>);
+            (get_62(LvalueRef::bind(t))).as_ptr() as *const RandomAccessIterator<i32>;
         let _args_2: *const RandomAccessIterator<libc::c_char> =
-            ((get_63(LvalueRef::bind(t))).as_ptr() as *const RandomAccessIterator<libc::c_char>);
+            (get_63(LvalueRef::bind(t))).as_ptr() as *const RandomAccessIterator<libc::c_char>;
         __invoke_30(
             RvalueRef::bind(f),
             LvalueRef::bind(_args_1),
             LvalueRef::bind(_args_2),
         )
-    });
+    };
 }
 pub unsafe fn __cpp2rust_apply_81(
     f: RvalueRef<FnPtr<Generic>>,
     t: LvalueRef<Const<std_tuple___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____ >>,
     mut _a2: std___cpp2rust_indices_0__1_,
 ) -> i32 {
-    let f = (f.as_ptr() as *mut FnPtr<Generic>);
-    let t = (t.as_ptr() as *const std_tuple___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____ );
-    return ({
+    let f = f.as_ptr() as *mut FnPtr<Generic>;
+    let t =  t.as_ptr() as *const std_tuple___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____  ;
+    return {
         let _args_1: *const RandomAccessIterator<i32> =
-            ((get_62(LvalueRef::bind(t))).as_ptr() as *const RandomAccessIterator<i32>);
+            (get_62(LvalueRef::bind(t))).as_ptr() as *const RandomAccessIterator<i32>;
         let _args_2: *const RandomAccessIterator<libc::c_char> =
-            ((get_63(LvalueRef::bind(t))).as_ptr() as *const RandomAccessIterator<libc::c_char>);
+            (get_63(LvalueRef::bind(t))).as_ptr() as *const RandomAccessIterator<libc::c_char>;
         __invoke_32(
             RvalueRef::bind(f),
             LvalueRef::bind(_args_1),
             LvalueRef::bind(_args_2),
         )
-    });
+    };
 }
 pub unsafe fn __cpp2rust_apply_82(
     f: RvalueRef<FnPtr<Generic>>,
     t: LvalueRef<Const<[RandomAccessIterator<i32>; 2]>>,
     mut _a2: std___cpp2rust_indices_0__1_,
 ) -> i32 {
-    let f = (f.as_ptr() as *mut FnPtr<Generic>);
-    let t = (t.as_ptr() as *const [RandomAccessIterator<i32>; 2]);
-    return ({
+    let f = f.as_ptr() as *mut FnPtr<Generic>;
+    let t = t.as_ptr() as *const [RandomAccessIterator<i32>; 2];
+    return {
         let _args_1: *const RandomAccessIterator<i32> = &raw const (&(*t))[0];
         let _args_2: *const RandomAccessIterator<i32> = &raw const (&(*t))[1];
         __invoke_34(
@@ -1940,54 +1935,54 @@ pub unsafe fn __cpp2rust_apply_82(
             LvalueRef::bind(_args_1),
             LvalueRef::bind(_args_2),
         )
-    });
+    };
 }
 pub unsafe fn __cpp2rust_apply_83(
     f: RvalueRef<FnPtr<Generic>>,
     t: LvalueRef<Const<std_tuple___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____ >>,
     mut _a2: std___cpp2rust_indices_0__1_,
 ) -> std_tuple_int_ref__char_ref_ {
-    let f = (f.as_ptr() as *mut FnPtr<Generic>);
-    let t = (t.as_ptr() as *const std_tuple___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____ );
-    return ({
+    let f = f.as_ptr() as *mut FnPtr<Generic>;
+    let t =  t.as_ptr() as *const std_tuple___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____  ;
+    return {
         let _args_1: *const RandomAccessIterator<i32> =
-            ((get_62(LvalueRef::bind(t))).as_ptr() as *const RandomAccessIterator<i32>);
+            (get_62(LvalueRef::bind(t))).as_ptr() as *const RandomAccessIterator<i32>;
         let _args_2: *const RandomAccessIterator<libc::c_char> =
-            ((get_63(LvalueRef::bind(t))).as_ptr() as *const RandomAccessIterator<libc::c_char>);
+            (get_63(LvalueRef::bind(t))).as_ptr() as *const RandomAccessIterator<libc::c_char>;
         __invoke_37(
             RvalueRef::bind(f),
             LvalueRef::bind(_args_1),
             LvalueRef::bind(_args_2),
         )
-    });
+    };
 }
 pub unsafe fn __cpp2rust_apply_84(
     f: RvalueRef<FnPtr<Generic>>,
     t: LvalueRef<Const<std_tuple___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____ >>,
     mut _a2: std___cpp2rust_indices_0__1_,
 ) -> i32 {
-    let f = (f.as_ptr() as *mut FnPtr<Generic>);
-    let t = (t.as_ptr() as *const std_tuple___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____ );
-    return ({
+    let f = f.as_ptr() as *mut FnPtr<Generic>;
+    let t =  t.as_ptr() as *const std_tuple___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____  ;
+    return {
         let _args_1: *const RandomAccessIterator<i32> =
-            ((get_62(LvalueRef::bind(t))).as_ptr() as *const RandomAccessIterator<i32>);
+            (get_62(LvalueRef::bind(t))).as_ptr() as *const RandomAccessIterator<i32>;
         let _args_2: *const RandomAccessIterator<libc::c_char> =
-            ((get_63(LvalueRef::bind(t))).as_ptr() as *const RandomAccessIterator<libc::c_char>);
+            (get_63(LvalueRef::bind(t))).as_ptr() as *const RandomAccessIterator<libc::c_char>;
         __invoke_39(
             RvalueRef::bind(f),
             LvalueRef::bind(_args_1),
             LvalueRef::bind(_args_2),
         )
-    });
+    };
 }
 pub unsafe fn __cpp2rust_apply_85(
     f: RvalueRef<FnPtr<Generic>>,
     t: LvalueRef<Const<[RandomAccessIterator<i32>; 2]>>,
     mut _a2: std___cpp2rust_indices_0__1_,
 ) -> std_tuple_int_ref__int_ref_ {
-    let f = (f.as_ptr() as *mut FnPtr<Generic>);
-    let t = (t.as_ptr() as *const [RandomAccessIterator<i32>; 2]);
-    return ({
+    let f = f.as_ptr() as *mut FnPtr<Generic>;
+    let t = t.as_ptr() as *const [RandomAccessIterator<i32>; 2];
+    return {
         let _args_1: *const RandomAccessIterator<i32> = &raw const (&(*t))[0];
         let _args_2: *const RandomAccessIterator<i32> = &raw const (&(*t))[1];
         __invoke_41(
@@ -1995,16 +1990,16 @@ pub unsafe fn __cpp2rust_apply_85(
             LvalueRef::bind(_args_1),
             LvalueRef::bind(_args_2),
         )
-    });
+    };
 }
 pub unsafe fn __cpp2rust_apply_86(
     f: RvalueRef<FnPtr<Generic>>,
     t: LvalueRef<Const<[RandomAccessIterator<i32>; 2]>>,
     mut _a2: std___cpp2rust_indices_0__1_,
 ) -> i32 {
-    let f = (f.as_ptr() as *mut FnPtr<Generic>);
-    let t = (t.as_ptr() as *const [RandomAccessIterator<i32>; 2]);
-    return ({
+    let f = f.as_ptr() as *mut FnPtr<Generic>;
+    let t = t.as_ptr() as *const [RandomAccessIterator<i32>; 2];
+    return {
         let _args_1: *const RandomAccessIterator<i32> = &raw const (&(*t))[0];
         let _args_2: *const RandomAccessIterator<i32> = &raw const (&(*t))[1];
         __invoke_43(
@@ -2012,10 +2007,10 @@ pub unsafe fn __cpp2rust_apply_86(
             LvalueRef::bind(_args_1),
             LvalueRef::bind(_args_2),
         )
-    });
+    };
 }pub unsafe fn apply_87 ( f: RvalueRef<FnPtr<Generic> >, t: LvalueRef<Const<std_tuple_std_ranges_ref_view_std_vector_int__std_allocator_int_____std_ranges_ref_view_std_vector_char__std_allocator_char____ >>, ) -> std_tuple___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____{
-    let f = (f.as_ptr() as *mut FnPtr<Generic>);
-    let t = (t.as_ptr() as *const std_tuple_std_ranges_ref_view_std_vector_int__std_allocator_int_____std_ranges_ref_view_std_vector_char__std_allocator_char____ );
+    let f = f.as_ptr() as *mut FnPtr<Generic>;
+    let t =  t.as_ptr() as *const std_tuple_std_ranges_ref_view_std_vector_int__std_allocator_int_____std_ranges_ref_view_std_vector_char__std_allocator_char____  ;
     return __cpp2rust_apply_72(
         RvalueRef::bind(f),
         LvalueRef::bind(t),
@@ -2026,8 +2021,8 @@ pub unsafe fn apply_88(
     f: RvalueRef<FnPtr<Generic>>,
     t: LvalueRef<Const<std_tuple___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____ >>,
 ) -> std_tuple_int_ref__char_ref_ {
-    let f = (f.as_ptr() as *mut FnPtr<Generic>);
-    let t = (t.as_ptr() as *const std_tuple___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____ );
+    let f = f.as_ptr() as *mut FnPtr<Generic>;
+    let t =  t.as_ptr() as *const std_tuple___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____  ;
     return __cpp2rust_apply_73(
         RvalueRef::bind(f),
         LvalueRef::bind(t),
@@ -2038,8 +2033,8 @@ pub unsafe fn apply_89(
     f: RvalueRef<FnPtr<Generic>>,
     t: LvalueRef<Const<std_tuple_std_ranges_ref_view_std_vector_int__std_allocator_int_____std_ranges_ref_view_std_vector_char__std_allocator_char____ >>,
 ) -> std_tuple_unsigned_long__unsigned_long_ {
-    let f = (f.as_ptr() as *mut FnPtr<Generic>);
-    let t = (t.as_ptr() as *const std_tuple_std_ranges_ref_view_std_vector_int__std_allocator_int_____std_ranges_ref_view_std_vector_char__std_allocator_char____ );
+    let f = f.as_ptr() as *mut FnPtr<Generic>;
+    let t =  t.as_ptr() as *const std_tuple_std_ranges_ref_view_std_vector_int__std_allocator_int_____std_ranges_ref_view_std_vector_char__std_allocator_char____  ;
     return __cpp2rust_apply_74(
         RvalueRef::bind(f),
         LvalueRef::bind(t),
@@ -2050,8 +2045,8 @@ pub unsafe fn apply_90(
     f: RvalueRef<FnPtr<Generic>>,
     t: RvalueRef<std_tuple_unsigned_long__unsigned_long_>,
 ) -> u64 {
-    let f = (f.as_ptr() as *mut FnPtr<Generic>);
-    let t = (t.as_ptr() as *mut std_tuple_unsigned_long__unsigned_long_);
+    let f = f.as_ptr() as *mut FnPtr<Generic>;
+    let t = t.as_ptr() as *mut std_tuple_unsigned_long__unsigned_long_;
     return __cpp2rust_apply_75(
         RvalueRef::bind(f),
         RvalueRef::bind(t),
@@ -2062,8 +2057,8 @@ pub unsafe fn apply_91(
     f: RvalueRef<FnPtr<Generic>>,
     t: LvalueRef<std_tuple___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____ >,
 ) {
-    let f = (f.as_ptr() as *mut FnPtr<Generic>);
-    let t = (t.as_ptr() as *mut std_tuple___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____ );
+    let f = f.as_ptr() as *mut FnPtr<Generic>;
+    let t =  t.as_ptr() as *mut std_tuple___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____  ;
     __cpp2rust_apply_76(
         RvalueRef::bind(f),
         LvalueRef::bind(t),
@@ -2075,8 +2070,8 @@ pub unsafe fn apply_92(
     f: RvalueRef<FnPtr<Generic>>,
     t: LvalueRef<std_tuple___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____ >,
 ) {
-    let f = (f.as_ptr() as *mut FnPtr<Generic>);
-    let t = (t.as_ptr() as *mut std_tuple___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____ );
+    let f = f.as_ptr() as *mut FnPtr<Generic>;
+    let t =  t.as_ptr() as *mut std_tuple___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____  ;
     __cpp2rust_apply_77(
         RvalueRef::bind(f),
         LvalueRef::bind(t),
@@ -2088,8 +2083,8 @@ pub unsafe fn apply_93(
     f: RvalueRef<FnPtr<Generic>>,
     t: LvalueRef<Const<[RandomAccessIterator<i32>; 2]>>,
 ) -> std_tuple_int_ref__int_ref_ {
-    let f = (f.as_ptr() as *mut FnPtr<Generic>);
-    let t = (t.as_ptr() as *const [RandomAccessIterator<i32>; 2]);
+    let f = f.as_ptr() as *mut FnPtr<Generic>;
+    let t = t.as_ptr() as *const [RandomAccessIterator<i32>; 2];
     return __cpp2rust_apply_78(
         RvalueRef::bind(f),
         LvalueRef::bind(t),
@@ -2100,8 +2095,8 @@ pub unsafe fn apply_94(
     f: RvalueRef<FnPtr<Generic>>,
     t: LvalueRef<Const<std_tuple___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____ >>,
 ) -> std_tuple_int_ref__char_ref_ {
-    let f = (f.as_ptr() as *mut FnPtr<Generic>);
-    let t = (t.as_ptr() as *const std_tuple___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____ );
+    let f = f.as_ptr() as *mut FnPtr<Generic>;
+    let t =  t.as_ptr() as *const std_tuple___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____  ;
     return __cpp2rust_apply_79(
         RvalueRef::bind(f),
         LvalueRef::bind(t),
@@ -2112,8 +2107,8 @@ pub unsafe fn apply_95(
     f: RvalueRef<FnPtr<Generic>>,
     t: LvalueRef<Const<std_tuple___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____ >>,
 ) -> std_tuple_int_refref__char_refref_ {
-    let f = (f.as_ptr() as *mut FnPtr<Generic>);
-    let t = (t.as_ptr() as *const std_tuple___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____ );
+    let f = f.as_ptr() as *mut FnPtr<Generic>;
+    let t =  t.as_ptr() as *const std_tuple___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____  ;
     return __cpp2rust_apply_80(
         RvalueRef::bind(f),
         LvalueRef::bind(t),
@@ -2124,8 +2119,8 @@ pub unsafe fn apply_96(
     f: RvalueRef<FnPtr<Generic>>,
     t: LvalueRef<Const<std_tuple___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____ >>,
 ) -> i32 {
-    let f = (f.as_ptr() as *mut FnPtr<Generic>);
-    let t = (t.as_ptr() as *const std_tuple___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____ );
+    let f = f.as_ptr() as *mut FnPtr<Generic>;
+    let t =  t.as_ptr() as *const std_tuple___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____  ;
     return __cpp2rust_apply_81(
         RvalueRef::bind(f),
         LvalueRef::bind(t),
@@ -2136,8 +2131,8 @@ pub unsafe fn apply_97(
     f: RvalueRef<FnPtr<Generic>>,
     t: LvalueRef<Const<[RandomAccessIterator<i32>; 2]>>,
 ) -> i32 {
-    let f = (f.as_ptr() as *mut FnPtr<Generic>);
-    let t = (t.as_ptr() as *const [RandomAccessIterator<i32>; 2]);
+    let f = f.as_ptr() as *mut FnPtr<Generic>;
+    let t = t.as_ptr() as *const [RandomAccessIterator<i32>; 2];
     return __cpp2rust_apply_82(
         RvalueRef::bind(f),
         LvalueRef::bind(t),
@@ -2148,8 +2143,8 @@ pub unsafe fn apply_98(
     f: RvalueRef<FnPtr<Generic>>,
     t: LvalueRef<Const<std_tuple___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____ >>,
 ) -> std_tuple_int_ref__char_ref_ {
-    let f = (f.as_ptr() as *mut FnPtr<Generic>);
-    let t = (t.as_ptr() as *const std_tuple___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____ );
+    let f = f.as_ptr() as *mut FnPtr<Generic>;
+    let t =  t.as_ptr() as *const std_tuple___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____  ;
     return __cpp2rust_apply_83(
         RvalueRef::bind(f),
         LvalueRef::bind(t),
@@ -2160,8 +2155,8 @@ pub unsafe fn apply_99(
     f: RvalueRef<FnPtr<Generic>>,
     t: LvalueRef<Const<std_tuple___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____ >>,
 ) -> i32 {
-    let f = (f.as_ptr() as *mut FnPtr<Generic>);
-    let t = (t.as_ptr() as *const std_tuple___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____ );
+    let f = f.as_ptr() as *mut FnPtr<Generic>;
+    let t =  t.as_ptr() as *const std_tuple___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____  ;
     return __cpp2rust_apply_84(
         RvalueRef::bind(f),
         LvalueRef::bind(t),
@@ -2172,8 +2167,8 @@ pub unsafe fn apply_100(
     f: RvalueRef<FnPtr<Generic>>,
     t: LvalueRef<Const<[RandomAccessIterator<i32>; 2]>>,
 ) -> std_tuple_int_ref__int_ref_ {
-    let f = (f.as_ptr() as *mut FnPtr<Generic>);
-    let t = (t.as_ptr() as *const [RandomAccessIterator<i32>; 2]);
+    let f = f.as_ptr() as *mut FnPtr<Generic>;
+    let t = t.as_ptr() as *const [RandomAccessIterator<i32>; 2];
     return __cpp2rust_apply_85(
         RvalueRef::bind(f),
         LvalueRef::bind(t),
@@ -2184,8 +2179,8 @@ pub unsafe fn apply_101(
     f: RvalueRef<FnPtr<Generic>>,
     t: LvalueRef<Const<[RandomAccessIterator<i32>; 2]>>,
 ) -> i32 {
-    let f = (f.as_ptr() as *mut FnPtr<Generic>);
-    let t = (t.as_ptr() as *const [RandomAccessIterator<i32>; 2]);
+    let f = f.as_ptr() as *mut FnPtr<Generic>;
+    let t = t.as_ptr() as *const [RandomAccessIterator<i32>; 2];
     return __cpp2rust_apply_86(
         RvalueRef::bind(f),
         LvalueRef::bind(t),
@@ -2196,8 +2191,8 @@ pub unsafe fn __cpp2rust_tuple_equal_102(
     a: LvalueRef<Const<std_tuple___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____ >>,
     b: LvalueRef<Const<std_tuple___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____ >>,
 ) -> bool {
-    let a = (a.as_ptr() as *const std_tuple___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____ );
-    let b = (b.as_ptr() as *const std_tuple___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____ );
+    let a =  a.as_ptr() as *const std_tuple___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____  ;
+    let b =  b.as_ptr() as *const std_tuple___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____  ;
     {
         return (Cpp17EqualityComparable::is_equal(
             ((get_62(LvalueRef::bind(a))).as_ptr() as *const RandomAccessIterator<i32>)
@@ -2212,8 +2207,8 @@ pub unsafe fn __cpp2rust_tuple_equal_103(
     a: LvalueRef<Const<std_tuple___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____ >>,
     b: LvalueRef<Const<std_tuple___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____ >>,
 ) -> bool {
-    let a = (a.as_ptr() as *const std_tuple___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____ );
-    let b = (b.as_ptr() as *const std_tuple___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____ );
+    let a =  a.as_ptr() as *const std_tuple___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____  ;
+    let b =  b.as_ptr() as *const std_tuple___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____  ;
     {
         return (Cpp17EqualityComparable::is_equal(
             ((get_63(LvalueRef::bind(a))).as_ptr() as *const RandomAccessIterator<libc::c_char>)
@@ -2228,8 +2223,8 @@ pub unsafe fn __cpp2rust_tuple_equal_104(
     a: LvalueRef<Const<std_tuple___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____ >>,
     b: LvalueRef<Const<std_tuple___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____ >>,
 ) -> bool {
-    let a = (a.as_ptr() as *const std_tuple___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____ );
-    let b = (b.as_ptr() as *const std_tuple___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____ );
+    let a =  a.as_ptr() as *const std_tuple___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____  ;
+    let b =  b.as_ptr() as *const std_tuple___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____  ;
     {
         return true;
     }
@@ -2239,16 +2234,16 @@ pub unsafe fn operator_eq_105(
     a: LvalueRef<Const<std_tuple___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____ >>,
     b: LvalueRef<Const<std_tuple___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____ >>,
 ) -> bool {
-    let a = (a.as_ptr() as *const std_tuple___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____ );
-    let b = (b.as_ptr() as *const std_tuple___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____ );
+    let a =  a.as_ptr() as *const std_tuple___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____  ;
+    let b =  b.as_ptr() as *const std_tuple___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____  ;
     return __cpp2rust_tuple_equal_102(LvalueRef::bind(a), LvalueRef::bind(b));
 }
 pub unsafe fn __cpp2rust_element_order_106(
     a: LvalueRef<Const<RandomAccessIterator<i32>>>,
     b: LvalueRef<Const<RandomAccessIterator<i32>>>,
 ) -> libcc2rs::StrongOrdering {
-    let a = (a.as_ptr() as *const RandomAccessIterator<i32>);
-    let b = (b.as_ptr() as *const RandomAccessIterator<i32>);
+    let a = a.as_ptr() as *const RandomAccessIterator<i32>;
+    let b = b.as_ptr() as *const RandomAccessIterator<i32>;
     {
         return __normal_iterator_operator_Spaceship_107(LvalueRef::bind(a), LvalueRef::bind(b));
     }
@@ -2258,8 +2253,8 @@ pub unsafe fn __cpp2rust_element_order_108(
     a: LvalueRef<Const<RandomAccessIterator<libc::c_char>>>,
     b: LvalueRef<Const<RandomAccessIterator<libc::c_char>>>,
 ) -> libcc2rs::StrongOrdering {
-    let a = (a.as_ptr() as *const RandomAccessIterator<libc::c_char>);
-    let b = (b.as_ptr() as *const RandomAccessIterator<libc::c_char>);
+    let a = a.as_ptr() as *const RandomAccessIterator<libc::c_char>;
+    let b = b.as_ptr() as *const RandomAccessIterator<libc::c_char>;
     {
         return __normal_iterator_operator_Spaceship_109(LvalueRef::bind(a), LvalueRef::bind(b));
     }
@@ -2269,17 +2264,17 @@ pub unsafe fn __cpp2rust_tuple_order_110(
     a: LvalueRef<Const<std_tuple___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____ >>,
     b: LvalueRef<Const<std_tuple___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____ >>,
 ) -> libcc2rs::StrongOrdering {
-    let a = (a.as_ptr() as *const std_tuple___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____ );
-    let b = (b.as_ptr() as *const std_tuple___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____ );
+    let a =  a.as_ptr() as *const std_tuple___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____  ;
+    let b =  b.as_ptr() as *const std_tuple___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____  ;
     {
-        let mut order: libcc2rs::StrongOrdering = ({
+        let mut order: libcc2rs::StrongOrdering = {
             let _a: *const RandomAccessIterator<i32> =
-                ((get_62(LvalueRef::bind(a))).as_ptr() as *const RandomAccessIterator<i32>);
+                (get_62(LvalueRef::bind(a))).as_ptr() as *const RandomAccessIterator<i32>;
             let _b: *const RandomAccessIterator<i32> =
-                ((get_62(LvalueRef::bind(b))).as_ptr() as *const RandomAccessIterator<i32>);
+                (get_62(LvalueRef::bind(b))).as_ptr() as *const RandomAccessIterator<i32>;
             __cpp2rust_element_order_106(LvalueRef::bind(_a), LvalueRef::bind(_b))
-        });
-        if !(libcc2rs::is_eq((order))) {
+        };
+        if !(libcc2rs::is_eq(order)) {
             return order;
         }
         return __cpp2rust_tuple_order_111(LvalueRef::bind(a), LvalueRef::bind(b));
@@ -2290,19 +2285,17 @@ pub unsafe fn __cpp2rust_tuple_order_111(
     a: LvalueRef<Const<std_tuple___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____ >>,
     b: LvalueRef<Const<std_tuple___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____ >>,
 ) -> libcc2rs::StrongOrdering {
-    let a = (a.as_ptr() as *const std_tuple___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____ );
-    let b = (b.as_ptr() as *const std_tuple___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____ );
+    let a =  a.as_ptr() as *const std_tuple___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____  ;
+    let b =  b.as_ptr() as *const std_tuple___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____  ;
     {
-        let mut order: libcc2rs::StrongOrdering = ({
-            let _a: *const RandomAccessIterator<libc::c_char> = ((get_63(LvalueRef::bind(a)))
-                .as_ptr()
-                as *const RandomAccessIterator<libc::c_char>);
-            let _b: *const RandomAccessIterator<libc::c_char> = ((get_63(LvalueRef::bind(b)))
-                .as_ptr()
-                as *const RandomAccessIterator<libc::c_char>);
+        let mut order: libcc2rs::StrongOrdering = {
+            let _a: *const RandomAccessIterator<libc::c_char> =
+                (get_63(LvalueRef::bind(a))).as_ptr() as *const RandomAccessIterator<libc::c_char>;
+            let _b: *const RandomAccessIterator<libc::c_char> =
+                (get_63(LvalueRef::bind(b))).as_ptr() as *const RandomAccessIterator<libc::c_char>;
             __cpp2rust_element_order_108(LvalueRef::bind(_a), LvalueRef::bind(_b))
-        });
-        if !(libcc2rs::is_eq((order))) {
+        };
+        if !(libcc2rs::is_eq(order)) {
             return order;
         }
         return __cpp2rust_tuple_order_112(LvalueRef::bind(a), LvalueRef::bind(b));
@@ -2313,10 +2306,10 @@ pub unsafe fn __cpp2rust_tuple_order_112(
     a: LvalueRef<Const<std_tuple___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____ >>,
     b: LvalueRef<Const<std_tuple___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____ >>,
 ) -> libcc2rs::StrongOrdering {
-    let a = (a.as_ptr() as *const std_tuple___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____ );
-    let b = (b.as_ptr() as *const std_tuple___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____ );
+    let a =  a.as_ptr() as *const std_tuple___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____  ;
+    let b =  b.as_ptr() as *const std_tuple___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____  ;
     {
-        return (libcc2rs::STRONG_ORDERING_EQUAL);
+        return libcc2rs::STRONG_ORDERING_EQUAL;
     }
     panic!("ub: non-void function does not return a value")
 }
@@ -2324,8 +2317,8 @@ pub unsafe fn operator_cmp_113(
     a: LvalueRef<Const<std_tuple___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____ >>,
     b: LvalueRef<Const<std_tuple___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____ >>,
 ) -> libcc2rs::StrongOrdering {
-    let a = (a.as_ptr() as *const std_tuple___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____ );
-    let b = (b.as_ptr() as *const std_tuple___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____ );
+    let a =  a.as_ptr() as *const std_tuple___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____  ;
+    let b =  b.as_ptr() as *const std_tuple___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____  ;
     return __cpp2rust_tuple_order_110(LvalueRef::bind(a), LvalueRef::bind(b));
 }
 pub static mut disable_sized_range_114: libcc2rs::LazyStatic<bool> =
@@ -2341,7 +2334,7 @@ pub static mut disable_sized_range_118: libcc2rs::LazyStatic<bool> =
 pub static mut disable_sized_range_119: libcc2rs::LazyStatic<bool> =
     libcc2rs::LazyStatic::new(|| unsafe { false });
 pub unsafe fn __to_unsigned_like_120(mut t_: i64) -> u64 {
-    return (t_ as u64);
+    return t_ as u64;
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -2475,8 +2468,8 @@ impl std_ranges___access__Begin {
         __return: *mut RandomAccessIterator<i32>,
         t_: LvalueRef<CxxVector<i32>>,
     ) {
-        let this = (this.as_ptr() as *const std_ranges___access__Begin);
-        let t_ = (t_.as_ptr() as *mut CxxVector<i32>);
+        let this = this.as_ptr() as *const std_ranges___access__Begin;
+        let t_ = t_.as_ptr() as *mut CxxVector<i32>;
         {
             {
                 __return.write((*t_).begin());
@@ -2490,8 +2483,8 @@ impl std_ranges___access__Begin {
         __return: *mut RandomAccessIterator<libc::c_char>,
         t_: LvalueRef<CxxVector<libc::c_char>>,
     ) {
-        let this = (this.as_ptr() as *const std_ranges___access__Begin);
-        let t_ = (t_.as_ptr() as *mut CxxVector<libc::c_char>);
+        let this = this.as_ptr() as *const std_ranges___access__Begin;
+        let t_ = t_.as_ptr() as *mut CxxVector<libc::c_char>;
         {
             {
                 __return.write((*t_).begin());
@@ -2505,8 +2498,8 @@ impl std_ranges___access__Begin {
         __return: *mut RandomAccessIterator<libc::c_char>,
         t_: LvalueRef<std_ranges_ref_view_std_vector_char__std_allocator_char___>,
     ) {
-        let this = (this.as_ptr() as *const std_ranges___access__Begin);
-        let t_ = (t_.as_ptr() as *mut std_ranges_ref_view_std_vector_char__std_allocator_char___);
+        let this = this.as_ptr() as *const std_ranges___access__Begin;
+        let t_ = t_.as_ptr() as *mut std_ranges_ref_view_std_vector_char__std_allocator_char___;
         {
             {
                 std_ranges_ref_view_std_vector_char__std_allocator_char___::begin(
@@ -2523,8 +2516,8 @@ impl std_ranges___access__Begin {
         __return: *mut RandomAccessIterator<i32>,
         t_: LvalueRef<std_ranges_ref_view_std_vector_int__std_allocator_int___>,
     ) {
-        let this = (this.as_ptr() as *const std_ranges___access__Begin);
-        let t_ = (t_.as_ptr() as *mut std_ranges_ref_view_std_vector_int__std_allocator_int___);
+        let this = this.as_ptr() as *const std_ranges___access__Begin;
+        let t_ = t_.as_ptr() as *mut std_ranges_ref_view_std_vector_int__std_allocator_int___;
         {
             {
                 std_ranges_ref_view_std_vector_int__std_allocator_int___::begin(
@@ -2541,8 +2534,8 @@ impl std_ranges___access__Begin {
         __return: *mut RandomAccessIterator<libc::c_char>,
         t_: LvalueRef<Const<std_ranges_ref_view_std_vector_char__std_allocator_char___>>,
     ) {
-        let this = (this.as_ptr() as *const std_ranges___access__Begin);
-        let t_ = (t_.as_ptr() as *const std_ranges_ref_view_std_vector_char__std_allocator_char___);
+        let this = this.as_ptr() as *const std_ranges___access__Begin;
+        let t_ = t_.as_ptr() as *const std_ranges_ref_view_std_vector_char__std_allocator_char___;
         {
             {
                 std_ranges_ref_view_std_vector_char__std_allocator_char___::begin(
@@ -2559,8 +2552,8 @@ impl std_ranges___access__Begin {
         __return: *mut RandomAccessIterator<i32>,
         t_: LvalueRef<Const<std_ranges_ref_view_std_vector_int__std_allocator_int___>>,
     ) {
-        let this = (this.as_ptr() as *const std_ranges___access__Begin);
-        let t_ = (t_.as_ptr() as *const std_ranges_ref_view_std_vector_int__std_allocator_int___);
+        let this = this.as_ptr() as *const std_ranges___access__Begin;
+        let t_ = t_.as_ptr() as *const std_ranges_ref_view_std_vector_int__std_allocator_int___;
         {
             {
                 std_ranges_ref_view_std_vector_int__std_allocator_int___::begin(
@@ -2576,8 +2569,8 @@ impl std_ranges___access__Begin {
         this: LvalueRef<Const<Self>>,
         t_: LvalueRef<CxxInitializerList<u64>>,
     ) -> *const u64 {
-        let this = (this.as_ptr() as *const std_ranges___access__Begin);
-        let t_ = (t_.as_ptr() as *mut CxxInitializerList<u64>);
+        let this = this.as_ptr() as *const std_ranges___access__Begin;
+        let t_ = t_.as_ptr() as *mut CxxInitializerList<u64>;
         {
             {
                 return (*t_).begin();
@@ -2589,8 +2582,8 @@ impl std_ranges___access__Begin {
         this: LvalueRef<Const<Self>>,
         t_: LvalueRef<std_ranges_subrange_const_unsigned_long_ptr__const_unsigned_long_ptr__std_ranges_subrange_kind_sized_ >,
     ) -> *const u64 {
-        let this = (this.as_ptr() as *const std_ranges___access__Begin);
-        let t_ = (t_.as_ptr() as *mut std_ranges_subrange_const_unsigned_long_ptr__const_unsigned_long_ptr__std_ranges_subrange_kind_sized_ );
+        let this = this.as_ptr() as *const std_ranges___access__Begin;
+        let t_ =  t_.as_ptr() as *mut std_ranges_subrange_const_unsigned_long_ptr__const_unsigned_long_ptr__std_ranges_subrange_kind_sized_  ;
         {
             {
                 return std_ranges_subrange_const_unsigned_long_ptr__const_unsigned_long_ptr__std_ranges_subrange_kind_sized_::begin_8 ( LvalueRef::bind(&raw const ( * t_ ) ) , ) ;
@@ -2603,8 +2596,8 @@ impl std_ranges___access__Begin {
         __return: *mut RandomAccessIterator<i32>,
         t_: LvalueRef<std_ranges_subrange___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_____std_ranges_subrange_kind_sized_ >,
     ) {
-        let this = (this.as_ptr() as *const std_ranges___access__Begin);
-        let t_ = (t_.as_ptr() as *mut std_ranges_subrange___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_____std_ranges_subrange_kind_sized_ );
+        let this = this.as_ptr() as *const std_ranges___access__Begin;
+        let t_ =  t_.as_ptr() as *mut std_ranges_subrange___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_____std_ranges_subrange_kind_sized_  ;
         {
             {
                 std_ranges_subrange___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_____std_ranges_subrange_kind_sized_::begin_8 ( LvalueRef::bind(&raw const ( * t_ ) ) , __return , ) ;
@@ -2613,8 +2606,8 @@ impl std_ranges___access__Begin {
         }
         panic!("ub: non-void function does not return a value")
     }    pub unsafe fn operator_call_2_const_class_std_ranges_zip_view_class_std_ranges_ref_view_class_std_vector_int_____class_std_ranges_ref_view_class_std_vector_char______ref ( this: LvalueRef<Const<Self>> , t_: LvalueRef<Const<std_ranges_zip_view_std_ranges_ref_view_std_vector_int__std_allocator_int_____std_ranges_ref_view_std_vector_char__std_allocator_char____ >>, ) -> std_ranges_zip_view_std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char_____Iterator_true_{
-        let this = (this.as_ptr() as *const std_ranges___access__Begin);
-        let t_ = (t_.as_ptr() as *const std_ranges_zip_view_std_ranges_ref_view_std_vector_int__std_allocator_int_____std_ranges_ref_view_std_vector_char__std_allocator_char____ );
+        let this = this.as_ptr() as *const std_ranges___access__Begin;
+        let t_ =  t_.as_ptr() as *const std_ranges_zip_view_std_ranges_ref_view_std_vector_int__std_allocator_int_____std_ranges_ref_view_std_vector_char__std_allocator_char____  ;
         {
             {
                 return std_ranges_zip_view_std_ranges_ref_view_std_vector_int__std_allocator_int_____std_ranges_ref_view_std_vector_char__std_allocator_char____::begin_4 ( LvalueRef::bind(&raw const ( * t_ ) ) , ) ;
@@ -2622,8 +2615,8 @@ impl std_ranges___access__Begin {
         }
         panic!("ub: non-void function does not return a value")
     }    pub unsafe fn operator_call_2_class_std_ranges_zip_view_class_std_ranges_ref_view_class_std_vector_int_____class_std_ranges_ref_view_class_std_vector_char______ref ( this: LvalueRef<Const<Self>> , t_: LvalueRef<std_ranges_zip_view_std_ranges_ref_view_std_vector_int__std_allocator_int_____std_ranges_ref_view_std_vector_char__std_allocator_char____ >, ) -> std_ranges_zip_view_std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char_____Iterator_true_{
-        let this = (this.as_ptr() as *const std_ranges___access__Begin);
-        let t_ = (t_.as_ptr() as *mut std_ranges_zip_view_std_ranges_ref_view_std_vector_int__std_allocator_int_____std_ranges_ref_view_std_vector_char__std_allocator_char____ );
+        let this = this.as_ptr() as *const std_ranges___access__Begin;
+        let t_ =  t_.as_ptr() as *mut std_ranges_zip_view_std_ranges_ref_view_std_vector_int__std_allocator_int_____std_ranges_ref_view_std_vector_char__std_allocator_char____  ;
         {
             {
                 return std_ranges_zip_view_std_ranges_ref_view_std_vector_int__std_allocator_int_____std_ranges_ref_view_std_vector_char__std_allocator_char____::begin_4 ( LvalueRef::bind(&raw const ( * t_ ) ) , ) ;
@@ -2635,8 +2628,8 @@ impl std_ranges___access__Begin {
         this: LvalueRef<Const<Self>>,
         t_: LvalueRef<Const<std_ranges_adjacent_view_std_ranges_ref_view_std_vector_int__std_allocator_int_____2_ >>,
     ) -> std_ranges_adjacent_view_std_ranges_ref_view_std_vector_int____2___Iterator_true_ {
-        let this = (this.as_ptr() as *const std_ranges___access__Begin);
-        let t_ = (t_.as_ptr() as *const std_ranges_adjacent_view_std_ranges_ref_view_std_vector_int__std_allocator_int_____2_ );
+        let this = this.as_ptr() as *const std_ranges___access__Begin;
+        let t_ =  t_.as_ptr() as *const std_ranges_adjacent_view_std_ranges_ref_view_std_vector_int__std_allocator_int_____2_  ;
         {
             {
                 return std_ranges_adjacent_view_std_ranges_ref_view_std_vector_int__std_allocator_int_____2_::begin_4 ( LvalueRef::bind(&raw const ( * t_ ) ) , ) ;
@@ -2650,8 +2643,8 @@ impl std_ranges___access__Begin {
             std_ranges_adjacent_view_std_ranges_ref_view_std_vector_int__std_allocator_int_____2_,
         >,
     ) -> std_ranges_adjacent_view_std_ranges_ref_view_std_vector_int____2___Iterator_true_ {
-        let this = (this.as_ptr() as *const std_ranges___access__Begin);
-        let t_ = (t_.as_ptr() as *mut std_ranges_adjacent_view_std_ranges_ref_view_std_vector_int__std_allocator_int_____2_ );
+        let this = this.as_ptr() as *const std_ranges___access__Begin;
+        let t_ =  t_.as_ptr() as *mut std_ranges_adjacent_view_std_ranges_ref_view_std_vector_int__std_allocator_int_____2_  ;
         {
             {
                 return std_ranges_adjacent_view_std_ranges_ref_view_std_vector_int__std_allocator_int_____2_::begin_4 ( LvalueRef::bind(&raw const ( * t_ ) ) , ) ;
@@ -2664,8 +2657,8 @@ impl std_ranges___access__Begin {
         __return: *mut RandomAccessIterator<i32>,
         t_: LvalueRef<Const<CxxVector<i32>>>,
     ) {
-        let this = (this.as_ptr() as *const std_ranges___access__Begin);
-        let t_ = (t_.as_ptr() as *const CxxVector<i32>);
+        let this = this.as_ptr() as *const std_ranges___access__Begin;
+        let t_ = t_.as_ptr() as *const CxxVector<i32>;
         {
             {
                 __return.write((*t_).begin());
@@ -2807,8 +2800,8 @@ impl std_ranges___access__End {
         __return: *mut RandomAccessIterator<i32>,
         t_: LvalueRef<CxxVector<i32>>,
     ) {
-        let this = (this.as_ptr() as *const std_ranges___access__End);
-        let t_ = (t_.as_ptr() as *mut CxxVector<i32>);
+        let this = this.as_ptr() as *const std_ranges___access__End;
+        let t_ = t_.as_ptr() as *mut CxxVector<i32>;
         {
             {
                 __return.write((*t_).end());
@@ -2822,8 +2815,8 @@ impl std_ranges___access__End {
         __return: *mut RandomAccessIterator<libc::c_char>,
         t_: LvalueRef<CxxVector<libc::c_char>>,
     ) {
-        let this = (this.as_ptr() as *const std_ranges___access__End);
-        let t_ = (t_.as_ptr() as *mut CxxVector<libc::c_char>);
+        let this = this.as_ptr() as *const std_ranges___access__End;
+        let t_ = t_.as_ptr() as *mut CxxVector<libc::c_char>;
         {
             {
                 __return.write((*t_).end());
@@ -2837,8 +2830,8 @@ impl std_ranges___access__End {
         __return: *mut RandomAccessIterator<libc::c_char>,
         t_: LvalueRef<std_ranges_ref_view_std_vector_char__std_allocator_char___>,
     ) {
-        let this = (this.as_ptr() as *const std_ranges___access__End);
-        let t_ = (t_.as_ptr() as *mut std_ranges_ref_view_std_vector_char__std_allocator_char___);
+        let this = this.as_ptr() as *const std_ranges___access__End;
+        let t_ = t_.as_ptr() as *mut std_ranges_ref_view_std_vector_char__std_allocator_char___;
         {
             {
                 std_ranges_ref_view_std_vector_char__std_allocator_char___::end(
@@ -2855,8 +2848,8 @@ impl std_ranges___access__End {
         __return: *mut RandomAccessIterator<i32>,
         t_: LvalueRef<std_ranges_ref_view_std_vector_int__std_allocator_int___>,
     ) {
-        let this = (this.as_ptr() as *const std_ranges___access__End);
-        let t_ = (t_.as_ptr() as *mut std_ranges_ref_view_std_vector_int__std_allocator_int___);
+        let this = this.as_ptr() as *const std_ranges___access__End;
+        let t_ = t_.as_ptr() as *mut std_ranges_ref_view_std_vector_int__std_allocator_int___;
         {
             {
                 std_ranges_ref_view_std_vector_int__std_allocator_int___::end(
@@ -2873,8 +2866,8 @@ impl std_ranges___access__End {
         __return: *mut RandomAccessIterator<libc::c_char>,
         t_: LvalueRef<Const<std_ranges_ref_view_std_vector_char__std_allocator_char___>>,
     ) {
-        let this = (this.as_ptr() as *const std_ranges___access__End);
-        let t_ = (t_.as_ptr() as *const std_ranges_ref_view_std_vector_char__std_allocator_char___);
+        let this = this.as_ptr() as *const std_ranges___access__End;
+        let t_ = t_.as_ptr() as *const std_ranges_ref_view_std_vector_char__std_allocator_char___;
         {
             {
                 std_ranges_ref_view_std_vector_char__std_allocator_char___::end(
@@ -2891,8 +2884,8 @@ impl std_ranges___access__End {
         __return: *mut RandomAccessIterator<i32>,
         t_: LvalueRef<Const<std_ranges_ref_view_std_vector_int__std_allocator_int___>>,
     ) {
-        let this = (this.as_ptr() as *const std_ranges___access__End);
-        let t_ = (t_.as_ptr() as *const std_ranges_ref_view_std_vector_int__std_allocator_int___);
+        let this = this.as_ptr() as *const std_ranges___access__End;
+        let t_ = t_.as_ptr() as *const std_ranges_ref_view_std_vector_int__std_allocator_int___;
         {
             {
                 std_ranges_ref_view_std_vector_int__std_allocator_int___::end(
@@ -2908,8 +2901,8 @@ impl std_ranges___access__End {
         this: LvalueRef<Const<Self>>,
         t_: LvalueRef<CxxInitializerList<u64>>,
     ) -> *const u64 {
-        let this = (this.as_ptr() as *const std_ranges___access__End);
-        let t_ = (t_.as_ptr() as *mut CxxInitializerList<u64>);
+        let this = this.as_ptr() as *const std_ranges___access__End;
+        let t_ = t_.as_ptr() as *mut CxxInitializerList<u64>;
         {
             {
                 return (*t_).end();
@@ -2921,8 +2914,8 @@ impl std_ranges___access__End {
         this: LvalueRef<Const<Self>>,
         t_: LvalueRef<std_ranges_subrange_const_unsigned_long_ptr__const_unsigned_long_ptr__std_ranges_subrange_kind_sized_ >,
     ) -> *const u64 {
-        let this = (this.as_ptr() as *const std_ranges___access__End);
-        let t_ = (t_.as_ptr() as *mut std_ranges_subrange_const_unsigned_long_ptr__const_unsigned_long_ptr__std_ranges_subrange_kind_sized_ );
+        let this = this.as_ptr() as *const std_ranges___access__End;
+        let t_ =  t_.as_ptr() as *mut std_ranges_subrange_const_unsigned_long_ptr__const_unsigned_long_ptr__std_ranges_subrange_kind_sized_  ;
         {
             {
                 return std_ranges_subrange_const_unsigned_long_ptr__const_unsigned_long_ptr__std_ranges_subrange_kind_sized_::end ( LvalueRef::bind(&raw const ( * t_ ) ) , ) ;
@@ -2935,8 +2928,8 @@ impl std_ranges___access__End {
         __return: *mut RandomAccessIterator<i32>,
         t_: LvalueRef<std_ranges_subrange___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_____std_ranges_subrange_kind_sized_ >,
     ) {
-        let this = (this.as_ptr() as *const std_ranges___access__End);
-        let t_ = (t_.as_ptr() as *mut std_ranges_subrange___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_____std_ranges_subrange_kind_sized_ );
+        let this = this.as_ptr() as *const std_ranges___access__End;
+        let t_ =  t_.as_ptr() as *mut std_ranges_subrange___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_____std_ranges_subrange_kind_sized_  ;
         {
             {
                 std_ranges_subrange___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_____std_ranges_subrange_kind_sized_::end ( LvalueRef::bind(&raw const ( * t_ ) ) , __return , ) ;
@@ -2945,8 +2938,8 @@ impl std_ranges___access__End {
         }
         panic!("ub: non-void function does not return a value")
     }    pub unsafe fn operator_call_2_const_class_std_ranges_zip_view_class_std_ranges_ref_view_class_std_vector_int_____class_std_ranges_ref_view_class_std_vector_char______ref ( this: LvalueRef<Const<Self>> , t_: LvalueRef<Const<std_ranges_zip_view_std_ranges_ref_view_std_vector_int__std_allocator_int_____std_ranges_ref_view_std_vector_char__std_allocator_char____ >>, ) -> std_ranges_zip_view_std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char_____Iterator_true_{
-        let this = (this.as_ptr() as *const std_ranges___access__End);
-        let t_ = (t_.as_ptr() as *const std_ranges_zip_view_std_ranges_ref_view_std_vector_int__std_allocator_int_____std_ranges_ref_view_std_vector_char__std_allocator_char____ );
+        let this = this.as_ptr() as *const std_ranges___access__End;
+        let t_ =  t_.as_ptr() as *const std_ranges_zip_view_std_ranges_ref_view_std_vector_int__std_allocator_int_____std_ranges_ref_view_std_vector_char__std_allocator_char____  ;
         {
             {
                 return std_ranges_zip_view_std_ranges_ref_view_std_vector_int__std_allocator_int_____std_ranges_ref_view_std_vector_char__std_allocator_char____::end_6 ( LvalueRef::bind(&raw const ( * t_ ) ) , ) ;
@@ -2954,8 +2947,8 @@ impl std_ranges___access__End {
         }
         panic!("ub: non-void function does not return a value")
     }    pub unsafe fn operator_call_2_class_std_ranges_zip_view_class_std_ranges_ref_view_class_std_vector_int_____class_std_ranges_ref_view_class_std_vector_char______ref ( this: LvalueRef<Const<Self>> , t_: LvalueRef<std_ranges_zip_view_std_ranges_ref_view_std_vector_int__std_allocator_int_____std_ranges_ref_view_std_vector_char__std_allocator_char____ >, ) -> std_ranges_zip_view_std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char_____Iterator_true_{
-        let this = (this.as_ptr() as *const std_ranges___access__End);
-        let t_ = (t_.as_ptr() as *mut std_ranges_zip_view_std_ranges_ref_view_std_vector_int__std_allocator_int_____std_ranges_ref_view_std_vector_char__std_allocator_char____ );
+        let this = this.as_ptr() as *const std_ranges___access__End;
+        let t_ =  t_.as_ptr() as *mut std_ranges_zip_view_std_ranges_ref_view_std_vector_int__std_allocator_int_____std_ranges_ref_view_std_vector_char__std_allocator_char____  ;
         {
             {
                 return std_ranges_zip_view_std_ranges_ref_view_std_vector_int__std_allocator_int_____std_ranges_ref_view_std_vector_char__std_allocator_char____::end_6 ( LvalueRef::bind(&raw const ( * t_ ) ) , ) ;
@@ -2967,8 +2960,8 @@ impl std_ranges___access__End {
         this: LvalueRef<Const<Self>>,
         t_: LvalueRef<Const<std_ranges_adjacent_view_std_ranges_ref_view_std_vector_int__std_allocator_int_____2_ >>,
     ) -> std_ranges_adjacent_view_std_ranges_ref_view_std_vector_int____2___Iterator_true_ {
-        let this = (this.as_ptr() as *const std_ranges___access__End);
-        let t_ = (t_.as_ptr() as *const std_ranges_adjacent_view_std_ranges_ref_view_std_vector_int__std_allocator_int_____2_ );
+        let this = this.as_ptr() as *const std_ranges___access__End;
+        let t_ =  t_.as_ptr() as *const std_ranges_adjacent_view_std_ranges_ref_view_std_vector_int__std_allocator_int_____2_  ;
         {
             {
                 return std_ranges_adjacent_view_std_ranges_ref_view_std_vector_int__std_allocator_int_____2_::end_6 ( LvalueRef::bind(&raw const ( * t_ ) ) , ) ;
@@ -2982,8 +2975,8 @@ impl std_ranges___access__End {
             std_ranges_adjacent_view_std_ranges_ref_view_std_vector_int__std_allocator_int_____2_,
         >,
     ) -> std_ranges_adjacent_view_std_ranges_ref_view_std_vector_int____2___Iterator_true_ {
-        let this = (this.as_ptr() as *const std_ranges___access__End);
-        let t_ = (t_.as_ptr() as *mut std_ranges_adjacent_view_std_ranges_ref_view_std_vector_int__std_allocator_int_____2_ );
+        let this = this.as_ptr() as *const std_ranges___access__End;
+        let t_ =  t_.as_ptr() as *mut std_ranges_adjacent_view_std_ranges_ref_view_std_vector_int__std_allocator_int_____2_  ;
         {
             {
                 return std_ranges_adjacent_view_std_ranges_ref_view_std_vector_int__std_allocator_int_____2_::end_6 ( LvalueRef::bind(&raw const ( * t_ ) ) , ) ;
@@ -2996,8 +2989,8 @@ impl std_ranges___access__End {
         __return: *mut RandomAccessIterator<i32>,
         t_: LvalueRef<Const<CxxVector<i32>>>,
     ) {
-        let this = (this.as_ptr() as *const std_ranges___access__End);
-        let t_ = (t_.as_ptr() as *const CxxVector<i32>);
+        let this = this.as_ptr() as *const std_ranges___access__End;
+        let t_ = t_.as_ptr() as *const CxxVector<i32>;
         {
             {
                 __return.write((*t_).end());
@@ -3085,8 +3078,8 @@ impl std_ranges___access__Size {
         this: LvalueRef<Const<Self>>,
         t_: LvalueRef<CxxVector<libc::c_char>>,
     ) -> usize {
-        let this = (this.as_ptr() as *const std_ranges___access__Size);
-        let t_ = (t_.as_ptr() as *mut CxxVector<libc::c_char>);
+        let this = this.as_ptr() as *const std_ranges___access__Size;
+        let t_ = t_.as_ptr() as *mut CxxVector<libc::c_char>;
         {
             {
                 return (*t_).size();
@@ -3098,8 +3091,8 @@ impl std_ranges___access__Size {
         this: LvalueRef<Const<Self>>,
         t_: LvalueRef<Const<std_ranges_ref_view_std_vector_char__std_allocator_char___>>,
     ) -> usize {
-        let this = (this.as_ptr() as *const std_ranges___access__Size);
-        let t_ = (t_.as_ptr() as *const std_ranges_ref_view_std_vector_char__std_allocator_char___);
+        let this = this.as_ptr() as *const std_ranges___access__Size;
+        let t_ = t_.as_ptr() as *const std_ranges_ref_view_std_vector_char__std_allocator_char___;
         {
             {
                 return std_ranges_ref_view_std_vector_char__std_allocator_char___::size(
@@ -3113,8 +3106,8 @@ impl std_ranges___access__Size {
         this: LvalueRef<Const<Self>>,
         t_: LvalueRef<CxxVector<i32>>,
     ) -> usize {
-        let this = (this.as_ptr() as *const std_ranges___access__Size);
-        let t_ = (t_.as_ptr() as *mut CxxVector<i32>);
+        let this = this.as_ptr() as *const std_ranges___access__Size;
+        let t_ = t_.as_ptr() as *mut CxxVector<i32>;
         {
             {
                 return (*t_).size();
@@ -3126,8 +3119,8 @@ impl std_ranges___access__Size {
         this: LvalueRef<Const<Self>>,
         t_: LvalueRef<Const<std_ranges_ref_view_std_vector_int__std_allocator_int___>>,
     ) -> usize {
-        let this = (this.as_ptr() as *const std_ranges___access__Size);
-        let t_ = (t_.as_ptr() as *const std_ranges_ref_view_std_vector_int__std_allocator_int___);
+        let this = this.as_ptr() as *const std_ranges___access__Size;
+        let t_ = t_.as_ptr() as *const std_ranges_ref_view_std_vector_int__std_allocator_int___;
         {
             {
                 return std_ranges_ref_view_std_vector_int__std_allocator_int___::size(
@@ -3141,8 +3134,8 @@ impl std_ranges___access__Size {
         this: LvalueRef<Const<Self>>,
         t_: LvalueRef<CxxInitializerList<u64>>,
     ) -> usize {
-        let this = (this.as_ptr() as *const std_ranges___access__Size);
-        let t_ = (t_.as_ptr() as *mut CxxInitializerList<u64>);
+        let this = this.as_ptr() as *const std_ranges___access__Size;
+        let t_ = t_.as_ptr() as *mut CxxInitializerList<u64>;
         {
             {
                 return (*t_).size();
@@ -3154,8 +3147,8 @@ impl std_ranges___access__Size {
         this: LvalueRef<Const<Self>>,
         t_: LvalueRef<std_ranges_subrange___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_____std_ranges_subrange_kind_sized_ >,
     ) -> u64 {
-        let this = (this.as_ptr() as *const std_ranges___access__Size);
-        let t_ = (t_.as_ptr() as *mut std_ranges_subrange___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_____std_ranges_subrange_kind_sized_ );
+        let this = this.as_ptr() as *const std_ranges___access__Size;
+        let t_ =  t_.as_ptr() as *mut std_ranges_subrange___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_____std_ranges_subrange_kind_sized_  ;
         {
             {
                 return std_ranges_subrange___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_____std_ranges_subrange_kind_sized_::size ( LvalueRef::bind(&raw const ( * t_ ) ) , ) ;
@@ -3167,8 +3160,8 @@ impl std_ranges___access__Size {
         this: LvalueRef<Const<Self>>,
         t_: LvalueRef<std_ranges_ref_view_std_vector_int__std_allocator_int___>,
     ) -> usize {
-        let this = (this.as_ptr() as *const std_ranges___access__Size);
-        let t_ = (t_.as_ptr() as *mut std_ranges_ref_view_std_vector_int__std_allocator_int___);
+        let this = this.as_ptr() as *const std_ranges___access__Size;
+        let t_ = t_.as_ptr() as *mut std_ranges_ref_view_std_vector_int__std_allocator_int___;
         {
             {
                 return std_ranges_ref_view_std_vector_int__std_allocator_int___::size(
@@ -3182,8 +3175,8 @@ impl std_ranges___access__Size {
         this: LvalueRef<Const<Self>>,
         t_: LvalueRef<std_ranges_ref_view_std_vector_char__std_allocator_char___>,
     ) -> usize {
-        let this = (this.as_ptr() as *const std_ranges___access__Size);
-        let t_ = (t_.as_ptr() as *mut std_ranges_ref_view_std_vector_char__std_allocator_char___);
+        let this = this.as_ptr() as *const std_ranges___access__Size;
+        let t_ = t_.as_ptr() as *mut std_ranges_ref_view_std_vector_char__std_allocator_char___;
         {
             {
                 return std_ranges_ref_view_std_vector_char__std_allocator_char___::size(
@@ -3219,8 +3212,8 @@ impl std_ranges___access__Empty {
         this: LvalueRef<Const<Self>>,
         t_: LvalueRef<CxxVector<libc::c_char>>,
     ) -> bool {
-        let this = (this.as_ptr() as *const std_ranges___access__Empty);
-        let t_ = (t_.as_ptr() as *mut CxxVector<libc::c_char>);
+        let this = this.as_ptr() as *const std_ranges___access__Empty;
+        let t_ = t_.as_ptr() as *mut CxxVector<libc::c_char>;
         {
             return (*t_).empty();
         }
@@ -3230,8 +3223,8 @@ impl std_ranges___access__Empty {
         this: LvalueRef<Const<Self>>,
         t_: LvalueRef<Const<std_ranges_ref_view_std_vector_char__std_allocator_char___>>,
     ) -> bool {
-        let this = (this.as_ptr() as *const std_ranges___access__Empty);
-        let t_ = (t_.as_ptr() as *const std_ranges_ref_view_std_vector_char__std_allocator_char___);
+        let this = this.as_ptr() as *const std_ranges___access__Empty;
+        let t_ = t_.as_ptr() as *const std_ranges_ref_view_std_vector_char__std_allocator_char___;
         {
             return std_ranges_ref_view_std_vector_char__std_allocator_char___::empty(
                 LvalueRef::bind(&raw const (*t_)),
@@ -3468,8 +3461,8 @@ impl std_ranges___advance_fn {
         it_: LvalueRef<RandomAccessIterator<i32>>,
         mut n_: i64,
     ) {
-        let this = (this.as_ptr() as *const std_ranges___advance_fn);
-        let it_ = (it_.as_ptr() as *mut RandomAccessIterator<i32>);
+        let this = this.as_ptr() as *const std_ranges___advance_fn;
+        let it_ = it_.as_ptr() as *mut RandomAccessIterator<i32>;
         {
             AdditionAssignment::addition_assignment(
                 (it_).bind_lvalue(),
@@ -3483,9 +3476,9 @@ impl std_ranges___advance_fn {
         it_: LvalueRef<RandomAccessIterator<i32>>,
         bound_: ParameterObject<RandomAccessIterator<i32>>,
     ) {
-        let bound_ = (bound_.as_ptr() as *mut RandomAccessIterator<i32>);
-        let this = (this.as_ptr() as *const std_ranges___advance_fn);
-        let it_ = (it_.as_ptr() as *mut RandomAccessIterator<i32>);
+        let bound_ = bound_.as_ptr() as *mut RandomAccessIterator<i32>;
+        let this = this.as_ptr() as *const std_ranges___advance_fn;
+        let it_ = it_.as_ptr() as *mut RandomAccessIterator<i32>;
         {
             MoveAssignable::move_assign((it_).bind_lvalue(), (bound_).bind_rvalue()).as_ptr();
         }
@@ -3496,9 +3489,9 @@ impl std_ranges___advance_fn {
         mut n_: i64,
         bound_: ParameterObject<RandomAccessIterator<i32>>,
     ) -> i64 {
-        let bound_ = (bound_.as_ptr() as *mut RandomAccessIterator<i32>);
-        let this = (this.as_ptr() as *const std_ranges___advance_fn);
-        let it_ = (it_.as_ptr() as *mut RandomAccessIterator<i32>);
+        let bound_ = bound_.as_ptr() as *mut RandomAccessIterator<i32>;
+        let this = this.as_ptr() as *const std_ranges___advance_fn;
+        let it_ = it_.as_ptr() as *mut RandomAccessIterator<i32>;
         {
             let diff_: isize = {
                 let mut __r: isize = 0;
@@ -3509,34 +3502,34 @@ impl std_ranges___advance_fn {
                 );
                 __r
             };
-            if ((diff_) == (0_isize)) {
+            if (diff_) == (0_isize) {
                 return n_;
-            } else if if ((diff_) > (0_isize)) {
-                ((n_ as isize) >= (diff_))
+            } else if if (diff_) > (0_isize) {
+                (n_ as isize) >= (diff_)
             } else {
-                ((n_ as isize) <= (diff_))
+                (n_ as isize) <= (diff_)
             } {
                 {
                     temporary!(__tmp_0: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
-                    ({
+                    {
                         temporary!(
                             __tmp_0,
                             Constructor::construct(
-                                (&raw mut __tmp_0),
+                                &raw mut __tmp_0,
                                 ((bound_).bind_lvalue_const(),)
                             )
                         );
-                        std_ranges___advance_fn :: operator_call_2_class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int____class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int___ ( LvalueRef::bind(&raw const ( ( * this ) ) ) , LvalueRef ::bind ( it_ ) , ParameterObject::bind(& mut __tmp_0) , )
-                    })
+                        std_ranges___advance_fn :: operator_call_2_class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int____class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int___ ( LvalueRef::bind(&raw const (   * this   ) ) , LvalueRef ::bind ( it_ ) , ParameterObject::bind(& mut __tmp_0) , )
+                    }
                 };
-                return (((n_ as isize) - (diff_)) as i64);
-            } else if ((n_) != (0_i64)) {
+                return ((n_ as isize) - (diff_)) as i64;
+            } else if (n_) != (0_i64) {
                 let mut __do_while = true;
                 'loop_: while __do_while || (false) {
                     __do_while = false;
                     {}
                 }
-                std_ranges___advance_fn :: operator_call_1_class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int___ ( LvalueRef::bind(&raw const ( ( * this ) ) ) , LvalueRef ::bind ( it_ ) , n_ , ) ;
+                std_ranges___advance_fn :: operator_call_1_class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int___ ( LvalueRef::bind(&raw const (   * this   ) ) , LvalueRef ::bind ( it_ ) , n_ , ) ;
                 return 0_i64;
             } else {
                 std::hint::cold_path();
@@ -3561,10 +3554,10 @@ impl std_ranges___distance_fn {
         this: LvalueRef<Const<Self>>,
         r_: LvalueRef<Const<std_ranges_ref_view_std_vector_int__std_allocator_int___>>,
     ) -> i64 {
-        let this = (this.as_ptr() as *const std_ranges___distance_fn);
-        let r_ = (r_.as_ptr() as *const std_ranges_ref_view_std_vector_int__std_allocator_int___);
+        let this = this.as_ptr() as *const std_ranges___distance_fn;
+        let r_ = r_.as_ptr() as *const std_ranges_ref_view_std_vector_int__std_allocator_int___;
         {
-            return ( std_ranges___access__Size :: operator_call_2_const_class_std_ranges_ref_view_class_std_vector_int____ref ( LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut size_123)) ) , LvalueRef ::bind ( r_ ) , ) as i64 ) ;
+            return   std_ranges___access__Size :: operator_call_2_const_class_std_ranges_ref_view_class_std_vector_int____ref ( LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut size_123)) ) , LvalueRef ::bind ( r_ ) , ) as i64   ;
         }
         panic!("ub: non-void function does not return a value")
     }
@@ -3572,10 +3565,10 @@ impl std_ranges___distance_fn {
         this: LvalueRef<Const<Self>>,
         r_: LvalueRef<std_ranges_subrange___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_____std_ranges_subrange_kind_sized_ >,
     ) -> i64 {
-        let this = (this.as_ptr() as *const std_ranges___distance_fn);
-        let r_ = (r_.as_ptr() as *mut std_ranges_subrange___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_____std_ranges_subrange_kind_sized_ );
+        let this = this.as_ptr() as *const std_ranges___distance_fn;
+        let r_ =  r_.as_ptr() as *mut std_ranges_subrange___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_____std_ranges_subrange_kind_sized_  ;
         {
-            return ( std_ranges___access__Size :: operator_call_2_class_std_ranges_subrange_class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int______ref ( LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut size_123)) ) , LvalueRef ::bind ( r_ ) , ) as i64 ) ;
+            return   std_ranges___access__Size :: operator_call_2_class_std_ranges_subrange_class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int______ref ( LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut size_123)) ) , LvalueRef ::bind ( r_ ) , ) as i64   ;
         }
         panic!("ub: non-void function does not return a value")
     }
@@ -3598,20 +3591,20 @@ impl std_ranges___next_fn {
         mut n_: i64,
         bound_: ParameterObject<RandomAccessIterator<i32>>,
     ) {
-        let x_ = (x_.as_ptr() as *mut RandomAccessIterator<i32>);
-        let bound_ = (bound_.as_ptr() as *mut RandomAccessIterator<i32>);
-        let this = (this.as_ptr() as *const std_ranges___next_fn);
+        let x_ = x_.as_ptr() as *mut RandomAccessIterator<i32>;
+        let bound_ = bound_.as_ptr() as *mut RandomAccessIterator<i32>;
+        let this = this.as_ptr() as *const std_ranges___next_fn;
         {
             temporary!(__tmp_1: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
-            ({
+            {
                 temporary!(
                     __tmp_1,
-                    Constructor::construct((&raw mut __tmp_1), ((bound_).bind_lvalue_const(),))
+                    Constructor::construct(&raw mut __tmp_1, ((bound_).bind_lvalue_const(),))
                 );
                 std_ranges___advance_fn :: operator_call_3_class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int____class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int___ ( LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut advance_133)) ) , LvalueRef ::bind ( x_ ) , n_ , ParameterObject::bind(& mut __tmp_1) , )
-            })
+            }
         };
-        Constructor::construct((__return), ((x_).bind_rvalue(),));
+        Constructor::construct(__return, ((x_).bind_rvalue(),));
         return;
     }
 }
@@ -3628,10 +3621,10 @@ pub struct std_ranges___prev_fn {
 pub static mut prev_136: libcc2rs::LazyStatic<std_ranges___prev_fn> =
     libcc2rs::LazyStatic::new(|| unsafe { <std_ranges___prev_fn>::default() });
 pub static mut dynamic_extent_137: libcc2rs::LazyStatic<usize> =
-    libcc2rs::LazyStatic::new(|| unsafe { (-1_i32 as usize) });
+    libcc2rs::LazyStatic::new(|| unsafe { -1_i32 as usize });
 impl std_span_int__18446744073709551615_ {
     pub unsafe fn constructor_2_1(this: *mut Self, mut first: *mut i32, mut count: usize) {
-        (&raw mut (*this).data_).write(if ((count) == (0_usize)) {
+        (&raw mut (*this).data_).write(if (count) == (0_usize) {
             std::ptr::null_mut()
         } else {
             to_address_138(first)
@@ -3651,19 +3644,19 @@ pub struct std_span_int__18446744073709551615_ {
 }
 impl std_span_int__18446744073709551615_ {
     pub unsafe fn size(this: LvalueRef<Const<Self>>) -> usize {
-        let this = (this.as_ptr() as *const std_span_int__18446744073709551615_);
+        let this = this.as_ptr() as *const std_span_int__18446744073709551615_;
         return (*this).size_;
     }
     pub unsafe fn data(this: LvalueRef<Const<Self>>) -> *mut i32 {
-        let this = (this.as_ptr() as *const std_span_int__18446744073709551615_);
+        let this = this.as_ptr() as *const std_span_int__18446744073709551615_;
         return (*this).data_;
     }
     pub unsafe fn begin(this: LvalueRef<Const<Self>>) -> *mut i32 {
-        let this = (this.as_ptr() as *const std_span_int__18446744073709551615_);
+        let this = this.as_ptr() as *const std_span_int__18446744073709551615_;
         return (*this).data_;
     }
     pub unsafe fn end(this: LvalueRef<Const<Self>>) -> *mut i32 {
-        let this = (this.as_ptr() as *const std_span_int__18446744073709551615_);
+        let this = this.as_ptr() as *const std_span_int__18446744073709551615_;
         return (*this).data_.offset(((*this).size_) as isize);
     }
     unsafe fn __check(mut count: usize) {
@@ -3680,7 +3673,7 @@ pub const std_ranges_subrange_kind_unsized: std_ranges_subrange_kind = false;
 pub const std_ranges_subrange_kind_sized: std_ranges_subrange_kind = true;
 impl std_ranges_subrange_const_unsigned_long_ptr__const_unsigned_long_ptr__std_ranges_subrange_kind_sized_ { pub unsafe fn constructor_2_1(this: *mut Self, mut i_: *const u64 , mut s_: *const u64 , ) { (&raw mut (*this).__base).write(<std_ranges_view_interface_std_ranges_subrange_const_unsigned_long_ptr__const_unsigned_long_ptr__std_ranges_subrange_kind_sized__ >::default() ); (&raw mut (*this)._M_begin).write(i_ ); (&raw mut (*this)._M_end).write(s_ ); std_ranges_subrange_const_unsigned_long_ptr__const_unsigned_long_ptr__std_ranges_subrange_kind_sized___Size_unsigned_long__false_::constructor_1(&raw mut (*this)._M_size, 0_u64 ) ;
 } }
-impl std_ranges_subrange_const_unsigned_long_ptr__const_unsigned_long_ptr__std_ranges_subrange_kind_sized_ { pub unsafe fn constructor_5_2(this: *mut Self, r_: LvalueRef<CxxInitializerList<u64> >, ) { let r_ = (r_.as_ptr() as *mut CxxInitializerList<u64> ); std_ranges_subrange_const_unsigned_long_ptr__const_unsigned_long_ptr__std_ranges_subrange_kind_sized_::constructor_2_1(this, std_ranges___access__Begin :: operator_call_2_class_std_initializer_list_unsigned_long__ref ( LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut begin_121)) ) , LvalueRef ::bind ( r_ ) , ) , std_ranges___access__End :: operator_call_2_class_std_initializer_list_unsigned_long__ref ( LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut end_122)) ) , LvalueRef ::bind ( r_ ) , ) ) ;
+impl std_ranges_subrange_const_unsigned_long_ptr__const_unsigned_long_ptr__std_ranges_subrange_kind_sized_ { pub unsafe fn constructor_5_2(this: *mut Self, r_: LvalueRef<CxxInitializerList<u64> >, ) { let r_ =  r_.as_ptr() as *mut CxxInitializerList<u64>  ; std_ranges_subrange_const_unsigned_long_ptr__const_unsigned_long_ptr__std_ranges_subrange_kind_sized_::constructor_2_1(this, std_ranges___access__Begin :: operator_call_2_class_std_initializer_list_unsigned_long__ref ( LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut begin_121)) ) , LvalueRef ::bind ( r_ ) , ) , std_ranges___access__End :: operator_call_2_class_std_initializer_list_unsigned_long__ref ( LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut end_122)) ) , LvalueRef ::bind ( r_ ) , ) ) ;
 } }
 static mut _S_store_size_142: libcc2rs::LazyStatic<bool> = libcc2rs::LazyStatic::new(|| unsafe {
     (((true) as std_ranges_subrange_kind) == (std_ranges_subrange_kind_sized)) && (!(true))
@@ -3702,11 +3695,11 @@ impl std_ranges_subrange_const_unsigned_long_ptr__const_unsigned_long_ptr__std_r
 #[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
 pub struct std_ranges_subrange_const_unsigned_long_ptr__const_unsigned_long_ptr__std_ranges_subrange_kind_sized_ { pub __base : std_ranges_view_interface_std_ranges_subrange_const_unsigned_long_ptr__const_unsigned_long_ptr__std_ranges_subrange_kind_sized__ , _M_begin : *const u64 , _M_end : *const u64 , _M_size : std_ranges_subrange_const_unsigned_long_ptr__const_unsigned_long_ptr__std_ranges_subrange_kind_sized___Size_unsigned_long__false_ , }
 impl std_ranges_subrange_const_unsigned_long_ptr__const_unsigned_long_ptr__std_ranges_subrange_kind_sized_ { pub unsafe fn constructor_1(this: *mut Self, ) { (&raw mut (*this).__base).write(<std_ranges_view_interface_std_ranges_subrange_const_unsigned_long_ptr__const_unsigned_long_ptr__std_ranges_subrange_kind_sized__ >::default() ); (&raw mut (*this)._M_begin).write(std::ptr::null() ); (&raw mut (*this)._M_end).write(std::ptr::null() ); std_ranges_subrange_const_unsigned_long_ptr__const_unsigned_long_ptr__std_ranges_subrange_kind_sized___Size_unsigned_long__false_::constructor_1(&raw mut (*this)._M_size, 0_u64 ) ;
-} pub unsafe fn begin_8 ( this: LvalueRef<Const<Self>> , ) -> *const u64 { let this = (this.as_ptr() as *const std_ranges_subrange_const_unsigned_long_ptr__const_unsigned_long_ptr__std_ranges_subrange_kind_sized_ ); return ( * this ) . _M_begin ;
-} pub unsafe fn end ( this: LvalueRef<Const<Self>> , ) -> *const u64 { let this = (this.as_ptr() as *const std_ranges_subrange_const_unsigned_long_ptr__const_unsigned_long_ptr__std_ranges_subrange_kind_sized_ ); return ( * this ) . _M_end ;
+} pub unsafe fn begin_8 ( this: LvalueRef<Const<Self>> , ) -> *const u64 { let this =  this.as_ptr() as *const std_ranges_subrange_const_unsigned_long_ptr__const_unsigned_long_ptr__std_ranges_subrange_kind_sized_  ; return ( * this ) . _M_begin ;
+} pub unsafe fn end ( this: LvalueRef<Const<Self>> , ) -> *const u64 { let this =  this.as_ptr() as *const std_ranges_subrange_const_unsigned_long_ptr__const_unsigned_long_ptr__std_ranges_subrange_kind_sized_  ; return ( * this ) . _M_end ;
 } }
-impl std_ranges_subrange___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_____std_ranges_subrange_kind_sized_ { pub unsafe fn constructor_2_1(this: *mut Self, i_: ParameterObject<RandomAccessIterator<i32> >, s_: ParameterObject<RandomAccessIterator<i32> >, ) { let i_ = (i_.as_ptr() as *mut RandomAccessIterator<i32> ); let s_ = (s_.as_ptr() as *mut RandomAccessIterator<i32> ); (&raw mut (*this).__base).write(<std_ranges_view_interface_std_ranges_subrange___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_____std_ranges_subrange_kind_sized__ >::default() ); Constructor::construct((&raw mut (*this)._M_begin), ((i_ ).bind_rvalue(),)) ;
-Constructor::construct((&raw mut (*this)._M_end), ((s_ ).bind_lvalue_const(),)) ;
+impl std_ranges_subrange___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_____std_ranges_subrange_kind_sized_ { pub unsafe fn constructor_2_1(this: *mut Self, i_: ParameterObject<RandomAccessIterator<i32> >, s_: ParameterObject<RandomAccessIterator<i32> >, ) { let i_ =  i_.as_ptr() as *mut RandomAccessIterator<i32>  ; let s_ =  s_.as_ptr() as *mut RandomAccessIterator<i32>  ; (&raw mut (*this).__base).write(<std_ranges_view_interface_std_ranges_subrange___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_____std_ranges_subrange_kind_sized__ >::default() ); Constructor::construct( &raw mut (*this)._M_begin , ((i_ ).bind_rvalue(),)) ;
+Constructor::construct( &raw mut (*this)._M_end , ((s_ ).bind_lvalue_const(),)) ;
 std_ranges_subrange___gnu_cxx___normal_iterator_int_ptr__std_vector_int_____Size_unsigned_long__false_::constructor_1(&raw mut (*this)._M_size, 0_u64 ) ;
 } }
 static mut _S_store_size_143: libcc2rs::LazyStatic<bool> = libcc2rs::LazyStatic::new(|| unsafe {
@@ -3729,13 +3722,13 @@ impl std_ranges_subrange___gnu_cxx___normal_iterator_int_ptr__std_vector_int____
 #[derive(Clone, VaArg, CppRecord, TriviallyCopyable)]
 pub struct std_ranges_subrange___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_____std_ranges_subrange_kind_sized_ { pub __base : std_ranges_view_interface_std_ranges_subrange___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_____std_ranges_subrange_kind_sized__ , _M_begin : RandomAccessIterator<i32> , _M_end : RandomAccessIterator<i32> , _M_size : std_ranges_subrange___gnu_cxx___normal_iterator_int_ptr__std_vector_int_____Size_unsigned_long__false_ , }
 impl std_ranges_subrange___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_____std_ranges_subrange_kind_sized_ { pub unsafe fn constructor_1(this: *mut Self, ) { (&raw mut (*this).__base).write(<std_ranges_view_interface_std_ranges_subrange___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_____std_ranges_subrange_kind_sized__ >::default() ); (&raw mut (*this)._M_begin).write(RandomAccessIterator::default() ); (&raw mut (*this)._M_end).write(RandomAccessIterator::default() ); std_ranges_subrange___gnu_cxx___normal_iterator_int_ptr__std_vector_int_____Size_unsigned_long__false_::constructor_1(&raw mut (*this)._M_size, 0_u64 ) ;
-} pub unsafe fn begin_8 ( this: LvalueRef<Const<Self>> , __return: *mut RandomAccessIterator<i32> , ) { let this = (this.as_ptr() as *const std_ranges_subrange___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_____std_ranges_subrange_kind_sized_ ); Constructor::construct((__return), ((& ( * this ) . _M_begin ).bind_lvalue_const(),)) ;
+} pub unsafe fn begin_8 ( this: LvalueRef<Const<Self>> , __return: *mut RandomAccessIterator<i32> , ) { let this =  this.as_ptr() as *const std_ranges_subrange___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_____std_ranges_subrange_kind_sized_  ; Constructor::construct( __return , ((& ( * this ) . _M_begin ).bind_lvalue_const(),)) ;
 return ;
 ;
-} pub unsafe fn end ( this: LvalueRef<Const<Self>> , __return: *mut RandomAccessIterator<i32> , ) { let this = (this.as_ptr() as *const std_ranges_subrange___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_____std_ranges_subrange_kind_sized_ ); Constructor::construct((__return), ((& ( * this ) . _M_end ).bind_lvalue_const(),)) ;
+} pub unsafe fn end ( this: LvalueRef<Const<Self>> , __return: *mut RandomAccessIterator<i32> , ) { let this =  this.as_ptr() as *const std_ranges_subrange___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_____std_ranges_subrange_kind_sized_  ; Constructor::construct( __return , ((& ( * this ) . _M_end ).bind_lvalue_const(),)) ;
 return ;
 ;
-} pub unsafe fn size ( this: LvalueRef<Const<Self>> , ) -> u64 { let this = (this.as_ptr() as *const std_ranges_subrange___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_____std_ranges_subrange_kind_sized_ ); { return __to_unsigned_like_120 ( ( ( {let mut __r: isize = 0; Subtraction::subtraction(&raw mut __r, (& ( * this ) . _M_end ).bind_lvalue_const(), (& ( * this ) . _M_begin ).bind_lvalue_const()); __r} ) as i64 ) , ) ;
+} pub unsafe fn size ( this: LvalueRef<Const<Self>> , ) -> u64 { let this =  this.as_ptr() as *const std_ranges_subrange___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_____std_ranges_subrange_kind_sized_  ; { return __to_unsigned_like_120 (   ( {let mut __r: isize = 0; Subtraction::subtraction(&raw mut __r, (& ( * this ) . _M_end ).bind_lvalue_const(), (& ( * this ) . _M_begin ).bind_lvalue_const()); __r} ) as i64   , ) ;
 } panic!("ub: non-void function does not return a value") } }
 pub static mut __is_subrange_144: libcc2rs::LazyStatic<bool> =
     libcc2rs::LazyStatic::new(|| unsafe { true });
@@ -3754,8 +3747,8 @@ impl std_ranges___min_fn {
         mut comp_: std_ranges_less,
         mut proj_: std_identity,
     ) -> u64 {
-        let this = (this.as_ptr() as *const std_ranges___min_fn);
-        let r_ = (r_.as_ptr() as *mut std_ranges_subrange_const_unsigned_long_ptr__const_unsigned_long_ptr__std_ranges_subrange_kind_sized_ );
+        let this = this.as_ptr() as *const std_ranges___min_fn;
+        let r_ =  r_.as_ptr() as *mut std_ranges_subrange_const_unsigned_long_ptr__const_unsigned_long_ptr__std_ranges_subrange_kind_sized_  ;
         let mut first_ : *const u64 = std_ranges___access__Begin :: operator_call_2_class_std_ranges_subrange_const_unsigned_long_ptr__const_unsigned_long_ptr__std_ranges_subrange_kind_sized__ref ( LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut begin_121)) ) , LvalueRef ::bind ( r_ ) , ) ;
         let mut last_ : *const u64 = std_ranges___access__End :: operator_call_2_class_std_ranges_subrange_const_unsigned_long_ptr__const_unsigned_long_ptr__std_ranges_subrange_kind_sized__ref ( LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut end_122)) ) , LvalueRef ::bind ( r_ ) , ) ;
         let mut __do_while = true;
@@ -3763,24 +3756,22 @@ impl std_ranges___min_fn {
             __do_while = false;
             {}
         }
-        let mut result_: u64 = (*first_);
-        'loop_: while ((*first_.prefix_inc()) != (last_)) {
-            let mut tmp_: u64 = (*first_);
-            if ({
-                let _args_1: *mut u64 = ((__invoke_12(
-                    LvalueRef::bind(&mut proj_),
-                    LvalueRef::bind(&mut tmp_),
-                ))
-                .as_ptr() as *mut u64);
+        let mut result_: u64 = *first_;
+        'loop_: while (*first_.prefix_inc()) != (last_) {
+            let mut tmp_: u64 = *first_;
+            if {
+                let _args_1: *mut u64 =
+                    (__invoke_12(LvalueRef::bind(&mut proj_), LvalueRef::bind(&mut tmp_))).as_ptr()
+                        as *mut u64;
                 let _args_2: *mut u64 =
-                    ((__invoke_12(LvalueRef::bind(&mut proj_), LvalueRef::bind(&mut result_)))
-                        .as_ptr() as *mut u64);
+                    (__invoke_12(LvalueRef::bind(&mut proj_), LvalueRef::bind(&mut result_)))
+                        .as_ptr() as *mut u64;
                 __invoke_13(
                     LvalueRef::bind(&mut comp_),
                     LvalueRef::bind(_args_1),
                     LvalueRef::bind(_args_2),
                 )
-            }) {
+            } {
                 result_ = tmp_;
             }
         }
@@ -3792,14 +3783,14 @@ impl std_ranges___min_fn {
         mut comp_: std_ranges_less,
         mut proj_: std_identity,
     ) -> u64 {
-        let r_ = (r_.as_ptr() as *mut CxxInitializerList<u64>);
-        let this = (this.as_ptr() as *const std_ranges___min_fn);
+        let r_ = r_.as_ptr() as *mut CxxInitializerList<u64>;
+        let this = this.as_ptr() as *const std_ranges___min_fn;
         return {
             temporary!(__tmp_2: std_ranges_subrange_const_unsigned_long_ptr__const_unsigned_long_ptr__std_ranges_subrange_kind_sized_ = ZeroInitialization::zero_init());
-            ({
+            {
                 temporary!(__tmp_2, std_ranges_subrange_const_unsigned_long_ptr__const_unsigned_long_ptr__std_ranges_subrange_kind_sized_::constructor_5_2(&raw mut __tmp_2, LvalueRef::bind(r_ )) );
-                std_ranges___min_fn :: operator_call_2_class_std_ranges_subrange_const_unsigned_long_ptr__const_unsigned_long_ptr__std_ranges_subrange_kind_sized__struct_std_identity_struct_std_ranges_less ( LvalueRef::bind(&raw const ( ( * this ) ) ) , RvalueRef ::bind ( & mut __tmp_2 ) , comp_ , proj_ , )
-            })
+                std_ranges___min_fn :: operator_call_2_class_std_ranges_subrange_const_unsigned_long_ptr__const_unsigned_long_ptr__std_ranges_subrange_kind_sized__struct_std_identity_struct_std_ranges_less ( LvalueRef::bind(&raw const (   * this   ) ) , RvalueRef ::bind ( & mut __tmp_2 ) , comp_ , proj_ , )
+            }
         };
     }
 }
@@ -3822,18 +3813,18 @@ impl std_ranges___adjacent_find_fn {
         mut pred_: FnPtr<Generic>,
         mut proj_: std_identity,
     ) {
-        let first_ = (first_.as_ptr() as *mut RandomAccessIterator<i32>);
-        let last_ = (last_.as_ptr() as *mut RandomAccessIterator<i32>);
-        let this = (this.as_ptr() as *const std_ranges___adjacent_find_fn);
+        let first_ = first_.as_ptr() as *mut RandomAccessIterator<i32>;
+        let last_ = last_.as_ptr() as *mut RandomAccessIterator<i32>;
+        let this = this.as_ptr() as *const std_ranges___adjacent_find_fn;
         if Cpp17EqualityComparable::is_equal(
             (first_).bind_lvalue_const(),
             (last_).bind_lvalue_const(),
         ) {
-            Constructor::construct((__return), ((first_).bind_rvalue(),));
+            Constructor::construct(__return, ((first_).bind_rvalue(),));
             return;
         }
-        object!(next_, (RandomAccessIterator<i32>), |next_| {
-            Constructor::construct((next_), ((first_).bind_lvalue_const(),))
+        object!(next_, RandomAccessIterator<i32>, |next_| {
+            Constructor::construct(next_, ((first_).bind_lvalue_const(),))
         });
         'loop_: while NotEqualComparable::is_not_equal(
             (PrefixIncrement::prefix_increment((&mut next_).bind_lvalue()).as_ptr())
@@ -3841,37 +3832,37 @@ impl std_ranges___adjacent_find_fn {
             (last_).bind_lvalue_const(),
         ) {
             'for_body: {
-                if ({
-                    let _args_1: *mut i32 = ((__invoke_26(
+                if {
+                    let _args_1: *mut i32 = (__invoke_26(
                         LvalueRef::bind(&mut proj_),
                         LvalueRef::bind(
                             &mut (*((Indirection::indirection((first_).bind_lvalue_const()))
                                 .as_ptr() as *mut i32)),
                         ),
                     ))
-                    .as_ptr() as *mut i32);
-                    let _args_2: *mut i32 = ((__invoke_26(
+                    .as_ptr() as *mut i32;
+                    let _args_2: *mut i32 = (__invoke_26(
                         LvalueRef::bind(&mut proj_),
                         LvalueRef::bind(
                             &mut (*((Indirection::indirection((&mut next_).bind_lvalue_const()))
                                 .as_ptr() as *mut i32)),
                         ),
                     ))
-                    .as_ptr() as *mut i32);
+                    .as_ptr() as *mut i32;
                     __invoke_27(
                         LvalueRef::bind(&mut pred_),
                         LvalueRef::bind(_args_1),
                         LvalueRef::bind(_args_2),
                     )
-                }) {
-                    Constructor::construct((__return), ((first_).bind_rvalue(),));
+                } {
+                    Constructor::construct(__return, ((first_).bind_rvalue(),));
                     return;
                 }
             }
             CopyAssignable::copy_assign((first_).bind_lvalue(), (&mut next_).bind_lvalue_const())
                 .as_ptr();
         }
-        Constructor::construct((__return), ((&mut next_).bind_rvalue(),));
+        Constructor::construct(__return, ((&mut next_).bind_rvalue(),));
         return;
     }
 }
@@ -3898,8 +3889,8 @@ impl std_ranges___detail___box_std_tuple___ {
         this.write(<Self as Default>::default());
     }
     pub unsafe fn constructor_3(this: *mut Self, t_: RvalueRef<std_tuple__>) {
-        let t_ = (t_.as_ptr() as *mut std_tuple__);
-        (&raw mut (*this)._M_value).write((*t_));
+        let t_ = t_.as_ptr() as *mut std_tuple__;
+        (&raw mut (*this)._M_value).write(*t_);
     }
 }
 impl Default for std_ranges___detail___box_std_tuple___ {
@@ -3924,25 +3915,25 @@ impl std_ranges___detail___box__lambda_at_ranges_views_cxx23_cpp_63_33__ {
         (&raw mut (*this)._M_value).write(FnPtr::<fn(i32, i32) -> bool>::new(
             |mut x: i32, mut y: i32| -> bool {
                 unsafe {
-                    return (((y) % (3)) != (0));
+                    return ((y) % (3)) != (0);
                 }
             },
         ));
     }
     pub unsafe fn constructor_3(this: *mut Self, t_: RvalueRef<FnPtr<fn(i32, i32) -> bool>>) {
-        let t_ = (t_.as_ptr() as *mut FnPtr<fn(i32, i32) -> bool>);
+        let t_ = t_.as_ptr() as *mut FnPtr<fn(i32, i32) -> bool>;
         (&raw mut (*this)._M_value).write((*t_).move_from());
     }
     pub unsafe fn has_value(this: LvalueRef<Const<Self>>) -> bool {
-        let this = (this.as_ptr()
-            as *const std_ranges___detail___box__lambda_at_ranges_views_cxx23_cpp_63_33__);
+        let this = this.as_ptr()
+            as *const std_ranges___detail___box__lambda_at_ranges_views_cxx23_cpp_63_33__;
         return true;
     }
     pub unsafe fn operator_deref_12(
         this: LvalueRef<Self>,
     ) -> LvalueRef<FnPtr<fn(i32, i32) -> bool>> {
-        let this = (this.as_ptr()
-            as *mut std_ranges___detail___box__lambda_at_ranges_views_cxx23_cpp_63_33__);
+        let this = this.as_ptr()
+            as *mut std_ranges___detail___box__lambda_at_ranges_views_cxx23_cpp_63_33__;
         return LvalueRef::bind(&mut (*this)._M_value);
     }
 }
@@ -3959,7 +3950,7 @@ impl std_ranges___detail___box__lambda_at_ranges_views_cxx23_cpp_73_34__ {
         (&raw mut (*this)._M_value).write(FnPtr::<fn(i32, libc::c_char) -> i32>::new(
             |mut x: i32, mut c: libc::c_char| -> i32 {
                 unsafe {
-                    return ((x) + (c as i32));
+                    return (x) + (c as i32);
                 }
             },
         ));
@@ -3968,21 +3959,21 @@ impl std_ranges___detail___box__lambda_at_ranges_views_cxx23_cpp_73_34__ {
         this: *mut Self,
         t_: RvalueRef<FnPtr<fn(i32, libc::c_char) -> i32>>,
     ) {
-        let t_ = (t_.as_ptr() as *mut FnPtr<fn(i32, libc::c_char) -> i32>);
+        let t_ = t_.as_ptr() as *mut FnPtr<fn(i32, libc::c_char) -> i32>;
         (&raw mut (*this)._M_value).write((*t_).move_from());
     }
     pub unsafe fn operator_deref_12(
         this: LvalueRef<Self>,
     ) -> LvalueRef<FnPtr<fn(i32, libc::c_char) -> i32>> {
-        let this = (this.as_ptr()
-            as *mut std_ranges___detail___box__lambda_at_ranges_views_cxx23_cpp_73_34__);
+        let this = this.as_ptr()
+            as *mut std_ranges___detail___box__lambda_at_ranges_views_cxx23_cpp_73_34__;
         return LvalueRef::bind(&mut (*this)._M_value);
     }
     pub unsafe fn operator_deref_13(
         this: LvalueRef<Const<Self>>,
     ) -> LvalueRef<Const<FnPtr<fn(i32, libc::c_char) -> i32>>> {
-        let this = (this.as_ptr()
-            as *const std_ranges___detail___box__lambda_at_ranges_views_cxx23_cpp_73_34__);
+        let this = this.as_ptr()
+            as *const std_ranges___detail___box__lambda_at_ranges_views_cxx23_cpp_73_34__;
         return LvalueRef::bind(&(*this)._M_value);
     }
 }
@@ -3999,11 +3990,11 @@ impl std_ranges___detail___box_int_ {
         this.write(<Self as Default>::default());
     }
     pub unsafe fn constructor_3(this: *mut Self, t_: RvalueRef<i32>) {
-        let t_ = (t_.as_ptr() as *mut i32);
-        (&raw mut (*this)._M_value).write((*t_));
+        let t_ = t_.as_ptr() as *mut i32;
+        (&raw mut (*this)._M_value).write(*t_);
     }
     pub unsafe fn operator_deref_13(this: LvalueRef<Const<Self>>) -> LvalueRef<Const<i32>> {
-        let this = (this.as_ptr() as *const std_ranges___detail___box_int_);
+        let this = this.as_ptr() as *const std_ranges___detail___box_int_;
         return LvalueRef::bind(&(*this)._M_value);
     }
 }
@@ -4025,27 +4016,27 @@ impl std_ranges___detail___box__lambda_at_ranges_views_cxx23_cpp_82_24__ {
         (&raw mut (*this)._M_value).write(FnPtr::<fn(i32, i32) -> i32>::new(
             |mut x: i32, mut y: i32| -> i32 {
                 unsafe {
-                    return ((x) * (y));
+                    return (x) * (y);
                 }
             },
         ));
     }
     pub unsafe fn constructor_3(this: *mut Self, t_: RvalueRef<FnPtr<fn(i32, i32) -> i32>>) {
-        let t_ = (t_.as_ptr() as *mut FnPtr<fn(i32, i32) -> i32>);
+        let t_ = t_.as_ptr() as *mut FnPtr<fn(i32, i32) -> i32>;
         (&raw mut (*this)._M_value).write((*t_).move_from());
     }
     pub unsafe fn operator_deref_12(
         this: LvalueRef<Self>,
     ) -> LvalueRef<FnPtr<fn(i32, i32) -> i32>> {
-        let this = (this.as_ptr()
-            as *mut std_ranges___detail___box__lambda_at_ranges_views_cxx23_cpp_82_24__);
+        let this = this.as_ptr()
+            as *mut std_ranges___detail___box__lambda_at_ranges_views_cxx23_cpp_82_24__;
         return LvalueRef::bind(&mut (*this)._M_value);
     }
     pub unsafe fn operator_deref_13(
         this: LvalueRef<Const<Self>>,
     ) -> LvalueRef<Const<FnPtr<fn(i32, i32) -> i32>>> {
-        let this = (this.as_ptr()
-            as *const std_ranges___detail___box__lambda_at_ranges_views_cxx23_cpp_82_24__);
+        let this = this.as_ptr()
+            as *const std_ranges___detail___box__lambda_at_ranges_views_cxx23_cpp_82_24__;
         return LvalueRef::bind(&(*this)._M_value);
     }
 }
@@ -4063,7 +4054,7 @@ impl std_ranges_single_view_std_tuple___ {
         this.write(<Self as Default>::default());
     }
     pub unsafe fn constructor_3(this: *mut Self, t_: RvalueRef<std_tuple__>) {
-        let t_ = (t_.as_ptr() as *mut std_tuple__);
+        let t_ = t_.as_ptr() as *mut std_tuple__;
         (&raw mut (*this).__base)
             .write(<std_ranges_view_interface_std_ranges_single_view_std_tuple____>::default());
         std_ranges___detail___box_std_tuple___::constructor_3(
@@ -4097,8 +4088,8 @@ impl std_ranges_views__Single {
         this: LvalueRef<Const<Self>>,
         e_: RvalueRef<std_tuple__>,
     ) -> std_ranges_single_view_std_tuple___ {
-        let this = (this.as_ptr() as *const std_ranges_views__Single);
-        let e_ = (e_.as_ptr() as *mut std_tuple__);
+        let this = this.as_ptr() as *const std_ranges_views__Single;
+        let e_ = e_.as_ptr() as *mut std_tuple__;
         return {
             let mut __v: std_ranges_single_view_std_tuple___ = ZeroInitialization::zero_init();
             std_ranges_single_view_std_tuple___::constructor_3(&raw mut __v, RvalueRef::bind(e_));
@@ -4137,9 +4128,9 @@ pub struct std_ranges___detail__Absent___gnu_cxx___normal_iterator_int_ptr__std_
 }
 impl std_ranges_views___adaptor__Partial_std_ranges_views__Chunk__int_ {
     pub unsafe fn constructor_1_1(this: *mut Self, mut _a0: i32, arg_: RvalueRef<i32>) {
-        let arg_ = (arg_.as_ptr() as *mut i32);
+        let arg_ = arg_.as_ptr() as *mut i32;
         (&raw mut (*this).__base).write(<std_ranges_views___adaptor__RangeAdaptorClosure_std_ranges_views___adaptor__Partial_std_ranges_views__Chunk__int__ >::default() );
-        (&raw mut (*this)._M_arg).write((*arg_));
+        (&raw mut (*this)._M_arg).write(*arg_);
     }
 }
 #[repr(C)]
@@ -4153,24 +4144,24 @@ impl std_ranges_views___adaptor__Partial_std_ranges_views__Chunk__int_ {
         this: LvalueRef<Const<Self>>,
         r_: LvalueRef<CxxVector<i32>>,
     ) -> std_ranges_chunk_view_std_ranges_ref_view_std_vector_int__std_allocator_int____ {
-        let this = (this.as_ptr()
-            as *const std_ranges_views___adaptor__Partial_std_ranges_views__Chunk__int_);
-        let r_ = (r_.as_ptr() as *mut CxxVector<i32>);
+        let this = this.as_ptr()
+            as *const std_ranges_views___adaptor__Partial_std_ranges_views__Chunk__int_;
+        let r_ = r_.as_ptr() as *mut CxxVector<i32>;
         return {
             temporary!(__tmp_3: std_ranges_views__Chunk = ZeroInitialization::zero_init());
             std_ranges_views__Chunk::operator_call_1_class_std_vector_int__ref_long(
                 LvalueRef::bind(&(*(temporary!(__tmp_3 = <std_ranges_views__Chunk>::default())))),
                 LvalueRef::bind(r_),
-                ((*this)._M_arg as i64),
+                (*this)._M_arg as i64,
             )
         };
     }
 }
 impl std_ranges_views___adaptor__Partial_std_ranges_views__Slide__int_ {
     pub unsafe fn constructor_1_1(this: *mut Self, mut _a0: i32, arg_: RvalueRef<i32>) {
-        let arg_ = (arg_.as_ptr() as *mut i32);
+        let arg_ = arg_.as_ptr() as *mut i32;
         (&raw mut (*this).__base).write(<std_ranges_views___adaptor__RangeAdaptorClosure_std_ranges_views___adaptor__Partial_std_ranges_views__Slide__int__ >::default() );
-        (&raw mut (*this)._M_arg).write((*arg_));
+        (&raw mut (*this)._M_arg).write(*arg_);
     }
 }
 #[repr(C)]
@@ -4184,24 +4175,24 @@ impl std_ranges_views___adaptor__Partial_std_ranges_views__Slide__int_ {
         this: LvalueRef<Const<Self>>,
         r_: LvalueRef<CxxVector<i32>>,
     ) -> std_ranges_slide_view_std_ranges_ref_view_std_vector_int__std_allocator_int____ {
-        let this = (this.as_ptr()
-            as *const std_ranges_views___adaptor__Partial_std_ranges_views__Slide__int_);
-        let r_ = (r_.as_ptr() as *mut CxxVector<i32>);
+        let this = this.as_ptr()
+            as *const std_ranges_views___adaptor__Partial_std_ranges_views__Slide__int_;
+        let r_ = r_.as_ptr() as *mut CxxVector<i32>;
         return {
             temporary!(__tmp_4: std_ranges_views__Slide = ZeroInitialization::zero_init());
             std_ranges_views__Slide::operator_call_1_class_std_vector_int__ref_long(
                 LvalueRef::bind(&(*(temporary!(__tmp_4 = <std_ranges_views__Slide>::default())))),
                 LvalueRef::bind(r_),
-                ((*this)._M_arg as i64),
+                (*this)._M_arg as i64,
             )
         };
     }
 }
 impl std_ranges_views___adaptor__Partial_std_ranges_views__Stride__int_ {
     pub unsafe fn constructor_1_1(this: *mut Self, mut _a0: i32, arg_: RvalueRef<i32>) {
-        let arg_ = (arg_.as_ptr() as *mut i32);
+        let arg_ = arg_.as_ptr() as *mut i32;
         (&raw mut (*this).__base).write(<std_ranges_views___adaptor__RangeAdaptorClosure_std_ranges_views___adaptor__Partial_std_ranges_views__Stride__int__ >::default() );
-        (&raw mut (*this)._M_arg).write((*arg_));
+        (&raw mut (*this)._M_arg).write(*arg_);
     }
 }
 #[repr(C)]
@@ -4215,38 +4206,38 @@ impl std_ranges_views___adaptor__Partial_std_ranges_views__Stride__int_ {
         this: LvalueRef<Const<Self>>,
         r_: LvalueRef<CxxVector<i32>>,
     ) -> std_ranges_stride_view_std_ranges_ref_view_std_vector_int__std_allocator_int____ {
-        let this = (this.as_ptr()
-            as *const std_ranges_views___adaptor__Partial_std_ranges_views__Stride__int_);
-        let r_ = (r_.as_ptr() as *mut CxxVector<i32>);
+        let this = this.as_ptr()
+            as *const std_ranges_views___adaptor__Partial_std_ranges_views__Stride__int_;
+        let r_ = r_.as_ptr() as *mut CxxVector<i32>;
         return {
             temporary!(__tmp_5: std_ranges_views__Stride = ZeroInitialization::zero_init());
             std_ranges_views__Stride::operator_call_1_class_std_vector_int__ref_long(
                 LvalueRef::bind(&(*(temporary!(__tmp_5 = <std_ranges_views__Stride>::default())))),
                 LvalueRef::bind(r_),
-                ((*this)._M_arg as i64),
+                (*this)._M_arg as i64,
             )
         };
     }
 }
-impl std_ranges_views___adaptor__Partial_std_ranges_views__ChunkBy___lambda_at_ranges_views_cxx23_cpp_63_33__ { pub unsafe fn constructor_1_1(this: *mut Self, mut _a0: i32 , arg_: RvalueRef<FnPtr<fn(i32 ,i32 ,) -> bool > >, ) { let arg_ = (arg_.as_ptr() as *mut FnPtr<fn(i32 ,i32 ,) -> bool > ); (&raw mut (*this).__base).write(<std_ranges_views___adaptor__RangeAdaptorClosure_std_ranges_views___adaptor__Partial_std_ranges_views__ChunkBy___lambda_at_ranges_views_cxx23_cpp_63_33___ >::default() ); (&raw mut (*this)._M_arg).write(( * arg_ ) .move_from() ); } }
+impl std_ranges_views___adaptor__Partial_std_ranges_views__ChunkBy___lambda_at_ranges_views_cxx23_cpp_63_33__ { pub unsafe fn constructor_1_1(this: *mut Self, mut _a0: i32 , arg_: RvalueRef<FnPtr<fn(i32 ,i32 ,) -> bool > >, ) { let arg_ =  arg_.as_ptr() as *mut FnPtr<fn(i32 ,i32 ,) -> bool >  ; (&raw mut (*this).__base).write(<std_ranges_views___adaptor__RangeAdaptorClosure_std_ranges_views___adaptor__Partial_std_ranges_views__ChunkBy___lambda_at_ranges_views_cxx23_cpp_63_33___ >::default() ); (&raw mut (*this)._M_arg).write(( * arg_ ) .move_from() ); } }
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
 #[derive(Clone, VaArg, CppRecord, TriviallyCopyable)]
 pub struct std_ranges_views___adaptor__Partial_std_ranges_views__ChunkBy___lambda_at_ranges_views_cxx23_cpp_63_33__ { pub __base : std_ranges_views___adaptor__RangeAdaptorClosure_std_ranges_views___adaptor__Partial_std_ranges_views__ChunkBy___lambda_at_ranges_views_cxx23_cpp_63_33___ , pub _M_arg : FnPtr<fn(i32 ,i32 ,) -> bool > , }
-impl std_ranges_views___adaptor__Partial_std_ranges_views__ChunkBy___lambda_at_ranges_views_cxx23_cpp_63_33__ { pub unsafe fn operator_call_2_class_std_vector_int__ref ( this: LvalueRef<Const<Self>> , __return: *mut std_ranges_chunk_by_view_std_ranges_ref_view_std_vector_int__std_allocator_int______lambda_at_ranges_views_cxx23_cpp_63_33__ , r_: LvalueRef<CxxVector<i32> >, ) { let this = (this.as_ptr() as *const std_ranges_views___adaptor__Partial_std_ranges_views__ChunkBy___lambda_at_ranges_views_cxx23_cpp_63_33__ ); let r_ = (r_.as_ptr() as *mut CxxVector<i32> ); { temporary!(__tmp_6: std_ranges_views__ChunkBy = ZeroInitialization::zero_init());std_ranges_views__ChunkBy :: operator_call_1_class_std_vector_int__ref_const_class__lambda_at_ranges_views_cxx23_cpp_63_33__ref ( LvalueRef::bind(& ( * (temporary!(__tmp_6 = <std_ranges_views__ChunkBy >::default() ) ) ) ) , __return , LvalueRef ::bind ( r_ ) , LvalueRef ::bind ( & ( * this ) . _M_arg ) , ) } ;
+impl std_ranges_views___adaptor__Partial_std_ranges_views__ChunkBy___lambda_at_ranges_views_cxx23_cpp_63_33__ { pub unsafe fn operator_call_2_class_std_vector_int__ref ( this: LvalueRef<Const<Self>> , __return: *mut std_ranges_chunk_by_view_std_ranges_ref_view_std_vector_int__std_allocator_int______lambda_at_ranges_views_cxx23_cpp_63_33__ , r_: LvalueRef<CxxVector<i32> >, ) { let this =  this.as_ptr() as *const std_ranges_views___adaptor__Partial_std_ranges_views__ChunkBy___lambda_at_ranges_views_cxx23_cpp_63_33__  ; let r_ =  r_.as_ptr() as *mut CxxVector<i32>  ; { temporary!(__tmp_6: std_ranges_views__ChunkBy = ZeroInitialization::zero_init());std_ranges_views__ChunkBy :: operator_call_1_class_std_vector_int__ref_const_class__lambda_at_ranges_views_cxx23_cpp_63_33__ref ( LvalueRef::bind(& ( * (temporary!(__tmp_6 = <std_ranges_views__ChunkBy >::default() ) ) ) ) , __return , LvalueRef ::bind ( r_ ) , LvalueRef ::bind ( & ( * this ) . _M_arg ) , ) } ;
 return ;
 ;
 } }
-impl std_ranges_views___adaptor__Partial_std_ranges_views__AdjacentTransform_2____lambda_at_ranges_views_cxx23_cpp_82_24__ { pub unsafe fn constructor_1_1(this: *mut Self, mut _a0: i32 , arg_: RvalueRef<FnPtr<fn(i32 ,i32 ,) -> i32 > >, ) { let arg_ = (arg_.as_ptr() as *mut FnPtr<fn(i32 ,i32 ,) -> i32 > ); (&raw mut (*this).__base).write(<std_ranges_views___adaptor__RangeAdaptorClosure_std_ranges_views___adaptor__Partial_std_ranges_views__AdjacentTransform_2____lambda_at_ranges_views_cxx23_cpp_82_24___ >::default() ); (&raw mut (*this)._M_arg).write(( * arg_ ) .move_from() ); } }
+impl std_ranges_views___adaptor__Partial_std_ranges_views__AdjacentTransform_2____lambda_at_ranges_views_cxx23_cpp_82_24__ { pub unsafe fn constructor_1_1(this: *mut Self, mut _a0: i32 , arg_: RvalueRef<FnPtr<fn(i32 ,i32 ,) -> i32 > >, ) { let arg_ =  arg_.as_ptr() as *mut FnPtr<fn(i32 ,i32 ,) -> i32 >  ; (&raw mut (*this).__base).write(<std_ranges_views___adaptor__RangeAdaptorClosure_std_ranges_views___adaptor__Partial_std_ranges_views__AdjacentTransform_2____lambda_at_ranges_views_cxx23_cpp_82_24___ >::default() ); (&raw mut (*this)._M_arg).write(( * arg_ ) .move_from() ); } }
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
 #[derive(Clone, VaArg, CppRecord, TriviallyCopyable)]
 pub struct std_ranges_views___adaptor__Partial_std_ranges_views__AdjacentTransform_2____lambda_at_ranges_views_cxx23_cpp_82_24__ { pub __base : std_ranges_views___adaptor__RangeAdaptorClosure_std_ranges_views___adaptor__Partial_std_ranges_views__AdjacentTransform_2____lambda_at_ranges_views_cxx23_cpp_82_24___ , pub _M_arg : FnPtr<fn(i32 ,i32 ,) -> i32 > , }
-impl std_ranges_views___adaptor__Partial_std_ranges_views__AdjacentTransform_2____lambda_at_ranges_views_cxx23_cpp_82_24__ { pub unsafe fn operator_call_2_class_std_vector_int__ref ( this: LvalueRef<Const<Self>> , r_: LvalueRef<CxxVector<i32> >, ) -> std_ranges_adjacent_transform_view_std_ranges_ref_view_std_vector_int__std_allocator_int______lambda_at_ranges_views_cxx23_cpp_82_24___2_ { let this = (this.as_ptr() as *const std_ranges_views___adaptor__Partial_std_ranges_views__AdjacentTransform_2____lambda_at_ranges_views_cxx23_cpp_82_24__ ); let r_ = (r_.as_ptr() as *mut CxxVector<i32> ); return { temporary!(__tmp_7: std_ranges_views__AdjacentTransform_2_ = ZeroInitialization::zero_init());std_ranges_views__AdjacentTransform_2_ :: operator_call_1_class_std_vector_int__ref_const_class__lambda_at_ranges_views_cxx23_cpp_82_24__ref ( LvalueRef::bind(& ( * (temporary!(__tmp_7 = <std_ranges_views__AdjacentTransform_2_ >::default() ) ) ) ) , LvalueRef ::bind ( r_ ) , LvalueRef ::bind ( & ( * this ) . _M_arg ) , ) } ;
+impl std_ranges_views___adaptor__Partial_std_ranges_views__AdjacentTransform_2____lambda_at_ranges_views_cxx23_cpp_82_24__ { pub unsafe fn operator_call_2_class_std_vector_int__ref ( this: LvalueRef<Const<Self>> , r_: LvalueRef<CxxVector<i32> >, ) -> std_ranges_adjacent_transform_view_std_ranges_ref_view_std_vector_int__std_allocator_int______lambda_at_ranges_views_cxx23_cpp_82_24___2_ { let this =  this.as_ptr() as *const std_ranges_views___adaptor__Partial_std_ranges_views__AdjacentTransform_2____lambda_at_ranges_views_cxx23_cpp_82_24__  ; let r_ =  r_.as_ptr() as *mut CxxVector<i32>  ; return { temporary!(__tmp_7: std_ranges_views__AdjacentTransform_2_ = ZeroInitialization::zero_init());std_ranges_views__AdjacentTransform_2_ :: operator_call_1_class_std_vector_int__ref_const_class__lambda_at_ranges_views_cxx23_cpp_82_24__ref ( LvalueRef::bind(& ( * (temporary!(__tmp_7 = <std_ranges_views__AdjacentTransform_2_ >::default() ) ) ) ) , LvalueRef ::bind ( r_ ) , LvalueRef ::bind ( & ( * this ) . _M_arg ) , ) } ;
 } }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -4337,26 +4328,26 @@ pub unsafe fn operator_bitor_154(
     r_: LvalueRef<CxxVector<i32>>,
     self__: RvalueRef<std_ranges_views___adaptor__Partial_std_ranges_views__Chunk__int_>,
 ) -> std_ranges_chunk_view_std_ranges_ref_view_std_vector_int__std_allocator_int____ {
-    let r_ = (r_.as_ptr() as *mut CxxVector<i32>);
+    let r_ = r_.as_ptr() as *mut CxxVector<i32>;
     let self__ =
-        (self__.as_ptr() as *mut std_ranges_views___adaptor__Partial_std_ranges_views__Chunk__int_);
+        self__.as_ptr() as *mut std_ranges_views___adaptor__Partial_std_ranges_views__Chunk__int_;
     return std_ranges_views___adaptor__Partial_std_ranges_views__Chunk__int_ :: operator_call_2_class_std_vector_int__ref ( LvalueRef::bind(&raw const ( * self__ ) ) , LvalueRef ::bind ( r_ ) , ) ;
 }
 pub unsafe fn operator_bitor_155(
     r_: LvalueRef<CxxVector<i32>>,
     self__: RvalueRef<std_ranges_views___adaptor__Partial_std_ranges_views__Slide__int_>,
 ) -> std_ranges_slide_view_std_ranges_ref_view_std_vector_int__std_allocator_int____ {
-    let r_ = (r_.as_ptr() as *mut CxxVector<i32>);
+    let r_ = r_.as_ptr() as *mut CxxVector<i32>;
     let self__ =
-        (self__.as_ptr() as *mut std_ranges_views___adaptor__Partial_std_ranges_views__Slide__int_);
+        self__.as_ptr() as *mut std_ranges_views___adaptor__Partial_std_ranges_views__Slide__int_;
     return std_ranges_views___adaptor__Partial_std_ranges_views__Slide__int_ :: operator_call_2_class_std_vector_int__ref ( LvalueRef::bind(&raw const ( * self__ ) ) , LvalueRef ::bind ( r_ ) , ) ;
 }
 pub unsafe fn operator_bitor_156(
     r_: LvalueRef<CxxVector<i32>>,
     self__: LvalueRef<Const<std_ranges_views__Adjacent_2_>>,
 ) -> std_ranges_adjacent_view_std_ranges_ref_view_std_vector_int__std_allocator_int_____2_ {
-    let r_ = (r_.as_ptr() as *mut CxxVector<i32>);
-    let self__ = (self__.as_ptr() as *const std_ranges_views__Adjacent_2_);
+    let r_ = r_.as_ptr() as *mut CxxVector<i32>;
+    let self__ = self__.as_ptr() as *const std_ranges_views__Adjacent_2_;
     return std_ranges_views__Adjacent_2_::operator_call_1_class_std_vector_int__ref(
         LvalueRef::bind(&raw const (*self__)),
         LvalueRef::bind(r_),
@@ -4366,9 +4357,9 @@ pub unsafe fn operator_bitor_157(
     r_: LvalueRef<CxxVector<i32>>,
     self__: RvalueRef<std_ranges_views___adaptor__Partial_std_ranges_views__Stride__int_>,
 ) -> std_ranges_stride_view_std_ranges_ref_view_std_vector_int__std_allocator_int____ {
-    let r_ = (r_.as_ptr() as *mut CxxVector<i32>);
-    let self__ = (self__.as_ptr()
-        as *mut std_ranges_views___adaptor__Partial_std_ranges_views__Stride__int_);
+    let r_ = r_.as_ptr() as *mut CxxVector<i32>;
+    let self__ =
+        self__.as_ptr() as *mut std_ranges_views___adaptor__Partial_std_ranges_views__Stride__int_;
     return std_ranges_views___adaptor__Partial_std_ranges_views__Stride__int_ :: operator_call_2_class_std_vector_int__ref ( LvalueRef::bind(&raw const ( * self__ ) ) , LvalueRef ::bind ( r_ ) , ) ;
 }
 pub unsafe fn operator_bitor_158(
@@ -4376,21 +4367,21 @@ pub unsafe fn operator_bitor_158(
     r_: LvalueRef<CxxVector<i32>>,
     self__: RvalueRef<std_ranges_views___adaptor__Partial_std_ranges_views__ChunkBy___lambda_at_ranges_views_cxx23_cpp_63_33__ >,
 ) {
-    let r_ = (r_.as_ptr() as *mut CxxVector<i32>);
-    let self__ = (self__.as_ptr() as *mut std_ranges_views___adaptor__Partial_std_ranges_views__ChunkBy___lambda_at_ranges_views_cxx23_cpp_63_33__ );
+    let r_ = r_.as_ptr() as *mut CxxVector<i32>;
+    let self__ =  self__.as_ptr() as *mut std_ranges_views___adaptor__Partial_std_ranges_views__ChunkBy___lambda_at_ranges_views_cxx23_cpp_63_33__  ;
     std_ranges_views___adaptor__Partial_std_ranges_views__ChunkBy___lambda_at_ranges_views_cxx23_cpp_63_33__ :: operator_call_2_class_std_vector_int__ref ( LvalueRef::bind(&raw const ( * self__ ) ) , __return , LvalueRef ::bind ( r_ ) , ) ;
     return;
 }pub unsafe fn operator_bitor_159 ( r_: LvalueRef<CxxVector<i32> >, self__: RvalueRef<std_ranges_views___adaptor__Partial_std_ranges_views__AdjacentTransform_2____lambda_at_ranges_views_cxx23_cpp_82_24__ >, ) -> std_ranges_adjacent_transform_view_std_ranges_ref_view_std_vector_int__std_allocator_int______lambda_at_ranges_views_cxx23_cpp_82_24___2_{
-    let r_ = (r_.as_ptr() as *mut CxxVector<i32>);
-    let self__ = (self__.as_ptr() as *mut std_ranges_views___adaptor__Partial_std_ranges_views__AdjacentTransform_2____lambda_at_ranges_views_cxx23_cpp_82_24__ );
+    let r_ = r_.as_ptr() as *mut CxxVector<i32>;
+    let self__ =  self__.as_ptr() as *mut std_ranges_views___adaptor__Partial_std_ranges_views__AdjacentTransform_2____lambda_at_ranges_views_cxx23_cpp_82_24__  ;
     return std_ranges_views___adaptor__Partial_std_ranges_views__AdjacentTransform_2____lambda_at_ranges_views_cxx23_cpp_82_24__ :: operator_call_2_class_std_vector_int__ref ( LvalueRef::bind(&raw const ( * self__ ) ) , LvalueRef ::bind ( r_ ) , ) ;
 }
 pub unsafe fn operator_bitor_160(
     r_: LvalueRef<CxxVector<i32>>,
     self__: LvalueRef<Const<std_ranges_views__AsRvalue>>,
 ) -> std_ranges_as_rvalue_view_std_ranges_ref_view_std_vector_int__std_allocator_int____ {
-    let r_ = (r_.as_ptr() as *mut CxxVector<i32>);
-    let self__ = (self__.as_ptr() as *const std_ranges_views__AsRvalue);
+    let r_ = r_.as_ptr() as *mut CxxVector<i32>;
+    let self__ = self__.as_ptr() as *const std_ranges_views__AsRvalue;
     return std_ranges_views__AsRvalue::operator_call_1_class_std_vector_int__ref(
         LvalueRef::bind(&raw const (*self__)),
         LvalueRef::bind(r_),
@@ -4400,8 +4391,8 @@ pub unsafe fn operator_bitor_161(
     r_: LvalueRef<CxxVector<i32>>,
     self__: LvalueRef<Const<std_ranges_views__AsConst>>,
 ) -> std_ranges_ref_view_const_std_vector_int__std_allocator_int___ {
-    let r_ = (r_.as_ptr() as *mut CxxVector<i32>);
-    let self__ = (self__.as_ptr() as *const std_ranges_views__AsConst);
+    let r_ = r_.as_ptr() as *mut CxxVector<i32>;
+    let self__ = self__.as_ptr() as *const std_ranges_views__AsConst;
     return std_ranges_views__AsConst::operator_call_1_class_std_vector_int__ref(
         LvalueRef::bind(&raw const (*self__)),
         LvalueRef::bind(r_),
@@ -4425,8 +4416,8 @@ pub struct std_ranges_views___adaptor__RangeAdaptor_std_ranges_views__AdjacentTr
 }
 impl std_ranges_views___adaptor__RangeAdaptor_std_ranges_views__AdjacentTransform_2__ {
     pub unsafe fn operator_call_1_class__lambda_at_ranges_views_cxx23_cpp_82_24_ ( this: LvalueRef<Const<Self>> , args_: RvalueRef<FnPtr<fn(i32 ,i32 ,) -> i32 > >, ) -> std_ranges_views___adaptor__Partial_std_ranges_views__AdjacentTransform_2____lambda_at_ranges_views_cxx23_cpp_82_24__{
-        let this = (this.as_ptr() as *const std_ranges_views___adaptor__RangeAdaptor_std_ranges_views__AdjacentTransform_2__ );
-        let args_ = (args_.as_ptr() as *mut FnPtr<fn(i32, i32) -> i32>);
+        let this =  this.as_ptr() as *const std_ranges_views___adaptor__RangeAdaptor_std_ranges_views__AdjacentTransform_2__  ;
+        let args_ = args_.as_ptr() as *mut FnPtr<fn(i32, i32) -> i32>;
         return {
             let mut __v: std_ranges_views___adaptor__Partial_std_ranges_views__AdjacentTransform_2____lambda_at_ranges_views_cxx23_cpp_82_24__  = ZeroInitialization::zero_init();
             std_ranges_views___adaptor__Partial_std_ranges_views__AdjacentTransform_2____lambda_at_ranges_views_cxx23_cpp_82_24__::constructor_1_1(&raw mut __v, 0 , RvalueRef::bind(args_ )) ;
@@ -4447,9 +4438,9 @@ impl std_ranges_views___adaptor__RangeAdaptor_std_ranges_views__Chunk_ {
         this: LvalueRef<Const<Self>>,
         args_: RvalueRef<i32>,
     ) -> std_ranges_views___adaptor__Partial_std_ranges_views__Chunk__int_ {
-        let this = (this.as_ptr()
-            as *const std_ranges_views___adaptor__RangeAdaptor_std_ranges_views__Chunk_);
-        let args_ = (args_.as_ptr() as *mut i32);
+        let this = this.as_ptr()
+            as *const std_ranges_views___adaptor__RangeAdaptor_std_ranges_views__Chunk_;
+        let args_ = args_.as_ptr() as *mut i32;
         return {
             let mut __v: std_ranges_views___adaptor__Partial_std_ranges_views__Chunk__int_ =
                 ZeroInitialization::zero_init();
@@ -4475,9 +4466,9 @@ impl std_ranges_views___adaptor__RangeAdaptor_std_ranges_views__Slide_ {
         this: LvalueRef<Const<Self>>,
         args_: RvalueRef<i32>,
     ) -> std_ranges_views___adaptor__Partial_std_ranges_views__Slide__int_ {
-        let this = (this.as_ptr()
-            as *const std_ranges_views___adaptor__RangeAdaptor_std_ranges_views__Slide_);
-        let args_ = (args_.as_ptr() as *mut i32);
+        let this = this.as_ptr()
+            as *const std_ranges_views___adaptor__RangeAdaptor_std_ranges_views__Slide_;
+        let args_ = args_.as_ptr() as *mut i32;
         return {
             let mut __v: std_ranges_views___adaptor__Partial_std_ranges_views__Slide__int_ =
                 ZeroInitialization::zero_init();
@@ -4500,9 +4491,9 @@ pub struct std_ranges_views___adaptor__RangeAdaptor_std_ranges_views__ChunkBy_ {
 }
 impl std_ranges_views___adaptor__RangeAdaptor_std_ranges_views__ChunkBy_ {
     pub unsafe fn operator_call_1_class__lambda_at_ranges_views_cxx23_cpp_63_33_ ( this: LvalueRef<Const<Self>> , args_: RvalueRef<FnPtr<fn(i32 ,i32 ,) -> bool > >, ) -> std_ranges_views___adaptor__Partial_std_ranges_views__ChunkBy___lambda_at_ranges_views_cxx23_cpp_63_33__{
-        let this = (this.as_ptr()
-            as *const std_ranges_views___adaptor__RangeAdaptor_std_ranges_views__ChunkBy_);
-        let args_ = (args_.as_ptr() as *mut FnPtr<fn(i32, i32) -> bool>);
+        let this = this.as_ptr()
+            as *const std_ranges_views___adaptor__RangeAdaptor_std_ranges_views__ChunkBy_;
+        let args_ = args_.as_ptr() as *mut FnPtr<fn(i32, i32) -> bool>;
         return {
             let mut __v: std_ranges_views___adaptor__Partial_std_ranges_views__ChunkBy___lambda_at_ranges_views_cxx23_cpp_63_33__  = ZeroInitialization::zero_init();
             std_ranges_views___adaptor__Partial_std_ranges_views__ChunkBy___lambda_at_ranges_views_cxx23_cpp_63_33__::constructor_1_1(&raw mut __v, 0 , RvalueRef::bind(args_ )) ;
@@ -4523,9 +4514,9 @@ impl std_ranges_views___adaptor__RangeAdaptor_std_ranges_views__Stride_ {
         this: LvalueRef<Const<Self>>,
         args_: RvalueRef<i32>,
     ) -> std_ranges_views___adaptor__Partial_std_ranges_views__Stride__int_ {
-        let this = (this.as_ptr()
-            as *const std_ranges_views___adaptor__RangeAdaptor_std_ranges_views__Stride_);
-        let args_ = (args_.as_ptr() as *mut i32);
+        let this = this.as_ptr()
+            as *const std_ranges_views___adaptor__RangeAdaptor_std_ranges_views__Stride_;
+        let args_ = args_.as_ptr() as *mut i32;
         return {
             let mut __v: std_ranges_views___adaptor__Partial_std_ranges_views__Stride__int_ =
                 ZeroInitialization::zero_init();
@@ -4545,9 +4536,9 @@ impl std_ranges_views___adaptor__Partial_std_ranges_views__ChunkBy___lambda_at_r
 impl std_ranges_views___adaptor__Partial_std_ranges_views__AdjacentTransform_2____lambda_at_ranges_views_cxx23_cpp_82_24__ { }
 impl std_ranges_ref_view_std_vector_int__std_allocator_int___ {
     pub unsafe fn constructor_1_1(this: *mut Self, t_: LvalueRef<CxxVector<i32>>) {
-        let t_ = (t_.as_ptr() as *mut CxxVector<i32>);
+        let t_ = t_.as_ptr() as *mut CxxVector<i32>;
         (&raw mut (*this).__base).write(<std_ranges_view_interface_std_ranges_ref_view_std_vector_int__std_allocator_int____ >::default() );
-        (&raw mut (*this)._M_r).write((t_));
+        (&raw mut (*this)._M_r).write(t_);
     }
 }
 #[repr(C)]
@@ -4561,8 +4552,7 @@ pub struct std_ranges_ref_view_std_vector_int__std_allocator_int___ {
 }
 impl std_ranges_ref_view_std_vector_int__std_allocator_int___ {
     pub unsafe fn begin(this: LvalueRef<Const<Self>>, __return: *mut RandomAccessIterator<i32>) {
-        let this =
-            (this.as_ptr() as *const std_ranges_ref_view_std_vector_int__std_allocator_int___);
+        let this = this.as_ptr() as *const std_ranges_ref_view_std_vector_int__std_allocator_int___;
         std_ranges___access__Begin::operator_call_2_class_std_vector_int__ref(
             LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut begin_121))),
             __return,
@@ -4571,8 +4561,7 @@ impl std_ranges_ref_view_std_vector_int__std_allocator_int___ {
         return;
     }
     pub unsafe fn end(this: LvalueRef<Const<Self>>, __return: *mut RandomAccessIterator<i32>) {
-        let this =
-            (this.as_ptr() as *const std_ranges_ref_view_std_vector_int__std_allocator_int___);
+        let this = this.as_ptr() as *const std_ranges_ref_view_std_vector_int__std_allocator_int___;
         std_ranges___access__End::operator_call_2_class_std_vector_int__ref(
             LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut end_122))),
             __return,
@@ -4581,8 +4570,7 @@ impl std_ranges_ref_view_std_vector_int__std_allocator_int___ {
         return;
     }
     pub unsafe fn size(this: LvalueRef<Const<Self>>) -> usize {
-        let this =
-            (this.as_ptr() as *const std_ranges_ref_view_std_vector_int__std_allocator_int___);
+        let this = this.as_ptr() as *const std_ranges_ref_view_std_vector_int__std_allocator_int___;
         return std_ranges___access__Size::operator_call_2_class_std_vector_int__ref(
             LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut size_123))),
             LvalueRef::bind(&mut (*(*this)._M_r)),
@@ -4591,9 +4579,9 @@ impl std_ranges_ref_view_std_vector_int__std_allocator_int___ {
 }
 impl std_ranges_ref_view_std_vector_char__std_allocator_char___ {
     pub unsafe fn constructor_1_1(this: *mut Self, t_: LvalueRef<CxxVector<libc::c_char>>) {
-        let t_ = (t_.as_ptr() as *mut CxxVector<libc::c_char>);
+        let t_ = t_.as_ptr() as *mut CxxVector<libc::c_char>;
         (&raw mut (*this).__base).write(<std_ranges_view_interface_std_ranges_ref_view_std_vector_char__std_allocator_char____ >::default() );
-        (&raw mut (*this)._M_r).write((t_));
+        (&raw mut (*this)._M_r).write(t_);
     }
 }
 #[repr(C)]
@@ -4612,7 +4600,7 @@ impl std_ranges_ref_view_std_vector_char__std_allocator_char___ {
         __return: *mut RandomAccessIterator<libc::c_char>,
     ) {
         let this =
-            (this.as_ptr() as *const std_ranges_ref_view_std_vector_char__std_allocator_char___);
+            this.as_ptr() as *const std_ranges_ref_view_std_vector_char__std_allocator_char___;
         std_ranges___access__Begin::operator_call_2_class_std_vector_char__ref(
             LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut begin_121))),
             __return,
@@ -4625,7 +4613,7 @@ impl std_ranges_ref_view_std_vector_char__std_allocator_char___ {
         __return: *mut RandomAccessIterator<libc::c_char>,
     ) {
         let this =
-            (this.as_ptr() as *const std_ranges_ref_view_std_vector_char__std_allocator_char___);
+            this.as_ptr() as *const std_ranges_ref_view_std_vector_char__std_allocator_char___;
         std_ranges___access__End::operator_call_2_class_std_vector_char__ref(
             LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut end_122))),
             __return,
@@ -4635,7 +4623,7 @@ impl std_ranges_ref_view_std_vector_char__std_allocator_char___ {
     }
     pub unsafe fn empty(this: LvalueRef<Const<Self>>) -> bool {
         let this =
-            (this.as_ptr() as *const std_ranges_ref_view_std_vector_char__std_allocator_char___);
+            this.as_ptr() as *const std_ranges_ref_view_std_vector_char__std_allocator_char___;
         return std_ranges___access__Empty::operator_call_2_class_std_vector_char__ref(
             LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut empty_124))),
             LvalueRef::bind(&mut (*(*this)._M_r)),
@@ -4643,7 +4631,7 @@ impl std_ranges_ref_view_std_vector_char__std_allocator_char___ {
     }
     pub unsafe fn size(this: LvalueRef<Const<Self>>) -> usize {
         let this =
-            (this.as_ptr() as *const std_ranges_ref_view_std_vector_char__std_allocator_char___);
+            this.as_ptr() as *const std_ranges_ref_view_std_vector_char__std_allocator_char___;
         return std_ranges___access__Size::operator_call_2_class_std_vector_char__ref(
             LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut size_123))),
             LvalueRef::bind(&mut (*(*this)._M_r)),
@@ -4652,9 +4640,9 @@ impl std_ranges_ref_view_std_vector_char__std_allocator_char___ {
 }
 impl std_ranges_ref_view_const_std_vector_int__std_allocator_int___ {
     pub unsafe fn constructor_1_1(this: *mut Self, t_: LvalueRef<Const<CxxVector<i32>>>) {
-        let t_ = (t_.as_ptr() as *const CxxVector<i32>);
+        let t_ = t_.as_ptr() as *const CxxVector<i32>;
         (&raw mut (*this).__base).write(<std_ranges_view_interface_std_ranges_ref_view_const_std_vector_int__std_allocator_int____ >::default() );
-        (&raw mut (*this)._M_r).write((t_));
+        (&raw mut (*this)._M_r).write(t_);
     }
 }
 #[repr(C)]
@@ -4669,8 +4657,8 @@ pub struct std_ranges_ref_view_const_std_vector_int__std_allocator_int___ {
 }
 impl std_ranges_ref_view_const_std_vector_int__std_allocator_int___ {
     pub unsafe fn begin(this: LvalueRef<Const<Self>>, __return: *mut RandomAccessIterator<i32>) {
-        let this = (this.as_ptr()
-            as *const std_ranges_ref_view_const_std_vector_int__std_allocator_int___);
+        let this =
+            this.as_ptr() as *const std_ranges_ref_view_const_std_vector_int__std_allocator_int___;
         std_ranges___access__Begin::operator_call_2_const_class_std_vector_int__ref(
             LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut begin_121))),
             __return,
@@ -4679,8 +4667,8 @@ impl std_ranges_ref_view_const_std_vector_int__std_allocator_int___ {
         return;
     }
     pub unsafe fn end(this: LvalueRef<Const<Self>>, __return: *mut RandomAccessIterator<i32>) {
-        let this = (this.as_ptr()
-            as *const std_ranges_ref_view_const_std_vector_int__std_allocator_int___);
+        let this =
+            this.as_ptr() as *const std_ranges_ref_view_const_std_vector_int__std_allocator_int___;
         std_ranges___access__End::operator_call_2_const_class_std_vector_int__ref(
             LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut end_122))),
             __return,
@@ -4727,8 +4715,8 @@ impl std_ranges_views__All {
         this: LvalueRef<Const<Self>>,
         r_: LvalueRef<CxxVector<i32>>,
     ) -> std_ranges_ref_view_std_vector_int__std_allocator_int___ {
-        let this = (this.as_ptr() as *const std_ranges_views__All);
-        let r_ = (r_.as_ptr() as *mut CxxVector<i32>);
+        let this = this.as_ptr() as *const std_ranges_views__All;
+        let r_ = r_.as_ptr() as *mut CxxVector<i32>;
         {
             {
                 return {
@@ -4748,8 +4736,8 @@ impl std_ranges_views__All {
         this: LvalueRef<Const<Self>>,
         r_: LvalueRef<CxxVector<libc::c_char>>,
     ) -> std_ranges_ref_view_std_vector_char__std_allocator_char___ {
-        let this = (this.as_ptr() as *const std_ranges_views__All);
-        let r_ = (r_.as_ptr() as *mut CxxVector<libc::c_char>);
+        let this = this.as_ptr() as *const std_ranges_views__All;
+        let r_ = r_.as_ptr() as *mut CxxVector<libc::c_char>;
         {
             {
                 return {
@@ -4765,8 +4753,8 @@ impl std_ranges_views__All {
         }
         panic!("ub: non-void function does not return a value")
     }    pub unsafe fn operator_call_2_class_std_ranges_subrange_class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int_____ ( this: LvalueRef<Const<Self>> , r_: RvalueRef<std_ranges_subrange___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_____std_ranges_subrange_kind_sized_ >, ) -> std_ranges_subrange___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_____std_ranges_subrange_kind_sized_{
-        let this = (this.as_ptr() as *const std_ranges_views__All);
-        let r_ = (r_.as_ptr() as *mut std_ranges_subrange___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_____std_ranges_subrange_kind_sized_ );
+        let this = this.as_ptr() as *const std_ranges_views__All;
+        let r_ =  r_.as_ptr() as *mut std_ranges_subrange___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_____std_ranges_subrange_kind_sized_  ;
         {
             return (*r_).clone();
         }
@@ -4793,21 +4781,21 @@ impl std_ranges___detail__CachedPosition_std_ranges_ref_view_std_vector_int__std
         this: *mut Self,
         other_: RvalueRef<std_ranges___detail__CachedPosition_std_ranges_ref_view_std_vector_int__std_allocator_int____ >,
     ) {
-        let other_ = (other_.as_ptr() as *mut std_ranges___detail__CachedPosition_std_ranges_ref_view_std_vector_int__std_allocator_int____ );
-        (&raw mut (*this)._M_offset).write((-1_i32 as i64));
-        assign!((*this) = RvalueRef((*other_)));
+        let other_ =  other_.as_ptr() as *mut std_ranges___detail__CachedPosition_std_ranges_ref_view_std_vector_int__std_allocator_int____  ;
+        (&raw mut (*this)._M_offset).write(-1_i32 as i64);
+        assign!((*this) = RvalueRef(*other_));
     }
     pub unsafe fn _M_has_value(this: LvalueRef<Const<Self>>) -> bool {
-        let this = (this.as_ptr() as *const std_ranges___detail__CachedPosition_std_ranges_ref_view_std_vector_int__std_allocator_int____ );
-        return (((*this)._M_offset) >= (0_i64));
+        let this =  this.as_ptr() as *const std_ranges___detail__CachedPosition_std_ranges_ref_view_std_vector_int__std_allocator_int____  ;
+        return ((*this)._M_offset) >= (0_i64);
     }
     pub unsafe fn _M_get(
         this: LvalueRef<Const<Self>>,
         __return: *mut RandomAccessIterator<i32>,
         r_: LvalueRef<std_ranges_ref_view_std_vector_int__std_allocator_int___>,
     ) {
-        let this = (this.as_ptr() as *const std_ranges___detail__CachedPosition_std_ranges_ref_view_std_vector_int__std_allocator_int____ );
-        let r_ = (r_.as_ptr() as *mut std_ranges_ref_view_std_vector_int__std_allocator_int___);
+        let this =  this.as_ptr() as *const std_ranges___detail__CachedPosition_std_ranges_ref_view_std_vector_int__std_allocator_int____  ;
+        let r_ = r_.as_ptr() as *mut std_ranges_ref_view_std_vector_int__std_allocator_int___;
         let mut __do_while = true;
         'loop_: while __do_while || (false) {
             __do_while = false;
@@ -4815,7 +4803,7 @@ impl std_ranges___detail__CachedPosition_std_ranges_ref_view_std_vector_int__std
         }
         {
             temporary!(__tmp_8: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
-            Addition::addition((__return), (temporary!(__tmp_8, std_ranges___access__Begin :: operator_call_2_class_std_ranges_ref_view_class_std_vector_int____ref ( LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut begin_121)) ) , &raw mut __tmp_8 , LvalueRef ::bind ( r_ ) , ) )).bind_lvalue_const(), (&(( ( * this ) . _M_offset as isize ) )).bind_lvalue_const())
+            Addition::addition( __return , (temporary!(__tmp_8, std_ranges___access__Begin :: operator_call_2_class_std_ranges_ref_view_class_std_vector_int____ref ( LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut begin_121)) ) , &raw mut __tmp_8 , LvalueRef ::bind ( r_ ) , ) )).bind_lvalue_const(), (&(  ( * this ) . _M_offset as isize   )).bind_lvalue_const())
         };
         return;
     }
@@ -4824,9 +4812,9 @@ impl std_ranges___detail__CachedPosition_std_ranges_ref_view_std_vector_int__std
         r_: LvalueRef<std_ranges_ref_view_std_vector_int__std_allocator_int___>,
         it_: LvalueRef<Const<RandomAccessIterator<i32>>>,
     ) {
-        let this = (this.as_ptr() as *mut std_ranges___detail__CachedPosition_std_ranges_ref_view_std_vector_int__std_allocator_int____ );
-        let r_ = (r_.as_ptr() as *mut std_ranges_ref_view_std_vector_int__std_allocator_int___);
-        let it_ = (it_.as_ptr() as *const RandomAccessIterator<i32>);
+        let this =  this.as_ptr() as *mut std_ranges___detail__CachedPosition_std_ranges_ref_view_std_vector_int__std_allocator_int____  ;
+        let r_ = r_.as_ptr() as *mut std_ranges_ref_view_std_vector_int__std_allocator_int___;
+        let it_ = it_.as_ptr() as *const RandomAccessIterator<i32>;
         let mut __do_while = true;
         'loop_: while __do_while || (false) {
             __do_while = false;
@@ -4834,12 +4822,12 @@ impl std_ranges___detail__CachedPosition_std_ranges_ref_view_std_vector_int__std
         }
         {
             temporary!(__tmp_10: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
-            ( * this ) . _M_offset = ( ( match ((temporary!(__tmp_10, std_ranges___access__Begin :: operator_call_2_class_std_ranges_ref_view_class_std_vector_int____ref ( LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut begin_121)) ) , &raw mut __tmp_10 , LvalueRef ::bind ( r_ ) , ) ) as *const RandomAccessIterator<i32> ),) { (tmp_9_,) => { {let mut __r: isize = 0; Subtraction::subtraction(&raw mut __r, (it_ ).bind_lvalue_const(), (tmp_9_ ).bind_lvalue_const()); __r} } } ) as i64 )
+            ( * this ) . _M_offset =   ( match ( temporary!(__tmp_10, std_ranges___access__Begin :: operator_call_2_class_std_ranges_ref_view_class_std_vector_int____ref ( LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut begin_121)) ) , &raw mut __tmp_10 , LvalueRef ::bind ( r_ ) , ) ) as *const RandomAccessIterator<i32>  ,) { (tmp_9_,) => { {let mut __r: isize = 0; Subtraction::subtraction(&raw mut __r, (it_ ).bind_lvalue_const(), (tmp_9_ ).bind_lvalue_const()); __r} } } ) as i64
         };
     }
 }
-impl MoveAssignable for std_ranges___detail__CachedPosition_std_ranges_ref_view_std_vector_int__std_allocator_int____ { unsafe fn move_assign ( this: LvalueRef<Self> , other_: RvalueRef<std_ranges___detail__CachedPosition_std_ranges_ref_view_std_vector_int__std_allocator_int____ >, ) -> LvalueRef<std_ranges___detail__CachedPosition_std_ranges_ref_view_std_vector_int__std_allocator_int____ > { let this = (this.as_ptr() as *mut std_ranges___detail__CachedPosition_std_ranges_ref_view_std_vector_int__std_allocator_int____ ); let other_ = (other_.as_ptr() as *mut std_ranges___detail__CachedPosition_std_ranges_ref_view_std_vector_int__std_allocator_int____ ); ( * this ) . _M_offset = ( * other_ ) . _M_offset ;
-( * other_ ) . _M_offset = ( - 1_i32 as i64 ) ;
+impl MoveAssignable for std_ranges___detail__CachedPosition_std_ranges_ref_view_std_vector_int__std_allocator_int____ { unsafe fn move_assign ( this: LvalueRef<Self> , other_: RvalueRef<std_ranges___detail__CachedPosition_std_ranges_ref_view_std_vector_int__std_allocator_int____ >, ) -> LvalueRef<std_ranges___detail__CachedPosition_std_ranges_ref_view_std_vector_int__std_allocator_int____ > { let this =  this.as_ptr() as *mut std_ranges___detail__CachedPosition_std_ranges_ref_view_std_vector_int__std_allocator_int____  ; let other_ =  other_.as_ptr() as *mut std_ranges___detail__CachedPosition_std_ranges_ref_view_std_vector_int__std_allocator_int____  ; ( * this ) . _M_offset = ( * other_ ) . _M_offset ;
+( * other_ ) . _M_offset =   - 1_i32 as i64   ;
 return LvalueRef ::bind ( & mut ( * this ) ) ;
 } }
 impl Default for std_ranges___detail__CachedPosition_std_ranges_ref_view_std_vector_int__std_allocator_int____ { fn default() -> Self { unsafe { std_ranges___detail__CachedPosition_std_ranges_ref_view_std_vector_int__std_allocator_int____ { _M_offset : ( - 1_i32 as i64 ) , } } } }
@@ -4862,26 +4850,22 @@ pub struct std_ranges_views__Take {
 }
 impl std_ranges_views__Take {
     pub unsafe fn operator_call_1_class_std_ranges_subrange_class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int______long ( this: LvalueRef<Const<Self>> , r_: RvalueRef<std_ranges_subrange___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_____std_ranges_subrange_kind_sized_ >, mut n_ : i64 , ) -> std_ranges_subrange___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_____std_ranges_subrange_kind_sized_{
-        let this = (this.as_ptr() as *const std_ranges_views__Take);
-        let r_ = (r_.as_ptr() as *mut std_ranges_subrange___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_____std_ranges_subrange_kind_sized_ );
+        let this = this.as_ptr() as *const std_ranges_views__Take;
+        let r_ =  r_.as_ptr() as *mut std_ranges_subrange___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_____std_ranges_subrange_kind_sized_  ;
         {
             {
                 {
                     temporary!(__tmp_12: i64 = ZeroInitialization::zero_init());
-                    n_ = ( * match ((temporary!(__tmp_12 = std_ranges___distance_fn :: operator_call_3_class_std_ranges_subrange_class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int______ref ( LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut distance_134)) ) , LvalueRef ::bind ( r_ ) , ) ) as *const i64 ),) { (tmp_11_,) => { {let __a: *const _ = (tmp_11_ ); let __b: *const _ = (& mut n_ ); if LessThanComparable::is_less(__b.bind_lvalue_const(), __a.bind_lvalue_const()) { __b } else { __a }} } } )
+                    n_ =   * match ( temporary!(__tmp_12 = std_ranges___distance_fn :: operator_call_3_class_std_ranges_subrange_class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int______ref ( LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut distance_134)) ) , LvalueRef ::bind ( r_ ) , ) ) as *const i64  ,) { (tmp_11_,) => { {let __a: *const _ =  tmp_11_  ; let __b: *const _ =  & mut n_  ; if LessThanComparable::is_less(__b.bind_lvalue_const(), __a.bind_lvalue_const()) { __b } else { __a }} } }
                 };
-                object!(begin_, (RandomAccessIterator<i32>), |begin_| {
+                object!(begin_, RandomAccessIterator<i32>, |begin_| {
                     std_ranges___access__Begin :: operator_call_2_class_std_ranges_subrange_class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int______ref ( LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut begin_121)) ) , begin_ , LvalueRef ::bind ( r_ ) , )
                 });
-                object!(
+                object!(end_, RandomAccessIterator<i32>, |end_| Addition::addition(
                     end_,
-                    (RandomAccessIterator<i32>),
-                    |end_| Addition::addition(
-                        (end_),
-                        (&mut begin_).bind_lvalue_const(),
-                        (&(n_ as isize)).bind_lvalue_const()
-                    )
-                );
+                    (&mut begin_).bind_lvalue_const(),
+                    (&(n_ as isize)).bind_lvalue_const()
+                ));
                 {
                     {
                         {
@@ -4890,7 +4874,7 @@ impl std_ranges_views__Take {
                                 temporary!(__tmp_14: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
                                 return {
                                     let mut __v: std_ranges_subrange___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_____std_ranges_subrange_kind_sized_  = ZeroInitialization::zero_init();
-                                    std_ranges_subrange___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_____std_ranges_subrange_kind_sized_::constructor_2_1(&raw mut __v, ParameterObject::bind(temporary!(__tmp_13, Constructor::construct((&raw mut __tmp_13), ((& mut begin_ ).bind_lvalue_const(),)) )) , ParameterObject::bind(temporary!(__tmp_14, Constructor::construct((&raw mut __tmp_14), ((& mut end_ ).bind_lvalue_const(),)) )) ) ;
+                                    std_ranges_subrange___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_____std_ranges_subrange_kind_sized_::constructor_2_1(&raw mut __v, ParameterObject::bind(temporary!(__tmp_13, Constructor::construct( &raw mut __tmp_13 , ((& mut begin_ ).bind_lvalue_const(),)) )) , ParameterObject::bind(temporary!(__tmp_14, Constructor::construct( &raw mut __tmp_14 , ((& mut end_ ).bind_lvalue_const(),)) )) ) ;
                                     __v
                                 };
                             };
@@ -4918,15 +4902,15 @@ impl std_ranges_views__Counted {
         i_: ParameterObject<RandomAccessIterator<i32>>,
         mut n_: i64,
     ) -> std_span_int__18446744073709551615_ {
-        let i_ = (i_.as_ptr() as *mut RandomAccessIterator<i32>);
-        let this = (this.as_ptr() as *const std_ranges_views__Counted);
+        let i_ = i_.as_ptr() as *mut RandomAccessIterator<i32>;
+        let this = this.as_ptr() as *const std_ranges_views__Counted;
         {
             return {
                 let mut __v: std_span_int__18446744073709551615_ = ZeroInitialization::zero_init();
                 std_span_int__18446744073709551615_::constructor_2_1(
                     &raw mut __v,
                     __normal_iterator_std___to_address_170(LvalueRef::bind(i_)),
-                    (n_ as usize),
+                    n_ as usize,
                 );
                 __v
             };
@@ -4941,28 +4925,28 @@ pub static mut elements_172: libcc2rs::LazyStatic<std_ranges_views__Elements_0_>
 pub static mut elements_173: libcc2rs::LazyStatic<std_ranges_views__Elements_1_> =
     libcc2rs::LazyStatic::new(|| unsafe { <std_ranges_views__Elements_1_>::default() });
 pub unsafe fn __tuple_transform_174 ( f_: LvalueRef<Const<std_ranges___access__Begin >>, tuple_: LvalueRef<Const<std_tuple_std_ranges_ref_view_std_vector_int__std_allocator_int_____std_ranges_ref_view_std_vector_char__std_allocator_char____ >>, ) -> std_tuple___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____{
-    let f_ = (f_.as_ptr() as *const std_ranges___access__Begin);
-    let tuple_ = (tuple_.as_ptr() as *const std_tuple_std_ranges_ref_view_std_vector_int__std_allocator_int_____std_ranges_ref_view_std_vector_char__std_allocator_char____ );
+    let f_ = f_.as_ptr() as *const std_ranges___access__Begin;
+    let tuple_ =  tuple_.as_ptr() as *const std_tuple_std_ranges_ref_view_std_vector_int__std_allocator_int_____std_ranges_ref_view_std_vector_char__std_allocator_char____  ;
     return {
         temporary!(__tmp_15: FnPtr<Generic> = ZeroInitialization::zero_init());
-        ({
+        {
             temporary!(__tmp_15 = lambda! ( Generic , { let f_ : *const std_ranges___access__Begin = f_ ;
-} , | elts__0: LvalueRef<Const<std_ranges_ref_view_std_vector_int__std_allocator_int___ >>, elts__1: LvalueRef<Const<std_ranges_ref_view_std_vector_char__std_allocator_char___ >>, | -> std_tuple___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____ { let elts__0 = (elts__0.as_ptr() as *const std_ranges_ref_view_std_vector_int__std_allocator_int___ ); let elts__1 = (elts__1.as_ptr() as *const std_ranges_ref_view_std_vector_char__std_allocator_char___ ); return { temporary!(__tmp_16: RandomAccessIterator<i32> = ZeroInitialization::zero_init());temporary!(__tmp_17: RandomAccessIterator<libc::c_char> = ZeroInitialization::zero_init());{ let mut __v: std_tuple___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____  = ZeroInitialization::zero_init(); std_tuple___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____::constructor_3_2(&raw mut __v, RvalueRef::bind(temporary!(__tmp_16, __invoke_3 ( &raw mut __tmp_16 , LvalueRef ::bind ( f_ ) , LvalueRef ::bind ( elts__0 ) , ) ) ), RvalueRef::bind(temporary!(__tmp_17, __invoke_4 ( &raw mut __tmp_17 , LvalueRef ::bind ( f_ ) , LvalueRef ::bind ( elts__1 ) , ) ) )) ;
+} , | elts__0: LvalueRef<Const<std_ranges_ref_view_std_vector_int__std_allocator_int___ >>, elts__1: LvalueRef<Const<std_ranges_ref_view_std_vector_char__std_allocator_char___ >>, | -> std_tuple___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____ { let elts__0 =  elts__0.as_ptr() as *const std_ranges_ref_view_std_vector_int__std_allocator_int___  ; let elts__1 =  elts__1.as_ptr() as *const std_ranges_ref_view_std_vector_char__std_allocator_char___  ; return { temporary!(__tmp_16: RandomAccessIterator<i32> = ZeroInitialization::zero_init());temporary!(__tmp_17: RandomAccessIterator<libc::c_char> = ZeroInitialization::zero_init());{ let mut __v: std_tuple___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____  = ZeroInitialization::zero_init(); std_tuple___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____::constructor_3_2(&raw mut __v, RvalueRef::bind(temporary!(__tmp_16, __invoke_3 ( &raw mut __tmp_16 , LvalueRef ::bind ( f_ ) , LvalueRef ::bind ( elts__0 ) , ) ) ), RvalueRef::bind(temporary!(__tmp_17, __invoke_4 ( &raw mut __tmp_17 , LvalueRef ::bind ( f_ ) , LvalueRef ::bind ( elts__1 ) , ) ) )) ;
 __v } } ;
 } ) );
             apply_87(RvalueRef::bind(&mut __tmp_15), LvalueRef::bind(tuple_))
-        })
+        }
     };
 }
 pub unsafe fn __tuple_transform_175(
     f_: LvalueRef<FnPtr<Generic>>,
     tuple_: LvalueRef<Const<std_tuple___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____ >>,
 ) -> std_tuple_int_ref__char_ref_ {
-    let f_ = (f_.as_ptr() as *mut FnPtr<Generic>);
-    let tuple_ = (tuple_.as_ptr() as *const std_tuple___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____ );
+    let f_ = f_.as_ptr() as *mut FnPtr<Generic>;
+    let tuple_ =  tuple_.as_ptr() as *const std_tuple___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____  ;
     return {
         temporary!(__tmp_18: FnPtr<Generic> = ZeroInitialization::zero_init());
-        ({
+        {
             temporary!(
                 __tmp_18 = lambda!(
                     Generic,
@@ -4972,22 +4956,21 @@ pub unsafe fn __tuple_transform_175(
                     |elts__0: LvalueRef<Const<RandomAccessIterator<i32>>>,
                      elts__1: LvalueRef<Const<RandomAccessIterator<libc::c_char>>>|
                      -> std_tuple_int_ref__char_ref_ {
-                        let elts__0 = (elts__0.as_ptr() as *const RandomAccessIterator<i32>);
-                        let elts__1 =
-                            (elts__1.as_ptr() as *const RandomAccessIterator<libc::c_char>);
+                        let elts__0 = elts__0.as_ptr() as *const RandomAccessIterator<i32>;
+                        let elts__1 = elts__1.as_ptr() as *const RandomAccessIterator<libc::c_char>;
                         return {
                             let mut __v: std_tuple_int_ref__char_ref_ =
                                 ZeroInitialization::zero_init();
                             std_tuple_int_ref__char_ref_::constructor_2_1(
                                 &raw mut __v,
                                 LvalueRef::bind(
-                                    ((__invoke_6(LvalueRef::bind(f_), LvalueRef::bind(elts__0)))
-                                        .as_ptr() as *mut i32),
+                                    (__invoke_6(LvalueRef::bind(f_), LvalueRef::bind(elts__0)))
+                                        .as_ptr() as *mut i32,
                                 ),
                                 LvalueRef::bind(
-                                    ((__invoke_7(LvalueRef::bind(f_), LvalueRef::bind(elts__1)))
+                                    (__invoke_7(LvalueRef::bind(f_), LvalueRef::bind(elts__1)))
                                         .as_ptr()
-                                        as *mut libc::c_char),
+                                        as *mut libc::c_char,
                                 ),
                             );
                             __v
@@ -4996,18 +4979,18 @@ pub unsafe fn __tuple_transform_175(
                 )
             );
             apply_88(RvalueRef::bind(&mut __tmp_18), LvalueRef::bind(tuple_))
-        })
+        }
     };
 }
 pub unsafe fn __tuple_transform_176(
     f_: LvalueRef<Const<std_ranges___access__Size>>,
     tuple_: LvalueRef<Const<std_tuple_std_ranges_ref_view_std_vector_int__std_allocator_int_____std_ranges_ref_view_std_vector_char__std_allocator_char____ >>,
 ) -> std_tuple_unsigned_long__unsigned_long_ {
-    let f_ = (f_.as_ptr() as *const std_ranges___access__Size);
-    let tuple_ = (tuple_.as_ptr() as *const std_tuple_std_ranges_ref_view_std_vector_int__std_allocator_int_____std_ranges_ref_view_std_vector_char__std_allocator_char____ );
+    let f_ = f_.as_ptr() as *const std_ranges___access__Size;
+    let tuple_ =  tuple_.as_ptr() as *const std_tuple_std_ranges_ref_view_std_vector_int__std_allocator_int_____std_ranges_ref_view_std_vector_char__std_allocator_char____  ;
     return {
         temporary!(__tmp_19: FnPtr<Generic> = ZeroInitialization::zero_init());
-        ({
+        {
             temporary!(
                 __tmp_19 = lambda!(
                     Generic,
@@ -5021,10 +5004,10 @@ pub unsafe fn __tuple_transform_176(
                         Const<std_ranges_ref_view_std_vector_char__std_allocator_char___>,
                     >|
                      -> std_tuple_unsigned_long__unsigned_long_ {
-                        let elts__0 = (elts__0.as_ptr()
-                            as *const std_ranges_ref_view_std_vector_int__std_allocator_int___);
-                        let elts__1 = (elts__1.as_ptr()
-                            as *const std_ranges_ref_view_std_vector_char__std_allocator_char___);
+                        let elts__0 = elts__0.as_ptr()
+                            as *const std_ranges_ref_view_std_vector_int__std_allocator_int___;
+                        let elts__1 = elts__1.as_ptr()
+                            as *const std_ranges_ref_view_std_vector_char__std_allocator_char___;
                         return {
                             temporary!(__tmp_20: u64 = ZeroInitialization::zero_init());
                             temporary!(__tmp_21: u64 = ZeroInitialization::zero_init());
@@ -5053,18 +5036,18 @@ pub unsafe fn __tuple_transform_176(
                 )
             );
             apply_89(RvalueRef::bind(&mut __tmp_19), LvalueRef::bind(tuple_))
-        })
+        }
     };
 }
 pub unsafe fn __tuple_transform_177(
     f_: LvalueRef<FnPtr<Generic>>,
     tuple_: LvalueRef<Const<[RandomAccessIterator<i32>; 2]>>,
 ) -> std_tuple_int_ref__int_ref_ {
-    let f_ = (f_.as_ptr() as *mut FnPtr<Generic>);
-    let tuple_ = (tuple_.as_ptr() as *const [RandomAccessIterator<i32>; 2]);
+    let f_ = f_.as_ptr() as *mut FnPtr<Generic>;
+    let tuple_ = tuple_.as_ptr() as *const [RandomAccessIterator<i32>; 2];
     return {
         temporary!(__tmp_22: FnPtr<Generic> = ZeroInitialization::zero_init());
-        ({
+        {
             temporary!(
                 __tmp_22 = lambda!(
                     Generic,
@@ -5074,20 +5057,20 @@ pub unsafe fn __tuple_transform_177(
                     |elts__0: LvalueRef<Const<RandomAccessIterator<i32>>>,
                      elts__1: LvalueRef<Const<RandomAccessIterator<i32>>>|
                      -> std_tuple_int_ref__int_ref_ {
-                        let elts__0 = (elts__0.as_ptr() as *const RandomAccessIterator<i32>);
-                        let elts__1 = (elts__1.as_ptr() as *const RandomAccessIterator<i32>);
+                        let elts__0 = elts__0.as_ptr() as *const RandomAccessIterator<i32>;
+                        let elts__1 = elts__1.as_ptr() as *const RandomAccessIterator<i32>;
                         return {
                             let mut __v: std_tuple_int_ref__int_ref_ =
                                 ZeroInitialization::zero_init();
                             std_tuple_int_ref__int_ref_::constructor_2_1(
                                 &raw mut __v,
                                 LvalueRef::bind(
-                                    ((__invoke_21(LvalueRef::bind(f_), LvalueRef::bind(elts__0)))
-                                        .as_ptr() as *mut i32),
+                                    (__invoke_21(LvalueRef::bind(f_), LvalueRef::bind(elts__0)))
+                                        .as_ptr() as *mut i32,
                                 ),
                                 LvalueRef::bind(
-                                    ((__invoke_21(LvalueRef::bind(f_), LvalueRef::bind(elts__1)))
-                                        .as_ptr() as *mut i32),
+                                    (__invoke_21(LvalueRef::bind(f_), LvalueRef::bind(elts__1)))
+                                        .as_ptr() as *mut i32,
                                 ),
                             );
                             __v
@@ -5096,18 +5079,18 @@ pub unsafe fn __tuple_transform_177(
                 )
             );
             apply_93(RvalueRef::bind(&mut __tmp_22), LvalueRef::bind(tuple_))
-        })
+        }
     };
 }
 pub unsafe fn __tuple_transform_178(
     f_: LvalueRef<FnPtr<Generic>>,
     tuple_: LvalueRef<Const<std_tuple___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____ >>,
 ) -> std_tuple_int_ref__char_ref_ {
-    let f_ = (f_.as_ptr() as *mut FnPtr<Generic>);
-    let tuple_ = (tuple_.as_ptr() as *const std_tuple___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____ );
+    let f_ = f_.as_ptr() as *mut FnPtr<Generic>;
+    let tuple_ =  tuple_.as_ptr() as *const std_tuple___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____  ;
     return {
         temporary!(__tmp_23: FnPtr<Generic> = ZeroInitialization::zero_init());
-        ({
+        {
             temporary!(
                 __tmp_23 = lambda!(
                     Generic,
@@ -5117,22 +5100,21 @@ pub unsafe fn __tuple_transform_178(
                     |elts__0: LvalueRef<Const<RandomAccessIterator<i32>>>,
                      elts__1: LvalueRef<Const<RandomAccessIterator<libc::c_char>>>|
                      -> std_tuple_int_ref__char_ref_ {
-                        let elts__0 = (elts__0.as_ptr() as *const RandomAccessIterator<i32>);
-                        let elts__1 =
-                            (elts__1.as_ptr() as *const RandomAccessIterator<libc::c_char>);
+                        let elts__0 = elts__0.as_ptr() as *const RandomAccessIterator<i32>;
+                        let elts__1 = elts__1.as_ptr() as *const RandomAccessIterator<libc::c_char>;
                         return {
                             let mut __v: std_tuple_int_ref__char_ref_ =
                                 ZeroInitialization::zero_init();
                             std_tuple_int_ref__char_ref_::constructor_2_1(
                                 &raw mut __v,
                                 LvalueRef::bind(
-                                    ((__invoke_23(LvalueRef::bind(f_), LvalueRef::bind(elts__0)))
-                                        .as_ptr() as *mut i32),
+                                    (__invoke_23(LvalueRef::bind(f_), LvalueRef::bind(elts__0)))
+                                        .as_ptr() as *mut i32,
                                 ),
                                 LvalueRef::bind(
-                                    ((__invoke_24(LvalueRef::bind(f_), LvalueRef::bind(elts__1)))
+                                    (__invoke_24(LvalueRef::bind(f_), LvalueRef::bind(elts__1)))
                                         .as_ptr()
-                                        as *mut libc::c_char),
+                                        as *mut libc::c_char,
                                 ),
                             );
                             __v
@@ -5141,18 +5123,18 @@ pub unsafe fn __tuple_transform_178(
                 )
             );
             apply_94(RvalueRef::bind(&mut __tmp_23), LvalueRef::bind(tuple_))
-        })
+        }
     };
 }
 pub unsafe fn __tuple_transform_179(
     f_: LvalueRef<Const<std_ranges___imove__IterMove>>,
     tuple_: LvalueRef<Const<std_tuple___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____ >>,
 ) -> std_tuple_int_refref__char_refref_ {
-    let f_ = (f_.as_ptr() as *const std_ranges___imove__IterMove);
-    let tuple_ = (tuple_.as_ptr() as *const std_tuple___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____ );
+    let f_ = f_.as_ptr() as *const std_ranges___imove__IterMove;
+    let tuple_ =  tuple_.as_ptr() as *const std_tuple___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____  ;
     return {
         temporary!(__tmp_24: FnPtr<Generic> = ZeroInitialization::zero_init());
-        ({
+        {
             temporary!(
                 __tmp_24 = lambda!(
                     Generic,
@@ -5162,22 +5144,21 @@ pub unsafe fn __tuple_transform_179(
                     |elts__0: LvalueRef<Const<RandomAccessIterator<i32>>>,
                      elts__1: LvalueRef<Const<RandomAccessIterator<libc::c_char>>>|
                      -> std_tuple_int_refref__char_refref_ {
-                        let elts__0 = (elts__0.as_ptr() as *const RandomAccessIterator<i32>);
-                        let elts__1 =
-                            (elts__1.as_ptr() as *const RandomAccessIterator<libc::c_char>);
+                        let elts__0 = elts__0.as_ptr() as *const RandomAccessIterator<i32>;
+                        let elts__1 = elts__1.as_ptr() as *const RandomAccessIterator<libc::c_char>;
                         return {
                             let mut __v: std_tuple_int_refref__char_refref_ =
                                 ZeroInitialization::zero_init();
                             std_tuple_int_refref__char_refref_::constructor_3_1(
                                 &raw mut __v,
                                 RvalueRef::bind(
-                                    ((__invoke_28(LvalueRef::bind(f_), LvalueRef::bind(elts__0)))
-                                        .as_ptr() as *mut i32),
+                                    (__invoke_28(LvalueRef::bind(f_), LvalueRef::bind(elts__0)))
+                                        .as_ptr() as *mut i32,
                                 ),
                                 RvalueRef::bind(
-                                    ((__invoke_29(LvalueRef::bind(f_), LvalueRef::bind(elts__1)))
+                                    (__invoke_29(LvalueRef::bind(f_), LvalueRef::bind(elts__1)))
                                         .as_ptr()
-                                        as *mut libc::c_char),
+                                        as *mut libc::c_char,
                                 ),
                             );
                             __v
@@ -5186,18 +5167,18 @@ pub unsafe fn __tuple_transform_179(
                 )
             );
             apply_95(RvalueRef::bind(&mut __tmp_24), LvalueRef::bind(tuple_))
-        })
+        }
     };
 }
 pub unsafe fn __tuple_transform_180(
     f_: LvalueRef<FnPtr<Generic>>,
     tuple_: LvalueRef<Const<std_tuple___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____ >>,
 ) -> std_tuple_int_ref__char_ref_ {
-    let f_ = (f_.as_ptr() as *mut FnPtr<Generic>);
-    let tuple_ = (tuple_.as_ptr() as *const std_tuple___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____ );
+    let f_ = f_.as_ptr() as *mut FnPtr<Generic>;
+    let tuple_ =  tuple_.as_ptr() as *const std_tuple___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____  ;
     return {
         temporary!(__tmp_25: FnPtr<Generic> = ZeroInitialization::zero_init());
-        ({
+        {
             temporary!(
                 __tmp_25 = lambda!(
                     Generic,
@@ -5207,22 +5188,21 @@ pub unsafe fn __tuple_transform_180(
                     |elts__0: LvalueRef<Const<RandomAccessIterator<i32>>>,
                      elts__1: LvalueRef<Const<RandomAccessIterator<libc::c_char>>>|
                      -> std_tuple_int_ref__char_ref_ {
-                        let elts__0 = (elts__0.as_ptr() as *const RandomAccessIterator<i32>);
-                        let elts__1 =
-                            (elts__1.as_ptr() as *const RandomAccessIterator<libc::c_char>);
+                        let elts__0 = elts__0.as_ptr() as *const RandomAccessIterator<i32>;
+                        let elts__1 = elts__1.as_ptr() as *const RandomAccessIterator<libc::c_char>;
                         return {
                             let mut __v: std_tuple_int_ref__char_ref_ =
                                 ZeroInitialization::zero_init();
                             std_tuple_int_ref__char_ref_::constructor_2_1(
                                 &raw mut __v,
                                 LvalueRef::bind(
-                                    ((__invoke_35(LvalueRef::bind(f_), LvalueRef::bind(elts__0)))
-                                        .as_ptr() as *mut i32),
+                                    (__invoke_35(LvalueRef::bind(f_), LvalueRef::bind(elts__0)))
+                                        .as_ptr() as *mut i32,
                                 ),
                                 LvalueRef::bind(
-                                    ((__invoke_36(LvalueRef::bind(f_), LvalueRef::bind(elts__1)))
+                                    (__invoke_36(LvalueRef::bind(f_), LvalueRef::bind(elts__1)))
                                         .as_ptr()
-                                        as *mut libc::c_char),
+                                        as *mut libc::c_char,
                                 ),
                             );
                             __v
@@ -5231,18 +5211,18 @@ pub unsafe fn __tuple_transform_180(
                 )
             );
             apply_98(RvalueRef::bind(&mut __tmp_25), LvalueRef::bind(tuple_))
-        })
+        }
     };
 }
 pub unsafe fn __tuple_transform_181(
     f_: LvalueRef<FnPtr<Generic>>,
     tuple_: LvalueRef<Const<[RandomAccessIterator<i32>; 2]>>,
 ) -> std_tuple_int_ref__int_ref_ {
-    let f_ = (f_.as_ptr() as *mut FnPtr<Generic>);
-    let tuple_ = (tuple_.as_ptr() as *const [RandomAccessIterator<i32>; 2]);
+    let f_ = f_.as_ptr() as *mut FnPtr<Generic>;
+    let tuple_ = tuple_.as_ptr() as *const [RandomAccessIterator<i32>; 2];
     return {
         temporary!(__tmp_26: FnPtr<Generic> = ZeroInitialization::zero_init());
-        ({
+        {
             temporary!(
                 __tmp_26 = lambda!(
                     Generic,
@@ -5252,20 +5232,20 @@ pub unsafe fn __tuple_transform_181(
                     |elts__0: LvalueRef<Const<RandomAccessIterator<i32>>>,
                      elts__1: LvalueRef<Const<RandomAccessIterator<i32>>>|
                      -> std_tuple_int_ref__int_ref_ {
-                        let elts__0 = (elts__0.as_ptr() as *const RandomAccessIterator<i32>);
-                        let elts__1 = (elts__1.as_ptr() as *const RandomAccessIterator<i32>);
+                        let elts__0 = elts__0.as_ptr() as *const RandomAccessIterator<i32>;
+                        let elts__1 = elts__1.as_ptr() as *const RandomAccessIterator<i32>;
                         return {
                             let mut __v: std_tuple_int_ref__int_ref_ =
                                 ZeroInitialization::zero_init();
                             std_tuple_int_ref__int_ref_::constructor_2_1(
                                 &raw mut __v,
                                 LvalueRef::bind(
-                                    ((__invoke_40(LvalueRef::bind(f_), LvalueRef::bind(elts__0)))
-                                        .as_ptr() as *mut i32),
+                                    (__invoke_40(LvalueRef::bind(f_), LvalueRef::bind(elts__0)))
+                                        .as_ptr() as *mut i32,
                                 ),
                                 LvalueRef::bind(
-                                    ((__invoke_40(LvalueRef::bind(f_), LvalueRef::bind(elts__1)))
-                                        .as_ptr() as *mut i32),
+                                    (__invoke_40(LvalueRef::bind(f_), LvalueRef::bind(elts__1)))
+                                        .as_ptr() as *mut i32,
                                 ),
                             );
                             __v
@@ -5274,18 +5254,18 @@ pub unsafe fn __tuple_transform_181(
                 )
             );
             apply_100(RvalueRef::bind(&mut __tmp_26), LvalueRef::bind(tuple_))
-        })
+        }
     };
 }
 pub unsafe fn __tuple_for_each_182(
     f_: LvalueRef<FnPtr<Generic>>,
     tuple_: LvalueRef<std_tuple___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____ >,
 ) {
-    let f_ = (f_.as_ptr() as *mut FnPtr<Generic>);
-    let tuple_ = (tuple_.as_ptr() as *mut std_tuple___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____ );
+    let f_ = f_.as_ptr() as *mut FnPtr<Generic>;
+    let tuple_ =  tuple_.as_ptr() as *mut std_tuple___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____  ;
     {
         temporary!(__tmp_27: FnPtr<Generic> = ZeroInitialization::zero_init());
-        ({
+        {
             temporary!(
                 __tmp_27 = lambda!(
                     Generic,
@@ -5294,8 +5274,8 @@ pub unsafe fn __tuple_for_each_182(
                     },
                     |elts__0: LvalueRef<RandomAccessIterator<i32>>,
                      elts__1: LvalueRef<RandomAccessIterator<libc::c_char>>| {
-                        let elts__0 = (elts__0.as_ptr() as *mut RandomAccessIterator<i32>);
-                        let elts__1 = (elts__1.as_ptr() as *mut RandomAccessIterator<libc::c_char>);
+                        let elts__0 = elts__0.as_ptr() as *mut RandomAccessIterator<i32>;
+                        let elts__1 = elts__1.as_ptr() as *mut RandomAccessIterator<libc::c_char>;
                         {
                             __invoke_16(LvalueRef::bind(f_), LvalueRef::bind(elts__0));
                             __invoke_15(LvalueRef::bind(f_), LvalueRef::bind(elts__1))
@@ -5304,18 +5284,18 @@ pub unsafe fn __tuple_for_each_182(
                 )
             );
             apply_91(RvalueRef::bind(&mut __tmp_27), LvalueRef::bind(tuple_))
-        })
+        }
     };
 }
 pub unsafe fn __tuple_for_each_183(
     f_: RvalueRef<FnPtr<Generic>>,
     tuple_: LvalueRef<std_tuple___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____ >,
 ) {
-    let f_ = (f_.as_ptr() as *mut FnPtr<Generic>);
-    let tuple_ = (tuple_.as_ptr() as *mut std_tuple___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____ );
+    let f_ = f_.as_ptr() as *mut FnPtr<Generic>;
+    let tuple_ =  tuple_.as_ptr() as *mut std_tuple___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____  ;
     {
         temporary!(__tmp_28: FnPtr<Generic> = ZeroInitialization::zero_init());
-        ({
+        {
             temporary!(
                 __tmp_28 = lambda!(
                     Generic,
@@ -5324,8 +5304,8 @@ pub unsafe fn __tuple_for_each_183(
                     },
                     |elts__0: LvalueRef<RandomAccessIterator<i32>>,
                      elts__1: LvalueRef<RandomAccessIterator<libc::c_char>>| {
-                        let elts__0 = (elts__0.as_ptr() as *mut RandomAccessIterator<i32>);
-                        let elts__1 = (elts__1.as_ptr() as *mut RandomAccessIterator<libc::c_char>);
+                        let elts__0 = elts__0.as_ptr() as *mut RandomAccessIterator<i32>;
+                        let elts__1 = elts__1.as_ptr() as *mut RandomAccessIterator<libc::c_char>;
                         {
                             __invoke_19(LvalueRef::bind(f_), LvalueRef::bind(elts__0));
                             __invoke_18(LvalueRef::bind(f_), LvalueRef::bind(elts__1))
@@ -5334,21 +5314,21 @@ pub unsafe fn __tuple_for_each_183(
                 )
             );
             apply_92(RvalueRef::bind(&mut __tmp_28), LvalueRef::bind(tuple_))
-        })
+        }
     };
 }
 pub unsafe fn operator_eq_184(
     x_: LvalueRef<Const<std_ranges_zip_view_std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char_____Iterator_true_ >>,
     y_: LvalueRef<Const<std_ranges_zip_view_std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char_____Iterator_true_ >>,
 ) -> bool {
-    let x_ = (x_.as_ptr() as *const std_ranges_zip_view_std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char_____Iterator_true_ );
-    let y_ = (y_.as_ptr() as *const std_ranges_zip_view_std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char_____Iterator_true_ );
+    let x_ =  x_.as_ptr() as *const std_ranges_zip_view_std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char_____Iterator_true_  ;
+    let y_ =  y_.as_ptr() as *const std_ranges_zip_view_std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char_____Iterator_true_  ;
     {
-        return ({
+        return {
             let _a: *const std_tuple___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____  = & ( * x_ ) . _M_current ;
             let _b: *const std_tuple___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____  = & ( * y_ ) . _M_current ;
             operator_eq_105(LvalueRef::bind(_a), LvalueRef::bind(_b))
-        });
+        };
     }
     panic!("ub: non-void function does not return a value")
 }
@@ -5356,15 +5336,15 @@ pub unsafe fn operator_cmp_185(
     x_: LvalueRef<Const<std_ranges_zip_view_std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char_____Iterator_true_ >>,
     y_: LvalueRef<Const<std_ranges_zip_view_std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char_____Iterator_true_ >>,
 ) -> libcc2rs::StrongOrdering {
-    let x_ = (x_.as_ptr() as *const std_ranges_zip_view_std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char_____Iterator_true_ );
-    let y_ = (y_.as_ptr() as *const std_ranges_zip_view_std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char_____Iterator_true_ );
-    return ({
+    let x_ =  x_.as_ptr() as *const std_ranges_zip_view_std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char_____Iterator_true_  ;
+    let y_ =  y_.as_ptr() as *const std_ranges_zip_view_std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char_____Iterator_true_  ;
+    return {
         let _a: *const std_tuple___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____  = & ( * x_ ) . _M_current ;
         let _b: *const std_tuple___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____  = & ( * y_ ) . _M_current ;
         operator_cmp_113(LvalueRef::bind(_a), LvalueRef::bind(_b))
-    });
+    };
 }pub unsafe fn operator_add_186 ( i_: LvalueRef<Const<std_ranges_zip_view_std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char_____Iterator_true_ >>, mut n_ : i64 , ) -> std_ranges_zip_view_std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char_____Iterator_true_{
-    let i_ = (i_.as_ptr() as *const std_ranges_zip_view_std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char_____Iterator_true_ );
+    let i_ =  i_.as_ptr() as *const std_ranges_zip_view_std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char_____Iterator_true_  ;
     let mut r_ : std_ranges_zip_view_std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char_____Iterator_true_ = ( * i_ ) .clone() ;
     std_ranges_zip_view_std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char_____Iterator_true_ :: operator_add_assign ( LvalueRef::bind(&raw mut r_ ) , n_ , ) ;
     return r_.clone();
@@ -5372,7 +5352,7 @@ pub unsafe fn operator_cmp_185(
 pub unsafe fn iter_move_187(
     i_: LvalueRef<Const<std_ranges_zip_view_std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char_____Iterator_true_ >>,
 ) -> std_tuple_int_refref__char_refref_ {
-    let i_ = (i_.as_ptr() as *const std_ranges_zip_view_std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char_____Iterator_true_ );
+    let i_ =  i_.as_ptr() as *const std_ranges_zip_view_std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char_____Iterator_true_  ;
     return __tuple_transform_179(
         LvalueRef::bind(&(*libcc2rs::LazyStatic::get(&raw mut iter_move_1))),
         LvalueRef::bind(&(*i_)._M_current),
@@ -5389,19 +5369,19 @@ pub unsafe fn iter_move_187(
 pub struct std_ranges_zip_view_std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char_____Iterator_true_ { pub __base : std_ranges___detail___zip_view_iter_cat_true__std_ranges_ref_view_std_vector_int__std_allocator_int_____std_ranges_ref_view_std_vector_char__std_allocator_char____ , pub _M_current : std_tuple___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____ , }
 impl std_ranges_zip_view_std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char_____Iterator_true_ { pub unsafe fn constructor_1(this: *mut Self, mut current_: std_tuple___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____ , ) { (&raw mut (*this).__base).write(<std_ranges___detail___zip_view_iter_cat_true__std_ranges_ref_view_std_vector_int__std_allocator_int_____std_ranges_ref_view_std_vector_char__std_allocator_char____ >::default() ); (&raw mut (*this)._M_current).write(current_ .clone() ); } pub unsafe fn _S_iter_concept ( ) -> RandomAccessIteratorTag { { return RandomAccessIteratorTag ;
 } panic!("ub: non-void function does not return a value") } pub unsafe fn constructor_2(this: *mut Self, ) { (&raw mut (*this).__base).write(<std_ranges___detail___zip_view_iter_cat_true__std_ranges_ref_view_std_vector_int__std_allocator_int_____std_ranges_ref_view_std_vector_char__std_allocator_char____ >::default() ); std_tuple___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____::constructor_1_1(&raw mut (*this)._M_current) ;
-} pub unsafe fn operator_deref ( this: LvalueRef<Const<Self>> , ) -> std_tuple_int_ref__char_ref_ { let this = (this.as_ptr() as *const std_ranges_zip_view_std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char_____Iterator_true_ ); let mut f_ : FnPtr<Generic> = lambda! ( Generic , { } , | i_: LvalueRef<Const<RandomAccessIterator<i32> >>, | -> LvalueRef<i32 > { let i_ = (i_.as_ptr() as *const RandomAccessIterator<i32> ); return LvalueRef ::bind ( & mut ( * ((Indirection::indirection((i_ ).bind_lvalue_const())).as_ptr() as *mut i32 ) ) ) ;
-} , | i_: LvalueRef<Const<RandomAccessIterator<libc::c_char> >>, | -> LvalueRef<libc::c_char > { let i_ = (i_.as_ptr() as *const RandomAccessIterator<libc::c_char> ); return LvalueRef ::bind ( & mut ( * ((Indirection::indirection((i_ ).bind_lvalue_const())).as_ptr() as *mut libc::c_char ) ) ) ;
+} pub unsafe fn operator_deref ( this: LvalueRef<Const<Self>> , ) -> std_tuple_int_ref__char_ref_ { let this =  this.as_ptr() as *const std_ranges_zip_view_std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char_____Iterator_true_  ; let mut f_ : FnPtr<Generic> = lambda! ( Generic , { } , | i_: LvalueRef<Const<RandomAccessIterator<i32> >>, | -> LvalueRef<i32 > { let i_ =  i_.as_ptr() as *const RandomAccessIterator<i32>  ; return LvalueRef ::bind ( & mut ( * ((Indirection::indirection((i_ ).bind_lvalue_const())).as_ptr() as *mut i32 ) ) ) ;
+} , | i_: LvalueRef<Const<RandomAccessIterator<libc::c_char> >>, | -> LvalueRef<libc::c_char > { let i_ =  i_.as_ptr() as *const RandomAccessIterator<libc::c_char>  ; return LvalueRef ::bind ( & mut ( * ((Indirection::indirection((i_ ).bind_lvalue_const())).as_ptr() as *mut libc::c_char ) ) ) ;
 } ) ;
 ;
 ;
 return __tuple_transform_175 ( LvalueRef ::bind ( & mut f_ ) , LvalueRef ::bind ( & ( * this ) . _M_current ) , ) ;
-} pub unsafe fn operator_inc_6 ( this: LvalueRef<Self> , ) -> LvalueRef<std_ranges_zip_view_std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char_____Iterator_true_ > { let this = (this.as_ptr() as *mut std_ranges_zip_view_std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char_____Iterator_true_ ); { temporary!(__tmp_29: FnPtr<Generic> = ZeroInitialization::zero_init());( { temporary!(__tmp_29 = lambda! ( Generic , { } , | i_: LvalueRef<RandomAccessIterator<libc::c_char> >, | { let i_ = (i_.as_ptr() as *mut RandomAccessIterator<libc::c_char> ); PrefixIncrement::prefix_increment((i_ ).bind_lvalue()).as_ptr() ;
-} , | i_: LvalueRef<RandomAccessIterator<i32> >, | { let i_ = (i_.as_ptr() as *mut RandomAccessIterator<i32> ); PrefixIncrement::prefix_increment((i_ ).bind_lvalue()).as_ptr() ;
-} ) ); __tuple_for_each_183 ( RvalueRef ::bind ( & mut __tmp_29 ) , LvalueRef ::bind ( & mut ( * this ) . _M_current ) , ) } ) } ;
+} pub unsafe fn operator_inc_6 ( this: LvalueRef<Self> , ) -> LvalueRef<std_ranges_zip_view_std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char_____Iterator_true_ > { let this =  this.as_ptr() as *mut std_ranges_zip_view_std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char_____Iterator_true_  ; { temporary!(__tmp_29: FnPtr<Generic> = ZeroInitialization::zero_init());  { temporary!(__tmp_29 = lambda! ( Generic , { } , | i_: LvalueRef<RandomAccessIterator<libc::c_char> >, | { let i_ =  i_.as_ptr() as *mut RandomAccessIterator<libc::c_char>  ; PrefixIncrement::prefix_increment((i_ ).bind_lvalue()).as_ptr() ;
+} , | i_: LvalueRef<RandomAccessIterator<i32> >, | { let i_ =  i_.as_ptr() as *mut RandomAccessIterator<i32>  ; PrefixIncrement::prefix_increment((i_ ).bind_lvalue()).as_ptr() ;
+} ) ); __tuple_for_each_183 ( RvalueRef ::bind ( & mut __tmp_29 ) , LvalueRef ::bind ( & mut ( * this ) . _M_current ) , ) }   } ;
 return LvalueRef ::bind ( & mut ( * this ) ) ;
-} pub unsafe fn operator_add_assign ( this: LvalueRef<Self> , mut x_ : i64 , ) -> LvalueRef<std_ranges_zip_view_std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char_____Iterator_true_ > { let this = (this.as_ptr() as *mut std_ranges_zip_view_std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char_____Iterator_true_ ); let mut f_ : FnPtr<Generic> = lambda! ( Generic , { let x_ : *mut i64 = & mut x_ ;
-} , | i_: LvalueRef<RandomAccessIterator<libc::c_char> >, | { let i_ = (i_.as_ptr() as *mut RandomAccessIterator<libc::c_char> ); AdditionAssignment::addition_assignment((i_ ).bind_lvalue(), (&(( ( * x_ ) as isize ) )).bind_lvalue_const()).as_ptr() ;
-} , | i_: LvalueRef<RandomAccessIterator<i32> >, | { let i_ = (i_.as_ptr() as *mut RandomAccessIterator<i32> ); AdditionAssignment::addition_assignment((i_ ).bind_lvalue(), (&(( ( * x_ ) as isize ) )).bind_lvalue_const()).as_ptr() ;
+} pub unsafe fn operator_add_assign ( this: LvalueRef<Self> , mut x_ : i64 , ) -> LvalueRef<std_ranges_zip_view_std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char_____Iterator_true_ > { let this =  this.as_ptr() as *mut std_ranges_zip_view_std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char_____Iterator_true_  ; let mut f_ : FnPtr<Generic> = lambda! ( Generic , { let x_ : *mut i64 = & mut x_ ;
+} , | i_: LvalueRef<RandomAccessIterator<libc::c_char> >, | { let i_ =  i_.as_ptr() as *mut RandomAccessIterator<libc::c_char>  ; AdditionAssignment::addition_assignment((i_ ).bind_lvalue(), (&(  ( * x_ ) as isize   )).bind_lvalue_const()).as_ptr() ;
+} , | i_: LvalueRef<RandomAccessIterator<i32> >, | { let i_ =  i_.as_ptr() as *mut RandomAccessIterator<i32>  ; AdditionAssignment::addition_assignment((i_ ).bind_lvalue(), (&(  ( * x_ ) as isize   )).bind_lvalue_const()).as_ptr() ;
 } ) ;
 ;
 ;
@@ -5413,13 +5393,13 @@ pub unsafe fn operator_cmp_188(
     x_: LvalueRef<Const<std_ranges_zip_view_std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char_____Iterator_false_ >>,
     y_: LvalueRef<Const<std_ranges_zip_view_std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char_____Iterator_false_ >>,
 ) -> libcc2rs::StrongOrdering {
-    let x_ = (x_.as_ptr() as *const std_ranges_zip_view_std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char_____Iterator_false_ );
-    let y_ = (y_.as_ptr() as *const std_ranges_zip_view_std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char_____Iterator_false_ );
-    return ({
+    let x_ =  x_.as_ptr() as *const std_ranges_zip_view_std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char_____Iterator_false_  ;
+    let y_ =  y_.as_ptr() as *const std_ranges_zip_view_std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char_____Iterator_false_  ;
+    return {
         let _a: *const std_tuple___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____  = & ( * x_ ) . _M_current ;
         let _b: *const std_tuple___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____  = & ( * y_ ) . _M_current ;
         operator_cmp_113(LvalueRef::bind(_a), LvalueRef::bind(_b))
-    });
+    };
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -5432,8 +5412,8 @@ pub unsafe fn operator_cmp_188(
 pub struct std_ranges_zip_view_std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char_____Iterator_false_ { pub __base : std_ranges___detail___zip_view_iter_cat_false__std_ranges_ref_view_std_vector_int__std_allocator_int_____std_ranges_ref_view_std_vector_char__std_allocator_char____ , pub _M_current : std_tuple___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____ , }
 impl std_ranges_zip_view_std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char_____Iterator_false_ { pub unsafe fn _S_iter_concept ( ) -> RandomAccessIteratorTag { { return RandomAccessIteratorTag ;
 } panic!("ub: non-void function does not return a value") } pub unsafe fn constructor_2(this: *mut Self, ) { (&raw mut (*this).__base).write(<std_ranges___detail___zip_view_iter_cat_false__std_ranges_ref_view_std_vector_int__std_allocator_int_____std_ranges_ref_view_std_vector_char__std_allocator_char____ >::default() ); std_tuple___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____::constructor_1_1(&raw mut (*this)._M_current) ;
-} pub unsafe fn operator_deref ( this: LvalueRef<Const<Self>> , ) -> std_tuple_int_ref__char_ref_ { let this = (this.as_ptr() as *const std_ranges_zip_view_std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char_____Iterator_false_ ); let mut f_ : FnPtr<Generic> = lambda! ( Generic , { } , | i_: LvalueRef<Const<RandomAccessIterator<i32> >>, | -> LvalueRef<i32 > { let i_ = (i_.as_ptr() as *const RandomAccessIterator<i32> ); return LvalueRef ::bind ( & mut ( * ((Indirection::indirection((i_ ).bind_lvalue_const())).as_ptr() as *mut i32 ) ) ) ;
-} , | i_: LvalueRef<Const<RandomAccessIterator<libc::c_char> >>, | -> LvalueRef<libc::c_char > { let i_ = (i_.as_ptr() as *const RandomAccessIterator<libc::c_char> ); return LvalueRef ::bind ( & mut ( * ((Indirection::indirection((i_ ).bind_lvalue_const())).as_ptr() as *mut libc::c_char ) ) ) ;
+} pub unsafe fn operator_deref ( this: LvalueRef<Const<Self>> , ) -> std_tuple_int_ref__char_ref_ { let this =  this.as_ptr() as *const std_ranges_zip_view_std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char_____Iterator_false_  ; let mut f_ : FnPtr<Generic> = lambda! ( Generic , { } , | i_: LvalueRef<Const<RandomAccessIterator<i32> >>, | -> LvalueRef<i32 > { let i_ =  i_.as_ptr() as *const RandomAccessIterator<i32>  ; return LvalueRef ::bind ( & mut ( * ((Indirection::indirection((i_ ).bind_lvalue_const())).as_ptr() as *mut i32 ) ) ) ;
+} , | i_: LvalueRef<Const<RandomAccessIterator<libc::c_char> >>, | -> LvalueRef<libc::c_char > { let i_ =  i_.as_ptr() as *const RandomAccessIterator<libc::c_char>  ; return LvalueRef ::bind ( & mut ( * ((Indirection::indirection((i_ ).bind_lvalue_const())).as_ptr() as *mut libc::c_char ) ) ) ;
 } ) ;
 ;
 ;
@@ -5456,13 +5436,13 @@ impl IteratorTraits for std_ranges_zip_view_std_ranges_ref_view_std_vector_int__
 )]
 pub struct std_ranges_zip_view_std_ranges_ref_view_std_vector_int__std_allocator_int_____std_ranges_ref_view_std_vector_char__std_allocator_char____ { pub __base : std_ranges_view_interface_std_ranges_zip_view_std_ranges_ref_view_std_vector_int__std_allocator_int_____std_ranges_ref_view_std_vector_char__std_allocator_char_____ , _M_views : std_tuple_std_ranges_ref_view_std_vector_int__std_allocator_int_____std_ranges_ref_view_std_vector_char__std_allocator_char____ , }
 impl std_ranges_zip_view_std_ranges_ref_view_std_vector_int__std_allocator_int_____std_ranges_ref_view_std_vector_char__std_allocator_char____ { pub unsafe fn constructor_2(this: *mut Self, mut views__0: std_ranges_ref_view_std_vector_int__std_allocator_int___ , mut views__1: std_ranges_ref_view_std_vector_char__std_allocator_char___ , ) { (&raw mut (*this).__base).write(<std_ranges_view_interface_std_ranges_zip_view_std_ranges_ref_view_std_vector_int__std_allocator_int_____std_ranges_ref_view_std_vector_char__std_allocator_char_____ >::default() ); std_tuple_std_ranges_ref_view_std_vector_int__std_allocator_int_____std_ranges_ref_view_std_vector_char__std_allocator_char____::constructor_3_1(&raw mut (*this)._M_views, RvalueRef::bind(& mut views__0 ), RvalueRef::bind(& mut views__1 )) ;
-} pub unsafe fn begin_4 ( this: LvalueRef<Const<Self>> , ) -> std_ranges_zip_view_std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char_____Iterator_true_ { let this = (this.as_ptr() as *const std_ranges_zip_view_std_ranges_ref_view_std_vector_int__std_allocator_int_____std_ranges_ref_view_std_vector_char__std_allocator_char____ ); return { let mut __v: std_ranges_zip_view_std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char_____Iterator_true_  = ZeroInitialization::zero_init(); std_ranges_zip_view_std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char_____Iterator_true_::constructor_1(&raw mut __v, __tuple_transform_174 ( LvalueRef ::bind ( & (*libcc2rs::LazyStatic::get(&raw mut begin_121)) ) , LvalueRef ::bind ( & ( * this ) . _M_views ) , ) ) ;
+} pub unsafe fn begin_4 ( this: LvalueRef<Const<Self>> , ) -> std_ranges_zip_view_std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char_____Iterator_true_ { let this =  this.as_ptr() as *const std_ranges_zip_view_std_ranges_ref_view_std_vector_int__std_allocator_int_____std_ranges_ref_view_std_vector_char__std_allocator_char____  ; return { let mut __v: std_ranges_zip_view_std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char_____Iterator_true_  = ZeroInitialization::zero_init(); std_ranges_zip_view_std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char_____Iterator_true_::constructor_1(&raw mut __v, __tuple_transform_174 ( LvalueRef ::bind ( & (*libcc2rs::LazyStatic::get(&raw mut begin_121)) ) , LvalueRef ::bind ( & ( * this ) . _M_views ) , ) ) ;
 __v } ;
-} pub unsafe fn end_6 ( this: LvalueRef<Const<Self>> , ) -> std_ranges_zip_view_std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char_____Iterator_true_ { let this = (this.as_ptr() as *const std_ranges_zip_view_std_ranges_ref_view_std_vector_int__std_allocator_int_____std_ranges_ref_view_std_vector_char__std_allocator_char____ ); { { return { temporary!(__tmp_30: std_ranges_zip_view_std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char_____Iterator_true_ = ZeroInitialization::zero_init());( { temporary!(__tmp_30 = std_ranges_zip_view_std_ranges_ref_view_std_vector_int__std_allocator_int_____std_ranges_ref_view_std_vector_char__std_allocator_char____::begin_4 ( LvalueRef::bind(this ) , ) ); let _n_: i64  = ( std_ranges_zip_view_std_ranges_ref_view_std_vector_int__std_allocator_int_____std_ranges_ref_view_std_vector_char__std_allocator_char____::size_8 ( LvalueRef::bind(this ) , ) as i64 ) ; operator_add_186 ( LvalueRef ::bind ( & mut __tmp_30 ) , _n_ , ) } ) } ;
-} } panic!("ub: non-void function does not return a value") } pub unsafe fn size_8 ( this: LvalueRef<Const<Self>> , ) -> u64 { let this = (this.as_ptr() as *const std_ranges_zip_view_std_ranges_ref_view_std_vector_int__std_allocator_int_____std_ranges_ref_view_std_vector_char__std_allocator_char____ ); return { temporary!(__tmp_31: FnPtr<Generic> = ZeroInitialization::zero_init());temporary!(__tmp_34: std_tuple_unsigned_long__unsigned_long_ = ZeroInitialization::zero_init());( { temporary!(__tmp_31 = lambda! ( Generic , { } , | mut sizes_0 : u64 , mut sizes_1 : u64 , | -> u64 { ;
+} pub unsafe fn end_6 ( this: LvalueRef<Const<Self>> , ) -> std_ranges_zip_view_std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char_____Iterator_true_ { let this =  this.as_ptr() as *const std_ranges_zip_view_std_ranges_ref_view_std_vector_int__std_allocator_int_____std_ranges_ref_view_std_vector_char__std_allocator_char____  ; { { return { temporary!(__tmp_30: std_ranges_zip_view_std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char_____Iterator_true_ = ZeroInitialization::zero_init());  { temporary!(__tmp_30 = std_ranges_zip_view_std_ranges_ref_view_std_vector_int__std_allocator_int_____std_ranges_ref_view_std_vector_char__std_allocator_char____::begin_4 ( LvalueRef::bind(this ) , ) ); let _n_: i64  =   std_ranges_zip_view_std_ranges_ref_view_std_vector_int__std_allocator_int_____std_ranges_ref_view_std_vector_char__std_allocator_char____::size_8 ( LvalueRef::bind(this ) , ) as i64   ; operator_add_186 ( LvalueRef ::bind ( & mut __tmp_30 ) , _n_ , ) }   } ;
+} } panic!("ub: non-void function does not return a value") } pub unsafe fn size_8 ( this: LvalueRef<Const<Self>> , ) -> u64 { let this =  this.as_ptr() as *const std_ranges_zip_view_std_ranges_ref_view_std_vector_int__std_allocator_int_____std_ranges_ref_view_std_vector_char__std_allocator_char____  ; return { temporary!(__tmp_31: FnPtr<Generic> = ZeroInitialization::zero_init());temporary!(__tmp_34: std_tuple_unsigned_long__unsigned_long_ = ZeroInitialization::zero_init());  { temporary!(__tmp_31 = lambda! ( Generic , { } , | mut sizes_0 : u64 , mut sizes_1 : u64 , | -> u64 { ;
 ;
-return { temporary!(__tmp_33: [ u64 ; 2] = ZeroInitialization::zero_init());temporary!(__tmp_32: CxxInitializerList<u64> = ZeroInitialization::zero_init());( { temporary!(__tmp_32 = CxxInitializerList::new(((temporary!(__tmp_33 = [ sizes_0 , sizes_1 , ] )  as *const u64 )), 2) ); std_ranges___min_fn :: operator_call_3_unsigned_long_struct_std_identity_struct_std_ranges_less ( LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut min_145)) ) , ParameterObject::bind(& mut __tmp_32) , <std_ranges_less >::default() , <std_identity >::default() , ) } ) } ;
-} ) ); temporary!(__tmp_34 = __tuple_transform_176 ( LvalueRef ::bind ( & (*libcc2rs::LazyStatic::get(&raw mut size_123)) ) , LvalueRef ::bind ( & ( * this ) . _M_views ) , ) ); apply_90 ( RvalueRef ::bind ( & mut __tmp_31 ) , RvalueRef ::bind ( & mut __tmp_34 ) , ) } ) } ;
+return { temporary!(__tmp_33: [ u64 ; 2] = ZeroInitialization::zero_init());temporary!(__tmp_32: CxxInitializerList<u64> = ZeroInitialization::zero_init());  { temporary!(__tmp_32 = CxxInitializerList::new(  temporary!(__tmp_33 = [ sizes_0 , sizes_1 , ] )  as *const u64   , 2) ); std_ranges___min_fn :: operator_call_3_unsigned_long_struct_std_identity_struct_std_ranges_less ( LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut min_145)) ) , ParameterObject::bind(& mut __tmp_32) , <std_ranges_less >::default() , <std_identity >::default() , ) }   } ;
+} ) ); temporary!(__tmp_34 = __tuple_transform_176 ( LvalueRef ::bind ( & (*libcc2rs::LazyStatic::get(&raw mut size_123)) ) , LvalueRef ::bind ( & ( * this ) . _M_views ) , ) ); apply_90 ( RvalueRef ::bind ( & mut __tmp_31 ) , RvalueRef ::bind ( & mut __tmp_34 ) , ) }   } ;
 } }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -5492,9 +5472,9 @@ pub struct std_ranges_views__Zip {
 }
 impl std_ranges_views__Zip {
     pub unsafe fn operator_call_1_class_std_vector_int__ref_class_std_vector_char__ref ( this: LvalueRef<Const<Self>> , ts__0: LvalueRef<CxxVector<i32> >, ts__1: LvalueRef<CxxVector<libc::c_char> >, ) -> std_ranges_zip_view_std_ranges_ref_view_std_vector_int__std_allocator_int_____std_ranges_ref_view_std_vector_char__std_allocator_char____{
-        let this = (this.as_ptr() as *const std_ranges_views__Zip);
-        let ts__0 = (ts__0.as_ptr() as *mut CxxVector<i32>);
-        let ts__1 = (ts__1.as_ptr() as *mut CxxVector<libc::c_char>);
+        let this = this.as_ptr() as *const std_ranges_views__Zip;
+        let ts__0 = ts__0.as_ptr() as *mut CxxVector<i32>;
+        let ts__1 = ts__1.as_ptr() as *mut CxxVector<libc::c_char>;
         {
             return {
                 let mut __v: std_ranges_zip_view_std_ranges_ref_view_std_vector_int__std_allocator_int_____std_ranges_ref_view_std_vector_char__std_allocator_char____  = ZeroInitialization::zero_init();
@@ -5531,13 +5511,13 @@ pub unsafe fn operator_eq_190(
     x_: LvalueRef<Const<std_ranges_zip_transform_view__lambda_at_ranges_views_cxx23_cpp_73_34___std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char_____Iterator_false_ >>,
     y_: LvalueRef<Const<std_ranges_zip_transform_view__lambda_at_ranges_views_cxx23_cpp_73_34___std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char_____Iterator_false_ >>,
 ) -> bool {
-    let x_ = (x_.as_ptr() as *const std_ranges_zip_transform_view__lambda_at_ranges_views_cxx23_cpp_73_34___std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char_____Iterator_false_ );
-    let y_ = (y_.as_ptr() as *const std_ranges_zip_transform_view__lambda_at_ranges_views_cxx23_cpp_73_34___std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char_____Iterator_false_ );
-    return ({
+    let x_ =  x_.as_ptr() as *const std_ranges_zip_transform_view__lambda_at_ranges_views_cxx23_cpp_73_34___std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char_____Iterator_false_  ;
+    let y_ =  y_.as_ptr() as *const std_ranges_zip_transform_view__lambda_at_ranges_views_cxx23_cpp_73_34___std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char_____Iterator_false_  ;
+    return {
         let _x_: *const std_ranges_zip_view_std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char_____Iterator_true_  = & ( * x_ ) . _M_inner ;
         let _y_: *const std_ranges_zip_view_std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char_____Iterator_true_  = & ( * y_ ) . _M_inner ;
         operator_eq_184(LvalueRef::bind(_x_), LvalueRef::bind(_y_))
-    });
+    };
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -5547,11 +5527,11 @@ pub unsafe fn operator_eq_190(
     Clone, VaArg, CppRecord, Destructible, TriviallyDestructible, CopyAssignable, MoveAssignable,
 )]
 pub struct std_ranges_zip_transform_view__lambda_at_ranges_views_cxx23_cpp_73_34___std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char_____Iterator_false_ { pub __base : std_ranges_zip_transform_view__lambda_at_ranges_views_cxx23_cpp_73_34___std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char______iter_cat_false_ , _M_parent : *mut std_ranges_zip_transform_view__lambda_at_ranges_views_cxx23_cpp_73_34___std_ranges_ref_view_std_vector_int__std_allocator_int_____std_ranges_ref_view_std_vector_char__std_allocator_char____ , _M_inner : std_ranges_zip_view_std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char_____Iterator_true_ , }
-impl std_ranges_zip_transform_view__lambda_at_ranges_views_cxx23_cpp_73_34___std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char_____Iterator_false_ { unsafe fn constructor_1(this: *mut Self, parent_: LvalueRef<std_ranges_zip_transform_view__lambda_at_ranges_views_cxx23_cpp_73_34___std_ranges_ref_view_std_vector_int__std_allocator_int_____std_ranges_ref_view_std_vector_char__std_allocator_char____ >, mut inner_: std_ranges_zip_view_std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char_____Iterator_true_ , ) { let parent_ = (parent_.as_ptr() as *mut std_ranges_zip_transform_view__lambda_at_ranges_views_cxx23_cpp_73_34___std_ranges_ref_view_std_vector_int__std_allocator_int_____std_ranges_ref_view_std_vector_char__std_allocator_char____ ); (&raw mut (*this).__base).write(<std_ranges_zip_transform_view__lambda_at_ranges_views_cxx23_cpp_73_34___std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char______iter_cat_false_ >::default() ); (&raw mut (*this)._M_parent).write((parent_ ) ); (&raw mut (*this)._M_inner).write(inner_ .clone() ); } pub unsafe fn constructor_2(this: *mut Self, ) { (&raw mut (*this).__base).write(<std_ranges_zip_transform_view__lambda_at_ranges_views_cxx23_cpp_73_34___std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char______iter_cat_false_ >::default() ); (&raw mut (*this)._M_parent).write(std::ptr::null_mut() ); std_ranges_zip_view_std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char_____Iterator_true_::constructor_2(&raw mut (*this)._M_inner) ;
-} pub unsafe fn operator_deref ( this: LvalueRef<Const<Self>> , ) -> i32 { let this = (this.as_ptr() as *const std_ranges_zip_transform_view__lambda_at_ranges_views_cxx23_cpp_73_34___std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char_____Iterator_false_ ); return { temporary!(__tmp_35: FnPtr<Generic> = ZeroInitialization::zero_init());( { temporary!(__tmp_35 = lambda! ( Generic , { let this_ : *const std_ranges_zip_transform_view__lambda_at_ranges_views_cxx23_cpp_73_34___std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char_____Iterator_false_ = this ;
-} , | iters__0: LvalueRef<Const<RandomAccessIterator<i32> >>, iters__1: LvalueRef<Const<RandomAccessIterator<libc::c_char> >>, | -> i32 { let iters__0 = (iters__0.as_ptr() as *const RandomAccessIterator<i32> ); let iters__1 = (iters__1.as_ptr() as *const RandomAccessIterator<libc::c_char> ); return __invoke_31 ( LvalueRef ::bind ( & mut ( * ((std_ranges___detail___box__lambda_at_ranges_views_cxx23_cpp_73_34__ :: operator_deref_12 ( LvalueRef::bind(&raw mut ( * ( * this_ ) . _M_parent ) . _M_fun ) , ) ).as_ptr() as *mut FnPtr<fn(i32 ,libc::c_char ,) -> i32 > ) ) ) , LvalueRef ::bind ( & mut ( * ((Indirection::indirection((iters__0 ).bind_lvalue_const())).as_ptr() as *mut i32 ) ) ) , LvalueRef ::bind ( & mut ( * ((Indirection::indirection((iters__1 ).bind_lvalue_const())).as_ptr() as *mut libc::c_char ) ) ) , ) ;
-} ) ); let _t: *const std_tuple___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____  = & ( * this ) . _M_inner . _M_current ; apply_96 ( RvalueRef ::bind ( & mut __tmp_35 ) , LvalueRef ::bind ( _t ) , ) } ) } ;
-} pub unsafe fn operator_inc_5 ( this: LvalueRef<Self> , ) -> LvalueRef<std_ranges_zip_transform_view__lambda_at_ranges_views_cxx23_cpp_73_34___std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char_____Iterator_false_ > { let this = (this.as_ptr() as *mut std_ranges_zip_transform_view__lambda_at_ranges_views_cxx23_cpp_73_34___std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char_____Iterator_false_ ); std_ranges_zip_view_std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char_____Iterator_true_ :: operator_inc_6 ( LvalueRef::bind(&raw mut ( * this ) . _M_inner ) , ) ;
+impl std_ranges_zip_transform_view__lambda_at_ranges_views_cxx23_cpp_73_34___std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char_____Iterator_false_ { unsafe fn constructor_1(this: *mut Self, parent_: LvalueRef<std_ranges_zip_transform_view__lambda_at_ranges_views_cxx23_cpp_73_34___std_ranges_ref_view_std_vector_int__std_allocator_int_____std_ranges_ref_view_std_vector_char__std_allocator_char____ >, mut inner_: std_ranges_zip_view_std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char_____Iterator_true_ , ) { let parent_ =  parent_.as_ptr() as *mut std_ranges_zip_transform_view__lambda_at_ranges_views_cxx23_cpp_73_34___std_ranges_ref_view_std_vector_int__std_allocator_int_____std_ranges_ref_view_std_vector_char__std_allocator_char____  ; (&raw mut (*this).__base).write(<std_ranges_zip_transform_view__lambda_at_ranges_views_cxx23_cpp_73_34___std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char______iter_cat_false_ >::default() ); (&raw mut (*this)._M_parent).write( parent_   ); (&raw mut (*this)._M_inner).write(inner_ .clone() ); } pub unsafe fn constructor_2(this: *mut Self, ) { (&raw mut (*this).__base).write(<std_ranges_zip_transform_view__lambda_at_ranges_views_cxx23_cpp_73_34___std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char______iter_cat_false_ >::default() ); (&raw mut (*this)._M_parent).write(std::ptr::null_mut() ); std_ranges_zip_view_std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char_____Iterator_true_::constructor_2(&raw mut (*this)._M_inner) ;
+} pub unsafe fn operator_deref ( this: LvalueRef<Const<Self>> , ) -> i32 { let this =  this.as_ptr() as *const std_ranges_zip_transform_view__lambda_at_ranges_views_cxx23_cpp_73_34___std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char_____Iterator_false_  ; return { temporary!(__tmp_35: FnPtr<Generic> = ZeroInitialization::zero_init());  { temporary!(__tmp_35 = lambda! ( Generic , { let this_ : *const std_ranges_zip_transform_view__lambda_at_ranges_views_cxx23_cpp_73_34___std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char_____Iterator_false_ = this ;
+} , | iters__0: LvalueRef<Const<RandomAccessIterator<i32> >>, iters__1: LvalueRef<Const<RandomAccessIterator<libc::c_char> >>, | -> i32 { let iters__0 =  iters__0.as_ptr() as *const RandomAccessIterator<i32>  ; let iters__1 =  iters__1.as_ptr() as *const RandomAccessIterator<libc::c_char>  ; return __invoke_31 ( LvalueRef ::bind ( & mut ( * ((std_ranges___detail___box__lambda_at_ranges_views_cxx23_cpp_73_34__ :: operator_deref_12 ( LvalueRef::bind(&raw mut ( * ( * this_ ) . _M_parent ) . _M_fun ) , ) ).as_ptr() as *mut FnPtr<fn(i32 ,libc::c_char ,) -> i32 > ) ) ) , LvalueRef ::bind ( & mut ( * ((Indirection::indirection((iters__0 ).bind_lvalue_const())).as_ptr() as *mut i32 ) ) ) , LvalueRef ::bind ( & mut ( * ((Indirection::indirection((iters__1 ).bind_lvalue_const())).as_ptr() as *mut libc::c_char ) ) ) , ) ;
+} ) ); let _t: *const std_tuple___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____  = & ( * this ) . _M_inner . _M_current ; apply_96 ( RvalueRef ::bind ( & mut __tmp_35 ) , LvalueRef ::bind ( _t ) , ) }   } ;
+} pub unsafe fn operator_inc_5 ( this: LvalueRef<Self> , ) -> LvalueRef<std_ranges_zip_transform_view__lambda_at_ranges_views_cxx23_cpp_73_34___std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char_____Iterator_false_ > { let this =  this.as_ptr() as *mut std_ranges_zip_transform_view__lambda_at_ranges_views_cxx23_cpp_73_34___std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char_____Iterator_false_  ; std_ranges_zip_view_std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char_____Iterator_true_ :: operator_inc_6 ( LvalueRef::bind(&raw mut ( * this ) . _M_inner ) , ) ;
 return LvalueRef ::bind ( & mut ( * this ) ) ;
 } }
 #[repr(C)]
@@ -5563,9 +5543,9 @@ return LvalueRef ::bind ( & mut ( * this ) ) ;
 )]
 pub struct std_ranges_zip_transform_view__lambda_at_ranges_views_cxx23_cpp_73_34___std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char_____Iterator_true_ { pub __base : std_ranges_zip_transform_view__lambda_at_ranges_views_cxx23_cpp_73_34___std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char______iter_cat_true_ , _M_parent : *const std_ranges_zip_transform_view__lambda_at_ranges_views_cxx23_cpp_73_34___std_ranges_ref_view_std_vector_int__std_allocator_int_____std_ranges_ref_view_std_vector_char__std_allocator_char____ , _M_inner : std_ranges_zip_view_std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char_____Iterator_true_ , }
 impl std_ranges_zip_transform_view__lambda_at_ranges_views_cxx23_cpp_73_34___std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char_____Iterator_true_ { pub unsafe fn constructor_2(this: *mut Self, ) { (&raw mut (*this).__base).write(<std_ranges_zip_transform_view__lambda_at_ranges_views_cxx23_cpp_73_34___std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char______iter_cat_true_ >::default() ); (&raw mut (*this)._M_parent).write(std::ptr::null() ); std_ranges_zip_view_std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char_____Iterator_true_::constructor_2(&raw mut (*this)._M_inner) ;
-} pub unsafe fn operator_deref ( this: LvalueRef<Const<Self>> , ) -> i32 { let this = (this.as_ptr() as *const std_ranges_zip_transform_view__lambda_at_ranges_views_cxx23_cpp_73_34___std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char_____Iterator_true_ ); return { temporary!(__tmp_36: FnPtr<Generic> = ZeroInitialization::zero_init());( { temporary!(__tmp_36 = lambda! ( Generic , { let this_ : *const std_ranges_zip_transform_view__lambda_at_ranges_views_cxx23_cpp_73_34___std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char_____Iterator_true_ = this ;
-} , | iters__0: LvalueRef<Const<RandomAccessIterator<i32> >>, iters__1: LvalueRef<Const<RandomAccessIterator<libc::c_char> >>, | -> i32 { let iters__0 = (iters__0.as_ptr() as *const RandomAccessIterator<i32> ); let iters__1 = (iters__1.as_ptr() as *const RandomAccessIterator<libc::c_char> ); return __invoke_38 ( LvalueRef ::bind ( & ( * ((std_ranges___detail___box__lambda_at_ranges_views_cxx23_cpp_73_34__ :: operator_deref_13 ( LvalueRef::bind(&raw const ( * ( * this_ ) . _M_parent ) . _M_fun ) , ) ).as_ptr() as *const FnPtr<fn(i32 ,libc::c_char ,) -> i32 > ) ) ) , LvalueRef ::bind ( & mut ( * ((Indirection::indirection((iters__0 ).bind_lvalue_const())).as_ptr() as *mut i32 ) ) ) , LvalueRef ::bind ( & mut ( * ((Indirection::indirection((iters__1 ).bind_lvalue_const())).as_ptr() as *mut libc::c_char ) ) ) , ) ;
-} ) ); let _t: *const std_tuple___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____  = & ( * this ) . _M_inner . _M_current ; apply_99 ( RvalueRef ::bind ( & mut __tmp_36 ) , LvalueRef ::bind ( _t ) , ) } ) } ;
+} pub unsafe fn operator_deref ( this: LvalueRef<Const<Self>> , ) -> i32 { let this =  this.as_ptr() as *const std_ranges_zip_transform_view__lambda_at_ranges_views_cxx23_cpp_73_34___std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char_____Iterator_true_  ; return { temporary!(__tmp_36: FnPtr<Generic> = ZeroInitialization::zero_init());  { temporary!(__tmp_36 = lambda! ( Generic , { let this_ : *const std_ranges_zip_transform_view__lambda_at_ranges_views_cxx23_cpp_73_34___std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char_____Iterator_true_ = this ;
+} , | iters__0: LvalueRef<Const<RandomAccessIterator<i32> >>, iters__1: LvalueRef<Const<RandomAccessIterator<libc::c_char> >>, | -> i32 { let iters__0 =  iters__0.as_ptr() as *const RandomAccessIterator<i32>  ; let iters__1 =  iters__1.as_ptr() as *const RandomAccessIterator<libc::c_char>  ; return __invoke_38 ( LvalueRef ::bind ( & ( * ((std_ranges___detail___box__lambda_at_ranges_views_cxx23_cpp_73_34__ :: operator_deref_13 ( LvalueRef::bind(&raw const ( * ( * this_ ) . _M_parent ) . _M_fun ) , ) ).as_ptr() as *const FnPtr<fn(i32 ,libc::c_char ,) -> i32 > ) ) ) , LvalueRef ::bind ( & mut ( * ((Indirection::indirection((iters__0 ).bind_lvalue_const())).as_ptr() as *mut i32 ) ) ) , LvalueRef ::bind ( & mut ( * ((Indirection::indirection((iters__1 ).bind_lvalue_const())).as_ptr() as *mut libc::c_char ) ) ) , ) ;
+} ) ); let _t: *const std_tuple___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____  = & ( * this ) . _M_inner . _M_current ; apply_99 ( RvalueRef ::bind ( & mut __tmp_36 ) , LvalueRef ::bind ( _t ) , ) }   } ;
 } }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -5577,9 +5557,9 @@ impl std_ranges_zip_transform_view__lambda_at_ranges_views_cxx23_cpp_73_34___std
 pub struct std_ranges_zip_transform_view__lambda_at_ranges_views_cxx23_cpp_73_34___std_ranges_ref_view_std_vector_int__std_allocator_int_____std_ranges_ref_view_std_vector_char__std_allocator_char____ { pub __base : std_ranges_view_interface_std_ranges_zip_transform_view__lambda_at_ranges_views_cxx23_cpp_73_34___std_ranges_ref_view_std_vector_int__std_allocator_int_____std_ranges_ref_view_std_vector_char__std_allocator_char_____ , _M_fun : std_ranges___detail___box__lambda_at_ranges_views_cxx23_cpp_73_34__ , _M_zip : std_ranges_zip_view_std_ranges_ref_view_std_vector_int__std_allocator_int_____std_ranges_ref_view_std_vector_char__std_allocator_char____ , }
 impl std_ranges_zip_transform_view__lambda_at_ranges_views_cxx23_cpp_73_34___std_ranges_ref_view_std_vector_int__std_allocator_int_____std_ranges_ref_view_std_vector_char__std_allocator_char____ { pub unsafe fn constructor_2(this: *mut Self, mut fun_: FnPtr<fn(i32 ,libc::c_char ,) -> i32 > , mut views__1: std_ranges_ref_view_std_vector_int__std_allocator_int___ , mut views__2: std_ranges_ref_view_std_vector_char__std_allocator_char___ , ) { (&raw mut (*this).__base).write(<std_ranges_view_interface_std_ranges_zip_transform_view__lambda_at_ranges_views_cxx23_cpp_73_34___std_ranges_ref_view_std_vector_int__std_allocator_int_____std_ranges_ref_view_std_vector_char__std_allocator_char_____ >::default() ); std_ranges___detail___box__lambda_at_ranges_views_cxx23_cpp_73_34__::constructor_3(&raw mut (*this)._M_fun, RvalueRef::bind(& mut fun_ )) ;
 std_ranges_zip_view_std_ranges_ref_view_std_vector_int__std_allocator_int_____std_ranges_ref_view_std_vector_char__std_allocator_char____::constructor_2(&raw mut (*this)._M_zip, views__1 , views__2 ) ;
-} pub unsafe fn begin_3 ( this: LvalueRef<Self> , ) -> std_ranges_zip_transform_view__lambda_at_ranges_views_cxx23_cpp_73_34___std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char_____Iterator_false_ { let this = (this.as_ptr() as *mut std_ranges_zip_transform_view__lambda_at_ranges_views_cxx23_cpp_73_34___std_ranges_ref_view_std_vector_int__std_allocator_int_____std_ranges_ref_view_std_vector_char__std_allocator_char____ ); return { let mut __v: std_ranges_zip_transform_view__lambda_at_ranges_views_cxx23_cpp_73_34___std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char_____Iterator_false_  = ZeroInitialization::zero_init(); std_ranges_zip_transform_view__lambda_at_ranges_views_cxx23_cpp_73_34___std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char_____Iterator_false_::constructor_1(&raw mut __v, LvalueRef::bind(& mut ( * this ) ), std_ranges_zip_view_std_ranges_ref_view_std_vector_int__std_allocator_int_____std_ranges_ref_view_std_vector_char__std_allocator_char____::begin_4 ( LvalueRef::bind(&raw const ( * this ) . _M_zip ) , ) ) ;
+} pub unsafe fn begin_3 ( this: LvalueRef<Self> , ) -> std_ranges_zip_transform_view__lambda_at_ranges_views_cxx23_cpp_73_34___std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char_____Iterator_false_ { let this =  this.as_ptr() as *mut std_ranges_zip_transform_view__lambda_at_ranges_views_cxx23_cpp_73_34___std_ranges_ref_view_std_vector_int__std_allocator_int_____std_ranges_ref_view_std_vector_char__std_allocator_char____  ; return { let mut __v: std_ranges_zip_transform_view__lambda_at_ranges_views_cxx23_cpp_73_34___std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char_____Iterator_false_  = ZeroInitialization::zero_init(); std_ranges_zip_transform_view__lambda_at_ranges_views_cxx23_cpp_73_34___std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char_____Iterator_false_::constructor_1(&raw mut __v, LvalueRef::bind(& mut ( * this ) ), std_ranges_zip_view_std_ranges_ref_view_std_vector_int__std_allocator_int_____std_ranges_ref_view_std_vector_char__std_allocator_char____::begin_4 ( LvalueRef::bind(&raw const ( * this ) . _M_zip ) , ) ) ;
 __v } ;
-} pub unsafe fn end_5 ( this: LvalueRef<Self> , ) -> std_ranges_zip_transform_view__lambda_at_ranges_views_cxx23_cpp_73_34___std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char_____Iterator_false_ { let this = (this.as_ptr() as *mut std_ranges_zip_transform_view__lambda_at_ranges_views_cxx23_cpp_73_34___std_ranges_ref_view_std_vector_int__std_allocator_int_____std_ranges_ref_view_std_vector_char__std_allocator_char____ ); { return { let mut __v: std_ranges_zip_transform_view__lambda_at_ranges_views_cxx23_cpp_73_34___std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char_____Iterator_false_  = ZeroInitialization::zero_init(); std_ranges_zip_transform_view__lambda_at_ranges_views_cxx23_cpp_73_34___std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char_____Iterator_false_::constructor_1(&raw mut __v, LvalueRef::bind(& mut ( * this ) ), std_ranges_zip_view_std_ranges_ref_view_std_vector_int__std_allocator_int_____std_ranges_ref_view_std_vector_char__std_allocator_char____::end_6 ( LvalueRef::bind(&raw const ( * this ) . _M_zip ) , ) ) ;
+} pub unsafe fn end_5 ( this: LvalueRef<Self> , ) -> std_ranges_zip_transform_view__lambda_at_ranges_views_cxx23_cpp_73_34___std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char_____Iterator_false_ { let this =  this.as_ptr() as *mut std_ranges_zip_transform_view__lambda_at_ranges_views_cxx23_cpp_73_34___std_ranges_ref_view_std_vector_int__std_allocator_int_____std_ranges_ref_view_std_vector_char__std_allocator_char____  ; { return { let mut __v: std_ranges_zip_transform_view__lambda_at_ranges_views_cxx23_cpp_73_34___std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char_____Iterator_false_  = ZeroInitialization::zero_init(); std_ranges_zip_transform_view__lambda_at_ranges_views_cxx23_cpp_73_34___std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char_____Iterator_false_::constructor_1(&raw mut __v, LvalueRef::bind(& mut ( * this ) ), std_ranges_zip_view_std_ranges_ref_view_std_vector_int__std_allocator_int_____std_ranges_ref_view_std_vector_char__std_allocator_char____::end_6 ( LvalueRef::bind(&raw const ( * this ) . _M_zip ) , ) ) ;
 __v } ;
 } panic!("ub: non-void function does not return a value") } }
 #[repr(C)]
@@ -5592,10 +5572,10 @@ pub struct std_ranges_views__ZipTransform {
 }
 impl std_ranges_views__ZipTransform {
     pub unsafe fn operator_call_1_class__lambda_at_ranges_views_cxx23_cpp_73_34__class_std_vector_int__ref_class_std_vector_char__ref ( this: LvalueRef<Const<Self>> , f_: RvalueRef<FnPtr<fn(i32 ,libc::c_char ,) -> i32 > >, ts__1: LvalueRef<CxxVector<i32> >, ts__2: LvalueRef<CxxVector<libc::c_char> >, ) -> std_ranges_zip_transform_view__lambda_at_ranges_views_cxx23_cpp_73_34___std_ranges_ref_view_std_vector_int__std_allocator_int_____std_ranges_ref_view_std_vector_char__std_allocator_char____{
-        let this = (this.as_ptr() as *const std_ranges_views__ZipTransform);
-        let f_ = (f_.as_ptr() as *mut FnPtr<fn(i32, libc::c_char) -> i32>);
-        let ts__1 = (ts__1.as_ptr() as *mut CxxVector<i32>);
-        let ts__2 = (ts__2.as_ptr() as *mut CxxVector<libc::c_char>);
+        let this = this.as_ptr() as *const std_ranges_views__ZipTransform;
+        let f_ = f_.as_ptr() as *mut FnPtr<fn(i32, libc::c_char) -> i32>;
+        let ts__1 = ts__1.as_ptr() as *mut CxxVector<i32>;
+        let ts__2 = ts__2.as_ptr() as *mut CxxVector<libc::c_char>;
         {
             return {
                 let mut __v: std_ranges_zip_transform_view__lambda_at_ranges_views_cxx23_cpp_73_34___std_ranges_ref_view_std_vector_int__std_allocator_int_____std_ranges_ref_view_std_vector_char__std_allocator_char____  = ZeroInitialization::zero_init();
@@ -5618,8 +5598,10 @@ pub unsafe fn operator_eq_192(
         Const<std_ranges_adjacent_view_std_ranges_ref_view_std_vector_int____2___Iterator_true_>,
     >,
 ) -> bool {
-    let x_ = (x_.as_ptr() as *const std_ranges_adjacent_view_std_ranges_ref_view_std_vector_int____2___Iterator_true_ );
-    let y_ = (y_.as_ptr() as *const std_ranges_adjacent_view_std_ranges_ref_view_std_vector_int____2___Iterator_true_ );
+    let x_ = x_.as_ptr()
+        as *const std_ranges_adjacent_view_std_ranges_ref_view_std_vector_int____2___Iterator_true_;
+    let y_ = y_.as_ptr()
+        as *const std_ranges_adjacent_view_std_ranges_ref_view_std_vector_int____2___Iterator_true_;
     return Cpp17EqualityComparable::is_equal(
         ((array_back_193(LvalueRef::bind(&(*x_)._M_current))).as_ptr()
             as *const RandomAccessIterator<i32>)
@@ -5637,17 +5619,19 @@ pub unsafe fn operator_cmp_194(
         Const<std_ranges_adjacent_view_std_ranges_ref_view_std_vector_int____2___Iterator_true_>,
     >,
 ) -> libcc2rs::StrongOrdering {
-    let x_ = (x_.as_ptr() as *const std_ranges_adjacent_view_std_ranges_ref_view_std_vector_int____2___Iterator_true_ );
-    let y_ = (y_.as_ptr() as *const std_ranges_adjacent_view_std_ranges_ref_view_std_vector_int____2___Iterator_true_ );
-    return ({
+    let x_ = x_.as_ptr()
+        as *const std_ranges_adjacent_view_std_ranges_ref_view_std_vector_int____2___Iterator_true_;
+    let y_ = y_.as_ptr()
+        as *const std_ranges_adjacent_view_std_ranges_ref_view_std_vector_int____2___Iterator_true_;
+    return {
         let _a: *const RandomAccessIterator<i32> =
-            ((array_back_193(LvalueRef::bind(&(*x_)._M_current))).as_ptr()
-                as *const RandomAccessIterator<i32>);
+            (array_back_193(LvalueRef::bind(&(*x_)._M_current))).as_ptr()
+                as *const RandomAccessIterator<i32>;
         let _b: *const RandomAccessIterator<i32> =
-            ((array_back_193(LvalueRef::bind(&(*y_)._M_current))).as_ptr()
-                as *const RandomAccessIterator<i32>);
+            (array_back_193(LvalueRef::bind(&(*y_)._M_current))).as_ptr()
+                as *const RandomAccessIterator<i32>;
         __normal_iterator_operator_Spaceship_107(LvalueRef::bind(_a), LvalueRef::bind(_b))
-    });
+    };
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -5664,8 +5648,8 @@ impl std_ranges_adjacent_view_std_ranges_ref_view_std_vector_int____2___Iterator
         first_: ParameterObject<RandomAccessIterator<i32>>,
         last_: ParameterObject<RandomAccessIterator<i32>>,
     ) {
-        let first_ = (first_.as_ptr() as *mut RandomAccessIterator<i32>);
-        let last_ = (last_.as_ptr() as *mut RandomAccessIterator<i32>);
+        let first_ = first_.as_ptr() as *mut RandomAccessIterator<i32>;
+        let last_ = last_.as_ptr() as *mut RandomAccessIterator<i32>;
         (&raw mut (*this)._M_current).write(std::array::from_fn::<_, 2, _>(|_| {
             RandomAccessIterator::default()
         }));
@@ -5683,16 +5667,16 @@ impl std_ranges_adjacent_view_std_ranges_ref_view_std_vector_int____2___Iterator
                     .as_ptr();
                 {
                     temporary!(__tmp_37: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
-                    ({
+                    {
                         temporary!(
                             __tmp_37,
                             Constructor::construct(
-                                (&raw mut __tmp_37),
+                                &raw mut __tmp_37,
                                 ((last_).bind_lvalue_const(),)
                             )
                         );
                         std_ranges___advance_fn :: operator_call_3_class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int____class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int___ ( LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut advance_133)) ) , LvalueRef ::bind ( first_ ) , 1_i64 , ParameterObject::bind(& mut __tmp_37) , )
-                    })
+                    }
                 };
             }
         }
@@ -5703,20 +5687,20 @@ impl std_ranges_adjacent_view_std_ranges_ref_view_std_vector_int____2___Iterator
         first_: ParameterObject<RandomAccessIterator<i32>>,
         last_: ParameterObject<RandomAccessIterator<i32>>,
     ) {
-        let first_ = (first_.as_ptr() as *mut RandomAccessIterator<i32>);
-        let last_ = (last_.as_ptr() as *mut RandomAccessIterator<i32>);
+        let first_ = first_.as_ptr() as *mut RandomAccessIterator<i32>;
+        let last_ = last_.as_ptr() as *mut RandomAccessIterator<i32>;
         (&raw mut (*this)._M_current).write(std::array::from_fn::<_, 2, _>(|_| {
             RandomAccessIterator::default()
         }));
         {
             {
                 let mut i_: usize = 0_usize;
-                'loop_: while ((i_) < (2_u64 as usize)) {
+                'loop_: while (i_) < (2_u64 as usize) {
                     'for_body: {
                         CopyAssignable::copy_assign(
                             (&mut (&mut (*this))._M_current[(((2_u64 as u64).wrapping_sub(1_u64)
                                 as u64)
-                                .wrapping_sub((i_ as u64)))
+                                .wrapping_sub(i_ as u64))
                                 as usize])
                                 .bind_lvalue(),
                             (last_).bind_lvalue_const(),
@@ -5724,16 +5708,16 @@ impl std_ranges_adjacent_view_std_ranges_ref_view_std_vector_int____2___Iterator
                         .as_ptr();
                         {
                             temporary!(__tmp_38: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
-                            ({
+                            {
                                 temporary!(
                                     __tmp_38,
                                     Constructor::construct(
-                                        (&raw mut __tmp_38),
+                                        &raw mut __tmp_38,
                                         ((first_).bind_lvalue_const(),)
                                     )
                                 );
-                                std_ranges___advance_fn :: operator_call_3_class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int____class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int___ ( LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut advance_133)) ) , LvalueRef ::bind ( last_ ) , ( - 1_i32 as i64 ) , ParameterObject::bind(& mut __tmp_38) , )
-                            })
+                                std_ranges___advance_fn :: operator_call_3_class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int____class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int___ ( LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut advance_133)) ) , LvalueRef ::bind ( last_ ) ,   - 1_i32 as i64   , ParameterObject::bind(& mut __tmp_38) , )
+                            }
                         };
                     }
                     i_.prefix_inc();
@@ -5753,12 +5737,12 @@ impl std_ranges_adjacent_view_std_ranges_ref_view_std_vector_int____2___Iterator
         }));
     }
     pub unsafe fn operator_deref(this: LvalueRef<Const<Self>>) -> std_tuple_int_ref__int_ref_ {
-        let this = (this.as_ptr() as *const std_ranges_adjacent_view_std_ranges_ref_view_std_vector_int____2___Iterator_true_ );
+        let this =  this.as_ptr() as *const std_ranges_adjacent_view_std_ranges_ref_view_std_vector_int____2___Iterator_true_  ;
         let mut f_: FnPtr<Generic> = lambda!(Generic, {}, |i_: LvalueRef<
             Const<RandomAccessIterator<i32>>,
         >|
          -> LvalueRef<i32> {
-            let i_ = (i_.as_ptr() as *const RandomAccessIterator<i32>);
+            let i_ = i_.as_ptr() as *const RandomAccessIterator<i32>;
             return LvalueRef::bind(
                 &mut (*((Indirection::indirection((i_).bind_lvalue_const())).as_ptr() as *mut i32)),
             );
@@ -5772,7 +5756,7 @@ impl std_ranges_adjacent_view_std_ranges_ref_view_std_vector_int____2___Iterator
         this: LvalueRef<Self>,
     ) -> LvalueRef<std_ranges_adjacent_view_std_ranges_ref_view_std_vector_int____2___Iterator_true_>
     {
-        let this = (this.as_ptr() as *mut std_ranges_adjacent_view_std_ranges_ref_view_std_vector_int____2___Iterator_true_ );
+        let this =  this.as_ptr() as *mut std_ranges_adjacent_view_std_ranges_ref_view_std_vector_int____2___Iterator_true_  ;
         {
             let mut __begin1: *mut RandomAccessIterator<i32> =
                 array_begin_195(LvalueRef::bind(&mut (*this)._M_current));
@@ -5806,17 +5790,17 @@ pub unsafe fn operator_cmp_197(
         Const<std_ranges_adjacent_view_std_ranges_ref_view_std_vector_int____2___Iterator_false_>,
     >,
 ) -> libcc2rs::StrongOrdering {
-    let x_ = (x_.as_ptr() as *const std_ranges_adjacent_view_std_ranges_ref_view_std_vector_int____2___Iterator_false_ );
-    let y_ = (y_.as_ptr() as *const std_ranges_adjacent_view_std_ranges_ref_view_std_vector_int____2___Iterator_false_ );
-    return ({
+    let x_ =  x_.as_ptr() as *const std_ranges_adjacent_view_std_ranges_ref_view_std_vector_int____2___Iterator_false_  ;
+    let y_ =  y_.as_ptr() as *const std_ranges_adjacent_view_std_ranges_ref_view_std_vector_int____2___Iterator_false_  ;
+    return {
         let _a: *const RandomAccessIterator<i32> =
-            ((array_back_193(LvalueRef::bind(&(*x_)._M_current))).as_ptr()
-                as *const RandomAccessIterator<i32>);
+            (array_back_193(LvalueRef::bind(&(*x_)._M_current))).as_ptr()
+                as *const RandomAccessIterator<i32>;
         let _b: *const RandomAccessIterator<i32> =
-            ((array_back_193(LvalueRef::bind(&(*y_)._M_current))).as_ptr()
-                as *const RandomAccessIterator<i32>);
+            (array_back_193(LvalueRef::bind(&(*y_)._M_current))).as_ptr()
+                as *const RandomAccessIterator<i32>;
         __normal_iterator_operator_Spaceship_107(LvalueRef::bind(_a), LvalueRef::bind(_b))
-    });
+    };
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -5840,12 +5824,12 @@ impl std_ranges_adjacent_view_std_ranges_ref_view_std_vector_int____2___Iterator
         }));
     }
     pub unsafe fn operator_deref(this: LvalueRef<Const<Self>>) -> std_tuple_int_ref__int_ref_ {
-        let this = (this.as_ptr() as *const std_ranges_adjacent_view_std_ranges_ref_view_std_vector_int____2___Iterator_false_ );
+        let this =  this.as_ptr() as *const std_ranges_adjacent_view_std_ranges_ref_view_std_vector_int____2___Iterator_false_  ;
         let mut f_: FnPtr<Generic> = lambda!(Generic, {}, |i_: LvalueRef<
             Const<RandomAccessIterator<i32>>,
         >|
          -> LvalueRef<i32> {
-            let i_ = (i_.as_ptr() as *const RandomAccessIterator<i32>);
+            let i_ = i_.as_ptr() as *const RandomAccessIterator<i32>;
             return LvalueRef::bind(
                 &mut (*((Indirection::indirection((i_).bind_lvalue_const())).as_ptr() as *mut i32)),
             );
@@ -5890,7 +5874,7 @@ impl std_ranges_adjacent_view_std_ranges_ref_view_std_vector_int__std_allocator_
     pub unsafe fn begin_4(
         this: LvalueRef<Const<Self>>,
     ) -> std_ranges_adjacent_view_std_ranges_ref_view_std_vector_int____2___Iterator_true_ {
-        let this = (this.as_ptr() as *const std_ranges_adjacent_view_std_ranges_ref_view_std_vector_int__std_allocator_int_____2_ );
+        let this =  this.as_ptr() as *const std_ranges_adjacent_view_std_ranges_ref_view_std_vector_int__std_allocator_int_____2_  ;
         {
             temporary!(__tmp_39: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
             temporary!(__tmp_40: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
@@ -5904,7 +5888,7 @@ impl std_ranges_adjacent_view_std_ranges_ref_view_std_vector_int__std_allocator_
     pub unsafe fn end_6(
         this: LvalueRef<Const<Self>>,
     ) -> std_ranges_adjacent_view_std_ranges_ref_view_std_vector_int____2___Iterator_true_ {
-        let this = (this.as_ptr() as *const std_ranges_adjacent_view_std_ranges_ref_view_std_vector_int__std_allocator_int_____2_ );
+        let this =  this.as_ptr() as *const std_ranges_adjacent_view_std_ranges_ref_view_std_vector_int__std_allocator_int_____2_  ;
         {
             {
                 temporary!(__tmp_41: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
@@ -5932,8 +5916,8 @@ impl std_ranges_views__Adjacent_2_ {
         this: LvalueRef<Const<Self>>,
         r_: LvalueRef<CxxVector<i32>>,
     ) -> std_ranges_adjacent_view_std_ranges_ref_view_std_vector_int__std_allocator_int_____2_ {
-        let this = (this.as_ptr() as *const std_ranges_views__Adjacent_2_);
-        let r_ = (r_.as_ptr() as *mut CxxVector<i32>);
+        let this = this.as_ptr() as *const std_ranges_views__Adjacent_2_;
+        let r_ = r_.as_ptr() as *mut CxxVector<i32>;
         {
             return {
                 let mut __v: std_ranges_adjacent_view_std_ranges_ref_view_std_vector_int__std_allocator_int_____2_  = ZeroInitialization::zero_init();
@@ -5951,25 +5935,25 @@ pub unsafe fn operator_eq_199(
     x_: LvalueRef<Const<std_ranges_adjacent_transform_view_std_ranges_ref_view_std_vector_int_____lambda_at_ranges_views_cxx23_cpp_82_24___2___Iterator_false_ >>,
     y_: LvalueRef<Const<std_ranges_adjacent_transform_view_std_ranges_ref_view_std_vector_int_____lambda_at_ranges_views_cxx23_cpp_82_24___2___Iterator_false_ >>,
 ) -> bool {
-    let x_ = (x_.as_ptr() as *const std_ranges_adjacent_transform_view_std_ranges_ref_view_std_vector_int_____lambda_at_ranges_views_cxx23_cpp_82_24___2___Iterator_false_ );
-    let y_ = (y_.as_ptr() as *const std_ranges_adjacent_transform_view_std_ranges_ref_view_std_vector_int_____lambda_at_ranges_views_cxx23_cpp_82_24___2___Iterator_false_ );
-    return ({
+    let x_ =  x_.as_ptr() as *const std_ranges_adjacent_transform_view_std_ranges_ref_view_std_vector_int_____lambda_at_ranges_views_cxx23_cpp_82_24___2___Iterator_false_  ;
+    let y_ =  y_.as_ptr() as *const std_ranges_adjacent_transform_view_std_ranges_ref_view_std_vector_int_____lambda_at_ranges_views_cxx23_cpp_82_24___2___Iterator_false_  ;
+    return {
         let _x_: *const std_ranges_adjacent_view_std_ranges_ref_view_std_vector_int____2___Iterator_true_  = & ( * x_ ) . _M_inner ;
         let _y_: *const std_ranges_adjacent_view_std_ranges_ref_view_std_vector_int____2___Iterator_true_  = & ( * y_ ) . _M_inner ;
         operator_eq_192(LvalueRef::bind(_x_), LvalueRef::bind(_y_))
-    });
+    };
 }
 pub unsafe fn operator_cmp_200(
     x_: LvalueRef<Const<std_ranges_adjacent_transform_view_std_ranges_ref_view_std_vector_int_____lambda_at_ranges_views_cxx23_cpp_82_24___2___Iterator_false_ >>,
     y_: LvalueRef<Const<std_ranges_adjacent_transform_view_std_ranges_ref_view_std_vector_int_____lambda_at_ranges_views_cxx23_cpp_82_24___2___Iterator_false_ >>,
 ) -> libcc2rs::StrongOrdering {
-    let x_ = (x_.as_ptr() as *const std_ranges_adjacent_transform_view_std_ranges_ref_view_std_vector_int_____lambda_at_ranges_views_cxx23_cpp_82_24___2___Iterator_false_ );
-    let y_ = (y_.as_ptr() as *const std_ranges_adjacent_transform_view_std_ranges_ref_view_std_vector_int_____lambda_at_ranges_views_cxx23_cpp_82_24___2___Iterator_false_ );
-    return ({
+    let x_ =  x_.as_ptr() as *const std_ranges_adjacent_transform_view_std_ranges_ref_view_std_vector_int_____lambda_at_ranges_views_cxx23_cpp_82_24___2___Iterator_false_  ;
+    let y_ =  y_.as_ptr() as *const std_ranges_adjacent_transform_view_std_ranges_ref_view_std_vector_int_____lambda_at_ranges_views_cxx23_cpp_82_24___2___Iterator_false_  ;
+    return {
         let _x_: *const std_ranges_adjacent_view_std_ranges_ref_view_std_vector_int____2___Iterator_true_  = & ( * x_ ) . _M_inner ;
         let _y_: *const std_ranges_adjacent_view_std_ranges_ref_view_std_vector_int____2___Iterator_true_  = & ( * y_ ) . _M_inner ;
         operator_cmp_194(LvalueRef::bind(_x_), LvalueRef::bind(_y_))
-    });
+    };
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -5978,7 +5962,7 @@ pub unsafe fn operator_cmp_200(
 #[is_three_way_comparable]
 #[derive(Clone, VaArg, CppRecord, TriviallyCopyable)]
 pub struct std_ranges_adjacent_transform_view_std_ranges_ref_view_std_vector_int_____lambda_at_ranges_views_cxx23_cpp_82_24___2___Iterator_false_ { _M_parent : *mut std_ranges_adjacent_transform_view_std_ranges_ref_view_std_vector_int__std_allocator_int______lambda_at_ranges_views_cxx23_cpp_82_24___2_ , _M_inner : std_ranges_adjacent_view_std_ranges_ref_view_std_vector_int____2___Iterator_true_ , }
-impl std_ranges_adjacent_transform_view_std_ranges_ref_view_std_vector_int_____lambda_at_ranges_views_cxx23_cpp_82_24___2___Iterator_false_ { unsafe fn constructor_1(this: *mut Self, parent_: LvalueRef<std_ranges_adjacent_transform_view_std_ranges_ref_view_std_vector_int__std_allocator_int______lambda_at_ranges_views_cxx23_cpp_82_24___2_ >, mut inner_: std_ranges_adjacent_view_std_ranges_ref_view_std_vector_int____2___Iterator_true_ , ) { let parent_ = (parent_.as_ptr() as *mut std_ranges_adjacent_transform_view_std_ranges_ref_view_std_vector_int__std_allocator_int______lambda_at_ranges_views_cxx23_cpp_82_24___2_ ); (&raw mut (*this)._M_parent).write((parent_ ) ); (&raw mut (*this)._M_inner).write(inner_ .clone() ); } unsafe fn _S_iter_cat ( ) -> InputIteratorTag { ;
+impl std_ranges_adjacent_transform_view_std_ranges_ref_view_std_vector_int_____lambda_at_ranges_views_cxx23_cpp_82_24___2___Iterator_false_ { unsafe fn constructor_1(this: *mut Self, parent_: LvalueRef<std_ranges_adjacent_transform_view_std_ranges_ref_view_std_vector_int__std_allocator_int______lambda_at_ranges_views_cxx23_cpp_82_24___2_ >, mut inner_: std_ranges_adjacent_view_std_ranges_ref_view_std_vector_int____2___Iterator_true_ , ) { let parent_ =  parent_.as_ptr() as *mut std_ranges_adjacent_transform_view_std_ranges_ref_view_std_vector_int__std_allocator_int______lambda_at_ranges_views_cxx23_cpp_82_24___2_  ; (&raw mut (*this)._M_parent).write( parent_   ); (&raw mut (*this)._M_inner).write(inner_ .clone() ); } unsafe fn _S_iter_cat ( ) -> InputIteratorTag { ;
 ;
 ;
 ;
@@ -5988,10 +5972,10 @@ impl std_ranges_adjacent_transform_view_std_ranges_ref_view_std_vector_int_____l
 ;
 { return InputIteratorTag ;
 } panic!("ub: non-void function does not return a value") } pub unsafe fn constructor_2(this: *mut Self, ) { (&raw mut (*this)._M_parent).write(std::ptr::null_mut() ); std_ranges_adjacent_view_std_ranges_ref_view_std_vector_int____2___Iterator_true_::constructor_3(&raw mut (*this)._M_inner) ;
-} pub unsafe fn operator_deref ( this: LvalueRef<Const<Self>> , ) -> i32 { let this = (this.as_ptr() as *const std_ranges_adjacent_transform_view_std_ranges_ref_view_std_vector_int_____lambda_at_ranges_views_cxx23_cpp_82_24___2___Iterator_false_ ); return { temporary!(__tmp_43: FnPtr<Generic> = ZeroInitialization::zero_init());( { temporary!(__tmp_43 = lambda! ( Generic , { let this_ : *const std_ranges_adjacent_transform_view_std_ranges_ref_view_std_vector_int_____lambda_at_ranges_views_cxx23_cpp_82_24___2___Iterator_false_ = this ;
-} , | iters__0: LvalueRef<Const<RandomAccessIterator<i32> >>, iters__1: LvalueRef<Const<RandomAccessIterator<i32> >>, | -> i32 { let iters__0 = (iters__0.as_ptr() as *const RandomAccessIterator<i32> ); let iters__1 = (iters__1.as_ptr() as *const RandomAccessIterator<i32> ); return ( { let _args_1: *mut i32  = & mut ( * ((Indirection::indirection((iters__0 ).bind_lvalue_const())).as_ptr() as *mut i32 ) ) ; let _args_2: *mut i32  = & mut ( * ((Indirection::indirection((iters__1 ).bind_lvalue_const())).as_ptr() as *mut i32 ) ) ; __invoke_33 ( LvalueRef ::bind ( & mut ( * ((std_ranges___detail___box__lambda_at_ranges_views_cxx23_cpp_82_24__ :: operator_deref_12 ( LvalueRef::bind(&raw mut ( * ( * this_ ) . _M_parent ) . _M_fun ) , ) ).as_ptr() as *mut FnPtr<fn(i32 ,i32 ,) -> i32 > ) ) ) , LvalueRef ::bind ( _args_1 ) , LvalueRef ::bind ( _args_2 ) , ) } ) ;
-} ) ); let _t: *const [RandomAccessIterator<i32>; 2]  = & ( * this ) . _M_inner . _M_current ; apply_97 ( RvalueRef ::bind ( & mut __tmp_43 ) , LvalueRef ::bind ( _t ) , ) } ) } ;
-} pub unsafe fn operator_inc_6 ( this: LvalueRef<Self> , ) -> LvalueRef<std_ranges_adjacent_transform_view_std_ranges_ref_view_std_vector_int_____lambda_at_ranges_views_cxx23_cpp_82_24___2___Iterator_false_ > { let this = (this.as_ptr() as *mut std_ranges_adjacent_transform_view_std_ranges_ref_view_std_vector_int_____lambda_at_ranges_views_cxx23_cpp_82_24___2___Iterator_false_ ); std_ranges_adjacent_view_std_ranges_ref_view_std_vector_int____2___Iterator_true_ :: operator_inc_7 ( LvalueRef::bind(&raw mut ( * this ) . _M_inner ) , ) ;
+} pub unsafe fn operator_deref ( this: LvalueRef<Const<Self>> , ) -> i32 { let this =  this.as_ptr() as *const std_ranges_adjacent_transform_view_std_ranges_ref_view_std_vector_int_____lambda_at_ranges_views_cxx23_cpp_82_24___2___Iterator_false_  ; return { temporary!(__tmp_43: FnPtr<Generic> = ZeroInitialization::zero_init());  { temporary!(__tmp_43 = lambda! ( Generic , { let this_ : *const std_ranges_adjacent_transform_view_std_ranges_ref_view_std_vector_int_____lambda_at_ranges_views_cxx23_cpp_82_24___2___Iterator_false_ = this ;
+} , | iters__0: LvalueRef<Const<RandomAccessIterator<i32> >>, iters__1: LvalueRef<Const<RandomAccessIterator<i32> >>, | -> i32 { let iters__0 =  iters__0.as_ptr() as *const RandomAccessIterator<i32>  ; let iters__1 =  iters__1.as_ptr() as *const RandomAccessIterator<i32>  ; return   { let _args_1: *mut i32  = & mut ( * ((Indirection::indirection((iters__0 ).bind_lvalue_const())).as_ptr() as *mut i32 ) ) ; let _args_2: *mut i32  = & mut ( * ((Indirection::indirection((iters__1 ).bind_lvalue_const())).as_ptr() as *mut i32 ) ) ; __invoke_33 ( LvalueRef ::bind ( & mut ( * ((std_ranges___detail___box__lambda_at_ranges_views_cxx23_cpp_82_24__ :: operator_deref_12 ( LvalueRef::bind(&raw mut ( * ( * this_ ) . _M_parent ) . _M_fun ) , ) ).as_ptr() as *mut FnPtr<fn(i32 ,i32 ,) -> i32 > ) ) ) , LvalueRef ::bind ( _args_1 ) , LvalueRef ::bind ( _args_2 ) , ) }   ;
+} ) ); let _t: *const [RandomAccessIterator<i32>; 2]  = & ( * this ) . _M_inner . _M_current ; apply_97 ( RvalueRef ::bind ( & mut __tmp_43 ) , LvalueRef ::bind ( _t ) , ) }   } ;
+} pub unsafe fn operator_inc_6 ( this: LvalueRef<Self> , ) -> LvalueRef<std_ranges_adjacent_transform_view_std_ranges_ref_view_std_vector_int_____lambda_at_ranges_views_cxx23_cpp_82_24___2___Iterator_false_ > { let this =  this.as_ptr() as *mut std_ranges_adjacent_transform_view_std_ranges_ref_view_std_vector_int_____lambda_at_ranges_views_cxx23_cpp_82_24___2___Iterator_false_  ; std_ranges_adjacent_view_std_ranges_ref_view_std_vector_int____2___Iterator_true_ :: operator_inc_7 ( LvalueRef::bind(&raw mut ( * this ) . _M_inner ) , ) ;
 return LvalueRef ::bind ( & mut ( * this ) ) ;
 } }
 impl IteratorTraits for std_ranges_adjacent_transform_view_std_ranges_ref_view_std_vector_int_____lambda_at_ranges_views_cxx23_cpp_82_24___2___Iterator_false_ { type DifferenceType = i64 ; type ValueType = i32 ; type Pointer = () ; type Reference = i32 ; type IteratorCategory = InputIteratorTag ; }
@@ -5999,13 +5983,13 @@ pub unsafe fn operator_cmp_201(
     x_: LvalueRef<Const<std_ranges_adjacent_transform_view_std_ranges_ref_view_std_vector_int_____lambda_at_ranges_views_cxx23_cpp_82_24___2___Iterator_true_ >>,
     y_: LvalueRef<Const<std_ranges_adjacent_transform_view_std_ranges_ref_view_std_vector_int_____lambda_at_ranges_views_cxx23_cpp_82_24___2___Iterator_true_ >>,
 ) -> libcc2rs::StrongOrdering {
-    let x_ = (x_.as_ptr() as *const std_ranges_adjacent_transform_view_std_ranges_ref_view_std_vector_int_____lambda_at_ranges_views_cxx23_cpp_82_24___2___Iterator_true_ );
-    let y_ = (y_.as_ptr() as *const std_ranges_adjacent_transform_view_std_ranges_ref_view_std_vector_int_____lambda_at_ranges_views_cxx23_cpp_82_24___2___Iterator_true_ );
-    return ({
+    let x_ =  x_.as_ptr() as *const std_ranges_adjacent_transform_view_std_ranges_ref_view_std_vector_int_____lambda_at_ranges_views_cxx23_cpp_82_24___2___Iterator_true_  ;
+    let y_ =  y_.as_ptr() as *const std_ranges_adjacent_transform_view_std_ranges_ref_view_std_vector_int_____lambda_at_ranges_views_cxx23_cpp_82_24___2___Iterator_true_  ;
+    return {
         let _x_: *const std_ranges_adjacent_view_std_ranges_ref_view_std_vector_int____2___Iterator_true_  = & ( * x_ ) . _M_inner ;
         let _y_: *const std_ranges_adjacent_view_std_ranges_ref_view_std_vector_int____2___Iterator_true_  = & ( * y_ ) . _M_inner ;
         operator_cmp_194(LvalueRef::bind(_x_), LvalueRef::bind(_y_))
-    });
+    };
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -6024,9 +6008,9 @@ impl std_ranges_adjacent_transform_view_std_ranges_ref_view_std_vector_int_____l
 ;
 { return InputIteratorTag ;
 } panic!("ub: non-void function does not return a value") } pub unsafe fn constructor_2(this: *mut Self, ) { (&raw mut (*this)._M_parent).write(std::ptr::null() ); std_ranges_adjacent_view_std_ranges_ref_view_std_vector_int____2___Iterator_true_::constructor_3(&raw mut (*this)._M_inner) ;
-} pub unsafe fn operator_deref ( this: LvalueRef<Const<Self>> , ) -> i32 { let this = (this.as_ptr() as *const std_ranges_adjacent_transform_view_std_ranges_ref_view_std_vector_int_____lambda_at_ranges_views_cxx23_cpp_82_24___2___Iterator_true_ ); return { temporary!(__tmp_44: FnPtr<Generic> = ZeroInitialization::zero_init());( { temporary!(__tmp_44 = lambda! ( Generic , { let this_ : *const std_ranges_adjacent_transform_view_std_ranges_ref_view_std_vector_int_____lambda_at_ranges_views_cxx23_cpp_82_24___2___Iterator_true_ = this ;
-} , | iters__0: LvalueRef<Const<RandomAccessIterator<i32> >>, iters__1: LvalueRef<Const<RandomAccessIterator<i32> >>, | -> i32 { let iters__0 = (iters__0.as_ptr() as *const RandomAccessIterator<i32> ); let iters__1 = (iters__1.as_ptr() as *const RandomAccessIterator<i32> ); return ( { let _args_1: *mut i32  = & mut ( * ((Indirection::indirection((iters__0 ).bind_lvalue_const())).as_ptr() as *mut i32 ) ) ; let _args_2: *mut i32  = & mut ( * ((Indirection::indirection((iters__1 ).bind_lvalue_const())).as_ptr() as *mut i32 ) ) ; __invoke_42 ( LvalueRef ::bind ( & ( * ((std_ranges___detail___box__lambda_at_ranges_views_cxx23_cpp_82_24__ :: operator_deref_13 ( LvalueRef::bind(&raw const ( * ( * this_ ) . _M_parent ) . _M_fun ) , ) ).as_ptr() as *const FnPtr<fn(i32 ,i32 ,) -> i32 > ) ) ) , LvalueRef ::bind ( _args_1 ) , LvalueRef ::bind ( _args_2 ) , ) } ) ;
-} ) ); let _t: *const [RandomAccessIterator<i32>; 2]  = & ( * this ) . _M_inner . _M_current ; apply_101 ( RvalueRef ::bind ( & mut __tmp_44 ) , LvalueRef ::bind ( _t ) , ) } ) } ;
+} pub unsafe fn operator_deref ( this: LvalueRef<Const<Self>> , ) -> i32 { let this =  this.as_ptr() as *const std_ranges_adjacent_transform_view_std_ranges_ref_view_std_vector_int_____lambda_at_ranges_views_cxx23_cpp_82_24___2___Iterator_true_  ; return { temporary!(__tmp_44: FnPtr<Generic> = ZeroInitialization::zero_init());  { temporary!(__tmp_44 = lambda! ( Generic , { let this_ : *const std_ranges_adjacent_transform_view_std_ranges_ref_view_std_vector_int_____lambda_at_ranges_views_cxx23_cpp_82_24___2___Iterator_true_ = this ;
+} , | iters__0: LvalueRef<Const<RandomAccessIterator<i32> >>, iters__1: LvalueRef<Const<RandomAccessIterator<i32> >>, | -> i32 { let iters__0 =  iters__0.as_ptr() as *const RandomAccessIterator<i32>  ; let iters__1 =  iters__1.as_ptr() as *const RandomAccessIterator<i32>  ; return   { let _args_1: *mut i32  = & mut ( * ((Indirection::indirection((iters__0 ).bind_lvalue_const())).as_ptr() as *mut i32 ) ) ; let _args_2: *mut i32  = & mut ( * ((Indirection::indirection((iters__1 ).bind_lvalue_const())).as_ptr() as *mut i32 ) ) ; __invoke_42 ( LvalueRef ::bind ( & ( * ((std_ranges___detail___box__lambda_at_ranges_views_cxx23_cpp_82_24__ :: operator_deref_13 ( LvalueRef::bind(&raw const ( * ( * this_ ) . _M_parent ) . _M_fun ) , ) ).as_ptr() as *const FnPtr<fn(i32 ,i32 ,) -> i32 > ) ) ) , LvalueRef ::bind ( _args_1 ) , LvalueRef ::bind ( _args_2 ) , ) }   ;
+} ) ); let _t: *const [RandomAccessIterator<i32>; 2]  = & ( * this ) . _M_inner . _M_current ; apply_101 ( RvalueRef ::bind ( & mut __tmp_44 ) , LvalueRef ::bind ( _t ) , ) }   } ;
 } }
 impl IteratorTraits for std_ranges_adjacent_transform_view_std_ranges_ref_view_std_vector_int_____lambda_at_ranges_views_cxx23_cpp_82_24___2___Iterator_true_ { type DifferenceType = i64 ; type ValueType = i32 ; type Pointer = () ; type Reference = i32 ; type IteratorCategory = InputIteratorTag ; }
 #[repr(C)]
@@ -6037,9 +6021,9 @@ impl IteratorTraits for std_ranges_adjacent_transform_view_std_ranges_ref_view_s
 pub struct std_ranges_adjacent_transform_view_std_ranges_ref_view_std_vector_int__std_allocator_int______lambda_at_ranges_views_cxx23_cpp_82_24___2_ { pub __base : std_ranges_view_interface_std_ranges_adjacent_transform_view_std_ranges_ref_view_std_vector_int__std_allocator_int______lambda_at_ranges_views_cxx23_cpp_82_24___2__ , _M_fun : std_ranges___detail___box__lambda_at_ranges_views_cxx23_cpp_82_24__ , _M_inner : std_ranges_adjacent_view_std_ranges_ref_view_std_vector_int__std_allocator_int_____2_ , }
 impl std_ranges_adjacent_transform_view_std_ranges_ref_view_std_vector_int__std_allocator_int______lambda_at_ranges_views_cxx23_cpp_82_24___2_ { pub unsafe fn constructor_2(this: *mut Self, mut base_: std_ranges_ref_view_std_vector_int__std_allocator_int___ , mut fun_: FnPtr<fn(i32 ,i32 ,) -> i32 > , ) { (&raw mut (*this).__base).write(<std_ranges_view_interface_std_ranges_adjacent_transform_view_std_ranges_ref_view_std_vector_int__std_allocator_int______lambda_at_ranges_views_cxx23_cpp_82_24___2__ >::default() ); std_ranges___detail___box__lambda_at_ranges_views_cxx23_cpp_82_24__::constructor_3(&raw mut (*this)._M_fun, RvalueRef::bind(& mut fun_ )) ;
 std_ranges_adjacent_view_std_ranges_ref_view_std_vector_int__std_allocator_int_____2_::constructor_2(&raw mut (*this)._M_inner, base_ ) ;
-} pub unsafe fn begin_3 ( this: LvalueRef<Self> , ) -> std_ranges_adjacent_transform_view_std_ranges_ref_view_std_vector_int_____lambda_at_ranges_views_cxx23_cpp_82_24___2___Iterator_false_ { let this = (this.as_ptr() as *mut std_ranges_adjacent_transform_view_std_ranges_ref_view_std_vector_int__std_allocator_int______lambda_at_ranges_views_cxx23_cpp_82_24___2_ ); return { let mut __v: std_ranges_adjacent_transform_view_std_ranges_ref_view_std_vector_int_____lambda_at_ranges_views_cxx23_cpp_82_24___2___Iterator_false_  = ZeroInitialization::zero_init(); std_ranges_adjacent_transform_view_std_ranges_ref_view_std_vector_int_____lambda_at_ranges_views_cxx23_cpp_82_24___2___Iterator_false_::constructor_1(&raw mut __v, LvalueRef::bind(& mut ( * this ) ), std_ranges_adjacent_view_std_ranges_ref_view_std_vector_int__std_allocator_int_____2_::begin_4 ( LvalueRef::bind(&raw const ( * this ) . _M_inner ) , ) ) ;
+} pub unsafe fn begin_3 ( this: LvalueRef<Self> , ) -> std_ranges_adjacent_transform_view_std_ranges_ref_view_std_vector_int_____lambda_at_ranges_views_cxx23_cpp_82_24___2___Iterator_false_ { let this =  this.as_ptr() as *mut std_ranges_adjacent_transform_view_std_ranges_ref_view_std_vector_int__std_allocator_int______lambda_at_ranges_views_cxx23_cpp_82_24___2_  ; return { let mut __v: std_ranges_adjacent_transform_view_std_ranges_ref_view_std_vector_int_____lambda_at_ranges_views_cxx23_cpp_82_24___2___Iterator_false_  = ZeroInitialization::zero_init(); std_ranges_adjacent_transform_view_std_ranges_ref_view_std_vector_int_____lambda_at_ranges_views_cxx23_cpp_82_24___2___Iterator_false_::constructor_1(&raw mut __v, LvalueRef::bind(& mut ( * this ) ), std_ranges_adjacent_view_std_ranges_ref_view_std_vector_int__std_allocator_int_____2_::begin_4 ( LvalueRef::bind(&raw const ( * this ) . _M_inner ) , ) ) ;
 __v } ;
-} pub unsafe fn end_5 ( this: LvalueRef<Self> , ) -> std_ranges_adjacent_transform_view_std_ranges_ref_view_std_vector_int_____lambda_at_ranges_views_cxx23_cpp_82_24___2___Iterator_false_ { let this = (this.as_ptr() as *mut std_ranges_adjacent_transform_view_std_ranges_ref_view_std_vector_int__std_allocator_int______lambda_at_ranges_views_cxx23_cpp_82_24___2_ ); { return { let mut __v: std_ranges_adjacent_transform_view_std_ranges_ref_view_std_vector_int_____lambda_at_ranges_views_cxx23_cpp_82_24___2___Iterator_false_  = ZeroInitialization::zero_init(); std_ranges_adjacent_transform_view_std_ranges_ref_view_std_vector_int_____lambda_at_ranges_views_cxx23_cpp_82_24___2___Iterator_false_::constructor_1(&raw mut __v, LvalueRef::bind(& mut ( * this ) ), std_ranges_adjacent_view_std_ranges_ref_view_std_vector_int__std_allocator_int_____2_::end_6 ( LvalueRef::bind(&raw const ( * this ) . _M_inner ) , ) ) ;
+} pub unsafe fn end_5 ( this: LvalueRef<Self> , ) -> std_ranges_adjacent_transform_view_std_ranges_ref_view_std_vector_int_____lambda_at_ranges_views_cxx23_cpp_82_24___2___Iterator_false_ { let this =  this.as_ptr() as *mut std_ranges_adjacent_transform_view_std_ranges_ref_view_std_vector_int__std_allocator_int______lambda_at_ranges_views_cxx23_cpp_82_24___2_  ; { return { let mut __v: std_ranges_adjacent_transform_view_std_ranges_ref_view_std_vector_int_____lambda_at_ranges_views_cxx23_cpp_82_24___2___Iterator_false_  = ZeroInitialization::zero_init(); std_ranges_adjacent_transform_view_std_ranges_ref_view_std_vector_int_____lambda_at_ranges_views_cxx23_cpp_82_24___2___Iterator_false_::constructor_1(&raw mut __v, LvalueRef::bind(& mut ( * this ) ), std_ranges_adjacent_view_std_ranges_ref_view_std_vector_int__std_allocator_int_____2_::end_6 ( LvalueRef::bind(&raw const ( * this ) . _M_inner ) , ) ) ;
 __v } ;
 } panic!("ub: non-void function does not return a value") } }
 pub static mut _S_arity_202: libcc2rs::LazyStatic<i32> = libcc2rs::LazyStatic::new(|| unsafe { 2 });
@@ -6055,9 +6039,9 @@ pub struct std_ranges_views__AdjacentTransform_2_ {
 }
 impl std_ranges_views__AdjacentTransform_2_ {
     pub unsafe fn operator_call_1_class_std_vector_int__ref_const_class__lambda_at_ranges_views_cxx23_cpp_82_24__ref ( this: LvalueRef<Const<Self>> , r_: LvalueRef<CxxVector<i32> >, f_: LvalueRef<Const<FnPtr<fn(i32 ,i32 ,) -> i32 > >>, ) -> std_ranges_adjacent_transform_view_std_ranges_ref_view_std_vector_int__std_allocator_int______lambda_at_ranges_views_cxx23_cpp_82_24___2_{
-        let this = (this.as_ptr() as *const std_ranges_views__AdjacentTransform_2_);
-        let r_ = (r_.as_ptr() as *mut CxxVector<i32>);
-        let f_ = (f_.as_ptr() as *const FnPtr<fn(i32, i32) -> i32>);
+        let this = this.as_ptr() as *const std_ranges_views__AdjacentTransform_2_;
+        let r_ = r_.as_ptr() as *mut CxxVector<i32>;
+        let f_ = f_.as_ptr() as *const FnPtr<fn(i32, i32) -> i32>;
         {
             return {
                 let mut __v: std_ranges_adjacent_transform_view_std_ranges_ref_view_std_vector_int__std_allocator_int______lambda_at_ranges_views_cxx23_cpp_82_24___2_  = ZeroInitialization::zero_init();
@@ -6080,10 +6064,10 @@ pub unsafe fn operator_eq_205(
         Const<std_ranges_chunk_view_std_ranges_ref_view_std_vector_int_____Iterator_true_>,
     >,
 ) -> bool {
-    let x_ = (x_.as_ptr()
-        as *const std_ranges_chunk_view_std_ranges_ref_view_std_vector_int_____Iterator_true_);
-    let y_ = (y_.as_ptr()
-        as *const std_ranges_chunk_view_std_ranges_ref_view_std_vector_int_____Iterator_true_);
+    let x_ = x_.as_ptr()
+        as *const std_ranges_chunk_view_std_ranges_ref_view_std_vector_int_____Iterator_true_;
+    let y_ = y_.as_ptr()
+        as *const std_ranges_chunk_view_std_ranges_ref_view_std_vector_int_____Iterator_true_;
     return Cpp17EqualityComparable::is_equal(
         (&(*x_)._M_current).bind_lvalue_const(),
         (&(*y_)._M_current).bind_lvalue_const(),
@@ -6097,15 +6081,15 @@ pub unsafe fn operator_cmp_206(
         Const<std_ranges_chunk_view_std_ranges_ref_view_std_vector_int_____Iterator_true_>,
     >,
 ) -> libcc2rs::StrongOrdering {
-    let x_ = (x_.as_ptr()
-        as *const std_ranges_chunk_view_std_ranges_ref_view_std_vector_int_____Iterator_true_);
-    let y_ = (y_.as_ptr()
-        as *const std_ranges_chunk_view_std_ranges_ref_view_std_vector_int_____Iterator_true_);
-    return ({
+    let x_ = x_.as_ptr()
+        as *const std_ranges_chunk_view_std_ranges_ref_view_std_vector_int_____Iterator_true_;
+    let y_ = y_.as_ptr()
+        as *const std_ranges_chunk_view_std_ranges_ref_view_std_vector_int_____Iterator_true_;
+    return {
         let _a: *const RandomAccessIterator<i32> = &(*x_)._M_current;
         let _b: *const RandomAccessIterator<i32> = &(*y_)._M_current;
         __normal_iterator_operator_Spaceship_107(LvalueRef::bind(_a), LvalueRef::bind(_b))
-    });
+    };
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -6126,9 +6110,9 @@ impl std_ranges_chunk_view_std_ranges_ref_view_std_vector_int_____Iterator_true_
         current_: ParameterObject<RandomAccessIterator<i32>>,
         mut missing_: i64,
     ) {
-        let current_ = (current_.as_ptr() as *mut RandomAccessIterator<i32>);
+        let current_ = current_.as_ptr() as *mut RandomAccessIterator<i32>;
         Constructor::construct(
-            (&raw mut (*this)._M_current),
+            &raw mut (*this)._M_current,
             ((current_).bind_lvalue_const(),),
         );
         std_ranges___access__End :: operator_call_2_const_class_std_ranges_ref_view_class_std_vector_int____ref ( LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut end_122)) ) , &raw mut (*this)._M_end , LvalueRef ::bind ( & ( * parent_ ) . _M_base ) , ) ;
@@ -6147,8 +6131,8 @@ impl std_ranges_chunk_view_std_ranges_ref_view_std_vector_int_____Iterator_true_
         (&raw mut (*this)._M_n).write(0_i64);
         (&raw mut (*this)._M_missing).write(0_i64);
     }    pub unsafe fn operator_deref ( this: LvalueRef<Const<Self>> , ) -> std_ranges_subrange___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_____std_ranges_subrange_kind_sized_{
-        let this = (this.as_ptr()
-            as *const std_ranges_chunk_view_std_ranges_ref_view_std_vector_int_____Iterator_true_);
+        let this = this.as_ptr()
+            as *const std_ranges_chunk_view_std_ranges_ref_view_std_vector_int_____Iterator_true_;
         let mut __do_while = true;
         'loop_: while __do_while || (false) {
             __do_while = false;
@@ -6158,19 +6142,19 @@ impl std_ranges_chunk_view_std_ranges_ref_view_std_vector_int_____Iterator_true_
             temporary!(__tmp_46: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
             temporary!(__tmp_47: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
             temporary!(__tmp_45: std_ranges_subrange___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_____std_ranges_subrange_kind_sized_ = ZeroInitialization::zero_init());
-            ({
-                temporary!(__tmp_45, std_ranges_subrange___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_____std_ranges_subrange_kind_sized_::constructor_2_1(&raw mut __tmp_45, ParameterObject::bind(temporary!(__tmp_46, Constructor::construct((&raw mut __tmp_46), ((& ( * this ) . _M_current ).bind_lvalue_const(),)) )) , ParameterObject::bind(temporary!(__tmp_47, Constructor::construct((&raw mut __tmp_47), ((& ( * this ) . _M_end ).bind_lvalue_const(),)) )) ) );
+            {
+                temporary!(__tmp_45, std_ranges_subrange___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_____std_ranges_subrange_kind_sized_::constructor_2_1(&raw mut __tmp_45, ParameterObject::bind(temporary!(__tmp_46, Constructor::construct( &raw mut __tmp_46 , ((& ( * this ) . _M_current ).bind_lvalue_const(),)) )) , ParameterObject::bind(temporary!(__tmp_47, Constructor::construct( &raw mut __tmp_47 , ((& ( * this ) . _M_end ).bind_lvalue_const(),)) )) ) );
                 let _n_: i64 = (*this)._M_n;
                 std_ranges_views__Take :: operator_call_1_class_std_ranges_subrange_class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int______long ( LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut take_169)) ) , RvalueRef ::bind ( & mut __tmp_45 ) , _n_ , )
-            })
+            }
         };
     }
     pub unsafe fn operator_inc_7(
         this: LvalueRef<Self>,
     ) -> LvalueRef<std_ranges_chunk_view_std_ranges_ref_view_std_vector_int_____Iterator_true_>
     {
-        let this = (this.as_ptr()
-            as *mut std_ranges_chunk_view_std_ranges_ref_view_std_vector_int_____Iterator_true_);
+        let this = this.as_ptr()
+            as *mut std_ranges_chunk_view_std_ranges_ref_view_std_vector_int_____Iterator_true_;
         let mut __do_while = true;
         'loop_: while __do_while || (false) {
             __do_while = false;
@@ -6178,18 +6162,18 @@ impl std_ranges_chunk_view_std_ranges_ref_view_std_vector_int_____Iterator_true_
         }
         {
             temporary!(__tmp_48: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
-            (*this)._M_missing = ({
+            (*this)._M_missing = {
                 let _it_: *mut RandomAccessIterator<i32> = &mut (*this)._M_current;
                 let _n_: i64 = (*this)._M_n;
                 temporary!(
                     __tmp_48,
                     Constructor::construct(
-                        (&raw mut __tmp_48),
+                        &raw mut __tmp_48,
                         ((&mut (*this)._M_end).bind_lvalue_const(),)
                     )
                 );
                 std_ranges___advance_fn :: operator_call_3_class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int____class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int___ ( LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut advance_133)) ) , LvalueRef ::bind ( _it_ ) , _n_ , ParameterObject::bind(& mut __tmp_48) , )
-            })
+            }
         };
         return LvalueRef::bind(&mut (*this));
     }
@@ -6211,15 +6195,15 @@ pub unsafe fn operator_cmp_207(
         Const<std_ranges_chunk_view_std_ranges_ref_view_std_vector_int_____Iterator_false_>,
     >,
 ) -> libcc2rs::StrongOrdering {
-    let x_ = (x_.as_ptr()
-        as *const std_ranges_chunk_view_std_ranges_ref_view_std_vector_int_____Iterator_false_);
-    let y_ = (y_.as_ptr()
-        as *const std_ranges_chunk_view_std_ranges_ref_view_std_vector_int_____Iterator_false_);
-    return ({
+    let x_ = x_.as_ptr()
+        as *const std_ranges_chunk_view_std_ranges_ref_view_std_vector_int_____Iterator_false_;
+    let y_ = y_.as_ptr()
+        as *const std_ranges_chunk_view_std_ranges_ref_view_std_vector_int_____Iterator_false_;
+    return {
         let _a: *const RandomAccessIterator<i32> = &(*x_)._M_current;
         let _b: *const RandomAccessIterator<i32> = &(*y_)._M_current;
         __normal_iterator_operator_Spaceship_107(LvalueRef::bind(_a), LvalueRef::bind(_b))
-    });
+    };
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -6280,7 +6264,7 @@ impl std_ranges_chunk_view_std_ranges_ref_view_std_vector_int__std_allocator_int
     pub unsafe fn begin_5(
         this: LvalueRef<Const<Self>>,
     ) -> std_ranges_chunk_view_std_ranges_ref_view_std_vector_int_____Iterator_true_ {
-        let this = (this.as_ptr() as *const std_ranges_chunk_view_std_ranges_ref_view_std_vector_int__std_allocator_int____ );
+        let this =  this.as_ptr() as *const std_ranges_chunk_view_std_ranges_ref_view_std_vector_int__std_allocator_int____  ;
         {
             temporary!(__tmp_49: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
             return {
@@ -6293,9 +6277,9 @@ impl std_ranges_chunk_view_std_ranges_ref_view_std_vector_int__std_allocator_int
     pub unsafe fn end_7(
         this: LvalueRef<Const<Self>>,
     ) -> std_ranges_chunk_view_std_ranges_ref_view_std_vector_int_____Iterator_true_ {
-        let this = (this.as_ptr() as *const std_ranges_chunk_view_std_ranges_ref_view_std_vector_int__std_allocator_int____ );
+        let this =  this.as_ptr() as *const std_ranges_chunk_view_std_ranges_ref_view_std_vector_int__std_allocator_int____  ;
         {
-            let mut missing_ : i64 = ( ( ( ( ( ( * this ) . _M_n ) - ( ( ( std_ranges___distance_fn :: operator_call_3_const_class_std_ranges_ref_view_class_std_vector_int____ref ( LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut distance_134)) ) , LvalueRef ::bind ( & ( * this ) . _M_base ) , ) ) % ( ( * this ) . _M_n ) ) ) ) ) ) % ( ( * this ) . _M_n ) ) ;
+            let mut missing_ : i64 =   (     ( ( * this ) . _M_n ) - (   ( std_ranges___distance_fn :: operator_call_3_const_class_std_ranges_ref_view_class_std_vector_int____ref ( LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut distance_134)) ) , LvalueRef ::bind ( & ( * this ) . _M_base ) , ) ) % ( ( * this ) . _M_n )   )     ) % ( ( * this ) . _M_n )   ;
             {
                 temporary!(__tmp_50: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
                 return {
@@ -6325,8 +6309,8 @@ impl std_ranges_views__Chunk {
         r_: LvalueRef<CxxVector<i32>>,
         mut n_: i64,
     ) -> std_ranges_chunk_view_std_ranges_ref_view_std_vector_int__std_allocator_int____ {
-        let this = (this.as_ptr() as *const std_ranges_views__Chunk);
-        let r_ = (r_.as_ptr() as *mut CxxVector<i32>);
+        let this = this.as_ptr() as *const std_ranges_views__Chunk;
+        let r_ = r_.as_ptr() as *mut CxxVector<i32>;
         return {
             let mut __v: std_ranges_chunk_view_std_ranges_ref_view_std_vector_int__std_allocator_int____  = ZeroInitialization::zero_init();
             std_ranges_chunk_view_std_ranges_ref_view_std_vector_int__std_allocator_int____::constructor_1(&raw mut __v, { let mut __v: std_ranges_ref_view_std_vector_int__std_allocator_int___  = ZeroInitialization::zero_init(); std_ranges_ref_view_std_vector_int__std_allocator_int___::constructor_1_1(&raw mut __v, LvalueRef::bind(r_ )) ;
@@ -6347,10 +6331,10 @@ pub unsafe fn operator_eq_212(
         Const<std_ranges_slide_view_std_ranges_ref_view_std_vector_int_____Iterator_true_>,
     >,
 ) -> bool {
-    let x_ = (x_.as_ptr()
-        as *const std_ranges_slide_view_std_ranges_ref_view_std_vector_int_____Iterator_true_);
-    let y_ = (y_.as_ptr()
-        as *const std_ranges_slide_view_std_ranges_ref_view_std_vector_int_____Iterator_true_);
+    let x_ = x_.as_ptr()
+        as *const std_ranges_slide_view_std_ranges_ref_view_std_vector_int_____Iterator_true_;
+    let y_ = y_.as_ptr()
+        as *const std_ranges_slide_view_std_ranges_ref_view_std_vector_int_____Iterator_true_;
     {
         return Cpp17EqualityComparable::is_equal(
             (&(*x_)._M_current).bind_lvalue_const(),
@@ -6367,15 +6351,15 @@ pub unsafe fn operator_cmp_213(
         Const<std_ranges_slide_view_std_ranges_ref_view_std_vector_int_____Iterator_true_>,
     >,
 ) -> libcc2rs::StrongOrdering {
-    let x_ = (x_.as_ptr()
-        as *const std_ranges_slide_view_std_ranges_ref_view_std_vector_int_____Iterator_true_);
-    let y_ = (y_.as_ptr()
-        as *const std_ranges_slide_view_std_ranges_ref_view_std_vector_int_____Iterator_true_);
-    return ({
+    let x_ = x_.as_ptr()
+        as *const std_ranges_slide_view_std_ranges_ref_view_std_vector_int_____Iterator_true_;
+    let y_ = y_.as_ptr()
+        as *const std_ranges_slide_view_std_ranges_ref_view_std_vector_int_____Iterator_true_;
+    return {
         let _a: *const RandomAccessIterator<i32> = &(*x_)._M_current;
         let _b: *const RandomAccessIterator<i32> = &(*y_)._M_current;
         __normal_iterator_operator_Spaceship_107(LvalueRef::bind(_a), LvalueRef::bind(_b))
-    });
+    };
 }
 pub unsafe fn operator_add_214(
     i_: LvalueRef<
@@ -6383,8 +6367,8 @@ pub unsafe fn operator_add_214(
     >,
     mut n_: i64,
 ) -> std_ranges_slide_view_std_ranges_ref_view_std_vector_int_____Iterator_true_ {
-    let i_ = (i_.as_ptr()
-        as *const std_ranges_slide_view_std_ranges_ref_view_std_vector_int_____Iterator_true_);
+    let i_ = i_.as_ptr()
+        as *const std_ranges_slide_view_std_ranges_ref_view_std_vector_int_____Iterator_true_;
     let mut r_: std_ranges_slide_view_std_ranges_ref_view_std_vector_int_____Iterator_true_ =
         (*i_).clone();
     std_ranges_slide_view_std_ranges_ref_view_std_vector_int_____Iterator_true_ :: operator_add_assign ( LvalueRef::bind(&raw mut r_ ) , n_ , ) ;
@@ -6403,9 +6387,9 @@ impl std_ranges_slide_view_std_ranges_ref_view_std_vector_int_____Iterator_true_
         current_: ParameterObject<RandomAccessIterator<i32>>,
         mut n_: i64,
     ) {
-        let current_ = (current_.as_ptr() as *mut RandomAccessIterator<i32>);
+        let current_ = current_.as_ptr() as *mut RandomAccessIterator<i32>;
         Constructor::construct(
-            (&raw mut (*this)._M_current),
+            &raw mut (*this)._M_current,
             ((current_).bind_lvalue_const(),),
         );
         (&raw mut (*this)._M_last_elt).write(<std_ranges___detail__Absent___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_____0_ >::default() );
@@ -6425,29 +6409,29 @@ impl std_ranges_slide_view_std_ranges_ref_view_std_vector_int_____Iterator_true_
     pub unsafe fn operator_deref(
         this: LvalueRef<Const<Self>>,
     ) -> std_span_int__18446744073709551615_ {
-        let this = (this.as_ptr()
-            as *const std_ranges_slide_view_std_ranges_ref_view_std_vector_int_____Iterator_true_);
+        let this = this.as_ptr()
+            as *const std_ranges_slide_view_std_ranges_ref_view_std_vector_int_____Iterator_true_;
         {
             temporary!(__tmp_51: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
-            return ({
+            return {
                 temporary!(
                     __tmp_51,
                     Constructor::construct(
-                        (&raw mut __tmp_51),
+                        &raw mut __tmp_51,
                         ((&(*this)._M_current).bind_lvalue_const(),)
                     )
                 );
                 let _n_: i64 = (*this)._M_n;
                 std_ranges_views__Counted :: operator_call_1_class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int___ ( LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut counted_171)) ) , ParameterObject::bind(& mut __tmp_51) , _n_ , )
-            });
+            };
         };
     }
     pub unsafe fn operator_inc_7(
         this: LvalueRef<Self>,
     ) -> LvalueRef<std_ranges_slide_view_std_ranges_ref_view_std_vector_int_____Iterator_true_>
     {
-        let this = (this.as_ptr()
-            as *mut std_ranges_slide_view_std_ranges_ref_view_std_vector_int_____Iterator_true_);
+        let this = this.as_ptr()
+            as *mut std_ranges_slide_view_std_ranges_ref_view_std_vector_int_____Iterator_true_;
         PrefixIncrement::prefix_increment((&mut (*this)._M_current).bind_lvalue()).as_ptr();
         {}
         return LvalueRef::bind(&mut (*this));
@@ -6457,8 +6441,8 @@ impl std_ranges_slide_view_std_ranges_ref_view_std_vector_int_____Iterator_true_
         mut x_: i64,
     ) -> LvalueRef<std_ranges_slide_view_std_ranges_ref_view_std_vector_int_____Iterator_true_>
     {
-        let this = (this.as_ptr()
-            as *mut std_ranges_slide_view_std_ranges_ref_view_std_vector_int_____Iterator_true_);
+        let this = this.as_ptr()
+            as *mut std_ranges_slide_view_std_ranges_ref_view_std_vector_int_____Iterator_true_;
         AdditionAssignment::addition_assignment(
             (&mut (*this)._M_current).bind_lvalue(),
             (&(x_ as isize)).bind_lvalue_const(),
@@ -6487,15 +6471,15 @@ pub unsafe fn operator_cmp_216(
         Const<std_ranges_slide_view_std_ranges_ref_view_std_vector_int_____Iterator_false_>,
     >,
 ) -> libcc2rs::StrongOrdering {
-    let x_ = (x_.as_ptr()
-        as *const std_ranges_slide_view_std_ranges_ref_view_std_vector_int_____Iterator_false_);
-    let y_ = (y_.as_ptr()
-        as *const std_ranges_slide_view_std_ranges_ref_view_std_vector_int_____Iterator_false_);
-    return ({
+    let x_ = x_.as_ptr()
+        as *const std_ranges_slide_view_std_ranges_ref_view_std_vector_int_____Iterator_false_;
+    let y_ = y_.as_ptr()
+        as *const std_ranges_slide_view_std_ranges_ref_view_std_vector_int_____Iterator_false_;
+    return {
         let _a: *const RandomAccessIterator<i32> = &(*x_)._M_current;
         let _b: *const RandomAccessIterator<i32> = &(*y_)._M_current;
         __normal_iterator_operator_Spaceship_107(LvalueRef::bind(_a), LvalueRef::bind(_b))
-    });
+    };
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -6519,21 +6503,21 @@ impl std_ranges_slide_view_std_ranges_ref_view_std_vector_int_____Iterator_false
     pub unsafe fn operator_deref(
         this: LvalueRef<Const<Self>>,
     ) -> std_span_int__18446744073709551615_ {
-        let this = (this.as_ptr()
-            as *const std_ranges_slide_view_std_ranges_ref_view_std_vector_int_____Iterator_false_);
+        let this = this.as_ptr()
+            as *const std_ranges_slide_view_std_ranges_ref_view_std_vector_int_____Iterator_false_;
         {
             temporary!(__tmp_52: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
-            return ({
+            return {
                 temporary!(
                     __tmp_52,
                     Constructor::construct(
-                        (&raw mut __tmp_52),
+                        &raw mut __tmp_52,
                         ((&(*this)._M_current).bind_lvalue_const(),)
                     )
                 );
                 let _n_: i64 = (*this)._M_n;
                 std_ranges_views__Counted :: operator_call_1_class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int___ ( LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut counted_171)) ) , ParameterObject::bind(& mut __tmp_52) , _n_ , )
-            });
+            };
         };
     }
 }
@@ -6585,7 +6569,7 @@ impl std_ranges_slide_view_std_ranges_ref_view_std_vector_int__std_allocator_int
     pub unsafe fn begin_3(
         this: LvalueRef<Const<Self>>,
     ) -> std_ranges_slide_view_std_ranges_ref_view_std_vector_int_____Iterator_true_ {
-        let this = (this.as_ptr() as *const std_ranges_slide_view_std_ranges_ref_view_std_vector_int__std_allocator_int____ );
+        let this =  this.as_ptr() as *const std_ranges_slide_view_std_ranges_ref_view_std_vector_int__std_allocator_int____  ;
         {
             temporary!(__tmp_53: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
             return {
@@ -6598,20 +6582,20 @@ impl std_ranges_slide_view_std_ranges_ref_view_std_vector_int__std_allocator_int
     pub unsafe fn end_5(
         this: LvalueRef<Const<Self>>,
     ) -> std_ranges_slide_view_std_ranges_ref_view_std_vector_int_____Iterator_true_ {
-        let this = (this.as_ptr() as *const std_ranges_slide_view_std_ranges_ref_view_std_vector_int__std_allocator_int____ );
+        let this =  this.as_ptr() as *const std_ranges_slide_view_std_ranges_ref_view_std_vector_int__std_allocator_int____  ;
         return {
             temporary!(__tmp_54: std_ranges_slide_view_std_ranges_ref_view_std_vector_int_____Iterator_true_ = ZeroInitialization::zero_init());
-            ({
+            {
                 temporary!(__tmp_54 = std_ranges_slide_view_std_ranges_ref_view_std_vector_int__std_allocator_int____::begin_3 ( LvalueRef::bind(this ) , ) );
-                let _n_: i64  = ( std_ranges_slide_view_std_ranges_ref_view_std_vector_int__std_allocator_int____::size_7 ( LvalueRef::bind(this ) , ) as i64 ) ;
+                let _n_: i64  =   std_ranges_slide_view_std_ranges_ref_view_std_vector_int__std_allocator_int____::size_7 ( LvalueRef::bind(this ) , ) as i64   ;
                 operator_add_214(LvalueRef::bind(&mut __tmp_54), _n_)
-            })
+            }
         };
     }
     pub unsafe fn size_7(this: LvalueRef<Const<Self>>) -> u64 {
-        let this = (this.as_ptr() as *const std_ranges_slide_view_std_ranges_ref_view_std_vector_int__std_allocator_int____ );
-        let mut sz_ : i64 = ( ( ( ( std_ranges___distance_fn :: operator_call_3_const_class_std_ranges_ref_view_class_std_vector_int____ref ( LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut distance_134)) ) , LvalueRef ::bind ( & ( * this ) . _M_base ) , ) ) - ( ( * this ) . _M_n ) ) ) + ( 1_i64 ) ) ;
-        if ((sz_) < (0_i64)) {
+        let this =  this.as_ptr() as *const std_ranges_slide_view_std_ranges_ref_view_std_vector_int__std_allocator_int____  ;
+        let mut sz_ : i64 =   (   ( std_ranges___distance_fn :: operator_call_3_const_class_std_ranges_ref_view_class_std_vector_int____ref ( LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut distance_134)) ) , LvalueRef ::bind ( & ( * this ) . _M_base ) , ) ) - ( ( * this ) . _M_n )   ) + ( 1_i64 )   ;
+        if (sz_) < (0_i64) {
             sz_ = 0_i64;
         }
         return __to_unsigned_like_120(sz_);
@@ -6634,8 +6618,8 @@ impl std_ranges_views__Slide {
         r_: LvalueRef<CxxVector<i32>>,
         mut n_: i64,
     ) -> std_ranges_slide_view_std_ranges_ref_view_std_vector_int__std_allocator_int____ {
-        let this = (this.as_ptr() as *const std_ranges_views__Slide);
-        let r_ = (r_.as_ptr() as *mut CxxVector<i32>);
+        let this = this.as_ptr() as *const std_ranges_views__Slide;
+        let r_ = r_.as_ptr() as *mut CxxVector<i32>;
         return {
             let mut __v: std_ranges_slide_view_std_ranges_ref_view_std_vector_int__std_allocator_int____  = ZeroInitialization::zero_init();
             std_ranges_slide_view_std_ranges_ref_view_std_vector_int__std_allocator_int____::constructor_1(&raw mut __v, { let mut __v: std_ranges_ref_view_std_vector_int__std_allocator_int___  = ZeroInitialization::zero_init(); std_ranges_ref_view_std_vector_int__std_allocator_int___::constructor_1_1(&raw mut __v, LvalueRef::bind(r_ )) ;
@@ -6650,8 +6634,8 @@ pub unsafe fn operator_eq_220(
     x_: LvalueRef<Const<std_ranges_chunk_by_view_std_ranges_ref_view_std_vector_int_____lambda_at_ranges_views_cxx23_cpp_63_33____Iterator >>,
     y_: LvalueRef<Const<std_ranges_chunk_by_view_std_ranges_ref_view_std_vector_int_____lambda_at_ranges_views_cxx23_cpp_63_33____Iterator >>,
 ) -> bool {
-    let x_ = (x_.as_ptr() as *const std_ranges_chunk_by_view_std_ranges_ref_view_std_vector_int_____lambda_at_ranges_views_cxx23_cpp_63_33____Iterator );
-    let y_ = (y_.as_ptr() as *const std_ranges_chunk_by_view_std_ranges_ref_view_std_vector_int_____lambda_at_ranges_views_cxx23_cpp_63_33____Iterator );
+    let x_ =  x_.as_ptr() as *const std_ranges_chunk_by_view_std_ranges_ref_view_std_vector_int_____lambda_at_ranges_views_cxx23_cpp_63_33____Iterator  ;
+    let y_ =  y_.as_ptr() as *const std_ranges_chunk_by_view_std_ranges_ref_view_std_vector_int_____lambda_at_ranges_views_cxx23_cpp_63_33____Iterator  ;
     return Cpp17EqualityComparable::is_equal(
         (&(*x_)._M_current).bind_lvalue_const(),
         (&(*y_)._M_current).bind_lvalue_const(),
@@ -6663,17 +6647,17 @@ pub unsafe fn operator_eq_220(
 #[is_copy_constructible]
 #[derive(Clone, VaArg, CppRecord, TriviallyCopyable)]
 pub struct std_ranges_chunk_by_view_std_ranges_ref_view_std_vector_int_____lambda_at_ranges_views_cxx23_cpp_63_33____Iterator { _M_parent : *mut std_ranges_chunk_by_view_std_ranges_ref_view_std_vector_int__std_allocator_int______lambda_at_ranges_views_cxx23_cpp_63_33__ , _M_current : RandomAccessIterator<i32> , _M_next : RandomAccessIterator<i32> , }
-impl std_ranges_chunk_by_view_std_ranges_ref_view_std_vector_int_____lambda_at_ranges_views_cxx23_cpp_63_33____Iterator { unsafe fn constructor_1(this: *mut Self, parent_: LvalueRef<std_ranges_chunk_by_view_std_ranges_ref_view_std_vector_int__std_allocator_int______lambda_at_ranges_views_cxx23_cpp_63_33__ >, current_: ParameterObject<RandomAccessIterator<i32> >, next_: ParameterObject<RandomAccessIterator<i32> >, ) { let current_ = (current_.as_ptr() as *mut RandomAccessIterator<i32> ); let next_ = (next_.as_ptr() as *mut RandomAccessIterator<i32> ); let parent_ = (parent_.as_ptr() as *mut std_ranges_chunk_by_view_std_ranges_ref_view_std_vector_int__std_allocator_int______lambda_at_ranges_views_cxx23_cpp_63_33__ ); (&raw mut (*this)._M_parent).write((parent_ ) ); Constructor::construct((&raw mut (*this)._M_current), ((current_ ).bind_lvalue_const(),)) ;
-Constructor::construct((&raw mut (*this)._M_next), ((next_ ).bind_lvalue_const(),)) ;
+impl std_ranges_chunk_by_view_std_ranges_ref_view_std_vector_int_____lambda_at_ranges_views_cxx23_cpp_63_33____Iterator { unsafe fn constructor_1(this: *mut Self, parent_: LvalueRef<std_ranges_chunk_by_view_std_ranges_ref_view_std_vector_int__std_allocator_int______lambda_at_ranges_views_cxx23_cpp_63_33__ >, current_: ParameterObject<RandomAccessIterator<i32> >, next_: ParameterObject<RandomAccessIterator<i32> >, ) { let current_ =  current_.as_ptr() as *mut RandomAccessIterator<i32>  ; let next_ =  next_.as_ptr() as *mut RandomAccessIterator<i32>  ; let parent_ =  parent_.as_ptr() as *mut std_ranges_chunk_by_view_std_ranges_ref_view_std_vector_int__std_allocator_int______lambda_at_ranges_views_cxx23_cpp_63_33__  ; (&raw mut (*this)._M_parent).write( parent_   ); Constructor::construct( &raw mut (*this)._M_current , ((current_ ).bind_lvalue_const(),)) ;
+Constructor::construct( &raw mut (*this)._M_next , ((next_ ).bind_lvalue_const(),)) ;
 } unsafe fn _S_iter_concept ( ) -> BidirectionalIteratorTag { { return BidirectionalIteratorTag ;
-} panic!("ub: non-void function does not return a value") } pub unsafe fn constructor_2(this: *mut Self, ) { (&raw mut (*this)._M_parent).write(std::ptr::null_mut() ); (&raw mut (*this)._M_current).write(RandomAccessIterator::default() ); (&raw mut (*this)._M_next).write(RandomAccessIterator::default() ); } pub unsafe fn operator_deref ( this: LvalueRef<Const<Self>> , ) -> std_ranges_subrange___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_____std_ranges_subrange_kind_sized_ { let this = (this.as_ptr() as *const std_ranges_chunk_by_view_std_ranges_ref_view_std_vector_int_____lambda_at_ranges_views_cxx23_cpp_63_33____Iterator ); let mut __do_while = true ;
+} panic!("ub: non-void function does not return a value") } pub unsafe fn constructor_2(this: *mut Self, ) { (&raw mut (*this)._M_parent).write(std::ptr::null_mut() ); (&raw mut (*this)._M_current).write(RandomAccessIterator::default() ); (&raw mut (*this)._M_next).write(RandomAccessIterator::default() ); } pub unsafe fn operator_deref ( this: LvalueRef<Const<Self>> , ) -> std_ranges_subrange___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_____std_ranges_subrange_kind_sized_ { let this =  this.as_ptr() as *const std_ranges_chunk_by_view_std_ranges_ref_view_std_vector_int_____lambda_at_ranges_views_cxx23_cpp_63_33____Iterator  ; let mut __do_while = true ;
 'loop_: while __do_while || ( false ) { __do_while = false ;
-{ } } { temporary!(__tmp_55: RandomAccessIterator<i32> = ZeroInitialization::zero_init());temporary!(__tmp_56: RandomAccessIterator<i32> = ZeroInitialization::zero_init());return { let mut __v: std_ranges_subrange___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_____std_ranges_subrange_kind_sized_  = ZeroInitialization::zero_init(); std_ranges_subrange___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_____std_ranges_subrange_kind_sized_::constructor_2_1(&raw mut __v, ParameterObject::bind(temporary!(__tmp_55, Constructor::construct((&raw mut __tmp_55), ((& ( * this ) . _M_current ).bind_lvalue_const(),)) )) , ParameterObject::bind(temporary!(__tmp_56, Constructor::construct((&raw mut __tmp_56), ((& ( * this ) . _M_next ).bind_lvalue_const(),)) )) ) ;
+{ } } { temporary!(__tmp_55: RandomAccessIterator<i32> = ZeroInitialization::zero_init());temporary!(__tmp_56: RandomAccessIterator<i32> = ZeroInitialization::zero_init());return { let mut __v: std_ranges_subrange___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_____std_ranges_subrange_kind_sized_  = ZeroInitialization::zero_init(); std_ranges_subrange___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_____std_ranges_subrange_kind_sized_::constructor_2_1(&raw mut __v, ParameterObject::bind(temporary!(__tmp_55, Constructor::construct( &raw mut __tmp_55 , ((& ( * this ) . _M_current ).bind_lvalue_const(),)) )) , ParameterObject::bind(temporary!(__tmp_56, Constructor::construct( &raw mut __tmp_56 , ((& ( * this ) . _M_next ).bind_lvalue_const(),)) )) ) ;
 __v } } ;
-} pub unsafe fn operator_inc_5 ( this: LvalueRef<Self> , ) -> LvalueRef<std_ranges_chunk_by_view_std_ranges_ref_view_std_vector_int_____lambda_at_ranges_views_cxx23_cpp_63_33____Iterator > { let this = (this.as_ptr() as *mut std_ranges_chunk_by_view_std_ranges_ref_view_std_vector_int_____lambda_at_ranges_views_cxx23_cpp_63_33____Iterator ); let mut __do_while = true ;
+} pub unsafe fn operator_inc_5 ( this: LvalueRef<Self> , ) -> LvalueRef<std_ranges_chunk_by_view_std_ranges_ref_view_std_vector_int_____lambda_at_ranges_views_cxx23_cpp_63_33____Iterator > { let this =  this.as_ptr() as *mut std_ranges_chunk_by_view_std_ranges_ref_view_std_vector_int_____lambda_at_ranges_views_cxx23_cpp_63_33____Iterator  ; let mut __do_while = true ;
 'loop_: while __do_while || ( false ) { __do_while = false ;
 { } } CopyAssignable::copy_assign((& mut ( * this ) . _M_current ).bind_lvalue(), (& mut ( * this ) . _M_next ).bind_lvalue_const()).as_ptr() ;
-{ temporary!(__tmp_58: RandomAccessIterator<i32> = ZeroInitialization::zero_init());temporary!(__tmp_57: RandomAccessIterator<i32> = ZeroInitialization::zero_init());MoveAssignable::move_assign((& mut ( * this ) . _M_next ).bind_lvalue(), (temporary!(__tmp_57, ( { temporary!(__tmp_58, Constructor::construct((&raw mut __tmp_58), ((& mut ( * this ) . _M_current ).bind_lvalue_const(),)) ); std_ranges_chunk_by_view_std_ranges_ref_view_std_vector_int__std_allocator_int______lambda_at_ranges_views_cxx23_cpp_63_33__::_M_find_next ( LvalueRef::bind(&raw mut ( * ( * this ) . _M_parent ) ) , &raw mut __tmp_57 , ParameterObject::bind(& mut __tmp_58) , ) } ) )).bind_rvalue()).as_ptr() } ;
+{ temporary!(__tmp_58: RandomAccessIterator<i32> = ZeroInitialization::zero_init());temporary!(__tmp_57: RandomAccessIterator<i32> = ZeroInitialization::zero_init());MoveAssignable::move_assign((& mut ( * this ) . _M_next ).bind_lvalue(), (temporary!(__tmp_57,   { temporary!(__tmp_58, Constructor::construct( &raw mut __tmp_58 , ((& mut ( * this ) . _M_current ).bind_lvalue_const(),)) ); std_ranges_chunk_by_view_std_ranges_ref_view_std_vector_int__std_allocator_int______lambda_at_ranges_views_cxx23_cpp_63_33__::_M_find_next ( LvalueRef::bind(&raw mut ( * ( * this ) . _M_parent ) ) , &raw mut __tmp_57 , ParameterObject::bind(& mut __tmp_58) , ) }   )).bind_rvalue()).as_ptr() } ;
 return LvalueRef ::bind ( & mut ( * this ) ) ;
 } }
 impl IteratorTraits for std_ranges_chunk_by_view_std_ranges_ref_view_std_vector_int_____lambda_at_ranges_views_cxx23_cpp_63_33____Iterator { type DifferenceType = i64 ; type ValueType = std_ranges_subrange___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_____std_ranges_subrange_kind_sized_ ; type Pointer = () ; type Reference = std_ranges_subrange___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_____std_ranges_subrange_kind_sized_ ; type IteratorCategory = InputIteratorTag ; }
@@ -6684,32 +6668,32 @@ impl IteratorTraits for std_ranges_chunk_by_view_std_ranges_ref_view_std_vector_
 #[derive(Clone, VaArg, CppRecord, Destructible, TriviallyDestructible, Memberwise)]
 #[memberwise(copy_assign, move_assign)]
 pub struct std_ranges_chunk_by_view_std_ranges_ref_view_std_vector_int__std_allocator_int______lambda_at_ranges_views_cxx23_cpp_63_33__ { pub __base : std_ranges_view_interface_std_ranges_chunk_by_view_std_ranges_ref_view_std_vector_int__std_allocator_int______lambda_at_ranges_views_cxx23_cpp_63_33___ , pub _M_base : std_ranges_ref_view_std_vector_int__std_allocator_int___ , _M_pred : std_ranges___detail___box__lambda_at_ranges_views_cxx23_cpp_63_33__ , _M_cached_begin : std_ranges___detail__CachedPosition_std_ranges_ref_view_std_vector_int__std_allocator_int____ , }
-impl std_ranges_chunk_by_view_std_ranges_ref_view_std_vector_int__std_allocator_int______lambda_at_ranges_views_cxx23_cpp_63_33__ { unsafe fn _M_find_next ( this: LvalueRef<Self> , __return: *mut RandomAccessIterator<i32> , current_ : ParameterObject<RandomAccessIterator<i32> > , ) { let current_ = (current_.as_ptr() as *mut RandomAccessIterator<i32> ); let this = (this.as_ptr() as *mut std_ranges_chunk_by_view_std_ranges_ref_view_std_vector_int__std_allocator_int______lambda_at_ranges_views_cxx23_cpp_63_33__ ); let mut __do_while = true ;
+impl std_ranges_chunk_by_view_std_ranges_ref_view_std_vector_int__std_allocator_int______lambda_at_ranges_views_cxx23_cpp_63_33__ { unsafe fn _M_find_next ( this: LvalueRef<Self> , __return: *mut RandomAccessIterator<i32> , current_ : ParameterObject<RandomAccessIterator<i32> > , ) { let current_ =  current_.as_ptr() as *mut RandomAccessIterator<i32>  ; let this =  this.as_ptr() as *mut std_ranges_chunk_by_view_std_ranges_ref_view_std_vector_int__std_allocator_int______lambda_at_ranges_views_cxx23_cpp_63_33__  ; let mut __do_while = true ;
 'loop_: while __do_while || ( false ) { __do_while = false ;
 { } } let mut pred_ : FnPtr<Generic> = lambda! ( Generic , { let this_ : *mut std_ranges_chunk_by_view_std_ranges_ref_view_std_vector_int__std_allocator_int______lambda_at_ranges_views_cxx23_cpp_63_33__ = this ;
-} , | x_: LvalueRef<i32 >, y_: LvalueRef<i32 >, | -> bool { let x_ = (x_.as_ptr() as *mut i32 ); let y_ = (y_.as_ptr() as *mut i32 ); return ! ( ( { let _x: i32  = ( * x_ ) ; let _y: i32  = ( * y_ ) ; ( ( * ((std_ranges___detail___box__lambda_at_ranges_views_cxx23_cpp_63_33__ :: operator_deref_12 ( LvalueRef::bind(&raw mut ( * this_ ) . _M_pred ) , ) ).as_ptr() as *mut FnPtr<fn(i32 ,i32 ,) -> bool > ) ) ) .call ( _x , _y , ) } ) ) ;
+} , | x_: LvalueRef<i32 >, y_: LvalueRef<i32 >, | -> bool { let x_ =  x_.as_ptr() as *mut i32  ; let y_ =  y_.as_ptr() as *mut i32  ; return ! (   { let _x: i32  =   * x_   ; let _y: i32  =   * y_   ; (   * ((std_ranges___detail___box__lambda_at_ranges_views_cxx23_cpp_63_33__ :: operator_deref_12 ( LvalueRef::bind(&raw mut ( * this_ ) . _M_pred ) , ) ).as_ptr() as *mut FnPtr<fn(i32 ,i32 ,) -> bool > )   ) .call ( _x , _y , ) }   ) ;
 } ) ;
 ;
 ;
-object!(it_, (RandomAccessIterator<i32> ), |it_| { temporary!(__tmp_59: RandomAccessIterator<i32> = ZeroInitialization::zero_init());temporary!(__tmp_60: RandomAccessIterator<i32> = ZeroInitialization::zero_init());( { temporary!(__tmp_59, Constructor::construct((&raw mut __tmp_59), ((current_ ).bind_lvalue_const(),)) ); temporary!(__tmp_60, std_ranges___access__End :: operator_call_2_class_std_ranges_ref_view_class_std_vector_int____ref ( LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut end_122)) ) , &raw mut __tmp_60 , LvalueRef ::bind ( & mut ( * this ) . _M_base ) , ) ); std_ranges___adjacent_find_fn :: operator_call_1_class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int____class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int____struct_std_identity_class__lambda_at__usr_lib_gcc_x86_64neglinuxneggnu_14_____________include_c___14_ranges_6918_21_ ( LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut adjacent_find_146)) ) , it_ , ParameterObject::bind(& mut __tmp_59) , ParameterObject::bind(& mut __tmp_60) , pred_ .copy_from() , <std_identity >::default() , ) } )  }); ;
+object!(it_,  RandomAccessIterator<i32>  , |it_| { temporary!(__tmp_59: RandomAccessIterator<i32> = ZeroInitialization::zero_init());temporary!(__tmp_60: RandomAccessIterator<i32> = ZeroInitialization::zero_init());  { temporary!(__tmp_59, Constructor::construct( &raw mut __tmp_59 , ((current_ ).bind_lvalue_const(),)) ); temporary!(__tmp_60, std_ranges___access__End :: operator_call_2_class_std_ranges_ref_view_class_std_vector_int____ref ( LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut end_122)) ) , &raw mut __tmp_60 , LvalueRef ::bind ( & mut ( * this ) . _M_base ) , ) ); std_ranges___adjacent_find_fn :: operator_call_1_class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int____class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int____struct_std_identity_class__lambda_at__usr_lib_gcc_x86_64neglinuxneggnu_14_____________include_c___14_ranges_6918_21_ ( LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut adjacent_find_146)) ) , it_ , ParameterObject::bind(& mut __tmp_59) , ParameterObject::bind(& mut __tmp_60) , pred_ .copy_from() , <std_identity >::default() , ) }    }); ;
 ;
-{ temporary!(__tmp_61: RandomAccessIterator<i32> = ZeroInitialization::zero_init());temporary!(__tmp_62: RandomAccessIterator<i32> = ZeroInitialization::zero_init());( { temporary!(__tmp_61, Constructor::construct((&raw mut __tmp_61), ((& mut it_ ).bind_lvalue_const(),)) ); temporary!(__tmp_62, std_ranges___access__End :: operator_call_2_class_std_ranges_ref_view_class_std_vector_int____ref ( LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut end_122)) ) , &raw mut __tmp_62 , LvalueRef ::bind ( & mut ( * this ) . _M_base ) , ) ); std_ranges___next_fn :: operator_call_4_class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int____class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int___ ( LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut next_135)) ) , __return , ParameterObject::bind(& mut __tmp_61) , 1_i64 , ParameterObject::bind(& mut __tmp_62) , ) } ) } ;
+{ temporary!(__tmp_61: RandomAccessIterator<i32> = ZeroInitialization::zero_init());temporary!(__tmp_62: RandomAccessIterator<i32> = ZeroInitialization::zero_init());  { temporary!(__tmp_61, Constructor::construct( &raw mut __tmp_61 , ((& mut it_ ).bind_lvalue_const(),)) ); temporary!(__tmp_62, std_ranges___access__End :: operator_call_2_class_std_ranges_ref_view_class_std_vector_int____ref ( LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut end_122)) ) , &raw mut __tmp_62 , LvalueRef ::bind ( & mut ( * this ) . _M_base ) , ) ); std_ranges___next_fn :: operator_call_4_class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int____class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int___ ( LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut next_135)) ) , __return , ParameterObject::bind(& mut __tmp_61) , 1_i64 , ParameterObject::bind(& mut __tmp_62) , ) }   } ;
 return ;
 ;
 } pub unsafe fn constructor_2(this: *mut Self, mut base_: std_ranges_ref_view_std_vector_int__std_allocator_int___ , mut pred_: FnPtr<fn(i32 ,i32 ,) -> bool > , ) { (&raw mut (*this).__base).write(<std_ranges_view_interface_std_ranges_chunk_by_view_std_ranges_ref_view_std_vector_int__std_allocator_int______lambda_at_ranges_views_cxx23_cpp_63_33___ >::default() ); (&raw mut (*this)._M_base).write(base_ ); std_ranges___detail___box__lambda_at_ranges_views_cxx23_cpp_63_33__::constructor_3(&raw mut (*this)._M_pred, RvalueRef::bind(& mut pred_ )) ;
-(&raw mut (*this)._M_cached_begin).write(<std_ranges___detail__CachedPosition_std_ranges_ref_view_std_vector_int__std_allocator_int____ >::default() ); } pub unsafe fn begin ( this: LvalueRef<Self> , ) -> std_ranges_chunk_by_view_std_ranges_ref_view_std_vector_int_____lambda_at_ranges_views_cxx23_cpp_63_33____Iterator { let this = (this.as_ptr() as *mut std_ranges_chunk_by_view_std_ranges_ref_view_std_vector_int__std_allocator_int______lambda_at_ranges_views_cxx23_cpp_63_33__ ); let mut __do_while = true ;
+(&raw mut (*this)._M_cached_begin).write(<std_ranges___detail__CachedPosition_std_ranges_ref_view_std_vector_int__std_allocator_int____ >::default() ); } pub unsafe fn begin ( this: LvalueRef<Self> , ) -> std_ranges_chunk_by_view_std_ranges_ref_view_std_vector_int_____lambda_at_ranges_views_cxx23_cpp_63_33____Iterator { let this =  this.as_ptr() as *mut std_ranges_chunk_by_view_std_ranges_ref_view_std_vector_int__std_allocator_int______lambda_at_ranges_views_cxx23_cpp_63_33__  ; let mut __do_while = true ;
 'loop_: while __do_while || ( false ) { __do_while = false ;
 { } } let mut it_ : RandomAccessIterator<i32> = RandomAccessIterator::default() ;
 ;
 ;
-if std_ranges___detail__CachedPosition_std_ranges_ref_view_std_vector_int__std_allocator_int____::_M_has_value ( LvalueRef::bind(&raw const ( * this ) . _M_cached_begin ) , ) { { temporary!(__tmp_63: RandomAccessIterator<i32> = ZeroInitialization::zero_init());MoveAssignable::move_assign((& mut it_ ).bind_lvalue(), (temporary!(__tmp_63, ( { let _r_: *mut std_ranges_ref_view_std_vector_int__std_allocator_int___  = & mut ( * this ) . _M_base ; std_ranges___detail__CachedPosition_std_ranges_ref_view_std_vector_int__std_allocator_int____::_M_get ( LvalueRef::bind(&raw const ( * this ) . _M_cached_begin ) , &raw mut __tmp_63 , LvalueRef ::bind ( _r_ ) , ) } ) )).bind_rvalue()).as_ptr() } ;
-} else { { temporary!(__tmp_65: RandomAccessIterator<i32> = ZeroInitialization::zero_init());temporary!(__tmp_64: RandomAccessIterator<i32> = ZeroInitialization::zero_init());MoveAssignable::move_assign((& mut it_ ).bind_lvalue(), (temporary!(__tmp_64, ( { temporary!(__tmp_65, std_ranges___access__Begin :: operator_call_2_class_std_ranges_ref_view_class_std_vector_int____ref ( LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut begin_121)) ) , &raw mut __tmp_65 , LvalueRef ::bind ( & mut ( * this ) . _M_base ) , ) ); std_ranges_chunk_by_view_std_ranges_ref_view_std_vector_int__std_allocator_int______lambda_at_ranges_views_cxx23_cpp_63_33__::_M_find_next ( LvalueRef::bind(this ) , &raw mut __tmp_64 , ParameterObject::bind(& mut __tmp_65) , ) } ) )).bind_rvalue()).as_ptr() } ;
-( { let _r_: *mut std_ranges_ref_view_std_vector_int__std_allocator_int___  = & mut ( * this ) . _M_base ; std_ranges___detail__CachedPosition_std_ranges_ref_view_std_vector_int__std_allocator_int____::_M_set ( LvalueRef::bind(&raw mut ( * this ) . _M_cached_begin ) , LvalueRef ::bind ( _r_ ) , LvalueRef ::bind ( & it_ ) , ) } ) ;
-} { temporary!(__tmp_66: RandomAccessIterator<i32> = ZeroInitialization::zero_init());temporary!(__tmp_67: RandomAccessIterator<i32> = ZeroInitialization::zero_init());return { let mut __v: std_ranges_chunk_by_view_std_ranges_ref_view_std_vector_int_____lambda_at_ranges_views_cxx23_cpp_63_33____Iterator  = ZeroInitialization::zero_init(); std_ranges_chunk_by_view_std_ranges_ref_view_std_vector_int_____lambda_at_ranges_views_cxx23_cpp_63_33____Iterator::constructor_1(&raw mut __v, LvalueRef::bind(& mut ( * this ) ), ParameterObject::bind(temporary!(__tmp_66, std_ranges___access__Begin :: operator_call_2_class_std_ranges_ref_view_class_std_vector_int____ref ( LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut begin_121)) ) , &raw mut __tmp_66 , LvalueRef ::bind ( & mut ( * this ) . _M_base ) , ) )) , ParameterObject::bind(temporary!(__tmp_67, Constructor::construct((&raw mut __tmp_67), ((& mut it_ ).bind_lvalue_const(),)) )) ) ;
+if std_ranges___detail__CachedPosition_std_ranges_ref_view_std_vector_int__std_allocator_int____::_M_has_value ( LvalueRef::bind(&raw const ( * this ) . _M_cached_begin ) , ) { { temporary!(__tmp_63: RandomAccessIterator<i32> = ZeroInitialization::zero_init());MoveAssignable::move_assign((& mut it_ ).bind_lvalue(), (temporary!(__tmp_63,   { let _r_: *mut std_ranges_ref_view_std_vector_int__std_allocator_int___  = & mut ( * this ) . _M_base ; std_ranges___detail__CachedPosition_std_ranges_ref_view_std_vector_int__std_allocator_int____::_M_get ( LvalueRef::bind(&raw const ( * this ) . _M_cached_begin ) , &raw mut __tmp_63 , LvalueRef ::bind ( _r_ ) , ) }   )).bind_rvalue()).as_ptr() } ;
+} else { { temporary!(__tmp_65: RandomAccessIterator<i32> = ZeroInitialization::zero_init());temporary!(__tmp_64: RandomAccessIterator<i32> = ZeroInitialization::zero_init());MoveAssignable::move_assign((& mut it_ ).bind_lvalue(), (temporary!(__tmp_64,   { temporary!(__tmp_65, std_ranges___access__Begin :: operator_call_2_class_std_ranges_ref_view_class_std_vector_int____ref ( LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut begin_121)) ) , &raw mut __tmp_65 , LvalueRef ::bind ( & mut ( * this ) . _M_base ) , ) ); std_ranges_chunk_by_view_std_ranges_ref_view_std_vector_int__std_allocator_int______lambda_at_ranges_views_cxx23_cpp_63_33__::_M_find_next ( LvalueRef::bind(this ) , &raw mut __tmp_64 , ParameterObject::bind(& mut __tmp_65) , ) }   )).bind_rvalue()).as_ptr() } ;
+  { let _r_: *mut std_ranges_ref_view_std_vector_int__std_allocator_int___  = & mut ( * this ) . _M_base ; std_ranges___detail__CachedPosition_std_ranges_ref_view_std_vector_int__std_allocator_int____::_M_set ( LvalueRef::bind(&raw mut ( * this ) . _M_cached_begin ) , LvalueRef ::bind ( _r_ ) , LvalueRef ::bind ( & it_ ) , ) }   ;
+} { temporary!(__tmp_66: RandomAccessIterator<i32> = ZeroInitialization::zero_init());temporary!(__tmp_67: RandomAccessIterator<i32> = ZeroInitialization::zero_init());return { let mut __v: std_ranges_chunk_by_view_std_ranges_ref_view_std_vector_int_____lambda_at_ranges_views_cxx23_cpp_63_33____Iterator  = ZeroInitialization::zero_init(); std_ranges_chunk_by_view_std_ranges_ref_view_std_vector_int_____lambda_at_ranges_views_cxx23_cpp_63_33____Iterator::constructor_1(&raw mut __v, LvalueRef::bind(& mut ( * this ) ), ParameterObject::bind(temporary!(__tmp_66, std_ranges___access__Begin :: operator_call_2_class_std_ranges_ref_view_class_std_vector_int____ref ( LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut begin_121)) ) , &raw mut __tmp_66 , LvalueRef ::bind ( & mut ( * this ) . _M_base ) , ) )) , ParameterObject::bind(temporary!(__tmp_67, Constructor::construct( &raw mut __tmp_67 , ((& mut it_ ).bind_lvalue_const(),)) )) ) ;
 __v } } ;
-} pub unsafe fn end ( this: LvalueRef<Self> , ) -> std_ranges_chunk_by_view_std_ranges_ref_view_std_vector_int_____lambda_at_ranges_views_cxx23_cpp_63_33____Iterator { let this = (this.as_ptr() as *mut std_ranges_chunk_by_view_std_ranges_ref_view_std_vector_int__std_allocator_int______lambda_at_ranges_views_cxx23_cpp_63_33__ ); { { temporary!(__tmp_68: RandomAccessIterator<i32> = ZeroInitialization::zero_init());temporary!(__tmp_69: RandomAccessIterator<i32> = ZeroInitialization::zero_init());return { let mut __v: std_ranges_chunk_by_view_std_ranges_ref_view_std_vector_int_____lambda_at_ranges_views_cxx23_cpp_63_33____Iterator  = ZeroInitialization::zero_init(); std_ranges_chunk_by_view_std_ranges_ref_view_std_vector_int_____lambda_at_ranges_views_cxx23_cpp_63_33____Iterator::constructor_1(&raw mut __v, LvalueRef::bind(& mut ( * this ) ), ParameterObject::bind(temporary!(__tmp_68, std_ranges___access__End :: operator_call_2_class_std_ranges_ref_view_class_std_vector_int____ref ( LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut end_122)) ) , &raw mut __tmp_68 , LvalueRef ::bind ( & mut ( * this ) . _M_base ) , ) )) , ParameterObject::bind(temporary!(__tmp_69, std_ranges___access__End :: operator_call_2_class_std_ranges_ref_view_class_std_vector_int____ref ( LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut end_122)) ) , &raw mut __tmp_69 , LvalueRef ::bind ( & mut ( * this ) . _M_base ) , ) )) ) ;
+} pub unsafe fn end ( this: LvalueRef<Self> , ) -> std_ranges_chunk_by_view_std_ranges_ref_view_std_vector_int_____lambda_at_ranges_views_cxx23_cpp_63_33____Iterator { let this =  this.as_ptr() as *mut std_ranges_chunk_by_view_std_ranges_ref_view_std_vector_int__std_allocator_int______lambda_at_ranges_views_cxx23_cpp_63_33__  ; { { temporary!(__tmp_68: RandomAccessIterator<i32> = ZeroInitialization::zero_init());temporary!(__tmp_69: RandomAccessIterator<i32> = ZeroInitialization::zero_init());return { let mut __v: std_ranges_chunk_by_view_std_ranges_ref_view_std_vector_int_____lambda_at_ranges_views_cxx23_cpp_63_33____Iterator  = ZeroInitialization::zero_init(); std_ranges_chunk_by_view_std_ranges_ref_view_std_vector_int_____lambda_at_ranges_views_cxx23_cpp_63_33____Iterator::constructor_1(&raw mut __v, LvalueRef::bind(& mut ( * this ) ), ParameterObject::bind(temporary!(__tmp_68, std_ranges___access__End :: operator_call_2_class_std_ranges_ref_view_class_std_vector_int____ref ( LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut end_122)) ) , &raw mut __tmp_68 , LvalueRef ::bind ( & mut ( * this ) . _M_base ) , ) )) , ParameterObject::bind(temporary!(__tmp_69, std_ranges___access__End :: operator_call_2_class_std_ranges_ref_view_class_std_vector_int____ref ( LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut end_122)) ) , &raw mut __tmp_69 , LvalueRef ::bind ( & mut ( * this ) . _M_base ) , ) )) ) ;
 __v } } ;
-} panic!("ub: non-void function does not return a value") } pub unsafe fn constructor_5(this: *mut Self, _a0: RvalueRef<std_ranges_chunk_by_view_std_ranges_ref_view_std_vector_int__std_allocator_int______lambda_at_ranges_views_cxx23_cpp_63_33__ >, ) { let _a0 = (_a0.as_ptr() as *mut std_ranges_chunk_by_view_std_ranges_ref_view_std_vector_int__std_allocator_int______lambda_at_ranges_views_cxx23_cpp_63_33__ ); (&raw mut (*this).__base).write(( * _a0 ) . __base ); (&raw mut (*this)._M_base).write(( * _a0 ) . _M_base ); (&raw mut (*this)._M_pred).write(( * _a0 ) . _M_pred .clone() ); std_ranges___detail__CachedPosition_std_ranges_ref_view_std_vector_int__std_allocator_int____::constructor_3(&raw mut (*this)._M_cached_begin, RvalueRef::bind(& mut ( * _a0 ) . _M_cached_begin )) ;
+} panic!("ub: non-void function does not return a value") } pub unsafe fn constructor_5(this: *mut Self, _a0: RvalueRef<std_ranges_chunk_by_view_std_ranges_ref_view_std_vector_int__std_allocator_int______lambda_at_ranges_views_cxx23_cpp_63_33__ >, ) { let _a0 =  _a0.as_ptr() as *mut std_ranges_chunk_by_view_std_ranges_ref_view_std_vector_int__std_allocator_int______lambda_at_ranges_views_cxx23_cpp_63_33__  ; (&raw mut (*this).__base).write(( * _a0 ) . __base ); (&raw mut (*this)._M_base).write(( * _a0 ) . _M_base ); (&raw mut (*this)._M_pred).write(( * _a0 ) . _M_pred .clone() ); std_ranges___detail__CachedPosition_std_ranges_ref_view_std_vector_int__std_allocator_int____::constructor_3(&raw mut (*this)._M_cached_begin, RvalueRef::bind(& mut ( * _a0 ) . _M_cached_begin )) ;
 } }
 pub static mut _S_arity_221: libcc2rs::LazyStatic<i32> = libcc2rs::LazyStatic::new(|| unsafe { 2 });
 pub static mut _S_has_simple_extra_args_222: libcc2rs::LazyStatic<bool> =
@@ -6729,9 +6713,9 @@ impl std_ranges_views__ChunkBy {
         r_: LvalueRef<CxxVector<i32>>,
         pred_: LvalueRef<Const<FnPtr<fn(i32, i32) -> bool>>>,
     ) {
-        let this = (this.as_ptr() as *const std_ranges_views__ChunkBy);
-        let r_ = (r_.as_ptr() as *mut CxxVector<i32>);
-        let pred_ = (pred_.as_ptr() as *const FnPtr<fn(i32, i32) -> bool>);
+        let this = this.as_ptr() as *const std_ranges_views__ChunkBy;
+        let r_ = r_.as_ptr() as *mut CxxVector<i32>;
+        let pred_ = pred_.as_ptr() as *const FnPtr<fn(i32, i32) -> bool>;
         std_ranges_chunk_by_view_std_ranges_ref_view_std_vector_int__std_allocator_int______lambda_at_ranges_views_cxx23_cpp_63_33__::constructor_2(__return, { let mut __v: std_ranges_ref_view_std_vector_int__std_allocator_int___  = ZeroInitialization::zero_init(); std_ranges_ref_view_std_vector_int__std_allocator_int___::constructor_1_1(&raw mut __v, LvalueRef::bind(r_ )) ;
 __v } , ( * pred_ ) .copy_from() ) ;
         return;
@@ -6743,16 +6727,16 @@ pub unsafe fn operator_eq_224(
     x_: LvalueRef<Const<std_ranges_repeat_view_int__int___Iterator>>,
     y_: LvalueRef<Const<std_ranges_repeat_view_int__int___Iterator>>,
 ) -> bool {
-    let x_ = (x_.as_ptr() as *const std_ranges_repeat_view_int__int___Iterator);
-    let y_ = (y_.as_ptr() as *const std_ranges_repeat_view_int__int___Iterator);
-    return (((*x_)._M_current) == ((*y_)._M_current));
+    let x_ = x_.as_ptr() as *const std_ranges_repeat_view_int__int___Iterator;
+    let y_ = y_.as_ptr() as *const std_ranges_repeat_view_int__int___Iterator;
+    return ((*x_)._M_current) == ((*y_)._M_current);
 }
 pub unsafe fn operator_cmp_225(
     x_: LvalueRef<Const<std_ranges_repeat_view_int__int___Iterator>>,
     y_: LvalueRef<Const<std_ranges_repeat_view_int__int___Iterator>>,
 ) -> libcc2rs::StrongOrdering {
-    let x_ = (x_.as_ptr() as *const std_ranges_repeat_view_int__int___Iterator);
-    let y_ = (y_.as_ptr() as *const std_ranges_repeat_view_int__int___Iterator);
+    let x_ = x_.as_ptr() as *const std_ranges_repeat_view_int__int___Iterator;
+    let y_ = y_.as_ptr() as *const std_ranges_repeat_view_int__int___Iterator;
     return libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(
         &((*x_)._M_current),
         &((*y_)._M_current),
@@ -6784,13 +6768,13 @@ impl std_ranges_repeat_view_int__int___Iterator {
         this.write(<Self as Default>::default());
     }
     pub unsafe fn operator_deref(this: LvalueRef<Const<Self>>) -> LvalueRef<Const<i32>> {
-        let this = (this.as_ptr() as *const std_ranges_repeat_view_int__int___Iterator);
+        let this = this.as_ptr() as *const std_ranges_repeat_view_int__int___Iterator;
         return LvalueRef::bind(&(*(*this)._M_value));
     }
     pub unsafe fn operator_inc_4(
         this: LvalueRef<Self>,
     ) -> LvalueRef<std_ranges_repeat_view_int__int___Iterator> {
-        let this = (this.as_ptr() as *mut std_ranges_repeat_view_int__int___Iterator);
+        let this = this.as_ptr() as *mut std_ranges_repeat_view_int__int___Iterator;
         (*this)._M_current.prefix_inc();
         return LvalueRef::bind(&mut (*this));
     }
@@ -6827,7 +6811,7 @@ impl std_ranges_repeat_view_int__int_ {
         this.write(<Self as Default>::default());
     }
     pub unsafe fn constructor_3(this: *mut Self, value_: RvalueRef<i32>, mut bound_: i32) {
-        let value_ = (value_.as_ptr() as *mut i32);
+        let value_ = value_.as_ptr() as *mut i32;
         (&raw mut (*this).__base)
             .write(<std_ranges_view_interface_std_ranges_repeat_view_int__int__>::default());
         std_ranges___detail___box_int_::constructor_3(
@@ -6839,16 +6823,16 @@ impl std_ranges_repeat_view_int__int_ {
     pub unsafe fn begin(
         this: LvalueRef<Const<Self>>,
     ) -> std_ranges_repeat_view_int__int___Iterator {
-        let this = (this.as_ptr() as *const std_ranges_repeat_view_int__int_);
+        let this = this.as_ptr() as *const std_ranges_repeat_view_int__int_;
         return {
             let mut __v: std_ranges_repeat_view_int__int___Iterator =
                 ZeroInitialization::zero_init();
             std_ranges_repeat_view_int__int___Iterator::constructor_1(
                 &raw mut __v,
-                ((std_ranges___detail___box_int_::operator_deref_13(LvalueRef::bind(
+                (std_ranges___detail___box_int_::operator_deref_13(LvalueRef::bind(
                     &raw const (*this)._M_value,
                 )))
-                .as_ptr() as *const i32),
+                .as_ptr() as *const i32,
                 0_i32,
             );
             __v
@@ -6857,16 +6841,16 @@ impl std_ranges_repeat_view_int__int_ {
     pub unsafe fn end_6(
         this: LvalueRef<Const<Self>>,
     ) -> std_ranges_repeat_view_int__int___Iterator {
-        let this = (this.as_ptr() as *const std_ranges_repeat_view_int__int_);
+        let this = this.as_ptr() as *const std_ranges_repeat_view_int__int_;
         return {
             let mut __v: std_ranges_repeat_view_int__int___Iterator =
                 ZeroInitialization::zero_init();
             std_ranges_repeat_view_int__int___Iterator::constructor_1(
                 &raw mut __v,
-                ((std_ranges___detail___box_int_::operator_deref_13(LvalueRef::bind(
+                (std_ranges___detail___box_int_::operator_deref_13(LvalueRef::bind(
                     &raw const (*this)._M_value,
                 )))
-                .as_ptr() as *const i32),
+                .as_ptr() as *const i32,
                 (*this)._M_bound,
             );
             __v
@@ -6898,8 +6882,8 @@ impl std_ranges_views__Repeat {
         value_: RvalueRef<i32>,
         mut bound_: i32,
     ) -> std_ranges_repeat_view_int__int_ {
-        let this = (this.as_ptr() as *const std_ranges_views__Repeat);
-        let value_ = (value_.as_ptr() as *mut i32);
+        let this = this.as_ptr() as *const std_ranges_views__Repeat;
+        let value_ = value_.as_ptr() as *mut i32;
         return {
             let mut __v: std_ranges_repeat_view_int__int_ = ZeroInitialization::zero_init();
             std_ranges_repeat_view_int__int_::constructor_3(
@@ -6953,10 +6937,10 @@ pub unsafe fn operator_eq_227(
         Const<std_ranges_stride_view_std_ranges_ref_view_std_vector_int_____Iterator_true_>,
     >,
 ) -> bool {
-    let x_ = (x_.as_ptr()
-        as *const std_ranges_stride_view_std_ranges_ref_view_std_vector_int_____Iterator_true_);
-    let y_ = (y_.as_ptr()
-        as *const std_ranges_stride_view_std_ranges_ref_view_std_vector_int_____Iterator_true_);
+    let x_ = x_.as_ptr()
+        as *const std_ranges_stride_view_std_ranges_ref_view_std_vector_int_____Iterator_true_;
+    let y_ = y_.as_ptr()
+        as *const std_ranges_stride_view_std_ranges_ref_view_std_vector_int_____Iterator_true_;
     return Cpp17EqualityComparable::is_equal(
         (&(*x_)._M_current).bind_lvalue_const(),
         (&(*y_)._M_current).bind_lvalue_const(),
@@ -6970,15 +6954,15 @@ pub unsafe fn operator_cmp_228(
         Const<std_ranges_stride_view_std_ranges_ref_view_std_vector_int_____Iterator_true_>,
     >,
 ) -> libcc2rs::StrongOrdering {
-    let x_ = (x_.as_ptr()
-        as *const std_ranges_stride_view_std_ranges_ref_view_std_vector_int_____Iterator_true_);
-    let y_ = (y_.as_ptr()
-        as *const std_ranges_stride_view_std_ranges_ref_view_std_vector_int_____Iterator_true_);
-    return ({
+    let x_ = x_.as_ptr()
+        as *const std_ranges_stride_view_std_ranges_ref_view_std_vector_int_____Iterator_true_;
+    let y_ = y_.as_ptr()
+        as *const std_ranges_stride_view_std_ranges_ref_view_std_vector_int_____Iterator_true_;
+    return {
         let _a: *const RandomAccessIterator<i32> = &(*x_)._M_current;
         let _b: *const RandomAccessIterator<i32> = &(*y_)._M_current;
         __normal_iterator_operator_Spaceship_107(LvalueRef::bind(_a), LvalueRef::bind(_b))
-    });
+    };
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -7000,9 +6984,9 @@ impl std_ranges_stride_view_std_ranges_ref_view_std_vector_int_____Iterator_true
         current_: ParameterObject<RandomAccessIterator<i32>>,
         mut missing_: i64,
     ) {
-        let current_ = (current_.as_ptr() as *mut RandomAccessIterator<i32>);
+        let current_ = current_.as_ptr() as *mut RandomAccessIterator<i32>;
         (&raw mut (*this).__base).write(<std_ranges_stride_view_std_ranges_ref_view_std_vector_int______iter_cat_true_ >::default() );
-        Constructor::construct((&raw mut (*this)._M_current), ((current_).bind_rvalue(),));
+        Constructor::construct(&raw mut (*this)._M_current, ((current_).bind_rvalue(),));
         std_ranges___access__End :: operator_call_2_const_class_std_ranges_ref_view_class_std_vector_int____ref ( LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut end_122)) ) , &raw mut (*this)._M_end , LvalueRef ::bind ( & ( * parent_ ) . _M_base ) , ) ;
         (&raw mut (*this)._M_stride).write((*parent_)._M_stride);
         (&raw mut (*this)._M_missing).write(missing_);
@@ -7021,8 +7005,8 @@ impl std_ranges_stride_view_std_ranges_ref_view_std_vector_int_____Iterator_true
         (&raw mut (*this)._M_missing).write(0_i64);
     }
     pub unsafe fn operator_deref(this: LvalueRef<Const<Self>>) -> LvalueRef<i32> {
-        let this = (this.as_ptr()
-            as *const std_ranges_stride_view_std_ranges_ref_view_std_vector_int_____Iterator_true_);
+        let this = this.as_ptr()
+            as *const std_ranges_stride_view_std_ranges_ref_view_std_vector_int_____Iterator_true_;
         return LvalueRef::bind(
             &mut (*((Indirection::indirection((&(*this)._M_current).bind_lvalue_const())).as_ptr()
                 as *mut i32)),
@@ -7032,8 +7016,8 @@ impl std_ranges_stride_view_std_ranges_ref_view_std_vector_int_____Iterator_true
         this: LvalueRef<Self>,
     ) -> LvalueRef<std_ranges_stride_view_std_ranges_ref_view_std_vector_int_____Iterator_true_>
     {
-        let this = (this.as_ptr()
-            as *mut std_ranges_stride_view_std_ranges_ref_view_std_vector_int_____Iterator_true_);
+        let this = this.as_ptr()
+            as *mut std_ranges_stride_view_std_ranges_ref_view_std_vector_int_____Iterator_true_;
         let mut __do_while = true;
         'loop_: while __do_while || (false) {
             __do_while = false;
@@ -7041,18 +7025,18 @@ impl std_ranges_stride_view_std_ranges_ref_view_std_vector_int_____Iterator_true
         }
         {
             temporary!(__tmp_70: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
-            (*this)._M_missing = ({
+            (*this)._M_missing = {
                 let _it_: *mut RandomAccessIterator<i32> = &mut (*this)._M_current;
                 let _n_: i64 = (*this)._M_stride;
                 temporary!(
                     __tmp_70,
                     Constructor::construct(
-                        (&raw mut __tmp_70),
+                        &raw mut __tmp_70,
                         ((&mut (*this)._M_end).bind_lvalue_const(),)
                     )
                 );
                 std_ranges___advance_fn :: operator_call_3_class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int____class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int___ ( LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut advance_133)) ) , LvalueRef ::bind ( _it_ ) , _n_ , ParameterObject::bind(& mut __tmp_70) , )
-            })
+            }
         };
         return LvalueRef::bind(&mut (*this));
     }
@@ -7074,15 +7058,15 @@ pub unsafe fn operator_cmp_229(
         Const<std_ranges_stride_view_std_ranges_ref_view_std_vector_int_____Iterator_false_>,
     >,
 ) -> libcc2rs::StrongOrdering {
-    let x_ = (x_.as_ptr()
-        as *const std_ranges_stride_view_std_ranges_ref_view_std_vector_int_____Iterator_false_);
-    let y_ = (y_.as_ptr()
-        as *const std_ranges_stride_view_std_ranges_ref_view_std_vector_int_____Iterator_false_);
-    return ({
+    let x_ = x_.as_ptr()
+        as *const std_ranges_stride_view_std_ranges_ref_view_std_vector_int_____Iterator_false_;
+    let y_ = y_.as_ptr()
+        as *const std_ranges_stride_view_std_ranges_ref_view_std_vector_int_____Iterator_false_;
+    return {
         let _a: *const RandomAccessIterator<i32> = &(*x_)._M_current;
         let _b: *const RandomAccessIterator<i32> = &(*y_)._M_current;
         __normal_iterator_operator_Spaceship_107(LvalueRef::bind(_a), LvalueRef::bind(_b))
-    });
+    };
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -7112,7 +7096,8 @@ impl std_ranges_stride_view_std_ranges_ref_view_std_vector_int_____Iterator_fals
         (&raw mut (*this)._M_missing).write(0_i64);
     }
     pub unsafe fn operator_deref(this: LvalueRef<Const<Self>>) -> LvalueRef<i32> {
-        let this = (this.as_ptr() as *const std_ranges_stride_view_std_ranges_ref_view_std_vector_int_____Iterator_false_ );
+        let this = this.as_ptr()
+            as *const std_ranges_stride_view_std_ranges_ref_view_std_vector_int_____Iterator_false_;
         return LvalueRef::bind(
             &mut (*((Indirection::indirection((&(*this)._M_current).bind_lvalue_const())).as_ptr()
                 as *mut i32)),
@@ -7152,7 +7137,7 @@ impl std_ranges_stride_view_std_ranges_ref_view_std_vector_int__std_allocator_in
     pub unsafe fn begin_6(
         this: LvalueRef<Const<Self>>,
     ) -> std_ranges_stride_view_std_ranges_ref_view_std_vector_int_____Iterator_true_ {
-        let this = (this.as_ptr() as *const std_ranges_stride_view_std_ranges_ref_view_std_vector_int__std_allocator_int____ );
+        let this =  this.as_ptr() as *const std_ranges_stride_view_std_ranges_ref_view_std_vector_int__std_allocator_int____  ;
         {
             temporary!(__tmp_71: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
             return {
@@ -7165,9 +7150,9 @@ impl std_ranges_stride_view_std_ranges_ref_view_std_vector_int__std_allocator_in
     pub unsafe fn end_8(
         this: LvalueRef<Const<Self>>,
     ) -> std_ranges_stride_view_std_ranges_ref_view_std_vector_int_____Iterator_true_ {
-        let this = (this.as_ptr() as *const std_ranges_stride_view_std_ranges_ref_view_std_vector_int__std_allocator_int____ );
+        let this =  this.as_ptr() as *const std_ranges_stride_view_std_ranges_ref_view_std_vector_int__std_allocator_int____  ;
         {
-            let mut missing_ : i64 = ( ( ( ( ( ( * this ) . _M_stride ) - ( ( ( std_ranges___distance_fn :: operator_call_3_const_class_std_ranges_ref_view_class_std_vector_int____ref ( LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut distance_134)) ) , LvalueRef ::bind ( & ( * this ) . _M_base ) , ) ) % ( ( * this ) . _M_stride ) ) ) ) ) ) % ( ( * this ) . _M_stride ) ) ;
+            let mut missing_ : i64 =   (     ( ( * this ) . _M_stride ) - (   ( std_ranges___distance_fn :: operator_call_3_const_class_std_ranges_ref_view_class_std_vector_int____ref ( LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut distance_134)) ) , LvalueRef ::bind ( & ( * this ) . _M_base ) , ) ) % ( ( * this ) . _M_stride )   )     ) % ( ( * this ) . _M_stride )   ;
             {
                 temporary!(__tmp_72: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
                 return {
@@ -7197,8 +7182,8 @@ impl std_ranges_views__Stride {
         r_: LvalueRef<CxxVector<i32>>,
         mut n_: i64,
     ) -> std_ranges_stride_view_std_ranges_ref_view_std_vector_int__std_allocator_int____ {
-        let this = (this.as_ptr() as *const std_ranges_views__Stride);
-        let r_ = (r_.as_ptr() as *mut CxxVector<i32>);
+        let this = this.as_ptr() as *const std_ranges_views__Stride;
+        let r_ = r_.as_ptr() as *mut CxxVector<i32>;
         return {
             let mut __v: std_ranges_stride_view_std_ranges_ref_view_std_vector_int__std_allocator_int____  = ZeroInitialization::zero_init();
             std_ranges_stride_view_std_ranges_ref_view_std_vector_int__std_allocator_int____::constructor_1(&raw mut __v, { let mut __v: std_ranges_ref_view_std_vector_int__std_allocator_int___  = ZeroInitialization::zero_init(); std_ranges_ref_view_std_vector_int__std_allocator_int___::constructor_1_1(&raw mut __v, LvalueRef::bind(r_ )) ;
@@ -7213,7 +7198,7 @@ pub unsafe fn __cartesian_common_arg_end_233(
     __return: *mut RandomAccessIterator<i32>,
     r_: LvalueRef<Const<std_ranges_ref_view_std_vector_int__std_allocator_int___>>,
 ) {
-    let r_ = (r_.as_ptr() as *const std_ranges_ref_view_std_vector_int__std_allocator_int___);
+    let r_ = r_.as_ptr() as *const std_ranges_ref_view_std_vector_int__std_allocator_int___;
     {
         std_ranges___access__End :: operator_call_2_const_class_std_ranges_ref_view_class_std_vector_int____ref ( LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut end_122)) ) , __return , LvalueRef ::bind ( r_ ) , ) ;
         return;
@@ -7224,13 +7209,13 @@ pub unsafe fn operator_cmp_234(
     x_: LvalueRef<Const<std_ranges_cartesian_product_view_std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char_____Iterator_false_ >>,
     y_: LvalueRef<Const<std_ranges_cartesian_product_view_std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char_____Iterator_false_ >>,
 ) -> libcc2rs::StrongOrdering {
-    let x_ = (x_.as_ptr() as *const std_ranges_cartesian_product_view_std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char_____Iterator_false_ );
-    let y_ = (y_.as_ptr() as *const std_ranges_cartesian_product_view_std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char_____Iterator_false_ );
-    return ({
+    let x_ =  x_.as_ptr() as *const std_ranges_cartesian_product_view_std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char_____Iterator_false_  ;
+    let y_ =  y_.as_ptr() as *const std_ranges_cartesian_product_view_std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char_____Iterator_false_  ;
+    return {
         let _a: *const std_tuple___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____  = & ( * x_ ) . _M_current ;
         let _b: *const std_tuple___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____  = & ( * y_ ) . _M_current ;
         operator_cmp_113(LvalueRef::bind(_a), LvalueRef::bind(_b))
-    });
+    };
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -7249,25 +7234,25 @@ pub unsafe fn operator_eq_235(
     x_: LvalueRef<Const<std_ranges_cartesian_product_view_std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char_____Iterator_true_ >>,
     y_: LvalueRef<Const<std_ranges_cartesian_product_view_std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char_____Iterator_true_ >>,
 ) -> bool {
-    let x_ = (x_.as_ptr() as *const std_ranges_cartesian_product_view_std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char_____Iterator_true_ );
-    let y_ = (y_.as_ptr() as *const std_ranges_cartesian_product_view_std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char_____Iterator_true_ );
-    return ({
+    let x_ =  x_.as_ptr() as *const std_ranges_cartesian_product_view_std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char_____Iterator_true_  ;
+    let y_ =  y_.as_ptr() as *const std_ranges_cartesian_product_view_std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char_____Iterator_true_  ;
+    return {
         let _a: *const std_tuple___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____  = & ( * x_ ) . _M_current ;
         let _b: *const std_tuple___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____  = & ( * y_ ) . _M_current ;
         operator_eq_105(LvalueRef::bind(_a), LvalueRef::bind(_b))
-    });
+    };
 }
 pub unsafe fn operator_cmp_236(
     x_: LvalueRef<Const<std_ranges_cartesian_product_view_std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char_____Iterator_true_ >>,
     y_: LvalueRef<Const<std_ranges_cartesian_product_view_std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char_____Iterator_true_ >>,
 ) -> libcc2rs::StrongOrdering {
-    let x_ = (x_.as_ptr() as *const std_ranges_cartesian_product_view_std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char_____Iterator_true_ );
-    let y_ = (y_.as_ptr() as *const std_ranges_cartesian_product_view_std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char_____Iterator_true_ );
-    return ({
+    let x_ =  x_.as_ptr() as *const std_ranges_cartesian_product_view_std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char_____Iterator_true_  ;
+    let y_ =  y_.as_ptr() as *const std_ranges_cartesian_product_view_std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char_____Iterator_true_  ;
+    return {
         let _a: *const std_tuple___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____  = & ( * x_ ) . _M_current ;
         let _b: *const std_tuple___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____  = & ( * y_ ) . _M_current ;
         operator_cmp_113(LvalueRef::bind(_a), LvalueRef::bind(_b))
-    });
+    };
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -7278,23 +7263,23 @@ pub unsafe fn operator_cmp_236(
     Clone, VaArg, CppRecord, Destructible, TriviallyDestructible, CopyAssignable, MoveAssignable,
 )]
 pub struct std_ranges_cartesian_product_view_std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char_____Iterator_true_ { _M_parent : *const std_ranges_cartesian_product_view_std_ranges_ref_view_std_vector_int__std_allocator_int_____std_ranges_ref_view_std_vector_char__std_allocator_char____ , _M_current : std_tuple___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____ , }
-impl std_ranges_cartesian_product_view_std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char_____Iterator_true_ { unsafe fn constructor_1(this: *mut Self, parent_: LvalueRef<Const<std_ranges_cartesian_product_view_std_ranges_ref_view_std_vector_int__std_allocator_int_____std_ranges_ref_view_std_vector_char__std_allocator_char____ >>, mut current_: std_tuple___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____ , ) { let parent_ = (parent_.as_ptr() as *const std_ranges_cartesian_product_view_std_ranges_ref_view_std_vector_int__std_allocator_int_____std_ranges_ref_view_std_vector_char__std_allocator_char____ ); (&raw mut (*this)._M_parent).write((parent_ ) ); (&raw mut (*this)._M_current).write(current_ .clone() ); } unsafe fn _S_iter_concept ( ) -> RandomAccessIteratorTag { { return RandomAccessIteratorTag ;
+impl std_ranges_cartesian_product_view_std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char_____Iterator_true_ { unsafe fn constructor_1(this: *mut Self, parent_: LvalueRef<Const<std_ranges_cartesian_product_view_std_ranges_ref_view_std_vector_int__std_allocator_int_____std_ranges_ref_view_std_vector_char__std_allocator_char____ >>, mut current_: std_tuple___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____ , ) { let parent_ =  parent_.as_ptr() as *const std_ranges_cartesian_product_view_std_ranges_ref_view_std_vector_int__std_allocator_int_____std_ranges_ref_view_std_vector_char__std_allocator_char____  ; (&raw mut (*this)._M_parent).write( parent_   ); (&raw mut (*this)._M_current).write(current_ .clone() ); } unsafe fn _S_iter_concept ( ) -> RandomAccessIteratorTag { { return RandomAccessIteratorTag ;
 } panic!("ub: non-void function does not return a value") } pub unsafe fn constructor_2(this: *mut Self, ) { (&raw mut (*this)._M_parent).write(std::ptr::null() ); std_tuple___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____::constructor_1_1(&raw mut (*this)._M_current) ;
-} pub unsafe fn operator_deref ( this: LvalueRef<Const<Self>> , ) -> std_tuple_int_ref__char_ref_ { let this = (this.as_ptr() as *const std_ranges_cartesian_product_view_std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char_____Iterator_true_ ); let mut f_ : FnPtr<Generic> = lambda! ( Generic , { } , | i_: LvalueRef<Const<RandomAccessIterator<i32> >>, | -> LvalueRef<i32 > { let i_ = (i_.as_ptr() as *const RandomAccessIterator<i32> ); return LvalueRef ::bind ( & mut ( * ((Indirection::indirection((i_ ).bind_lvalue_const())).as_ptr() as *mut i32 ) ) ) ;
-} , | i_: LvalueRef<Const<RandomAccessIterator<libc::c_char> >>, | -> LvalueRef<libc::c_char > { let i_ = (i_.as_ptr() as *const RandomAccessIterator<libc::c_char> ); return LvalueRef ::bind ( & mut ( * ((Indirection::indirection((i_ ).bind_lvalue_const())).as_ptr() as *mut libc::c_char ) ) ) ;
+} pub unsafe fn operator_deref ( this: LvalueRef<Const<Self>> , ) -> std_tuple_int_ref__char_ref_ { let this =  this.as_ptr() as *const std_ranges_cartesian_product_view_std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char_____Iterator_true_  ; let mut f_ : FnPtr<Generic> = lambda! ( Generic , { } , | i_: LvalueRef<Const<RandomAccessIterator<i32> >>, | -> LvalueRef<i32 > { let i_ =  i_.as_ptr() as *const RandomAccessIterator<i32>  ; return LvalueRef ::bind ( & mut ( * ((Indirection::indirection((i_ ).bind_lvalue_const())).as_ptr() as *mut i32 ) ) ) ;
+} , | i_: LvalueRef<Const<RandomAccessIterator<libc::c_char> >>, | -> LvalueRef<libc::c_char > { let i_ =  i_.as_ptr() as *const RandomAccessIterator<libc::c_char>  ; return LvalueRef ::bind ( & mut ( * ((Indirection::indirection((i_ ).bind_lvalue_const())).as_ptr() as *mut libc::c_char ) ) ) ;
 } ) ;
 ;
 ;
 return __tuple_transform_178 ( LvalueRef ::bind ( & mut f_ ) , LvalueRef ::bind ( & ( * this ) . _M_current ) , ) ;
-} pub unsafe fn operator_inc_6 ( this: LvalueRef<Self> , ) -> LvalueRef<std_ranges_cartesian_product_view_std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char_____Iterator_true_ > { let this = (this.as_ptr() as *mut std_ranges_cartesian_product_view_std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char_____Iterator_true_ ); std_ranges_cartesian_product_view_std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char_____Iterator_true_::_M_next_14_1 ( LvalueRef::bind(this ) , ) ;
+} pub unsafe fn operator_inc_6 ( this: LvalueRef<Self> , ) -> LvalueRef<std_ranges_cartesian_product_view_std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char_____Iterator_true_ > { let this =  this.as_ptr() as *mut std_ranges_cartesian_product_view_std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char_____Iterator_true_  ; std_ranges_cartesian_product_view_std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char_____Iterator_true_::_M_next_14_1 ( LvalueRef::bind(this ) , ) ;
 return LvalueRef ::bind ( & mut ( * this ) ) ;
-} unsafe fn _M_next_14_1 ( this: LvalueRef<Self> , ) { let this = (this.as_ptr() as *mut std_ranges_cartesian_product_view_std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char_____Iterator_true_ ); let it_ : *mut RandomAccessIterator<libc::c_char> = ((get_59 ( LvalueRef ::bind ( & mut ( * this ) . _M_current ) , ) ).as_ptr() as *mut RandomAccessIterator<libc::c_char> ) ;
+} unsafe fn _M_next_14_1 ( this: LvalueRef<Self> , ) { let this =  this.as_ptr() as *mut std_ranges_cartesian_product_view_std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char_____Iterator_true_  ; let it_ : *mut RandomAccessIterator<libc::c_char> =  (get_59 ( LvalueRef ::bind ( & mut ( * this ) . _M_current ) , ) ).as_ptr() as *mut RandomAccessIterator<libc::c_char>   ;
 ;
 ;
 PrefixIncrement::prefix_increment((it_ ).bind_lvalue()).as_ptr() ;
-{ if { temporary!(__tmp_73: RandomAccessIterator<libc::c_char> = ZeroInitialization::zero_init());Cpp17EqualityComparable::is_equal((it_ ).bind_lvalue_const(), (temporary!(__tmp_73, std_ranges___access__End :: operator_call_2_const_class_std_ranges_ref_view_class_std_vector_char____ref ( LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut end_122)) ) , &raw mut __tmp_73 , LvalueRef ::bind ( ((get_61 ( LvalueRef ::bind ( & ( * ( * this ) . _M_parent ) . _M_bases ) , ) ).as_ptr() as *const std_ranges_ref_view_std_vector_char__std_allocator_char___ ) ) , ) )).bind_lvalue_const()) } { { temporary!(__tmp_74: RandomAccessIterator<libc::c_char> = ZeroInitialization::zero_init());MoveAssignable::move_assign((it_ ).bind_lvalue(), (temporary!(__tmp_74, std_ranges___access__Begin :: operator_call_2_const_class_std_ranges_ref_view_class_std_vector_char____ref ( LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut begin_121)) ) , &raw mut __tmp_74 , LvalueRef ::bind ( ((get_61 ( LvalueRef ::bind ( & ( * ( * this ) . _M_parent ) . _M_bases ) , ) ).as_ptr() as *const std_ranges_ref_view_std_vector_char__std_allocator_char___ ) ) , ) )).bind_rvalue()).as_ptr() } ;
+{ if { temporary!(__tmp_73: RandomAccessIterator<libc::c_char> = ZeroInitialization::zero_init());Cpp17EqualityComparable::is_equal((it_ ).bind_lvalue_const(), (temporary!(__tmp_73, std_ranges___access__End :: operator_call_2_const_class_std_ranges_ref_view_class_std_vector_char____ref ( LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut end_122)) ) , &raw mut __tmp_73 , LvalueRef ::bind (  (get_61 ( LvalueRef ::bind ( & ( * ( * this ) . _M_parent ) . _M_bases ) , ) ).as_ptr() as *const std_ranges_ref_view_std_vector_char__std_allocator_char___   ) , ) )).bind_lvalue_const()) } { { temporary!(__tmp_74: RandomAccessIterator<libc::c_char> = ZeroInitialization::zero_init());MoveAssignable::move_assign((it_ ).bind_lvalue(), (temporary!(__tmp_74, std_ranges___access__Begin :: operator_call_2_const_class_std_ranges_ref_view_class_std_vector_char____ref ( LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut begin_121)) ) , &raw mut __tmp_74 , LvalueRef ::bind (  (get_61 ( LvalueRef ::bind ( & ( * ( * this ) . _M_parent ) . _M_bases ) , ) ).as_ptr() as *const std_ranges_ref_view_std_vector_char__std_allocator_char___   ) , ) )).bind_rvalue()).as_ptr() } ;
 std_ranges_cartesian_product_view_std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char_____Iterator_true_::_M_next_14_0 ( LvalueRef::bind(this ) , ) ;
-} } } unsafe fn _M_next_14_0 ( this: LvalueRef<Self> , ) { let this = (this.as_ptr() as *mut std_ranges_cartesian_product_view_std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char_____Iterator_true_ ); let it_ : *mut RandomAccessIterator<i32> = ((get_58 ( LvalueRef ::bind ( & mut ( * this ) . _M_current ) , ) ).as_ptr() as *mut RandomAccessIterator<i32> ) ;
+} } } unsafe fn _M_next_14_0 ( this: LvalueRef<Self> , ) { let this =  this.as_ptr() as *mut std_ranges_cartesian_product_view_std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char_____Iterator_true_  ; let it_ : *mut RandomAccessIterator<i32> =  (get_58 ( LvalueRef ::bind ( & mut ( * this ) . _M_current ) , ) ).as_ptr() as *mut RandomAccessIterator<i32>   ;
 ;
 ;
 PrefixIncrement::prefix_increment((it_ ).bind_lvalue()).as_ptr() ;
@@ -7317,20 +7302,20 @@ impl IteratorTraits for std_ranges_cartesian_product_view_std_ranges_ref_view_st
 pub struct std_ranges_cartesian_product_view_std_ranges_ref_view_std_vector_int__std_allocator_int_____std_ranges_ref_view_std_vector_char__std_allocator_char____ { pub __base : std_ranges_view_interface_std_ranges_cartesian_product_view_std_ranges_ref_view_std_vector_int__std_allocator_int_____std_ranges_ref_view_std_vector_char__std_allocator_char_____ , _M_bases : std_tuple_std_ranges_ref_view_std_vector_int__std_allocator_int_____std_ranges_ref_view_std_vector_char__std_allocator_char____ , }
 impl std_ranges_cartesian_product_view_std_ranges_ref_view_std_vector_int__std_allocator_int_____std_ranges_ref_view_std_vector_char__std_allocator_char____ { unsafe fn _S_difference_type ( ) -> i64 { return 0_i64 ;
 } pub unsafe fn constructor_2(this: *mut Self, mut first_: std_ranges_ref_view_std_vector_int__std_allocator_int___ , mut rest_: std_ranges_ref_view_std_vector_char__std_allocator_char___ , ) { (&raw mut (*this).__base).write(<std_ranges_view_interface_std_ranges_cartesian_product_view_std_ranges_ref_view_std_vector_int__std_allocator_int_____std_ranges_ref_view_std_vector_char__std_allocator_char_____ >::default() ); std_tuple_std_ranges_ref_view_std_vector_int__std_allocator_int_____std_ranges_ref_view_std_vector_char__std_allocator_char____::constructor_3_1(&raw mut (*this)._M_bases, RvalueRef::bind(& mut first_ ), RvalueRef::bind(& mut rest_ )) ;
-} pub unsafe fn begin_5 ( this: LvalueRef<Const<Self>> , ) -> std_ranges_cartesian_product_view_std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char_____Iterator_true_ { let this = (this.as_ptr() as *const std_ranges_cartesian_product_view_std_ranges_ref_view_std_vector_int__std_allocator_int_____std_ranges_ref_view_std_vector_char__std_allocator_char____ ); return { let mut __v: std_ranges_cartesian_product_view_std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char_____Iterator_true_  = ZeroInitialization::zero_init(); std_ranges_cartesian_product_view_std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char_____Iterator_true_::constructor_1(&raw mut __v, LvalueRef::bind(& ( * this ) ), __tuple_transform_174 ( LvalueRef ::bind ( & (*libcc2rs::LazyStatic::get(&raw mut begin_121)) ) , LvalueRef ::bind ( & ( * this ) . _M_bases ) , ) ) ;
+} pub unsafe fn begin_5 ( this: LvalueRef<Const<Self>> , ) -> std_ranges_cartesian_product_view_std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char_____Iterator_true_ { let this =  this.as_ptr() as *const std_ranges_cartesian_product_view_std_ranges_ref_view_std_vector_int__std_allocator_int_____std_ranges_ref_view_std_vector_char__std_allocator_char____  ; return { let mut __v: std_ranges_cartesian_product_view_std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char_____Iterator_true_  = ZeroInitialization::zero_init(); std_ranges_cartesian_product_view_std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char_____Iterator_true_::constructor_1(&raw mut __v, LvalueRef::bind(& ( * this ) ), __tuple_transform_174 ( LvalueRef ::bind ( & (*libcc2rs::LazyStatic::get(&raw mut begin_121)) ) , LvalueRef ::bind ( & ( * this ) . _M_bases ) , ) ) ;
 __v } ;
-} pub unsafe fn end_7 ( this: LvalueRef<Const<Self>> , ) -> std_ranges_cartesian_product_view_std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char_____Iterator_true_ { let this = (this.as_ptr() as *const std_ranges_cartesian_product_view_std_ranges_ref_view_std_vector_int__std_allocator_int_____std_ranges_ref_view_std_vector_char__std_allocator_char____ ); let mut its_ : std_tuple___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____ = lambda! ( Generic , { let this_ : *const std_ranges_cartesian_product_view_std_ranges_ref_view_std_vector_int__std_allocator_int_____std_ranges_ref_view_std_vector_char__std_allocator_char____ = this ;
+} pub unsafe fn end_7 ( this: LvalueRef<Const<Self>> , ) -> std_ranges_cartesian_product_view_std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char_____Iterator_true_ { let this =  this.as_ptr() as *const std_ranges_cartesian_product_view_std_ranges_ref_view_std_vector_int__std_allocator_int_____std_ranges_ref_view_std_vector_char__std_allocator_char____  ; let mut its_ : std_tuple___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____ = lambda! ( Generic , { let this_ : *const std_ranges_cartesian_product_view_std_ranges_ref_view_std_vector_int__std_allocator_int_____std_ranges_ref_view_std_vector_char__std_allocator_char____ = this ;
 } , | mut _a0 : std_integer_sequence_unsigned_long__0_ , | -> std_tuple___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____ { ;
 ;
-let mut empty_tail_ : bool = std_ranges___access__Empty :: operator_call_2_const_class_std_ranges_ref_view_class_std_vector_char____ref ( LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut empty_124)) ) , LvalueRef ::bind ( ((get_61 ( LvalueRef ::bind ( & ( * this_ ) . _M_bases ) , ) ).as_ptr() as *const std_ranges_ref_view_std_vector_char__std_allocator_char___ ) ) , ) ;
+let mut empty_tail_ : bool = std_ranges___access__Empty :: operator_call_2_const_class_std_ranges_ref_view_class_std_vector_char____ref ( LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut empty_124)) ) , LvalueRef ::bind (  (get_61 ( LvalueRef ::bind ( & ( * this_ ) . _M_bases ) , ) ).as_ptr() as *const std_ranges_ref_view_std_vector_char__std_allocator_char___   ) , ) ;
 ;
 ;
-let first_ : *const std_ranges_ref_view_std_vector_int__std_allocator_int___ = ((get_60 ( LvalueRef ::bind ( & ( * this_ ) . _M_bases ) , ) ).as_ptr() as *const std_ranges_ref_view_std_vector_int__std_allocator_int___ ) ;
+let first_ : *const std_ranges_ref_view_std_vector_int__std_allocator_int___ =  (get_60 ( LvalueRef ::bind ( & ( * this_ ) . _M_bases ) , ) ).as_ptr() as *const std_ranges_ref_view_std_vector_int__std_allocator_int___   ;
 ;
 ;
 return { temporary!(__tmp_75: RandomAccessIterator<i32> = ZeroInitialization::zero_init());temporary!(__tmp_76: RandomAccessIterator<libc::c_char> = ZeroInitialization::zero_init());{ let mut __v: std_tuple___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____  = ZeroInitialization::zero_init(); std_tuple___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____::constructor_3_2(&raw mut __v, RvalueRef::bind(temporary!(__tmp_75, if empty_tail_ { std_ranges___access__Begin :: operator_call_2_const_class_std_ranges_ref_view_class_std_vector_int____ref ( LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut begin_121)) ) , &raw mut __tmp_75 , LvalueRef ::bind ( first_ ) , ) ;
 } else { __cartesian_common_arg_end_233 ( &raw mut __tmp_75 , LvalueRef ::bind ( first_ ) , ) ;
-} ) ), RvalueRef::bind(temporary!(__tmp_76, std_ranges___access__Begin :: operator_call_2_const_class_std_ranges_ref_view_class_std_vector_char____ref ( LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut begin_121)) ) , &raw mut __tmp_76 , LvalueRef ::bind ( ((get_61 ( LvalueRef ::bind ( & ( * this_ ) . _M_bases ) , ) ).as_ptr() as *const std_ranges_ref_view_std_vector_char__std_allocator_char___ ) ) , ) ) )) ;
+} ) ), RvalueRef::bind(temporary!(__tmp_76, std_ranges___access__Begin :: operator_call_2_const_class_std_ranges_ref_view_class_std_vector_char____ref ( LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut begin_121)) ) , &raw mut __tmp_76 , LvalueRef ::bind (  (get_61 ( LvalueRef ::bind ( & ( * this_ ) . _M_bases ) , ) ).as_ptr() as *const std_ranges_ref_view_std_vector_char__std_allocator_char___   ) , ) ) )) ;
 __v } } ;
 } ) .spec::<fn(std_integer_sequence_unsigned_long__0_ ,) -> std_tuple___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____ >(0) .call ( <std_integer_sequence_unsigned_long__0_ >::default() , ) ;
 ;
@@ -7348,9 +7333,9 @@ pub struct std_ranges_views__CartesianProduct {
 }
 impl std_ranges_views__CartesianProduct {
     pub unsafe fn operator_call_1_class_std_vector_int__ref_class_std_vector_char__ref ( this: LvalueRef<Const<Self>> , ts__0: LvalueRef<CxxVector<i32> >, ts__1: LvalueRef<CxxVector<libc::c_char> >, ) -> std_ranges_cartesian_product_view_std_ranges_ref_view_std_vector_int__std_allocator_int_____std_ranges_ref_view_std_vector_char__std_allocator_char____{
-        let this = (this.as_ptr() as *const std_ranges_views__CartesianProduct);
-        let ts__0 = (ts__0.as_ptr() as *mut CxxVector<i32>);
-        let ts__1 = (ts__1.as_ptr() as *mut CxxVector<libc::c_char>);
+        let this = this.as_ptr() as *const std_ranges_views__CartesianProduct;
+        let ts__0 = ts__0.as_ptr() as *mut CxxVector<i32>;
+        let ts__1 = ts__1.as_ptr() as *mut CxxVector<libc::c_char>;
         {
             return {
                 let mut __v: std_ranges_cartesian_product_view_std_ranges_ref_view_std_vector_int__std_allocator_int_____std_ranges_ref_view_std_vector_char__std_allocator_char____  = ZeroInitialization::zero_init();
@@ -7383,7 +7368,7 @@ impl std_ranges_as_rvalue_view_std_ranges_ref_view_std_vector_int__std_allocator
         this: LvalueRef<Const<Self>>,
     ) -> std_move_iterator___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____
     {
-        let this = (this.as_ptr() as *const std_ranges_as_rvalue_view_std_ranges_ref_view_std_vector_int__std_allocator_int____ );
+        let this =  this.as_ptr() as *const std_ranges_as_rvalue_view_std_ranges_ref_view_std_vector_int__std_allocator_int____  ;
         {
             temporary!(__tmp_77: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
             return {
@@ -7397,7 +7382,7 @@ impl std_ranges_as_rvalue_view_std_ranges_ref_view_std_vector_int__std_allocator
         this: LvalueRef<Const<Self>>,
     ) -> std_move_iterator___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____
     {
-        let this = (this.as_ptr() as *const std_ranges_as_rvalue_view_std_ranges_ref_view_std_vector_int__std_allocator_int____ );
+        let this =  this.as_ptr() as *const std_ranges_as_rvalue_view_std_ranges_ref_view_std_vector_int__std_allocator_int____  ;
         {
             {
                 temporary!(__tmp_78: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
@@ -7424,8 +7409,8 @@ impl std_ranges_views__AsRvalue {
         this: LvalueRef<Const<Self>>,
         r_: LvalueRef<CxxVector<i32>>,
     ) -> std_ranges_as_rvalue_view_std_ranges_ref_view_std_vector_int__std_allocator_int____ {
-        let this = (this.as_ptr() as *const std_ranges_views__AsRvalue);
-        let r_ = (r_.as_ptr() as *mut CxxVector<i32>);
+        let this = this.as_ptr() as *const std_ranges_views__AsRvalue;
+        let r_ = r_.as_ptr() as *mut CxxVector<i32>;
         {
             return {
                 let mut __v: std_ranges_as_rvalue_view_std_ranges_ref_view_std_vector_int__std_allocator_int____  = ZeroInitialization::zero_init();
@@ -7447,11 +7432,11 @@ pub unsafe fn operator_eq_239(
         Const<std_ranges_enumerate_view_std_ranges_ref_view_std_vector_int_____Iterator_true_>,
     >,
 ) -> bool {
-    let x_ = (x_.as_ptr()
-        as *const std_ranges_enumerate_view_std_ranges_ref_view_std_vector_int_____Iterator_true_);
-    let y_ = (y_.as_ptr()
-        as *const std_ranges_enumerate_view_std_ranges_ref_view_std_vector_int_____Iterator_true_);
-    return (((*x_)._M_pos) == ((*y_)._M_pos));
+    let x_ = x_.as_ptr()
+        as *const std_ranges_enumerate_view_std_ranges_ref_view_std_vector_int_____Iterator_true_;
+    let y_ = y_.as_ptr()
+        as *const std_ranges_enumerate_view_std_ranges_ref_view_std_vector_int_____Iterator_true_;
+    return ((*x_)._M_pos) == ((*y_)._M_pos);
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -7475,8 +7460,8 @@ impl std_ranges_enumerate_view_std_ranges_ref_view_std_vector_int_____Iterator_t
         current_: ParameterObject<RandomAccessIterator<i32>>,
         mut pos_: i64,
     ) {
-        let current_ = (current_.as_ptr() as *mut RandomAccessIterator<i32>);
-        Constructor::construct((&raw mut (*this)._M_current), ((current_).bind_rvalue(),));
+        let current_ = current_.as_ptr() as *mut RandomAccessIterator<i32>;
+        Constructor::construct(&raw mut (*this)._M_current, ((current_).bind_rvalue(),));
         (&raw mut (*this)._M_pos).write(pos_);
     }
     pub unsafe fn constructor_2(this: *mut Self) {
@@ -7484,7 +7469,7 @@ impl std_ranges_enumerate_view_std_ranges_ref_view_std_vector_int_____Iterator_t
         (&raw mut (*this)._M_pos).write(0_i64);
     }
     pub unsafe fn operator_deref(this: LvalueRef<Const<Self>>) -> std_tuple_long__int_ref_ {
-        let this = (this.as_ptr() as *const std_ranges_enumerate_view_std_ranges_ref_view_std_vector_int_____Iterator_true_ );
+        let this =  this.as_ptr() as *const std_ranges_enumerate_view_std_ranges_ref_view_std_vector_int_____Iterator_true_  ;
         return {
             let mut __v: std_tuple_long__int_ref_ = ZeroInitialization::zero_init();
             std_tuple_long__int_ref_::constructor_2_1(
@@ -7502,7 +7487,8 @@ impl std_ranges_enumerate_view_std_ranges_ref_view_std_vector_int_____Iterator_t
         this: LvalueRef<Self>,
     ) -> LvalueRef<std_ranges_enumerate_view_std_ranges_ref_view_std_vector_int_____Iterator_true_>
     {
-        let this = (this.as_ptr() as *mut std_ranges_enumerate_view_std_ranges_ref_view_std_vector_int_____Iterator_true_ );
+        let this = this.as_ptr()
+            as *mut std_ranges_enumerate_view_std_ranges_ref_view_std_vector_int_____Iterator_true_;
         PrefixIncrement::prefix_increment((&mut (*this)._M_current).bind_lvalue()).as_ptr();
         (*this)._M_pos.prefix_inc();
         return LvalueRef::bind(&mut (*this));
@@ -7539,7 +7525,7 @@ impl std_ranges_enumerate_view_std_ranges_ref_view_std_vector_int_____Iterator_f
         (&raw mut (*this)._M_pos).write(0_i64);
     }
     pub unsafe fn operator_deref(this: LvalueRef<Const<Self>>) -> std_tuple_long__int_ref_ {
-        let this = (this.as_ptr() as *const std_ranges_enumerate_view_std_ranges_ref_view_std_vector_int_____Iterator_false_ );
+        let this =  this.as_ptr() as *const std_ranges_enumerate_view_std_ranges_ref_view_std_vector_int_____Iterator_false_  ;
         return {
             let mut __v: std_tuple_long__int_ref_ = ZeroInitialization::zero_init();
             std_tuple_long__int_ref_::constructor_2_1(
@@ -7580,7 +7566,7 @@ impl std_ranges_enumerate_view_std_ranges_ref_view_std_vector_int__std_allocator
     pub unsafe fn begin_4(
         this: LvalueRef<Const<Self>>,
     ) -> std_ranges_enumerate_view_std_ranges_ref_view_std_vector_int_____Iterator_true_ {
-        let this = (this.as_ptr() as *const std_ranges_enumerate_view_std_ranges_ref_view_std_vector_int__std_allocator_int____ );
+        let this =  this.as_ptr() as *const std_ranges_enumerate_view_std_ranges_ref_view_std_vector_int__std_allocator_int____  ;
         {
             temporary!(__tmp_79: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
             return {
@@ -7593,7 +7579,7 @@ impl std_ranges_enumerate_view_std_ranges_ref_view_std_vector_int__std_allocator
     pub unsafe fn end_6(
         this: LvalueRef<Const<Self>>,
     ) -> std_ranges_enumerate_view_std_ranges_ref_view_std_vector_int_____Iterator_true_ {
-        let this = (this.as_ptr() as *const std_ranges_enumerate_view_std_ranges_ref_view_std_vector_int__std_allocator_int____ );
+        let this =  this.as_ptr() as *const std_ranges_enumerate_view_std_ranges_ref_view_std_vector_int__std_allocator_int____  ;
         {
             {
                 temporary!(__tmp_80: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
@@ -7620,8 +7606,8 @@ impl std_ranges_views__Enumerate {
         this: LvalueRef<Const<Self>>,
         r_: LvalueRef<CxxVector<i32>>,
     ) -> std_ranges_enumerate_view_std_ranges_ref_view_std_vector_int__std_allocator_int____ {
-        let this = (this.as_ptr() as *const std_ranges_views__Enumerate);
-        let r_ = (r_.as_ptr() as *mut CxxVector<i32>);
+        let this = this.as_ptr() as *const std_ranges_views__Enumerate;
+        let r_ = r_.as_ptr() as *mut CxxVector<i32>;
         return {
             let mut __v: std_ranges_enumerate_view_std_ranges_ref_view_std_vector_int__std_allocator_int____  = ZeroInitialization::zero_init();
             std_ranges_enumerate_view_std_ranges_ref_view_std_vector_int__std_allocator_int____::constructor_2(&raw mut __v, { let mut __v: std_ranges_ref_view_std_vector_int__std_allocator_int___  = ZeroInitialization::zero_init(); std_ranges_ref_view_std_vector_int__std_allocator_int___::constructor_1_1(&raw mut __v, LvalueRef::bind(r_ )) ;
@@ -7647,8 +7633,8 @@ impl std_ranges_views__AsConst {
         this: LvalueRef<Const<Self>>,
         r_: LvalueRef<CxxVector<i32>>,
     ) -> std_ranges_ref_view_const_std_vector_int__std_allocator_int___ {
-        let this = (this.as_ptr() as *const std_ranges_views__AsConst);
-        let r_ = (r_.as_ptr() as *mut CxxVector<i32>);
+        let this = this.as_ptr() as *const std_ranges_views__AsConst;
+        let r_ = r_.as_ptr() as *mut CxxVector<i32>;
         {
             {
                 {
@@ -7674,9 +7660,9 @@ pub static mut a_243: libcc2rs::LazyStatic<CxxVector<i32>> = libcc2rs::LazyStati
         let __static: CxxVector<i32> = {
             let mut __v: CxxVector<i32> = ZeroInitialization::zero_init();
             Constructor::construct(
-                (&raw mut __v),
+                &raw mut __v,
                 (
-                    (&mut (CxxInitializerList::new((&mut ([1, 2, 3, 4, 5]) as *const i32), 5)))
+                    (&mut (CxxInitializerList::new(&mut ([1, 2, 3, 4, 5]) as *const i32, 5)))
                         .bind_parameter_object(),
                 ),
             );
@@ -7696,13 +7682,13 @@ pub static mut b_244: libcc2rs::LazyStatic<CxxVector<libc::c_char>> =
             let __static: CxxVector<libc::c_char> = {
                 let mut __v: CxxVector<libc::c_char> = ZeroInitialization::zero_init();
                 Constructor::construct(
-                    (&raw mut __v),
+                    &raw mut __v,
                     ((&mut (CxxInitializerList::new(
-                        (&mut ([
-                            ('a' as libc::c_char),
-                            ('b' as libc::c_char),
-                            ('c' as libc::c_char),
-                        ]) as *const libc::c_char),
+                        &mut ([
+                            'a' as libc::c_char,
+                            'b' as libc::c_char,
+                            'c' as libc::c_char,
+                        ]) as *const libc::c_char,
                         3,
                     )))
                         .bind_parameter_object(),),
@@ -7729,16 +7715,15 @@ pub unsafe fn test_zip_245() {
         }) {
             'for_body: {
                 let mut __decomp_246 : std_tuple_int_ref__char_ref_ = std_ranges_zip_view_std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char_____Iterator_true_ :: operator_deref ( LvalueRef::bind(&raw const __begin1 ) , ) ;
-                let x: *mut i32 =
-                    ((get_66(RvalueRef::bind(&mut __decomp_246))).as_ptr() as *mut i32);
+                let x: *mut i32 = (get_66(RvalueRef::bind(&mut __decomp_246))).as_ptr() as *mut i32;
                 let y: *mut libc::c_char =
-                    ((get_67(RvalueRef::bind(&mut __decomp_246))).as_ptr() as *mut libc::c_char);
+                    (get_67(RvalueRef::bind(&mut __decomp_246))).as_ptr() as *mut libc::c_char;
                 {
                     {
-                        (*libcc2rs::cout_unsafe()).put((*x));
+                        (*libcc2rs::cout_unsafe()).put(*x);
                     };
                     {
-                        (*libcc2rs::cout_unsafe()).put((*y));
+                        (*libcc2rs::cout_unsafe()).put(*y);
                     }
                 };
             }
@@ -7763,16 +7748,14 @@ pub unsafe fn test_enumerate_247() {
         }) {
             'for_body: {
                 let mut __decomp_248 : std_tuple_long__int_ref_ = std_ranges_enumerate_view_std_ranges_ref_view_std_vector_int_____Iterator_true_ :: operator_deref ( LvalueRef::bind(&raw const __begin1 ) , ) ;
-                let i: *mut i64 =
-                    ((get_68(RvalueRef::bind(&mut __decomp_248))).as_ptr() as *mut i64);
-                let x: *mut i32 =
-                    ((get_69(RvalueRef::bind(&mut __decomp_248))).as_ptr() as *mut i32);
+                let i: *mut i64 = (get_68(RvalueRef::bind(&mut __decomp_248))).as_ptr() as *mut i64;
+                let x: *mut i32 = (get_69(RvalueRef::bind(&mut __decomp_248))).as_ptr() as *mut i32;
                 {
                     {
-                        (*libcc2rs::cout_unsafe()).put((*i));
+                        (*libcc2rs::cout_unsafe()).put(*i);
                     };
                     {
-                        (*libcc2rs::cout_unsafe()).put((*x));
+                        (*libcc2rs::cout_unsafe()).put(*x);
                     }
                 };
             }
@@ -7790,7 +7773,7 @@ pub unsafe fn test_chunk_249() {
         temporary!(__tmp_85: i32 = ZeroInitialization::zero_init());
         temporary!(__tmp_84: std_ranges_views___adaptor__Partial_std_ranges_views__Chunk__int_ = ZeroInitialization::zero_init());
         temporary!(__tmp_83: std_ranges_chunk_view_std_ranges_ref_view_std_vector_int__std_allocator_int____ = ZeroInitialization::zero_init());
-        let __range1 : *mut std_ranges_chunk_view_std_ranges_ref_view_std_vector_int__std_allocator_int____ = temporary!(__tmp_83 = ( { let _r_: *mut CxxVector<i32>  = & mut (*libcc2rs::LazyStatic::get(&raw mut a_243)) ; temporary!(__tmp_84 = ( { temporary!(__tmp_85 = 2 ); std_ranges_views___adaptor__RangeAdaptor_std_ranges_views__Chunk_ :: operator_call_1_int ( LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut chunk_210)) . __base ) , RvalueRef ::bind ( & mut __tmp_85 ) , ) } ) ); operator_bitor_154 ( LvalueRef ::bind ( _r_ ) , RvalueRef ::bind ( & mut __tmp_84 ) , ) } ) ) ;
+        let __range1 : *mut std_ranges_chunk_view_std_ranges_ref_view_std_vector_int__std_allocator_int____ = temporary!(__tmp_83 =   { let _r_: *mut CxxVector<i32>  = & mut (*libcc2rs::LazyStatic::get(&raw mut a_243)) ; temporary!(__tmp_84 =   { temporary!(__tmp_85 = 2 ); std_ranges_views___adaptor__RangeAdaptor_std_ranges_views__Chunk_ :: operator_call_1_int ( LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut chunk_210)) . __base ) , RvalueRef ::bind ( & mut __tmp_85 ) , ) }   ); operator_bitor_154 ( LvalueRef ::bind ( _r_ ) , RvalueRef ::bind ( & mut __tmp_84 ) , ) }   ) ;
         let mut __begin1 : std_ranges_chunk_view_std_ranges_ref_view_std_vector_int_____Iterator_true_ = std_ranges_chunk_view_std_ranges_ref_view_std_vector_int__std_allocator_int____::begin_5 ( LvalueRef::bind(&raw const ( * __range1 ) ) , ) ;
         let mut __end1 : std_ranges_chunk_view_std_ranges_ref_view_std_vector_int_____Iterator_true_ = std_ranges_chunk_view_std_ranges_ref_view_std_vector_int__std_allocator_int____::end_7 ( LvalueRef::bind(&raw const ( * __range1 ) ) , ) ;
         'loop_: while !({
@@ -7800,10 +7783,10 @@ pub unsafe fn test_chunk_249() {
             'for_body: {
                 let mut c : std_ranges_subrange___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_____std_ranges_subrange_kind_sized_ = std_ranges_chunk_view_std_ranges_ref_view_std_vector_int_____Iterator_true_ :: operator_deref ( LvalueRef::bind(&raw const __begin1 ) , ) ;
                 {
-                    object!(__begin2, (RandomAccessIterator<i32>), |__begin2| {
+                    object!(__begin2, RandomAccessIterator<i32>, |__begin2| {
                         std_ranges_subrange___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_____std_ranges_subrange_kind_sized_::begin_8 ( LvalueRef::bind(&raw const c ) , __begin2 , )
                     });
-                    object!(__end2, (RandomAccessIterator<i32>), |__end2| {
+                    object!(__end2, RandomAccessIterator<i32>, |__end2| {
                         std_ranges_subrange___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_____std_ranges_subrange_kind_sized_::end ( LvalueRef::bind(&raw const c ) , __end2 , )
                     });
                     'loop_: for _ in Iterator::new(
@@ -7811,10 +7794,10 @@ pub unsafe fn test_chunk_249() {
                         (&mut __end2).bind_lvalue_const(),
                     ) {
                         let mut x: i32 =
-                            (*((Indirection::indirection((&mut __begin2).bind_lvalue_const()))
-                                .as_ptr() as *mut i32));
+                            *((Indirection::indirection((&mut __begin2).bind_lvalue_const()))
+                                .as_ptr() as *mut i32);
                         {
-                            (*libcc2rs::cout_unsafe()).put((x));
+                            (*libcc2rs::cout_unsafe()).put(x);
                         };
                     }
                 }
@@ -7839,7 +7822,7 @@ pub unsafe fn test_slide_250() {
         temporary!(__tmp_88: i32 = ZeroInitialization::zero_init());
         temporary!(__tmp_87: std_ranges_views___adaptor__Partial_std_ranges_views__Slide__int_ = ZeroInitialization::zero_init());
         temporary!(__tmp_86: std_ranges_slide_view_std_ranges_ref_view_std_vector_int__std_allocator_int____ = ZeroInitialization::zero_init());
-        let __range1 : *mut std_ranges_slide_view_std_ranges_ref_view_std_vector_int__std_allocator_int____ = temporary!(__tmp_86 = ( { let _r_: *mut CxxVector<i32>  = & mut (*libcc2rs::LazyStatic::get(&raw mut a_243)) ; temporary!(__tmp_87 = ( { temporary!(__tmp_88 = 3 ); std_ranges_views___adaptor__RangeAdaptor_std_ranges_views__Slide_ :: operator_call_1_int ( LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut slide_219)) . __base ) , RvalueRef ::bind ( & mut __tmp_88 ) , ) } ) ); operator_bitor_155 ( LvalueRef ::bind ( _r_ ) , RvalueRef ::bind ( & mut __tmp_87 ) , ) } ) ) ;
+        let __range1 : *mut std_ranges_slide_view_std_ranges_ref_view_std_vector_int__std_allocator_int____ = temporary!(__tmp_86 =   { let _r_: *mut CxxVector<i32>  = & mut (*libcc2rs::LazyStatic::get(&raw mut a_243)) ; temporary!(__tmp_87 =   { temporary!(__tmp_88 = 3 ); std_ranges_views___adaptor__RangeAdaptor_std_ranges_views__Slide_ :: operator_call_1_int ( LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut slide_219)) . __base ) , RvalueRef ::bind ( & mut __tmp_88 ) , ) }   ); operator_bitor_155 ( LvalueRef ::bind ( _r_ ) , RvalueRef ::bind ( & mut __tmp_87 ) , ) }   ) ;
         let mut __begin1 : std_ranges_slide_view_std_ranges_ref_view_std_vector_int_____Iterator_true_ = std_ranges_slide_view_std_ranges_ref_view_std_vector_int__std_allocator_int____::begin_3 ( LvalueRef::bind(&raw const ( * __range1 ) ) , ) ;
         let mut __end1 : std_ranges_slide_view_std_ranges_ref_view_std_vector_int_____Iterator_true_ = std_ranges_slide_view_std_ranges_ref_view_std_vector_int__std_allocator_int____::end_5 ( LvalueRef::bind(&raw const ( * __range1 ) ) , ) ;
         'loop_: while !({
@@ -7857,9 +7840,9 @@ pub unsafe fn test_slide_250() {
                         (&mut __begin2).bind_lvalue(),
                         (&mut __end2).bind_lvalue_const(),
                     ) {
-                        let mut x: i32 = (*__begin2);
+                        let mut x: i32 = *__begin2;
                         {
-                            (*libcc2rs::cout_unsafe()).put((x));
+                            (*libcc2rs::cout_unsafe()).put(x);
                         };
                     }
                 }
@@ -7882,7 +7865,7 @@ pub unsafe fn test_slide_250() {
 pub unsafe fn test_adjacent_251() {
     {
         temporary!(__tmp_89: std_ranges_adjacent_view_std_ranges_ref_view_std_vector_int__std_allocator_int_____2_ = ZeroInitialization::zero_init());
-        let __range1 : *mut std_ranges_adjacent_view_std_ranges_ref_view_std_vector_int__std_allocator_int_____2_ = temporary!(__tmp_89 = ( { let _r_: *mut CxxVector<i32>  = & mut (*libcc2rs::LazyStatic::get(&raw mut a_243)) ; operator_bitor_156 ( LvalueRef ::bind ( _r_ ) , LvalueRef ::bind ( & (*libcc2rs::LazyStatic::get(&raw mut adjacent_198)) ) , ) } ) ) ;
+        let __range1 : *mut std_ranges_adjacent_view_std_ranges_ref_view_std_vector_int__std_allocator_int_____2_ = temporary!(__tmp_89 =   { let _r_: *mut CxxVector<i32>  = & mut (*libcc2rs::LazyStatic::get(&raw mut a_243)) ; operator_bitor_156 ( LvalueRef ::bind ( _r_ ) , LvalueRef ::bind ( & (*libcc2rs::LazyStatic::get(&raw mut adjacent_198)) ) , ) }   ) ;
         let mut __begin1 : std_ranges_adjacent_view_std_ranges_ref_view_std_vector_int____2___Iterator_true_ = std_ranges_adjacent_view_std_ranges_ref_view_std_vector_int__std_allocator_int_____2_::begin_4 ( LvalueRef::bind(&raw const ( * __range1 ) ) , ) ;
         let mut __end1 : std_ranges_adjacent_view_std_ranges_ref_view_std_vector_int____2___Iterator_true_ = std_ranges_adjacent_view_std_ranges_ref_view_std_vector_int__std_allocator_int_____2_::end_6 ( LvalueRef::bind(&raw const ( * __range1 ) ) , ) ;
         'loop_: while !({
@@ -7891,12 +7874,10 @@ pub unsafe fn test_adjacent_251() {
         }) {
             'for_body: {
                 let mut __decomp_252 : std_tuple_int_ref__int_ref_ = std_ranges_adjacent_view_std_ranges_ref_view_std_vector_int____2___Iterator_true_ :: operator_deref ( LvalueRef::bind(&raw const __begin1 ) , ) ;
-                let x: *mut i32 =
-                    ((get_70(RvalueRef::bind(&mut __decomp_252))).as_ptr() as *mut i32);
-                let y: *mut i32 =
-                    ((get_71(RvalueRef::bind(&mut __decomp_252))).as_ptr() as *mut i32);
+                let x: *mut i32 = (get_70(RvalueRef::bind(&mut __decomp_252))).as_ptr() as *mut i32;
+                let y: *mut i32 = (get_71(RvalueRef::bind(&mut __decomp_252))).as_ptr() as *mut i32;
                 {
-                    (*libcc2rs::cout_unsafe()).put(((*x) * (*y)));
+                    (*libcc2rs::cout_unsafe()).put((*x) * (*y));
                 };
             }
             std_ranges_adjacent_view_std_ranges_ref_view_std_vector_int____2___Iterator_true_ :: operator_inc_7 ( LvalueRef::bind(&raw mut __begin1 ) , ) ;
@@ -7913,7 +7894,7 @@ pub unsafe fn test_stride_253() {
         temporary!(__tmp_92: i32 = ZeroInitialization::zero_init());
         temporary!(__tmp_91: std_ranges_views___adaptor__Partial_std_ranges_views__Stride__int_ = ZeroInitialization::zero_init());
         temporary!(__tmp_90: std_ranges_stride_view_std_ranges_ref_view_std_vector_int__std_allocator_int____ = ZeroInitialization::zero_init());
-        let __range1 : *mut std_ranges_stride_view_std_ranges_ref_view_std_vector_int__std_allocator_int____ = temporary!(__tmp_90 = ( { let _r_: *mut CxxVector<i32>  = & mut (*libcc2rs::LazyStatic::get(&raw mut a_243)) ; temporary!(__tmp_91 = ( { temporary!(__tmp_92 = 2 ); std_ranges_views___adaptor__RangeAdaptor_std_ranges_views__Stride_ :: operator_call_1_int ( LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut stride_232)) . __base ) , RvalueRef ::bind ( & mut __tmp_92 ) , ) } ) ); operator_bitor_157 ( LvalueRef ::bind ( _r_ ) , RvalueRef ::bind ( & mut __tmp_91 ) , ) } ) ) ;
+        let __range1 : *mut std_ranges_stride_view_std_ranges_ref_view_std_vector_int__std_allocator_int____ = temporary!(__tmp_90 =   { let _r_: *mut CxxVector<i32>  = & mut (*libcc2rs::LazyStatic::get(&raw mut a_243)) ; temporary!(__tmp_91 =   { temporary!(__tmp_92 = 2 ); std_ranges_views___adaptor__RangeAdaptor_std_ranges_views__Stride_ :: operator_call_1_int ( LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut stride_232)) . __base ) , RvalueRef ::bind ( & mut __tmp_92 ) , ) }   ); operator_bitor_157 ( LvalueRef ::bind ( _r_ ) , RvalueRef ::bind ( & mut __tmp_91 ) , ) }   ) ;
         let mut __begin1 : std_ranges_stride_view_std_ranges_ref_view_std_vector_int_____Iterator_true_ = std_ranges_stride_view_std_ranges_ref_view_std_vector_int__std_allocator_int____::begin_6 ( LvalueRef::bind(&raw const ( * __range1 ) ) , ) ;
         let mut __end1 : std_ranges_stride_view_std_ranges_ref_view_std_vector_int_____Iterator_true_ = std_ranges_stride_view_std_ranges_ref_view_std_vector_int__std_allocator_int____::end_8 ( LvalueRef::bind(&raw const ( * __range1 ) ) , ) ;
         'loop_: while !({
@@ -7921,9 +7902,9 @@ pub unsafe fn test_stride_253() {
             operator_eq_227(LvalueRef::bind(_x_), LvalueRef::bind(&__end1))
         }) {
             'for_body: {
-                let mut x : i32 = ( * ((std_ranges_stride_view_std_ranges_ref_view_std_vector_int_____Iterator_true_ :: operator_deref ( LvalueRef::bind(&raw const __begin1 ) , ) ).as_ptr() as *mut i32 ) ) ;
+                let mut x : i32 =   * ((std_ranges_stride_view_std_ranges_ref_view_std_vector_int_____Iterator_true_ :: operator_deref ( LvalueRef::bind(&raw const __begin1 ) , ) ).as_ptr() as *mut i32 )   ;
                 {
-                    (*libcc2rs::cout_unsafe()).put((x));
+                    (*libcc2rs::cout_unsafe()).put(x);
                 };
             }
             std_ranges_stride_view_std_ranges_ref_view_std_vector_int_____Iterator_true_ :: operator_inc_8 ( LvalueRef::bind(&raw mut __begin1 ) , ) ;
@@ -7947,16 +7928,15 @@ pub unsafe fn test_cartesian_product_254() {
         }) {
             'for_body: {
                 let mut __decomp_255 : std_tuple_int_ref__char_ref_ = std_ranges_cartesian_product_view_std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char_____Iterator_true_ :: operator_deref ( LvalueRef::bind(&raw const __begin1 ) , ) ;
-                let x: *mut i32 =
-                    ((get_66(RvalueRef::bind(&mut __decomp_255))).as_ptr() as *mut i32);
+                let x: *mut i32 = (get_66(RvalueRef::bind(&mut __decomp_255))).as_ptr() as *mut i32;
                 let y: *mut libc::c_char =
-                    ((get_67(RvalueRef::bind(&mut __decomp_255))).as_ptr() as *mut libc::c_char);
+                    (get_67(RvalueRef::bind(&mut __decomp_255))).as_ptr() as *mut libc::c_char;
                 {
                     {
-                        (*libcc2rs::cout_unsafe()).put((*x));
+                        (*libcc2rs::cout_unsafe()).put(*x);
                     };
                     {
-                        (*libcc2rs::cout_unsafe()).put((*y));
+                        (*libcc2rs::cout_unsafe()).put(*y);
                     }
                 };
             }
@@ -7974,8 +7954,8 @@ pub unsafe fn test_chunk_by_256() {
         temporary!(__tmp_96: FnPtr<fn(i32 ,i32 ,) -> bool > = ZeroInitialization::zero_init());
         temporary!(__tmp_95: std_ranges_views___adaptor__Partial_std_ranges_views__ChunkBy___lambda_at_ranges_views_cxx23_cpp_63_33__ = ZeroInitialization::zero_init());
         temporary!(__tmp_94: std_ranges_chunk_by_view_std_ranges_ref_view_std_vector_int__std_allocator_int______lambda_at_ranges_views_cxx23_cpp_63_33__ = ZeroInitialization::zero_init());
-        let __range1 : *mut std_ranges_chunk_by_view_std_ranges_ref_view_std_vector_int__std_allocator_int______lambda_at_ranges_views_cxx23_cpp_63_33__ = temporary!(__tmp_94, ( { let _r_: *mut CxxVector<i32>  = & mut (*libcc2rs::LazyStatic::get(&raw mut a_243)) ; temporary!(__tmp_95 = ( { temporary!(__tmp_96 = FnPtr::<fn(i32 ,i32 ,) -> bool >::new ( | mut x : i32 , mut y : i32 , | -> bool { unsafe { return ( ( ( ( y ) % ( 3 ) ) ) != ( 0 ) ) ;
-} } ) ); std_ranges_views___adaptor__RangeAdaptor_std_ranges_views__ChunkBy_ :: operator_call_1_class__lambda_at_ranges_views_cxx23_cpp_63_33_ ( LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut chunk_by_223)) . __base ) , RvalueRef ::bind ( & mut __tmp_96 ) , ) } ) ); operator_bitor_158 ( &raw mut __tmp_94 , LvalueRef ::bind ( _r_ ) , RvalueRef ::bind ( & mut __tmp_95 ) , ) } ) ) ;
+        let __range1 : *mut std_ranges_chunk_by_view_std_ranges_ref_view_std_vector_int__std_allocator_int______lambda_at_ranges_views_cxx23_cpp_63_33__ = temporary!(__tmp_94,   { let _r_: *mut CxxVector<i32>  = & mut (*libcc2rs::LazyStatic::get(&raw mut a_243)) ; temporary!(__tmp_95 =   { temporary!(__tmp_96 = FnPtr::<fn(i32 ,i32 ,) -> bool >::new ( | mut x : i32 , mut y : i32 , | -> bool { unsafe { return   (   ( y ) % ( 3 )   ) != ( 0 )   ;
+} } ) ); std_ranges_views___adaptor__RangeAdaptor_std_ranges_views__ChunkBy_ :: operator_call_1_class__lambda_at_ranges_views_cxx23_cpp_63_33_ ( LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut chunk_by_223)) . __base ) , RvalueRef ::bind ( & mut __tmp_96 ) , ) }   ); operator_bitor_158 ( &raw mut __tmp_94 , LvalueRef ::bind ( _r_ ) , RvalueRef ::bind ( & mut __tmp_95 ) , ) }   ) ;
         let mut __begin1 : std_ranges_chunk_by_view_std_ranges_ref_view_std_vector_int_____lambda_at_ranges_views_cxx23_cpp_63_33____Iterator = std_ranges_chunk_by_view_std_ranges_ref_view_std_vector_int__std_allocator_int______lambda_at_ranges_views_cxx23_cpp_63_33__::begin ( LvalueRef::bind(&raw mut ( * __range1 ) ) , ) ;
         let mut __end1 : std_ranges_chunk_by_view_std_ranges_ref_view_std_vector_int_____lambda_at_ranges_views_cxx23_cpp_63_33____Iterator = std_ranges_chunk_by_view_std_ranges_ref_view_std_vector_int__std_allocator_int______lambda_at_ranges_views_cxx23_cpp_63_33__::end ( LvalueRef::bind(&raw mut ( * __range1 ) ) , ) ;
         'loop_: while !({
@@ -7985,10 +7965,10 @@ pub unsafe fn test_chunk_by_256() {
             'for_body: {
                 let mut g : std_ranges_subrange___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_____std_ranges_subrange_kind_sized_ = std_ranges_chunk_by_view_std_ranges_ref_view_std_vector_int_____lambda_at_ranges_views_cxx23_cpp_63_33____Iterator :: operator_deref ( LvalueRef::bind(&raw const __begin1 ) , ) ;
                 {
-                    object!(__begin2, (RandomAccessIterator<i32>), |__begin2| {
+                    object!(__begin2, RandomAccessIterator<i32>, |__begin2| {
                         std_ranges_subrange___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_____std_ranges_subrange_kind_sized_::begin_8 ( LvalueRef::bind(&raw const g ) , __begin2 , )
                     });
-                    object!(__end2, (RandomAccessIterator<i32>), |__end2| {
+                    object!(__end2, RandomAccessIterator<i32>, |__end2| {
                         std_ranges_subrange___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_____std_ranges_subrange_kind_sized_::end ( LvalueRef::bind(&raw const g ) , __end2 , )
                     });
                     'loop_: for _ in Iterator::new(
@@ -7996,10 +7976,10 @@ pub unsafe fn test_chunk_by_256() {
                         (&mut __end2).bind_lvalue_const(),
                     ) {
                         let mut x: i32 =
-                            (*((Indirection::indirection((&mut __begin2).bind_lvalue_const()))
-                                .as_ptr() as *mut i32));
+                            *((Indirection::indirection((&mut __begin2).bind_lvalue_const()))
+                                .as_ptr() as *mut i32);
                         {
-                            (*libcc2rs::cout_unsafe()).put((x));
+                            (*libcc2rs::cout_unsafe()).put(x);
                         };
                     }
                 }
@@ -8023,8 +8003,8 @@ pub unsafe fn test_zip_transform_and_repeat_257() {
     {
         temporary!(__tmp_98: FnPtr<fn(i32 ,libc::c_char ,) -> i32 > = ZeroInitialization::zero_init());
         temporary!(__tmp_97: std_ranges_zip_transform_view__lambda_at_ranges_views_cxx23_cpp_73_34___std_ranges_ref_view_std_vector_int__std_allocator_int_____std_ranges_ref_view_std_vector_char__std_allocator_char____ = ZeroInitialization::zero_init());
-        let __range1 : *mut std_ranges_zip_transform_view__lambda_at_ranges_views_cxx23_cpp_73_34___std_ranges_ref_view_std_vector_int__std_allocator_int_____std_ranges_ref_view_std_vector_char__std_allocator_char____ = temporary!(__tmp_97 = ( { temporary!(__tmp_98 = FnPtr::<fn(i32 ,libc::c_char ,) -> i32 >::new ( | mut x : i32 , mut c : libc::c_char , | -> i32 { unsafe { return ( ( x ) + ( ( c as i32 ) ) ) ;
-} } ) ); std_ranges_views__ZipTransform :: operator_call_1_class__lambda_at_ranges_views_cxx23_cpp_73_34__class_std_vector_int__ref_class_std_vector_char__ref ( LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut zip_transform_191)) ) , RvalueRef ::bind ( & mut __tmp_98 ) , LvalueRef ::bind ( & mut (*libcc2rs::LazyStatic::get(&raw mut a_243)) ) , LvalueRef ::bind ( & mut (*libcc2rs::LazyStatic::get(&raw mut b_244)) ) , ) } ) ) ;
+        let __range1 : *mut std_ranges_zip_transform_view__lambda_at_ranges_views_cxx23_cpp_73_34___std_ranges_ref_view_std_vector_int__std_allocator_int_____std_ranges_ref_view_std_vector_char__std_allocator_char____ = temporary!(__tmp_97 =   { temporary!(__tmp_98 = FnPtr::<fn(i32 ,libc::c_char ,) -> i32 >::new ( | mut x : i32 , mut c : libc::c_char , | -> i32 { unsafe { return   ( x ) + (   c as i32   )   ;
+} } ) ); std_ranges_views__ZipTransform :: operator_call_1_class__lambda_at_ranges_views_cxx23_cpp_73_34__class_std_vector_int__ref_class_std_vector_char__ref ( LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut zip_transform_191)) ) , RvalueRef ::bind ( & mut __tmp_98 ) , LvalueRef ::bind ( & mut (*libcc2rs::LazyStatic::get(&raw mut a_243)) ) , LvalueRef ::bind ( & mut (*libcc2rs::LazyStatic::get(&raw mut b_244)) ) , ) }   ) ;
         let mut __begin1 : std_ranges_zip_transform_view__lambda_at_ranges_views_cxx23_cpp_73_34___std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char_____Iterator_false_ = std_ranges_zip_transform_view__lambda_at_ranges_views_cxx23_cpp_73_34___std_ranges_ref_view_std_vector_int__std_allocator_int_____std_ranges_ref_view_std_vector_char__std_allocator_char____::begin_3 ( LvalueRef::bind(&raw mut ( * __range1 ) ) , ) ;
         let mut __end1 : std_ranges_zip_transform_view__lambda_at_ranges_views_cxx23_cpp_73_34___std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char_____Iterator_false_ = std_ranges_zip_transform_view__lambda_at_ranges_views_cxx23_cpp_73_34___std_ranges_ref_view_std_vector_int__std_allocator_int_____std_ranges_ref_view_std_vector_char__std_allocator_char____::end_5 ( LvalueRef::bind(&raw mut ( * __range1 ) ) , ) ;
         'loop_: while !({
@@ -8034,7 +8014,7 @@ pub unsafe fn test_zip_transform_and_repeat_257() {
             'for_body: {
                 let mut x : i32 = std_ranges_zip_transform_view__lambda_at_ranges_views_cxx23_cpp_73_34___std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char_____Iterator_false_ :: operator_deref ( LvalueRef::bind(&raw const __begin1 ) , ) ;
                 {
-                    (*libcc2rs::cout_unsafe()).put((x));
+                    (*libcc2rs::cout_unsafe()).put(x);
                 };
             }
             std_ranges_zip_transform_view__lambda_at_ranges_views_cxx23_cpp_73_34___std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char_____Iterator_false_ :: operator_inc_5 ( LvalueRef::bind(&raw mut __begin1 ) , ) ;
@@ -8044,14 +8024,14 @@ pub unsafe fn test_zip_transform_and_repeat_257() {
         temporary!(__tmp_100: i32 = ZeroInitialization::zero_init());
         temporary!(__tmp_99: std_ranges_repeat_view_int__int_ = ZeroInitialization::zero_init());
         let __range1: *mut std_ranges_repeat_view_int__int_ = temporary!(
-            __tmp_99 = ({
+            __tmp_99 = {
                 temporary!(__tmp_100 = 7);
                 std_ranges_views__Repeat::operator_call_2_int_int(
                     LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut repeat_226))),
                     RvalueRef::bind(&mut __tmp_100),
                     2,
                 )
-            })
+            }
         );
         let mut __begin1: std_ranges_repeat_view_int__int___Iterator =
             std_ranges_repeat_view_int__int_::begin(LvalueRef::bind(&raw const (*__range1)));
@@ -8062,12 +8042,12 @@ pub unsafe fn test_zip_transform_and_repeat_257() {
             operator_eq_224(LvalueRef::bind(_x_), LvalueRef::bind(&__end1))
         }) {
             'for_body: {
-                let mut x: i32 = (*((std_ranges_repeat_view_int__int___Iterator::operator_deref(
+                let mut x: i32 = *((std_ranges_repeat_view_int__int___Iterator::operator_deref(
                     LvalueRef::bind(&raw const __begin1),
                 ))
-                .as_ptr() as *const i32));
+                .as_ptr() as *const i32);
                 {
-                    (*libcc2rs::cout_unsafe()).put((x));
+                    (*libcc2rs::cout_unsafe()).put(x);
                 };
             }
             std_ranges_repeat_view_int__int___Iterator::operator_inc_4(LvalueRef::bind(
@@ -8086,8 +8066,8 @@ pub unsafe fn test_as_rvalue_and_as_const_258() {
         temporary!(__tmp_103: FnPtr<fn(i32 ,i32 ,) -> i32 > = ZeroInitialization::zero_init());
         temporary!(__tmp_102: std_ranges_views___adaptor__Partial_std_ranges_views__AdjacentTransform_2____lambda_at_ranges_views_cxx23_cpp_82_24__ = ZeroInitialization::zero_init());
         temporary!(__tmp_101: std_ranges_adjacent_transform_view_std_ranges_ref_view_std_vector_int__std_allocator_int______lambda_at_ranges_views_cxx23_cpp_82_24___2_ = ZeroInitialization::zero_init());
-        let __range1 : *mut std_ranges_adjacent_transform_view_std_ranges_ref_view_std_vector_int__std_allocator_int______lambda_at_ranges_views_cxx23_cpp_82_24___2_ = temporary!(__tmp_101 = ( { let _r_: *mut CxxVector<i32>  = & mut (*libcc2rs::LazyStatic::get(&raw mut a_243)) ; temporary!(__tmp_102 = ( { temporary!(__tmp_103 = FnPtr::<fn(i32 ,i32 ,) -> i32 >::new ( | mut x : i32 , mut y : i32 , | -> i32 { unsafe { return ( ( x ) * ( y ) ) ;
-} } ) ); std_ranges_views___adaptor__RangeAdaptor_std_ranges_views__AdjacentTransform_2__ :: operator_call_1_class__lambda_at_ranges_views_cxx23_cpp_82_24_ ( LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut adjacent_transform_204)) . __base ) , RvalueRef ::bind ( & mut __tmp_103 ) , ) } ) ); operator_bitor_159 ( LvalueRef ::bind ( _r_ ) , RvalueRef ::bind ( & mut __tmp_102 ) , ) } ) ) ;
+        let __range1 : *mut std_ranges_adjacent_transform_view_std_ranges_ref_view_std_vector_int__std_allocator_int______lambda_at_ranges_views_cxx23_cpp_82_24___2_ = temporary!(__tmp_101 =   { let _r_: *mut CxxVector<i32>  = & mut (*libcc2rs::LazyStatic::get(&raw mut a_243)) ; temporary!(__tmp_102 =   { temporary!(__tmp_103 = FnPtr::<fn(i32 ,i32 ,) -> i32 >::new ( | mut x : i32 , mut y : i32 , | -> i32 { unsafe { return   ( x ) * ( y )   ;
+} } ) ); std_ranges_views___adaptor__RangeAdaptor_std_ranges_views__AdjacentTransform_2__ :: operator_call_1_class__lambda_at_ranges_views_cxx23_cpp_82_24_ ( LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut adjacent_transform_204)) . __base ) , RvalueRef ::bind ( & mut __tmp_103 ) , ) }   ); operator_bitor_159 ( LvalueRef ::bind ( _r_ ) , RvalueRef ::bind ( & mut __tmp_102 ) , ) }   ) ;
         let mut __begin1 : std_ranges_adjacent_transform_view_std_ranges_ref_view_std_vector_int_____lambda_at_ranges_views_cxx23_cpp_82_24___2___Iterator_false_ = std_ranges_adjacent_transform_view_std_ranges_ref_view_std_vector_int__std_allocator_int______lambda_at_ranges_views_cxx23_cpp_82_24___2_::begin_3 ( LvalueRef::bind(&raw mut ( * __range1 ) ) , ) ;
         let mut __end1 : std_ranges_adjacent_transform_view_std_ranges_ref_view_std_vector_int_____lambda_at_ranges_views_cxx23_cpp_82_24___2___Iterator_false_ = std_ranges_adjacent_transform_view_std_ranges_ref_view_std_vector_int__std_allocator_int______lambda_at_ranges_views_cxx23_cpp_82_24___2_::end_5 ( LvalueRef::bind(&raw mut ( * __range1 ) ) , ) ;
         'loop_: while !({
@@ -8097,7 +8077,7 @@ pub unsafe fn test_as_rvalue_and_as_const_258() {
             'for_body: {
                 let mut x : i32 = std_ranges_adjacent_transform_view_std_ranges_ref_view_std_vector_int_____lambda_at_ranges_views_cxx23_cpp_82_24___2___Iterator_false_ :: operator_deref ( LvalueRef::bind(&raw const __begin1 ) , ) ;
                 {
-                    (*libcc2rs::cout_unsafe()).put((x));
+                    (*libcc2rs::cout_unsafe()).put(x);
                 };
             }
             std_ranges_adjacent_transform_view_std_ranges_ref_view_std_vector_int_____lambda_at_ranges_views_cxx23_cpp_82_24___2___Iterator_false_ :: operator_inc_6 ( LvalueRef::bind(&raw mut __begin1 ) , ) ;
@@ -8105,7 +8085,7 @@ pub unsafe fn test_as_rvalue_and_as_const_258() {
     }
     {
         temporary!(__tmp_104: std_ranges_as_rvalue_view_std_ranges_ref_view_std_vector_int__std_allocator_int____ = ZeroInitialization::zero_init());
-        let __range1 : *mut std_ranges_as_rvalue_view_std_ranges_ref_view_std_vector_int__std_allocator_int____ = temporary!(__tmp_104 = ( { let _r_: *mut CxxVector<i32>  = & mut (*libcc2rs::LazyStatic::get(&raw mut a_243)) ; operator_bitor_160 ( LvalueRef ::bind ( _r_ ) , LvalueRef ::bind ( & (*libcc2rs::LazyStatic::get(&raw mut as_rvalue_238)) ) , ) } ) ) ;
+        let __range1 : *mut std_ranges_as_rvalue_view_std_ranges_ref_view_std_vector_int__std_allocator_int____ = temporary!(__tmp_104 =   { let _r_: *mut CxxVector<i32>  = & mut (*libcc2rs::LazyStatic::get(&raw mut a_243)) ; operator_bitor_160 ( LvalueRef ::bind ( _r_ ) , LvalueRef ::bind ( & (*libcc2rs::LazyStatic::get(&raw mut as_rvalue_238)) ) , ) }   ) ;
         let mut __begin1 : std_move_iterator___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____ = std_ranges_as_rvalue_view_std_ranges_ref_view_std_vector_int__std_allocator_int____::begin_6 ( LvalueRef::bind(&raw const ( * __range1 ) ) , ) ;
         let mut __end1 : std_move_iterator___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____ = std_ranges_as_rvalue_view_std_ranges_ref_view_std_vector_int__std_allocator_int____::end_8 ( LvalueRef::bind(&raw const ( * __range1 ) ) , ) ;
         'loop_: while !({
@@ -8115,7 +8095,7 @@ pub unsafe fn test_as_rvalue_and_as_const_258() {
             'for_body: {
                 let x : *mut i32 = & mut ( * ((std_move_iterator___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____ :: operator_deref ( LvalueRef::bind(&raw const __begin1 ) , ) ).as_ptr() as *mut i32 ) ) ;
                 {
-                    (*libcc2rs::cout_unsafe()).put((*x));
+                    (*libcc2rs::cout_unsafe()).put(*x);
                 };
             }
             std_move_iterator___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____ :: operator_inc_11 ( LvalueRef::bind(&raw mut __begin1 ) , ) ;
@@ -8124,21 +8104,21 @@ pub unsafe fn test_as_rvalue_and_as_const_258() {
     {
         temporary!(__tmp_105: std_ranges_ref_view_const_std_vector_int__std_allocator_int___ = ZeroInitialization::zero_init());
         let __range1: *mut std_ranges_ref_view_const_std_vector_int__std_allocator_int___ = temporary!(
-            __tmp_105 = ({
+            __tmp_105 = {
                 let _r_: *mut CxxVector<i32> = &mut (*libcc2rs::LazyStatic::get(&raw mut a_243));
                 operator_bitor_161(
                     LvalueRef::bind(_r_),
                     LvalueRef::bind(&(*libcc2rs::LazyStatic::get(&raw mut as_const_242))),
                 )
-            })
+            }
         );
-        object!(__begin1, (RandomAccessIterator<i32>), |__begin1| {
+        object!(__begin1, RandomAccessIterator<i32>, |__begin1| {
             std_ranges_ref_view_const_std_vector_int__std_allocator_int___::begin(
                 LvalueRef::bind(&raw const (*__range1)),
                 __begin1,
             )
         });
-        object!(__end1, (RandomAccessIterator<i32>), |__end1| {
+        object!(__end1, RandomAccessIterator<i32>, |__end1| {
             std_ranges_ref_view_const_std_vector_int__std_allocator_int___::end(
                 LvalueRef::bind(&raw const (*__range1)),
                 __end1,
@@ -8151,7 +8131,7 @@ pub unsafe fn test_as_rvalue_and_as_const_258() {
             let x: *const i32 = &(*((Indirection::indirection((&mut __begin1).bind_lvalue_const()))
                 .as_ptr() as *const i32));
             {
-                (*libcc2rs::cout_unsafe()).put((*x));
+                (*libcc2rs::cout_unsafe()).put(*x);
             };
         }
     }
@@ -8187,8 +8167,8 @@ pub unsafe fn __normal_iterator_operator_Spaceship_107(
     a: LvalueRef<Const<RandomAccessIterator<i32>>>,
     b: LvalueRef<Const<RandomAccessIterator<i32>>>,
 ) -> libcc2rs::StrongOrdering {
-    let a = (a.as_ptr() as *const RandomAccessIterator<i32>);
-    let b = (b.as_ptr() as *const RandomAccessIterator<i32>);
+    let a = a.as_ptr() as *const RandomAccessIterator<i32>;
+    let b = b.as_ptr() as *const RandomAccessIterator<i32>;
     return libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(
         &({
             let mut __r: isize = 0;
@@ -8206,8 +8186,8 @@ pub unsafe fn __normal_iterator_operator_Spaceship_109(
     a: LvalueRef<Const<RandomAccessIterator<libc::c_char>>>,
     b: LvalueRef<Const<RandomAccessIterator<libc::c_char>>>,
 ) -> libcc2rs::StrongOrdering {
-    let a = (a.as_ptr() as *const RandomAccessIterator<libc::c_char>);
-    let b = (b.as_ptr() as *const RandomAccessIterator<libc::c_char>);
+    let a = a.as_ptr() as *const RandomAccessIterator<libc::c_char>;
+    let b = b.as_ptr() as *const RandomAccessIterator<libc::c_char>;
     return libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(
         &({
             let mut __r: isize = 0;
@@ -8224,25 +8204,25 @@ pub unsafe fn __normal_iterator_operator_Spaceship_109(
 pub unsafe fn __normal_iterator_std___to_address_170(
     it: LvalueRef<Const<RandomAccessIterator<i32>>>,
 ) -> *mut i32 {
-    let it = (it.as_ptr() as *const RandomAccessIterator<i32>);
-    return ((Indirection::indirection((it).bind_lvalue_const())).as_ptr() as *mut i32);
+    let it = it.as_ptr() as *const RandomAccessIterator<i32>;
+    return (Indirection::indirection((it).bind_lvalue_const())).as_ptr() as *mut i32;
 }
 pub unsafe fn array_begin_195(
     self_: LvalueRef<[RandomAccessIterator<i32>; 2]>,
 ) -> *mut RandomAccessIterator<i32> {
-    let self_ = (self_.as_ptr() as *mut [RandomAccessIterator<i32>; 2]);
+    let self_ = self_.as_ptr() as *mut [RandomAccessIterator<i32>; 2];
     return (*self_).as_mut_ptr();
 }
 pub unsafe fn array_end_196(
     self_: LvalueRef<[RandomAccessIterator<i32>; 2]>,
 ) -> *mut RandomAccessIterator<i32> {
-    let self_ = (self_.as_ptr() as *mut [RandomAccessIterator<i32>; 2]);
+    let self_ = self_.as_ptr() as *mut [RandomAccessIterator<i32>; 2];
     return (*self_).as_mut_ptr().offset((2_u64) as isize);
 }
 pub unsafe fn array_back_193(
     self_: LvalueRef<Const<[RandomAccessIterator<i32>; 2]>>,
 ) -> LvalueRef<Const<RandomAccessIterator<i32>>> {
-    let self_ = (self_.as_ptr() as *const [RandomAccessIterator<i32>; 2]);
+    let self_ = self_.as_ptr() as *const [RandomAccessIterator<i32>; 2];
     return LvalueRef::bind(&(&(*self_))[((2_u64 as u64).wrapping_sub(1_u64)) as usize]);
 }
 #[derive(Clone, Copy, Default, VaArg, CppRecord, Destructible, TriviallyDestructible)]

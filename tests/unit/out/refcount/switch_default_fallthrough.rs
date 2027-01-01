@@ -13,10 +13,10 @@ pub fn default_chain_0(mut x: i32) -> i32 {
             r = 2;
         }
         _ => {
-            r = ((r * 10) + 9);
+            r = (r * 10) + 9;
         }
         __v if __v == 1 => {
-            r = ((r * 10) + 1);
+            r = (r * 10) + 1;
         }
     });
     return r;
@@ -43,10 +43,10 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    assert!((({ default_chain_0(99,) }) == 91));
-    assert!((({ default_chain_0(2,) }) == 291));
-    assert!((({ default_chain_0(1,) }) == 1));
-    assert!((({ default_break_1(2,) }) == 2));
+    assert!(({ default_chain_0(99,) }) == 91);
+    assert!(({ default_chain_0(2,) }) == 291);
+    assert!(({ default_chain_0(1,) }) == 1);
+    assert!(({ default_break_1(2,) }) == 2);
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

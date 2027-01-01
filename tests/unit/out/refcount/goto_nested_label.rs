@@ -10,14 +10,14 @@ pub fn scan_0(mut n: i32) -> i32 {
     let mut total: i32 = 0;
     {
         let mut i: i32 = 0;
-        'loop_: while (i < n) {
+        'loop_: while i < n {
             'for_body: {
                 let j: Value<i32> = Rc::new(RefCell::new(0_i32));
                 goto_block!({
                     '__entry: {
                         *j.borrow_mut() = 0;
-                        'loop_: while ((*j.borrow()) < 10) {
-                            if ((*j.borrow()) == 5) {
+                        'loop_: while (*j.borrow()) < 10 {
+                            if (*j.borrow()) == 5 {
                                 goto!('next);
                             }
                             total += 1;
@@ -40,7 +40,7 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    assert!((({ scan_0(2,) }) == 2010));
+    assert!(({ scan_0(2,) }) == 2010);
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

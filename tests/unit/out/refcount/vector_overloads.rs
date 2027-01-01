@@ -11,7 +11,7 @@ pub fn reduce_0(v: ::libcc2rs::Vector<[i32; 4], ::libcc2rs::Align16>) -> i32 {
     let mut r: i32 = 0;
     {
         let mut i: i32 = 0;
-        'loop_: while (i < 4) {
+        'loop_: while i < 4 {
             'for_body: {
                 r += (*v.borrow()).lanes[(i) as usize];
             }
@@ -66,36 +66,36 @@ fn main_0() -> i32 {
                         {
                             {
                                 let mut __tmp_1 = { (*m.borrow()).lanes[(0) as usize] };
-                                libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((__tmp_1)));
+                                libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(__tmp_1));
                             };
                             {
                                 let mut __tmp_2 = { (*m.borrow()).lanes[(1) as usize] };
-                                libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((__tmp_2)));
+                                libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(__tmp_2));
                             }
                         };
                         {
                             let mut __tmp_3 = { (*m.borrow()).lanes[(2) as usize] };
-                            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((__tmp_3)));
+                            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(__tmp_3));
                         }
                     };
                     {
                         let mut __tmp_4 = { (*m.borrow()).lanes[(3) as usize] };
-                        libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((__tmp_4)));
+                        libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(__tmp_4));
                     }
                 };
                 {
-                    libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((' ' as i8)));
+                    libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(' ' as i8));
                     libcc2rs::cout()
                 }
             },
-            { ({ reduce_0({ (*a.borrow()).clone() }) }) },
+            { { reduce_0({ (*a.borrow()).clone() }) } },
         ) {
             (__tmp_0, mut __tmp_5) => {
-                __tmp_0.with_mut(|__v: &mut Stream| __v.put((__tmp_5)));
+                __tmp_0.with_mut(|__v: &mut Stream| __v.put(__tmp_5));
             }
         };
         {
-            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(('\n' as i8)));
+            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put('\n' as i8));
         }
     };
     let n: Value<::libcc2rs::Vector<[i32; 4], ::libcc2rs::Align16>> = Rc::new(RefCell::new(
@@ -106,60 +106,57 @@ fn main_0() -> i32 {
         {
             {
                 let mut __tmp_6 = { (*n.borrow()).lanes[(0) as usize] };
-                libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((__tmp_6)));
+                libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(__tmp_6));
             };
             {
                 let mut __tmp_7 = { (*n.borrow()).lanes[(1) as usize] };
-                libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((__tmp_7)));
+                libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(__tmp_7));
             }
         };
         {
-            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(('\n' as i8)));
+            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put('\n' as i8));
         }
     };
     let c: Value<Color> = Rc::new(RefCell::new(Color {
         c: <::libcc2rs::Vector<[f32; 4], ::libcc2rs::Align16>>::new([1_f32, 2_f32, 3_f32, 4_f32]),
     }));
-    let __rhs = ({ Color::operator_mul(LvalueRef::bind(c.as_pointer()), 2_f32) });
+    let __rhs = { Color::operator_mul(LvalueRef::bind(c.as_pointer()), 2_f32) };
     (*c.borrow_mut()) = __rhs;
     {
         {
             let mut __tmp_8 = { (*c.borrow()).c.lanes[(3) as usize] };
-            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((__tmp_8)));
+            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(__tmp_8));
         };
         {
-            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(('\n' as i8)));
+            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put('\n' as i8));
         }
     };
     object!(
         mut list,
         (CxxVector<::libcc2rs::Vector<[i32; 4], ::libcc2rs::Align16>>),
-        |list| CxxVector::construct((list), ((3_usize), ({ (*a.borrow()).clone() })))
+        |list| CxxVector::construct(list, (3_usize, { (*a.borrow()).clone() }))
     );
     let __rhs = (*b.borrow()).clone();
     {
-        (list)
-            .element((1_usize))
-            .with_mut(|__v| *__v = *__v + __rhs)
+        (list).element(1_usize).with_mut(|__v| *__v = *__v + __rhs)
     };
     {
         {
             {
                 match (
                     {
-                        let mut __tmp_10 =
-                            { ((list).element((1_usize)).read()).lanes[(0) as usize] };
-                        libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((__tmp_10)));
+                        let mut __tmp_10 = { ((list).element(1_usize).read()).lanes[(0) as usize] };
+                        libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(__tmp_10));
                         libcc2rs::cout()
                     },
-                    { ((list).element((2_usize)).read()).lanes[(0) as usize] },
+                    { ((list).element(2_usize).read()).lanes[(0) as usize] },
                 ) {
                     (__tmp_9, mut __tmp_11) => {
-                        __tmp_9.with_mut(|__v: &mut Stream| __v.put((__tmp_11)));
+                        __tmp_9.with_mut(|__v: &mut Stream| __v.put(__tmp_11));
                     }
                 };
                 {
-                    libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((' ' as i8)));
+                    libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(' ' as i8));
                 }
             };
             {
@@ -172,7 +169,7 @@ fn main_0() -> i32 {
             }
         };
         {
-            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(('\n' as i8)));
+            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put('\n' as i8));
         }
     };
     let k: Value<::libcc2rs::Vector<[i32; 4], ::libcc2rs::Align16>> =
@@ -188,11 +185,11 @@ fn main_0() -> i32 {
     )));
     {
         {
-            let mut __tmp_12 = { ({ (*f.borrow()).call(2) }) };
-            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((__tmp_12)));
+            let mut __tmp_12 = { { (*f.borrow()).call(2) } };
+            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(__tmp_12));
         };
         {
-            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(('\n' as i8)));
+            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put('\n' as i8));
         }
     };
     0

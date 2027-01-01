@@ -15,7 +15,9 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     let mut p1: Ptr<i32> = Ptr::alloc(1);
-    ({ escape_0((p1).clone()) });
-    return (p1.read());
+    {
+        escape_0((p1).clone())
+    };
+    return p1.read();
 }
 pub fn __cpp2rust_init_globals() {}

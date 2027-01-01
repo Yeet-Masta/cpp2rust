@@ -29,7 +29,7 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    assert!(((dowhile_0(0,)) == (202)));
+    assert!((dowhile_0(0,)) == (202));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

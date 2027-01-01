@@ -46,7 +46,7 @@ impl std_exception {
             Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
         },
         what: |__this| unsafe {
-            std_exception::what(LvalueRef::bind((__this.as_ptr() as *const std_exception)))
+            std_exception::what(LvalueRef::bind(__this.as_ptr() as *const std_exception))
         },
     };
     pub unsafe fn what_virtual(this: LvalueRef<Const<std_exception>>) -> *const libc::c_char {
@@ -56,15 +56,15 @@ impl std_exception {
 }
 impl std_exception {
     unsafe fn delete_virtual(__p: *mut std_exception) {
-        let __p = (__p as *mut std_exception);
+        let __p = __p as *mut std_exception;
         let __f = (*__p).__vptr.get().__delete;
         __f(__p);
     }
 }
 impl std_exception {
     unsafe fn destroy_virtual(this: LvalueRef<std_exception>) {
-        let __p = (this.as_ptr() as *mut std_exception);
-        let __p = (__p as *mut std_exception);
+        let __p = this.as_ptr() as *mut std_exception;
+        let __p = __p as *mut std_exception;
         let __f = (*__p).__vptr.get().__destroy;
         __f(__p);
     }
@@ -74,17 +74,17 @@ impl std_exception {
         (&raw mut (*this).__vptr).write(VPtr::new(&std_exception::__VTABLE_0));
     }
     pub unsafe fn constructor_2(this: *mut Self, _a0: LvalueRef<Const<std_exception>>) {
-        let _a0 = (_a0.as_ptr() as *const std_exception);
+        let _a0 = _a0.as_ptr() as *const std_exception;
         (&raw mut (*this).__vptr).write(VPtr::new(&std_exception::__VTABLE_0));
     }
     pub unsafe fn what(this: LvalueRef<Const<Self>>) -> *const libc::c_char {
-        let this = (this.as_ptr() as *const std_exception);
+        let this = this.as_ptr() as *const std_exception;
         return c"std::exception".as_ptr();
     }
 }
 impl Destructible for std_exception {
     unsafe fn destroy(this: LvalueRef<Self>) {
-        let this = (this.as_ptr() as *mut std_exception);
+        let this = this.as_ptr() as *mut std_exception;
         (&raw mut (*this).__vptr).write(VPtr::new(&std_exception::__VTABLE_0));
     }
     unsafe fn delete_object(this: *mut Self) {
@@ -106,7 +106,7 @@ impl std_runtime_error {
     const __VTABLE_0: std_exception_VTable = std_exception_VTable {
         __type: TypeInfo::of::<std_runtime_error>(c"St13runtime_error"),
         __cast: |__this, __type| unsafe {
-            let __p = (derived_ptr!(__this, std_runtime_error, __base) as *mut std_runtime_error);
+            let __p = derived_ptr!(__this, std_runtime_error, __base) as *mut std_runtime_error;
             if __type == ::std::any::TypeId::of::<()>() {
                 return __p.cast();
             }
@@ -119,49 +119,47 @@ impl std_runtime_error {
             ::core::ptr::null_mut()
         },
         __delete: |__this| unsafe {
-            let __p = (derived_ptr!(__this, std_runtime_error, __base) as *mut std_runtime_error);
+            let __p = derived_ptr!(__this, std_runtime_error, __base) as *mut std_runtime_error;
             Destructible::destroy(ReferenceBinding::bind_lvalue(__p));
             ::std::mem::drop(Box::from_raw(__p));
         },
         __destroy: |__this| unsafe {
-            let __p = (derived_ptr!(__this, std_runtime_error, __base) as *mut std_runtime_error);
+            let __p = derived_ptr!(__this, std_runtime_error, __base) as *mut std_runtime_error;
             Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
         },
         what: |__this| unsafe {
-            std_runtime_error::what(LvalueRef::bind(
-                (derived_ptr!(
-                    (__this.as_ptr() as *const std_exception),
-                    std_runtime_error,
-                    __base
-                ) as *const std_runtime_error),
-            ))
+            std_runtime_error::what(LvalueRef::bind(derived_ptr!(
+                __this.as_ptr() as *const std_exception,
+                std_runtime_error,
+                __base
+            ) as *const std_runtime_error))
         },
     };
     pub unsafe fn what_virtual(this: LvalueRef<Const<std_runtime_error>>) -> *const libc::c_char {
-        std_exception::what_virtual(LvalueRef::bind(
-            (base_ptr!((this.as_ptr() as *const std_runtime_error), __base)
-                as *const std_exception),
-        ))
+        std_exception::what_virtual(LvalueRef::bind(base_ptr!(
+            this.as_ptr() as *const std_runtime_error,
+            __base
+        ) as *const std_exception))
     }
 }
 impl std_runtime_error {
     unsafe fn delete_virtual(__p: *mut std_runtime_error) {
-        let __p = (base_ptr!(__p, __base) as *mut std_exception);
+        let __p = base_ptr!(__p, __base) as *mut std_exception;
         let __f = (*__p).__vptr.get().__delete;
         __f(__p);
     }
 }
 impl std_runtime_error {
     unsafe fn destroy_virtual(this: LvalueRef<std_runtime_error>) {
-        let __p = (this.as_ptr() as *mut std_runtime_error);
-        let __p = (base_ptr!(__p, __base) as *mut std_exception);
+        let __p = this.as_ptr() as *mut std_runtime_error;
+        let __p = base_ptr!(__p, __base) as *mut std_exception;
         let __f = (*__p).__vptr.get().__destroy;
         __f(__p);
     }
 }
 impl std_runtime_error {
     pub unsafe fn constructor_1(this: *mut Self, what: LvalueRef<Const<Vec<libc::c_char>>>) {
-        let what = (what.as_ptr() as *const Vec<libc::c_char>);
+        let what = what.as_ptr() as *const Vec<libc::c_char>;
         std_exception::constructor_1(&raw mut (*this).__base);
         let _unwind = ::libcc2rs::UnwindGuard::new({
             let this = this.clone();
@@ -189,7 +187,7 @@ impl std_runtime_error {
         (&raw mut (*this).__base.__vptr).write(VPtr::new(&std_runtime_error::__VTABLE_0));
         (&raw mut (*this).__what).write(
             std::slice::from_raw_parts(
-                (what),
+                what,
                 (0..).take_while(|&i| *(what).add(i) != 0).count() + 1,
             )
             .to_vec(),
@@ -202,11 +200,11 @@ impl std_runtime_error {
         });
     }
     pub unsafe fn what(this: LvalueRef<Const<Self>>) -> *const libc::c_char {
-        let this = (this.as_ptr() as *const std_runtime_error);
+        let this = this.as_ptr() as *const std_runtime_error;
         return ((*this).__what).as_ptr();
     }
     pub unsafe fn constructor_4(this: *mut Self, _a0: LvalueRef<Const<std_runtime_error>>) {
-        let _a0 = (_a0.as_ptr() as *const std_runtime_error);
+        let _a0 = _a0.as_ptr() as *const std_runtime_error;
         std_exception::constructor_2(&raw mut (*this).__base, LvalueRef::bind(&(*_a0).__base));
         let _unwind = ::libcc2rs::UnwindGuard::new({
             let this = this.clone();
@@ -224,7 +222,7 @@ impl std_runtime_error {
         });
     }
     pub unsafe fn constructor_5(this: *mut Self, _a0: RvalueRef<std_runtime_error>) {
-        let _a0 = (_a0.as_ptr() as *mut std_runtime_error);
+        let _a0 = _a0.as_ptr() as *mut std_runtime_error;
         std_exception::constructor_2(&raw mut (*this).__base, LvalueRef::bind(&mut (*_a0).__base));
         let _unwind = ::libcc2rs::UnwindGuard::new({
             let this = this.clone();
@@ -233,7 +231,7 @@ impl std_runtime_error {
             }
         });
         (&raw mut (*this).__base.__vptr).write(VPtr::new(&std_runtime_error::__VTABLE_0));
-        (&raw mut (*this).__what).write(std::mem::replace((&mut (*_a0).__what), vec![0]));
+        (&raw mut (*this).__what).write(std::mem::replace(&mut (*_a0).__what, vec![0]));
         let _unwind = ::libcc2rs::UnwindGuard::new({
             let this = this.clone();
             move || {
@@ -254,8 +252,8 @@ pub struct Q {
 impl Destructible for Q {
     unsafe fn destroy(this: LvalueRef<Self>) {
         let _noexcept = ::libcc2rs::NoExcept::new();
-        let this = (this.as_ptr() as *mut Q);
-        libc::printf(c"~%s ".as_ptr() as *const libc::c_char, ((*this).n));
+        let this = this.as_ptr() as *mut Q;
+        libc::printf(c"~%s ".as_ptr() as *const libc::c_char, (*this).n);
     }
 }
 #[repr(C)]
@@ -287,7 +285,7 @@ impl Th {
 }
 impl Destructible for Th {
     unsafe fn destroy(this: LvalueRef<Self>) {
-        let this = (this.as_ptr() as *mut Th);
+        let this = this.as_ptr() as *mut Th;
         let _member = ::libcc2rs::ScopeGuard::new({
             let this = this.clone();
             move || {
@@ -312,7 +310,7 @@ impl Destructible for Th {
             [
                 ("St13runtime_error", |__p| Box::new(__p)),
                 ("St9exception", |__p| {
-                    Box::new((base_ptr!(__p, __base) as *mut std_exception))
+                    Box::new(base_ptr!(__p, __base) as *mut std_exception)
                 }),
             ],
         );
@@ -347,7 +345,7 @@ impl Der {
 }
 impl Destructible for Der {
     unsafe fn destroy(this: LvalueRef<Self>) {
-        let this = (this.as_ptr() as *mut Der);
+        let this = this.as_ptr() as *mut Der;
         let _member = ::libcc2rs::ScopeGuard::new({
             let this = this.clone();
             move || {
@@ -389,7 +387,7 @@ impl CT {
             }
         });
         ::libcc2rs::throw_unsafe(
-            (Box::leak(Box::new(5)) as *mut i32),
+            Box::leak(Box::new(5)) as *mut i32,
             "int",
             [("i", |__p| Box::new(__p))],
         );
@@ -406,10 +404,10 @@ pub struct Arr {
 }
 impl Arr {
     pub unsafe fn constructor_1(this: *mut Self) {
-        (&raw mut (*this).i).write((*libcc2rs::LazyStatic::get(&raw mut left_1)));
-        if (((*libcc2rs::LazyStatic::get(&raw mut left_1)).postfix_inc()) == (2)) {
+        (&raw mut (*this).i).write(*libcc2rs::LazyStatic::get(&raw mut left_1));
+        if ((*libcc2rs::LazyStatic::get(&raw mut left_1)).postfix_inc()) == (2) {
             ::libcc2rs::throw_unsafe(
-                (Box::leak(Box::new(7)) as *mut i32),
+                Box::leak(Box::new(7)) as *mut i32,
                 "int",
                 [("i", |__p| Box::new(__p))],
             );
@@ -419,8 +417,8 @@ impl Arr {
 impl Destructible for Arr {
     unsafe fn destroy(this: LvalueRef<Self>) {
         let _noexcept = ::libcc2rs::NoExcept::new();
-        let this = (this.as_ptr() as *mut Arr);
-        libc::printf(c"~A%d ".as_ptr() as *const libc::c_char, ((*this).i));
+        let this = this.as_ptr() as *mut Arr;
+        libc::printf(c"~A%d ".as_ptr() as *const libc::c_char, (*this).i);
     }
 }
 pub static mut left_1: libcc2rs::LazyStatic<i32> = libcc2rs::LazyStatic::new(|| unsafe { 0 });
@@ -441,7 +439,7 @@ unsafe fn main_0() -> i32 {
                 let e: *mut std_exception = __thrown;
                 libc::printf(
                     c"%s\n".as_ptr() as *const libc::c_char,
-                    (std_exception::what_virtual(LvalueRef::bind(&raw const (*e)))),
+                    std_exception::what_virtual(LvalueRef::bind(&raw const (*e))),
                 );
             } else {
                 unreachable!()
@@ -459,7 +457,7 @@ unsafe fn main_0() -> i32 {
                 let e: *mut std_exception = __thrown;
                 libc::printf(
                     c"%s\n".as_ptr() as *const libc::c_char,
-                    (std_exception::what_virtual(LvalueRef::bind(&raw const (*e)))),
+                    std_exception::what_virtual(LvalueRef::bind(&raw const (*e))),
                 );
             } else {
                 unreachable!()
@@ -474,8 +472,8 @@ unsafe fn main_0() -> i32 {
         Ok(::libcc2rs::Flow::Next) => {}
         Err(__caught) => {
             if let Some(__thrown) = __caught.get::<*mut i32>("i") {
-                let mut i: i32 = (*__thrown);
-                libc::printf(c"%d\n".as_ptr() as *const libc::c_char, (i));
+                let mut i: i32 = *__thrown;
+                libc::printf(c"%d\n".as_ptr() as *const libc::c_char, i);
             } else {
                 unreachable!()
             }
@@ -502,8 +500,8 @@ unsafe fn main_0() -> i32 {
         Ok(::libcc2rs::Flow::Next) => {}
         Err(__caught) => {
             if let Some(__thrown) = __caught.get::<*mut i32>("i") {
-                let mut i: i32 = (*__thrown);
-                libc::printf(c"%d\n".as_ptr() as *const libc::c_char, (i));
+                let mut i: i32 = *__thrown;
+                libc::printf(c"%d\n".as_ptr() as *const libc::c_char, i);
             } else {
                 unreachable!()
             }
@@ -543,8 +541,8 @@ unsafe fn main_0() -> i32 {
         Ok(::libcc2rs::Flow::Next) => {}
         Err(__caught) => {
             if let Some(__thrown) = __caught.get::<*mut i32>("i") {
-                let mut i: i32 = (*__thrown);
-                libc::printf(c"%d\n".as_ptr() as *const libc::c_char, (i));
+                let mut i: i32 = *__thrown;
+                libc::printf(c"%d\n".as_ptr() as *const libc::c_char, i);
             } else {
                 unreachable!()
             }
@@ -554,7 +552,7 @@ unsafe fn main_0() -> i32 {
     match ::libcc2rs::catch::<()>(&["i"], || unsafe {
         match ::libcc2rs::catch::<()>(&["..."], || unsafe {
             ::libcc2rs::throw_unsafe(
-                (Box::leak(Box::new(1)) as *mut i32),
+                Box::leak(Box::new(1)) as *mut i32,
                 "int",
                 [("i", |__p| Box::new(__p))],
             );
@@ -564,7 +562,7 @@ unsafe fn main_0() -> i32 {
             Err(__caught) => {
                 match ::libcc2rs::catch::<()>(&["d"], || unsafe {
                     ::libcc2rs::throw_unsafe(
-                        (Box::leak(Box::new(2.5_f64)) as *mut f64),
+                        Box::leak(Box::new(2.5_f64)) as *mut f64,
                         "double",
                         [("d", |__p| Box::new(__p))],
                     );
@@ -573,8 +571,8 @@ unsafe fn main_0() -> i32 {
                     Ok(::libcc2rs::Flow::Next) => {}
                     Err(__caught) => {
                         if let Some(__thrown) = __caught.get::<*mut f64>("d") {
-                            let mut d: f64 = (*__thrown);
-                            libc::printf(c"%g ".as_ptr() as *const libc::c_char, (d));
+                            let mut d: f64 = *__thrown;
+                            libc::printf(c"%g ".as_ptr() as *const libc::c_char, d);
                         } else {
                             unreachable!()
                         }
@@ -590,8 +588,8 @@ unsafe fn main_0() -> i32 {
         Ok(::libcc2rs::Flow::Next) => {}
         Err(__caught) => {
             if let Some(__thrown) = __caught.get::<*mut i32>("i") {
-                let mut i: i32 = (*__thrown);
-                libc::printf(c"%d\n".as_ptr() as *const libc::c_char, (i));
+                let mut i: i32 = *__thrown;
+                libc::printf(c"%d\n".as_ptr() as *const libc::c_char, i);
             } else {
                 unreachable!()
             }

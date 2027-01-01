@@ -17,12 +17,9 @@ pub struct std_default_delete_int_ {
 }
 impl std_default_delete_int_ {
     pub unsafe fn operator_call(this: LvalueRef<Const<Self>>, mut p: *mut i32) {
-        let this = (this.as_ptr() as *const std_default_delete_int_);
+        let this = this.as_ptr() as *const std_default_delete_int_;
         const _: () = assert!(true, "!is_void<T>::value");;
-        const _: () = assert!(
-            ((::std::mem::size_of::<i32>()) > (0_usize)),
-            "sizeof(T) > 0"
-        );;
+        const _: () = assert!((::std::mem::size_of::<i32>()) > (0_usize), "sizeof(T) > 0");;
         {
             let __p = p;
             if !__p.is_null() {
@@ -39,7 +36,7 @@ impl std___unique_ptr_data_int_ptr__std_default_delete_int___true_ {
         mut _a2: TrueType,
     ) {
         let _a1 =
-            (_a1.as_ptr() as *mut std___unique_ptr_data_int_ptr__std_default_delete_int___true_);
+            _a1.as_ptr() as *mut std___unique_ptr_data_int_ptr__std_default_delete_int___true_;
         (&raw mut (*this).pointer_).write(p);
     }
 }
@@ -57,7 +54,7 @@ impl std___unique_ptr_data_int_ptr__std_default_delete_int___true_ {
     }
     pub unsafe fn __destroy(this: LvalueRef<Self>, mut p: *mut i32) {
         let this =
-            (this.as_ptr() as *mut std___unique_ptr_data_int_ptr__std_default_delete_int___true_);
+            this.as_ptr() as *mut std___unique_ptr_data_int_ptr__std_default_delete_int___true_;
         let mut deleter: std_default_delete_int_ = <std_default_delete_int_>::default();
         std_default_delete_int_::operator_call(LvalueRef::bind(&raw const deleter), p);
     }
@@ -82,7 +79,7 @@ impl std_unique_ptr_int__std_default_delete_int__ {
         this: *mut Self,
         other: RvalueRef<std_unique_ptr_int__std_default_delete_int__>,
     ) {
-        let other = (other.as_ptr() as *mut std_unique_ptr_int__std_default_delete_int__);
+        let other = other.as_ptr() as *mut std_unique_ptr_int__std_default_delete_int__;
         std___unique_ptr_data_int_ptr__std_default_delete_int___true_::constructor_4_1(
             &raw mut (*this).data_,
             std_unique_ptr_int__std_default_delete_int__::release(LvalueRef::bind(
@@ -93,15 +90,15 @@ impl std_unique_ptr_int__std_default_delete_int__ {
         );
     }
     pub unsafe fn operator_deref(this: LvalueRef<Const<Self>>) -> LvalueRef<i32> {
-        let this = (this.as_ptr() as *const std_unique_ptr_int__std_default_delete_int__);
+        let this = this.as_ptr() as *const std_unique_ptr_int__std_default_delete_int__;
         return LvalueRef::bind(&mut (*(*this).data_.pointer_));
     }
     pub unsafe fn get(this: LvalueRef<Const<Self>>) -> *mut i32 {
-        let this = (this.as_ptr() as *const std_unique_ptr_int__std_default_delete_int__);
+        let this = this.as_ptr() as *const std_unique_ptr_int__std_default_delete_int__;
         return (*this).data_.pointer_;
     }
     pub unsafe fn release(this: LvalueRef<Self>) -> *mut i32 {
-        let this = (this.as_ptr() as *mut std_unique_ptr_int__std_default_delete_int__);
+        let this = this.as_ptr() as *mut std_unique_ptr_int__std_default_delete_int__;
         let mut p: *mut i32 = (*this).data_.pointer_;
         (*this).data_.pointer_ = std::ptr::null_mut();
         return p;
@@ -109,15 +106,15 @@ impl std_unique_ptr_int__std_default_delete_int__ {
 }
 impl Destructible for std_unique_ptr_int__std_default_delete_int__ {
     unsafe fn destroy(this: LvalueRef<Self>) {
-        let this = (this.as_ptr() as *mut std_unique_ptr_int__std_default_delete_int__);
+        let this = this.as_ptr() as *mut std_unique_ptr_int__std_default_delete_int__;
         if !(((*this).data_.pointer_).is_null()) {
-            ({
+            {
                 let _p: *mut i32 = (*this).data_.pointer_;
                 std___unique_ptr_data_int_ptr__std_default_delete_int___true_::__destroy(
                     LvalueRef::bind(&raw mut (*this).data_),
                     _p,
                 )
-            });
+            };
         }
         (*this).data_.pointer_ = std::ptr::null_mut();
     }
@@ -126,10 +123,10 @@ pub unsafe fn make_unique_0(
     __return: *mut std_unique_ptr_int__std_default_delete_int__,
     args: RvalueRef<i32>,
 ) {
-    let args = (args.as_ptr() as *mut i32);
+    let args = args.as_ptr() as *mut i32;
     std_unique_ptr_int__std_default_delete_int__::constructor_3_1(
         __return,
-        (Box::leak(Box::new((*args))) as *mut i32),
+        Box::leak(Box::new(*args)) as *mut i32,
     );
     return;
 }
@@ -140,10 +137,10 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    object!(v, (CxxVector<i32>), |v| Constructor::construct(
-        (v),
+    object!(v, CxxVector<i32>, |v| Constructor::construct(
+        v,
         (
-            (&mut (CxxInitializerList::new((&mut ([1, 2,]) as *const i32), 2)))
+            (&mut (CxxInitializerList::new(&mut ([1, 2,]) as *const i32, 2)))
                 .bind_parameter_object(),
         )
     ));
@@ -151,12 +148,12 @@ unsafe fn main_0() -> i32 {
         {
             let v: CxxVector<i32> = {
                 let mut __v: CxxVector<i32> = ZeroInitialization::zero_init();
-                Constructor::construct((&raw mut __v), ((&mut v).bind_lvalue_const(),));
+                Constructor::construct(&raw mut __v, ((&mut v).bind_lvalue_const(),));
                 __v
             };
         },
         || -> i32 {
-            return (((v).size()) as i32);
+            return ((v).size()) as i32;
         }
     );
     let _dtor_f = DestroyGuard::new(&raw mut f);
@@ -164,9 +161,9 @@ unsafe fn main_0() -> i32 {
     let _dtor_g = DestroyGuard::new(&raw mut g);
     let mut h: FnPtr<fn() -> i32> = f.move_from();
     let _dtor_h = DestroyGuard::new(&raw mut h);
-    assert!(((g.call()) == (2)));
-    assert!(((h.call()) == (2)));
-    assert!(((f.call()) == (0)));
+    assert!((g.call()) == (2));
+    assert!((h.call()) == (2));
+    assert!((f.call()) == (0));
     let mut p: FnPtr<fn() -> i32> = {
         temporary!(__tmp_0: i32 = ZeroInitialization::zero_init());
         lambda!(
@@ -175,10 +172,10 @@ unsafe fn main_0() -> i32 {
                 let u: std_unique_ptr_int__std_default_delete_int__ = {
                     let mut __v: std_unique_ptr_int__std_default_delete_int__ =
                         ZeroInitialization::zero_init();
-                    ({
+                    {
                         temporary!(__tmp_0 = 5);
                         make_unique_0(&raw mut __v, RvalueRef::bind(&mut __tmp_0))
-                    });
+                    };
                     __v
                 };
             },
@@ -188,10 +185,10 @@ unsafe fn main_0() -> i32 {
                 )))
                 .is_null()
                 {
-                    (*((std_unique_ptr_int__std_default_delete_int__::operator_deref(
+                    *((std_unique_ptr_int__std_default_delete_int__::operator_deref(
                         LvalueRef::bind(&raw const u),
                     ))
-                    .as_ptr() as *mut i32))
+                    .as_ptr() as *mut i32)
                 } else {
                     0
                 };
@@ -201,15 +198,15 @@ unsafe fn main_0() -> i32 {
     let _dtor_p = DestroyGuard::new(&raw mut p);
     let mut q: FnPtr<fn() -> i32> = p.move_from();
     let _dtor_q = DestroyGuard::new(&raw mut q);
-    assert!(((q.call()) == (5)));
-    assert!(((p.call()) == (0)));
+    assert!((q.call()) == (5));
+    assert!((p.call()) == (0));
     let mut n: i32 = 0;
     let mut inner: FnPtr<fn() -> i32> = lambda!(
         {
             let n: i32 = n;
         },
         || -> i32 {
-            return (*n.prefix_inc());
+            return *n.prefix_inc();
         }
     );
     let mut outer: FnPtr<fn() -> i32> = lambda!(
@@ -220,12 +217,12 @@ unsafe fn main_0() -> i32 {
             return inner.call();
         }
     );
-    assert!(((outer.call()) == (1)));
+    assert!((outer.call()) == (1));
     let mut outer2: FnPtr<fn() -> i32> = outer.copy_from();
-    assert!(((outer2.call()) == (2)));
-    assert!(((outer.call()) == (2)));
+    assert!((outer2.call()) == (2));
+    assert!((outer.call()) == (2));
     let mut outer3: FnPtr<fn() -> i32> = outer.move_from();
-    assert!(((outer3.call()) == (3)));
+    assert!((outer3.call()) == (3));
     return 0;
 }
 impl MoveAssignable for std_unique_ptr_int__std_default_delete_int__ {

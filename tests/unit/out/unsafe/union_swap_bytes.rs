@@ -30,28 +30,28 @@ impl U {
         (&raw mut (*this).anon_0).write(anon_0 { d: 0_f64 });
     }
     pub unsafe fn swap(this: LvalueRef<Self>, j: LvalueRef<U>) {
-        let this = (this.as_ptr() as *mut U);
-        let j = (j.as_ptr() as *mut U);
-        let mut t: [libc::c_char; 8] = [(0 as libc::c_char); 8];
-        ({
-            let _n: u64 = (::std::mem::size_of::<[libc::c_char; 8]>() as u64);
+        let this = this.as_ptr() as *mut U;
+        let j = j.as_ptr() as *mut U;
+        let mut t: [libc::c_char; 8] = [0 as libc::c_char; 8];
+        {
+            let _n: u64 = ::std::mem::size_of::<[libc::c_char; 8]>() as u64;
             let _out: *mut libc::c_char = t.as_mut_ptr();
             copy_n_1(
-                ((&mut (*this).anon_0.d as *mut f64) as *mut libc::c_char),
+                (&mut (*this).anon_0.d as *mut f64) as *mut libc::c_char,
                 _n,
                 _out,
             )
-        });
+        };
         (*this).anon_0.d = (*j).anon_0.d;
-        ({
+        {
             let _first: *mut libc::c_char = t.as_mut_ptr();
-            let _n: u64 = (::std::mem::size_of::<[libc::c_char; 8]>() as u64);
+            let _n: u64 = ::std::mem::size_of::<[libc::c_char; 8]>() as u64;
             copy_n_1(
                 _first,
                 _n,
-                ((&mut (*j).anon_0.d as *mut f64) as *mut libc::c_char),
+                (&mut (*j).anon_0.d as *mut f64) as *mut libc::c_char,
             )
-        });
+        };
     }
 }
 pub fn main() {
@@ -63,29 +63,29 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     object!(a, U::constructor_1());
     object!(b, U::constructor_1());
-    a.anon_0.s = (Box::leak(Box::new(
+    a.anon_0.s = Box::leak(Box::new(
         std::slice::from_raw_parts(
-            (c"hey".as_ptr()),
+            c"hey".as_ptr(),
             (0..)
                 .take_while(|&i| *(c"hey".as_ptr()).add(i) != 0)
                 .count()
                 + 1,
         )
         .to_vec(),
-    )) as *mut Vec<libc::c_char>);
+    )) as *mut Vec<libc::c_char>;
     b.anon_0.d = 2.5_f64;
     U::swap(LvalueRef::bind(&raw mut a), LvalueRef::bind(&mut b));
     {
         {
             {
-                (*libcc2rs::cout_unsafe()).put_str(&string_bytes((&(*b.anon_0.s))));
+                (*libcc2rs::cout_unsafe()).put_str(&string_bytes(&(*b.anon_0.s)));
             };
             {
-                (*libcc2rs::cout_unsafe()).put((a.anon_0.d));
+                (*libcc2rs::cout_unsafe()).put(a.anon_0.d);
             }
         };
         {
-            (*libcc2rs::cout_unsafe()).put(('\n' as libc::c_char));
+            (*libcc2rs::cout_unsafe()).put('\n' as libc::c_char);
         }
     };
     {
@@ -104,9 +104,9 @@ pub unsafe fn copy_n_1(
 ) -> *mut libc::c_char {
     {
         let mut i: u64 = 0_u64;
-        'loop_: while ((i) < (n)) {
+        'loop_: while (i) < (n) {
             'for_body: {
-                (*out) = (*first);
+                (*out) = *first;
                 out.prefix_inc();
                 first.prefix_inc();
             }

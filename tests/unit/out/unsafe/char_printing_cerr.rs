@@ -14,16 +14,16 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    object!(vec_, (CxxVector<u8>), |vec_| Constructor::construct(
-        (vec_),
+    object!(vec_, CxxVector<u8>, |vec_| Constructor::construct(
+        vec_,
         (
-            (&mut (CxxInitializerList::new((&mut ([195_u8, 167_u8,]) as *const u8), 2)))
+            (&mut (CxxInitializerList::new(&mut ([195_u8, 167_u8,]) as *const u8, 2)))
                 .bind_parameter_object(),
         )
     ));
     let mut i: i32 = 27;
     let mut str: Vec<libc::c_char> = std::slice::from_raw_parts(
-        (c"bar.".as_ptr()),
+        c"bar.".as_ptr(),
         (0..)
             .take_while(|&i| *(c"bar.".as_ptr()).add(i) != 0)
             .count()
@@ -44,9 +44,9 @@ unsafe fn main_0() -> i32 {
                                             {
                                                 {
                                                     {
-                                                        match ((match (({
+                                                        match (match ({
                                                             {
-                                                                (*libcc2rs::cerr_unsafe()).put((i));
+                                                                (*libcc2rs::cerr_unsafe()).put(i);
                                                             };
                                                             {
                                                                 (*libcc2rs::cerr_unsafe()).put_str(
@@ -59,31 +59,29 @@ unsafe fn main_0() -> i32 {
                                                                 &raw mut (*libcc2rs::cerr_unsafe())
                                                             }
                                                         }
-                                                            as *mut Stream),)
+                                                            as *mut Stream,)
                                                         {
                                                             (__tmp_1,) => {
-                                                                (*__tmp_1).put(
-                                                                    (*(vec_).element((0_usize))),
-                                                                );
+                                                                (*__tmp_1)
+                                                                    .put(*(vec_).element(0_usize));
                                                                 &raw mut (*__tmp_1)
                                                             }
                                                         }
-                                                            as *mut Stream),)
+                                                            as *mut Stream,)
                                                         {
                                                             (__tmp_0,) => {
-                                                                (*__tmp_0).put(
-                                                                    (*(vec_).element((1_usize))),
-                                                                );
+                                                                (*__tmp_0)
+                                                                    .put(*(vec_).element(1_usize));
                                                             }
                                                         };
                                                         {
                                                             (*libcc2rs::cerr_unsafe())
-                                                                .put(('o' as libc::c_char));
+                                                                .put('o' as libc::c_char);
                                                         }
                                                     };
                                                     {
                                                         (*libcc2rs::cerr_unsafe())
-                                                            .put_str(&string_bytes((&str)));
+                                                            .put_str(&string_bytes(&str));
                                                     }
                                                 };
                                                 {
@@ -105,7 +103,7 @@ unsafe fn main_0() -> i32 {
                                         }
                                     };
                                     {
-                                        (*libcc2rs::cerr_unsafe()).put((27));
+                                        (*libcc2rs::cerr_unsafe()).put(27);
                                     }
                                 };
                                 {
@@ -118,7 +116,7 @@ unsafe fn main_0() -> i32 {
                                 }
                             };
                             {
-                                (*libcc2rs::cerr_unsafe()).put(('\n' as libc::c_char));
+                                (*libcc2rs::cerr_unsafe()).put('\n' as libc::c_char);
                             }
                         };
                         {
@@ -131,11 +129,11 @@ unsafe fn main_0() -> i32 {
                         }
                     };
                     {
-                        (*libcc2rs::cerr_unsafe()).put((i));
+                        (*libcc2rs::cerr_unsafe()).put(i);
                     }
                 };
                 {
-                    (*libcc2rs::cerr_unsafe()).put(('.' as libc::c_char));
+                    (*libcc2rs::cerr_unsafe()).put('.' as libc::c_char);
                 }
             };
             {
@@ -161,82 +159,81 @@ unsafe fn main_0() -> i32 {
                                                     {
                                                         {
                                                             (*libcc2rs::cerr_unsafe())
-                                                                .put(('H' as libc::c_char));
+                                                                .put('H' as libc::c_char);
                                                         };
                                                         {
                                                             (*libcc2rs::cerr_unsafe())
-                                                                .put(('e' as libc::c_char));
+                                                                .put('e' as libc::c_char);
                                                         }
                                                     };
                                                     {
                                                         (*libcc2rs::cerr_unsafe())
-                                                            .put(('l' as libc::c_char));
+                                                            .put('l' as libc::c_char);
                                                     }
                                                 };
                                                 {
                                                     (*libcc2rs::cerr_unsafe())
-                                                        .put(('l' as libc::c_char));
+                                                        .put('l' as libc::c_char);
                                                 }
                                             };
                                             {
-                                                (*libcc2rs::cerr_unsafe())
-                                                    .put(('o' as libc::c_char));
+                                                (*libcc2rs::cerr_unsafe()).put('o' as libc::c_char);
                                             }
                                         };
                                         {
-                                            (*libcc2rs::cerr_unsafe()).put((',' as libc::c_char));
+                                            (*libcc2rs::cerr_unsafe()).put(',' as libc::c_char);
                                         }
                                     };
                                     {
-                                        (*libcc2rs::cerr_unsafe()).put((' ' as libc::c_char));
+                                        (*libcc2rs::cerr_unsafe()).put(' ' as libc::c_char);
                                     }
                                 };
                                 {
-                                    (*libcc2rs::cerr_unsafe()).put(('W' as libc::c_char));
+                                    (*libcc2rs::cerr_unsafe()).put('W' as libc::c_char);
                                 }
                             };
                             {
-                                (*libcc2rs::cerr_unsafe()).put(('o' as libc::c_char));
+                                (*libcc2rs::cerr_unsafe()).put('o' as libc::c_char);
                             }
                         };
                         {
-                            (*libcc2rs::cerr_unsafe()).put(('r' as libc::c_char));
+                            (*libcc2rs::cerr_unsafe()).put('r' as libc::c_char);
                         }
                     };
                     {
-                        (*libcc2rs::cerr_unsafe()).put(('l' as libc::c_char));
+                        (*libcc2rs::cerr_unsafe()).put('l' as libc::c_char);
                     }
                 };
                 {
-                    (*libcc2rs::cerr_unsafe()).put(('d' as libc::c_char));
+                    (*libcc2rs::cerr_unsafe()).put('d' as libc::c_char);
                 }
             };
             {
-                (*libcc2rs::cerr_unsafe()).put(('!' as libc::c_char));
+                (*libcc2rs::cerr_unsafe()).put('!' as libc::c_char);
             }
         };
         {
-            (*libcc2rs::cerr_unsafe()).put(('\n' as libc::c_char));
+            (*libcc2rs::cerr_unsafe()).put('\n' as libc::c_char);
         }
     };
     {
-        match (({
+        match ({
             {
-                let mut __tmp_3 = { (*(vec_).element((0_usize))) };
-                (*libcc2rs::cerr_unsafe()).put((__tmp_3));
+                let mut __tmp_3 = { *(vec_).element(0_usize) };
+                (*libcc2rs::cerr_unsafe()).put(__tmp_3);
             };
             {
-                (*libcc2rs::cerr_unsafe()).put(('\n' as libc::c_char));
+                (*libcc2rs::cerr_unsafe()).put('\n' as libc::c_char);
                 &raw mut (*libcc2rs::cerr_unsafe())
             }
-        } as *mut Stream),)
+        } as *mut Stream,)
         {
             (__tmp_2,) => {
-                (*__tmp_2).put((*(vec_).element((1_usize))));
+                (*__tmp_2).put(*(vec_).element(1_usize));
             }
         };
         {
-            (*libcc2rs::cerr_unsafe()).put(('\n' as libc::c_char));
+            (*libcc2rs::cerr_unsafe()).put('\n' as libc::c_char);
         }
     };
     return 0;

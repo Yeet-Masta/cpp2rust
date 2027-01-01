@@ -40,8 +40,8 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    assert!(((switch_in_dowhile_0(1,)) == (1)));
-    assert!(((switch_in_dowhile_0(3,)) == (((1) + (10)) + (100))));
+    assert!((switch_in_dowhile_0(1,)) == (1));
+    assert!((switch_in_dowhile_0(3,)) == (((1) + (10)) + (100)));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

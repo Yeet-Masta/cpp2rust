@@ -19,18 +19,18 @@ pub struct T {
 impl T {
     pub unsafe fn constructor_1(this: *mut Self, mut n: *const libc::c_char) {
         (&raw mut (*this).n).write(n);
-        libc::printf(c"+%s ".as_ptr() as *const libc::c_char, (n));
+        libc::printf(c"+%s ".as_ptr() as *const libc::c_char, n);
     }
 }
 impl Destructible for T {
     unsafe fn destroy(this: LvalueRef<Self>) {
         let _noexcept = ::libcc2rs::NoExcept::new();
-        let this = (this.as_ptr() as *mut T);
-        libc::printf(c"-%s ".as_ptr() as *const libc::c_char, ((*this).n));
+        let this = this.as_ptr() as *mut T;
+        libc::printf(c"-%s ".as_ptr() as *const libc::c_char, (*this).n);
     }
 }
 pub unsafe fn side_0(mut v: i32) -> i32 {
-    libc::printf(c"side%d ".as_ptr() as *const libc::c_char, (v));
+    libc::printf(c"side%d ".as_ptr() as *const libc::c_char, v);
     return v;
 }
 pub unsafe fn use_1() -> LvalueRef<T> {
@@ -112,8 +112,8 @@ pub unsafe fn order_6(mut b: bool) {
         });
         libc::printf(
             c"%s%s ".as_ptr() as *const libc::c_char,
-            ((*&mut **libcc2rs::LazyStatic::get(&raw mut c_8)).n),
-            ((*&mut **libcc2rs::LazyStatic::get(&raw mut a_7)).n),
+            (*&mut **libcc2rs::LazyStatic::get(&raw mut c_8)).n,
+            (*&mut **libcc2rs::LazyStatic::get(&raw mut a_7)).n,
         );
     }
     libc::printf(c"end ".as_ptr() as *const libc::c_char);
@@ -162,14 +162,14 @@ pub unsafe fn chain_9(mut start: i32) -> i32 {
     n_10_guard.init_unsafe(|| unsafe {
         Node::constructor_1(
             &raw mut (*&mut **libcc2rs::LazyStatic::get(&raw mut n_10)),
-            (&raw mut (*&mut **libcc2rs::LazyStatic::get(&raw mut n_10)) as *mut Node),
+            &raw mut (*&mut **libcc2rs::LazyStatic::get(&raw mut n_10)) as *mut Node,
             side_0(start),
         );
     });
-    return (((*(*&mut **libcc2rs::LazyStatic::get(&raw mut n_10)).self_).v)
+    return ((*(*&mut **libcc2rs::LazyStatic::get(&raw mut n_10)).self_).v)
         + ((((*&mut **libcc2rs::LazyStatic::get(&raw mut n_10)).self_)
             == (&raw mut (*&mut **libcc2rs::LazyStatic::get(&raw mut n_10)) as *mut Node))
-            as i32));
+            as i32);
 }
 static mut n_10: libcc2rs::LazyStatic<Box<Node>> =
     libcc2rs::LazyStatic::new(|| unsafe { Box::new(ZeroInitialization::zero_init()) });
@@ -178,16 +178,16 @@ pub unsafe fn selfp_11(mut s: i32) -> i32 {
     q_13_guard.init_unsafe(|| unsafe {
         {
             (&raw mut (*(&raw mut (*libcc2rs::LazyStatic::get(&raw mut q_13)))).p).write(
-                ((&raw mut (*libcc2rs::LazyStatic::get(&raw mut q_13)) as *mut anon_12)
-                    as *mut ::libc::c_void),
+                (&raw mut (*libcc2rs::LazyStatic::get(&raw mut q_13)) as *mut anon_12)
+                    as *mut ::libc::c_void,
             );
             (&raw mut (*(&raw mut (*libcc2rs::LazyStatic::get(&raw mut q_13)))).k).write(side_0(s));
         };
     });
-    return (((*libcc2rs::LazyStatic::get(&raw mut q_13)).k)
+    return ((*libcc2rs::LazyStatic::get(&raw mut q_13)).k)
         + ((((*libcc2rs::LazyStatic::get(&raw mut q_13)).p)
             == ((&raw mut (*libcc2rs::LazyStatic::get(&raw mut q_13)) as *mut anon_12)
-                as *mut ::libc::c_void)) as i32));
+                as *mut ::libc::c_void)) as i32);
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -206,9 +206,9 @@ pub unsafe fn thr_14() {
         let __static: Box<T> = {
             let mut __v: Box<T> = Box::new(ZeroInitialization::zero_init());
             FnPtr::<fn(*mut T)>::new(|__return: *mut T| unsafe {
-                if (((*libcc2rs::LazyStatic::get(&raw mut n_15)).postfix_inc()) == (0)) {
+                if ((*libcc2rs::LazyStatic::get(&raw mut n_15)).postfix_inc()) == (0) {
                     ::libcc2rs::throw_unsafe(
-                        (Box::leak(Box::new(1)) as *mut i32),
+                        Box::leak(Box::new(1)) as *mut i32,
                         "int",
                         [("i", |__p| Box::new(__p))],
                     );
@@ -224,7 +224,7 @@ pub unsafe fn thr_14() {
     });
     libc::printf(
         c"%s ".as_ptr() as *const libc::c_char,
-        ((*&mut **libcc2rs::LazyStatic::get(&raw mut t_16)).n),
+        (*&mut **libcc2rs::LazyStatic::get(&raw mut t_16)).n,
     );
 }
 static mut n_15: libcc2rs::LazyStatic<i32> = libcc2rs::LazyStatic::new(|| unsafe { 0 });
@@ -244,14 +244,14 @@ pub unsafe fn loop_17() -> i32 {
     let mut r: i32 = 0;
     {
         let mut i: i32 = 5;
-        'loop_: while ((i) < (8)) {
+        'loop_: while (i) < (8) {
             'for_body: {
                 first_18_guard.init_unsafe(|| unsafe {
                     let __static: i32 = side_0(i);
                     libcc2rs::put_static_value(__static);
                     libcc2rs::LazyStatic::get(&raw mut first_18);
                 });
-                r += (*libcc2rs::LazyStatic::get(&raw mut first_18));
+                r += *libcc2rs::LazyStatic::get(&raw mut first_18);
             }
             i.prefix_inc();
         }
@@ -277,13 +277,13 @@ unsafe fn main_0() -> i32 {
     order_6(true);
     libc::printf(
         c"%d %d ".as_ptr() as *const libc::c_char,
-        (chain_9(4)),
-        (chain_9(5)),
+        chain_9(4),
+        chain_9(5),
     );
     libc::printf(
         c"%d %d ".as_ptr() as *const libc::c_char,
-        (selfp_11(7)),
-        (selfp_11(8)),
+        selfp_11(7),
+        selfp_11(8),
     );
     match ::libcc2rs::catch::<()>(&["i"], || unsafe {
         thr_14();
@@ -300,7 +300,7 @@ unsafe fn main_0() -> i32 {
         _ => unreachable!(),
     };
     thr_14();
-    libc::printf(c"%d\n".as_ptr() as *const libc::c_char, (loop_17()));
+    libc::printf(c"%d\n".as_ptr() as *const libc::c_char, loop_17());
     0
 }
 pub unsafe fn __cpp2rust_init_globals() {}

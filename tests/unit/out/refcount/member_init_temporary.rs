@@ -27,23 +27,23 @@ impl X___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char___ {
     ) {
         let a = a.as_pointer();
         let b = b.as_pointer();
-        CxxVector::construct((field_ptr!(this, v)), ((3_usize),));
+        CxxVector::construct(field_ptr!(this, v), (3_usize,));
         {
             temporary!(__tmp_0: Value<RandomAccessIterator<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             temporary!(__tmp_1: Value<RandomAccessIterator<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             field!(this, n).write(
-                (({
+                ({
                     temporary!(
                         __tmp_0,
                         Constructor::construct(
-                            (__tmp_0.as_pointer()),
+                            __tmp_0.as_pointer(),
                             (((a).clone()).bind_lvalue_const(),)
                         )
                     );
                     temporary!(
                         __tmp_1,
                         Constructor::construct(
-                            (__tmp_1.as_pointer()),
+                            __tmp_1.as_pointer(),
                             (((b).clone()).bind_lvalue_const(),)
                         )
                     );
@@ -51,7 +51,7 @@ impl X___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char___ {
                         ParameterObject::bind(__tmp_0.as_pointer()),
                         ParameterObject::bind(__tmp_1.as_pointer()),
                     )
-                }) as i64),
+                }) as i64,
             );
         }
     }
@@ -60,7 +60,7 @@ impl X___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char___ {
         _a0: RvalueRef<X___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char___>,
     ) {
         let _a0 = _a0.as_pointer();
-        CxxVector::construct((field_ptr!(this, v)), ((field_ptr!(_a0, v)).bind_rvalue(),));
+        CxxVector::construct(field_ptr!(this, v), ((field_ptr!(_a0, v)).bind_rvalue(),));
         field!(this, n).write({ (*_a0.upgrade().deref()).n });
     }
 }
@@ -79,12 +79,12 @@ pub struct X_const_char_ptr_ {
 }
 impl X_const_char_ptr_ {
     pub fn constructor_1(this: Ptr<Self>, mut a: Ptr<i8>, mut b: Ptr<i8>) {
-        CxxVector::construct((field_ptr!(this, v)), ((3_usize),));
-        field!(this, n).write((({ distance_1((a).clone(), (b).clone()) }) as i64));
+        CxxVector::construct(field_ptr!(this, v), (3_usize,));
+        field!(this, n).write(({ distance_1((a).clone(), (b).clone()) }) as i64);
     }
     pub fn constructor_4(this: Ptr<Self>, _a0: RvalueRef<X_const_char_ptr_>) {
         let _a0 = _a0.as_pointer();
-        CxxVector::construct((field_ptr!(this, v)), ((field_ptr!(_a0, v)).bind_rvalue(),));
+        CxxVector::construct(field_ptr!(this, v), ((field_ptr!(_a0, v)).bind_rvalue(),));
         field!(this, n).write({ (*_a0.upgrade().deref()).n });
     }
 }
@@ -101,7 +101,7 @@ fn main_0() -> i32 {
     let _dtor_s = DestroyGuard::new(&s);
     object!(
         x,
-        (X___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char___),
+        X___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char___,
         |x| {
             temporary!(__tmp_2: Value<RandomAccessIterator<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             temporary!(__tmp_3: Value<RandomAccessIterator<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -110,9 +110,9 @@ fn main_0() -> i32 {
                 ParameterObject::bind(temporary!(
                     __tmp_2,
                     Constructor::construct(
-                        (__tmp_2.as_pointer()),
+                        __tmp_2.as_pointer(),
                         (
-                            ((Rc::new(RefCell::new(RandomAccessIterator::Vec((s.decay())))))
+                            ((Rc::new(RefCell::new(RandomAccessIterator::Vec(s.decay()))))
                                 .as_pointer())
                             .bind_lvalue_const(),
                         )
@@ -121,7 +121,7 @@ fn main_0() -> i32 {
                 ParameterObject::bind(temporary!(
                     __tmp_3,
                     Constructor::construct(
-                        (__tmp_3.as_pointer()),
+                        __tmp_3.as_pointer(),
                         (((Rc::new(RefCell::new(RandomAccessIterator::Vec(
                             (s.decay()).to_last()
                         ))))
@@ -135,7 +135,7 @@ fn main_0() -> i32 {
     printf!(b"%ld\n", { (*x.borrow()).n });
     object!(
         y,
-        X_const_char_ptr_::constructor_1((s.decay()), (s.decay()).offset((2) as isize))
+        X_const_char_ptr_::constructor_1(s.decay(), (s.decay()).offset((2) as isize))
     );
     printf!(b"%ld\n", { (*y.borrow()).n });
     0
@@ -164,7 +164,7 @@ pub fn distance_between_3(
     _a2: RandomAccessIteratorTag,
 ) -> isize {
     let _a2: Value<RandomAccessIteratorTag> = Rc::new(RefCell::new(_a2));
-    return ((last - first) as i64 as isize);
+    return (last - first) as i64 as isize;
 }
 pub fn distance_0(
     first: ParameterObject<RandomAccessIterator<i8>>,
@@ -175,18 +175,18 @@ pub fn distance_0(
     {
         temporary!(__tmp_4: Value<RandomAccessIterator<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_5: Value<RandomAccessIterator<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        return ({
+        return {
             temporary!(
                 __tmp_4,
                 Constructor::construct(
-                    (__tmp_4.as_pointer()),
+                    __tmp_4.as_pointer(),
                     (((first).clone()).bind_lvalue_const(),)
                 )
             );
             temporary!(
                 __tmp_5,
                 Constructor::construct(
-                    (__tmp_5.as_pointer()),
+                    __tmp_5.as_pointer(),
                     (((last).clone()).bind_lvalue_const(),)
                 )
             );
@@ -195,10 +195,10 @@ pub fn distance_0(
                 ParameterObject::bind(__tmp_5.as_pointer()),
                 RandomAccessIteratorTag,
             )
-        });
+        };
     };
 }
 pub fn distance_1(mut first: Ptr<i8>, mut last: Ptr<i8>) -> isize {
-    return ({ distance_between_3(first, last, RandomAccessIteratorTag) });
+    return { distance_between_3(first, last, RandomAccessIteratorTag) };
 }
 pub fn __cpp2rust_init_globals() {}

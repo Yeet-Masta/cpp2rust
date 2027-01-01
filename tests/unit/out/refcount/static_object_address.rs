@@ -176,10 +176,10 @@ impl Derived {
     }
     pub fn sum(this: LvalueRef<Const<Self>>) -> i32 {
         let this = this.const_cast();
-        return if (field!(field!(this, __vbase_ptr).cloned(), self_).cloned()
-            == (field!(this, __vbase_ptr).cloned()))
+        return if field!(field!(this, __vbase_ptr).cloned(), self_).cloned()
+            == (field!(this, __vbase_ptr).cloned())
         {
-            (field!(field!(this, __vbase_ptr).cloned(), value).read() + field!(this, added).read())
+            field!(field!(this, __vbase_ptr).cloned(), value).read() + field!(this, added).read()
         } else {
             -1_i32
         };
@@ -253,7 +253,7 @@ impl List {
     }
     pub fn empty(this: LvalueRef<Const<Self>>) -> bool {
         let this = this.const_cast();
-        return (field!(this, next).cloned() == this);
+        return field!(this, next).cloned() == this;
     }
     pub fn insert(this: LvalueRef<Self>, node: LvalueRef<List>) {
         let this = this.as_pointer();
@@ -439,13 +439,13 @@ thread_local!(
 );
 pub fn count_9() -> i32 {
     let _ = buffer_10.with(|_| ());
-    ({
+    {
         Buffer::push(
             LvalueRef::bind(buffer_10.with(|v| v.as_pointer())),
-            ('a' as i8),
+            'a' as i8,
         )
-    });
-    return (({ Buffer::size(LvalueRef::bind(buffer_10.with(|v| v.as_pointer()))) }) as i32);
+    };
+    return ({ Buffer::size(LvalueRef::bind(buffer_10.with(|v| v.as_pointer()))) }) as i32;
 }
 thread_local!(
     static buffer_10: Value<Buffer> = {
@@ -459,36 +459,36 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    assert!((({ Derived::sum(LvalueRef::bind(one_1.with(|v| v.as_pointer())),) }) == 10));
-    assert!((({ Derived::sum(LvalueRef::bind(two_2.with(|v| v.as_pointer())),) }) == 11));
-    assert!(({ List::empty(LvalueRef::bind(list_3.with(|v| v.as_pointer())),) }));
+    assert!(({ Derived::sum(LvalueRef::bind(one_1.with(|v| v.as_pointer())),) }) == 10);
+    assert!(({ Derived::sum(LvalueRef::bind(two_2.with(|v| v.as_pointer())),) }) == 11);
+    assert!({ List::empty(LvalueRef::bind(list_3.with(|v| v.as_pointer())),) });
     object!(node, List::constructor_1());
-    ({
+    {
         List::insert(
             LvalueRef::bind(list_3.with(|v| v.as_pointer())),
             LvalueRef::bind(node.as_pointer()),
         )
-    });
+    };
     assert!(
-        ((!({ List::empty(LvalueRef::bind(list_3.with(|v| v.as_pointer())),) }))
-            && ({ { (*node.borrow()).next.clone() } } == { (list_3.with(|v| v.as_pointer())) })
+        (!({ List::empty(LvalueRef::bind(list_3.with(|v| v.as_pointer())),) }))
+            && ({ { (*node.borrow()).next.clone() } } == { list_3.with(|v| v.as_pointer()) })
             && ({ { (*list_3.with(Value::clone).borrow()).previous.clone() } } == {
-                (node.as_pointer())
-            }))
+                node.as_pointer()
+            })
     );
     assert!(
-        (({ List::empty(LvalueRef::bind(pair_4.with(|v| v.decay()).offset(0)),) })
-            && ({ List::empty(LvalueRef::bind(pair_4.with(|v| v.decay()).offset(1)),) }))
+        ({ List::empty(LvalueRef::bind(pair_4.with(|v| v.decay()).offset(0)),) })
+            && ({ List::empty(LvalueRef::bind(pair_4.with(|v| v.decay()).offset(1)),) })
     );
-    assert!(({ List::empty(LvalueRef::bind(list_8.with(|v| v.as_pointer())),) }));
-    ({
+    assert!({ List::empty(LvalueRef::bind(list_8.with(|v| v.as_pointer())),) });
+    {
         Buffer::push(
             LvalueRef::bind(field_ptr!(holder_5.with(|v| v.as_pointer()), buffer)),
-            ('x' as i8),
+            'x' as i8,
         )
-    });
+    };
     assert!(
-        ((({
+        (({
             Buffer::size(LvalueRef::bind(field_ptr!(
                 holder_5.with(|v| v.as_pointer()),
                 buffer
@@ -500,18 +500,16 @@ fn main_0() -> i32 {
                 0
             )
             .read()) as i32)
-                == (('x' as i8) as i32)))
+                == (('x' as i8) as i32))
     );
-    assert!(
-        ({
-            ({ (*first_0.with(Value::clone).borrow()).clone() } == {
-                (r2_7.with(|v| v.as_pointer()))
-            }) && ({ { (*r2_7.with(Value::clone).borrow()).next.clone() } } == {
-                (r1_6.with(|v| v.as_pointer()))
-            }) && (({ (*r1_6.with(Value::clone).borrow()).next.clone() }).is_null())
-        })
-    );
-    assert!(((({ count_9() }) == 1) && (({ count_9() }) == 2)));
+    assert!({
+        ({ (*first_0.with(Value::clone).borrow()).clone() } == { r2_7.with(|v| v.as_pointer()) })
+            && ({ { (*r2_7.with(Value::clone).borrow()).next.clone() } } == {
+                r1_6.with(|v| v.as_pointer())
+            })
+            && (({ (*r1_6.with(Value::clone).borrow()).next.clone() }).is_null())
+    });
+    assert!((({ count_9() }) == 1) && (({ count_9() }) == 2));
     return 0;
 }
 pub fn __cpp2rust_init_globals() {

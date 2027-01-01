@@ -16,7 +16,7 @@ impl std_default_delete_Point_ {
     pub fn operator_call(this: LvalueRef<Const<Self>>, mut p: Ptr<Point>) {
         let this = this.const_cast();
         const _: () = assert!(true, "!is_void<T>::value");;
-        const _: () = assert!((8usize > 0_usize), "sizeof(T) > 0");;
+        const _: () = assert!(8usize > 0_usize, "sizeof(T) > 0");;
         p.delete();
     }
 }
@@ -75,12 +75,12 @@ impl Destructible for std_unique_ptr_Point__std_default_delete_Point__ {
     fn destroy(this: LvalueRef<Self>) {
         let this = this.as_pointer();
         if !((field!(field!(this, data_), pointer_).cloned()).is_null()) {
-            ({
+            {
                 std___unique_ptr_data_Point_ptr__std_default_delete_Point___true_::__destroy(
                     LvalueRef::bind(field_ptr!(this, data_)),
                     field!(field!(this, data_), pointer_).cloned(),
                 )
-            });
+            };
         }
         field!(field!(this, data_), pointer_).write(Ptr::<Point>::null());
     }
@@ -91,7 +91,7 @@ pub fn make_unique_0(
 ) {
     let args = args.as_pointer();
     std_unique_ptr_Point__std_default_delete_Point__::constructor_3_1(__return.clone(), {
-        Ptr::alloc((*args.upgrade().deref()))
+        Ptr::alloc(*args.upgrade().deref())
     });
     return;
 }
@@ -107,71 +107,71 @@ pub struct Point {
     pub y: i32,
 }
 pub fn sum_1(mut p: Point) -> i32 {
-    return (p.x + p.y);
+    return p.x + p.y;
 }
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    object!(p, (std_unique_ptr_Point__std_default_delete_Point__), |p| {
+    object!(p, std_unique_ptr_Point__std_default_delete_Point__, |p| {
         temporary!(__tmp_0: Value<Point > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        ({
+        {
             temporary!(__tmp_0 = Rc::new(RefCell::new(Point { x: 3, y: 4 })));
             make_unique_0(p.clone(), RvalueRef::bind(__tmp_0.as_pointer()))
-        })
+        }
     });
     {
         field!(
-            ({
+            {
                 std_unique_ptr_Point__std_default_delete_Point__::operator_arrow(LvalueRef::bind(
                     p.as_pointer(),
                 ))
-            }),
+            },
             x
         )
         .with_mut(|__v| *__v = *__v + 10)
     };
-    let __rhs = (field!(
-        ({
+    let __rhs = field!(
+        {
             std_unique_ptr_Point__std_default_delete_Point__::operator_arrow(LvalueRef::bind(
                 p.as_pointer(),
             ))
-        }),
+        },
         x
     )
     .read()
         + field!(
-            ({
+            {
                 std_unique_ptr_Point__std_default_delete_Point__::operator_arrow(LvalueRef::bind(
                     p.as_pointer(),
                 ))
-            }),
+            },
             y
         )
-        .read());
+        .read();
     field!(
-        ({
+        {
             std_unique_ptr_Point__std_default_delete_Point__::operator_arrow(LvalueRef::bind(
                 p.as_pointer(),
             ))
-        }),
+        },
         y
     )
     .write(__rhs);
-    let mut s: i32 = ({
+    let mut s: i32 = {
         sum_1({
-            (*({
+            *({
                 std_unique_ptr_Point__std_default_delete_Point__::operator_deref(LvalueRef::bind(
                     p.as_pointer(),
                 ))
             })
             .as_pointer()
             .upgrade()
-            .deref())
+            .deref()
         })
-    });
-    assert!((s == 30));
+    };
+    assert!(s == 30);
     return 0;
 }
 impl MoveAssignable for std_unique_ptr_Point__std_default_delete_Point__ {

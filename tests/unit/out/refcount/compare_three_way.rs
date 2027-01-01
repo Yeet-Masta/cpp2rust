@@ -58,55 +58,50 @@ fn main_0() -> i32 {
             match (
                 {
                     let mut __tmp_1 = {
-                        (libcc2rs::is_lt(
-                            ({
-                                temporary!(__tmp_3 = Rc::new(RefCell::new(1)));
-                                temporary!(__tmp_4 = Rc::new(RefCell::new(2)));
-                                std_compare_three_way::operator_call_1_int_int(
-                                    LvalueRef::bind(temporary!(
-                                        __tmp_2 = Rc::new(RefCell::new(
-                                            <std_compare_three_way>::default()
-                                        ))
-                                    )),
-                                    RvalueRef::bind(__tmp_3.as_pointer()),
-                                    RvalueRef::bind(__tmp_4.as_pointer()),
-                                )
-                            }),
-                        ))
+                        libcc2rs::is_lt({
+                            temporary!(__tmp_3 = Rc::new(RefCell::new(1)));
+                            temporary!(__tmp_4 = Rc::new(RefCell::new(2)));
+                            std_compare_three_way::operator_call_1_int_int(
+                                LvalueRef::bind(temporary!(
+                                    __tmp_2 =
+                                        Rc::new(RefCell::new(<std_compare_three_way>::default()))
+                                )),
+                                RvalueRef::bind(__tmp_3.as_pointer()),
+                                RvalueRef::bind(__tmp_4.as_pointer()),
+                            )
+                        })
                     };
-                    libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((__tmp_1)));
+                    libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(__tmp_1));
                     libcc2rs::cout()
                 },
                 {
-                    (libcc2rs::is_gt(
-                        ({
-                            temporary!(
-                                __tmp_7 = Rc::new(RefCell::new({
-                                    let mut __bytes =
-                                        (Ptr::<i8>::from_string_literal(b"b")).to_c_bytes();
-                                    __bytes.push(0);
-                                    __bytes
-                                }))
-                            );
-                            temporary!(
-                                __tmp_8 = Rc::new(RefCell::new({
-                                    let mut __bytes =
-                                        (Ptr::<i8>::from_string_literal(b"a")).to_c_bytes();
-                                    __bytes.push(0);
-                                    __bytes
-                                }))
-                            );
-                            std_compare_three_way :: operator_call_1_class_std_basic_string_char__class_std_basic_string_char_ ( LvalueRef::bind(temporary!(__tmp_6 = Rc::new(RefCell::new(<std_compare_three_way >::default() )))) , RvalueRef ::bind ( __tmp_7.as_pointer() ) , RvalueRef ::bind ( __tmp_8.as_pointer() ) , )
-                        }),
-                    ))
+                    libcc2rs::is_gt({
+                        temporary!(
+                            __tmp_7 = Rc::new(RefCell::new({
+                                let mut __bytes =
+                                    (Ptr::<i8>::from_string_literal(b"b")).to_c_bytes();
+                                __bytes.push(0);
+                                __bytes
+                            }))
+                        );
+                        temporary!(
+                            __tmp_8 = Rc::new(RefCell::new({
+                                let mut __bytes =
+                                    (Ptr::<i8>::from_string_literal(b"a")).to_c_bytes();
+                                __bytes.push(0);
+                                __bytes
+                            }))
+                        );
+                        std_compare_three_way :: operator_call_1_class_std_basic_string_char__class_std_basic_string_char_ ( LvalueRef::bind(temporary!(__tmp_6 = Rc::new(RefCell::new(<std_compare_three_way >::default() )))) , RvalueRef ::bind ( __tmp_7.as_pointer() ) , RvalueRef ::bind ( __tmp_8.as_pointer() ) , )
+                    })
                 },
             ) {
                 (__tmp_0, mut __tmp_5) => {
-                    __tmp_0.with_mut(|__v: &mut Stream| __v.put((__tmp_5)));
+                    __tmp_0.with_mut(|__v: &mut Stream| __v.put(__tmp_5));
                 }
             };
             {
-                libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(('\n' as i8)));
+                libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put('\n' as i8));
             }
         }
     };

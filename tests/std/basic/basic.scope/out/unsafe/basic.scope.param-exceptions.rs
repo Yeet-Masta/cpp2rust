@@ -15,7 +15,7 @@ pub unsafe fn recover_2(mut fallback: i32) -> i32 {
     match ::libcc2rs::catch::<()>(&["i"], || unsafe {
         (*std::cell::LazyCell::force_mut(&mut *&raw mut body_runs_0)).prefix_inc();
         ::libcc2rs::throw_unsafe(
-            (Box::leak(Box::new(8)) as *mut i32),
+            Box::leak(Box::new(8)) as *mut i32,
             "int",
             [("i", |__p| Box::new(__p))],
         );
@@ -24,9 +24,9 @@ pub unsafe fn recover_2(mut fallback: i32) -> i32 {
         Ok(::libcc2rs::Flow::Next) => {}
         Err(__caught) => {
             if let Some(__thrown) = __caught.get::<*mut i32>("i") {
-                let mut thrown: i32 = (*__thrown);
+                let mut thrown: i32 = *__thrown;
                 (*std::cell::LazyCell::force_mut(&mut *&raw mut handler_runs_1)).prefix_inc();
-                return ((fallback) + (thrown));
+                return (fallback) + (thrown);
             } else {
                 unreachable!()
             }
@@ -36,9 +36,9 @@ pub unsafe fn recover_2(mut fallback: i32) -> i32 {
     panic!("ub: non-void function does not return a value")
 }
 pub unsafe fn test_3() {
-    assert!(((recover_2(30,)) == (38)));
-    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut body_runs_0)) == (1)));
-    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut handler_runs_1)) == (1)));
+    assert!((recover_2(30,)) == (38));
+    assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut body_runs_0)) == (1));
+    assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut handler_runs_1)) == (1));
 }
 pub fn main() {
     unsafe {

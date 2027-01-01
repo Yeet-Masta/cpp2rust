@@ -16,12 +16,12 @@ pub fn main() {
 fn main_0() -> i32 {
     let a: Value<Box<[i8]>> = Rc::new(RefCell::new(i8::array_from_literal(b"/usr/lib/x\0")));
     let b: Value<Box<[i8]>> = Rc::new(RefCell::new(i8::array_from_literal(b"/usr/lib/x\0")));
-    ({
+    {
         show_0(
-            libcc2rs::c_dirname((a.decay())),
-            libcc2rs::c_basename((b.decay())),
+            libcc2rs::c_dirname(a.decay()),
+            libcc2rs::c_basename(b.decay()),
         )
-    });
+    };
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

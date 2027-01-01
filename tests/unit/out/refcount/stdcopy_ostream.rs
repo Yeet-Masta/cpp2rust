@@ -32,10 +32,10 @@ impl std_ostream_iterator_char__char__std_char_traits_char__ {
         let this = this.as_pointer();
         let value = value.const_cast();
         {
-            let mut __tmp_0 = { (value.read()) };
+            let mut __tmp_0 = { value.read() };
             field!(this, stream_)
                 .cloned()
-                .with_mut(|__v: &mut Stream| __v.put((__tmp_0)));
+                .with_mut(|__v: &mut Stream| __v.put(__tmp_0));
         };
         if !((field!(this, delimiter_).cloned()).is_null()) {
             {
@@ -91,10 +91,8 @@ fn main_0() -> i32 {
         {
             temporary!(__tmp_2: Value<RandomAccessIterator<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             temporary!(__tmp_3: Value<RandomAccessIterator<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            ({
-                temporary!(
-                    __tmp_2 = Rc::new(RefCell::new(RandomAccessIterator::Vec((str.decay()))))
-                );
+            {
+                temporary!(__tmp_2 = Rc::new(RefCell::new(RandomAccessIterator::Vec(str.decay()))));
                 temporary!(
                     __tmp_3 = Rc::new(RefCell::new(RandomAccessIterator::Vec(
                         (str.decay()).to_last()
@@ -113,10 +111,10 @@ fn main_0() -> i32 {
                         Rc::try_unwrap(__v).ok().unwrap().into_inner()
                     },
                 )
-            })
+            }
         };
         {
-            (*ofs.borrow_mut()).put((42));
+            (*ofs.borrow_mut()).put(42);
         };
     }
     let mut f: Ptr<CFile> = match CFile::open(
@@ -128,19 +126,17 @@ fn main_0() -> i32 {
     };
     let buf: Value<Box<[i8]>> = Rc::new(RefCell::new(Box::<[_]>::from([0_i8; 32])));
     let mut n: usize = libcc2rs::c_fread(
-        ((buf.decay()).to_any()),
-        (1_usize),
-        (::std::mem::size_of::<[i8; 32]>()),
-        ((f).clone()),
+        (buf.decay()).to_any(),
+        1_usize,
+        ::std::mem::size_of::<[i8; 32]>(),
+        (f).clone(),
     );
-    libcc2rs::c_fclose(((f).clone()));
-    assert!((n == 16_usize));
-    assert!(
-        ({
-            (((*buf.borrow())[(14) as usize] as i32) == (('4' as i8) as i32))
-                && (((*buf.borrow())[(15) as usize] as i32) == (('2' as i8) as i32))
-        })
-    );
+    libcc2rs::c_fclose((f).clone());
+    assert!(n == 16_usize);
+    assert!({
+        (((*buf.borrow())[(14) as usize] as i32) == (('4' as i8) as i32))
+            && (((*buf.borrow())[(15) as usize] as i32) == (('2' as i8) as i32))
+    });
     match (file.decay()).with_c_bytes(|__path| nix::unistd::unlink(__path)) {
         Ok(()) => 0,
         Err(__e) => {

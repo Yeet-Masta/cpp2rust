@@ -8,17 +8,17 @@ use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 pub fn _mm_malloc_0(mut size: usize, mut align: usize) -> AnyPtr {
     let result: Value<AnyPtr> = Rc::new(RefCell::new(AnyPtr::default()));
-    if (align < 8usize) {
+    if align < 8usize {
         align = 8usize;
     }
-    return if (libcc2rs::c_posix_memalign((result.as_pointer()), (align), (size)) != 0) {
+    return if libcc2rs::c_posix_memalign(result.as_pointer(), align, size) != 0 {
         AnyPtr::default()
     } else {
         (*result.borrow()).clone()
     };
 }
 pub fn _mm_free_1(mut p: AnyPtr) {
-    libcc2rs::c_free(((p).clone()));
+    libcc2rs::c_free((p).clone());
 }
 pub fn _mm_loadu_si128_2(
     mut p: Ptr<::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>>,
@@ -31,7 +31,7 @@ pub fn _mm_loadu_si128_2(
             &((p).to_any()),
             (::std::mem::size_of::<::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>>()),
         );
-        ((__tmp_0).clone())
+        (__tmp_0).clone()
     };
     return (*result.borrow()).clone();
 }
@@ -47,7 +47,7 @@ pub fn _mm_storeu_si128_3(
             &((value.as_pointer()).to_any()),
             (::std::mem::size_of::<::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>>()),
         );
-        ((__tmp_1).clone())
+        (__tmp_1).clone()
     };
 }
 pub fn _mm_loadu_ps_4(mut p: Ptr<f32>) -> ::libcc2rs::Vector<[f32; 4], ::libcc2rs::Align16> {
@@ -59,7 +59,7 @@ pub fn _mm_loadu_ps_4(mut p: Ptr<f32>) -> ::libcc2rs::Vector<[f32; 4], ::libcc2r
             &((p).to_any()),
             (::std::mem::size_of::<::libcc2rs::Vector<[f32; 4], ::libcc2rs::Align16>>()),
         );
-        ((__tmp_2).clone())
+        (__tmp_2).clone()
     };
     return (*result.borrow()).clone();
 }
@@ -78,7 +78,7 @@ pub fn _mm256_storeu_pd_6(
             &((value.as_pointer()).to_any()),
             (::std::mem::size_of::<::libcc2rs::Vector<[f64; 4], ::libcc2rs::Align32>>()),
         );
-        ((__tmp_3).clone())
+        (__tmp_3).clone()
     };
 }
 pub fn _mm256_store_ps_7(
@@ -93,7 +93,7 @@ pub fn _mm256_store_ps_7(
             &((value.as_pointer()).to_any()),
             (::std::mem::size_of::<::libcc2rs::Vector<[f32; 8], ::libcc2rs::Align32>>()),
         );
-        ((__tmp_4).clone())
+        (__tmp_4).clone()
     };
 }
 pub fn _mm256_storeu_si256_8(
@@ -108,7 +108,7 @@ pub fn _mm256_storeu_si256_8(
             &((value.as_pointer()).to_any()),
             (::std::mem::size_of::<::libcc2rs::Vector<[i64; 4], ::libcc2rs::Align32>>()),
         );
-        ((__tmp_5).clone())
+        (__tmp_5).clone()
     };
 }
 pub fn _mm256_maskstore_ps_9(
@@ -129,9 +129,9 @@ pub fn _mm256_maskstore_ps_9(
         >((*mask.borrow()).clone())));
     {
         let mut i: i32 = 0;
-        'loop_: while (i < 8) {
+        'loop_: while i < 8 {
             'for_body: {
-                if ((*used.borrow()).lanes[(i) as usize] < 0) {
+                if (*used.borrow()).lanes[(i) as usize] < 0 {
                     elem!(p, i).write({ (*lanes.borrow()).lanes[(i) as usize] });
                 }
             }
@@ -158,7 +158,7 @@ pub fn _mm_i32gather_epi32_10(
         >((*index.borrow()).clone())));
     {
         let mut i: i32 = 0;
-        'loop_: while (i < 4) {
+        'loop_: while i < 4 {
             'for_body: {
                 let value: Value<i32> = Rc::new(RefCell::new(0_i32));
                 {
@@ -171,11 +171,11 @@ pub fn _mm_i32gather_epi32_10(
                             ))
                             .to_any()
                         }),
-                        (::std::mem::size_of::<i32>()),
+                        ::std::mem::size_of::<i32>(),
                     );
-                    ((__tmp_6).clone())
+                    (__tmp_6).clone()
                 };
-                (*result.borrow_mut()).lanes[(i) as usize] = { (*value.borrow()) };
+                (*result.borrow_mut()).lanes[(i) as usize] = { *value.borrow() };
             }
             i.prefix_inc();
         }
@@ -186,26 +186,26 @@ pub fn _mm_i32gather_epi32_10(
     >((*result.borrow()).clone());
 }
 pub fn _mulx_u64_11(mut a: u64, mut b: u64, mut high: Ptr<u64>) -> u64 {
-    let mut product: u128 = (a as u128).wrapping_mul((b as u128));
-    high.write(((product >> 64) as u64));
-    return (product as u64);
+    let mut product: u128 = (a as u128).wrapping_mul(b as u128);
+    high.write((product >> 64) as u64);
+    return product as u64;
 }
 pub fn _addcarry_u32_12(mut carry: u8, mut a: u32, mut b: u32, mut result: Ptr<u32>) -> u8 {
     let mut sum: u64 =
-        ((a as u64).wrapping_add((b as u64))).wrapping_add(((((carry as i32) != 0) as i32) as u64));
-    result.write((sum as u32));
-    return ((sum >> 32) as u8);
+        ((a as u64).wrapping_add(b as u64)).wrapping_add((((carry as i32) != 0) as i32) as u64);
+    result.write(sum as u32);
+    return (sum >> 32) as u8;
 }
 pub fn show_13(mut name: Ptr<i8>, v: ::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>) {
     let v: Value<::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>> = Rc::new(RefCell::new(v));
     let a: Value<Box<[i32]>> = Rc::new(RefCell::new((0..4).map(|_| 0_i32).collect::<Box<[i32]>>()));
-    ({
+    {
         _mm_storeu_si128_3(
             a.decay()
                 .reinterpret_cast::<::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>>(),
             { (*v.borrow()).clone() },
         )
-    });
+    };
     printf!(
         b"%s: %d %d %d %d\n",
         (name).clone(),
@@ -220,7 +220,7 @@ pub fn dot_14(mut a: Ptr<f32>, mut b: Ptr<f32>, mut n: usize) -> f32 {
         ::libcc2rs::Vector::from(::libcc2rs::simd!(_mm_setzero_ps())),
     ));
     let mut i: usize = 0_usize;
-    'loop_: while ((i).wrapping_add(4_usize) <= n) {
+    'loop_: while (i).wrapping_add(4_usize) <= n {
         'for_body: {
             let __rhs = ::libcc2rs::Vector::from(::libcc2rs::simd!(_mm_add_ps(
                 ((*sum.borrow()).clone()).into(),
@@ -255,11 +255,10 @@ pub fn dot_14(mut a: Ptr<f32>, mut b: Ptr<f32>, mut n: usize) -> f32 {
         .into()
     )));
     (*sum.borrow_mut()) = __rhs;
-    let mut result: f32 =
-        (::libcc2rs::simd!(_mm_cvtss_f32(((*sum.borrow()).clone()).into())) as f32);
-    'loop_: while (i < n) {
+    let mut result: f32 = ::libcc2rs::simd!(_mm_cvtss_f32(((*sum.borrow()).clone()).into())) as f32;
+    'loop_: while i < n {
         'for_body: {
-            result += ({ (elem!(a, i).read()) } * { (elem!(b, i).read()) });
+            result += { elem!(a, i).read() } * { elem!(b, i).read() };
         }
         i.prefix_inc();
     }
@@ -269,22 +268,23 @@ pub fn length_15(mut s: Ptr<i8>) -> usize {
     let mut n: usize = 0_usize;
     'loop_: while true {
         'for_body: {
-            let chunk: Value<::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>> = Rc::new(
-                RefCell::new(
-                    ({
-                        _mm_loadu_si128_2 ( ( s . offset ( ( n ) as isize ) ) .reinterpret_cast::<::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>>() , )
-                    }),
-                ),
-            );
-            let mut mask: i32 = (::libcc2rs::simd!(_mm_movemask_epi8(
+            let chunk: Value<::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>> =
+                Rc::new(RefCell::new({
+                    _mm_loadu_si128_2(
+                        (s.offset((n) as isize))
+                            .reinterpret_cast::<::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>>(
+                            ),
+                    )
+                }));
+            let mut mask: i32 = ::libcc2rs::simd!(_mm_movemask_epi8(
                 (::libcc2rs::Vector::from(::libcc2rs::simd!(_mm_cmpeq_epi8(
                     ((*chunk.borrow()).clone()).into(),
                     (::libcc2rs::Vector::from(::libcc2rs::simd!(_mm_setzero_si128()))).into()
                 ))))
                 .into()
-            )) as i32);
-            if (mask != 0) {
-                return (n).wrapping_add((((mask as u32).trailing_zeros() as i32) as usize));
+            )) as i32;
+            if mask != 0 {
+                return (n).wrapping_add(((mask as u32).trailing_zeros() as i32) as usize);
             }
         }
         n = { (n).wrapping_add(16_usize) };
@@ -302,11 +302,11 @@ fn main_0() -> i32 {
         Rc::new(RefCell::new((0..10).map(|_| 0_f32).collect::<Box<[f32]>>()));
     {
         let mut i: i32 = 0;
-        'loop_: while (i < 10) {
+        'loop_: while i < 10 {
             'for_body: {
                 {
-                    (*a.borrow_mut())[(i) as usize] = (i as f32);
-                    (*b.borrow_mut())[(i) as usize] = ((10 - i) as f32)
+                    (*a.borrow_mut())[(i) as usize] = i as f32;
+                    (*b.borrow_mut())[(i) as usize] = (10 - i) as f32
                 };
             }
             i.prefix_inc();
@@ -314,36 +314,36 @@ fn main_0() -> i32 {
     }
     printf!(
         b"%g\n",
-        (({ dot_14(a.decay(), b.decay(), 10_usize,) }) as f64)
+        ({ dot_14(a.decay(), b.decay(), 10_usize,) }) as f64
     );
     let text : Value<Box<[ i8 ]> > = Rc::new(RefCell::new(i8::array_from_literal(b"how long is this text?\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0") )) ;
-    printf!(b"%zu\n", ({ length_15(text.decay(),) }));
+    printf!(b"%zu\n", { length_15(text.decay(),) });
     let v: Value<::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>> = Rc::new(RefCell::new(
         ::libcc2rs::Vector::from(::libcc2rs::simd!(_mm_set_epi32(4, 3, 2, 1))),
     ));
-    ({
+    {
         show_13(Ptr::<i8>::from_string_literal(b"v"), {
             (*v.borrow()).clone()
         })
-    });
-    ({
+    };
+    {
         show_13(Ptr::<i8>::from_string_literal(b"shuffle"), {
             ::libcc2rs::Vector::from(::libcc2rs::simd!(_mm_shuffle_epi32(
                 ((*v.borrow()).clone()).into(),
                 27
             )))
         })
-    });
+    };
     let mut n: i32 = 3;
-    ({
+    {
         show_13(Ptr::<i8>::from_string_literal(b"shift"), {
             ::libcc2rs::Vector::from(::libcc2rs::simd!(_mm_sll_epi32(
                 ((*v.borrow()).clone()).into(),
                 ::libcc2rs::simd!(_mm_cvtsi32_si128((n) as _))
             )))
         })
-    });
-    ({
+    };
+    {
         show_13(
             Ptr::<i8>::from_string_literal(b"shift2"),
             ::libcc2rs::Vector::from(::libcc2rs::simd!(_mm_srai_epi32(
@@ -351,40 +351,40 @@ fn main_0() -> i32 {
                 2
             ))),
         )
-    });
-    ({
+    };
+    {
         show_13(Ptr::<i8>::from_string_literal(b"sum"), {
             ::libcc2rs::Vector::from(::libcc2rs::simd!(_mm_add_epi32(
                 ((*v.borrow()).clone()).into(),
                 (::libcc2rs::Vector::from(::libcc2rs::simd!(_mm_set1_epi32(-1)))).into()
             )))
         })
-    });
-    ({
+    };
+    {
         show_13(Ptr::<i8>::from_string_literal(b"unpack"), {
             ::libcc2rs::Vector::from(::libcc2rs::simd!(_mm_unpacklo_epi16(
                 ((*v.borrow()).clone()).into(),
                 (::libcc2rs::Vector::from(::libcc2rs::simd!(_mm_set1_epi16(1)))).into()
             )))
         })
-    });
-    ({
+    };
+    {
         show_13(Ptr::<i8>::from_string_literal(b"bytes"), {
             ::libcc2rs::Vector::from(::libcc2rs::simd!(_mm_slli_si128(
                 ((*v.borrow()).clone()).into(),
                 4
             )))
         })
-    });
-    ({
+    };
+    {
         show_13(Ptr::<i8>::from_string_literal(b"max"), {
             ::libcc2rs::Vector::from(::libcc2rs::simd!(_mm_max_epi32(
                 ((*v.borrow()).clone()).into(),
                 (::libcc2rs::Vector::from(::libcc2rs::simd!(_mm_set1_epi32(2)))).into()
             )))
         })
-    });
-    ({
+    };
+    {
         show_13(Ptr::<i8>::from_string_literal(b"blend"), {
             ::libcc2rs::Vector::from(::libcc2rs::simd!(_mm_blendv_epi8(
                 ((*v.borrow()).clone()).into(),
@@ -396,11 +396,11 @@ fn main_0() -> i32 {
                 .into()
             )))
         })
-    });
+    };
     printf!(
         b"%d %d\n",
-        { (::libcc2rs::simd!(_mm_extract_epi32(((*v.borrow()).clone()).into(), 2)) as i32) },
-        (::libcc2rs::simd!(_mm_cvtsi128_si32(((*v.borrow()).clone()).into())) as i32)
+        { ::libcc2rs::simd!(_mm_extract_epi32(((*v.borrow()).clone()).into(), 2)) as i32 },
+        ::libcc2rs::simd!(_mm_cvtsi128_si32(((*v.borrow()).clone()).into())) as i32
     );
     let w: Value<::libcc2rs::Vector<[i64; 4], ::libcc2rs::Align32>> = Rc::new(RefCell::new(
         ::libcc2rs::Vector::from(::libcc2rs::simd!(_mm256_setr_epi32(1, 2, 3, 4, 5, 6, 7, 8))),
@@ -418,16 +418,16 @@ fn main_0() -> i32 {
     (*w.borrow_mut()) = __rhs;
     let out: Value<Box<[i32]>> =
         Rc::new(RefCell::new((0..8).map(|_| 0_i32).collect::<Box<[i32]>>()));
-    ({
+    {
         _mm256_storeu_si256_8(
             out.decay()
                 .reinterpret_cast::<::libcc2rs::Vector<[i64; 4], ::libcc2rs::Align32>>(),
             { (*w.borrow()).clone() },
         )
-    });
+    };
     {
         let mut i: i32 = 0;
-        'loop_: while (i < 8) {
+        'loop_: while i < 8 {
             'for_body: {
                 printf!(b"%d ", (*out.borrow())[(i) as usize]);
             }
@@ -456,7 +456,9 @@ fn main_0() -> i32 {
         ))),
     ));
     let r: Value<Box<[f64]>> = Rc::new(RefCell::new((0..4).map(|_| 0_f64).collect::<Box<[f64]>>()));
-    ({ _mm256_storeu_pd_6(r.decay(), { (*d.borrow()).clone() }) });
+    {
+        _mm256_storeu_pd_6(r.decay(), { (*d.borrow()).clone() })
+    };
     printf!(
         b"%g %g %g %g\n",
         (*r.borrow())[(0) as usize],
@@ -468,24 +470,21 @@ fn main_0() -> i32 {
         Rc::new(RefCell::new((0..16).map(|_| 0_i32).collect::<Box<[i32]>>()));
     {
         let mut i: i32 = 0;
-        'loop_: while (i < 16) {
+        'loop_: while i < 16 {
             'for_body: {
-                (*table.borrow_mut())[(i) as usize] = (i * 100);
+                (*table.borrow_mut())[(i) as usize] = i * 100;
             }
             i.prefix_inc();
         }
     }
     ({
-        show_13(
-            Ptr::<i8>::from_string_literal(b"gather"),
-            ({
-                _mm_i32gather_epi32_10(
-                    table.decay(),
-                    ::libcc2rs::Vector::from(::libcc2rs::simd!(_mm_setr_epi32(3, 1, 15, 7))),
-                    4,
-                )
-            }),
-        )
+        show_13(Ptr::<i8>::from_string_literal(b"gather"), {
+            _mm_i32gather_epi32_10(
+                table.decay(),
+                ::libcc2rs::Vector::from(::libcc2rs::simd!(_mm_setr_epi32(3, 1, 15, 7))),
+                4,
+            )
+        })
     });
     let p: Value<::libcc2rs::Vector<[f64; 2], ::libcc2rs::Align16>> = Rc::new(RefCell::new(
         ::libcc2rs::Vector::from(::libcc2rs::simd!(_mm_sqrt_pd(
@@ -497,46 +496,46 @@ fn main_0() -> i32 {
         b"%g %g %d\n",
         { (*p.borrow()).lanes[(0) as usize] },
         {
-            (::libcc2rs::simd!(_mm_cvtsd_f64(
+            ::libcc2rs::simd!(_mm_cvtsd_f64(
                 (::libcc2rs::Vector::from(::libcc2rs::simd!(_mm_unpackhi_pd(
                     ((*p.borrow()).clone()).into(),
                     ((*p.borrow()).clone()).into()
                 ))))
                 .into()
-            )) as f64)
+            )) as f64
         },
-        (::libcc2rs::simd!(_mm_movemask_pd(
+        ::libcc2rs::simd!(_mm_movemask_pd(
             (::libcc2rs::Vector::from(::libcc2rs::simd!(_mm_cmplt_pd(
                 ((*p.borrow()).clone()).into(),
                 (::libcc2rs::Vector::from(::libcc2rs::simd!(_mm_set1_pd((3.5_f64) as _)))).into()
             ))))
             .into()
-        )) as i32)
+        )) as i32
     );
     printf!(
         b"%u %d %llu\n",
-        (::libcc2rs::simd!(_mm_crc32_u8(0, 65)) as u32),
-        ({ _mm_popcnt_u32_5(255_u32,) }),
-        (::libcc2rs::simd!(_pext_u64(61680, 65280)) as u64)
+        ::libcc2rs::simd!(_mm_crc32_u8(0, 65)) as u32,
+        { _mm_popcnt_u32_5(255_u32,) },
+        ::libcc2rs::simd!(_pext_u64(61680, 65280)) as u64
     );
     let high: Value<u64> = Rc::new(RefCell::new(0_u64));
-    let mut low: u64 = ({ _mulx_u64_11((1_u64 << 63), 6_u64, (high.as_pointer())) });
-    printf!(b"%llu %llu\n", (*high.borrow()), low);
+    let mut low: u64 = { _mulx_u64_11(1_u64 << 63, 6_u64, high.as_pointer()) };
+    printf!(b"%llu %llu\n", *high.borrow(), low);
     let sum: Value<u32> = Rc::new(RefCell::new(0_u32));
-    let mut carry: u8 = ({ _addcarry_u32_12(1_u8, 4294967295_u32, 1_u32, (sum.as_pointer())) });
-    printf!(b"%u %d\n", (*sum.borrow()), (carry as i32));
+    let mut carry: u8 = { _addcarry_u32_12(1_u8, 4294967295_u32, 1_u32, sum.as_pointer()) };
+    printf!(b"%u %d\n", *sum.borrow(), carry as i32);
     let key: Value<::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>> = Rc::new(RefCell::new(
         ::libcc2rs::Vector::from(::libcc2rs::simd!(_mm_aesenc_si128(
             ((*v.borrow()).clone()).into(),
             (::libcc2rs::Vector::from(::libcc2rs::simd!(_mm_set1_epi8(7)))).into()
         ))),
     ));
-    ({
+    {
         show_13(Ptr::<i8>::from_string_literal(b"aes"), {
             (*key.borrow()).clone()
         })
-    });
-    ({
+    };
+    {
         show_13(Ptr::<i8>::from_string_literal(b"aligned"), {
             ::libcc2rs::Vector::from(::libcc2rs::simd!(_mm_alignr_epi8(
                 ((*v.borrow()).clone()).into(),
@@ -544,15 +543,15 @@ fn main_0() -> i32 {
                 8
             )))
         })
-    });
+    };
     let mut m: Ptr<f32> = ({ _mm_malloc_0(64_usize, 32_usize) }).reinterpret_cast::<f32>();
-    ({
+    {
         _mm256_store_ps_7(
             (m).clone(),
             ::libcc2rs::Vector::from(::libcc2rs::simd!(_mm256_set1_ps((1.5_f32) as _))),
         )
-    });
-    ({
+    };
+    {
         _mm256_maskstore_ps_9(
             (m).clone(),
             ::libcc2rs::Vector::from(::libcc2rs::simd!(_mm256_setr_epi32(
@@ -560,17 +559,19 @@ fn main_0() -> i32 {
             ))),
             ::libcc2rs::Vector::from(::libcc2rs::simd!(_mm256_setzero_ps())),
         )
-    });
+    };
     printf!(
         b"%g %g %g\n",
-        ((elem!(m, 0).read()) as f64),
-        ((elem!(m, 1).read()) as f64),
-        ((elem!(m, 7).read()) as f64)
+        (elem!(m, 0).read()) as f64,
+        (elem!(m, 1).read()) as f64,
+        (elem!(m, 7).read()) as f64
     );
-    ({ _mm_free_1((m).to_any()) });
+    {
+        _mm_free_1((m).to_any())
+    };
     printf!(
         b"%d\n",
-        (((((::std::arch::is_x86_feature_detected!("sse2")) as bool) as i32) != 0) as i32)
+        ((((::std::arch::is_x86_feature_detected!("sse2")) as bool) as i32) != 0) as i32
     );
     {
         {
@@ -645,9 +646,9 @@ fn main_0() -> i32 {
     }
     printf!(
         b"%g %g %g\n",
-        ((*r0.borrow()).lanes[(1) as usize] as f64),
-        ((*r1.borrow()).lanes[(0) as usize] as f64),
-        ((*r3.borrow()).lanes[(3) as usize] as f64)
+        (*r0.borrow()).lanes[(1) as usize] as f64,
+        (*r1.borrow()).lanes[(0) as usize] as f64,
+        (*r3.borrow()).lanes[(3) as usize] as f64
     );
     return 0;
 }

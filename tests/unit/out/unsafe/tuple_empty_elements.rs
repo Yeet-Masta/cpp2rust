@@ -48,16 +48,16 @@ impl std___cpp2rust_tuple_elements_0__int__E__G_ {
         rest_2: RvalueRef<E>,
         rest_3: RvalueRef<G>,
     ) {
-        let first = (first.as_ptr() as *mut i32);
-        let rest_2 = (rest_2.as_ptr() as *mut E);
-        let rest_3 = (rest_3.as_ptr() as *mut G);
+        let first = first.as_ptr() as *mut i32;
+        let rest_2 = rest_2.as_ptr() as *mut E;
+        let rest_3 = rest_3.as_ptr() as *mut G;
         std___cpp2rust_tuple_elements_1__E__G_::constructor_2_1(
             &raw mut (*this).__base,
             tag,
             RvalueRef::bind(rest_2),
             RvalueRef::bind(rest_3),
         );
-        (&raw mut (*this).element).write((*first));
+        (&raw mut (*this).element).write(*first);
     }
 }
 #[repr(C)]
@@ -77,14 +77,14 @@ impl std___cpp2rust_tuple_elements_1__E__G_ {
         first: RvalueRef<E>,
         rest: RvalueRef<G>,
     ) {
-        let first = (first.as_ptr() as *mut E);
-        let rest = (rest.as_ptr() as *mut G);
+        let first = first.as_ptr() as *mut E;
+        let rest = rest.as_ptr() as *mut G;
         std___cpp2rust_tuple_elements_2__G_::constructor_2_1(
             &raw mut (*this).__base,
             tag,
             RvalueRef::bind(rest),
         );
-        (&raw mut (*this).element).write((*first));
+        (&raw mut (*this).element).write(*first);
     }
 }
 #[repr(C)]
@@ -103,9 +103,9 @@ impl std___cpp2rust_tuple_elements_2__G_ {
         mut _a0: std___cpp2rust_elements_tag,
         first: RvalueRef<G>,
     ) {
-        let first = (first.as_ptr() as *mut G);
+        let first = first.as_ptr() as *mut G;
         (&raw mut (*this).__base).write(<std___cpp2rust_tuple_elements_3_>::default());
-        (&raw mut (*this).element).write((*first));
+        (&raw mut (*this).element).write(*first);
     }
 }
 #[repr(C)]
@@ -143,14 +143,14 @@ impl std___cpp2rust_tuple_elements_0__E__int_ {
         first: RvalueRef<E>,
         rest: RvalueRef<i32>,
     ) {
-        let first = (first.as_ptr() as *mut E);
-        let rest = (rest.as_ptr() as *mut i32);
+        let first = first.as_ptr() as *mut E;
+        let rest = rest.as_ptr() as *mut i32;
         std___cpp2rust_tuple_elements_1__int_::constructor_2_1(
             &raw mut (*this).__base,
             tag,
             RvalueRef::bind(rest),
         );
-        (&raw mut (*this).element).write((*first));
+        (&raw mut (*this).element).write(*first);
     }
 }
 #[repr(C)]
@@ -169,9 +169,9 @@ impl std___cpp2rust_tuple_elements_1__int_ {
         mut _a0: std___cpp2rust_elements_tag,
         first: RvalueRef<i32>,
     ) {
-        let first = (first.as_ptr() as *mut i32);
+        let first = first.as_ptr() as *mut i32;
         (&raw mut (*this).__base).write(<std___cpp2rust_tuple_elements_2_>::default());
-        (&raw mut (*this).element).write((*first));
+        (&raw mut (*this).element).write(*first);
     }
 }
 #[repr(C)]
@@ -213,31 +213,31 @@ pub struct std___cpp2rust_elements_tag {
 pub unsafe fn __cpp2rust_element_0(
     elements: LvalueRef<std___cpp2rust_tuple_elements_0__int__E__G_>,
 ) -> LvalueRef<i32> {
-    let elements = (elements.as_ptr() as *mut std___cpp2rust_tuple_elements_0__int__E__G_);
+    let elements = elements.as_ptr() as *mut std___cpp2rust_tuple_elements_0__int__E__G_;
     return LvalueRef::bind(&mut (*elements).element);
 }
 pub unsafe fn __cpp2rust_element_1(
     elements: LvalueRef<std___cpp2rust_tuple_elements_1__E__G_>,
 ) -> LvalueRef<E> {
-    let elements = (elements.as_ptr() as *mut std___cpp2rust_tuple_elements_1__E__G_);
+    let elements = elements.as_ptr() as *mut std___cpp2rust_tuple_elements_1__E__G_;
     return LvalueRef::bind(&mut (*elements).element);
 }
 pub unsafe fn __cpp2rust_element_2(
     elements: LvalueRef<std___cpp2rust_tuple_elements_2__G_>,
 ) -> LvalueRef<G> {
-    let elements = (elements.as_ptr() as *mut std___cpp2rust_tuple_elements_2__G_);
+    let elements = elements.as_ptr() as *mut std___cpp2rust_tuple_elements_2__G_;
     return LvalueRef::bind(&mut (*elements).element);
 }
 pub unsafe fn __cpp2rust_element_3(
     elements: LvalueRef<std___cpp2rust_tuple_elements_1__int_>,
 ) -> LvalueRef<i32> {
-    let elements = (elements.as_ptr() as *mut std___cpp2rust_tuple_elements_1__int_);
+    let elements = elements.as_ptr() as *mut std___cpp2rust_tuple_elements_1__int_;
     return LvalueRef::bind(&mut (*elements).element);
 }
 pub unsafe fn __cpp2rust_element_4(
     elements: LvalueRef<std___cpp2rust_tuple_elements_0__E__int_>,
 ) -> LvalueRef<E> {
-    let elements = (elements.as_ptr() as *mut std___cpp2rust_tuple_elements_0__E__int_);
+    let elements = elements.as_ptr() as *mut std___cpp2rust_tuple_elements_0__E__int_;
     return LvalueRef::bind(&mut (*elements).element);
 }
 impl std_tuple_int__E__G_ {
@@ -247,9 +247,9 @@ impl std_tuple_int__E__G_ {
         values_1: RvalueRef<E>,
         values_2: RvalueRef<G>,
     ) {
-        let values_0 = (values_0.as_ptr() as *mut i32);
-        let values_1 = (values_1.as_ptr() as *mut E);
-        let values_2 = (values_2.as_ptr() as *mut G);
+        let values_0 = values_0.as_ptr() as *mut i32;
+        let values_1 = values_1.as_ptr() as *mut E;
+        let values_2 = values_2.as_ptr() as *mut G;
         std___cpp2rust_tuple_elements_0__int__E__G_::constructor_2_1(
             &raw mut (*this).__elements,
             <std___cpp2rust_elements_tag>::default(),
@@ -273,8 +273,8 @@ impl std_tuple_E__int_ {
         values_0: RvalueRef<E>,
         values_1: RvalueRef<i32>,
     ) {
-        let values_0 = (values_0.as_ptr() as *mut E);
-        let values_1 = (values_1.as_ptr() as *mut i32);
+        let values_0 = values_0.as_ptr() as *mut E;
+        let values_1 = values_1.as_ptr() as *mut i32;
         std___cpp2rust_tuple_elements_0__E__int_::constructor_2_1(
             &raw mut (*this).__elements,
             <std___cpp2rust_elements_tag>::default(),
@@ -292,40 +292,40 @@ pub struct std_tuple_E__int_ {
     pub __elements: std___cpp2rust_tuple_elements_0__E__int_,
 }
 pub unsafe fn get_5(t: LvalueRef<std_tuple_int__E__G_>) -> LvalueRef<i32> {
-    let t = (t.as_ptr() as *mut std_tuple_int__E__G_);
+    let t = t.as_ptr() as *mut std_tuple_int__E__G_;
     return LvalueRef::bind(
-        ((__cpp2rust_element_0(LvalueRef::bind(&mut (*t).__elements))).as_ptr() as *mut i32),
+        (__cpp2rust_element_0(LvalueRef::bind(&mut (*t).__elements))).as_ptr() as *mut i32,
     );
 }
 pub unsafe fn get_6(t: LvalueRef<std_tuple_E__int_>) -> LvalueRef<i32> {
-    let t = (t.as_ptr() as *mut std_tuple_E__int_);
+    let t = t.as_ptr() as *mut std_tuple_E__int_;
     return LvalueRef::bind(
-        ((__cpp2rust_element_3(LvalueRef::bind(&mut (*t).__elements.__base))).as_ptr() as *mut i32),
+        (__cpp2rust_element_3(LvalueRef::bind(&mut (*t).__elements.__base))).as_ptr() as *mut i32,
     );
 }
 pub unsafe fn get_7(t: RvalueRef<std_tuple_int__E__G_>) -> RvalueRef<i32> {
-    let t = (t.as_ptr() as *mut std_tuple_int__E__G_);
+    let t = t.as_ptr() as *mut std_tuple_int__E__G_;
     return RvalueRef::bind(
-        ((__cpp2rust_element_0(LvalueRef::bind(&mut (*t).__elements))).as_ptr() as *mut i32),
+        (__cpp2rust_element_0(LvalueRef::bind(&mut (*t).__elements))).as_ptr() as *mut i32,
     );
 }
 pub unsafe fn get_8(t: RvalueRef<std_tuple_int__E__G_>) -> RvalueRef<E> {
-    let t = (t.as_ptr() as *mut std_tuple_int__E__G_);
+    let t = t.as_ptr() as *mut std_tuple_int__E__G_;
     return RvalueRef::bind(
-        ((__cpp2rust_element_1(LvalueRef::bind(&mut (*t).__elements.__base))).as_ptr() as *mut E),
+        (__cpp2rust_element_1(LvalueRef::bind(&mut (*t).__elements.__base))).as_ptr() as *mut E,
     );
 }
 pub unsafe fn get_9(t: RvalueRef<std_tuple_int__E__G_>) -> RvalueRef<G> {
-    let t = (t.as_ptr() as *mut std_tuple_int__E__G_);
+    let t = t.as_ptr() as *mut std_tuple_int__E__G_;
     return RvalueRef::bind(
-        ((__cpp2rust_element_2(LvalueRef::bind(&mut (*t).__elements.__base.__base))).as_ptr()
-            as *mut G),
+        (__cpp2rust_element_2(LvalueRef::bind(&mut (*t).__elements.__base.__base))).as_ptr()
+            as *mut G,
     );
 }
 pub unsafe fn get_10(t: LvalueRef<std_tuple_E__int_>) -> LvalueRef<E> {
-    let t = (t.as_ptr() as *mut std_tuple_E__int_);
+    let t = t.as_ptr() as *mut std_tuple_E__int_;
     return LvalueRef::bind(
-        ((__cpp2rust_element_4(LvalueRef::bind(&mut (*t).__elements))).as_ptr() as *mut E),
+        (__cpp2rust_element_4(LvalueRef::bind(&mut (*t).__elements))).as_ptr() as *mut E,
     );
 }
 #[repr(C)]
@@ -338,7 +338,7 @@ pub struct E {
 }
 impl E {
     pub unsafe fn f(this: LvalueRef<Const<Self>>) -> i32 {
-        let this = (this.as_ptr() as *const E);
+        let this = this.as_ptr() as *const E;
         return 5;
     }
 }
@@ -352,7 +352,7 @@ pub struct G {
 }
 impl G {
     pub unsafe fn g(this: LvalueRef<Const<Self>>) -> i32 {
-        let this = (this.as_ptr() as *const G);
+        let this = this.as_ptr() as *const G;
         return 6;
     }
 }
@@ -363,7 +363,7 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    object!(t, (std_tuple_int__E__G_), |t| {
+    object!(t, std_tuple_int__E__G_, |t| {
         temporary!(__tmp_0: i32 = ZeroInitialization::zero_init());
         temporary!(__tmp_1: E = ZeroInitialization::zero_init());
         temporary!(__tmp_2: G = ZeroInitialization::zero_init());
@@ -375,19 +375,19 @@ unsafe fn main_0() -> i32 {
         )
     });
     let mut __decomp_11: std_tuple_int__E__G_ = t;
-    let a: *mut i32 = ((get_7(RvalueRef::bind(&mut __decomp_11))).as_ptr() as *mut i32);
-    let b: *mut E = ((get_8(RvalueRef::bind(&mut __decomp_11))).as_ptr() as *mut E);
-    let c: *mut G = ((get_9(RvalueRef::bind(&mut __decomp_11))).as_ptr() as *mut G);
+    let a: *mut i32 = (get_7(RvalueRef::bind(&mut __decomp_11))).as_ptr() as *mut i32;
+    let b: *mut E = (get_8(RvalueRef::bind(&mut __decomp_11))).as_ptr() as *mut E;
+    let c: *mut G = (get_9(RvalueRef::bind(&mut __decomp_11))).as_ptr() as *mut G;
     (*((get_5(LvalueRef::bind(&mut t))).as_ptr() as *mut i32)).postfix_inc();
     libc::printf(
         c"%d %d %d %d %zu\n".as_ptr() as *const libc::c_char,
-        (*a),
-        (E::f(LvalueRef::bind(&raw const (*b)))),
-        (G::g(LvalueRef::bind(&raw const (*c)))),
-        (*((get_5(LvalueRef::bind(&mut t))).as_ptr() as *mut i32)),
-        (::std::mem::size_of::<std_unique_ptr_int__std_default_delete_int__>()),
+        *a,
+        E::f(LvalueRef::bind(&raw const (*b))),
+        G::g(LvalueRef::bind(&raw const (*c))),
+        *((get_5(LvalueRef::bind(&mut t))).as_ptr() as *mut i32),
+        ::std::mem::size_of::<std_unique_ptr_int__std_default_delete_int__>(),
     );
-    object!(u, (std_tuple_E__int_), |u| {
+    object!(u, std_tuple_E__int_, |u| {
         temporary!(__tmp_3: E = ZeroInitialization::zero_init());
         temporary!(__tmp_4: i32 = ZeroInitialization::zero_init());
         std_tuple_E__int_::constructor_3_1(
@@ -398,10 +398,10 @@ unsafe fn main_0() -> i32 {
     });
     libc::printf(
         c"%d\n".as_ptr() as *const libc::c_char,
-        ((*((get_6(LvalueRef::bind(&mut u))).as_ptr() as *mut i32))
+        (*((get_6(LvalueRef::bind(&mut u))).as_ptr() as *mut i32))
             + (E::f(LvalueRef::bind(
                 &raw const (*((get_10(LvalueRef::bind(&mut u))).as_ptr() as *mut E)),
-            )))),
+            ))),
     );
     return 0;
 }

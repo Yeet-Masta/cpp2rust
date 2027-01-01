@@ -29,6 +29,6 @@ fn main_0() -> i32 {
         ))
         .const_cast()
     };
-    return (({ (a.read()) } == { (b.read()) }) as i32);
+    return ({ a.read() } == { b.read() }) as i32;
 }
 pub fn __cpp2rust_init_globals() {}

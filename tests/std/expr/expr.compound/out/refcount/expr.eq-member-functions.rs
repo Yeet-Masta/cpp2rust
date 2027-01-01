@@ -53,32 +53,29 @@ pub fn test_0() {
         p4_6_data_member_of_repeated_base_RepeatedBase,
         value
     ) as isize);
-    let mut first_pm: DataMemberPointer = (base_pm).convert(
-        ((offset_of_field!(p4_6_data_member_of_repeated_base_FirstPath, __base)) as isize),
-    );
-    let mut second_pm: DataMemberPointer = (base_pm).convert(
-        ((offset_of_field!(p4_6_data_member_of_repeated_base_SecondPath, __base)) as isize),
-    );
-    let mut through_first: DataMemberPointer = (first_pm).convert(
-        ((offset_of_field!(p4_6_data_member_of_repeated_base_JoinsPaths, __base)) as isize),
-    );
+    let mut first_pm: DataMemberPointer = (base_pm)
+        .convert((offset_of_field!(p4_6_data_member_of_repeated_base_FirstPath, __base)) as isize);
+    let mut second_pm: DataMemberPointer = (base_pm)
+        .convert((offset_of_field!(p4_6_data_member_of_repeated_base_SecondPath, __base)) as isize);
+    let mut through_first: DataMemberPointer = (first_pm)
+        .convert((offset_of_field!(p4_6_data_member_of_repeated_base_JoinsPaths, __base)) as isize);
     let mut through_second: DataMemberPointer = (second_pm).convert(
-        ((offset_of_field!(p4_6_data_member_of_repeated_base_JoinsPaths, __base_1)) as isize),
+        (offset_of_field!(p4_6_data_member_of_repeated_base_JoinsPaths, __base_1)) as isize,
     );
     assert!(
-        ((base_pm).convert(
-            ((offset_of_field!(p4_6_data_member_of_repeated_base_FirstPath, __base)) as isize)
-        ) == first_pm)
+        (base_pm).convert(
+            (offset_of_field!(p4_6_data_member_of_repeated_base_FirstPath, __base)) as isize
+        ) == first_pm
     );
-    assert!((through_first != through_second));
-    assert!((!(through_first == through_second)));
+    assert!(through_first != through_second);
+    assert!(!(through_first == through_second));
     let obj: Value<p4_6_data_member_of_repeated_base_JoinsPaths> = Rc::new(RefCell::new(
         <p4_6_data_member_of_repeated_base_JoinsPaths>::default(),
     ));
     (*obj.borrow_mut()).__base.__base.value = 3;
     (*obj.borrow_mut()).__base_1.__base.value = 4;
-    assert!((((obj.as_pointer()).member::<i32>(through_first).read()) == 3));
-    assert!((((obj.as_pointer()).member::<i32>(through_second).read()) == 4));
+    assert!(((obj.as_pointer()).member::<i32>(through_first).read()) == 3);
+    assert!(((obj.as_pointer()).member::<i32>(through_second).read()) == 4);
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -144,7 +141,7 @@ pub fn test_1() {
         |__this: LvalueRef<p4_6_member_function_of_repeated_base_FirstPath>| {
             LvalueRef::bind((__this.as_pointer()).map_non_null(|__p| field_ptr!(__p, __base)))
         },
-        ((offset_of_field!(p4_6_member_function_of_repeated_base_FirstPath, __base)) as isize),
+        (offset_of_field!(p4_6_member_function_of_repeated_base_FirstPath, __base)) as isize,
     );
     let mut second_pmf: MemberFunctionPointer<
         FnPtr<fn(LvalueRef<p4_6_member_function_of_repeated_base_SecondPath>)>,
@@ -152,7 +149,7 @@ pub fn test_1() {
         |__this: LvalueRef<p4_6_member_function_of_repeated_base_SecondPath>| {
             LvalueRef::bind((__this.as_pointer()).map_non_null(|__p| field_ptr!(__p, __base)))
         },
-        ((offset_of_field!(p4_6_member_function_of_repeated_base_SecondPath, __base)) as isize),
+        (offset_of_field!(p4_6_member_function_of_repeated_base_SecondPath, __base)) as isize,
     );
     let mut through_first: MemberFunctionPointer<
         FnPtr<fn(LvalueRef<p4_6_member_function_of_repeated_base_JoinsPaths>)>,
@@ -160,7 +157,7 @@ pub fn test_1() {
         |__this: LvalueRef<p4_6_member_function_of_repeated_base_JoinsPaths>| {
             LvalueRef::bind((__this.as_pointer()).map_non_null(|__p| field_ptr!(__p, __base)))
         },
-        ((offset_of_field!(p4_6_member_function_of_repeated_base_JoinsPaths, __base)) as isize),
+        (offset_of_field!(p4_6_member_function_of_repeated_base_JoinsPaths, __base)) as isize,
     );
     let mut through_second: MemberFunctionPointer<
         FnPtr<fn(LvalueRef<p4_6_member_function_of_repeated_base_JoinsPaths>)>,
@@ -168,29 +165,33 @@ pub fn test_1() {
         |__this: LvalueRef<p4_6_member_function_of_repeated_base_JoinsPaths>| {
             LvalueRef::bind((__this.as_pointer()).map_non_null(|__p| field_ptr!(__p, __base_1)))
         },
-        ((offset_of_field!(p4_6_member_function_of_repeated_base_JoinsPaths, __base_1)) as isize),
+        (offset_of_field!(p4_6_member_function_of_repeated_base_JoinsPaths, __base_1)) as isize,
     );
     assert!(
-        (((base_pmf).clone()).with_object(
+        ((base_pmf).clone()).with_object(
             |__this: LvalueRef<p4_6_member_function_of_repeated_base_FirstPath>| LvalueRef::bind(
                 (__this.as_pointer()).map_non_null(|__p| field_ptr!(__p, __base))
             ),
-            ((offset_of_field!(p4_6_member_function_of_repeated_base_FirstPath, __base)) as isize)
-        ) == first_pmf)
+            (offset_of_field!(p4_6_member_function_of_repeated_base_FirstPath, __base)) as isize
+        ) == first_pmf
     );
-    assert!((through_first != through_second));
-    assert!((!(through_first == through_second)));
+    assert!(through_first != through_second);
+    assert!(!(through_first == through_second));
     let obj: Value<p4_6_member_function_of_repeated_base_JoinsPaths> = Rc::new(RefCell::new(
         <p4_6_member_function_of_repeated_base_JoinsPaths>::default(),
     ));
     (*obj.borrow_mut()).__base.__base.value = 3;
     (*obj.borrow_mut()).__base_1.__base.value = 5;
-    ({ through_first.call(LvalueRef::bind(obj.as_pointer())) });
-    assert!(({ { { (*obj.borrow()).__base }.__base }.value } == 4));
-    assert!(({ { { (*obj.borrow()).__base_1 }.__base }.value } == 5));
-    ({ through_second.call(LvalueRef::bind(obj.as_pointer())) });
-    assert!(({ { { (*obj.borrow()).__base }.__base }.value } == 4));
-    assert!(({ { { (*obj.borrow()).__base_1 }.__base }.value } == 6));
+    {
+        through_first.call(LvalueRef::bind(obj.as_pointer()))
+    };
+    assert!({ { { (*obj.borrow()).__base }.__base }.value } == 4);
+    assert!({ { { (*obj.borrow()).__base_1 }.__base }.value } == 5);
+    {
+        through_second.call(LvalueRef::bind(obj.as_pointer()))
+    };
+    assert!({ { { (*obj.borrow()).__base }.__base }.value } == 4);
+    assert!({ { { (*obj.borrow()).__base_1 }.__base }.value } == 6);
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -228,19 +229,25 @@ pub fn test_2() {
     >::new(
         p4_6_member_functions_HasTwoMemberFunctions::second
     ));
-    assert!((first_pmf == also_first_pmf));
-    assert!((!(first_pmf != also_first_pmf)));
-    assert!((first_pmf != second_pmf));
-    assert!((!(first_pmf == second_pmf)));
+    assert!(first_pmf == also_first_pmf);
+    assert!(!(first_pmf != also_first_pmf));
+    assert!(first_pmf != second_pmf);
+    assert!(!(first_pmf == second_pmf));
 }
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    ({ test_0() });
-    ({ test_1() });
-    ({ test_2() });
+    {
+        test_0()
+    };
+    {
+        test_1()
+    };
+    {
+        test_2()
+    };
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

@@ -35,8 +35,8 @@ unsafe fn main_0() -> i32 {
         (DataMemberPointer::from_offset(::std::mem::offset_of!(AddsValue, value) as isize))
             .convert(-((::std::mem::offset_of!(AddsValue, __base)) as isize));
     let mut obj: LacksValue = LacksValue { own: 1 };
-    return (*(&mut obj as *mut LacksValue)
+    return *(&mut obj as *mut LacksValue)
         .wrapping_byte_offset((pm).offset())
-        .cast::<i32>());
+        .cast::<i32>();
 }
 pub unsafe fn __cpp2rust_init_globals() {}

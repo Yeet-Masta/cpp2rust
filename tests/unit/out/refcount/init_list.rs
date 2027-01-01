@@ -43,7 +43,7 @@ impl Holder {
 }
 pub fn sum_1(p: LvalueRef<Const<Pair>>) -> i32 {
     let p = p.const_cast();
-    return ({ field!(p, a).read() } + { field!(p, b).read() });
+    return { field!(p, a).read() } + { field!(p, b).read() };
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -73,11 +73,11 @@ fn main_0() -> i32 {
     let mut i2: i32 = 0_i32;
     let mut carr1: [i32; 2] = [1, 2];
     let mut carr2: [i32; 3] = [1, 0_i32, 0_i32];
-    let arr: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::<[i32]>::from(([1, 2, 3]))));
-    object!(mut vec_, (CxxVector<i32>), |vec_| CxxVector::construct(
-        (vec_),
+    let arr: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::<[i32]>::from([1, 2, 3])));
+    object!(mut vec_, CxxVector<i32>, |vec_| CxxVector::construct(
+        vec_,
         (((Rc::new(RefCell::new(CxxInitializerList::new(
-            ((Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 3,])))).decay()),
+            (Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 3,])))).decay(),
             3
         ))))
         .as_pointer())
@@ -86,16 +86,16 @@ fn main_0() -> i32 {
     {
         temporary!(__tmp_1: Value<Box<[ i32 ]> > = Rc::new(RefCell::new((0..4).map(|_| ZeroInitialization::zero_init()).collect())));
         temporary!(__tmp_0: Value<CxxInitializerList<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        ({
+        {
             temporary!(
                 __tmp_0 = Rc::new(RefCell::new(CxxInitializerList::new(
-                    (temporary!(__tmp_1 = Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 3, 4,]))))
-                        .decay()),
+                    temporary!(__tmp_1 = Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 3, 4,]))))
+                        .decay(),
                     4
                 )))
             );
             f_0(ParameterObject::bind(__tmp_0.as_pointer()))
-        })
+        }
     };
     let p: Value<Pair> = Rc::new(RefCell::new(Pair { a: 1, b: 2 }));
     object!(h, Holder::constructor_1());
@@ -103,14 +103,14 @@ fn main_0() -> i32 {
         LvalueRef::bind(h.as_pointer()),
         RvalueRef::bind(p.as_pointer()),
     );
-    assert!((({ (*h.borrow()).p.a } == 1) && ({ (*h.borrow()).p.b } == 2)));
-    assert!((({ sum_1(LvalueRef::bind(p.as_pointer()),) }) == 3));
+    assert!(({ (*h.borrow()).p.a } == 1) && ({ (*h.borrow()).p.b } == 2));
+    assert!(({ sum_1(LvalueRef::bind(p.as_pointer()),) }) == 3);
     let mut sevens: [Seven; 4] = [Seven { v: 7 }; 4];
     {
         let mut i: i32 = 0;
-        'loop_: while (i < 4) {
+        'loop_: while i < 4 {
             'for_body: {
-                assert!((sevens[(i) as usize].v == 7));
+                assert!(sevens[(i) as usize].v == 7);
             }
             i.postfix_inc();
         }

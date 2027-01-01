@@ -14,8 +14,8 @@ fn main_0() -> i32 {
     let list: Value<Ptr<libcc2rs::Ifaddrs>> =
         Rc::new(RefCell::new(Ptr::<libcc2rs::Ifaddrs>::null()));
     assert!(
-        ({
-            let mut __tmp_0 = { (list.as_pointer()) };
+        {
+            let mut __tmp_0 = { list.as_pointer() };
             match nix::ifaddrs::getifaddrs() {
                 Ok(__ifas) => {
                     let __list: Vec<nix::ifaddrs::InterfaceAddress> = __ifas.collect();
@@ -33,20 +33,19 @@ fn main_0() -> i32 {
                     -1
                 }
             }
-        } == 0)
+        } == 0
     );
-    assert!(({ (!((*list.borrow()).is_null())) }));
+    assert!({ !((*list.borrow()).is_null()) });
     let mut found_loopback: i32 = 0;
     let mut ifa: Ptr<libcc2rs::Ifaddrs> = Ptr::<libcc2rs::Ifaddrs>::null();
     ifa = (*list.borrow()).clone();
-    'loop_: while (!((ifa).is_null())) {
+    'loop_: while !((ifa).is_null()) {
         'for_body: {
-            assert!((!((field!(ifa, ifa_name).cloned()).is_null())));
-            if ((field!(ifa, ifa_addr).cloned()).is_null()) {
+            assert!(!((field!(ifa, ifa_name).cloned()).is_null()));
+            if (field!(ifa, ifa_addr).cloned()).is_null() {
                 break 'for_body;
             }
-            if ((field!(field!(ifa, ifa_addr).cloned(), sa_family).read() as i32) != libc::AF_INET)
-            {
+            if (field!(field!(ifa, ifa_addr).cloned(), sa_family).read() as i32) != libc::AF_INET {
                 break 'for_body;
             }
             let mut sin: Ptr<libcc2rs::SockaddrIn> = field!(ifa, ifa_addr)
@@ -54,13 +53,12 @@ fn main_0() -> i32 {
                 .reinterpret_cast::<libcc2rs::SockaddrIn>();
             let lo_be: Value<Box<[u8]>> =
                 Rc::new(RefCell::new(Box::<[_]>::from([127_u8, 0_u8, 0_u8, 1_u8])));
-            if (((field_ptr!(sin, sin_addr)).to_any())
-                .memcmp(&((lo_be.decay()).to_any()), (4_usize))
-                == 0)
+            if ((field_ptr!(sin, sin_addr)).to_any()).memcmp(&((lo_be.decay()).to_any()), 4_usize)
+                == 0
             {
                 found_loopback = 1;
-                assert!((field!(ifa, ifa_flags).read() != 0_u32));
-                assert!((!((field!(ifa, ifa_netmask).cloned()).is_null())));
+                assert!(field!(ifa, ifa_flags).read() != 0_u32);
+                assert!(!((field!(ifa, ifa_netmask).cloned()).is_null()));
                 let mut mask: Ptr<libcc2rs::SockaddrIn> = field!(ifa, ifa_netmask)
                     .cloned()
                     .reinterpret_cast::<libcc2rs::SockaddrIn>(
@@ -68,12 +66,12 @@ fn main_0() -> i32 {
                 let mask_be: Value<Box<[u8]>> =
                     Rc::new(RefCell::new(Box::<[_]>::from([255_u8, 0_u8, 0_u8, 0_u8])));
                 assert!(
-                    (((field_ptr!(mask, sin_addr)).to_any())
-                        .memcmp(&((mask_be.decay()).to_any()), (4_usize))
-                        == 0)
+                    ((field_ptr!(mask, sin_addr)).to_any())
+                        .memcmp(&((mask_be.decay()).to_any()), 4_usize)
+                        == 0
                 );
                 assert!(
-                    (match (field!(ifa, ifa_name).cloned())
+                    match (field!(ifa, ifa_name).cloned())
                         .with_c_bytes(nix::net::if_::if_nametoindex)
                     {
                         Ok(__i) => __i,
@@ -81,15 +79,15 @@ fn main_0() -> i32 {
                             libcc2rs::cpp2rust_errno().write(__e as i32);
                             0
                         }
-                    } > 0_u32)
+                    } > 0_u32
                 );
             }
         }
         ifa = field!(ifa, ifa_next).cloned();
     }
-    assert!((found_loopback != 0));
+    assert!(found_loopback != 0);
     {
-        let mut __cur = ({ (*list.borrow()).clone() });
+        let mut __cur = { (*list.borrow()).clone() };
         while !__cur.is_null() {
             let __next = __cur.with(|__i| {
                 __i.ifa_name.delete();
@@ -102,7 +100,7 @@ fn main_0() -> i32 {
         }
     };
     assert!(
-        (match (Ptr::<i8>::from_string_literal(b"cpp2rust_no_such_if"))
+        match (Ptr::<i8>::from_string_literal(b"cpp2rust_no_such_if"))
             .with_c_bytes(nix::net::if_::if_nametoindex)
         {
             Ok(__i) => __i,
@@ -110,7 +108,7 @@ fn main_0() -> i32 {
                 libcc2rs::cpp2rust_errno().write(__e as i32);
                 0
             }
-        } == 0_u32)
+        } == 0_u32
     );
     return 0;
 }

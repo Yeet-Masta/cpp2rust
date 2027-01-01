@@ -14,20 +14,20 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut buf: [libc::c_char; 2] = [(0 as libc::c_char); 2];
+    let mut buf: [libc::c_char; 2] = [0 as libc::c_char; 2];
     let mut p: *mut libc::c_char = buf.as_mut_ptr();
     let mut q: *mut libc::c_char = std::ptr::null_mut();
     q = {
         p = (p).wrapping_add((1 as i32) as usize);
         p
     };
-    assert!(((q) == (buf.as_mut_ptr().offset((1) as isize))));
+    assert!((q) == (buf.as_mut_ptr().offset((1) as isize)));
     q = {
         p = (p).wrapping_sub((1 as i32) as usize);
         p
     };
-    assert!(((p) == (buf.as_mut_ptr())));
-    assert!(((q) == (buf.as_mut_ptr())));
+    assert!((p) == (buf.as_mut_ptr()));
+    assert!((q) == (buf.as_mut_ptr()));
     p = (p).wrapping_add((1 as i32) as usize);
     let mut i: i32 = 0;
     q = match (
@@ -39,28 +39,28 @@ unsafe fn main_0() -> i32 {
             (*__tmp_1).clone()
         }
     };
-    assert!(((i) == (1)));
-    assert!(((p) == (buf.as_mut_ptr())));
-    assert!(((q) == (buf.as_mut_ptr())));
-    let mut out: libc::c_char = (0 as libc::c_char);
+    assert!((i) == (1));
+    assert!((p) == (buf.as_mut_ptr()));
+    assert!((q) == (buf.as_mut_ptr()));
+    let mut out: libc::c_char = 0 as libc::c_char;
     'switch: {
         match {
-            (({
-                out = (('x' as i32) as libc::c_char);
+            ({
+                out = ('x' as i32) as libc::c_char;
                 out
-            }) as i32)
+            }) as i32
         } {
             __v if __v == ('x' as i32) => {
-                assert!((true));
+                assert!(true);
                 break 'switch;
             }
             _ => {
-                assert!((false));
+                assert!(false);
                 break 'switch;
             }
         }
     };
-    assert!(((out as i32) == ('x' as i32)));
+    assert!((out as i32) == ('x' as i32));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

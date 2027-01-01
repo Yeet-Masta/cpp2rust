@@ -13,11 +13,11 @@ pub unsafe fn first_nonnull_0(mut count: i32, __args: Box<[VaArg]>) -> i32 {
     let mut result: i32 = -1_i32;
     {
         let mut i: i32 = 0;
-        'loop_: while ((i) < (count)) {
+        'loop_: while (i) < (count) {
             'for_body: {
                 let mut p: *mut i32 = ap.arg::<*mut i32>();
-                if (!((p).is_null())) {
-                    result = (*p);
+                if !((p).is_null()) {
+                    result = *p;
                     break 'loop_;
                 }
             }
@@ -35,25 +35,25 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     let mut x: i32 = 42;
     assert!(
-        ((first_nonnull_0(
+        (first_nonnull_0(
             2,
             Box::new([
                 (0 as *mut ::libc::c_void).into(),
                 (&mut x as *mut i32).into(),
             ])
-        )) == (42))
+        )) == (42)
     );
     assert!(
-        ((first_nonnull_0(
+        (first_nonnull_0(
             3,
             Box::new([
                 (0 as *mut ::libc::c_void).into(),
                 (0 as *mut ::libc::c_void).into(),
                 (&mut x as *mut i32).into(),
             ])
-        )) == (42))
+        )) == (42)
     );
-    assert!(((first_nonnull_0(1, Box::new([(0 as *mut ::libc::c_void).into(),]))) == (-1_i32)));
+    assert!((first_nonnull_0(1, Box::new([(0 as *mut ::libc::c_void).into(),]))) == (-1_i32));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

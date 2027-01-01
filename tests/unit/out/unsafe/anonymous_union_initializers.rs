@@ -195,17 +195,17 @@ impl S {
         (&raw mut (*this).anon_6).write(anon_6 { i: v });
     }
     pub unsafe fn constructor_2(this: *mut Self, v: ParameterObject<Vec<libc::c_char>>) {
-        let v = (v.as_ptr() as *mut Vec<libc::c_char>);
+        let v = v.as_ptr() as *mut Vec<libc::c_char>;
         (&raw mut (*this).k).write(anon_8_T);
         (&raw mut (*this).anon_6).write(anon_6 {
-            t: ::std::mem::ManuallyDrop::new(std::mem::replace((&mut (*v)), vec![0])),
+            t: ::std::mem::ManuallyDrop::new(std::mem::replace(&mut (*v), vec![0])),
         });
     }
     pub unsafe fn constructor_3(this: *mut Self, o: LvalueRef<Const<S>>) {
-        let o = (o.as_ptr() as *const S);
+        let o = o.as_ptr() as *const S;
         (&raw mut (*this).k).write((*o).k);
         (&raw mut (*this).anon_6).write(<anon_6>::default());
-        if (((*this).k as i32) == (anon_8_T as i32)) {
+        if ((*this).k as i32) == (anon_8_T as i32) {
             {
                 let __p: *mut Vec<libc::c_char> = ((&mut (*(&raw const (*this).anon_6.t)
                     .cast_mut()
@@ -228,8 +228,8 @@ impl S {
 }
 impl Destructible for S {
     unsafe fn destroy(this: LvalueRef<Self>) {
-        let this = (this.as_ptr() as *mut S);
-        if (((*this).k as i32) == (anon_8_T as i32)) {
+        let this = this.as_ptr() as *mut S;
+        if ((*this).k as i32) == (anon_8_T as i32) {
             Destructible::destroy(ReferenceBinding::bind_lvalue(
                 &mut (*(&raw const (*this).anon_6.t)
                     .cast_mut()
@@ -253,10 +253,10 @@ unsafe fn main_0() -> i32 {
         {
             {
                 {
-                    (*libcc2rs::cout_unsafe()).put((a.anon_0.i));
+                    (*libcc2rs::cout_unsafe()).put(a.anon_0.i);
                 };
                 {
-                    (*libcc2rs::cout_unsafe()).put((b.anon_0.d));
+                    (*libcc2rs::cout_unsafe()).put(b.anon_0.d);
                 }
             };
             {
@@ -266,7 +266,7 @@ unsafe fn main_0() -> i32 {
             }
         };
         {
-            (*libcc2rs::cout_unsafe()).put(('\n' as libc::c_char));
+            (*libcc2rs::cout_unsafe()).put('\n' as libc::c_char);
         }
     };
     object!(d, B::constructor_1());
@@ -275,22 +275,22 @@ unsafe fn main_0() -> i32 {
             {
                 {
                     {
-                        (*libcc2rs::cout_unsafe()).put((d.anon_1.anon_2.x));
+                        (*libcc2rs::cout_unsafe()).put(d.anon_1.anon_2.x);
                     };
                     {
-                        (*libcc2rs::cout_unsafe()).put((d.anon_1.anon_2.y));
+                        (*libcc2rs::cout_unsafe()).put(d.anon_1.anon_2.y);
                     }
                 };
                 {
-                    (*libcc2rs::cout_unsafe()).put((d.anon_3.p));
+                    (*libcc2rs::cout_unsafe()).put(d.anon_3.p);
                 }
             };
             {
-                (*libcc2rs::cout_unsafe()).put((d.anon_3.q));
+                (*libcc2rs::cout_unsafe()).put(d.anon_3.q);
             }
         };
         {
-            (*libcc2rs::cout_unsafe()).put(('\n' as libc::c_char));
+            (*libcc2rs::cout_unsafe()).put('\n' as libc::c_char);
         }
     };
     object!(e, B::constructor_2(7_i64));
@@ -298,18 +298,18 @@ unsafe fn main_0() -> i32 {
         {
             {
                 {
-                    (*libcc2rs::cout_unsafe()).put((e.anon_1.both));
+                    (*libcc2rs::cout_unsafe()).put(e.anon_1.both);
                 };
                 {
-                    (*libcc2rs::cout_unsafe()).put((e.anon_3.p));
+                    (*libcc2rs::cout_unsafe()).put(e.anon_3.p);
                 }
             };
             {
-                (*libcc2rs::cout_unsafe()).put((e.anon_3.q));
+                (*libcc2rs::cout_unsafe()).put(e.anon_3.q);
             }
         };
         {
-            (*libcc2rs::cout_unsafe()).put(('\n' as libc::c_char));
+            (*libcc2rs::cout_unsafe()).put('\n' as libc::c_char);
         }
     };
     let mut f: C = C {
@@ -322,28 +322,28 @@ unsafe fn main_0() -> i32 {
         {
             {
                 {
-                    (*libcc2rs::cout_unsafe()).put((f.anon_4.a));
+                    (*libcc2rs::cout_unsafe()).put(f.anon_4.a);
                 };
                 {
-                    (*libcc2rs::cout_unsafe()).put((g.anon_5.a));
+                    (*libcc2rs::cout_unsafe()).put(g.anon_5.a);
                 }
             };
             {
-                (*libcc2rs::cout_unsafe()).put((h.anon_5.f));
+                (*libcc2rs::cout_unsafe()).put(h.anon_5.f);
             }
         };
         {
-            (*libcc2rs::cout_unsafe()).put(('\n' as libc::c_char));
+            (*libcc2rs::cout_unsafe()).put('\n' as libc::c_char);
         }
     };
     object!(s, S::constructor_1(4));
-    object!(t, (S), |t| {
+    object!(t, S, |t| {
         temporary!(__tmp_0: Vec<libc::c_char> = ZeroInitialization::zero_init());
         S::constructor_2(
             t,
             ParameterObject::bind(temporary!(
                 __tmp_0 = std::slice::from_raw_parts(
-                    (c"text".as_ptr()),
+                    c"text".as_ptr(),
                     (0..)
                         .take_while(|&i| *(c"text".as_ptr()).add(i) != 0)
                         .count()
@@ -358,26 +358,26 @@ unsafe fn main_0() -> i32 {
         {
             {
                 {
-                    (*libcc2rs::cout_unsafe()).put((s.anon_6.i));
+                    (*libcc2rs::cout_unsafe()).put(s.anon_6.i);
                 };
                 {
                     (*libcc2rs::cout_unsafe()).put_str(&string_bytes(
-                        (&(*(&raw const t.anon_6.t)
+                        &(*(&raw const t.anon_6.t)
                             .cast_mut()
-                            .cast::<Vec<libc::c_char>>())),
+                            .cast::<Vec<libc::c_char>>()),
                     ));
                 }
             };
             {
                 (*libcc2rs::cout_unsafe()).put_str(&string_bytes(
-                    (&(*(&raw const u.anon_6.t)
+                    &(*(&raw const u.anon_6.t)
                         .cast_mut()
-                        .cast::<Vec<libc::c_char>>())),
+                        .cast::<Vec<libc::c_char>>()),
                 ));
             }
         };
         {
-            (*libcc2rs::cout_unsafe()).put(('\n' as libc::c_char));
+            (*libcc2rs::cout_unsafe()).put('\n' as libc::c_char);
         }
     };
     0

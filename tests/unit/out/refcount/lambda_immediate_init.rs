@@ -43,26 +43,24 @@ impl Default for S {
     }
 }
 thread_local!(
-    pub static g_1: Value<i32> = Rc::new(RefCell::new(
-        ({
-            FnPtr::<fn() -> i32>::new(|| -> i32 {
+    pub static g_1: Value<i32> = Rc::new(RefCell::new({
+        FnPtr::<fn() -> i32>::new(|| -> i32 {
+            {
+                let mut s: i32 = 0;
                 {
-                    let mut s: i32 = 0;
-                    {
-                        let mut i: i32 = 1;
-                        'loop_: while (i <= 4) {
-                            'for_body: {
-                                s += i;
-                            }
-                            i.postfix_inc();
+                    let mut i: i32 = 1;
+                    'loop_: while i <= 4 {
+                        'for_body: {
+                            s += i;
                         }
+                        i.postfix_inc();
                     }
-                    return s;
                 }
-            })
-            .call()
-        }),
-    ));
+                return s;
+            }
+        })
+        .call()
+    }));
 );
 pub fn main() {
     __cpp2rust_init_globals();
@@ -70,38 +68,36 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     assert!(
-        (({
-            pick_0(
-                ({
-                    FnPtr::<fn() -> i32>::new(|| -> i32 {
-                        {
-                            return 237;
-                        }
-                    })
-                    .call()
-                }),
-            )
-        }) == 237)
+        ({
+            pick_0({
+                FnPtr::<fn() -> i32>::new(|| -> i32 {
+                    {
+                        return 237;
+                    }
+                })
+                .call()
+            })
+        }) == 237
     );
-    assert!((({ pick_0(1,) }) == 1));
+    assert!(({ pick_0(1,) }) == 1);
     let mut s: S = <S>::default();
-    assert!((s.k == 4));
-    assert!((g_1.with(|rc| *rc.borrow()) == 10));
+    assert!(s.k == 4);
+    assert!(g_1.with(|rc| *rc.borrow()) == 10);
     let a: Value<i32> = Rc::new(RefCell::new(2));
-    let mut c: i32 = ({
+    let mut c: i32 = {
         lambda!(
             {
                 let a: Ptr<i32> = a.as_pointer();
             },
             || -> i32 {
                 a.with_mut(|__v| __v.postfix_inc());
-                return ((a.read()) * 10);
+                return (a.read()) * 10;
             }
         )
         .call()
-    });
-    assert!((c == 30));
-    assert!(({ ((*a.borrow()) == 3) }));
+    };
+    assert!(c == 30);
+    assert!({ (*a.borrow()) == 3 });
     return 0;
 }
 pub fn __cpp2rust_init_globals() {

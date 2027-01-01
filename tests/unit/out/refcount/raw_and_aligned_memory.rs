@@ -48,8 +48,8 @@ libcc2rs::shared_static!(
 fn __init_dy_1() {
     Dy::constructor_1(
         dy_1.with(Value::clone).as_pointer(),
-        (dy_1.with(|v| v.as_pointer())),
-        ({ get_0() }),
+        dy_1.with(|v| v.as_pointer()),
+        { get_0() },
     );
 }
 #[derive(TypeTraits)]
@@ -90,19 +90,18 @@ libcc2rs::shared_static!(
 );
 fn __init_ag_3() {
     {
-        (field_ptr!((ag_3.with(Value::clone).as_pointer()), s)).write({
-            let mut __tmp2 = ({
+        (field_ptr!(ag_3.with(Value::clone).as_pointer(), s)).write({
+            let mut __tmp2 = {
                 let mut __bytes = (Ptr::<i8>::from_string_literal(b"x")).to_c_bytes();
                 __bytes.push(0);
                 __bytes
-            });
+            };
             __tmp2.pop();
             (Ptr::<i8>::from_string_literal(b"y")).with_c_str(|__s| __tmp2.extend_from_slice(__s));
             __tmp2.push(0);
             __tmp2
         });
-        (field_ptr!((ag_3.with(Value::clone).as_pointer()), a))
-            .write((ag_3.with(|v| v.as_pointer())));
+        (field_ptr!(ag_3.with(Value::clone).as_pointer(), a)).write(ag_3.with(|v| v.as_pointer()));
     };
 }
 #[derive(TypeTraits)]
@@ -142,9 +141,8 @@ libcc2rs::shared_static!(
 );
 fn __init_si_4() {
     {
-        (field_ptr!((si_4.with(Value::clone).as_pointer()), me))
-            .write((si_4.with(|v| v.as_pointer())));
-        (field_ptr!((si_4.with(Value::clone).as_pointer()), k)).write(4);
+        (field_ptr!(si_4.with(Value::clone).as_pointer(), me)).write(si_4.with(|v| v.as_pointer()));
+        (field_ptr!(si_4.with(Value::clone).as_pointer(), k)).write(4);
     };
 }
 libcc2rs::shared_static!(
@@ -231,10 +229,10 @@ pub fn acc_8(a: LvalueRef<i32>, b: LvalueRef<i32>) {
     a.write(1);
     b.write(2);
     {
-        let __rhs = (b.read());
+        let __rhs = b.read();
         a.with_mut(|__v| *__v = *__v + __rhs)
     };
-    printf!(b"%d %d\n", (a.read()), (b.read()));
+    printf!(b"%d %d\n", a.read(), b.read());
 }
 pub fn app_9(a: LvalueRef<Vec<i8>>, b: LvalueRef<Const<Vec<i8>>>) {
     let a = a.as_pointer();
@@ -263,15 +261,15 @@ impl P {
     pub fn add(this: LvalueRef<Self>, x: LvalueRef<Const<i32>>) {
         let this = this.as_pointer();
         let x = x.const_cast();
-        CxxVector::push_back((field_ptr!(this, v)).bind_lvalue(), (x.read()));
-        CxxVector::push_back((field_ptr!(this, v)).bind_lvalue(), (x.read()));
+        CxxVector::push_back((field_ptr!(this, v)).bind_lvalue(), x.read());
+        CxxVector::push_back((field_ptr!(this, v)).bind_lvalue(), x.read());
     }
     pub fn constructor_3(this: Ptr<Self>, _a0: RvalueRef<P>) {
         let _a0 = _a0.as_pointer();
-        CxxVector::construct((field_ptr!(this, v)), ((field_ptr!(_a0, v)).bind_rvalue(),));
+        CxxVector::construct(field_ptr!(this, v), ((field_ptr!(_a0, v)).bind_rvalue(),));
     }
     pub fn constructor_1(this: Ptr<Self>) {
-        CxxVector::construct((field_ptr!(this, v)), ());
+        CxxVector::construct(field_ptr!(this, v), ());
     }
 }
 pub fn pick_10(a: LvalueRef<i32>, b: LvalueRef<i32>, mut c: bool) -> LvalueRef<i32> {
@@ -287,17 +285,17 @@ fn main_0() -> i32 {
     printf!(
         b"%d %s\n",
         field!({ (*dy_1.with(Value::clone).borrow()).p.clone() }, k).read(),
-        (field_ref!({ (*ag_3.with(Value::clone).borrow()).a.clone() }, s).decay())
+        field_ref!({ (*ag_3.with(Value::clone).borrow()).a.clone() }, s).decay()
     );
     let mut p: Ptr<Al> = Ptr::alloc(<Al>::default());
     printf!(
         b"%d %d\n",
         field!(p, v).read(),
-        (((p.to_int()).wrapping_rem(32_usize)) as i32)
+        ((p.to_int()).wrapping_rem(32_usize)) as i32
     );
     p.delete();
     let mut q: Ptr<i32> = Ptr::alloc(3);
-    printf!(b"%d\n", (q.read()));
+    printf!(b"%d\n", q.read());
     q.delete();
     printf!(
         b"%d %d %d\n",
@@ -327,28 +325,28 @@ fn main_0() -> i32 {
     );
     printf!(
         b"%s\n",
-        (field_ref!({ (*kid_7.with(Value::clone).borrow()).up.clone() }, n).decay())
+        field_ref!({ (*kid_7.with(Value::clone).borrow()).up.clone() }, n).decay()
     );
     let z: Value<i32> = Rc::new(RefCell::new(0_i32));
-    ({
+    {
         acc_8(
             LvalueRef::bind(z.as_pointer()),
             LvalueRef::bind(z.as_pointer()),
         )
-    });
+    };
     let s: Value<Vec<i8>> = Rc::new(RefCell::new({
         let mut __bytes = (Ptr::<i8>::from_string_literal(b"ab")).to_c_bytes();
         __bytes.push(0);
         __bytes
     }));
     let _dtor_s = DestroyGuard::new(&s);
-    ({
+    {
         app_9(
             LvalueRef::bind(s.as_pointer()),
             LvalueRef::bind(s.as_pointer()),
         )
-    });
-    printf!(b"%s\n", (s.decay()));
+    };
+    printf!(b"%s\n", s.decay());
     object!(pp, P::constructor_1());
     {
         temporary!(__tmp_3: Value<Box<[ i32 ]> > = Rc::new(RefCell::new((0..1).map(|_| ZeroInitialization::zero_init()).collect())));
@@ -358,8 +356,7 @@ fn main_0() -> i32 {
                 (field_ptr!(pp.as_pointer(), v)).bind_lvalue(),
                 (temporary!(
                     __tmp_2 = Rc::new(RefCell::new(CxxInitializerList::new(
-                        (temporary!(__tmp_3 = Rc::new(RefCell::new(Box::<[_]>::from([5,]))))
-                            .decay()),
+                        temporary!(__tmp_3 = Rc::new(RefCell::new(Box::<[_]>::from([5,])))).decay(),
                         1
                     )))
                 ))
@@ -367,17 +364,17 @@ fn main_0() -> i32 {
             );
         }
     };
-    CxxVector::reserve((field_ptr!(pp.as_pointer(), v)).bind_lvalue(), (9_usize));
-    ({
+    CxxVector::reserve((field_ptr!(pp.as_pointer(), v)).bind_lvalue(), 9_usize);
+    {
         P::add(
             LvalueRef::bind(pp.as_pointer()),
-            LvalueRef::bind(({ ((*pp.borrow()).v).element((0_usize)) })),
+            LvalueRef::bind({ ((*pp.borrow()).v).element(0_usize) }),
         )
-    });
+    };
     printf!(
         b"%zu %d\n",
         { ((*pp.borrow()).v).size() },
-        (({ ((*pp.borrow()).v).element((2_usize)) }).read())
+        ({ ((*pp.borrow()).v).element(2_usize) }).read()
     );
     let a: Value<i32> = Rc::new(RefCell::new(1));
     let b: Value<i32> = Rc::new(RefCell::new(2));
@@ -410,18 +407,18 @@ fn main_0() -> i32 {
         .as_pointer())
         .bind_lvalue(),
     );
-    printf!(b"%d %d\n", (*a.borrow()), (*b.borrow()));
+    printf!(b"%d %d\n", *a.borrow(), *b.borrow());
     let mut raw_: AnyPtr =
-        libcc2rs::c_malloc(((3_usize).wrapping_mul((::std::mem::size_of::<[i32; 2]>() as usize))));
+        libcc2rs::c_malloc((3_usize).wrapping_mul(::std::mem::size_of::<[i32; 2]>() as usize));
     let mut m: Ptr<Box<[i32]>> = raw_.reinterpret_cast::<i32>().to_array(2);
     elem!(m.offset((1) as isize).decay(), 1).write(6);
     elem!(m.offset((2) as isize).decay(), 0).write(5);
     printf!(
         b"%d %d\n",
-        (elem!(m.offset((1) as isize).decay(), 1).read()),
-        ((m.offset((1) as isize).decay().offset((2) as isize)).read())
+        elem!(m.offset((1) as isize).decay(), 1).read(),
+        (m.offset((1) as isize).decay().offset((2) as isize)).read()
     );
-    libcc2rs::c_free(((raw_).clone()));
+    libcc2rs::c_free((raw_).clone());
     let buf: Value<Box<[i8]>> = Rc::new(RefCell::new((0..64).map(|_| 0_i8).collect::<Box<[i8]>>()));
     let mut sp: Ptr<Vec<i8>> = {
         let __p = ((buf.decay()).to_any()).reinterpret_cast::<Vec<i8>>();
@@ -432,12 +429,14 @@ fn main_0() -> i32 {
         });
         __p
     };
-    printf!(b"%s\n", (sp.decay()));
-    ({ destroy_at_11((sp).clone()) });
+    printf!(b"%s\n", sp.decay());
+    {
+        destroy_at_11((sp).clone())
+    };
     let mm: Value<[u128; 2]> = Rc::new(RefCell::new([0; 2]));
     printf!(b"%zu\n", 16usize);
     let _ = ls_12.with(|_| ());
-    printf!(b"%s\n", (ls_12.with(Ptr::clone).decay()));
+    printf!(b"%s\n", ls_12.with(Ptr::clone).decay());
     return 0;
 }
 libcc2rs::shared_static!(
@@ -462,7 +461,9 @@ pub fn destroy_object_13(mut location: Ptr<Vec<i8>>) {
     }
 }
 pub fn destroy_at_11(mut location: Ptr<Vec<i8>>) {
-    ({ destroy_object_13((location).clone()) });
+    {
+        destroy_object_13((location).clone())
+    };
 }
 pub fn __cpp2rust_init_globals() {
     __init_si_4();

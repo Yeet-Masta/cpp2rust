@@ -37,7 +37,7 @@ pub struct Spin {
 }
 impl Spin {
     pub unsafe fn lock(this: LvalueRef<Self>) {
-        let this = (this.as_ptr() as *mut Spin);
+        let this = this.as_ptr() as *mut Spin;
         let mut one: i32 = 1;
         let mut __do_while = true;
         'loop_: while __do_while || (one != 0) {
@@ -54,7 +54,7 @@ impl Spin {
         }
     }
     pub unsafe fn unlock(this: LvalueRef<Self>) {
-        let this = (this.as_ptr() as *mut Spin);
+        let this = this.as_ptr() as *mut Spin;
         {
             let __out0 = &raw const *(&mut (*this).v);
             ::core::arch::asm!("movl $0, ({__out0:r})", __out0 = in(reg) __out0, options(att_syntax));
@@ -105,7 +105,7 @@ pub unsafe fn addc_3(mut r: *mut u64, mut a: *const u64, mut b: *const u64, mut 
     let mut c: u64 = 0_u64;
     {
         let mut i: i64 = 0_i64;
-        'loop_: while ((i) < (n)) {
+        'loop_: while (i) < (n) {
             'for_body: {
                 {
                     let __place0 = &raw mut *(&mut c);
@@ -125,7 +125,7 @@ pub unsafe fn addc_3(mut r: *mut u64, mut a: *const u64, mut b: *const u64, mut 
     return c;
 }
 pub unsafe fn withbx_4(mut a: i32, mut p: *mut i32, z: LvalueRef<bool>) -> i32 {
-    let z = (z.as_ptr() as *mut bool);
+    let z = z.as_ptr() as *mut bool;
     let mut r: i32 = 0_i32;
     {
         let __place0 = &raw mut *(&mut r);
@@ -190,60 +190,60 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     libc::printf(
         c"%x %lx\n".as_ptr() as *const libc::c_char,
-        (bswap_0(287454020_u32)),
-        (bswap_1(1234605616436508552_u64)),
+        bswap_0(287454020_u32),
+        bswap_1(1234605616436508552_u64),
     );
     let mut s: Spin = <Spin>::default();
     Spin::lock(LvalueRef::bind(&raw mut s));
     libc::printf(
         c"%d ".as_ptr() as *const libc::c_char,
-        (::libcc2rs::volatile_load_unsafe(&mut s.v)),
+        ::libcc2rs::volatile_load_unsafe(&mut s.v),
     );
     Spin::unlock(LvalueRef::bind(&raw mut s));
     libc::printf(
         c"%d\n".as_ptr() as *const libc::c_char,
-        (::libcc2rs::volatile_load_unsafe(&mut s.v)),
+        ::libcc2rs::volatile_load_unsafe(&mut s.v),
     );
     libc::printf(
         c"%d\n".as_ptr() as *const libc::c_char,
-        (((cpuid_2(0_u32).ebx) != (0_u32)) as i32),
+        ((cpuid_2(0_u32).ebx) != (0_u32)) as i32,
     );
     let mut a: [u64; 2] = [!0_u64, 1_u64];
     let mut b: [u64; 2] = [1_u64, 2_u64];
     let mut r: [u64; 2] = [0_u64; 2];
     libc::printf(
         c"%lu ".as_ptr() as *const libc::c_char,
-        (addc_3(
+        addc_3(
             r.as_mut_ptr(),
             (a.as_mut_ptr()).cast_const(),
             (b.as_mut_ptr()).cast_const(),
             2_i64,
-        )),
+        ),
     );
     libc::printf(
         c"%lu %lu\n".as_ptr() as *const libc::c_char,
-        (r[(0) as usize]),
-        (r[(1) as usize]),
+        r[(0) as usize],
+        r[(1) as usize],
     );
     let mut q: i32 = -15_i32;
     let mut z: bool = false;
-    let mut w: i32 = withbx_4(5, (&mut q as *mut i32), LvalueRef::bind(&mut z));
+    let mut w: i32 = withbx_4(5, &mut q as *mut i32, LvalueRef::bind(&mut z));
     libc::printf(
         c"%d %d %d\n".as_ptr() as *const libc::c_char,
-        (w),
-        (z as i32),
-        (clob_5(8)),
+        w,
+        z as i32,
+        clob_5(8),
     );
     libc::printf(
         c"%d%d\n".as_ptr() as *const libc::c_char,
-        (parity_6(3_u8) as i32),
-        (parity_6(1_u8) as i32),
+        parity_6(3_u8) as i32,
+        parity_6(1_u8) as i32,
     );
     let mut i: i32 = 5;
     libc::printf(
         c"%ld %ld\n".as_ptr() as *const libc::c_char,
-        (sum3_7(1_i64, (&mut i as *mut i32).cast_const(), 3.7_f64)),
-        (over_8(9)),
+        sum3_7(1_i64, (&mut i as *mut i32).cast_const(), 3.7_f64),
+        over_8(9),
     );
     let mut f: f32 = 1.5_f32;
     let mut g: f32 = 2_f32;
@@ -255,7 +255,7 @@ unsafe fn main_0() -> i32 {
         ::core::arch::asm!("mulss {__in1}, {__out0}", __out0 = inlateout(xmm_reg) __out0_value => __out0, __in1 = in(xmm_reg) __in1_value, options(att_syntax));
         *__place0 = __out0;
     };
-    libc::printf(c"%g\n".as_ptr() as *const libc::c_char, (f as f64));
+    libc::printf(c"%g\n".as_ptr() as *const libc::c_char, f as f64);
     let mut e: E_9 = E_9_B;
     let mut ei: i32 = 0_i32;
     {
@@ -265,7 +265,7 @@ unsafe fn main_0() -> i32 {
         ::core::arch::asm!("movl {__in1:e}, {__out0:e}", __out0 = lateout(reg) __out0, __in1 = in(reg) __in1_value, options(att_syntax));
         *__place0 = __out0 as i32;
     };
-    libc::printf(c"%d {%d}\n".as_ptr() as *const libc::c_char, (ei), (0));
+    libc::printf(c"%d {%d}\n".as_ptr() as *const libc::c_char, ei, 0);
     return 0;
 }
 pub type E_9 = u32;

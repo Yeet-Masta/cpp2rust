@@ -16,13 +16,13 @@ pub fn next_0(mut pp: Ptr<Ptr<i32>>, calls: LvalueRef<i32>) -> Ptr<Ptr<i32>> {
 pub fn test_1() {
     let a: Value<i32> = Rc::new(RefCell::new(1));
     let mut b: i32 = 42;
-    let r: Ptr<i32> = (match ({ b }, a.as_pointer()) {
+    let r: Ptr<i32> = match ({ b }, a.as_pointer()) {
         (__tmp_1, __tmp_0) => {
             __tmp_0.write(__tmp_1);
             __tmp_0
         }
-    });
-    assert!(({ (r).clone() } == { (a.as_pointer()) }));
+    };
+    assert!({ (r).clone() } == { a.as_pointer() });
     (match ({ b }, a.as_pointer()) {
         (__tmp_3, __tmp_2) => {
             __tmp_2.write(__tmp_3);
@@ -30,8 +30,8 @@ pub fn test_1() {
         }
     })
     .write(5);
-    assert!(({ ((*a.borrow()) == 5) }));
-    assert!((b == 42));
+    assert!({ (*a.borrow()) == 5 });
+    assert!(b == 42);
     {
         (match ({ 2 }, a.as_pointer()) {
             (__tmp_5, __tmp_4) => {
@@ -41,7 +41,7 @@ pub fn test_1() {
         })
         .with_mut(|__v| *__v = *__v * 3)
     };
-    assert!(({ ((*a.borrow()) == 21) }));
+    assert!({ (*a.borrow()) == 21 });
     let c: Value<i32> = Rc::new(RefCell::new(0));
     (match ({ b }, c.as_pointer()) {
         (__tmp_7, __tmp_6) => {
@@ -50,7 +50,7 @@ pub fn test_1() {
         }
     })
     .write(3);
-    assert!(({ ((*c.borrow()) == 3) }));
+    assert!({ (*c.borrow()) == 3 });
     {
         (match ({ 1 }, c.as_pointer()) {
             (__tmp_9, __tmp_8) => {
@@ -60,7 +60,7 @@ pub fn test_1() {
         })
         .with_mut(|__v| *__v = *__v + 10)
     };
-    assert!(({ ((*c.borrow()) == 12) }));
+    assert!({ (*c.borrow()) == 12 });
     let arr: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 3])));
     let mut i: i32 = 0;
     (match ({ 9 }, arr.decay().offset(i.postfix_inc())) {
@@ -70,45 +70,47 @@ pub fn test_1() {
         }
     })
     .write(7);
-    assert!((i == 1));
-    assert!(({ ((*arr.borrow())[(0) as usize] == 7) }));
-    assert!(({ ((*arr.borrow())[(1) as usize] == 2) }));
+    assert!(i == 1);
+    assert!({ (*arr.borrow())[(0) as usize] == 7 });
+    assert!({ (*arr.borrow())[(1) as usize] == 2 });
     let p: Value<Ptr<i32>> = Rc::new(RefCell::new(arr.decay()));
     {
         match ({ 1 }, {
-            (match ({ 1 }, p.as_pointer()) {
+            match ({ 1 }, p.as_pointer()) {
                 (__tmp_14, __tmp_13) => {
-                    __tmp_13.with_mut(|__v| *__v = (*__v).offset((__tmp_14 as isize)));
+                    __tmp_13.with_mut(|__v| *__v = (*__v).offset(__tmp_14 as isize));
                     __tmp_13
                 }
-            })
+            }
         }) {
             (__tmp_12, __tmp_15) => __tmp_15.with_mut(|__tmp_15| {
-                (*__tmp_15) = (*__tmp_15).offset((__tmp_12 as isize));
+                (*__tmp_15) = (*__tmp_15).offset(__tmp_12 as isize);
             }),
         }
     };
-    assert!(({ ({ (*p.borrow()).clone() } == { arr.decay().offset((2) as isize) }) }));
+    assert!({ ({ (*p.borrow()).clone() } == { arr.decay().offset((2) as isize) }) });
     let q: Value<Ptr<i32>> = Rc::new(RefCell::new(arr.decay()));
     let calls: Value<i32> = Rc::new(RefCell::new(0));
     {
         match ({ 1 }, {
-            ({ next_0((q.as_pointer()), LvalueRef::bind(calls.as_pointer())) })
+            { next_0(q.as_pointer(), LvalueRef::bind(calls.as_pointer())) }
         }) {
             (__tmp_16, __tmp_17) => __tmp_17.with_mut(|__tmp_17| {
-                (*__tmp_17) = (*__tmp_17).offset((__tmp_16 as isize));
+                (*__tmp_17) = (*__tmp_17).offset(__tmp_16 as isize);
             }),
         }
     };
-    assert!(({ ((*calls.borrow()) == 1) }));
-    assert!(({ ({ (*q.borrow()).clone() } == { arr.decay().offset((1) as isize) }) }));
+    assert!({ (*calls.borrow()) == 1 });
+    assert!({ ({ (*q.borrow()).clone() } == { arr.decay().offset((1) as isize) }) });
 }
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    ({ test_1() });
+    {
+        test_1()
+    };
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

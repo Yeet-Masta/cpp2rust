@@ -14,8 +14,8 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    object!(v, (CxxVector<CxxVector<i32>>), |v| Constructor::construct(
-        (v),
+    object!(v, CxxVector<CxxVector<i32>>, |v| Constructor::construct(
+        v,
         ()
     ));
     {
@@ -24,7 +24,7 @@ unsafe fn main_0() -> i32 {
             (&mut v).bind_lvalue(),
             (temporary!(
                 __tmp_0,
-                Constructor::construct((&raw mut __tmp_0), ((10_usize),))
+                Constructor::construct(&raw mut __tmp_0, (10_usize,))
             ))
             .bind_rvalue(),
         )

@@ -14,9 +14,9 @@ pub unsafe fn for_in_switch_break_0(mut n: i32) -> i32 {
             __v if __v == 0 => {
                 {
                     let mut i: i32 = 0;
-                    'loop_: while ((i) < (10)) {
+                    'loop_: while (i) < (10) {
                         'for_body: {
-                            if ((i) == (3)) {
+                            if (i) == (3) {
                                 break 'loop_;
                             }
                             r += i;
@@ -42,8 +42,8 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    assert!(((for_in_switch_break_0(0,)) == (103)));
-    assert!(((for_in_switch_break_0(99,)) == (-1_i32)));
+    assert!((for_in_switch_break_0(0,)) == (103));
+    assert!((for_in_switch_break_0(99,)) == (-1_i32));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

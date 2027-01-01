@@ -32,8 +32,8 @@ pub static mut shared_2: std::cell::LazyCell<Inner> =
 pub static mut items_3: std::cell::LazyCell<[*mut Inner; 2]> =
     std::cell::LazyCell::new(|| unsafe {
         [
-            (&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut alpha_0)) as *mut Inner),
-            (&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut beta_1)) as *mut Inner),
+            &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut alpha_0)) as *mut Inner,
+            &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut beta_1)) as *mut Inner,
         ]
     });
 pub static mut obj_4: std::cell::LazyCell<Outer> = std::cell::LazyCell::new(|| unsafe {
@@ -49,24 +49,24 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     assert!(
-        (((*(*std::cell::LazyCell::force_mut(&mut *&raw mut items_3))[(0) as usize]).value) == (1))
+        ((*(*std::cell::LazyCell::force_mut(&mut *&raw mut items_3))[(0) as usize]).value) == (1)
     );
     assert!(
-        (((*(*std::cell::LazyCell::force_mut(&mut *&raw mut items_3))[(1) as usize]).value) == (2))
+        ((*(*std::cell::LazyCell::force_mut(&mut *&raw mut items_3))[(1) as usize]).value) == (2)
     );
-    assert!((((*(*std::cell::LazyCell::force_mut(&mut *&raw mut obj_4)).p).value) == (42)));
+    assert!(((*(*std::cell::LazyCell::force_mut(&mut *&raw mut obj_4)).p).value) == (42));
     assert!(
-        (((*(*std::cell::LazyCell::force_mut(&mut *&raw mut cache_5))[(0) as usize]).value) == (1))
+        ((*(*std::cell::LazyCell::force_mut(&mut *&raw mut cache_5))[(0) as usize]).value) == (1)
     );
     assert!(
-        (((*(*std::cell::LazyCell::force_mut(&mut *&raw mut cache_5))[(1) as usize]).value) == (2))
+        ((*(*std::cell::LazyCell::force_mut(&mut *&raw mut cache_5))[(1) as usize]).value) == (2)
     );
     return 0;
 }
 static mut cache_5: std::cell::LazyCell<[*mut Inner; 2]> = std::cell::LazyCell::new(|| unsafe {
     [
-        (&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut alpha_0)) as *mut Inner),
-        (&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut beta_1)) as *mut Inner),
+        &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut alpha_0)) as *mut Inner,
+        &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut beta_1)) as *mut Inner,
     ]
 });
 pub unsafe fn __cpp2rust_init_globals() {

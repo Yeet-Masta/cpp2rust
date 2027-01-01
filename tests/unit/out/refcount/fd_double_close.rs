@@ -12,12 +12,12 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     let mut fd: i32 = libcc2rs::c_open(
-        (Ptr::<i8>::from_string_literal(b"/dev/null")),
-        (::libc::O_RDONLY),
+        Ptr::<i8>::from_string_literal(b"/dev/null"),
+        ::libc::O_RDONLY,
         Box::<[VaArg]>::from([]),
     );
-    FdRegistry::close((fd));
-    return if (FdRegistry::close((fd)) == -1_i32) {
+    FdRegistry::close(fd);
+    return if FdRegistry::close(fd) == -1_i32 {
         0
     } else {
         1

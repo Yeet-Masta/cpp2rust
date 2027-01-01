@@ -17,7 +17,7 @@ pub struct HasMemberFunction {
 }
 impl HasMemberFunction {
     pub unsafe fn read(this: LvalueRef<Self>) -> i32 {
-        let this = (this.as_ptr() as *mut HasMemberFunction);
+        let this = this.as_ptr() as *mut HasMemberFunction;
         return (*this).value;
     }
 }

@@ -19,11 +19,11 @@ pub struct A_3__4_ {
 }
 impl A_3__4_ {
     pub unsafe fn constructor_1(this: *mut Self) {
-        (&raw mut (*this).c).write((3_u64 as usize));
+        (&raw mut (*this).c).write(3_u64 as usize);
         (&raw mut (*this).l).write(4_i64);
-        (&raw mut (*this).d).write((3_u64 as usize));
-        let mut p: *mut usize = (Box::leak(Box::new((3_u64 as usize))) as *mut usize);
-        (*this).d = ((*this).d).wrapping_add((*p));
+        (&raw mut (*this).d).write(3_u64 as usize);
+        let mut p: *mut usize = Box::leak(Box::new(3_u64 as usize)) as *mut usize;
+        (*this).d = ((*this).d).wrapping_add(*p);
         {
             let __p = p;
             if !__p.is_null() {
@@ -32,13 +32,13 @@ impl A_3__4_ {
         };
     }
     pub unsafe fn f(this: LvalueRef<Const<Self>>) -> usize {
-        let this = (this.as_ptr() as *const A_3__4_);
-        return (3_u64 as usize);
+        let this = this.as_ptr() as *const A_3__4_;
+        return 3_u64 as usize;
     }
 }
 pub unsafe fn g_0(x: LvalueRef<Const<usize>>) -> usize {
-    let x = (x.as_ptr() as *const usize);
-    return (((*x) as u64).wrapping_add((5_u64 as u64)) as usize);
+    let x = x.as_ptr() as *const usize;
+    return ((*x) as u64).wrapping_add(5_u64 as u64) as usize;
 }
 pub fn main() {
     unsafe {
@@ -52,14 +52,14 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_0: usize = ZeroInitialization::zero_init());
         libc::printf(
             c"%zu %ld %zu %zu %zu\n".as_ptr() as *const libc::c_char,
-            (a.c),
-            (a.l),
-            (a.d),
-            (A_3__4_::f(LvalueRef::bind(&raw const a))),
-            ({
-                temporary!(__tmp_0 = (5_u64 as usize));
+            a.c,
+            a.l,
+            a.d,
+            A_3__4_::f(LvalueRef::bind(&raw const a)),
+            {
+                temporary!(__tmp_0 = 5_u64 as usize);
                 g_0(LvalueRef::bind(&mut __tmp_0))
-            }),
+            },
         )
     };
     0

@@ -42,8 +42,8 @@ impl Tally {
         this: LvalueRef<Self>,
         c: LvalueRef<Counter>,
     ) -> LvalueRef<Tally> {
-        let this = (this.as_ptr() as *mut Tally);
-        let c = (c.as_ptr() as *mut Counter);
+        let this = this.as_ptr() as *mut Tally;
+        let c = c.as_ptr() as *mut Counter;
         (*this).seen = (*c).hits.postfix_inc();
         (*this).mutated = true;
         return LvalueRef::bind(&mut (*this));
@@ -52,8 +52,8 @@ impl Tally {
         this: LvalueRef<Self>,
         c: LvalueRef<Const<Counter>>,
     ) -> LvalueRef<Tally> {
-        let this = (this.as_ptr() as *mut Tally);
-        let c = (c.as_ptr() as *const Counter);
+        let this = this.as_ptr() as *mut Tally;
+        let c = c.as_ptr() as *const Counter;
         (*this).seen = (*c).hits;
         (*this).mutated = false;
         return LvalueRef::bind(&mut (*this));
@@ -108,19 +108,19 @@ unsafe fn main_0() -> i32 {
                     PrefixIncrement::prefix_increment(__first.bind_lvalue());
                     PrefixIncrement::prefix_increment(__out.bind_lvalue());
                 }
-                Constructor::construct((&raw mut __v), (__out.bind_rvalue(),));
+                Constructor::construct(&raw mut __v, (__out.bind_rvalue(),));
             };
         }
     };
-    object!(widened, (CxxVector<i64>), |widened| Constructor::construct(
-        (widened),
-        ((3_usize), (&mut (0_i64)).bind_lvalue_const())
+    object!(widened, CxxVector<i64>, |widened| Constructor::construct(
+        widened,
+        (3_usize, (&mut (0_i64)).bind_lvalue_const())
     ));
     {
         temporary!(__tmp_3: RandomAccessIterator<i64> = ZeroInitialization::zero_init());
         {
             let mut __v: RandomAccessIterator<i64> = ZeroInitialization::zero_init();
-            ({
+            {
                 let _first: *mut i32 = input.as_mut_ptr();
                 let _last: *mut i32 = input.as_mut_ptr().offset((3) as isize);
                 temporary!(__tmp_3 = (widened).begin());
@@ -130,19 +130,18 @@ unsafe fn main_0() -> i32 {
                     _last,
                     ParameterObject::bind(&mut __tmp_3),
                 )
-            });
+            };
         }
     };
     assert!(
-        (((*(widened).element((0_usize))) == (1_i64))
-            && ((*(widened).element((2_usize))) == (3_i64)))
+        ((*(widened).element(0_usize)) == (1_i64)) && ((*(widened).element(2_usize)) == (3_i64))
     );
-    object!(constructed, (CxxVector<Degrees>), |constructed| {
+    object!(constructed, CxxVector<Degrees>, |constructed| {
         temporary!(__tmp_4: Degrees = ZeroInitialization::zero_init());
         Constructor::construct(
-            (constructed),
+            constructed,
             (
-                (3_usize),
+                3_usize,
                 (temporary!(__tmp_4, Degrees::constructor_1(&raw mut __tmp_4, 0)))
                     .bind_lvalue_const(),
             ),
@@ -152,7 +151,7 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_5: RandomAccessIterator<Degrees> = ZeroInitialization::zero_init());
         {
             let mut __v: RandomAccessIterator<Degrees> = ZeroInitialization::zero_init();
-            ({
+            {
                 let _first: *mut i32 = input.as_mut_ptr();
                 let _last: *mut i32 = input.as_mut_ptr().offset((3) as isize);
                 temporary!(__tmp_5 = (constructed).begin());
@@ -162,22 +161,23 @@ unsafe fn main_0() -> i32 {
                     _last,
                     ParameterObject::bind(&mut __tmp_5),
                 )
-            });
+            };
         }
     };
     assert!(
-        ((((*(constructed).element((0_usize))).value) == (1))
-            && (((*(constructed).element((2_usize))).value) == (3)))
+        (((*(constructed).element(0_usize)).value) == (1))
+            && (((*(constructed).element(2_usize)).value) == (3))
     );
     let mut wide: [i64; 2] = [7_i64, 8_i64];
-    object!(floating, (CxxVector<f64>), |floating| {
-        Constructor::construct((floating), ((2_usize), (&mut (0_f64)).bind_lvalue_const()))
-    });
+    object!(floating, CxxVector<f64>, |floating| Constructor::construct(
+        floating,
+        (2_usize, (&mut (0_f64)).bind_lvalue_const())
+    ));
     {
         temporary!(__tmp_6: RandomAccessIterator<f64> = ZeroInitialization::zero_init());
         {
             let mut __v: RandomAccessIterator<f64> = ZeroInitialization::zero_init();
-            ({
+            {
                 let _first: *mut i64 = wide.as_mut_ptr();
                 let _last: *mut i64 = wide.as_mut_ptr().offset((2) as isize);
                 temporary!(__tmp_6 = (floating).begin());
@@ -187,19 +187,20 @@ unsafe fn main_0() -> i32 {
                     _last,
                     ParameterObject::bind(&mut __tmp_6),
                 )
-            });
+            };
         }
     };
-    assert!(((*(floating).element((1_usize))) == (8_f64)));
+    assert!((*(floating).element(1_usize)) == (8_f64));
     let mut counters: [Counter; 2] = [Counter { hits: 1 }, Counter { hits: 2 }];
-    object!(tallies, (CxxVector<Tally>), |tallies| {
-        Constructor::construct((tallies), ((2_usize),))
-    });
+    object!(tallies, CxxVector<Tally>, |tallies| Constructor::construct(
+        tallies,
+        (2_usize,)
+    ));
     {
         temporary!(__tmp_7: RandomAccessIterator<Tally> = ZeroInitialization::zero_init());
         {
             let mut __v: RandomAccessIterator<Tally> = ZeroInitialization::zero_init();
-            ({
+            {
                 let _first: *mut Counter = counters.as_mut_ptr();
                 let _last: *mut Counter = counters.as_mut_ptr().offset((2) as isize);
                 temporary!(__tmp_7 = (tallies).begin());
@@ -209,20 +210,20 @@ unsafe fn main_0() -> i32 {
                     _last,
                     ParameterObject::bind(&mut __tmp_7),
                 )
-            });
+            };
         }
     };
     assert!(
-        (((*(tallies).element((0_usize))).mutated)
-            && (((*(tallies).element((1_usize))).seen) == (2))
-            && ((counters[(1) as usize].hits) == (3)))
+        ((*(tallies).element(0_usize)).mutated)
+            && (((*(tallies).element(1_usize)).seen) == (2))
+            && ((counters[(1) as usize].hits) == (3))
     );
     let mut const_counters: *const Counter = (counters.as_mut_ptr()).cast_const();
     {
         temporary!(__tmp_8: RandomAccessIterator<Tally> = ZeroInitialization::zero_init());
         {
             let mut __v: RandomAccessIterator<Tally> = ZeroInitialization::zero_init();
-            ({
+            {
                 let _first: *const Counter = const_counters;
                 let _last: *const Counter = const_counters.offset((2) as isize);
                 temporary!(__tmp_8 = (tallies).begin());
@@ -232,13 +233,13 @@ unsafe fn main_0() -> i32 {
                     _last,
                     ParameterObject::bind(&mut __tmp_8),
                 )
-            });
+            };
         }
     };
     assert!(
-        ((!((*(tallies).element((0_usize))).mutated))
-            && (((*(tallies).element((1_usize))).seen) == (3))
-            && ((counters[(1) as usize].hits) == (3)))
+        (!((*(tallies).element(0_usize)).mutated))
+            && (((*(tallies).element(1_usize)).seen) == (3))
+            && ((counters[(1) as usize].hits) == (3))
     );
     return 0;
 }
@@ -248,16 +249,16 @@ pub unsafe fn copy_0(
     mut last: *mut i32,
     out: ParameterObject<RandomAccessIterator<i64>>,
 ) {
-    let out = (out.as_ptr() as *mut RandomAccessIterator<i64>);
-    'loop_: while ((first) != (last)) {
+    let out = out.as_ptr() as *mut RandomAccessIterator<i64>;
+    'loop_: while (first) != (last) {
         'for_body: {
             (*((Indirection::indirection((out).bind_lvalue_const())).as_ptr() as *mut i64)) =
-                ((*first) as i64);
+                (*first) as i64;
             PrefixIncrement::prefix_increment((out).bind_lvalue()).as_ptr();
         }
         first.prefix_inc();
     }
-    Constructor::construct((__return), ((out).bind_rvalue(),));
+    Constructor::construct(__return, ((out).bind_rvalue(),));
     return;
 }
 pub unsafe fn copy_1(
@@ -266,19 +267,19 @@ pub unsafe fn copy_1(
     mut last: *mut i32,
     out: ParameterObject<RandomAccessIterator<Degrees>>,
 ) {
-    let out = (out.as_ptr() as *mut RandomAccessIterator<Degrees>);
-    'loop_: while ((first) != (last)) {
+    let out = out.as_ptr() as *mut RandomAccessIterator<Degrees>;
+    'loop_: while (first) != (last) {
         'for_body: {
             (*((Indirection::indirection((out).bind_lvalue_const())).as_ptr() as *mut Degrees)) = {
                 let mut __v: Degrees = ZeroInitialization::zero_init();
-                Degrees::constructor_1(&raw mut __v, (*first));
+                Degrees::constructor_1(&raw mut __v, *first);
                 __v
             };
             PrefixIncrement::prefix_increment((out).bind_lvalue()).as_ptr();
         }
         first.prefix_inc();
     }
-    Constructor::construct((__return), ((out).bind_rvalue(),));
+    Constructor::construct(__return, ((out).bind_rvalue(),));
     return;
 }
 pub unsafe fn copy_2(
@@ -287,16 +288,16 @@ pub unsafe fn copy_2(
     mut last: *mut i64,
     out: ParameterObject<RandomAccessIterator<f64>>,
 ) {
-    let out = (out.as_ptr() as *mut RandomAccessIterator<f64>);
-    'loop_: while ((first) != (last)) {
+    let out = out.as_ptr() as *mut RandomAccessIterator<f64>;
+    'loop_: while (first) != (last) {
         'for_body: {
             (*((Indirection::indirection((out).bind_lvalue_const())).as_ptr() as *mut f64)) =
-                ((*first) as f64);
+                (*first) as f64;
             PrefixIncrement::prefix_increment((out).bind_lvalue()).as_ptr();
         }
         first.prefix_inc();
     }
-    Constructor::construct((__return), ((out).bind_rvalue(),));
+    Constructor::construct(__return, ((out).bind_rvalue(),));
     return;
 }
 pub unsafe fn copy_3(
@@ -305,8 +306,8 @@ pub unsafe fn copy_3(
     mut last: *mut Counter,
     out: ParameterObject<RandomAccessIterator<Tally>>,
 ) {
-    let out = (out.as_ptr() as *mut RandomAccessIterator<Tally>);
-    'loop_: while ((first) != (last)) {
+    let out = out.as_ptr() as *mut RandomAccessIterator<Tally>;
+    'loop_: while (first) != (last) {
         'for_body: {
             Tally::operator_assign_1(
                 LvalueRef::bind(
@@ -319,7 +320,7 @@ pub unsafe fn copy_3(
         }
         first.prefix_inc();
     }
-    Constructor::construct((__return), ((out).bind_rvalue(),));
+    Constructor::construct(__return, ((out).bind_rvalue(),));
     return;
 }
 pub unsafe fn copy_4(
@@ -328,8 +329,8 @@ pub unsafe fn copy_4(
     mut last: *const Counter,
     out: ParameterObject<RandomAccessIterator<Tally>>,
 ) {
-    let out = (out.as_ptr() as *mut RandomAccessIterator<Tally>);
-    'loop_: while ((first) != (last)) {
+    let out = out.as_ptr() as *mut RandomAccessIterator<Tally>;
+    'loop_: while (first) != (last) {
         'for_body: {
             Tally::operator_assign_2(
                 LvalueRef::bind(
@@ -342,14 +343,14 @@ pub unsafe fn copy_4(
         }
         first.prefix_inc();
     }
-    Constructor::construct((__return), ((out).bind_rvalue(),));
+    Constructor::construct(__return, ((out).bind_rvalue(),));
     return;
 }
 impl Constructor<(LvalueRef<Const<Self>>,)> for Degrees {
     unsafe fn construct(__return: *mut Self, __args: (LvalueRef<Const<Self>>,)) {
         let (args,) = __args;
-        let args = (args.as_ptr() as *const Self);
-        __return.write((*args));
+        let args = args.as_ptr() as *const Self;
+        __return.write(*args);
     }
 }
 impl Constructor<()> for Tally {
@@ -361,8 +362,8 @@ impl Constructor<()> for Tally {
 impl Constructor<(RvalueRef<Self>,)> for Degrees {
     unsafe fn construct(__return: *mut Self, __args: (RvalueRef<Self>,)) {
         let (args,) = __args;
-        let args = (args.as_ptr() as *mut Self);
-        __return.write((*args));
+        let args = args.as_ptr() as *mut Self;
+        __return.write(*args);
     }
 }
 pub unsafe fn __cpp2rust_init_globals() {}

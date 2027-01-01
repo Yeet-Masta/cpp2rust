@@ -51,17 +51,17 @@ pub fn test_0() {
     (*obj.borrow_mut()).__base_1.value = 2;
     (*obj.borrow_mut()).own = 3;
     assert!(
-        (((field_ptr!(obj.as_pointer(), __base_1))
+        ((field_ptr!(obj.as_pointer(), __base_1))
             .member::<i32>(pm)
             .read())
-            == 2)
+            == 2
     );
     (field_ptr!(obj.as_pointer(), __base_1))
         .member::<i32>(pm)
         .write(4);
-    assert!(({ { (*obj.borrow()).__base_1 }.value } == 4));
-    assert!(({ { (*obj.borrow()).__base }.preceding } == 1));
-    assert!(({ (*obj.borrow()).own } == 3));
+    assert!({ { (*obj.borrow()).__base_1 }.value } == 4);
+    assert!({ { (*obj.borrow()).__base }.preceding } == 1);
+    assert!({ (*obj.borrow()).own } == 3);
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -107,19 +107,19 @@ pub fn test_1() {
     (*obj.borrow_mut()).__base.preceding = 1;
     (*obj.borrow_mut()).__base_1.value = 2;
     (*obj.borrow_mut()).own = 3;
-    let mut p: Ptr<p3_arrow_star_pointer_to_derived_class_InheritsValue> = (obj.as_pointer());
+    let mut p: Ptr<p3_arrow_star_pointer_to_derived_class_InheritsValue> = obj.as_pointer();
     assert!(
-        ((((p).map_non_null(|__p| field_ptr!(__p, __base_1)))
+        (((p).map_non_null(|__p| field_ptr!(__p, __base_1)))
             .member::<i32>(pm)
             .read())
-            == 2)
+            == 2
     );
     ((p).map_non_null(|__p| field_ptr!(__p, __base_1)))
         .member::<i32>(pm)
         .write(4);
-    assert!(({ { (*obj.borrow()).__base_1 }.value } == 4));
-    assert!(({ { (*obj.borrow()).__base }.preceding } == 1));
-    assert!(({ (*obj.borrow()).own } == 3));
+    assert!({ { (*obj.borrow()).__base_1 }.value } == 4);
+    assert!({ { (*obj.borrow()).__base }.preceding } == 1);
+    assert!({ (*obj.borrow()).own } == 3);
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -159,13 +159,13 @@ pub fn test_2() {
     let second: Value<p6_member_function_call_AccumulatesCalls> = Rc::new(RefCell::new(
         <p6_member_function_call_AccumulatesCalls>::default(),
     ));
-    assert!((({ pmf.call(LvalueRef::bind(first.as_pointer()), 3,) }) == 3));
-    assert!(({ (*first.borrow()).total } == 3));
-    assert!(({ (*second.borrow()).total } == 0));
-    let mut p: Ptr<p6_member_function_call_AccumulatesCalls> = (second.as_pointer());
-    assert!((({ pmf.call(LvalueRef::bind((p).clone()), 4,) }) == 4));
-    assert!(({ (*first.borrow()).total } == 3));
-    assert!(({ (*second.borrow()).total } == 4));
+    assert!(({ pmf.call(LvalueRef::bind(first.as_pointer()), 3,) }) == 3);
+    assert!({ (*first.borrow()).total } == 3);
+    assert!({ (*second.borrow()).total } == 0);
+    let mut p: Ptr<p6_member_function_call_AccumulatesCalls> = second.as_pointer();
+    assert!(({ pmf.call(LvalueRef::bind((p).clone()), 4,) }) == 4);
+    assert!({ (*first.borrow()).total } == 3);
+    assert!({ (*second.borrow()).total } == 4);
 }
 thread_local!(
     pub static base_calls_3: Value<i32> = Rc::new(RefCell::new(0_i32));
@@ -370,24 +370,36 @@ pub fn test_5() {
         overrider,
         p6_pointer_to_virtual_member_function_OverridesVirtual::constructor_1()
     );
-    ({ pmf.call(LvalueRef::bind(base.as_pointer())) });
-    assert!((base_calls_3.with(|rc| *rc.borrow()) == 1));
-    assert!((override_calls_4.with(|rc| *rc.borrow()) == 0));
+    {
+        pmf.call(LvalueRef::bind(base.as_pointer()))
+    };
+    assert!(base_calls_3.with(|rc| *rc.borrow()) == 1);
+    assert!(override_calls_4.with(|rc| *rc.borrow()) == 0);
     let ref_: Ptr<p6_pointer_to_virtual_member_function_DeclaresVirtual> =
         field_ptr!(overrider.as_pointer(), __base);
-    ({ pmf.call(LvalueRef::bind((ref_).clone())) });
-    assert!((base_calls_3.with(|rc| *rc.borrow()) == 1));
-    assert!((override_calls_4.with(|rc| *rc.borrow()) == 1));
+    {
+        pmf.call(LvalueRef::bind((ref_).clone()))
+    };
+    assert!(base_calls_3.with(|rc| *rc.borrow()) == 1);
+    assert!(override_calls_4.with(|rc| *rc.borrow()) == 1);
 }
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    ({ test_0() });
-    ({ test_1() });
-    ({ test_2() });
-    ({ test_5() });
+    {
+        test_0()
+    };
+    {
+        test_1()
+    };
+    {
+        test_2()
+    };
+    {
+        test_5()
+    };
     return 0;
 }
 pub fn __cpp2rust_init_globals() {

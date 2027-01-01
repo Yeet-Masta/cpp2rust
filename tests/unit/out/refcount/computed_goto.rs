@@ -26,11 +26,11 @@ pub fn run_1(mut code: Ptr<i32>) -> i32 {
             *pc.borrow_mut() = (code).clone();
             'switch: {
                 match {
-                    (({
+                    ({
                         let __idx0 = ((*pc.borrow_mut()).postfix_inc().read()) as usize;
                         table_2.with(|rc| rc.borrow()[__idx0].clone())
                     })
-                    .to_int() as u64)
+                    .to_int() as u64
                 } {
                     __v if __v == 1_u64 => {
                         goto!('push);
@@ -61,15 +61,15 @@ pub fn run_1(mut code: Ptr<i32>) -> i32 {
             };
         }
         'push: {
-            let __rhs = ((*pc.borrow_mut()).postfix_inc().read());
+            let __rhs = (*pc.borrow_mut()).postfix_inc().read();
             (*sp.borrow_mut()).postfix_inc().write(__rhs);
             'switch: {
                 match {
-                    (({
+                    ({
                         let __idx0 = ((*pc.borrow_mut()).postfix_inc().read()) as usize;
                         table_2.with(|rc| rc.borrow()[__idx0].clone())
                     })
-                    .to_int() as u64)
+                    .to_int() as u64
                 } {
                     __v if __v == 1_u64 => {
                         goto!('push);
@@ -102,16 +102,16 @@ pub fn run_1(mut code: Ptr<i32>) -> i32 {
         'add: {
             (*sp.borrow_mut()).prefix_dec();
             {
-                let __rhs = { ((*sp.borrow()).read()) };
-                elem!((*sp.borrow()), -1_i32).with_mut(|__v| *__v = *__v + __rhs)
+                let __rhs = { (*sp.borrow()).read() };
+                elem!(*sp.borrow(), -1_i32).with_mut(|__v| *__v = *__v + __rhs)
             };
             'switch: {
                 match {
-                    (({
+                    ({
                         let __idx0 = ((*pc.borrow_mut()).postfix_inc().read()) as usize;
                         table_2.with(|rc| rc.borrow()[__idx0].clone())
                     })
-                    .to_int() as u64)
+                    .to_int() as u64
                 } {
                     __v if __v == 1_u64 => {
                         goto!('push);
@@ -144,16 +144,16 @@ pub fn run_1(mut code: Ptr<i32>) -> i32 {
         'mul: {
             (*sp.borrow_mut()).prefix_dec();
             {
-                let __rhs = { ((*sp.borrow()).read()) };
-                elem!((*sp.borrow()), -1_i32).with_mut(|__v| *__v = *__v * __rhs)
+                let __rhs = { (*sp.borrow()).read() };
+                elem!(*sp.borrow(), -1_i32).with_mut(|__v| *__v = *__v * __rhs)
             };
             'switch: {
                 match {
-                    (({
+                    ({
                         let __idx0 = ((*pc.borrow_mut()).postfix_inc().read()) as usize;
                         table_2.with(|rc| rc.borrow()[__idx0].clone())
                     })
-                    .to_int() as u64)
+                    .to_int() as u64
                 } {
                     __v if __v == 1_u64 => {
                         goto!('push);
@@ -184,15 +184,15 @@ pub fn run_1(mut code: Ptr<i32>) -> i32 {
             };
         }
         'dup: {
-            elem!((*sp.borrow()), 0).write({ (elem!((*sp.borrow()), -1_i32).read()) });
+            elem!(*sp.borrow(), 0).write({ elem!(*sp.borrow(), -1_i32).read() });
             (*sp.borrow_mut()).prefix_inc();
             'switch: {
                 match {
-                    (({
+                    ({
                         let __idx0 = ((*pc.borrow_mut()).postfix_inc().read()) as usize;
                         table_2.with(|rc| rc.borrow()[__idx0].clone())
                     })
-                    .to_int() as u64)
+                    .to_int() as u64
                 } {
                     __v if __v == 1_u64 => {
                         goto!('push);
@@ -223,15 +223,15 @@ pub fn run_1(mut code: Ptr<i32>) -> i32 {
             };
         }
         'jnz: {
-            if ((elem!((*sp.borrow()), -1_i32).read()) != 0) {
+            if (elem!(*sp.borrow(), -1_i32).read()) != 0 {
                 (*pc.borrow_mut()) = { code.offset(((*pc.borrow()).read()) as isize) };
                 'switch: {
                     match {
-                        (({
+                        ({
                             let __idx0 = ((*pc.borrow_mut()).postfix_inc().read()) as usize;
                             table_2.with(|rc| rc.borrow()[__idx0].clone())
                         })
-                        .to_int() as u64)
+                        .to_int() as u64
                     } {
                         __v if __v == 1_u64 => {
                             goto!('push);
@@ -264,11 +264,11 @@ pub fn run_1(mut code: Ptr<i32>) -> i32 {
             (*pc.borrow_mut()).prefix_inc();
             'switch: {
                 match {
-                    (({
+                    ({
                         let __idx0 = ((*pc.borrow_mut()).postfix_inc().read()) as usize;
                         table_2.with(|rc| rc.borrow()[__idx0].clone())
                     })
-                    .to_int() as u64)
+                    .to_int() as u64
                 } {
                     __v if __v == 1_u64 => {
                         goto!('push);
@@ -299,16 +299,16 @@ pub fn run_1(mut code: Ptr<i32>) -> i32 {
             };
         }
         'dec: {
-            elem!((*sp.borrow()), -1_i32).with_mut(|__v| {
+            elem!(*sp.borrow(), -1_i32).with_mut(|__v| {
                 __v.prefix_dec();
             });
             'switch: {
                 match {
-                    (({
+                    ({
                         let __idx0 = ((*pc.borrow_mut()).postfix_inc().read()) as usize;
                         table_2.with(|rc| rc.borrow()[__idx0].clone())
                     })
-                    .to_int() as u64)
+                    .to_int() as u64
                 } {
                     __v if __v == 1_u64 => {
                         goto!('push);
@@ -339,14 +339,14 @@ pub fn run_1(mut code: Ptr<i32>) -> i32 {
             };
         }
         'print: {
-            printf!(b"%d\n", (elem!((*sp.borrow()), -1_i32).read()));
+            printf!(b"%d\n", elem!(*sp.borrow(), -1_i32).read());
             'switch: {
                 match {
-                    (({
+                    ({
                         let __idx0 = ((*pc.borrow_mut()).postfix_inc().read()) as usize;
                         table_2.with(|rc| rc.borrow()[__idx0].clone())
                     })
-                    .to_int() as u64)
+                    .to_int() as u64
                 } {
                     __v if __v == 1_u64 => {
                         goto!('push);
@@ -377,7 +377,7 @@ pub fn run_1(mut code: Ptr<i32>) -> i32 {
             };
         }
         'halt: {
-            return ((((*sp.borrow()).clone() - stack.decay()) as i64) as i32);
+            return (((*sp.borrow()).clone() - stack.decay()) as i64) as i32;
         }
     });
     panic!("ub: non-void function does not return a value")
@@ -400,7 +400,7 @@ pub fn offsets_3(mut n: i32) -> i32 {
         let next: Value<AnyPtr> = Rc::new(RefCell::new(AnyPtr::default()));
         goto_block!({
             '__entry: {
-                if (n < 0) {
+                if n < 0 {
                     return total;
                 }
                 *next.borrow_mut() = <AnyPtr>::from_int((1_u64) as usize).offset(
@@ -410,7 +410,7 @@ pub fn offsets_3(mut n: i32) -> i32 {
                     }) as isize,
                 );
                 'switch: {
-                    match { ((*next.borrow()).to_int() as u64) } {
+                    match { (*next.borrow()).to_int() as u64 } {
                         __v if __v == 1_u64 => {
                             goto!('zero);
                         }
@@ -441,12 +441,12 @@ pub fn offsets_3(mut n: i32) -> i32 {
 }
 thread_local!(
     static table_4: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::<[_]>::from([
-        (((<AnyPtr>::from_int((1_u64) as usize) - <AnyPtr>::from_int((1_u64) as usize)) as i64)
-            as i32),
-        (((<AnyPtr>::from_int((2_u64) as usize) - <AnyPtr>::from_int((1_u64) as usize)) as i64)
-            as i32),
-        (((<AnyPtr>::from_int((3_u64) as usize) - <AnyPtr>::from_int((1_u64) as usize)) as i64)
-            as i32),
+        ((<AnyPtr>::from_int((1_u64) as usize) - <AnyPtr>::from_int((1_u64) as usize)) as i64)
+            as i32,
+        ((<AnyPtr>::from_int((2_u64) as usize) - <AnyPtr>::from_int((1_u64) as usize)) as i64)
+            as i32,
+        ((<AnyPtr>::from_int((3_u64) as usize) - <AnyPtr>::from_int((1_u64) as usize)) as i64)
+            as i32,
     ])));
 );
 pub fn state_5(mut s: Ptr<i8>) -> Ptr<i8> {
@@ -454,12 +454,12 @@ pub fn state_5(mut s: Ptr<i8>) -> Ptr<i8> {
     goto_block!({
         '__entry: {
             *next.borrow_mut() = <AnyPtr>::from_int((1_u64) as usize);
-            'loop_: while ((s.read()) != 0) {
+            'loop_: while (s.read()) != 0 {
                 'for_body: {
                     goto_block!({
                         '__entry: {
                             'switch: {
-                                match { ((*next.borrow()).to_int() as u64) } {
+                                match { (*next.borrow()).to_int() as u64 } {
                                     __v if __v == 1_u64 => {
                                         goto!('start);
                                     }
@@ -471,7 +471,7 @@ pub fn state_5(mut s: Ptr<i8>) -> Ptr<i8> {
                             };
                         }
                         'start: {
-                            (*next.borrow_mut()) = if (((s.read()) as i32) == ('a' as i32)) {
+                            (*next.borrow_mut()) = if ((s.read()) as i32) == ('a' as i32) {
                                 <AnyPtr>::from_int((2_u64) as usize)
                             } else {
                                 <AnyPtr>::from_int((1_u64) as usize)
@@ -479,7 +479,7 @@ pub fn state_5(mut s: Ptr<i8>) -> Ptr<i8> {
                             break 'for_body;
                         }
                         'seen: {
-                            if (((s.read()) as i32) == ('b' as i32)) {
+                            if ((s.read()) as i32) == ('b' as i32) {
                                 goto!('found);
                             }
                             (*next.borrow_mut()) = <AnyPtr>::from_int((1_u64) as usize);
@@ -502,26 +502,26 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     let code: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::<[_]>::from([
-        (anon_0_PUSH as i32),
+        anon_0_PUSH as i32,
         3,
-        (anon_0_PRINT as i32),
-        (anon_0_DEC as i32),
-        (anon_0_JNZ as i32),
+        anon_0_PRINT as i32,
+        anon_0_DEC as i32,
+        anon_0_JNZ as i32,
         2,
-        (anon_0_PUSH as i32),
+        anon_0_PUSH as i32,
         5,
-        (anon_0_ADD as i32),
-        (anon_0_DUP as i32),
-        (anon_0_MUL as i32),
-        (anon_0_PRINT as i32),
-        (anon_0_HALT as i32),
+        anon_0_ADD as i32,
+        anon_0_DUP as i32,
+        anon_0_MUL as i32,
+        anon_0_PRINT as i32,
+        anon_0_HALT as i32,
     ])));
-    printf!(b"%d\n", ({ run_1(code.decay(),) }));
-    printf!(b"%d\n", ({ offsets_3(7,) }));
+    printf!(b"%d\n", { run_1(code.decay(),) });
+    printf!(b"%d\n", { offsets_3(7,) });
     printf!(
         b"%s %s\n",
-        ({ state_5(Ptr::<i8>::from_string_literal(b"xxabyy"),) }),
-        ({ state_5(Ptr::<i8>::from_string_literal(b"ba"),) })
+        { state_5(Ptr::<i8>::from_string_literal(b"xxabyy"),) },
+        { state_5(Ptr::<i8>::from_string_literal(b"ba"),) }
     );
     return 0;
 }

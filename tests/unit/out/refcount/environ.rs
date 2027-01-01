@@ -13,7 +13,7 @@ pub fn main() {
 fn main_0() -> i32 {
     let mut n: i32 = 0;
     {
-        let mut e: Ptr<Ptr<i8>> = (libcc2rs::c_environ().read());
+        let mut e: Ptr<Ptr<i8>> = libcc2rs::c_environ().read();
         'loop_: while !(e.read()).is_null() {
             'for_body: {
                 n.prefix_inc();
@@ -21,7 +21,7 @@ fn main_0() -> i32 {
             e.prefix_inc();
         }
     }
-    printf!(b"%d\n", ((n > 0) as i32));
+    printf!(b"%d\n", (n > 0) as i32);
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

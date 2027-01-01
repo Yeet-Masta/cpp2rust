@@ -23,31 +23,30 @@ impl S {
     pub fn constructor_3(this: Ptr<Self>, _a0: RvalueRef<S>) {
         let _a0 = _a0.as_pointer();
         field!(this, tag).write({ (*_a0.upgrade().deref()).tag });
-        CxxVector::construct((field_ptr!(this, v)), ((field_ptr!(_a0, v)).bind_rvalue(),));
+        CxxVector::construct(field_ptr!(this, v), ((field_ptr!(_a0, v)).bind_rvalue(),));
     }
     pub fn constructor_1(this: Ptr<Self>) {
         field!(this, tag).write(0_i32);
-        CxxVector::construct((field_ptr!(this, v)), ());
+        CxxVector::construct(field_ptr!(this, v), ());
     }
 }
 pub fn add_0(mut v: Ptr<CxxVector<i32>>, mut k: i32) {
-    CxxVector::push_back(((v).clone()).bind_lvalue(), (k));
+    CxxVector::push_back(((v).clone()).bind_lvalue(), k);
 }
 pub fn run_1(mut h: Ptr<S>) {
-    ({ add_0((field_ptr!(h, v)), field!(h, tag).read()) });
-    let mut pv: Ptr<CxxVector<i32>> = (field_ptr!(h, v));
-    CxxVector::push_back(
-        ((pv).clone()).bind_lvalue(),
-        ({ (((*pv.upgrade().deref()).size()) as i32) }),
-    );
-    assert!(
-        ({
-            (((*h.upgrade().deref()).v).size() == 2_usize)
-                && ((({ ((*h.upgrade().deref()).v).element((0_usize)) }).read()) == 7)
-                && ((({ ((*h.upgrade().deref()).v).element((1_usize)) }).read()) == 1)
-        })
-    );
-    assert!((field!(h, tag).read() == 7));
+    {
+        add_0(field_ptr!(h, v), field!(h, tag).read())
+    };
+    let mut pv: Ptr<CxxVector<i32>> = field_ptr!(h, v);
+    CxxVector::push_back(((pv).clone()).bind_lvalue(), {
+        ((*pv.upgrade().deref()).size()) as i32
+    });
+    assert!({
+        (((*h.upgrade().deref()).v).size() == 2_usize)
+            && ((({ ((*h.upgrade().deref()).v).element(0_usize) }).read()) == 7)
+            && ((({ ((*h.upgrade().deref()).v).element(1_usize) }).read()) == 1)
+    });
+    assert!(field!(h, tag).read() == 7);
 }
 pub fn main() {
     __cpp2rust_init_globals();
@@ -56,14 +55,18 @@ pub fn main() {
 fn main_0() -> i32 {
     object!(local, S::constructor_1());
     (*local.borrow_mut()).tag = 7;
-    ({ run_1((local.as_pointer())) });
+    {
+        run_1(local.as_pointer())
+    };
     let mut heap: Ptr<S> = {
         let __p = Ptr::alloc(<S as ZeroInitialization>::zero_init());
         S::constructor_1(__p.clone());
         __p
     };
     field!(heap, tag).write(7);
-    ({ run_1((heap).clone()) });
+    {
+        run_1((heap).clone())
+    };
     {
         let __p = (heap).clone();
         if !__p.is_null() {

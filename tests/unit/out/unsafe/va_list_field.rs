@@ -14,7 +14,7 @@ pub unsafe fn sum_0(mut n: i32, __args: Box<[VaArg]>) -> i32 {
     let mut total: i32 = 0;
     {
         let mut i: i32 = 0;
-        'loop_: while ((i) < (n)) {
+        'loop_: while (i) < (n) {
             'for_body: {
                 total += (*guard.ap).arg::<i32>();
             }
@@ -40,7 +40,7 @@ impl Guard_1 {
 }
 impl Destructible for Guard_1 {
     unsafe fn destroy(this: LvalueRef<Self>) {
-        let this = (this.as_ptr() as *mut Guard_1);
+        let this = this.as_ptr() as *mut Guard_1;
         if (*this).active {}
     }
 }
@@ -53,7 +53,7 @@ pub unsafe fn sum_ptr_2(mut n: i32, __args: Box<[VaArg]>) -> i32 {
     let mut total: i32 = 0;
     {
         let mut i: i32 = 0;
-        'loop_: while ((i) < (n)) {
+        'loop_: while (i) < (n) {
             'for_body: {
                 total += (*cursor.ap).arg::<i32>();
             }
@@ -77,8 +77,8 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    assert!(((sum_0(3, Box::new([(1).into(), (2).into(), (3).into(),]))) == (6)));
-    assert!(((sum_ptr_2(2, Box::new([(4).into(), (5).into(),]))) == (9)));
+    assert!((sum_0(3, Box::new([(1).into(), (2).into(), (3).into(),]))) == (6));
+    assert!((sum_ptr_2(2, Box::new([(4).into(), (5).into(),]))) == (9));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

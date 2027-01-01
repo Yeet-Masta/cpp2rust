@@ -17,9 +17,9 @@ pub struct std_default_delete_int_ptrarrarr_ {
 }
 impl std_default_delete_int_ptrarrarr_ {
     pub unsafe fn operator_call_3_int_ptr(this: LvalueRef<Const<Self>>, mut p: *mut *mut i32) {
-        let this = (this.as_ptr() as *const std_default_delete_int_ptrarrarr_);
+        let this = this.as_ptr() as *const std_default_delete_int_ptrarrarr_;
         const _: () = assert!(
-            ((::std::mem::size_of::<*mut i32>()) > (0_usize)),
+            (::std::mem::size_of::<*mut i32>()) > (0_usize),
             "sizeof(T) > 0"
         );;
         {
@@ -47,8 +47,8 @@ impl std___unique_ptr_data_int_ptrptr__std_default_delete_int_ptrarrarr___true_ 
         (&raw mut (*this).pointer_).write(p);
     }
     pub unsafe fn __destroy(this: LvalueRef<Self>, mut p: *mut *mut i32) {
-        let this = (this.as_ptr()
-            as *mut std___unique_ptr_data_int_ptrptr__std_default_delete_int_ptrarrarr___true_);
+        let this = this.as_ptr()
+            as *mut std___unique_ptr_data_int_ptrptr__std_default_delete_int_ptrarrarr___true_;
         let mut deleter: std_default_delete_int_ptrarrarr_ =
             <std_default_delete_int_ptrarrarr_>::default();
         std_default_delete_int_ptrarrarr_::operator_call_3_int_ptr(
@@ -77,20 +77,20 @@ impl std_unique_ptr_int_ptrarrarr__std_default_delete_int_ptrarrarr__ {
         this: LvalueRef<Const<Self>>,
         mut i: usize,
     ) -> LvalueRef<*mut i32> {
-        let this = (this.as_ptr()
-            as *const std_unique_ptr_int_ptrarrarr__std_default_delete_int_ptrarrarr__);
+        let this = this.as_ptr()
+            as *const std_unique_ptr_int_ptrarrarr__std_default_delete_int_ptrarrarr__;
         return LvalueRef::bind(&mut (*(*this).data_.pointer_.offset((i) as isize)));
     }
 }
 impl Destructible for std_unique_ptr_int_ptrarrarr__std_default_delete_int_ptrarrarr__ {
     unsafe fn destroy(this: LvalueRef<Self>) {
-        let this = (this.as_ptr()
-            as *mut std_unique_ptr_int_ptrarrarr__std_default_delete_int_ptrarrarr__);
+        let this =
+            this.as_ptr() as *mut std_unique_ptr_int_ptrarrarr__std_default_delete_int_ptrarrarr__;
         if !(((*this).data_.pointer_).is_null()) {
-            ({
+            {
                 let _p: *mut *mut i32 = (*this).data_.pointer_;
                 std___unique_ptr_data_int_ptrptr__std_default_delete_int_ptrarrarr___true_::__destroy ( LvalueRef::bind(&raw mut ( * this ) . data_ ) , _p , )
-            });
+            };
         }
         (*this).data_.pointer_ = std::ptr::null_mut();
     }
@@ -120,43 +120,41 @@ pub struct Pair {
     pub x2: *mut i32,
 }
 pub unsafe fn mkPair_1(x1: LvalueRef<i32>, x2: LvalueRef<i32>) -> Pair {
-    let x1 = (x1.as_ptr() as *mut i32);
-    let x2 = (x2.as_ptr() as *mut i32);
+    let x1 = x1.as_ptr() as *mut i32;
+    let x2 = x2.as_ptr() as *mut i32;
     return Pair { x1: x1, x2: x2 };
 }
 pub unsafe fn fill_2(
     arr: LvalueRef<std_unique_ptr_int_ptrarrarr__std_default_delete_int_ptrarrarr__>,
     n1: LvalueRef<i32>,
 ) {
-    let arr =
-        (arr.as_ptr() as *mut std_unique_ptr_int_ptrarrarr__std_default_delete_int_ptrarrarr__);
-    let n1 = (n1.as_ptr() as *mut i32);
-    let mut n2: i32 = (*n1);
+    let arr = arr.as_ptr() as *mut std_unique_ptr_int_ptrarrarr__std_default_delete_int_ptrarrarr__;
+    let n1 = n1.as_ptr() as *mut i32;
+    let mut n2: i32 = *n1;
     let mut pair: Pair = mkPair_1(LvalueRef::bind(n1), LvalueRef::bind(&mut n2));
     (*((std_unique_ptr_int_ptrarrarr__std_default_delete_int_ptrarrarr__::operator_index(
         LvalueRef::bind(&raw const (*arr)),
         0_usize,
     ))
-    .as_ptr() as *mut *mut i32)) = (pair.x1);
+    .as_ptr() as *mut *mut i32)) = pair.x1;
     (*((std_unique_ptr_int_ptrarrarr__std_default_delete_int_ptrarrarr__::operator_index(
         LvalueRef::bind(&raw const (*arr)),
         1_usize,
     ))
-    .as_ptr() as *mut *mut i32)) = (pair.x2);
+    .as_ptr() as *mut *mut i32)) = pair.x2;
 }
 pub unsafe fn any_3(
     arr: LvalueRef<std_unique_ptr_int_ptrarrarr__std_default_delete_int_ptrarrarr__>,
     n1: LvalueRef<i32>,
 ) -> bool {
-    let arr =
-        (arr.as_ptr() as *mut std_unique_ptr_int_ptrarrarr__std_default_delete_int_ptrarrarr__);
-    let n1 = (n1.as_ptr() as *mut i32);
+    let arr = arr.as_ptr() as *mut std_unique_ptr_int_ptrarrarr__std_default_delete_int_ptrarrarr__;
+    let n1 = n1.as_ptr() as *mut i32;
     let mut out: bool = false;
     {
         let mut i: i32 = 0;
-        'loop_: while ((i) < (*n1)) {
+        'loop_: while (i) < (*n1) {
             'for_body: {
-                out = ( out ) || ( ( ( ( * ( * ((std_unique_ptr_int_ptrarrarr__std_default_delete_int_ptrarrarr__ :: operator_index ( LvalueRef::bind(&raw const ( * arr ) ) , ( i as usize ) , ) ).as_ptr() as *mut *mut i32 ) ) ) ) == ( 0 ) ) ) ;
+                out = ( out ) || (   (   * ( * ((std_unique_ptr_int_ptrarrarr__std_default_delete_int_ptrarrarr__ :: operator_index ( LvalueRef::bind(&raw const ( * arr ) ) ,   i as usize   , ) ).as_ptr() as *mut *mut i32 ) )   ) == ( 0 )   ) ;
             }
             i.prefix_inc();
         }
@@ -173,11 +171,11 @@ unsafe fn main_0() -> i32 {
     let mut n: i32 = 2;
     object!(
         arr,
-        (std_unique_ptr_int_ptrarrarr__std_default_delete_int_ptrarrarr__),
-        |arr| make_unique_0(arr, (n as usize),)
+        std_unique_ptr_int_ptrarrarr__std_default_delete_int_ptrarrarr__,
+        |arr| make_unique_0(arr, n as usize,)
     );
     fill_2(LvalueRef::bind(&mut arr), LvalueRef::bind(&mut n));
-    return (any_3(LvalueRef::bind(&mut arr), LvalueRef::bind(&mut n)) as i32);
+    return any_3(LvalueRef::bind(&mut arr), LvalueRef::bind(&mut n)) as i32;
 }
 impl MoveAssignable for std_unique_ptr_int_ptrarrarr__std_default_delete_int_ptrarrarr__ {
     unsafe fn move_assign(this: LvalueRef<Self>, _: RvalueRef<Self>) -> LvalueRef<Self> {

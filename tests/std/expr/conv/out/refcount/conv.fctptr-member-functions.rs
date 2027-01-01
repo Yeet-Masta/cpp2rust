@@ -45,15 +45,19 @@ pub fn test_0() {
     let obj: Value<p1_pointer_to_noexcept_member_function_HasNoexceptMember> = Rc::new(
         RefCell::new(<p1_pointer_to_noexcept_member_function_HasNoexceptMember>::default()),
     );
-    ({ pmf.call(LvalueRef::bind(obj.as_pointer())) });
-    assert!(({ (*obj.borrow()).calls } == 1));
+    {
+        pmf.call(LvalueRef::bind(obj.as_pointer()))
+    };
+    assert!({ (*obj.borrow()).calls } == 1);
 }
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    ({ test_0() });
+    {
+        test_0()
+    };
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

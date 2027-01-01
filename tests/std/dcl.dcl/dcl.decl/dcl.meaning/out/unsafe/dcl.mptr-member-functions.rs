@@ -18,11 +18,11 @@ pub struct p2_pointer_to_member_function_HasTwoMemberFunctions {
 }
 impl p2_pointer_to_member_function_HasTwoMemberFunctions {
     pub unsafe fn first(this: LvalueRef<Self>, mut amount: i32) {
-        let this = (this.as_ptr() as *mut p2_pointer_to_member_function_HasTwoMemberFunctions);
+        let this = this.as_ptr() as *mut p2_pointer_to_member_function_HasTwoMemberFunctions;
         (*this).first_total += amount;
     }
     pub unsafe fn second(this: LvalueRef<Self>, mut amount: i32) {
-        let this = (this.as_ptr() as *mut p2_pointer_to_member_function_HasTwoMemberFunctions);
+        let this = this.as_ptr() as *mut p2_pointer_to_member_function_HasTwoMemberFunctions;
         (*this).second_total += amount;
     }
     pub unsafe fn constructor_1(this: *mut Self) {
@@ -49,15 +49,15 @@ pub unsafe fn test_0() {
     let mut obj: p2_pointer_to_member_function_HasTwoMemberFunctions =
         <p2_pointer_to_member_function_HasTwoMemberFunctions>::default();
     pmf.call(LvalueRef::bind(&mut obj), 3);
-    assert!(((obj.first_total) == (3)));
-    assert!(((obj.second_total) == (0)));
+    assert!((obj.first_total) == (3));
+    assert!((obj.second_total) == (0));
     pmf = MemberFunctionPointer::new(Some(
         p2_pointer_to_member_function_HasTwoMemberFunctions::second
             as unsafe fn(LvalueRef<p2_pointer_to_member_function_HasTwoMemberFunctions>, i32),
     ));
     pmf.call(LvalueRef::bind(&mut obj), 4);
-    assert!(((obj.first_total) == (3)));
-    assert!(((obj.second_total) == (4)));
+    assert!((obj.first_total) == (3));
+    assert!((obj.second_total) == (4));
 }
 pub fn main() {
     unsafe {

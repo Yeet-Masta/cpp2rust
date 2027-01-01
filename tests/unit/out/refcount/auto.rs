@@ -14,9 +14,9 @@ fn main_0() -> i32 {
     let mut x1: i32 = 1;
     let mut x2: i16 = 2_i16;
     let mut x3: u32 = 4_u32;
-    object!(mut v, (CxxVector<i32>), |v| CxxVector::construct((v), ()));
-    CxxVector::push_back((&mut v), (1));
-    CxxVector::push_back((&mut v), (2));
+    object!(mut v, CxxVector<i32>, |v| CxxVector::construct(v, ()));
+    CxxVector::push_back(&mut v, 1);
+    CxxVector::push_back(&mut v, 2);
     let mut sum: i32 = 0;
     {
         let __begin1: Value<RandomAccessIterator<i32>> = Rc::new(RefCell::new((v).begin()));
@@ -26,13 +26,13 @@ fn main_0() -> i32 {
             (__end1.as_pointer()).bind_lvalue_const(),
         ) {
             let mut elem: i32 =
-                ((Indirection::indirection((__begin1.as_pointer()).bind_lvalue_const()))
+                (Indirection::indirection((__begin1.as_pointer()).bind_lvalue_const()))
                     .as_pointer()
-                    .read());
+                    .read();
             sum += elem;
         }
     }
-    assert!((sum == 3));
+    assert!(sum == 3);
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

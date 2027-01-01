@@ -56,7 +56,7 @@ impl std___cpp2rust_tuple_elements_0__int__E__G_ {
             RvalueRef::bind((rest_2).clone()),
             RvalueRef::bind((rest_3).clone()),
         );
-        field!(this, element).write((first.read()));
+        field!(this, element).write(first.read());
     }
 }
 #[derive(TypeTraits)]
@@ -86,7 +86,7 @@ impl std___cpp2rust_tuple_elements_1__E__G_ {
             tag,
             RvalueRef::bind((rest).clone()),
         );
-        field!(this, element).write((*first.upgrade().deref()));
+        field!(this, element).write(*first.upgrade().deref());
     }
 }
 #[derive(TypeTraits)]
@@ -111,7 +111,7 @@ impl std___cpp2rust_tuple_elements_2__G_ {
     ) {
         let first = first.as_pointer();
         field!(this, __base).write(<std___cpp2rust_tuple_elements_3_>::default());
-        field!(this, element).write((*first.upgrade().deref()));
+        field!(this, element).write(*first.upgrade().deref());
     }
 }
 #[derive(TypeTraits)]
@@ -158,7 +158,7 @@ impl std___cpp2rust_tuple_elements_0__E__int_ {
             tag,
             RvalueRef::bind((rest).clone()),
         );
-        field!(this, element).write((*first.upgrade().deref()));
+        field!(this, element).write(*first.upgrade().deref());
     }
 }
 #[derive(TypeTraits)]
@@ -183,7 +183,7 @@ impl std___cpp2rust_tuple_elements_1__int_ {
     ) {
         let first = first.as_pointer();
         field!(this, __base).write(<std___cpp2rust_tuple_elements_2_>::default());
-        field!(this, element).write((first.read()));
+        field!(this, element).write(first.read());
     }
 }
 #[derive(TypeTraits)]
@@ -385,7 +385,7 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    object!(t, (std_tuple_int__E__G_), |t| {
+    object!(t, std_tuple_int__E__G_, |t| {
         temporary!(__tmp_0: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_1: Value<E > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_2: Value<G > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -396,7 +396,7 @@ fn main_0() -> i32 {
             RvalueRef::bind(temporary!(__tmp_2 = Rc::new(RefCell::new(<G>::default())))),
         )
     });
-    let __decomp_11: Value<std_tuple_int__E__G_> = Rc::new(RefCell::new((*t.borrow())));
+    let __decomp_11: Value<std_tuple_int__E__G_> = Rc::new(RefCell::new(*t.borrow()));
     let a: Ptr<i32> = ({ get_7(RvalueRef::bind(__decomp_11.as_pointer())) }).as_pointer();
     let b: Ptr<E> = ({ get_8(RvalueRef::bind(__decomp_11.as_pointer())) }).as_pointer();
     let c: Ptr<G> = ({ get_9(RvalueRef::bind(__decomp_11.as_pointer())) }).as_pointer();
@@ -405,15 +405,15 @@ fn main_0() -> i32 {
         .with_mut(|__v| __v.postfix_inc());
     printf!(
         b"%d %d %d %d %zu\n",
-        (a.read()),
-        ({ E::f(LvalueRef::bind((b).clone()),) }),
-        ({ G::g(LvalueRef::bind((c).clone()),) }),
-        (({ get_5(LvalueRef::bind(t.as_pointer()),) })
+        a.read(),
+        { E::f(LvalueRef::bind((b).clone()),) },
+        { G::g(LvalueRef::bind((c).clone()),) },
+        ({ get_5(LvalueRef::bind(t.as_pointer()),) })
             .as_pointer()
-            .read()),
+            .read(),
         8usize
     );
-    object!(u, (std_tuple_E__int_), |u| {
+    object!(u, std_tuple_E__int_, |u| {
         temporary!(__tmp_3: Value<E > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_4: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         std_tuple_E__int_::constructor_3_1(
@@ -424,14 +424,14 @@ fn main_0() -> i32 {
     });
     printf!(
         b"%d\n",
-        ((({ get_6(LvalueRef::bind(u.as_pointer()),) })
+        (({ get_6(LvalueRef::bind(u.as_pointer()),) })
             .as_pointer()
             .read())
             + ({
                 E::f(LvalueRef::bind(
                     ({ get_10(LvalueRef::bind(u.as_pointer())) }).as_pointer(),
                 ))
-            }))
+            })
     );
     return 0;
 }

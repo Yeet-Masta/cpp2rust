@@ -19,10 +19,10 @@ pub struct __jmp_buf_tag {
 }
 pub unsafe fn __cpp2rust_save_mask_0(mut env: *mut __jmp_buf_tag, mut save: i32) -> *mut u64 {
     (*env).__mask_was_saved = save;
-    if (save != 0) {
+    if save != 0 {
         let mut error: i32 = 0;
         (*env).__saved_mask = {
-            let (__mask, __error) = libcc2rs::signal_mask((-1_i32), (0_u64));
+            let (__mask, __error) = libcc2rs::signal_mask(-1_i32, 0_u64);
             (&mut error as *mut i32).write(__error);
             __mask
         };
@@ -30,18 +30,18 @@ pub unsafe fn __cpp2rust_save_mask_0(mut env: *mut __jmp_buf_tag, mut save: i32)
     return (*env).__target.as_mut_ptr();
 }
 pub unsafe fn longjmp_1(mut env: *mut __jmp_buf_tag, mut value: i32) {
-    if ((*env).__mask_was_saved != 0) {
+    if (*env).__mask_was_saved != 0 {
         let mut error: i32 = 0;
         {
-            let (__mask, __error) = libcc2rs::signal_mask((2), ((*env).__saved_mask));
+            let (__mask, __error) = libcc2rs::signal_mask(2, (*env).__saved_mask);
             (&mut error as *mut i32).write(__error);
             __mask
         };
     }
     libcc2rs::long_jump(
-        ((*env).__target[(0) as usize]),
-        ((*env).__target[(1) as usize]),
-        (value),
+        (*env).__target[(0) as usize],
+        (*env).__target[(1) as usize],
+        value,
     );
 }
 pub static mut env_2: libcc2rs::LazyStatic<[__jmp_buf_tag; 1]> =
@@ -61,7 +61,7 @@ pub unsafe fn run_3(mut x: i32) -> i32 {
                         goto!('__setjmp_1);
                     }
                     s = std::slice::from_raw_parts(
-                        (c"local".as_ptr()),
+                        c"local".as_ptr(),
                         (0..)
                             .take_while(|&i| *(c"local".as_ptr()).add(i) != 0)
                             .count()
@@ -72,9 +72,9 @@ pub unsafe fn run_3(mut x: i32) -> i32 {
                     v = {
                         let mut __v: CxxVector<i32> = ZeroInitialization::zero_init();
                         Constructor::construct(
-                            (&raw mut __v),
+                            &raw mut __v,
                             (
-                                (&mut (CxxInitializerList::new((&mut ([1, 2]) as *const i32), 2)))
+                                (&mut (CxxInitializerList::new(&mut ([1, 2]) as *const i32, 2)))
                                     .bind_parameter_object(),
                             ),
                         );
@@ -91,32 +91,32 @@ pub unsafe fn run_3(mut x: i32) -> i32 {
                         ),
                     );
                     {
-                        (s).append_chars(&[('!' as libc::c_char)]);
+                        (s).append_chars(&['!' as libc::c_char]);
                     };
-                    CxxVector::push_back((&mut v).bind_lvalue(), (r));
-                    if ((r) < (x)) {
+                    CxxVector::push_back((&mut v).bind_lvalue(), r);
+                    if (r) < (x) {
                         longjmp_1(
                             (*libcc2rs::LazyStatic::get(&raw mut env_2)).as_mut_ptr(),
-                            ((r) + (1)),
+                            (r) + (1),
                         );
                     }
                     {
                         {
-                            match (({
-                                (*libcc2rs::cout_unsafe()).put_str(&string_bytes((&s)));
+                            match ({
+                                (*libcc2rs::cout_unsafe()).put_str(&string_bytes(&s));
                                 &raw mut (*libcc2rs::cout_unsafe())
-                            } as *mut Stream),)
+                            } as *mut Stream,)
                             {
                                 (__tmp_0,) => {
-                                    (*__tmp_0).put((((v).size()) as u64));
+                                    (*__tmp_0).put(((v).size()) as u64);
                                 }
                             };
                             {
-                                (*libcc2rs::cout_unsafe()).put((r));
+                                (*libcc2rs::cout_unsafe()).put(r);
                             }
                         };
                         {
-                            (*libcc2rs::cout_unsafe()).put(('\n' as libc::c_char));
+                            (*libcc2rs::cout_unsafe()).put('\n' as libc::c_char);
                         }
                     };
                     return ::libcc2rs::Flow::Return(r);
@@ -144,10 +144,10 @@ unsafe fn main_0() -> i32 {
     {
         {
             let mut __tmp_1 = { run_3(3) };
-            (*libcc2rs::cout_unsafe()).put((__tmp_1));
+            (*libcc2rs::cout_unsafe()).put(__tmp_1);
         };
         {
-            (*libcc2rs::cout_unsafe()).put(('\n' as libc::c_char));
+            (*libcc2rs::cout_unsafe()).put('\n' as libc::c_char);
         }
     };
     match ::libcc2rs::catch::<()>(&["i"], || unsafe {
@@ -161,16 +161,16 @@ unsafe fn main_0() -> i32 {
                         }
                     }
                     '__setjmp_1: {
-                        if ((__jumps.set_unsafe(
+                        if (__jumps.set_unsafe(
                             0,
                             __cpp2rust_save_mask_0(
                                 (*libcc2rs::LazyStatic::get(&raw mut env_2)).as_mut_ptr(),
                                 0,
                             ),
-                        )) == (0))
+                        )) == (0)
                         {
                             ::libcc2rs::throw_unsafe(
-                                (Box::leak(Box::new(5)) as *mut i32),
+                                Box::leak(Box::new(5)) as *mut i32,
                                 "int",
                                 [("i", |__p| Box::new(__p))],
                             );
@@ -189,13 +189,13 @@ unsafe fn main_0() -> i32 {
         Ok(::libcc2rs::Flow::Next) => {}
         Err(__caught) => {
             if let Some(__thrown) = __caught.get::<*mut i32>("i") {
-                let mut e: i32 = (*__thrown);
+                let mut e: i32 = *__thrown;
                 {
                     {
-                        (*libcc2rs::cout_unsafe()).put((e));
+                        (*libcc2rs::cout_unsafe()).put(e);
                     };
                     {
-                        (*libcc2rs::cout_unsafe()).put(('\n' as libc::c_char));
+                        (*libcc2rs::cout_unsafe()).put('\n' as libc::c_char);
                     }
                 };
             } else {

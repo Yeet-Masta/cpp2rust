@@ -36,15 +36,15 @@ pub unsafe fn fill_1(mut out: *mut ::libc::c_void, mut cap: usize) {
     src[(5) as usize] = 0_u8;
     src[(6) as usize] = 0_u8;
     src[(7) as usize] = 1_u8;
-    let mut n: usize = (if ((::std::mem::size_of::<[u8; 16]>()) < (cap)) {
-        (::std::mem::size_of::<[u8; 16]>() as u64)
+    let mut n: usize = if (::std::mem::size_of::<[u8; 16]>()) < (cap) {
+        ::std::mem::size_of::<[u8; 16]>() as u64
     } else {
-        (cap as u64)
-    } as usize);
+        cap as u64
+    } as usize;
     {
-        let mut __tmp_0 = { (src.as_mut_ptr() as *const ::libc::c_void) };
+        let mut __tmp_0 = { src.as_mut_ptr() as *const ::libc::c_void };
         if (n) != 0 {
-            ::std::ptr::copy_nonoverlapping((__tmp_0), (out), (n))
+            ::std::ptr::copy_nonoverlapping(__tmp_0, out, n)
         }
         (out)
     };
@@ -58,23 +58,23 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     let mut c: Container = <Container>::default();
     {
-        let mut __tmp_1 = { ((&mut c as *mut Container) as *mut ::libc::c_void) };
+        let mut __tmp_1 = { (&mut c as *mut Container) as *mut ::libc::c_void };
         let byte_0 = (__tmp_1) as *mut u8;
         for offset in 0..(::std::mem::size_of::<Container>()) {
             *byte_0.offset(offset as isize) = (0) as u8;
         }
         (__tmp_1)
     };
-    ({
-        let _out: *mut ::libc::c_void = ((&mut c.view as *mut anon_0) as *mut ::libc::c_void);
+    {
+        let _out: *mut ::libc::c_void = (&mut c.view as *mut anon_0) as *mut ::libc::c_void;
         let _cap: usize = ::std::mem::size_of::<anon_0>();
         fill_1(_out, _cap)
-    });
-    assert!(((c.view.h.code as i32) == (2)));
-    assert!((((*((&mut c.view.h.lo as *mut u16) as *mut u8).offset((0) as isize)) as i32) == (0)));
-    assert!((((*((&mut c.view.h.lo as *mut u16) as *mut u8).offset((1) as isize)) as i32) == (80)));
-    assert!(((c.view.raw_[(0) as usize] as i32) == (2)));
-    assert!((((c.view.raw_[(3) as usize] as u8) as i32) == (80)));
+    };
+    assert!((c.view.h.code as i32) == (2));
+    assert!(((*((&mut c.view.h.lo as *mut u16) as *mut u8).offset((0) as isize)) as i32) == (0));
+    assert!(((*((&mut c.view.h.lo as *mut u16) as *mut u8).offset((1) as isize)) as i32) == (80));
+    assert!((c.view.raw_[(0) as usize] as i32) == (2));
+    assert!(((c.view.raw_[(3) as usize] as u8) as i32) == (80));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

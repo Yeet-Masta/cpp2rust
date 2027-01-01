@@ -21,12 +21,12 @@ pub struct Pair {
 }
 impl Pair {
     pub unsafe fn constructor_3(this: *mut Self, _a0: RvalueRef<Pair>) {
-        let _a0 = (_a0.as_ptr() as *mut Pair);
+        let _a0 = _a0.as_ptr() as *mut Pair;
         (&raw mut (*this).image_id).write((*_a0).image_id);
         (&raw mut (*this).sampler_id).write((*_a0).sampler_id);
-        (&raw mut (*this).name).write(std::mem::replace((&mut (*_a0).name), vec![0]));
+        (&raw mut (*this).name).write(std::mem::replace(&mut (*_a0).name, vec![0]));
         (&raw mut (*this).counts).write(std::array::from_fn::<_, 3, _>(|__i: usize| {
-            (*_a0).counts[(__i)]
+            (*_a0).counts[__i]
         }));
     }
     pub unsafe fn constructor_1(this: *mut Self) {
@@ -52,7 +52,7 @@ impl Outer {
         (&raw mut (*this).value).write(0_i32);
     }
     pub unsafe fn constructor_3(this: *mut Self, _a0: RvalueRef<Outer>) {
-        let _a0 = (_a0.as_ptr() as *mut Outer);
+        let _a0 = _a0.as_ptr() as *mut Outer;
         Pair::constructor_3(&raw mut (*this).pair, RvalueRef::bind(&mut (*_a0).pair));
         (&raw mut (*this).value).write((*_a0).value);
     }
@@ -73,18 +73,18 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    object!(v, (CxxVector<Pair>), |v| {
+    object!(v, CxxVector<Pair>, |v| {
         temporary!(__tmp_0: [ Pair ; 3] = ZeroInitialization::zero_init());
         Constructor::construct(
-            (v),
+            v,
             ((&mut (CxxInitializerList::new(
-                (temporary!(
+                temporary!(
                     __tmp_0 = [
                         Pair {
                             image_id: 1,
                             sampler_id: 2,
                             name: std::slice::from_raw_parts(
-                                (c"a".as_ptr()),
+                                c"a".as_ptr(),
                                 (0..).take_while(|&i| *(c"a".as_ptr()).add(i) != 0).count() + 1
                             )
                             .to_vec(),
@@ -94,7 +94,7 @@ unsafe fn main_0() -> i32 {
                             image_id: 3,
                             sampler_id: 4,
                             name: std::slice::from_raw_parts(
-                                (c"b".as_ptr()),
+                                c"b".as_ptr(),
                                 (0..).take_while(|&i| *(c"b".as_ptr()).add(i) != 0).count() + 1
                             )
                             .to_vec(),
@@ -104,14 +104,14 @@ unsafe fn main_0() -> i32 {
                             image_id: 3,
                             sampler_id: 5,
                             name: std::slice::from_raw_parts(
-                                (c"c".as_ptr()),
+                                c"c".as_ptr(),
                                 (0..).take_while(|&i| *(c"c".as_ptr()).add(i) != 0).count() + 1
                             )
                             .to_vec(),
                             counts: [7, 8, 9,],
                         },
                     ]
-                ) as *const Pair),
+                ) as *const Pair,
                 3,
             )))
                 .bind_parameter_object(),),
@@ -120,7 +120,7 @@ unsafe fn main_0() -> i32 {
     let mut image_id: i32 = 3;
     let mut sampler_id: i32 = 5;
     let mut name: Vec<libc::c_char> = std::slice::from_raw_parts(
-        (c"d".as_ptr()),
+        c"d".as_ptr(),
         (0..).take_while(|&i| *(c"d".as_ptr()).add(i) != 0).count() + 1,
     )
     .to_vec();
@@ -132,7 +132,7 @@ unsafe fn main_0() -> i32 {
             image_id: 9,
             sampler_id: 8,
             name: std::slice::from_raw_parts(
-                (c"z".as_ptr()),
+                c"z".as_ptr(),
                 (0..).take_while(|&i| *(c"z".as_ptr()).add(i) != 0).count() + 1,
             )
             .to_vec(),
@@ -141,10 +141,10 @@ unsafe fn main_0() -> i32 {
         value: 4,
     };
     let _dtor_pair = DestroyGuard::new(&raw mut pair);
-    object!(it, (RandomAccessIterator<Pair>), |it| {
+    object!(it, RandomAccessIterator<Pair>, |it| {
         temporary!(__tmp_1: RandomAccessIterator<Pair> = ZeroInitialization::zero_init());
         temporary!(__tmp_2: RandomAccessIterator<Pair> = ZeroInitialization::zero_init());
-        ({
+        {
             temporary!(__tmp_1 = (v).begin());
             temporary!(__tmp_2 = (v).end());
             find_if_1(
@@ -157,17 +157,17 @@ unsafe fn main_0() -> i32 {
                         let sampler_id: i32 = sampler_id;
                     },
                     |p: LvalueRef<Const<Pair>>| -> bool {
-                        let p = (p.as_ptr() as *const Pair);
+                        let p = p.as_ptr() as *const Pair;
                         return (((*p).image_id) == (image_id))
                             && (((*p).sampler_id) == (sampler_id));
                     }
                 ),
             )
-        })
+        }
     });
     libc::printf(
         c"%s\n".as_ptr() as *const libc::c_char,
-        (((*Indirection::indirection((&mut it).bind_lvalue_const()).as_ptr()).name).as_ptr()),
+        ((*Indirection::indirection((&mut it).bind_lvalue_const()).as_ptr()).name).as_ptr(),
     );
     let mut set: FnPtr<fn(LvalueRef<Pair>, LvalueRef<Outer>) -> usize> = lambda!(
         {
@@ -179,32 +179,32 @@ unsafe fn main_0() -> i32 {
             let sampler_id: *mut i32 = &mut sampler_id;
         },
         |p: LvalueRef<Pair>, o: LvalueRef<Outer>| -> usize {
-            let p = (p.as_ptr() as *mut Pair);
-            let o = (o.as_ptr() as *mut Outer);
+            let p = p.as_ptr() as *mut Pair;
+            let o = o.as_ptr() as *mut Outer;
             (*p).image_id = (*image_id).postfix_inc();
             {
                 temporary!(__tmp_3: Vec<libc::c_char> = ZeroInitialization::zero_init());
                 {
                     (*p).name = std::mem::replace(
-                        (&mut (*(temporary!(
+                        &mut (*(temporary!(
                             __tmp_3 = {
-                                let mut __s = ((*name).clone());
+                                let mut __s = (*name).clone();
                                 __s.append_chars(((*p).name).chars());
                                 __s
                             }
-                        )))),
+                        ))),
                         vec![0],
                     );
                 }
             };
-            (*p).counts[(*counts) as usize] = (*counts);
-            (*o).value += (*value);
+            (*p).counts[(*counts) as usize] = *counts;
+            (*o).value += *value;
             (*o).pair.image_id += (*pair).pair.image_id;
-            let mut q: *mut i32 = (&mut (*p).sampler_id as *mut i32);
-            (*q) += (*sampler_id);
+            let mut q: *mut i32 = &mut (*p).sampler_id as *mut i32;
+            (*q) += *sampler_id;
             (*image_id) += (*pair).value;
-            return (::std::mem::offset_of!(Plain, value) as usize)
-                .wrapping_add(((*value) as usize));
+            return ((::std::mem::offset_of!(Plain, value)) as usize)
+                .wrapping_add((*value) as usize);
         }
     );
     let mut o: Outer = Outer {
@@ -212,7 +212,7 @@ unsafe fn main_0() -> i32 {
             image_id: 0,
             sampler_id: 0,
             name: std::slice::from_raw_parts(
-                (c"".as_ptr()),
+                c"".as_ptr(),
                 (0..).take_while(|&i| *(c"".as_ptr()).add(i) != 0).count() + 1,
             )
             .to_vec(),
@@ -223,17 +223,17 @@ unsafe fn main_0() -> i32 {
     let _dtor_o = DestroyGuard::new(&raw mut o);
     libc::printf(
         c"%zu %zu\n".as_ptr() as *const libc::c_char,
-        (set.call(
-            LvalueRef::bind(&mut (*(v).element((0_usize)))),
+        set.call(
+            LvalueRef::bind(&mut (*(v).element(0_usize))),
             LvalueRef::bind(&mut o),
-        )),
-        (set.call(
+        ),
+        set.call(
             LvalueRef::bind(
                 &mut (*((Indirection::indirection((&mut it).bind_lvalue_const())).as_ptr()
                     as *mut Pair)),
             ),
             LvalueRef::bind(&mut o),
-        )),
+        ),
     );
     let mut nested: FnPtr<fn() -> i32> = lambda!(
         {
@@ -258,16 +258,16 @@ unsafe fn main_0() -> i32 {
                             let value: i32 = value;
                         },
                         || -> i32 {
-                            return (((*o).value) + (value));
+                            return ((*o).value) + (value);
                         }
                     )
                     .call();
                 }
             )
-            .call((o));
+            .call(o);
         }
     );
-    libc::printf(c"%d\n".as_ptr() as *const libc::c_char, (nested.call()));
+    libc::printf(c"%d\n".as_ptr() as *const libc::c_char, nested.call());
     {
         let mut __begin1: RandomAccessIterator<Pair> = (v).begin();
         let mut __end1: RandomAccessIterator<Pair> = (v).end();
@@ -280,20 +280,20 @@ unsafe fn main_0() -> i32 {
                     as *mut Pair));
             libc::printf(
                 c"%d %d %s %d\n".as_ptr() as *const libc::c_char,
-                ((*p).image_id),
-                ((*p).sampler_id),
-                (((*p).name).as_ptr()),
-                ((*p).counts[(1) as usize]),
+                (*p).image_id,
+                (*p).sampler_id,
+                ((*p).name).as_ptr(),
+                (*p).counts[(1) as usize],
             );
         }
     }
     libc::printf(
         c"%d %d %s %d %s\n".as_ptr() as *const libc::c_char,
-        (o.pair.image_id),
-        (o.value),
-        ((o.pair.name).as_ptr()),
-        (image_id),
-        ((name).as_ptr()),
+        o.pair.image_id,
+        o.value,
+        (o.pair.name).as_ptr(),
+        image_id,
+        (name).as_ptr(),
     );
     0
 }
@@ -303,8 +303,8 @@ pub unsafe fn find_if_1(
     last: ParameterObject<RandomAccessIterator<Pair>>,
     mut pred: FnPtr<fn(LvalueRef<Const<Pair>>) -> bool>,
 ) {
-    let first = (first.as_ptr() as *mut RandomAccessIterator<Pair>);
-    let last = (last.as_ptr() as *mut RandomAccessIterator<Pair>);
+    let first = first.as_ptr() as *mut RandomAccessIterator<Pair>;
+    let last = last.as_ptr() as *mut RandomAccessIterator<Pair>;
     'loop_: while (NotEqualComparable::is_not_equal(
         (first).bind_lvalue_const(),
         (last).bind_lvalue_const(),
@@ -313,20 +313,20 @@ pub unsafe fn find_if_1(
     )))) {
         PrefixIncrement::prefix_increment((first).bind_lvalue()).as_ptr();
     }
-    Constructor::construct((__return), ((first).bind_rvalue(),));
+    Constructor::construct(__return, ((first).bind_rvalue(),));
     return;
 }
 impl Constructor<(LvalueRef<Const<Self>>,)> for Pair {
     unsafe fn construct(__return: *mut Self, __args: (LvalueRef<Const<Self>>,)) {
         let (args,) = __args;
-        let args = (args.as_ptr() as *const Self);
+        let args = args.as_ptr() as *const Self;
         __return.write((*args).clone());
     }
 }
 impl Constructor<(RvalueRef<Self>,)> for Pair {
     unsafe fn construct(__return: *mut Self, __args: (RvalueRef<Self>,)) {
         let (args,) = __args;
-        let args = (args.as_ptr() as *mut Self);
+        let args = args.as_ptr() as *mut Self;
         Pair::constructor_3(__return, RvalueRef::bind(args));
     }
 }

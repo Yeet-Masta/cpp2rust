@@ -82,34 +82,40 @@ pub fn test_0() {
     let obj: Value<p6_array_of_pointers_to_member_functions_HasThreeMemberFunctions> = Rc::new(
         RefCell::new(<p6_array_of_pointers_to_member_functions_HasThreeMemberFunctions>::default()),
     );
-    ({
+    {
         ({ ((*functions.borrow())[(0) as usize]).clone() }).call(LvalueRef::bind(obj.as_pointer()))
-    });
-    assert!(({ (*obj.borrow()).first_calls } == 0));
-    assert!(({ (*obj.borrow()).second_calls } == 0));
-    assert!(({ (*obj.borrow()).third_calls } == 1));
+    };
+    assert!({ (*obj.borrow()).first_calls } == 0);
+    assert!({ (*obj.borrow()).second_calls } == 0);
+    assert!({ (*obj.borrow()).third_calls } == 1);
     let mut element: Ptr<
         MemberFunctionPointer<
             FnPtr<fn(LvalueRef<p6_array_of_pointers_to_member_functions_HasThreeMemberFunctions>)>,
         >,
     > = functions.decay();
     element.prefix_inc();
-    assert!(({ (element).clone() } == { (functions.decay().offset(1)) }));
-    ({ (element.read()).call(LvalueRef::bind(obj.as_pointer())) });
-    assert!(({ (*obj.borrow()).first_calls } == 1));
-    assert!(({ (*obj.borrow()).second_calls } == 0));
-    assert!(({ (*obj.borrow()).third_calls } == 1));
-    ({ (elem!(element, 1).read()).call(LvalueRef::bind(obj.as_pointer())) });
-    assert!(({ (*obj.borrow()).first_calls } == 1));
-    assert!(({ (*obj.borrow()).second_calls } == 1));
-    assert!(({ (*obj.borrow()).third_calls } == 1));
+    assert!({ (element).clone() } == { functions.decay().offset(1) });
+    {
+        (element.read()).call(LvalueRef::bind(obj.as_pointer()))
+    };
+    assert!({ (*obj.borrow()).first_calls } == 1);
+    assert!({ (*obj.borrow()).second_calls } == 0);
+    assert!({ (*obj.borrow()).third_calls } == 1);
+    {
+        (elem!(element, 1).read()).call(LvalueRef::bind(obj.as_pointer()))
+    };
+    assert!({ (*obj.borrow()).first_calls } == 1);
+    assert!({ (*obj.borrow()).second_calls } == 1);
+    assert!({ (*obj.borrow()).third_calls } == 1);
 }
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    ({ test_0() });
+    {
+        test_0()
+    };
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

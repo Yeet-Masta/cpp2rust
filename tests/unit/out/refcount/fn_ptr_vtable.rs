@@ -30,7 +30,7 @@ pub fn int_create_1(mut val: i32) -> AnyPtr {
     return (storage_0.with(|v| v.as_pointer())).to_any();
 }
 pub fn int_get_2(mut p: AnyPtr) -> i32 {
-    return (p.reinterpret_cast::<i32>().read());
+    return p.reinterpret_cast::<i32>().read();
 }
 pub fn int_destroy_3(mut p: AnyPtr) {
     p.reinterpret_cast::<i32>().write(0);
@@ -45,15 +45,17 @@ fn main_0() -> i32 {
         get: FnPtr::<fn(AnyPtr) -> i32>::new(int_get_2),
         destroy: FnPtr::<fn(AnyPtr)>::new(int_destroy_3),
     };
-    assert!((!((vt.create).is_null())));
-    assert!((!((vt.get).is_null())));
-    assert!((!((vt.destroy).is_null())));
-    let mut obj: AnyPtr = ({ vt.create.call(42) });
-    assert!((({ vt.get.call((obj).clone(),) }) == 42));
-    ({ vt.destroy.call((obj).clone()) });
-    assert!((storage_0.with(|rc| *rc.borrow()) == 0));
+    assert!(!((vt.create).is_null()));
+    assert!(!((vt.get).is_null()));
+    assert!(!((vt.destroy).is_null()));
+    let mut obj: AnyPtr = { vt.create.call(42) };
+    assert!(({ vt.get.call((obj).clone(),) }) == 42);
+    {
+        vt.destroy.call((obj).clone())
+    };
+    assert!(storage_0.with(|rc| *rc.borrow()) == 0);
     vt.get = FnPtr::<fn(AnyPtr) -> i32>::null();
-    assert!(((vt.get).is_null()));
+    assert!((vt.get).is_null());
     return 0;
 }
 pub fn __cpp2rust_init_globals() {

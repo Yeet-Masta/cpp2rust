@@ -32,8 +32,8 @@ pub struct grid {
 }
 pub fn sum_0(mut p: Ptr<i32>, mut n: i32) -> i32 {
     let mut s: i32 = 0;
-    'loop_: while (n.postfix_dec() != 0) {
-        s += (p.postfix_inc().read());
+    'loop_: while n.postfix_dec() != 0 {
+        s += p.postfix_inc().read();
     }
     return s;
 }
@@ -50,7 +50,7 @@ fn main_0() -> i32 {
     let mut end: Ptr<i32> = flat.offset((6) as isize);
     {
         let mut i: Ptr<i32> = (flat).clone();
-        'loop_: while ({ (i).clone() } < { (end).clone() }) {
+        'loop_: while { (i).clone() } < { (end).clone() } {
             'for_body: {
                 {
                     i.with_mut(|__v| *__v = *__v * 2)
@@ -61,15 +61,15 @@ fn main_0() -> i32 {
     }
     printf!(
         b"%d %d %td\n",
-        ({ sum_0((flat).clone(), 6,) }),
-        (elem!(flat, 4).read()),
+        { sum_0((flat).clone(), 6,) },
+        elem!(flat, 4).read(),
         ((end).clone() - (flat).clone()) as i64
     );
     let mut back: Ptr<i32> = (x.decay().offset((1) as isize)).elements();
     printf!(
         b"%d %d\n",
-        (elem!(back, -1_i32).read()),
-        ((back.offset(-((2) as isize))).read())
+        elem!(back, -1_i32).read(),
+        (back.offset(-((2) as isize))).read()
     );
     let c: Value<Box<[Box<[Box<[i32]>]>]>> = Rc::new(RefCell::new(
         (0..2)
@@ -82,9 +82,9 @@ fn main_0() -> i32 {
     ));
     {
         let mut i: i32 = 0;
-        'loop_: while (i < 24) {
+        'loop_: while i < 24 {
             'for_body: {
-                elem!((c.decay().decay().reinterpret_cast::<i32>()), i).write(i);
+                elem!(c.decay().decay().reinterpret_cast::<i32>(), i).write(i);
             }
             i.prefix_inc();
         }
@@ -93,7 +93,7 @@ fn main_0() -> i32 {
     printf!(
         b"%d %d %d\n",
         (*c.borrow())[(1) as usize][(2) as usize][(3) as usize],
-        (elem!(row.offset((2) as isize).decay(), 1).read()),
+        elem!(row.offset((2) as isize).decay(), 1).read(),
         ((row.offset((1) as isize)).read())[(2) as usize]
     );
     let g: Value<grid> = Rc::new(RefCell::new(grid {
@@ -109,9 +109,9 @@ fn main_0() -> i32 {
     let mut m: Ptr<i32> = array_field_ptr!(g.as_pointer(), m).elements();
     {
         let mut i: i32 = 0;
-        'loop_: while (i < 12) {
+        'loop_: while i < 12 {
             'for_body: {
-                elem!(m, i).write((i * i));
+                elem!(m, i).write(i * i);
             }
             i.prefix_inc();
         }
@@ -119,23 +119,23 @@ fn main_0() -> i32 {
     let mut q: Ptr<p> = array_field_ptr!(g.as_pointer(), q).elements();
     {
         let mut i: i32 = 0;
-        'loop_: while (i < 4) {
+        'loop_: while i < 4 {
             'for_body: {
                 {
                     field!(elem!(q, i), x).write(i);
-                    field!((q.offset((i) as isize)), y).write(-i)
+                    field!(q.offset((i) as isize), y).write(-i)
                 };
             }
             i.prefix_inc();
         }
     }
-    let mut y: Ptr<i32> = (field_ptr!(q.offset((3) as isize), y));
+    let mut y: Ptr<i32> = field_ptr!(q.offset((3) as isize), y);
     printf!(
         b"%d %d %d %d %d\n",
         (*g.borrow()).m[(2) as usize][(3) as usize],
         { (*g.borrow()).q[(1) as usize][(1) as usize].x },
         { (*g.borrow()).q[(1) as usize][(0) as usize].y },
-        (y.read()),
+        y.read(),
         { (*g.borrow()).after }
     );
     let copy: Value<Box<[i32]>> =
@@ -144,17 +144,17 @@ fn main_0() -> i32 {
         let mut __tmp_0 = { (copy.decay()).to_any() };
         (__tmp_0).memcpy(
             &((x.decay().decay()).to_any()),
-            (::std::mem::size_of::<[i32; 6]>()),
+            ::std::mem::size_of::<[i32; 6]>(),
         );
-        ((__tmp_0).clone())
+        (__tmp_0).clone()
     };
     {
         let mut __tmp_1 = { (x.decay().elements().offset((2) as isize)).to_any() };
         (__tmp_1).memcpy(
             &((copy.decay()).to_any()),
-            ((2_usize).wrapping_mul((::std::mem::size_of::<i32>() as usize))),
+            (2_usize).wrapping_mul(::std::mem::size_of::<i32>() as usize),
         );
-        ((__tmp_1).clone())
+        (__tmp_1).clone()
     };
     printf!(
         b"%d %d %d\n",
@@ -170,9 +170,9 @@ fn main_0() -> i32 {
     printf!(
         b"%s %c\n",
         s.offset((4) as isize),
-        ((elem!(s, 5).read()) as i32)
+        (elem!(s, 5).read()) as i32
     );
-    elem!(s, 3).write((('-' as i32) as i8));
+    elem!(s, 3).write(('-' as i32) as i8);
     printf!(b"%s %zu\n", (s).clone(), (s).to_c_string_iterator().count());
     0
 }

@@ -61,12 +61,12 @@ impl Default for Arena {
 pub fn operator_new_2(mut n: usize, a: LvalueRef<Arena>) -> AnyPtr {
     let a = a.as_pointer();
     printf!(b"arena %zu\n", n);
-    return ({ Arena::take(LvalueRef::bind((a).clone()), n) });
+    return { Arena::take(LvalueRef::bind((a).clone()), n) };
 }
 pub fn operator_new_arr_3(mut n: usize, a: LvalueRef<Arena>) -> AnyPtr {
     let a = a.as_pointer();
     printf!(b"arena[] %zu\n", n);
-    return ({ Arena::take(LvalueRef::bind((a).clone()), n) });
+    return { Arena::take(LvalueRef::bind((a).clone()), n) };
 }
 pub fn operator_delete_4(mut _a0: AnyPtr, _a1: LvalueRef<Arena>) {
     let _a1 = _a1.as_pointer();
@@ -89,17 +89,17 @@ pub struct Counted {
 impl Counted {
     pub fn constructor_1(this: Ptr<Self>, mut v: i32) {
         field!(this, x).write(v);
-        field!(this, y).write((v * 2));
+        field!(this, y).write(v * 2);
     }
     pub fn operator_new(mut n: usize) -> AnyPtr {
         (*live_6.with(Value::clone).borrow_mut()).prefix_inc();
         printf!(b"new %zu\n", n);
-        return libcc2rs::c_malloc((n));
+        return libcc2rs::c_malloc(n);
     }
     pub fn operator_delete(mut p: AnyPtr) {
         (*live_6.with(Value::clone).borrow_mut()).prefix_dec();
         printf!(b"delete\n");
-        libcc2rs::c_free(((p).clone()));
+        libcc2rs::c_free((p).clone());
     }
 }
 impl Destructible for Counted {
@@ -143,18 +143,18 @@ pub struct Node {
     pub next: Ptr<Node>,
 }
 pub fn make_7() -> Ptr<Node> {
-    let mut p: Ptr<Node> = libcc2rs::c_malloc((16usize)).reinterpret_cast::<Node>();
+    let mut p: Ptr<Node> = libcc2rs::c_malloc(16usize).reinterpret_cast::<Node>();
     {
         temporary!(__tmp_0: Value<Tag_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
-            let __m = ({
+            let __m = {
                 temporary!(__tmp_0 = Rc::new(RefCell::new(<Tag_>::default())));
                 operator_new_0(
                     16_usize,
                     LvalueRef::bind(__tmp_0.as_pointer()),
                     (p).to_any(),
                 )
-            });
+            };
             let __p = __m.offset(0).reinterpret_cast::<Node>();
             (__p.clone()).write(<Node>::default());
             __p
@@ -167,17 +167,17 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let mut n: Ptr<Node> = ({ make_7() });
+    let mut n: Ptr<Node> = { make_7() };
     field!(n, v).write(3);
     printf!(
         b"%d %d\n",
         field!(n, v).read(),
-        (((field!(n, next).cloned()).is_null()) as i32)
+        ((field!(n, next).cloned()).is_null()) as i32
     );
-    libcc2rs::c_free(((n).to_any()));
+    libcc2rs::c_free((n).to_any());
     let a: Value<Arena> = Rc::new(RefCell::new(<Arena>::default()));
     let mut m: Ptr<Node> = {
-        let __m = ({ operator_new_2(16_usize, LvalueRef::bind(a.as_pointer())) });
+        let __m = { operator_new_2(16_usize, LvalueRef::bind(a.as_pointer())) };
         let __p = __m.offset(0).reinterpret_cast::<Node>();
         (__p.clone()).write(Node {
             v: 4,
@@ -186,7 +186,7 @@ fn main_0() -> i32 {
         __p
     };
     let mut k: Ptr<Node> = {
-        let __m = ({ operator_new_2(16_usize, LvalueRef::bind(a.as_pointer())) });
+        let __m = { operator_new_2(16_usize, LvalueRef::bind(a.as_pointer())) };
         let __p = __m.offset(0).reinterpret_cast::<Node>();
         (__p.clone()).write(Node {
             v: 5,
@@ -202,7 +202,7 @@ fn main_0() -> i32 {
     );
     let mut q: Ptr<i32> = {
         let __n = (4_usize) as usize;
-        let __m = ({ operator_new_arr_3((__n * 4), LvalueRef::bind(a.as_pointer())) });
+        let __m = { operator_new_arr_3(__n * 4, LvalueRef::bind(a.as_pointer())) };
         let __first = __m.offset(0).reinterpret_cast::<i32>();
         {
             let __p = __first.clone().offset(0 as isize);
@@ -226,9 +226,9 @@ fn main_0() -> i32 {
         }
         __m.offset(0).reinterpret_cast::<i32>()
     };
-    printf!(b"%d %zu\n", (elem!(q, 3).read()), { (*a.borrow()).used });
+    printf!(b"%d %zu\n", elem!(q, 3).read(), { (*a.borrow()).used });
     let mut c: Ptr<Counted> = {
-        let __m = ({ Counted::operator_new(8_usize) });
+        let __m = { Counted::operator_new(8_usize) };
         let __p = __m.offset(0).reinterpret_cast::<Counted>();
         Counted::constructor_1(__p.clone(), 9);
         __p
@@ -242,12 +242,14 @@ fn main_0() -> i32 {
         let __p = (c).clone();
         if !__p.is_null() {
             Destructible::destroy(ReferenceBinding::bind_lvalue(__p.offset(0)));
-            ({ Counted::operator_delete(__p.to_any()) });
+            {
+                Counted::operator_delete(__p.to_any())
+            };
         }
     };
     printf!(b"%d\n", live_6.with(|rc| *rc.borrow()));
     let mut d: Ptr<Derived> = {
-        let __m = ({ Counted::operator_new(16_usize) });
+        let __m = { Counted::operator_new(16_usize) };
         let __p = __m.offset(0).reinterpret_cast::<Derived>();
         Derived::constructor_1(__p.clone());
         __p
@@ -257,7 +259,9 @@ fn main_0() -> i32 {
         let __p = (d).clone();
         if !__p.is_null() {
             Destructible::destroy(ReferenceBinding::bind_lvalue(__p.offset(0)));
-            ({ Counted::operator_delete(__p.to_any()) });
+            {
+                Counted::operator_delete(__p.to_any())
+            };
         }
     };
     let mut g: Ptr<Counted> = {
@@ -273,7 +277,7 @@ fn main_0() -> i32 {
         }
     };
     let mut z: Ptr<i32> = Ptr::alloc(3);
-    printf!(b"%d\n", (z.read()));
+    printf!(b"%d\n", z.read());
     z.delete();
     0
 }

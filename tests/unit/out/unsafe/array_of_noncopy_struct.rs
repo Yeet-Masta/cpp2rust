@@ -19,12 +19,12 @@ pub struct NonCopy {
 }
 impl NonCopy {
     pub unsafe fn constructor_3(this: *mut Self, _a0: RvalueRef<NonCopy>) {
-        let _a0 = (_a0.as_ptr() as *mut NonCopy);
-        Constructor::construct((&raw mut (*this).data), ((&mut (*_a0).data).bind_rvalue(),));
+        let _a0 = _a0.as_ptr() as *mut NonCopy;
+        Constructor::construct(&raw mut (*this).data, ((&mut (*_a0).data).bind_rvalue(),));
         (&raw mut (*this).tag).write((*_a0).tag);
     }
     pub unsafe fn constructor_1(this: *mut Self) {
-        Constructor::construct((&raw mut (*this).data), ());
+        Constructor::construct(&raw mut (*this).data, ());
         (&raw mut (*this).tag).write(0);
     }
 }
@@ -41,12 +41,12 @@ unsafe fn main_0() -> i32 {
     }
     let _dtor_arr = DestroyGuard::new(&raw mut arr);
     arr[(0) as usize].tag = 7;
-    CxxVector::push_back((&mut arr[(1) as usize].data).bind_lvalue(), (42));
-    assert!(((arr[(0) as usize].tag) == (7)));
-    assert!((((arr[(1) as usize].data).size()) == (1_usize)));
-    assert!(((*(arr[(1) as usize].data).element((0_usize))) == (42)));
-    assert!(((arr[(2) as usize].tag) == (0)));
-    assert!((((arr[(2) as usize].data).size()) == (0_usize)));
+    CxxVector::push_back((&mut arr[(1) as usize].data).bind_lvalue(), 42);
+    assert!((arr[(0) as usize].tag) == (7));
+    assert!(((arr[(1) as usize].data).size()) == (1_usize));
+    assert!((*(arr[(1) as usize].data).element(0_usize)) == (42));
+    assert!((arr[(2) as usize].tag) == (0));
+    assert!(((arr[(2) as usize].data).size()) == (0_usize));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

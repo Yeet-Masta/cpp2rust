@@ -14,8 +14,8 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    assert!((!(false)));
-    assert!(((1) == (1)));
+    assert!(!(false));
+    assert!((1) == (1));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

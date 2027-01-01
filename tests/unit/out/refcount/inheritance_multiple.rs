@@ -46,8 +46,8 @@ impl D {
     }
     pub fn get2(this: LvalueRef<Const<Self>>) -> i32 {
         let this = this.const_cast();
-        return ((({ B::get(LvalueRef::bind(field_ptr!(this, __base))) }) * 10)
-            + field!(this, y).read());
+        return (({ B::get(LvalueRef::bind(field_ptr!(this, __base))) }) * 10)
+            + field!(this, y).read();
     }
 }
 pub fn main() {
@@ -56,7 +56,7 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     object!(d, D::constructor_1(3, 4));
-    let e: Value<D> = Rc::new(RefCell::new((*d.borrow())));
+    let e: Value<D> = Rc::new(RefCell::new(*d.borrow()));
     let __rhs = {
         let __v: Value<D> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
         D::constructor_1(__v.as_pointer(), 5, 6);
@@ -65,9 +65,9 @@ fn main_0() -> i32 {
     (*e.borrow_mut()) = __rhs;
     printf!(
         b"%d %d %d\n",
-        ({ D::get2(LvalueRef::bind(d.as_pointer()),) }),
-        ({ D::get2(LvalueRef::bind(e.as_pointer()),) }),
-        ({ B::get(LvalueRef::bind(field_ptr!(d.as_pointer(), __base)),) })
+        { D::get2(LvalueRef::bind(d.as_pointer()),) },
+        { D::get2(LvalueRef::bind(e.as_pointer()),) },
+        { B::get(LvalueRef::bind(field_ptr!(d.as_pointer(), __base)),) }
     );
     return 0;
 }

@@ -22,77 +22,76 @@ fn main_0() -> i32 {
                         match (
                             {
                                 {
-                                    let mut __tmp_3 = { ({ to_integer_0((a) | (240_u8)) }) };
-                                    libcc2rs::cout()
-                                        .with_mut(|__v: &mut Stream| __v.put((__tmp_3)));
+                                    let mut __tmp_3 = { { to_integer_0((a) | (240_u8)) } };
+                                    libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(__tmp_3));
                                 };
                                 {
                                     libcc2rs::cout()
-                                        .with_mut(|__v: &mut Stream| __v.put((' ' as i8)));
+                                        .with_mut(|__v: &mut Stream| __v.put(' ' as i8));
                                     libcc2rs::cout()
                                 }
                             },
-                            { ({ to_integer_0(({ (*r.borrow())[(1) as usize] }) | (a)) }) },
+                            { { to_integer_0(({ (*r.borrow())[(1) as usize] }) | (a)) } },
                         ) {
                             (__tmp_2, mut __tmp_4) => {
-                                __tmp_2.with_mut(|__v: &mut Stream| __v.put((__tmp_4)));
+                                __tmp_2.with_mut(|__v: &mut Stream| __v.put(__tmp_4));
                             }
                         };
                         {
-                            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((' ' as i8)));
+                            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(' ' as i8));
                             libcc2rs::cout()
                         }
                     },
-                    { ({ to_integer_0((!(a)) & ({ (*r.borrow())[(1) as usize] })) }) },
+                    { { to_integer_0((!(a)) & ({ (*r.borrow())[(1) as usize] })) } },
                 ) {
                     (__tmp_1, mut __tmp_5) => {
-                        __tmp_1.with_mut(|__v: &mut Stream| __v.put((__tmp_5)));
+                        __tmp_1.with_mut(|__v: &mut Stream| __v.put(__tmp_5));
                     }
                 };
                 {
-                    libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((' ' as i8)));
+                    libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(' ' as i8));
                     libcc2rs::cout()
                 }
             },
-            { ({ to_integer_1((!(a)) ^ ({ (*r.borrow())[(1) as usize] })) }) },
+            { { to_integer_1((!(a)) ^ ({ (*r.borrow())[(1) as usize] })) } },
         ) {
             (__tmp_0, mut __tmp_6) => {
-                __tmp_0.with_mut(|__v: &mut Stream| __v.put((__tmp_6)));
+                __tmp_0.with_mut(|__v: &mut Stream| __v.put(__tmp_6));
             }
         };
         {
-            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(('\n' as i8)));
+            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put('\n' as i8));
         }
     };
     {
-        ((*r.borrow_mut())[(1) as usize]) |= (a);
+        ((*r.borrow_mut())[(1) as usize]) |= a;
     };
     {
         let mut __tmp_7 = { (*r.borrow())[(1) as usize] };
-        ((*r.borrow_mut())[(2) as usize]) ^= (__tmp_7);
+        ((*r.borrow_mut())[(2) as usize]) ^= __tmp_7;
     };
     {
         {
-            ((*r.borrow_mut())[(2) as usize]) &= (6_u8);
+            ((*r.borrow_mut())[(2) as usize]) &= 6_u8;
         };
         {
-            ((*r.borrow_mut())[(2) as usize]) |= (64_u8);
+            ((*r.borrow_mut())[(2) as usize]) |= 64_u8;
         }
     };
-    object!(mut v, (CxxVector<u8>), |v| CxxVector::construct(
-        (v),
-        ((3_usize), (1_u8))
+    object!(mut v, CxxVector<u8>, |v| CxxVector::construct(
+        v,
+        (3_usize, 1_u8)
     ));
-    match ((v).element((0_usize)), {
-        ((((v).element((1_usize)).read()) as u32) << (3)) as u8
+    match ((v).element(0_usize), {
+        ((((v).element(1_usize).read()) as u32) << (3)) as u8
     }) {
         (__tmp_8, mut __tmp_9) => __tmp_8.with_mut(|__b0| {
-            (*__b0) |= (__tmp_9);
+            (*__b0) |= __tmp_9;
         }),
     };
-    let x: Ptr<u8> = match ((v).element((2_usize)),) {
+    let x: Ptr<u8> = match ((v).element(2_usize),) {
         (__tmp_10,) => __tmp_10.with_mut(|__b0| {
-            (*__b0) ^= (a);
+            (*__b0) ^= a;
             (__tmp_10).clone()
         }),
     };
@@ -105,17 +104,16 @@ fn main_0() -> i32 {
             (__begin1.as_pointer()).bind_lvalue(),
             (__end1.as_pointer()).bind_lvalue_const(),
         ) {
-            let mut b: u8 =
-                ((Indirection::indirection((__begin1.as_pointer()).bind_lvalue_const()))
-                    .as_pointer()
-                    .read());
+            let mut b: u8 = (Indirection::indirection((__begin1.as_pointer()).bind_lvalue_const()))
+                .as_pointer()
+                .read();
             {
                 {
-                    let mut __tmp_11 = { ({ to_integer_0(b) }) };
-                    libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((__tmp_11)));
+                    let mut __tmp_11 = { { to_integer_0(b) } };
+                    libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(__tmp_11));
                 };
                 {
-                    libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((' ' as i8)));
+                    libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(' ' as i8));
                 }
             };
         }
@@ -124,30 +122,30 @@ fn main_0() -> i32 {
         match (
             {
                 {
-                    let mut __tmp_13 = { ({ to_integer_0({ (*r.borrow())[(1) as usize] }) }) };
-                    libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((__tmp_13)));
+                    let mut __tmp_13 = { { to_integer_0({ (*r.borrow())[(1) as usize] }) } };
+                    libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(__tmp_13));
                 };
                 {
-                    libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((' ' as i8)));
+                    libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(' ' as i8));
                     libcc2rs::cout()
                 }
             },
-            { ({ to_integer_0({ (*r.borrow())[(2) as usize] }) }) },
+            { { to_integer_0({ (*r.borrow())[(2) as usize] }) } },
         ) {
             (__tmp_12, mut __tmp_14) => {
-                __tmp_12.with_mut(|__v: &mut Stream| __v.put((__tmp_14)));
+                __tmp_12.with_mut(|__v: &mut Stream| __v.put(__tmp_14));
             }
         };
         {
-            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(('\n' as i8)));
+            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put('\n' as i8));
         }
     };
     0
 }
 pub fn to_integer_0(mut b: u8) -> i32 {
-    return (b as i32);
+    return b as i32;
 }
 pub fn to_integer_1(mut b: u8) -> u32 {
-    return (b as u32);
+    return b as u32;
 }
 pub fn __cpp2rust_init_globals() {}

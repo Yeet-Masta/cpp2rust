@@ -47,13 +47,15 @@ impl Handle_ {
     }
     pub fn get_7_struct_One(this: LvalueRef<Const<Self>>, mut next: Ptr<One>) -> i32 {
         let this = this.const_cast();
-        return ({ (((field!(this, p).cloned() - cells_0.with(|v| v.decay())) as i64) as i32) }
-            + { field!(next, value).read() });
+        return { ((field!(this, p).cloned() - cells_0.with(|v| v.decay())) as i64) as i32 } + {
+            field!(next, value).read()
+        };
     }
     pub fn get_7_struct_Two(this: LvalueRef<Const<Self>>, mut next: Ptr<Two>) -> i32 {
         let this = this.const_cast();
-        return ({ (((field!(this, p).cloned() - cells_0.with(|v| v.decay())) as i64) as i32) }
-            + { field!(next, value).read() });
+        return { ((field!(this, p).cloned() - cells_0.with(|v| v.decay())) as i64) as i32 } + {
+            field!(next, value).read()
+        };
     }
 }
 impl CopyAssignable for Handle_ {
@@ -134,14 +136,14 @@ impl Handle_ {
     pub fn operator_eq(this: LvalueRef<Const<Self>>, other: LvalueRef<Const<Handle_>>) -> bool {
         let this = this.const_cast();
         let other = other.const_cast();
-        return ({ field!(this, p).cloned() } == { field!(other, p).cloned() });
+        return { field!(this, p).cloned() } == { field!(other, p).cloned() };
     }
 }
 impl Handle_ {
     pub fn operator_lt(this: LvalueRef<Const<Self>>, other: LvalueRef<Const<Handle_>>) -> bool {
         let this = this.const_cast();
         let other = other.const_cast();
-        return ({ field!(this, p).cloned() } < { field!(other, p).cloned() });
+        return { field!(this, p).cloned() } < { field!(other, p).cloned() };
     }
 }
 pub fn main() {
@@ -167,15 +169,13 @@ fn main_0() -> i32 {
     let one: Value<One> = Rc::new(RefCell::new(<One>::default()));
     let two: Value<Two> = Rc::new(RefCell::new(<Two>::default()));
     assert!(
-        (({ Handle_::get_7_struct_One(LvalueRef::bind(c.as_pointer()), (one.as_pointer()),) })
-            == 4)
+        ({ Handle_::get_7_struct_One(LvalueRef::bind(c.as_pointer()), one.as_pointer(),) }) == 4
     );
     assert!(
-        (({ Handle_::get_7_struct_Two(LvalueRef::bind(c.as_pointer()), (two.as_pointer()),) })
-            == 5)
+        ({ Handle_::get_7_struct_Two(LvalueRef::bind(c.as_pointer()), two.as_pointer(),) }) == 5
     );
     assert!(
-        (({
+        ({
             Handle_::operator_lt(
                 LvalueRef::bind(a.as_pointer()),
                 LvalueRef::bind(b.as_pointer()),
@@ -190,22 +190,22 @@ fn main_0() -> i32 {
                 LvalueRef::bind(a.as_pointer()),
                 LvalueRef::bind(b.as_pointer()),
             )
-        })))
+        }))
     );
-    let assigned: Ptr<Handle_> = (({
+    let assigned: Ptr<Handle_> = ({
         Handle_::copy_assign(
             LvalueRef::bind(a.as_pointer()),
             LvalueRef::bind(c.as_pointer()),
         )
     })
-    .const_cast());
+    .const_cast();
     assert!(
-        (({
+        ({
             Handle_::operator_eq(
                 LvalueRef::bind(a.as_pointer()),
                 LvalueRef::bind(c.as_pointer()),
             )
-        }) && ({ (assigned).clone() } == { (a.as_pointer()) }))
+        }) && ({ (assigned).clone() } == { a.as_pointer() })
     );
     return 0;
 }

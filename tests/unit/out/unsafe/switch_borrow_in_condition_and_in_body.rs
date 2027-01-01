@@ -11,7 +11,7 @@ pub unsafe fn borrow_in_condition_and_in_body_0(mut x: i32) -> i32 {
     switch!(match x {
         __v if __v == 0 => {}
         _ => {
-            return ((x) + (1));
+            return (x) + (1);
         }
     });
     panic!("ub: non-void function does not return a value")
@@ -23,8 +23,8 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    assert!(((borrow_in_condition_and_in_body_0(0,)) == (1)));
-    assert!(((borrow_in_condition_and_in_body_0(1,)) == (2)));
+    assert!((borrow_in_condition_and_in_body_0(0,)) == (1));
+    assert!((borrow_in_condition_and_in_body_0(1,)) == (2));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

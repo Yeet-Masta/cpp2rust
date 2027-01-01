@@ -10,10 +10,10 @@ use std::rc::Rc;
 pub unsafe fn done_0(mut status: i32, mut arg: *mut ::libc::c_void) {
     libc::printf(
         (c"exit %d %s\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-        (status),
-        (arg as *mut libc::c_char),
+        status,
+        arg as *mut libc::c_char,
     );
-    libc::fflush((c_stdout()));
+    libc::fflush(c_stdout());
 }
 pub fn main() {
     unsafe {
@@ -22,79 +22,79 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut d: *mut ::libc::DIR = libc::opendir(((c"/".as_ptr().cast_mut()).cast_const()));
+    let mut d: *mut ::libc::DIR = libc::opendir((c"/".as_ptr().cast_mut()).cast_const());
     let mut a: ::libc::stat = std::mem::zeroed();
     let mut b: ::libc::stat = std::mem::zeroed();
-    libc::fstat((dirfd_foreign(d)), (&mut a as *mut ::libc::stat));
+    libc::fstat(dirfd_foreign(d), &mut a as *mut ::libc::stat);
     libc::stat(
-        ((c"/".as_ptr().cast_mut()).cast_const()),
-        (&mut b as *mut ::libc::stat),
+        (c"/".as_ptr().cast_mut()).cast_const(),
+        &mut b as *mut ::libc::stat,
     );
     libc::printf(
         (c"%d\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-        (((a.st_ino) == (b.st_ino)) as i32),
+        ((a.st_ino) == (b.st_ino)) as i32,
     );
-    libc::closedir((d));
-    let mut page: usize = ((libc::sysconf((30_i32))) as usize);
-    let mut m: *mut libc::c_char = (libc::mmap(
+    libc::closedir(d);
+    let mut page: usize = (libc::sysconf(30_i32)) as usize;
+    let mut m: *mut libc::c_char = libc::mmap(
         std::ptr::null_mut() as *mut ::libc::c_void,
         page as usize,
         ((1) | (2)) as i32,
         ((2) | (32)) as i32,
         -1_i32 as i32,
         (0 as ::libc::off_t) as i64,
-    ) as *mut libc::c_char);
-    libc::strcpy((m), ((c"hello".as_ptr().cast_mut()).cast_const()));
-    m = (libc::mremap(
+    ) as *mut libc::c_char;
+    libc::strcpy(m, (c"hello".as_ptr().cast_mut()).cast_const());
+    m = libc::mremap(
         (m as *mut ::libc::c_void) as *mut ::libc::c_void,
         page as usize,
         (3_usize).wrapping_mul(page) as usize,
         1 as i32,
-    ) as *mut libc::c_char);
-    (*m.offset(((2_usize).wrapping_mul(page)) as isize)) = (('x' as i32) as libc::c_char);
+    ) as *mut libc::c_char;
+    (*m.offset(((2_usize).wrapping_mul(page)) as isize)) = ('x' as i32) as libc::c_char;
     libc::printf(
         (c"%s %c\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-        (m),
-        ((*m.offset(((2_usize).wrapping_mul(page)) as isize)) as i32),
+        m,
+        (*m.offset(((2_usize).wrapping_mul(page)) as isize)) as i32,
     );
     libc::printf(
         (c"%d\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-        (posix_madvise_foreign((m as *mut ::libc::c_void), page, 3)),
+        posix_madvise_foreign(m as *mut ::libc::c_void, page, 3),
     );
     libc::munmap(
         (m as *mut ::libc::c_void) as *mut ::libc::c_void,
         (3_usize).wrapping_mul(page) as usize,
     );
-    let mut state: [libc::c_char; 128] = [(0 as libc::c_char); 128];
-    let mut old: *mut libc::c_char = ({
+    let mut state: [libc::c_char; 128] = [0 as libc::c_char; 128];
+    let mut old: *mut libc::c_char = {
         let ___statebuf: *mut libc::c_char = state.as_mut_ptr();
         let ___statelen: usize = ::std::mem::size_of::<[libc::c_char; 128]>();
         initstate_foreign(1_u32, ___statebuf, ___statelen)
-    });
+    };
     let mut r1: i64 = libcc2rs::c_api::random();
     let mut r2: i64 = libcc2rs::c_api::random();
     setstate_foreign(old);
     libcc2rs::c_api::random();
     setstate_foreign(state.as_mut_ptr());
-    libcc2rs::c_api::srandom((1_u32));
+    libcc2rs::c_api::srandom(1_u32);
     libc::printf(
         (c"%d %d\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-        (((libcc2rs::c_api::random()) == (r1)) as i32),
-        (((libcc2rs::c_api::random()) == (r2)) as i32),
+        ((libcc2rs::c_api::random()) == (r1)) as i32,
+        ((libcc2rs::c_api::random()) == (r2)) as i32,
     );
     let mut word: [libc::c_char; 7] = std::mem::transmute(*b"secret\0");
-    memfrob_foreign((word.as_mut_ptr() as *mut ::libc::c_void), 6_usize);
-    memfrob_foreign((word.as_mut_ptr() as *mut ::libc::c_void), 6_usize);
+    memfrob_foreign(word.as_mut_ptr() as *mut ::libc::c_void, 6_usize);
+    memfrob_foreign(word.as_mut_ptr() as *mut ::libc::c_void, 6_usize);
     libc::printf(
         (c"%s %td\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-        (word.as_mut_ptr()),
-        ((((rawmemchr_foreign((word.as_mut_ptr() as *const ::libc::c_void), ('r' as i32))
+        word.as_mut_ptr(),
+        (((rawmemchr_foreign(word.as_mut_ptr() as *const ::libc::c_void, 'r' as i32)
             as *mut libc::c_char) as usize)
             .wrapping_sub(word.as_mut_ptr() as usize)
             .cast_signed()
-            / ::std::mem::size_of::<libc::c_char>().cast_signed()) as i64),
+            / ::std::mem::size_of::<libc::c_char>().cast_signed()) as i64,
     );
-    libc::fflush((c_stdout()));
+    libc::fflush(c_stdout());
     let mut pid: i32 = fork_foreign();
     if !(pid != 0) {
         let mut fd: i32 = libc::open(
@@ -113,19 +113,19 @@ unsafe fn main_0() -> i32 {
             (args.as_mut_ptr()).cast_const(),
             (env.as_mut_ptr()).cast_const(),
         );
-        libcc2rs::cpp2rust_quick_exit((9));
+        libcc2rs::cpp2rust_quick_exit(9);
     }
     let mut status: i32 = 0_i32;
     libc::waitpid(pid as i32, (&mut status as *mut i32) as *mut i32, 0 as i32);
     libc::printf(
         (c"%d\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-        (((status) & (65280)) >> (8)),
+        ((status) & (65280)) >> (8),
     );
     libcc2rs::c_on_exit_unsafe(
-        (Some(done_0 as unsafe fn(i32, *mut ::libc::c_void))),
-        (c"bye".as_ptr().cast_mut() as *mut ::libc::c_void),
+        Some(done_0 as unsafe fn(i32, *mut ::libc::c_void)),
+        c"bye".as_ptr().cast_mut() as *mut ::libc::c_void,
     );
-    libcc2rs::cpp2rust_exit((0));
+    libcc2rs::cpp2rust_exit(0);
     0
 }
 ::libcc2rs::foreign_function_unsafe!(dirfd_foreign = dirfd(a0: *mut ::libc::DIR , ) -> i32 );

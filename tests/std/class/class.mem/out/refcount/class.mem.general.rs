@@ -29,13 +29,13 @@ impl p7_1_function_body_names_later_member_HasLaterMembers {
         {
             field!(this, stock).with_mut(|__v| *__v = *__v - amount)
         };
-        return ((field!(this, stock).read()
+        return (field!(this, stock).read()
             + ({
                 p7_1_function_body_names_later_member_HasLaterMembers::minimum(LvalueRef::bind(
                     this.clone(),
                 ))
             }))
-            + (anon_2_reserve as i32));
+            + (anon_2_reserve as i32);
     }
     pub fn minimum(this: LvalueRef<Const<Self>>) -> i32 {
         let this = this.const_cast();
@@ -55,15 +55,15 @@ pub fn test_3() {
         RefCell::new(<p7_1_function_body_names_later_member_HasLaterMembers>::default()),
     );
     assert!(
-        (({
+        ({
             p7_1_function_body_names_later_member_HasLaterMembers::take(
                 LvalueRef::bind(object.as_pointer()),
                 3,
             )
-        }) == 38)
+        }) == 38
     );
-    assert!(({ (*object.borrow()).stock } == 6));
-    assert!((stock_0.with(|rc| *rc.borrow()) == 100));
+    assert!({ (*object.borrow()).stock } == 6);
+    assert!(stock_0.with(|rc| *rc.borrow()) == 100);
 }
 thread_local!(
     pub static step_4: Value<i32> = Rc::new(RefCell::new(100));
@@ -102,22 +102,22 @@ pub fn test_6() {
         RefCell::new(<p7_2_default_argument_names_later_member_HasLaterStaticStep>::default()),
     );
     assert!(
-        (({
+        ({
             p7_2_default_argument_names_later_member_HasLaterStaticStep::advance(
                 LvalueRef::bind(object.as_pointer()),
                 step_5.with(|rc| *rc.borrow()),
             )
-        }) == 5)
+        }) == 5
     );
     assert!(
-        (({
+        ({
             p7_2_default_argument_names_later_member_HasLaterStaticStep::advance(
                 LvalueRef::bind(object.as_pointer()),
                 2,
             )
-        }) == 7)
+        }) == 7
     );
-    assert!((step_4.with(|rc| *rc.borrow()) == 100));
+    assert!(step_4.with(|rc| *rc.borrow()) == 100);
 }
 thread_local!(
     pub static member_calls_7: Value<i32> = Rc::new(RefCell::new(0_i32));
@@ -126,7 +126,7 @@ thread_local!(
     pub static base_8: Value<i32> = Rc::new(RefCell::new(100));
 );
 pub fn scaled_9(mut amount: i32) -> i32 {
-    return (amount * 1000);
+    return amount * 1000;
 }
 thread_local!(
     pub static base_10: Value<i32> = Rc::new(RefCell::new(4));
@@ -146,28 +146,39 @@ impl p7_5_default_member_initializer_names_later_member_HasLaterInitializerOpera
     pub fn scaled(this: LvalueRef<Const<Self>>, mut amount: i32) -> i32 {
         let this = this.const_cast();
         (*member_calls_7.with(Value::clone).borrow_mut()).prefix_inc();
-        return (amount * 10);
+        return amount * 10;
     }
     pub fn constructor_1(this: Ptr<Self>) {
-        field!(this, first).write((base_10.with(|rc| *rc.borrow()) + 1));
-        field!(this, second).write(( { p7_5_default_member_initializer_names_later_member_HasLaterInitializerOperands::scaled ( LvalueRef::bind(this.clone()) , field!(this , first).read() , ) } ) );
+        field!(this, first).write(base_10.with(|rc| *rc.borrow()) + 1);
+        field!(this, second).write({
+            p7_5_default_member_initializer_names_later_member_HasLaterInitializerOperands::scaled(
+                LvalueRef::bind(this.clone()),
+                field!(this, first).read(),
+            )
+        });
     }
 }
 pub fn test_11() {
     object!(object, p7_5_default_member_initializer_names_later_member_HasLaterInitializerOperands::constructor_1());
-    assert!(({ (*object.borrow()).first } == 5));
-    assert!(({ (*object.borrow()).second } == 50));
-    assert!((member_calls_7.with(|rc| *rc.borrow()) == 1));
-    assert!((base_8.with(|rc| *rc.borrow()) == 100));
+    assert!({ (*object.borrow()).first } == 5);
+    assert!({ (*object.borrow()).second } == 50);
+    assert!(member_calls_7.with(|rc| *rc.borrow()) == 1);
+    assert!(base_8.with(|rc| *rc.borrow()) == 100);
 }
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    ({ test_3() });
-    ({ test_6() });
-    ({ test_11() });
+    {
+        test_3()
+    };
+    {
+        test_6()
+    };
+    {
+        test_11()
+    };
     return 0;
 }
 pub fn __cpp2rust_init_globals() {

@@ -36,8 +36,8 @@ thread_local!(
 );
 thread_local!(
     pub static items_3: Value<Box<[Ptr<Inner>]>> = Rc::new(RefCell::new(Box::<[_]>::from([
-        (alpha_0.with(|v| v.as_pointer())),
-        (beta_1.with(|v| v.as_pointer())),
+        alpha_0.with(|v| v.as_pointer()),
+        beta_1.with(|v| v.as_pointer()),
     ])));
 );
 thread_local!(
@@ -51,56 +51,56 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     assert!(
-        (field!(
-            ({
+        field!(
+            {
                 let __idx0 = (0) as usize;
                 items_3.with(|rc| rc.borrow()[__idx0].clone())
-            }),
+            },
             value
         )
         .read()
-            == 1)
+            == 1
     );
     assert!(
-        (field!(
-            ({
+        field!(
+            {
                 let __idx0 = (1) as usize;
                 items_3.with(|rc| rc.borrow()[__idx0].clone())
-            }),
+            },
             value
         )
         .read()
-            == 2)
+            == 2
     );
-    assert!((field!({ (*obj_4.with(Value::clone).borrow()).p.clone() }, value).read() == 42));
+    assert!(field!({ (*obj_4.with(Value::clone).borrow()).p.clone() }, value).read() == 42);
     assert!(
-        (field!(
-            ({
+        field!(
+            {
                 let __idx0 = (0) as usize;
                 cache_5.with(|rc| rc.borrow()[__idx0].clone())
-            }),
+            },
             value
         )
         .read()
-            == 1)
+            == 1
     );
     assert!(
-        (field!(
-            ({
+        field!(
+            {
                 let __idx0 = (1) as usize;
                 cache_5.with(|rc| rc.borrow()[__idx0].clone())
-            }),
+            },
             value
         )
         .read()
-            == 2)
+            == 2
     );
     return 0;
 }
 thread_local!(
     static cache_5: Value<Box<[Ptr<Inner>]>> = Rc::new(RefCell::new(Box::<[_]>::from([
-        (alpha_0.with(|v| v.as_pointer())),
-        (beta_1.with(|v| v.as_pointer())),
+        alpha_0.with(|v| v.as_pointer()),
+        beta_1.with(|v| v.as_pointer()),
     ])));
 );
 pub fn __cpp2rust_init_globals() {

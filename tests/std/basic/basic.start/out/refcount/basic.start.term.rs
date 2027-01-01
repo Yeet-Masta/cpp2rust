@@ -69,14 +69,16 @@ thread_local!(
 );
 pub fn never_called_1() {
     let _ = never_constructed_2.with(|_| ());
-    ({
+    {
         Tracker::touch(LvalueRef::bind(
             never_constructed_2.with(|v| v.as_pointer()),
         ))
-    });
+    };
 }
 pub fn test_3() {
-    ({ Tracker::touch(LvalueRef::bind(global_0.with(|v| v.as_pointer()))) });
+    {
+        Tracker::touch(LvalueRef::bind(global_0.with(|v| v.as_pointer())))
+    };
 }
 thread_local!(
     static never_constructed_2: Value<Tracker> = {
@@ -118,7 +120,7 @@ thread_local!(
             let __v: Value<Tracker> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
             Tracker::constructor_1(
                 __v.as_pointer(),
-                (field!(({ local_static_during_global_init_4() }).const_cast(), tag).read() + 1),
+                field!(({ local_static_during_global_init_4() }).const_cast(), tag).read() + 1,
             );
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         }));
@@ -197,22 +199,29 @@ thread_local!(
 );
 pub fn run_local_static_12() {
     let _ = during_main_13.with(|_| ());
-    ({ Tracker::touch(LvalueRef::bind(during_main_13.with(|v| v.as_pointer()))) });
+    {
+        Tracker::touch(LvalueRef::bind(during_main_13.with(|v| v.as_pointer())))
+    };
 }
 pub fn test_14() {
-    ({ run_local_static_12() });
-    ({ run_local_static_12() });
-    ({
+    {
+        run_local_static_12()
+    };
+    {
+        run_local_static_12()
+    };
+    {
         Tracker::touch(LvalueRef::bind(
             ({ local_static_during_global_init_4() }).const_cast(),
         ))
-    });
+    };
     printf!(b"trivial %d\n", { trivial_9.with(|rc| *rc.borrow()).value });
-    ({ Tracker::touch(LvalueRef::bind(member_10.with(|v| v.as_pointer()))) });
-    printf!(
-        b"captured %d\n",
-        ({ (*capturing_11.with(Value::clone).borrow()).call() })
-    );
+    {
+        Tracker::touch(LvalueRef::bind(member_10.with(|v| v.as_pointer())))
+    };
+    printf!(b"captured %d\n", {
+        (*capturing_11.with(Value::clone).borrow()).call()
+    });
 }
 thread_local!(
     static during_init_5: Value<Tracker> = {
@@ -249,8 +258,12 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    ({ test_3() });
-    ({ test_14() });
+    {
+        test_3()
+    };
+    {
+        test_14()
+    };
     printf!(b"return from main\n");
     return 0;
 }

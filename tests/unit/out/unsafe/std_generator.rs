@@ -20,8 +20,8 @@ impl std_identity {
         this: LvalueRef<Const<Self>>,
         t_: RvalueRef<i32>,
     ) -> RvalueRef<i32> {
-        let this = (this.as_ptr() as *const std_identity);
-        let t_ = (t_.as_ptr() as *mut i32);
+        let this = this.as_ptr() as *const std_identity;
+        let t_ = t_.as_ptr() as *mut i32;
         return RvalueRef::bind(t_);
     }
 }
@@ -74,7 +74,7 @@ impl std_exception {
             Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
         },
         what: |__this| unsafe {
-            std_exception::what(LvalueRef::bind((__this.as_ptr() as *const std_exception)))
+            std_exception::what(LvalueRef::bind(__this.as_ptr() as *const std_exception))
         },
     };
     pub unsafe fn what_virtual(this: LvalueRef<Const<std_exception>>) -> *const libc::c_char {
@@ -84,15 +84,15 @@ impl std_exception {
 }
 impl std_exception {
     unsafe fn delete_virtual(__p: *mut std_exception) {
-        let __p = (__p as *mut std_exception);
+        let __p = __p as *mut std_exception;
         let __f = (*__p).__vptr.get().__delete;
         __f(__p);
     }
 }
 impl std_exception {
     unsafe fn destroy_virtual(this: LvalueRef<std_exception>) {
-        let __p = (this.as_ptr() as *mut std_exception);
-        let __p = (__p as *mut std_exception);
+        let __p = this.as_ptr() as *mut std_exception;
+        let __p = __p as *mut std_exception;
         let __f = (*__p).__vptr.get().__destroy;
         __f(__p);
     }
@@ -102,17 +102,17 @@ impl std_exception {
         (&raw mut (*this).__vptr).write(VPtr::new(&std_exception::__VTABLE_0));
     }
     pub unsafe fn constructor_2(this: *mut Self, _a0: LvalueRef<Const<std_exception>>) {
-        let _a0 = (_a0.as_ptr() as *const std_exception);
+        let _a0 = _a0.as_ptr() as *const std_exception;
         (&raw mut (*this).__vptr).write(VPtr::new(&std_exception::__VTABLE_0));
     }
     pub unsafe fn what(this: LvalueRef<Const<Self>>) -> *const libc::c_char {
-        let this = (this.as_ptr() as *const std_exception);
+        let this = this.as_ptr() as *const std_exception;
         return c"std::exception".as_ptr();
     }
 }
 impl Destructible for std_exception {
     unsafe fn destroy(this: LvalueRef<Self>) {
-        let this = (this.as_ptr() as *mut std_exception);
+        let this = this.as_ptr() as *mut std_exception;
         (&raw mut (*this).__vptr).write(VPtr::new(&std_exception::__VTABLE_0));
     }
     unsafe fn delete_object(this: *mut Self) {
@@ -153,23 +153,23 @@ pub struct std___detail___counted_iter_cat_std_ranges_filter_view_std_generator_
 #[derive(CppRecord, Destructible, TriviallyDestructible, Memberwise)]
 #[memberwise(move_assign)]
 pub struct std_counted_iterator_std_ranges_filter_view_std_generator_int__void__void____lambda_at_std_generator_cpp_100_47____Iterator_ { pub __base : std___detail___counted_iter_value_type_std_ranges_filter_view_std_generator_int__void__void____lambda_at_std_generator_cpp_100_47____Iterator_ , pub __base_1 : std___detail___counted_iter_concept_std_ranges_filter_view_std_generator_int__void__void____lambda_at_std_generator_cpp_100_47____Iterator_ , pub __base_2 : std___detail___counted_iter_cat_std_ranges_filter_view_std_generator_int__void__void____lambda_at_std_generator_cpp_100_47____Iterator_ , pub _M_current : std_ranges_filter_view_std_generator_int____lambda_at_std_generator_cpp_100_47____Iterator , _M_length : i64 , }
-impl std_counted_iterator_std_ranges_filter_view_std_generator_int__void__void____lambda_at_std_generator_cpp_100_47____Iterator_ { pub unsafe fn constructor_2(this: *mut Self, i_: ParameterObject<std_ranges_filter_view_std_generator_int____lambda_at_std_generator_cpp_100_47____Iterator >, mut n_: i64 , ) { let i_ = (i_.as_ptr() as *mut std_ranges_filter_view_std_generator_int____lambda_at_std_generator_cpp_100_47____Iterator ); (&raw mut (*this).__base).write(<std___detail___counted_iter_value_type_std_ranges_filter_view_std_generator_int__void__void____lambda_at_std_generator_cpp_100_47____Iterator_ >::default() ); (&raw mut (*this).__base_1).write(<std___detail___counted_iter_concept_std_ranges_filter_view_std_generator_int__void__void____lambda_at_std_generator_cpp_100_47____Iterator_ >::default() ); (&raw mut (*this).__base_2).write(<std___detail___counted_iter_cat_std_ranges_filter_view_std_generator_int__void__void____lambda_at_std_generator_cpp_100_47____Iterator_ >::default() ); std_ranges_filter_view_std_generator_int____lambda_at_std_generator_cpp_100_47____Iterator::constructor_5(&raw mut (*this)._M_current, RvalueRef::bind(i_ )) ;
+impl std_counted_iterator_std_ranges_filter_view_std_generator_int__void__void____lambda_at_std_generator_cpp_100_47____Iterator_ { pub unsafe fn constructor_2(this: *mut Self, i_: ParameterObject<std_ranges_filter_view_std_generator_int____lambda_at_std_generator_cpp_100_47____Iterator >, mut n_: i64 , ) { let i_ =  i_.as_ptr() as *mut std_ranges_filter_view_std_generator_int____lambda_at_std_generator_cpp_100_47____Iterator  ; (&raw mut (*this).__base).write(<std___detail___counted_iter_value_type_std_ranges_filter_view_std_generator_int__void__void____lambda_at_std_generator_cpp_100_47____Iterator_ >::default() ); (&raw mut (*this).__base_1).write(<std___detail___counted_iter_concept_std_ranges_filter_view_std_generator_int__void__void____lambda_at_std_generator_cpp_100_47____Iterator_ >::default() ); (&raw mut (*this).__base_2).write(<std___detail___counted_iter_cat_std_ranges_filter_view_std_generator_int__void__void____lambda_at_std_generator_cpp_100_47____Iterator_ >::default() ); std_ranges_filter_view_std_generator_int____lambda_at_std_generator_cpp_100_47____Iterator::constructor_5(&raw mut (*this)._M_current, RvalueRef::bind(i_ )) ;
 (&raw mut (*this)._M_length).write(n_ ); let mut __do_while = true ;
 'loop_: while __do_while || ( false ) { __do_while = false ;
-{ } } } pub unsafe fn base_5 ( this: LvalueRef<Const<Self>> , ) -> LvalueRef<Const<std_ranges_filter_view_std_generator_int____lambda_at_std_generator_cpp_100_47____Iterator >> { let this = (this.as_ptr() as *const std_counted_iterator_std_ranges_filter_view_std_generator_int__void__void____lambda_at_std_generator_cpp_100_47____Iterator_ ); return LvalueRef ::bind ( & ( * this ) . _M_current ) ;
-} pub unsafe fn count ( this: LvalueRef<Const<Self>> , ) -> i64 { let this = (this.as_ptr() as *const std_counted_iterator_std_ranges_filter_view_std_generator_int__void__void____lambda_at_std_generator_cpp_100_47____Iterator_ ); return ( * this ) . _M_length ;
-} pub unsafe fn operator_deref_8 ( this: LvalueRef<Self> , ) -> RvalueRef<i32 > { let this = (this.as_ptr() as *mut std_counted_iterator_std_ranges_filter_view_std_generator_int__void__void____lambda_at_std_generator_cpp_100_47____Iterator_ ); let mut __do_while = true ;
+{ } } } pub unsafe fn base_5 ( this: LvalueRef<Const<Self>> , ) -> LvalueRef<Const<std_ranges_filter_view_std_generator_int____lambda_at_std_generator_cpp_100_47____Iterator >> { let this =  this.as_ptr() as *const std_counted_iterator_std_ranges_filter_view_std_generator_int__void__void____lambda_at_std_generator_cpp_100_47____Iterator_  ; return LvalueRef ::bind ( & ( * this ) . _M_current ) ;
+} pub unsafe fn count ( this: LvalueRef<Const<Self>> , ) -> i64 { let this =  this.as_ptr() as *const std_counted_iterator_std_ranges_filter_view_std_generator_int__void__void____lambda_at_std_generator_cpp_100_47____Iterator_  ; return ( * this ) . _M_length ;
+} pub unsafe fn operator_deref_8 ( this: LvalueRef<Self> , ) -> RvalueRef<i32 > { let this =  this.as_ptr() as *mut std_counted_iterator_std_ranges_filter_view_std_generator_int__void__void____lambda_at_std_generator_cpp_100_47____Iterator_  ; let mut __do_while = true ;
 'loop_: while __do_while || ( false ) { __do_while = false ;
 { } } return RvalueRef ::bind ( & mut ( * ((std_ranges_filter_view_std_generator_int____lambda_at_std_generator_cpp_100_47____Iterator :: operator_deref ( LvalueRef::bind(&raw const ( * this ) . _M_current ) , ) ).as_ptr() as *mut i32 ) ) ) ;
-} pub unsafe fn operator_deref_9 ( this: LvalueRef<Const<Self>> , ) -> RvalueRef<i32 > { let this = (this.as_ptr() as *const std_counted_iterator_std_ranges_filter_view_std_generator_int__void__void____lambda_at_std_generator_cpp_100_47____Iterator_ ); let mut __do_while = true ;
+} pub unsafe fn operator_deref_9 ( this: LvalueRef<Const<Self>> , ) -> RvalueRef<i32 > { let this =  this.as_ptr() as *const std_counted_iterator_std_ranges_filter_view_std_generator_int__void__void____lambda_at_std_generator_cpp_100_47____Iterator_  ; let mut __do_while = true ;
 'loop_: while __do_while || ( false ) { __do_while = false ;
 { } } return RvalueRef ::bind ( & mut ( * ((std_ranges_filter_view_std_generator_int____lambda_at_std_generator_cpp_100_47____Iterator :: operator_deref ( LvalueRef::bind(&raw const ( * this ) . _M_current ) , ) ).as_ptr() as *mut i32 ) ) ) ;
-} pub unsafe fn operator_inc_11 ( this: LvalueRef<Self> , ) -> LvalueRef<std_counted_iterator_std_ranges_filter_view_std_generator_int__void__void____lambda_at_std_generator_cpp_100_47____Iterator_ > { let this = (this.as_ptr() as *mut std_counted_iterator_std_ranges_filter_view_std_generator_int__void__void____lambda_at_std_generator_cpp_100_47____Iterator_ ); let mut __do_while = true ;
+} pub unsafe fn operator_inc_11 ( this: LvalueRef<Self> , ) -> LvalueRef<std_counted_iterator_std_ranges_filter_view_std_generator_int__void__void____lambda_at_std_generator_cpp_100_47____Iterator_ > { let this =  this.as_ptr() as *mut std_counted_iterator_std_ranges_filter_view_std_generator_int__void__void____lambda_at_std_generator_cpp_100_47____Iterator_  ; let mut __do_while = true ;
 'loop_: while __do_while || ( false ) { __do_while = false ;
 { } } std_ranges_filter_view_std_generator_int____lambda_at_std_generator_cpp_100_47____Iterator :: operator_inc_8 ( LvalueRef::bind(&raw mut ( * this ) . _M_current ) , ) ;
 ( * this ) . _M_length .prefix_dec() ;
 return LvalueRef ::bind ( & mut ( * this ) ) ;
-} pub unsafe fn operator_post_inc_12 ( this: LvalueRef<Self> , mut _a0 : i32 , ) { let this = (this.as_ptr() as *mut std_counted_iterator_std_ranges_filter_view_std_generator_int__void__void____lambda_at_std_generator_cpp_100_47____Iterator_ ); let mut __do_while = true ;
+} pub unsafe fn operator_post_inc_12 ( this: LvalueRef<Self> , mut _a0 : i32 , ) { let this =  this.as_ptr() as *mut std_counted_iterator_std_ranges_filter_view_std_generator_int__void__void____lambda_at_std_generator_cpp_100_47____Iterator_  ; let mut __do_while = true ;
 'loop_: while __do_while || ( false ) { __do_while = false ;
 { } } ( * this ) . _M_length .prefix_dec() ;
 match ::libcc2rs::catch::<()>(&["...", ], || unsafe { std_ranges_filter_view_std_generator_int____lambda_at_std_generator_cpp_100_47____Iterator :: operator_post_inc_9 ( LvalueRef::bind(&raw mut ( * this ) . _M_current ) , 0 , ) ;
@@ -179,11 +179,11 @@ return ::libcc2rs::Flow::Return ( () ) ;
 } Err(__caught) => { { ( * this ) . _M_length .prefix_inc() ;
 ::libcc2rs::rethrow() ;
 } } _ => unreachable!(), } ;
-} pub unsafe fn constructor_6(this: *mut Self, _a0: RvalueRef<std_counted_iterator_std_ranges_filter_view_std_generator_int__void__void____lambda_at_std_generator_cpp_100_47____Iterator_ >, ) { let _a0 = (_a0.as_ptr() as *mut std_counted_iterator_std_ranges_filter_view_std_generator_int__void__void____lambda_at_std_generator_cpp_100_47____Iterator_ ); (&raw mut (*this).__base).write(( * _a0 ) . __base ); (&raw mut (*this).__base_1).write(( * _a0 ) . __base_1 ); (&raw mut (*this).__base_2).write(( * _a0 ) . __base_2 ); std_ranges_filter_view_std_generator_int____lambda_at_std_generator_cpp_100_47____Iterator::constructor_5(&raw mut (*this)._M_current, RvalueRef::bind(& mut ( * _a0 ) . _M_current )) ;
+} pub unsafe fn constructor_6(this: *mut Self, _a0: RvalueRef<std_counted_iterator_std_ranges_filter_view_std_generator_int__void__void____lambda_at_std_generator_cpp_100_47____Iterator_ >, ) { let _a0 =  _a0.as_ptr() as *mut std_counted_iterator_std_ranges_filter_view_std_generator_int__void__void____lambda_at_std_generator_cpp_100_47____Iterator_  ; (&raw mut (*this).__base).write(( * _a0 ) . __base ); (&raw mut (*this).__base_1).write(( * _a0 ) . __base_1 ); (&raw mut (*this).__base_2).write(( * _a0 ) . __base_2 ); std_ranges_filter_view_std_generator_int____lambda_at_std_generator_cpp_100_47____Iterator::constructor_5(&raw mut (*this)._M_current, RvalueRef::bind(& mut ( * _a0 ) . _M_current )) ;
 (&raw mut (*this)._M_length).write(( * _a0 ) . _M_length ); } }
 pub unsafe fn __invoke_1(f: LvalueRef<std_identity>, args: RvalueRef<i32>) -> RvalueRef<i32> {
-    let f = (f.as_ptr() as *mut std_identity);
-    let args = (args.as_ptr() as *mut i32);
+    let f = f.as_ptr() as *mut std_identity;
+    let args = args.as_ptr() as *mut i32;
     {
         return RvalueRef::bind(
             &mut (*((std_identity::operator_call_1_int(
@@ -196,18 +196,18 @@ pub unsafe fn __invoke_1(f: LvalueRef<std_identity>, args: RvalueRef<i32>) -> Rv
     panic!("ub: non-void function does not return a value")
 }
 pub unsafe fn __invoke_2(f: LvalueRef<*mut FnPtr<fn(i32) -> i32>>, args: RvalueRef<i32>) -> i32 {
-    let f = (f.as_ptr() as *mut *mut FnPtr<fn(i32) -> i32>);
-    let args = (args.as_ptr() as *mut i32);
+    let f = f.as_ptr() as *mut *mut FnPtr<fn(i32) -> i32>;
+    let args = args.as_ptr() as *mut i32;
     {
         return reference_wrapper_operator_Call_3(LvalueRef::bind(f), RvalueRef::bind(args));
     }
     panic!("ub: non-void function does not return a value")
 }
 pub unsafe fn __invoke_4(f: LvalueRef<FnPtr<fn(i32) -> i32>>, args: RvalueRef<i32>) -> i32 {
-    let f = (f.as_ptr() as *mut FnPtr<fn(i32) -> i32>);
-    let args = (args.as_ptr() as *mut i32);
+    let f = f.as_ptr() as *mut FnPtr<fn(i32) -> i32>;
+    let args = args.as_ptr() as *mut i32;
     {
-        return (*f).call((*args));
+        return (*f).call(*args);
     }
     panic!("ub: non-void function does not return a value")
 }
@@ -260,8 +260,8 @@ impl std_ranges___access__Begin {
         __return: *mut std_generator_int__Iterator,
         t_: LvalueRef<std_generator_int__void__void_>,
     ) {
-        let this = (this.as_ptr() as *const std_ranges___access__Begin);
-        let t_ = (t_.as_ptr() as *mut std_generator_int__void__void_);
+        let this = this.as_ptr() as *const std_ranges___access__Begin;
+        let t_ = t_.as_ptr() as *mut std_generator_int__void__void_;
         {
             {
                 std_generator_int__void__void_::begin(LvalueRef::bind(&raw mut (*t_)), __return);
@@ -275,8 +275,8 @@ impl std_ranges___access__Begin {
         __return: *mut RandomAccessIterator<i32>,
         t_: LvalueRef<CxxVector<i32>>,
     ) {
-        let this = (this.as_ptr() as *const std_ranges___access__Begin);
-        let t_ = (t_.as_ptr() as *mut CxxVector<i32>);
+        let this = this.as_ptr() as *const std_ranges___access__Begin;
+        let t_ = t_.as_ptr() as *mut CxxVector<i32>;
         {
             {
                 __return.write((*t_).begin());
@@ -290,8 +290,8 @@ impl std_ranges___access__Begin {
         __return: *mut std_generator_const_int_ref__Iterator,
         t_: LvalueRef<std_generator_const_int_ref__void__void_>,
     ) {
-        let this = (this.as_ptr() as *const std_ranges___access__Begin);
-        let t_ = (t_.as_ptr() as *mut std_generator_const_int_ref__void__void_);
+        let this = this.as_ptr() as *const std_ranges___access__Begin;
+        let t_ = t_.as_ptr() as *mut std_generator_const_int_ref__void__void_;
         {
             {
                 std_generator_const_int_ref__void__void_::begin(
@@ -308,8 +308,8 @@ impl std_ranges___access__Begin {
         __return: *mut std_ranges_filter_view_std_generator_int____lambda_at_std_generator_cpp_100_47____Iterator,
         t_: LvalueRef<std_ranges_filter_view_std_generator_int__void__void____lambda_at_std_generator_cpp_100_47__ >,
     ) {
-        let this = (this.as_ptr() as *const std_ranges___access__Begin);
-        let t_ = (t_.as_ptr() as *mut std_ranges_filter_view_std_generator_int__void__void____lambda_at_std_generator_cpp_100_47__ );
+        let this = this.as_ptr() as *const std_ranges___access__Begin;
+        let t_ =  t_.as_ptr() as *mut std_ranges_filter_view_std_generator_int__void__void____lambda_at_std_generator_cpp_100_47__  ;
         {
             {
                 std_ranges_filter_view_std_generator_int__void__void____lambda_at_std_generator_cpp_100_47__::begin ( LvalueRef::bind(&raw mut ( * t_ ) ) , __return , ) ;
@@ -365,8 +365,8 @@ impl std_ranges___access__End {
         this: LvalueRef<Const<Self>>,
         t_: LvalueRef<std_generator_int__void__void_>,
     ) -> std_default_sentinel_t {
-        let this = (this.as_ptr() as *const std_ranges___access__End);
-        let t_ = (t_.as_ptr() as *mut std_generator_int__void__void_);
+        let this = this.as_ptr() as *const std_ranges___access__End;
+        let t_ = t_.as_ptr() as *mut std_generator_int__void__void_;
         {
             {
                 return std_generator_int__void__void_::end(LvalueRef::bind(&raw const (*t_)));
@@ -379,8 +379,8 @@ impl std_ranges___access__End {
         __return: *mut RandomAccessIterator<i32>,
         t_: LvalueRef<CxxVector<i32>>,
     ) {
-        let this = (this.as_ptr() as *const std_ranges___access__End);
-        let t_ = (t_.as_ptr() as *mut CxxVector<i32>);
+        let this = this.as_ptr() as *const std_ranges___access__End;
+        let t_ = t_.as_ptr() as *mut CxxVector<i32>;
         {
             {
                 __return.write((*t_).end());
@@ -393,8 +393,8 @@ impl std_ranges___access__End {
         this: LvalueRef<Const<Self>>,
         t_: LvalueRef<std_generator_const_int_ref__void__void_>,
     ) -> std_default_sentinel_t {
-        let this = (this.as_ptr() as *const std_ranges___access__End);
-        let t_ = (t_.as_ptr() as *mut std_generator_const_int_ref__void__void_);
+        let this = this.as_ptr() as *const std_ranges___access__End;
+        let t_ = t_.as_ptr() as *mut std_generator_const_int_ref__void__void_;
         {
             {
                 return std_generator_const_int_ref__void__void_::end(LvalueRef::bind(
@@ -409,8 +409,8 @@ impl std_ranges___access__End {
         t_: LvalueRef<std_ranges_filter_view_std_generator_int__void__void____lambda_at_std_generator_cpp_100_47__ >,
     ) -> std_ranges_filter_view_std_generator_int____lambda_at_std_generator_cpp_100_47____Sentinel
     {
-        let this = (this.as_ptr() as *const std_ranges___access__End);
-        let t_ = (t_.as_ptr() as *mut std_ranges_filter_view_std_generator_int__void__void____lambda_at_std_generator_cpp_100_47__ );
+        let this = this.as_ptr() as *const std_ranges___access__End;
+        let t_ =  t_.as_ptr() as *mut std_ranges_filter_view_std_generator_int__void__void____lambda_at_std_generator_cpp_100_47__  ;
         {
             {
                 return std_ranges_filter_view_std_generator_int__void__void____lambda_at_std_generator_cpp_100_47__::end ( LvalueRef::bind(&raw mut ( * t_ ) ) , ) ;
@@ -582,15 +582,15 @@ impl std_ranges___find_if_fn {
         mut pred_: *mut FnPtr<fn(i32) -> i32>,
         mut proj_: std_identity,
     ) {
-        let first_ = (first_.as_ptr() as *mut std_generator_int__Iterator);
-        let this = (this.as_ptr() as *const std_ranges___find_if_fn);
+        let first_ = first_.as_ptr() as *mut std_generator_int__Iterator;
+        let this = this.as_ptr() as *const std_ranges___find_if_fn;
         'loop_: while (!({
             let _i: *const std_generator_int__Iterator = first_;
             operator_eq_17(LvalueRef::bind(_i), last_)
         })) && (!(__invoke_2(
             LvalueRef::bind(&mut pred_),
             RvalueRef::bind(
-                ((__invoke_1(
+                (__invoke_1(
                     LvalueRef::bind(&mut proj_),
                     RvalueRef::bind(
                         &mut (*((std_generator_int__Iterator::operator_deref(LvalueRef::bind(
@@ -599,7 +599,7 @@ impl std_ranges___find_if_fn {
                         .as_ptr() as *mut i32)),
                     ),
                 ))
-                .as_ptr() as *mut i32),
+                .as_ptr() as *mut i32,
             ),
         ) != 0))
         {
@@ -626,7 +626,7 @@ impl std_ranges_elements_of_std_generator_int__void__void__refref__std_allocator
             std_ranges_elements_of_std_generator_int__void__void__refref__std_allocator_std_byte__,
         >,
     ) {
-        let _a0 = (_a0.as_ptr() as *mut std_ranges_elements_of_std_generator_int__void__void__refref__std_allocator_std_byte__ );
+        let _a0 =  _a0.as_ptr() as *mut std_ranges_elements_of_std_generator_int__void__void__refref__std_allocator_std_byte__  ;
         (&raw mut (*this).range).write((*_a0).range);
         (&raw mut (*this).allocator).write(Default::default());
         let _unwind = ::libcc2rs::UnwindGuard::new({
@@ -652,7 +652,7 @@ impl std_ranges_elements_of_std_vector_int__std_allocator_int___ref__std_allocat
         this: *mut Self,
         _a0: RvalueRef<std_ranges_elements_of_std_vector_int__std_allocator_int___ref__std_allocator_std_byte__ >,
     ) {
-        let _a0 = (_a0.as_ptr() as *mut std_ranges_elements_of_std_vector_int__std_allocator_int___ref__std_allocator_std_byte__ );
+        let _a0 =  _a0.as_ptr() as *mut std_ranges_elements_of_std_vector_int__std_allocator_int___ref__std_allocator_std_byte__  ;
         (&raw mut (*this).range).write((*_a0).range);
         (&raw mut (*this).allocator).write(Default::default());
         let _unwind = ::libcc2rs::UnwindGuard::new({
@@ -679,7 +679,7 @@ impl
         this: *mut Self,
         _a0: RvalueRef<std_ranges_elements_of_std_generator_const_int_ref__void__void__refref__std_allocator_std_byte__ >,
     ) {
-        let _a0 = (_a0.as_ptr() as *mut std_ranges_elements_of_std_generator_const_int_ref__void__void__refref__std_allocator_std_byte__ );
+        let _a0 =  _a0.as_ptr() as *mut std_ranges_elements_of_std_generator_const_int_ref__void__void__refref__std_allocator_std_byte__  ;
         (&raw mut (*this).range).write((*_a0).range);
         (&raw mut (*this).allocator).write(Default::default());
         let _unwind = ::libcc2rs::UnwindGuard::new({
@@ -705,7 +705,7 @@ impl std_runtime_error {
     const __VTABLE_0: std_exception_VTable = std_exception_VTable {
         __type: TypeInfo::of::<std_runtime_error>(c"St13runtime_error"),
         __cast: |__this, __type| unsafe {
-            let __p = (derived_ptr!(__this, std_runtime_error, __base) as *mut std_runtime_error);
+            let __p = derived_ptr!(__this, std_runtime_error, __base) as *mut std_runtime_error;
             if __type == ::std::any::TypeId::of::<()>() {
                 return __p.cast();
             }
@@ -718,49 +718,47 @@ impl std_runtime_error {
             ::core::ptr::null_mut()
         },
         __delete: |__this| unsafe {
-            let __p = (derived_ptr!(__this, std_runtime_error, __base) as *mut std_runtime_error);
+            let __p = derived_ptr!(__this, std_runtime_error, __base) as *mut std_runtime_error;
             Destructible::destroy(ReferenceBinding::bind_lvalue(__p));
             ::std::mem::drop(Box::from_raw(__p));
         },
         __destroy: |__this| unsafe {
-            let __p = (derived_ptr!(__this, std_runtime_error, __base) as *mut std_runtime_error);
+            let __p = derived_ptr!(__this, std_runtime_error, __base) as *mut std_runtime_error;
             Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
         },
         what: |__this| unsafe {
-            std_runtime_error::what(LvalueRef::bind(
-                (derived_ptr!(
-                    (__this.as_ptr() as *const std_exception),
-                    std_runtime_error,
-                    __base
-                ) as *const std_runtime_error),
-            ))
+            std_runtime_error::what(LvalueRef::bind(derived_ptr!(
+                __this.as_ptr() as *const std_exception,
+                std_runtime_error,
+                __base
+            ) as *const std_runtime_error))
         },
     };
     pub unsafe fn what_virtual(this: LvalueRef<Const<std_runtime_error>>) -> *const libc::c_char {
-        std_exception::what_virtual(LvalueRef::bind(
-            (base_ptr!((this.as_ptr() as *const std_runtime_error), __base)
-                as *const std_exception),
-        ))
+        std_exception::what_virtual(LvalueRef::bind(base_ptr!(
+            this.as_ptr() as *const std_runtime_error,
+            __base
+        ) as *const std_exception))
     }
 }
 impl std_runtime_error {
     unsafe fn delete_virtual(__p: *mut std_runtime_error) {
-        let __p = (base_ptr!(__p, __base) as *mut std_exception);
+        let __p = base_ptr!(__p, __base) as *mut std_exception;
         let __f = (*__p).__vptr.get().__delete;
         __f(__p);
     }
 }
 impl std_runtime_error {
     unsafe fn destroy_virtual(this: LvalueRef<std_runtime_error>) {
-        let __p = (this.as_ptr() as *mut std_runtime_error);
-        let __p = (base_ptr!(__p, __base) as *mut std_exception);
+        let __p = this.as_ptr() as *mut std_runtime_error;
+        let __p = base_ptr!(__p, __base) as *mut std_exception;
         let __f = (*__p).__vptr.get().__destroy;
         __f(__p);
     }
 }
 impl std_runtime_error {
     pub unsafe fn constructor_1(this: *mut Self, what: LvalueRef<Const<Vec<libc::c_char>>>) {
-        let what = (what.as_ptr() as *const Vec<libc::c_char>);
+        let what = what.as_ptr() as *const Vec<libc::c_char>;
         std_exception::constructor_1(&raw mut (*this).__base);
         let _unwind = ::libcc2rs::UnwindGuard::new({
             let this = this.clone();
@@ -788,7 +786,7 @@ impl std_runtime_error {
         (&raw mut (*this).__base.__vptr).write(VPtr::new(&std_runtime_error::__VTABLE_0));
         (&raw mut (*this).__what).write(
             std::slice::from_raw_parts(
-                (what),
+                what,
                 (0..).take_while(|&i| *(what).add(i) != 0).count() + 1,
             )
             .to_vec(),
@@ -801,11 +799,11 @@ impl std_runtime_error {
         });
     }
     pub unsafe fn what(this: LvalueRef<Const<Self>>) -> *const libc::c_char {
-        let this = (this.as_ptr() as *const std_runtime_error);
+        let this = this.as_ptr() as *const std_runtime_error;
         return ((*this).__what).as_ptr();
     }
     pub unsafe fn constructor_4(this: *mut Self, _a0: LvalueRef<Const<std_runtime_error>>) {
-        let _a0 = (_a0.as_ptr() as *const std_runtime_error);
+        let _a0 = _a0.as_ptr() as *const std_runtime_error;
         std_exception::constructor_2(&raw mut (*this).__base, LvalueRef::bind(&(*_a0).__base));
         let _unwind = ::libcc2rs::UnwindGuard::new({
             let this = this.clone();
@@ -823,7 +821,7 @@ impl std_runtime_error {
         });
     }
     pub unsafe fn constructor_5(this: *mut Self, _a0: RvalueRef<std_runtime_error>) {
-        let _a0 = (_a0.as_ptr() as *mut std_runtime_error);
+        let _a0 = _a0.as_ptr() as *mut std_runtime_error;
         std_exception::constructor_2(&raw mut (*this).__base, LvalueRef::bind(&mut (*_a0).__base));
         let _unwind = ::libcc2rs::UnwindGuard::new({
             let this = this.clone();
@@ -832,7 +830,7 @@ impl std_runtime_error {
             }
         });
         (&raw mut (*this).__base.__vptr).write(VPtr::new(&std_runtime_error::__VTABLE_0));
-        (&raw mut (*this).__what).write(std::mem::replace((&mut (*_a0).__what), vec![0]));
+        (&raw mut (*this).__what).write(std::mem::replace(&mut (*_a0).__what, vec![0]));
         let _unwind = ::libcc2rs::UnwindGuard::new({
             let this = this.clone();
             move || {
@@ -861,12 +859,12 @@ impl std_coroutine_handle_void_ {
         this: LvalueRef<Self>,
         mut _a0: *mut ::libc::c_void,
     ) -> LvalueRef<std_coroutine_handle_void_> {
-        let this = (this.as_ptr() as *mut std_coroutine_handle_void_);
+        let this = this.as_ptr() as *mut std_coroutine_handle_void_;
         (*this).address_ = std::ptr::null_mut();
         return LvalueRef::bind(&mut (*this));
     }
     pub unsafe fn address(this: LvalueRef<Const<Self>>) -> *mut ::libc::c_void {
-        let this = (this.as_ptr() as *const std_coroutine_handle_void_);
+        let this = this.as_ptr() as *const std_coroutine_handle_void_;
         return (*this).address_;
     }
     pub unsafe fn from_address(mut address: *mut ::libc::c_void) -> std_coroutine_handle_void_ {
@@ -875,24 +873,24 @@ impl std_coroutine_handle_void_ {
         return result;
     }
     pub unsafe fn to_bool(this: LvalueRef<Const<Self>>) -> bool {
-        let this = (this.as_ptr() as *const std_coroutine_handle_void_);
+        let this = this.as_ptr() as *const std_coroutine_handle_void_;
         return !(((*this).address_).is_null());
     }
     pub unsafe fn done(this: LvalueRef<Const<Self>>) -> bool {
-        let this = (this.as_ptr() as *const std_coroutine_handle_void_);
-        return libcc2rs::coroutine::done(((*this).address_));
+        let this = this.as_ptr() as *const std_coroutine_handle_void_;
+        return libcc2rs::coroutine::done((*this).address_);
     }
     pub unsafe fn operator_call(this: LvalueRef<Const<Self>>) {
-        let this = (this.as_ptr() as *const std_coroutine_handle_void_);
-        libcc2rs::coroutine::resume(((*this).address_));
+        let this = this.as_ptr() as *const std_coroutine_handle_void_;
+        libcc2rs::coroutine::resume((*this).address_);
     }
     pub unsafe fn resume(this: LvalueRef<Const<Self>>) {
-        let this = (this.as_ptr() as *const std_coroutine_handle_void_);
-        libcc2rs::coroutine::resume(((*this).address_));
+        let this = this.as_ptr() as *const std_coroutine_handle_void_;
+        libcc2rs::coroutine::resume((*this).address_);
     }
     pub unsafe fn destroy(this: LvalueRef<Const<Self>>) {
-        let this = (this.as_ptr() as *const std_coroutine_handle_void_);
-        libcc2rs::coroutine::destroy(((*this).address_));
+        let this = this.as_ptr() as *const std_coroutine_handle_void_;
+        libcc2rs::coroutine::destroy((*this).address_);
     }
 }
 impl Default for std_coroutine_handle_void_ {
@@ -920,34 +918,34 @@ impl std_coroutine_handle_std_noop_coroutine_promise_ {
     pub unsafe fn to_std_coroutine_handle_void_(
         this: LvalueRef<Const<Self>>,
     ) -> std_coroutine_handle_void_ {
-        let this = (this.as_ptr() as *const std_coroutine_handle_std_noop_coroutine_promise_);
+        let this = this.as_ptr() as *const std_coroutine_handle_std_noop_coroutine_promise_;
         return std_coroutine_handle_void_::from_address((*this).address_);
     }
     pub unsafe fn to_bool(this: LvalueRef<Const<Self>>) -> bool {
-        let this = (this.as_ptr() as *const std_coroutine_handle_std_noop_coroutine_promise_);
+        let this = this.as_ptr() as *const std_coroutine_handle_std_noop_coroutine_promise_;
         return true;
     }
     pub unsafe fn done(this: LvalueRef<Const<Self>>) -> bool {
-        let this = (this.as_ptr() as *const std_coroutine_handle_std_noop_coroutine_promise_);
+        let this = this.as_ptr() as *const std_coroutine_handle_std_noop_coroutine_promise_;
         return false;
     }
     pub unsafe fn operator_call(this: LvalueRef<Const<Self>>) {
-        let this = (this.as_ptr() as *const std_coroutine_handle_std_noop_coroutine_promise_);
+        let this = this.as_ptr() as *const std_coroutine_handle_std_noop_coroutine_promise_;
     }
     pub unsafe fn resume(this: LvalueRef<Const<Self>>) {
-        let this = (this.as_ptr() as *const std_coroutine_handle_std_noop_coroutine_promise_);
+        let this = this.as_ptr() as *const std_coroutine_handle_std_noop_coroutine_promise_;
     }
     pub unsafe fn destroy(this: LvalueRef<Const<Self>>) {
-        let this = (this.as_ptr() as *const std_coroutine_handle_std_noop_coroutine_promise_);
+        let this = this.as_ptr() as *const std_coroutine_handle_std_noop_coroutine_promise_;
     }
     pub unsafe fn promise(this: LvalueRef<Const<Self>>) -> LvalueRef<std_noop_coroutine_promise> {
-        let this = (this.as_ptr() as *const std_coroutine_handle_std_noop_coroutine_promise_);
+        let this = this.as_ptr() as *const std_coroutine_handle_std_noop_coroutine_promise_;
         return LvalueRef::bind(
             &mut (*libcc2rs::LazyStatic::get(&raw mut __cpp2rust_noop_promise_20)),
         );
     }
     pub unsafe fn address(this: LvalueRef<Const<Self>>) -> *mut ::libc::c_void {
-        let this = (this.as_ptr() as *const std_coroutine_handle_std_noop_coroutine_promise_);
+        let this = this.as_ptr() as *const std_coroutine_handle_std_noop_coroutine_promise_;
         return (*this).address_;
     }
 }
@@ -976,10 +974,10 @@ impl std_coroutine_handle_std_generator_int__void__void__promise_type_ {
     pub unsafe fn from_promise(
         promise: LvalueRef<std_generator_int__promise_type>,
     ) -> std_coroutine_handle_std_generator_int__void__void__promise_type_ {
-        let promise = (promise.as_ptr() as *mut std_generator_int__promise_type);
+        let promise = promise.as_ptr() as *mut std_generator_int__promise_type;
         return std_coroutine_handle_std_generator_int__void__void__promise_type_::from_address(
             <*mut ::libc::c_void as libcc2rs::coroutine::Handle>::from_promise(
-                ((promise) as *mut ::libc::c_void),
+                (promise) as *mut ::libc::c_void,
             ),
         );
     }
@@ -994,37 +992,37 @@ impl std_coroutine_handle_std_generator_int__void__void__promise_type_ {
     pub unsafe fn to_std_coroutine_handle_void_(
         this: LvalueRef<Const<Self>>,
     ) -> std_coroutine_handle_void_ {
-        let this = (this.as_ptr()
-            as *const std_coroutine_handle_std_generator_int__void__void__promise_type_);
+        let this = this.as_ptr()
+            as *const std_coroutine_handle_std_generator_int__void__void__promise_type_;
         return std_coroutine_handle_void_::from_address((*this).address_);
     }
     pub unsafe fn to_bool(this: LvalueRef<Const<Self>>) -> bool {
-        let this = (this.as_ptr()
-            as *const std_coroutine_handle_std_generator_int__void__void__promise_type_);
+        let this = this.as_ptr()
+            as *const std_coroutine_handle_std_generator_int__void__void__promise_type_;
         return !(((*this).address_).is_null());
     }
     pub unsafe fn done(this: LvalueRef<Const<Self>>) -> bool {
-        let this = (this.as_ptr()
-            as *const std_coroutine_handle_std_generator_int__void__void__promise_type_);
-        return libcc2rs::coroutine::done(((*this).address_));
+        let this = this.as_ptr()
+            as *const std_coroutine_handle_std_generator_int__void__void__promise_type_;
+        return libcc2rs::coroutine::done((*this).address_);
     }
     pub unsafe fn resume(this: LvalueRef<Const<Self>>) {
-        let this = (this.as_ptr()
-            as *const std_coroutine_handle_std_generator_int__void__void__promise_type_);
-        libcc2rs::coroutine::resume(((*this).address_));
+        let this = this.as_ptr()
+            as *const std_coroutine_handle_std_generator_int__void__void__promise_type_;
+        libcc2rs::coroutine::resume((*this).address_);
     }
     pub unsafe fn destroy(this: LvalueRef<Const<Self>>) {
-        let this = (this.as_ptr()
-            as *const std_coroutine_handle_std_generator_int__void__void__promise_type_);
-        libcc2rs::coroutine::destroy(((*this).address_));
+        let this = this.as_ptr()
+            as *const std_coroutine_handle_std_generator_int__void__void__promise_type_;
+        libcc2rs::coroutine::destroy((*this).address_);
     }
     pub unsafe fn promise(
         this: LvalueRef<Const<Self>>,
     ) -> LvalueRef<std_generator_int__promise_type> {
-        let this = (this.as_ptr()
-            as *const std_coroutine_handle_std_generator_int__void__void__promise_type_);
+        let this = this.as_ptr()
+            as *const std_coroutine_handle_std_generator_int__void__void__promise_type_;
         return LvalueRef::bind(
-            &mut (*((libcc2rs::coroutine::promise(((*this).address_)))
+            &mut (*((libcc2rs::coroutine::promise((*this).address_))
                 as *mut std_generator_int__promise_type)),
         );
     }
@@ -1048,18 +1046,18 @@ pub struct std_coroutine_handle_std_generator_std_basic_string_char__std_char_tr
 {
     address_: *mut ::libc::c_void,
 }
-impl std_coroutine_handle_std_generator_std_basic_string_char__std_char_traits_char___std_allocator_char____void__void__promise_type_ { pub unsafe fn constructor_1(this: *mut Self, ) { this.write(<Self as Default>::default()); } pub unsafe fn from_promise ( promise: LvalueRef<std_generator_std_basic_string_char___promise_type >, ) -> std_coroutine_handle_std_generator_std_basic_string_char__std_char_traits_char___std_allocator_char____void__void__promise_type_ { let promise = (promise.as_ptr() as *mut std_generator_std_basic_string_char___promise_type ); return std_coroutine_handle_std_generator_std_basic_string_char__std_char_traits_char___std_allocator_char____void__void__promise_type_::from_address ( <*mut ::libc::c_void as libcc2rs::coroutine::Handle>::from_promise((( (promise ) as *mut ::libc::c_void ) )) , ) ;
+impl std_coroutine_handle_std_generator_std_basic_string_char__std_char_traits_char___std_allocator_char____void__void__promise_type_ { pub unsafe fn constructor_1(this: *mut Self, ) { this.write(<Self as Default>::default()); } pub unsafe fn from_promise ( promise: LvalueRef<std_generator_std_basic_string_char___promise_type >, ) -> std_coroutine_handle_std_generator_std_basic_string_char__std_char_traits_char___std_allocator_char____void__void__promise_type_ { let promise =  promise.as_ptr() as *mut std_generator_std_basic_string_char___promise_type  ; return std_coroutine_handle_std_generator_std_basic_string_char__std_char_traits_char___std_allocator_char____void__void__promise_type_::from_address ( <*mut ::libc::c_void as libcc2rs::coroutine::Handle>::from_promise(   (promise ) as *mut ::libc::c_void    ) , ) ;
 } pub unsafe fn from_address ( mut address : *mut ::libc::c_void , ) -> std_coroutine_handle_std_generator_std_basic_string_char__std_char_traits_char___std_allocator_char____void__void__promise_type_ { let mut result : std_coroutine_handle_std_generator_std_basic_string_char__std_char_traits_char___std_allocator_char____void__void__promise_type_ = <std_coroutine_handle_std_generator_std_basic_string_char__std_char_traits_char___std_allocator_char____void__void__promise_type_ >::default() ;
 ;
 ;
 result . address_ = address ;
 return result ;
-} pub unsafe fn to_std_coroutine_handle_void_ ( this: LvalueRef<Const<Self>> , ) -> std_coroutine_handle_void_ { let this = (this.as_ptr() as *const std_coroutine_handle_std_generator_std_basic_string_char__std_char_traits_char___std_allocator_char____void__void__promise_type_ ); return std_coroutine_handle_void_::from_address ( ( * this ) . address_ , ) ;
-} pub unsafe fn to_bool ( this: LvalueRef<Const<Self>> , ) -> bool { let this = (this.as_ptr() as *const std_coroutine_handle_std_generator_std_basic_string_char__std_char_traits_char___std_allocator_char____void__void__promise_type_ ); return ! ( ( ( * this ) . address_ ).is_null() ) ;
-} pub unsafe fn done ( this: LvalueRef<Const<Self>> , ) -> bool { let this = (this.as_ptr() as *const std_coroutine_handle_std_generator_std_basic_string_char__std_char_traits_char___std_allocator_char____void__void__promise_type_ ); return libcc2rs::coroutine::done((( * this ) . address_ )) ;
-} pub unsafe fn resume ( this: LvalueRef<Const<Self>> , ) { let this = (this.as_ptr() as *const std_coroutine_handle_std_generator_std_basic_string_char__std_char_traits_char___std_allocator_char____void__void__promise_type_ ); libcc2rs::coroutine::resume((( * this ) . address_ )) ;
-} pub unsafe fn destroy ( this: LvalueRef<Const<Self>> , ) { let this = (this.as_ptr() as *const std_coroutine_handle_std_generator_std_basic_string_char__std_char_traits_char___std_allocator_char____void__void__promise_type_ ); libcc2rs::coroutine::destroy((( * this ) . address_ )) ;
-} pub unsafe fn promise ( this: LvalueRef<Const<Self>> , ) -> LvalueRef<std_generator_std_basic_string_char___promise_type > { let this = (this.as_ptr() as *const std_coroutine_handle_std_generator_std_basic_string_char__std_char_traits_char___std_allocator_char____void__void__promise_type_ ); return LvalueRef ::bind ( & mut ( * ( ( libcc2rs::coroutine::promise((( * this ) . address_ )) ) as *mut std_generator_std_basic_string_char___promise_type ) ) ) ;
+} pub unsafe fn to_std_coroutine_handle_void_ ( this: LvalueRef<Const<Self>> , ) -> std_coroutine_handle_void_ { let this =  this.as_ptr() as *const std_coroutine_handle_std_generator_std_basic_string_char__std_char_traits_char___std_allocator_char____void__void__promise_type_  ; return std_coroutine_handle_void_::from_address ( ( * this ) . address_ , ) ;
+} pub unsafe fn to_bool ( this: LvalueRef<Const<Self>> , ) -> bool { let this =  this.as_ptr() as *const std_coroutine_handle_std_generator_std_basic_string_char__std_char_traits_char___std_allocator_char____void__void__promise_type_  ; return ! ( ( ( * this ) . address_ ).is_null() ) ;
+} pub unsafe fn done ( this: LvalueRef<Const<Self>> , ) -> bool { let this =  this.as_ptr() as *const std_coroutine_handle_std_generator_std_basic_string_char__std_char_traits_char___std_allocator_char____void__void__promise_type_  ; return libcc2rs::coroutine::done( ( * this ) . address_  ) ;
+} pub unsafe fn resume ( this: LvalueRef<Const<Self>> , ) { let this =  this.as_ptr() as *const std_coroutine_handle_std_generator_std_basic_string_char__std_char_traits_char___std_allocator_char____void__void__promise_type_  ; libcc2rs::coroutine::resume( ( * this ) . address_  ) ;
+} pub unsafe fn destroy ( this: LvalueRef<Const<Self>> , ) { let this =  this.as_ptr() as *const std_coroutine_handle_std_generator_std_basic_string_char__std_char_traits_char___std_allocator_char____void__void__promise_type_  ; libcc2rs::coroutine::destroy( ( * this ) . address_  ) ;
+} pub unsafe fn promise ( this: LvalueRef<Const<Self>> , ) -> LvalueRef<std_generator_std_basic_string_char___promise_type > { let this =  this.as_ptr() as *const std_coroutine_handle_std_generator_std_basic_string_char__std_char_traits_char___std_allocator_char____void__void__promise_type_  ; return LvalueRef ::bind ( & mut ( * ( ( libcc2rs::coroutine::promise( ( * this ) . address_  ) ) as *mut std_generator_std_basic_string_char___promise_type ) ) ) ;
 } }
 impl Default for std_coroutine_handle_std_generator_std_basic_string_char__std_char_traits_char___std_allocator_char____void__void__promise_type_ { fn default() -> Self { unsafe { std_coroutine_handle_std_generator_std_basic_string_char__std_char_traits_char___std_allocator_char____void__void__promise_type_ { address_ : std::ptr::null_mut() , } } } }
 #[repr(C)]
@@ -1072,18 +1070,18 @@ pub struct std_coroutine_handle_std_generator_const_std_basic_string_char__std_c
 {
     address_: *mut ::libc::c_void,
 }
-impl std_coroutine_handle_std_generator_const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref__void__void__promise_type_ { pub unsafe fn constructor_1(this: *mut Self, ) { this.write(<Self as Default>::default()); } pub unsafe fn from_promise ( promise: LvalueRef<std_generator_const_std_basic_string_char__ref__promise_type >, ) -> std_coroutine_handle_std_generator_const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref__void__void__promise_type_ { let promise = (promise.as_ptr() as *mut std_generator_const_std_basic_string_char__ref__promise_type ); return std_coroutine_handle_std_generator_const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref__void__void__promise_type_::from_address ( <*mut ::libc::c_void as libcc2rs::coroutine::Handle>::from_promise((( (promise ) as *mut ::libc::c_void ) )) , ) ;
+impl std_coroutine_handle_std_generator_const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref__void__void__promise_type_ { pub unsafe fn constructor_1(this: *mut Self, ) { this.write(<Self as Default>::default()); } pub unsafe fn from_promise ( promise: LvalueRef<std_generator_const_std_basic_string_char__ref__promise_type >, ) -> std_coroutine_handle_std_generator_const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref__void__void__promise_type_ { let promise =  promise.as_ptr() as *mut std_generator_const_std_basic_string_char__ref__promise_type  ; return std_coroutine_handle_std_generator_const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref__void__void__promise_type_::from_address ( <*mut ::libc::c_void as libcc2rs::coroutine::Handle>::from_promise(   (promise ) as *mut ::libc::c_void    ) , ) ;
 } pub unsafe fn from_address ( mut address : *mut ::libc::c_void , ) -> std_coroutine_handle_std_generator_const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref__void__void__promise_type_ { let mut result : std_coroutine_handle_std_generator_const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref__void__void__promise_type_ = <std_coroutine_handle_std_generator_const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref__void__void__promise_type_ >::default() ;
 ;
 ;
 result . address_ = address ;
 return result ;
-} pub unsafe fn to_std_coroutine_handle_void_ ( this: LvalueRef<Const<Self>> , ) -> std_coroutine_handle_void_ { let this = (this.as_ptr() as *const std_coroutine_handle_std_generator_const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref__void__void__promise_type_ ); return std_coroutine_handle_void_::from_address ( ( * this ) . address_ , ) ;
-} pub unsafe fn to_bool ( this: LvalueRef<Const<Self>> , ) -> bool { let this = (this.as_ptr() as *const std_coroutine_handle_std_generator_const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref__void__void__promise_type_ ); return ! ( ( ( * this ) . address_ ).is_null() ) ;
-} pub unsafe fn done ( this: LvalueRef<Const<Self>> , ) -> bool { let this = (this.as_ptr() as *const std_coroutine_handle_std_generator_const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref__void__void__promise_type_ ); return libcc2rs::coroutine::done((( * this ) . address_ )) ;
-} pub unsafe fn resume ( this: LvalueRef<Const<Self>> , ) { let this = (this.as_ptr() as *const std_coroutine_handle_std_generator_const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref__void__void__promise_type_ ); libcc2rs::coroutine::resume((( * this ) . address_ )) ;
-} pub unsafe fn destroy ( this: LvalueRef<Const<Self>> , ) { let this = (this.as_ptr() as *const std_coroutine_handle_std_generator_const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref__void__void__promise_type_ ); libcc2rs::coroutine::destroy((( * this ) . address_ )) ;
-} pub unsafe fn promise ( this: LvalueRef<Const<Self>> , ) -> LvalueRef<std_generator_const_std_basic_string_char__ref__promise_type > { let this = (this.as_ptr() as *const std_coroutine_handle_std_generator_const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref__void__void__promise_type_ ); return LvalueRef ::bind ( & mut ( * ( ( libcc2rs::coroutine::promise((( * this ) . address_ )) ) as *mut std_generator_const_std_basic_string_char__ref__promise_type ) ) ) ;
+} pub unsafe fn to_std_coroutine_handle_void_ ( this: LvalueRef<Const<Self>> , ) -> std_coroutine_handle_void_ { let this =  this.as_ptr() as *const std_coroutine_handle_std_generator_const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref__void__void__promise_type_  ; return std_coroutine_handle_void_::from_address ( ( * this ) . address_ , ) ;
+} pub unsafe fn to_bool ( this: LvalueRef<Const<Self>> , ) -> bool { let this =  this.as_ptr() as *const std_coroutine_handle_std_generator_const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref__void__void__promise_type_  ; return ! ( ( ( * this ) . address_ ).is_null() ) ;
+} pub unsafe fn done ( this: LvalueRef<Const<Self>> , ) -> bool { let this =  this.as_ptr() as *const std_coroutine_handle_std_generator_const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref__void__void__promise_type_  ; return libcc2rs::coroutine::done( ( * this ) . address_  ) ;
+} pub unsafe fn resume ( this: LvalueRef<Const<Self>> , ) { let this =  this.as_ptr() as *const std_coroutine_handle_std_generator_const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref__void__void__promise_type_  ; libcc2rs::coroutine::resume( ( * this ) . address_  ) ;
+} pub unsafe fn destroy ( this: LvalueRef<Const<Self>> , ) { let this =  this.as_ptr() as *const std_coroutine_handle_std_generator_const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref__void__void__promise_type_  ; libcc2rs::coroutine::destroy( ( * this ) . address_  ) ;
+} pub unsafe fn promise ( this: LvalueRef<Const<Self>> , ) -> LvalueRef<std_generator_const_std_basic_string_char__ref__promise_type > { let this =  this.as_ptr() as *const std_coroutine_handle_std_generator_const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref__void__void__promise_type_  ; return LvalueRef ::bind ( & mut ( * ( ( libcc2rs::coroutine::promise( ( * this ) . address_  ) ) as *mut std_generator_const_std_basic_string_char__ref__promise_type ) ) ) ;
 } }
 impl Default for std_coroutine_handle_std_generator_const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref__void__void__promise_type_ { fn default() -> Self { unsafe { std_coroutine_handle_std_generator_const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref__void__void__promise_type_ { address_ : std::ptr::null_mut() , } } } }
 #[repr(C)]
@@ -1102,10 +1100,10 @@ impl std_coroutine_handle_std_generator_int_ref__void__void__promise_type_ {
     pub unsafe fn from_promise(
         promise: LvalueRef<std_generator_int_ref__promise_type>,
     ) -> std_coroutine_handle_std_generator_int_ref__void__void__promise_type_ {
-        let promise = (promise.as_ptr() as *mut std_generator_int_ref__promise_type);
+        let promise = promise.as_ptr() as *mut std_generator_int_ref__promise_type;
         return std_coroutine_handle_std_generator_int_ref__void__void__promise_type_::from_address(
             <*mut ::libc::c_void as libcc2rs::coroutine::Handle>::from_promise(
-                ((promise) as *mut ::libc::c_void),
+                (promise) as *mut ::libc::c_void,
             ),
         );
     }
@@ -1120,37 +1118,37 @@ impl std_coroutine_handle_std_generator_int_ref__void__void__promise_type_ {
     pub unsafe fn to_std_coroutine_handle_void_(
         this: LvalueRef<Const<Self>>,
     ) -> std_coroutine_handle_void_ {
-        let this = (this.as_ptr()
-            as *const std_coroutine_handle_std_generator_int_ref__void__void__promise_type_);
+        let this = this.as_ptr()
+            as *const std_coroutine_handle_std_generator_int_ref__void__void__promise_type_;
         return std_coroutine_handle_void_::from_address((*this).address_);
     }
     pub unsafe fn to_bool(this: LvalueRef<Const<Self>>) -> bool {
-        let this = (this.as_ptr()
-            as *const std_coroutine_handle_std_generator_int_ref__void__void__promise_type_);
+        let this = this.as_ptr()
+            as *const std_coroutine_handle_std_generator_int_ref__void__void__promise_type_;
         return !(((*this).address_).is_null());
     }
     pub unsafe fn done(this: LvalueRef<Const<Self>>) -> bool {
-        let this = (this.as_ptr()
-            as *const std_coroutine_handle_std_generator_int_ref__void__void__promise_type_);
-        return libcc2rs::coroutine::done(((*this).address_));
+        let this = this.as_ptr()
+            as *const std_coroutine_handle_std_generator_int_ref__void__void__promise_type_;
+        return libcc2rs::coroutine::done((*this).address_);
     }
     pub unsafe fn resume(this: LvalueRef<Const<Self>>) {
-        let this = (this.as_ptr()
-            as *const std_coroutine_handle_std_generator_int_ref__void__void__promise_type_);
-        libcc2rs::coroutine::resume(((*this).address_));
+        let this = this.as_ptr()
+            as *const std_coroutine_handle_std_generator_int_ref__void__void__promise_type_;
+        libcc2rs::coroutine::resume((*this).address_);
     }
     pub unsafe fn destroy(this: LvalueRef<Const<Self>>) {
-        let this = (this.as_ptr()
-            as *const std_coroutine_handle_std_generator_int_ref__void__void__promise_type_);
-        libcc2rs::coroutine::destroy(((*this).address_));
+        let this = this.as_ptr()
+            as *const std_coroutine_handle_std_generator_int_ref__void__void__promise_type_;
+        libcc2rs::coroutine::destroy((*this).address_);
     }
     pub unsafe fn promise(
         this: LvalueRef<Const<Self>>,
     ) -> LvalueRef<std_generator_int_ref__promise_type> {
-        let this = (this.as_ptr()
-            as *const std_coroutine_handle_std_generator_int_ref__void__void__promise_type_);
+        let this = this.as_ptr()
+            as *const std_coroutine_handle_std_generator_int_ref__void__void__promise_type_;
         return LvalueRef::bind(
-            &mut (*((libcc2rs::coroutine::promise(((*this).address_)))
+            &mut (*((libcc2rs::coroutine::promise((*this).address_))
                 as *mut std_generator_int_ref__promise_type)),
         );
     }
@@ -1180,8 +1178,8 @@ impl std_coroutine_handle_std_generator_const_int_ref__void__void__promise_type_
     pub unsafe fn from_promise(
         promise: LvalueRef<std_generator_const_int_ref__promise_type>,
     ) -> std_coroutine_handle_std_generator_const_int_ref__void__void__promise_type_ {
-        let promise = (promise.as_ptr() as *mut std_generator_const_int_ref__promise_type);
-        return std_coroutine_handle_std_generator_const_int_ref__void__void__promise_type_::from_address ( <*mut ::libc::c_void as libcc2rs::coroutine::Handle>::from_promise((( (promise ) as *mut ::libc::c_void ) )) , ) ;
+        let promise = promise.as_ptr() as *mut std_generator_const_int_ref__promise_type;
+        return std_coroutine_handle_std_generator_const_int_ref__void__void__promise_type_::from_address ( <*mut ::libc::c_void as libcc2rs::coroutine::Handle>::from_promise(   (promise ) as *mut ::libc::c_void    ) , ) ;
     }
     pub unsafe fn from_address(
         mut address: *mut ::libc::c_void,
@@ -1193,37 +1191,37 @@ impl std_coroutine_handle_std_generator_const_int_ref__void__void__promise_type_
     pub unsafe fn to_std_coroutine_handle_void_(
         this: LvalueRef<Const<Self>>,
     ) -> std_coroutine_handle_void_ {
-        let this = (this.as_ptr()
-            as *const std_coroutine_handle_std_generator_const_int_ref__void__void__promise_type_);
+        let this = this.as_ptr()
+            as *const std_coroutine_handle_std_generator_const_int_ref__void__void__promise_type_;
         return std_coroutine_handle_void_::from_address((*this).address_);
     }
     pub unsafe fn to_bool(this: LvalueRef<Const<Self>>) -> bool {
-        let this = (this.as_ptr()
-            as *const std_coroutine_handle_std_generator_const_int_ref__void__void__promise_type_);
+        let this = this.as_ptr()
+            as *const std_coroutine_handle_std_generator_const_int_ref__void__void__promise_type_;
         return !(((*this).address_).is_null());
     }
     pub unsafe fn done(this: LvalueRef<Const<Self>>) -> bool {
-        let this = (this.as_ptr()
-            as *const std_coroutine_handle_std_generator_const_int_ref__void__void__promise_type_);
-        return libcc2rs::coroutine::done(((*this).address_));
+        let this = this.as_ptr()
+            as *const std_coroutine_handle_std_generator_const_int_ref__void__void__promise_type_;
+        return libcc2rs::coroutine::done((*this).address_);
     }
     pub unsafe fn resume(this: LvalueRef<Const<Self>>) {
-        let this = (this.as_ptr()
-            as *const std_coroutine_handle_std_generator_const_int_ref__void__void__promise_type_);
-        libcc2rs::coroutine::resume(((*this).address_));
+        let this = this.as_ptr()
+            as *const std_coroutine_handle_std_generator_const_int_ref__void__void__promise_type_;
+        libcc2rs::coroutine::resume((*this).address_);
     }
     pub unsafe fn destroy(this: LvalueRef<Const<Self>>) {
-        let this = (this.as_ptr()
-            as *const std_coroutine_handle_std_generator_const_int_ref__void__void__promise_type_);
-        libcc2rs::coroutine::destroy(((*this).address_));
+        let this = this.as_ptr()
+            as *const std_coroutine_handle_std_generator_const_int_ref__void__void__promise_type_;
+        libcc2rs::coroutine::destroy((*this).address_);
     }
     pub unsafe fn promise(
         this: LvalueRef<Const<Self>>,
     ) -> LvalueRef<std_generator_const_int_ref__promise_type> {
-        let this = (this.as_ptr()
-            as *const std_coroutine_handle_std_generator_const_int_ref__void__void__promise_type_);
+        let this = this.as_ptr()
+            as *const std_coroutine_handle_std_generator_const_int_ref__void__void__promise_type_;
         return LvalueRef::bind(
-            &mut (*((libcc2rs::coroutine::promise(((*this).address_)))
+            &mut (*((libcc2rs::coroutine::promise((*this).address_))
                 as *mut std_generator_const_int_ref__promise_type)),
         );
     }
@@ -1253,8 +1251,8 @@ impl std_coroutine_handle_std_generator_const_int_ref__int__void__promise_type_ 
     pub unsafe fn from_promise(
         promise: LvalueRef<std_generator_const_int_ref__int__promise_type>,
     ) -> std_coroutine_handle_std_generator_const_int_ref__int__void__promise_type_ {
-        let promise = (promise.as_ptr() as *mut std_generator_const_int_ref__int__promise_type);
-        return std_coroutine_handle_std_generator_const_int_ref__int__void__promise_type_::from_address ( <*mut ::libc::c_void as libcc2rs::coroutine::Handle>::from_promise((( (promise ) as *mut ::libc::c_void ) )) , ) ;
+        let promise = promise.as_ptr() as *mut std_generator_const_int_ref__int__promise_type;
+        return std_coroutine_handle_std_generator_const_int_ref__int__void__promise_type_::from_address ( <*mut ::libc::c_void as libcc2rs::coroutine::Handle>::from_promise(   (promise ) as *mut ::libc::c_void    ) , ) ;
     }
     pub unsafe fn from_address(
         mut address: *mut ::libc::c_void,
@@ -1267,27 +1265,27 @@ impl std_coroutine_handle_std_generator_const_int_ref__int__void__promise_type_ 
     pub unsafe fn to_std_coroutine_handle_void_(
         this: LvalueRef<Const<Self>>,
     ) -> std_coroutine_handle_void_ {
-        let this = (this.as_ptr()
-            as *const std_coroutine_handle_std_generator_const_int_ref__int__void__promise_type_);
+        let this = this.as_ptr()
+            as *const std_coroutine_handle_std_generator_const_int_ref__int__void__promise_type_;
         return std_coroutine_handle_void_::from_address((*this).address_);
     }
     pub unsafe fn to_bool(this: LvalueRef<Const<Self>>) -> bool {
-        let this = (this.as_ptr()
-            as *const std_coroutine_handle_std_generator_const_int_ref__int__void__promise_type_);
+        let this = this.as_ptr()
+            as *const std_coroutine_handle_std_generator_const_int_ref__int__void__promise_type_;
         return !(((*this).address_).is_null());
     }
     pub unsafe fn destroy(this: LvalueRef<Const<Self>>) {
-        let this = (this.as_ptr()
-            as *const std_coroutine_handle_std_generator_const_int_ref__int__void__promise_type_);
-        libcc2rs::coroutine::destroy(((*this).address_));
+        let this = this.as_ptr()
+            as *const std_coroutine_handle_std_generator_const_int_ref__int__void__promise_type_;
+        libcc2rs::coroutine::destroy((*this).address_);
     }
     pub unsafe fn promise(
         this: LvalueRef<Const<Self>>,
     ) -> LvalueRef<std_generator_const_int_ref__int__promise_type> {
-        let this = (this.as_ptr()
-            as *const std_coroutine_handle_std_generator_const_int_ref__int__void__promise_type_);
+        let this = this.as_ptr()
+            as *const std_coroutine_handle_std_generator_const_int_ref__int__void__promise_type_;
         return LvalueRef::bind(
-            &mut (*((libcc2rs::coroutine::promise(((*this).address_)))
+            &mut (*((libcc2rs::coroutine::promise((*this).address_))
                 as *mut std_generator_const_int_ref__int__promise_type)),
         );
     }
@@ -1324,14 +1322,14 @@ pub struct std_suspend_always {
 }
 impl std_suspend_always {
     pub unsafe fn await_ready(this: LvalueRef<Const<Self>>) -> bool {
-        let this = (this.as_ptr() as *const std_suspend_always);
+        let this = this.as_ptr() as *const std_suspend_always;
         return false;
     }
     pub unsafe fn await_suspend(this: LvalueRef<Const<Self>>, mut _a0: std_coroutine_handle_void_) {
-        let this = (this.as_ptr() as *const std_suspend_always);
+        let this = this.as_ptr() as *const std_suspend_always;
     }
     pub unsafe fn await_resume(this: LvalueRef<Const<Self>>) {
-        let this = (this.as_ptr() as *const std_suspend_always);
+        let this = this.as_ptr() as *const std_suspend_always;
     }
 }
 pub static mut __is_span_22: libcc2rs::LazyStatic<bool> =
@@ -1348,43 +1346,43 @@ impl std_ranges___detail___box__lambda_at_std_generator_cpp_100_47__ {
     pub unsafe fn constructor_1(this: *mut Self) {
         (&raw mut (*this)._M_value).write(FnPtr::<fn(i32) -> i32>::new(|mut x: i32| -> i32 {
             unsafe {
-                return ((x) % (2));
+                return (x) % (2);
             }
         }));
     }
     pub unsafe fn constructor_3(this: *mut Self, t_: RvalueRef<FnPtr<fn(i32) -> i32>>) {
-        let t_ = (t_.as_ptr() as *mut FnPtr<fn(i32) -> i32>);
+        let t_ = t_.as_ptr() as *mut FnPtr<fn(i32) -> i32>;
         (&raw mut (*this)._M_value).write((*t_).move_from());
     }
     pub unsafe fn has_value(this: LvalueRef<Const<Self>>) -> bool {
-        let this = (this.as_ptr()
-            as *const std_ranges___detail___box__lambda_at_std_generator_cpp_100_47__);
+        let this =
+            this.as_ptr() as *const std_ranges___detail___box__lambda_at_std_generator_cpp_100_47__;
         return true;
     }
     pub unsafe fn operator_deref_12(this: LvalueRef<Self>) -> LvalueRef<FnPtr<fn(i32) -> i32>> {
         let this =
-            (this.as_ptr() as *mut std_ranges___detail___box__lambda_at_std_generator_cpp_100_47__);
+            this.as_ptr() as *mut std_ranges___detail___box__lambda_at_std_generator_cpp_100_47__;
         return LvalueRef::bind(&mut (*this)._M_value);
     }
 }
 pub static mut empty_23: libcc2rs::LazyStatic<std_ranges_empty_view_std_tuple___> =
     libcc2rs::LazyStatic::new(|| unsafe { <std_ranges_empty_view_std_tuple___>::default() });
-impl std_ranges_views___adaptor__Partial_std_ranges_views__Filter___lambda_at_std_generator_cpp_100_47__ { pub unsafe fn constructor_1_1(this: *mut Self, mut _a0: i32 , arg_: RvalueRef<FnPtr<fn(i32 ,) -> i32 > >, ) { let arg_ = (arg_.as_ptr() as *mut FnPtr<fn(i32 ,) -> i32 > ); (&raw mut (*this).__base).write(<std_ranges_views___adaptor__RangeAdaptorClosure_std_ranges_views___adaptor__Partial_std_ranges_views__Filter___lambda_at_std_generator_cpp_100_47___ >::default() ); (&raw mut (*this)._M_arg).write(( * arg_ ) .move_from() ); } }
+impl std_ranges_views___adaptor__Partial_std_ranges_views__Filter___lambda_at_std_generator_cpp_100_47__ { pub unsafe fn constructor_1_1(this: *mut Self, mut _a0: i32 , arg_: RvalueRef<FnPtr<fn(i32 ,) -> i32 > >, ) { let arg_ =  arg_.as_ptr() as *mut FnPtr<fn(i32 ,) -> i32 >  ; (&raw mut (*this).__base).write(<std_ranges_views___adaptor__RangeAdaptorClosure_std_ranges_views___adaptor__Partial_std_ranges_views__Filter___lambda_at_std_generator_cpp_100_47___ >::default() ); (&raw mut (*this)._M_arg).write(( * arg_ ) .move_from() ); } }
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
 #[derive(Clone, VaArg, CppRecord, TriviallyCopyable)]
 pub struct std_ranges_views___adaptor__Partial_std_ranges_views__Filter___lambda_at_std_generator_cpp_100_47__ { pub __base : std_ranges_views___adaptor__RangeAdaptorClosure_std_ranges_views___adaptor__Partial_std_ranges_views__Filter___lambda_at_std_generator_cpp_100_47___ , pub _M_arg : FnPtr<fn(i32 ,) -> i32 > , }
-impl std_ranges_views___adaptor__Partial_std_ranges_views__Filter___lambda_at_std_generator_cpp_100_47__ { pub unsafe fn operator_call_2_class_std_generator_int_ ( this: LvalueRef<Const<Self>> , __return: *mut std_ranges_filter_view_std_generator_int__void__void____lambda_at_std_generator_cpp_100_47__ , r_: RvalueRef<std_generator_int__void__void_ >, ) { let this = (this.as_ptr() as *const std_ranges_views___adaptor__Partial_std_ranges_views__Filter___lambda_at_std_generator_cpp_100_47__ ); let r_ = (r_.as_ptr() as *mut std_generator_int__void__void_ ); { temporary!(__tmp_0: std_ranges_views__Filter = ZeroInitialization::zero_init());std_ranges_views__Filter :: operator_call_1_class_std_generator_int__const_class__lambda_at_std_generator_cpp_100_47__ref ( LvalueRef::bind(& ( * (temporary!(__tmp_0 = <std_ranges_views__Filter >::default() ) ) ) ) , __return , RvalueRef ::bind ( r_ ) , LvalueRef ::bind ( & ( * this ) . _M_arg ) , ) } ;
+impl std_ranges_views___adaptor__Partial_std_ranges_views__Filter___lambda_at_std_generator_cpp_100_47__ { pub unsafe fn operator_call_2_class_std_generator_int_ ( this: LvalueRef<Const<Self>> , __return: *mut std_ranges_filter_view_std_generator_int__void__void____lambda_at_std_generator_cpp_100_47__ , r_: RvalueRef<std_generator_int__void__void_ >, ) { let this =  this.as_ptr() as *const std_ranges_views___adaptor__Partial_std_ranges_views__Filter___lambda_at_std_generator_cpp_100_47__  ; let r_ =  r_.as_ptr() as *mut std_generator_int__void__void_  ; { temporary!(__tmp_0: std_ranges_views__Filter = ZeroInitialization::zero_init());std_ranges_views__Filter :: operator_call_1_class_std_generator_int__const_class__lambda_at_std_generator_cpp_100_47__ref ( LvalueRef::bind(& ( * (temporary!(__tmp_0 = <std_ranges_views__Filter >::default() ) ) ) ) , __return , RvalueRef ::bind ( r_ ) , LvalueRef ::bind ( & ( * this ) . _M_arg ) , ) } ;
 return ;
 ;
 } }
 impl std_ranges_views___adaptor__Partial_std_ranges_views__Take__int_ {
     pub unsafe fn constructor_1_1(this: *mut Self, mut _a0: i32, arg_: RvalueRef<i32>) {
-        let arg_ = (arg_.as_ptr() as *mut i32);
+        let arg_ = arg_.as_ptr() as *mut i32;
         (&raw mut (*this).__base).write(<std_ranges_views___adaptor__RangeAdaptorClosure_std_ranges_views___adaptor__Partial_std_ranges_views__Take__int__ >::default() );
-        (&raw mut (*this)._M_arg).write((*arg_));
+        (&raw mut (*this)._M_arg).write(*arg_);
     }
 }
 #[repr(C)]
@@ -1399,12 +1397,12 @@ impl std_ranges_views___adaptor__Partial_std_ranges_views__Take__int_ {
         __return: *mut std_ranges_take_view_std_ranges_filter_view_std_generator_int__void__void____lambda_at_std_generator_cpp_100_47___,
         r_: RvalueRef<std_ranges_filter_view_std_generator_int__void__void____lambda_at_std_generator_cpp_100_47__ >,
     ) {
-        let this = (this.as_ptr()
-            as *const std_ranges_views___adaptor__Partial_std_ranges_views__Take__int_);
-        let r_ = (r_.as_ptr() as *mut std_ranges_filter_view_std_generator_int__void__void____lambda_at_std_generator_cpp_100_47__ );
+        let this = this.as_ptr()
+            as *const std_ranges_views___adaptor__Partial_std_ranges_views__Take__int_;
+        let r_ =  r_.as_ptr() as *mut std_ranges_filter_view_std_generator_int__void__void____lambda_at_std_generator_cpp_100_47__  ;
         {
             temporary!(__tmp_1: std_ranges_views__Take = ZeroInitialization::zero_init());
-            std_ranges_views__Take :: operator_call_1_class_std_ranges_filter_view_class_std_generator_int___class__lambda_at_std_generator_cpp_100_47___long ( LvalueRef::bind(& ( * (temporary!(__tmp_1 = <std_ranges_views__Take >::default() ) ) ) ) , __return , RvalueRef ::bind ( r_ ) , ( ( * this ) . _M_arg as i64 ) , )
+            std_ranges_views__Take :: operator_call_1_class_std_ranges_filter_view_class_std_generator_int___class__lambda_at_std_generator_cpp_100_47___long ( LvalueRef::bind(& ( * (temporary!(__tmp_1 = <std_ranges_views__Take >::default() ) ) ) ) , __return , RvalueRef ::bind ( r_ ) ,   ( * this ) . _M_arg as i64   , )
         };
         return;
     }
@@ -1432,8 +1430,8 @@ pub unsafe fn operator_bitor_26(
     r_: RvalueRef<std_generator_int__void__void_>,
     self__: RvalueRef<std_ranges_views___adaptor__Partial_std_ranges_views__Filter___lambda_at_std_generator_cpp_100_47__ >,
 ) {
-    let r_ = (r_.as_ptr() as *mut std_generator_int__void__void_);
-    let self__ = (self__.as_ptr() as *mut std_ranges_views___adaptor__Partial_std_ranges_views__Filter___lambda_at_std_generator_cpp_100_47__ );
+    let r_ = r_.as_ptr() as *mut std_generator_int__void__void_;
+    let self__ =  self__.as_ptr() as *mut std_ranges_views___adaptor__Partial_std_ranges_views__Filter___lambda_at_std_generator_cpp_100_47__  ;
     std_ranges_views___adaptor__Partial_std_ranges_views__Filter___lambda_at_std_generator_cpp_100_47__ :: operator_call_2_class_std_generator_int_ ( LvalueRef::bind(&raw const ( * self__ ) ) , __return , RvalueRef ::bind ( r_ ) , ) ;
     return;
 }
@@ -1442,9 +1440,9 @@ pub unsafe fn operator_bitor_27(
     r_: RvalueRef<std_ranges_filter_view_std_generator_int__void__void____lambda_at_std_generator_cpp_100_47__ >,
     self__: RvalueRef<std_ranges_views___adaptor__Partial_std_ranges_views__Take__int_>,
 ) {
-    let r_ = (r_.as_ptr() as *mut std_ranges_filter_view_std_generator_int__void__void____lambda_at_std_generator_cpp_100_47__ );
+    let r_ =  r_.as_ptr() as *mut std_ranges_filter_view_std_generator_int__void__void____lambda_at_std_generator_cpp_100_47__  ;
     let self__ =
-        (self__.as_ptr() as *mut std_ranges_views___adaptor__Partial_std_ranges_views__Take__int_);
+        self__.as_ptr() as *mut std_ranges_views___adaptor__Partial_std_ranges_views__Take__int_;
     std_ranges_views___adaptor__Partial_std_ranges_views__Take__int_ :: operator_call_2_class_std_ranges_filter_view_class_std_generator_int___class__lambda_at_std_generator_cpp_100_47__ ( LvalueRef::bind(&raw const ( * self__ ) ) , __return , RvalueRef ::bind ( r_ ) , ) ;
     return;
 }
@@ -1458,9 +1456,9 @@ pub struct std_ranges_views___adaptor__RangeAdaptor_std_ranges_views__Filter_ {
 }
 impl std_ranges_views___adaptor__RangeAdaptor_std_ranges_views__Filter_ {
     pub unsafe fn operator_call_1_class__lambda_at_std_generator_cpp_100_47_ ( this: LvalueRef<Const<Self>> , args_: RvalueRef<FnPtr<fn(i32 ,) -> i32 > >, ) -> std_ranges_views___adaptor__Partial_std_ranges_views__Filter___lambda_at_std_generator_cpp_100_47__{
-        let this = (this.as_ptr()
-            as *const std_ranges_views___adaptor__RangeAdaptor_std_ranges_views__Filter_);
-        let args_ = (args_.as_ptr() as *mut FnPtr<fn(i32) -> i32>);
+        let this = this.as_ptr()
+            as *const std_ranges_views___adaptor__RangeAdaptor_std_ranges_views__Filter_;
+        let args_ = args_.as_ptr() as *mut FnPtr<fn(i32) -> i32>;
         return {
             let mut __v: std_ranges_views___adaptor__Partial_std_ranges_views__Filter___lambda_at_std_generator_cpp_100_47__  = ZeroInitialization::zero_init();
             std_ranges_views___adaptor__Partial_std_ranges_views__Filter___lambda_at_std_generator_cpp_100_47__::constructor_1_1(&raw mut __v, 0 , RvalueRef::bind(args_ )) ;
@@ -1481,9 +1479,9 @@ impl std_ranges_views___adaptor__RangeAdaptor_std_ranges_views__Take_ {
         this: LvalueRef<Const<Self>>,
         args_: RvalueRef<i32>,
     ) -> std_ranges_views___adaptor__Partial_std_ranges_views__Take__int_ {
-        let this = (this.as_ptr()
-            as *const std_ranges_views___adaptor__RangeAdaptor_std_ranges_views__Take_);
-        let args_ = (args_.as_ptr() as *mut i32);
+        let this = this.as_ptr()
+            as *const std_ranges_views___adaptor__RangeAdaptor_std_ranges_views__Take_;
+        let args_ = args_.as_ptr() as *mut i32;
         return {
             let mut __v: std_ranges_views___adaptor__Partial_std_ranges_views__Take__int_ =
                 ZeroInitialization::zero_init();
@@ -1508,8 +1506,8 @@ pub struct std_ranges___detail__CachedPosition_std_generator_int__void__void__ {
 }
 impl std_ranges___detail__CachedPosition_std_generator_int__void__void__ {
     pub unsafe fn _M_has_value(this: LvalueRef<Const<Self>>) -> bool {
-        let this = (this.as_ptr()
-            as *const std_ranges___detail__CachedPosition_std_generator_int__void__void__);
+        let this = this.as_ptr()
+            as *const std_ranges___detail__CachedPosition_std_generator_int__void__void__;
         return false;
     }
     pub unsafe fn _M_get(
@@ -1517,9 +1515,9 @@ impl std_ranges___detail__CachedPosition_std_generator_int__void__void__ {
         __return: *mut std_generator_int__Iterator,
         _a0: LvalueRef<Const<std_generator_int__void__void_>>,
     ) {
-        let this = (this.as_ptr()
-            as *const std_ranges___detail__CachedPosition_std_generator_int__void__void__);
-        let _a0 = (_a0.as_ptr() as *const std_generator_int__void__void_);
+        let this = this.as_ptr()
+            as *const std_ranges___detail__CachedPosition_std_generator_int__void__void__;
+        let _a0 = _a0.as_ptr() as *const std_generator_int__void__void_;
         let mut __do_while = true;
         'loop_: while __do_while || (false) {
             __do_while = false;
@@ -1533,10 +1531,10 @@ impl std_ranges___detail__CachedPosition_std_generator_int__void__void__ {
         _a0: LvalueRef<Const<std_generator_int__void__void_>>,
         _a1: LvalueRef<Const<std_generator_int__Iterator>>,
     ) {
-        let this = (this.as_ptr()
-            as *const std_ranges___detail__CachedPosition_std_generator_int__void__void__);
-        let _a0 = (_a0.as_ptr() as *const std_generator_int__void__void_);
-        let _a1 = (_a1.as_ptr() as *const std_generator_int__Iterator);
+        let this = this.as_ptr()
+            as *const std_ranges___detail__CachedPosition_std_generator_int__void__void__;
+        let _a0 = _a0.as_ptr() as *const std_generator_int__void__void_;
+        let _a1 = _a1.as_ptr() as *const std_generator_int__Iterator;
     }
 }
 #[repr(C)]
@@ -1551,8 +1549,8 @@ pub unsafe fn operator_eq_28(
     x_: LvalueRef<Const<std_ranges_filter_view_std_generator_int____lambda_at_std_generator_cpp_100_47____Iterator >>,
     y_: LvalueRef<Const<std_ranges_filter_view_std_generator_int____lambda_at_std_generator_cpp_100_47____Sentinel >>,
 ) -> bool {
-    let x_ = (x_.as_ptr() as *const std_ranges_filter_view_std_generator_int____lambda_at_std_generator_cpp_100_47____Iterator );
-    let y_ = (y_.as_ptr() as *const std_ranges_filter_view_std_generator_int____lambda_at_std_generator_cpp_100_47____Sentinel );
+    let x_ =  x_.as_ptr() as *const std_ranges_filter_view_std_generator_int____lambda_at_std_generator_cpp_100_47____Iterator  ;
+    let y_ =  y_.as_ptr() as *const std_ranges_filter_view_std_generator_int____lambda_at_std_generator_cpp_100_47____Sentinel  ;
     return std_ranges_filter_view_std_generator_int____lambda_at_std_generator_cpp_100_47____Sentinel::__equal ( LvalueRef::bind(&raw const ( * y_ ) ) , LvalueRef ::bind ( x_ ) , ) ;
 }
 #[repr(C)]
@@ -1569,12 +1567,12 @@ impl std_ranges_filter_view_std_generator_int____lambda_at_std_generator_cpp_100
         this: LvalueRef<Const<Self>>,
         i_: LvalueRef<Const<std_ranges_filter_view_std_generator_int____lambda_at_std_generator_cpp_100_47____Iterator >>,
     ) -> bool {
-        let this = (this.as_ptr() as *const std_ranges_filter_view_std_generator_int____lambda_at_std_generator_cpp_100_47____Sentinel );
-        let i_ = (i_.as_ptr() as *const std_ranges_filter_view_std_generator_int____lambda_at_std_generator_cpp_100_47____Iterator );
-        return ({
+        let this =  this.as_ptr() as *const std_ranges_filter_view_std_generator_int____lambda_at_std_generator_cpp_100_47____Sentinel  ;
+        let i_ =  i_.as_ptr() as *const std_ranges_filter_view_std_generator_int____lambda_at_std_generator_cpp_100_47____Iterator  ;
+        return {
             let _i: *const std_generator_int__Iterator = &(*i_)._M_current;
             operator_eq_17(LvalueRef::bind(_i), (*this)._M_end)
-        });
+        };
     }
     pub unsafe fn constructor_1(this: *mut Self) {
         this.write(<Self as Default>::default());
@@ -1620,7 +1618,7 @@ impl std_ranges_filter_view_std_generator_int____lambda_at_std_generator_cpp_100
         mut parent_: *mut std_ranges_filter_view_std_generator_int__void__void____lambda_at_std_generator_cpp_100_47__,
         current_: ParameterObject<std_generator_int__Iterator>,
     ) {
-        let current_ = (current_.as_ptr() as *mut std_generator_int__Iterator);
+        let current_ = current_.as_ptr() as *mut std_generator_int__Iterator;
         (&raw mut (*this).__base).write(
             <std_ranges___detail___filter_view_iter_cat_std_generator_int__void__void__>::default(),
         );
@@ -1631,7 +1629,7 @@ impl std_ranges_filter_view_std_generator_int____lambda_at_std_generator_cpp_100
         (&raw mut (*this)._M_parent).write(parent_);
     }
     pub unsafe fn operator_deref(this: LvalueRef<Const<Self>>) -> RvalueRef<i32> {
-        let this = (this.as_ptr() as *const std_ranges_filter_view_std_generator_int____lambda_at_std_generator_cpp_100_47____Iterator );
+        let this =  this.as_ptr() as *const std_ranges_filter_view_std_generator_int____lambda_at_std_generator_cpp_100_47____Iterator  ;
         return RvalueRef::bind(
             &mut (*((std_generator_int__Iterator::operator_deref(LvalueRef::bind(
                 &raw const (*this)._M_current,
@@ -1644,52 +1642,49 @@ impl std_ranges_filter_view_std_generator_int____lambda_at_std_generator_cpp_100
     ) -> LvalueRef<
         std_ranges_filter_view_std_generator_int____lambda_at_std_generator_cpp_100_47____Iterator,
     > {
-        let this = (this.as_ptr() as *mut std_ranges_filter_view_std_generator_int____lambda_at_std_generator_cpp_100_47____Iterator );
+        let this =  this.as_ptr() as *mut std_ranges_filter_view_std_generator_int____lambda_at_std_generator_cpp_100_47____Iterator  ;
         {
             temporary!(__tmp_3: std_generator_int__Iterator = ZeroInitialization::zero_init());
             temporary!(__tmp_2: std_generator_int__Iterator = ZeroInitialization::zero_init());
-            ({
-                temporary!(
-                    __tmp_2,
-                    ({
-                        temporary!(
-                            __tmp_3,
-                            std_generator_int__Iterator::constructor_2(
-                                &raw mut __tmp_3,
-                                RvalueRef::bind(
-                                    &mut (*((std_generator_int__Iterator::operator_inc_5(
-                                        LvalueRef::bind(&raw mut (*this)._M_current),
-                                    ))
-                                    .as_ptr()
-                                        as *mut std_generator_int__Iterator))
-                                )
+            {
+                temporary!(__tmp_2, {
+                    temporary!(
+                        __tmp_3,
+                        std_generator_int__Iterator::constructor_2(
+                            &raw mut __tmp_3,
+                            RvalueRef::bind(
+                                &mut (*((std_generator_int__Iterator::operator_inc_5(
+                                    LvalueRef::bind(&raw mut (*this)._M_current),
+                                ))
+                                .as_ptr()
+                                    as *mut std_generator_int__Iterator))
                             )
+                        )
+                    );
+                    let _last_: std_default_sentinel_t =
+                        std_ranges___access__End::operator_call_2_class_std_generator_int__ref(
+                            LvalueRef::bind(
+                                &raw const (*libcc2rs::LazyStatic::get(&raw mut end_7)),
+                            ),
+                            LvalueRef::bind(&mut (*(*this)._M_parent)._M_base),
                         );
-                        let _last_: std_default_sentinel_t =
-                            std_ranges___access__End::operator_call_2_class_std_generator_int__ref(
-                                LvalueRef::bind(
-                                    &raw const (*libcc2rs::LazyStatic::get(&raw mut end_7)),
-                                ),
-                                LvalueRef::bind(&mut (*(*this)._M_parent)._M_base),
-                            );
-                        let _pred_: *mut FnPtr<fn(i32 ,) -> i32 >  = ref_29 ( LvalueRef ::bind ( & mut ( * ((std_ranges___detail___box__lambda_at_std_generator_cpp_100_47__ :: operator_deref_12 ( LvalueRef::bind(&raw mut ( * ( * this ) . _M_parent ) . _M_pred ) , ) ).as_ptr() as *mut FnPtr<fn(i32 ,) -> i32 > ) ) ) , ) ;
-                        std_ranges___find_if_fn :: operator_call_1_class_std_generator_int__Iterator_struct_std_default_sentinel_t_struct_std_identity_class_std_reference_wrapper_class__lambda_at_std_generator_cpp_100_47__ ( LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut find_if_18)) ) , &raw mut __tmp_2 , ParameterObject::bind(& mut __tmp_3) , _last_ , _pred_ , <std_identity >::default() , )
-                    })
-                );
+                    let _pred_: *mut FnPtr<fn(i32 ,) -> i32 >  = ref_29 ( LvalueRef ::bind ( & mut ( * ((std_ranges___detail___box__lambda_at_std_generator_cpp_100_47__ :: operator_deref_12 ( LvalueRef::bind(&raw mut ( * ( * this ) . _M_parent ) . _M_pred ) , ) ).as_ptr() as *mut FnPtr<fn(i32 ,) -> i32 > ) ) ) , ) ;
+                    std_ranges___find_if_fn :: operator_call_1_class_std_generator_int__Iterator_struct_std_default_sentinel_t_struct_std_identity_class_std_reference_wrapper_class__lambda_at_std_generator_cpp_100_47__ ( LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut find_if_18)) ) , &raw mut __tmp_2 , ParameterObject::bind(& mut __tmp_3) , _last_ , _pred_ , <std_identity >::default() , )
+                });
                 assign!((*this)._M_current = RvalueRef(__tmp_2))
-            })
+            }
         };
         return LvalueRef::bind(&mut (*this));
     }
     pub unsafe fn operator_post_inc_9(this: LvalueRef<Self>, mut _a0: i32) {
-        let this = (this.as_ptr() as *mut std_ranges_filter_view_std_generator_int____lambda_at_std_generator_cpp_100_47____Iterator );
+        let this =  this.as_ptr() as *mut std_ranges_filter_view_std_generator_int____lambda_at_std_generator_cpp_100_47____Iterator  ;
         std_ranges_filter_view_std_generator_int____lambda_at_std_generator_cpp_100_47____Iterator :: operator_inc_8 ( LvalueRef::bind(&raw mut ( * this ) ) , ) ;
     }
     pub unsafe fn constructor_5(
         this: *mut Self,
         _a0: RvalueRef<std_ranges_filter_view_std_generator_int____lambda_at_std_generator_cpp_100_47____Iterator >,
     ) {
-        let _a0 = (_a0.as_ptr() as *mut std_ranges_filter_view_std_generator_int____lambda_at_std_generator_cpp_100_47____Iterator );
+        let _a0 =  _a0.as_ptr() as *mut std_ranges_filter_view_std_generator_int____lambda_at_std_generator_cpp_100_47____Iterator  ;
         (&raw mut (*this).__base).write((*_a0).__base);
         std_generator_int__Iterator::constructor_2(
             &raw mut (*this)._M_current,
@@ -1710,7 +1705,7 @@ impl std_ranges_filter_view_std_generator_int__void__void____lambda_at_std_gener
         base_: ParameterObject<std_generator_int__void__void_>,
         mut pred_: FnPtr<fn(i32) -> i32>,
     ) {
-        let base_ = (base_.as_ptr() as *mut std_generator_int__void__void_);
+        let base_ = base_.as_ptr() as *mut std_generator_int__void__void_;
         (&raw mut (*this).__base).write(<std_ranges_view_interface_std_ranges_filter_view_std_generator_int__void__void____lambda_at_std_generator_cpp_100_47___ >::default() );
         std_generator_int__void__void_::constructor_2(
             &raw mut (*this)._M_base,
@@ -1734,13 +1729,13 @@ impl std_ranges_filter_view_std_generator_int__void__void____lambda_at_std_gener
         this: LvalueRef<Self>,
         __return: *mut std_ranges_filter_view_std_generator_int____lambda_at_std_generator_cpp_100_47____Iterator,
     ) {
-        let this = (this.as_ptr() as *mut std_ranges_filter_view_std_generator_int__void__void____lambda_at_std_generator_cpp_100_47__ );
+        let this =  this.as_ptr() as *mut std_ranges_filter_view_std_generator_int__void__void____lambda_at_std_generator_cpp_100_47__  ;
         if std_ranges___detail__CachedPosition_std_generator_int__void__void__::_M_has_value(
             LvalueRef::bind(&raw const (*this)._M_cached_begin),
         ) {
             {
                 temporary!(__tmp_4: std_generator_int__Iterator = ZeroInitialization::zero_init());
-                std_ranges_filter_view_std_generator_int____lambda_at_std_generator_cpp_100_47____Iterator::constructor_2(__return, this , ParameterObject::bind(temporary!(__tmp_4, ( { let _arg0: *const std_generator_int__void__void_  = & ( * this ) . _M_base ; std_ranges___detail__CachedPosition_std_generator_int__void__void__::_M_get ( LvalueRef::bind(&raw const ( * this ) . _M_cached_begin ) , &raw mut __tmp_4 , LvalueRef ::bind ( _arg0 ) , ) } ) )) )
+                std_ranges_filter_view_std_generator_int____lambda_at_std_generator_cpp_100_47____Iterator::constructor_2(__return, this , ParameterObject::bind(temporary!(__tmp_4,   { let _arg0: *const std_generator_int__void__void_  = & ( * this ) . _M_base ; std_ranges___detail__CachedPosition_std_generator_int__void__void__::_M_get ( LvalueRef::bind(&raw const ( * this ) . _M_cached_begin ) , &raw mut __tmp_4 , LvalueRef ::bind ( _arg0 ) , ) }   )) )
             };
             return;
         }
@@ -1749,9 +1744,9 @@ impl std_ranges_filter_view_std_generator_int__void__void____lambda_at_std_gener
             __do_while = false;
             {}
         }
-        object!(it_, (std_generator_int__Iterator), |it_| {
+        object!(it_, std_generator_int__Iterator, |it_| {
             temporary!(__tmp_5: std_generator_int__Iterator = ZeroInitialization::zero_init());
-            ({
+            {
                 temporary!(
                     __tmp_5,
                     std_ranges___access__Begin::operator_call_2_class_std_generator_int__ref(
@@ -1767,16 +1762,16 @@ impl std_ranges_filter_view_std_generator_int__void__void____lambda_at_std_gener
                     );
                 let _pred_: *mut FnPtr<fn(i32 ,) -> i32 >  = ref_29 ( LvalueRef ::bind ( & mut ( * ((std_ranges___detail___box__lambda_at_std_generator_cpp_100_47__ :: operator_deref_12 ( LvalueRef::bind(&raw mut ( * this ) . _M_pred ) , ) ).as_ptr() as *mut FnPtr<fn(i32 ,) -> i32 > ) ) ) , ) ;
                 std_ranges___find_if_fn :: operator_call_1_class_std_generator_int__Iterator_struct_std_default_sentinel_t_struct_std_identity_class_std_reference_wrapper_class__lambda_at_std_generator_cpp_100_47__ ( LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut find_if_18)) ) , it_ , ParameterObject::bind(& mut __tmp_5) , _last_ , _pred_ , <std_identity >::default() , )
-            })
+            }
         });
-        ({
+        {
             let _arg0: *const std_generator_int__void__void_ = &(*this)._M_base;
             std_ranges___detail__CachedPosition_std_generator_int__void__void__::_M_set(
                 LvalueRef::bind(&raw const (*this)._M_cached_begin),
                 LvalueRef::bind(_arg0),
                 LvalueRef::bind(&it_),
             )
-        });
+        };
         {
             temporary!(__tmp_6: std_generator_int__Iterator = ZeroInitialization::zero_init());
             std_ranges_filter_view_std_generator_int____lambda_at_std_generator_cpp_100_47____Iterator::constructor_2(__return, this , ParameterObject::bind(temporary!(__tmp_6, std_generator_int__Iterator::constructor_2(&raw mut __tmp_6, RvalueRef::bind(& mut it_ )) )) )
@@ -1787,7 +1782,7 @@ impl std_ranges_filter_view_std_generator_int__void__void____lambda_at_std_gener
         this: LvalueRef<Self>,
     ) -> std_ranges_filter_view_std_generator_int____lambda_at_std_generator_cpp_100_47____Sentinel
     {
-        let this = (this.as_ptr() as *mut std_ranges_filter_view_std_generator_int__void__void____lambda_at_std_generator_cpp_100_47__ );
+        let this =  this.as_ptr() as *mut std_ranges_filter_view_std_generator_int__void__void____lambda_at_std_generator_cpp_100_47__  ;
         {
             return {
                 let mut __v: std_ranges_filter_view_std_generator_int____lambda_at_std_generator_cpp_100_47____Sentinel  = ZeroInitialization::zero_init();
@@ -1801,7 +1796,7 @@ impl std_ranges_filter_view_std_generator_int__void__void____lambda_at_std_gener
         this: *mut Self,
         _a0: RvalueRef<std_ranges_filter_view_std_generator_int__void__void____lambda_at_std_generator_cpp_100_47__ >,
     ) {
-        let _a0 = (_a0.as_ptr() as *mut std_ranges_filter_view_std_generator_int__void__void____lambda_at_std_generator_cpp_100_47__ );
+        let _a0 =  _a0.as_ptr() as *mut std_ranges_filter_view_std_generator_int__void__void____lambda_at_std_generator_cpp_100_47__  ;
         (&raw mut (*this).__base).write((*_a0).__base);
         std_generator_int__void__void_::constructor_2(
             &raw mut (*this)._M_base,
@@ -1835,9 +1830,9 @@ impl std_ranges_views__Filter {
         r_: RvalueRef<std_generator_int__void__void_>,
         p_: LvalueRef<Const<FnPtr<fn(i32) -> i32>>>,
     ) {
-        let this = (this.as_ptr() as *const std_ranges_views__Filter);
-        let r_ = (r_.as_ptr() as *mut std_generator_int__void__void_);
-        let p_ = (p_.as_ptr() as *const FnPtr<fn(i32) -> i32>);
+        let this = this.as_ptr() as *const std_ranges_views__Filter;
+        let r_ = r_.as_ptr() as *mut std_generator_int__void__void_;
+        let p_ = p_.as_ptr() as *const FnPtr<fn(i32) -> i32>;
         {
             temporary!(__tmp_7: std_generator_int__void__void_ = ZeroInitialization::zero_init());
             std_ranges_filter_view_std_generator_int__void__void____lambda_at_std_generator_cpp_100_47__::constructor_2(__return, ParameterObject::bind(temporary!(__tmp_7, std_generator_int__void__void_::constructor_2(&raw mut __tmp_7, RvalueRef::bind(r_ )) )) , ( * p_ ) .copy_from() )
@@ -1851,9 +1846,9 @@ pub unsafe fn operator_eq_33(
     y_: LvalueRef<Const<std_counted_iterator_std_ranges_filter_view_std_generator_int__void__void____lambda_at_std_generator_cpp_100_47____Iterator_ >>,
     x_: LvalueRef<Const<std_ranges_take_view_std_ranges_filter_view_std_generator_int____lambda_at_std_generator_cpp_100_47_____Sentinel_false_ >>,
 ) -> bool {
-    let y_ = (y_.as_ptr() as *const std_counted_iterator_std_ranges_filter_view_std_generator_int__void__void____lambda_at_std_generator_cpp_100_47____Iterator_ );
-    let x_ = (x_.as_ptr() as *const std_ranges_take_view_std_ranges_filter_view_std_generator_int____lambda_at_std_generator_cpp_100_47_____Sentinel_false_ );
-    return ( ( ( std_counted_iterator_std_ranges_filter_view_std_generator_int__void__void____lambda_at_std_generator_cpp_100_47____Iterator_::count ( LvalueRef::bind(&raw const ( * y_ ) ) , ) ) == ( 0_i64 ) ) ) || ( ( { let _x_: *const std_ranges_filter_view_std_generator_int____lambda_at_std_generator_cpp_100_47____Iterator  = ((std_counted_iterator_std_ranges_filter_view_std_generator_int__void__void____lambda_at_std_generator_cpp_100_47____Iterator_::base_5 ( LvalueRef::bind(&raw const ( * y_ ) ) , ) ).as_ptr() as *const std_ranges_filter_view_std_generator_int____lambda_at_std_generator_cpp_100_47____Iterator ) ; operator_eq_28 ( LvalueRef ::bind ( _x_ ) , LvalueRef ::bind ( & ( * x_ ) . _M_end ) , ) } ) ) ;
+    let y_ =  y_.as_ptr() as *const std_counted_iterator_std_ranges_filter_view_std_generator_int__void__void____lambda_at_std_generator_cpp_100_47____Iterator_  ;
+    let x_ =  x_.as_ptr() as *const std_ranges_take_view_std_ranges_filter_view_std_generator_int____lambda_at_std_generator_cpp_100_47_____Sentinel_false_  ;
+    return (   ( std_counted_iterator_std_ranges_filter_view_std_generator_int__void__void____lambda_at_std_generator_cpp_100_47____Iterator_::count ( LvalueRef::bind(&raw const ( * y_ ) ) , ) ) == ( 0_i64 )   ) || (   { let _x_: *const std_ranges_filter_view_std_generator_int____lambda_at_std_generator_cpp_100_47____Iterator  =  (std_counted_iterator_std_ranges_filter_view_std_generator_int__void__void____lambda_at_std_generator_cpp_100_47____Iterator_::base_5 ( LvalueRef::bind(&raw const ( * y_ ) ) , ) ).as_ptr() as *const std_ranges_filter_view_std_generator_int____lambda_at_std_generator_cpp_100_47____Iterator   ; operator_eq_28 ( LvalueRef ::bind ( _x_ ) , LvalueRef ::bind ( & ( * x_ ) . _M_end ) , ) }   ) ;
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -1873,14 +1868,14 @@ impl Default for std_ranges_take_view_std_ranges_filter_view_std_generator_int__
 #[derive(CppRecord, Destructible, Memberwise)]
 #[memberwise(move_assign)]
 pub struct std_ranges_take_view_std_ranges_filter_view_std_generator_int__void__void____lambda_at_std_generator_cpp_100_47___ { pub __base : std_ranges_view_interface_std_ranges_take_view_std_ranges_filter_view_std_generator_int__void__void____lambda_at_std_generator_cpp_100_47____ , pub _M_base : std_ranges_filter_view_std_generator_int__void__void____lambda_at_std_generator_cpp_100_47__ , _M_count : i64 , }
-impl std_ranges_take_view_std_ranges_filter_view_std_generator_int__void__void____lambda_at_std_generator_cpp_100_47___ { pub unsafe fn constructor_2(this: *mut Self, base_: ParameterObject<std_ranges_filter_view_std_generator_int__void__void____lambda_at_std_generator_cpp_100_47__ >, mut count_: i64 , ) { let base_ = (base_.as_ptr() as *mut std_ranges_filter_view_std_generator_int__void__void____lambda_at_std_generator_cpp_100_47__ ); (&raw mut (*this).__base).write(<std_ranges_view_interface_std_ranges_take_view_std_ranges_filter_view_std_generator_int__void__void____lambda_at_std_generator_cpp_100_47____ >::default() ); std_ranges_filter_view_std_generator_int__void__void____lambda_at_std_generator_cpp_100_47__::constructor_5(&raw mut (*this)._M_base, RvalueRef::bind(base_ )) ;
+impl std_ranges_take_view_std_ranges_filter_view_std_generator_int__void__void____lambda_at_std_generator_cpp_100_47___ { pub unsafe fn constructor_2(this: *mut Self, base_: ParameterObject<std_ranges_filter_view_std_generator_int__void__void____lambda_at_std_generator_cpp_100_47__ >, mut count_: i64 , ) { let base_ =  base_.as_ptr() as *mut std_ranges_filter_view_std_generator_int__void__void____lambda_at_std_generator_cpp_100_47__  ; (&raw mut (*this).__base).write(<std_ranges_view_interface_std_ranges_take_view_std_ranges_filter_view_std_generator_int__void__void____lambda_at_std_generator_cpp_100_47____ >::default() ); std_ranges_filter_view_std_generator_int__void__void____lambda_at_std_generator_cpp_100_47__::constructor_5(&raw mut (*this)._M_base, RvalueRef::bind(base_ )) ;
 let _unwind = ::libcc2rs::UnwindGuard::new({ let this = this.clone(); move || { Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this)._M_base));
- } }); (&raw mut (*this)._M_count).write(count_ ); } pub unsafe fn begin_5 ( this: LvalueRef<Self> , __return: *mut std_counted_iterator_std_ranges_filter_view_std_generator_int__void__void____lambda_at_std_generator_cpp_100_47____Iterator_ , ) { let this = (this.as_ptr() as *mut std_ranges_take_view_std_ranges_filter_view_std_generator_int__void__void____lambda_at_std_generator_cpp_100_47___ ); { { temporary!(__tmp_8: std_ranges_filter_view_std_generator_int____lambda_at_std_generator_cpp_100_47____Iterator = ZeroInitialization::zero_init());std_counted_iterator_std_ranges_filter_view_std_generator_int__void__void____lambda_at_std_generator_cpp_100_47____Iterator_::constructor_2(__return, ParameterObject::bind(temporary!(__tmp_8, std_ranges___access__Begin :: operator_call_2_class_std_ranges_filter_view_class_std_generator_int___class__lambda_at_std_generator_cpp_100_47___ref ( LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut begin_6)) ) , &raw mut __tmp_8 , LvalueRef ::bind ( & mut ( * this ) . _M_base ) , ) )) , ( * this ) . _M_count ) } ;
+ } }); (&raw mut (*this)._M_count).write(count_ ); } pub unsafe fn begin_5 ( this: LvalueRef<Self> , __return: *mut std_counted_iterator_std_ranges_filter_view_std_generator_int__void__void____lambda_at_std_generator_cpp_100_47____Iterator_ , ) { let this =  this.as_ptr() as *mut std_ranges_take_view_std_ranges_filter_view_std_generator_int__void__void____lambda_at_std_generator_cpp_100_47___  ; { { temporary!(__tmp_8: std_ranges_filter_view_std_generator_int____lambda_at_std_generator_cpp_100_47____Iterator = ZeroInitialization::zero_init());std_counted_iterator_std_ranges_filter_view_std_generator_int__void__void____lambda_at_std_generator_cpp_100_47____Iterator_::constructor_2(__return, ParameterObject::bind(temporary!(__tmp_8, std_ranges___access__Begin :: operator_call_2_class_std_ranges_filter_view_class_std_generator_int___class__lambda_at_std_generator_cpp_100_47___ref ( LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut begin_6)) ) , &raw mut __tmp_8 , LvalueRef ::bind ( & mut ( * this ) . _M_base ) , ) )) , ( * this ) . _M_count ) } ;
 return ;
 ;
-} panic!("ub: non-void function does not return a value") } pub unsafe fn end_7 ( this: LvalueRef<Self> , ) -> std_ranges_take_view_std_ranges_filter_view_std_generator_int____lambda_at_std_generator_cpp_100_47_____Sentinel_false_ { let this = (this.as_ptr() as *mut std_ranges_take_view_std_ranges_filter_view_std_generator_int__void__void____lambda_at_std_generator_cpp_100_47___ ); { return { let mut __v: std_ranges_take_view_std_ranges_filter_view_std_generator_int____lambda_at_std_generator_cpp_100_47_____Sentinel_false_  = ZeroInitialization::zero_init(); std_ranges_take_view_std_ranges_filter_view_std_generator_int____lambda_at_std_generator_cpp_100_47_____Sentinel_false_::constructor_2(&raw mut __v, std_ranges___access__End :: operator_call_2_class_std_ranges_filter_view_class_std_generator_int___class__lambda_at_std_generator_cpp_100_47___ref ( LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut end_7)) ) , LvalueRef ::bind ( & mut ( * this ) . _M_base ) , ) ) ;
+} panic!("ub: non-void function does not return a value") } pub unsafe fn end_7 ( this: LvalueRef<Self> , ) -> std_ranges_take_view_std_ranges_filter_view_std_generator_int____lambda_at_std_generator_cpp_100_47_____Sentinel_false_ { let this =  this.as_ptr() as *mut std_ranges_take_view_std_ranges_filter_view_std_generator_int__void__void____lambda_at_std_generator_cpp_100_47___  ; { return { let mut __v: std_ranges_take_view_std_ranges_filter_view_std_generator_int____lambda_at_std_generator_cpp_100_47_____Sentinel_false_  = ZeroInitialization::zero_init(); std_ranges_take_view_std_ranges_filter_view_std_generator_int____lambda_at_std_generator_cpp_100_47_____Sentinel_false_::constructor_2(&raw mut __v, std_ranges___access__End :: operator_call_2_class_std_ranges_filter_view_class_std_generator_int___class__lambda_at_std_generator_cpp_100_47___ref ( LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut end_7)) ) , LvalueRef ::bind ( & mut ( * this ) . _M_base ) , ) ) ;
 __v } ;
-} panic!("ub: non-void function does not return a value") } pub unsafe fn constructor_5(this: *mut Self, _a0: RvalueRef<std_ranges_take_view_std_ranges_filter_view_std_generator_int__void__void____lambda_at_std_generator_cpp_100_47___ >, ) { let _a0 = (_a0.as_ptr() as *mut std_ranges_take_view_std_ranges_filter_view_std_generator_int__void__void____lambda_at_std_generator_cpp_100_47___ ); (&raw mut (*this).__base).write(( * _a0 ) . __base ); std_ranges_filter_view_std_generator_int__void__void____lambda_at_std_generator_cpp_100_47__::constructor_5(&raw mut (*this)._M_base, RvalueRef::bind(& mut ( * _a0 ) . _M_base )) ;
+} panic!("ub: non-void function does not return a value") } pub unsafe fn constructor_5(this: *mut Self, _a0: RvalueRef<std_ranges_take_view_std_ranges_filter_view_std_generator_int__void__void____lambda_at_std_generator_cpp_100_47___ >, ) { let _a0 =  _a0.as_ptr() as *mut std_ranges_take_view_std_ranges_filter_view_std_generator_int__void__void____lambda_at_std_generator_cpp_100_47___  ; (&raw mut (*this).__base).write(( * _a0 ) . __base ); std_ranges_filter_view_std_generator_int__void__void____lambda_at_std_generator_cpp_100_47__::constructor_5(&raw mut (*this)._M_base, RvalueRef::bind(& mut ( * _a0 ) . _M_base )) ;
 let _unwind = ::libcc2rs::UnwindGuard::new({ let this = this.clone(); move || { Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this)._M_base));
  } }); (&raw mut (*this)._M_count).write(( * _a0 ) . _M_count ); } }
 pub static mut __is_empty_view_34: libcc2rs::LazyStatic<bool> =
@@ -1909,8 +1904,8 @@ impl std_ranges_views__Take {
         r_: RvalueRef<std_ranges_filter_view_std_generator_int__void__void____lambda_at_std_generator_cpp_100_47__ >,
         mut n_: i64,
     ) {
-        let this = (this.as_ptr() as *const std_ranges_views__Take);
-        let r_ = (r_.as_ptr() as *mut std_ranges_filter_view_std_generator_int__void__void____lambda_at_std_generator_cpp_100_47__ );
+        let this = this.as_ptr() as *const std_ranges_views__Take;
+        let r_ =  r_.as_ptr() as *mut std_ranges_filter_view_std_generator_int__void__void____lambda_at_std_generator_cpp_100_47__  ;
         {
             {
                 {
@@ -1939,7 +1934,7 @@ pub unsafe fn operator_eq_17(
     i: LvalueRef<Const<std_generator_int__Iterator>>,
     mut _a1: std_default_sentinel_t,
 ) -> bool {
-    let i = (i.as_ptr() as *const std_generator_int__Iterator);
+    let i = i.as_ptr() as *const std_generator_int__Iterator;
     return std_coroutine_handle_std_generator_int__void__void__promise_type_::done(
         LvalueRef::bind(&raw const (*i).handle_),
     );
@@ -1959,20 +1954,20 @@ impl std_generator_int__Iterator {
         (&raw mut (*this).handle_).write(handle);
     }
     pub unsafe fn constructor_2(this: *mut Self, other: RvalueRef<std_generator_int__Iterator>) {
-        let other = (other.as_ptr() as *mut std_generator_int__Iterator);
-        (&raw mut (*this).handle_).write({ temporary!(__tmp_10: std_coroutine_handle_std_generator_int__void__void__promise_type_ = ZeroInitialization::zero_init());( { temporary!(__tmp_10 = <std_coroutine_handle_std_generator_int__void__void__promise_type_ >::default() ); exchange_45 ( LvalueRef ::bind ( & mut ( * other ) . handle_ ) , RvalueRef ::bind ( & mut __tmp_10 ) , ) } ) } );
+        let other = other.as_ptr() as *mut std_generator_int__Iterator;
+        (&raw mut (*this).handle_).write({ temporary!(__tmp_10: std_coroutine_handle_std_generator_int__void__void__promise_type_ = ZeroInitialization::zero_init());  { temporary!(__tmp_10 = <std_coroutine_handle_std_generator_int__void__void__promise_type_ >::default() ); exchange_45 ( LvalueRef ::bind ( & mut ( * other ) . handle_ ) , RvalueRef ::bind ( & mut __tmp_10 ) , ) }   } );
     }
     pub unsafe fn operator_deref(this: LvalueRef<Const<Self>>) -> RvalueRef<i32> {
-        let this = (this.as_ptr() as *const std_generator_int__Iterator);
+        let this = this.as_ptr() as *const std_generator_int__Iterator;
         return RvalueRef ::bind ( & mut ( * std___generator_promise_int_refref_::value ( LvalueRef::bind(&raw const ( * ((std_coroutine_handle_std_generator_int__void__void__promise_type_::promise ( LvalueRef::bind(&raw const ( * this ) . handle_ ) , ) ).as_ptr() as *mut std_generator_int__promise_type ) ) . __base ) , ) ) ) ;
     }
     pub unsafe fn operator_inc_5(this: LvalueRef<Self>) -> LvalueRef<std_generator_int__Iterator> {
-        let this = (this.as_ptr() as *mut std_generator_int__Iterator);
+        let this = this.as_ptr() as *mut std_generator_int__Iterator;
         std___generator_promise_int_refref_::resume ( LvalueRef::bind(&raw const ( * ((std_coroutine_handle_std_generator_int__void__void__promise_type_::promise ( LvalueRef::bind(&raw const ( * this ) . handle_ ) , ) ).as_ptr() as *mut std_generator_int__promise_type ) ) . __base ) , ) ;
         return LvalueRef::bind(&mut (*this));
     }
     pub unsafe fn operator_post_inc_6(this: LvalueRef<Self>, mut _a0: i32) {
-        let this = (this.as_ptr() as *mut std_generator_int__Iterator);
+        let this = this.as_ptr() as *mut std_generator_int__Iterator;
         std_generator_int__Iterator::operator_inc_5(LvalueRef::bind(&raw mut (*this)));
     }
 }
@@ -1982,17 +1977,17 @@ impl MoveAssignable for std_generator_int__Iterator {
         other: RvalueRef<std_generator_int__Iterator>,
     ) -> LvalueRef<std_generator_int__Iterator> {
         let _noexcept = ::libcc2rs::NoExcept::new();
-        let this = (this.as_ptr() as *mut std_generator_int__Iterator);
-        let other = (other.as_ptr() as *mut std_generator_int__Iterator);
+        let this = this.as_ptr() as *mut std_generator_int__Iterator;
+        let other = other.as_ptr() as *mut std_generator_int__Iterator;
         {
             temporary!(__tmp_11: std_coroutine_handle_std_generator_int__void__void__promise_type_ = ZeroInitialization::zero_init());
-            (*this).handle_ = ({
+            (*this).handle_ = {
                 temporary!(__tmp_11 = <std_coroutine_handle_std_generator_int__void__void__promise_type_ >::default() );
                 exchange_45(
                     LvalueRef::bind(&mut (*other).handle_),
                     RvalueRef::bind(&mut __tmp_11),
                 )
-            })
+            }
         };
         return LvalueRef::bind(&mut (*this));
     }
@@ -2007,7 +2002,7 @@ pub struct std_generator_int__promise_type_Copy {
 }
 impl std_generator_int__promise_type_Copy {
     pub unsafe fn await_ready(this: LvalueRef<Const<Self>>) -> bool {
-        let this = (this.as_ptr() as *const std_generator_int__promise_type_Copy);
+        let this = this.as_ptr() as *const std_generator_int__promise_type_Copy;
         return false;
     }
     pub unsafe fn await_suspend(
@@ -2015,11 +2010,11 @@ impl std_generator_int__promise_type_Copy {
         mut handle: std_coroutine_handle_std_generator_int__void__void__promise_type_,
     ) {
         let _noexcept = ::libcc2rs::NoExcept::new();
-        let this = (this.as_ptr() as *mut std_generator_int__promise_type_Copy);
-        std___generator_promise_int_refref_::set_value ( LvalueRef::bind(&raw mut ( * ((std_coroutine_handle_std_generator_int__void__void__promise_type_::promise ( LvalueRef::bind(&raw const handle ) , ) ).as_ptr() as *mut std_generator_int__promise_type ) ) . __base ) , (& mut ( * this ) . value ) , ) ;
+        let this = this.as_ptr() as *mut std_generator_int__promise_type_Copy;
+        std___generator_promise_int_refref_::set_value ( LvalueRef::bind(&raw mut ( * ((std_coroutine_handle_std_generator_int__void__void__promise_type_::promise ( LvalueRef::bind(&raw const handle ) , ) ).as_ptr() as *mut std_generator_int__promise_type ) ) . __base ) ,  & mut ( * this ) . value   , ) ;
     }
     pub unsafe fn await_resume(this: LvalueRef<Const<Self>>) {
-        let this = (this.as_ptr() as *const std_generator_int__promise_type_Copy);
+        let this = this.as_ptr() as *const std_generator_int__promise_type_Copy;
     }
 }
 #[repr(C)]
@@ -2032,19 +2027,19 @@ pub struct std_generator_int__promise_type_Nested_std_generator_int__void__void_
 }
 impl std_generator_int__promise_type_Nested_std_generator_int__void__void__ {
     pub unsafe fn await_ready(this: LvalueRef<Const<Self>>) -> bool {
-        let this = (this.as_ptr()
-            as *const std_generator_int__promise_type_Nested_std_generator_int__void__void__);
+        let this = this.as_ptr()
+            as *const std_generator_int__promise_type_Nested_std_generator_int__void__void__;
         return false;
     }
     pub unsafe fn await_suspend(
         this: LvalueRef<Self>,
         mut handle: std_coroutine_handle_std_generator_int__void__void__promise_type_,
     ) -> std_coroutine_handle_void_ {
-        let this = (this.as_ptr()
-            as *mut std_generator_int__promise_type_Nested_std_generator_int__void__void__);
+        let this = this.as_ptr()
+            as *mut std_generator_int__promise_type_Nested_std_generator_int__void__void__;
         let mut nested: std_coroutine_handle_std_generator_int__void__void__promise_type_ =
             std_generator_int__void__void_::handle(LvalueRef::bind(&raw const (*this).generator));
-        ({
+        {
             let __object = &raw mut ( * ((std_coroutine_handle_std_generator_int__void__void__promise_type_::promise ( LvalueRef::bind(&raw const nested ) , ) ).as_ptr() as *mut std_generator_int__promise_type ) ) . __base ;
             let _parent: std_coroutine_handle_void_  = std_coroutine_handle_std_generator_int__void__void__promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(&raw const handle ) , ) ;
             let _handle: std_coroutine_handle_void_  = std_coroutine_handle_std_generator_int__void__void__promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(&raw const nested ) , ) ;
@@ -2055,12 +2050,12 @@ impl std_generator_int__promise_type_Nested_std_generator_int__void__void__ {
                 _handle,
                 _root,
             )
-        });
+        };
         return std_coroutine_handle_std_generator_int__void__void__promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(&raw const nested ) , ) ;
     }
     pub unsafe fn await_resume(this: LvalueRef<Self>) {
-        let this = (this.as_ptr()
-            as *mut std_generator_int__promise_type_Nested_std_generator_int__void__void__);
+        let this = this.as_ptr()
+            as *mut std_generator_int__promise_type_Nested_std_generator_int__void__void__;
         {
             temporary!(__tmp_12: std_coroutine_handle_std_generator_int__void__void__promise_type_ = ZeroInitialization::zero_init());
             std___generator_promise_int_refref_::rethrow ( LvalueRef::bind(&raw const ( * ((std_coroutine_handle_std_generator_int__void__void__promise_type_::promise ( LvalueRef::bind(& ( * (temporary!(__tmp_12 = std_generator_int__void__void_::handle ( LvalueRef::bind(&raw const ( * this ) . generator ) , ) ) ) ) ) , ) ).as_ptr() as *mut std_generator_int__promise_type ) ) . __base ) , )
@@ -2070,8 +2065,8 @@ impl std_generator_int__promise_type_Nested_std_generator_int__void__void__ {
         this: *mut Self,
         _a0: RvalueRef<std_generator_int__promise_type_Nested_std_generator_int__void__void__>,
     ) {
-        let _a0 = (_a0.as_ptr()
-            as *mut std_generator_int__promise_type_Nested_std_generator_int__void__void__);
+        let _a0 = _a0.as_ptr()
+            as *mut std_generator_int__promise_type_Nested_std_generator_int__void__void__;
         std_generator_int__void__void_::constructor_2(
             &raw mut (*this).generator,
             RvalueRef::bind(&mut (*_a0).generator),
@@ -2099,7 +2094,7 @@ impl std_generator_int__promise_type {
         __return: *mut std_generator_int__void__void_,
     ) {
         let _noexcept = ::libcc2rs::NoExcept::new();
-        let this = (this.as_ptr() as *mut std_generator_int__promise_type);
+        let this = this.as_ptr() as *mut std_generator_int__promise_type;
         let mut handle: std_coroutine_handle_std_generator_int__void__void__promise_type_ =
             std_coroutine_handle_std_generator_int__void__void__promise_type_::from_promise(
                 LvalueRef::bind(&mut (*this)),
@@ -2113,11 +2108,11 @@ impl std_generator_int__promise_type {
         value: RvalueRef<i32>,
     ) -> std_suspend_always {
         let _noexcept = ::libcc2rs::NoExcept::new();
-        let this = (this.as_ptr() as *mut std_generator_int__promise_type);
-        let value = (value.as_ptr() as *mut i32);
+        let this = this.as_ptr() as *mut std_generator_int__promise_type;
+        let value = value.as_ptr() as *mut i32;
         std___generator_promise_int_refref_::set_value(
             LvalueRef::bind(&raw mut (*this).__base),
-            (value),
+            value,
         );
         return <std_suspend_always>::default();
     }
@@ -2125,8 +2120,8 @@ impl std_generator_int__promise_type {
         this: LvalueRef<Self>,
         value: LvalueRef<Const<i32>>,
     ) -> std_generator_int__promise_type_Copy {
-        let this = (this.as_ptr() as *mut std_generator_int__promise_type);
-        let value = (value.as_ptr() as *const i32);
+        let this = this.as_ptr() as *mut std_generator_int__promise_type;
+        let value = value.as_ptr() as *const i32;
         return std_generator_int__promise_type_Copy { value: (*value) };
     }
     pub unsafe fn constructor_1(this: *mut Self) {
@@ -2139,7 +2134,7 @@ impl std_generator_int__promise_type {
         });
     }
     pub unsafe fn constructor_3(this: *mut Self, _a0: RvalueRef<std_generator_int__promise_type>) {
-        let _a0 = (_a0.as_ptr() as *mut std_generator_int__promise_type);
+        let _a0 = _a0.as_ptr() as *mut std_generator_int__promise_type;
         std___generator_promise_int_refref_::constructor_3(
             &raw mut (*this).__base,
             RvalueRef::bind(&mut (*_a0).__base),
@@ -2158,8 +2153,8 @@ impl std_generator_int__promise_type {
             std_ranges_elements_of_std_generator_int__void__void__refref__std_allocator_std_byte__,
         >,
     ) {
-        let g = (g.as_ptr() as *mut std_ranges_elements_of_std_generator_int__void__void__refref__std_allocator_std_byte__ );
-        let this = (this.as_ptr() as *mut std_generator_int__promise_type);
+        let g =  g.as_ptr() as *mut std_ranges_elements_of_std_generator_int__void__void__refref__std_allocator_std_byte__  ;
+        let this = this.as_ptr() as *mut std_generator_int__promise_type;
         {
             std_generator_int__void__void_::constructor_2(
                 &raw mut (*__return).generator,
@@ -2185,17 +2180,17 @@ pub struct std_generator_int__void__void_ {
 }
 impl std_generator_int__void__void_ {
     pub unsafe fn constructor_2(this: *mut Self, other: RvalueRef<std_generator_int__void__void_>) {
-        let other = (other.as_ptr() as *mut std_generator_int__void__void_);
+        let other = other.as_ptr() as *mut std_generator_int__void__void_;
         (&raw mut (*this).__base)
             .write(<std_ranges_view_interface_std_generator_int__void__void__>::default());
-        (&raw mut (*this).handle_).write({ temporary!(__tmp_13: std_coroutine_handle_std_generator_int__void__void__promise_type_ = ZeroInitialization::zero_init());( { temporary!(__tmp_13 = <std_coroutine_handle_std_generator_int__void__void__promise_type_ >::default() ); exchange_45 ( LvalueRef ::bind ( & mut ( * other ) . handle_ ) , RvalueRef ::bind ( & mut __tmp_13 ) , ) } ) } );
+        (&raw mut (*this).handle_).write({ temporary!(__tmp_13: std_coroutine_handle_std_generator_int__void__void__promise_type_ = ZeroInitialization::zero_init());  { temporary!(__tmp_13 = <std_coroutine_handle_std_generator_int__void__void__promise_type_ >::default() ); exchange_45 ( LvalueRef ::bind ( & mut ( * other ) . handle_ ) , RvalueRef ::bind ( & mut __tmp_13 ) , ) }   } );
     }
     pub unsafe fn copy_assign(
         this: LvalueRef<Self>,
         other: ParameterObject<std_generator_int__void__void_>,
     ) -> LvalueRef<std_generator_int__void__void_> {
-        let other = (other.as_ptr() as *mut std_generator_int__void__void_);
-        let this = (this.as_ptr() as *mut std_generator_int__void__void_);
+        let other = other.as_ptr() as *mut std_generator_int__void__void_;
+        let this = this.as_ptr() as *mut std_generator_int__void__void_;
         swap(
             (&mut (*this).handle_).bind_lvalue(),
             (&mut (*other).handle_).bind_lvalue(),
@@ -2203,7 +2198,7 @@ impl std_generator_int__void__void_ {
         return LvalueRef::bind(&mut (*this));
     }
     pub unsafe fn begin(this: LvalueRef<Self>, __return: *mut std_generator_int__Iterator) {
-        let this = (this.as_ptr() as *mut std_generator_int__void__void_);
+        let this = this.as_ptr() as *mut std_generator_int__void__void_;
         std_coroutine_handle_std_generator_int__void__void__promise_type_::resume(LvalueRef::bind(
             &raw const (*this).handle_,
         ));
@@ -2211,13 +2206,13 @@ impl std_generator_int__void__void_ {
         return;
     }
     pub unsafe fn end(this: LvalueRef<Const<Self>>) -> std_default_sentinel_t {
-        let this = (this.as_ptr() as *const std_generator_int__void__void_);
-        return (*libcc2rs::LazyStatic::get(&raw mut default_sentinel_0));
+        let this = this.as_ptr() as *const std_generator_int__void__void_;
+        return *libcc2rs::LazyStatic::get(&raw mut default_sentinel_0);
     }
     pub unsafe fn handle(
         this: LvalueRef<Const<Self>>,
     ) -> std_coroutine_handle_std_generator_int__void__void__promise_type_ {
-        let this = (this.as_ptr() as *const std_generator_int__void__void_);
+        let this = this.as_ptr() as *const std_generator_int__void__void_;
         return (*this).handle_;
     }
     unsafe fn constructor_3(
@@ -2232,7 +2227,7 @@ impl std_generator_int__void__void_ {
 impl Destructible for std_generator_int__void__void_ {
     unsafe fn destroy(this: LvalueRef<Self>) {
         let _noexcept = ::libcc2rs::NoExcept::new();
-        let this = (this.as_ptr() as *mut std_generator_int__void__void_);
+        let this = this.as_ptr() as *mut std_generator_int__void__void_;
         if std_coroutine_handle_std_generator_int__void__void__promise_type_::to_bool(
             LvalueRef::bind(&raw const (*this).handle_),
         ) {
@@ -2247,7 +2242,7 @@ impl MoveAssignable for std_generator_int__void__void_ {
         object!(
             __o,
             std_generator_int__void__void_::constructor_2(RvalueRef::bind(
-                (src.as_ptr() as *mut std_generator_int__void__void_)
+                src.as_ptr() as *mut std_generator_int__void__void_
             ))
         );
         std_generator_int__void__void_::copy_assign(this, ParameterObject::bind(&raw mut __o));
@@ -2258,7 +2253,7 @@ pub unsafe fn operator_eq_46(
     i: LvalueRef<Const<std_generator_std_basic_string_char___Iterator>>,
     mut _a1: std_default_sentinel_t,
 ) -> bool {
-    let i = (i.as_ptr() as *const std_generator_std_basic_string_char___Iterator);
+    let i = i.as_ptr() as *const std_generator_std_basic_string_char___Iterator;
     return std_coroutine_handle_std_generator_std_basic_string_char__std_char_traits_char___std_allocator_char____void__void__promise_type_::done ( LvalueRef::bind(&raw const ( * i ) . handle_ ) , ) ;
 }
 #[repr(C)]
@@ -2274,13 +2269,13 @@ impl std_generator_std_basic_string_char___Iterator {
         (&raw mut (*this).handle_).write(handle);
     }
     pub unsafe fn operator_deref(this: LvalueRef<Const<Self>>) -> RvalueRef<Vec<libc::c_char>> {
-        let this = (this.as_ptr() as *const std_generator_std_basic_string_char___Iterator);
+        let this = this.as_ptr() as *const std_generator_std_basic_string_char___Iterator;
         return RvalueRef ::bind ( & mut ( * std___generator_promise_std_basic_string_char__std_char_traits_char___std_allocator_char___refref_::value ( LvalueRef::bind(&raw const ( * ((std_coroutine_handle_std_generator_std_basic_string_char__std_char_traits_char___std_allocator_char____void__void__promise_type_::promise ( LvalueRef::bind(&raw const ( * this ) . handle_ ) , ) ).as_ptr() as *mut std_generator_std_basic_string_char___promise_type ) ) . __base ) , ) ) ) ;
     }
     pub unsafe fn operator_inc_5(
         this: LvalueRef<Self>,
     ) -> LvalueRef<std_generator_std_basic_string_char___Iterator> {
-        let this = (this.as_ptr() as *mut std_generator_std_basic_string_char___Iterator);
+        let this = this.as_ptr() as *mut std_generator_std_basic_string_char___Iterator;
         std___generator_promise_std_basic_string_char__std_char_traits_char___std_allocator_char___refref_::resume ( LvalueRef::bind(&raw const ( * ((std_coroutine_handle_std_generator_std_basic_string_char__std_char_traits_char___std_allocator_char____void__void__promise_type_::promise ( LvalueRef::bind(&raw const ( * this ) . handle_ ) , ) ).as_ptr() as *mut std_generator_std_basic_string_char___promise_type ) ) . __base ) , ) ;
         return LvalueRef::bind(&mut (*this));
     }
@@ -2296,8 +2291,7 @@ pub struct std_generator_std_basic_string_char___promise_type_Copy {
 }
 impl std_generator_std_basic_string_char___promise_type_Copy {
     pub unsafe fn await_ready(this: LvalueRef<Const<Self>>) -> bool {
-        let this =
-            (this.as_ptr() as *const std_generator_std_basic_string_char___promise_type_Copy);
+        let this = this.as_ptr() as *const std_generator_std_basic_string_char___promise_type_Copy;
         return false;
     }
     pub unsafe fn await_suspend(
@@ -2305,19 +2299,18 @@ impl std_generator_std_basic_string_char___promise_type_Copy {
         mut handle : std_coroutine_handle_std_generator_std_basic_string_char__std_char_traits_char___std_allocator_char____void__void__promise_type_,
     ) {
         let _noexcept = ::libcc2rs::NoExcept::new();
-        let this = (this.as_ptr() as *mut std_generator_std_basic_string_char___promise_type_Copy);
-        std___generator_promise_std_basic_string_char__std_char_traits_char___std_allocator_char___refref_::set_value ( LvalueRef::bind(&raw mut ( * ((std_coroutine_handle_std_generator_std_basic_string_char__std_char_traits_char___std_allocator_char____void__void__promise_type_::promise ( LvalueRef::bind(&raw const handle ) , ) ).as_ptr() as *mut std_generator_std_basic_string_char___promise_type ) ) . __base ) , (& mut ( * this ) . value ) , ) ;
+        let this = this.as_ptr() as *mut std_generator_std_basic_string_char___promise_type_Copy;
+        std___generator_promise_std_basic_string_char__std_char_traits_char___std_allocator_char___refref_::set_value ( LvalueRef::bind(&raw mut ( * ((std_coroutine_handle_std_generator_std_basic_string_char__std_char_traits_char___std_allocator_char____void__void__promise_type_::promise ( LvalueRef::bind(&raw const handle ) , ) ).as_ptr() as *mut std_generator_std_basic_string_char___promise_type ) ) . __base ) ,  & mut ( * this ) . value   , ) ;
     }
     pub unsafe fn await_resume(this: LvalueRef<Const<Self>>) {
-        let this =
-            (this.as_ptr() as *const std_generator_std_basic_string_char___promise_type_Copy);
+        let this = this.as_ptr() as *const std_generator_std_basic_string_char___promise_type_Copy;
     }
     pub unsafe fn constructor_3(
         this: *mut Self,
         _a0: RvalueRef<std_generator_std_basic_string_char___promise_type_Copy>,
     ) {
-        let _a0 = (_a0.as_ptr() as *mut std_generator_std_basic_string_char___promise_type_Copy);
-        (&raw mut (*this).value).write(std::mem::replace((&mut (*_a0).value), vec![0]));
+        let _a0 = _a0.as_ptr() as *mut std_generator_std_basic_string_char___promise_type_Copy;
+        (&raw mut (*this).value).write(std::mem::replace(&mut (*_a0).value, vec![0]));
         let _unwind = ::libcc2rs::UnwindGuard::new({
             let this = this.clone();
             move || {
@@ -2348,7 +2341,7 @@ impl std_generator_std_basic_string_char___promise_type {
         __return: *mut std_generator_std_basic_string_char__std_char_traits_char___std_allocator_char____void__void_,
     ) {
         let _noexcept = ::libcc2rs::NoExcept::new();
-        let this = (this.as_ptr() as *mut std_generator_std_basic_string_char___promise_type);
+        let this = this.as_ptr() as *mut std_generator_std_basic_string_char___promise_type;
         let mut handle : std_coroutine_handle_std_generator_std_basic_string_char__std_char_traits_char___std_allocator_char____void__void__promise_type_ = std_coroutine_handle_std_generator_std_basic_string_char__std_char_traits_char___std_allocator_char____void__void__promise_type_::from_promise ( LvalueRef ::bind ( & mut ( * this ) ) , ) ;
         std___generator_promise_std_basic_string_char__std_char_traits_char___std_allocator_char___refref_::start ( LvalueRef::bind(&raw mut ( * this ) . __base ) , std_coroutine_handle_std_generator_std_basic_string_char__std_char_traits_char___std_allocator_char____void__void__promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(&raw const handle ) , ) , ) ;
         std_generator_std_basic_string_char__std_char_traits_char___std_allocator_char____void__void_::constructor_3(__return, handle ) ;
@@ -2359,9 +2352,9 @@ impl std_generator_std_basic_string_char___promise_type {
         value: RvalueRef<Vec<libc::c_char>>,
     ) -> std_suspend_always {
         let _noexcept = ::libcc2rs::NoExcept::new();
-        let this = (this.as_ptr() as *mut std_generator_std_basic_string_char___promise_type);
-        let value = (value.as_ptr() as *mut Vec<libc::c_char>);
-        std___generator_promise_std_basic_string_char__std_char_traits_char___std_allocator_char___refref_::set_value ( LvalueRef::bind(&raw mut ( * this ) . __base ) , (value ) , ) ;
+        let this = this.as_ptr() as *mut std_generator_std_basic_string_char___promise_type;
+        let value = value.as_ptr() as *mut Vec<libc::c_char>;
+        std___generator_promise_std_basic_string_char__std_char_traits_char___std_allocator_char___refref_::set_value ( LvalueRef::bind(&raw mut ( * this ) . __base ) ,  value   , ) ;
         return <std_suspend_always>::default();
     }
     pub unsafe fn yield_value_3(
@@ -2369,8 +2362,8 @@ impl std_generator_std_basic_string_char___promise_type {
         __return: *mut std_generator_std_basic_string_char___promise_type_Copy,
         value: LvalueRef<Const<Vec<libc::c_char>>>,
     ) {
-        let this = (this.as_ptr() as *mut std_generator_std_basic_string_char___promise_type);
-        let value = (value.as_ptr() as *const Vec<libc::c_char>);
+        let this = this.as_ptr() as *mut std_generator_std_basic_string_char___promise_type;
+        let value = value.as_ptr() as *const Vec<libc::c_char>;
         __return.write(std_generator_std_basic_string_char___promise_type_Copy {
             value: (*value).clone(),
         });
@@ -2389,7 +2382,7 @@ impl std_generator_std_basic_string_char___promise_type {
         this: *mut Self,
         _a0: RvalueRef<std_generator_std_basic_string_char___promise_type>,
     ) {
-        let _a0 = (_a0.as_ptr() as *mut std_generator_std_basic_string_char___promise_type);
+        let _a0 = _a0.as_ptr() as *mut std_generator_std_basic_string_char___promise_type;
         std___generator_promise_std_basic_string_char__std_char_traits_char___std_allocator_char___refref_::constructor_3(&raw mut (*this).__base, RvalueRef::bind(& mut ( * _a0 ) . __base )) ;
         let _unwind = ::libcc2rs::UnwindGuard::new({
             let this = this.clone();
@@ -2409,14 +2402,14 @@ impl std_generator_std_basic_string_char__std_char_traits_char___std_allocator_c
         this: LvalueRef<Self>,
         __return: *mut std_generator_std_basic_string_char___Iterator,
     ) {
-        let this = (this.as_ptr() as *mut std_generator_std_basic_string_char__std_char_traits_char___std_allocator_char____void__void_ );
+        let this =  this.as_ptr() as *mut std_generator_std_basic_string_char__std_char_traits_char___std_allocator_char____void__void_  ;
         std_coroutine_handle_std_generator_std_basic_string_char__std_char_traits_char___std_allocator_char____void__void__promise_type_::resume ( LvalueRef::bind(&raw const ( * this ) . handle_ ) , ) ;
         std_generator_std_basic_string_char___Iterator::constructor_1(__return, (*this).handle_);
         return;
     }
     pub unsafe fn end(this: LvalueRef<Const<Self>>) -> std_default_sentinel_t {
-        let this = (this.as_ptr() as *const std_generator_std_basic_string_char__std_char_traits_char___std_allocator_char____void__void_ );
-        return (*libcc2rs::LazyStatic::get(&raw mut default_sentinel_0));
+        let this =  this.as_ptr() as *const std_generator_std_basic_string_char__std_char_traits_char___std_allocator_char____void__void_  ;
+        return *libcc2rs::LazyStatic::get(&raw mut default_sentinel_0);
     }
     unsafe fn constructor_3(
         this: *mut Self,
@@ -2426,13 +2419,13 @@ impl std_generator_std_basic_string_char__std_char_traits_char___std_allocator_c
         (&raw mut (*this).handle_).write(handle);
     }
 }
-impl Destructible for std_generator_std_basic_string_char__std_char_traits_char___std_allocator_char____void__void_ { unsafe fn destroy ( this: LvalueRef<Self> , ) { let _noexcept = ::libcc2rs::NoExcept::new(); let this = (this.as_ptr() as *mut std_generator_std_basic_string_char__std_char_traits_char___std_allocator_char____void__void_ ); if std_coroutine_handle_std_generator_std_basic_string_char__std_char_traits_char___std_allocator_char____void__void__promise_type_::to_bool ( LvalueRef::bind(&raw const ( * this ) . handle_ ) , ) { std_coroutine_handle_std_generator_std_basic_string_char__std_char_traits_char___std_allocator_char____void__void__promise_type_::destroy ( LvalueRef::bind(&raw const ( * this ) . handle_ ) , ) ;
+impl Destructible for std_generator_std_basic_string_char__std_char_traits_char___std_allocator_char____void__void_ { unsafe fn destroy ( this: LvalueRef<Self> , ) { let _noexcept = ::libcc2rs::NoExcept::new(); let this =  this.as_ptr() as *mut std_generator_std_basic_string_char__std_char_traits_char___std_allocator_char____void__void_  ; if std_coroutine_handle_std_generator_std_basic_string_char__std_char_traits_char___std_allocator_char____void__void__promise_type_::to_bool ( LvalueRef::bind(&raw const ( * this ) . handle_ ) , ) { std_coroutine_handle_std_generator_std_basic_string_char__std_char_traits_char___std_allocator_char____void__void__promise_type_::destroy ( LvalueRef::bind(&raw const ( * this ) . handle_ ) , ) ;
 } } }
 pub unsafe fn operator_eq_47(
     i: LvalueRef<Const<std_generator_const_std_basic_string_char__ref__Iterator>>,
     mut _a1: std_default_sentinel_t,
 ) -> bool {
-    let i = (i.as_ptr() as *const std_generator_const_std_basic_string_char__ref__Iterator);
+    let i = i.as_ptr() as *const std_generator_const_std_basic_string_char__ref__Iterator;
     return std_coroutine_handle_std_generator_const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref__void__void__promise_type_::done ( LvalueRef::bind(&raw const ( * i ) . handle_ ) , ) ;
 }
 #[repr(C)]
@@ -2450,14 +2443,13 @@ impl std_generator_const_std_basic_string_char__ref__Iterator {
     pub unsafe fn operator_deref(
         this: LvalueRef<Const<Self>>,
     ) -> LvalueRef<Const<Vec<libc::c_char>>> {
-        let this =
-            (this.as_ptr() as *const std_generator_const_std_basic_string_char__ref__Iterator);
+        let this = this.as_ptr() as *const std_generator_const_std_basic_string_char__ref__Iterator;
         return LvalueRef ::bind ( & ( * std___generator_promise_const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref_::value ( LvalueRef::bind(&raw const ( * ((std_coroutine_handle_std_generator_const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref__void__void__promise_type_::promise ( LvalueRef::bind(&raw const ( * this ) . handle_ ) , ) ).as_ptr() as *mut std_generator_const_std_basic_string_char__ref__promise_type ) ) . __base ) , ) ) ) ;
     }
     pub unsafe fn operator_inc_5(
         this: LvalueRef<Self>,
     ) -> LvalueRef<std_generator_const_std_basic_string_char__ref__Iterator> {
-        let this = (this.as_ptr() as *mut std_generator_const_std_basic_string_char__ref__Iterator);
+        let this = this.as_ptr() as *mut std_generator_const_std_basic_string_char__ref__Iterator;
         std___generator_promise_const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref_::resume ( LvalueRef::bind(&raw const ( * ((std_coroutine_handle_std_generator_const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref__void__void__promise_type_::promise ( LvalueRef::bind(&raw const ( * this ) . handle_ ) , ) ).as_ptr() as *mut std_generator_const_std_basic_string_char__ref__promise_type ) ) . __base ) , ) ;
         return LvalueRef::bind(&mut (*this));
     }
@@ -2476,9 +2468,9 @@ impl std_generator_const_std_basic_string_char__ref__promise_type_Copy {
         this: *mut Self,
         _a0: RvalueRef<std_generator_const_std_basic_string_char__ref__promise_type_Copy>,
     ) {
-        let _a0 = (_a0.as_ptr()
-            as *mut std_generator_const_std_basic_string_char__ref__promise_type_Copy);
-        (&raw mut (*this).value).write(std::mem::replace((&mut (*_a0).value), vec![0]));
+        let _a0 =
+            _a0.as_ptr() as *mut std_generator_const_std_basic_string_char__ref__promise_type_Copy;
+        (&raw mut (*this).value).write(std::mem::replace(&mut (*_a0).value, vec![0]));
         let _unwind = ::libcc2rs::UnwindGuard::new({
             let this = this.clone();
             move || {
@@ -2510,7 +2502,7 @@ impl std_generator_const_std_basic_string_char__ref__promise_type {
     ) {
         let _noexcept = ::libcc2rs::NoExcept::new();
         let this =
-            (this.as_ptr() as *mut std_generator_const_std_basic_string_char__ref__promise_type);
+            this.as_ptr() as *mut std_generator_const_std_basic_string_char__ref__promise_type;
         let mut handle : std_coroutine_handle_std_generator_const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref__void__void__promise_type_ = std_coroutine_handle_std_generator_const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref__void__void__promise_type_::from_promise ( LvalueRef ::bind ( & mut ( * this ) ) , ) ;
         std___generator_promise_const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref_::start ( LvalueRef::bind(&raw mut ( * this ) . __base ) , std_coroutine_handle_std_generator_const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref__void__void__promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(&raw const handle ) , ) , ) ;
         std_generator_const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref__void__void_::constructor_3(__return, handle ) ;
@@ -2522,9 +2514,9 @@ impl std_generator_const_std_basic_string_char__ref__promise_type {
     ) -> std_suspend_always {
         let _noexcept = ::libcc2rs::NoExcept::new();
         let this =
-            (this.as_ptr() as *mut std_generator_const_std_basic_string_char__ref__promise_type);
-        let value = (value.as_ptr() as *const Vec<libc::c_char>);
-        std___generator_promise_const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref_::set_value ( LvalueRef::bind(&raw mut ( * this ) . __base ) , (value ) , ) ;
+            this.as_ptr() as *mut std_generator_const_std_basic_string_char__ref__promise_type;
+        let value = value.as_ptr() as *const Vec<libc::c_char>;
+        std___generator_promise_const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref_::set_value ( LvalueRef::bind(&raw mut ( * this ) . __base ) ,  value   , ) ;
         return <std_suspend_always>::default();
     }
     pub unsafe fn constructor_1(this: *mut Self) {
@@ -2540,8 +2532,7 @@ impl std_generator_const_std_basic_string_char__ref__promise_type {
         this: *mut Self,
         _a0: RvalueRef<std_generator_const_std_basic_string_char__ref__promise_type>,
     ) {
-        let _a0 =
-            (_a0.as_ptr() as *mut std_generator_const_std_basic_string_char__ref__promise_type);
+        let _a0 = _a0.as_ptr() as *mut std_generator_const_std_basic_string_char__ref__promise_type;
         std___generator_promise_const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref_::constructor_3(&raw mut (*this).__base, RvalueRef::bind(& mut ( * _a0 ) . __base )) ;
         let _unwind = ::libcc2rs::UnwindGuard::new({
             let this = this.clone();
@@ -2556,19 +2547,19 @@ impl std_generator_const_std_basic_string_char__ref__promise_type {
 #[is_nothrow_move_constructible]
 #[derive(CppRecord)]
 pub struct std_generator_const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref__void__void_ { pub __base : std_ranges_view_interface_std_generator_const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref__void__void__ , handle_ : std_coroutine_handle_std_generator_const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref__void__void__promise_type_ , }
-impl std_generator_const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref__void__void_ { pub unsafe fn begin ( this: LvalueRef<Self> , __return: *mut std_generator_const_std_basic_string_char__ref__Iterator , ) { let this = (this.as_ptr() as *mut std_generator_const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref__void__void_ ); std_coroutine_handle_std_generator_const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref__void__void__promise_type_::resume ( LvalueRef::bind(&raw const ( * this ) . handle_ ) , ) ;
+impl std_generator_const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref__void__void_ { pub unsafe fn begin ( this: LvalueRef<Self> , __return: *mut std_generator_const_std_basic_string_char__ref__Iterator , ) { let this =  this.as_ptr() as *mut std_generator_const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref__void__void_  ; std_coroutine_handle_std_generator_const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref__void__void__promise_type_::resume ( LvalueRef::bind(&raw const ( * this ) . handle_ ) , ) ;
 std_generator_const_std_basic_string_char__ref__Iterator::constructor_1(__return, ( * this ) . handle_ ) ;
 return ;
 ;
-} pub unsafe fn end ( this: LvalueRef<Const<Self>> , ) -> std_default_sentinel_t { let this = (this.as_ptr() as *const std_generator_const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref__void__void_ ); return (*libcc2rs::LazyStatic::get(&raw mut default_sentinel_0)) ;
+} pub unsafe fn end ( this: LvalueRef<Const<Self>> , ) -> std_default_sentinel_t { let this =  this.as_ptr() as *const std_generator_const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref__void__void_  ; return  *libcc2rs::LazyStatic::get(&raw mut default_sentinel_0)  ;
 } unsafe fn constructor_3(this: *mut Self, mut handle: std_coroutine_handle_std_generator_const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref__void__void__promise_type_ , ) { (&raw mut (*this).__base).write(<std_ranges_view_interface_std_generator_const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref__void__void__ >::default() ); (&raw mut (*this).handle_).write(handle ); } }
-impl Destructible for std_generator_const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref__void__void_ { unsafe fn destroy ( this: LvalueRef<Self> , ) { let _noexcept = ::libcc2rs::NoExcept::new(); let this = (this.as_ptr() as *mut std_generator_const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref__void__void_ ); if std_coroutine_handle_std_generator_const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref__void__void__promise_type_::to_bool ( LvalueRef::bind(&raw const ( * this ) . handle_ ) , ) { std_coroutine_handle_std_generator_const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref__void__void__promise_type_::destroy ( LvalueRef::bind(&raw const ( * this ) . handle_ ) , ) ;
+impl Destructible for std_generator_const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref__void__void_ { unsafe fn destroy ( this: LvalueRef<Self> , ) { let _noexcept = ::libcc2rs::NoExcept::new(); let this =  this.as_ptr() as *mut std_generator_const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref__void__void_  ; if std_coroutine_handle_std_generator_const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref__void__void__promise_type_::to_bool ( LvalueRef::bind(&raw const ( * this ) . handle_ ) , ) { std_coroutine_handle_std_generator_const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref__void__void__promise_type_::destroy ( LvalueRef::bind(&raw const ( * this ) . handle_ ) , ) ;
 } } }
 pub unsafe fn operator_eq_48(
     i: LvalueRef<Const<std_generator_int_ref__Iterator>>,
     mut _a1: std_default_sentinel_t,
 ) -> bool {
-    let i = (i.as_ptr() as *const std_generator_int_ref__Iterator);
+    let i = i.as_ptr() as *const std_generator_int_ref__Iterator;
     return std_coroutine_handle_std_generator_int_ref__void__void__promise_type_::done(
         LvalueRef::bind(&raw const (*i).handle_),
     );
@@ -2588,13 +2579,13 @@ impl std_generator_int_ref__Iterator {
         (&raw mut (*this).handle_).write(handle);
     }
     pub unsafe fn operator_deref(this: LvalueRef<Const<Self>>) -> LvalueRef<i32> {
-        let this = (this.as_ptr() as *const std_generator_int_ref__Iterator);
+        let this = this.as_ptr() as *const std_generator_int_ref__Iterator;
         return LvalueRef ::bind ( & mut ( * std___generator_promise_int_ref_::value ( LvalueRef::bind(&raw const ( * ((std_coroutine_handle_std_generator_int_ref__void__void__promise_type_::promise ( LvalueRef::bind(&raw const ( * this ) . handle_ ) , ) ).as_ptr() as *mut std_generator_int_ref__promise_type ) ) . __base ) , ) ) ) ;
     }
     pub unsafe fn operator_inc_5(
         this: LvalueRef<Self>,
     ) -> LvalueRef<std_generator_int_ref__Iterator> {
-        let this = (this.as_ptr() as *mut std_generator_int_ref__Iterator);
+        let this = this.as_ptr() as *mut std_generator_int_ref__Iterator;
         std___generator_promise_int_ref_::resume ( LvalueRef::bind(&raw const ( * ((std_coroutine_handle_std_generator_int_ref__void__void__promise_type_::promise ( LvalueRef::bind(&raw const ( * this ) . handle_ ) , ) ).as_ptr() as *mut std_generator_int_ref__promise_type ) ) . __base ) , ) ;
         return LvalueRef::bind(&mut (*this));
     }
@@ -2622,7 +2613,7 @@ impl std_generator_int_ref__promise_type {
         __return: *mut std_generator_int_ref__void__void_,
     ) {
         let _noexcept = ::libcc2rs::NoExcept::new();
-        let this = (this.as_ptr() as *mut std_generator_int_ref__promise_type);
+        let this = this.as_ptr() as *mut std_generator_int_ref__promise_type;
         let mut handle: std_coroutine_handle_std_generator_int_ref__void__void__promise_type_ =
             std_coroutine_handle_std_generator_int_ref__void__void__promise_type_::from_promise(
                 LvalueRef::bind(&mut (*this)),
@@ -2636,11 +2627,11 @@ impl std_generator_int_ref__promise_type {
         value: LvalueRef<i32>,
     ) -> std_suspend_always {
         let _noexcept = ::libcc2rs::NoExcept::new();
-        let this = (this.as_ptr() as *mut std_generator_int_ref__promise_type);
-        let value = (value.as_ptr() as *mut i32);
+        let this = this.as_ptr() as *mut std_generator_int_ref__promise_type;
+        let value = value.as_ptr() as *mut i32;
         std___generator_promise_int_ref_::set_value(
             LvalueRef::bind(&raw mut (*this).__base),
-            (value),
+            value,
         );
         return <std_suspend_always>::default();
     }
@@ -2657,7 +2648,7 @@ impl std_generator_int_ref__promise_type {
         this: *mut Self,
         _a0: RvalueRef<std_generator_int_ref__promise_type>,
     ) {
-        let _a0 = (_a0.as_ptr() as *mut std_generator_int_ref__promise_type);
+        let _a0 = _a0.as_ptr() as *mut std_generator_int_ref__promise_type;
         std___generator_promise_int_ref_::constructor_3(
             &raw mut (*this).__base,
             RvalueRef::bind(&mut (*_a0).__base),
@@ -2680,7 +2671,7 @@ pub struct std_generator_int_ref__void__void_ {
 }
 impl std_generator_int_ref__void__void_ {
     pub unsafe fn begin(this: LvalueRef<Self>, __return: *mut std_generator_int_ref__Iterator) {
-        let this = (this.as_ptr() as *mut std_generator_int_ref__void__void_);
+        let this = this.as_ptr() as *mut std_generator_int_ref__void__void_;
         std_coroutine_handle_std_generator_int_ref__void__void__promise_type_::resume(
             LvalueRef::bind(&raw const (*this).handle_),
         );
@@ -2688,8 +2679,8 @@ impl std_generator_int_ref__void__void_ {
         return;
     }
     pub unsafe fn end(this: LvalueRef<Const<Self>>) -> std_default_sentinel_t {
-        let this = (this.as_ptr() as *const std_generator_int_ref__void__void_);
-        return (*libcc2rs::LazyStatic::get(&raw mut default_sentinel_0));
+        let this = this.as_ptr() as *const std_generator_int_ref__void__void_;
+        return *libcc2rs::LazyStatic::get(&raw mut default_sentinel_0);
     }
     unsafe fn constructor_3(
         this: *mut Self,
@@ -2703,7 +2694,7 @@ impl std_generator_int_ref__void__void_ {
 impl Destructible for std_generator_int_ref__void__void_ {
     unsafe fn destroy(this: LvalueRef<Self>) {
         let _noexcept = ::libcc2rs::NoExcept::new();
-        let this = (this.as_ptr() as *mut std_generator_int_ref__void__void_);
+        let this = this.as_ptr() as *mut std_generator_int_ref__void__void_;
         if std_coroutine_handle_std_generator_int_ref__void__void__promise_type_::to_bool(
             LvalueRef::bind(&raw const (*this).handle_),
         ) {
@@ -2717,7 +2708,7 @@ pub unsafe fn operator_eq_49(
     i: LvalueRef<Const<std_generator_const_int_ref__Iterator>>,
     mut _a1: std_default_sentinel_t,
 ) -> bool {
-    let i = (i.as_ptr() as *const std_generator_const_int_ref__Iterator);
+    let i = i.as_ptr() as *const std_generator_const_int_ref__Iterator;
     return std_coroutine_handle_std_generator_const_int_ref__void__void__promise_type_::done(
         LvalueRef::bind(&raw const (*i).handle_),
     );
@@ -2737,13 +2728,13 @@ impl std_generator_const_int_ref__Iterator {
         (&raw mut (*this).handle_).write(handle);
     }
     pub unsafe fn operator_deref(this: LvalueRef<Const<Self>>) -> LvalueRef<Const<i32>> {
-        let this = (this.as_ptr() as *const std_generator_const_int_ref__Iterator);
+        let this = this.as_ptr() as *const std_generator_const_int_ref__Iterator;
         return LvalueRef ::bind ( & ( * std___generator_promise_const_int_ref_::value ( LvalueRef::bind(&raw const ( * ((std_coroutine_handle_std_generator_const_int_ref__void__void__promise_type_::promise ( LvalueRef::bind(&raw const ( * this ) . handle_ ) , ) ).as_ptr() as *mut std_generator_const_int_ref__promise_type ) ) . __base ) , ) ) ) ;
     }
     pub unsafe fn operator_inc_5(
         this: LvalueRef<Self>,
     ) -> LvalueRef<std_generator_const_int_ref__Iterator> {
-        let this = (this.as_ptr() as *mut std_generator_const_int_ref__Iterator);
+        let this = this.as_ptr() as *mut std_generator_const_int_ref__Iterator;
         std___generator_promise_const_int_ref_::resume ( LvalueRef::bind(&raw const ( * ((std_coroutine_handle_std_generator_const_int_ref__void__void__promise_type_::promise ( LvalueRef::bind(&raw const ( * this ) . handle_ ) , ) ).as_ptr() as *mut std_generator_const_int_ref__promise_type ) ) . __base ) , ) ;
         return LvalueRef::bind(&mut (*this));
     }
@@ -2767,19 +2758,19 @@ pub struct std_generator_const_int_ref__promise_type_Nested_std_generator_const_
 }
 impl std_generator_const_int_ref__promise_type_Nested_std_generator_const_int_ref__int__void__ {
     pub unsafe fn await_ready(this: LvalueRef<Const<Self>>) -> bool {
-        let this = (this.as_ptr() as *const std_generator_const_int_ref__promise_type_Nested_std_generator_const_int_ref__int__void__ );
+        let this =  this.as_ptr() as *const std_generator_const_int_ref__promise_type_Nested_std_generator_const_int_ref__int__void__  ;
         return false;
     }
     pub unsafe fn await_suspend(
         this: LvalueRef<Self>,
         mut handle: std_coroutine_handle_std_generator_const_int_ref__void__void__promise_type_,
     ) -> std_coroutine_handle_void_ {
-        let this = (this.as_ptr() as *mut std_generator_const_int_ref__promise_type_Nested_std_generator_const_int_ref__int__void__ );
+        let this =  this.as_ptr() as *mut std_generator_const_int_ref__promise_type_Nested_std_generator_const_int_ref__int__void__  ;
         let mut nested: std_coroutine_handle_std_generator_const_int_ref__int__void__promise_type_ =
             std_generator_const_int_ref__int__void_::handle(LvalueRef::bind(
                 &raw const (*this).generator,
             ));
-        ({
+        {
             let __object = &raw mut ( * ((std_coroutine_handle_std_generator_const_int_ref__int__void__promise_type_::promise ( LvalueRef::bind(&raw const nested ) , ) ).as_ptr() as *mut std_generator_const_int_ref__int__promise_type ) ) . __base ;
             let _parent: std_coroutine_handle_void_  = std_coroutine_handle_std_generator_const_int_ref__void__void__promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(&raw const handle ) , ) ;
             let _handle: std_coroutine_handle_void_  = std_coroutine_handle_std_generator_const_int_ref__int__void__promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(&raw const nested ) , ) ;
@@ -2790,11 +2781,11 @@ impl std_generator_const_int_ref__promise_type_Nested_std_generator_const_int_re
                 _handle,
                 _root,
             )
-        });
+        };
         return std_coroutine_handle_std_generator_const_int_ref__int__void__promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(&raw const nested ) , ) ;
     }
     pub unsafe fn await_resume(this: LvalueRef<Self>) {
-        let this = (this.as_ptr() as *mut std_generator_const_int_ref__promise_type_Nested_std_generator_const_int_ref__int__void__ );
+        let this =  this.as_ptr() as *mut std_generator_const_int_ref__promise_type_Nested_std_generator_const_int_ref__int__void__  ;
         {
             temporary!(__tmp_14: std_coroutine_handle_std_generator_const_int_ref__int__void__promise_type_ = ZeroInitialization::zero_init());
             std___generator_promise_const_int_ref_::rethrow ( LvalueRef::bind(&raw const ( * ((std_coroutine_handle_std_generator_const_int_ref__int__void__promise_type_::promise ( LvalueRef::bind(& ( * (temporary!(__tmp_14 = std_generator_const_int_ref__int__void_::handle ( LvalueRef::bind(&raw const ( * this ) . generator ) , ) ) ) ) ) , ) ).as_ptr() as *mut std_generator_const_int_ref__int__promise_type ) ) . __base ) , )
@@ -2804,7 +2795,7 @@ impl std_generator_const_int_ref__promise_type_Nested_std_generator_const_int_re
         this: *mut Self,
         _a0: RvalueRef<std_generator_const_int_ref__promise_type_Nested_std_generator_const_int_ref__int__void__ >,
     ) {
-        let _a0 = (_a0.as_ptr() as *mut std_generator_const_int_ref__promise_type_Nested_std_generator_const_int_ref__int__void__ );
+        let _a0 =  _a0.as_ptr() as *mut std_generator_const_int_ref__promise_type_Nested_std_generator_const_int_ref__int__void__  ;
         std_generator_const_int_ref__int__void_::constructor_2(
             &raw mut (*this).generator,
             RvalueRef::bind(&mut (*_a0).generator),
@@ -2828,16 +2819,16 @@ pub struct std_generator_const_int_ref__promise_type_Nested_std_generator_const_
 }
 impl std_generator_const_int_ref__promise_type_Nested_std_generator_const_int_ref__void__void__ {
     pub unsafe fn await_ready(this: LvalueRef<Const<Self>>) -> bool {
-        let this = (this.as_ptr() as *const std_generator_const_int_ref__promise_type_Nested_std_generator_const_int_ref__void__void__ );
+        let this =  this.as_ptr() as *const std_generator_const_int_ref__promise_type_Nested_std_generator_const_int_ref__void__void__  ;
         return false;
     }
     pub unsafe fn await_suspend(
         this: LvalueRef<Self>,
         mut handle: std_coroutine_handle_std_generator_const_int_ref__void__void__promise_type_,
     ) -> std_coroutine_handle_void_ {
-        let this = (this.as_ptr() as *mut std_generator_const_int_ref__promise_type_Nested_std_generator_const_int_ref__void__void__ );
+        let this =  this.as_ptr() as *mut std_generator_const_int_ref__promise_type_Nested_std_generator_const_int_ref__void__void__  ;
         let mut nested : std_coroutine_handle_std_generator_const_int_ref__void__void__promise_type_ = std_generator_const_int_ref__void__void_::handle ( LvalueRef::bind(&raw const ( * this ) . generator ) , ) ;
-        ({
+        {
             let __object = &raw mut ( * ((std_coroutine_handle_std_generator_const_int_ref__void__void__promise_type_::promise ( LvalueRef::bind(&raw const nested ) , ) ).as_ptr() as *mut std_generator_const_int_ref__promise_type ) ) . __base ;
             let _parent: std_coroutine_handle_void_  = std_coroutine_handle_std_generator_const_int_ref__void__void__promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(&raw const handle ) , ) ;
             let _handle: std_coroutine_handle_void_  = std_coroutine_handle_std_generator_const_int_ref__void__void__promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(&raw const nested ) , ) ;
@@ -2848,11 +2839,11 @@ impl std_generator_const_int_ref__promise_type_Nested_std_generator_const_int_re
                 _handle,
                 _root,
             )
-        });
+        };
         return std_coroutine_handle_std_generator_const_int_ref__void__void__promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(&raw const nested ) , ) ;
     }
     pub unsafe fn await_resume(this: LvalueRef<Self>) {
-        let this = (this.as_ptr() as *mut std_generator_const_int_ref__promise_type_Nested_std_generator_const_int_ref__void__void__ );
+        let this =  this.as_ptr() as *mut std_generator_const_int_ref__promise_type_Nested_std_generator_const_int_ref__void__void__  ;
         {
             temporary!(__tmp_15: std_coroutine_handle_std_generator_const_int_ref__void__void__promise_type_ = ZeroInitialization::zero_init());
             std___generator_promise_const_int_ref_::rethrow ( LvalueRef::bind(&raw const ( * ((std_coroutine_handle_std_generator_const_int_ref__void__void__promise_type_::promise ( LvalueRef::bind(& ( * (temporary!(__tmp_15 = std_generator_const_int_ref__void__void_::handle ( LvalueRef::bind(&raw const ( * this ) . generator ) , ) ) ) ) ) , ) ).as_ptr() as *mut std_generator_const_int_ref__promise_type ) ) . __base ) , )
@@ -2862,7 +2853,7 @@ impl std_generator_const_int_ref__promise_type_Nested_std_generator_const_int_re
         this: *mut Self,
         _a0: RvalueRef<std_generator_const_int_ref__promise_type_Nested_std_generator_const_int_ref__void__void__ >,
     ) {
-        let _a0 = (_a0.as_ptr() as *mut std_generator_const_int_ref__promise_type_Nested_std_generator_const_int_ref__void__void__ );
+        let _a0 =  _a0.as_ptr() as *mut std_generator_const_int_ref__promise_type_Nested_std_generator_const_int_ref__void__void__  ;
         std_generator_const_int_ref__void__void_::constructor_2(
             &raw mut (*this).generator,
             RvalueRef::bind(&mut (*_a0).generator),
@@ -2890,7 +2881,7 @@ impl std_generator_const_int_ref__promise_type {
         __return: *mut std_generator_const_int_ref__void__void_,
     ) {
         let _noexcept = ::libcc2rs::NoExcept::new();
-        let this = (this.as_ptr() as *mut std_generator_const_int_ref__promise_type);
+        let this = this.as_ptr() as *mut std_generator_const_int_ref__promise_type;
         let mut handle : std_coroutine_handle_std_generator_const_int_ref__void__void__promise_type_ = std_coroutine_handle_std_generator_const_int_ref__void__void__promise_type_::from_promise ( LvalueRef ::bind ( & mut ( * this ) ) , ) ;
         std___generator_promise_const_int_ref_::start ( LvalueRef::bind(&raw mut ( * this ) . __base ) , std_coroutine_handle_std_generator_const_int_ref__void__void__promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(&raw const handle ) , ) , ) ;
         std_generator_const_int_ref__void__void_::constructor_3(__return, handle);
@@ -2901,11 +2892,11 @@ impl std_generator_const_int_ref__promise_type {
         value: LvalueRef<Const<i32>>,
     ) -> std_suspend_always {
         let _noexcept = ::libcc2rs::NoExcept::new();
-        let this = (this.as_ptr() as *mut std_generator_const_int_ref__promise_type);
-        let value = (value.as_ptr() as *const i32);
+        let this = this.as_ptr() as *mut std_generator_const_int_ref__promise_type;
+        let value = value.as_ptr() as *const i32;
         std___generator_promise_const_int_ref_::set_value(
             LvalueRef::bind(&raw mut (*this).__base),
-            (value),
+            value,
         );
         return <std_suspend_always>::default();
     }
@@ -2922,7 +2913,7 @@ impl std_generator_const_int_ref__promise_type {
         this: *mut Self,
         _a0: RvalueRef<std_generator_const_int_ref__promise_type>,
     ) {
-        let _a0 = (_a0.as_ptr() as *mut std_generator_const_int_ref__promise_type);
+        let _a0 = _a0.as_ptr() as *mut std_generator_const_int_ref__promise_type;
         std___generator_promise_const_int_ref_::constructor_3(
             &raw mut (*this).__base,
             RvalueRef::bind(&mut (*_a0).__base),
@@ -2939,8 +2930,8 @@ impl std_generator_const_int_ref__promise_type {
         __return: *mut std_generator_const_int_ref__promise_type_Nested_std_generator_const_int_ref__void__void__,
         g : ParameterObject<std_ranges_elements_of_std_generator_const_int_ref__void__void__refref__std_allocator_std_byte__ >,
     ) {
-        let g = (g.as_ptr() as *mut std_ranges_elements_of_std_generator_const_int_ref__void__void__refref__std_allocator_std_byte__ );
-        let this = (this.as_ptr() as *mut std_generator_const_int_ref__promise_type);
+        let g =  g.as_ptr() as *mut std_ranges_elements_of_std_generator_const_int_ref__void__void__refref__std_allocator_std_byte__  ;
+        let this = this.as_ptr() as *mut std_generator_const_int_ref__promise_type;
         {
             std_generator_const_int_ref__void__void_::constructor_2(
                 &raw mut (*__return).generator,
@@ -2960,13 +2951,13 @@ impl std_generator_const_int_ref__promise_type {
         __return: *mut std_generator_const_int_ref__promise_type_Nested_std_generator_const_int_ref__int__void__,
         r : ParameterObject<std_ranges_elements_of_std_vector_int__std_allocator_int___ref__std_allocator_std_byte__ >,
     ) {
-        let r = (r.as_ptr() as *mut std_ranges_elements_of_std_vector_int__std_allocator_int___ref__std_allocator_std_byte__ );
-        let this = (this.as_ptr() as *mut std_generator_const_int_ref__promise_type);
+        let r =  r.as_ptr() as *mut std_ranges_elements_of_std_vector_int__std_allocator_int___ref__std_allocator_std_byte__  ;
+        let this = this.as_ptr() as *mut std_generator_const_int_ref__promise_type;
         {
             temporary!(__tmp_16: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
             temporary!(__tmp_17: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
             {
-                ({
+                {
                     temporary!(
                         __tmp_16,
                         std_ranges___access__Begin::operator_call_2_class_std_vector_int__ref(
@@ -2988,7 +2979,7 @@ impl std_generator_const_int_ref__promise_type {
                         )
                     );
                     std_generator_const_int_ref__promise_type::elements_8_class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int____class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int___ ( &raw mut (*__return).generator , ParameterObject::bind(& mut __tmp_16) , ParameterObject::bind(& mut __tmp_17) , )
-                });
+                };
                 let _unwind = ::libcc2rs::UnwindGuard::new({
                     let __field = &raw mut (*__return).generator;
                     move || {
@@ -3004,18 +2995,18 @@ impl std_generator_const_int_ref__promise_type {
         i: ParameterObject<RandomAccessIterator<i32>>,
         s: ParameterObject<RandomAccessIterator<i32>>,
     ) {
-        let i = (i.as_ptr() as *mut RandomAccessIterator<i32>);
-        let s = (s.as_ptr() as *mut RandomAccessIterator<i32>);
+        let i = i.as_ptr() as *mut RandomAccessIterator<i32>;
+        let s = s.as_ptr() as *mut RandomAccessIterator<i32>;
         let i = {
             let __p: *mut RandomAccessIterator<i32> =
                 Box::leak(Box::new(<RandomAccessIterator<i32>>::zero_init()));
-            Constructor::construct((__p), ((i).bind_rvalue(),));
+            Constructor::construct(__p, ((i).bind_rvalue(),));
             __p
         };
         let s = {
             let __p: *mut RandomAccessIterator<i32> =
                 Box::leak(Box::new(<RandomAccessIterator<i32>>::zero_init()));
-            Constructor::construct((__p), ((s).bind_rvalue(),));
+            Constructor::construct(__p, ((s).bind_rvalue(),));
             __p
         };
         let __promise = {
@@ -3025,7 +3016,7 @@ impl std_generator_const_int_ref__promise_type {
             std_generator_const_int_ref__int__promise_type::constructor_1(__p);
             __p
         };
-        let __frame = ::libcc2rs::coroutine::Handle::create(((__promise) as *mut ::libc::c_void));
+        let __frame = ::libcc2rs::coroutine::Handle::create((__promise) as *mut ::libc::c_void);
         std_generator_const_int_ref__int__promise_type::get_return_object(
             LvalueRef::bind(&raw mut (*__promise)),
             __return,
@@ -3150,18 +3141,18 @@ impl std_generator_const_int_ref__void__void_ {
         this: *mut Self,
         other: RvalueRef<std_generator_const_int_ref__void__void_>,
     ) {
-        let other = (other.as_ptr() as *mut std_generator_const_int_ref__void__void_);
+        let other = other.as_ptr() as *mut std_generator_const_int_ref__void__void_;
         (&raw mut (*this).__base).write(
             <std_ranges_view_interface_std_generator_const_int_ref__void__void__>::default(),
         );
-        (&raw mut (*this).handle_).write({ temporary!(__tmp_24: std_coroutine_handle_std_generator_const_int_ref__void__void__promise_type_ = ZeroInitialization::zero_init());( { temporary!(__tmp_24 = <std_coroutine_handle_std_generator_const_int_ref__void__void__promise_type_ >::default() ); exchange_50 ( LvalueRef ::bind ( & mut ( * other ) . handle_ ) , RvalueRef ::bind ( & mut __tmp_24 ) , ) } ) } );
+        (&raw mut (*this).handle_).write({ temporary!(__tmp_24: std_coroutine_handle_std_generator_const_int_ref__void__void__promise_type_ = ZeroInitialization::zero_init());  { temporary!(__tmp_24 = <std_coroutine_handle_std_generator_const_int_ref__void__void__promise_type_ >::default() ); exchange_50 ( LvalueRef ::bind ( & mut ( * other ) . handle_ ) , RvalueRef ::bind ( & mut __tmp_24 ) , ) }   } );
     }
     pub unsafe fn copy_assign(
         this: LvalueRef<Self>,
         other: ParameterObject<std_generator_const_int_ref__void__void_>,
     ) -> LvalueRef<std_generator_const_int_ref__void__void_> {
-        let other = (other.as_ptr() as *mut std_generator_const_int_ref__void__void_);
-        let this = (this.as_ptr() as *mut std_generator_const_int_ref__void__void_);
+        let other = other.as_ptr() as *mut std_generator_const_int_ref__void__void_;
+        let this = this.as_ptr() as *mut std_generator_const_int_ref__void__void_;
         swap(
             (&mut (*this).handle_).bind_lvalue(),
             (&mut (*other).handle_).bind_lvalue(),
@@ -3172,7 +3163,7 @@ impl std_generator_const_int_ref__void__void_ {
         this: LvalueRef<Self>,
         __return: *mut std_generator_const_int_ref__Iterator,
     ) {
-        let this = (this.as_ptr() as *mut std_generator_const_int_ref__void__void_);
+        let this = this.as_ptr() as *mut std_generator_const_int_ref__void__void_;
         std_coroutine_handle_std_generator_const_int_ref__void__void__promise_type_::resume(
             LvalueRef::bind(&raw const (*this).handle_),
         );
@@ -3180,13 +3171,13 @@ impl std_generator_const_int_ref__void__void_ {
         return;
     }
     pub unsafe fn end(this: LvalueRef<Const<Self>>) -> std_default_sentinel_t {
-        let this = (this.as_ptr() as *const std_generator_const_int_ref__void__void_);
-        return (*libcc2rs::LazyStatic::get(&raw mut default_sentinel_0));
+        let this = this.as_ptr() as *const std_generator_const_int_ref__void__void_;
+        return *libcc2rs::LazyStatic::get(&raw mut default_sentinel_0);
     }
     pub unsafe fn handle(
         this: LvalueRef<Const<Self>>,
     ) -> std_coroutine_handle_std_generator_const_int_ref__void__void__promise_type_ {
-        let this = (this.as_ptr() as *const std_generator_const_int_ref__void__void_);
+        let this = this.as_ptr() as *const std_generator_const_int_ref__void__void_;
         return (*this).handle_;
     }
     unsafe fn constructor_3(
@@ -3202,7 +3193,7 @@ impl std_generator_const_int_ref__void__void_ {
 impl Destructible for std_generator_const_int_ref__void__void_ {
     unsafe fn destroy(this: LvalueRef<Self>) {
         let _noexcept = ::libcc2rs::NoExcept::new();
-        let this = (this.as_ptr() as *mut std_generator_const_int_ref__void__void_);
+        let this = this.as_ptr() as *mut std_generator_const_int_ref__void__void_;
         if std_coroutine_handle_std_generator_const_int_ref__void__void__promise_type_::to_bool(
             LvalueRef::bind(&raw const (*this).handle_),
         ) {
@@ -3217,7 +3208,7 @@ impl MoveAssignable for std_generator_const_int_ref__void__void_ {
         object!(
             __o,
             std_generator_const_int_ref__void__void_::constructor_2(RvalueRef::bind(
-                (src.as_ptr() as *mut std_generator_const_int_ref__void__void_)
+                src.as_ptr() as *mut std_generator_const_int_ref__void__void_
             ))
         );
         std_generator_const_int_ref__void__void_::copy_assign(
@@ -3258,7 +3249,7 @@ impl std_generator_const_int_ref__int__promise_type {
         __return: *mut std_generator_const_int_ref__int__void_,
     ) {
         let _noexcept = ::libcc2rs::NoExcept::new();
-        let this = (this.as_ptr() as *mut std_generator_const_int_ref__int__promise_type);
+        let this = this.as_ptr() as *mut std_generator_const_int_ref__int__promise_type;
         let mut handle: std_coroutine_handle_std_generator_const_int_ref__int__void__promise_type_ =
             std_coroutine_handle_std_generator_const_int_ref__int__void__promise_type_::from_promise(
                 LvalueRef::bind(&mut (*this)),
@@ -3272,11 +3263,11 @@ impl std_generator_const_int_ref__int__promise_type {
         value: LvalueRef<Const<i32>>,
     ) -> std_suspend_always {
         let _noexcept = ::libcc2rs::NoExcept::new();
-        let this = (this.as_ptr() as *mut std_generator_const_int_ref__int__promise_type);
-        let value = (value.as_ptr() as *const i32);
+        let this = this.as_ptr() as *mut std_generator_const_int_ref__int__promise_type;
+        let value = value.as_ptr() as *const i32;
         std___generator_promise_const_int_ref_::set_value(
             LvalueRef::bind(&raw mut (*this).__base),
-            (value),
+            value,
         );
         return <std_suspend_always>::default();
     }
@@ -3293,7 +3284,7 @@ impl std_generator_const_int_ref__int__promise_type {
         this: *mut Self,
         _a0: RvalueRef<std_generator_const_int_ref__int__promise_type>,
     ) {
-        let _a0 = (_a0.as_ptr() as *mut std_generator_const_int_ref__int__promise_type);
+        let _a0 = _a0.as_ptr() as *mut std_generator_const_int_ref__int__promise_type;
         std___generator_promise_const_int_ref_::constructor_3(
             &raw mut (*this).__base,
             RvalueRef::bind(&mut (*_a0).__base),
@@ -3319,17 +3310,17 @@ impl std_generator_const_int_ref__int__void_ {
         this: *mut Self,
         other: RvalueRef<std_generator_const_int_ref__int__void_>,
     ) {
-        let other = (other.as_ptr() as *mut std_generator_const_int_ref__int__void_);
+        let other = other.as_ptr() as *mut std_generator_const_int_ref__int__void_;
         (&raw mut (*this).__base)
             .write(<std_ranges_view_interface_std_generator_const_int_ref__int__void__>::default());
-        (&raw mut (*this).handle_).write({ temporary!(__tmp_25: std_coroutine_handle_std_generator_const_int_ref__int__void__promise_type_ = ZeroInitialization::zero_init());( { temporary!(__tmp_25 = <std_coroutine_handle_std_generator_const_int_ref__int__void__promise_type_ >::default() ); exchange_51 ( LvalueRef ::bind ( & mut ( * other ) . handle_ ) , RvalueRef ::bind ( & mut __tmp_25 ) , ) } ) } );
+        (&raw mut (*this).handle_).write({ temporary!(__tmp_25: std_coroutine_handle_std_generator_const_int_ref__int__void__promise_type_ = ZeroInitialization::zero_init());  { temporary!(__tmp_25 = <std_coroutine_handle_std_generator_const_int_ref__int__void__promise_type_ >::default() ); exchange_51 ( LvalueRef ::bind ( & mut ( * other ) . handle_ ) , RvalueRef ::bind ( & mut __tmp_25 ) , ) }   } );
     }
     pub unsafe fn copy_assign(
         this: LvalueRef<Self>,
         other: ParameterObject<std_generator_const_int_ref__int__void_>,
     ) -> LvalueRef<std_generator_const_int_ref__int__void_> {
-        let other = (other.as_ptr() as *mut std_generator_const_int_ref__int__void_);
-        let this = (this.as_ptr() as *mut std_generator_const_int_ref__int__void_);
+        let other = other.as_ptr() as *mut std_generator_const_int_ref__int__void_;
+        let this = this.as_ptr() as *mut std_generator_const_int_ref__int__void_;
         swap(
             (&mut (*this).handle_).bind_lvalue(),
             (&mut (*other).handle_).bind_lvalue(),
@@ -3339,7 +3330,7 @@ impl std_generator_const_int_ref__int__void_ {
     pub unsafe fn handle(
         this: LvalueRef<Const<Self>>,
     ) -> std_coroutine_handle_std_generator_const_int_ref__int__void__promise_type_ {
-        let this = (this.as_ptr() as *const std_generator_const_int_ref__int__void_);
+        let this = this.as_ptr() as *const std_generator_const_int_ref__int__void_;
         return (*this).handle_;
     }
     unsafe fn constructor_3(
@@ -3354,7 +3345,7 @@ impl std_generator_const_int_ref__int__void_ {
 impl Destructible for std_generator_const_int_ref__int__void_ {
     unsafe fn destroy(this: LvalueRef<Self>) {
         let _noexcept = ::libcc2rs::NoExcept::new();
-        let this = (this.as_ptr() as *mut std_generator_const_int_ref__int__void_);
+        let this = this.as_ptr() as *mut std_generator_const_int_ref__int__void_;
         if std_coroutine_handle_std_generator_const_int_ref__int__void__promise_type_::to_bool(
             LvalueRef::bind(&raw const (*this).handle_),
         ) {
@@ -3369,7 +3360,7 @@ impl MoveAssignable for std_generator_const_int_ref__int__void_ {
         object!(
             __o,
             std_generator_const_int_ref__int__void_::constructor_2(RvalueRef::bind(
-                (src.as_ptr() as *mut std_generator_const_int_ref__int__void_)
+                src.as_ptr() as *mut std_generator_const_int_ref__int__void_
             ))
         );
         std_generator_const_int_ref__int__void_::copy_assign(
@@ -3389,18 +3380,18 @@ pub struct std___generator_promise_int_refref__Final {
 }
 impl std___generator_promise_int_refref__Final {
     pub unsafe fn await_ready(this: LvalueRef<Const<Self>>) -> bool {
-        let this = (this.as_ptr() as *const std___generator_promise_int_refref__Final);
+        let this = this.as_ptr() as *const std___generator_promise_int_refref__Final;
         return false;
     }
     pub unsafe fn await_resume(this: LvalueRef<Const<Self>>) {
-        let this = (this.as_ptr() as *const std___generator_promise_int_refref__Final);
+        let this = this.as_ptr() as *const std___generator_promise_int_refref__Final;
     }
     pub unsafe fn await_suspend_2_struct_std_generator_int__promise_type(
         this: LvalueRef<Const<Self>>,
         mut handle: std_coroutine_handle_std_generator_int__void__void__promise_type_,
     ) -> std_coroutine_handle_void_ {
         let _noexcept = ::libcc2rs::NoExcept::new();
-        let this = (this.as_ptr() as *const std___generator_promise_int_refref__Final);
+        let this = this.as_ptr() as *const std___generator_promise_int_refref__Final;
         let promise: *mut std___generator_promise_int_refref_ =
             &mut (*((std_coroutine_handle_std_generator_int__void__void__promise_type_::promise(
                 LvalueRef::bind(&raw const handle),
@@ -3434,35 +3425,35 @@ pub struct std___generator_promise_int_refref_ {
 }
 impl std___generator_promise_int_refref_ {
     pub unsafe fn initial_suspend(this: LvalueRef<Const<Self>>) -> std_suspend_always {
-        let this = (this.as_ptr() as *const std___generator_promise_int_refref_);
+        let this = this.as_ptr() as *const std___generator_promise_int_refref_;
         return <std_suspend_always>::default();
     }
     pub unsafe fn final_suspend(
         this: LvalueRef<Const<Self>>,
     ) -> std___generator_promise_int_refref__Final {
-        let this = (this.as_ptr() as *const std___generator_promise_int_refref_);
+        let this = this.as_ptr() as *const std___generator_promise_int_refref_;
         return <std___generator_promise_int_refref__Final>::default();
     }
     pub unsafe fn return_void(this: LvalueRef<Const<Self>>) {
-        let this = (this.as_ptr() as *const std___generator_promise_int_refref_);
+        let this = this.as_ptr() as *const std___generator_promise_int_refref_;
     }
     pub unsafe fn unhandled_exception(this: LvalueRef<Self>) {
-        let this = (this.as_ptr() as *mut std___generator_promise_int_refref_);
+        let this = this.as_ptr() as *mut std___generator_promise_int_refref_;
         if !(std_coroutine_handle_void_::to_bool(LvalueRef::bind(&raw const (*this).parent_))) {
             ::libcc2rs::rethrow();
         }
         (*this).exception_ = libcc2rs::current_exception();
     }
     pub unsafe fn start(this: LvalueRef<Self>, mut handle: std_coroutine_handle_void_) {
-        let this = (this.as_ptr() as *mut std___generator_promise_int_refref_);
+        let this = this.as_ptr() as *mut std___generator_promise_int_refref_;
         (*this).top_ = handle;
     }
     pub unsafe fn resume(this: LvalueRef<Const<Self>>) {
-        let this = (this.as_ptr() as *const std___generator_promise_int_refref_);
+        let this = this.as_ptr() as *const std___generator_promise_int_refref_;
         std_coroutine_handle_void_::resume(LvalueRef::bind(&raw const (*this).top_));
     }
     pub unsafe fn value(this: LvalueRef<Const<Self>>) -> *mut i32 {
-        let this = (this.as_ptr() as *const std___generator_promise_int_refref_);
+        let this = this.as_ptr() as *const std___generator_promise_int_refref_;
         return (*this).value_;
     }
     pub unsafe fn nest(
@@ -3471,19 +3462,19 @@ impl std___generator_promise_int_refref_ {
         mut handle: std_coroutine_handle_void_,
         mut root: *mut std___generator_promise_int_refref_,
     ) {
-        let this = (this.as_ptr() as *mut std___generator_promise_int_refref_);
+        let this = this.as_ptr() as *mut std___generator_promise_int_refref_;
         (*this).parent_ = parent;
         (*this).root_ = root;
         (*root).top_ = handle;
     }
     pub unsafe fn rethrow(this: LvalueRef<Const<Self>>) {
-        let this = (this.as_ptr() as *const std___generator_promise_int_refref_);
+        let this = this.as_ptr() as *const std___generator_promise_int_refref_;
         if !((*this).exception_).is_null() {
-            libcc2rs::rethrow_exception(((*this).exception_.clone()));
+            libcc2rs::rethrow_exception((*this).exception_.clone());
         }
     }
     pub unsafe fn root(this: LvalueRef<Self>) -> *mut std___generator_promise_int_refref_ {
-        let this = (this.as_ptr() as *mut std___generator_promise_int_refref_);
+        let this = this.as_ptr() as *mut std___generator_promise_int_refref_;
         return if !((*this).root_).is_null() {
             (*this).root_
         } else {
@@ -3491,19 +3482,19 @@ impl std___generator_promise_int_refref_ {
         };
     }
     pub unsafe fn set_value(this: LvalueRef<Self>, mut value: *mut i32) {
-        let this = (this.as_ptr() as *mut std___generator_promise_int_refref_);
+        let this = this.as_ptr() as *mut std___generator_promise_int_refref_;
         (*std___generator_promise_int_refref_::root(LvalueRef::bind(this))).value_ = value;
     }
     pub unsafe fn constructor_3(
         this: *mut Self,
         _a0: RvalueRef<std___generator_promise_int_refref_>,
     ) {
-        let _a0 = (_a0.as_ptr() as *mut std___generator_promise_int_refref_);
+        let _a0 = _a0.as_ptr() as *mut std___generator_promise_int_refref_;
         (&raw mut (*this).value_).write((*_a0).value_);
         (&raw mut (*this).root_).write((*_a0).root_);
         (&raw mut (*this).top_).write((*_a0).top_);
         (&raw mut (*this).parent_).write((*_a0).parent_);
-        (&raw mut (*this).exception_).write(::std::mem::take((&mut (*_a0).exception_)));
+        (&raw mut (*this).exception_).write(::std::mem::take(&mut (*_a0).exception_));
         let _unwind = ::libcc2rs::UnwindGuard::new({
             let this = this.clone();
             move || {
@@ -3536,12 +3527,12 @@ pub struct std___generator_promise_std_basic_string_char__refref__Final {
 impl std___generator_promise_std_basic_string_char__refref__Final {
     pub unsafe fn await_ready(this: LvalueRef<Const<Self>>) -> bool {
         let this =
-            (this.as_ptr() as *const std___generator_promise_std_basic_string_char__refref__Final);
+            this.as_ptr() as *const std___generator_promise_std_basic_string_char__refref__Final;
         return false;
     }
     pub unsafe fn await_resume(this: LvalueRef<Const<Self>>) {
         let this =
-            (this.as_ptr() as *const std___generator_promise_std_basic_string_char__refref__Final);
+            this.as_ptr() as *const std___generator_promise_std_basic_string_char__refref__Final;
     }
     pub unsafe fn await_suspend_2_struct_std_generator_class_std_basic_string_char____promise_type(
         this: LvalueRef<Const<Self>>,
@@ -3549,7 +3540,7 @@ impl std___generator_promise_std_basic_string_char__refref__Final {
     ) -> std_coroutine_handle_void_ {
         let _noexcept = ::libcc2rs::NoExcept::new();
         let this =
-            (this.as_ptr() as *const std___generator_promise_std_basic_string_char__refref__Final);
+            this.as_ptr() as *const std___generator_promise_std_basic_string_char__refref__Final;
         let promise : *mut std___generator_promise_std_basic_string_char__std_char_traits_char___std_allocator_char___refref_ = & mut ( * ((std_coroutine_handle_std_generator_std_basic_string_char__std_char_traits_char___std_allocator_char____void__void__promise_type_::promise ( LvalueRef::bind(&raw const handle ) , ) ).as_ptr() as *mut std_generator_std_basic_string_char___promise_type ) ) . __base ;
         if !(std_coroutine_handle_void_::to_bool(LvalueRef::bind(&raw const (*promise).parent_))) {
             return {
@@ -3570,16 +3561,16 @@ impl std___generator_promise_std_basic_string_char__refref__Final {
 #[derive(Clone, VaArg, CppRecord, Destructible, Memberwise)]
 #[memberwise(copy_assign, move_assign)]
 pub struct std___generator_promise_std_basic_string_char__std_char_traits_char___std_allocator_char___refref_ { value_ : *mut Vec<libc::c_char> , root_ : *mut std___generator_promise_std_basic_string_char__std_char_traits_char___std_allocator_char___refref_ , top_ : std_coroutine_handle_void_ , parent_ : std_coroutine_handle_void_ , exception_ : ExceptionPtr , }
-impl std___generator_promise_std_basic_string_char__std_char_traits_char___std_allocator_char___refref_ { pub unsafe fn initial_suspend ( this: LvalueRef<Const<Self>> , ) -> std_suspend_always { let this = (this.as_ptr() as *const std___generator_promise_std_basic_string_char__std_char_traits_char___std_allocator_char___refref_ ); return <std_suspend_always >::default() ;
-} pub unsafe fn final_suspend ( this: LvalueRef<Const<Self>> , ) -> std___generator_promise_std_basic_string_char__refref__Final { let this = (this.as_ptr() as *const std___generator_promise_std_basic_string_char__std_char_traits_char___std_allocator_char___refref_ ); return <std___generator_promise_std_basic_string_char__refref__Final >::default() ;
-} pub unsafe fn return_void ( this: LvalueRef<Const<Self>> , ) { let this = (this.as_ptr() as *const std___generator_promise_std_basic_string_char__std_char_traits_char___std_allocator_char___refref_ ); } pub unsafe fn unhandled_exception ( this: LvalueRef<Self> , ) { let this = (this.as_ptr() as *mut std___generator_promise_std_basic_string_char__std_char_traits_char___std_allocator_char___refref_ ); if ! ( std_coroutine_handle_void_::to_bool ( LvalueRef::bind(&raw const ( * this ) . parent_ ) , ) ) { ::libcc2rs::rethrow() ;
+impl std___generator_promise_std_basic_string_char__std_char_traits_char___std_allocator_char___refref_ { pub unsafe fn initial_suspend ( this: LvalueRef<Const<Self>> , ) -> std_suspend_always { let this =  this.as_ptr() as *const std___generator_promise_std_basic_string_char__std_char_traits_char___std_allocator_char___refref_  ; return <std_suspend_always >::default() ;
+} pub unsafe fn final_suspend ( this: LvalueRef<Const<Self>> , ) -> std___generator_promise_std_basic_string_char__refref__Final { let this =  this.as_ptr() as *const std___generator_promise_std_basic_string_char__std_char_traits_char___std_allocator_char___refref_  ; return <std___generator_promise_std_basic_string_char__refref__Final >::default() ;
+} pub unsafe fn return_void ( this: LvalueRef<Const<Self>> , ) { let this =  this.as_ptr() as *const std___generator_promise_std_basic_string_char__std_char_traits_char___std_allocator_char___refref_  ; } pub unsafe fn unhandled_exception ( this: LvalueRef<Self> , ) { let this =  this.as_ptr() as *mut std___generator_promise_std_basic_string_char__std_char_traits_char___std_allocator_char___refref_  ; if ! ( std_coroutine_handle_void_::to_bool ( LvalueRef::bind(&raw const ( * this ) . parent_ ) , ) ) { ::libcc2rs::rethrow() ;
 } ( * this ) . exception_ = libcc2rs::current_exception() ;
-} pub unsafe fn start ( this: LvalueRef<Self> , mut handle : std_coroutine_handle_void_ , ) { let this = (this.as_ptr() as *mut std___generator_promise_std_basic_string_char__std_char_traits_char___std_allocator_char___refref_ ); ( * this ) . top_ = handle ;
-} pub unsafe fn resume ( this: LvalueRef<Const<Self>> , ) { let this = (this.as_ptr() as *const std___generator_promise_std_basic_string_char__std_char_traits_char___std_allocator_char___refref_ ); std_coroutine_handle_void_::resume ( LvalueRef::bind(&raw const ( * this ) . top_ ) , ) ;
-} pub unsafe fn value ( this: LvalueRef<Const<Self>> , ) -> *mut Vec<libc::c_char> { let this = (this.as_ptr() as *const std___generator_promise_std_basic_string_char__std_char_traits_char___std_allocator_char___refref_ ); return ( * this ) . value_ ;
-} pub unsafe fn root ( this: LvalueRef<Self> , ) -> *mut std___generator_promise_std_basic_string_char__std_char_traits_char___std_allocator_char___refref_ { let this = (this.as_ptr() as *mut std___generator_promise_std_basic_string_char__std_char_traits_char___std_allocator_char___refref_ ); return if ! ( ( * this ) . root_ ).is_null() { ( * this ) . root_ } else { this } ;
-} pub unsafe fn set_value ( this: LvalueRef<Self> , mut value : *mut Vec<libc::c_char> , ) { let this = (this.as_ptr() as *mut std___generator_promise_std_basic_string_char__std_char_traits_char___std_allocator_char___refref_ ); ( * std___generator_promise_std_basic_string_char__std_char_traits_char___std_allocator_char___refref_::root ( LvalueRef::bind(this ) , ) ) . value_ = value ;
-} pub unsafe fn constructor_3(this: *mut Self, _a0: RvalueRef<std___generator_promise_std_basic_string_char__std_char_traits_char___std_allocator_char___refref_ >, ) { let _a0 = (_a0.as_ptr() as *mut std___generator_promise_std_basic_string_char__std_char_traits_char___std_allocator_char___refref_ ); (&raw mut (*this).value_).write(( * _a0 ) . value_ ); (&raw mut (*this).root_).write(( * _a0 ) . root_ ); (&raw mut (*this).top_).write(( * _a0 ) . top_ ); (&raw mut (*this).parent_).write(( * _a0 ) . parent_ ); (&raw mut (*this).exception_).write(::std::mem::take((&mut ( * _a0 ) . exception_ )) ); let _unwind = ::libcc2rs::UnwindGuard::new({ let this = this.clone(); move || { Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).exception_));
+} pub unsafe fn start ( this: LvalueRef<Self> , mut handle : std_coroutine_handle_void_ , ) { let this =  this.as_ptr() as *mut std___generator_promise_std_basic_string_char__std_char_traits_char___std_allocator_char___refref_  ; ( * this ) . top_ = handle ;
+} pub unsafe fn resume ( this: LvalueRef<Const<Self>> , ) { let this =  this.as_ptr() as *const std___generator_promise_std_basic_string_char__std_char_traits_char___std_allocator_char___refref_  ; std_coroutine_handle_void_::resume ( LvalueRef::bind(&raw const ( * this ) . top_ ) , ) ;
+} pub unsafe fn value ( this: LvalueRef<Const<Self>> , ) -> *mut Vec<libc::c_char> { let this =  this.as_ptr() as *const std___generator_promise_std_basic_string_char__std_char_traits_char___std_allocator_char___refref_  ; return ( * this ) . value_ ;
+} pub unsafe fn root ( this: LvalueRef<Self> , ) -> *mut std___generator_promise_std_basic_string_char__std_char_traits_char___std_allocator_char___refref_ { let this =  this.as_ptr() as *mut std___generator_promise_std_basic_string_char__std_char_traits_char___std_allocator_char___refref_  ; return if ! ( ( * this ) . root_ ).is_null() { ( * this ) . root_ } else { this } ;
+} pub unsafe fn set_value ( this: LvalueRef<Self> , mut value : *mut Vec<libc::c_char> , ) { let this =  this.as_ptr() as *mut std___generator_promise_std_basic_string_char__std_char_traits_char___std_allocator_char___refref_  ; ( * std___generator_promise_std_basic_string_char__std_char_traits_char___std_allocator_char___refref_::root ( LvalueRef::bind(this ) , ) ) . value_ = value ;
+} pub unsafe fn constructor_3(this: *mut Self, _a0: RvalueRef<std___generator_promise_std_basic_string_char__std_char_traits_char___std_allocator_char___refref_ >, ) { let _a0 =  _a0.as_ptr() as *mut std___generator_promise_std_basic_string_char__std_char_traits_char___std_allocator_char___refref_  ; (&raw mut (*this).value_).write(( * _a0 ) . value_ ); (&raw mut (*this).root_).write(( * _a0 ) . root_ ); (&raw mut (*this).top_).write(( * _a0 ) . top_ ); (&raw mut (*this).parent_).write(( * _a0 ) . parent_ ); (&raw mut (*this).exception_).write(::std::mem::take( &mut ( * _a0 ) . exception_  ) ); let _unwind = ::libcc2rs::UnwindGuard::new({ let this = this.clone(); move || { Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).exception_));
  } }); } pub unsafe fn constructor_1(this: *mut Self, ) { (&raw mut (*this).value_).write(std::ptr::null_mut() ); (&raw mut (*this).root_).write(std::ptr::null_mut() ); (&raw mut (*this).top_).write(<std_coroutine_handle_void_ >::default() ); (&raw mut (*this).parent_).write(<std_coroutine_handle_void_ >::default() ); (&raw mut (*this).exception_).write(ExceptionPtr::default() ); let _unwind = ::libcc2rs::UnwindGuard::new({ let this = this.clone(); move || { Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).exception_));
  } }); } }
 #[repr(C)]
@@ -3592,21 +3583,21 @@ pub struct std___generator_promise_const_std_basic_string_char__ref__Final {
 }
 impl std___generator_promise_const_std_basic_string_char__ref__Final {
     pub unsafe fn await_ready(this: LvalueRef<Const<Self>>) -> bool {
-        let this = (this.as_ptr()
-            as *const std___generator_promise_const_std_basic_string_char__ref__Final);
+        let this =
+            this.as_ptr() as *const std___generator_promise_const_std_basic_string_char__ref__Final;
         return false;
     }
     pub unsafe fn await_resume(this: LvalueRef<Const<Self>>) {
-        let this = (this.as_ptr()
-            as *const std___generator_promise_const_std_basic_string_char__ref__Final);
+        let this =
+            this.as_ptr() as *const std___generator_promise_const_std_basic_string_char__ref__Final;
     }
     pub unsafe fn await_suspend_2_struct_std_generator_const_class_std_basic_string_char__ref__promise_type(
         this: LvalueRef<Const<Self>>,
         mut handle : std_coroutine_handle_std_generator_const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref__void__void__promise_type_,
     ) -> std_coroutine_handle_void_ {
         let _noexcept = ::libcc2rs::NoExcept::new();
-        let this = (this.as_ptr()
-            as *const std___generator_promise_const_std_basic_string_char__ref__Final);
+        let this =
+            this.as_ptr() as *const std___generator_promise_const_std_basic_string_char__ref__Final;
         let promise : *mut std___generator_promise_const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref_ = & mut ( * ((std_coroutine_handle_std_generator_const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref__void__void__promise_type_::promise ( LvalueRef::bind(&raw const handle ) , ) ).as_ptr() as *mut std_generator_const_std_basic_string_char__ref__promise_type ) ) . __base ;
         if !(std_coroutine_handle_void_::to_bool(LvalueRef::bind(&raw const (*promise).parent_))) {
             return {
@@ -3627,16 +3618,16 @@ impl std___generator_promise_const_std_basic_string_char__ref__Final {
 #[derive(Clone, VaArg, CppRecord, Destructible, Memberwise)]
 #[memberwise(copy_assign, move_assign)]
 pub struct std___generator_promise_const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref_ { value_ : *const Vec<libc::c_char> , root_ : *mut std___generator_promise_const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref_ , top_ : std_coroutine_handle_void_ , parent_ : std_coroutine_handle_void_ , exception_ : ExceptionPtr , }
-impl std___generator_promise_const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref_ { pub unsafe fn initial_suspend ( this: LvalueRef<Const<Self>> , ) -> std_suspend_always { let this = (this.as_ptr() as *const std___generator_promise_const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref_ ); return <std_suspend_always >::default() ;
-} pub unsafe fn final_suspend ( this: LvalueRef<Const<Self>> , ) -> std___generator_promise_const_std_basic_string_char__ref__Final { let this = (this.as_ptr() as *const std___generator_promise_const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref_ ); return <std___generator_promise_const_std_basic_string_char__ref__Final >::default() ;
-} pub unsafe fn return_void ( this: LvalueRef<Const<Self>> , ) { let this = (this.as_ptr() as *const std___generator_promise_const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref_ ); } pub unsafe fn unhandled_exception ( this: LvalueRef<Self> , ) { let this = (this.as_ptr() as *mut std___generator_promise_const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref_ ); if ! ( std_coroutine_handle_void_::to_bool ( LvalueRef::bind(&raw const ( * this ) . parent_ ) , ) ) { ::libcc2rs::rethrow() ;
+impl std___generator_promise_const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref_ { pub unsafe fn initial_suspend ( this: LvalueRef<Const<Self>> , ) -> std_suspend_always { let this =  this.as_ptr() as *const std___generator_promise_const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref_  ; return <std_suspend_always >::default() ;
+} pub unsafe fn final_suspend ( this: LvalueRef<Const<Self>> , ) -> std___generator_promise_const_std_basic_string_char__ref__Final { let this =  this.as_ptr() as *const std___generator_promise_const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref_  ; return <std___generator_promise_const_std_basic_string_char__ref__Final >::default() ;
+} pub unsafe fn return_void ( this: LvalueRef<Const<Self>> , ) { let this =  this.as_ptr() as *const std___generator_promise_const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref_  ; } pub unsafe fn unhandled_exception ( this: LvalueRef<Self> , ) { let this =  this.as_ptr() as *mut std___generator_promise_const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref_  ; if ! ( std_coroutine_handle_void_::to_bool ( LvalueRef::bind(&raw const ( * this ) . parent_ ) , ) ) { ::libcc2rs::rethrow() ;
 } ( * this ) . exception_ = libcc2rs::current_exception() ;
-} pub unsafe fn start ( this: LvalueRef<Self> , mut handle : std_coroutine_handle_void_ , ) { let this = (this.as_ptr() as *mut std___generator_promise_const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref_ ); ( * this ) . top_ = handle ;
-} pub unsafe fn resume ( this: LvalueRef<Const<Self>> , ) { let this = (this.as_ptr() as *const std___generator_promise_const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref_ ); std_coroutine_handle_void_::resume ( LvalueRef::bind(&raw const ( * this ) . top_ ) , ) ;
-} pub unsafe fn value ( this: LvalueRef<Const<Self>> , ) -> *const Vec<libc::c_char> { let this = (this.as_ptr() as *const std___generator_promise_const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref_ ); return ( * this ) . value_ ;
-} pub unsafe fn root ( this: LvalueRef<Self> , ) -> *mut std___generator_promise_const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref_ { let this = (this.as_ptr() as *mut std___generator_promise_const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref_ ); return if ! ( ( * this ) . root_ ).is_null() { ( * this ) . root_ } else { this } ;
-} pub unsafe fn set_value ( this: LvalueRef<Self> , mut value : *const Vec<libc::c_char> , ) { let this = (this.as_ptr() as *mut std___generator_promise_const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref_ ); ( * std___generator_promise_const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref_::root ( LvalueRef::bind(this ) , ) ) . value_ = value ;
-} pub unsafe fn constructor_3(this: *mut Self, _a0: RvalueRef<std___generator_promise_const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref_ >, ) { let _a0 = (_a0.as_ptr() as *mut std___generator_promise_const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref_ ); (&raw mut (*this).value_).write(( * _a0 ) . value_ ); (&raw mut (*this).root_).write(( * _a0 ) . root_ ); (&raw mut (*this).top_).write(( * _a0 ) . top_ ); (&raw mut (*this).parent_).write(( * _a0 ) . parent_ ); (&raw mut (*this).exception_).write(::std::mem::take((&mut ( * _a0 ) . exception_ )) ); let _unwind = ::libcc2rs::UnwindGuard::new({ let this = this.clone(); move || { Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).exception_));
+} pub unsafe fn start ( this: LvalueRef<Self> , mut handle : std_coroutine_handle_void_ , ) { let this =  this.as_ptr() as *mut std___generator_promise_const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref_  ; ( * this ) . top_ = handle ;
+} pub unsafe fn resume ( this: LvalueRef<Const<Self>> , ) { let this =  this.as_ptr() as *const std___generator_promise_const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref_  ; std_coroutine_handle_void_::resume ( LvalueRef::bind(&raw const ( * this ) . top_ ) , ) ;
+} pub unsafe fn value ( this: LvalueRef<Const<Self>> , ) -> *const Vec<libc::c_char> { let this =  this.as_ptr() as *const std___generator_promise_const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref_  ; return ( * this ) . value_ ;
+} pub unsafe fn root ( this: LvalueRef<Self> , ) -> *mut std___generator_promise_const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref_ { let this =  this.as_ptr() as *mut std___generator_promise_const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref_  ; return if ! ( ( * this ) . root_ ).is_null() { ( * this ) . root_ } else { this } ;
+} pub unsafe fn set_value ( this: LvalueRef<Self> , mut value : *const Vec<libc::c_char> , ) { let this =  this.as_ptr() as *mut std___generator_promise_const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref_  ; ( * std___generator_promise_const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref_::root ( LvalueRef::bind(this ) , ) ) . value_ = value ;
+} pub unsafe fn constructor_3(this: *mut Self, _a0: RvalueRef<std___generator_promise_const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref_ >, ) { let _a0 =  _a0.as_ptr() as *mut std___generator_promise_const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref_  ; (&raw mut (*this).value_).write(( * _a0 ) . value_ ); (&raw mut (*this).root_).write(( * _a0 ) . root_ ); (&raw mut (*this).top_).write(( * _a0 ) . top_ ); (&raw mut (*this).parent_).write(( * _a0 ) . parent_ ); (&raw mut (*this).exception_).write(::std::mem::take( &mut ( * _a0 ) . exception_  ) ); let _unwind = ::libcc2rs::UnwindGuard::new({ let this = this.clone(); move || { Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).exception_));
  } }); } pub unsafe fn constructor_1(this: *mut Self, ) { (&raw mut (*this).value_).write(std::ptr::null() ); (&raw mut (*this).root_).write(std::ptr::null_mut() ); (&raw mut (*this).top_).write(<std_coroutine_handle_void_ >::default() ); (&raw mut (*this).parent_).write(<std_coroutine_handle_void_ >::default() ); (&raw mut (*this).exception_).write(ExceptionPtr::default() ); let _unwind = ::libcc2rs::UnwindGuard::new({ let this = this.clone(); move || { Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).exception_));
  } }); } }
 #[repr(C)]
@@ -3649,18 +3640,18 @@ pub struct std___generator_promise_int_ref__Final {
 }
 impl std___generator_promise_int_ref__Final {
     pub unsafe fn await_ready(this: LvalueRef<Const<Self>>) -> bool {
-        let this = (this.as_ptr() as *const std___generator_promise_int_ref__Final);
+        let this = this.as_ptr() as *const std___generator_promise_int_ref__Final;
         return false;
     }
     pub unsafe fn await_resume(this: LvalueRef<Const<Self>>) {
-        let this = (this.as_ptr() as *const std___generator_promise_int_ref__Final);
+        let this = this.as_ptr() as *const std___generator_promise_int_ref__Final;
     }
     pub unsafe fn await_suspend_2_struct_std_generator_int_ref__promise_type(
         this: LvalueRef<Const<Self>>,
         mut handle: std_coroutine_handle_std_generator_int_ref__void__void__promise_type_,
     ) -> std_coroutine_handle_void_ {
         let _noexcept = ::libcc2rs::NoExcept::new();
-        let this = (this.as_ptr() as *const std___generator_promise_int_ref__Final);
+        let this = this.as_ptr() as *const std___generator_promise_int_ref__Final;
         let promise : *mut std___generator_promise_int_ref_ = & mut ( * ((std_coroutine_handle_std_generator_int_ref__void__void__promise_type_::promise ( LvalueRef::bind(&raw const handle ) , ) ).as_ptr() as *mut std_generator_int_ref__promise_type ) ) . __base ;
         if !(std_coroutine_handle_void_::to_bool(LvalueRef::bind(&raw const (*promise).parent_))) {
             return {
@@ -3689,39 +3680,39 @@ pub struct std___generator_promise_int_ref_ {
 }
 impl std___generator_promise_int_ref_ {
     pub unsafe fn initial_suspend(this: LvalueRef<Const<Self>>) -> std_suspend_always {
-        let this = (this.as_ptr() as *const std___generator_promise_int_ref_);
+        let this = this.as_ptr() as *const std___generator_promise_int_ref_;
         return <std_suspend_always>::default();
     }
     pub unsafe fn final_suspend(
         this: LvalueRef<Const<Self>>,
     ) -> std___generator_promise_int_ref__Final {
-        let this = (this.as_ptr() as *const std___generator_promise_int_ref_);
+        let this = this.as_ptr() as *const std___generator_promise_int_ref_;
         return <std___generator_promise_int_ref__Final>::default();
     }
     pub unsafe fn return_void(this: LvalueRef<Const<Self>>) {
-        let this = (this.as_ptr() as *const std___generator_promise_int_ref_);
+        let this = this.as_ptr() as *const std___generator_promise_int_ref_;
     }
     pub unsafe fn unhandled_exception(this: LvalueRef<Self>) {
-        let this = (this.as_ptr() as *mut std___generator_promise_int_ref_);
+        let this = this.as_ptr() as *mut std___generator_promise_int_ref_;
         if !(std_coroutine_handle_void_::to_bool(LvalueRef::bind(&raw const (*this).parent_))) {
             ::libcc2rs::rethrow();
         }
         (*this).exception_ = libcc2rs::current_exception();
     }
     pub unsafe fn start(this: LvalueRef<Self>, mut handle: std_coroutine_handle_void_) {
-        let this = (this.as_ptr() as *mut std___generator_promise_int_ref_);
+        let this = this.as_ptr() as *mut std___generator_promise_int_ref_;
         (*this).top_ = handle;
     }
     pub unsafe fn resume(this: LvalueRef<Const<Self>>) {
-        let this = (this.as_ptr() as *const std___generator_promise_int_ref_);
+        let this = this.as_ptr() as *const std___generator_promise_int_ref_;
         std_coroutine_handle_void_::resume(LvalueRef::bind(&raw const (*this).top_));
     }
     pub unsafe fn value(this: LvalueRef<Const<Self>>) -> *mut i32 {
-        let this = (this.as_ptr() as *const std___generator_promise_int_ref_);
+        let this = this.as_ptr() as *const std___generator_promise_int_ref_;
         return (*this).value_;
     }
     pub unsafe fn root(this: LvalueRef<Self>) -> *mut std___generator_promise_int_ref_ {
-        let this = (this.as_ptr() as *mut std___generator_promise_int_ref_);
+        let this = this.as_ptr() as *mut std___generator_promise_int_ref_;
         return if !((*this).root_).is_null() {
             (*this).root_
         } else {
@@ -3729,16 +3720,16 @@ impl std___generator_promise_int_ref_ {
         };
     }
     pub unsafe fn set_value(this: LvalueRef<Self>, mut value: *mut i32) {
-        let this = (this.as_ptr() as *mut std___generator_promise_int_ref_);
+        let this = this.as_ptr() as *mut std___generator_promise_int_ref_;
         (*std___generator_promise_int_ref_::root(LvalueRef::bind(this))).value_ = value;
     }
     pub unsafe fn constructor_3(this: *mut Self, _a0: RvalueRef<std___generator_promise_int_ref_>) {
-        let _a0 = (_a0.as_ptr() as *mut std___generator_promise_int_ref_);
+        let _a0 = _a0.as_ptr() as *mut std___generator_promise_int_ref_;
         (&raw mut (*this).value_).write((*_a0).value_);
         (&raw mut (*this).root_).write((*_a0).root_);
         (&raw mut (*this).top_).write((*_a0).top_);
         (&raw mut (*this).parent_).write((*_a0).parent_);
-        (&raw mut (*this).exception_).write(::std::mem::take((&mut (*_a0).exception_)));
+        (&raw mut (*this).exception_).write(::std::mem::take(&mut (*_a0).exception_));
         let _unwind = ::libcc2rs::UnwindGuard::new({
             let this = this.clone();
             move || {
@@ -3770,18 +3761,18 @@ pub struct std___generator_promise_const_int_ref__Final {
 }
 impl std___generator_promise_const_int_ref__Final {
     pub unsafe fn await_ready(this: LvalueRef<Const<Self>>) -> bool {
-        let this = (this.as_ptr() as *const std___generator_promise_const_int_ref__Final);
+        let this = this.as_ptr() as *const std___generator_promise_const_int_ref__Final;
         return false;
     }
     pub unsafe fn await_resume(this: LvalueRef<Const<Self>>) {
-        let this = (this.as_ptr() as *const std___generator_promise_const_int_ref__Final);
+        let this = this.as_ptr() as *const std___generator_promise_const_int_ref__Final;
     }
     pub unsafe fn await_suspend_2_struct_std_generator_const_int_ref__promise_type(
         this: LvalueRef<Const<Self>>,
         mut handle: std_coroutine_handle_std_generator_const_int_ref__void__void__promise_type_,
     ) -> std_coroutine_handle_void_ {
         let _noexcept = ::libcc2rs::NoExcept::new();
-        let this = (this.as_ptr() as *const std___generator_promise_const_int_ref__Final);
+        let this = this.as_ptr() as *const std___generator_promise_const_int_ref__Final;
         let promise : *mut std___generator_promise_const_int_ref_ = & mut ( * ((std_coroutine_handle_std_generator_const_int_ref__void__void__promise_type_::promise ( LvalueRef::bind(&raw const handle ) , ) ).as_ptr() as *mut std_generator_const_int_ref__promise_type ) ) . __base ;
         if !(std_coroutine_handle_void_::to_bool(LvalueRef::bind(&raw const (*promise).parent_))) {
             return {
@@ -3799,7 +3790,7 @@ impl std___generator_promise_const_int_ref__Final {
         mut handle: std_coroutine_handle_std_generator_const_int_ref__int__void__promise_type_,
     ) -> std_coroutine_handle_void_ {
         let _noexcept = ::libcc2rs::NoExcept::new();
-        let this = (this.as_ptr() as *const std___generator_promise_const_int_ref__Final);
+        let this = this.as_ptr() as *const std___generator_promise_const_int_ref__Final;
         let promise : *mut std___generator_promise_const_int_ref_ = & mut ( * ((std_coroutine_handle_std_generator_const_int_ref__int__void__promise_type_::promise ( LvalueRef::bind(&raw const handle ) , ) ).as_ptr() as *mut std_generator_const_int_ref__int__promise_type ) ) . __base ;
         if !(std_coroutine_handle_void_::to_bool(LvalueRef::bind(&raw const (*promise).parent_))) {
             return {
@@ -3828,35 +3819,35 @@ pub struct std___generator_promise_const_int_ref_ {
 }
 impl std___generator_promise_const_int_ref_ {
     pub unsafe fn initial_suspend(this: LvalueRef<Const<Self>>) -> std_suspend_always {
-        let this = (this.as_ptr() as *const std___generator_promise_const_int_ref_);
+        let this = this.as_ptr() as *const std___generator_promise_const_int_ref_;
         return <std_suspend_always>::default();
     }
     pub unsafe fn final_suspend(
         this: LvalueRef<Const<Self>>,
     ) -> std___generator_promise_const_int_ref__Final {
-        let this = (this.as_ptr() as *const std___generator_promise_const_int_ref_);
+        let this = this.as_ptr() as *const std___generator_promise_const_int_ref_;
         return <std___generator_promise_const_int_ref__Final>::default();
     }
     pub unsafe fn return_void(this: LvalueRef<Const<Self>>) {
-        let this = (this.as_ptr() as *const std___generator_promise_const_int_ref_);
+        let this = this.as_ptr() as *const std___generator_promise_const_int_ref_;
     }
     pub unsafe fn unhandled_exception(this: LvalueRef<Self>) {
-        let this = (this.as_ptr() as *mut std___generator_promise_const_int_ref_);
+        let this = this.as_ptr() as *mut std___generator_promise_const_int_ref_;
         if !(std_coroutine_handle_void_::to_bool(LvalueRef::bind(&raw const (*this).parent_))) {
             ::libcc2rs::rethrow();
         }
         (*this).exception_ = libcc2rs::current_exception();
     }
     pub unsafe fn start(this: LvalueRef<Self>, mut handle: std_coroutine_handle_void_) {
-        let this = (this.as_ptr() as *mut std___generator_promise_const_int_ref_);
+        let this = this.as_ptr() as *mut std___generator_promise_const_int_ref_;
         (*this).top_ = handle;
     }
     pub unsafe fn resume(this: LvalueRef<Const<Self>>) {
-        let this = (this.as_ptr() as *const std___generator_promise_const_int_ref_);
+        let this = this.as_ptr() as *const std___generator_promise_const_int_ref_;
         std_coroutine_handle_void_::resume(LvalueRef::bind(&raw const (*this).top_));
     }
     pub unsafe fn value(this: LvalueRef<Const<Self>>) -> *const i32 {
-        let this = (this.as_ptr() as *const std___generator_promise_const_int_ref_);
+        let this = this.as_ptr() as *const std___generator_promise_const_int_ref_;
         return (*this).value_;
     }
     pub unsafe fn nest(
@@ -3865,19 +3856,19 @@ impl std___generator_promise_const_int_ref_ {
         mut handle: std_coroutine_handle_void_,
         mut root: *mut std___generator_promise_const_int_ref_,
     ) {
-        let this = (this.as_ptr() as *mut std___generator_promise_const_int_ref_);
+        let this = this.as_ptr() as *mut std___generator_promise_const_int_ref_;
         (*this).parent_ = parent;
         (*this).root_ = root;
         (*root).top_ = handle;
     }
     pub unsafe fn rethrow(this: LvalueRef<Const<Self>>) {
-        let this = (this.as_ptr() as *const std___generator_promise_const_int_ref_);
+        let this = this.as_ptr() as *const std___generator_promise_const_int_ref_;
         if !((*this).exception_).is_null() {
-            libcc2rs::rethrow_exception(((*this).exception_.clone()));
+            libcc2rs::rethrow_exception((*this).exception_.clone());
         }
     }
     pub unsafe fn root(this: LvalueRef<Self>) -> *mut std___generator_promise_const_int_ref_ {
-        let this = (this.as_ptr() as *mut std___generator_promise_const_int_ref_);
+        let this = this.as_ptr() as *mut std___generator_promise_const_int_ref_;
         return if !((*this).root_).is_null() {
             (*this).root_
         } else {
@@ -3885,19 +3876,19 @@ impl std___generator_promise_const_int_ref_ {
         };
     }
     pub unsafe fn set_value(this: LvalueRef<Self>, mut value: *const i32) {
-        let this = (this.as_ptr() as *mut std___generator_promise_const_int_ref_);
+        let this = this.as_ptr() as *mut std___generator_promise_const_int_ref_;
         (*std___generator_promise_const_int_ref_::root(LvalueRef::bind(this))).value_ = value;
     }
     pub unsafe fn constructor_3(
         this: *mut Self,
         _a0: RvalueRef<std___generator_promise_const_int_ref_>,
     ) {
-        let _a0 = (_a0.as_ptr() as *mut std___generator_promise_const_int_ref_);
+        let _a0 = _a0.as_ptr() as *mut std___generator_promise_const_int_ref_;
         (&raw mut (*this).value_).write((*_a0).value_);
         (&raw mut (*this).root_).write((*_a0).root_);
         (&raw mut (*this).top_).write((*_a0).top_);
         (&raw mut (*this).parent_).write((*_a0).parent_);
-        (&raw mut (*this).exception_).write(::std::mem::take((&mut (*_a0).exception_)));
+        (&raw mut (*this).exception_).write(::std::mem::take(&mut (*_a0).exception_));
         let _unwind = ::libcc2rs::UnwindGuard::new({
             let this = this.clone();
             move || {
@@ -3926,7 +3917,7 @@ pub unsafe fn iota_52(__return: *mut std_generator_int__void__void_, mut n: i32)
         std_generator_int__promise_type::constructor_1(__p);
         __p
     };
-    let __frame = ::libcc2rs::coroutine::Handle::create(((__promise) as *mut ::libc::c_void));
+    let __frame = ::libcc2rs::coroutine::Handle::create((__promise) as *mut ::libc::c_void);
     std_generator_int__promise_type::get_return_object(
         LvalueRef::bind(&raw mut (*__promise)),
         __return,
@@ -3974,7 +3965,7 @@ pub unsafe fn iota_52(__return: *mut std_generator_int__void__void_, mut n: i32)
                 let __result = ::libcc2rs::coroutine::catch::<()>(&["..."], async { unsafe { { { let mut i : i32 = 0 ;
 ;
 ;
-'loop_: while ( ( i ) < ( n ) ) { 'for_body: { { temporary!(__tmp_34: std_generator_int__promise_type_Copy = ZeroInitialization::zero_init());{ let __awaiter_4: *mut std_generator_int__promise_type_Copy  = temporary!(__tmp_34 = std_generator_int__promise_type::yield_value_3 ( LvalueRef::bind(&raw mut ( * __promise ) ) , LvalueRef ::bind ( & i ) , ) ) ;if !(std_generator_int__promise_type_Copy::await_ready ( LvalueRef::bind(&raw const ( * __awaiter_4 ) ) , ) ){ let __await_suspend = {  move || unsafe { std_generator_int__promise_type_Copy::await_suspend ( LvalueRef::bind(&raw mut ( * __awaiter_4 ) ) , std_coroutine_handle_std_generator_int__void__void__promise_type_::from_address ( __frame , ) , ) ; ::libcc2rs::coroutine::Resumption::Suspend } }; ::libcc2rs::coroutine::suspend(&__frame, __await_suspend).await; } std_generator_int__promise_type_Copy::await_resume ( LvalueRef::bind(&raw const ( * __awaiter_4 ) ) , ) } } ;
+'loop_: while   ( i ) < ( n )   { 'for_body: { { temporary!(__tmp_34: std_generator_int__promise_type_Copy = ZeroInitialization::zero_init());{ let __awaiter_4: *mut std_generator_int__promise_type_Copy  = temporary!(__tmp_34 = std_generator_int__promise_type::yield_value_3 ( LvalueRef::bind(&raw mut ( * __promise ) ) , LvalueRef ::bind ( & i ) , ) ) ;if !(std_generator_int__promise_type_Copy::await_ready ( LvalueRef::bind(&raw const ( * __awaiter_4 ) ) , ) ){ let __await_suspend = {  move || unsafe { std_generator_int__promise_type_Copy::await_suspend ( LvalueRef::bind(&raw mut ( * __awaiter_4 ) ) , std_coroutine_handle_std_generator_int__void__void__promise_type_::from_address ( __frame , ) , ) ; ::libcc2rs::coroutine::Resumption::Suspend } }; ::libcc2rs::coroutine::suspend(&__frame, __await_suspend).await; } std_generator_int__promise_type_Copy::await_resume ( LvalueRef::bind(&raw const ( * __awaiter_4 ) ) , ) } } ;
 } i .prefix_inc() ;
 } } } std___generator_promise_int_refref_::return_void ( LvalueRef::bind(&raw const ( * __promise ) . __base ) , ) ;
 return ::libcc2rs::Flow::Return ( () ) ;
@@ -4028,7 +4019,7 @@ pub unsafe fn strs_53(
         std_generator_std_basic_string_char___promise_type::constructor_1(__p);
         __p
     };
-    let __frame = ::libcc2rs::coroutine::Handle::create(((__promise) as *mut ::libc::c_void));
+    let __frame = ::libcc2rs::coroutine::Handle::create((__promise) as *mut ::libc::c_void);
     std_generator_std_basic_string_char___promise_type::get_return_object(
         LvalueRef::bind(&raw mut (*__promise)),
         __return,
@@ -4068,14 +4059,14 @@ pub unsafe fn strs_53(
                         std_suspend_always::await_resume(LvalueRef::bind(&raw const (*__awaiter_6)))
                     }
                 };
-                let __result = ::libcc2rs::coroutine::catch::<()>(&["..."], async { unsafe { { let mut s : Vec<libc::c_char> = std::slice::from_raw_parts((c"l" .as_ptr() ), (0..).take_while(|&i| *(c"l" .as_ptr() ).add(i) != 0).count() + 1).to_vec() ;
+                let __result = ::libcc2rs::coroutine::catch::<()>(&["..."], async { unsafe { { let mut s : Vec<libc::c_char> = std::slice::from_raw_parts( c"l" .as_ptr()  , (0..).take_while(|&i| *(c"l" .as_ptr() ).add(i) != 0).count() + 1).to_vec() ;
 ;
 let _dtor_s = DestroyGuard::new(&raw mut s) ;
 ;
 { temporary!(__tmp_39: std_generator_std_basic_string_char___promise_type_Copy = ZeroInitialization::zero_init());{ let __awaiter_7: *mut std_generator_std_basic_string_char___promise_type_Copy  = temporary!(__tmp_39, std_generator_std_basic_string_char___promise_type::yield_value_3 ( LvalueRef::bind(&raw mut ( * __promise ) ) , &raw mut __tmp_39 , LvalueRef ::bind ( & s ) , ) ) ;if !(std_generator_std_basic_string_char___promise_type_Copy::await_ready ( LvalueRef::bind(&raw const ( * __awaiter_7 ) ) , ) ){ let __await_suspend = {  move || unsafe { std_generator_std_basic_string_char___promise_type_Copy::await_suspend ( LvalueRef::bind(&raw mut ( * __awaiter_7 ) ) , std_coroutine_handle_std_generator_std_basic_string_char__std_char_traits_char___std_allocator_char____void__void__promise_type_::from_address ( __frame , ) , ) ; ::libcc2rs::coroutine::Resumption::Suspend } }; ::libcc2rs::coroutine::suspend(&__frame, __await_suspend).await; } std_generator_std_basic_string_char___promise_type_Copy::await_resume ( LvalueRef::bind(&raw const ( * __awaiter_7 ) ) , ) } } ;
-{ temporary!(__tmp_41: Vec<libc::c_char> = ZeroInitialization::zero_init());temporary!(__tmp_40: std_suspend_always = ZeroInitialization::zero_init());{ let __awaiter_8: *mut std_suspend_always  = temporary!(__tmp_40 = ( { temporary!(__tmp_41 = {let mut __tmp2 = ((s ).clone()); __tmp2.pop(); __tmp2.extend_from_slice(::std::slice::from_raw_parts( (c"r" .as_ptr() ), (0..).position(|i| *(c"r" .as_ptr() ).add(i) == 0).unwrap(), )); __tmp2.push(0); __tmp2} ); std_generator_std_basic_string_char___promise_type::yield_value_2 ( LvalueRef::bind(&raw mut ( * __promise ) ) , RvalueRef ::bind ( & mut __tmp_41 ) , ) } ) ) ;if !(std_suspend_always::await_ready ( LvalueRef::bind(&raw const ( * __awaiter_8 ) ) , ) ){ let __await_suspend = {  move || unsafe { { temporary!(__tmp_42: std_coroutine_handle_std_generator_std_basic_string_char__std_char_traits_char___std_allocator_char____void__void__promise_type_ = ZeroInitialization::zero_init());std_suspend_always::await_suspend ( LvalueRef::bind(&raw const ( * __awaiter_8 ) ) , std_coroutine_handle_std_generator_std_basic_string_char__std_char_traits_char___std_allocator_char____void__void__promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(& ( * (temporary!(__tmp_42 = std_coroutine_handle_std_generator_std_basic_string_char__std_char_traits_char___std_allocator_char____void__void__promise_type_::from_address ( __frame , ) ) ) ) ) , ) , ) } ; ::libcc2rs::coroutine::Resumption::Suspend } }; ::libcc2rs::coroutine::suspend(&__frame, __await_suspend).await; } std_suspend_always::await_resume ( LvalueRef::bind(&raw const ( * __awaiter_8 ) ) , ) } } ;
-{ temporary!(__tmp_44: Vec<libc::c_char> = ZeroInitialization::zero_init());temporary!(__tmp_43: std_suspend_always = ZeroInitialization::zero_init());{ let __awaiter_9: *mut std_suspend_always  = temporary!(__tmp_43 = ( { temporary!(__tmp_44 = std::slice::from_raw_parts((c"lit" .as_ptr() ), (0..).take_while(|&i| *(c"lit" .as_ptr() ).add(i) != 0).count() + 1).to_vec() ); std_generator_std_basic_string_char___promise_type::yield_value_2 ( LvalueRef::bind(&raw mut ( * __promise ) ) , RvalueRef ::bind ( & mut __tmp_44 ) , ) } ) ) ;if !(std_suspend_always::await_ready ( LvalueRef::bind(&raw const ( * __awaiter_9 ) ) , ) ){ let __await_suspend = {  move || unsafe { { temporary!(__tmp_45: std_coroutine_handle_std_generator_std_basic_string_char__std_char_traits_char___std_allocator_char____void__void__promise_type_ = ZeroInitialization::zero_init());std_suspend_always::await_suspend ( LvalueRef::bind(&raw const ( * __awaiter_9 ) ) , std_coroutine_handle_std_generator_std_basic_string_char__std_char_traits_char___std_allocator_char____void__void__promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(& ( * (temporary!(__tmp_45 = std_coroutine_handle_std_generator_std_basic_string_char__std_char_traits_char___std_allocator_char____void__void__promise_type_::from_address ( __frame , ) ) ) ) ) , ) , ) } ; ::libcc2rs::coroutine::Resumption::Suspend } }; ::libcc2rs::coroutine::suspend(&__frame, __await_suspend).await; } std_suspend_always::await_resume ( LvalueRef::bind(&raw const ( * __awaiter_9 ) ) , ) } } ;
-libc::puts(((s ).as_ptr() )) ;
+{ temporary!(__tmp_41: Vec<libc::c_char> = ZeroInitialization::zero_init());temporary!(__tmp_40: std_suspend_always = ZeroInitialization::zero_init());{ let __awaiter_8: *mut std_suspend_always  = temporary!(__tmp_40 =   { temporary!(__tmp_41 = {let mut __tmp2 =  (s ).clone() ; __tmp2.pop(); __tmp2.extend_from_slice(::std::slice::from_raw_parts(  c"r" .as_ptr()  , (0..).position(|i| *(c"r" .as_ptr() ).add(i) == 0).unwrap(), )); __tmp2.push(0); __tmp2} ); std_generator_std_basic_string_char___promise_type::yield_value_2 ( LvalueRef::bind(&raw mut ( * __promise ) ) , RvalueRef ::bind ( & mut __tmp_41 ) , ) }   ) ;if !(std_suspend_always::await_ready ( LvalueRef::bind(&raw const ( * __awaiter_8 ) ) , ) ){ let __await_suspend = {  move || unsafe { { temporary!(__tmp_42: std_coroutine_handle_std_generator_std_basic_string_char__std_char_traits_char___std_allocator_char____void__void__promise_type_ = ZeroInitialization::zero_init());std_suspend_always::await_suspend ( LvalueRef::bind(&raw const ( * __awaiter_8 ) ) , std_coroutine_handle_std_generator_std_basic_string_char__std_char_traits_char___std_allocator_char____void__void__promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(& ( * (temporary!(__tmp_42 = std_coroutine_handle_std_generator_std_basic_string_char__std_char_traits_char___std_allocator_char____void__void__promise_type_::from_address ( __frame , ) ) ) ) ) , ) , ) } ; ::libcc2rs::coroutine::Resumption::Suspend } }; ::libcc2rs::coroutine::suspend(&__frame, __await_suspend).await; } std_suspend_always::await_resume ( LvalueRef::bind(&raw const ( * __awaiter_8 ) ) , ) } } ;
+{ temporary!(__tmp_44: Vec<libc::c_char> = ZeroInitialization::zero_init());temporary!(__tmp_43: std_suspend_always = ZeroInitialization::zero_init());{ let __awaiter_9: *mut std_suspend_always  = temporary!(__tmp_43 =   { temporary!(__tmp_44 = std::slice::from_raw_parts( c"lit" .as_ptr()  , (0..).take_while(|&i| *(c"lit" .as_ptr() ).add(i) != 0).count() + 1).to_vec() ); std_generator_std_basic_string_char___promise_type::yield_value_2 ( LvalueRef::bind(&raw mut ( * __promise ) ) , RvalueRef ::bind ( & mut __tmp_44 ) , ) }   ) ;if !(std_suspend_always::await_ready ( LvalueRef::bind(&raw const ( * __awaiter_9 ) ) , ) ){ let __await_suspend = {  move || unsafe { { temporary!(__tmp_45: std_coroutine_handle_std_generator_std_basic_string_char__std_char_traits_char___std_allocator_char____void__void__promise_type_ = ZeroInitialization::zero_init());std_suspend_always::await_suspend ( LvalueRef::bind(&raw const ( * __awaiter_9 ) ) , std_coroutine_handle_std_generator_std_basic_string_char__std_char_traits_char___std_allocator_char____void__void__promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(& ( * (temporary!(__tmp_45 = std_coroutine_handle_std_generator_std_basic_string_char__std_char_traits_char___std_allocator_char____void__void__promise_type_::from_address ( __frame , ) ) ) ) ) , ) , ) } ; ::libcc2rs::coroutine::Resumption::Suspend } }; ::libcc2rs::coroutine::suspend(&__frame, __await_suspend).await; } std_suspend_always::await_resume ( LvalueRef::bind(&raw const ( * __awaiter_9 ) ) , ) } } ;
+libc::puts( (s ).as_ptr()  ) ;
 } std___generator_promise_std_basic_string_char__std_char_traits_char___std_allocator_char___refref_::return_void ( LvalueRef::bind(&raw const ( * __promise ) . __base ) , ) ;
 return ::libcc2rs::Flow::Return ( () ) ;
 ;
@@ -4102,7 +4093,7 @@ pub unsafe fn refs_54(
     __return: *mut std_generator_const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref__void__void_,
     v: LvalueRef<Const<CxxVector<Vec<libc::c_char>>>>,
 ) {
-    let v = (v.as_ptr() as *const CxxVector<Vec<libc::c_char>>);
+    let v = v.as_ptr() as *const CxxVector<Vec<libc::c_char>>;
     let __promise = {
         let __p: *mut std_generator_const_std_basic_string_char__ref__promise_type = Box::leak(
             Box::new(<std_generator_const_std_basic_string_char__ref__promise_type>::zero_init()),
@@ -4110,7 +4101,7 @@ pub unsafe fn refs_54(
         std_generator_const_std_basic_string_char__ref__promise_type::constructor_1(__p);
         __p
     };
-    let __frame = ::libcc2rs::coroutine::Handle::create(((__promise) as *mut ::libc::c_void));
+    let __frame = ::libcc2rs::coroutine::Handle::create((__promise) as *mut ::libc::c_void);
     std_generator_const_std_basic_string_char__ref__promise_type::get_return_object(
         LvalueRef::bind(&raw mut (*__promise)),
         __return,
@@ -4154,10 +4145,10 @@ pub unsafe fn refs_54(
                     }
                 };
                 let __result = ::libcc2rs::coroutine::catch::<()>(&["..."], async { unsafe { { { ;
-let mut __begin1 : RandomAccessIterator<Vec<libc::c_char>> = (( * v ) ).begin() ;
+let mut __begin1 : RandomAccessIterator<Vec<libc::c_char>> = (  * v   ).begin() ;
 ;
 ;
-let mut __end1 : RandomAccessIterator<Vec<libc::c_char>> = (( * v ) ).end() ;
+let mut __end1 : RandomAccessIterator<Vec<libc::c_char>> = (  * v   ).end() ;
 ;
 ;
 'loop_: for _ in Iterator::new( (& mut __begin1 ).bind_lvalue() , (& mut __end1 ).bind_lvalue_const() ) { let s : *const Vec<libc::c_char> = & ( * ((Indirection::indirection((& mut __begin1 ).bind_lvalue_const())).as_ptr() as *const Vec<libc::c_char> ) ) ;
@@ -4188,14 +4179,14 @@ pub unsafe fn muts_55(
     __return: *mut std_generator_int_ref__void__void_,
     v: LvalueRef<CxxVector<i32>>,
 ) {
-    let v = (v.as_ptr() as *mut CxxVector<i32>);
+    let v = v.as_ptr() as *mut CxxVector<i32>;
     let __promise = {
         let __p: *mut std_generator_int_ref__promise_type =
             Box::leak(Box::new(<std_generator_int_ref__promise_type>::zero_init()));
         std_generator_int_ref__promise_type::constructor_1(__p);
         __p
     };
-    let __frame = ::libcc2rs::coroutine::Handle::create(((__promise) as *mut ::libc::c_void));
+    let __frame = ::libcc2rs::coroutine::Handle::create((__promise) as *mut ::libc::c_void);
     std_generator_int_ref__promise_type::get_return_object(
         LvalueRef::bind(&raw mut (*__promise)),
         __return,
@@ -4243,10 +4234,10 @@ pub unsafe fn muts_55(
                     }
                 };
                 let __result = ::libcc2rs::coroutine::catch::<()>(&["..."], async { unsafe { { { ;
-let mut __begin1 : RandomAccessIterator<i32> = (( * v ) ).begin() ;
+let mut __begin1 : RandomAccessIterator<i32> = (  * v   ).begin() ;
 ;
 ;
-let mut __end1 : RandomAccessIterator<i32> = (( * v ) ).end() ;
+let mut __end1 : RandomAccessIterator<i32> = (  * v   ).end() ;
 ;
 ;
 'loop_: for _ in Iterator::new( (& mut __begin1 ).bind_lvalue() , (& mut __end1 ).bind_lvalue_const() ) { let i : *mut i32 = & mut ( * ((Indirection::indirection((& mut __begin1 ).bind_lvalue_const())).as_ptr() as *mut i32 ) ) ;
@@ -4312,7 +4303,7 @@ pub unsafe fn walk_56(__return: *mut std_generator_int__void__void_, mut t: *mut
         std_generator_int__promise_type::constructor_1(__p);
         __p
     };
-    let __frame = ::libcc2rs::coroutine::Handle::create(((__promise) as *mut ::libc::c_void));
+    let __frame = ::libcc2rs::coroutine::Handle::create((__promise) as *mut ::libc::c_void);
     std_generator_int__promise_type::get_return_object(
         LvalueRef::bind(&raw mut (*__promise)),
         __return,
@@ -4359,9 +4350,9 @@ pub unsafe fn walk_56(__return: *mut std_generator_int__void__void_, mut t: *mut
                         ))
                     }
                 };
-                let __result = ::libcc2rs::coroutine::catch::<()>(&["..."], async { unsafe { { if ! ( t ).is_null() { { temporary!(__tmp_64: std_generator_int__void__void_ = ZeroInitialization::zero_init());temporary!(__tmp_63: std_ranges_elements_of_std_generator_int__void__void__refref__std_allocator_std_byte__ = ZeroInitialization::zero_init());temporary!(__tmp_62: std_generator_int__promise_type_Nested_std_generator_int__void__void__ = ZeroInitialization::zero_init());{ let __awaiter_18: *mut std_generator_int__promise_type_Nested_std_generator_int__void__void__  = temporary!(__tmp_62, ( { temporary!(__tmp_63 = std_ranges_elements_of_std_generator_int__void__void__refref__std_allocator_std_byte__ { range : temporary!(__tmp_64, walk_56 ( &raw mut __tmp_64 , ( * t ) . l , ) ) , allocator : CxxAllocator::zero_init() , } ); std_generator_int__promise_type::yield_value_4_int_void_void_class_std_allocator_enum_std_byte_ ( LvalueRef::bind(&raw mut ( * __promise ) ) , &raw mut __tmp_62 , ParameterObject::bind(& mut __tmp_63) , ) } ) ) ;if !(std_generator_int__promise_type_Nested_std_generator_int__void__void__::await_ready ( LvalueRef::bind(&raw const ( * __awaiter_18 ) ) , ) ){ let __await_suspend = {  move || unsafe { ::libcc2rs::coroutine::Resumption::Transfer({ temporary!(__tmp_65: std_coroutine_handle_void_ = ZeroInitialization::zero_init());std_coroutine_handle_void_::address ( LvalueRef::bind(& ( * (temporary!(__tmp_65 = std_generator_int__promise_type_Nested_std_generator_int__void__void__::await_suspend ( LvalueRef::bind(&raw mut ( * __awaiter_18 ) ) , std_coroutine_handle_std_generator_int__void__void__promise_type_::from_address ( __frame , ) , ) ) ) ) ) , ) } ) } }; ::libcc2rs::coroutine::suspend(&__frame, __await_suspend).await; } std_generator_int__promise_type_Nested_std_generator_int__void__void__::await_resume ( LvalueRef::bind(&raw mut ( * __awaiter_18 ) ) , ) } } ;
+                let __result = ::libcc2rs::coroutine::catch::<()>(&["..."], async { unsafe { { if ! ( t ).is_null() { { temporary!(__tmp_64: std_generator_int__void__void_ = ZeroInitialization::zero_init());temporary!(__tmp_63: std_ranges_elements_of_std_generator_int__void__void__refref__std_allocator_std_byte__ = ZeroInitialization::zero_init());temporary!(__tmp_62: std_generator_int__promise_type_Nested_std_generator_int__void__void__ = ZeroInitialization::zero_init());{ let __awaiter_18: *mut std_generator_int__promise_type_Nested_std_generator_int__void__void__  = temporary!(__tmp_62,   { temporary!(__tmp_63 = std_ranges_elements_of_std_generator_int__void__void__refref__std_allocator_std_byte__ { range : temporary!(__tmp_64, walk_56 ( &raw mut __tmp_64 , ( * t ) . l , ) ) , allocator : CxxAllocator::zero_init() , } ); std_generator_int__promise_type::yield_value_4_int_void_void_class_std_allocator_enum_std_byte_ ( LvalueRef::bind(&raw mut ( * __promise ) ) , &raw mut __tmp_62 , ParameterObject::bind(& mut __tmp_63) , ) }   ) ;if !(std_generator_int__promise_type_Nested_std_generator_int__void__void__::await_ready ( LvalueRef::bind(&raw const ( * __awaiter_18 ) ) , ) ){ let __await_suspend = {  move || unsafe { ::libcc2rs::coroutine::Resumption::Transfer({ temporary!(__tmp_65: std_coroutine_handle_void_ = ZeroInitialization::zero_init());std_coroutine_handle_void_::address ( LvalueRef::bind(& ( * (temporary!(__tmp_65 = std_generator_int__promise_type_Nested_std_generator_int__void__void__::await_suspend ( LvalueRef::bind(&raw mut ( * __awaiter_18 ) ) , std_coroutine_handle_std_generator_int__void__void__promise_type_::from_address ( __frame , ) , ) ) ) ) ) , ) } ) } }; ::libcc2rs::coroutine::suspend(&__frame, __await_suspend).await; } std_generator_int__promise_type_Nested_std_generator_int__void__void__::await_resume ( LvalueRef::bind(&raw mut ( * __awaiter_18 ) ) , ) } } ;
 { temporary!(__tmp_66: std_generator_int__promise_type_Copy = ZeroInitialization::zero_init());{ let __awaiter_19: *mut std_generator_int__promise_type_Copy  = temporary!(__tmp_66 = std_generator_int__promise_type::yield_value_3 ( LvalueRef::bind(&raw mut ( * __promise ) ) , LvalueRef ::bind ( & ( * t ) . v ) , ) ) ;if !(std_generator_int__promise_type_Copy::await_ready ( LvalueRef::bind(&raw const ( * __awaiter_19 ) ) , ) ){ let __await_suspend = {  move || unsafe { std_generator_int__promise_type_Copy::await_suspend ( LvalueRef::bind(&raw mut ( * __awaiter_19 ) ) , std_coroutine_handle_std_generator_int__void__void__promise_type_::from_address ( __frame , ) , ) ; ::libcc2rs::coroutine::Resumption::Suspend } }; ::libcc2rs::coroutine::suspend(&__frame, __await_suspend).await; } std_generator_int__promise_type_Copy::await_resume ( LvalueRef::bind(&raw const ( * __awaiter_19 ) ) , ) } } ;
-{ temporary!(__tmp_69: std_generator_int__void__void_ = ZeroInitialization::zero_init());temporary!(__tmp_68: std_ranges_elements_of_std_generator_int__void__void__refref__std_allocator_std_byte__ = ZeroInitialization::zero_init());temporary!(__tmp_67: std_generator_int__promise_type_Nested_std_generator_int__void__void__ = ZeroInitialization::zero_init());{ let __awaiter_20: *mut std_generator_int__promise_type_Nested_std_generator_int__void__void__  = temporary!(__tmp_67, ( { temporary!(__tmp_68 = std_ranges_elements_of_std_generator_int__void__void__refref__std_allocator_std_byte__ { range : temporary!(__tmp_69, walk_56 ( &raw mut __tmp_69 , ( * t ) . r , ) ) , allocator : CxxAllocator::zero_init() , } ); std_generator_int__promise_type::yield_value_4_int_void_void_class_std_allocator_enum_std_byte_ ( LvalueRef::bind(&raw mut ( * __promise ) ) , &raw mut __tmp_67 , ParameterObject::bind(& mut __tmp_68) , ) } ) ) ;if !(std_generator_int__promise_type_Nested_std_generator_int__void__void__::await_ready ( LvalueRef::bind(&raw const ( * __awaiter_20 ) ) , ) ){ let __await_suspend = {  move || unsafe { ::libcc2rs::coroutine::Resumption::Transfer({ temporary!(__tmp_70: std_coroutine_handle_void_ = ZeroInitialization::zero_init());std_coroutine_handle_void_::address ( LvalueRef::bind(& ( * (temporary!(__tmp_70 = std_generator_int__promise_type_Nested_std_generator_int__void__void__::await_suspend ( LvalueRef::bind(&raw mut ( * __awaiter_20 ) ) , std_coroutine_handle_std_generator_int__void__void__promise_type_::from_address ( __frame , ) , ) ) ) ) ) , ) } ) } }; ::libcc2rs::coroutine::suspend(&__frame, __await_suspend).await; } std_generator_int__promise_type_Nested_std_generator_int__void__void__::await_resume ( LvalueRef::bind(&raw mut ( * __awaiter_20 ) ) , ) } } ;
+{ temporary!(__tmp_69: std_generator_int__void__void_ = ZeroInitialization::zero_init());temporary!(__tmp_68: std_ranges_elements_of_std_generator_int__void__void__refref__std_allocator_std_byte__ = ZeroInitialization::zero_init());temporary!(__tmp_67: std_generator_int__promise_type_Nested_std_generator_int__void__void__ = ZeroInitialization::zero_init());{ let __awaiter_20: *mut std_generator_int__promise_type_Nested_std_generator_int__void__void__  = temporary!(__tmp_67,   { temporary!(__tmp_68 = std_ranges_elements_of_std_generator_int__void__void__refref__std_allocator_std_byte__ { range : temporary!(__tmp_69, walk_56 ( &raw mut __tmp_69 , ( * t ) . r , ) ) , allocator : CxxAllocator::zero_init() , } ); std_generator_int__promise_type::yield_value_4_int_void_void_class_std_allocator_enum_std_byte_ ( LvalueRef::bind(&raw mut ( * __promise ) ) , &raw mut __tmp_67 , ParameterObject::bind(& mut __tmp_68) , ) }   ) ;if !(std_generator_int__promise_type_Nested_std_generator_int__void__void__::await_ready ( LvalueRef::bind(&raw const ( * __awaiter_20 ) ) , ) ){ let __await_suspend = {  move || unsafe { ::libcc2rs::coroutine::Resumption::Transfer({ temporary!(__tmp_70: std_coroutine_handle_void_ = ZeroInitialization::zero_init());std_coroutine_handle_void_::address ( LvalueRef::bind(& ( * (temporary!(__tmp_70 = std_generator_int__promise_type_Nested_std_generator_int__void__void__::await_suspend ( LvalueRef::bind(&raw mut ( * __awaiter_20 ) ) , std_coroutine_handle_std_generator_int__void__void__promise_type_::from_address ( __frame , ) , ) ) ) ) ) , ) } ) } }; ::libcc2rs::coroutine::suspend(&__frame, __await_suspend).await; } std_generator_int__promise_type_Nested_std_generator_int__void__void__::await_resume ( LvalueRef::bind(&raw mut ( * __awaiter_20 ) ) , ) } } ;
 } } std___generator_promise_int_refref_::return_void ( LvalueRef::bind(&raw const ( * __promise ) . __base ) , ) ;
 return ::libcc2rs::Flow::Return ( () ) ;
 ;
@@ -4412,7 +4403,7 @@ pub unsafe fn crefs_57(__return: *mut std_generator_const_int_ref__void__void_) 
         std_generator_const_int_ref__promise_type::constructor_1(__p);
         __p
     };
-    let __frame = ::libcc2rs::coroutine::Handle::create(((__promise) as *mut ::libc::c_void));
+    let __frame = ::libcc2rs::coroutine::Handle::create((__promise) as *mut ::libc::c_void);
     std_generator_const_int_ref__promise_type::get_return_object(
         LvalueRef::bind(&raw mut (*__promise)),
         __return,
@@ -4458,7 +4449,7 @@ pub unsafe fn crefs_57(__return: *mut std_generator_const_int_ref__void__void_) 
                         ))
                     }
                 };
-                let __result = ::libcc2rs::coroutine::catch::<()>(&["..."], async { unsafe { { { temporary!(__tmp_76: i32 = ZeroInitialization::zero_init());temporary!(__tmp_75: std_suspend_always = ZeroInitialization::zero_init());{ let __awaiter_23: *mut std_suspend_always  = temporary!(__tmp_75 = ( { temporary!(__tmp_76 = 5 ); std_generator_const_int_ref__promise_type::yield_value_2 ( LvalueRef::bind(&raw mut ( * __promise ) ) , LvalueRef ::bind ( & mut __tmp_76 ) , ) } ) ) ;if !(std_suspend_always::await_ready ( LvalueRef::bind(&raw const ( * __awaiter_23 ) ) , ) ){ let __await_suspend = {  move || unsafe { { temporary!(__tmp_77: std_coroutine_handle_std_generator_const_int_ref__void__void__promise_type_ = ZeroInitialization::zero_init());std_suspend_always::await_suspend ( LvalueRef::bind(&raw const ( * __awaiter_23 ) ) , std_coroutine_handle_std_generator_const_int_ref__void__void__promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(& ( * (temporary!(__tmp_77 = std_coroutine_handle_std_generator_const_int_ref__void__void__promise_type_::from_address ( __frame , ) ) ) ) ) , ) , ) } ; ::libcc2rs::coroutine::Resumption::Suspend } }; ::libcc2rs::coroutine::suspend(&__frame, __await_suspend).await; } std_suspend_always::await_resume ( LvalueRef::bind(&raw const ( * __awaiter_23 ) ) , ) } } ;
+                let __result = ::libcc2rs::coroutine::catch::<()>(&["..."], async { unsafe { { { temporary!(__tmp_76: i32 = ZeroInitialization::zero_init());temporary!(__tmp_75: std_suspend_always = ZeroInitialization::zero_init());{ let __awaiter_23: *mut std_suspend_always  = temporary!(__tmp_75 =   { temporary!(__tmp_76 = 5 ); std_generator_const_int_ref__promise_type::yield_value_2 ( LvalueRef::bind(&raw mut ( * __promise ) ) , LvalueRef ::bind ( & mut __tmp_76 ) , ) }   ) ;if !(std_suspend_always::await_ready ( LvalueRef::bind(&raw const ( * __awaiter_23 ) ) , ) ){ let __await_suspend = {  move || unsafe { { temporary!(__tmp_77: std_coroutine_handle_std_generator_const_int_ref__void__void__promise_type_ = ZeroInitialization::zero_init());std_suspend_always::await_suspend ( LvalueRef::bind(&raw const ( * __awaiter_23 ) ) , std_coroutine_handle_std_generator_const_int_ref__void__void__promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(& ( * (temporary!(__tmp_77 = std_coroutine_handle_std_generator_const_int_ref__void__void__promise_type_::from_address ( __frame , ) ) ) ) ) , ) , ) } ; ::libcc2rs::coroutine::Resumption::Suspend } }; ::libcc2rs::coroutine::suspend(&__frame, __await_suspend).await; } std_suspend_always::await_resume ( LvalueRef::bind(&raw const ( * __awaiter_23 ) ) , ) } } ;
 } std___generator_promise_const_int_ref_::return_void ( LvalueRef::bind(&raw const ( * __promise ) . __base ) , ) ;
 return ::libcc2rs::Flow::Return ( () ) ;
 ;
@@ -4509,7 +4500,7 @@ pub unsafe fn mixed_58(__return: *mut std_generator_const_int_ref__void__void_) 
         std_generator_const_int_ref__promise_type::constructor_1(__p);
         __p
     };
-    let __frame = ::libcc2rs::coroutine::Handle::create(((__promise) as *mut ::libc::c_void));
+    let __frame = ::libcc2rs::coroutine::Handle::create((__promise) as *mut ::libc::c_void);
     std_generator_const_int_ref__promise_type::get_return_object(
         LvalueRef::bind(&raw mut (*__promise)),
         __return,
@@ -4555,11 +4546,11 @@ pub unsafe fn mixed_58(__return: *mut std_generator_const_int_ref__void__void_) 
                         ))
                     }
                 };
-                let __result = ::libcc2rs::coroutine::catch::<()>(&["..."], async { unsafe { { object!(v, (CxxVector<i32> ), |v| Constructor::construct((v), ((& mut (CxxInitializerList::new(((& mut ([ 7 , 8 , ] )  as *const i32 )), 2) )).bind_parameter_object(),)) ); ;
+                let __result = ::libcc2rs::coroutine::catch::<()>(&["..."], async { unsafe { { object!(v,  CxxVector<i32>  , |v| Constructor::construct( v , ((& mut (CxxInitializerList::new(  & mut ([ 7 , 8 , ] )  as *const i32   , 2) )).bind_parameter_object(),)) ); ;
 ;
-{ temporary!(__tmp_83: std_ranges_elements_of_std_vector_int__std_allocator_int___ref__std_allocator_std_byte__ = ZeroInitialization::zero_init());temporary!(__tmp_82: std_generator_const_int_ref__promise_type_Nested_std_generator_const_int_ref__int__void__ = ZeroInitialization::zero_init());{ let __awaiter_26: *mut std_generator_const_int_ref__promise_type_Nested_std_generator_const_int_ref__int__void__  = temporary!(__tmp_82, ( { temporary!(__tmp_83 = std_ranges_elements_of_std_vector_int__std_allocator_int___ref__std_allocator_std_byte__ { range : & mut v , allocator : CxxAllocator::zero_init() , } ); std_generator_const_int_ref__promise_type::yield_value_6_class_std_vector_int__ref_class_std_allocator_enum_std_byte_ ( LvalueRef::bind(&raw mut ( * __promise ) ) , &raw mut __tmp_82 , ParameterObject::bind(& mut __tmp_83) , ) } ) ) ;if !(std_generator_const_int_ref__promise_type_Nested_std_generator_const_int_ref__int__void__::await_ready ( LvalueRef::bind(&raw const ( * __awaiter_26 ) ) , ) ){ let __await_suspend = {  move || unsafe { ::libcc2rs::coroutine::Resumption::Transfer({ temporary!(__tmp_84: std_coroutine_handle_void_ = ZeroInitialization::zero_init());std_coroutine_handle_void_::address ( LvalueRef::bind(& ( * (temporary!(__tmp_84 = std_generator_const_int_ref__promise_type_Nested_std_generator_const_int_ref__int__void__::await_suspend ( LvalueRef::bind(&raw mut ( * __awaiter_26 ) ) , std_coroutine_handle_std_generator_const_int_ref__void__void__promise_type_::from_address ( __frame , ) , ) ) ) ) ) , ) } ) } }; ::libcc2rs::coroutine::suspend(&__frame, __await_suspend).await; } std_generator_const_int_ref__promise_type_Nested_std_generator_const_int_ref__int__void__::await_resume ( LvalueRef::bind(&raw mut ( * __awaiter_26 ) ) , ) } } ;
-{ temporary!(__tmp_87: std_generator_const_int_ref__void__void_ = ZeroInitialization::zero_init());temporary!(__tmp_86: std_ranges_elements_of_std_generator_const_int_ref__void__void__refref__std_allocator_std_byte__ = ZeroInitialization::zero_init());temporary!(__tmp_85: std_generator_const_int_ref__promise_type_Nested_std_generator_const_int_ref__void__void__ = ZeroInitialization::zero_init());{ let __awaiter_27: *mut std_generator_const_int_ref__promise_type_Nested_std_generator_const_int_ref__void__void__  = temporary!(__tmp_85, ( { temporary!(__tmp_86 = std_ranges_elements_of_std_generator_const_int_ref__void__void__refref__std_allocator_std_byte__ { range : temporary!(__tmp_87, crefs_57 ( &raw mut __tmp_87 , ) ) , allocator : CxxAllocator::zero_init() , } ); std_generator_const_int_ref__promise_type::yield_value_4_const_int_ref_void_void_class_std_allocator_enum_std_byte_ ( LvalueRef::bind(&raw mut ( * __promise ) ) , &raw mut __tmp_85 , ParameterObject::bind(& mut __tmp_86) , ) } ) ) ;if !(std_generator_const_int_ref__promise_type_Nested_std_generator_const_int_ref__void__void__::await_ready ( LvalueRef::bind(&raw const ( * __awaiter_27 ) ) , ) ){ let __await_suspend = {  move || unsafe { ::libcc2rs::coroutine::Resumption::Transfer({ temporary!(__tmp_88: std_coroutine_handle_void_ = ZeroInitialization::zero_init());std_coroutine_handle_void_::address ( LvalueRef::bind(& ( * (temporary!(__tmp_88 = std_generator_const_int_ref__promise_type_Nested_std_generator_const_int_ref__void__void__::await_suspend ( LvalueRef::bind(&raw mut ( * __awaiter_27 ) ) , std_coroutine_handle_std_generator_const_int_ref__void__void__promise_type_::from_address ( __frame , ) , ) ) ) ) ) , ) } ) } }; ::libcc2rs::coroutine::suspend(&__frame, __await_suspend).await; } std_generator_const_int_ref__promise_type_Nested_std_generator_const_int_ref__void__void__::await_resume ( LvalueRef::bind(&raw mut ( * __awaiter_27 ) ) , ) } } ;
-{ temporary!(__tmp_90: i32 = ZeroInitialization::zero_init());temporary!(__tmp_89: std_suspend_always = ZeroInitialization::zero_init());{ let __awaiter_28: *mut std_suspend_always  = temporary!(__tmp_89 = ( { temporary!(__tmp_90 = 99 ); std_generator_const_int_ref__promise_type::yield_value_2 ( LvalueRef::bind(&raw mut ( * __promise ) ) , LvalueRef ::bind ( & mut __tmp_90 ) , ) } ) ) ;if !(std_suspend_always::await_ready ( LvalueRef::bind(&raw const ( * __awaiter_28 ) ) , ) ){ let __await_suspend = {  move || unsafe { { temporary!(__tmp_91: std_coroutine_handle_std_generator_const_int_ref__void__void__promise_type_ = ZeroInitialization::zero_init());std_suspend_always::await_suspend ( LvalueRef::bind(&raw const ( * __awaiter_28 ) ) , std_coroutine_handle_std_generator_const_int_ref__void__void__promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(& ( * (temporary!(__tmp_91 = std_coroutine_handle_std_generator_const_int_ref__void__void__promise_type_::from_address ( __frame , ) ) ) ) ) , ) , ) } ; ::libcc2rs::coroutine::Resumption::Suspend } }; ::libcc2rs::coroutine::suspend(&__frame, __await_suspend).await; } std_suspend_always::await_resume ( LvalueRef::bind(&raw const ( * __awaiter_28 ) ) , ) } } ;
+{ temporary!(__tmp_83: std_ranges_elements_of_std_vector_int__std_allocator_int___ref__std_allocator_std_byte__ = ZeroInitialization::zero_init());temporary!(__tmp_82: std_generator_const_int_ref__promise_type_Nested_std_generator_const_int_ref__int__void__ = ZeroInitialization::zero_init());{ let __awaiter_26: *mut std_generator_const_int_ref__promise_type_Nested_std_generator_const_int_ref__int__void__  = temporary!(__tmp_82,   { temporary!(__tmp_83 = std_ranges_elements_of_std_vector_int__std_allocator_int___ref__std_allocator_std_byte__ { range : & mut v , allocator : CxxAllocator::zero_init() , } ); std_generator_const_int_ref__promise_type::yield_value_6_class_std_vector_int__ref_class_std_allocator_enum_std_byte_ ( LvalueRef::bind(&raw mut ( * __promise ) ) , &raw mut __tmp_82 , ParameterObject::bind(& mut __tmp_83) , ) }   ) ;if !(std_generator_const_int_ref__promise_type_Nested_std_generator_const_int_ref__int__void__::await_ready ( LvalueRef::bind(&raw const ( * __awaiter_26 ) ) , ) ){ let __await_suspend = {  move || unsafe { ::libcc2rs::coroutine::Resumption::Transfer({ temporary!(__tmp_84: std_coroutine_handle_void_ = ZeroInitialization::zero_init());std_coroutine_handle_void_::address ( LvalueRef::bind(& ( * (temporary!(__tmp_84 = std_generator_const_int_ref__promise_type_Nested_std_generator_const_int_ref__int__void__::await_suspend ( LvalueRef::bind(&raw mut ( * __awaiter_26 ) ) , std_coroutine_handle_std_generator_const_int_ref__void__void__promise_type_::from_address ( __frame , ) , ) ) ) ) ) , ) } ) } }; ::libcc2rs::coroutine::suspend(&__frame, __await_suspend).await; } std_generator_const_int_ref__promise_type_Nested_std_generator_const_int_ref__int__void__::await_resume ( LvalueRef::bind(&raw mut ( * __awaiter_26 ) ) , ) } } ;
+{ temporary!(__tmp_87: std_generator_const_int_ref__void__void_ = ZeroInitialization::zero_init());temporary!(__tmp_86: std_ranges_elements_of_std_generator_const_int_ref__void__void__refref__std_allocator_std_byte__ = ZeroInitialization::zero_init());temporary!(__tmp_85: std_generator_const_int_ref__promise_type_Nested_std_generator_const_int_ref__void__void__ = ZeroInitialization::zero_init());{ let __awaiter_27: *mut std_generator_const_int_ref__promise_type_Nested_std_generator_const_int_ref__void__void__  = temporary!(__tmp_85,   { temporary!(__tmp_86 = std_ranges_elements_of_std_generator_const_int_ref__void__void__refref__std_allocator_std_byte__ { range : temporary!(__tmp_87, crefs_57 ( &raw mut __tmp_87 , ) ) , allocator : CxxAllocator::zero_init() , } ); std_generator_const_int_ref__promise_type::yield_value_4_const_int_ref_void_void_class_std_allocator_enum_std_byte_ ( LvalueRef::bind(&raw mut ( * __promise ) ) , &raw mut __tmp_85 , ParameterObject::bind(& mut __tmp_86) , ) }   ) ;if !(std_generator_const_int_ref__promise_type_Nested_std_generator_const_int_ref__void__void__::await_ready ( LvalueRef::bind(&raw const ( * __awaiter_27 ) ) , ) ){ let __await_suspend = {  move || unsafe { ::libcc2rs::coroutine::Resumption::Transfer({ temporary!(__tmp_88: std_coroutine_handle_void_ = ZeroInitialization::zero_init());std_coroutine_handle_void_::address ( LvalueRef::bind(& ( * (temporary!(__tmp_88 = std_generator_const_int_ref__promise_type_Nested_std_generator_const_int_ref__void__void__::await_suspend ( LvalueRef::bind(&raw mut ( * __awaiter_27 ) ) , std_coroutine_handle_std_generator_const_int_ref__void__void__promise_type_::from_address ( __frame , ) , ) ) ) ) ) , ) } ) } }; ::libcc2rs::coroutine::suspend(&__frame, __await_suspend).await; } std_generator_const_int_ref__promise_type_Nested_std_generator_const_int_ref__void__void__::await_resume ( LvalueRef::bind(&raw mut ( * __awaiter_27 ) ) , ) } } ;
+{ temporary!(__tmp_90: i32 = ZeroInitialization::zero_init());temporary!(__tmp_89: std_suspend_always = ZeroInitialization::zero_init());{ let __awaiter_28: *mut std_suspend_always  = temporary!(__tmp_89 =   { temporary!(__tmp_90 = 99 ); std_generator_const_int_ref__promise_type::yield_value_2 ( LvalueRef::bind(&raw mut ( * __promise ) ) , LvalueRef ::bind ( & mut __tmp_90 ) , ) }   ) ;if !(std_suspend_always::await_ready ( LvalueRef::bind(&raw const ( * __awaiter_28 ) ) , ) ){ let __await_suspend = {  move || unsafe { { temporary!(__tmp_91: std_coroutine_handle_std_generator_const_int_ref__void__void__promise_type_ = ZeroInitialization::zero_init());std_suspend_always::await_suspend ( LvalueRef::bind(&raw const ( * __awaiter_28 ) ) , std_coroutine_handle_std_generator_const_int_ref__void__void__promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(& ( * (temporary!(__tmp_91 = std_coroutine_handle_std_generator_const_int_ref__void__void__promise_type_::from_address ( __frame , ) ) ) ) ) , ) , ) } ; ::libcc2rs::coroutine::Resumption::Suspend } }; ::libcc2rs::coroutine::suspend(&__frame, __await_suspend).await; } std_suspend_always::await_resume ( LvalueRef::bind(&raw const ( * __awaiter_28 ) ) , ) } } ;
 } std___generator_promise_const_int_ref_::return_void ( LvalueRef::bind(&raw const ( * __promise ) . __base ) , ) ;
 return ::libcc2rs::Flow::Return ( () ) ;
 ;
@@ -4609,7 +4600,7 @@ pub unsafe fn thrower_59(__return: *mut std_generator_int__void__void_) {
         std_generator_int__promise_type::constructor_1(__p);
         __p
     };
-    let __frame = ::libcc2rs::coroutine::Handle::create(((__promise) as *mut ::libc::c_void));
+    let __frame = ::libcc2rs::coroutine::Handle::create((__promise) as *mut ::libc::c_void);
     std_generator_int__promise_type::get_return_object(
         LvalueRef::bind(&raw mut (*__promise)),
         __return,
@@ -4655,9 +4646,9 @@ pub unsafe fn thrower_59(__return: *mut std_generator_int__void__void_) {
                         ))
                     }
                 };
-                let __result = ::libcc2rs::coroutine::catch::<()>(&["..."], async { unsafe { { { temporary!(__tmp_97: i32 = ZeroInitialization::zero_init());temporary!(__tmp_96: std_suspend_always = ZeroInitialization::zero_init());{ let __awaiter_31: *mut std_suspend_always  = temporary!(__tmp_96 = ( { temporary!(__tmp_97 = 1 ); std_generator_int__promise_type::yield_value_2 ( LvalueRef::bind(&raw mut ( * __promise ) ) , RvalueRef ::bind ( & mut __tmp_97 ) , ) } ) ) ;if !(std_suspend_always::await_ready ( LvalueRef::bind(&raw const ( * __awaiter_31 ) ) , ) ){ let __await_suspend = {  move || unsafe { { temporary!(__tmp_98: std_coroutine_handle_std_generator_int__void__void__promise_type_ = ZeroInitialization::zero_init());std_suspend_always::await_suspend ( LvalueRef::bind(&raw const ( * __awaiter_31 ) ) , std_coroutine_handle_std_generator_int__void__void__promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(& ( * (temporary!(__tmp_98 = std_coroutine_handle_std_generator_int__void__void__promise_type_::from_address ( __frame , ) ) ) ) ) , ) , ) } ; ::libcc2rs::coroutine::Resumption::Suspend } }; ::libcc2rs::coroutine::suspend(&__frame, __await_suspend).await; } std_suspend_always::await_resume ( LvalueRef::bind(&raw const ( * __awaiter_31 ) ) , ) } } ;
+                let __result = ::libcc2rs::coroutine::catch::<()>(&["..."], async { unsafe { { { temporary!(__tmp_97: i32 = ZeroInitialization::zero_init());temporary!(__tmp_96: std_suspend_always = ZeroInitialization::zero_init());{ let __awaiter_31: *mut std_suspend_always  = temporary!(__tmp_96 =   { temporary!(__tmp_97 = 1 ); std_generator_int__promise_type::yield_value_2 ( LvalueRef::bind(&raw mut ( * __promise ) ) , RvalueRef ::bind ( & mut __tmp_97 ) , ) }   ) ;if !(std_suspend_always::await_ready ( LvalueRef::bind(&raw const ( * __awaiter_31 ) ) , ) ){ let __await_suspend = {  move || unsafe { { temporary!(__tmp_98: std_coroutine_handle_std_generator_int__void__void__promise_type_ = ZeroInitialization::zero_init());std_suspend_always::await_suspend ( LvalueRef::bind(&raw const ( * __awaiter_31 ) ) , std_coroutine_handle_std_generator_int__void__void__promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(& ( * (temporary!(__tmp_98 = std_coroutine_handle_std_generator_int__void__void__promise_type_::from_address ( __frame , ) ) ) ) ) , ) , ) } ; ::libcc2rs::coroutine::Resumption::Suspend } }; ::libcc2rs::coroutine::suspend(&__frame, __await_suspend).await; } std_suspend_always::await_resume ( LvalueRef::bind(&raw const ( * __awaiter_31 ) ) , ) } } ;
 ::libcc2rs::throw_unsafe({ let __p: *mut std_runtime_error  = Box::leak(Box::new(<std_runtime_error >::zero_init())); std_runtime_error::constructor_2(__p, c"inner" .as_ptr() ) ;
-__p } , "std::runtime_error", [("St13runtime_error", |__p| Box::new(__p)), ("St9exception", |__p| Box::new((base_ptr!(__p, __base) as *mut std_exception ))), ]) ;
+__p } , "std::runtime_error", [("St13runtime_error", |__p| Box::new(__p)), ("St9exception", |__p| Box::new( base_ptr!(__p, __base) as *mut std_exception  )), ]) ;
 } std___generator_promise_int_refref_::return_void ( LvalueRef::bind(&raw const ( * __promise ) . __base ) , ) ;
 return ::libcc2rs::Flow::Return ( () ) ;
 ;
@@ -4707,7 +4698,7 @@ pub unsafe fn outer_60(__return: *mut std_generator_int__void__void_) {
         std_generator_int__promise_type::constructor_1(__p);
         __p
     };
-    let __frame = ::libcc2rs::coroutine::Handle::create(((__promise) as *mut ::libc::c_void));
+    let __frame = ::libcc2rs::coroutine::Handle::create((__promise) as *mut ::libc::c_void);
     std_generator_int__promise_type::get_return_object(
         LvalueRef::bind(&raw mut (*__promise)),
         __return,
@@ -4753,13 +4744,13 @@ pub unsafe fn outer_60(__return: *mut std_generator_int__void__void_) {
                         ))
                     }
                 };
-                let __result = ::libcc2rs::coroutine::catch::<()>(&["..."], async { unsafe { { match ::libcc2rs::coroutine::catch::<()>(&["St9exception", ], async { unsafe { { temporary!(__tmp_105: std_generator_int__void__void_ = ZeroInitialization::zero_init());temporary!(__tmp_104: std_ranges_elements_of_std_generator_int__void__void__refref__std_allocator_std_byte__ = ZeroInitialization::zero_init());temporary!(__tmp_103: std_generator_int__promise_type_Nested_std_generator_int__void__void__ = ZeroInitialization::zero_init());{ let __awaiter_34: *mut std_generator_int__promise_type_Nested_std_generator_int__void__void__  = temporary!(__tmp_103, ( { temporary!(__tmp_104 = std_ranges_elements_of_std_generator_int__void__void__refref__std_allocator_std_byte__ { range : temporary!(__tmp_105, thrower_59 ( &raw mut __tmp_105 , ) ) , allocator : CxxAllocator::zero_init() , } ); std_generator_int__promise_type::yield_value_4_int_void_void_class_std_allocator_enum_std_byte_ ( LvalueRef::bind(&raw mut ( * __promise ) ) , &raw mut __tmp_103 , ParameterObject::bind(& mut __tmp_104) , ) } ) ) ;if !(std_generator_int__promise_type_Nested_std_generator_int__void__void__::await_ready ( LvalueRef::bind(&raw const ( * __awaiter_34 ) ) , ) ){ let __await_suspend = {  move || unsafe { ::libcc2rs::coroutine::Resumption::Transfer({ temporary!(__tmp_106: std_coroutine_handle_void_ = ZeroInitialization::zero_init());std_coroutine_handle_void_::address ( LvalueRef::bind(& ( * (temporary!(__tmp_106 = std_generator_int__promise_type_Nested_std_generator_int__void__void__::await_suspend ( LvalueRef::bind(&raw mut ( * __awaiter_34 ) ) , std_coroutine_handle_std_generator_int__void__void__promise_type_::from_address ( __frame , ) , ) ) ) ) ) , ) } ) } }; ::libcc2rs::coroutine::suspend(&__frame, __await_suspend).await; } std_generator_int__promise_type_Nested_std_generator_int__void__void__::await_resume ( LvalueRef::bind(&raw mut ( * __awaiter_34 ) ) , ) } } ;
+                let __result = ::libcc2rs::coroutine::catch::<()>(&["..."], async { unsafe { { match ::libcc2rs::coroutine::catch::<()>(&["St9exception", ], async { unsafe { { temporary!(__tmp_105: std_generator_int__void__void_ = ZeroInitialization::zero_init());temporary!(__tmp_104: std_ranges_elements_of_std_generator_int__void__void__refref__std_allocator_std_byte__ = ZeroInitialization::zero_init());temporary!(__tmp_103: std_generator_int__promise_type_Nested_std_generator_int__void__void__ = ZeroInitialization::zero_init());{ let __awaiter_34: *mut std_generator_int__promise_type_Nested_std_generator_int__void__void__  = temporary!(__tmp_103,   { temporary!(__tmp_104 = std_ranges_elements_of_std_generator_int__void__void__refref__std_allocator_std_byte__ { range : temporary!(__tmp_105, thrower_59 ( &raw mut __tmp_105 , ) ) , allocator : CxxAllocator::zero_init() , } ); std_generator_int__promise_type::yield_value_4_int_void_void_class_std_allocator_enum_std_byte_ ( LvalueRef::bind(&raw mut ( * __promise ) ) , &raw mut __tmp_103 , ParameterObject::bind(& mut __tmp_104) , ) }   ) ;if !(std_generator_int__promise_type_Nested_std_generator_int__void__void__::await_ready ( LvalueRef::bind(&raw const ( * __awaiter_34 ) ) , ) ){ let __await_suspend = {  move || unsafe { ::libcc2rs::coroutine::Resumption::Transfer({ temporary!(__tmp_106: std_coroutine_handle_void_ = ZeroInitialization::zero_init());std_coroutine_handle_void_::address ( LvalueRef::bind(& ( * (temporary!(__tmp_106 = std_generator_int__promise_type_Nested_std_generator_int__void__void__::await_suspend ( LvalueRef::bind(&raw mut ( * __awaiter_34 ) ) , std_coroutine_handle_std_generator_int__void__void__promise_type_::from_address ( __frame , ) , ) ) ) ) ) , ) } ) } }; ::libcc2rs::coroutine::suspend(&__frame, __await_suspend).await; } std_generator_int__promise_type_Nested_std_generator_int__void__void__::await_resume ( LvalueRef::bind(&raw mut ( * __awaiter_34 ) ) , ) } } ;
 ; ::libcc2rs::Flow::Next } }).await { Ok(::libcc2rs::Flow::Next) => {} Err(__caught) => { if let Some(__thrown) = __caught.get::<*mut std_exception >("St9exception") { let e : *mut std_exception = __thrown ;
-libc:: printf ( c"[%s] " .as_ptr() as *const libc::c_char , ( std_exception::what_virtual ( LvalueRef::bind(&raw const ( * e ) ) , ) ) , ) ;
+libc:: printf ( c"[%s] " .as_ptr() as *const libc::c_char ,   std_exception::what_virtual ( LvalueRef::bind(&raw const ( * e ) ) , )   , ) ;
 } else { unreachable!() } } _ => unreachable!(), } ;
-{ temporary!(__tmp_108: i32 = ZeroInitialization::zero_init());temporary!(__tmp_107: std_suspend_always = ZeroInitialization::zero_init());{ let __awaiter_35: *mut std_suspend_always  = temporary!(__tmp_107 = ( { temporary!(__tmp_108 = 2 ); std_generator_int__promise_type::yield_value_2 ( LvalueRef::bind(&raw mut ( * __promise ) ) , RvalueRef ::bind ( & mut __tmp_108 ) , ) } ) ) ;if !(std_suspend_always::await_ready ( LvalueRef::bind(&raw const ( * __awaiter_35 ) ) , ) ){ let __await_suspend = {  move || unsafe { { temporary!(__tmp_109: std_coroutine_handle_std_generator_int__void__void__promise_type_ = ZeroInitialization::zero_init());std_suspend_always::await_suspend ( LvalueRef::bind(&raw const ( * __awaiter_35 ) ) , std_coroutine_handle_std_generator_int__void__void__promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(& ( * (temporary!(__tmp_109 = std_coroutine_handle_std_generator_int__void__void__promise_type_::from_address ( __frame , ) ) ) ) ) , ) , ) } ; ::libcc2rs::coroutine::Resumption::Suspend } }; ::libcc2rs::coroutine::suspend(&__frame, __await_suspend).await; } std_suspend_always::await_resume ( LvalueRef::bind(&raw const ( * __awaiter_35 ) ) , ) } } ;
+{ temporary!(__tmp_108: i32 = ZeroInitialization::zero_init());temporary!(__tmp_107: std_suspend_always = ZeroInitialization::zero_init());{ let __awaiter_35: *mut std_suspend_always  = temporary!(__tmp_107 =   { temporary!(__tmp_108 = 2 ); std_generator_int__promise_type::yield_value_2 ( LvalueRef::bind(&raw mut ( * __promise ) ) , RvalueRef ::bind ( & mut __tmp_108 ) , ) }   ) ;if !(std_suspend_always::await_ready ( LvalueRef::bind(&raw const ( * __awaiter_35 ) ) , ) ){ let __await_suspend = {  move || unsafe { { temporary!(__tmp_109: std_coroutine_handle_std_generator_int__void__void__promise_type_ = ZeroInitialization::zero_init());std_suspend_always::await_suspend ( LvalueRef::bind(&raw const ( * __awaiter_35 ) ) , std_coroutine_handle_std_generator_int__void__void__promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(& ( * (temporary!(__tmp_109 = std_coroutine_handle_std_generator_int__void__void__promise_type_::from_address ( __frame , ) ) ) ) ) , ) , ) } ; ::libcc2rs::coroutine::Resumption::Suspend } }; ::libcc2rs::coroutine::suspend(&__frame, __await_suspend).await; } std_suspend_always::await_resume ( LvalueRef::bind(&raw const ( * __awaiter_35 ) ) , ) } } ;
 ::libcc2rs::throw_unsafe({ let __p: *mut std_runtime_error  = Box::leak(Box::new(<std_runtime_error >::zero_init())); std_runtime_error::constructor_2(__p, c"outer" .as_ptr() ) ;
-__p } , "std::runtime_error", [("St13runtime_error", |__p| Box::new(__p)), ("St9exception", |__p| Box::new((base_ptr!(__p, __base) as *mut std_exception ))), ]) ;
+__p } , "std::runtime_error", [("St13runtime_error", |__p| Box::new(__p)), ("St9exception", |__p| Box::new( base_ptr!(__p, __base) as *mut std_exception  )), ]) ;
 } std___generator_promise_int_refref_::return_void ( LvalueRef::bind(&raw const ( * __promise ) . __base ) , ) ;
 return ::libcc2rs::Flow::Return ( () ) ;
 ;
@@ -4814,8 +4805,8 @@ pub struct Guard {
 impl Destructible for Guard {
     unsafe fn destroy(this: LvalueRef<Self>) {
         let _noexcept = ::libcc2rs::NoExcept::new();
-        let this = (this.as_ptr() as *mut Guard);
-        libc::puts((c"guard".as_ptr()));
+        let this = this.as_ptr() as *mut Guard;
+        libc::puts(c"guard".as_ptr());
     }
 }
 pub unsafe fn forever_61(__return: *mut std_generator_int__void__void_) {
@@ -4825,7 +4816,7 @@ pub unsafe fn forever_61(__return: *mut std_generator_int__void__void_) {
         std_generator_int__promise_type::constructor_1(__p);
         __p
     };
-    let __frame = ::libcc2rs::coroutine::Handle::create(((__promise) as *mut ::libc::c_void));
+    let __frame = ::libcc2rs::coroutine::Handle::create((__promise) as *mut ::libc::c_void);
     std_generator_int__promise_type::get_return_object(
         LvalueRef::bind(&raw mut (*__promise)),
         __return,
@@ -4933,7 +4924,7 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_117: std_generator_int__void__void_ = ZeroInitialization::zero_init());
         let __range1: *mut std_generator_int__void__void_ =
             temporary!(__tmp_117, iota_52(&raw mut __tmp_117, 4,));
-        object!(__begin1, (std_generator_int__Iterator), |__begin1| {
+        object!(__begin1, std_generator_int__Iterator, |__begin1| {
             std_generator_int__void__void_::begin(LvalueRef::bind(&raw mut (*__range1)), __begin1)
         });
         let mut __end1: std_default_sentinel_t =
@@ -4943,22 +4934,22 @@ unsafe fn main_0() -> i32 {
             operator_eq_17(LvalueRef::bind(_i), __end1)
         }) {
             'for_body: {
-                let mut i: i32 = (*((std_generator_int__Iterator::operator_deref(LvalueRef::bind(
+                let mut i: i32 = *((std_generator_int__Iterator::operator_deref(LvalueRef::bind(
                     &raw const __begin1,
                 )))
-                .as_ptr() as *mut i32));
-                libc::printf(c"%d ".as_ptr() as *const libc::c_char, (i));
+                .as_ptr() as *mut i32);
+                libc::printf(c"%d ".as_ptr() as *const libc::c_char, i);
             }
             std_generator_int__Iterator::operator_inc_5(LvalueRef::bind(&raw mut __begin1));
         }
     }
-    libc::puts((c"".as_ptr()));
+    libc::puts(c"".as_ptr());
     {
         temporary!(__tmp_118: std_generator_std_basic_string_char__std_char_traits_char___std_allocator_char____void__void_ = ZeroInitialization::zero_init());
         let __range1 : *mut std_generator_std_basic_string_char__std_char_traits_char___std_allocator_char____void__void_ = temporary!(__tmp_118, strs_53 ( &raw mut __tmp_118 , ) ) ;
         object!(
             __begin1,
-            (std_generator_std_basic_string_char___Iterator),
+            std_generator_std_basic_string_char___Iterator,
             |__begin1| {
                 std_generator_std_basic_string_char__std_char_traits_char___std_allocator_char____void__void_::begin ( LvalueRef::bind(&raw mut ( * __range1 ) ) , __begin1 , )
             }
@@ -4974,32 +4965,32 @@ unsafe fn main_0() -> i32 {
                         LvalueRef::bind(&raw const __begin1),
                     ))
                     .as_ptr() as *mut Vec<libc::c_char>));
-                libc::printf(c"%s ".as_ptr() as *const libc::c_char, ((*s).as_ptr()));
+                libc::printf(c"%s ".as_ptr() as *const libc::c_char, (*s).as_ptr());
             }
             std_generator_std_basic_string_char___Iterator::operator_inc_5(LvalueRef::bind(
                 &raw mut __begin1,
             ));
         }
     }
-    object!(v, (CxxVector<Vec<libc::c_char>>), |v| {
+    object!(v, CxxVector<Vec<libc::c_char>>, |v| {
         temporary!(__tmp_119: [ Vec<libc::c_char> ; 2] = ZeroInitialization::zero_init());
         Constructor::construct(
-            (v),
+            v,
             ((&mut (CxxInitializerList::new(
-                (temporary!(
+                temporary!(
                     __tmp_119 = [
                         std::slice::from_raw_parts(
-                            (c"a".as_ptr()),
+                            c"a".as_ptr(),
                             (0..).take_while(|&i| *(c"a".as_ptr()).add(i) != 0).count() + 1
                         )
                         .to_vec(),
                         std::slice::from_raw_parts(
-                            (c"bb".as_ptr()),
+                            c"bb".as_ptr(),
                             (0..).take_while(|&i| *(c"bb".as_ptr()).add(i) != 0).count() + 1
                         )
                         .to_vec(),
                     ]
-                ) as *const Vec<libc::c_char>),
+                ) as *const Vec<libc::c_char>,
                 2,
             )))
                 .bind_parameter_object(),),
@@ -5010,7 +5001,7 @@ unsafe fn main_0() -> i32 {
         let __range1 : *mut std_generator_const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref__void__void_ = temporary!(__tmp_120, refs_54 ( &raw mut __tmp_120 , LvalueRef ::bind ( & v ) , ) ) ;
         object!(
             __begin1,
-            (std_generator_const_std_basic_string_char__ref__Iterator),
+            std_generator_const_std_basic_string_char__ref__Iterator,
             |__begin1| {
                 std_generator_const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref__void__void_::begin ( LvalueRef::bind(&raw mut ( * __range1 ) ) , __begin1 , )
             }
@@ -5028,10 +5019,9 @@ unsafe fn main_0() -> i32 {
                     .as_ptr() as *const Vec<libc::c_char>));
                 libc::printf(
                     c"%s %d ".as_ptr() as *const libc::c_char,
-                    ((*s).as_ptr()),
-                    (((s)
-                        == ((&mut (*(v).element((0_usize))) as *mut Vec<libc::c_char>)
-                            .cast_const())) as i32),
+                    (*s).as_ptr(),
+                    ((s) == ((&mut (*(v).element(0_usize)) as *mut Vec<libc::c_char>).cast_const()))
+                        as i32,
                 );
             }
             std_generator_const_std_basic_string_char__ref__Iterator::operator_inc_5(
@@ -5039,11 +5029,11 @@ unsafe fn main_0() -> i32 {
             );
         }
     }
-    libc::puts((c"".as_ptr()));
-    object!(m, (CxxVector<i32>), |m| Constructor::construct(
-        (m),
+    libc::puts(c"".as_ptr());
+    object!(m, CxxVector<i32>, |m| Constructor::construct(
+        m,
         (
-            (&mut (CxxInitializerList::new((&mut ([1, 2, 3,]) as *const i32), 3)))
+            (&mut (CxxInitializerList::new(&mut ([1, 2, 3,]) as *const i32, 3)))
                 .bind_parameter_object(),
         )
     ));
@@ -5053,7 +5043,7 @@ unsafe fn main_0() -> i32 {
             __tmp_121,
             muts_55(&raw mut __tmp_121, LvalueRef::bind(&mut m),)
         );
-        object!(__begin1, (std_generator_int_ref__Iterator), |__begin1| {
+        object!(__begin1, std_generator_int_ref__Iterator, |__begin1| {
             std_generator_int_ref__void__void_::begin(
                 LvalueRef::bind(&raw mut (*__range1)),
                 __begin1,
@@ -5077,8 +5067,8 @@ unsafe fn main_0() -> i32 {
     }
     libc::printf(
         c"%d %d\n".as_ptr() as *const libc::c_char,
-        (*(m).element((0_usize))),
-        (*(m).element((2_usize))),
+        *(m).element(0_usize),
+        *(m).element(2_usize),
     );
     let mut a: Tree_ = Tree_ {
         v: 1,
@@ -5109,9 +5099,9 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_122: std_generator_int__void__void_ = ZeroInitialization::zero_init());
         let __range1: *mut std_generator_int__void__void_ = temporary!(
             __tmp_122,
-            walk_56(&raw mut __tmp_122, (&mut e as *mut Tree_),)
+            walk_56(&raw mut __tmp_122, &mut e as *mut Tree_,)
         );
-        object!(__begin1, (std_generator_int__Iterator), |__begin1| {
+        object!(__begin1, std_generator_int__Iterator, |__begin1| {
             std_generator_int__void__void_::begin(LvalueRef::bind(&raw mut (*__range1)), __begin1)
         });
         let mut __end1: std_default_sentinel_t =
@@ -5121,23 +5111,23 @@ unsafe fn main_0() -> i32 {
             operator_eq_17(LvalueRef::bind(_i), __end1)
         }) {
             'for_body: {
-                let mut i: i32 = (*((std_generator_int__Iterator::operator_deref(LvalueRef::bind(
+                let mut i: i32 = *((std_generator_int__Iterator::operator_deref(LvalueRef::bind(
                     &raw const __begin1,
                 )))
-                .as_ptr() as *mut i32));
-                libc::printf(c"%d ".as_ptr() as *const libc::c_char, (i));
+                .as_ptr() as *mut i32);
+                libc::printf(c"%d ".as_ptr() as *const libc::c_char, i);
             }
             std_generator_int__Iterator::operator_inc_5(LvalueRef::bind(&raw mut __begin1));
         }
     }
-    libc::puts((c"".as_ptr()));
+    libc::puts(c"".as_ptr());
     {
         temporary!(__tmp_123: std_generator_const_int_ref__void__void_ = ZeroInitialization::zero_init());
         let __range1: *mut std_generator_const_int_ref__void__void_ =
             temporary!(__tmp_123, mixed_58(&raw mut __tmp_123,));
         object!(
             __begin1,
-            (std_generator_const_int_ref__Iterator),
+            std_generator_const_int_ref__Iterator,
             |__begin1| std_generator_const_int_ref__void__void_::begin(
                 LvalueRef::bind(&raw mut (*__range1)),
                 __begin1,
@@ -5150,24 +5140,24 @@ unsafe fn main_0() -> i32 {
             operator_eq_49(LvalueRef::bind(_i), __end1)
         }) {
             'for_body: {
-                let mut i: i32 = (*((std_generator_const_int_ref__Iterator::operator_deref(
+                let mut i: i32 = *((std_generator_const_int_ref__Iterator::operator_deref(
                     LvalueRef::bind(&raw const __begin1),
                 ))
-                .as_ptr() as *const i32));
-                libc::printf(c"%d ".as_ptr() as *const libc::c_char, (i));
+                .as_ptr() as *const i32);
+                libc::printf(c"%d ".as_ptr() as *const libc::c_char, i);
             }
             std_generator_const_int_ref__Iterator::operator_inc_5(LvalueRef::bind(
                 &raw mut __begin1,
             ));
         }
     }
-    libc::puts((c"".as_ptr()));
+    libc::puts(c"".as_ptr());
     match ::libcc2rs::catch::<()>(&["St9exception"], || unsafe {
         {
             temporary!(__tmp_124: std_generator_int__void__void_ = ZeroInitialization::zero_init());
             let __range1: *mut std_generator_int__void__void_ =
                 temporary!(__tmp_124, outer_60(&raw mut __tmp_124,));
-            object!(__begin1, (std_generator_int__Iterator), |__begin1| {
+            object!(__begin1, std_generator_int__Iterator, |__begin1| {
                 std_generator_int__void__void_::begin(
                     LvalueRef::bind(&raw mut (*__range1)),
                     __begin1,
@@ -5180,11 +5170,11 @@ unsafe fn main_0() -> i32 {
                 operator_eq_17(LvalueRef::bind(_i), __end1)
             }) {
                 'for_body: {
-                    let mut i: i32 = (*((std_generator_int__Iterator::operator_deref(
+                    let mut i: i32 = *((std_generator_int__Iterator::operator_deref(
                         LvalueRef::bind(&raw const __begin1),
                     ))
-                    .as_ptr() as *mut i32));
-                    libc::printf(c"%d ".as_ptr() as *const libc::c_char, (i));
+                    .as_ptr() as *mut i32);
+                    libc::printf(c"%d ".as_ptr() as *const libc::c_char, i);
                 }
                 std_generator_int__Iterator::operator_inc_5(LvalueRef::bind(&raw mut __begin1));
             }
@@ -5195,7 +5185,9 @@ unsafe fn main_0() -> i32 {
         Err(__caught) => {
             if let Some(__thrown) = __caught.get::<*mut std_exception>("St9exception") {
                 let e: *mut std_exception = __thrown;
-                libc::puts((std_exception::what_virtual(LvalueRef::bind(&raw const (*e)))));
+                libc::puts(std_exception::what_virtual(LvalueRef::bind(
+                    &raw const (*e),
+                )));
             } else {
                 unreachable!()
             }
@@ -5206,7 +5198,7 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_125: std_generator_int__void__void_ = ZeroInitialization::zero_init());
         let __range1: *mut std_generator_int__void__void_ =
             temporary!(__tmp_125, forever_61(&raw mut __tmp_125,));
-        object!(__begin1, (std_generator_int__Iterator), |__begin1| {
+        object!(__begin1, std_generator_int__Iterator, |__begin1| {
             std_generator_int__void__void_::begin(LvalueRef::bind(&raw mut (*__range1)), __begin1)
         });
         let mut __end1: std_default_sentinel_t =
@@ -5216,11 +5208,11 @@ unsafe fn main_0() -> i32 {
             operator_eq_17(LvalueRef::bind(_i), __end1)
         }) {
             'for_body: {
-                let mut i: i32 = (*((std_generator_int__Iterator::operator_deref(LvalueRef::bind(
+                let mut i: i32 = *((std_generator_int__Iterator::operator_deref(LvalueRef::bind(
                     &raw const __begin1,
                 )))
-                .as_ptr() as *mut i32));
-                if ((i) == (3)) {
+                .as_ptr() as *mut i32);
+                if (i) == (3) {
                     break 'loop_;
                 }
             }
@@ -5235,93 +5227,93 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_132: i32 = ZeroInitialization::zero_init());
         temporary!(__tmp_131: std_ranges_views___adaptor__Partial_std_ranges_views__Take__int_ = ZeroInitialization::zero_init());
         temporary!(__tmp_126: std_ranges_take_view_std_ranges_filter_view_std_generator_int__void__void____lambda_at_std_generator_cpp_100_47___ = ZeroInitialization::zero_init());
-        let __range1 : *mut std_ranges_take_view_std_ranges_filter_view_std_generator_int__void__void____lambda_at_std_generator_cpp_100_47___ = temporary!(__tmp_126, ( { temporary!(__tmp_127, ( { temporary!(__tmp_128, forever_61 ( &raw mut __tmp_128 , ) ); temporary!(__tmp_129 = ( { temporary!(__tmp_130 = FnPtr::<fn(i32 ,) -> i32 >::new ( | mut x : i32 , | -> i32 { unsafe { return ( ( x ) % ( 2 ) ) ;
-} } ) ); std_ranges_views___adaptor__RangeAdaptor_std_ranges_views__Filter_ :: operator_call_1_class__lambda_at_std_generator_cpp_100_47_ ( LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut filter_32)) . __base ) , RvalueRef ::bind ( & mut __tmp_130 ) , ) } ) ); operator_bitor_26 ( &raw mut __tmp_127 , RvalueRef ::bind ( & mut __tmp_128 ) , RvalueRef ::bind ( & mut __tmp_129 ) , ) } ) ); temporary!(__tmp_131 = ( { temporary!(__tmp_132 = 3 ); std_ranges_views___adaptor__RangeAdaptor_std_ranges_views__Take_ :: operator_call_1_int ( LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut take_40)) . __base ) , RvalueRef ::bind ( & mut __tmp_132 ) , ) } ) ); operator_bitor_27 ( &raw mut __tmp_126 , RvalueRef ::bind ( & mut __tmp_127 ) , RvalueRef ::bind ( & mut __tmp_131 ) , ) } ) ) ;
-        object!(__begin1, (std_counted_iterator_std_ranges_filter_view_std_generator_int__void__void____lambda_at_std_generator_cpp_100_47____Iterator_ ), |__begin1| std_ranges_take_view_std_ranges_filter_view_std_generator_int__void__void____lambda_at_std_generator_cpp_100_47___::begin_5 ( LvalueRef::bind(&raw mut ( * __range1 ) ) , __begin1 , ) );
+        let __range1 : *mut std_ranges_take_view_std_ranges_filter_view_std_generator_int__void__void____lambda_at_std_generator_cpp_100_47___ = temporary!(__tmp_126,   { temporary!(__tmp_127,   { temporary!(__tmp_128, forever_61 ( &raw mut __tmp_128 , ) ); temporary!(__tmp_129 =   { temporary!(__tmp_130 = FnPtr::<fn(i32 ,) -> i32 >::new ( | mut x : i32 , | -> i32 { unsafe { return   ( x ) % ( 2 )   ;
+} } ) ); std_ranges_views___adaptor__RangeAdaptor_std_ranges_views__Filter_ :: operator_call_1_class__lambda_at_std_generator_cpp_100_47_ ( LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut filter_32)) . __base ) , RvalueRef ::bind ( & mut __tmp_130 ) , ) }   ); operator_bitor_26 ( &raw mut __tmp_127 , RvalueRef ::bind ( & mut __tmp_128 ) , RvalueRef ::bind ( & mut __tmp_129 ) , ) }   ); temporary!(__tmp_131 =   { temporary!(__tmp_132 = 3 ); std_ranges_views___adaptor__RangeAdaptor_std_ranges_views__Take_ :: operator_call_1_int ( LvalueRef::bind(&raw const (*libcc2rs::LazyStatic::get(&raw mut take_40)) . __base ) , RvalueRef ::bind ( & mut __tmp_132 ) , ) }   ); operator_bitor_27 ( &raw mut __tmp_126 , RvalueRef ::bind ( & mut __tmp_127 ) , RvalueRef ::bind ( & mut __tmp_131 ) , ) }   ) ;
+        object!(__begin1,  std_counted_iterator_std_ranges_filter_view_std_generator_int__void__void____lambda_at_std_generator_cpp_100_47____Iterator_  , |__begin1| std_ranges_take_view_std_ranges_filter_view_std_generator_int__void__void____lambda_at_std_generator_cpp_100_47___::begin_5 ( LvalueRef::bind(&raw mut ( * __range1 ) ) , __begin1 , ) );
         let mut __end1 : std_ranges_take_view_std_ranges_filter_view_std_generator_int____lambda_at_std_generator_cpp_100_47_____Sentinel_false_ = std_ranges_take_view_std_ranges_filter_view_std_generator_int__void__void____lambda_at_std_generator_cpp_100_47___::end_7 ( LvalueRef::bind(&raw mut ( * __range1 ) ) , ) ;
         'loop_: while !({
             let _y_: *const std_counted_iterator_std_ranges_filter_view_std_generator_int__void__void____lambda_at_std_generator_cpp_100_47____Iterator_  = & __begin1 ;
             operator_eq_33(LvalueRef::bind(_y_), LvalueRef::bind(&__end1))
         }) {
             'for_body: {
-                let mut i : i32 = ( * ((std_counted_iterator_std_ranges_filter_view_std_generator_int__void__void____lambda_at_std_generator_cpp_100_47____Iterator_ :: operator_deref_8 ( LvalueRef::bind(&raw mut __begin1 ) , ) ).as_ptr() as *mut i32 ) ) ;
-                libc::printf(c"%d ".as_ptr() as *const libc::c_char, (i));
+                let mut i : i32 =   * ((std_counted_iterator_std_ranges_filter_view_std_generator_int__void__void____lambda_at_std_generator_cpp_100_47____Iterator_ :: operator_deref_8 ( LvalueRef::bind(&raw mut __begin1 ) , ) ).as_ptr() as *mut i32 )   ;
+                libc::printf(c"%d ".as_ptr() as *const libc::c_char, i);
             }
             std_counted_iterator_std_ranges_filter_view_std_generator_int__void__void____lambda_at_std_generator_cpp_100_47____Iterator_ :: operator_inc_11 ( LvalueRef::bind(&raw mut __begin1 ) , ) ;
         }
     }
-    object!(g, (std_generator_int__void__void_), |g| iota_52(g, 3,));
-    object!(it, (std_generator_int__Iterator), |it| {
+    object!(g, std_generator_int__void__void_, |g| iota_52(g, 3,));
+    object!(it, std_generator_int__Iterator, |it| {
         std_generator_int__void__void_::begin(LvalueRef::bind(&raw mut g), it)
     });
     std_generator_int__Iterator::operator_inc_5(LvalueRef::bind(&raw mut it));
     libc::printf(
         c"%d\n".as_ptr() as *const libc::c_char,
-        (*((std_generator_int__Iterator::operator_deref(LvalueRef::bind(&raw const it))).as_ptr()
-            as *mut i32)),
+        *((std_generator_int__Iterator::operator_deref(LvalueRef::bind(&raw const it))).as_ptr()
+            as *mut i32),
     );
     std_generator_int__Iterator::operator_post_inc_6(LvalueRef::bind(&raw mut it), 0);
     std_generator_int__Iterator::operator_inc_5(LvalueRef::bind(&raw mut it));
     libc::printf(
         c"%d\n".as_ptr() as *const libc::c_char,
-        (({
+        ({
             let _i: *const std_generator_int__Iterator = &it;
             operator_eq_17(
                 LvalueRef::bind(_i),
                 std_generator_int__void__void_::end(LvalueRef::bind(&raw const g)),
             )
-        }) as i32),
+        }) as i32,
     );
     0
 }
 pub unsafe fn ref_29(object: LvalueRef<FnPtr<fn(i32) -> i32>>) -> *mut FnPtr<fn(i32) -> i32> {
-    let object = (object.as_ptr() as *mut FnPtr<fn(i32) -> i32>);
+    let object = object.as_ptr() as *mut FnPtr<fn(i32) -> i32>;
     return (object).bind_lvalue().as_ptr();
 }
 pub unsafe fn reference_wrapper_operator_Call_3(
     wrapper: LvalueRef<Const<*mut FnPtr<fn(i32) -> i32>>>,
     args: RvalueRef<i32>,
 ) -> i32 {
-    let wrapper = (wrapper.as_ptr() as *const *mut FnPtr<fn(i32) -> i32>);
-    let args = (args.as_ptr() as *mut i32);
-    return __invoke_4(LvalueRef::bind((*wrapper)), RvalueRef::bind(args));
+    let wrapper = wrapper.as_ptr() as *const *mut FnPtr<fn(i32) -> i32>;
+    let args = args.as_ptr() as *mut i32;
+    return __invoke_4(LvalueRef::bind(*wrapper), RvalueRef::bind(args));
 }
 pub unsafe fn exchange_45(
     object: LvalueRef<std_coroutine_handle_std_generator_int__void__void__promise_type_>,
     value: RvalueRef<std_coroutine_handle_std_generator_int__void__void__promise_type_>,
 ) -> std_coroutine_handle_std_generator_int__void__void__promise_type_ {
     let object =
-        (object.as_ptr() as *mut std_coroutine_handle_std_generator_int__void__void__promise_type_);
+        object.as_ptr() as *mut std_coroutine_handle_std_generator_int__void__void__promise_type_;
     let value =
-        (value.as_ptr() as *mut std_coroutine_handle_std_generator_int__void__void__promise_type_);
-    let mut old: std_coroutine_handle_std_generator_int__void__void__promise_type_ = (*object);
-    (*object) = (*value);
+        value.as_ptr() as *mut std_coroutine_handle_std_generator_int__void__void__promise_type_;
+    let mut old: std_coroutine_handle_std_generator_int__void__void__promise_type_ = *object;
+    (*object) = *value;
     return old;
 }
 pub unsafe fn exchange_50(
     object: LvalueRef<std_coroutine_handle_std_generator_const_int_ref__void__void__promise_type_>,
     value: RvalueRef<std_coroutine_handle_std_generator_const_int_ref__void__void__promise_type_>,
 ) -> std_coroutine_handle_std_generator_const_int_ref__void__void__promise_type_ {
-    let object = (object.as_ptr()
-        as *mut std_coroutine_handle_std_generator_const_int_ref__void__void__promise_type_);
-    let value = (value.as_ptr()
-        as *mut std_coroutine_handle_std_generator_const_int_ref__void__void__promise_type_);
+    let object = object.as_ptr()
+        as *mut std_coroutine_handle_std_generator_const_int_ref__void__void__promise_type_;
+    let value = value.as_ptr()
+        as *mut std_coroutine_handle_std_generator_const_int_ref__void__void__promise_type_;
     let mut old: std_coroutine_handle_std_generator_const_int_ref__void__void__promise_type_ =
-        (*object);
-    (*object) = (*value);
+        *object;
+    (*object) = *value;
     return old;
 }
 pub unsafe fn exchange_51(
     object: LvalueRef<std_coroutine_handle_std_generator_const_int_ref__int__void__promise_type_>,
     value: RvalueRef<std_coroutine_handle_std_generator_const_int_ref__int__void__promise_type_>,
 ) -> std_coroutine_handle_std_generator_const_int_ref__int__void__promise_type_ {
-    let object = (object.as_ptr()
-        as *mut std_coroutine_handle_std_generator_const_int_ref__int__void__promise_type_);
-    let value = (value.as_ptr()
-        as *mut std_coroutine_handle_std_generator_const_int_ref__int__void__promise_type_);
+    let object = object.as_ptr()
+        as *mut std_coroutine_handle_std_generator_const_int_ref__int__void__promise_type_;
+    let value = value.as_ptr()
+        as *mut std_coroutine_handle_std_generator_const_int_ref__int__void__promise_type_;
     let mut old: std_coroutine_handle_std_generator_const_int_ref__int__void__promise_type_ =
-        (*object);
-    (*object) = (*value);
+        *object;
+    (*object) = *value;
     return old;
 }
 impl Constructor<(RvalueRef<Self>,)>
@@ -5329,8 +5321,8 @@ impl Constructor<(RvalueRef<Self>,)>
 {
     unsafe fn construct(__return: *mut Self, __args: (RvalueRef<Self>,)) {
         let (args,) = __args;
-        let args = (args.as_ptr() as *mut Self);
-        __return.write((*args));
+        let args = args.as_ptr() as *mut Self;
+        __return.write(*args);
     }
 }
 impl Constructor<(RvalueRef<Self>,)>
@@ -5338,8 +5330,8 @@ impl Constructor<(RvalueRef<Self>,)>
 {
     unsafe fn construct(__return: *mut Self, __args: (RvalueRef<Self>,)) {
         let (args,) = __args;
-        let args = (args.as_ptr() as *mut Self);
-        __return.write((*args));
+        let args = args.as_ptr() as *mut Self;
+        __return.write(*args);
     }
 }
 impl Constructor<(RvalueRef<Self>,)>
@@ -5347,8 +5339,8 @@ impl Constructor<(RvalueRef<Self>,)>
 {
     unsafe fn construct(__return: *mut Self, __args: (RvalueRef<Self>,)) {
         let (args,) = __args;
-        let args = (args.as_ptr() as *mut Self);
-        __return.write((*args));
+        let args = args.as_ptr() as *mut Self;
+        __return.write(*args);
     }
 }
 #[derive(Clone, Copy, Default, VaArg, CppRecord, Destructible, TriviallyDestructible)]

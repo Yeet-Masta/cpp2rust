@@ -11,79 +11,69 @@ pub fn test_memcpy_0() {
     let dst: Value<Box<[i8]>> = Rc::new(RefCell::new(Box::<[_]>::from([0_i8; 6])));
     let mut r: AnyPtr = {
         let mut __tmp_0 = { (dst.decay()).to_any() };
-        (__tmp_0).memcpy(&((src.decay()).to_any()), (6_usize));
-        ((__tmp_0).clone())
+        (__tmp_0).memcpy(&((src.decay()).to_any()), 6_usize);
+        (__tmp_0).clone()
     };
-    assert!(({ (r).clone() } == { (dst.decay()).to_any() }));
-    assert!(
-        ({
-            ((((*dst.borrow())[(0) as usize] as i32) == ('h' as i32))
-                && (((*dst.borrow())[(1) as usize] as i32) == ('e' as i32))
-                && (((*dst.borrow())[(2) as usize] as i32) == ('l' as i32)))
-        })
-    );
-    assert!(
-        ({
-            ((((*dst.borrow())[(3) as usize] as i32) == ('l' as i32))
-                && (((*dst.borrow())[(4) as usize] as i32) == ('o' as i32))
-                && (((*dst.borrow())[(5) as usize] as i32) == ('\0' as i32)))
-        })
-    );
+    assert!({ (r).clone() } == { (dst.decay()).to_any() });
+    assert!({
+        (((*dst.borrow())[(0) as usize] as i32) == ('h' as i32))
+            && (((*dst.borrow())[(1) as usize] as i32) == ('e' as i32))
+            && (((*dst.borrow())[(2) as usize] as i32) == ('l' as i32))
+    });
+    assert!({
+        (((*dst.borrow())[(3) as usize] as i32) == ('l' as i32))
+            && (((*dst.borrow())[(4) as usize] as i32) == ('o' as i32))
+            && (((*dst.borrow())[(5) as usize] as i32) == ('\0' as i32))
+    });
 }
 pub fn test_memset_1() {
     let buf: Value<Box<[i8]>> = Rc::new(RefCell::new((0..4).map(|_| 0_i8).collect::<Box<[i8]>>()));
     let mut r: AnyPtr = {
         let mut __tmp_1 = { (buf.decay()).to_any() };
-        (__tmp_1).memset(('x' as i32) as u8, (4_usize));
-        ((__tmp_1).clone())
+        (__tmp_1).memset(('x' as i32) as u8, 4_usize);
+        (__tmp_1).clone()
     };
-    assert!(({ (r).clone() } == { (buf.decay()).to_any() }));
-    assert!(
-        ({
-            ((((*buf.borrow())[(0) as usize] as i32) == ('x' as i32))
-                && (((*buf.borrow())[(1) as usize] as i32) == ('x' as i32))
-                && (((*buf.borrow())[(2) as usize] as i32) == ('x' as i32))
-                && (((*buf.borrow())[(3) as usize] as i32) == ('x' as i32)))
-        })
-    );
+    assert!({ (r).clone() } == { (buf.decay()).to_any() });
+    assert!({
+        (((*buf.borrow())[(0) as usize] as i32) == ('x' as i32))
+            && (((*buf.borrow())[(1) as usize] as i32) == ('x' as i32))
+            && (((*buf.borrow())[(2) as usize] as i32) == ('x' as i32))
+            && (((*buf.borrow())[(3) as usize] as i32) == ('x' as i32))
+    });
 }
 pub fn test_memcmp_2() {
     let a: Value<Box<[i8]>> = Rc::new(RefCell::new(Box::<[_]>::from([1_i8, 2_i8, 3_i8, 4_i8])));
     let b: Value<Box<[i8]>> = Rc::new(RefCell::new(Box::<[_]>::from([1_i8, 2_i8, 3_i8, 4_i8])));
     let c: Value<Box<[i8]>> = Rc::new(RefCell::new(Box::<[_]>::from([1_i8, 2_i8, 9_i8, 4_i8])));
-    assert!((((a.decay()).to_any()).memcmp(&((b.decay()).to_any()), (4_usize)) == 0));
-    assert!((((a.decay()).to_any()).memcmp(&((c.decay()).to_any()), (4_usize)) < 0));
-    assert!((((c.decay()).to_any()).memcmp(&((a.decay()).to_any()), (4_usize)) > 0));
+    assert!(((a.decay()).to_any()).memcmp(&((b.decay()).to_any()), 4_usize) == 0);
+    assert!(((a.decay()).to_any()).memcmp(&((c.decay()).to_any()), 4_usize) < 0);
+    assert!(((c.decay()).to_any()).memcmp(&((a.decay()).to_any()), 4_usize) > 0);
 }
 pub fn test_memmove_3() {
     let buf: Value<Box<[i8]>> = Rc::new(RefCell::new(Box::<[_]>::from([
-        (('a' as i32) as i8),
-        (('b' as i32) as i8),
-        (('c' as i32) as i8),
-        (('d' as i32) as i8),
-        (('e' as i32) as i8),
-        (('\0' as i32) as i8),
+        ('a' as i32) as i8,
+        ('b' as i32) as i8,
+        ('c' as i32) as i8,
+        ('d' as i32) as i8,
+        ('e' as i32) as i8,
+        ('\0' as i32) as i8,
     ])));
     let mut r: AnyPtr = {
         let mut __tmp_2 = { (buf.decay().offset((1) as isize)).to_any() };
-        (__tmp_2).memcpy(&((buf.decay()).to_any()), (4_usize));
-        ((__tmp_2).clone())
+        (__tmp_2).memcpy(&((buf.decay()).to_any()), 4_usize);
+        (__tmp_2).clone()
     };
-    assert!(({ (r).clone() } == { (buf.decay().offset((1) as isize)).to_any() }));
-    assert!(
-        ({
-            ((((*buf.borrow())[(0) as usize] as i32) == ('a' as i32))
-                && (((*buf.borrow())[(1) as usize] as i32) == ('a' as i32))
-                && (((*buf.borrow())[(2) as usize] as i32) == ('b' as i32)))
-        })
-    );
-    assert!(
-        ({
-            ((((*buf.borrow())[(3) as usize] as i32) == ('c' as i32))
-                && (((*buf.borrow())[(4) as usize] as i32) == ('d' as i32))
-                && (((*buf.borrow())[(5) as usize] as i32) == ('\0' as i32)))
-        })
-    );
+    assert!({ (r).clone() } == { (buf.decay().offset((1) as isize)).to_any() });
+    assert!({
+        (((*buf.borrow())[(0) as usize] as i32) == ('a' as i32))
+            && (((*buf.borrow())[(1) as usize] as i32) == ('a' as i32))
+            && (((*buf.borrow())[(2) as usize] as i32) == ('b' as i32))
+    });
+    assert!({
+        (((*buf.borrow())[(3) as usize] as i32) == ('c' as i32))
+            && (((*buf.borrow())[(4) as usize] as i32) == ('d' as i32))
+            && (((*buf.borrow())[(5) as usize] as i32) == ('\0' as i32))
+    });
 }
 pub fn test_strchr_4() {
     let mut s: Ptr<i8> = Ptr::<i8>::from_string_literal(b"hello world");
@@ -101,10 +91,10 @@ pub fn test_strchr_4() {
             }
         }
     };
-    assert!((!((r).is_null())));
-    assert!((((r.read()) as i32) == ('w' as i32)));
+    assert!(!((r).is_null()));
+    assert!(((r.read()) as i32) == ('w' as i32));
     assert!(
-        (({
+        ({
             let mut __tmp_4 = { s.reinterpret_cast::<i8>() };
             let __t = ('z' as i32) as i8;
             match (__tmp_4).to_c_string_iterator().position(|__c| __c == __t) {
@@ -118,35 +108,35 @@ pub fn test_strchr_4() {
                 }
             }
         })
-        .is_null())
+        .is_null()
     );
 }
 pub fn test_strlen_5() {
     assert!(
-        ((Ptr::<i8>::from_string_literal(b""))
+        (Ptr::<i8>::from_string_literal(b""))
             .to_c_string_iterator()
             .count()
-            == 0_usize)
+            == 0_usize
     );
     assert!(
-        ((Ptr::<i8>::from_string_literal(b"hello"))
+        (Ptr::<i8>::from_string_literal(b"hello"))
             .to_c_string_iterator()
             .count()
-            == 5_usize)
+            == 5_usize
     );
     assert!(
-        ((Ptr::<i8>::from_string_literal(b"hello world"))
+        (Ptr::<i8>::from_string_literal(b"hello world"))
             .to_c_string_iterator()
             .count()
-            == 11_usize)
+            == 11_usize
     );
     let buf: Value<Box<[i8]>> = Rc::new(RefCell::new(i8::array_from_literal(b"one\0two\0")));
     let mut first: Ptr<i8> = buf.decay();
-    let mut second: Ptr<i8> = (buf
+    let mut second: Ptr<i8> = buf
         .decay()
-        .offset(((first).to_c_string_iterator().count()).wrapping_add(1_usize)));
+        .offset(((first).to_c_string_iterator().count()).wrapping_add(1_usize));
     assert!(
-        ({
+        {
             let mut __it1 = (second).to_c_string_iterator();
             let mut __it2 = (Ptr::<i8>::from_string_literal(b"two")).to_c_string_iterator();
             loop {
@@ -159,17 +149,17 @@ pub fn test_strlen_5() {
                     break 0;
                 }
             }
-        } == 0)
+        } == 0
     );
     let big : Value<Box<[ i8 ]> > = Rc::new(RefCell::new(i8::array_from_literal(b"hi\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0") )) ;
-    assert!(((big.decay()).to_c_string_iterator().count() == 2_usize));
-    (*big.borrow_mut())[(2) as usize] = (('x' as i32) as i8);
-    (*big.borrow_mut())[(3) as usize] = (('\0' as i32) as i8);
-    assert!(((big.decay()).to_c_string_iterator().count() == 3_usize));
+    assert!((big.decay()).to_c_string_iterator().count() == 2_usize);
+    (*big.borrow_mut())[(2) as usize] = ('x' as i32) as i8;
+    (*big.borrow_mut())[(3) as usize] = ('\0' as i32) as i8;
+    assert!((big.decay()).to_c_string_iterator().count() == 3_usize);
 }
 pub fn test_strcmp_6() {
     assert!(
-        ({
+        {
             let mut __it1 = (Ptr::<i8>::from_string_literal(b"abc")).to_c_string_iterator();
             let mut __it2 = (Ptr::<i8>::from_string_literal(b"abc")).to_c_string_iterator();
             loop {
@@ -182,10 +172,10 @@ pub fn test_strcmp_6() {
                     break 0;
                 }
             }
-        } == 0)
+        } == 0
     );
     assert!(
-        ({
+        {
             let mut __it1 = (Ptr::<i8>::from_string_literal(b"abc")).to_c_string_iterator();
             let mut __it2 = (Ptr::<i8>::from_string_literal(b"abd")).to_c_string_iterator();
             loop {
@@ -198,10 +188,10 @@ pub fn test_strcmp_6() {
                     break 0;
                 }
             }
-        } < 0)
+        } < 0
     );
     assert!(
-        ({
+        {
             let mut __it1 = (Ptr::<i8>::from_string_literal(b"abd")).to_c_string_iterator();
             let mut __it2 = (Ptr::<i8>::from_string_literal(b"abc")).to_c_string_iterator();
             loop {
@@ -214,18 +204,18 @@ pub fn test_strcmp_6() {
                     break 0;
                 }
             }
-        } > 0)
+        } > 0
     );
     let mut p: Ptr<i8> = Ptr::<i8>::from_string_literal(b"abc");
     let mut q: Ptr<i8> = Ptr::<i8>::from_string_literal(b"abd");
     let buf: Value<Box<[i8]>> = Rc::new(RefCell::new(Box::<[_]>::from([
-        (('a' as i32) as i8),
-        (('b' as i32) as i8),
-        (('c' as i32) as i8),
-        (('\0' as i32) as i8),
+        ('a' as i32) as i8,
+        ('b' as i32) as i8,
+        ('c' as i32) as i8,
+        ('\0' as i32) as i8,
     ])));
     assert!(
-        ({
+        {
             let mut __it1 = (p).to_c_string_iterator();
             let mut __it2 = (p).to_c_string_iterator();
             loop {
@@ -238,10 +228,10 @@ pub fn test_strcmp_6() {
                     break 0;
                 }
             }
-        } == 0)
+        } == 0
     );
     assert!(
-        ({
+        {
             let mut __it1 = (p).to_c_string_iterator();
             let mut __it2 = (q).to_c_string_iterator();
             loop {
@@ -254,10 +244,10 @@ pub fn test_strcmp_6() {
                     break 0;
                 }
             }
-        } < 0)
+        } < 0
     );
     assert!(
-        ({
+        {
             let mut __it1 = (buf.decay()).to_c_string_iterator();
             let mut __it2 = (p).to_c_string_iterator();
             loop {
@@ -270,18 +260,18 @@ pub fn test_strcmp_6() {
                     break 0;
                 }
             }
-        } == 0)
+        } == 0
     );
 }
 pub fn test_strncmp_7() {
     assert!(
-        ({
+        {
             let mut __it1 = (Ptr::<i8>::from_string_literal(b"abcdef"))
                 .to_c_string_iterator()
-                .take((3_usize));
+                .take(3_usize);
             let mut __it2 = (Ptr::<i8>::from_string_literal(b"abcxyz"))
                 .to_c_string_iterator()
-                .take((3_usize));
+                .take(3_usize);
             loop {
                 let __c1 = __it1.next();
                 let __c2 = __it2.next();
@@ -292,16 +282,16 @@ pub fn test_strncmp_7() {
                     break 0;
                 }
             }
-        } == 0)
+        } == 0
     );
     assert!(
-        ({
+        {
             let mut __it1 = (Ptr::<i8>::from_string_literal(b"abcdef"))
                 .to_c_string_iterator()
-                .take((4_usize));
+                .take(4_usize);
             let mut __it2 = (Ptr::<i8>::from_string_literal(b"abcxyz"))
                 .to_c_string_iterator()
-                .take((4_usize));
+                .take(4_usize);
             loop {
                 let __c1 = __it1.next();
                 let __c2 = __it2.next();
@@ -312,16 +302,16 @@ pub fn test_strncmp_7() {
                     break 0;
                 }
             }
-        } < 0)
+        } < 0
     );
     assert!(
-        ({
+        {
             let mut __it1 = (Ptr::<i8>::from_string_literal(b"abcxyz"))
                 .to_c_string_iterator()
-                .take((4_usize));
+                .take(4_usize);
             let mut __it2 = (Ptr::<i8>::from_string_literal(b"abcdef"))
                 .to_c_string_iterator()
-                .take((4_usize));
+                .take(4_usize);
             loop {
                 let __c1 = __it1.next();
                 let __c2 = __it2.next();
@@ -332,24 +322,24 @@ pub fn test_strncmp_7() {
                     break 0;
                 }
             }
-        } > 0)
+        } > 0
     );
     let mut p: Ptr<i8> = Ptr::<i8>::from_string_literal(b"abcdef");
     let mut q: Ptr<i8> = Ptr::<i8>::from_string_literal(b"abcxyz");
     let buf: Value<Box<[i8]>> = Rc::new(RefCell::new(Box::<[_]>::from([
-        (('a' as i32) as i8),
-        (('b' as i32) as i8),
-        (('c' as i32) as i8),
-        (('d' as i32) as i8),
-        (('e' as i32) as i8),
-        (('f' as i32) as i8),
-        (('\0' as i32) as i8),
+        ('a' as i32) as i8,
+        ('b' as i32) as i8,
+        ('c' as i32) as i8,
+        ('d' as i32) as i8,
+        ('e' as i32) as i8,
+        ('f' as i32) as i8,
+        ('\0' as i32) as i8,
     ])));
     let mut n: usize = 3_usize;
     assert!(
-        ({
-            let mut __it1 = (p).to_c_string_iterator().take((n));
-            let mut __it2 = (q).to_c_string_iterator().take((n));
+        {
+            let mut __it1 = (p).to_c_string_iterator().take(n);
+            let mut __it2 = (q).to_c_string_iterator().take(n);
             loop {
                 let __c1 = __it1.next();
                 let __c2 = __it2.next();
@@ -360,13 +350,13 @@ pub fn test_strncmp_7() {
                     break 0;
                 }
             }
-        } == 0)
+        } == 0
     );
     assert!(
-        ({
+        {
             let mut __tmp_5 = { (n).wrapping_add(1_usize) };
-            let mut __it1 = (p).to_c_string_iterator().take((__tmp_5));
-            let mut __it2 = (q).to_c_string_iterator().take((__tmp_5));
+            let mut __it1 = (p).to_c_string_iterator().take(__tmp_5);
+            let mut __it2 = (q).to_c_string_iterator().take(__tmp_5);
             loop {
                 let __c1 = __it1.next();
                 let __c2 = __it2.next();
@@ -377,12 +367,12 @@ pub fn test_strncmp_7() {
                     break 0;
                 }
             }
-        } < 0)
+        } < 0
     );
     assert!(
-        ({
-            let mut __it1 = (buf.decay()).to_c_string_iterator().take((6_usize));
-            let mut __it2 = (p).to_c_string_iterator().take((6_usize));
+        {
+            let mut __it1 = (buf.decay()).to_c_string_iterator().take(6_usize);
+            let mut __it2 = (p).to_c_string_iterator().take(6_usize);
             loop {
                 let __c1 = __it1.next();
                 let __c2 = __it2.next();
@@ -393,7 +383,7 @@ pub fn test_strncmp_7() {
                     break 0;
                 }
             }
-        } == 0)
+        } == 0
     );
 }
 pub fn test_memchr_8() {
@@ -413,9 +403,9 @@ pub fn test_memchr_8() {
             __i += 1;
         }
     };
-    assert!(({ (r).clone() } == { (data.decay().offset(2)).to_any() }));
+    assert!({ (r).clone() } == { (data.decay().offset(2)).to_any() });
     assert!(
-        (({
+        ({
             let mut __p = ((data.decay()).to_any()).reinterpret_cast::<u8>();
             let mut __i: usize = 0;
             loop {
@@ -429,12 +419,12 @@ pub fn test_memchr_8() {
                 __i += 1;
             }
         })
-        .is_null())
+        .is_null()
     );
     let mut p: AnyPtr = (data.decay()).to_any();
     let mut n: usize = 4_usize;
     assert!(
-        ({
+        {
             {
                 let mut __p = (p).reinterpret_cast::<u8>();
                 let mut __i: usize = 0;
@@ -449,7 +439,7 @@ pub fn test_memchr_8() {
                     __i += 1;
                 }
             }
-        } == { (p).clone() })
+        } == { (p).clone() }
     );
 }
 pub fn test_strrchr_9() {
@@ -473,11 +463,11 @@ pub fn test_strrchr_9() {
             }
         }
     };
-    assert!((!((r).is_null())));
-    assert!((((r.read()) as i32) == ('l' as i32)));
-    assert!(({ (r).clone() } == { s.offset((9) as isize) }));
+    assert!(!((r).is_null()));
+    assert!(((r.read()) as i32) == ('l' as i32));
+    assert!({ (r).clone() } == { s.offset((9) as isize) });
     assert!(
-        (({
+        ({
             let mut __tmp_7 = { s.reinterpret_cast::<i8>() };
             let __t = ('z' as i32) as i8;
             match (__tmp_7)
@@ -496,16 +486,16 @@ pub fn test_strrchr_9() {
                 }
             }
         })
-        .is_null())
+        .is_null()
     );
     let buf: Value<Box<[i8]>> = Rc::new(RefCell::new(Box::<[_]>::from([
-        (('a' as i32) as i8),
-        (('b' as i32) as i8),
-        (('a' as i32) as i8),
-        (('\0' as i32) as i8),
+        ('a' as i32) as i8,
+        ('b' as i32) as i8,
+        ('a' as i32) as i8,
+        ('\0' as i32) as i8,
     ])));
     assert!(
-        ({
+        {
             let mut __tmp_8 = { buf.decay() };
             let __t = ('a' as i32) as i8;
             match (__tmp_8)
@@ -523,87 +513,87 @@ pub fn test_strrchr_9() {
                     }
                 }
             }
-        } == (buf.decay().offset(2)))
+        } == (buf.decay().offset(2))
     );
 }
 pub fn test_strcspn_10() {
     assert!(
-        ((Ptr::<i8>::from_string_literal(b"hello"))
+        (Ptr::<i8>::from_string_literal(b"hello"))
             .to_c_string_iterator()
             .take_while(|__c| !(Ptr::<i8>::from_string_literal(b"el"))
                 .to_c_string_iterator()
                 .any(|__r| __r == *__c))
             .count()
-            == 1_usize)
+            == 1_usize
     );
     assert!(
-        ((Ptr::<i8>::from_string_literal(b"abc"))
+        (Ptr::<i8>::from_string_literal(b"abc"))
             .to_c_string_iterator()
             .take_while(|__c| !(Ptr::<i8>::from_string_literal(b"xyz"))
                 .to_c_string_iterator()
                 .any(|__r| __r == *__c))
             .count()
-            == 3_usize)
+            == 3_usize
     );
     assert!(
-        ((Ptr::<i8>::from_string_literal(b""))
+        (Ptr::<i8>::from_string_literal(b""))
             .to_c_string_iterator()
             .take_while(|__c| !(Ptr::<i8>::from_string_literal(b"abc"))
                 .to_c_string_iterator()
                 .any(|__r| __r == *__c))
             .count()
-            == 0_usize)
+            == 0_usize
     );
     let mut s: Ptr<i8> = Ptr::<i8>::from_string_literal(b"hello");
     let mut rej: Ptr<i8> = Ptr::<i8>::from_string_literal(b"el");
     assert!(
-        ((s).to_c_string_iterator()
+        (s).to_c_string_iterator()
             .take_while(|__c| !(rej).to_c_string_iterator().any(|__r| __r == *__c))
             .count()
-            == 1_usize)
+            == 1_usize
     );
 }
 pub fn test_strspn_11() {
     assert!(
-        ((Ptr::<i8>::from_string_literal(b"hello"))
+        (Ptr::<i8>::from_string_literal(b"hello"))
             .to_c_string_iterator()
             .take_while(|__c| (Ptr::<i8>::from_string_literal(b"hel"))
                 .to_c_string_iterator()
                 .any(|__r| __r == *__c))
             .count()
-            == 4_usize)
+            == 4_usize
     );
     assert!(
-        ((Ptr::<i8>::from_string_literal(b"abc"))
+        (Ptr::<i8>::from_string_literal(b"abc"))
             .to_c_string_iterator()
             .take_while(|__c| (Ptr::<i8>::from_string_literal(b"xyz"))
                 .to_c_string_iterator()
                 .any(|__r| __r == *__c))
             .count()
-            == 0_usize)
+            == 0_usize
     );
     assert!(
-        ((Ptr::<i8>::from_string_literal(b"aaa"))
+        (Ptr::<i8>::from_string_literal(b"aaa"))
             .to_c_string_iterator()
             .take_while(|__c| (Ptr::<i8>::from_string_literal(b"a"))
                 .to_c_string_iterator()
                 .any(|__r| __r == *__c))
             .count()
-            == 3_usize)
+            == 3_usize
     );
     let mut s: Ptr<i8> = Ptr::<i8>::from_string_literal(b"hello");
     let mut acc: Ptr<i8> = Ptr::<i8>::from_string_literal(b"hel");
     assert!(
-        ((s).to_c_string_iterator()
+        (s).to_c_string_iterator()
             .take_while(|__c| (acc).to_c_string_iterator().any(|__r| __r == *__c))
             .count()
-            == 4_usize)
+            == 4_usize
     );
 }
 pub fn test_strstr_12() {
     let mut h: Ptr<i8> = Ptr::<i8>::from_string_literal(b"hello world");
     let mut r: Ptr<i8> = {
-        let mut __p = (h.reinterpret_cast::<i8>());
+        let mut __p = h.reinterpret_cast::<i8>();
         loop {
             let mut __h = __p.to_c_string_iterator();
             if (Ptr::<i8>::from_string_literal(b"world"))
@@ -618,11 +608,11 @@ pub fn test_strstr_12() {
             __p += 1;
         }
     };
-    assert!((!((r).is_null())));
-    assert!(({ (r).clone() } == { h.offset((6) as isize) }));
+    assert!(!((r).is_null()));
+    assert!({ (r).clone() } == { h.offset((6) as isize) });
     assert!(
-        (({
-            let mut __p = (h.reinterpret_cast::<i8>());
+        ({
+            let mut __p = h.reinterpret_cast::<i8>();
             loop {
                 let mut __h = __p.to_c_string_iterator();
                 if (Ptr::<i8>::from_string_literal(b"xyz"))
@@ -637,19 +627,19 @@ pub fn test_strstr_12() {
                 __p += 1;
             }
         })
-        .is_null())
+        .is_null()
     );
     let buf: Value<Box<[i8]>> = Rc::new(RefCell::new(Box::<[_]>::from([
-        (('h' as i32) as i8),
-        (('e' as i32) as i8),
-        (('l' as i32) as i8),
-        (('l' as i32) as i8),
-        (('o' as i32) as i8),
-        (('\0' as i32) as i8),
+        ('h' as i32) as i8,
+        ('e' as i32) as i8,
+        ('l' as i32) as i8,
+        ('l' as i32) as i8,
+        ('o' as i32) as i8,
+        ('\0' as i32) as i8,
     ])));
     assert!(
-        ({
-            let mut __p = (buf.decay());
+        {
+            let mut __p = buf.decay();
             loop {
                 let mut __h = __p.to_c_string_iterator();
                 if (Ptr::<i8>::from_string_literal(b"ll"))
@@ -663,7 +653,7 @@ pub fn test_strstr_12() {
                 }
                 __p += 1;
             }
-        } == (buf.decay().offset(2)))
+        } == (buf.decay().offset(2))
     );
 }
 pub fn test_strpbrk_13() {
@@ -679,10 +669,10 @@ pub fn test_strpbrk_13() {
             None => Ptr::null(),
         }
     };
-    assert!((!((r).is_null())));
-    assert!(({ (r).clone() } == { s.offset((4) as isize) }));
+    assert!(!((r).is_null()));
+    assert!({ (r).clone() } == { s.offset((4) as isize) });
     assert!(
-        (({
+        ({
             let mut __tmp_10 = { s.reinterpret_cast::<i8>() };
             match (__tmp_10).to_c_string_iterator().position(|__c| {
                 (Ptr::<i8>::from_string_literal(b"xyz"))
@@ -693,16 +683,16 @@ pub fn test_strpbrk_13() {
                 None => Ptr::null(),
             }
         })
-        .is_null())
+        .is_null()
     );
     let buf: Value<Box<[i8]>> = Rc::new(RefCell::new(Box::<[_]>::from([
-        (('a' as i32) as i8),
-        (('b' as i32) as i8),
-        (('c' as i32) as i8),
-        (('\0' as i32) as i8),
+        ('a' as i32) as i8,
+        ('b' as i32) as i8,
+        ('c' as i32) as i8,
+        ('\0' as i32) as i8,
     ])));
     assert!(
-        ({
+        {
             let mut __tmp_11 = { buf.decay() };
             match (__tmp_11).to_c_string_iterator().position(|__c| {
                 (Ptr::<i8>::from_string_literal(b"b"))
@@ -712,12 +702,12 @@ pub fn test_strpbrk_13() {
                 Some(__i) => (__tmp_11).offset(__i),
                 None => Ptr::null(),
             }
-        } == (buf.decay().offset(1)))
+        } == (buf.decay().offset(1))
     );
 }
 pub fn test_strcasecmp_14() {
     assert!(
-        ({
+        {
             let mut __it1 = (Ptr::<i8>::from_string_literal(b"HELLO"))
                 .to_c_string_iterator()
                 .map(|__c| (__c as u8).to_ascii_lowercase());
@@ -734,10 +724,10 @@ pub fn test_strcasecmp_14() {
                     break 0;
                 }
             }
-        } == 0)
+        } == 0
     );
     assert!(
-        ({
+        {
             let mut __it1 = (Ptr::<i8>::from_string_literal(b"abc"))
                 .to_c_string_iterator()
                 .map(|__c| (__c as u8).to_ascii_lowercase());
@@ -754,10 +744,10 @@ pub fn test_strcasecmp_14() {
                     break 0;
                 }
             }
-        } < 0)
+        } < 0
     );
     assert!(
-        ({
+        {
             let mut __it1 = (Ptr::<i8>::from_string_literal(b"abd"))
                 .to_c_string_iterator()
                 .map(|__c| (__c as u8).to_ascii_lowercase());
@@ -774,12 +764,12 @@ pub fn test_strcasecmp_14() {
                     break 0;
                 }
             }
-        } > 0)
+        } > 0
     );
     let mut p: Ptr<i8> = Ptr::<i8>::from_string_literal(b"FOO");
     let mut q: Ptr<i8> = Ptr::<i8>::from_string_literal(b"foo");
     assert!(
-        ({
+        {
             let mut __it1 = (p)
                 .to_c_string_iterator()
                 .map(|__c| (__c as u8).to_ascii_lowercase());
@@ -796,7 +786,7 @@ pub fn test_strcasecmp_14() {
                     break 0;
                 }
             }
-        } == 0)
+        } == 0
     );
 }
 pub fn main() {
@@ -804,21 +794,51 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    ({ test_memcpy_0() });
-    ({ test_memset_1() });
-    ({ test_memcmp_2() });
-    ({ test_memmove_3() });
-    ({ test_strchr_4() });
-    ({ test_strlen_5() });
-    ({ test_strcmp_6() });
-    ({ test_strncmp_7() });
-    ({ test_memchr_8() });
-    ({ test_strrchr_9() });
-    ({ test_strcspn_10() });
-    ({ test_strspn_11() });
-    ({ test_strstr_12() });
-    ({ test_strpbrk_13() });
-    ({ test_strcasecmp_14() });
+    {
+        test_memcpy_0()
+    };
+    {
+        test_memset_1()
+    };
+    {
+        test_memcmp_2()
+    };
+    {
+        test_memmove_3()
+    };
+    {
+        test_strchr_4()
+    };
+    {
+        test_strlen_5()
+    };
+    {
+        test_strcmp_6()
+    };
+    {
+        test_strncmp_7()
+    };
+    {
+        test_memchr_8()
+    };
+    {
+        test_strrchr_9()
+    };
+    {
+        test_strcspn_10()
+    };
+    {
+        test_strspn_11()
+    };
+    {
+        test_strstr_12()
+    };
+    {
+        test_strpbrk_13()
+    };
+    {
+        test_strcasecmp_14()
+    };
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

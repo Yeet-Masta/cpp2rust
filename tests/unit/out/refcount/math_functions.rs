@@ -18,16 +18,16 @@ fn main_0() -> i32 {
     printf!(
         b"%g %d\n",
         {
-            let (__result, __out) = libcc2rs::math::frexp((x));
+            let (__result, __out) = libcc2rs::math::frexp(x);
             (e.as_pointer()).write(__out);
             __result
         },
-        (*e.borrow())
+        *e.borrow()
     );
     printf!(
         b"%g %g\n",
         {
-            let __x = (x);
+            let __x = x;
             let __out = __x.trunc();
             (ip.as_pointer()).write(__out);
             if __x.is_infinite() {
@@ -36,36 +36,36 @@ fn main_0() -> i32 {
                 (__x - __out).copysign(__x)
             }
         },
-        (*ip.borrow())
+        *ip.borrow()
     );
     printf!(
         b"%g %g %g %ld\n",
-        (((4_f64).sqrt()) as f64),
-        ((libcc2rs::math::erff((f))) as f64),
-        (x).mul_add((x), (1_f64)),
+        ((4_f64).sqrt()) as f64,
+        (libcc2rs::math::erff(f)) as f64,
+        (x).mul_add(x, 1_f64),
         (x).round_ties_even() as i64
     );
     printf!(
         b"%d %d %d %d\n",
-        (((x).is_nan() as i32 != 0) as i32),
-        ((libcc2rs::math::isinf_sign((x) as f64) != 0) as i32),
-        (((x).is_finite() as i32 != 0) as i32),
-        (((-x).is_sign_negative() as i32 != 0) as i32)
+        ((x).is_nan() as i32 != 0) as i32,
+        (libcc2rs::math::isinf_sign((x) as f64) != 0) as i32,
+        ((x).is_finite() as i32 != 0) as i32,
+        ((-x).is_sign_negative() as i32 != 0) as i32
     );
     printf!(
         b"%d %d\n",
-        (((x).is_normal() as i32 != 0) as i32),
+        ((x).is_normal() as i32 != 0) as i32,
         ((x) > (f as f64)) as i32
     );
     printf!(
         b"%d\n",
-        ((match (0_f64).classify() {
-            std::num::FpCategory::Nan => (0),
-            std::num::FpCategory::Infinite => (1),
-            std::num::FpCategory::Normal => (4),
-            std::num::FpCategory::Subnormal => (3),
-            std::num::FpCategory::Zero => (2),
-        } == 2) as i32)
+        (match (0_f64).classify() {
+            std::num::FpCategory::Nan => 0,
+            std::num::FpCategory::Infinite => 1,
+            std::num::FpCategory::Normal => 4,
+            std::num::FpCategory::Subnormal => 3,
+            std::num::FpCategory::Zero => 2,
+        } == 2) as i32
     );
     return 0;
 }

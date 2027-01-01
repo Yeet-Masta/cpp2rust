@@ -46,21 +46,21 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     let c: Value<C> = Rc::new(RefCell::new(<C>::default()));
-    assert!((({ C::get(LvalueRef::bind(c.as_pointer()),) }) == 1));
-    assert!((inner_const_1.with(|rc| *rc.borrow()) == 2));
+    assert!(({ C::get(LvalueRef::bind(c.as_pointer()),) }) == 1);
+    assert!(inner_const_1.with(|rc| *rc.borrow()) == 2);
     let s: Value<S> = Rc::new(RefCell::new(<S>::default()));
-    let mut p: Ptr<S> = (s.as_pointer());
-    assert!((inner_const_1.with(|rc| *rc.borrow()) == 2));
-    assert!((inner_const_1.with(|rc| *rc.borrow()) == 2));
-    assert!(((anon_3_kValue as i32) == 3));
-    assert!(((anon_3_kValue as i32) == 3));
+    let mut p: Ptr<S> = s.as_pointer();
+    assert!(inner_const_1.with(|rc| *rc.borrow()) == 2);
+    assert!(inner_const_1.with(|rc| *rc.borrow()) == 2);
+    assert!((anon_3_kValue as i32) == 3);
+    assert!((anon_3_kValue as i32) == 3);
     (*counter_2.with(Value::clone).borrow_mut()) = 20;
-    assert!((counter_2.with(|rc| *rc.borrow()) == 20));
+    assert!(counter_2.with(|rc| *rc.borrow()) == 20);
     (*counter_2.with(Value::clone).borrow_mut()) += 5;
-    assert!((counter_2.with(|rc| *rc.borrow()) == 25));
-    assert!((counter_2.with(|rc| *rc.borrow()) == 25));
-    assert!((({ S::f() }) == 25));
-    assert!((({ S::f() }) == 25));
+    assert!(counter_2.with(|rc| *rc.borrow()) == 25);
+    assert!(counter_2.with(|rc| *rc.borrow()) == 25);
+    assert!(({ S::f() }) == 25);
+    assert!(({ S::f() }) == 25);
     return 0;
 }
 pub fn __cpp2rust_init_globals() {

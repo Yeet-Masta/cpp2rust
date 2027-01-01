@@ -47,6 +47,6 @@ fn main_0() -> i32 {
     let mut second_pm: DataMemberPointer =
         (DataMemberPointer::from_offset(offset_of_field!(SecondDerived, value) as isize))
             .convert(-((offset_of_field!(SecondDerived, __base)) as isize));
-    return ((first_pm == second_pm) as i32);
+    return (first_pm == second_pm) as i32;
 }
 pub fn __cpp2rust_init_globals() {}

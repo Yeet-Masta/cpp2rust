@@ -11,17 +11,16 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    object!(
-        mut v,
-        (CxxVector<CxxVector<i32>>),
-        |v| CxxVector::construct((v), ())
-    );
-    CxxVector::resize((&mut v), (2_usize));
-    CxxVector::resize(((v).element((0_usize))).bind_lvalue(), (2_usize));
-    CxxVector::resize(((v).element((1_usize))).bind_lvalue(), (1_usize));
-    ({ (*(v).element((0_usize)).upgrade().deref()).element((0_usize)) }).write(1);
-    ({ (*(v).element((0_usize)).upgrade().deref()).element((1_usize)) }).write(5);
-    ({ (*(v).element((1_usize)).upgrade().deref()).element((0_usize)) }).write(6);
+    object!(mut v, CxxVector<CxxVector<i32>>, |v| CxxVector::construct(
+        v,
+        ()
+    ));
+    CxxVector::resize(&mut v, 2_usize);
+    CxxVector::resize(((v).element(0_usize)).bind_lvalue(), 2_usize);
+    CxxVector::resize(((v).element(1_usize)).bind_lvalue(), 1_usize);
+    ({ (*(v).element(0_usize).upgrade().deref()).element(0_usize) }).write(1);
+    ({ (*(v).element(0_usize).upgrade().deref()).element(1_usize) }).write(5);
+    ({ (*(v).element(1_usize).upgrade().deref()).element(0_usize) }).write(6);
     {
         let __begin1: Value<RandomAccessIterator<CxxVector<i32>>> =
             Rc::new(RefCell::new((v).begin()));
@@ -73,10 +72,10 @@ fn main_0() -> i32 {
                     (__end2.as_pointer()).bind_lvalue_const(),
                 ) {
                     let mut i: i32 =
-                        ((Indirection::indirection((__begin2.as_pointer()).bind_lvalue_const()))
+                        (Indirection::indirection((__begin2.as_pointer()).bind_lvalue_const()))
                             .as_pointer()
-                            .read());
-                    printf!(b"%d\n", (i + 3));
+                            .read();
+                    printf!(b"%d\n", i + 3);
                 }
             }
         }
@@ -89,8 +88,8 @@ fn main_0() -> i32 {
             (__begin1.as_pointer()).bind_lvalue(),
             (__end1.as_pointer()).bind_lvalue_const(),
         ) {
-            object!(mut v2, (CxxVector<i32>), |v2| CxxVector::construct(
-                (v2),
+            object!(mut v2, CxxVector<i32>, |v2| CxxVector::construct(
+                v2,
                 (
                     ((Indirection::indirection((__begin1.as_pointer()).bind_lvalue_const()))
                         .as_pointer())
@@ -106,9 +105,9 @@ fn main_0() -> i32 {
                     (__end2.as_pointer()).bind_lvalue_const(),
                 ) {
                     let mut i: i32 =
-                        ((Indirection::indirection((__begin2.as_pointer()).bind_lvalue_const()))
+                        (Indirection::indirection((__begin2.as_pointer()).bind_lvalue_const()))
                             .as_pointer()
-                            .read());
+                            .read();
                     printf!(b"%d\n", i);
                 }
             }

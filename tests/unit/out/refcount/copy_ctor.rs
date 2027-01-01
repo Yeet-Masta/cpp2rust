@@ -43,11 +43,11 @@ impl NonConst {
     }
     pub fn constructor_2(this: Ptr<Self>, o: LvalueRef<NonConst>) {
         let o = o.as_pointer();
-        field!(this, mark).write((field!(o, mark).read() + 1));
+        field!(this, mark).write(field!(o, mark).read() + 1);
     }
     pub fn constructor_3(this: Ptr<Self>, o: LvalueRef<Const<NonConst>>) {
         let o = o.const_cast();
-        field!(this, mark).write((field!(o, mark).read() + 10));
+        field!(this, mark).write(field!(o, mark).read() + 10);
     }
 }
 impl Default for NonConst {
@@ -173,7 +173,7 @@ impl OutOfLine {
     }
     pub fn constructor_2(this: Ptr<Self>, o: LvalueRef<Const<OutOfLine>>) {
         let o = o.const_cast();
-        field!(this, v).write((field!(o, v).read() + 100));
+        field!(this, v).write(field!(o, v).read() + 100);
         (*copies_0.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
@@ -292,34 +292,32 @@ fn main_0() -> i32 {
     object!(b, Counted::constructor_2(LvalueRef::bind(a.as_pointer())));
     object!(c, Counted::constructor_2(LvalueRef::bind(a.as_pointer())));
     object!(d, Counted::constructor_2(LvalueRef::bind(a.as_pointer())));
-    assert!((copies_0.with(|rc| *rc.borrow()) == 3));
-    assert!(
-        (({ (*b.borrow()).v } == 1) && ({ (*c.borrow()).v } == 1) && ({ (*d.borrow()).v } == 1))
-    );
+    assert!(copies_0.with(|rc| *rc.borrow()) == 3);
+    assert!(({ (*b.borrow()).v } == 1) && ({ (*c.borrow()).v } == 1) && ({ (*d.borrow()).v } == 1));
     {
         temporary!(__tmp_2: Value<Counted > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
-            (({
+            ({
                 temporary!(
                     __tmp_2,
                     Counted::constructor_2(__tmp_2.as_pointer(), LvalueRef::bind(a.as_pointer()))
                 );
                 by_value_2(ParameterObject::bind(__tmp_2.as_pointer()))
-            }) == 1)
+            }) == 1
         )
     };
-    assert!((copies_0.with(|rc| *rc.borrow()) == 4));
-    object!(e, (Counted), |e| ({ make_3(e.clone(), 5,) }));
-    assert!(({ (*e.borrow()).v } == 5));
-    assert!((copies_0.with(|rc| *rc.borrow()) == 5));
+    assert!(copies_0.with(|rc| *rc.borrow()) == 4);
+    object!(e, Counted, |e| ({ make_3(e.clone(), 5,) }));
+    assert!({ (*e.borrow()).v } == 5);
+    assert!(copies_0.with(|rc| *rc.borrow()) == 5);
     object!(f, Counted::constructor_1(6));
-    assert!(({ (*f.borrow()).v } == 6));
-    assert!((copies_0.with(|rc| *rc.borrow()) == 5));
+    assert!({ (*f.borrow()).v } == 6);
+    assert!(copies_0.with(|rc| *rc.borrow()) == 5);
     object!(g, Counted::constructor_1(7));
     object!(h, Counted::constructor_2(LvalueRef::bind(g.as_pointer())));
-    assert!(({ (*h.borrow()).v } == 7));
-    assert!((copies_0.with(|rc| *rc.borrow()) == 6));
-    object!(hold, (Holder), |hold| {
+    assert!({ (*h.borrow()).v } == 7);
+    assert!(copies_0.with(|rc| *rc.borrow()) == 6);
+    object!(hold, Holder, |hold| {
         Counted::constructor_1(field_ptr!(hold.clone(), c), 8);
         {
             Counted::constructor_1(field_ptr!(hold.clone(), arr).decay().offset(0), 9);
@@ -331,34 +329,34 @@ fn main_0() -> i32 {
         Holder::constructor_2(LvalueRef::bind(hold.as_pointer()))
     );
     assert!(
-        (({ (*hold2.borrow()).c.v } == 8)
+        ({ (*hold2.borrow()).c.v } == 8)
             && (field!(array_elem!(hold2.as_pointer(), arr, 0), v).read() == 9)
-            && (field!(array_elem!(hold2.as_pointer(), arr, 1), v).read() == 10))
+            && (field!(array_elem!(hold2.as_pointer(), arr, 1), v).read() == 10)
     );
-    assert!((copies_0.with(|rc| *rc.borrow()) == 9));
-    object!(mut vec_, (CxxVector<Counted>), |vec_| CxxVector::construct(
-        (vec_),
+    assert!(copies_0.with(|rc| *rc.borrow()) == 9);
+    object!(mut vec_, CxxVector<Counted>, |vec_| CxxVector::construct(
+        vec_,
         ()
     ));
-    CxxVector::push_back((&mut vec_), (a.as_pointer()).bind_lvalue_const());
-    assert!((field!((vec_).element((0_usize)), v).read() == 1));
-    assert!((copies_0.with(|rc| *rc.borrow()) == 10));
+    CxxVector::push_back(&mut vec_, (a.as_pointer()).bind_lvalue_const());
+    assert!(field!((vec_).element(0_usize), v).read() == 1);
+    assert!(copies_0.with(|rc| *rc.borrow()) == 10);
     object!(i1, Ignored::constructor_1(1));
     object!(i2, Ignored::constructor_2(LvalueRef::bind(i1.as_pointer())));
-    assert!((({ (*i1.borrow()).v } == 1) && ({ (*i2.borrow()).v } == -1_i32)));
-    assert!((copies_0.with(|rc| *rc.borrow()) == 11));
-    object!(o, (Owner), |o| {
+    assert!(({ (*i1.borrow()).v } == 1) && ({ (*i2.borrow()).v } == -1_i32));
+    assert!(copies_0.with(|rc| *rc.borrow()) == 11);
+    object!(o, Owner, |o| {
         Box_int_::constructor_1(field_ptr!(o.clone(), box_), 3);
     });
     object!(o2, Owner::constructor_3(RvalueRef::bind(o.as_pointer())));
-    assert!(({ (*o2.borrow()).box_.val } == 3));
+    assert!({ (*o2.borrow()).box_.val } == 3);
     object!(ol1, OutOfLine::constructor_1(5));
     object!(
         ol2,
         OutOfLine::constructor_2(LvalueRef::bind(ol1.as_pointer()))
     );
-    assert!(({ (*ol2.borrow()).v } == 105));
-    assert!((copies_0.with(|rc| *rc.borrow()) == 12));
+    assert!({ (*ol2.borrow()).v } == 105);
+    assert!(copies_0.with(|rc| *rc.borrow()) == 12);
     let n: Value<NonConst> = Rc::new(RefCell::new(<NonConst>::default()));
     object!(n1, NonConst::constructor_2(LvalueRef::bind(n.as_pointer())));
     let cn: Value<NonConst> = Rc::new(RefCell::new(<NonConst>::default()));
@@ -366,71 +364,72 @@ fn main_0() -> i32 {
         n2,
         NonConst::constructor_3(LvalueRef::bind(cn.as_pointer()))
     );
-    assert!(({ (*n1.borrow()).mark } == 1));
-    assert!(({ (*n2.borrow()).mark } == 10));
+    assert!({ (*n1.borrow()).mark } == 1);
+    assert!({ (*n2.borrow()).mark } == 10);
     let t1: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::default()));
     object!(t2, Tracked::constructor_2(LvalueRef::bind(t1.as_pointer())));
     assign!(t2 = t1);
-    assert!(({ (*t1.borrow()).copied_from } == 2));
+    assert!({ (*t1.borrow()).copied_from } == 2);
     let ct: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::default()));
     object!(t3, Tracked::constructor_2(LvalueRef::bind(ct.as_pointer())));
-    ({ touch_1((ct.as_pointer())) });
-    assert!(({ (*ct.borrow()).copied_from } == 2));
+    {
+        touch_1(ct.as_pointer())
+    };
+    assert!({ (*ct.borrow()).copied_from } == 2);
     let mut before: i32 = copies_0.with(|rc| *rc.borrow());
     object!(der, Derived::constructor_1());
     object!(
         der2,
         Derived::constructor_3(LvalueRef::bind(der.as_pointer()))
     );
-    assert!(
-        (({ (*der2.borrow()).c.v } == 20) && (copies_0.with(|rc| *rc.borrow()) == (before + 1)))
-    );
-    object!(mut range, (CxxVector<Counted>), |range| {
+    assert!(({ (*der2.borrow()).c.v } == 20) && (copies_0.with(|rc| *rc.borrow()) == (before + 1)));
+    object!(mut range, CxxVector<Counted>, |range| {
         CxxVector::construct_range(
-            (range),
+            range,
             ((Rc::new(RefCell::new((vec_).begin()))).as_pointer()).bind_parameter_object(),
             ((Rc::new(RefCell::new((vec_).end()))).as_pointer()).bind_parameter_object(),
             (),
         )
     });
     assert!(
-        ((field!((range).element((0_usize)), v).read() == 1)
-            && (copies_0.with(|rc| *rc.borrow()) == (before + 2)))
+        (field!((range).element(0_usize), v).read() == 1)
+            && (copies_0.with(|rc| *rc.borrow()) == (before + 2))
     );
-    object!(mut selfs, (CxxVector<SelfPtr>), |selfs| {
-        CxxVector::construct((selfs), ())
-    });
-    CxxVector::reserve((&mut selfs), (2_usize));
+    object!(mut selfs, CxxVector<SelfPtr>, |selfs| CxxVector::construct(
+        selfs,
+        ()
+    ));
+    CxxVector::reserve(&mut selfs, 2_usize);
     {
         temporary!(__tmp_3: Value<SelfPtr > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         CxxVector::push_back(
-            (&mut selfs),
+            &mut selfs,
             (temporary!(__tmp_3, SelfPtr::constructor_1(__tmp_3.as_pointer()))).bind_rvalue(),
         )
     };
     object!(self_src, SelfPtr::constructor_1());
-    CxxVector::push_back((&mut selfs), (self_src.as_pointer()).bind_lvalue_const());
+    CxxVector::push_back(&mut selfs, (self_src.as_pointer()).bind_lvalue_const());
     assert!(
-        (({ field!((selfs).element((0_usize)), self_).cloned() } == {
-            ((selfs).element((0_usize)))
-        }) && ({ field!((selfs).element((1_usize)), self_).cloned() } == {
-            ((selfs).element((1_usize)))
-        }))
+        ({ field!((selfs).element(0_usize), self_).cloned() } == { (selfs).element(0_usize) })
+            && ({ field!((selfs).element(1_usize), self_).cloned() } == {
+                (selfs).element(1_usize)
+            })
     );
-    object!(mut temps, (CxxVector<Counted>), |temps| {
-        CxxVector::construct((temps), ())
-    });
-    CxxVector::reserve((&mut temps), (1_usize));
+    object!(mut temps, CxxVector<Counted>, |temps| CxxVector::construct(
+        temps,
+        ()
+    ));
+    CxxVector::reserve(&mut temps, 1_usize);
     {
         temporary!(__tmp_4: Value<Counted > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         CxxVector::push_back(
-            (&mut temps),
+            &mut temps,
             (temporary!(__tmp_4, Counted::constructor_1(__tmp_4.as_pointer(), 30))).bind_rvalue(),
         )
     };
     assert!(
-        ((field!((temps).element((0_usize)), v).read() == 30)
-            && (copies_0.with(|rc| *rc.borrow()) == (before + 3)))
+        (field!((temps).element(0_usize), v).read() == 30)
+            && (copies_0.with(|rc| *rc.borrow()) == (before + 3))
     );
     return 0;
 }

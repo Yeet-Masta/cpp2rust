@@ -59,7 +59,7 @@ impl std___cpp2rust_tuple_elements_0__int__int__int_ {
             RvalueRef::bind((rest_2).clone()),
             RvalueRef::bind((rest_3).clone()),
         );
-        field!(this, element).write((first.read()));
+        field!(this, element).write(first.read());
     }
 }
 #[derive(TypeTraits)]
@@ -89,7 +89,7 @@ impl std___cpp2rust_tuple_elements_1__int__int_ {
             tag,
             RvalueRef::bind((rest).clone()),
         );
-        field!(this, element).write((first.read()));
+        field!(this, element).write(first.read());
     }
 }
 #[derive(TypeTraits)]
@@ -113,7 +113,7 @@ impl std___cpp2rust_tuple_elements_2__int_ {
     ) {
         let first = first.as_pointer();
         field!(this, __base).write(<std___cpp2rust_tuple_elements_3_>::default());
-        field!(this, element).write((first.read()));
+        field!(this, element).write(first.read());
     }
 }
 #[derive(TypeTraits)]
@@ -255,25 +255,25 @@ pub fn pr_7(
 ) {
     let t = t.const_cast();
     {
-        (printf!(
+        printf!(
             b"%d ",
-            (({ get_5(LvalueRef::bind((t).clone()),) })
+            ({ get_5(LvalueRef::bind((t).clone()),) })
                 .const_cast()
-                .read())
-        ));
+                .read()
+        );
         {
-            (printf!(
+            printf!(
                 b"%d ",
-                (({ get_4(LvalueRef::bind((t).clone()),) })
+                ({ get_4(LvalueRef::bind((t).clone()),) })
                     .const_cast()
-                    .read())
-            ));
-            (printf!(
+                    .read()
+            );
+            printf!(
                 b"%d ",
-                (({ get_3(LvalueRef::bind((t).clone()),) })
+                ({ get_3(LvalueRef::bind((t).clone()),) })
                     .const_cast()
-                    .read())
-            ))
+                    .read()
+            )
         }
     };
 }
@@ -283,18 +283,18 @@ pub fn pr_8(
 ) {
     let t = t.const_cast();
     {
-        (printf!(
+        printf!(
             b"%d ",
-            (({ get_3(LvalueRef::bind((t).clone()),) })
+            ({ get_3(LvalueRef::bind((t).clone()),) })
                 .const_cast()
-                .read())
-        ));
-        (printf!(
+                .read()
+        );
+        printf!(
             b"%d ",
-            (({ get_5(LvalueRef::bind((t).clone()),) })
+            ({ get_5(LvalueRef::bind((t).clone()),) })
                 .const_cast()
-                .read())
-        ))
+                .read()
+        )
     };
 }
 pub fn pr_9(
@@ -303,32 +303,30 @@ pub fn pr_9(
 ) {
     let t = t.const_cast();
     {
-        (printf!(
+        printf!(
             b"%d ",
-            (({ get_5(LvalueRef::bind((t).clone()),) })
+            ({ get_5(LvalueRef::bind((t).clone()),) })
                 .const_cast()
-                .read())
-        ));
-        (printf!(
+                .read()
+        );
+        printf!(
             b"%d ",
-            (({ get_4(LvalueRef::bind((t).clone()),) })
+            ({ get_4(LvalueRef::bind((t).clone()),) })
                 .const_cast()
-                .read())
-        ))
+                .read()
+        )
     };
 }
 pub fn sum_10(mut _a0: std_integer_sequence_int__0__1__2__3__4_) -> i32 {
-    return (0 + (1 + (2 + (3 + (4 + 0)))));
+    return 0 + (1 + (2 + (3 + (4 + 0))));
 }
 pub fn sq_11(__return: Ptr<Box<[i32]>>, mut _a0: std_integer_sequence_unsigned_long__0__1__2__3_) {
-    __return.write(Box::<[i32]>::from(
-        ([
-            (((0_u64 as u64).wrapping_mul((0_u64 as u64))) as i32),
-            (((1_u64 as u64).wrapping_mul((1_u64 as u64))) as i32),
-            (((2_u64 as u64).wrapping_mul((2_u64 as u64))) as i32),
-            (((3_u64 as u64).wrapping_mul((3_u64 as u64))) as i32),
-        ]),
-    ));
+    __return.write(Box::<[i32]>::from([
+        ((0_u64 as u64).wrapping_mul(0_u64 as u64)) as i32,
+        ((1_u64 as u64).wrapping_mul(1_u64 as u64)) as i32,
+        ((2_u64 as u64).wrapping_mul(2_u64 as u64)) as i32,
+        ((3_u64 as u64).wrapping_mul(3_u64 as u64)) as i32,
+    ]));
     return;
 }
 pub fn main() {
@@ -340,7 +338,7 @@ fn main_0() -> i32 {
         temporary!(__tmp_0: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_1: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_2: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        ({
+        {
             temporary!(__tmp_0 = Rc::new(RefCell::new(1)));
             temporary!(__tmp_1 = Rc::new(RefCell::new(2)));
             temporary!(__tmp_2 = Rc::new(RefCell::new(3)));
@@ -349,25 +347,24 @@ fn main_0() -> i32 {
                 RvalueRef::bind(__tmp_1.as_pointer()),
                 RvalueRef::bind(__tmp_2.as_pointer()),
             )
-        })
+        }
     }));
-    ({
+    {
         pr_7(
             LvalueRef::bind(t.as_pointer()),
             <std_integer_sequence_unsigned_long__0__1__2_>::default(),
         )
-    });
-    ({
+    };
+    {
         pr_8(
             LvalueRef::bind(t.as_pointer()),
             <std_integer_sequence_unsigned_long__2__0_>::default(),
         )
+    };
+    printf!(b"%d\n", {
+        sum_10(<std_integer_sequence_int__0__1__2__3__4_>::default())
     });
-    printf!(
-        b"%d\n",
-        ({ sum_10(<std_integer_sequence_int__0__1__2__3__4_>::default(),) })
-    );
-    object!(a, (Box<[i32]>), |a| ({
+    object!(a, Box<[i32]>, |a| ({
         sq_11(
             a.clone(),
             <std_integer_sequence_unsigned_long__0__1__2__3_>::default(),
@@ -376,7 +373,9 @@ fn main_0() -> i32 {
     printf!(b"%d\n", { (*a.borrow())[3_usize] });
     let mut s: std_integer_sequence_unsigned_long__0__1_ =
         <std_integer_sequence_unsigned_long__0__1_>::default();
-    ({ pr_9(LvalueRef::bind(t.as_pointer()), s) });
+    {
+        pr_9(LvalueRef::bind(t.as_pointer()), s)
+    };
     0
 }
 impl CopyAssignable for std_tuple_int__int__int_ {

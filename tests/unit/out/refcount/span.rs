@@ -105,9 +105,9 @@ pub fn operator_eq_0(
 ) -> bool {
     let a = a.const_cast();
     let b = b.const_cast();
-    return ({ ({ std_reverse_iterator_int_ptr_::base(LvalueRef::bind((a).clone())) }) } == {
-        ({ std_reverse_iterator_int_ptr_::base(LvalueRef::bind((b).clone())) })
-    });
+    return { { std_reverse_iterator_int_ptr_::base(LvalueRef::bind((a).clone())) } } == {
+        { std_reverse_iterator_int_ptr_::base(LvalueRef::bind((b).clone())) }
+    };
 }
 libcc2rs::shared_static!(
     pub static disable_sized_range_1: Value<bool> = Rc::new(RefCell::new(false));
@@ -125,35 +125,39 @@ libcc2rs::shared_static!(
     pub static disable_sized_range_5: Value<bool> = Rc::new(RefCell::new(false));
 );
 libcc2rs::shared_static!(
-    pub static dynamic_extent_6: Value<usize> = Rc::new(RefCell::new((-1_i32 as usize)));
+    pub static dynamic_extent_6: Value<usize> = Rc::new(RefCell::new(-1_i32 as usize));
 );
 impl std_span_const_int__18446744073709551615_ {
     pub fn constructor_4_1(this: Ptr<Self>, array: Ptr<i32>) {
         field!(this, data_).write((array).clone());
-        field!(this, size_).write((4_u64 as usize));
+        field!(this, size_).write(4_u64 as usize);
     }
 }
 impl std_span_const_int__18446744073709551615_ {
     pub fn constructor_5_2(this: Ptr<Self>, array: LvalueRef<Box<[i32]>>) {
         let array = array.as_pointer();
-        field!(this, data_).write((array.decay()));
-        field!(this, size_).write((3_u64 as usize));
+        field!(this, data_).write(array.decay());
+        field!(this, size_).write(3_u64 as usize);
     }
 }
 impl std_span_const_int__18446744073709551615_ {
     pub fn constructor_7_3(this: Ptr<Self>, range: LvalueRef<CxxVector<i32>>) {
         let range = range.as_pointer();
-        field!(this, data_).write(({ (*range.upgrade().deref()).data() }));
+        field!(this, data_).write({ (*range.upgrade().deref()).data() });
         field!(this, size_).write((*range.upgrade().deref()).size());
-        ({ std_span_const_int__18446744073709551615_::__check(field!(this, size_).read()) });
+        {
+            std_span_const_int__18446744073709551615_::__check(field!(this, size_).read())
+        };
     }
 }
 impl std_span_const_int__18446744073709551615_ {
     pub fn constructor_7_4(this: Ptr<Self>, range: LvalueRef<Const<CxxVector<i32>>>) {
         let range = range.const_cast();
-        field!(this, data_).write(({ (*range.upgrade().deref()).data() }));
+        field!(this, data_).write({ (*range.upgrade().deref()).data() });
         field!(this, size_).write((*range.upgrade().deref()).size());
-        ({ std_span_const_int__18446744073709551615_::__check(field!(this, size_).read()) });
+        {
+            std_span_const_int__18446744073709551615_::__check(field!(this, size_).read())
+        };
     }
 }
 impl std_span_const_int__18446744073709551615_ {
@@ -162,13 +166,13 @@ impl std_span_const_int__18446744073709551615_ {
         other: LvalueRef<Const<std_span_int__18446744073709551615_>>,
     ) {
         let other = other.const_cast();
-        field!(this, data_).write(
-            ({ std_span_int__18446744073709551615_::data(LvalueRef::bind((other).clone())) }),
-        );
-        field!(this, size_).write(
-            ({ std_span_int__18446744073709551615_::size(LvalueRef::bind((other).clone())) }),
-        );
-        ({ std_span_const_int__18446744073709551615_::__check(field!(this, size_).read()) });
+        field!(this, data_)
+            .write({ std_span_int__18446744073709551615_::data(LvalueRef::bind((other).clone())) });
+        field!(this, size_)
+            .write({ std_span_int__18446744073709551615_::size(LvalueRef::bind((other).clone())) });
+        {
+            std_span_const_int__18446744073709551615_::__check(field!(this, size_).read())
+        };
     }
 }
 #[derive(TypeTraits)]
@@ -221,13 +225,15 @@ impl Default for std_span_const_int__18446744073709551615_ {
 }
 impl std_span_int__18446744073709551615_ {
     pub fn constructor_2_1(this: Ptr<Self>, mut first: Ptr<i32>, mut count: usize) {
-        field!(this, data_).write(if (count == 0_usize) {
+        field!(this, data_).write(if count == 0_usize {
             Ptr::<i32>::null()
         } else {
-            ({ to_address_8((first).clone()) })
+            { to_address_8((first).clone()) }
         });
         field!(this, size_).write(count);
-        ({ std_span_int__18446744073709551615_::__check(count) });
+        {
+            std_span_int__18446744073709551615_::__check(count)
+        };
     }
 }
 impl std_span_int__18446744073709551615_ {
@@ -245,11 +251,11 @@ impl std_span_int__18446744073709551615_ {
             ) {
                 Ptr::<i32>::null()
             } else {
-                ({ to_address_9(LvalueRef::bind((first).clone())) })
+                { to_address_9(LvalueRef::bind((first).clone())) }
             },
         );
         field!(this, size_).write(
-            (({
+            ({
                 let __r: Value<isize> = Rc::new(RefCell::new(0));
                 Subtraction::subtraction(
                     __r.as_pointer(),
@@ -257,32 +263,38 @@ impl std_span_int__18446744073709551615_ {
                     ((first).clone()).bind_lvalue_const(),
                 );
                 __r.as_pointer().read()
-            }) as usize),
+            }) as usize,
         );
-        ({ std_span_int__18446744073709551615_::__check(field!(this, size_).read()) });
+        {
+            std_span_int__18446744073709551615_::__check(field!(this, size_).read())
+        };
     }
 }
 impl std_span_int__18446744073709551615_ {
     pub fn constructor_5_3(this: Ptr<Self>, array: LvalueRef<Box<[i32]>>) {
         let array = array.as_pointer();
-        field!(this, data_).write((array.decay()));
-        field!(this, size_).write((3_u64 as usize));
+        field!(this, data_).write(array.decay());
+        field!(this, size_).write(3_u64 as usize);
     }
 }
 impl std_span_int__18446744073709551615_ {
     pub fn constructor_7_4(this: Ptr<Self>, range: LvalueRef<CxxVector<i32>>) {
         let range = range.as_pointer();
-        field!(this, data_).write(({ (*range.upgrade().deref()).data() }));
+        field!(this, data_).write({ (*range.upgrade().deref()).data() });
         field!(this, size_).write((*range.upgrade().deref()).size());
-        ({ std_span_int__18446744073709551615_::__check(field!(this, size_).read()) });
+        {
+            std_span_int__18446744073709551615_::__check(field!(this, size_).read())
+        };
     }
 }
 impl std_span_int__18446744073709551615_ {
     pub fn constructor_9_5(this: Ptr<Self>, other: LvalueRef<Const<std_span_int__4_>>) {
         let other = other.const_cast();
-        field!(this, data_).write(({ std_span_int__4_::data(LvalueRef::bind((other).clone())) }));
-        field!(this, size_).write(({ std_span_int__4_::size(LvalueRef::bind((other).clone())) }));
-        ({ std_span_int__18446744073709551615_::__check(field!(this, size_).read()) });
+        field!(this, data_).write({ std_span_int__4_::data(LvalueRef::bind((other).clone())) });
+        field!(this, size_).write({ std_span_int__4_::size(LvalueRef::bind((other).clone())) });
+        {
+            std_span_int__18446744073709551615_::__check(field!(this, size_).read())
+        };
     }
 }
 #[derive(TypeTraits)]
@@ -304,12 +316,12 @@ impl std_span_int__18446744073709551615_ {
     }
     pub fn size_bytes(this: LvalueRef<Const<Self>>) -> usize {
         let this = this.const_cast();
-        return ((field!(this, size_).read() as u64)
-            .wrapping_mul((::std::mem::size_of::<i32>() as u64)) as usize);
+        return (field!(this, size_).read() as u64).wrapping_mul(::std::mem::size_of::<i32>() as u64)
+            as usize;
     }
     pub fn empty(this: LvalueRef<Const<Self>>) -> bool {
         let this = this.const_cast();
-        return (field!(this, size_).read() == 0_usize);
+        return field!(this, size_).read() == 0_usize;
     }
     pub fn front(this: LvalueRef<Const<Self>>) -> LvalueRef<i32> {
         let this = this.const_cast();
@@ -337,7 +349,7 @@ impl std_span_int__18446744073709551615_ {
     }
     pub fn operator_index(this: LvalueRef<Const<Self>>, mut i: usize) -> LvalueRef<i32> {
         let this = this.const_cast();
-        if (i >= field!(this, size_).read()) {
+        if i >= field!(this, size_).read() {
             std::process::abort();
         }
         return LvalueRef::bind(field!(this, data_).cloned().offset((i) as isize));
@@ -361,10 +373,9 @@ impl std_span_int__18446744073709551615_ {
         return {
             let __v: Value<std_reverse_iterator_int_ptr_> =
                 Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            std_reverse_iterator_int_ptr_::constructor_2(
-                __v.as_pointer(),
-                ({ std_span_int__18446744073709551615_::end(LvalueRef::bind(this.clone())) }),
-            );
+            std_reverse_iterator_int_ptr_::constructor_2(__v.as_pointer(), {
+                std_span_int__18446744073709551615_::end(LvalueRef::bind(this.clone()))
+            });
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         };
     }
@@ -373,10 +384,9 @@ impl std_span_int__18446744073709551615_ {
         return {
             let __v: Value<std_reverse_iterator_int_ptr_> =
                 Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            std_reverse_iterator_int_ptr_::constructor_2(
-                __v.as_pointer(),
-                ({ std_span_int__18446744073709551615_::begin(LvalueRef::bind(this.clone())) }),
-            );
+            std_reverse_iterator_int_ptr_::constructor_2(__v.as_pointer(), {
+                std_span_int__18446744073709551615_::begin(LvalueRef::bind(this.clone()))
+            });
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         };
     }
@@ -391,14 +401,12 @@ impl std_span_int__18446744073709551615_ {
             std_span_int__18446744073709551615_::constructor_2_1(
                 __v.as_pointer(),
                 field!(this, data_).cloned().offset(
-                    ((field!(this, size_).read()).wrapping_sub(
-                        ({
-                            std_span_int__18446744073709551615_::__at_most(
-                                LvalueRef::bind(this.clone()),
-                                count,
-                            )
-                        }),
-                    )) as isize,
+                    ((field!(this, size_).read()).wrapping_sub({
+                        std_span_int__18446744073709551615_::__at_most(
+                            LvalueRef::bind(this.clone()),
+                            count,
+                        )
+                    })) as isize,
                 ),
                 count,
             );
@@ -410,7 +418,7 @@ impl std_span_int__18446744073709551615_ {
     }
     fn __at_most(this: LvalueRef<Const<Self>>, mut count: usize) -> usize {
         let this = this.const_cast();
-        if (count > field!(this, size_).read()) {
+        if count > field!(this, size_).read() {
             std::process::abort();
         }
         return count;
@@ -419,11 +427,11 @@ impl std_span_int__18446744073709551615_ {
 impl std_span_int__4_ {
     pub fn constructor_4_1(this: Ptr<Self>, array: Ptr<i32>) {
         field!(this, data_).write((array).clone());
-        field!(this, size_).write((4_u64 as usize));
+        field!(this, size_).write(4_u64 as usize);
     }
 }
 libcc2rs::shared_static!(
-    pub static extent_11: Value<usize> = Rc::new(RefCell::new((4_u64 as usize)));
+    pub static extent_11: Value<usize> = Rc::new(RefCell::new(4_u64 as usize));
 );
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -444,7 +452,7 @@ impl std_span_int__4_ {
     }
     pub fn operator_index(this: LvalueRef<Const<Self>>, mut i: usize) -> LvalueRef<i32> {
         let this = this.const_cast();
-        if (i >= field!(this, size_).read()) {
+        if i >= field!(this, size_).read() {
             std::process::abort();
         }
         return LvalueRef::bind(field!(this, data_).cloned().offset((i) as isize));
@@ -470,7 +478,7 @@ impl std_span_int__4_ {
     ) -> std_span_int__18446744073709551615_ {
         let this = this.const_cast();
         let mut rest: usize = (field!(this, size_).read())
-            .wrapping_sub(({ std_span_int__4_::__at_most(LvalueRef::bind(this.clone()), offset) }));
+            .wrapping_sub({ std_span_int__4_::__at_most(LvalueRef::bind(this.clone()), offset) });
         if (count != (18446744073709551615 as usize)) && (count > rest) {
             std::process::abort();
         }
@@ -480,7 +488,7 @@ impl std_span_int__4_ {
             std_span_int__18446744073709551615_::constructor_2_1(
                 __v.as_pointer(),
                 field!(this, data_).cloned().offset((offset) as isize),
-                if (count == (18446744073709551615 as usize)) {
+                if count == (18446744073709551615 as usize) {
                     rest
                 } else {
                     count
@@ -491,7 +499,7 @@ impl std_span_int__4_ {
     }
     fn __at_most(this: LvalueRef<Const<Self>>, mut count: usize) -> usize {
         let this = this.const_cast();
-        if (count > field!(this, size_).read()) {
+        if count > field!(this, size_).read() {
             std::process::abort();
         }
         return count;
@@ -501,24 +509,24 @@ impl std_span_int__4_ {
         return {
             let __v: Value<std_span_int__2_> =
                 Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            std_span_int__2_::constructor_2_1(
-                __v.as_pointer(),
-                field!(this, data_).cloned(),
-                ({ std_span_int__4_::__at_most(LvalueRef::bind(this.clone()), (2_u64 as usize)) }),
-            );
+            std_span_int__2_::constructor_2_1(__v.as_pointer(), field!(this, data_).cloned(), {
+                std_span_int__4_::__at_most(LvalueRef::bind(this.clone()), 2_u64 as usize)
+            });
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         };
     }
 }
 impl std_span_int__2_ {
     pub fn constructor_2_1(this: Ptr<Self>, mut first: Ptr<i32>, mut count: usize) {
-        field!(this, data_).write(if (count == 0_usize) {
+        field!(this, data_).write(if count == 0_usize {
             Ptr::<i32>::null()
         } else {
-            ({ to_address_8((first).clone()) })
+            { to_address_8((first).clone()) }
         });
         field!(this, size_).write(count);
-        ({ std_span_int__2_::__check(count) });
+        {
+            std_span_int__2_::__check(count)
+        };
     }
 }
 #[derive(TypeTraits)]
@@ -540,7 +548,7 @@ impl std_span_int__2_ {
     }
     pub fn operator_index(this: LvalueRef<Const<Self>>, mut i: usize) -> LvalueRef<i32> {
         let this = this.const_cast();
-        if (i >= field!(this, size_).read()) {
+        if i >= field!(this, size_).read() {
             std::process::abort();
         }
         return LvalueRef::bind(field!(this, data_).cloned().offset((i) as isize));
@@ -567,13 +575,15 @@ impl std_span_int__2_ {
 }
 impl std_span_const_std_byte__18446744073709551615_ {
     pub fn constructor_2_1(this: Ptr<Self>, mut first: Ptr<u8>, mut count: usize) {
-        field!(this, data_).write(if (count == 0_usize) {
+        field!(this, data_).write(if count == 0_usize {
             Ptr::<u8>::null()
         } else {
-            ({ to_address_13((first).clone()) })
+            { to_address_13((first).clone()) }
         });
         field!(this, size_).write(count);
-        ({ std_span_const_std_byte__18446744073709551615_::__check(count) });
+        {
+            std_span_const_std_byte__18446744073709551615_::__check(count)
+        };
     }
 }
 #[derive(TypeTraits)]
@@ -614,9 +624,11 @@ impl std_span_const_std_byte__18446744073709551615_ {
 impl std_span_const_char__18446744073709551615_ {
     pub fn constructor_7_1(this: Ptr<Self>, range: LvalueRef<Vec<i8>>) {
         let range = range.as_pointer();
-        field!(this, data_).write((range.decay()));
-        field!(this, size_).write(((*range.upgrade().deref()).len() - 1));
-        ({ std_span_const_char__18446744073709551615_::__check(field!(this, size_).read()) });
+        field!(this, data_).write(range.decay());
+        field!(this, size_).write((*range.upgrade().deref()).len() - 1);
+        {
+            std_span_const_char__18446744073709551615_::__check(field!(this, size_).read())
+        };
     }
 }
 #[derive(TypeTraits)]
@@ -638,7 +650,7 @@ impl std_span_const_char__18446744073709551615_ {
     }
     pub fn operator_index(this: LvalueRef<Const<Self>>, mut i: usize) -> LvalueRef<Const<i8>> {
         let this = this.const_cast();
-        if (i >= field!(this, size_).read()) {
+        if i >= field!(this, size_).read() {
             std::process::abort();
         }
         return LvalueRef::bind(field!(this, data_).cloned().offset((i) as isize));
@@ -686,7 +698,7 @@ pub fn as_bytes_16(
             __v.as_pointer(),
             ({ std_span_int__18446744073709551615_::data(LvalueRef::bind(s.as_pointer())) })
                 .reinterpret_cast::<u8>(),
-            ({ std_span_int__18446744073709551615_::size_bytes(LvalueRef::bind(s.as_pointer())) }),
+            { std_span_int__18446744073709551615_::size_bytes(LvalueRef::bind(s.as_pointer())) },
         );
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     };
@@ -695,17 +707,17 @@ pub fn total_17(s: std_span_const_int__18446744073709551615_) -> i32 {
     let s: Value<std_span_const_int__18446744073709551615_> = Rc::new(RefCell::new(s));
     let mut t: i32 = 0;
     {
-        let __begin1: Value<Ptr<i32>> = Rc::new(RefCell::new(
-            ({ std_span_const_int__18446744073709551615_::begin(LvalueRef::bind(s.as_pointer())) }),
-        ));
-        let __end1: Value<Ptr<i32>> = Rc::new(RefCell::new(
-            ({ std_span_const_int__18446744073709551615_::end(LvalueRef::bind(s.as_pointer())) }),
-        ));
+        let __begin1: Value<Ptr<i32>> = Rc::new(RefCell::new({
+            std_span_const_int__18446744073709551615_::begin(LvalueRef::bind(s.as_pointer()))
+        }));
+        let __end1: Value<Ptr<i32>> = Rc::new(RefCell::new({
+            std_span_const_int__18446744073709551615_::end(LvalueRef::bind(s.as_pointer()))
+        }));
         'loop_: for _ in Iterator::new(
             (__begin1.as_pointer()).bind_lvalue(),
             (__end1.as_pointer()).bind_lvalue_const(),
         ) {
-            let mut x: i32 = ((*__begin1.borrow()).read());
+            let mut x: i32 = (*__begin1.borrow()).read();
             t += x;
         }
     }
@@ -714,12 +726,12 @@ pub fn total_17(s: std_span_const_int__18446744073709551615_) -> i32 {
 pub fn fill_18(s: std_span_int__18446744073709551615_, mut v: i32) {
     let s: Value<std_span_int__18446744073709551615_> = Rc::new(RefCell::new(s));
     {
-        let __begin1: Value<Ptr<i32>> = Rc::new(RefCell::new(
-            ({ std_span_int__18446744073709551615_::begin(LvalueRef::bind(s.as_pointer())) }),
-        ));
-        let __end1: Value<Ptr<i32>> = Rc::new(RefCell::new(
-            ({ std_span_int__18446744073709551615_::end(LvalueRef::bind(s.as_pointer())) }),
-        ));
+        let __begin1: Value<Ptr<i32>> = Rc::new(RefCell::new({
+            std_span_int__18446744073709551615_::begin(LvalueRef::bind(s.as_pointer()))
+        }));
+        let __end1: Value<Ptr<i32>> = Rc::new(RefCell::new({
+            std_span_int__18446744073709551615_::end(LvalueRef::bind(s.as_pointer()))
+        }));
         'loop_: for _ in Iterator::new(
             (__begin1.as_pointer()).bind_lvalue(),
             (__end1.as_pointer()).bind_lvalue_const(),
@@ -731,29 +743,29 @@ pub fn fill_18(s: std_span_int__18446744073709551615_, mut v: i32) {
 }
 pub fn fixed_19(s: std_span_int__4_) -> i32 {
     let s: Value<std_span_int__4_> = Rc::new(RefCell::new(s));
-    return ((((4_u64 as u64).wrapping_mul(100_u64) as u64).wrapping_add(
-        ((({
+    return (((4_u64 as u64).wrapping_mul(100_u64) as u64).wrapping_add(
+        (({
             std_span_int__4_::operator_index(
                 LvalueRef::bind(s.as_pointer()),
-                ((4_u64 as u64).wrapping_sub(1_u64) as usize),
+                (4_u64 as u64).wrapping_sub(1_u64) as usize,
             )
         })
         .as_pointer()
-        .read()) as u64),
-    )) as i32);
+        .read()) as u64,
+    )) as i32;
 }
 pub fn fixed_20(s: std_span_int__2_) -> i32 {
     let s: Value<std_span_int__2_> = Rc::new(RefCell::new(s));
-    return ((((2_u64 as u64).wrapping_mul(100_u64) as u64).wrapping_add(
-        ((({
+    return (((2_u64 as u64).wrapping_mul(100_u64) as u64).wrapping_add(
+        (({
             std_span_int__2_::operator_index(
                 LvalueRef::bind(s.as_pointer()),
-                ((2_u64 as u64).wrapping_sub(1_u64) as usize),
+                (2_u64 as u64).wrapping_sub(1_u64) as usize,
             )
         })
         .as_pointer()
-        .read()) as u64),
-    )) as i32);
+        .read()) as u64,
+    )) as i32;
 }
 pub fn tab_21(o: LvalueRef<Stream>) -> LvalueRef<Stream> {
     let o = o.as_pointer();
@@ -767,7 +779,7 @@ pub fn skip_22(i: LvalueRef<Stream>) -> LvalueRef<Stream> {
     let i = i.as_pointer();
     let mut c: i8 = 0_i8;
     {
-        i.with_mut(|__v: &mut Stream| __v.get_char((&mut c)));
+        i.with_mut(|__v: &mut Stream| __v.get_char(&mut c));
     };
     return LvalueRef::bind((i).clone());
 }
@@ -777,28 +789,28 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     let a: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 3, 4])));
-    object!(v, (CxxVector<i32>), |v| CxxVector::construct(
-        (v.clone()),
+    object!(v, CxxVector<i32>, |v| CxxVector::construct(
+        v.clone(),
         (((Rc::new(RefCell::new(CxxInitializerList::new(
-            ((Rc::new(RefCell::new(Box::<[_]>::from([5, 6, 7,])))).decay()),
+            (Rc::new(RefCell::new(Box::<[_]>::from([5, 6, 7,])))).decay(),
             3
         ))))
         .as_pointer())
         .bind_parameter_object(),)
     ));
-    object!(cv, (CxxVector<i32>), |cv| CxxVector::construct(
-        (cv.clone()),
+    object!(cv, CxxVector<i32>, |cv| CxxVector::construct(
+        cv.clone(),
         (((Rc::new(RefCell::new(CxxInitializerList::new(
-            ((Rc::new(RefCell::new(Box::<[_]>::from([1, 1,])))).decay()),
+            (Rc::new(RefCell::new(Box::<[_]>::from([1, 1,])))).decay(),
             2
         ))))
         .as_pointer())
         .bind_parameter_object(),)
     ));
-    let r: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::<[i32]>::from(([7, 8, 9]))));
+    let r: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::<[i32]>::from([7, 8, 9])));
     printf!(
         b"%d %d %d %d %d\n",
-        ({
+        {
             total_17({
                 let __v: Value<std_span_const_int__18446744073709551615_> =
                     Rc::new(RefCell::new(ZeroInitialization::zero_init()));
@@ -808,8 +820,8 @@ fn main_0() -> i32 {
                 );
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             })
-        }),
-        ({
+        },
+        {
             total_17({
                 let __v: Value<std_span_const_int__18446744073709551615_> =
                     Rc::new(RefCell::new(ZeroInitialization::zero_init()));
@@ -819,8 +831,8 @@ fn main_0() -> i32 {
                 );
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             })
-        }),
-        ({
+        },
+        {
             total_17({
                 let __v: Value<std_span_const_int__18446744073709551615_> =
                     Rc::new(RefCell::new(ZeroInitialization::zero_init()));
@@ -830,8 +842,8 @@ fn main_0() -> i32 {
                 );
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             })
-        }),
-        ({
+        },
+        {
             total_17({
                 let __v: Value<std_span_const_int__18446744073709551615_> =
                     Rc::new(RefCell::new(ZeroInitialization::zero_init()));
@@ -841,10 +853,10 @@ fn main_0() -> i32 {
                 );
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             })
-        }),
-        ({ total_17(<std_span_const_int__18446744073709551615_>::default(),) })
+        },
+        { total_17(<std_span_const_int__18446744073709551615_>::default(),) }
     );
-    ({
+    {
         fill_18(
             {
                 let __v: Value<std_span_int__18446744073709551615_> =
@@ -857,12 +869,12 @@ fn main_0() -> i32 {
             },
             10,
         )
-    });
+    };
     {
         temporary!(__tmp_0: Value<std_span_int__4_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        ({
+        {
             fill_18(
-                ({
+                {
                     std_span_int__4_::subspan(
                         LvalueRef::bind(temporary!(
                             __tmp_0,
@@ -871,16 +883,16 @@ fn main_0() -> i32 {
                         1_usize,
                         2_usize,
                     )
-                }),
+                },
                 50,
             )
-        })
+        }
     };
     {
         temporary!(__tmp_1: Value<std_span_int__18446744073709551615_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        ({
+        {
             fill_18(
-                ({
+                {
                     std_span_int__18446744073709551615_::last(
                         LvalueRef::bind(temporary!(
                             __tmp_1,
@@ -891,14 +903,14 @@ fn main_0() -> i32 {
                         )),
                         1_usize,
                     )
-                }),
+                },
                 77,
             )
-        })
+        }
     };
     printf!(
         b"%d %d %d %d %d %d\n",
-        (({ (*v.borrow()).element((2_usize)) }).read()),
+        ({ (*v.borrow()).element(2_usize) }).read(),
         (*a.borrow())[(0) as usize],
         (*a.borrow())[(1) as usize],
         (*a.borrow())[(2) as usize],
@@ -907,53 +919,47 @@ fn main_0() -> i32 {
     );
     object!(s, std_span_int__4_::constructor_4_1(a.decay()));
     const _: () = assert!(true, "decltype(s)::extent == 4");;
-    printf!(
-        b"%d %d\n",
-        ({ fixed_19({ (*s.borrow()).clone() },) }),
-        ({ fixed_20(({ std_span_int__4_::first_22_2(LvalueRef::bind(s.as_pointer()),) }),) })
-    );
+    printf!(b"%d %d\n", { fixed_19({ (*s.borrow()).clone() },) }, {
+        fixed_20({ std_span_int__4_::first_22_2(LvalueRef::bind(s.as_pointer())) })
+    });
     object!(
         d,
         std_span_int__18446744073709551615_::constructor_9_5(LvalueRef::bind(s.as_pointer()))
     );
     printf!(
         b"%zu %zu %d %d %d\n",
-        ({ std_span_int__18446744073709551615_::size(LvalueRef::bind(d.as_pointer()),) }),
-        ({ std_span_int__18446744073709551615_::size_bytes(LvalueRef::bind(d.as_pointer()),) }),
-        (({ std_span_int__18446744073709551615_::empty(LvalueRef::bind(d.as_pointer()),) }) as i32),
-        (({ std_span_int__18446744073709551615_::front(LvalueRef::bind(d.as_pointer()),) })
+        { std_span_int__18446744073709551615_::size(LvalueRef::bind(d.as_pointer()),) },
+        { std_span_int__18446744073709551615_::size_bytes(LvalueRef::bind(d.as_pointer()),) },
+        ({ std_span_int__18446744073709551615_::empty(LvalueRef::bind(d.as_pointer()),) }) as i32,
+        ({ std_span_int__18446744073709551615_::front(LvalueRef::bind(d.as_pointer()),) })
             .as_pointer()
-            .read()),
-        (({ std_span_int__18446744073709551615_::back(LvalueRef::bind(d.as_pointer()),) })
+            .read(),
+        ({ std_span_int__18446744073709551615_::back(LvalueRef::bind(d.as_pointer()),) })
             .as_pointer()
-            .read())
+            .read()
     );
-    ({
+    {
         sort_23(
-            ({ std_span_int__18446744073709551615_::begin(LvalueRef::bind(d.as_pointer())) }),
-            ({ std_span_int__18446744073709551615_::end(LvalueRef::bind(d.as_pointer())) }),
+            { std_span_int__18446744073709551615_::begin(LvalueRef::bind(d.as_pointer())) },
+            { std_span_int__18446744073709551615_::end(LvalueRef::bind(d.as_pointer())) },
             FnPtr::<fn(i32, i32) -> bool>::new(|mut x: i32, mut y: i32| -> bool {
                 {
-                    return (x > y);
+                    return x > y;
                 }
             }),
         )
-    });
+    };
     {
-        let it: Value<std_reverse_iterator_int_ptr_> = Rc::new(RefCell::new(
-            ({ std_span_int__18446744073709551615_::rbegin(LvalueRef::bind(d.as_pointer())) }),
-        ));
+        let it: Value<std_reverse_iterator_int_ptr_> = Rc::new(RefCell::new({
+            std_span_int__18446744073709551615_::rbegin(LvalueRef::bind(d.as_pointer()))
+        }));
         'loop_: while {
             temporary!(__tmp_2: Value<std_reverse_iterator_int_ptr_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             !({
                 temporary!(
-                    __tmp_2 = Rc::new(RefCell::new(
-                        ({
-                            std_span_int__18446744073709551615_::rend(LvalueRef::bind(
-                                d.as_pointer(),
-                            ))
-                        })
-                    ))
+                    __tmp_2 = Rc::new(RefCell::new({
+                        std_span_int__18446744073709551615_::rend(LvalueRef::bind(d.as_pointer()))
+                    }))
                 );
                 operator_eq_0(
                     LvalueRef::bind(it.as_pointer()),
@@ -964,13 +970,13 @@ fn main_0() -> i32 {
             'for_body: {
                 printf!(
                     b"%d ",
-                    (({
+                    ({
                         std_reverse_iterator_int_ptr_::operator_deref(LvalueRef::bind(
                             it.as_pointer(),
                         ))
                     })
                     .as_pointer()
-                    .read())
+                    .read()
                 );
             }
             std_reverse_iterator_int_ptr_::operator_inc_8(LvalueRef::bind(it.as_pointer()));
@@ -978,14 +984,11 @@ fn main_0() -> i32 {
     }
     {
         temporary!(__tmp_3: Value<std_span_const_std_byte__18446744073709551615_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        printf!(
-            b"%zu\n",
-            ({
-                std_span_const_std_byte__18446744073709551615_::size(LvalueRef::bind(temporary!(
-                    __tmp_3 = Rc::new(RefCell::new(({ as_bytes_16({ (*d.borrow()).clone() },) })))
-                )))
-            })
-        )
+        printf!(b"%zu\n", {
+            std_span_const_std_byte__18446744073709551615_::size(LvalueRef::bind(temporary!(
+                __tmp_3 = Rc::new(RefCell::new({ as_bytes_16({ (*d.borrow()).clone() },) }))
+            )))
+        })
     };
     let str: Value<Vec<i8>> = Rc::new(RefCell::new({
         let mut __bytes = (Ptr::<i8>::from_string_literal(b"abc")).to_c_bytes();
@@ -1001,17 +1004,17 @@ fn main_0() -> i32 {
     );
     printf!(
         b"%c%zu\n",
-        ((({
+        (({
             std_span_const_char__18446744073709551615_::operator_index(
                 LvalueRef::bind(cs.as_pointer()),
                 1_usize,
             )
         })
         .const_cast()
-        .read()) as i32),
-        ({ std_span_const_char__18446744073709551615_::size(LvalueRef::bind(cs.as_pointer()),) })
+        .read()) as i32,
+        { std_span_const_char__18446744073709551615_::size(LvalueRef::bind(cs.as_pointer()),) }
     );
-    object!(e, (std_span_int__18446744073709551615_), |e| {
+    object!(e, std_span_int__18446744073709551615_, |e| {
         temporary!(__tmp_4: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_6: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_5: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -1021,9 +1024,9 @@ fn main_0() -> i32 {
                 __tmp_4 = Rc::new(RefCell::new((*v.borrow()).begin()))
             )),
             ParameterObject::bind(temporary!(__tmp_5, {
-                let __n: Value<isize> = Rc::new(RefCell::new((1_isize)));
+                let __n: Value<isize> = Rc::new(RefCell::new(1_isize));
                 Subtraction::subtraction(
-                    (__tmp_5.as_pointer()),
+                    __tmp_5.as_pointer(),
                     (temporary!(__tmp_6 = Rc::new(RefCell::new((*v.borrow()).end()))))
                         .bind_lvalue_const(),
                     __n.as_pointer().bind_lvalue_const(),
@@ -1032,25 +1035,22 @@ fn main_0() -> i32 {
         )
     });
     (*d.borrow_mut()) = (*e.borrow()).clone();
-    printf!(
-        b"%d\n",
-        ({
-            total_17({
-                let __v: Value<std_span_const_int__18446744073709551615_> =
-                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                std_span_const_int__18446744073709551615_::constructor_9_5(
-                    __v.as_pointer(),
-                    LvalueRef::bind(d.as_pointer()),
-                );
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            })
+    printf!(b"%d\n", {
+        total_17({
+            let __v: Value<std_span_const_int__18446744073709551615_> =
+                Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+            std_span_const_int__18446744073709551615_::constructor_9_5(
+                __v.as_pointer(),
+                LvalueRef::bind(d.as_pointer()),
+            );
+            Rc::try_unwrap(__v).ok().unwrap().into_inner()
         })
-    );
+    });
     match (
         match (({
             basic_ostream_operator_LessLess_24(
                 LvalueRef::bind({
-                    libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((1)));
+                    libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(1));
                     libcc2rs::cout()
                 }),
                 FnPtr::<fn(LvalueRef<Stream>) -> LvalueRef<Stream>>::new(tab_21),
@@ -1059,7 +1059,7 @@ fn main_0() -> i32 {
         .as_pointer(),)
         {
             (__tmp_8,) => {
-                __tmp_8.with_mut(|__v: &mut Stream| __v.put((2)));
+                __tmp_8.with_mut(|__v: &mut Stream| __v.put(2));
                 (__tmp_8).clone()
             }
         },
@@ -1087,9 +1087,9 @@ pub fn to_address_13(mut p: Ptr<u8>) -> Ptr<u8> {
 }
 pub fn to_address_9(p: LvalueRef<Const<RandomAccessIterator<i32>>>) -> Ptr<i32> {
     let p = p.const_cast();
-    return ({
+    return {
         to_address_8(Indirection::indirection(((p).clone()).bind_lvalue_const()).as_pointer())
-    });
+    };
 }
 pub fn basic_ostream_operator_LessLess_24(
     self_: LvalueRef<Stream>,

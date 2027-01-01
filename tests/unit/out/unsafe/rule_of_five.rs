@@ -24,9 +24,9 @@ impl Buffer {
         (&raw mut (*this).size).write(size);
         {
             let mut i: i32 = 0;
-            'loop_: while ((i) < (4)) {
+            'loop_: while (i) < (4) {
                 'for_body: {
-                    (*this).data[(i) as usize] = if ((i) < (size)) { i } else { -1_i32 };
+                    (*this).data[(i) as usize] = if (i) < (size) { i } else { -1_i32 };
                 }
                 i.prefix_inc();
             }
@@ -34,12 +34,12 @@ impl Buffer {
         (*libcc2rs::LazyStatic::get(&raw mut alive_0)).prefix_inc();
     }
     pub unsafe fn constructor_2(this: *mut Self, o: LvalueRef<Const<Buffer>>) {
-        let o = (o.as_ptr() as *const Buffer);
+        let o = o.as_ptr() as *const Buffer;
         (&raw mut (*this).data).write([0_i32; 4]);
         (&raw mut (*this).size).write((*o).size);
         {
             let mut i: i32 = 0;
-            'loop_: while ((i) < (4)) {
+            'loop_: while (i) < (4) {
                 'for_body: {
                     (*this).data[(i) as usize] = (*o).data[(i) as usize];
                 }
@@ -50,12 +50,12 @@ impl Buffer {
         (*libcc2rs::LazyStatic::get(&raw mut copies_1)).prefix_inc();
     }
     pub unsafe fn constructor_3(this: *mut Self, o: RvalueRef<Buffer>) {
-        let o = (o.as_ptr() as *mut Buffer);
+        let o = o.as_ptr() as *mut Buffer;
         (&raw mut (*this).data).write([0_i32; 4]);
         (&raw mut (*this).size).write((*o).size);
         {
             let mut i: i32 = 0;
-            'loop_: while ((i) < (4)) {
+            'loop_: while (i) < (4) {
                 'for_body: {
                     (*this).data[(i) as usize] = (*o).data[(i) as usize];
                     (*o).data[(i) as usize] = -1_i32;
@@ -70,21 +70,21 @@ impl Buffer {
 }
 impl Destructible for Buffer {
     unsafe fn destroy(this: LvalueRef<Self>) {
-        let this = (this.as_ptr() as *mut Buffer);
+        let this = this.as_ptr() as *mut Buffer;
         (*libcc2rs::LazyStatic::get(&raw mut alive_0)).prefix_dec();
     }
 }
 impl CopyAssignable for Buffer {
     unsafe fn copy_assign(this: LvalueRef<Self>, o: LvalueRef<Const<Buffer>>) -> LvalueRef<Buffer> {
-        let this = (this.as_ptr() as *mut Buffer);
-        let o = (o.as_ptr() as *const Buffer);
-        if (((this).cast_const()) == (o)) {
+        let this = this.as_ptr() as *mut Buffer;
+        let o = o.as_ptr() as *const Buffer;
+        if ((this).cast_const()) == (o) {
             return LvalueRef::bind(&mut (*this));
         }
         (*this).size = (*o).size;
         {
             let mut i: i32 = 0;
-            'loop_: while ((i) < (4)) {
+            'loop_: while (i) < (4) {
                 'for_body: {
                     (*this).data[(i) as usize] = (*o).data[(i) as usize];
                 }
@@ -97,15 +97,15 @@ impl CopyAssignable for Buffer {
 }
 impl MoveAssignable for Buffer {
     unsafe fn move_assign(this: LvalueRef<Self>, o: RvalueRef<Buffer>) -> LvalueRef<Buffer> {
-        let this = (this.as_ptr() as *mut Buffer);
-        let o = (o.as_ptr() as *mut Buffer);
-        if ((this) == (o)) {
+        let this = this.as_ptr() as *mut Buffer;
+        let o = o.as_ptr() as *mut Buffer;
+        if (this) == (o) {
             return LvalueRef::bind(&mut (*this));
         }
         (*this).size = (*o).size;
         {
             let mut i: i32 = 0;
-            'loop_: while ((i) < (4)) {
+            'loop_: while (i) < (4) {
                 'for_body: {
                     (*this).data[(i) as usize] = (*o).data[(i) as usize];
                     (*o).data[(i) as usize] = -1_i32;
@@ -134,40 +134,40 @@ unsafe fn main_0() -> i32 {
         object!(a, Buffer::constructor_1(4));
         object!(b, Buffer::constructor_2(LvalueRef::bind(&a)));
         assert!(
-            (((*libcc2rs::LazyStatic::get(&raw mut alive_0)) == (2))
+            ((*libcc2rs::LazyStatic::get(&raw mut alive_0)) == (2))
                 && ((*libcc2rs::LazyStatic::get(&raw mut copies_1)) == (1))
-                && ((*libcc2rs::LazyStatic::get(&raw mut moves_2)) == (0)))
+                && ((*libcc2rs::LazyStatic::get(&raw mut moves_2)) == (0))
         );
         b.data[(0) as usize] = 100;
-        assert!(((a.data[(0) as usize]) == (0)));
+        assert!((a.data[(0) as usize]) == (0));
         object!(c, Buffer::constructor_3(RvalueRef::bind(&mut a)));
         assert!(
-            (((*libcc2rs::LazyStatic::get(&raw mut alive_0)) == (3))
-                && ((*libcc2rs::LazyStatic::get(&raw mut moves_2)) == (1)))
+            ((*libcc2rs::LazyStatic::get(&raw mut alive_0)) == (3))
+                && ((*libcc2rs::LazyStatic::get(&raw mut moves_2)) == (1))
         );
-        assert!((((a.size) == (0)) && ((a.data[(0) as usize]) == (-1_i32))));
-        assert!((((c.size) == (4)) && ((c.data[(3) as usize]) == (3))));
-        object!(d, (Buffer), |d| make_3(d, 2,));
-        assert!((((d.size) == (2)) && ((*libcc2rs::LazyStatic::get(&raw mut moves_2)) == (2))));
+        assert!(((a.size) == (0)) && ((a.data[(0) as usize]) == (-1_i32)));
+        assert!(((c.size) == (4)) && ((c.data[(3) as usize]) == (3)));
+        object!(d, Buffer, |d| make_3(d, 2,));
+        assert!(((d.size) == (2)) && ((*libcc2rs::LazyStatic::get(&raw mut moves_2)) == (2)));
         assign!(d = b);
         assert!(
-            (((d.size) == (4))
+            ((d.size) == (4))
                 && ((d.data[(0) as usize]) == (100))
-                && ((*libcc2rs::LazyStatic::get(&raw mut copies_1)) == (2)))
+                && ((*libcc2rs::LazyStatic::get(&raw mut copies_1)) == (2))
         );
         assign!(d = RvalueRef(c));
         assert!(
-            (((d.data[(0) as usize]) == (0))
+            ((d.data[(0) as usize]) == (0))
                 && ((c.size) == (0))
-                && ((*libcc2rs::LazyStatic::get(&raw mut moves_2)) == (3)))
+                && ((*libcc2rs::LazyStatic::get(&raw mut moves_2)) == (3))
         );
-        ({
+        {
             let _o: *mut Buffer = &mut d;
             assign!(d = RvalueRef(*_o))
-        });
-        assert!((((d.size) == (4)) && ((*libcc2rs::LazyStatic::get(&raw mut moves_2)) == (3))));
+        };
+        assert!(((d.size) == (4)) && ((*libcc2rs::LazyStatic::get(&raw mut moves_2)) == (3)));
     }
-    assert!(((*libcc2rs::LazyStatic::get(&raw mut alive_0)) == (0)));
+    assert!((*libcc2rs::LazyStatic::get(&raw mut alive_0)) == (0));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {

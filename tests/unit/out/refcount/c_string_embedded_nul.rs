@@ -12,12 +12,7 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     let buf: Value<Box<[i8]>> = Rc::new(RefCell::new(Box::<[_]>::from([
-        ('a' as i8),
-        ('b' as i8),
-        ('\0' as i8),
-        ('c' as i8),
-        ('d' as i8),
-        ('\0' as i8),
+        'a' as i8, 'b' as i8, '\0' as i8, 'c' as i8, 'd' as i8, '\0' as i8,
     ])));
     match (buf.decay())
         .with_c_bytes(|__bytes| (libcc2rs::c_stdout()).write_stream(__bytes) == __bytes.len())
@@ -46,7 +41,7 @@ fn main_0() -> i32 {
         __bytes
     }));
     let _dtor_s = DestroyGuard::new(&s);
-    printf!(b"%zu\n", ((*s.borrow()).len() - 1));
+    printf!(b"%zu\n", (*s.borrow()).len() - 1);
     printf!(
         b"%zu %zu\n",
         (buf.decay()).to_c_string_iterator().count(),
@@ -65,7 +60,7 @@ fn main_0() -> i32 {
         __bytes
     }));
     let _dtor_t = DestroyGuard::new(&t);
-    printf!(b"%zu\n", ((*t.borrow()).len() - 1));
+    printf!(b"%zu\n", (*t.borrow()).len() - 1);
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

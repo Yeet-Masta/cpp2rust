@@ -7,13 +7,13 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 pub fn square_0(mut x: i32) -> i32 {
-    return (x * x);
+    return x * x;
 }
 pub fn negate_1(mut x: i32) -> i32 {
     return -x;
 }
 pub fn add_2(mut a: i32, mut b: i32) -> i32 {
-    return (a + b);
+    return a + b;
 }
 pub fn apply_unary_3(x: i32, __args: Box<[VaArg]>) -> i32 {
     let __args: Value<Box<[VaArg]>> = Rc::new(RefCell::new(__args.into()));
@@ -21,7 +21,7 @@ pub fn apply_unary_3(x: i32, __args: Box<[VaArg]>) -> i32 {
     let ap: Value<Ptr<VaArg>> = Rc::new(RefCell::new(Ptr::<VaArg>::default()));
     (*ap.borrow_mut()) = __args.decay();
     let mut fn_: FnPtr<fn(i32) -> i32> = (*ap.borrow_mut()).arg::<FnPtr<fn(i32) -> i32>>();
-    let mut result: i32 = ({ fn_.call({ (*x.borrow()) }) });
+    let mut result: i32 = { fn_.call({ *x.borrow() }) };
     return result;
 }
 pub fn apply_binary_4(mut a: i32, b: i32, __args: Box<[VaArg]>) -> i32 {
@@ -31,7 +31,7 @@ pub fn apply_binary_4(mut a: i32, b: i32, __args: Box<[VaArg]>) -> i32 {
     (*ap.borrow_mut()) = __args.decay();
     let mut fn_: FnPtr<fn(i32, i32) -> i32> =
         (*ap.borrow_mut()).arg::<FnPtr<fn(i32, i32) -> i32>>();
-    let mut result: i32 = ({ fn_.call(a, { (*b.borrow()) }) });
+    let mut result: i32 = { fn_.call(a, { *b.borrow() }) };
     return result;
 }
 pub fn not_supported_5(mut ctx: AnyPtr, mut fn_: FnPtr<fn(i32) -> i32>, mut extra: AnyPtr) -> i32 {
@@ -43,61 +43,61 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     assert!(
-        (({
+        ({
             apply_unary_3(
                 5,
                 Box::new([(FnPtr::<fn(i32) -> i32>::new(square_0)).into()]),
             )
-        }) == 25)
+        }) == 25
     );
     assert!(
-        (({
+        ({
             apply_unary_3(
                 7,
                 Box::new([(FnPtr::<fn(i32) -> i32>::new(negate_1)).into()]),
             )
-        }) == -7_i32)
+        }) == -7_i32
     );
     assert!(
-        (({
+        ({
             apply_binary_4(
                 3,
                 4,
                 Box::new([(FnPtr::<fn(i32, i32) -> i32>::new(add_2)).into()]),
             )
-        }) == 7)
+        }) == 7
     );
     let dummy: Value<i32> = Rc::new(RefCell::new(0));
     assert!(
-        (({
+        ({
             not_supported_5(
                 (dummy.as_pointer()).to_any(),
                 FnPtr::<fn(i32) -> i32>::new(square_0),
                 (dummy.as_pointer()).to_any(),
             )
-        }) == -3_i32)
+        }) == -3_i32
     );
     let mut vu: FnPtr<fn(i32, Box<[VaArg]>) -> i32> =
         FnPtr::<fn(i32, Box<[VaArg]>) -> i32>::new(apply_unary_3);
     assert!(
-        (({
+        ({
             vu.call(
                 6,
                 Box::new([(FnPtr::<fn(i32) -> i32>::new(square_0)).into()]),
             )
-        }) == 36)
+        }) == 36
     );
     let mut vb: FnPtr<fn(i32, i32, Box<[VaArg]>) -> i32> =
         FnPtr::<fn(i32, Box<[VaArg]>) -> i32>::new(apply_unary_3)
             .cast::<fn(i32, i32, Box<[VaArg]>) -> i32>();
     vu = vb.cast::<fn(i32, Box<[VaArg]>) -> i32>();
     assert!(
-        (({
+        ({
             vu.call(
                 2,
                 Box::new([(FnPtr::<fn(i32) -> i32>::new(negate_1)).into()]),
             )
-        }) == -2_i32)
+        }) == -2_i32
     );
     return 0;
 }

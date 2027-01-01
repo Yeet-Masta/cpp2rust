@@ -100,12 +100,12 @@ pub struct __cpp2rust_cleanup {
     pub __executes: i32,
 }
 pub fn __cpp2rust_clean_up_1(mut cleanup: Ptr<__cpp2rust_cleanup>) {
-    if (field!(cleanup, __executes).read() != 0) {
-        ({
+    if field!(cleanup, __executes).read() != 0 {
+        {
             field!(cleanup, __function)
                 .cloned()
                 .call(field!(cleanup, __arg).cloned())
-        });
+        };
     }
 }
 libcc2rs::shared_static!(
@@ -118,7 +118,7 @@ libcc2rs::shared_static!(
 pub fn add_4(mut p: AnyPtr) {
     (*order_2.with(Value::clone).borrow_mut())
         [((*used_3.with(Value::clone).borrow_mut()).postfix_inc()) as usize] =
-        (p.reinterpret_cast::<i32>().read());
+        p.reinterpret_cast::<i32>().read();
 }
 libcc2rs::shared_static!(
     pub static one_5: Value<i32> = Rc::new(RefCell::new(1));
@@ -144,7 +144,7 @@ pub fn reader_9(mut arg: AnyPtr) -> AnyPtr {
             __executes: 1,
         }));
         let _dtor___cleanup = {
-            let __address = (__cleanup.as_pointer());
+            let __address = __cleanup.as_pointer();
             ScopeGuard::new(move || {
                 __cpp2rust_clean_up_1(__address.clone());
             })
@@ -158,23 +158,25 @@ pub fn reader_9(mut arg: AnyPtr) -> AnyPtr {
                 __executes: 1,
             }));
             let _dtor___cleanup = {
-                let __address = (__cleanup.as_pointer());
+                let __address = __cleanup.as_pointer();
                 ScopeGuard::new(move || {
                     __cpp2rust_clean_up_1(__address.clone());
                 })
             };
             libcc2rs::c_read(
-                ({
+                {
                     let __idx0 = (0) as usize;
                     fds_8.with(|rc| rc.borrow()[__idx0])
-                }),
-                ((c.as_pointer()).to_any()),
-                (1_usize),
+                },
+                (c.as_pointer()).to_any(),
+                1_usize,
             );
-            ({ add_4((three_7.with(|v| v.as_pointer())).to_any()) });
-            (*__cleanup.borrow_mut()).__executes = (1);
+            {
+                add_4((three_7.with(|v| v.as_pointer())).to_any())
+            };
+            (*__cleanup.borrow_mut()).__executes = 1;
         }
-        (*__cleanup.borrow_mut()).__executes = (1);
+        (*__cleanup.borrow_mut()).__executes = 1;
     }
     return arg;
 }
@@ -188,7 +190,7 @@ pub fn exiter_10(mut arg: AnyPtr) -> AnyPtr {
             __executes: 1,
         }));
         let _dtor___cleanup = {
-            let __address = (__cleanup.as_pointer());
+            let __address = __cleanup.as_pointer();
             ScopeGuard::new(move || {
                 __cpp2rust_clean_up_1(__address.clone());
             })
@@ -202,17 +204,17 @@ pub fn exiter_10(mut arg: AnyPtr) -> AnyPtr {
                 __executes: 1,
             }));
             let _dtor___cleanup = {
-                let __address = (__cleanup.as_pointer());
+                let __address = __cleanup.as_pointer();
                 ScopeGuard::new(move || {
                     __cpp2rust_clean_up_1(__address.clone());
                 })
             };
-            (*__cleanup.borrow_mut()).__executes = (0);
+            (*__cleanup.borrow_mut()).__executes = 0;
         }
         if !(arg).is_null() {
-            libcc2rs::c_pthread_exit(((three_7.with(|v| v.as_pointer())).to_any()));
+            libcc2rs::c_pthread_exit((three_7.with(|v| v.as_pointer())).to_any());
         }
-        (*__cleanup.borrow_mut()).__executes = (1);
+        (*__cleanup.borrow_mut()).__executes = 1;
     }
     return (two_6.with(|v| v.as_pointer())).to_any();
 }
@@ -226,10 +228,10 @@ libcc2rs::shared_static!(
     pub static waiting_13: Value<i32> = Rc::new(RefCell::new(0_i32));
 );
 pub fn unlock_14(mut p: AnyPtr) {
-    libcc2rs::c_pthread_mutex_unlock((p.reinterpret_cast::<PthreadMutex>()));
+    libcc2rs::c_pthread_mutex_unlock(p.reinterpret_cast::<PthreadMutex>());
 }
 pub fn waiter_15(mut arg: AnyPtr) -> AnyPtr {
-    libcc2rs::c_pthread_mutex_lock((m_11.with(|v| v.as_pointer())));
+    libcc2rs::c_pthread_mutex_lock(m_11.with(|v| v.as_pointer()));
     let mut __do_while = true;
     'loop_: while __do_while || (false) {
         __do_while = false;
@@ -239,7 +241,7 @@ pub fn waiter_15(mut arg: AnyPtr) -> AnyPtr {
             __executes: 1,
         }));
         let _dtor___cleanup = {
-            let __address = (__cleanup.as_pointer());
+            let __address = __cleanup.as_pointer();
             ScopeGuard::new(move || {
                 __cpp2rust_clean_up_1(__address.clone());
             })
@@ -247,11 +249,11 @@ pub fn waiter_15(mut arg: AnyPtr) -> AnyPtr {
         waiting_13.with(|rc| *rc.borrow_mut() = 1);
         'loop_: while true {
             libcc2rs::c_pthread_cond_wait(
-                (cv_12.with(|v| v.as_pointer())),
-                (m_11.with(|v| v.as_pointer())),
+                cv_12.with(|v| v.as_pointer()),
+                m_11.with(|v| v.as_pointer()),
             );
         }
-        (*__cleanup.borrow_mut()).__executes = (1);
+        (*__cleanup.borrow_mut()).__executes = 1;
     }
     return arg;
 }
@@ -260,22 +262,24 @@ libcc2rs::shared_static!(
 );
 pub fn spinner_17(mut arg: AnyPtr) -> AnyPtr {
     let old: Value<i32> = Rc::new(RefCell::new(0_i32));
-    libcc2rs::c_pthread_setcancel((1_i32), (old.as_pointer()), false);
+    libcc2rs::c_pthread_setcancel(1_i32, old.as_pointer(), false);
     'loop_: while !(::libcc2rs::VolatileAccess::new().get({ stop_16.with(|rc| *rc.borrow()) }) != 0)
     {
-        libcc2rs::c_usleep((500_u32));
+        libcc2rs::c_usleep(500_u32);
     }
     ({ add_4((two_6.with(|v| v.as_pointer())).to_any()) });
-    libcc2rs::c_pthread_setcancel(({ (*old.borrow()) }), (Ptr::<i32>::null()), false);
+    libcc2rs::c_pthread_setcancel({ *old.borrow() }, Ptr::<i32>::null(), false);
     libcc2rs::end_if_cancelled();
-    ({ add_4((three_7.with(|v| v.as_pointer())).to_any()) });
+    {
+        add_4((three_7.with(|v| v.as_pointer())).to_any())
+    };
     return arg;
 }
 pub fn show_18(mut name: Ptr<i8>, mut result: AnyPtr) {
     printf!(
         b"%s %s:",
         (name).clone(),
-        if (result == (<AnyPtr>::from_int((-1_i32) as usize))) {
+        if result == (<AnyPtr>::from_int((-1_i32) as usize)) {
             Ptr::<i8>::from_string_literal(b"cancelled")
         } else {
             if !(result).is_null() {
@@ -287,15 +291,12 @@ pub fn show_18(mut name: Ptr<i8>, mut result: AnyPtr) {
     );
     {
         let mut i: i32 = 0;
-        'loop_: while (i < used_3.with(|rc| *rc.borrow())) {
+        'loop_: while i < used_3.with(|rc| *rc.borrow()) {
             'for_body: {
-                printf!(
-                    b" %d",
-                    ({
-                        let __idx0 = (i) as usize;
-                        order_2.with(|rc| rc.borrow()[__idx0])
-                    })
-                );
+                printf!(b" %d", {
+                    let __idx0 = (i) as usize;
+                    order_2.with(|rc| rc.borrow()[__idx0])
+                });
             }
             i.prefix_inc();
         }
@@ -328,7 +329,7 @@ pub fn sleeper_22(mut arg: AnyPtr) -> AnyPtr {
     'loop_: while !(::libcc2rs::VolatileAccess::new().get({ handled_19.with(|rc| *rc.borrow()) })
         != 0)
     {
-        libcc2rs::c_usleep((500_u32));
+        libcc2rs::c_usleep(500_u32);
     }
     return arg;
 }
@@ -342,7 +343,7 @@ fn main_0() -> i32 {
     match nix::unistd::pipe() {
         Ok((__r, __w)) => {
             (fds_8.with(|v| v.decay())).write(FdRegistry::register(__r));
-            elem!((fds_8.with(|v| v.decay())), 1).write(FdRegistry::register(__w));
+            elem!(fds_8.with(|v| v.decay()), 1).write(FdRegistry::register(__w));
             0
         }
         Err(__e) => {
@@ -351,102 +352,102 @@ fn main_0() -> i32 {
         }
     };
     libcc2rs::c_pthread_create(
-        (t.as_pointer()),
-        (Ptr::<PthreadAttr>::null()),
-        (FnPtr::<fn(AnyPtr) -> AnyPtr>::new(reader_9)),
-        (AnyPtr::default()),
+        t.as_pointer(),
+        Ptr::<PthreadAttr>::null(),
+        FnPtr::<fn(AnyPtr) -> AnyPtr>::new(reader_9),
+        AnyPtr::default(),
     );
-    libcc2rs::c_usleep((10000_u32));
-    printf!(b"%d\n", libcc2rs::c_pthread_cancel(({ (*t.borrow()) })));
-    libcc2rs::c_pthread_join(({ (*t.borrow()) }), (r.as_pointer()));
-    ({
+    libcc2rs::c_usleep(10000_u32);
+    printf!(b"%d\n", libcc2rs::c_pthread_cancel({ *t.borrow() }));
+    libcc2rs::c_pthread_join({ *t.borrow() }, r.as_pointer());
+    {
         show_18(Ptr::<i8>::from_string_literal(b"read"), {
             (*r.borrow()).clone()
         })
-    });
+    };
     libcc2rs::c_pthread_create(
-        (t.as_pointer()),
-        (Ptr::<PthreadAttr>::null()),
-        (FnPtr::<fn(AnyPtr) -> AnyPtr>::new(exiter_10)),
-        ((one_5.with(|v| v.as_pointer())).to_any()),
+        t.as_pointer(),
+        Ptr::<PthreadAttr>::null(),
+        FnPtr::<fn(AnyPtr) -> AnyPtr>::new(exiter_10),
+        (one_5.with(|v| v.as_pointer())).to_any(),
     );
-    libcc2rs::c_pthread_join(({ (*t.borrow()) }), (r.as_pointer()));
-    ({
+    libcc2rs::c_pthread_join({ *t.borrow() }, r.as_pointer());
+    {
         show_18(Ptr::<i8>::from_string_literal(b"exit"), {
             (*r.borrow()).clone()
         })
-    });
+    };
     libcc2rs::c_pthread_create(
-        (t.as_pointer()),
-        (Ptr::<PthreadAttr>::null()),
-        (FnPtr::<fn(AnyPtr) -> AnyPtr>::new(exiter_10)),
-        (AnyPtr::default()),
+        t.as_pointer(),
+        Ptr::<PthreadAttr>::null(),
+        FnPtr::<fn(AnyPtr) -> AnyPtr>::new(exiter_10),
+        AnyPtr::default(),
     );
-    libcc2rs::c_pthread_join(({ (*t.borrow()) }), (r.as_pointer()));
-    ({
+    libcc2rs::c_pthread_join({ *t.borrow() }, r.as_pointer());
+    {
         show_18(Ptr::<i8>::from_string_literal(b"return"), {
             (*r.borrow()).clone()
         })
-    });
+    };
     libcc2rs::c_pthread_create(
-        (t.as_pointer()),
-        (Ptr::<PthreadAttr>::null()),
-        (FnPtr::<fn(AnyPtr) -> AnyPtr>::new(waiter_15)),
-        (AnyPtr::default()),
+        t.as_pointer(),
+        Ptr::<PthreadAttr>::null(),
+        FnPtr::<fn(AnyPtr) -> AnyPtr>::new(waiter_15),
+        AnyPtr::default(),
     );
     'loop_: while true {
-        libcc2rs::c_pthread_mutex_lock((m_11.with(|v| v.as_pointer())));
+        libcc2rs::c_pthread_mutex_lock(m_11.with(|v| v.as_pointer()));
         let mut w: i32 = waiting_13.with(|rc| *rc.borrow());
-        libcc2rs::c_pthread_mutex_unlock((m_11.with(|v| v.as_pointer())));
-        if (w != 0) {
+        libcc2rs::c_pthread_mutex_unlock(m_11.with(|v| v.as_pointer()));
+        if w != 0 {
             break;
         }
-        libcc2rs::c_usleep((500_u32));
+        libcc2rs::c_usleep(500_u32);
     }
-    libcc2rs::c_pthread_cancel(({ (*t.borrow()) }));
-    libcc2rs::c_pthread_join(({ (*t.borrow()) }), (r.as_pointer()));
-    ({
+    libcc2rs::c_pthread_cancel({ *t.borrow() });
+    libcc2rs::c_pthread_join({ *t.borrow() }, r.as_pointer());
+    {
         show_18(Ptr::<i8>::from_string_literal(b"wait"), {
             (*r.borrow()).clone()
         })
-    });
+    };
     printf!(
         b"%d\n",
-        libcc2rs::c_pthread_mutex_trylock((m_11.with(|v| v.as_pointer())))
+        libcc2rs::c_pthread_mutex_trylock(m_11.with(|v| v.as_pointer()))
     );
     libcc2rs::c_pthread_create(
-        (t.as_pointer()),
-        (Ptr::<PthreadAttr>::null()),
-        (FnPtr::<fn(AnyPtr) -> AnyPtr>::new(spinner_17)),
-        (AnyPtr::default()),
+        t.as_pointer(),
+        Ptr::<PthreadAttr>::null(),
+        FnPtr::<fn(AnyPtr) -> AnyPtr>::new(spinner_17),
+        AnyPtr::default(),
     );
-    libcc2rs::c_pthread_cancel(({ (*t.borrow()) }));
-    libcc2rs::c_usleep((3000_u32));
+    libcc2rs::c_pthread_cancel({ *t.borrow() });
+    libcc2rs::c_usleep(3000_u32);
     {
         let __access = ::libcc2rs::VolatileAccess::new();
         stop_16.with(|rc| *rc.borrow_mut() = 1)
     };
-    libcc2rs::c_pthread_join(({ (*t.borrow()) }), (r.as_pointer()));
-    ({
+    libcc2rs::c_pthread_join({ *t.borrow() }, r.as_pointer());
+    {
         show_18(Ptr::<i8>::from_string_literal(b"disabled"), {
             (*r.borrow()).clone()
         })
-    });
-    libcc2rs::set_signal_handler((10), (FnPtr::<fn(i32)>::new(h_21)));
+    };
+    libcc2rs::set_signal_handler(10, FnPtr::<fn(i32)>::new(h_21));
     libcc2rs::c_pthread_create(
-        (t.as_pointer()),
-        (Ptr::<PthreadAttr>::null()),
-        (FnPtr::<fn(AnyPtr) -> AnyPtr>::new(sleeper_22)),
-        (AnyPtr::default()),
+        t.as_pointer(),
+        Ptr::<PthreadAttr>::null(),
+        FnPtr::<fn(AnyPtr) -> AnyPtr>::new(sleeper_22),
+        AnyPtr::default(),
     );
-    printf!(b"%d\n", libcc2rs::c_pthread_kill(({ (*t.borrow()) }), (0)));
-    printf!(b"%d\n", libcc2rs::c_pthread_kill(({ (*t.borrow()) }), (10)));
-    libcc2rs::c_pthread_join(({ (*t.borrow()) }), (r.as_pointer()));
+    printf!(b"%d\n", libcc2rs::c_pthread_kill({ *t.borrow() }, 0));
+    printf!(b"%d\n", libcc2rs::c_pthread_kill({ *t.borrow() }, 10));
+    libcc2rs::c_pthread_join({ *t.borrow() }, r.as_pointer());
     printf!(
         b"%d %d\n",
-        ((::libcc2rs::VolatileAccess::new().get({ handled_19.with(|rc| *rc.borrow()) }) == 10)
-            as i32),
-        ((((handled_by_20.with(|rc| *rc.borrow())) == ({ (*t.borrow()) })) as i32 != 0) as i32)
+        (::libcc2rs::VolatileAccess::new().get({ handled_19.with(|rc| *rc.borrow()) }) == 10)
+            as i32,
+        (((handled_by_20.with(|rc| *rc.borrow())) == ({ *t.borrow() })) as i32 != 0) as i32
     );
     return 0;
 }

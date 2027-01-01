@@ -60,18 +60,18 @@ impl B {
     pub fn f(this: LvalueRef<Self>, i: ParameterObject<I>, mut k: i32) -> i32 {
         let i = i.as_pointer();
         let this = this.as_pointer();
-        return ((field!(this, base).read() + field!(i, v).read()) + k);
+        return (field!(this, base).read() + field!(i, v).read()) + k;
     }
     pub fn g(this: LvalueRef<Self>, i: ParameterObject<C>, k: LvalueRef<Const<i32>>) -> i32 {
         let i = i.as_pointer();
         let this = this.as_pointer();
         let k = k.const_cast();
-        return ({ (field!(this, base).read() + field!(i, v).read()) } + { (k.read()) });
+        return { field!(this, base).read() + field!(i, v).read() } + { k.read() };
     }
     pub fn h(this: LvalueRef<Self>, i: LvalueRef<Const<I>>) -> i32 {
         let this = this.as_pointer();
         let i = i.const_cast();
-        return ({ field!(this, base).read() } + { field!(i, v).read() });
+        return { field!(this, base).read() } + { field!(i, v).read() };
     }
 }
 #[derive(TypeTraits)]
@@ -111,133 +111,91 @@ fn main_0() -> i32 {
     (*d.borrow_mut()).__base.base = 2;
     {
         temporary!(__tmp_0: Value<I > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        printf!(
-            b"%d\n",
-            ({
-                let __object = ({ rb_0((b.as_pointer())) });
-                temporary!(
-                    __tmp_0,
-                    I::constructor_1(__tmp_0.as_pointer(), ({ a_3(3,) }))
-                );
-                B::f(
-                    LvalueRef::bind(__object),
-                    ParameterObject::bind(__tmp_0.as_pointer()),
-                    ({ a_3(4) }),
-                )
-            })
-        )
+        printf!(b"%d\n", {
+            let __object = { rb_0(b.as_pointer()) };
+            temporary!(__tmp_0, I::constructor_1(__tmp_0.as_pointer(), { a_3(3,) }));
+            B::f(
+                LvalueRef::bind(__object),
+                ParameterObject::bind(__tmp_0.as_pointer()),
+                { a_3(4) },
+            )
+        })
     };
     {
         temporary!(__tmp_1: Value<C > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_2: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        printf!(
-            b"%d\n",
-            ({
-                let __object = ({ rb_0((b.as_pointer())) });
-                temporary!(
-                    __tmp_1,
-                    C::constructor_1(__tmp_1.as_pointer(), ({ a_3(3,) }))
-                );
-                temporary!(__tmp_2 = Rc::new(RefCell::new(({ a_3(4,) }))));
-                B::g(
-                    LvalueRef::bind(__object),
-                    ParameterObject::bind(__tmp_1.as_pointer()),
-                    LvalueRef::bind(__tmp_2.as_pointer()),
-                )
-            })
-        )
+        printf!(b"%d\n", {
+            let __object = { rb_0(b.as_pointer()) };
+            temporary!(__tmp_1, C::constructor_1(__tmp_1.as_pointer(), { a_3(3,) }));
+            temporary!(__tmp_2 = Rc::new(RefCell::new({ a_3(4,) })));
+            B::g(
+                LvalueRef::bind(__object),
+                ParameterObject::bind(__tmp_1.as_pointer()),
+                LvalueRef::bind(__tmp_2.as_pointer()),
+            )
+        })
     };
     {
         temporary!(__tmp_3: Value<I > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        printf!(
-            b"%d\n",
-            ({
-                let __object = ({ rb_0((b.as_pointer())) });
-                temporary!(
-                    __tmp_3,
-                    I::constructor_1(__tmp_3.as_pointer(), ({ a_3(3,) }))
-                );
-                B::h(
-                    LvalueRef::bind(__object),
-                    LvalueRef::bind(__tmp_3.as_pointer()),
-                )
-            })
-        )
+        printf!(b"%d\n", {
+            let __object = { rb_0(b.as_pointer()) };
+            temporary!(__tmp_3, I::constructor_1(__tmp_3.as_pointer(), { a_3(3,) }));
+            B::h(
+                LvalueRef::bind(__object),
+                LvalueRef::bind(__tmp_3.as_pointer()),
+            )
+        })
     };
     {
         temporary!(__tmp_4: Value<I > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        printf!(
-            b"%d\n",
-            ({
-                let __object = field_ptr!(({ rd_1((d.as_pointer()),) }), __base);
-                temporary!(
-                    __tmp_4,
-                    I::constructor_1(__tmp_4.as_pointer(), ({ a_3(3,) }))
-                );
-                B::f(
-                    LvalueRef::bind(__object),
-                    ParameterObject::bind(__tmp_4.as_pointer()),
-                    ({ a_3(4) }),
-                )
-            })
-        )
+        printf!(b"%d\n", {
+            let __object = field_ptr!({ rd_1(d.as_pointer(),) }, __base);
+            temporary!(__tmp_4, I::constructor_1(__tmp_4.as_pointer(), { a_3(3,) }));
+            B::f(
+                LvalueRef::bind(__object),
+                ParameterObject::bind(__tmp_4.as_pointer()),
+                { a_3(4) },
+            )
+        })
     };
     {
         temporary!(__tmp_5: Value<C > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_6: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        printf!(
-            b"%d\n",
-            ({
-                let __object = field_ptr!(({ rd_1((d.as_pointer()),) }), __base);
-                temporary!(
-                    __tmp_5,
-                    C::constructor_1(__tmp_5.as_pointer(), ({ a_3(3,) }))
-                );
-                temporary!(__tmp_6 = Rc::new(RefCell::new(({ a_3(4,) }))));
-                B::g(
-                    LvalueRef::bind(__object),
-                    ParameterObject::bind(__tmp_5.as_pointer()),
-                    LvalueRef::bind(__tmp_6.as_pointer()),
-                )
-            })
-        )
+        printf!(b"%d\n", {
+            let __object = field_ptr!({ rd_1(d.as_pointer(),) }, __base);
+            temporary!(__tmp_5, C::constructor_1(__tmp_5.as_pointer(), { a_3(3,) }));
+            temporary!(__tmp_6 = Rc::new(RefCell::new({ a_3(4,) })));
+            B::g(
+                LvalueRef::bind(__object),
+                ParameterObject::bind(__tmp_5.as_pointer()),
+                LvalueRef::bind(__tmp_6.as_pointer()),
+            )
+        })
     };
     {
         temporary!(__tmp_7: Value<I > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        printf!(
-            b"%d\n",
-            ({
-                let __object = field_ptr!(({ rd_1((d.as_pointer()),) }), __base);
-                temporary!(
-                    __tmp_7,
-                    I::constructor_1(__tmp_7.as_pointer(), ({ a_3(3,) }))
-                );
-                B::h(
-                    LvalueRef::bind(__object),
-                    LvalueRef::bind(__tmp_7.as_pointer()),
-                )
-            })
-        )
+        printf!(b"%d\n", {
+            let __object = field_ptr!({ rd_1(d.as_pointer(),) }, __base);
+            temporary!(__tmp_7, I::constructor_1(__tmp_7.as_pointer(), { a_3(3,) }));
+            B::h(
+                LvalueRef::bind(__object),
+                LvalueRef::bind(__tmp_7.as_pointer()),
+            )
+        })
     };
     {
         temporary!(__tmp_8: Value<C > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_9: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        printf!(
-            b"%d\n",
-            ({
-                let __object = ({ rr_2(LvalueRef::bind(b.as_pointer())) }).as_pointer();
-                temporary!(
-                    __tmp_8,
-                    C::constructor_1(__tmp_8.as_pointer(), ({ a_3(3,) }))
-                );
-                temporary!(__tmp_9 = Rc::new(RefCell::new(({ a_3(4,) }))));
-                B::g(
-                    LvalueRef::bind(__object),
-                    ParameterObject::bind(__tmp_8.as_pointer()),
-                    LvalueRef::bind(__tmp_9.as_pointer()),
-                )
-            })
-        )
+        printf!(b"%d\n", {
+            let __object = ({ rr_2(LvalueRef::bind(b.as_pointer())) }).as_pointer();
+            temporary!(__tmp_8, C::constructor_1(__tmp_8.as_pointer(), { a_3(3,) }));
+            temporary!(__tmp_9 = Rc::new(RefCell::new({ a_3(4,) })));
+            B::g(
+                LvalueRef::bind(__object),
+                ParameterObject::bind(__tmp_8.as_pointer()),
+                LvalueRef::bind(__tmp_9.as_pointer()),
+            )
+        })
     };
     0
 }
@@ -288,7 +246,7 @@ impl V {
         let i = i.as_pointer();
         let this = this.as_pointer();
         let k = k.const_cast();
-        return ({ (field!(this, b).read() + field!(i, v).read()) } + { (k.read()) });
+        return { field!(this, b).read() + field!(i, v).read() } + { k.read() };
     }
     pub fn constructor_1(this: Ptr<Self>) {
         field!(this, __vptr).write(VPtr::new(&V::__VTABLE_0));
@@ -361,7 +319,7 @@ impl W {
         let i = i.as_pointer();
         let this = this.as_pointer();
         let k = k.const_cast();
-        return ({ field!(i, v).read() } * { (k.read()) });
+        return { field!(i, v).read() } * { k.read() };
     }
     pub fn constructor_1(this: Ptr<Self>) {
         V::constructor_1(field_ptr!(this, __base));
@@ -410,7 +368,7 @@ impl O {
     pub fn operator_index(this: LvalueRef<Self>, i: ParameterObject<I>) -> i32 {
         let i = i.as_pointer();
         let this = this.as_pointer();
-        return (field!(this, n).read() + field!(i, v).read());
+        return field!(this, n).read() + field!(i, v).read();
     }
     pub fn operator_call(
         this: LvalueRef<Self>,
@@ -420,7 +378,7 @@ impl O {
         let i = i.as_pointer();
         let this = this.as_pointer();
         let j = j.const_cast();
-        return ({ (field!(this, n).read() + field!(i, v).read()) } + { (j.read()) });
+        return { field!(this, n).read() + field!(i, v).read() } + { j.read() };
     }
     pub fn operator_add_assign(this: LvalueRef<Self>, i: ParameterObject<I>) -> LvalueRef<O> {
         let i = i.as_pointer();
@@ -463,7 +421,7 @@ pub fn operator_shl_5(f: LvalueRef<F>, x: LvalueRef<Const<i32>>) -> LvalueRef<F>
     let f = f.as_pointer();
     let x = x.const_cast();
     {
-        let __rhs = (x.read());
+        let __rhs = x.read();
         field!(f, n).with_mut(|__v| *__v = *__v + __rhs)
     };
     return LvalueRef::bind((f).clone());
@@ -500,33 +458,30 @@ impl Run {
         {
             temporary!(__tmp_10: Value<I > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             temporary!(__tmp_11: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            printf!(
-                b"%d\n",
-                ({
-                    let __object = ({ rv_4((field_ptr!(w.as_pointer(), __base))) });
-                    temporary!(
-                        __tmp_10,
-                        I::constructor_1(__tmp_10.as_pointer(), ({ a_3(3,) }))
-                    );
-                    temporary!(__tmp_11 = Rc::new(RefCell::new(({ a_3(4,) }))));
-                    V::f_virtual(
-                        LvalueRef::bind(__object),
-                        ParameterObject::bind(__tmp_10.as_pointer()),
-                        LvalueRef::bind(__tmp_11.as_pointer()),
-                    )
-                })
-            )
+            printf!(b"%d\n", {
+                let __object = { rv_4(field_ptr!(w.as_pointer(), __base)) };
+                temporary!(
+                    __tmp_10,
+                    I::constructor_1(__tmp_10.as_pointer(), { a_3(3,) })
+                );
+                temporary!(__tmp_11 = Rc::new(RefCell::new({ a_3(4,) })));
+                V::f_virtual(
+                    LvalueRef::bind(__object),
+                    ParameterObject::bind(__tmp_10.as_pointer()),
+                    LvalueRef::bind(__tmp_11.as_pointer()),
+                )
+            })
         };
         let o: Value<O> = Rc::new(RefCell::new(<O>::default()));
         {
             temporary!(__tmp_12: Value<I > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             temporary!(__tmp_13: Value<I > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            ({
+            {
                 let __object = ({
                     let __object = ({ ro_7(LvalueRef::bind(o.as_pointer())) }).as_pointer();
                     temporary!(
                         __tmp_12,
-                        I::constructor_1(__tmp_12.as_pointer(), ({ a_3(1,) }))
+                        I::constructor_1(__tmp_12.as_pointer(), { a_3(1,) })
                     );
                     O::operator_shl(
                         LvalueRef::bind(__object),
@@ -536,89 +491,83 @@ impl Run {
                 .as_pointer();
                 temporary!(
                     __tmp_13,
-                    I::constructor_1(__tmp_13.as_pointer(), ({ a_3(2,) }))
+                    I::constructor_1(__tmp_13.as_pointer(), { a_3(2,) })
                 );
                 O::operator_shl(
                     LvalueRef::bind(__object),
                     ParameterObject::bind(__tmp_13.as_pointer()),
                 )
-            })
+            }
         };
         {
             temporary!(__tmp_14: Value<I > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            printf!(
-                b"%d\n",
-                ({
-                    let __object = ({ ro_7(LvalueRef::bind(o.as_pointer())) }).as_pointer();
-                    temporary!(
-                        __tmp_14,
-                        I::constructor_1(__tmp_14.as_pointer(), ({ a_3(3,) }))
-                    );
-                    O::operator_index(
-                        LvalueRef::bind(__object),
-                        ParameterObject::bind(__tmp_14.as_pointer()),
-                    )
-                })
-            )
+            printf!(b"%d\n", {
+                let __object = ({ ro_7(LvalueRef::bind(o.as_pointer())) }).as_pointer();
+                temporary!(
+                    __tmp_14,
+                    I::constructor_1(__tmp_14.as_pointer(), { a_3(3,) })
+                );
+                O::operator_index(
+                    LvalueRef::bind(__object),
+                    ParameterObject::bind(__tmp_14.as_pointer()),
+                )
+            })
         };
         {
             temporary!(__tmp_15: Value<I > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             temporary!(__tmp_16: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            printf!(
-                b"%d\n",
-                ({
-                    let __object = ({ ro_7(LvalueRef::bind(o.as_pointer())) }).as_pointer();
-                    temporary!(
-                        __tmp_15,
-                        I::constructor_1(__tmp_15.as_pointer(), ({ a_3(4,) }))
-                    );
-                    temporary!(__tmp_16 = Rc::new(RefCell::new(({ a_3(5,) }))));
-                    O::operator_call(
-                        LvalueRef::bind(__object),
-                        ParameterObject::bind(__tmp_15.as_pointer()),
-                        LvalueRef::bind(__tmp_16.as_pointer()),
-                    )
-                })
-            )
+            printf!(b"%d\n", {
+                let __object = ({ ro_7(LvalueRef::bind(o.as_pointer())) }).as_pointer();
+                temporary!(
+                    __tmp_15,
+                    I::constructor_1(__tmp_15.as_pointer(), { a_3(4,) })
+                );
+                temporary!(__tmp_16 = Rc::new(RefCell::new({ a_3(5,) })));
+                O::operator_call(
+                    LvalueRef::bind(__object),
+                    ParameterObject::bind(__tmp_15.as_pointer()),
+                    LvalueRef::bind(__tmp_16.as_pointer()),
+                )
+            })
         };
         {
             temporary!(__tmp_17: Value<I > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            ({
+            {
                 temporary!(
                     __tmp_17,
-                    I::constructor_1(__tmp_17.as_pointer(), ({ a_3(6,) }))
+                    I::constructor_1(__tmp_17.as_pointer(), { a_3(6,) })
                 );
                 O::operator_add_assign(
                     LvalueRef::bind(({ ro_7(LvalueRef::bind(o.as_pointer())) }).as_pointer()),
                     ParameterObject::bind(__tmp_17.as_pointer()),
                 )
-            })
+            }
         };
         printf!(b"%d\n", { (*o.borrow()).n });
         let f: Value<F> = Rc::new(RefCell::new(<F>::default()));
         {
             temporary!(__tmp_18: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             temporary!(__tmp_19: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            ({
+            {
                 let _f: Ptr<F> = ({
                     let _f: Ptr<F> = ({ rf_8(LvalueRef::bind(f.as_pointer())) }).as_pointer();
-                    temporary!(__tmp_18 = Rc::new(RefCell::new(({ a_3(1,) }))));
+                    temporary!(__tmp_18 = Rc::new(RefCell::new({ a_3(1,) })));
                     operator_shl_5(LvalueRef::bind(_f), LvalueRef::bind(__tmp_18.as_pointer()))
                 })
                 .as_pointer();
-                temporary!(__tmp_19 = Rc::new(RefCell::new(({ a_3(2,) }))));
+                temporary!(__tmp_19 = Rc::new(RefCell::new({ a_3(2,) })));
                 operator_shl_5(LvalueRef::bind(_f), LvalueRef::bind(__tmp_19.as_pointer()))
-            })
+            }
         };
         {
             temporary!(__tmp_20: Value<I > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             temporary!(__tmp_21: Value<I > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            ({
+            {
                 let _f: Ptr<F> = ({
                     let _f: Ptr<F> = ({ rf_8(LvalueRef::bind(f.as_pointer())) }).as_pointer();
                     temporary!(
                         __tmp_20,
-                        I::constructor_1(__tmp_20.as_pointer(), ({ a_3(3,) }))
+                        I::constructor_1(__tmp_20.as_pointer(), { a_3(3,) })
                     );
                     operator_shr_6(
                         LvalueRef::bind(_f),
@@ -628,13 +577,13 @@ impl Run {
                 .as_pointer();
                 temporary!(
                     __tmp_21,
-                    I::constructor_1(__tmp_21.as_pointer(), ({ a_3(4,) }))
+                    I::constructor_1(__tmp_21.as_pointer(), { a_3(4,) })
                 );
                 operator_shr_6(
                     LvalueRef::bind(_f),
                     ParameterObject::bind(__tmp_21.as_pointer()),
                 )
-            })
+            }
         };
         printf!(b"%d\n", { (*f.borrow()).n });
     }

@@ -43,42 +43,42 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    assert!(({ (*p_mut_0.with(Value::clone).borrow()).is_null() }));
-    assert!(({ (*p_const_1.with(Value::clone).borrow()).is_null() }));
-    assert!(({ (*cp_2.with(Value::clone).borrow()).is_null() }));
+    assert!({ (*p_mut_0.with(Value::clone).borrow()).is_null() });
+    assert!({ (*p_const_1.with(Value::clone).borrow()).is_null() });
+    assert!({ (*cp_2.with(Value::clone).borrow()).is_null() });
     {
         let mut i: i32 = 0;
-        'loop_: while (i < 4) {
+        'loop_: while i < 4 {
             'for_body: {
                 assert!(
-                    (({
+                    ({
                         let __idx0 = (i) as usize;
                         arr_of_ptr_3.with(|rc| rc.borrow()[__idx0].clone())
                     })
-                    .is_null())
+                    .is_null()
                 );
             }
             i.prefix_inc();
         }
     }
-    assert!(({ (*pp_4.with(Value::clone).borrow()).is_null() }));
+    assert!({ (*pp_4.with(Value::clone).borrow()).is_null() });
     {
         let mut i: i32 = 0;
-        'loop_: while (i < 3) {
+        'loop_: while i < 3 {
             'for_body: {
                 assert!(
-                    (({
+                    ({
                         let __idx0 = (i) as usize;
                         const_arr_of_ptr_5.with(|rc| rc.borrow()[__idx0].clone())
                     })
-                    .is_null())
+                    .is_null()
                 );
             }
             i.prefix_inc();
         }
     }
-    assert!(({ (*cp_explicit_null_6.with(Value::clone).borrow()).is_null() }));
-    assert!(({ (*p_zero_7.with(Value::clone).borrow()).is_null() }));
+    assert!({ (*cp_explicit_null_6.with(Value::clone).borrow()).is_null() });
+    assert!({ (*p_zero_7.with(Value::clone).borrow()).is_null() });
     return 0;
 }
 pub fn __cpp2rust_init_globals() {

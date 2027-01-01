@@ -22,13 +22,13 @@ impl Counted {
     }
     pub fn constructor_2(this: Ptr<Self>, o: LvalueRef<Const<Counted>>) {
         let o = o.const_cast();
-        field!(this, copies).write((field!(o, copies).read() + 1));
+        field!(this, copies).write(field!(o, copies).read() + 1);
         field!(this, moves).write(field!(o, moves).read());
     }
     pub fn constructor_3(this: Ptr<Self>, o: RvalueRef<Counted>) {
         let o = o.as_pointer();
         field!(this, copies).write(field!(o, copies).read());
-        field!(this, moves).write((field!(o, moves).read() + 1));
+        field!(this, moves).write(field!(o, moves).read() + 1);
     }
 }
 impl Default for Counted {
@@ -88,51 +88,45 @@ fn main_0() -> i32 {
             }));
         },
         || -> i32 {
-            return (({ (*c.borrow()).copies } * 10) + { (*c.borrow()).moves });
+            return ({ (*c.borrow()).copies } * 10) + { (*c.borrow()).moves };
         }
     )));
-    assert!(({ (({ (*f.borrow()).call() }) == 10) }));
+    assert!({ ({ (*f.borrow()).call() }) == 10 });
     let g: Value<FnPtr<fn() -> i32>> = Rc::new(RefCell::new((*f.borrow()).copy_from()));
-    assert!(({ (({ (*g.borrow()).call() }) == 20) }));
-    assert!(({ (({ (*f.borrow()).call() }) == 10) }));
+    assert!({ ({ (*g.borrow()).call() }) == 20 });
+    assert!({ ({ (*f.borrow()).call() }) == 10 });
     let h: Value<FnPtr<fn() -> i32>> = Rc::new(RefCell::new((*f.borrow()).move_from()));
-    assert!(({ (({ (*h.borrow()).call() }) == 11) }));
+    assert!({ ({ (*h.borrow()).call() }) == 11 });
     let mut returned: i32 = {
         temporary!(__tmp_0: Value<Counted > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         field!(
-            temporary!(
-                __tmp_0,
-                ({
-                    lambda!(
-                        {
-                            #[copy_constructor(Counted::constructor_2)]
-                            #[move_constructor(Counted::constructor_3)]
-                            let c: Value<Counted> = Rc::new(RefCell::new({
-                                let __v: Value<Counted> =
-                                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                                Counted::constructor_2(
-                                    __v.as_pointer(),
-                                    LvalueRef::bind(c.as_pointer()),
-                                );
-                                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-                            }));
-                        },
-                        |__return: Ptr<Counted>| {
+            temporary!(__tmp_0, {
+                lambda!(
+                    {
+                        #[copy_constructor(Counted::constructor_2)]
+                        #[move_constructor(Counted::constructor_3)]
+                        let c: Value<Counted> = Rc::new(RefCell::new({
+                            let __v: Value<Counted> =
+                                Rc::new(RefCell::new(ZeroInitialization::zero_init()));
                             Counted::constructor_2(
-                                __return.clone(),
+                                __v.as_pointer(),
                                 LvalueRef::bind(c.as_pointer()),
                             );
-                            return;
-                        }
-                    )
-                    .call(__tmp_0.as_pointer())
-                })
-            ),
+                            Rc::try_unwrap(__v).ok().unwrap().into_inner()
+                        }));
+                    },
+                    |__return: Ptr<Counted>| {
+                        Counted::constructor_2(__return.clone(), LvalueRef::bind(c.as_pointer()));
+                        return;
+                    }
+                )
+                .call(__tmp_0.as_pointer())
+            }),
             copies
         )
         .read()
     };
-    assert!((returned == 2));
+    assert!(returned == 2);
     let arr: Value<Box<[Counted]>> = Rc::new(RefCell::new(
         (0..2)
             .map(|_| <Counted>::default())
@@ -156,16 +150,16 @@ fn main_0() -> i32 {
             }));
         },
         || -> i32 {
-            return ({ (*arr.borrow())[(0) as usize].copies } + {
+            return { (*arr.borrow())[(0) as usize].copies } + {
                 (*arr.borrow())[(1) as usize].copies
-            });
+            };
         }
     )));
-    assert!(({ (({ (*a.borrow()).call() }) == 2) }));
+    assert!({ ({ (*a.borrow()).call() }) == 2 });
     let a2: Value<FnPtr<fn() -> i32>> = Rc::new(RefCell::new((*a.borrow()).copy_from()));
-    assert!(({ (({ (*a2.borrow()).call() }) == 4) }));
+    assert!({ ({ (*a2.borrow()).call() }) == 4 });
     let a3: Value<FnPtr<fn() -> i32>> = Rc::new(RefCell::new((*a.borrow()).move_from()));
-    assert!(({ (({ (*a3.borrow()).call() }) == 2) }));
+    assert!({ ({ (*a3.borrow()).call() }) == 2 });
     {
         let m: Value<FnPtr<fn()>> = Rc::new(RefCell::new(lambda!(
             {
@@ -179,7 +173,7 @@ fn main_0() -> i32 {
         let m2: Value<FnPtr<fn()>> = Rc::new(RefCell::new((*m.borrow()).move_from()));
         let _dtor_m2 = DestroyGuard::new(&m2);
     }
-    assert!((drops_0.with(|rc| *rc.borrow()) == 2));
+    assert!(drops_0.with(|rc| *rc.borrow()) == 2);
     {
         let k: Value<FnPtr<fn()>> = Rc::new(RefCell::new(lambda!(
             {
@@ -193,7 +187,7 @@ fn main_0() -> i32 {
         let k2: Value<FnPtr<fn()>> = Rc::new(RefCell::new((*k.borrow()).copy_from()));
         let _dtor_k2 = DestroyGuard::new(&k2);
     }
-    assert!((drops_0.with(|rc| *rc.borrow()) == 4));
+    assert!(drops_0.with(|rc| *rc.borrow()) == 4);
     {
         let inner: Value<FnPtr<fn()>> = Rc::new(RefCell::new(lambda!(
             {
@@ -213,7 +207,7 @@ fn main_0() -> i32 {
         )));
         let _dtor_outer = DestroyGuard::new(&outer);
     }
-    assert!((drops_0.with(|rc| *rc.borrow()) == 6));
+    assert!(drops_0.with(|rc| *rc.borrow()) == 6);
     return 0;
 }
 pub fn __cpp2rust_init_globals() {

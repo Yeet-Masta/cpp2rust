@@ -95,21 +95,31 @@ impl Destructible for LifetimeTracked {
     }
 }
 pub fn test_5() {
-    ({ HasConstexprCtor::reset() });
+    {
+        HasConstexprCtor::reset()
+    };
     object!(k, HasConstexprCtor::constructor_1(5));
     let mut pm: DataMemberPointer =
         DataMemberPointer::from_offset(offset_of_field!(HasConstexprCtor, m) as isize);
-    let f: Value<FnPtr<fn() -> i32>> = Rc::new(RefCell::new(FnPtr::<fn() -> i32>::new(
-        || -> i32 {
+    let f: Value<FnPtr<fn() -> i32>> =
+        Rc::new(RefCell::new(FnPtr::<fn() -> i32>::new(|| -> i32 {
             {
-                return (Rc::new(RefCell::new(( { let __v: Value<HasConstexprCtor > = Rc::new(RefCell::new(ZeroInitialization::zero_init())); HasConstexprCtor::constructor_1(__v.as_pointer(), 5 ) ;
-Rc::try_unwrap(__v).ok().unwrap().into_inner() } ) )).as_pointer().member::<i32 >(( DataMemberPointer::from_offset(offset_of_field!(HasConstexprCtor, m) as isize) ) ).read()) ;
+                return Rc::new(RefCell::new({
+                    let __v: Value<HasConstexprCtor> =
+                        Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                    HasConstexprCtor::constructor_1(__v.as_pointer(), 5);
+                    Rc::try_unwrap(__v).ok().unwrap().into_inner()
+                }))
+                .as_pointer()
+                .member::<i32>(DataMemberPointer::from_offset(
+                    offset_of_field!(HasConstexprCtor, m) as isize,
+                ))
+                .read();
             }
-        },
-    )));
-    assert!((copyCount_0.with(|rc| *rc.borrow()) == 0));
-    assert!(({ (({ (*f.borrow()).call() }) == 5) }));
-    assert!((copyCount_0.with(|rc| *rc.borrow()) == 0));
+        })));
+    assert!(copyCount_0.with(|rc| *rc.borrow()) == 0);
+    assert!({ ({ (*f.borrow()).call() }) == 5 });
+    assert!(copyCount_0.with(|rc| *rc.borrow()) == 0);
 }
 thread_local!(
     pub static derived_calls_6: Value<i32> = Rc::new(RefCell::new(0_i32));
@@ -292,9 +302,11 @@ pub fn test_7() {
         p4_1_pure_virtual_member_pointer_OverridesPureVirtual::constructor_1()
     );
     let mut p: Ptr<p4_1_pure_virtual_member_pointer_HasPureVirtual> =
-        (field_ptr!(d.as_pointer(), __base));
-    ({ pm.call(LvalueRef::bind((p).clone())) });
-    assert!((derived_calls_6.with(|rc| *rc.borrow()) == 1));
+        field_ptr!(d.as_pointer(), __base);
+    {
+        pm.call(LvalueRef::bind((p).clone()))
+    };
+    assert!(derived_calls_6.with(|rc| *rc.borrow()) == 1);
 }
 thread_local!(
     pub static base_calls_8: Value<i32> = Rc::new(RefCell::new(0_i32));
@@ -439,11 +451,11 @@ impl p4_1_pure_virtual_qualified_call_OverridesPureVirtual {
     pub fn f(this: LvalueRef<Self>) {
         let this = this.as_pointer();
         (*derived_calls_9.with(Value::clone).borrow_mut()).prefix_inc();
-        ({
+        {
             p4_1_pure_virtual_qualified_call_HasPureVirtual::f(LvalueRef::bind(field_ptr!(
                 this, __base
             )))
-        });
+        };
     }
     pub fn constructor_1(this: Ptr<Self>) {
         p4_1_pure_virtual_qualified_call_HasPureVirtual::constructor_1(field_ptr!(this, __base));
@@ -484,18 +496,20 @@ pub fn test_10() {
         p4_1_pure_virtual_qualified_call_OverridesPureVirtual::constructor_1()
     );
     let mut p: Ptr<p4_1_pure_virtual_qualified_call_HasPureVirtual> =
-        (field_ptr!(d.as_pointer(), __base));
-    ({ p4_1_pure_virtual_qualified_call_HasPureVirtual::f_virtual(LvalueRef::bind((p).clone())) });
-    assert!((derived_calls_9.with(|rc| *rc.borrow()) == 1));
-    assert!((base_calls_8.with(|rc| *rc.borrow()) == 1));
-    ({
+        field_ptr!(d.as_pointer(), __base);
+    {
+        p4_1_pure_virtual_qualified_call_HasPureVirtual::f_virtual(LvalueRef::bind((p).clone()))
+    };
+    assert!(derived_calls_9.with(|rc| *rc.borrow()) == 1);
+    assert!(base_calls_8.with(|rc| *rc.borrow()) == 1);
+    {
         p4_1_pure_virtual_qualified_call_HasPureVirtual::f(LvalueRef::bind(field_ptr!(
             d.as_pointer(),
             __base
         )))
-    });
-    assert!((derived_calls_9.with(|rc| *rc.borrow()) == 1));
-    assert!((base_calls_8.with(|rc| *rc.borrow()) == 2));
+    };
+    assert!(derived_calls_9.with(|rc| *rc.borrow()) == 1);
+    assert!(base_calls_8.with(|rc| *rc.borrow()) == 2);
 }
 #[derive(TypeTraits)]
 #[is_copy_constructible]
@@ -533,14 +547,16 @@ impl p6_evaluated_binding_is_captured_HasTwoMembers {
     }
 }
 pub fn test_11() {
-    ({ LifetimeTracked::reset() });
-    object!(p, (p6_evaluated_binding_is_captured_HasTwoMembers), |p| {
+    {
+        LifetimeTracked::reset()
+    };
+    object!(p, p6_evaluated_binding_is_captured_HasTwoMembers, |p| {
         LifetimeTracked::constructor_1(field_ptr!(p.clone(), a));
         LifetimeTracked::constructor_1(field_ptr!(p.clone(), b));
     });
-    assert!((ctorCount_1.with(|rc| *rc.borrow()) == 2));
+    assert!(ctorCount_1.with(|rc| *rc.borrow()) == 2);
     let __decomp_12: Ptr<p6_evaluated_binding_is_captured_HasTwoMembers> = p.as_pointer();
-    assert!((copyCount_2.with(|rc| *rc.borrow()) == 0));
+    assert!(copyCount_2.with(|rc| *rc.borrow()) == 0);
     let f: Value<FnPtr<fn()>> = Rc::new(RefCell::new(lambda!(
         {
             #[copy_constructor(LifetimeTracked::constructor_2)]
@@ -555,25 +571,37 @@ pub fn test_11() {
             }));
         },
         || {
-            ({ LifetimeTracked::use_(LvalueRef::bind(a.as_pointer())) });
+            {
+                LifetimeTracked::use_(LvalueRef::bind(a.as_pointer()))
+            };
         }
     )));
     let _dtor_f = DestroyGuard::new(&f);
-    assert!((copyCount_2.with(|rc| *rc.borrow()) == 1));
-    ({ (*f.borrow()).call() });
-    assert!((copyCount_2.with(|rc| *rc.borrow()) == 1));
-    assert!((useCount_4.with(|rc| *rc.borrow()) == 1));
-    assert!(({ (*p.borrow()).a.uses } == 0));
+    assert!(copyCount_2.with(|rc| *rc.borrow()) == 1);
+    {
+        (*f.borrow()).call()
+    };
+    assert!(copyCount_2.with(|rc| *rc.borrow()) == 1);
+    assert!(useCount_4.with(|rc| *rc.borrow()) == 1);
+    assert!({ (*p.borrow()).a.uses } == 0);
 }
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    ({ test_5() });
-    ({ test_7() });
-    ({ test_10() });
-    ({ test_11() });
+    {
+        test_5()
+    };
+    {
+        test_7()
+    };
+    {
+        test_10()
+    };
+    {
+        test_11()
+    };
     return 0;
 }
 pub fn __cpp2rust_init_globals() {

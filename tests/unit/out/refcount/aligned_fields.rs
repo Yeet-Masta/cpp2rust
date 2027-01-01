@@ -50,7 +50,7 @@ pub struct Holder {
 impl Holder {
     pub fn constructor_1(this: Ptr<Self>, x: LvalueRef<i32>) {
         let x = x.as_pointer();
-        field!(this, c).write(('h' as i8));
+        field!(this, c).write('h' as i8);
         field!(this, b).write(Big { a: 4 });
         field!(this, r).write((x).clone());
     }
@@ -137,9 +137,9 @@ fn main_0() -> i32 {
     );
     printf!(
         b"%d %d\n",
-        ((((field_ptr!(l.as_pointer(), v)).to_int()).wrapping_rem(16_usize)) as i32),
-        ((((field_ptr!(l.as_pointer(), e)).to_int())
-            .wrapping_sub((field_ptr!(l.as_pointer(), d)).to_int())) as i32)
+        (((field_ptr!(l.as_pointer(), v)).to_int()).wrapping_rem(16_usize)) as i32,
+        (((field_ptr!(l.as_pointer(), e)).to_int())
+            .wrapping_sub((field_ptr!(l.as_pointer(), d)).to_int())) as i32
     );
     let x: Value<i32> = Rc::new(RefCell::new(3));
     object!(h, Holder::constructor_1(LvalueRef::bind(x.as_pointer())));
@@ -147,15 +147,15 @@ fn main_0() -> i32 {
         b"%zu %d %d %d\n",
         96usize,
         { (*h.borrow()).b.a },
-        ({ (*h.borrow()).r.clone() }.read()),
-        ((((field_ptr!(h.as_pointer(), b)).to_int()).wrapping_rem(32_usize)) as i32)
+        { (*h.borrow()).r.clone() }.read(),
+        (((field_ptr!(h.as_pointer(), b)).to_int()).wrapping_rem(32_usize)) as i32
     );
     let d: Value<Der> = Rc::new(RefCell::new(<Der>::default()));
     printf!(
         b"%zu %d %c\n",
         16usize,
         { (*d.borrow()).k },
-        ({ { (*d.borrow()).__base }.c } as i32)
+        { { (*d.borrow()).__base }.c } as i32
     );
     let mut m: Mix = Mix {
         s: 1_i16,
@@ -166,9 +166,9 @@ fn main_0() -> i32 {
     printf!(
         b"%zu %d %d %d\n",
         16usize,
-        (m.s as i32),
-        (m.f as i32),
-        (m.t as i32)
+        m.s as i32,
+        m.f as i32,
+        m.t as i32
     );
     let mut n: Ptr<Line> = Ptr::alloc(Line {
         c: ('x' as i8),
@@ -178,10 +178,10 @@ fn main_0() -> i32 {
     });
     printf!(
         b"%c%d%c%c\n",
-        (field!(n, c).read() as i32),
+        field!(n, c).read() as i32,
         field!(n, v).read(),
-        (field!(n, d).read() as i32),
-        (field!(n, e).read() as i32)
+        field!(n, d).read() as i32,
+        field!(n, e).read() as i32
     );
     n.delete();
     0

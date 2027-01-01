@@ -147,7 +147,7 @@ impl Outer_A {
     }
     pub fn f(this: LvalueRef<Self>, mut v: i32) -> i32 {
         let this = this.as_pointer();
-        return (v + field!(this, k).read());
+        return v + field!(this, k).read();
     }
     pub fn constructor_3(this: Ptr<Self>, _a0: LvalueRef<Const<Outer_A>>) {
         let _a0 = _a0.const_cast();
@@ -185,7 +185,7 @@ pub struct Outer_H {
 pub struct Outer {}
 pub fn call_0(v: LvalueRef<Outer_V>) -> i32 {
     let v = v.as_pointer();
-    return ({ Outer_V::f_virtual(LvalueRef::bind((v).clone()), 1) });
+    return { Outer_V::f_virtual(LvalueRef::bind((v).clone()), 1) };
 }
 pub fn main() {
     __cpp2rust_init_globals();
@@ -196,8 +196,8 @@ fn main_0() -> i32 {
     let v: Ptr<Outer_V> = field_ptr!(a.as_pointer(), __base);
     printf!(
         b"%d %d\n",
-        ({ Outer_V::f_virtual(LvalueRef::bind((v).clone()), 4,) }),
-        ({ call_0(LvalueRef::bind(field_ptr!(a.as_pointer(), __base)),) })
+        { Outer_V::f_virtual(LvalueRef::bind((v).clone()), 4,) },
+        { call_0(LvalueRef::bind(field_ptr!(a.as_pointer(), __base)),) }
     );
     0
 }

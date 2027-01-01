@@ -25,16 +25,16 @@ pub unsafe fn test_0() {
         first: 3,
         second: 4,
     };
-    let mut p: *mut p3_arrow_star_HasTwoInts = (&mut obj as *mut p3_arrow_star_HasTwoInts);
-    assert!(((*(p).wrapping_byte_offset((pm).offset()).cast::<i32>()) == (4)));
+    let mut p: *mut p3_arrow_star_HasTwoInts = &mut obj as *mut p3_arrow_star_HasTwoInts;
+    assert!((*(p).wrapping_byte_offset((pm).offset()).cast::<i32>()) == (4));
     (*(p).wrapping_byte_offset((pm).offset()).cast::<i32>()) = 5;
-    assert!(((obj.second) == (5)));
-    assert!(((obj.first) == (3)));
+    assert!((obj.second) == (5));
+    assert!((obj.first) == (3));
     assert!(
-        ((&mut (*(p).wrapping_byte_offset((pm).offset()).cast::<i32>()) as *mut i32)
+        (&mut (*(p).wrapping_byte_offset((pm).offset()).cast::<i32>()) as *mut i32)
             == (&mut (*(&mut (*p) as *mut p3_arrow_star_HasTwoInts)
                 .wrapping_byte_offset((pm).offset())
-                .cast::<i32>()) as *mut i32))
+                .cast::<i32>()) as *mut i32)
     );
 }
 #[repr(C)]
@@ -57,12 +57,12 @@ pub static mut object_4: libcc2rs::LazyStatic<p4_object_expression_sequenced_fir
     });
 pub unsafe fn select_object_5() -> LvalueRef<p4_object_expression_sequenced_first_HasValue> {
     (*libcc2rs::LazyStatic::get(&raw mut object_stamp_2)) =
-        (*(*libcc2rs::LazyStatic::get(&raw mut sequence_1)).prefix_inc());
+        *(*libcc2rs::LazyStatic::get(&raw mut sequence_1)).prefix_inc();
     return LvalueRef::bind(&mut (*libcc2rs::LazyStatic::get(&raw mut object_4)));
 }
 pub unsafe fn select_member_6() -> DataMemberPointer {
     (*libcc2rs::LazyStatic::get(&raw mut member_stamp_3)) =
-        (*(*libcc2rs::LazyStatic::get(&raw mut sequence_1)).prefix_inc());
+        *(*libcc2rs::LazyStatic::get(&raw mut sequence_1)).prefix_inc();
     return DataMemberPointer::from_offset(::std::mem::offset_of!(
         p4_object_expression_sequenced_first_HasValue,
         value
@@ -70,13 +70,13 @@ pub unsafe fn select_member_6() -> DataMemberPointer {
 }
 pub unsafe fn test_7() {
     assert!(
-        ((*((select_object_5()).as_ptr() as *mut p4_object_expression_sequenced_first_HasValue)
+        (*((select_object_5()).as_ptr() as *mut p4_object_expression_sequenced_first_HasValue)
             .wrapping_byte_offset((select_member_6()).offset())
             .cast::<i32>())
-            == (7))
+            == (7)
     );
-    assert!(((*libcc2rs::LazyStatic::get(&raw mut object_stamp_2)) == (1)));
-    assert!(((*libcc2rs::LazyStatic::get(&raw mut member_stamp_3)) == (2)));
+    assert!((*libcc2rs::LazyStatic::get(&raw mut object_stamp_2)) == (1));
+    assert!((*libcc2rs::LazyStatic::get(&raw mut member_stamp_3)) == (2));
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -98,17 +98,17 @@ pub unsafe fn test_8() {
             second: 4,
         };
     assert!(
-        ((&mut (*(&mut obj as *mut p6_data_member_of_lvalue_is_lvalue_HasTwoInts)
+        (&mut (*(&mut obj as *mut p6_data_member_of_lvalue_is_lvalue_HasTwoInts)
             .wrapping_byte_offset((pm).offset())
             .cast::<i32>()) as *mut i32)
-            == (&mut obj.second as *mut i32))
+            == (&mut obj.second as *mut i32)
     );
     let ref_: *mut i32 = &mut (*(&mut obj as *mut p6_data_member_of_lvalue_is_lvalue_HasTwoInts)
         .wrapping_byte_offset((pm).offset())
         .cast::<i32>());
     (*ref_) = 5;
-    assert!(((obj.second) == (5)));
-    assert!(((obj.first) == (3)));
+    assert!((obj.second) == (5));
+    assert!((obj.first) == (3));
 }
 pub static mut copyCount_9: libcc2rs::LazyStatic<i32> = libcc2rs::LazyStatic::new(|| unsafe { 0 });
 pub static mut moveCount_10: libcc2rs::LazyStatic<i32> = libcc2rs::LazyStatic::new(|| unsafe { 0 });
@@ -124,7 +124,7 @@ impl p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves {
         this: *mut Self,
         _a0: LvalueRef<Const<p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves>>,
     ) {
-        let _a0 = (_a0.as_ptr() as *const p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves);
+        let _a0 = _a0.as_ptr() as *const p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves;
         (&raw mut (*this).__empty).write(0);
         (*libcc2rs::LazyStatic::get(&raw mut copyCount_9)).prefix_inc();
     }
@@ -132,7 +132,7 @@ impl p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves {
         this: *mut Self,
         _a0: RvalueRef<p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves>,
     ) {
-        let _a0 = (_a0.as_ptr() as *mut p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves);
+        let _a0 = _a0.as_ptr() as *mut p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves;
         (&raw mut (*this).__empty).write(0);
         (*libcc2rs::LazyStatic::get(&raw mut moveCount_10)).prefix_inc();
     }
@@ -149,7 +149,7 @@ impl p6_data_member_of_rvalue_is_xvalue_HoldsCounted {
         this: *mut Self,
         _a0: LvalueRef<Const<p6_data_member_of_rvalue_is_xvalue_HoldsCounted>>,
     ) {
-        let _a0 = (_a0.as_ptr() as *const p6_data_member_of_rvalue_is_xvalue_HoldsCounted);
+        let _a0 = _a0.as_ptr() as *const p6_data_member_of_rvalue_is_xvalue_HoldsCounted;
         p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves::constructor_2(
             &raw mut (*this).member,
             LvalueRef::bind(&(*_a0).member),
@@ -159,7 +159,7 @@ impl p6_data_member_of_rvalue_is_xvalue_HoldsCounted {
         this: *mut Self,
         _a0: RvalueRef<p6_data_member_of_rvalue_is_xvalue_HoldsCounted>,
     ) {
-        let _a0 = (_a0.as_ptr() as *mut p6_data_member_of_rvalue_is_xvalue_HoldsCounted);
+        let _a0 = _a0.as_ptr() as *mut p6_data_member_of_rvalue_is_xvalue_HoldsCounted;
         p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves::constructor_3(
             &raw mut (*this).member,
             RvalueRef::bind(&mut (*_a0).member),
@@ -181,8 +181,8 @@ pub unsafe fn test_11() {
                 .cast::<p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves>())
         ))
     );
-    assert!(((*libcc2rs::LazyStatic::get(&raw mut copyCount_9)) == (1)));
-    assert!(((*libcc2rs::LazyStatic::get(&raw mut moveCount_10)) == (0)));
+    assert!((*libcc2rs::LazyStatic::get(&raw mut copyCount_9)) == (1));
+    assert!((*libcc2rs::LazyStatic::get(&raw mut moveCount_10)) == (0));
     object!(
         from_xvalue,
         p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves::constructor_3(RvalueRef::bind(
@@ -191,8 +191,8 @@ pub unsafe fn test_11() {
                 .cast::<p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves>())
         ))
     );
-    assert!(((*libcc2rs::LazyStatic::get(&raw mut copyCount_9)) == (1)));
-    assert!(((*libcc2rs::LazyStatic::get(&raw mut moveCount_10)) == (1)));
+    assert!((*libcc2rs::LazyStatic::get(&raw mut copyCount_9)) == (1));
+    assert!((*libcc2rs::LazyStatic::get(&raw mut moveCount_10)) == (1));
 }
 pub fn main() {
     unsafe {

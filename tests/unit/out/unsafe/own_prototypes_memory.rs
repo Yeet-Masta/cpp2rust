@@ -14,13 +14,13 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut p: *mut i32 = (c_malloc(
-        (((3_usize).wrapping_mul((::std::mem::size_of::<i32>() as usize)) as u64) as usize),
-    ) as *mut i32);
-    let mut q: *mut i32 = (c_calloc(
-        (3_usize as usize),
-        ((::std::mem::size_of::<i32>() as u64) as usize),
-    ) as *mut i32);
+    let mut p: *mut i32 =
+        c_malloc(((3_usize).wrapping_mul(::std::mem::size_of::<i32>() as usize) as u64) as usize)
+            as *mut i32;
+    let mut q: *mut i32 = c_calloc(
+        3_usize as usize,
+        (::std::mem::size_of::<i32>() as u64) as usize,
+    ) as *mut i32;
     {
         {
             (*p.offset((0) as isize)) = 1;
@@ -29,157 +29,156 @@ unsafe fn main_0() -> i32 {
         (*p.offset((2) as isize)) = 3
     };
     {
-        let mut __tmp_0 = { (q as *mut ::libc::c_void) };
-        let mut __tmp_1 = { (p as *const ::libc::c_void) };
-        if (((3_usize).wrapping_mul((::std::mem::size_of::<i32>() as usize)) as u64) as usize) != 0
-        {
+        let mut __tmp_0 = { q as *mut ::libc::c_void };
+        let mut __tmp_1 = { p as *const ::libc::c_void };
+        if (((3_usize).wrapping_mul(::std::mem::size_of::<i32>() as usize) as u64) as usize) != 0 {
             ::std::ptr::copy_nonoverlapping(
-                (__tmp_1),
-                (__tmp_0),
-                (((3_usize).wrapping_mul((::std::mem::size_of::<i32>() as usize)) as u64) as usize),
+                __tmp_1,
+                __tmp_0,
+                ((3_usize).wrapping_mul(::std::mem::size_of::<i32>() as usize) as u64) as usize,
             )
         }
         (__tmp_0)
     };
     libc::printf(
         (c"%d %d %d\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-        (*q.offset((0) as isize)),
-        (*q.offset((1) as isize)),
-        (*q.offset((2) as isize)),
+        *q.offset((0) as isize),
+        *q.offset((1) as isize),
+        *q.offset((2) as isize),
     );
-    c_free((p as *mut ::libc::c_void));
-    c_free((q as *mut ::libc::c_void));
-    let mut a: libc::sockaddr_un = ({
+    c_free(p as *mut ::libc::c_void);
+    c_free(q as *mut ::libc::c_void);
+    let mut a: libc::sockaddr_un = {
         let mut __record: libc::sockaddr_un = std::mem::zeroed();
-        __record.sun_family = (1 as libc::sa_family_t);
+        __record.sun_family = 1 as libc::sa_family_t;
         __record.sun_path = std::mem::transmute(*b"/tmp/x\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0") ;
         __record
-    });
-    let mut b: libc::sockaddr_un = ({
+    };
+    let mut b: libc::sockaddr_un = {
         let mut __record: libc::sockaddr_un = std::mem::zeroed();
         __record.sun_path = [
-            (('a' as i32) as libc::c_char),
-            (('b' as i32) as libc::c_char),
-            (0 as libc::c_char),
-            (0 as libc::c_char),
-            (0 as libc::c_char),
-            (0 as libc::c_char),
-            (0 as libc::c_char),
-            (0 as libc::c_char),
-            (0 as libc::c_char),
-            (0 as libc::c_char),
-            (0 as libc::c_char),
-            (0 as libc::c_char),
-            (0 as libc::c_char),
-            (0 as libc::c_char),
-            (0 as libc::c_char),
-            (0 as libc::c_char),
-            (0 as libc::c_char),
-            (0 as libc::c_char),
-            (0 as libc::c_char),
-            (0 as libc::c_char),
-            (0 as libc::c_char),
-            (0 as libc::c_char),
-            (0 as libc::c_char),
-            (0 as libc::c_char),
-            (0 as libc::c_char),
-            (0 as libc::c_char),
-            (0 as libc::c_char),
-            (0 as libc::c_char),
-            (0 as libc::c_char),
-            (0 as libc::c_char),
-            (0 as libc::c_char),
-            (0 as libc::c_char),
-            (0 as libc::c_char),
-            (0 as libc::c_char),
-            (0 as libc::c_char),
-            (0 as libc::c_char),
-            (0 as libc::c_char),
-            (0 as libc::c_char),
-            (0 as libc::c_char),
-            (0 as libc::c_char),
-            (0 as libc::c_char),
-            (0 as libc::c_char),
-            (0 as libc::c_char),
-            (0 as libc::c_char),
-            (0 as libc::c_char),
-            (0 as libc::c_char),
-            (0 as libc::c_char),
-            (0 as libc::c_char),
-            (0 as libc::c_char),
-            (0 as libc::c_char),
-            (0 as libc::c_char),
-            (0 as libc::c_char),
-            (0 as libc::c_char),
-            (0 as libc::c_char),
-            (0 as libc::c_char),
-            (0 as libc::c_char),
-            (0 as libc::c_char),
-            (0 as libc::c_char),
-            (0 as libc::c_char),
-            (0 as libc::c_char),
-            (0 as libc::c_char),
-            (0 as libc::c_char),
-            (0 as libc::c_char),
-            (0 as libc::c_char),
-            (0 as libc::c_char),
-            (0 as libc::c_char),
-            (0 as libc::c_char),
-            (0 as libc::c_char),
-            (0 as libc::c_char),
-            (0 as libc::c_char),
-            (0 as libc::c_char),
-            (0 as libc::c_char),
-            (0 as libc::c_char),
-            (0 as libc::c_char),
-            (0 as libc::c_char),
-            (0 as libc::c_char),
-            (0 as libc::c_char),
-            (0 as libc::c_char),
-            (0 as libc::c_char),
-            (0 as libc::c_char),
-            (0 as libc::c_char),
-            (0 as libc::c_char),
-            (0 as libc::c_char),
-            (0 as libc::c_char),
-            (0 as libc::c_char),
-            (0 as libc::c_char),
-            (0 as libc::c_char),
-            (0 as libc::c_char),
-            (0 as libc::c_char),
-            (0 as libc::c_char),
-            (0 as libc::c_char),
-            (0 as libc::c_char),
-            (0 as libc::c_char),
-            (0 as libc::c_char),
-            (0 as libc::c_char),
-            (0 as libc::c_char),
-            (0 as libc::c_char),
-            (0 as libc::c_char),
-            (0 as libc::c_char),
-            (0 as libc::c_char),
-            (0 as libc::c_char),
-            (0 as libc::c_char),
-            (0 as libc::c_char),
-            (0 as libc::c_char),
-            (0 as libc::c_char),
-            (0 as libc::c_char),
-            (0 as libc::c_char),
-            (0 as libc::c_char),
+            ('a' as i32) as libc::c_char,
+            ('b' as i32) as libc::c_char,
+            0 as libc::c_char,
+            0 as libc::c_char,
+            0 as libc::c_char,
+            0 as libc::c_char,
+            0 as libc::c_char,
+            0 as libc::c_char,
+            0 as libc::c_char,
+            0 as libc::c_char,
+            0 as libc::c_char,
+            0 as libc::c_char,
+            0 as libc::c_char,
+            0 as libc::c_char,
+            0 as libc::c_char,
+            0 as libc::c_char,
+            0 as libc::c_char,
+            0 as libc::c_char,
+            0 as libc::c_char,
+            0 as libc::c_char,
+            0 as libc::c_char,
+            0 as libc::c_char,
+            0 as libc::c_char,
+            0 as libc::c_char,
+            0 as libc::c_char,
+            0 as libc::c_char,
+            0 as libc::c_char,
+            0 as libc::c_char,
+            0 as libc::c_char,
+            0 as libc::c_char,
+            0 as libc::c_char,
+            0 as libc::c_char,
+            0 as libc::c_char,
+            0 as libc::c_char,
+            0 as libc::c_char,
+            0 as libc::c_char,
+            0 as libc::c_char,
+            0 as libc::c_char,
+            0 as libc::c_char,
+            0 as libc::c_char,
+            0 as libc::c_char,
+            0 as libc::c_char,
+            0 as libc::c_char,
+            0 as libc::c_char,
+            0 as libc::c_char,
+            0 as libc::c_char,
+            0 as libc::c_char,
+            0 as libc::c_char,
+            0 as libc::c_char,
+            0 as libc::c_char,
+            0 as libc::c_char,
+            0 as libc::c_char,
+            0 as libc::c_char,
+            0 as libc::c_char,
+            0 as libc::c_char,
+            0 as libc::c_char,
+            0 as libc::c_char,
+            0 as libc::c_char,
+            0 as libc::c_char,
+            0 as libc::c_char,
+            0 as libc::c_char,
+            0 as libc::c_char,
+            0 as libc::c_char,
+            0 as libc::c_char,
+            0 as libc::c_char,
+            0 as libc::c_char,
+            0 as libc::c_char,
+            0 as libc::c_char,
+            0 as libc::c_char,
+            0 as libc::c_char,
+            0 as libc::c_char,
+            0 as libc::c_char,
+            0 as libc::c_char,
+            0 as libc::c_char,
+            0 as libc::c_char,
+            0 as libc::c_char,
+            0 as libc::c_char,
+            0 as libc::c_char,
+            0 as libc::c_char,
+            0 as libc::c_char,
+            0 as libc::c_char,
+            0 as libc::c_char,
+            0 as libc::c_char,
+            0 as libc::c_char,
+            0 as libc::c_char,
+            0 as libc::c_char,
+            0 as libc::c_char,
+            0 as libc::c_char,
+            0 as libc::c_char,
+            0 as libc::c_char,
+            0 as libc::c_char,
+            0 as libc::c_char,
+            0 as libc::c_char,
+            0 as libc::c_char,
+            0 as libc::c_char,
+            0 as libc::c_char,
+            0 as libc::c_char,
+            0 as libc::c_char,
+            0 as libc::c_char,
+            0 as libc::c_char,
+            0 as libc::c_char,
+            0 as libc::c_char,
+            0 as libc::c_char,
+            0 as libc::c_char,
+            0 as libc::c_char,
+            0 as libc::c_char,
+            0 as libc::c_char,
+            0 as libc::c_char,
         ];
         __record
-    });
-    let mut in_: ::libc::sockaddr_in = ({
+    };
+    let mut in_: ::libc::sockaddr_in = {
         let mut __record: ::libc::sockaddr_in = std::mem::zeroed();
         __record.sin_zero = [1_u8, 2_u8, 3_u8, 0_u8, 0_u8, 0_u8, 0_u8, 0_u8];
         __record
-    });
+    };
     libc::printf(
         (c"%s %s %d %d\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-        (a.sun_path.as_mut_ptr()),
-        (b.sun_path.as_mut_ptr()),
-        (in_.sin_zero[(2) as usize] as i32),
-        (in_.sin_zero[(3) as usize] as i32),
+        a.sun_path.as_mut_ptr(),
+        b.sun_path.as_mut_ptr(),
+        in_.sin_zero[(2) as usize] as i32,
+        in_.sin_zero[(3) as usize] as i32,
     );
     return 0;
 }

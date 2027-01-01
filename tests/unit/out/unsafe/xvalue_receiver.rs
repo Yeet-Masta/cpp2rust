@@ -20,8 +20,8 @@ impl O {
         (&raw mut (*this).v).write(v);
     }
     pub unsafe fn constructor_2(this: *mut Self, o: LvalueRef<Const<O>>) {
-        let o = (o.as_ptr() as *const O);
-        (&raw mut (*this).v).write((((*o).v) + (1)));
+        let o = o.as_ptr() as *const O;
+        (&raw mut (*this).v).write(((*o).v) + (1));
     }
 }
 #[repr(C)]
@@ -31,18 +31,18 @@ pub struct R {
 }
 impl R {
     pub unsafe fn constructor_1(this: *mut Self, p: LvalueRef<i32>) {
-        let p = (p.as_ptr() as *mut i32);
+        let p = p.as_ptr() as *mut i32;
         (&raw mut (*this).p).write(p);
     }
     pub unsafe fn to_O(this: LvalueRef<Self>, __return: *mut O) {
-        let this = (this.as_ptr() as *mut R);
-        O::constructor_1(__return, (*(*this).p));
+        let this = this.as_ptr() as *mut R;
+        O::constructor_1(__return, *(*this).p);
         return;
     }
 }
 impl Destructible for R {
     unsafe fn destroy(this: LvalueRef<Self>) {
-        let this = (this.as_ptr() as *mut R);
+        let this = this.as_ptr() as *mut R;
         (*(*this).p).postfix_inc();
     }
 }
@@ -59,15 +59,15 @@ impl S {
         (&raw mut (*this).p).write([x, 0_i32, 0_i32]);
     }
     pub unsafe fn to_i32(this: LvalueRef<Const<Self>>) -> i32 {
-        let this = (this.as_ptr() as *const S);
+        let this = this.as_ptr() as *const S;
         return (*this).p[(0) as usize];
     }
     pub unsafe fn get(this: RvalueRef<Self>) -> i32 {
-        let this = (this.as_ptr() as *mut S);
+        let this = this.as_ptr() as *mut S;
         return (*this).p[(0) as usize].postfix_inc();
     }
     pub unsafe fn ref_(this: LvalueRef<Self>) -> LvalueRef<i32> {
-        let this = (this.as_ptr() as *mut S);
+        let this = this.as_ptr() as *mut S;
         return LvalueRef::bind(&mut (*this).p[(0) as usize]);
     }
 }
@@ -91,8 +91,8 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_0: O = ZeroInitialization::zero_init());
         libc::printf(
             c"%d %d\n".as_ptr() as *const libc::c_char,
-            ((*temporary!(__tmp_0, f_0(&raw mut __tmp_0, 4,))).v),
-            (g_1(5)),
+            (*temporary!(__tmp_0, f_0(&raw mut __tmp_0, 4,))).v,
+            g_1(5),
         )
     };
     object!(s, S::constructor_1(7));
@@ -101,8 +101,8 @@ unsafe fn main_0() -> i32 {
     (*((S::ref_(LvalueRef::bind(&raw mut s))).as_ptr() as *mut i32)) += 10;
     libc::printf(
         c"%d %d\n".as_ptr() as *const libc::c_char,
-        (a),
-        (s.p[(0) as usize]),
+        a,
+        s.p[(0) as usize],
     );
     0
 }

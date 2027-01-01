@@ -23,8 +23,8 @@ fn main_0() -> i32 {
             (__begin1.as_pointer()).bind_lvalue(),
             (__end1.as_pointer()).bind_lvalue_const(),
         ) {
-            let mut c: u8 = ((*__begin1.borrow()).read());
-            printf!(b"%x ", (c as u32));
+            let mut c: u8 = (*__begin1.borrow()).read();
+            printf!(b"%x ", c as u32);
         }
     }
     {
@@ -37,8 +37,8 @@ fn main_0() -> i32 {
             (__begin1.as_pointer()).bind_lvalue(),
             (__end1.as_pointer()).bind_lvalue_const(),
         ) {
-            let mut c: i8 = ((*__begin1.borrow()).read());
-            printf!(b"%d ", (c as i32));
+            let mut c: i8 = (*__begin1.borrow()).read();
+            printf!(b"%d ", c as i32);
         }
     }
     {
@@ -53,15 +53,15 @@ fn main_0() -> i32 {
             (__begin1.as_pointer()).bind_lvalue(),
             (__end1.as_pointer()).bind_lvalue_const(),
         ) {
-            let mut c: u16 = ((*__begin1.borrow()).read());
-            printf!(b"%d ", (c as i32));
+            let mut c: u16 = (*__begin1.borrow()).read();
+            printf!(b"%d ", c as i32);
         }
     }
     let r: Ptr<u8> = Ptr::<u8>::from_string_literal(&[120 as u8, 121 as u8, 0 as u8]);
     printf!(
         b"%zu %x\n",
         ::std::mem::size_of::<[u8; 3]>(),
-        ((elem!(r, 1).read()) as u32)
+        (elem!(r, 1).read()) as u32
     );
     {
         let __begin1: Value<Ptr<i32>> = Rc::new(RefCell::new(Ptr::<i32>::from_string_literal(&[
@@ -74,7 +74,7 @@ fn main_0() -> i32 {
             (__begin1.as_pointer()).bind_lvalue(),
             (__end1.as_pointer()).bind_lvalue_const(),
         ) {
-            let mut c: i32 = ((*__begin1.borrow()).read());
+            let mut c: i32 = (*__begin1.borrow()).read();
             printf!(b"%d\n", c);
         }
     }

@@ -23,12 +23,12 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     let mut x: i32 = 0_i32;
-    x = (x + 1);
+    x = x + 1;
     let p: Value<pair> = <Value<pair> as ZeroInitialization>::zero_init();
     {
         (field_ptr!(p.as_pointer(), a)).write({ 1 });
         (field_ptr!(p.as_pointer(), b)).write({ ({ (*p.borrow()).a } + 1) });
     };
-    return (x + { (*p.borrow()).b });
+    return x + { (*p.borrow()).b };
 }
 pub fn __cpp2rust_init_globals() {}

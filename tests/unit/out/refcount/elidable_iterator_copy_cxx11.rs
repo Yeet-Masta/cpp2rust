@@ -11,10 +11,10 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    object!(mut v, (CxxVector<i32>), |v| CxxVector::construct((v), ()));
-    CxxVector::push_back((&mut v), (4));
-    CxxVector::push_back((&mut v), (7));
-    object!(it, (RandomAccessIterator<i32>), |it| {
+    object!(mut v, CxxVector<i32>, |v| CxxVector::construct(v, ()));
+    CxxVector::push_back(&mut v, 4);
+    CxxVector::push_back(&mut v, 7);
+    object!(it, RandomAccessIterator<i32>, |it| {
         temporary!(__tmp_0: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_1: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
@@ -22,7 +22,7 @@ fn main_0() -> i32 {
                 (temporary!(__tmp_0 = Rc::new(RefCell::new((v).begin())))).bind_parameter_object();
             let __last =
                 (temporary!(__tmp_1 = Rc::new(RefCell::new((v).end())))).bind_parameter_object();
-            let __value = <i32>::reference_from((7));
+            let __value = <i32>::reference_from(7);
             while NotEqualComparable::is_not_equal(
                 __it.as_pointer().bind_lvalue_const(),
                 __last.as_pointer().bind_lvalue_const(),
@@ -32,20 +32,18 @@ fn main_0() -> i32 {
             ) {
                 PrefixIncrement::prefix_increment(__it.as_pointer().bind_lvalue());
             }
-            Constructor::construct((it.clone()), (__it.as_pointer().bind_rvalue(),));
+            Constructor::construct(it.clone(), (__it.as_pointer().bind_rvalue(),));
         }
     });
+    assert!(NotEqualComparable::is_not_equal(
+        (it.as_pointer()).bind_lvalue_const(),
+        ((Rc::new(RefCell::new((v).end()))).as_pointer()).bind_lvalue_const()
+    ));
     assert!(
-        (NotEqualComparable::is_not_equal(
-            (it.as_pointer()).bind_lvalue_const(),
-            ((Rc::new(RefCell::new((v).end()))).as_pointer()).bind_lvalue_const()
-        ))
-    );
-    assert!(
-        (((Indirection::indirection((it.as_pointer()).bind_lvalue_const()))
+        ((Indirection::indirection((it.as_pointer()).bind_lvalue_const()))
             .as_pointer()
             .read())
-            == 7)
+            == 7
     );
     {
         temporary!(__tmp_2: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -105,7 +103,7 @@ fn main_0() -> i32 {
             reorder(__order, __at);
         }
     };
-    assert!(((((v).element((0_usize)).read()) == 4) && (((v).element((1_usize)).read()) == 7)));
+    assert!((((v).element(0_usize).read()) == 4) && (((v).element(1_usize).read()) == 7));
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

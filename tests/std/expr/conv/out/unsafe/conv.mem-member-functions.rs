@@ -47,10 +47,8 @@ impl p1_null_distinct_from_member_function_HasVirtualAndNonVirtual {
             },
             first_virtual: |__this| unsafe {
                 p1_null_distinct_from_member_function_HasVirtualAndNonVirtual::first_virtual(
-                    LvalueRef::bind(
-                        (__this.as_ptr()
-                            as *mut p1_null_distinct_from_member_function_HasVirtualAndNonVirtual),
-                    ),
+                    LvalueRef::bind(__this.as_ptr()
+                        as *mut p1_null_distinct_from_member_function_HasVirtualAndNonVirtual),
                 )
             },
         };
@@ -68,11 +66,11 @@ impl p1_null_distinct_from_member_function_HasVirtualAndNonVirtual {
 impl p1_null_distinct_from_member_function_HasVirtualAndNonVirtual {
     pub unsafe fn first_virtual(this: LvalueRef<Self>) {
         let this =
-            (this.as_ptr() as *mut p1_null_distinct_from_member_function_HasVirtualAndNonVirtual);
+            this.as_ptr() as *mut p1_null_distinct_from_member_function_HasVirtualAndNonVirtual;
     }
     pub unsafe fn non_virtual(this: LvalueRef<Self>) {
         let this =
-            (this.as_ptr() as *mut p1_null_distinct_from_member_function_HasVirtualAndNonVirtual);
+            this.as_ptr() as *mut p1_null_distinct_from_member_function_HasVirtualAndNonVirtual;
     }
     pub unsafe fn constructor_1(this: *mut Self) {
         (&raw mut (*this).__vptr).write(VPtr::new(
@@ -84,7 +82,7 @@ impl p1_null_distinct_from_member_function_HasVirtualAndNonVirtual {
         _a0: LvalueRef<Const<p1_null_distinct_from_member_function_HasVirtualAndNonVirtual>>,
     ) {
         let _a0 =
-            (_a0.as_ptr() as *const p1_null_distinct_from_member_function_HasVirtualAndNonVirtual);
+            _a0.as_ptr() as *const p1_null_distinct_from_member_function_HasVirtualAndNonVirtual;
         (&raw mut (*this).__vptr).write(VPtr::new(
             &p1_null_distinct_from_member_function_HasVirtualAndNonVirtual::__VTABLE_0,
         ));
@@ -94,7 +92,7 @@ impl p1_null_distinct_from_member_function_HasVirtualAndNonVirtual {
         _a0: RvalueRef<p1_null_distinct_from_member_function_HasVirtualAndNonVirtual>,
     ) {
         let _a0 =
-            (_a0.as_ptr() as *mut p1_null_distinct_from_member_function_HasVirtualAndNonVirtual);
+            _a0.as_ptr() as *mut p1_null_distinct_from_member_function_HasVirtualAndNonVirtual;
         (&raw mut (*this).__vptr).write(VPtr::new(
             &p1_null_distinct_from_member_function_HasVirtualAndNonVirtual::__VTABLE_0,
         ));
@@ -116,8 +114,8 @@ pub unsafe fn test_0() {
         p1_null_distinct_from_member_function_HasVirtualAndNonVirtual::non_virtual
             as unsafe fn(LvalueRef<p1_null_distinct_from_member_function_HasVirtualAndNonVirtual>),
     ));
-    assert!(((virtual_pmf) != (null_pmf)));
-    assert!(((non_virtual_pmf) != (null_pmf)));
+    assert!((virtual_pmf) != (null_pmf));
+    assert!((non_virtual_pmf) != (null_pmf));
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -131,14 +129,14 @@ pub struct p1_null_values_compare_equal_HasTwoInts {
 pub unsafe fn test_1() {
     let mut from_nullptr: DataMemberPointer = DataMemberPointer::null();
     let mut from_zero: DataMemberPointer = DataMemberPointer::null();
-    assert!(((from_nullptr) == (from_zero)));
+    assert!((from_nullptr) == (from_zero));
     let mut function_from_nullptr: MemberFunctionPointer<
         Option<unsafe fn(LvalueRef<p1_null_values_compare_equal_HasTwoInts>)>,
     > = MemberFunctionPointer::null();
     let mut function_from_zero: MemberFunctionPointer<
         Option<unsafe fn(LvalueRef<p1_null_values_compare_equal_HasTwoInts>)>,
     > = MemberFunctionPointer::null();
-    assert!(((function_from_nullptr) == (function_from_zero)));
+    assert!((function_from_nullptr) == (function_from_zero));
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -172,7 +170,7 @@ pub unsafe fn test_2() {
         value
     ) as isize);
     let mut derived_pm: DataMemberPointer = (base_pm).convert(
-        ((::std::mem::offset_of!(p2_base_to_derived_data_member_InheritsValue, __base_1)) as isize),
+        (::std::mem::offset_of!(p2_base_to_derived_data_member_InheritsValue, __base_1)) as isize,
     );
     let mut obj: p2_base_to_derived_data_member_InheritsValue =
         <p2_base_to_derived_data_member_InheritsValue>::default();
@@ -180,17 +178,17 @@ pub unsafe fn test_2() {
     obj.__base_1.value = 2;
     obj.own = 3;
     assert!(
-        ((*(&mut obj as *mut p2_base_to_derived_data_member_InheritsValue)
+        (*(&mut obj as *mut p2_base_to_derived_data_member_InheritsValue)
             .wrapping_byte_offset((derived_pm).offset())
             .cast::<i32>())
-            == (2))
+            == (2)
     );
     (*(&mut obj as *mut p2_base_to_derived_data_member_InheritsValue)
         .wrapping_byte_offset((derived_pm).offset())
         .cast::<i32>()) = 4;
-    assert!(((obj.__base_1.value) == (4)));
-    assert!(((obj.__base.preceding) == (1)));
-    assert!(((obj.own) == (3)));
+    assert!((obj.__base_1.value) == (4));
+    assert!((obj.__base.preceding) == (1));
+    assert!((obj.own) == (3));
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -210,7 +208,7 @@ pub struct p2_base_to_derived_member_function_DeclaresIncrement {
 }
 impl p2_base_to_derived_member_function_DeclaresIncrement {
     pub unsafe fn increment(this: LvalueRef<Self>) {
-        let this = (this.as_ptr() as *mut p2_base_to_derived_member_function_DeclaresIncrement);
+        let this = this.as_ptr() as *mut p2_base_to_derived_member_function_DeclaresIncrement;
         (*this).value.prefix_inc();
     }
 }
@@ -235,10 +233,10 @@ pub unsafe fn test_3() {
         Option<unsafe fn(LvalueRef<p2_base_to_derived_member_function_InheritsIncrement>)>,
     > = (base_pmf)
         .convert::<unsafe fn(LvalueRef<p2_base_to_derived_member_function_InheritsIncrement>)>(
-            ((::std::mem::offset_of!(
+            (::std::mem::offset_of!(
                 p2_base_to_derived_member_function_InheritsIncrement,
                 __base_1
-            )) as isize),
+            )) as isize,
         );
     let mut obj: p2_base_to_derived_member_function_InheritsIncrement =
         <p2_base_to_derived_member_function_InheritsIncrement>::default();
@@ -246,9 +244,9 @@ pub unsafe fn test_3() {
     obj.__base_1.value = 2;
     obj.own = 3;
     derived_pmf.call(LvalueRef::bind(&mut obj));
-    assert!(((obj.__base_1.value) == (3)));
-    assert!(((obj.__base.preceding) == (1)));
-    assert!(((obj.own) == (3)));
+    assert!((obj.__base_1.value) == (3));
+    assert!((obj.__base.preceding) == (1));
+    assert!((obj.own) == (3));
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -268,7 +266,7 @@ pub struct p2_null_converts_to_null_DeclaresValue {
 }
 impl p2_null_converts_to_null_DeclaresValue {
     pub unsafe fn increment(this: LvalueRef<Self>) {
-        let this = (this.as_ptr() as *mut p2_null_converts_to_null_DeclaresValue);
+        let this = this.as_ptr() as *mut p2_null_converts_to_null_DeclaresValue;
         (*this).value.prefix_inc();
     }
 }
@@ -284,18 +282,18 @@ pub struct p2_null_converts_to_null_InheritsValue {
 pub unsafe fn test_4() {
     let mut base_pm: DataMemberPointer = DataMemberPointer::null();
     let mut derived_pm: DataMemberPointer = (base_pm).convert(
-        ((::std::mem::offset_of!(p2_null_converts_to_null_InheritsValue, __base_1)) as isize),
+        (::std::mem::offset_of!(p2_null_converts_to_null_InheritsValue, __base_1)) as isize,
     );
-    assert!(((derived_pm).is_null()));
+    assert!((derived_pm).is_null());
     let mut base_pmf: MemberFunctionPointer<
         Option<unsafe fn(LvalueRef<p2_null_converts_to_null_DeclaresValue>)>,
     > = MemberFunctionPointer::null();
     let mut derived_pmf: MemberFunctionPointer<
         Option<unsafe fn(LvalueRef<p2_null_converts_to_null_InheritsValue>)>,
     > = (base_pmf).convert::<unsafe fn(LvalueRef<p2_null_converts_to_null_InheritsValue>)>(
-        ((::std::mem::offset_of!(p2_null_converts_to_null_InheritsValue, __base_1)) as isize),
+        (::std::mem::offset_of!(p2_null_converts_to_null_InheritsValue, __base_1)) as isize,
     );
-    assert!(((derived_pmf).is_null()));
+    assert!((derived_pmf).is_null());
 }
 pub fn main() {
     unsafe {

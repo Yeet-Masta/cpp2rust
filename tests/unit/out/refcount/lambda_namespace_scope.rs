@@ -13,7 +13,7 @@ thread_local!(
     pub static inc_1: Value<FnPtr<fn(i32) -> i32>> = Rc::new(RefCell::new(
         FnPtr::<fn(i32) -> i32>::new(|mut x: i32| -> i32 {
             {
-                return (x + 1);
+                return x + 1;
             }
         }),
     ));
@@ -29,11 +29,11 @@ thread_local!(
 );
 pub fn apply_3(f: FnPtr<fn(i32) -> i32>, mut x: i32) -> i32 {
     let f: Value<FnPtr<fn(i32) -> i32>> = Rc::new(RefCell::new(f));
-    return ({ (*f.borrow()).call(x) });
+    return { (*f.borrow()).call(x) };
 }
 pub fn by_ref_4(v: LvalueRef<Const<i32>>) -> i32 {
     let v = v.const_cast();
-    return ((v.read()) * 2);
+    return (v.read()) * 2;
 }
 thread_local!(
     pub static twice_next_5: Value<FnPtr<fn(i32) -> i32>> = Rc::new(RefCell::new(FnPtr::<
@@ -43,10 +43,10 @@ thread_local!(
             {
                 return {
                     temporary!(__tmp_0: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-                    ({
-                        temporary!(__tmp_0 = Rc::new(RefCell::new((x + 1))));
+                    {
+                        temporary!(__tmp_0 = Rc::new(RefCell::new(x + 1)));
                         by_ref_4(LvalueRef::bind(__tmp_0.as_pointer()))
-                    })
+                    }
                 };
             }
         },
@@ -57,18 +57,20 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    assert!(({ (({ (*inc_1.with(Value::clone).borrow()).call(41,) }) == 42) }));
-    ({ (*bump_2.with(Value::clone).borrow()).call() });
-    assert!(({ (({ (*bump_2.with(Value::clone).borrow()).call() }) == 2) }));
-    assert!((counter_0.with(|rc| *rc.borrow()) == 2));
-    assert!((({ apply_3({ (*inc_1.with(Value::clone).borrow()).copy_from() }, 1,) }) == 2));
+    assert!({ ({ (*inc_1.with(Value::clone).borrow()).call(41,) }) == 42 });
+    {
+        (*bump_2.with(Value::clone).borrow()).call()
+    };
+    assert!({ ({ (*bump_2.with(Value::clone).borrow()).call() }) == 2 });
+    assert!(counter_0.with(|rc| *rc.borrow()) == 2);
+    assert!(({ apply_3({ (*inc_1.with(Value::clone).borrow()).copy_from() }, 1,) }) == 2);
     let copy: Value<FnPtr<fn(i32) -> i32>> = Rc::new(RefCell::new(
         (*inc_1.with(Value::clone).borrow()).copy_from(),
     ));
-    assert!(({ (({ (*copy.borrow()).call(9,) }) == 10) }));
+    assert!({ ({ (*copy.borrow()).call(9,) }) == 10 });
     let mut fp: FnPtr<fn(i32) -> i32> = (*inc_1.with(Value::clone).borrow()).clone();
-    assert!((({ fp.call(-1_i32,) }) == 0));
-    assert!(({ (({ (*twice_next_5.with(Value::clone).borrow()).call(4,) }) == 10) }));
+    assert!(({ fp.call(-1_i32,) }) == 0);
+    assert!({ ({ (*twice_next_5.with(Value::clone).borrow()).call(4,) }) == 10 });
     return 0;
 }
 pub fn __cpp2rust_init_globals() {

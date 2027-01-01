@@ -17,11 +17,11 @@ pub struct I_int__true_ {
 }
 impl I_int__true_ {
     pub unsafe fn operator_deref(this: LvalueRef<Const<Self>>) -> LvalueRef<Const<i32>> {
-        let this = (this.as_ptr() as *const I_int__true_);
+        let this = this.as_ptr() as *const I_int__true_;
         return LvalueRef::bind(&(*(*this).p));
     }
     pub unsafe fn operator_inc(this: LvalueRef<Self>) -> LvalueRef<I_int__true_> {
-        let this = (this.as_ptr() as *mut I_int__true_);
+        let this = this.as_ptr() as *mut I_int__true_;
         (*this).p.prefix_inc();
         return LvalueRef::bind(&mut (*this));
     }
@@ -38,17 +38,17 @@ pub unsafe fn operator_eq_0(
     a: LvalueRef<Const<I_int__true_>>,
     b: LvalueRef<Const<I_int__true_>>,
 ) -> bool {
-    let a = (a.as_ptr() as *const I_int__true_);
-    let b = (b.as_ptr() as *const I_int__true_);
-    return (((*a).p) == ((*b).p));
+    let a = a.as_ptr() as *const I_int__true_;
+    let b = b.as_ptr() as *const I_int__true_;
+    return ((*a).p) == ((*b).p);
 }
 pub unsafe fn operator_eq_1(
     a: LvalueRef<Const<I_int__false_>>,
     b: LvalueRef<Const<I_int__true_>>,
 ) -> bool {
-    let a = (a.as_ptr() as *const I_int__false_);
-    let b = (b.as_ptr() as *const I_int__true_);
-    return (((*a).p) == ((*b).p));
+    let a = a.as_ptr() as *const I_int__false_;
+    let b = b.as_ptr() as *const I_int__true_;
+    return ((*a).p) == ((*b).p);
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -60,13 +60,13 @@ pub struct R {
 }
 impl R {
     pub unsafe fn begin(this: LvalueRef<Const<Self>>) -> I_int__true_ {
-        let this = (this.as_ptr() as *const R);
+        let this = this.as_ptr() as *const R;
         return I_int__true_ {
             p: (*this).a.as_ptr(),
         };
     }
     pub unsafe fn end(this: LvalueRef<Const<Self>>) -> I_int__true_ {
-        let this = (this.as_ptr() as *const R);
+        let this = this.as_ptr() as *const R;
         return I_int__true_ {
             p: (*this).a.as_ptr().offset((3) as isize),
         };
@@ -88,11 +88,10 @@ unsafe fn main_0() -> i32 {
             operator_eq_0(LvalueRef::bind(_a), LvalueRef::bind(&__end1))
         }) {
             'for_body: {
-                let mut x: i32 = (*((I_int__true_::operator_deref(LvalueRef::bind(
-                    &raw const __begin1,
-                )))
-                .as_ptr() as *const i32));
-                libc::printf(c"%d ".as_ptr() as *const libc::c_char, (x));
+                let mut x: i32 =
+                    *((I_int__true_::operator_deref(LvalueRef::bind(&raw const __begin1))).as_ptr()
+                        as *const i32);
+                libc::printf(c"%d ".as_ptr() as *const libc::c_char, x);
             }
             I_int__true_::operator_inc(LvalueRef::bind(&raw mut __begin1));
         }
@@ -107,21 +106,21 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_3: I_int__true_ = ZeroInitialization::zero_init());
         libc::printf(
             c"%d %d %d\n".as_ptr() as *const libc::c_char,
-            ((!({
+            (!({
                 let _a: *const I_int__false_ = &i;
                 temporary!(__tmp_0 = R::end(LvalueRef::bind(&raw const r),));
                 operator_eq_1(LvalueRef::bind(_a), LvalueRef::bind(&mut __tmp_0))
-            })) as i32),
-            (({
+            })) as i32,
+            ({
                 let _a: *const I_int__false_ = &i;
                 temporary!(__tmp_1 = R::begin(LvalueRef::bind(&raw const r),));
                 operator_eq_1(LvalueRef::bind(_a), LvalueRef::bind(&mut __tmp_1))
-            }) as i32),
-            ((!({
+            }) as i32,
+            (!({
                 temporary!(__tmp_2 = R::begin(LvalueRef::bind(&raw const r),));
                 temporary!(__tmp_3 = R::begin(LvalueRef::bind(&raw const r),));
                 operator_eq_0(LvalueRef::bind(&mut __tmp_2), LvalueRef::bind(&mut __tmp_3))
-            })) as i32),
+            })) as i32,
         )
     };
     return 0;
