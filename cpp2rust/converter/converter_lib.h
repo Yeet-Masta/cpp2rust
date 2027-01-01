@@ -81,8 +81,12 @@ bool IsAbstractUserClass(const clang::RecordDecl *decl);
 // __base_1, ...). They are fields that only the converter knows about: the AST
 // of the class doesn't have them.
 
-// Forgets the fields of the bases of the previous translation unit.
+// Forgets the fields of the bases, which may have changed.
 void ResetBaseFields();
+
+// Forgets what is known about the declarations of the previous translation
+// unit. Those of the next one may have the same addresses.
+void ForgetDeclarations();
 
 // Whether a base needs no field: an abstract class, which is a trait, or an
 // empty library class.

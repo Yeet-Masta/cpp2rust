@@ -4672,7 +4672,7 @@ impl S_120 {
 #[is_copy_constructible]
 #[derive(Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(32)]
-struct std_pmr_monotonic_buffer_resource_Block {
+pub struct std_pmr_monotonic_buffer_resource_Block {
     #[offset(0)]
     #[byte_size(8)]
     pub next: Ptr<std_pmr_monotonic_buffer_resource_Block>,

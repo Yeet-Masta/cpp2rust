@@ -62,6 +62,12 @@ pub fn expand(input: TokenStream, is_record: bool) -> TokenStream {
             fn zero_object(_size: usize) -> Self {
                 ::libcc2rs::ZeroInitialization::zero_init()
             }
+
+            fn as_root(
+                value: ::std::rc::Weak<::core::cell::RefCell<Self>>,
+            ) -> ::core::option::Option<::std::rc::Weak<dyn ::libcc2rs::Root>> {
+                ::core::option::Option::Some(value)
+            }
         }
     });
 

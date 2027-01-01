@@ -8616,7 +8616,7 @@ impl Destructible for std_lock_guard_std_mutex_ {
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
-struct std_pmr_monotonic_buffer_resource_Block {
+pub struct std_pmr_monotonic_buffer_resource_Block {
     pub next: *mut std_pmr_monotonic_buffer_resource_Block,
     pub memory: *mut ::libc::c_void,
     pub size: usize,
@@ -9030,7 +9030,7 @@ static mut __max_pools_127: libcc2rs::LazyStatic<usize> =
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
-struct std_pmr_unsynchronized_pool_resource_Chunk {
+pub struct std_pmr_unsynchronized_pool_resource_Chunk {
     pub next: *mut std_pmr_unsynchronized_pool_resource_Chunk,
     pub memory: *mut ::libc::c_void,
     pub size: usize,
@@ -9041,7 +9041,7 @@ struct std_pmr_unsynchronized_pool_resource_Chunk {
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
-struct std_pmr_unsynchronized_pool_resource_Free {
+pub struct std_pmr_unsynchronized_pool_resource_Free {
     pub next: *mut std_pmr_unsynchronized_pool_resource_Free,
     pub memory: *mut ::libc::c_void,
 }
@@ -9050,7 +9050,7 @@ struct std_pmr_unsynchronized_pool_resource_Free {
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
-struct std_pmr_unsynchronized_pool_resource_Pool {
+pub struct std_pmr_unsynchronized_pool_resource_Pool {
     pub chunks: *mut std_pmr_unsynchronized_pool_resource_Chunk,
     pub free: *mut std_pmr_unsynchronized_pool_resource_Free,
     pub position: *mut u8,

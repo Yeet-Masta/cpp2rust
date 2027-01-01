@@ -11299,7 +11299,7 @@ impl Default for std_ios_base_Init {
 #[is_copy_constructible]
 #[derive(Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(24)]
-struct std_ios_base___callback {
+pub struct std_ios_base___callback {
     #[offset(0)]
     #[byte_size(8)]
     pub function: FnPtr<fn(std_ios_base_event, LvalueRef<std_ios_base>, i32)>,

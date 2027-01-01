@@ -2062,7 +2062,7 @@ impl Doc {
 #[is_copy_constructible]
 #[derive(CppRecord, Destructible, Memberwise)]
 #[memberwise(copy_assign, move_assign)]
-struct Doc_Impl { pub lines : std_list_std_basic_string_char__std_char_traits_char___std_allocator_char____std_allocator_std_basic_string_char__std_char_traits_char___std_allocator_char____ , }
+pub struct Doc_Impl { pub lines : std_list_std_basic_string_char__std_char_traits_char___std_allocator_char____std_allocator_std_basic_string_char__std_char_traits_char___std_allocator_char____ , }
 impl Doc_Impl {
     pub unsafe fn constructor_2(this: *mut Self, _a0: LvalueRef<Const<Doc_Impl>>) {
         let _a0 = (_a0.as_ptr() as *const Doc_Impl);

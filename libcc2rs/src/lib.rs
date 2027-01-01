@@ -16,7 +16,9 @@ mod escape;
 mod raw_objects;
 
 mod field;
-pub use field::{ArrayElem, ElemPlace, FieldPlace, FieldPtr, IndexPlace, Place, Record, VecElem};
+pub use field::{
+    ArrayElem, ElemPlace, FieldPlace, FieldPtr, IndexPlace, Place, Record, Root, VecElem,
+};
 // Used by #[derive(Record)] and size_of_field!.
 #[doc(hidden)]
 pub mod __field {

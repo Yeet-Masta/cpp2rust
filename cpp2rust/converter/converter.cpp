@@ -2304,6 +2304,30 @@ bool Converter::VisitRecordDecl(clang::RecordDecl *decl) {
   return false;
 }
 
+void Converter::ConvertInnerRecords(clang::RecordDecl *decl) {
+  for (auto *d : decl->decls()) {
+    if (auto *nested = clang::dyn_cast<clang::RecordDecl>(d)) {
+      if (!nested->isImplicit()) {
+        inner_structs_[GetID(nested)] = GetRecordName(nested);
+        if (auto *cxx = clang::dyn_cast<clang::CXXRecordDecl>(nested)) {
+          VisitCXXRecordDecl(cxx);
+        } else {
+          VisitRecordDecl(nested);
+        }
+      }
+    }
+    if (auto *nested_tmpl = clang::dyn_cast<clang::ClassTemplateDecl>(d)) {
+      for (auto *spec : nested_tmpl->specializations()) {
+        if (IsLibraryOnlySpecialization(spec)) {
+          continue;
+        }
+        inner_structs_[GetID(spec)] = GetRecordName(spec);
+        VisitCXXRecordDecl(spec);
+      }
+    }
+  }
+}
+
 void Converter::EmitRustStructOrUnion(clang::RecordDecl *decl) {
   max_record_depth_ = std::max(max_record_depth_, GetRecordDepth(decl));
   // Enums and static variables. In rust they live outside the record
@@ -2336,28 +2360,7 @@ void Converter::EmitRustStructOrUnion(clang::RecordDecl *decl) {
     }
   }
 
-  // Inner records. In rust they live outside the record
-  for (auto *d : decl->decls()) {
-    if (auto *nested = clang::dyn_cast<clang::RecordDecl>(d)) {
-      if (!nested->isImplicit()) {
-        inner_structs_[GetID(nested)] = GetRecordName(nested);
-        if (auto *cxx = clang::dyn_cast<clang::CXXRecordDecl>(nested)) {
-          VisitCXXRecordDecl(cxx);
-        } else {
-          VisitRecordDecl(nested);
-        }
-      }
-    }
-    if (auto *nested_tmpl = clang::dyn_cast<clang::ClassTemplateDecl>(d)) {
-      for (auto *spec : nested_tmpl->specializations()) {
-        if (IsLibraryOnlySpecialization(spec)) {
-          continue;
-        }
-        inner_structs_[GetID(spec)] = GetRecordName(spec);
-        VisitCXXRecordDecl(spec);
-      }
-    }
-  }
+  ConvertInnerRecords(decl);
 
   if (decl->isUnion()) {
     EmitRustUnion(decl);
@@ -2373,9 +2376,9 @@ void Converter::EmitRustStructOrUnion(clang::RecordDecl *decl) {
 
   // Fields
   auto *cxx = clang::dyn_cast<clang::CXXRecordDecl>(decl);
-  auto access =
-      cxx ? AccessSpecifierAsString(decl->getAccess()) : keyword::kPub;
-  StrCat(access, keyword::kStruct, GetRecordName(decl));
+  // A type is public even if it is a private member, as public types may have
+  // it in their traits, like the iterators of a container of it.
+  StrCat(keyword::kPub, keyword::kStruct, GetRecordName(decl));
   {
     PushBrace brace(*this);
     if (HasEmptyField(decl)) {
@@ -2697,6 +2700,9 @@ bool Converter::VisitCXXRecordDecl(clang::CXXRecordDecl *decl) {
 
   if (!record_decls_.MarkDefined(GetRecordName(decl))) {
     // Other translation units may instantiate members this one did not.
+    if (clang::isa<clang::ClassTemplateSpecializationDecl>(decl)) {
+      ConvertInnerRecords(decl);
+    }
     if (!IsAbstractUserClass(decl)) {
       ConvertLateInstantiatedMethods(decl);
     }
@@ -3267,7 +3273,12 @@ void Converter::ConvertBodyStmts(clang::Stmt *body) {
 }
 
 void Converter::ConvertBodyStmt(clang::Stmt *stmt) {
-  auto *split = SplitCallChain(ctx_, curr_function_, stmt);
+  // A statement may be converted more than once.
+  auto [it, inserted] = split_chains_.try_emplace(stmt, stmt);
+  if (inserted) {
+    it->second = SplitCallChain(ctx_, curr_function_, stmt);
+  }
+  auto *split = it->second;
   if (split != stmt) {
     // Whose last statement is this one.
     PushBrace brace(*this);
@@ -8391,17 +8402,20 @@ bool Converter::VisitCXXDeleteExpr(clang::CXXDeleteExpr *expr) {
     EmitDeallocation(expr, "__p");
     return false;
   }
+  const char *mut_ptr =
+      destroyed_type.isConstQualified() ? "__p.cast_mut()" : "__p";
   if (expr->isArrayForm()) {
     StrCat(std::format(
         "let __n = libcc2rs::take_array_length(__p); "
         "for __i in (0..__n).rev() {{ "
-        "Destructible::destroy(ReferenceBinding::bind_lvalue(__p.add(__i))); "
+        "Destructible::destroy(ReferenceBinding::bind_lvalue({0}.add(__i))); "
         "}} ::std::mem::drop(Box::from_raw(::std::slice::from_raw_parts_mut("
-        "__p{}, __n)))",
-        IsMut(destroyed_type) ? "" : ".cast_mut()"));
+        "{0}, __n)))",
+        mut_ptr));
     return false;
   }
-  StrCat("Destructible::destroy(ReferenceBinding::bind_lvalue(__p))",
+  StrCat(std::format("Destructible::destroy(ReferenceBinding::bind_lvalue({}))",
+                     mut_ptr),
          token::kSemiColon);
   EmitDeallocation(expr, "__p");
   return false;
@@ -9881,9 +9895,8 @@ pub fn main() {
 
 void Converter::ConvertAbstractClass(clang::CXXRecordDecl *decl) {
   auto trait_name = GetRecordName(decl);
-  auto access_specifier_as_string = AccessSpecifierAsString(decl->getAccess());
-  auto signature = std::format("{} {} trait {}", access_specifier_as_string,
-                               keyword_unsafe_, trait_name);
+  auto signature =
+      std::format("{} {} trait {}", keyword::kPub, keyword_unsafe_, trait_name);
   auto predicate = [](auto *method) {
     return !method->isImplicit() &&
            !clang::isa<clang::CXXDestructorDecl>(method);

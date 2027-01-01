@@ -432,7 +432,7 @@ impl Fn_std_basic_string_char__std_char_traits_char___std_allocator_char____int_
 #[is_copy_constructible]
 #[derive(Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(24)]
-struct Fn_std_basic_string_char___int___Ops {
+pub struct Fn_std_basic_string_char___int___Ops {
     #[offset(0)]
     #[byte_size(8)]
     pub call: FnPtr<fn(Ptr<Vec<i8>>, AnyPtr, i32)>,
@@ -532,7 +532,7 @@ impl Fn_int__int__ {
 #[is_copy_constructible]
 #[derive(Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(24)]
-struct Fn_int__int___Ops {
+pub struct Fn_int__int___Ops {
     #[offset(0)]
     #[byte_size(8)]
     pub call: FnPtr<fn(AnyPtr, i32) -> i32>,

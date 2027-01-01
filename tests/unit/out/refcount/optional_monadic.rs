@@ -493,7 +493,7 @@ impl std_optional_int_ {
 #[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(1)]
-struct std_optional_int__cpp2rust_invoke_t {}
+pub struct std_optional_int__cpp2rust_invoke_t {}
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
@@ -622,7 +622,7 @@ impl std_optional_double_ {
 #[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(1)]
-struct std_optional_double__cpp2rust_invoke_t {}
+pub struct std_optional_double__cpp2rust_invoke_t {}
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
@@ -709,7 +709,7 @@ impl std_optional_std_basic_string_char__std_char_traits_char___std_allocator_ch
 #[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(1)]
-struct std_optional_std_basic_string_char___cpp2rust_invoke_t {}
+pub struct std_optional_std_basic_string_char___cpp2rust_invoke_t {}
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
@@ -808,7 +808,7 @@ impl std_optional_std_unique_ptr_int__std_default_delete_int___ {
 #[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(1)]
-struct std_optional_std_unique_ptr_int___cpp2rust_invoke_t {}
+pub struct std_optional_std_unique_ptr_int___cpp2rust_invoke_t {}
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_three_way_comparable]
@@ -881,7 +881,7 @@ impl std_optional_Pinned_ {
 #[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(1)]
-struct std_optional_Pinned__cpp2rust_invoke_t {}
+pub struct std_optional_Pinned__cpp2rust_invoke_t {}
 #[derive(TypeTraits, CppRecord)]
 #[byte_size(8)]
 pub struct std_optional_Pinned_ {
@@ -924,7 +924,7 @@ impl std_optional_M_ {
 #[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(1)]
-struct std_optional_M__cpp2rust_invoke_t {}
+pub struct std_optional_M__cpp2rust_invoke_t {}
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]

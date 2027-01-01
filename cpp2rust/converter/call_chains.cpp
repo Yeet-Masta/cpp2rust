@@ -5,7 +5,6 @@
 
 #include <clang/AST/ExprCXX.h>
 #include <clang/AST/StmtCXX.h>
-#include <llvm/ADT/DenseMap.h>
 
 #include <format>
 #include <functional>
@@ -97,10 +96,6 @@ std::vector<Link> GetLinks(clang::Expr *expr) {
 
 clang::Stmt *SplitCallChain(clang::ASTContext &ctx,
                             clang::FunctionDecl *function, clang::Stmt *stmt) {
-  static llvm::DenseMap<const clang::Stmt *, clang::Stmt *> split;
-  if (auto it = split.find(stmt); it != split.end()) {
-    return it->second;
-  }
   auto *returned = clang::dyn_cast_or_null<clang::ReturnStmt>(stmt);
   auto *expr = returned ? returned->getRetValue()
                         : clang::dyn_cast_or_null<clang::Expr>(stmt);
@@ -148,10 +143,7 @@ clang::Stmt *SplitCallChain(clang::ASTContext &ctx,
         clang::VK_LValue));
   }
   stmts.push_back(stmt);
-  auto *block =
-      clang::CompoundStmt::Create(ctx, stmts, clang::FPOptionsOverride(),
-                                  stmt->getBeginLoc(), stmt->getEndLoc());
-  split[stmt] = block;
-  return block;
+  return clang::CompoundStmt::Create(ctx, stmts, clang::FPOptionsOverride(),
+                                     stmt->getBeginLoc(), stmt->getEndLoc());
 }
 } // namespace cpp2rust

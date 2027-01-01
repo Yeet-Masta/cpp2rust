@@ -8982,7 +8982,7 @@ impl Destructible for std_lock_guard_std_mutex_ {
 #[is_copy_constructible]
 #[derive(Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(32)]
-struct std_pmr_monotonic_buffer_resource_Block {
+pub struct std_pmr_monotonic_buffer_resource_Block {
     #[offset(0)]
     #[byte_size(8)]
     pub next: Ptr<std_pmr_monotonic_buffer_resource_Block>,
@@ -9396,7 +9396,7 @@ libcc2rs::shared_static!(
 #[is_copy_constructible]
 #[derive(Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(32)]
-struct std_pmr_unsynchronized_pool_resource_Chunk {
+pub struct std_pmr_unsynchronized_pool_resource_Chunk {
     #[offset(0)]
     #[byte_size(8)]
     pub next: Ptr<std_pmr_unsynchronized_pool_resource_Chunk>,
@@ -9413,7 +9413,7 @@ struct std_pmr_unsynchronized_pool_resource_Chunk {
 #[is_copy_constructible]
 #[derive(Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(16)]
-struct std_pmr_unsynchronized_pool_resource_Free {
+pub struct std_pmr_unsynchronized_pool_resource_Free {
     #[offset(0)]
     #[byte_size(8)]
     pub next: Ptr<std_pmr_unsynchronized_pool_resource_Free>,
@@ -9426,7 +9426,7 @@ struct std_pmr_unsynchronized_pool_resource_Free {
 #[is_copy_constructible]
 #[derive(Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(40)]
-struct std_pmr_unsynchronized_pool_resource_Pool {
+pub struct std_pmr_unsynchronized_pool_resource_Pool {
     #[offset(0)]
     #[byte_size(8)]
     pub chunks: Ptr<std_pmr_unsynchronized_pool_resource_Chunk>,

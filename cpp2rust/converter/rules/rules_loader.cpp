@@ -2153,9 +2153,10 @@ private:
   }
 
   // The rules of std::make_pair are for the arguments that don't decay, and
-  // aren't constants.
+  // aren't constants, the first of which is an rvalue.
   static bool NeedsLibraryPair(const clang::CallExpr *call) {
-    if (HasClassInPair(call->getType()->getAsCXXRecordDecl())) {
+    if (call->getArg(0)->isLValue() ||
+        HasClassInPair(call->getType()->getAsCXXRecordDecl())) {
       return true;
     }
     return llvm::any_of(call->arguments(), [](const clang::Expr *arg) {

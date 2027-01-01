@@ -3440,7 +3440,7 @@ impl Default for std_ios_base_Init {
 #[is_copy_constructible]
 #[derive(Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(24)]
-struct std_ios_base___callback {
+pub struct std_ios_base___callback {
     #[offset(0)]
     #[byte_size(8)]
     pub function: FnPtr<fn(std_ios_base_event, LvalueRef<std_ios_base>, i32)>,
@@ -14388,7 +14388,7 @@ impl Source {
 }
 #[derive(TypeTraits, CppRecord)]
 #[byte_size(128)]
-struct Logger_Buffer {
+pub struct Logger_Buffer {
     #[offset(0)]
     #[byte_size(112)]
     pub __base: std_basic_stringbuf_char__std_char_traits_char___std_allocator_char__,

@@ -5187,7 +5187,7 @@ pub struct std_ranges___detail___iota_view_iter_cat_char_ {
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
-struct std_ranges_iota_view_char__char___Sentinel {
+pub struct std_ranges_iota_view_char__char___Sentinel {
     _M_bound: libc::c_char,
 }
 impl std_ranges_iota_view_char__char___Sentinel {
@@ -5229,7 +5229,7 @@ pub unsafe fn operator_cmp_92(
 #[is_copy_constructible]
 #[is_three_way_comparable]
 #[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
-struct std_ranges_iota_view_char__char___Iterator {
+pub struct std_ranges_iota_view_char__char___Iterator {
     pub __base: std_ranges___detail___iota_view_iter_cat_char_,
     _M_value: libc::c_char,
 }
@@ -5538,7 +5538,7 @@ pub unsafe fn operator_eq_57(
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
 #[derive(Clone, VaArg, CppRecord, TriviallyCopyable)]
-struct std_ranges_filter_view_std_ranges_ref_view_std_vector_std_basic_string_char______lambda_at_ranges_algorithms_cpp_80_30____Iterator { pub __base : std_ranges___detail___filter_view_iter_cat_std_ranges_ref_view_std_vector_std_basic_string_char__std_char_traits_char___std_allocator_char____std_allocator_std_basic_string_char__std_char_traits_char___std_allocator_char______ , _M_current : RandomAccessIterator<Vec<libc::c_char>> , _M_parent : *mut std_ranges_filter_view_std_ranges_ref_view_std_vector_std_basic_string_char__std_char_traits_char___std_allocator_char____std_allocator_std_basic_string_char__std_char_traits_char___std_allocator_char________lambda_at_ranges_algorithms_cpp_80_30__ , }
+pub struct std_ranges_filter_view_std_ranges_ref_view_std_vector_std_basic_string_char______lambda_at_ranges_algorithms_cpp_80_30____Iterator { pub __base : std_ranges___detail___filter_view_iter_cat_std_ranges_ref_view_std_vector_std_basic_string_char__std_char_traits_char___std_allocator_char____std_allocator_std_basic_string_char__std_char_traits_char___std_allocator_char______ , _M_current : RandomAccessIterator<Vec<libc::c_char>> , _M_parent : *mut std_ranges_filter_view_std_ranges_ref_view_std_vector_std_basic_string_char__std_char_traits_char___std_allocator_char____std_allocator_std_basic_string_char__std_char_traits_char___std_allocator_char________lambda_at_ranges_algorithms_cpp_80_30__ , }
 impl std_ranges_filter_view_std_ranges_ref_view_std_vector_std_basic_string_char______lambda_at_ranges_algorithms_cpp_80_30____Iterator { unsafe fn _S_iter_concept ( ) -> BidirectionalIteratorTag { { return BidirectionalIteratorTag ;
 } panic!("ub: non-void function does not return a value") } pub unsafe fn constructor_1(this: *mut Self, ) { (&raw mut (*this).__base).write(<std_ranges___detail___filter_view_iter_cat_std_ranges_ref_view_std_vector_std_basic_string_char__std_char_traits_char___std_allocator_char____std_allocator_std_basic_string_char__std_char_traits_char___std_allocator_char______ >::default() ); (&raw mut (*this)._M_current).write(RandomAccessIterator::default() ); (&raw mut (*this)._M_parent).write(std::ptr::null_mut() ); } pub unsafe fn constructor_2(this: *mut Self, mut parent_: *mut std_ranges_filter_view_std_ranges_ref_view_std_vector_std_basic_string_char__std_char_traits_char___std_allocator_char____std_allocator_std_basic_string_char__std_char_traits_char___std_allocator_char________lambda_at_ranges_algorithms_cpp_80_30__ , current_: ParameterObject<RandomAccessIterator<Vec<libc::c_char>> >, ) { let current_ = (current_.as_ptr() as *mut RandomAccessIterator<Vec<libc::c_char>> ); (&raw mut (*this).__base).write(<std_ranges___detail___filter_view_iter_cat_std_ranges_ref_view_std_vector_std_basic_string_char__std_char_traits_char___std_allocator_char____std_allocator_std_basic_string_char__std_char_traits_char___std_allocator_char______ >::default() ); Constructor::construct((&raw mut (*this)._M_current), ((current_ ).bind_rvalue(),)) ;
 (&raw mut (*this)._M_parent).write(parent_ ); } pub unsafe fn operator_deref ( this: LvalueRef<Const<Self>> , ) -> LvalueRef<Vec<libc::c_char> > { let this = (this.as_ptr() as *const std_ranges_filter_view_std_ranges_ref_view_std_vector_std_basic_string_char______lambda_at_ranges_algorithms_cpp_80_30____Iterator ); return LvalueRef ::bind ( & mut ( * ((Indirection::indirection((& ( * this ) . _M_current ).bind_lvalue_const())).as_ptr() as *mut Vec<libc::c_char> ) ) ) ;

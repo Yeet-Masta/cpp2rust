@@ -309,7 +309,7 @@ unsafe fn main_0() -> i32 {
                 );
                 libc::printf(
                     (c"%s ".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-                    (libcc2rs::dirname((d.as_mut_ptr()))),
+                    (libc::dirname((d.as_mut_ptr()))),
                 );
             }
             i.prefix_inc();

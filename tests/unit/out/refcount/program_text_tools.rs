@@ -2207,7 +2207,7 @@ impl Doc {
 #[derive(CppRecord, Destructible, Memberwise)]
 #[memberwise(copy_assign, move_assign)]
 #[byte_size(24)]
-struct Doc_Impl { #[offset(0)] #[byte_size(24)] pub lines : std_list_std_basic_string_char__std_char_traits_char___std_allocator_char____std_allocator_std_basic_string_char__std_char_traits_char___std_allocator_char____ , }
+pub struct Doc_Impl { #[offset(0)] #[byte_size(24)] pub lines : std_list_std_basic_string_char__std_char_traits_char___std_allocator_char____std_allocator_std_basic_string_char__std_char_traits_char___std_allocator_char____ , }
 impl Doc_Impl {
     pub fn constructor_2(this: Ptr<Self>, _a0: LvalueRef<Const<Doc_Impl>>) {
         let _a0 = _a0.const_cast();

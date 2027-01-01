@@ -73,6 +73,13 @@ pub trait ByteRepr: 'static {
             std::any::type_name::<Self>()
         )
     }
+    // The object, if it is a struct, whose fields can be pointed to.
+    fn as_root(_value: Weak<RefCell<Self>>) -> Option<Weak<dyn Root>>
+    where
+        Self: Sized,
+    {
+        None
+    }
     // Whether the values of the type have different sizes, as arrays (boxed
     // slices) do, which have no byte_size.
     const VARIABLE_SIZE: bool = false;

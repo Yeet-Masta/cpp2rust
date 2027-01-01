@@ -2407,7 +2407,7 @@ impl W {
 #[is_copy_constructible]
 #[derive(Clone, VaArg, CppRecord, TriviallyDefaultConstructible, Memberwise, MoveAssignable)]
 #[memberwise(copy_assign)]
-struct W_I {
+pub struct W_I {
     pub v: i32,
 }
 impl Destructible for W_I {

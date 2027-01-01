@@ -838,7 +838,7 @@ impl Destructible for SmallVec_Tracker__2_ {
 #[is_nothrow_move_constructible]
 #[derive(CppRecord, Destructible, Memberwise)]
 #[memberwise(move_assign)]
-struct SList_std_basic_string_char___Node { pub v : Vec<libc::c_char> , pub next : std_unique_ptr_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node__std_default_delete_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node__ , }
+pub struct SList_std_basic_string_char___Node { pub v : Vec<libc::c_char> , pub next : std_unique_ptr_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node__std_default_delete_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node__ , }
 impl SList_std_basic_string_char___Node {
     pub unsafe fn constructor_3(
         this: *mut Self,

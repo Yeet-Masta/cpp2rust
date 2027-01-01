@@ -16749,7 +16749,7 @@ pub unsafe fn operator_cmp_274(
 #[is_copy_constructible]
 #[derive(Clone, VaArg, CppRecord, Destructible, Memberwise)]
 #[memberwise(copy_assign, move_assign)]
-struct std_chrono_time_zone_period {
+pub struct std_chrono_time_zone_period {
     pub begin: i64,
     pub offset: i64,
     pub save: i64,

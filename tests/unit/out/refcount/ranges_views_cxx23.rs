@@ -6163,7 +6163,7 @@ impl IteratorTraits
 #[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(1)]
-struct std_ranges_adjacent_view_std_ranges_ref_view_std_vector_int____2____as_sentinel {}
+pub struct std_ranges_adjacent_view_std_ranges_ref_view_std_vector_int____2____as_sentinel {}
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
@@ -6871,7 +6871,7 @@ impl IteratorTraits
 #[is_copy_constructible]
 #[derive(Clone, CppRecord, VaArg, TriviallyCopyable)]
 #[byte_size(8)]
-struct std_ranges_slide_view_std_ranges_ref_view_std_vector_int_____Sentinel {
+pub struct std_ranges_slide_view_std_ranges_ref_view_std_vector_int_____Sentinel {
     #[offset(0)]
     #[byte_size(8)]
     _M_end: RandomAccessIterator<i32>,
@@ -7008,7 +7008,7 @@ pub fn operator_eq_220(
 #[is_copy_constructible]
 #[derive(Clone, CppRecord, VaArg, TriviallyCopyable)]
 #[byte_size(24)]
-struct std_ranges_chunk_by_view_std_ranges_ref_view_std_vector_int_____lambda_at_ranges_views_cxx23_cpp_63_33____Iterator { #[offset(0)] #[byte_size(8)] _M_parent : Ptr< std_ranges_chunk_by_view_std_ranges_ref_view_std_vector_int__std_allocator_int______lambda_at_ranges_views_cxx23_cpp_63_33__ > , #[offset(8)] #[byte_size(8)] _M_current : RandomAccessIterator<i32> , #[offset(16)] #[byte_size(8)] _M_next : RandomAccessIterator<i32> , }
+pub struct std_ranges_chunk_by_view_std_ranges_ref_view_std_vector_int_____lambda_at_ranges_views_cxx23_cpp_63_33____Iterator { #[offset(0)] #[byte_size(8)] _M_parent : Ptr< std_ranges_chunk_by_view_std_ranges_ref_view_std_vector_int__std_allocator_int______lambda_at_ranges_views_cxx23_cpp_63_33__ > , #[offset(8)] #[byte_size(8)] _M_current : RandomAccessIterator<i32> , #[offset(16)] #[byte_size(8)] _M_next : RandomAccessIterator<i32> , }
 impl std_ranges_chunk_by_view_std_ranges_ref_view_std_vector_int_____lambda_at_ranges_views_cxx23_cpp_63_33____Iterator {  fn constructor_1(this: Ptr<Self>, parent_: LvalueRef<std_ranges_chunk_by_view_std_ranges_ref_view_std_vector_int__std_allocator_int______lambda_at_ranges_views_cxx23_cpp_63_33__ >, current_: ParameterObject<RandomAccessIterator<i32> >, next_: ParameterObject<RandomAccessIterator<i32> >, ) { let current_ = current_.as_pointer(); let next_ = next_.as_pointer(); let parent_ = parent_.as_pointer(); field!(this, _M_parent).write(((parent_ ).clone()) ); Constructor::construct((field_ptr!(this, _M_current)), (((current_ ).clone()).bind_lvalue_const(),)) ;
 Constructor::construct((field_ptr!(this, _M_next)), (((next_ ).clone()).bind_lvalue_const(),)) ;
 } fn _S_iter_concept ( ) -> BidirectionalIteratorTag { { return BidirectionalIteratorTag ;
@@ -7118,7 +7118,7 @@ pub fn operator_cmp_225(
 #[is_three_way_comparable]
 #[derive(Clone, CppRecord, VaArg, TriviallyCopyable)]
 #[byte_size(16)]
-struct std_ranges_repeat_view_int__int___Iterator {
+pub struct std_ranges_repeat_view_int__int___Iterator {
     #[offset(0)]
     #[byte_size(8)]
     _M_value: Ptr<i32>,

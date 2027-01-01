@@ -10638,7 +10638,7 @@ impl Default for std_ios_base_Init {
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
-struct std_ios_base___callback {
+pub struct std_ios_base___callback {
     pub function: Option<unsafe fn(std_ios_base_event, LvalueRef<std_ios_base>, i32)>,
     pub index: i32,
     pub next: *mut std_ios_base___callback,

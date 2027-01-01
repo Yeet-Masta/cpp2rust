@@ -498,7 +498,7 @@ impl std_optional_int_ {
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
-struct std_optional_int__cpp2rust_invoke_t {
+pub struct std_optional_int__cpp2rust_invoke_t {
     __empty: u8,
 }
 #[repr(C)]
@@ -630,7 +630,7 @@ impl std_optional_double_ {
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
-struct std_optional_double__cpp2rust_invoke_t {
+pub struct std_optional_double__cpp2rust_invoke_t {
     __empty: u8,
 }
 #[repr(C)]
@@ -719,7 +719,7 @@ impl std_optional_std_basic_string_char__std_char_traits_char___std_allocator_ch
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
-struct std_optional_std_basic_string_char___cpp2rust_invoke_t {
+pub struct std_optional_std_basic_string_char___cpp2rust_invoke_t {
     __empty: u8,
 }
 #[repr(C)]
@@ -815,7 +815,7 @@ impl std_optional_std_unique_ptr_int__std_default_delete_int___ {
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
-struct std_optional_std_unique_ptr_int___cpp2rust_invoke_t {
+pub struct std_optional_std_unique_ptr_int___cpp2rust_invoke_t {
     __empty: u8,
 }
 #[repr(C)]
@@ -887,7 +887,7 @@ impl std_optional_Pinned_ {
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
-struct std_optional_Pinned__cpp2rust_invoke_t {
+pub struct std_optional_Pinned__cpp2rust_invoke_t {
     __empty: u8,
 }
 #[repr(C)]
@@ -935,7 +935,7 @@ impl std_optional_M_ {
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
-struct std_optional_M__cpp2rust_invoke_t {
+pub struct std_optional_M__cpp2rust_invoke_t {
     __empty: u8,
 }
 #[repr(C)]

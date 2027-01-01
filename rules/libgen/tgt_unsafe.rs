@@ -6,5 +6,5 @@ unsafe fn f1(a0: *mut libc::c_char) -> *mut libc::c_char {
 }
 
 unsafe fn f2(a0: *mut libc::c_char) -> *mut libc::c_char {
-    libcc2rs::dirname(a0)
+    libc::dirname(a0)
 }

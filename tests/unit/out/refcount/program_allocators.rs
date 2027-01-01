@@ -460,7 +460,7 @@ pub fn make_unique_0(
 #[is_copy_constructible]
 #[derive(Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(48)]
-struct Arena_Block {
+pub struct Arena_Block {
     #[offset(0)]
     #[byte_size(8)]
     pub next: Ptr<Arena_Block>,
@@ -478,7 +478,7 @@ struct Arena_Block {
 #[is_copy_constructible]
 #[derive(Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(24)]
-struct Arena_Fin {
+pub struct Arena_Fin {
     #[offset(0)]
     #[byte_size(8)]
     pub f: FnPtr<fn(AnyPtr)>,
@@ -887,7 +887,7 @@ __p } ).map_non_null(|__p| field_ptr!(__p, __base)) ;
 #[virtual_delete]
 #[memberwise(copy_assign)]
 #[byte_size(8)]
-struct Any_Base {
+pub struct Any_Base {
     #[offset(0)]
     #[byte_size(8)]
     pub __vptr: VPtr<Any_Base_VTable>,
@@ -1382,7 +1382,7 @@ impl Default for Any {
 #[is_copy_constructible]
 #[derive(Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(8)]
-struct Shared_Noisy___lambda_at_program_allocators_cpp_220_16___C {
+pub struct Shared_Noisy___lambda_at_program_allocators_cpp_220_16___C {
     #[offset(0)]
     pub n: i32,
     #[offset(4)]

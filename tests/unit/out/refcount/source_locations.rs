@@ -11,7 +11,7 @@ use std::rc::{Rc, Weak};
 #[is_copy_constructible]
 #[derive(Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(24)]
-struct std_source_location___impl {
+pub struct std_source_location___impl {
     #[offset(0)]
     #[byte_size(8)]
     pub _M_file_name: Ptr<i8>,

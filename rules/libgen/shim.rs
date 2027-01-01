@@ -6,7 +6,6 @@ use crate::Ptr;
 unsafe extern "C" {
     #[cfg_attr(target_env = "gnu", link_name = "__xpg_basename")]
     pub fn basename(path: *mut libc::c_char) -> *mut libc::c_char;
-    pub fn dirname(path: *mut libc::c_char) -> *mut libc::c_char;
 }
 
 fn dot() -> Ptr<i8> {

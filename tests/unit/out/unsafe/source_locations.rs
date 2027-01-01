@@ -12,7 +12,7 @@ use std::rc::Rc;
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
-struct std_source_location___impl {
+pub struct std_source_location___impl {
     pub _M_file_name: *const libc::c_char,
     pub _M_function_name: *const libc::c_char,
     pub _M_line: u32,

@@ -893,7 +893,7 @@ impl Destructible for SmallVec_Tracker__2_ {
 #[derive(CppRecord, Destructible, Memberwise)]
 #[memberwise(move_assign)]
 #[byte_size(40)]
-struct SList_std_basic_string_char___Node { #[offset(0)] #[byte_size(32)] pub v : Vec<i8> , #[offset(32)] #[byte_size(8)] pub next : std_unique_ptr_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node__std_default_delete_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node__ , }
+pub struct SList_std_basic_string_char___Node { #[offset(0)] #[byte_size(32)] pub v : Vec<i8> , #[offset(32)] #[byte_size(8)] pub next : std_unique_ptr_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node__std_default_delete_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node__ , }
 impl SList_std_basic_string_char___Node {
     pub fn constructor_3(this: Ptr<Self>, _a0: RvalueRef<SList_std_basic_string_char___Node>) {
         let _a0 = _a0.as_pointer();

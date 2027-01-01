@@ -2470,7 +2470,7 @@ impl W {
 #[derive(Clone, CppRecord, VaArg, TriviallyDefaultConstructible, Memberwise, MoveAssignable)]
 #[memberwise(copy_assign)]
 #[byte_size(4)]
-struct W_I {
+pub struct W_I {
     #[offset(0)]
     pub v: i32,
 }

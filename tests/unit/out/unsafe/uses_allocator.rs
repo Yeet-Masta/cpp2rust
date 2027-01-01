@@ -4400,7 +4400,7 @@ impl S_120 {
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
-struct std_pmr_monotonic_buffer_resource_Block {
+pub struct std_pmr_monotonic_buffer_resource_Block {
     pub next: *mut std_pmr_monotonic_buffer_resource_Block,
     pub memory: *mut ::libc::c_void,
     pub size: usize,

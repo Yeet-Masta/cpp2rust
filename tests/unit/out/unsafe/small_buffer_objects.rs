@@ -435,7 +435,7 @@ impl Fn_std_basic_string_char__std_char_traits_char___std_allocator_char____int_
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
-struct Fn_std_basic_string_char___int___Ops {
+pub struct Fn_std_basic_string_char___int___Ops {
     pub call: Option<unsafe fn(*mut Vec<libc::c_char>, *mut ::libc::c_void, i32)>,
     pub destroy: Option<unsafe fn(*mut ::libc::c_void)>,
     pub copy: Option<unsafe fn(*const ::libc::c_void, *mut ::libc::c_void)>,
@@ -542,7 +542,7 @@ impl Fn_int__int__ {
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
-struct Fn_int__int___Ops {
+pub struct Fn_int__int___Ops {
     pub call: Option<unsafe fn(*mut ::libc::c_void, i32) -> i32>,
     pub destroy: Option<unsafe fn(*mut ::libc::c_void)>,
     pub copy: Option<unsafe fn(*const ::libc::c_void, *mut ::libc::c_void)>,

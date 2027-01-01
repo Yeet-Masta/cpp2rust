@@ -435,7 +435,7 @@ pub unsafe fn make_unique_0(
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
-struct Arena_Block {
+pub struct Arena_Block {
     pub next: *mut Arena_Block,
     pub used: usize,
     pub cap: usize,
@@ -447,7 +447,7 @@ struct Arena_Block {
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
-struct Arena_Fin {
+pub struct Arena_Fin {
     pub f: Option<unsafe fn(*mut ::libc::c_void)>,
     pub p: *mut ::libc::c_void,
     pub next: *mut Arena_Fin,
@@ -850,7 +850,7 @@ impl Any {
 #[derive(TypeTraits, CppRecord, Destructible, Memberwise, MoveAssignable)]
 #[virtual_delete]
 #[memberwise(copy_assign)]
-struct Any_Base {
+pub struct Any_Base {
     pub __vptr: VPtr<Any_Base_VTable>,
 }
 pub struct Any_Base_VTable {
@@ -1326,7 +1326,7 @@ impl Default for Any {
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
 #[derive(Clone, VaArg, CppRecord, Trivial)]
-struct Shared_Noisy___lambda_at_program_allocators_cpp_220_16___C {
+pub struct Shared_Noisy___lambda_at_program_allocators_cpp_220_16___C {
     pub n: i32,
     pub d: FnPtr<fn(*mut Noisy)>,
 }

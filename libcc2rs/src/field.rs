@@ -59,6 +59,8 @@ fn invalid_field() -> ! {
 pub trait Root: Any {
     fn borrow_at(&self, offset: usize, ty: TypeId) -> Ref<'_, dyn Any>;
     fn borrow_at_mut(&self, offset: usize, ty: TypeId) -> RefMut<'_, dyn Any>;
+    // Whether there is an object of type `ty` at byte `offset`.
+    fn holds(&self, offset: usize, ty: TypeId) -> bool;
     // The length of the array or vector at byte `offset`, which is found
     // without knowing its type.
     fn len_at(&self, offset: usize) -> usize;
@@ -80,6 +82,11 @@ impl<R: Record> Root for RefCell<R> {
         RefMut::map(self.borrow_mut(), |r| {
             r.locate_mut(offset, ty).unwrap_or_else(|| invalid_field())
         })
+    }
+
+    fn holds(&self, offset: usize, ty: TypeId) -> bool {
+        self.try_borrow()
+            .is_ok_and(|r| r.locate(offset, ty).is_some())
     }
 
     fn len_at(&self, offset: usize) -> usize {
@@ -120,6 +127,15 @@ impl<R: Record> Root for RefCell<Box<[R]>> {
         })
     }
 
+    fn holds(&self, offset: usize, ty: TypeId) -> bool {
+        let (idx, offset) = split::<R>(offset);
+        self.try_borrow().is_ok_and(|elems| {
+            elems
+                .get(idx)
+                .is_some_and(|r| r.locate(offset, ty).is_some())
+        })
+    }
+
     fn len_at(&self, offset: usize) -> usize {
         let (idx, offset) = split::<R>(offset);
         self.borrow()[idx]
@@ -148,6 +164,15 @@ impl<R: Record> Root for RefCell<Vec<R>> {
             v[idx]
                 .locate_mut(offset, ty)
                 .unwrap_or_else(|| invalid_field())
+        })
+    }
+
+    fn holds(&self, offset: usize, ty: TypeId) -> bool {
+        let (idx, offset) = split::<R>(offset);
+        self.try_borrow().is_ok_and(|elems| {
+            elems
+                .get(idx)
+                .is_some_and(|r| r.locate(offset, ty).is_some())
         })
     }
 

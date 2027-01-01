@@ -849,7 +849,20 @@ impl<T> Ptr<T> {
                 return ptr;
             }
         }
+        if T::IS_OBJECT
+            && let Some(ptr) = raw_objects::first_part(&alloc, byte_offset)
+        {
+            return ptr;
+        }
         Self::view(alloc, byte_offset, T::byte_size(), &[])
+    }
+
+    // A pointer to the object at byte `offset` of a struct.
+    pub(crate) fn from_root(root: Weak<dyn Root>, offset: usize) -> Self {
+        Ptr {
+            offset,
+            kind: PtrKind::Field(root, 0, FieldShape::Single),
+        }
     }
 
     pub(crate) fn view(

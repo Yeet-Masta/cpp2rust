@@ -8602,7 +8602,7 @@ pub const std___cpp2rust_regex_compiler_std_regex_traits_char___last_item_char_c
 #[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable)]
 #[byte_size(16)]
-struct std___cpp2rust_regex_compiler_std_regex_traits_char___sequence {
+pub struct std___cpp2rust_regex_compiler_std_regex_traits_char___sequence {
     #[offset(0)]
     pub start: i64,
     #[offset(8)]
@@ -10901,7 +10901,7 @@ pub const std___cpp2rust_regex_compiler_std_regex_traits_wchar_t___last_item_cha
 #[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable)]
 #[byte_size(16)]
-struct std___cpp2rust_regex_compiler_std_regex_traits_wchar_t___sequence {
+pub struct std___cpp2rust_regex_compiler_std_regex_traits_wchar_t___sequence {
     #[offset(0)]
     pub start: i64,
     #[offset(8)]
@@ -15912,7 +15912,7 @@ impl Default for std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_const
 #[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(40)]
-struct std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_regex_traits_char___frame { #[offset(0)] #[byte_size(4)] pub kind : std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_regex_traits_char___frame_kind , #[offset(8)] pub id : i64 , #[offset(16)] pub current : i64 , #[offset(24)] pub position : i64 , #[offset(32)] pub count : i32 , #[offset(36)] pub flag : bool , }
+pub struct std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_regex_traits_char___frame { #[offset(0)] #[byte_size(4)] pub kind : std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_regex_traits_char___frame_kind , #[offset(8)] pub id : i64 , #[offset(16)] pub current : i64 , #[offset(24)] pub position : i64 , #[offset(32)] pub count : i32 , #[offset(36)] pub flag : bool , }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
@@ -16181,7 +16181,7 @@ impl Default for std___cpp2rust_regex_executor_const_char_ptr__std_regex_traits_
 #[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(40)]
-struct std___cpp2rust_regex_executor_const_char_ptr__std_regex_traits_char___frame {
+pub struct std___cpp2rust_regex_executor_const_char_ptr__std_regex_traits_char___frame {
     #[offset(0)]
     #[byte_size(4)]
     pub kind: std___cpp2rust_regex_executor_const_char_ptr__std_regex_traits_char___frame_kind,
@@ -17130,7 +17130,7 @@ impl Default for std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_char_
 #[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(40)]
-struct std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_char_ptr__std_basic_string_char____std_regex_traits_char___frame { #[offset(0)] #[byte_size(4)] pub kind : std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_char_ptr__std_basic_string_char____std_regex_traits_char___frame_kind , #[offset(8)] pub id : i64 , #[offset(16)] pub current : i64 , #[offset(24)] pub position : i64 , #[offset(32)] pub count : i32 , #[offset(36)] pub flag : bool , }
+pub struct std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_char_ptr__std_basic_string_char____std_regex_traits_char___frame { #[offset(0)] #[byte_size(4)] pub kind : std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_char_ptr__std_basic_string_char____std_regex_traits_char___frame_kind , #[offset(8)] pub id : i64 , #[offset(16)] pub current : i64 , #[offset(24)] pub position : i64 , #[offset(32)] pub count : i32 , #[offset(36)] pub flag : bool , }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
@@ -17386,7 +17386,7 @@ impl Default for std___cpp2rust_regex_executor_std___cpp2rust_list_iterator_char
 #[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(40)]
-struct std___cpp2rust_regex_executor_std___cpp2rust_list_iterator_char__true___std_regex_traits_char___frame { #[offset(0)] #[byte_size(4)] pub kind : std___cpp2rust_regex_executor_std___cpp2rust_list_iterator_char__true___std_regex_traits_char___frame_kind , #[offset(8)] pub id : i64 , #[offset(16)] pub current : i64 , #[offset(24)] pub position : i64 , #[offset(32)] pub count : i32 , #[offset(36)] pub flag : bool , }
+pub struct std___cpp2rust_regex_executor_std___cpp2rust_list_iterator_char__true___std_regex_traits_char___frame { #[offset(0)] #[byte_size(4)] pub kind : std___cpp2rust_regex_executor_std___cpp2rust_list_iterator_char__true___std_regex_traits_char___frame_kind , #[offset(8)] pub id : i64 , #[offset(16)] pub current : i64 , #[offset(24)] pub position : i64 , #[offset(32)] pub count : i32 , #[offset(36)] pub flag : bool , }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
@@ -18206,7 +18206,7 @@ impl Default
 #[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(40)]
-struct std___cpp2rust_regex_executor_const_wchar_t_ptr__std_regex_traits_wchar_t___frame {
+pub struct std___cpp2rust_regex_executor_const_wchar_t_ptr__std_regex_traits_wchar_t___frame {
     #[offset(0)]
     #[byte_size(4)]
     pub kind:

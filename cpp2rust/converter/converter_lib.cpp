@@ -605,6 +605,17 @@ public:
     return true;
   }
 
+  // An object in raw memory has no Value that a trait object can share.
+  bool VisitCXXNewExpr(const clang::CXXNewExpr *expr) {
+    auto *decl = expr->getAllocatedType()->getAsCXXRecordDecl();
+    if (expr->getNumPlacementArgs() != 0 && decl && decl->hasDefinition() &&
+        !decl->isDependentContext() && decl->isPolymorphic() &&
+        IsUserDefinedDecl(decl)) {
+      hierarchies.classes[GetHierarchyKey(decl)].needs_vtable = true;
+    }
+    return true;
+  }
+
   bool VisitCXXDeleteExpr(const clang::CXXDeleteExpr *expr) {
     RequireVTable(expr->getDestroyedType());
     return true;
@@ -2012,7 +2023,10 @@ bool IsConvertibleImplicitMember(const clang::CXXMethodDecl *method) {
 }
 
 bool IsConvertedConstructor(const clang::CXXConstructorDecl *decl) {
-  if ((decl->isOutOfLine() && !decl->getPrimaryTemplate()) ||
+  // isOutOfLine also holds for the instantiation of one whose template is
+  // defined outside of the class.
+  if ((decl->getLexicalDeclContext() != decl->getDeclContext() &&
+       !decl->getPrimaryTemplate()) ||
       (decl->isImplicit() && !IsConvertibleImplicitMember(decl) &&
        !decl->isInheritingConstructor())) {
     return false;
@@ -2150,12 +2164,25 @@ bool MayHoldOwnAddress(clang::QualType type) {
     return true;
   }
   auto has_address = [](const clang::FieldDecl *field) {
-    return field->getType()->isAnyPointerType() ||
-           field->getType()->isReferenceType();
+    auto type = field->getType();
+    if (type->isArrayType()) {
+      // An object of any type may be constructed in an array of bytes.
+      auto *elem = type->getBaseElementTypeUnsafe();
+      return elem->isStdByteType() ||
+             elem->isSpecificBuiltinType(clang::BuiltinType::UChar) ||
+             elem->isAnyPointerType() ||
+             (elem->isCharType() && field->hasAttr<clang::AlignedAttr>());
+    }
+    auto *storage = type->getAsCXXRecordDecl();
+    return type->isAnyPointerType() || type->isReferenceType() ||
+           (storage && IsAlignedStorage(storage));
   };
   bool has_ctor = record->hasInClassInitializer() ||
-                  llvm::any_of(record->ctors(), [](const auto *ctor) {
-                    return ctor->isUserProvided();
+                  llvm::any_of(record->decls(), [](const clang::Decl *decl) {
+                    auto *ctor =
+                        clang::dyn_cast_or_null<clang::CXXConstructorDecl>(
+                            decl->getAsFunction());
+                    return ctor && ctor->isUserProvided();
                   });
   if (has_ctor && llvm::any_of(record->fields(), has_address)) {
     return true;
@@ -2593,6 +2620,8 @@ namespace {
 // each file has its own of.
 class FileStateFinder : public clang::RecursiveASTVisitor<FileStateFinder> {
 public:
+  static void Clear() { known_.clear(); }
+
   // Whether decl is a variable or a function of a header that is a different
   // one in each file, in a way that a program can tell. Other functions with
   // internal linkage are translated once.
@@ -2608,9 +2637,8 @@ public:
     if (!function) {
       return false;
     }
-    static std::unordered_map<const clang::FunctionDecl *, bool> known;
     auto *canonical = function->getCanonicalDecl();
-    if (auto it = known.find(canonical); it != known.end()) {
+    if (auto it = known_.find(canonical); it != known_.end()) {
       return it->second;
     }
     FileStateFinder finder;
@@ -2623,7 +2651,7 @@ public:
         finder.TraverseStmt(next->getBody());
       }
     }
-    return known[canonical] = finder.found_;
+    return known_[canonical] = finder.found_;
   }
 
   bool shouldVisitImplicitCode() const { return true; }
@@ -2655,6 +2683,9 @@ private:
   std::vector<const clang::FunctionDecl *> pending_;
   std::unordered_set<const clang::FunctionDecl *> seen_;
   bool found_ = false;
+
+  // The results of IsPerFile for functions.
+  static inline std::unordered_map<const clang::FunctionDecl *, bool> known_;
 };
 } // namespace
 
@@ -2711,6 +2742,12 @@ static clang::MangleContext *mangle_context = nullptr;
 
 void SetMangleContext(clang::MangleContext *context) {
   mangle_context = context;
+}
+
+void ForgetDeclarations() {
+  ResetBaseFields();
+  hierarchies.cache.clear();
+  FileStateFinder::Clear();
 }
 
 clang::MangleContext *GetMangleContext() { return mangle_context; }

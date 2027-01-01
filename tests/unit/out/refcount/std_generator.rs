@@ -1568,7 +1568,8 @@ pub fn operator_eq_28(
 #[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable)]
 #[byte_size(1)]
-struct std_ranges_filter_view_std_generator_int____lambda_at_std_generator_cpp_100_47____Sentinel {
+pub struct std_ranges_filter_view_std_generator_int____lambda_at_std_generator_cpp_100_47____Sentinel
+{
     #[offset(0)]
     #[byte_size(1)]
     _M_end: std_default_sentinel_t,
@@ -1618,7 +1619,7 @@ impl Default
 #[derive(CppRecord, Destructible, TriviallyDestructible, Memberwise)]
 #[memberwise(move_assign)]
 #[byte_size(16)]
-struct std_ranges_filter_view_std_generator_int____lambda_at_std_generator_cpp_100_47____Iterator { #[offset(0)] #[byte_size(1)] pub __base : std_ranges___detail___filter_view_iter_cat_std_generator_int__void__void__ , #[offset(0)] #[byte_size(8)] pub _M_current : std_generator_int__Iterator , #[offset(8)] #[byte_size(8)] _M_parent : Ptr< std_ranges_filter_view_std_generator_int__void__void____lambda_at_std_generator_cpp_100_47__ > , }
+pub struct std_ranges_filter_view_std_generator_int____lambda_at_std_generator_cpp_100_47____Iterator { #[offset(0)] #[byte_size(1)] pub __base : std_ranges___detail___filter_view_iter_cat_std_generator_int__void__void__ , #[offset(0)] #[byte_size(8)] pub _M_current : std_generator_int__Iterator , #[offset(8)] #[byte_size(8)] _M_parent : Ptr< std_ranges_filter_view_std_generator_int__void__void____lambda_at_std_generator_cpp_100_47__ > , }
 impl std_ranges_filter_view_std_generator_int____lambda_at_std_generator_cpp_100_47____Iterator {
     fn _S_iter_concept() -> InputIteratorTag {
         {
@@ -1988,7 +1989,7 @@ pub fn operator_eq_17(
 #[is_nothrow_move_constructible]
 #[derive(CppRecord, Destructible, TriviallyDestructible)]
 #[byte_size(8)]
-struct std_generator_int__Iterator {
+pub struct std_generator_int__Iterator {
     #[offset(0)]
     #[byte_size(8)]
     handle_: std_coroutine_handle_std_generator_int__void__void__promise_type_,
@@ -2411,7 +2412,7 @@ pub fn operator_eq_46(
 #[is_nothrow_move_constructible]
 #[derive(CppRecord, Destructible, TriviallyDestructible)]
 #[byte_size(8)]
-struct std_generator_std_basic_string_char___Iterator { #[offset(0)] #[byte_size(8)] handle_ : std_coroutine_handle_std_generator_std_basic_string_char__std_char_traits_char___std_allocator_char____void__void__promise_type_ , }
+pub struct std_generator_std_basic_string_char___Iterator { #[offset(0)] #[byte_size(8)] handle_ : std_coroutine_handle_std_generator_std_basic_string_char__std_char_traits_char___std_allocator_char____void__void__promise_type_ , }
 impl std_generator_std_basic_string_char___Iterator {
     pub fn constructor_1(
         this: Ptr<Self>,
@@ -2603,7 +2604,7 @@ pub fn operator_eq_47(
 #[is_nothrow_move_constructible]
 #[derive(CppRecord, Destructible, TriviallyDestructible)]
 #[byte_size(8)]
-struct std_generator_const_std_basic_string_char__ref__Iterator { #[offset(0)] #[byte_size(8)] handle_ : std_coroutine_handle_std_generator_const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref__void__void__promise_type_ , }
+pub struct std_generator_const_std_basic_string_char__ref__Iterator { #[offset(0)] #[byte_size(8)] handle_ : std_coroutine_handle_std_generator_const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref__void__void__promise_type_ , }
 impl std_generator_const_std_basic_string_char__ref__Iterator {
     pub fn constructor_1(
         this: Ptr<Self>,
@@ -2749,7 +2750,7 @@ pub fn operator_eq_48(
 #[is_nothrow_move_constructible]
 #[derive(CppRecord, Destructible, TriviallyDestructible)]
 #[byte_size(8)]
-struct std_generator_int_ref__Iterator {
+pub struct std_generator_int_ref__Iterator {
     #[offset(0)]
     #[byte_size(8)]
     handle_: std_coroutine_handle_std_generator_int_ref__void__void__promise_type_,
@@ -2937,7 +2938,7 @@ pub fn operator_eq_49(
 #[is_nothrow_move_constructible]
 #[derive(CppRecord, Destructible, TriviallyDestructible)]
 #[byte_size(8)]
-struct std_generator_const_int_ref__Iterator {
+pub struct std_generator_const_int_ref__Iterator {
     #[offset(0)]
     #[byte_size(8)]
     handle_: std_coroutine_handle_std_generator_const_int_ref__void__void__promise_type_,
@@ -3524,7 +3525,7 @@ impl MoveAssignable for std_generator_const_int_ref__void__void_ {
 #[is_nothrow_move_constructible]
 #[derive(CppRecord, Destructible, TriviallyDestructible)]
 #[byte_size(8)]
-struct std_generator_const_int_ref__int__Iterator {
+pub struct std_generator_const_int_ref__int__Iterator {
     #[offset(0)]
     #[byte_size(8)]
     handle_: std_coroutine_handle_std_generator_const_int_ref__int__void__promise_type_,

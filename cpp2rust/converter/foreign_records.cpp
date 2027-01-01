@@ -200,6 +200,11 @@ void CollectForeignRecords(clang::ASTContext &ctx, Model model) {
   }
 }
 
+void ForgetForeignRecords() {
+  foreign_records.clear();
+  foreign_decls.clear();
+}
+
 const std::vector<clang::RecordDecl *> &GetForeignRecords() {
   return foreign_records;
 }

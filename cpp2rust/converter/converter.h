@@ -310,6 +310,9 @@ public:
 
   virtual bool VisitCXXRecordDecl(clang::CXXRecordDecl *decl);
 
+  // In Rust, the records in a record are outside of it.
+  void ConvertInnerRecords(clang::RecordDecl *decl);
+
   virtual void EmitRustStructOrUnion(clang::RecordDecl *decl);
 
   void EmitReprC(clang::RecordDecl *decl);
@@ -1739,6 +1742,9 @@ protected:
   std::string *rs_code_;
   clang::ASTContext &ctx_;
   std::unique_ptr<clang::MangleContext> mangle_context_;
+
+  // The results of SplitCallChain.
+  std::unordered_map<const clang::Stmt *, clang::Stmt *> split_chains_;
   // The variables that must be stored in a Value, as pointers to them are
   // made. Computed on first use, if not given.
   std::shared_ptr<const BoxedVars> boxed_vars_;

@@ -18955,7 +18955,7 @@ pub fn operator_cmp_274(
 #[derive(Clone, CppRecord, VaArg, Destructible, Memberwise)]
 #[memberwise(copy_assign, move_assign)]
 #[byte_size(56)]
-struct std_chrono_time_zone_period {
+pub struct std_chrono_time_zone_period {
     #[offset(0)]
     pub begin: i64,
     #[offset(8)]

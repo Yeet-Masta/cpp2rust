@@ -16,6 +16,9 @@ namespace cpp2rust {
 // have the same layout, so the functions of C can take and return them.
 void CollectForeignRecords(clang::ASTContext &ctx, Model model);
 
+// Forgets those of the previous translation unit.
+void ForgetForeignRecords();
+
 const std::vector<clang::RecordDecl *> &GetForeignRecords();
 
 // Whether decl is such a record or a member of one.

@@ -19,7 +19,8 @@ use std::rc::{Rc, Weak};
 use std::sync::atomic::{AtomicBool, Ordering};
 
 use crate::escape;
-use crate::rc::dangling;
+use crate::field::Root;
+use crate::rc::{Ptr, dangling};
 use crate::reinterpret::{ByteRepr, OriginalAlloc};
 
 // The number of objects that are kept before those in freed memory are removed
@@ -31,6 +32,8 @@ struct Object {
     // The Value that holds memory that is not one, e.g., a vector field.
     root: Option<Weak<dyn Any>>,
     value: Rc<dyn Any>,
+    // The value, if it is a struct.
+    record: Option<Weak<dyn Root>>,
 }
 
 impl Object {
@@ -47,6 +50,8 @@ type Location = (usize, usize, TypeId);
 
 struct Objects {
     by_location: HashMap<Location, Object>,
+    // The type of the last object that was created at an address.
+    last: HashMap<(usize, usize), TypeId>,
     // The locations of the Values.
     by_value: HashMap<usize, Location>,
     compact_at: usize,
@@ -55,6 +60,7 @@ struct Objects {
 crate::thread::runtime_static! {
     static OBJECTS: RefCell<Objects> = RefCell::new(Objects {
         by_location: HashMap::new(),
+        last: HashMap::new(),
         by_value: HashMap::new(),
         compact_at: MIN_OBJECTS,
     });
@@ -110,12 +116,35 @@ pub(crate) fn get<T: ByteRepr>(
         let object = Object {
             memory,
             root,
+            record: T::as_root(weak.clone()),
             value,
         };
+        objects.last.insert((location.0, location.1), location.2);
         let replaced = objects.by_location.insert(location, object);
         (removed, replaced)
     });
     weak
+}
+
+// The object of type T that is the base or the first field of the struct that
+// was constructed at byte `offset` of `memory`.
+pub(crate) fn first_part<T: ByteRepr>(memory: &OriginalAlloc, offset: usize) -> Option<Ptr<T>> {
+    if !USED.load(Ordering::Relaxed) {
+        return None;
+    }
+    let (memory, offset) = memory.clone().in_value(offset);
+    let address = (memory.key(), offset);
+    let ty = TypeId::of::<T>();
+    OBJECTS.with_borrow(|objects| {
+        let &last = objects.last.get(&address)?;
+        if last == ty {
+            return None;
+        }
+        let object = objects.by_location.get(&(address.0, address.1, last))?;
+        let record = object.record.as_ref()?;
+        (object.is_live() && record.upgrade()?.holds(0, ty))
+            .then(|| Ptr::from_root(record.clone(), 0))
+    })
 }
 
 // The key of the memory that holds the object whose Value has key `value`, and
@@ -157,6 +186,8 @@ impl Objects {
             .map(|(_, object)| object)
             .collect();
         let by_location = &self.by_location;
+        self.last
+            .retain(|&(memory, offset), &mut ty| by_location.contains_key(&(memory, offset, ty)));
         self.by_value.retain(|&value, location| {
             by_location
                 .get(location)
@@ -170,7 +201,6 @@ impl Objects {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::rc::Ptr;
 
     fn raw(len: usize) -> Ptr<u8> {
         Ptr::alloc_array(vec![0u8; len].into_boxed_slice())
