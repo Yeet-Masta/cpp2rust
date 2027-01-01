@@ -64,7 +64,6 @@ unsafe fn main_0() -> i32 {
     assert!((S::f()) == (25));
     return 0;
 }
-
 pub unsafe fn __cpp2rust_init_globals() {
     std::cell::LazyCell::force(&*&raw const inner_const_0);
     std::cell::LazyCell::force(&*&raw const inner_const_1);
