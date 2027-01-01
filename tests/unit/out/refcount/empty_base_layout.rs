@@ -622,14 +622,6 @@ impl Vir {
             if __type == ::std::any::TypeId::of::<()>() {
                 return Some(Box::new(__p.to_any().clone()));
             }
-            if __type == ::std::any::TypeId::of::<Vir>() {
-                return Some(Box::new(__p.clone()));
-            }
-            if __type == ::std::any::TypeId::of::<E1>() {
-                return Some(Box::new(
-                    (__p).map_non_null(|__p| field_ptr!(__p, __base)).clone(),
-                ));
-            }
             None
         },
         __delete: |__this| {
@@ -717,18 +709,6 @@ impl Vir2 {
             if __type == ::std::any::TypeId::of::<E2>() {
                 return Some(Box::new(
                     (__p).map_non_null(|__p| field_ptr!(__p, __base)).clone(),
-                ));
-            }
-            if __type == ::std::any::TypeId::of::<Vir>() {
-                return Some(Box::new(
-                    (__p).map_non_null(|__p| field_ptr!(__p, __base_1)).clone(),
-                ));
-            }
-            if __type == ::std::any::TypeId::of::<E1>() {
-                return Some(Box::new(
-                    (__p)
-                        .map_non_null(|__p| field_ptr!(field_ptr!(__p, __base_1), __base))
-                        .clone(),
                 ));
             }
             None

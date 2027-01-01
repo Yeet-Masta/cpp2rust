@@ -787,8 +787,7 @@ impl Parser {
         IR::constructor_3(field_ptr!(this, ir), RvalueRef::bind(field_ptr!(_a0, ir)));
     }
 }
-#[derive(TypeTraits, CppRecord, Destructible)]
-#[virtual_delete]
+#[derive(TypeTraits, CppRecord)]
 #[byte_size(440)]
 pub struct Compiler {
     #[offset(0)]
@@ -811,9 +810,6 @@ impl Compiler {
             let __p = __this;
             if __type == ::std::any::TypeId::of::<()>() {
                 return Some(Box::new(__p.to_any().clone()));
-            }
-            if __type == ::std::any::TypeId::of::<Compiler>() {
-                return Some(Box::new(__p.clone()));
             }
             None
         },
@@ -850,6 +846,16 @@ impl Compiler {
         IR::constructor_3(field_ptr!(this, ir), RvalueRef::bind((i).clone()));
     }
 }
+impl Destructible for Compiler {
+    fn destroy(this: LvalueRef<Self>) {
+        let this = this.as_pointer();
+        field!(this, __vptr).write(VPtr::new(&Compiler::__VTABLE_0));
+        Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, ir)));
+    }
+    fn delete_object(this: Ptr<Self>) {
+        Self::delete_virtual(this)
+    }
+}
 #[derive(TypeTraits, CppRecord, Destructible)]
 #[virtual_delete]
 #[byte_size(720)]
@@ -871,11 +877,6 @@ impl GL {
             }
             if __type == ::std::any::TypeId::of::<GL>() {
                 return Some(Box::new(__p.clone()));
-            }
-            if __type == ::std::any::TypeId::of::<Compiler>() {
-                return Some(Box::new(
-                    (__p).map_non_null(|__p| field_ptr!(__p, __base)).clone(),
-                ));
             }
             None
         },

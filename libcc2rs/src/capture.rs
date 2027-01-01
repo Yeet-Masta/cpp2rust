@@ -149,13 +149,32 @@ impl_unsafe_fn!(A0, A1, A2, A3, A4, A5);
 impl_unsafe_fn!(A0, A1, A2, A3, A4, A5, A6);
 impl_unsafe_fn!(A0, A1, A2, A3, A4, A5, A6, A7);
 
+// Destroys the elements from the last to the first, also the rest if the
+// destructor of one throws.
+fn destroy_elements(len: usize, destroy: impl Fn(usize)) {
+    struct Rest<F: Fn(usize)>(usize, F);
+    impl<F: Fn(usize)> Drop for Rest<F> {
+        fn drop(&mut self) {
+            while self.0 > 0 {
+                self.0 -= 1;
+                (self.1)(self.0);
+            }
+        }
+    }
+    let mut rest = Rest(len, destroy);
+    while rest.0 > 0 {
+        rest.0 -= 1;
+        (rest.1)(rest.0);
+    }
+}
+
 impl<T: Destructible + ByteRepr> Destructible for Box<[T]> {
     fn destroy(this: crate::LvalueRef<Self>) {
         let array = this.as_pointer();
         let elems = array.decay();
-        for i in (0..array.array_len()).rev() {
+        destroy_elements(array.array_len(), |i| {
             T::destroy(crate::LvalueRef::bind(elems.offset(i)));
-        }
+        });
     }
 }
 
@@ -164,9 +183,9 @@ impl<T: TriviallyDestructible + ByteRepr> TriviallyDestructible for Box<[T]> {}
 impl<T: DestructibleUnsafe, const N: usize> DestructibleUnsafe for [T; N] {
     unsafe fn destroy(this: crate::LvalueRefUnsafe<Self>) {
         let elems = this.as_ptr() as *mut T;
-        for i in (0..N).rev() {
-            unsafe { T::destroy(crate::LvalueRefUnsafe::bind(elems.add(i))) }
-        }
+        destroy_elements(N, |i| unsafe {
+            T::destroy(crate::LvalueRefUnsafe::bind(elems.add(i)));
+        });
     }
 }
 

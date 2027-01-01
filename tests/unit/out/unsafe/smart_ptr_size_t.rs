@@ -328,9 +328,6 @@ impl std___control_block {
             if __type == ::std::any::TypeId::of::<()>() {
                 return __p.cast();
             }
-            if __type == ::std::any::TypeId::of::<std___control_block>() {
-                return __p.cast();
-            }
             ::core::ptr::null_mut()
         },
         __delete: |_| pure_virtual_call(),
@@ -462,9 +459,6 @@ impl std___pointer_block_unsigned_long_ {
             }
             if __type == ::std::any::TypeId::of::<std___pointer_block_unsigned_long_>() {
                 return __p.cast();
-            }
-            if __type == ::std::any::TypeId::of::<std___control_block>() {
-                return (base_ptr!(__p, __base) as *mut std___control_block).cast();
             }
             ::core::ptr::null_mut()
         },

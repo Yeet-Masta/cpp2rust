@@ -1314,11 +1314,11 @@ fn main_0() -> i32 {
     ok = { ((ok as i32) & ((copies_22.with(|rc| *rc.borrow()) == 2) as i32)) != 0 };
     {
         temporary!(__tmp_15: Value<Key > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        (  { temporary!(__tmp_15,   { make_key_25 ( __tmp_15.as_pointer() , 4 , ) }   ); std_map_Key__int__std_less_Key___std_allocator_std_pair_const_Key__int___ :: operator_index_4 ( LvalueRef::bind(m .as_pointer() ) , RvalueRef ::bind ( __tmp_15.as_pointer() ) , ) }   ).as_pointer() .write( 40 )
+        (  { let __object = m .as_pointer() ; temporary!(__tmp_15,   { make_key_25 ( __tmp_15.as_pointer() , 4 , ) }   ); std_map_Key__int__std_less_Key___std_allocator_std_pair_const_Key__int___ :: operator_index_4 ( LvalueRef::bind(__object) , RvalueRef ::bind ( __tmp_15.as_pointer() ) , ) }   ).as_pointer() .write( 40 )
     };
     {
         temporary!(__tmp_16: Value<Key > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        (  { temporary!(__tmp_16,   { make_key_25 ( __tmp_16.as_pointer() , 4 , ) }   ); std_map_Key__int__std_less_Key___std_allocator_std_pair_const_Key__int___ :: operator_index_4 ( LvalueRef::bind(m .as_pointer() ) , RvalueRef ::bind ( __tmp_16.as_pointer() ) , ) }   ).as_pointer() .write( 41 )
+        (  { let __object = m .as_pointer() ; temporary!(__tmp_16,   { make_key_25 ( __tmp_16.as_pointer() , 4 , ) }   ); std_map_Key__int__std_less_Key___std_allocator_std_pair_const_Key__int___ :: operator_index_4 ( LvalueRef::bind(__object) , RvalueRef ::bind ( __tmp_16.as_pointer() ) , ) }   ).as_pointer() .write( 41 )
     };
     ok = {
         ((ok as i32)
@@ -1372,7 +1372,7 @@ fn main_0() -> i32 {
     };
     {
         temporary!(__tmp_19: Value<Key > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        (  { temporary!(__tmp_19, Key::constructor_1(__tmp_19.as_pointer(), 0 ) ); std_map_Key__int__std_less_Key___std_allocator_std_pair_const_Key__int___ :: operator_index_4 ( LvalueRef::bind(m .as_pointer() ) , RvalueRef ::bind ( __tmp_19.as_pointer() ) , ) }   ).as_pointer() .write( 0 )
+        (  { let __object = m .as_pointer() ; temporary!(__tmp_19, Key::constructor_1(__tmp_19.as_pointer(), 0 ) ); std_map_Key__int__std_less_Key___std_allocator_std_pair_const_Key__int___ :: operator_index_4 ( LvalueRef::bind(__object) , RvalueRef ::bind ( __tmp_19.as_pointer() ) , ) }   ).as_pointer() .write( 0 )
     };
     ok = { ((ok as i32) & ((moves_23.with(|rc| *rc.borrow()) == 3) as i32)) != 0 };
     {

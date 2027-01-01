@@ -162,7 +162,7 @@ fn main_0() -> i32 {
     );
     printf!(b"%x\n", ((1_u8).reverse_bits()) as i32);
     printf!(b"%d\n", 3);
-    let mut z: Ptr<i32> = (q).clone().reinterpret_cast::<i32>();
+    let mut z: Ptr<i32> = (q).to_any().reinterpret_cast::<i32>();
     printf!(b"%d\n", elem!(z, 1).read());
     ();
     printf!(

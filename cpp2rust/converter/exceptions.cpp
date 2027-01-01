@@ -10,15 +10,16 @@
 #include <clang/Basic/SourceManager.h>
 
 #include "converter/converter_lib.h"
+#include "converter/exception_specifications.h"
 #include "converter/library_uses.h"
+#include "converter/program_visitor.h"
 
 namespace cpp2rust {
 namespace {
-class ExceptionVisitor : public clang::RecursiveASTVisitor<ExceptionVisitor> {
+class ExceptionVisitor : public ProgramVisitor<ExceptionVisitor> {
 public:
   explicit ExceptionVisitor(clang::ASTContext &ctx) : ctx_(ctx) {}
 
-  bool shouldVisitTemplateInstantiations() const { return true; }
   bool shouldVisitImplicitCode() const { return true; }
 
   bool TraverseDecl(clang::Decl *decl) {
@@ -136,6 +137,12 @@ public:
     return false;
   }
 
+  bool VisitFunctionDecl(clang::FunctionDecl *function) {
+    found_ |= function->doesThisDeclarationHaveABody() &&
+              HasCheckedSpecification(function);
+    return !found_;
+  }
+
   // Its exceptions are caught for the promise.
   bool VisitCoroutineBodyStmt(clang::CoroutineBodyStmt *) {
     found_ = true;
@@ -148,7 +155,24 @@ private:
   bool found_ = false;
 };
 
+class UnexpectedVisitor : public ProgramVisitor<UnexpectedVisitor> {
+public:
+  bool VisitDeclRefExpr(clang::DeclRefExpr *expr) {
+    auto *function = clang::dyn_cast<clang::FunctionDecl>(expr->getDecl());
+    found_ = function && function->isInStdNamespace() &&
+             function->getIdentifier() &&
+             function->getName() == "set_unexpected";
+    return !found_;
+  }
+
+  bool Found() const { return found_; }
+
+private:
+  bool found_ = false;
+};
+
 bool catches_exceptions = false;
+bool replaces_unexpected = false;
 } // namespace
 
 void PrepareExceptions(clang::ASTContext &ctx) {
@@ -158,12 +182,17 @@ void PrepareExceptions(clang::ASTContext &ctx) {
 }
 
 void CollectCatches(clang::ASTContext &ctx) {
+  UnexpectedVisitor unexpected;
+  unexpected.TraverseDecl(ctx.getTranslationUnitDecl());
+  replaces_unexpected |= unexpected.Found();
   CatchVisitor visitor;
   visitor.TraverseDecl(ctx.getTranslationUnitDecl());
   catches_exceptions |= visitor.Found();
 }
 
 bool CatchesExceptions() { return catches_exceptions; }
+
+bool ReplacesUnexpected() { return replaces_unexpected; }
 
 std::string GetExceptionTypeName(clang::ASTContext &ctx, clang::QualType type) {
   std::unique_ptr<clang::MangleContext> mangle(ctx.createMangleContext());

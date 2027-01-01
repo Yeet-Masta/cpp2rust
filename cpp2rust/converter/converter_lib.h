@@ -202,6 +202,9 @@ void CollectHierarchies(clang::ASTContext &ctx);
 
 bool UsesVTable(const clang::CXXRecordDecl *decl);
 
+// Whether a class of the program is derived from the polymorphic class.
+bool IsPolymorphicBase(const clang::CXXRecordDecl *decl);
+
 // The method that a virtual call of method, of a virtual base of decl, calls
 // for an object of class decl.
 const clang::CXXMethodDecl *
@@ -461,6 +464,13 @@ const clang::InitListExpr *GetSemanticForm(const clang::InitListExpr *list);
 
 bool IsStorageInitList(const clang::InitListExpr *list);
 
+// The name of a label in Rust. Those that a block declares with __label__ may
+// have the name of one around it.
+std::string GetLabelName(const clang::LabelDecl *label);
+
+// Whether expr is a null pointer that is written as one.
+bool IsNullConstant(const clang::Expr *expr);
+
 bool BuildsInStorage(const clang::Expr *expr);
 
 // Whether an expression is the default member initializer of a field, in the
@@ -618,8 +628,7 @@ void ForEachLambdaCallOperator(
     const clang::CXXRecordDecl *decl,
     llvm::function_ref<void(clang::CXXMethodDecl *)> fn);
 
-clang::CXXMethodDecl *
-AsLambdaCallOperator(const clang::CXXConversionDecl *conversion);
+clang::CXXMethodDecl *AsLambdaCallOperator(const clang::CXXMethodDecl *method);
 
 unsigned GetLambdaSpecializationIndex(const clang::FunctionDecl *call_operator);
 
@@ -717,9 +726,27 @@ clang::Expr *GetCallee(clang::CallExpr *expr);
 std::unordered_set<const clang::ValueDecl *>
 GetAllVars(const clang::Stmt *stmt);
 
-// Calls f with the variables with static storage that stmt refers to.
-void ForEachGlobal(const clang::Stmt *stmt,
-                   llvm::function_ref<void(const clang::VarDecl *)> f);
+// The variables with static storage that code refers to.
+class GlobalDependencies {
+public:
+  // Calls f with those of stmt, and with those of the functions of the program
+  // that it refers to.
+  void ForEach(const clang::Stmt *stmt, bool in_functions,
+               llvm::function_ref<void(const clang::VarDecl *)> f);
+
+private:
+  struct Dependencies {
+    std::vector<const clang::VarDecl *> globals;
+    std::vector<const clang::FunctionDecl *> functions;
+
+    void Add(const clang::Stmt *stmt);
+    void AddDecl(const clang::ValueDecl *decl);
+  };
+
+  const Dependencies &GetDependencies(const clang::FunctionDecl *function);
+
+  std::unordered_map<const clang::FunctionDecl *, Dependencies> functions_;
+};
 
 bool ReferencesVar(const clang::Stmt *stmt, const clang::VarDecl *var);
 
@@ -868,6 +895,8 @@ bool HasConstantEvaluatedInit(const clang::ASTContext &ctx,
                               const clang::VarDecl *decl);
 
 bool IsTransparentStdCall(clang::ASTContext &ctx, const clang::CallExpr *expr);
+
+bool IsStdBitCast(const clang::CallExpr *expr);
 
 const clang::Expr *IgnoreTransparentStdCall(clang::ASTContext &ctx,
                                             const clang::Expr *expr);

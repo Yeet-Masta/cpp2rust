@@ -36,9 +36,6 @@ impl A {
             if __type == ::std::any::TypeId::of::<()>() {
                 return Some(Box::new(__p.to_any().clone()));
             }
-            if __type == ::std::any::TypeId::of::<A>() {
-                return Some(Box::new(__p.clone()));
-            }
             None
         },
         __delete: |__this| {
@@ -150,13 +147,6 @@ impl B {
             }
             if __type == ::std::any::TypeId::of::<B>() {
                 return Some(Box::new(__p.clone()));
-            }
-            if __type == ::std::any::TypeId::of::<A>() {
-                return Some(Box::new(
-                    (__p)
-                        .map_non_null(|__p| __p.with(|__s| __s.__vbase_ptr.clone()))
-                        .clone(),
-                ));
             }
             None
         },
@@ -305,13 +295,6 @@ impl C {
             if __type == ::std::any::TypeId::of::<C>() {
                 return Some(Box::new(__p.clone()));
             }
-            if __type == ::std::any::TypeId::of::<A>() {
-                return Some(Box::new(
-                    (__p)
-                        .map_non_null(|__p| __p.with(|__s| __s.__vbase_ptr.clone()))
-                        .clone(),
-                ));
-            }
             None
         },
         __delete: |__this| {
@@ -341,16 +324,6 @@ impl C {
             let __p = __this;
             if __type == ::std::any::TypeId::of::<()>() {
                 return Some(Box::new(__p.to_any().clone()));
-            }
-            if __type == ::std::any::TypeId::of::<C>() {
-                return Some(Box::new(__p.clone()));
-            }
-            if __type == ::std::any::TypeId::of::<A>() {
-                return Some(Box::new(
-                    (__p)
-                        .map_non_null(|__p| __p.with(|__s| __s.__vbase_ptr.clone()))
-                        .clone(),
-                ));
             }
             None
         },
@@ -489,13 +462,6 @@ impl D {
             if __type == ::std::any::TypeId::of::<D>() {
                 return Some(Box::new(__p.clone()));
             }
-            if __type == ::std::any::TypeId::of::<A>() {
-                return Some(Box::new(
-                    (__p)
-                        .map_non_null(|__p| __p.with(|__s| __s.__vbase_ptr.clone()))
-                        .clone(),
-                ));
-            }
             if __type == ::std::any::TypeId::of::<B>() {
                 return Some(Box::new(
                     (__p).map_non_null(|__p| field_ptr!(__p, __base)).clone(),
@@ -504,6 +470,22 @@ impl D {
             if __type == ::std::any::TypeId::of::<C>() {
                 return Some(Box::new(
                     (__p).map_non_null(|__p| field_ptr!(__p, __base_1)).clone(),
+                ));
+            }
+            if __type == ::std::any::TypeId::of::<(B, D)>() {
+                return Some(Box::new(__p.clone()));
+            }
+            if __type == ::std::any::TypeId::of::<(B, C)>() {
+                return Some(Box::new(
+                    (__p).map_non_null(|__p| field_ptr!(__p, __base_1)).clone(),
+                ));
+            }
+            if __type == ::std::any::TypeId::of::<(C, D)>() {
+                return Some(Box::new(__p.clone()));
+            }
+            if __type == ::std::any::TypeId::of::<(C, B)>() {
+                return Some(Box::new(
+                    (__p).map_non_null(|__p| field_ptr!(__p, __base)).clone(),
                 ));
             }
             None
@@ -540,21 +522,9 @@ impl D {
             if __type == ::std::any::TypeId::of::<D>() {
                 return Some(Box::new(__p.clone()));
             }
-            if __type == ::std::any::TypeId::of::<A>() {
-                return Some(Box::new(
-                    (__p)
-                        .map_non_null(|__p| __p.with(|__s| __s.__vbase_ptr.clone()))
-                        .clone(),
-                ));
-            }
             if __type == ::std::any::TypeId::of::<B>() {
                 return Some(Box::new(
                     (__p).map_non_null(|__p| field_ptr!(__p, __base)).clone(),
-                ));
-            }
-            if __type == ::std::any::TypeId::of::<C>() {
-                return Some(Box::new(
-                    (__p).map_non_null(|__p| field_ptr!(__p, __base_1)).clone(),
                 ));
             }
             None
@@ -735,13 +705,6 @@ impl E {
             if __type == ::std::any::TypeId::of::<E>() {
                 return Some(Box::new(__p.clone()));
             }
-            if __type == ::std::any::TypeId::of::<A>() {
-                return Some(Box::new(
-                    (__p)
-                        .map_non_null(|__p| __p.with(|__s| __s.__vbase_ptr.clone()))
-                        .clone(),
-                ));
-            }
             if __type == ::std::any::TypeId::of::<D>() {
                 return Some(Box::new(
                     (__p).map_non_null(|__p| field_ptr!(__p, __base)).clone(),
@@ -758,6 +721,39 @@ impl E {
                 return Some(Box::new(
                     (__p)
                         .map_non_null(|__p| field_ptr!(field_ptr!(__p, __base), __base_1))
+                        .clone(),
+                ));
+            }
+            if __type == ::std::any::TypeId::of::<(D, E)>() {
+                return Some(Box::new(__p.clone()));
+            }
+            if __type == ::std::any::TypeId::of::<(B, E)>() {
+                return Some(Box::new(__p.clone()));
+            }
+            if __type == ::std::any::TypeId::of::<(B, D)>() {
+                return Some(Box::new(
+                    (__p).map_non_null(|__p| field_ptr!(__p, __base)).clone(),
+                ));
+            }
+            if __type == ::std::any::TypeId::of::<(B, C)>() {
+                return Some(Box::new(
+                    (__p)
+                        .map_non_null(|__p| field_ptr!(field_ptr!(__p, __base), __base_1))
+                        .clone(),
+                ));
+            }
+            if __type == ::std::any::TypeId::of::<(C, E)>() {
+                return Some(Box::new(__p.clone()));
+            }
+            if __type == ::std::any::TypeId::of::<(C, D)>() {
+                return Some(Box::new(
+                    (__p).map_non_null(|__p| field_ptr!(__p, __base)).clone(),
+                ));
+            }
+            if __type == ::std::any::TypeId::of::<(C, B)>() {
+                return Some(Box::new(
+                    (__p)
+                        .map_non_null(|__p| field_ptr!(field_ptr!(__p, __base), __base))
                         .clone(),
                 ));
             }
@@ -796,13 +792,6 @@ impl E {
             if __type == ::std::any::TypeId::of::<E>() {
                 return Some(Box::new(__p.clone()));
             }
-            if __type == ::std::any::TypeId::of::<A>() {
-                return Some(Box::new(
-                    (__p)
-                        .map_non_null(|__p| __p.with(|__s| __s.__vbase_ptr.clone()))
-                        .clone(),
-                ));
-            }
             if __type == ::std::any::TypeId::of::<D>() {
                 return Some(Box::new(
                     (__p).map_non_null(|__p| field_ptr!(__p, __base)).clone(),
@@ -812,13 +801,6 @@ impl E {
                 return Some(Box::new(
                     (__p)
                         .map_non_null(|__p| field_ptr!(field_ptr!(__p, __base), __base))
-                        .clone(),
-                ));
-            }
-            if __type == ::std::any::TypeId::of::<C>() {
-                return Some(Box::new(
-                    (__p)
-                        .map_non_null(|__p| field_ptr!(field_ptr!(__p, __base), __base_1))
                         .clone(),
                 ));
             }
@@ -1024,7 +1006,7 @@ fn main_0() -> i32 {
             } else {
                 let __p = (__p).map_non_null(|__p| __p.with(|__s| __s.__vbase_ptr.clone()));
                 let __f = __p.with(|__s| __s.__vptr).get().__cast;
-                __f(__p.clone(), ::std::any::TypeId::of::<B>())
+                __f(__p.clone(), ::std::any::TypeId::of::<(C, B)>())
                     .map_or(Ptr::<B>::null(), |__r| *__r.downcast().unwrap())
             }
         };
@@ -1035,7 +1017,7 @@ fn main_0() -> i32 {
             } else {
                 let __p = (__p).map_non_null(|__p| __p.with(|__s| __s.__vbase_ptr.clone()));
                 let __f = __p.with(|__s| __s.__vptr).get().__cast;
-                __f(__p.clone(), ::std::any::TypeId::of::<E>())
+                __f(__p.clone(), ::std::any::TypeId::of::<(B, E)>())
                     .map_or(Ptr::<E>::null(), |__r| *__r.downcast().unwrap())
             }
         };

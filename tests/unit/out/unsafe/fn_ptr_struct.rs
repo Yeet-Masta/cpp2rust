@@ -112,11 +112,12 @@ unsafe fn main_0() -> i32 {
     object!(n, MoveOnly, |n| {
         temporary!(__tmp_0: MoveOnly = ZeroInitialization::zero_init());
         {
+            let __callee = sc;
             temporary!(
                 __tmp_0,
                 MoveOnly::constructor_2(&raw mut __tmp_0, RvalueRef::bind(&mut m))
             );
-            (sc).unwrap()(n, ParameterObject::bind(&mut __tmp_0))
+            __callee.unwrap()(n, ParameterObject::bind(&mut __tmp_0))
         }
     });
     assert!((MoveOnly::get(LvalueRef::bind(&raw const n),)) == (40));

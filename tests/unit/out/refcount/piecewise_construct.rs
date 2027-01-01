@@ -2039,6 +2039,7 @@ fn main_0() -> i32 {
                 Value<bool>,
             )> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
             {
+                let __object = field_ptr!(m.as_pointer(), __base);
                 temporary!(
                     __tmp_10 = Rc::new(RefCell::new({
                         forward_as_tuple_19(Ptr::<i8>::from_string_literal(b"k"))
@@ -2053,7 +2054,7 @@ fn main_0() -> i32 {
                         )
                     }))
                 );
-                std___cpp2rust_tree_std_basic_string_char___std_pair_const_std_basic_string_char___P___std___cpp2rust_key_of_map_std_basic_string_char___P___std_less_std_basic_string_char____std_allocator_std_pair_const_std_basic_string_char___P____true_::emplace_44_const_struct_std_piecewise_construct_t_ref_class_std_tuple_const_char__ref_arr2arr__class_std_tuple_int_refref__const_char__ref_arr2arr_ ( LvalueRef::bind(field_ptr!(m .as_pointer() , __base) ) , __v.as_pointer() , LvalueRef ::bind ( piecewise_construct_0.with(|v| v.as_pointer()) ) , RvalueRef ::bind ( __tmp_10.as_pointer() ) , RvalueRef ::bind ( __tmp_11.as_pointer() ) , )
+                std___cpp2rust_tree_std_basic_string_char___std_pair_const_std_basic_string_char___P___std___cpp2rust_key_of_map_std_basic_string_char___P___std_less_std_basic_string_char____std_allocator_std_pair_const_std_basic_string_char___P____true_::emplace_44_const_struct_std_piecewise_construct_t_ref_class_std_tuple_const_char__ref_arr2arr__class_std_tuple_int_refref__const_char__ref_arr2arr_ ( LvalueRef::bind(__object) , __v.as_pointer() , LvalueRef ::bind ( piecewise_construct_0.with(|v| v.as_pointer()) ) , RvalueRef ::bind ( __tmp_10.as_pointer() ) , RvalueRef ::bind ( __tmp_11.as_pointer() ) , )
             };
         }
     };

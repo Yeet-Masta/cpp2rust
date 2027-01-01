@@ -4,10 +4,10 @@
 #include "stream_library.h"
 
 #include <clang/AST/DeclTemplate.h>
-#include <clang/AST/RecursiveASTVisitor.h>
 #include <clang/Basic/SourceManager.h>
 #include <llvm/ADT/StringSet.h>
 
+#include "converter/program_visitor.h"
 #include "library_uses.h"
 
 namespace cpp2rust {
@@ -86,9 +86,8 @@ bool IsOfChar(const clang::CXXRecordDecl *record) {
   });
 }
 
-class StreamUseVisitor : public clang::RecursiveASTVisitor<StreamUseVisitor> {
+class StreamUseVisitor : public ProgramVisitor<StreamUseVisitor> {
 public:
-  bool shouldVisitTemplateInstantiations() const { return true; }
   bool shouldVisitImplicitCode() const { return true; }
 
   bool TraverseDecl(clang::Decl *decl) {

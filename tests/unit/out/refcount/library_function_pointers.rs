@@ -152,7 +152,8 @@ fn main_0() -> i32 {
     let mut cl: FnPtr<fn(Ptr<CFile>) -> i32> =
         FnPtr::<fn(Ptr<CFile>) -> i32>::new(fclose_pointer_5);
     printf!(b"%d\n", {
-        cl.call(
+        let __callee = (cl).clone();
+        __callee.call(
             match CFile::open(
                 &(Ptr::<i8>::from_string_literal(b"/dev/null")).to_c_u8_bytes(),
                 &(Ptr::<i8>::from_string_literal(b"r")).to_c_u8_bytes(),

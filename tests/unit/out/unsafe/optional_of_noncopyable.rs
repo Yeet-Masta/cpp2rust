@@ -55,9 +55,6 @@ impl std_exception {
             if __type == ::std::any::TypeId::of::<()>() {
                 return __p.cast();
             }
-            if __type == ::std::any::TypeId::of::<std_exception>() {
-                return __p.cast();
-            }
             ::core::ptr::null_mut()
         },
         __delete: |__this| unsafe {
@@ -119,8 +116,7 @@ impl Destructible for std_exception {
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
-#[derive(CppRecord, Destructible, Memberwise)]
-#[virtual_delete]
+#[derive(CppRecord, Memberwise)]
 #[memberwise(copy_assign, move_assign)]
 pub struct std_runtime_error {
     pub __base: std_exception,
@@ -136,9 +132,6 @@ impl std_runtime_error {
             }
             if __type == ::std::any::TypeId::of::<std_runtime_error>() {
                 return __p.cast();
-            }
-            if __type == ::std::any::TypeId::of::<std_exception>() {
-                return (base_ptr!(__p, __base) as *mut std_exception).cast();
             }
             ::core::ptr::null_mut()
         },
@@ -216,6 +209,17 @@ impl std_runtime_error {
         (&raw mut (*this).__what).write(std::mem::replace(&mut (*_a0).__what, vec![0]));
     }
 }
+impl Destructible for std_runtime_error {
+    unsafe fn destroy(this: LvalueRef<Self>) {
+        let this = this.as_ptr() as *mut std_runtime_error;
+        (&raw mut (*this).__base.__vptr).write(VPtr::new(&std_runtime_error::__VTABLE_0));
+        Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).__what));
+        Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).__base));
+    }
+    unsafe fn delete_object(this: *mut Self) {
+        Self::delete_virtual(this)
+    }
+}
 #[repr(C)]
 #[derive(TypeTraits, CppRecord, Destructible)]
 #[virtual_delete]
@@ -248,9 +252,6 @@ impl std_error_category {
         __cast: |__this, __type| unsafe {
             let __p = __this;
             if __type == ::std::any::TypeId::of::<()>() {
-                return __p.cast();
-            }
-            if __type == ::std::any::TypeId::of::<std_error_category>() {
                 return __p.cast();
             }
             ::core::ptr::null_mut()
@@ -623,9 +624,6 @@ impl std___cpp2rust_generic_category {
             if __type == ::std::any::TypeId::of::<std___cpp2rust_generic_category>() {
                 return __p.cast();
             }
-            if __type == ::std::any::TypeId::of::<std_error_category>() {
-                return (base_ptr!(__p, __base) as *mut std_error_category).cast();
-            }
             ::core::ptr::null_mut()
         },
         __delete: |__this| unsafe {
@@ -760,9 +758,6 @@ impl std___cpp2rust_system_category {
             }
             if __type == ::std::any::TypeId::of::<std___cpp2rust_system_category>() {
                 return __p.cast();
-            }
-            if __type == ::std::any::TypeId::of::<std_error_category>() {
-                return (base_ptr!(__p, __base) as *mut std_error_category).cast();
             }
             ::core::ptr::null_mut()
         },
@@ -945,9 +940,6 @@ impl std_system_error {
             }
             if __type == ::std::any::TypeId::of::<std_runtime_error>() {
                 return (base_ptr!(__p, __base) as *mut std_runtime_error).cast();
-            }
-            if __type == ::std::any::TypeId::of::<std_exception>() {
-                return (base_ptr!(__p, __base.__base) as *mut std_exception).cast();
             }
             ::core::ptr::null_mut()
         },
@@ -1312,12 +1304,13 @@ impl MoveAssignable for std_unique_ptr_int__std_default_delete_int__ {
         let this = this.as_ptr() as *mut std_unique_ptr_int__std_default_delete_int__;
         let other = other.as_ptr() as *mut std_unique_ptr_int__std_default_delete_int__;
         {
+            let __object = &raw mut (*this).data_;
             let _p: *mut i32 = std_unique_ptr_int__std_default_delete_int__::release(
                 LvalueRef::bind(&raw mut (*other)),
             );
             let _arg1: *mut std___unique_ptr_data_int_ptr__std_default_delete_int___true_ =
                 &mut (*other).data_;
-            std___unique_ptr_data_int_ptr__std_default_delete_int___true_::__assign_8_int_ptr_struct_std_default_delete_int__1 ( LvalueRef::bind(&raw mut ( * this ) . data_ ) , _p , LvalueRef ::bind ( _arg1 ) , )
+            std___unique_ptr_data_int_ptr__std_default_delete_int___true_::__assign_8_int_ptr_struct_std_default_delete_int__1 ( LvalueRef::bind(__object) , _p , LvalueRef ::bind ( _arg1 ) , )
         };
         return LvalueRef::bind(&mut (*this));
     }

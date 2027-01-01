@@ -32,9 +32,6 @@ impl A {
             if __type == ::std::any::TypeId::of::<()>() {
                 return __p.cast();
             }
-            if __type == ::std::any::TypeId::of::<A>() {
-                return __p.cast();
-            }
             ::core::ptr::null_mut()
         },
         __delete: |__this| unsafe {
@@ -143,9 +140,6 @@ impl B {
             }
             if __type == ::std::any::TypeId::of::<B>() {
                 return __p.cast();
-            }
-            if __type == ::std::any::TypeId::of::<A>() {
-                return (virtual_base_ptr!(__p, __vbase_ptr) as *mut A).cast();
             }
             ::core::ptr::null_mut()
         },
@@ -278,9 +272,6 @@ impl C {
             if __type == ::std::any::TypeId::of::<C>() {
                 return __p.cast();
             }
-            if __type == ::std::any::TypeId::of::<A>() {
-                return (virtual_base_ptr!(__p, __vbase_ptr) as *mut A).cast();
-            }
             ::core::ptr::null_mut()
         },
         __delete: |__this| unsafe {
@@ -310,12 +301,6 @@ impl C {
             let __p = __this;
             if __type == ::std::any::TypeId::of::<()>() {
                 return __p.cast();
-            }
-            if __type == ::std::any::TypeId::of::<C>() {
-                return __p.cast();
-            }
-            if __type == ::std::any::TypeId::of::<A>() {
-                return (virtual_base_ptr!(__p, __vbase_ptr) as *mut A).cast();
             }
             ::core::ptr::null_mut()
         },
@@ -433,14 +418,23 @@ impl D {
             if __type == ::std::any::TypeId::of::<D>() {
                 return __p.cast();
             }
-            if __type == ::std::any::TypeId::of::<A>() {
-                return (virtual_base_ptr!(__p, __vbase_ptr) as *mut A).cast();
-            }
             if __type == ::std::any::TypeId::of::<B>() {
                 return (base_ptr!(__p, __base) as *mut B).cast();
             }
             if __type == ::std::any::TypeId::of::<C>() {
                 return (base_ptr!(__p, __base_1) as *mut C).cast();
+            }
+            if __type == ::std::any::TypeId::of::<(B, D)>() {
+                return __p.cast();
+            }
+            if __type == ::std::any::TypeId::of::<(B, C)>() {
+                return (base_ptr!(__p, __base_1) as *mut C).cast();
+            }
+            if __type == ::std::any::TypeId::of::<(C, D)>() {
+                return __p.cast();
+            }
+            if __type == ::std::any::TypeId::of::<(C, B)>() {
+                return (base_ptr!(__p, __base) as *mut B).cast();
             }
             ::core::ptr::null_mut()
         },
@@ -476,14 +470,8 @@ impl D {
             if __type == ::std::any::TypeId::of::<D>() {
                 return __p.cast();
             }
-            if __type == ::std::any::TypeId::of::<A>() {
-                return (virtual_base_ptr!(__p, __vbase_ptr) as *mut A).cast();
-            }
             if __type == ::std::any::TypeId::of::<B>() {
                 return (base_ptr!(__p, __base) as *mut B).cast();
-            }
-            if __type == ::std::any::TypeId::of::<C>() {
-                return (base_ptr!(__p, __base_1) as *mut C).cast();
             }
             ::core::ptr::null_mut()
         },
@@ -636,9 +624,6 @@ impl E {
             if __type == ::std::any::TypeId::of::<E>() {
                 return __p.cast();
             }
-            if __type == ::std::any::TypeId::of::<A>() {
-                return (virtual_base_ptr!(__p, __vbase_ptr) as *mut A).cast();
-            }
             if __type == ::std::any::TypeId::of::<D>() {
                 return (base_ptr!(__p, __base) as *mut D).cast();
             }
@@ -647,6 +632,27 @@ impl E {
             }
             if __type == ::std::any::TypeId::of::<C>() {
                 return (base_ptr!(__p, __base.__base_1) as *mut C).cast();
+            }
+            if __type == ::std::any::TypeId::of::<(D, E)>() {
+                return __p.cast();
+            }
+            if __type == ::std::any::TypeId::of::<(B, E)>() {
+                return __p.cast();
+            }
+            if __type == ::std::any::TypeId::of::<(B, D)>() {
+                return (base_ptr!(__p, __base) as *mut D).cast();
+            }
+            if __type == ::std::any::TypeId::of::<(B, C)>() {
+                return (base_ptr!(__p, __base.__base_1) as *mut C).cast();
+            }
+            if __type == ::std::any::TypeId::of::<(C, E)>() {
+                return __p.cast();
+            }
+            if __type == ::std::any::TypeId::of::<(C, D)>() {
+                return (base_ptr!(__p, __base) as *mut D).cast();
+            }
+            if __type == ::std::any::TypeId::of::<(C, B)>() {
+                return (base_ptr!(__p, __base.__base) as *mut B).cast();
             }
             ::core::ptr::null_mut()
         },
@@ -681,17 +687,11 @@ impl E {
             if __type == ::std::any::TypeId::of::<E>() {
                 return __p.cast();
             }
-            if __type == ::std::any::TypeId::of::<A>() {
-                return (virtual_base_ptr!(__p, __vbase_ptr) as *mut A).cast();
-            }
             if __type == ::std::any::TypeId::of::<D>() {
                 return (base_ptr!(__p, __base) as *mut D).cast();
             }
             if __type == ::std::any::TypeId::of::<B>() {
                 return (base_ptr!(__p, __base.__base) as *mut B).cast();
-            }
-            if __type == ::std::any::TypeId::of::<C>() {
-                return (base_ptr!(__p, __base.__base_1) as *mut C).cast();
             }
             ::core::ptr::null_mut()
         },
@@ -880,7 +880,7 @@ unsafe fn main_0() -> i32 {
             } else {
                 let __p = virtual_base_ptr!(__p, __vbase_ptr) as *mut A;
                 let __f = (*__p).__vptr.get().__cast;
-                __f(__p, ::std::any::TypeId::of::<B>()) as *mut B
+                __f(__p, ::std::any::TypeId::of::<(C, B)>()) as *mut B
             }
         };
         let mut e: *mut E = {
@@ -890,7 +890,7 @@ unsafe fn main_0() -> i32 {
             } else {
                 let __p = virtual_base_ptr!(__p, __vbase_ptr) as *mut A;
                 let __f = (*__p).__vptr.get().__cast;
-                __f(__p, ::std::any::TypeId::of::<E>()) as *mut E
+                __f(__p, ::std::any::TypeId::of::<(B, E)>()) as *mut E
             }
         };
         libc::printf(

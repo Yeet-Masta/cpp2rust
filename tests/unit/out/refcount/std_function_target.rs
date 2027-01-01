@@ -315,8 +315,11 @@ impl std_function_int__int__ {
         f: FnPtr<fn(i32) -> i32>,
     ) -> Ptr<std___cpp2rust_callable_base_int__int_> {
         {}
-        return ({ let __p = Ptr::alloc(<std___cpp2rust_callable_int__ptr__int___int__int_  as ZeroInitialization>::zero_init()); { temporary!(__tmp_0: Value<FnPtr<fn(i32 ,) -> i32 > > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));std___cpp2rust_callable_int__ptr__int___int__int_::constructor_2(__p.clone(), RvalueRef::bind(temporary!(__tmp_0 = Rc::new(RefCell::new((f ).clone()))) )) } ;
-__p } ).map_non_null(|__p| field_ptr!(__p, __base)) ;
+        return {
+            temporary!(__tmp_0: Value<FnPtr<fn(i32 ,) -> i32 > > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            ({ let __p = Ptr::alloc(<std___cpp2rust_callable_int__ptr__int___int__int_  as ZeroInitialization>::zero_init()); std___cpp2rust_callable_int__ptr__int___int__int_::constructor_2(__p.clone(), RvalueRef::bind(temporary!(__tmp_0 = Rc::new(RefCell::new((f ).clone()))) )) ;
+__p } ).map_non_null(|__p| field_ptr!(__p, __base))
+        };
     }
     fn make_17_struct_Add(f: RvalueRef<Add>) -> Ptr<std___cpp2rust_callable_base_int__int_> {
         let f = f.as_pointer();
@@ -478,9 +481,6 @@ impl std___cpp2rust_callable_base_int__int_ {
                 if __type == ::std::any::TypeId::of::<()>() {
                     return Some(Box::new(__p.to_any().clone()));
                 }
-                if __type == ::std::any::TypeId::of::<std___cpp2rust_callable_base_int__int_>() {
-                    return Some(Box::new(__p.clone()));
-                }
                 None
             },
             __delete: |_| pure_virtual_call(),
@@ -586,11 +586,6 @@ impl std___cpp2rust_callable_base_int__const_Add_ref_ {
                 if __type == ::std::any::TypeId::of::<()>() {
                     return Some(Box::new(__p.to_any().clone()));
                 }
-                if __type
-                    == ::std::any::TypeId::of::<std___cpp2rust_callable_base_int__const_Add_ref_>()
-                {
-                    return Some(Box::new(__p.clone()));
-                }
                 None
             },
             __delete: |_| pure_virtual_call(),
@@ -694,11 +689,6 @@ impl std___cpp2rust_callable_int__ptr__int___int__int_ {
                     == ::std::any::TypeId::of::<std___cpp2rust_callable_int__ptr__int___int__int_>()
                 {
                     return Some(Box::new(__p.clone()));
-                }
-                if __type == ::std::any::TypeId::of::<std___cpp2rust_callable_base_int__int_>() {
-                    return Some(Box::new(
-                        (__p).map_non_null(|__p| field_ptr!(__p, __base)).clone(),
-                    ));
                 }
                 None
             },
@@ -892,11 +882,6 @@ impl std___cpp2rust_callable_Add__int__int_ {
                 if __type == ::std::any::TypeId::of::<std___cpp2rust_callable_Add__int__int_>() {
                     return Some(Box::new(__p.clone()));
                 }
-                if __type == ::std::any::TypeId::of::<std___cpp2rust_callable_base_int__int_>() {
-                    return Some(Box::new(
-                        (__p).map_non_null(|__p| field_ptr!(__p, __base)).clone(),
-                    ));
-                }
                 None
             },
             __delete: |__this| {
@@ -1074,11 +1059,6 @@ impl std___cpp2rust_callable__lambda_at_std_function_target_cpp_24_12___int__int
                     return Some(Box::new(__p.to_any().clone()));
                 }
                 if __type == ::std::any::TypeId::of::<std___cpp2rust_callable__lambda_at_std_function_target_cpp_24_12___int__int_>() { return Some(Box::new(__p.clone())); }
-                if __type == ::std::any::TypeId::of::<std___cpp2rust_callable_base_int__int_>() {
-                    return Some(Box::new(
-                        (__p).map_non_null(|__p| field_ptr!(__p, __base)).clone(),
-                    ));
-                }
                 None
             },
             __delete: |__this| {
@@ -1238,11 +1218,6 @@ impl std___cpp2rust_callable_std_reference_wrapper_std_function_int__int_____int
                     return Some(Box::new(__p.to_any().clone()));
                 }
                 if __type == ::std::any::TypeId::of::<std___cpp2rust_callable_std_reference_wrapper_std_function_int__int_____int__int_>() { return Some(Box::new(__p.clone())); }
-                if __type == ::std::any::TypeId::of::<std___cpp2rust_callable_base_int__int_>() {
-                    return Some(Box::new(
-                        (__p).map_non_null(|__p| field_ptr!(__p, __base)).clone(),
-                    ));
-                }
                 None
             },
             __delete: |__this| {
@@ -1430,13 +1405,6 @@ impl std___cpp2rust_callable_int_Add_ptr__int__const_Add_ref_ {
                     >()
                 {
                     return Some(Box::new(__p.clone()));
-                }
-                if __type
-                    == ::std::any::TypeId::of::<std___cpp2rust_callable_base_int__const_Add_ref_>()
-                {
-                    return Some(Box::new(
-                        (__p).map_non_null(|__p| field_ptr!(__p, __base)).clone(),
-                    ));
                 }
                 None
             },

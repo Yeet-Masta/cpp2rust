@@ -32,9 +32,6 @@ impl std_exception {
             if __type == ::std::any::TypeId::of::<()>() {
                 return Some(Box::new(__p.to_any().clone()));
             }
-            if __type == ::std::any::TypeId::of::<std_exception>() {
-                return Some(Box::new(__p.clone()));
-            }
             None
         },
         __delete: |__this| {
@@ -1275,11 +1272,6 @@ impl std_bad_typeid {
             }
             if __type == ::std::any::TypeId::of::<std_bad_typeid>() {
                 return Some(Box::new(__p.clone()));
-            }
-            if __type == ::std::any::TypeId::of::<std_exception>() {
-                return Some(Box::new(
-                    (__p).map_non_null(|__p| field_ptr!(__p, __base)).clone(),
-                ));
             }
             None
         },
@@ -3198,11 +3190,6 @@ impl std_bad_weak_ptr {
             if __type == ::std::any::TypeId::of::<std_bad_weak_ptr>() {
                 return Some(Box::new(__p.clone()));
             }
-            if __type == ::std::any::TypeId::of::<std_exception>() {
-                return Some(Box::new(
-                    (__p).map_non_null(|__p| field_ptr!(__p, __base)).clone(),
-                ));
-            }
             None
         },
         __delete: |__this| {
@@ -3316,9 +3303,6 @@ impl std___control_block {
             let __p = __this;
             if __type == ::std::any::TypeId::of::<()>() {
                 return Some(Box::new(__p.to_any().clone()));
-            }
-            if __type == ::std::any::TypeId::of::<std___control_block>() {
-                return Some(Box::new(__p.clone()));
             }
             None
         },
@@ -3450,11 +3434,6 @@ impl std___pointer_block_Thrower_ {
             if __type == ::std::any::TypeId::of::<std___pointer_block_Thrower_>() {
                 return Some(Box::new(__p.clone()));
             }
-            if __type == ::std::any::TypeId::of::<std___control_block>() {
-                return Some(Box::new(
-                    (__p).map_non_null(|__p| field_ptr!(__p, __base)).clone(),
-                ));
-            }
             None
         },
         __delete: |__this| {
@@ -3582,11 +3561,6 @@ impl std___pointer_block_int_ {
             }
             if __type == ::std::any::TypeId::of::<std___pointer_block_int_>() {
                 return Some(Box::new(__p.clone()));
-            }
-            if __type == ::std::any::TypeId::of::<std___control_block>() {
-                return Some(Box::new(
-                    (__p).map_non_null(|__p| field_ptr!(__p, __base)).clone(),
-                ));
             }
             None
         },
@@ -3720,11 +3694,6 @@ impl std___deleter_block_int_ptr__Count_ {
             }
             if __type == ::std::any::TypeId::of::<std___deleter_block_int_ptr__Count_>() {
                 return Some(Box::new(__p.clone()));
-            }
-            if __type == ::std::any::TypeId::of::<std___control_block>() {
-                return Some(Box::new(
-                    (__p).map_non_null(|__p| field_ptr!(__p, __base)).clone(),
-                ));
             }
             None
         },
@@ -3907,11 +3876,6 @@ impl std___deleter_block_int_ptr__std_reference_wrapper_Count__ {
                 >()
             {
                 return Some(Box::new(__p.clone()));
-            }
-            if __type == ::std::any::TypeId::of::<std___control_block>() {
-                return Some(Box::new(
-                    (__p).map_non_null(|__p| field_ptr!(__p, __base)).clone(),
-                ));
             }
             None
         },
@@ -4119,7 +4083,7 @@ pub struct std___allocated_block_std_basic_string_char__std_char_traits_char___s
     #[offset(48)]
     capacity_: usize,
 }
-impl std___allocated_block_std_basic_string_char__std_char_traits_char___std_allocator_char____Alloc_std_basic_string_char__std_char_traits_char___std_allocator_char____ { const __VTABLE_0: std___control_block_VTable = std___control_block_VTable {__type: TypeInfo::of::<std___allocated_block_std_basic_string_char__std_char_traits_char___std_allocator_char____Alloc_std_basic_string_char__std_char_traits_char___std_allocator_char____>(c"St17__allocated_blockINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE5AllocIS5_EE"),__cast: |__this, __type|  { let __p = (__this).derived_ptr::<std___allocated_block_std_basic_string_char__std_char_traits_char___std_allocator_char____Alloc_std_basic_string_char__std_char_traits_char___std_allocator_char____>(offset_of_field!(std___allocated_block_std_basic_string_char__std_char_traits_char___std_allocator_char____Alloc_std_basic_string_char__std_char_traits_char___std_allocator_char____, __base)); if __type == ::std::any::TypeId::of::<()>() { return Some(Box::new(__p.to_any().clone())); }if __type == ::std::any::TypeId::of::<std___allocated_block_std_basic_string_char__std_char_traits_char___std_allocator_char____Alloc_std_basic_string_char__std_char_traits_char___std_allocator_char____>() { return Some(Box::new(__p.clone())); }if __type == ::std::any::TypeId::of::<std___control_block>() { return Some(Box::new((__p).map_non_null(|__p| field_ptr!(__p, __base)).clone())); } None },__delete: |__this|  { let __p = (__this).derived_ptr::<std___allocated_block_std_basic_string_char__std_char_traits_char___std_allocator_char____Alloc_std_basic_string_char__std_char_traits_char___std_allocator_char____>(offset_of_field!(std___allocated_block_std_basic_string_char__std_char_traits_char___std_allocator_char____Alloc_std_basic_string_char__std_char_traits_char___std_allocator_char____, __base)); Destructible::destroy(ReferenceBinding::bind_lvalue(__p.clone()));__p.delete(); },__destroy: |__this|  { let __p = (__this).derived_ptr::<std___allocated_block_std_basic_string_char__std_char_traits_char___std_allocator_char____Alloc_std_basic_string_char__std_char_traits_char___std_allocator_char____>(offset_of_field!(std___allocated_block_std_basic_string_char__std_char_traits_char___std_allocator_char____Alloc_std_basic_string_char__std_char_traits_char___std_allocator_char____, __base)); Destructible::destroy(ReferenceBinding::bind_lvalue(__p)) },dispose: |__this, |  { std___allocated_block_std_basic_string_char__std_char_traits_char___std_allocator_char____Alloc_std_basic_string_char__std_char_traits_char___std_allocator_char____::dispose(LvalueRef::bind((__this.as_pointer()).derived_ptr::<std___allocated_block_std_basic_string_char__std_char_traits_char___std_allocator_char____Alloc_std_basic_string_char__std_char_traits_char___std_allocator_char____>(offset_of_field!(std___allocated_block_std_basic_string_char__std_char_traits_char___std_allocator_char____Alloc_std_basic_string_char__std_char_traits_char___std_allocator_char____, __base))), ) },deleter: |__this, __a0,|  { std___control_block::deleter(LvalueRef::bind(__this.as_pointer()), __a0,) },}; pub  fn dispose_virtual(this: LvalueRef<std___allocated_block_std_basic_string_char__std_char_traits_char___std_allocator_char____Alloc_std_basic_string_char__std_char_traits_char___std_allocator_char____>, ) { std___control_block::dispose_virtual(LvalueRef::bind((this.as_pointer()).map_non_null(|__p| field_ptr!(__p, __base))), ) } }
+impl std___allocated_block_std_basic_string_char__std_char_traits_char___std_allocator_char____Alloc_std_basic_string_char__std_char_traits_char___std_allocator_char____ { const __VTABLE_0: std___control_block_VTable = std___control_block_VTable {__type: TypeInfo::of::<std___allocated_block_std_basic_string_char__std_char_traits_char___std_allocator_char____Alloc_std_basic_string_char__std_char_traits_char___std_allocator_char____>(c"St17__allocated_blockINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE5AllocIS5_EE"),__cast: |__this, __type|  { let __p = (__this).derived_ptr::<std___allocated_block_std_basic_string_char__std_char_traits_char___std_allocator_char____Alloc_std_basic_string_char__std_char_traits_char___std_allocator_char____>(offset_of_field!(std___allocated_block_std_basic_string_char__std_char_traits_char___std_allocator_char____Alloc_std_basic_string_char__std_char_traits_char___std_allocator_char____, __base)); if __type == ::std::any::TypeId::of::<()>() { return Some(Box::new(__p.to_any().clone())); }if __type == ::std::any::TypeId::of::<std___allocated_block_std_basic_string_char__std_char_traits_char___std_allocator_char____Alloc_std_basic_string_char__std_char_traits_char___std_allocator_char____>() { return Some(Box::new(__p.clone())); } None },__delete: |__this|  { let __p = (__this).derived_ptr::<std___allocated_block_std_basic_string_char__std_char_traits_char___std_allocator_char____Alloc_std_basic_string_char__std_char_traits_char___std_allocator_char____>(offset_of_field!(std___allocated_block_std_basic_string_char__std_char_traits_char___std_allocator_char____Alloc_std_basic_string_char__std_char_traits_char___std_allocator_char____, __base)); Destructible::destroy(ReferenceBinding::bind_lvalue(__p.clone()));__p.delete(); },__destroy: |__this|  { let __p = (__this).derived_ptr::<std___allocated_block_std_basic_string_char__std_char_traits_char___std_allocator_char____Alloc_std_basic_string_char__std_char_traits_char___std_allocator_char____>(offset_of_field!(std___allocated_block_std_basic_string_char__std_char_traits_char___std_allocator_char____Alloc_std_basic_string_char__std_char_traits_char___std_allocator_char____, __base)); Destructible::destroy(ReferenceBinding::bind_lvalue(__p)) },dispose: |__this, |  { std___allocated_block_std_basic_string_char__std_char_traits_char___std_allocator_char____Alloc_std_basic_string_char__std_char_traits_char___std_allocator_char____::dispose(LvalueRef::bind((__this.as_pointer()).derived_ptr::<std___allocated_block_std_basic_string_char__std_char_traits_char___std_allocator_char____Alloc_std_basic_string_char__std_char_traits_char___std_allocator_char____>(offset_of_field!(std___allocated_block_std_basic_string_char__std_char_traits_char___std_allocator_char____Alloc_std_basic_string_char__std_char_traits_char___std_allocator_char____, __base))), ) },deleter: |__this, __a0,|  { std___control_block::deleter(LvalueRef::bind(__this.as_pointer()), __a0,) },}; pub  fn dispose_virtual(this: LvalueRef<std___allocated_block_std_basic_string_char__std_char_traits_char___std_allocator_char____Alloc_std_basic_string_char__std_char_traits_char___std_allocator_char____>, ) { std___control_block::dispose_virtual(LvalueRef::bind((this.as_pointer()).map_non_null(|__p| field_ptr!(__p, __base))), ) } }
 impl std___allocated_block_std_basic_string_char__std_char_traits_char___std_allocator_char____Alloc_std_basic_string_char__std_char_traits_char___std_allocator_char____ {  fn delete_virtual(__p: Ptr< std___allocated_block_std_basic_string_char__std_char_traits_char___std_allocator_char____Alloc_std_basic_string_char__std_char_traits_char___std_allocator_char____ > ) { let __p = (__p).map_non_null(|__p| field_ptr!(__p, __base)); let __f = __p.with(|__s| __s.__vptr).get().__delete; __f(__p); } }
 impl std___allocated_block_std_basic_string_char__std_char_traits_char___std_allocator_char____Alloc_std_basic_string_char__std_char_traits_char___std_allocator_char____ {  fn destroy_virtual(this: LvalueRef<std___allocated_block_std_basic_string_char__std_char_traits_char___std_allocator_char____Alloc_std_basic_string_char__std_char_traits_char___std_allocator_char____>) { let __p = this.as_pointer(); let __p = (__p).map_non_null(|__p| field_ptr!(__p, __base)); let __f = __p.with(|__s| __s.__vptr).get().__destroy; __f(__p); } }
 impl std___allocated_block_std_basic_string_char__std_char_traits_char___std_allocator_char____Alloc_std_basic_string_char__std_char_traits_char___std_allocator_char____ { pub fn dispose ( this: LvalueRef<Self> , ) { let this = this.as_pointer();   { std___allocated_block_std_basic_string_char__std_char_traits_char___std_allocator_char____Alloc_std_basic_string_char__std_char_traits_char___std_allocator_char____::clear ( LvalueRef::bind(this.clone()) , ) }   ;
@@ -4293,11 +4257,6 @@ impl std___allocated_block_int__std_allocator_int__ {
             {
                 return Some(Box::new(__p.clone()));
             }
-            if __type == ::std::any::TypeId::of::<std___control_block>() {
-                return Some(Box::new(
-                    (__p).map_non_null(|__p| field_ptr!(__p, __base)).clone(),
-                ));
-            }
             None
         },
         __delete: |__this| {
@@ -4461,8 +4420,8 @@ pub fn allocate_shared_44(
     let allocator = allocator.const_cast();
     let args_1 = args_1.as_pointer();
     let args_2 = args_2.as_pointer();
-    let mut block : Ptr< std___allocated_block_std_basic_string_char__std_char_traits_char___std_allocator_char____Alloc_std_basic_string_char__std_char_traits_char___std_allocator_char____ > = { let __p = Ptr::alloc(<std___allocated_block_std_basic_string_char__std_char_traits_char___std_allocator_char____Alloc_std_basic_string_char__std_char_traits_char___std_allocator_char____  as ZeroInitialization>::zero_init()); { temporary!(__tmp_11: Value<Alloc_std_basic_string_char__std_char_traits_char___std_allocator_char___ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));std___allocated_block_std_basic_string_char__std_char_traits_char___std_allocator_char____Alloc_std_basic_string_char__std_char_traits_char___std_allocator_char____::constructor_2_1(__p.clone(), TrueType , LvalueRef::bind(temporary!(__tmp_11 = Rc::new(RefCell::new(allocator.read() ))) ), RvalueRef::bind((args_1 ).clone() ), RvalueRef::bind((args_2 ).clone() )) } ;
-__p } ;
+    let mut block : Ptr< std___allocated_block_std_basic_string_char__std_char_traits_char___std_allocator_char____Alloc_std_basic_string_char__std_char_traits_char___std_allocator_char____ > = { temporary!(__tmp_11: Value<Alloc_std_basic_string_char__std_char_traits_char___std_allocator_char___ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));{ let __p = Ptr::alloc(<std___allocated_block_std_basic_string_char__std_char_traits_char___std_allocator_char____Alloc_std_basic_string_char__std_char_traits_char___std_allocator_char____  as ZeroInitialization>::zero_init()); std___allocated_block_std_basic_string_char__std_char_traits_char___std_allocator_char____Alloc_std_basic_string_char__std_char_traits_char___std_allocator_char____::constructor_2_1(__p.clone(), TrueType , LvalueRef::bind(temporary!(__tmp_11 = Rc::new(RefCell::new(allocator.read() ))) ), RvalueRef::bind((args_1 ).clone() ), RvalueRef::bind((args_2 ).clone() )) ;
+__p } } ;
     std_shared_ptr_std_basic_string_char__std_char_traits_char___std_allocator_char___::constructor_17(__return.clone(), TrueType ,   { std___allocated_block_std_basic_string_char__std_char_traits_char___std_allocator_char____Alloc_std_basic_string_char__std_char_traits_char___std_allocator_char____::get ( LvalueRef::bind((block ).clone()) , ) }   , (block ).map_non_null(|__p| field_ptr!(__p, __base)) ) ;
     return;
 }
@@ -4488,11 +4447,11 @@ pub fn __make_shared_array_47(
 ) {
     let args = args.const_cast();
     let mut block: Ptr<std___allocated_block_int__std_allocator_int__> = {
-        let __p = Ptr::alloc(
-            <std___allocated_block_int__std_allocator_int__ as ZeroInitialization>::zero_init(),
-        );
+        temporary!(__tmp_12: Value<CxxAllocator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
-            temporary!(__tmp_12: Value<CxxAllocator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            let __p = Ptr::alloc(
+                <std___allocated_block_int__std_allocator_int__ as ZeroInitialization>::zero_init(),
+            );
             std___allocated_block_int__std_allocator_int__::constructor_1_1(
                 __p.clone(),
                 LvalueRef::bind(temporary!(
@@ -4500,9 +4459,9 @@ pub fn __make_shared_array_47(
                 )),
                 size,
                 LvalueRef::bind((args).clone()),
-            )
-        };
-        __p
+            );
+            __p
+        }
     };
     std_shared_ptr_intarrarr_::constructor_17(
         __return.clone(),
@@ -4514,20 +4473,20 @@ pub fn __make_shared_array_47(
 }
 pub fn __make_shared_array_48(__return: Ptr<std_shared_ptr_intarr3arr_>, mut size: usize) {
     let mut block: Ptr<std___allocated_block_int__std_allocator_int__> = {
-        let __p = Ptr::alloc(
-            <std___allocated_block_int__std_allocator_int__ as ZeroInitialization>::zero_init(),
-        );
+        temporary!(__tmp_13: Value<CxxAllocator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
-            temporary!(__tmp_13: Value<CxxAllocator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            let __p = Ptr::alloc(
+                <std___allocated_block_int__std_allocator_int__ as ZeroInitialization>::zero_init(),
+            );
             std___allocated_block_int__std_allocator_int__::constructor_1_2(
                 __p.clone(),
                 LvalueRef::bind(temporary!(
                     __tmp_13 = Rc::new(RefCell::new(CxxAllocator::zero_init()))
                 )),
                 size,
-            )
-        };
-        __p
+            );
+            __p
+        }
     };
     std_shared_ptr_intarr3arr_::constructor_17(
         __return.clone(),
@@ -5404,9 +5363,6 @@ impl Shape {
             if __type == ::std::any::TypeId::of::<()>() {
                 return Some(Box::new(__p.to_any().clone()));
             }
-            if __type == ::std::any::TypeId::of::<Shape>() {
-                return Some(Box::new(__p.clone()));
-            }
             None
         },
         __delete: |_| pure_virtual_call(),
@@ -5463,11 +5419,6 @@ impl Square {
             }
             if __type == ::std::any::TypeId::of::<Square>() {
                 return Some(Box::new(__p.clone()));
-            }
-            if __type == ::std::any::TypeId::of::<Shape>() {
-                return Some(Box::new(
-                    (__p).map_non_null(|__p| field_ptr!(__p, __base)).clone(),
-                ));
             }
             None
         },

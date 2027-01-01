@@ -32,9 +32,6 @@ impl std_exception {
             if __type == ::std::any::TypeId::of::<()>() {
                 return Some(Box::new(__p.to_any().clone()));
             }
-            if __type == ::std::any::TypeId::of::<std_exception>() {
-                return Some(Box::new(__p.clone()));
-            }
             None
         },
         __delete: |__this| {
@@ -118,9 +115,6 @@ impl std_nested_exception {
             let __p = __this;
             if __type == ::std::any::TypeId::of::<()>() {
                 return Some(Box::new(__p.to_any().clone()));
-            }
-            if __type == ::std::any::TypeId::of::<std_nested_exception>() {
-                return Some(Box::new(__p.clone()));
             }
             None
         },
@@ -232,13 +226,6 @@ impl std___with_nested_std_logic_error_ {
                     (__p).map_non_null(|__p| field_ptr!(__p, __base)).clone(),
                 ));
             }
-            if __type == ::std::any::TypeId::of::<std_exception>() {
-                return Some(Box::new(
-                    (__p)
-                        .map_non_null(|__p| field_ptr!(field_ptr!(__p, __base), __base))
-                        .clone(),
-                ));
-            }
             if __type == ::std::any::TypeId::of::<std_nested_exception>() {
                 return Some(Box::new(
                     (__p).map_non_null(|__p| field_ptr!(__p, __base_1)).clone(),
@@ -297,11 +284,6 @@ impl std___with_nested_std_logic_error_ {
                         (__p)
                             .map_non_null(|__p| field_ptr!(field_ptr!(__p, __base), __base))
                             .clone(),
-                    ));
-                }
-                if __type == ::std::any::TypeId::of::<std_nested_exception>() {
-                    return Some(Box::new(
-                        (__p).map_non_null(|__p| field_ptr!(__p, __base_1)).clone(),
                     ));
                 }
                 None
@@ -448,11 +430,6 @@ impl std___with_nested_Plain_ {
             if __type == ::std::any::TypeId::of::<Plain>() {
                 return Some(Box::new(
                     (__p).map_non_null(|__p| field_ptr!(__p, __base)).clone(),
-                ));
-            }
-            if __type == ::std::any::TypeId::of::<std_nested_exception>() {
-                return Some(Box::new(
-                    (__p).map_non_null(|__p| field_ptr!(__p, __base_1)).clone(),
                 ));
             }
             None
@@ -642,8 +619,7 @@ pub fn rethrow_if_nested_6(object: LvalueRef<Const<std_exception>>) {
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
-#[derive(CppRecord, Destructible, Memberwise)]
-#[virtual_delete]
+#[derive(CppRecord, Memberwise)]
 #[memberwise(copy_assign, move_assign)]
 #[byte_size(40)]
 pub struct std_logic_error {
@@ -665,11 +641,6 @@ impl std_logic_error {
             }
             if __type == ::std::any::TypeId::of::<std_logic_error>() {
                 return Some(Box::new(__p.clone()));
-            }
-            if __type == ::std::any::TypeId::of::<std_exception>() {
-                return Some(Box::new(
-                    (__p).map_non_null(|__p| field_ptr!(__p, __base)).clone(),
-                ));
             }
             None
         },
@@ -800,6 +771,17 @@ impl std_logic_error {
         });
     }
 }
+impl Destructible for std_logic_error {
+    fn destroy(this: LvalueRef<Self>) {
+        let this = this.as_pointer();
+        field!(field!(this, __base), __vptr).write(VPtr::new(&std_logic_error::__VTABLE_0));
+        Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, __what)));
+        Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, __base)));
+    }
+    fn delete_object(this: Ptr<Self>) {
+        Self::delete_virtual(this)
+    }
+}
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
@@ -828,13 +810,6 @@ impl std_domain_error {
             if __type == ::std::any::TypeId::of::<std_logic_error>() {
                 return Some(Box::new(
                     (__p).map_non_null(|__p| field_ptr!(__p, __base)).clone(),
-                ));
-            }
-            if __type == ::std::any::TypeId::of::<std_exception>() {
-                return Some(Box::new(
-                    (__p)
-                        .map_non_null(|__p| field_ptr!(field_ptr!(__p, __base), __base))
-                        .clone(),
                 ));
             }
             None
@@ -960,13 +935,6 @@ impl std_length_error {
                     (__p).map_non_null(|__p| field_ptr!(__p, __base)).clone(),
                 ));
             }
-            if __type == ::std::any::TypeId::of::<std_exception>() {
-                return Some(Box::new(
-                    (__p)
-                        .map_non_null(|__p| field_ptr!(field_ptr!(__p, __base), __base))
-                        .clone(),
-                ));
-            }
             None
         },
         __delete: |__this| {
@@ -1063,8 +1031,7 @@ impl std_length_error {
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
-#[derive(CppRecord, Destructible, Memberwise)]
-#[virtual_delete]
+#[derive(CppRecord, Memberwise)]
 #[memberwise(copy_assign, move_assign)]
 #[byte_size(40)]
 pub struct std_runtime_error {
@@ -1086,11 +1053,6 @@ impl std_runtime_error {
             }
             if __type == ::std::any::TypeId::of::<std_runtime_error>() {
                 return Some(Box::new(__p.clone()));
-            }
-            if __type == ::std::any::TypeId::of::<std_exception>() {
-                return Some(Box::new(
-                    (__p).map_non_null(|__p| field_ptr!(__p, __base)).clone(),
-                ));
             }
             None
         },
@@ -1219,6 +1181,17 @@ impl std_runtime_error {
                 Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, __what)));
             }
         });
+    }
+}
+impl Destructible for std_runtime_error {
+    fn destroy(this: LvalueRef<Self>) {
+        let this = this.as_pointer();
+        field!(field!(this, __base), __vptr).write(VPtr::new(&std_runtime_error::__VTABLE_0));
+        Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, __what)));
+        Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, __base)));
+    }
+    fn delete_object(this: Ptr<Self>) {
+        Self::delete_virtual(this)
     }
 }
 #[derive(TypeTraits)]
@@ -1382,10 +1355,10 @@ pub fn make_unique_7(
     __return: Ptr<std_unique_ptr_Resource__std_default_delete_Resource__>,
     args: Ptr<i8>,
 ) {
-    std_unique_ptr_Resource__std_default_delete_Resource__::constructor_3_1(__return.clone(), {
-        let __p = Ptr::alloc(<Resource as ZeroInitialization>::zero_init());
-        {
-            temporary!(__tmp_1: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+    {
+        temporary!(__tmp_1: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        std_unique_ptr_Resource__std_default_delete_Resource__::constructor_3_1(__return.clone(), {
+            let __p = Ptr::alloc(<Resource as ZeroInitialization>::zero_init());
             Resource::constructor_1(
                 __p.clone(),
                 ParameterObject::bind(temporary!(
@@ -1395,10 +1368,10 @@ pub fn make_unique_7(
                         __bytes
                     }))
                 )),
-            )
-        };
-        __p
-    });
+            );
+            __p
+        })
+    };
     return;
 }
 #[derive(TypeTraits)]
@@ -1438,11 +1411,11 @@ pub fn print_8(e: LvalueRef<Const<std_exception>>, mut level: i32) {
 pub fn open_9(name: LvalueRef<Const<Vec<i8>>>) {
     let name = name.const_cast();
     match ::libcc2rs::catch::<()>(&["..."], || {
-        ::libcc2rs::throw(
-            {
-                let __p = Ptr::alloc(<std_runtime_error as ZeroInitialization>::zero_init());
+        {
+            temporary!(__tmp_2: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            ::libcc2rs::throw(
                 {
-                    temporary!(__tmp_2: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                    let __p = Ptr::alloc(<std_runtime_error as ZeroInitialization>::zero_init());
                     std_runtime_error::constructor_1(
                         __p.clone(),
                         LvalueRef::bind(temporary!(
@@ -1453,18 +1426,18 @@ pub fn open_9(name: LvalueRef<Const<Vec<i8>>>) {
                                 __s
                             }))
                         )),
-                    )
-                };
-                __p
-            },
-            "std::runtime_error",
-            [
-                ("St13runtime_error", |__p| Box::new(__p)),
-                ("St9exception", |__p| {
-                    Box::new((__p).map_non_null(|__p| field_ptr!(__p, __base)))
-                }),
-            ],
-        );
+                    );
+                    __p
+                },
+                "std::runtime_error",
+                [
+                    ("St13runtime_error", |__p| Box::new(__p)),
+                    ("St9exception", |__p| {
+                        Box::new((__p).map_non_null(|__p| field_ptr!(__p, __base)))
+                    }),
+                ],
+            )
+        };
         ::libcc2rs::Flow::Next
     }) {
         Ok(::libcc2rs::Flow::Next) => {}
@@ -1591,12 +1564,12 @@ impl Holder {
                 Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, a)));
             }
         });
-        std_unique_ptr_Resource__std_default_delete_Resource__::constructor_3_1(
-            field_ptr!(this, b),
-            {
-                let __p = Ptr::alloc(<Resource as ZeroInitialization>::zero_init());
+        {
+            temporary!(__tmp_5: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            std_unique_ptr_Resource__std_default_delete_Resource__::constructor_3_1(
+                field_ptr!(this, b),
                 {
-                    temporary!(__tmp_5: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                    let __p = Ptr::alloc(<Resource as ZeroInitialization>::zero_init());
                     Resource::constructor_1(
                         __p.clone(),
                         ParameterObject::bind(temporary!(
@@ -1607,11 +1580,11 @@ impl Holder {
                                 __bytes
                             }))
                         )),
-                    )
-                };
-                __p
-            },
-        );
+                    );
+                    __p
+                },
+            )
+        };
         let _unwind = ::libcc2rs::UnwindGuard::new({
             let this = this.clone();
             move || {
@@ -1640,7 +1613,7 @@ impl Holder {
     }
     pub fn constructor_4(this: Ptr<Self>, _a0: RvalueRef<Holder>) {
         let _a0 = _a0.as_pointer();
-        field!(this, a).write({ (*_a0.upgrade().deref()).a.clone() });
+        field!(this, a).write(field_ptr!(_a0, a).with(Clone::clone));
         let _unwind = ::libcc2rs::UnwindGuard::new({
             let this = this.clone();
             move || {
@@ -2108,14 +2081,20 @@ fn main_0() -> i32 {
             fn(Ptr<std_unique_ptr_Resource__std_default_delete_Resource__>),
         >::new(
             |__return: Ptr<std_unique_ptr_Resource__std_default_delete_Resource__>| {
-                object!(
-                    p,
-                    std_unique_ptr_Resource__std_default_delete_Resource__,
-                    |p| ({ make_unique_7(p.clone(), Ptr::<i8>::from_string_literal(b"moved"),) })
-                );
+                let p: Ptr<std_unique_ptr_Resource__std_default_delete_Resource__> =
+                    __return.clone();
+                {
+                    make_unique_7(__return.clone(), Ptr::<i8>::from_string_literal(b"moved"))
+                };
+                let _returned_p = ::libcc2rs::ReturnGuard::new({
+                    let __object = __return.clone();
+                    move || {
+                        Destructible::destroy(ReferenceBinding::bind_lvalue(__object.offset(0)));
+                    }
+                });
                 if (((*({
                     std_unique_ptr_Resource__std_default_delete_Resource__::operator_arrow(
-                        LvalueRef::bind(p.as_pointer()),
+                        LvalueRef::bind((p).clone()),
                     )
                 })
                 .upgrade()
@@ -2130,7 +2109,7 @@ fn main_0() -> i32 {
                             let __p = Ptr::alloc(<std_unique_ptr_Resource__std_default_delete_Resource__  as ZeroInitialization>::zero_init());
                             std_unique_ptr_Resource__std_default_delete_Resource__::constructor_6(
                                 __p.clone(),
-                                RvalueRef::bind(p.as_pointer()),
+                                RvalueRef::bind((p).clone()),
                             );
                             __p
                         },
@@ -2140,10 +2119,7 @@ fn main_0() -> i32 {
                         })],
                     );
                 }
-                std_unique_ptr_Resource__std_default_delete_Resource__::constructor_6(
-                    __return.clone(),
-                    RvalueRef::bind(p.as_pointer()),
-                );
+                _returned_p.release();
                 return;
             },
         )),
@@ -2361,10 +2337,10 @@ impl Cpp17EmplaceConstructible<CxxAllocator<Self>, (Ptr<i8>,), OrphanRuleMarker>
     fn emplace_construct(a: LvalueRef<CxxAllocator<Self>>, p: Ptr<Self>, __args: (Ptr<i8>,)) {
         let (args,) = __args;
         let a = a.as_pointer();
-        &({
-            let __p = ((p).to_any()).reinterpret_cast::<Self>();
-            {
-                temporary!(__tmp_13: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        {
+            temporary!(__tmp_13: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            &({
+                let __p = ((p).to_any()).reinterpret_cast::<Self>();
                 Resource::constructor_1(
                     __p.clone(),
                     ParameterObject::bind(temporary!(
@@ -2374,10 +2350,10 @@ impl Cpp17EmplaceConstructible<CxxAllocator<Self>, (Ptr<i8>,), OrphanRuleMarker>
                             __bytes
                         }))
                     )),
-                )
-            };
-            __p
-        });
+                );
+                __p
+            })
+        };
     }
 }
 impl Constructor<(RvalueRef<Self>,)> for Resource {

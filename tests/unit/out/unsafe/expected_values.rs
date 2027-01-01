@@ -107,9 +107,6 @@ impl std_exception {
             if __type == ::std::any::TypeId::of::<()>() {
                 return __p.cast();
             }
-            if __type == ::std::any::TypeId::of::<std_exception>() {
-                return __p.cast();
-            }
             ::core::ptr::null_mut()
         },
         __delete: |__this| unsafe {
@@ -325,17 +322,17 @@ impl std_expected_Noisy__std_basic_string_char__std_char_traits_char___std_alloc
     ) {
         let args = args.as_ptr() as *mut Vec<libc::c_char>;
         (&raw mut (*this).value_).write({
-            let __p: *mut Noisy = Box::leak(Box::new(<Noisy>::zero_init()));
+            temporary!(__tmp_3: Vec<libc::c_char> = ZeroInitialization::zero_init());
             {
-                temporary!(__tmp_3: Vec<libc::c_char> = ZeroInitialization::zero_init());
+                let __p: *mut Noisy = Box::leak(Box::new(<Noisy>::zero_init()));
                 Noisy::constructor_1(
                     __p,
                     ParameterObject::bind(temporary!(
                         __tmp_3 = std::mem::replace(&mut (*args), vec![0])
                     )),
-                )
-            };
-            __p
+                );
+                __p
+            }
         });
         (&raw mut (*this).error_).write(std::ptr::null_mut());
     }
@@ -673,12 +670,12 @@ impl std_expected_double__ParseError_ {
     pub unsafe fn value_37(this: RvalueRef<Self>) -> RvalueRef<f64> {
         let this = this.as_ptr() as *mut std_expected_double__ParseError_;
         if ((*this).value_).is_null() {
-            ::libcc2rs::throw_unsafe(
-                {
-                    let __p: *mut std_bad_expected_access_ParseError_ =
-                        Box::leak(Box::new(<std_bad_expected_access_ParseError_>::zero_init()));
+            {
+                temporary!(__tmp_6: ParseError = ZeroInitialization::zero_init());
+                ::libcc2rs::throw_unsafe(
                     {
-                        temporary!(__tmp_6: ParseError = ZeroInitialization::zero_init());
+                        let __p: *mut std_bad_expected_access_ParseError_ =
+                            Box::leak(Box::new(<std_bad_expected_access_ParseError_>::zero_init()));
                         std_bad_expected_access_ParseError_::constructor_1(
                             __p,
                             ParameterObject::bind(temporary!(
@@ -688,21 +685,21 @@ impl std_expected_double__ParseError_ {
                                     RvalueRef::bind(&mut (*(*this).error_))
                                 )
                             )),
-                        )
-                    };
-                    __p
-                },
-                "bad_expected_access<ParseError>",
-                [
-                    ("St19bad_expected_accessI10ParseErrorE", |__p| Box::new(__p)),
-                    ("St19bad_expected_accessIvE", |__p| {
-                        Box::new(base_ptr!(__p, __base) as *mut std_bad_expected_access_void_)
-                    }),
-                    ("St9exception", |__p| {
-                        Box::new(base_ptr!(__p, __base.__base) as *mut std_exception)
-                    }),
-                ],
-            );
+                        );
+                        __p
+                    },
+                    "bad_expected_access<ParseError>",
+                    [
+                        ("St19bad_expected_accessI10ParseErrorE", |__p| Box::new(__p)),
+                        ("St19bad_expected_accessIvE", |__p| {
+                            Box::new(base_ptr!(__p, __base) as *mut std_bad_expected_access_void_)
+                        }),
+                        ("St9exception", |__p| {
+                            Box::new(base_ptr!(__p, __base.__base) as *mut std_exception)
+                        }),
+                    ],
+                )
+            };
         }
         return RvalueRef::bind(&mut (*(*this).value_));
     }
@@ -1669,9 +1666,6 @@ impl std_bad_expected_access_void_ {
             if __type == ::std::any::TypeId::of::<std_bad_expected_access_void_>() {
                 return __p.cast();
             }
-            if __type == ::std::any::TypeId::of::<std_exception>() {
-                return (base_ptr!(__p, __base) as *mut std_exception).cast();
-            }
             ::core::ptr::null_mut()
         },
         __delete: |__this| unsafe {
@@ -1786,9 +1780,6 @@ impl std_bad_expected_access_ParseError_ {
             }
             if __type == ::std::any::TypeId::of::<std_bad_expected_access_void_>() {
                 return (base_ptr!(__p, __base) as *mut std_bad_expected_access_void_).cast();
-            }
-            if __type == ::std::any::TypeId::of::<std_exception>() {
-                return (base_ptr!(__p, __base.__base) as *mut std_exception).cast();
             }
             ::core::ptr::null_mut()
         },
@@ -1928,9 +1919,6 @@ impl std_bad_expected_access_int_ {
             }
             if __type == ::std::any::TypeId::of::<std_bad_expected_access_void_>() {
                 return (base_ptr!(__p, __base) as *mut std_bad_expected_access_void_).cast();
-            }
-            if __type == ::std::any::TypeId::of::<std_exception>() {
-                return (base_ptr!(__p, __base.__base) as *mut std_exception).cast();
             }
             ::core::ptr::null_mut()
         },
@@ -2265,8 +2253,7 @@ pub unsafe fn swap_110(
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
-#[derive(CppRecord, Destructible, Memberwise)]
-#[virtual_delete]
+#[derive(CppRecord, Memberwise)]
 #[memberwise(copy_assign, move_assign)]
 pub struct std_logic_error {
     pub __base: std_exception,
@@ -2282,9 +2269,6 @@ impl std_logic_error {
             }
             if __type == ::std::any::TypeId::of::<std_logic_error>() {
                 return __p.cast();
-            }
-            if __type == ::std::any::TypeId::of::<std_exception>() {
-                return (base_ptr!(__p, __base) as *mut std_exception).cast();
             }
             ::core::ptr::null_mut()
         },
@@ -2410,6 +2394,17 @@ impl std_logic_error {
         });
     }
 }
+impl Destructible for std_logic_error {
+    unsafe fn destroy(this: LvalueRef<Self>) {
+        let this = this.as_ptr() as *mut std_logic_error;
+        (&raw mut (*this).__base.__vptr).write(VPtr::new(&std_logic_error::__VTABLE_0));
+        Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).__what));
+        Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).__base));
+    }
+    unsafe fn delete_object(this: *mut Self) {
+        Self::delete_virtual(this)
+    }
+}
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -2434,9 +2429,6 @@ impl std_invalid_argument {
             }
             if __type == ::std::any::TypeId::of::<std_logic_error>() {
                 return (base_ptr!(__p, __base) as *mut std_logic_error).cast();
-            }
-            if __type == ::std::any::TypeId::of::<std_exception>() {
-                return (base_ptr!(__p, __base.__base) as *mut std_exception).cast();
             }
             ::core::ptr::null_mut()
         },
@@ -2547,9 +2539,6 @@ impl std_out_of_range {
             }
             if __type == ::std::any::TypeId::of::<std_logic_error>() {
                 return (base_ptr!(__p, __base) as *mut std_logic_error).cast();
-            }
-            if __type == ::std::any::TypeId::of::<std_exception>() {
-                return (base_ptr!(__p, __base.__base) as *mut std_exception).cast();
             }
             ::core::ptr::null_mut()
         },
@@ -3485,13 +3474,14 @@ return ;
             temporary!(__tmp_64: FnPtr<fn(i32 ,)> = ZeroInitialization::zero_init());
             {
                 let __object = &mut (*(temporary!(__tmp_61, {
+                    let __object = &raw mut v;
                     temporary!(__tmp_62 = lambda! ( { let calls : *mut i32 = & mut calls ;
 } , | __return: *mut std_expected_int__std_basic_string_char__std_char_traits_char___std_allocator_char___ , | { ( * calls ) .prefix_inc() ;
 { temporary!(__tmp_63: i32 = ZeroInitialization::zero_init());std_expected_int__std_basic_string_char__std_char_traits_char___std_allocator_char___::constructor_7_2(__return, RvalueRef::bind(temporary!(__tmp_63 = 9 ) )) } ;
 return ;
 ;
 } ) );
-                    std_expected_void__std_basic_string_char__std_char_traits_char___std_allocator_char___::and_then_33_class__lambda_at_expected_values_cpp_95_23_ ( LvalueRef::bind(&raw mut v ) , &raw mut __tmp_61 , RvalueRef ::bind ( & mut __tmp_62 ) , )
+                    std_expected_void__std_basic_string_char__std_char_traits_char___std_allocator_char___::and_then_33_class__lambda_at_expected_values_cpp_95_23_ ( LvalueRef::bind(__object) , &raw mut __tmp_61 , RvalueRef ::bind ( & mut __tmp_62 ) , )
                 })));
                 temporary!(
                     __tmp_64 = lambda!(

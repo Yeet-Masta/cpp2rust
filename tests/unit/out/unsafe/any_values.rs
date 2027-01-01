@@ -99,9 +99,6 @@ impl std___any_value {
             if __type == ::std::any::TypeId::of::<()>() {
                 return __p.cast();
             }
-            if __type == ::std::any::TypeId::of::<std___any_value>() {
-                return __p.cast();
-            }
             ::core::ptr::null_mut()
         },
         __delete: |_| pure_virtual_call(),
@@ -205,9 +202,6 @@ impl std___any_holder_int_ {
             }
             if __type == ::std::any::TypeId::of::<std___any_holder_int_>() {
                 return __p.cast();
-            }
-            if __type == ::std::any::TypeId::of::<std___any_value>() {
-                return (base_ptr!(__p, __base) as *mut std___any_value).cast();
             }
             ::core::ptr::null_mut()
         },
@@ -354,9 +348,6 @@ impl std___any_holder_std_basic_string_char__std_char_traits_char___std_allocato
                 return __p.cast();
             }
             if __type == ::std::any::TypeId::of::<std___any_holder_std_basic_string_char__std_char_traits_char___std_allocator_char___>() { return __p.cast(); }
-            if __type == ::std::any::TypeId::of::<std___any_value>() {
-                return (base_ptr!(__p, __base) as *mut std___any_value).cast();
-            }
             ::core::ptr::null_mut()
         },
         __delete: |__this| unsafe {
@@ -484,9 +475,6 @@ impl std___any_holder_char_ {
             }
             if __type == ::std::any::TypeId::of::<std___any_holder_char_>() {
                 return __p.cast();
-            }
-            if __type == ::std::any::TypeId::of::<std___any_value>() {
-                return (base_ptr!(__p, __base) as *mut std___any_value).cast();
             }
             ::core::ptr::null_mut()
         },
@@ -633,9 +621,6 @@ impl std___any_holder_double_ {
             }
             if __type == ::std::any::TypeId::of::<std___any_holder_double_>() {
                 return __p.cast();
-            }
-            if __type == ::std::any::TypeId::of::<std___any_value>() {
-                return (base_ptr!(__p, __base) as *mut std___any_value).cast();
             }
             ::core::ptr::null_mut()
         },

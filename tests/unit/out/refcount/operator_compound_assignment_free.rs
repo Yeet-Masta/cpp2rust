@@ -138,18 +138,16 @@ fn main_0() -> i32 {
     assert!({ (*a.borrow()).v } == 12_u32);
     operator_shr_assign_9(LvalueRef::bind(a.as_pointer()), 1);
     assert!({ (*a.borrow()).v } == 6_u32);
-    operator_add_assign_0(
-        LvalueRef::bind(
-            ({
-                operator_add_assign_0(
-                    LvalueRef::bind(a.as_pointer()),
-                    LvalueRef::bind(b.as_pointer()),
-                )
-            })
-            .as_pointer(),
-        ),
-        LvalueRef::bind(b.as_pointer()),
-    );
+    {
+        let _a: Ptr<S> = ({
+            operator_add_assign_0(
+                LvalueRef::bind(a.as_pointer()),
+                LvalueRef::bind(b.as_pointer()),
+            )
+        })
+        .as_pointer();
+        operator_add_assign_0(LvalueRef::bind(_a), LvalueRef::bind(b.as_pointer()))
+    };
     assert!({ (*a.borrow()).v } == 14_u32);
     return 0;
 }

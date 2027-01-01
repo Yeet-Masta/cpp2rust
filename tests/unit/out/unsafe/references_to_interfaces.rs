@@ -29,9 +29,6 @@ impl Outer_V {
             if __type == ::std::any::TypeId::of::<()>() {
                 return __p.cast();
             }
-            if __type == ::std::any::TypeId::of::<Outer_V>() {
-                return __p.cast();
-            }
             ::core::ptr::null_mut()
         },
         __delete: |_| pure_virtual_call(),
@@ -88,9 +85,6 @@ impl Outer_A {
             }
             if __type == ::std::any::TypeId::of::<Outer_A>() {
                 return __p.cast();
-            }
-            if __type == ::std::any::TypeId::of::<Outer_V>() {
-                return (base_ptr!(__p, __base) as *mut Outer_V).cast();
             }
             ::core::ptr::null_mut()
         },

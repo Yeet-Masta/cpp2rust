@@ -4239,6 +4239,7 @@ unsafe fn main_0() -> i32 {
                 ))),
             )),
             libcc2rs::is_gt({
+                let __object = &raw const d;
                 temporary!(
                     __tmp_217,
                     std_chrono_year_month_day::constructor_5(
@@ -4247,7 +4248,7 @@ unsafe fn main_0() -> i32 {
                     )
                 );
                 std_chrono_year_month_day::operator_cmp(
-                    LvalueRef::bind(&raw const d),
+                    LvalueRef::bind(__object),
                     LvalueRef::bind(&mut __tmp_217),
                 )
             }) as i32,

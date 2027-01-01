@@ -209,14 +209,14 @@ unsafe fn main_0() -> i32 {
                     'loop_: while true {
                         'for_body: {
                             if (i) == (3) {
-                                goto!('out);
+                                goto!('out_3237);
                             }
                         }
                         i.prefix_inc();
                     }
                 }
             }
-            'out: {
+            'out_3237: {
                 libc::puts((c"out".as_ptr().cast_mut()).cast_const());
             }
         });

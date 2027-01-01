@@ -11,6 +11,14 @@ fn f11() -> FnPtr<fn()> {
     libcc2rs::get_terminate::<FnPtr<fn()>>()
 }
 
+fn f42(a0: FnPtr<fn()>) -> FnPtr<fn()> {
+    libcc2rs::set_unexpected(a0)
+}
+
+fn f43() -> FnPtr<fn()> {
+    libcc2rs::get_unexpected::<FnPtr<fn()>>()
+}
+
 fn f12(a0: Ptr<i8>) {
     std::process::abort()
 }

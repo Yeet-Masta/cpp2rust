@@ -4191,6 +4191,7 @@ impl Pool {
         {
             temporary!(__tmp_21: Value<Ptr< Pool_Item > > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             {
+                let __object = field_ptr!(this, writers_);
                 temporary!(
                     __tmp_21 = Rc::new(RefCell::new(
                         ({
@@ -4202,7 +4203,7 @@ impl Pool {
                     ))
                 );
                 std_deque_Pool_Item_ptr__std_allocator_Pool_Item_ptr__::push_back_46(
-                    LvalueRef::bind(field_ptr!(this, writers_)),
+                    LvalueRef::bind(__object),
                     RvalueRef::bind(__tmp_21.as_pointer()),
                 )
             }
@@ -4227,12 +4228,13 @@ impl Pool {
         {
             temporary!(__tmp_24: Value<Pool_Item > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             {
+                let __object = field_ptr!(this, list_);
                 temporary!(
                     __tmp_24,
                     Pool_Item::constructor_1(__tmp_24.as_pointer(), { *i.borrow() })
                 );
                 std_list_Pool_Item__std_allocator_Pool_Item__::push_back_45(
-                    LvalueRef::bind(field_ptr!(this, list_)),
+                    LvalueRef::bind(__object),
                     RvalueRef::bind(__tmp_24.as_pointer()),
                 )
             }
@@ -4245,12 +4247,13 @@ impl Pool {
         {
             temporary!(__tmp_25: Value<Pool_Item > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             {
+                let __object = field_ptr!(this, queue_);
                 temporary!(
                     __tmp_25,
                     Pool_Item::constructor_1(__tmp_25.as_pointer(), { *i.borrow() })
                 );
                 std_queue_Pool_Item__std_deque_Pool_Item__std_allocator_Pool_Item___::push_16(
-                    LvalueRef::bind(field_ptr!(this, queue_)),
+                    LvalueRef::bind(__object),
                     RvalueRef::bind(__tmp_25.as_pointer()),
                 )
             }

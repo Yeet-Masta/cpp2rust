@@ -61,8 +61,9 @@ unsafe fn main_0() -> i32 {
     inc_1(&mut d.__base as *mut B);
     let mut b: *mut B = &mut d.__base as *mut B;
     {
+        let __object = &raw mut (*b);
         let _v: i32 = (B::getx(LvalueRef::bind(&raw const (*(b).cast_const())))) + (1);
-        B::setx(LvalueRef::bind(&raw mut (*b)), _v)
+        B::setx(LvalueRef::bind(__object), _v)
     };
     let mut c: B = d.__base;
     libc::printf(

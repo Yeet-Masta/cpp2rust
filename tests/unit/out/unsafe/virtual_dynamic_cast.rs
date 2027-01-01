@@ -31,9 +31,6 @@ impl Shape {
             if __type == ::std::any::TypeId::of::<()>() {
                 return __p.cast();
             }
-            if __type == ::std::any::TypeId::of::<Shape>() {
-                return __p.cast();
-            }
             ::core::ptr::null_mut()
         },
         __delete: |_| pure_virtual_call(),
@@ -135,9 +132,6 @@ impl Sq {
             }
             if __type == ::std::any::TypeId::of::<Sq>() {
                 return __p.cast();
-            }
-            if __type == ::std::any::TypeId::of::<Shape>() {
-                return (base_ptr!(__p, __base) as *mut Shape).cast();
             }
             ::core::ptr::null_mut()
         },
@@ -258,9 +252,6 @@ impl Cube {
             }
             if __type == ::std::any::TypeId::of::<Sq>() {
                 return (base_ptr!(__p, __base) as *mut Sq).cast();
-            }
-            if __type == ::std::any::TypeId::of::<Shape>() {
-                return (base_ptr!(__p, __base.__base) as *mut Shape).cast();
             }
             ::core::ptr::null_mut()
         },
@@ -390,9 +381,6 @@ impl Printer {
             if __type == ::std::any::TypeId::of::<()>() {
                 return __p.cast();
             }
-            if __type == ::std::any::TypeId::of::<Printer>() {
-                return __p.cast();
-            }
             ::core::ptr::null_mut()
         },
         __delete: |__this| unsafe {
@@ -467,9 +455,6 @@ impl Both {
             if __type == ::std::any::TypeId::of::<Both>() {
                 return __p.cast();
             }
-            if __type == ::std::any::TypeId::of::<Printer>() {
-                return (base_ptr!(__p, __base) as *mut Printer).cast();
-            }
             if __type == ::std::any::TypeId::of::<Sq>() {
                 return (base_ptr!(__p, __base_1) as *mut Sq).cast();
             }
@@ -511,9 +496,6 @@ impl Both {
             }
             if __type == ::std::any::TypeId::of::<Sq>() {
                 return (base_ptr!(__p, __base_1) as *mut Sq).cast();
-            }
-            if __type == ::std::any::TypeId::of::<Shape>() {
-                return (base_ptr!(__p, __base_1.__base) as *mut Shape).cast();
             }
             ::core::ptr::null_mut()
         },

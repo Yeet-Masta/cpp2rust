@@ -31,9 +31,6 @@ impl std_exception {
             if __type == ::std::any::TypeId::of::<()>() {
                 return __p.cast();
             }
-            if __type == ::std::any::TypeId::of::<std_exception>() {
-                return __p.cast();
-            }
             ::core::ptr::null_mut()
         },
         __delete: |__this| unsafe {
@@ -503,6 +500,7 @@ impl std_shared_ptr_Node_ {
             {
                 temporary!(__tmp_1: std_shared_ptr_Node_ = ZeroInitialization::zero_init());
                 {
+                    let __object = &raw const (*base);
                     temporary!(
                         __tmp_1,
                         std_shared_ptr_Node_::constructor_8_2(
@@ -512,7 +510,7 @@ impl std_shared_ptr_Node_ {
                         )
                     );
                     std_enable_shared_from_this_Node_::__share_5_struct_Node(
-                        LvalueRef::bind(&raw const (*base)),
+                        LvalueRef::bind(__object),
                         LvalueRef::bind(&mut __tmp_1),
                     )
                 }
@@ -1219,9 +1217,6 @@ impl std_bad_weak_ptr {
             if __type == ::std::any::TypeId::of::<std_bad_weak_ptr>() {
                 return __p.cast();
             }
-            if __type == ::std::any::TypeId::of::<std_exception>() {
-                return (base_ptr!(__p, __base) as *mut std_exception).cast();
-            }
             ::core::ptr::null_mut()
         },
         __delete: |__this| unsafe {
@@ -1308,9 +1303,6 @@ impl std___control_block {
         __cast: |__this, __type| unsafe {
             let __p = __this;
             if __type == ::std::any::TypeId::of::<()>() {
-                return __p.cast();
-            }
-            if __type == ::std::any::TypeId::of::<std___control_block>() {
                 return __p.cast();
             }
             ::core::ptr::null_mut()
@@ -1445,9 +1437,6 @@ impl std___pointer_block_Node_ {
             if __type == ::std::any::TypeId::of::<std___pointer_block_Node_>() {
                 return __p.cast();
             }
-            if __type == ::std::any::TypeId::of::<std___control_block>() {
-                return (base_ptr!(__p, __base) as *mut std___control_block).cast();
-            }
             ::core::ptr::null_mut()
         },
         __delete: |__this| unsafe {
@@ -1555,9 +1544,6 @@ impl std___pointer_block_Der_ {
             }
             if __type == ::std::any::TypeId::of::<std___pointer_block_Der_>() {
                 return __p.cast();
-            }
-            if __type == ::std::any::TypeId::of::<std___control_block>() {
-                return (base_ptr!(__p, __base) as *mut std___control_block).cast();
             }
             ::core::ptr::null_mut()
         },
@@ -1667,9 +1653,6 @@ impl std___array_block_int_ {
             }
             if __type == ::std::any::TypeId::of::<std___array_block_int_>() {
                 return __p.cast();
-            }
-            if __type == ::std::any::TypeId::of::<std___control_block>() {
-                return (base_ptr!(__p, __base) as *mut std___control_block).cast();
             }
             ::core::ptr::null_mut()
         },
@@ -1792,9 +1775,6 @@ impl std___deleter_block_int_ptr___lambda_at_smart_pointer_deleters_cpp_38_40__ 
                 >()
             {
                 return __p.cast();
-            }
-            if __type == ::std::any::TypeId::of::<std___control_block>() {
-                return (base_ptr!(__p, __base) as *mut std___control_block).cast();
             }
             ::core::ptr::null_mut()
         },
@@ -1965,9 +1945,6 @@ impl std___deleter_block_int_ptr__void__ptr__int_ptr__ {
                 == ::std::any::TypeId::of::<std___deleter_block_int_ptr__void__ptr__int_ptr__>()
             {
                 return __p.cast();
-            }
-            if __type == ::std::any::TypeId::of::<std___control_block>() {
-                return (base_ptr!(__p, __base) as *mut std___control_block).cast();
             }
             ::core::ptr::null_mut()
         },
@@ -2274,9 +2251,6 @@ impl Base {
             if __type == ::std::any::TypeId::of::<()>() {
                 return __p.cast();
             }
-            if __type == ::std::any::TypeId::of::<Base>() {
-                return __p.cast();
-            }
             ::core::ptr::null_mut()
         },
         __delete: |__this| unsafe {
@@ -2353,9 +2327,6 @@ impl Der {
             }
             if __type == ::std::any::TypeId::of::<Der>() {
                 return __p.cast();
-            }
-            if __type == ::std::any::TypeId::of::<Base>() {
-                return (base_ptr!(__p, __base) as *mut Base).cast();
             }
             ::core::ptr::null_mut()
         },

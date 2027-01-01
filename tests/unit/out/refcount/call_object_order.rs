@@ -225,9 +225,6 @@ impl V {
             if __type == ::std::any::TypeId::of::<()>() {
                 return Some(Box::new(__p.to_any().clone()));
             }
-            if __type == ::std::any::TypeId::of::<V>() {
-                return Some(Box::new(__p.clone()));
-            }
             None
         },
         f: |__this, __a0, __a1| V::f(LvalueRef::bind(__this.as_pointer()), __a0, __a1),
@@ -284,11 +281,6 @@ impl W {
             }
             if __type == ::std::any::TypeId::of::<W>() {
                 return Some(Box::new(__p.clone()));
-            }
-            if __type == ::std::any::TypeId::of::<V>() {
-                return Some(Box::new(
-                    (__p).map_non_null(|__p| field_ptr!(__p, __base)).clone(),
-                ));
             }
             None
         },

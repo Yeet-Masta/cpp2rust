@@ -194,9 +194,6 @@ impl std_exception {
             if __type == ::std::any::TypeId::of::<()>() {
                 return __p.cast();
             }
-            if __type == ::std::any::TypeId::of::<std_exception>() {
-                return __p.cast();
-            }
             ::core::ptr::null_mut()
         },
         __delete: |__this| unsafe {
@@ -714,10 +711,11 @@ impl std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__
             std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::constructor_2(this, LvalueRef::bind(temporary!(__tmp_4, __cpp2rust_copied_7 ( &raw mut __tmp_4 , LvalueRef ::bind ( & ( * other ) . allocator_ ) , ) ) ))
         };
         {
+            let __object = this;
             let _chars: *const i32  = std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::data_113 ( LvalueRef::bind(&raw const ( * other ) ) , ) ;
             let _n: usize = (*other).size_;
             std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::append_56(
-                LvalueRef::bind(this),
+                LvalueRef::bind(__object),
                 _chars,
                 _n,
             )
@@ -768,10 +766,11 @@ impl std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__
             LvalueRef::bind(allocator),
         );
         {
+            let __object = this;
             let _chars: *const i32 = chars;
             let _n: usize  = std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::__length ( chars , ) ;
             std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::append_56(
-                LvalueRef::bind(this),
+                LvalueRef::bind(__object),
                 _chars,
                 _n,
             )
@@ -912,7 +911,7 @@ impl std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__
             as *mut std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__;
         let other = other.as_ptr()
             as *const std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__;
-        return LvalueRef ::bind (  (  { let _chars: *const i32  = std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::data_113 ( LvalueRef::bind(&raw const ( * other ) ) , ) ; let _n: usize  = ( * other ) . size_ ; std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::append_56 ( LvalueRef::bind(this ) , _chars , _n , ) }   ).as_ptr() as *mut std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__   ) ;
+        return LvalueRef ::bind (  (  { let __object = this ; let _chars: *const i32  = std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::data_113 ( LvalueRef::bind(&raw const ( * other ) ) , ) ; let _n: usize  = ( * other ) . size_ ; std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::append_56 ( LvalueRef::bind(__object) , _chars , _n , ) }   ).as_ptr() as *mut std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__   ) ;
     }
     pub unsafe fn append_60(
         this: LvalueRef<Self>,
@@ -924,11 +923,12 @@ impl std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__
             as *mut std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__;
         if (n) > (((*this).capacity_).wrapping_sub((*this).size_)) {
             {
+                let __object = this;
                 let _n: usize = {
                     let _n: usize = ((*this).size_).wrapping_add(n);
                     std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::__next_capacity ( LvalueRef::bind(( this ) .cast_const() ) , _n , )
                 };
-                std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::__reallocate ( LvalueRef::bind(this ) , _n , )
+                std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::__reallocate ( LvalueRef::bind(__object) , _n , )
             };
         }
         {
@@ -974,7 +974,7 @@ impl std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__
             &mut (*this)
                 as *mut std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__
         } else {
-            (  { let _chars: *const i32  = std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::data_113 ( LvalueRef::bind(&raw const ( * other ) ) , ) ; let _n: usize  = ( * other ) . size_ ; std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::assign_74 ( LvalueRef::bind(this ) , _chars , _n , ) }   ).as_ptr() as *mut std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__
+            (  { let __object = this ; let _chars: *const i32  = std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::data_113 ( LvalueRef::bind(&raw const ( * other ) ) , ) ; let _n: usize  = ( * other ) . size_ ; std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::assign_74 ( LvalueRef::bind(__object) , _chars , _n , ) }   ).as_ptr() as *mut std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__
         });
     }
     pub unsafe fn assign_73(
@@ -1014,9 +1014,10 @@ impl std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__
                 );
             } else {
                 {
+                    let __object = this;
                     let _chars: *const i32  = ( std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::data_114 ( LvalueRef::bind(&raw mut ( * other ) ) , ) ) .cast_const() ;
                     let _n: usize = (*other).size_;
-                    std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::assign_74 ( LvalueRef::bind(this ) , _chars , _n , )
+                    std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::assign_74 ( LvalueRef::bind(__object) , _chars , _n , )
                 };
                 std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::clear(
                     LvalueRef::bind(&raw mut (*other)),
@@ -1366,9 +1367,10 @@ impl std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__
             );
         } else {
             {
+                let __object = this;
                 let _chars: *const i32  = ( std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::data_114 ( LvalueRef::bind(&raw mut ( * other ) ) , ) ) .cast_const() ;
                 let _n: usize = (*other).size_;
-                std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::append_56 ( LvalueRef::bind(this ) , _chars , _n , )
+                std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::append_56 ( LvalueRef::bind(__object) , _chars , _n , )
             };
             std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::clear(
                 LvalueRef::bind(&raw mut (*other)),
@@ -1518,7 +1520,7 @@ impl std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__
         return LvalueRef::bind({
             temporary!(__tmp_7: CxxAllocator<i32> = ZeroInitialization::zero_init());
             temporary!(__tmp_6: std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__ = ZeroInitialization::zero_init());
-            (  { temporary!(__tmp_6, std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::constructor_12_3(&raw mut __tmp_6, first , last , LvalueRef::bind(temporary!(__tmp_7 = CxxAllocator::zero_init() ) )) ); std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::assign_73 ( LvalueRef::bind(this ) , RvalueRef ::bind ( & mut __tmp_6 ) , ) }   ).as_ptr() as *mut std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__
+            (  { let __object = this ; temporary!(__tmp_6, std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::constructor_12_3(&raw mut __tmp_6, first , last , LvalueRef::bind(temporary!(__tmp_7 = CxxAllocator::zero_init() ) )) ); std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::assign_73 ( LvalueRef::bind(__object) , RvalueRef ::bind ( & mut __tmp_6 ) , ) }   ).as_ptr() as *mut std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__
         });
     }
 }
@@ -1605,8 +1607,7 @@ impl MoveAssignable
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
-#[derive(CppRecord, Destructible, Memberwise)]
-#[virtual_delete]
+#[derive(CppRecord, Memberwise)]
 #[memberwise(copy_assign, move_assign)]
 pub struct std_runtime_error {
     pub __base: std_exception,
@@ -1622,9 +1623,6 @@ impl std_runtime_error {
             }
             if __type == ::std::any::TypeId::of::<std_runtime_error>() {
                 return __p.cast();
-            }
-            if __type == ::std::any::TypeId::of::<std_exception>() {
-                return (base_ptr!(__p, __base) as *mut std_exception).cast();
             }
             ::core::ptr::null_mut()
         },
@@ -1700,6 +1698,17 @@ impl std_runtime_error {
         std_exception::constructor_2(&raw mut (*this).__base, LvalueRef::bind(&mut (*_a0).__base));
         (&raw mut (*this).__base.__vptr).write(VPtr::new(&std_runtime_error::__VTABLE_0));
         (&raw mut (*this).__what).write(std::mem::replace(&mut (*_a0).__what, vec![0]));
+    }
+}
+impl Destructible for std_runtime_error {
+    unsafe fn destroy(this: LvalueRef<Self>) {
+        let this = this.as_ptr() as *mut std_runtime_error;
+        (&raw mut (*this).__base.__vptr).write(VPtr::new(&std_runtime_error::__VTABLE_0));
+        Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).__what));
+        Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).__base));
+    }
+    unsafe fn delete_object(this: *mut Self) {
+        Self::delete_virtual(this)
     }
 }
 #[repr(C)]
@@ -2036,6 +2045,7 @@ impl std_list_char__std_allocator_char__ {
             temporary!(__tmp_9: RandomAccessIterator<libc::c_char> = ZeroInitialization::zero_init());
             temporary!(__tmp_10: RandomAccessIterator<libc::c_char> = ZeroInitialization::zero_init());
             {
+                let __object = this;
                 let _position: std___cpp2rust_list_iterator_char__true_ = {
                     let mut __v: std___cpp2rust_list_iterator_char__true_ =
                         ZeroInitialization::zero_init();
@@ -2056,7 +2066,7 @@ impl std_list_char__std_allocator_char__ {
                     __tmp_10,
                     Constructor::construct(&raw mut __tmp_10, ((last).bind_lvalue_const(),))
                 );
-                std_list_char__std_allocator_char__::insert_52_class___gnu_cxx___normal_iterator_char_ptr__class_std_basic_string_char____0 ( LvalueRef::bind(this ) , _position , ParameterObject::bind(& mut __tmp_9) , ParameterObject::bind(& mut __tmp_10) , )
+                std_list_char__std_allocator_char__::insert_52_class___gnu_cxx___normal_iterator_char_ptr__class_std_basic_string_char____0 ( LvalueRef::bind(__object) , _position , ParameterObject::bind(& mut __tmp_9) , ParameterObject::bind(& mut __tmp_10) , )
             }
         };
     }
@@ -2156,6 +2166,7 @@ impl std_list_char__std_allocator_char__ {
             (last).bind_lvalue_const(),
         ) {
             {
+                let __object = this;
                 let _link: *mut std___cpp2rust_list_link = base_ptr!(
                     std_list_char__std_allocator_char__::__new_75_char_ref(
                         LvalueRef::bind(this),
@@ -2168,7 +2179,7 @@ impl std_list_char__std_allocator_char__ {
                 )
                     as *mut std___cpp2rust_list_link;
                 std_list_char__std_allocator_char__::__link(
-                    LvalueRef::bind(this),
+                    LvalueRef::bind(__object),
                     position.__link_,
                     _link,
                 )
@@ -2581,8 +2592,8 @@ return ;
 } { let mut position : std___cpp2rust_tree_iterator_std_pair_const_std_basic_string_char___int___false_ = std___cpp2rust_tree_std_basic_string_char___std_pair_const_std_basic_string_char___int___std___cpp2rust_key_of_map_std_basic_string_char___int___std_less_std_basic_string_char____std_allocator_std_pair_const_std_basic_string_char___int____true_::begin_18 ( LvalueRef::bind(&raw mut ( * other ) ) , ) ;
 ;
 ;
-'loop_: while { temporary!(__tmp_11: std___cpp2rust_tree_iterator_std_pair_const_std_basic_string_char___int___false_ = ZeroInitialization::zero_init());  { let _a: *const std___cpp2rust_tree_iterator_std_pair_const_std_basic_string_char___int___false_  = & position ; temporary!(__tmp_11 = std___cpp2rust_tree_std_basic_string_char___std_pair_const_std_basic_string_char___int___std___cpp2rust_key_of_map_std_basic_string_char___int___std_less_std_basic_string_char____std_allocator_std_pair_const_std_basic_string_char___int____true_::end_21 ( LvalueRef::bind(&raw mut ( * other ) ) , ) ); operator_ne_34 ( LvalueRef ::bind ( _a ) , LvalueRef ::bind ( & mut __tmp_11 ) , ) }   } { 'for_body: { { temporary!(__tmp_12: std___cpp2rust_tree_iterator_std_pair_const_std_basic_string_char___int___false_ = ZeroInitialization::zero_init());  { let _hint: std___cpp2rust_tree_iterator_std_pair_const_std_basic_string_char___int___true_  = { let mut __v: std___cpp2rust_tree_iterator_std_pair_const_std_basic_string_char___int___true_  = ZeroInitialization::zero_init(); std___cpp2rust_tree_iterator_std_pair_const_std_basic_string_char___int___true_::constructor_3_1(&raw mut __v, LvalueRef::bind(temporary!(__tmp_12 = std___cpp2rust_tree_std_basic_string_char___std_pair_const_std_basic_string_char___int___std___cpp2rust_key_of_map_std_basic_string_char___int___std_less_std_basic_string_char____std_allocator_std_pair_const_std_basic_string_char___int____true_::end_21 ( LvalueRef::bind(this ) , ) ) )) ;
-__v } ; let _node: *mut std___cpp2rust_tree_node_std_pair_const_std_basic_string_char___int__  = std___cpp2rust_tree_std_basic_string_char___std_pair_const_std_basic_string_char___int___std___cpp2rust_key_of_map_std_basic_string_char___int___std_less_std_basic_string_char____std_allocator_std_pair_const_std_basic_string_char___int____true_::__new_75_struct_std_pair_const_class_std_basic_string_char___int_ ( LvalueRef::bind(( this ) .cast_const() ) , RvalueRef ::bind ( & mut ( * ((std___cpp2rust_tree_iterator_std_pair_const_std_basic_string_char___int___false_ :: operator_deref ( LvalueRef::bind(&raw const position ) , ) ).as_ptr() as *mut (Vec<libc::c_char>, i32) ) ) ) , ) ; std___cpp2rust_tree_std_basic_string_char___std_pair_const_std_basic_string_char___int___std___cpp2rust_key_of_map_std_basic_string_char___int___std_less_std_basic_string_char____std_allocator_std_pair_const_std_basic_string_char___int____true_::__insert_hint ( LvalueRef::bind(this ) , _hint , _node , ) }   } ;
+'loop_: while { temporary!(__tmp_11: std___cpp2rust_tree_iterator_std_pair_const_std_basic_string_char___int___false_ = ZeroInitialization::zero_init());  { let _a: *const std___cpp2rust_tree_iterator_std_pair_const_std_basic_string_char___int___false_  = & position ; temporary!(__tmp_11 = std___cpp2rust_tree_std_basic_string_char___std_pair_const_std_basic_string_char___int___std___cpp2rust_key_of_map_std_basic_string_char___int___std_less_std_basic_string_char____std_allocator_std_pair_const_std_basic_string_char___int____true_::end_21 ( LvalueRef::bind(&raw mut ( * other ) ) , ) ); operator_ne_34 ( LvalueRef ::bind ( _a ) , LvalueRef ::bind ( & mut __tmp_11 ) , ) }   } { 'for_body: { { temporary!(__tmp_12: std___cpp2rust_tree_iterator_std_pair_const_std_basic_string_char___int___false_ = ZeroInitialization::zero_init());  { let __object = this ; let _hint: std___cpp2rust_tree_iterator_std_pair_const_std_basic_string_char___int___true_  = { let mut __v: std___cpp2rust_tree_iterator_std_pair_const_std_basic_string_char___int___true_  = ZeroInitialization::zero_init(); std___cpp2rust_tree_iterator_std_pair_const_std_basic_string_char___int___true_::constructor_3_1(&raw mut __v, LvalueRef::bind(temporary!(__tmp_12 = std___cpp2rust_tree_std_basic_string_char___std_pair_const_std_basic_string_char___int___std___cpp2rust_key_of_map_std_basic_string_char___int___std_less_std_basic_string_char____std_allocator_std_pair_const_std_basic_string_char___int____true_::end_21 ( LvalueRef::bind(this ) , ) ) )) ;
+__v } ; let _node: *mut std___cpp2rust_tree_node_std_pair_const_std_basic_string_char___int__  = std___cpp2rust_tree_std_basic_string_char___std_pair_const_std_basic_string_char___int___std___cpp2rust_key_of_map_std_basic_string_char___int___std_less_std_basic_string_char____std_allocator_std_pair_const_std_basic_string_char___int____true_::__new_75_struct_std_pair_const_class_std_basic_string_char___int_ ( LvalueRef::bind(( this ) .cast_const() ) , RvalueRef ::bind ( & mut ( * ((std___cpp2rust_tree_iterator_std_pair_const_std_basic_string_char___int___false_ :: operator_deref ( LvalueRef::bind(&raw const position ) , ) ).as_ptr() as *mut (Vec<libc::c_char>, i32) ) ) ) , ) ; std___cpp2rust_tree_std_basic_string_char___std_pair_const_std_basic_string_char___int___std___cpp2rust_key_of_map_std_basic_string_char___int___std_less_std_basic_string_char____std_allocator_std_pair_const_std_basic_string_char___int____true_::__insert_hint ( LvalueRef::bind(__object) , _hint , _node , ) }   } ;
 } std___cpp2rust_tree_iterator_std_pair_const_std_basic_string_char___int___false_ :: operator_inc_6 ( LvalueRef::bind(&raw mut position ) , ) ;
 } } std___cpp2rust_tree_std_basic_string_char___std_pair_const_std_basic_string_char___int___std___cpp2rust_key_of_map_std_basic_string_char___int___std_less_std_basic_string_char____std_allocator_std_pair_const_std_basic_string_char___int____true_::clear ( LvalueRef::bind(&raw mut ( * other ) ) , ) ;
 } unsafe fn __key ( mut link : *const std___cpp2rust_tree_link , ) -> LvalueRef<Const<Vec<libc::c_char> >> { return LvalueRef ::bind (  (std___cpp2rust_key_of_map_std_basic_string_char___int_::key ( LvalueRef ::bind ( & ( * (derived_ptr!(link , std___cpp2rust_tree_node_std_pair_const_std_basic_string_char___int__, __base) as *const std___cpp2rust_tree_node_std_pair_const_std_basic_string_char___int__ ) ) . value ) , ) ).as_ptr() as *const Vec<libc::c_char>   ) ;
@@ -2719,7 +2730,7 @@ return ;
 if ( parent ).is_null() { __return .write ( ( std___cpp2rust_tree_std_basic_string_char___std_pair_const_std_basic_string_char___int___std___cpp2rust_key_of_map_std_basic_string_char___int___std_less_std_basic_string_char____std_allocator_std_pair_const_std_basic_string_char___int____true_::lower_bound_58 ( LvalueRef::bind(&raw mut ( * this ) . __base ) , LvalueRef ::bind ( key ) , )  ,  false  ) ) ;
 return ;
 ;
-} __return .write ( { temporary!(__tmp_15: std___cpp2rust_mapped = ZeroInitialization::zero_init());(   { let _node: *mut std___cpp2rust_tree_node_std_pair_const_std_basic_string_char___int__  =   { temporary!(__tmp_15 = <std___cpp2rust_mapped >::default() ); std___cpp2rust_tree_std_basic_string_char___std_pair_const_std_basic_string_char___int___std___cpp2rust_key_of_map_std_basic_string_char___int___std_less_std_basic_string_char____std_allocator_std_pair_const_std_basic_string_char___int____true_::__new_75_struct_std___cpp2rust_mapped_class_std_basic_string_char_ ( LvalueRef::bind(&raw const ( * this ) . __base ) , RvalueRef ::bind ( & mut __tmp_15 ) , RvalueRef ::bind ( key ) , ) }   ; std___cpp2rust_tree_std_basic_string_char___std_pair_const_std_basic_string_char___int___std___cpp2rust_key_of_map_std_basic_string_char___int___std_less_std_basic_string_char____std_allocator_std_pair_const_std_basic_string_char___int____true_::__attach ( LvalueRef::bind(&raw mut ( * this ) . __base ) , parent , _node , ) }    ,  true  ) } ) ;
+} __return .write ( { temporary!(__tmp_15: std___cpp2rust_mapped = ZeroInitialization::zero_init());(   { let __object = &raw mut ( * this ) . __base ; let _node: *mut std___cpp2rust_tree_node_std_pair_const_std_basic_string_char___int__  =   { temporary!(__tmp_15 = <std___cpp2rust_mapped >::default() ); std___cpp2rust_tree_std_basic_string_char___std_pair_const_std_basic_string_char___int___std___cpp2rust_key_of_map_std_basic_string_char___int___std_less_std_basic_string_char____std_allocator_std_pair_const_std_basic_string_char___int____true_::__new_75_struct_std___cpp2rust_mapped_class_std_basic_string_char_ ( LvalueRef::bind(&raw const ( * this ) . __base ) , RvalueRef ::bind ( & mut __tmp_15 ) , RvalueRef ::bind ( key ) , ) }   ; std___cpp2rust_tree_std_basic_string_char___std_pair_const_std_basic_string_char___int___std___cpp2rust_key_of_map_std_basic_string_char___int___std_less_std_basic_string_char____std_allocator_std_pair_const_std_basic_string_char___int____true_::__attach ( LvalueRef::bind(__object) , parent , _node , ) }    ,  true  ) } ) ;
 return ;
 ;
 } }
@@ -3130,9 +3141,6 @@ impl std___control_block {
             if __type == ::std::any::TypeId::of::<()>() {
                 return __p.cast();
             }
-            if __type == ::std::any::TypeId::of::<std___control_block>() {
-                return __p.cast();
-            }
             ::core::ptr::null_mut()
         },
         __delete: |_| pure_virtual_call(),
@@ -3277,9 +3285,6 @@ impl std___pointer_block_std___cpp2rust_regex_automaton_std_regex_traits_char___
             {
                 return __p.cast();
             }
-            if __type == ::std::any::TypeId::of::<std___control_block>() {
-                return (base_ptr!(__p, __base) as *mut std___control_block).cast();
-            }
             ::core::ptr::null_mut()
         },
         __delete: |__this| unsafe {
@@ -3423,9 +3428,6 @@ impl std___pointer_block_std___cpp2rust_regex_automaton_std_regex_traits_wchar_t
                 >()
             {
                 return __p.cast();
-            }
-            if __type == ::std::any::TypeId::of::<std___control_block>() {
-                return (base_ptr!(__p, __base) as *mut std___control_block).cast();
             }
             ::core::ptr::null_mut()
         },
@@ -3918,9 +3920,6 @@ impl std_regex_error {
             }
             if __type == ::std::any::TypeId::of::<std_runtime_error>() {
                 return (base_ptr!(__p, __base) as *mut std_runtime_error).cast();
-            }
-            if __type == ::std::any::TypeId::of::<std_exception>() {
-                return (base_ptr!(__p, __base.__base) as *mut std_exception).cast();
             }
             ::core::ptr::null_mut()
         },
@@ -4474,17 +4473,25 @@ impl std_regex_traits_wchar_t_ {
         mut last: *const i32,
     ) {
         let this = this.as_ptr() as *const std_regex_traits_wchar_t_;
-        object!(key, std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::constructor_1());
+        let key: *mut std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__ =
+            __return
+                as *mut std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__;
+        std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::constructor_1(
+            __return,
+        );
+        let _returned_key = ::libcc2rs::ReturnGuard::new({
+            let __object = __return;
+            move || {
+                Destructible::destroy(ReferenceBinding::bind_lvalue(__object.add(0)));
+            }
+        });
         'loop_: while (first) != (last) {
             'for_body: {
-                std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::push_back ( LvalueRef::bind(&raw mut key ) , std___cpp2rust_regex_ctype::to_lower_5 (   * first   , ) , ) ;
+                std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::push_back ( LvalueRef::bind(&raw mut ( * key ) ) , std___cpp2rust_regex_ctype::to_lower_5 (   * first   , ) , ) ;
             }
             first.prefix_inc();
         }
-        std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::constructor_4(
-            __return,
-            RvalueRef::bind(&mut key),
-        );
+        _returned_key.release();
         return;
     }
     pub unsafe fn lookup_collatename_7_const_wchar_t_ptr(
@@ -4903,10 +4910,11 @@ impl std___cpp2rust_regex_matcher_std_regex_traits_char__ {
         let name = name.as_ptr() as *const Vec<libc::c_char>;
         let traits = traits.as_ptr() as *const std_regex_traits_char_;
         let mask: u32 = {
+            let __object = &raw const (*traits);
             let _first: *const libc::c_char = (*name).as_ptr();
             let _last: *const libc::c_char = (*name).as_ptr().offset(((*name).len() - 1) as isize);
             std_regex_traits_char_::lookup_classname_8_const_char_ptr(
-                LvalueRef::bind(&raw const (*traits)),
+                LvalueRef::bind(__object),
                 _first,
                 _last,
                 (({
@@ -5325,10 +5333,11 @@ impl std___cpp2rust_regex_matcher_std_regex_traits_wchar_t__ {
             temporary!(__tmp_59: std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__ = ZeroInitialization::zero_init());
             {
                 temporary!(__tmp_59, {
+                    let __object = &raw const (*traits);
                     let _first: *const i32  = std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::data_113 ( LvalueRef::bind(&raw const ( * name ) ) , ) ;
                     let _last: *const i32  = std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::data_113 ( LvalueRef::bind(&raw const ( * name ) ) , ) . offset ( ( std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::size ( LvalueRef::bind(&raw const ( * name ) ) , ) ) as isize ) ;
                     std_regex_traits_wchar_t_::lookup_collatename_7_const_wchar_t_ptr(
-                        LvalueRef::bind(&raw const (*traits)),
+                        LvalueRef::bind(__object),
                         &raw mut __tmp_59,
                         _first,
                         _last,
@@ -5380,10 +5389,11 @@ impl std___cpp2rust_regex_matcher_std_regex_traits_wchar_t__ {
             symbol,
             std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__,
             |symbol| ({
+                let __object = &raw const (*traits);
                 let _first: *const i32  = std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::data_113 ( LvalueRef::bind(&raw const ( * name ) ) , ) ;
                 let _last: *const i32  = std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::data_113 ( LvalueRef::bind(&raw const ( * name ) ) , ) . offset ( ( std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::size ( LvalueRef::bind(&raw const ( * name ) ) , ) ) as isize ) ;
                 std_regex_traits_wchar_t_::lookup_collatename_7_const_wchar_t_ptr(
-                    LvalueRef::bind(&raw const (*traits)),
+                    LvalueRef::bind(__object),
                     symbol,
                     _first,
                     _last,
@@ -5418,7 +5428,7 @@ impl std___cpp2rust_regex_matcher_std_regex_traits_wchar_t__ {
         }
         {
             temporary!(__tmp_60: std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__ = ZeroInitialization::zero_init());
-            CxxVector::push_back((& mut ( * this ) . equivalences ).bind_lvalue(), (temporary!(__tmp_60,   { let _first: *const i32  = std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::data_113 ( LvalueRef::bind(&raw const symbol ) , ) ; let _last: *const i32  = std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::data_113 ( LvalueRef::bind(&raw const symbol ) , ) . offset ( ( std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::size ( LvalueRef::bind(&raw const symbol ) , ) ) as isize ) ; std_regex_traits_wchar_t_::transform_primary_6_const_wchar_t_ptr ( LvalueRef::bind(&raw const ( * traits ) ) , &raw mut __tmp_60 , _first , _last , ) }   )).bind_rvalue())
+            CxxVector::push_back((& mut ( * this ) . equivalences ).bind_lvalue(), (temporary!(__tmp_60,   { let __object = &raw const ( * traits ) ; let _first: *const i32  = std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::data_113 ( LvalueRef::bind(&raw const symbol ) , ) ; let _last: *const i32  = std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::data_113 ( LvalueRef::bind(&raw const symbol ) , ) . offset ( ( std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::size ( LvalueRef::bind(&raw const symbol ) , ) ) as isize ) ; std_regex_traits_wchar_t_::transform_primary_6_const_wchar_t_ptr ( LvalueRef::bind(__object) , &raw mut __tmp_60 , _first , _last , ) }   )).bind_rvalue())
         };
     }
     pub unsafe fn add_class(
@@ -5434,10 +5444,11 @@ impl std___cpp2rust_regex_matcher_std_regex_traits_wchar_t__ {
             as *const std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__;
         let traits = traits.as_ptr() as *const std_regex_traits_wchar_t_;
         let mask: u32 = {
+            let __object = &raw const (*traits);
             let _first: *const i32  = std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::data_113 ( LvalueRef::bind(&raw const ( * name ) ) , ) ;
             let _last: *const i32  = std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::data_113 ( LvalueRef::bind(&raw const ( * name ) ) , ) . offset ( ( std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::size ( LvalueRef::bind(&raw const ( * name ) ) , ) ) as isize ) ;
             std_regex_traits_wchar_t_::lookup_classname_8_const_wchar_t_ptr(
-                LvalueRef::bind(&raw const (*traits)),
+                LvalueRef::bind(__object),
                 _first,
                 _last,
                 (({
@@ -5561,10 +5572,11 @@ impl std___cpp2rust_regex_matcher_std_regex_traits_wchar_t__ {
                 key,
                 std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__,
                 |key| ({
+                    let __object = &raw const (*traits);
                     let _first: *const i32  = std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::begin_25 ( LvalueRef::bind(&raw const text ) , ) ;
                     let _last: *const i32  = std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::end_27 ( LvalueRef::bind(&raw const text ) , ) ;
                     std_regex_traits_wchar_t_::transform_5_const_wchar_t_ptr(
-                        LvalueRef::bind(&raw const (*traits)),
+                        LvalueRef::bind(__object),
                         key,
                         _first,
                         _last,
@@ -5576,10 +5588,11 @@ impl std___cpp2rust_regex_matcher_std_regex_traits_wchar_t__ {
                 temporary!(__tmp_65: std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__ = ZeroInitialization::zero_init());
                 ({
                     temporary!(__tmp_64, {
+                        let __object = &raw const (*traits);
                         let _first: *const i32  = std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::begin_25 ( LvalueRef::bind(&raw const from ) , ) ;
                         let _last: *const i32  = std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::end_27 ( LvalueRef::bind(&raw const from ) , ) ;
                         std_regex_traits_wchar_t_::transform_5_const_wchar_t_ptr(
-                            LvalueRef::bind(&raw const (*traits)),
+                            LvalueRef::bind(__object),
                             &raw mut __tmp_64,
                             _first,
                             _last,
@@ -5589,10 +5602,11 @@ impl std___cpp2rust_regex_matcher_std_regex_traits_wchar_t__ {
                 }) && ({
                     let _a: *const std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__  = & key ;
                     temporary!(__tmp_65, {
+                        let __object = &raw const (*traits);
                         let _first: *const i32  = std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::begin_25 ( LvalueRef::bind(&raw const to ) , ) ;
                         let _last: *const i32  = std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::end_27 ( LvalueRef::bind(&raw const to ) , ) ;
                         std_regex_traits_wchar_t_::transform_5_const_wchar_t_ptr(
-                            LvalueRef::bind(&raw const (*traits)),
+                            LvalueRef::bind(__object),
                             &raw mut __tmp_65,
                             _first,
                             _last,
@@ -5663,10 +5677,11 @@ impl std___cpp2rust_regex_matcher_std_regex_traits_wchar_t__ {
                 key,
                 std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__,
                 |key| ({
+                    let __object = &raw const (*traits);
                     let _first: *const i32  = std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::begin_25 ( LvalueRef::bind(&raw const text ) , ) ;
                     let _last: *const i32  = std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::end_27 ( LvalueRef::bind(&raw const text ) , ) ;
                     std_regex_traits_wchar_t_::transform_primary_6_const_wchar_t_ptr(
-                        LvalueRef::bind(&raw const (*traits)),
+                        LvalueRef::bind(__object),
                         key,
                         _first,
                         _last,
@@ -5904,9 +5919,10 @@ impl std___cpp2rust_regex_automaton_std_regex_traits_char__ {
             'loop_: while (i) < (((*this).states).size()) {
                 'for_body: {
                     (*((*this).states).element(i)).next = {
+                        let __object = (this).cast_const();
                         let _id: i64 = (*((*this).states).element(i)).next;
                         std___cpp2rust_regex_automaton_std_regex_traits_char__::skip_dummies(
-                            LvalueRef::bind((this).cast_const()),
+                            LvalueRef::bind(__object),
                             _id,
                         )
                     };
@@ -5914,9 +5930,10 @@ impl std___cpp2rust_regex_automaton_std_regex_traits_char__ {
                         &raw const (*((*this).states).element(i)),
                     )) {
                         (*((*this).states).element(i)).alt = {
+                            let __object = (this).cast_const();
                             let _id: i64 = (*((*this).states).element(i)).alt;
                             std___cpp2rust_regex_automaton_std_regex_traits_char__::skip_dummies(
-                                LvalueRef::bind((this).cast_const()),
+                                LvalueRef::bind(__object),
                                 _id,
                             )
                         };
@@ -6035,9 +6052,10 @@ impl std___cpp2rust_regex_automaton_std_regex_traits_wchar_t__ {
             'loop_: while (i) < (((*this).states).size()) {
                 'for_body: {
                     (*((*this).states).element(i)).next = {
+                        let __object = (this).cast_const();
                         let _id: i64 = (*((*this).states).element(i)).next;
                         std___cpp2rust_regex_automaton_std_regex_traits_wchar_t__::skip_dummies(
-                            LvalueRef::bind((this).cast_const()),
+                            LvalueRef::bind(__object),
                             _id,
                         )
                     };
@@ -6045,9 +6063,10 @@ impl std___cpp2rust_regex_automaton_std_regex_traits_wchar_t__ {
                         &raw const (*((*this).states).element(i)),
                     )) {
                         (*((*this).states).element(i)).alt = {
+                            let __object = (this).cast_const();
                             let _id: i64 = (*((*this).states).element(i)).alt;
                             std___cpp2rust_regex_automaton_std_regex_traits_wchar_t__::skip_dummies(
-                                LvalueRef::bind((this).cast_const()),
+                                LvalueRef::bind(__object),
                                 _id,
                             )
                         };
@@ -7163,7 +7182,7 @@ impl std___cpp2rust_regex_scanner_wchar_t_ {
     }
     unsafe fn scan_normal(this: LvalueRef<Self>) {
         let this = this.as_ptr() as *mut std___cpp2rust_regex_scanner_wchar_t_;
-        let mut c : i32 =   * ((  { let _pos: usize  = ( * this ) . position_ .postfix_inc() ; std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__ :: operator_index_48 ( LvalueRef::bind(&raw mut ( * this ) . text_ ) , _pos , ) }   ).as_ptr() as *mut i32 )   ;
+        let mut c : i32 =   * ((  { let __object = &raw mut ( * this ) . text_ ; let _pos: usize  = ( * this ) . position_ .postfix_inc() ; std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__ :: operator_index_48 ( LvalueRef::bind(__object) , _pos , ) }   ).as_ptr() as *mut i32 )   ;
         let narrow: libc::c_char = std___cpp2rust_regex_ctype::narrow_8(c, ' ' as libc::c_char);
         if ((narrow as i32) != (('\0' as libc::c_char) as i32))
             && ((((*this).special_).find_chars(&[narrow], 0_usize)) == (usize::MAX))
@@ -7215,7 +7234,7 @@ impl std___cpp2rust_regex_scanner_wchar_t_ {
                 std___cpp2rust_regex_scanner_wchar_t_::eat_escape(LvalueRef::bind(this));
                 return;
             }
-            c =   * ((  { let _pos: usize  = ( * this ) . position_ .postfix_inc() ; std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__ :: operator_index_48 ( LvalueRef::bind(&raw mut ( * this ) . text_ ) , _pos , ) }   ).as_ptr() as *mut i32 )   ;
+            c =   * ((  { let __object = &raw mut ( * this ) . text_ ; let _pos: usize  = ( * this ) . position_ .postfix_inc() ; std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__ :: operator_index_48 ( LvalueRef::bind(__object) , _pos , ) }   ).as_ptr() as *mut i32 )   ;
         }
         if (c) == (('(' as libc::c_char) as i32) {
             std___cpp2rust_regex_scanner_wchar_t_::scan_parenthesis(LvalueRef::bind(this));
@@ -7374,7 +7393,7 @@ impl std___cpp2rust_regex_scanner_wchar_t_ {
     }
     unsafe fn scan_in_bracket(this: LvalueRef<Self>) {
         let this = this.as_ptr() as *mut std___cpp2rust_regex_scanner_wchar_t_;
-        let c : i32 =   * ((  { let _pos: usize  = ( * this ) . position_ .postfix_inc() ; std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__ :: operator_index_48 ( LvalueRef::bind(&raw mut ( * this ) . text_ ) , _pos , ) }   ).as_ptr() as *mut i32 )   ;
+        let c : i32 =   * ((  { let __object = &raw mut ( * this ) . text_ ; let _pos: usize  = ( * this ) . position_ .postfix_inc() ; std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__ :: operator_index_48 ( LvalueRef::bind(__object) , _pos , ) }   ).as_ptr() as *mut i32 )   ;
         if (c) == (('-' as libc::c_char) as i32) {
             (*this).token = std___cpp2rust_regex_token_bracket_dash;
         } else if (c) == (('[' as libc::c_char) as i32) {
@@ -7453,7 +7472,7 @@ impl std___cpp2rust_regex_scanner_wchar_t_ {
     }
     unsafe fn scan_in_brace(this: LvalueRef<Self>) {
         let this = this.as_ptr() as *mut std___cpp2rust_regex_scanner_wchar_t_;
-        let c : i32 =   * ((  { let _pos: usize  = ( * this ) . position_ .postfix_inc() ; std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__ :: operator_index_48 ( LvalueRef::bind(&raw mut ( * this ) . text_ ) , _pos , ) }   ).as_ptr() as *mut i32 )   ;
+        let c : i32 =   * ((  { let __object = &raw mut ( * this ) . text_ ; let _pos: usize  = ( * this ) . position_ .postfix_inc() ; std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__ :: operator_index_48 ( LvalueRef::bind(__object) , _pos , ) }   ).as_ptr() as *mut i32 )   ;
         if std___cpp2rust_regex_ctype::is_2(c, 8 as u32) {
             std___cpp2rust_regex_scanner_wchar_t_::eat_digits(LvalueRef::bind(this), c);
             (*this).token = std___cpp2rust_regex_token_dup_count;
@@ -7525,8 +7544,9 @@ impl std___cpp2rust_regex_scanner_wchar_t_ {
             (this).cast_const(),
         )) {
             {
-                let _c: i32  =   * ((  { let _pos: usize  = ( * this ) . position_ .postfix_inc() ; std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__ :: operator_index_48 ( LvalueRef::bind(&raw mut ( * this ) . text_ ) , _pos , ) }   ).as_ptr() as *mut i32 )   ;
-                std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::push_back ( LvalueRef::bind(&raw mut ( * this ) . value ) , _c , )
+                let __object = &raw mut (*this).value;
+                let _c: i32  =   * ((  { let __object = &raw mut ( * this ) . text_ ; let _pos: usize  = ( * this ) . position_ .postfix_inc() ; std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__ :: operator_index_48 ( LvalueRef::bind(__object) , _pos , ) }   ).as_ptr() as *mut i32 )   ;
+                std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::push_back ( LvalueRef::bind(__object) , _c , )
             };
         }
     }
@@ -7579,7 +7599,7 @@ impl std___cpp2rust_regex_scanner_wchar_t_ {
     }
     unsafe fn eat_escape_ecma(this: LvalueRef<Self>) {
         let this = this.as_ptr() as *mut std___cpp2rust_regex_scanner_wchar_t_;
-        let c : i32 =   * ((  { let _pos: usize  = ( * this ) . position_ .postfix_inc() ; std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__ :: operator_index_48 ( LvalueRef::bind(&raw mut ( * this ) . text_ ) , _pos , ) }   ).as_ptr() as *mut i32 )   ;
+        let c : i32 =   * ((  { let __object = &raw mut ( * this ) . text_ ; let _pos: usize  = ( * this ) . position_ .postfix_inc() ; std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__ :: operator_index_48 ( LvalueRef::bind(__object) , _pos , ) }   ).as_ptr() as *mut i32 )   ;
         let mut escaped: libc::c_char = '\0' as libc::c_char;
         if ((c) == (('0' as libc::c_char) as i32))
             || ((((c) != (('b' as libc::c_char) as i32))
@@ -7644,9 +7664,10 @@ impl std___cpp2rust_regex_scanner_wchar_t_ {
                 );
             }
             ({
-                let _c: i32  =   * ((  { let _pos: usize  = ( * this ) . position_ .postfix_inc() ; std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__ :: operator_index_48 ( LvalueRef::bind(&raw mut ( * this ) . text_ ) , _pos , ) }   ).as_ptr() as *mut i32 )   ;
+                let __object = this;
+                let _c: i32  =   * ((  { let __object = &raw mut ( * this ) . text_ ; let _pos: usize  = ( * this ) . position_ .postfix_inc() ; std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__ :: operator_index_48 ( LvalueRef::bind(__object) , _pos , ) }   ).as_ptr() as *mut i32 )   ;
                 std___cpp2rust_regex_scanner_wchar_t_::set(
-                    LvalueRef::bind(this),
+                    LvalueRef::bind(__object),
                     std___cpp2rust_regex_token_ord_char,
                     _c,
                 )
@@ -7685,8 +7706,9 @@ impl std___cpp2rust_regex_scanner_wchar_t_ {
 __p } , "regex_error", [("St11regex_error", |__p| Box::new(__p)), ("St13runtime_error", |__p| Box::new( base_ptr!(__p, __base) as *mut std_runtime_error  )), ("St9exception", |__p| Box::new( base_ptr!(__p, __base.__base) as *mut std_exception  )), ]) ;
 }
                     ({
-                        let _c: i32  =   * ((  { let _pos: usize  = ( * this ) . position_ .postfix_inc() ; std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__ :: operator_index_48 ( LvalueRef::bind(&raw mut ( * this ) . text_ ) , _pos , ) }   ).as_ptr() as *mut i32 )   ;
-                        std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::push_back ( LvalueRef::bind(&raw mut ( * this ) . value ) , _c , )
+                        let __object = &raw mut (*this).value;
+                        let _c: i32  =   * ((  { let __object = &raw mut ( * this ) . text_ ; let _pos: usize  = ( * this ) . position_ .postfix_inc() ; std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__ :: operator_index_48 ( LvalueRef::bind(__object) , _pos , ) }   ).as_ptr() as *mut i32 )   ;
+                        std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::push_back ( LvalueRef::bind(__object) , _c , )
                     });
                 }
                 i.prefix_inc();
@@ -7733,7 +7755,7 @@ __p } , "regex_error", [("St11regex_error", |__p| Box::new(__p)), ("St13runtime_
     }
     unsafe fn eat_escape_awk(this: LvalueRef<Self>) {
         let this = this.as_ptr() as *mut std___cpp2rust_regex_scanner_wchar_t_;
-        let c : i32 =   * ((  { let _pos: usize  = ( * this ) . position_ .postfix_inc() ; std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__ :: operator_index_48 ( LvalueRef::bind(&raw mut ( * this ) . text_ ) , _pos , ) }   ).as_ptr() as *mut i32 )   ;
+        let c : i32 =   * ((  { let __object = &raw mut ( * this ) . text_ ; let _pos: usize  = ( * this ) . position_ .postfix_inc() ; std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__ :: operator_index_48 ( LvalueRef::bind(__object) , _pos , ) }   ).as_ptr() as *mut i32 )   ;
         let mut escaped: libc::c_char = '\0' as libc::c_char;
         if ((c) == (('\"' as libc::c_char) as i32))
             || ((c) == (('/' as libc::c_char) as i32))
@@ -7768,7 +7790,7 @@ __p } , "regex_error", [("St11regex_error", |__p| Box::new(__p)), ("St13runtime_
             );
             {
                 let mut i: i32 = 0;
-                'loop_: while (   ( i ) < ( 2 )   ) && ( ! ( std___cpp2rust_regex_scanner_wchar_t_::at_end ( LvalueRef::bind(( this ) .cast_const() ) , ) ) ) && (   (   * ((  { let _pos: usize  = ( * this ) . position_ ; std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__ :: operator_index_48 ( LvalueRef::bind(&raw mut ( * this ) . text_ ) , _pos , ) }   ).as_ptr() as *mut i32 )   ) >= (   ( '0' as libc::c_char ) as i32   )   ) && (   (   * ((  { let _pos: usize  = ( * this ) . position_ ; std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__ :: operator_index_48 ( LvalueRef::bind(&raw mut ( * this ) . text_ ) , _pos , ) }   ).as_ptr() as *mut i32 )   ) <= (   ( '7' as libc::c_char ) as i32   )   ) { 'for_body: {   { let _c: i32  =   * ((  { let _pos: usize  = ( * this ) . position_ .postfix_inc() ; std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__ :: operator_index_48 ( LvalueRef::bind(&raw mut ( * this ) . text_ ) , _pos , ) }   ).as_ptr() as *mut i32 )   ; std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::push_back ( LvalueRef::bind(&raw mut ( * this ) . value ) , _c , ) }   ;
+                'loop_: while (   ( i ) < ( 2 )   ) && ( ! ( std___cpp2rust_regex_scanner_wchar_t_::at_end ( LvalueRef::bind(( this ) .cast_const() ) , ) ) ) && (   (   * ((  { let _pos: usize  = ( * this ) . position_ ; std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__ :: operator_index_48 ( LvalueRef::bind(&raw mut ( * this ) . text_ ) , _pos , ) }   ).as_ptr() as *mut i32 )   ) >= (   ( '0' as libc::c_char ) as i32   )   ) && (   (   * ((  { let _pos: usize  = ( * this ) . position_ ; std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__ :: operator_index_48 ( LvalueRef::bind(&raw mut ( * this ) . text_ ) , _pos , ) }   ).as_ptr() as *mut i32 )   ) <= (   ( '7' as libc::c_char ) as i32   )   ) { 'for_body: {   { let __object = &raw mut ( * this ) . value ; let _c: i32  =   * ((  { let __object = &raw mut ( * this ) . text_ ; let _pos: usize  = ( * this ) . position_ .postfix_inc() ; std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__ :: operator_index_48 ( LvalueRef::bind(__object) , _pos , ) }   ).as_ptr() as *mut i32 )   ; std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::push_back ( LvalueRef::bind(__object) , _c , ) }   ;
 } i .prefix_inc() ;
 }
             }
@@ -7796,11 +7818,11 @@ __p } , "regex_error", [("St11regex_error", |__p| Box::new(__p)), ("St13runtime_
     }
     unsafe fn eat_class(this: LvalueRef<Self>) {
         let this = this.as_ptr() as *mut std___cpp2rust_regex_scanner_wchar_t_;
-        let c : i32 =   * ((  { let _pos: usize  = ( * this ) . position_ .postfix_inc() ; std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__ :: operator_index_48 ( LvalueRef::bind(&raw mut ( * this ) . text_ ) , _pos , ) }   ).as_ptr() as *mut i32 )   ;
+        let c : i32 =   * ((  { let __object = &raw mut ( * this ) . text_ ; let _pos: usize  = ( * this ) . position_ .postfix_inc() ; std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__ :: operator_index_48 ( LvalueRef::bind(__object) , _pos , ) }   ).as_ptr() as *mut i32 )   ;
         std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::clear(
             LvalueRef::bind(&raw mut (*this).value),
         );
-        'loop_: while ( ! ( std___cpp2rust_regex_scanner_wchar_t_::at_end ( LvalueRef::bind(( this ) .cast_const() ) , ) ) ) && (   (   * ((  { let _pos: usize  = ( * this ) . position_ ; std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__ :: operator_index_48 ( LvalueRef::bind(&raw mut ( * this ) . text_ ) , _pos , ) }   ).as_ptr() as *mut i32 )   ) != ( c )   ) {   { let _c: i32  =   * ((  { let _pos: usize  = ( * this ) . position_ .postfix_inc() ; std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__ :: operator_index_48 ( LvalueRef::bind(&raw mut ( * this ) . text_ ) , _pos , ) }   ).as_ptr() as *mut i32 )   ; std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::push_back ( LvalueRef::bind(&raw mut ( * this ) . value ) , _c , ) }   ;
+        'loop_: while ( ! ( std___cpp2rust_regex_scanner_wchar_t_::at_end ( LvalueRef::bind(( this ) .cast_const() ) , ) ) ) && (   (   * ((  { let _pos: usize  = ( * this ) . position_ ; std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__ :: operator_index_48 ( LvalueRef::bind(&raw mut ( * this ) . text_ ) , _pos , ) }   ).as_ptr() as *mut i32 )   ) != ( c )   ) {   { let __object = &raw mut ( * this ) . value ; let _c: i32  =   * ((  { let __object = &raw mut ( * this ) . text_ ; let _pos: usize  = ( * this ) . position_ .postfix_inc() ; std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__ :: operator_index_48 ( LvalueRef::bind(__object) , _pos , ) }   ).as_ptr() as *mut i32 )   ; std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::push_back ( LvalueRef::bind(__object) , _c , ) }   ;
 }
         if (   ( ( std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::size ( LvalueRef::bind(&raw const ( * this ) . text_ ) , ) ) . wrapping_sub ( ( * this ) . position_ ) ) < ( 2_usize )   ) || (   (   * ((  { let _pos: usize  = ( ( * this ) . position_ ) . wrapping_add ( 1_usize ) ; std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__ :: operator_index_48 ( LvalueRef::bind(&raw mut ( * this ) . text_ ) , _pos , ) }   ).as_ptr() as *mut i32 )   ) != (   ( ']' as libc::c_char ) as i32   )   ) { ::libcc2rs::throw_unsafe({ let __p: *mut std_regex_error  = Box::leak(Box::new(<std_regex_error >::zero_init())); std_regex_error::constructor_1(__p, if   ( c ) == (   ( ':' as libc::c_char ) as i32   )   {  *std::cell::LazyCell::force_mut(&mut *&raw mut error_ctype_71)  } else {  *std::cell::LazyCell::force_mut(&mut *&raw mut error_collate_70)  } ) ;
 __p } , "regex_error", [("St11regex_error", |__p| Box::new(__p)), ("St13runtime_error", |__p| Box::new( base_ptr!(__p, __base) as *mut std_runtime_error  )), ("St9exception", |__p| Box::new( base_ptr!(__p, __base.__base) as *mut std_exception  )), ]) ;
@@ -7962,19 +7984,21 @@ impl std___cpp2rust_regex_compiler_std_regex_traits_char__ {
         {
             temporary!(__tmp_74: std___cpp2rust_regex_compiler_std_regex_traits_char___sequence = ZeroInitialization::zero_init());
             {
+                let __object = this;
                 temporary!(
                     __tmp_74 = std___cpp2rust_regex_compiler_std_regex_traits_char__::pop(
                         LvalueRef::bind(this),
                     )
                 );
                 std___cpp2rust_regex_compiler_std_regex_traits_char__::append_8(
-                    LvalueRef::bind(this),
+                    LvalueRef::bind(__object),
                     LvalueRef::bind(&mut all),
                     LvalueRef::bind(&mut __tmp_74),
                 )
             }
         };
         {
+            let __object = this;
             let _id: i64 = {
                 let __object = &raw mut ( * std_shared_ptr_std___cpp2rust_regex_automaton_std_regex_traits_char___ :: operator_arrow ( LvalueRef::bind(&raw const ( * this ) . automaton ) , ) ) ;
                 let _index: usize =
@@ -7991,15 +8015,16 @@ impl std___cpp2rust_regex_compiler_std_regex_traits_char__ {
                 )
             };
             std___cpp2rust_regex_compiler_std_regex_traits_char__::append_7(
-                LvalueRef::bind(this),
+                LvalueRef::bind(__object),
                 LvalueRef::bind(&mut all),
                 _id,
             )
         };
         {
+            let __object = this;
             let _id: i64  = std___cpp2rust_regex_automaton_std_regex_traits_char__::insert ( LvalueRef::bind(&raw mut ( * std_shared_ptr_std___cpp2rust_regex_automaton_std_regex_traits_char___ :: operator_arrow ( LvalueRef::bind(&raw const ( * this ) . automaton ) , ) ) ) , std___cpp2rust_regex_opcode_accept ,   - 1_i32 as i64   ,   - 1_i32 as i64   , 0_usize , false , ) ;
             std___cpp2rust_regex_compiler_std_regex_traits_char__::append_7(
-                LvalueRef::bind(this),
+                LvalueRef::bind(__object),
                 LvalueRef::bind(&mut all),
                 _id,
             )
@@ -8286,6 +8311,7 @@ impl std___cpp2rust_regex_compiler_std_regex_traits_char__ {
                 end,
             );
             {
+                let __object = this;
                 let _s: std___cpp2rust_regex_compiler_std_regex_traits_char___sequence = {
                     let mut __v: std___cpp2rust_regex_compiler_std_regex_traits_char___sequence =
                         ZeroInitialization::zero_init();
@@ -8309,7 +8335,7 @@ impl std___cpp2rust_regex_compiler_std_regex_traits_char__ {
                     __v
                 };
                 std___cpp2rust_regex_compiler_std_regex_traits_char__::push(
-                    LvalueRef::bind(this),
+                    LvalueRef::bind(__object),
                     _s,
                 )
             };
@@ -8324,13 +8350,14 @@ impl std___cpp2rust_regex_compiler_std_regex_traits_char__ {
             {
                 temporary!(__tmp_79: std___cpp2rust_regex_compiler_std_regex_traits_char___sequence = ZeroInitialization::zero_init());
                 {
+                    let __object = this;
                     temporary!(
                         __tmp_79 = std___cpp2rust_regex_compiler_std_regex_traits_char__::pop(
                             LvalueRef::bind(this),
                         )
                     );
                     std___cpp2rust_regex_compiler_std_regex_traits_char__::append_8(
-                        LvalueRef::bind(this),
+                        LvalueRef::bind(__object),
                         LvalueRef::bind(&mut all),
                         LvalueRef::bind(&mut __tmp_79),
                     )
@@ -8338,9 +8365,10 @@ impl std___cpp2rust_regex_compiler_std_regex_traits_char__ {
             };
         }
         ({
+            let __object = this;
             let _id: i64  = std___cpp2rust_regex_automaton_std_regex_traits_char__::insert ( LvalueRef::bind(&raw mut ( * std_shared_ptr_std___cpp2rust_regex_automaton_std_regex_traits_char___ :: operator_arrow ( LvalueRef::bind(&raw const ( * this ) . automaton ) , ) ) ) , std___cpp2rust_regex_opcode_dummy ,   - 1_i32 as i64   ,   - 1_i32 as i64   , 0_usize , false , ) ;
             std___cpp2rust_regex_compiler_std_regex_traits_char__::append_7(
-                LvalueRef::bind(this),
+                LvalueRef::bind(__object),
                 LvalueRef::bind(&mut all),
                 _id,
             )
@@ -8367,6 +8395,7 @@ impl std___cpp2rust_regex_compiler_std_regex_traits_char__ {
             std___cpp2rust_regex_token_line_begin,
         ) {
             {
+                let __object = this;
                 let _s: std___cpp2rust_regex_compiler_std_regex_traits_char___sequence = {
                     let mut __v: std___cpp2rust_regex_compiler_std_regex_traits_char___sequence =
                         ZeroInitialization::zero_init();
@@ -8374,7 +8403,7 @@ impl std___cpp2rust_regex_compiler_std_regex_traits_char__ {
                     __v
                 };
                 std___cpp2rust_regex_compiler_std_regex_traits_char__::push(
-                    LvalueRef::bind(this),
+                    LvalueRef::bind(__object),
                     _s,
                 )
             };
@@ -8383,6 +8412,7 @@ impl std___cpp2rust_regex_compiler_std_regex_traits_char__ {
             std___cpp2rust_regex_token_line_end,
         ) {
             {
+                let __object = this;
                 let _s: std___cpp2rust_regex_compiler_std_regex_traits_char___sequence = {
                     let mut __v: std___cpp2rust_regex_compiler_std_regex_traits_char___sequence =
                         ZeroInitialization::zero_init();
@@ -8390,7 +8420,7 @@ impl std___cpp2rust_regex_compiler_std_regex_traits_char__ {
                     __v
                 };
                 std___cpp2rust_regex_compiler_std_regex_traits_char__::push(
-                    LvalueRef::bind(this),
+                    LvalueRef::bind(__object),
                     _s,
                 )
             };
@@ -8399,6 +8429,7 @@ impl std___cpp2rust_regex_compiler_std_regex_traits_char__ {
             std___cpp2rust_regex_token_word_bound,
         ) {
             {
+                let __object = this;
                 let _s: std___cpp2rust_regex_compiler_std_regex_traits_char___sequence = {
                     let mut __v: std___cpp2rust_regex_compiler_std_regex_traits_char___sequence =
                         ZeroInitialization::zero_init();
@@ -8421,7 +8452,7 @@ impl std___cpp2rust_regex_compiler_std_regex_traits_char__ {
                     __v
                 };
                 std___cpp2rust_regex_compiler_std_regex_traits_char__::push(
-                    LvalueRef::bind(this),
+                    LvalueRef::bind(__object),
                     _s,
                 )
             };
@@ -8460,14 +8491,16 @@ impl std___cpp2rust_regex_compiler_std_regex_traits_char__ {
             let mut inner: std___cpp2rust_regex_compiler_std_regex_traits_char___sequence =
                 std___cpp2rust_regex_compiler_std_regex_traits_char__::pop(LvalueRef::bind(this));
             {
+                let __object = this;
                 let _id: i64  = std___cpp2rust_regex_automaton_std_regex_traits_char__::insert ( LvalueRef::bind(&raw mut ( * std_shared_ptr_std___cpp2rust_regex_automaton_std_regex_traits_char___ :: operator_arrow ( LvalueRef::bind(&raw const ( * this ) . automaton ) , ) ) ) , std___cpp2rust_regex_opcode_accept ,   - 1_i32 as i64   ,   - 1_i32 as i64   , 0_usize , false , ) ;
                 std___cpp2rust_regex_compiler_std_regex_traits_char__::append_7(
-                    LvalueRef::bind(this),
+                    LvalueRef::bind(__object),
                     LvalueRef::bind(&mut inner),
                     _id,
                 )
             };
             {
+                let __object = this;
                 let _s: std___cpp2rust_regex_compiler_std_regex_traits_char___sequence = {
                     let mut __v: std___cpp2rust_regex_compiler_std_regex_traits_char___sequence =
                         ZeroInitialization::zero_init();
@@ -8475,7 +8508,7 @@ impl std___cpp2rust_regex_compiler_std_regex_traits_char__ {
                     __v
                 };
                 std___cpp2rust_regex_compiler_std_regex_traits_char__::push(
-                    LvalueRef::bind(this),
+                    LvalueRef::bind(__object),
                     _s,
                 )
             };
@@ -8539,6 +8572,7 @@ impl std___cpp2rust_regex_compiler_std_regex_traits_char__ {
             let mut body: std___cpp2rust_regex_compiler_std_regex_traits_char___sequence =
                 std___cpp2rust_regex_compiler_std_regex_traits_char__::pop(LvalueRef::bind(this));
             {
+                let __object = this;
                 let _to: *mut std___cpp2rust_regex_compiler_std_regex_traits_char___sequence =
                     &mut body;
                 let _id: i64 = std___cpp2rust_regex_compiler_std_regex_traits_char__::repeat(
@@ -8548,7 +8582,7 @@ impl std___cpp2rust_regex_compiler_std_regex_traits_char__ {
                     is_lazy,
                 );
                 std___cpp2rust_regex_compiler_std_regex_traits_char__::append_7(
-                    LvalueRef::bind(this),
+                    LvalueRef::bind(__object),
                     LvalueRef::bind(_to),
                     _id,
                 )
@@ -8684,6 +8718,7 @@ impl std___cpp2rust_regex_compiler_std_regex_traits_char__ {
                     {
                         temporary!(__tmp_80: std___cpp2rust_regex_compiler_std_regex_traits_char___sequence = ZeroInitialization::zero_init());
                         {
+                            let __object = this;
                             temporary!(
                                 __tmp_80 =
                                     std___cpp2rust_regex_compiler_std_regex_traits_char__::clone(
@@ -8692,7 +8727,7 @@ impl std___cpp2rust_regex_compiler_std_regex_traits_char__ {
                                     )
                             );
                             std___cpp2rust_regex_compiler_std_regex_traits_char__::append_8(
-                                LvalueRef::bind(this),
+                                LvalueRef::bind(__object),
                                 LvalueRef::bind(&mut all),
                                 LvalueRef::bind(&mut __tmp_80),
                             )
@@ -8763,9 +8798,10 @@ impl std___cpp2rust_regex_compiler_std_regex_traits_char__ {
                         {
                             temporary!(__tmp_81: std___cpp2rust_regex_compiler_std_regex_traits_char___sequence = ZeroInitialization::zero_init());
                             {
+                                let __object = this;
                                 temporary!(__tmp_81, std___cpp2rust_regex_compiler_std_regex_traits_char___sequence::constructor_2(&raw mut __tmp_81, std___cpp2rust_regex_compiler_std_regex_traits_char__::repeat ( LvalueRef::bind(this ) , end , copy . start , is_lazy , ) , copy . end ) );
                                 std___cpp2rust_regex_compiler_std_regex_traits_char__::append_8(
-                                    LvalueRef::bind(this),
+                                    LvalueRef::bind(__object),
                                     LvalueRef::bind(&mut all),
                                     LvalueRef::bind(&mut __tmp_81),
                                 )
@@ -8792,6 +8828,7 @@ impl std___cpp2rust_regex_compiler_std_regex_traits_char__ {
             matcher.as_ptr() as *const std___cpp2rust_regex_matcher_std_regex_traits_char__;
         CxxVector::push_back((& mut ( * std_shared_ptr_std___cpp2rust_regex_automaton_std_regex_traits_char___ :: operator_arrow ( LvalueRef::bind(&raw const ( * this ) . automaton ) , ) ) . matchers ).bind_lvalue(), (matcher ).bind_lvalue_const()) ;
         {
+            let __object = this;
             let _s: std___cpp2rust_regex_compiler_std_regex_traits_char___sequence = {
                 let mut __v: std___cpp2rust_regex_compiler_std_regex_traits_char___sequence =
                     ZeroInitialization::zero_init();
@@ -8812,7 +8849,10 @@ impl std___cpp2rust_regex_compiler_std_regex_traits_char__ {
                 );
                 __v
             };
-            std___cpp2rust_regex_compiler_std_regex_traits_char__::push(LvalueRef::bind(this), _s)
+            std___cpp2rust_regex_compiler_std_regex_traits_char__::push(
+                LvalueRef::bind(__object),
+                _s,
+            )
         };
     }
     unsafe fn group(
@@ -8848,13 +8888,14 @@ impl std___cpp2rust_regex_compiler_std_regex_traits_char__ {
         {
             temporary!(__tmp_82: std___cpp2rust_regex_compiler_std_regex_traits_char___sequence = ZeroInitialization::zero_init());
             {
+                let __object = this;
                 temporary!(
                     __tmp_82 = std___cpp2rust_regex_compiler_std_regex_traits_char__::pop(
                         LvalueRef::bind(this),
                     )
                 );
                 std___cpp2rust_regex_compiler_std_regex_traits_char__::append_8(
-                    LvalueRef::bind(this),
+                    LvalueRef::bind(__object),
                     LvalueRef::bind(&mut all),
                     LvalueRef::bind(&mut __tmp_82),
                 )
@@ -8862,6 +8903,7 @@ impl std___cpp2rust_regex_compiler_std_regex_traits_char__ {
         };
         if captures {
             {
+                let __object = this;
                 let _id: i64 = {
                     let __object = &raw mut ( * std_shared_ptr_std___cpp2rust_regex_automaton_std_regex_traits_char___ :: operator_arrow ( LvalueRef::bind(&raw const ( * this ) . automaton ) , ) ) ;
                     let _index: usize =
@@ -8878,7 +8920,7 @@ impl std___cpp2rust_regex_compiler_std_regex_traits_char__ {
                     )
                 };
                 std___cpp2rust_regex_compiler_std_regex_traits_char__::append_7(
-                    LvalueRef::bind(this),
+                    LvalueRef::bind(__object),
                     LvalueRef::bind(&mut all),
                     _id,
                 )
@@ -8895,6 +8937,7 @@ impl std___cpp2rust_regex_compiler_std_regex_traits_char__ {
             {
                 temporary!(__tmp_83: std___cpp2rust_regex_matcher_std_regex_traits_char__ = ZeroInitialization::zero_init());
                 {
+                    let __object = this;
                     temporary!(
                         __tmp_83,
                         std___cpp2rust_regex_matcher_std_regex_traits_char__::constructor_1(
@@ -8913,7 +8956,7 @@ impl std___cpp2rust_regex_compiler_std_regex_traits_char__ {
                         )
                     );
                     std___cpp2rust_regex_compiler_std_regex_traits_char__::push_matcher(
-                        LvalueRef::bind(this),
+                        LvalueRef::bind(__object),
                         LvalueRef::bind(&mut __tmp_83),
                     )
                 }
@@ -8929,10 +8972,11 @@ impl std___cpp2rust_regex_compiler_std_regex_traits_char__ {
                 )
             );
             matcher.character = {
+                let __object = &raw const matcher;
                 let _c: libc::c_char = (&mut (*this)).value_[0_usize];
                 let _traits: *const std_regex_traits_char_  = & ( * std_shared_ptr_std___cpp2rust_regex_automaton_std_regex_traits_char___ :: operator_arrow ( LvalueRef::bind(&raw const ( * this ) . automaton ) , ) ) . traits ;
                 std___cpp2rust_regex_matcher_std_regex_traits_char__::translate(
-                    LvalueRef::bind(&raw const matcher),
+                    LvalueRef::bind(__object),
                     _c,
                     LvalueRef::bind(_traits),
                 )
@@ -8946,12 +8990,13 @@ impl std___cpp2rust_regex_compiler_std_regex_traits_char__ {
             std___cpp2rust_regex_token_backref,
         ) {
             {
+                let __object = this;
                 let _index: usize = std___cpp2rust_regex_compiler_std_regex_traits_char__::number(
                     LvalueRef::bind(this),
                     10,
                 ) as usize;
                 std___cpp2rust_regex_compiler_std_regex_traits_char__::back_reference(
-                    LvalueRef::bind(this),
+                    LvalueRef::bind(__object),
                     _index,
                 )
             };
@@ -8970,10 +9015,11 @@ impl std___cpp2rust_regex_compiler_std_regex_traits_char__ {
                 (&mut (*this)).value_[0_usize],
             );
             {
+                let __object = &raw mut matcher;
                 let _name: *const Vec<libc::c_char> = &(*this).value_;
                 let _traits: *const std_regex_traits_char_  = & ( * std_shared_ptr_std___cpp2rust_regex_automaton_std_regex_traits_char___ :: operator_arrow ( LvalueRef::bind(&raw const ( * this ) . automaton ) , ) ) . traits ;
                 std___cpp2rust_regex_matcher_std_regex_traits_char__::add_class(
-                    LvalueRef::bind(&raw mut matcher),
+                    LvalueRef::bind(__object),
                     LvalueRef::bind(_name),
                     LvalueRef::bind(_traits),
                     false,
@@ -8989,6 +9035,7 @@ impl std___cpp2rust_regex_compiler_std_regex_traits_char__ {
             std___cpp2rust_regex_token_subexpr_no_group_begin,
         ) {
             {
+                let __object = this;
                 let _all: std___cpp2rust_regex_compiler_std_regex_traits_char___sequence = {
                     let mut __v: std___cpp2rust_regex_compiler_std_regex_traits_char___sequence =
                         ZeroInitialization::zero_init();
@@ -8996,7 +9043,7 @@ impl std___cpp2rust_regex_compiler_std_regex_traits_char__ {
                     __v
                 };
                 std___cpp2rust_regex_compiler_std_regex_traits_char__::group(
-                    LvalueRef::bind(this),
+                    LvalueRef::bind(__object),
                     _all,
                     false,
                 )
@@ -9006,6 +9053,7 @@ impl std___cpp2rust_regex_compiler_std_regex_traits_char__ {
             std___cpp2rust_regex_token_subexpr_begin,
         ) {
             {
+                let __object = this;
                 let _all: std___cpp2rust_regex_compiler_std_regex_traits_char___sequence = {
                     let mut __v: std___cpp2rust_regex_compiler_std_regex_traits_char___sequence =
                         ZeroInitialization::zero_init();
@@ -9027,7 +9075,7 @@ impl std___cpp2rust_regex_compiler_std_regex_traits_char__ {
                     __v
                 };
                 std___cpp2rust_regex_compiler_std_regex_traits_char__::group(
-                    LvalueRef::bind(this),
+                    LvalueRef::bind(__object),
                     _all,
                     true,
                 )
@@ -9121,13 +9169,17 @@ __p } , "regex_error", [("St11regex_error", |__p| Box::new(__p)), ("St13runtime_
             }
         }
         ({
+            let __object = this;
             let _s: std___cpp2rust_regex_compiler_std_regex_traits_char___sequence = {
                 let mut __v: std___cpp2rust_regex_compiler_std_regex_traits_char___sequence =
                     ZeroInitialization::zero_init();
                 std___cpp2rust_regex_compiler_std_regex_traits_char___sequence::constructor_1(&raw mut __v, std___cpp2rust_regex_automaton_std_regex_traits_char__::insert ( LvalueRef::bind(&raw mut ( * std_shared_ptr_std___cpp2rust_regex_automaton_std_regex_traits_char___ :: operator_arrow ( LvalueRef::bind(&raw const ( * this ) . automaton ) , ) ) ) , std___cpp2rust_regex_opcode_backref ,   - 1_i32 as i64   ,   - 1_i32 as i64   , index , false , ) ) ;
                 __v
             };
-            std___cpp2rust_regex_compiler_std_regex_traits_char__::push(LvalueRef::bind(this), _s)
+            std___cpp2rust_regex_compiler_std_regex_traits_char__::push(
+                LvalueRef::bind(__object),
+                _s,
+            )
         });
     }
     unsafe fn is_upper(mut c: libc::c_char) -> bool {
@@ -9247,10 +9299,11 @@ __p } , "regex_error", [("St11regex_error", |__p| Box::new(__p)), ("St13runtime_
             let mut symbol: Vec<libc::c_char> = vec![0];
             let _dtor_symbol = DestroyGuard::new(&raw mut symbol);
             {
+                let __object = &raw mut (*matcher);
                 let _name: *const Vec<libc::c_char> = &(*this).value_;
                 let _traits: *const std_regex_traits_char_  = & ( * std_shared_ptr_std___cpp2rust_regex_automaton_std_regex_traits_char___ :: operator_arrow ( LvalueRef::bind(&raw const ( * this ) . automaton ) , ) ) . traits ;
                 std___cpp2rust_regex_matcher_std_regex_traits_char__::add_collating_element(
-                    LvalueRef::bind(&raw mut (*matcher)),
+                    LvalueRef::bind(__object),
                     LvalueRef::bind(_name),
                     LvalueRef::bind(_traits),
                     LvalueRef::bind(&mut symbol),
@@ -9281,10 +9334,11 @@ __p } , "regex_error", [("St11regex_error", |__p| Box::new(__p)), ("St13runtime_
             );
             (*last) = std___cpp2rust_regex_compiler_std_regex_traits_char___last_item_char_class;
             {
+                let __object = &raw mut (*matcher);
                 let _name: *const Vec<libc::c_char> = &(*this).value_;
                 let _traits: *const std_regex_traits_char_  = & ( * std_shared_ptr_std___cpp2rust_regex_automaton_std_regex_traits_char___ :: operator_arrow ( LvalueRef::bind(&raw const ( * this ) . automaton ) , ) ) . traits ;
                 std___cpp2rust_regex_matcher_std_regex_traits_char__::add_equivalence_class(
-                    LvalueRef::bind(&raw mut (*matcher)),
+                    LvalueRef::bind(__object),
                     LvalueRef::bind(_name),
                     LvalueRef::bind(_traits),
                 )
@@ -9301,10 +9355,11 @@ __p } , "regex_error", [("St11regex_error", |__p| Box::new(__p)), ("St13runtime_
             );
             (*last) = std___cpp2rust_regex_compiler_std_regex_traits_char___last_item_char_class;
             {
+                let __object = &raw mut (*matcher);
                 let _name: *const Vec<libc::c_char> = &(*this).value_;
                 let _traits: *const std_regex_traits_char_  = & ( * std_shared_ptr_std___cpp2rust_regex_automaton_std_regex_traits_char___ :: operator_arrow ( LvalueRef::bind(&raw const ( * this ) . automaton ) , ) ) . traits ;
                 std___cpp2rust_regex_matcher_std_regex_traits_char__::add_class(
-                    LvalueRef::bind(&raw mut (*matcher)),
+                    LvalueRef::bind(__object),
                     LvalueRef::bind(_name),
                     LvalueRef::bind(_traits),
                     false,
@@ -9343,13 +9398,14 @@ __p } , "regex_error", [("St11regex_error", |__p| Box::new(__p)), ("St13runtime_
             );
             (*last) = std___cpp2rust_regex_compiler_std_regex_traits_char___last_item_char_class;
             {
+                let __object = &raw mut (*matcher);
                 let _name: *const Vec<libc::c_char> = &(*this).value_;
                 let _traits: *const std_regex_traits_char_  = & ( * std_shared_ptr_std___cpp2rust_regex_automaton_std_regex_traits_char___ :: operator_arrow ( LvalueRef::bind(&raw const ( * this ) . automaton ) , ) ) . traits ;
                 let _negate: bool = std___cpp2rust_regex_compiler_std_regex_traits_char__::is_upper(
                     (&mut (*this)).value_[0_usize],
                 );
                 std___cpp2rust_regex_matcher_std_regex_traits_char__::add_class(
-                    LvalueRef::bind(&raw mut (*matcher)),
+                    LvalueRef::bind(__object),
                     LvalueRef::bind(_name),
                     LvalueRef::bind(_traits),
                     _negate,
@@ -9680,19 +9736,21 @@ impl std___cpp2rust_regex_compiler_std_regex_traits_wchar_t__ {
         {
             temporary!(__tmp_85: std___cpp2rust_regex_compiler_std_regex_traits_wchar_t___sequence = ZeroInitialization::zero_init());
             {
+                let __object = this;
                 temporary!(
                     __tmp_85 = std___cpp2rust_regex_compiler_std_regex_traits_wchar_t__::pop(
                         LvalueRef::bind(this),
                     )
                 );
                 std___cpp2rust_regex_compiler_std_regex_traits_wchar_t__::append_8(
-                    LvalueRef::bind(this),
+                    LvalueRef::bind(__object),
                     LvalueRef::bind(&mut all),
                     LvalueRef::bind(&mut __tmp_85),
                 )
             }
         };
         {
+            let __object = this;
             let _id: i64 = {
                 let __object = &raw mut ( * std_shared_ptr_std___cpp2rust_regex_automaton_std_regex_traits_wchar_t___ :: operator_arrow ( LvalueRef::bind(&raw const ( * this ) . automaton ) , ) ) ;
                 let _index: usize =
@@ -9709,15 +9767,16 @@ impl std___cpp2rust_regex_compiler_std_regex_traits_wchar_t__ {
                 )
             };
             std___cpp2rust_regex_compiler_std_regex_traits_wchar_t__::append_7(
-                LvalueRef::bind(this),
+                LvalueRef::bind(__object),
                 LvalueRef::bind(&mut all),
                 _id,
             )
         };
         {
+            let __object = this;
             let _id: i64  = std___cpp2rust_regex_automaton_std_regex_traits_wchar_t__::insert ( LvalueRef::bind(&raw mut ( * std_shared_ptr_std___cpp2rust_regex_automaton_std_regex_traits_wchar_t___ :: operator_arrow ( LvalueRef::bind(&raw const ( * this ) . automaton ) , ) ) ) , std___cpp2rust_regex_opcode_accept ,   - 1_i32 as i64   ,   - 1_i32 as i64   , 0_usize , false , ) ;
             std___cpp2rust_regex_compiler_std_regex_traits_wchar_t__::append_7(
-                LvalueRef::bind(this),
+                LvalueRef::bind(__object),
                 LvalueRef::bind(&mut all),
                 _id,
             )
@@ -9911,12 +9970,13 @@ impl std___cpp2rust_regex_compiler_std_regex_traits_wchar_t__ {
             return false;
         }
         ({
+            let __object = &raw mut (*this).value_;
             let _first: *mut i32  = std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::begin_24 ( LvalueRef::bind(&raw mut ( * this ) . scanner_ . value ) , ) ;
             let _last: *mut i32 =
                 std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::end_26(
                     LvalueRef::bind(&raw mut (*this).scanner_.value),
                 );
-            std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::assign_78_wchar_t_ptr_void ( LvalueRef::bind(&raw mut ( * this ) . value_ ) , _first , _last , )
+            std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::assign_78_wchar_t_ptr_void ( LvalueRef::bind(__object) , _first , _last , )
         });
         std___cpp2rust_regex_scanner_wchar_t_::advance(LvalueRef::bind(&raw mut (*this).scanner_));
         return true;
@@ -9965,6 +10025,7 @@ __p } , "regex_error", [("St11regex_error", |__p| Box::new(__p)), ("St13runtime_
                 end,
             );
             {
+                let __object = this;
                 let _s: std___cpp2rust_regex_compiler_std_regex_traits_wchar_t___sequence = {
                     let mut __v: std___cpp2rust_regex_compiler_std_regex_traits_wchar_t___sequence =
                         ZeroInitialization::zero_init();
@@ -9972,7 +10033,7 @@ __p } , "regex_error", [("St11regex_error", |__p| Box::new(__p)), ("St13runtime_
                     __v
                 };
                 std___cpp2rust_regex_compiler_std_regex_traits_wchar_t__::push(
-                    LvalueRef::bind(this),
+                    LvalueRef::bind(__object),
                     _s,
                 )
             };
@@ -9987,13 +10048,14 @@ __p } , "regex_error", [("St11regex_error", |__p| Box::new(__p)), ("St13runtime_
             {
                 temporary!(__tmp_88: std___cpp2rust_regex_compiler_std_regex_traits_wchar_t___sequence = ZeroInitialization::zero_init());
                 {
+                    let __object = this;
                     temporary!(
                         __tmp_88 = std___cpp2rust_regex_compiler_std_regex_traits_wchar_t__::pop(
                             LvalueRef::bind(this),
                         )
                     );
                     std___cpp2rust_regex_compiler_std_regex_traits_wchar_t__::append_8(
-                        LvalueRef::bind(this),
+                        LvalueRef::bind(__object),
                         LvalueRef::bind(&mut all),
                         LvalueRef::bind(&mut __tmp_88),
                     )
@@ -10001,9 +10063,10 @@ __p } , "regex_error", [("St11regex_error", |__p| Box::new(__p)), ("St13runtime_
             };
         }
         ({
+            let __object = this;
             let _id: i64  = std___cpp2rust_regex_automaton_std_regex_traits_wchar_t__::insert ( LvalueRef::bind(&raw mut ( * std_shared_ptr_std___cpp2rust_regex_automaton_std_regex_traits_wchar_t___ :: operator_arrow ( LvalueRef::bind(&raw const ( * this ) . automaton ) , ) ) ) , std___cpp2rust_regex_opcode_dummy ,   - 1_i32 as i64   ,   - 1_i32 as i64   , 0_usize , false , ) ;
             std___cpp2rust_regex_compiler_std_regex_traits_wchar_t__::append_7(
-                LvalueRef::bind(this),
+                LvalueRef::bind(__object),
                 LvalueRef::bind(&mut all),
                 _id,
             )
@@ -10033,6 +10096,7 @@ __p } , "regex_error", [("St11regex_error", |__p| Box::new(__p)), ("St13runtime_
             std___cpp2rust_regex_token_line_begin,
         ) {
             {
+                let __object = this;
                 let _s: std___cpp2rust_regex_compiler_std_regex_traits_wchar_t___sequence = {
                     let mut __v: std___cpp2rust_regex_compiler_std_regex_traits_wchar_t___sequence =
                         ZeroInitialization::zero_init();
@@ -10040,7 +10104,7 @@ __p } , "regex_error", [("St11regex_error", |__p| Box::new(__p)), ("St13runtime_
                     __v
                 };
                 std___cpp2rust_regex_compiler_std_regex_traits_wchar_t__::push(
-                    LvalueRef::bind(this),
+                    LvalueRef::bind(__object),
                     _s,
                 )
             };
@@ -10049,6 +10113,7 @@ __p } , "regex_error", [("St11regex_error", |__p| Box::new(__p)), ("St13runtime_
             std___cpp2rust_regex_token_line_end,
         ) {
             {
+                let __object = this;
                 let _s: std___cpp2rust_regex_compiler_std_regex_traits_wchar_t___sequence = {
                     let mut __v: std___cpp2rust_regex_compiler_std_regex_traits_wchar_t___sequence =
                         ZeroInitialization::zero_init();
@@ -10056,7 +10121,7 @@ __p } , "regex_error", [("St11regex_error", |__p| Box::new(__p)), ("St13runtime_
                     __v
                 };
                 std___cpp2rust_regex_compiler_std_regex_traits_wchar_t__::push(
-                    LvalueRef::bind(this),
+                    LvalueRef::bind(__object),
                     _s,
                 )
             };
@@ -10065,6 +10130,7 @@ __p } , "regex_error", [("St11regex_error", |__p| Box::new(__p)), ("St13runtime_
             std___cpp2rust_regex_token_word_bound,
         ) {
             {
+                let __object = this;
                 let _s: std___cpp2rust_regex_compiler_std_regex_traits_wchar_t___sequence = {
                     let mut __v: std___cpp2rust_regex_compiler_std_regex_traits_wchar_t___sequence =
                         ZeroInitialization::zero_init();
@@ -10072,7 +10138,7 @@ __p } , "regex_error", [("St11regex_error", |__p| Box::new(__p)), ("St13runtime_
                     __v
                 };
                 std___cpp2rust_regex_compiler_std_regex_traits_wchar_t__::push(
-                    LvalueRef::bind(this),
+                    LvalueRef::bind(__object),
                     _s,
                 )
             };
@@ -10112,14 +10178,16 @@ __p } , "regex_error", [("St11regex_error", |__p| Box::new(__p)), ("St13runtime_
                     this,
                 ));
             {
+                let __object = this;
                 let _id: i64  = std___cpp2rust_regex_automaton_std_regex_traits_wchar_t__::insert ( LvalueRef::bind(&raw mut ( * std_shared_ptr_std___cpp2rust_regex_automaton_std_regex_traits_wchar_t___ :: operator_arrow ( LvalueRef::bind(&raw const ( * this ) . automaton ) , ) ) ) , std___cpp2rust_regex_opcode_accept ,   - 1_i32 as i64   ,   - 1_i32 as i64   , 0_usize , false , ) ;
                 std___cpp2rust_regex_compiler_std_regex_traits_wchar_t__::append_7(
-                    LvalueRef::bind(this),
+                    LvalueRef::bind(__object),
                     LvalueRef::bind(&mut inner),
                     _id,
                 )
             };
             {
+                let __object = this;
                 let _s: std___cpp2rust_regex_compiler_std_regex_traits_wchar_t___sequence = {
                     let mut __v: std___cpp2rust_regex_compiler_std_regex_traits_wchar_t___sequence =
                         ZeroInitialization::zero_init();
@@ -10127,7 +10195,7 @@ __p } , "regex_error", [("St11regex_error", |__p| Box::new(__p)), ("St13runtime_
                     __v
                 };
                 std___cpp2rust_regex_compiler_std_regex_traits_wchar_t__::push(
-                    LvalueRef::bind(this),
+                    LvalueRef::bind(__object),
                     _s,
                 )
             };
@@ -10197,6 +10265,7 @@ __p } , "regex_error", [("St11regex_error", |__p| Box::new(__p)), ("St13runtime_
                     this,
                 ));
             {
+                let __object = this;
                 let _to: *mut std___cpp2rust_regex_compiler_std_regex_traits_wchar_t___sequence =
                     &mut body;
                 let _id: i64 = std___cpp2rust_regex_compiler_std_regex_traits_wchar_t__::repeat(
@@ -10206,7 +10275,7 @@ __p } , "regex_error", [("St11regex_error", |__p| Box::new(__p)), ("St13runtime_
                     is_lazy,
                 );
                 std___cpp2rust_regex_compiler_std_regex_traits_wchar_t__::append_7(
-                    LvalueRef::bind(this),
+                    LvalueRef::bind(__object),
                     LvalueRef::bind(_to),
                     _id,
                 )
@@ -10347,6 +10416,7 @@ __p } , "regex_error", [("St11regex_error", |__p| Box::new(__p)), ("St13runtime_
                     {
                         temporary!(__tmp_89: std___cpp2rust_regex_compiler_std_regex_traits_wchar_t___sequence = ZeroInitialization::zero_init());
                         {
+                            let __object = this;
                             temporary!(
                                 __tmp_89 =
                                     std___cpp2rust_regex_compiler_std_regex_traits_wchar_t__::clone(
@@ -10355,7 +10425,7 @@ __p } , "regex_error", [("St11regex_error", |__p| Box::new(__p)), ("St13runtime_
                                     )
                             );
                             std___cpp2rust_regex_compiler_std_regex_traits_wchar_t__::append_8(
-                                LvalueRef::bind(this),
+                                LvalueRef::bind(__object),
                                 LvalueRef::bind(&mut all),
                                 LvalueRef::bind(&mut __tmp_89),
                             )
@@ -10422,9 +10492,10 @@ __p } , "regex_error", [("St11regex_error", |__p| Box::new(__p)), ("St13runtime_
                         {
                             temporary!(__tmp_90: std___cpp2rust_regex_compiler_std_regex_traits_wchar_t___sequence = ZeroInitialization::zero_init());
                             {
+                                let __object = this;
                                 temporary!(__tmp_90, std___cpp2rust_regex_compiler_std_regex_traits_wchar_t___sequence::constructor_2(&raw mut __tmp_90, std___cpp2rust_regex_compiler_std_regex_traits_wchar_t__::repeat ( LvalueRef::bind(this ) , end , copy . start , is_lazy , ) , copy . end ) );
                                 std___cpp2rust_regex_compiler_std_regex_traits_wchar_t__::append_8(
-                                    LvalueRef::bind(this),
+                                    LvalueRef::bind(__object),
                                     LvalueRef::bind(&mut all),
                                     LvalueRef::bind(&mut __tmp_90),
                                 )
@@ -10451,6 +10522,7 @@ __p } , "regex_error", [("St11regex_error", |__p| Box::new(__p)), ("St13runtime_
             matcher.as_ptr() as *const std___cpp2rust_regex_matcher_std_regex_traits_wchar_t__;
         CxxVector::push_back((& mut ( * std_shared_ptr_std___cpp2rust_regex_automaton_std_regex_traits_wchar_t___ :: operator_arrow ( LvalueRef::bind(&raw const ( * this ) . automaton ) , ) ) . matchers ).bind_lvalue(), (matcher ).bind_lvalue_const()) ;
         {
+            let __object = this;
             let _s: std___cpp2rust_regex_compiler_std_regex_traits_wchar_t___sequence = {
                 let mut __v: std___cpp2rust_regex_compiler_std_regex_traits_wchar_t___sequence =
                     ZeroInitialization::zero_init();
@@ -10472,7 +10544,7 @@ __p } , "regex_error", [("St11regex_error", |__p| Box::new(__p)), ("St13runtime_
                 __v
             };
             std___cpp2rust_regex_compiler_std_regex_traits_wchar_t__::push(
-                LvalueRef::bind(this),
+                LvalueRef::bind(__object),
                 _s,
             )
         };
@@ -10512,13 +10584,14 @@ __p } , "regex_error", [("St11regex_error", |__p| Box::new(__p)), ("St13runtime_
         {
             temporary!(__tmp_91: std___cpp2rust_regex_compiler_std_regex_traits_wchar_t___sequence = ZeroInitialization::zero_init());
             {
+                let __object = this;
                 temporary!(
                     __tmp_91 = std___cpp2rust_regex_compiler_std_regex_traits_wchar_t__::pop(
                         LvalueRef::bind(this),
                     )
                 );
                 std___cpp2rust_regex_compiler_std_regex_traits_wchar_t__::append_8(
-                    LvalueRef::bind(this),
+                    LvalueRef::bind(__object),
                     LvalueRef::bind(&mut all),
                     LvalueRef::bind(&mut __tmp_91),
                 )
@@ -10526,6 +10599,7 @@ __p } , "regex_error", [("St11regex_error", |__p| Box::new(__p)), ("St13runtime_
         };
         if captures {
             {
+                let __object = this;
                 let _id: i64 = {
                     let __object = &raw mut ( * std_shared_ptr_std___cpp2rust_regex_automaton_std_regex_traits_wchar_t___ :: operator_arrow ( LvalueRef::bind(&raw const ( * this ) . automaton ) , ) ) ;
                     let _index: usize =
@@ -10542,7 +10616,7 @@ __p } , "regex_error", [("St11regex_error", |__p| Box::new(__p)), ("St13runtime_
                     )
                 };
                 std___cpp2rust_regex_compiler_std_regex_traits_wchar_t__::append_7(
-                    LvalueRef::bind(this),
+                    LvalueRef::bind(__object),
                     LvalueRef::bind(&mut all),
                     _id,
                 )
@@ -10559,6 +10633,7 @@ __p } , "regex_error", [("St11regex_error", |__p| Box::new(__p)), ("St13runtime_
             {
                 temporary!(__tmp_92: std___cpp2rust_regex_matcher_std_regex_traits_wchar_t__ = ZeroInitialization::zero_init());
                 {
+                    let __object = this;
                     temporary!(
                         __tmp_92,
                         std___cpp2rust_regex_matcher_std_regex_traits_wchar_t__::constructor_1(
@@ -10577,7 +10652,7 @@ __p } , "regex_error", [("St11regex_error", |__p| Box::new(__p)), ("St13runtime_
                         )
                     );
                     std___cpp2rust_regex_compiler_std_regex_traits_wchar_t__::push_matcher(
-                        LvalueRef::bind(this),
+                        LvalueRef::bind(__object),
                         LvalueRef::bind(&mut __tmp_92),
                     )
                 }
@@ -10593,10 +10668,11 @@ __p } , "regex_error", [("St11regex_error", |__p| Box::new(__p)), ("St13runtime_
                 )
             );
             matcher.character = {
+                let __object = &raw const matcher;
                 let _c: i32  =   * ((std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__ :: operator_index_48 ( LvalueRef::bind(&raw mut ( * this ) . value_ ) , 0_usize , ) ).as_ptr() as *mut i32 )   ;
                 let _traits: *const std_regex_traits_wchar_t_  = & ( * std_shared_ptr_std___cpp2rust_regex_automaton_std_regex_traits_wchar_t___ :: operator_arrow ( LvalueRef::bind(&raw const ( * this ) . automaton ) , ) ) . traits ;
                 std___cpp2rust_regex_matcher_std_regex_traits_wchar_t__::translate(
-                    LvalueRef::bind(&raw const matcher),
+                    LvalueRef::bind(__object),
                     _c,
                     LvalueRef::bind(_traits),
                 )
@@ -10610,12 +10686,13 @@ __p } , "regex_error", [("St11regex_error", |__p| Box::new(__p)), ("St13runtime_
             std___cpp2rust_regex_token_backref,
         ) {
             {
+                let __object = this;
                 let _index: usize = std___cpp2rust_regex_compiler_std_regex_traits_wchar_t__::number(
                     LvalueRef::bind(this),
                     10,
                 ) as usize;
                 std___cpp2rust_regex_compiler_std_regex_traits_wchar_t__::back_reference(
-                    LvalueRef::bind(this),
+                    LvalueRef::bind(__object),
                     _index,
                 )
             };
@@ -10632,10 +10709,11 @@ __p } , "regex_error", [("St11regex_error", |__p| Box::new(__p)), ("St13runtime_
             );
             matcher . negated = std___cpp2rust_regex_compiler_std_regex_traits_wchar_t__::is_upper (   * ((std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__ :: operator_index_48 ( LvalueRef::bind(&raw mut ( * this ) . value_ ) , 0_usize , ) ).as_ptr() as *mut i32 )   , ) ;
             {
+                let __object = &raw mut matcher;
                 let _name: *const std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__  = & ( * this ) . value_ ;
                 let _traits: *const std_regex_traits_wchar_t_  = & ( * std_shared_ptr_std___cpp2rust_regex_automaton_std_regex_traits_wchar_t___ :: operator_arrow ( LvalueRef::bind(&raw const ( * this ) . automaton ) , ) ) . traits ;
                 std___cpp2rust_regex_matcher_std_regex_traits_wchar_t__::add_class(
-                    LvalueRef::bind(&raw mut matcher),
+                    LvalueRef::bind(__object),
                     LvalueRef::bind(_name),
                     LvalueRef::bind(_traits),
                     false,
@@ -10651,6 +10729,7 @@ __p } , "regex_error", [("St11regex_error", |__p| Box::new(__p)), ("St13runtime_
             std___cpp2rust_regex_token_subexpr_no_group_begin,
         ) {
             {
+                let __object = this;
                 let _all: std___cpp2rust_regex_compiler_std_regex_traits_wchar_t___sequence = {
                     let mut __v: std___cpp2rust_regex_compiler_std_regex_traits_wchar_t___sequence =
                         ZeroInitialization::zero_init();
@@ -10658,7 +10737,7 @@ __p } , "regex_error", [("St11regex_error", |__p| Box::new(__p)), ("St13runtime_
                     __v
                 };
                 std___cpp2rust_regex_compiler_std_regex_traits_wchar_t__::group(
-                    LvalueRef::bind(this),
+                    LvalueRef::bind(__object),
                     _all,
                     false,
                 )
@@ -10668,6 +10747,7 @@ __p } , "regex_error", [("St11regex_error", |__p| Box::new(__p)), ("St13runtime_
             std___cpp2rust_regex_token_subexpr_begin,
         ) {
             {
+                let __object = this;
                 let _all: std___cpp2rust_regex_compiler_std_regex_traits_wchar_t___sequence = {
                     let mut __v: std___cpp2rust_regex_compiler_std_regex_traits_wchar_t___sequence =
                         ZeroInitialization::zero_init();
@@ -10675,7 +10755,7 @@ __p } , "regex_error", [("St11regex_error", |__p| Box::new(__p)), ("St13runtime_
                     __v
                 };
                 std___cpp2rust_regex_compiler_std_regex_traits_wchar_t__::group(
-                    LvalueRef::bind(this),
+                    LvalueRef::bind(__object),
                     _all,
                     true,
                 )
@@ -10769,6 +10849,7 @@ __p } , "regex_error", [("St11regex_error", |__p| Box::new(__p)), ("St13runtime_
             }
         }
         ({
+            let __object = this;
             let _s: std___cpp2rust_regex_compiler_std_regex_traits_wchar_t___sequence = {
                 let mut __v: std___cpp2rust_regex_compiler_std_regex_traits_wchar_t___sequence =
                     ZeroInitialization::zero_init();
@@ -10776,7 +10857,7 @@ __p } , "regex_error", [("St11regex_error", |__p| Box::new(__p)), ("St13runtime_
                 __v
             };
             std___cpp2rust_regex_compiler_std_regex_traits_wchar_t__::push(
-                LvalueRef::bind(this),
+                LvalueRef::bind(__object),
                 _s,
             )
         });
@@ -10901,10 +10982,11 @@ __p } , "regex_error", [("St11regex_error", |__p| Box::new(__p)), ("St13runtime_
         ) {
             object!(symbol, std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::constructor_1());
             {
+                let __object = &raw mut (*matcher);
                 let _name: *const std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__  = & ( * this ) . value_ ;
                 let _traits: *const std_regex_traits_wchar_t_  = & ( * std_shared_ptr_std___cpp2rust_regex_automaton_std_regex_traits_wchar_t___ :: operator_arrow ( LvalueRef::bind(&raw const ( * this ) . automaton ) , ) ) . traits ;
                 std___cpp2rust_regex_matcher_std_regex_traits_wchar_t__::add_collating_element(
-                    LvalueRef::bind(&raw mut (*matcher)),
+                    LvalueRef::bind(__object),
                     LvalueRef::bind(_name),
                     LvalueRef::bind(_traits),
                     LvalueRef::bind(&mut symbol),
@@ -10939,10 +11021,11 @@ __p } , "regex_error", [("St11regex_error", |__p| Box::new(__p)), ("St13runtime_
             );
             (*last) = std___cpp2rust_regex_compiler_std_regex_traits_wchar_t___last_item_char_class;
             {
+                let __object = &raw mut (*matcher);
                 let _name: *const std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__  = & ( * this ) . value_ ;
                 let _traits: *const std_regex_traits_wchar_t_  = & ( * std_shared_ptr_std___cpp2rust_regex_automaton_std_regex_traits_wchar_t___ :: operator_arrow ( LvalueRef::bind(&raw const ( * this ) . automaton ) , ) ) . traits ;
                 std___cpp2rust_regex_matcher_std_regex_traits_wchar_t__::add_equivalence_class(
-                    LvalueRef::bind(&raw mut (*matcher)),
+                    LvalueRef::bind(__object),
                     LvalueRef::bind(_name),
                     LvalueRef::bind(_traits),
                 )
@@ -10959,10 +11042,11 @@ __p } , "regex_error", [("St11regex_error", |__p| Box::new(__p)), ("St13runtime_
             );
             (*last) = std___cpp2rust_regex_compiler_std_regex_traits_wchar_t___last_item_char_class;
             {
+                let __object = &raw mut (*matcher);
                 let _name: *const std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__  = & ( * this ) . value_ ;
                 let _traits: *const std_regex_traits_wchar_t_  = & ( * std_shared_ptr_std___cpp2rust_regex_automaton_std_regex_traits_wchar_t___ :: operator_arrow ( LvalueRef::bind(&raw const ( * this ) . automaton ) , ) ) . traits ;
                 std___cpp2rust_regex_matcher_std_regex_traits_wchar_t__::add_class(
-                    LvalueRef::bind(&raw mut (*matcher)),
+                    LvalueRef::bind(__object),
                     LvalueRef::bind(_name),
                     LvalueRef::bind(_traits),
                     false,
@@ -11001,11 +11085,12 @@ __p } , "regex_error", [("St11regex_error", |__p| Box::new(__p)), ("St13runtime_
             );
             (*last) = std___cpp2rust_regex_compiler_std_regex_traits_wchar_t___last_item_char_class;
             {
+                let __object = &raw mut (*matcher);
                 let _name: *const std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__  = & ( * this ) . value_ ;
                 let _traits: *const std_regex_traits_wchar_t_  = & ( * std_shared_ptr_std___cpp2rust_regex_automaton_std_regex_traits_wchar_t___ :: operator_arrow ( LvalueRef::bind(&raw const ( * this ) . automaton ) , ) ) . traits ;
                 let _negate: bool  = std___cpp2rust_regex_compiler_std_regex_traits_wchar_t__::is_upper (   * ((std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__ :: operator_index_48 ( LvalueRef::bind(&raw mut ( * this ) . value_ ) , 0_usize , ) ).as_ptr() as *mut i32 )   , ) ;
                 std___cpp2rust_regex_matcher_std_regex_traits_wchar_t__::add_class(
-                    LvalueRef::bind(&raw mut (*matcher)),
+                    LvalueRef::bind(__object),
                     LvalueRef::bind(_name),
                     LvalueRef::bind(_traits),
                     _negate,
@@ -11404,9 +11489,10 @@ impl std_basic_regex_wchar_t__std_regex_traits_wchar_t__ {
             temporary!(__tmp_96: CxxAllocator<i32> = ZeroInitialization::zero_init());
             temporary!(__tmp_95: std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__ = ZeroInitialization::zero_init());
             {
+                let __object = this;
                 temporary!(__tmp_95, std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::constructor_10(&raw mut __tmp_95, s , LvalueRef::bind(temporary!(__tmp_96 = CxxAllocator::zero_init() ) )) );
                 std_basic_regex_wchar_t__std_regex_traits_wchar_t__::compile(
-                    LvalueRef::bind(this),
+                    LvalueRef::bind(__object),
                     LvalueRef::bind(&mut __tmp_95),
                     flags,
                 )
@@ -12139,16 +12225,19 @@ return LvalueRef ::bind ( & mut ( * this ) ) ;
     ) {
         let this =
             this.as_ptr() as *mut std_regex_iterator_const_char_ptr__char__std_regex_traits_char__;
-        let mut old: std_regex_iterator_const_char_ptr__char__std_regex_traits_char__ =
-            (*this).clone();
-        let _dtor_old = DestroyGuard::new(&raw mut old);
+        let old: *mut std_regex_iterator_const_char_ptr__char__std_regex_traits_char__ =
+            __return as *mut std_regex_iterator_const_char_ptr__char__std_regex_traits_char__;
+        __return.write((*this).clone());
+        let _returned_old = ::libcc2rs::ReturnGuard::new({
+            let __object = __return;
+            move || {
+                Destructible::destroy(ReferenceBinding::bind_lvalue(__object.add(0)));
+            }
+        });
         std_regex_iterator_const_char_ptr__char__std_regex_traits_char__::operator_inc_8(
             LvalueRef::bind(&raw mut (*this)),
         );
-        std_regex_iterator_const_char_ptr__char__std_regex_traits_char__::constructor_6(
-            __return,
-            RvalueRef::bind(&mut old),
-        );
+        _returned_old.release();
         return;
     }
     unsafe fn extend_prefix(this: LvalueRef<Self>, mut previous: *const libc::c_char) {
@@ -12214,13 +12303,11 @@ return LvalueRef ::bind ( & mut ( * this ) ) ;
 if { temporary!(__tmp_123: RandomAccessIterator<libc::c_char> = ZeroInitialization::zero_init());temporary!(__tmp_124: RandomAccessIterator<libc::c_char> = ZeroInitialization::zero_init());  { temporary!(__tmp_123, Constructor::construct( &raw mut __tmp_123 , ((& mut start ).bind_lvalue_const(),)) ); temporary!(__tmp_124, Constructor::construct( &raw mut __tmp_124 , ((& mut ( * this ) . end_ ).bind_lvalue_const(),)) ); let _results: *mut std_match_results___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_allocator_std_sub_match___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char_____  = & mut ( * this ) . match__ ; let _re: *const std_basic_regex_char__std_regex_traits_char__  = & ( * ( * this ) . regex_ ) ; let _flags: std_regex_constants_match_flag_type  = ( * this ) . flags_ ; regex_search_151 ( ParameterObject::bind(& mut __tmp_123) , ParameterObject::bind(& mut __tmp_124) , LvalueRef ::bind ( _results ) , LvalueRef ::bind ( _re ) , _flags , ) }   } { { temporary!(__tmp_125: RandomAccessIterator<libc::c_char> = ZeroInitialization::zero_init());  { temporary!(__tmp_125, Constructor::construct( &raw mut __tmp_125 , ((& previous ).bind_lvalue_const(),)) ); std_regex_iterator___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____char__std_regex_traits_char__::extend_prefix ( LvalueRef::bind(this ) , ParameterObject::bind(& mut __tmp_125) , ) }   } ;
 } else { ( * this ) . regex_ = std::ptr::null() ;
 } return LvalueRef ::bind ( & mut ( * this ) ) ;
-} pub unsafe fn operator_post_inc_9 ( this: LvalueRef<Self> , __return: *mut std_regex_iterator___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____char__std_regex_traits_char__ , mut _a0 : i32 , ) { let this =  this.as_ptr() as *mut std_regex_iterator___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____char__std_regex_traits_char__  ; let mut old : std_regex_iterator___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____char__std_regex_traits_char__ = ( * this ) .clone() ;
-;
-let _dtor_old = DestroyGuard::new(&raw mut old) ;
+} pub unsafe fn operator_post_inc_9 ( this: LvalueRef<Self> , __return: *mut std_regex_iterator___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____char__std_regex_traits_char__ , mut _a0 : i32 , ) { let this =  this.as_ptr() as *mut std_regex_iterator___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____char__std_regex_traits_char__  ; let old: *mut std_regex_iterator___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____char__std_regex_traits_char__  = __return as *mut std_regex_iterator___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____char__std_regex_traits_char__ ; __return .write ( ( * this ) .clone() ) ;
+; let _returned_old = ::libcc2rs::ReturnGuard::new({ let __object = __return; move || { Destructible::destroy(ReferenceBinding::bind_lvalue(__object.add(0))); } }) ;
 ;
 std_regex_iterator___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____char__std_regex_traits_char__ :: operator_inc_8 ( LvalueRef::bind(&raw mut ( * this ) ) , ) ;
-std_regex_iterator___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____char__std_regex_traits_char__::constructor_6(__return, RvalueRef::bind(& mut old )) ;
-return ;
+_returned_old.release(); return ;
 ;
 } unsafe fn extend_prefix ( this: LvalueRef<Self> , previous : ParameterObject<RandomAccessIterator<libc::c_char> > , ) { let previous =  previous.as_ptr() as *mut RandomAccessIterator<libc::c_char>  ; let this =  this.as_ptr() as *mut std_regex_iterator___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____char__std_regex_traits_char__  ; CopyAssignable::copy_assign((& mut ( * this ) . match__ . prefix_ . first ).bind_lvalue(), (previous ).bind_lvalue_const()).as_ptr() ;
 ( * this ) . match__ . prefix_ . matched = NotEqualComparable::is_not_equal((& mut ( * this ) . match__ . prefix_ . first ).bind_lvalue_const(), (& mut ( * this ) . match__ . prefix_ . second ).bind_lvalue_const()) ;
@@ -12930,9 +13017,10 @@ impl std_match_results_const_char_ptr__std_allocator_std_sub_match_const_char_pt
         let mut result: Vec<libc::c_char> = vec![0];
         let _dtor_result = DestroyGuard::new(&raw mut result);
         {
+            let __object = this;
             let _first: *const libc::c_char = fmt;
             let _last: *const libc::c_char = fmt.offset((char_traits_length_97(fmt)) as isize);
-            std_match_results_const_char_ptr__std_allocator_std_sub_match_const_char_ptr___::format_17_class_std_back_insert_iterator_class_std_basic_string_char___ ( LvalueRef::bind(this ) , back_inserter_0 ( LvalueRef ::bind ( & mut result ) , ) , _first , _last , flags , )
+            std_match_results_const_char_ptr__std_allocator_std_sub_match_const_char_ptr___::format_17_class_std_back_insert_iterator_class_std_basic_string_char___ ( LvalueRef::bind(__object) , back_inserter_0 ( LvalueRef ::bind ( & mut result ) , ) , _first , _last , flags , )
         };
         __return.write(std::mem::replace(&mut result, vec![0]));
         return;
@@ -13482,7 +13570,7 @@ CxxVector::push_back((& mut ( * this ) . frames_ ).bind_lvalue(),  f  ) ;
 } unsafe fn step ( this: LvalueRef<Self> , mut id : i64 , ) -> i64 { let this =  this.as_ptr() as *mut std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_regex_traits_char__  ; let state : std___cpp2rust_regex_state =  *(( * ( * this ) . automaton_ ) . states ).element(   id as usize    )  ;
 ;
 ;
-'switch: { match { state . opcode  } { __v if __v == std___cpp2rust_regex_opcode_match  => { if (   ( ( * this ) . current_ ) == ( ( * this ) . end_ )   ) || ( ! (   { let _c: libc::c_char  =   { let _position: i64  = ( * this ) . current_ ; std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_regex_traits_char__::at_8 ( LvalueRef::bind(( this ) .cast_const() ) , _position , ) }   ; let _traits: *const std_regex_traits_char_  = & ( * ( * this ) . automaton_ ) . traits ; std___cpp2rust_regex_matcher_std_regex_traits_char__::matches ( LvalueRef::bind(&raw const (*(( * ( * this ) . automaton_ ) . matchers ).element( state . index  )) ) , _c , LvalueRef ::bind ( _traits ) , ) }   ) ) { return   - 1_i32 as i64   ;
+'switch: { match { state . opcode  } { __v if __v == std___cpp2rust_regex_opcode_match  => { if (   ( ( * this ) . current_ ) == ( ( * this ) . end_ )   ) || ( ! (   { let __object = &raw const (*(( * ( * this ) . automaton_ ) . matchers ).element( state . index  )) ; let _c: libc::c_char  =   { let _position: i64  = ( * this ) . current_ ; std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_regex_traits_char__::at_8 ( LvalueRef::bind(( this ) .cast_const() ) , _position , ) }   ; let _traits: *const std_regex_traits_char_  = & ( * ( * this ) . automaton_ ) . traits ; std___cpp2rust_regex_matcher_std_regex_traits_char__::matches ( LvalueRef::bind(__object) , _c , LvalueRef ::bind ( _traits ) , ) }   ) ) { return   - 1_i32 as i64   ;
 } ( * this ) . current_ .prefix_inc() ;
 return state . next ;
 }, __v if __v == std___cpp2rust_regex_opcode_repeat  => { if state . negated { std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_regex_traits_char__::push ( LvalueRef::bind(this ) , std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_regex_traits_char___frame_kind_lazy_repeat , id , 0_i64 , 0 , false , ) ;
@@ -13490,10 +13578,10 @@ return state . next ;
 } return if std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_regex_traits_char__::may_repeat ( LvalueRef::bind(this ) , id , std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_regex_traits_char___frame_kind_repeat , ) { state . alt } else { state . next } ;
 }, __v if __v == std___cpp2rust_regex_opcode_alternative  => { std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_regex_traits_char__::push ( LvalueRef::bind(this ) , std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_regex_traits_char___frame_kind_alternative , id , 0_i64 , 0 , false , ) ;
 return state . alt ;
-}, __v if __v == std___cpp2rust_regex_opcode_subexpr_begin  => {   { let _id: i64  =   state . index as i64   ; let _position: i64  = (*(( * this ) . captures_ ).element( state . index  )) . first ; std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_regex_traits_char__::push ( LvalueRef::bind(this ) , std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_regex_traits_char___frame_kind_subexpr_begin , _id , _position , 0 , false , ) }   ;
+}, __v if __v == std___cpp2rust_regex_opcode_subexpr_begin  => {   { let __object = this ; let _id: i64  =   state . index as i64   ; let _position: i64  = (*(( * this ) . captures_ ).element( state . index  )) . first ; std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_regex_traits_char__::push ( LvalueRef::bind(__object) , std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_regex_traits_char___frame_kind_subexpr_begin , _id , _position , 0 , false , ) }   ;
 (*(( * this ) . captures_ ).element( state . index  )) . first = ( * this ) . current_ ;
 return state . next ;
-}, __v if __v == std___cpp2rust_regex_opcode_subexpr_end  => {   { let _id: i64  =   state . index as i64   ; let _position: i64  = (*(( * this ) . captures_ ).element( state . index  )) . second ; let _flag: bool  = (*(( * this ) . captures_ ).element( state . index  )) . matched ; std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_regex_traits_char__::push ( LvalueRef::bind(this ) , std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_regex_traits_char___frame_kind_subexpr_end , _id , _position , 0 , _flag , ) }   ;
+}, __v if __v == std___cpp2rust_regex_opcode_subexpr_end  => {   { let __object = this ; let _id: i64  =   state . index as i64   ; let _position: i64  = (*(( * this ) . captures_ ).element( state . index  )) . second ; let _flag: bool  = (*(( * this ) . captures_ ).element( state . index  )) . matched ; std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_regex_traits_char__::push ( LvalueRef::bind(__object) , std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_regex_traits_char___frame_kind_subexpr_end , _id , _position , 0 , _flag , ) }   ;
 (*(( * this ) . captures_ ).element( state . index  )) . second = ( * this ) . current_ ;
 (*(( * this ) . captures_ ).element( state . index  )) . matched = true ;
 return state . next ;
@@ -13501,7 +13589,7 @@ return state . next ;
 }, __v if __v == std___cpp2rust_regex_opcode_line_end  => { return if std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_regex_traits_char__::at_line_end ( LvalueRef::bind(( this ) .cast_const() ) , ) { state . next } else {   - 1_i32 as i64   } ;
 }, __v if __v == std___cpp2rust_regex_opcode_word_boundary  => { return if   (   std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_regex_traits_char__::at_word_boundary ( LvalueRef::bind(( this ) .cast_const() ) , ) as i32   ) != (   state . negated as i32   )   { state . next } else {   - 1_i32 as i64   } ;
 }, __v if __v == std___cpp2rust_regex_opcode_lookahead  => { return if   (   std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_regex_traits_char__::look_ahead ( LvalueRef::bind(this ) , state . alt , ) as i32   ) != (   state . negated as i32   )   { state . next } else {   - 1_i32 as i64   } ;
-}, __v if __v == std___cpp2rust_regex_opcode_backref  => { return if   { let _group: *const std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_regex_traits_char___capture  = & (*(( * this ) . captures_ ).element( state . index  )) ; std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_regex_traits_char__::match_back_reference ( LvalueRef::bind(this ) , LvalueRef ::bind ( _group ) , ) }   { state . next } else {   - 1_i32 as i64   } ;
+}, __v if __v == std___cpp2rust_regex_opcode_backref  => { return if   { let __object = this ; let _group: *const std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_regex_traits_char___capture  = & (*(( * this ) . captures_ ).element( state . index  )) ; std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_regex_traits_char__::match_back_reference ( LvalueRef::bind(__object) , LvalueRef ::bind ( _group ) , ) }   { state . next } else {   - 1_i32 as i64   } ;
 }, __v if __v == std___cpp2rust_regex_opcode_accept  => { std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_regex_traits_char__::accept ( LvalueRef::bind(this ) , ) ;
 return   - 1_i32 as i64   ;
 }, _ => { return state . next ;
@@ -13627,12 +13715,12 @@ return matches ;
 } unsafe fn is_word ( this: LvalueRef<Const<Self>> , mut c : libc::c_char , ) -> bool { let this =  this.as_ptr() as *const std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_regex_traits_char__  ; let name : [ libc::c_char ; 1] = [   ( 'w' as libc::c_char ) as libc::c_char   , ] ;
 ;
 ;
-return   { let _mask: u32  =   { let _first: *const libc::c_char  = name .as_ptr() ; let _last: *const libc::c_char  = name .as_ptr() . offset ( ( 1 ) as isize ) ; std_regex_traits_char_::lookup_classname_8_const_char_ptr ( LvalueRef::bind(&raw const ( * ( * this ) . automaton_ ) . traits ) , _first , _last , false , ) }   ; std_regex_traits_char_::isctype ( LvalueRef::bind(&raw const ( * ( * this ) . automaton_ ) . traits ) , c , _mask , ) }   ;
+return   { let __object = &raw const ( * ( * this ) . automaton_ ) . traits ; let _mask: u32  =   { let _first: *const libc::c_char  = name .as_ptr() ; let _last: *const libc::c_char  = name .as_ptr() . offset ( ( 1 ) as isize ) ; std_regex_traits_char_::lookup_classname_8_const_char_ptr ( LvalueRef::bind(&raw const ( * ( * this ) . automaton_ ) . traits ) , _first , _last , false , ) }   ; std_regex_traits_char_::isctype ( LvalueRef::bind(__object) , c , _mask , ) }   ;
 } unsafe fn at_word_boundary ( this: LvalueRef<Const<Self>> , ) -> bool { let this =  this.as_ptr() as *const std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_regex_traits_char__  ; if (   (   ( ( * this ) . current_ ) == ( ( * this ) . begin_ )   ) && (   (   (   { let _a: std_regex_constants_match_flag_type  = ( * this ) . flags_ ; operator_bitand_65 ( _a ,  4 as std_regex_constants_match_flag_type   , ) }   ) as u32   ) != ( 0_u32 )   )   ) || (   (   ( ( * this ) . current_ ) == ( ( * this ) . end_ )   ) && (   (   (   { let _a: std_regex_constants_match_flag_type  = ( * this ) . flags_ ; operator_bitand_65 ( _a ,  8 as std_regex_constants_match_flag_type   , ) }   ) as u32   ) != ( 0_u32 )   )   ) { return false ;
-} let left : bool = (   (   ( ( * this ) . current_ ) != ( ( * this ) . begin_ )   ) || (   (   (   { let _a: std_regex_constants_match_flag_type  = ( * this ) . flags_ ; operator_bitand_65 ( _a ,  128 as std_regex_constants_match_flag_type   , ) }   ) as u32   ) != ( 0_u32 )   )   ) && (   { let _c: libc::c_char  = std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_regex_traits_char__::previous ( LvalueRef::bind(this ) , ) ; std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_regex_traits_char__::is_word ( LvalueRef::bind(this ) , _c , ) }   ) ;
+} let left : bool = (   (   ( ( * this ) . current_ ) != ( ( * this ) . begin_ )   ) || (   (   (   { let _a: std_regex_constants_match_flag_type  = ( * this ) . flags_ ; operator_bitand_65 ( _a ,  128 as std_regex_constants_match_flag_type   , ) }   ) as u32   ) != ( 0_u32 )   )   ) && (   { let __object = this ; let _c: libc::c_char  = std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_regex_traits_char__::previous ( LvalueRef::bind(this ) , ) ; std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_regex_traits_char__::is_word ( LvalueRef::bind(__object) , _c , ) }   ) ;
 ;
 ;
-let right : bool = (   ( ( * this ) . current_ ) != ( ( * this ) . end_ )   ) && (   { let _c: libc::c_char  =   { let _position: i64  = ( * this ) . current_ ; std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_regex_traits_char__::at_8 ( LvalueRef::bind(this ) , _position , ) }   ; std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_regex_traits_char__::is_word ( LvalueRef::bind(this ) , _c , ) }   ) ;
+let right : bool = (   ( ( * this ) . current_ ) != ( ( * this ) . end_ )   ) && (   { let __object = this ; let _c: libc::c_char  =   { let _position: i64  = ( * this ) . current_ ; std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_regex_traits_char__::at_8 ( LvalueRef::bind(this ) , _position , ) }   ; std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_regex_traits_char__::is_word ( LvalueRef::bind(__object) , _c , ) }   ) ;
 ;
 ;
 return   (   left as i32   ) != (   right as i32   )   ;
@@ -13928,6 +14016,8 @@ impl std___cpp2rust_regex_executor_const_char_ptr__std_regex_traits_char__ {
                 __v if __v == std___cpp2rust_regex_opcode_match => {
                     if (((*this).current_) == ((*this).end_))
                         || (!({
+                            let __object =
+                                &raw const (*((*(*this).automaton_).matchers).element(state.index));
                             let _c: libc::c_char = {
                                 let _position: i64 = (*this).current_;
                                 std___cpp2rust_regex_executor_const_char_ptr__std_regex_traits_char__::at_8 ( LvalueRef::bind(( this ) .cast_const() ) , _position , )
@@ -13935,10 +14025,7 @@ impl std___cpp2rust_regex_executor_const_char_ptr__std_regex_traits_char__ {
                             let _traits: *const std_regex_traits_char_ =
                                 &(*(*this).automaton_).traits;
                             std___cpp2rust_regex_matcher_std_regex_traits_char__::matches(
-                                LvalueRef::bind(
-                                    &raw const (*((*(*this).automaton_).matchers)
-                                        .element(state.index)),
-                                ),
+                                LvalueRef::bind(__object),
                                 _c,
                                 LvalueRef::bind(_traits),
                             )
@@ -13962,19 +14049,21 @@ impl std___cpp2rust_regex_executor_const_char_ptr__std_regex_traits_char__ {
                 }
                 __v if __v == std___cpp2rust_regex_opcode_subexpr_begin => {
                     {
+                        let __object = this;
                         let _id: i64 = state.index as i64;
                         let _position: i64 = (*((*this).captures_).element(state.index)).first;
-                        std___cpp2rust_regex_executor_const_char_ptr__std_regex_traits_char__::push ( LvalueRef::bind(this ) , std___cpp2rust_regex_executor_const_char_ptr__std_regex_traits_char___frame_kind_subexpr_begin , _id , _position , 0 , false , )
+                        std___cpp2rust_regex_executor_const_char_ptr__std_regex_traits_char__::push ( LvalueRef::bind(__object) , std___cpp2rust_regex_executor_const_char_ptr__std_regex_traits_char___frame_kind_subexpr_begin , _id , _position , 0 , false , )
                     };
                     (*((*this).captures_).element(state.index)).first = (*this).current_;
                     return state.next;
                 }
                 __v if __v == std___cpp2rust_regex_opcode_subexpr_end => {
                     {
+                        let __object = this;
                         let _id: i64 = state.index as i64;
                         let _position: i64 = (*((*this).captures_).element(state.index)).second;
                         let _flag: bool = (*((*this).captures_).element(state.index)).matched;
-                        std___cpp2rust_regex_executor_const_char_ptr__std_regex_traits_char__::push ( LvalueRef::bind(this ) , std___cpp2rust_regex_executor_const_char_ptr__std_regex_traits_char___frame_kind_subexpr_end , _id , _position , 0 , _flag , )
+                        std___cpp2rust_regex_executor_const_char_ptr__std_regex_traits_char__::push ( LvalueRef::bind(__object) , std___cpp2rust_regex_executor_const_char_ptr__std_regex_traits_char___frame_kind_subexpr_end , _id , _position , 0 , _flag , )
                     };
                     (*((*this).captures_).element(state.index)).second = (*this).current_;
                     (*((*this).captures_).element(state.index)).matched = true;
@@ -13994,8 +14083,9 @@ impl std___cpp2rust_regex_executor_const_char_ptr__std_regex_traits_char__ {
                 }
                 __v if __v == std___cpp2rust_regex_opcode_backref => {
                     return if {
+                        let __object = this;
                         let _group: *const std___cpp2rust_regex_executor_const_char_ptr__std_regex_traits_char___capture  = & (*(( * this ) . captures_ ).element( state . index  )) ;
-                        std___cpp2rust_regex_executor_const_char_ptr__std_regex_traits_char__::match_back_reference ( LvalueRef::bind(this ) , LvalueRef ::bind ( _group ) , )
+                        std___cpp2rust_regex_executor_const_char_ptr__std_regex_traits_char__::match_back_reference ( LvalueRef::bind(__object) , LvalueRef ::bind ( _group ) , )
                     } {
                         state.next
                     } else {
@@ -14352,6 +14442,7 @@ return   - 1_i32 as i64   ;
             as *const std___cpp2rust_regex_executor_const_char_ptr__std_regex_traits_char__;
         let name: [libc::c_char; 1] = [('w' as libc::c_char) as libc::c_char];
         return {
+            let __object = &raw const (*(*this).automaton_).traits;
             let _mask: u32 = {
                 let _first: *const libc::c_char = name.as_ptr();
                 let _last: *const libc::c_char = name.as_ptr().offset((1) as isize);
@@ -14362,11 +14453,7 @@ return   - 1_i32 as i64   ;
                     false,
                 )
             };
-            std_regex_traits_char_::isctype(
-                LvalueRef::bind(&raw const (*(*this).automaton_).traits),
-                c,
-                _mask,
-            )
+            std_regex_traits_char_::isctype(LvalueRef::bind(__object), c, _mask)
         };
     }
     unsafe fn at_word_boundary(this: LvalueRef<Const<Self>>) -> bool {
@@ -14394,17 +14481,19 @@ return   - 1_i32 as i64   ;
             }) as u32)
                 != (0_u32)))
             && ({
+                let __object = this;
                 let _c: libc::c_char =
                     std___cpp2rust_regex_executor_const_char_ptr__std_regex_traits_char__::previous(
                         LvalueRef::bind(this),
                     );
                 std___cpp2rust_regex_executor_const_char_ptr__std_regex_traits_char__::is_word(
-                    LvalueRef::bind(this),
+                    LvalueRef::bind(__object),
                     _c,
                 )
             });
         let right: bool = (((*this).current_) != ((*this).end_))
             && ({
+                let __object = this;
                 let _c: libc::c_char = {
                     let _position: i64 = (*this).current_;
                     std___cpp2rust_regex_executor_const_char_ptr__std_regex_traits_char__::at_8(
@@ -14413,7 +14502,7 @@ return   - 1_i32 as i64   ;
                     )
                 };
                 std___cpp2rust_regex_executor_const_char_ptr__std_regex_traits_char__::is_word(
-                    LvalueRef::bind(this),
+                    LvalueRef::bind(__object),
                     _c,
                 )
             });
@@ -14546,7 +14635,7 @@ CxxVector::push_back((& mut ( * this ) . frames_ ).bind_lvalue(),  f  ) ;
 } unsafe fn step ( this: LvalueRef<Self> , mut id : i64 , ) -> i64 { let this =  this.as_ptr() as *mut std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_char_ptr__std_basic_string_char____std_regex_traits_char__  ; let state : std___cpp2rust_regex_state =  *(( * ( * this ) . automaton_ ) . states ).element(   id as usize    )  ;
 ;
 ;
-'switch: { match { state . opcode  } { __v if __v == std___cpp2rust_regex_opcode_match  => { if (   ( ( * this ) . current_ ) == ( ( * this ) . end_ )   ) || ( ! (   { let _c: libc::c_char  =   { let _position: i64  = ( * this ) . current_ ; std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_char_ptr__std_basic_string_char____std_regex_traits_char__::at_8 ( LvalueRef::bind(( this ) .cast_const() ) , _position , ) }   ; let _traits: *const std_regex_traits_char_  = & ( * ( * this ) . automaton_ ) . traits ; std___cpp2rust_regex_matcher_std_regex_traits_char__::matches ( LvalueRef::bind(&raw const (*(( * ( * this ) . automaton_ ) . matchers ).element( state . index  )) ) , _c , LvalueRef ::bind ( _traits ) , ) }   ) ) { return   - 1_i32 as i64   ;
+'switch: { match { state . opcode  } { __v if __v == std___cpp2rust_regex_opcode_match  => { if (   ( ( * this ) . current_ ) == ( ( * this ) . end_ )   ) || ( ! (   { let __object = &raw const (*(( * ( * this ) . automaton_ ) . matchers ).element( state . index  )) ; let _c: libc::c_char  =   { let _position: i64  = ( * this ) . current_ ; std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_char_ptr__std_basic_string_char____std_regex_traits_char__::at_8 ( LvalueRef::bind(( this ) .cast_const() ) , _position , ) }   ; let _traits: *const std_regex_traits_char_  = & ( * ( * this ) . automaton_ ) . traits ; std___cpp2rust_regex_matcher_std_regex_traits_char__::matches ( LvalueRef::bind(__object) , _c , LvalueRef ::bind ( _traits ) , ) }   ) ) { return   - 1_i32 as i64   ;
 } ( * this ) . current_ .prefix_inc() ;
 return state . next ;
 }, __v if __v == std___cpp2rust_regex_opcode_repeat  => { if state . negated { std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_char_ptr__std_basic_string_char____std_regex_traits_char__::push ( LvalueRef::bind(this ) , std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_char_ptr__std_basic_string_char____std_regex_traits_char___frame_kind_lazy_repeat , id , 0_i64 , 0 , false , ) ;
@@ -14554,10 +14643,10 @@ return state . next ;
 } return if std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_char_ptr__std_basic_string_char____std_regex_traits_char__::may_repeat ( LvalueRef::bind(this ) , id , std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_char_ptr__std_basic_string_char____std_regex_traits_char___frame_kind_repeat , ) { state . alt } else { state . next } ;
 }, __v if __v == std___cpp2rust_regex_opcode_alternative  => { std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_char_ptr__std_basic_string_char____std_regex_traits_char__::push ( LvalueRef::bind(this ) , std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_char_ptr__std_basic_string_char____std_regex_traits_char___frame_kind_alternative , id , 0_i64 , 0 , false , ) ;
 return state . alt ;
-}, __v if __v == std___cpp2rust_regex_opcode_subexpr_begin  => {   { let _id: i64  =   state . index as i64   ; let _position: i64  = (*(( * this ) . captures_ ).element( state . index  )) . first ; std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_char_ptr__std_basic_string_char____std_regex_traits_char__::push ( LvalueRef::bind(this ) , std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_char_ptr__std_basic_string_char____std_regex_traits_char___frame_kind_subexpr_begin , _id , _position , 0 , false , ) }   ;
+}, __v if __v == std___cpp2rust_regex_opcode_subexpr_begin  => {   { let __object = this ; let _id: i64  =   state . index as i64   ; let _position: i64  = (*(( * this ) . captures_ ).element( state . index  )) . first ; std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_char_ptr__std_basic_string_char____std_regex_traits_char__::push ( LvalueRef::bind(__object) , std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_char_ptr__std_basic_string_char____std_regex_traits_char___frame_kind_subexpr_begin , _id , _position , 0 , false , ) }   ;
 (*(( * this ) . captures_ ).element( state . index  )) . first = ( * this ) . current_ ;
 return state . next ;
-}, __v if __v == std___cpp2rust_regex_opcode_subexpr_end  => {   { let _id: i64  =   state . index as i64   ; let _position: i64  = (*(( * this ) . captures_ ).element( state . index  )) . second ; let _flag: bool  = (*(( * this ) . captures_ ).element( state . index  )) . matched ; std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_char_ptr__std_basic_string_char____std_regex_traits_char__::push ( LvalueRef::bind(this ) , std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_char_ptr__std_basic_string_char____std_regex_traits_char___frame_kind_subexpr_end , _id , _position , 0 , _flag , ) }   ;
+}, __v if __v == std___cpp2rust_regex_opcode_subexpr_end  => {   { let __object = this ; let _id: i64  =   state . index as i64   ; let _position: i64  = (*(( * this ) . captures_ ).element( state . index  )) . second ; let _flag: bool  = (*(( * this ) . captures_ ).element( state . index  )) . matched ; std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_char_ptr__std_basic_string_char____std_regex_traits_char__::push ( LvalueRef::bind(__object) , std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_char_ptr__std_basic_string_char____std_regex_traits_char___frame_kind_subexpr_end , _id , _position , 0 , _flag , ) }   ;
 (*(( * this ) . captures_ ).element( state . index  )) . second = ( * this ) . current_ ;
 (*(( * this ) . captures_ ).element( state . index  )) . matched = true ;
 return state . next ;
@@ -14565,7 +14654,7 @@ return state . next ;
 }, __v if __v == std___cpp2rust_regex_opcode_line_end  => { return if std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_char_ptr__std_basic_string_char____std_regex_traits_char__::at_line_end ( LvalueRef::bind(( this ) .cast_const() ) , ) { state . next } else {   - 1_i32 as i64   } ;
 }, __v if __v == std___cpp2rust_regex_opcode_word_boundary  => { return if   (   std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_char_ptr__std_basic_string_char____std_regex_traits_char__::at_word_boundary ( LvalueRef::bind(( this ) .cast_const() ) , ) as i32   ) != (   state . negated as i32   )   { state . next } else {   - 1_i32 as i64   } ;
 }, __v if __v == std___cpp2rust_regex_opcode_lookahead  => { return if   (   std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_char_ptr__std_basic_string_char____std_regex_traits_char__::look_ahead ( LvalueRef::bind(this ) , state . alt , ) as i32   ) != (   state . negated as i32   )   { state . next } else {   - 1_i32 as i64   } ;
-}, __v if __v == std___cpp2rust_regex_opcode_backref  => { return if   { let _group: *const std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_char_ptr__std_basic_string_char____std_regex_traits_char___capture  = & (*(( * this ) . captures_ ).element( state . index  )) ; std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_char_ptr__std_basic_string_char____std_regex_traits_char__::match_back_reference ( LvalueRef::bind(this ) , LvalueRef ::bind ( _group ) , ) }   { state . next } else {   - 1_i32 as i64   } ;
+}, __v if __v == std___cpp2rust_regex_opcode_backref  => { return if   { let __object = this ; let _group: *const std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_char_ptr__std_basic_string_char____std_regex_traits_char___capture  = & (*(( * this ) . captures_ ).element( state . index  )) ; std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_char_ptr__std_basic_string_char____std_regex_traits_char__::match_back_reference ( LvalueRef::bind(__object) , LvalueRef ::bind ( _group ) , ) }   { state . next } else {   - 1_i32 as i64   } ;
 }, __v if __v == std___cpp2rust_regex_opcode_accept  => { std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_char_ptr__std_basic_string_char____std_regex_traits_char__::accept ( LvalueRef::bind(this ) , ) ;
 return   - 1_i32 as i64   ;
 }, _ => { return state . next ;
@@ -14691,12 +14780,12 @@ return matches ;
 } unsafe fn is_word ( this: LvalueRef<Const<Self>> , mut c : libc::c_char , ) -> bool { let this =  this.as_ptr() as *const std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_char_ptr__std_basic_string_char____std_regex_traits_char__  ; let name : [ libc::c_char ; 1] = [   ( 'w' as libc::c_char ) as libc::c_char   , ] ;
 ;
 ;
-return   { let _mask: u32  =   { let _first: *const libc::c_char  = name .as_ptr() ; let _last: *const libc::c_char  = name .as_ptr() . offset ( ( 1 ) as isize ) ; std_regex_traits_char_::lookup_classname_8_const_char_ptr ( LvalueRef::bind(&raw const ( * ( * this ) . automaton_ ) . traits ) , _first , _last , false , ) }   ; std_regex_traits_char_::isctype ( LvalueRef::bind(&raw const ( * ( * this ) . automaton_ ) . traits ) , c , _mask , ) }   ;
+return   { let __object = &raw const ( * ( * this ) . automaton_ ) . traits ; let _mask: u32  =   { let _first: *const libc::c_char  = name .as_ptr() ; let _last: *const libc::c_char  = name .as_ptr() . offset ( ( 1 ) as isize ) ; std_regex_traits_char_::lookup_classname_8_const_char_ptr ( LvalueRef::bind(&raw const ( * ( * this ) . automaton_ ) . traits ) , _first , _last , false , ) }   ; std_regex_traits_char_::isctype ( LvalueRef::bind(__object) , c , _mask , ) }   ;
 } unsafe fn at_word_boundary ( this: LvalueRef<Const<Self>> , ) -> bool { let this =  this.as_ptr() as *const std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_char_ptr__std_basic_string_char____std_regex_traits_char__  ; if (   (   ( ( * this ) . current_ ) == ( ( * this ) . begin_ )   ) && (   (   (   { let _a: std_regex_constants_match_flag_type  = ( * this ) . flags_ ; operator_bitand_65 ( _a ,  4 as std_regex_constants_match_flag_type   , ) }   ) as u32   ) != ( 0_u32 )   )   ) || (   (   ( ( * this ) . current_ ) == ( ( * this ) . end_ )   ) && (   (   (   { let _a: std_regex_constants_match_flag_type  = ( * this ) . flags_ ; operator_bitand_65 ( _a ,  8 as std_regex_constants_match_flag_type   , ) }   ) as u32   ) != ( 0_u32 )   )   ) { return false ;
-} let left : bool = (   (   ( ( * this ) . current_ ) != ( ( * this ) . begin_ )   ) || (   (   (   { let _a: std_regex_constants_match_flag_type  = ( * this ) . flags_ ; operator_bitand_65 ( _a ,  128 as std_regex_constants_match_flag_type   , ) }   ) as u32   ) != ( 0_u32 )   )   ) && (   { let _c: libc::c_char  = std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_char_ptr__std_basic_string_char____std_regex_traits_char__::previous ( LvalueRef::bind(this ) , ) ; std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_char_ptr__std_basic_string_char____std_regex_traits_char__::is_word ( LvalueRef::bind(this ) , _c , ) }   ) ;
+} let left : bool = (   (   ( ( * this ) . current_ ) != ( ( * this ) . begin_ )   ) || (   (   (   { let _a: std_regex_constants_match_flag_type  = ( * this ) . flags_ ; operator_bitand_65 ( _a ,  128 as std_regex_constants_match_flag_type   , ) }   ) as u32   ) != ( 0_u32 )   )   ) && (   { let __object = this ; let _c: libc::c_char  = std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_char_ptr__std_basic_string_char____std_regex_traits_char__::previous ( LvalueRef::bind(this ) , ) ; std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_char_ptr__std_basic_string_char____std_regex_traits_char__::is_word ( LvalueRef::bind(__object) , _c , ) }   ) ;
 ;
 ;
-let right : bool = (   ( ( * this ) . current_ ) != ( ( * this ) . end_ )   ) && (   { let _c: libc::c_char  =   { let _position: i64  = ( * this ) . current_ ; std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_char_ptr__std_basic_string_char____std_regex_traits_char__::at_8 ( LvalueRef::bind(this ) , _position , ) }   ; std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_char_ptr__std_basic_string_char____std_regex_traits_char__::is_word ( LvalueRef::bind(this ) , _c , ) }   ) ;
+let right : bool = (   ( ( * this ) . current_ ) != ( ( * this ) . end_ )   ) && (   { let __object = this ; let _c: libc::c_char  =   { let _position: i64  = ( * this ) . current_ ; std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_char_ptr__std_basic_string_char____std_regex_traits_char__::at_8 ( LvalueRef::bind(this ) , _position , ) }   ; std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_char_ptr__std_basic_string_char____std_regex_traits_char__::is_word ( LvalueRef::bind(__object) , _c , ) }   ) ;
 ;
 ;
 return   (   left as i32   ) != (   right as i32   )   ;
@@ -14920,6 +15009,8 @@ impl
                 __v if __v == std___cpp2rust_regex_opcode_match => {
                     if (((*this).current_) == ((*this).end_))
                         || (!({
+                            let __object =
+                                &raw const (*((*(*this).automaton_).matchers).element(state.index));
                             let _c: libc::c_char = {
                                 let _position: i64 = (*this).current_;
                                 std___cpp2rust_regex_executor_std___cpp2rust_list_iterator_char__true___std_regex_traits_char__::at_8 ( LvalueRef::bind(( this ) .cast_const() ) , _position , )
@@ -14927,10 +15018,7 @@ impl
                             let _traits: *const std_regex_traits_char_ =
                                 &(*(*this).automaton_).traits;
                             std___cpp2rust_regex_matcher_std_regex_traits_char__::matches(
-                                LvalueRef::bind(
-                                    &raw const (*((*(*this).automaton_).matchers)
-                                        .element(state.index)),
-                                ),
+                                LvalueRef::bind(__object),
                                 _c,
                                 LvalueRef::bind(_traits),
                             )
@@ -14954,19 +15042,21 @@ impl
                 }
                 __v if __v == std___cpp2rust_regex_opcode_subexpr_begin => {
                     {
+                        let __object = this;
                         let _id: i64 = state.index as i64;
                         let _position: i64 = (*((*this).captures_).element(state.index)).first;
-                        std___cpp2rust_regex_executor_std___cpp2rust_list_iterator_char__true___std_regex_traits_char__::push ( LvalueRef::bind(this ) , std___cpp2rust_regex_executor_std___cpp2rust_list_iterator_char__true___std_regex_traits_char___frame_kind_subexpr_begin , _id , _position , 0 , false , )
+                        std___cpp2rust_regex_executor_std___cpp2rust_list_iterator_char__true___std_regex_traits_char__::push ( LvalueRef::bind(__object) , std___cpp2rust_regex_executor_std___cpp2rust_list_iterator_char__true___std_regex_traits_char___frame_kind_subexpr_begin , _id , _position , 0 , false , )
                     };
                     (*((*this).captures_).element(state.index)).first = (*this).current_;
                     return state.next;
                 }
                 __v if __v == std___cpp2rust_regex_opcode_subexpr_end => {
                     {
+                        let __object = this;
                         let _id: i64 = state.index as i64;
                         let _position: i64 = (*((*this).captures_).element(state.index)).second;
                         let _flag: bool = (*((*this).captures_).element(state.index)).matched;
-                        std___cpp2rust_regex_executor_std___cpp2rust_list_iterator_char__true___std_regex_traits_char__::push ( LvalueRef::bind(this ) , std___cpp2rust_regex_executor_std___cpp2rust_list_iterator_char__true___std_regex_traits_char___frame_kind_subexpr_end , _id , _position , 0 , _flag , )
+                        std___cpp2rust_regex_executor_std___cpp2rust_list_iterator_char__true___std_regex_traits_char__::push ( LvalueRef::bind(__object) , std___cpp2rust_regex_executor_std___cpp2rust_list_iterator_char__true___std_regex_traits_char___frame_kind_subexpr_end , _id , _position , 0 , _flag , )
                     };
                     (*((*this).captures_).element(state.index)).second = (*this).current_;
                     (*((*this).captures_).element(state.index)).matched = true;
@@ -14986,8 +15076,9 @@ impl
                 }
                 __v if __v == std___cpp2rust_regex_opcode_backref => {
                     return if {
+                        let __object = this;
                         let _group: *const std___cpp2rust_regex_executor_std___cpp2rust_list_iterator_char__true___std_regex_traits_char___capture  = & (*(( * this ) . captures_ ).element( state . index  )) ;
-                        std___cpp2rust_regex_executor_std___cpp2rust_list_iterator_char__true___std_regex_traits_char__::match_back_reference ( LvalueRef::bind(this ) , LvalueRef ::bind ( _group ) , )
+                        std___cpp2rust_regex_executor_std___cpp2rust_list_iterator_char__true___std_regex_traits_char__::match_back_reference ( LvalueRef::bind(__object) , LvalueRef ::bind ( _group ) , )
                     } {
                         state.next
                     } else {
@@ -15273,6 +15364,7 @@ return   - 1_i32 as i64   ;
         let this =  this.as_ptr() as *const std___cpp2rust_regex_executor_std___cpp2rust_list_iterator_char__true___std_regex_traits_char__  ;
         let name: [libc::c_char; 1] = [('w' as libc::c_char) as libc::c_char];
         return {
+            let __object = &raw const (*(*this).automaton_).traits;
             let _mask: u32 = {
                 let _first: *const libc::c_char = name.as_ptr();
                 let _last: *const libc::c_char = name.as_ptr().offset((1) as isize);
@@ -15283,11 +15375,7 @@ return   - 1_i32 as i64   ;
                     false,
                 )
             };
-            std_regex_traits_char_::isctype(
-                LvalueRef::bind(&raw const (*(*this).automaton_).traits),
-                c,
-                _mask,
-            )
+            std_regex_traits_char_::isctype(LvalueRef::bind(__object), c, _mask)
         };
     }
     unsafe fn at_word_boundary(this: LvalueRef<Const<Self>>) -> bool {
@@ -15314,16 +15402,18 @@ return   - 1_i32 as i64   ;
             }) as u32)
                 != (0_u32)))
             && ({
+                let __object = this;
                 let _c: libc::c_char  = std___cpp2rust_regex_executor_std___cpp2rust_list_iterator_char__true___std_regex_traits_char__::previous ( LvalueRef::bind(this ) , ) ;
-                std___cpp2rust_regex_executor_std___cpp2rust_list_iterator_char__true___std_regex_traits_char__::is_word ( LvalueRef::bind(this ) , _c , )
+                std___cpp2rust_regex_executor_std___cpp2rust_list_iterator_char__true___std_regex_traits_char__::is_word ( LvalueRef::bind(__object) , _c , )
             });
         let right: bool = (((*this).current_) != ((*this).end_))
             && ({
+                let __object = this;
                 let _c: libc::c_char = {
                     let _position: i64 = (*this).current_;
                     std___cpp2rust_regex_executor_std___cpp2rust_list_iterator_char__true___std_regex_traits_char__::at_8 ( LvalueRef::bind(this ) , _position , )
                 };
-                std___cpp2rust_regex_executor_std___cpp2rust_list_iterator_char__true___std_regex_traits_char__::is_word ( LvalueRef::bind(this ) , _c , )
+                std___cpp2rust_regex_executor_std___cpp2rust_list_iterator_char__true___std_regex_traits_char__::is_word ( LvalueRef::bind(__object) , _c , )
             });
         return (left as i32) != (right as i32);
     }
@@ -15649,6 +15739,8 @@ impl std___cpp2rust_regex_executor_const_wchar_t_ptr__std_regex_traits_wchar_t__
                 __v if __v == std___cpp2rust_regex_opcode_match => {
                     if (((*this).current_) == ((*this).end_))
                         || (!({
+                            let __object =
+                                &raw const (*((*(*this).automaton_).matchers).element(state.index));
                             let _c: i32 = {
                                 let _position: i64 = (*this).current_;
                                 std___cpp2rust_regex_executor_const_wchar_t_ptr__std_regex_traits_wchar_t__::at_8 ( LvalueRef::bind(( this ) .cast_const() ) , _position , )
@@ -15656,10 +15748,7 @@ impl std___cpp2rust_regex_executor_const_wchar_t_ptr__std_regex_traits_wchar_t__
                             let _traits: *const std_regex_traits_wchar_t_ =
                                 &(*(*this).automaton_).traits;
                             std___cpp2rust_regex_matcher_std_regex_traits_wchar_t__::matches(
-                                LvalueRef::bind(
-                                    &raw const (*((*(*this).automaton_).matchers)
-                                        .element(state.index)),
-                                ),
+                                LvalueRef::bind(__object),
                                 _c,
                                 LvalueRef::bind(_traits),
                             )
@@ -15683,19 +15772,21 @@ impl std___cpp2rust_regex_executor_const_wchar_t_ptr__std_regex_traits_wchar_t__
                 }
                 __v if __v == std___cpp2rust_regex_opcode_subexpr_begin => {
                     {
+                        let __object = this;
                         let _id: i64 = state.index as i64;
                         let _position: i64 = (*((*this).captures_).element(state.index)).first;
-                        std___cpp2rust_regex_executor_const_wchar_t_ptr__std_regex_traits_wchar_t__::push ( LvalueRef::bind(this ) , std___cpp2rust_regex_executor_const_wchar_t_ptr__std_regex_traits_wchar_t___frame_kind_subexpr_begin , _id , _position , 0 , false , )
+                        std___cpp2rust_regex_executor_const_wchar_t_ptr__std_regex_traits_wchar_t__::push ( LvalueRef::bind(__object) , std___cpp2rust_regex_executor_const_wchar_t_ptr__std_regex_traits_wchar_t___frame_kind_subexpr_begin , _id , _position , 0 , false , )
                     };
                     (*((*this).captures_).element(state.index)).first = (*this).current_;
                     return state.next;
                 }
                 __v if __v == std___cpp2rust_regex_opcode_subexpr_end => {
                     {
+                        let __object = this;
                         let _id: i64 = state.index as i64;
                         let _position: i64 = (*((*this).captures_).element(state.index)).second;
                         let _flag: bool = (*((*this).captures_).element(state.index)).matched;
-                        std___cpp2rust_regex_executor_const_wchar_t_ptr__std_regex_traits_wchar_t__::push ( LvalueRef::bind(this ) , std___cpp2rust_regex_executor_const_wchar_t_ptr__std_regex_traits_wchar_t___frame_kind_subexpr_end , _id , _position , 0 , _flag , )
+                        std___cpp2rust_regex_executor_const_wchar_t_ptr__std_regex_traits_wchar_t__::push ( LvalueRef::bind(__object) , std___cpp2rust_regex_executor_const_wchar_t_ptr__std_regex_traits_wchar_t___frame_kind_subexpr_end , _id , _position , 0 , _flag , )
                     };
                     (*((*this).captures_).element(state.index)).second = (*this).current_;
                     (*((*this).captures_).element(state.index)).matched = true;
@@ -15715,8 +15806,9 @@ impl std___cpp2rust_regex_executor_const_wchar_t_ptr__std_regex_traits_wchar_t__
                 }
                 __v if __v == std___cpp2rust_regex_opcode_backref => {
                     return if {
+                        let __object = this;
                         let _group: *const std___cpp2rust_regex_executor_const_wchar_t_ptr__std_regex_traits_wchar_t___capture  = & (*(( * this ) . captures_ ).element( state . index  )) ;
-                        std___cpp2rust_regex_executor_const_wchar_t_ptr__std_regex_traits_wchar_t__::match_back_reference ( LvalueRef::bind(this ) , LvalueRef ::bind ( _group ) , )
+                        std___cpp2rust_regex_executor_const_wchar_t_ptr__std_regex_traits_wchar_t__::match_back_reference ( LvalueRef::bind(__object) , LvalueRef ::bind ( _group ) , )
                     } {
                         state.next
                     } else {
@@ -16047,6 +16139,7 @@ return   - 1_i32 as i64   ;
             as *const std___cpp2rust_regex_executor_const_wchar_t_ptr__std_regex_traits_wchar_t__;
         let name: [i32; 1] = [('w' as libc::c_char) as i32];
         return {
+            let __object = &raw const (*(*this).automaton_).traits;
             let _mask: u32 = {
                 let _first: *const i32 = name.as_ptr();
                 let _last: *const i32 = name.as_ptr().offset((1) as isize);
@@ -16057,11 +16150,7 @@ return   - 1_i32 as i64   ;
                     false,
                 )
             };
-            std_regex_traits_wchar_t_::isctype(
-                LvalueRef::bind(&raw const (*(*this).automaton_).traits),
-                c,
-                _mask,
-            )
+            std_regex_traits_wchar_t_::isctype(LvalueRef::bind(__object), c, _mask)
         };
     }
     unsafe fn at_word_boundary(this: LvalueRef<Const<Self>>) -> bool {
@@ -16089,20 +16178,22 @@ return   - 1_i32 as i64   ;
             }) as u32)
                 != (0_u32)))
             && ({
+                let __object = this;
                 let _c: i32  = std___cpp2rust_regex_executor_const_wchar_t_ptr__std_regex_traits_wchar_t__::previous ( LvalueRef::bind(this ) , ) ;
                 std___cpp2rust_regex_executor_const_wchar_t_ptr__std_regex_traits_wchar_t__::is_word(
-                    LvalueRef::bind(this),
+                    LvalueRef::bind(__object),
                     _c,
                 )
             });
         let right: bool = (((*this).current_) != ((*this).end_))
             && ({
+                let __object = this;
                 let _c: i32 = {
                     let _position: i64 = (*this).current_;
                     std___cpp2rust_regex_executor_const_wchar_t_ptr__std_regex_traits_wchar_t__::at_8 ( LvalueRef::bind(this ) , _position , )
                 };
                 std___cpp2rust_regex_executor_const_wchar_t_ptr__std_regex_traits_wchar_t__::is_word(
-                    LvalueRef::bind(this),
+                    LvalueRef::bind(__object),
                     _c,
                 )
             });
@@ -16491,19 +16582,17 @@ let suffix : std_sub_match___gnu_cxx___normal_iterator_const_char_ptr__std_basic
 ;
 ;
 std_regex_iterator___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____char__std_regex_traits_char__ :: operator_inc_8 ( LvalueRef::bind(&raw mut ( * this ) . position_ ) , ) ;
-if { temporary!(__tmp_193: std_regex_iterator___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____char__std_regex_traits_char__ = ZeroInitialization::zero_init());  { temporary!(__tmp_193, std_regex_iterator___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____char__std_regex_traits_char__::constructor_1(&raw mut __tmp_193) ); std_regex_iterator___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____char__std_regex_traits_char__ :: operator_ne ( LvalueRef::bind(&raw const ( * this ) . position_ ) , LvalueRef ::bind ( & mut __tmp_193 ) , ) }   } { std_regex_token_iterator___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____char__std_regex_traits_char__::load ( LvalueRef::bind(this ) , ) ;
+if { temporary!(__tmp_193: std_regex_iterator___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____char__std_regex_traits_char__ = ZeroInitialization::zero_init());  { let __object = &raw const ( * this ) . position_ ; temporary!(__tmp_193, std_regex_iterator___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____char__std_regex_traits_char__::constructor_1(&raw mut __tmp_193) ); std_regex_iterator___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____char__std_regex_traits_char__ :: operator_ne ( LvalueRef::bind(__object) , LvalueRef ::bind ( & mut __tmp_193 ) , ) }   } { std_regex_token_iterator___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____char__std_regex_traits_char__::load ( LvalueRef::bind(this ) , ) ;
 } else if ( std_regex_token_iterator___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____char__std_regex_traits_char__::has_unmatched ( LvalueRef::bind(( this ) .cast_const() ) , ) ) && ( NotEqualComparable::is_not_equal((& suffix . first ).bind_lvalue_const(), (& suffix . second ).bind_lvalue_const()) ) { ( * this ) . current_ = (suffix ).clone() ;
 ( * this ) . current_ . matched = true ;
 ( * this ) . at_suffix_ = true ;
 } else { ( * this ) . at_end_ = true ;
 } return LvalueRef ::bind ( & mut ( * this ) ) ;
-} pub unsafe fn operator_post_inc_14 ( this: LvalueRef<Self> , __return: *mut std_regex_token_iterator___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____char__std_regex_traits_char__ , mut _a0 : i32 , ) { let this =  this.as_ptr() as *mut std_regex_token_iterator___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____char__std_regex_traits_char__  ; let mut old : std_regex_token_iterator___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____char__std_regex_traits_char__ = ( * this ) .clone() ;
-;
-let _dtor_old = DestroyGuard::new(&raw mut old) ;
+} pub unsafe fn operator_post_inc_14 ( this: LvalueRef<Self> , __return: *mut std_regex_token_iterator___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____char__std_regex_traits_char__ , mut _a0 : i32 , ) { let this =  this.as_ptr() as *mut std_regex_token_iterator___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____char__std_regex_traits_char__  ; let old: *mut std_regex_token_iterator___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____char__std_regex_traits_char__  = __return as *mut std_regex_token_iterator___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____char__std_regex_traits_char__ ; __return .write ( ( * this ) .clone() ) ;
+; let _returned_old = ::libcc2rs::ReturnGuard::new({ let __object = __return; move || { Destructible::destroy(ReferenceBinding::bind_lvalue(__object.add(0))); } }) ;
 ;
 std_regex_token_iterator___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____char__std_regex_traits_char__ :: operator_inc_13 ( LvalueRef::bind(&raw mut ( * this ) ) , ) ;
-std_regex_token_iterator___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____char__std_regex_traits_char__::constructor_11(__return, RvalueRef::bind(& mut old )) ;
-return ;
+_returned_old.release(); return ;
 ;
 } unsafe fn has_unmatched ( this: LvalueRef<Const<Self>> , ) -> bool { let this =  this.as_ptr() as *const std_regex_token_iterator___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____char__std_regex_traits_char__  ; { let mut i : usize = 0_usize ;
 ;
@@ -16511,7 +16600,7 @@ return ;
 'loop_: while   ( i ) < ( (( * this ) . submatches_ ).size() )   { 'for_body: { if   (  *(( * this ) . submatches_ ).element( i  )  ) == ( - 1_i32 )   { return true ;
 } } i .prefix_inc() ;
 } } return false ;
-} unsafe fn start ( this: LvalueRef<Self> , first : ParameterObject<RandomAccessIterator<libc::c_char> > , last : ParameterObject<RandomAccessIterator<libc::c_char> > , ) { let first =  first.as_ptr() as *mut RandomAccessIterator<libc::c_char>  ; let last =  last.as_ptr() as *mut RandomAccessIterator<libc::c_char>  ; let this =  this.as_ptr() as *mut std_regex_token_iterator___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____char__std_regex_traits_char__  ; if { temporary!(__tmp_194: std_regex_iterator___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____char__std_regex_traits_char__ = ZeroInitialization::zero_init());  { temporary!(__tmp_194, std_regex_iterator___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____char__std_regex_traits_char__::constructor_1(&raw mut __tmp_194) ); std_regex_iterator___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____char__std_regex_traits_char__ :: operator_ne ( LvalueRef::bind(&raw const ( * this ) . position_ ) , LvalueRef ::bind ( & mut __tmp_194 ) , ) }   } { ( * this ) . at_end_ = false ;
+} unsafe fn start ( this: LvalueRef<Self> , first : ParameterObject<RandomAccessIterator<libc::c_char> > , last : ParameterObject<RandomAccessIterator<libc::c_char> > , ) { let first =  first.as_ptr() as *mut RandomAccessIterator<libc::c_char>  ; let last =  last.as_ptr() as *mut RandomAccessIterator<libc::c_char>  ; let this =  this.as_ptr() as *mut std_regex_token_iterator___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____char__std_regex_traits_char__  ; if { temporary!(__tmp_194: std_regex_iterator___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____char__std_regex_traits_char__ = ZeroInitialization::zero_init());  { let __object = &raw const ( * this ) . position_ ; temporary!(__tmp_194, std_regex_iterator___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____char__std_regex_traits_char__::constructor_1(&raw mut __tmp_194) ); std_regex_iterator___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____char__std_regex_traits_char__ :: operator_ne ( LvalueRef::bind(__object) , LvalueRef ::bind ( & mut __tmp_194 ) , ) }   } { ( * this ) . at_end_ = false ;
 std_regex_token_iterator___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____char__std_regex_traits_char__::load ( LvalueRef::bind(this ) , ) ;
 } else if std_regex_token_iterator___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____char__std_regex_traits_char__::has_unmatched ( LvalueRef::bind(( this ) .cast_const() ) , ) { ( * this ) . at_end_ = false ;
 ( * this ) . at_suffix_ = true ;
@@ -17912,7 +18001,7 @@ unsafe fn main_0() -> i32 {
     {
         object!(i,  std_regex_token_iterator___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____char__std_regex_traits_char__  , |i| { temporary!(__tmp_291: RandomAccessIterator<libc::c_char> = ZeroInitialization::zero_init());temporary!(__tmp_292: RandomAccessIterator<libc::c_char> = ZeroInitialization::zero_init());std_regex_token_iterator___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____char__std_regex_traits_char__::constructor_2(i, ParameterObject::bind(temporary!(__tmp_291, Constructor::construct( &raw mut __tmp_291 , ((& mut (RandomAccessIterator::Vec((text ).as_mut_ptr()) )).bind_lvalue_const(),)) )) , ParameterObject::bind(temporary!(__tmp_292, Constructor::construct( &raw mut __tmp_292 , ((& mut (RandomAccessIterator::Vec((text ).as_mut_ptr().add((text ).len() - 1)) )).bind_lvalue_const(),)) )) , LvalueRef::bind(& letters ), 0 ,  0 as std_regex_constants_match_flag_type   )  });
         object!(e, std_regex_token_iterator___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____char__std_regex_traits_char__::constructor_1());
-        'loop_: while std_regex_token_iterator___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____char__std_regex_traits_char__ :: operator_ne ( LvalueRef::bind(&raw const i ) , LvalueRef ::bind ( & e ) , ) { 'for_body: { { temporary!(__tmp_293: Vec<libc::c_char> = ZeroInitialization::zero_init());( * ((  { temporary!(__tmp_293, std_sub_match___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char___::to_Veclibcc_char ( LvalueRef::bind(&raw const ( * ((std_regex_token_iterator___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____char__std_regex_traits_char__ :: operator_deref ( LvalueRef::bind(&raw const i ) , ) ).as_ptr() as *const std_sub_match___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char___ ) ) ) , &raw mut __tmp_293 , ) ); std_map_std_basic_string_char___int__std_less_std_basic_string_char____std_allocator_std_pair_const_std_basic_string_char___int___ :: operator_index_4 ( LvalueRef::bind(&raw mut count ) , RvalueRef ::bind ( & mut __tmp_293 ) , ) }   ).as_ptr() as *mut i32 ) ) .prefix_inc() } ;
+        'loop_: while std_regex_token_iterator___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____char__std_regex_traits_char__ :: operator_ne ( LvalueRef::bind(&raw const i ) , LvalueRef ::bind ( & e ) , ) { 'for_body: { { temporary!(__tmp_293: Vec<libc::c_char> = ZeroInitialization::zero_init());( * ((  { let __object = &raw mut count ; temporary!(__tmp_293, std_sub_match___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char___::to_Veclibcc_char ( LvalueRef::bind(&raw const ( * ((std_regex_token_iterator___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____char__std_regex_traits_char__ :: operator_deref ( LvalueRef::bind(&raw const i ) , ) ).as_ptr() as *const std_sub_match___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char___ ) ) ) , &raw mut __tmp_293 , ) ); std_map_std_basic_string_char___int__std_less_std_basic_string_char____std_allocator_std_pair_const_std_basic_string_char___int___ :: operator_index_4 ( LvalueRef::bind(__object) , RvalueRef ::bind ( & mut __tmp_293 ) , ) }   ).as_ptr() as *mut i32 ) ) .prefix_inc() } ;
 } std_regex_token_iterator___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____char__std_regex_traits_char__ :: operator_inc_13 ( LvalueRef::bind(&raw mut i ) , ) ;
 }
     }

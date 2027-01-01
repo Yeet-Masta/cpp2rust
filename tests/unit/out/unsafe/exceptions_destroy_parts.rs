@@ -31,9 +31,6 @@ impl std_exception {
             if __type == ::std::any::TypeId::of::<()>() {
                 return __p.cast();
             }
-            if __type == ::std::any::TypeId::of::<std_exception>() {
-                return __p.cast();
-            }
             ::core::ptr::null_mut()
         },
         __delete: |__this| unsafe {
@@ -176,8 +173,7 @@ pub unsafe fn make_unique_0(__return: *mut std_unique_ptr_Mem__std_default_delet
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
-#[derive(CppRecord, Destructible, Memberwise)]
-#[virtual_delete]
+#[derive(CppRecord, Memberwise)]
 #[memberwise(copy_assign, move_assign)]
 pub struct std_logic_error {
     pub __base: std_exception,
@@ -193,9 +189,6 @@ impl std_logic_error {
             }
             if __type == ::std::any::TypeId::of::<std_logic_error>() {
                 return __p.cast();
-            }
-            if __type == ::std::any::TypeId::of::<std_exception>() {
-                return (base_ptr!(__p, __base) as *mut std_exception).cast();
             }
             ::core::ptr::null_mut()
         },
@@ -321,6 +314,17 @@ impl std_logic_error {
         });
     }
 }
+impl Destructible for std_logic_error {
+    unsafe fn destroy(this: LvalueRef<Self>) {
+        let this = this.as_ptr() as *mut std_logic_error;
+        (&raw mut (*this).__base.__vptr).write(VPtr::new(&std_logic_error::__VTABLE_0));
+        Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).__what));
+        Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).__base));
+    }
+    unsafe fn delete_object(this: *mut Self) {
+        Self::delete_virtual(this)
+    }
+}
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -345,9 +349,6 @@ impl std_length_error {
             }
             if __type == ::std::any::TypeId::of::<std_logic_error>() {
                 return (base_ptr!(__p, __base) as *mut std_logic_error).cast();
-            }
-            if __type == ::std::any::TypeId::of::<std_exception>() {
-                return (base_ptr!(__p, __base.__base) as *mut std_exception).cast();
             }
             ::core::ptr::null_mut()
         },
@@ -1130,7 +1131,7 @@ impl Dm {
                 Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).q));
             }
         });
-        (&raw mut (*this).i).write((*_a0).i.clone());
+        (&raw mut (*this).i).write(unsafe { (*&mut (*_a0).i).clone() });
         let _unwind = ::libcc2rs::UnwindGuard::new({
             let this = this.clone();
             move || {

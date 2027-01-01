@@ -33,9 +33,6 @@ impl Env {
             if __type == ::std::any::TypeId::of::<()>() {
                 return __p.cast();
             }
-            if __type == ::std::any::TypeId::of::<Env>() {
-                return __p.cast();
-            }
             ::core::ptr::null_mut()
         },
         __delete: |__this| unsafe {
@@ -119,9 +116,6 @@ impl Derived {
             }
             if __type == ::std::any::TypeId::of::<Derived>() {
                 return __p.cast();
-            }
-            if __type == ::std::any::TypeId::of::<Env>() {
-                return (base_ptr!(__p, __base) as *mut Env).cast();
             }
             ::core::ptr::null_mut()
         },
@@ -279,9 +273,6 @@ impl Compare_ {
             if __type == ::std::any::TypeId::of::<()>() {
                 return __p.cast();
             }
-            if __type == ::std::any::TypeId::of::<Compare_>() {
-                return __p.cast();
-            }
             ::core::ptr::null_mut()
         },
         __delete: |_| pure_virtual_call(),
@@ -357,9 +348,6 @@ impl Less {
             }
             if __type == ::std::any::TypeId::of::<Less>() {
                 return __p.cast();
-            }
-            if __type == ::std::any::TypeId::of::<Compare_>() {
-                return (base_ptr!(__p, __base) as *mut Compare_).cast();
             }
             ::core::ptr::null_mut()
         },

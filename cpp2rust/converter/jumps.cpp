@@ -15,6 +15,7 @@
 #include <vector>
 
 #include "converter/converter_lib.h"
+#include "converter/program_visitor.h"
 
 namespace cpp2rust {
 namespace {
@@ -175,11 +176,9 @@ bool IsIrregularSwitch(const clang::SwitchStmt *stmt) {
   return !clang::isa<clang::SwitchCase>(first);
 }
 
-class JumpCollector : public clang::RecursiveASTVisitor<JumpCollector> {
+class JumpCollector : public ProgramVisitor<JumpCollector> {
 public:
   explicit JumpCollector(clang::ASTContext &ctx) : ctx_(ctx) {}
-
-  bool shouldVisitTemplateInstantiations() const { return true; }
 
   bool TraverseDecl(clang::Decl *decl) {
     if (!ForEachHiddenSpecialization(

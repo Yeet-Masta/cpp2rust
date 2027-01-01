@@ -614,8 +614,8 @@ return ;
 } { let mut position : std___cpp2rust_tree_iterator_std_pair_const_int__Node_ptr___false_ = std___cpp2rust_tree_int__std_pair_const_int__Node_ptr___std___cpp2rust_key_of_map_int__Node_ptr___std_less_int___std_allocator_std_pair_const_int__Node_ptr____true_::begin_18 ( LvalueRef::bind(&raw mut ( * other ) ) , ) ;
 ;
 ;
-'loop_: while { temporary!(__tmp_0: std___cpp2rust_tree_iterator_std_pair_const_int__Node_ptr___false_ = ZeroInitialization::zero_init());  { let _a: *const std___cpp2rust_tree_iterator_std_pair_const_int__Node_ptr___false_  = & position ; temporary!(__tmp_0 = std___cpp2rust_tree_int__std_pair_const_int__Node_ptr___std___cpp2rust_key_of_map_int__Node_ptr___std_less_int___std_allocator_std_pair_const_int__Node_ptr____true_::end_21 ( LvalueRef::bind(&raw mut ( * other ) ) , ) ); operator_ne_15 ( LvalueRef ::bind ( _a ) , LvalueRef ::bind ( & mut __tmp_0 ) , ) }   } { 'for_body: { { temporary!(__tmp_1: std___cpp2rust_tree_iterator_std_pair_const_int__Node_ptr___false_ = ZeroInitialization::zero_init());  { let _hint: std___cpp2rust_tree_iterator_std_pair_const_int__Node_ptr___true_  = { let mut __v: std___cpp2rust_tree_iterator_std_pair_const_int__Node_ptr___true_  = ZeroInitialization::zero_init(); std___cpp2rust_tree_iterator_std_pair_const_int__Node_ptr___true_::constructor_3_1(&raw mut __v, LvalueRef::bind(temporary!(__tmp_1 = std___cpp2rust_tree_int__std_pair_const_int__Node_ptr___std___cpp2rust_key_of_map_int__Node_ptr___std_less_int___std_allocator_std_pair_const_int__Node_ptr____true_::end_21 ( LvalueRef::bind(this ) , ) ) )) ;
-__v } ; let _node: *mut std___cpp2rust_tree_node_std_pair_const_int__Node_ptr__  = std___cpp2rust_tree_int__std_pair_const_int__Node_ptr___std___cpp2rust_key_of_map_int__Node_ptr___std_less_int___std_allocator_std_pair_const_int__Node_ptr____true_::__new_75_struct_std_pair_const_int__struct_Node_ptr_ ( LvalueRef::bind(( this ) .cast_const() ) , RvalueRef ::bind ( & mut ( * ((std___cpp2rust_tree_iterator_std_pair_const_int__Node_ptr___false_ :: operator_deref ( LvalueRef::bind(&raw const position ) , ) ).as_ptr() as *mut (i32, *mut Node) ) ) ) , ) ; std___cpp2rust_tree_int__std_pair_const_int__Node_ptr___std___cpp2rust_key_of_map_int__Node_ptr___std_less_int___std_allocator_std_pair_const_int__Node_ptr____true_::__insert_hint ( LvalueRef::bind(this ) , _hint , _node , ) }   } ;
+'loop_: while { temporary!(__tmp_0: std___cpp2rust_tree_iterator_std_pair_const_int__Node_ptr___false_ = ZeroInitialization::zero_init());  { let _a: *const std___cpp2rust_tree_iterator_std_pair_const_int__Node_ptr___false_  = & position ; temporary!(__tmp_0 = std___cpp2rust_tree_int__std_pair_const_int__Node_ptr___std___cpp2rust_key_of_map_int__Node_ptr___std_less_int___std_allocator_std_pair_const_int__Node_ptr____true_::end_21 ( LvalueRef::bind(&raw mut ( * other ) ) , ) ); operator_ne_15 ( LvalueRef ::bind ( _a ) , LvalueRef ::bind ( & mut __tmp_0 ) , ) }   } { 'for_body: { { temporary!(__tmp_1: std___cpp2rust_tree_iterator_std_pair_const_int__Node_ptr___false_ = ZeroInitialization::zero_init());  { let __object = this ; let _hint: std___cpp2rust_tree_iterator_std_pair_const_int__Node_ptr___true_  = { let mut __v: std___cpp2rust_tree_iterator_std_pair_const_int__Node_ptr___true_  = ZeroInitialization::zero_init(); std___cpp2rust_tree_iterator_std_pair_const_int__Node_ptr___true_::constructor_3_1(&raw mut __v, LvalueRef::bind(temporary!(__tmp_1 = std___cpp2rust_tree_int__std_pair_const_int__Node_ptr___std___cpp2rust_key_of_map_int__Node_ptr___std_less_int___std_allocator_std_pair_const_int__Node_ptr____true_::end_21 ( LvalueRef::bind(this ) , ) ) )) ;
+__v } ; let _node: *mut std___cpp2rust_tree_node_std_pair_const_int__Node_ptr__  = std___cpp2rust_tree_int__std_pair_const_int__Node_ptr___std___cpp2rust_key_of_map_int__Node_ptr___std_less_int___std_allocator_std_pair_const_int__Node_ptr____true_::__new_75_struct_std_pair_const_int__struct_Node_ptr_ ( LvalueRef::bind(( this ) .cast_const() ) , RvalueRef ::bind ( & mut ( * ((std___cpp2rust_tree_iterator_std_pair_const_int__Node_ptr___false_ :: operator_deref ( LvalueRef::bind(&raw const position ) , ) ).as_ptr() as *mut (i32, *mut Node) ) ) ) , ) ; std___cpp2rust_tree_int__std_pair_const_int__Node_ptr___std___cpp2rust_key_of_map_int__Node_ptr___std_less_int___std_allocator_std_pair_const_int__Node_ptr____true_::__insert_hint ( LvalueRef::bind(__object) , _hint , _node , ) }   } ;
 } std___cpp2rust_tree_iterator_std_pair_const_int__Node_ptr___false_ :: operator_inc_6 ( LvalueRef::bind(&raw mut position ) , ) ;
 } } std___cpp2rust_tree_int__std_pair_const_int__Node_ptr___std___cpp2rust_key_of_map_int__Node_ptr___std_less_int___std_allocator_std_pair_const_int__Node_ptr____true_::clear ( LvalueRef::bind(&raw mut ( * other ) ) , ) ;
 } unsafe fn __key ( mut link : *const std___cpp2rust_tree_link , ) -> LvalueRef<Const<i32 >> { return LvalueRef ::bind (  (std___cpp2rust_key_of_map_int__Node_ptr_::key ( LvalueRef ::bind ( & ( * (derived_ptr!(link , std___cpp2rust_tree_node_std_pair_const_int__Node_ptr__, __base) as *const std___cpp2rust_tree_node_std_pair_const_int__Node_ptr__ ) ) . value ) , ) ).as_ptr() as *const i32   ) ;
@@ -802,7 +802,7 @@ impl std_map_int__Node_ptr__std_less_int___std_allocator_std_pair_const_int__Nod
             __return .write ( ( std___cpp2rust_tree_int__std_pair_const_int__Node_ptr___std___cpp2rust_key_of_map_int__Node_ptr___std_less_int___std_allocator_std_pair_const_int__Node_ptr____true_::lower_bound_58 ( LvalueRef::bind(&raw mut ( * this ) . __base ) , LvalueRef ::bind ( key ) , )  ,  false  ) ) ;
             return;
         }
-        __return .write ( { temporary!(__tmp_4: std___cpp2rust_mapped = ZeroInitialization::zero_init());(   { let _node: *mut std___cpp2rust_tree_node_std_pair_const_int__Node_ptr__  =   { temporary!(__tmp_4 = <std___cpp2rust_mapped >::default() ); std___cpp2rust_tree_int__std_pair_const_int__Node_ptr___std___cpp2rust_key_of_map_int__Node_ptr___std_less_int___std_allocator_std_pair_const_int__Node_ptr____true_::__new_75_struct_std___cpp2rust_mapped_int ( LvalueRef::bind(&raw const ( * this ) . __base ) , RvalueRef ::bind ( & mut __tmp_4 ) , RvalueRef ::bind ( key ) , ) }   ; std___cpp2rust_tree_int__std_pair_const_int__Node_ptr___std___cpp2rust_key_of_map_int__Node_ptr___std_less_int___std_allocator_std_pair_const_int__Node_ptr____true_::__attach ( LvalueRef::bind(&raw mut ( * this ) . __base ) , parent , _node , ) }    ,  true  ) } ) ;
+        __return .write ( { temporary!(__tmp_4: std___cpp2rust_mapped = ZeroInitialization::zero_init());(   { let __object = &raw mut ( * this ) . __base ; let _node: *mut std___cpp2rust_tree_node_std_pair_const_int__Node_ptr__  =   { temporary!(__tmp_4 = <std___cpp2rust_mapped >::default() ); std___cpp2rust_tree_int__std_pair_const_int__Node_ptr___std___cpp2rust_key_of_map_int__Node_ptr___std_less_int___std_allocator_std_pair_const_int__Node_ptr____true_::__new_75_struct_std___cpp2rust_mapped_int ( LvalueRef::bind(&raw const ( * this ) . __base ) , RvalueRef ::bind ( & mut __tmp_4 ) , RvalueRef ::bind ( key ) , ) }   ; std___cpp2rust_tree_int__std_pair_const_int__Node_ptr___std___cpp2rust_key_of_map_int__Node_ptr___std_less_int___std_allocator_std_pair_const_int__Node_ptr____true_::__attach ( LvalueRef::bind(__object) , parent , _node , ) }    ,  true  ) } ) ;
         return;
     }
 }
@@ -827,9 +827,6 @@ impl Node {
         __cast: |__this, __type| unsafe {
             let __p = __this;
             if __type == ::std::any::TypeId::of::<()>() {
-                return __p.cast();
-            }
-            if __type == ::std::any::TypeId::of::<Node>() {
                 return __p.cast();
             }
             ::core::ptr::null_mut()
@@ -932,9 +929,6 @@ impl Num {
             }
             if __type == ::std::any::TypeId::of::<Num>() {
                 return __p.cast();
-            }
-            if __type == ::std::any::TypeId::of::<Node>() {
-                return (base_ptr!(__p, __base) as *mut Node).cast();
             }
             ::core::ptr::null_mut()
         },
@@ -1041,9 +1035,6 @@ impl Bin {
             }
             if __type == ::std::any::TypeId::of::<Bin>() {
                 return __p.cast();
-            }
-            if __type == ::std::any::TypeId::of::<Node>() {
-                return (base_ptr!(__p, __base) as *mut Node).cast();
             }
             ::core::ptr::null_mut()
         },
@@ -1279,9 +1270,6 @@ impl Handler_int_ {
             if __type == ::std::any::TypeId::of::<()>() {
                 return __p.cast();
             }
-            if __type == ::std::any::TypeId::of::<Handler_int_>() {
-                return __p.cast();
-            }
             ::core::ptr::null_mut()
         },
         __delete: |__this| unsafe {
@@ -1364,9 +1352,6 @@ impl Handler_std_basic_string_char__ {
             __cast: |__this, __type| unsafe {
                 let __p = __this;
                 if __type == ::std::any::TypeId::of::<()>() {
-                    return __p.cast();
-                }
-                if __type == ::std::any::TypeId::of::<Handler_std_basic_string_char__>() {
                     return __p.cast();
                 }
                 ::core::ptr::null_mut()
@@ -1497,9 +1482,6 @@ impl Dbl {
             if __type == ::std::any::TypeId::of::<Dbl>() {
                 return __p.cast();
             }
-            if __type == ::std::any::TypeId::of::<Handler_int_>() {
-                return (base_ptr!(__p, __base) as *mut Handler_int_).cast();
-            }
             ::core::ptr::null_mut()
         },
         __delete: |__this| unsafe {
@@ -1582,9 +1564,6 @@ impl Cat {
                 }
                 if __type == ::std::any::TypeId::of::<Cat>() {
                     return __p.cast();
-                }
-                if __type == ::std::any::TypeId::of::<Handler_std_basic_string_char__>() {
-                    return (base_ptr!(__p, __base) as *mut Handler_std_basic_string_char__).cast();
                 }
                 ::core::ptr::null_mut()
             },
@@ -1701,9 +1680,6 @@ impl Cmp {
             if __type == ::std::any::TypeId::of::<()>() {
                 return __p.cast();
             }
-            if __type == ::std::any::TypeId::of::<Cmp>() {
-                return __p.cast();
-            }
             ::core::ptr::null_mut()
         },
         __delete: |__this| unsafe {
@@ -1781,9 +1757,6 @@ impl Rev {
             }
             if __type == ::std::any::TypeId::of::<Rev>() {
                 return __p.cast();
-            }
-            if __type == ::std::any::TypeId::of::<Cmp>() {
-                return (base_ptr!(__p, __base) as *mut Cmp).cast();
             }
             ::core::ptr::null_mut()
         },
@@ -1877,9 +1850,6 @@ impl Acc {
         __cast: |__this, __type| unsafe {
             let __p = __this;
             if __type == ::std::any::TypeId::of::<()>() {
-                return __p.cast();
-            }
-            if __type == ::std::any::TypeId::of::<Acc>() {
                 return __p.cast();
             }
             ::core::ptr::null_mut()
@@ -1978,9 +1948,6 @@ impl Sav {
             }
             if __type == ::std::any::TypeId::of::<Sav>() {
                 return __p.cast();
-            }
-            if __type == ::std::any::TypeId::of::<Acc>() {
-                return (base_ptr!(__p, __base) as *mut Acc).cast();
             }
             ::core::ptr::null_mut()
         },
@@ -2083,9 +2050,6 @@ impl Log {
             if __type == ::std::any::TypeId::of::<()>() {
                 return __p.cast();
             }
-            if __type == ::std::any::TypeId::of::<Log>() {
-                return __p.cast();
-            }
             ::core::ptr::null_mut()
         },
         __delete: |__this| unsafe {
@@ -2164,9 +2128,6 @@ impl Log2 {
             }
             if __type == ::std::any::TypeId::of::<Log2>() {
                 return __p.cast();
-            }
-            if __type == ::std::any::TypeId::of::<Log>() {
-                return (base_ptr!(__p, __base) as *mut Log).cast();
             }
             ::core::ptr::null_mut()
         },

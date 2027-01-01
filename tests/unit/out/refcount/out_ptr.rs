@@ -580,9 +580,6 @@ impl std___control_block {
             if __type == ::std::any::TypeId::of::<()>() {
                 return Some(Box::new(__p.to_any().clone()));
             }
-            if __type == ::std::any::TypeId::of::<std___control_block>() {
-                return Some(Box::new(__p.clone()));
-            }
             None
         },
         __delete: |_| pure_virtual_call(),
@@ -724,11 +721,6 @@ impl std___deleter_block_int_ptr___lambda_at_out_ptr_cpp_26_21__ {
                 >()
             {
                 return Some(Box::new(__p.clone()));
-            }
-            if __type == ::std::any::TypeId::of::<std___control_block>() {
-                return Some(Box::new(
-                    (__p).map_non_null(|__p| field_ptr!(__p, __base)).clone(),
-                ));
             }
             None
         },

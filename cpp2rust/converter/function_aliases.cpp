@@ -3,13 +3,14 @@
 
 #include "converter/function_aliases.h"
 
-#include <clang/AST/RecursiveASTVisitor.h>
 #include <clang/Basic/SourceManager.h>
 #include <llvm/ADT/StringMap.h>
 
 #include <string>
 #include <utility>
 #include <vector>
+
+#include "converter/program_visitor.h"
 
 namespace cpp2rust {
 namespace {
@@ -125,11 +126,9 @@ std::vector<std::string> GetPlainNames(llvm::StringRef name) {
   return names;
 }
 
-class AliasResolver : public clang::RecursiveASTVisitor<AliasResolver> {
+class AliasResolver : public ProgramVisitor<AliasResolver> {
 public:
   explicit AliasResolver(clang::ASTContext &ctx) : ctx_(ctx) {}
-
-  bool shouldVisitTemplateInstantiations() const { return true; }
 
   bool VisitDeclRefExpr(clang::DeclRefExpr *ref) {
     auto *function = clang::dyn_cast<clang::FunctionDecl>(ref->getDecl());

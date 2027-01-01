@@ -306,11 +306,11 @@ unsafe fn main_0() -> i32 {
             (*libcc2rs::cout_unsafe()).put(x.e);
         };
         {
-            let __p: *mut P = ((&mut (*(&raw const x.p).cast_mut().cast::<P>()) as *mut P)
-                as *mut ::libc::c_void)
-                .cast();
+            temporary!(__tmp_5: Vec<libc::c_char> = ZeroInitialization::zero_init());
             {
-                temporary!(__tmp_5: Vec<libc::c_char> = ZeroInitialization::zero_init());
+                let __p: *mut P = ((&mut (*(&raw const x.p).cast_mut().cast::<P>()) as *mut P)
+                    as *mut ::libc::c_void)
+                    .cast();
                 P::constructor_1(
                     __p,
                     2,
@@ -324,9 +324,9 @@ unsafe fn main_0() -> i32 {
                         )
                         .to_vec()
                     )),
-                )
-            };
-            __p
+                );
+                __p
+            }
         };
         {
             {

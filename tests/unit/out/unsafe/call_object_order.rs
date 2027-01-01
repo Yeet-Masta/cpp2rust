@@ -216,9 +216,6 @@ impl V {
             if __type == ::std::any::TypeId::of::<()>() {
                 return __p.cast();
             }
-            if __type == ::std::any::TypeId::of::<V>() {
-                return __p.cast();
-            }
             ::core::ptr::null_mut()
         },
         f: |__this, __a0, __a1| unsafe {
@@ -275,9 +272,6 @@ impl W {
             }
             if __type == ::std::any::TypeId::of::<W>() {
                 return __p.cast();
-            }
-            if __type == ::std::any::TypeId::of::<V>() {
-                return (base_ptr!(__p, __base) as *mut V).cast();
             }
             ::core::ptr::null_mut()
         },

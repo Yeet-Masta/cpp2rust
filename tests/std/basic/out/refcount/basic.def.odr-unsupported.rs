@@ -151,11 +151,6 @@ impl p4_1_pure_virtual_member_pointer_HasPureVirtual {
                 if __type == ::std::any::TypeId::of::<()>() {
                     return Some(Box::new(__p.to_any().clone()));
                 }
-                if __type
-                    == ::std::any::TypeId::of::<p4_1_pure_virtual_member_pointer_HasPureVirtual>()
-                {
-                    return Some(Box::new(__p.clone()));
-                }
                 None
             },
             f: |__this| pure_virtual_call(),
@@ -223,13 +218,6 @@ impl p4_1_pure_virtual_member_pointer_OverridesPureVirtual {
                     )
                 {
                     return Some(Box::new(__p.clone()));
-                }
-                if __type
-                    == ::std::any::TypeId::of::<p4_1_pure_virtual_member_pointer_HasPureVirtual>()
-                {
-                    return Some(Box::new(
-                        (__p).map_non_null(|__p| field_ptr!(__p, __base)).clone(),
-                    ));
                 }
                 None
             },
@@ -341,11 +329,6 @@ impl p4_1_pure_virtual_qualified_call_HasPureVirtual {
                 if __type == ::std::any::TypeId::of::<()>() {
                     return Some(Box::new(__p.to_any().clone()));
                 }
-                if __type
-                    == ::std::any::TypeId::of::<p4_1_pure_virtual_qualified_call_HasPureVirtual>()
-                {
-                    return Some(Box::new(__p.clone()));
-                }
                 None
             },
             f: |__this| pure_virtual_call(),
@@ -419,13 +402,6 @@ impl p4_1_pure_virtual_qualified_call_OverridesPureVirtual {
                     )
                 {
                     return Some(Box::new(__p.clone()));
-                }
-                if __type
-                    == ::std::any::TypeId::of::<p4_1_pure_virtual_qualified_call_HasPureVirtual>()
-                {
-                    return Some(Box::new(
-                        (__p).map_non_null(|__p| field_ptr!(__p, __base)).clone(),
-                    ));
                 }
                 None
             },

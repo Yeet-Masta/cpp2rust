@@ -201,9 +201,16 @@ impl Destructible for LR {
     }
 }
 pub fn make_0(__return: Ptr<Y>) {
-    object!(y, Y::constructor_1());
-    (*y.borrow_mut()).v = 4;
-    Y::constructor_2(__return.clone(), LvalueRef::bind(y.as_pointer()));
+    let y: Ptr<Y> = __return.clone();
+    Y::constructor_1(__return.clone());
+    let _returned_y = ::libcc2rs::ReturnGuard::new({
+        let __object = __return.clone();
+        move || {
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__object.offset(0)));
+        }
+    });
+    field!(y, v).write(4);
+    _returned_y.release();
     return;
 }
 pub fn byval_1(x: ParameterObject<X>) {

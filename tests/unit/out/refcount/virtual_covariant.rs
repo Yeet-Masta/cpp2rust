@@ -869,9 +869,6 @@ impl Node {
             if __type == ::std::any::TypeId::of::<()>() {
                 return Some(Box::new(__p.to_any().clone()));
             }
-            if __type == ::std::any::TypeId::of::<Node>() {
-                return Some(Box::new(__p.clone()));
-            }
             None
         },
         __delete: |_| pure_virtual_call(),
@@ -970,11 +967,6 @@ impl Num {
             }
             if __type == ::std::any::TypeId::of::<Num>() {
                 return Some(Box::new(__p.clone()));
-            }
-            if __type == ::std::any::TypeId::of::<Node>() {
-                return Some(Box::new(
-                    (__p).map_non_null(|__p| field_ptr!(__p, __base)).clone(),
-                ));
             }
             None
         },
@@ -1095,11 +1087,6 @@ impl Bin {
             }
             if __type == ::std::any::TypeId::of::<Bin>() {
                 return Some(Box::new(__p.clone()));
-            }
-            if __type == ::std::any::TypeId::of::<Node>() {
-                return Some(Box::new(
-                    (__p).map_non_null(|__p| field_ptr!(__p, __base)).clone(),
-                ));
             }
             None
         },
@@ -1324,9 +1311,6 @@ impl Handler_int_ {
             if __type == ::std::any::TypeId::of::<()>() {
                 return Some(Box::new(__p.to_any().clone()));
             }
-            if __type == ::std::any::TypeId::of::<Handler_int_>() {
-                return Some(Box::new(__p.clone()));
-            }
             None
         },
         __delete: |__this| {
@@ -1410,9 +1394,6 @@ impl Handler_std_basic_string_char__ {
                 let __p = __this;
                 if __type == ::std::any::TypeId::of::<()>() {
                     return Some(Box::new(__p.to_any().clone()));
-                }
-                if __type == ::std::any::TypeId::of::<Handler_std_basic_string_char__>() {
-                    return Some(Box::new(__p.clone()));
                 }
                 None
             },
@@ -1500,11 +1481,6 @@ impl Dbl {
             }
             if __type == ::std::any::TypeId::of::<Dbl>() {
                 return Some(Box::new(__p.clone()));
-            }
-            if __type == ::std::any::TypeId::of::<Handler_int_>() {
-                return Some(Box::new(
-                    (__p).map_non_null(|__p| field_ptr!(__p, __base)).clone(),
-                ));
             }
             None
         },
@@ -1596,11 +1572,6 @@ impl Cat {
                 }
                 if __type == ::std::any::TypeId::of::<Cat>() {
                     return Some(Box::new(__p.clone()));
-                }
-                if __type == ::std::any::TypeId::of::<Handler_std_basic_string_char__>() {
-                    return Some(Box::new(
-                        (__p).map_non_null(|__p| field_ptr!(__p, __base)).clone(),
-                    ));
                 }
                 None
             },
@@ -1709,9 +1680,6 @@ impl Cmp {
             if __type == ::std::any::TypeId::of::<()>() {
                 return Some(Box::new(__p.to_any().clone()));
             }
-            if __type == ::std::any::TypeId::of::<Cmp>() {
-                return Some(Box::new(__p.clone()));
-            }
             None
         },
         __delete: |__this| {
@@ -1791,11 +1759,6 @@ impl Rev {
             }
             if __type == ::std::any::TypeId::of::<Rev>() {
                 return Some(Box::new(__p.clone()));
-            }
-            if __type == ::std::any::TypeId::of::<Cmp>() {
-                return Some(Box::new(
-                    (__p).map_non_null(|__p| field_ptr!(__p, __base)).clone(),
-                ));
             }
             None
         },
@@ -1900,9 +1863,6 @@ impl Acc {
             if __type == ::std::any::TypeId::of::<()>() {
                 return Some(Box::new(__p.to_any().clone()));
             }
-            if __type == ::std::any::TypeId::of::<Acc>() {
-                return Some(Box::new(__p.clone()));
-            }
             None
         },
         __delete: |__this| {
@@ -2004,11 +1964,6 @@ impl Sav {
             }
             if __type == ::std::any::TypeId::of::<Sav>() {
                 return Some(Box::new(__p.clone()));
-            }
-            if __type == ::std::any::TypeId::of::<Acc>() {
-                return Some(Box::new(
-                    (__p).map_non_null(|__p| field_ptr!(__p, __base)).clone(),
-                ));
             }
             None
         },
@@ -2125,9 +2080,6 @@ impl Log {
             if __type == ::std::any::TypeId::of::<()>() {
                 return Some(Box::new(__p.to_any().clone()));
             }
-            if __type == ::std::any::TypeId::of::<Log>() {
-                return Some(Box::new(__p.clone()));
-            }
             None
         },
         __delete: |__this| {
@@ -2210,11 +2162,6 @@ impl Log2 {
             }
             if __type == ::std::any::TypeId::of::<Log2>() {
                 return Some(Box::new(__p.clone()));
-            }
-            if __type == ::std::any::TypeId::of::<Log>() {
-                return Some(Box::new(
-                    (__p).map_non_null(|__p| field_ptr!(__p, __base)).clone(),
-                ));
             }
             None
         },

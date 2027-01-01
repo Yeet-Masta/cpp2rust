@@ -4,48 +4,18 @@
 #include "converter/complex_numbers.h"
 
 #include <clang/AST/DeclCXX.h>
-#include <clang/AST/RecursiveASTVisitor.h>
 #include <llvm/ADT/DenseMap.h>
+
+#include "converter/expr_replacer.h"
 
 namespace cpp2rust {
 namespace {
-class PartVisitor : public clang::RecursiveASTVisitor<PartVisitor> {
+class PartVisitor : public ExprReplacer<PartVisitor> {
 public:
   explicit PartVisitor(clang::ASTContext &ctx) : ctx_(ctx) {}
 
-  bool shouldTraversePostOrder() const { return true; }
-
-  bool shouldVisitTemplateInstantiations() const { return true; }
-
-  bool VisitStmt(clang::Stmt *stmt) {
-    for (auto &child : stmt->children()) {
-      child = Replace(child);
-    }
-    return true;
-  }
-
-  // The other form of a list has its own references to the elements.
-  bool VisitInitListExpr(clang::InitListExpr *list) {
-    for (auto *form : {list->getSemanticForm(), list->getSyntacticForm()}) {
-      if (form && form != list) {
-        VisitStmt(form);
-      }
-    }
-    return true;
-  }
-
-  bool VisitVarDecl(clang::VarDecl *var) {
-    if (var->hasInit()) {
-      if (auto *init = var->getInit(); init && Replace(init) != init) {
-        var->setInit(llvm::cast<clang::Expr>(Replace(init)));
-      }
-    }
-    return true;
-  }
-
-private:
   clang::Stmt *Replace(clang::Stmt *stmt) {
-    auto *part = llvm::dyn_cast_or_null<clang::UnaryOperator>(stmt);
+    auto *part = llvm::dyn_cast<clang::UnaryOperator>(stmt);
     if (!part || part->isTypeDependent() ||
         (part->getOpcode() != clang::UO_Real &&
          part->getOpcode() != clang::UO_Imag)) {
@@ -83,6 +53,7 @@ private:
     return new (ctx_) clang::ParenExpr(loc, loc, comma);
   }
 
+private:
   clang::FieldDecl *GetField(clang::QualType type, bool is_real,
                              clang::SourceLocation loc) {
     auto &fields = fields_[type.getCanonicalType().getAsOpaquePtr()];

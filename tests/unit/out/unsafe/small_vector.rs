@@ -699,8 +699,7 @@ impl Parser {
     }
 }
 #[repr(C)]
-#[derive(TypeTraits, CppRecord, Destructible)]
-#[virtual_delete]
+#[derive(TypeTraits, CppRecord)]
 pub struct Compiler {
     pub __vptr: VPtr<Compiler_VTable>,
     pub ir: IR,
@@ -717,9 +716,6 @@ impl Compiler {
         __cast: |__this, __type| unsafe {
             let __p = __this;
             if __type == ::std::any::TypeId::of::<()>() {
-                return __p.cast();
-            }
-            if __type == ::std::any::TypeId::of::<Compiler>() {
                 return __p.cast();
             }
             ::core::ptr::null_mut()
@@ -757,6 +753,16 @@ impl Compiler {
         IR::constructor_3(&raw mut (*this).ir, RvalueRef::bind(i));
     }
 }
+impl Destructible for Compiler {
+    unsafe fn destroy(this: LvalueRef<Self>) {
+        let this = this.as_ptr() as *mut Compiler;
+        (&raw mut (*this).__vptr).write(VPtr::new(&Compiler::__VTABLE_0));
+        Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).ir));
+    }
+    unsafe fn delete_object(this: *mut Self) {
+        Self::delete_virtual(this)
+    }
+}
 #[repr(C)]
 #[derive(TypeTraits, CppRecord, Destructible)]
 #[virtual_delete]
@@ -774,9 +780,6 @@ impl GL {
             }
             if __type == ::std::any::TypeId::of::<GL>() {
                 return __p.cast();
-            }
-            if __type == ::std::any::TypeId::of::<Compiler>() {
-                return (base_ptr!(__p, __base) as *mut Compiler).cast();
             }
             ::core::ptr::null_mut()
         },

@@ -32,9 +32,6 @@ impl std_exception {
             if __type == ::std::any::TypeId::of::<()>() {
                 return Some(Box::new(__p.to_any().clone()));
             }
-            if __type == ::std::any::TypeId::of::<std_exception>() {
-                return Some(Box::new(__p.clone()));
-            }
             None
         },
         __delete: |__this| {
@@ -175,8 +172,7 @@ pub fn make_unique_0(__return: Ptr<std_unique_ptr_Mem__std_default_delete_Mem__>
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
-#[derive(CppRecord, Destructible, Memberwise)]
-#[virtual_delete]
+#[derive(CppRecord, Memberwise)]
 #[memberwise(copy_assign, move_assign)]
 #[byte_size(40)]
 pub struct std_logic_error {
@@ -198,11 +194,6 @@ impl std_logic_error {
             }
             if __type == ::std::any::TypeId::of::<std_logic_error>() {
                 return Some(Box::new(__p.clone()));
-            }
-            if __type == ::std::any::TypeId::of::<std_exception>() {
-                return Some(Box::new(
-                    (__p).map_non_null(|__p| field_ptr!(__p, __base)).clone(),
-                ));
             }
             None
         },
@@ -333,6 +324,17 @@ impl std_logic_error {
         });
     }
 }
+impl Destructible for std_logic_error {
+    fn destroy(this: LvalueRef<Self>) {
+        let this = this.as_pointer();
+        field!(field!(this, __base), __vptr).write(VPtr::new(&std_logic_error::__VTABLE_0));
+        Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, __what)));
+        Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, __base)));
+    }
+    fn delete_object(this: Ptr<Self>) {
+        Self::delete_virtual(this)
+    }
+}
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
@@ -361,13 +363,6 @@ impl std_length_error {
             if __type == ::std::any::TypeId::of::<std_logic_error>() {
                 return Some(Box::new(
                     (__p).map_non_null(|__p| field_ptr!(__p, __base)).clone(),
-                ));
-            }
-            if __type == ::std::any::TypeId::of::<std_exception>() {
-                return Some(Box::new(
-                    (__p)
-                        .map_non_null(|__p| field_ptr!(field_ptr!(__p, __base), __base))
-                        .clone(),
                 ));
             }
             None
@@ -1198,7 +1193,7 @@ impl Dm {
                 Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, q)));
             }
         });
-        field!(this, i).write({ (*_a0.upgrade().deref()).i.clone() });
+        field!(this, i).write(field_ptr!(_a0, i).with(Clone::clone));
         let _unwind = ::libcc2rs::UnwindGuard::new({
             let this = this.clone();
             move || {

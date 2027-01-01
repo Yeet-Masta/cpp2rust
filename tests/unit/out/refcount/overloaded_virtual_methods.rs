@@ -28,9 +28,6 @@ impl V {
             if __type == ::std::any::TypeId::of::<()>() {
                 return Some(Box::new(__p.to_any().clone()));
             }
-            if __type == ::std::any::TypeId::of::<V>() {
-                return Some(Box::new(__p.clone()));
-            }
             None
         },
         visit_1: |__this, __a0| pure_virtual_call(),
@@ -140,11 +137,6 @@ impl P {
             if __type == ::std::any::TypeId::of::<P>() {
                 return Some(Box::new(__p.clone()));
             }
-            if __type == ::std::any::TypeId::of::<V>() {
-                return Some(Box::new(
-                    (__p).map_non_null(|__p| field_ptr!(__p, __base)).clone(),
-                ));
-            }
             None
         },
         visit_1: |__this, __a0| {
@@ -239,11 +231,6 @@ impl Q {
             }
             if __type == ::std::any::TypeId::of::<Q>() {
                 return Some(Box::new(__p.clone()));
-            }
-            if __type == ::std::any::TypeId::of::<V>() {
-                return Some(Box::new(
-                    (__p).map_non_null(|__p| field_ptr!(__p, __base)).clone(),
-                ));
             }
             None
         },

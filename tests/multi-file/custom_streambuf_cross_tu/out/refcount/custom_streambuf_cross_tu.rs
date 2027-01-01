@@ -62,9 +62,6 @@ impl std_exception {
             if __type == ::std::any::TypeId::of::<()>() {
                 return Some(Box::new(__p.to_any().clone()));
             }
-            if __type == ::std::any::TypeId::of::<std_exception>() {
-                return Some(Box::new(__p.clone()));
-            }
             None
         },
         __delete: |__this| {
@@ -142,11 +139,6 @@ impl std_bad_cast {
             }
             if __type == ::std::any::TypeId::of::<std_bad_cast>() {
                 return Some(Box::new(__p.clone()));
-            }
-            if __type == ::std::any::TypeId::of::<std_exception>() {
-                return Some(Box::new(
-                    (__p).map_non_null(|__p| field_ptr!(__p, __base)).clone(),
-                ));
             }
             None
         },
@@ -280,8 +272,7 @@ pub fn operator_sub_1(
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
-#[derive(CppRecord, Destructible, Memberwise)]
-#[virtual_delete]
+#[derive(CppRecord, Memberwise)]
 #[memberwise(copy_assign, move_assign)]
 #[byte_size(40)]
 pub struct std_runtime_error {
@@ -303,11 +294,6 @@ impl std_runtime_error {
             }
             if __type == ::std::any::TypeId::of::<std_runtime_error>() {
                 return Some(Box::new(__p.clone()));
-            }
-            if __type == ::std::any::TypeId::of::<std_exception>() {
-                return Some(Box::new(
-                    (__p).map_non_null(|__p| field_ptr!(__p, __base)).clone(),
-                ));
             }
             None
         },
@@ -390,6 +376,17 @@ impl std_runtime_error {
             .write(field!(_a0, __what).with_mut(|__v: &mut Vec<i8>| __v.take_chars()));
     }
 }
+impl Destructible for std_runtime_error {
+    fn destroy(this: LvalueRef<Self>) {
+        let this = this.as_pointer();
+        field!(field!(this, __base), __vptr).write(VPtr::new(&std_runtime_error::__VTABLE_0));
+        Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, __what)));
+        Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, __base)));
+    }
+    fn delete_object(this: Ptr<Self>) {
+        Self::delete_virtual(this)
+    }
+}
 thread_local!(
     pub static none_3: Value<i32> = Rc::new(RefCell::new(0));
 );
@@ -436,9 +433,6 @@ impl std_locale_facet {
             let __p = __this;
             if __type == ::std::any::TypeId::of::<()>() {
                 return Some(Box::new(__p.to_any().clone()));
-            }
-            if __type == ::std::any::TypeId::of::<std_locale_facet>() {
-                return Some(Box::new(__p.clone()));
             }
             None
         },
@@ -1354,10 +1348,14 @@ impl std_locale {
     pub fn global(__return: Ptr<std_locale>, loc: LvalueRef<Const<std_locale>>) {
         let loc = loc.const_cast();
         let global: Ptr<std_locale> = ({ __cpp2rust_global_locale_12() }).as_pointer();
-        object!(
-            old,
-            std_locale::constructor_2(LvalueRef::bind((global).clone()))
-        );
+        let old: Ptr<std_locale> = __return.clone();
+        std_locale::constructor_2(__return.clone(), LvalueRef::bind((global).clone()));
+        let _returned_old = ::libcc2rs::ReturnGuard::new({
+            let __object = __return.clone();
+            move || {
+                Destructible::destroy(ReferenceBinding::bind_lvalue(__object.offset(0)));
+            }
+        });
         std_locale::copy_assign(
             LvalueRef::bind((global).clone()),
             LvalueRef::bind((loc).clone()),
@@ -1386,7 +1384,7 @@ impl std_locale {
                 )
             };
         }
-        std_locale::constructor_2(__return.clone(), LvalueRef::bind(old.as_pointer()));
+        _returned_old.release();
         return;
     }
 }
@@ -1782,9 +1780,6 @@ impl std_error_category {
             if __type == ::std::any::TypeId::of::<()>() {
                 return Some(Box::new(__p.to_any().clone()));
             }
-            if __type == ::std::any::TypeId::of::<std_error_category>() {
-                return Some(Box::new(__p.clone()));
-            }
             None
         },
         __delete: |_| pure_virtual_call(),
@@ -2154,11 +2149,6 @@ impl std___cpp2rust_generic_category {
             if __type == ::std::any::TypeId::of::<std___cpp2rust_generic_category>() {
                 return Some(Box::new(__p.clone()));
             }
-            if __type == ::std::any::TypeId::of::<std_error_category>() {
-                return Some(Box::new(
-                    (__p).map_non_null(|__p| field_ptr!(__p, __base)).clone(),
-                ));
-            }
             None
         },
         __delete: |__this| {
@@ -2278,11 +2268,6 @@ impl std___cpp2rust_system_category {
             }
             if __type == ::std::any::TypeId::of::<std___cpp2rust_system_category>() {
                 return Some(Box::new(__p.clone()));
-            }
-            if __type == ::std::any::TypeId::of::<std_error_category>() {
-                return Some(Box::new(
-                    (__p).map_non_null(|__p| field_ptr!(__p, __base)).clone(),
-                ));
             }
             None
         },
@@ -2451,13 +2436,6 @@ impl std_system_error {
             if __type == ::std::any::TypeId::of::<std_runtime_error>() {
                 return Some(Box::new(
                     (__p).map_non_null(|__p| field_ptr!(__p, __base)).clone(),
-                ));
-            }
-            if __type == ::std::any::TypeId::of::<std_exception>() {
-                return Some(Box::new(
-                    (__p)
-                        .map_non_null(|__p| field_ptr!(field_ptr!(__p, __base), __base))
-                        .clone(),
                 ));
             }
             None
@@ -2819,11 +2797,6 @@ impl std___cpp2rust_iostream_category {
             if __type == ::std::any::TypeId::of::<std___cpp2rust_iostream_category>() {
                 return Some(Box::new(__p.clone()));
             }
-            if __type == ::std::any::TypeId::of::<std_error_category>() {
-                return Some(Box::new(
-                    (__p).map_non_null(|__p| field_ptr!(__p, __base)).clone(),
-                ));
-            }
             None
         },
         __delete: |__this| {
@@ -3124,15 +3097,6 @@ impl std_ios_base_failure {
                         .clone(),
                 ));
             }
-            if __type == ::std::any::TypeId::of::<std_exception>() {
-                return Some(Box::new(
-                    (__p)
-                        .map_non_null(|__p| {
-                            field_ptr!(field_ptr!(field_ptr!(__p, __base), __base), __base)
-                        })
-                        .clone(),
-                ));
-            }
             None
         },
         __delete: |__this| {
@@ -3303,9 +3267,6 @@ impl std_ios_base {
             if __type == ::std::any::TypeId::of::<()>() {
                 return Some(Box::new(__p.to_any().clone()));
             }
-            if __type == ::std::any::TypeId::of::<std_ios_base>() {
-                return Some(Box::new(__p.clone()));
-            }
             None
         },
         __delete: |__this| {
@@ -3405,10 +3366,14 @@ impl std_ios_base {
     ) {
         let this = this.as_pointer();
         let loc = loc.const_cast();
-        object!(
-            old,
-            std_locale::constructor_2(LvalueRef::bind(field_ptr!(this, locale_)))
-        );
+        let old: Ptr<std_locale> = __return.clone();
+        std_locale::constructor_2(__return.clone(), LvalueRef::bind(field_ptr!(this, locale_)));
+        let _returned_old = ::libcc2rs::ReturnGuard::new({
+            let __object = __return.clone();
+            move || {
+                Destructible::destroy(ReferenceBinding::bind_lvalue(__object.offset(0)));
+            }
+        });
         std_locale::copy_assign(
             LvalueRef::bind(field_ptr!(this, locale_)),
             LvalueRef::bind((loc).clone()),
@@ -3419,7 +3384,7 @@ impl std_ios_base {
                 std_ios_base_event_imbue_event,
             )
         };
-        std_locale::constructor_2(__return.clone(), LvalueRef::bind(old.as_pointer()));
+        _returned_old.release();
         return;
     }
     pub fn getloc(this: LvalueRef<Const<Self>>, __return: Ptr<std_locale>) {
@@ -3727,11 +3692,6 @@ impl std_basic_streambuf_char__std_char_traits_char__ {
                 let __p = __this;
                 if __type == ::std::any::TypeId::of::<()>() {
                     return Some(Box::new(__p.to_any().clone()));
-                }
-                if __type
-                    == ::std::any::TypeId::of::<std_basic_streambuf_char__std_char_traits_char__>()
-                {
-                    return Some(Box::new(__p.clone()));
                 }
                 None
             },
@@ -4496,11 +4456,6 @@ impl std_ctype_char_ {
             if __type == ::std::any::TypeId::of::<std_ctype_char_>() {
                 return Some(Box::new(__p.clone()));
             }
-            if __type == ::std::any::TypeId::of::<std_locale_facet>() {
-                return Some(Box::new(
-                    (__p).map_non_null(|__p| field_ptr!(__p, __base)).clone(),
-                ));
-            }
             if __type == ::std::any::TypeId::of::<std_ctype_base>() {
                 return Some(Box::new(
                     (__p).map_non_null(|__p| field_ptr!(__p, __base_1)).clone(),
@@ -4526,19 +4481,6 @@ impl std_ctype_char_ {
             let __p = __this;
             if __type == ::std::any::TypeId::of::<()>() {
                 return Some(Box::new(__p.to_any().clone()));
-            }
-            if __type == ::std::any::TypeId::of::<std_ctype_char_>() {
-                return Some(Box::new(__p.clone()));
-            }
-            if __type == ::std::any::TypeId::of::<std_locale_facet>() {
-                return Some(Box::new(
-                    (__p).map_non_null(|__p| field_ptr!(__p, __base)).clone(),
-                ));
-            }
-            if __type == ::std::any::TypeId::of::<std_ctype_base>() {
-                return Some(Box::new(
-                    (__p).map_non_null(|__p| field_ptr!(__p, __base_1)).clone(),
-                ));
             }
             None
         },
@@ -4960,13 +4902,6 @@ impl std_ctype_byname_char_ {
                     (__p).map_non_null(|__p| field_ptr!(__p, __base)).clone(),
                 ));
             }
-            if __type == ::std::any::TypeId::of::<std_locale_facet>() {
-                return Some(Box::new(
-                    (__p)
-                        .map_non_null(|__p| field_ptr!(field_ptr!(__p, __base), __base))
-                        .clone(),
-                ));
-            }
             if __type == ::std::any::TypeId::of::<std_ctype_base>() {
                 return Some(Box::new(
                     (__p)
@@ -5008,25 +4943,6 @@ impl std_ctype_byname_char_ {
             }
             if __type == ::std::any::TypeId::of::<std_ctype_byname_char_>() {
                 return Some(Box::new(__p.clone()));
-            }
-            if __type == ::std::any::TypeId::of::<std_ctype_char_>() {
-                return Some(Box::new(
-                    (__p).map_non_null(|__p| field_ptr!(__p, __base)).clone(),
-                ));
-            }
-            if __type == ::std::any::TypeId::of::<std_locale_facet>() {
-                return Some(Box::new(
-                    (__p)
-                        .map_non_null(|__p| field_ptr!(field_ptr!(__p, __base), __base))
-                        .clone(),
-                ));
-            }
-            if __type == ::std::any::TypeId::of::<std_ctype_base>() {
-                return Some(Box::new(
-                    (__p)
-                        .map_non_null(|__p| field_ptr!(field_ptr!(__p, __base), __base_1))
-                        .clone(),
-                ));
             }
             None
         },
@@ -5308,11 +5224,6 @@ impl std_numpunct_char_ {
             if __type == ::std::any::TypeId::of::<std_numpunct_char_>() {
                 return Some(Box::new(__p.clone()));
             }
-            if __type == ::std::any::TypeId::of::<std_locale_facet>() {
-                return Some(Box::new(
-                    (__p).map_non_null(|__p| field_ptr!(__p, __base)).clone(),
-                ));
-            }
             None
         },
         __delete: |__this| {
@@ -5333,14 +5244,6 @@ impl std_numpunct_char_ {
             let __p = __this;
             if __type == ::std::any::TypeId::of::<()>() {
                 return Some(Box::new(__p.to_any().clone()));
-            }
-            if __type == ::std::any::TypeId::of::<std_numpunct_char_>() {
-                return Some(Box::new(__p.clone()));
-            }
-            if __type == ::std::any::TypeId::of::<std_locale_facet>() {
-                return Some(Box::new(
-                    (__p).map_non_null(|__p| field_ptr!(__p, __base)).clone(),
-                ));
             }
             None
         },
@@ -5513,13 +5416,6 @@ impl std_numpunct_byname_char_ {
                     (__p).map_non_null(|__p| field_ptr!(__p, __base)).clone(),
                 ));
             }
-            if __type == ::std::any::TypeId::of::<std_locale_facet>() {
-                return Some(Box::new(
-                    (__p)
-                        .map_non_null(|__p| field_ptr!(field_ptr!(__p, __base), __base))
-                        .clone(),
-                ));
-            }
             None
         },
         __delete: |__this| {
@@ -5554,18 +5450,6 @@ impl std_numpunct_byname_char_ {
             }
             if __type == ::std::any::TypeId::of::<std_numpunct_byname_char_>() {
                 return Some(Box::new(__p.clone()));
-            }
-            if __type == ::std::any::TypeId::of::<std_numpunct_char_>() {
-                return Some(Box::new(
-                    (__p).map_non_null(|__p| field_ptr!(__p, __base)).clone(),
-                ));
-            }
-            if __type == ::std::any::TypeId::of::<std_locale_facet>() {
-                return Some(Box::new(
-                    (__p)
-                        .map_non_null(|__p| field_ptr!(field_ptr!(__p, __base), __base))
-                        .clone(),
-                ));
             }
             None
         },
@@ -5880,11 +5764,6 @@ impl std_num_put_char__std_ostreambuf_iterator_char__std_char_traits_char___ {
             {
                 return Some(Box::new(__p.clone()));
             }
-            if __type == ::std::any::TypeId::of::<std_locale_facet>() {
-                return Some(Box::new(
-                    (__p).map_non_null(|__p| field_ptr!(__p, __base)).clone(),
-                ));
-            }
             None
         },
         __delete: |__this| {
@@ -5907,18 +5786,6 @@ impl std_num_put_char__std_ostreambuf_iterator_char__std_char_traits_char___ {
                 let __p = __this;
                 if __type == ::std::any::TypeId::of::<()>() {
                     return Some(Box::new(__p.to_any().clone()));
-                }
-                if __type
-                    == ::std::any::TypeId::of::<
-                        std_num_put_char__std_ostreambuf_iterator_char__std_char_traits_char___,
-                    >()
-                {
-                    return Some(Box::new(__p.clone()));
-                }
-                if __type == ::std::any::TypeId::of::<std_locale_facet>() {
-                    return Some(Box::new(
-                        (__p).map_non_null(|__p| field_ptr!(__p, __base)).clone(),
-                    ));
                 }
                 None
             },
@@ -7200,11 +7067,6 @@ impl std_basic_ios_char__std_char_traits_char__ {
             if __type == ::std::any::TypeId::of::<std_basic_ios_char__std_char_traits_char__>() {
                 return Some(Box::new(__p.clone()));
             }
-            if __type == ::std::any::TypeId::of::<std_ios_base>() {
-                return Some(Box::new(
-                    (__p).map_non_null(|__p| field_ptr!(__p, __base)).clone(),
-                ));
-            }
             None
         },
         __delete: |__this| {
@@ -7254,11 +7116,12 @@ impl std_basic_ios_char__std_char_traits_char__ {
         }) as i32)
             != ((0 as std__Ios_Iostate) as i32)
         {
-            ::libcc2rs::throw(
-                {
-                    let __p = Ptr::alloc(<std_ios_base_failure as ZeroInitialization>::zero_init());
+            {
+                temporary!(__tmp_83: Value<std_error_code > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                ::libcc2rs::throw(
                     {
-                        temporary!(__tmp_83: Value<std_error_code > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                        let __p =
+                            Ptr::alloc(<std_ios_base_failure as ZeroInitialization>::zero_init());
                         std_ios_base_failure::constructor_2(
                             __p.clone(),
                             Ptr::<i8>::from_string_literal(b"basic_ios::clear"),
@@ -7267,28 +7130,30 @@ impl std_basic_ios_char__std_char_traits_char__ {
                                     make_error_code_44(std_io_errc_stream)
                                 }))
                             )),
-                        )
-                    };
-                    __p
-                },
-                "failure",
-                [
-                    ("NSt8ios_base7failureE", |__p| Box::new(__p)),
-                    ("St12system_error", |__p| {
-                        Box::new((__p).map_non_null(|__p| field_ptr!(__p, __base)))
-                    }),
-                    ("St13runtime_error", |__p| {
-                        Box::new(
-                            (__p).map_non_null(|__p| field_ptr!(field_ptr!(__p, __base), __base)),
-                        )
-                    }),
-                    ("St9exception", |__p| {
-                        Box::new((__p).map_non_null(|__p| {
-                            field_ptr!(field_ptr!(field_ptr!(__p, __base), __base), __base)
-                        }))
-                    }),
-                ],
-            );
+                        );
+                        __p
+                    },
+                    "failure",
+                    [
+                        ("NSt8ios_base7failureE", |__p| Box::new(__p)),
+                        ("St12system_error", |__p| {
+                            Box::new((__p).map_non_null(|__p| field_ptr!(__p, __base)))
+                        }),
+                        ("St13runtime_error", |__p| {
+                            Box::new(
+                                (__p).map_non_null(|__p| {
+                                    field_ptr!(field_ptr!(__p, __base), __base)
+                                }),
+                            )
+                        }),
+                        ("St9exception", |__p| {
+                            Box::new((__p).map_non_null(|__p| {
+                                field_ptr!(field_ptr!(field_ptr!(__p, __base), __base), __base)
+                            }))
+                        }),
+                    ],
+                )
+            };
         }
     }
     pub fn setstate(this: LvalueRef<Self>, mut state: std__Ios_Iostate) {
@@ -7592,15 +7457,6 @@ impl std_basic_ostream_char__std_char_traits_char__ {
                 return Some(Box::new(
                     (__p)
                         .map_non_null(|__p| __p.with(|__s| __s.__vbase_ptr.clone()))
-                        .clone(),
-                ));
-            }
-            if __type == ::std::any::TypeId::of::<std_ios_base>() {
-                return Some(Box::new(
-                    (__p)
-                        .map_non_null(|__p| {
-                            field_ptr!(__p.with(|__s| __s.__vbase_ptr.clone()), __base)
-                        })
                         .clone(),
                 ));
             }
@@ -8202,15 +8058,6 @@ impl std_basic_istream_char__std_char_traits_char__ {
                         .clone(),
                 ));
             }
-            if __type == ::std::any::TypeId::of::<std_ios_base>() {
-                return Some(Box::new(
-                    (__p)
-                        .map_non_null(|__p| {
-                            field_ptr!(__p.with(|__s| __s.__vbase_ptr.clone()), __base)
-                        })
-                        .clone(),
-                ));
-            }
             None
         },
         __delete: |__this| {
@@ -8383,6 +8230,12 @@ impl std_basic_iostream_char__std_char_traits_char__ {
             {
                 return Some(Box::new(__p.clone()));
             }
+            if __type == ::std::any::TypeId::of::<std_basic_istream_char__std_char_traits_char__>()
+            {
+                return Some(Box::new(
+                    (__p).map_non_null(|__p| field_ptr!(__p, __base)).clone(),
+                ));
+            }
             if __type == ::std::any::TypeId::of::<std_basic_ios_char__std_char_traits_char__>() {
                 return Some(Box::new(
                     (__p)
@@ -8390,25 +8243,46 @@ impl std_basic_iostream_char__std_char_traits_char__ {
                         .clone(),
                 ));
             }
-            if __type == ::std::any::TypeId::of::<std_ios_base>() {
-                return Some(Box::new(
-                    (__p)
-                        .map_non_null(|__p| {
-                            field_ptr!(__p.with(|__s| __s.__vbase_ptr.clone()), __base)
-                        })
-                        .clone(),
-                ));
-            }
-            if __type == ::std::any::TypeId::of::<std_basic_istream_char__std_char_traits_char__>()
-            {
-                return Some(Box::new(
-                    (__p).map_non_null(|__p| field_ptr!(__p, __base)).clone(),
-                ));
-            }
             if __type == ::std::any::TypeId::of::<std_basic_ostream_char__std_char_traits_char__>()
             {
                 return Some(Box::new(
                     (__p).map_non_null(|__p| field_ptr!(__p, __base_1)).clone(),
+                ));
+            }
+            if __type
+                == ::std::any::TypeId::of::<(
+                    std_basic_istream_char__std_char_traits_char__,
+                    std_basic_iostream_char__std_char_traits_char__,
+                )>()
+            {
+                return Some(Box::new(__p.clone()));
+            }
+            if __type
+                == ::std::any::TypeId::of::<(
+                    std_basic_istream_char__std_char_traits_char__,
+                    std_basic_ostream_char__std_char_traits_char__,
+                )>()
+            {
+                return Some(Box::new(
+                    (__p).map_non_null(|__p| field_ptr!(__p, __base_1)).clone(),
+                ));
+            }
+            if __type
+                == ::std::any::TypeId::of::<(
+                    std_basic_ostream_char__std_char_traits_char__,
+                    std_basic_iostream_char__std_char_traits_char__,
+                )>()
+            {
+                return Some(Box::new(__p.clone()));
+            }
+            if __type
+                == ::std::any::TypeId::of::<(
+                    std_basic_ostream_char__std_char_traits_char__,
+                    std_basic_istream_char__std_char_traits_char__,
+                )>()
+            {
+                return Some(Box::new(
+                    (__p).map_non_null(|__p| field_ptr!(__p, __base)).clone(),
                 ));
             }
             None
@@ -8485,13 +8359,6 @@ impl std___cpp2rust_stdio_buffer_char_ {
                 }
                 if __type == ::std::any::TypeId::of::<std___cpp2rust_stdio_buffer_char_>() {
                     return Some(Box::new(__p.clone()));
-                }
-                if __type
-                    == ::std::any::TypeId::of::<std_basic_streambuf_char__std_char_traits_char__>()
-                {
-                    return Some(Box::new(
-                        (__p).map_non_null(|__p| field_ptr!(__p, __base)).clone(),
-                    ));
                 }
                 None
             },
@@ -9062,13 +8929,6 @@ impl UpperBuffer_115 {
                 }
                 if __type == ::std::any::TypeId::of::<UpperBuffer_115>() {
                     return Some(Box::new(__p.clone()));
-                }
-                if __type
-                    == ::std::any::TypeId::of::<std_basic_streambuf_char__std_char_traits_char__>()
-                {
-                    return Some(Box::new(
-                        (__p).map_non_null(|__p| field_ptr!(__p, __base)).clone(),
-                    ));
                 }
                 None
             },

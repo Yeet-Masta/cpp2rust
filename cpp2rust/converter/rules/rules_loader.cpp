@@ -4,7 +4,6 @@
 #include "converter/rules/rules_loader.h"
 
 #include <clang/AST/ASTContext.h>
-#include <clang/AST/RecursiveASTVisitor.h>
 #include <clang/Basic/LangOptions.h>
 #include <clang/Lex/Lexer.h>
 #include <clang/Lex/Preprocessor.h>
@@ -36,10 +35,12 @@
 
 #include "converter/converter.h"
 #include "converter/converter_lib.h"
+#include "converter/exception_specifications.h"
 #include "converter/exceptions.h"
 #include "converter/function_aliases.h"
 #include "converter/library_uses.h"
 #include "converter/mapper.h"
+#include "converter/program_visitor.h"
 #include "converter/rules/decls.h"
 #include "converter/rules/registry.h"
 #include "converter/stream_library.h"
@@ -63,8 +64,7 @@ bool IsDefaultInit(const clang::Expr *expr) {
       expr);
 }
 
-class RuleUsageCollector
-    : public clang::RecursiveASTVisitor<RuleUsageCollector> {
+class RuleUsageCollector : public ProgramVisitor<RuleUsageCollector> {
 public:
   RuleUsageCollector(clang::Sema &sema, std::unordered_set<std::string> &keys,
                      std::vector<RuleUse> &uses)
@@ -80,8 +80,6 @@ public:
       AddType(type);
     }
   }
-
-  bool shouldVisitTemplateInstantiations() const { return true; }
 
   bool shouldVisitImplicitCode() const { return true; }
 
@@ -196,6 +194,48 @@ public:
   bool VisitDeclRefExpr(clang::DeclRefExpr *expr) {
     AddReferencedDecl(expr->getDecl());
     return true;
+  }
+
+  // The allocation functions of the library, which are called if the program
+  // replaces some of them.
+  bool VisitCXXNewExpr(clang::CXXNewExpr *expr) {
+    AddAllocationFunction(expr->getOperatorNew());
+    AddAllocationFunction(expr->getOperatorDelete());
+    return true;
+  }
+
+  bool VisitCXXDeleteExpr(clang::CXXDeleteExpr *expr) {
+    AddAllocationFunction(expr->getOperatorDelete());
+    return true;
+  }
+
+  // See CheckExceptionSpecifications.
+  bool VisitFunctionDecl(clang::FunctionDecl *decl) {
+    if (HasCheckedSpecification(decl)) {
+      AddKey("std/unexpected");
+      AddKey("std/terminate");
+    }
+    return true;
+  }
+
+  bool VisitCXXDestructorDecl(clang::CXXDestructorDecl *decl) {
+    AddAllocationFunction(decl->getOperatorDelete());
+    return true;
+  }
+
+  void AddAllocationFunction(const clang::FunctionDecl *function) {
+    if (!function || !function->isReplaceableGlobalAllocationFunction()) {
+      return;
+    }
+    // Those of arrays and those with other parameters call the others.
+    for (auto op : {clang::OO_New, clang::OO_Delete}) {
+      auto name = ctx_.DeclarationNames.getCXXOperatorName(op);
+      for (auto *decl : ctx_.getTranslationUnitDecl()->lookup(name)) {
+        if (auto *declared = llvm::dyn_cast<clang::FunctionDecl>(decl)) {
+          AddKey(FunctionKey(declared));
+        }
+      }
+    }
   }
 
   bool VisitMemberExpr(clang::MemberExpr *expr) {
@@ -1268,7 +1308,7 @@ std::optional<size_t> FindInLibrary(llvm::StringRef name) {
 // Redirects the calls to the functions of the standard library to the
 // definitions of the library of cpp2rust. The one of a member of a class, or of
 // an operator, has the name of the class as a prefix, and takes the object.
-class LibraryRedirector : public clang::RecursiveASTVisitor<LibraryRedirector> {
+class LibraryRedirector : public ProgramVisitor<LibraryRedirector> {
 public:
   explicit LibraryRedirector(clang::Sema &sema)
       : sema_(sema), ctx_(sema.Context) {
@@ -1283,8 +1323,6 @@ public:
       library_ = result.getAsSingle<clang::NamespaceDecl>();
     }
   }
-
-  bool shouldVisitTemplateInstantiations() const { return true; }
 
   bool shouldVisitImplicitCode() const { return true; }
 
@@ -2284,13 +2322,10 @@ bool PragmaHandler::EnterLibraryFiles(clang::Preprocessor &PP,
 
 // Checks the concepts that are attributes of the translated classes. This
 // instantiates their comparisons, whose code needs rules, too.
-class ComparisonInstantiator
-    : public clang::RecursiveASTVisitor<ComparisonInstantiator> {
+class ComparisonInstantiator : public ProgramVisitor<ComparisonInstantiator> {
 public:
   explicit ComparisonInstantiator(clang::Sema &sema)
       : sema_(sema), uses_(sema.getASTContext()) {}
-
-  bool shouldVisitTemplateInstantiations() const { return true; }
 
   void Run() {
     TraverseDecl(sema_.getASTContext().getTranslationUnitDecl());
@@ -2343,13 +2378,18 @@ bool IsStandardHeader(llvm::StringRef header) {
 // the compiler, or empty.
 llvm::StringRef GetStandardHeader(llvm::StringRef function) {
   return llvm::StringSwitch<llvm::StringRef>(function)
-      .Cases({"atexit",   "atof",     "atoi",         "atol",     "atoll",
-              "bsearch",  "div",      "getenv",       "ldiv",     "lldiv",
-              "mblen",    "mbstowcs", "mbtowc",       "qsort",    "quick_exit",
-              "rand",     "srand",    "strtod",       "strtof",   "strtol",
-              "strtold",  "strtoll",  "strtoul",      "strtoull", "system",
-              "wcstombs", "wctomb",   "at_quick_exit"},
+      .Cases({"atexit",   "atof",     "atoi",          "atol",     "atoll",
+              "bsearch",  "div",      "getenv",        "ldiv",     "lldiv",
+              "mblen",    "mbstowcs", "mbtowc",        "qsort",    "quick_exit",
+              "rand",     "srand",    "strtod",        "strtof",   "strtol",
+              "strtold",  "strtoll",  "strtoul",       "strtoull", "system",
+              "wcstombs", "wctomb",   "at_quick_exit", "abort",    "exit",
+              "_Exit",    "abs",      "labs",          "llabs",    "malloc",
+              "calloc",   "realloc",  "free"},
              "stdlib.h")
+      .Cases({"_exit", "close", "fork", "getpid", "read", "sleep", "unlink",
+              "usleep", "write"},
+             "unistd.h")
       .Cases({"clearerr", "fclose", "feof",    "ferror",  "fflush",  "fgetc",
               "fgetpos",  "fgets",  "fopen",   "fputc",   "fputs",   "fread",
               "freopen",  "fseek",  "fsetpos", "ftell",   "getc",    "getchar",
@@ -2369,19 +2409,29 @@ namespace {
 // Makes the calls of builtins that stand for functions of the C library, like
 // __builtin_strlen, calls of these functions, which have the rules, and
 // replaces the generic selections by the expressions they select.
-class BuiltinRedirector : public clang::RecursiveASTVisitor<BuiltinRedirector> {
+class BuiltinRedirector : public ProgramVisitor<BuiltinRedirector> {
 public:
   explicit BuiltinRedirector(clang::Sema &sema) : sema_(sema) {}
 
   // The headers of the functions that aren't declared.
   const std::set<std::string> &NeededHeaders() const { return headers_; }
 
+  // Whether a C++ program has its own definition of a type that C++ headers
+  // define in the same way.
+  static bool IsStandardType(const clang::NamedDecl *decl) {
+    return decl->getASTContext().getLangOpts().CPlusPlus &&
+           llvm::isa<clang::TypedefNameDecl>(decl) &&
+           llvm::is_contained({"size_t", "ptrdiff_t", "nullptr_t"},
+                              decl->getName());
+  }
+
   // The names of the program that the headers could declare as something else.
   std::set<llvm::StringRef> HiddenNames() const {
     std::set<llvm::StringRef> names, kept;
     for (auto *decl : sema_.Context.getTranslationUnitDecl()->decls()) {
       auto *named = llvm::dyn_cast<clang::NamedDecl>(decl);
-      if (!named || !named->getIdentifier()) {
+      if (!named || !named->getIdentifier() ||
+          llvm::isa<clang::NamespaceDecl>(named) || IsStandardType(named)) {
         continue;
       }
       auto *function = llvm::dyn_cast<clang::FunctionDecl>(named);
@@ -2425,8 +2475,6 @@ public:
     return RecursiveASTVisitor::TraverseVarDecl(decl);
   }
 
-  bool shouldVisitTemplateInstantiations() const { return true; }
-
   // The program may declare a function of the C library itself.
   bool VisitDeclRefExpr(clang::DeclRefExpr *expr) {
     auto *function = llvm::dyn_cast<clang::FunctionDecl>(expr->getDecl());
@@ -2438,15 +2486,15 @@ public:
       return true;
     }
     auto &builtins = sema_.Context.BuiltinInfo;
-    if (auto id = function->getBuiltinID()) {
-      if (builtins.isPredefinedLibFunction(id)) {
-        if (llvm::StringRef header = builtins.getHeaderName(id);
-            IsStandardHeader(header)) {
-          headers_.insert(header.str());
-        }
+    llvm::StringRef header = GetStandardHeader(function->getName());
+    if (auto id = function->getBuiltinID();
+        id && builtins.isPredefinedLibFunction(id)) {
+      if (llvm::StringRef name = builtins.getHeaderName(id);
+          IsStandardHeader(name)) {
+        header = name;
       }
-    } else if (auto header = GetStandardHeader(function->getName());
-               !header.empty()) {
+    }
+    if (!header.empty()) {
       headers_.insert(header.str());
     }
     return true;
@@ -2462,6 +2510,11 @@ public:
       return true;
     }
     auto &ctx = sema_.Context;
+    if (name == "operator_new" || name == "operator_delete") {
+      SetAllocationFunction(expr, name == "operator_new" ? clang::OO_New
+                                                         : clang::OO_Delete);
+      return true;
+    }
     auto &identifier = ctx.Idents.get(name);
     auto id = identifier.getBuiltinID();
     if (!id || !ctx.BuiltinInfo.isPredefinedLibFunction(id) ||
@@ -2489,6 +2542,36 @@ public:
   }
 
 private:
+  // Makes a call of __builtin_operator_new or __builtin_operator_delete call
+  // the function that it stands for.
+  void SetAllocationFunction(clang::CallExpr *expr,
+                             clang::OverloadedOperatorKind op) {
+    auto &ctx = sema_.Context;
+    for (auto *decl : ctx.getTranslationUnitDecl()->lookup(
+             ctx.DeclarationNames.getCXXOperatorName(op))) {
+      auto *function = llvm::dyn_cast<clang::FunctionDecl>(decl);
+      if (!function || function->getNumParams() != expr->getNumArgs() ||
+          !llvm::equal(function->parameters(), expr->arguments(),
+                       [&](const auto *param, const clang::Expr *arg) {
+                         return ctx.hasSameUnqualifiedType(
+                             param->getType().getNonReferenceType(),
+                             arg->getType());
+                       })) {
+        continue;
+      }
+      auto loc = expr->getCallee()->getExprLoc();
+      auto *ref = clang::DeclRefExpr::Create(
+          ctx, clang::NestedNameSpecifierLoc(), clang::SourceLocation(),
+          function, /*RefersToEnclosingVariableOrCapture=*/false, loc,
+          function->getType(), clang::VK_LValue);
+      expr->setCallee(clang::ImplicitCastExpr::Create(
+          ctx, ctx.getPointerType(function->getType()),
+          clang::CK_FunctionToPointerDecay, ref, nullptr, clang::VK_PRValue,
+          clang::FPOptionsOverride()));
+      return;
+    }
+  }
+
   // The expression that stmt stands for, or null.
   static clang::Expr *GetSelected(clang::Stmt *stmt) {
     clang::Expr *selected = nullptr;
@@ -2600,6 +2683,15 @@ std::string UndefineMacros(const clang::Preprocessor &PP) {
   for (const auto &name : names) {
     text += std::format("#undef {}\n", name);
   }
+  // A C++ program may declare functions of the C library without the exception
+  // specification that the headers have.
+  if (PP.getLangOpts().CPlusPlus) {
+    text += "#include <sys/cdefs.h>\n"
+            "#undef __THROW\n#define __THROW\n"
+            "#undef __THROWNL\n#define __THROWNL\n"
+            "#undef __NTH\n#define __NTH(fct) fct\n"
+            "#undef __NTHNL\n#define __NTHNL(fct) fct\n";
+  }
   return text;
 }
 
@@ -2638,12 +2730,19 @@ void PragmaHandler::HandlePragma(clang::Preprocessor &PP,
       includes +=
           std::format("#define {0} __cpp2rust_hidden_{0}\n", name.str());
     }
-    for (const auto &header : builtins.NeededHeaders()) {
-      includes += std::format("#include <{}>\n", header);
-    }
+    // The names of C++ headers are in namespaces.
+    auto include = [&](bool is_c) {
+      for (const auto &header : builtins.NeededHeaders()) {
+        if (header.ends_with(".h") == is_c) {
+          includes += std::format("#include <{}>\n", header);
+        }
+      }
+    };
+    include(/*is_c=*/true);
     for (auto name : hidden) {
       includes += std::format("#undef {}\n", name.str());
     }
+    include(/*is_c=*/false);
     includes += std::format("#pragma {}\n", kPragmaName);
     log() << "headers for builtins:\n" << includes;
     PP.EnterSourceFile(

@@ -107,17 +107,17 @@ impl std_function_int__Base_ref__int__ {
         f: Option<unsafe fn(LvalueRef<Base>, i32) -> i32>,
     ) -> *mut std___cpp2rust_callable_base_int__Base_ref__int_ {
         {}
-        return base_ptr!(
-            {
-                let __p: *mut std___cpp2rust_callable_int__ptr__Base_ref__int___int__Base_ref__int_  = Box::leak(Box::new(<std___cpp2rust_callable_int__ptr__Base_ref__int___int__Base_ref__int_ >::zero_init()));
+        return {
+            temporary!(__tmp_0: Option<unsafe fn(LvalueRef<Base >,i32 ,) -> i32 > = ZeroInitialization::zero_init());
+            base_ptr!(
                 {
-                    temporary!(__tmp_0: Option<unsafe fn(LvalueRef<Base >,i32 ,) -> i32 > = ZeroInitialization::zero_init());
-                    std___cpp2rust_callable_int__ptr__Base_ref__int___int__Base_ref__int_::constructor_2(__p, RvalueRef::bind(temporary!(__tmp_0 = f ) ))
-                };
-                __p
-            },
-            __base
-        ) as *mut std___cpp2rust_callable_base_int__Base_ref__int_;
+                    let __p: *mut std___cpp2rust_callable_int__ptr__Base_ref__int___int__Base_ref__int_  = Box::leak(Box::new(<std___cpp2rust_callable_int__ptr__Base_ref__int___int__Base_ref__int_ >::zero_init()));
+                    std___cpp2rust_callable_int__ptr__Base_ref__int___int__Base_ref__int_::constructor_2(__p, RvalueRef::bind(temporary!(__tmp_0 = f ) )) ;
+                    __p
+                },
+                __base
+            ) as *mut std___cpp2rust_callable_base_int__Base_ref__int_
+        };
     }
 }
 impl Destructible for std_function_int__Base_ref__int__ {
@@ -168,11 +168,6 @@ impl std___cpp2rust_callable_base_int__Base_ref__int_ {
             __cast: |__this, __type| unsafe {
                 let __p = __this;
                 if __type == ::std::any::TypeId::of::<()>() {
-                    return __p.cast();
-                }
-                if __type
-                    == ::std::any::TypeId::of::<std___cpp2rust_callable_base_int__Base_ref__int_>()
-                {
                     return __p.cast();
                 }
                 ::core::ptr::null_mut()
@@ -288,13 +283,6 @@ impl std___cpp2rust_callable_int__ptr__Base_ref__int___int__Base_ref__int_ {
                     >()
                 {
                     return __p.cast();
-                }
-                if __type
-                    == ::std::any::TypeId::of::<std___cpp2rust_callable_base_int__Base_ref__int_>()
-                {
-                    return (base_ptr!(__p, __base)
-                        as *mut std___cpp2rust_callable_base_int__Base_ref__int_)
-                        .cast();
                 }
                 ::core::ptr::null_mut()
             },
@@ -496,9 +484,6 @@ impl Base {
             if __type == ::std::any::TypeId::of::<()>() {
                 return __p.cast();
             }
-            if __type == ::std::any::TypeId::of::<Base>() {
-                return __p.cast();
-            }
             ::core::ptr::null_mut()
         },
         __delete: |_| pure_virtual_call(),
@@ -554,9 +539,6 @@ impl D1 {
             }
             if __type == ::std::any::TypeId::of::<D1>() {
                 return __p.cast();
-            }
-            if __type == ::std::any::TypeId::of::<Base>() {
-                return (base_ptr!(__p, __base) as *mut Base).cast();
             }
             ::core::ptr::null_mut()
         },
@@ -638,9 +620,6 @@ impl D2 {
             }
             if __type == ::std::any::TypeId::of::<D2>() {
                 return __p.cast();
-            }
-            if __type == ::std::any::TypeId::of::<Base>() {
-                return (base_ptr!(__p, __base) as *mut Base).cast();
             }
             ::core::ptr::null_mut()
         },

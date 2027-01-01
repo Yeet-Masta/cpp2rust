@@ -116,13 +116,15 @@ pub unsafe fn RandomRoute_0(route: LvalueRef<Route>) -> i32 {
     let route = route.as_ptr() as *mut Route;
     if (((*route).path.first) % (2)) != 0 {
         return {
+            let __object = &raw mut (*route).path;
             let _new_first: i32 = Pair::SetSecond(LvalueRef::bind(&raw mut (*route).path), 10);
-            Pair::SetFirst(LvalueRef::bind(&raw mut (*route).path), _new_first)
+            Pair::SetFirst(LvalueRef::bind(__object), _new_first)
         };
     } else {
         return {
+            let __object = &raw mut (*route).path;
             let _new_second: i32 = Pair::SetFirst(LvalueRef::bind(&raw mut (*route).path), -10_i32);
-            Pair::SetSecond(LvalueRef::bind(&raw mut (*route).path), _new_second)
+            Pair::SetSecond(LvalueRef::bind(__object), _new_second)
         };
     }
     panic!("ub: non-void function does not return a value")

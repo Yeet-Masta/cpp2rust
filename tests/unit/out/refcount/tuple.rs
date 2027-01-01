@@ -1568,26 +1568,27 @@ impl std_tuple_int_ref__std_basic_string_char__ref__const_std___cpp2rust_ignore_
                         __tmp_0.write(__tmp_1.with_mut(|__v: &mut Vec<i8>| __v.take_chars()));
                     }
                 };
-                std___cpp2rust_ignore::operator_assign_1_double(
-                    LvalueRef::bind(
-                        ({
-                            __cpp2rust_element_9(LvalueRef::bind(field_ptr!(
-                                field_ptr!(field_ptr!(this, __elements), __base),
-                                __base
-                            )))
-                        })
-                        .const_cast(),
-                    ),
-                    LvalueRef::bind(
-                        ({
-                            __cpp2rust_element_10(LvalueRef::bind(field_ptr!(
-                                field_ptr!(field_ptr!(other, __elements), __base),
-                                __base
-                            )))
-                        })
-                        .as_pointer(),
-                    ),
-                )
+                {
+                    let _arg0: Ptr<f64> = ({
+                        __cpp2rust_element_10(LvalueRef::bind(field_ptr!(
+                            field_ptr!(field_ptr!(other, __elements), __base),
+                            __base
+                        )))
+                    })
+                    .as_pointer();
+                    std___cpp2rust_ignore::operator_assign_1_double(
+                        LvalueRef::bind(
+                            ({
+                                __cpp2rust_element_9(LvalueRef::bind(field_ptr!(
+                                    field_ptr!(field_ptr!(this, __elements), __base),
+                                    __base
+                                )))
+                            })
+                            .const_cast(),
+                        ),
+                        LvalueRef::bind(_arg0),
+                    )
+                }
             }
         };
     }
@@ -4066,13 +4067,13 @@ fn main_0() -> i32 {
         temporary!(__tmp_32: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_33: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_31: Value<std_tuple_int__int_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        (  { temporary!(__tmp_31, std_tuple_int__int_::constructor_3_2(__tmp_31.as_pointer(), RvalueRef::bind(temporary!(__tmp_32 = Rc::new(RefCell::new(1 ))) ), RvalueRef::bind(temporary!(__tmp_33 = Rc::new(RefCell::new(2 ))) )) ); std_map_std_tuple_int__int___int__std_less_std_tuple_int__int____std_allocator_std_pair_const_std_tuple_int__int___int___ :: operator_index_4 ( LvalueRef::bind(m .as_pointer() ) , RvalueRef ::bind ( __tmp_31.as_pointer() ) , ) }   ).as_pointer() .write( 3 )
+        (  { let __object = m .as_pointer() ; temporary!(__tmp_31, std_tuple_int__int_::constructor_3_2(__tmp_31.as_pointer(), RvalueRef::bind(temporary!(__tmp_32 = Rc::new(RefCell::new(1 ))) ), RvalueRef::bind(temporary!(__tmp_33 = Rc::new(RefCell::new(2 ))) )) ); std_map_std_tuple_int__int___int__std_less_std_tuple_int__int____std_allocator_std_pair_const_std_tuple_int__int___int___ :: operator_index_4 ( LvalueRef::bind(__object) , RvalueRef ::bind ( __tmp_31.as_pointer() ) , ) }   ).as_pointer() .write( 3 )
     };
     {
         temporary!(__tmp_35: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_36: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_34: Value<std_tuple_int__int_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        (  { temporary!(__tmp_34 = Rc::new(RefCell::new(  { temporary!(__tmp_35 = Rc::new(RefCell::new(0 ))); temporary!(__tmp_36 = Rc::new(RefCell::new(5 ))); make_tuple_66 ( RvalueRef ::bind ( __tmp_35.as_pointer() ) , RvalueRef ::bind ( __tmp_36.as_pointer() ) , ) }   ))); std_map_std_tuple_int__int___int__std_less_std_tuple_int__int____std_allocator_std_pair_const_std_tuple_int__int___int___ :: operator_index_4 ( LvalueRef::bind(m .as_pointer() ) , RvalueRef ::bind ( __tmp_34.as_pointer() ) , ) }   ).as_pointer() .write( 4 )
+        (  { let __object = m .as_pointer() ; temporary!(__tmp_34 = Rc::new(RefCell::new(  { temporary!(__tmp_35 = Rc::new(RefCell::new(0 ))); temporary!(__tmp_36 = Rc::new(RefCell::new(5 ))); make_tuple_66 ( RvalueRef ::bind ( __tmp_35.as_pointer() ) , RvalueRef ::bind ( __tmp_36.as_pointer() ) , ) }   ))); std_map_std_tuple_int__int___int__std_less_std_tuple_int__int____std_allocator_std_pair_const_std_tuple_int__int___int___ :: operator_index_4 ( LvalueRef::bind(__object) , RvalueRef ::bind ( __tmp_34.as_pointer() ) , ) }   ).as_pointer() .write( 4 )
     };
     {
         let __begin1: Value<

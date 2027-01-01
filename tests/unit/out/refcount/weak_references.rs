@@ -84,7 +84,7 @@ fn main_0() -> i32 {
     printf!(b"%d\n", { real_target_0(1,) });
     printf!(
         b"%d\n",
-        if !(Ptr::<P>::null()).is_null() {
+        if false {
             field!(Ptr::<P>::null(), a).read()
         } else {
             -1_i32

@@ -274,13 +274,13 @@ impl Vec_Rec_ {
             };
         }
         let mut p: Ptr<Rec> = {
-            let __p = ((field!(this, d_)
-                .cloned()
-                .offset((field!(this, n_).read()) as isize))
-            .to_any())
-            .reinterpret_cast::<Rec>();
+            temporary!(__tmp_0: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             {
-                temporary!(__tmp_0: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                let __p = ((field!(this, d_)
+                    .cloned()
+                    .offset((field!(this, n_).read()) as isize))
+                .to_any())
+                .reinterpret_cast::<Rec>();
                 Rec::constructor_1(
                     __p.clone(),
                     a_0.read(),
@@ -291,9 +291,9 @@ impl Vec_Rec_ {
                             __bytes
                         }))
                     )),
-                )
-            };
-            __p
+                );
+                __p
+            }
         };
         field!(this, n_).with_mut(|__v| {
             __v.prefix_inc();
@@ -313,13 +313,13 @@ impl Vec_Rec_ {
             };
         }
         let mut p: Ptr<Rec> = {
-            let __p = ((field!(this, d_)
-                .cloned()
-                .offset((field!(this, n_).read()) as isize))
-            .to_any())
-            .reinterpret_cast::<Rec>();
+            temporary!(__tmp_1: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             {
-                temporary!(__tmp_1: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                let __p = ((field!(this, d_)
+                    .cloned()
+                    .offset((field!(this, n_).read()) as isize))
+                .to_any())
+                .reinterpret_cast::<Rec>();
                 Rec::constructor_1(
                     __p.clone(),
                     a_0.read(),
@@ -330,9 +330,9 @@ impl Vec_Rec_ {
                             __bytes
                         }))
                     )),
-                )
-            };
-            __p
+                );
+                __p
+            }
         };
         field!(this, n_).with_mut(|__v| {
             __v.prefix_inc();
@@ -763,9 +763,9 @@ fn main_0() -> i32 {
     Destructible::destroy(ReferenceBinding::bind_lvalue((t).clone()));
     let mut m: AnyPtr = libcc2rs::c_malloc(64usize);
     let mut x: Ptr<Rec> = {
-        let __p = (m).reinterpret_cast::<Rec>();
+        temporary!(__tmp_23: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
-            temporary!(__tmp_23: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            let __p = (m).reinterpret_cast::<Rec>();
             Rec::constructor_1(
                 __p.clone(),
                 9,
@@ -776,9 +776,9 @@ fn main_0() -> i32 {
                         __bytes
                     }))
                 )),
-            )
-        };
-        __p
+            );
+            __p
+        }
     };
     {
         let __s = (Ptr::<i8>::from_string_literal(b"9")).to_c_bytes();

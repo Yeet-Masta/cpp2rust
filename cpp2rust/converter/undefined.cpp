@@ -89,7 +89,7 @@ void Converter::DeclareUndefined() {
     if (auto *function = clang::dyn_cast<clang::FunctionDecl>(decl)) {
       auto *method = clang::dyn_cast<clang::CXXMethodDecl>(function);
       if (!IsUndefinedFunction(function) || IsForeignFunction(function) ||
-          (method && (method->isVirtual() || GetMethodTrait(method) ||
+          (method && (method->isPureVirtual() || GetMethodTrait(method) ||
                       clang::isa<clang::CXXDestructorDecl>(method)))) {
         continue;
       }

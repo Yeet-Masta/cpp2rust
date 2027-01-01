@@ -19,7 +19,8 @@
 # 20 "uchar.h"
 #ifdef __cplusplus
 extern "C" {
-#define __CPP2RUST_NOTHROW noexcept(true)
+// The rules are loaded with headers without exception specifications.
+#define __CPP2RUST_NOTHROW __THROW
 #else
 #define __CPP2RUST_NOTHROW
 #endif

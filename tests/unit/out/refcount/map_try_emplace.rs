@@ -2856,8 +2856,9 @@ fn main_0() -> i32 {
         |ref_hit| {
             temporary!(__tmp_24: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             {
+                let __object = refs.as_pointer();
                 temporary!(__tmp_24 = Rc::new(RefCell::new(2)));
-                std_map_int__RefItem__std_less_int___std_allocator_std_pair_const_int__RefItem___::try_emplace_8_int_ref_int ( LvalueRef::bind(refs .as_pointer() ) , ref_hit.clone() , LvalueRef ::bind ( key .as_pointer() ) , LvalueRef ::bind ( (  { reference_46 ( LvalueRef ::bind ( counter .as_pointer() ) , ) }   ).as_pointer() ) , RvalueRef ::bind ( __tmp_24.as_pointer() ) , )
+                std_map_int__RefItem__std_less_int___std_allocator_std_pair_const_int__RefItem___::try_emplace_8_int_ref_int ( LvalueRef::bind(__object) , ref_hit.clone() , LvalueRef ::bind ( key .as_pointer() ) , LvalueRef ::bind ( (  { reference_46 ( LvalueRef ::bind ( counter .as_pointer() ) , ) }   ).as_pointer() ) , RvalueRef ::bind ( __tmp_24.as_pointer() ) , )
             }
         }
     );
@@ -2879,8 +2880,9 @@ fn main_0() -> i32 {
         |ref_new| {
             temporary!(__tmp_25: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             {
+                let __object = refs.as_pointer();
                 temporary!(__tmp_25 = Rc::new(RefCell::new(2)));
-                std_map_int__RefItem__std_less_int___std_allocator_std_pair_const_int__RefItem___::try_emplace_8_int_ref_int ( LvalueRef::bind(refs .as_pointer() ) , ref_new.clone() , LvalueRef ::bind ( key .as_pointer() ) , LvalueRef ::bind ( (  { reference_46 ( LvalueRef ::bind ( counter .as_pointer() ) , ) }   ).as_pointer() ) , RvalueRef ::bind ( __tmp_25.as_pointer() ) , )
+                std_map_int__RefItem__std_less_int___std_allocator_std_pair_const_int__RefItem___::try_emplace_8_int_ref_int ( LvalueRef::bind(__object) , ref_new.clone() , LvalueRef ::bind ( key .as_pointer() ) , LvalueRef ::bind ( (  { reference_46 ( LvalueRef ::bind ( counter .as_pointer() ) , ) }   ).as_pointer() ) , RvalueRef ::bind ( __tmp_25.as_pointer() ) , )
             }
         }
     );
@@ -2930,8 +2932,9 @@ fn main_0() -> i32 {
         |temporary_hit| {
             temporary!(__tmp_26: Value<Item > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             {
+                let __object = items.as_pointer();
                 temporary!(__tmp_26, Item::constructor_2(__tmp_26.as_pointer(), 30));
-                std_map_int__Item__std_less_int___std_allocator_std_pair_const_int__Item___::try_emplace_8_struct_Item ( LvalueRef::bind(items .as_pointer() ) , temporary_hit.clone() , LvalueRef ::bind ( key .as_pointer() ) , RvalueRef ::bind ( __tmp_26.as_pointer() ) , )
+                std_map_int__Item__std_less_int___std_allocator_std_pair_const_int__Item___::try_emplace_8_struct_Item ( LvalueRef::bind(__object) , temporary_hit.clone() , LvalueRef ::bind ( key .as_pointer() ) , RvalueRef ::bind ( __tmp_26.as_pointer() ) , )
             }
         }
     );
@@ -2955,8 +2958,9 @@ fn main_0() -> i32 {
         |temporary_new| {
             temporary!(__tmp_27: Value<Item > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             {
+                let __object = items.as_pointer();
                 temporary!(__tmp_27, Item::constructor_2(__tmp_27.as_pointer(), 40));
-                std_map_int__Item__std_less_int___std_allocator_std_pair_const_int__Item___::try_emplace_8_struct_Item ( LvalueRef::bind(items .as_pointer() ) , temporary_new.clone() , LvalueRef ::bind ( key .as_pointer() ) , RvalueRef ::bind ( __tmp_27.as_pointer() ) , )
+                std_map_int__Item__std_less_int___std_allocator_std_pair_const_int__Item___::try_emplace_8_struct_Item ( LvalueRef::bind(__object) , temporary_new.clone() , LvalueRef ::bind ( key .as_pointer() ) , RvalueRef ::bind ( __tmp_27.as_pointer() ) , )
             }
         }
     );

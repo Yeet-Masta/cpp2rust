@@ -120,9 +120,6 @@ impl std_exception {
             if __type == ::std::any::TypeId::of::<()>() {
                 return Some(Box::new(__p.to_any().clone()));
             }
-            if __type == ::std::any::TypeId::of::<std_exception>() {
-                return Some(Box::new(__p.clone()));
-            }
             None
         },
         __delete: |__this| {
@@ -284,11 +281,6 @@ impl std_bad_typeid {
             if __type == ::std::any::TypeId::of::<std_bad_typeid>() {
                 return Some(Box::new(__p.clone()));
             }
-            if __type == ::std::any::TypeId::of::<std_exception>() {
-                return Some(Box::new(
-                    (__p).map_non_null(|__p| field_ptr!(__p, __base)).clone(),
-                ));
-            }
             None
         },
         __delete: |__this| {
@@ -399,11 +391,6 @@ impl std_bad_function_call {
             }
             if __type == ::std::any::TypeId::of::<std_bad_function_call>() {
                 return Some(Box::new(__p.clone()));
-            }
-            if __type == ::std::any::TypeId::of::<std_exception>() {
-                return Some(Box::new(
-                    (__p).map_non_null(|__p| field_ptr!(__p, __base)).clone(),
-                ));
             }
             None
         },
@@ -635,7 +622,7 @@ impl Default for std_function_double__const_std_vector_double__std_allocator_dou
 pub struct std___cpp2rust_callable_base_double__const_std_vector_double__std_allocator_double___ref_ { #[offset(0)] #[byte_size(8)] pub __vptr: VPtr<std___cpp2rust_callable_base_double__const_std_vector_double__std_allocator_double___ref__VTable>, }
 pub struct std___cpp2rust_callable_base_double__const_std_vector_double__std_allocator_double___ref__VTable { pub __type: TypeInfo, pub __cast:  fn(Ptr< std___cpp2rust_callable_base_double__const_std_vector_double__std_allocator_double___ref_ > , ::std::any::TypeId) -> Option<Box<dyn ::std::any::Any>>, pub __delete:  fn(Ptr< std___cpp2rust_callable_base_double__const_std_vector_double__std_allocator_double___ref_ > ), pub __destroy:  fn(Ptr< std___cpp2rust_callable_base_double__const_std_vector_double__std_allocator_double___ref_ > ), pub call:  fn(LvalueRef<std___cpp2rust_callable_base_double__const_std_vector_double__std_allocator_double___ref_>, LvalueRef<Const<CxxVector<f64> >>)  -> f64 , pub clone:  fn(LvalueRef<Const<std___cpp2rust_callable_base_double__const_std_vector_double__std_allocator_double___ref_>>, )  -> Ptr< std___cpp2rust_callable_base_double__const_std_vector_double__std_allocator_double___ref_ > , pub type_:  fn(LvalueRef<Const<std___cpp2rust_callable_base_double__const_std_vector_double__std_allocator_double___ref_>>, )  -> LvalueRef<Const<std_type_info >>, }
 impl std___cpp2rust_callable_base_double__const_std_vector_double__std_allocator_double___ref_ {
-    const __VTABLE_0: std___cpp2rust_callable_base_double__const_std_vector_double__std_allocator_double___ref__VTable = std___cpp2rust_callable_base_double__const_std_vector_double__std_allocator_double___ref__VTable {__type: TypeInfo::of::<std___cpp2rust_callable_base_double__const_std_vector_double__std_allocator_double___ref_>(c"St24__cpp2rust_callable_baseIdJRKSt6vectorIdSaIdEEEE"),__cast: |__this, __type|  { let __p = __this; if __type == ::std::any::TypeId::of::<()>() { return Some(Box::new(__p.to_any().clone())); }if __type == ::std::any::TypeId::of::<std___cpp2rust_callable_base_double__const_std_vector_double__std_allocator_double___ref_>() { return Some(Box::new(__p.clone())); } None },__delete: |_| pure_virtual_call(),__destroy: |_| pure_virtual_call(),call: |__this, __a0,| pure_virtual_call(),clone: |__this, | pure_virtual_call(),type_: |__this, | pure_virtual_call(),};
+    const __VTABLE_0: std___cpp2rust_callable_base_double__const_std_vector_double__std_allocator_double___ref__VTable = std___cpp2rust_callable_base_double__const_std_vector_double__std_allocator_double___ref__VTable {__type: TypeInfo::of::<std___cpp2rust_callable_base_double__const_std_vector_double__std_allocator_double___ref_>(c"St24__cpp2rust_callable_baseIdJRKSt6vectorIdSaIdEEEE"),__cast: |__this, __type|  { let __p = __this; if __type == ::std::any::TypeId::of::<()>() { return Some(Box::new(__p.to_any().clone())); } None },__delete: |_| pure_virtual_call(),__destroy: |_| pure_virtual_call(),call: |__this, __a0,| pure_virtual_call(),clone: |__this, | pure_virtual_call(),type_: |__this, | pure_virtual_call(),};
     pub fn call_virtual(
         this: LvalueRef<std___cpp2rust_callable_base_double__const_std_vector_double__std_allocator_double___ref_>,
         __a0: LvalueRef<Const<CxxVector<f64>>>,
@@ -716,7 +703,7 @@ pub struct std___cpp2rust_callable__lambda_at_program_expression_parser_cpp_214_
     #[byte_size(1)]
     f_: FnPtr<Generic>,
 }
-impl std___cpp2rust_callable__lambda_at_program_expression_parser_cpp_214_18___double__const_std_vector_double__std_allocator_double___ref_ { const __VTABLE_0: std___cpp2rust_callable_base_double__const_std_vector_double__std_allocator_double___ref__VTable = std___cpp2rust_callable_base_double__const_std_vector_double__std_allocator_double___ref__VTable {__type: TypeInfo::of::<std___cpp2rust_callable__lambda_at_program_expression_parser_cpp_214_18___double__const_std_vector_double__std_allocator_double___ref_>(c"St19__cpp2rust_callableIZN4lang4EvalC1ERSt3mapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEdSt4lessIS8_ESaISt4pairIKS8_dEEEEUlRT_E_dJRKSt6vectorIdSaIdEEEE"),__cast: |__this, __type|  { let __p = (__this).derived_ptr::<std___cpp2rust_callable__lambda_at_program_expression_parser_cpp_214_18___double__const_std_vector_double__std_allocator_double___ref_>(offset_of_field!(std___cpp2rust_callable__lambda_at_program_expression_parser_cpp_214_18___double__const_std_vector_double__std_allocator_double___ref_, __base)); if __type == ::std::any::TypeId::of::<()>() { return Some(Box::new(__p.to_any().clone())); }if __type == ::std::any::TypeId::of::<std___cpp2rust_callable__lambda_at_program_expression_parser_cpp_214_18___double__const_std_vector_double__std_allocator_double___ref_>() { return Some(Box::new(__p.clone())); }if __type == ::std::any::TypeId::of::<std___cpp2rust_callable_base_double__const_std_vector_double__std_allocator_double___ref_>() { return Some(Box::new((__p).map_non_null(|__p| field_ptr!(__p, __base)).clone())); } None },__delete: |__this|  { let __p = (__this).derived_ptr::<std___cpp2rust_callable__lambda_at_program_expression_parser_cpp_214_18___double__const_std_vector_double__std_allocator_double___ref_>(offset_of_field!(std___cpp2rust_callable__lambda_at_program_expression_parser_cpp_214_18___double__const_std_vector_double__std_allocator_double___ref_, __base)); Destructible::destroy(ReferenceBinding::bind_lvalue(__p.clone()));__p.delete(); },__destroy: |__this|  { let __p = (__this).derived_ptr::<std___cpp2rust_callable__lambda_at_program_expression_parser_cpp_214_18___double__const_std_vector_double__std_allocator_double___ref_>(offset_of_field!(std___cpp2rust_callable__lambda_at_program_expression_parser_cpp_214_18___double__const_std_vector_double__std_allocator_double___ref_, __base)); Destructible::destroy(ReferenceBinding::bind_lvalue(__p)) },call: |__this, __a0,|  { std___cpp2rust_callable__lambda_at_program_expression_parser_cpp_214_18___double__const_std_vector_double__std_allocator_double___ref_::call(LvalueRef::bind((__this.as_pointer()).derived_ptr::<std___cpp2rust_callable__lambda_at_program_expression_parser_cpp_214_18___double__const_std_vector_double__std_allocator_double___ref_>(offset_of_field!(std___cpp2rust_callable__lambda_at_program_expression_parser_cpp_214_18___double__const_std_vector_double__std_allocator_double___ref_, __base))), __a0,) },clone: |__this, |  { std___cpp2rust_callable__lambda_at_program_expression_parser_cpp_214_18___double__const_std_vector_double__std_allocator_double___ref_::clone(LvalueRef::bind((__this.const_cast()).derived_ptr::<std___cpp2rust_callable__lambda_at_program_expression_parser_cpp_214_18___double__const_std_vector_double__std_allocator_double___ref_>(offset_of_field!(std___cpp2rust_callable__lambda_at_program_expression_parser_cpp_214_18___double__const_std_vector_double__std_allocator_double___ref_, __base))), ) },type_: |__this, |  { std___cpp2rust_callable__lambda_at_program_expression_parser_cpp_214_18___double__const_std_vector_double__std_allocator_double___ref_::type_(LvalueRef::bind((__this.const_cast()).derived_ptr::<std___cpp2rust_callable__lambda_at_program_expression_parser_cpp_214_18___double__const_std_vector_double__std_allocator_double___ref_>(offset_of_field!(std___cpp2rust_callable__lambda_at_program_expression_parser_cpp_214_18___double__const_std_vector_double__std_allocator_double___ref_, __base))), ) },}; pub  fn call_virtual(this: LvalueRef<std___cpp2rust_callable__lambda_at_program_expression_parser_cpp_214_18___double__const_std_vector_double__std_allocator_double___ref_>, __a0: LvalueRef<Const<CxxVector<f64> >>,)  -> f64 { std___cpp2rust_callable_base_double__const_std_vector_double__std_allocator_double___ref_::call_virtual(LvalueRef::bind((this.as_pointer()).map_non_null(|__p| field_ptr!(__p, __base))), __a0,) } pub  fn clone_virtual(this: LvalueRef<Const<std___cpp2rust_callable__lambda_at_program_expression_parser_cpp_214_18___double__const_std_vector_double__std_allocator_double___ref_>>, )  -> Ptr< std___cpp2rust_callable_base_double__const_std_vector_double__std_allocator_double___ref_ > { std___cpp2rust_callable_base_double__const_std_vector_double__std_allocator_double___ref_::clone_virtual(LvalueRef::bind((this.const_cast()).map_non_null(|__p| field_ptr!(__p, __base))), ) } pub  fn type__virtual(this: LvalueRef<Const<std___cpp2rust_callable__lambda_at_program_expression_parser_cpp_214_18___double__const_std_vector_double__std_allocator_double___ref_>>, )  -> LvalueRef<Const<std_type_info >> { std___cpp2rust_callable_base_double__const_std_vector_double__std_allocator_double___ref_::type__virtual(LvalueRef::bind((this.const_cast()).map_non_null(|__p| field_ptr!(__p, __base))), ) } }
+impl std___cpp2rust_callable__lambda_at_program_expression_parser_cpp_214_18___double__const_std_vector_double__std_allocator_double___ref_ { const __VTABLE_0: std___cpp2rust_callable_base_double__const_std_vector_double__std_allocator_double___ref__VTable = std___cpp2rust_callable_base_double__const_std_vector_double__std_allocator_double___ref__VTable {__type: TypeInfo::of::<std___cpp2rust_callable__lambda_at_program_expression_parser_cpp_214_18___double__const_std_vector_double__std_allocator_double___ref_>(c"St19__cpp2rust_callableIZN4lang4EvalC1ERSt3mapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEdSt4lessIS8_ESaISt4pairIKS8_dEEEEUlRT_E_dJRKSt6vectorIdSaIdEEEE"),__cast: |__this, __type|  { let __p = (__this).derived_ptr::<std___cpp2rust_callable__lambda_at_program_expression_parser_cpp_214_18___double__const_std_vector_double__std_allocator_double___ref_>(offset_of_field!(std___cpp2rust_callable__lambda_at_program_expression_parser_cpp_214_18___double__const_std_vector_double__std_allocator_double___ref_, __base)); if __type == ::std::any::TypeId::of::<()>() { return Some(Box::new(__p.to_any().clone())); }if __type == ::std::any::TypeId::of::<std___cpp2rust_callable__lambda_at_program_expression_parser_cpp_214_18___double__const_std_vector_double__std_allocator_double___ref_>() { return Some(Box::new(__p.clone())); } None },__delete: |__this|  { let __p = (__this).derived_ptr::<std___cpp2rust_callable__lambda_at_program_expression_parser_cpp_214_18___double__const_std_vector_double__std_allocator_double___ref_>(offset_of_field!(std___cpp2rust_callable__lambda_at_program_expression_parser_cpp_214_18___double__const_std_vector_double__std_allocator_double___ref_, __base)); Destructible::destroy(ReferenceBinding::bind_lvalue(__p.clone()));__p.delete(); },__destroy: |__this|  { let __p = (__this).derived_ptr::<std___cpp2rust_callable__lambda_at_program_expression_parser_cpp_214_18___double__const_std_vector_double__std_allocator_double___ref_>(offset_of_field!(std___cpp2rust_callable__lambda_at_program_expression_parser_cpp_214_18___double__const_std_vector_double__std_allocator_double___ref_, __base)); Destructible::destroy(ReferenceBinding::bind_lvalue(__p)) },call: |__this, __a0,|  { std___cpp2rust_callable__lambda_at_program_expression_parser_cpp_214_18___double__const_std_vector_double__std_allocator_double___ref_::call(LvalueRef::bind((__this.as_pointer()).derived_ptr::<std___cpp2rust_callable__lambda_at_program_expression_parser_cpp_214_18___double__const_std_vector_double__std_allocator_double___ref_>(offset_of_field!(std___cpp2rust_callable__lambda_at_program_expression_parser_cpp_214_18___double__const_std_vector_double__std_allocator_double___ref_, __base))), __a0,) },clone: |__this, |  { std___cpp2rust_callable__lambda_at_program_expression_parser_cpp_214_18___double__const_std_vector_double__std_allocator_double___ref_::clone(LvalueRef::bind((__this.const_cast()).derived_ptr::<std___cpp2rust_callable__lambda_at_program_expression_parser_cpp_214_18___double__const_std_vector_double__std_allocator_double___ref_>(offset_of_field!(std___cpp2rust_callable__lambda_at_program_expression_parser_cpp_214_18___double__const_std_vector_double__std_allocator_double___ref_, __base))), ) },type_: |__this, |  { std___cpp2rust_callable__lambda_at_program_expression_parser_cpp_214_18___double__const_std_vector_double__std_allocator_double___ref_::type_(LvalueRef::bind((__this.const_cast()).derived_ptr::<std___cpp2rust_callable__lambda_at_program_expression_parser_cpp_214_18___double__const_std_vector_double__std_allocator_double___ref_>(offset_of_field!(std___cpp2rust_callable__lambda_at_program_expression_parser_cpp_214_18___double__const_std_vector_double__std_allocator_double___ref_, __base))), ) },}; pub  fn call_virtual(this: LvalueRef<std___cpp2rust_callable__lambda_at_program_expression_parser_cpp_214_18___double__const_std_vector_double__std_allocator_double___ref_>, __a0: LvalueRef<Const<CxxVector<f64> >>,)  -> f64 { std___cpp2rust_callable_base_double__const_std_vector_double__std_allocator_double___ref_::call_virtual(LvalueRef::bind((this.as_pointer()).map_non_null(|__p| field_ptr!(__p, __base))), __a0,) } pub  fn clone_virtual(this: LvalueRef<Const<std___cpp2rust_callable__lambda_at_program_expression_parser_cpp_214_18___double__const_std_vector_double__std_allocator_double___ref_>>, )  -> Ptr< std___cpp2rust_callable_base_double__const_std_vector_double__std_allocator_double___ref_ > { std___cpp2rust_callable_base_double__const_std_vector_double__std_allocator_double___ref_::clone_virtual(LvalueRef::bind((this.const_cast()).map_non_null(|__p| field_ptr!(__p, __base))), ) } pub  fn type__virtual(this: LvalueRef<Const<std___cpp2rust_callable__lambda_at_program_expression_parser_cpp_214_18___double__const_std_vector_double__std_allocator_double___ref_>>, )  -> LvalueRef<Const<std_type_info >> { std___cpp2rust_callable_base_double__const_std_vector_double__std_allocator_double___ref_::type__virtual(LvalueRef::bind((this.const_cast()).map_non_null(|__p| field_ptr!(__p, __base))), ) } }
 impl std___cpp2rust_callable__lambda_at_program_expression_parser_cpp_214_18___double__const_std_vector_double__std_allocator_double___ref_ {  fn delete_virtual(__p: Ptr< std___cpp2rust_callable__lambda_at_program_expression_parser_cpp_214_18___double__const_std_vector_double__std_allocator_double___ref_ > ) { let __p = (__p).map_non_null(|__p| field_ptr!(__p, __base)); let __f = __p.with(|__s| __s.__vptr).get().__delete; __f(__p); } }
 impl std___cpp2rust_callable__lambda_at_program_expression_parser_cpp_214_18___double__const_std_vector_double__std_allocator_double___ref_ {  fn destroy_virtual(this: LvalueRef<std___cpp2rust_callable__lambda_at_program_expression_parser_cpp_214_18___double__const_std_vector_double__std_allocator_double___ref_>) { let __p = this.as_pointer(); let __p = (__p).map_non_null(|__p| field_ptr!(__p, __base)); let __f = __p.with(|__s| __s.__vptr).get().__destroy; __f(__p); } }
 impl std___cpp2rust_callable__lambda_at_program_expression_parser_cpp_214_18___double__const_std_vector_double__std_allocator_double___ref_ { pub  fn constructor_1(this: Ptr<Self>, f: LvalueRef<Const<FnPtr<Generic> >>, ) { let f = f.const_cast(); std___cpp2rust_callable_base_double__const_std_vector_double__std_allocator_double___ref_::constructor_1(field_ptr!(this, __base)) ;
@@ -748,7 +735,7 @@ pub struct std___cpp2rust_callable__lambda_at_program_expression_parser_cpp_220_
     #[byte_size(1)]
     f_: FnPtr<Generic>,
 }
-impl std___cpp2rust_callable__lambda_at_program_expression_parser_cpp_220_19___double__const_std_vector_double__std_allocator_double___ref_ { const __VTABLE_0: std___cpp2rust_callable_base_double__const_std_vector_double__std_allocator_double___ref__VTable = std___cpp2rust_callable_base_double__const_std_vector_double__std_allocator_double___ref__VTable {__type: TypeInfo::of::<std___cpp2rust_callable__lambda_at_program_expression_parser_cpp_220_19___double__const_std_vector_double__std_allocator_double___ref_>(c"St19__cpp2rust_callableIZN4lang4EvalC1ERSt3mapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEdSt4lessIS8_ESaISt4pairIKS8_dEEEEUlRT_E0_dJRKSt6vectorIdSaIdEEEE"),__cast: |__this, __type|  { let __p = (__this).derived_ptr::<std___cpp2rust_callable__lambda_at_program_expression_parser_cpp_220_19___double__const_std_vector_double__std_allocator_double___ref_>(offset_of_field!(std___cpp2rust_callable__lambda_at_program_expression_parser_cpp_220_19___double__const_std_vector_double__std_allocator_double___ref_, __base)); if __type == ::std::any::TypeId::of::<()>() { return Some(Box::new(__p.to_any().clone())); }if __type == ::std::any::TypeId::of::<std___cpp2rust_callable__lambda_at_program_expression_parser_cpp_220_19___double__const_std_vector_double__std_allocator_double___ref_>() { return Some(Box::new(__p.clone())); }if __type == ::std::any::TypeId::of::<std___cpp2rust_callable_base_double__const_std_vector_double__std_allocator_double___ref_>() { return Some(Box::new((__p).map_non_null(|__p| field_ptr!(__p, __base)).clone())); } None },__delete: |__this|  { let __p = (__this).derived_ptr::<std___cpp2rust_callable__lambda_at_program_expression_parser_cpp_220_19___double__const_std_vector_double__std_allocator_double___ref_>(offset_of_field!(std___cpp2rust_callable__lambda_at_program_expression_parser_cpp_220_19___double__const_std_vector_double__std_allocator_double___ref_, __base)); Destructible::destroy(ReferenceBinding::bind_lvalue(__p.clone()));__p.delete(); },__destroy: |__this|  { let __p = (__this).derived_ptr::<std___cpp2rust_callable__lambda_at_program_expression_parser_cpp_220_19___double__const_std_vector_double__std_allocator_double___ref_>(offset_of_field!(std___cpp2rust_callable__lambda_at_program_expression_parser_cpp_220_19___double__const_std_vector_double__std_allocator_double___ref_, __base)); Destructible::destroy(ReferenceBinding::bind_lvalue(__p)) },call: |__this, __a0,|  { std___cpp2rust_callable__lambda_at_program_expression_parser_cpp_220_19___double__const_std_vector_double__std_allocator_double___ref_::call(LvalueRef::bind((__this.as_pointer()).derived_ptr::<std___cpp2rust_callable__lambda_at_program_expression_parser_cpp_220_19___double__const_std_vector_double__std_allocator_double___ref_>(offset_of_field!(std___cpp2rust_callable__lambda_at_program_expression_parser_cpp_220_19___double__const_std_vector_double__std_allocator_double___ref_, __base))), __a0,) },clone: |__this, |  { std___cpp2rust_callable__lambda_at_program_expression_parser_cpp_220_19___double__const_std_vector_double__std_allocator_double___ref_::clone(LvalueRef::bind((__this.const_cast()).derived_ptr::<std___cpp2rust_callable__lambda_at_program_expression_parser_cpp_220_19___double__const_std_vector_double__std_allocator_double___ref_>(offset_of_field!(std___cpp2rust_callable__lambda_at_program_expression_parser_cpp_220_19___double__const_std_vector_double__std_allocator_double___ref_, __base))), ) },type_: |__this, |  { std___cpp2rust_callable__lambda_at_program_expression_parser_cpp_220_19___double__const_std_vector_double__std_allocator_double___ref_::type_(LvalueRef::bind((__this.const_cast()).derived_ptr::<std___cpp2rust_callable__lambda_at_program_expression_parser_cpp_220_19___double__const_std_vector_double__std_allocator_double___ref_>(offset_of_field!(std___cpp2rust_callable__lambda_at_program_expression_parser_cpp_220_19___double__const_std_vector_double__std_allocator_double___ref_, __base))), ) },}; pub  fn call_virtual(this: LvalueRef<std___cpp2rust_callable__lambda_at_program_expression_parser_cpp_220_19___double__const_std_vector_double__std_allocator_double___ref_>, __a0: LvalueRef<Const<CxxVector<f64> >>,)  -> f64 { std___cpp2rust_callable_base_double__const_std_vector_double__std_allocator_double___ref_::call_virtual(LvalueRef::bind((this.as_pointer()).map_non_null(|__p| field_ptr!(__p, __base))), __a0,) } pub  fn clone_virtual(this: LvalueRef<Const<std___cpp2rust_callable__lambda_at_program_expression_parser_cpp_220_19___double__const_std_vector_double__std_allocator_double___ref_>>, )  -> Ptr< std___cpp2rust_callable_base_double__const_std_vector_double__std_allocator_double___ref_ > { std___cpp2rust_callable_base_double__const_std_vector_double__std_allocator_double___ref_::clone_virtual(LvalueRef::bind((this.const_cast()).map_non_null(|__p| field_ptr!(__p, __base))), ) } pub  fn type__virtual(this: LvalueRef<Const<std___cpp2rust_callable__lambda_at_program_expression_parser_cpp_220_19___double__const_std_vector_double__std_allocator_double___ref_>>, )  -> LvalueRef<Const<std_type_info >> { std___cpp2rust_callable_base_double__const_std_vector_double__std_allocator_double___ref_::type__virtual(LvalueRef::bind((this.const_cast()).map_non_null(|__p| field_ptr!(__p, __base))), ) } }
+impl std___cpp2rust_callable__lambda_at_program_expression_parser_cpp_220_19___double__const_std_vector_double__std_allocator_double___ref_ { const __VTABLE_0: std___cpp2rust_callable_base_double__const_std_vector_double__std_allocator_double___ref__VTable = std___cpp2rust_callable_base_double__const_std_vector_double__std_allocator_double___ref__VTable {__type: TypeInfo::of::<std___cpp2rust_callable__lambda_at_program_expression_parser_cpp_220_19___double__const_std_vector_double__std_allocator_double___ref_>(c"St19__cpp2rust_callableIZN4lang4EvalC1ERSt3mapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEdSt4lessIS8_ESaISt4pairIKS8_dEEEEUlRT_E0_dJRKSt6vectorIdSaIdEEEE"),__cast: |__this, __type|  { let __p = (__this).derived_ptr::<std___cpp2rust_callable__lambda_at_program_expression_parser_cpp_220_19___double__const_std_vector_double__std_allocator_double___ref_>(offset_of_field!(std___cpp2rust_callable__lambda_at_program_expression_parser_cpp_220_19___double__const_std_vector_double__std_allocator_double___ref_, __base)); if __type == ::std::any::TypeId::of::<()>() { return Some(Box::new(__p.to_any().clone())); }if __type == ::std::any::TypeId::of::<std___cpp2rust_callable__lambda_at_program_expression_parser_cpp_220_19___double__const_std_vector_double__std_allocator_double___ref_>() { return Some(Box::new(__p.clone())); } None },__delete: |__this|  { let __p = (__this).derived_ptr::<std___cpp2rust_callable__lambda_at_program_expression_parser_cpp_220_19___double__const_std_vector_double__std_allocator_double___ref_>(offset_of_field!(std___cpp2rust_callable__lambda_at_program_expression_parser_cpp_220_19___double__const_std_vector_double__std_allocator_double___ref_, __base)); Destructible::destroy(ReferenceBinding::bind_lvalue(__p.clone()));__p.delete(); },__destroy: |__this|  { let __p = (__this).derived_ptr::<std___cpp2rust_callable__lambda_at_program_expression_parser_cpp_220_19___double__const_std_vector_double__std_allocator_double___ref_>(offset_of_field!(std___cpp2rust_callable__lambda_at_program_expression_parser_cpp_220_19___double__const_std_vector_double__std_allocator_double___ref_, __base)); Destructible::destroy(ReferenceBinding::bind_lvalue(__p)) },call: |__this, __a0,|  { std___cpp2rust_callable__lambda_at_program_expression_parser_cpp_220_19___double__const_std_vector_double__std_allocator_double___ref_::call(LvalueRef::bind((__this.as_pointer()).derived_ptr::<std___cpp2rust_callable__lambda_at_program_expression_parser_cpp_220_19___double__const_std_vector_double__std_allocator_double___ref_>(offset_of_field!(std___cpp2rust_callable__lambda_at_program_expression_parser_cpp_220_19___double__const_std_vector_double__std_allocator_double___ref_, __base))), __a0,) },clone: |__this, |  { std___cpp2rust_callable__lambda_at_program_expression_parser_cpp_220_19___double__const_std_vector_double__std_allocator_double___ref_::clone(LvalueRef::bind((__this.const_cast()).derived_ptr::<std___cpp2rust_callable__lambda_at_program_expression_parser_cpp_220_19___double__const_std_vector_double__std_allocator_double___ref_>(offset_of_field!(std___cpp2rust_callable__lambda_at_program_expression_parser_cpp_220_19___double__const_std_vector_double__std_allocator_double___ref_, __base))), ) },type_: |__this, |  { std___cpp2rust_callable__lambda_at_program_expression_parser_cpp_220_19___double__const_std_vector_double__std_allocator_double___ref_::type_(LvalueRef::bind((__this.const_cast()).derived_ptr::<std___cpp2rust_callable__lambda_at_program_expression_parser_cpp_220_19___double__const_std_vector_double__std_allocator_double___ref_>(offset_of_field!(std___cpp2rust_callable__lambda_at_program_expression_parser_cpp_220_19___double__const_std_vector_double__std_allocator_double___ref_, __base))), ) },}; pub  fn call_virtual(this: LvalueRef<std___cpp2rust_callable__lambda_at_program_expression_parser_cpp_220_19___double__const_std_vector_double__std_allocator_double___ref_>, __a0: LvalueRef<Const<CxxVector<f64> >>,)  -> f64 { std___cpp2rust_callable_base_double__const_std_vector_double__std_allocator_double___ref_::call_virtual(LvalueRef::bind((this.as_pointer()).map_non_null(|__p| field_ptr!(__p, __base))), __a0,) } pub  fn clone_virtual(this: LvalueRef<Const<std___cpp2rust_callable__lambda_at_program_expression_parser_cpp_220_19___double__const_std_vector_double__std_allocator_double___ref_>>, )  -> Ptr< std___cpp2rust_callable_base_double__const_std_vector_double__std_allocator_double___ref_ > { std___cpp2rust_callable_base_double__const_std_vector_double__std_allocator_double___ref_::clone_virtual(LvalueRef::bind((this.const_cast()).map_non_null(|__p| field_ptr!(__p, __base))), ) } pub  fn type__virtual(this: LvalueRef<Const<std___cpp2rust_callable__lambda_at_program_expression_parser_cpp_220_19___double__const_std_vector_double__std_allocator_double___ref_>>, )  -> LvalueRef<Const<std_type_info >> { std___cpp2rust_callable_base_double__const_std_vector_double__std_allocator_double___ref_::type__virtual(LvalueRef::bind((this.const_cast()).map_non_null(|__p| field_ptr!(__p, __base))), ) } }
 impl std___cpp2rust_callable__lambda_at_program_expression_parser_cpp_220_19___double__const_std_vector_double__std_allocator_double___ref_ {  fn delete_virtual(__p: Ptr< std___cpp2rust_callable__lambda_at_program_expression_parser_cpp_220_19___double__const_std_vector_double__std_allocator_double___ref_ > ) { let __p = (__p).map_non_null(|__p| field_ptr!(__p, __base)); let __f = __p.with(|__s| __s.__vptr).get().__delete; __f(__p); } }
 impl std___cpp2rust_callable__lambda_at_program_expression_parser_cpp_220_19___double__const_std_vector_double__std_allocator_double___ref_ {  fn destroy_virtual(this: LvalueRef<std___cpp2rust_callable__lambda_at_program_expression_parser_cpp_220_19___double__const_std_vector_double__std_allocator_double___ref_>) { let __p = this.as_pointer(); let __p = (__p).map_non_null(|__p| field_ptr!(__p, __base)); let __f = __p.with(|__s| __s.__vptr).get().__destroy; __f(__p); } }
 impl std___cpp2rust_callable__lambda_at_program_expression_parser_cpp_220_19___double__const_std_vector_double__std_allocator_double___ref_ { pub  fn constructor_1(this: Ptr<Self>, f: LvalueRef<Const<FnPtr<Generic> >>, ) { let f = f.const_cast(); std___cpp2rust_callable_base_double__const_std_vector_double__std_allocator_double___ref_::constructor_1(field_ptr!(this, __base)) ;
@@ -1320,8 +1307,7 @@ impl Default for std___cpp2rust_insert_return_std___cpp2rust_tree_iterator_std_p
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
-#[derive(CppRecord, Destructible, Memberwise)]
-#[virtual_delete]
+#[derive(CppRecord, Memberwise)]
 #[memberwise(copy_assign, move_assign)]
 #[byte_size(40)]
 pub struct std_logic_error {
@@ -1343,11 +1329,6 @@ impl std_logic_error {
             }
             if __type == ::std::any::TypeId::of::<std_logic_error>() {
                 return Some(Box::new(__p.clone()));
-            }
-            if __type == ::std::any::TypeId::of::<std_exception>() {
-                return Some(Box::new(
-                    (__p).map_non_null(|__p| field_ptr!(__p, __base)).clone(),
-                ));
             }
             None
         },
@@ -1478,6 +1459,17 @@ impl std_logic_error {
         });
     }
 }
+impl Destructible for std_logic_error {
+    fn destroy(this: LvalueRef<Self>) {
+        let this = this.as_pointer();
+        field!(field!(this, __base), __vptr).write(VPtr::new(&std_logic_error::__VTABLE_0));
+        Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, __what)));
+        Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, __base)));
+    }
+    fn delete_object(this: Ptr<Self>) {
+        Self::delete_virtual(this)
+    }
+}
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
@@ -1506,13 +1498,6 @@ impl std_domain_error {
             if __type == ::std::any::TypeId::of::<std_logic_error>() {
                 return Some(Box::new(
                     (__p).map_non_null(|__p| field_ptr!(__p, __base)).clone(),
-                ));
-            }
-            if __type == ::std::any::TypeId::of::<std_exception>() {
-                return Some(Box::new(
-                    (__p)
-                        .map_non_null(|__p| field_ptr!(field_ptr!(__p, __base), __base))
-                        .clone(),
                 ));
             }
             None
@@ -1639,13 +1624,6 @@ impl std_invalid_argument {
             if __type == ::std::any::TypeId::of::<std_logic_error>() {
                 return Some(Box::new(
                     (__p).map_non_null(|__p| field_ptr!(__p, __base)).clone(),
-                ));
-            }
-            if __type == ::std::any::TypeId::of::<std_exception>() {
-                return Some(Box::new(
-                    (__p)
-                        .map_non_null(|__p| field_ptr!(field_ptr!(__p, __base), __base))
-                        .clone(),
                 ));
             }
             None
@@ -1777,13 +1755,6 @@ impl std_length_error {
                     (__p).map_non_null(|__p| field_ptr!(__p, __base)).clone(),
                 ));
             }
-            if __type == ::std::any::TypeId::of::<std_exception>() {
-                return Some(Box::new(
-                    (__p)
-                        .map_non_null(|__p| field_ptr!(field_ptr!(__p, __base), __base))
-                        .clone(),
-                ));
-            }
             None
         },
         __delete: |__this| {
@@ -1907,13 +1878,6 @@ impl std_out_of_range {
                     (__p).map_non_null(|__p| field_ptr!(__p, __base)).clone(),
                 ));
             }
-            if __type == ::std::any::TypeId::of::<std_exception>() {
-                return Some(Box::new(
-                    (__p)
-                        .map_non_null(|__p| field_ptr!(field_ptr!(__p, __base), __base))
-                        .clone(),
-                ));
-            }
             None
         },
         __delete: |__this| {
@@ -2010,8 +1974,7 @@ impl std_out_of_range {
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
-#[derive(CppRecord, Destructible, Memberwise)]
-#[virtual_delete]
+#[derive(CppRecord, Memberwise)]
 #[memberwise(copy_assign, move_assign)]
 #[byte_size(40)]
 pub struct std_runtime_error {
@@ -2033,11 +1996,6 @@ impl std_runtime_error {
             }
             if __type == ::std::any::TypeId::of::<std_runtime_error>() {
                 return Some(Box::new(__p.clone()));
-            }
-            if __type == ::std::any::TypeId::of::<std_exception>() {
-                return Some(Box::new(
-                    (__p).map_non_null(|__p| field_ptr!(__p, __base)).clone(),
-                ));
             }
             None
         },
@@ -2166,6 +2124,17 @@ impl std_runtime_error {
                 Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, __what)));
             }
         });
+    }
+}
+impl Destructible for std_runtime_error {
+    fn destroy(this: LvalueRef<Self>) {
+        let this = this.as_pointer();
+        field!(field!(this, __base), __vptr).write(VPtr::new(&std_runtime_error::__VTABLE_0));
+        Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, __what)));
+        Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, __base)));
+    }
+    fn delete_object(this: Ptr<Self>) {
+        Self::delete_virtual(this)
     }
 }
 #[derive(TypeTraits)]
@@ -4192,13 +4161,13 @@ pub fn make_unique_41(
 ) {
     let args_0 = args_0.as_pointer();
     let args_1 = args_1.as_pointer();
-    std_unique_ptr_lang_Assign__std_default_delete_lang_Assign__::constructor_3_1(
-        __return.clone(),
-        {
-            let __p = Ptr::alloc(<lang_Assign as ZeroInitialization>::zero_init());
+    {
+        temporary!(__tmp_17: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_18: Value<std_unique_ptr_lang_Expr__std_default_delete_lang_Expr__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        std_unique_ptr_lang_Assign__std_default_delete_lang_Assign__::constructor_3_1(
+            __return.clone(),
             {
-                temporary!(__tmp_17: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-                temporary!(__tmp_18: Value<std_unique_ptr_lang_Expr__std_default_delete_lang_Expr__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                let __p = Ptr::alloc(<lang_Assign as ZeroInitialization>::zero_init());
                 lang_Assign::constructor_1(
                     __p.clone(),
                     ParameterObject::bind(temporary!(
@@ -4211,11 +4180,11 @@ pub fn make_unique_41(
                             RvalueRef::bind((args_1).clone())
                         )
                     )),
-                )
-            };
-            __p
-        },
-    );
+                );
+                __p
+            },
+        )
+    };
     return;
 }
 pub fn make_unique_42(
@@ -4227,11 +4196,11 @@ pub fn make_unique_42(
     let args_0 = args_0.as_pointer();
     let args_1 = args_1.as_pointer();
     let args_2 = args_2.as_pointer();
-    std_unique_ptr_lang_Bin__std_default_delete_lang_Bin__::constructor_3_1(__return.clone(), {
-        let __p = Ptr::alloc(<lang_Bin as ZeroInitialization>::zero_init());
-        {
-            temporary!(__tmp_19: Value<std_unique_ptr_lang_Expr__std_default_delete_lang_Expr__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            temporary!(__tmp_20: Value<std_unique_ptr_lang_Expr__std_default_delete_lang_Expr__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+    {
+        temporary!(__tmp_19: Value<std_unique_ptr_lang_Expr__std_default_delete_lang_Expr__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_20: Value<std_unique_ptr_lang_Expr__std_default_delete_lang_Expr__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        std_unique_ptr_lang_Bin__std_default_delete_lang_Bin__::constructor_3_1(__return.clone(), {
+            let __p = Ptr::alloc(<lang_Bin as ZeroInitialization>::zero_init());
             lang_Bin::constructor_1(
                 __p.clone(),
                 args_0.read(),
@@ -4249,10 +4218,10 @@ pub fn make_unique_42(
                         RvalueRef::bind((args_2).clone())
                     )
                 )),
-            )
-        };
-        __p
-    });
+            );
+            __p
+        })
+    };
     return;
 }
 pub fn make_unique_43(
@@ -4276,11 +4245,11 @@ pub fn make_unique_44(
     let args_0 = args_0.as_pointer();
     let args_1 = args_1.as_pointer();
     let args_2 = args_2.as_pointer();
-    std_unique_ptr_lang_Bin__std_default_delete_lang_Bin__::constructor_3_1(__return.clone(), {
-        let __p = Ptr::alloc(<lang_Bin as ZeroInitialization>::zero_init());
-        {
-            temporary!(__tmp_21: Value<std_unique_ptr_lang_Expr__std_default_delete_lang_Expr__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            temporary!(__tmp_22: Value<std_unique_ptr_lang_Expr__std_default_delete_lang_Expr__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+    {
+        temporary!(__tmp_21: Value<std_unique_ptr_lang_Expr__std_default_delete_lang_Expr__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_22: Value<std_unique_ptr_lang_Expr__std_default_delete_lang_Expr__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        std_unique_ptr_lang_Bin__std_default_delete_lang_Bin__::constructor_3_1(__return.clone(), {
+            let __p = Ptr::alloc(<lang_Bin as ZeroInitialization>::zero_init());
             lang_Bin::constructor_1(
                 __p.clone(),
                 args_0.read(),
@@ -4298,10 +4267,10 @@ pub fn make_unique_44(
                         RvalueRef::bind((args_2).clone())
                     )
                 )),
-            )
-        };
-        __p
-    });
+            );
+            __p
+        })
+    };
     return;
 }
 pub fn make_unique_45(
@@ -4321,19 +4290,19 @@ pub fn make_unique_46(
     args: LvalueRef<Vec<i8>>,
 ) {
     let args = args.as_pointer();
-    std_unique_ptr_lang_Var__std_default_delete_lang_Var__::constructor_3_1(__return.clone(), {
-        let __p = Ptr::alloc(<lang_Var as ZeroInitialization>::zero_init());
-        {
-            temporary!(__tmp_23: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+    {
+        temporary!(__tmp_23: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        std_unique_ptr_lang_Var__std_default_delete_lang_Var__::constructor_3_1(__return.clone(), {
+            let __p = Ptr::alloc(<lang_Var as ZeroInitialization>::zero_init());
             lang_Var::constructor_1(
                 __p.clone(),
                 ParameterObject::bind(temporary!(
                     __tmp_23 = Rc::new(RefCell::new((*args.upgrade().deref()).clone()))
                 )),
-            )
-        };
-        __p
-    });
+            );
+            __p
+        })
+    };
     return;
 }
 pub fn make_unique_47(
@@ -4343,27 +4312,30 @@ pub fn make_unique_47(
 ) {
     let args_0 = args_0.as_pointer();
     let args_1 = args_1.as_pointer();
-    std_unique_ptr_lang_Call__std_default_delete_lang_Call__::constructor_3_1(__return.clone(), {
-        let __p = Ptr::alloc(<lang_Call as ZeroInitialization>::zero_init());
-        {
-            temporary!(__tmp_24: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            temporary!(__tmp_25: Value<CxxVector<std_unique_ptr_lang_Expr__std_default_delete_lang_Expr__> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            lang_Call::constructor_1(
-                __p.clone(),
-                ParameterObject::bind(temporary!(
-                    __tmp_24 = Rc::new(RefCell::new((*args_0.upgrade().deref()).clone()))
-                )),
-                ParameterObject::bind(temporary!(
-                    __tmp_25,
-                    CxxVector::construct(
-                        __tmp_25.as_pointer(),
-                        (((args_1).clone()).bind_rvalue(),)
-                    )
-                )),
-            )
-        };
-        __p
-    });
+    {
+        temporary!(__tmp_24: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_25: Value<CxxVector<std_unique_ptr_lang_Expr__std_default_delete_lang_Expr__> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        std_unique_ptr_lang_Call__std_default_delete_lang_Call__::constructor_3_1(
+            __return.clone(),
+            {
+                let __p = Ptr::alloc(<lang_Call as ZeroInitialization>::zero_init());
+                lang_Call::constructor_1(
+                    __p.clone(),
+                    ParameterObject::bind(temporary!(
+                        __tmp_24 = Rc::new(RefCell::new((*args_0.upgrade().deref()).clone()))
+                    )),
+                    ParameterObject::bind(temporary!(
+                        __tmp_25,
+                        CxxVector::construct(
+                            __tmp_25.as_pointer(),
+                            (((args_1).clone()).bind_rvalue(),)
+                        )
+                    )),
+                );
+                __p
+            },
+        )
+    };
     return;
 }
 pub type lang_Tok = i32;
@@ -4445,13 +4417,6 @@ impl lang_SyntaxError {
             if __type == ::std::any::TypeId::of::<std_runtime_error>() {
                 return Some(Box::new(
                     (__p).map_non_null(|__p| field_ptr!(__p, __base)).clone(),
-                ));
-            }
-            if __type == ::std::any::TypeId::of::<std_exception>() {
-                return Some(Box::new(
-                    (__p)
-                        .map_non_null(|__p| field_ptr!(field_ptr!(__p, __base), __base))
-                        .clone(),
                 ));
             }
             None
@@ -4749,11 +4714,12 @@ impl lang_Lexer {
                 return;
             }
             _ => {
-                ::libcc2rs::throw(
-                    {
-                        let __p = Ptr::alloc(<lang_SyntaxError as ZeroInitialization>::zero_init());
+                {
+                    temporary!(__tmp_29: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                    ::libcc2rs::throw(
                         {
-                            temporary!(__tmp_29: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                            let __p =
+                                Ptr::alloc(<lang_SyntaxError as ZeroInitialization>::zero_init());
                             lang_SyntaxError::constructor_1(
                                 __p.clone(),
                                 LvalueRef::bind(temporary!(
@@ -4778,25 +4744,23 @@ impl lang_Lexer {
                                     }))
                                 )),
                                 (field!(this, pos_).read()).wrapping_sub(1_usize),
-                            )
-                        };
-                        __p
-                    },
-                    "SyntaxError",
-                    [
-                        ("N4lang11SyntaxErrorE", |__p| Box::new(__p)),
-                        ("St13runtime_error", |__p| {
-                            Box::new((__p).map_non_null(|__p| field_ptr!(__p, __base)))
-                        }),
-                        ("St9exception", |__p| {
-                            Box::new(
-                                (__p).map_non_null(|__p| {
+                            );
+                            __p
+                        },
+                        "SyntaxError",
+                        [
+                            ("N4lang11SyntaxErrorE", |__p| Box::new(__p)),
+                            ("St13runtime_error", |__p| {
+                                Box::new((__p).map_non_null(|__p| field_ptr!(__p, __base)))
+                            }),
+                            ("St9exception", |__p| {
+                                Box::new((__p).map_non_null(|__p| {
                                     field_ptr!(field_ptr!(__p, __base), __base)
-                                }),
-                            )
-                        }),
-                    ],
-                );
+                                }))
+                            }),
+                        ],
+                    )
+                };
             }
         });
         panic!("ub: non-void function does not return a value")
@@ -4844,9 +4808,6 @@ impl lang_Visitor {
             let __p = __this;
             if __type == ::std::any::TypeId::of::<()>() {
                 return Some(Box::new(__p.to_any().clone()));
-            }
-            if __type == ::std::any::TypeId::of::<lang_Visitor>() {
-                return Some(Box::new(__p.clone()));
             }
             None
         },
@@ -4927,9 +4888,6 @@ impl lang_Expr {
             if __type == ::std::any::TypeId::of::<()>() {
                 return Some(Box::new(__p.to_any().clone()));
             }
-            if __type == ::std::any::TypeId::of::<lang_Expr>() {
-                return Some(Box::new(__p.clone()));
-            }
             None
         },
         __delete: |_| pure_virtual_call(),
@@ -4988,11 +4946,6 @@ impl lang_Node_lang_Num_ {
             }
             if __type == ::std::any::TypeId::of::<lang_Node_lang_Num_>() {
                 return Some(Box::new(__p.clone()));
-            }
-            if __type == ::std::any::TypeId::of::<lang_Expr>() {
-                return Some(Box::new(
-                    (__p).map_non_null(|__p| field_ptr!(__p, __base)).clone(),
-                ));
             }
             None
         },
@@ -5098,11 +5051,6 @@ impl lang_Node_lang_Var_ {
             if __type == ::std::any::TypeId::of::<lang_Node_lang_Var_>() {
                 return Some(Box::new(__p.clone()));
             }
-            if __type == ::std::any::TypeId::of::<lang_Expr>() {
-                return Some(Box::new(
-                    (__p).map_non_null(|__p| field_ptr!(__p, __base)).clone(),
-                ));
-            }
             None
         },
         __delete: |__this| {
@@ -5206,11 +5154,6 @@ impl lang_Node_lang_Bin_ {
             }
             if __type == ::std::any::TypeId::of::<lang_Node_lang_Bin_>() {
                 return Some(Box::new(__p.clone()));
-            }
-            if __type == ::std::any::TypeId::of::<lang_Expr>() {
-                return Some(Box::new(
-                    (__p).map_non_null(|__p| field_ptr!(__p, __base)).clone(),
-                ));
             }
             None
         },
@@ -5317,11 +5260,6 @@ impl lang_Node_lang_Call_ {
             }
             if __type == ::std::any::TypeId::of::<lang_Node_lang_Call_>() {
                 return Some(Box::new(__p.clone()));
-            }
-            if __type == ::std::any::TypeId::of::<lang_Expr>() {
-                return Some(Box::new(
-                    (__p).map_non_null(|__p| field_ptr!(__p, __base)).clone(),
-                ));
             }
             None
         },
@@ -5432,11 +5370,6 @@ impl lang_Node_lang_Assign_ {
             }
             if __type == ::std::any::TypeId::of::<lang_Node_lang_Assign_>() {
                 return Some(Box::new(__p.clone()));
-            }
-            if __type == ::std::any::TypeId::of::<lang_Expr>() {
-                return Some(Box::new(
-                    (__p).map_non_null(|__p| field_ptr!(__p, __base)).clone(),
-                ));
             }
             None
         },
@@ -5555,13 +5488,6 @@ impl lang_Num {
                     (__p).map_non_null(|__p| field_ptr!(__p, __base)).clone(),
                 ));
             }
-            if __type == ::std::any::TypeId::of::<lang_Expr>() {
-                return Some(Box::new(
-                    (__p)
-                        .map_non_null(|__p| field_ptr!(field_ptr!(__p, __base), __base))
-                        .clone(),
-                ));
-            }
             None
         },
         __delete: |__this| {
@@ -5660,13 +5586,6 @@ impl lang_Var {
             if __type == ::std::any::TypeId::of::<lang_Node_lang_Var_>() {
                 return Some(Box::new(
                     (__p).map_non_null(|__p| field_ptr!(__p, __base)).clone(),
-                ));
-            }
-            if __type == ::std::any::TypeId::of::<lang_Expr>() {
-                return Some(Box::new(
-                    (__p)
-                        .map_non_null(|__p| field_ptr!(field_ptr!(__p, __base), __base))
-                        .clone(),
                 ));
             }
             None
@@ -5791,13 +5710,6 @@ impl lang_Bin {
             if __type == ::std::any::TypeId::of::<lang_Node_lang_Bin_>() {
                 return Some(Box::new(
                     (__p).map_non_null(|__p| field_ptr!(__p, __base)).clone(),
-                ));
-            }
-            if __type == ::std::any::TypeId::of::<lang_Expr>() {
-                return Some(Box::new(
-                    (__p)
-                        .map_non_null(|__p| field_ptr!(field_ptr!(__p, __base), __base))
-                        .clone(),
                 ));
             }
             None
@@ -5940,13 +5852,6 @@ impl lang_Call {
                     (__p).map_non_null(|__p| field_ptr!(__p, __base)).clone(),
                 ));
             }
-            if __type == ::std::any::TypeId::of::<lang_Expr>() {
-                return Some(Box::new(
-                    (__p)
-                        .map_non_null(|__p| field_ptr!(field_ptr!(__p, __base), __base))
-                        .clone(),
-                ));
-            }
             None
         },
         __delete: |__this| {
@@ -6076,13 +5981,6 @@ impl lang_Assign {
             if __type == ::std::any::TypeId::of::<lang_Node_lang_Assign_>() {
                 return Some(Box::new(
                     (__p).map_non_null(|__p| field_ptr!(__p, __base)).clone(),
-                ));
-            }
-            if __type == ::std::any::TypeId::of::<lang_Expr>() {
-                return Some(Box::new(
-                    (__p)
-                        .map_non_null(|__p| field_ptr!(field_ptr!(__p, __base), __base))
-                        .clone(),
                 ));
             }
             None
@@ -6235,17 +6133,22 @@ impl lang_Parser {
         __return: Ptr<std_unique_ptr_lang_Expr__std_default_delete_lang_Expr__>,
     ) {
         let this = this.as_pointer();
-        object!(
-            e,
-            std_unique_ptr_lang_Expr__std_default_delete_lang_Expr__,
-            |e| ({ lang_Parser::expr(LvalueRef::bind(this.clone()), e.clone(), 0,) })
-        );
+        let e: Ptr<std_unique_ptr_lang_Expr__std_default_delete_lang_Expr__> = __return.clone();
+        {
+            lang_Parser::expr(LvalueRef::bind(this.clone()), __return.clone(), 0)
+        };
+        let _returned_e = ::libcc2rs::ReturnGuard::new({
+            let __object = __return.clone();
+            move || {
+                Destructible::destroy(ReferenceBinding::bind_lvalue(__object.offset(0)));
+            }
+        });
         if field!(field!(this, cur_), kind).read() != lang_Tok_End {
-            ::libcc2rs::throw(
-                {
-                    let __p = Ptr::alloc(<lang_SyntaxError as ZeroInitialization>::zero_init());
+            {
+                temporary!(__tmp_31: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                ::libcc2rs::throw(
                     {
-                        temporary!(__tmp_31: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                        let __p = Ptr::alloc(<lang_SyntaxError as ZeroInitialization>::zero_init());
                         lang_SyntaxError::constructor_1(
                             __p.clone(),
                             LvalueRef::bind(temporary!(
@@ -6265,28 +6168,27 @@ impl lang_Parser {
                                 }))
                             )),
                             { lang_Lexer::pos(LvalueRef::bind(field_ptr!(this, lex_))) },
-                        )
-                    };
-                    __p
-                },
-                "SyntaxError",
-                [
-                    ("N4lang11SyntaxErrorE", |__p| Box::new(__p)),
-                    ("St13runtime_error", |__p| {
-                        Box::new((__p).map_non_null(|__p| field_ptr!(__p, __base)))
-                    }),
-                    ("St9exception", |__p| {
-                        Box::new(
-                            (__p).map_non_null(|__p| field_ptr!(field_ptr!(__p, __base), __base)),
-                        )
-                    }),
-                ],
-            );
+                        );
+                        __p
+                    },
+                    "SyntaxError",
+                    [
+                        ("N4lang11SyntaxErrorE", |__p| Box::new(__p)),
+                        ("St13runtime_error", |__p| {
+                            Box::new((__p).map_non_null(|__p| field_ptr!(__p, __base)))
+                        }),
+                        ("St9exception", |__p| {
+                            Box::new(
+                                (__p).map_non_null(|__p| {
+                                    field_ptr!(field_ptr!(__p, __base), __base)
+                                }),
+                            )
+                        }),
+                    ],
+                )
+            };
         }
-        std_unique_ptr_lang_Expr__std_default_delete_lang_Expr__::constructor_6(
-            __return.clone(),
-            RvalueRef::bind(e.as_pointer()),
-        );
+        _returned_e.release();
         return;
     }
     fn prec(op: LvalueRef<Const<Vec<i8>>>) -> i32 {
@@ -6338,11 +6240,16 @@ __v } ; libcc2rs::put_static_value(__static); let _ = p_50.with(|_| ()); });
         mut min: i32,
     ) {
         let this = this.as_pointer();
-        object!(
-            lhs,
-            std_unique_ptr_lang_Expr__std_default_delete_lang_Expr__,
-            |lhs| ({ lang_Parser::unary(LvalueRef::bind(this.clone()), lhs.clone(),) })
-        );
+        let lhs: Ptr<std_unique_ptr_lang_Expr__std_default_delete_lang_Expr__> = __return.clone();
+        {
+            lang_Parser::unary(LvalueRef::bind(this.clone()), __return.clone())
+        };
+        let _returned_lhs = ::libcc2rs::ReturnGuard::new({
+            let __object = __return.clone();
+            move || {
+                Destructible::destroy(ReferenceBinding::bind_lvalue(__object.offset(0)));
+            }
+        });
         'loop_: while (field!(field!(this, cur_), kind).read() == lang_Tok_Op)
             && (({
                 lang_Parser::prec(LvalueRef::bind(
@@ -6379,7 +6286,7 @@ __v } ; libcc2rs::put_static_value(__static); let _ = p_50.with(|_| ()); });
                 let mut v: Ptr<lang_Var> = {
                     let __p = {
                         std_unique_ptr_lang_Expr__std_default_delete_lang_Expr__::get(
-                            LvalueRef::bind(lhs.as_pointer()),
+                            LvalueRef::bind((lhs).clone()),
                         )
                     };
                     if __p.is_null() {
@@ -6392,12 +6299,13 @@ __v } ; libcc2rs::put_static_value(__static); let _ = p_50.with(|_| ()); });
                     }
                 };
                 if !(!(v).is_null()) {
-                    ::libcc2rs::throw(
-                        {
-                            let __p =
-                                Ptr::alloc(<lang_SyntaxError as ZeroInitialization>::zero_init());
+                    {
+                        temporary!(__tmp_36: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                        ::libcc2rs::throw(
                             {
-                                temporary!(__tmp_36: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                                let __p = Ptr::alloc(
+                                    <lang_SyntaxError as ZeroInitialization>::zero_init(),
+                                );
                                 lang_SyntaxError::constructor_1(
                                     __p.clone(),
                                     LvalueRef::bind(temporary!(
@@ -6410,23 +6318,23 @@ __v } ; libcc2rs::put_static_value(__static); let _ = p_50.with(|_| ()); });
                                         }))
                                     )),
                                     { lang_Lexer::pos(LvalueRef::bind(field_ptr!(this, lex_))) },
-                                )
-                            };
-                            __p
-                        },
-                        "SyntaxError",
-                        [
-                            ("N4lang11SyntaxErrorE", |__p| Box::new(__p)),
-                            ("St13runtime_error", |__p| {
-                                Box::new((__p).map_non_null(|__p| field_ptr!(__p, __base)))
-                            }),
-                            ("St9exception", |__p| {
-                                Box::new((__p).map_non_null(|__p| {
-                                    field_ptr!(field_ptr!(__p, __base), __base)
-                                }))
-                            }),
-                        ],
-                    );
+                                );
+                                __p
+                            },
+                            "SyntaxError",
+                            [
+                                ("N4lang11SyntaxErrorE", |__p| Box::new(__p)),
+                                ("St13runtime_error", |__p| {
+                                    Box::new((__p).map_non_null(|__p| field_ptr!(__p, __base)))
+                                }),
+                                ("St9exception", |__p| {
+                                    Box::new((__p).map_non_null(|__p| {
+                                        field_ptr!(field_ptr!(__p, __base), __base)
+                                    }))
+                                }),
+                            ],
+                        )
+                    };
                 }
                 {
                     temporary!(__tmp_37: Value<std_unique_ptr_lang_Assign__std_default_delete_lang_Assign__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -6438,7 +6346,7 @@ __v } ; libcc2rs::put_static_value(__static); let _ = p_50.with(|_| ()); });
                                 RvalueRef::bind(rhs.as_pointer()),
                             )
                         });
-                        std_unique_ptr_lang_Expr__std_default_delete_lang_Expr__ :: operator_assign_11_struct_lang_Assign_struct_std_default_delete_struct_lang_Assign_ ( LvalueRef::bind(lhs .as_pointer() ) , RvalueRef ::bind ( __tmp_37.as_pointer() ) , )
+                        std_unique_ptr_lang_Expr__std_default_delete_lang_Expr__ :: operator_assign_11_struct_lang_Assign_struct_std_default_delete_struct_lang_Assign_ ( LvalueRef::bind((lhs ).clone()) , RvalueRef ::bind ( __tmp_37.as_pointer() ) , )
                     }
                 };
             } else {
@@ -6449,19 +6357,16 @@ __v } ; libcc2rs::put_static_value(__static); let _ = p_50.with(|_| ()); });
                             make_unique_42(
                                 __tmp_38.as_pointer(),
                                 LvalueRef::bind(op.decay().offset(0_usize)),
-                                RvalueRef::bind(lhs.as_pointer()),
+                                RvalueRef::bind((lhs).clone()),
                                 RvalueRef::bind(rhs.as_pointer()),
                             )
                         });
-                        std_unique_ptr_lang_Expr__std_default_delete_lang_Expr__ :: operator_assign_11_struct_lang_Bin_struct_std_default_delete_struct_lang_Bin_ ( LvalueRef::bind(lhs .as_pointer() ) , RvalueRef ::bind ( __tmp_38.as_pointer() ) , )
+                        std_unique_ptr_lang_Expr__std_default_delete_lang_Expr__ :: operator_assign_11_struct_lang_Bin_struct_std_default_delete_struct_lang_Bin_ ( LvalueRef::bind((lhs ).clone()) , RvalueRef ::bind ( __tmp_38.as_pointer() ) , )
                     }
                 };
             }
         }
-        std_unique_ptr_lang_Expr__std_default_delete_lang_Expr__::constructor_6(
-            __return.clone(),
-            RvalueRef::bind(lhs.as_pointer()),
-        );
+        _returned_lhs.release();
         return;
     }
     fn unary(
@@ -6582,13 +6487,13 @@ __v } ; libcc2rs::put_static_value(__static); let _ = p_50.with(|_| ()); });
                         }
                     }
                     if field!(field!(this, cur_), kind).read() != lang_Tok_RParen {
-                        ::libcc2rs::throw(
-                            {
-                                let __p = Ptr::alloc(
-                                    <lang_SyntaxError as ZeroInitialization>::zero_init(),
-                                );
+                        {
+                            temporary!(__tmp_47: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                            ::libcc2rs::throw(
                                 {
-                                    temporary!(__tmp_47: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                                    let __p = Ptr::alloc(
+                                        <lang_SyntaxError as ZeroInitialization>::zero_init(),
+                                    );
                                     lang_SyntaxError::constructor_1(
                                         __p.clone(),
                                         LvalueRef::bind(temporary!(
@@ -6603,23 +6508,23 @@ __v } ; libcc2rs::put_static_value(__static); let _ = p_50.with(|_| ()); });
                                         {
                                             lang_Lexer::pos(LvalueRef::bind(field_ptr!(this, lex_)))
                                         },
-                                    )
-                                };
-                                __p
-                            },
-                            "SyntaxError",
-                            [
-                                ("N4lang11SyntaxErrorE", |__p| Box::new(__p)),
-                                ("St13runtime_error", |__p| {
-                                    Box::new((__p).map_non_null(|__p| field_ptr!(__p, __base)))
-                                }),
-                                ("St9exception", |__p| {
-                                    Box::new((__p).map_non_null(|__p| {
-                                        field_ptr!(field_ptr!(__p, __base), __base)
-                                    }))
-                                }),
-                            ],
-                        );
+                                    );
+                                    __p
+                                },
+                                "SyntaxError",
+                                [
+                                    ("N4lang11SyntaxErrorE", |__p| Box::new(__p)),
+                                    ("St13runtime_error", |__p| {
+                                        Box::new((__p).map_non_null(|__p| field_ptr!(__p, __base)))
+                                    }),
+                                    ("St9exception", |__p| {
+                                        Box::new((__p).map_non_null(|__p| {
+                                            field_ptr!(field_ptr!(__p, __base), __base)
+                                        }))
+                                    }),
+                                ],
+                            )
+                        };
                     }
                     ({ lang_Parser::advance(LvalueRef::bind(this.clone())) });
                     {
@@ -6640,19 +6545,27 @@ __v } ; libcc2rs::put_static_value(__static); let _ = p_50.with(|_| ()); });
             }
             __v if __v == lang_Tok_LParen => {
                 {
-                    object!(
-                        e,
-                        std_unique_ptr_lang_Expr__std_default_delete_lang_Expr__,
-                        |e| ({ lang_Parser::expr(LvalueRef::bind(this.clone()), e.clone(), 0,) })
-                    );
+                    let e: Ptr<std_unique_ptr_lang_Expr__std_default_delete_lang_Expr__> =
+                        __return.clone();
+                    {
+                        lang_Parser::expr(LvalueRef::bind(this.clone()), __return.clone(), 0)
+                    };
+                    let _returned_e = ::libcc2rs::ReturnGuard::new({
+                        let __object = __return.clone();
+                        move || {
+                            Destructible::destroy(ReferenceBinding::bind_lvalue(
+                                __object.offset(0),
+                            ));
+                        }
+                    });
                     if field!(field!(this, cur_), kind).read() != lang_Tok_RParen {
-                        ::libcc2rs::throw(
-                            {
-                                let __p = Ptr::alloc(
-                                    <lang_SyntaxError as ZeroInitialization>::zero_init(),
-                                );
+                        {
+                            temporary!(__tmp_49: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                            ::libcc2rs::throw(
                                 {
-                                    temporary!(__tmp_49: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                                    let __p = Ptr::alloc(
+                                        <lang_SyntaxError as ZeroInitialization>::zero_init(),
+                                    );
                                     lang_SyntaxError::constructor_1(
                                         __p.clone(),
                                         LvalueRef::bind(temporary!(
@@ -6667,38 +6580,36 @@ __v } ; libcc2rs::put_static_value(__static); let _ = p_50.with(|_| ()); });
                                         {
                                             lang_Lexer::pos(LvalueRef::bind(field_ptr!(this, lex_)))
                                         },
-                                    )
-                                };
-                                __p
-                            },
-                            "SyntaxError",
-                            [
-                                ("N4lang11SyntaxErrorE", |__p| Box::new(__p)),
-                                ("St13runtime_error", |__p| {
-                                    Box::new((__p).map_non_null(|__p| field_ptr!(__p, __base)))
-                                }),
-                                ("St9exception", |__p| {
-                                    Box::new((__p).map_non_null(|__p| {
-                                        field_ptr!(field_ptr!(__p, __base), __base)
-                                    }))
-                                }),
-                            ],
-                        );
+                                    );
+                                    __p
+                                },
+                                "SyntaxError",
+                                [
+                                    ("N4lang11SyntaxErrorE", |__p| Box::new(__p)),
+                                    ("St13runtime_error", |__p| {
+                                        Box::new((__p).map_non_null(|__p| field_ptr!(__p, __base)))
+                                    }),
+                                    ("St9exception", |__p| {
+                                        Box::new((__p).map_non_null(|__p| {
+                                            field_ptr!(field_ptr!(__p, __base), __base)
+                                        }))
+                                    }),
+                                ],
+                            )
+                        };
                     }
                     ({ lang_Parser::advance(LvalueRef::bind(this.clone())) });
-                    std_unique_ptr_lang_Expr__std_default_delete_lang_Expr__::constructor_6(
-                        __return.clone(),
-                        RvalueRef::bind(e.as_pointer()),
-                    );
+                    _returned_e.release();
                     return;
                 }
             }
             _ => {
-                ::libcc2rs::throw(
-                    {
-                        let __p = Ptr::alloc(<lang_SyntaxError as ZeroInitialization>::zero_init());
+                {
+                    temporary!(__tmp_50: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                    ::libcc2rs::throw(
                         {
-                            temporary!(__tmp_50: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                            let __p =
+                                Ptr::alloc(<lang_SyntaxError as ZeroInitialization>::zero_init());
                             lang_SyntaxError::constructor_1(
                                 __p.clone(),
                                 LvalueRef::bind(temporary!(
@@ -6712,25 +6623,23 @@ __v } ; libcc2rs::put_static_value(__static); let _ = p_50.with(|_| ()); });
                                     }))
                                 )),
                                 { lang_Lexer::pos(LvalueRef::bind(field_ptr!(this, lex_))) },
-                            )
-                        };
-                        __p
-                    },
-                    "SyntaxError",
-                    [
-                        ("N4lang11SyntaxErrorE", |__p| Box::new(__p)),
-                        ("St13runtime_error", |__p| {
-                            Box::new((__p).map_non_null(|__p| field_ptr!(__p, __base)))
-                        }),
-                        ("St9exception", |__p| {
-                            Box::new(
-                                (__p).map_non_null(|__p| {
+                            );
+                            __p
+                        },
+                        "SyntaxError",
+                        [
+                            ("N4lang11SyntaxErrorE", |__p| Box::new(__p)),
+                            ("St13runtime_error", |__p| {
+                                Box::new((__p).map_non_null(|__p| field_ptr!(__p, __base)))
+                            }),
+                            ("St9exception", |__p| {
+                                Box::new((__p).map_non_null(|__p| {
                                     field_ptr!(field_ptr!(__p, __base), __base)
-                                }),
-                            )
-                        }),
-                    ],
-                );
+                                }))
+                            }),
+                        ],
+                    )
+                };
             }
         });
         panic!("ub: non-void function does not return a value")
@@ -6775,11 +6684,6 @@ impl lang_Eval {
             }
             if __type == ::std::any::TypeId::of::<lang_Eval>() {
                 return Some(Box::new(__p.clone()));
-            }
-            if __type == ::std::any::TypeId::of::<lang_Visitor>() {
-                return Some(Box::new(
-                    (__p).map_non_null(|__p| field_ptr!(__p, __base)).clone(),
-                ));
             }
             None
         },
@@ -7000,11 +6904,11 @@ impl lang_Eval {
                 )
             }
         } {
-            ::libcc2rs::throw(
-                {
-                    let __p = Ptr::alloc(<std_out_of_range as ZeroInitialization>::zero_init());
+            {
+                temporary!(__tmp_56: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                ::libcc2rs::throw(
                     {
-                        temporary!(__tmp_56: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                        let __p = Ptr::alloc(<std_out_of_range as ZeroInitialization>::zero_init());
                         std_out_of_range::constructor_1(
                             __p.clone(),
                             LvalueRef::bind(temporary!(
@@ -7015,23 +6919,25 @@ impl lang_Eval {
                                     __s
                                 }))
                             )),
-                        )
-                    };
-                    __p
-                },
-                "std::out_of_range",
-                [
-                    ("St12out_of_range", |__p| Box::new(__p)),
-                    ("St11logic_error", |__p| {
-                        Box::new((__p).map_non_null(|__p| field_ptr!(__p, __base)))
-                    }),
-                    ("St9exception", |__p| {
-                        Box::new(
-                            (__p).map_non_null(|__p| field_ptr!(field_ptr!(__p, __base), __base)),
-                        )
-                    }),
-                ],
-            );
+                        );
+                        __p
+                    },
+                    "std::out_of_range",
+                    [
+                        ("St12out_of_range", |__p| Box::new(__p)),
+                        ("St11logic_error", |__p| {
+                            Box::new((__p).map_non_null(|__p| field_ptr!(__p, __base)))
+                        }),
+                        ("St9exception", |__p| {
+                            Box::new(
+                                (__p).map_non_null(|__p| {
+                                    field_ptr!(field_ptr!(__p, __base), __base)
+                                }),
+                            )
+                        }),
+                    ],
+                )
+            };
         }
         let __rhs =  *(  * ( { std___cpp2rust_tree_iterator_std_pair_const_std_basic_string_char___double___false_ :: operator_arrow ( LvalueRef::bind(it .as_pointer() ) , ) } ) .upgrade().deref()   ).1.borrow()  ;
         field!(this, out).write(__rhs);
@@ -7157,11 +7063,11 @@ impl lang_Eval {
                 )
             }
         } {
-            ::libcc2rs::throw(
-                {
-                    let __p = Ptr::alloc(<std_out_of_range as ZeroInitialization>::zero_init());
+            {
+                temporary!(__tmp_58: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                ::libcc2rs::throw(
                     {
-                        temporary!(__tmp_58: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                        let __p = Ptr::alloc(<std_out_of_range as ZeroInitialization>::zero_init());
                         std_out_of_range::constructor_1(
                             __p.clone(),
                             LvalueRef::bind(temporary!(
@@ -7172,23 +7078,25 @@ impl lang_Eval {
                                     __s
                                 }))
                             )),
-                        )
-                    };
-                    __p
-                },
-                "std::out_of_range",
-                [
-                    ("St12out_of_range", |__p| Box::new(__p)),
-                    ("St11logic_error", |__p| {
-                        Box::new((__p).map_non_null(|__p| field_ptr!(__p, __base)))
-                    }),
-                    ("St9exception", |__p| {
-                        Box::new(
-                            (__p).map_non_null(|__p| field_ptr!(field_ptr!(__p, __base), __base)),
-                        )
-                    }),
-                ],
-            );
+                        );
+                        __p
+                    },
+                    "std::out_of_range",
+                    [
+                        ("St12out_of_range", |__p| Box::new(__p)),
+                        ("St11logic_error", |__p| {
+                            Box::new((__p).map_non_null(|__p| field_ptr!(__p, __base)))
+                        }),
+                        ("St9exception", |__p| {
+                            Box::new(
+                                (__p).map_non_null(|__p| {
+                                    field_ptr!(field_ptr!(__p, __base), __base)
+                                }),
+                            )
+                        }),
+                    ],
+                )
+            };
         }
         let __rhs = {
             std_function_double__const_std_vector_double__std_allocator_double___ref__ :: operator_call ( LvalueRef::bind({ (  * ( { std___cpp2rust_tree_iterator_std_pair_const_std_basic_string_char___std_function_double__const_std_vector_double__std_allocator_double___ref_____false_ :: operator_arrow ( LvalueRef::bind(f .as_pointer() ) , ) } ) .upgrade().deref()   ).1 .as_pointer()  }) , LvalueRef ::bind ( a .as_pointer() ) , )
@@ -7270,11 +7178,6 @@ impl lang_Printer {
             }
             if __type == ::std::any::TypeId::of::<lang_Printer>() {
                 return Some(Box::new(__p.clone()));
-            }
-            if __type == ::std::any::TypeId::of::<lang_Visitor>() {
-                return Some(Box::new(
-                    (__p).map_non_null(|__p| field_ptr!(__p, __base)).clone(),
-                ));
             }
             None
         },

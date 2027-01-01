@@ -1044,17 +1044,21 @@ impl p10_non_trivial_input_iterators_Input {
         mut _a0: i32,
     ) {
         let this = this.as_pointer();
-        object!(
-            old,
-            p10_non_trivial_input_iterators_Input::constructor_2(LvalueRef::bind((this).clone()))
+        let old: Ptr<p10_non_trivial_input_iterators_Input> = __return.clone();
+        p10_non_trivial_input_iterators_Input::constructor_2(
+            __return.clone(),
+            LvalueRef::bind((this).clone()),
         );
+        let _returned_old = ::libcc2rs::ReturnGuard::new({
+            let __object = __return.clone();
+            move || {
+                Destructible::destroy(ReferenceBinding::bind_lvalue(__object.offset(0)));
+            }
+        });
         field!(this, p).with_mut(|__v| {
             __v.prefix_inc();
         });
-        p10_non_trivial_input_iterators_Input::constructor_2(
-            __return.clone(),
-            LvalueRef::bind(old.as_pointer()),
-        );
+        _returned_old.release();
         return;
     }
     pub fn operator_eq(

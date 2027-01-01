@@ -503,25 +503,26 @@ impl std_variant_N__std_unique_ptr_M__std_default_delete_M___ {
         let other = other.as_pointer();
         {
             if field!(this, index_).read() == (1_u64 as usize) {
-                assign!(
-                    *(({
+                {
+                    let _other: Ptr<std_unique_ptr_M__std_default_delete_M__> = ({
                         __cpp2rust_alternative_3(LvalueRef::bind(field_ptr!(
-                            field_ptr!(this, __all),
+                            field_ptr!(other, __all),
                             __base
                         )))
                     })
                     .as_pointer()
-                    .read()) = RvalueRef(
+                    .read();
+                    assign!(
                         *(({
                             __cpp2rust_alternative_3(LvalueRef::bind(field_ptr!(
-                                field_ptr!(other, __all),
+                                field_ptr!(this, __all),
                                 __base
                             )))
                         })
                         .as_pointer()
-                        .read())
+                        .read()) = RvalueRef(*_other)
                     )
-                );
+                };
             } else {
                 {
                     std_variant_N__std_unique_ptr_M__std_default_delete_M___::__assign_moved_25_2(

@@ -6,11 +6,11 @@
 #include <clang/AST/DeclCXX.h>
 #include <clang/AST/DeclTemplate.h>
 #include <clang/AST/ExprCXX.h>
-#include <clang/AST/RecursiveASTVisitor.h>
 #include <clang/Basic/SourceManager.h>
 
 #include <vector>
 
+#include "converter/program_visitor.h"
 #include "translated_headers.h"
 
 namespace cpp2rust {
@@ -43,12 +43,11 @@ bool IsOutsideClass(const clang::Decl *decl) {
          decl->getLexicalDeclContext()->getRedeclContext()->isFileContext();
 }
 
-class UseVisitor : public clang::RecursiveASTVisitor<UseVisitor> {
+class UseVisitor : public ProgramVisitor<UseVisitor> {
 public:
   explicit UseVisitor(llvm::DenseSet<const clang::Decl *> &used)
       : used_(used) {}
 
-  bool shouldVisitTemplateInstantiations() const { return true; }
   bool shouldVisitImplicitCode() const { return true; }
 
   void Run(clang::ASTContext &ctx) {

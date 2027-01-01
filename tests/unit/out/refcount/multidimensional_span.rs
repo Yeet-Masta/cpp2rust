@@ -156,7 +156,7 @@ impl std_extents_unsigned_long__18446744073709551615__18446744073709551615_ {
                         let mut position: usize = {
                             std_extents_unsigned_long__18446744073709551615__18446744073709551615_::__dynamic_before ( r , )
                         };
-                        let __rhs =   ( elem!(sizes , if   ( 2_u64 as usize ) == ( { std_extents_unsigned_long__18446744073709551615__18446744073709551615_::rank ( ) } )   { r } else { position } ) .read() ) as u64   ;
+                        let __rhs =   ( elem!((sizes ).clone(), if   ( 2_u64 as usize ) == ( { std_extents_unsigned_long__18446744073709551615__18446744073709551615_::rank ( ) } )   { r } else { position } ) .read() ) as u64   ;
                         array_elem!(this, dynamic_, position).write(__rhs);
                     }
                 }
@@ -289,7 +289,7 @@ impl std_extents_int__3__18446744073709551615_ {
                         let mut position: usize =
                             { std_extents_int__3__18446744073709551615_::__dynamic_before(r) };
                         let __rhs = (elem!(
-                            sizes,
+                            (sizes).clone(),
                             if (1_u64 as usize)
                                 == ({ std_extents_int__3__18446744073709551615_::rank() })
                             {
@@ -488,7 +488,7 @@ impl std_extents_int__18446744073709551615__18446744073709551615_ {
                         let mut position: usize = {
                             std_extents_int__18446744073709551615__18446744073709551615_::__dynamic_before ( r , )
                         };
-                        let __rhs =   ( elem!(sizes , if   ( 2_u64 as usize ) == ( { std_extents_int__18446744073709551615__18446744073709551615_::rank ( ) } )   { r } else { position } ) .read() ) as i32   ;
+                        let __rhs =   ( elem!((sizes ).clone(), if   ( 2_u64 as usize ) == ( { std_extents_int__18446744073709551615__18446744073709551615_::rank ( ) } )   { r } else { position } ) .read() ) as i32   ;
                         array_elem!(this, dynamic_, position).write(__rhs);
                     }
                 }
@@ -821,7 +821,7 @@ impl std_extents_int__2__18446744073709551615_ {
                         let mut position: usize =
                             { std_extents_int__2__18446744073709551615_::__dynamic_before(r) };
                         let __rhs = (elem!(
-                            sizes,
+                            (sizes).clone(),
                             if (1_u64 as usize)
                                 == ({ std_extents_int__2__18446744073709551615_::rank() })
                             {

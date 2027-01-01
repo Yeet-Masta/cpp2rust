@@ -120,6 +120,8 @@ public:
 
   std::string GetReturnSlotReceiver(std::string_view slot) const override;
 
+  void InitializeReturnSlot(clang::QualType type, clang::Expr *value) override;
+
   std::string GetParamTypeAsString(const clang::ParmVarDecl *param) override;
 
   std::string GetReturnSlotArg(std::string_view receiver) const override;
@@ -176,6 +178,10 @@ public:
   void EmitCallResult(clang::CallExpr *expr, std::string str,
                       const TempMaterializationCtx *temps) override;
 
+  const char *GetFnPtrCallSuffix(const clang::Expr *) const override {
+    return ".call";
+  }
+
   void EmitFnPtrCall(clang::CallExpr *expr) override;
 
   std::string ConvertCalledLambda(clang::Expr *callee) override;
@@ -185,7 +191,8 @@ public:
 
   bool VisitLambdaExpr(clang::LambdaExpr *expr) override;
 
-  void ConvertCapturelessLambda(const clang::CXXRecordDecl *decl) override;
+  void ConvertCapturelessLambda(const clang::CXXRecordDecl *decl,
+                                clang::CXXMethodDecl *call_operator) override;
 
   void ConvertLambdaCapture(const clang::FieldDecl *field,
                             clang::Expr *init) override;
@@ -422,6 +429,8 @@ public:
 
   void ConvertFunctionParameters(clang::FunctionDecl *decl) override;
 
+  std::string ConvertBitCast(const std::string &value, clang::QualType from,
+                             clang::QualType to) override;
   bool ConvertIndexFirst(clang::Expr *base, clang::Expr *idx);
   void ConvertArraySubscript(clang::Expr *base, clang::Expr *idx,
                              clang::QualType type) override;

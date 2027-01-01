@@ -866,31 +866,31 @@ pub fn AllocMinHeap_6(
     __return: Ptr<std_unique_ptr_MinHeap__std_default_delete_MinHeap__>,
     mut capacity: i32,
 ) {
-    object!(
-        minHeap,
-        std_unique_ptr_MinHeap__std_default_delete_MinHeap__,
-        |minHeap| {
-            temporary!(__tmp_0: Value<MinHeap > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            {
-                temporary!(__tmp_0, {
-                    (field_ptr!(__tmp_0.as_pointer(), size)).write(0);
-                    (field_ptr!(__tmp_0.as_pointer(), capacity)).write(capacity);
-                    {
-                        make_unique_1(field_ptr!(__tmp_0.as_pointer(), arr), capacity as usize)
-                    };
-                    (field_ptr!(__tmp_0.as_pointer(), next)).write(0);
-                    {
-                        make_unique_2(field_ptr!(__tmp_0.as_pointer(), alloc), 10000_usize)
-                    };
-                });
-                make_unique_0(minHeap.clone(), RvalueRef::bind(__tmp_0.as_pointer()))
-            }
+    let minHeap: Ptr<std_unique_ptr_MinHeap__std_default_delete_MinHeap__> = __return.clone();
+    {
+        temporary!(__tmp_0: Value<MinHeap > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        {
+            temporary!(__tmp_0, {
+                (field_ptr!(__tmp_0.as_pointer(), size)).write(0);
+                (field_ptr!(__tmp_0.as_pointer(), capacity)).write(capacity);
+                {
+                    make_unique_1(field_ptr!(__tmp_0.as_pointer(), arr), capacity as usize)
+                };
+                (field_ptr!(__tmp_0.as_pointer(), next)).write(0);
+                {
+                    make_unique_2(field_ptr!(__tmp_0.as_pointer(), alloc), 10000_usize)
+                };
+            });
+            make_unique_0(__return.clone(), RvalueRef::bind(__tmp_0.as_pointer()))
         }
-    );
-    std_unique_ptr_MinHeap__std_default_delete_MinHeap__::constructor_6(
-        __return.clone(),
-        RvalueRef::bind(minHeap.as_pointer()),
-    );
+    };
+    let _returned_minHeap = ::libcc2rs::ReturnGuard::new({
+        let __object = __return.clone();
+        move || {
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__object.offset(0)));
+        }
+    });
+    _returned_minHeap.release();
     return;
 }
 pub fn Huffman_7(
@@ -901,17 +901,22 @@ pub fn Huffman_7(
 ) {
     let data = data.as_pointer();
     let freq = freq.as_pointer();
-    object!(
-        minHeap,
-        std_unique_ptr_MinHeap__std_default_delete_MinHeap__,
-        |minHeap| ({ AllocMinHeap_6(minHeap.clone(), size,) })
-    );
+    let minHeap: Ptr<std_unique_ptr_MinHeap__std_default_delete_MinHeap__> = __return.clone();
+    {
+        AllocMinHeap_6(__return.clone(), size)
+    };
+    let _returned_minHeap = ::libcc2rs::ReturnGuard::new({
+        let __object = __return.clone();
+        move || {
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__object.offset(0)));
+        }
+    });
     {
         MinHeap::Build(
             LvalueRef::bind(
                 ({
                     std_unique_ptr_MinHeap__std_default_delete_MinHeap__::operator_deref(
-                        LvalueRef::bind(minHeap.as_pointer()),
+                        LvalueRef::bind((minHeap).clone()),
                     )
                 })
                 .as_pointer(),
@@ -923,7 +928,7 @@ pub fn Huffman_7(
     };
     'loop_: while ({
         std_unique_ptr_MinHeap__std_default_delete_MinHeap__::operator_deref(LvalueRef::bind(
-            minHeap.as_pointer(),
+            (minHeap).clone(),
         ))
     })
     .as_pointer()
@@ -934,7 +939,7 @@ pub fn Huffman_7(
             MinHeap::ExtractMin(LvalueRef::bind(
                 ({
                     std_unique_ptr_MinHeap__std_default_delete_MinHeap__::operator_deref(
-                        LvalueRef::bind(minHeap.as_pointer()),
+                        LvalueRef::bind((minHeap).clone()),
                     )
                 })
                 .as_pointer(),
@@ -944,7 +949,7 @@ pub fn Huffman_7(
             MinHeap::ExtractMin(LvalueRef::bind(
                 ({
                     std_unique_ptr_MinHeap__std_default_delete_MinHeap__::operator_deref(
-                        LvalueRef::bind(minHeap.as_pointer()),
+                        LvalueRef::bind((minHeap).clone()),
                     )
                 })
                 .as_pointer(),
@@ -955,7 +960,7 @@ pub fn Huffman_7(
                 LvalueRef::bind(
                     ({
                         std_unique_ptr_MinHeap__std_default_delete_MinHeap__::operator_deref(
-                            LvalueRef::bind(minHeap.as_pointer()),
+                            LvalueRef::bind((minHeap).clone()),
                         )
                     })
                     .as_pointer(),
@@ -971,7 +976,7 @@ pub fn Huffman_7(
                 LvalueRef::bind(
                     ({
                         std_unique_ptr_MinHeap__std_default_delete_MinHeap__::operator_deref(
-                            LvalueRef::bind(minHeap.as_pointer()),
+                            LvalueRef::bind((minHeap).clone()),
                         )
                     })
                     .as_pointer(),
@@ -980,10 +985,7 @@ pub fn Huffman_7(
             )
         };
     }
-    std_unique_ptr_MinHeap__std_default_delete_MinHeap__::constructor_6(
-        __return.clone(),
-        RvalueRef::bind(minHeap.as_pointer()),
-    );
+    _returned_minHeap.release();
     return;
 }
 pub fn CollectCode_8(
@@ -1153,11 +1155,16 @@ pub fn HuffmanCodes_10(
         std_unique_ptr_intarrarr__std_default_delete_intarrarr__,
         |arr| ({ make_unique_3(arr.clone(), 100_usize,) })
     );
-    object!(
-        out,
-        std_unique_ptr_intarrarr__std_default_delete_intarrarr__,
-        |out| ({ make_unique_3(out.clone(), 100_usize,) })
-    );
+    let out: Ptr<std_unique_ptr_intarrarr__std_default_delete_intarrarr__> = __return.clone();
+    {
+        make_unique_3(__return.clone(), 100_usize)
+    };
+    let _returned_out = ::libcc2rs::ReturnGuard::new({
+        let __object = __return.clone();
+        move || {
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__object.offset(0)));
+        }
+    });
     let mut top: i32 = 0;
     let next: Value<i32> = Rc::new(RefCell::new(0));
     {
@@ -1165,14 +1172,11 @@ pub fn HuffmanCodes_10(
             (root).clone(),
             LvalueRef::bind(arr.as_pointer()),
             top,
-            LvalueRef::bind(out.as_pointer()),
+            LvalueRef::bind((out).clone()),
             LvalueRef::bind(next.as_pointer()),
         )
     };
-    std_unique_ptr_intarrarr__std_default_delete_intarrarr__::constructor_6(
-        __return.clone(),
-        RvalueRef::bind(out.as_pointer()),
-    );
+    _returned_out.release();
     return;
 }
 pub fn main() {

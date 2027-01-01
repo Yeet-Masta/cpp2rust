@@ -225,14 +225,14 @@ fn main_0() -> i32 {
                     'loop_: while true {
                         'for_body: {
                             if i == 3 {
-                                goto!('out);
+                                goto!('out_3237);
                             }
                         }
                         i.prefix_inc();
                     }
                 }
             }
-            'out: {
+            'out_3237: {
                 {
                     let mut __bytes = (Ptr::<i8>::from_string_literal(b"out")).to_c_u8_bytes();
                     __bytes.push(b'\n');

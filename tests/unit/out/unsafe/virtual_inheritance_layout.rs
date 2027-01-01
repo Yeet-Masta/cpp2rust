@@ -313,9 +313,6 @@ impl std___control_block {
             if __type == ::std::any::TypeId::of::<()>() {
                 return __p.cast();
             }
-            if __type == ::std::any::TypeId::of::<std___control_block>() {
-                return __p.cast();
-            }
             ::core::ptr::null_mut()
         },
         __delete: |_| pure_virtual_call(),
@@ -448,9 +445,6 @@ impl std___pointer_block_InOut_ {
             if __type == ::std::any::TypeId::of::<std___pointer_block_InOut_>() {
                 return __p.cast();
             }
-            if __type == ::std::any::TypeId::of::<std___control_block>() {
-                return (base_ptr!(__p, __base) as *mut std___control_block).cast();
-            }
             ::core::ptr::null_mut()
         },
         __delete: |__this| unsafe {
@@ -562,9 +556,6 @@ impl std___pointer_block_In_ {
             }
             if __type == ::std::any::TypeId::of::<std___pointer_block_In_>() {
                 return __p.cast();
-            }
-            if __type == ::std::any::TypeId::of::<std___control_block>() {
-                return (base_ptr!(__p, __base) as *mut std___control_block).cast();
             }
             ::core::ptr::null_mut()
         },
@@ -1079,9 +1070,6 @@ impl Io {
             if __type == ::std::any::TypeId::of::<()>() {
                 return __p.cast();
             }
-            if __type == ::std::any::TypeId::of::<Io>() {
-                return __p.cast();
-            }
             ::core::ptr::null_mut()
         },
         __delete: |__this| unsafe {
@@ -1159,9 +1147,6 @@ impl In {
             if __type == ::std::any::TypeId::of::<In>() {
                 return __p.cast();
             }
-            if __type == ::std::any::TypeId::of::<Io>() {
-                return (virtual_base_ptr!(__p, __vbase_ptr) as *mut Io).cast();
-            }
             ::core::ptr::null_mut()
         },
         __delete: |__this| unsafe {
@@ -1180,12 +1165,6 @@ impl In {
             let __p = __this;
             if __type == ::std::any::TypeId::of::<()>() {
                 return __p.cast();
-            }
-            if __type == ::std::any::TypeId::of::<In>() {
-                return __p.cast();
-            }
-            if __type == ::std::any::TypeId::of::<Io>() {
-                return (virtual_base_ptr!(__p, __vbase_ptr) as *mut Io).cast();
             }
             ::core::ptr::null_mut()
         },
@@ -1296,9 +1275,6 @@ impl Out {
             if __type == ::std::any::TypeId::of::<Out>() {
                 return __p.cast();
             }
-            if __type == ::std::any::TypeId::of::<Io>() {
-                return (virtual_base_ptr!(__p, __vbase_ptr) as *mut Io).cast();
-            }
             ::core::ptr::null_mut()
         },
         __delete: |__this| unsafe {
@@ -1317,12 +1293,6 @@ impl Out {
             let __p = __this;
             if __type == ::std::any::TypeId::of::<()>() {
                 return __p.cast();
-            }
-            if __type == ::std::any::TypeId::of::<Out>() {
-                return __p.cast();
-            }
-            if __type == ::std::any::TypeId::of::<Io>() {
-                return (virtual_base_ptr!(__p, __vbase_ptr) as *mut Io).cast();
             }
             ::core::ptr::null_mut()
         },
@@ -1436,14 +1406,23 @@ impl InOut {
             if __type == ::std::any::TypeId::of::<InOut>() {
                 return __p.cast();
             }
-            if __type == ::std::any::TypeId::of::<Io>() {
-                return (virtual_base_ptr!(__p, __vbase_ptr) as *mut Io).cast();
-            }
             if __type == ::std::any::TypeId::of::<In>() {
                 return (base_ptr!(__p, __base) as *mut In).cast();
             }
             if __type == ::std::any::TypeId::of::<Out>() {
                 return (base_ptr!(__p, __base_1) as *mut Out).cast();
+            }
+            if __type == ::std::any::TypeId::of::<(In, InOut)>() {
+                return __p.cast();
+            }
+            if __type == ::std::any::TypeId::of::<(In, Out)>() {
+                return (base_ptr!(__p, __base_1) as *mut Out).cast();
+            }
+            if __type == ::std::any::TypeId::of::<(Out, InOut)>() {
+                return __p.cast();
+            }
+            if __type == ::std::any::TypeId::of::<(Out, In)>() {
+                return (base_ptr!(__p, __base) as *mut In).cast();
             }
             ::core::ptr::null_mut()
         },
@@ -1467,12 +1446,6 @@ impl InOut {
             if __type == ::std::any::TypeId::of::<InOut>() {
                 return __p.cast();
             }
-            if __type == ::std::any::TypeId::of::<Io>() {
-                return (virtual_base_ptr!(__p, __vbase_ptr) as *mut Io).cast();
-            }
-            if __type == ::std::any::TypeId::of::<In>() {
-                return (base_ptr!(__p, __base) as *mut In).cast();
-            }
             if __type == ::std::any::TypeId::of::<Out>() {
                 return (base_ptr!(__p, __base_1) as *mut Out).cast();
             }
@@ -1490,14 +1463,8 @@ impl InOut {
             if __type == ::std::any::TypeId::of::<InOut>() {
                 return __p.cast();
             }
-            if __type == ::std::any::TypeId::of::<Io>() {
-                return (virtual_base_ptr!(__p, __vbase_ptr) as *mut Io).cast();
-            }
             if __type == ::std::any::TypeId::of::<In>() {
                 return (base_ptr!(__p, __base) as *mut In).cast();
-            }
-            if __type == ::std::any::TypeId::of::<Out>() {
-                return (base_ptr!(__p, __base_1) as *mut Out).cast();
             }
             ::core::ptr::null_mut()
         },
@@ -1642,9 +1609,6 @@ impl I1 {
             if __type == ::std::any::TypeId::of::<()>() {
                 return __p.cast();
             }
-            if __type == ::std::any::TypeId::of::<I1>() {
-                return __p.cast();
-            }
             ::core::ptr::null_mut()
         },
         f: |__this| pure_virtual_call(),
@@ -1692,9 +1656,6 @@ impl I2 {
             if __type == ::std::any::TypeId::of::<I2>() {
                 return __p.cast();
             }
-            if __type == ::std::any::TypeId::of::<I1>() {
-                return (virtual_base_ptr!(__p, __vbase_ptr) as *mut I1).cast();
-            }
             ::core::ptr::null_mut()
         },
         f: |__this| pure_virtual_call(),
@@ -1705,12 +1666,6 @@ impl I2 {
             let __p = __this;
             if __type == ::std::any::TypeId::of::<()>() {
                 return __p.cast();
-            }
-            if __type == ::std::any::TypeId::of::<I2>() {
-                return __p.cast();
-            }
-            if __type == ::std::any::TypeId::of::<I1>() {
-                return (virtual_base_ptr!(__p, __vbase_ptr) as *mut I1).cast();
             }
             ::core::ptr::null_mut()
         },
@@ -1785,9 +1740,6 @@ impl Impl {
             }
             if __type == ::std::any::TypeId::of::<Impl>() {
                 return __p.cast();
-            }
-            if __type == ::std::any::TypeId::of::<I1>() {
-                return (virtual_base_ptr!(__p, __vbase_ptr) as *mut I1).cast();
             }
             ::core::ptr::null_mut()
         },
@@ -1885,14 +1837,23 @@ impl Both {
             if __type == ::std::any::TypeId::of::<Both>() {
                 return __p.cast();
             }
-            if __type == ::std::any::TypeId::of::<I1>() {
-                return (virtual_base_ptr!(__p, __vbase_ptr) as *mut I1).cast();
-            }
             if __type == ::std::any::TypeId::of::<I2>() {
                 return (base_ptr!(__p, __base) as *mut I2).cast();
             }
             if __type == ::std::any::TypeId::of::<Impl>() {
                 return (base_ptr!(__p, __base_1) as *mut Impl).cast();
+            }
+            if __type == ::std::any::TypeId::of::<(I2, Both)>() {
+                return __p.cast();
+            }
+            if __type == ::std::any::TypeId::of::<(I2, Impl)>() {
+                return (base_ptr!(__p, __base_1) as *mut Impl).cast();
+            }
+            if __type == ::std::any::TypeId::of::<(Impl, Both)>() {
+                return __p.cast();
+            }
+            if __type == ::std::any::TypeId::of::<(Impl, I2)>() {
+                return (base_ptr!(__p, __base) as *mut I2).cast();
             }
             ::core::ptr::null_mut()
         },
@@ -1912,12 +1873,6 @@ impl Both {
             }
             if __type == ::std::any::TypeId::of::<Both>() {
                 return __p.cast();
-            }
-            if __type == ::std::any::TypeId::of::<I1>() {
-                return (virtual_base_ptr!(__p, __vbase_ptr) as *mut I1).cast();
-            }
-            if __type == ::std::any::TypeId::of::<I2>() {
-                return (base_ptr!(__p, __base) as *mut I2).cast();
             }
             if __type == ::std::any::TypeId::of::<Impl>() {
                 return (base_ptr!(__p, __base_1) as *mut Impl).cast();

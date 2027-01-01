@@ -1046,6 +1046,7 @@ fn main_0() -> i32 {
                 Value<bool>,
             )> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
             {
+                let __object = field_ptr!(m.as_pointer(), __base);
                 temporary!(__tmp_8, {
                     temporary!(__tmp_9 = Rc::new(RefCell::new(2)));
                     temporary!(__tmp_10, Self_::constructor_1(__tmp_10.as_pointer(), 3));
@@ -1055,7 +1056,7 @@ fn main_0() -> i32 {
                         RvalueRef::bind(__tmp_10.as_pointer()),
                     )
                 });
-                std___cpp2rust_tree_int__std_pair_const_int__Self___std___cpp2rust_key_of_map_int__Self___std_less_int___std_allocator_std_pair_const_int__Self____true_::insert_38 ( LvalueRef::bind(field_ptr!(m .as_pointer() , __base) ) , __v.as_pointer() , RvalueRef ::bind ( __tmp_8.as_pointer() ) , )
+                std___cpp2rust_tree_int__std_pair_const_int__Self___std___cpp2rust_key_of_map_int__Self___std_less_int___std_allocator_std_pair_const_int__Self____true_::insert_38 ( LvalueRef::bind(__object) , __v.as_pointer() , RvalueRef ::bind ( __tmp_8.as_pointer() ) , )
             };
         }
     };
@@ -1078,6 +1079,7 @@ fn main_0() -> i32 {
                 Value<bool>,
             )> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
             {
+                let __object = field_ptr!(m.as_pointer(), __base);
                 temporary!(__tmp_12, {
                     temporary!(__tmp_13 = Rc::new(RefCell::new(3)));
                     temporary!(__tmp_14, Self_::constructor_1(__tmp_14.as_pointer(), 3));
@@ -1087,7 +1089,7 @@ fn main_0() -> i32 {
                         RvalueRef::bind(__tmp_14.as_pointer()),
                     )
                 });
-                std___cpp2rust_tree_int__std_pair_const_int__Self___std___cpp2rust_key_of_map_int__Self___std_less_int___std_allocator_std_pair_const_int__Self____true_::insert_39_struct_std_pair_int__struct_Self__0 ( LvalueRef::bind(field_ptr!(m .as_pointer() , __base) ) , __v.as_pointer() , RvalueRef ::bind ( __tmp_12.as_pointer() ) , )
+                std___cpp2rust_tree_int__std_pair_const_int__Self___std___cpp2rust_key_of_map_int__Self___std_less_int___std_allocator_std_pair_const_int__Self____true_::insert_39_struct_std_pair_int__struct_Self__0 ( LvalueRef::bind(__object) , __v.as_pointer() , RvalueRef ::bind ( __tmp_12.as_pointer() ) , )
             };
         }
     };

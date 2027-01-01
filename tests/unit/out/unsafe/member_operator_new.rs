@@ -50,7 +50,7 @@ impl std_default_delete_Item_ {
             let __p = p;
             if !__p.is_null() {
                 Destructible::destroy(ReferenceBinding::bind_lvalue(__p.add(0)));
-                Pooled_Item_::operator_delete(__p as *mut ::libc::c_void, 40_usize);
+                Pooled_Item_::operator_delete(__p as *mut ::libc::c_void, (40_usize) as usize);
             }
         };
     }
@@ -175,17 +175,17 @@ pub unsafe fn make_unique_0(
     args_1: RvalueRef<i32>,
 ) {
     let args_1 = args_1.as_ptr() as *mut i32;
-    std_unique_ptr_Item__std_default_delete_Item__::constructor_3_1(__return, {
-        let __m = Pooled_Item_::operator_new(40_usize);
-        let _unwind = ::libcc2rs::UnwindGuard::new({
-            let __m = __m.clone();
-            move || {
-                Pooled_Item_::operator_delete(__m.clone(), 40_usize);
-            }
-        });
-        let __p = __m as *mut Item;
-        {
-            temporary!(__tmp_0: Vec<libc::c_char> = ZeroInitialization::zero_init());
+    {
+        temporary!(__tmp_0: Vec<libc::c_char> = ZeroInitialization::zero_init());
+        std_unique_ptr_Item__std_default_delete_Item__::constructor_3_1(__return, {
+            let __m = Pooled_Item_::operator_new((40_usize) as usize);
+            let _unwind = ::libcc2rs::UnwindGuard::new({
+                let __m = __m.clone();
+                move || {
+                    Pooled_Item_::operator_delete(__m.clone(), (40_usize) as usize);
+                }
+            });
+            let __p = __m as *mut Item;
             Item::constructor_1(
                 __p,
                 ParameterObject::bind(temporary!(
@@ -199,10 +199,10 @@ pub unsafe fn make_unique_0(
                     }
                 )),
                 *args_1,
-            )
-        };
-        __p
-    });
+            );
+            __p
+        })
+    };
     return;
 }
 pub static mut reused_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
@@ -297,9 +297,6 @@ impl Shape {
             if __type == ::std::any::TypeId::of::<()>() {
                 return __p.cast();
             }
-            if __type == ::std::any::TypeId::of::<Shape>() {
-                return __p.cast();
-            }
             ::core::ptr::null_mut()
         },
         __delete: |_| pure_virtual_call(),
@@ -376,15 +373,12 @@ impl Sq {
             if __type == ::std::any::TypeId::of::<Sq>() {
                 return __p.cast();
             }
-            if __type == ::std::any::TypeId::of::<Shape>() {
-                return (base_ptr!(__p, __base) as *mut Shape).cast();
-            }
             ::core::ptr::null_mut()
         },
         __delete: |__this| unsafe {
             let __p = derived_ptr!(__this, Sq, __base) as *mut Sq;
             Destructible::destroy(ReferenceBinding::bind_lvalue(__p.add(0)));
-            Shape::operator_delete(__p as *mut ::libc::c_void, 16_usize);
+            Shape::operator_delete(__p as *mut ::libc::c_void, (16_usize) as usize);
         },
         __destroy: |__this| unsafe {
             let __p = derived_ptr!(__this, Sq, __base) as *mut Sq;
@@ -482,15 +476,12 @@ impl Rect {
             if __type == ::std::any::TypeId::of::<Rect>() {
                 return __p.cast();
             }
-            if __type == ::std::any::TypeId::of::<Shape>() {
-                return (base_ptr!(__p, __base) as *mut Shape).cast();
-            }
             ::core::ptr::null_mut()
         },
         __delete: |__this| unsafe {
             let __p = derived_ptr!(__this, Rect, __base) as *mut Rect;
             Destructible::destroy(ReferenceBinding::bind_lvalue(__p.add(0)));
-            Shape::operator_delete(__p as *mut ::libc::c_void, 24_usize);
+            Shape::operator_delete(__p as *mut ::libc::c_void, (24_usize) as usize);
         },
         __destroy: |__this| unsafe {
             let __p = derived_ptr!(__this, Rect, __base) as *mut Rect;
@@ -742,16 +733,16 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     let mut i: *mut Item = {
-        let __m = Pooled_Item_::operator_new(40_usize);
-        let _unwind = ::libcc2rs::UnwindGuard::new({
-            let __m = __m.clone();
-            move || {
-                Pooled_Item_::operator_delete(__m.clone(), 40_usize);
-            }
-        });
-        let __p = __m as *mut Item;
+        temporary!(__tmp_2: Vec<libc::c_char> = ZeroInitialization::zero_init());
         {
-            temporary!(__tmp_2: Vec<libc::c_char> = ZeroInitialization::zero_init());
+            let __m = Pooled_Item_::operator_new((40_usize) as usize);
+            let _unwind = ::libcc2rs::UnwindGuard::new({
+                let __m = __m.clone();
+                move || {
+                    Pooled_Item_::operator_delete(__m.clone(), (40_usize) as usize);
+                }
+            });
+            let __p = __m as *mut Item;
             Item::constructor_1(
                 __p,
                 ParameterObject::bind(temporary!(
@@ -765,21 +756,21 @@ unsafe fn main_0() -> i32 {
                     .to_vec()
                 )),
                 1,
-            )
-        };
-        __p
+            );
+            __p
+        }
     };
     let mut j: *mut Item = {
-        let __m = Pooled_Item_::operator_new(40_usize);
-        let _unwind = ::libcc2rs::UnwindGuard::new({
-            let __m = __m.clone();
-            move || {
-                Pooled_Item_::operator_delete(__m.clone(), 40_usize);
-            }
-        });
-        let __p = __m as *mut Item;
+        temporary!(__tmp_3: Vec<libc::c_char> = ZeroInitialization::zero_init());
         {
-            temporary!(__tmp_3: Vec<libc::c_char> = ZeroInitialization::zero_init());
+            let __m = Pooled_Item_::operator_new((40_usize) as usize);
+            let _unwind = ::libcc2rs::UnwindGuard::new({
+                let __m = __m.clone();
+                move || {
+                    Pooled_Item_::operator_delete(__m.clone(), (40_usize) as usize);
+                }
+            });
+            let __p = __m as *mut Item;
             Item::constructor_1(
                 __p,
                 ParameterObject::bind(temporary!(
@@ -793,28 +784,28 @@ unsafe fn main_0() -> i32 {
                     .to_vec()
                 )),
                 2,
-            )
-        };
-        __p
+            );
+            __p
+        }
     };
     {
         let __p = i;
         if !__p.is_null() {
             Destructible::destroy(ReferenceBinding::bind_lvalue(__p.add(0)));
-            Pooled_Item_::operator_delete(__p as *mut ::libc::c_void, 40_usize);
+            Pooled_Item_::operator_delete(__p as *mut ::libc::c_void, (40_usize) as usize);
         }
     };
     let mut k: *mut Item = {
-        let __m = Pooled_Item_::operator_new(40_usize);
-        let _unwind = ::libcc2rs::UnwindGuard::new({
-            let __m = __m.clone();
-            move || {
-                Pooled_Item_::operator_delete(__m.clone(), 40_usize);
-            }
-        });
-        let __p = __m as *mut Item;
+        temporary!(__tmp_4: Vec<libc::c_char> = ZeroInitialization::zero_init());
         {
-            temporary!(__tmp_4: Vec<libc::c_char> = ZeroInitialization::zero_init());
+            let __m = Pooled_Item_::operator_new((40_usize) as usize);
+            let _unwind = ::libcc2rs::UnwindGuard::new({
+                let __m = __m.clone();
+                move || {
+                    Pooled_Item_::operator_delete(__m.clone(), (40_usize) as usize);
+                }
+            });
+            let __p = __m as *mut Item;
             Item::constructor_1(
                 __p,
                 ParameterObject::bind(temporary!(
@@ -828,9 +819,9 @@ unsafe fn main_0() -> i32 {
                     .to_vec()
                 )),
                 3,
-            )
-        };
-        __p
+            );
+            __p
+        }
     };
     libc::printf(
         c"%d %s %d\n".as_ptr() as *const libc::c_char,
@@ -842,14 +833,14 @@ unsafe fn main_0() -> i32 {
         let __p = j;
         if !__p.is_null() {
             Destructible::destroy(ReferenceBinding::bind_lvalue(__p.add(0)));
-            Pooled_Item_::operator_delete(__p as *mut ::libc::c_void, 40_usize);
+            Pooled_Item_::operator_delete(__p as *mut ::libc::c_void, (40_usize) as usize);
         }
     };
     {
         let __p = k;
         if !__p.is_null() {
             Destructible::destroy(ReferenceBinding::bind_lvalue(__p.add(0)));
-            Pooled_Item_::operator_delete(__p as *mut ::libc::c_void, 40_usize);
+            Pooled_Item_::operator_delete(__p as *mut ::libc::c_void, (40_usize) as usize);
         }
     };
     object!(v, CxxVector<*mut Shape>, |v| Constructor::construct(v, ()));
@@ -857,11 +848,11 @@ unsafe fn main_0() -> i32 {
         (&mut v).bind_lvalue(),
         base_ptr!(
             {
-                let __m = Shape::operator_new(16_usize);
+                let __m = Shape::operator_new((16_usize) as usize);
                 let _unwind = ::libcc2rs::UnwindGuard::new({
                     let __m = __m.clone();
                     move || {
-                        Shape::operator_delete(__m.clone(), 16_usize);
+                        Shape::operator_delete(__m.clone(), (16_usize) as usize);
                     }
                 });
                 let __p = __m as *mut Sq;
@@ -875,11 +866,11 @@ unsafe fn main_0() -> i32 {
         (&mut v).bind_lvalue(),
         base_ptr!(
             {
-                let __m = Shape::operator_new(24_usize);
+                let __m = Shape::operator_new((24_usize) as usize);
                 let _unwind = ::libcc2rs::UnwindGuard::new({
                     let __m = __m.clone();
                     move || {
-                        Shape::operator_delete(__m.clone(), 24_usize);
+                        Shape::operator_delete(__m.clone(), (24_usize) as usize);
                     }
                 });
                 let __p = __m as *mut Rect;
@@ -930,11 +921,11 @@ unsafe fn main_0() -> i32 {
             u,
             std_unique_ptr_Shape__std_default_delete_Shape__::constructor_3_1(base_ptr!(
                 {
-                    let __m = Shape::operator_new(16_usize);
+                    let __m = Shape::operator_new((16_usize) as usize);
                     let _unwind = ::libcc2rs::UnwindGuard::new({
                         let __m = __m.clone();
                         move || {
-                            Shape::operator_delete(__m.clone(), 16_usize);
+                            Shape::operator_delete(__m.clone(), (16_usize) as usize);
                         }
                     });
                     let __p = __m as *mut Sq;
@@ -977,7 +968,7 @@ unsafe fn main_0() -> i32 {
     }
     let mut a: *mut Arr = {
         let __n = (3_usize) as usize;
-        let __m = Arr::operator_new_arr(__n * 40 + 8);
+        let __m = Arr::operator_new_arr((__n * 40 + 8) as usize);
         let _unwind = ::libcc2rs::UnwindGuard::new({
             let __m = __m.clone();
             move || {
@@ -1025,7 +1016,7 @@ unsafe fn main_0() -> i32 {
     };
     match ::libcc2rs::catch::<()>(&["i"], || unsafe {
         {
-            let __m = Thrower::operator_new(4_usize);
+            let __m = Thrower::operator_new((4_usize) as usize);
             let _unwind = ::libcc2rs::UnwindGuard::new({
                 let __m = __m.clone();
                 move || {
@@ -1050,7 +1041,7 @@ unsafe fn main_0() -> i32 {
         _ => unreachable!(),
     };
     let mut t: *mut Thrower = {
-        let __m = Thrower::operator_new(4_usize);
+        let __m = Thrower::operator_new((4_usize) as usize);
         let _unwind = ::libcc2rs::UnwindGuard::new({
             let __m = __m.clone();
             move || {
@@ -1068,7 +1059,7 @@ unsafe fn main_0() -> i32 {
         }
     };
     let mut m: *mut Maybe = {
-        let __m = Maybe::operator_new(4_usize);
+        let __m = Maybe::operator_new((4_usize) as usize);
         if __m.is_null() {
             __m as *mut Maybe
         } else {
@@ -1092,7 +1083,7 @@ unsafe fn main_0() -> i32 {
     };
     (*std::cell::LazyCell::force_mut(&mut *&raw mut fail_4)) = true;
     m = {
-        let __m = Maybe::operator_new(4_usize);
+        let __m = Maybe::operator_new((4_usize) as usize);
         if __m.is_null() {
             __m as *mut Maybe
         } else {
@@ -1118,7 +1109,7 @@ unsafe fn main_0() -> i32 {
         }
     };
     let mut s: *mut Self_ = {
-        let __m = c_malloc(4_usize);
+        let __m = c_malloc((4_usize) as usize);
         let _unwind = ::libcc2rs::UnwindGuard::new({
             let __m = __m.clone();
             move || {
@@ -1136,7 +1127,7 @@ unsafe fn main_0() -> i32 {
         }
     };
     let mut w: *mut Wide = {
-        let __m = Wide::operator_new(128_usize, 64_usize);
+        let __m = Wide::operator_new((128_usize) as usize, 64_usize);
         let _unwind = ::libcc2rs::UnwindGuard::new({
             let __m = __m.clone();
             move || {
@@ -1223,7 +1214,7 @@ unsafe fn main_0() -> i32 {
         (*g.offset((1) as isize))[(2) as usize],
     );
     let mut c: *const Thrower = {
-        let __m = Thrower::operator_new(4_usize);
+        let __m = Thrower::operator_new((4_usize) as usize);
         let _unwind = ::libcc2rs::UnwindGuard::new({
             let __m = __m.clone();
             move || {

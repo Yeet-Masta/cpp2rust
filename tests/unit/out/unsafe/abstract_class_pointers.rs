@@ -28,9 +28,6 @@ impl Obs {
             if __type == ::std::any::TypeId::of::<()>() {
                 return __p.cast();
             }
-            if __type == ::std::any::TypeId::of::<Obs>() {
-                return __p.cast();
-            }
             ::core::ptr::null_mut()
         },
         __delete: |_| pure_virtual_call(),
@@ -95,9 +92,6 @@ impl P {
             }
             if __type == ::std::any::TypeId::of::<P>() {
                 return __p.cast();
-            }
-            if __type == ::std::any::TypeId::of::<Obs>() {
-                return (base_ptr!(__p, __base) as *mut Obs).cast();
             }
             ::core::ptr::null_mut()
         },

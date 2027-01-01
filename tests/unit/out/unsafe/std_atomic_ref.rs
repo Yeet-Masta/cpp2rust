@@ -321,13 +321,14 @@ unsafe fn main_0() -> i32 {
         3,
     );
     {
+        let __object = &raw mut r.__base.__base;
         let _value: i32 =
             (std___cpp2rust_atomic_scalar_int__std___cpp2rust_atomic_reference_int__::load(
                 LvalueRef::bind(&raw const r.__base.__base),
                 *std::cell::LazyCell::force_mut(&mut *&raw mut memory_order_seq_cst_0),
             )) * (2);
         std___cpp2rust_atomic_scalar_int__std___cpp2rust_atomic_reference_int__::store(
-            LvalueRef::bind(&raw mut r.__base.__base),
+            LvalueRef::bind(__object),
             _value,
             *std::cell::LazyCell::force_mut(&mut *&raw mut memory_order_seq_cst_0),
         )

@@ -37,9 +37,6 @@ impl Outer_Visitor {
             if __type == ::std::any::TypeId::of::<()>() {
                 return __p.cast();
             }
-            if __type == ::std::any::TypeId::of::<Outer_Visitor>() {
-                return __p.cast();
-            }
             ::core::ptr::null_mut()
         },
         __delete: |_| pure_virtual_call(),
@@ -96,9 +93,6 @@ impl Outer_Adder {
             }
             if __type == ::std::any::TypeId::of::<Outer_Adder>() {
                 return __p.cast();
-            }
-            if __type == ::std::any::TypeId::of::<Outer_Visitor>() {
-                return (base_ptr!(__p, __base) as *mut Outer_Visitor).cast();
             }
             ::core::ptr::null_mut()
         },

@@ -36,13 +36,6 @@ impl p1_null_distinct_from_member_function_HasVirtualAndNonVirtual {
                 if __type == ::std::any::TypeId::of::<()>() {
                     return Some(Box::new(__p.to_any().clone()));
                 }
-                if __type
-                    == ::std::any::TypeId::of::<
-                        p1_null_distinct_from_member_function_HasVirtualAndNonVirtual,
-                    >()
-                {
-                    return Some(Box::new(__p.clone()));
-                }
                 None
             },
             first_virtual: |__this| {

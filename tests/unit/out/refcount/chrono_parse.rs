@@ -2946,9 +2946,6 @@ impl std_exception {
             if __type == ::std::any::TypeId::of::<()>() {
                 return Some(Box::new(__p.to_any().clone()));
             }
-            if __type == ::std::any::TypeId::of::<std_exception>() {
-                return Some(Box::new(__p.clone()));
-            }
             None
         },
         __delete: |__this| {
@@ -4853,8 +4850,7 @@ pub fn operator_cmp_95(
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
-#[derive(CppRecord, Destructible, Memberwise)]
-#[virtual_delete]
+#[derive(CppRecord, Memberwise)]
 #[memberwise(copy_assign, move_assign)]
 #[byte_size(40)]
 pub struct std_runtime_error {
@@ -4876,11 +4872,6 @@ impl std_runtime_error {
             }
             if __type == ::std::any::TypeId::of::<std_runtime_error>() {
                 return Some(Box::new(__p.clone()));
-            }
-            if __type == ::std::any::TypeId::of::<std_exception>() {
-                return Some(Box::new(
-                    (__p).map_non_null(|__p| field_ptr!(__p, __base)).clone(),
-                ));
             }
             None
         },
@@ -4963,6 +4954,17 @@ impl std_runtime_error {
             .write(field!(_a0, __what).with_mut(|__v: &mut Vec<i8>| __v.take_chars()));
     }
 }
+impl Destructible for std_runtime_error {
+    fn destroy(this: LvalueRef<Self>) {
+        let this = this.as_pointer();
+        field!(field!(this, __base), __vptr).write(VPtr::new(&std_runtime_error::__VTABLE_0));
+        Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, __what)));
+        Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, __base)));
+    }
+    fn delete_object(this: Ptr<Self>) {
+        Self::delete_virtual(this)
+    }
+}
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
@@ -4998,13 +5000,6 @@ impl std_format_error {
             if __type == ::std::any::TypeId::of::<std_runtime_error>() {
                 return Some(Box::new(
                     (__p).map_non_null(|__p| field_ptr!(__p, __base)).clone(),
-                ));
-            }
-            if __type == ::std::any::TypeId::of::<std_exception>() {
-                return Some(Box::new(
-                    (__p)
-                        .map_non_null(|__p| field_ptr!(field_ptr!(__p, __base), __base))
-                        .clone(),
                 ));
             }
             None
@@ -6173,6 +6168,7 @@ pub fn __int_from_arg_111(
     return {
         temporary!(__tmp_140: Value<FnPtr<Generic> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
+            let __object = (arg).clone();
             temporary!(__tmp_140 = Rc::new(RefCell::new(lambda! ( Generic , { } , | mut value : bool , | -> usize { ;
 ;
 { { } } ( { __throw_format_error_97 ( Ptr::<i8 >::from_string_literal(b"format error: argument used for width or precision must be a non-negative integer" ) , ) } ) ;
@@ -6227,7 +6223,7 @@ panic!("ub: non-void function does not return a value") } , | mut value : std_mo
 {   { __invalid_arg_id_102 ( ) }   ;
 } ( { __throw_format_error_97 ( Ptr::<i8 >::from_string_literal(b"format error: argument used for width or precision must be a non-negative integer" ) , ) } ) ;
 panic!("ub: non-void function does not return a value") } ) )));
-            std_basic_format_arg_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char__::_M_visit_4_class__lambda_at_format_1267_23_ ( LvalueRef::bind((arg ).clone()) , RvalueRef ::bind ( __tmp_140.as_pointer() ) , )
+            std_basic_format_arg_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char__::_M_visit_4_class__lambda_at_format_1267_23_ ( LvalueRef::bind(__object) , RvalueRef ::bind ( __tmp_140.as_pointer() ) , )
         }
     };
 }
@@ -13908,7 +13904,14 @@ pub fn __time_point_fields_186(
     time: LvalueRef<Const<std_chrono_duration_long__std_ratio_1__1__>>,
 ) {
     let time = time.const_cast();
-    object!(fields, std___format___chrono_fields::constructor_1());
+    let fields: Ptr<std___format___chrono_fields> = __return.clone();
+    std___format___chrono_fields::constructor_1(__return.clone());
+    let _returned_fields = ::libcc2rs::ReturnGuard::new({
+        let __object = __return.clone();
+        move || {
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__object.offset(0)));
+        }
+    });
     let date: Value<std_chrono_duration_long__std_ratio_86400__1__> =
         Rc::new(RefCell::new({ floor_41(LvalueRef::bind((time).clone())) }));
     {
@@ -13916,7 +13919,7 @@ pub fn __time_point_fields_186(
         {
             temporary!(__tmp_397, std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_86400__1___::constructor_2(__tmp_397.as_pointer(), LvalueRef::bind(date .as_pointer() )) );
             __set_date_176(
-                LvalueRef::bind(fields.as_pointer()),
+                LvalueRef::bind((fields).clone()),
                 LvalueRef::bind(__tmp_397.as_pointer()),
             )
         }
@@ -13937,16 +13940,13 @@ pub fn __time_point_fields_186(
                 )
             );
             __set_time_177(
-                LvalueRef::bind(fields.as_pointer()),
+                LvalueRef::bind((fields).clone()),
                 LvalueRef::bind(__tmp_398.as_pointer()),
             )
         }
     };
-    (*fields.borrow_mut()).parts = 31 as i32;
-    std___format___chrono_fields::constructor_3(
-        __return.clone(),
-        RvalueRef::bind(fields.as_pointer()),
-    );
+    field!(fields, parts).write(31 as i32);
+    _returned_fields.release();
     return;
 }
 pub fn __time_point_fields_187(
@@ -13954,7 +13954,14 @@ pub fn __time_point_fields_187(
     time: LvalueRef<Const<std_chrono_duration_long__std_ratio_1__1000__>>,
 ) {
     let time = time.const_cast();
-    object!(fields, std___format___chrono_fields::constructor_1());
+    let fields: Ptr<std___format___chrono_fields> = __return.clone();
+    std___format___chrono_fields::constructor_1(__return.clone());
+    let _returned_fields = ::libcc2rs::ReturnGuard::new({
+        let __object = __return.clone();
+        move || {
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__object.offset(0)));
+        }
+    });
     let date: Value<std_chrono_duration_long__std_ratio_86400__1__> =
         Rc::new(RefCell::new({ floor_42(LvalueRef::bind((time).clone())) }));
     {
@@ -13962,7 +13969,7 @@ pub fn __time_point_fields_187(
         {
             temporary!(__tmp_399, std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_86400__1___::constructor_2(__tmp_399.as_pointer(), LvalueRef::bind(date .as_pointer() )) );
             __set_date_176(
-                LvalueRef::bind(fields.as_pointer()),
+                LvalueRef::bind((fields).clone()),
                 LvalueRef::bind(__tmp_399.as_pointer()),
             )
         }
@@ -13983,16 +13990,13 @@ pub fn __time_point_fields_187(
                 )
             );
             __set_time_178(
-                LvalueRef::bind(fields.as_pointer()),
+                LvalueRef::bind((fields).clone()),
                 LvalueRef::bind(__tmp_400.as_pointer()),
             )
         }
     };
-    (*fields.borrow_mut()).parts = 31 as i32;
-    std___format___chrono_fields::constructor_3(
-        __return.clone(),
-        RvalueRef::bind(fields.as_pointer()),
-    );
+    field!(fields, parts).write(31 as i32);
+    _returned_fields.release();
     return;
 }
 pub fn __fields_188(
@@ -14000,7 +14004,8 @@ pub fn __fields_188(
     time: LvalueRef<Const<std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1___ >>,
 ) {
     let time = time.const_cast();
-    object!(fields, std___format___chrono_fields, |fields| {
+    let fields: Ptr<std___format___chrono_fields> = __return.clone();
+    {
         temporary!(__tmp_401: Value<std_chrono_duration_long__std_ratio_1__1__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
             temporary!(
@@ -14008,20 +14013,24 @@ pub fn __fields_188(
                     std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1___::time_since_epoch ( LvalueRef::bind((time ).clone()) , )
                 }))
             );
-            __time_point_fields_186(fields.clone(), LvalueRef::bind(__tmp_401.as_pointer()))
+            __time_point_fields_186(__return.clone(), LvalueRef::bind(__tmp_401.as_pointer()))
+        }
+    };
+    let _returned_fields = ::libcc2rs::ReturnGuard::new({
+        let __object = __return.clone();
+        move || {
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__object.offset(0)));
         }
     });
-    (*fields.borrow_mut()).parts = 63 as i32;
-    (*fields.borrow_mut()).has_abbreviation = true;
+    field!(fields, parts).write(63 as i32);
+    field!(fields, has_abbreviation).write(true);
     {
         let __s = (Ptr::<i8>::from_string_literal(b"UTC")).to_c_bytes();
-        ((*fields.borrow_mut()).abbreviation).replace_chars(0, usize::MAX, &__s);
+        field!(fields, abbreviation)
+            .with_mut(|__v: &mut Vec<i8>| __v.replace_chars(0, usize::MAX, &__s));
     };
-    (*fields.borrow_mut()).has_offset = true;
-    std___format___chrono_fields::constructor_3(
-        __return.clone(),
-        RvalueRef::bind(fields.as_pointer()),
-    );
+    field!(fields, has_offset).write(true);
+    _returned_fields.release();
     return;
 }
 pub fn __fields_189(
@@ -14029,7 +14038,8 @@ pub fn __fields_189(
     time: LvalueRef<Const<std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1000___ >>,
 ) {
     let time = time.const_cast();
-    object!(fields, std___format___chrono_fields, |fields| {
+    let fields: Ptr<std___format___chrono_fields> = __return.clone();
+    {
         temporary!(__tmp_402: Value<std_chrono_duration_long__std_ratio_1__1000__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
             temporary!(
@@ -14037,20 +14047,24 @@ pub fn __fields_189(
                     std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1000___::time_since_epoch ( LvalueRef::bind((time ).clone()) , )
                 }))
             );
-            __time_point_fields_187(fields.clone(), LvalueRef::bind(__tmp_402.as_pointer()))
+            __time_point_fields_187(__return.clone(), LvalueRef::bind(__tmp_402.as_pointer()))
+        }
+    };
+    let _returned_fields = ::libcc2rs::ReturnGuard::new({
+        let __object = __return.clone();
+        move || {
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__object.offset(0)));
         }
     });
-    (*fields.borrow_mut()).parts = 63 as i32;
-    (*fields.borrow_mut()).has_abbreviation = true;
+    field!(fields, parts).write(63 as i32);
+    field!(fields, has_abbreviation).write(true);
     {
         let __s = (Ptr::<i8>::from_string_literal(b"UTC")).to_c_bytes();
-        ((*fields.borrow_mut()).abbreviation).replace_chars(0, usize::MAX, &__s);
+        field!(fields, abbreviation)
+            .with_mut(|__v: &mut Vec<i8>| __v.replace_chars(0, usize::MAX, &__s));
     };
-    (*fields.borrow_mut()).has_offset = true;
-    std___format___chrono_fields::constructor_3(
-        __return.clone(),
-        RvalueRef::bind(fields.as_pointer()),
-    );
+    field!(fields, has_offset).write(true);
+    _returned_fields.release();
     return;
 }
 pub fn __fields_190(
@@ -14080,14 +14094,18 @@ pub fn __fields_191(
     d: LvalueRef<Const<std_chrono_day>>,
 ) {
     let d = d.const_cast();
-    object!(fields, std___format___chrono_fields::constructor_1());
-    (*fields.borrow_mut()).parts = 4 as i32;
+    let fields: Ptr<std___format___chrono_fields> = __return.clone();
+    std___format___chrono_fields::constructor_1(__return.clone());
+    let _returned_fields = ::libcc2rs::ReturnGuard::new({
+        let __object = __return.clone();
+        move || {
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__object.offset(0)));
+        }
+    });
+    field!(fields, parts).write(4 as i32);
     let __rhs = { std_chrono_day::to_u32(LvalueRef::bind((d).clone())) };
-    (*fields.borrow_mut()).day = __rhs;
-    std___format___chrono_fields::constructor_3(
-        __return.clone(),
-        RvalueRef::bind(fields.as_pointer()),
-    );
+    field!(fields, day).write(__rhs);
+    _returned_fields.release();
     return;
 }
 pub fn __fields_192(
@@ -14095,14 +14113,18 @@ pub fn __fields_192(
     m: LvalueRef<Const<std_chrono_month>>,
 ) {
     let m = m.const_cast();
-    object!(fields, std___format___chrono_fields::constructor_1());
-    (*fields.borrow_mut()).parts = 2 as i32;
+    let fields: Ptr<std___format___chrono_fields> = __return.clone();
+    std___format___chrono_fields::constructor_1(__return.clone());
+    let _returned_fields = ::libcc2rs::ReturnGuard::new({
+        let __object = __return.clone();
+        move || {
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__object.offset(0)));
+        }
+    });
+    field!(fields, parts).write(2 as i32);
     let __rhs = { std_chrono_month::to_u32(LvalueRef::bind((m).clone())) };
-    (*fields.borrow_mut()).month = __rhs;
-    std___format___chrono_fields::constructor_3(
-        __return.clone(),
-        RvalueRef::bind(fields.as_pointer()),
-    );
+    field!(fields, month).write(__rhs);
+    _returned_fields.release();
     return;
 }
 pub fn __fields_193(
@@ -14110,14 +14132,18 @@ pub fn __fields_193(
     day: LvalueRef<Const<std_chrono_weekday>>,
 ) {
     let day = day.const_cast();
-    object!(fields, std___format___chrono_fields::constructor_1());
-    (*fields.borrow_mut()).parts = 8 as i32;
+    let fields: Ptr<std___format___chrono_fields> = __return.clone();
+    std___format___chrono_fields::constructor_1(__return.clone());
+    let _returned_fields = ::libcc2rs::ReturnGuard::new({
+        let __object = __return.clone();
+        move || {
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__object.offset(0)));
+        }
+    });
+    field!(fields, parts).write(8 as i32);
     let __rhs = { std_chrono_weekday::c_encoding(LvalueRef::bind((day).clone())) };
-    (*fields.borrow_mut()).weekday = __rhs;
-    std___format___chrono_fields::constructor_3(
-        __return.clone(),
-        RvalueRef::bind(fields.as_pointer()),
-    );
+    field!(fields, weekday).write(__rhs);
+    _returned_fields.release();
     return;
 }
 pub fn __fields_194(
@@ -14125,7 +14151,14 @@ pub fn __fields_194(
     date: LvalueRef<Const<std_chrono_year_month_day>>,
 ) {
     let date = date.const_cast();
-    object!(fields, std___format___chrono_fields::constructor_1());
+    let fields: Ptr<std___format___chrono_fields> = __return.clone();
+    std___format___chrono_fields::constructor_1(__return.clone());
+    let _returned_fields = ::libcc2rs::ReturnGuard::new({
+        let __object = __return.clone();
+        move || {
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__object.offset(0)));
+        }
+    });
     {
         temporary!(__tmp_404: Value<std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_86400__1___ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
@@ -14135,7 +14168,7 @@ pub fn __fields_194(
                 }))
             );
             __set_date_176(
-                LvalueRef::bind(fields.as_pointer()),
+                LvalueRef::bind((fields).clone()),
                 LvalueRef::bind(__tmp_404.as_pointer()),
             )
         }
@@ -14149,7 +14182,7 @@ pub fn __fields_194(
                 }))
             )))
         };
-        (*fields.borrow_mut()).year = __rhs
+        field!(fields, year).write(__rhs)
     };
     {
         temporary!(__tmp_406: Value<std_chrono_month > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -14160,7 +14193,7 @@ pub fn __fields_194(
                 }))
             )))
         };
-        (*fields.borrow_mut()).month = __rhs
+        field!(fields, month).write(__rhs)
     };
     {
         temporary!(__tmp_407: Value<std_chrono_day > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -14171,13 +14204,10 @@ pub fn __fields_194(
                 }))
             )))
         };
-        (*fields.borrow_mut()).day = __rhs
+        field!(fields, day).write(__rhs)
     };
-    (*fields.borrow_mut()).parts = 15 as i32;
-    std___format___chrono_fields::constructor_3(
-        __return.clone(),
-        RvalueRef::bind(fields.as_pointer()),
-    );
+    field!(fields, parts).write(15 as i32);
+    _returned_fields.release();
     return;
 }
 pub fn __text_195(__return: Ptr<Vec<i8>>, d: LvalueRef<Const<std_chrono_day>>) {

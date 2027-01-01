@@ -769,6 +769,7 @@ impl Edit {
                     Value<bool>,
                 )> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
                 {
+                    let __object = field_ptr!(field_ptr!(this, gone), __base);
                     temporary!(__tmp_2, {
                         make_pair_15(
                             __tmp_2.as_pointer(),
@@ -776,7 +777,7 @@ impl Edit {
                             LvalueRef::bind(file.as_pointer()),
                         )
                     });
-                    std___cpp2rust_tree_std_pair_int__unsigned_long___std_pair_int__unsigned_long___std___cpp2rust_key_of_set_std_pair_int__unsigned_long____std_less_std_pair_int__unsigned_long____std_allocator_std_pair_int__unsigned_long____true_::insert_38 ( LvalueRef::bind(field_ptr!(field_ptr!(this , gone) , __base) ) , __v.as_pointer() , RvalueRef ::bind ( __tmp_2.as_pointer() ) , )
+                    std___cpp2rust_tree_std_pair_int__unsigned_long___std_pair_int__unsigned_long___std___cpp2rust_key_of_set_std_pair_int__unsigned_long____std_less_std_pair_int__unsigned_long____std_allocator_std_pair_int__unsigned_long____true_::insert_38 ( LvalueRef::bind(__object) , __v.as_pointer() , RvalueRef ::bind ( __tmp_2.as_pointer() ) , )
                 };
             }
         };
@@ -1054,6 +1055,7 @@ impl Edit {
                     Value<bool>,
                 )> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
                 {
+                    let __object = field_ptr!(field_ptr!(this, gone), __base);
                     temporary!(__tmp_1, {
                         make_pair_15(
                             __tmp_1.as_pointer(),
@@ -1061,7 +1063,7 @@ impl Edit {
                             LvalueRef::bind(m.as_pointer()),
                         )
                     });
-                    std___cpp2rust_tree_std_pair_int__unsigned_long___std_pair_int__unsigned_long___std___cpp2rust_key_of_set_std_pair_int__unsigned_long____std_less_std_pair_int__unsigned_long____std_allocator_std_pair_int__unsigned_long____true_::insert_38 ( LvalueRef::bind(field_ptr!(field_ptr!(this , gone) , __base) ) , __v.as_pointer() , RvalueRef ::bind ( __tmp_1.as_pointer() ) , )
+                    std___cpp2rust_tree_std_pair_int__unsigned_long___std_pair_int__unsigned_long___std___cpp2rust_key_of_set_std_pair_int__unsigned_long____std_less_std_pair_int__unsigned_long____std_allocator_std_pair_int__unsigned_long____true_::insert_38 ( LvalueRef::bind(__object) , __v.as_pointer() , RvalueRef ::bind ( __tmp_1.as_pointer() ) , )
                 };
             }
         };

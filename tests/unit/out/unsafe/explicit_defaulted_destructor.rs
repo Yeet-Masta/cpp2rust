@@ -73,8 +73,7 @@ impl Default for W {
     }
 }
 #[repr(C)]
-#[derive(TypeTraits, CppRecord, Destructible)]
-#[virtual_delete]
+#[derive(TypeTraits, CppRecord)]
 pub struct P {
     pub __vptr: VPtr<P_VTable>,
     pub a: N,
@@ -92,9 +91,6 @@ impl P {
         __cast: |__this, __type| unsafe {
             let __p = __this;
             if __type == ::std::any::TypeId::of::<()>() {
-                return __p.cast();
-            }
-            if __type == ::std::any::TypeId::of::<P>() {
                 return __p.cast();
             }
             ::core::ptr::null_mut()
@@ -140,9 +136,18 @@ impl P {
         (&raw mut (*this).a).write(<N>::default());
     }
 }
+impl Destructible for P {
+    unsafe fn destroy(this: LvalueRef<Self>) {
+        let this = this.as_ptr() as *mut P;
+        (&raw mut (*this).__vptr).write(VPtr::new(&P::__VTABLE_0));
+        Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).a));
+    }
+    unsafe fn delete_object(this: *mut Self) {
+        Self::delete_virtual(this)
+    }
+}
 #[repr(C)]
-#[derive(TypeTraits, CppRecord, Destructible)]
-#[virtual_delete]
+#[derive(TypeTraits, CppRecord)]
 pub struct Q {
     pub __base: P,
     pub b: N,
@@ -157,9 +162,6 @@ impl Q {
             }
             if __type == ::std::any::TypeId::of::<Q>() {
                 return __p.cast();
-            }
-            if __type == ::std::any::TypeId::of::<P>() {
-                return (base_ptr!(__p, __base) as *mut P).cast();
             }
             ::core::ptr::null_mut()
         },
@@ -210,6 +212,17 @@ impl Q {
         (&raw mut (*this).b).write(<N>::default());
     }
 }
+impl Destructible for Q {
+    unsafe fn destroy(this: LvalueRef<Self>) {
+        let this = this.as_ptr() as *mut Q;
+        (&raw mut (*this).__base.__vptr).write(VPtr::new(&Q::__VTABLE_0));
+        Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).b));
+        Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).__base));
+    }
+    unsafe fn delete_object(this: *mut Self) {
+        Self::delete_virtual(this)
+    }
+}
 #[repr(C)]
 #[derive(TypeTraits, CppRecord, Destructible)]
 #[virtual_delete]
@@ -230,9 +243,6 @@ impl R {
             }
             if __type == ::std::any::TypeId::of::<Q>() {
                 return (base_ptr!(__p, __base) as *mut Q).cast();
-            }
-            if __type == ::std::any::TypeId::of::<P>() {
-                return (base_ptr!(__p, __base.__base) as *mut P).cast();
             }
             ::core::ptr::null_mut()
         },
@@ -384,7 +394,7 @@ unsafe fn main_0() -> i32 {
         c"%d\n".as_ptr() as *const libc::c_char,
         P::f_virtual(LvalueRef::bind(&raw mut (*p))),
     );
-    P::destroy_virtual(LvalueRef::bind(p));
+    P::destroy_virtual(LvalueRef::bind(&raw mut (*p)));
     libc::printf(c"%d\n".as_ptr() as *const libc::c_char, c);
     c_free(m);
     object!(q, Q::constructor_1());

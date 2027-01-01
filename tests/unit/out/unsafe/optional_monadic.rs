@@ -1164,6 +1164,7 @@ return ;
     object!(q, std_optional_int_, |q| {
         temporary!(__tmp_14: FnPtr<fn(ParameterObject<std_unique_ptr_int__std_default_delete_int__ >,) -> i32 > = ZeroInitialization::zero_init());
         {
+            let __object = &raw mut p;
             temporary!(
                 __tmp_14 = FnPtr::<
                     fn(ParameterObject<std_unique_ptr_int__std_default_delete_int__>) -> i32,
@@ -1180,7 +1181,7 @@ return ;
                     }
                 )
             );
-            std_optional_std_unique_ptr_int__std_default_delete_int___::transform_42_class__lambda_at_optional_monadic_cpp_38_30_ ( RvalueRef::bind(&raw mut p ) , q , RvalueRef ::bind ( & mut __tmp_14 ) , )
+            std_optional_std_unique_ptr_int__std_default_delete_int___::transform_42_class__lambda_at_optional_monadic_cpp_38_30_ ( RvalueRef::bind(__object) , q , RvalueRef ::bind ( & mut __tmp_14 ) , )
         }
     });
     {
@@ -1198,6 +1199,7 @@ return ;
     object!(pin, std_optional_Pinned_, |pin| {
         temporary!(__tmp_16: FnPtr<fn(*mut Pinned ,i32 ,)> = ZeroInitialization::zero_init());
         {
+            let __object = &raw mut q;
             temporary!(
                 __tmp_16 =
                     FnPtr::<fn(*mut Pinned, i32)>::new(|__return: *mut Pinned, mut i: i32| {
@@ -1208,7 +1210,7 @@ return ;
                     })
             );
             std_optional_int_::transform_38_class__lambda_at_optional_monadic_cpp_40_26_(
-                LvalueRef::bind(&raw mut q),
+                LvalueRef::bind(__object),
                 pin,
                 RvalueRef::bind(&mut __tmp_16),
             )

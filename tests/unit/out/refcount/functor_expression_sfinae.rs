@@ -238,7 +238,8 @@ impl anon_2 {
         let a = a.as_pointer();
         let v = v.as_pointer();
         return {
-            (a.read()).call(LvalueRef::bind(
+            let __callee = a.read();
+            __callee.call(LvalueRef::bind(
                 ({
                     anon_0::operator_call_1_struct_pr_int__int_(
                         LvalueRef::bind(deref_1.with(|v| v.as_pointer())),
@@ -259,7 +260,8 @@ impl anon_2 {
         let a = a.as_pointer();
         let v = v.as_pointer();
         return {
-            (a.read()).call(LvalueRef::bind(
+            let __callee = a.read();
+            __callee.call(LvalueRef::bind(
                 ({
                     anon_0::operator_call_1_struct_pr_int__int__ref(
                         LvalueRef::bind(deref_1.with(|v| v.as_pointer())),
@@ -280,7 +282,8 @@ impl anon_2 {
         let a = a.as_pointer();
         let v = v.as_pointer();
         return {
-            (a.read()).call(LvalueRef::bind(
+            let __callee = a.read();
+            __callee.call(LvalueRef::bind(
                 ({
                     anon_0::operator_call_2_struct_pr_int__int_(
                         LvalueRef::bind(deref_1.with(|v| v.as_pointer())),
@@ -308,7 +311,8 @@ impl anon_2 {
         let v = v.const_cast();
         return LvalueRef::bind(
             ({
-                (a.read()).call(LvalueRef::bind(
+                let __callee = a.read();
+                __callee.call(LvalueRef::bind(
                     ({
                         anon_0::operator_call_1_const_struct_hm_int__int__item_ref(
                             LvalueRef::bind(deref_1.with(|v| v.as_pointer())),
@@ -337,7 +341,8 @@ impl anon_2 {
         let a = a.const_cast();
         let v = v.const_cast();
         return {
-            (a.read()).call(LvalueRef::bind(
+            let __callee = a.read();
+            __callee.call(LvalueRef::bind(
                 ({
                     anon_0::operator_call_1_const_struct_hm_int__int__item_ref(
                         LvalueRef::bind(deref_1.with(|v| v.as_pointer())),

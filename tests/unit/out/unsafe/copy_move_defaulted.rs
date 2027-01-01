@@ -167,12 +167,13 @@ impl MoveAssignable for std_unique_ptr_int__std_default_delete_int__ {
         let this = this.as_ptr() as *mut std_unique_ptr_int__std_default_delete_int__;
         let other = other.as_ptr() as *mut std_unique_ptr_int__std_default_delete_int__;
         {
+            let __object = &raw mut (*this).data_;
             let _p: *mut i32 = std_unique_ptr_int__std_default_delete_int__::release(
                 LvalueRef::bind(&raw mut (*other)),
             );
             let _arg1: *mut std___unique_ptr_data_int_ptr__std_default_delete_int___true_ =
                 &mut (*other).data_;
-            std___unique_ptr_data_int_ptr__std_default_delete_int___true_::__assign_8_int_ptr_struct_std_default_delete_int__1 ( LvalueRef::bind(&raw mut ( * this ) . data_ ) , _p , LvalueRef ::bind ( _arg1 ) , )
+            std___unique_ptr_data_int_ptr__std_default_delete_int___true_::__assign_8_int_ptr_struct_std_default_delete_int__1 ( LvalueRef::bind(__object) , _p , LvalueRef ::bind ( _arg1 ) , )
         };
         return LvalueRef::bind(&mut (*this));
     }
@@ -380,7 +381,7 @@ impl Holder {
     pub unsafe fn constructor_4(this: *mut Self, _a0: RvalueRef<Holder>) {
         let _a0 = _a0.as_ptr() as *mut Holder;
         (&raw mut (*this).inner).write((*_a0).inner);
-        (&raw mut (*this).e).write((*_a0).e.clone());
+        (&raw mut (*this).e).write(unsafe { (*&mut (*_a0).e).clone() });
         std_unique_ptr_int__std_default_delete_int__::constructor_6(
             &raw mut (*this).p,
             RvalueRef::bind(&mut (*_a0).p),

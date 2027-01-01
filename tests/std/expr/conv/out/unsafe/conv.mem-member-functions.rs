@@ -36,13 +36,6 @@ impl p1_null_distinct_from_member_function_HasVirtualAndNonVirtual {
                 if __type == ::std::any::TypeId::of::<()>() {
                     return __p.cast();
                 }
-                if __type
-                    == ::std::any::TypeId::of::<
-                        p1_null_distinct_from_member_function_HasVirtualAndNonVirtual,
-                    >()
-                {
-                    return __p.cast();
-                }
                 ::core::ptr::null_mut()
             },
             first_virtual: |__this| unsafe {

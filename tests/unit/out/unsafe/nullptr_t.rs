@@ -71,7 +71,7 @@ unsafe fn main_0() -> i32 {
     );
     libc::printf(
         c"%d %d %d\n".as_ptr() as *const libc::c_char,
-        ((p) == (std::ptr::null_mut())) as i32,
+        ((p) == (::std::ptr::null_mut::<i32>())) as i32,
         ((c).is_null()) as i32,
         ((std::ptr::null_mut::<::libc::c_void>()) == (std::ptr::null_mut::<::libc::c_void>()))
             as i32,

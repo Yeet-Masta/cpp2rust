@@ -39,10 +39,12 @@
 #include "compiler.h"
 #include "converter/allocation.h"
 #include "converter/converter.h"
+#include "converter/exceptions.h"
 #include "converter/foreign_records.h"
 #include "converter/lex.h"
 #include "converter/library_uses.h"
 #include "converter/mapper.h"
+#include "converter/program_visitor.h"
 #include "converter/rules/decls.h"
 #include "converter/rules/registry.h"
 #include "converter/symbols.h"
@@ -517,6 +519,7 @@ struct Hierarchies {
     std::set<std::string> relatives;
     // Whether traits can't represent it, or how it is used.
     bool needs_vtable = false;
+    bool is_base = false;
   };
   std::map<std::string, Class> classes;
   std::set<std::string> with_vtable;
@@ -542,7 +545,7 @@ bool IsInterface(const clang::CXXRecordDecl *decl) {
          llvm::all_of(decl->methods(), [](const clang::CXXMethodDecl *method) {
            if (clang::isa<clang::CXXConstructorDecl, clang::CXXDestructorDecl>(
                    method)) {
-             return HasEmptyBody(method);
+             return HasEmptyBody(method) && !method->isPureVirtual();
            }
            return method->isImplicit() ||
                   (method->isVirtual() && !IsOverloadedMethod(method));
@@ -576,11 +579,10 @@ bool OnlyHasVirtualDestructor(const clang::CXXRecordDecl *decl) {
          });
 }
 
-class HierarchyVisitor : public clang::RecursiveASTVisitor<HierarchyVisitor> {
+class HierarchyVisitor : public ProgramVisitor<HierarchyVisitor> {
 public:
   explicit HierarchyVisitor(clang::ASTContext &ctx) : ctx_(ctx) {}
 
-  bool shouldVisitTemplateInstantiations() const { return true; }
   bool shouldVisitImplicitCode() const { return true; }
 
   bool TraverseDecl(clang::Decl *decl) {
@@ -613,6 +615,7 @@ public:
       auto base_key = GetHierarchyKey(base);
       auto &base_entry = hierarchies.classes[base_key];
       base_entry.relatives.insert(key);
+      base_entry.is_base = true;
       hierarchies.classes[key].relatives.insert(base_key);
       base_entry.needs_vtable |= !IsInterface(base->getDefinition());
     }
@@ -825,6 +828,11 @@ bool UsesVTable(const clang::CXXRecordDecl *decl) {
     it->second = hierarchies.with_vtable.contains(GetHierarchyKey(decl));
   }
   return it->second;
+}
+
+bool IsPolymorphicBase(const clang::CXXRecordDecl *decl) {
+  auto entry = hierarchies.classes.find(GetHierarchyKey(decl));
+  return entry != hierarchies.classes.end() && entry->second.is_base;
 }
 
 const clang::CXXMethodDecl *
@@ -1661,17 +1669,31 @@ const char *GetCopyOrMoveName(const clang::CXXMethodDecl *method) {
   return nullptr;
 }
 
+// Whether a copy or move member has the parameter of the one that is declared
+// implicitly.
+static bool HasImplicitParameter(const clang::CXXMethodDecl *method) {
+  if (method->getNumParams() == 0) {
+    return true;
+  }
+  auto type = method->getParamDecl(0)->getType();
+  return type->isRValueReferenceType() ||
+         (type->isLValueReferenceType() &&
+          type->getPointeeType().isConstQualified() &&
+          !type->getPointeeType().isVolatileQualified());
+}
+
 bool CanUseCopyOrMoveName(const clang::CXXMethodDecl *decl,
                           const std::string &name) {
   const auto *record = decl->getParent();
-  bool is_unique_member =
-      std::count_if(record->method_begin(), record->method_end(),
-                    [&name](const clang::CXXMethodDecl *method) {
-                      const char *method_name = GetCopyOrMoveName(method);
-                      return !method->isDeleted() && method_name &&
-                             method_name == name;
-                    }) == 1;
-  return is_unique_member && !HasMethodNamed(record, name);
+  bool prefers_decl = HasImplicitParameter(decl);
+  // Of several, the one for constant objects has the name.
+  bool is_only_member =
+      llvm::count_if(record->methods(), [&](const clang::CXXMethodDecl *other) {
+        const char *other_name = GetCopyOrMoveName(other);
+        return !other->isDeleted() && other_name && other_name == name &&
+               (!prefers_decl || HasImplicitParameter(other));
+      }) == 1;
+  return is_only_member && !HasMethodNamed(record, name);
 }
 
 static bool IsTranslatedCopyAssignment(const clang::CXXMethodDecl *method);
@@ -1770,7 +1792,8 @@ const RecordTrait *GetRecordTrait(const clang::CXXMethodDecl *method) {
                ? &kDestructible
                : nullptr;
   }
-  if (clang::isa<clang::CXXConstructorDecl>(method)) {
+  if (clang::isa<clang::CXXConstructorDecl>(method) ||
+      method->isExplicitObjectMemberFunction()) {
     return nullptr;
   }
   const char *name = GetCopyOrMoveName(method);
@@ -2233,6 +2256,45 @@ bool UsesReturnSlot(clang::QualType type) {
   return traits && !llvm::is_contained(*traits, kTriviallyCopyable.name);
 }
 
+namespace {
+// Finds uses of the address of an object, other than to access its members.
+class AddressOfThisFinder
+    : public clang::RecursiveASTVisitor<AddressOfThisFinder> {
+public:
+  bool VisitMemberExpr(clang::MemberExpr *expr) {
+    member_bases_.insert(expr->getBase()->IgnoreParenImpCasts());
+    return true;
+  }
+
+  bool VisitCXXThisExpr(clang::CXXThisExpr *expr) {
+    found = !member_bases_.contains(expr);
+    return !found;
+  }
+
+  bool found = false;
+
+private:
+  llvm::DenseSet<const clang::Expr *> member_bases_;
+};
+} // namespace
+
+// Whether a constructor may keep the address of the object elsewhere.
+static bool ConstructorUsesAddress(const clang::CXXRecordDecl *record) {
+  for (auto *ctor : record->ctors()) {
+    auto *definition = clang::dyn_cast_or_null<clang::CXXConstructorDecl>(
+        ctor->getDefinition());
+    if (!definition || !definition->isUserProvided()) {
+      continue;
+    }
+    AddressOfThisFinder finder;
+    finder.TraverseDecl(const_cast<clang::CXXConstructorDecl *>(definition));
+    if (finder.found) {
+      return true;
+    }
+  }
+  return false;
+}
+
 bool MayHoldOwnAddress(clang::QualType type) {
   if (type->isArrayType()) {
     type = clang::QualType(type->getBaseElementTypeUnsafe(), 0);
@@ -2266,7 +2328,8 @@ bool MayHoldOwnAddress(clang::QualType type) {
                             decl->getAsFunction());
                     return ctor && ctor->isUserProvided();
                   });
-  if (has_ctor && llvm::any_of(record->fields(), has_address)) {
+  if (has_ctor && (llvm::any_of(record->fields(), has_address) ||
+                   ConstructorUsesAddress(record->getDefinition()))) {
     return true;
   }
   return llvm::any_of(record->bases(),
@@ -2339,6 +2402,29 @@ static bool IsStorageArrayConstruct(const clang::CXXConstructExpr *expr) {
          IsStorageConstructor(expr->getConstructor());
 }
 
+std::string GetLabelName(const clang::LabelDecl *label) {
+  auto name = label->getName().str();
+  if (!label->isGnuLocal()) {
+    return name;
+  }
+  const auto &src_mgr = label->getASTContext().getSourceManager();
+  return std::format(
+      "{}_{}", name,
+      src_mgr.getFileOffset(src_mgr.getExpansionLoc(label->getBeginLoc())));
+}
+
+bool IsNullConstant(const clang::Expr *expr) {
+  expr = expr->IgnoreParens();
+  if (auto *cast = clang::dyn_cast<clang::CastExpr>(expr)) {
+    if (cast->getCastKind() == clang::CK_NoOp && cast->isPRValue()) {
+      return IsNullConstant(cast->getSubExpr());
+    }
+    return cast->getCastKind() == clang::CK_NullToPointer ||
+           cast->getCastKind() == clang::CK_NullToMemberPointer;
+  }
+  return clang::isa<clang::CXXNullPtrLiteralExpr>(expr);
+}
+
 const clang::InitListExpr *GetSemanticForm(const clang::InitListExpr *list) {
   if (auto *semantic = list->getSemanticForm()) {
     return semantic;
@@ -2368,6 +2454,83 @@ public:
   bool found = false;
 };
 } // namespace
+
+// Whether an object of type has parts with destructors that the program
+// defines. The storage of others is released without their destructors.
+static bool HasUserDestructor(clang::QualType type) {
+  type = clang::QualType(type->getBaseElementTypeUnsafe(), 0);
+  if (!TypeNeedsDestruction(type)) {
+    return false;
+  }
+  auto *record = type->getAsCXXRecordDecl();
+  if (IsUserDefinedDecl(record)) {
+    return GetUserDefinedDestructor(record) ||
+           llvm::any_of(GetAllFields(record), [](const auto *field) {
+             return HasUserDestructor(field->getType());
+           });
+  }
+  auto *library =
+      clang::dyn_cast<clang::ClassTemplateSpecializationDecl>(record);
+  return library &&
+         llvm::any_of(library->getTemplateArgs().asArray(),
+                      [](const clang::TemplateArgument &arg) {
+                        return arg.getKind() == clang::TemplateArgument::Type &&
+                               HasUserDestructor(arg.getAsType());
+                      });
+}
+
+static bool MayThrowInit(const clang::ASTContext &ctx,
+                         const clang::Expr *init) {
+  if (!init || !init->HasSideEffects(ctx)) {
+    return false;
+  }
+  auto *construct =
+      clang::dyn_cast<clang::CXXConstructExpr>(init->IgnoreImplicit());
+  if (!construct || !ConstructsDefaultValue(construct->getConstructor())) {
+    return true;
+  }
+  auto *ctor = clang::dyn_cast_or_null<clang::CXXConstructorDecl>(
+      construct->getConstructor()->getDefinition());
+  return ctor && llvm::any_of(ctor->inits(), [&](const auto *member) {
+           return MayThrowInit(ctx, member->getInit());
+         });
+}
+
+namespace {
+// Whether an exception that an initializer throws must destroy an object that
+// one before it initialized.
+class UnwindFinder {
+public:
+  explicit UnwindFinder(const clang::ASTContext &ctx) : ctx_(ctx) {}
+
+  void Add(clang::QualType type, const clang::Expr *init) {
+    unwinds_ |= destroys_ && MayThrowInit(ctx_, init);
+    destroys_ |= HasUserDestructor(type);
+  }
+
+  bool Unwinds() const { return unwinds_ && CatchesExceptions(); }
+
+private:
+  const clang::ASTContext &ctx_;
+  bool destroys_ = false;
+  bool unwinds_ = false;
+};
+} // namespace
+
+static bool UnwindsElements(const clang::InitListExpr *list) {
+  auto *record = list->getType()->getBaseElementTypeUnsafe()->getAsRecordDecl();
+  if (!CatchesExceptions() || !record || list->getNumInits() == 0) {
+    return false;
+  }
+  UnwindFinder finder(record->getASTContext());
+  for (auto *init : list->inits()) {
+    finder.Add(init->getType(), init);
+  }
+  if (list->hasArrayFiller()) {
+    finder.Add(list->getInit(0)->getType(), list->getArrayFiller());
+  }
+  return finder.Unwinds();
+}
 
 bool IsDefaultInitWithThis(const clang::Expr *expr) {
   auto *init = clang::dyn_cast<clang::CXXDefaultInitExpr>(expr);
@@ -2442,7 +2605,8 @@ public:
                         [&](const clang::Expr *init) {
                           return Visit(init) || IsDefaultInitWithThis(init);
                         }) ||
-           (list->hasArrayFiller() && Visit(list->getArrayFiller()));
+           (list->hasArrayFiller() && Visit(list->getArrayFiller())) ||
+           UnwindsElements(list);
   }
 
   bool VisitArrayInitLoopExpr(const clang::ArrayInitLoopExpr *expr) {
@@ -3212,7 +3376,7 @@ std::string GetNamedDeclAsString(const clang::NamedDecl *decl) {
     }
 
     if (pdecl->isExplicitObjectParameter()) {
-      name = "self";
+      name = "self_";
     } else {
       name = std::format("_a{}", pdecl->getFunctionScopeIndex());
     }
@@ -3419,13 +3583,12 @@ void ForEachLambdaCallOperator(
   }
 }
 
-clang::CXXMethodDecl *
-AsLambdaCallOperator(const clang::CXXConversionDecl *conversion) {
-  auto decl = conversion->getParent();
+clang::CXXMethodDecl *AsLambdaCallOperator(const clang::CXXMethodDecl *method) {
+  auto decl = method->getParent();
   if (!decl->isGenericLambda()) {
     return decl->getLambdaCallOperator();
   }
-  auto args = conversion->getTemplateSpecializationArgs()->asArray();
+  auto args = method->getTemplateSpecializationArgs()->asArray();
   clang::CXXMethodDecl *found = nullptr;
   ForEachLambdaCallOperator(decl, [&](clang::CXXMethodDecl *op) {
     auto op_args = op->getTemplateSpecializationArgs()->asArray();
@@ -3438,7 +3601,8 @@ AsLambdaCallOperator(const clang::CXXConversionDecl *conversion) {
     }
   });
   if (!found) {
-    llvm::report_fatal_error("no call operator matches the lambda conversion");
+    llvm::report_fatal_error(
+        "no call operator matches the function of the lambda");
   }
   return found;
 }
@@ -3613,8 +3777,7 @@ bool HasMethodNamed(const clang::CXXRecordDecl *record, llvm::StringRef name) {
 
 clang::CXXDestructorDecl *
 GetUserDefinedDestructor(const clang::CXXRecordDecl *decl) {
-  if (!decl->hasDefinition() || !IsUserDefinedDecl(decl) ||
-      !decl->hasUserDeclaredDestructor()) {
+  if (!decl->hasDefinition() || !IsUserDefinedDecl(decl)) {
     return nullptr;
   }
   // The destructor may be defined in another translation unit, and so may be
@@ -3832,7 +3995,7 @@ clang::Expr *BuildInheritedConstruct(clang::Sema &sema,
 
 namespace {
 // The functions that a function uses, directly or not.
-class UsedFunctions : public clang::RecursiveASTVisitor<UsedFunctions> {
+class UsedFunctions : public ProgramVisitor<UsedFunctions> {
 public:
   explicit UsedFunctions(clang::FunctionDecl *function) {
     Add(function);
@@ -3871,8 +4034,6 @@ public:
 
   // Those whose templates are defined, which weren't instantiated.
   llvm::ArrayRef<clang::FunctionDecl *> GetMissing() const { return missing_; }
-
-  bool shouldVisitTemplateInstantiations() const { return true; }
 
   bool shouldVisitImplicitCode() const { return true; }
 
@@ -4183,7 +4344,10 @@ bool TakesReferenceReceiver(const clang::CXXMethodDecl *method) {
 }
 
 bool IsMethodOnPtr(const clang::CXXMethodDecl *method) {
-  if (method->isDeleted() || method->isStatic() || IsTraitMethod(method) ||
+  // Destructors are methods of a trait of their own.
+  if (method->isDeleted() || method->isStatic() ||
+      (IsTraitMethod(method) &&
+       !clang::isa<clang::CXXDestructorDecl>(method)) ||
       clang::isa<clang::CXXConstructorDecl>(method)) {
     return false;
   }
@@ -4213,7 +4377,11 @@ bool IsMethodOnPtr(const clang::CXXMethodDecl *method) {
 clang::ConditionalOperator *
 MakeConditionalAddrOf(clang::ASTContext &ctx,
                       clang::ConditionalOperator *expr) {
-  auto addr_of = [&](clang::Expr *branch) {
+  auto addr_of = [&](clang::Expr *branch) -> clang::Expr * {
+    if (branch->getType()->isVoidType()) {
+      // A branch that throws.
+      return branch;
+    }
     return clang::UnaryOperator::Create(
         ctx, branch, clang::UO_AddrOf, ctx.getPointerType(branch->getType()),
         clang::VK_PRValue, clang::OK_Ordinary, branch->getExprLoc(), false,
@@ -4498,19 +4666,70 @@ bool ReferencesVar(const clang::Stmt *stmt, const clang::VarDecl *var) {
   });
 }
 
-void ForEachGlobal(const clang::Stmt *stmt,
-                   llvm::function_ref<void(const clang::VarDecl *)> f) {
+void GlobalDependencies::Dependencies::Add(const clang::Stmt *stmt) {
   if (!stmt || clang::isa<clang::UnaryExprOrTypeTraitExpr>(stmt)) {
     return;
   }
   if (auto *ref = clang::dyn_cast<clang::DeclRefExpr>(stmt)) {
-    if (auto *var = clang::dyn_cast<clang::VarDecl>(ref->getDecl());
-        var && IsGlobalVar(var)) {
-      f(var);
+    AddDecl(ref->getDecl());
+  } else if (auto *member = clang::dyn_cast<clang::MemberExpr>(stmt)) {
+    AddDecl(member->getMemberDecl());
+  } else if (auto *ctor = clang::dyn_cast<clang::CXXConstructExpr>(stmt)) {
+    AddDecl(ctor->getConstructor());
+  } else if (auto *arg = clang::dyn_cast<clang::CXXDefaultArgExpr>(stmt)) {
+    Add(arg->getExpr());
+  } else if (auto *init = clang::dyn_cast<clang::CXXDefaultInitExpr>(stmt)) {
+    Add(init->getExpr());
+  }
+  for (const auto *child : stmt->children()) {
+    Add(child);
+  }
+}
+
+void GlobalDependencies::Dependencies::AddDecl(const clang::ValueDecl *decl) {
+  if (auto *var = clang::dyn_cast<clang::VarDecl>(decl);
+      var && IsGlobalVar(var)) {
+    globals.push_back(var);
+  } else if (auto *function = clang::dyn_cast<clang::FunctionDecl>(decl)) {
+    functions.push_back(function);
+  }
+}
+
+const GlobalDependencies::Dependencies &
+GlobalDependencies::GetDependencies(const clang::FunctionDecl *function) {
+  auto [it, inserted] = functions_.try_emplace(function);
+  if (inserted) {
+    it->second.Add(function->getBody());
+    if (auto *ctor = clang::dyn_cast<clang::CXXConstructorDecl>(function)) {
+      for (auto *init : ctor->inits()) {
+        it->second.Add(init->getInit());
+      }
     }
   }
-  for (auto *child : stmt->children()) {
-    ForEachGlobal(child, f);
+  return it->second;
+}
+
+void GlobalDependencies::ForEach(
+    const clang::Stmt *stmt, bool in_functions,
+    llvm::function_ref<void(const clang::VarDecl *)> f) {
+  Dependencies own;
+  own.Add(stmt);
+  llvm::for_each(own.globals, f);
+  if (!in_functions) {
+    return;
+  }
+  llvm::DenseSet<const clang::FunctionDecl *> seen;
+  auto pending = std::move(own.functions);
+  while (!pending.empty()) {
+    const clang::FunctionDecl *function = pending.back()->getDefinition();
+    pending.pop_back();
+    if (!function || !IsUserDefinedDecl(function) ||
+        IsInLibraryHeader(function) || !seen.insert(function).second) {
+      continue;
+    }
+    const auto &dependencies = GetDependencies(function);
+    llvm::for_each(dependencies.globals, f);
+    llvm::append_range(pending, dependencies.functions);
   }
 }
 
@@ -4842,10 +5061,15 @@ bool HasValueDefaultConstructor(const clang::RecordDecl *decl) {
       return false;
     }
   }
-  return llvm::all_of(GetAllFields(cxx), [&](const clang::FieldDecl *field) {
-    return IsValueDefaultFieldInit(field,
-                                   GetFieldInitializer(definition, field));
-  });
+  UnwindFinder finder(cxx->getASTContext());
+  for (auto *field : GetAllFields(cxx)) {
+    auto *init = GetFieldInitializer(definition, field);
+    if (!IsValueDefaultFieldInit(field, init)) {
+      return false;
+    }
+    finder.Add(field->getType(), init);
+  }
+  return !finder.Unwinds();
 }
 
 bool DefaultInitHasSideEffects(const clang::ASTContext &ctx,
@@ -4945,10 +5169,38 @@ bool EvaluateTypeTrait(clang::Sema &sema, clang::TypeTrait kind,
   return clang::cast<clang::TypeTraitExpr>(result.get())->getBoolValue();
 }
 
+// The object that is called, as the lambda that it is derived from if that has
+// an explicit object parameter, which takes the whole object.
+static clang::Expr *GetCalledLambda(clang::CXXOperatorCallExpr *expr) {
+  auto *object = expr->getArg(0);
+  auto *method =
+      clang::dyn_cast_or_null<clang::CXXMethodDecl>(expr->getDirectCallee());
+  auto *record = object->getType()->getAsCXXRecordDecl();
+  if (!method || !method->isExplicitObjectMemberFunction() || !record ||
+      !method->getParent()->isLambda()) {
+    return object;
+  }
+  auto &ctx = method->getASTContext();
+  clang::CXXBasePaths paths;
+  if (!record->isDerivedFrom(method->getParent(), paths)) {
+    return object;
+  }
+  clang::CXXCastPath path;
+  for (const auto &element : paths.front()) {
+    path.push_back(const_cast<clang::CXXBaseSpecifier *>(element.Base));
+  }
+  return clang::ImplicitCastExpr::Create(
+      ctx,
+      ctx.getQualifiedType(ctx.getCanonicalTagType(method->getParent()),
+                           object->getType().getQualifiers()),
+      clang::CK_UncheckedDerivedToBase, object, &path, object->getValueKind(),
+      clang::FPOptionsOverride());
+}
+
 clang::Expr *GetCallee(clang::CallExpr *expr) {
   if (auto op_call = clang::dyn_cast<clang::CXXOperatorCallExpr>(expr)) {
     if (op_call->getOperator() == clang::OO_Call) {
-      return op_call->getArg(0);
+      return GetCalledLambda(op_call);
     }
   }
   if (auto member_call = clang::dyn_cast<clang::CXXMemberCallExpr>(expr);
@@ -5088,11 +5340,8 @@ bool IsConstantEvaluatedQuery(const clang::CallExpr *expr) {
 namespace {
 // Finds whether a function, or one that it calls, tests if it is evaluated at
 // compile time.
-class ConstantQueryFinder
-    : public clang::RecursiveASTVisitor<ConstantQueryFinder> {
+class ConstantQueryFinder : public ProgramVisitor<ConstantQueryFinder> {
 public:
-  bool shouldVisitTemplateInstantiations() const { return true; }
-
   bool Find(const clang::FunctionDecl *function) {
     function = function->getDefinition();
     if (function && function->isConstexpr() &&
@@ -5327,6 +5576,12 @@ std::optional<clang::QualType> GetOperandImplicitConversionTarget(
     return op->getType();
   }
   return std::nullopt;
+}
+
+bool IsStdBitCast(const clang::CallExpr *expr) {
+  auto *callee = expr->getDirectCallee();
+  return callee && callee->getIdentifier() && callee->isInStdNamespace() &&
+         callee->getName() == "bit_cast" && expr->getNumArgs() == 1;
 }
 
 bool IsTransparentStdCall(clang::ASTContext &ctx, const clang::CallExpr *expr) {

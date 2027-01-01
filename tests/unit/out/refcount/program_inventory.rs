@@ -5209,9 +5209,6 @@ impl std___control_block {
             if __type == ::std::any::TypeId::of::<()>() {
                 return Some(Box::new(__p.to_any().clone()));
             }
-            if __type == ::std::any::TypeId::of::<std___control_block>() {
-                return Some(Box::new(__p.clone()));
-            }
             None
         },
         __delete: |_| pure_virtual_call(),
@@ -5342,11 +5339,6 @@ impl std___pointer_block_Item_ {
             if __type == ::std::any::TypeId::of::<std___pointer_block_Item_>() {
                 return Some(Box::new(__p.clone()));
             }
-            if __type == ::std::any::TypeId::of::<std___control_block>() {
-                return Some(Box::new(
-                    (__p).map_non_null(|__p| field_ptr!(__p, __base)).clone(),
-                ));
-            }
             None
         },
         __delete: |__this| {
@@ -5467,11 +5459,6 @@ impl std___pointer_block_Discounted_ {
                 if __type == ::std::any::TypeId::of::<std___pointer_block_Discounted_>() {
                     return Some(Box::new(__p.clone()));
                 }
-                if __type == ::std::any::TypeId::of::<std___control_block>() {
-                    return Some(Box::new(
-                        (__p).map_non_null(|__p| field_ptr!(__p, __base)).clone(),
-                    ));
-                }
                 None
             },
             __delete: |__this| {
@@ -5587,11 +5574,6 @@ impl std___pointer_block_Bundle_ {
             if __type == ::std::any::TypeId::of::<std___pointer_block_Bundle_>() {
                 return Some(Box::new(__p.clone()));
             }
-            if __type == ::std::any::TypeId::of::<std___control_block>() {
-                return Some(Box::new(
-                    (__p).map_non_null(|__p| field_ptr!(__p, __base)).clone(),
-                ));
-            }
             None
         },
         __delete: |__this| {
@@ -5693,9 +5675,9 @@ pub fn make_shared_79(
 ) {
     let args_1 = args_1.as_pointer();
     let mut p: Ptr<Item> = {
-        let __p = Ptr::alloc(<Item as ZeroInitialization>::zero_init());
+        temporary!(__tmp_23: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
-            temporary!(__tmp_23: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            let __p = Ptr::alloc(<Item as ZeroInitialization>::zero_init());
             Item::constructor_1(
                 __p.clone(),
                 ParameterObject::bind(temporary!(
@@ -5706,9 +5688,9 @@ pub fn make_shared_79(
                     }))
                 )),
                 { *args_1.upgrade().deref() },
-            )
-        };
-        __p
+            );
+            __p
+        }
     };
     std_shared_ptr_Item_::constructor_3_1(__return.clone(), (p).clone());
     return;
@@ -5722,9 +5704,9 @@ pub fn make_shared_80(
     let args_1 = args_1.as_pointer();
     let args_2 = args_2.as_pointer();
     let mut p: Ptr<Discounted> = {
-        let __p = Ptr::alloc(<Discounted as ZeroInitialization>::zero_init());
+        temporary!(__tmp_24: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
-            temporary!(__tmp_24: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            let __p = Ptr::alloc(<Discounted as ZeroInitialization>::zero_init());
             Discounted::constructor_1(
                 __p.clone(),
                 ParameterObject::bind(temporary!(
@@ -5736,9 +5718,9 @@ pub fn make_shared_80(
                 )),
                 { *args_1.upgrade().deref() },
                 args_2.read(),
-            )
-        };
-        __p
+            );
+            __p
+        }
     };
     std_shared_ptr_Discounted_::constructor_3_1(__return.clone(), (p).clone());
     return;
@@ -6072,8 +6054,7 @@ pub fn operator_shl_92(os: LvalueRef<Stream>, i: LvalueRef<Const<Item>>) -> Lval
 }
 #[derive(TypeTraits)]
 #[is_copy_constructible]
-#[derive(CppRecord, Destructible, Memberwise, MoveAssignable)]
-#[virtual_delete]
+#[derive(CppRecord, Memberwise, MoveAssignable)]
 #[memberwise(copy_assign)]
 #[byte_size(56)]
 pub struct Item {
@@ -6105,9 +6086,6 @@ impl Item {
             let __p = __this;
             if __type == ::std::any::TypeId::of::<()>() {
                 return Some(Box::new(__p.to_any().clone()));
-            }
-            if __type == ::std::any::TypeId::of::<Item>() {
-                return Some(Box::new(__p.clone()));
             }
             None
         },
@@ -6217,6 +6195,16 @@ impl Item {
         return field!(this, id_).read();
     }
 }
+impl Destructible for Item {
+    fn destroy(this: LvalueRef<Self>) {
+        let this = this.as_pointer();
+        field!(this, __vptr).write(VPtr::new(&Item::__VTABLE_0));
+        Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, name_)));
+    }
+    fn delete_object(this: Ptr<Self>) {
+        Self::delete_virtual(this)
+    }
+}
 thread_local!(
     static next__91: Value<i32> = Rc::new(RefCell::new(100));
 );
@@ -6243,11 +6231,6 @@ impl Discounted {
             }
             if __type == ::std::any::TypeId::of::<Discounted>() {
                 return Some(Box::new(__p.clone()));
-            }
-            if __type == ::std::any::TypeId::of::<Item>() {
-                return Some(Box::new(
-                    (__p).map_non_null(|__p| field_ptr!(__p, __base)).clone(),
-                ));
             }
             None
         },
@@ -6440,11 +6423,6 @@ impl Bundle {
             }
             if __type == ::std::any::TypeId::of::<Bundle>() {
                 return Some(Box::new(__p.clone()));
-            }
-            if __type == ::std::any::TypeId::of::<Item>() {
-                return Some(Box::new(
-                    (__p).map_non_null(|__p| field_ptr!(__p, __base)).clone(),
-                ));
             }
             None
         },
@@ -7992,24 +7970,25 @@ pub fn copy_114(
         )
     } {
         'for_body: {
-            std_ostream_iterator_int__char__std_char_traits_char__::operator_assign_3(
-                LvalueRef::bind(
-                    ({
-                        std_ostream_iterator_int__char__std_char_traits_char__::operator_deref(
-                            LvalueRef::bind(out.as_pointer()),
-                        )
-                    })
-                    .as_pointer(),
-                ),
-                LvalueRef::bind(
-                    ({
-                        std___cpp2rust_deque_iterator_int__false_::operator_deref(LvalueRef::bind(
-                            first.as_pointer(),
-                        ))
-                    })
-                    .as_pointer(),
-                ),
-            );
+            {
+                let _value: Ptr<i32> = ({
+                    std___cpp2rust_deque_iterator_int__false_::operator_deref(LvalueRef::bind(
+                        first.as_pointer(),
+                    ))
+                })
+                .as_pointer();
+                std_ostream_iterator_int__char__std_char_traits_char__::operator_assign_3(
+                    LvalueRef::bind(
+                        ({
+                            std_ostream_iterator_int__char__std_char_traits_char__::operator_deref(
+                                LvalueRef::bind(out.as_pointer()),
+                            )
+                        })
+                        .as_pointer(),
+                    ),
+                    LvalueRef::bind(_value),
+                )
+            };
             std_ostream_iterator_int__char__std_char_traits_char__::operator_inc_5(
                 LvalueRef::bind(out.as_pointer()),
             );
@@ -8205,7 +8184,15 @@ pub fn set_symmetric_difference_111(
             .const_cast()
             .read())))
         {
-            std_back_insert_iterator_std_vector_int__std_allocator_int___ :: operator_assign_2 ( LvalueRef::bind((  { std_back_insert_iterator_std_vector_int__std_allocator_int___ :: operator_deref ( LvalueRef::bind(out .as_pointer() ) , ) }   ).as_pointer() ) , LvalueRef ::bind ( (  { std___cpp2rust_tree_iterator_int__true_ :: operator_deref ( LvalueRef::bind(first1 .as_pointer() ) , ) }   ).const_cast() ) , ) ;
+            {
+                let _value: Ptr<i32> = ({
+                    std___cpp2rust_tree_iterator_int__true_::operator_deref(LvalueRef::bind(
+                        first1.as_pointer(),
+                    ))
+                })
+                .const_cast();
+                std_back_insert_iterator_std_vector_int__std_allocator_int___ :: operator_assign_2 ( LvalueRef::bind((  { std_back_insert_iterator_std_vector_int__std_allocator_int___ :: operator_deref ( LvalueRef::bind(out .as_pointer() ) , ) }   ).as_pointer() ) , LvalueRef ::bind ( _value ) , )
+            };
             std_back_insert_iterator_std_vector_int__std_allocator_int___::operator_inc_5(
                 LvalueRef::bind(out.as_pointer()),
             );
@@ -8232,7 +8219,15 @@ pub fn set_symmetric_difference_111(
             .const_cast()
             .read()))
         {
-            std_back_insert_iterator_std_vector_int__std_allocator_int___ :: operator_assign_2 ( LvalueRef::bind((  { std_back_insert_iterator_std_vector_int__std_allocator_int___ :: operator_deref ( LvalueRef::bind(out .as_pointer() ) , ) }   ).as_pointer() ) , LvalueRef ::bind ( (  { std___cpp2rust_tree_iterator_int__true_ :: operator_deref ( LvalueRef::bind(first2 .as_pointer() ) , ) }   ).const_cast() ) , ) ;
+            {
+                let _value: Ptr<i32> = ({
+                    std___cpp2rust_tree_iterator_int__true_::operator_deref(LvalueRef::bind(
+                        first2.as_pointer(),
+                    ))
+                })
+                .const_cast();
+                std_back_insert_iterator_std_vector_int__std_allocator_int___ :: operator_assign_2 ( LvalueRef::bind((  { std_back_insert_iterator_std_vector_int__std_allocator_int___ :: operator_deref ( LvalueRef::bind(out .as_pointer() ) , ) }   ).as_pointer() ) , LvalueRef ::bind ( _value ) , )
+            };
             std_back_insert_iterator_std_vector_int__std_allocator_int___::operator_inc_5(
                 LvalueRef::bind(out.as_pointer()),
             );

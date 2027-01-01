@@ -38,9 +38,6 @@ impl std_exception {
             if __type == ::std::any::TypeId::of::<()>() {
                 return Some(Box::new(__p.to_any().clone()));
             }
-            if __type == ::std::any::TypeId::of::<std_exception>() {
-                return Some(Box::new(__p.clone()));
-            }
             None
         },
         __delete: |__this| {
@@ -408,8 +405,7 @@ pub fn make_tuple_9(
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
-#[derive(CppRecord, Destructible, Memberwise)]
-#[virtual_delete]
+#[derive(CppRecord, Memberwise)]
 #[memberwise(copy_assign, move_assign)]
 #[byte_size(40)]
 pub struct std_logic_error {
@@ -431,11 +427,6 @@ impl std_logic_error {
             }
             if __type == ::std::any::TypeId::of::<std_logic_error>() {
                 return Some(Box::new(__p.clone()));
-            }
-            if __type == ::std::any::TypeId::of::<std_exception>() {
-                return Some(Box::new(
-                    (__p).map_non_null(|__p| field_ptr!(__p, __base)).clone(),
-                ));
             }
             None
         },
@@ -566,6 +557,17 @@ impl std_logic_error {
         });
     }
 }
+impl Destructible for std_logic_error {
+    fn destroy(this: LvalueRef<Self>) {
+        let this = this.as_pointer();
+        field!(field!(this, __base), __vptr).write(VPtr::new(&std_logic_error::__VTABLE_0));
+        Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, __what)));
+        Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, __base)));
+    }
+    fn delete_object(this: Ptr<Self>) {
+        Self::delete_virtual(this)
+    }
+}
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
@@ -594,13 +596,6 @@ impl std_out_of_range {
             if __type == ::std::any::TypeId::of::<std_logic_error>() {
                 return Some(Box::new(
                     (__p).map_non_null(|__p| field_ptr!(__p, __base)).clone(),
-                ));
-            }
-            if __type == ::std::any::TypeId::of::<std_exception>() {
-                return Some(Box::new(
-                    (__p)
-                        .map_non_null(|__p| field_ptr!(field_ptr!(__p, __base), __base))
-                        .clone(),
                 ));
             }
             None
@@ -1259,8 +1254,15 @@ pub fn operator_add_18(
 ) {
     let a = a.const_cast();
     let b = b.const_cast();
-    object!(r, BigInt::constructor_1(0_u64));
-    CxxVector::clear((field_ptr!(r.as_pointer(), d_)).bind_lvalue());
+    let r: Ptr<BigInt> = __return.clone();
+    BigInt::constructor_1(__return.clone(), 0_u64);
+    let _returned_r = ::libcc2rs::ReturnGuard::new({
+        let __object = __return.clone();
+        move || {
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__object.offset(0)));
+        }
+    });
+    CxxVector::clear((field_ptr!(r, d_)).bind_lvalue());
     let mut c: u64 = 0_u64;
     {
         let mut i: usize = 0_usize;
@@ -1286,7 +1288,7 @@ pub fn operator_add_18(
                     };
                 }
                 CxxVector::push_back(
-                    (field_ptr!(r.as_pointer(), d_)).bind_lvalue(),
+                    (field_ptr!(r, d_)).bind_lvalue(),
                     ((c).wrapping_rem(1000000000_u64)) as u32,
                 );
                 c = { (c).wrapping_div(1000000000_u64) };
@@ -1294,7 +1296,7 @@ pub fn operator_add_18(
             i.prefix_inc();
         }
     }
-    BigInt::constructor_4(__return.clone(), RvalueRef::bind(r.as_pointer()));
+    _returned_r.release();
     return;
 }
 #[derive(TypeTraits)]

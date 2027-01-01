@@ -375,15 +375,15 @@ impl anon_2 {
         let ds_2 = ds_2.as_ptr() as *mut i32;
         let ds_3 = ds_3.as_ptr() as *mut i32;
         return {
-            let _arg0: i32 = *ds_2;
-            let _arg1: i32 = *ds_3;
-            (anon_0::operator_call_2_int__int__int_(
+            let __callee = anon_0::operator_call_2_int__int__int_(
                 LvalueRef::bind(
                     &raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut deref_1)),
                 ),
                 a,
-            ))
-            .unwrap()(_arg0, _arg1)
+            );
+            let _arg0: i32 = *ds_2;
+            let _arg1: i32 = *ds_3;
+            __callee.unwrap()(_arg0, _arg1)
         };
     }
     pub unsafe fn operator_call_4_int__pr_int__int__ptr__void__const_struct_pr_int__int_(

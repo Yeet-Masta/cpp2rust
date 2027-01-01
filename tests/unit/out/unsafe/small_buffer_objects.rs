@@ -30,9 +30,6 @@ impl Shape {
             if __type == ::std::any::TypeId::of::<()>() {
                 return __p.cast();
             }
-            if __type == ::std::any::TypeId::of::<Shape>() {
-                return __p.cast();
-            }
             ::core::ptr::null_mut()
         },
         __delete: |_| pure_virtual_call(),
@@ -110,9 +107,6 @@ impl Sq {
             }
             if __type == ::std::any::TypeId::of::<Sq>() {
                 return __p.cast();
-            }
-            if __type == ::std::any::TypeId::of::<Shape>() {
-                return (base_ptr!(__p, __base) as *mut Shape).cast();
             }
             ::core::ptr::null_mut()
         },
@@ -217,9 +211,6 @@ impl Named {
             }
             if __type == ::std::any::TypeId::of::<Named>() {
                 return __p.cast();
-            }
-            if __type == ::std::any::TypeId::of::<Shape>() {
-                return (base_ptr!(__p, __base) as *mut Shape).cast();
             }
             ::core::ptr::null_mut()
         },
@@ -351,11 +342,11 @@ impl Holder {
         a: *const [libc::c_char; 4],
     ) {
         (&raw mut (*this).b_).write([0_u8; 64]);
-        (&raw mut (*this).p_).write(base_ptr!(
-            {
-                let __p: *mut Named = ((*this).b_.as_mut_ptr() as *mut ::libc::c_void).cast();
+        (&raw mut (*this).p_).write({
+            temporary!(__tmp_0: Vec<libc::c_char> = ZeroInitialization::zero_init());
+            base_ptr!(
                 {
-                    temporary!(__tmp_0: Vec<libc::c_char> = ZeroInitialization::zero_init());
+                    let __p: *mut Named = ((*this).b_.as_mut_ptr() as *mut ::libc::c_void).cast();
                     Named::constructor_1(
                         __p,
                         ParameterObject::bind(temporary!(
@@ -368,12 +359,12 @@ impl Holder {
                                 .to_vec()
                             }
                         )),
-                    )
-                };
-                __p
-            },
-            __base
-        ) as *mut Shape);
+                    );
+                    __p
+                },
+                __base
+            ) as *mut Shape
+        });
     }
 }
 #[repr(C, align(16))]

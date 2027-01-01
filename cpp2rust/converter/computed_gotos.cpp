@@ -4,20 +4,19 @@
 #include "converter/computed_gotos.h"
 
 #include <clang/AST/Expr.h>
-#include <clang/AST/RecursiveASTVisitor.h>
 #include <llvm/ADT/MapVector.h>
+
+#include "converter/program_visitor.h"
 
 namespace cpp2rust {
 namespace {
 // Replaces the addresses in the function, whose labels get the numbers from 1.
-class AddressReplacer : public clang::RecursiveASTVisitor<AddressReplacer> {
+class AddressReplacer : public ProgramVisitor<AddressReplacer> {
 public:
   explicit AddressReplacer(clang::ASTContext &ctx) : ctx_(ctx) {}
 
   // The operands of the statements that Replace makes have been replaced.
   bool shouldTraversePostOrder() const { return true; }
-
-  bool shouldVisitTemplateInstantiations() const { return true; }
 
   // The functions in this one have their own labels.
   bool TraverseLambdaExpr(clang::LambdaExpr *) { return true; }
@@ -114,11 +113,9 @@ private:
   std::vector<clang::Stmt **> jumps_;
 };
 
-class FunctionVisitor : public clang::RecursiveASTVisitor<FunctionVisitor> {
+class FunctionVisitor : public ProgramVisitor<FunctionVisitor> {
 public:
   explicit FunctionVisitor(clang::ASTContext &ctx) : ctx_(ctx) {}
-
-  bool shouldVisitTemplateInstantiations() const { return true; }
 
   bool VisitFunctionDecl(clang::FunctionDecl *function) {
     if (function->doesThisDeclarationHaveABody()) {

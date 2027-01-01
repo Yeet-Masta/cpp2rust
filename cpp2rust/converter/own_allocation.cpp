@@ -46,9 +46,17 @@ Converter::ConvertAllocationCall(clang::FunctionDecl *function,
   bool is_destroying = function->isDestroyingOperatorDelete();
   bool has_size = args.size.empty();
   bool has_alignment = args.alignment.empty();
+  // Programs may declare the parameters with the type that size_t has.
+  auto add_size = [&](clang::QualType type, const std::string &value) {
+    auto size = GetUnboxedTypeAsString(type);
+    add(type,
+        size == "usize" ? value : std::format("(({}) as {})", value, size));
+  };
   for (auto *param : function->parameters()) {
     auto type = param->getType();
-    if (exprs.empty()) {
+    if (exprs.empty() && !is_destroying && type->isIntegerType()) {
+      add_size(type, args.first);
+    } else if (exprs.empty()) {
       add(type, is_destroying ? args.object : args.first);
     } else if (is_destroying && type->isRecordType()) {
       auto *tag = type->getAsCXXRecordDecl();
@@ -57,7 +65,7 @@ Converter::ConvertAllocationCall(clang::FunctionDecl *function,
       });
       exprs.push_back(MakeDefaultConstructExpr(ctx_, tag, *ctor));
     } else if (!has_size && type->isIntegerType() && !type->isEnumeralType()) {
-      add(type, args.size);
+      add_size(type, args.size);
       has_size = true;
     } else if (!has_alignment && type->isEnumeralType()) {
       add(type, args.alignment);
@@ -150,7 +158,7 @@ bool Converter::ConvertOwnNew(clang::CXXNewExpr *expr) {
                                        expr->placement_arguments().end());
   StrCat(std::format("let __m = {};",
                      IsPlacementNew(expr)
-                         ? ConvertRValue(placement[0])
+                         ? ConvertFreshRValue(placement[0])
                          : ConvertAllocationCall(ResolveAllocationFunction(
                                                      expr->getOperatorNew()),
                                                  args, placement)));
@@ -195,7 +203,7 @@ bool Converter::ConvertOwnNew(clang::CXXNewExpr *expr) {
     StrCat(std::format("let __p = {};", CastMemory(memory, type)));
     if (init) {
       ScopedValue borrows(gives_back_borrows_, CopiesBorrowedObject(init));
-      ConvertFullExpression([&] {
+      ConvertInFullExpression([&] {
         BuildOrWriteIntoStorage(type, init, GetReturnSlotReceiver("__p"));
       });
       StrCat(token::kSemiColon);

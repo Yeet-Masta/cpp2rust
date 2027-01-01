@@ -2264,6 +2264,7 @@ fn main_0() -> i32 {
         temporary!(__tmp_16: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_15: Value<Owner > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
+            let __object = owners.as_pointer();
             temporary!(__tmp_15, {
                 {
                     temporary!(__tmp_16 = Rc::new(RefCell::new(3)));
@@ -2274,7 +2275,7 @@ fn main_0() -> i32 {
                 };
             });
             std_deque_Owner__std_allocator_Owner__::emplace_back_47_struct_Owner(
-                LvalueRef::bind(owners.as_pointer()),
+                LvalueRef::bind(__object),
                 RvalueRef::bind(__tmp_15.as_pointer()),
             )
         }

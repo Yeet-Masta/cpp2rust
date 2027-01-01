@@ -127,11 +127,6 @@ impl p4_1_pure_virtual_member_pointer_HasPureVirtual {
                 if __type == ::std::any::TypeId::of::<()>() {
                     return __p.cast();
                 }
-                if __type
-                    == ::std::any::TypeId::of::<p4_1_pure_virtual_member_pointer_HasPureVirtual>()
-                {
-                    return __p.cast();
-                }
                 ::core::ptr::null_mut()
             },
             f: |__this| pure_virtual_call(),
@@ -199,13 +194,6 @@ impl p4_1_pure_virtual_member_pointer_OverridesPureVirtual {
                     )
                 {
                     return __p.cast();
-                }
-                if __type
-                    == ::std::any::TypeId::of::<p4_1_pure_virtual_member_pointer_HasPureVirtual>()
-                {
-                    return (base_ptr!(__p, __base)
-                        as *mut p4_1_pure_virtual_member_pointer_HasPureVirtual)
-                        .cast();
                 }
                 ::core::ptr::null_mut()
             },
@@ -313,11 +301,6 @@ impl p4_1_pure_virtual_qualified_call_HasPureVirtual {
                 if __type == ::std::any::TypeId::of::<()>() {
                     return __p.cast();
                 }
-                if __type
-                    == ::std::any::TypeId::of::<p4_1_pure_virtual_qualified_call_HasPureVirtual>()
-                {
-                    return __p.cast();
-                }
                 ::core::ptr::null_mut()
             },
             f: |__this| pure_virtual_call(),
@@ -391,13 +374,6 @@ impl p4_1_pure_virtual_qualified_call_OverridesPureVirtual {
                     )
                 {
                     return __p.cast();
-                }
-                if __type
-                    == ::std::any::TypeId::of::<p4_1_pure_virtual_qualified_call_HasPureVirtual>()
-                {
-                    return (base_ptr!(__p, __base)
-                        as *mut p4_1_pure_virtual_qualified_call_HasPureVirtual)
-                        .cast();
                 }
                 ::core::ptr::null_mut()
             },

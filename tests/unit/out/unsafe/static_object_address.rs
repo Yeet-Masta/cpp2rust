@@ -32,9 +32,6 @@ impl Base {
             if __type == ::std::any::TypeId::of::<()>() {
                 return __p.cast();
             }
-            if __type == ::std::any::TypeId::of::<Base>() {
-                return __p.cast();
-            }
             ::core::ptr::null_mut()
         },
         __delete: |__this| unsafe {
@@ -108,9 +105,6 @@ impl Derived {
             }
             if __type == ::std::any::TypeId::of::<Derived>() {
                 return __p.cast();
-            }
-            if __type == ::std::any::TypeId::of::<Base>() {
-                return (virtual_base_ptr!(__p, __vbase_ptr) as *mut Base).cast();
             }
             ::core::ptr::null_mut()
         },

@@ -213,13 +213,6 @@ impl p2_pointer_to_virtual_member_function_bytes_round_trip_DeclaresVirtual {
                 if __type == ::std::any::TypeId::of::<()>() {
                     return __p.cast();
                 }
-                if __type
-                    == ::std::any::TypeId::of::<
-                        p2_pointer_to_virtual_member_function_bytes_round_trip_DeclaresVirtual,
-                    >()
-                {
-                    return __p.cast();
-                }
                 ::core::ptr::null_mut()
             },
             run: |__this| unsafe {
@@ -309,13 +302,6 @@ impl p2_pointer_to_virtual_member_function_bytes_round_trip_OverridesVirtual {
                     >()
                 {
                     return __p.cast();
-                }
-                if __type
-                    == ::std::any::TypeId::of::<
-                        p2_pointer_to_virtual_member_function_bytes_round_trip_DeclaresVirtual,
-                    >()
-                {
-                    return (base_ptr!(__p, __base) as *mut p2_pointer_to_virtual_member_function_bytes_round_trip_DeclaresVirtual ).cast();
                 }
                 ::core::ptr::null_mut()
             },

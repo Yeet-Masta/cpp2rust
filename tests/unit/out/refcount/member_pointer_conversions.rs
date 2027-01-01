@@ -325,11 +325,6 @@ impl std___cpp2rust_callable_base_int__Base_ref__int_ {
                 if __type == ::std::any::TypeId::of::<()>() {
                     return Some(Box::new(__p.to_any().clone()));
                 }
-                if __type
-                    == ::std::any::TypeId::of::<std___cpp2rust_callable_base_int__Base_ref__int_>()
-                {
-                    return Some(Box::new(__p.clone()));
-                }
                 None
             },
             __delete: |_| pure_virtual_call(),
@@ -433,13 +428,6 @@ impl std___cpp2rust_callable_int__Base_ptr__int___int__Base_ref__int_ {
                     >()
                 {
                     return Some(Box::new(__p.clone()));
-                }
-                if __type
-                    == ::std::any::TypeId::of::<std___cpp2rust_callable_base_int__Base_ref__int_>()
-                {
-                    return Some(Box::new(
-                        (__p).map_non_null(|__p| field_ptr!(__p, __base)).clone(),
-                    ));
                 }
                 None
             },
@@ -990,9 +978,6 @@ impl Base {
             if __type == ::std::any::TypeId::of::<()>() {
                 return Some(Box::new(__p.to_any().clone()));
             }
-            if __type == ::std::any::TypeId::of::<Base>() {
-                return Some(Box::new(__p.clone()));
-            }
             None
         },
         __delete: |__this| {
@@ -1085,11 +1070,6 @@ impl Derived {
             if __type == ::std::any::TypeId::of::<Other>() {
                 return Some(Box::new(
                     (__p).map_non_null(|__p| field_ptr!(__p, __base)).clone(),
-                ));
-            }
-            if __type == ::std::any::TypeId::of::<Base>() {
-                return Some(Box::new(
-                    (__p).map_non_null(|__p| field_ptr!(__p, __base_1)).clone(),
                 ));
             }
             None
@@ -1342,9 +1322,10 @@ fn main_0() -> i32 {
     {
         temporary!(__tmp_0: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         printf!(b"%d\n", {
+            let __object = f.as_pointer();
             temporary!(__tmp_0 = Rc::new(RefCell::new(21)));
             std___cpp2rust_mem_fn_int__Base_ptr__int__const_::operator_call_2_struct_Base_ref_int(
-                LvalueRef::bind(f.as_pointer()),
+                LvalueRef::bind(__object),
                 LvalueRef::bind((all).element(2_usize)),
                 RvalueRef::bind(__tmp_0.as_pointer()),
             )

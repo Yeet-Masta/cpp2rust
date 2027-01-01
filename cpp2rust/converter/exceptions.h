@@ -22,6 +22,9 @@ void CollectCatches(clang::ASTContext &ctx);
 // Whether any code of the translation units so far does.
 bool CatchesExceptions();
 
+// Whether any of it calls std::set_unexpected.
+bool ReplacesUnexpected();
+
 // The name of a type, without qualifiers, that identifies it in the program.
 std::string GetExceptionTypeName(clang::ASTContext &ctx, clang::QualType type);
 } // namespace cpp2rust

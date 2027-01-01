@@ -32,9 +32,6 @@ impl std_exception {
             if __type == ::std::any::TypeId::of::<()>() {
                 return Some(Box::new(__p.to_any().clone()));
             }
-            if __type == ::std::any::TypeId::of::<std_exception>() {
-                return Some(Box::new(__p.clone()));
-            }
             None
         },
         __delete: |__this| {
@@ -196,11 +193,6 @@ impl std_bad_typeid {
             if __type == ::std::any::TypeId::of::<std_bad_typeid>() {
                 return Some(Box::new(__p.clone()));
             }
-            if __type == ::std::any::TypeId::of::<std_exception>() {
-                return Some(Box::new(
-                    (__p).map_non_null(|__p| field_ptr!(__p, __base)).clone(),
-                ));
-            }
             None
         },
         __delete: |__this| {
@@ -316,9 +308,6 @@ impl std___any_value {
             if __type == ::std::any::TypeId::of::<()>() {
                 return Some(Box::new(__p.to_any().clone()));
             }
-            if __type == ::std::any::TypeId::of::<std___any_value>() {
-                return Some(Box::new(__p.clone()));
-            }
             None
         },
         __delete: |_| pure_virtual_call(),
@@ -432,11 +421,6 @@ impl std___any_holder_double_ {
                 }
                 if __type == ::std::any::TypeId::of::<std___any_holder_double_>() {
                     return Some(Box::new(__p.clone()));
-                }
-                if __type == ::std::any::TypeId::of::<std___any_value>() {
-                    return Some(Box::new(
-                        (__p).map_non_null(|__p| field_ptr!(__p, __base)).clone(),
-                    ));
                 }
                 None
             },
@@ -2795,9 +2779,6 @@ impl B {
             if __type == ::std::any::TypeId::of::<()>() {
                 return Some(Box::new(__p.to_any().clone()));
             }
-            if __type == ::std::any::TypeId::of::<B>() {
-                return Some(Box::new(__p.clone()));
-            }
             None
         },
         __delete: |__this| {
@@ -2885,11 +2866,6 @@ impl D {
             }
             if __type == ::std::any::TypeId::of::<D>() {
                 return Some(Box::new(__p.clone()));
-            }
-            if __type == ::std::any::TypeId::of::<B>() {
-                return Some(Box::new(
-                    (__p).map_non_null(|__p| field_ptr!(__p, __base)).clone(),
-                ));
             }
             None
         },
@@ -2988,9 +2964,6 @@ impl Other {
             if __type == ::std::any::TypeId::of::<()>() {
                 return Some(Box::new(__p.to_any().clone()));
             }
-            if __type == ::std::any::TypeId::of::<Other>() {
-                return Some(Box::new(__p.clone()));
-            }
             None
         },
         f: |__this| Other::f(LvalueRef::bind(__this.as_pointer())),
@@ -3045,11 +3018,6 @@ impl M {
             if __type == ::std::any::TypeId::of::<M>() {
                 return Some(Box::new(__p.clone()));
             }
-            if __type == ::std::any::TypeId::of::<Other>() {
-                return Some(Box::new(
-                    (__p).map_non_null(|__p| field_ptr!(__p, __base)).clone(),
-                ));
-            }
             if __type == ::std::any::TypeId::of::<D>() {
                 return Some(Box::new(
                     (__p).map_non_null(|__p| field_ptr!(__p, __base_1)).clone(),
@@ -3086,13 +3054,6 @@ impl M {
             if __type == ::std::any::TypeId::of::<D>() {
                 return Some(Box::new(
                     (__p).map_non_null(|__p| field_ptr!(__p, __base_1)).clone(),
-                ));
-            }
-            if __type == ::std::any::TypeId::of::<B>() {
-                return Some(Box::new(
-                    (__p)
-                        .map_non_null(|__p| field_ptr!(field_ptr!(__p, __base_1), __base))
-                        .clone(),
                 ));
             }
             None
@@ -3415,29 +3376,29 @@ Rc::try_unwrap(__v).ok().unwrap().into_inner() }  )), Rc::new(RefCell::new( {let
 Rc::try_unwrap(__v).ok().unwrap().into_inner() }  )), Rc::new(RefCell::new( {let mut __bytes = (Ptr::<i8 >::from_string_literal(b"D" ) ).to_c_bytes(); __bytes.push(0); __bytes}  ))) , ] ) ))).decay()  , 2) )))) , 0_usize , LvalueRef::bind(temporary!(__tmp_10 = Rc::new(RefCell::new(<std_hash_std_type_index_ >::default() ))) ), LvalueRef::bind(temporary!(__tmp_11 = Rc::new(RefCell::new(<std_equal_to_std_type_index_ >::default() ))) ), LvalueRef::bind(temporary!(__tmp_12 = Rc::new(RefCell::new(CxxAllocator::zero_init() ))) ))  });
     {
         temporary!(__tmp_14: Value<std_type_index > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        match ((  { temporary!(__tmp_14, std_type_index::constructor_1(__tmp_14.as_pointer(), LvalueRef::bind((  { type_info_of_0 ( Ptr::<i8 >::from_string_literal(b"d" ) , ) }   ).const_cast() )) ); std_unordered_map_std_type_index__std_basic_string_char___std_hash_std_type_index___std_equal_to_std_type_index___std_allocator_std_pair_const_std_type_index__std_basic_string_char____ :: operator_index_3 ( LvalueRef::bind(names .as_pointer() ) , RvalueRef ::bind ( __tmp_14.as_pointer() ) , ) }   ).as_pointer() ,) { (__tmp_13,) => { {let __s = (Ptr::<i8 >::from_string_literal(b"double" ) ).to_c_bytes(); __tmp_13.with_mut(|__v: &mut Vec<i8>| __v.replace_chars(0, usize::MAX, &__s));} } }
+        match ((  { let __object = names .as_pointer() ; temporary!(__tmp_14, std_type_index::constructor_1(__tmp_14.as_pointer(), LvalueRef::bind((  { type_info_of_0 ( Ptr::<i8 >::from_string_literal(b"d" ) , ) }   ).const_cast() )) ); std_unordered_map_std_type_index__std_basic_string_char___std_hash_std_type_index___std_equal_to_std_type_index___std_allocator_std_pair_const_std_type_index__std_basic_string_char____ :: operator_index_3 ( LvalueRef::bind(__object) , RvalueRef ::bind ( __tmp_14.as_pointer() ) , ) }   ).as_pointer() ,) { (__tmp_13,) => { {let __s = (Ptr::<i8 >::from_string_literal(b"double" ) ).to_c_bytes(); __tmp_13.with_mut(|__v: &mut Vec<i8>| __v.replace_chars(0, usize::MAX, &__s));} } }
     };
     {
         temporary!(__tmp_15: Value<std_type_index > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_16: Value<std_type_index > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        printf!( b"%s %s %zu\n" ,  (  { temporary!(__tmp_15, std_type_index::constructor_1(__tmp_15.as_pointer(), LvalueRef::bind((  { type_info_of_0 ( { let __p: Ptr< B >  = (b ).clone(); if __p.is_null() { Ptr::<i8>::null() } else { let __p = __p.clone(); __p.with(|__s| __s.__vptr).get().__type.name() } } , ) }   ).const_cast() )) ); std_unordered_map_std_type_index__std_basic_string_char___std_hash_std_type_index___std_equal_to_std_type_index___std_allocator_std_pair_const_std_type_index__std_basic_string_char____ :: operator_index_3 ( LvalueRef::bind(names .as_pointer() ) , RvalueRef ::bind ( __tmp_15.as_pointer() ) , ) }   ).as_pointer() .decay()  ,  (  { temporary!(__tmp_16, std_type_index::constructor_1(__tmp_16.as_pointer(), LvalueRef::bind((  { type_info_of_0 ( Ptr::<i8 >::from_string_literal(b"d" ) , ) }   ).const_cast() )) ); std_unordered_map_std_type_index__std_basic_string_char___std_hash_std_type_index___std_equal_to_std_type_index___std_allocator_std_pair_const_std_type_index__std_basic_string_char____::at_4 ( LvalueRef::bind(names .as_pointer() ) , LvalueRef ::bind ( __tmp_16.as_pointer() ) , ) }   ).as_pointer() .decay()  ,   { std___cpp2rust_hash_table_std_type_index__std_pair_const_std_type_index__std_basic_string_char____std___cpp2rust_key_of_map_std_type_index__std_basic_string_char____std_hash_std_type_index___std_equal_to_std_type_index___std_allocator_std_pair_const_std_type_index__std_basic_string_char_____true_::size ( LvalueRef::bind(field_ptr!(names .as_pointer() , __base) ) , ) }   )
+        printf!( b"%s %s %zu\n" ,  (  { let __object = names .as_pointer() ; temporary!(__tmp_15, std_type_index::constructor_1(__tmp_15.as_pointer(), LvalueRef::bind((  { type_info_of_0 ( { let __p: Ptr< B >  = (b ).clone(); if __p.is_null() { Ptr::<i8>::null() } else { let __p = __p.clone(); __p.with(|__s| __s.__vptr).get().__type.name() } } , ) }   ).const_cast() )) ); std_unordered_map_std_type_index__std_basic_string_char___std_hash_std_type_index___std_equal_to_std_type_index___std_allocator_std_pair_const_std_type_index__std_basic_string_char____ :: operator_index_3 ( LvalueRef::bind(__object) , RvalueRef ::bind ( __tmp_15.as_pointer() ) , ) }   ).as_pointer() .decay()  ,  (  { let __object = names .as_pointer() ; temporary!(__tmp_16, std_type_index::constructor_1(__tmp_16.as_pointer(), LvalueRef::bind((  { type_info_of_0 ( Ptr::<i8 >::from_string_literal(b"d" ) , ) }   ).const_cast() )) ); std_unordered_map_std_type_index__std_basic_string_char___std_hash_std_type_index___std_equal_to_std_type_index___std_allocator_std_pair_const_std_type_index__std_basic_string_char____::at_4 ( LvalueRef::bind(__object) , LvalueRef ::bind ( __tmp_16.as_pointer() ) , ) }   ).as_pointer() .decay()  ,   { std___cpp2rust_hash_table_std_type_index__std_pair_const_std_type_index__std_basic_string_char____std___cpp2rust_key_of_map_std_type_index__std_basic_string_char____std_hash_std_type_index___std_equal_to_std_type_index___std_allocator_std_pair_const_std_type_index__std_basic_string_char_____true_::size ( LvalueRef::bind(field_ptr!(names .as_pointer() , __base) ) , ) }   )
     };
     object!(order, std_map_std_type_index__int__std_less_std_type_index___std_allocator_std_pair_const_std_type_index__int___::constructor_1());
     {
         temporary!(__tmp_17: Value<std_type_index > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        (  { temporary!(__tmp_17, std_type_index::constructor_1(__tmp_17.as_pointer(), LvalueRef::bind((  { type_info_of_0 ( Ptr::<i8 >::from_string_literal(b"i" ) , ) }   ).const_cast() )) ); std_map_std_type_index__int__std_less_std_type_index___std_allocator_std_pair_const_std_type_index__int___ :: operator_index_4 ( LvalueRef::bind(order .as_pointer() ) , RvalueRef ::bind ( __tmp_17.as_pointer() ) , ) }   ).as_pointer() .write( 1 )
+        (  { let __object = order .as_pointer() ; temporary!(__tmp_17, std_type_index::constructor_1(__tmp_17.as_pointer(), LvalueRef::bind((  { type_info_of_0 ( Ptr::<i8 >::from_string_literal(b"i" ) , ) }   ).const_cast() )) ); std_map_std_type_index__int__std_less_std_type_index___std_allocator_std_pair_const_std_type_index__int___ :: operator_index_4 ( LvalueRef::bind(__object) , RvalueRef ::bind ( __tmp_17.as_pointer() ) , ) }   ).as_pointer() .write( 1 )
     };
     {
         temporary!(__tmp_18: Value<std_type_index > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        (  { temporary!(__tmp_18, std_type_index::constructor_1(__tmp_18.as_pointer(), LvalueRef::bind((  { type_info_of_0 ( Ptr::<i8 >::from_string_literal(b"i" ) , ) }   ).const_cast() )) ); std_map_std_type_index__int__std_less_std_type_index___std_allocator_std_pair_const_std_type_index__int___ :: operator_index_4 ( LvalueRef::bind(order .as_pointer() ) , RvalueRef ::bind ( __tmp_18.as_pointer() ) , ) }   ).as_pointer() .with_mut(|__v| __v. postfix_inc ())
+        (  { let __object = order .as_pointer() ; temporary!(__tmp_18, std_type_index::constructor_1(__tmp_18.as_pointer(), LvalueRef::bind((  { type_info_of_0 ( Ptr::<i8 >::from_string_literal(b"i" ) , ) }   ).const_cast() )) ); std_map_std_type_index__int__std_less_std_type_index___std_allocator_std_pair_const_std_type_index__int___ :: operator_index_4 ( LvalueRef::bind(__object) , RvalueRef ::bind ( __tmp_18.as_pointer() ) , ) }   ).as_pointer() .with_mut(|__v| __v. postfix_inc ())
     };
     {
         temporary!(__tmp_19: Value<std_type_index > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        (  { temporary!(__tmp_19, std_type_index::constructor_1(__tmp_19.as_pointer(), LvalueRef::bind((  { type_info_of_0 ( Ptr::<i8 >::from_string_literal(b"c" ) , ) }   ).const_cast() )) ); std_map_std_type_index__int__std_less_std_type_index___std_allocator_std_pair_const_std_type_index__int___ :: operator_index_4 ( LvalueRef::bind(order .as_pointer() ) , RvalueRef ::bind ( __tmp_19.as_pointer() ) , ) }   ).as_pointer() .write( 5 )
+        (  { let __object = order .as_pointer() ; temporary!(__tmp_19, std_type_index::constructor_1(__tmp_19.as_pointer(), LvalueRef::bind((  { type_info_of_0 ( Ptr::<i8 >::from_string_literal(b"c" ) , ) }   ).const_cast() )) ); std_map_std_type_index__int__std_less_std_type_index___std_allocator_std_pair_const_std_type_index__int___ :: operator_index_4 ( LvalueRef::bind(__object) , RvalueRef ::bind ( __tmp_19.as_pointer() ) , ) }   ).as_pointer() .write( 5 )
     };
     {
         temporary!(__tmp_20: Value<std_type_index > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        printf!( b"%zu %d\n" ,   { std___cpp2rust_tree_std_type_index__std_pair_const_std_type_index__int___std___cpp2rust_key_of_map_std_type_index__int___std_less_std_type_index___std_allocator_std_pair_const_std_type_index__int____true_::size ( LvalueRef::bind(field_ptr!(order .as_pointer() , __base) ) , ) }   ,  (  { temporary!(__tmp_20, std_type_index::constructor_1(__tmp_20.as_pointer(), LvalueRef::bind((  { type_info_of_0 ( Ptr::<i8 >::from_string_literal(b"i" ) , ) }   ).const_cast() )) ); std_map_std_type_index__int__std_less_std_type_index___std_allocator_std_pair_const_std_type_index__int___ :: operator_index_4 ( LvalueRef::bind(order .as_pointer() ) , RvalueRef ::bind ( __tmp_20.as_pointer() ) , ) }   ).as_pointer().read()  )
+        printf!( b"%zu %d\n" ,   { std___cpp2rust_tree_std_type_index__std_pair_const_std_type_index__int___std___cpp2rust_key_of_map_std_type_index__int___std_less_std_type_index___std_allocator_std_pair_const_std_type_index__int____true_::size ( LvalueRef::bind(field_ptr!(order .as_pointer() , __base) ) , ) }   ,  (  { let __object = order .as_pointer() ; temporary!(__tmp_20, std_type_index::constructor_1(__tmp_20.as_pointer(), LvalueRef::bind((  { type_info_of_0 ( Ptr::<i8 >::from_string_literal(b"i" ) , ) }   ).const_cast() )) ); std_map_std_type_index__int__std_less_std_type_index___std_allocator_std_pair_const_std_type_index__int___ :: operator_index_4 ( LvalueRef::bind(__object) , RvalueRef ::bind ( __tmp_20.as_pointer() ) , ) }   ).as_pointer().read()  )
     };
     object!(a, std_any, |a| {
         temporary!(__tmp_21: Value<f64 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -3546,8 +3507,7 @@ Rc::try_unwrap(__v).ok().unwrap().into_inner() }  )), Rc::new(RefCell::new( {let
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
-#[derive(CppRecord, Destructible, Memberwise)]
-#[virtual_delete]
+#[derive(CppRecord, Memberwise)]
 #[memberwise(copy_assign, move_assign)]
 #[byte_size(40)]
 pub struct std_logic_error {
@@ -3569,11 +3529,6 @@ impl std_logic_error {
             }
             if __type == ::std::any::TypeId::of::<std_logic_error>() {
                 return Some(Box::new(__p.clone()));
-            }
-            if __type == ::std::any::TypeId::of::<std_exception>() {
-                return Some(Box::new(
-                    (__p).map_non_null(|__p| field_ptr!(__p, __base)).clone(),
-                ));
             }
             None
         },
@@ -3704,6 +3659,17 @@ impl std_logic_error {
         });
     }
 }
+impl Destructible for std_logic_error {
+    fn destroy(this: LvalueRef<Self>) {
+        let this = this.as_pointer();
+        field!(field!(this, __base), __vptr).write(VPtr::new(&std_logic_error::__VTABLE_0));
+        Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, __what)));
+        Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, __base)));
+    }
+    fn delete_object(this: Ptr<Self>) {
+        Self::delete_virtual(this)
+    }
+}
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
@@ -3732,13 +3698,6 @@ impl std_out_of_range {
             if __type == ::std::any::TypeId::of::<std_logic_error>() {
                 return Some(Box::new(
                     (__p).map_non_null(|__p| field_ptr!(__p, __base)).clone(),
-                ));
-            }
-            if __type == ::std::any::TypeId::of::<std_exception>() {
-                return Some(Box::new(
-                    (__p)
-                        .map_non_null(|__p| field_ptr!(field_ptr!(__p, __base), __base))
-                        .clone(),
                 ));
             }
             None

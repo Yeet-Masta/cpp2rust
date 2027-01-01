@@ -63,7 +63,7 @@ fn main_0() -> i32 {
         { call_4(FnPtr::<fn(i32) -> i32>::null(), 3,) },
         { call_4(FnPtr::<fn(i32) -> i32>::new(present_2), 3,) }
     );
-    f = if !(FnPtr::<fn(i32) -> i32>::null()).is_null() {
+    f = if false {
         FnPtr::<fn(i32) -> i32>::null()
     } else {
         FnPtr::<fn(i32) -> i32>::new(present_2)

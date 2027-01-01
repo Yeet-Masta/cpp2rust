@@ -27,9 +27,6 @@ impl V {
             if __type == ::std::any::TypeId::of::<()>() {
                 return __p.cast();
             }
-            if __type == ::std::any::TypeId::of::<V>() {
-                return __p.cast();
-            }
             ::core::ptr::null_mut()
         },
         visit_1: |__this, __a0| pure_virtual_call(),
@@ -124,9 +121,6 @@ impl P {
             if __type == ::std::any::TypeId::of::<P>() {
                 return __p.cast();
             }
-            if __type == ::std::any::TypeId::of::<V>() {
-                return (base_ptr!(__p, __base) as *mut V).cast();
-            }
             ::core::ptr::null_mut()
         },
         visit_1: |__this, __a0| unsafe {
@@ -203,9 +197,6 @@ impl Q {
             }
             if __type == ::std::any::TypeId::of::<Q>() {
                 return __p.cast();
-            }
-            if __type == ::std::any::TypeId::of::<V>() {
-                return (base_ptr!(__p, __base) as *mut V).cast();
             }
             ::core::ptr::null_mut()
         },

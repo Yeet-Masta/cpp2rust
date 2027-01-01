@@ -2960,6 +2960,7 @@ fn main_0() -> i32 {
         {
             let __v: Value<(Value<std___cpp2rust_tree_iterator_std_pair_const_int__std_vector_int__Arena_int_____false_>, Value<bool>) > = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
             {
+                let __object = map.as_pointer();
                 temporary!(__tmp_51 = Rc::new(RefCell::new(4)));
                 temporary!(
                     __tmp_52,
@@ -2976,7 +2977,7 @@ fn main_0() -> i32 {
                         )
                     )
                 );
-                std_map_int__std_vector_int__Arena_int____std_less_int___std_scoped_allocator_adaptor_Arena_std_pair_const_int__std_vector_int__Arena_int______::emplace_7_int_class_std_vector_int__struct_Arena_int____0 ( LvalueRef::bind(map .as_pointer() ) , __v.as_pointer() , RvalueRef ::bind ( __tmp_51.as_pointer() ) , RvalueRef ::bind ( __tmp_52.as_pointer() ) , )
+                std_map_int__std_vector_int__Arena_int____std_less_int___std_scoped_allocator_adaptor_Arena_std_pair_const_int__std_vector_int__Arena_int______::emplace_7_int_class_std_vector_int__struct_Arena_int____0 ( LvalueRef::bind(__object) , __v.as_pointer() , RvalueRef ::bind ( __tmp_51.as_pointer() ) , RvalueRef ::bind ( __tmp_52.as_pointer() ) , )
             };
         }
     };

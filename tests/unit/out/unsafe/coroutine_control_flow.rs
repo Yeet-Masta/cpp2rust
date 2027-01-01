@@ -31,9 +31,6 @@ impl std_exception {
             if __type == ::std::any::TypeId::of::<()>() {
                 return __p.cast();
             }
-            if __type == ::std::any::TypeId::of::<std_exception>() {
-                return __p.cast();
-            }
             ::core::ptr::null_mut()
         },
         __delete: |__this| unsafe {
@@ -894,9 +891,10 @@ impl std_deque_std_coroutine_handle_void___std_allocator_std_coroutine_handle_vo
             }
         });
         {
+            let __object = this;
             let _first: std___cpp2rust_deque_iterator_std_coroutine_handle_void___true_  = std_deque_std_coroutine_handle_void___std_allocator_std_coroutine_handle_void___::begin_20 ( LvalueRef::bind(&raw const ( * other ) ) , ) ;
             let _last: std___cpp2rust_deque_iterator_std_coroutine_handle_void___true_  = std_deque_std_coroutine_handle_void___std_allocator_std_coroutine_handle_void___::end_23 ( LvalueRef::bind(&raw const ( * other ) ) , ) ;
-            std_deque_std_coroutine_handle_void___std_allocator_std_coroutine_handle_void___::__append_70_class_std___cpp2rust_deque_iterator_struct_std_coroutine_handle_void___true_ ( LvalueRef::bind(this ) , _first , _last , )
+            std_deque_std_coroutine_handle_void___std_allocator_std_coroutine_handle_void___::__append_70_class_std___cpp2rust_deque_iterator_struct_std_coroutine_handle_void___true_ ( LvalueRef::bind(__object) , _first , _last , )
         };
     }
     pub unsafe fn constructor_9(
@@ -983,8 +981,9 @@ impl std_deque_std_coroutine_handle_void___std_allocator_std_coroutine_handle_vo
         let this =  this.as_ptr() as *mut std_deque_std_coroutine_handle_void___std_allocator_std_coroutine_handle_void___  ;
         let value = value.as_ptr() as *const std_coroutine_handle_void_;
         {
+            let __object = this;
             let _value: *mut std_coroutine_handle_void_  = std_deque_std_coroutine_handle_void___std_allocator_std_coroutine_handle_void___::__new_63_const_struct_std_coroutine_handle_void__ref ( LvalueRef::bind(this ) , LvalueRef ::bind ( value ) , ) ;
-            std_deque_std_coroutine_handle_void___std_allocator_std_coroutine_handle_void___::__link_back ( LvalueRef::bind(this ) , _value , )
+            std_deque_std_coroutine_handle_void___std_allocator_std_coroutine_handle_void___::__link_back ( LvalueRef::bind(__object) , _value , )
         };
     }
     pub unsafe fn push_back_46(
@@ -994,8 +993,9 @@ impl std_deque_std_coroutine_handle_void___std_allocator_std_coroutine_handle_vo
         let this =  this.as_ptr() as *mut std_deque_std_coroutine_handle_void___std_allocator_std_coroutine_handle_void___  ;
         let value = value.as_ptr() as *mut std_coroutine_handle_void_;
         {
+            let __object = this;
             let _value: *mut std_coroutine_handle_void_  = std_deque_std_coroutine_handle_void___std_allocator_std_coroutine_handle_void___::__new_63_struct_std_coroutine_handle_void_ ( LvalueRef::bind(this ) , RvalueRef ::bind ( value ) , ) ;
-            std_deque_std_coroutine_handle_void___std_allocator_std_coroutine_handle_void___::__link_back ( LvalueRef::bind(this ) , _value , )
+            std_deque_std_coroutine_handle_void___std_allocator_std_coroutine_handle_void___::__link_back ( LvalueRef::bind(__object) , _value , )
         };
     }
     pub unsafe fn pop_back(this: LvalueRef<Self>) {
@@ -1290,9 +1290,10 @@ impl CopyAssignable
                 __cpp2rust_copy_allocator_17(LvalueRef::bind(_allocator), LvalueRef::bind(_other))
             });
             {
+                let __object = this;
                 let _first: std___cpp2rust_deque_iterator_std_coroutine_handle_void___true_  = std_deque_std_coroutine_handle_void___std_allocator_std_coroutine_handle_void___::begin_20 ( LvalueRef::bind(&raw const ( * other ) ) , ) ;
                 let _last: std___cpp2rust_deque_iterator_std_coroutine_handle_void___true_  = std_deque_std_coroutine_handle_void___std_allocator_std_coroutine_handle_void___::end_23 ( LvalueRef::bind(&raw const ( * other ) ) , ) ;
-                std_deque_std_coroutine_handle_void___std_allocator_std_coroutine_handle_void___::assign_15_class_std___cpp2rust_deque_iterator_struct_std_coroutine_handle_void___true__0 ( LvalueRef::bind(this ) , _first , _last , )
+                std_deque_std_coroutine_handle_void___std_allocator_std_coroutine_handle_void___::assign_15_class_std___cpp2rust_deque_iterator_struct_std_coroutine_handle_void___true__0 ( LvalueRef::bind(__object) , _first , _last , )
             };
         }
         return LvalueRef::bind(&mut (*this));
@@ -1341,8 +1342,7 @@ impl MoveAssignable
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
-#[derive(CppRecord, Destructible, Memberwise)]
-#[virtual_delete]
+#[derive(CppRecord, Memberwise)]
 #[memberwise(copy_assign, move_assign)]
 pub struct std_logic_error {
     pub __base: std_exception,
@@ -1358,9 +1358,6 @@ impl std_logic_error {
             }
             if __type == ::std::any::TypeId::of::<std_logic_error>() {
                 return __p.cast();
-            }
-            if __type == ::std::any::TypeId::of::<std_exception>() {
-                return (base_ptr!(__p, __base) as *mut std_exception).cast();
             }
             ::core::ptr::null_mut()
         },
@@ -1486,12 +1483,22 @@ impl std_logic_error {
         });
     }
 }
+impl Destructible for std_logic_error {
+    unsafe fn destroy(this: LvalueRef<Self>) {
+        let this = this.as_ptr() as *mut std_logic_error;
+        (&raw mut (*this).__base.__vptr).write(VPtr::new(&std_logic_error::__VTABLE_0));
+        Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).__what));
+        Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).__base));
+    }
+    unsafe fn delete_object(this: *mut Self) {
+        Self::delete_virtual(this)
+    }
+}
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
-#[derive(CppRecord, Destructible, Memberwise)]
-#[virtual_delete]
+#[derive(CppRecord, Memberwise)]
 #[memberwise(copy_assign, move_assign)]
 pub struct std_runtime_error {
     pub __base: std_exception,
@@ -1507,9 +1514,6 @@ impl std_runtime_error {
             }
             if __type == ::std::any::TypeId::of::<std_runtime_error>() {
                 return __p.cast();
-            }
-            if __type == ::std::any::TypeId::of::<std_exception>() {
-                return (base_ptr!(__p, __base) as *mut std_exception).cast();
             }
             ::core::ptr::null_mut()
         },
@@ -1633,6 +1637,17 @@ impl std_runtime_error {
                 Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).__what));
             }
         });
+    }
+}
+impl Destructible for std_runtime_error {
+    unsafe fn destroy(this: LvalueRef<Self>) {
+        let this = this.as_ptr() as *mut std_runtime_error;
+        (&raw mut (*this).__base.__vptr).write(VPtr::new(&std_runtime_error::__VTABLE_0));
+        Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).__what));
+        Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).__base));
+    }
+    unsafe fn delete_object(this: *mut Self) {
+        Self::delete_virtual(this)
     }
 }
 #[repr(C)]
@@ -2398,7 +2413,7 @@ let mut __end1 : RandomAccessIterator<Vec<libc::c_char>> = (  * v   ).end() ;
 'loop_: for _ in Iterator::new( (& mut __begin1 ).bind_lvalue() , (& mut __end1 ).bind_lvalue_const() ) { let w : *mut Vec<libc::c_char> = & mut ( * ((Indirection::indirection((& mut __begin1 ).bind_lvalue_const())).as_ptr() as *mut Vec<libc::c_char> ) ) ;
 ;
 ;
-{ temporary!(__tmp_22: Vec<libc::c_char> = ZeroInitialization::zero_init());temporary!(__tmp_21: std_suspend_always = ZeroInitialization::zero_init());{ let __awaiter_9: *mut std_suspend_always  = temporary!(__tmp_21 =   { temporary!(__tmp_22 = {let mut __tmp2 =  (  * w   ).clone() ; __tmp2.pop(); __tmp2.extend_from_slice(::std::slice::from_raw_parts(  c"." .as_ptr()  , (0..).position(|i| *(c"." .as_ptr() ).add(i) == 0).unwrap(), )); __tmp2.push(0); __tmp2} ); Generator_std_basic_string_char___promise_type::yield_value ( LvalueRef::bind(&raw mut ( * __promise ) ) , LvalueRef ::bind ( & mut __tmp_22 ) , ) }   ) ;if !(std_suspend_always::await_ready ( LvalueRef::bind(&raw const ( * __awaiter_9 ) ) , ) ){ let __await_suspend = {  move || unsafe { { temporary!(__tmp_23: std_coroutine_handle_Generator_std_basic_string_char__std_char_traits_char___std_allocator_char____promise_type_ = ZeroInitialization::zero_init());std_suspend_always::await_suspend ( LvalueRef::bind(&raw const ( * __awaiter_9 ) ) , std_coroutine_handle_Generator_std_basic_string_char__std_char_traits_char___std_allocator_char____promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(& ( * (temporary!(__tmp_23 = std_coroutine_handle_Generator_std_basic_string_char__std_char_traits_char___std_allocator_char____promise_type_::from_address ( __frame , ) ) ) ) ) , ) , ) } ; ::libcc2rs::coroutine::Resumption::Suspend } }; ::libcc2rs::coroutine::suspend(&__frame, __await_suspend).await; } std_suspend_always::await_resume ( LvalueRef::bind(&raw const ( * __awaiter_9 ) ) , ) } } ;
+{ temporary!(__tmp_22: Vec<libc::c_char> = ZeroInitialization::zero_init());temporary!(__tmp_21: std_suspend_always = ZeroInitialization::zero_init());{ let __awaiter_9: *mut std_suspend_always  = temporary!(__tmp_21 =   { let __object = &raw mut ( * __promise ) ; temporary!(__tmp_22 = {let mut __tmp2 =  (  * w   ).clone() ; __tmp2.pop(); __tmp2.extend_from_slice(::std::slice::from_raw_parts(  c"." .as_ptr()  , (0..).position(|i| *(c"." .as_ptr() ).add(i) == 0).unwrap(), )); __tmp2.push(0); __tmp2} ); Generator_std_basic_string_char___promise_type::yield_value ( LvalueRef::bind(__object) , LvalueRef ::bind ( & mut __tmp_22 ) , ) }   ) ;if !(std_suspend_always::await_ready ( LvalueRef::bind(&raw const ( * __awaiter_9 ) ) , ) ){ let __await_suspend = {  move || unsafe { { temporary!(__tmp_23: std_coroutine_handle_Generator_std_basic_string_char__std_char_traits_char___std_allocator_char____promise_type_ = ZeroInitialization::zero_init());std_suspend_always::await_suspend ( LvalueRef::bind(&raw const ( * __awaiter_9 ) ) , std_coroutine_handle_Generator_std_basic_string_char__std_char_traits_char___std_allocator_char____promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(& ( * (temporary!(__tmp_23 = std_coroutine_handle_Generator_std_basic_string_char__std_char_traits_char___std_allocator_char____promise_type_::from_address ( __frame , ) ) ) ) ) , ) , ) } ; ::libcc2rs::coroutine::Resumption::Suspend } }; ::libcc2rs::coroutine::suspend(&__frame, __await_suspend).await; } std_suspend_always::await_resume ( LvalueRef::bind(&raw const ( * __awaiter_9 ) ) , ) } } ;
 } } ::libcc2rs::throw_unsafe({ let __p: *mut std_runtime_error  = Box::leak(Box::new(<std_runtime_error >::zero_init())); std_runtime_error::constructor_2(__p, c"out of words" .as_ptr() ) ;
 __p } , "std::runtime_error", [("St13runtime_error", |__p| Box::new(__p)), ("St9exception", |__p| Box::new( base_ptr!(__p, __base) as *mut std_exception  )), ]) ;
 } Generator_std_basic_string_char___promise_type::return_void ( LvalueRef::bind(&raw mut ( * __promise ) ) , ) ;
@@ -2708,8 +2723,8 @@ break ;
 return ::libcc2rs::Flow::Return ( () ) ;
 ;
 }, } ) ;
-::libcc2rs::throw_unsafe({ let __p: *mut std_runtime_error  = Box::leak(Box::new(<std_runtime_error >::zero_init())); { temporary!(__tmp_49: Vec<libc::c_char> = ZeroInitialization::zero_init());temporary!(__tmp_48: Vec<libc::c_char> = ZeroInitialization::zero_init());std_runtime_error::constructor_1(__p, LvalueRef::bind(temporary!(__tmp_48 = {let mut __s = ::std::slice::from_raw_parts( c"end " .as_ptr()  , libc::strlen( c"end " .as_ptr()  )).to_vec(); __s.extend_from_slice( &(*temporary!(__tmp_49 = (id ).format_into(&mut std::fmt::NumBuffer::new()).bytes().map(|__b| __b as libc::c_char).chain([0]).collect::<Vec<_>>() ) )  ); __s} ) )) } ;
-__p } , "std::runtime_error", [("St13runtime_error", |__p| Box::new(__p)), ("St9exception", |__p| Box::new( base_ptr!(__p, __base) as *mut std_exception  )), ]) ;
+{ temporary!(__tmp_49: Vec<libc::c_char> = ZeroInitialization::zero_init());temporary!(__tmp_48: Vec<libc::c_char> = ZeroInitialization::zero_init());::libcc2rs::throw_unsafe({ let __p: *mut std_runtime_error  = Box::leak(Box::new(<std_runtime_error >::zero_init())); std_runtime_error::constructor_1(__p, LvalueRef::bind(temporary!(__tmp_48 = {let mut __s = ::std::slice::from_raw_parts( c"end " .as_ptr()  , libc::strlen( c"end " .as_ptr()  )).to_vec(); __s.extend_from_slice( &(*temporary!(__tmp_49 = (id ).format_into(&mut std::fmt::NumBuffer::new()).bytes().map(|__b| __b as libc::c_char).chain([0]).collect::<Vec<_>>() ) )  ); __s} ) )) ;
+__p } , "std::runtime_error", [("St13runtime_error", |__p| Box::new(__p)), ("St9exception", |__p| Box::new( base_ptr!(__p, __base) as *mut std_exception  )), ]) } ;
 } } ) ;
 } Detached_promise_type::return_void ( LvalueRef::bind(&raw mut ( * __promise ) ) , ) ;
 return ::libcc2rs::Flow::Return ( () ) ;

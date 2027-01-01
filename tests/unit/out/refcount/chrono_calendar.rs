@@ -4758,6 +4758,7 @@ fn main_0() -> i32 {
                 )))
             },
             libcc2rs::is_gt({
+                let __object = d.as_pointer();
                 temporary!(
                     __tmp_216,
                     std_chrono_year_month_day::constructor_5(
@@ -4766,7 +4767,7 @@ fn main_0() -> i32 {
                     )
                 );
                 std_chrono_year_month_day::operator_cmp(
-                    LvalueRef::bind(d.as_pointer()),
+                    LvalueRef::bind(__object),
                     LvalueRef::bind(__tmp_216.as_pointer()),
                 )
             }) as i32,

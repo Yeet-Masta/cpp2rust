@@ -344,8 +344,9 @@ unsafe fn main_0() -> i32 {
     };
     CxxVector::reserve((&mut pp.v).bind_lvalue(), 9_usize);
     {
+        let __object = &raw mut pp;
         let _x: *const i32 = &(*(pp.v).element(0_usize));
-        P::add(LvalueRef::bind(&raw mut pp), LvalueRef::bind(_x))
+        P::add(LvalueRef::bind(__object), LvalueRef::bind(_x))
     };
     libc::printf(
         c"%zu %d\n".as_ptr() as *const libc::c_char,

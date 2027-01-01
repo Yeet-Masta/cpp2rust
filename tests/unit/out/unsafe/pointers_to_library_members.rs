@@ -98,9 +98,6 @@ impl B {
             if __type == ::std::any::TypeId::of::<()>() {
                 return __p.cast();
             }
-            if __type == ::std::any::TypeId::of::<B>() {
-                return __p.cast();
-            }
             ::core::ptr::null_mut()
         },
         f: |__this, __a0| unsafe { B::f(LvalueRef::bind(__this.as_ptr() as *mut B), __a0) },
@@ -154,9 +151,6 @@ impl D {
             }
             if __type == ::std::any::TypeId::of::<D>() {
                 return __p.cast();
-            }
-            if __type == ::std::any::TypeId::of::<B>() {
-                return (base_ptr!(__p, __base) as *mut B).cast();
             }
             ::core::ptr::null_mut()
         },

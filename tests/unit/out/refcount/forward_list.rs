@@ -2610,6 +2610,7 @@ fn main_0() -> i32 {
         temporary!(__tmp_36: Value<CxxAllocator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_33: Value<std_forward_list_int__std_allocator_int__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
+            let __object = b.as_pointer();
             temporary!(
                 __tmp_33,
                 std_forward_list_int__std_allocator_int__::constructor_6(
@@ -2628,7 +2629,7 @@ fn main_0() -> i32 {
                     ))
                 )
             );
-            std_forward_list_int__std_allocator_int__::merge_61_class__lambda_at_forward_list_cpp_29_45_ ( LvalueRef::bind(b .as_pointer() ) , RvalueRef ::bind ( __tmp_33.as_pointer() ) , FnPtr::<fn(i32 ,i32 ,) -> bool >::new ( | mut x : i32 , mut y : i32 , | -> bool { { return   x > y   ;
+            std_forward_list_int__std_allocator_int__::merge_61_class__lambda_at_forward_list_cpp_29_45_ ( LvalueRef::bind(__object) , RvalueRef ::bind ( __tmp_33.as_pointer() ) , FnPtr::<fn(i32 ,i32 ,) -> bool >::new ( | mut x : i32 , mut y : i32 , | -> bool { { return   x > y   ;
 } } ) , )
         }
     };
@@ -2640,6 +2641,7 @@ fn main_0() -> i32 {
         temporary!(__tmp_37: Value<CxxInitializerList<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_39: Value<std___cpp2rust_forward_iterator_int__false_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
+            let __object = a.as_pointer();
             temporary!(
                 __tmp_37 = Rc::new(RefCell::new(CxxInitializerList::new(
                     temporary!(__tmp_38 = Rc::new(RefCell::new(Box::<[_]>::from([7, 7, 8,]))))
@@ -2648,7 +2650,7 @@ fn main_0() -> i32 {
                 )))
             );
             std_forward_list_int__std_allocator_int__::insert_after_41(
-                LvalueRef::bind(a.as_pointer()),
+                LvalueRef::bind(__object),
                 {
                     let __v: Value<std___cpp2rust_forward_iterator_int__true_> =
                         Rc::new(RefCell::new(ZeroInitialization::zero_init()));
@@ -3093,9 +3095,10 @@ fn main_0() -> i32 {
             temporary!(__tmp_71: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             temporary!(__tmp_72: Value<std___cpp2rust_forward_iterator_D__false_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             {
+                let __object = d.as_pointer();
                 temporary!(__tmp_71 = Rc::new(RefCell::new(3)));
                 std_forward_list_D__std_allocator_D__::emplace_after_36_int(
-                    LvalueRef::bind(d.as_pointer()),
+                    LvalueRef::bind(__object),
                     {
                         let __v: Value<std___cpp2rust_forward_iterator_D__true_> =
                             Rc::new(RefCell::new(ZeroInitialization::zero_init()));

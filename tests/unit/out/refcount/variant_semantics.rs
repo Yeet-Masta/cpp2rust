@@ -69,9 +69,6 @@ impl std_exception {
             if __type == ::std::any::TypeId::of::<()>() {
                 return Some(Box::new(__p.to_any().clone()));
             }
-            if __type == ::std::any::TypeId::of::<std_exception>() {
-                return Some(Box::new(__p.clone()));
-            }
             None
         },
         __delete: |__this| {
@@ -330,8 +327,7 @@ pub struct std_hash_std_variant_int__std_basic_string_char___ {
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
-#[derive(CppRecord, Destructible, Memberwise)]
-#[virtual_delete]
+#[derive(CppRecord, Memberwise)]
 #[memberwise(copy_assign, move_assign)]
 #[byte_size(40)]
 pub struct std_runtime_error {
@@ -353,11 +349,6 @@ impl std_runtime_error {
             }
             if __type == ::std::any::TypeId::of::<std_runtime_error>() {
                 return Some(Box::new(__p.clone()));
-            }
-            if __type == ::std::any::TypeId::of::<std_exception>() {
-                return Some(Box::new(
-                    (__p).map_non_null(|__p| field_ptr!(__p, __base)).clone(),
-                ));
             }
             None
         },
@@ -488,6 +479,17 @@ impl std_runtime_error {
         });
     }
 }
+impl Destructible for std_runtime_error {
+    fn destroy(this: LvalueRef<Self>) {
+        let this = this.as_pointer();
+        field!(field!(this, __base), __vptr).write(VPtr::new(&std_runtime_error::__VTABLE_0));
+        Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, __what)));
+        Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, __base)));
+    }
+    fn delete_object(this: Ptr<Self>) {
+        Self::delete_virtual(this)
+    }
+}
 #[derive(TypeTraits, CppRecord, Destructible)]
 #[virtual_delete]
 #[byte_size(8)]
@@ -520,9 +522,6 @@ impl std_error_category {
             let __p = __this;
             if __type == ::std::any::TypeId::of::<()>() {
                 return Some(Box::new(__p.to_any().clone()));
-            }
-            if __type == ::std::any::TypeId::of::<std_error_category>() {
-                return Some(Box::new(__p.clone()));
             }
             None
         },
@@ -897,11 +896,6 @@ impl std___cpp2rust_generic_category {
             if __type == ::std::any::TypeId::of::<std___cpp2rust_generic_category>() {
                 return Some(Box::new(__p.clone()));
             }
-            if __type == ::std::any::TypeId::of::<std_error_category>() {
-                return Some(Box::new(
-                    (__p).map_non_null(|__p| field_ptr!(__p, __base)).clone(),
-                ));
-            }
             None
         },
         __delete: |__this| {
@@ -1019,11 +1013,6 @@ impl std___cpp2rust_system_category {
             }
             if __type == ::std::any::TypeId::of::<std___cpp2rust_system_category>() {
                 return Some(Box::new(__p.clone()));
-            }
-            if __type == ::std::any::TypeId::of::<std_error_category>() {
-                return Some(Box::new(
-                    (__p).map_non_null(|__p| field_ptr!(__p, __base)).clone(),
-                ));
             }
             None
         },
@@ -1192,13 +1181,6 @@ impl std_system_error {
             if __type == ::std::any::TypeId::of::<std_runtime_error>() {
                 return Some(Box::new(
                     (__p).map_non_null(|__p| field_ptr!(__p, __base)).clone(),
-                ));
-            }
-            if __type == ::std::any::TypeId::of::<std_exception>() {
-                return Some(Box::new(
-                    (__p)
-                        .map_non_null(|__p| field_ptr!(field_ptr!(__p, __base), __base))
-                        .clone(),
                 ));
             }
             None
@@ -2377,11 +2359,6 @@ impl std_bad_variant_access {
             if __type == ::std::any::TypeId::of::<std_bad_variant_access>() {
                 return Some(Box::new(__p.clone()));
             }
-            if __type == ::std::any::TypeId::of::<std_exception>() {
-                return Some(Box::new(
-                    (__p).map_non_null(|__p| field_ptr!(__p, __base)).clone(),
-                ));
-            }
             None
         },
         __delete: |__this| {
@@ -2650,12 +2627,13 @@ impl std_variant_int__T_ {
             {
                 temporary!(__tmp_8: Value<T > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                 {
+                    let __object = this.clone();
                     temporary!(
                         __tmp_8,
                         T::constructor_1(__tmp_8.as_pointer(), (value).clone())
                     );
                     std_variant_int__T_::emplace_13_1_struct_T_0(
-                        LvalueRef::bind(this.clone()),
+                        LvalueRef::bind(__object),
                         RvalueRef::bind(__tmp_8.as_pointer()),
                     )
                 }
@@ -2901,6 +2879,7 @@ impl std_variant_int__T_ {
                 {
                     temporary!(__tmp_9: Value<T > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                     {
+                        let __object = this.clone();
                         temporary!(
                             __tmp_9,
                             T::constructor_2(
@@ -2914,7 +2893,7 @@ impl std_variant_int__T_ {
                             )
                         );
                         std_variant_int__T_::emplace_13_1_struct_T_0(
-                            LvalueRef::bind(this.clone()),
+                            LvalueRef::bind(__object),
                             RvalueRef::bind(__tmp_9.as_pointer()),
                         )
                     }
@@ -2958,21 +2937,24 @@ impl std_variant_int__T_ {
         let other = other.const_cast();
         {
             if field!(this, index_).read() == (1_u64 as usize) {
-                assign!(
-                    *(({
-                        __cpp2rust_alternative_26(LvalueRef::bind(field_ptr!(
-                            field_ptr!(this, __all),
-                            __base
-                        )))
-                    })
-                    .as_pointer()
-                    .read()) = *({
+                {
+                    let _o: Ptr<T> = {
                         __cpp2rust_alternative_40(LvalueRef::bind(field_ptr!(
                             field_ptr!(other, __all),
                             __base
                         )))
-                    })
-                );
+                    };
+                    assign!(
+                        *(({
+                            __cpp2rust_alternative_26(LvalueRef::bind(field_ptr!(
+                                field_ptr!(this, __all),
+                                __base
+                            )))
+                        })
+                        .as_pointer()
+                        .read()) = *_o
+                    )
+                };
             } else {
                 {
                     std_variant_int__T_::__assign_24_2(
@@ -3017,25 +2999,26 @@ impl std_variant_int__T_ {
         let other = other.as_pointer();
         {
             if field!(this, index_).read() == (1_u64 as usize) {
-                assign!(
-                    *(({
+                {
+                    let _o: Ptr<T> = ({
                         __cpp2rust_alternative_26(LvalueRef::bind(field_ptr!(
-                            field_ptr!(this, __all),
+                            field_ptr!(other, __all),
                             __base
                         )))
                     })
                     .as_pointer()
-                    .read()) = RvalueRef(
+                    .read();
+                    assign!(
                         *(({
                             __cpp2rust_alternative_26(LvalueRef::bind(field_ptr!(
-                                field_ptr!(other, __all),
+                                field_ptr!(this, __all),
                                 __base
                             )))
                         })
                         .as_pointer()
-                        .read())
+                        .read()) = RvalueRef(*_o)
                     )
-                );
+                };
             } else {
                 {
                     std_variant_int__T_::__assign_moved_25_2(
@@ -3835,6 +3818,7 @@ impl std_variant_int__std_basic_string_char__ {
                 {
                     temporary!(__tmp_10: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                     {
+                        let __object = this.clone();
                         temporary!(
                             __tmp_10 = Rc::new(RefCell::new(
                                 (*({
@@ -3848,7 +3832,7 @@ impl std_variant_int__std_basic_string_char__ {
                                 .clone()
                             ))
                         );
-                        std_variant_int__std_basic_string_char__::emplace_13_1_class_std_basic_string_char__0 ( LvalueRef::bind(this.clone()) , RvalueRef ::bind ( __tmp_10.as_pointer() ) , )
+                        std_variant_int__std_basic_string_char__::emplace_13_1_class_std_basic_string_char__0 ( LvalueRef::bind(__object) , RvalueRef ::bind ( __tmp_10.as_pointer() ) , )
                     }
                 };
             }

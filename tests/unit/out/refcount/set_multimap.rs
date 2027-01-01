@@ -4755,6 +4755,7 @@ fn main_0() -> i32 {
         temporary!(__tmp_52: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_51: Value<(Value<i32>, Value<Ptr< i8 >>) > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
+            let __object = field_ptr!(mm.as_pointer(), __base);
             temporary!(__tmp_51, {
                 temporary!(__tmp_52 = Rc::new(RefCell::new(0)));
                 make_pair_61(
@@ -4763,7 +4764,7 @@ fn main_0() -> i32 {
                     Ptr::<i8>::from_string_literal(b"y"),
                 )
             });
-            std___cpp2rust_tree_int__std_pair_const_int__std_basic_string_char____std___cpp2rust_key_of_map_int__std_basic_string_char____std_less_int___std_allocator_std_pair_const_int__std_basic_string_char_____false_::insert_39_struct_std_pair_int__const_char_ptr__0 ( LvalueRef::bind(field_ptr!(mm .as_pointer() , __base) ) , RvalueRef ::bind ( __tmp_51.as_pointer() ) , )
+            std___cpp2rust_tree_int__std_pair_const_int__std_basic_string_char____std___cpp2rust_key_of_map_int__std_basic_string_char____std_less_int___std_allocator_std_pair_const_int__std_basic_string_char_____false_::insert_39_struct_std_pair_int__const_char_ptr__0 ( LvalueRef::bind(__object) , RvalueRef ::bind ( __tmp_51.as_pointer() ) , )
         }
     };
     {

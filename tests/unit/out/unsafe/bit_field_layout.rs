@@ -155,9 +155,6 @@ impl Base {
             if __type == ::std::any::TypeId::of::<()>() {
                 return __p.cast();
             }
-            if __type == ::std::any::TypeId::of::<Base>() {
-                return __p.cast();
-            }
             ::core::ptr::null_mut()
         },
         __delete: |__this| unsafe {
@@ -230,9 +227,6 @@ impl Der {
             }
             if __type == ::std::any::TypeId::of::<Der>() {
                 return __p.cast();
-            }
-            if __type == ::std::any::TypeId::of::<Base>() {
-                return (base_ptr!(__p, __base) as *mut Base).cast();
             }
             ::core::ptr::null_mut()
         },

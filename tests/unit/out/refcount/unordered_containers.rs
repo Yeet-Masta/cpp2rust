@@ -5174,6 +5174,7 @@ fn main_0() -> i32 {
                     {
                         let __v: Value<(Value<std___cpp2rust_hash_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char____true_>, Value<bool>) > = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
                         {
+                            let __object = field_ptr!(vis.as_pointer(), __base);
                             temporary!(
                                 __tmp_70 = Rc::new(RefCell::new(
                                     (i * i)
@@ -5184,7 +5185,7 @@ fn main_0() -> i32 {
                                         .collect::<Vec<_>>()
                                 ))
                             );
-                            std___cpp2rust_hash_table_std_basic_string_char__std_char_traits_char___std_allocator_char____std_basic_string_char__std_char_traits_char___std_allocator_char____std___cpp2rust_key_of_set_std_basic_string_char__std_char_traits_char___std_allocator_char_____std_hash_std_basic_string_char__std_char_traits_char___std_allocator_char_____std_equal_to_std_basic_string_char__std_char_traits_char___std_allocator_char_____std_allocator_std_basic_string_char__std_char_traits_char___std_allocator_char_____true_::insert_36 ( LvalueRef::bind(field_ptr!(vis .as_pointer() , __base) ) , __v.as_pointer() , RvalueRef ::bind ( __tmp_70.as_pointer() ) , )
+                            std___cpp2rust_hash_table_std_basic_string_char__std_char_traits_char___std_allocator_char____std_basic_string_char__std_char_traits_char___std_allocator_char____std___cpp2rust_key_of_set_std_basic_string_char__std_char_traits_char___std_allocator_char_____std_hash_std_basic_string_char__std_char_traits_char___std_allocator_char_____std_equal_to_std_basic_string_char__std_char_traits_char___std_allocator_char_____std_allocator_std_basic_string_char__std_char_traits_char___std_allocator_char_____true_::insert_36 ( LvalueRef::bind(__object) , __v.as_pointer() , RvalueRef ::bind ( __tmp_70.as_pointer() ) , )
                         };
                     }
                 };

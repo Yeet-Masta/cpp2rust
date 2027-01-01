@@ -108,7 +108,7 @@ fn main_0() -> i32 {
                 }
             };
             {
-                libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(if !true { 1 } else { 0 }));
+                libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(if false { 1 } else { 0 }));
             }
         };
         {

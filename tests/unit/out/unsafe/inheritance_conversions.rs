@@ -174,9 +174,16 @@ impl Destructible for LR {
     }
 }
 pub unsafe fn make_0(__return: *mut Y) {
-    object!(y, Y::constructor_1());
-    y.v = 4;
-    Y::constructor_2(__return, LvalueRef::bind(&y));
+    let y: *mut Y = __return as *mut Y;
+    Y::constructor_1(__return);
+    let _returned_y = ::libcc2rs::ReturnGuard::new({
+        let __object = __return;
+        move || {
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__object.add(0)));
+        }
+    });
+    (*y).v = 4;
+    _returned_y.release();
     return;
 }
 pub unsafe fn byval_1(x: ParameterObject<X>) {

@@ -726,10 +726,10 @@ impl Cpp17EmplaceConstructible<CxxAllocator<Self>, (Ptr<i8>, RvalueRef<i32>), Or
         let (args_2, args_3) = __args;
         let a = a.as_pointer();
         let args_3 = args_3.as_pointer();
-        &({
-            let __p = ((p).to_any()).reinterpret_cast::<Self>();
-            {
-                temporary!(__tmp_36: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        {
+            temporary!(__tmp_36: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            &({
+                let __p = ((p).to_any()).reinterpret_cast::<Self>();
                 Item::constructor_1(
                     __p.clone(),
                     ParameterObject::bind(temporary!(
@@ -740,10 +740,10 @@ impl Cpp17EmplaceConstructible<CxxAllocator<Self>, (Ptr<i8>, RvalueRef<i32>), Or
                         }))
                     )),
                     args_3.read(),
-                )
-            };
-            __p
-        });
+                );
+                __p
+            })
+        };
     }
 }
 impl Constructor<(RvalueRef<Self>,)> for Item {

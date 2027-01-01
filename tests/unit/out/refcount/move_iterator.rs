@@ -1486,7 +1486,10 @@ fn main_0() -> i32 {
         )
     } {
         'for_body: {
-            std_back_insert_iterator_std_vector_std_basic_string_char___std_allocator_std_basic_string_char____ :: operator_assign_3 ( LvalueRef::bind((  { std_back_insert_iterator_std_vector_std_basic_string_char___std_allocator_std_basic_string_char____ :: operator_deref ( LvalueRef::bind(out .as_pointer() ) , ) }   ).as_pointer() ) , RvalueRef ::bind ( (  { std_move_iterator_std___cpp2rust_list_iterator_std_basic_string_char___false__ :: operator_deref ( LvalueRef::bind(first .as_pointer() ) , ) }   ).as_pointer() ) , ) ;
+            {
+                let _value: Ptr< Vec<i8> >  = (  { std_move_iterator_std___cpp2rust_list_iterator_std_basic_string_char___false__ :: operator_deref ( LvalueRef::bind(first .as_pointer() ) , ) }   ).as_pointer() ;
+                std_back_insert_iterator_std_vector_std_basic_string_char___std_allocator_std_basic_string_char____ :: operator_assign_3 ( LvalueRef::bind((  { std_back_insert_iterator_std_vector_std_basic_string_char___std_allocator_std_basic_string_char____ :: operator_deref ( LvalueRef::bind(out .as_pointer() ) , ) }   ).as_pointer() ) , RvalueRef ::bind ( _value ) , )
+            };
             std_back_insert_iterator_std_vector_std_basic_string_char___std_allocator_std_basic_string_char____ :: operator_inc_5 ( LvalueRef::bind(out .as_pointer() ) , ) ;
         }
         std_move_iterator_std___cpp2rust_list_iterator_std_basic_string_char___false__ :: operator_inc_9 ( LvalueRef::bind(first .as_pointer() ) , ) ;

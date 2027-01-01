@@ -385,6 +385,7 @@ impl std_list_std_basic_string_char___std_allocator_std_basic_string_char___ {
             temporary!(__tmp_2: Value<RandomAccessIterator<Vec<i8>> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             temporary!(__tmp_3: Value<std___cpp2rust_list_iterator_std_basic_string_char___false_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             {
+                let __object = this.clone();
                 temporary!(
                     __tmp_1,
                     Constructor::construct(
@@ -399,7 +400,7 @@ impl std_list_std_basic_string_char___std_allocator_std_basic_string_char___ {
                         (((last).clone()).bind_lvalue_const(),)
                     )
                 );
-                std_list_std_basic_string_char___std_allocator_std_basic_string_char___::insert_52_class___gnu_cxx___normal_iterator_class_std_basic_string_char__ptr__class_std_vector_class_std_basic_string_char______0 ( LvalueRef::bind(this.clone()) , { let __v: Value<std___cpp2rust_list_iterator_std_basic_string_char___true_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())); std___cpp2rust_list_iterator_std_basic_string_char___true_::constructor_3_1(__v.as_pointer(), LvalueRef::bind(temporary!(__tmp_3 = Rc::new(RefCell::new(  { std_list_std_basic_string_char___std_allocator_std_basic_string_char___::end_22 ( LvalueRef::bind(this.clone()) , ) }   ))) )) ;
+                std_list_std_basic_string_char___std_allocator_std_basic_string_char___::insert_52_class___gnu_cxx___normal_iterator_class_std_basic_string_char__ptr__class_std_vector_class_std_basic_string_char______0 ( LvalueRef::bind(__object) , { let __v: Value<std___cpp2rust_list_iterator_std_basic_string_char___true_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())); std___cpp2rust_list_iterator_std_basic_string_char___true_::constructor_3_1(__v.as_pointer(), LvalueRef::bind(temporary!(__tmp_3 = Rc::new(RefCell::new(  { std_list_std_basic_string_char___std_allocator_std_basic_string_char___::end_22 ( LvalueRef::bind(this.clone()) , ) }   ))) )) ;
 Rc::try_unwrap(__v).ok().unwrap().into_inner() } , ParameterObject::bind(__tmp_1.as_pointer()) , ParameterObject::bind(__tmp_2.as_pointer()) , )
             }
         };

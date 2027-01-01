@@ -358,6 +358,7 @@ impl std_list_std_basic_string_char___std_allocator_std_basic_string_char___ {
             temporary!(__tmp_2: RandomAccessIterator<Vec<libc::c_char>> = ZeroInitialization::zero_init());
             temporary!(__tmp_3: RandomAccessIterator<Vec<libc::c_char>> = ZeroInitialization::zero_init());
             {
+                let __object = this;
                 let _position: std___cpp2rust_list_iterator_std_basic_string_char___true_ = {
                     let mut __v: std___cpp2rust_list_iterator_std_basic_string_char___true_ =
                         ZeroInitialization::zero_init();
@@ -372,7 +373,7 @@ impl std_list_std_basic_string_char___std_allocator_std_basic_string_char___ {
                     __tmp_3,
                     Constructor::construct(&raw mut __tmp_3, ((last).bind_lvalue_const(),))
                 );
-                std_list_std_basic_string_char___std_allocator_std_basic_string_char___::insert_52_class___gnu_cxx___normal_iterator_class_std_basic_string_char__ptr__class_std_vector_class_std_basic_string_char______0 ( LvalueRef::bind(this ) , _position , ParameterObject::bind(& mut __tmp_2) , ParameterObject::bind(& mut __tmp_3) , )
+                std_list_std_basic_string_char___std_allocator_std_basic_string_char___::insert_52_class___gnu_cxx___normal_iterator_class_std_basic_string_char__ptr__class_std_vector_class_std_basic_string_char______0 ( LvalueRef::bind(__object) , _position , ParameterObject::bind(& mut __tmp_2) , ParameterObject::bind(& mut __tmp_3) , )
             }
         };
     }
@@ -490,9 +491,10 @@ impl std_list_std_basic_string_char___std_allocator_std_basic_string_char___ {
             (last).bind_lvalue_const(),
         ) {
             {
+                let __object = this;
                 let _link: *mut std___cpp2rust_list_link  =  base_ptr!(std_list_std_basic_string_char___std_allocator_std_basic_string_char___::__new_75_class_std_basic_string_char__ref ( LvalueRef::bind(this ) , LvalueRef ::bind ( & mut ( * ((Indirection::indirection((first ).bind_lvalue_const())).as_ptr() as *mut Vec<libc::c_char> ) ) ) , ) , __base) as *mut std___cpp2rust_list_link   ;
                 std_list_std_basic_string_char___std_allocator_std_basic_string_char___::__link(
-                    LvalueRef::bind(this),
+                    LvalueRef::bind(__object),
                     position.__link_,
                     _link,
                 )

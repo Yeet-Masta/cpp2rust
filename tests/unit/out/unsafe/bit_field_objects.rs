@@ -689,10 +689,10 @@ impl
         let (args_2, args_3) = __args;
         let a = a.as_ptr() as *mut CxxAllocator<Self>;
         let args_3 = args_3.as_ptr() as *mut i32;
-        &({
-            let __p: *mut Self = (p as *mut ::libc::c_void).cast();
-            {
-                temporary!(__tmp_38: Vec<libc::c_char> = ZeroInitialization::zero_init());
+        {
+            temporary!(__tmp_38: Vec<libc::c_char> = ZeroInitialization::zero_init());
+            &({
+                let __p: *mut Self = (p as *mut ::libc::c_void).cast();
                 Item::constructor_1(
                     __p,
                     ParameterObject::bind(temporary!(
@@ -706,10 +706,10 @@ impl
                         }
                     )),
                     *args_3,
-                )
-            };
-            __p
-        });
+                );
+                __p
+            })
+        };
     }
 }
 impl Constructor<(RvalueRef<Self>,)> for Item {

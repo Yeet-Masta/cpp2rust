@@ -1191,6 +1191,7 @@ return ;
     object!(q, std_optional_int_, |q| {
         temporary!(__tmp_12: Value<FnPtr<fn(ParameterObject<std_unique_ptr_int__std_default_delete_int__ >,) -> i32 > > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
+            let __object = p.as_pointer();
             temporary!(
                 __tmp_12 = Rc::new(RefCell::new(FnPtr::<
                     fn(ParameterObject<std_unique_ptr_int__std_default_delete_int__>) -> i32,
@@ -1210,7 +1211,7 @@ return ;
                     }
                 )))
             );
-            std_optional_std_unique_ptr_int__std_default_delete_int___::transform_42_class__lambda_at_optional_monadic_cpp_38_30_ ( RvalueRef::bind(p .as_pointer() ) , q.clone() , RvalueRef ::bind ( __tmp_12.as_pointer() ) , )
+            std_optional_std_unique_ptr_int__std_default_delete_int___::transform_42_class__lambda_at_optional_monadic_cpp_38_30_ ( RvalueRef::bind(__object) , q.clone() , RvalueRef ::bind ( __tmp_12.as_pointer() ) , )
         }
     });
     {
@@ -1229,6 +1230,7 @@ return ;
     object!(pin, std_optional_Pinned_, |pin| {
         temporary!(__tmp_14: Value<FnPtr<fn(Ptr< Pinned > ,i32 ,)> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
+            let __object = q.as_pointer();
             temporary!(
                 __tmp_14 = Rc::new(RefCell::new(FnPtr::<fn(Ptr<Pinned>, i32)>::new(
                     |__return: Ptr<Pinned>, mut i: i32| {
@@ -1240,7 +1242,7 @@ return ;
                 )))
             );
             std_optional_int_::transform_38_class__lambda_at_optional_monadic_cpp_40_26_(
-                LvalueRef::bind(q.as_pointer()),
+                LvalueRef::bind(__object),
                 pin.clone(),
                 RvalueRef::bind(__tmp_14.as_pointer()),
             )

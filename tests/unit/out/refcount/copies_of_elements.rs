@@ -2781,9 +2781,6 @@ impl std___control_block {
             if __type == ::std::any::TypeId::of::<()>() {
                 return Some(Box::new(__p.to_any().clone()));
             }
-            if __type == ::std::any::TypeId::of::<std___control_block>() {
-                return Some(Box::new(__p.clone()));
-            }
             None
         },
         __delete: |_| pure_virtual_call(),
@@ -2913,11 +2910,6 @@ impl std___pointer_block_std_basic_string_char__std_char_traits_char___std_alloc
                 return Some(Box::new(__p.to_any().clone()));
             }
             if __type == ::std::any::TypeId::of::<std___pointer_block_std_basic_string_char__std_char_traits_char___std_allocator_char___>() { return Some(Box::new(__p.clone())); }
-            if __type == ::std::any::TypeId::of::<std___control_block>() {
-                return Some(Box::new(
-                    (__p).map_non_null(|__p| field_ptr!(__p, __base)).clone(),
-                ));
-            }
             None
         },
         __delete: |__this| {
@@ -3042,11 +3034,6 @@ impl std___pointer_block_std_array_int__2__ {
             if __type == ::std::any::TypeId::of::<std___pointer_block_std_array_int__2__>() {
                 return Some(Box::new(__p.clone()));
             }
-            if __type == ::std::any::TypeId::of::<std___control_block>() {
-                return Some(Box::new(
-                    (__p).map_non_null(|__p| field_ptr!(__p, __base)).clone(),
-                ));
-            }
             None
         },
         __delete: |__this| {
@@ -3160,11 +3147,6 @@ impl std___pointer_block_P_ {
             }
             if __type == ::std::any::TypeId::of::<std___pointer_block_P_>() {
                 return Some(Box::new(__p.clone()));
-            }
-            if __type == ::std::any::TypeId::of::<std___control_block>() {
-                return Some(Box::new(
-                    (__p).map_non_null(|__p| field_ptr!(__p, __base)).clone(),
-                ));
             }
             None
         },

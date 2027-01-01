@@ -32,9 +32,6 @@ impl B {
             if __type == ::std::any::TypeId::of::<()>() {
                 return __p.cast();
             }
-            if __type == ::std::any::TypeId::of::<B>() {
-                return __p.cast();
-            }
             ::core::ptr::null_mut()
         },
         __delete: |__this| unsafe {
@@ -124,9 +121,6 @@ impl D {
             }
             if __type == ::std::any::TypeId::of::<D>() {
                 return __p.cast();
-            }
-            if __type == ::std::any::TypeId::of::<B>() {
-                return (base_ptr!(__p, __base) as *mut B).cast();
             }
             ::core::ptr::null_mut()
         },
@@ -681,11 +675,11 @@ unsafe fn main_0() -> i32 {
         }
     };
     match ::libcc2rs::catch::<()>(&["1B"], || unsafe {
-        ::libcc2rs::throw_unsafe(
-            {
-                let __p: *mut D = Box::leak(Box::new(<D>::zero_init()));
+        {
+            temporary!(__tmp_30: Vec<libc::c_char> = ZeroInitialization::zero_init());
+            ::libcc2rs::throw_unsafe(
                 {
-                    temporary!(__tmp_30: Vec<libc::c_char> = ZeroInitialization::zero_init());
+                    let __p: *mut D = Box::leak(Box::new(<D>::zero_init()));
                     D::constructor_1(
                         __p,
                         ParameterObject::bind(temporary!(
@@ -695,16 +689,16 @@ unsafe fn main_0() -> i32 {
                             )
                             .to_vec()
                         )),
-                    )
-                };
-                __p
-            },
-            "D",
-            [
-                ("1D", |__p| Box::new(__p)),
-                ("1B", |__p| Box::new(base_ptr!(__p, __base) as *mut B)),
-            ],
-        );
+                    );
+                    __p
+                },
+                "D",
+                [
+                    ("1D", |__p| Box::new(__p)),
+                    ("1B", |__p| Box::new(base_ptr!(__p, __base) as *mut B)),
+                ],
+            )
+        };
         ::libcc2rs::Flow::Next
     }) {
         Ok(::libcc2rs::Flow::Next) => {}

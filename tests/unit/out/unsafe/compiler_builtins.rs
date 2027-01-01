@@ -202,7 +202,7 @@ unsafe fn main_0() -> i32 {
         (c"%d\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
         3,
     );
-    let mut z: *mut i32 = q as *mut i32;
+    let mut z: *mut i32 = (q as *mut ::libc::c_void) as *mut i32;
     libc::printf(
         (c"%d\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
         *z.offset((1) as isize),

@@ -334,13 +334,14 @@ impl std_list_int__std_allocator_int__ {
                         LvalueRef::bind(this.clone()),
                         (position.__link_).clone(),
                         ({
+                            let __object = this.clone();
                             temporary!(
                                 __tmp_1 = Rc::new(RefCell::new({
                                     Sq::operator_deref(LvalueRef::bind(first.as_pointer()))
                                 }))
                             );
                             std_list_int__std_allocator_int__::__new_75_int(
-                                LvalueRef::bind(this.clone()),
+                                LvalueRef::bind(__object),
                                 RvalueRef::bind(__tmp_1.as_pointer()),
                             )
                         })

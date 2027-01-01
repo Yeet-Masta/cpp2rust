@@ -1503,7 +1503,7 @@ return z ;
 ;
 object!(values,  CxxVector<u32>  , |values| Constructor::construct( values , (   (   624_u64 as u64   ) . wrapping_mul (   words as u64   ) as usize    ,)) ); ;
 ;
-{ temporary!(__tmp_4: RandomAccessIterator<u32> = ZeroInitialization::zero_init());temporary!(__tmp_5: RandomAccessIterator<u32> = ZeroInitialization::zero_init());  { temporary!(__tmp_4 = (values ).begin() ); temporary!(__tmp_5 = (values ).end() ); std_seed_seq::generate_8_class___gnu_cxx___normal_iterator_unsigned_int_ptr__class_std_vector_unsigned_int___ ( LvalueRef::bind(&raw mut ( * seq ) ) , ParameterObject::bind(& mut __tmp_4) , ParameterObject::bind(& mut __tmp_5) , ) }   } ;
+{ temporary!(__tmp_4: RandomAccessIterator<u32> = ZeroInitialization::zero_init());temporary!(__tmp_5: RandomAccessIterator<u32> = ZeroInitialization::zero_init());  { let __object = &raw mut ( * seq ) ; temporary!(__tmp_4 = (values ).begin() ); temporary!(__tmp_5 = (values ).end() ); std_seed_seq::generate_8_class___gnu_cxx___normal_iterator_unsigned_int_ptr__class_std_vector_unsigned_int___ ( LvalueRef::bind(__object) , ParameterObject::bind(& mut __tmp_4) , ParameterObject::bind(& mut __tmp_5) , ) }   } ;
 let mut zero : bool = true ;
 ;
 ;
@@ -3581,6 +3581,7 @@ impl std_chi_squared_distribution_double_ {
             temporary!(__tmp_6: std_gamma_distribution___param_type = ZeroInitialization::zero_init());
             (2_f64)
                 * ({
+                    let __object = &raw mut (*this).gamma_;
                     temporary!(
                         __tmp_6,
                         std_gamma_distribution___param_type::constructor_2(
@@ -3591,7 +3592,7 @@ impl std_chi_squared_distribution_double_ {
                             1_f64
                         )
                     );
-                    std_gamma_distribution_double_ :: operator_call_12_class_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ ( LvalueRef::bind(&raw mut ( * this ) . gamma_ ) , LvalueRef ::bind ( g ) , LvalueRef ::bind ( & mut __tmp_6 ) , )
+                    std_gamma_distribution_double_ :: operator_call_12_class_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ ( LvalueRef::bind(__object) , LvalueRef ::bind ( g ) , LvalueRef ::bind ( & mut __tmp_6 ) , )
                 })
         };
     }
@@ -3607,6 +3608,7 @@ impl std_chi_squared_distribution_double_ {
             temporary!(__tmp_7: std_gamma_distribution___param_type = ZeroInitialization::zero_init());
             (2_f64)
                 * ({
+                    let __object = &raw mut (*this).gamma_;
                     temporary!(
                         __tmp_7,
                         std_gamma_distribution___param_type::constructor_2(
@@ -3617,7 +3619,7 @@ impl std_chi_squared_distribution_double_ {
                             1_f64
                         )
                     );
-                    std_gamma_distribution_double_ :: operator_call_12_class_std_mersenne_twister_engine_unsigned_long__64__312__156__31__13043109905998158313__29__6148914691236517205__17__8202884508482404352__37__18444473444759240704__43__6364136223846793005_ ( LvalueRef::bind(&raw mut ( * this ) . gamma_ ) , LvalueRef ::bind ( g ) , LvalueRef ::bind ( & mut __tmp_7 ) , )
+                    std_gamma_distribution_double_ :: operator_call_12_class_std_mersenne_twister_engine_unsigned_long__64__312__156__31__13043109905998158313__29__6148914691236517205__17__8202884508482404352__37__18444473444759240704__43__6364136223846793005_ ( LvalueRef::bind(__object) , LvalueRef ::bind ( g ) , LvalueRef ::bind ( & mut __tmp_7 ) , )
                 })
         };
     }
@@ -3634,6 +3636,7 @@ impl std_chi_squared_distribution_double_ {
             temporary!(__tmp_8: std_gamma_distribution___param_type = ZeroInitialization::zero_init());
             (2_f64)
                 * ({
+                    let __object = &raw mut (*this).gamma_;
                     temporary!(
                         __tmp_8,
                         std_gamma_distribution___param_type::constructor_2(
@@ -3644,7 +3647,7 @@ impl std_chi_squared_distribution_double_ {
                             1_f64
                         )
                     );
-                    std_gamma_distribution_double_ :: operator_call_12_class_std_linear_congruential_engine_unsigned_long__48271__0__2147483647_ ( LvalueRef::bind(&raw mut ( * this ) . gamma_ ) , LvalueRef ::bind ( g ) , LvalueRef ::bind ( & mut __tmp_8 ) , )
+                    std_gamma_distribution_double_ :: operator_call_12_class_std_linear_congruential_engine_unsigned_long__48271__0__2147483647_ ( LvalueRef::bind(__object) , LvalueRef ::bind ( g ) , LvalueRef ::bind ( & mut __tmp_8 ) , )
                 })
         };
     }
@@ -3852,6 +3855,7 @@ impl std_fisher_f_distribution_double_ {
         let x: f64 = {
             temporary!(__tmp_9: std_gamma_distribution___param_type = ZeroInitialization::zero_init());
             {
+                let __object = &raw mut (*this).x_;
                 temporary!(
                     __tmp_9,
                     std_gamma_distribution___param_type::constructor_2(
@@ -3862,12 +3866,13 @@ impl std_fisher_f_distribution_double_ {
                         1_f64
                     )
                 );
-                std_gamma_distribution_double_ :: operator_call_12_class_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ ( LvalueRef::bind(&raw mut ( * this ) . x_ ) , LvalueRef ::bind ( g ) , LvalueRef ::bind ( & mut __tmp_9 ) , )
+                std_gamma_distribution_double_ :: operator_call_12_class_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ ( LvalueRef::bind(__object) , LvalueRef ::bind ( g ) , LvalueRef ::bind ( & mut __tmp_9 ) , )
             }
         };
         let y: f64 = {
             temporary!(__tmp_10: std_gamma_distribution___param_type = ZeroInitialization::zero_init());
             {
+                let __object = &raw mut (*this).y_;
                 temporary!(
                     __tmp_10,
                     std_gamma_distribution___param_type::constructor_2(
@@ -3878,7 +3883,7 @@ impl std_fisher_f_distribution_double_ {
                         1_f64
                     )
                 );
-                std_gamma_distribution_double_ :: operator_call_12_class_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ ( LvalueRef::bind(&raw mut ( * this ) . y_ ) , LvalueRef ::bind ( g ) , LvalueRef ::bind ( & mut __tmp_10 ) , )
+                std_gamma_distribution_double_ :: operator_call_12_class_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ ( LvalueRef::bind(__object) , LvalueRef ::bind ( g ) , LvalueRef ::bind ( & mut __tmp_10 ) , )
             }
         };
         return ((x)
@@ -3899,6 +3904,7 @@ impl std_fisher_f_distribution_double_ {
         let x: f64 = {
             temporary!(__tmp_11: std_gamma_distribution___param_type = ZeroInitialization::zero_init());
             {
+                let __object = &raw mut (*this).x_;
                 temporary!(
                     __tmp_11,
                     std_gamma_distribution___param_type::constructor_2(
@@ -3909,12 +3915,13 @@ impl std_fisher_f_distribution_double_ {
                         1_f64
                     )
                 );
-                std_gamma_distribution_double_ :: operator_call_12_class_std_mersenne_twister_engine_unsigned_long__64__312__156__31__13043109905998158313__29__6148914691236517205__17__8202884508482404352__37__18444473444759240704__43__6364136223846793005_ ( LvalueRef::bind(&raw mut ( * this ) . x_ ) , LvalueRef ::bind ( g ) , LvalueRef ::bind ( & mut __tmp_11 ) , )
+                std_gamma_distribution_double_ :: operator_call_12_class_std_mersenne_twister_engine_unsigned_long__64__312__156__31__13043109905998158313__29__6148914691236517205__17__8202884508482404352__37__18444473444759240704__43__6364136223846793005_ ( LvalueRef::bind(__object) , LvalueRef ::bind ( g ) , LvalueRef ::bind ( & mut __tmp_11 ) , )
             }
         };
         let y: f64 = {
             temporary!(__tmp_12: std_gamma_distribution___param_type = ZeroInitialization::zero_init());
             {
+                let __object = &raw mut (*this).y_;
                 temporary!(
                     __tmp_12,
                     std_gamma_distribution___param_type::constructor_2(
@@ -3925,7 +3932,7 @@ impl std_fisher_f_distribution_double_ {
                         1_f64
                     )
                 );
-                std_gamma_distribution_double_ :: operator_call_12_class_std_mersenne_twister_engine_unsigned_long__64__312__156__31__13043109905998158313__29__6148914691236517205__17__8202884508482404352__37__18444473444759240704__43__6364136223846793005_ ( LvalueRef::bind(&raw mut ( * this ) . y_ ) , LvalueRef ::bind ( g ) , LvalueRef ::bind ( & mut __tmp_12 ) , )
+                std_gamma_distribution_double_ :: operator_call_12_class_std_mersenne_twister_engine_unsigned_long__64__312__156__31__13043109905998158313__29__6148914691236517205__17__8202884508482404352__37__18444473444759240704__43__6364136223846793005_ ( LvalueRef::bind(__object) , LvalueRef ::bind ( g ) , LvalueRef ::bind ( & mut __tmp_12 ) , )
             }
         };
         return ((x)
@@ -3947,6 +3954,7 @@ impl std_fisher_f_distribution_double_ {
         let x: f64 = {
             temporary!(__tmp_13: std_gamma_distribution___param_type = ZeroInitialization::zero_init());
             {
+                let __object = &raw mut (*this).x_;
                 temporary!(
                     __tmp_13,
                     std_gamma_distribution___param_type::constructor_2(
@@ -3957,12 +3965,13 @@ impl std_fisher_f_distribution_double_ {
                         1_f64
                     )
                 );
-                std_gamma_distribution_double_ :: operator_call_12_class_std_linear_congruential_engine_unsigned_long__48271__0__2147483647_ ( LvalueRef::bind(&raw mut ( * this ) . x_ ) , LvalueRef ::bind ( g ) , LvalueRef ::bind ( & mut __tmp_13 ) , )
+                std_gamma_distribution_double_ :: operator_call_12_class_std_linear_congruential_engine_unsigned_long__48271__0__2147483647_ ( LvalueRef::bind(__object) , LvalueRef ::bind ( g ) , LvalueRef ::bind ( & mut __tmp_13 ) , )
             }
         };
         let y: f64 = {
             temporary!(__tmp_14: std_gamma_distribution___param_type = ZeroInitialization::zero_init());
             {
+                let __object = &raw mut (*this).y_;
                 temporary!(
                     __tmp_14,
                     std_gamma_distribution___param_type::constructor_2(
@@ -3973,7 +3982,7 @@ impl std_fisher_f_distribution_double_ {
                         1_f64
                     )
                 );
-                std_gamma_distribution_double_ :: operator_call_12_class_std_linear_congruential_engine_unsigned_long__48271__0__2147483647_ ( LvalueRef::bind(&raw mut ( * this ) . y_ ) , LvalueRef ::bind ( g ) , LvalueRef ::bind ( & mut __tmp_14 ) , )
+                std_gamma_distribution_double_ :: operator_call_12_class_std_linear_congruential_engine_unsigned_long__48271__0__2147483647_ ( LvalueRef::bind(__object) , LvalueRef ::bind ( g ) , LvalueRef ::bind ( & mut __tmp_14 ) , )
             }
         };
         return ((x)
@@ -4063,6 +4072,7 @@ impl std_student_t_distribution_double_ {
         let y: f64 = {
             temporary!(__tmp_15: std_gamma_distribution___param_type = ZeroInitialization::zero_init());
             {
+                let __object = &raw mut (*this).gamma_;
                 temporary!(
                     __tmp_15,
                     std_gamma_distribution___param_type::constructor_2(
@@ -4073,7 +4083,7 @@ impl std_student_t_distribution_double_ {
                         2_f64
                     )
                 );
-                std_gamma_distribution_double_ :: operator_call_12_class_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ ( LvalueRef::bind(&raw mut ( * this ) . gamma_ ) , LvalueRef ::bind ( g ) , LvalueRef ::bind ( & mut __tmp_15 ) , )
+                std_gamma_distribution_double_ :: operator_call_12_class_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ ( LvalueRef::bind(__object) , LvalueRef ::bind ( g ) , LvalueRef ::bind ( & mut __tmp_15 ) , )
             }
         };
         return (x)
@@ -4094,6 +4104,7 @@ impl std_student_t_distribution_double_ {
         let y: f64 = {
             temporary!(__tmp_16: std_gamma_distribution___param_type = ZeroInitialization::zero_init());
             {
+                let __object = &raw mut (*this).gamma_;
                 temporary!(
                     __tmp_16,
                     std_gamma_distribution___param_type::constructor_2(
@@ -4104,7 +4115,7 @@ impl std_student_t_distribution_double_ {
                         2_f64
                     )
                 );
-                std_gamma_distribution_double_ :: operator_call_12_class_std_mersenne_twister_engine_unsigned_long__64__312__156__31__13043109905998158313__29__6148914691236517205__17__8202884508482404352__37__18444473444759240704__43__6364136223846793005_ ( LvalueRef::bind(&raw mut ( * this ) . gamma_ ) , LvalueRef ::bind ( g ) , LvalueRef ::bind ( & mut __tmp_16 ) , )
+                std_gamma_distribution_double_ :: operator_call_12_class_std_mersenne_twister_engine_unsigned_long__64__312__156__31__13043109905998158313__29__6148914691236517205__17__8202884508482404352__37__18444473444759240704__43__6364136223846793005_ ( LvalueRef::bind(__object) , LvalueRef ::bind ( g ) , LvalueRef ::bind ( & mut __tmp_16 ) , )
             }
         };
         return (x)
@@ -4126,6 +4137,7 @@ impl std_student_t_distribution_double_ {
         let y: f64 = {
             temporary!(__tmp_17: std_gamma_distribution___param_type = ZeroInitialization::zero_init());
             {
+                let __object = &raw mut (*this).gamma_;
                 temporary!(
                     __tmp_17,
                     std_gamma_distribution___param_type::constructor_2(
@@ -4136,7 +4148,7 @@ impl std_student_t_distribution_double_ {
                         2_f64
                     )
                 );
-                std_gamma_distribution_double_ :: operator_call_12_class_std_linear_congruential_engine_unsigned_long__48271__0__2147483647_ ( LvalueRef::bind(&raw mut ( * this ) . gamma_ ) , LvalueRef ::bind ( g ) , LvalueRef ::bind ( & mut __tmp_17 ) , )
+                std_gamma_distribution_double_ :: operator_call_12_class_std_linear_congruential_engine_unsigned_long__48271__0__2147483647_ ( LvalueRef::bind(__object) , LvalueRef ::bind ( g ) , LvalueRef ::bind ( & mut __tmp_17 ) , )
             }
         };
         return (x)
@@ -5114,6 +5126,7 @@ impl std_negative_binomial_distribution_int_ {
         let mean: f64 = {
             temporary!(__tmp_18: std_gamma_distribution___param_type = ZeroInitialization::zero_init());
             {
+                let __object = &raw mut (*this).gamma_;
                 temporary!(
                     __tmp_18,
                     std_gamma_distribution___param_type::constructor_2(
@@ -5130,7 +5143,7 @@ impl std_negative_binomial_distribution_int_ {
                             ))
                     )
                 );
-                std_gamma_distribution_double_ :: operator_call_12_class_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ ( LvalueRef::bind(&raw mut ( * this ) . gamma_ ) , LvalueRef ::bind ( g ) , LvalueRef ::bind ( & mut __tmp_18 ) , )
+                std_gamma_distribution_double_ :: operator_call_12_class_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ ( LvalueRef::bind(__object) , LvalueRef ::bind ( g ) , LvalueRef ::bind ( & mut __tmp_18 ) , )
             }
         };
         object!(poisson, std_poisson_distribution_int_::constructor_2(mean));
@@ -5147,6 +5160,7 @@ impl std_negative_binomial_distribution_int_ {
         let mean: f64 = {
             temporary!(__tmp_19: std_gamma_distribution___param_type = ZeroInitialization::zero_init());
             {
+                let __object = &raw mut (*this).gamma_;
                 temporary!(
                     __tmp_19,
                     std_gamma_distribution___param_type::constructor_2(
@@ -5163,7 +5177,7 @@ impl std_negative_binomial_distribution_int_ {
                             ))
                     )
                 );
-                std_gamma_distribution_double_ :: operator_call_12_class_std_mersenne_twister_engine_unsigned_long__64__312__156__31__13043109905998158313__29__6148914691236517205__17__8202884508482404352__37__18444473444759240704__43__6364136223846793005_ ( LvalueRef::bind(&raw mut ( * this ) . gamma_ ) , LvalueRef ::bind ( g ) , LvalueRef ::bind ( & mut __tmp_19 ) , )
+                std_gamma_distribution_double_ :: operator_call_12_class_std_mersenne_twister_engine_unsigned_long__64__312__156__31__13043109905998158313__29__6148914691236517205__17__8202884508482404352__37__18444473444759240704__43__6364136223846793005_ ( LvalueRef::bind(__object) , LvalueRef ::bind ( g ) , LvalueRef ::bind ( & mut __tmp_19 ) , )
             }
         };
         object!(poisson, std_poisson_distribution_int_::constructor_2(mean));
@@ -5181,6 +5195,7 @@ impl std_negative_binomial_distribution_int_ {
         let mean: f64 = {
             temporary!(__tmp_20: std_gamma_distribution___param_type = ZeroInitialization::zero_init());
             {
+                let __object = &raw mut (*this).gamma_;
                 temporary!(
                     __tmp_20,
                     std_gamma_distribution___param_type::constructor_2(
@@ -5197,7 +5212,7 @@ impl std_negative_binomial_distribution_int_ {
                             ))
                     )
                 );
-                std_gamma_distribution_double_ :: operator_call_12_class_std_linear_congruential_engine_unsigned_long__48271__0__2147483647_ ( LvalueRef::bind(&raw mut ( * this ) . gamma_ ) , LvalueRef ::bind ( g ) , LvalueRef ::bind ( & mut __tmp_20 ) , )
+                std_gamma_distribution_double_ :: operator_call_12_class_std_linear_congruential_engine_unsigned_long__48271__0__2147483647_ ( LvalueRef::bind(__object) , LvalueRef ::bind ( g ) , LvalueRef ::bind ( & mut __tmp_20 ) , )
             }
         };
         object!(poisson, std_poisson_distribution_int_::constructor_2(mean));

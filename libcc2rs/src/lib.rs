@@ -4,7 +4,7 @@
 extern crate self as libcc2rs;
 
 mod reinterpret;
-pub use reinterpret::{ByteRepr, FieldBytes};
+pub use reinterpret::{ByteRepr, FieldBytes, bytes_cast};
 
 mod bit_field;
 pub use bit_field::{BitField, BitStorage, BitsPtr};
@@ -75,9 +75,10 @@ pub use member_ptr::{DataMemberPointer, MemberFunctionPointer};
 
 mod exception;
 pub use exception::{
-    Caught, Conversion, ElementsGuard, ExceptionPtr, Flow, NoExcept, ScopeGuard, TerminateFunction,
-    UnwindGuard, catch, current_exception, get_terminate, rethrow, rethrow_exception,
-    set_terminate, terminate, throw, throw_unsafe, uncaught_exceptions,
+    Caught, Conversion, ElementsGuard, ExceptionPtr, Flow, NoExcept, ReturnGuard, ScopeGuard,
+    TerminateFunction, UnwindGuard, catch, current_exception, get_terminate, get_unexpected,
+    rethrow, rethrow_exception, set_terminate, set_unexpected, terminate, throw, throw_unsafe,
+    uncaught_exceptions, unexpected,
 };
 
 pub mod coroutine;

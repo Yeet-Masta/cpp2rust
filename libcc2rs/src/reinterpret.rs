@@ -202,6 +202,14 @@ pub fn read_sized_bytes<T: ByteRepr>(buf: &[u8], start: usize, size: usize, lens
     T::array_from_bytes(&buf[start..start + size], lens)
 }
 
+/// The value of another type that has the same `size` bytes, as std::bit_cast
+/// gives. `lens` are the lengths of the arrays in an array.
+pub fn bytes_cast<F: ByteRepr, T: ByteRepr>(value: &F, size: usize, lens: &[usize]) -> T {
+    let mut buf = vec![0; size];
+    value.to_bytes(&mut buf);
+    T::array_from_bytes(&buf, lens)
+}
+
 macro_rules! impl_byte_repr {
     ($ty:ty) => {
         impl ByteRepr for $ty {
@@ -448,6 +456,10 @@ pub(crate) trait AllocOps {
     fn value_type(&self) -> Option<TypeId> {
         None
     }
+    // The struct that the Value of the storage holds.
+    fn as_root(&self, _value: &Weak<dyn Any>) -> Option<Weak<dyn Root>> {
+        None
+    }
     // The bytes that the elements of a vector can take before it is
     // reallocated, if it is not borrowed mutably. None for other storage,
     // which is never reallocated.
@@ -556,6 +568,15 @@ impl OriginalAlloc {
     // Whether the storage holds values that have no bytes.
     pub(crate) fn holds_objects(&self) -> bool {
         self.ops.holds_objects()
+    }
+
+    // The part of type T, e.g., a base, at byte `offset` of the struct of the
+    // storage.
+    pub(crate) fn part<T: ByteRepr>(&self, offset: usize) -> Option<Ptr<T>> {
+        let root = self.ops.as_root(self.value()?)?;
+        root.upgrade()?
+            .holds(offset, TypeId::of::<T>())
+            .then(|| Ptr::from_root(root.clone(), offset))
     }
 
     pub(crate) fn is_freed(&self) -> bool {
@@ -856,6 +877,11 @@ struct SingleOps<T>(PhantomData<fn() -> T>);
 impl<T: ByteRepr> AllocOps for SingleOps<T> {
     fn holds_objects(&self) -> bool {
         T::IS_OBJECT
+    }
+
+    fn as_root(&self, value: &Weak<dyn Any>) -> Option<Weak<dyn Root>> {
+        let value = value.upgrade()?.downcast::<RefCell<T>>().ok()?;
+        T::as_root(Rc::downgrade(&value))
     }
 
     fn read_bytes(&self, cell: &dyn Any, byte_offset: usize, buf: &mut [u8]) {

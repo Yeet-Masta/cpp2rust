@@ -254,10 +254,10 @@ impl Vec_Rec_ {
             Vec_Rec_::grow(LvalueRef::bind(this));
         }
         let mut p: *mut Rec = {
-            let __p: *mut Rec =
-                ((*this).d_.offset(((*this).n_) as isize) as *mut ::libc::c_void).cast();
+            temporary!(__tmp_1: Vec<libc::c_char> = ZeroInitialization::zero_init());
             {
-                temporary!(__tmp_1: Vec<libc::c_char> = ZeroInitialization::zero_init());
+                let __p: *mut Rec =
+                    ((*this).d_.offset(((*this).n_) as isize) as *mut ::libc::c_void).cast();
                 Rec::constructor_1(
                     __p,
                     *a_0,
@@ -271,9 +271,9 @@ impl Vec_Rec_ {
                             .to_vec()
                         }
                     )),
-                )
-            };
-            __p
+                );
+                __p
+            }
         };
         (*this).n_.prefix_inc();
         return LvalueRef::bind(&mut (*p));
@@ -289,10 +289,10 @@ impl Vec_Rec_ {
             Vec_Rec_::grow(LvalueRef::bind(this));
         }
         let mut p: *mut Rec = {
-            let __p: *mut Rec =
-                ((*this).d_.offset(((*this).n_) as isize) as *mut ::libc::c_void).cast();
+            temporary!(__tmp_3: Vec<libc::c_char> = ZeroInitialization::zero_init());
             {
-                temporary!(__tmp_3: Vec<libc::c_char> = ZeroInitialization::zero_init());
+                let __p: *mut Rec =
+                    ((*this).d_.offset(((*this).n_) as isize) as *mut ::libc::c_void).cast();
                 Rec::constructor_1(
                     __p,
                     *a_0,
@@ -306,9 +306,9 @@ impl Vec_Rec_ {
                             .to_vec()
                         }
                     )),
-                )
-            };
-            __p
+                );
+                __p
+            }
         };
         (*this).n_.prefix_inc();
         return LvalueRef::bind(&mut (*p));
@@ -702,9 +702,9 @@ unsafe fn main_0() -> i32 {
     Destructible::destroy(ReferenceBinding::bind_lvalue(t));
     let mut m: *mut ::libc::c_void = c_malloc(::std::mem::size_of::<Rec>());
     let mut x: *mut Rec = {
-        let __p: *mut Rec = (m).cast();
+        temporary!(__tmp_18: Vec<libc::c_char> = ZeroInitialization::zero_init());
         {
-            temporary!(__tmp_18: Vec<libc::c_char> = ZeroInitialization::zero_init());
+            let __p: *mut Rec = (m).cast();
             Rec::constructor_1(
                 __p,
                 9,
@@ -718,9 +718,9 @@ unsafe fn main_0() -> i32 {
                     )
                     .to_vec()
                 )),
-            )
-        };
-        __p
+            );
+            __p
+        }
     };
     {
         let __s = ::std::slice::from_raw_parts(c"9".as_ptr(), libc::strlen(c"9".as_ptr())).to_vec();

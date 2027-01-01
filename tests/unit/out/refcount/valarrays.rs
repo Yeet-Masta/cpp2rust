@@ -42,19 +42,20 @@ impl std_valarray_bool_ {
     }
     pub fn operator_not(this: LvalueRef<Const<Self>>, __return: Ptr<std_valarray_bool_>) {
         let this = this.const_cast();
-        object!(
-            result,
-            std_valarray_bool_::constructor_2(field!(this, size_).read())
-        );
+        let result: Ptr<std_valarray_bool_> = __return.clone();
+        std_valarray_bool_::constructor_2(__return.clone(), field!(this, size_).read());
+        let _returned_result = ::libcc2rs::ReturnGuard::new({
+            let __object = __return.clone();
+            move || {
+                Destructible::destroy(ReferenceBinding::bind_lvalue(__object.offset(0)));
+            }
+        });
         {
             let mut i: usize = 0_usize;
             'loop_: while i < field!(this, size_).read() {
                 'for_body: {
                     ({
-                        std_valarray_bool_::operator_index_21(
-                            LvalueRef::bind(result.as_pointer()),
-                            i,
-                        )
+                        std_valarray_bool_::operator_index_21(LvalueRef::bind((result).clone()), i)
                     })
                     .as_pointer()
                     .write(!(elem!(field!(this, data_).cloned(), i).read()));
@@ -62,7 +63,7 @@ impl std_valarray_bool_ {
                 i.prefix_inc();
             }
         }
-        std_valarray_bool_::constructor_6(__return.clone(), RvalueRef::bind(result.as_pointer()));
+        _returned_result.release();
         return;
     }
     pub fn size(this: LvalueRef<Const<Self>>) -> usize {
@@ -475,21 +476,25 @@ impl std_valarray_double_ {
         mut f: FnPtr<fn(f64) -> f64>,
     ) {
         let this = this.const_cast();
-        object!(
-            result,
-            std_valarray_double_::constructor_2(field!(this, size_).read())
-        );
+        let result: Ptr<std_valarray_double_> = __return.clone();
+        std_valarray_double_::constructor_2(__return.clone(), field!(this, size_).read());
+        let _returned_result = ::libcc2rs::ReturnGuard::new({
+            let __object = __return.clone();
+            move || {
+                Destructible::destroy(ReferenceBinding::bind_lvalue(__object.offset(0)));
+            }
+        });
         {
             let mut i: usize = 0_usize;
             'loop_: while i < field!(this, size_).read() {
                 'for_body: {
                     let __rhs = { f.call(elem!(field!(this, data_).cloned(), i).read()) };
-                    elem!({ (*result.borrow()).data_.clone() }, i).write(__rhs);
+                    elem!(field!(result, data_).cloned(), i).write(__rhs);
                 }
                 i.prefix_inc();
             }
         }
-        std_valarray_double_::constructor_6(__return.clone(), RvalueRef::bind(result.as_pointer()));
+        _returned_result.release();
         return;
     }
     pub fn resize(this: LvalueRef<Self>, mut size: usize, mut value: f64) {
@@ -829,21 +834,25 @@ impl std_valarray_int_ {
     }
     pub fn operator_neg(this: LvalueRef<Const<Self>>, __return: Ptr<std_valarray_int_>) {
         let this = this.const_cast();
-        object!(
-            result,
-            std_valarray_int_::constructor_2(field!(this, size_).read())
-        );
+        let result: Ptr<std_valarray_int_> = __return.clone();
+        std_valarray_int_::constructor_2(__return.clone(), field!(this, size_).read());
+        let _returned_result = ::libcc2rs::ReturnGuard::new({
+            let __object = __return.clone();
+            move || {
+                Destructible::destroy(ReferenceBinding::bind_lvalue(__object.offset(0)));
+            }
+        });
         {
             let mut i: usize = 0_usize;
             'loop_: while i < field!(this, size_).read() {
                 'for_body: {
-                    elem!({ (*result.borrow()).data_.clone() }, i)
+                    elem!(field!(result, data_).cloned(), i)
                         .write(-(elem!(field!(this, data_).cloned(), i).read()));
                 }
                 i.prefix_inc();
             }
         }
-        std_valarray_int_::constructor_6(__return.clone(), RvalueRef::bind(result.as_pointer()));
+        _returned_result.release();
         return;
     }
     pub fn size(this: LvalueRef<Const<Self>>) -> usize {
@@ -929,37 +938,42 @@ impl std_valarray_int_ {
     }
     pub fn shift(this: LvalueRef<Const<Self>>, __return: Ptr<std_valarray_int_>, mut n: i32) {
         let this = this.const_cast();
-        object!(
-            result,
-            std_valarray_int_::constructor_2(field!(this, size_).read())
-        );
+        let result: Ptr<std_valarray_int_> = __return.clone();
+        std_valarray_int_::constructor_2(__return.clone(), field!(this, size_).read());
+        let _returned_result = ::libcc2rs::ReturnGuard::new({
+            let __object = __return.clone();
+            move || {
+                Destructible::destroy(ReferenceBinding::bind_lvalue(__object.offset(0)));
+            }
+        });
         {
             let mut i: usize = 0_usize;
             'loop_: while i < field!(this, size_).read() {
                 'for_body: {
                     let mut from: usize = (i).wrapping_add((n as isize) as usize);
                     if from < field!(this, size_).read() {
-                        elem!({ (*result.borrow()).data_.clone() }, i)
+                        elem!(field!(result, data_).cloned(), i)
                             .write(elem!(field!(this, data_).cloned(), from).read());
                     }
                 }
                 i.prefix_inc();
             }
         }
-        std_valarray_int_::constructor_6(__return.clone(), RvalueRef::bind(result.as_pointer()));
+        _returned_result.release();
         return;
     }
     pub fn cshift(this: LvalueRef<Const<Self>>, __return: Ptr<std_valarray_int_>, mut n: i32) {
         let this = this.const_cast();
-        object!(
-            result,
-            std_valarray_int_::constructor_2(field!(this, size_).read())
-        );
+        let result: Ptr<std_valarray_int_> = __return.clone();
+        std_valarray_int_::constructor_2(__return.clone(), field!(this, size_).read());
+        let _returned_result = ::libcc2rs::ReturnGuard::new({
+            let __object = __return.clone();
+            move || {
+                Destructible::destroy(ReferenceBinding::bind_lvalue(__object.offset(0)));
+            }
+        });
         if field!(this, size_).read() == 0_usize {
-            std_valarray_int_::constructor_6(
-                __return.clone(),
-                RvalueRef::bind(result.as_pointer()),
-            );
+            _returned_result.release();
             return;
         }
         let mut size: isize = field!(this, size_).read() as isize;
@@ -971,7 +985,7 @@ impl std_valarray_int_ {
             let mut i: usize = 0_usize;
             'loop_: while i < field!(this, size_).read() {
                 'for_body: {
-                    elem!({ (*result.borrow()).data_.clone() }, i).write(
+                    elem!(field!(result, data_).cloned(), i).write(
                         elem!(
                             field!(this, data_).cloned(),
                             ((i).wrapping_add(first as usize))
@@ -983,7 +997,7 @@ impl std_valarray_int_ {
                 i.prefix_inc();
             }
         }
-        std_valarray_int_::constructor_6(__return.clone(), RvalueRef::bind(result.as_pointer()));
+        _returned_result.release();
         return;
     }
     pub fn cpp2rust_data_66(this: LvalueRef<Const<Self>>) -> Ptr<i32> {
@@ -1024,7 +1038,14 @@ impl std_valarray_int_ {
                 i.prefix_inc();
             }
         }
-        object!(result, std_cpp2rust_indices::constructor_1(size));
+        let result: Ptr<std_cpp2rust_indices> = __return.clone();
+        std_cpp2rust_indices::constructor_1(__return.clone(), size);
+        let _returned_result = ::libcc2rs::ReturnGuard::new({
+            let __object = __return.clone();
+            move || {
+                Destructible::destroy(ReferenceBinding::bind_lvalue(__object.offset(0)));
+            }
+        });
         let mut selected: usize = 0_usize;
         {
             let mut i: usize = 0_usize;
@@ -1039,7 +1060,7 @@ impl std_valarray_int_ {
                     {
                         {
                             std_cpp2rust_indices::set(
-                                LvalueRef::bind(result.as_pointer()),
+                                LvalueRef::bind((result).clone()),
                                 selected.postfix_inc(),
                                 i,
                             )
@@ -1049,7 +1070,7 @@ impl std_valarray_int_ {
                 i.prefix_inc();
             }
         }
-        std_cpp2rust_indices::constructor_2(__return.clone(), LvalueRef::bind(result.as_pointer()));
+        _returned_result.release();
         return;
     }
     fn get_indices_71(
@@ -1057,12 +1078,16 @@ impl std_valarray_int_ {
         indices: LvalueRef<Const<std_valarray_unsigned_long_>>,
     ) {
         let indices = indices.const_cast();
-        object!(
-            result,
-            std_cpp2rust_indices::constructor_1({
-                std_valarray_unsigned_long_::size(LvalueRef::bind((indices).clone()))
-            })
-        );
+        let result: Ptr<std_cpp2rust_indices> = __return.clone();
+        std_cpp2rust_indices::constructor_1(__return.clone(), {
+            std_valarray_unsigned_long_::size(LvalueRef::bind((indices).clone()))
+        });
+        let _returned_result = ::libcc2rs::ReturnGuard::new({
+            let __object = __return.clone();
+            move || {
+                Destructible::destroy(ReferenceBinding::bind_lvalue(__object.offset(0)));
+            }
+        });
         {
             let mut i: usize = 0_usize;
             'loop_: while { i } < {
@@ -1071,7 +1096,7 @@ impl std_valarray_int_ {
                 'for_body: {
                     {
                         std_cpp2rust_indices::set(
-                            LvalueRef::bind(result.as_pointer()),
+                            LvalueRef::bind((result).clone()),
                             i,
                             (({
                                 std_valarray_unsigned_long_::operator_index_22(
@@ -1087,7 +1112,7 @@ impl std_valarray_int_ {
                 i.prefix_inc();
             }
         }
-        std_cpp2rust_indices::constructor_2(__return.clone(), LvalueRef::bind(result.as_pointer()));
+        _returned_result.release();
         return;
     }
     fn select_68_class_std_indirect_array_int_(
@@ -2154,7 +2179,14 @@ impl std_gslice {
                 i.prefix_inc();
             }
         }
-        object!(result, std_cpp2rust_indices::constructor_1(size));
+        let result: Ptr<std_cpp2rust_indices> = __return.clone();
+        std_cpp2rust_indices::constructor_1(__return.clone(), size);
+        let _returned_result = ::libcc2rs::ReturnGuard::new({
+            let __object = __return.clone();
+            move || {
+                Destructible::destroy(ReferenceBinding::bind_lvalue(__object.offset(0)));
+            }
+        });
         {
             let mut i: usize = 0_usize;
             'loop_: while i < size {
@@ -2209,12 +2241,12 @@ impl std_gslice {
                             j.prefix_dec();
                         }
                     }
-                    ({ std_cpp2rust_indices::set(LvalueRef::bind(result.as_pointer()), i, index) });
+                    ({ std_cpp2rust_indices::set(LvalueRef::bind((result).clone()), i, index) });
                 }
                 i.prefix_inc();
             }
         }
-        std_cpp2rust_indices::constructor_2(__return.clone(), LvalueRef::bind(result.as_pointer()));
+        _returned_result.release();
         return;
     }
     pub fn constructor_4(this: Ptr<Self>, _a0: LvalueRef<Const<std_gslice>>) {
@@ -2260,12 +2292,16 @@ pub fn operator_mul_11(
 ) {
     let a = a.const_cast();
     let b = b.const_cast();
-    object!(
-        result,
-        std_valarray_double_::constructor_2({
-            std_valarray_double_::size(LvalueRef::bind((a).clone()))
-        })
-    );
+    let result: Ptr<std_valarray_double_> = __return.clone();
+    std_valarray_double_::constructor_2(__return.clone(), {
+        std_valarray_double_::size(LvalueRef::bind((a).clone()))
+    });
+    let _returned_result = ::libcc2rs::ReturnGuard::new({
+        let __object = __return.clone();
+        move || {
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__object.offset(0)));
+        }
+    });
     {
         let mut i: usize = 0_usize;
         'loop_: while { i } < { { std_valarray_double_::size(LvalueRef::bind((a).clone())) } } {
@@ -2279,16 +2315,14 @@ pub fn operator_mul_11(
                         .const_cast()
                         .read()
                 };
-                ({
-                    std_valarray_double_::operator_index_21(LvalueRef::bind(result.as_pointer()), i)
-                })
-                .as_pointer()
-                .write(__rhs);
+                ({ std_valarray_double_::operator_index_21(LvalueRef::bind((result).clone()), i) })
+                    .as_pointer()
+                    .write(__rhs);
             }
             i.prefix_inc();
         }
     }
-    std_valarray_double_::constructor_6(__return.clone(), RvalueRef::bind(result.as_pointer()));
+    _returned_result.release();
     return;
 }
 pub fn operator_rem_12(
@@ -2298,12 +2332,16 @@ pub fn operator_rem_12(
 ) {
     let a = a.const_cast();
     let b = b.const_cast();
-    object!(
-        result,
-        std_valarray_int_::constructor_2({
-            std_valarray_int_::size(LvalueRef::bind((a).clone()))
-        })
-    );
+    let result: Ptr<std_valarray_int_> = __return.clone();
+    std_valarray_int_::constructor_2(__return.clone(), {
+        std_valarray_int_::size(LvalueRef::bind((a).clone()))
+    });
+    let _returned_result = ::libcc2rs::ReturnGuard::new({
+        let __object = __return.clone();
+        move || {
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__object.offset(0)));
+        }
+    });
     {
         let mut i: usize = 0_usize;
         'loop_: while { i } < { { std_valarray_int_::size(LvalueRef::bind((a).clone())) } } {
@@ -2313,14 +2351,14 @@ pub fn operator_rem_12(
                         .const_cast()
                         .read()
                 } % { b.read() };
-                ({ std_valarray_int_::operator_index_21(LvalueRef::bind(result.as_pointer()), i) })
+                ({ std_valarray_int_::operator_index_21(LvalueRef::bind((result).clone()), i) })
                     .as_pointer()
                     .write(__rhs);
             }
             i.prefix_inc();
         }
     }
-    std_valarray_int_::constructor_6(__return.clone(), RvalueRef::bind(result.as_pointer()));
+    _returned_result.release();
     return;
 }
 pub fn operator_add_13(
@@ -2330,12 +2368,16 @@ pub fn operator_add_13(
 ) {
     let a = a.const_cast();
     let b = b.const_cast();
-    object!(
-        result,
-        std_valarray_double_::constructor_2({
-            std_valarray_double_::size(LvalueRef::bind((a).clone()))
-        })
-    );
+    let result: Ptr<std_valarray_double_> = __return.clone();
+    std_valarray_double_::constructor_2(__return.clone(), {
+        std_valarray_double_::size(LvalueRef::bind((a).clone()))
+    });
+    let _returned_result = ::libcc2rs::ReturnGuard::new({
+        let __object = __return.clone();
+        move || {
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__object.offset(0)));
+        }
+    });
     {
         let mut i: usize = 0_usize;
         'loop_: while { i } < { { std_valarray_double_::size(LvalueRef::bind((a).clone())) } } {
@@ -2349,16 +2391,14 @@ pub fn operator_add_13(
                         .const_cast()
                         .read()
                 };
-                ({
-                    std_valarray_double_::operator_index_21(LvalueRef::bind(result.as_pointer()), i)
-                })
-                .as_pointer()
-                .write(__rhs);
+                ({ std_valarray_double_::operator_index_21(LvalueRef::bind((result).clone()), i) })
+                    .as_pointer()
+                    .write(__rhs);
             }
             i.prefix_inc();
         }
     }
-    std_valarray_double_::constructor_6(__return.clone(), RvalueRef::bind(result.as_pointer()));
+    _returned_result.release();
     return;
 }
 pub fn operator_add_14(
@@ -2368,12 +2408,16 @@ pub fn operator_add_14(
 ) {
     let a = a.const_cast();
     let b = b.const_cast();
-    object!(
-        result,
-        std_valarray_int_::constructor_2({
-            std_valarray_int_::size(LvalueRef::bind((a).clone()))
-        })
-    );
+    let result: Ptr<std_valarray_int_> = __return.clone();
+    std_valarray_int_::constructor_2(__return.clone(), {
+        std_valarray_int_::size(LvalueRef::bind((a).clone()))
+    });
+    let _returned_result = ::libcc2rs::ReturnGuard::new({
+        let __object = __return.clone();
+        move || {
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__object.offset(0)));
+        }
+    });
     {
         let mut i: usize = 0_usize;
         'loop_: while { i } < { { std_valarray_int_::size(LvalueRef::bind((a).clone())) } } {
@@ -2383,14 +2427,14 @@ pub fn operator_add_14(
                         .const_cast()
                         .read()
                 } + { b.read() };
-                ({ std_valarray_int_::operator_index_21(LvalueRef::bind(result.as_pointer()), i) })
+                ({ std_valarray_int_::operator_index_21(LvalueRef::bind((result).clone()), i) })
                     .as_pointer()
                     .write(__rhs);
             }
             i.prefix_inc();
         }
     }
-    std_valarray_int_::constructor_6(__return.clone(), RvalueRef::bind(result.as_pointer()));
+    _returned_result.release();
     return;
 }
 pub fn operator_sub_15(
@@ -2400,12 +2444,16 @@ pub fn operator_sub_15(
 ) {
     let a = a.const_cast();
     let b = b.const_cast();
-    object!(
-        result,
-        std_valarray_int_::constructor_2({
-            std_valarray_int_::size(LvalueRef::bind((a).clone()))
-        })
-    );
+    let result: Ptr<std_valarray_int_> = __return.clone();
+    std_valarray_int_::constructor_2(__return.clone(), {
+        std_valarray_int_::size(LvalueRef::bind((a).clone()))
+    });
+    let _returned_result = ::libcc2rs::ReturnGuard::new({
+        let __object = __return.clone();
+        move || {
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__object.offset(0)));
+        }
+    });
     {
         let mut i: usize = 0_usize;
         'loop_: while { i } < { { std_valarray_int_::size(LvalueRef::bind((a).clone())) } } {
@@ -2419,14 +2467,14 @@ pub fn operator_sub_15(
                         .const_cast()
                         .read()
                 };
-                ({ std_valarray_int_::operator_index_21(LvalueRef::bind(result.as_pointer()), i) })
+                ({ std_valarray_int_::operator_index_21(LvalueRef::bind((result).clone()), i) })
                     .as_pointer()
                     .write(__rhs);
             }
             i.prefix_inc();
         }
     }
-    std_valarray_int_::constructor_6(__return.clone(), RvalueRef::bind(result.as_pointer()));
+    _returned_result.release();
     return;
 }
 pub fn operator_sub_16(
@@ -2436,12 +2484,16 @@ pub fn operator_sub_16(
 ) {
     let a = a.const_cast();
     let b = b.const_cast();
-    object!(
-        result,
-        std_valarray_double_::constructor_2({
-            std_valarray_double_::size(LvalueRef::bind((b).clone()))
-        })
-    );
+    let result: Ptr<std_valarray_double_> = __return.clone();
+    std_valarray_double_::constructor_2(__return.clone(), {
+        std_valarray_double_::size(LvalueRef::bind((b).clone()))
+    });
+    let _returned_result = ::libcc2rs::ReturnGuard::new({
+        let __object = __return.clone();
+        move || {
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__object.offset(0)));
+        }
+    });
     {
         let mut i: usize = 0_usize;
         'loop_: while { i } < { { std_valarray_double_::size(LvalueRef::bind((b).clone())) } } {
@@ -2451,16 +2503,14 @@ pub fn operator_sub_16(
                         .const_cast()
                         .read()
                 };
-                ({
-                    std_valarray_double_::operator_index_21(LvalueRef::bind(result.as_pointer()), i)
-                })
-                .as_pointer()
-                .write(__rhs);
+                ({ std_valarray_double_::operator_index_21(LvalueRef::bind((result).clone()), i) })
+                    .as_pointer()
+                    .write(__rhs);
             }
             i.prefix_inc();
         }
     }
-    std_valarray_double_::constructor_6(__return.clone(), RvalueRef::bind(result.as_pointer()));
+    _returned_result.release();
     return;
 }
 pub fn operator_shl_17(
@@ -2470,12 +2520,16 @@ pub fn operator_shl_17(
 ) {
     let a = a.const_cast();
     let b = b.const_cast();
-    object!(
-        result,
-        std_valarray_int_::constructor_2({
-            std_valarray_int_::size(LvalueRef::bind((a).clone()))
-        })
-    );
+    let result: Ptr<std_valarray_int_> = __return.clone();
+    std_valarray_int_::constructor_2(__return.clone(), {
+        std_valarray_int_::size(LvalueRef::bind((a).clone()))
+    });
+    let _returned_result = ::libcc2rs::ReturnGuard::new({
+        let __object = __return.clone();
+        move || {
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__object.offset(0)));
+        }
+    });
     {
         let mut i: usize = 0_usize;
         'loop_: while { i } < { { std_valarray_int_::size(LvalueRef::bind((a).clone())) } } {
@@ -2485,14 +2539,14 @@ pub fn operator_shl_17(
                         .const_cast()
                         .read()
                 } << { b.read() };
-                ({ std_valarray_int_::operator_index_21(LvalueRef::bind(result.as_pointer()), i) })
+                ({ std_valarray_int_::operator_index_21(LvalueRef::bind((result).clone()), i) })
                     .as_pointer()
                     .write(__rhs);
             }
             i.prefix_inc();
         }
     }
-    std_valarray_int_::constructor_6(__return.clone(), RvalueRef::bind(result.as_pointer()));
+    _returned_result.release();
     return;
 }
 pub fn operator_eq_18(
@@ -2502,12 +2556,16 @@ pub fn operator_eq_18(
 ) {
     let a = a.const_cast();
     let b = b.const_cast();
-    object!(
-        result,
-        std_valarray_bool_::constructor_2({
-            std_valarray_int_::size(LvalueRef::bind((a).clone()))
-        })
-    );
+    let result: Ptr<std_valarray_bool_> = __return.clone();
+    std_valarray_bool_::constructor_2(__return.clone(), {
+        std_valarray_int_::size(LvalueRef::bind((a).clone()))
+    });
+    let _returned_result = ::libcc2rs::ReturnGuard::new({
+        let __object = __return.clone();
+        move || {
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__object.offset(0)));
+        }
+    });
     {
         let mut i: usize = 0_usize;
         'loop_: while { i } < { { std_valarray_int_::size(LvalueRef::bind((a).clone())) } } {
@@ -2521,16 +2579,14 @@ pub fn operator_eq_18(
                         .const_cast()
                         .read()
                 };
-                ({
-                    std_valarray_bool_::operator_index_21(LvalueRef::bind(result.as_pointer()), i)
-                })
-                .as_pointer()
-                .write(__rhs);
+                ({ std_valarray_bool_::operator_index_21(LvalueRef::bind((result).clone()), i) })
+                    .as_pointer()
+                    .write(__rhs);
             }
             i.prefix_inc();
         }
     }
-    std_valarray_bool_::constructor_6(__return.clone(), RvalueRef::bind(result.as_pointer()));
+    _returned_result.release();
     return;
 }
 pub fn operator_eq_19(
@@ -2540,12 +2596,16 @@ pub fn operator_eq_19(
 ) {
     let a = a.const_cast();
     let b = b.const_cast();
-    object!(
-        result,
-        std_valarray_bool_::constructor_2({
-            std_valarray_double_::size(LvalueRef::bind((a).clone()))
-        })
-    );
+    let result: Ptr<std_valarray_bool_> = __return.clone();
+    std_valarray_bool_::constructor_2(__return.clone(), {
+        std_valarray_double_::size(LvalueRef::bind((a).clone()))
+    });
+    let _returned_result = ::libcc2rs::ReturnGuard::new({
+        let __object = __return.clone();
+        move || {
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__object.offset(0)));
+        }
+    });
     {
         let mut i: usize = 0_usize;
         'loop_: while { i } < { { std_valarray_double_::size(LvalueRef::bind((a).clone())) } } {
@@ -2559,16 +2619,14 @@ pub fn operator_eq_19(
                         .const_cast()
                         .read()
                 };
-                ({
-                    std_valarray_bool_::operator_index_21(LvalueRef::bind(result.as_pointer()), i)
-                })
-                .as_pointer()
-                .write(__rhs);
+                ({ std_valarray_bool_::operator_index_21(LvalueRef::bind((result).clone()), i) })
+                    .as_pointer()
+                    .write(__rhs);
             }
             i.prefix_inc();
         }
     }
-    std_valarray_bool_::constructor_6(__return.clone(), RvalueRef::bind(result.as_pointer()));
+    _returned_result.release();
     return;
 }
 pub fn operator_ne_20(
@@ -2578,12 +2636,16 @@ pub fn operator_ne_20(
 ) {
     let a = a.const_cast();
     let b = b.const_cast();
-    object!(
-        result,
-        std_valarray_bool_::constructor_2({
-            std_valarray_double_::size(LvalueRef::bind((a).clone()))
-        })
-    );
+    let result: Ptr<std_valarray_bool_> = __return.clone();
+    std_valarray_bool_::constructor_2(__return.clone(), {
+        std_valarray_double_::size(LvalueRef::bind((a).clone()))
+    });
+    let _returned_result = ::libcc2rs::ReturnGuard::new({
+        let __object = __return.clone();
+        move || {
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__object.offset(0)));
+        }
+    });
     {
         let mut i: usize = 0_usize;
         'loop_: while { i } < { { std_valarray_double_::size(LvalueRef::bind((a).clone())) } } {
@@ -2597,16 +2659,14 @@ pub fn operator_ne_20(
                         .const_cast()
                         .read()
                 };
-                ({
-                    std_valarray_bool_::operator_index_21(LvalueRef::bind(result.as_pointer()), i)
-                })
-                .as_pointer()
-                .write(__rhs);
+                ({ std_valarray_bool_::operator_index_21(LvalueRef::bind((result).clone()), i) })
+                    .as_pointer()
+                    .write(__rhs);
             }
             i.prefix_inc();
         }
     }
-    std_valarray_bool_::constructor_6(__return.clone(), RvalueRef::bind(result.as_pointer()));
+    _returned_result.release();
     return;
 }
 pub fn operator_gt_21(
@@ -2616,12 +2676,16 @@ pub fn operator_gt_21(
 ) {
     let a = a.const_cast();
     let b = b.const_cast();
-    object!(
-        result,
-        std_valarray_bool_::constructor_2({
-            std_valarray_int_::size(LvalueRef::bind((a).clone()))
-        })
-    );
+    let result: Ptr<std_valarray_bool_> = __return.clone();
+    std_valarray_bool_::constructor_2(__return.clone(), {
+        std_valarray_int_::size(LvalueRef::bind((a).clone()))
+    });
+    let _returned_result = ::libcc2rs::ReturnGuard::new({
+        let __object = __return.clone();
+        move || {
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__object.offset(0)));
+        }
+    });
     {
         let mut i: usize = 0_usize;
         'loop_: while { i } < { { std_valarray_int_::size(LvalueRef::bind((a).clone())) } } {
@@ -2631,26 +2695,28 @@ pub fn operator_gt_21(
                         .const_cast()
                         .read()
                 } > { b.read() };
-                ({
-                    std_valarray_bool_::operator_index_21(LvalueRef::bind(result.as_pointer()), i)
-                })
-                .as_pointer()
-                .write(__rhs);
+                ({ std_valarray_bool_::operator_index_21(LvalueRef::bind((result).clone()), i) })
+                    .as_pointer()
+                    .write(__rhs);
             }
             i.prefix_inc();
         }
     }
-    std_valarray_bool_::constructor_6(__return.clone(), RvalueRef::bind(result.as_pointer()));
+    _returned_result.release();
     return;
 }
 pub fn abs_22(__return: Ptr<std_valarray_double_>, x: LvalueRef<Const<std_valarray_double_>>) {
     let x = x.const_cast();
-    object!(
-        result,
-        std_valarray_double_::constructor_2({
-            std_valarray_double_::size(LvalueRef::bind((x).clone()))
-        })
-    );
+    let result: Ptr<std_valarray_double_> = __return.clone();
+    std_valarray_double_::constructor_2(__return.clone(), {
+        std_valarray_double_::size(LvalueRef::bind((x).clone()))
+    });
+    let _returned_result = ::libcc2rs::ReturnGuard::new({
+        let __object = __return.clone();
+        move || {
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__object.offset(0)));
+        }
+    });
     {
         let mut i: usize = 0_usize;
         'loop_: while { i } < { { std_valarray_double_::size(LvalueRef::bind((x).clone())) } } {
@@ -2661,26 +2727,28 @@ pub fn abs_22(__return: Ptr<std_valarray_double_>, x: LvalueRef<Const<std_valarr
                 .const_cast()
                 .read())
                 .abs();
-                ({
-                    std_valarray_double_::operator_index_21(LvalueRef::bind(result.as_pointer()), i)
-                })
-                .as_pointer()
-                .write(__rhs);
+                ({ std_valarray_double_::operator_index_21(LvalueRef::bind((result).clone()), i) })
+                    .as_pointer()
+                    .write(__rhs);
             }
             i.prefix_inc();
         }
     }
-    std_valarray_double_::constructor_6(__return.clone(), RvalueRef::bind(result.as_pointer()));
+    _returned_result.release();
     return;
 }
 pub fn sqrt_23(__return: Ptr<std_valarray_double_>, x: LvalueRef<Const<std_valarray_double_>>) {
     let x = x.const_cast();
-    object!(
-        result,
-        std_valarray_double_::constructor_2({
-            std_valarray_double_::size(LvalueRef::bind((x).clone()))
-        })
-    );
+    let result: Ptr<std_valarray_double_> = __return.clone();
+    std_valarray_double_::constructor_2(__return.clone(), {
+        std_valarray_double_::size(LvalueRef::bind((x).clone()))
+    });
+    let _returned_result = ::libcc2rs::ReturnGuard::new({
+        let __object = __return.clone();
+        move || {
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__object.offset(0)));
+        }
+    });
     {
         let mut i: usize = 0_usize;
         'loop_: while { i } < { { std_valarray_double_::size(LvalueRef::bind((x).clone())) } } {
@@ -2691,16 +2759,14 @@ pub fn sqrt_23(__return: Ptr<std_valarray_double_>, x: LvalueRef<Const<std_valar
                 .const_cast()
                 .read())
                 .sqrt();
-                ({
-                    std_valarray_double_::operator_index_21(LvalueRef::bind(result.as_pointer()), i)
-                })
-                .as_pointer()
-                .write(__rhs);
+                ({ std_valarray_double_::operator_index_21(LvalueRef::bind((result).clone()), i) })
+                    .as_pointer()
+                    .write(__rhs);
             }
             i.prefix_inc();
         }
     }
-    std_valarray_double_::constructor_6(__return.clone(), RvalueRef::bind(result.as_pointer()));
+    _returned_result.release();
     return;
 }
 pub fn pow_24(
@@ -2710,12 +2776,16 @@ pub fn pow_24(
 ) {
     let a = a.const_cast();
     let b = b.const_cast();
-    object!(
-        result,
-        std_valarray_double_::constructor_2({
-            std_valarray_double_::size(LvalueRef::bind((a).clone()))
-        })
-    );
+    let result: Ptr<std_valarray_double_> = __return.clone();
+    std_valarray_double_::constructor_2(__return.clone(), {
+        std_valarray_double_::size(LvalueRef::bind((a).clone()))
+    });
+    let _returned_result = ::libcc2rs::ReturnGuard::new({
+        let __object = __return.clone();
+        move || {
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__object.offset(0)));
+        }
+    });
     {
         let mut i: usize = 0_usize;
         'loop_: while { i } < { { std_valarray_double_::size(LvalueRef::bind((a).clone())) } } {
@@ -2726,16 +2796,14 @@ pub fn pow_24(
                 .const_cast()
                 .read())
                 .powf(b.read());
-                ({
-                    std_valarray_double_::operator_index_21(LvalueRef::bind(result.as_pointer()), i)
-                })
-                .as_pointer()
-                .write(__rhs);
+                ({ std_valarray_double_::operator_index_21(LvalueRef::bind((result).clone()), i) })
+                    .as_pointer()
+                    .write(__rhs);
             }
             i.prefix_inc();
         }
     }
-    std_valarray_double_::constructor_6(__return.clone(), RvalueRef::bind(result.as_pointer()));
+    _returned_result.release();
     return;
 }
 pub fn swap_25(a: LvalueRef<std_valarray_double_>, b: LvalueRef<std_valarray_double_>) {
@@ -2906,10 +2974,14 @@ impl Matrix {
     ) {
         let this = this.const_cast();
         let v = v.const_cast();
-        object!(
-            out,
-            std_valarray_double_::constructor_2(field!(this, r_).read())
-        );
+        let out: Ptr<std_valarray_double_> = __return.clone();
+        std_valarray_double_::constructor_2(__return.clone(), field!(this, r_).read());
+        let _returned_out = ::libcc2rs::ReturnGuard::new({
+            let __object = __return.clone();
+            move || {
+                Destructible::destroy(ReferenceBinding::bind_lvalue(__object.offset(0)));
+            }
+        });
         {
             let mut i: usize = 0_usize;
             'loop_: while i < field!(this, r_).read() {
@@ -2947,7 +3019,7 @@ impl Matrix {
                         };
                         ({
                             std_valarray_double_::operator_index_21(
-                                LvalueRef::bind(out.as_pointer()),
+                                LvalueRef::bind((out).clone()),
                                 i,
                             )
                         })
@@ -2958,7 +3030,7 @@ impl Matrix {
                 i.prefix_inc();
             }
         }
-        std_valarray_double_::constructor_6(__return.clone(), RvalueRef::bind(out.as_pointer()));
+        _returned_out.release();
         return;
     }
     pub fn data(this: LvalueRef<Const<Self>>) -> LvalueRef<Const<std_valarray_double_>> {
@@ -3090,6 +3162,7 @@ fn main_0() -> i32 {
         temporary!(__tmp_22: Value<std_valarray_double_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
             temporary!(__tmp_22, {
+                let __object = m.as_pointer();
                 temporary!(
                     __tmp_23,
                     std_valarray_double_::constructor_7(
@@ -3108,7 +3181,7 @@ fn main_0() -> i32 {
                     )
                 );
                 Matrix::times(
-                    LvalueRef::bind(m.as_pointer()),
+                    LvalueRef::bind(__object),
                     __tmp_22.as_pointer(),
                     LvalueRef::bind(__tmp_23.as_pointer()),
                 )
@@ -3200,6 +3273,7 @@ fn main_0() -> i32 {
             temporary!(__tmp_35 = Rc::new(RefCell::new(-1_i32)));
             std_mask_array_int_::operator_assign_6(
                 LvalueRef::bind(temporary!(__tmp_32, {
+                    let __object = v.as_pointer();
                     temporary!(__tmp_33, {
                         temporary!(__tmp_34 = Rc::new(RefCell::new(4)));
                         operator_gt_21(
@@ -3209,7 +3283,7 @@ fn main_0() -> i32 {
                         )
                     });
                     std_valarray_int_::operator_index_27(
-                        LvalueRef::bind(v.as_pointer()),
+                        LvalueRef::bind(__object),
                         __tmp_32.as_pointer(),
                         LvalueRef::bind(__tmp_33.as_pointer()),
                     )

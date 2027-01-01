@@ -32,9 +32,6 @@ impl std_exception {
             if __type == ::std::any::TypeId::of::<()>() {
                 return Some(Box::new(__p.to_any().clone()));
             }
-            if __type == ::std::any::TypeId::of::<std_exception>() {
-                return Some(Box::new(__p.clone()));
-            }
             None
         },
         __delete: |__this| {
@@ -1069,8 +1066,7 @@ impl std_hash_Pt_ {
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
-#[derive(CppRecord, Destructible, Memberwise)]
-#[virtual_delete]
+#[derive(CppRecord, Memberwise)]
 #[memberwise(copy_assign, move_assign)]
 #[byte_size(40)]
 pub struct std_logic_error {
@@ -1092,11 +1088,6 @@ impl std_logic_error {
             }
             if __type == ::std::any::TypeId::of::<std_logic_error>() {
                 return Some(Box::new(__p.clone()));
-            }
-            if __type == ::std::any::TypeId::of::<std_exception>() {
-                return Some(Box::new(
-                    (__p).map_non_null(|__p| field_ptr!(__p, __base)).clone(),
-                ));
             }
             None
         },
@@ -1227,6 +1218,17 @@ impl std_logic_error {
         });
     }
 }
+impl Destructible for std_logic_error {
+    fn destroy(this: LvalueRef<Self>) {
+        let this = this.as_pointer();
+        field!(field!(this, __base), __vptr).write(VPtr::new(&std_logic_error::__VTABLE_0));
+        Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, __what)));
+        Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, __base)));
+    }
+    fn delete_object(this: Ptr<Self>) {
+        Self::delete_virtual(this)
+    }
+}
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
@@ -1255,13 +1257,6 @@ impl std_out_of_range {
             if __type == ::std::any::TypeId::of::<std_logic_error>() {
                 return Some(Box::new(
                     (__p).map_non_null(|__p| field_ptr!(__p, __base)).clone(),
-                ));
-            }
-            if __type == ::std::any::TypeId::of::<std_exception>() {
-                return Some(Box::new(
-                    (__p)
-                        .map_non_null(|__p| field_ptr!(field_ptr!(__p, __base), __base))
-                        .clone(),
                 ));
             }
             None
@@ -3945,11 +3940,6 @@ impl std_bad_variant_access {
             if __type == ::std::any::TypeId::of::<std_bad_variant_access>() {
                 return Some(Box::new(__p.clone()));
             }
-            if __type == ::std::any::TypeId::of::<std_exception>() {
-                return Some(Box::new(
-                    (__p).map_non_null(|__p| field_ptr!(__p, __base)).clone(),
-                ));
-            }
             None
         },
         __delete: |__this| {
@@ -4129,11 +4119,11 @@ __p } ;
 } } } fn __move_22_4 ( this: LvalueRef<Self> , other: LvalueRef<std_variant_Num__Var__std_unique_ptr_Add__std_default_delete_Add____std_unique_ptr_Mul__std_default_delete_Mul___ >, ) { let this = this.as_pointer(); let other = other.as_pointer(); { } } fn __assign_moved_25_0 ( this: LvalueRef<Self> , other: LvalueRef<std_variant_Num__Var__std_unique_ptr_Add__std_default_delete_Add____std_unique_ptr_Mul__std_default_delete_Mul___ >, ) { let this = this.as_pointer(); let other = other.as_pointer(); { if   field!(this , index_).read() == ( 0_u64 as usize )   { let __rhs =   * ((  { __cpp2rust_alternative_78 ( LvalueRef ::bind ( field_ptr!(other , __all) ) , ) }   ).as_pointer().read()) .upgrade().deref()   ;
 ((  { __cpp2rust_alternative_78 ( LvalueRef ::bind ( field_ptr!(this , __all) ) , ) }   ).as_pointer().read()) .write( __rhs ) ;
 } else {   { std_variant_Num__Var__std_unique_ptr_Add__std_default_delete_Add____std_unique_ptr_Mul__std_default_delete_Mul___::__assign_moved_25_1 ( LvalueRef::bind(this.clone()) , LvalueRef ::bind ( (other ).clone() ) , ) }   ;
-} } } fn __assign_moved_25_1 ( this: LvalueRef<Self> , other: LvalueRef<std_variant_Num__Var__std_unique_ptr_Add__std_default_delete_Add____std_unique_ptr_Mul__std_default_delete_Mul___ >, ) { let this = this.as_pointer(); let other = other.as_pointer(); { if   field!(this , index_).read() == ( 1_u64 as usize )   { assign!(*((  { __cpp2rust_alternative_79 ( LvalueRef ::bind ( field_ptr!(field_ptr!(this , __all) , __base) ) , ) }   ).as_pointer().read())  = RvalueRef(*((  { __cpp2rust_alternative_79 ( LvalueRef ::bind ( field_ptr!(field_ptr!(other , __all) , __base) ) , ) }   ).as_pointer().read()) )) ;
+} } } fn __assign_moved_25_1 ( this: LvalueRef<Self> , other: LvalueRef<std_variant_Num__Var__std_unique_ptr_Add__std_default_delete_Add____std_unique_ptr_Mul__std_default_delete_Mul___ >, ) { let this = this.as_pointer(); let other = other.as_pointer(); { if   field!(this , index_).read() == ( 1_u64 as usize )   {   { let _arg0: Ptr< Var >  =  (  { __cpp2rust_alternative_79 ( LvalueRef ::bind ( field_ptr!(field_ptr!(other , __all) , __base) ) , ) }   ).as_pointer().read()  ; assign!(*((  { __cpp2rust_alternative_79 ( LvalueRef ::bind ( field_ptr!(field_ptr!(this , __all) , __base) ) , ) }   ).as_pointer().read())  = RvalueRef(*_arg0)) }   ;
 } else {   { std_variant_Num__Var__std_unique_ptr_Add__std_default_delete_Add____std_unique_ptr_Mul__std_default_delete_Mul___::__assign_moved_25_2 ( LvalueRef::bind(this.clone()) , LvalueRef ::bind ( (other ).clone() ) , ) }   ;
-} } } fn __assign_moved_25_2 ( this: LvalueRef<Self> , other: LvalueRef<std_variant_Num__Var__std_unique_ptr_Add__std_default_delete_Add____std_unique_ptr_Mul__std_default_delete_Mul___ >, ) { let this = this.as_pointer(); let other = other.as_pointer(); { if   field!(this , index_).read() == ( 2_u64 as usize )   { assign!(*((  { __cpp2rust_alternative_80 ( LvalueRef ::bind ( field_ptr!(field_ptr!(field_ptr!(this , __all) , __base) , __base) ) , ) }   ).as_pointer().read())  = RvalueRef(*((  { __cpp2rust_alternative_80 ( LvalueRef ::bind ( field_ptr!(field_ptr!(field_ptr!(other , __all) , __base) , __base) ) , ) }   ).as_pointer().read()) )) ;
+} } } fn __assign_moved_25_2 ( this: LvalueRef<Self> , other: LvalueRef<std_variant_Num__Var__std_unique_ptr_Add__std_default_delete_Add____std_unique_ptr_Mul__std_default_delete_Mul___ >, ) { let this = this.as_pointer(); let other = other.as_pointer(); { if   field!(this , index_).read() == ( 2_u64 as usize )   {   { let _other: Ptr< std_unique_ptr_Add__std_default_delete_Add__ >  =  (  { __cpp2rust_alternative_80 ( LvalueRef ::bind ( field_ptr!(field_ptr!(field_ptr!(other , __all) , __base) , __base) ) , ) }   ).as_pointer().read()  ; assign!(*((  { __cpp2rust_alternative_80 ( LvalueRef ::bind ( field_ptr!(field_ptr!(field_ptr!(this , __all) , __base) , __base) ) , ) }   ).as_pointer().read())  = RvalueRef(*_other)) }   ;
 } else {   { std_variant_Num__Var__std_unique_ptr_Add__std_default_delete_Add____std_unique_ptr_Mul__std_default_delete_Mul___::__assign_moved_25_3 ( LvalueRef::bind(this.clone()) , LvalueRef ::bind ( (other ).clone() ) , ) }   ;
-} } } fn __assign_moved_25_3 ( this: LvalueRef<Self> , other: LvalueRef<std_variant_Num__Var__std_unique_ptr_Add__std_default_delete_Add____std_unique_ptr_Mul__std_default_delete_Mul___ >, ) { let this = this.as_pointer(); let other = other.as_pointer(); { if   field!(this , index_).read() == ( 3_u64 as usize )   { assign!(*((  { __cpp2rust_alternative_81 ( LvalueRef ::bind ( field_ptr!(field_ptr!(field_ptr!(field_ptr!(this , __all) , __base) , __base) , __base) ) , ) }   ).as_pointer().read())  = RvalueRef(*((  { __cpp2rust_alternative_81 ( LvalueRef ::bind ( field_ptr!(field_ptr!(field_ptr!(field_ptr!(other , __all) , __base) , __base) , __base) ) , ) }   ).as_pointer().read()) )) ;
+} } } fn __assign_moved_25_3 ( this: LvalueRef<Self> , other: LvalueRef<std_variant_Num__Var__std_unique_ptr_Add__std_default_delete_Add____std_unique_ptr_Mul__std_default_delete_Mul___ >, ) { let this = this.as_pointer(); let other = other.as_pointer(); { if   field!(this , index_).read() == ( 3_u64 as usize )   {   { let _other: Ptr< std_unique_ptr_Mul__std_default_delete_Mul__ >  =  (  { __cpp2rust_alternative_81 ( LvalueRef ::bind ( field_ptr!(field_ptr!(field_ptr!(field_ptr!(other , __all) , __base) , __base) , __base) ) , ) }   ).as_pointer().read()  ; assign!(*((  { __cpp2rust_alternative_81 ( LvalueRef ::bind ( field_ptr!(field_ptr!(field_ptr!(field_ptr!(this , __all) , __base) , __base) , __base) ) , ) }   ).as_pointer().read())  = RvalueRef(*_other)) }   ;
 } else {   { std_variant_Num__Var__std_unique_ptr_Add__std_default_delete_Add____std_unique_ptr_Mul__std_default_delete_Mul___::__assign_moved_25_4 ( LvalueRef::bind(this.clone()) , LvalueRef ::bind ( (other ).clone() ) , ) }   ;
 } } } fn __assign_moved_25_4 ( this: LvalueRef<Self> , other: LvalueRef<std_variant_Num__Var__std_unique_ptr_Add__std_default_delete_Add____std_unique_ptr_Mul__std_default_delete_Mul___ >, ) { let this = this.as_pointer(); let other = other.as_pointer(); { } } }
 impl Destructible for std_variant_Num__Var__std_unique_ptr_Add__std_default_delete_Add____std_unique_ptr_Mul__std_default_delete_Mul___ { fn destroy ( this: LvalueRef<Self> , ) { let _noexcept = ::libcc2rs::NoExcept::new(); let this = this.as_pointer();   { std_variant_Num__Var__std_unique_ptr_Add__std_default_delete_Add____std_unique_ptr_Mul__std_default_delete_Mul___::__destroy_20_0 ( LvalueRef::bind(this.clone()) , ) }   ;
@@ -4728,6 +4718,7 @@ impl Graph_int_ {
                             {
                                 temporary!(__tmp_26: Value<(Value<i32>, Value<i32>) > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                                 {
+                                    let __object = q.as_pointer();
                                     temporary!(
                                         __tmp_26 = Rc::new(RefCell::new((
                                             Rc::new(RefCell::new({
@@ -4750,7 +4741,7 @@ impl Graph_int_ {
                                             Rc::new(RefCell::new(field!(__decomp_133, to).read()))
                                         )))
                                     );
-                                    std_priority_queue_std_pair_int__int___std_vector_std_pair_int__int___std_allocator_std_pair_int__int_____std_greater_std_pair_int__int___::push_18 ( LvalueRef::bind(q .as_pointer() ) , RvalueRef ::bind ( __tmp_26.as_pointer() ) , )
+                                    std_priority_queue_std_pair_int__int___std_vector_std_pair_int__int___std_allocator_std_pair_int__int_____std_greater_std_pair_int__int___::push_18 ( LvalueRef::bind(__object) , RvalueRef ::bind ( __tmp_26.as_pointer() ) , )
                                 }
                             };
                         }
@@ -4790,6 +4781,7 @@ impl Graph_int_ {
                                     {
                                         let __v: Value<(Value<std___cpp2rust_tree_iterator_std_tuple_int__int__int___true_>, Value<bool>) > = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
                                         {
+                                            let __object = field_ptr!(es.as_pointer(), __base);
                                             temporary!(
                                                 __tmp_29,
                                                 std_tuple_int__int__int_::constructor_3_1(
@@ -4799,7 +4791,7 @@ impl Graph_int_ {
                                                     LvalueRef::bind(field_ptr!(e, to))
                                                 )
                                             );
-                                            std___cpp2rust_tree_std_tuple_int__int__int___std_tuple_int__int__int___std___cpp2rust_key_of_set_std_tuple_int__int__int____std_less_std_tuple_int__int__int____std_allocator_std_tuple_int__int__int____true_::insert_38 ( LvalueRef::bind(field_ptr!(es .as_pointer() , __base) ) , __v.as_pointer() , RvalueRef ::bind ( __tmp_29.as_pointer() ) , )
+                                            std___cpp2rust_tree_std_tuple_int__int__int___std_tuple_int__int__int___std___cpp2rust_key_of_set_std_tuple_int__int__int____std_less_std_tuple_int__int__int____std_allocator_std_tuple_int__int__int____true_::insert_38 ( LvalueRef::bind(__object) , __v.as_pointer() , RvalueRef ::bind ( __tmp_29.as_pointer() ) , )
                                         };
                                     }
                                 };

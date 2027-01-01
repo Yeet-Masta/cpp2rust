@@ -128,9 +128,6 @@ impl std_exception {
             if __type == ::std::any::TypeId::of::<()>() {
                 return Some(Box::new(__p.to_any().clone()));
             }
-            if __type == ::std::any::TypeId::of::<std_exception>() {
-                return Some(Box::new(__p.clone()));
-            }
             None
         },
         __delete: |__this| {
@@ -1973,8 +1970,7 @@ impl std_expected_Obj_1__true___Obj_2__false__ {}
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
-#[derive(CppRecord, Destructible, Memberwise)]
-#[virtual_delete]
+#[derive(CppRecord, Memberwise)]
 #[memberwise(copy_assign, move_assign)]
 #[byte_size(40)]
 pub struct std_runtime_error {
@@ -1996,11 +1992,6 @@ impl std_runtime_error {
             }
             if __type == ::std::any::TypeId::of::<std_runtime_error>() {
                 return Some(Box::new(__p.clone()));
-            }
-            if __type == ::std::any::TypeId::of::<std_exception>() {
-                return Some(Box::new(
-                    (__p).map_non_null(|__p| field_ptr!(__p, __base)).clone(),
-                ));
             }
             None
         },
@@ -2129,6 +2120,17 @@ impl std_runtime_error {
                 Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, __what)));
             }
         });
+    }
+}
+impl Destructible for std_runtime_error {
+    fn destroy(this: LvalueRef<Self>) {
+        let this = this.as_pointer();
+        field!(field!(this, __base), __vptr).write(VPtr::new(&std_runtime_error::__VTABLE_0));
+        Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, __what)));
+        Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, __base)));
+    }
+    fn delete_object(this: Ptr<Self>) {
+        Self::delete_virtual(this)
     }
 }
 thread_local!(
@@ -3396,6 +3398,7 @@ pub fn run_56() {
         object!(s, std_expected_Obj_1__true___Obj_2__true__, |s| {
             temporary!(__tmp_43: Value<FnPtr<fn(Ptr< Obj_2__true_ > ,LvalueRef<Const<Obj_2__true_ >>,)> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             {
+                let __object = b.as_pointer();
                 temporary!(
                     __tmp_43 = Rc::new(RefCell::new(FnPtr::<
                         fn(Ptr<Obj_2__true_>, LvalueRef<Const<Obj_2__true_>>),
@@ -3412,7 +3415,7 @@ pub fn run_56() {
                         }
                     )))
                 );
-                std_expected_Obj_1__true___Obj_2__true__::transform_error_49_class__lambda_at_expected_exceptions_cpp_102_32_ ( LvalueRef::bind(b .as_pointer() ) , s.clone() , RvalueRef ::bind ( __tmp_43.as_pointer() ) , )
+                std_expected_Obj_1__true___Obj_2__true__::transform_error_49_class__lambda_at_expected_exceptions_cpp_102_32_ ( LvalueRef::bind(__object) , s.clone() , RvalueRef ::bind ( __tmp_43.as_pointer() ) , )
             }
         });
         {
@@ -3679,6 +3682,7 @@ pub fn run_57() {
         object!(s, std_expected_Obj_1__false___Obj_2__true__, |s| {
             temporary!(__tmp_51: Value<FnPtr<fn(Ptr< Obj_2__true_ > ,LvalueRef<Const<Obj_2__true_ >>,)> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             {
+                let __object = b.as_pointer();
                 temporary!(
                     __tmp_51 = Rc::new(RefCell::new(FnPtr::<
                         fn(Ptr<Obj_2__true_>, LvalueRef<Const<Obj_2__true_>>),
@@ -3695,7 +3699,7 @@ pub fn run_57() {
                         }
                     )))
                 );
-                std_expected_Obj_1__false___Obj_2__true__::transform_error_49_class__lambda_at_expected_exceptions_cpp_102_32_ ( LvalueRef::bind(b .as_pointer() ) , s.clone() , RvalueRef ::bind ( __tmp_51.as_pointer() ) , )
+                std_expected_Obj_1__false___Obj_2__true__::transform_error_49_class__lambda_at_expected_exceptions_cpp_102_32_ ( LvalueRef::bind(__object) , s.clone() , RvalueRef ::bind ( __tmp_51.as_pointer() ) , )
             }
         });
         {
@@ -3962,6 +3966,7 @@ pub fn run_58() {
         object!(s, std_expected_Obj_1__true___Obj_2__false__, |s| {
             temporary!(__tmp_59: Value<FnPtr<fn(Ptr< Obj_2__false_ > ,LvalueRef<Const<Obj_2__false_ >>,)> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             {
+                let __object = b.as_pointer();
                 temporary!(
                     __tmp_59 = Rc::new(RefCell::new(FnPtr::<
                         fn(Ptr<Obj_2__false_>, LvalueRef<Const<Obj_2__false_>>),
@@ -3978,7 +3983,7 @@ pub fn run_58() {
                         }
                     )))
                 );
-                std_expected_Obj_1__true___Obj_2__false__::transform_error_49_class__lambda_at_expected_exceptions_cpp_102_32_ ( LvalueRef::bind(b .as_pointer() ) , s.clone() , RvalueRef ::bind ( __tmp_59.as_pointer() ) , )
+                std_expected_Obj_1__true___Obj_2__false__::transform_error_49_class__lambda_at_expected_exceptions_cpp_102_32_ ( LvalueRef::bind(__object) , s.clone() , RvalueRef ::bind ( __tmp_59.as_pointer() ) , )
             }
         });
         {

@@ -1643,6 +1643,7 @@ pub unsafe fn transform_reduce_7(
             {
                 temporary!(__tmp_106: bool = ZeroInitialization::zero_init());
                 init = {
+                    let __object = &raw const op1;
                     temporary!(
                         __tmp_106 = {
                             let _a: *mut Vec<libc::c_char> =
@@ -1657,7 +1658,7 @@ pub unsafe fn transform_reduce_7(
                         }
                     );
                     std_plus_void_::operator_call_1_int__Bool(
-                        LvalueRef::bind(&raw const op1),
+                        LvalueRef::bind(__object),
                         RvalueRef::bind(&mut init),
                         RvalueRef::bind(&mut __tmp_106),
                     )
@@ -1688,6 +1689,7 @@ pub unsafe fn transform_reduce_23(
             {
                 temporary!(__tmp_107: bool = ZeroInitialization::zero_init());
                 init = {
+                    let __object = &raw const op1;
                     temporary!(
                         __tmp_107 = {
                             let _a: *mut i32 =
@@ -1704,7 +1706,7 @@ pub unsafe fn transform_reduce_23(
                         }
                     );
                     std_plus_void_::operator_call_1_int__Bool(
-                        LvalueRef::bind(&raw const op1),
+                        LvalueRef::bind(__object),
                         RvalueRef::bind(&mut init),
                         RvalueRef::bind(&mut __tmp_107),
                     )
@@ -1738,6 +1740,7 @@ pub unsafe fn transform_reduce_8(
                 {
                     (*init) = std::mem::replace(
                         &mut (*(temporary!(__tmp_108, {
+                            let __object = &raw const op1;
                             temporary!(
                                 __tmp_109,
                                 op2.call(
@@ -1749,7 +1752,7 @@ pub unsafe fn transform_reduce_8(
                                     ),
                                 )
                             );
-                            std_plus_void_ :: operator_call_1_class_std_basic_string_char__class_std_basic_string_char_ ( LvalueRef::bind(&raw const op1 ) , &raw mut __tmp_108 , RvalueRef ::bind ( init ) , RvalueRef ::bind ( & mut __tmp_109 ) , )
+                            std_plus_void_ :: operator_call_1_class_std_basic_string_char__class_std_basic_string_char_ ( LvalueRef::bind(__object) , &raw mut __tmp_108 , RvalueRef ::bind ( init ) , RvalueRef ::bind ( & mut __tmp_109 ) , )
                         }))),
                         vec![0],
                     );
@@ -1778,6 +1781,7 @@ pub unsafe fn transform_reduce_24(
             {
                 temporary!(__tmp_110: i32 = ZeroInitialization::zero_init());
                 init = {
+                    let __object = &raw const op1;
                     temporary!(
                         __tmp_110 = op2.call(LvalueRef::bind(
                             &(*((Indirection::indirection((first).bind_lvalue_const())).as_ptr()
@@ -1785,7 +1789,7 @@ pub unsafe fn transform_reduce_24(
                         ),)
                     );
                     std_plus_void_::operator_call_1_int_int(
-                        LvalueRef::bind(&raw const op1),
+                        LvalueRef::bind(__object),
                         RvalueRef::bind(&mut init),
                         RvalueRef::bind(&mut __tmp_110),
                     )
@@ -1822,6 +1826,7 @@ pub unsafe fn transform_exclusive_scan_16(
                 {
                     (*init) = std::mem::replace(
                         &mut (*(temporary!(__tmp_111, {
+                            let __object = &raw const op1;
                             temporary!(
                                 __tmp_112,
                                 op2.call(
@@ -1833,7 +1838,7 @@ pub unsafe fn transform_exclusive_scan_16(
                                     ),
                                 )
                             );
-                            std_plus_void_ :: operator_call_1_class_std_basic_string_char__class_std_basic_string_char_ ( LvalueRef::bind(&raw const op1 ) , &raw mut __tmp_111 , RvalueRef ::bind ( init ) , RvalueRef ::bind ( & mut __tmp_112 ) , )
+                            std_plus_void_ :: operator_call_1_class_std_basic_string_char__class_std_basic_string_char_ ( LvalueRef::bind(__object) , &raw mut __tmp_111 , RvalueRef ::bind ( init ) , RvalueRef ::bind ( & mut __tmp_112 ) , )
                         }))),
                         vec![0],
                     );
@@ -1875,6 +1880,7 @@ pub unsafe fn transform_exclusive_scan_32(
             {
                 temporary!(__tmp_114: i32 = ZeroInitialization::zero_init());
                 init = {
+                    let __object = &raw const op1;
                     temporary!(
                         __tmp_114 = op2.call(LvalueRef::bind(
                             &(*((Indirection::indirection((first).bind_lvalue_const())).as_ptr()
@@ -1882,7 +1888,7 @@ pub unsafe fn transform_exclusive_scan_32(
                         ),)
                     );
                     std_plus_void_::operator_call_1_int_int(
-                        LvalueRef::bind(&raw const op1),
+                        LvalueRef::bind(__object),
                         RvalueRef::bind(&mut init),
                         RvalueRef::bind(&mut __tmp_114),
                     )
@@ -1920,6 +1926,7 @@ pub unsafe fn transform_inclusive_scan_15(
                 {
                     (*init) = std::mem::replace(
                         &mut (*(temporary!(__tmp_115, {
+                            let __object = &raw const op1;
                             temporary!(
                                 __tmp_116,
                                 op2.call(
@@ -1931,7 +1938,7 @@ pub unsafe fn transform_inclusive_scan_15(
                                     ),
                                 )
                             );
-                            std_plus_void_ :: operator_call_1_class_std_basic_string_char__class_std_basic_string_char_ ( LvalueRef::bind(&raw const op1 ) , &raw mut __tmp_115 , RvalueRef ::bind ( init ) , RvalueRef ::bind ( & mut __tmp_116 ) , )
+                            std_plus_void_ :: operator_call_1_class_std_basic_string_char__class_std_basic_string_char_ ( LvalueRef::bind(__object) , &raw mut __tmp_115 , RvalueRef ::bind ( init ) , RvalueRef ::bind ( & mut __tmp_116 ) , )
                         }))),
                         vec![0],
                     );
@@ -1972,6 +1979,7 @@ pub unsafe fn transform_inclusive_scan_31(
             {
                 temporary!(__tmp_118: i32 = ZeroInitialization::zero_init());
                 init = {
+                    let __object = &raw const op1;
                     temporary!(
                         __tmp_118 = op2.call(LvalueRef::bind(
                             &(*((Indirection::indirection((first).bind_lvalue_const())).as_ptr()
@@ -1979,7 +1987,7 @@ pub unsafe fn transform_inclusive_scan_31(
                         ),)
                     );
                     std_plus_void_::operator_call_1_int_int(
-                        LvalueRef::bind(&raw const op1),
+                        LvalueRef::bind(__object),
                         RvalueRef::bind(&mut init),
                         RvalueRef::bind(&mut __tmp_118),
                     )
@@ -2036,6 +2044,7 @@ pub unsafe fn transform_inclusive_scan_14(
                 {
                     sum = std::mem::replace(
                         &mut (*(temporary!(__tmp_120, {
+                            let __object = &raw const op1;
                             temporary!(
                                 __tmp_121,
                                 op2.call(
@@ -2047,7 +2056,7 @@ pub unsafe fn transform_inclusive_scan_14(
                                     ),
                                 )
                             );
-                            std_plus_void_ :: operator_call_1_class_std_basic_string_char__class_std_basic_string_char_ ( LvalueRef::bind(&raw const op1 ) , &raw mut __tmp_120 , RvalueRef ::bind ( & mut sum ) , RvalueRef ::bind ( & mut __tmp_121 ) , )
+                            std_plus_void_ :: operator_call_1_class_std_basic_string_char__class_std_basic_string_char_ ( LvalueRef::bind(__object) , &raw mut __tmp_120 , RvalueRef ::bind ( & mut sum ) , RvalueRef ::bind ( & mut __tmp_121 ) , )
                         }))),
                         vec![0],
                     );
@@ -2097,6 +2106,7 @@ pub unsafe fn transform_inclusive_scan_30(
             {
                 temporary!(__tmp_123: i32 = ZeroInitialization::zero_init());
                 sum = {
+                    let __object = &raw const op1;
                     temporary!(
                         __tmp_123 = op2.call(LvalueRef::bind(
                             &(*((Indirection::indirection((first).bind_lvalue_const())).as_ptr()
@@ -2104,7 +2114,7 @@ pub unsafe fn transform_inclusive_scan_30(
                         ),)
                     );
                     std_plus_void_::operator_call_1_int_int(
-                        LvalueRef::bind(&raw const op1),
+                        LvalueRef::bind(__object),
                         RvalueRef::bind(&mut sum),
                         RvalueRef::bind(&mut __tmp_123),
                     )

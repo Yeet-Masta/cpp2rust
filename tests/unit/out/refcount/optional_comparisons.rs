@@ -936,7 +936,7 @@ impl Default for std_optional_std_basic_string_char__ {
 }
 impl std_optional_const_char_ptr_ {
     pub fn constructor_6_1(this: Ptr<Self>, value: Ptr<i8>) {
-        field!(this, value_).write(Ptr::alloc(value));
+        field!(this, value_).write(Ptr::alloc((value).clone()));
     }
 }
 #[derive(TypeTraits)]

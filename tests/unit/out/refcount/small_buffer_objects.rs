@@ -32,9 +32,6 @@ impl Shape {
             if __type == ::std::any::TypeId::of::<()>() {
                 return Some(Box::new(__p.to_any().clone()));
             }
-            if __type == ::std::any::TypeId::of::<Shape>() {
-                return Some(Box::new(__p.clone()));
-            }
             None
         },
         __delete: |_| pure_virtual_call(),
@@ -114,11 +111,6 @@ impl Sq {
             }
             if __type == ::std::any::TypeId::of::<Sq>() {
                 return Some(Box::new(__p.clone()));
-            }
-            if __type == ::std::any::TypeId::of::<Shape>() {
-                return Some(Box::new(
-                    (__p).map_non_null(|__p| field_ptr!(__p, __base)).clone(),
-                ));
             }
             None
         },
@@ -233,11 +225,6 @@ impl Named {
             }
             if __type == ::std::any::TypeId::of::<Named>() {
                 return Some(Box::new(__p.clone()));
-            }
-            if __type == ::std::any::TypeId::of::<Shape>() {
-                return Some(Box::new(
-                    (__p).map_non_null(|__p| field_ptr!(__p, __base)).clone(),
-                ));
             }
             None
         },
@@ -368,8 +355,8 @@ impl Holder {
     pub fn constructor_1_2(this: Ptr<Self>, _a0: Tag<Named>, a: Ptr<i8>) {
         let _a0: Value<Tag<Named>> = Rc::new(RefCell::new(_a0));
         field!(this, b_).write((0..64).map(|_| 0_u8).collect::<Box<[u8]>>());
-        field!(this, p_).write(({ let __p = ((array_field_ptr!(this , b_) ).to_any() ).reinterpret_cast::<Named >(); { temporary!(__tmp_0: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));Named::constructor_1(__p.clone(), ParameterObject::bind(temporary!(__tmp_0 = Rc::new(RefCell::new({let mut __bytes = (a ).to_c_bytes(); __bytes.push(0); __bytes} )))) ) } ;
-__p } ).map_non_null(|__p| field_ptr!(__p, __base)) );
+        field!(this, p_).write({ temporary!(__tmp_0: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));({ let __p = ((array_field_ptr!(this , b_) ).to_any() ).reinterpret_cast::<Named >(); Named::constructor_1(__p.clone(), ParameterObject::bind(temporary!(__tmp_0 = Rc::new(RefCell::new({let mut __bytes = (a ).to_c_bytes(); __bytes.push(0); __bytes} )))) ) ;
+__p } ).map_non_null(|__p| field_ptr!(__p, __base)) } );
     }
 }
 #[derive(TypeTraits, CppRecord)]

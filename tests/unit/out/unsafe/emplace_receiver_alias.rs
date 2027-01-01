@@ -83,11 +83,11 @@ impl
         let a = a.as_ptr() as *mut CxxAllocator<CxxVector<i32>>;
         let args_2 = args_2.as_ptr() as *mut *mut i32;
         let args_3 = args_3.as_ptr() as *mut *mut i32;
-        &({
-            let __p: *mut CxxVector<i32> = (p as *mut ::libc::c_void).cast();
-            {
-                temporary!(__tmp_3: *mut i32 = ZeroInitialization::zero_init());
-                temporary!(__tmp_4: *mut i32 = ZeroInitialization::zero_init());
+        {
+            temporary!(__tmp_3: *mut i32 = ZeroInitialization::zero_init());
+            temporary!(__tmp_4: *mut i32 = ZeroInitialization::zero_init());
+            &({
+                let __p: *mut CxxVector<i32> = (p as *mut ::libc::c_void).cast();
                 {
                     Constructor::construct(__p, ());
                     let mut __pos = (*(__p)).end();
@@ -97,10 +97,10 @@ impl
                         (temporary!(__tmp_3 = *args_2)).bind_parameter_object(),
                         (temporary!(__tmp_4 = *args_3)).bind_parameter_object(),
                     );
-                }
-            };
-            __p
-        });
+                };
+                __p
+            })
+        };
     }
 }
 pub unsafe fn __cpp2rust_init_globals() {}

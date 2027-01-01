@@ -203,11 +203,12 @@ impl std_deque_int__std_allocator_int__ {
         let this = this.as_ptr() as *mut std_deque_int__std_allocator_int__;
         let value = value.as_ptr() as *const i32;
         {
+            let __object = this;
             let _value: *mut i32 = std_deque_int__std_allocator_int__::__new_63_const_int_ref(
                 LvalueRef::bind(this),
                 LvalueRef::bind(value),
             );
-            std_deque_int__std_allocator_int__::__link_back(LvalueRef::bind(this), _value)
+            std_deque_int__std_allocator_int__::__link_back(LvalueRef::bind(__object), _value)
         };
     }
     pub unsafe fn pop_front(this: LvalueRef<Self>) {

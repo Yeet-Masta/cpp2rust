@@ -271,12 +271,13 @@ impl MoveAssignable for std_unique_ptr_Edgearrarr__std_default_delete_Edgearrarr
         let other =
             other.as_ptr() as *mut std_unique_ptr_Edgearrarr__std_default_delete_Edgearrarr__;
         {
+            let __object = &raw mut (*this).data_;
             let _p: *mut Edge = std_unique_ptr_Edgearrarr__std_default_delete_Edgearrarr__::release(
                 LvalueRef::bind(&raw mut (*other)),
             );
             let _arg1: *mut std___unique_ptr_data_Edge_ptr__std_default_delete_Edgearrarr___true_ =
                 &mut (*other).data_;
-            std___unique_ptr_data_Edge_ptr__std_default_delete_Edgearrarr___true_::__assign_8_struct_Edge_ptr_struct_std_default_delete_struct_Edgearrarr__1 ( LvalueRef::bind(&raw mut ( * this ) . data_ ) , _p , LvalueRef ::bind ( _arg1 ) , )
+            std___unique_ptr_data_Edge_ptr__std_default_delete_Edgearrarr___true_::__assign_8_struct_Edge_ptr_struct_std_default_delete_struct_Edgearrarr__1 ( LvalueRef::bind(__object) , _p , LvalueRef ::bind ( _arg1 ) , )
         };
         return LvalueRef::bind(&mut (*this));
     }
@@ -352,12 +353,13 @@ impl MoveAssignable for std_unique_ptr_intarrarr__std_default_delete_intarrarr__
         let this = this.as_ptr() as *mut std_unique_ptr_intarrarr__std_default_delete_intarrarr__;
         let other = other.as_ptr() as *mut std_unique_ptr_intarrarr__std_default_delete_intarrarr__;
         {
+            let __object = &raw mut (*this).data_;
             let _p: *mut i32 = std_unique_ptr_intarrarr__std_default_delete_intarrarr__::release(
                 LvalueRef::bind(&raw mut (*other)),
             );
             let _arg1: *mut std___unique_ptr_data_int_ptr__std_default_delete_intarrarr___true_ =
                 &mut (*other).data_;
-            std___unique_ptr_data_int_ptr__std_default_delete_intarrarr___true_::__assign_8_int_ptr_struct_std_default_delete_intarrarr__1 ( LvalueRef::bind(&raw mut ( * this ) . data_ ) , _p , LvalueRef ::bind ( _arg1 ) , )
+            std___unique_ptr_data_int_ptr__std_default_delete_intarrarr___true_::__assign_8_int_ptr_struct_std_default_delete_intarrarr__1 ( LvalueRef::bind(__object) , _p , LvalueRef ::bind ( _arg1 ) , )
         };
         return LvalueRef::bind(&mut (*this));
     }
@@ -628,13 +630,14 @@ impl DisjointSet {
                 x as usize,
             ))
             .as_ptr() as *mut i32)) = {
+                let __object = this;
                 let _x: i32 =
                     *((std_unique_ptr_intarrarr__std_default_delete_intarrarr__::operator_index(
                         LvalueRef::bind(&raw const (*this).parent),
                         x as usize,
                     ))
                     .as_ptr() as *mut i32);
-                DisjointSet::find(LvalueRef::bind(this), _x)
+                DisjointSet::find(LvalueRef::bind(__object), _x)
             };
         }
         return *((std_unique_ptr_intarrarr__std_default_delete_intarrarr__::operator_index(

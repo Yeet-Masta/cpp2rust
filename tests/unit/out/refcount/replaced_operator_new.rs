@@ -32,9 +32,6 @@ impl std_exception {
             if __type == ::std::any::TypeId::of::<()>() {
                 return Some(Box::new(__p.to_any().clone()));
             }
-            if __type == ::std::any::TypeId::of::<std_exception>() {
-                return Some(Box::new(__p.clone()));
-            }
             None
         },
         __delete: |__this| {
@@ -115,11 +112,6 @@ impl std_bad_alloc {
             }
             if __type == ::std::any::TypeId::of::<std_bad_alloc>() {
                 return Some(Box::new(__p.clone()));
-            }
-            if __type == ::std::any::TypeId::of::<std_exception>() {
-                return Some(Box::new(
-                    (__p).map_non_null(|__p| field_ptr!(__p, __base)).clone(),
-                ));
             }
             None
         },
@@ -300,9 +292,6 @@ impl B {
             if __type == ::std::any::TypeId::of::<()>() {
                 return Some(Box::new(__p.to_any().clone()));
             }
-            if __type == ::std::any::TypeId::of::<B>() {
-                return Some(Box::new(__p.clone()));
-            }
             None
         },
         __delete: |__this| {
@@ -387,11 +376,6 @@ impl D {
             if __type == ::std::any::TypeId::of::<D>() {
                 return Some(Box::new(__p.clone()));
             }
-            if __type == ::std::any::TypeId::of::<B>() {
-                return Some(Box::new(
-                    (__p).map_non_null(|__p| field_ptr!(__p, __base)).clone(),
-                ));
-            }
             None
         },
         __delete: |__this| {
@@ -469,7 +453,7 @@ pub fn insert_5(n: LvalueRef<Ptr<N>>, mut v: i32) {
     let n = n.as_pointer();
     if !(!(n.read()).is_null()) {
         let __rhs = {
-            let __m = { operator_new_4(24_usize) };
+            let __m = { operator_new_4((24_usize) as usize) };
             let __p = __m.offset(0).reinterpret_cast::<N>();
             N::constructor_1(__p.clone(), v);
             __p
@@ -539,7 +523,7 @@ fn main_0() -> i32 {
     );
     let mut a: Ptr<i32> = {
         let __n = (10_usize) as usize;
-        let __m = { operator_new_4(__n * 4) };
+        let __m = { operator_new_4((__n * 4) as usize) };
         __m.offset(0).reinterpret_cast::<i32>()
     };
     {
@@ -567,7 +551,7 @@ fn main_0() -> i32 {
     };
     printf!(b"%d\n", deletes_2.with(|rc| *rc.borrow()));
     let mut b: Ptr<B> = ({
-        let __m = { operator_new_4(24_usize) };
+        let __m = { operator_new_4((24_usize) as usize) };
         let __p = __m.offset(0).reinterpret_cast::<D>();
         D::constructor_1(__p.clone());
         __p
@@ -598,7 +582,7 @@ fn main_0() -> i32 {
         bytes_3.with(|rc| *rc.borrow())
     );
     let mut d: Ptr<f64> = {
-        let __m = { operator_new_4(8_usize) };
+        let __m = { operator_new_4((8_usize) as usize) };
         if __m.is_null() {
             __m.reinterpret_cast::<f64>()
         } else {
@@ -618,10 +602,10 @@ fn main_0() -> i32 {
     };
     printf!(b"%d\n", deletes_2.with(|rc| *rc.borrow()));
     let mut pp: Ptr<Ptr<i32>> = {
-        let __m = { operator_new_4(8_usize) };
+        let __m = { operator_new_4((8_usize) as usize) };
         let __p = __m.offset(0).reinterpret_cast::<Ptr<i32>>();
         (__p.clone()).write({
-            let __m = { operator_new_4(4_usize) };
+            let __m = { operator_new_4((4_usize) as usize) };
             let __p = __m.offset(0).reinterpret_cast::<i32>();
             (__p.clone()).write(6);
             __p

@@ -1475,7 +1475,8 @@ void ConverterRefCount::ConvertDeclRefValue(clang::Expr *expr,
   bool is_global = var && IsGlobalVar(var);
   if (is_global) {
     if (decl_t->isReferenceType()) {
-      str += ".with(Ptr::clone)";
+      str += decl_t->getPointeeType()->isFunctionType() ? ".with(FnPtr::clone)"
+                                                        : ".with(Ptr::clone)";
     } else {
       is_global_value = true;
     }
@@ -1867,9 +1868,9 @@ bool ConverterRefCount::VisitLambdaExpr(clang::LambdaExpr *expr) {
 }
 
 void ConverterRefCount::ConvertCapturelessLambda(
-    const clang::CXXRecordDecl *decl) {
+    const clang::CXXRecordDecl *decl, clang::CXXMethodDecl *call_operator) {
   PushConversionKind push(*this, ConversionKind::Unboxed);
-  Converter::ConvertCapturelessLambda(decl);
+  Converter::ConvertCapturelessLambda(decl, call_operator);
 }
 
 void ConverterRefCount::ConvertLambdaCapture(const clang::FieldDecl *field,
@@ -1894,8 +1895,7 @@ void ConverterRefCount::ConvertFunctionToFunctionPointer(
     const clang::FunctionDecl *fn_decl) {
   if (auto *method = clang::dyn_cast<clang::CXXMethodDecl>(fn_decl);
       method && method->isLambdaStaticInvoker()) {
-    ConvertCapturelessLambda(method->getParent());
-    MarkFresh();
+    ConvertCapturelessLambda(method->getParent(), AsLambdaCallOperator(method));
     return;
   }
   Converter::ConvertFunctionToFunctionPointer(fn_decl);
@@ -1968,6 +1968,9 @@ bool ConverterRefCount::ConvertFunctionPointerCast(
 }
 
 bool ConverterRefCount::VisitExplicitCastExpr(clang::ExplicitCastExpr *expr) {
+  if (clang::isa<clang::BuiltinBitCastExpr>(expr)) {
+    return Converter::VisitExplicitCastExpr(expr);
+  }
   if (expr->getTypeAsWritten()->isVoidType() ||
       ReinterpretsObject(ctx_, expr)) {
     return Converter::VisitExplicitCastExpr(expr);
@@ -2119,6 +2122,12 @@ bool ConverterRefCount::VisitUnaryExprOrTypeTraitExpr(
     return false;
   }
   return Converter::VisitUnaryExprOrTypeTraitExpr(expr);
+}
+
+void ConverterRefCount::InitializeReturnSlot(clang::QualType type,
+                                             clang::Expr *value) {
+  PushConversionKind push(*this, ConversionKind::Unboxed);
+  Converter::InitializeReturnSlot(type, value);
 }
 
 bool ConverterRefCount::VisitReturnStmt(clang::ReturnStmt *stmt) {
@@ -2657,7 +2666,8 @@ bool ConverterRefCount::VisitCXXNewExpr(clang::CXXNewExpr *expr) {
     } else if (expr->getAllocatedType()->isRecordType()) {
       StrCat(ConvertFreshRValue(expr->getInitializer()));
     } else {
-      Convert(expr->getInitializer(), expr->getAllocatedType());
+      StrCat(
+          ConvertFreshRValue(expr->getInitializer(), expr->getAllocatedType()));
     }
     StrCat(')');
   }
@@ -2828,6 +2838,10 @@ bool ConverterRefCount::VisitCXXConstructExpr(clang::CXXConstructExpr *expr) {
 
   if (ctor->isCopyOrMoveConstructor() &&
       !IsConvertibleCopyOrMoveConstructor(ctor)) {
+    if (OutlivesCopy(expr->getArg(0))) {
+      EmitFresh(ConvertCloneThroughPointer(ConvertPointer(expr->getArg(0))));
+      return false;
+    }
     StrCat(ConvertFreshRValue(expr->getArg(0)));
     return false;
   }
@@ -3069,7 +3083,9 @@ std::string ConverterRefCount::ConvertVarInitValue(clang::QualType qual_type,
                          !IsExtendedTemporary(temporary);
   if (auto lambda = clang::dyn_cast<clang::LambdaExpr>(
           expr->IgnoreUnlessSpelledInSource());
-      lambda && !binds_temporary) {
+      lambda && !binds_temporary &&
+      // The conversion picks an instance of the operator.
+      !(lambda->isGenericLambda() && qual_type->isFunctionPointerType())) {
     Buffer buf(*this);
     VisitLambdaExpr(lambda);
     return std::move(buf).str();
@@ -3220,7 +3236,8 @@ void ConverterRefCount::ConvertAssignment(clang::Expr *lhs, clang::Expr *rhs,
       rhs_as_string = "__rhs";
     }
     StrCat("let __access = ::libcc2rs::VolatileAccess::new();");
-  } else if ((rhs_borrows && MayAccessSameValue(ctx_, rhs, lhs, boxed)) ||
+  } else if ((rhs_borrows && (MayAccessSameValue(ctx_, rhs, lhs, boxed) ||
+                              MayChangePlace(lhs, rhs))) ||
              MayChangePlace(rhs, lhs)) {
     if (CanBraceAssignedValue(lhs, rhs, assign_operator)) {
       rhs_as_string = std::format("{{ {} }}", rhs_as_string);
@@ -3335,7 +3352,7 @@ bool ConverterRefCount::ConvertCXXOperatorCallExpr(
     clang::CXXOperatorCallExpr *expr) {
   switch (expr->getOperator()) {
   case clang::OverloadedOperatorKind::OO_Equal:
-    ConvertAssignment(expr->getArg(0), expr->getArg(1), "=");
+    ConvertObjectAssignment(expr->getArg(0), expr->getArg(1));
     break;
 
   case clang::OverloadedOperatorKind::OO_Arrow:
@@ -3494,9 +3511,12 @@ std::string ConverterRefCount::ConvertElemPlace(clang::Expr *container,
 void ConverterRefCount::ConvertFunctionParameters(clang::FunctionDecl *decl) {
   PushConversionKind push(*this, ConversionKind::Unboxed);
   if (decl->isMain() && decl->getNumParams() > 1) {
-    StrCat(std::format("{}: i32, {}: Ptr<Ptr<i8>>",
-                       GetNamedDeclAsString(decl->getParamDecl(0)),
-                       GetNamedDeclAsString(decl->getParamDecl(1))));
+    // The third parameter is the environment.
+    for (auto *param : decl->parameters()) {
+      StrCat(std::format("{}: {},", GetNamedDeclAsString(param),
+                         param->getFunctionScopeIndex() == 0 ? "i32"
+                                                             : "Ptr<Ptr<i8>>"));
+    }
   } else {
     Converter::ConvertFunctionParameters(decl);
   }
@@ -3551,6 +3571,19 @@ clang::DeclRefExpr *ConverterRefCount::GetGlobalArrayRValue(clang::Expr *base) {
     return nullptr;
   }
   return ref;
+}
+
+std::string ConverterRefCount::ConvertBitCast(const std::string &value,
+                                              clang::QualType from,
+                                              clang::QualType to) {
+  // The lengths of arrays of arrays, which the bytes don't give.
+  std::string lens;
+  for (auto length : GetArrayLengths(ctx_, to)) {
+    lens += std::format("{}, ", length);
+  }
+  return std::format("::libcc2rs::bytes_cast::<{}, {}>(&{{ {} }}, {}, &[{}])",
+                     GetUnboxedTypeAsString(from), GetUnboxedTypeAsString(to),
+                     value, ctx_.getTypeSizeInChars(to).getQuantity(), lens);
 }
 
 // Whether the value of `expr` may be read from memory that it doesn't name.
@@ -3657,7 +3690,13 @@ void ConverterRefCount::ConvertArraySubscript(clang::Expr *base,
   } else if (ConvertIndexFirst(base, idx)) {
     SetValueFreshness(type);
   } else {
-    Convert(base->IgnoreImpCasts());
+    {
+      // Wide literals are references to arrays.
+      auto *literal =
+          clang::dyn_cast<clang::StringLiteral>(base->IgnoreParenImpCasts());
+      PushParen paren(*this, literal && literal->getCharByteWidth() != 1);
+      Convert(base->IgnoreImpCasts());
+    }
     // An array reached through a pointer is indexed in place.
     if (!pending_deref_.empty()) {
       auto place = pending_deref_.take();
@@ -3692,7 +3731,9 @@ void ConverterRefCount::ConvertPointerElem(clang::Expr *base,
                        GetNamedDeclAsString(member->getMemberDecl()),
                        ConvertSubscriptIndex(idx)));
   } else {
-    StrCat(std::format("elem!({}, {})", ToString(base),
+    StrCat(std::format("elem!({}, {})",
+                       MayChangePlace(idx, base) ? ConvertFreshRValue(base)
+                                                 : ToString(base),
                        ConvertSubscriptIndex(idx)));
   }
   MarkFresh();
@@ -3776,8 +3817,11 @@ pub fn main() {
     ));
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0(::std::env::args().len() as i32,
-                                argv.decay()));
-})");
+                                argv.decay())");
+    if (decl->getNumParams() > 2) {
+      StrCat(", libcc2rs::c_environ().read()");
+    }
+    StrCat(")); }");
   } else {
     StrCat("pub fn main() { __cpp2rust_init_globals(); "
            "libcc2rs::cpp2rust_exit(main_0()); }");

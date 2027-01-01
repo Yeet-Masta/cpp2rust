@@ -1408,9 +1408,10 @@ fn main_0() -> i32 {
             b"%zu %d\n",
             { std_bitset_70_::count(LvalueRef::bind(big.as_pointer()),) },
             ({
+                let __object = big.as_pointer();
                 temporary!(__tmp_28 = Rc::new(RefCell::new(<std_bitset_70_>::default())));
                 std_bitset_70_::operator_eq(
-                    LvalueRef::bind(big.as_pointer()),
+                    LvalueRef::bind(__object),
                     LvalueRef::bind(__tmp_28.as_pointer()),
                 )
             }) as i32

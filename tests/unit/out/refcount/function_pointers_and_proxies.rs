@@ -115,8 +115,11 @@ impl std_function_int__Base_ref__int__ {
         f: FnPtr<fn(LvalueRef<Base>, i32) -> i32>,
     ) -> Ptr<std___cpp2rust_callable_base_int__Base_ref__int_> {
         {}
-        return ({ let __p = Ptr::alloc(<std___cpp2rust_callable_int__ptr__Base_ref__int___int__Base_ref__int_  as ZeroInitialization>::zero_init()); { temporary!(__tmp_0: Value<FnPtr<fn(LvalueRef<Base >,i32 ,) -> i32 > > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));std___cpp2rust_callable_int__ptr__Base_ref__int___int__Base_ref__int_::constructor_2(__p.clone(), RvalueRef::bind(temporary!(__tmp_0 = Rc::new(RefCell::new((f ).clone()))) )) } ;
-__p } ).map_non_null(|__p| field_ptr!(__p, __base)) ;
+        return {
+            temporary!(__tmp_0: Value<FnPtr<fn(LvalueRef<Base >,i32 ,) -> i32 > > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            ({ let __p = Ptr::alloc(<std___cpp2rust_callable_int__ptr__Base_ref__int___int__Base_ref__int_  as ZeroInitialization>::zero_init()); std___cpp2rust_callable_int__ptr__Base_ref__int___int__Base_ref__int_::constructor_2(__p.clone(), RvalueRef::bind(temporary!(__tmp_0 = Rc::new(RefCell::new((f ).clone()))) )) ;
+__p } ).map_non_null(|__p| field_ptr!(__p, __base))
+        };
     }
 }
 impl Destructible for std_function_int__Base_ref__int__ {
@@ -170,11 +173,6 @@ impl std___cpp2rust_callable_base_int__Base_ref__int_ {
                 let __p = __this;
                 if __type == ::std::any::TypeId::of::<()>() {
                     return Some(Box::new(__p.to_any().clone()));
-                }
-                if __type
-                    == ::std::any::TypeId::of::<std___cpp2rust_callable_base_int__Base_ref__int_>()
-                {
-                    return Some(Box::new(__p.clone()));
                 }
                 None
             },
@@ -279,13 +277,6 @@ impl std___cpp2rust_callable_int__ptr__Base_ref__int___int__Base_ref__int_ {
                     >()
                 {
                     return Some(Box::new(__p.clone()));
-                }
-                if __type
-                    == ::std::any::TypeId::of::<std___cpp2rust_callable_base_int__Base_ref__int_>()
-                {
-                    return Some(Box::new(
-                        (__p).map_non_null(|__p| field_ptr!(__p, __base)).clone(),
-                    ));
                 }
                 None
             },
@@ -457,9 +448,6 @@ impl Base {
             if __type == ::std::any::TypeId::of::<()>() {
                 return Some(Box::new(__p.to_any().clone()));
             }
-            if __type == ::std::any::TypeId::of::<Base>() {
-                return Some(Box::new(__p.clone()));
-            }
             None
         },
         __delete: |_| pure_virtual_call(),
@@ -517,11 +505,6 @@ impl D1 {
             }
             if __type == ::std::any::TypeId::of::<D1>() {
                 return Some(Box::new(__p.clone()));
-            }
-            if __type == ::std::any::TypeId::of::<Base>() {
-                return Some(Box::new(
-                    (__p).map_non_null(|__p| field_ptr!(__p, __base)).clone(),
-                ));
             }
             None
         },
@@ -614,11 +597,6 @@ impl D2 {
             }
             if __type == ::std::any::TypeId::of::<D2>() {
                 return Some(Box::new(__p.clone()));
-            }
-            if __type == ::std::any::TypeId::of::<Base>() {
-                return Some(Box::new(
-                    (__p).map_non_null(|__p| field_ptr!(__p, __base)).clone(),
-                ));
             }
             None
         },

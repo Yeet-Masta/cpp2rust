@@ -31,9 +31,6 @@ impl std_exception {
             if __type == ::std::any::TypeId::of::<()>() {
                 return __p.cast();
             }
-            if __type == ::std::any::TypeId::of::<std_exception>() {
-                return __p.cast();
-            }
             ::core::ptr::null_mut()
         },
         __delete: |__this| unsafe {
@@ -111,9 +108,6 @@ impl std_bad_alloc {
             }
             if __type == ::std::any::TypeId::of::<std_bad_alloc>() {
                 return __p.cast();
-            }
-            if __type == ::std::any::TypeId::of::<std_exception>() {
-                return (base_ptr!(__p, __base) as *mut std_exception).cast();
             }
             ::core::ptr::null_mut()
         },
@@ -271,9 +265,6 @@ impl B {
             if __type == ::std::any::TypeId::of::<()>() {
                 return __p.cast();
             }
-            if __type == ::std::any::TypeId::of::<B>() {
-                return __p.cast();
-            }
             ::core::ptr::null_mut()
         },
         __delete: |__this| unsafe {
@@ -351,9 +342,6 @@ impl D {
             if __type == ::std::any::TypeId::of::<D>() {
                 return __p.cast();
             }
-            if __type == ::std::any::TypeId::of::<B>() {
-                return (base_ptr!(__p, __base) as *mut B).cast();
-            }
             ::core::ptr::null_mut()
         },
         __delete: |__this| unsafe {
@@ -419,7 +407,7 @@ pub unsafe fn insert_5(n: LvalueRef<*mut N>, mut v: i32) {
     let n = n.as_ptr() as *mut *mut N;
     if !(!(*n).is_null()) {
         (*n) = {
-            let __m = operator_new_4(24_usize);
+            let __m = operator_new_4((24_usize) as usize);
             let __p = __m as *mut N;
             N::constructor_1(__p, v);
             __p
@@ -485,7 +473,7 @@ unsafe fn main_0() -> i32 {
     );
     let mut a: *mut i32 = {
         let __n = (10_usize) as usize;
-        let __m = operator_new_4(__n * 4);
+        let __m = operator_new_4((__n * 4) as usize);
         __m as *mut i32
     };
     {
@@ -515,7 +503,7 @@ unsafe fn main_0() -> i32 {
     );
     let mut b: *mut B = base_ptr!(
         {
-            let __m = operator_new_4(24_usize);
+            let __m = operator_new_4((24_usize) as usize);
             let __p = __m as *mut D;
             D::constructor_1(__p);
             __p
@@ -548,7 +536,7 @@ unsafe fn main_0() -> i32 {
         *std::cell::LazyCell::force_mut(&mut *&raw mut bytes_3),
     );
     let mut d: *mut f64 = {
-        let __m = operator_new_4(8_usize);
+        let __m = operator_new_4((8_usize) as usize);
         if __m.is_null() {
             __m as *mut f64
         } else {
@@ -573,10 +561,10 @@ unsafe fn main_0() -> i32 {
         *std::cell::LazyCell::force_mut(&mut *&raw mut deletes_2),
     );
     let mut pp: *mut *mut i32 = {
-        let __m = operator_new_4(8_usize);
+        let __m = operator_new_4((8_usize) as usize);
         let __p = __m as *mut *mut i32;
         (__p).write({
-            let __m = operator_new_4(4_usize);
+            let __m = operator_new_4((4_usize) as usize);
             let __p = __m as *mut i32;
             (__p).write(6);
             __p

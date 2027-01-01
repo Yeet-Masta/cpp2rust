@@ -29,9 +29,6 @@ impl S {
             if __type == ::std::any::TypeId::of::<()>() {
                 return __p.cast();
             }
-            if __type == ::std::any::TypeId::of::<S>() {
-                return __p.cast();
-            }
             ::core::ptr::null_mut()
         },
         __delete: |_| pure_virtual_call(),
@@ -103,9 +100,6 @@ impl Q {
             }
             if __type == ::std::any::TypeId::of::<Q>() {
                 return __p.cast();
-            }
-            if __type == ::std::any::TypeId::of::<S>() {
-                return (base_ptr!(__p, __base) as *mut S).cast();
             }
             ::core::ptr::null_mut()
         },

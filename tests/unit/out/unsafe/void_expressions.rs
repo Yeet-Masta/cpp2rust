@@ -347,6 +347,7 @@ impl std_list_long_long__std_allocator_long_long__ {
         {
             temporary!(__tmp_0: std___cpp2rust_list_iterator_long_long__false_ = ZeroInitialization::zero_init());
             {
+                let __object = this;
                 let _position: std___cpp2rust_list_iterator_long_long__true_ = {
                     let mut __v: std___cpp2rust_list_iterator_long_long__true_ =
                         ZeroInitialization::zero_init();
@@ -363,7 +364,7 @@ impl std_list_long_long__std_allocator_long_long__ {
                 let _first: *const i64 = (*values).begin();
                 let _last: *const i64 = (*values).end();
                 std_list_long_long__std_allocator_long_long__::insert_52_const_long_long_ptr_0(
-                    LvalueRef::bind(this),
+                    LvalueRef::bind(__object),
                     _position,
                     _first,
                     _last,
@@ -452,6 +453,7 @@ impl std_list_long_long__std_allocator_long_long__ {
                 temporary!(__tmp_1: std___cpp2rust_list_iterator_long_long__false_ = ZeroInitialization::zero_init());
                 temporary!(__tmp_2: std___cpp2rust_list_iterator_long_long__false_ = ZeroInitialization::zero_init());
                 {
+                    let __object = this;
                     let _other: *mut std_list_long_long__std_allocator_long_long__ = other;
                     let _first: std___cpp2rust_list_iterator_long_long__true_ = {
                         let mut __v: std___cpp2rust_list_iterator_long_long__true_ =
@@ -480,7 +482,7 @@ impl std_list_long_long__std_allocator_long_long__ {
                         __v
                     };
                     std_list_long_long__std_allocator_long_long__::splice_62(
-                        LvalueRef::bind(this),
+                        LvalueRef::bind(__object),
                         position,
                         LvalueRef::bind(_other),
                         _first,
@@ -502,6 +504,7 @@ impl std_list_long_long__std_allocator_long_long__ {
             && ((position.__link_) != ((*element.__link_).next))
         {
             {
+                let __object = this;
                 let _next: *mut std___cpp2rust_list_link = position.__link_;
                 let _link: *mut std___cpp2rust_list_link = base_ptr!(
                     std_list_long_long__std_allocator_long_long__::__unlink(
@@ -512,7 +515,7 @@ impl std_list_long_long__std_allocator_long_long__ {
                 )
                     as *mut std___cpp2rust_list_link;
                 std_list_long_long__std_allocator_long_long__::__link(
-                    LvalueRef::bind(this),
+                    LvalueRef::bind(__object),
                     _next,
                     _link,
                 )
@@ -611,6 +614,7 @@ impl std_list_long_long__std_allocator_long_long__ {
         let mut before: *mut std___cpp2rust_list_link = (*position.__link_).previous;
         'loop_: while (first) != (last) {
             {
+                let __object = this;
                 let _link: *mut std___cpp2rust_list_link = base_ptr!(
                     std_list_long_long__std_allocator_long_long__::__new_75_const_long_long_ref(
                         LvalueRef::bind(this),
@@ -620,7 +624,7 @@ impl std_list_long_long__std_allocator_long_long__ {
                 )
                     as *mut std___cpp2rust_list_link;
                 std_list_long_long__std_allocator_long_long__::__link(
-                    LvalueRef::bind(this),
+                    LvalueRef::bind(__object),
                     position.__link_,
                     _link,
                 )
@@ -681,6 +685,7 @@ impl std_list_long_long__std_allocator_long_long__ {
                 {
                     temporary!(__tmp_4: std___cpp2rust_list_iterator_long_long__false_ = ZeroInitialization::zero_init());
                     {
+                        let __object = this;
                         let _other: *mut std_list_long_long__std_allocator_long_long__ = other;
                         let _element: std___cpp2rust_list_iterator_long_long__true_ = {
                             let mut __v: std___cpp2rust_list_iterator_long_long__true_ =
@@ -697,7 +702,7 @@ impl std_list_long_long__std_allocator_long_long__ {
                             __v
                         };
                         std_list_long_long__std_allocator_long_long__::splice_60(
-                            LvalueRef::bind(this),
+                            LvalueRef::bind(__object),
                             {
                                 let mut __v: std___cpp2rust_list_iterator_long_long__true_ =
                                     ZeroInitialization::zero_init();
@@ -721,6 +726,7 @@ impl std_list_long_long__std_allocator_long_long__ {
         {
             temporary!(__tmp_5: std___cpp2rust_list_iterator_long_long__false_ = ZeroInitialization::zero_init());
             {
+                let __object = this;
                 let _position: std___cpp2rust_list_iterator_long_long__true_ = {
                     let mut __v: std___cpp2rust_list_iterator_long_long__true_ =
                         ZeroInitialization::zero_init();
@@ -735,7 +741,7 @@ impl std_list_long_long__std_allocator_long_long__ {
                     __v
                 };
                 std_list_long_long__std_allocator_long_long__::splice_58(
-                    LvalueRef::bind(this),
+                    LvalueRef::bind(__object),
                     _position,
                     LvalueRef::bind(other),
                 )
@@ -773,6 +779,7 @@ impl std_list_long_long__std_allocator_long_long__ {
             temporary!(__tmp_6: std___cpp2rust_list_iterator_long_long__false_ = ZeroInitialization::zero_init());
             temporary!(__tmp_7: std___cpp2rust_list_iterator_long_long__false_ = ZeroInitialization::zero_init());
             {
+                let __object = &raw mut half;
                 let _position: std___cpp2rust_list_iterator_long_long__true_ = {
                     let mut __v: std___cpp2rust_list_iterator_long_long__true_ =
                         ZeroInitialization::zero_init();
@@ -801,7 +808,7 @@ impl std_list_long_long__std_allocator_long_long__ {
                     __v
                 };
                 std_list_long_long__std_allocator_long_long__::splice_62(
-                    LvalueRef::bind(&raw mut half),
+                    LvalueRef::bind(__object),
                     _position,
                     LvalueRef::bind(_other),
                     {

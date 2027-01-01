@@ -475,11 +475,6 @@ impl std___cpp2rust_callable_base_void__P_ptr__int_ {
                 if __type == ::std::any::TypeId::of::<()>() {
                     return Some(Box::new(__p.to_any().clone()));
                 }
-                if __type
-                    == ::std::any::TypeId::of::<std___cpp2rust_callable_base_void__P_ptr__int_>()
-                {
-                    return Some(Box::new(__p.clone()));
-                }
                 None
             },
             __delete: |_| pure_virtual_call(),
@@ -585,11 +580,6 @@ impl std___cpp2rust_callable_base_void__P_ref__int_ {
                 let __p = __this;
                 if __type == ::std::any::TypeId::of::<()>() {
                     return Some(Box::new(__p.to_any().clone()));
-                }
-                if __type
-                    == ::std::any::TypeId::of::<std___cpp2rust_callable_base_void__P_ref__int_>()
-                {
-                    return Some(Box::new(__p.clone()));
                 }
                 None
             },
@@ -700,13 +690,6 @@ impl std___cpp2rust_callable_void__P_ptr__int___void__P_ptr__int_ {
                     >()
                 {
                     return Some(Box::new(__p.clone()));
-                }
-                if __type
-                    == ::std::any::TypeId::of::<std___cpp2rust_callable_base_void__P_ptr__int_>()
-                {
-                    return Some(Box::new(
-                        (__p).map_non_null(|__p| field_ptr!(__p, __base)).clone(),
-                    ));
                 }
                 None
             },
@@ -902,13 +885,6 @@ impl std___cpp2rust_callable_void__P_ptr__int___void__P_ref__int_ {
                     >()
                 {
                     return Some(Box::new(__p.clone()));
-                }
-                if __type
-                    == ::std::any::TypeId::of::<std___cpp2rust_callable_base_void__P_ref__int_>()
-                {
-                    return Some(Box::new(
-                        (__p).map_non_null(|__p| field_ptr!(__p, __base)).clone(),
-                    ));
                 }
                 None
             },
@@ -2234,10 +2210,10 @@ pub fn make_unique_36(
     args_1: RvalueRef<i32>,
 ) {
     let args_1 = args_1.as_pointer();
-    std_unique_ptr_P__std_default_delete_P__::constructor_3_1(__return.clone(), {
-        let __p = Ptr::alloc(<P as ZeroInitialization>::zero_init());
-        {
-            temporary!(__tmp_7: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+    {
+        temporary!(__tmp_7: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        std_unique_ptr_P__std_default_delete_P__::constructor_3_1(__return.clone(), {
+            let __p = Ptr::alloc(<P as ZeroInitialization>::zero_init());
             P::constructor_1(
                 __p.clone(),
                 ParameterObject::bind(temporary!(
@@ -2248,10 +2224,10 @@ pub fn make_unique_36(
                     }))
                 )),
                 args_1.read(),
-            )
-        };
-        __p
-    });
+            );
+            __p
+        })
+    };
     return;
 }
 #[derive(TypeTraits)]
@@ -2486,7 +2462,8 @@ fn main_0() -> i32 {
         temporary!(__tmp_12: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_11: Value<P > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         printf!(b"%d %d\n", { l.call(LvalueRef::bind(p.as_pointer()),) }, {
-            r.call(RvalueRef::bind(temporary!(
+            let __callee = (r).clone();
+            __callee.call(RvalueRef::bind(temporary!(
                 __tmp_11,
                 P::constructor_1(
                     __tmp_11.as_pointer(),
@@ -2591,7 +2568,8 @@ fn main_0() -> i32 {
     printf!(
         b"%s\n",
         ({
-            g.call(LvalueRef::bind(
+            let __callee = (g).clone();
+            __callee.call(LvalueRef::bind(
                 ({
                     std_unique_ptr_P__std_default_delete_P__::operator_deref(LvalueRef::bind(
                         u.as_pointer(),
@@ -2650,7 +2628,10 @@ fn main_0() -> i32 {
         ((last).clone()).bind_lvalue_const(),
     ) {
         'for_body: {
-            std_back_insert_iterator_std_vector_std_basic_string_char___std_allocator_std_basic_string_char____ :: operator_assign_2 ( LvalueRef::bind((  { std_back_insert_iterator_std_vector_std_basic_string_char___std_allocator_std_basic_string_char____ :: operator_deref ( LvalueRef::bind(out .as_pointer() ) , ) }   ).as_pointer() ) , LvalueRef ::bind ( (  { std___cpp2rust_mem_fn_std_basic_string_char__P_ptr_ :: operator_call_2_struct_P_ref ( LvalueRef::bind(op .as_pointer() ) , LvalueRef ::bind ( (Indirection::indirection(((first ).clone()).bind_lvalue_const())).as_pointer() ) , ) }   ).as_pointer() ) , ) ;
+            {
+                let _value: Ptr< Vec<i8> >  = (  { std___cpp2rust_mem_fn_std_basic_string_char__P_ptr_ :: operator_call_2_struct_P_ref ( LvalueRef::bind(op .as_pointer() ) , LvalueRef ::bind ( (Indirection::indirection(((first ).clone()).bind_lvalue_const())).as_pointer() ) , ) }   ).as_pointer() ;
+                std_back_insert_iterator_std_vector_std_basic_string_char___std_allocator_std_basic_string_char____ :: operator_assign_2 ( LvalueRef::bind((  { std_back_insert_iterator_std_vector_std_basic_string_char___std_allocator_std_basic_string_char____ :: operator_deref ( LvalueRef::bind(out .as_pointer() ) , ) }   ).as_pointer() ) , LvalueRef ::bind ( _value ) , )
+            };
             std_back_insert_iterator_std_vector_std_basic_string_char___std_allocator_std_basic_string_char____ :: operator_inc_5 ( LvalueRef::bind(out .as_pointer() ) , ) ;
         }
         PrefixIncrement::prefix_increment(((first).clone()).bind_lvalue()).as_pointer();

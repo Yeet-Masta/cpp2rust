@@ -24,14 +24,14 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     let mut p: *mut Point = {
-        let __m = operator_new_1(8_usize);
+        let __m = operator_new_1((8_usize) as usize);
         let __p = __m as *mut Point;
         (__p).write(Point { x: 1, y: 2 });
         __p
     };
     let mut a: *mut i32 = {
         let __n = (3_usize) as usize;
-        let __m = operator_new_1(__n * 4);
+        let __m = operator_new_1((__n * 4) as usize);
         let __first = __m as *mut i32;
         {
             let __p = __first.clone().offset(0 as isize);

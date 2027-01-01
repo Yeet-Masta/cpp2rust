@@ -46,16 +46,7 @@ impl CopyAssignable for Partial {
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
-#[derive(
-    Copy,
-    Clone,
-    VaArg,
-    CppRecord,
-    Destructible,
-    TriviallyDestructible,
-    CopyAssignable,
-    MoveAssignable,
-)]
+#[derive(Copy, Clone, VaArg, CppRecord, Destructible, TriviallyDestructible, MoveAssignable)]
 pub struct NonConstAssign {
     pub mark: i32,
 }
@@ -72,7 +63,9 @@ impl NonConstAssign {
         (*this).mark = ((*o).mark) + (1);
         return LvalueRef::bind(&mut (*this));
     }
-    pub unsafe fn operator_assign_3(
+}
+impl CopyAssignable for NonConstAssign {
+    unsafe fn copy_assign(
         this: LvalueRef<Self>,
         o: LvalueRef<Const<NonConstAssign>>,
     ) -> LvalueRef<NonConstAssign> {
@@ -407,7 +400,7 @@ unsafe fn main_0() -> i32 {
     let mut n2: NonConstAssign = <NonConstAssign>::default();
     let cn: NonConstAssign = <NonConstAssign>::default();
     NonConstAssign::operator_assign_2(LvalueRef::bind(&raw mut n1), LvalueRef::bind(&mut n));
-    NonConstAssign::operator_assign_3(LvalueRef::bind(&raw mut n2), LvalueRef::bind(&cn));
+    assign!(n2 = cn);
     assert!((n1.mark) == (1));
     assert!((n2.mark) == (10));
     let mut r: RefQualified = <RefQualified>::default();

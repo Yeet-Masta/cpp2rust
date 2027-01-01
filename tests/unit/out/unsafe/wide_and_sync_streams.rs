@@ -178,9 +178,6 @@ impl std_exception {
             if __type == ::std::any::TypeId::of::<()>() {
                 return __p.cast();
             }
-            if __type == ::std::any::TypeId::of::<std_exception>() {
-                return __p.cast();
-            }
             ::core::ptr::null_mut()
         },
         __delete: |__this| unsafe {
@@ -258,9 +255,6 @@ impl std_bad_cast {
             }
             if __type == ::std::any::TypeId::of::<std_bad_cast>() {
                 return __p.cast();
-            }
-            if __type == ::std::any::TypeId::of::<std_exception>() {
-                return (base_ptr!(__p, __base) as *mut std_exception).cast();
             }
             ::core::ptr::null_mut()
         },
@@ -803,10 +797,11 @@ impl std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__
             }
         });
         {
+            let __object = this;
             let _chars: *const i32  = std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::data_113 ( LvalueRef::bind(&raw const ( * other ) ) , ) ;
             let _n: usize = (*other).size_;
             std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::append_56(
-                LvalueRef::bind(this),
+                LvalueRef::bind(__object),
                 _chars,
                 _n,
             )
@@ -876,10 +871,11 @@ impl std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__
             }
         });
         {
+            let __object = this;
             let _chars: *const i32 = chars;
             let _n: usize  = std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::__length ( chars , ) ;
             std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::append_56(
-                LvalueRef::bind(this),
+                LvalueRef::bind(__object),
                 _chars,
                 _n,
             )
@@ -1112,7 +1108,7 @@ impl std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__
             as *mut std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__;
         let other = other.as_ptr()
             as *const std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__;
-        return LvalueRef ::bind (  (  { let _chars: *const i32  = std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::data_113 ( LvalueRef::bind(&raw const ( * other ) ) , ) ; let _n: usize  = ( * other ) . size_ ; std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::append_56 ( LvalueRef::bind(this ) , _chars , _n , ) }   ).as_ptr() as *mut std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__   ) ;
+        return LvalueRef ::bind (  (  { let __object = this ; let _chars: *const i32  = std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::data_113 ( LvalueRef::bind(&raw const ( * other ) ) , ) ; let _n: usize  = ( * other ) . size_ ; std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::append_56 ( LvalueRef::bind(__object) , _chars , _n , ) }   ).as_ptr() as *mut std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__   ) ;
     }
     pub unsafe fn append_60(
         this: LvalueRef<Self>,
@@ -1124,11 +1120,12 @@ impl std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__
             as *mut std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__;
         if (n) > (((*this).capacity_).wrapping_sub((*this).size_)) {
             {
+                let __object = this;
                 let _n: usize = {
                     let _n: usize = ((*this).size_).wrapping_add(n);
                     std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::__next_capacity ( LvalueRef::bind(( this ) .cast_const() ) , _n , )
                 };
-                std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::__reallocate ( LvalueRef::bind(this ) , _n , )
+                std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::__reallocate ( LvalueRef::bind(__object) , _n , )
             };
         }
         {
@@ -1194,7 +1191,7 @@ impl std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__
             &mut (*this)
                 as *mut std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__
         } else {
-            (  { let _chars: *const i32  = std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::data_113 ( LvalueRef::bind(&raw const ( * other ) ) , ) ; let _n: usize  = ( * other ) . size_ ; std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::assign_74 ( LvalueRef::bind(this ) , _chars , _n , ) }   ).as_ptr() as *mut std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__
+            (  { let __object = this ; let _chars: *const i32  = std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::data_113 ( LvalueRef::bind(&raw const ( * other ) ) , ) ; let _n: usize  = ( * other ) . size_ ; std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::assign_74 ( LvalueRef::bind(__object) , _chars , _n , ) }   ).as_ptr() as *mut std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__
         });
     }
     pub unsafe fn assign_73(
@@ -1235,9 +1232,10 @@ impl std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__
                 );
             } else {
                 {
+                    let __object = this;
                     let _chars: *const i32  = ( std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::data_114 ( LvalueRef::bind(&raw mut ( * other ) ) , ) ) .cast_const() ;
                     let _n: usize = (*other).size_;
-                    std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::assign_74 ( LvalueRef::bind(this ) , _chars , _n , )
+                    std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::assign_74 ( LvalueRef::bind(__object) , _chars , _n , )
                 };
                 std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::clear(
                     LvalueRef::bind(&raw mut (*other)),
@@ -1263,7 +1261,7 @@ impl std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__
     {
         let this = this.as_ptr()
             as *mut std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__;
-        return LvalueRef ::bind (  (  { let _chars: *const i32  = chars ; let _n: usize  = std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::__length ( chars , ) ; std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::assign_74 ( LvalueRef::bind(this ) , _chars , _n , ) }   ).as_ptr() as *mut std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__   ) ;
+        return LvalueRef ::bind (  (  { let __object = this ; let _chars: *const i32  = chars ; let _n: usize  = std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::__length ( chars , ) ; std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::assign_74 ( LvalueRef::bind(__object) , _chars , _n , ) }   ).as_ptr() as *mut std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__   ) ;
     }
     pub unsafe fn insert_82(
         this: LvalueRef<Self>,
@@ -1293,7 +1291,7 @@ impl std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__
             as *mut std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__;
         let other = other.as_ptr()
             as *const std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__;
-        return LvalueRef ::bind (  (  { let _chars: *const i32  = std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::data_113 ( LvalueRef::bind(&raw const ( * other ) ) , ) ; let _n: usize  = ( * other ) . size_ ; std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::insert_82 ( LvalueRef::bind(this ) , pos , _chars , _n , ) }   ).as_ptr() as *mut std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__   ) ;
+        return LvalueRef ::bind (  (  { let __object = this ; let _chars: *const i32  = std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::data_113 ( LvalueRef::bind(&raw const ( * other ) ) , ) ; let _n: usize  = ( * other ) . size_ ; std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::insert_82 ( LvalueRef::bind(__object) , pos , _chars , _n , ) }   ).as_ptr() as *mut std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__   ) ;
     }
     pub unsafe fn insert_86(
         this: LvalueRef<Self>,
@@ -1307,7 +1305,7 @@ impl std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__
         return LvalueRef::bind({
             temporary!(__tmp_8: CxxAllocator<i32> = ZeroInitialization::zero_init());
             temporary!(__tmp_7: std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__ = ZeroInitialization::zero_init());
-            (  { temporary!(__tmp_7, std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::constructor_11(&raw mut __tmp_7, n , c , LvalueRef::bind(temporary!(__tmp_8 = CxxAllocator::zero_init() ) )) ); std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::insert_84 ( LvalueRef::bind(this ) , pos , LvalueRef ::bind ( & mut __tmp_7 ) , ) }   ).as_ptr() as *mut std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__
+            (  { let __object = this ; temporary!(__tmp_7, std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::constructor_11(&raw mut __tmp_7, n , c , LvalueRef::bind(temporary!(__tmp_8 = CxxAllocator::zero_init() ) )) ); std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::insert_84 ( LvalueRef::bind(__object) , pos , LvalueRef ::bind ( & mut __tmp_7 ) , ) }   ).as_ptr() as *mut std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__
         });
     }
     pub unsafe fn insert_87(
@@ -1509,25 +1507,31 @@ impl std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__
         mut b: *const i32,
         mut b_n: usize,
     ) {
-        object!(string, std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::constructor_1());
+        let string: *mut std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__  = __return as *mut std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__ ;
+        std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::constructor_1(
+            __return,
+        );
+        let _returned_string = ::libcc2rs::ReturnGuard::new({
+            let __object = __return;
+            move || {
+                Destructible::destroy(ReferenceBinding::bind_lvalue(__object.add(0)));
+            }
+        });
         std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::reserve_44(
-            LvalueRef::bind(&raw mut string),
+            LvalueRef::bind(&raw mut (*string)),
             (a_n).wrapping_add(b_n),
         );
         std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::append_56(
-            LvalueRef::bind(&raw mut string),
+            LvalueRef::bind(&raw mut (*string)),
             a,
             a_n,
         );
         std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::append_56(
-            LvalueRef::bind(&raw mut string),
+            LvalueRef::bind(&raw mut (*string)),
             b,
             b_n,
         );
-        std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::constructor_4(
-            __return,
-            RvalueRef::bind(&mut string),
-        );
+        _returned_string.release();
         return;
     }
     unsafe fn __data(this: LvalueRef<Self>) -> *mut i32 {
@@ -1622,9 +1626,10 @@ impl std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__
             );
         } else {
             {
+                let __object = this;
                 let _chars: *const i32  = ( std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::data_114 ( LvalueRef::bind(&raw mut ( * other ) ) , ) ) .cast_const() ;
                 let _n: usize = (*other).size_;
-                std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::append_56 ( LvalueRef::bind(this ) , _chars , _n , )
+                std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::append_56 ( LvalueRef::bind(__object) , _chars , _n , )
             };
             std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::clear(
                 LvalueRef::bind(&raw mut (*other)),
@@ -1703,6 +1708,7 @@ impl std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__
             n,
         );
         {
+            let __object = this;
             let _n: usize = f.call(
                 std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::__data(
                     LvalueRef::bind(this),
@@ -1710,7 +1716,7 @@ impl std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__
                 n as i32,
             ) as usize;
             std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::__set_size(
-                LvalueRef::bind(this),
+                LvalueRef::bind(__object),
                 _n,
             )
         };
@@ -1875,8 +1881,7 @@ impl MoveAssignable
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
-#[derive(CppRecord, Destructible, Memberwise)]
-#[virtual_delete]
+#[derive(CppRecord, Memberwise)]
 #[memberwise(copy_assign, move_assign)]
 pub struct std_logic_error {
     pub __base: std_exception,
@@ -1892,9 +1897,6 @@ impl std_logic_error {
             }
             if __type == ::std::any::TypeId::of::<std_logic_error>() {
                 return __p.cast();
-            }
-            if __type == ::std::any::TypeId::of::<std_exception>() {
-                return (base_ptr!(__p, __base) as *mut std_exception).cast();
             }
             ::core::ptr::null_mut()
         },
@@ -2020,6 +2022,17 @@ impl std_logic_error {
         });
     }
 }
+impl Destructible for std_logic_error {
+    unsafe fn destroy(this: LvalueRef<Self>) {
+        let this = this.as_ptr() as *mut std_logic_error;
+        (&raw mut (*this).__base.__vptr).write(VPtr::new(&std_logic_error::__VTABLE_0));
+        Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).__what));
+        Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).__base));
+    }
+    unsafe fn delete_object(this: *mut Self) {
+        Self::delete_virtual(this)
+    }
+}
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -2044,9 +2057,6 @@ impl std_length_error {
             }
             if __type == ::std::any::TypeId::of::<std_logic_error>() {
                 return (base_ptr!(__p, __base) as *mut std_logic_error).cast();
-            }
-            if __type == ::std::any::TypeId::of::<std_exception>() {
-                return (base_ptr!(__p, __base.__base) as *mut std_exception).cast();
             }
             ::core::ptr::null_mut()
         },
@@ -2158,9 +2168,6 @@ impl std_out_of_range {
             if __type == ::std::any::TypeId::of::<std_logic_error>() {
                 return (base_ptr!(__p, __base) as *mut std_logic_error).cast();
             }
-            if __type == ::std::any::TypeId::of::<std_exception>() {
-                return (base_ptr!(__p, __base.__base) as *mut std_exception).cast();
-            }
             ::core::ptr::null_mut()
         },
         __delete: |__this| unsafe {
@@ -2250,8 +2257,7 @@ impl std_out_of_range {
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
-#[derive(CppRecord, Destructible, Memberwise)]
-#[virtual_delete]
+#[derive(CppRecord, Memberwise)]
 #[memberwise(copy_assign, move_assign)]
 pub struct std_runtime_error {
     pub __base: std_exception,
@@ -2267,9 +2273,6 @@ impl std_runtime_error {
             }
             if __type == ::std::any::TypeId::of::<std_runtime_error>() {
                 return __p.cast();
-            }
-            if __type == ::std::any::TypeId::of::<std_exception>() {
-                return (base_ptr!(__p, __base) as *mut std_exception).cast();
             }
             ::core::ptr::null_mut()
         },
@@ -2395,6 +2398,17 @@ impl std_runtime_error {
         });
     }
 }
+impl Destructible for std_runtime_error {
+    unsafe fn destroy(this: LvalueRef<Self>) {
+        let this = this.as_ptr() as *mut std_runtime_error;
+        (&raw mut (*this).__base.__vptr).write(VPtr::new(&std_runtime_error::__VTABLE_0));
+        Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).__what));
+        Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).__base));
+    }
+    unsafe fn delete_object(this: *mut Self) {
+        Self::delete_virtual(this)
+    }
+}
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -2418,9 +2432,6 @@ impl std_range_error {
             }
             if __type == ::std::any::TypeId::of::<std_runtime_error>() {
                 return (base_ptr!(__p, __base) as *mut std_runtime_error).cast();
-            }
-            if __type == ::std::any::TypeId::of::<std_exception>() {
-                return (base_ptr!(__p, __base.__base) as *mut std_exception).cast();
             }
             ::core::ptr::null_mut()
         },
@@ -2561,9 +2572,6 @@ impl std_locale_facet {
         __cast: |__this, __type| unsafe {
             let __p = __this;
             if __type == ::std::any::TypeId::of::<()>() {
-                return __p.cast();
-            }
-            if __type == ::std::any::TypeId::of::<std_locale_facet>() {
                 return __p.cast();
             }
             ::core::ptr::null_mut()
@@ -3489,7 +3497,14 @@ impl std_locale {
     pub unsafe fn global(__return: *mut std_locale, loc: LvalueRef<Const<std_locale>>) {
         let loc = loc.as_ptr() as *const std_locale;
         let global: *mut std_locale = (__cpp2rust_global_locale_36()).as_ptr() as *mut std_locale;
-        object!(old, std_locale::constructor_2(LvalueRef::bind(global)));
+        let old: *mut std_locale = __return as *mut std_locale;
+        std_locale::constructor_2(__return, LvalueRef::bind(global));
+        let _returned_old = ::libcc2rs::ReturnGuard::new({
+            let __object = __return;
+            move || {
+                Destructible::destroy(ReferenceBinding::bind_lvalue(__object.add(0)));
+            }
+        });
         std_locale::copy_assign(LvalueRef::bind(&raw mut (*global)), LvalueRef::bind(loc));
         if {
             temporary!(__tmp_29: Vec<libc::c_char> = ZeroInitialization::zero_init());
@@ -3516,7 +3531,7 @@ impl std_locale {
                 )
             };
         }
-        std_locale::constructor_2(__return, LvalueRef::bind(&old));
+        _returned_old.release();
         return;
     }
 }
@@ -3545,11 +3560,12 @@ impl std_locale {
         let this = this.as_ptr() as *const std_locale;
         let which = which.as_ptr() as *const std_locale_id;
         {
+            let __object = &raw mut (*(*this).impl__);
             let _index: usize = std_locale_id::__index(LvalueRef::bind(&raw const (*which)));
             let _category: i32 =
                 std_locale_id::__get_category(LvalueRef::bind(&raw const (*which)));
             std___cpp2rust_locale_impl::set(
-                LvalueRef::bind(&raw mut (*(*this).impl__)),
+                LvalueRef::bind(__object),
                 _index,
                 added,
                 _category,
@@ -4509,9 +4525,6 @@ impl std_collate_char_ {
             if __type == ::std::any::TypeId::of::<std_collate_char_>() {
                 return __p.cast();
             }
-            if __type == ::std::any::TypeId::of::<std_locale_facet>() {
-                return (base_ptr!(__p, __base) as *mut std_locale_facet).cast();
-            }
             ::core::ptr::null_mut()
         },
         __delete: |__this| unsafe {
@@ -4530,12 +4543,6 @@ impl std_collate_char_ {
             let __p = __this;
             if __type == ::std::any::TypeId::of::<()>() {
                 return __p.cast();
-            }
-            if __type == ::std::any::TypeId::of::<std_collate_char_>() {
-                return __p.cast();
-            }
-            if __type == ::std::any::TypeId::of::<std_locale_facet>() {
-                return (base_ptr!(__p, __base) as *mut std_locale_facet).cast();
             }
             ::core::ptr::null_mut()
         },
@@ -4742,9 +4749,6 @@ impl std_collate_byname_char_ {
             if __type == ::std::any::TypeId::of::<std_collate_char_>() {
                 return (base_ptr!(__p, __base) as *mut std_collate_char_).cast();
             }
-            if __type == ::std::any::TypeId::of::<std_locale_facet>() {
-                return (base_ptr!(__p, __base.__base) as *mut std_locale_facet).cast();
-            }
             ::core::ptr::null_mut()
         },
         __delete: |__this| unsafe {
@@ -4769,12 +4773,6 @@ impl std_collate_byname_char_ {
             }
             if __type == ::std::any::TypeId::of::<std_collate_byname_char_>() {
                 return __p.cast();
-            }
-            if __type == ::std::any::TypeId::of::<std_collate_char_>() {
-                return (base_ptr!(__p, __base) as *mut std_collate_char_).cast();
-            }
-            if __type == ::std::any::TypeId::of::<std_locale_facet>() {
-                return (base_ptr!(__p, __base.__base) as *mut std_locale_facet).cast();
             }
             ::core::ptr::null_mut()
         },
@@ -5869,9 +5867,6 @@ impl std___cpp2rust_codecvt_char__char____mbstate_t_ {
             {
                 return __p.cast();
             }
-            if __type == ::std::any::TypeId::of::<std_locale_facet>() {
-                return (base_ptr!(__p, __base) as *mut std_locale_facet).cast();
-            }
             if __type == ::std::any::TypeId::of::<std_codecvt_base>() {
                 return (base_ptr!(__p, __base_1) as *mut std_codecvt_base).cast();
             }
@@ -5904,17 +5899,6 @@ impl std___cpp2rust_codecvt_char__char____mbstate_t_ {
                 let __p = __this;
                 if __type == ::std::any::TypeId::of::<()>() {
                     return __p.cast();
-                }
-                if __type
-                    == ::std::any::TypeId::of::<std___cpp2rust_codecvt_char__char____mbstate_t_>()
-                {
-                    return __p.cast();
-                }
-                if __type == ::std::any::TypeId::of::<std_locale_facet>() {
-                    return (base_ptr!(__p, __base) as *mut std_locale_facet).cast();
-                }
-                if __type == ::std::any::TypeId::of::<std_codecvt_base>() {
-                    return (base_ptr!(__p, __base_1) as *mut std_codecvt_base).cast();
                 }
                 ::core::ptr::null_mut()
             },
@@ -6362,9 +6346,6 @@ impl std___cpp2rust_codecvt_wchar_t__char____mbstate_t_ {
             {
                 return __p.cast();
             }
-            if __type == ::std::any::TypeId::of::<std_locale_facet>() {
-                return (base_ptr!(__p, __base) as *mut std_locale_facet).cast();
-            }
             if __type == ::std::any::TypeId::of::<std_codecvt_base>() {
                 return (base_ptr!(__p, __base_1) as *mut std_codecvt_base).cast();
             }
@@ -6397,18 +6378,6 @@ impl std___cpp2rust_codecvt_wchar_t__char____mbstate_t_ {
                 let __p = __this;
                 if __type == ::std::any::TypeId::of::<()>() {
                     return __p.cast();
-                }
-                if __type
-                    == ::std::any::TypeId::of::<std___cpp2rust_codecvt_wchar_t__char____mbstate_t_>(
-                    )
-                {
-                    return __p.cast();
-                }
-                if __type == ::std::any::TypeId::of::<std_locale_facet>() {
-                    return (base_ptr!(__p, __base) as *mut std_locale_facet).cast();
-                }
-                if __type == ::std::any::TypeId::of::<std_codecvt_base>() {
-                    return (base_ptr!(__p, __base_1) as *mut std_codecvt_base).cast();
                 }
                 ::core::ptr::null_mut()
             },
@@ -6805,9 +6774,6 @@ impl std_codecvt_char__char____mbstate_t_ {
                     as *mut std___cpp2rust_codecvt_char__char____mbstate_t_)
                     .cast();
             }
-            if __type == ::std::any::TypeId::of::<std_locale_facet>() {
-                return (base_ptr!(__p, __base.__base) as *mut std_locale_facet).cast();
-            }
             if __type == ::std::any::TypeId::of::<std_codecvt_base>() {
                 return (base_ptr!(__p, __base.__base_1) as *mut std_codecvt_base).cast();
             }
@@ -6838,19 +6804,6 @@ impl std_codecvt_char__char____mbstate_t_ {
                 }
                 if __type == ::std::any::TypeId::of::<std_codecvt_char__char____mbstate_t_>() {
                     return __p.cast();
-                }
-                if __type
-                    == ::std::any::TypeId::of::<std___cpp2rust_codecvt_char__char____mbstate_t_>()
-                {
-                    return (base_ptr!(__p, __base)
-                        as *mut std___cpp2rust_codecvt_char__char____mbstate_t_)
-                        .cast();
-                }
-                if __type == ::std::any::TypeId::of::<std_locale_facet>() {
-                    return (base_ptr!(__p, __base.__base) as *mut std_locale_facet).cast();
-                }
-                if __type == ::std::any::TypeId::of::<std_codecvt_base>() {
-                    return (base_ptr!(__p, __base.__base_1) as *mut std_codecvt_base).cast();
                 }
                 ::core::ptr::null_mut()
             },
@@ -7018,9 +6971,6 @@ impl std_codecvt_wchar_t__char____mbstate_t_ {
                     as *mut std___cpp2rust_codecvt_wchar_t__char____mbstate_t_)
                     .cast();
             }
-            if __type == ::std::any::TypeId::of::<std_locale_facet>() {
-                return (base_ptr!(__p, __base.__base) as *mut std_locale_facet).cast();
-            }
             if __type == ::std::any::TypeId::of::<std_codecvt_base>() {
                 return (base_ptr!(__p, __base.__base_1) as *mut std_codecvt_base).cast();
             }
@@ -7057,20 +7007,6 @@ impl std_codecvt_wchar_t__char____mbstate_t_ {
                 }
                 if __type == ::std::any::TypeId::of::<std_codecvt_wchar_t__char____mbstate_t_>() {
                     return __p.cast();
-                }
-                if __type
-                    == ::std::any::TypeId::of::<std___cpp2rust_codecvt_wchar_t__char____mbstate_t_>(
-                    )
-                {
-                    return (base_ptr!(__p, __base)
-                        as *mut std___cpp2rust_codecvt_wchar_t__char____mbstate_t_)
-                        .cast();
-                }
-                if __type == ::std::any::TypeId::of::<std_locale_facet>() {
-                    return (base_ptr!(__p, __base.__base) as *mut std_locale_facet).cast();
-                }
-                if __type == ::std::any::TypeId::of::<std_codecvt_base>() {
-                    return (base_ptr!(__p, __base.__base_1) as *mut std_codecvt_base).cast();
                 }
                 ::core::ptr::null_mut()
             },
@@ -7600,9 +7536,6 @@ impl std_codecvt_byname_char__char____mbstate_t_ {
                     as *mut std___cpp2rust_codecvt_char__char____mbstate_t_)
                     .cast();
             }
-            if __type == ::std::any::TypeId::of::<std_locale_facet>() {
-                return (base_ptr!(__p, __base.__base.__base) as *mut std_locale_facet).cast();
-            }
             if __type == ::std::any::TypeId::of::<std_codecvt_base>() {
                 return (base_ptr!(__p, __base.__base.__base_1) as *mut std_codecvt_base).cast();
             }
@@ -7646,20 +7579,6 @@ impl std_codecvt_byname_char__char____mbstate_t_ {
                 }
                 if __type == ::std::any::TypeId::of::<std_codecvt_char__char____mbstate_t_>() {
                     return (base_ptr!(__p, __base) as *mut std_codecvt_char__char____mbstate_t_)
-                        .cast();
-                }
-                if __type
-                    == ::std::any::TypeId::of::<std___cpp2rust_codecvt_char__char____mbstate_t_>()
-                {
-                    return (base_ptr!(__p, __base.__base)
-                        as *mut std___cpp2rust_codecvt_char__char____mbstate_t_)
-                        .cast();
-                }
-                if __type == ::std::any::TypeId::of::<std_locale_facet>() {
-                    return (base_ptr!(__p, __base.__base.__base) as *mut std_locale_facet).cast();
-                }
-                if __type == ::std::any::TypeId::of::<std_codecvt_base>() {
-                    return (base_ptr!(__p, __base.__base.__base_1) as *mut std_codecvt_base)
                         .cast();
                 }
                 ::core::ptr::null_mut()
@@ -7821,9 +7740,6 @@ impl std_codecvt_byname_wchar_t__char____mbstate_t_ {
                     as *mut std___cpp2rust_codecvt_wchar_t__char____mbstate_t_)
                     .cast();
             }
-            if __type == ::std::any::TypeId::of::<std_locale_facet>() {
-                return (base_ptr!(__p, __base.__base.__base) as *mut std_locale_facet).cast();
-            }
             if __type == ::std::any::TypeId::of::<std_codecvt_base>() {
                 return (base_ptr!(__p, __base.__base.__base_1) as *mut std_codecvt_base).cast();
             }
@@ -7869,21 +7785,6 @@ impl std_codecvt_byname_wchar_t__char____mbstate_t_ {
                 if __type == ::std::any::TypeId::of::<std_codecvt_wchar_t__char____mbstate_t_>() {
                     return (base_ptr!(__p, __base)
                         as *mut std_codecvt_wchar_t__char____mbstate_t_)
-                        .cast();
-                }
-                if __type
-                    == ::std::any::TypeId::of::<std___cpp2rust_codecvt_wchar_t__char____mbstate_t_>(
-                    )
-                {
-                    return (base_ptr!(__p, __base.__base)
-                        as *mut std___cpp2rust_codecvt_wchar_t__char____mbstate_t_)
-                        .cast();
-                }
-                if __type == ::std::any::TypeId::of::<std_locale_facet>() {
-                    return (base_ptr!(__p, __base.__base.__base) as *mut std_locale_facet).cast();
-                }
-                if __type == ::std::any::TypeId::of::<std_codecvt_base>() {
-                    return (base_ptr!(__p, __base.__base.__base_1) as *mut std_codecvt_base)
                         .cast();
                 }
                 ::core::ptr::null_mut()
@@ -8081,9 +7982,6 @@ impl std___cpp2rust_bytes_codecvt_wchar_t__1114111__0__0_ {
                     as *mut std___cpp2rust_codecvt_wchar_t__char____mbstate_t_)
                     .cast();
             }
-            if __type == ::std::any::TypeId::of::<std_locale_facet>() {
-                return (base_ptr!(__p, __base.__base.__base) as *mut std_locale_facet).cast();
-            }
             if __type == ::std::any::TypeId::of::<std_codecvt_base>() {
                 return (base_ptr!(__p, __base.__base.__base_1) as *mut std_codecvt_base).cast();
             }
@@ -8131,21 +8029,6 @@ impl std___cpp2rust_bytes_codecvt_wchar_t__1114111__0__0_ {
                 if __type == ::std::any::TypeId::of::<std_codecvt_wchar_t__char____mbstate_t_>() {
                     return (base_ptr!(__p, __base)
                         as *mut std_codecvt_wchar_t__char____mbstate_t_)
-                        .cast();
-                }
-                if __type
-                    == ::std::any::TypeId::of::<std___cpp2rust_codecvt_wchar_t__char____mbstate_t_>(
-                    )
-                {
-                    return (base_ptr!(__p, __base.__base)
-                        as *mut std___cpp2rust_codecvt_wchar_t__char____mbstate_t_)
-                        .cast();
-                }
-                if __type == ::std::any::TypeId::of::<std_locale_facet>() {
-                    return (base_ptr!(__p, __base.__base.__base) as *mut std_locale_facet).cast();
-                }
-                if __type == ::std::any::TypeId::of::<std_codecvt_base>() {
-                    return (base_ptr!(__p, __base.__base.__base_1) as *mut std_codecvt_base)
                         .cast();
                 }
                 ::core::ptr::null_mut()
@@ -8753,10 +8636,6 @@ impl std_codecvt_utf8_wchar_t__1114111__0_ {
                     as *mut std___cpp2rust_codecvt_wchar_t__char____mbstate_t_)
                     .cast();
             }
-            if __type == ::std::any::TypeId::of::<std_locale_facet>() {
-                return (base_ptr!(__p, __base.__base.__base.__base) as *mut std_locale_facet)
-                    .cast();
-            }
             if __type == ::std::any::TypeId::of::<std_codecvt_base>() {
                 return (base_ptr!(__p, __base.__base.__base.__base_1) as *mut std_codecvt_base)
                     .cast();
@@ -8809,23 +8688,6 @@ impl std_codecvt_utf8_wchar_t__1114111__0_ {
                 if __type == ::std::any::TypeId::of::<std_codecvt_wchar_t__char____mbstate_t_>() {
                     return (base_ptr!(__p, __base.__base)
                         as *mut std_codecvt_wchar_t__char____mbstate_t_)
-                        .cast();
-                }
-                if __type
-                    == ::std::any::TypeId::of::<std___cpp2rust_codecvt_wchar_t__char____mbstate_t_>(
-                    )
-                {
-                    return (base_ptr!(__p, __base.__base.__base)
-                        as *mut std___cpp2rust_codecvt_wchar_t__char____mbstate_t_)
-                        .cast();
-                }
-                if __type == ::std::any::TypeId::of::<std_locale_facet>() {
-                    return (base_ptr!(__p, __base.__base.__base.__base) as *mut std_locale_facet)
-                        .cast();
-                }
-                if __type == ::std::any::TypeId::of::<std_codecvt_base>() {
-                    return (base_ptr!(__p, __base.__base.__base.__base_1)
-                        as *mut std_codecvt_base)
                         .cast();
                 }
                 ::core::ptr::null_mut()
@@ -9015,9 +8877,6 @@ impl std_error_category {
         __cast: |__this, __type| unsafe {
             let __p = __this;
             if __type == ::std::any::TypeId::of::<()>() {
-                return __p.cast();
-            }
-            if __type == ::std::any::TypeId::of::<std_error_category>() {
                 return __p.cast();
             }
             ::core::ptr::null_mut()
@@ -9386,9 +9245,6 @@ impl std___cpp2rust_generic_category {
             if __type == ::std::any::TypeId::of::<std___cpp2rust_generic_category>() {
                 return __p.cast();
             }
-            if __type == ::std::any::TypeId::of::<std_error_category>() {
-                return (base_ptr!(__p, __base) as *mut std_error_category).cast();
-            }
             ::core::ptr::null_mut()
         },
         __delete: |__this| unsafe {
@@ -9525,9 +9381,6 @@ impl std___cpp2rust_system_category {
             }
             if __type == ::std::any::TypeId::of::<std___cpp2rust_system_category>() {
                 return __p.cast();
-            }
-            if __type == ::std::any::TypeId::of::<std_error_category>() {
-                return (base_ptr!(__p, __base) as *mut std_error_category).cast();
             }
             ::core::ptr::null_mut()
         },
@@ -9710,9 +9563,6 @@ impl std_system_error {
             }
             if __type == ::std::any::TypeId::of::<std_runtime_error>() {
                 return (base_ptr!(__p, __base) as *mut std_runtime_error).cast();
-            }
-            if __type == ::std::any::TypeId::of::<std_exception>() {
-                return (base_ptr!(__p, __base.__base) as *mut std_exception).cast();
             }
             ::core::ptr::null_mut()
         },
@@ -10173,9 +10023,6 @@ impl std___cpp2rust_iostream_category {
             if __type == ::std::any::TypeId::of::<std___cpp2rust_iostream_category>() {
                 return __p.cast();
             }
-            if __type == ::std::any::TypeId::of::<std_error_category>() {
-                return (base_ptr!(__p, __base) as *mut std_error_category).cast();
-            }
             ::core::ptr::null_mut()
         },
         __delete: |__this| unsafe {
@@ -10433,9 +10280,6 @@ impl std_ios_base_failure {
             if __type == ::std::any::TypeId::of::<std_runtime_error>() {
                 return (base_ptr!(__p, __base.__base) as *mut std_runtime_error).cast();
             }
-            if __type == ::std::any::TypeId::of::<std_exception>() {
-                return (base_ptr!(__p, __base.__base.__base) as *mut std_exception).cast();
-            }
             ::core::ptr::null_mut()
         },
         __delete: |__this| unsafe {
@@ -10600,9 +10444,6 @@ impl std_ios_base {
             if __type == ::std::any::TypeId::of::<()>() {
                 return __p.cast();
             }
-            if __type == ::std::any::TypeId::of::<std_ios_base>() {
-                return __p.cast();
-            }
             ::core::ptr::null_mut()
         },
         __delete: |__this| unsafe {
@@ -10719,16 +10560,20 @@ impl std_ios_base {
     ) {
         let this = this.as_ptr() as *mut std_ios_base;
         let loc = loc.as_ptr() as *const std_locale;
-        object!(
-            old,
-            std_locale::constructor_2(LvalueRef::bind(&(*this).locale_))
-        );
+        let old: *mut std_locale = __return as *mut std_locale;
+        std_locale::constructor_2(__return, LvalueRef::bind(&(*this).locale_));
+        let _returned_old = ::libcc2rs::ReturnGuard::new({
+            let __object = __return;
+            move || {
+                Destructible::destroy(ReferenceBinding::bind_lvalue(__object.add(0)));
+            }
+        });
         std_locale::copy_assign(
             LvalueRef::bind(&raw mut (*this).locale_),
             LvalueRef::bind(loc),
         );
         std_ios_base::__notify(LvalueRef::bind(this), std_ios_base_event_imbue_event);
-        std_locale::constructor_2(__return, LvalueRef::bind(&old));
+        _returned_old.release();
         return;
     }
     pub unsafe fn getloc(this: LvalueRef<Const<Self>>, __return: *mut std_locale) {
@@ -11115,11 +10960,6 @@ impl std_basic_streambuf_char__std_char_traits_char__ {
                 if __type == ::std::any::TypeId::of::<()>() {
                     return __p.cast();
                 }
-                if __type
-                    == ::std::any::TypeId::of::<std_basic_streambuf_char__std_char_traits_char__>()
-                {
-                    return __p.cast();
-                }
                 ::core::ptr::null_mut()
             },
             __delete: |__this| unsafe {
@@ -11368,10 +11208,14 @@ impl std_basic_streambuf_char__std_char_traits_char__ {
     ) {
         let this = this.as_ptr() as *mut std_basic_streambuf_char__std_char_traits_char__;
         let loc = loc.as_ptr() as *const std_locale;
-        object!(
-            old,
-            std_locale::constructor_2(LvalueRef::bind(&(*this).locale_))
-        );
+        let old: *mut std_locale = __return as *mut std_locale;
+        std_locale::constructor_2(__return, LvalueRef::bind(&(*this).locale_));
+        let _returned_old = ::libcc2rs::ReturnGuard::new({
+            let __object = __return;
+            move || {
+                Destructible::destroy(ReferenceBinding::bind_lvalue(__object.add(0)));
+            }
+        });
         std_basic_streambuf_char__std_char_traits_char__::imbue_virtual(
             LvalueRef::bind(this),
             LvalueRef::bind(loc),
@@ -11380,7 +11224,7 @@ impl std_basic_streambuf_char__std_char_traits_char__ {
             LvalueRef::bind(&raw mut (*this).locale_),
             LvalueRef::bind(loc),
         );
-        std_locale::constructor_2(__return, LvalueRef::bind(&old));
+        _returned_old.release();
         return;
     }
     pub unsafe fn getloc(this: LvalueRef<Const<Self>>, __return: *mut std_locale) {
@@ -11913,13 +11757,6 @@ impl std_basic_streambuf_wchar_t__std_char_traits_wchar_t__ {
             __cast: |__this, __type| unsafe {
                 let __p = __this;
                 if __type == ::std::any::TypeId::of::<()>() {
-                    return __p.cast();
-                }
-                if __type
-                    == ::std::any::TypeId::of::<
-                        std_basic_streambuf_wchar_t__std_char_traits_wchar_t__,
-                    >()
-                {
                     return __p.cast();
                 }
                 ::core::ptr::null_mut()
@@ -13101,9 +12938,6 @@ impl std_ctype_char_ {
             if __type == ::std::any::TypeId::of::<std_ctype_char_>() {
                 return __p.cast();
             }
-            if __type == ::std::any::TypeId::of::<std_locale_facet>() {
-                return (base_ptr!(__p, __base) as *mut std_locale_facet).cast();
-            }
             if __type == ::std::any::TypeId::of::<std_ctype_base>() {
                 return (base_ptr!(__p, __base_1) as *mut std_ctype_base).cast();
             }
@@ -13125,15 +12959,6 @@ impl std_ctype_char_ {
             let __p = __this;
             if __type == ::std::any::TypeId::of::<()>() {
                 return __p.cast();
-            }
-            if __type == ::std::any::TypeId::of::<std_ctype_char_>() {
-                return __p.cast();
-            }
-            if __type == ::std::any::TypeId::of::<std_locale_facet>() {
-                return (base_ptr!(__p, __base) as *mut std_locale_facet).cast();
-            }
-            if __type == ::std::any::TypeId::of::<std_ctype_base>() {
-                return (base_ptr!(__p, __base_1) as *mut std_ctype_base).cast();
             }
             ::core::ptr::null_mut()
         },
@@ -13627,9 +13452,6 @@ impl std_ctype_wchar_t_ {
             if __type == ::std::any::TypeId::of::<std_ctype_wchar_t_>() {
                 return __p.cast();
             }
-            if __type == ::std::any::TypeId::of::<std_locale_facet>() {
-                return (base_ptr!(__p, __base) as *mut std_locale_facet).cast();
-            }
             if __type == ::std::any::TypeId::of::<std_ctype_base>() {
                 return (base_ptr!(__p, __base_1) as *mut std_ctype_base).cast();
             }
@@ -13651,15 +13473,6 @@ impl std_ctype_wchar_t_ {
             let __p = __this;
             if __type == ::std::any::TypeId::of::<()>() {
                 return __p.cast();
-            }
-            if __type == ::std::any::TypeId::of::<std_ctype_wchar_t_>() {
-                return __p.cast();
-            }
-            if __type == ::std::any::TypeId::of::<std_locale_facet>() {
-                return (base_ptr!(__p, __base) as *mut std_locale_facet).cast();
-            }
-            if __type == ::std::any::TypeId::of::<std_ctype_base>() {
-                return (base_ptr!(__p, __base_1) as *mut std_ctype_base).cast();
             }
             ::core::ptr::null_mut()
         },
@@ -14364,9 +14177,6 @@ impl std_ctype_byname_char_ {
             if __type == ::std::any::TypeId::of::<std_ctype_char_>() {
                 return (base_ptr!(__p, __base) as *mut std_ctype_char_).cast();
             }
-            if __type == ::std::any::TypeId::of::<std_locale_facet>() {
-                return (base_ptr!(__p, __base.__base) as *mut std_locale_facet).cast();
-            }
             if __type == ::std::any::TypeId::of::<std_ctype_base>() {
                 return (base_ptr!(__p, __base.__base_1) as *mut std_ctype_base).cast();
             }
@@ -14394,15 +14204,6 @@ impl std_ctype_byname_char_ {
             }
             if __type == ::std::any::TypeId::of::<std_ctype_byname_char_>() {
                 return __p.cast();
-            }
-            if __type == ::std::any::TypeId::of::<std_ctype_char_>() {
-                return (base_ptr!(__p, __base) as *mut std_ctype_char_).cast();
-            }
-            if __type == ::std::any::TypeId::of::<std_locale_facet>() {
-                return (base_ptr!(__p, __base.__base) as *mut std_locale_facet).cast();
-            }
-            if __type == ::std::any::TypeId::of::<std_ctype_base>() {
-                return (base_ptr!(__p, __base.__base_1) as *mut std_ctype_base).cast();
             }
             ::core::ptr::null_mut()
         },
@@ -14643,9 +14444,6 @@ impl std_ctype_byname_wchar_t_ {
             if __type == ::std::any::TypeId::of::<std_ctype_wchar_t_>() {
                 return (base_ptr!(__p, __base) as *mut std_ctype_wchar_t_).cast();
             }
-            if __type == ::std::any::TypeId::of::<std_locale_facet>() {
-                return (base_ptr!(__p, __base.__base) as *mut std_locale_facet).cast();
-            }
             if __type == ::std::any::TypeId::of::<std_ctype_base>() {
                 return (base_ptr!(__p, __base.__base_1) as *mut std_ctype_base).cast();
             }
@@ -14673,15 +14471,6 @@ impl std_ctype_byname_wchar_t_ {
             }
             if __type == ::std::any::TypeId::of::<std_ctype_byname_wchar_t_>() {
                 return __p.cast();
-            }
-            if __type == ::std::any::TypeId::of::<std_ctype_wchar_t_>() {
-                return (base_ptr!(__p, __base) as *mut std_ctype_wchar_t_).cast();
-            }
-            if __type == ::std::any::TypeId::of::<std_locale_facet>() {
-                return (base_ptr!(__p, __base.__base) as *mut std_locale_facet).cast();
-            }
-            if __type == ::std::any::TypeId::of::<std_ctype_base>() {
-                return (base_ptr!(__p, __base.__base_1) as *mut std_ctype_base).cast();
             }
             ::core::ptr::null_mut()
         },
@@ -14848,24 +14637,28 @@ pub unsafe fn __cpp2rust_widen_174(
     __return: *mut std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__,
     mut text: *const libc::c_char,
 ) {
-    object!(
-        result,
-        std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::constructor_1(
-        )
+    let result: *mut std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__ =
+        __return
+            as *mut std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__;
+    std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::constructor_1(
+        __return,
     );
+    let _returned_result = ::libcc2rs::ReturnGuard::new({
+        let __object = __return;
+        move || {
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__object.add(0)));
+        }
+    });
     'loop_: while ((*text) as i32) != (('\0' as libc::c_char) as i32) {
         'for_body: {
             std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::push_back(
-                LvalueRef::bind(&raw mut result),
+                LvalueRef::bind(&raw mut (*result)),
                 (*text) as i32,
             );
         }
         text.prefix_inc();
     }
-    std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::constructor_4(
-        __return,
-        RvalueRef::bind(&mut result),
-    );
+    _returned_result.release();
     return;
 }
 pub unsafe fn __cpp2rust_from_locale_175(
@@ -14991,9 +14784,6 @@ impl std_numpunct_char_ {
             if __type == ::std::any::TypeId::of::<std_numpunct_char_>() {
                 return __p.cast();
             }
-            if __type == ::std::any::TypeId::of::<std_locale_facet>() {
-                return (base_ptr!(__p, __base) as *mut std_locale_facet).cast();
-            }
             ::core::ptr::null_mut()
         },
         __delete: |__this| unsafe {
@@ -15012,12 +14802,6 @@ impl std_numpunct_char_ {
             let __p = __this;
             if __type == ::std::any::TypeId::of::<()>() {
                 return __p.cast();
-            }
-            if __type == ::std::any::TypeId::of::<std_numpunct_char_>() {
-                return __p.cast();
-            }
-            if __type == ::std::any::TypeId::of::<std_locale_facet>() {
-                return (base_ptr!(__p, __base) as *mut std_locale_facet).cast();
             }
             ::core::ptr::null_mut()
         },
@@ -15237,9 +15021,6 @@ impl std_numpunct_wchar_t_ {
             if __type == ::std::any::TypeId::of::<std_numpunct_wchar_t_>() {
                 return __p.cast();
             }
-            if __type == ::std::any::TypeId::of::<std_locale_facet>() {
-                return (base_ptr!(__p, __base) as *mut std_locale_facet).cast();
-            }
             ::core::ptr::null_mut()
         },
         __delete: |__this| unsafe {
@@ -15260,12 +15041,6 @@ impl std_numpunct_wchar_t_ {
             let __p = __this;
             if __type == ::std::any::TypeId::of::<()>() {
                 return __p.cast();
-            }
-            if __type == ::std::any::TypeId::of::<std_numpunct_wchar_t_>() {
-                return __p.cast();
-            }
-            if __type == ::std::any::TypeId::of::<std_locale_facet>() {
-                return (base_ptr!(__p, __base) as *mut std_locale_facet).cast();
             }
             ::core::ptr::null_mut()
         },
@@ -15470,9 +15245,6 @@ impl std_numpunct_byname_char_ {
             if __type == ::std::any::TypeId::of::<std_numpunct_char_>() {
                 return (base_ptr!(__p, __base) as *mut std_numpunct_char_).cast();
             }
-            if __type == ::std::any::TypeId::of::<std_locale_facet>() {
-                return (base_ptr!(__p, __base.__base) as *mut std_locale_facet).cast();
-            }
             ::core::ptr::null_mut()
         },
         __delete: |__this| unsafe {
@@ -15497,12 +15269,6 @@ impl std_numpunct_byname_char_ {
             }
             if __type == ::std::any::TypeId::of::<std_numpunct_byname_char_>() {
                 return __p.cast();
-            }
-            if __type == ::std::any::TypeId::of::<std_numpunct_char_>() {
-                return (base_ptr!(__p, __base) as *mut std_numpunct_char_).cast();
-            }
-            if __type == ::std::any::TypeId::of::<std_locale_facet>() {
-                return (base_ptr!(__p, __base.__base) as *mut std_locale_facet).cast();
             }
             ::core::ptr::null_mut()
         },
@@ -15637,9 +15403,6 @@ impl std_numpunct_byname_wchar_t_ {
             if __type == ::std::any::TypeId::of::<std_numpunct_wchar_t_>() {
                 return (base_ptr!(__p, __base) as *mut std_numpunct_wchar_t_).cast();
             }
-            if __type == ::std::any::TypeId::of::<std_locale_facet>() {
-                return (base_ptr!(__p, __base.__base) as *mut std_locale_facet).cast();
-            }
             ::core::ptr::null_mut()
         },
         __delete: |__this| unsafe {
@@ -15664,12 +15427,6 @@ impl std_numpunct_byname_wchar_t_ {
             }
             if __type == ::std::any::TypeId::of::<std_numpunct_byname_wchar_t_>() {
                 return __p.cast();
-            }
-            if __type == ::std::any::TypeId::of::<std_numpunct_wchar_t_>() {
-                return (base_ptr!(__p, __base) as *mut std_numpunct_wchar_t_).cast();
-            }
-            if __type == ::std::any::TypeId::of::<std_locale_facet>() {
-                return (base_ptr!(__p, __base.__base) as *mut std_locale_facet).cast();
             }
             ::core::ptr::null_mut()
         },
@@ -16038,7 +15795,7 @@ pub unsafe fn __cpp2rust_put_187(
                         padding.prefix_dec();
                     }
                 }
-                if   ( i ) < ( std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::size ( LvalueRef::bind(&raw const ( * text ) ) , ) )   { std_ostreambuf_iterator_wchar_t__std_char_traits_wchar_t__ :: operator_assign_4 ( LvalueRef::bind(&raw mut ( * ((std_ostreambuf_iterator_wchar_t__std_char_traits_wchar_t__ :: operator_deref ( LvalueRef::bind(&raw mut out ) , ) ).as_ptr() as *mut std_ostreambuf_iterator_wchar_t__std_char_traits_wchar_t__ ) ) ) ,   * ((std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__ :: operator_index_49 ( LvalueRef::bind(&raw const ( * text ) ) , i , ) ).as_ptr() as *const i32 )   , ) ;
+                if   ( i ) < ( std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::size ( LvalueRef::bind(&raw const ( * text ) ) , ) )   {   { let _value: i32  =   * ((std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__ :: operator_index_49 ( LvalueRef::bind(&raw const ( * text ) ) , i , ) ).as_ptr() as *const i32 )   ; std_ostreambuf_iterator_wchar_t__std_char_traits_wchar_t__ :: operator_assign_4 ( LvalueRef::bind(&raw mut ( * ((std_ostreambuf_iterator_wchar_t__std_char_traits_wchar_t__ :: operator_deref ( LvalueRef::bind(&raw mut out ) , ) ).as_ptr() as *mut std_ostreambuf_iterator_wchar_t__std_char_traits_wchar_t__ ) ) ) , _value , ) }   ;
 std_ostreambuf_iterator_wchar_t__std_char_traits_wchar_t__ :: operator_inc_6 ( LvalueRef::bind(&raw mut out ) , ) ;
 }
             }
@@ -16146,9 +15903,6 @@ impl std_num_put_char__std_ostreambuf_iterator_char__std_char_traits_char___ {
             {
                 return __p.cast();
             }
-            if __type == ::std::any::TypeId::of::<std_locale_facet>() {
-                return (base_ptr!(__p, __base) as *mut std_locale_facet).cast();
-            }
             ::core::ptr::null_mut()
         },
         __delete: |__this| unsafe {
@@ -16181,16 +15935,6 @@ impl std_num_put_char__std_ostreambuf_iterator_char__std_char_traits_char___ {
                 let __p = __this;
                 if __type == ::std::any::TypeId::of::<()>() {
                     return __p.cast();
-                }
-                if __type
-                    == ::std::any::TypeId::of::<
-                        std_num_put_char__std_ostreambuf_iterator_char__std_char_traits_char___,
-                    >()
-                {
-                    return __p.cast();
-                }
-                if __type == ::std::any::TypeId::of::<std_locale_facet>() {
-                    return (base_ptr!(__p, __base) as *mut std_locale_facet).cast();
                 }
                 ::core::ptr::null_mut()
             },
@@ -16665,6 +16409,7 @@ impl std_num_put_char__std_ostreambuf_iterator_char__std_char_traits_char___ {
             return std_num_put_char__std_ostreambuf_iterator_char__std_char_traits_char___::__put_integer ( LvalueRef::bind(this ) , out , LvalueRef ::bind ( stream ) , fill , ( 0_u64 ) . wrapping_sub ( magnitude ) , c"-" .as_ptr() , ) ;
         }
         return {
+            let __object = this;
             let _stream: *mut std_ios_base = stream;
             let _sign: *const libc::c_char =
                 if std_num_put_char__std_ostreambuf_iterator_char__std_char_traits_char___::__has(
@@ -16676,7 +16421,7 @@ impl std_num_put_char__std_ostreambuf_iterator_char__std_char_traits_char___ {
                     c"".as_ptr()
                 };
             std_num_put_char__std_ostreambuf_iterator_char__std_char_traits_char___::__put_integer(
-                LvalueRef::bind(this),
+                LvalueRef::bind(__object),
                 out,
                 LvalueRef::bind(_stream),
                 fill,
@@ -17483,9 +17228,6 @@ impl std_num_put_wchar_t__std_ostreambuf_iterator_wchar_t__std_char_traits_wchar
                 return __p.cast();
             }
             if __type == ::std::any::TypeId::of::<std_num_put_wchar_t__std_ostreambuf_iterator_wchar_t__std_char_traits_wchar_t___>() { return __p.cast(); }
-            if __type == ::std::any::TypeId::of::<std_locale_facet>() {
-                return (base_ptr!(__p, __base) as *mut std_locale_facet).cast();
-            }
             ::core::ptr::null_mut()
         },
         __delete: |__this| unsafe {
@@ -17508,10 +17250,6 @@ impl std_num_put_wchar_t__std_ostreambuf_iterator_wchar_t__std_char_traits_wchar
                 let __p = __this;
                 if __type == ::std::any::TypeId::of::<()>() {
                     return __p.cast();
-                }
-                if __type == ::std::any::TypeId::of::<std_num_put_wchar_t__std_ostreambuf_iterator_wchar_t__std_char_traits_wchar_t___>() { return __p.cast(); }
-                if __type == ::std::any::TypeId::of::<std_locale_facet>() {
-                    return (base_ptr!(__p, __base) as *mut std_locale_facet).cast();
                 }
                 ::core::ptr::null_mut()
             },
@@ -17883,9 +17621,10 @@ impl std_num_put_wchar_t__std_ostreambuf_iterator_wchar_t__std_char_traits_wchar
             return std_num_put_wchar_t__std_ostreambuf_iterator_wchar_t__std_char_traits_wchar_t___::__put_integer ( LvalueRef::bind(this ) , out , LvalueRef ::bind ( stream ) , fill , ( 0_u64 ) . wrapping_sub ( magnitude ) , c"-" .as_ptr() , ) ;
         }
         return {
+            let __object = this;
             let _stream: *mut std_ios_base = stream;
             let _sign: *const libc::c_char  = if std_num_put_wchar_t__std_ostreambuf_iterator_wchar_t__std_char_traits_wchar_t___::__has ( LvalueRef ::bind ( stream ) ,  2048 as std__Ios_Fmtflags   , ) { c"+" .as_ptr() } else { c"" .as_ptr() } ;
-            std_num_put_wchar_t__std_ostreambuf_iterator_wchar_t__std_char_traits_wchar_t___::__put_integer ( LvalueRef::bind(this ) , out , LvalueRef ::bind ( _stream ) , fill , magnitude , _sign , )
+            std_num_put_wchar_t__std_ostreambuf_iterator_wchar_t__std_char_traits_wchar_t___::__put_integer ( LvalueRef::bind(__object) , out , LvalueRef ::bind ( _stream ) , fill , magnitude , _sign , )
         };
     }
     unsafe fn __to_unsigned(mut value: i64) -> u64 {
@@ -18005,8 +17744,9 @@ impl std_num_put_wchar_t__std_ostreambuf_iterator_wchar_t__std_char_traits_wchar
         };
         if (has_base) && ((radix) == (8_u32)) {
             {
+                let __object = &raw mut digits;
                 let _position: *const i32  = ( std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::begin_24 ( LvalueRef::bind(&raw mut digits ) , ) ) .cast_const() ;
-                std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::insert_87 ( LvalueRef::bind(&raw mut digits ) , _position ,   ( '0' as libc::c_char ) as i32   , )
+                std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::insert_87 ( LvalueRef::bind(__object) , _position ,   ( '0' as libc::c_char ) as i32   , )
             };
         }
         return {
@@ -18622,9 +18362,6 @@ impl std_num_get_char__std_istreambuf_iterator_char__std_char_traits_char___ {
             {
                 return __p.cast();
             }
-            if __type == ::std::any::TypeId::of::<std_locale_facet>() {
-                return (base_ptr!(__p, __base) as *mut std_locale_facet).cast();
-            }
             ::core::ptr::null_mut()
         },
         __delete: |__this| unsafe {
@@ -18657,16 +18394,6 @@ impl std_num_get_char__std_istreambuf_iterator_char__std_char_traits_char___ {
                 let __p = __this;
                 if __type == ::std::any::TypeId::of::<()>() {
                     return __p.cast();
-                }
-                if __type
-                    == ::std::any::TypeId::of::<
-                        std_num_get_char__std_istreambuf_iterator_char__std_char_traits_char___,
-                    >()
-                {
-                    return __p.cast();
-                }
-                if __type == ::std::any::TypeId::of::<std_locale_facet>() {
-                    return (base_ptr!(__p, __base) as *mut std_locale_facet).cast();
                 }
                 ::core::ptr::null_mut()
             },
@@ -21039,9 +20766,6 @@ impl std_num_get_wchar_t__std_istreambuf_iterator_wchar_t__std_char_traits_wchar
                 return __p.cast();
             }
             if __type == ::std::any::TypeId::of::<std_num_get_wchar_t__std_istreambuf_iterator_wchar_t__std_char_traits_wchar_t___>() { return __p.cast(); }
-            if __type == ::std::any::TypeId::of::<std_locale_facet>() {
-                return (base_ptr!(__p, __base) as *mut std_locale_facet).cast();
-            }
             ::core::ptr::null_mut()
         },
         __delete: |__this| unsafe {
@@ -21064,10 +20788,6 @@ impl std_num_get_wchar_t__std_istreambuf_iterator_wchar_t__std_char_traits_wchar
                 let __p = __this;
                 if __type == ::std::any::TypeId::of::<()>() {
                     return __p.cast();
-                }
-                if __type == ::std::any::TypeId::of::<std_num_get_wchar_t__std_istreambuf_iterator_wchar_t__std_char_traits_wchar_t___>() { return __p.cast(); }
-                if __type == ::std::any::TypeId::of::<std_locale_facet>() {
-                    return (base_ptr!(__p, __base) as *mut std_locale_facet).cast();
                 }
                 ::core::ptr::null_mut()
             },
@@ -23199,9 +22919,6 @@ impl std_basic_ios_char__std_char_traits_char__ {
             if __type == ::std::any::TypeId::of::<std_basic_ios_char__std_char_traits_char__>() {
                 return __p.cast();
             }
-            if __type == ::std::any::TypeId::of::<std_ios_base>() {
-                return (base_ptr!(__p, __base) as *mut std_ios_base).cast();
-            }
             ::core::ptr::null_mut()
         },
         __delete: |__this| unsafe {
@@ -23258,46 +22975,47 @@ impl std_basic_ios_char__std_char_traits_char__ {
         }) as i32)
             != ((0 as std__Ios_Iostate) as i32)
         {
-            ::libcc2rs::throw_unsafe(
-                {
-                    let __p: *mut std_ios_base_failure =
-                        Box::leak(Box::new(<std_ios_base_failure>::zero_init()));
+            {
+                temporary!(__tmp_115: std_error_code = ZeroInitialization::zero_init());
+                ::libcc2rs::throw_unsafe(
                     {
-                        temporary!(__tmp_115: std_error_code = ZeroInitialization::zero_init());
+                        let __p: *mut std_ios_base_failure =
+                            Box::leak(Box::new(<std_ios_base_failure>::zero_init()));
                         std_ios_base_failure::constructor_2(
                             __p,
                             c"basic_ios::clear".as_ptr(),
                             LvalueRef::bind(temporary!(
                                 __tmp_115 = make_error_code_102(std_io_errc_stream,)
                             )),
-                        )
-                    };
-                    __p
-                },
-                "failure",
-                [
-                    ("NSt8ios_base7failureE", |__p| Box::new(__p)),
-                    ("St12system_error", |__p| {
-                        Box::new(base_ptr!(__p, __base) as *mut std_system_error)
-                    }),
-                    ("St13runtime_error", |__p| {
-                        Box::new(base_ptr!(__p, __base.__base) as *mut std_runtime_error)
-                    }),
-                    ("St9exception", |__p| {
-                        Box::new(base_ptr!(__p, __base.__base.__base) as *mut std_exception)
-                    }),
-                ],
-            );
+                        );
+                        __p
+                    },
+                    "failure",
+                    [
+                        ("NSt8ios_base7failureE", |__p| Box::new(__p)),
+                        ("St12system_error", |__p| {
+                            Box::new(base_ptr!(__p, __base) as *mut std_system_error)
+                        }),
+                        ("St13runtime_error", |__p| {
+                            Box::new(base_ptr!(__p, __base.__base) as *mut std_runtime_error)
+                        }),
+                        ("St9exception", |__p| {
+                            Box::new(base_ptr!(__p, __base.__base.__base) as *mut std_exception)
+                        }),
+                    ],
+                )
+            };
         }
     }
     pub unsafe fn setstate(this: LvalueRef<Self>, mut state: std__Ios_Iostate) {
         let this = this.as_ptr() as *mut std_basic_ios_char__std_char_traits_char__;
         {
+            let __object = this;
             let _state: std__Ios_Iostate = {
                 let _a: std__Ios_Iostate = (*this).__base.state_;
                 operator_bitor_97(_a, state)
             };
-            std_basic_ios_char__std_char_traits_char__::clear(LvalueRef::bind(this), _state)
+            std_basic_ios_char__std_char_traits_char__::clear(LvalueRef::bind(__object), _state)
         };
     }
     pub unsafe fn good(this: LvalueRef<Const<Self>>) -> bool {
@@ -23415,10 +23133,14 @@ impl std_basic_ios_char__std_char_traits_char__ {
     ) {
         let this = this.as_ptr() as *mut std_basic_ios_char__std_char_traits_char__;
         let loc = loc.as_ptr() as *const std_locale;
-        object!(old, std_locale, |old| std_ios_base::getloc(
-            LvalueRef::bind(&raw const (*this).__base),
-            old,
-        ));
+        let old: *mut std_locale = __return as *mut std_locale;
+        std_ios_base::getloc(LvalueRef::bind(&raw const (*this).__base), __return);
+        let _returned_old = ::libcc2rs::ReturnGuard::new({
+            let __object = __return;
+            move || {
+                Destructible::destroy(ReferenceBinding::bind_lvalue(__object.add(0)));
+            }
+        });
         {
             temporary!(__tmp_116: std_locale = ZeroInitialization::zero_init());
             {
@@ -23447,7 +23169,7 @@ impl std_basic_ios_char__std_char_traits_char__ {
                 }
             };
         }
-        std_locale::constructor_2(__return, LvalueRef::bind(&old));
+        _returned_old.release();
         return;
     }
     pub unsafe fn widen(this: LvalueRef<Const<Self>>, mut c: libc::c_char) -> libc::c_char {
@@ -23584,9 +23306,6 @@ impl std_basic_ios_wchar_t__std_char_traits_wchar_t__ {
             {
                 return __p.cast();
             }
-            if __type == ::std::any::TypeId::of::<std_ios_base>() {
-                return (base_ptr!(__p, __base) as *mut std_ios_base).cast();
-            }
             ::core::ptr::null_mut()
         },
         __delete: |__this| unsafe {
@@ -23641,46 +23360,50 @@ impl std_basic_ios_wchar_t__std_char_traits_wchar_t__ {
         }) as i32)
             != ((0 as std__Ios_Iostate) as i32)
         {
-            ::libcc2rs::throw_unsafe(
-                {
-                    let __p: *mut std_ios_base_failure =
-                        Box::leak(Box::new(<std_ios_base_failure>::zero_init()));
+            {
+                temporary!(__tmp_118: std_error_code = ZeroInitialization::zero_init());
+                ::libcc2rs::throw_unsafe(
                     {
-                        temporary!(__tmp_118: std_error_code = ZeroInitialization::zero_init());
+                        let __p: *mut std_ios_base_failure =
+                            Box::leak(Box::new(<std_ios_base_failure>::zero_init()));
                         std_ios_base_failure::constructor_2(
                             __p,
                             c"basic_ios::clear".as_ptr(),
                             LvalueRef::bind(temporary!(
                                 __tmp_118 = make_error_code_102(std_io_errc_stream,)
                             )),
-                        )
-                    };
-                    __p
-                },
-                "failure",
-                [
-                    ("NSt8ios_base7failureE", |__p| Box::new(__p)),
-                    ("St12system_error", |__p| {
-                        Box::new(base_ptr!(__p, __base) as *mut std_system_error)
-                    }),
-                    ("St13runtime_error", |__p| {
-                        Box::new(base_ptr!(__p, __base.__base) as *mut std_runtime_error)
-                    }),
-                    ("St9exception", |__p| {
-                        Box::new(base_ptr!(__p, __base.__base.__base) as *mut std_exception)
-                    }),
-                ],
-            );
+                        );
+                        __p
+                    },
+                    "failure",
+                    [
+                        ("NSt8ios_base7failureE", |__p| Box::new(__p)),
+                        ("St12system_error", |__p| {
+                            Box::new(base_ptr!(__p, __base) as *mut std_system_error)
+                        }),
+                        ("St13runtime_error", |__p| {
+                            Box::new(base_ptr!(__p, __base.__base) as *mut std_runtime_error)
+                        }),
+                        ("St9exception", |__p| {
+                            Box::new(base_ptr!(__p, __base.__base.__base) as *mut std_exception)
+                        }),
+                    ],
+                )
+            };
         }
     }
     pub unsafe fn setstate(this: LvalueRef<Self>, mut state: std__Ios_Iostate) {
         let this = this.as_ptr() as *mut std_basic_ios_wchar_t__std_char_traits_wchar_t__;
         {
+            let __object = this;
             let _state: std__Ios_Iostate = {
                 let _a: std__Ios_Iostate = (*this).__base.state_;
                 operator_bitor_97(_a, state)
             };
-            std_basic_ios_wchar_t__std_char_traits_wchar_t__::clear(LvalueRef::bind(this), _state)
+            std_basic_ios_wchar_t__std_char_traits_wchar_t__::clear(
+                LvalueRef::bind(__object),
+                _state,
+            )
         };
     }
     pub unsafe fn good(this: LvalueRef<Const<Self>>) -> bool {
@@ -23943,11 +23666,6 @@ impl std_basic_ostream_char__std_char_traits_char__ {
             if __type == ::std::any::TypeId::of::<std_basic_ios_char__std_char_traits_char__>() {
                 return (virtual_base_ptr!(__p, __vbase_ptr)
                     as *mut std_basic_ios_char__std_char_traits_char__)
-                    .cast();
-            }
-            if __type == ::std::any::TypeId::of::<std_ios_base>() {
-                return (base_ptr!(virtual_base_ptr!(__p, __vbase_ptr), __base)
-                    as *mut std_ios_base)
                     .cast();
             }
             ::core::ptr::null_mut()
@@ -24959,11 +24677,6 @@ impl std_basic_ostream_wchar_t__std_char_traits_wchar_t__ {
                     as *mut std_basic_ios_wchar_t__std_char_traits_wchar_t__)
                     .cast();
             }
-            if __type == ::std::any::TypeId::of::<std_ios_base>() {
-                return (base_ptr!(virtual_base_ptr!(__p, __vbase_ptr), __base)
-                    as *mut std_ios_base)
-                    .cast();
-            }
             ::core::ptr::null_mut()
         },
         __delete: |__this| unsafe {
@@ -25624,10 +25337,11 @@ pub unsafe fn operator_shl_194(
     }
     return LvalueRef::bind(
         ({
+            let __object = &raw mut (*out);
             let _chars: *const i32 = text;
             let _n: isize = char_traits_length_195(text) as isize;
             std_basic_ostream_wchar_t__std_char_traits_wchar_t__::__put_text(
-                LvalueRef::bind(&raw mut (*out)),
+                LvalueRef::bind(__object),
                 _chars,
                 _n,
             )
@@ -25664,7 +25378,7 @@ pub unsafe fn operator_shl_196(
         }
         text.prefix_inc();
     }
-    return LvalueRef ::bind (  (  { let _chars: *const i32  = ( std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::data_114 ( LvalueRef::bind(&raw mut wide ) , ) ) .cast_const() ; let _n: isize  =   std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::size ( LvalueRef::bind(&raw const wide ) , ) as isize   ; std_basic_ostream_wchar_t__std_char_traits_wchar_t__::__put_text ( LvalueRef::bind(&raw mut ( * out ) ) , _chars , _n , ) }   ).as_ptr() as *mut std_basic_ostream_wchar_t__std_char_traits_wchar_t__   ) ;
+    return LvalueRef ::bind (  (  { let __object = &raw mut ( * out ) ; let _chars: *const i32  = ( std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::data_114 ( LvalueRef::bind(&raw mut wide ) , ) ) .cast_const() ; let _n: isize  =   std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::size ( LvalueRef::bind(&raw const wide ) , ) as isize   ; std_basic_ostream_wchar_t__std_char_traits_wchar_t__::__put_text ( LvalueRef::bind(__object) , _chars , _n , ) }   ).as_ptr() as *mut std_basic_ostream_wchar_t__std_char_traits_wchar_t__   ) ;
 }
 pub unsafe fn operator_shl_189(
     out: LvalueRef<std_basic_ostream_char__std_char_traits_char__>,
@@ -25680,10 +25394,11 @@ pub unsafe fn operator_shl_189(
     }
     return LvalueRef::bind(
         ({
+            let __object = &raw mut (*out);
             let _chars: *const libc::c_char = text;
             let _n: isize = char_traits_length_197(text) as isize;
             std_basic_ostream_char__std_char_traits_char__::__put_text(
-                LvalueRef::bind(&raw mut (*out)),
+                LvalueRef::bind(__object),
                 _chars,
                 _n,
             )
@@ -25719,7 +25434,7 @@ pub unsafe fn operator_shl_199(
     let out = out.as_ptr() as *mut std_basic_ostream_wchar_t__std_char_traits_wchar_t__;
     let text = text.as_ptr()
         as *const std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__;
-    return LvalueRef ::bind (  (  { let _chars: *const i32  = std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::data_113 ( LvalueRef::bind(&raw const ( * text ) ) , ) ; let _n: isize  =   std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::size ( LvalueRef::bind(&raw const ( * text ) ) , ) as isize   ; std_basic_ostream_wchar_t__std_char_traits_wchar_t__::__put_text ( LvalueRef::bind(&raw mut ( * out ) ) , _chars , _n , ) }   ).as_ptr() as *mut std_basic_ostream_wchar_t__std_char_traits_wchar_t__   ) ;
+    return LvalueRef ::bind (  (  { let __object = &raw mut ( * out ) ; let _chars: *const i32  = std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::data_113 ( LvalueRef::bind(&raw const ( * text ) ) , ) ; let _n: isize  =   std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::size ( LvalueRef::bind(&raw const ( * text ) ) , ) as isize   ; std_basic_ostream_wchar_t__std_char_traits_wchar_t__::__put_text ( LvalueRef::bind(__object) , _chars , _n , ) }   ).as_ptr() as *mut std_basic_ostream_wchar_t__std_char_traits_wchar_t__   ) ;
 }
 pub unsafe fn endl_200(
     out: LvalueRef<std_basic_ostream_wchar_t__std_char_traits_wchar_t__>,
@@ -25728,12 +25443,13 @@ pub unsafe fn endl_200(
     return LvalueRef::bind(
         (std_basic_ostream_wchar_t__std_char_traits_wchar_t__::flush(LvalueRef::bind(
             &raw mut (*(({
+                let __object = &raw mut (*out);
                 let _c: i32 = std_basic_ios_wchar_t__std_char_traits_wchar_t__::widen(
                     LvalueRef::bind(&raw const (*(*out).__vbase_ptr)),
                     '\n' as libc::c_char,
                 );
                 std_basic_ostream_wchar_t__std_char_traits_wchar_t__::put(
-                    LvalueRef::bind(&raw mut (*out)),
+                    LvalueRef::bind(__object),
                     _c,
                 )
             })
@@ -25792,13 +25508,6 @@ impl std___cpp2rust_syncbuf_base_char__std_char_traits_char__ {
                     >()
                 {
                     return __p.cast();
-                }
-                if __type
-                    == ::std::any::TypeId::of::<std_basic_streambuf_char__std_char_traits_char__>()
-                {
-                    return (base_ptr!(__p, __base)
-                        as *mut std_basic_streambuf_char__std_char_traits_char__)
-                        .cast();
                 }
                 ::core::ptr::null_mut()
             },
@@ -25904,20 +25613,6 @@ impl std___cpp2rust_syncbuf_base_char__std_char_traits_char__ {
                 let __p = __this;
                 if __type == ::std::any::TypeId::of::<()>() {
                     return __p.cast();
-                }
-                if __type
-                    == ::std::any::TypeId::of::<
-                        std___cpp2rust_syncbuf_base_char__std_char_traits_char__,
-                    >()
-                {
-                    return __p.cast();
-                }
-                if __type
-                    == ::std::any::TypeId::of::<std_basic_streambuf_char__std_char_traits_char__>()
-                {
-                    return (base_ptr!(__p, __base)
-                        as *mut std_basic_streambuf_char__std_char_traits_char__)
-                        .cast();
                 }
                 ::core::ptr::null_mut()
             },
@@ -26113,11 +25808,6 @@ impl std_basic_istream_char__std_char_traits_char__ {
             if __type == ::std::any::TypeId::of::<std_basic_ios_char__std_char_traits_char__>() {
                 return (virtual_base_ptr!(__p, __vbase_ptr)
                     as *mut std_basic_ios_char__std_char_traits_char__)
-                    .cast();
-            }
-            if __type == ::std::any::TypeId::of::<std_ios_base>() {
-                return (base_ptr!(virtual_base_ptr!(__p, __vbase_ptr), __base)
-                    as *mut std_ios_base)
                     .cast();
             }
             ::core::ptr::null_mut()
@@ -26392,12 +26082,13 @@ impl std_basic_istream_char__std_char_traits_char__ {
         let this = this.as_ptr() as *mut std_basic_istream_char__std_char_traits_char__;
         return LvalueRef::bind(
             ({
+                let __object = this;
                 let _delimiter: libc::c_char = std_basic_ios_char__std_char_traits_char__::widen(
                     LvalueRef::bind(&raw const (*(*this).__vbase_ptr)),
                     '\n' as libc::c_char,
                 );
                 std_basic_istream_char__std_char_traits_char__::get_23(
-                    LvalueRef::bind(this),
+                    LvalueRef::bind(__object),
                     chars,
                     n,
                     _delimiter,
@@ -26498,12 +26189,13 @@ impl std_basic_istream_char__std_char_traits_char__ {
         let this = this.as_ptr() as *mut std_basic_istream_char__std_char_traits_char__;
         return LvalueRef::bind(
             ({
+                let __object = this;
                 let _delimiter: libc::c_char = std_basic_ios_char__std_char_traits_char__::widen(
                     LvalueRef::bind(&raw const (*(*this).__vbase_ptr)),
                     '\n' as libc::c_char,
                 );
                 std_basic_istream_char__std_char_traits_char__::getline_27(
-                    LvalueRef::bind(this),
+                    LvalueRef::bind(__object),
                     chars,
                     n,
                     _delimiter,
@@ -26660,6 +26352,7 @@ impl std_basic_istream_char__std_char_traits_char__ {
         let this = this.as_ptr() as *mut std_basic_istream_char__std_char_traits_char__;
         (*this).count_ = 0_isize;
         {
+            let __object = &raw mut (*(*this).__vbase_ptr);
             let _state: std__Ios_Iostate = {
                 let _a: std__Ios_Iostate = std_basic_ios_char__std_char_traits_char__::rdstate(
                     LvalueRef::bind(&raw const (*(*this).__vbase_ptr)),
@@ -26669,10 +26362,7 @@ impl std_basic_istream_char__std_char_traits_char__ {
                     operator_bitnot_98(_a)
                 })
             };
-            std_basic_ios_char__std_char_traits_char__::clear(
-                LvalueRef::bind(&raw mut (*(*this).__vbase_ptr)),
-                _state,
-            )
+            std_basic_ios_char__std_char_traits_char__::clear(LvalueRef::bind(__object), _state)
         };
         object!(
             ok,
@@ -26720,6 +26410,7 @@ impl std_basic_istream_char__std_char_traits_char__ {
         let this = this.as_ptr() as *mut std_basic_istream_char__std_char_traits_char__;
         (*this).count_ = 0_isize;
         {
+            let __object = &raw mut (*(*this).__vbase_ptr);
             let _state: std__Ios_Iostate = {
                 let _a: std__Ios_Iostate = std_basic_ios_char__std_char_traits_char__::rdstate(
                     LvalueRef::bind(&raw const (*(*this).__vbase_ptr)),
@@ -26729,10 +26420,7 @@ impl std_basic_istream_char__std_char_traits_char__ {
                     operator_bitnot_98(_a)
                 })
             };
-            std_basic_ios_char__std_char_traits_char__::clear(
-                LvalueRef::bind(&raw mut (*(*this).__vbase_ptr)),
-                _state,
-            )
+            std_basic_ios_char__std_char_traits_char__::clear(LvalueRef::bind(__object), _state)
         };
         object!(
             ok,
@@ -26801,6 +26489,7 @@ impl std_basic_istream_char__std_char_traits_char__ {
     ) -> LvalueRef<std_basic_istream_char__std_char_traits_char__> {
         let this = this.as_ptr() as *mut std_basic_istream_char__std_char_traits_char__;
         {
+            let __object = &raw mut (*(*this).__vbase_ptr);
             let _state: std__Ios_Iostate = {
                 let _a: std__Ios_Iostate = std_basic_ios_char__std_char_traits_char__::rdstate(
                     LvalueRef::bind(&raw const (*(*this).__vbase_ptr)),
@@ -26810,10 +26499,7 @@ impl std_basic_istream_char__std_char_traits_char__ {
                     operator_bitnot_98(_a)
                 })
             };
-            std_basic_ios_char__std_char_traits_char__::clear(
-                LvalueRef::bind(&raw mut (*(*this).__vbase_ptr)),
-                _state,
-            )
+            std_basic_ios_char__std_char_traits_char__::clear(LvalueRef::bind(__object), _state)
         };
         object!(
             ok,
@@ -27412,11 +27098,6 @@ impl std_basic_istream_wchar_t__std_char_traits_wchar_t__ {
                     as *mut std_basic_ios_wchar_t__std_char_traits_wchar_t__)
                     .cast();
             }
-            if __type == ::std::any::TypeId::of::<std_ios_base>() {
-                return (base_ptr!(virtual_base_ptr!(__p, __vbase_ptr), __base)
-                    as *mut std_ios_base)
-                    .cast();
-            }
             ::core::ptr::null_mut()
         },
         __delete: |__this| unsafe {
@@ -28013,6 +27694,7 @@ pub unsafe fn operator_shr_204(
     let mut n: isize =
         std_ios_base::width_11(LvalueRef::bind(&raw const (*(*in_).__vbase_ptr).__base));
     {
+        let __object = &raw mut (*in_);
         let _start: FnPtr<fn()> = lambda!(
             {
                 let text: *mut Vec<libc::c_char> = text;
@@ -28037,7 +27719,7 @@ pub unsafe fn operator_shr_204(
                 };
             }
         );
-        std_basic_istream_char__std_char_traits_char__::__get_word_41_class__lambda_at_istream_718_1__class__lambda_at_istream_718_1_ ( LvalueRef::bind(&raw mut ( * in_ ) ) ,   if   ( n ) > ( 0_isize )   {   n as i64   } else { <i64 >::MAX } as isize   , _start , _put , )
+        std_basic_istream_char__std_char_traits_char__::__get_word_41_class__lambda_at_istream_718_1__class__lambda_at_istream_718_1_ ( LvalueRef::bind(__object) ,   if   ( n ) > ( 0_isize )   {   n as i64   } else { <i64 >::MAX } as isize   , _start , _put , )
     };
     return LvalueRef::bind(in_);
 }
@@ -28051,6 +27733,7 @@ pub unsafe fn operator_shr_205(
     let mut n: isize =
         std_ios_base::width_11(LvalueRef::bind(&raw const (*(*in_).__vbase_ptr).__base));
     {
+        let __object = &raw mut (*in_);
         let _start: FnPtr<fn()> = lambda!(
             {
                 let text : *mut std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__ = text ;
@@ -28069,7 +27752,7 @@ pub unsafe fn operator_shr_205(
                 std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::push_back ( LvalueRef::bind(&raw mut ( * text ) ) , c , ) ;
             }
         );
-        std_basic_istream_wchar_t__std_char_traits_wchar_t__::__get_word_41_class__lambda_at_istream_719_1__class__lambda_at_istream_719_1_ ( LvalueRef::bind(&raw mut ( * in_ ) ) ,   if   ( n ) > ( 0_isize )   {   n as i64   } else { <i64 >::MAX } as isize   , _start , _put , )
+        std_basic_istream_wchar_t__std_char_traits_wchar_t__::__get_word_41_class__lambda_at_istream_719_1__class__lambda_at_istream_719_1_ ( LvalueRef::bind(__object) ,   if   ( n ) > ( 0_isize )   {   n as i64   } else { <i64 >::MAX } as isize   , _start , _put , )
     };
     return LvalueRef::bind(in_);
 }
@@ -28081,11 +27764,12 @@ pub unsafe fn getline_206(
     let text = text.as_ptr()
         as *mut std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__;
     {
+        let __object = &raw mut (*in_);
         let _delimiter: i32 = std_basic_ios_wchar_t__std_char_traits_wchar_t__::widen(
             LvalueRef::bind(&raw const (*(*in_).__vbase_ptr)),
             '\n' as libc::c_char,
         );
-        std_basic_istream_wchar_t__std_char_traits_wchar_t__::__get_line_42_class_std_basic_string_wchar_t_ ( LvalueRef::bind(&raw mut ( * in_ ) ) , LvalueRef ::bind ( text ) , _delimiter , )
+        std_basic_istream_wchar_t__std_char_traits_wchar_t__::__get_line_42_class_std_basic_string_wchar_t_ ( LvalueRef::bind(__object) , LvalueRef ::bind ( text ) , _delimiter , )
     };
     return LvalueRef::bind(in_);
 }
@@ -28112,26 +27796,57 @@ impl std_basic_iostream_char__std_char_traits_char__ {
             {
                 return __p.cast();
             }
-            if __type == ::std::any::TypeId::of::<std_basic_ios_char__std_char_traits_char__>() {
-                return (virtual_base_ptr!(__p, __vbase_ptr)
-                    as *mut std_basic_ios_char__std_char_traits_char__)
-                    .cast();
-            }
-            if __type == ::std::any::TypeId::of::<std_ios_base>() {
-                return (base_ptr!(virtual_base_ptr!(__p, __vbase_ptr), __base)
-                    as *mut std_ios_base)
-                    .cast();
-            }
             if __type == ::std::any::TypeId::of::<std_basic_istream_char__std_char_traits_char__>()
             {
                 return (base_ptr!(__p, __base)
                     as *mut std_basic_istream_char__std_char_traits_char__)
                     .cast();
             }
+            if __type == ::std::any::TypeId::of::<std_basic_ios_char__std_char_traits_char__>() {
+                return (virtual_base_ptr!(__p, __vbase_ptr)
+                    as *mut std_basic_ios_char__std_char_traits_char__)
+                    .cast();
+            }
             if __type == ::std::any::TypeId::of::<std_basic_ostream_char__std_char_traits_char__>()
             {
                 return (base_ptr!(__p, __base_1)
                     as *mut std_basic_ostream_char__std_char_traits_char__)
+                    .cast();
+            }
+            if __type
+                == ::std::any::TypeId::of::<(
+                    std_basic_istream_char__std_char_traits_char__,
+                    std_basic_iostream_char__std_char_traits_char__,
+                )>()
+            {
+                return __p.cast();
+            }
+            if __type
+                == ::std::any::TypeId::of::<(
+                    std_basic_istream_char__std_char_traits_char__,
+                    std_basic_ostream_char__std_char_traits_char__,
+                )>()
+            {
+                return (base_ptr!(__p, __base_1)
+                    as *mut std_basic_ostream_char__std_char_traits_char__)
+                    .cast();
+            }
+            if __type
+                == ::std::any::TypeId::of::<(
+                    std_basic_ostream_char__std_char_traits_char__,
+                    std_basic_iostream_char__std_char_traits_char__,
+                )>()
+            {
+                return __p.cast();
+            }
+            if __type
+                == ::std::any::TypeId::of::<(
+                    std_basic_ostream_char__std_char_traits_char__,
+                    std_basic_istream_char__std_char_traits_char__,
+                )>()
+            {
+                return (base_ptr!(__p, __base)
+                    as *mut std_basic_istream_char__std_char_traits_char__)
                     .cast();
             }
             ::core::ptr::null_mut()
@@ -28261,18 +27976,6 @@ impl std_basic_iostream_wchar_t__std_char_traits_wchar_t__ {
                 return __p.cast();
             }
             if __type
-                == ::std::any::TypeId::of::<std_basic_ios_wchar_t__std_char_traits_wchar_t__>()
-            {
-                return (virtual_base_ptr!(__p, __vbase_ptr)
-                    as *mut std_basic_ios_wchar_t__std_char_traits_wchar_t__)
-                    .cast();
-            }
-            if __type == ::std::any::TypeId::of::<std_ios_base>() {
-                return (base_ptr!(virtual_base_ptr!(__p, __vbase_ptr), __base)
-                    as *mut std_ios_base)
-                    .cast();
-            }
-            if __type
                 == ::std::any::TypeId::of::<std_basic_istream_wchar_t__std_char_traits_wchar_t__>()
             {
                 return (base_ptr!(__p, __base)
@@ -28280,10 +27983,53 @@ impl std_basic_iostream_wchar_t__std_char_traits_wchar_t__ {
                     .cast();
             }
             if __type
+                == ::std::any::TypeId::of::<std_basic_ios_wchar_t__std_char_traits_wchar_t__>()
+            {
+                return (virtual_base_ptr!(__p, __vbase_ptr)
+                    as *mut std_basic_ios_wchar_t__std_char_traits_wchar_t__)
+                    .cast();
+            }
+            if __type
                 == ::std::any::TypeId::of::<std_basic_ostream_wchar_t__std_char_traits_wchar_t__>()
             {
                 return (base_ptr!(__p, __base_1)
                     as *mut std_basic_ostream_wchar_t__std_char_traits_wchar_t__)
+                    .cast();
+            }
+            if __type
+                == ::std::any::TypeId::of::<(
+                    std_basic_istream_wchar_t__std_char_traits_wchar_t__,
+                    std_basic_iostream_wchar_t__std_char_traits_wchar_t__,
+                )>()
+            {
+                return __p.cast();
+            }
+            if __type
+                == ::std::any::TypeId::of::<(
+                    std_basic_istream_wchar_t__std_char_traits_wchar_t__,
+                    std_basic_ostream_wchar_t__std_char_traits_wchar_t__,
+                )>()
+            {
+                return (base_ptr!(__p, __base_1)
+                    as *mut std_basic_ostream_wchar_t__std_char_traits_wchar_t__)
+                    .cast();
+            }
+            if __type
+                == ::std::any::TypeId::of::<(
+                    std_basic_ostream_wchar_t__std_char_traits_wchar_t__,
+                    std_basic_iostream_wchar_t__std_char_traits_wchar_t__,
+                )>()
+            {
+                return __p.cast();
+            }
+            if __type
+                == ::std::any::TypeId::of::<(
+                    std_basic_ostream_wchar_t__std_char_traits_wchar_t__,
+                    std_basic_istream_wchar_t__std_char_traits_wchar_t__,
+                )>()
+            {
+                return (base_ptr!(__p, __base)
+                    as *mut std_basic_istream_wchar_t__std_char_traits_wchar_t__)
                     .cast();
             }
             ::core::ptr::null_mut()
@@ -28447,13 +28193,6 @@ impl std_basic_filebuf_char__std_char_traits_char__ {
                     == ::std::any::TypeId::of::<std_basic_filebuf_char__std_char_traits_char__>()
                 {
                     return __p.cast();
-                }
-                if __type
-                    == ::std::any::TypeId::of::<std_basic_streambuf_char__std_char_traits_char__>()
-                {
-                    return (base_ptr!(__p, __base)
-                        as *mut std_basic_streambuf_char__std_char_traits_char__)
-                        .cast();
                 }
                 ::core::ptr::null_mut()
             },
@@ -29157,12 +28896,13 @@ impl std_basic_filebuf_char__std_char_traits_char__ {
             }
         } else {
             {
+                let __object = this;
                 let _offset: i64 =
                     std_fpos___mbstate_t_::to_i64(LvalueRef::bind(&raw const position));
                 let _state: __mbstate_t =
                     std_fpos___mbstate_t_::state_4(LvalueRef::bind(&raw const position));
                 std_basic_filebuf_char__std_char_traits_char__::__seek(
-                    LvalueRef::bind(this),
+                    LvalueRef::bind(__object),
                     _offset,
                     ::libc::SEEK_SET,
                     _state,
@@ -29395,6 +29135,7 @@ impl std_basic_filebuf_char__std_char_traits_char__ {
             let mut next: *const libc::c_char = (((*this).bytes_).data()).cast_const();
             let mut to_next: *mut libc::c_char = to;
             let mut result: std_codecvt_base_result = {
+                let __object = &raw const (*conversion).__base;
                 let _state: *mut __mbstate_t = &mut (*this).state_;
                 let _from: *const libc::c_char = (((*this).bytes_).data()).cast_const();
                 let _from_end: *const libc::c_char = (((*this).bytes_)
@@ -29402,7 +29143,7 @@ impl std_basic_filebuf_char__std_char_traits_char__ {
                     .offset((((*this).bytes_).size()) as isize))
                 .cast_const();
                 std___cpp2rust_codecvt_char__char____mbstate_t_::in_(
-                    LvalueRef::bind(&raw const (*conversion).__base),
+                    LvalueRef::bind(__object),
                     LvalueRef::bind(_state),
                     _from,
                     _from_end,
@@ -29431,68 +29172,68 @@ impl std_basic_filebuf_char__std_char_traits_char__ {
                     as i64) as usize;
             }
             if (result as i32) == (std_codecvt_base_result_error as i32) {
-                ::libcc2rs::throw_unsafe(
-                    {
-                        let __p: *mut std_ios_base_failure =
-                            Box::leak(Box::new(<std_ios_base_failure>::zero_init()));
+                {
+                    temporary!(__tmp_159: std_error_code = ZeroInitialization::zero_init());
+                    ::libcc2rs::throw_unsafe(
                         {
-                            temporary!(__tmp_159: std_error_code = ZeroInitialization::zero_init());
+                            let __p: *mut std_ios_base_failure =
+                                Box::leak(Box::new(<std_ios_base_failure>::zero_init()));
                             std_ios_base_failure::constructor_2(
                                 __p,
                                 c"basic_filebuf::underflow invalid byte sequence in file".as_ptr(),
                                 LvalueRef::bind(temporary!(
                                     __tmp_159 = make_error_code_102(std_io_errc_stream,)
                                 )),
-                            )
-                        };
-                        __p
-                    },
-                    "ios_base::failure",
-                    [
-                        ("NSt8ios_base7failureE", |__p| Box::new(__p)),
-                        ("St12system_error", |__p| {
-                            Box::new(base_ptr!(__p, __base) as *mut std_system_error)
-                        }),
-                        ("St13runtime_error", |__p| {
-                            Box::new(base_ptr!(__p, __base.__base) as *mut std_runtime_error)
-                        }),
-                        ("St9exception", |__p| {
-                            Box::new(base_ptr!(__p, __base.__base.__base) as *mut std_exception)
-                        }),
-                    ],
-                );
+                            );
+                            __p
+                        },
+                        "ios_base::failure",
+                        [
+                            ("NSt8ios_base7failureE", |__p| Box::new(__p)),
+                            ("St12system_error", |__p| {
+                                Box::new(base_ptr!(__p, __base) as *mut std_system_error)
+                            }),
+                            ("St13runtime_error", |__p| {
+                                Box::new(base_ptr!(__p, __base.__base) as *mut std_runtime_error)
+                            }),
+                            ("St9exception", |__p| {
+                                Box::new(base_ptr!(__p, __base.__base.__base) as *mut std_exception)
+                            }),
+                        ],
+                    )
+                };
             }
             if (n) == (0_usize) {
-                ::libcc2rs::throw_unsafe(
-                    {
-                        let __p: *mut std_ios_base_failure =
-                            Box::leak(Box::new(<std_ios_base_failure>::zero_init()));
+                {
+                    temporary!(__tmp_160: std_error_code = ZeroInitialization::zero_init());
+                    ::libcc2rs::throw_unsafe(
                         {
-                            temporary!(__tmp_160: std_error_code = ZeroInitialization::zero_init());
+                            let __p: *mut std_ios_base_failure =
+                                Box::leak(Box::new(<std_ios_base_failure>::zero_init()));
                             std_ios_base_failure::constructor_2(
                                 __p,
                                 c"basic_filebuf::underflow incomplete character in file".as_ptr(),
                                 LvalueRef::bind(temporary!(
                                     __tmp_160 = make_error_code_102(std_io_errc_stream,)
                                 )),
-                            )
-                        };
-                        __p
-                    },
-                    "ios_base::failure",
-                    [
-                        ("NSt8ios_base7failureE", |__p| Box::new(__p)),
-                        ("St12system_error", |__p| {
-                            Box::new(base_ptr!(__p, __base) as *mut std_system_error)
-                        }),
-                        ("St13runtime_error", |__p| {
-                            Box::new(base_ptr!(__p, __base.__base) as *mut std_runtime_error)
-                        }),
-                        ("St9exception", |__p| {
-                            Box::new(base_ptr!(__p, __base.__base.__base) as *mut std_exception)
-                        }),
-                    ],
-                );
+                            );
+                            __p
+                        },
+                        "ios_base::failure",
+                        [
+                            ("NSt8ios_base7failureE", |__p| Box::new(__p)),
+                            ("St12system_error", |__p| {
+                                Box::new(base_ptr!(__p, __base) as *mut std_system_error)
+                            }),
+                            ("St13runtime_error", |__p| {
+                                Box::new(base_ptr!(__p, __base.__base) as *mut std_runtime_error)
+                            }),
+                            ("St9exception", |__p| {
+                                Box::new(base_ptr!(__p, __base.__base.__base) as *mut std_exception)
+                            }),
+                        ],
+                    )
+                };
             }
         }
         panic!("ub: non-void function does not return a value")
@@ -29547,6 +29288,7 @@ impl std_basic_filebuf_char__std_char_traits_char__ {
                 / ::std::mem::size_of::<libc::c_char>().cast_signed()) as i64) as usize;
         return ((*this).buffer_position_)
             + (({
+                let __object = &raw const (*conversion).__base;
                 let _from: *const libc::c_char = (((*this).bytes_).data()).cast_const();
                 let _end: *const libc::c_char =
                     (((*this).bytes_).data().offset(((*this).next_) as isize)).cast_const();
@@ -29556,7 +29298,7 @@ impl std_basic_filebuf_char__std_char_traits_char__ {
                     0_usize
                 };
                 std___cpp2rust_codecvt_char__char____mbstate_t_::length(
-                    LvalueRef::bind(&raw const (*conversion).__base),
+                    LvalueRef::bind(__object),
                     LvalueRef::bind(state),
                     _from,
                     _end,
@@ -29788,15 +29530,6 @@ impl std_basic_filebuf_wchar_t__std_char_traits_wchar_t__ {
                     )
                 {
                     return __p.cast();
-                }
-                if __type
-                    == ::std::any::TypeId::of::<
-                        std_basic_streambuf_wchar_t__std_char_traits_wchar_t__,
-                    >()
-                {
-                    return (base_ptr!(__p, __base)
-                        as *mut std_basic_streambuf_wchar_t__std_char_traits_wchar_t__)
-                        .cast();
                 }
                 ::core::ptr::null_mut()
             },
@@ -30523,12 +30256,13 @@ impl std_basic_filebuf_wchar_t__std_char_traits_wchar_t__ {
             }
         } else {
             {
+                let __object = this;
                 let _offset: i64 =
                     std_fpos___mbstate_t_::to_i64(LvalueRef::bind(&raw const position));
                 let _state: __mbstate_t =
                     std_fpos___mbstate_t_::state_4(LvalueRef::bind(&raw const position));
                 std_basic_filebuf_wchar_t__std_char_traits_wchar_t__::__seek(
-                    LvalueRef::bind(this),
+                    LvalueRef::bind(__object),
                     _offset,
                     ::libc::SEEK_SET,
                     _state,
@@ -30764,6 +30498,7 @@ impl std_basic_filebuf_wchar_t__std_char_traits_wchar_t__ {
             let mut next: *const libc::c_char = (((*this).bytes_).data()).cast_const();
             let mut to_next: *mut i32 = to;
             let mut result: std_codecvt_base_result = {
+                let __object = &raw const (*conversion).__base;
                 let _state: *mut __mbstate_t = &mut (*this).state_;
                 let _from: *const libc::c_char = (((*this).bytes_).data()).cast_const();
                 let _from_end: *const libc::c_char = (((*this).bytes_)
@@ -30771,7 +30506,7 @@ impl std_basic_filebuf_wchar_t__std_char_traits_wchar_t__ {
                     .offset((((*this).bytes_).size()) as isize))
                 .cast_const();
                 std___cpp2rust_codecvt_wchar_t__char____mbstate_t_::in_(
-                    LvalueRef::bind(&raw const (*conversion).__base),
+                    LvalueRef::bind(__object),
                     LvalueRef::bind(_state),
                     _from,
                     _from_end,
@@ -30800,68 +30535,68 @@ impl std_basic_filebuf_wchar_t__std_char_traits_wchar_t__ {
                     as usize;
             }
             if (result as i32) == (std_codecvt_base_result_error as i32) {
-                ::libcc2rs::throw_unsafe(
-                    {
-                        let __p: *mut std_ios_base_failure =
-                            Box::leak(Box::new(<std_ios_base_failure>::zero_init()));
+                {
+                    temporary!(__tmp_173: std_error_code = ZeroInitialization::zero_init());
+                    ::libcc2rs::throw_unsafe(
                         {
-                            temporary!(__tmp_173: std_error_code = ZeroInitialization::zero_init());
+                            let __p: *mut std_ios_base_failure =
+                                Box::leak(Box::new(<std_ios_base_failure>::zero_init()));
                             std_ios_base_failure::constructor_2(
                                 __p,
                                 c"basic_filebuf::underflow invalid byte sequence in file".as_ptr(),
                                 LvalueRef::bind(temporary!(
                                     __tmp_173 = make_error_code_102(std_io_errc_stream,)
                                 )),
-                            )
-                        };
-                        __p
-                    },
-                    "ios_base::failure",
-                    [
-                        ("NSt8ios_base7failureE", |__p| Box::new(__p)),
-                        ("St12system_error", |__p| {
-                            Box::new(base_ptr!(__p, __base) as *mut std_system_error)
-                        }),
-                        ("St13runtime_error", |__p| {
-                            Box::new(base_ptr!(__p, __base.__base) as *mut std_runtime_error)
-                        }),
-                        ("St9exception", |__p| {
-                            Box::new(base_ptr!(__p, __base.__base.__base) as *mut std_exception)
-                        }),
-                    ],
-                );
+                            );
+                            __p
+                        },
+                        "ios_base::failure",
+                        [
+                            ("NSt8ios_base7failureE", |__p| Box::new(__p)),
+                            ("St12system_error", |__p| {
+                                Box::new(base_ptr!(__p, __base) as *mut std_system_error)
+                            }),
+                            ("St13runtime_error", |__p| {
+                                Box::new(base_ptr!(__p, __base.__base) as *mut std_runtime_error)
+                            }),
+                            ("St9exception", |__p| {
+                                Box::new(base_ptr!(__p, __base.__base.__base) as *mut std_exception)
+                            }),
+                        ],
+                    )
+                };
             }
             if (n) == (0_usize) {
-                ::libcc2rs::throw_unsafe(
-                    {
-                        let __p: *mut std_ios_base_failure =
-                            Box::leak(Box::new(<std_ios_base_failure>::zero_init()));
+                {
+                    temporary!(__tmp_174: std_error_code = ZeroInitialization::zero_init());
+                    ::libcc2rs::throw_unsafe(
                         {
-                            temporary!(__tmp_174: std_error_code = ZeroInitialization::zero_init());
+                            let __p: *mut std_ios_base_failure =
+                                Box::leak(Box::new(<std_ios_base_failure>::zero_init()));
                             std_ios_base_failure::constructor_2(
                                 __p,
                                 c"basic_filebuf::underflow incomplete character in file".as_ptr(),
                                 LvalueRef::bind(temporary!(
                                     __tmp_174 = make_error_code_102(std_io_errc_stream,)
                                 )),
-                            )
-                        };
-                        __p
-                    },
-                    "ios_base::failure",
-                    [
-                        ("NSt8ios_base7failureE", |__p| Box::new(__p)),
-                        ("St12system_error", |__p| {
-                            Box::new(base_ptr!(__p, __base) as *mut std_system_error)
-                        }),
-                        ("St13runtime_error", |__p| {
-                            Box::new(base_ptr!(__p, __base.__base) as *mut std_runtime_error)
-                        }),
-                        ("St9exception", |__p| {
-                            Box::new(base_ptr!(__p, __base.__base.__base) as *mut std_exception)
-                        }),
-                    ],
-                );
+                            );
+                            __p
+                        },
+                        "ios_base::failure",
+                        [
+                            ("NSt8ios_base7failureE", |__p| Box::new(__p)),
+                            ("St12system_error", |__p| {
+                                Box::new(base_ptr!(__p, __base) as *mut std_system_error)
+                            }),
+                            ("St13runtime_error", |__p| {
+                                Box::new(base_ptr!(__p, __base.__base) as *mut std_runtime_error)
+                            }),
+                            ("St9exception", |__p| {
+                                Box::new(base_ptr!(__p, __base.__base.__base) as *mut std_exception)
+                            }),
+                        ],
+                    )
+                };
             }
         }
         panic!("ub: non-void function does not return a value")
@@ -30919,6 +30654,7 @@ impl std_basic_filebuf_wchar_t__std_char_traits_wchar_t__ {
             as usize;
         return ((*this).buffer_position_)
             + (({
+                let __object = &raw const (*conversion).__base;
                 let _from: *const libc::c_char = (((*this).bytes_).data()).cast_const();
                 let _end: *const libc::c_char =
                     (((*this).bytes_).data().offset(((*this).next_) as isize)).cast_const();
@@ -30928,7 +30664,7 @@ impl std_basic_filebuf_wchar_t__std_char_traits_wchar_t__ {
                     0_usize
                 };
                 std___cpp2rust_codecvt_wchar_t__char____mbstate_t_::length(
-                    LvalueRef::bind(&raw const (*conversion).__base),
+                    LvalueRef::bind(__object),
                     LvalueRef::bind(state),
                     _from,
                     _end,
@@ -31151,23 +30887,26 @@ impl std_basic_ifstream_wchar_t__std_char_traits_wchar_t__ {
                 return __p.cast();
             }
             if __type
+                == ::std::any::TypeId::of::<std_basic_istream_wchar_t__std_char_traits_wchar_t__>()
+            {
+                return (base_ptr!(__p, __base)
+                    as *mut std_basic_istream_wchar_t__std_char_traits_wchar_t__)
+                    .cast();
+            }
+            if __type
                 == ::std::any::TypeId::of::<std_basic_ios_wchar_t__std_char_traits_wchar_t__>()
             {
                 return (virtual_base_ptr!(__p, __vbase_ptr)
                     as *mut std_basic_ios_wchar_t__std_char_traits_wchar_t__)
                     .cast();
             }
-            if __type == ::std::any::TypeId::of::<std_ios_base>() {
-                return (base_ptr!(virtual_base_ptr!(__p, __vbase_ptr), __base)
-                    as *mut std_ios_base)
-                    .cast();
-            }
             if __type
-                == ::std::any::TypeId::of::<std_basic_istream_wchar_t__std_char_traits_wchar_t__>()
+                == ::std::any::TypeId::of::<(
+                    std_basic_istream_wchar_t__std_char_traits_wchar_t__,
+                    std_basic_ifstream_wchar_t__std_char_traits_wchar_t__,
+                )>()
             {
-                return (base_ptr!(__p, __base)
-                    as *mut std_basic_istream_wchar_t__std_char_traits_wchar_t__)
-                    .cast();
+                return __p.cast();
             }
             ::core::ptr::null_mut()
         },
@@ -31354,23 +31093,26 @@ impl std_basic_ofstream_wchar_t__std_char_traits_wchar_t__ {
                 return __p.cast();
             }
             if __type
+                == ::std::any::TypeId::of::<std_basic_ostream_wchar_t__std_char_traits_wchar_t__>()
+            {
+                return (base_ptr!(__p, __base)
+                    as *mut std_basic_ostream_wchar_t__std_char_traits_wchar_t__)
+                    .cast();
+            }
+            if __type
                 == ::std::any::TypeId::of::<std_basic_ios_wchar_t__std_char_traits_wchar_t__>()
             {
                 return (virtual_base_ptr!(__p, __vbase_ptr)
                     as *mut std_basic_ios_wchar_t__std_char_traits_wchar_t__)
                     .cast();
             }
-            if __type == ::std::any::TypeId::of::<std_ios_base>() {
-                return (base_ptr!(virtual_base_ptr!(__p, __vbase_ptr), __base)
-                    as *mut std_ios_base)
-                    .cast();
-            }
             if __type
-                == ::std::any::TypeId::of::<std_basic_ostream_wchar_t__std_char_traits_wchar_t__>()
+                == ::std::any::TypeId::of::<(
+                    std_basic_ostream_wchar_t__std_char_traits_wchar_t__,
+                    std_basic_ofstream_wchar_t__std_char_traits_wchar_t__,
+                )>()
             {
-                return (base_ptr!(__p, __base)
-                    as *mut std_basic_ostream_wchar_t__std_char_traits_wchar_t__)
-                    .cast();
+                return __p.cast();
             }
             ::core::ptr::null_mut()
         },
@@ -31626,7 +31368,7 @@ __p } , "range_error", [("St11range_error", |__p| Box::new(__p)), ("St13runtime_
 std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::constructor_4(__return, RvalueRef::bind(& mut result )) ;
 return ;
 ;
-} pub unsafe fn to_bytes_12 ( this: LvalueRef<Self> , __return: *mut Vec<libc::c_char> , mut text : *const i32 , ) { let this =  this.as_ptr() as *mut std_wstring_convert_std_codecvt_utf8_wchar_t__1114111__0___wchar_t__std_allocator_wchar_t___std_allocator_char__  ;   { let _begin: *const i32  = text ; let _end: *const i32  = text . offset ( ( char_traits_length_195 ( text , ) ) as isize ) ; std_wstring_convert_std_codecvt_utf8_wchar_t__1114111__0___wchar_t__std_allocator_wchar_t___std_allocator_char__::to_bytes_14 ( LvalueRef::bind(this ) , __return , _begin , _end , ) }   ;
+} pub unsafe fn to_bytes_12 ( this: LvalueRef<Self> , __return: *mut Vec<libc::c_char> , mut text : *const i32 , ) { let this =  this.as_ptr() as *mut std_wstring_convert_std_codecvt_utf8_wchar_t__1114111__0___wchar_t__std_allocator_wchar_t___std_allocator_char__  ;   { let __object = this ; let _begin: *const i32  = text ; let _end: *const i32  = text . offset ( ( char_traits_length_195 ( text , ) ) as isize ) ; std_wstring_convert_std_codecvt_utf8_wchar_t__1114111__0___wchar_t__std_allocator_wchar_t___std_allocator_char__::to_bytes_14 ( LvalueRef::bind(__object) , __return , _begin , _end , ) }   ;
 return ;
 ;
 } pub unsafe fn to_bytes_14 ( this: LvalueRef<Self> , __return: *mut Vec<libc::c_char> , mut begin : *const i32 , mut end : *const i32 , ) { let this =  this.as_ptr() as *mut std_wstring_convert_std_codecvt_utf8_wchar_t__1114111__0___wchar_t__std_allocator_wchar_t___std_allocator_char__  ; let mut result : Vec<libc::c_char> = vec![0] ;
@@ -31752,13 +31494,6 @@ impl std___cpp2rust_stdio_buffer_char_ {
                 }
                 if __type == ::std::any::TypeId::of::<std___cpp2rust_stdio_buffer_char_>() {
                     return __p.cast();
-                }
-                if __type
-                    == ::std::any::TypeId::of::<std_basic_streambuf_char__std_char_traits_char__>()
-                {
-                    return (base_ptr!(__p, __base)
-                        as *mut std_basic_streambuf_char__std_char_traits_char__)
-                        .cast();
                 }
                 ::core::ptr::null_mut()
             },
@@ -32126,15 +31861,6 @@ impl std___cpp2rust_stdio_buffer_wchar_t_ {
                 }
                 if __type == ::std::any::TypeId::of::<std___cpp2rust_stdio_buffer_wchar_t_>() {
                     return __p.cast();
-                }
-                if __type
-                    == ::std::any::TypeId::of::<
-                        std_basic_streambuf_wchar_t__std_char_traits_wchar_t__,
-                    >()
-                {
-                    return (base_ptr!(__p, __base)
-                        as *mut std_basic_streambuf_wchar_t__std_char_traits_wchar_t__)
-                        .cast();
                 }
                 ::core::ptr::null_mut()
             },
@@ -32568,21 +32294,24 @@ impl std___cpp2rust_standard_error_char_ {
             if __type == ::std::any::TypeId::of::<std___cpp2rust_standard_error_char_>() {
                 return __p.cast();
             }
-            if __type == ::std::any::TypeId::of::<std_basic_ios_char__std_char_traits_char__>() {
-                return (virtual_base_ptr!(__p, __vbase_ptr)
-                    as *mut std_basic_ios_char__std_char_traits_char__)
-                    .cast();
-            }
-            if __type == ::std::any::TypeId::of::<std_ios_base>() {
-                return (base_ptr!(virtual_base_ptr!(__p, __vbase_ptr), __base)
-                    as *mut std_ios_base)
-                    .cast();
-            }
             if __type == ::std::any::TypeId::of::<std_basic_ostream_char__std_char_traits_char__>()
             {
                 return (base_ptr!(__p, __base)
                     as *mut std_basic_ostream_char__std_char_traits_char__)
                     .cast();
+            }
+            if __type == ::std::any::TypeId::of::<std_basic_ios_char__std_char_traits_char__>() {
+                return (virtual_base_ptr!(__p, __vbase_ptr)
+                    as *mut std_basic_ios_char__std_char_traits_char__)
+                    .cast();
+            }
+            if __type
+                == ::std::any::TypeId::of::<(
+                    std_basic_ostream_char__std_char_traits_char__,
+                    std___cpp2rust_standard_error_char_,
+                )>()
+            {
+                return __p.cast();
             }
             ::core::ptr::null_mut()
         },
@@ -32945,13 +32674,6 @@ impl std_basic_stringbuf_char__std_char_traits_char___std_allocator_char__ {
                     >()
                 {
                     return __p.cast();
-                }
-                if __type
-                    == ::std::any::TypeId::of::<std_basic_streambuf_char__std_char_traits_char__>()
-                {
-                    return (base_ptr!(__p, __base)
-                        as *mut std_basic_streambuf_char__std_char_traits_char__)
-                        .cast();
                 }
                 ::core::ptr::null_mut()
             },
@@ -33734,6 +33456,7 @@ impl std_basic_stringbuf_char__std_char_traits_char___std_allocator_char__ {
         );
         (*this).size_ = n;
         {
+            let __object = this;
             let _written: usize =
                 if std_basic_stringbuf_char__std_char_traits_char___std_allocator_char__::__is(
                     (*this).mode_,
@@ -33747,7 +33470,7 @@ impl std_basic_stringbuf_char__std_char_traits_char___std_allocator_char__ {
                     0_usize
                 };
             std_basic_stringbuf_char__std_char_traits_char___std_allocator_char__::__set_pointers(
-                LvalueRef::bind(this),
+                LvalueRef::bind(__object),
                 0_usize,
                 _written,
             )
@@ -33812,6 +33535,7 @@ impl std_basic_stringbuf_char__std_char_traits_char___std_allocator_char__ {
             temporary!(__tmp_178: std_locale = ZeroInitialization::zero_init());
             {
                 temporary!(__tmp_178, {
+                    let __object = &raw mut (*this).__base;
                     temporary!(
                         __tmp_179,
                         std_basic_streambuf_char__std_char_traits_char__::getloc(
@@ -33820,7 +33544,7 @@ impl std_basic_stringbuf_char__std_char_traits_char___std_allocator_char__ {
                         )
                     );
                     std_basic_streambuf_char__std_char_traits_char__::pubimbue(
-                        LvalueRef::bind(&raw mut (*this).__base),
+                        LvalueRef::bind(__object),
                         &raw mut __tmp_178,
                         LvalueRef::bind(&mut __tmp_179),
                     )
@@ -33876,15 +33600,6 @@ impl std_basic_stringbuf_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_
                     return __p.cast();
                 }
                 if __type == ::std::any::TypeId::of::<std_basic_stringbuf_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__>() { return __p.cast(); }
-                if __type
-                    == ::std::any::TypeId::of::<
-                        std_basic_streambuf_wchar_t__std_char_traits_wchar_t__,
-                    >()
-                {
-                    return (base_ptr!(__p, __base)
-                        as *mut std_basic_streambuf_wchar_t__std_char_traits_wchar_t__)
-                        .cast();
-                }
                 ::core::ptr::null_mut()
             },
             __delete: |__this| unsafe {
@@ -34102,13 +33817,14 @@ impl std_basic_stringbuf_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_
             }
         });
         {
+            let __object = this;
             let _chars: *const i32  = std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::data_113 ( LvalueRef::bind(&raw const ( * text ) ) , ) ;
             let _n: usize =
                 std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::size(
                     LvalueRef::bind(&raw const (*text)),
                 );
             std_basic_stringbuf_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::__set(
-                LvalueRef::bind(this),
+                LvalueRef::bind(__object),
                 _chars,
                 _n,
             )
@@ -34556,8 +34272,9 @@ __v } ;
         );
         (*this).size_ = n;
         {
+            let __object = this;
             let _written: usize  = if std_basic_stringbuf_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::__is ( ( * this ) . mode_ ,   { let _a: std__Ios_Openmode  =  2 as std__Ios_Openmode   ; operator_bitor_93 ( _a ,  1 as std__Ios_Openmode   , ) }   , ) { n } else { 0_usize } ;
-            std_basic_stringbuf_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::__set_pointers ( LvalueRef::bind(this ) , 0_usize , _written , )
+            std_basic_stringbuf_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::__set_pointers ( LvalueRef::bind(__object) , 0_usize , _written , )
         };
     }
 }
@@ -34590,21 +34307,24 @@ impl std_basic_istringstream_char__std_char_traits_char___std_allocator_char__ {
             {
                 return __p.cast();
             }
-            if __type == ::std::any::TypeId::of::<std_basic_ios_char__std_char_traits_char__>() {
-                return (virtual_base_ptr!(__p, __vbase_ptr)
-                    as *mut std_basic_ios_char__std_char_traits_char__)
-                    .cast();
-            }
-            if __type == ::std::any::TypeId::of::<std_ios_base>() {
-                return (base_ptr!(virtual_base_ptr!(__p, __vbase_ptr), __base)
-                    as *mut std_ios_base)
-                    .cast();
-            }
             if __type == ::std::any::TypeId::of::<std_basic_istream_char__std_char_traits_char__>()
             {
                 return (base_ptr!(__p, __base)
                     as *mut std_basic_istream_char__std_char_traits_char__)
                     .cast();
+            }
+            if __type == ::std::any::TypeId::of::<std_basic_ios_char__std_char_traits_char__>() {
+                return (virtual_base_ptr!(__p, __vbase_ptr)
+                    as *mut std_basic_ios_char__std_char_traits_char__)
+                    .cast();
+            }
+            if __type
+                == ::std::any::TypeId::of::<(
+                    std_basic_istream_char__std_char_traits_char__,
+                    std_basic_istringstream_char__std_char_traits_char___std_allocator_char__,
+                )>()
+            {
+                return __p.cast();
             }
             ::core::ptr::null_mut()
         },
@@ -34752,24 +34472,20 @@ impl std_basic_istringstream_wchar_t__std_char_traits_wchar_t___std_allocator_wc
             }
             if __type == ::std::any::TypeId::of::<std_basic_istringstream_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__>() { return __p.cast(); }
             if __type
-                == ::std::any::TypeId::of::<std_basic_ios_wchar_t__std_char_traits_wchar_t__>()
-            {
-                return (virtual_base_ptr!(__p, __vbase_ptr)
-                    as *mut std_basic_ios_wchar_t__std_char_traits_wchar_t__)
-                    .cast();
-            }
-            if __type == ::std::any::TypeId::of::<std_ios_base>() {
-                return (base_ptr!(virtual_base_ptr!(__p, __vbase_ptr), __base)
-                    as *mut std_ios_base)
-                    .cast();
-            }
-            if __type
                 == ::std::any::TypeId::of::<std_basic_istream_wchar_t__std_char_traits_wchar_t__>()
             {
                 return (base_ptr!(__p, __base)
                     as *mut std_basic_istream_wchar_t__std_char_traits_wchar_t__)
                     .cast();
             }
+            if __type
+                == ::std::any::TypeId::of::<std_basic_ios_wchar_t__std_char_traits_wchar_t__>()
+            {
+                return (virtual_base_ptr!(__p, __vbase_ptr)
+                    as *mut std_basic_ios_wchar_t__std_char_traits_wchar_t__)
+                    .cast();
+            }
+            if __type == ::std::any::TypeId::of::<(std_basic_istream_wchar_t__std_char_traits_wchar_t__, std_basic_istringstream_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__)>() { return __p.cast(); }
             ::core::ptr::null_mut()
         },
         __delete: |__this| unsafe {
@@ -34913,21 +34629,24 @@ impl std_basic_ostringstream_char__std_char_traits_char___std_allocator_char__ {
             {
                 return __p.cast();
             }
-            if __type == ::std::any::TypeId::of::<std_basic_ios_char__std_char_traits_char__>() {
-                return (virtual_base_ptr!(__p, __vbase_ptr)
-                    as *mut std_basic_ios_char__std_char_traits_char__)
-                    .cast();
-            }
-            if __type == ::std::any::TypeId::of::<std_ios_base>() {
-                return (base_ptr!(virtual_base_ptr!(__p, __vbase_ptr), __base)
-                    as *mut std_ios_base)
-                    .cast();
-            }
             if __type == ::std::any::TypeId::of::<std_basic_ostream_char__std_char_traits_char__>()
             {
                 return (base_ptr!(__p, __base)
                     as *mut std_basic_ostream_char__std_char_traits_char__)
                     .cast();
+            }
+            if __type == ::std::any::TypeId::of::<std_basic_ios_char__std_char_traits_char__>() {
+                return (virtual_base_ptr!(__p, __vbase_ptr)
+                    as *mut std_basic_ios_char__std_char_traits_char__)
+                    .cast();
+            }
+            if __type
+                == ::std::any::TypeId::of::<(
+                    std_basic_ostream_char__std_char_traits_char__,
+                    std_basic_ostringstream_char__std_char_traits_char___std_allocator_char__,
+                )>()
+            {
+                return __p.cast();
             }
             ::core::ptr::null_mut()
         },
@@ -35091,24 +34810,20 @@ impl std_basic_ostringstream_wchar_t__std_char_traits_wchar_t___std_allocator_wc
             }
             if __type == ::std::any::TypeId::of::<std_basic_ostringstream_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__>() { return __p.cast(); }
             if __type
-                == ::std::any::TypeId::of::<std_basic_ios_wchar_t__std_char_traits_wchar_t__>()
-            {
-                return (virtual_base_ptr!(__p, __vbase_ptr)
-                    as *mut std_basic_ios_wchar_t__std_char_traits_wchar_t__)
-                    .cast();
-            }
-            if __type == ::std::any::TypeId::of::<std_ios_base>() {
-                return (base_ptr!(virtual_base_ptr!(__p, __vbase_ptr), __base)
-                    as *mut std_ios_base)
-                    .cast();
-            }
-            if __type
                 == ::std::any::TypeId::of::<std_basic_ostream_wchar_t__std_char_traits_wchar_t__>()
             {
                 return (base_ptr!(__p, __base)
                     as *mut std_basic_ostream_wchar_t__std_char_traits_wchar_t__)
                     .cast();
             }
+            if __type
+                == ::std::any::TypeId::of::<std_basic_ios_wchar_t__std_char_traits_wchar_t__>()
+            {
+                return (virtual_base_ptr!(__p, __vbase_ptr)
+                    as *mut std_basic_ios_wchar_t__std_char_traits_wchar_t__)
+                    .cast();
+            }
+            if __type == ::std::any::TypeId::of::<(std_basic_ostream_wchar_t__std_char_traits_wchar_t__, std_basic_ostringstream_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__)>() { return __p.cast(); }
             ::core::ptr::null_mut()
         },
         __delete: |__this| unsafe {
@@ -35248,16 +34963,6 @@ impl std_basic_stringstream_char__std_char_traits_char___std_allocator_char__ {
             {
                 return __p.cast();
             }
-            if __type == ::std::any::TypeId::of::<std_basic_ios_char__std_char_traits_char__>() {
-                return (virtual_base_ptr!(__p, __vbase_ptr)
-                    as *mut std_basic_ios_char__std_char_traits_char__)
-                    .cast();
-            }
-            if __type == ::std::any::TypeId::of::<std_ios_base>() {
-                return (base_ptr!(virtual_base_ptr!(__p, __vbase_ptr), __base)
-                    as *mut std_ios_base)
-                    .cast();
-            }
             if __type == ::std::any::TypeId::of::<std_basic_iostream_char__std_char_traits_char__>()
             {
                 return (base_ptr!(__p, __base)
@@ -35270,10 +34975,79 @@ impl std_basic_stringstream_char__std_char_traits_char___std_allocator_char__ {
                     as *mut std_basic_istream_char__std_char_traits_char__)
                     .cast();
             }
+            if __type == ::std::any::TypeId::of::<std_basic_ios_char__std_char_traits_char__>() {
+                return (virtual_base_ptr!(__p, __vbase_ptr)
+                    as *mut std_basic_ios_char__std_char_traits_char__)
+                    .cast();
+            }
             if __type == ::std::any::TypeId::of::<std_basic_ostream_char__std_char_traits_char__>()
             {
                 return (base_ptr!(__p, __base.__base_1)
                     as *mut std_basic_ostream_char__std_char_traits_char__)
+                    .cast();
+            }
+            if __type
+                == ::std::any::TypeId::of::<(
+                    std_basic_iostream_char__std_char_traits_char__,
+                    std_basic_stringstream_char__std_char_traits_char___std_allocator_char__,
+                )>()
+            {
+                return __p.cast();
+            }
+            if __type
+                == ::std::any::TypeId::of::<(
+                    std_basic_istream_char__std_char_traits_char__,
+                    std_basic_stringstream_char__std_char_traits_char___std_allocator_char__,
+                )>()
+            {
+                return __p.cast();
+            }
+            if __type
+                == ::std::any::TypeId::of::<(
+                    std_basic_istream_char__std_char_traits_char__,
+                    std_basic_iostream_char__std_char_traits_char__,
+                )>()
+            {
+                return (base_ptr!(__p, __base)
+                    as *mut std_basic_iostream_char__std_char_traits_char__)
+                    .cast();
+            }
+            if __type
+                == ::std::any::TypeId::of::<(
+                    std_basic_istream_char__std_char_traits_char__,
+                    std_basic_ostream_char__std_char_traits_char__,
+                )>()
+            {
+                return (base_ptr!(__p, __base.__base_1)
+                    as *mut std_basic_ostream_char__std_char_traits_char__)
+                    .cast();
+            }
+            if __type
+                == ::std::any::TypeId::of::<(
+                    std_basic_ostream_char__std_char_traits_char__,
+                    std_basic_stringstream_char__std_char_traits_char___std_allocator_char__,
+                )>()
+            {
+                return __p.cast();
+            }
+            if __type
+                == ::std::any::TypeId::of::<(
+                    std_basic_ostream_char__std_char_traits_char__,
+                    std_basic_iostream_char__std_char_traits_char__,
+                )>()
+            {
+                return (base_ptr!(__p, __base)
+                    as *mut std_basic_iostream_char__std_char_traits_char__)
+                    .cast();
+            }
+            if __type
+                == ::std::any::TypeId::of::<(
+                    std_basic_ostream_char__std_char_traits_char__,
+                    std_basic_istream_char__std_char_traits_char__,
+                )>()
+            {
+                return (base_ptr!(__p, __base.__base)
+                    as *mut std_basic_istream_char__std_char_traits_char__)
                     .cast();
             }
             ::core::ptr::null_mut()
@@ -35532,13 +35306,6 @@ impl std_basic_syncbuf_char__std_char_traits_char___std_allocator_char__ {
                         as *mut std___cpp2rust_syncbuf_base_char__std_char_traits_char__)
                         .cast();
                 }
-                if __type
-                    == ::std::any::TypeId::of::<std_basic_streambuf_char__std_char_traits_char__>()
-                {
-                    return (base_ptr!(__p, __base.__base)
-                        as *mut std_basic_streambuf_char__std_char_traits_char__)
-                        .cast();
-                }
                 ::core::ptr::null_mut()
             },
             __delete: |__this| unsafe {
@@ -35659,22 +35426,6 @@ impl std_basic_syncbuf_char__std_char_traits_char___std_allocator_char__ {
                     >()
                 {
                     return __p.cast();
-                }
-                if __type
-                    == ::std::any::TypeId::of::<
-                        std___cpp2rust_syncbuf_base_char__std_char_traits_char__,
-                    >()
-                {
-                    return (base_ptr!(__p, __base)
-                        as *mut std___cpp2rust_syncbuf_base_char__std_char_traits_char__)
-                        .cast();
-                }
-                if __type
-                    == ::std::any::TypeId::of::<std_basic_streambuf_char__std_char_traits_char__>()
-                {
-                    return (base_ptr!(__p, __base.__base)
-                        as *mut std_basic_streambuf_char__std_char_traits_char__)
-                        .cast();
                 }
                 ::core::ptr::null_mut()
             },
@@ -35805,9 +35556,10 @@ impl std_basic_syncbuf_char__std_char_traits_char___std_allocator_char__ {
             let mut n: isize = (((*this).text_).len() - 1) as isize;
             good = ((n) == (0_isize))
                 || (({
+                    let __object = &raw mut (*(*this).wrapped_);
                     let _chars: *const libc::c_char = (((*this).text_).as_mut_ptr()).cast_const();
                     std_basic_streambuf_char__std_char_traits_char__::sputn(
-                        LvalueRef::bind(&raw mut (*(*this).wrapped_)),
+                        LvalueRef::bind(__object),
                         _chars,
                         n,
                     )
@@ -35936,21 +35688,24 @@ impl std_basic_osyncstream_char__std_char_traits_char___std_allocator_char__ {
             {
                 return __p.cast();
             }
-            if __type == ::std::any::TypeId::of::<std_basic_ios_char__std_char_traits_char__>() {
-                return (virtual_base_ptr!(__p, __vbase_ptr)
-                    as *mut std_basic_ios_char__std_char_traits_char__)
-                    .cast();
-            }
-            if __type == ::std::any::TypeId::of::<std_ios_base>() {
-                return (base_ptr!(virtual_base_ptr!(__p, __vbase_ptr), __base)
-                    as *mut std_ios_base)
-                    .cast();
-            }
             if __type == ::std::any::TypeId::of::<std_basic_ostream_char__std_char_traits_char__>()
             {
                 return (base_ptr!(__p, __base)
                     as *mut std_basic_ostream_char__std_char_traits_char__)
                     .cast();
+            }
+            if __type == ::std::any::TypeId::of::<std_basic_ios_char__std_char_traits_char__>() {
+                return (virtual_base_ptr!(__p, __vbase_ptr)
+                    as *mut std_basic_ios_char__std_char_traits_char__)
+                    .cast();
+            }
+            if __type
+                == ::std::any::TypeId::of::<(
+                    std_basic_ostream_char__std_char_traits_char__,
+                    std_basic_osyncstream_char__std_char_traits_char___std_allocator_char__,
+                )>()
+            {
+                return __p.cast();
             }
             ::core::ptr::null_mut()
         },
@@ -36175,16 +35930,6 @@ impl MyStream {
             if __type == ::std::any::TypeId::of::<MyStream>() {
                 return __p.cast();
             }
-            if __type == ::std::any::TypeId::of::<std_basic_ios_char__std_char_traits_char__>() {
-                return (virtual_base_ptr!(__p, __vbase_ptr)
-                    as *mut std_basic_ios_char__std_char_traits_char__)
-                    .cast();
-            }
-            if __type == ::std::any::TypeId::of::<std_ios_base>() {
-                return (base_ptr!(virtual_base_ptr!(__p, __vbase_ptr), __base)
-                    as *mut std_ios_base)
-                    .cast();
-            }
             if __type
                 == ::std::any::TypeId::of::<
                     std_basic_ostringstream_char__std_char_traits_char___std_allocator_char__,
@@ -36197,6 +35942,35 @@ impl MyStream {
                 return (base_ptr!(__p, __base.__base)
                     as *mut std_basic_ostream_char__std_char_traits_char__)
                     .cast();
+            }
+            if __type == ::std::any::TypeId::of::<std_basic_ios_char__std_char_traits_char__>() {
+                return (virtual_base_ptr!(__p, __vbase_ptr)
+                    as *mut std_basic_ios_char__std_char_traits_char__)
+                    .cast();
+            }
+            if __type
+                == ::std::any::TypeId::of::<(
+                    std_basic_ostringstream_char__std_char_traits_char___std_allocator_char__,
+                    MyStream,
+                )>()
+            {
+                return __p.cast();
+            }
+            if __type
+                == ::std::any::TypeId::of::<(
+                    std_basic_ostream_char__std_char_traits_char__,
+                    MyStream,
+                )>()
+            {
+                return __p.cast();
+            }
+            if __type
+                == ::std::any::TypeId::of::<(
+                    std_basic_ostream_char__std_char_traits_char__,
+                    std_basic_ostringstream_char__std_char_traits_char___std_allocator_char__,
+                )>()
+            {
+                return (base_ptr!(__p, __base) as *mut std_basic_ostringstream_char__std_char_traits_char___std_allocator_char__ ).cast();
             }
             ::core::ptr::null_mut()
         },
@@ -36331,9 +36105,6 @@ impl Kinds {
             if __type == ::std::any::TypeId::of::<std_ctype_char_>() {
                 return (base_ptr!(__p, __base) as *mut std_ctype_char_).cast();
             }
-            if __type == ::std::any::TypeId::of::<std_locale_facet>() {
-                return (base_ptr!(__p, __base.__base) as *mut std_locale_facet).cast();
-            }
             if __type == ::std::any::TypeId::of::<std_ctype_base>() {
                 return (base_ptr!(__p, __base.__base_1) as *mut std_ctype_base).cast();
             }
@@ -36358,15 +36129,6 @@ impl Kinds {
             }
             if __type == ::std::any::TypeId::of::<Kinds>() {
                 return __p.cast();
-            }
-            if __type == ::std::any::TypeId::of::<std_ctype_char_>() {
-                return (base_ptr!(__p, __base) as *mut std_ctype_char_).cast();
-            }
-            if __type == ::std::any::TypeId::of::<std_locale_facet>() {
-                return (base_ptr!(__p, __base.__base) as *mut std_locale_facet).cast();
-            }
-            if __type == ::std::any::TypeId::of::<std_ctype_base>() {
-                return (base_ptr!(__p, __base.__base_1) as *mut std_ctype_base).cast();
             }
             ::core::ptr::null_mut()
         },
@@ -36738,6 +36500,7 @@ unsafe fn main_0() -> i32 {
             temporary!(__tmp_199: std_locale = ZeroInitialization::zero_init());
             {
                 temporary!(__tmp_199, {
+                    let __object = &raw mut (*i.__vbase_ptr);
                     temporary!(
                         __tmp_200,
                         std_locale::constructor_8_1(
@@ -36754,7 +36517,7 @@ unsafe fn main_0() -> i32 {
                         )
                     );
                     std_basic_ios_char__std_char_traits_char__::imbue(
-                        LvalueRef::bind(&raw mut (*i.__vbase_ptr)),
+                        LvalueRef::bind(__object),
                         &raw mut __tmp_199,
                         LvalueRef::bind(&mut __tmp_200),
                     )

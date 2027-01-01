@@ -31,9 +31,6 @@ impl std_exception {
             if __type == ::std::any::TypeId::of::<()>() {
                 return __p.cast();
             }
-            if __type == ::std::any::TypeId::of::<std_exception>() {
-                return __p.cast();
-            }
             ::core::ptr::null_mut()
         },
         __delete: |__this| unsafe {
@@ -111,9 +108,6 @@ impl std_bad_alloc {
             }
             if __type == ::std::any::TypeId::of::<std_bad_alloc>() {
                 return __p.cast();
-            }
-            if __type == ::std::any::TypeId::of::<std_exception>() {
-                return (base_ptr!(__p, __base) as *mut std_exception).cast();
             }
             ::core::ptr::null_mut()
         },
@@ -522,14 +516,14 @@ impl Arena {
         let this = this.as_ptr() as *mut Arena;
         let a_0 = a_0.as_ptr() as *mut i32;
         let mut p: *mut Noisy = {
-            let __p: *mut Noisy = (Arena::raw_(
-                LvalueRef::bind(this),
-                ::std::mem::size_of::<Noisy>(),
-                ::std::mem::align_of::<Noisy>(),
-            ))
-            .cast();
+            temporary!(__tmp_2: Vec<libc::c_char> = ZeroInitialization::zero_init());
             {
-                temporary!(__tmp_2: Vec<libc::c_char> = ZeroInitialization::zero_init());
+                let __p: *mut Noisy = (Arena::raw_(
+                    LvalueRef::bind(this),
+                    ::std::mem::size_of::<Noisy>(),
+                    ::std::mem::align_of::<Noisy>(),
+                ))
+                .cast();
                 Noisy::constructor_1(
                     __p,
                     *a_0,
@@ -543,9 +537,9 @@ impl Arena {
                             .to_vec()
                         }
                     )),
-                )
-            };
-            __p
+                );
+                __p
+            }
         };
         {
             (*this).fin_ = {
@@ -772,6 +766,7 @@ impl Pool_Noisy_ {
         let mut s: *mut Pool_Noisy__Slot = (*this).free_;
         (*this).free_ = (*s).next;
         {
+            temporary!(__tmp_5: Vec<libc::c_char> = ZeroInitialization::zero_init());
             temporary!(__tmp_7: Pool_Noisy__Del = ZeroInitialization::zero_init());
             std_unique_ptr_Noisy__Pool_Noisy__Del_::constructor_5_1(
                 __return,
@@ -780,23 +775,20 @@ impl Pool_Noisy_ {
                         as *mut Noisy)
                         as *mut ::libc::c_void)
                         .cast();
-                    {
-                        temporary!(__tmp_5: Vec<libc::c_char> = ZeroInitialization::zero_init());
-                        Noisy::constructor_1(
-                            __p,
-                            *a_0,
-                            ParameterObject::bind(temporary!(
-                                __tmp_5 = {
-                                    let mut __tmp_6 = { (*a_1).as_ptr() };
-                                    std::slice::from_raw_parts(
-                                        __tmp_6,
-                                        (0..).take_while(|&i| *(__tmp_6).add(i) != 0).count() + 1,
-                                    )
-                                    .to_vec()
-                                }
-                            )),
-                        )
-                    };
+                    Noisy::constructor_1(
+                        __p,
+                        *a_0,
+                        ParameterObject::bind(temporary!(
+                            __tmp_5 = {
+                                let mut __tmp_6 = { (*a_1).as_ptr() };
+                                std::slice::from_raw_parts(
+                                    __tmp_6,
+                                    (0..).take_while(|&i| *(__tmp_6).add(i) != 0).count() + 1,
+                                )
+                                .to_vec()
+                            }
+                        )),
+                    );
                     __p
                 },
                 RvalueRef::bind(temporary!(__tmp_7 = Pool_Noisy__Del { p: this })),
@@ -829,17 +821,17 @@ impl Any {
         (&raw mut (*this).buf_).write([Default::default(); 32]);
         (&raw mut (*this).p_).write(std::ptr::null_mut());
         {
-            (*this).p_ = base_ptr!(
-                {
-                    let __p: *mut Any_Model_std_basic_string_char__std_char_traits_char___std_allocator_char___  = Box::leak(Box::new(<Any_Model_std_basic_string_char__std_char_traits_char___std_allocator_char___ >::zero_init()));
+            {
+                temporary!(__tmp_8: Vec<libc::c_char> = ZeroInitialization::zero_init());
+                (*this).p_ = base_ptr!(
                     {
-                        temporary!(__tmp_8: Vec<libc::c_char> = ZeroInitialization::zero_init());
-                        Any_Model_std_basic_string_char__std_char_traits_char___std_allocator_char___::constructor_1(__p, ParameterObject::bind(temporary!(__tmp_8 = std::mem::replace( &mut ( * v )  , vec![0]) )) )
-                    };
-                    __p
-                },
-                __base
-            ) as *mut Any_Base;
+                        let __p: *mut Any_Model_std_basic_string_char__std_char_traits_char___std_allocator_char___  = Box::leak(Box::new(<Any_Model_std_basic_string_char__std_char_traits_char___std_allocator_char___ >::zero_init()));
+                        Any_Model_std_basic_string_char__std_char_traits_char___std_allocator_char___::constructor_1(__p, ParameterObject::bind(temporary!(__tmp_8 = std::mem::replace( &mut ( * v )  , vec![0]) )) ) ;
+                        __p
+                    },
+                    __base
+                ) as *mut Any_Base
+            };
         }
     }
 }
@@ -864,9 +856,6 @@ impl Any_Base {
         __cast: |__this, __type| unsafe {
             let __p = __this;
             if __type == ::std::any::TypeId::of::<()>() {
-                return __p.cast();
-            }
-            if __type == ::std::any::TypeId::of::<Any_Base>() {
                 return __p.cast();
             }
             ::core::ptr::null_mut()
@@ -935,9 +924,6 @@ impl Any_Model_int_ {
             }
             if __type == ::std::any::TypeId::of::<Any_Model_int_>() {
                 return __p.cast();
-            }
-            if __type == ::std::any::TypeId::of::<Any_Base>() {
-                return (base_ptr!(__p, __base) as *mut Any_Base).cast();
             }
             ::core::ptr::null_mut()
         },
@@ -1073,9 +1059,6 @@ impl Any_Model_std_basic_string_char__std_char_traits_char___std_allocator_char_
             {
                 return __p.cast();
             }
-            if __type == ::std::any::TypeId::of::<Any_Base>() {
-                return (base_ptr!(__p, __base) as *mut Any_Base).cast();
-            }
             ::core::ptr::null_mut()
         },
         __delete: |__this| unsafe {
@@ -1142,31 +1125,29 @@ impl Any_Model_std_basic_string_char__std_char_traits_char___std_allocator_char_
     pub unsafe fn clone(this: LvalueRef<Const<Self>>, mut b: *mut ::libc::c_void) -> *mut Any_Base {
         let this = this.as_ptr()
             as *const Any_Model_std_basic_string_char__std_char_traits_char___std_allocator_char___;
-        return base_ptr!(
-            if (::std::mem::size_of::<
-                Any_Model_std_basic_string_char__std_char_traits_char___std_allocator_char___,
-            >()) <= (32_usize)
-            {
+        return {
+            temporary!(__tmp_9: Vec<libc::c_char> = ZeroInitialization::zero_init());
+            temporary!(__tmp_10: Vec<libc::c_char> = ZeroInitialization::zero_init());
+            base_ptr!(
+                if (::std::mem::size_of::<
+                    Any_Model_std_basic_string_char__std_char_traits_char___std_allocator_char___,
+                >()) <= (32_usize)
                 {
-                    let __p: *mut Any_Model_std_basic_string_char__std_char_traits_char___std_allocator_char___  = (b ).cast();
                     {
-                        temporary!(__tmp_9: Vec<libc::c_char> = ZeroInitialization::zero_init());
-                        Any_Model_std_basic_string_char__std_char_traits_char___std_allocator_char___::constructor_1(__p, ParameterObject::bind(temporary!(__tmp_9 = (( * this ) . v ).clone() )) )
-                    };
-                    __p
-                }
-            } else {
-                {
-                    let __p: *mut Any_Model_std_basic_string_char__std_char_traits_char___std_allocator_char___  = Box::leak(Box::new(<Any_Model_std_basic_string_char__std_char_traits_char___std_allocator_char___ >::zero_init()));
+                        let __p: *mut Any_Model_std_basic_string_char__std_char_traits_char___std_allocator_char___  = (b ).cast();
+                        Any_Model_std_basic_string_char__std_char_traits_char___std_allocator_char___::constructor_1(__p, ParameterObject::bind(temporary!(__tmp_9 = (( * this ) . v ).clone() )) ) ;
+                        __p
+                    }
+                } else {
                     {
-                        temporary!(__tmp_10: Vec<libc::c_char> = ZeroInitialization::zero_init());
-                        Any_Model_std_basic_string_char__std_char_traits_char___std_allocator_char___::constructor_1(__p, ParameterObject::bind(temporary!(__tmp_10 = (( * this ) . v ).clone() )) )
-                    };
-                    __p
-                }
-            },
-            __base
-        ) as *mut Any_Base;
+                        let __p: *mut Any_Model_std_basic_string_char__std_char_traits_char___std_allocator_char___  = Box::leak(Box::new(<Any_Model_std_basic_string_char__std_char_traits_char___std_allocator_char___ >::zero_init()));
+                        Any_Model_std_basic_string_char__std_char_traits_char___std_allocator_char___::constructor_1(__p, ParameterObject::bind(temporary!(__tmp_10 = (( * this ) . v ).clone() )) ) ;
+                        __p
+                    }
+                },
+                __base
+            ) as *mut Any_Base
+        };
     }
     pub unsafe fn type_(this: LvalueRef<Const<Self>>) -> LvalueRef<Const<std_type_info>> {
         let this = this.as_ptr()
@@ -1696,11 +1677,13 @@ unsafe fn main_0() -> i32 {
             });
         object!(
             s,
-            Shared_Noisy___lambda_at_program_allocators_cpp_220_16__::constructor_1(
-                {
-                    let __p: *mut Noisy = Box::leak(Box::new(<Noisy>::zero_init()));
+            Shared_Noisy___lambda_at_program_allocators_cpp_220_16__,
+            |s| {
+                temporary!(__tmp_28: Vec<libc::c_char> = ZeroInitialization::zero_init());
+                Shared_Noisy___lambda_at_program_allocators_cpp_220_16__::constructor_1(
+                    s,
                     {
-                        temporary!(__tmp_28: Vec<libc::c_char> = ZeroInitialization::zero_init());
+                        let __p: *mut Noisy = Box::leak(Box::new(<Noisy>::zero_init()));
                         Noisy::constructor_1(
                             __p,
                             6,
@@ -1711,12 +1694,12 @@ unsafe fn main_0() -> i32 {
                                 )
                                 .to_vec()
                             )),
-                        )
-                    };
-                    __p
-                },
-                del.copy_from()
-            )
+                        );
+                        __p
+                    },
+                    del.copy_from(),
+                )
+            }
         );
         object!(
             t,

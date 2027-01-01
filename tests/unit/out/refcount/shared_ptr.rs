@@ -32,9 +32,6 @@ impl std_exception {
             if __type == ::std::any::TypeId::of::<()>() {
                 return Some(Box::new(__p.to_any().clone()));
             }
-            if __type == ::std::any::TypeId::of::<std_exception>() {
-                return Some(Box::new(__p.clone()));
-            }
             None
         },
         __delete: |__this| {
@@ -1261,11 +1258,6 @@ impl std_bad_weak_ptr {
             if __type == ::std::any::TypeId::of::<std_bad_weak_ptr>() {
                 return Some(Box::new(__p.clone()));
             }
-            if __type == ::std::any::TypeId::of::<std_exception>() {
-                return Some(Box::new(
-                    (__p).map_non_null(|__p| field_ptr!(__p, __base)).clone(),
-                ));
-            }
             None
         },
         __delete: |__this| {
@@ -1361,9 +1353,6 @@ impl std___control_block {
             let __p = __this;
             if __type == ::std::any::TypeId::of::<()>() {
                 return Some(Box::new(__p.to_any().clone()));
-            }
-            if __type == ::std::any::TypeId::of::<std___control_block>() {
-                return Some(Box::new(__p.clone()));
             }
             None
         },
@@ -1495,11 +1484,6 @@ impl std___pointer_block_A_ {
             if __type == ::std::any::TypeId::of::<std___pointer_block_A_>() {
                 return Some(Box::new(__p.clone()));
             }
-            if __type == ::std::any::TypeId::of::<std___control_block>() {
-                return Some(Box::new(
-                    (__p).map_non_null(|__p| field_ptr!(__p, __base)).clone(),
-                ));
-            }
             None
         },
         __delete: |__this| {
@@ -1613,11 +1597,6 @@ impl std___pointer_block_Node_ {
             }
             if __type == ::std::any::TypeId::of::<std___pointer_block_Node_>() {
                 return Some(Box::new(__p.clone()));
-            }
-            if __type == ::std::any::TypeId::of::<std___control_block>() {
-                return Some(Box::new(
-                    (__p).map_non_null(|__p| field_ptr!(__p, __base)).clone(),
-                ));
             }
             None
         },
@@ -1735,11 +1714,6 @@ impl std___pointer_block_Der_ {
             }
             if __type == ::std::any::TypeId::of::<std___pointer_block_Der_>() {
                 return Some(Box::new(__p.clone()));
-            }
-            if __type == ::std::any::TypeId::of::<std___control_block>() {
-                return Some(Box::new(
-                    (__p).map_non_null(|__p| field_ptr!(__p, __base)).clone(),
-                ));
             }
             None
         },
@@ -1864,11 +1838,6 @@ impl std___deleter_block_A_ptr__std_default_delete_A__ {
                 == ::std::any::TypeId::of::<std___deleter_block_A_ptr__std_default_delete_A__>()
             {
                 return Some(Box::new(__p.clone()));
-            }
-            if __type == ::std::any::TypeId::of::<std___control_block>() {
-                return Some(Box::new(
-                    (__p).map_non_null(|__p| field_ptr!(__p, __base)).clone(),
-                ));
             }
             None
         },
@@ -2191,9 +2160,6 @@ impl Base {
             if __type == ::std::any::TypeId::of::<()>() {
                 return Some(Box::new(__p.to_any().clone()));
             }
-            if __type == ::std::any::TypeId::of::<Base>() {
-                return Some(Box::new(__p.clone()));
-            }
             None
         },
         __delete: |__this| {
@@ -2274,11 +2240,6 @@ impl Der {
             if __type == ::std::any::TypeId::of::<Der>() {
                 return Some(Box::new(__p.clone()));
             }
-            if __type == ::std::any::TypeId::of::<Base>() {
-                return Some(Box::new(
-                    (__p).map_non_null(|__p| field_ptr!(__p, __base)).clone(),
-                ));
-            }
             None
         },
         __delete: |__this| {
@@ -2356,10 +2317,17 @@ pub fn by_10(p: ParameterObject<std_shared_ptr_A_>) {
 }
 pub fn mk_11(__return: Ptr<std_shared_ptr_A_>, i: i32) {
     let i: Value<i32> = Rc::new(RefCell::new(i));
-    object!(p, std_shared_ptr_A_, |p| ({
-        make_shared_3(p.clone(), LvalueRef::bind(i.as_pointer()))
-    }));
-    std_shared_ptr_A_::constructor_11(__return.clone(), RvalueRef::bind(p.as_pointer()));
+    let p: Ptr<std_shared_ptr_A_> = __return.clone();
+    {
+        make_shared_3(__return.clone(), LvalueRef::bind(i.as_pointer()))
+    };
+    let _returned_p = ::libcc2rs::ReturnGuard::new({
+        let __object = __return.clone();
+        move || {
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__object.offset(0)));
+        }
+    });
+    _returned_p.release();
     return;
 }
 pub fn main() {

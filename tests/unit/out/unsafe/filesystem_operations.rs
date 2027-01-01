@@ -31,9 +31,6 @@ impl std_exception {
             if __type == ::std::any::TypeId::of::<()>() {
                 return __p.cast();
             }
-            if __type == ::std::any::TypeId::of::<std_exception>() {
-                return __p.cast();
-            }
             ::core::ptr::null_mut()
         },
         __delete: |__this| unsafe {
@@ -1733,10 +1730,11 @@ impl std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__
             }
         });
         {
+            let __object = this;
             let _chars: *const i32 = chars;
             let _n: usize  = std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::__length ( chars , ) ;
             std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::append_56(
-                LvalueRef::bind(this),
+                LvalueRef::bind(__object),
                 _chars,
                 _n,
             )
@@ -1867,7 +1865,7 @@ impl std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__
             as *mut std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__;
         let other = other.as_ptr()
             as *const std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__;
-        return LvalueRef ::bind (  (  { let _chars: *const i32  = std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::data_113 ( LvalueRef::bind(&raw const ( * other ) ) , ) ; let _n: usize  = ( * other ) . size_ ; std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::append_56 ( LvalueRef::bind(this ) , _chars , _n , ) }   ).as_ptr() as *mut std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__   ) ;
+        return LvalueRef ::bind (  (  { let __object = this ; let _chars: *const i32  = std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::data_113 ( LvalueRef::bind(&raw const ( * other ) ) , ) ; let _n: usize  = ( * other ) . size_ ; std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::append_56 ( LvalueRef::bind(__object) , _chars , _n , ) }   ).as_ptr() as *mut std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__   ) ;
     }
     pub unsafe fn append_60(
         this: LvalueRef<Self>,
@@ -1879,11 +1877,12 @@ impl std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__
             as *mut std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__;
         if (n) > (((*this).capacity_).wrapping_sub((*this).size_)) {
             {
+                let __object = this;
                 let _n: usize = {
                     let _n: usize = ((*this).size_).wrapping_add(n);
                     std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::__next_capacity ( LvalueRef::bind(( this ) .cast_const() ) , _n , )
                 };
-                std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::__reallocate ( LvalueRef::bind(this ) , _n , )
+                std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::__reallocate ( LvalueRef::bind(__object) , _n , )
             };
         }
         {
@@ -2080,6 +2079,7 @@ impl std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__
             n,
         );
         {
+            let __object = this;
             let _n: usize = f.call(
                 std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::__data(
                     LvalueRef::bind(this),
@@ -2087,7 +2087,7 @@ impl std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__
                 n as i32,
             ) as usize;
             std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::__set_size(
-                LvalueRef::bind(this),
+                LvalueRef::bind(__object),
                 _n,
             )
         };
@@ -2341,7 +2341,7 @@ impl std_basic_string_char8_t__std_char_traits_char8_t___std_allocator_char8_t__
             as *mut std_basic_string_char8_t__std_char_traits_char8_t___std_allocator_char8_t__;
         let other = other.as_ptr()
             as *const std_basic_string_char8_t__std_char_traits_char8_t___std_allocator_char8_t__;
-        return LvalueRef ::bind (  (  { let _chars: *const u8  = std_basic_string_char8_t__std_char_traits_char8_t___std_allocator_char8_t__::data_113 ( LvalueRef::bind(&raw const ( * other ) ) , ) ; let _n: usize  = ( * other ) . size_ ; std_basic_string_char8_t__std_char_traits_char8_t___std_allocator_char8_t__::append_56 ( LvalueRef::bind(this ) , _chars , _n , ) }   ).as_ptr() as *mut std_basic_string_char8_t__std_char_traits_char8_t___std_allocator_char8_t__   ) ;
+        return LvalueRef ::bind (  (  { let __object = this ; let _chars: *const u8  = std_basic_string_char8_t__std_char_traits_char8_t___std_allocator_char8_t__::data_113 ( LvalueRef::bind(&raw const ( * other ) ) , ) ; let _n: usize  = ( * other ) . size_ ; std_basic_string_char8_t__std_char_traits_char8_t___std_allocator_char8_t__::append_56 ( LvalueRef::bind(__object) , _chars , _n , ) }   ).as_ptr() as *mut std_basic_string_char8_t__std_char_traits_char8_t___std_allocator_char8_t__   ) ;
     }
     pub unsafe fn append_60(
         this: LvalueRef<Self>,
@@ -2353,11 +2353,12 @@ impl std_basic_string_char8_t__std_char_traits_char8_t___std_allocator_char8_t__
             as *mut std_basic_string_char8_t__std_char_traits_char8_t___std_allocator_char8_t__;
         if (n) > (((*this).capacity_).wrapping_sub((*this).size_)) {
             {
+                let __object = this;
                 let _n: usize = {
                     let _n: usize = ((*this).size_).wrapping_add(n);
                     std_basic_string_char8_t__std_char_traits_char8_t___std_allocator_char8_t__::__next_capacity ( LvalueRef::bind(( this ) .cast_const() ) , _n , )
                 };
-                std_basic_string_char8_t__std_char_traits_char8_t___std_allocator_char8_t__::__reallocate ( LvalueRef::bind(this ) , _n , )
+                std_basic_string_char8_t__std_char_traits_char8_t___std_allocator_char8_t__::__reallocate ( LvalueRef::bind(__object) , _n , )
             };
         }
         {
@@ -2614,8 +2615,7 @@ impl std_type_info {
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
-#[derive(CppRecord, Destructible, Memberwise)]
-#[virtual_delete]
+#[derive(CppRecord, Memberwise)]
 #[memberwise(copy_assign, move_assign)]
 pub struct std_logic_error {
     pub __base: std_exception,
@@ -2631,9 +2631,6 @@ impl std_logic_error {
             }
             if __type == ::std::any::TypeId::of::<std_logic_error>() {
                 return __p.cast();
-            }
-            if __type == ::std::any::TypeId::of::<std_exception>() {
-                return (base_ptr!(__p, __base) as *mut std_exception).cast();
             }
             ::core::ptr::null_mut()
         },
@@ -2759,6 +2756,17 @@ impl std_logic_error {
         });
     }
 }
+impl Destructible for std_logic_error {
+    unsafe fn destroy(this: LvalueRef<Self>) {
+        let this = this.as_ptr() as *mut std_logic_error;
+        (&raw mut (*this).__base.__vptr).write(VPtr::new(&std_logic_error::__VTABLE_0));
+        Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).__what));
+        Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).__base));
+    }
+    unsafe fn delete_object(this: *mut Self) {
+        Self::delete_virtual(this)
+    }
+}
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -2783,9 +2791,6 @@ impl std_length_error {
             }
             if __type == ::std::any::TypeId::of::<std_logic_error>() {
                 return (base_ptr!(__p, __base) as *mut std_logic_error).cast();
-            }
-            if __type == ::std::any::TypeId::of::<std_exception>() {
-                return (base_ptr!(__p, __base.__base) as *mut std_exception).cast();
             }
             ::core::ptr::null_mut()
         },
@@ -2897,9 +2902,6 @@ impl std_out_of_range {
             if __type == ::std::any::TypeId::of::<std_logic_error>() {
                 return (base_ptr!(__p, __base) as *mut std_logic_error).cast();
             }
-            if __type == ::std::any::TypeId::of::<std_exception>() {
-                return (base_ptr!(__p, __base.__base) as *mut std_exception).cast();
-            }
             ::core::ptr::null_mut()
         },
         __delete: |__this| unsafe {
@@ -2989,8 +2991,7 @@ impl std_out_of_range {
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
-#[derive(CppRecord, Destructible, Memberwise)]
-#[virtual_delete]
+#[derive(CppRecord, Memberwise)]
 #[memberwise(copy_assign, move_assign)]
 pub struct std_runtime_error {
     pub __base: std_exception,
@@ -3006,9 +3007,6 @@ impl std_runtime_error {
             }
             if __type == ::std::any::TypeId::of::<std_runtime_error>() {
                 return __p.cast();
-            }
-            if __type == ::std::any::TypeId::of::<std_exception>() {
-                return (base_ptr!(__p, __base) as *mut std_exception).cast();
             }
             ::core::ptr::null_mut()
         },
@@ -3134,6 +3132,17 @@ impl std_runtime_error {
         });
     }
 }
+impl Destructible for std_runtime_error {
+    unsafe fn destroy(this: LvalueRef<Self>) {
+        let this = this.as_ptr() as *mut std_runtime_error;
+        (&raw mut (*this).__base.__vptr).write(VPtr::new(&std_runtime_error::__VTABLE_0));
+        Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).__what));
+        Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).__base));
+    }
+    unsafe fn delete_object(this: *mut Self) {
+        Self::delete_virtual(this)
+    }
+}
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_three_way_comparable]
@@ -3168,9 +3177,6 @@ impl std_error_category {
         __cast: |__this, __type| unsafe {
             let __p = __this;
             if __type == ::std::any::TypeId::of::<()>() {
-                return __p.cast();
-            }
-            if __type == ::std::any::TypeId::of::<std_error_category>() {
                 return __p.cast();
             }
             ::core::ptr::null_mut()
@@ -3586,9 +3592,6 @@ impl std___cpp2rust_generic_category {
             if __type == ::std::any::TypeId::of::<std___cpp2rust_generic_category>() {
                 return __p.cast();
             }
-            if __type == ::std::any::TypeId::of::<std_error_category>() {
-                return (base_ptr!(__p, __base) as *mut std_error_category).cast();
-            }
             ::core::ptr::null_mut()
         },
         __delete: |__this| unsafe {
@@ -3725,9 +3728,6 @@ impl std___cpp2rust_system_category {
             }
             if __type == ::std::any::TypeId::of::<std___cpp2rust_system_category>() {
                 return __p.cast();
-            }
-            if __type == ::std::any::TypeId::of::<std_error_category>() {
-                return (base_ptr!(__p, __base) as *mut std_error_category).cast();
             }
             ::core::ptr::null_mut()
         },
@@ -3910,9 +3910,6 @@ impl std_system_error {
             }
             if __type == ::std::any::TypeId::of::<std_runtime_error>() {
                 return (base_ptr!(__p, __base) as *mut std_runtime_error).cast();
-            }
-            if __type == ::std::any::TypeId::of::<std_exception>() {
-                return (base_ptr!(__p, __base.__base) as *mut std_exception).cast();
             }
             ::core::ptr::null_mut()
         },
@@ -4638,9 +4635,6 @@ impl std___control_block {
             if __type == ::std::any::TypeId::of::<()>() {
                 return __p.cast();
             }
-            if __type == ::std::any::TypeId::of::<std___control_block>() {
-                return __p.cast();
-            }
             ::core::ptr::null_mut()
         },
         __delete: |_| pure_virtual_call(),
@@ -4781,9 +4775,6 @@ impl std___pointer_block_std_filesystem___cpp2rust_directory_ {
                 )
             {
                 return __p.cast();
-            }
-            if __type == ::std::any::TypeId::of::<std___control_block>() {
-                return (base_ptr!(__p, __base) as *mut std___control_block).cast();
             }
             ::core::ptr::null_mut()
         },
@@ -4945,9 +4936,6 @@ impl std___pointer_block_std_filesystem___cpp2rust_directory_stack_ {
                 >()
             {
                 return __p.cast();
-            }
-            if __type == ::std::any::TypeId::of::<std___control_block>() {
-                return (base_ptr!(__p, __base) as *mut std___control_block).cast();
             }
             ::core::ptr::null_mut()
         },
@@ -5162,10 +5150,19 @@ pub unsafe fn operator_div_53(
 ) {
     let a = a.as_ptr() as *const std_filesystem_path;
     let b = b.as_ptr() as *const std_filesystem_path;
-    let mut result: std_filesystem_path = (*a).clone();
-    let _dtor_result = DestroyGuard::new(&raw mut result);
-    std_filesystem_path::operator_div_assign(LvalueRef::bind(&raw mut result), LvalueRef::bind(b));
-    std_filesystem_path::constructor_3(__return, RvalueRef::bind(&mut result));
+    let result: *mut std_filesystem_path = __return as *mut std_filesystem_path;
+    __return.write((*a).clone());
+    let _returned_result = ::libcc2rs::ReturnGuard::new({
+        let __object = __return;
+        move || {
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__object.add(0)));
+        }
+    });
+    std_filesystem_path::operator_div_assign(
+        LvalueRef::bind(&raw mut (*result)),
+        LvalueRef::bind(b),
+    );
+    _returned_result.release();
     return;
 }
 pub unsafe fn operator_eq_54(
@@ -5731,6 +5728,7 @@ impl std_filesystem_path {
         return {
             temporary!(__tmp_85: std_filesystem_path = ZeroInitialization::zero_init());
             {
+                let __object = this;
                 temporary!(
                     __tmp_85,
                     std_filesystem_path::constructor_5(
@@ -5740,7 +5738,7 @@ impl std_filesystem_path {
                     )
                 );
                 std_filesystem_path::compare_47(
-                    LvalueRef::bind(this),
+                    LvalueRef::bind(__object),
                     LvalueRef::bind(&mut __tmp_85),
                 )
             }
@@ -5754,6 +5752,7 @@ impl std_filesystem_path {
         return {
             temporary!(__tmp_86: std_filesystem_path = ZeroInitialization::zero_init());
             {
+                let __object = this;
                 temporary!(
                     __tmp_86,
                     std_filesystem_path::constructor_6(
@@ -5763,7 +5762,7 @@ impl std_filesystem_path {
                     )
                 );
                 std_filesystem_path::compare_47(
-                    LvalueRef::bind(this),
+                    LvalueRef::bind(__object),
                     LvalueRef::bind(&mut __tmp_86),
                 )
             }
@@ -5774,6 +5773,7 @@ impl std_filesystem_path {
         return {
             temporary!(__tmp_87: std_filesystem_path = ZeroInitialization::zero_init());
             {
+                let __object = this;
                 temporary!(
                     __tmp_87,
                     std_filesystem_path::constructor_7(
@@ -5783,7 +5783,7 @@ impl std_filesystem_path {
                     )
                 );
                 std_filesystem_path::compare_47(
-                    LvalueRef::bind(this),
+                    LvalueRef::bind(__object),
                     LvalueRef::bind(&mut __tmp_87),
                 )
             }
@@ -6144,7 +6144,16 @@ break 'for_body ;
         s: LvalueRef<Const<Vec<libc::c_char>>>,
     ) {
         let s = s.as_ptr() as *const Vec<libc::c_char>;
-        object!(result, std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::constructor_1());
+        let result: *mut std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__  = __return as *mut std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__ ;
+        std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::constructor_1(
+            __return,
+        );
+        let _returned_result = ::libcc2rs::ReturnGuard::new({
+            let __object = __return;
+            move || {
+                Destructible::destroy(ReferenceBinding::bind_lvalue(__object.add(0)));
+            }
+        });
         let mut i: usize = 0_usize;
         'loop_: while (i) < ((*s).len() - 1) {
             let first: u32 = ((&(*s))[i] as u8) as u32;
@@ -6173,15 +6182,12 @@ break 'for_body ;
                 }
             }
             std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::push_back(
-                LvalueRef::bind(&raw mut result),
+                LvalueRef::bind(&raw mut (*result)),
                 c as i32,
             );
             i = (i).wrapping_add(length);
         }
-        std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::constructor_4(
-            __return,
-            RvalueRef::bind(&mut result),
-        );
+        _returned_result.release();
         return;
     }
 }
@@ -6310,10 +6316,16 @@ impl std_filesystem_path_iterator {
         mut _a0: i32,
     ) {
         let this = this.as_ptr() as *mut std_filesystem_path_iterator;
-        let mut old: std_filesystem_path_iterator = (*this).clone();
-        let _dtor_old = DestroyGuard::new(&raw mut old);
+        let old: *mut std_filesystem_path_iterator = __return as *mut std_filesystem_path_iterator;
+        __return.write((*this).clone());
+        let _returned_old = ::libcc2rs::ReturnGuard::new({
+            let __object = __return;
+            move || {
+                Destructible::destroy(ReferenceBinding::bind_lvalue(__object.add(0)));
+            }
+        });
         std_filesystem_path_iterator::operator_inc_5(LvalueRef::bind(&raw mut (*this)));
-        std_filesystem_path_iterator::constructor_5(__return, RvalueRef::bind(&mut old));
+        _returned_old.release();
         return;
     }
     pub unsafe fn operator_dec_7(this: LvalueRef<Self>) -> LvalueRef<std_filesystem_path_iterator> {
@@ -6354,10 +6366,16 @@ impl std_filesystem_path_iterator {
         mut _a0: i32,
     ) {
         let this = this.as_ptr() as *mut std_filesystem_path_iterator;
-        let mut old: std_filesystem_path_iterator = (*this).clone();
-        let _dtor_old = DestroyGuard::new(&raw mut old);
+        let old: *mut std_filesystem_path_iterator = __return as *mut std_filesystem_path_iterator;
+        __return.write((*this).clone());
+        let _returned_old = ::libcc2rs::ReturnGuard::new({
+            let __object = __return;
+            move || {
+                Destructible::destroy(ReferenceBinding::bind_lvalue(__object.add(0)));
+            }
+        });
         std_filesystem_path_iterator::operator_dec_7(LvalueRef::bind(&raw mut (*this)));
-        std_filesystem_path_iterator::constructor_5(__return, RvalueRef::bind(&mut old));
+        _returned_old.release();
         return;
     }
     unsafe fn skip_separators(this: LvalueRef<Self>, s: LvalueRef<Const<Vec<libc::c_char>>>) {
@@ -6807,7 +6825,14 @@ impl std_filesystem_path {
             );
             return;
         }
-        object!(result, std_filesystem_path::constructor_1());
+        let result: *mut std_filesystem_path = __return as *mut std_filesystem_path;
+        std_filesystem_path::constructor_1(__return);
+        let _returned_result = ::libcc2rs::ReturnGuard::new({
+            let __object = __return;
+            move || {
+                Destructible::destroy(ReferenceBinding::bind_lvalue(__object.add(0)));
+            }
+        });
         if (depth) >= (0) {
             'loop_: while (depth) > (0) {
                 'for_body: {
@@ -6823,7 +6848,7 @@ impl std_filesystem_path {
                                 )
                             );
                             std_filesystem_path::operator_div_assign(
-                                LvalueRef::bind(&raw mut result),
+                                LvalueRef::bind(&raw mut (*result)),
                                 LvalueRef::bind(&mut __tmp_98),
                             )
                         }
@@ -6837,7 +6862,7 @@ impl std_filesystem_path {
             } {
                 'for_body: {
                     std_filesystem_path::operator_div_assign(
-                        LvalueRef::bind(&raw mut result),
+                        LvalueRef::bind(&raw mut (*result)),
                         LvalueRef::bind(
                             &(*((std_filesystem_path_iterator::operator_deref(LvalueRef::bind(
                                 &raw const a,
@@ -6850,7 +6875,7 @@ impl std_filesystem_path {
                 std_filesystem_path_iterator::operator_inc_5(LvalueRef::bind(&raw mut a));
             }
         }
-        std_filesystem_path::constructor_3(__return, RvalueRef::bind(&mut result));
+        _returned_result.release();
         return;
     }
 }
@@ -6889,9 +6914,6 @@ impl std_filesystem_filesystem_error {
             }
             if __type == ::std::any::TypeId::of::<std_runtime_error>() {
                 return (base_ptr!(__p, __base.__base) as *mut std_runtime_error).cast();
-            }
-            if __type == ::std::any::TypeId::of::<std_exception>() {
-                return (base_ptr!(__p, __base.__base.__base) as *mut std_exception).cast();
             }
             ::core::ptr::null_mut()
         },
@@ -7548,12 +7570,12 @@ pub unsafe fn status_89(p: LvalueRef<Const<std_filesystem_path>>) -> std_filesys
     if (std_filesystem_file_status::type_3(LvalueRef::bind(&raw const result)))
         == (std_filesystem_file_type_none)
     {
-        ::libcc2rs::throw_unsafe(
-            {
-                let __p: *mut std_filesystem_filesystem_error =
-                    Box::leak(Box::new(<std_filesystem_filesystem_error>::zero_init()));
+        {
+            temporary!(__tmp_112: Vec<libc::c_char> = ZeroInitialization::zero_init());
+            ::libcc2rs::throw_unsafe(
                 {
-                    temporary!(__tmp_112: Vec<libc::c_char> = ZeroInitialization::zero_init());
+                    let __p: *mut std_filesystem_filesystem_error =
+                        Box::leak(Box::new(<std_filesystem_filesystem_error>::zero_init()));
                     std_filesystem_filesystem_error::constructor_2(
                         __p,
                         LvalueRef::bind(temporary!(
@@ -7568,24 +7590,24 @@ pub unsafe fn status_89(p: LvalueRef<Const<std_filesystem_path>>) -> std_filesys
                         )),
                         LvalueRef::bind(p),
                         ec,
-                    )
-                };
-                __p
-            },
-            "filesystem_error",
-            [
-                ("NSt10filesystem16filesystem_errorE", |__p| Box::new(__p)),
-                ("St12system_error", |__p| {
-                    Box::new(base_ptr!(__p, __base) as *mut std_system_error)
-                }),
-                ("St13runtime_error", |__p| {
-                    Box::new(base_ptr!(__p, __base.__base) as *mut std_runtime_error)
-                }),
-                ("St9exception", |__p| {
-                    Box::new(base_ptr!(__p, __base.__base.__base) as *mut std_exception)
-                }),
-            ],
-        );
+                    );
+                    __p
+                },
+                "filesystem_error",
+                [
+                    ("NSt10filesystem16filesystem_errorE", |__p| Box::new(__p)),
+                    ("St12system_error", |__p| {
+                        Box::new(base_ptr!(__p, __base) as *mut std_system_error)
+                    }),
+                    ("St13runtime_error", |__p| {
+                        Box::new(base_ptr!(__p, __base.__base) as *mut std_runtime_error)
+                    }),
+                    ("St9exception", |__p| {
+                        Box::new(base_ptr!(__p, __base.__base.__base) as *mut std_exception)
+                    }),
+                ],
+            )
+        };
     }
     return result;
 }
@@ -7608,12 +7630,12 @@ pub unsafe fn symlink_status_91(
     if (std_filesystem_file_status::type_3(LvalueRef::bind(&raw const result)))
         == (std_filesystem_file_type_none)
     {
-        ::libcc2rs::throw_unsafe(
-            {
-                let __p: *mut std_filesystem_filesystem_error =
-                    Box::leak(Box::new(<std_filesystem_filesystem_error>::zero_init()));
+        {
+            temporary!(__tmp_113: Vec<libc::c_char> = ZeroInitialization::zero_init());
+            ::libcc2rs::throw_unsafe(
                 {
-                    temporary!(__tmp_113: Vec<libc::c_char> = ZeroInitialization::zero_init());
+                    let __p: *mut std_filesystem_filesystem_error =
+                        Box::leak(Box::new(<std_filesystem_filesystem_error>::zero_init()));
                     std_filesystem_filesystem_error::constructor_2(
                         __p,
                         LvalueRef::bind(temporary!(
@@ -7628,24 +7650,24 @@ pub unsafe fn symlink_status_91(
                         )),
                         LvalueRef::bind(p),
                         ec,
-                    )
-                };
-                __p
-            },
-            "filesystem_error",
-            [
-                ("NSt10filesystem16filesystem_errorE", |__p| Box::new(__p)),
-                ("St12system_error", |__p| {
-                    Box::new(base_ptr!(__p, __base) as *mut std_system_error)
-                }),
-                ("St13runtime_error", |__p| {
-                    Box::new(base_ptr!(__p, __base.__base) as *mut std_runtime_error)
-                }),
-                ("St9exception", |__p| {
-                    Box::new(base_ptr!(__p, __base.__base.__base) as *mut std_exception)
-                }),
-            ],
-        );
+                    );
+                    __p
+                },
+                "filesystem_error",
+                [
+                    ("NSt10filesystem16filesystem_errorE", |__p| Box::new(__p)),
+                    ("St12system_error", |__p| {
+                        Box::new(base_ptr!(__p, __base) as *mut std_system_error)
+                    }),
+                    ("St13runtime_error", |__p| {
+                        Box::new(base_ptr!(__p, __base.__base) as *mut std_runtime_error)
+                    }),
+                    ("St9exception", |__p| {
+                        Box::new(base_ptr!(__p, __base.__base.__base) as *mut std_exception)
+                    }),
+                ],
+            )
+        };
     }
     return result;
 }
@@ -7731,12 +7753,12 @@ pub unsafe fn file_size_101(p: LvalueRef<Const<std_filesystem_path>>) -> u64 {
     let mut ec: std_error_code = <std_error_code>::default();
     let result: u64 = file_size_100(LvalueRef::bind(p), LvalueRef::bind(&mut ec));
     if std_error_code::to_bool(LvalueRef::bind(&raw const ec)) {
-        ::libcc2rs::throw_unsafe(
-            {
-                let __p: *mut std_filesystem_filesystem_error =
-                    Box::leak(Box::new(<std_filesystem_filesystem_error>::zero_init()));
+        {
+            temporary!(__tmp_114: Vec<libc::c_char> = ZeroInitialization::zero_init());
+            ::libcc2rs::throw_unsafe(
                 {
-                    temporary!(__tmp_114: Vec<libc::c_char> = ZeroInitialization::zero_init());
+                    let __p: *mut std_filesystem_filesystem_error =
+                        Box::leak(Box::new(<std_filesystem_filesystem_error>::zero_init()));
                     std_filesystem_filesystem_error::constructor_2(
                         __p,
                         LvalueRef::bind(temporary!(
@@ -7754,24 +7776,24 @@ pub unsafe fn file_size_101(p: LvalueRef<Const<std_filesystem_path>>) -> u64 {
                         )),
                         LvalueRef::bind(p),
                         ec,
-                    )
-                };
-                __p
-            },
-            "filesystem_error",
-            [
-                ("NSt10filesystem16filesystem_errorE", |__p| Box::new(__p)),
-                ("St12system_error", |__p| {
-                    Box::new(base_ptr!(__p, __base) as *mut std_system_error)
-                }),
-                ("St13runtime_error", |__p| {
-                    Box::new(base_ptr!(__p, __base.__base) as *mut std_runtime_error)
-                }),
-                ("St9exception", |__p| {
-                    Box::new(base_ptr!(__p, __base.__base.__base) as *mut std_exception)
-                }),
-            ],
-        );
+                    );
+                    __p
+                },
+                "filesystem_error",
+                [
+                    ("NSt10filesystem16filesystem_errorE", |__p| Box::new(__p)),
+                    ("St12system_error", |__p| {
+                        Box::new(base_ptr!(__p, __base) as *mut std_system_error)
+                    }),
+                    ("St13runtime_error", |__p| {
+                        Box::new(base_ptr!(__p, __base.__base) as *mut std_runtime_error)
+                    }),
+                    ("St9exception", |__p| {
+                        Box::new(base_ptr!(__p, __base.__base.__base) as *mut std_exception)
+                    }),
+                ],
+            )
+        };
     }
     return result;
 }
@@ -7799,12 +7821,12 @@ pub unsafe fn hard_link_count_103(p: LvalueRef<Const<std_filesystem_path>>) -> u
     let mut ec: std_error_code = <std_error_code>::default();
     let result: u64 = hard_link_count_102(LvalueRef::bind(p), LvalueRef::bind(&mut ec));
     if std_error_code::to_bool(LvalueRef::bind(&raw const ec)) {
-        ::libcc2rs::throw_unsafe(
-            {
-                let __p: *mut std_filesystem_filesystem_error =
-                    Box::leak(Box::new(<std_filesystem_filesystem_error>::zero_init()));
+        {
+            temporary!(__tmp_115: Vec<libc::c_char> = ZeroInitialization::zero_init());
+            ::libcc2rs::throw_unsafe(
                 {
-                    temporary!(__tmp_115: Vec<libc::c_char> = ZeroInitialization::zero_init());
+                    let __p: *mut std_filesystem_filesystem_error =
+                        Box::leak(Box::new(<std_filesystem_filesystem_error>::zero_init()));
                     std_filesystem_filesystem_error::constructor_2(
                         __p,
                         LvalueRef::bind(temporary!(
@@ -7821,24 +7843,24 @@ pub unsafe fn hard_link_count_103(p: LvalueRef<Const<std_filesystem_path>>) -> u
                         )),
                         LvalueRef::bind(p),
                         ec,
-                    )
-                };
-                __p
-            },
-            "filesystem_error",
-            [
-                ("NSt10filesystem16filesystem_errorE", |__p| Box::new(__p)),
-                ("St12system_error", |__p| {
-                    Box::new(base_ptr!(__p, __base) as *mut std_system_error)
-                }),
-                ("St13runtime_error", |__p| {
-                    Box::new(base_ptr!(__p, __base.__base) as *mut std_runtime_error)
-                }),
-                ("St9exception", |__p| {
-                    Box::new(base_ptr!(__p, __base.__base.__base) as *mut std_exception)
-                }),
-            ],
-        );
+                    );
+                    __p
+                },
+                "filesystem_error",
+                [
+                    ("NSt10filesystem16filesystem_errorE", |__p| Box::new(__p)),
+                    ("St12system_error", |__p| {
+                        Box::new(base_ptr!(__p, __base) as *mut std_system_error)
+                    }),
+                    ("St13runtime_error", |__p| {
+                        Box::new(base_ptr!(__p, __base.__base) as *mut std_runtime_error)
+                    }),
+                    ("St9exception", |__p| {
+                        Box::new(base_ptr!(__p, __base.__base.__base) as *mut std_exception)
+                    }),
+                ],
+            )
+        };
     }
     return result;
 }pub unsafe fn last_write_time_104 ( p: LvalueRef<Const<std_filesystem_path >>, ec: LvalueRef<std_error_code >, ) -> std_chrono_time_point_std_filesystem___file_clock__std_chrono_duration_long__std_ratio_1__1000000000___{
@@ -7903,12 +7925,12 @@ pub unsafe fn hard_link_count_103(p: LvalueRef<Const<std_filesystem_path>>) -> u
     let mut ec: std_error_code = <std_error_code>::default();
     let result : std_chrono_time_point_std_filesystem___file_clock__std_chrono_duration_long__std_ratio_1__1000000000___ = last_write_time_104 ( LvalueRef ::bind ( p ) , LvalueRef ::bind ( & mut ec ) , ) ;
     if std_error_code::to_bool(LvalueRef::bind(&raw const ec)) {
-        ::libcc2rs::throw_unsafe(
-            {
-                let __p: *mut std_filesystem_filesystem_error =
-                    Box::leak(Box::new(<std_filesystem_filesystem_error>::zero_init()));
+        {
+            temporary!(__tmp_121: Vec<libc::c_char> = ZeroInitialization::zero_init());
+            ::libcc2rs::throw_unsafe(
                 {
-                    temporary!(__tmp_121: Vec<libc::c_char> = ZeroInitialization::zero_init());
+                    let __p: *mut std_filesystem_filesystem_error =
+                        Box::leak(Box::new(<std_filesystem_filesystem_error>::zero_init()));
                     std_filesystem_filesystem_error::constructor_2(
                         __p,
                         LvalueRef::bind(temporary!(
@@ -7926,24 +7948,24 @@ pub unsafe fn hard_link_count_103(p: LvalueRef<Const<std_filesystem_path>>) -> u
                         )),
                         LvalueRef::bind(p),
                         ec,
-                    )
-                };
-                __p
-            },
-            "filesystem_error",
-            [
-                ("NSt10filesystem16filesystem_errorE", |__p| Box::new(__p)),
-                ("St12system_error", |__p| {
-                    Box::new(base_ptr!(__p, __base) as *mut std_system_error)
-                }),
-                ("St13runtime_error", |__p| {
-                    Box::new(base_ptr!(__p, __base.__base) as *mut std_runtime_error)
-                }),
-                ("St9exception", |__p| {
-                    Box::new(base_ptr!(__p, __base.__base.__base) as *mut std_exception)
-                }),
-            ],
-        );
+                    );
+                    __p
+                },
+                "filesystem_error",
+                [
+                    ("NSt10filesystem16filesystem_errorE", |__p| Box::new(__p)),
+                    ("St12system_error", |__p| {
+                        Box::new(base_ptr!(__p, __base) as *mut std_system_error)
+                    }),
+                    ("St13runtime_error", |__p| {
+                        Box::new(base_ptr!(__p, __base.__base) as *mut std_runtime_error)
+                    }),
+                    ("St9exception", |__p| {
+                        Box::new(base_ptr!(__p, __base.__base.__base) as *mut std_exception)
+                    }),
+                ],
+            )
+        };
     }
     return result;
 }
@@ -8010,12 +8032,12 @@ pub unsafe fn last_write_time_107(
     let mut ec: std_error_code = <std_error_code>::default();
     last_write_time_106(LvalueRef::bind(p), time, LvalueRef::bind(&mut ec));
     if std_error_code::to_bool(LvalueRef::bind(&raw const ec)) {
-        ::libcc2rs::throw_unsafe(
-            {
-                let __p: *mut std_filesystem_filesystem_error =
-                    Box::leak(Box::new(<std_filesystem_filesystem_error>::zero_init()));
+        {
+            temporary!(__tmp_126: Vec<libc::c_char> = ZeroInitialization::zero_init());
+            ::libcc2rs::throw_unsafe(
                 {
-                    temporary!(__tmp_126: Vec<libc::c_char> = ZeroInitialization::zero_init());
+                    let __p: *mut std_filesystem_filesystem_error =
+                        Box::leak(Box::new(<std_filesystem_filesystem_error>::zero_init()));
                     std_filesystem_filesystem_error::constructor_2(
                         __p,
                         LvalueRef::bind(temporary!(
@@ -8033,24 +8055,24 @@ pub unsafe fn last_write_time_107(
                         )),
                         LvalueRef::bind(p),
                         ec,
-                    )
-                };
-                __p
-            },
-            "filesystem_error",
-            [
-                ("NSt10filesystem16filesystem_errorE", |__p| Box::new(__p)),
-                ("St12system_error", |__p| {
-                    Box::new(base_ptr!(__p, __base) as *mut std_system_error)
-                }),
-                ("St13runtime_error", |__p| {
-                    Box::new(base_ptr!(__p, __base.__base) as *mut std_runtime_error)
-                }),
-                ("St9exception", |__p| {
-                    Box::new(base_ptr!(__p, __base.__base.__base) as *mut std_exception)
-                }),
-            ],
-        );
+                    );
+                    __p
+                },
+                "filesystem_error",
+                [
+                    ("NSt10filesystem16filesystem_errorE", |__p| Box::new(__p)),
+                    ("St12system_error", |__p| {
+                        Box::new(base_ptr!(__p, __base) as *mut std_system_error)
+                    }),
+                    ("St13runtime_error", |__p| {
+                        Box::new(base_ptr!(__p, __base.__base) as *mut std_runtime_error)
+                    }),
+                    ("St9exception", |__p| {
+                        Box::new(base_ptr!(__p, __base.__base.__base) as *mut std_exception)
+                    }),
+                ],
+            )
+        };
     }
 }
 pub unsafe fn current_path_108(__return: *mut std_filesystem_path, ec: LvalueRef<std_error_code>) {
@@ -8062,30 +8084,39 @@ pub unsafe fn current_path_108(__return: *mut std_filesystem_path, ec: LvalueRef
         return;
     }
     std_error_code::clear(LvalueRef::bind(&raw mut (*ec)));
-    object!(
-        result,
-        std_filesystem_path::constructor_7(
-            (buffer).cast_const(),
-            std_filesystem_path_format_auto_format
-        )
+    let result: *mut std_filesystem_path = __return as *mut std_filesystem_path;
+    std_filesystem_path::constructor_7(
+        __return,
+        (buffer).cast_const(),
+        std_filesystem_path_format_auto_format,
     );
+    let _returned_result = ::libcc2rs::ReturnGuard::new({
+        let __object = __return;
+        move || {
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__object.add(0)));
+        }
+    });
     c_free(buffer as *mut ::libc::c_void);
-    std_filesystem_path::constructor_3(__return, RvalueRef::bind(&mut result));
+    _returned_result.release();
     return;
 }
 pub unsafe fn current_path_109(__return: *mut std_filesystem_path) {
     let mut ec: std_error_code = <std_error_code>::default();
-    object!(result, std_filesystem_path, |result| current_path_108(
-        result,
-        LvalueRef::bind(&mut ec),
-    ));
+    let result: *mut std_filesystem_path = __return as *mut std_filesystem_path;
+    current_path_108(__return, LvalueRef::bind(&mut ec));
+    let _returned_result = ::libcc2rs::ReturnGuard::new({
+        let __object = __return;
+        move || {
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__object.add(0)));
+        }
+    });
     if std_error_code::to_bool(LvalueRef::bind(&raw const ec)) {
-        ::libcc2rs::throw_unsafe(
-            {
-                let __p: *mut std_filesystem_filesystem_error =
-                    Box::leak(Box::new(<std_filesystem_filesystem_error>::zero_init()));
+        {
+            temporary!(__tmp_127: Vec<libc::c_char> = ZeroInitialization::zero_init());
+            ::libcc2rs::throw_unsafe(
                 {
-                    temporary!(__tmp_127: Vec<libc::c_char> = ZeroInitialization::zero_init());
+                    let __p: *mut std_filesystem_filesystem_error =
+                        Box::leak(Box::new(<std_filesystem_filesystem_error>::zero_init()));
                     std_filesystem_filesystem_error::constructor_1(
                         __p,
                         LvalueRef::bind(temporary!(
@@ -8101,26 +8132,26 @@ pub unsafe fn current_path_109(__return: *mut std_filesystem_path) {
                             .to_vec()
                         )),
                         ec,
-                    )
-                };
-                __p
-            },
-            "filesystem_error",
-            [
-                ("NSt10filesystem16filesystem_errorE", |__p| Box::new(__p)),
-                ("St12system_error", |__p| {
-                    Box::new(base_ptr!(__p, __base) as *mut std_system_error)
-                }),
-                ("St13runtime_error", |__p| {
-                    Box::new(base_ptr!(__p, __base.__base) as *mut std_runtime_error)
-                }),
-                ("St9exception", |__p| {
-                    Box::new(base_ptr!(__p, __base.__base.__base) as *mut std_exception)
-                }),
-            ],
-        );
+                    );
+                    __p
+                },
+                "filesystem_error",
+                [
+                    ("NSt10filesystem16filesystem_errorE", |__p| Box::new(__p)),
+                    ("St12system_error", |__p| {
+                        Box::new(base_ptr!(__p, __base) as *mut std_system_error)
+                    }),
+                    ("St13runtime_error", |__p| {
+                        Box::new(base_ptr!(__p, __base.__base) as *mut std_runtime_error)
+                    }),
+                    ("St9exception", |__p| {
+                        Box::new(base_ptr!(__p, __base.__base.__base) as *mut std_exception)
+                    }),
+                ],
+            )
+        };
     }
-    std_filesystem_path::constructor_3(__return, RvalueRef::bind(&mut result));
+    _returned_result.release();
     return;
 }
 pub unsafe fn current_path_110(
@@ -8141,12 +8172,12 @@ pub unsafe fn current_path_111(p: LvalueRef<Const<std_filesystem_path>>) {
     let mut ec: std_error_code = <std_error_code>::default();
     current_path_110(LvalueRef::bind(p), LvalueRef::bind(&mut ec));
     if std_error_code::to_bool(LvalueRef::bind(&raw const ec)) {
-        ::libcc2rs::throw_unsafe(
-            {
-                let __p: *mut std_filesystem_filesystem_error =
-                    Box::leak(Box::new(<std_filesystem_filesystem_error>::zero_init()));
+        {
+            temporary!(__tmp_128: Vec<libc::c_char> = ZeroInitialization::zero_init());
+            ::libcc2rs::throw_unsafe(
                 {
-                    temporary!(__tmp_128: Vec<libc::c_char> = ZeroInitialization::zero_init());
+                    let __p: *mut std_filesystem_filesystem_error =
+                        Box::leak(Box::new(<std_filesystem_filesystem_error>::zero_init()));
                     std_filesystem_filesystem_error::constructor_1(
                         __p,
                         LvalueRef::bind(temporary!(
@@ -8162,24 +8193,24 @@ pub unsafe fn current_path_111(p: LvalueRef<Const<std_filesystem_path>>) {
                             .to_vec()
                         )),
                         ec,
-                    )
-                };
-                __p
-            },
-            "filesystem_error",
-            [
-                ("NSt10filesystem16filesystem_errorE", |__p| Box::new(__p)),
-                ("St12system_error", |__p| {
-                    Box::new(base_ptr!(__p, __base) as *mut std_system_error)
-                }),
-                ("St13runtime_error", |__p| {
-                    Box::new(base_ptr!(__p, __base.__base) as *mut std_runtime_error)
-                }),
-                ("St9exception", |__p| {
-                    Box::new(base_ptr!(__p, __base.__base.__base) as *mut std_exception)
-                }),
-            ],
-        );
+                    );
+                    __p
+                },
+                "filesystem_error",
+                [
+                    ("NSt10filesystem16filesystem_errorE", |__p| Box::new(__p)),
+                    ("St12system_error", |__p| {
+                        Box::new(base_ptr!(__p, __base) as *mut std_system_error)
+                    }),
+                    ("St13runtime_error", |__p| {
+                        Box::new(base_ptr!(__p, __base.__base) as *mut std_runtime_error)
+                    }),
+                    ("St9exception", |__p| {
+                        Box::new(base_ptr!(__p, __base.__base.__base) as *mut std_exception)
+                    }),
+                ],
+            )
+        };
     }
 }
 pub unsafe fn absolute_112(
@@ -8199,12 +8230,19 @@ pub unsafe fn absolute_112(
         __return.write((*p).clone());
         return;
     }
-    object!(result, std_filesystem_path, |result| current_path_108(
-        result,
-        LvalueRef::bind(ec),
-    ));
-    std_filesystem_path::operator_div_assign(LvalueRef::bind(&raw mut result), LvalueRef::bind(p));
-    std_filesystem_path::constructor_3(__return, RvalueRef::bind(&mut result));
+    let result: *mut std_filesystem_path = __return as *mut std_filesystem_path;
+    current_path_108(__return, LvalueRef::bind(ec));
+    let _returned_result = ::libcc2rs::ReturnGuard::new({
+        let __object = __return;
+        move || {
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__object.add(0)));
+        }
+    });
+    std_filesystem_path::operator_div_assign(
+        LvalueRef::bind(&raw mut (*result)),
+        LvalueRef::bind(p),
+    );
+    _returned_result.release();
     return;
 }
 pub unsafe fn absolute_113(
@@ -8213,18 +8251,21 @@ pub unsafe fn absolute_113(
 ) {
     let p = p.as_ptr() as *const std_filesystem_path;
     let mut ec: std_error_code = <std_error_code>::default();
-    object!(result, std_filesystem_path, |result| absolute_112(
-        result,
-        LvalueRef::bind(p),
-        LvalueRef::bind(&mut ec),
-    ));
+    let result: *mut std_filesystem_path = __return as *mut std_filesystem_path;
+    absolute_112(__return, LvalueRef::bind(p), LvalueRef::bind(&mut ec));
+    let _returned_result = ::libcc2rs::ReturnGuard::new({
+        let __object = __return;
+        move || {
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__object.add(0)));
+        }
+    });
     if std_error_code::to_bool(LvalueRef::bind(&raw const ec)) {
-        ::libcc2rs::throw_unsafe(
-            {
-                let __p: *mut std_filesystem_filesystem_error =
-                    Box::leak(Box::new(<std_filesystem_filesystem_error>::zero_init()));
+        {
+            temporary!(__tmp_129: Vec<libc::c_char> = ZeroInitialization::zero_init());
+            ::libcc2rs::throw_unsafe(
                 {
-                    temporary!(__tmp_129: Vec<libc::c_char> = ZeroInitialization::zero_init());
+                    let __p: *mut std_filesystem_filesystem_error =
+                        Box::leak(Box::new(<std_filesystem_filesystem_error>::zero_init()));
                     std_filesystem_filesystem_error::constructor_2(
                         __p,
                         LvalueRef::bind(temporary!(
@@ -8241,26 +8282,26 @@ pub unsafe fn absolute_113(
                         )),
                         LvalueRef::bind(p),
                         ec,
-                    )
-                };
-                __p
-            },
-            "filesystem_error",
-            [
-                ("NSt10filesystem16filesystem_errorE", |__p| Box::new(__p)),
-                ("St12system_error", |__p| {
-                    Box::new(base_ptr!(__p, __base) as *mut std_system_error)
-                }),
-                ("St13runtime_error", |__p| {
-                    Box::new(base_ptr!(__p, __base.__base) as *mut std_runtime_error)
-                }),
-                ("St9exception", |__p| {
-                    Box::new(base_ptr!(__p, __base.__base.__base) as *mut std_exception)
-                }),
-            ],
-        );
+                    );
+                    __p
+                },
+                "filesystem_error",
+                [
+                    ("NSt10filesystem16filesystem_errorE", |__p| Box::new(__p)),
+                    ("St12system_error", |__p| {
+                        Box::new(base_ptr!(__p, __base) as *mut std_system_error)
+                    }),
+                    ("St13runtime_error", |__p| {
+                        Box::new(base_ptr!(__p, __base.__base) as *mut std_runtime_error)
+                    }),
+                    ("St9exception", |__p| {
+                        Box::new(base_ptr!(__p, __base.__base.__base) as *mut std_exception)
+                    }),
+                ],
+            )
+        };
     }
-    std_filesystem_path::constructor_3(__return, RvalueRef::bind(&mut result));
+    _returned_result.release();
     return;
 }
 pub unsafe fn canonical_114(
@@ -8280,15 +8321,20 @@ pub unsafe fn canonical_114(
         return;
     }
     std_error_code::clear(LvalueRef::bind(&raw mut (*ec)));
-    object!(
-        result,
-        std_filesystem_path::constructor_7(
-            (buffer).cast_const(),
-            std_filesystem_path_format_auto_format
-        )
+    let result: *mut std_filesystem_path = __return as *mut std_filesystem_path;
+    std_filesystem_path::constructor_7(
+        __return,
+        (buffer).cast_const(),
+        std_filesystem_path_format_auto_format,
     );
+    let _returned_result = ::libcc2rs::ReturnGuard::new({
+        let __object = __return;
+        move || {
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__object.add(0)));
+        }
+    });
     c_free(buffer as *mut ::libc::c_void);
-    std_filesystem_path::constructor_3(__return, RvalueRef::bind(&mut result));
+    _returned_result.release();
     return;
 }
 pub unsafe fn canonical_115(
@@ -8297,18 +8343,21 @@ pub unsafe fn canonical_115(
 ) {
     let p = p.as_ptr() as *const std_filesystem_path;
     let mut ec: std_error_code = <std_error_code>::default();
-    object!(result, std_filesystem_path, |result| canonical_114(
-        result,
-        LvalueRef::bind(p),
-        LvalueRef::bind(&mut ec),
-    ));
+    let result: *mut std_filesystem_path = __return as *mut std_filesystem_path;
+    canonical_114(__return, LvalueRef::bind(p), LvalueRef::bind(&mut ec));
+    let _returned_result = ::libcc2rs::ReturnGuard::new({
+        let __object = __return;
+        move || {
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__object.add(0)));
+        }
+    });
     if std_error_code::to_bool(LvalueRef::bind(&raw const ec)) {
-        ::libcc2rs::throw_unsafe(
-            {
-                let __p: *mut std_filesystem_filesystem_error =
-                    Box::leak(Box::new(<std_filesystem_filesystem_error>::zero_init()));
+        {
+            temporary!(__tmp_130: Vec<libc::c_char> = ZeroInitialization::zero_init());
+            ::libcc2rs::throw_unsafe(
                 {
-                    temporary!(__tmp_130: Vec<libc::c_char> = ZeroInitialization::zero_init());
+                    let __p: *mut std_filesystem_filesystem_error =
+                        Box::leak(Box::new(<std_filesystem_filesystem_error>::zero_init()));
                     std_filesystem_filesystem_error::constructor_2(
                         __p,
                         LvalueRef::bind(temporary!(
@@ -8325,26 +8374,26 @@ pub unsafe fn canonical_115(
                         )),
                         LvalueRef::bind(p),
                         ec,
-                    )
-                };
-                __p
-            },
-            "filesystem_error",
-            [
-                ("NSt10filesystem16filesystem_errorE", |__p| Box::new(__p)),
-                ("St12system_error", |__p| {
-                    Box::new(base_ptr!(__p, __base) as *mut std_system_error)
-                }),
-                ("St13runtime_error", |__p| {
-                    Box::new(base_ptr!(__p, __base.__base) as *mut std_runtime_error)
-                }),
-                ("St9exception", |__p| {
-                    Box::new(base_ptr!(__p, __base.__base.__base) as *mut std_exception)
-                }),
-            ],
-        );
+                    );
+                    __p
+                },
+                "filesystem_error",
+                [
+                    ("NSt10filesystem16filesystem_errorE", |__p| Box::new(__p)),
+                    ("St12system_error", |__p| {
+                        Box::new(base_ptr!(__p, __base) as *mut std_system_error)
+                    }),
+                    ("St13runtime_error", |__p| {
+                        Box::new(base_ptr!(__p, __base.__base) as *mut std_runtime_error)
+                    }),
+                    ("St9exception", |__p| {
+                        Box::new(base_ptr!(__p, __base.__base.__base) as *mut std_exception)
+                    }),
+                ],
+            )
+        };
     }
-    std_filesystem_path::constructor_3(__return, RvalueRef::bind(&mut result));
+    _returned_result.release();
     return;
 }
 pub unsafe fn weakly_canonical_116(
@@ -8443,18 +8492,21 @@ pub unsafe fn weakly_canonical_117(
 ) {
     let p = p.as_ptr() as *const std_filesystem_path;
     let mut ec: std_error_code = <std_error_code>::default();
-    object!(result, std_filesystem_path, |result| weakly_canonical_116(
-        result,
-        LvalueRef::bind(p),
-        LvalueRef::bind(&mut ec),
-    ));
+    let result: *mut std_filesystem_path = __return as *mut std_filesystem_path;
+    weakly_canonical_116(__return, LvalueRef::bind(p), LvalueRef::bind(&mut ec));
+    let _returned_result = ::libcc2rs::ReturnGuard::new({
+        let __object = __return;
+        move || {
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__object.add(0)));
+        }
+    });
     if std_error_code::to_bool(LvalueRef::bind(&raw const ec)) {
-        ::libcc2rs::throw_unsafe(
-            {
-                let __p: *mut std_filesystem_filesystem_error =
-                    Box::leak(Box::new(<std_filesystem_filesystem_error>::zero_init()));
+        {
+            temporary!(__tmp_132: Vec<libc::c_char> = ZeroInitialization::zero_init());
+            ::libcc2rs::throw_unsafe(
                 {
-                    temporary!(__tmp_132: Vec<libc::c_char> = ZeroInitialization::zero_init());
+                    let __p: *mut std_filesystem_filesystem_error =
+                        Box::leak(Box::new(<std_filesystem_filesystem_error>::zero_init()));
                     std_filesystem_filesystem_error::constructor_2(
                         __p,
                         LvalueRef::bind(temporary!(
@@ -8471,26 +8523,26 @@ pub unsafe fn weakly_canonical_117(
                         )),
                         LvalueRef::bind(p),
                         ec,
-                    )
-                };
-                __p
-            },
-            "filesystem_error",
-            [
-                ("NSt10filesystem16filesystem_errorE", |__p| Box::new(__p)),
-                ("St12system_error", |__p| {
-                    Box::new(base_ptr!(__p, __base) as *mut std_system_error)
-                }),
-                ("St13runtime_error", |__p| {
-                    Box::new(base_ptr!(__p, __base.__base) as *mut std_runtime_error)
-                }),
-                ("St9exception", |__p| {
-                    Box::new(base_ptr!(__p, __base.__base.__base) as *mut std_exception)
-                }),
-            ],
-        );
+                    );
+                    __p
+                },
+                "filesystem_error",
+                [
+                    ("NSt10filesystem16filesystem_errorE", |__p| Box::new(__p)),
+                    ("St12system_error", |__p| {
+                        Box::new(base_ptr!(__p, __base) as *mut std_system_error)
+                    }),
+                    ("St13runtime_error", |__p| {
+                        Box::new(base_ptr!(__p, __base.__base) as *mut std_runtime_error)
+                    }),
+                    ("St9exception", |__p| {
+                        Box::new(base_ptr!(__p, __base.__base.__base) as *mut std_exception)
+                    }),
+                ],
+            )
+        };
     }
-    std_filesystem_path::constructor_3(__return, RvalueRef::bind(&mut result));
+    _returned_result.release();
     return;
 }
 pub unsafe fn relative_118(
@@ -8620,12 +8672,12 @@ pub unsafe fn equivalent_121(
         LvalueRef::bind(&mut ec),
     );
     if std_error_code::to_bool(LvalueRef::bind(&raw const ec)) {
-        ::libcc2rs::throw_unsafe(
-            {
-                let __p: *mut std_filesystem_filesystem_error =
-                    Box::leak(Box::new(<std_filesystem_filesystem_error>::zero_init()));
+        {
+            temporary!(__tmp_137: Vec<libc::c_char> = ZeroInitialization::zero_init());
+            ::libcc2rs::throw_unsafe(
                 {
-                    temporary!(__tmp_137: Vec<libc::c_char> = ZeroInitialization::zero_init());
+                    let __p: *mut std_filesystem_filesystem_error =
+                        Box::leak(Box::new(<std_filesystem_filesystem_error>::zero_init()));
                     std_filesystem_filesystem_error::constructor_3(
                         __p,
                         LvalueRef::bind(temporary!(
@@ -8643,24 +8695,24 @@ pub unsafe fn equivalent_121(
                         LvalueRef::bind(p1),
                         LvalueRef::bind(p2),
                         ec,
-                    )
-                };
-                __p
-            },
-            "filesystem_error",
-            [
-                ("NSt10filesystem16filesystem_errorE", |__p| Box::new(__p)),
-                ("St12system_error", |__p| {
-                    Box::new(base_ptr!(__p, __base) as *mut std_system_error)
-                }),
-                ("St13runtime_error", |__p| {
-                    Box::new(base_ptr!(__p, __base.__base) as *mut std_runtime_error)
-                }),
-                ("St9exception", |__p| {
-                    Box::new(base_ptr!(__p, __base.__base.__base) as *mut std_exception)
-                }),
-            ],
-        );
+                    );
+                    __p
+                },
+                "filesystem_error",
+                [
+                    ("NSt10filesystem16filesystem_errorE", |__p| Box::new(__p)),
+                    ("St12system_error", |__p| {
+                        Box::new(base_ptr!(__p, __base) as *mut std_system_error)
+                    }),
+                    ("St13runtime_error", |__p| {
+                        Box::new(base_ptr!(__p, __base.__base) as *mut std_runtime_error)
+                    }),
+                    ("St9exception", |__p| {
+                        Box::new(base_ptr!(__p, __base.__base.__base) as *mut std_exception)
+                    }),
+                ],
+            )
+        };
     }
     return result;
 }
@@ -8707,18 +8759,21 @@ pub unsafe fn read_symlink_123(
 ) {
     let p = p.as_ptr() as *const std_filesystem_path;
     let mut ec: std_error_code = <std_error_code>::default();
-    object!(result, std_filesystem_path, |result| read_symlink_122(
-        result,
-        LvalueRef::bind(p),
-        LvalueRef::bind(&mut ec),
-    ));
+    let result: *mut std_filesystem_path = __return as *mut std_filesystem_path;
+    read_symlink_122(__return, LvalueRef::bind(p), LvalueRef::bind(&mut ec));
+    let _returned_result = ::libcc2rs::ReturnGuard::new({
+        let __object = __return;
+        move || {
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__object.add(0)));
+        }
+    });
     if std_error_code::to_bool(LvalueRef::bind(&raw const ec)) {
-        ::libcc2rs::throw_unsafe(
-            {
-                let __p: *mut std_filesystem_filesystem_error =
-                    Box::leak(Box::new(<std_filesystem_filesystem_error>::zero_init()));
+        {
+            temporary!(__tmp_139: Vec<libc::c_char> = ZeroInitialization::zero_init());
+            ::libcc2rs::throw_unsafe(
                 {
-                    temporary!(__tmp_139: Vec<libc::c_char> = ZeroInitialization::zero_init());
+                    let __p: *mut std_filesystem_filesystem_error =
+                        Box::leak(Box::new(<std_filesystem_filesystem_error>::zero_init()));
                     std_filesystem_filesystem_error::constructor_2(
                         __p,
                         LvalueRef::bind(temporary!(
@@ -8733,26 +8788,26 @@ pub unsafe fn read_symlink_123(
                         )),
                         LvalueRef::bind(p),
                         ec,
-                    )
-                };
-                __p
-            },
-            "filesystem_error",
-            [
-                ("NSt10filesystem16filesystem_errorE", |__p| Box::new(__p)),
-                ("St12system_error", |__p| {
-                    Box::new(base_ptr!(__p, __base) as *mut std_system_error)
-                }),
-                ("St13runtime_error", |__p| {
-                    Box::new(base_ptr!(__p, __base.__base) as *mut std_runtime_error)
-                }),
-                ("St9exception", |__p| {
-                    Box::new(base_ptr!(__p, __base.__base.__base) as *mut std_exception)
-                }),
-            ],
-        );
+                    );
+                    __p
+                },
+                "filesystem_error",
+                [
+                    ("NSt10filesystem16filesystem_errorE", |__p| Box::new(__p)),
+                    ("St12system_error", |__p| {
+                        Box::new(base_ptr!(__p, __base) as *mut std_system_error)
+                    }),
+                    ("St13runtime_error", |__p| {
+                        Box::new(base_ptr!(__p, __base.__base) as *mut std_runtime_error)
+                    }),
+                    ("St9exception", |__p| {
+                        Box::new(base_ptr!(__p, __base.__base.__base) as *mut std_exception)
+                    }),
+                ],
+            )
+        };
     }
-    std_filesystem_path::constructor_3(__return, RvalueRef::bind(&mut result));
+    _returned_result.release();
     return;
 }
 pub unsafe fn create_symlink_124(
@@ -8787,12 +8842,12 @@ pub unsafe fn create_symlink_125(
         LvalueRef::bind(&mut ec),
     );
     if std_error_code::to_bool(LvalueRef::bind(&raw const ec)) {
-        ::libcc2rs::throw_unsafe(
-            {
-                let __p: *mut std_filesystem_filesystem_error =
-                    Box::leak(Box::new(<std_filesystem_filesystem_error>::zero_init()));
+        {
+            temporary!(__tmp_140: Vec<libc::c_char> = ZeroInitialization::zero_init());
+            ::libcc2rs::throw_unsafe(
                 {
-                    temporary!(__tmp_140: Vec<libc::c_char> = ZeroInitialization::zero_init());
+                    let __p: *mut std_filesystem_filesystem_error =
+                        Box::leak(Box::new(<std_filesystem_filesystem_error>::zero_init()));
                     std_filesystem_filesystem_error::constructor_3(
                         __p,
                         LvalueRef::bind(temporary!(
@@ -8810,24 +8865,24 @@ pub unsafe fn create_symlink_125(
                         LvalueRef::bind(to),
                         LvalueRef::bind(new_symlink),
                         ec,
-                    )
-                };
-                __p
-            },
-            "filesystem_error",
-            [
-                ("NSt10filesystem16filesystem_errorE", |__p| Box::new(__p)),
-                ("St12system_error", |__p| {
-                    Box::new(base_ptr!(__p, __base) as *mut std_system_error)
-                }),
-                ("St13runtime_error", |__p| {
-                    Box::new(base_ptr!(__p, __base.__base) as *mut std_runtime_error)
-                }),
-                ("St9exception", |__p| {
-                    Box::new(base_ptr!(__p, __base.__base.__base) as *mut std_exception)
-                }),
-            ],
-        );
+                    );
+                    __p
+                },
+                "filesystem_error",
+                [
+                    ("NSt10filesystem16filesystem_errorE", |__p| Box::new(__p)),
+                    ("St12system_error", |__p| {
+                        Box::new(base_ptr!(__p, __base) as *mut std_system_error)
+                    }),
+                    ("St13runtime_error", |__p| {
+                        Box::new(base_ptr!(__p, __base.__base) as *mut std_runtime_error)
+                    }),
+                    ("St9exception", |__p| {
+                        Box::new(base_ptr!(__p, __base.__base.__base) as *mut std_exception)
+                    }),
+                ],
+            )
+        };
     }
 }
 pub unsafe fn create_directory_symlink_126(
@@ -8843,12 +8898,12 @@ pub unsafe fn create_directory_symlink_126(
         LvalueRef::bind(&mut ec),
     );
     if std_error_code::to_bool(LvalueRef::bind(&raw const ec)) {
-        ::libcc2rs::throw_unsafe(
-            {
-                let __p: *mut std_filesystem_filesystem_error =
-                    Box::leak(Box::new(<std_filesystem_filesystem_error>::zero_init()));
+        {
+            temporary!(__tmp_141: Vec<libc::c_char> = ZeroInitialization::zero_init());
+            ::libcc2rs::throw_unsafe(
                 {
-                    temporary!(__tmp_141: Vec<libc::c_char> = ZeroInitialization::zero_init());
+                    let __p: *mut std_filesystem_filesystem_error =
+                        Box::leak(Box::new(<std_filesystem_filesystem_error>::zero_init()));
                     std_filesystem_filesystem_error::constructor_3(
                         __p,
                         LvalueRef::bind(temporary!(
@@ -8866,24 +8921,24 @@ pub unsafe fn create_directory_symlink_126(
                         LvalueRef::bind(to),
                         LvalueRef::bind(new_symlink),
                         ec,
-                    )
-                };
-                __p
-            },
-            "filesystem_error",
-            [
-                ("NSt10filesystem16filesystem_errorE", |__p| Box::new(__p)),
-                ("St12system_error", |__p| {
-                    Box::new(base_ptr!(__p, __base) as *mut std_system_error)
-                }),
-                ("St13runtime_error", |__p| {
-                    Box::new(base_ptr!(__p, __base.__base) as *mut std_runtime_error)
-                }),
-                ("St9exception", |__p| {
-                    Box::new(base_ptr!(__p, __base.__base.__base) as *mut std_exception)
-                }),
-            ],
-        );
+                    );
+                    __p
+                },
+                "filesystem_error",
+                [
+                    ("NSt10filesystem16filesystem_errorE", |__p| Box::new(__p)),
+                    ("St12system_error", |__p| {
+                        Box::new(base_ptr!(__p, __base) as *mut std_system_error)
+                    }),
+                    ("St13runtime_error", |__p| {
+                        Box::new(base_ptr!(__p, __base.__base) as *mut std_runtime_error)
+                    }),
+                    ("St9exception", |__p| {
+                        Box::new(base_ptr!(__p, __base.__base.__base) as *mut std_exception)
+                    }),
+                ],
+            )
+        };
     }
 }
 pub unsafe fn create_hard_link_127(
@@ -8918,12 +8973,12 @@ pub unsafe fn create_hard_link_128(
         LvalueRef::bind(&mut ec),
     );
     if std_error_code::to_bool(LvalueRef::bind(&raw const ec)) {
-        ::libcc2rs::throw_unsafe(
-            {
-                let __p: *mut std_filesystem_filesystem_error =
-                    Box::leak(Box::new(<std_filesystem_filesystem_error>::zero_init()));
+        {
+            temporary!(__tmp_142: Vec<libc::c_char> = ZeroInitialization::zero_init());
+            ::libcc2rs::throw_unsafe(
                 {
-                    temporary!(__tmp_142: Vec<libc::c_char> = ZeroInitialization::zero_init());
+                    let __p: *mut std_filesystem_filesystem_error =
+                        Box::leak(Box::new(<std_filesystem_filesystem_error>::zero_init()));
                     std_filesystem_filesystem_error::constructor_3(
                         __p,
                         LvalueRef::bind(temporary!(
@@ -8941,24 +8996,24 @@ pub unsafe fn create_hard_link_128(
                         LvalueRef::bind(to),
                         LvalueRef::bind(new_hard_link),
                         ec,
-                    )
-                };
-                __p
-            },
-            "filesystem_error",
-            [
-                ("NSt10filesystem16filesystem_errorE", |__p| Box::new(__p)),
-                ("St12system_error", |__p| {
-                    Box::new(base_ptr!(__p, __base) as *mut std_system_error)
-                }),
-                ("St13runtime_error", |__p| {
-                    Box::new(base_ptr!(__p, __base.__base) as *mut std_runtime_error)
-                }),
-                ("St9exception", |__p| {
-                    Box::new(base_ptr!(__p, __base.__base.__base) as *mut std_exception)
-                }),
-            ],
-        );
+                    );
+                    __p
+                },
+                "filesystem_error",
+                [
+                    ("NSt10filesystem16filesystem_errorE", |__p| Box::new(__p)),
+                    ("St12system_error", |__p| {
+                        Box::new(base_ptr!(__p, __base) as *mut std_system_error)
+                    }),
+                    ("St13runtime_error", |__p| {
+                        Box::new(base_ptr!(__p, __base.__base) as *mut std_runtime_error)
+                    }),
+                    ("St9exception", |__p| {
+                        Box::new(base_ptr!(__p, __base.__base.__base) as *mut std_exception)
+                    }),
+                ],
+            )
+        };
     }
 }
 pub unsafe fn copy_symlink_129(
@@ -8996,12 +9051,12 @@ pub unsafe fn copy_symlink_130(
         LvalueRef::bind(&mut ec),
     );
     if std_error_code::to_bool(LvalueRef::bind(&raw const ec)) {
-        ::libcc2rs::throw_unsafe(
-            {
-                let __p: *mut std_filesystem_filesystem_error =
-                    Box::leak(Box::new(<std_filesystem_filesystem_error>::zero_init()));
+        {
+            temporary!(__tmp_143: Vec<libc::c_char> = ZeroInitialization::zero_init());
+            ::libcc2rs::throw_unsafe(
                 {
-                    temporary!(__tmp_143: Vec<libc::c_char> = ZeroInitialization::zero_init());
+                    let __p: *mut std_filesystem_filesystem_error =
+                        Box::leak(Box::new(<std_filesystem_filesystem_error>::zero_init()));
                     std_filesystem_filesystem_error::constructor_3(
                         __p,
                         LvalueRef::bind(temporary!(
@@ -9017,24 +9072,24 @@ pub unsafe fn copy_symlink_130(
                         LvalueRef::bind(existing),
                         LvalueRef::bind(new_symlink),
                         ec,
-                    )
-                };
-                __p
-            },
-            "filesystem_error",
-            [
-                ("NSt10filesystem16filesystem_errorE", |__p| Box::new(__p)),
-                ("St12system_error", |__p| {
-                    Box::new(base_ptr!(__p, __base) as *mut std_system_error)
-                }),
-                ("St13runtime_error", |__p| {
-                    Box::new(base_ptr!(__p, __base.__base) as *mut std_runtime_error)
-                }),
-                ("St9exception", |__p| {
-                    Box::new(base_ptr!(__p, __base.__base.__base) as *mut std_exception)
-                }),
-            ],
-        );
+                    );
+                    __p
+                },
+                "filesystem_error",
+                [
+                    ("NSt10filesystem16filesystem_errorE", |__p| Box::new(__p)),
+                    ("St12system_error", |__p| {
+                        Box::new(base_ptr!(__p, __base) as *mut std_system_error)
+                    }),
+                    ("St13runtime_error", |__p| {
+                        Box::new(base_ptr!(__p, __base.__base) as *mut std_runtime_error)
+                    }),
+                    ("St9exception", |__p| {
+                        Box::new(base_ptr!(__p, __base.__base.__base) as *mut std_exception)
+                    }),
+                ],
+            )
+        };
     }
 }
 pub unsafe fn __cpp2rust_create_directory_131(
@@ -9075,12 +9130,12 @@ pub unsafe fn create_directory_133(p: LvalueRef<Const<std_filesystem_path>>) -> 
     let mut ec: std_error_code = <std_error_code>::default();
     let result: bool = create_directory_132(LvalueRef::bind(p), LvalueRef::bind(&mut ec));
     if std_error_code::to_bool(LvalueRef::bind(&raw const ec)) {
-        ::libcc2rs::throw_unsafe(
-            {
-                let __p: *mut std_filesystem_filesystem_error =
-                    Box::leak(Box::new(<std_filesystem_filesystem_error>::zero_init()));
+        {
+            temporary!(__tmp_144: Vec<libc::c_char> = ZeroInitialization::zero_init());
+            ::libcc2rs::throw_unsafe(
                 {
-                    temporary!(__tmp_144: Vec<libc::c_char> = ZeroInitialization::zero_init());
+                    let __p: *mut std_filesystem_filesystem_error =
+                        Box::leak(Box::new(<std_filesystem_filesystem_error>::zero_init()));
                     std_filesystem_filesystem_error::constructor_2(
                         __p,
                         LvalueRef::bind(temporary!(
@@ -9097,24 +9152,24 @@ pub unsafe fn create_directory_133(p: LvalueRef<Const<std_filesystem_path>>) -> 
                         )),
                         LvalueRef::bind(p),
                         ec,
-                    )
-                };
-                __p
-            },
-            "filesystem_error",
-            [
-                ("NSt10filesystem16filesystem_errorE", |__p| Box::new(__p)),
-                ("St12system_error", |__p| {
-                    Box::new(base_ptr!(__p, __base) as *mut std_system_error)
-                }),
-                ("St13runtime_error", |__p| {
-                    Box::new(base_ptr!(__p, __base.__base) as *mut std_runtime_error)
-                }),
-                ("St9exception", |__p| {
-                    Box::new(base_ptr!(__p, __base.__base.__base) as *mut std_exception)
-                }),
-            ],
-        );
+                    );
+                    __p
+                },
+                "filesystem_error",
+                [
+                    ("NSt10filesystem16filesystem_errorE", |__p| Box::new(__p)),
+                    ("St12system_error", |__p| {
+                        Box::new(base_ptr!(__p, __base) as *mut std_system_error)
+                    }),
+                    ("St13runtime_error", |__p| {
+                        Box::new(base_ptr!(__p, __base.__base) as *mut std_runtime_error)
+                    }),
+                    ("St9exception", |__p| {
+                        Box::new(base_ptr!(__p, __base.__base.__base) as *mut std_exception)
+                    }),
+                ],
+            )
+        };
     }
     return result;
 }
@@ -9269,12 +9324,12 @@ pub unsafe fn create_directories_136(p: LvalueRef<Const<std_filesystem_path>>) -
     let mut ec: std_error_code = <std_error_code>::default();
     let result: bool = create_directories_135(LvalueRef::bind(p), LvalueRef::bind(&mut ec));
     if std_error_code::to_bool(LvalueRef::bind(&raw const ec)) {
-        ::libcc2rs::throw_unsafe(
-            {
-                let __p: *mut std_filesystem_filesystem_error =
-                    Box::leak(Box::new(<std_filesystem_filesystem_error>::zero_init()));
+        {
+            temporary!(__tmp_148: Vec<libc::c_char> = ZeroInitialization::zero_init());
+            ::libcc2rs::throw_unsafe(
                 {
-                    temporary!(__tmp_148: Vec<libc::c_char> = ZeroInitialization::zero_init());
+                    let __p: *mut std_filesystem_filesystem_error =
+                        Box::leak(Box::new(<std_filesystem_filesystem_error>::zero_init()));
                     std_filesystem_filesystem_error::constructor_2(
                         __p,
                         LvalueRef::bind(temporary!(
@@ -9291,24 +9346,24 @@ pub unsafe fn create_directories_136(p: LvalueRef<Const<std_filesystem_path>>) -
                         )),
                         LvalueRef::bind(p),
                         ec,
-                    )
-                };
-                __p
-            },
-            "filesystem_error",
-            [
-                ("NSt10filesystem16filesystem_errorE", |__p| Box::new(__p)),
-                ("St12system_error", |__p| {
-                    Box::new(base_ptr!(__p, __base) as *mut std_system_error)
-                }),
-                ("St13runtime_error", |__p| {
-                    Box::new(base_ptr!(__p, __base.__base) as *mut std_runtime_error)
-                }),
-                ("St9exception", |__p| {
-                    Box::new(base_ptr!(__p, __base.__base.__base) as *mut std_exception)
-                }),
-            ],
-        );
+                    );
+                    __p
+                },
+                "filesystem_error",
+                [
+                    ("NSt10filesystem16filesystem_errorE", |__p| Box::new(__p)),
+                    ("St12system_error", |__p| {
+                        Box::new(base_ptr!(__p, __base) as *mut std_system_error)
+                    }),
+                    ("St13runtime_error", |__p| {
+                        Box::new(base_ptr!(__p, __base.__base) as *mut std_runtime_error)
+                    }),
+                    ("St9exception", |__p| {
+                        Box::new(base_ptr!(__p, __base.__base.__base) as *mut std_exception)
+                    }),
+                ],
+            )
+        };
     }
     return result;
 }
@@ -9334,12 +9389,12 @@ pub unsafe fn remove_138(p: LvalueRef<Const<std_filesystem_path>>) -> bool {
     let mut ec: std_error_code = <std_error_code>::default();
     let result: bool = remove_137(LvalueRef::bind(p), LvalueRef::bind(&mut ec));
     if std_error_code::to_bool(LvalueRef::bind(&raw const ec)) {
-        ::libcc2rs::throw_unsafe(
-            {
-                let __p: *mut std_filesystem_filesystem_error =
-                    Box::leak(Box::new(<std_filesystem_filesystem_error>::zero_init()));
+        {
+            temporary!(__tmp_149: Vec<libc::c_char> = ZeroInitialization::zero_init());
+            ::libcc2rs::throw_unsafe(
                 {
-                    temporary!(__tmp_149: Vec<libc::c_char> = ZeroInitialization::zero_init());
+                    let __p: *mut std_filesystem_filesystem_error =
+                        Box::leak(Box::new(<std_filesystem_filesystem_error>::zero_init()));
                     std_filesystem_filesystem_error::constructor_2(
                         __p,
                         LvalueRef::bind(temporary!(
@@ -9354,24 +9409,24 @@ pub unsafe fn remove_138(p: LvalueRef<Const<std_filesystem_path>>) -> bool {
                         )),
                         LvalueRef::bind(p),
                         ec,
-                    )
-                };
-                __p
-            },
-            "filesystem_error",
-            [
-                ("NSt10filesystem16filesystem_errorE", |__p| Box::new(__p)),
-                ("St12system_error", |__p| {
-                    Box::new(base_ptr!(__p, __base) as *mut std_system_error)
-                }),
-                ("St13runtime_error", |__p| {
-                    Box::new(base_ptr!(__p, __base.__base) as *mut std_runtime_error)
-                }),
-                ("St9exception", |__p| {
-                    Box::new(base_ptr!(__p, __base.__base.__base) as *mut std_exception)
-                }),
-            ],
-        );
+                    );
+                    __p
+                },
+                "filesystem_error",
+                [
+                    ("NSt10filesystem16filesystem_errorE", |__p| Box::new(__p)),
+                    ("St12system_error", |__p| {
+                        Box::new(base_ptr!(__p, __base) as *mut std_system_error)
+                    }),
+                    ("St13runtime_error", |__p| {
+                        Box::new(base_ptr!(__p, __base.__base) as *mut std_runtime_error)
+                    }),
+                    ("St9exception", |__p| {
+                        Box::new(base_ptr!(__p, __base.__base.__base) as *mut std_exception)
+                    }),
+                ],
+            )
+        };
     }
     return result;
 }
@@ -9407,12 +9462,12 @@ pub unsafe fn rename_140(
         LvalueRef::bind(&mut ec),
     );
     if std_error_code::to_bool(LvalueRef::bind(&raw const ec)) {
-        ::libcc2rs::throw_unsafe(
-            {
-                let __p: *mut std_filesystem_filesystem_error =
-                    Box::leak(Box::new(<std_filesystem_filesystem_error>::zero_init()));
+        {
+            temporary!(__tmp_150: Vec<libc::c_char> = ZeroInitialization::zero_init());
+            ::libcc2rs::throw_unsafe(
                 {
-                    temporary!(__tmp_150: Vec<libc::c_char> = ZeroInitialization::zero_init());
+                    let __p: *mut std_filesystem_filesystem_error =
+                        Box::leak(Box::new(<std_filesystem_filesystem_error>::zero_init()));
                     std_filesystem_filesystem_error::constructor_3(
                         __p,
                         LvalueRef::bind(temporary!(
@@ -9428,24 +9483,24 @@ pub unsafe fn rename_140(
                         LvalueRef::bind(from),
                         LvalueRef::bind(to),
                         ec,
-                    )
-                };
-                __p
-            },
-            "filesystem_error",
-            [
-                ("NSt10filesystem16filesystem_errorE", |__p| Box::new(__p)),
-                ("St12system_error", |__p| {
-                    Box::new(base_ptr!(__p, __base) as *mut std_system_error)
-                }),
-                ("St13runtime_error", |__p| {
-                    Box::new(base_ptr!(__p, __base.__base) as *mut std_runtime_error)
-                }),
-                ("St9exception", |__p| {
-                    Box::new(base_ptr!(__p, __base.__base.__base) as *mut std_exception)
-                }),
-            ],
-        );
+                    );
+                    __p
+                },
+                "filesystem_error",
+                [
+                    ("NSt10filesystem16filesystem_errorE", |__p| Box::new(__p)),
+                    ("St12system_error", |__p| {
+                        Box::new(base_ptr!(__p, __base) as *mut std_system_error)
+                    }),
+                    ("St13runtime_error", |__p| {
+                        Box::new(base_ptr!(__p, __base.__base) as *mut std_runtime_error)
+                    }),
+                    ("St9exception", |__p| {
+                        Box::new(base_ptr!(__p, __base.__base.__base) as *mut std_exception)
+                    }),
+                ],
+            )
+        };
     }
 }
 pub unsafe fn resize_file_141(
@@ -9473,12 +9528,12 @@ pub unsafe fn resize_file_142(p: LvalueRef<Const<std_filesystem_path>>, mut size
     let mut ec: std_error_code = <std_error_code>::default();
     resize_file_141(LvalueRef::bind(p), size, LvalueRef::bind(&mut ec));
     if std_error_code::to_bool(LvalueRef::bind(&raw const ec)) {
-        ::libcc2rs::throw_unsafe(
-            {
-                let __p: *mut std_filesystem_filesystem_error =
-                    Box::leak(Box::new(<std_filesystem_filesystem_error>::zero_init()));
+        {
+            temporary!(__tmp_151: Vec<libc::c_char> = ZeroInitialization::zero_init());
+            ::libcc2rs::throw_unsafe(
                 {
-                    temporary!(__tmp_151: Vec<libc::c_char> = ZeroInitialization::zero_init());
+                    let __p: *mut std_filesystem_filesystem_error =
+                        Box::leak(Box::new(<std_filesystem_filesystem_error>::zero_init()));
                     std_filesystem_filesystem_error::constructor_2(
                         __p,
                         LvalueRef::bind(temporary!(
@@ -9493,24 +9548,24 @@ pub unsafe fn resize_file_142(p: LvalueRef<Const<std_filesystem_path>>, mut size
                         )),
                         LvalueRef::bind(p),
                         ec,
-                    )
-                };
-                __p
-            },
-            "filesystem_error",
-            [
-                ("NSt10filesystem16filesystem_errorE", |__p| Box::new(__p)),
-                ("St12system_error", |__p| {
-                    Box::new(base_ptr!(__p, __base) as *mut std_system_error)
-                }),
-                ("St13runtime_error", |__p| {
-                    Box::new(base_ptr!(__p, __base.__base) as *mut std_runtime_error)
-                }),
-                ("St9exception", |__p| {
-                    Box::new(base_ptr!(__p, __base.__base.__base) as *mut std_exception)
-                }),
-            ],
-        );
+                    );
+                    __p
+                },
+                "filesystem_error",
+                [
+                    ("NSt10filesystem16filesystem_errorE", |__p| Box::new(__p)),
+                    ("St12system_error", |__p| {
+                        Box::new(base_ptr!(__p, __base) as *mut std_system_error)
+                    }),
+                    ("St13runtime_error", |__p| {
+                        Box::new(base_ptr!(__p, __base.__base) as *mut std_runtime_error)
+                    }),
+                    ("St9exception", |__p| {
+                        Box::new(base_ptr!(__p, __base.__base.__base) as *mut std_exception)
+                    }),
+                ],
+            )
+        };
     }
 }
 pub unsafe fn permissions_143(
@@ -9597,12 +9652,12 @@ pub unsafe fn permissions_144(
     let mut ec: std_error_code = <std_error_code>::default();
     permissions_143(LvalueRef::bind(p), prms, options, LvalueRef::bind(&mut ec));
     if std_error_code::to_bool(LvalueRef::bind(&raw const ec)) {
-        ::libcc2rs::throw_unsafe(
-            {
-                let __p: *mut std_filesystem_filesystem_error =
-                    Box::leak(Box::new(<std_filesystem_filesystem_error>::zero_init()));
+        {
+            temporary!(__tmp_152: Vec<libc::c_char> = ZeroInitialization::zero_init());
+            ::libcc2rs::throw_unsafe(
                 {
-                    temporary!(__tmp_152: Vec<libc::c_char> = ZeroInitialization::zero_init());
+                    let __p: *mut std_filesystem_filesystem_error =
+                        Box::leak(Box::new(<std_filesystem_filesystem_error>::zero_init()));
                     std_filesystem_filesystem_error::constructor_2(
                         __p,
                         LvalueRef::bind(temporary!(
@@ -9619,24 +9674,24 @@ pub unsafe fn permissions_144(
                         )),
                         LvalueRef::bind(p),
                         ec,
-                    )
-                };
-                __p
-            },
-            "filesystem_error",
-            [
-                ("NSt10filesystem16filesystem_errorE", |__p| Box::new(__p)),
-                ("St12system_error", |__p| {
-                    Box::new(base_ptr!(__p, __base) as *mut std_system_error)
-                }),
-                ("St13runtime_error", |__p| {
-                    Box::new(base_ptr!(__p, __base.__base) as *mut std_runtime_error)
-                }),
-                ("St9exception", |__p| {
-                    Box::new(base_ptr!(__p, __base.__base.__base) as *mut std_exception)
-                }),
-            ],
-        );
+                    );
+                    __p
+                },
+                "filesystem_error",
+                [
+                    ("NSt10filesystem16filesystem_errorE", |__p| Box::new(__p)),
+                    ("St12system_error", |__p| {
+                        Box::new(base_ptr!(__p, __base) as *mut std_system_error)
+                    }),
+                    ("St13runtime_error", |__p| {
+                        Box::new(base_ptr!(__p, __base.__base) as *mut std_runtime_error)
+                    }),
+                    ("St9exception", |__p| {
+                        Box::new(base_ptr!(__p, __base.__base.__base) as *mut std_exception)
+                    }),
+                ],
+            )
+        };
     }
 }
 pub unsafe fn space_145(
@@ -9675,12 +9730,12 @@ pub unsafe fn space_146(p: LvalueRef<Const<std_filesystem_path>>) -> std_filesys
     let mut ec: std_error_code = <std_error_code>::default();
     let result: std_filesystem_space_info = space_145(LvalueRef::bind(p), LvalueRef::bind(&mut ec));
     if std_error_code::to_bool(LvalueRef::bind(&raw const ec)) {
-        ::libcc2rs::throw_unsafe(
-            {
-                let __p: *mut std_filesystem_filesystem_error =
-                    Box::leak(Box::new(<std_filesystem_filesystem_error>::zero_init()));
+        {
+            temporary!(__tmp_153: Vec<libc::c_char> = ZeroInitialization::zero_init());
+            ::libcc2rs::throw_unsafe(
                 {
-                    temporary!(__tmp_153: Vec<libc::c_char> = ZeroInitialization::zero_init());
+                    let __p: *mut std_filesystem_filesystem_error =
+                        Box::leak(Box::new(<std_filesystem_filesystem_error>::zero_init()));
                     std_filesystem_filesystem_error::constructor_2(
                         __p,
                         LvalueRef::bind(temporary!(
@@ -9697,24 +9752,24 @@ pub unsafe fn space_146(p: LvalueRef<Const<std_filesystem_path>>) -> std_filesys
                         )),
                         LvalueRef::bind(p),
                         ec,
-                    )
-                };
-                __p
-            },
-            "filesystem_error",
-            [
-                ("NSt10filesystem16filesystem_errorE", |__p| Box::new(__p)),
-                ("St12system_error", |__p| {
-                    Box::new(base_ptr!(__p, __base) as *mut std_system_error)
-                }),
-                ("St13runtime_error", |__p| {
-                    Box::new(base_ptr!(__p, __base.__base) as *mut std_runtime_error)
-                }),
-                ("St9exception", |__p| {
-                    Box::new(base_ptr!(__p, __base.__base.__base) as *mut std_exception)
-                }),
-            ],
-        );
+                    );
+                    __p
+                },
+                "filesystem_error",
+                [
+                    ("NSt10filesystem16filesystem_errorE", |__p| Box::new(__p)),
+                    ("St12system_error", |__p| {
+                        Box::new(base_ptr!(__p, __base) as *mut std_system_error)
+                    }),
+                    ("St13runtime_error", |__p| {
+                        Box::new(base_ptr!(__p, __base.__base) as *mut std_runtime_error)
+                    }),
+                    ("St9exception", |__p| {
+                        Box::new(base_ptr!(__p, __base.__base.__base) as *mut std_exception)
+                    }),
+                ],
+            )
+        };
     }
     return result;
 }
@@ -9733,36 +9788,46 @@ pub unsafe fn __cpp2rust_temp_directory_path_147(
     if (directory).is_null() {
         directory = (libc::getenv(c"TEMPDIR".as_ptr())).cast_const();
     }
-    object!(
-        result,
-        std_filesystem_path::constructor_7(
-            if !((directory).is_null()) {
-                directory
-            } else {
-                c"/tmp".as_ptr()
-            },
-            std_filesystem_path_format_auto_format
-        )
+    let result: *const std_filesystem_path = __return as *const std_filesystem_path;
+    std_filesystem_path::constructor_7(
+        __return,
+        if !((directory).is_null()) {
+            directory
+        } else {
+            c"/tmp".as_ptr()
+        },
+        std_filesystem_path_format_auto_format,
     );
-    let st: std_filesystem_file_status = status_88(LvalueRef::bind(&result), LvalueRef::bind(ec));
+    let _returned_result = ::libcc2rs::ReturnGuard::new({
+        let __object = __return;
+        move || {
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__object.add(0)));
+        }
+    });
+    let st: std_filesystem_file_status = status_88(LvalueRef::bind(result), LvalueRef::bind(ec));
     if (!(std_error_code::to_bool(LvalueRef::bind(&raw const (*ec))))) && (!(is_directory_79(st))) {
         __cpp2rust_set_84(LvalueRef::bind(ec), std_errc_not_a_directory);
     }
-    __return.write(result.clone());
+    _returned_result.release();
     return;
 }
 pub unsafe fn temp_directory_path_148(__return: *mut std_filesystem_path) {
     let mut ec: std_error_code = <std_error_code>::default();
-    object!(result, std_filesystem_path, |result| {
-        __cpp2rust_temp_directory_path_147(result, LvalueRef::bind(&mut ec))
+    let result: *mut std_filesystem_path = __return as *mut std_filesystem_path;
+    __cpp2rust_temp_directory_path_147(__return, LvalueRef::bind(&mut ec));
+    let _returned_result = ::libcc2rs::ReturnGuard::new({
+        let __object = __return;
+        move || {
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__object.add(0)));
+        }
     });
     if std_error_code::to_bool(LvalueRef::bind(&raw const ec)) {
-        ::libcc2rs::throw_unsafe(
-            {
-                let __p: *mut std_filesystem_filesystem_error =
-                    Box::leak(Box::new(<std_filesystem_filesystem_error>::zero_init()));
+        {
+            temporary!(__tmp_154: Vec<libc::c_char> = ZeroInitialization::zero_init());
+            ::libcc2rs::throw_unsafe(
                 {
-                    temporary!(__tmp_154: Vec<libc::c_char> = ZeroInitialization::zero_init());
+                    let __p: *mut std_filesystem_filesystem_error =
+                        Box::leak(Box::new(<std_filesystem_filesystem_error>::zero_init()));
                     std_filesystem_filesystem_error::constructor_2(
                         __p,
                         LvalueRef::bind(temporary!(
@@ -9775,28 +9840,28 @@ pub unsafe fn temp_directory_path_148(__return: *mut std_filesystem_path) {
                             )
                             .to_vec()
                         )),
-                        LvalueRef::bind(&result),
+                        LvalueRef::bind(result),
                         ec,
-                    )
-                };
-                __p
-            },
-            "filesystem_error",
-            [
-                ("NSt10filesystem16filesystem_errorE", |__p| Box::new(__p)),
-                ("St12system_error", |__p| {
-                    Box::new(base_ptr!(__p, __base) as *mut std_system_error)
-                }),
-                ("St13runtime_error", |__p| {
-                    Box::new(base_ptr!(__p, __base.__base) as *mut std_runtime_error)
-                }),
-                ("St9exception", |__p| {
-                    Box::new(base_ptr!(__p, __base.__base.__base) as *mut std_exception)
-                }),
-            ],
-        );
+                    );
+                    __p
+                },
+                "filesystem_error",
+                [
+                    ("NSt10filesystem16filesystem_errorE", |__p| Box::new(__p)),
+                    ("St12system_error", |__p| {
+                        Box::new(base_ptr!(__p, __base) as *mut std_system_error)
+                    }),
+                    ("St13runtime_error", |__p| {
+                        Box::new(base_ptr!(__p, __base.__base) as *mut std_runtime_error)
+                    }),
+                    ("St9exception", |__p| {
+                        Box::new(base_ptr!(__p, __base.__base.__base) as *mut std_exception)
+                    }),
+                ],
+            )
+        };
     }
-    std_filesystem_path::constructor_3(__return, RvalueRef::bind(&mut result));
+    _returned_result.release();
     return;
 }
 pub unsafe fn operator_shl_149(
@@ -10636,42 +10701,42 @@ impl std_filesystem_directory_iterator {
             &raw const (*this).directory_,
         ))) {
             __cpp2rust_set_84(LvalueRef::bind(&mut ec), std_errc_invalid_argument);
-            ::libcc2rs::throw_unsafe(
-                {
-                    let __p: *mut std_filesystem_filesystem_error =
-                        Box::leak(Box::new(<std_filesystem_filesystem_error>::zero_init()));
+            {
+                temporary!(__tmp_165: Vec<libc::c_char> = ZeroInitialization::zero_init());
+                ::libcc2rs::throw_unsafe(
                     {
-                        temporary!(__tmp_165: Vec<libc::c_char> = ZeroInitialization::zero_init());
-                        std_filesystem_filesystem_error::constructor_1(__p, LvalueRef::bind(temporary!(__tmp_165 = std::slice::from_raw_parts( c"cannot advance non-dereferenceable directory iterator" .as_ptr()  , (0..).take_while(|&i| *(c"cannot advance non-dereferenceable directory iterator" .as_ptr() ).add(i) != 0).count() + 1).to_vec() ) ), ec )
-                    };
-                    __p
-                },
-                "filesystem_error",
-                [
-                    ("NSt10filesystem16filesystem_errorE", |__p| Box::new(__p)),
-                    ("St12system_error", |__p| {
-                        Box::new(base_ptr!(__p, __base) as *mut std_system_error)
-                    }),
-                    ("St13runtime_error", |__p| {
-                        Box::new(base_ptr!(__p, __base.__base) as *mut std_runtime_error)
-                    }),
-                    ("St9exception", |__p| {
-                        Box::new(base_ptr!(__p, __base.__base.__base) as *mut std_exception)
-                    }),
-                ],
-            );
+                        let __p: *mut std_filesystem_filesystem_error =
+                            Box::leak(Box::new(<std_filesystem_filesystem_error>::zero_init()));
+                        std_filesystem_filesystem_error::constructor_1(__p, LvalueRef::bind(temporary!(__tmp_165 = std::slice::from_raw_parts( c"cannot advance non-dereferenceable directory iterator" .as_ptr()  , (0..).take_while(|&i| *(c"cannot advance non-dereferenceable directory iterator" .as_ptr() ).add(i) != 0).count() + 1).to_vec() ) ), ec ) ;
+                        __p
+                    },
+                    "filesystem_error",
+                    [
+                        ("NSt10filesystem16filesystem_errorE", |__p| Box::new(__p)),
+                        ("St12system_error", |__p| {
+                            Box::new(base_ptr!(__p, __base) as *mut std_system_error)
+                        }),
+                        ("St13runtime_error", |__p| {
+                            Box::new(base_ptr!(__p, __base.__base) as *mut std_runtime_error)
+                        }),
+                        ("St9exception", |__p| {
+                            Box::new(base_ptr!(__p, __base.__base.__base) as *mut std_exception)
+                        }),
+                    ],
+                )
+            };
         }
         std_filesystem_directory_iterator::increment(
             LvalueRef::bind(this),
             LvalueRef::bind(&mut ec),
         );
         if std_error_code::to_bool(LvalueRef::bind(&raw const ec)) {
-            ::libcc2rs::throw_unsafe(
-                {
-                    let __p: *mut std_filesystem_filesystem_error =
-                        Box::leak(Box::new(<std_filesystem_filesystem_error>::zero_init()));
+            {
+                temporary!(__tmp_166: Vec<libc::c_char> = ZeroInitialization::zero_init());
+                ::libcc2rs::throw_unsafe(
                     {
-                        temporary!(__tmp_166: Vec<libc::c_char> = ZeroInitialization::zero_init());
+                        let __p: *mut std_filesystem_filesystem_error =
+                            Box::leak(Box::new(<std_filesystem_filesystem_error>::zero_init()));
                         std_filesystem_filesystem_error::constructor_1(
                             __p,
                             LvalueRef::bind(temporary!(
@@ -10688,24 +10753,24 @@ impl std_filesystem_directory_iterator {
                                 .to_vec()
                             )),
                             ec,
-                        )
-                    };
-                    __p
-                },
-                "filesystem_error",
-                [
-                    ("NSt10filesystem16filesystem_errorE", |__p| Box::new(__p)),
-                    ("St12system_error", |__p| {
-                        Box::new(base_ptr!(__p, __base) as *mut std_system_error)
-                    }),
-                    ("St13runtime_error", |__p| {
-                        Box::new(base_ptr!(__p, __base.__base) as *mut std_runtime_error)
-                    }),
-                    ("St9exception", |__p| {
-                        Box::new(base_ptr!(__p, __base.__base.__base) as *mut std_exception)
-                    }),
-                ],
-            );
+                        );
+                        __p
+                    },
+                    "filesystem_error",
+                    [
+                        ("NSt10filesystem16filesystem_errorE", |__p| Box::new(__p)),
+                        ("St12system_error", |__p| {
+                            Box::new(base_ptr!(__p, __base) as *mut std_system_error)
+                        }),
+                        ("St13runtime_error", |__p| {
+                            Box::new(base_ptr!(__p, __base.__base) as *mut std_runtime_error)
+                        }),
+                        ("St9exception", |__p| {
+                            Box::new(base_ptr!(__p, __base.__base.__base) as *mut std_exception)
+                        }),
+                    ],
+                )
+            };
         }
         return LvalueRef::bind(&mut (*this));
     }
@@ -10739,20 +10804,25 @@ impl std_filesystem_directory_iterator {
         mut _a0: i32,
     ) {
         let this = this.as_ptr() as *mut std_filesystem_directory_iterator;
-        object!(
-            old,
-            std_filesystem___cpp2rust_directory_entry_proxy::constructor_1(LvalueRef::bind(
-                &(*((std_filesystem_directory_iterator::operator_deref(LvalueRef::bind(
-                    &raw const (*this)
-                ),))
-                .as_ptr() as *const std_filesystem_directory_entry))
-            ))
-        );
-        std_filesystem_directory_iterator::operator_inc_8(LvalueRef::bind(&raw mut (*this)));
-        std_filesystem___cpp2rust_directory_entry_proxy::constructor_4(
+        let old: *mut std_filesystem___cpp2rust_directory_entry_proxy =
+            __return as *mut std_filesystem___cpp2rust_directory_entry_proxy;
+        std_filesystem___cpp2rust_directory_entry_proxy::constructor_1(
             __return,
-            RvalueRef::bind(&mut old),
+            LvalueRef::bind(
+                &(*((std_filesystem_directory_iterator::operator_deref(LvalueRef::bind(
+                    &raw const (*this),
+                )))
+                .as_ptr() as *const std_filesystem_directory_entry)),
+            ),
         );
+        let _returned_old = ::libcc2rs::ReturnGuard::new({
+            let __object = __return;
+            move || {
+                Destructible::destroy(ReferenceBinding::bind_lvalue(__object.add(0)));
+            }
+        });
+        std_filesystem_directory_iterator::operator_inc_8(LvalueRef::bind(&raw mut (*this)));
+        _returned_old.release();
         return;
     }
     unsafe fn open_11(
@@ -10819,12 +10889,12 @@ impl std_filesystem_directory_iterator {
             LvalueRef::bind(&mut ec),
         );
         if std_error_code::to_bool(LvalueRef::bind(&raw const ec)) {
-            ::libcc2rs::throw_unsafe(
-                {
-                    let __p: *mut std_filesystem_filesystem_error =
-                        Box::leak(Box::new(<std_filesystem_filesystem_error>::zero_init()));
+            {
+                temporary!(__tmp_168: Vec<libc::c_char> = ZeroInitialization::zero_init());
+                ::libcc2rs::throw_unsafe(
                     {
-                        temporary!(__tmp_168: Vec<libc::c_char> = ZeroInitialization::zero_init());
+                        let __p: *mut std_filesystem_filesystem_error =
+                            Box::leak(Box::new(<std_filesystem_filesystem_error>::zero_init()));
                         std_filesystem_filesystem_error::constructor_2(
                             __p,
                             LvalueRef::bind(temporary!(
@@ -10843,24 +10913,24 @@ impl std_filesystem_directory_iterator {
                             )),
                             LvalueRef::bind(p),
                             ec,
-                        )
-                    };
-                    __p
-                },
-                "filesystem_error",
-                [
-                    ("NSt10filesystem16filesystem_errorE", |__p| Box::new(__p)),
-                    ("St12system_error", |__p| {
-                        Box::new(base_ptr!(__p, __base) as *mut std_system_error)
-                    }),
-                    ("St13runtime_error", |__p| {
-                        Box::new(base_ptr!(__p, __base.__base) as *mut std_runtime_error)
-                    }),
-                    ("St9exception", |__p| {
-                        Box::new(base_ptr!(__p, __base.__base.__base) as *mut std_exception)
-                    }),
-                ],
-            );
+                        );
+                        __p
+                    },
+                    "filesystem_error",
+                    [
+                        ("NSt10filesystem16filesystem_errorE", |__p| Box::new(__p)),
+                        ("St12system_error", |__p| {
+                            Box::new(base_ptr!(__p, __base) as *mut std_system_error)
+                        }),
+                        ("St13runtime_error", |__p| {
+                            Box::new(base_ptr!(__p, __base.__base) as *mut std_runtime_error)
+                        }),
+                        ("St9exception", |__p| {
+                            Box::new(base_ptr!(__p, __base.__base.__base) as *mut std_exception)
+                        }),
+                    ],
+                )
+            };
         }
     }
     pub unsafe fn constructor_7(
@@ -11158,12 +11228,12 @@ impl std_filesystem_recursive_directory_iterator {
             LvalueRef::bind(&mut ec),
         );
         if std_error_code::to_bool(LvalueRef::bind(&raw const ec)) {
-            ::libcc2rs::throw_unsafe(
-                {
-                    let __p: *mut std_filesystem_filesystem_error =
-                        Box::leak(Box::new(<std_filesystem_filesystem_error>::zero_init()));
+            {
+                temporary!(__tmp_169: Vec<libc::c_char> = ZeroInitialization::zero_init());
+                ::libcc2rs::throw_unsafe(
                     {
-                        temporary!(__tmp_169: Vec<libc::c_char> = ZeroInitialization::zero_init());
+                        let __p: *mut std_filesystem_filesystem_error =
+                            Box::leak(Box::new(<std_filesystem_filesystem_error>::zero_init()));
                         std_filesystem_filesystem_error::constructor_1(
                             __p,
                             LvalueRef::bind(temporary!(
@@ -11182,24 +11252,24 @@ impl std_filesystem_recursive_directory_iterator {
                                 .to_vec()
                             )),
                             ec,
-                        )
-                    };
-                    __p
-                },
-                "filesystem_error",
-                [
-                    ("NSt10filesystem16filesystem_errorE", |__p| Box::new(__p)),
-                    ("St12system_error", |__p| {
-                        Box::new(base_ptr!(__p, __base) as *mut std_system_error)
-                    }),
-                    ("St13runtime_error", |__p| {
-                        Box::new(base_ptr!(__p, __base.__base) as *mut std_runtime_error)
-                    }),
-                    ("St9exception", |__p| {
-                        Box::new(base_ptr!(__p, __base.__base.__base) as *mut std_exception)
-                    }),
-                ],
-            );
+                        );
+                        __p
+                    },
+                    "filesystem_error",
+                    [
+                        ("NSt10filesystem16filesystem_errorE", |__p| Box::new(__p)),
+                        ("St12system_error", |__p| {
+                            Box::new(base_ptr!(__p, __base) as *mut std_system_error)
+                        }),
+                        ("St13runtime_error", |__p| {
+                            Box::new(base_ptr!(__p, __base.__base) as *mut std_runtime_error)
+                        }),
+                        ("St9exception", |__p| {
+                            Box::new(base_ptr!(__p, __base.__base.__base) as *mut std_exception)
+                        }),
+                    ],
+                )
+            };
         }
         return LvalueRef::bind(&mut (*this));
     }
@@ -11281,22 +11351,27 @@ impl std_filesystem_recursive_directory_iterator {
         mut _a0: i32,
     ) {
         let this = this.as_ptr() as *mut std_filesystem_recursive_directory_iterator;
-        object!(
-            old,
-            std_filesystem___cpp2rust_directory_entry_proxy::constructor_1(LvalueRef::bind(
+        let old: *mut std_filesystem___cpp2rust_directory_entry_proxy =
+            __return as *mut std_filesystem___cpp2rust_directory_entry_proxy;
+        std_filesystem___cpp2rust_directory_entry_proxy::constructor_1(
+            __return,
+            LvalueRef::bind(
                 &(*((std_filesystem_recursive_directory_iterator::operator_deref(LvalueRef::bind(
-                    &raw const (*this)
-                ),))
-                .as_ptr() as *const std_filesystem_directory_entry))
-            ))
+                    &raw const (*this),
+                )))
+                .as_ptr() as *const std_filesystem_directory_entry)),
+            ),
         );
+        let _returned_old = ::libcc2rs::ReturnGuard::new({
+            let __object = __return;
+            move || {
+                Destructible::destroy(ReferenceBinding::bind_lvalue(__object.add(0)));
+            }
+        });
         std_filesystem_recursive_directory_iterator::operator_inc_12(LvalueRef::bind(
             &raw mut (*this),
         ));
-        std_filesystem___cpp2rust_directory_entry_proxy::constructor_4(
-            __return,
-            RvalueRef::bind(&mut old),
-        );
+        _returned_old.release();
         return;
     }
     pub unsafe fn pop_15(this: LvalueRef<Self>, ec: LvalueRef<std_error_code>) {
@@ -11344,12 +11419,12 @@ impl std_filesystem_recursive_directory_iterator {
             LvalueRef::bind(&mut ec),
         );
         if std_error_code::to_bool(LvalueRef::bind(&raw const ec)) {
-            ::libcc2rs::throw_unsafe(
-                {
-                    let __p: *mut std_filesystem_filesystem_error =
-                        Box::leak(Box::new(<std_filesystem_filesystem_error>::zero_init()));
+            {
+                temporary!(__tmp_171: Vec<libc::c_char> = ZeroInitialization::zero_init());
+                ::libcc2rs::throw_unsafe(
                     {
-                        temporary!(__tmp_171: Vec<libc::c_char> = ZeroInitialization::zero_init());
+                        let __p: *mut std_filesystem_filesystem_error =
+                            Box::leak(Box::new(<std_filesystem_filesystem_error>::zero_init()));
                         std_filesystem_filesystem_error::constructor_1(
                             __p,
                             LvalueRef::bind(temporary!(
@@ -11369,24 +11444,24 @@ impl std_filesystem_recursive_directory_iterator {
                                 }
                             )),
                             ec,
-                        )
-                    };
-                    __p
-                },
-                "filesystem_error",
-                [
-                    ("NSt10filesystem16filesystem_errorE", |__p| Box::new(__p)),
-                    ("St12system_error", |__p| {
-                        Box::new(base_ptr!(__p, __base) as *mut std_system_error)
-                    }),
-                    ("St13runtime_error", |__p| {
-                        Box::new(base_ptr!(__p, __base.__base) as *mut std_runtime_error)
-                    }),
-                    ("St9exception", |__p| {
-                        Box::new(base_ptr!(__p, __base.__base.__base) as *mut std_exception)
-                    }),
-                ],
-            );
+                        );
+                        __p
+                    },
+                    "filesystem_error",
+                    [
+                        ("NSt10filesystem16filesystem_errorE", |__p| Box::new(__p)),
+                        ("St12system_error", |__p| {
+                            Box::new(base_ptr!(__p, __base) as *mut std_system_error)
+                        }),
+                        ("St13runtime_error", |__p| {
+                            Box::new(base_ptr!(__p, __base.__base) as *mut std_runtime_error)
+                        }),
+                        ("St9exception", |__p| {
+                            Box::new(base_ptr!(__p, __base.__base.__base) as *mut std_exception)
+                        }),
+                    ],
+                )
+            };
         }
     }
     unsafe fn skips_permission_denied(this: LvalueRef<Const<Self>>) -> bool {
@@ -11537,12 +11612,12 @@ return ;
             LvalueRef::bind(&mut ec),
         );
         if std_error_code::to_bool(LvalueRef::bind(&raw const ec)) {
-            ::libcc2rs::throw_unsafe(
-                {
-                    let __p: *mut std_filesystem_filesystem_error =
-                        Box::leak(Box::new(<std_filesystem_filesystem_error>::zero_init()));
+            {
+                temporary!(__tmp_175: Vec<libc::c_char> = ZeroInitialization::zero_init());
+                ::libcc2rs::throw_unsafe(
                     {
-                        temporary!(__tmp_175: Vec<libc::c_char> = ZeroInitialization::zero_init());
+                        let __p: *mut std_filesystem_filesystem_error =
+                            Box::leak(Box::new(<std_filesystem_filesystem_error>::zero_init()));
                         std_filesystem_filesystem_error::constructor_2(
                             __p,
                             LvalueRef::bind(temporary!(
@@ -11562,24 +11637,24 @@ return ;
                             )),
                             LvalueRef::bind(p),
                             ec,
-                        )
-                    };
-                    __p
-                },
-                "filesystem_error",
-                [
-                    ("NSt10filesystem16filesystem_errorE", |__p| Box::new(__p)),
-                    ("St12system_error", |__p| {
-                        Box::new(base_ptr!(__p, __base) as *mut std_system_error)
-                    }),
-                    ("St13runtime_error", |__p| {
-                        Box::new(base_ptr!(__p, __base.__base) as *mut std_runtime_error)
-                    }),
-                    ("St9exception", |__p| {
-                        Box::new(base_ptr!(__p, __base.__base.__base) as *mut std_exception)
-                    }),
-                ],
-            );
+                        );
+                        __p
+                    },
+                    "filesystem_error",
+                    [
+                        ("NSt10filesystem16filesystem_errorE", |__p| Box::new(__p)),
+                        ("St12system_error", |__p| {
+                            Box::new(base_ptr!(__p, __base) as *mut std_system_error)
+                        }),
+                        ("St13runtime_error", |__p| {
+                            Box::new(base_ptr!(__p, __base.__base) as *mut std_runtime_error)
+                        }),
+                        ("St9exception", |__p| {
+                            Box::new(base_ptr!(__p, __base.__base.__base) as *mut std_exception)
+                        }),
+                    ],
+                )
+            };
         }
     }
     pub unsafe fn constructor_7(
@@ -11671,12 +11746,12 @@ pub unsafe fn is_empty_157(p: LvalueRef<Const<std_filesystem_path>>) -> bool {
     let mut ec: std_error_code = <std_error_code>::default();
     let result: bool = is_empty_156(LvalueRef::bind(p), LvalueRef::bind(&mut ec));
     if std_error_code::to_bool(LvalueRef::bind(&raw const ec)) {
-        ::libcc2rs::throw_unsafe(
-            {
-                let __p: *mut std_filesystem_filesystem_error =
-                    Box::leak(Box::new(<std_filesystem_filesystem_error>::zero_init()));
+        {
+            temporary!(__tmp_178: Vec<libc::c_char> = ZeroInitialization::zero_init());
+            ::libcc2rs::throw_unsafe(
                 {
-                    temporary!(__tmp_178: Vec<libc::c_char> = ZeroInitialization::zero_init());
+                    let __p: *mut std_filesystem_filesystem_error =
+                        Box::leak(Box::new(<std_filesystem_filesystem_error>::zero_init()));
                     std_filesystem_filesystem_error::constructor_2(
                         __p,
                         LvalueRef::bind(temporary!(
@@ -11693,24 +11768,24 @@ pub unsafe fn is_empty_157(p: LvalueRef<Const<std_filesystem_path>>) -> bool {
                         )),
                         LvalueRef::bind(p),
                         ec,
-                    )
-                };
-                __p
-            },
-            "filesystem_error",
-            [
-                ("NSt10filesystem16filesystem_errorE", |__p| Box::new(__p)),
-                ("St12system_error", |__p| {
-                    Box::new(base_ptr!(__p, __base) as *mut std_system_error)
-                }),
-                ("St13runtime_error", |__p| {
-                    Box::new(base_ptr!(__p, __base.__base) as *mut std_runtime_error)
-                }),
-                ("St9exception", |__p| {
-                    Box::new(base_ptr!(__p, __base.__base.__base) as *mut std_exception)
-                }),
-            ],
-        );
+                    );
+                    __p
+                },
+                "filesystem_error",
+                [
+                    ("NSt10filesystem16filesystem_errorE", |__p| Box::new(__p)),
+                    ("St12system_error", |__p| {
+                        Box::new(base_ptr!(__p, __base) as *mut std_system_error)
+                    }),
+                    ("St13runtime_error", |__p| {
+                        Box::new(base_ptr!(__p, __base.__base) as *mut std_runtime_error)
+                    }),
+                    ("St9exception", |__p| {
+                        Box::new(base_ptr!(__p, __base.__base.__base) as *mut std_exception)
+                    }),
+                ],
+            )
+        };
     }
     return result;
 }
@@ -11797,12 +11872,12 @@ pub unsafe fn remove_all_159(p: LvalueRef<Const<std_filesystem_path>>) -> u64 {
     let mut ec: std_error_code = <std_error_code>::default();
     let result: u64 = remove_all_158(LvalueRef::bind(p), LvalueRef::bind(&mut ec));
     if std_error_code::to_bool(LvalueRef::bind(&raw const ec)) {
-        ::libcc2rs::throw_unsafe(
-            {
-                let __p: *mut std_filesystem_filesystem_error =
-                    Box::leak(Box::new(<std_filesystem_filesystem_error>::zero_init()));
+        {
+            temporary!(__tmp_180: Vec<libc::c_char> = ZeroInitialization::zero_init());
+            ::libcc2rs::throw_unsafe(
                 {
-                    temporary!(__tmp_180: Vec<libc::c_char> = ZeroInitialization::zero_init());
+                    let __p: *mut std_filesystem_filesystem_error =
+                        Box::leak(Box::new(<std_filesystem_filesystem_error>::zero_init()));
                     std_filesystem_filesystem_error::constructor_2(
                         __p,
                         LvalueRef::bind(temporary!(
@@ -11817,24 +11892,24 @@ pub unsafe fn remove_all_159(p: LvalueRef<Const<std_filesystem_path>>) -> u64 {
                         )),
                         LvalueRef::bind(p),
                         ec,
-                    )
-                };
-                __p
-            },
-            "filesystem_error",
-            [
-                ("NSt10filesystem16filesystem_errorE", |__p| Box::new(__p)),
-                ("St12system_error", |__p| {
-                    Box::new(base_ptr!(__p, __base) as *mut std_system_error)
-                }),
-                ("St13runtime_error", |__p| {
-                    Box::new(base_ptr!(__p, __base.__base) as *mut std_runtime_error)
-                }),
-                ("St9exception", |__p| {
-                    Box::new(base_ptr!(__p, __base.__base.__base) as *mut std_exception)
-                }),
-            ],
-        );
+                    );
+                    __p
+                },
+                "filesystem_error",
+                [
+                    ("NSt10filesystem16filesystem_errorE", |__p| Box::new(__p)),
+                    ("St12system_error", |__p| {
+                        Box::new(base_ptr!(__p, __base) as *mut std_system_error)
+                    }),
+                    ("St13runtime_error", |__p| {
+                        Box::new(base_ptr!(__p, __base.__base) as *mut std_runtime_error)
+                    }),
+                    ("St9exception", |__p| {
+                        Box::new(base_ptr!(__p, __base.__base.__base) as *mut std_exception)
+                    }),
+                ],
+            )
+        };
     }
     return result;
 }
@@ -12023,12 +12098,12 @@ pub unsafe fn copy_file_163(
         LvalueRef::bind(&mut ec),
     );
     if std_error_code::to_bool(LvalueRef::bind(&raw const ec)) {
-        ::libcc2rs::throw_unsafe(
-            {
-                let __p: *mut std_filesystem_filesystem_error =
-                    Box::leak(Box::new(<std_filesystem_filesystem_error>::zero_init()));
+        {
+            temporary!(__tmp_181: Vec<libc::c_char> = ZeroInitialization::zero_init());
+            ::libcc2rs::throw_unsafe(
                 {
-                    temporary!(__tmp_181: Vec<libc::c_char> = ZeroInitialization::zero_init());
+                    let __p: *mut std_filesystem_filesystem_error =
+                        Box::leak(Box::new(<std_filesystem_filesystem_error>::zero_init()));
                     std_filesystem_filesystem_error::constructor_3(
                         __p,
                         LvalueRef::bind(temporary!(
@@ -12044,24 +12119,24 @@ pub unsafe fn copy_file_163(
                         LvalueRef::bind(from),
                         LvalueRef::bind(to),
                         ec,
-                    )
-                };
-                __p
-            },
-            "filesystem_error",
-            [
-                ("NSt10filesystem16filesystem_errorE", |__p| Box::new(__p)),
-                ("St12system_error", |__p| {
-                    Box::new(base_ptr!(__p, __base) as *mut std_system_error)
-                }),
-                ("St13runtime_error", |__p| {
-                    Box::new(base_ptr!(__p, __base.__base) as *mut std_runtime_error)
-                }),
-                ("St9exception", |__p| {
-                    Box::new(base_ptr!(__p, __base.__base.__base) as *mut std_exception)
-                }),
-            ],
-        );
+                    );
+                    __p
+                },
+                "filesystem_error",
+                [
+                    ("NSt10filesystem16filesystem_errorE", |__p| Box::new(__p)),
+                    ("St12system_error", |__p| {
+                        Box::new(base_ptr!(__p, __base) as *mut std_system_error)
+                    }),
+                    ("St13runtime_error", |__p| {
+                        Box::new(base_ptr!(__p, __base.__base) as *mut std_runtime_error)
+                    }),
+                    ("St9exception", |__p| {
+                        Box::new(base_ptr!(__p, __base.__base.__base) as *mut std_exception)
+                    }),
+                ],
+            )
+        };
     }
     return result;
 }
@@ -12286,12 +12361,12 @@ pub unsafe fn copy_166(
         LvalueRef::bind(&mut ec),
     );
     if std_error_code::to_bool(LvalueRef::bind(&raw const ec)) {
-        ::libcc2rs::throw_unsafe(
-            {
-                let __p: *mut std_filesystem_filesystem_error =
-                    Box::leak(Box::new(<std_filesystem_filesystem_error>::zero_init()));
+        {
+            temporary!(__tmp_187: Vec<libc::c_char> = ZeroInitialization::zero_init());
+            ::libcc2rs::throw_unsafe(
                 {
-                    temporary!(__tmp_187: Vec<libc::c_char> = ZeroInitialization::zero_init());
+                    let __p: *mut std_filesystem_filesystem_error =
+                        Box::leak(Box::new(<std_filesystem_filesystem_error>::zero_init()));
                     std_filesystem_filesystem_error::constructor_3(
                         __p,
                         LvalueRef::bind(temporary!(
@@ -12307,24 +12382,24 @@ pub unsafe fn copy_166(
                         LvalueRef::bind(from),
                         LvalueRef::bind(to),
                         ec,
-                    )
-                };
-                __p
-            },
-            "filesystem_error",
-            [
-                ("NSt10filesystem16filesystem_errorE", |__p| Box::new(__p)),
-                ("St12system_error", |__p| {
-                    Box::new(base_ptr!(__p, __base) as *mut std_system_error)
-                }),
-                ("St13runtime_error", |__p| {
-                    Box::new(base_ptr!(__p, __base.__base) as *mut std_runtime_error)
-                }),
-                ("St9exception", |__p| {
-                    Box::new(base_ptr!(__p, __base.__base.__base) as *mut std_exception)
-                }),
-            ],
-        );
+                    );
+                    __p
+                },
+                "filesystem_error",
+                [
+                    ("NSt10filesystem16filesystem_errorE", |__p| Box::new(__p)),
+                    ("St12system_error", |__p| {
+                        Box::new(base_ptr!(__p, __base) as *mut std_system_error)
+                    }),
+                    ("St13runtime_error", |__p| {
+                        Box::new(base_ptr!(__p, __base.__base) as *mut std_runtime_error)
+                    }),
+                    ("St9exception", |__p| {
+                        Box::new(base_ptr!(__p, __base.__base.__base) as *mut std_exception)
+                    }),
+                ],
+            )
+        };
     }
 }
 pub unsafe fn write_167(
@@ -19276,6 +19351,7 @@ unsafe fn main_0() -> i32 {
     {
         temporary!(__tmp_583: std_filesystem_path = ZeroInitialization::zero_init());
         {
+            let __object = &raw mut e;
             temporary!(
                 __tmp_583,
                 std_filesystem_path::constructor_7(
@@ -19285,7 +19361,7 @@ unsafe fn main_0() -> i32 {
                 )
             );
             std_filesystem_directory_entry::assign_9(
-                LvalueRef::bind(&raw mut e),
+                LvalueRef::bind(__object),
                 LvalueRef::bind(&mut __tmp_583),
             )
         }
@@ -19304,6 +19380,7 @@ unsafe fn main_0() -> i32 {
         {
             (__tmp_584,) => {
                 (*__tmp_584).put(libcc2rs::is_lt({
+                    let __object = &raw const e;
                     temporary!(
                         __tmp_586,
                         std_filesystem_directory_entry::constructor_4(
@@ -19319,7 +19396,7 @@ unsafe fn main_0() -> i32 {
                         )
                     );
                     std_filesystem_directory_entry::operator_cmp(
-                        LvalueRef::bind(&raw const e),
+                        LvalueRef::bind(__object),
                         LvalueRef::bind(&mut __tmp_586),
                     )
                 }));
@@ -19329,6 +19406,7 @@ unsafe fn main_0() -> i32 {
     {
         temporary!(__tmp_588: std_filesystem_path = ZeroInitialization::zero_init());
         {
+            let __object = &raw mut e;
             temporary!(
                 __tmp_588,
                 std_filesystem_path::constructor_7(
@@ -19338,7 +19416,7 @@ unsafe fn main_0() -> i32 {
                 )
             );
             std_filesystem_directory_entry::replace_filename_11(
-                LvalueRef::bind(&raw mut e),
+                LvalueRef::bind(__object),
                 LvalueRef::bind(&mut __tmp_588),
             )
         }

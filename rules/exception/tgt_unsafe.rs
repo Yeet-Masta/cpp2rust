@@ -130,3 +130,15 @@ fn f40(a0: &ExceptionPtr, a1: &ExceptionPtr) -> bool {
 fn f41(a0: &mut ExceptionPtr) -> ExceptionPtr {
     ::std::mem::take(a0)
 }
+
+fn f42(a0: Option<unsafe fn()>) -> Option<unsafe fn()> {
+    libcc2rs::set_unexpected::<Option<unsafe fn()>>(a0)
+}
+
+fn f43() -> Option<unsafe fn()> {
+    libcc2rs::get_unexpected::<Option<unsafe fn()>>()
+}
+
+fn f44() {
+    libcc2rs::unexpected()
+}

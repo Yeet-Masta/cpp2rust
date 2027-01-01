@@ -109,9 +109,6 @@ impl std_exception {
             if __type == ::std::any::TypeId::of::<()>() {
                 return __p.cast();
             }
-            if __type == ::std::any::TypeId::of::<std_exception>() {
-                return __p.cast();
-            }
             ::core::ptr::null_mut()
         },
         __delete: |__this| unsafe {
@@ -1810,8 +1807,7 @@ impl std_expected_Obj_1__true___Obj_2__false__ {}
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
-#[derive(CppRecord, Destructible, Memberwise)]
-#[virtual_delete]
+#[derive(CppRecord, Memberwise)]
 #[memberwise(copy_assign, move_assign)]
 pub struct std_runtime_error {
     pub __base: std_exception,
@@ -1827,9 +1823,6 @@ impl std_runtime_error {
             }
             if __type == ::std::any::TypeId::of::<std_runtime_error>() {
                 return __p.cast();
-            }
-            if __type == ::std::any::TypeId::of::<std_exception>() {
-                return (base_ptr!(__p, __base) as *mut std_exception).cast();
             }
             ::core::ptr::null_mut()
         },
@@ -1953,6 +1946,17 @@ impl std_runtime_error {
                 Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).__what));
             }
         });
+    }
+}
+impl Destructible for std_runtime_error {
+    unsafe fn destroy(this: LvalueRef<Self>) {
+        let this = this.as_ptr() as *mut std_runtime_error;
+        (&raw mut (*this).__base.__vptr).write(VPtr::new(&std_runtime_error::__VTABLE_0));
+        Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).__what));
+        Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).__base));
+    }
+    unsafe fn delete_object(this: *mut Self) {
+        Self::delete_virtual(this)
     }
 }
 pub static mut budget_52: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 100 });
@@ -3199,6 +3203,7 @@ pub unsafe fn run_56() {
         object!(s, std_expected_Obj_1__true___Obj_2__true__, |s| {
             temporary!(__tmp_13: FnPtr<fn(*mut Obj_2__true_ ,LvalueRef<Const<Obj_2__true_ >>,)> = ZeroInitialization::zero_init());
             {
+                let __object = &raw mut b;
                 temporary!(
                     __tmp_13 = FnPtr::<fn(*mut Obj_2__true_, LvalueRef<Const<Obj_2__true_>>)>::new(
                         |__return: *mut Obj_2__true_, e: LvalueRef<Const<Obj_2__true_>>| {
@@ -3210,7 +3215,7 @@ pub unsafe fn run_56() {
                         }
                     )
                 );
-                std_expected_Obj_1__true___Obj_2__true__::transform_error_49_class__lambda_at_expected_exceptions_cpp_102_32_ ( LvalueRef::bind(&raw mut b ) , s , RvalueRef ::bind ( & mut __tmp_13 ) , )
+                std_expected_Obj_1__true___Obj_2__true__::transform_error_49_class__lambda_at_expected_exceptions_cpp_102_32_ ( LvalueRef::bind(__object) , s , RvalueRef ::bind ( & mut __tmp_13 ) , )
             }
         });
         show_53(LvalueRef::bind(&s));
@@ -3439,6 +3444,7 @@ pub unsafe fn run_57() {
         object!(s, std_expected_Obj_1__false___Obj_2__true__, |s| {
             temporary!(__tmp_21: FnPtr<fn(*mut Obj_2__true_ ,LvalueRef<Const<Obj_2__true_ >>,)> = ZeroInitialization::zero_init());
             {
+                let __object = &raw mut b;
                 temporary!(
                     __tmp_21 = FnPtr::<fn(*mut Obj_2__true_, LvalueRef<Const<Obj_2__true_>>)>::new(
                         |__return: *mut Obj_2__true_, e: LvalueRef<Const<Obj_2__true_>>| {
@@ -3450,7 +3456,7 @@ pub unsafe fn run_57() {
                         }
                     )
                 );
-                std_expected_Obj_1__false___Obj_2__true__::transform_error_49_class__lambda_at_expected_exceptions_cpp_102_32_ ( LvalueRef::bind(&raw mut b ) , s , RvalueRef ::bind ( & mut __tmp_21 ) , )
+                std_expected_Obj_1__false___Obj_2__true__::transform_error_49_class__lambda_at_expected_exceptions_cpp_102_32_ ( LvalueRef::bind(__object) , s , RvalueRef ::bind ( & mut __tmp_21 ) , )
             }
         });
         show_54(LvalueRef::bind(&s));
@@ -3679,6 +3685,7 @@ pub unsafe fn run_58() {
         object!(s, std_expected_Obj_1__true___Obj_2__false__, |s| {
             temporary!(__tmp_29: FnPtr<fn(*mut Obj_2__false_ ,LvalueRef<Const<Obj_2__false_ >>,)> = ZeroInitialization::zero_init());
             {
+                let __object = &raw mut b;
                 temporary!(
                     __tmp_29 =
                         FnPtr::<fn(*mut Obj_2__false_, LvalueRef<Const<Obj_2__false_>>)>::new(
@@ -3691,7 +3698,7 @@ pub unsafe fn run_58() {
                             }
                         )
                 );
-                std_expected_Obj_1__true___Obj_2__false__::transform_error_49_class__lambda_at_expected_exceptions_cpp_102_32_ ( LvalueRef::bind(&raw mut b ) , s , RvalueRef ::bind ( & mut __tmp_29 ) , )
+                std_expected_Obj_1__true___Obj_2__false__::transform_error_49_class__lambda_at_expected_exceptions_cpp_102_32_ ( LvalueRef::bind(__object) , s , RvalueRef ::bind ( & mut __tmp_29 ) , )
             }
         });
         show_55(LvalueRef::bind(&s));

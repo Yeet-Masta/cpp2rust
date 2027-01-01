@@ -265,12 +265,12 @@ impl Error {
     }
 }
 pub unsafe fn fails_7() {
-    ::libcc2rs::throw_unsafe(
-        {
-            let __p: *mut Error = Box::leak(Box::new(<Error>::zero_init()));
+    {
+        temporary!(__tmp_2: Vec<libc::c_char> = ZeroInitialization::zero_init());
+        temporary!(__tmp_3: std_source_location___impl = ZeroInitialization::zero_init());
+        ::libcc2rs::throw_unsafe(
             {
-                temporary!(__tmp_2: Vec<libc::c_char> = ZeroInitialization::zero_init());
-                temporary!(__tmp_3: std_source_location___impl = ZeroInitialization::zero_init());
+                let __p: *mut Error = Box::leak(Box::new(<Error>::zero_init()));
                 Error::constructor_1(
                     __p,
                     ParameterObject::bind(temporary!(
@@ -293,13 +293,13 @@ pub unsafe fn fails_7() {
                             }
                         ))) as *const std_source_location___impl,
                     ),
-                )
-            };
-            __p
-        },
-        "Error",
-        [("5Error", |__p| Box::new(__p))],
-    );
+                );
+                __p
+            },
+            "Error",
+            [("5Error", |__p| Box::new(__p))],
+        )
+    };
 }
 pub static mut global_8: std::cell::LazyCell<std_source_location> =
     std::cell::LazyCell::new(|| unsafe {

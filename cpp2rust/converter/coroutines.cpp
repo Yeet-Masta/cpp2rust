@@ -7,20 +7,18 @@
 #include "converter/coroutines.h"
 
 #include <clang/AST/ExprCXX.h>
-#include <clang/AST/RecursiveASTVisitor.h>
 
 #include "converter/converter.h"
 #include "converter/converter_lib.h"
+#include "converter/program_visitor.h"
 
 namespace cpp2rust {
 namespace {
 constexpr const char *kFrame = "__frame";
 
-class CoroutineVisitor : public clang::RecursiveASTVisitor<CoroutineVisitor> {
+class CoroutineVisitor : public ProgramVisitor<CoroutineVisitor> {
 public:
   explicit CoroutineVisitor(clang::ASTContext &ctx) : ctx_(ctx) {}
-
-  bool shouldVisitTemplateInstantiations() const { return true; }
 
   bool TraverseDecl(clang::Decl *decl) {
     if (!ForEachHiddenSpecialization(

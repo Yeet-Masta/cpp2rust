@@ -585,7 +585,6 @@ pub fn __cpp2rust_init_globals() {
     let _ = static_pointer_6.with(|_| ());
     let _ = static_enum_7.with(|_| ());
     let _ = static_function_pointer_8.with(|_| ());
-    let _ = thread_local_long_9.with(|_| ());
     let _ = static_outer_13.with(|_| ());
     let _ = static_number_16.with(|_| ());
     let _ = static_numbers_18.with(|_| ());

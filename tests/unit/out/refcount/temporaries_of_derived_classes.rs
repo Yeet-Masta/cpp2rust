@@ -34,9 +34,6 @@ impl B {
             if __type == ::std::any::TypeId::of::<()>() {
                 return Some(Box::new(__p.to_any().clone()));
             }
-            if __type == ::std::any::TypeId::of::<B>() {
-                return Some(Box::new(__p.clone()));
-            }
             None
         },
         __delete: |__this| {
@@ -127,11 +124,6 @@ impl D {
             }
             if __type == ::std::any::TypeId::of::<D>() {
                 return Some(Box::new(__p.clone()));
-            }
-            if __type == ::std::any::TypeId::of::<B>() {
-                return Some(Box::new(
-                    (__p).map_non_null(|__p| field_ptr!(__p, __base)).clone(),
-                ));
             }
             None
         },
@@ -770,11 +762,11 @@ fn main_0() -> i32 {
         }
     };
     match ::libcc2rs::catch::<()>(&["1B"], || {
-        ::libcc2rs::throw(
-            {
-                let __p = Ptr::alloc(<D as ZeroInitialization>::zero_init());
+        {
+            temporary!(__tmp_41: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            ::libcc2rs::throw(
                 {
-                    temporary!(__tmp_41: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                    let __p = Ptr::alloc(<D as ZeroInitialization>::zero_init());
                     D::constructor_1(
                         __p.clone(),
                         ParameterObject::bind(temporary!(
@@ -785,18 +777,18 @@ fn main_0() -> i32 {
                                 __bytes
                             }))
                         )),
-                    )
-                };
-                __p
-            },
-            "D",
-            [
-                ("1D", |__p| Box::new(__p)),
-                ("1B", |__p| {
-                    Box::new((__p).map_non_null(|__p| field_ptr!(__p, __base)))
-                }),
-            ],
-        );
+                    );
+                    __p
+                },
+                "D",
+                [
+                    ("1D", |__p| Box::new(__p)),
+                    ("1B", |__p| {
+                        Box::new((__p).map_non_null(|__p| field_ptr!(__p, __base)))
+                    }),
+                ],
+            )
+        };
         ::libcc2rs::Flow::Next
     }) {
         Ok(::libcc2rs::Flow::Next) => {}

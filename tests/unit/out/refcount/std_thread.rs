@@ -777,9 +777,6 @@ impl std_exception {
             if __type == ::std::any::TypeId::of::<()>() {
                 return Some(Box::new(__p.to_any().clone()));
             }
-            if __type == ::std::any::TypeId::of::<std_exception>() {
-                return Some(Box::new(__p.clone()));
-            }
             None
         },
         __delete: |__this| {
@@ -2187,8 +2184,7 @@ pub const std_errc_wrong_protocol_type: std_errc = 91;
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
-#[derive(CppRecord, Destructible, Memberwise)]
-#[virtual_delete]
+#[derive(CppRecord, Memberwise)]
 #[memberwise(copy_assign, move_assign)]
 #[byte_size(40)]
 pub struct std_runtime_error {
@@ -2210,11 +2206,6 @@ impl std_runtime_error {
             }
             if __type == ::std::any::TypeId::of::<std_runtime_error>() {
                 return Some(Box::new(__p.clone()));
-            }
-            if __type == ::std::any::TypeId::of::<std_exception>() {
-                return Some(Box::new(
-                    (__p).map_non_null(|__p| field_ptr!(__p, __base)).clone(),
-                ));
             }
             None
         },
@@ -2345,6 +2336,17 @@ impl std_runtime_error {
         });
     }
 }
+impl Destructible for std_runtime_error {
+    fn destroy(this: LvalueRef<Self>) {
+        let this = this.as_pointer();
+        field!(field!(this, __base), __vptr).write(VPtr::new(&std_runtime_error::__VTABLE_0));
+        Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, __what)));
+        Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, __base)));
+    }
+    fn delete_object(this: Ptr<Self>) {
+        Self::delete_virtual(this)
+    }
+}
 #[derive(TypeTraits)]
 #[is_three_way_comparable]
 #[derive(CppRecord, Destructible)]
@@ -2379,9 +2381,6 @@ impl std_error_category {
             let __p = __this;
             if __type == ::std::any::TypeId::of::<()>() {
                 return Some(Box::new(__p.to_any().clone()));
-            }
-            if __type == ::std::any::TypeId::of::<std_error_category>() {
-                return Some(Box::new(__p.clone()));
             }
             None
         },
@@ -2793,11 +2792,6 @@ impl std___cpp2rust_generic_category {
             if __type == ::std::any::TypeId::of::<std___cpp2rust_generic_category>() {
                 return Some(Box::new(__p.clone()));
             }
-            if __type == ::std::any::TypeId::of::<std_error_category>() {
-                return Some(Box::new(
-                    (__p).map_non_null(|__p| field_ptr!(__p, __base)).clone(),
-                ));
-            }
             None
         },
         __delete: |__this| {
@@ -2917,11 +2911,6 @@ impl std___cpp2rust_system_category {
             }
             if __type == ::std::any::TypeId::of::<std___cpp2rust_system_category>() {
                 return Some(Box::new(__p.clone()));
-            }
-            if __type == ::std::any::TypeId::of::<std_error_category>() {
-                return Some(Box::new(
-                    (__p).map_non_null(|__p| field_ptr!(__p, __base)).clone(),
-                ));
             }
             None
         },
@@ -3090,13 +3079,6 @@ impl std_system_error {
             if __type == ::std::any::TypeId::of::<std_runtime_error>() {
                 return Some(Box::new(
                     (__p).map_non_null(|__p| field_ptr!(__p, __base)).clone(),
-                ));
-            }
-            if __type == ::std::any::TypeId::of::<std_exception>() {
-                return Some(Box::new(
-                    (__p)
-                        .map_non_null(|__p| field_ptr!(field_ptr!(__p, __base), __base))
-                        .clone(),
                 ));
             }
             None
@@ -3897,9 +3879,6 @@ impl std___cpp2rust_thread_main {
             if __type == ::std::any::TypeId::of::<()>() {
                 return Some(Box::new(__p.to_any().clone()));
             }
-            if __type == ::std::any::TypeId::of::<std___cpp2rust_thread_main>() {
-                return Some(Box::new(__p.clone()));
-            }
             None
         },
         __delete: |_| pure_virtual_call(),
@@ -3985,11 +3964,6 @@ impl std___cpp2rust_thread_call__lambda_at_std_thread_cpp_88_17__ {
                 >()
             {
                 return Some(Box::new(__p.clone()));
-            }
-            if __type == ::std::any::TypeId::of::<std___cpp2rust_thread_main>() {
-                return Some(Box::new(
-                    (__p).map_non_null(|__p| field_ptr!(__p, __base)).clone(),
-                ));
             }
             None
         },
@@ -4148,11 +4122,6 @@ impl std___cpp2rust_thread_call__lambda_at_std_thread_cpp_103_21__ {
             {
                 return Some(Box::new(__p.clone()));
             }
-            if __type == ::std::any::TypeId::of::<std___cpp2rust_thread_main>() {
-                return Some(Box::new(
-                    (__p).map_non_null(|__p| field_ptr!(__p, __base)).clone(),
-                ));
-            }
             None
         },
         __delete: |__this| {
@@ -4306,7 +4275,7 @@ pub struct std___cpp2rust_thread_call_void__W_ptr__int__int_ref___W_ptr__int__st
 impl
     std___cpp2rust_thread_call_void__W_ptr__int__int_ref___W_ptr__int__std_reference_wrapper_int__
 {
-    const __VTABLE_0: std___cpp2rust_thread_main_VTable = std___cpp2rust_thread_main_VTable {__type: TypeInfo::of::<std___cpp2rust_thread_call_void__W_ptr__int__int_ref___W_ptr__int__std_reference_wrapper_int__>(c"St22__cpp2rust_thread_callIM1WFviRiEJPS0_iSt17reference_wrapperIiEEE"),__cast: |__this, __type|  { let __p = (__this).derived_ptr::<std___cpp2rust_thread_call_void__W_ptr__int__int_ref___W_ptr__int__std_reference_wrapper_int__>(offset_of_field!(std___cpp2rust_thread_call_void__W_ptr__int__int_ref___W_ptr__int__std_reference_wrapper_int__, __base)); if __type == ::std::any::TypeId::of::<()>() { return Some(Box::new(__p.to_any().clone())); }if __type == ::std::any::TypeId::of::<std___cpp2rust_thread_call_void__W_ptr__int__int_ref___W_ptr__int__std_reference_wrapper_int__>() { return Some(Box::new(__p.clone())); }if __type == ::std::any::TypeId::of::<std___cpp2rust_thread_main>() { return Some(Box::new((__p).map_non_null(|__p| field_ptr!(__p, __base)).clone())); } None },__delete: |__this|  { let __p = (__this).derived_ptr::<std___cpp2rust_thread_call_void__W_ptr__int__int_ref___W_ptr__int__std_reference_wrapper_int__>(offset_of_field!(std___cpp2rust_thread_call_void__W_ptr__int__int_ref___W_ptr__int__std_reference_wrapper_int__, __base)); __p.delete(); },__destroy: |__this|  { let __p = (__this).derived_ptr::<std___cpp2rust_thread_call_void__W_ptr__int__int_ref___W_ptr__int__std_reference_wrapper_int__>(offset_of_field!(std___cpp2rust_thread_call_void__W_ptr__int__int_ref___W_ptr__int__std_reference_wrapper_int__, __base)); Destructible::destroy(ReferenceBinding::bind_lvalue(__p)) },run: |__this, |  { std___cpp2rust_thread_call_void__W_ptr__int__int_ref___W_ptr__int__std_reference_wrapper_int__::run(LvalueRef::bind((__this.as_pointer()).derived_ptr::<std___cpp2rust_thread_call_void__W_ptr__int__int_ref___W_ptr__int__std_reference_wrapper_int__>(offset_of_field!(std___cpp2rust_thread_call_void__W_ptr__int__int_ref___W_ptr__int__std_reference_wrapper_int__, __base))), ) },};
+    const __VTABLE_0: std___cpp2rust_thread_main_VTable = std___cpp2rust_thread_main_VTable {__type: TypeInfo::of::<std___cpp2rust_thread_call_void__W_ptr__int__int_ref___W_ptr__int__std_reference_wrapper_int__>(c"St22__cpp2rust_thread_callIM1WFviRiEJPS0_iSt17reference_wrapperIiEEE"),__cast: |__this, __type|  { let __p = (__this).derived_ptr::<std___cpp2rust_thread_call_void__W_ptr__int__int_ref___W_ptr__int__std_reference_wrapper_int__>(offset_of_field!(std___cpp2rust_thread_call_void__W_ptr__int__int_ref___W_ptr__int__std_reference_wrapper_int__, __base)); if __type == ::std::any::TypeId::of::<()>() { return Some(Box::new(__p.to_any().clone())); }if __type == ::std::any::TypeId::of::<std___cpp2rust_thread_call_void__W_ptr__int__int_ref___W_ptr__int__std_reference_wrapper_int__>() { return Some(Box::new(__p.clone())); } None },__delete: |__this|  { let __p = (__this).derived_ptr::<std___cpp2rust_thread_call_void__W_ptr__int__int_ref___W_ptr__int__std_reference_wrapper_int__>(offset_of_field!(std___cpp2rust_thread_call_void__W_ptr__int__int_ref___W_ptr__int__std_reference_wrapper_int__, __base)); __p.delete(); },__destroy: |__this|  { let __p = (__this).derived_ptr::<std___cpp2rust_thread_call_void__W_ptr__int__int_ref___W_ptr__int__std_reference_wrapper_int__>(offset_of_field!(std___cpp2rust_thread_call_void__W_ptr__int__int_ref___W_ptr__int__std_reference_wrapper_int__, __base)); Destructible::destroy(ReferenceBinding::bind_lvalue(__p)) },run: |__this, |  { std___cpp2rust_thread_call_void__W_ptr__int__int_ref___W_ptr__int__std_reference_wrapper_int__::run(LvalueRef::bind((__this.as_pointer()).derived_ptr::<std___cpp2rust_thread_call_void__W_ptr__int__int_ref___W_ptr__int__std_reference_wrapper_int__>(offset_of_field!(std___cpp2rust_thread_call_void__W_ptr__int__int_ref___W_ptr__int__std_reference_wrapper_int__, __base))), ) },};
     pub fn run_virtual(
         this: LvalueRef<std___cpp2rust_thread_call_void__W_ptr__int__int_ref___W_ptr__int__std_reference_wrapper_int__>,
     ) {
@@ -4445,11 +4414,6 @@ impl std___cpp2rust_thread_call__lambda_at_std_thread_cpp_118_17__ {
                 >()
             {
                 return Some(Box::new(__p.clone()));
-            }
-            if __type == ::std::any::TypeId::of::<std___cpp2rust_thread_main>() {
-                return Some(Box::new(
-                    (__p).map_non_null(|__p| field_ptr!(__p, __base)).clone(),
-                ));
             }
             None
         },
@@ -4608,11 +4572,6 @@ impl std___cpp2rust_thread_call__lambda_at_std_thread_cpp_162_17__ {
                 >()
             {
                 return Some(Box::new(__p.clone()));
-            }
-            if __type == ::std::any::TypeId::of::<std___cpp2rust_thread_main>() {
-                return Some(Box::new(
-                    (__p).map_non_null(|__p| field_ptr!(__p, __base)).clone(),
-                ));
             }
             None
         },
@@ -5085,12 +5044,13 @@ impl std_condition_variable {
         return {
             temporary!(__tmp_50: Value<std_chrono_time_point_std_chrono_steady_clock__std_chrono_duration_long__std_ratio_1__1000000000___ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             {
+                let __object = this.clone();
                 temporary!(
                     __tmp_50 = Rc::new(RefCell::new({
                         __cpp2rust_deadline_72(LvalueRef::bind((time).clone()))
                     }))
                 );
-                std_condition_variable::wait_until_9_struct_std_chrono_steady_clock_class_std_chrono_duration_long__struct_std_ratio_1__1000000000___ ( LvalueRef::bind(this.clone()) , LvalueRef ::bind ( (lock ).clone() ) , LvalueRef ::bind ( __tmp_50.as_pointer() ) , )
+                std_condition_variable::wait_until_9_struct_std_chrono_steady_clock_class_std_chrono_duration_long__struct_std_ratio_1__1000000000___ ( LvalueRef::bind(__object) , LvalueRef ::bind ( (lock ).clone() ) , LvalueRef ::bind ( __tmp_50.as_pointer() ) , )
             }
         };
     }
@@ -5107,12 +5067,13 @@ impl std_condition_variable {
         return {
             temporary!(__tmp_51: Value<std_chrono_time_point_std_chrono_steady_clock__std_chrono_duration_long__std_ratio_1__1000000000___ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             {
+                let __object = this.clone();
                 temporary!(
                     __tmp_51 = Rc::new(RefCell::new({
                         __cpp2rust_deadline_72(LvalueRef::bind((time).clone()))
                     }))
                 );
-                std_condition_variable::wait_until_10_struct_std_chrono_steady_clock_class_std_chrono_duration_long__struct_std_ratio_1__1000000000____class__lambda_at_std_thread_cpp_144_28_ ( LvalueRef::bind(this.clone()) , LvalueRef ::bind ( (lock ).clone() ) , LvalueRef ::bind ( __tmp_51.as_pointer() ) , { (*predicate.borrow()) .move_from()  } , )
+                std_condition_variable::wait_until_10_struct_std_chrono_steady_clock_class_std_chrono_duration_long__struct_std_ratio_1__1000000000____class__lambda_at_std_thread_cpp_144_28_ ( LvalueRef::bind(__object) , LvalueRef ::bind ( (lock ).clone() ) , LvalueRef ::bind ( __tmp_51.as_pointer() ) , { (*predicate.borrow()) .move_from()  } , )
             }
         };
     }
@@ -5857,12 +5818,13 @@ impl std___cpp2rust_timed_mutex_std_mutex_ {
         return {
             temporary!(__tmp_58: Value<std_chrono_time_point_std_chrono_steady_clock__std_chrono_duration_long__std_ratio_1__1000000000___ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             {
+                let __object = this.clone();
                 temporary!(
                     __tmp_58 = Rc::new(RefCell::new({
                         __cpp2rust_deadline_72(LvalueRef::bind((time).clone()))
                     }))
                 );
-                std___cpp2rust_timed_mutex_std_mutex_::try_lock_until_2_struct_std_chrono_steady_clock_class_std_chrono_duration_long__struct_std_ratio_1__1000000000___ ( LvalueRef::bind(this.clone()) , LvalueRef ::bind ( __tmp_58.as_pointer() ) , )
+                std___cpp2rust_timed_mutex_std_mutex_::try_lock_until_2_struct_std_chrono_steady_clock_class_std_chrono_duration_long__struct_std_ratio_1__1000000000___ ( LvalueRef::bind(__object) , LvalueRef ::bind ( __tmp_58.as_pointer() ) , )
             }
         };
     }
@@ -6770,6 +6732,7 @@ fn main_0() -> i32 {
                     temporary!(__tmp_70: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                     temporary!(__tmp_69: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                     {
+                        let __object = q.as_pointer();
                         temporary!(
                             __tmp_69 = Rc::new(RefCell::new({
                                 let mut __s =
@@ -6790,7 +6753,7 @@ fn main_0() -> i32 {
                                 __s
                             }))
                         );
-                        Queue_std_basic_string_char__std_char_traits_char___std_allocator_char___::push ( LvalueRef::bind(q .as_pointer() ) , ParameterObject::bind(__tmp_69.as_pointer()) , )
+                        Queue_std_basic_string_char__std_char_traits_char___std_allocator_char___::push ( LvalueRef::bind(__object) , ParameterObject::bind(__tmp_69.as_pointer()) , )
                     }
                 };
             }
@@ -7117,6 +7080,7 @@ let i : Value<i32 > = Rc::new(RefCell::new( *i.borrow()  )) ;
                 {
                     let mut __tmp_93 = {
                         ({
+                            let __object = cv.as_pointer();
                             temporary!(
                                 __tmp_94,
                                 std_chrono_duration_long__std_ratio_1__1000__::constructor_3_2(
@@ -7127,7 +7091,7 @@ let i : Value<i32 > = Rc::new(RefCell::new( *i.borrow()  )) ;
                                 )
                             );
                             std_condition_variable::wait_for_11_long_struct_std_ratio_1__1000_(
-                                LvalueRef::bind(cv.as_pointer()),
+                                LvalueRef::bind(__object),
                                 LvalueRef::bind(vl.as_pointer()),
                                 LvalueRef::bind(__tmp_94.as_pointer()),
                             )
@@ -7138,6 +7102,7 @@ let i : Value<i32 > = Rc::new(RefCell::new( *i.borrow()  )) ;
                 },
                 {
                     {
+                        let __object = cv.as_pointer();
                         temporary!(
                             __tmp_97,
                             std_chrono_duration_long__std_ratio_1__1000__::constructor_3_2(
@@ -7145,7 +7110,7 @@ let i : Value<i32 > = Rc::new(RefCell::new( *i.borrow()  )) ;
                                 LvalueRef::bind(temporary!(__tmp_98 = Rc::new(RefCell::new(5))))
                             )
                         );
-                        std_condition_variable::wait_for_12_long_struct_std_ratio_1__1000__class__lambda_at_std_thread_cpp_144_28_ ( LvalueRef::bind(cv .as_pointer() ) , LvalueRef ::bind ( vl .as_pointer() ) , LvalueRef ::bind ( __tmp_97.as_pointer() ) , FnPtr::<fn() -> bool >::new ( | | -> bool { { return false ;
+                        std_condition_variable::wait_for_12_long_struct_std_ratio_1__1000__class__lambda_at_std_thread_cpp_144_28_ ( LvalueRef::bind(__object) , LvalueRef ::bind ( vl .as_pointer() ) , LvalueRef ::bind ( __tmp_97.as_pointer() ) , FnPtr::<fn() -> bool >::new ( | | -> bool { { return false ;
 } } ) , )
                     }
                 },
@@ -7208,6 +7173,7 @@ let i : Value<i32 > = Rc::new(RefCell::new( *i.borrow()  )) ;
             {
                 let mut __tmp_104 = {
                     {
+                        let __object = field_ptr!(tm.as_pointer(), __base);
                         temporary!(
                             __tmp_105,
                             std_chrono_duration_long__std_ratio_1__1000__::constructor_3_2(
@@ -7215,7 +7181,7 @@ let i : Value<i32 > = Rc::new(RefCell::new( *i.borrow()  )) ;
                                 LvalueRef::bind(temporary!(__tmp_106 = Rc::new(RefCell::new(1))))
                             )
                         );
-                        std___cpp2rust_timed_mutex_std_mutex_::try_lock_for_1_long_struct_std_ratio_1__1000_ ( LvalueRef::bind(field_ptr!(tm .as_pointer() , __base) ) , LvalueRef ::bind ( __tmp_105.as_pointer() ) , )
+                        std___cpp2rust_timed_mutex_std_mutex_::try_lock_for_1_long_struct_std_ratio_1__1000_ ( LvalueRef::bind(__object) , LvalueRef ::bind ( __tmp_105.as_pointer() ) , )
                     }
                 };
                 libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(__tmp_104));

@@ -65,7 +65,7 @@ unsafe fn main_0() -> i32 {
         call_4(None as Option<unsafe fn(i32) -> i32>, 3),
         call_4(Some(present_2 as unsafe fn(i32) -> i32), 3),
     );
-    f = if !(None as Option<unsafe fn(i32) -> i32>).is_none() {
+    f = if false {
         None as Option<unsafe fn(i32) -> i32>
     } else {
         Some(present_2 as unsafe fn(i32) -> i32)

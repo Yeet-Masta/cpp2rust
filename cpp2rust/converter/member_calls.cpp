@@ -4,18 +4,16 @@
 #include "converter/member_calls.h"
 
 #include <clang/AST/ExprCXX.h>
-#include <clang/AST/RecursiveASTVisitor.h>
 
 #include "converter/converter_lib.h"
+#include "converter/program_visitor.h"
 
 namespace cpp2rust {
 namespace {
-class MemberCallRewriter
-    : public clang::RecursiveASTVisitor<MemberCallRewriter> {
+class MemberCallRewriter : public ProgramVisitor<MemberCallRewriter> {
 public:
   explicit MemberCallRewriter(clang::ASTContext &ctx) : ctx_(ctx) {}
 
-  bool shouldVisitTemplateInstantiations() const { return true; }
   bool shouldVisitImplicitCode() const { return true; }
 
   bool TraverseDecl(clang::Decl *decl) {

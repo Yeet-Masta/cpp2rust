@@ -91,7 +91,7 @@ unsafe fn main_0() -> i32 {
                 }
             };
             {
-                (*libcc2rs::cout_unsafe()).put(if !true { 1 } else { 0 });
+                (*libcc2rs::cout_unsafe()).put(if false { 1 } else { 0 });
             }
         };
         {

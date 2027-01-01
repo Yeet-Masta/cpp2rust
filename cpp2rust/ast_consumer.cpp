@@ -8,16 +8,21 @@
 #include <llvm/Support/raw_ostream.h>
 
 #include "converter/allocation.h"
+#include "converter/array_lengths.h"
 #include "converter/complex_numbers.h"
 #include "converter/compound_literals.h"
 #include "converter/computed_gotos.h"
 #include "converter/converter.h"
 #include "converter/converter_lib.h"
 #include "converter/coroutines.h"
+#include "converter/destructors.h"
+#include "converter/evaluated_operands.h"
+#include "converter/exception_specifications.h"
 #include "converter/exceptions.h"
 #include "converter/foreign_records.h"
 #include "converter/jumps.h"
 #include "converter/member_calls.h"
+#include "converter/returned_variables.h"
 #include "converter/rules/registry.h"
 #include "converter/stream_library.h"
 #include "converter/symbols.h"
@@ -55,16 +60,21 @@ void ASTConsumer::HandleTranslationUnit(clang::ASTContext &ctx) {
   RewriteMemberPointerCalls(ctx);
   ConvertUnprototypedArguments(ctx);
   NameCompoundLiterals(ctx);
+  CheckExceptionSpecifications(CI_.getSema());
   PrepareExceptions(ctx);
   PrepareCoroutines(ctx);
   NameComplexParts(ctx);
+  SeparateUnusedOperands(ctx);
   FlattenVariableArrays(CI_.getSema());
   ReplaceComputedGotos(ctx);
   CollectJumps(ctx);
+  BindReturnedVariables(ctx);
   CollectThreads(ctx);
   ResetBaseFields();
   CollectAllocationFunctions(ctx);
+  CheckArrayLengths(CI_.getSema());
   CollectHierarchies(ctx);
+  WriteDestructorsOfBases(CI_.getSema());
   RuleRegistry::Load(CI_.getSema(), model_);
   CollectForeignRecords(ctx, model_);
   ResolveSymbols(CI_.getSema());

@@ -74,9 +74,6 @@ impl Base {
             if __type == ::std::any::TypeId::of::<()>() {
                 return __p.cast();
             }
-            if __type == ::std::any::TypeId::of::<Base>() {
-                return __p.cast();
-            }
             ::core::ptr::null_mut()
         },
         __delete: |__this| unsafe {
@@ -189,9 +186,6 @@ impl Other {
             if __type == ::std::any::TypeId::of::<()>() {
                 return __p.cast();
             }
-            if __type == ::std::any::TypeId::of::<Other>() {
-                return __p.cast();
-            }
             ::core::ptr::null_mut()
         },
         __delete: |__this| unsafe {
@@ -262,9 +256,6 @@ impl Derived {
             if __type == ::std::any::TypeId::of::<Derived>() {
                 return __p.cast();
             }
-            if __type == ::std::any::TypeId::of::<Other>() {
-                return (base_ptr!(__p, __base) as *mut Other).cast();
-            }
             if __type == ::std::any::TypeId::of::<Base>() {
                 return (base_ptr!(__p, __base_1) as *mut Base).cast();
             }
@@ -292,9 +283,6 @@ impl Derived {
             }
             if __type == ::std::any::TypeId::of::<Other>() {
                 return (base_ptr!(__p, __base) as *mut Other).cast();
-            }
-            if __type == ::std::any::TypeId::of::<Base>() {
-                return (base_ptr!(__p, __base_1) as *mut Base).cast();
             }
             ::core::ptr::null_mut()
         },
@@ -428,8 +416,9 @@ unsafe fn main_0() -> i32 {
     object!(a, N, |a| {
         temporary!(__tmp_0: N = ZeroInitialization::zero_init());
         {
+            let __callee = m;
             temporary!(__tmp_0, N::constructor_1(&raw mut __tmp_0, 3));
-            m.call(LvalueRef::bind(&b), a, 2, LvalueRef::bind(&mut __tmp_0))
+            __callee.call(LvalueRef::bind(&b), a, 2, LvalueRef::bind(&mut __tmp_0))
         }
     });
     object!(c, N, |c| m.call(
@@ -447,11 +436,12 @@ unsafe fn main_0() -> i32 {
     object!(e, N, |e| {
         temporary!(__tmp_1: N = ZeroInitialization::zero_init());
         {
+            let __callee = v;
             temporary!(
                 __tmp_1,
                 N::constructor_2(&raw mut __tmp_1, LvalueRef::bind(&a))
             );
-            v.call(
+            __callee.call(
                 LvalueRef::bind(&mut b),
                 e,
                 ParameterObject::bind(&mut __tmp_1),
@@ -461,11 +451,12 @@ unsafe fn main_0() -> i32 {
     object!(f, N, |f| {
         temporary!(__tmp_2: N = ZeroInitialization::zero_init());
         {
+            let __callee = v;
             temporary!(
                 __tmp_2,
                 N::constructor_2(&raw mut __tmp_2, LvalueRef::bind(&a))
             );
-            v.call(
+            __callee.call(
                 LvalueRef::bind(&mut d.__base_1),
                 f,
                 ParameterObject::bind(&mut __tmp_2),
@@ -481,8 +472,9 @@ unsafe fn main_0() -> i32 {
     object!(g, N, |g| {
         temporary!(__tmp_3: N = ZeroInitialization::zero_init());
         {
+            let __callee = dm;
             temporary!(__tmp_3, N::constructor_1(&raw mut __tmp_3, 0));
-            dm.call(LvalueRef::bind(&d), g, 1, LvalueRef::bind(&mut __tmp_3))
+            __callee.call(LvalueRef::bind(&d), g, 1, LvalueRef::bind(&mut __tmp_3))
         }
     });
     libc::printf(c"%d\n".as_ptr() as *const libc::c_char, g.v);
@@ -546,13 +538,15 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_10: N = ZeroInitialization::zero_init());
         temporary!(__tmp_9: N = ZeroInitialization::zero_init());
         {
+            let __callee = s.m;
             temporary!(
                 __tmp_9,
                 N::constructor_1(
                     &raw mut __tmp_9,
                     (*temporary!(__tmp_10, {
+                        let __callee = s.v;
                         temporary!(__tmp_11, N::constructor_1(&raw mut __tmp_11, 1));
-                        s.v.call(
+                        __callee.call(
                             LvalueRef::bind(&mut d.__base_1),
                             &raw mut __tmp_10,
                             ParameterObject::bind(&mut __tmp_11),
@@ -561,7 +555,7 @@ unsafe fn main_0() -> i32 {
                     .v
                 )
             );
-            s.m.call(LvalueRef::bind(&b), h, 3, LvalueRef::bind(&mut __tmp_9))
+            __callee.call(LvalueRef::bind(&b), h, 3, LvalueRef::bind(&mut __tmp_9))
         }
     });
     libc::printf(c"%d\n".as_ptr() as *const libc::c_char, h.v);

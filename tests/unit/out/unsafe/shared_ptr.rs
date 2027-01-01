@@ -31,9 +31,6 @@ impl std_exception {
             if __type == ::std::any::TypeId::of::<()>() {
                 return __p.cast();
             }
-            if __type == ::std::any::TypeId::of::<std_exception>() {
-                return __p.cast();
-            }
             ::core::ptr::null_mut()
         },
         __delete: |__this| unsafe {
@@ -1162,9 +1159,6 @@ impl std_bad_weak_ptr {
             if __type == ::std::any::TypeId::of::<std_bad_weak_ptr>() {
                 return __p.cast();
             }
-            if __type == ::std::any::TypeId::of::<std_exception>() {
-                return (base_ptr!(__p, __base) as *mut std_exception).cast();
-            }
             ::core::ptr::null_mut()
         },
         __delete: |__this| unsafe {
@@ -1251,9 +1245,6 @@ impl std___control_block {
         __cast: |__this, __type| unsafe {
             let __p = __this;
             if __type == ::std::any::TypeId::of::<()>() {
-                return __p.cast();
-            }
-            if __type == ::std::any::TypeId::of::<std___control_block>() {
                 return __p.cast();
             }
             ::core::ptr::null_mut()
@@ -1388,9 +1379,6 @@ impl std___pointer_block_A_ {
             if __type == ::std::any::TypeId::of::<std___pointer_block_A_>() {
                 return __p.cast();
             }
-            if __type == ::std::any::TypeId::of::<std___control_block>() {
-                return (base_ptr!(__p, __base) as *mut std___control_block).cast();
-            }
             ::core::ptr::null_mut()
         },
         __delete: |__this| unsafe {
@@ -1499,9 +1487,6 @@ impl std___pointer_block_Node_ {
             if __type == ::std::any::TypeId::of::<std___pointer_block_Node_>() {
                 return __p.cast();
             }
-            if __type == ::std::any::TypeId::of::<std___control_block>() {
-                return (base_ptr!(__p, __base) as *mut std___control_block).cast();
-            }
             ::core::ptr::null_mut()
         },
         __delete: |__this| unsafe {
@@ -1609,9 +1594,6 @@ impl std___pointer_block_Der_ {
             }
             if __type == ::std::any::TypeId::of::<std___pointer_block_Der_>() {
                 return __p.cast();
-            }
-            if __type == ::std::any::TypeId::of::<std___control_block>() {
-                return (base_ptr!(__p, __base) as *mut std___control_block).cast();
             }
             ::core::ptr::null_mut()
         },
@@ -1729,9 +1711,6 @@ impl std___deleter_block_A_ptr__std_default_delete_A__ {
                 == ::std::any::TypeId::of::<std___deleter_block_A_ptr__std_default_delete_A__>()
             {
                 return __p.cast();
-            }
-            if __type == ::std::any::TypeId::of::<std___control_block>() {
-                return (base_ptr!(__p, __base) as *mut std___control_block).cast();
             }
             ::core::ptr::null_mut()
         },
@@ -2049,9 +2028,6 @@ impl Base {
             if __type == ::std::any::TypeId::of::<()>() {
                 return __p.cast();
             }
-            if __type == ::std::any::TypeId::of::<Base>() {
-                return __p.cast();
-            }
             ::core::ptr::null_mut()
         },
         __delete: |__this| unsafe {
@@ -2129,9 +2105,6 @@ impl Der {
             if __type == ::std::any::TypeId::of::<Der>() {
                 return __p.cast();
             }
-            if __type == ::std::any::TypeId::of::<Base>() {
-                return (base_ptr!(__p, __base) as *mut Base).cast();
-            }
             ::core::ptr::null_mut()
         },
         __delete: |__this| unsafe {
@@ -2206,11 +2179,15 @@ pub unsafe fn by_10(p: ParameterObject<std_shared_ptr_A_>) {
     );
 }
 pub unsafe fn mk_11(__return: *mut std_shared_ptr_A_, mut i: i32) {
-    object!(p, std_shared_ptr_A_, |p| make_shared_3(
-        p,
-        LvalueRef::bind(&mut i),
-    ));
-    std_shared_ptr_A_::constructor_11(__return, RvalueRef::bind(&mut p));
+    let p: *mut std_shared_ptr_A_ = __return as *mut std_shared_ptr_A_;
+    make_shared_3(__return, LvalueRef::bind(&mut i));
+    let _returned_p = ::libcc2rs::ReturnGuard::new({
+        let __object = __return;
+        move || {
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__object.add(0)));
+        }
+    });
+    _returned_p.release();
     return;
 }
 pub fn main() {

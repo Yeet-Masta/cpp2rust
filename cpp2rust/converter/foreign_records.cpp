@@ -5,7 +5,6 @@
 
 #include <clang/AST/DeclCXX.h>
 #include <clang/AST/DeclTemplate.h>
-#include <clang/AST/RecursiveASTVisitor.h>
 #include <clang/Basic/SourceManager.h>
 #include <llvm/ADT/DenseSet.h>
 #include <llvm/ADT/SetVector.h>
@@ -13,18 +12,17 @@
 
 #include "converter/library_uses.h"
 #include "converter/mapper.h"
+#include "converter/program_visitor.h"
 
 namespace cpp2rust {
 namespace {
 std::vector<clang::RecordDecl *> foreign_records;
 llvm::DenseSet<const clang::Decl *> foreign_decls;
 
-class RecordCollector : public clang::RecursiveASTVisitor<RecordCollector> {
+class RecordCollector : public ProgramVisitor<RecordCollector> {
 public:
   RecordCollector(clang::ASTContext &ctx, Model model)
       : ctx_(ctx), model_(model), library_uses_(ctx) {}
-
-  bool shouldVisitTemplateInstantiations() const { return true; }
 
   bool TraverseDecl(clang::Decl *decl) {
     if (decl && !clang::isa<clang::TranslationUnitDecl>(decl) &&

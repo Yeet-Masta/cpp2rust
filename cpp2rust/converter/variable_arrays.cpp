@@ -4,7 +4,6 @@
 #include "converter/variable_arrays.h"
 
 #include <clang/AST/ExprCXX.h>
-#include <clang/AST/RecursiveASTVisitor.h>
 #include <clang/AST/StmtCXX.h>
 #include <clang/Sema/Sema.h>
 #include <llvm/ADT/DenseMap.h>
@@ -13,6 +12,8 @@
 
 #include <format>
 #include <vector>
+
+#include "converter/program_visitor.h"
 
 namespace cpp2rust {
 namespace {
@@ -113,14 +114,12 @@ private:
 
 // Finds whether a function has types that change, and its variables that may
 // change after their initialization.
-class UseVisitor : public clang::RecursiveASTVisitor<UseVisitor> {
+class UseVisitor : public ProgramVisitor<UseVisitor> {
 public:
   UseVisitor(TypeFlattener &types,
              llvm::DenseSet<const clang::ValueDecl *> &modified,
              llvm::DenseSet<const clang::ValueDecl *> &captured)
       : types_(types), modified_(modified), captured_(captured) {}
-
-  bool shouldVisitTemplateInstantiations() const { return true; }
 
   // The expression in the location is that before its conversions.
   bool TraverseVariableArrayTypeLoc(clang::VariableArrayTypeLoc loc,
@@ -766,12 +765,10 @@ private:
   unsigned count_ = 0;
 };
 
-class ArrayVisitor : public clang::RecursiveASTVisitor<ArrayVisitor> {
+class ArrayVisitor : public ProgramVisitor<ArrayVisitor> {
 public:
   explicit ArrayVisitor(clang::Sema &sema)
       : sema_(sema), ctx_(sema.Context), types_(ctx_) {}
-
-  bool shouldVisitTemplateInstantiations() const { return true; }
 
   // It is rewritten with the function that has it.
   bool TraverseLambdaExpr(clang::LambdaExpr *) { return true; }

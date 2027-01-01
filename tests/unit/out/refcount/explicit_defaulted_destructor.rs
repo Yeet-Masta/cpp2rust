@@ -78,8 +78,7 @@ impl Default for W {
         }
     }
 }
-#[derive(TypeTraits, CppRecord, Destructible)]
-#[virtual_delete]
+#[derive(TypeTraits, CppRecord)]
 #[byte_size(16)]
 pub struct P {
     #[offset(0)]
@@ -103,9 +102,6 @@ impl P {
             let __p = __this;
             if __type == ::std::any::TypeId::of::<()>() {
                 return Some(Box::new(__p.to_any().clone()));
-            }
-            if __type == ::std::any::TypeId::of::<P>() {
-                return Some(Box::new(__p.clone()));
             }
             None
         },
@@ -150,8 +146,17 @@ impl P {
         field!(this, a).write(<N>::default());
     }
 }
-#[derive(TypeTraits, CppRecord, Destructible)]
-#[virtual_delete]
+impl Destructible for P {
+    fn destroy(this: LvalueRef<Self>) {
+        let this = this.as_pointer();
+        field!(this, __vptr).write(VPtr::new(&P::__VTABLE_0));
+        Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, a)));
+    }
+    fn delete_object(this: Ptr<Self>) {
+        Self::delete_virtual(this)
+    }
+}
+#[derive(TypeTraits, CppRecord)]
 #[byte_size(24)]
 pub struct Q {
     #[offset(0)]
@@ -171,11 +176,6 @@ impl Q {
             }
             if __type == ::std::any::TypeId::of::<Q>() {
                 return Some(Box::new(__p.clone()));
-            }
-            if __type == ::std::any::TypeId::of::<P>() {
-                return Some(Box::new(
-                    (__p).map_non_null(|__p| field_ptr!(__p, __base)).clone(),
-                ));
             }
             None
         },
@@ -226,6 +226,17 @@ impl Q {
         field!(this, b).write(<N>::default());
     }
 }
+impl Destructible for Q {
+    fn destroy(this: LvalueRef<Self>) {
+        let this = this.as_pointer();
+        field!(field!(this, __base), __vptr).write(VPtr::new(&Q::__VTABLE_0));
+        Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, b)));
+        Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, __base)));
+    }
+    fn delete_object(this: Ptr<Self>) {
+        Self::delete_virtual(this)
+    }
+}
 #[derive(TypeTraits, CppRecord, Destructible)]
 #[virtual_delete]
 #[byte_size(32)]
@@ -253,13 +264,6 @@ impl R {
             if __type == ::std::any::TypeId::of::<Q>() {
                 return Some(Box::new(
                     (__p).map_non_null(|__p| field_ptr!(__p, __base)).clone(),
-                ));
-            }
-            if __type == ::std::any::TypeId::of::<P>() {
-                return Some(Box::new(
-                    (__p)
-                        .map_non_null(|__p| field_ptr!(field_ptr!(__p, __base), __base))
-                        .clone(),
                 ));
             }
             None
@@ -424,7 +428,9 @@ fn main_0() -> i32 {
     };
     field!(field!(field!(field!(r, __base), __base), a), p).write(__rhs);
     printf!(b"%d\n", { P::f_virtual(LvalueRef::bind((p).clone()),) });
-    P::destroy_virtual(LvalueRef::bind((p).clone()));
+    {
+        P::destroy_virtual(LvalueRef::bind((p).clone()))
+    };
     printf!(b"%d\n", *c.borrow());
     libcc2rs::c_free((m).clone());
     object!(q, Q::constructor_1());

@@ -581,12 +581,6 @@ impl Vir {
             if __type == ::std::any::TypeId::of::<()>() {
                 return __p.cast();
             }
-            if __type == ::std::any::TypeId::of::<Vir>() {
-                return __p.cast();
-            }
-            if __type == ::std::any::TypeId::of::<E1>() {
-                return (base_ptr!(__p, __base) as *mut E1).cast();
-            }
             ::core::ptr::null_mut()
         },
         __delete: |__this| unsafe {
@@ -670,12 +664,6 @@ impl Vir2 {
             }
             if __type == ::std::any::TypeId::of::<E2>() {
                 return (base_ptr!(__p, __base) as *mut E2).cast();
-            }
-            if __type == ::std::any::TypeId::of::<Vir>() {
-                return (base_ptr!(__p, __base_1) as *mut Vir).cast();
-            }
-            if __type == ::std::any::TypeId::of::<E1>() {
-                return (base_ptr!(__p, __base_1.__base) as *mut E1).cast();
             }
             ::core::ptr::null_mut()
         },

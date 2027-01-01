@@ -2188,6 +2188,7 @@ fn main_0() -> i32 {
         temporary!(__tmp_20: Value<std___cpp2rust_deque_iterator_int__false_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_19: Value<std___cpp2rust_deque_iterator_int__false_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
+            let __object = d.as_pointer();
             temporary!(
                 __tmp_17 = Rc::new(RefCell::new(CxxInitializerList::new(
                     temporary!(__tmp_18 = Rc::new(RefCell::new(Box::<[_]>::from([7, 8, 9,]))))
@@ -2196,7 +2197,7 @@ fn main_0() -> i32 {
                 )))
             );
             std_deque_int__std_allocator_int__::insert_58(
-                LvalueRef::bind(d.as_pointer()),
+                LvalueRef::bind(__object),
                 {
                     let __v: Value<std___cpp2rust_deque_iterator_int__true_> =
                         Rc::new(RefCell::new(ZeroInitialization::zero_init()));

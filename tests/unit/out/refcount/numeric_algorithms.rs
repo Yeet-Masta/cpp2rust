@@ -1919,13 +1919,14 @@ pub fn transform_reduce_7(
             {
                 temporary!(__tmp_108: Value<bool > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                 let __rhs = {
+                    let __object = op1.as_pointer();
                     temporary!(
                         __tmp_108 = Rc::new(RefCell::new({
                             std_equal_to_void_ :: operator_call_1_class_std_basic_string_char__ref_class_std_basic_string_char__ref ( LvalueRef::bind(op2 .as_pointer() ) , LvalueRef ::bind ( (Indirection::indirection(((first1 ).clone()).bind_lvalue_const())).as_pointer() ) , LvalueRef ::bind ( (Indirection::indirection(((first2 ).clone()).bind_lvalue_const())).as_pointer() ) , )
                         }))
                     );
                     std_plus_void_::operator_call_1_int__Bool(
-                        LvalueRef::bind(op1.as_pointer()),
+                        LvalueRef::bind(__object),
                         RvalueRef::bind(init.as_pointer()),
                         RvalueRef::bind(__tmp_108.as_pointer()),
                     )
@@ -1960,6 +1961,7 @@ pub fn transform_reduce_23(
             {
                 temporary!(__tmp_109: Value<bool > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                 let __rhs = {
+                    let __object = op1.as_pointer();
                     temporary!(
                         __tmp_109 = Rc::new(RefCell::new({
                             std_equal_to_void_::operator_call_1_int_ref_int_ref(
@@ -1980,7 +1982,7 @@ pub fn transform_reduce_23(
                         }))
                     );
                     std_plus_void_::operator_call_1_int__Bool(
-                        LvalueRef::bind(op1.as_pointer()),
+                        LvalueRef::bind(__object),
                         RvalueRef::bind(init.as_pointer()),
                         RvalueRef::bind(__tmp_109.as_pointer()),
                     )
@@ -2015,7 +2017,7 @@ pub fn transform_reduce_8(
                 temporary!(__tmp_111: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                 temporary!(__tmp_110: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                 {
-                    init .write( (temporary!(__tmp_110,   { temporary!(__tmp_111,   { (*op2.borrow()) .call ( __tmp_111.as_pointer() , LvalueRef ::bind ( (Indirection::indirection(((first ).clone()).bind_lvalue_const())).as_pointer() ) , ) }   ); std_plus_void_ :: operator_call_1_class_std_basic_string_char__class_std_basic_string_char_ ( LvalueRef::bind(op1 .as_pointer() ) , __tmp_110.as_pointer() , RvalueRef ::bind ( (init ).clone() ) , RvalueRef ::bind ( __tmp_111.as_pointer() ) , ) }   ) ).with_mut(|__v: &mut Vec<i8>| __v.take_chars()) ) ;
+                    init .write( (temporary!(__tmp_110,   { let __object = op1 .as_pointer() ; temporary!(__tmp_111,   { (*op2.borrow()) .call ( __tmp_111.as_pointer() , LvalueRef ::bind ( (Indirection::indirection(((first ).clone()).bind_lvalue_const())).as_pointer() ) , ) }   ); std_plus_void_ :: operator_call_1_class_std_basic_string_char__class_std_basic_string_char_ ( LvalueRef::bind(__object) , __tmp_110.as_pointer() , RvalueRef ::bind ( (init ).clone() ) , RvalueRef ::bind ( __tmp_111.as_pointer() ) , ) }   ) ).with_mut(|__v: &mut Vec<i8>| __v.take_chars()) ) ;
                 }
             };
         }
@@ -2044,6 +2046,7 @@ pub fn transform_reduce_24(
             {
                 temporary!(__tmp_112: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                 let __rhs = {
+                    let __object = op1.as_pointer();
                     temporary!(
                         __tmp_112 = Rc::new(RefCell::new({
                             (*op2.borrow()).call(LvalueRef::bind(
@@ -2053,7 +2056,7 @@ pub fn transform_reduce_24(
                         }))
                     );
                     std_plus_void_::operator_call_1_int_int(
-                        LvalueRef::bind(op1.as_pointer()),
+                        LvalueRef::bind(__object),
                         RvalueRef::bind(init.as_pointer()),
                         RvalueRef::bind(__tmp_112.as_pointer()),
                     )
@@ -2091,7 +2094,7 @@ pub fn transform_exclusive_scan_16(
                 temporary!(__tmp_114: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                 temporary!(__tmp_113: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                 {
-                    init .write( (temporary!(__tmp_113,   { temporary!(__tmp_114,   { (*op2.borrow()) .call ( __tmp_114.as_pointer() , LvalueRef ::bind ( (Indirection::indirection(((first ).clone()).bind_lvalue_const())).as_pointer() ) , ) }   ); std_plus_void_ :: operator_call_1_class_std_basic_string_char__class_std_basic_string_char_ ( LvalueRef::bind(op1 .as_pointer() ) , __tmp_113.as_pointer() , RvalueRef ::bind ( (init ).clone() ) , RvalueRef ::bind ( __tmp_114.as_pointer() ) , ) }   ) ).with_mut(|__v: &mut Vec<i8>| __v.take_chars()) ) ;
+                    init .write( (temporary!(__tmp_113,   { let __object = op1 .as_pointer() ; temporary!(__tmp_114,   { (*op2.borrow()) .call ( __tmp_114.as_pointer() , LvalueRef ::bind ( (Indirection::indirection(((first ).clone()).bind_lvalue_const())).as_pointer() ) , ) }   ); std_plus_void_ :: operator_call_1_class_std_basic_string_char__class_std_basic_string_char_ ( LvalueRef::bind(__object) , __tmp_113.as_pointer() , RvalueRef ::bind ( (init ).clone() ) , RvalueRef ::bind ( __tmp_114.as_pointer() ) , ) }   ) ).with_mut(|__v: &mut Vec<i8>| __v.take_chars()) ) ;
                 }
             };
             match ((Indirection::indirection(((out).clone()).bind_lvalue_const())).as_pointer(),) {
@@ -2130,6 +2133,7 @@ pub fn transform_exclusive_scan_32(
             {
                 temporary!(__tmp_116: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                 let __rhs = {
+                    let __object = op1.as_pointer();
                     temporary!(
                         __tmp_116 = Rc::new(RefCell::new({
                             (*op2.borrow()).call(LvalueRef::bind(
@@ -2139,7 +2143,7 @@ pub fn transform_exclusive_scan_32(
                         }))
                     );
                     std_plus_void_::operator_call_1_int_int(
-                        LvalueRef::bind(op1.as_pointer()),
+                        LvalueRef::bind(__object),
                         RvalueRef::bind(init.as_pointer()),
                         RvalueRef::bind(__tmp_116.as_pointer()),
                     )
@@ -2180,7 +2184,7 @@ pub fn transform_inclusive_scan_15(
                 temporary!(__tmp_118: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                 temporary!(__tmp_117: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                 {
-                    init .write( (temporary!(__tmp_117,   { temporary!(__tmp_118,   { (*op2.borrow()) .call ( __tmp_118.as_pointer() , LvalueRef ::bind ( (Indirection::indirection(((first ).clone()).bind_lvalue_const())).as_pointer() ) , ) }   ); std_plus_void_ :: operator_call_1_class_std_basic_string_char__class_std_basic_string_char_ ( LvalueRef::bind(op1 .as_pointer() ) , __tmp_117.as_pointer() , RvalueRef ::bind ( (init ).clone() ) , RvalueRef ::bind ( __tmp_118.as_pointer() ) , ) }   ) ).with_mut(|__v: &mut Vec<i8>| __v.take_chars()) ) ;
+                    init .write( (temporary!(__tmp_117,   { let __object = op1 .as_pointer() ; temporary!(__tmp_118,   { (*op2.borrow()) .call ( __tmp_118.as_pointer() , LvalueRef ::bind ( (Indirection::indirection(((first ).clone()).bind_lvalue_const())).as_pointer() ) , ) }   ); std_plus_void_ :: operator_call_1_class_std_basic_string_char__class_std_basic_string_char_ ( LvalueRef::bind(__object) , __tmp_117.as_pointer() , RvalueRef ::bind ( (init ).clone() ) , RvalueRef ::bind ( __tmp_118.as_pointer() ) , ) }   ) ).with_mut(|__v: &mut Vec<i8>| __v.take_chars()) ) ;
                 }
             };
             match ((Indirection::indirection(((out).clone()).bind_lvalue_const())).as_pointer(),) {
@@ -2218,6 +2222,7 @@ pub fn transform_inclusive_scan_31(
             {
                 temporary!(__tmp_120: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                 let __rhs = {
+                    let __object = op1.as_pointer();
                     temporary!(
                         __tmp_120 = Rc::new(RefCell::new({
                             (*op2.borrow()).call(LvalueRef::bind(
@@ -2227,7 +2232,7 @@ pub fn transform_inclusive_scan_31(
                         }))
                     );
                     std_plus_void_::operator_call_1_int_int(
-                        LvalueRef::bind(op1.as_pointer()),
+                        LvalueRef::bind(__object),
                         RvalueRef::bind(init.as_pointer()),
                         RvalueRef::bind(__tmp_120.as_pointer()),
                     )
@@ -2288,7 +2293,7 @@ pub fn transform_inclusive_scan_14(
                 temporary!(__tmp_123: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                 temporary!(__tmp_122: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                 {
-                    (*sum.borrow_mut()) = (temporary!(__tmp_122,   { temporary!(__tmp_123,   { (*op2.borrow()) .call ( __tmp_123.as_pointer() , LvalueRef ::bind ( (Indirection::indirection(((first ).clone()).bind_lvalue_const())).as_pointer() ) , ) }   ); std_plus_void_ :: operator_call_1_class_std_basic_string_char__class_std_basic_string_char_ ( LvalueRef::bind(op1 .as_pointer() ) , __tmp_122.as_pointer() , RvalueRef ::bind ( sum .as_pointer() ) , RvalueRef ::bind ( __tmp_123.as_pointer() ) , ) }   ) ).with_mut(|__v: &mut Vec<i8>| __v.take_chars()) ;
+                    (*sum.borrow_mut()) = (temporary!(__tmp_122,   { let __object = op1 .as_pointer() ; temporary!(__tmp_123,   { (*op2.borrow()) .call ( __tmp_123.as_pointer() , LvalueRef ::bind ( (Indirection::indirection(((first ).clone()).bind_lvalue_const())).as_pointer() ) , ) }   ); std_plus_void_ :: operator_call_1_class_std_basic_string_char__class_std_basic_string_char_ ( LvalueRef::bind(__object) , __tmp_122.as_pointer() , RvalueRef ::bind ( sum .as_pointer() ) , RvalueRef ::bind ( __tmp_123.as_pointer() ) , ) }   ) ).with_mut(|__v: &mut Vec<i8>| __v.take_chars()) ;
                 }
             };
             match ((Indirection::indirection(((out).clone()).bind_lvalue_const())).as_pointer(),) {
@@ -2341,6 +2346,7 @@ pub fn transform_inclusive_scan_30(
             {
                 temporary!(__tmp_125: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                 let __rhs = {
+                    let __object = op1.as_pointer();
                     temporary!(
                         __tmp_125 = Rc::new(RefCell::new({
                             (*op2.borrow()).call(LvalueRef::bind(
@@ -2350,7 +2356,7 @@ pub fn transform_inclusive_scan_30(
                         }))
                     );
                     std_plus_void_::operator_call_1_int_int(
-                        LvalueRef::bind(op1.as_pointer()),
+                        LvalueRef::bind(__object),
                         RvalueRef::bind(sum.as_pointer()),
                         RvalueRef::bind(__tmp_125.as_pointer()),
                     )

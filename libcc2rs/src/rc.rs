@@ -1018,6 +1018,11 @@ impl<T> Ptr<T> {
             if let Some(ptr) = escape::part::<Self>(&value, offset) {
                 return ptr;
             }
+            if T::IS_OBJECT
+                && let Some(ptr) = value.part(offset)
+            {
+                return ptr;
+            }
         }
         if T::IS_OBJECT
             && let Some(ptr) = raw_objects::first_part(&alloc, byte_offset)

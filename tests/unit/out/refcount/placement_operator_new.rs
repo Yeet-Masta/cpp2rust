@@ -150,7 +150,7 @@ pub fn make_7() -> Ptr<Node> {
             let __m = {
                 temporary!(__tmp_0 = Rc::new(RefCell::new(<Tag_>::default())));
                 operator_new_0(
-                    16_usize,
+                    (16_usize) as usize,
                     LvalueRef::bind(__tmp_0.as_pointer()),
                     (p).to_any(),
                 )
@@ -177,7 +177,7 @@ fn main_0() -> i32 {
     libcc2rs::c_free((n).to_any());
     let a: Value<Arena> = Rc::new(RefCell::new(<Arena>::default()));
     let mut m: Ptr<Node> = {
-        let __m = { operator_new_2(16_usize, LvalueRef::bind(a.as_pointer())) };
+        let __m = { operator_new_2((16_usize) as usize, LvalueRef::bind(a.as_pointer())) };
         let __p = __m.offset(0).reinterpret_cast::<Node>();
         (__p.clone()).write(Node {
             v: 4,
@@ -186,7 +186,7 @@ fn main_0() -> i32 {
         __p
     };
     let mut k: Ptr<Node> = {
-        let __m = { operator_new_2(16_usize, LvalueRef::bind(a.as_pointer())) };
+        let __m = { operator_new_2((16_usize) as usize, LvalueRef::bind(a.as_pointer())) };
         let __p = __m.offset(0).reinterpret_cast::<Node>();
         (__p.clone()).write(Node {
             v: 5,
@@ -202,7 +202,7 @@ fn main_0() -> i32 {
     );
     let mut q: Ptr<i32> = {
         let __n = (4_usize) as usize;
-        let __m = { operator_new_arr_3(__n * 4, LvalueRef::bind(a.as_pointer())) };
+        let __m = { operator_new_arr_3((__n * 4) as usize, LvalueRef::bind(a.as_pointer())) };
         let __first = __m.offset(0).reinterpret_cast::<i32>();
         {
             let __p = __first.clone().offset(0 as isize);
@@ -228,7 +228,7 @@ fn main_0() -> i32 {
     };
     printf!(b"%d %zu\n", elem!(q, 3).read(), { (*a.borrow()).used });
     let mut c: Ptr<Counted> = {
-        let __m = { Counted::operator_new(8_usize) };
+        let __m = { Counted::operator_new((8_usize) as usize) };
         let __p = __m.offset(0).reinterpret_cast::<Counted>();
         Counted::constructor_1(__p.clone(), 9);
         __p
@@ -249,7 +249,7 @@ fn main_0() -> i32 {
     };
     printf!(b"%d\n", live_6.with(|rc| *rc.borrow()));
     let mut d: Ptr<Derived> = {
-        let __m = { Counted::operator_new(16_usize) };
+        let __m = { Counted::operator_new((16_usize) as usize) };
         let __p = __m.offset(0).reinterpret_cast::<Derived>();
         Derived::constructor_1(__p.clone());
         __p

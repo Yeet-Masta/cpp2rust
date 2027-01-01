@@ -72,8 +72,9 @@ unsafe fn main_0() -> i32 {
     (a.give) =
         Some(c_free as unsafe fn(*mut ::libc::c_void)) as Option<unsafe fn(*mut ::libc::c_void)>;
     {
+        let __callee = a.give;
         let _arg0: *mut ::libc::c_void = (a.take).unwrap()(3_usize);
-        (a.give).unwrap()(_arg0)
+        __callee.unwrap()(_arg0)
     };
     0
 }

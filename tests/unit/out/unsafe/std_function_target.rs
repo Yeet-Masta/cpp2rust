@@ -271,22 +271,22 @@ impl std_function_int__int__ {
         f: Option<unsafe fn(i32) -> i32>,
     ) -> *mut std___cpp2rust_callable_base_int__int_ {
         {}
-        return base_ptr!(
-            {
-                let __p: *mut std___cpp2rust_callable_int__ptr__int___int__int_ = Box::leak(
-                    Box::new(<std___cpp2rust_callable_int__ptr__int___int__int_>::zero_init()),
-                );
+        return {
+            temporary!(__tmp_0: Option<unsafe fn(i32 ,) -> i32 > = ZeroInitialization::zero_init());
+            base_ptr!(
                 {
-                    temporary!(__tmp_0: Option<unsafe fn(i32 ,) -> i32 > = ZeroInitialization::zero_init());
+                    let __p: *mut std___cpp2rust_callable_int__ptr__int___int__int_ = Box::leak(
+                        Box::new(<std___cpp2rust_callable_int__ptr__int___int__int_>::zero_init()),
+                    );
                     std___cpp2rust_callable_int__ptr__int___int__int_::constructor_2(
                         __p,
                         RvalueRef::bind(temporary!(__tmp_0 = f)),
-                    )
-                };
-                __p
-            },
-            __base
-        ) as *mut std___cpp2rust_callable_base_int__int_;
+                    );
+                    __p
+                },
+                __base
+            ) as *mut std___cpp2rust_callable_base_int__int_
+        };
     }
     unsafe fn make_17_struct_Add(f: RvalueRef<Add>) -> *mut std___cpp2rust_callable_base_int__int_ {
         let f = f.as_ptr() as *mut Add;
@@ -461,9 +461,6 @@ impl std___cpp2rust_callable_base_int__int_ {
                 if __type == ::std::any::TypeId::of::<()>() {
                     return __p.cast();
                 }
-                if __type == ::std::any::TypeId::of::<std___cpp2rust_callable_base_int__int_>() {
-                    return __p.cast();
-                }
                 ::core::ptr::null_mut()
             },
             __delete: |_| pure_virtual_call(),
@@ -579,11 +576,6 @@ impl std___cpp2rust_callable_base_int__const_Add_ref_ {
                 if __type == ::std::any::TypeId::of::<()>() {
                     return __p.cast();
                 }
-                if __type
-                    == ::std::any::TypeId::of::<std___cpp2rust_callable_base_int__const_Add_ref_>()
-                {
-                    return __p.cast();
-                }
                 ::core::ptr::null_mut()
             },
             __delete: |_| pure_virtual_call(),
@@ -694,10 +686,6 @@ impl std___cpp2rust_callable_int__ptr__int___int__int_ {
                     == ::std::any::TypeId::of::<std___cpp2rust_callable_int__ptr__int___int__int_>()
                 {
                     return __p.cast();
-                }
-                if __type == ::std::any::TypeId::of::<std___cpp2rust_callable_base_int__int_>() {
-                    return (base_ptr!(__p, __base) as *mut std___cpp2rust_callable_base_int__int_)
-                        .cast();
                 }
                 ::core::ptr::null_mut()
             },
@@ -908,10 +896,6 @@ impl std___cpp2rust_callable_Add__int__int_ {
                 if __type == ::std::any::TypeId::of::<std___cpp2rust_callable_Add__int__int_>() {
                     return __p.cast();
                 }
-                if __type == ::std::any::TypeId::of::<std___cpp2rust_callable_base_int__int_>() {
-                    return (base_ptr!(__p, __base) as *mut std___cpp2rust_callable_base_int__int_)
-                        .cast();
-                }
                 ::core::ptr::null_mut()
             },
             __delete: |__this| unsafe {
@@ -1100,10 +1084,6 @@ impl std___cpp2rust_callable__lambda_at_std_function_target_cpp_24_12___int__int
                     return __p.cast();
                 }
                 if __type == ::std::any::TypeId::of::<std___cpp2rust_callable__lambda_at_std_function_target_cpp_24_12___int__int_>() { return __p.cast(); }
-                if __type == ::std::any::TypeId::of::<std___cpp2rust_callable_base_int__int_>() {
-                    return (base_ptr!(__p, __base) as *mut std___cpp2rust_callable_base_int__int_)
-                        .cast();
-                }
                 ::core::ptr::null_mut()
             },
             __delete: |__this| unsafe {
@@ -1267,10 +1247,6 @@ impl std___cpp2rust_callable_std_reference_wrapper_std_function_int__int_____int
                     return __p.cast();
                 }
                 if __type == ::std::any::TypeId::of::<std___cpp2rust_callable_std_reference_wrapper_std_function_int__int_____int__int_>() { return __p.cast(); }
-                if __type == ::std::any::TypeId::of::<std___cpp2rust_callable_base_int__int_>() {
-                    return (base_ptr!(__p, __base) as *mut std___cpp2rust_callable_base_int__int_)
-                        .cast();
-                }
                 ::core::ptr::null_mut()
             },
             __delete: |__this| unsafe {
@@ -1450,13 +1426,6 @@ impl std___cpp2rust_callable_int_Add_ptr__int__const_Add_ref_ {
                     >()
                 {
                     return __p.cast();
-                }
-                if __type
-                    == ::std::any::TypeId::of::<std___cpp2rust_callable_base_int__const_Add_ref_>()
-                {
-                    return (base_ptr!(__p, __base)
-                        as *mut std___cpp2rust_callable_base_int__const_Add_ref_)
-                        .cast();
                 }
                 ::core::ptr::null_mut()
             },

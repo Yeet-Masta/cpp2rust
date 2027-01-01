@@ -1361,9 +1361,10 @@ pub fn test_53() {
     let mut alive: bool = {
         temporary!(__tmp_61: Value<Tracked > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         (({
+            let __object = receiver.as_pointer();
             temporary!(__tmp_61, Tracked::constructor_1(__tmp_61.as_pointer(), 1));
             p4_member_function_and_pointer_arguments_Receiver::id_of(
-                LvalueRef::bind(receiver.as_pointer()),
+                LvalueRef::bind(__object),
                 LvalueRef::bind(__tmp_61.as_pointer()),
             )
         }) == 1)
@@ -1375,8 +1376,9 @@ pub fn test_53() {
     {
         temporary!(__tmp_62: Value<Tracked > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         alive = (({
+            let __callee = (pointer).clone();
             temporary!(__tmp_62, Tracked::constructor_1(__tmp_62.as_pointer(), 2));
-            pointer.call(LvalueRef::bind(__tmp_62.as_pointer()))
+            __callee.call(LvalueRef::bind(__tmp_62.as_pointer()))
         }) == 2)
             && (({ count_4() }) == 1)
     };
@@ -1402,19 +1404,19 @@ pub fn test_54() {
         reset_3()
     };
     let mut wrapper: Ptr<p4_new_expression_argument_Wrapper> = {
-        let __p =
-            Ptr::alloc(<p4_new_expression_argument_Wrapper as ZeroInitialization>::zero_init());
+        temporary!(__tmp_63: Value<Tracked > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
-            temporary!(__tmp_63: Value<Tracked > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            let __p =
+                Ptr::alloc(<p4_new_expression_argument_Wrapper as ZeroInitialization>::zero_init());
             p4_new_expression_argument_Wrapper::constructor_1(
                 __p.clone(),
                 LvalueRef::bind(temporary!(
                     __tmp_63,
                     Tracked::constructor_1(__tmp_63.as_pointer(), 1)
                 )),
-            )
-        };
-        __p
+            );
+            __p
+        }
     };
     assert!((field!(wrapper, seen).read() == 0) && (({ count_4() }) == 1));
     wrapper.delete();

@@ -45,16 +45,7 @@ impl CopyAssignable for Partial {
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
-#[derive(
-    Copy,
-    Clone,
-    CppRecord,
-    VaArg,
-    Destructible,
-    TriviallyDestructible,
-    CopyAssignable,
-    MoveAssignable,
-)]
+#[derive(Copy, Clone, CppRecord, VaArg, Destructible, TriviallyDestructible, MoveAssignable)]
 #[byte_size(4)]
 pub struct NonConstAssign {
     #[offset(0)]
@@ -73,7 +64,9 @@ impl NonConstAssign {
         field!(this, mark).write(field!(o, mark).read() + 1);
         return LvalueRef::bind((this).clone());
     }
-    pub fn operator_assign_3(
+}
+impl CopyAssignable for NonConstAssign {
+    fn copy_assign(
         this: LvalueRef<Self>,
         o: LvalueRef<Const<NonConstAssign>>,
     ) -> LvalueRef<NonConstAssign> {
@@ -437,10 +430,7 @@ fn main_0() -> i32 {
         LvalueRef::bind(n1.as_pointer()),
         LvalueRef::bind(n.as_pointer()),
     );
-    NonConstAssign::operator_assign_3(
-        LvalueRef::bind(n2.as_pointer()),
-        LvalueRef::bind(cn.as_pointer()),
-    );
+    assign!(n2 = cn);
     assert!({ (*n1.borrow()).mark } == 1);
     assert!({ (*n2.borrow()).mark } == 10);
     let r: Value<RefQualified> = Rc::new(RefCell::new(<RefQualified>::default()));

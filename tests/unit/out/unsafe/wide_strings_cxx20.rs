@@ -222,8 +222,9 @@ impl std_hash_std_basic_string_view_char16_t__std_char_traits_char16_t___ {
             temporary!(__tmp_3: CxxAllocator<u16> = ZeroInitialization::zero_init());
             temporary!(__tmp_2: std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t__ = ZeroInitialization::zero_init());
             {
+                let __object = & ( * (temporary!(__tmp_1 = <std_hash_std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t___ >::default() ) ) ) ;
                 temporary!(__tmp_2, std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t__::constructor_9(&raw mut __tmp_2, std_basic_string_view_char16_t__std_char_traits_char16_t__::data ( LvalueRef::bind(&raw const ( * chars ) ) , ) , std_basic_string_view_char16_t__std_char_traits_char16_t__::size ( LvalueRef::bind(&raw const ( * chars ) ) , ) , LvalueRef::bind(temporary!(__tmp_3 = CxxAllocator::zero_init() ) )) );
-                std_hash_std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t___ :: operator_call_1_class_std_basic_string_char_ ( LvalueRef::bind(& ( * (temporary!(__tmp_1 = <std_hash_std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t___ >::default() ) ) ) ) , LvalueRef ::bind ( & mut __tmp_2 ) , )
+                std_hash_std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t___ :: operator_call_1_class_std_basic_string_char_ ( LvalueRef::bind(__object) , LvalueRef ::bind ( & mut __tmp_2 ) , )
             }
         };
     }
@@ -880,10 +881,11 @@ impl std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__
             LvalueRef::bind(allocator),
         );
         {
+            let __object = this;
             let _chars: *const i32 = chars;
             let _n: usize  = std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::__length ( chars , ) ;
             std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::append_56(
-                LvalueRef::bind(this),
+                LvalueRef::bind(__object),
                 _chars,
                 _n,
             )
@@ -1018,7 +1020,7 @@ impl std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__
     {
         let this = this.as_ptr()
             as *mut std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__;
-        return LvalueRef ::bind (  (  { let _chars: *const i32  = chars ; let _n: usize  = std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::__length ( chars , ) ; std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::append_56 ( LvalueRef::bind(this ) , _chars , _n , ) }   ).as_ptr() as *mut std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__   ) ;
+        return LvalueRef ::bind (  (  { let __object = this ; let _chars: *const i32  = chars ; let _n: usize  = std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::__length ( chars , ) ; std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::append_56 ( LvalueRef::bind(__object) , _chars , _n , ) }   ).as_ptr() as *mut std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__   ) ;
     }
     pub unsafe fn append_58(
         this: LvalueRef<Self>,
@@ -1031,7 +1033,7 @@ impl std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__
             as *mut std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__;
         let other = other.as_ptr()
             as *const std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__;
-        return LvalueRef ::bind (  (  { let _chars: *const i32  = std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::data_113 ( LvalueRef::bind(&raw const ( * other ) ) , ) ; let _n: usize  = ( * other ) . size_ ; std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::append_56 ( LvalueRef::bind(this ) , _chars , _n , ) }   ).as_ptr() as *mut std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__   ) ;
+        return LvalueRef ::bind (  (  { let __object = this ; let _chars: *const i32  = std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::data_113 ( LvalueRef::bind(&raw const ( * other ) ) , ) ; let _n: usize  = ( * other ) . size_ ; std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::append_56 ( LvalueRef::bind(__object) , _chars , _n , ) }   ).as_ptr() as *mut std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__   ) ;
     }
     pub unsafe fn append_60(
         this: LvalueRef<Self>,
@@ -1043,11 +1045,12 @@ impl std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__
             as *mut std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__;
         if (n) > (((*this).capacity_).wrapping_sub((*this).size_)) {
             {
+                let __object = this;
                 let _n: usize = {
                     let _n: usize = ((*this).size_).wrapping_add(n);
                     std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::__next_capacity ( LvalueRef::bind(( this ) .cast_const() ) , _n , )
                 };
-                std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::__reallocate ( LvalueRef::bind(this ) , _n , )
+                std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::__reallocate ( LvalueRef::bind(__object) , _n , )
             };
         }
         {
@@ -1437,6 +1440,7 @@ __v } , ) ;
             n,
         );
         {
+            let __object = this;
             let _n: usize = f.call(
                 std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::__data(
                     LvalueRef::bind(this),
@@ -1444,7 +1448,7 @@ __v } , ) ;
                 n as i32,
             ) as usize;
             std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::__set_size(
-                LvalueRef::bind(this),
+                LvalueRef::bind(__object),
                 _n,
             )
         };
@@ -1483,7 +1487,7 @@ __v } , ) ;
         let chars =
             chars.as_ptr() as *const std_basic_string_view_wchar_t__std_char_traits_wchar_t__;
         let mut view: std_basic_string_view_wchar_t__std_char_traits_wchar_t__ = *chars;
-        return LvalueRef ::bind (  (  { let _chars: *const i32  = std_basic_string_view_wchar_t__std_char_traits_wchar_t__::data ( LvalueRef::bind(&raw const view ) , ) ; let _n: usize  = std_basic_string_view_wchar_t__std_char_traits_wchar_t__::size ( LvalueRef::bind(&raw const view ) , ) ; std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::append_56 ( LvalueRef::bind(this ) , _chars , _n , ) }   ).as_ptr() as *mut std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__   ) ;
+        return LvalueRef ::bind (  (  { let __object = this ; let _chars: *const i32  = std_basic_string_view_wchar_t__std_char_traits_wchar_t__::data ( LvalueRef::bind(&raw const view ) , ) ; let _n: usize  = std_basic_string_view_wchar_t__std_char_traits_wchar_t__::size ( LvalueRef::bind(&raw const view ) , ) ; std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::append_56 ( LvalueRef::bind(__object) , _chars , _n , ) }   ).as_ptr() as *mut std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__   ) ;
     }
     pub unsafe fn operator_add_assign_69_class_std_basic_string_view_wchar_t_(
         this: LvalueRef<Self>,
@@ -1506,7 +1510,7 @@ __v } , ) ;
         let chars =
             chars.as_ptr() as *const std_basic_string_view_wchar_t__std_char_traits_wchar_t__;
         let mut view: std_basic_string_view_wchar_t__std_char_traits_wchar_t__ = *chars;
-        return LvalueRef ::bind (  (  { let _chars: *const i32  = std_basic_string_view_wchar_t__std_char_traits_wchar_t__::data ( LvalueRef::bind(&raw const view ) , ) ; let _n: usize  = std_basic_string_view_wchar_t__std_char_traits_wchar_t__::size ( LvalueRef::bind(&raw const view ) , ) ; std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::assign_74 ( LvalueRef::bind(this ) , _chars , _n , ) }   ).as_ptr() as *mut std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__   ) ;
+        return LvalueRef ::bind (  (  { let __object = this ; let _chars: *const i32  = std_basic_string_view_wchar_t__std_char_traits_wchar_t__::data ( LvalueRef::bind(&raw const view ) , ) ; let _n: usize  = std_basic_string_view_wchar_t__std_char_traits_wchar_t__::size ( LvalueRef::bind(&raw const view ) , ) ; std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::assign_74 ( LvalueRef::bind(__object) , _chars , _n , ) }   ).as_ptr() as *mut std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__   ) ;
     }
 }
 impl Destructible for std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__ {
@@ -1587,9 +1591,10 @@ impl std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_
         let allocator = allocator.as_ptr() as *const CxxAllocator<u16>;
         std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t__::constructor_2(this, LvalueRef::bind(allocator )) ;
         {
+            let __object = this;
             let _chars: *const u16 = chars;
             let _n: usize  = std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t__::__length ( chars , ) ;
-            std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t__::append_56 ( LvalueRef::bind(this ) , _chars , _n , )
+            std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t__::append_56 ( LvalueRef::bind(__object) , _chars , _n , )
         };
     }
     pub unsafe fn to_std_basic_string_view_char16_t__std_char_traits_char16_t__(
@@ -1832,9 +1837,10 @@ impl std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_
         let allocator = allocator.as_ptr() as *const CxxAllocator<u32>;
         std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_t__::constructor_2(this, LvalueRef::bind(allocator )) ;
         {
+            let __object = this;
             let _chars: *const u32 = chars;
             let _n: usize  = std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_t__::__length ( chars , ) ;
-            std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_t__::append_56 ( LvalueRef::bind(this ) , _chars , _n , )
+            std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_t__::append_56 ( LvalueRef::bind(__object) , _chars , _n , )
         };
     }
     pub unsafe fn to_std_basic_string_view_char32_t__std_char_traits_char32_t__(
@@ -1908,7 +1914,7 @@ impl std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_
     {
         let this = this.as_ptr()
             as *mut std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_t__;
-        return LvalueRef ::bind (  (  { let _chars: *const u32  = chars ; let _n: usize  = std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_t__::__length ( chars , ) ; std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_t__::append_56 ( LvalueRef::bind(this ) , _chars , _n , ) }   ).as_ptr() as *mut std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_t__   ) ;
+        return LvalueRef ::bind (  (  { let __object = this ; let _chars: *const u32  = chars ; let _n: usize  = std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_t__::__length ( chars , ) ; std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_t__::append_56 ( LvalueRef::bind(__object) , _chars , _n , ) }   ).as_ptr() as *mut std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_t__   ) ;
     }
     pub unsafe fn operator_add_assign_66(
         this: LvalueRef<Self>,
@@ -2146,10 +2152,11 @@ impl std_basic_string_char8_t__std_char_traits_char8_t___std_allocator_char8_t__
             LvalueRef::bind(allocator),
         );
         {
+            let __object = this;
             let _chars: *const u8 = chars;
             let _n: usize  = std_basic_string_char8_t__std_char_traits_char8_t___std_allocator_char8_t__::__length ( chars , ) ;
             std_basic_string_char8_t__std_char_traits_char8_t___std_allocator_char8_t__::append_56(
-                LvalueRef::bind(this),
+                LvalueRef::bind(__object),
                 _chars,
                 _n,
             )
@@ -2465,10 +2472,11 @@ impl std_basic_string_char__ci__std_allocator_char__ {
             LvalueRef::bind(allocator),
         );
         {
+            let __object = this;
             let _chars: *const libc::c_char = chars;
             let _n: usize = std_basic_string_char__ci__std_allocator_char__::__length(chars);
             std_basic_string_char__ci__std_allocator_char__::append_56(
-                LvalueRef::bind(this),
+                LvalueRef::bind(__object),
                 _chars,
                 _n,
             )
@@ -2589,10 +2597,11 @@ impl std_basic_string_char__ci__std_allocator_char__ {
     ) -> usize {
         let this = this.as_ptr() as *const std_basic_string_char__ci__std_allocator_char__;
         return {
+            let __object = this;
             let _chars: *const libc::c_char = chars;
             let _n: usize = std_basic_string_char__ci__std_allocator_char__::__length(chars);
             std_basic_string_char__ci__std_allocator_char__::find_116(
-                LvalueRef::bind(this),
+                LvalueRef::bind(__object),
                 _chars,
                 pos,
                 _n,
@@ -2675,28 +2684,30 @@ impl std_basic_string_char__ci__std_allocator_char__ {
         mut b: *const libc::c_char,
         mut b_n: usize,
     ) {
-        object!(
-            string,
-            std_basic_string_char__ci__std_allocator_char__::constructor_1()
-        );
+        let string: *mut std_basic_string_char__ci__std_allocator_char__ =
+            __return as *mut std_basic_string_char__ci__std_allocator_char__;
+        std_basic_string_char__ci__std_allocator_char__::constructor_1(__return);
+        let _returned_string = ::libcc2rs::ReturnGuard::new({
+            let __object = __return;
+            move || {
+                Destructible::destroy(ReferenceBinding::bind_lvalue(__object.add(0)));
+            }
+        });
         std_basic_string_char__ci__std_allocator_char__::reserve_44(
-            LvalueRef::bind(&raw mut string),
+            LvalueRef::bind(&raw mut (*string)),
             (a_n).wrapping_add(b_n),
         );
         std_basic_string_char__ci__std_allocator_char__::append_56(
-            LvalueRef::bind(&raw mut string),
+            LvalueRef::bind(&raw mut (*string)),
             a,
             a_n,
         );
         std_basic_string_char__ci__std_allocator_char__::append_56(
-            LvalueRef::bind(&raw mut string),
+            LvalueRef::bind(&raw mut (*string)),
             b,
             b_n,
         );
-        std_basic_string_char__ci__std_allocator_char__::constructor_4(
-            __return,
-            RvalueRef::bind(&mut string),
-        );
+        _returned_string.release();
         return;
     }
     unsafe fn __set_size(this: LvalueRef<Self>, mut n: usize) {
@@ -3119,9 +3130,11 @@ unsafe fn main_0() -> i32 {
             c"%d %d\n".as_ptr() as *const libc::c_char,
             (libcc2rs::is_lt(r)) as i32,
             (({
+                let __object = & ( * (temporary!(__tmp_27 = <std_hash_std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t___ >::default() ) ) ) ;
                 temporary!(__tmp_28, std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t__::constructor_10(&raw mut __tmp_28, [97 as u16 , 98 as u16 , 0 as u16 , ] .as_ptr() , LvalueRef::bind(temporary!(__tmp_29 = CxxAllocator::zero_init() ) )) );
-                std_hash_std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t___ :: operator_call_1_class_std_basic_string_char_ ( LvalueRef::bind(& ( * (temporary!(__tmp_27 = <std_hash_std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t___ >::default() ) ) ) ) , LvalueRef ::bind ( & mut __tmp_28 ) , )
+                std_hash_std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t___ :: operator_call_1_class_std_basic_string_char_ ( LvalueRef::bind(__object) , LvalueRef ::bind ( & mut __tmp_28 ) , )
             }) == ({
+                let __object = & ( * (temporary!(__tmp_30 = <std_hash_std_basic_string_view_char16_t__std_char_traits_char16_t___ >::default() ) ) ) ;
                 temporary!(
                     __tmp_31,
                     std_basic_string_view_char16_t__std_char_traits_char16_t__::constructor_4(
@@ -3129,7 +3142,10 @@ unsafe fn main_0() -> i32 {
                         [97 as u16, 98 as u16, 0 as u16,].as_ptr()
                     )
                 );
-                std_hash_std_basic_string_view_char16_t__std_char_traits_char16_t___ :: operator_call ( LvalueRef::bind(& ( * (temporary!(__tmp_30 = <std_hash_std_basic_string_view_char16_t__std_char_traits_char16_t___ >::default() ) ) ) ) , LvalueRef ::bind ( & mut __tmp_31 ) , )
+                std_hash_std_basic_string_view_char16_t__std_char_traits_char16_t___::operator_call(
+                    LvalueRef::bind(__object),
+                    LvalueRef::bind(&mut __tmp_31),
+                )
             })) as i32,
         )
     };
@@ -3273,11 +3289,18 @@ pub unsafe fn widen_number_49(
     string: LvalueRef<Const<Vec<libc::c_char>>>,
 ) {
     let string = string.as_ptr() as *const Vec<libc::c_char>;
-    object!(
-        chars,
-        std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::constructor_1(
-        )
+    let chars: *mut std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__ =
+        __return
+            as *mut std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__;
+    std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::constructor_1(
+        __return,
     );
+    let _returned_chars = ::libcc2rs::ReturnGuard::new({
+        let __object = __return;
+        move || {
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__object.add(0)));
+        }
+    });
     {
         let mut __begin2: RandomAccessIterator<libc::c_char> =
             RandomAccessIterator::Vec((*string).as_ptr().cast_mut());
@@ -3291,15 +3314,12 @@ pub unsafe fn widen_number_49(
                 *((Indirection::indirection((&mut __begin2).bind_lvalue_const())).as_ptr()
                     as *const libc::c_char);
             std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::push_back(
-                LvalueRef::bind(&raw mut chars),
+                LvalueRef::bind(&raw mut (*chars)),
                 c as i32,
             );
         }
     }
-    std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::constructor_4(
-        __return,
-        RvalueRef::bind(&mut chars),
-    );
+    _returned_chars.release();
     return;
 }
 pub unsafe fn stod_42(

@@ -3,7 +3,6 @@
 
 #include "converter/models/boxed_vars.h"
 
-#include <clang/AST/RecursiveASTVisitor.h>
 #include <clang/AST/StmtVisitor.h>
 #include <clang/Basic/SourceManager.h>
 
@@ -14,6 +13,7 @@
 #include "converter/converter_lib.h"
 #include "converter/jumps.h"
 #include "converter/mapper.h"
+#include "converter/program_visitor.h"
 #include "converter/rules/decls.h"
 #include "converter/rules/registry.h"
 
@@ -117,8 +117,7 @@ const clang::Expr *GetEnclosingObject(const clang::Expr *expr) {
 namespace {
 // Statements are visited before their children, so the uses of a variable
 // that only access its value are recorded before the variable is reached.
-class AddressTakenVisitor
-    : public clang::RecursiveASTVisitor<AddressTakenVisitor> {
+class AddressTakenVisitor : public ProgramVisitor<AddressTakenVisitor> {
 public:
   AddressTakenVisitor(clang::ASTContext &ctx,
                       std::unordered_set<const clang::VarDecl *> &vars,
@@ -144,8 +143,6 @@ public:
     AddDiscardedUse(stmt->getBody());
     return true;
   }
-
-  bool shouldVisitTemplateInstantiations() const { return true; }
 
   bool TraverseDecl(clang::Decl *decl) {
     if (decl && !llvm::isa<clang::TranslationUnitDecl>(decl) &&
@@ -624,12 +621,9 @@ bool BoxedVars::contains(const clang::VarDecl *decl) const {
 }
 
 namespace {
-class MovableReadsVisitor
-    : public clang::RecursiveASTVisitor<MovableReadsVisitor> {
+class MovableReadsVisitor : public ProgramVisitor<MovableReadsVisitor> {
 public:
   explicit MovableReadsVisitor(clang::ASTContext &ctx) : ctx_(ctx) {}
-
-  bool shouldVisitTemplateInstantiations() const { return true; }
 
   std::unordered_set<const clang::DeclRefExpr *> Find(clang::Expr *expr) {
     TraverseStmt(expr);

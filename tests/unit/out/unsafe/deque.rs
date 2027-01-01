@@ -877,11 +877,12 @@ impl std_deque_int__std_allocator_int__ {
             LvalueRef::bind(&(*other).allocator_),
         );
         {
+            let __object = this;
             let _first: std___cpp2rust_deque_iterator_int__true_ =
                 std_deque_int__std_allocator_int__::begin_20(LvalueRef::bind(&raw const (*other)));
             let _last: std___cpp2rust_deque_iterator_int__true_ =
                 std_deque_int__std_allocator_int__::end_23(LvalueRef::bind(&raw const (*other)));
-            std_deque_int__std_allocator_int__::__append_70_class_std___cpp2rust_deque_iterator_int__true_ ( LvalueRef::bind(this ) , _first , _last , )
+            std_deque_int__std_allocator_int__::__append_70_class_std___cpp2rust_deque_iterator_int__true_ ( LvalueRef::bind(__object) , _first , _last , )
         };
     }
     pub unsafe fn begin_19(this: LvalueRef<Self>) -> std___cpp2rust_deque_iterator_int__false_ {
@@ -972,33 +973,36 @@ impl std_deque_int__std_allocator_int__ {
         let this = this.as_ptr() as *mut std_deque_int__std_allocator_int__;
         let value = value.as_ptr() as *const i32;
         {
+            let __object = this;
             let _value: *mut i32 = std_deque_int__std_allocator_int__::__new_63_const_int_ref(
                 LvalueRef::bind(this),
                 LvalueRef::bind(value),
             );
-            std_deque_int__std_allocator_int__::__link_back(LvalueRef::bind(this), _value)
+            std_deque_int__std_allocator_int__::__link_back(LvalueRef::bind(__object), _value)
         };
     }
     pub unsafe fn push_back_46(this: LvalueRef<Self>, value: RvalueRef<i32>) {
         let this = this.as_ptr() as *mut std_deque_int__std_allocator_int__;
         let value = value.as_ptr() as *mut i32;
         {
+            let __object = this;
             let _value: *mut i32 = std_deque_int__std_allocator_int__::__new_63_int(
                 LvalueRef::bind(this),
                 RvalueRef::bind(value),
             );
-            std_deque_int__std_allocator_int__::__link_back(LvalueRef::bind(this), _value)
+            std_deque_int__std_allocator_int__::__link_back(LvalueRef::bind(__object), _value)
         };
     }
     pub unsafe fn push_front_49(this: LvalueRef<Self>, value: RvalueRef<i32>) {
         let this = this.as_ptr() as *mut std_deque_int__std_allocator_int__;
         let value = value.as_ptr() as *mut i32;
         {
+            let __object = this;
             let _value: *mut i32 = std_deque_int__std_allocator_int__::__new_63_int(
                 LvalueRef::bind(this),
                 RvalueRef::bind(value),
             );
-            std_deque_int__std_allocator_int__::__link_front(LvalueRef::bind(this), _value)
+            std_deque_int__std_allocator_int__::__link_front(LvalueRef::bind(__object), _value)
         };
     }
     pub unsafe fn pop_back(this: LvalueRef<Self>) {
@@ -1047,13 +1051,14 @@ impl std_deque_int__std_allocator_int__ {
     ) -> std___cpp2rust_deque_iterator_int__false_ {
         let this = this.as_ptr() as *mut std_deque_int__std_allocator_int__;
         return {
+            let __object = this;
             let _first: std___cpp2rust_deque_iterator_int__true_ = position;
             let _last: std___cpp2rust_deque_iterator_int__true_ =
                 std___cpp2rust_deque_iterator_int__true_::operator_add(
                     LvalueRef::bind(&raw const position),
                     1_isize,
                 );
-            std_deque_int__std_allocator_int__::erase_60(LvalueRef::bind(this), _first, _last)
+            std_deque_int__std_allocator_int__::erase_60(LvalueRef::bind(__object), _first, _last)
         };
     }
     pub unsafe fn erase_60(
@@ -1591,9 +1596,10 @@ impl std_deque_std_basic_string_char___std_allocator_std_basic_string_char___ {
             as *mut std_deque_std_basic_string_char___std_allocator_std_basic_string_char___;
         let value = value.as_ptr() as *const Vec<libc::c_char>;
         {
+            let __object = this;
             let _value: *mut Vec<libc::c_char>  = std_deque_std_basic_string_char___std_allocator_std_basic_string_char___::__new_63_const_class_std_basic_string_char__ref ( LvalueRef::bind(this ) , LvalueRef ::bind ( value ) , ) ;
             std_deque_std_basic_string_char___std_allocator_std_basic_string_char___::__link_back(
-                LvalueRef::bind(this),
+                LvalueRef::bind(__object),
                 _value,
             )
         };
@@ -1733,12 +1739,13 @@ impl std_deque_std_basic_string_char___std_allocator_std_basic_string_char___ {
         let this = this.as_ptr()
             as *mut std_deque_std_basic_string_char___std_allocator_std_basic_string_char___;
         {
+            let __object = this;
             let _value: *mut Vec<libc::c_char> =
                 std_deque_std_basic_string_char___std_allocator_std_basic_string_char___::__new_63(
                     LvalueRef::bind(this),
                 );
             std_deque_std_basic_string_char___std_allocator_std_basic_string_char___::__link_back(
-                LvalueRef::bind(this),
+                LvalueRef::bind(__object),
                 _value,
             )
         };
@@ -1756,9 +1763,10 @@ impl std_deque_std_basic_string_char___std_allocator_std_basic_string_char___ {
         let this = this.as_ptr()
             as *mut std_deque_std_basic_string_char___std_allocator_std_basic_string_char___;
         {
+            let __object = this;
             let _value: *mut Vec<libc::c_char>  = std_deque_std_basic_string_char___std_allocator_std_basic_string_char___::__new_63_const_char__ref_arr2arr ( LvalueRef::bind(this ) , args , ) ;
             std_deque_std_basic_string_char___std_allocator_std_basic_string_char___::__link_front(
-                LvalueRef::bind(this),
+                LvalueRef::bind(__object),
                 _value,
             )
         };
@@ -1977,6 +1985,7 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_21: [ i32 ; 3] = ZeroInitialization::zero_init());
         temporary!(__tmp_20: CxxInitializerList<i32> = ZeroInitialization::zero_init());
         {
+            let __object = &raw mut d;
             let _position: std___cpp2rust_deque_iterator_int__true_ = {
                 let mut __v: std___cpp2rust_deque_iterator_int__true_ =
                     ZeroInitialization::zero_init();
@@ -2002,7 +2011,7 @@ unsafe fn main_0() -> i32 {
                     CxxInitializerList::new(temporary!(__tmp_21 = [7, 8, 9,]) as *const i32, 3)
             );
             std_deque_int__std_allocator_int__::insert_58(
-                LvalueRef::bind(&raw mut d),
+                LvalueRef::bind(__object),
                 _position,
                 ParameterObject::bind(&mut __tmp_20),
             )
@@ -2014,6 +2023,7 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_25: std___cpp2rust_deque_iterator_int__false_ = ZeroInitialization::zero_init());
         temporary!(__tmp_24: std___cpp2rust_deque_iterator_int__false_ = ZeroInitialization::zero_init());
         {
+            let __object = &raw mut d;
             let _first: std___cpp2rust_deque_iterator_int__true_ = {
                 let mut __v: std___cpp2rust_deque_iterator_int__true_ =
                     ZeroInitialization::zero_init();
@@ -2054,13 +2064,14 @@ unsafe fn main_0() -> i32 {
                 );
                 __v
             };
-            std_deque_int__std_allocator_int__::erase_60(LvalueRef::bind(&raw mut d), _first, _last)
+            std_deque_int__std_allocator_int__::erase_60(LvalueRef::bind(__object), _first, _last)
         }
     };
     {
         temporary!(__tmp_27: std___cpp2rust_deque_iterator_int__false_ = ZeroInitialization::zero_init());
         temporary!(__tmp_26: std___cpp2rust_deque_iterator_int__false_ = ZeroInitialization::zero_init());
         {
+            let __object = &raw mut d;
             let _position: std___cpp2rust_deque_iterator_int__true_ = {
                 let mut __v: std___cpp2rust_deque_iterator_int__true_ =
                     ZeroInitialization::zero_init();
@@ -2081,7 +2092,7 @@ unsafe fn main_0() -> i32 {
                 );
                 __v
             };
-            std_deque_int__std_allocator_int__::erase_59(LvalueRef::bind(&raw mut d), _position)
+            std_deque_int__std_allocator_int__::erase_59(LvalueRef::bind(__object), _position)
         }
     };
     pr_32(LvalueRef::bind(&d));

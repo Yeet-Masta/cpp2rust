@@ -1025,9 +1025,10 @@ fn main_0() -> i32 {
     {
         temporary!(__tmp_9: Value<K > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         ({
+            let __object = m.as_pointer();
             temporary!(__tmp_9, K::constructor_2(__tmp_9.as_pointer(), 2));
             std_map_K__int__std_less_K___std_allocator_std_pair_const_K__int___::operator_index_4(
-                LvalueRef::bind(m.as_pointer()),
+                LvalueRef::bind(__object),
                 RvalueRef::bind(__tmp_9.as_pointer()),
             )
         })
@@ -1058,7 +1059,7 @@ fn main_0() -> i32 {
     });
     {
         temporary!(__tmp_12: Value<K > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        printf!( b"%d %d %d %d\n" ,  (  { std_map_K__int__std_less_K___std_allocator_std_pair_const_K__int___ :: operator_index_3 ( LvalueRef::bind(m .as_pointer() ) , LvalueRef ::bind ( a .as_pointer() ) , ) }   ).as_pointer().read()  ,  (  { temporary!(__tmp_12, K::constructor_2(__tmp_12.as_pointer(), 2 ) ); std_map_K__int__std_less_K___std_allocator_std_pair_const_K__int___ :: operator_index_4 ( LvalueRef::bind(m .as_pointer() ) , RvalueRef ::bind ( __tmp_12.as_pointer() ) , ) }   ).as_pointer().read()  ,   { (*( *q.borrow()  ).0.borrow()) . p .clone() } .read()   ,   { (*( *r.borrow()  ).0.borrow()) . p .clone() } .read()   )
+        printf!( b"%d %d %d %d\n" ,  (  { std_map_K__int__std_less_K___std_allocator_std_pair_const_K__int___ :: operator_index_3 ( LvalueRef::bind(m .as_pointer() ) , LvalueRef ::bind ( a .as_pointer() ) , ) }   ).as_pointer().read()  ,  (  { let __object = m .as_pointer() ; temporary!(__tmp_12, K::constructor_2(__tmp_12.as_pointer(), 2 ) ); std_map_K__int__std_less_K___std_allocator_std_pair_const_K__int___ :: operator_index_4 ( LvalueRef::bind(__object) , RvalueRef ::bind ( __tmp_12.as_pointer() ) , ) }   ).as_pointer().read()  ,   { (*( *q.borrow()  ).0.borrow()) . p .clone() } .read()   ,   { (*( *r.borrow()  ).0.borrow()) . p .clone() } .read()   )
     };
     0
 }

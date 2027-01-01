@@ -26,5 +26,12 @@ public:
     return "std::bad_array_new_length";
   }
 };
+// Checks the length of an array that is allocated.
+inline long long __cpp2rust_array_length(long long length) {
+  if (length < 0) {
+    throw bad_array_new_length();
+  }
+  return length;
+}
 } // namespace std
 #endif

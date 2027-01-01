@@ -535,7 +535,6 @@ pub unsafe fn __cpp2rust_init_globals() {
     std::cell::LazyCell::force(&*&raw const static_pointer_6);
     std::cell::LazyCell::force(&*&raw const static_enum_7);
     std::cell::LazyCell::force(&*&raw const static_function_pointer_8);
-    std::cell::LazyCell::force(&*&raw const thread_local_long_9);
     std::cell::LazyCell::force(&*&raw const static_outer_13);
     std::cell::LazyCell::force(&*&raw const static_number_16);
     std::cell::LazyCell::force(&*&raw const static_numbers_18);

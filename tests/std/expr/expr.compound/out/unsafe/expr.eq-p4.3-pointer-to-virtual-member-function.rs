@@ -29,9 +29,6 @@ impl DeclaresVirtual {
             if __type == ::std::any::TypeId::of::<()>() {
                 return __p.cast();
             }
-            if __type == ::std::any::TypeId::of::<DeclaresVirtual>() {
-                return __p.cast();
-            }
             ::core::ptr::null_mut()
         },
         run: |__this| unsafe {

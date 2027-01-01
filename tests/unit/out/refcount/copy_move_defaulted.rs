@@ -427,7 +427,7 @@ impl Holder {
     pub fn constructor_4(this: Ptr<Self>, _a0: RvalueRef<Holder>) {
         let _a0 = _a0.as_pointer();
         field!(this, inner).write({ (*_a0.upgrade().deref()).inner });
-        field!(this, e).write({ (*_a0.upgrade().deref()).e.clone() });
+        field!(this, e).write(field_ptr!(_a0, e).with(Clone::clone));
         std_unique_ptr_int__std_default_delete_int__::constructor_6(
             field_ptr!(this, p),
             RvalueRef::bind(field_ptr!(_a0, p)),

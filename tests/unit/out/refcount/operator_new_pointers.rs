@@ -70,7 +70,8 @@ fn main_0() -> i32 {
     a.take = FnPtr::<fn(usize) -> AnyPtr>::new(c_malloc);
     a.give = FnPtr::<fn(AnyPtr)>::new(c_free);
     {
-        a.give.call({ a.take.call(3_usize) })
+        let __callee = (a.give).clone();
+        __callee.call({ a.take.call(3_usize) })
     };
     0
 }

@@ -179,6 +179,7 @@ impl std_list_int__std_allocator_int__ {
         {
             temporary!(__tmp_0: std___cpp2rust_list_iterator_int__false_ = ZeroInitialization::zero_init());
             {
+                let __object = this;
                 let _position: std___cpp2rust_list_iterator_int__true_ = {
                     let mut __v: std___cpp2rust_list_iterator_int__true_ =
                         ZeroInitialization::zero_init();
@@ -192,7 +193,7 @@ impl std_list_int__std_allocator_int__ {
                     __v
                 };
                 std_list_int__std_allocator_int__::insert_52_struct_Sq_0(
-                    LvalueRef::bind(this),
+                    LvalueRef::bind(__object),
                     _position,
                     first,
                     last,
@@ -283,13 +284,15 @@ impl std_list_int__std_allocator_int__ {
             {
                 temporary!(__tmp_1: i32 = ZeroInitialization::zero_init());
                 {
+                    let __object = this;
                     let _link: *mut std___cpp2rust_list_link = base_ptr!(
                         {
+                            let __object = this;
                             temporary!(
                                 __tmp_1 = Sq::operator_deref(LvalueRef::bind(&raw const first),)
                             );
                             std_list_int__std_allocator_int__::__new_75_int(
-                                LvalueRef::bind(this),
+                                LvalueRef::bind(__object),
                                 RvalueRef::bind(&mut __tmp_1),
                             )
                         },
@@ -297,7 +300,7 @@ impl std_list_int__std_allocator_int__ {
                     )
                         as *mut std___cpp2rust_list_link;
                     std_list_int__std_allocator_int__::__link(
-                        LvalueRef::bind(this),
+                        LvalueRef::bind(__object),
                         position.__link_,
                         _link,
                     )

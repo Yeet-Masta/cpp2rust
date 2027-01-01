@@ -32,9 +32,6 @@ impl std_exception {
             if __type == ::std::any::TypeId::of::<()>() {
                 return Some(Box::new(__p.to_any().clone()));
             }
-            if __type == ::std::any::TypeId::of::<std_exception>() {
-                return Some(Box::new(__p.clone()));
-            }
             None
         },
         __delete: |__this| {
@@ -113,11 +110,6 @@ impl std_bad_alloc {
             }
             if __type == ::std::any::TypeId::of::<std_bad_alloc>() {
                 return Some(Box::new(__p.clone()));
-            }
-            if __type == ::std::any::TypeId::of::<std_exception>() {
-                return Some(Box::new(
-                    (__p).map_non_null(|__p| field_ptr!(__p, __base)).clone(),
-                ));
             }
             None
         },
@@ -549,10 +541,10 @@ impl Arena {
         let this = this.as_pointer();
         let a_0 = a_0.as_pointer();
         let mut p: Ptr<Noisy> = {
-            let __p = ({ Arena::raw_(LvalueRef::bind(this.clone()), 40usize, 8usize) })
-                .reinterpret_cast::<Noisy>();
+            temporary!(__tmp_0: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             {
-                temporary!(__tmp_0: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                let __p = ({ Arena::raw_(LvalueRef::bind(this.clone()), 40usize, 8usize) })
+                    .reinterpret_cast::<Noisy>();
                 Noisy::constructor_1(
                     __p.clone(),
                     a_0.read(),
@@ -563,9 +555,9 @@ impl Arena {
                             __bytes
                         }))
                     )),
-                )
-            };
-            __p
+                );
+                __p
+            }
         };
         {
             let __rhs = {
@@ -824,26 +816,24 @@ impl Pool_Noisy_ {
         let mut s: Ptr<Pool_Noisy__Slot> = field!(this, free_).cloned();
         field!(this, free_).write(Pool_Noisy__Slot::next(s.clone()).read());
         {
+            temporary!(__tmp_3: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             temporary!(__tmp_4: Value<Pool_Noisy__Del > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             std_unique_ptr_Noisy__Pool_Noisy__Del_::constructor_5_1(
                 __return.clone(),
                 {
                     let __p =
                         ((Pool_Noisy__Slot::v(s.clone())).to_any()).reinterpret_cast::<Noisy>();
-                    {
-                        temporary!(__tmp_3: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-                        Noisy::constructor_1(
-                            __p.clone(),
-                            a_0.read(),
-                            ParameterObject::bind(temporary!(
-                                __tmp_3 = Rc::new(RefCell::new({
-                                    let mut __bytes = (a_1).to_c_bytes();
-                                    __bytes.push(0);
-                                    __bytes
-                                }))
-                            )),
-                        )
-                    };
+                    Noisy::constructor_1(
+                        __p.clone(),
+                        a_0.read(),
+                        ParameterObject::bind(temporary!(
+                            __tmp_3 = Rc::new(RefCell::new({
+                                let mut __bytes = (a_1).to_c_bytes();
+                                __bytes.push(0);
+                                __bytes
+                            }))
+                        )),
+                    );
                     __p
                 },
                 RvalueRef::bind(temporary!(
@@ -877,9 +867,12 @@ impl Any {
         field!(this, buf_).write((0..32).map(|_| Default::default()).collect::<Box<[u8]>>());
         field!(this, p_).write(Ptr::<Any_Base>::null());
         {
-            let __rhs = ({ let __p = Ptr::alloc(<Any_Model_std_basic_string_char__std_char_traits_char___std_allocator_char___  as ZeroInitialization>::zero_init()); { temporary!(__tmp_5: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));Any_Model_std_basic_string_char__std_char_traits_char___std_allocator_char___::constructor_1(__p.clone(), ParameterObject::bind(temporary!(__tmp_5 = Rc::new(RefCell::new(v.with_mut(|__v: &mut Vec<i8>| __v.take_chars()) )))) ) } ;
+            {
+                temporary!(__tmp_5: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                let __rhs = ({ let __p = Ptr::alloc(<Any_Model_std_basic_string_char__std_char_traits_char___std_allocator_char___  as ZeroInitialization>::zero_init()); Any_Model_std_basic_string_char__std_char_traits_char___std_allocator_char___::constructor_1(__p.clone(), ParameterObject::bind(temporary!(__tmp_5 = Rc::new(RefCell::new(v.with_mut(|__v: &mut Vec<i8>| __v.take_chars()) )))) ) ;
 __p } ).map_non_null(|__p| field_ptr!(__p, __base)) ;
-            field!(this, p_).write(__rhs);
+                field!(this, p_).write(__rhs)
+            };
         }
     }
 }
@@ -907,9 +900,6 @@ impl Any_Base {
             let __p = __this;
             if __type == ::std::any::TypeId::of::<()>() {
                 return Some(Box::new(__p.to_any().clone()));
-            }
-            if __type == ::std::any::TypeId::of::<Any_Base>() {
-                return Some(Box::new(__p.clone()));
             }
             None
         },
@@ -976,11 +966,6 @@ impl Any_Model_int_ {
             }
             if __type == ::std::any::TypeId::of::<Any_Model_int_>() {
                 return Some(Box::new(__p.clone()));
-            }
-            if __type == ::std::any::TypeId::of::<Any_Base>() {
-                return Some(Box::new(
-                    (__p).map_non_null(|__p| field_ptr!(__p, __base)).clone(),
-                ));
             }
             None
         },
@@ -1119,11 +1104,6 @@ impl Any_Model_std_basic_string_char__std_char_traits_char___std_allocator_char_
             {
                 return Some(Box::new(__p.clone()));
             }
-            if __type == ::std::any::TypeId::of::<Any_Base>() {
-                return Some(Box::new(
-                    (__p).map_non_null(|__p| field_ptr!(__p, __base)).clone(),
-                ));
-            }
             None
         },
         __delete: |__this| {
@@ -1193,9 +1173,13 @@ impl Any_Model_std_basic_string_char__std_char_traits_char___std_allocator_char_
     }
     pub fn clone(this: LvalueRef<Const<Self>>, mut b: AnyPtr) -> Ptr<Any_Base> {
         let this = this.const_cast();
-        return (if   40usize <= 32_usize   { { let __p = (b ).reinterpret_cast::<Any_Model_std_basic_string_char__std_char_traits_char___std_allocator_char___ >(); { temporary!(__tmp_6: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));Any_Model_std_basic_string_char__std_char_traits_char___std_allocator_char___::constructor_1(__p.clone(), ParameterObject::bind(temporary!(__tmp_6 = Rc::new(RefCell::new(( (*this .upgrade().deref()) . v   ).clone())))) ) } ;
-__p } } else { { let __p = Ptr::alloc(<Any_Model_std_basic_string_char__std_char_traits_char___std_allocator_char___  as ZeroInitialization>::zero_init()); { temporary!(__tmp_7: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));Any_Model_std_basic_string_char__std_char_traits_char___std_allocator_char___::constructor_1(__p.clone(), ParameterObject::bind(temporary!(__tmp_7 = Rc::new(RefCell::new(( (*this .upgrade().deref()) . v   ).clone())))) ) } ;
-__p } } ).map_non_null(|__p| field_ptr!(__p, __base)) ;
+        return {
+            temporary!(__tmp_6: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            temporary!(__tmp_7: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            (if   40usize <= 32_usize   { { let __p = (b ).reinterpret_cast::<Any_Model_std_basic_string_char__std_char_traits_char___std_allocator_char___ >(); Any_Model_std_basic_string_char__std_char_traits_char___std_allocator_char___::constructor_1(__p.clone(), ParameterObject::bind(temporary!(__tmp_6 = Rc::new(RefCell::new(( (*this .upgrade().deref()) . v   ).clone())))) ) ;
+__p } } else { { let __p = Ptr::alloc(<Any_Model_std_basic_string_char__std_char_traits_char___std_allocator_char___  as ZeroInitialization>::zero_init()); Any_Model_std_basic_string_char__std_char_traits_char___std_allocator_char___::constructor_1(__p.clone(), ParameterObject::bind(temporary!(__tmp_7 = Rc::new(RefCell::new(( (*this .upgrade().deref()) . v   ).clone())))) ) ;
+__p } } ).map_non_null(|__p| field_ptr!(__p, __base))
+        };
     }
     pub fn type_(this: LvalueRef<Const<Self>>) -> LvalueRef<Const<std_type_info>> {
         let this = this.const_cast();
@@ -1776,11 +1760,13 @@ fn main_0() -> i32 {
         ));
         object!(
             s,
-            Shared_Noisy___lambda_at_program_allocators_cpp_220_16__::constructor_1(
-                {
-                    let __p = Ptr::alloc(<Noisy as ZeroInitialization>::zero_init());
+            Shared_Noisy___lambda_at_program_allocators_cpp_220_16__,
+            |s| {
+                temporary!(__tmp_31: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                Shared_Noisy___lambda_at_program_allocators_cpp_220_16__::constructor_1(
+                    s.clone(),
                     {
-                        temporary!(__tmp_31: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                        let __p = Ptr::alloc(<Noisy as ZeroInitialization>::zero_init());
                         Noisy::constructor_1(
                             __p.clone(),
                             6,
@@ -1792,12 +1778,12 @@ fn main_0() -> i32 {
                                     __bytes
                                 }))
                             )),
-                        )
-                    };
-                    __p
-                },
-                { (*del.borrow()).copy_from() }
-            )
+                        );
+                        __p
+                    },
+                    { (*del.borrow()).copy_from() },
+                )
+            }
         );
         object!(
             t,

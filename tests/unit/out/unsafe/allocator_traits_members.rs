@@ -231,9 +231,10 @@ unsafe fn main_0() -> i32 {
                 {
                     temporary!(__tmp_2: Noisy = ZeroInitialization::zero_init());
                     {
+                        let __object = &raw mut v;
                         temporary!(__tmp_2, Noisy::constructor_1(&raw mut __tmp_2, i));
                         Vec_Noisy__std_allocator_Noisy__::push(
-                            LvalueRef::bind(&raw mut v),
+                            LvalueRef::bind(__object),
                             LvalueRef::bind(&mut __tmp_2),
                         )
                     }

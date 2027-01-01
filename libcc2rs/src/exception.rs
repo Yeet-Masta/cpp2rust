@@ -113,11 +113,13 @@ thread_local! {
     static FRAMES: RefCell<Vec<Frame>> = const { RefCell::new(Vec::new()) };
     // The exceptions whose handlers are being executed.
     static HANDLED: RefCell<Vec<Exception>> = const { RefCell::new(Vec::new()) };
-    static UNCAUGHT: Cell<usize> = const { Cell::new(0) };
+    // The frames of the handlers of those that aren't caught yet.
+    static UNCAUGHT: RefCell<Vec<usize>> = const { RefCell::new(Vec::new()) };
 }
 
 crate::thread::runtime_static! {
-    static TERMINATE: RefCell<Option<TerminateHandler>> = RefCell::new(None);
+    static TERMINATE: RefCell<Option<ErrorHandler>> = RefCell::new(None);
+    static UNEXPECTED: RefCell<Option<ErrorHandler>> = RefCell::new(None);
 }
 
 // A pointer to a function in either model.
@@ -141,44 +143,75 @@ impl TerminateFunction for Option<unsafe fn()> {
     }
 }
 
-// The function that std::set_terminate was called with, and how to call it.
-struct TerminateHandler {
-    handler: Box<dyn Any>,
+// The function that std::set_terminate or std::set_unexpected was called with,
+// and how to call it.
+#[derive(Clone)]
+struct ErrorHandler {
+    handler: Rc<dyn Any>,
     execute: fn(&dyn Any),
 }
 
-// Returns the handler that this one replaces.
-pub fn set_terminate<F: TerminateFunction>(handler: F) -> F {
-    let previous = get_terminate();
-    TERMINATE.with_borrow_mut(|current| {
-        *current = Some(TerminateHandler {
-            handler: Box::new(handler),
+impl ErrorHandler {
+    fn new<F: TerminateFunction>(handler: F) -> Self {
+        ErrorHandler {
+            handler: Rc::new(handler),
             execute: |handler| {
                 handler
                     .downcast_ref::<F>()
                     .expect("the type of the handler")
                     .execute()
             },
-        })
-    });
-    previous
-}
+        }
+    }
 
-pub fn get_terminate<F: TerminateFunction>() -> F {
-    TERMINATE.with_borrow(|current| {
+    fn get<F: TerminateFunction>(current: &Option<Self>) -> F {
         current
             .as_ref()
             .and_then(|current| current.handler.downcast_ref::<F>())
             .cloned()
             .unwrap_or_default()
-    })
+    }
+
+    fn execute(&self) {
+        (self.execute)(&*self.handler);
+    }
+}
+
+// Returns the handler that this one replaces.
+pub fn set_terminate<F: TerminateFunction>(handler: F) -> F {
+    let previous = get_terminate();
+    TERMINATE.with_borrow_mut(|current| *current = Some(ErrorHandler::new(handler)));
+    previous
+}
+
+pub fn get_terminate<F: TerminateFunction>() -> F {
+    TERMINATE.with_borrow(ErrorHandler::get)
+}
+
+// Returns the handler that this one replaces.
+pub fn set_unexpected<F: TerminateFunction>(handler: F) -> F {
+    let previous = get_unexpected();
+    UNEXPECTED.with_borrow_mut(|current| *current = Some(ErrorHandler::new(handler)));
+    previous
+}
+
+pub fn get_unexpected<F: TerminateFunction>() -> F {
+    UNEXPECTED.with_borrow(ErrorHandler::get)
+}
+
+// Called for an exception that the specification of a function doesn't list.
+pub fn unexpected() -> ! {
+    if let Some(current) = UNEXPECTED.with_borrow(Clone::clone) {
+        current.execute();
+    }
+    terminate()
 }
 
 pub fn terminate() -> ! {
     // The exception of the current handler, if any.
     let exception = HANDLED.with_borrow(|handled| handled.last().map(|e| e.type_name));
     if let Some(current) = TERMINATE.take() {
-        (current.execute)(&*current.handler);
+        current.execute();
     } else if let Some(name) = exception {
         eprintln!("terminate called after throwing an instance of '{name}'");
     } else {
@@ -187,25 +220,36 @@ pub fn terminate() -> ! {
     std::process::abort()
 }
 
-fn raise(exception: Exception) -> ! {
-    let caught = FRAMES.with_borrow(|frames| {
-        for frame in frames.iter().rev() {
+fn uncaught() -> usize {
+    UNCAUGHT.with_borrow(Vec::len)
+}
+
+// The frame whose handler gets the exception, if any.
+fn find_handler(exception: &Exception) -> Option<usize> {
+    FRAMES.with_borrow(|frames| {
+        for (i, frame) in frames.iter().enumerate().rev() {
             match frame {
                 Frame::Try(handlers) => {
                     if handlers.iter().any(|handler| exception.matches(handler)) {
-                        return true;
+                        return Some(i);
                     }
                 }
-                Frame::NoExcept => return false,
+                Frame::NoExcept => return None,
             }
         }
-        false
-    });
-    if !caught {
+        None
+    })
+}
+
+fn raise(exception: Exception) -> ! {
+    // One that leaves a destructor that another exception calls isn't caught.
+    let handler = find_handler(&exception)
+        .filter(|handler| UNCAUGHT.with_borrow(|uncaught| uncaught.last() < Some(handler)));
+    let Some(handler) = handler else {
         HANDLED.with_borrow_mut(|handled| handled.push(exception));
         terminate();
-    }
-    UNCAUGHT.set(UNCAUGHT.get() + 1);
+    };
+    UNCAUGHT.with_borrow_mut(|uncaught| uncaught.push(handler));
     resume_unwind(Box::new(Payload(exception)))
 }
 
@@ -298,7 +342,7 @@ pub fn rethrow_exception(exception: ExceptionPtr) -> ! {
 }
 
 pub fn uncaught_exceptions() -> i32 {
-    UNCAUGHT.get() as i32
+    uncaught() as i32
 }
 
 struct FrameGuard(usize);
@@ -382,7 +426,7 @@ fn begin_handler(handlers: &'static [&'static str], payload: Box<dyn Any + Send>
     if !handlers.iter().any(|handler| exception.matches(handler)) {
         resume_unwind(Box::new(Payload(exception)));
     }
-    UNCAUGHT.set(UNCAUGHT.get() - 1);
+    UNCAUGHT.with_borrow_mut(Vec::pop);
     HANDLED.with_borrow_mut(|handled| handled.push(exception.clone()));
     Caught(exception)
 }
@@ -398,14 +442,42 @@ impl<F: FnMut()> UnwindGuard<F> {
     pub fn new(destroy: F) -> Self {
         UnwindGuard {
             destroy,
-            uncaught: UNCAUGHT.get(),
+            uncaught: uncaught(),
         }
     }
 }
 
 impl<F: FnMut()> Drop for UnwindGuard<F> {
     fn drop(&mut self) {
-        if UNCAUGHT.get() > self.uncaught {
+        if uncaught() > self.uncaught {
+            (self.destroy)();
+        }
+    }
+}
+
+// Destroys the object that a function constructs in the storage of its result,
+// if its scope ends otherwise than by returning it.
+pub struct ReturnGuard<F: FnMut()> {
+    destroy: F,
+    returned: Cell<bool>,
+}
+
+impl<F: FnMut()> ReturnGuard<F> {
+    pub fn new(destroy: F) -> Self {
+        ReturnGuard {
+            destroy,
+            returned: Cell::new(false),
+        }
+    }
+
+    pub fn release(&self) {
+        self.returned.set(true);
+    }
+}
+
+impl<F: FnMut()> Drop for ReturnGuard<F> {
+    fn drop(&mut self) {
+        if !self.returned.get() {
             (self.destroy)();
         }
     }
@@ -424,7 +496,7 @@ impl<F: FnMut(usize)> ElementsGuard<F> {
         ElementsGuard {
             destroy,
             constructed: 0,
-            uncaught: UNCAUGHT.get(),
+            uncaught: uncaught(),
         }
     }
 
@@ -435,7 +507,7 @@ impl<F: FnMut(usize)> ElementsGuard<F> {
 
 impl<F: FnMut(usize)> Drop for ElementsGuard<F> {
     fn drop(&mut self) {
-        if UNCAUGHT.get() > self.uncaught {
+        if uncaught() > self.uncaught {
             for index in (0..self.constructed).rev() {
                 (self.destroy)(index);
             }

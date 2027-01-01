@@ -238,9 +238,10 @@ fn main_0() -> i32 {
                 {
                     temporary!(__tmp_2: Value<Noisy > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                     {
+                        let __object = v.as_pointer();
                         temporary!(__tmp_2, Noisy::constructor_1(__tmp_2.as_pointer(), i));
                         Vec_Noisy__std_allocator_Noisy__::push(
-                            LvalueRef::bind(v.as_pointer()),
+                            LvalueRef::bind(__object),
                             LvalueRef::bind(__tmp_2.as_pointer()),
                         )
                     }

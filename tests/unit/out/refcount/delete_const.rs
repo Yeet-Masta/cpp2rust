@@ -793,12 +793,13 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     let mut s: Ptr<std_set_int__std_less_int___std_allocator_int__> = {
-        let __p = Ptr::alloc(
-            <std_set_int__std_less_int___std_allocator_int__ as ZeroInitialization>::zero_init(),
-        );
+        temporary!(__tmp_3: Value<Box<[ i32 ]> > = Rc::new(RefCell::new((0..2).map(|_| ZeroInitialization::zero_init()).collect())));
+        temporary!(__tmp_2: Value<CxxInitializerList<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
-            temporary!(__tmp_3: Value<Box<[ i32 ]> > = Rc::new(RefCell::new((0..2).map(|_| ZeroInitialization::zero_init()).collect())));
-            temporary!(__tmp_2: Value<CxxInitializerList<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            let __p = Ptr::alloc(
+                <std_set_int__std_less_int___std_allocator_int__ as ZeroInitialization>::zero_init(
+                ),
+            );
             std_set_int__std_less_int___std_allocator_int__::constructor_11(
                 __p.clone(),
                 ParameterObject::bind(temporary!(
@@ -808,9 +809,9 @@ fn main_0() -> i32 {
                         2
                     )))
                 )),
-            )
-        };
-        __p
+            );
+            __p
+        }
     };
     printf!(b"%zu\n", {
         std___cpp2rust_tree_int__int__std___cpp2rust_key_of_set_int___std_less_int___std_allocator_int___true_::size ( LvalueRef::bind(field_ptr!(s , __base) ) , )
@@ -839,9 +840,9 @@ fn main_0() -> i32 {
         }
     };
     let mut v: Ptr<CxxVector<Vec<i8>>> = {
-        let __p = Ptr::alloc(<CxxVector<Vec<i8>> as ZeroInitialization>::zero_init());
+        temporary!(__tmp_4: Value<Box<[ Vec<i8> ]> > = Rc::new(RefCell::new((0..1).map(|_| ZeroInitialization::zero_init()).collect())));
         {
-            temporary!(__tmp_4: Value<Box<[ Vec<i8> ]> > = Rc::new(RefCell::new((0..1).map(|_| ZeroInitialization::zero_init()).collect())));
+            let __p = Ptr::alloc(<CxxVector<Vec<i8>> as ZeroInitialization>::zero_init());
             CxxVector::construct(
                 __p.clone(),
                 (((Rc::new(RefCell::new(CxxInitializerList::new(
@@ -857,9 +858,9 @@ fn main_0() -> i32 {
                 ))))
                 .as_pointer())
                 .bind_parameter_object(),),
-            )
-        };
-        __p
+            );
+            __p
+        }
     };
     {
         let __p = (v).clone();

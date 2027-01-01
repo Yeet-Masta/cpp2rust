@@ -48,6 +48,7 @@ impl std_bitset_10__reference {
     pub unsafe fn flip(this: LvalueRef<Self>) -> LvalueRef<std_bitset_10__reference> {
         let this = this.as_ptr() as *mut std_bitset_10__reference;
         {
+            let __object = &raw mut (*(*this).set_);
             let _pos: usize = (*this).pos_;
             let _value: bool = !({
                 let _pos: usize = (*this).pos_;
@@ -56,7 +57,7 @@ impl std_bitset_10__reference {
                     _pos,
                 )
             });
-            std_bitset_10_::__assign(LvalueRef::bind(&raw mut (*(*this).set_)), _pos, _value)
+            std_bitset_10_::__assign(LvalueRef::bind(__object), _pos, _value)
         };
         return LvalueRef::bind(&mut (*this));
     }
@@ -73,9 +74,10 @@ impl CopyAssignable for std_bitset_10__reference {
         let this = this.as_ptr() as *mut std_bitset_10__reference;
         let other = other.as_ptr() as *const std_bitset_10__reference;
         {
+            let __object = &raw mut (*(*this).set_);
             let _pos: usize = (*this).pos_;
             std_bitset_10_::__assign(
-                LvalueRef::bind(&raw mut (*(*this).set_)),
+                LvalueRef::bind(__object),
                 _pos,
                 std_bitset_10__reference::to_bool(LvalueRef::bind(&raw const (*other))),
             )
@@ -316,9 +318,10 @@ impl std_bitset_10_ {
             c"bitset::flip: __position (which is ".as_ptr(),
         );
         {
+            let __object = this;
             let _pos: usize = pos;
             let _value: bool = !(std_bitset_10_::__get(LvalueRef::bind((this).cast_const()), pos));
-            std_bitset_10_::__assign(LvalueRef::bind(this), _pos, _value)
+            std_bitset_10_::__assign(LvalueRef::bind(__object), _pos, _value)
         };
         return LvalueRef::bind(&mut (*this));
     }
@@ -1327,9 +1330,10 @@ unsafe fn main_0() -> i32 {
             c"%zu %d\n".as_ptr() as *const libc::c_char,
             std_bitset_70_::count(LvalueRef::bind(&raw const big)),
             ({
+                let __object = &raw const big;
                 temporary!(__tmp_28 = <std_bitset_70_>::default());
                 std_bitset_70_::operator_eq(
-                    LvalueRef::bind(&raw const big),
+                    LvalueRef::bind(__object),
                     LvalueRef::bind(&mut __tmp_28),
                 )
             }) as i32,

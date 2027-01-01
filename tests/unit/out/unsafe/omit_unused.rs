@@ -36,9 +36,6 @@ impl Shape {
             if __type == ::std::any::TypeId::of::<()>() {
                 return __p.cast();
             }
-            if __type == ::std::any::TypeId::of::<Shape>() {
-                return __p.cast();
-            }
             ::core::ptr::null_mut()
         },
         __delete: |_| pure_virtual_call(),
@@ -100,9 +97,6 @@ impl Square {
             }
             if __type == ::std::any::TypeId::of::<Square>() {
                 return __p.cast();
-            }
-            if __type == ::std::any::TypeId::of::<Shape>() {
-                return (base_ptr!(__p, __base) as *mut Shape).cast();
             }
             ::core::ptr::null_mut()
         },

@@ -153,13 +153,6 @@ impl p2_pointer_to_virtual_member_function_bytes_round_trip_DeclaresVirtual {
                 if __type == ::std::any::TypeId::of::<()>() {
                     return Some(Box::new(__p.to_any().clone()));
                 }
-                if __type
-                    == ::std::any::TypeId::of::<
-                        p2_pointer_to_virtual_member_function_bytes_round_trip_DeclaresVirtual,
-                    >()
-                {
-                    return Some(Box::new(__p.clone()));
-                }
                 None
             },
             run: |__this| {
@@ -240,15 +233,6 @@ impl p2_pointer_to_virtual_member_function_bytes_round_trip_OverridesVirtual {
                     >()
                 {
                     return Some(Box::new(__p.clone()));
-                }
-                if __type
-                    == ::std::any::TypeId::of::<
-                        p2_pointer_to_virtual_member_function_bytes_round_trip_DeclaresVirtual,
-                    >()
-                {
-                    return Some(Box::new(
-                        (__p).map_non_null(|__p| field_ptr!(__p, __base)).clone(),
-                    ));
                 }
                 None
             },

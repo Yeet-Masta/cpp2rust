@@ -184,12 +184,6 @@ impl p6_pointer_to_virtual_member_function_DeclaresVirtual {
                 if __type == ::std::any::TypeId::of::<()>() {
                     return __p.cast();
                 }
-                if __type
-                    == ::std::any::TypeId::of::<p6_pointer_to_virtual_member_function_DeclaresVirtual>(
-                    )
-                {
-                    return __p.cast();
-                }
                 ::core::ptr::null_mut()
             },
             run: |__this| unsafe {
@@ -268,14 +262,6 @@ impl p6_pointer_to_virtual_member_function_OverridesVirtual {
                     >()
                 {
                     return __p.cast();
-                }
-                if __type
-                    == ::std::any::TypeId::of::<p6_pointer_to_virtual_member_function_DeclaresVirtual>(
-                    )
-                {
-                    return (base_ptr!(__p, __base)
-                        as *mut p6_pointer_to_virtual_member_function_DeclaresVirtual)
-                        .cast();
                 }
                 ::core::ptr::null_mut()
             },

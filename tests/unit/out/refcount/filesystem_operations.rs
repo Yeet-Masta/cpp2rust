@@ -32,9 +32,6 @@ impl std_exception {
             if __type == ::std::any::TypeId::of::<()>() {
                 return Some(Box::new(__p.to_any().clone()));
             }
-            if __type == ::std::any::TypeId::of::<std_exception>() {
-                return Some(Box::new(__p.clone()));
-            }
             None
         },
         __delete: |__this| {
@@ -2913,8 +2910,7 @@ impl std_type_info {
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
-#[derive(CppRecord, Destructible, Memberwise)]
-#[virtual_delete]
+#[derive(CppRecord, Memberwise)]
 #[memberwise(copy_assign, move_assign)]
 #[byte_size(40)]
 pub struct std_logic_error {
@@ -2936,11 +2932,6 @@ impl std_logic_error {
             }
             if __type == ::std::any::TypeId::of::<std_logic_error>() {
                 return Some(Box::new(__p.clone()));
-            }
-            if __type == ::std::any::TypeId::of::<std_exception>() {
-                return Some(Box::new(
-                    (__p).map_non_null(|__p| field_ptr!(__p, __base)).clone(),
-                ));
             }
             None
         },
@@ -3071,6 +3062,17 @@ impl std_logic_error {
         });
     }
 }
+impl Destructible for std_logic_error {
+    fn destroy(this: LvalueRef<Self>) {
+        let this = this.as_pointer();
+        field!(field!(this, __base), __vptr).write(VPtr::new(&std_logic_error::__VTABLE_0));
+        Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, __what)));
+        Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, __base)));
+    }
+    fn delete_object(this: Ptr<Self>) {
+        Self::delete_virtual(this)
+    }
+}
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
@@ -3099,13 +3101,6 @@ impl std_length_error {
             if __type == ::std::any::TypeId::of::<std_logic_error>() {
                 return Some(Box::new(
                     (__p).map_non_null(|__p| field_ptr!(__p, __base)).clone(),
-                ));
-            }
-            if __type == ::std::any::TypeId::of::<std_exception>() {
-                return Some(Box::new(
-                    (__p)
-                        .map_non_null(|__p| field_ptr!(field_ptr!(__p, __base), __base))
-                        .clone(),
                 ));
             }
             None
@@ -3231,13 +3226,6 @@ impl std_out_of_range {
                     (__p).map_non_null(|__p| field_ptr!(__p, __base)).clone(),
                 ));
             }
-            if __type == ::std::any::TypeId::of::<std_exception>() {
-                return Some(Box::new(
-                    (__p)
-                        .map_non_null(|__p| field_ptr!(field_ptr!(__p, __base), __base))
-                        .clone(),
-                ));
-            }
             None
         },
         __delete: |__this| {
@@ -3334,8 +3322,7 @@ impl std_out_of_range {
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
-#[derive(CppRecord, Destructible, Memberwise)]
-#[virtual_delete]
+#[derive(CppRecord, Memberwise)]
 #[memberwise(copy_assign, move_assign)]
 #[byte_size(40)]
 pub struct std_runtime_error {
@@ -3357,11 +3344,6 @@ impl std_runtime_error {
             }
             if __type == ::std::any::TypeId::of::<std_runtime_error>() {
                 return Some(Box::new(__p.clone()));
-            }
-            if __type == ::std::any::TypeId::of::<std_exception>() {
-                return Some(Box::new(
-                    (__p).map_non_null(|__p| field_ptr!(__p, __base)).clone(),
-                ));
             }
             None
         },
@@ -3492,6 +3474,17 @@ impl std_runtime_error {
         });
     }
 }
+impl Destructible for std_runtime_error {
+    fn destroy(this: LvalueRef<Self>) {
+        let this = this.as_pointer();
+        field!(field!(this, __base), __vptr).write(VPtr::new(&std_runtime_error::__VTABLE_0));
+        Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, __what)));
+        Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, __base)));
+    }
+    fn delete_object(this: Ptr<Self>) {
+        Self::delete_virtual(this)
+    }
+}
 #[derive(TypeTraits)]
 #[is_three_way_comparable]
 #[derive(CppRecord, Destructible)]
@@ -3526,9 +3519,6 @@ impl std_error_category {
             let __p = __this;
             if __type == ::std::any::TypeId::of::<()>() {
                 return Some(Box::new(__p.to_any().clone()));
-            }
-            if __type == ::std::any::TypeId::of::<std_error_category>() {
-                return Some(Box::new(__p.clone()));
             }
             None
         },
@@ -3940,11 +3930,6 @@ impl std___cpp2rust_generic_category {
             if __type == ::std::any::TypeId::of::<std___cpp2rust_generic_category>() {
                 return Some(Box::new(__p.clone()));
             }
-            if __type == ::std::any::TypeId::of::<std_error_category>() {
-                return Some(Box::new(
-                    (__p).map_non_null(|__p| field_ptr!(__p, __base)).clone(),
-                ));
-            }
             None
         },
         __delete: |__this| {
@@ -4064,11 +4049,6 @@ impl std___cpp2rust_system_category {
             }
             if __type == ::std::any::TypeId::of::<std___cpp2rust_system_category>() {
                 return Some(Box::new(__p.clone()));
-            }
-            if __type == ::std::any::TypeId::of::<std_error_category>() {
-                return Some(Box::new(
-                    (__p).map_non_null(|__p| field_ptr!(__p, __base)).clone(),
-                ));
             }
             None
         },
@@ -4237,13 +4217,6 @@ impl std_system_error {
             if __type == ::std::any::TypeId::of::<std_runtime_error>() {
                 return Some(Box::new(
                     (__p).map_non_null(|__p| field_ptr!(__p, __base)).clone(),
-                ));
-            }
-            if __type == ::std::any::TypeId::of::<std_exception>() {
-                return Some(Box::new(
-                    (__p)
-                        .map_non_null(|__p| field_ptr!(field_ptr!(__p, __base), __base))
-                        .clone(),
                 ));
             }
             None
@@ -4981,9 +4954,6 @@ impl std___control_block {
             if __type == ::std::any::TypeId::of::<()>() {
                 return Some(Box::new(__p.to_any().clone()));
             }
-            if __type == ::std::any::TypeId::of::<std___control_block>() {
-                return Some(Box::new(__p.clone()));
-            }
             None
         },
         __delete: |_| pure_virtual_call(),
@@ -5121,11 +5091,6 @@ impl std___pointer_block_std_filesystem___cpp2rust_directory_ {
                 )
             {
                 return Some(Box::new(__p.clone()));
-            }
-            if __type == ::std::any::TypeId::of::<std___control_block>() {
-                return Some(Box::new(
-                    (__p).map_non_null(|__p| field_ptr!(__p, __base)).clone(),
-                ));
             }
             None
         },
@@ -5290,11 +5255,6 @@ impl std___pointer_block_std_filesystem___cpp2rust_directory_stack_ {
                 >()
             {
                 return Some(Box::new(__p.clone()));
-            }
-            if __type == ::std::any::TypeId::of::<std___control_block>() {
-                return Some(Box::new(
-                    (__p).map_non_null(|__p| field_ptr!(__p, __base)).clone(),
-                ));
             }
             None
         },
@@ -5504,13 +5464,19 @@ pub fn operator_div_53(
 ) {
     let a = a.const_cast();
     let b = b.const_cast();
-    let result: Value<std_filesystem_path> = Rc::new(RefCell::new((*a.upgrade().deref()).clone()));
-    let _dtor_result = DestroyGuard::new(&result);
+    let result: Ptr<std_filesystem_path> = __return.clone();
+    __return.write((*a.upgrade().deref()).clone());
+    let _returned_result = ::libcc2rs::ReturnGuard::new({
+        let __object = __return.clone();
+        move || {
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__object.offset(0)));
+        }
+    });
     std_filesystem_path::operator_div_assign(
-        LvalueRef::bind(result.as_pointer()),
+        LvalueRef::bind((result).clone()),
         LvalueRef::bind((b).clone()),
     );
-    std_filesystem_path::constructor_3(__return.clone(), RvalueRef::bind(result.as_pointer()));
+    _returned_result.release();
     return;
 }
 pub fn operator_eq_54(
@@ -6114,6 +6080,7 @@ impl std_filesystem_path {
         return {
             temporary!(__tmp_87: Value<std_filesystem_path > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             {
+                let __object = this.clone();
                 temporary!(
                     __tmp_87,
                     std_filesystem_path::constructor_5(
@@ -6123,7 +6090,7 @@ impl std_filesystem_path {
                     )
                 );
                 std_filesystem_path::compare_47(
-                    LvalueRef::bind(this.clone()),
+                    LvalueRef::bind(__object),
                     LvalueRef::bind(__tmp_87.as_pointer()),
                 )
             }
@@ -6137,6 +6104,7 @@ impl std_filesystem_path {
         return {
             temporary!(__tmp_88: Value<std_filesystem_path > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             {
+                let __object = this.clone();
                 temporary!(
                     __tmp_88,
                     std_filesystem_path::constructor_6(
@@ -6146,7 +6114,7 @@ impl std_filesystem_path {
                     )
                 );
                 std_filesystem_path::compare_47(
-                    LvalueRef::bind(this.clone()),
+                    LvalueRef::bind(__object),
                     LvalueRef::bind(__tmp_88.as_pointer()),
                 )
             }
@@ -6157,6 +6125,7 @@ impl std_filesystem_path {
         return {
             temporary!(__tmp_89: Value<std_filesystem_path > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             {
+                let __object = this.clone();
                 temporary!(
                     __tmp_89,
                     std_filesystem_path::constructor_7(
@@ -6166,7 +6135,7 @@ impl std_filesystem_path {
                     )
                 );
                 std_filesystem_path::compare_47(
-                    LvalueRef::bind(this.clone()),
+                    LvalueRef::bind(__object),
                     LvalueRef::bind(__tmp_89.as_pointer()),
                 )
             }
@@ -6577,7 +6546,18 @@ impl std_filesystem_path {
         s: LvalueRef<Const<Vec<i8>>>,
     ) {
         let s = s.const_cast();
-        object!(result, std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::constructor_1());
+        let result: Ptr<
+            std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__,
+        > = __return.clone();
+        std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::constructor_1(
+            __return.clone(),
+        );
+        let _returned_result = ::libcc2rs::ReturnGuard::new({
+            let __object = __return.clone();
+            move || {
+                Destructible::destroy(ReferenceBinding::bind_lvalue(__object.offset(0)));
+            }
+        });
         let mut i: usize = 0_usize;
         'loop_: while { i } < { (*s.upgrade().deref()).len() - 1 } {
             let mut first: u32 = ((index!(s, i).read()) as u8) as u32;
@@ -6609,14 +6589,11 @@ impl std_filesystem_path {
                 }
             }
             ({
-                std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::push_back ( LvalueRef::bind(result .as_pointer() ) ,   c as i32   , )
+                std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::push_back ( LvalueRef::bind((result ).clone()) ,   c as i32   , )
             });
             i = { (i).wrapping_add(length) };
         }
-        std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::constructor_4(
-            __return.clone(),
-            RvalueRef::bind(result.as_pointer()),
-        );
+        _returned_result.release();
         return;
     }
 }
@@ -6751,14 +6728,16 @@ impl std_filesystem_path_iterator {
         mut _a0: i32,
     ) {
         let this = this.as_pointer();
-        let old: Value<std_filesystem_path_iterator> =
-            Rc::new(RefCell::new((*this.upgrade().deref()).clone()));
-        let _dtor_old = DestroyGuard::new(&old);
+        let old: Ptr<std_filesystem_path_iterator> = __return.clone();
+        __return.write((*this.upgrade().deref()).clone());
+        let _returned_old = ::libcc2rs::ReturnGuard::new({
+            let __object = __return.clone();
+            move || {
+                Destructible::destroy(ReferenceBinding::bind_lvalue(__object.offset(0)));
+            }
+        });
         std_filesystem_path_iterator::operator_inc_5(LvalueRef::bind((this).clone()));
-        std_filesystem_path_iterator::constructor_5(
-            __return.clone(),
-            RvalueRef::bind(old.as_pointer()),
-        );
+        _returned_old.release();
         return;
     }
     pub fn operator_dec_7(this: LvalueRef<Self>) -> LvalueRef<std_filesystem_path_iterator> {
@@ -6805,14 +6784,16 @@ impl std_filesystem_path_iterator {
         mut _a0: i32,
     ) {
         let this = this.as_pointer();
-        let old: Value<std_filesystem_path_iterator> =
-            Rc::new(RefCell::new((*this.upgrade().deref()).clone()));
-        let _dtor_old = DestroyGuard::new(&old);
+        let old: Ptr<std_filesystem_path_iterator> = __return.clone();
+        __return.write((*this.upgrade().deref()).clone());
+        let _returned_old = ::libcc2rs::ReturnGuard::new({
+            let __object = __return.clone();
+            move || {
+                Destructible::destroy(ReferenceBinding::bind_lvalue(__object.offset(0)));
+            }
+        });
         std_filesystem_path_iterator::operator_dec_7(LvalueRef::bind((this).clone()));
-        std_filesystem_path_iterator::constructor_5(
-            __return.clone(),
-            RvalueRef::bind(old.as_pointer()),
-        );
+        _returned_old.release();
         return;
     }
     fn skip_separators(this: LvalueRef<Self>, s: LvalueRef<Const<Vec<i8>>>) {
@@ -7299,7 +7280,14 @@ impl std_filesystem_path {
             );
             return;
         }
-        object!(result, std_filesystem_path::constructor_1());
+        let result: Ptr<std_filesystem_path> = __return.clone();
+        std_filesystem_path::constructor_1(__return.clone());
+        let _returned_result = ::libcc2rs::ReturnGuard::new({
+            let __object = __return.clone();
+            move || {
+                Destructible::destroy(ReferenceBinding::bind_lvalue(__object.offset(0)));
+            }
+        });
         if depth >= 0 {
             'loop_: while depth > 0 {
                 'for_body: {
@@ -7315,7 +7303,7 @@ impl std_filesystem_path {
                                 )
                             );
                             std_filesystem_path::operator_div_assign(
-                                LvalueRef::bind(result.as_pointer()),
+                                LvalueRef::bind((result).clone()),
                                 LvalueRef::bind(__tmp_104.as_pointer()),
                             )
                         }
@@ -7331,7 +7319,7 @@ impl std_filesystem_path {
             } {
                 'for_body: {
                     std_filesystem_path::operator_div_assign(
-                        LvalueRef::bind(result.as_pointer()),
+                        LvalueRef::bind((result).clone()),
                         LvalueRef::bind(
                             ({
                                 std_filesystem_path_iterator::operator_deref(LvalueRef::bind(
@@ -7345,7 +7333,7 @@ impl std_filesystem_path {
                 std_filesystem_path_iterator::operator_inc_5(LvalueRef::bind(a.as_pointer()));
             }
         }
-        std_filesystem_path::constructor_3(__return.clone(), RvalueRef::bind(result.as_pointer()));
+        _returned_result.release();
         return;
     }
 }
@@ -7398,15 +7386,6 @@ impl std_filesystem_filesystem_error {
                 return Some(Box::new(
                     (__p)
                         .map_non_null(|__p| field_ptr!(field_ptr!(__p, __base), __base))
-                        .clone(),
-                ));
-            }
-            if __type == ::std::any::TypeId::of::<std_exception>() {
-                return Some(Box::new(
-                    (__p)
-                        .map_non_null(|__p| {
-                            field_ptr!(field_ptr!(field_ptr!(__p, __base), __base), __base)
-                        })
                         .clone(),
                 ));
             }
@@ -8198,13 +8177,13 @@ pub fn status_89(p: LvalueRef<Const<std_filesystem_path>>) -> std_filesystem_fil
     if ({ std_filesystem_file_status::type_3(LvalueRef::bind(result.as_pointer())) })
         == std_filesystem_file_type_none
     {
-        ::libcc2rs::throw(
-            {
-                let __p = Ptr::alloc(
-                    <std_filesystem_filesystem_error as ZeroInitialization>::zero_init(),
-                );
+        {
+            temporary!(__tmp_111: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            ::libcc2rs::throw(
                 {
-                    temporary!(__tmp_111: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                    let __p = Ptr::alloc(
+                        <std_filesystem_filesystem_error as ZeroInitialization>::zero_init(),
+                    );
                     std_filesystem_filesystem_error::constructor_2(
                         __p.clone(),
                         LvalueRef::bind(temporary!(
@@ -8217,26 +8196,28 @@ pub fn status_89(p: LvalueRef<Const<std_filesystem_path>>) -> std_filesystem_fil
                         )),
                         LvalueRef::bind((p).clone()),
                         { (*ec.borrow()).clone() },
-                    )
-                };
-                __p
-            },
-            "filesystem_error",
-            [
-                ("NSt10filesystem16filesystem_errorE", |__p| Box::new(__p)),
-                ("St12system_error", |__p| {
-                    Box::new((__p).map_non_null(|__p| field_ptr!(__p, __base)))
-                }),
-                ("St13runtime_error", |__p| {
-                    Box::new((__p).map_non_null(|__p| field_ptr!(field_ptr!(__p, __base), __base)))
-                }),
-                ("St9exception", |__p| {
-                    Box::new((__p).map_non_null(|__p| {
-                        field_ptr!(field_ptr!(field_ptr!(__p, __base), __base), __base)
-                    }))
-                }),
-            ],
-        );
+                    );
+                    __p
+                },
+                "filesystem_error",
+                [
+                    ("NSt10filesystem16filesystem_errorE", |__p| Box::new(__p)),
+                    ("St12system_error", |__p| {
+                        Box::new((__p).map_non_null(|__p| field_ptr!(__p, __base)))
+                    }),
+                    ("St13runtime_error", |__p| {
+                        Box::new(
+                            (__p).map_non_null(|__p| field_ptr!(field_ptr!(__p, __base), __base)),
+                        )
+                    }),
+                    ("St9exception", |__p| {
+                        Box::new((__p).map_non_null(|__p| {
+                            field_ptr!(field_ptr!(field_ptr!(__p, __base), __base), __base)
+                        }))
+                    }),
+                ],
+            )
+        };
     }
     return *result.borrow();
 }
@@ -8267,13 +8248,13 @@ pub fn symlink_status_91(p: LvalueRef<Const<std_filesystem_path>>) -> std_filesy
     if ({ std_filesystem_file_status::type_3(LvalueRef::bind(result.as_pointer())) })
         == std_filesystem_file_type_none
     {
-        ::libcc2rs::throw(
-            {
-                let __p = Ptr::alloc(
-                    <std_filesystem_filesystem_error as ZeroInitialization>::zero_init(),
-                );
+        {
+            temporary!(__tmp_112: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            ::libcc2rs::throw(
                 {
-                    temporary!(__tmp_112: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                    let __p = Ptr::alloc(
+                        <std_filesystem_filesystem_error as ZeroInitialization>::zero_init(),
+                    );
                     std_filesystem_filesystem_error::constructor_2(
                         __p.clone(),
                         LvalueRef::bind(temporary!(
@@ -8287,26 +8268,28 @@ pub fn symlink_status_91(p: LvalueRef<Const<std_filesystem_path>>) -> std_filesy
                         )),
                         LvalueRef::bind((p).clone()),
                         { (*ec.borrow()).clone() },
-                    )
-                };
-                __p
-            },
-            "filesystem_error",
-            [
-                ("NSt10filesystem16filesystem_errorE", |__p| Box::new(__p)),
-                ("St12system_error", |__p| {
-                    Box::new((__p).map_non_null(|__p| field_ptr!(__p, __base)))
-                }),
-                ("St13runtime_error", |__p| {
-                    Box::new((__p).map_non_null(|__p| field_ptr!(field_ptr!(__p, __base), __base)))
-                }),
-                ("St9exception", |__p| {
-                    Box::new((__p).map_non_null(|__p| {
-                        field_ptr!(field_ptr!(field_ptr!(__p, __base), __base), __base)
-                    }))
-                }),
-            ],
-        );
+                    );
+                    __p
+                },
+                "filesystem_error",
+                [
+                    ("NSt10filesystem16filesystem_errorE", |__p| Box::new(__p)),
+                    ("St12system_error", |__p| {
+                        Box::new((__p).map_non_null(|__p| field_ptr!(__p, __base)))
+                    }),
+                    ("St13runtime_error", |__p| {
+                        Box::new(
+                            (__p).map_non_null(|__p| field_ptr!(field_ptr!(__p, __base), __base)),
+                        )
+                    }),
+                    ("St9exception", |__p| {
+                        Box::new((__p).map_non_null(|__p| {
+                            field_ptr!(field_ptr!(field_ptr!(__p, __base), __base), __base)
+                        }))
+                    }),
+                ],
+            )
+        };
     }
     return *result.borrow();
 }
@@ -8415,13 +8398,13 @@ pub fn file_size_101(p: LvalueRef<Const<std_filesystem_path>>) -> u64 {
         )
     };
     if { std_error_code::to_bool(LvalueRef::bind(ec.as_pointer())) } {
-        ::libcc2rs::throw(
-            {
-                let __p = Ptr::alloc(
-                    <std_filesystem_filesystem_error as ZeroInitialization>::zero_init(),
-                );
+        {
+            temporary!(__tmp_115: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            ::libcc2rs::throw(
                 {
-                    temporary!(__tmp_115: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                    let __p = Ptr::alloc(
+                        <std_filesystem_filesystem_error as ZeroInitialization>::zero_init(),
+                    );
                     std_filesystem_filesystem_error::constructor_2(
                         __p.clone(),
                         LvalueRef::bind(temporary!(
@@ -8435,26 +8418,28 @@ pub fn file_size_101(p: LvalueRef<Const<std_filesystem_path>>) -> u64 {
                         )),
                         LvalueRef::bind((p).clone()),
                         { (*ec.borrow()).clone() },
-                    )
-                };
-                __p
-            },
-            "filesystem_error",
-            [
-                ("NSt10filesystem16filesystem_errorE", |__p| Box::new(__p)),
-                ("St12system_error", |__p| {
-                    Box::new((__p).map_non_null(|__p| field_ptr!(__p, __base)))
-                }),
-                ("St13runtime_error", |__p| {
-                    Box::new((__p).map_non_null(|__p| field_ptr!(field_ptr!(__p, __base), __base)))
-                }),
-                ("St9exception", |__p| {
-                    Box::new((__p).map_non_null(|__p| {
-                        field_ptr!(field_ptr!(field_ptr!(__p, __base), __base), __base)
-                    }))
-                }),
-            ],
-        );
+                    );
+                    __p
+                },
+                "filesystem_error",
+                [
+                    ("NSt10filesystem16filesystem_errorE", |__p| Box::new(__p)),
+                    ("St12system_error", |__p| {
+                        Box::new((__p).map_non_null(|__p| field_ptr!(__p, __base)))
+                    }),
+                    ("St13runtime_error", |__p| {
+                        Box::new(
+                            (__p).map_non_null(|__p| field_ptr!(field_ptr!(__p, __base), __base)),
+                        )
+                    }),
+                    ("St9exception", |__p| {
+                        Box::new((__p).map_non_null(|__p| {
+                            field_ptr!(field_ptr!(field_ptr!(__p, __base), __base), __base)
+                        }))
+                    }),
+                ],
+            )
+        };
     }
     return result;
 }
@@ -8499,13 +8484,13 @@ pub fn hard_link_count_103(p: LvalueRef<Const<std_filesystem_path>>) -> u64 {
         )
     };
     if { std_error_code::to_bool(LvalueRef::bind(ec.as_pointer())) } {
-        ::libcc2rs::throw(
-            {
-                let __p = Ptr::alloc(
-                    <std_filesystem_filesystem_error as ZeroInitialization>::zero_init(),
-                );
+        {
+            temporary!(__tmp_118: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            ::libcc2rs::throw(
                 {
-                    temporary!(__tmp_118: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                    let __p = Ptr::alloc(
+                        <std_filesystem_filesystem_error as ZeroInitialization>::zero_init(),
+                    );
                     std_filesystem_filesystem_error::constructor_2(
                         __p.clone(),
                         LvalueRef::bind(temporary!(
@@ -8519,26 +8504,28 @@ pub fn hard_link_count_103(p: LvalueRef<Const<std_filesystem_path>>) -> u64 {
                         )),
                         LvalueRef::bind((p).clone()),
                         { (*ec.borrow()).clone() },
-                    )
-                };
-                __p
-            },
-            "filesystem_error",
-            [
-                ("NSt10filesystem16filesystem_errorE", |__p| Box::new(__p)),
-                ("St12system_error", |__p| {
-                    Box::new((__p).map_non_null(|__p| field_ptr!(__p, __base)))
-                }),
-                ("St13runtime_error", |__p| {
-                    Box::new((__p).map_non_null(|__p| field_ptr!(field_ptr!(__p, __base), __base)))
-                }),
-                ("St9exception", |__p| {
-                    Box::new((__p).map_non_null(|__p| {
-                        field_ptr!(field_ptr!(field_ptr!(__p, __base), __base), __base)
-                    }))
-                }),
-            ],
-        );
+                    );
+                    __p
+                },
+                "filesystem_error",
+                [
+                    ("NSt10filesystem16filesystem_errorE", |__p| Box::new(__p)),
+                    ("St12system_error", |__p| {
+                        Box::new((__p).map_non_null(|__p| field_ptr!(__p, __base)))
+                    }),
+                    ("St13runtime_error", |__p| {
+                        Box::new(
+                            (__p).map_non_null(|__p| field_ptr!(field_ptr!(__p, __base), __base)),
+                        )
+                    }),
+                    ("St9exception", |__p| {
+                        Box::new((__p).map_non_null(|__p| {
+                            field_ptr!(field_ptr!(field_ptr!(__p, __base), __base), __base)
+                        }))
+                    }),
+                ],
+            )
+        };
     }
     return result;
 }pub fn last_write_time_104 ( p: LvalueRef<Const<std_filesystem_path >>, ec: LvalueRef<std_error_code >, ) -> std_chrono_time_point_std_filesystem___file_clock__std_chrono_duration_long__std_ratio_1__1000000000___{
@@ -8613,13 +8600,13 @@ pub fn hard_link_count_103(p: LvalueRef<Const<std_filesystem_path>>) -> u64 {
     let ec: Value<std_error_code> = Rc::new(RefCell::new(<std_error_code>::default()));
     let mut result : std_chrono_time_point_std_filesystem___file_clock__std_chrono_duration_long__std_ratio_1__1000000000___ =   { last_write_time_104 ( LvalueRef ::bind ( (p ).clone() ) , LvalueRef ::bind ( ec .as_pointer() ) , ) }   ;
     if { std_error_code::to_bool(LvalueRef::bind(ec.as_pointer())) } {
-        ::libcc2rs::throw(
-            {
-                let __p = Ptr::alloc(
-                    <std_filesystem_filesystem_error as ZeroInitialization>::zero_init(),
-                );
+        {
+            temporary!(__tmp_126: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            ::libcc2rs::throw(
                 {
-                    temporary!(__tmp_126: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                    let __p = Ptr::alloc(
+                        <std_filesystem_filesystem_error as ZeroInitialization>::zero_init(),
+                    );
                     std_filesystem_filesystem_error::constructor_2(
                         __p.clone(),
                         LvalueRef::bind(temporary!(
@@ -8633,26 +8620,28 @@ pub fn hard_link_count_103(p: LvalueRef<Const<std_filesystem_path>>) -> u64 {
                         )),
                         LvalueRef::bind((p).clone()),
                         { (*ec.borrow()).clone() },
-                    )
-                };
-                __p
-            },
-            "filesystem_error",
-            [
-                ("NSt10filesystem16filesystem_errorE", |__p| Box::new(__p)),
-                ("St12system_error", |__p| {
-                    Box::new((__p).map_non_null(|__p| field_ptr!(__p, __base)))
-                }),
-                ("St13runtime_error", |__p| {
-                    Box::new((__p).map_non_null(|__p| field_ptr!(field_ptr!(__p, __base), __base)))
-                }),
-                ("St9exception", |__p| {
-                    Box::new((__p).map_non_null(|__p| {
-                        field_ptr!(field_ptr!(field_ptr!(__p, __base), __base), __base)
-                    }))
-                }),
-            ],
-        );
+                    );
+                    __p
+                },
+                "filesystem_error",
+                [
+                    ("NSt10filesystem16filesystem_errorE", |__p| Box::new(__p)),
+                    ("St12system_error", |__p| {
+                        Box::new((__p).map_non_null(|__p| field_ptr!(__p, __base)))
+                    }),
+                    ("St13runtime_error", |__p| {
+                        Box::new(
+                            (__p).map_non_null(|__p| field_ptr!(field_ptr!(__p, __base), __base)),
+                        )
+                    }),
+                    ("St9exception", |__p| {
+                        Box::new((__p).map_non_null(|__p| {
+                            field_ptr!(field_ptr!(field_ptr!(__p, __base), __base), __base)
+                        }))
+                    }),
+                ],
+            )
+        };
     }
     return result;
 }
@@ -8740,13 +8729,13 @@ pub fn last_write_time_107(
         )
     };
     if { std_error_code::to_bool(LvalueRef::bind(ec.as_pointer())) } {
-        ::libcc2rs::throw(
-            {
-                let __p = Ptr::alloc(
-                    <std_filesystem_filesystem_error as ZeroInitialization>::zero_init(),
-                );
+        {
+            temporary!(__tmp_131: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            ::libcc2rs::throw(
                 {
-                    temporary!(__tmp_131: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                    let __p = Ptr::alloc(
+                        <std_filesystem_filesystem_error as ZeroInitialization>::zero_init(),
+                    );
                     std_filesystem_filesystem_error::constructor_2(
                         __p.clone(),
                         LvalueRef::bind(temporary!(
@@ -8760,26 +8749,28 @@ pub fn last_write_time_107(
                         )),
                         LvalueRef::bind((p).clone()),
                         { (*ec.borrow()).clone() },
-                    )
-                };
-                __p
-            },
-            "filesystem_error",
-            [
-                ("NSt10filesystem16filesystem_errorE", |__p| Box::new(__p)),
-                ("St12system_error", |__p| {
-                    Box::new((__p).map_non_null(|__p| field_ptr!(__p, __base)))
-                }),
-                ("St13runtime_error", |__p| {
-                    Box::new((__p).map_non_null(|__p| field_ptr!(field_ptr!(__p, __base), __base)))
-                }),
-                ("St9exception", |__p| {
-                    Box::new((__p).map_non_null(|__p| {
-                        field_ptr!(field_ptr!(field_ptr!(__p, __base), __base), __base)
-                    }))
-                }),
-            ],
-        );
+                    );
+                    __p
+                },
+                "filesystem_error",
+                [
+                    ("NSt10filesystem16filesystem_errorE", |__p| Box::new(__p)),
+                    ("St12system_error", |__p| {
+                        Box::new((__p).map_non_null(|__p| field_ptr!(__p, __base)))
+                    }),
+                    ("St13runtime_error", |__p| {
+                        Box::new(
+                            (__p).map_non_null(|__p| field_ptr!(field_ptr!(__p, __base), __base)),
+                        )
+                    }),
+                    ("St9exception", |__p| {
+                        Box::new((__p).map_non_null(|__p| {
+                            field_ptr!(field_ptr!(field_ptr!(__p, __base), __base), __base)
+                        }))
+                    }),
+                ],
+            )
+        };
     }
 }
 pub fn current_path_108(__return: Ptr<std_filesystem_path>, ec: LvalueRef<std_error_code>) {
@@ -8793,30 +8784,42 @@ pub fn current_path_108(__return: Ptr<std_filesystem_path>, ec: LvalueRef<std_er
         return;
     }
     ({ std_error_code::clear(LvalueRef::bind((ec).clone())) });
-    object!(
-        result,
-        std_filesystem_path::constructor_7(
-            (buffer).clone(),
-            std_filesystem_path_format_auto_format
-        )
+    let result: Ptr<std_filesystem_path> = __return.clone();
+    std_filesystem_path::constructor_7(
+        __return.clone(),
+        (buffer).clone(),
+        std_filesystem_path_format_auto_format,
     );
+    let _returned_result = ::libcc2rs::ReturnGuard::new({
+        let __object = __return.clone();
+        move || {
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__object.offset(0)));
+        }
+    });
     libcc2rs::c_free((buffer).to_any());
-    std_filesystem_path::constructor_3(__return.clone(), RvalueRef::bind(result.as_pointer()));
+    _returned_result.release();
     return;
 }
 pub fn current_path_109(__return: Ptr<std_filesystem_path>) {
     let ec: Value<std_error_code> = Rc::new(RefCell::new(<std_error_code>::default()));
-    object!(result, std_filesystem_path, |result| ({
-        current_path_108(result.clone(), LvalueRef::bind(ec.as_pointer()))
-    }));
+    let result: Ptr<std_filesystem_path> = __return.clone();
+    {
+        current_path_108(__return.clone(), LvalueRef::bind(ec.as_pointer()))
+    };
+    let _returned_result = ::libcc2rs::ReturnGuard::new({
+        let __object = __return.clone();
+        move || {
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__object.offset(0)));
+        }
+    });
     if { std_error_code::to_bool(LvalueRef::bind(ec.as_pointer())) } {
-        ::libcc2rs::throw(
-            {
-                let __p = Ptr::alloc(
-                    <std_filesystem_filesystem_error as ZeroInitialization>::zero_init(),
-                );
+        {
+            temporary!(__tmp_132: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            ::libcc2rs::throw(
                 {
-                    temporary!(__tmp_132: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                    let __p = Ptr::alloc(
+                        <std_filesystem_filesystem_error as ZeroInitialization>::zero_init(),
+                    );
                     std_filesystem_filesystem_error::constructor_1(
                         __p.clone(),
                         LvalueRef::bind(temporary!(
@@ -8829,28 +8832,30 @@ pub fn current_path_109(__return: Ptr<std_filesystem_path>) {
                             }))
                         )),
                         { (*ec.borrow()).clone() },
-                    )
-                };
-                __p
-            },
-            "filesystem_error",
-            [
-                ("NSt10filesystem16filesystem_errorE", |__p| Box::new(__p)),
-                ("St12system_error", |__p| {
-                    Box::new((__p).map_non_null(|__p| field_ptr!(__p, __base)))
-                }),
-                ("St13runtime_error", |__p| {
-                    Box::new((__p).map_non_null(|__p| field_ptr!(field_ptr!(__p, __base), __base)))
-                }),
-                ("St9exception", |__p| {
-                    Box::new((__p).map_non_null(|__p| {
-                        field_ptr!(field_ptr!(field_ptr!(__p, __base), __base), __base)
-                    }))
-                }),
-            ],
-        );
+                    );
+                    __p
+                },
+                "filesystem_error",
+                [
+                    ("NSt10filesystem16filesystem_errorE", |__p| Box::new(__p)),
+                    ("St12system_error", |__p| {
+                        Box::new((__p).map_non_null(|__p| field_ptr!(__p, __base)))
+                    }),
+                    ("St13runtime_error", |__p| {
+                        Box::new(
+                            (__p).map_non_null(|__p| field_ptr!(field_ptr!(__p, __base), __base)),
+                        )
+                    }),
+                    ("St9exception", |__p| {
+                        Box::new((__p).map_non_null(|__p| {
+                            field_ptr!(field_ptr!(field_ptr!(__p, __base), __base), __base)
+                        }))
+                    }),
+                ],
+            )
+        };
     }
-    std_filesystem_path::constructor_3(__return.clone(), RvalueRef::bind(result.as_pointer()));
+    _returned_result.release();
     return;
 }
 pub fn current_path_110(p: LvalueRef<Const<std_filesystem_path>>, ec: LvalueRef<std_error_code>) {
@@ -8877,13 +8882,13 @@ pub fn current_path_111(p: LvalueRef<Const<std_filesystem_path>>) {
         )
     };
     if { std_error_code::to_bool(LvalueRef::bind(ec.as_pointer())) } {
-        ::libcc2rs::throw(
-            {
-                let __p = Ptr::alloc(
-                    <std_filesystem_filesystem_error as ZeroInitialization>::zero_init(),
-                );
+        {
+            temporary!(__tmp_133: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            ::libcc2rs::throw(
                 {
-                    temporary!(__tmp_133: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                    let __p = Ptr::alloc(
+                        <std_filesystem_filesystem_error as ZeroInitialization>::zero_init(),
+                    );
                     std_filesystem_filesystem_error::constructor_1(
                         __p.clone(),
                         LvalueRef::bind(temporary!(
@@ -8896,26 +8901,28 @@ pub fn current_path_111(p: LvalueRef<Const<std_filesystem_path>>) {
                             }))
                         )),
                         { (*ec.borrow()).clone() },
-                    )
-                };
-                __p
-            },
-            "filesystem_error",
-            [
-                ("NSt10filesystem16filesystem_errorE", |__p| Box::new(__p)),
-                ("St12system_error", |__p| {
-                    Box::new((__p).map_non_null(|__p| field_ptr!(__p, __base)))
-                }),
-                ("St13runtime_error", |__p| {
-                    Box::new((__p).map_non_null(|__p| field_ptr!(field_ptr!(__p, __base), __base)))
-                }),
-                ("St9exception", |__p| {
-                    Box::new((__p).map_non_null(|__p| {
-                        field_ptr!(field_ptr!(field_ptr!(__p, __base), __base), __base)
-                    }))
-                }),
-            ],
-        );
+                    );
+                    __p
+                },
+                "filesystem_error",
+                [
+                    ("NSt10filesystem16filesystem_errorE", |__p| Box::new(__p)),
+                    ("St12system_error", |__p| {
+                        Box::new((__p).map_non_null(|__p| field_ptr!(__p, __base)))
+                    }),
+                    ("St13runtime_error", |__p| {
+                        Box::new(
+                            (__p).map_non_null(|__p| field_ptr!(field_ptr!(__p, __base), __base)),
+                        )
+                    }),
+                    ("St9exception", |__p| {
+                        Box::new((__p).map_non_null(|__p| {
+                            field_ptr!(field_ptr!(field_ptr!(__p, __base), __base), __base)
+                        }))
+                    }),
+                ],
+            )
+        };
     }
 }
 pub fn absolute_112(
@@ -8937,34 +8944,48 @@ pub fn absolute_112(
         __return.write((*p.upgrade().deref()).clone());
         return;
     }
-    object!(result, std_filesystem_path, |result| ({
-        current_path_108(result.clone(), LvalueRef::bind((ec).clone()))
-    }));
+    let result: Ptr<std_filesystem_path> = __return.clone();
+    {
+        current_path_108(__return.clone(), LvalueRef::bind((ec).clone()))
+    };
+    let _returned_result = ::libcc2rs::ReturnGuard::new({
+        let __object = __return.clone();
+        move || {
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__object.offset(0)));
+        }
+    });
     std_filesystem_path::operator_div_assign(
-        LvalueRef::bind(result.as_pointer()),
+        LvalueRef::bind((result).clone()),
         LvalueRef::bind((p).clone()),
     );
-    std_filesystem_path::constructor_3(__return.clone(), RvalueRef::bind(result.as_pointer()));
+    _returned_result.release();
     return;
 }
 pub fn absolute_113(__return: Ptr<std_filesystem_path>, p: LvalueRef<Const<std_filesystem_path>>) {
     let p = p.const_cast();
     let ec: Value<std_error_code> = Rc::new(RefCell::new(<std_error_code>::default()));
-    object!(result, std_filesystem_path, |result| ({
+    let result: Ptr<std_filesystem_path> = __return.clone();
+    {
         absolute_112(
-            result.clone(),
+            __return.clone(),
             LvalueRef::bind((p).clone()),
             LvalueRef::bind(ec.as_pointer()),
         )
-    }));
+    };
+    let _returned_result = ::libcc2rs::ReturnGuard::new({
+        let __object = __return.clone();
+        move || {
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__object.offset(0)));
+        }
+    });
     if { std_error_code::to_bool(LvalueRef::bind(ec.as_pointer())) } {
-        ::libcc2rs::throw(
-            {
-                let __p = Ptr::alloc(
-                    <std_filesystem_filesystem_error as ZeroInitialization>::zero_init(),
-                );
+        {
+            temporary!(__tmp_134: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            ::libcc2rs::throw(
                 {
-                    temporary!(__tmp_134: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                    let __p = Ptr::alloc(
+                        <std_filesystem_filesystem_error as ZeroInitialization>::zero_init(),
+                    );
                     std_filesystem_filesystem_error::constructor_2(
                         __p.clone(),
                         LvalueRef::bind(temporary!(
@@ -8978,28 +8999,30 @@ pub fn absolute_113(__return: Ptr<std_filesystem_path>, p: LvalueRef<Const<std_f
                         )),
                         LvalueRef::bind((p).clone()),
                         { (*ec.borrow()).clone() },
-                    )
-                };
-                __p
-            },
-            "filesystem_error",
-            [
-                ("NSt10filesystem16filesystem_errorE", |__p| Box::new(__p)),
-                ("St12system_error", |__p| {
-                    Box::new((__p).map_non_null(|__p| field_ptr!(__p, __base)))
-                }),
-                ("St13runtime_error", |__p| {
-                    Box::new((__p).map_non_null(|__p| field_ptr!(field_ptr!(__p, __base), __base)))
-                }),
-                ("St9exception", |__p| {
-                    Box::new((__p).map_non_null(|__p| {
-                        field_ptr!(field_ptr!(field_ptr!(__p, __base), __base), __base)
-                    }))
-                }),
-            ],
-        );
+                    );
+                    __p
+                },
+                "filesystem_error",
+                [
+                    ("NSt10filesystem16filesystem_errorE", |__p| Box::new(__p)),
+                    ("St12system_error", |__p| {
+                        Box::new((__p).map_non_null(|__p| field_ptr!(__p, __base)))
+                    }),
+                    ("St13runtime_error", |__p| {
+                        Box::new(
+                            (__p).map_non_null(|__p| field_ptr!(field_ptr!(__p, __base), __base)),
+                        )
+                    }),
+                    ("St9exception", |__p| {
+                        Box::new((__p).map_non_null(|__p| {
+                            field_ptr!(field_ptr!(field_ptr!(__p, __base), __base), __base)
+                        }))
+                    }),
+                ],
+            )
+        };
     }
-    std_filesystem_path::constructor_3(__return.clone(), RvalueRef::bind(result.as_pointer()));
+    _returned_result.release();
     return;
 }
 pub fn canonical_114(
@@ -9035,35 +9058,47 @@ pub fn canonical_114(
         return;
     }
     ({ std_error_code::clear(LvalueRef::bind((ec).clone())) });
-    object!(
-        result,
-        std_filesystem_path::constructor_7(
-            (buffer).clone(),
-            std_filesystem_path_format_auto_format
-        )
+    let result: Ptr<std_filesystem_path> = __return.clone();
+    std_filesystem_path::constructor_7(
+        __return.clone(),
+        (buffer).clone(),
+        std_filesystem_path_format_auto_format,
     );
+    let _returned_result = ::libcc2rs::ReturnGuard::new({
+        let __object = __return.clone();
+        move || {
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__object.offset(0)));
+        }
+    });
     libcc2rs::c_free((buffer).to_any());
-    std_filesystem_path::constructor_3(__return.clone(), RvalueRef::bind(result.as_pointer()));
+    _returned_result.release();
     return;
 }
 pub fn canonical_115(__return: Ptr<std_filesystem_path>, p: LvalueRef<Const<std_filesystem_path>>) {
     let p = p.const_cast();
     let ec: Value<std_error_code> = Rc::new(RefCell::new(<std_error_code>::default()));
-    object!(result, std_filesystem_path, |result| ({
+    let result: Ptr<std_filesystem_path> = __return.clone();
+    {
         canonical_114(
-            result.clone(),
+            __return.clone(),
             LvalueRef::bind((p).clone()),
             LvalueRef::bind(ec.as_pointer()),
         )
-    }));
+    };
+    let _returned_result = ::libcc2rs::ReturnGuard::new({
+        let __object = __return.clone();
+        move || {
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__object.offset(0)));
+        }
+    });
     if { std_error_code::to_bool(LvalueRef::bind(ec.as_pointer())) } {
-        ::libcc2rs::throw(
-            {
-                let __p = Ptr::alloc(
-                    <std_filesystem_filesystem_error as ZeroInitialization>::zero_init(),
-                );
+        {
+            temporary!(__tmp_135: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            ::libcc2rs::throw(
                 {
-                    temporary!(__tmp_135: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                    let __p = Ptr::alloc(
+                        <std_filesystem_filesystem_error as ZeroInitialization>::zero_init(),
+                    );
                     std_filesystem_filesystem_error::constructor_2(
                         __p.clone(),
                         LvalueRef::bind(temporary!(
@@ -9077,28 +9112,30 @@ pub fn canonical_115(__return: Ptr<std_filesystem_path>, p: LvalueRef<Const<std_
                         )),
                         LvalueRef::bind((p).clone()),
                         { (*ec.borrow()).clone() },
-                    )
-                };
-                __p
-            },
-            "filesystem_error",
-            [
-                ("NSt10filesystem16filesystem_errorE", |__p| Box::new(__p)),
-                ("St12system_error", |__p| {
-                    Box::new((__p).map_non_null(|__p| field_ptr!(__p, __base)))
-                }),
-                ("St13runtime_error", |__p| {
-                    Box::new((__p).map_non_null(|__p| field_ptr!(field_ptr!(__p, __base), __base)))
-                }),
-                ("St9exception", |__p| {
-                    Box::new((__p).map_non_null(|__p| {
-                        field_ptr!(field_ptr!(field_ptr!(__p, __base), __base), __base)
-                    }))
-                }),
-            ],
-        );
+                    );
+                    __p
+                },
+                "filesystem_error",
+                [
+                    ("NSt10filesystem16filesystem_errorE", |__p| Box::new(__p)),
+                    ("St12system_error", |__p| {
+                        Box::new((__p).map_non_null(|__p| field_ptr!(__p, __base)))
+                    }),
+                    ("St13runtime_error", |__p| {
+                        Box::new(
+                            (__p).map_non_null(|__p| field_ptr!(field_ptr!(__p, __base), __base)),
+                        )
+                    }),
+                    ("St9exception", |__p| {
+                        Box::new((__p).map_non_null(|__p| {
+                            field_ptr!(field_ptr!(field_ptr!(__p, __base), __base), __base)
+                        }))
+                    }),
+                ],
+            )
+        };
     }
-    std_filesystem_path::constructor_3(__return.clone(), RvalueRef::bind(result.as_pointer()));
+    _returned_result.release();
     return;
 }
 pub fn weakly_canonical_116(
@@ -9220,21 +9257,28 @@ pub fn weakly_canonical_117(
 ) {
     let p = p.const_cast();
     let ec: Value<std_error_code> = Rc::new(RefCell::new(<std_error_code>::default()));
-    object!(result, std_filesystem_path, |result| ({
+    let result: Ptr<std_filesystem_path> = __return.clone();
+    {
         weakly_canonical_116(
-            result.clone(),
+            __return.clone(),
             LvalueRef::bind((p).clone()),
             LvalueRef::bind(ec.as_pointer()),
         )
-    }));
+    };
+    let _returned_result = ::libcc2rs::ReturnGuard::new({
+        let __object = __return.clone();
+        move || {
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__object.offset(0)));
+        }
+    });
     if { std_error_code::to_bool(LvalueRef::bind(ec.as_pointer())) } {
-        ::libcc2rs::throw(
-            {
-                let __p = Ptr::alloc(
-                    <std_filesystem_filesystem_error as ZeroInitialization>::zero_init(),
-                );
+        {
+            temporary!(__tmp_137: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            ::libcc2rs::throw(
                 {
-                    temporary!(__tmp_137: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                    let __p = Ptr::alloc(
+                        <std_filesystem_filesystem_error as ZeroInitialization>::zero_init(),
+                    );
                     std_filesystem_filesystem_error::constructor_2(
                         __p.clone(),
                         LvalueRef::bind(temporary!(
@@ -9248,28 +9292,30 @@ pub fn weakly_canonical_117(
                         )),
                         LvalueRef::bind((p).clone()),
                         { (*ec.borrow()).clone() },
-                    )
-                };
-                __p
-            },
-            "filesystem_error",
-            [
-                ("NSt10filesystem16filesystem_errorE", |__p| Box::new(__p)),
-                ("St12system_error", |__p| {
-                    Box::new((__p).map_non_null(|__p| field_ptr!(__p, __base)))
-                }),
-                ("St13runtime_error", |__p| {
-                    Box::new((__p).map_non_null(|__p| field_ptr!(field_ptr!(__p, __base), __base)))
-                }),
-                ("St9exception", |__p| {
-                    Box::new((__p).map_non_null(|__p| {
-                        field_ptr!(field_ptr!(field_ptr!(__p, __base), __base), __base)
-                    }))
-                }),
-            ],
-        );
+                    );
+                    __p
+                },
+                "filesystem_error",
+                [
+                    ("NSt10filesystem16filesystem_errorE", |__p| Box::new(__p)),
+                    ("St12system_error", |__p| {
+                        Box::new((__p).map_non_null(|__p| field_ptr!(__p, __base)))
+                    }),
+                    ("St13runtime_error", |__p| {
+                        Box::new(
+                            (__p).map_non_null(|__p| field_ptr!(field_ptr!(__p, __base), __base)),
+                        )
+                    }),
+                    ("St9exception", |__p| {
+                        Box::new((__p).map_non_null(|__p| {
+                            field_ptr!(field_ptr!(field_ptr!(__p, __base), __base), __base)
+                        }))
+                    }),
+                ],
+            )
+        };
     }
-    std_filesystem_path::constructor_3(__return.clone(), RvalueRef::bind(result.as_pointer()));
+    _returned_result.release();
     return;
 }
 pub fn relative_118(
@@ -9435,13 +9481,13 @@ pub fn equivalent_121(
         )
     };
     if { std_error_code::to_bool(LvalueRef::bind(ec.as_pointer())) } {
-        ::libcc2rs::throw(
-            {
-                let __p = Ptr::alloc(
-                    <std_filesystem_filesystem_error as ZeroInitialization>::zero_init(),
-                );
+        {
+            temporary!(__tmp_146: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            ::libcc2rs::throw(
                 {
-                    temporary!(__tmp_146: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                    let __p = Ptr::alloc(
+                        <std_filesystem_filesystem_error as ZeroInitialization>::zero_init(),
+                    );
                     std_filesystem_filesystem_error::constructor_3(
                         __p.clone(),
                         LvalueRef::bind(temporary!(
@@ -9457,26 +9503,28 @@ pub fn equivalent_121(
                         LvalueRef::bind((p1).clone()),
                         LvalueRef::bind((p2).clone()),
                         { (*ec.borrow()).clone() },
-                    )
-                };
-                __p
-            },
-            "filesystem_error",
-            [
-                ("NSt10filesystem16filesystem_errorE", |__p| Box::new(__p)),
-                ("St12system_error", |__p| {
-                    Box::new((__p).map_non_null(|__p| field_ptr!(__p, __base)))
-                }),
-                ("St13runtime_error", |__p| {
-                    Box::new((__p).map_non_null(|__p| field_ptr!(field_ptr!(__p, __base), __base)))
-                }),
-                ("St9exception", |__p| {
-                    Box::new((__p).map_non_null(|__p| {
-                        field_ptr!(field_ptr!(field_ptr!(__p, __base), __base), __base)
-                    }))
-                }),
-            ],
-        );
+                    );
+                    __p
+                },
+                "filesystem_error",
+                [
+                    ("NSt10filesystem16filesystem_errorE", |__p| Box::new(__p)),
+                    ("St12system_error", |__p| {
+                        Box::new((__p).map_non_null(|__p| field_ptr!(__p, __base)))
+                    }),
+                    ("St13runtime_error", |__p| {
+                        Box::new(
+                            (__p).map_non_null(|__p| field_ptr!(field_ptr!(__p, __base), __base)),
+                        )
+                    }),
+                    ("St9exception", |__p| {
+                        Box::new((__p).map_non_null(|__p| {
+                            field_ptr!(field_ptr!(field_ptr!(__p, __base), __base), __base)
+                        }))
+                    }),
+                ],
+            )
+        };
     }
     return result;
 }
@@ -9526,21 +9574,28 @@ pub fn read_symlink_123(
 ) {
     let p = p.const_cast();
     let ec: Value<std_error_code> = Rc::new(RefCell::new(<std_error_code>::default()));
-    object!(result, std_filesystem_path, |result| ({
+    let result: Ptr<std_filesystem_path> = __return.clone();
+    {
         read_symlink_122(
-            result.clone(),
+            __return.clone(),
             LvalueRef::bind((p).clone()),
             LvalueRef::bind(ec.as_pointer()),
         )
-    }));
+    };
+    let _returned_result = ::libcc2rs::ReturnGuard::new({
+        let __object = __return.clone();
+        move || {
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__object.offset(0)));
+        }
+    });
     if { std_error_code::to_bool(LvalueRef::bind(ec.as_pointer())) } {
-        ::libcc2rs::throw(
-            {
-                let __p = Ptr::alloc(
-                    <std_filesystem_filesystem_error as ZeroInitialization>::zero_init(),
-                );
+        {
+            temporary!(__tmp_149: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            ::libcc2rs::throw(
                 {
-                    temporary!(__tmp_149: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                    let __p = Ptr::alloc(
+                        <std_filesystem_filesystem_error as ZeroInitialization>::zero_init(),
+                    );
                     std_filesystem_filesystem_error::constructor_2(
                         __p.clone(),
                         LvalueRef::bind(temporary!(
@@ -9553,28 +9608,30 @@ pub fn read_symlink_123(
                         )),
                         LvalueRef::bind((p).clone()),
                         { (*ec.borrow()).clone() },
-                    )
-                };
-                __p
-            },
-            "filesystem_error",
-            [
-                ("NSt10filesystem16filesystem_errorE", |__p| Box::new(__p)),
-                ("St12system_error", |__p| {
-                    Box::new((__p).map_non_null(|__p| field_ptr!(__p, __base)))
-                }),
-                ("St13runtime_error", |__p| {
-                    Box::new((__p).map_non_null(|__p| field_ptr!(field_ptr!(__p, __base), __base)))
-                }),
-                ("St9exception", |__p| {
-                    Box::new((__p).map_non_null(|__p| {
-                        field_ptr!(field_ptr!(field_ptr!(__p, __base), __base), __base)
-                    }))
-                }),
-            ],
-        );
+                    );
+                    __p
+                },
+                "filesystem_error",
+                [
+                    ("NSt10filesystem16filesystem_errorE", |__p| Box::new(__p)),
+                    ("St12system_error", |__p| {
+                        Box::new((__p).map_non_null(|__p| field_ptr!(__p, __base)))
+                    }),
+                    ("St13runtime_error", |__p| {
+                        Box::new(
+                            (__p).map_non_null(|__p| field_ptr!(field_ptr!(__p, __base), __base)),
+                        )
+                    }),
+                    ("St9exception", |__p| {
+                        Box::new((__p).map_non_null(|__p| {
+                            field_ptr!(field_ptr!(field_ptr!(__p, __base), __base), __base)
+                        }))
+                    }),
+                ],
+            )
+        };
     }
-    std_filesystem_path::constructor_3(__return.clone(), RvalueRef::bind(result.as_pointer()));
+    _returned_result.release();
     return;
 }
 pub fn create_symlink_124(
@@ -9615,13 +9672,13 @@ pub fn create_symlink_125(
         )
     };
     if { std_error_code::to_bool(LvalueRef::bind(ec.as_pointer())) } {
-        ::libcc2rs::throw(
-            {
-                let __p = Ptr::alloc(
-                    <std_filesystem_filesystem_error as ZeroInitialization>::zero_init(),
-                );
+        {
+            temporary!(__tmp_150: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            ::libcc2rs::throw(
                 {
-                    temporary!(__tmp_150: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                    let __p = Ptr::alloc(
+                        <std_filesystem_filesystem_error as ZeroInitialization>::zero_init(),
+                    );
                     std_filesystem_filesystem_error::constructor_3(
                         __p.clone(),
                         LvalueRef::bind(temporary!(
@@ -9636,26 +9693,28 @@ pub fn create_symlink_125(
                         LvalueRef::bind((to).clone()),
                         LvalueRef::bind((new_symlink).clone()),
                         { (*ec.borrow()).clone() },
-                    )
-                };
-                __p
-            },
-            "filesystem_error",
-            [
-                ("NSt10filesystem16filesystem_errorE", |__p| Box::new(__p)),
-                ("St12system_error", |__p| {
-                    Box::new((__p).map_non_null(|__p| field_ptr!(__p, __base)))
-                }),
-                ("St13runtime_error", |__p| {
-                    Box::new((__p).map_non_null(|__p| field_ptr!(field_ptr!(__p, __base), __base)))
-                }),
-                ("St9exception", |__p| {
-                    Box::new((__p).map_non_null(|__p| {
-                        field_ptr!(field_ptr!(field_ptr!(__p, __base), __base), __base)
-                    }))
-                }),
-            ],
-        );
+                    );
+                    __p
+                },
+                "filesystem_error",
+                [
+                    ("NSt10filesystem16filesystem_errorE", |__p| Box::new(__p)),
+                    ("St12system_error", |__p| {
+                        Box::new((__p).map_non_null(|__p| field_ptr!(__p, __base)))
+                    }),
+                    ("St13runtime_error", |__p| {
+                        Box::new(
+                            (__p).map_non_null(|__p| field_ptr!(field_ptr!(__p, __base), __base)),
+                        )
+                    }),
+                    ("St9exception", |__p| {
+                        Box::new((__p).map_non_null(|__p| {
+                            field_ptr!(field_ptr!(field_ptr!(__p, __base), __base), __base)
+                        }))
+                    }),
+                ],
+            )
+        };
     }
 }
 pub fn create_directory_symlink_126(
@@ -9673,13 +9732,13 @@ pub fn create_directory_symlink_126(
         )
     };
     if { std_error_code::to_bool(LvalueRef::bind(ec.as_pointer())) } {
-        ::libcc2rs::throw(
-            {
-                let __p = Ptr::alloc(
-                    <std_filesystem_filesystem_error as ZeroInitialization>::zero_init(),
-                );
+        {
+            temporary!(__tmp_151: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            ::libcc2rs::throw(
                 {
-                    temporary!(__tmp_151: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                    let __p = Ptr::alloc(
+                        <std_filesystem_filesystem_error as ZeroInitialization>::zero_init(),
+                    );
                     std_filesystem_filesystem_error::constructor_3(
                         __p.clone(),
                         LvalueRef::bind(temporary!(
@@ -9695,26 +9754,28 @@ pub fn create_directory_symlink_126(
                         LvalueRef::bind((to).clone()),
                         LvalueRef::bind((new_symlink).clone()),
                         { (*ec.borrow()).clone() },
-                    )
-                };
-                __p
-            },
-            "filesystem_error",
-            [
-                ("NSt10filesystem16filesystem_errorE", |__p| Box::new(__p)),
-                ("St12system_error", |__p| {
-                    Box::new((__p).map_non_null(|__p| field_ptr!(__p, __base)))
-                }),
-                ("St13runtime_error", |__p| {
-                    Box::new((__p).map_non_null(|__p| field_ptr!(field_ptr!(__p, __base), __base)))
-                }),
-                ("St9exception", |__p| {
-                    Box::new((__p).map_non_null(|__p| {
-                        field_ptr!(field_ptr!(field_ptr!(__p, __base), __base), __base)
-                    }))
-                }),
-            ],
-        );
+                    );
+                    __p
+                },
+                "filesystem_error",
+                [
+                    ("NSt10filesystem16filesystem_errorE", |__p| Box::new(__p)),
+                    ("St12system_error", |__p| {
+                        Box::new((__p).map_non_null(|__p| field_ptr!(__p, __base)))
+                    }),
+                    ("St13runtime_error", |__p| {
+                        Box::new(
+                            (__p).map_non_null(|__p| field_ptr!(field_ptr!(__p, __base), __base)),
+                        )
+                    }),
+                    ("St9exception", |__p| {
+                        Box::new((__p).map_non_null(|__p| {
+                            field_ptr!(field_ptr!(field_ptr!(__p, __base), __base), __base)
+                        }))
+                    }),
+                ],
+            )
+        };
     }
 }
 pub fn create_hard_link_127(
@@ -9755,13 +9816,13 @@ pub fn create_hard_link_128(
         )
     };
     if { std_error_code::to_bool(LvalueRef::bind(ec.as_pointer())) } {
-        ::libcc2rs::throw(
-            {
-                let __p = Ptr::alloc(
-                    <std_filesystem_filesystem_error as ZeroInitialization>::zero_init(),
-                );
+        {
+            temporary!(__tmp_152: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            ::libcc2rs::throw(
                 {
-                    temporary!(__tmp_152: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                    let __p = Ptr::alloc(
+                        <std_filesystem_filesystem_error as ZeroInitialization>::zero_init(),
+                    );
                     std_filesystem_filesystem_error::constructor_3(
                         __p.clone(),
                         LvalueRef::bind(temporary!(
@@ -9776,26 +9837,28 @@ pub fn create_hard_link_128(
                         LvalueRef::bind((to).clone()),
                         LvalueRef::bind((new_hard_link).clone()),
                         { (*ec.borrow()).clone() },
-                    )
-                };
-                __p
-            },
-            "filesystem_error",
-            [
-                ("NSt10filesystem16filesystem_errorE", |__p| Box::new(__p)),
-                ("St12system_error", |__p| {
-                    Box::new((__p).map_non_null(|__p| field_ptr!(__p, __base)))
-                }),
-                ("St13runtime_error", |__p| {
-                    Box::new((__p).map_non_null(|__p| field_ptr!(field_ptr!(__p, __base), __base)))
-                }),
-                ("St9exception", |__p| {
-                    Box::new((__p).map_non_null(|__p| {
-                        field_ptr!(field_ptr!(field_ptr!(__p, __base), __base), __base)
-                    }))
-                }),
-            ],
-        );
+                    );
+                    __p
+                },
+                "filesystem_error",
+                [
+                    ("NSt10filesystem16filesystem_errorE", |__p| Box::new(__p)),
+                    ("St12system_error", |__p| {
+                        Box::new((__p).map_non_null(|__p| field_ptr!(__p, __base)))
+                    }),
+                    ("St13runtime_error", |__p| {
+                        Box::new(
+                            (__p).map_non_null(|__p| field_ptr!(field_ptr!(__p, __base), __base)),
+                        )
+                    }),
+                    ("St9exception", |__p| {
+                        Box::new((__p).map_non_null(|__p| {
+                            field_ptr!(field_ptr!(field_ptr!(__p, __base), __base), __base)
+                        }))
+                    }),
+                ],
+            )
+        };
     }
 }
 pub fn copy_symlink_129(
@@ -9839,13 +9902,13 @@ pub fn copy_symlink_130(
         )
     };
     if { std_error_code::to_bool(LvalueRef::bind(ec.as_pointer())) } {
-        ::libcc2rs::throw(
-            {
-                let __p = Ptr::alloc(
-                    <std_filesystem_filesystem_error as ZeroInitialization>::zero_init(),
-                );
+        {
+            temporary!(__tmp_153: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            ::libcc2rs::throw(
                 {
-                    temporary!(__tmp_153: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                    let __p = Ptr::alloc(
+                        <std_filesystem_filesystem_error as ZeroInitialization>::zero_init(),
+                    );
                     std_filesystem_filesystem_error::constructor_3(
                         __p.clone(),
                         LvalueRef::bind(temporary!(
@@ -9860,26 +9923,28 @@ pub fn copy_symlink_130(
                         LvalueRef::bind((existing).clone()),
                         LvalueRef::bind((new_symlink).clone()),
                         { (*ec.borrow()).clone() },
-                    )
-                };
-                __p
-            },
-            "filesystem_error",
-            [
-                ("NSt10filesystem16filesystem_errorE", |__p| Box::new(__p)),
-                ("St12system_error", |__p| {
-                    Box::new((__p).map_non_null(|__p| field_ptr!(__p, __base)))
-                }),
-                ("St13runtime_error", |__p| {
-                    Box::new((__p).map_non_null(|__p| field_ptr!(field_ptr!(__p, __base), __base)))
-                }),
-                ("St9exception", |__p| {
-                    Box::new((__p).map_non_null(|__p| {
-                        field_ptr!(field_ptr!(field_ptr!(__p, __base), __base), __base)
-                    }))
-                }),
-            ],
-        );
+                    );
+                    __p
+                },
+                "filesystem_error",
+                [
+                    ("NSt10filesystem16filesystem_errorE", |__p| Box::new(__p)),
+                    ("St12system_error", |__p| {
+                        Box::new((__p).map_non_null(|__p| field_ptr!(__p, __base)))
+                    }),
+                    ("St13runtime_error", |__p| {
+                        Box::new(
+                            (__p).map_non_null(|__p| field_ptr!(field_ptr!(__p, __base), __base)),
+                        )
+                    }),
+                    ("St9exception", |__p| {
+                        Box::new((__p).map_non_null(|__p| {
+                            field_ptr!(field_ptr!(field_ptr!(__p, __base), __base), __base)
+                        }))
+                    }),
+                ],
+            )
+        };
     }
 }
 pub fn __cpp2rust_create_directory_131(
@@ -9940,13 +10005,13 @@ pub fn create_directory_133(p: LvalueRef<Const<std_filesystem_path>>) -> bool {
         )
     };
     if { std_error_code::to_bool(LvalueRef::bind(ec.as_pointer())) } {
-        ::libcc2rs::throw(
-            {
-                let __p = Ptr::alloc(
-                    <std_filesystem_filesystem_error as ZeroInitialization>::zero_init(),
-                );
+        {
+            temporary!(__tmp_154: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            ::libcc2rs::throw(
                 {
-                    temporary!(__tmp_154: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                    let __p = Ptr::alloc(
+                        <std_filesystem_filesystem_error as ZeroInitialization>::zero_init(),
+                    );
                     std_filesystem_filesystem_error::constructor_2(
                         __p.clone(),
                         LvalueRef::bind(temporary!(
@@ -9960,26 +10025,28 @@ pub fn create_directory_133(p: LvalueRef<Const<std_filesystem_path>>) -> bool {
                         )),
                         LvalueRef::bind((p).clone()),
                         { (*ec.borrow()).clone() },
-                    )
-                };
-                __p
-            },
-            "filesystem_error",
-            [
-                ("NSt10filesystem16filesystem_errorE", |__p| Box::new(__p)),
-                ("St12system_error", |__p| {
-                    Box::new((__p).map_non_null(|__p| field_ptr!(__p, __base)))
-                }),
-                ("St13runtime_error", |__p| {
-                    Box::new((__p).map_non_null(|__p| field_ptr!(field_ptr!(__p, __base), __base)))
-                }),
-                ("St9exception", |__p| {
-                    Box::new((__p).map_non_null(|__p| {
-                        field_ptr!(field_ptr!(field_ptr!(__p, __base), __base), __base)
-                    }))
-                }),
-            ],
-        );
+                    );
+                    __p
+                },
+                "filesystem_error",
+                [
+                    ("NSt10filesystem16filesystem_errorE", |__p| Box::new(__p)),
+                    ("St12system_error", |__p| {
+                        Box::new((__p).map_non_null(|__p| field_ptr!(__p, __base)))
+                    }),
+                    ("St13runtime_error", |__p| {
+                        Box::new(
+                            (__p).map_non_null(|__p| field_ptr!(field_ptr!(__p, __base), __base)),
+                        )
+                    }),
+                    ("St9exception", |__p| {
+                        Box::new((__p).map_non_null(|__p| {
+                            field_ptr!(field_ptr!(field_ptr!(__p, __base), __base), __base)
+                        }))
+                    }),
+                ],
+            )
+        };
     }
     return result;
 }
@@ -10164,13 +10231,13 @@ pub fn create_directories_136(p: LvalueRef<Const<std_filesystem_path>>) -> bool 
         )
     };
     if { std_error_code::to_bool(LvalueRef::bind(ec.as_pointer())) } {
-        ::libcc2rs::throw(
-            {
-                let __p = Ptr::alloc(
-                    <std_filesystem_filesystem_error as ZeroInitialization>::zero_init(),
-                );
+        {
+            temporary!(__tmp_160: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            ::libcc2rs::throw(
                 {
-                    temporary!(__tmp_160: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                    let __p = Ptr::alloc(
+                        <std_filesystem_filesystem_error as ZeroInitialization>::zero_init(),
+                    );
                     std_filesystem_filesystem_error::constructor_2(
                         __p.clone(),
                         LvalueRef::bind(temporary!(
@@ -10184,26 +10251,28 @@ pub fn create_directories_136(p: LvalueRef<Const<std_filesystem_path>>) -> bool 
                         )),
                         LvalueRef::bind((p).clone()),
                         { (*ec.borrow()).clone() },
-                    )
-                };
-                __p
-            },
-            "filesystem_error",
-            [
-                ("NSt10filesystem16filesystem_errorE", |__p| Box::new(__p)),
-                ("St12system_error", |__p| {
-                    Box::new((__p).map_non_null(|__p| field_ptr!(__p, __base)))
-                }),
-                ("St13runtime_error", |__p| {
-                    Box::new((__p).map_non_null(|__p| field_ptr!(field_ptr!(__p, __base), __base)))
-                }),
-                ("St9exception", |__p| {
-                    Box::new((__p).map_non_null(|__p| {
-                        field_ptr!(field_ptr!(field_ptr!(__p, __base), __base), __base)
-                    }))
-                }),
-            ],
-        );
+                    );
+                    __p
+                },
+                "filesystem_error",
+                [
+                    ("NSt10filesystem16filesystem_errorE", |__p| Box::new(__p)),
+                    ("St12system_error", |__p| {
+                        Box::new((__p).map_non_null(|__p| field_ptr!(__p, __base)))
+                    }),
+                    ("St13runtime_error", |__p| {
+                        Box::new(
+                            (__p).map_non_null(|__p| field_ptr!(field_ptr!(__p, __base), __base)),
+                        )
+                    }),
+                    ("St9exception", |__p| {
+                        Box::new((__p).map_non_null(|__p| {
+                            field_ptr!(field_ptr!(field_ptr!(__p, __base), __base), __base)
+                        }))
+                    }),
+                ],
+            )
+        };
     }
     return result;
 }
@@ -10244,13 +10313,13 @@ pub fn remove_138(p: LvalueRef<Const<std_filesystem_path>>) -> bool {
         )
     };
     if { std_error_code::to_bool(LvalueRef::bind(ec.as_pointer())) } {
-        ::libcc2rs::throw(
-            {
-                let __p = Ptr::alloc(
-                    <std_filesystem_filesystem_error as ZeroInitialization>::zero_init(),
-                );
+        {
+            temporary!(__tmp_161: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            ::libcc2rs::throw(
                 {
-                    temporary!(__tmp_161: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                    let __p = Ptr::alloc(
+                        <std_filesystem_filesystem_error as ZeroInitialization>::zero_init(),
+                    );
                     std_filesystem_filesystem_error::constructor_2(
                         __p.clone(),
                         LvalueRef::bind(temporary!(
@@ -10263,26 +10332,28 @@ pub fn remove_138(p: LvalueRef<Const<std_filesystem_path>>) -> bool {
                         )),
                         LvalueRef::bind((p).clone()),
                         { (*ec.borrow()).clone() },
-                    )
-                };
-                __p
-            },
-            "filesystem_error",
-            [
-                ("NSt10filesystem16filesystem_errorE", |__p| Box::new(__p)),
-                ("St12system_error", |__p| {
-                    Box::new((__p).map_non_null(|__p| field_ptr!(__p, __base)))
-                }),
-                ("St13runtime_error", |__p| {
-                    Box::new((__p).map_non_null(|__p| field_ptr!(field_ptr!(__p, __base), __base)))
-                }),
-                ("St9exception", |__p| {
-                    Box::new((__p).map_non_null(|__p| {
-                        field_ptr!(field_ptr!(field_ptr!(__p, __base), __base), __base)
-                    }))
-                }),
-            ],
-        );
+                    );
+                    __p
+                },
+                "filesystem_error",
+                [
+                    ("NSt10filesystem16filesystem_errorE", |__p| Box::new(__p)),
+                    ("St12system_error", |__p| {
+                        Box::new((__p).map_non_null(|__p| field_ptr!(__p, __base)))
+                    }),
+                    ("St13runtime_error", |__p| {
+                        Box::new(
+                            (__p).map_non_null(|__p| field_ptr!(field_ptr!(__p, __base), __base)),
+                        )
+                    }),
+                    ("St9exception", |__p| {
+                        Box::new((__p).map_non_null(|__p| {
+                            field_ptr!(field_ptr!(field_ptr!(__p, __base), __base), __base)
+                        }))
+                    }),
+                ],
+            )
+        };
     }
     return result;
 }
@@ -10333,13 +10404,13 @@ pub fn rename_140(
         )
     };
     if { std_error_code::to_bool(LvalueRef::bind(ec.as_pointer())) } {
-        ::libcc2rs::throw(
-            {
-                let __p = Ptr::alloc(
-                    <std_filesystem_filesystem_error as ZeroInitialization>::zero_init(),
-                );
+        {
+            temporary!(__tmp_164: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            ::libcc2rs::throw(
                 {
-                    temporary!(__tmp_164: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                    let __p = Ptr::alloc(
+                        <std_filesystem_filesystem_error as ZeroInitialization>::zero_init(),
+                    );
                     std_filesystem_filesystem_error::constructor_3(
                         __p.clone(),
                         LvalueRef::bind(temporary!(
@@ -10353,26 +10424,28 @@ pub fn rename_140(
                         LvalueRef::bind((from).clone()),
                         LvalueRef::bind((to).clone()),
                         { (*ec.borrow()).clone() },
-                    )
-                };
-                __p
-            },
-            "filesystem_error",
-            [
-                ("NSt10filesystem16filesystem_errorE", |__p| Box::new(__p)),
-                ("St12system_error", |__p| {
-                    Box::new((__p).map_non_null(|__p| field_ptr!(__p, __base)))
-                }),
-                ("St13runtime_error", |__p| {
-                    Box::new((__p).map_non_null(|__p| field_ptr!(field_ptr!(__p, __base), __base)))
-                }),
-                ("St9exception", |__p| {
-                    Box::new((__p).map_non_null(|__p| {
-                        field_ptr!(field_ptr!(field_ptr!(__p, __base), __base), __base)
-                    }))
-                }),
-            ],
-        );
+                    );
+                    __p
+                },
+                "filesystem_error",
+                [
+                    ("NSt10filesystem16filesystem_errorE", |__p| Box::new(__p)),
+                    ("St12system_error", |__p| {
+                        Box::new((__p).map_non_null(|__p| field_ptr!(__p, __base)))
+                    }),
+                    ("St13runtime_error", |__p| {
+                        Box::new(
+                            (__p).map_non_null(|__p| field_ptr!(field_ptr!(__p, __base), __base)),
+                        )
+                    }),
+                    ("St9exception", |__p| {
+                        Box::new((__p).map_non_null(|__p| {
+                            field_ptr!(field_ptr!(field_ptr!(__p, __base), __base), __base)
+                        }))
+                    }),
+                ],
+            )
+        };
     }
 }
 pub fn resize_file_141(
@@ -10412,13 +10485,13 @@ pub fn resize_file_142(p: LvalueRef<Const<std_filesystem_path>>, mut size: u64) 
         )
     };
     if { std_error_code::to_bool(LvalueRef::bind(ec.as_pointer())) } {
-        ::libcc2rs::throw(
-            {
-                let __p = Ptr::alloc(
-                    <std_filesystem_filesystem_error as ZeroInitialization>::zero_init(),
-                );
+        {
+            temporary!(__tmp_165: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            ::libcc2rs::throw(
                 {
-                    temporary!(__tmp_165: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                    let __p = Ptr::alloc(
+                        <std_filesystem_filesystem_error as ZeroInitialization>::zero_init(),
+                    );
                     std_filesystem_filesystem_error::constructor_2(
                         __p.clone(),
                         LvalueRef::bind(temporary!(
@@ -10432,26 +10505,28 @@ pub fn resize_file_142(p: LvalueRef<Const<std_filesystem_path>>, mut size: u64) 
                         )),
                         LvalueRef::bind((p).clone()),
                         { (*ec.borrow()).clone() },
-                    )
-                };
-                __p
-            },
-            "filesystem_error",
-            [
-                ("NSt10filesystem16filesystem_errorE", |__p| Box::new(__p)),
-                ("St12system_error", |__p| {
-                    Box::new((__p).map_non_null(|__p| field_ptr!(__p, __base)))
-                }),
-                ("St13runtime_error", |__p| {
-                    Box::new((__p).map_non_null(|__p| field_ptr!(field_ptr!(__p, __base), __base)))
-                }),
-                ("St9exception", |__p| {
-                    Box::new((__p).map_non_null(|__p| {
-                        field_ptr!(field_ptr!(field_ptr!(__p, __base), __base), __base)
-                    }))
-                }),
-            ],
-        );
+                    );
+                    __p
+                },
+                "filesystem_error",
+                [
+                    ("NSt10filesystem16filesystem_errorE", |__p| Box::new(__p)),
+                    ("St12system_error", |__p| {
+                        Box::new((__p).map_non_null(|__p| field_ptr!(__p, __base)))
+                    }),
+                    ("St13runtime_error", |__p| {
+                        Box::new(
+                            (__p).map_non_null(|__p| field_ptr!(field_ptr!(__p, __base), __base)),
+                        )
+                    }),
+                    ("St9exception", |__p| {
+                        Box::new((__p).map_non_null(|__p| {
+                            field_ptr!(field_ptr!(field_ptr!(__p, __base), __base), __base)
+                        }))
+                    }),
+                ],
+            )
+        };
     }
 }
 pub fn permissions_143(
@@ -10545,13 +10620,13 @@ pub fn permissions_144(
         )
     };
     if { std_error_code::to_bool(LvalueRef::bind(ec.as_pointer())) } {
-        ::libcc2rs::throw(
-            {
-                let __p = Ptr::alloc(
-                    <std_filesystem_filesystem_error as ZeroInitialization>::zero_init(),
-                );
+        {
+            temporary!(__tmp_166: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            ::libcc2rs::throw(
                 {
-                    temporary!(__tmp_166: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                    let __p = Ptr::alloc(
+                        <std_filesystem_filesystem_error as ZeroInitialization>::zero_init(),
+                    );
                     std_filesystem_filesystem_error::constructor_2(
                         __p.clone(),
                         LvalueRef::bind(temporary!(
@@ -10565,26 +10640,28 @@ pub fn permissions_144(
                         )),
                         LvalueRef::bind((p).clone()),
                         { (*ec.borrow()).clone() },
-                    )
-                };
-                __p
-            },
-            "filesystem_error",
-            [
-                ("NSt10filesystem16filesystem_errorE", |__p| Box::new(__p)),
-                ("St12system_error", |__p| {
-                    Box::new((__p).map_non_null(|__p| field_ptr!(__p, __base)))
-                }),
-                ("St13runtime_error", |__p| {
-                    Box::new((__p).map_non_null(|__p| field_ptr!(field_ptr!(__p, __base), __base)))
-                }),
-                ("St9exception", |__p| {
-                    Box::new((__p).map_non_null(|__p| {
-                        field_ptr!(field_ptr!(field_ptr!(__p, __base), __base), __base)
-                    }))
-                }),
-            ],
-        );
+                    );
+                    __p
+                },
+                "filesystem_error",
+                [
+                    ("NSt10filesystem16filesystem_errorE", |__p| Box::new(__p)),
+                    ("St12system_error", |__p| {
+                        Box::new((__p).map_non_null(|__p| field_ptr!(__p, __base)))
+                    }),
+                    ("St13runtime_error", |__p| {
+                        Box::new(
+                            (__p).map_non_null(|__p| field_ptr!(field_ptr!(__p, __base), __base)),
+                        )
+                    }),
+                    ("St9exception", |__p| {
+                        Box::new((__p).map_non_null(|__p| {
+                            field_ptr!(field_ptr!(field_ptr!(__p, __base), __base), __base)
+                        }))
+                    }),
+                ],
+            )
+        };
     }
 }
 pub fn space_145(
@@ -10630,13 +10707,13 @@ pub fn space_146(p: LvalueRef<Const<std_filesystem_path>>) -> std_filesystem_spa
         )
     };
     if { std_error_code::to_bool(LvalueRef::bind(ec.as_pointer())) } {
-        ::libcc2rs::throw(
-            {
-                let __p = Ptr::alloc(
-                    <std_filesystem_filesystem_error as ZeroInitialization>::zero_init(),
-                );
+        {
+            temporary!(__tmp_167: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            ::libcc2rs::throw(
                 {
-                    temporary!(__tmp_167: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                    let __p = Ptr::alloc(
+                        <std_filesystem_filesystem_error as ZeroInitialization>::zero_init(),
+                    );
                     std_filesystem_filesystem_error::constructor_2(
                         __p.clone(),
                         LvalueRef::bind(temporary!(
@@ -10650,26 +10727,28 @@ pub fn space_146(p: LvalueRef<Const<std_filesystem_path>>) -> std_filesystem_spa
                         )),
                         LvalueRef::bind((p).clone()),
                         { (*ec.borrow()).clone() },
-                    )
-                };
-                __p
-            },
-            "filesystem_error",
-            [
-                ("NSt10filesystem16filesystem_errorE", |__p| Box::new(__p)),
-                ("St12system_error", |__p| {
-                    Box::new((__p).map_non_null(|__p| field_ptr!(__p, __base)))
-                }),
-                ("St13runtime_error", |__p| {
-                    Box::new((__p).map_non_null(|__p| field_ptr!(field_ptr!(__p, __base), __base)))
-                }),
-                ("St9exception", |__p| {
-                    Box::new((__p).map_non_null(|__p| {
-                        field_ptr!(field_ptr!(field_ptr!(__p, __base), __base), __base)
-                    }))
-                }),
-            ],
-        );
+                    );
+                    __p
+                },
+                "filesystem_error",
+                [
+                    ("NSt10filesystem16filesystem_errorE", |__p| Box::new(__p)),
+                    ("St12system_error", |__p| {
+                        Box::new((__p).map_non_null(|__p| field_ptr!(__p, __base)))
+                    }),
+                    ("St13runtime_error", |__p| {
+                        Box::new(
+                            (__p).map_non_null(|__p| field_ptr!(field_ptr!(__p, __base), __base)),
+                        )
+                    }),
+                    ("St9exception", |__p| {
+                        Box::new((__p).map_non_null(|__p| {
+                            field_ptr!(field_ptr!(field_ptr!(__p, __base), __base), __base)
+                        }))
+                    }),
+                ],
+            )
+        };
     }
     return result;
 }
@@ -10720,20 +10799,25 @@ pub fn __cpp2rust_temp_directory_path_147(
             }
         };
     }
-    object!(
-        result,
-        std_filesystem_path::constructor_7(
-            if !((directory).is_null()) {
-                (directory).clone()
-            } else {
-                Ptr::<i8>::from_string_literal(b"/tmp")
-            },
-            std_filesystem_path_format_auto_format
-        )
+    let result: Ptr<std_filesystem_path> = __return.clone();
+    std_filesystem_path::constructor_7(
+        __return.clone(),
+        if !((directory).is_null()) {
+            (directory).clone()
+        } else {
+            Ptr::<i8>::from_string_literal(b"/tmp")
+        },
+        std_filesystem_path_format_auto_format,
     );
+    let _returned_result = ::libcc2rs::ReturnGuard::new({
+        let __object = __return.clone();
+        move || {
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__object.offset(0)));
+        }
+    });
     let mut st: std_filesystem_file_status = {
         status_88(
-            LvalueRef::bind(result.as_pointer()),
+            LvalueRef::bind((result).clone()),
             LvalueRef::bind((ec).clone()),
         )
     };
@@ -10744,22 +10828,29 @@ pub fn __cpp2rust_temp_directory_path_147(
             __cpp2rust_set_84(LvalueRef::bind((ec).clone()), std_errc_not_a_directory)
         };
     }
-    __return.write((*result.borrow()).clone());
+    _returned_result.release();
     return;
 }
 pub fn temp_directory_path_148(__return: Ptr<std_filesystem_path>) {
     let ec: Value<std_error_code> = Rc::new(RefCell::new(<std_error_code>::default()));
-    object!(result, std_filesystem_path, |result| ({
-        __cpp2rust_temp_directory_path_147(result.clone(), LvalueRef::bind(ec.as_pointer()))
-    }));
+    let result: Ptr<std_filesystem_path> = __return.clone();
+    {
+        __cpp2rust_temp_directory_path_147(__return.clone(), LvalueRef::bind(ec.as_pointer()))
+    };
+    let _returned_result = ::libcc2rs::ReturnGuard::new({
+        let __object = __return.clone();
+        move || {
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__object.offset(0)));
+        }
+    });
     if { std_error_code::to_bool(LvalueRef::bind(ec.as_pointer())) } {
-        ::libcc2rs::throw(
-            {
-                let __p = Ptr::alloc(
-                    <std_filesystem_filesystem_error as ZeroInitialization>::zero_init(),
-                );
+        {
+            temporary!(__tmp_168: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            ::libcc2rs::throw(
                 {
-                    temporary!(__tmp_168: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                    let __p = Ptr::alloc(
+                        <std_filesystem_filesystem_error as ZeroInitialization>::zero_init(),
+                    );
                     std_filesystem_filesystem_error::constructor_2(
                         __p.clone(),
                         LvalueRef::bind(temporary!(
@@ -10771,30 +10862,32 @@ pub fn temp_directory_path_148(__return: Ptr<std_filesystem_path>) {
                                 __bytes
                             }))
                         )),
-                        LvalueRef::bind(result.as_pointer()),
+                        LvalueRef::bind((result).clone()),
                         { (*ec.borrow()).clone() },
-                    )
-                };
-                __p
-            },
-            "filesystem_error",
-            [
-                ("NSt10filesystem16filesystem_errorE", |__p| Box::new(__p)),
-                ("St12system_error", |__p| {
-                    Box::new((__p).map_non_null(|__p| field_ptr!(__p, __base)))
-                }),
-                ("St13runtime_error", |__p| {
-                    Box::new((__p).map_non_null(|__p| field_ptr!(field_ptr!(__p, __base), __base)))
-                }),
-                ("St9exception", |__p| {
-                    Box::new((__p).map_non_null(|__p| {
-                        field_ptr!(field_ptr!(field_ptr!(__p, __base), __base), __base)
-                    }))
-                }),
-            ],
-        );
+                    );
+                    __p
+                },
+                "filesystem_error",
+                [
+                    ("NSt10filesystem16filesystem_errorE", |__p| Box::new(__p)),
+                    ("St12system_error", |__p| {
+                        Box::new((__p).map_non_null(|__p| field_ptr!(__p, __base)))
+                    }),
+                    ("St13runtime_error", |__p| {
+                        Box::new(
+                            (__p).map_non_null(|__p| field_ptr!(field_ptr!(__p, __base), __base)),
+                        )
+                    }),
+                    ("St9exception", |__p| {
+                        Box::new((__p).map_non_null(|__p| {
+                            field_ptr!(field_ptr!(field_ptr!(__p, __base), __base), __base)
+                        }))
+                    }),
+                ],
+            )
+        };
     }
-    std_filesystem_path::constructor_3(__return.clone(), RvalueRef::bind(result.as_pointer()));
+    _returned_result.release();
     return;
 }
 pub fn operator_shl_149(
@@ -11773,13 +11866,13 @@ impl std_filesystem_directory_iterator {
             {
                 __cpp2rust_set_84(LvalueRef::bind(ec.as_pointer()), std_errc_invalid_argument)
             };
-            ::libcc2rs::throw(
-                {
-                    let __p = Ptr::alloc(
-                        <std_filesystem_filesystem_error as ZeroInitialization>::zero_init(),
-                    );
+            {
+                temporary!(__tmp_178: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                ::libcc2rs::throw(
                     {
-                        temporary!(__tmp_178: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                        let __p = Ptr::alloc(
+                            <std_filesystem_filesystem_error as ZeroInitialization>::zero_init(),
+                        );
                         std_filesystem_filesystem_error::constructor_1(
                             __p.clone(),
                             LvalueRef::bind(temporary!(
@@ -11793,28 +11886,30 @@ impl std_filesystem_directory_iterator {
                                 }))
                             )),
                             { (*ec.borrow()).clone() },
-                        )
-                    };
-                    __p
-                },
-                "filesystem_error",
-                [
-                    ("NSt10filesystem16filesystem_errorE", |__p| Box::new(__p)),
-                    ("St12system_error", |__p| {
-                        Box::new((__p).map_non_null(|__p| field_ptr!(__p, __base)))
-                    }),
-                    ("St13runtime_error", |__p| {
-                        Box::new(
-                            (__p).map_non_null(|__p| field_ptr!(field_ptr!(__p, __base), __base)),
-                        )
-                    }),
-                    ("St9exception", |__p| {
-                        Box::new((__p).map_non_null(|__p| {
-                            field_ptr!(field_ptr!(field_ptr!(__p, __base), __base), __base)
-                        }))
-                    }),
-                ],
-            );
+                        );
+                        __p
+                    },
+                    "filesystem_error",
+                    [
+                        ("NSt10filesystem16filesystem_errorE", |__p| Box::new(__p)),
+                        ("St12system_error", |__p| {
+                            Box::new((__p).map_non_null(|__p| field_ptr!(__p, __base)))
+                        }),
+                        ("St13runtime_error", |__p| {
+                            Box::new(
+                                (__p).map_non_null(|__p| {
+                                    field_ptr!(field_ptr!(__p, __base), __base)
+                                }),
+                            )
+                        }),
+                        ("St9exception", |__p| {
+                            Box::new((__p).map_non_null(|__p| {
+                                field_ptr!(field_ptr!(field_ptr!(__p, __base), __base), __base)
+                            }))
+                        }),
+                    ],
+                )
+            };
         }
         ({
             std_filesystem_directory_iterator::increment(
@@ -11823,13 +11918,13 @@ impl std_filesystem_directory_iterator {
             )
         });
         if { std_error_code::to_bool(LvalueRef::bind(ec.as_pointer())) } {
-            ::libcc2rs::throw(
-                {
-                    let __p = Ptr::alloc(
-                        <std_filesystem_filesystem_error as ZeroInitialization>::zero_init(),
-                    );
+            {
+                temporary!(__tmp_179: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                ::libcc2rs::throw(
                     {
-                        temporary!(__tmp_179: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                        let __p = Ptr::alloc(
+                            <std_filesystem_filesystem_error as ZeroInitialization>::zero_init(),
+                        );
                         std_filesystem_filesystem_error::constructor_1(
                             __p.clone(),
                             LvalueRef::bind(temporary!(
@@ -11843,28 +11938,30 @@ impl std_filesystem_directory_iterator {
                                 }))
                             )),
                             { (*ec.borrow()).clone() },
-                        )
-                    };
-                    __p
-                },
-                "filesystem_error",
-                [
-                    ("NSt10filesystem16filesystem_errorE", |__p| Box::new(__p)),
-                    ("St12system_error", |__p| {
-                        Box::new((__p).map_non_null(|__p| field_ptr!(__p, __base)))
-                    }),
-                    ("St13runtime_error", |__p| {
-                        Box::new(
-                            (__p).map_non_null(|__p| field_ptr!(field_ptr!(__p, __base), __base)),
-                        )
-                    }),
-                    ("St9exception", |__p| {
-                        Box::new((__p).map_non_null(|__p| {
-                            field_ptr!(field_ptr!(field_ptr!(__p, __base), __base), __base)
-                        }))
-                    }),
-                ],
-            );
+                        );
+                        __p
+                    },
+                    "filesystem_error",
+                    [
+                        ("NSt10filesystem16filesystem_errorE", |__p| Box::new(__p)),
+                        ("St12system_error", |__p| {
+                            Box::new((__p).map_non_null(|__p| field_ptr!(__p, __base)))
+                        }),
+                        ("St13runtime_error", |__p| {
+                            Box::new(
+                                (__p).map_non_null(|__p| {
+                                    field_ptr!(field_ptr!(__p, __base), __base)
+                                }),
+                            )
+                        }),
+                        ("St9exception", |__p| {
+                            Box::new((__p).map_non_null(|__p| {
+                                field_ptr!(field_ptr!(field_ptr!(__p, __base), __base), __base)
+                            }))
+                        }),
+                    ],
+                )
+            };
         }
         return LvalueRef::bind((this).clone());
     }
@@ -11906,22 +12003,26 @@ impl std_filesystem_directory_iterator {
         mut _a0: i32,
     ) {
         let this = this.as_pointer();
-        object!(
-            old,
-            std_filesystem___cpp2rust_directory_entry_proxy::constructor_1(LvalueRef::bind(
+        let old: Ptr<std_filesystem___cpp2rust_directory_entry_proxy> = __return.clone();
+        std_filesystem___cpp2rust_directory_entry_proxy::constructor_1(
+            __return.clone(),
+            LvalueRef::bind(
                 ({
                     std_filesystem_directory_iterator::operator_deref(LvalueRef::bind(
                         (this).clone(),
                     ))
                 })
-                .const_cast()
-            ))
+                .const_cast(),
+            ),
         );
+        let _returned_old = ::libcc2rs::ReturnGuard::new({
+            let __object = __return.clone();
+            move || {
+                Destructible::destroy(ReferenceBinding::bind_lvalue(__object.offset(0)));
+            }
+        });
         std_filesystem_directory_iterator::operator_inc_8(LvalueRef::bind((this).clone()));
-        std_filesystem___cpp2rust_directory_entry_proxy::constructor_4(
-            __return.clone(),
-            RvalueRef::bind(old.as_pointer()),
-        );
+        _returned_old.release();
         return;
     }
     fn open_11(
@@ -11994,13 +12095,13 @@ impl std_filesystem_directory_iterator {
             )
         };
         if { std_error_code::to_bool(LvalueRef::bind(ec.as_pointer())) } {
-            ::libcc2rs::throw(
-                {
-                    let __p = Ptr::alloc(
-                        <std_filesystem_filesystem_error as ZeroInitialization>::zero_init(),
-                    );
+            {
+                temporary!(__tmp_181: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                ::libcc2rs::throw(
                     {
-                        temporary!(__tmp_181: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                        let __p = Ptr::alloc(
+                            <std_filesystem_filesystem_error as ZeroInitialization>::zero_init(),
+                        );
                         std_filesystem_filesystem_error::constructor_2(
                             __p.clone(),
                             LvalueRef::bind(temporary!(
@@ -12015,28 +12116,30 @@ impl std_filesystem_directory_iterator {
                             )),
                             LvalueRef::bind((p).clone()),
                             { (*ec.borrow()).clone() },
-                        )
-                    };
-                    __p
-                },
-                "filesystem_error",
-                [
-                    ("NSt10filesystem16filesystem_errorE", |__p| Box::new(__p)),
-                    ("St12system_error", |__p| {
-                        Box::new((__p).map_non_null(|__p| field_ptr!(__p, __base)))
-                    }),
-                    ("St13runtime_error", |__p| {
-                        Box::new(
-                            (__p).map_non_null(|__p| field_ptr!(field_ptr!(__p, __base), __base)),
-                        )
-                    }),
-                    ("St9exception", |__p| {
-                        Box::new((__p).map_non_null(|__p| {
-                            field_ptr!(field_ptr!(field_ptr!(__p, __base), __base), __base)
-                        }))
-                    }),
-                ],
-            );
+                        );
+                        __p
+                    },
+                    "filesystem_error",
+                    [
+                        ("NSt10filesystem16filesystem_errorE", |__p| Box::new(__p)),
+                        ("St12system_error", |__p| {
+                            Box::new((__p).map_non_null(|__p| field_ptr!(__p, __base)))
+                        }),
+                        ("St13runtime_error", |__p| {
+                            Box::new(
+                                (__p).map_non_null(|__p| {
+                                    field_ptr!(field_ptr!(__p, __base), __base)
+                                }),
+                            )
+                        }),
+                        ("St9exception", |__p| {
+                            Box::new((__p).map_non_null(|__p| {
+                                field_ptr!(field_ptr!(field_ptr!(__p, __base), __base), __base)
+                            }))
+                        }),
+                    ],
+                )
+            };
         }
     }
     pub fn constructor_7(
@@ -12388,13 +12491,13 @@ impl std_filesystem_recursive_directory_iterator {
             )
         };
         if { std_error_code::to_bool(LvalueRef::bind(ec.as_pointer())) } {
-            ::libcc2rs::throw(
-                {
-                    let __p = Ptr::alloc(
-                        <std_filesystem_filesystem_error as ZeroInitialization>::zero_init(),
-                    );
+            {
+                temporary!(__tmp_182: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                ::libcc2rs::throw(
                     {
-                        temporary!(__tmp_182: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                        let __p = Ptr::alloc(
+                            <std_filesystem_filesystem_error as ZeroInitialization>::zero_init(),
+                        );
                         std_filesystem_filesystem_error::constructor_1(
                             __p.clone(),
                             LvalueRef::bind(temporary!(
@@ -12408,28 +12511,30 @@ impl std_filesystem_recursive_directory_iterator {
                                 }))
                             )),
                             { (*ec.borrow()).clone() },
-                        )
-                    };
-                    __p
-                },
-                "filesystem_error",
-                [
-                    ("NSt10filesystem16filesystem_errorE", |__p| Box::new(__p)),
-                    ("St12system_error", |__p| {
-                        Box::new((__p).map_non_null(|__p| field_ptr!(__p, __base)))
-                    }),
-                    ("St13runtime_error", |__p| {
-                        Box::new(
-                            (__p).map_non_null(|__p| field_ptr!(field_ptr!(__p, __base), __base)),
-                        )
-                    }),
-                    ("St9exception", |__p| {
-                        Box::new((__p).map_non_null(|__p| {
-                            field_ptr!(field_ptr!(field_ptr!(__p, __base), __base), __base)
-                        }))
-                    }),
-                ],
-            );
+                        );
+                        __p
+                    },
+                    "filesystem_error",
+                    [
+                        ("NSt10filesystem16filesystem_errorE", |__p| Box::new(__p)),
+                        ("St12system_error", |__p| {
+                            Box::new((__p).map_non_null(|__p| field_ptr!(__p, __base)))
+                        }),
+                        ("St13runtime_error", |__p| {
+                            Box::new(
+                                (__p).map_non_null(|__p| {
+                                    field_ptr!(field_ptr!(__p, __base), __base)
+                                }),
+                            )
+                        }),
+                        ("St9exception", |__p| {
+                            Box::new((__p).map_non_null(|__p| {
+                                field_ptr!(field_ptr!(field_ptr!(__p, __base), __base), __base)
+                            }))
+                        }),
+                    ],
+                )
+            };
         }
         return LvalueRef::bind((this).clone());
     }
@@ -12533,24 +12638,28 @@ impl std_filesystem_recursive_directory_iterator {
         mut _a0: i32,
     ) {
         let this = this.as_pointer();
-        object!(
-            old,
-            std_filesystem___cpp2rust_directory_entry_proxy::constructor_1(LvalueRef::bind(
+        let old: Ptr<std_filesystem___cpp2rust_directory_entry_proxy> = __return.clone();
+        std_filesystem___cpp2rust_directory_entry_proxy::constructor_1(
+            __return.clone(),
+            LvalueRef::bind(
                 ({
                     std_filesystem_recursive_directory_iterator::operator_deref(LvalueRef::bind(
                         (this).clone(),
                     ))
                 })
-                .const_cast()
-            ))
+                .const_cast(),
+            ),
         );
+        let _returned_old = ::libcc2rs::ReturnGuard::new({
+            let __object = __return.clone();
+            move || {
+                Destructible::destroy(ReferenceBinding::bind_lvalue(__object.offset(0)));
+            }
+        });
         std_filesystem_recursive_directory_iterator::operator_inc_12(LvalueRef::bind(
             (this).clone(),
         ));
-        std_filesystem___cpp2rust_directory_entry_proxy::constructor_4(
-            __return.clone(),
-            RvalueRef::bind(old.as_pointer()),
-        );
+        _returned_old.release();
         return;
     }
     pub fn pop_15(this: LvalueRef<Self>, ec: LvalueRef<std_error_code>) {
@@ -12619,13 +12728,13 @@ impl std_filesystem_recursive_directory_iterator {
             )
         };
         if { std_error_code::to_bool(LvalueRef::bind(ec.as_pointer())) } {
-            ::libcc2rs::throw(
-                {
-                    let __p = Ptr::alloc(
-                        <std_filesystem_filesystem_error as ZeroInitialization>::zero_init(),
-                    );
+            {
+                temporary!(__tmp_184: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                ::libcc2rs::throw(
                     {
-                        temporary!(__tmp_184: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                        let __p = Ptr::alloc(
+                            <std_filesystem_filesystem_error as ZeroInitialization>::zero_init(),
+                        );
                         std_filesystem_filesystem_error::constructor_1(
                             __p.clone(),
                             LvalueRef::bind(temporary!(
@@ -12636,28 +12745,30 @@ impl std_filesystem_recursive_directory_iterator {
                                 }))
                             )),
                             { (*ec.borrow()).clone() },
-                        )
-                    };
-                    __p
-                },
-                "filesystem_error",
-                [
-                    ("NSt10filesystem16filesystem_errorE", |__p| Box::new(__p)),
-                    ("St12system_error", |__p| {
-                        Box::new((__p).map_non_null(|__p| field_ptr!(__p, __base)))
-                    }),
-                    ("St13runtime_error", |__p| {
-                        Box::new(
-                            (__p).map_non_null(|__p| field_ptr!(field_ptr!(__p, __base), __base)),
-                        )
-                    }),
-                    ("St9exception", |__p| {
-                        Box::new((__p).map_non_null(|__p| {
-                            field_ptr!(field_ptr!(field_ptr!(__p, __base), __base), __base)
-                        }))
-                    }),
-                ],
-            );
+                        );
+                        __p
+                    },
+                    "filesystem_error",
+                    [
+                        ("NSt10filesystem16filesystem_errorE", |__p| Box::new(__p)),
+                        ("St12system_error", |__p| {
+                            Box::new((__p).map_non_null(|__p| field_ptr!(__p, __base)))
+                        }),
+                        ("St13runtime_error", |__p| {
+                            Box::new(
+                                (__p).map_non_null(|__p| {
+                                    field_ptr!(field_ptr!(__p, __base), __base)
+                                }),
+                            )
+                        }),
+                        ("St9exception", |__p| {
+                            Box::new((__p).map_non_null(|__p| {
+                                field_ptr!(field_ptr!(field_ptr!(__p, __base), __base), __base)
+                            }))
+                        }),
+                    ],
+                )
+            };
         }
     }
     fn skips_permission_denied(this: LvalueRef<Const<Self>>) -> bool {
@@ -12880,13 +12991,13 @@ impl std_filesystem_recursive_directory_iterator {
             )
         };
         if { std_error_code::to_bool(LvalueRef::bind(ec.as_pointer())) } {
-            ::libcc2rs::throw(
-                {
-                    let __p = Ptr::alloc(
-                        <std_filesystem_filesystem_error as ZeroInitialization>::zero_init(),
-                    );
+            {
+                temporary!(__tmp_187: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                ::libcc2rs::throw(
                     {
-                        temporary!(__tmp_187: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                        let __p = Ptr::alloc(
+                            <std_filesystem_filesystem_error as ZeroInitialization>::zero_init(),
+                        );
                         std_filesystem_filesystem_error::constructor_2(
                             __p.clone(),
                             LvalueRef::bind(temporary!(
@@ -12901,28 +13012,30 @@ impl std_filesystem_recursive_directory_iterator {
                             )),
                             LvalueRef::bind((p).clone()),
                             { (*ec.borrow()).clone() },
-                        )
-                    };
-                    __p
-                },
-                "filesystem_error",
-                [
-                    ("NSt10filesystem16filesystem_errorE", |__p| Box::new(__p)),
-                    ("St12system_error", |__p| {
-                        Box::new((__p).map_non_null(|__p| field_ptr!(__p, __base)))
-                    }),
-                    ("St13runtime_error", |__p| {
-                        Box::new(
-                            (__p).map_non_null(|__p| field_ptr!(field_ptr!(__p, __base), __base)),
-                        )
-                    }),
-                    ("St9exception", |__p| {
-                        Box::new((__p).map_non_null(|__p| {
-                            field_ptr!(field_ptr!(field_ptr!(__p, __base), __base), __base)
-                        }))
-                    }),
-                ],
-            );
+                        );
+                        __p
+                    },
+                    "filesystem_error",
+                    [
+                        ("NSt10filesystem16filesystem_errorE", |__p| Box::new(__p)),
+                        ("St12system_error", |__p| {
+                            Box::new((__p).map_non_null(|__p| field_ptr!(__p, __base)))
+                        }),
+                        ("St13runtime_error", |__p| {
+                            Box::new(
+                                (__p).map_non_null(|__p| {
+                                    field_ptr!(field_ptr!(__p, __base), __base)
+                                }),
+                            )
+                        }),
+                        ("St9exception", |__p| {
+                            Box::new((__p).map_non_null(|__p| {
+                                field_ptr!(field_ptr!(field_ptr!(__p, __base), __base), __base)
+                            }))
+                        }),
+                    ],
+                )
+            };
         }
     }
     pub fn constructor_7(
@@ -13024,13 +13137,13 @@ pub fn is_empty_157(p: LvalueRef<Const<std_filesystem_path>>) -> bool {
         )
     };
     if { std_error_code::to_bool(LvalueRef::bind(ec.as_pointer())) } {
-        ::libcc2rs::throw(
-            {
-                let __p = Ptr::alloc(
-                    <std_filesystem_filesystem_error as ZeroInitialization>::zero_init(),
-                );
+        {
+            temporary!(__tmp_190: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            ::libcc2rs::throw(
                 {
-                    temporary!(__tmp_190: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                    let __p = Ptr::alloc(
+                        <std_filesystem_filesystem_error as ZeroInitialization>::zero_init(),
+                    );
                     std_filesystem_filesystem_error::constructor_2(
                         __p.clone(),
                         LvalueRef::bind(temporary!(
@@ -13045,26 +13158,28 @@ pub fn is_empty_157(p: LvalueRef<Const<std_filesystem_path>>) -> bool {
                         )),
                         LvalueRef::bind((p).clone()),
                         { (*ec.borrow()).clone() },
-                    )
-                };
-                __p
-            },
-            "filesystem_error",
-            [
-                ("NSt10filesystem16filesystem_errorE", |__p| Box::new(__p)),
-                ("St12system_error", |__p| {
-                    Box::new((__p).map_non_null(|__p| field_ptr!(__p, __base)))
-                }),
-                ("St13runtime_error", |__p| {
-                    Box::new((__p).map_non_null(|__p| field_ptr!(field_ptr!(__p, __base), __base)))
-                }),
-                ("St9exception", |__p| {
-                    Box::new((__p).map_non_null(|__p| {
-                        field_ptr!(field_ptr!(field_ptr!(__p, __base), __base), __base)
-                    }))
-                }),
-            ],
-        );
+                    );
+                    __p
+                },
+                "filesystem_error",
+                [
+                    ("NSt10filesystem16filesystem_errorE", |__p| Box::new(__p)),
+                    ("St12system_error", |__p| {
+                        Box::new((__p).map_non_null(|__p| field_ptr!(__p, __base)))
+                    }),
+                    ("St13runtime_error", |__p| {
+                        Box::new(
+                            (__p).map_non_null(|__p| field_ptr!(field_ptr!(__p, __base), __base)),
+                        )
+                    }),
+                    ("St9exception", |__p| {
+                        Box::new((__p).map_non_null(|__p| {
+                            field_ptr!(field_ptr!(field_ptr!(__p, __base), __base), __base)
+                        }))
+                    }),
+                ],
+            )
+        };
     }
     return result;
 }
@@ -13172,13 +13287,13 @@ pub fn remove_all_159(p: LvalueRef<Const<std_filesystem_path>>) -> u64 {
         )
     };
     if { std_error_code::to_bool(LvalueRef::bind(ec.as_pointer())) } {
-        ::libcc2rs::throw(
-            {
-                let __p = Ptr::alloc(
-                    <std_filesystem_filesystem_error as ZeroInitialization>::zero_init(),
-                );
+        {
+            temporary!(__tmp_192: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            ::libcc2rs::throw(
                 {
-                    temporary!(__tmp_192: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                    let __p = Ptr::alloc(
+                        <std_filesystem_filesystem_error as ZeroInitialization>::zero_init(),
+                    );
                     std_filesystem_filesystem_error::constructor_2(
                         __p.clone(),
                         LvalueRef::bind(temporary!(
@@ -13192,26 +13307,28 @@ pub fn remove_all_159(p: LvalueRef<Const<std_filesystem_path>>) -> u64 {
                         )),
                         LvalueRef::bind((p).clone()),
                         { (*ec.borrow()).clone() },
-                    )
-                };
-                __p
-            },
-            "filesystem_error",
-            [
-                ("NSt10filesystem16filesystem_errorE", |__p| Box::new(__p)),
-                ("St12system_error", |__p| {
-                    Box::new((__p).map_non_null(|__p| field_ptr!(__p, __base)))
-                }),
-                ("St13runtime_error", |__p| {
-                    Box::new((__p).map_non_null(|__p| field_ptr!(field_ptr!(__p, __base), __base)))
-                }),
-                ("St9exception", |__p| {
-                    Box::new((__p).map_non_null(|__p| {
-                        field_ptr!(field_ptr!(field_ptr!(__p, __base), __base), __base)
-                    }))
-                }),
-            ],
-        );
+                    );
+                    __p
+                },
+                "filesystem_error",
+                [
+                    ("NSt10filesystem16filesystem_errorE", |__p| Box::new(__p)),
+                    ("St12system_error", |__p| {
+                        Box::new((__p).map_non_null(|__p| field_ptr!(__p, __base)))
+                    }),
+                    ("St13runtime_error", |__p| {
+                        Box::new(
+                            (__p).map_non_null(|__p| field_ptr!(field_ptr!(__p, __base), __base)),
+                        )
+                    }),
+                    ("St9exception", |__p| {
+                        Box::new((__p).map_non_null(|__p| {
+                            field_ptr!(field_ptr!(field_ptr!(__p, __base), __base), __base)
+                        }))
+                    }),
+                ],
+            )
+        };
     }
     return result;
 }
@@ -13441,13 +13558,13 @@ pub fn copy_file_163(
         )
     };
     if { std_error_code::to_bool(LvalueRef::bind(ec.as_pointer())) } {
-        ::libcc2rs::throw(
-            {
-                let __p = Ptr::alloc(
-                    <std_filesystem_filesystem_error as ZeroInitialization>::zero_init(),
-                );
+        {
+            temporary!(__tmp_197: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            ::libcc2rs::throw(
                 {
-                    temporary!(__tmp_197: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                    let __p = Ptr::alloc(
+                        <std_filesystem_filesystem_error as ZeroInitialization>::zero_init(),
+                    );
                     std_filesystem_filesystem_error::constructor_3(
                         __p.clone(),
                         LvalueRef::bind(temporary!(
@@ -13462,26 +13579,28 @@ pub fn copy_file_163(
                         LvalueRef::bind((from).clone()),
                         LvalueRef::bind((to).clone()),
                         { (*ec.borrow()).clone() },
-                    )
-                };
-                __p
-            },
-            "filesystem_error",
-            [
-                ("NSt10filesystem16filesystem_errorE", |__p| Box::new(__p)),
-                ("St12system_error", |__p| {
-                    Box::new((__p).map_non_null(|__p| field_ptr!(__p, __base)))
-                }),
-                ("St13runtime_error", |__p| {
-                    Box::new((__p).map_non_null(|__p| field_ptr!(field_ptr!(__p, __base), __base)))
-                }),
-                ("St9exception", |__p| {
-                    Box::new((__p).map_non_null(|__p| {
-                        field_ptr!(field_ptr!(field_ptr!(__p, __base), __base), __base)
-                    }))
-                }),
-            ],
-        );
+                    );
+                    __p
+                },
+                "filesystem_error",
+                [
+                    ("NSt10filesystem16filesystem_errorE", |__p| Box::new(__p)),
+                    ("St12system_error", |__p| {
+                        Box::new((__p).map_non_null(|__p| field_ptr!(__p, __base)))
+                    }),
+                    ("St13runtime_error", |__p| {
+                        Box::new(
+                            (__p).map_non_null(|__p| field_ptr!(field_ptr!(__p, __base), __base)),
+                        )
+                    }),
+                    ("St9exception", |__p| {
+                        Box::new((__p).map_non_null(|__p| {
+                            field_ptr!(field_ptr!(field_ptr!(__p, __base), __base), __base)
+                        }))
+                    }),
+                ],
+            )
+        };
     }
     return result;
 }
@@ -13761,13 +13880,13 @@ pub fn copy_166(
         )
     };
     if { std_error_code::to_bool(LvalueRef::bind(ec.as_pointer())) } {
-        ::libcc2rs::throw(
-            {
-                let __p = Ptr::alloc(
-                    <std_filesystem_filesystem_error as ZeroInitialization>::zero_init(),
-                );
+        {
+            temporary!(__tmp_203: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            ::libcc2rs::throw(
                 {
-                    temporary!(__tmp_203: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                    let __p = Ptr::alloc(
+                        <std_filesystem_filesystem_error as ZeroInitialization>::zero_init(),
+                    );
                     std_filesystem_filesystem_error::constructor_3(
                         __p.clone(),
                         LvalueRef::bind(temporary!(
@@ -13781,26 +13900,28 @@ pub fn copy_166(
                         LvalueRef::bind((from).clone()),
                         LvalueRef::bind((to).clone()),
                         { (*ec.borrow()).clone() },
-                    )
-                };
-                __p
-            },
-            "filesystem_error",
-            [
-                ("NSt10filesystem16filesystem_errorE", |__p| Box::new(__p)),
-                ("St12system_error", |__p| {
-                    Box::new((__p).map_non_null(|__p| field_ptr!(__p, __base)))
-                }),
-                ("St13runtime_error", |__p| {
-                    Box::new((__p).map_non_null(|__p| field_ptr!(field_ptr!(__p, __base), __base)))
-                }),
-                ("St9exception", |__p| {
-                    Box::new((__p).map_non_null(|__p| {
-                        field_ptr!(field_ptr!(field_ptr!(__p, __base), __base), __base)
-                    }))
-                }),
-            ],
-        );
+                    );
+                    __p
+                },
+                "filesystem_error",
+                [
+                    ("NSt10filesystem16filesystem_errorE", |__p| Box::new(__p)),
+                    ("St12system_error", |__p| {
+                        Box::new((__p).map_non_null(|__p| field_ptr!(__p, __base)))
+                    }),
+                    ("St13runtime_error", |__p| {
+                        Box::new(
+                            (__p).map_non_null(|__p| field_ptr!(field_ptr!(__p, __base), __base)),
+                        )
+                    }),
+                    ("St9exception", |__p| {
+                        Box::new((__p).map_non_null(|__p| {
+                            field_ptr!(field_ptr!(field_ptr!(__p, __base), __base), __base)
+                        }))
+                    }),
+                ],
+            )
+        };
     }
 }
 pub fn write_167(p: LvalueRef<Const<std_filesystem_path>>, s: LvalueRef<Const<Vec<i8>>>) {
@@ -18365,6 +18486,7 @@ fn main_0() -> i32 {
     {
         temporary!(__tmp_669: Value<std_filesystem_path > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
+            let __object = e.as_pointer();
             temporary!(
                 __tmp_669,
                 std_filesystem_path::constructor_7(
@@ -18374,7 +18496,7 @@ fn main_0() -> i32 {
                 )
             );
             std_filesystem_directory_entry::assign_9(
-                LvalueRef::bind(e.as_pointer()),
+                LvalueRef::bind(__object),
                 LvalueRef::bind(__tmp_669.as_pointer()),
             )
         }
@@ -18396,6 +18518,7 @@ fn main_0() -> i32 {
             },
             {
                 libcc2rs::is_lt({
+                    let __object = e.as_pointer();
                     temporary!(
                         __tmp_673,
                         std_filesystem_directory_entry::constructor_4(
@@ -18411,7 +18534,7 @@ fn main_0() -> i32 {
                         )
                     );
                     std_filesystem_directory_entry::operator_cmp(
-                        LvalueRef::bind(e.as_pointer()),
+                        LvalueRef::bind(__object),
                         LvalueRef::bind(__tmp_673.as_pointer()),
                     )
                 })
@@ -18425,6 +18548,7 @@ fn main_0() -> i32 {
     {
         temporary!(__tmp_675: Value<std_filesystem_path > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
+            let __object = e.as_pointer();
             temporary!(
                 __tmp_675,
                 std_filesystem_path::constructor_7(
@@ -18434,7 +18558,7 @@ fn main_0() -> i32 {
                 )
             );
             std_filesystem_directory_entry::replace_filename_11(
-                LvalueRef::bind(e.as_pointer()),
+                LvalueRef::bind(__object),
                 LvalueRef::bind(__tmp_675.as_pointer()),
             )
         }

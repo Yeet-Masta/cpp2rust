@@ -315,12 +315,12 @@ impl Error {
     }
 }
 pub fn fails_7() {
-    ::libcc2rs::throw(
-        {
-            let __p = Ptr::alloc(<Error as ZeroInitialization>::zero_init());
+    {
+        temporary!(__tmp_4: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_5: Value<std_source_location___impl > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        ::libcc2rs::throw(
             {
-                temporary!(__tmp_4: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-                temporary!(__tmp_5: Value<std_source_location___impl > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                let __p = Ptr::alloc(<Error as ZeroInitialization>::zero_init());
                 Error::constructor_1(
                     __p.clone(),
                     ParameterObject::bind(temporary!(
@@ -342,13 +342,13 @@ pub fn fails_7() {
                             }))
                         ))
                     },
-                )
-            };
-            __p
-        },
-        "Error",
-        [("5Error", |__p| Box::new(__p))],
-    );
+                );
+                __p
+            },
+            "Error",
+            [("5Error", |__p| Box::new(__p))],
+        )
+    };
 }
 thread_local!(
     pub static global_8: Value<std_source_location> = {

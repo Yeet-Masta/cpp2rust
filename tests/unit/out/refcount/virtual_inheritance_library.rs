@@ -32,9 +32,6 @@ impl std_exception {
             if __type == ::std::any::TypeId::of::<()>() {
                 return Some(Box::new(__p.to_any().clone()));
             }
-            if __type == ::std::any::TypeId::of::<std_exception>() {
-                return Some(Box::new(__p.clone()));
-            }
             None
         },
         __delete: |__this| {
@@ -1360,13 +1357,6 @@ impl E1 {
             if __type == ::std::any::TypeId::of::<E1>() {
                 return Some(Box::new(__p.clone()));
             }
-            if __type == ::std::any::TypeId::of::<std_exception>() {
-                return Some(Box::new(
-                    (__p)
-                        .map_non_null(|__p| __p.with(|__s| __s.__vbase_ptr.clone()))
-                        .clone(),
-                ));
-            }
             None
         },
         __delete: |__this| {
@@ -1517,13 +1507,6 @@ impl E2 {
             }
             if __type == ::std::any::TypeId::of::<E2>() {
                 return Some(Box::new(__p.clone()));
-            }
-            if __type == ::std::any::TypeId::of::<std_exception>() {
-                return Some(Box::new(
-                    (__p)
-                        .map_non_null(|__p| __p.with(|__s| __s.__vbase_ptr.clone()))
-                        .clone(),
-                ));
             }
             None
         },
@@ -1677,13 +1660,6 @@ impl E3 {
             if __type == ::std::any::TypeId::of::<E3>() {
                 return Some(Box::new(__p.clone()));
             }
-            if __type == ::std::any::TypeId::of::<std_exception>() {
-                return Some(Box::new(
-                    (__p)
-                        .map_non_null(|__p| __p.with(|__s| __s.__vbase_ptr.clone()))
-                        .clone(),
-                ));
-            }
             if __type == ::std::any::TypeId::of::<E1>() {
                 return Some(Box::new(
                     (__p).map_non_null(|__p| field_ptr!(__p, __base)).clone(),
@@ -1692,6 +1668,22 @@ impl E3 {
             if __type == ::std::any::TypeId::of::<E2>() {
                 return Some(Box::new(
                     (__p).map_non_null(|__p| field_ptr!(__p, __base_1)).clone(),
+                ));
+            }
+            if __type == ::std::any::TypeId::of::<(E1, E3)>() {
+                return Some(Box::new(__p.clone()));
+            }
+            if __type == ::std::any::TypeId::of::<(E1, E2)>() {
+                return Some(Box::new(
+                    (__p).map_non_null(|__p| field_ptr!(__p, __base_1)).clone(),
+                ));
+            }
+            if __type == ::std::any::TypeId::of::<(E2, E3)>() {
+                return Some(Box::new(__p.clone()));
+            }
+            if __type == ::std::any::TypeId::of::<(E2, E1)>() {
+                return Some(Box::new(
+                    (__p).map_non_null(|__p| field_ptr!(__p, __base)).clone(),
                 ));
             }
             None
@@ -1912,9 +1904,6 @@ impl Base_int_ {
             if __type == ::std::any::TypeId::of::<()>() {
                 return Some(Box::new(__p.to_any().clone()));
             }
-            if __type == ::std::any::TypeId::of::<Base_int_>() {
-                return Some(Box::new(__p.clone()));
-            }
             None
         },
         __delete: |__this| {
@@ -1991,9 +1980,6 @@ impl Base_double_ {
             if __type == ::std::any::TypeId::of::<()>() {
                 return Some(Box::new(__p.to_any().clone()));
             }
-            if __type == ::std::any::TypeId::of::<Base_double_>() {
-                return Some(Box::new(__p.clone()));
-            }
             None
         },
         __delete: |__this| {
@@ -2067,13 +2053,6 @@ impl L_int_ {
             }
             if __type == ::std::any::TypeId::of::<L_int_>() {
                 return Some(Box::new(__p.clone()));
-            }
-            if __type == ::std::any::TypeId::of::<Base_int_>() {
-                return Some(Box::new(
-                    (__p)
-                        .map_non_null(|__p| __p.with(|__s| __s.__vbase_ptr.clone()))
-                        .clone(),
-                ));
             }
             None
         },
@@ -2207,13 +2186,6 @@ impl L_double_ {
             if __type == ::std::any::TypeId::of::<L_double_>() {
                 return Some(Box::new(__p.clone()));
             }
-            if __type == ::std::any::TypeId::of::<Base_double_>() {
-                return Some(Box::new(
-                    (__p)
-                        .map_non_null(|__p| __p.with(|__s| __s.__vbase_ptr.clone()))
-                        .clone(),
-                ));
-            }
             None
         },
         __delete: |__this| {
@@ -2345,13 +2317,6 @@ impl R_int_ {
             }
             if __type == ::std::any::TypeId::of::<R_int_>() {
                 return Some(Box::new(__p.clone()));
-            }
-            if __type == ::std::any::TypeId::of::<Base_int_>() {
-                return Some(Box::new(
-                    (__p)
-                        .map_non_null(|__p| __p.with(|__s| __s.__vbase_ptr.clone()))
-                        .clone(),
-                ));
             }
             None
         },
@@ -2487,13 +2452,6 @@ impl R_double_ {
             }
             if __type == ::std::any::TypeId::of::<R_double_>() {
                 return Some(Box::new(__p.clone()));
-            }
-            if __type == ::std::any::TypeId::of::<Base_double_>() {
-                return Some(Box::new(
-                    (__p)
-                        .map_non_null(|__p| __p.with(|__s| __s.__vbase_ptr.clone()))
-                        .clone(),
-                ));
             }
             None
         },
@@ -2637,13 +2595,6 @@ impl LR_int_ {
             if __type == ::std::any::TypeId::of::<LR_int_>() {
                 return Some(Box::new(__p.clone()));
             }
-            if __type == ::std::any::TypeId::of::<Base_int_>() {
-                return Some(Box::new(
-                    (__p)
-                        .map_non_null(|__p| __p.with(|__s| __s.__vbase_ptr.clone()))
-                        .clone(),
-                ));
-            }
             if __type == ::std::any::TypeId::of::<L_int_>() {
                 return Some(Box::new(
                     (__p).map_non_null(|__p| field_ptr!(__p, __base)).clone(),
@@ -2652,6 +2603,22 @@ impl LR_int_ {
             if __type == ::std::any::TypeId::of::<R_int_>() {
                 return Some(Box::new(
                     (__p).map_non_null(|__p| field_ptr!(__p, __base_1)).clone(),
+                ));
+            }
+            if __type == ::std::any::TypeId::of::<(L_int_, LR_int_)>() {
+                return Some(Box::new(__p.clone()));
+            }
+            if __type == ::std::any::TypeId::of::<(L_int_, R_int_)>() {
+                return Some(Box::new(
+                    (__p).map_non_null(|__p| field_ptr!(__p, __base_1)).clone(),
+                ));
+            }
+            if __type == ::std::any::TypeId::of::<(R_int_, LR_int_)>() {
+                return Some(Box::new(__p.clone()));
+            }
+            if __type == ::std::any::TypeId::of::<(R_int_, L_int_)>() {
+                return Some(Box::new(
+                    (__p).map_non_null(|__p| field_ptr!(__p, __base)).clone(),
                 ));
             }
             None
@@ -2822,13 +2789,6 @@ impl LR_double_ {
             if __type == ::std::any::TypeId::of::<LR_double_>() {
                 return Some(Box::new(__p.clone()));
             }
-            if __type == ::std::any::TypeId::of::<Base_double_>() {
-                return Some(Box::new(
-                    (__p)
-                        .map_non_null(|__p| __p.with(|__s| __s.__vbase_ptr.clone()))
-                        .clone(),
-                ));
-            }
             if __type == ::std::any::TypeId::of::<L_double_>() {
                 return Some(Box::new(
                     (__p).map_non_null(|__p| field_ptr!(__p, __base)).clone(),
@@ -2837,6 +2797,22 @@ impl LR_double_ {
             if __type == ::std::any::TypeId::of::<R_double_>() {
                 return Some(Box::new(
                     (__p).map_non_null(|__p| field_ptr!(__p, __base_1)).clone(),
+                ));
+            }
+            if __type == ::std::any::TypeId::of::<(L_double_, LR_double_)>() {
+                return Some(Box::new(__p.clone()));
+            }
+            if __type == ::std::any::TypeId::of::<(L_double_, R_double_)>() {
+                return Some(Box::new(
+                    (__p).map_non_null(|__p| field_ptr!(__p, __base_1)).clone(),
+                ));
+            }
+            if __type == ::std::any::TypeId::of::<(R_double_, LR_double_)>() {
+                return Some(Box::new(__p.clone()));
+            }
+            if __type == ::std::any::TypeId::of::<(R_double_, L_double_)>() {
+                return Some(Box::new(
+                    (__p).map_non_null(|__p| field_ptr!(__p, __base)).clone(),
                 ));
             }
             None
@@ -3115,12 +3091,8 @@ impl Del {
             this.clone().with(|__s| __s.__vbase_ptr.clone()),
         ));
         if __complete {
-            (this.clone().with(|__s| __s.__vbase_ptr.clone())).write(
-                (*{ (*_a0.upgrade().deref()).__vbase_ptr.clone() }
-                    .upgrade()
-                    .deref())
-                .clone(),
-            );
+            (this.clone().with(|__s| __s.__vbase_ptr.clone()))
+                .write({ (*_a0.upgrade().deref()).__vbase_ptr.clone() }.with(Clone::clone));
         }
         let _unwind = ::libcc2rs::UnwindGuard::new({
             let this = this.clone();
@@ -3239,12 +3211,8 @@ impl Del2 {
             this.clone().with(|__s| __s.__vbase_ptr.clone()),
         ));
         if __complete {
-            (this.clone().with(|__s| __s.__vbase_ptr.clone())).write(
-                (*{ (*_a0.upgrade().deref()).__vbase_ptr.clone() }
-                    .upgrade()
-                    .deref())
-                .clone(),
-            );
+            (this.clone().with(|__s| __s.__vbase_ptr.clone()))
+                .write({ (*_a0.upgrade().deref()).__vbase_ptr.clone() }.with(Clone::clone));
         }
         let _unwind = ::libcc2rs::UnwindGuard::new({
             let this = this.clone();
@@ -3349,12 +3317,8 @@ impl Priv {
             this.clone().with(|__s| __s.__vbase_ptr.clone()),
         ));
         if __complete {
-            (this.clone().with(|__s| __s.__vbase_ptr.clone())).write(
-                (*{ (*_a0.upgrade().deref()).__vbase_ptr.clone() }
-                    .upgrade()
-                    .deref())
-                .clone(),
-            );
+            (this.clone().with(|__s| __s.__vbase_ptr.clone()))
+                .write({ (*_a0.upgrade().deref()).__vbase_ptr.clone() }.with(Clone::clone));
         }
         let _unwind = ::libcc2rs::UnwindGuard::new({
             let this = this.clone();

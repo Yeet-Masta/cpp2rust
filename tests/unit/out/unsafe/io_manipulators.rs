@@ -182,22 +182,22 @@ impl std_function_int__int__ {
         f: Option<unsafe fn(i32) -> i32>,
     ) -> *mut std___cpp2rust_callable_base_int__int_ {
         {}
-        return base_ptr!(
-            {
-                let __p: *mut std___cpp2rust_callable_int__ptr__int___int__int_ = Box::leak(
-                    Box::new(<std___cpp2rust_callable_int__ptr__int___int__int_>::zero_init()),
-                );
+        return {
+            temporary!(__tmp_0: Option<unsafe fn(i32 ,) -> i32 > = ZeroInitialization::zero_init());
+            base_ptr!(
                 {
-                    temporary!(__tmp_0: Option<unsafe fn(i32 ,) -> i32 > = ZeroInitialization::zero_init());
+                    let __p: *mut std___cpp2rust_callable_int__ptr__int___int__int_ = Box::leak(
+                        Box::new(<std___cpp2rust_callable_int__ptr__int___int__int_>::zero_init()),
+                    );
                     std___cpp2rust_callable_int__ptr__int___int__int_::constructor_2(
                         __p,
                         RvalueRef::bind(temporary!(__tmp_0 = f)),
-                    )
-                };
-                __p
-            },
-            __base
-        ) as *mut std___cpp2rust_callable_base_int__int_;
+                    );
+                    __p
+                },
+                __base
+            ) as *mut std___cpp2rust_callable_base_int__int_
+        };
     }
     unsafe fn make_17_struct_Tag(
         f: RvalueRef<Tag_>,
@@ -258,9 +258,6 @@ impl std___cpp2rust_callable_base_int__int_ {
             __cast: |__this, __type| unsafe {
                 let __p = __this;
                 if __type == ::std::any::TypeId::of::<()>() {
-                    return __p.cast();
-                }
-                if __type == ::std::any::TypeId::of::<std___cpp2rust_callable_base_int__int_>() {
                     return __p.cast();
                 }
                 ::core::ptr::null_mut()
@@ -373,10 +370,6 @@ impl std___cpp2rust_callable_int__ptr__int___int__int_ {
                     == ::std::any::TypeId::of::<std___cpp2rust_callable_int__ptr__int___int__int_>()
                 {
                     return __p.cast();
-                }
-                if __type == ::std::any::TypeId::of::<std___cpp2rust_callable_base_int__int_>() {
-                    return (base_ptr!(__p, __base) as *mut std___cpp2rust_callable_base_int__int_)
-                        .cast();
                 }
                 ::core::ptr::null_mut()
             },
@@ -586,10 +579,6 @@ impl std___cpp2rust_callable_Tag__int__int_ {
                 }
                 if __type == ::std::any::TypeId::of::<std___cpp2rust_callable_Tag__int__int_>() {
                     return __p.cast();
-                }
-                if __type == ::std::any::TypeId::of::<std___cpp2rust_callable_base_int__int_>() {
-                    return (base_ptr!(__p, __base) as *mut std___cpp2rust_callable_base_int__int_)
-                        .cast();
                 }
                 ::core::ptr::null_mut()
             },

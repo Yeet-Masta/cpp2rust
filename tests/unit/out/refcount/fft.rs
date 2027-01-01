@@ -246,25 +246,27 @@ pub fn fft_5(
     mut N: i32,
 ) {
     let a = a.as_pointer();
-    object!(
-        y,
-        std_unique_ptr_Complexarrarr__std_default_delete_Complexarrarr__,
-        |y| ({ make_unique_0(y.clone(), N as usize,) })
-    );
+    let y: Ptr<std_unique_ptr_Complexarrarr__std_default_delete_Complexarrarr__> = __return.clone();
+    {
+        make_unique_0(__return.clone(), N as usize)
+    };
+    let _returned_y = ::libcc2rs::ReturnGuard::new({
+        let __object = __return.clone();
+        move || {
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__object.offset(0)));
+        }
+    });
     if N == 1 {
         let __rhs = Complex_ { re : field!((  { std_unique_ptr_Complexarrarr__std_default_delete_Complexarrarr__ :: operator_index ( LvalueRef::bind((a ).clone()) , 0_usize , ) }   ).as_pointer(), re).read() , img : field!((  { std_unique_ptr_Complexarrarr__std_default_delete_Complexarrarr__ :: operator_index ( LvalueRef::bind((a ).clone()) , 0_usize , ) }   ).as_pointer(), img).read() , } ;
         ({
             std_unique_ptr_Complexarrarr__std_default_delete_Complexarrarr__::operator_index(
-                LvalueRef::bind(y.as_pointer()),
+                LvalueRef::bind((y).clone()),
                 0_usize,
             )
         })
         .as_pointer()
         .write(__rhs);
-        std_unique_ptr_Complexarrarr__std_default_delete_Complexarrarr__::constructor_6(
-            __return.clone(),
-            RvalueRef::bind(y.as_pointer()),
-        );
+        _returned_y.release();
         return;
     }
     object!(
@@ -340,7 +342,7 @@ pub fn fft_5(
                         },
                     )
                 };
-                (  { std_unique_ptr_Complexarrarr__std_default_delete_Complexarrarr__ :: operator_index ( LvalueRef::bind(y .as_pointer() ) ,   k as usize   , ) }   ).as_pointer() .write( Complex_ { re : yk . re , img : yk . img , } ) ;
+                (  { std_unique_ptr_Complexarrarr__std_default_delete_Complexarrarr__ :: operator_index ( LvalueRef::bind((y ).clone()) ,   k as usize   , ) }   ).as_pointer() .write( Complex_ { re : yk . re , img : yk . img , } ) ;
                 let mut yk_n2: Complex_ = {
                     Sum_3(
                         {
@@ -360,15 +362,12 @@ pub fn fft_5(
                         },
                     )
                 };
-                (  { std_unique_ptr_Complexarrarr__std_default_delete_Complexarrarr__ :: operator_index ( LvalueRef::bind(y .as_pointer() ) ,   (   k + ( N / 2 )   ) as usize   , ) }   ).as_pointer() .write( Complex_ { re : yk_n2 . re , img : yk_n2 . img , } ) ;
+                (  { std_unique_ptr_Complexarrarr__std_default_delete_Complexarrarr__ :: operator_index ( LvalueRef::bind((y ).clone()) ,   (   k + ( N / 2 )   ) as usize   , ) }   ).as_pointer() .write( Complex_ { re : yk_n2 . re , img : yk_n2 . img , } ) ;
             }
             k.postfix_inc();
         }
     }
-    std_unique_ptr_Complexarrarr__std_default_delete_Complexarrarr__::constructor_6(
-        __return.clone(),
-        RvalueRef::bind(y.as_pointer()),
-    );
+    _returned_y.release();
     return;
 }
 pub fn magnitude_6() -> i64 {

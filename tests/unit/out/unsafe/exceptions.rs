@@ -47,9 +47,6 @@ impl Base {
             if __type == ::std::any::TypeId::of::<()>() {
                 return __p.cast();
             }
-            if __type == ::std::any::TypeId::of::<Base>() {
-                return __p.cast();
-            }
             ::core::ptr::null_mut()
         },
         __delete: |__this| unsafe {
@@ -130,9 +127,6 @@ impl Derived {
             }
             if __type == ::std::any::TypeId::of::<Derived>() {
                 return __p.cast();
-            }
-            if __type == ::std::any::TypeId::of::<Base>() {
-                return (base_ptr!(__p, __base) as *mut Base).cast();
             }
             ::core::ptr::null_mut()
         },
@@ -226,7 +220,7 @@ impl Derived {
             }
         });
         (&raw mut (*this).__base.__vptr).write(VPtr::new(&Derived::__VTABLE_0));
-        (&raw mut (*this).g).write((*_a0).g.clone());
+        (&raw mut (*this).g).write(unsafe { (*&mut (*_a0).g).clone() });
         let _unwind = ::libcc2rs::UnwindGuard::new({
             let this = this.clone();
             move || {
@@ -632,7 +626,9 @@ unsafe fn main_0() -> i32 {
         Ok(::libcc2rs::Flow::Next) => {}
         Err(__caught) => {
             if let Some(__thrown) = __caught.get::<*mut Base>("4Base") {
+                let _noexcept = ::libcc2rs::NoExcept::new();
                 object!(b, Base::constructor_2(LvalueRef::bind(__thrown)));
+                drop(_noexcept);
                 libc::printf(
                     c"sliced %d %d\n".as_ptr() as *const libc::c_char,
                     Base::id_virtual(LvalueRef::bind(&raw const b)),

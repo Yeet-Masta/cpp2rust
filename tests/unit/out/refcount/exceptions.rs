@@ -51,9 +51,6 @@ impl Base {
             if __type == ::std::any::TypeId::of::<()>() {
                 return Some(Box::new(__p.to_any().clone()));
             }
-            if __type == ::std::any::TypeId::of::<Base>() {
-                return Some(Box::new(__p.clone()));
-            }
             None
         },
         __delete: |__this| {
@@ -138,11 +135,6 @@ impl Derived {
             }
             if __type == ::std::any::TypeId::of::<Derived>() {
                 return Some(Box::new(__p.clone()));
-            }
-            if __type == ::std::any::TypeId::of::<Base>() {
-                return Some(Box::new(
-                    (__p).map_non_null(|__p| field_ptr!(__p, __base)).clone(),
-                ));
             }
             None
         },
@@ -240,7 +232,7 @@ impl Derived {
             }
         });
         field!(field!(this, __base), __vptr).write(VPtr::new(&Derived::__VTABLE_0));
-        field!(this, g).write({ (*_a0.upgrade().deref()).g.clone() });
+        field!(this, g).write(field_ptr!(_a0, g).with(Clone::clone));
         let _unwind = ::libcc2rs::UnwindGuard::new({
             let this = this.clone();
             move || {
@@ -626,7 +618,9 @@ fn main_0() -> i32 {
         Ok(::libcc2rs::Flow::Next) => {}
         Err(__caught) => {
             if let Some(__thrown) = __caught.get::<Ptr<Base>>("4Base") {
+                let _noexcept = ::libcc2rs::NoExcept::new();
                 object!(b, Base::constructor_2(LvalueRef::bind((__thrown).clone())));
+                drop(_noexcept);
                 printf!(
                     b"sliced %d %d\n",
                     { Base::id_virtual(LvalueRef::bind(b.as_pointer()),) },

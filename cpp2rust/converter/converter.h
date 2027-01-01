@@ -477,6 +477,11 @@ public:
                                      clang::QualType from, clang::QualType to);
   std::string ConvertVTable(const clang::CXXRecordDecl *decl,
                             const BasePath &path);
+  std::string ConvertDynamicCastOf(const std::string &ptr,
+                                   const clang::CXXRecordDecl *record,
+                                   clang::QualType type);
+  std::string GetCastKey(const clang::CXXRecordDecl *source,
+                         const clang::CXXRecordDecl *target);
   virtual std::string ConvertCastResult(const std::string &ptr);
   virtual const char *GetCastResultType() const;
   virtual std::string ConvertToVoidPointer(const std::string &ptr);
@@ -578,7 +583,7 @@ public:
 
   virtual std::string GetReturnSlotArg(std::string_view receiver) const;
 
-  void InitializeReturnSlot(clang::QualType type, clang::Expr *value);
+  virtual void InitializeReturnSlot(clang::QualType type, clang::Expr *value);
 
   std::string GetReturnSlotParam(clang::QualType type);
 
@@ -669,6 +674,10 @@ public:
   bool MayThrow(clang::CXXDestructorDecl *decl);
 
   void EmitUnwindGuard(const std::string &destroy);
+  // Destroys the members at the end of the block, also if an exception is
+  // thrown.
+  void EmitMemberGuards(const clang::CXXRecordDecl *decl);
+
   void EmitDestroyGuard(std::string_view name, std::string_view guard,
                         const std::string &destroy);
   bool EmitElementsGuard(clang::QualType element_type,
@@ -891,7 +900,12 @@ public:
   // evaluated before the call.
   void HoistReceiver(const CallInfo &info);
 
-  void EmitHoistedArgs(CallInfo &info);
+  // The callee is evaluated where C++ does, if it isn't null.
+  void EmitHoistedArgs(CallInfo &info, clang::Expr *callee = nullptr);
+
+  // Whether a call through a pointer must evaluate the pointer, in a variable,
+  // before arguments that are evaluated before the call.
+  bool EvaluatesCalleeFirst(CallInfo &info);
 
   void EmitArgList(const CallInfo &info);
 
@@ -912,6 +926,9 @@ public:
   static bool HoistsArgs(const CallInfo &info);
 
   virtual void EmitFnPtrCall(clang::CallExpr *expr);
+
+  // What comes between the value of a pointer and the arguments of its call.
+  virtual const char *GetFnPtrCallSuffix(const clang::Expr *callee) const;
 
   virtual std::string ConvertCalledLambda(clang::Expr *callee);
 
@@ -996,6 +1013,8 @@ public:
   void EmitEvaluatedInt(clang::Expr *expr);
 
   virtual void EmitNullPointer();
+
+  void EmitTypedNullPointer(clang::QualType type);
 
   bool VisitCXXNoexceptExpr(clang::CXXNoexceptExpr *expr);
 
@@ -1325,6 +1344,13 @@ public:
 
   virtual bool VisitSizeOfPackExpr(clang::SizeOfPackExpr *expr);
 
+  // Emits the value of `type` that has the bytes of `value`.
+  void EmitBitCast(clang::Expr *value, clang::QualType type);
+  virtual std::string ConvertBitCast(const std::string &value,
+                                     clang::QualType from, clang::QualType to);
+  virtual bool VisitArrayTypeTraitExpr(clang::ArrayTypeTraitExpr *expr);
+  virtual bool VisitExpressionTraitExpr(clang::ExpressionTraitExpr *expr);
+
   virtual bool
   VisitConceptSpecializationExpr(clang::ConceptSpecializationExpr *expr);
   virtual bool VisitRequiresExpr(clang::RequiresExpr *expr);
@@ -1340,7 +1366,11 @@ public:
 
   virtual bool VisitLambdaExpr(clang::LambdaExpr *expr);
 
-  virtual void ConvertCapturelessLambda(const clang::CXXRecordDecl *decl);
+  // With all the instances of the operator of a generic lambda, unless one is
+  // given.
+  virtual void
+  ConvertCapturelessLambda(const clang::CXXRecordDecl *decl,
+                           clang::CXXMethodDecl *call_operator = nullptr);
 
   virtual void ConvertLambdaCapture(const clang::FieldDecl *field,
                                     clang::Expr *init);
@@ -1560,6 +1590,14 @@ protected:
 
   void EmitFlexibleArrayElementPtr(clang::Expr *array, clang::Expr *idx,
                                    bool is_mut);
+
+  void ConvertReturnedVariable(clang::VarDecl *decl);
+
+  void ConvertClearPadding(clang::Expr *pointer);
+
+  bool OutlivesCopy(clang::Expr *source);
+
+  void ConvertObjectAssignment(clang::Expr *lhs, clang::Expr *rhs);
 
   virtual void ConvertAssignment(clang::Expr *lhs, clang::Expr *rhs,
                                  std::string_view assign_operator);
@@ -1974,6 +2012,9 @@ protected:
   // the full-expression, and its temporaries may be used after it.
   bool temporaries_outlive_block_ = false;
 
+  // Whether the type of a null pointer can't be inferred.
+  bool names_null_type_ = false;
+
   // Owning temporaries needed by references bound before a rule expansion.
   std::string *full_expression_temporaries_ = nullptr;
   // The same for the initializer of a member that no full-expression surrounds,
@@ -1997,6 +2038,8 @@ protected:
   // Converts a full expression with convert, in a block that declares the
   // temporaries that live through it, if there are any.
   void ConvertFullExpression(llvm::function_ref<void()> convert);
+  // The same for a part of one, unless there is no enclosing one.
+  void ConvertInFullExpression(llvm::function_ref<void()> convert);
 
   void ConstructInPlace(clang::Expr *init, std::string receiver);
 
@@ -2083,6 +2126,7 @@ protected:
   // The functions of the main file, which are only in decl_ids_ for the files
   // that are converted later.
   std::vector<std::string> main_file_ids_;
+  llvm::DenseSet<const clang::FunctionDecl *> converted_instances_;
 
   class RecordIndex {
   public:
@@ -2317,6 +2361,7 @@ private:
   // The variables that the initializers of variables refer to.
   static std::unordered_map<std::string, std::vector<std::string>>
       global_references_;
+  GlobalDependencies global_dependencies_;
   // Whether the variable that is converted gets its value after it is defined.
   bool stores_global_later_ = false;
 

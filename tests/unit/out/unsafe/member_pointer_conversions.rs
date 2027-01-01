@@ -318,11 +318,6 @@ impl std___cpp2rust_callable_base_int__Base_ref__int_ {
                 if __type == ::std::any::TypeId::of::<()>() {
                     return __p.cast();
                 }
-                if __type
-                    == ::std::any::TypeId::of::<std___cpp2rust_callable_base_int__Base_ref__int_>()
-                {
-                    return __p.cast();
-                }
                 ::core::ptr::null_mut()
             },
             __delete: |_| pure_virtual_call(),
@@ -436,13 +431,6 @@ impl std___cpp2rust_callable_int__Base_ptr__int___int__Base_ref__int_ {
                     >()
                 {
                     return __p.cast();
-                }
-                if __type
-                    == ::std::any::TypeId::of::<std___cpp2rust_callable_base_int__Base_ref__int_>()
-                {
-                    return (base_ptr!(__p, __base)
-                        as *mut std___cpp2rust_callable_base_int__Base_ref__int_)
-                        .cast();
                 }
                 ::core::ptr::null_mut()
             },
@@ -1030,9 +1018,6 @@ impl Base {
             if __type == ::std::any::TypeId::of::<()>() {
                 return __p.cast();
             }
-            if __type == ::std::any::TypeId::of::<Base>() {
-                return __p.cast();
-            }
             ::core::ptr::null_mut()
         },
         __delete: |__this| unsafe {
@@ -1119,9 +1104,6 @@ impl Derived {
             }
             if __type == ::std::any::TypeId::of::<Other>() {
                 return (base_ptr!(__p, __base) as *mut Other).cast();
-            }
-            if __type == ::std::any::TypeId::of::<Base>() {
-                return (base_ptr!(__p, __base_1) as *mut Base).cast();
             }
             ::core::ptr::null_mut()
         },
@@ -1372,9 +1354,10 @@ unsafe fn main_0() -> i32 {
     {
         temporary!(__tmp_0: i32 = ZeroInitialization::zero_init());
         libc::printf(c"%d\n".as_ptr() as *const libc::c_char, {
+            let __object = &raw const f;
             temporary!(__tmp_0 = 21);
             std___cpp2rust_mem_fn_int__Base_ptr__int__const_::operator_call_2_struct_Base_ref_int(
-                LvalueRef::bind(&raw const f),
+                LvalueRef::bind(__object),
                 LvalueRef::bind(&mut (*(all).element(2_usize))),
                 RvalueRef::bind(&mut __tmp_0),
             )

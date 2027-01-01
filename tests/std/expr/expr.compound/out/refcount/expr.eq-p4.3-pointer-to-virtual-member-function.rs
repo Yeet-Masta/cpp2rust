@@ -30,9 +30,6 @@ impl DeclaresVirtual {
             if __type == ::std::any::TypeId::of::<()>() {
                 return Some(Box::new(__p.to_any().clone()));
             }
-            if __type == ::std::any::TypeId::of::<DeclaresVirtual>() {
-                return Some(Box::new(__p.clone()));
-            }
             None
         },
         run: |__this| DeclaresVirtual::run(LvalueRef::bind(__this.as_pointer())),

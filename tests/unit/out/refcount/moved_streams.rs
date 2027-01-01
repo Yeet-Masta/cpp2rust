@@ -392,10 +392,10 @@ impl Cpp17EmplaceConstructible<CxxAllocator<Self>, (Ptr<i8>,), OrphanRuleMarker>
     fn emplace_construct(a: LvalueRef<CxxAllocator<Self>>, p: Ptr<Self>, __args: (Ptr<i8>,)) {
         let (args,) = __args;
         let a = a.as_pointer();
-        &({
-            let __p = ((p).to_any()).reinterpret_cast::<Self>();
-            {
-                temporary!(__tmp_24: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        {
+            temporary!(__tmp_24: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            &({
+                let __p = ((p).to_any()).reinterpret_cast::<Self>();
                 Src::constructor_1(
                     __p.clone(),
                     LvalueRef::bind(temporary!(
@@ -405,10 +405,10 @@ impl Cpp17EmplaceConstructible<CxxAllocator<Self>, (Ptr<i8>,), OrphanRuleMarker>
                             __bytes
                         }))
                     )),
-                )
-            };
-            __p
-        });
+                );
+                __p
+            })
+        };
     }
 }
 impl Constructor<(RvalueRef<Self>,)> for Log {

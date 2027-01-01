@@ -2974,9 +2974,6 @@ impl std___control_block {
             if __type == ::std::any::TypeId::of::<()>() {
                 return Some(Box::new(__p.to_any().clone()));
             }
-            if __type == ::std::any::TypeId::of::<std___control_block>() {
-                return Some(Box::new(__p.clone()));
-            }
             None
         },
         __delete: |_| pure_virtual_call(),
@@ -3106,11 +3103,6 @@ impl std___pointer_block_T_ {
             }
             if __type == ::std::any::TypeId::of::<std___pointer_block_T_>() {
                 return Some(Box::new(__p.clone()));
-            }
-            if __type == ::std::any::TypeId::of::<std___control_block>() {
-                return Some(Box::new(
-                    (__p).map_non_null(|__p| field_ptr!(__p, __base)).clone(),
-                ));
             }
             None
         },
@@ -3386,7 +3378,7 @@ Rc::try_unwrap(__v).ok().unwrap().into_inner() } , )
         );
         {
             temporary!(__tmp_48: Value<T > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            (  { temporary!(__tmp_48, T::constructor_1(__tmp_48.as_pointer(), 1 ) ); std_map_T__int__std_less_T___std_allocator_std_pair_const_T__int___ :: operator_index_4 ( LvalueRef::bind(m .as_pointer() ) , RvalueRef ::bind ( __tmp_48.as_pointer() ) , ) }   ).as_pointer() .write( 2 )
+            (  { let __object = m .as_pointer() ; temporary!(__tmp_48, T::constructor_1(__tmp_48.as_pointer(), 1 ) ); std_map_T__int__std_less_T___std_allocator_std_pair_const_T__int___ :: operator_index_4 ( LvalueRef::bind(__object) , RvalueRef ::bind ( __tmp_48.as_pointer() ) , ) }   ).as_pointer() .write( 2 )
         };
         printf!(b"| ");
         object!(k, T::constructor_1(5));

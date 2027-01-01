@@ -110,11 +110,12 @@ fn main_0() -> i32 {
     object!(n, MoveOnly, |n| {
         temporary!(__tmp_0: Value<MoveOnly > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
+            let __callee = (sc).clone();
             temporary!(
                 __tmp_0,
                 MoveOnly::constructor_2(__tmp_0.as_pointer(), RvalueRef::bind(m.as_pointer()))
             );
-            sc.call(n.clone(), ParameterObject::bind(__tmp_0.as_pointer()))
+            __callee.call(n.clone(), ParameterObject::bind(__tmp_0.as_pointer()))
         }
     });
     assert!(({ MoveOnly::get(LvalueRef::bind(n.as_pointer()),) }) == 40);

@@ -410,9 +410,9 @@ fn main_0() -> i32 {
             libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(__tmp_16));
         };
         {
-            let __p = ((Cell::p(x.as_pointer())).to_any()).reinterpret_cast::<P>();
+            temporary!(__tmp_17: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             {
-                temporary!(__tmp_17: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                let __p = ((Cell::p(x.as_pointer())).to_any()).reinterpret_cast::<P>();
                 P::constructor_1(
                     __p.clone(),
                     2,
@@ -423,9 +423,9 @@ fn main_0() -> i32 {
                             __bytes
                         }))
                     )),
-                )
-            };
-            __p
+                );
+                __p
+            }
         };
         {
             {

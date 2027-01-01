@@ -65,9 +65,6 @@ impl Base {
             if __type == ::std::any::TypeId::of::<()>() {
                 return Some(Box::new(__p.to_any().clone()));
             }
-            if __type == ::std::any::TypeId::of::<Base>() {
-                return Some(Box::new(__p.clone()));
-            }
             None
         },
         __delete: |__this| {
@@ -184,9 +181,6 @@ impl Other {
             if __type == ::std::any::TypeId::of::<()>() {
                 return Some(Box::new(__p.to_any().clone()));
             }
-            if __type == ::std::any::TypeId::of::<Other>() {
-                return Some(Box::new(__p.clone()));
-            }
             None
         },
         __delete: |__this| {
@@ -261,11 +255,6 @@ impl Derived {
             if __type == ::std::any::TypeId::of::<Derived>() {
                 return Some(Box::new(__p.clone()));
             }
-            if __type == ::std::any::TypeId::of::<Other>() {
-                return Some(Box::new(
-                    (__p).map_non_null(|__p| field_ptr!(__p, __base)).clone(),
-                ));
-            }
             if __type == ::std::any::TypeId::of::<Base>() {
                 return Some(Box::new(
                     (__p).map_non_null(|__p| field_ptr!(__p, __base_1)).clone(),
@@ -296,11 +285,6 @@ impl Derived {
             if __type == ::std::any::TypeId::of::<Other>() {
                 return Some(Box::new(
                     (__p).map_non_null(|__p| field_ptr!(__p, __base)).clone(),
-                ));
-            }
-            if __type == ::std::any::TypeId::of::<Base>() {
-                return Some(Box::new(
-                    (__p).map_non_null(|__p| field_ptr!(__p, __base_1)).clone(),
                 ));
             }
             None
@@ -448,8 +432,9 @@ fn main_0() -> i32 {
     object!(a, N, |a| {
         temporary!(__tmp_0: Value<N > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
+            let __callee = (m).clone();
             temporary!(__tmp_0, N::constructor_1(__tmp_0.as_pointer(), 3));
-            m.call(
+            __callee.call(
                 LvalueRef::bind(b.as_pointer()),
                 a.clone(),
                 2,
@@ -474,11 +459,12 @@ fn main_0() -> i32 {
     object!(e, N, |e| {
         temporary!(__tmp_1: Value<N > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
+            let __callee = (v).clone();
             temporary!(
                 __tmp_1,
                 N::constructor_2(__tmp_1.as_pointer(), LvalueRef::bind(a.as_pointer()))
             );
-            v.call(
+            __callee.call(
                 LvalueRef::bind(b.as_pointer()),
                 e.clone(),
                 ParameterObject::bind(__tmp_1.as_pointer()),
@@ -488,11 +474,12 @@ fn main_0() -> i32 {
     object!(f, N, |f| {
         temporary!(__tmp_2: Value<N > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
+            let __callee = (v).clone();
             temporary!(
                 __tmp_2,
                 N::constructor_2(__tmp_2.as_pointer(), LvalueRef::bind(a.as_pointer()))
             );
-            v.call(
+            __callee.call(
                 LvalueRef::bind(field_ptr!(d.as_pointer(), __base_1)),
                 f.clone(),
                 ParameterObject::bind(__tmp_2.as_pointer()),
@@ -511,8 +498,9 @@ fn main_0() -> i32 {
     object!(g, N, |g| {
         temporary!(__tmp_3: Value<N > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
+            let __callee = (dm).clone();
             temporary!(__tmp_3, N::constructor_1(__tmp_3.as_pointer(), 0));
-            dm.call(
+            __callee.call(
                 LvalueRef::bind(d.as_pointer()),
                 g.clone(),
                 1,
@@ -586,14 +574,16 @@ fn main_0() -> i32 {
         temporary!(__tmp_10: Value<N > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_9: Value<N > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
+            let __callee = s.m.clone();
             temporary!(
                 __tmp_9,
                 N::constructor_1(
                     __tmp_9.as_pointer(),
                     field!(
                         temporary!(__tmp_10, {
+                            let __callee = s.v.clone();
                             temporary!(__tmp_11, N::constructor_1(__tmp_11.as_pointer(), 1));
-                            s.v.call(
+                            __callee.call(
                                 LvalueRef::bind(field_ptr!(d.as_pointer(), __base_1)),
                                 __tmp_10.as_pointer(),
                                 ParameterObject::bind(__tmp_11.as_pointer()),
@@ -604,7 +594,7 @@ fn main_0() -> i32 {
                     .read()
                 )
             );
-            s.m.call(
+            __callee.call(
                 LvalueRef::bind(b.as_pointer()),
                 h.clone(),
                 3,

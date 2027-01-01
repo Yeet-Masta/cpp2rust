@@ -1193,9 +1193,10 @@ pub unsafe fn test_53() {
     let mut alive: bool = {
         temporary!(__tmp_65: Tracked = ZeroInitialization::zero_init());
         (({
+            let __object = &raw const receiver;
             temporary!(__tmp_65, Tracked::constructor_1(&raw mut __tmp_65, 1));
             p4_member_function_and_pointer_arguments_Receiver::id_of(
-                LvalueRef::bind(&raw const receiver),
+                LvalueRef::bind(__object),
                 LvalueRef::bind(&mut __tmp_65),
             )
         }) == (1))
@@ -1207,8 +1208,9 @@ pub unsafe fn test_53() {
     {
         temporary!(__tmp_66: Tracked = ZeroInitialization::zero_init());
         alive = (({
+            let __callee = pointer;
             temporary!(__tmp_66, Tracked::constructor_1(&raw mut __tmp_66, 2));
-            (pointer).unwrap()(LvalueRef::bind(&mut __tmp_66))
+            __callee.unwrap()(LvalueRef::bind(&mut __tmp_66))
         }) == (2))
             && ((count_4()) == (1))
     };
@@ -1231,19 +1233,19 @@ impl p4_new_expression_argument_Wrapper {
 pub unsafe fn test_54() {
     reset_3();
     let mut wrapper: *mut p4_new_expression_argument_Wrapper = {
-        let __p: *mut p4_new_expression_argument_Wrapper =
-            Box::leak(Box::new(<p4_new_expression_argument_Wrapper>::zero_init()));
+        temporary!(__tmp_67: Tracked = ZeroInitialization::zero_init());
         {
-            temporary!(__tmp_67: Tracked = ZeroInitialization::zero_init());
+            let __p: *mut p4_new_expression_argument_Wrapper =
+                Box::leak(Box::new(<p4_new_expression_argument_Wrapper>::zero_init()));
             p4_new_expression_argument_Wrapper::constructor_1(
                 __p,
                 LvalueRef::bind(temporary!(
                     __tmp_67,
                     Tracked::constructor_1(&raw mut __tmp_67, 1)
                 )),
-            )
-        };
-        __p
+            );
+            __p
+        }
     };
     assert!((((*wrapper).seen) == (0)) && ((count_4()) == (1)));
     {

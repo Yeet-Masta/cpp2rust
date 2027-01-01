@@ -284,6 +284,7 @@ impl std_unique_ptr_A__std_default_delete_A__ {
         let this = this.as_ptr() as *mut std_unique_ptr_A__std_default_delete_A__;
         let other = other.as_ptr() as *mut std_unique_ptr_C__std_default_delete_C__;
         {
+            let __object = &raw mut (*this).data_;
             let _p: *mut A = base_ptr!(
                 std_unique_ptr_C__std_default_delete_C__::release(LvalueRef::bind(
                     &raw mut (*other)
@@ -292,7 +293,7 @@ impl std_unique_ptr_A__std_default_delete_A__ {
             ) as *mut A;
             let _arg1: *mut std___unique_ptr_data_C_ptr__std_default_delete_C___true_ =
                 &mut (*other).data_;
-            std___unique_ptr_data_A_ptr__std_default_delete_A___true_::__assign_8_struct_C_ptr_struct_std_default_delete_struct_C__1 ( LvalueRef::bind(&raw mut ( * this ) . data_ ) , _p , LvalueRef ::bind ( _arg1 ) , )
+            std___unique_ptr_data_A_ptr__std_default_delete_A___true_::__assign_8_struct_C_ptr_struct_std_default_delete_struct_C__1 ( LvalueRef::bind(__object) , _p , LvalueRef ::bind ( _arg1 ) , )
         };
         return LvalueRef::bind(&mut (*this));
     }
@@ -404,19 +405,19 @@ pub unsafe fn make_unique_1(
     args: RvalueRef<Vec<libc::c_char>>,
 ) {
     let args = args.as_ptr() as *mut Vec<libc::c_char>;
-    std_unique_ptr_B__std_default_delete_B__::constructor_3_1(__return, {
-        let __p: *mut B = Box::leak(Box::new(<B>::zero_init()));
-        {
-            temporary!(__tmp_0: Vec<libc::c_char> = ZeroInitialization::zero_init());
+    {
+        temporary!(__tmp_0: Vec<libc::c_char> = ZeroInitialization::zero_init());
+        std_unique_ptr_B__std_default_delete_B__::constructor_3_1(__return, {
+            let __p: *mut B = Box::leak(Box::new(<B>::zero_init()));
             B::constructor_1(
                 __p,
                 ParameterObject::bind(temporary!(
                     __tmp_0 = std::mem::replace(&mut (*args), vec![0])
                 )),
-            )
-        };
-        __p
-    });
+            );
+            __p
+        })
+    };
     return;
 }
 pub unsafe fn make_unique_2(
@@ -447,10 +448,10 @@ pub unsafe fn make_unique_4(
     __return: *mut std_unique_ptr_B__std_default_delete_B__,
     args: *const [libc::c_char; 2],
 ) {
-    std_unique_ptr_B__std_default_delete_B__::constructor_3_1(__return, {
-        let __p: *mut B = Box::leak(Box::new(<B>::zero_init()));
-        {
-            temporary!(__tmp_1: Vec<libc::c_char> = ZeroInitialization::zero_init());
+    {
+        temporary!(__tmp_1: Vec<libc::c_char> = ZeroInitialization::zero_init());
+        std_unique_ptr_B__std_default_delete_B__::constructor_3_1(__return, {
+            let __p: *mut B = Box::leak(Box::new(<B>::zero_init()));
             B::constructor_1(
                 __p,
                 ParameterObject::bind(temporary!(
@@ -463,10 +464,10 @@ pub unsafe fn make_unique_4(
                         .to_vec()
                     }
                 )),
-            )
-        };
-        __p
-    });
+            );
+            __p
+        })
+    };
     return;
 }
 #[repr(C)]
@@ -489,9 +490,6 @@ impl A {
         __cast: |__this, __type| unsafe {
             let __p = __this;
             if __type == ::std::any::TypeId::of::<()>() {
-                return __p.cast();
-            }
-            if __type == ::std::any::TypeId::of::<A>() {
                 return __p.cast();
             }
             ::core::ptr::null_mut()
@@ -560,9 +558,6 @@ impl B {
             }
             if __type == ::std::any::TypeId::of::<B>() {
                 return __p.cast();
-            }
-            if __type == ::std::any::TypeId::of::<A>() {
-                return (base_ptr!(__p, __base) as *mut A).cast();
             }
             ::core::ptr::null_mut()
         },
@@ -664,9 +659,6 @@ impl C {
             }
             if __type == ::std::any::TypeId::of::<C>() {
                 return __p.cast();
-            }
-            if __type == ::std::any::TypeId::of::<A>() {
-                return (base_ptr!(__p, __base) as *mut A).cast();
             }
             ::core::ptr::null_mut()
         },
@@ -878,13 +870,13 @@ unsafe fn main_0() -> i32 {
         )))
         .k,
     );
-    object!(
-        p,
-        std_unique_ptr_A__std_default_delete_A__::constructor_3_1(base_ptr!(
-            {
-                let __p: *mut B = Box::leak(Box::new(<B>::zero_init()));
+    object!(p, std_unique_ptr_A__std_default_delete_A__, |p| {
+        temporary!(__tmp_10: Vec<libc::c_char> = ZeroInitialization::zero_init());
+        std_unique_ptr_A__std_default_delete_A__::constructor_3_1(
+            p,
+            base_ptr!(
                 {
-                    temporary!(__tmp_10: Vec<libc::c_char> = ZeroInitialization::zero_init());
+                    let __p: *mut B = Box::leak(Box::new(<B>::zero_init()));
                     B::constructor_1(
                         __p,
                         ParameterObject::bind(temporary!(
@@ -894,13 +886,13 @@ unsafe fn main_0() -> i32 {
                             )
                             .to_vec()
                         )),
-                    )
-                };
-                __p
-            },
-            __base
-        ) as *mut A)
-    );
+                    );
+                    __p
+                },
+                __base
+            ) as *mut A,
+        )
+    });
     {
         temporary!(__tmp_12: i32 = ZeroInitialization::zero_init());
         temporary!(__tmp_11: std_unique_ptr_C__std_default_delete_C__ = ZeroInitialization::zero_init());
@@ -918,13 +910,13 @@ unsafe fn main_0() -> i32 {
         )))
         .as_ptr() as *mut A)),
     ));
-    std_unique_ptr_A__std_default_delete_A__::reset(
-        LvalueRef::bind(&raw mut p),
-        base_ptr!(
-            {
-                let __p: *mut B = Box::leak(Box::new(<B>::zero_init()));
+    {
+        temporary!(__tmp_13: Vec<libc::c_char> = ZeroInitialization::zero_init());
+        std_unique_ptr_A__std_default_delete_A__::reset(
+            LvalueRef::bind(&raw mut p),
+            base_ptr!(
                 {
-                    temporary!(__tmp_13: Vec<libc::c_char> = ZeroInitialization::zero_init());
+                    let __p: *mut B = Box::leak(Box::new(<B>::zero_init()));
                     B::constructor_1(
                         __p,
                         ParameterObject::bind(temporary!(
@@ -934,13 +926,13 @@ unsafe fn main_0() -> i32 {
                             )
                             .to_vec()
                         )),
-                    )
-                };
-                __p
-            },
-            __base
-        ) as *mut A,
-    );
+                    );
+                    __p
+                },
+                __base
+            ) as *mut A,
+        )
+    };
     use_7(LvalueRef::bind(
         &(*((std_unique_ptr_A__std_default_delete_A__::operator_deref(LvalueRef::bind(
             &raw const p,

@@ -145,7 +145,7 @@ pub unsafe fn make_7() -> *mut Node {
             let __m = {
                 temporary!(__tmp_0 = <Tag_>::default());
                 operator_new_0(
-                    16_usize,
+                    (16_usize) as usize,
                     LvalueRef::bind(&mut __tmp_0),
                     p as *mut ::libc::c_void,
                 )
@@ -174,7 +174,7 @@ unsafe fn main_0() -> i32 {
     c_free(n as *mut ::libc::c_void);
     let mut a: Arena = <Arena>::default();
     let mut m: *mut Node = {
-        let __m = operator_new_2(16_usize, LvalueRef::bind(&mut a));
+        let __m = operator_new_2((16_usize) as usize, LvalueRef::bind(&mut a));
         let __p = __m as *mut Node;
         (__p).write(Node {
             v: 4,
@@ -183,7 +183,7 @@ unsafe fn main_0() -> i32 {
         __p
     };
     let mut k: *mut Node = {
-        let __m = operator_new_2(16_usize, LvalueRef::bind(&mut a));
+        let __m = operator_new_2((16_usize) as usize, LvalueRef::bind(&mut a));
         let __p = __m as *mut Node;
         (__p).write(Node { v: 5, next: m });
         __p
@@ -196,7 +196,7 @@ unsafe fn main_0() -> i32 {
     );
     let mut q: *mut i32 = {
         let __n = (4_usize) as usize;
-        let __m = operator_new_arr_3(__n * 4, LvalueRef::bind(&mut a));
+        let __m = operator_new_arr_3((__n * 4) as usize, LvalueRef::bind(&mut a));
         let __first = __m as *mut i32;
         {
             let __p = __first.clone().offset(0 as isize);
@@ -226,7 +226,7 @@ unsafe fn main_0() -> i32 {
         a.used,
     );
     let mut c: *mut Counted = {
-        let __m = Counted::operator_new(8_usize);
+        let __m = Counted::operator_new((8_usize) as usize);
         let __p = __m as *mut Counted;
         Counted::constructor_1(__p, 9);
         __p
@@ -248,7 +248,7 @@ unsafe fn main_0() -> i32 {
         *std::cell::LazyCell::force_mut(&mut *&raw mut live_6),
     );
     let mut d: *mut Derived = {
-        let __m = Counted::operator_new(16_usize);
+        let __m = Counted::operator_new((16_usize) as usize);
         let __p = __m as *mut Derived;
         Derived::constructor_1(__p);
         __p

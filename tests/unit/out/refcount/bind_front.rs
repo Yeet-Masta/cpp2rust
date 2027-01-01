@@ -391,13 +391,15 @@ impl std_tuple_std_unique_ptr_int__std_default_delete_int___ {
     ) {
         let this = this.as_pointer();
         let other = other.as_pointer();
-        assign!(
-            *({ __cpp2rust_element_8(LvalueRef::bind(field_ptr!(this, __elements)),) })
-                .as_pointer() = RvalueRef(
-                *({ __cpp2rust_element_8(LvalueRef::bind(field_ptr!(other, __elements)),) })
-                    .as_pointer()
+        {
+            let _other: Ptr<std_unique_ptr_int__std_default_delete_int__> =
+                ({ __cpp2rust_element_8(LvalueRef::bind(field_ptr!(other, __elements))) })
+                    .as_pointer();
+            assign!(
+                *({ __cpp2rust_element_8(LvalueRef::bind(field_ptr!(this, __elements)),) })
+                    .as_pointer() = RvalueRef(*_other)
             )
-        );
+        };
     }
 }
 impl MoveAssignable for std_tuple_std_unique_ptr_int__std_default_delete_int___ {

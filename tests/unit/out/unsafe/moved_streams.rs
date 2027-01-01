@@ -399,10 +399,10 @@ impl Cpp17EmplaceConstructible<CxxAllocator<Self>, (*const [libc::c_char; 4],), 
     ) {
         let (args,) = __args;
         let a = a.as_ptr() as *mut CxxAllocator<Self>;
-        &({
-            let __p: *mut Self = (p as *mut ::libc::c_void).cast();
-            {
-                temporary!(__tmp_21: Vec<libc::c_char> = ZeroInitialization::zero_init());
+        {
+            temporary!(__tmp_21: Vec<libc::c_char> = ZeroInitialization::zero_init());
+            &({
+                let __p: *mut Self = (p as *mut ::libc::c_void).cast();
                 Src::constructor_1(
                     __p,
                     LvalueRef::bind(temporary!(
@@ -415,10 +415,10 @@ impl Cpp17EmplaceConstructible<CxxAllocator<Self>, (*const [libc::c_char; 4],), 
                             .to_vec()
                         }
                     )),
-                )
-            };
-            __p
-        });
+                );
+                __p
+            })
+        };
     }
 }
 impl Cpp17EmplaceConstructible<CxxAllocator<Self>, (*const [libc::c_char; 2],), OrphanRuleMarker>
@@ -431,10 +431,10 @@ impl Cpp17EmplaceConstructible<CxxAllocator<Self>, (*const [libc::c_char; 2],), 
     ) {
         let (args,) = __args;
         let a = a.as_ptr() as *mut CxxAllocator<Self>;
-        &({
-            let __p: *mut Self = (p as *mut ::libc::c_void).cast();
-            {
-                temporary!(__tmp_23: Vec<libc::c_char> = ZeroInitialization::zero_init());
+        {
+            temporary!(__tmp_23: Vec<libc::c_char> = ZeroInitialization::zero_init());
+            &({
+                let __p: *mut Self = (p as *mut ::libc::c_void).cast();
                 Src::constructor_1(
                     __p,
                     LvalueRef::bind(temporary!(
@@ -447,10 +447,10 @@ impl Cpp17EmplaceConstructible<CxxAllocator<Self>, (*const [libc::c_char; 2],), 
                             .to_vec()
                         }
                     )),
-                )
-            };
-            __p
-        });
+                );
+                __p
+            })
+        };
     }
 }
 impl Constructor<(RvalueRef<Self>,)> for Log {
