@@ -193,7 +193,7 @@ unsafe fn main_0() -> i32 {
     assert!(
         (libc::bind(
             fd,
-            ((&mut addr as *mut libc::sockaddr_storage) as *mut libc::sockaddr).cast_const(),
+            ((&raw mut addr as *mut libc::sockaddr_storage) as *mut libc::sockaddr).cast_const(),
             (((::std::mem::offset_of!(libc::sockaddr_un, sun_path)) as usize)
                 .wrapping_add(libc::strlen(((*un).sun_path.as_mut_ptr()).cast_const())))
                 as libc::socklen_t

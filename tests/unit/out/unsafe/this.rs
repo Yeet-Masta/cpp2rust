@@ -167,13 +167,13 @@ unsafe fn main_0() -> i32 {
     assert!(((*cr).a_) == (9));
     object!(t, S::constructor_1(0));
     assert!({
-        let _o: *const S = (&mut s as *mut S).cast_const();
+        let _o: *const S = (&raw mut s as *mut S).cast_const();
         S::is(LvalueRef::bind(&raw const s), _o)
     });
     assert!(
         !(S::is(
             LvalueRef::bind(&raw const s),
-            (&mut t as *mut S).cast_const(),
+            (&raw mut t as *mut S).cast_const(),
         ))
     );
     let mut p: *mut S = {
@@ -208,7 +208,7 @@ unsafe fn main_0() -> i32 {
     );
     assert!(
         (({
-            let _other: *const S = (&mut s as *mut S).cast_const();
+            let _other: *const S = (&raw mut s as *mut S).cast_const();
             S::copy_if_different_const(LvalueRef::bind(&raw mut s), _other)
         }) as i32)
             == (false as i32)

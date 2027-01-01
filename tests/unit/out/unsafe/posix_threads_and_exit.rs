@@ -66,7 +66,7 @@ unsafe fn main_0() -> i32 {
         ),
     );
     pthread_attr_getstacksize_foreign(
-        (&mut attr as *mut ::libc::pthread_attr_t).cast_const(),
+        (&raw mut attr as *mut ::libc::pthread_attr_t).cast_const(),
         &mut size as *mut usize,
     );
     libc::printf(
@@ -90,7 +90,7 @@ unsafe fn main_0() -> i32 {
     let mut t: u64 = 0_u64;
     libcc2rs::c_pthread_create_unsafe(
         &mut t as *mut u64,
-        (&mut attr as *mut ::libc::pthread_attr_t).cast_const(),
+        (&raw mut attr as *mut ::libc::pthread_attr_t).cast_const(),
         Some(work_6 as unsafe fn(*mut ::libc::c_void) -> *mut ::libc::c_void),
         (&mut x as *mut i32) as *mut ::libc::c_void,
     );
@@ -150,7 +150,7 @@ unsafe fn main_0() -> i32 {
         (c"%zd %s\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
         preadv_foreign(
             libc::fileno(f),
-            (&mut r as *mut ::libc::iovec).cast_const(),
+            (&raw mut r as *mut ::libc::iovec).cast_const(),
             1,
             3 as ::libc::off_t,
         ),

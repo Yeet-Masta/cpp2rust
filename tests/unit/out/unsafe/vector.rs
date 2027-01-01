@@ -485,7 +485,7 @@ unsafe fn main_0() -> i32 {
     ));
     CxxVector::push_back(
         (&mut v8).bind_lvalue(),
-        (&mut pa as *mut *mut S).cast_const(),
+        (&raw mut pa as *mut *mut S).cast_const(),
     );
     assert!(((*(*(*(v8).element(0_usize)))).x) == (1));
     let mut ppa: *mut *mut S = &mut pa as *mut *mut S;

@@ -87,7 +87,7 @@ pub static mut inline_member_11: libcc2rs::LazyStatic<Ctor> =
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct Holder {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 pub static mut member_10: libcc2rs::LazyStatic<i32> =
     libcc2rs::LazyStatic::new(|| unsafe { next_0() });

@@ -105,7 +105,7 @@ pub unsafe fn test_29() {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct Tally_31 {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl Tally_31 {
     pub unsafe fn add(this: LvalueRef<Self>, mut amount: i32) -> i32 {
@@ -127,7 +127,7 @@ pub unsafe fn test_33() {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct p5_members_of_class_with_external_linkage_Ledger {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 pub unsafe fn test_36() {
     assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut balance_35)) == (50));
@@ -347,7 +347,7 @@ pub unsafe fn raise_30(mut by: i32) -> i32 {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct Tally_67 {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl Tally_67 {
     pub unsafe fn add(this: LvalueRef<Self>, mut amount: i32) -> i32 {

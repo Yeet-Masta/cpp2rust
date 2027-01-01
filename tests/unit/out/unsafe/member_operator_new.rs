@@ -13,7 +13,7 @@ use std::rc::Rc;
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_default_delete_Shape_ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std_default_delete_Shape_ {
     pub unsafe fn operator_call(this: LvalueRef<Const<Self>>, mut p: *mut Shape) {
@@ -39,7 +39,7 @@ impl std_default_delete_Shape_ {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_default_delete_Item_ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std_default_delete_Item_ {
     pub unsafe fn operator_call(this: LvalueRef<Const<Self>>, mut p: *mut Item) {
@@ -214,7 +214,7 @@ pub static mut list_2: libcc2rs::LazyStatic<*mut ::libc::c_void> =
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct Pooled_Item_ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl Pooled_Item_ {
     pub unsafe fn operator_new(mut n: usize) -> *mut ::libc::c_void {
@@ -243,7 +243,7 @@ impl Pooled_Item_ {
 #[derive(Clone, VaArg, CppRecord, Memberwise, MoveAssignable)]
 #[memberwise(copy_assign)]
 pub struct Item {
-    pub __base: Pooled_Item_,
+    pub __base: EmptyBase<Pooled_Item_>,
     pub name: Vec<libc::c_char>,
     pub k: i32,
 }
@@ -254,7 +254,6 @@ impl Item {
         mut k: i32,
     ) {
         let n = n.as_ptr() as *mut Vec<libc::c_char>;
-        (&raw mut (*this).__base).write(<Pooled_Item_>::default());
         (&raw mut (*this).name).write(std::mem::replace(&mut (*n), vec![0]));
         let _unwind = ::libcc2rs::UnwindGuard::new({
             let this = this.clone();

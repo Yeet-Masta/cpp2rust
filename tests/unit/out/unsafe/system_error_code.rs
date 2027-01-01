@@ -122,7 +122,7 @@ impl IteratorTraits for std_reverse_iterator_std___cpp2rust_tree_iterator_std_pa
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_less_std_error_code_ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std_less_std_error_code_ {
     pub unsafe fn operator_call(
@@ -145,7 +145,7 @@ impl std_less_std_error_code_ {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_allocator_arg_t {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -153,7 +153,7 @@ pub struct std_allocator_arg_t {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std___cpp2rust_mapped {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 pub unsafe fn __cpp2rust_new_node_1(
     allocator: LvalueRef<Const<CxxAllocator<(std_error_code, i32)>>>,
@@ -290,7 +290,7 @@ pub unsafe fn __cpp2rust_copy_allocator_9(
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_hash_int_ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std_hash_int_ {
     pub unsafe fn operator_call(this: LvalueRef<Const<Self>>, mut value: i32) -> usize {
@@ -304,7 +304,7 @@ impl std_hash_int_ {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_hash_std_error_code_ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std_hash_std_error_code_ {
     pub unsafe fn operator_call(
@@ -337,7 +337,7 @@ impl std_hash_std_error_code_ {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_hash_const_std_error_category_ptr_ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std_hash_const_std_error_category_ptr_ {
     pub unsafe fn operator_call(
@@ -583,7 +583,7 @@ impl std_runtime_error {
 #[is_three_way_comparable]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_is_error_code_enum_my_ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -1744,7 +1744,7 @@ static mut category_20: libcc2rs::LazyStatic<std___cpp2rust_system_category> =
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std___cpp2rust_key_of_map_std_error_code__int_ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std___cpp2rust_key_of_map_std_error_code__int_ {
     pub unsafe fn key(
@@ -2256,7 +2256,7 @@ if !__p.is_null() { ::std::mem::drop(Box::from_raw(__p)) } } ;
 Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).allocator_));
 } }
 impl CopyAssignable for std___cpp2rust_tree_std_error_code__std_pair_const_std_error_code__int___std___cpp2rust_key_of_map_std_error_code__int___std_less_std_error_code___std_allocator_std_pair_const_std_error_code__int____true_ { unsafe fn copy_assign ( this: LvalueRef<Self> , other: LvalueRef<Const<std___cpp2rust_tree_std_error_code__std_pair_const_std_error_code__int___std___cpp2rust_key_of_map_std_error_code__int___std_less_std_error_code___std_allocator_std_pair_const_std_error_code__int____true_ >>, ) -> LvalueRef<std___cpp2rust_tree_std_error_code__std_pair_const_std_error_code__int___std___cpp2rust_key_of_map_std_error_code__int___std_less_std_error_code___std_allocator_std_pair_const_std_error_code__int____true_ > { let this =  this.as_ptr() as *mut std___cpp2rust_tree_std_error_code__std_pair_const_std_error_code__int___std___cpp2rust_key_of_map_std_error_code__int___std_less_std_error_code___std_allocator_std_pair_const_std_error_code__int____true_  ; let other =  other.as_ptr() as *const std___cpp2rust_tree_std_error_code__std_pair_const_std_error_code__int___std___cpp2rust_key_of_map_std_error_code__int___std_less_std_error_code___std_allocator_std_pair_const_std_error_code__int____true_  ; if   ( ( this ) .cast_const() ) != (   other   )   { std___cpp2rust_tree_std_error_code__std_pair_const_std_error_code__int___std___cpp2rust_key_of_map_std_error_code__int___std_less_std_error_code___std_allocator_std_pair_const_std_error_code__int____true_::clear ( LvalueRef::bind(this ) , ) ;
-( * this ) . compare_ = ( * other ) . compare_ ;
+_ = ( &raw const ( * this ) . compare_ , ( * other ) . compare_ ) ;
   { let _allocator: *mut CxxAllocator<(std_error_code, i32)>  = & mut ( * this ) . allocator_ ; let _other: *const CxxAllocator<(std_error_code, i32)>  = & ( * other ) . allocator_ ; __cpp2rust_copy_allocator_9 ( LvalueRef ::bind ( _allocator ) , LvalueRef ::bind ( _other ) , ) }   ;
 std___cpp2rust_tree_std_error_code__std_pair_const_std_error_code__int___std___cpp2rust_key_of_map_std_error_code__int___std_less_std_error_code___std_allocator_std_pair_const_std_error_code__int____true_::__copy_from ( LvalueRef::bind(this ) , LvalueRef ::bind ( other ) , ) ;
 } return LvalueRef ::bind ( & mut ( * this ) ) ;
@@ -2266,7 +2266,7 @@ if   { let _a: *const CxxAllocator<(std_error_code, i32)>  = & ( * this ) . allo
 swap((& mut ( * this ) . header_ ).bind_lvalue(), (& mut ( * other ) . header_ ).bind_lvalue()) ;
 swap(((& mut ( * this ) . size_  as *mut usize).cast::<u64>()).bind_lvalue(), ((& mut ( * other ) . size_  as *mut usize).cast::<u64>()).bind_lvalue()) ;
 } else { std___cpp2rust_tree_std_error_code__std_pair_const_std_error_code__int___std___cpp2rust_key_of_map_std_error_code__int___std_less_std_error_code___std_allocator_std_pair_const_std_error_code__int____true_::__take ( LvalueRef::bind(this ) , LvalueRef ::bind ( other ) , ) ;
-} ( * this ) . compare_ = ( * other ) . compare_ ;
+} _ = ( &raw const ( * this ) . compare_ , ( * other ) . compare_ ) ;
 } return LvalueRef ::bind ( & mut ( * this ) ) ;
 } }
 #[repr(C)]

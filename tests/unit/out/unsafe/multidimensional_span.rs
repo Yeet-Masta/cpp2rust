@@ -13,7 +13,7 @@ use std::rc::Rc;
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_integer_sequence_unsigned_long__0__1_ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 pub unsafe fn cmp_equal_0(mut t_: i32, mut u_: i32) -> bool {
     const _: () = assert!(true, "__is_standard_integer<_Tp>::value");;
@@ -1014,7 +1014,7 @@ impl Default for std_layout_left_mapping_std_extents_int__2__2__ {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_layout_left {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -1360,7 +1360,7 @@ impl std_layout_right_mapping_std_extents_int__ {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_layout_right {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std_layout_stride_mapping_std_extents_unsigned_long__18446744073709551615__18446744073709551615__ { pub unsafe fn constructor_2_1(this: *mut Self, e: LvalueRef<Const<std_extents_unsigned_long__18446744073709551615__18446744073709551615_ >>, strides: LvalueRef<Const<[u64; 2] >>, ) { let e =  e.as_ptr() as *const std_extents_unsigned_long__18446744073709551615__18446744073709551615_  ; let strides =  strides.as_ptr() as *const [u64; 2]  ; (&raw mut (*this).extents_).write(  * e   ); (&raw mut (*this).strides_).write([0; 2] ); { let mut r : usize = 0_usize ;
 ;
@@ -1412,7 +1412,7 @@ let mut offset : usize = 0_usize ;
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_layout_stride {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std_layout_right_mapping_std_extents_int__18446744073709551615__18446744073709551615__ {}
 impl std_layout_stride_mapping_std_extents_unsigned_long__18446744073709551615__18446744073709551615__ { }
@@ -1422,7 +1422,7 @@ impl std_layout_stride_mapping_std_extents_unsigned_long__18446744073709551615__
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_default_accessor_int_ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std_default_accessor_int_ {
     pub unsafe fn access(
@@ -1435,9 +1435,7 @@ impl std_default_accessor_int_ {
     }
 }
 impl std_default_accessor_const_int_ {
-    pub unsafe fn constructor_2_1(this: *mut Self, mut _a0: std_default_accessor_int_) {
-        (&raw mut (*this).__empty).write(0);
-    }
+    pub unsafe fn constructor_2_1(this: *mut Self, mut _a0: std_default_accessor_int_) {}
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -1445,7 +1443,7 @@ impl std_default_accessor_const_int_ {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_default_accessor_const_int_ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std_default_accessor_const_int_ {
     pub unsafe fn access(
@@ -2373,7 +2371,7 @@ pub unsafe fn show_9(
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct Doubled {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl Doubled {
     pub unsafe fn access(this: LvalueRef<Const<Self>>, mut p: *const i32, mut i: usize) -> i32 {

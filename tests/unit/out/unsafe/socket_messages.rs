@@ -90,7 +90,7 @@ pub unsafe fn sendmmsg_3(
             'for_body: {
                 let mut size: isize = sendmsg_1(
                     fd,
-                    (&mut (*messages.offset((i) as isize)).msg_hdr as *mut msghdr).cast_const(),
+                    (&raw mut (*messages.offset((i) as isize)).msg_hdr as *mut msghdr).cast_const(),
                     flags,
                 );
                 if (size) < (0_isize) {
@@ -187,7 +187,7 @@ pub unsafe fn send_fd_5(mut s: i32, mut fd: i32) {
         }
         (__tmp_1)
     };
-    let mut n: isize = sendmsg_1(s, (&mut m as *mut msghdr).cast_const(), 0);
+    let mut n: isize = sendmsg_1(s, (&raw mut m as *mut msghdr).cast_const(), 0);
     libc::printf(
         (c"%zd\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
         n,
@@ -314,12 +314,12 @@ unsafe fn main_0() -> i32 {
     libc::unlink((c.sun_path.as_mut_ptr()).cast_const());
     libc::bind(
         d,
-        ((&mut a as *mut libc::sockaddr_un) as *mut libc::sockaddr).cast_const(),
+        ((&raw mut a as *mut libc::sockaddr_un) as *mut libc::sockaddr).cast_const(),
         ::std::mem::size_of::<libc::sockaddr_un>() as libc::socklen_t,
     );
     libc::bind(
         e,
-        ((&mut c as *mut libc::sockaddr_un) as *mut libc::sockaddr).cast_const(),
+        ((&raw mut c as *mut libc::sockaddr_un) as *mut libc::sockaddr).cast_const(),
         ::std::mem::size_of::<libc::sockaddr_un>() as libc::socklen_t,
     );
     let mut v: [::libc::iovec; 2] = [
@@ -351,7 +351,7 @@ unsafe fn main_0() -> i32 {
     m.msg_iovlen = 2_usize;
     libc::printf(
         (c"%zd\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-        sendmsg_1(d, (&mut m as *mut msghdr).cast_const(), 0),
+        sendmsg_1(d, (&raw mut m as *mut msghdr).cast_const(), 0),
     );
     let mut x: [libc::c_char; 3] = [0 as libc::c_char; 3];
     let mut y: [libc::c_char; 3] = [0 as libc::c_char; 3];

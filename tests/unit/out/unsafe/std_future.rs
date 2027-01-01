@@ -156,7 +156,7 @@ impl std_chrono_time_point_std_chrono_steady_clock__std_chrono_duration_long__st
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_chrono_duration_values_long_ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std_chrono_duration_values_long_ {
     pub unsafe fn zero() -> i64 {
@@ -575,7 +575,7 @@ pub static mut is_steady_15: libcc2rs::LazyStatic<bool> =
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_chrono_system_clock {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std_chrono_system_clock {
     pub unsafe fn now ( ) -> std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1000000000___{
@@ -627,7 +627,7 @@ pub static mut is_steady_16: libcc2rs::LazyStatic<bool> =
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_chrono_steady_clock {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std_chrono_steady_clock {
     pub unsafe fn now ( ) -> std_chrono_time_point_std_chrono_steady_clock__std_chrono_duration_long__std_ratio_1__1000000000___{
@@ -1106,7 +1106,7 @@ impl std_type_info {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_allocator_arg_t {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std___cpp2rust_tuple_elements_0__int_ {
     pub unsafe fn constructor_2_1(
@@ -1115,7 +1115,7 @@ impl std___cpp2rust_tuple_elements_0__int_ {
         first: RvalueRef<i32>,
     ) {
         let first = first.as_ptr() as *mut i32;
-        (&raw mut (*this).__base).write(<std___cpp2rust_tuple_elements_1_>::default());
+        _ = <std___cpp2rust_tuple_elements_1_>::default();
         (&raw mut (*this).element).write(*first);
     }
 }
@@ -1125,7 +1125,7 @@ impl std___cpp2rust_tuple_elements_0__int_ {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
 pub struct std___cpp2rust_tuple_elements_0__int_ {
-    pub __base: std___cpp2rust_tuple_elements_1_,
+    pub __base: EmptyBase<std___cpp2rust_tuple_elements_1_>,
     pub element: i32,
 }
 impl std___cpp2rust_tuple_elements_0__int_ {}
@@ -1135,19 +1135,23 @@ impl std___cpp2rust_tuple_elements_0__int_ {}
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
 pub struct std___cpp2rust_tuple_elements_1_ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std___cpp2rust_tuple_elements_1_ {
     pub unsafe fn constructor_1(this: *mut Self) {
-        this.write(<Self as Default>::default());
+        _ = <Self as Default>::default();
     }
 }
 impl Default for std___cpp2rust_tuple_elements_1_ {
     fn default() -> Self {
-        unsafe { std___cpp2rust_tuple_elements_1_ { __empty: 0 } }
+        unsafe {
+            std___cpp2rust_tuple_elements_1_ {
+                __empty: EmptyObject::new(),
+            }
+        }
     }
 }
-impl std___cpp2rust_tuple_elements_0__std___cpp2rust_async_state_int__std___cpp2rust_async_call_int__int__ptr__int___int___ptr_ { pub unsafe fn constructor_2_1(this: *mut Self, mut _a0: std___cpp2rust_elements_tag , first: RvalueRef<*mut std___cpp2rust_async_state_int__std___cpp2rust_async_call_int__int__ptr__int___int__ >, ) { let first =  first.as_ptr() as *mut *mut std___cpp2rust_async_state_int__std___cpp2rust_async_call_int__int__ptr__int___int__  ; (&raw mut (*this).__base).write(<std___cpp2rust_tuple_elements_1_ >::default() ); (&raw mut (*this).element).write(  * first   ); } }
+impl std___cpp2rust_tuple_elements_0__std___cpp2rust_async_state_int__std___cpp2rust_async_call_int__int__ptr__int___int___ptr_ { pub unsafe fn constructor_2_1(this: *mut Self, mut _a0: std___cpp2rust_elements_tag , first: RvalueRef<*mut std___cpp2rust_async_state_int__std___cpp2rust_async_call_int__int__ptr__int___int__ >, ) { let first =  first.as_ptr() as *mut *mut std___cpp2rust_async_state_int__std___cpp2rust_async_call_int__int__ptr__int___int__  ; _ = <std___cpp2rust_tuple_elements_1_ >::default() ; (&raw mut (*this).element).write(  * first   ); } }
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -1155,7 +1159,7 @@ impl std___cpp2rust_tuple_elements_0__std___cpp2rust_async_state_int__std___cpp2
 #[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
 pub struct std___cpp2rust_tuple_elements_0__std___cpp2rust_async_state_int__std___cpp2rust_async_call_int__int__ptr__int___int___ptr_
 {
-    pub __base: std___cpp2rust_tuple_elements_1_,
+    pub __base: EmptyBase<std___cpp2rust_tuple_elements_1_>,
     pub element:
         *mut std___cpp2rust_async_state_int__std___cpp2rust_async_call_int__int__ptr__int___int__,
 }
@@ -1192,7 +1196,7 @@ impl std___cpp2rust_tuple_elements_1__const_char_ptr_ {
         mut _a0: std___cpp2rust_elements_tag,
         first: *const [libc::c_char; 2],
     ) {
-        (&raw mut (*this).__base).write(<std___cpp2rust_tuple_elements_2_>::default());
+        _ = <std___cpp2rust_tuple_elements_2_>::default();
         (&raw mut (*this).element).write((*first).as_ptr());
     }
 }
@@ -1202,7 +1206,7 @@ impl std___cpp2rust_tuple_elements_1__const_char_ptr_ {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
 pub struct std___cpp2rust_tuple_elements_1__const_char_ptr_ {
-    pub __base: std___cpp2rust_tuple_elements_2_,
+    pub __base: EmptyBase<std___cpp2rust_tuple_elements_2_>,
     pub element: *const libc::c_char,
 }
 impl std___cpp2rust_tuple_elements_1__const_char_ptr_ {}
@@ -1212,33 +1216,37 @@ impl std___cpp2rust_tuple_elements_1__const_char_ptr_ {}
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
 pub struct std___cpp2rust_tuple_elements_2_ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std___cpp2rust_tuple_elements_2_ {
     pub unsafe fn constructor_1(this: *mut Self) {
-        this.write(<Self as Default>::default());
+        _ = <Self as Default>::default();
     }
 }
 impl Default for std___cpp2rust_tuple_elements_2_ {
     fn default() -> Self {
-        unsafe { std___cpp2rust_tuple_elements_2_ { __empty: 0 } }
+        unsafe {
+            std___cpp2rust_tuple_elements_2_ {
+                __empty: EmptyObject::new(),
+            }
+        }
     }
 }
-impl std___cpp2rust_tuple_elements_0__std___cpp2rust_async_state_std_basic_string_char__std_char_traits_char___std_allocator_char____std___cpp2rust_async_call_std_basic_string_char__std_char_traits_char___std_allocator_char_____lambda_at_std_future_cpp_20_7___int__const_char_ptr___ptr_ { pub unsafe fn constructor_2_1(this: *mut Self, mut _a0: std___cpp2rust_elements_tag , first: RvalueRef<*mut std___cpp2rust_async_state_std_basic_string_char__std_char_traits_char___std_allocator_char____std___cpp2rust_async_call_std_basic_string_char__std_char_traits_char___std_allocator_char_____lambda_at_std_future_cpp_20_7___int__const_char_ptr__ >, ) { let first =  first.as_ptr() as *mut *mut std___cpp2rust_async_state_std_basic_string_char__std_char_traits_char___std_allocator_char____std___cpp2rust_async_call_std_basic_string_char__std_char_traits_char___std_allocator_char_____lambda_at_std_future_cpp_20_7___int__const_char_ptr__  ; (&raw mut (*this).__base).write(<std___cpp2rust_tuple_elements_1_ >::default() ); (&raw mut (*this).element).write(  * first   ); } }
+impl std___cpp2rust_tuple_elements_0__std___cpp2rust_async_state_std_basic_string_char__std_char_traits_char___std_allocator_char____std___cpp2rust_async_call_std_basic_string_char__std_char_traits_char___std_allocator_char_____lambda_at_std_future_cpp_20_7___int__const_char_ptr___ptr_ { pub unsafe fn constructor_2_1(this: *mut Self, mut _a0: std___cpp2rust_elements_tag , first: RvalueRef<*mut std___cpp2rust_async_state_std_basic_string_char__std_char_traits_char___std_allocator_char____std___cpp2rust_async_call_std_basic_string_char__std_char_traits_char___std_allocator_char_____lambda_at_std_future_cpp_20_7___int__const_char_ptr__ >, ) { let first =  first.as_ptr() as *mut *mut std___cpp2rust_async_state_std_basic_string_char__std_char_traits_char___std_allocator_char____std___cpp2rust_async_call_std_basic_string_char__std_char_traits_char___std_allocator_char_____lambda_at_std_future_cpp_20_7___int__const_char_ptr__  ; _ = <std___cpp2rust_tuple_elements_1_ >::default() ; (&raw mut (*this).element).write(  * first   ); } }
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
-pub struct std___cpp2rust_tuple_elements_0__std___cpp2rust_async_state_std_basic_string_char__std_char_traits_char___std_allocator_char____std___cpp2rust_async_call_std_basic_string_char__std_char_traits_char___std_allocator_char_____lambda_at_std_future_cpp_20_7___int__const_char_ptr___ptr_ { pub __base : std___cpp2rust_tuple_elements_1_ , pub element : *mut std___cpp2rust_async_state_std_basic_string_char__std_char_traits_char___std_allocator_char____std___cpp2rust_async_call_std_basic_string_char__std_char_traits_char___std_allocator_char_____lambda_at_std_future_cpp_20_7___int__const_char_ptr__ , }
+pub struct std___cpp2rust_tuple_elements_0__std___cpp2rust_async_state_std_basic_string_char__std_char_traits_char___std_allocator_char____std___cpp2rust_async_call_std_basic_string_char__std_char_traits_char___std_allocator_char_____lambda_at_std_future_cpp_20_7___int__const_char_ptr___ptr_ { pub __base : EmptyBase< std___cpp2rust_tuple_elements_1_ > , pub element : *mut std___cpp2rust_async_state_std_basic_string_char__std_char_traits_char___std_allocator_char____std___cpp2rust_async_call_std_basic_string_char__std_char_traits_char___std_allocator_char_____lambda_at_std_future_cpp_20_7___int__const_char_ptr__ , }
 impl std___cpp2rust_tuple_elements_0__std___cpp2rust_async_state_std_basic_string_char__std_char_traits_char___std_allocator_char____std___cpp2rust_async_call_std_basic_string_char__std_char_traits_char___std_allocator_char_____lambda_at_std_future_cpp_20_7___int__const_char_ptr___ptr_ { }
-impl std___cpp2rust_tuple_elements_0__std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_std_future_cpp_30_23____ptr_ { pub unsafe fn constructor_2_1(this: *mut Self, mut _a0: std___cpp2rust_elements_tag , first: RvalueRef<*mut std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_std_future_cpp_30_23___ >, ) { let first =  first.as_ptr() as *mut *mut std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_std_future_cpp_30_23___  ; (&raw mut (*this).__base).write(<std___cpp2rust_tuple_elements_1_ >::default() ); (&raw mut (*this).element).write(  * first   ); } }
+impl std___cpp2rust_tuple_elements_0__std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_std_future_cpp_30_23____ptr_ { pub unsafe fn constructor_2_1(this: *mut Self, mut _a0: std___cpp2rust_elements_tag , first: RvalueRef<*mut std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_std_future_cpp_30_23___ >, ) { let first =  first.as_ptr() as *mut *mut std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_std_future_cpp_30_23___  ; _ = <std___cpp2rust_tuple_elements_1_ >::default() ; (&raw mut (*this).element).write(  * first   ); } }
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
-pub struct std___cpp2rust_tuple_elements_0__std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_std_future_cpp_30_23____ptr_ { pub __base : std___cpp2rust_tuple_elements_1_ , pub element : *mut std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_std_future_cpp_30_23___ , }
+pub struct std___cpp2rust_tuple_elements_0__std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_std_future_cpp_30_23____ptr_ { pub __base : EmptyBase< std___cpp2rust_tuple_elements_1_ > , pub element : *mut std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_std_future_cpp_30_23___ , }
 impl std___cpp2rust_tuple_elements_0__std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_std_future_cpp_30_23____ptr_ { }
 impl std___cpp2rust_tuple_elements_0__int__int_ {
     pub unsafe fn constructor_2_1(
@@ -1274,7 +1282,7 @@ impl std___cpp2rust_tuple_elements_1__int_ {
         first: RvalueRef<i32>,
     ) {
         let first = first.as_ptr() as *mut i32;
-        (&raw mut (*this).__base).write(<std___cpp2rust_tuple_elements_2_>::default());
+        _ = <std___cpp2rust_tuple_elements_2_>::default();
         (&raw mut (*this).element).write(*first);
     }
 }
@@ -1284,7 +1292,7 @@ impl std___cpp2rust_tuple_elements_1__int_ {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
 pub struct std___cpp2rust_tuple_elements_1__int_ {
-    pub __base: std___cpp2rust_tuple_elements_2_,
+    pub __base: EmptyBase<std___cpp2rust_tuple_elements_2_>,
     pub element: i32,
 }
 impl std___cpp2rust_tuple_elements_1__int_ {}
@@ -1295,7 +1303,7 @@ impl std___cpp2rust_tuple_elements_0__std_stop_token_ {
         first: RvalueRef<std_stop_token>,
     ) {
         let first = first.as_ptr() as *mut std_stop_token;
-        (&raw mut (*this).__base).write(<std___cpp2rust_tuple_elements_1_>::default());
+        _ = <std___cpp2rust_tuple_elements_1_>::default();
         std_stop_token::constructor_5(&raw mut (*this).element, RvalueRef::bind(first));
         let _unwind = ::libcc2rs::UnwindGuard::new({
             let this = this.clone();
@@ -1312,7 +1320,7 @@ impl std___cpp2rust_tuple_elements_0__std_stop_token_ {
 #[derive(CppRecord, Destructible, Memberwise)]
 #[memberwise(copy_assign, move_assign)]
 pub struct std___cpp2rust_tuple_elements_0__std_stop_token_ {
-    pub __base: std___cpp2rust_tuple_elements_1_,
+    pub __base: EmptyBase<std___cpp2rust_tuple_elements_1_>,
     pub element: std_stop_token,
 }
 impl std___cpp2rust_tuple_elements_0__std_stop_token_ {
@@ -1321,7 +1329,6 @@ impl std___cpp2rust_tuple_elements_0__std_stop_token_ {
         _a0: LvalueRef<Const<std___cpp2rust_tuple_elements_0__std_stop_token_>>,
     ) {
         let _a0 = _a0.as_ptr() as *const std___cpp2rust_tuple_elements_0__std_stop_token_;
-        (&raw mut (*this).__base).write((*_a0).__base);
         std_stop_token::constructor_4(&raw mut (*this).element, LvalueRef::bind(&(*_a0).element));
         let _unwind = ::libcc2rs::UnwindGuard::new({
             let this = this.clone();
@@ -1335,7 +1342,6 @@ impl std___cpp2rust_tuple_elements_0__std_stop_token_ {
         _a0: RvalueRef<std___cpp2rust_tuple_elements_0__std_stop_token_>,
     ) {
         let _a0 = _a0.as_ptr() as *mut std___cpp2rust_tuple_elements_0__std_stop_token_;
-        (&raw mut (*this).__base).write((*_a0).__base);
         std_stop_token::constructor_5(
             &raw mut (*this).element,
             RvalueRef::bind(&mut (*_a0).element),
@@ -1348,13 +1354,13 @@ impl std___cpp2rust_tuple_elements_0__std_stop_token_ {
         });
     }
 }
-impl std___cpp2rust_tuple_elements_0__std___cpp2rust_async_state_long__std___cpp2rust_async_call_long___lambda_at_std_future_cpp_101_49____ptr_ { pub unsafe fn constructor_2_1(this: *mut Self, mut _a0: std___cpp2rust_elements_tag , first: RvalueRef<*mut std___cpp2rust_async_state_long__std___cpp2rust_async_call_long___lambda_at_std_future_cpp_101_49___ >, ) { let first =  first.as_ptr() as *mut *mut std___cpp2rust_async_state_long__std___cpp2rust_async_call_long___lambda_at_std_future_cpp_101_49___  ; (&raw mut (*this).__base).write(<std___cpp2rust_tuple_elements_1_ >::default() ); (&raw mut (*this).element).write(  * first   ); } }
+impl std___cpp2rust_tuple_elements_0__std___cpp2rust_async_state_long__std___cpp2rust_async_call_long___lambda_at_std_future_cpp_101_49____ptr_ { pub unsafe fn constructor_2_1(this: *mut Self, mut _a0: std___cpp2rust_elements_tag , first: RvalueRef<*mut std___cpp2rust_async_state_long__std___cpp2rust_async_call_long___lambda_at_std_future_cpp_101_49___ >, ) { let first =  first.as_ptr() as *mut *mut std___cpp2rust_async_state_long__std___cpp2rust_async_call_long___lambda_at_std_future_cpp_101_49___  ; _ = <std___cpp2rust_tuple_elements_1_ >::default() ; (&raw mut (*this).element).write(  * first   ); } }
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
-pub struct std___cpp2rust_tuple_elements_0__std___cpp2rust_async_state_long__std___cpp2rust_async_call_long___lambda_at_std_future_cpp_101_49____ptr_ { pub __base : std___cpp2rust_tuple_elements_1_ , pub element : *mut std___cpp2rust_async_state_long__std___cpp2rust_async_call_long___lambda_at_std_future_cpp_101_49___ , }
+pub struct std___cpp2rust_tuple_elements_0__std___cpp2rust_async_state_long__std___cpp2rust_async_call_long___lambda_at_std_future_cpp_101_49____ptr_ { pub __base : EmptyBase< std___cpp2rust_tuple_elements_1_ > , pub element : *mut std___cpp2rust_async_state_long__std___cpp2rust_async_call_long___lambda_at_std_future_cpp_101_49___ , }
 impl std___cpp2rust_tuple_elements_0__std___cpp2rust_async_state_long__std___cpp2rust_async_call_long___lambda_at_std_future_cpp_101_49____ptr_ { }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -1362,7 +1368,7 @@ impl std___cpp2rust_tuple_elements_0__std___cpp2rust_async_state_long__std___cpp
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std___cpp2rust_elements_tag {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -1370,7 +1376,7 @@ pub struct std___cpp2rust_elements_tag {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std___cpp2rust_indices__ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -1378,7 +1384,7 @@ pub struct std___cpp2rust_indices__ {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std___cpp2rust_indices_0_ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -1386,7 +1392,7 @@ pub struct std___cpp2rust_indices_0_ {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std___cpp2rust_indices_0__1_ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 pub unsafe fn __cpp2rust_element_37(
     elements: LvalueRef<std___cpp2rust_tuple_elements_0__int_>,
@@ -1467,11 +1473,11 @@ pub unsafe fn __cpp2rust_element_47(
 #[is_three_way_comparable]
 #[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
 pub struct std_tuple__ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std_tuple__ {
     pub unsafe fn constructor_1(this: *mut Self) {
-        this.write(<Self as Default>::default());
+        _ = <Self as Default>::default();
     }
     pub unsafe fn swap(this: LvalueRef<Self>, _a0: LvalueRef<std_tuple__>) {
         let this = this.as_ptr() as *mut std_tuple__;
@@ -1480,7 +1486,11 @@ impl std_tuple__ {
 }
 impl Default for std_tuple__ {
     fn default() -> Self {
-        unsafe { std_tuple__ { __empty: 0 } }
+        unsafe {
+            std_tuple__ {
+                __empty: EmptyObject::new(),
+            }
+        }
     }
 }
 impl std_tuple_int_ {
@@ -1995,7 +2005,7 @@ impl Default for std___cpp2rust_atomic_object_int_ {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_three_way_comparable]
-#[derive(CppRecord, Destructible, TriviallyDestructible)]
+#[derive(Copy, Clone, CppRecord, Destructible, TriviallyDestructible)]
 pub struct std_atomic_bool_ {
     pub __base: std___cpp2rust_atomic_scalar_bool__std___cpp2rust_atomic_object_bool__,
 }
@@ -2020,7 +2030,7 @@ impl Default for std_atomic_bool_ {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_three_way_comparable]
-#[derive(CppRecord, Destructible, TriviallyDestructible)]
+#[derive(Copy, Clone, CppRecord, Destructible, TriviallyDestructible)]
 pub struct std_atomic_int_ {
     pub __base: std___cpp2rust_atomic_integer_int__std___cpp2rust_atomic_object_int__,
 }
@@ -3376,7 +3386,7 @@ static mut category_71: libcc2rs::LazyStatic<std___cpp2rust_system_category> =
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_default_delete_std___cpp2rust_thread_main_ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std_default_delete_std___cpp2rust_thread_main_ {
     pub unsafe fn operator_call(
@@ -3405,7 +3415,7 @@ impl std_default_delete_std___cpp2rust_thread_main_ {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_default_delete_std___cpp2rust_task_int__int__int__ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std_default_delete_std___cpp2rust_task_int__int__int__ {
     pub unsafe fn operator_call(
@@ -3434,7 +3444,7 @@ impl std_default_delete_std___cpp2rust_task_int__int__int__ {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_default_delete_int_ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std_default_delete_int_ {
     pub unsafe fn operator_call(this: LvalueRef<Const<Self>>, mut p: *mut i32) {
@@ -3455,7 +3465,7 @@ impl std_default_delete_int_ {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_default_delete_std_basic_string_char__std_char_traits_char___std_allocator_char___ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std_default_delete_std_basic_string_char__std_char_traits_char___std_allocator_char___ {
     pub unsafe fn operator_call(this: LvalueRef<Const<Self>>, mut p: *mut Vec<libc::c_char>) {
@@ -3480,7 +3490,7 @@ impl std_default_delete_std_basic_string_char__std_char_traits_char___std_alloca
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_default_delete_long_ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std_default_delete_long_ {
     pub unsafe fn operator_call(this: LvalueRef<Const<Self>>, mut p: *mut i64) {
@@ -6412,7 +6422,7 @@ pub unsafe fn __cpp2rust_system_time_84(
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_defer_lock_t {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -6420,7 +6430,7 @@ pub struct std_defer_lock_t {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_try_to_lock_t {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -6428,7 +6438,7 @@ pub struct std_try_to_lock_t {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_adopt_lock_t {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 #[repr(C)]
 #[derive(TypeTraits, CppRecord)]
@@ -8010,7 +8020,7 @@ pub unsafe fn yield_93() {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_nostopstate_t {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 pub static mut nostopstate_94: libcc2rs::LazyStatic<std_nostopstate_t> =
     libcc2rs::LazyStatic::new(|| unsafe { <std_nostopstate_t>::default() });
@@ -8672,7 +8682,7 @@ impl std_condition_variable {
             std_mutex::native_handle(LvalueRef::bind(
                 &raw mut (*std_unique_lock_std_mutex_::mutex(LvalueRef::bind(&raw const (*lock)))),
             )),
-            (&mut end as *mut ::libc::timespec).cast_const(),
+            (&raw mut end as *mut ::libc::timespec).cast_const(),
         );
         return if {
             temporary!(__tmp_77: std_chrono_time_point_std_chrono_steady_clock__std_chrono_duration_long__std_ratio_1__1000000000___ = ZeroInitialization::zero_init());

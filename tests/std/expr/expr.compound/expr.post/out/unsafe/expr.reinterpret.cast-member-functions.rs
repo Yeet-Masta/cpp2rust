@@ -35,7 +35,7 @@ impl Default for p10_1_member_function_round_trip_CountsCalls {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct p10_1_member_function_round_trip_Unrelated {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 pub unsafe fn test_0() {
     let mut converted: MemberFunctionPointer<

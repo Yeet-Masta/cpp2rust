@@ -92,7 +92,7 @@ unsafe fn main_0() -> i32 {
         (c"%d %d\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
         libc::sem_timedwait(
             *libcc2rs::LazyStatic::get(&raw mut shared_0),
-            (&mut until as *mut ::libc::timespec).cast_const(),
+            (&raw mut until as *mut ::libc::timespec).cast_const(),
         ),
         ((*libcc2rs::cpp2rust_errno_unsafe()) == (libc::ETIMEDOUT)) as i32,
     );

@@ -14,7 +14,7 @@ static mut inner_const_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(||
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct C {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl C {
     pub unsafe fn get(this: LvalueRef<Self>) -> i32 {
@@ -31,7 +31,7 @@ pub const anon_3_kValue: anon_3 = 3;
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct S {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl S {
     pub unsafe fn f() -> i32 {
@@ -64,6 +64,7 @@ unsafe fn main_0() -> i32 {
     assert!((S::f()) == (25));
     return 0;
 }
+
 pub unsafe fn __cpp2rust_init_globals() {
     std::cell::LazyCell::force(&*&raw const inner_const_0);
     std::cell::LazyCell::force(&*&raw const inner_const_1);

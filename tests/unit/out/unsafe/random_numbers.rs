@@ -922,32 +922,36 @@ pub unsafe fn __invoke_12(
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_allocator_arg_t {
-    __empty: u8,
+    __empty: EmptyObject,
 }
-impl std___cpp2rust_tuple_elements_0__std_reference_wrapper_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253___ { pub unsafe fn constructor_2_1(this: *mut Self, mut _a0: std___cpp2rust_elements_tag , first: RvalueRef<*mut std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ >, ) { let first =  first.as_ptr() as *mut *mut std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_  ; (&raw mut (*this).__base).write(<std___cpp2rust_tuple_elements_1_ >::default() ); (&raw mut (*this).element).write(  * first   ); } }
+impl std___cpp2rust_tuple_elements_0__std_reference_wrapper_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253___ { pub unsafe fn constructor_2_1(this: *mut Self, mut _a0: std___cpp2rust_elements_tag , first: RvalueRef<*mut std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ >, ) { let first =  first.as_ptr() as *mut *mut std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_  ; _ = <std___cpp2rust_tuple_elements_1_ >::default() ; (&raw mut (*this).element).write(  * first   ); } }
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
-pub struct std___cpp2rust_tuple_elements_0__std_reference_wrapper_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253___ { pub __base : std___cpp2rust_tuple_elements_1_ , pub element : *mut std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ , }
-impl std___cpp2rust_tuple_elements_0__std_reference_wrapper_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253___ { pub unsafe fn constructor_7(this: *mut Self, _a0: RvalueRef<std___cpp2rust_tuple_elements_0__std_reference_wrapper_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253___ >, ) { let _a0 =  _a0.as_ptr() as *mut std___cpp2rust_tuple_elements_0__std_reference_wrapper_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253___  ; (&raw mut (*this).__base).write(( * _a0 ) . __base ); (&raw mut (*this).element).write(( * _a0 ) . element ); } }
+pub struct std___cpp2rust_tuple_elements_0__std_reference_wrapper_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253___ { pub __base : EmptyBase< std___cpp2rust_tuple_elements_1_ > , pub element : *mut std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ , }
+impl std___cpp2rust_tuple_elements_0__std_reference_wrapper_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253___ { pub unsafe fn constructor_7(this: *mut Self, _a0: RvalueRef<std___cpp2rust_tuple_elements_0__std_reference_wrapper_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253___ >, ) { let _a0 =  _a0.as_ptr() as *mut std___cpp2rust_tuple_elements_0__std_reference_wrapper_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253___  ; (&raw mut (*this).element).write(( * _a0 ) . element ); } }
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
 pub struct std___cpp2rust_tuple_elements_1_ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std___cpp2rust_tuple_elements_1_ {
     pub unsafe fn constructor_1(this: *mut Self) {
-        this.write(<Self as Default>::default());
+        _ = <Self as Default>::default();
     }
 }
 impl Default for std___cpp2rust_tuple_elements_1_ {
     fn default() -> Self {
-        unsafe { std___cpp2rust_tuple_elements_1_ { __empty: 0 } }
+        unsafe {
+            std___cpp2rust_tuple_elements_1_ {
+                __empty: EmptyObject::new(),
+            }
+        }
     }
 }
 #[repr(C)]
@@ -956,7 +960,7 @@ impl Default for std___cpp2rust_tuple_elements_1_ {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std___cpp2rust_elements_tag {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -964,7 +968,7 @@ pub struct std___cpp2rust_elements_tag {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std___cpp2rust_indices_0_ {
-    __empty: u8,
+    __empty: EmptyObject,
 }pub unsafe fn __cpp2rust_element_13 ( elements: LvalueRef<std___cpp2rust_tuple_elements_0__std_reference_wrapper_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253___ >, ) -> LvalueRef<*mut std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ >{
     let elements =  elements.as_ptr() as *mut std___cpp2rust_tuple_elements_0__std_reference_wrapper_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253___  ;
     return LvalueRef::bind(&mut (*elements).element);
@@ -1010,7 +1014,7 @@ impl std___cpp2rust_bind_std_uniform_int_distribution_int___std_reference_wrappe
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std___cpp2rust_bound_std_reference_wrapper_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253____result__
 {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -1019,7 +1023,7 @@ pub struct std___cpp2rust_bound_std_reference_wrapper_std_mersenne_twister_engin
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std___cpp2rust_bound_std_reference_wrapper_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253____void_
 {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std___cpp2rust_bound_std_reference_wrapper_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253____void_ { pub unsafe fn get_1 ( bound: LvalueRef<Const<*mut std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ >>, ) -> LvalueRef<std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ > { let bound =  bound.as_ptr() as *const *mut std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_  ; return LvalueRef ::bind (    * bound     ) ;
 } }
@@ -1940,17 +1944,16 @@ return ( * this ) . y_ ;
 } } ( * this ) . y_ = std_linear_congruential_engine_unsigned_long__16807__0__2147483647_ :: operator_call ( LvalueRef::bind(&raw mut ( * this ) . engine_ ) , ) ;
 } }
 #[repr(C)]
-#[derive(TypeTraits, CppRecord, Destructible, TriviallyDestructible)]
+#[derive(TypeTraits, Copy, Clone, CppRecord, Destructible, TriviallyDestructible)]
 pub struct std_random_device {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std_random_device {
     pub unsafe fn constructor_1(this: *mut Self) {
-        this.write(<Self as Default>::default());
+        _ = <Self as Default>::default();
     }
     pub unsafe fn constructor_2(this: *mut Self, _a0: LvalueRef<Const<Vec<libc::c_char>>>) {
         let _a0 = _a0.as_ptr() as *const Vec<libc::c_char>;
-        (&raw mut (*this).__empty).write(0);
     }
     pub unsafe fn min() -> u32 {
         return 0_u32;
@@ -1983,7 +1986,11 @@ impl std_random_device {
 }
 impl Default for std_random_device {
     fn default() -> Self {
-        unsafe { std_random_device { __empty: 0 } }
+        unsafe {
+            std_random_device {
+                __empty: EmptyObject::new(),
+            }
+        }
     }
 }
 pub unsafe fn generate_canonical_70(

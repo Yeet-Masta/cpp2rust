@@ -244,7 +244,7 @@ impl std_type_info {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_default_delete_Pool_Noisy__Slotarrarr_ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std_default_delete_Pool_Noisy__Slotarrarr_ {
     pub unsafe fn operator_call_3_union_Pool_struct_Noisy__Slot(

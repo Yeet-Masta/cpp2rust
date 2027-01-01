@@ -242,7 +242,7 @@ unsafe fn main_0() -> i32 {
     let mut i: i32 = 5;
     libc::printf(
         c"%ld %ld\n".as_ptr() as *const libc::c_char,
-        sum3_7(1_i64, (&mut i as *mut i32).cast_const(), 3.7_f64),
+        sum3_7(1_i64, (&raw mut i as *mut i32).cast_const(), 3.7_f64),
         over_8(9),
     );
     let mut f: f32 = 1.5_f32;

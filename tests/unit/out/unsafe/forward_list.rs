@@ -13,7 +13,7 @@ use std::rc::Rc;
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_allocator_arg_t {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 pub unsafe fn __cpp2rust_new_node_0(
     allocator: LvalueRef<Const<CxxAllocator<i32>>>,
@@ -229,7 +229,7 @@ pub unsafe fn __cpp2rust_swap_allocators_16(
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_equal_to_int_ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std_equal_to_int_ {
     pub unsafe fn operator_call(
@@ -249,7 +249,7 @@ impl std_equal_to_int_ {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_less_int_ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std_less_int_ {
     pub unsafe fn operator_call(

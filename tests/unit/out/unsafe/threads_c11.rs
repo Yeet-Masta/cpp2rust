@@ -104,7 +104,7 @@ pub unsafe fn mtx_init_11(mut mutex: *mut ::libc::pthread_mutex_t, mut type_: i3
     }
     let mut error: i32 = libc::pthread_mutex_init(
         mutex,
-        (&mut attr as *mut ::libc::pthread_mutexattr_t).cast_const(),
+        (&raw mut attr as *mut ::libc::pthread_mutexattr_t).cast_const(),
     );
     libc::pthread_mutexattr_destroy(&mut attr as *mut ::libc::pthread_mutexattr_t);
     return cpp2rust_thrd_result_2(error);
@@ -245,7 +245,7 @@ unsafe fn main_0() -> i32 {
     );
     thrd_yield_9();
     thrd_sleep_8(
-        (&mut (*{
+        (&raw mut (*{
             __literal0 = {
                 let mut __record: ::libc::timespec = std::mem::zeroed();
                 __record.tv_nsec = 1000_i64;

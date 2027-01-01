@@ -454,7 +454,7 @@ pub unsafe fn queued_21() {
     );
     sigprocmask_9(
         0,
-        (&mut set as *mut __sigset_t_struct).cast_const(),
+        (&raw mut set as *mut __sigset_t_struct).cast_const(),
         &mut old as *mut __sigset_t_struct,
     );
     let mut i: siginfo_t_struct = <siginfo_t_struct>::default();
@@ -467,7 +467,7 @@ pub unsafe fn queued_21() {
     v.sival_int = 43;
     sigqueue_12(libc::getpid(), __libc_current_sigrtmin_foreign(), v);
     let mut r: i32 = sigwaitinfo_11(
-        (&mut set as *mut __sigset_t_struct).cast_const(),
+        (&raw mut set as *mut __sigset_t_struct).cast_const(),
         &mut i as *mut siginfo_t_struct,
     );
     libc::printf(
@@ -483,9 +483,9 @@ pub unsafe fn queued_21() {
         __record
     };
     r = sigtimedwait_10(
-        (&mut set as *mut __sigset_t_struct).cast_const(),
+        (&raw mut set as *mut __sigset_t_struct).cast_const(),
         &mut i as *mut siginfo_t_struct,
-        (&mut t as *mut ::libc::timespec).cast_const(),
+        (&raw mut t as *mut ::libc::timespec).cast_const(),
     );
     libc::printf(
         (c"%d %d\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
@@ -494,9 +494,9 @@ pub unsafe fn queued_21() {
     );
     t.tv_sec = 0 as ::libc::time_t;
     r = sigtimedwait_10(
-        (&mut set as *mut __sigset_t_struct).cast_const(),
+        (&raw mut set as *mut __sigset_t_struct).cast_const(),
         &mut i as *mut siginfo_t_struct,
-        (&mut t as *mut ::libc::timespec).cast_const(),
+        (&raw mut t as *mut ::libc::timespec).cast_const(),
     );
     libc::printf(
         (c"%d %d\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
@@ -505,9 +505,9 @@ pub unsafe fn queued_21() {
     );
     libc::kill(libc::getpid(), 10);
     r = sigtimedwait_10(
-        (&mut set as *mut __sigset_t_struct).cast_const(),
+        (&raw mut set as *mut __sigset_t_struct).cast_const(),
         std::ptr::null_mut(),
-        (&mut t as *mut ::libc::timespec).cast_const(),
+        (&raw mut t as *mut ::libc::timespec).cast_const(),
     );
     libc::printf(
         (c"%d\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
@@ -524,7 +524,7 @@ pub unsafe fn queued_21() {
     a.sa_flags = 4;
     sigaction_13(
         12,
-        (&mut a as *mut sigaction).cast_const(),
+        (&raw mut a as *mut sigaction).cast_const(),
         std::ptr::null_mut(),
     );
     v.sival_ptr = (&raw mut (*libcc2rs::LazyStatic::get(&raw mut object_19)) as *mut i32)
@@ -537,7 +537,7 @@ pub unsafe fn queued_21() {
     );
     sigprocmask_9(
         2,
-        (&mut old as *mut __sigset_t_struct).cast_const(),
+        (&raw mut old as *mut __sigset_t_struct).cast_const(),
         std::ptr::null_mut(),
     );
 }
@@ -549,7 +549,7 @@ pub unsafe fn atomically_22() {
     sigaddset_7(&mut set as *mut __sigset_t_struct, 10);
     sigprocmask_9(
         0,
-        (&mut set as *mut __sigset_t_struct).cast_const(),
+        (&raw mut set as *mut __sigset_t_struct).cast_const(),
         std::ptr::null_mut(),
     );
     let mut a: sigaction = sigaction {
@@ -561,7 +561,7 @@ pub unsafe fn atomically_22() {
     (a.__sigaction_handler.sa_handler) = Some(on_signal_18 as unsafe fn(i32));
     sigaction_13(
         10,
-        (&mut a as *mut sigaction).cast_const(),
+        (&raw mut a as *mut sigaction).cast_const(),
         std::ptr::null_mut(),
     );
     ::libcc2rs::volatile_store_unsafe(&mut (*libcc2rs::LazyStatic::get(&raw mut count_17)), 0);
@@ -574,8 +574,8 @@ pub unsafe fn atomically_22() {
     let mut r: i32 = ppoll_0(
         std::ptr::null_mut(),
         0 as ::libc::nfds_t,
-        (&mut t as *mut ::libc::timespec).cast_const(),
-        (&mut none as *mut __sigset_t_struct).cast_const(),
+        (&raw mut t as *mut ::libc::timespec).cast_const(),
+        (&raw mut none as *mut __sigset_t_struct).cast_const(),
     );
     libc::printf(
         (c"ppoll %d %d %d\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
@@ -591,7 +591,7 @@ pub unsafe fn atomically_22() {
         std::ptr::null_mut(),
         std::ptr::null_mut(),
         std::ptr::null(),
-        (&mut none as *mut __sigset_t_struct).cast_const(),
+        (&raw mut none as *mut __sigset_t_struct).cast_const(),
     );
     libc::printf(
         (c"pselect %d %d %d\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
@@ -622,7 +622,7 @@ pub unsafe fn atomically_22() {
         &mut s as *mut ::libc::fd_set,
         std::ptr::null_mut(),
         std::ptr::null_mut(),
-        (&mut t as *mut ::libc::timespec).cast_const(),
+        (&raw mut t as *mut ::libc::timespec).cast_const(),
         std::ptr::null(),
     );
     libc::printf(
@@ -630,7 +630,7 @@ pub unsafe fn atomically_22() {
         r,
         ((libc::FD_ISSET(
             p[(0) as usize],
-            (&mut s as *mut ::libc::fd_set).cast_const(),
+            (&raw mut s as *mut ::libc::fd_set).cast_const(),
         ) as i32)
             != (0)) as i32,
         ::std::mem::size_of::<::libc::fd_set>(),
@@ -663,7 +663,7 @@ pub unsafe fn atomically_22() {
     );
     let mut e: i32 = signalfd_15(
         -1_i32,
-        (&mut set as *mut __sigset_t_struct).cast_const(),
+        (&raw mut set as *mut __sigset_t_struct).cast_const(),
         524288_i32,
     );
     libc::kill(libc::getpid(), 10);
@@ -829,7 +829,7 @@ pub unsafe fn restarted_26(mut flags: i32) {
     a.sa_flags = flags;
     sigaction_13(
         10,
-        (&mut a as *mut sigaction).cast_const(),
+        (&raw mut a as *mut sigaction).cast_const(),
         std::ptr::null_mut(),
     );
     ::libcc2rs::volatile_store_unsafe(&mut (*libcc2rs::LazyStatic::get(&raw mut count_17)), 0);
@@ -841,7 +841,7 @@ pub unsafe fn restarted_26(mut flags: i32) {
     libc::socketpair(1, libc::SOCK_STREAM, 0, s.as_mut_ptr());
     sigprocmask_9(
         0,
-        (&mut set as *mut __sigset_t_struct).cast_const(),
+        (&raw mut set as *mut __sigset_t_struct).cast_const(),
         std::ptr::null_mut(),
     );
     libcc2rs::c_pthread_create_unsafe(
@@ -852,7 +852,7 @@ pub unsafe fn restarted_26(mut flags: i32) {
     );
     sigprocmask_9(
         1,
-        (&mut set as *mut __sigset_t_struct).cast_const(),
+        (&raw mut set as *mut __sigset_t_struct).cast_const(),
         std::ptr::null_mut(),
     );
     let mut c: libc::c_char = 0 as libc::c_char;
@@ -908,7 +908,7 @@ pub unsafe fn waiting_31() {
     sigaddset_7(&mut set as *mut __sigset_t_struct, 10);
     sigprocmask_9(
         0,
-        (&mut set as *mut __sigset_t_struct).cast_const(),
+        (&raw mut set as *mut __sigset_t_struct).cast_const(),
         std::ptr::null_mut(),
     );
     let mut t: u64 = 0_u64;
@@ -920,7 +920,7 @@ pub unsafe fn waiting_31() {
     );
     sigprocmask_9(
         1,
-        (&mut set as *mut __sigset_t_struct).cast_const(),
+        (&raw mut set as *mut __sigset_t_struct).cast_const(),
         std::ptr::null_mut(),
     );
     ::libcc2rs::volatile_store_unsafe(&mut (*libcc2rs::LazyStatic::get(&raw mut count_17)), 0);

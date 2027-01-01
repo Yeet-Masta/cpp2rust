@@ -7,6 +7,7 @@
 #include <clang/AST/CXXInheritance.h>
 #include <clang/AST/IgnoreExpr.h>
 #include <clang/AST/ParentMapContext.h>
+#include <clang/AST/RecordLayout.h>
 #include <clang/Basic/LangOptions.h>
 #include <clang/Basic/SourceManager.h>
 #include <clang/Basic/Version.h>
@@ -1030,12 +1031,8 @@ bool Converter::VisitReferenceType(clang::ReferenceType *type) {
 
 std::vector<std::string>
 Converter::GetFunctionPointerParamTypes(const clang::FunctionProtoType *proto) {
+  bool is_member = std::exchange(is_member_function_type_, false);
   std::vector<std::string> types;
-  auto return_type = proto->getReturnType();
-  if (UsesReturnSlot(return_type)) {
-    types.push_back(
-        ToString(ctx_.getPointerType(return_type.getUnqualifiedType())));
-  }
   for (auto p_ty : proto->param_types()) {
     if (UsesReturnSlot(p_ty)) {
       types.push_back(GetParameterObjectType(p_ty));
@@ -1047,6 +1044,13 @@ Converter::GetFunctionPointerParamTypes(const clang::FunctionProtoType *proto) {
   }
   if (proto->isVariadic()) {
     types.emplace_back("Box<[VaArg]>");
+  }
+  // A member function takes the object before the storage of its result.
+  auto return_type = proto->getReturnType();
+  if (UsesReturnSlot(return_type)) {
+    types.insert(
+        types.begin() + (is_member ? 1 : 0),
+        ToString(ctx_.getPointerType(return_type.getUnqualifiedType())));
   }
   return types;
 }
@@ -1089,6 +1093,7 @@ bool Converter::VisitMemberPointerType(clang::MemberPointerType *type) {
   if (type->isMemberFunctionPointer()) {
     auto pointer = GetMemberFunctionAsPointer(ctx_, type);
     StrCat("MemberFunctionPointer<");
+    ScopedValue member(is_member_function_type_, true);
     VisitPointerType(const_cast<clang::PointerType *>(
         pointer->castAs<clang::PointerType>()));
     StrCat('>');
@@ -1463,6 +1468,7 @@ bool Converter::VisitFunctionDecl(clang::FunctionDecl *decl) {
     StrCat(AccessSpecifierAsString(decl->getAccess()));
     function_name = GetNamedDeclAsString(decl->getCanonicalDecl());
   }
+  NoteDefinition(function_name);
   StrCat(keyword_unsafe_, keyword::kFn, std::move(function_name));
   {
     PushParen paren(*this);
@@ -1800,6 +1806,7 @@ bool Converter::LeavesDestructorBody(const clang::Stmt *stmt) const {
 
 void Converter::ConvertFunctionBody(clang::FunctionDecl *decl) {
   ScopedValue constant(constant_evaluated_, decl->isConsteval());
+  NoteReferences(decl->getBody());
   if (auto *dtor = clang::dyn_cast<clang::CXXDestructorDecl>(decl)) {
     // The derived classes are destroyed already.
     EmitVPtrWrites(dtor->getParent());
@@ -1919,14 +1926,18 @@ bool Converter::ConvertVarDeclSkipInit(clang::VarDecl *decl) {
              clang::VarDecl::DeclarationOnly &&
          !decl->hasInit()) ||
         decl->hasAttr<clang::AliasAttr>() || IsReplacedDefinition(decl) ||
-        !globals_.insert(name).second) {
+        globals_.contains(name)) {
       return false;
     }
     StrCat(AccessSpecifierAsString(decl->getAccess()), keyword::kStatic,
            keyword_mut_);
-    ENSURE(decl_ids_.insert(GetID(decl)).second);
-    if (!IsThreadLocal(decl) && !IsConstantTable(decl)) {
-      global_inits_.push_back(ForceGlobalInit(decl));
+    // Another file may still define one without a definition.
+    if (!is_undefined_) {
+      globals_.insert(name);
+      ENSURE(decl_ids_.insert(GetID(decl)).second);
+      if (!IsThreadLocal(decl) && !IsConstantTable(decl)) {
+        global_inits_.push_back(ForceGlobalInit(decl));
+      }
     }
   } else if (decl->isStaticLocal()) {
     if (!globals_.insert(name).second) {
@@ -1962,6 +1973,13 @@ bool Converter::ConvertVarDeclSkipInit(clang::VarDecl *decl) {
 }
 
 void Converter::ConvertVarDeclInitializer(clang::VarDecl *decl) {
+  if (is_undefined_) {
+    auto value = ConvertVarZeroInit(decl);
+    StrCat(EmitsReprCForRecords() && ConstructsStaticInPlace(decl)
+               ? std::format("Box::new({})", value)
+               : value);
+    return;
+  }
   // Rust-only argument conversions can need temporaries even when Clang
   // supplies no ExprWithCleanups for the initializer.
   std::string declarations;
@@ -2095,6 +2113,8 @@ void Converter::ConvertGlobalVarDecl(clang::VarDecl *decl) {
     // Skip global variables declared extern
     return;
   }
+  NoteDefinition(GetNamedDeclAsString(decl));
+  NoteReferences(decl->getInit());
   ScopedValue static_init(in_const_initializer_,
                           decl->isFileVarDecl() || decl->isStaticLocal());
   StrCat(token::kAssign);
@@ -2285,8 +2305,11 @@ bool Converter::RecordDerivesCopyTrait(const clang::RecordDecl *decl) {
   if (decl->isUnion()) {
     return !HasObjectInUnion(decl);
   }
-  return HasDefaultedCopyConstructor(decl) && !HasUserCopyConstructor(decl) &&
-         RecordHasCopyableFields(decl);
+  // A union has the bytes of its members copied, even if the copies of them are
+  // deleted.
+  return (HasDefaultedCopyConstructor(decl) ||
+          IsTriviallyCopyableButDeleted(decl)) &&
+         !HasUserCopyConstructor(decl) && RecordHasCopyableFields(decl);
 }
 
 bool Converter::RecordHasCopyableFields(const clang::RecordDecl *decl) {
@@ -2408,8 +2431,20 @@ void Converter::EmitRustStructOrUnion(clang::RecordDecl *decl) {
   StrCat(keyword::kPub, keyword::kStruct, GetRecordName(decl));
   {
     PushBrace brace(*this);
-    if (HasEmptyField(decl)) {
-      StrCat("__empty: u8,");
+    // Those at the address of the object. The others are copied and destroyed
+    // in the order of the members.
+    auto is_first = [&](const clang::FieldDecl *field) {
+      auto *base = field->getType()->getAsCXXRecordDecl();
+      return IsEmptyBase(field) && !base->hasNonTrivialCopyConstructor() &&
+             !base->hasNonTrivialMoveConstructor() &&
+             !base->hasNonTrivialCopyAssignment() &&
+             !base->hasNonTrivialMoveAssignment() &&
+             base->hasTrivialDestructor();
+    };
+    for (auto *field : GetAllFields(decl)) {
+      if (is_first(field)) {
+        VisitFieldDecl(field);
+      }
     }
     bool vptr = cxx && HasVPtr(cxx);
     auto storages = GetPackedBitStorages(decl);
@@ -2426,7 +2461,7 @@ void Converter::EmitRustStructOrUnion(clang::RecordDecl *decl) {
         vptr = false;
       }
       emit_storage(field);
-      if (!IsPackedBitField(field)) {
+      if (!IsPackedBitField(field) && !is_first(field)) {
         VisitFieldDecl(field);
       }
     }
@@ -2434,6 +2469,9 @@ void Converter::EmitRustStructOrUnion(clang::RecordDecl *decl) {
       EmitVPtrField(cxx);
     }
     emit_storage(nullptr);
+    if (HasEmptyField(decl)) {
+      StrCat("__empty: EmptyObject,");
+    }
   }
 
   // C++ method decls and traits
@@ -2662,8 +2700,46 @@ void Converter::EmitDerives(const clang::RecordDecl *decl) {
   }
 }
 
+// Whether an object of the class has no state, so that nothing writes it.
+bool Converter::IsEmptyClass(const clang::CXXRecordDecl *decl) const {
+  return EmitsReprCForRecords() && decl && decl->hasDefinition() &&
+         !decl->isUnion() && !decl->isLambda() && decl->isEmpty() &&
+         IsUserDefinedDecl(decl) &&
+         llvm::all_of(GetAllFields(decl), [&](const clang::FieldDecl *field) {
+           return IsEmptyBase(field);
+         });
+}
+
+// Whether the field is a base that has no storage of its own.
+bool Converter::IsEmptyBase(const clang::FieldDecl *field) const {
+  if (!EmitsReprCForRecords() || !GetBaseOfField(field) ||
+      GetVirtualBasePointer(field)) {
+    return false;
+  }
+  auto *base = field->getType()->getAsCXXRecordDecl();
+  if (!IsEmptyClass(base)) {
+    return false;
+  }
+  auto *record = GetRecordOfField(field);
+  const auto &layout = ctx_.getASTRecordLayout(record);
+  if (!layout.getBaseClassOffset(base->getDefinition()).isZero()) {
+    return false;
+  }
+  // Two objects of one class have different addresses, so the first member is
+  // after a base of its class.
+  return record->field_empty() || layout.getFieldOffset(0) == 0 ||
+         record->isPolymorphic() ||
+         llvm::any_of(record->bases(), [](const auto &other) {
+           return !other.getType()->getAsCXXRecordDecl()->isEmpty();
+         });
+}
+
 bool Converter::HasEmptyField(const clang::RecordDecl *decl) const {
-  return EmitsReprCForRecords() && GetAllFields(decl).empty() &&
+  return EmitsReprCForRecords() &&
+         llvm::all_of(GetAllFields(decl),
+                      [&](const clang::FieldDecl *field) {
+                        return IsEmptyBase(field);
+                      }) &&
          !(clang::isa<clang::CXXRecordDecl>(decl) &&
            HasVPtr(clang::cast<clang::CXXRecordDecl>(decl))) &&
          !ctx_.getTypeSizeInChars(ctx_.getCanonicalTagType(decl)).isZero();
@@ -2835,7 +2911,9 @@ bool Converter::ConvertCXXMethodDecl(clang::CXXMethodDecl *decl) {
        (!IsTraitMethod(decl) && !IsAbstractUserClass(decl->getParent())))) {
     StrCat(AccessSpecifierAsString(decl->getAccess()));
   }
-  StrCat(keyword_unsafe_, keyword::kFn, GetMethodName(decl));
+  auto name = GetMethodName(decl);
+  NoteDefinition(std::format("{}::{}", GetRecordName(decl->getParent()), name));
+  StrCat(keyword_unsafe_, keyword::kFn, std::move(name));
 
   {
     PushParen paren(*this);
@@ -2921,6 +2999,11 @@ bool Converter::VisitCXXConstructorDecl(clang::CXXConstructorDecl *decl) {
     params = std::move(buf).str();
   }
   auto name = GetCtorName(decl);
+  NoteDefinition(std::format("{}::{}", GetRecordName(decl->getParent()), name));
+  for (auto *init : decl->inits()) {
+    NoteReferences(init->getInit());
+  }
+  NoteReferences(decl->getBody());
   StrCat(AccessSpecifierAsString(decl->getAccess()));
   if (GetVirtualBaseFields(decl->getParent()).empty()) {
     StrCat(std::format("{} fn {}({}, {})", keyword_unsafe_, name,
@@ -2944,7 +3027,9 @@ bool Converter::VisitCXXConstructorDecl(clang::CXXConstructorDecl *decl) {
 void Converter::ConvertCXXConstructorBody(clang::CXXConstructorDecl *decl) {
   EmitFunctionPreamble(decl);
   if (ConstructsDefaultValue(decl)) {
-    StrCat("this.write(<Self as Default>::default());");
+    StrCat(IsEmptyClass(decl->getParent())
+               ? "_ = <Self as Default>::default();"
+               : "this.write(<Self as Default>::default());");
     return;
   }
   if (auto *try_stmt = clang::dyn_cast<clang::CXXTryStmt>(decl->getBody())) {
@@ -3033,9 +3118,6 @@ void Converter::EmitConstructorFieldInits(clang::CXXConstructorDecl *decl) {
     EmitUnionConstructorInit(decl);
     return;
   }
-  if (HasEmptyField(record_decl)) {
-    StrCat(ConvertConstructorFieldWrite("__empty", "0"));
-  }
   // The virtual tables are those of the class from the construction of its
   // bases on.
   bool sets_vptrs = true;
@@ -3064,6 +3146,23 @@ void Converter::EmitConstructorFieldInits(clang::CXXConstructorDecl *decl) {
     clear_storage(field);
     auto field_name = GetNamedDeclAsString(field);
     auto *init = GetFieldInitializer(decl, field);
+    auto receiver = GetFieldPlacementReceiver(field_name);
+    if (IsEmptyBase(field)) {
+      receiver = GetFieldAs(field, std::format("(*this).{}", field_name));
+      if (!init || !BuildsInStorage(init)) {
+        // There is nothing to write.
+        std::string value;
+        {
+          Buffer buf(*this);
+          ConvertFieldInit(field, init);
+          value = std::move(buf).str();
+        }
+        if (init && init->HasSideEffects(ctx_)) {
+          StrCat(std::format("_ = {};", value));
+        }
+        continue;
+      }
+    }
     if (GetVirtualBasePointer(field)) {
       if (init) {
         StrCat("if __complete");
@@ -3082,10 +3181,9 @@ void Converter::EmitConstructorFieldInits(clang::CXXConstructorDecl *decl) {
     }
     if (init && GetBaseOfField(field) &&
         !GetVirtualBaseFields(field->getType()->getAsCXXRecordDecl()).empty()) {
-      ConstructBase(record_decl, field, init,
-                    GetFieldPlacementReceiver(field_name));
+      ConstructBase(record_decl, field, init, receiver);
     } else if (init && BuildsInStorage(init)) {
-      ConstructInPlace(init, GetFieldPlacementReceiver(field_name));
+      ConstructInPlace(init, receiver);
     } else if (auto *list = GetUnionInitList(init)) {
       EmitUnionInit(field->getType(), list->getInitializedFieldInUnion(),
                     list->getInit(0),
@@ -3181,6 +3279,10 @@ bool Converter::VisitFieldDecl(clang::FieldDecl *decl) {
     StrCat('>');
   } else if (EmitsReprCForRecords() && IsObjectInUnion(decl)) {
     StrCat("::std::mem::ManuallyDrop<");
+    Convert(decl->getType());
+    StrCat('>');
+  } else if (IsEmptyBase(decl)) {
+    StrCat("EmptyBase<");
     Convert(decl->getType());
     StrCat('>');
   } else {
@@ -4689,14 +4791,19 @@ bool Converter::ConvertSpecialCall(clang::CallExpr *expr) {
         clang::cast<clang::MemberExpr>(expr->getCallee()->IgnoreParens());
     ConvertUndestroyedObject(member->getBase(), member->isArrow());
     return true;
-  } else if (dtor && !IsUserDefinedDecl(dtor)) {
+  } else if (dtor && (!IsUserDefinedDecl(dtor) || !dtor->isUserProvided())) {
     auto *member =
         clang::cast<clang::MemberExpr>(expr->getCallee()->IgnoreParens());
     auto *base = member->getBase();
-    StrCat(
-        std::format("Destructible::destroy(ReferenceBinding::bind_lvalue({}))",
-                    member->isArrow() ? ConvertFreshRValue(base)
-                                      : ConvertFreshPointer(base)));
+    auto object = member->isArrow() ? ConvertFreshRValue(base)
+                                    : ConvertFreshPointer(base);
+    if (GetCalledMethodName(dtor, member) != GetMethodName(dtor)) {
+      StrCat(std::format("{}::destroy_virtual(LvalueRef::bind({}))",
+                         GetRecordSpelling(dtor->getParent()), object));
+    } else {
+      StrCat(std::format(
+          "Destructible::destroy(ReferenceBinding::bind_lvalue({}))", object));
+    }
     MarkFresh();
     return true;
   }
@@ -4727,7 +4834,14 @@ bool Converter::ConvertSpecialCall(clang::CallExpr *expr) {
 
   if (IsImplicitAssignmentCall(expr)) {
     auto *call = clang::cast<clang::CXXMemberCallExpr>(expr);
-    ConvertAssignment(call->getImplicitObjectArgument(), call->getArg(0), "=");
+    auto *object = call->getImplicitObjectArgument();
+    if (object->getType()->isPointerType()) {
+      object = clang::UnaryOperator::Create(
+          ctx_, object, clang::UO_Deref, object->getType()->getPointeeType(),
+          clang::VK_LValue, clang::OK_Ordinary, object->getBeginLoc(),
+          /*CanOverflow=*/false, clang::FPOptionsOverride());
+    }
+    ConvertAssignment(object, call->getArg(0), "=");
     return true;
   }
 
@@ -5097,12 +5211,20 @@ void Converter::EmitArgList(const CallInfo &info) {
     StrCat(receiver, token::kComma);
   }
 
+  // A member function takes the object before the storage of its result.
+  std::optional<unsigned> slot_index;
   if (IsReturnSlotCall(info.expr)) {
     assert(in_place_.expr == info.expr);
-    StrCat(in_place_.receiver, token::kComma);
+    slot_index = IsMemberFunctionCallee(info.expr->getCallee()) ? 1 : 0;
   }
 
-  for (unsigned i = 0; i < info.args.size(); i++) {
+  for (unsigned i = 0; i <= info.args.size(); i++) {
+    if (i == slot_index) {
+      StrCat(in_place_.receiver, token::kComma);
+    }
+    if (i == info.args.size()) {
+      break;
+    }
     const auto &ca = info.args[i];
     bool bind = IsReferenceToObject(ca.param_type);
     if (bind) {
@@ -5837,6 +5959,23 @@ bool Converter::ConvertHierarchyCast(clang::CastExpr *expr) {
     return true;
   }
   if (!type->isPointerType()) {
+    auto *object = sub_expr;
+    while (auto *cast =
+               clang::dyn_cast<clang::CastExpr>(object->IgnoreParens())) {
+      if (cast->getCastKind() != clang::CK_NoOp || !cast->isGLValue()) {
+        break;
+      }
+      object = cast->getSubExpr();
+    }
+    if (isAddrOf() && EmitsReprCForRecords() && !type.isConstQualified() &&
+        object->getType().isConstQualified()) {
+      // The base of a const object as one that is mutable.
+      EmitFresh(
+          std::format("(&raw const {}).cast_mut()",
+                      ConvertLValue(BuildBaseAccess(object, /*is_arrow=*/false,
+                                                    type.withConst(), path))));
+      return true;
+    }
     Convert(BuildBaseAccess(sub_expr, /*is_arrow=*/false, type, path));
     return true;
   }
@@ -5875,6 +6014,10 @@ Converter::GetBaseFieldPath(llvm::ArrayRef<clang::FieldDecl *> path) {
   std::string out;
   for (auto *field : path) {
     out += (out.empty() ? "" : ".") + GetNamedDeclAsString(field);
+    if (IsEmptyBase(field)) {
+      // The bases of it are at the same address.
+      break;
+    }
   }
   return out;
 }
@@ -6058,6 +6201,19 @@ bool Converter::VisitImplicitCastExpr(clang::ImplicitCastExpr *expr) {
     break;
   }
   case clang::CastKind::CK_NoOp: {
+    if (expr->isGLValue() && isAddrOf() && EmitsReprCForRecords() &&
+        type->isPointerType() && sub_expr->getType()->isPointerType()) {
+      if (ctx_.hasSameUnqualifiedType(type, sub_expr->getType())) {
+        Convert(sub_expr);
+        break;
+      }
+      // A reference to const T * that is bound to a T *.
+      PushParen paren(*this);
+      Convert(sub_expr);
+      ConvertCast(ctx_.getPointerType(type));
+      MarkFresh();
+      break;
+    }
     const char *suffix = nullptr;
     bool type_changed = false;
     if (type->isPointerType() && sub_expr->getType()->isPointerType()) {
@@ -6201,10 +6357,28 @@ void Converter::ConvertComplexCast(clang::CastExpr *expr) {
                               to, from, value));
 }
 
+// The borrow of a place as the pointer to it.
+static std::string GetRawBorrow(std::string value) {
+  auto borrowed = llvm::StringRef(value).ltrim("( ");
+  auto parens = value.substr(0, value.size() - borrowed.size());
+  if (!borrowed.consume_front("&") ||
+      (borrowed = borrowed.ltrim()).starts_with("raw ")) {
+    return value;
+  }
+  bool is_mut = borrowed.consume_front("mut ");
+  return std::format("{}&raw {} {}", parens, is_mut ? "mut" : "const",
+                     std::string_view(borrowed));
+}
+
 void Converter::ConvertConstCast(clang::Expr *expr, const char *suffix) {
   {
     PushParen paren(*this, suffix);
-    Convert(expr);
+    auto value = ToString(expr);
+    // The reference that a rule makes of a place has no such method.
+    if (suffix && EmitsReprCForRecords()) {
+      value = GetRawBorrow(std::move(value));
+    }
+    StrCat(value);
   }
   if (suffix) {
     EmitFresh(suffix);
@@ -6341,7 +6515,15 @@ bool Converter::VisitExplicitCastExpr(clang::ExplicitCastExpr *expr) {
       PushParen paren(*this);
       {
         PushParen inner(*this, Mapper::Contains(ctx_, sub_expr));
-        Convert(sub_expr);
+        if (EmitsReprCForRecords() && type->isPointerType() &&
+            sub_expr->getType()->isPointerType() &&
+            sub_expr->getType()->getPointeeType().isConstQualified() &&
+            !type->getPointeeType().isConstQualified()) {
+          // No shared reference may be written through.
+          StrCat(GetRawBorrow(ToString(sub_expr)));
+        } else {
+          Convert(sub_expr);
+        }
       }
       if (auto *unary_oper = clang::dyn_cast<clang::UnaryOperator>(sub_expr);
           unary_oper && unary_oper->getOpcode() == clang::UO_AddrOf &&
@@ -7541,8 +7723,8 @@ bool Converter::ConvertCXXOperatorCallExpr(clang::CXXOperatorCallExpr *expr) {
   return false;
 }
 
-std::string Converter::GetObjectInUnion(const clang::FieldDecl *field,
-                                        std::string_view place) {
+std::string Converter::GetFieldAs(const clang::FieldDecl *field,
+                                  std::string_view place) {
   return std::format("(&raw const {}).cast_mut().cast::<{}>()", place,
                      ToString(field->getType().getUnqualifiedType()));
 }
@@ -7577,8 +7759,13 @@ bool Converter::VisitMemberExpr(clang::MemberExpr *expr) {
   }
 
   if (auto *field = clang::dyn_cast<clang::FieldDecl>(member);
-      field && IsObjectInUnion(field) && !Mapper::Contains(ctx_, expr)) {
-    str = std::format("(*{})", GetObjectInUnion(field, str));
+      field && (IsObjectInUnion(field) || IsEmptyBase(field)) &&
+      !Mapper::Contains(ctx_, expr)) {
+    if (!expr->isArrow() && !expr->getBase()->isLValue()) {
+      // A temporary is borrowed, as its address can't be taken.
+      str = "*&" + str;
+    }
+    str = std::format("(*{})", GetFieldAs(field, str));
   }
 
   if (auto *field = clang::dyn_cast<clang::FieldDecl>(member);
@@ -8188,7 +8375,7 @@ void Converter::ConvertFieldValues(
     const clang::RecordDecl *record,
     llvm::function_ref<clang::Expr *(const clang::FieldDecl *)> get_init) {
   if (HasEmptyField(record)) {
-    StrCat("__empty: 0,");
+    StrCat("__empty: EmptyObject::new(),");
   }
   auto storages = GetPackedBitStorages(record);
   auto emit_storage = [&](const clang::FieldDecl *before) {
@@ -8219,7 +8406,13 @@ void Converter::ConvertFieldValues(
       in_storage = false;
     }
     StrCat(GetNamedDeclAsString(field), token::kColon);
-    ConvertFieldInit(field, get_init(field));
+    if (IsEmptyBase(field)) {
+      StrCat("EmptyBase::new");
+      PushParen paren(*this);
+      ConvertFieldInit(field, get_init(field));
+    } else {
+      ConvertFieldInit(field, get_init(field));
+    }
     StrCat(token::kComma);
   }
   if (in_storage) {
@@ -8298,7 +8491,7 @@ void Converter::ConvertUnionValue(clang::QualType type,
 std::string Converter::GetUnionMemberReceiver(const clang::FieldDecl *field,
                                               std::string_view receiver) {
   auto place = std::format("(*{}).{}", receiver, GetNamedDeclAsString(field));
-  return IsObjectInUnion(field) ? GetObjectInUnion(field, place)
+  return IsObjectInUnion(field) ? GetFieldAs(field, place)
                                 : std::format("&raw mut {}", place);
 }
 
@@ -8857,6 +9050,15 @@ void Converter::ConvertInitListIntoStorage(const clang::InitListExpr *list,
     }
     auto field_receiver =
         GetFieldReceiver(receiver, GetNamedDeclAsString(field));
+    if (IsEmptyBase(field)) {
+      if (!list->getInit(index)->HasSideEffects(ctx_)) {
+        ++index;
+        continue;
+      }
+      field_receiver =
+          GetFieldAs(field, std::format("(*{}).{}", receiver,
+                                        GetNamedDeclAsString(field)));
+    }
     if (auto *init = list->getInit(index++); IsDefaultInitWithThis(init)) {
       PushBrace this_block(*this);
       ScopedValue in_default_init(in_default_init_, true);
@@ -9771,7 +9973,8 @@ Converter::GetStructAttributes(const clang::RecordDecl *decl) {
     struct_attrs.emplace_back("Copy");
   }
 
-  if (HasDefaultedCopyConstructor(decl) && !HasUserCopyConstructor(decl)) {
+  if ((HasDefaultedCopyConstructor(decl) && !HasUserCopyConstructor(decl)) ||
+      RecordDerivesCopyTrait(decl)) {
     struct_attrs.emplace_back("Clone");
   }
 
@@ -9837,6 +10040,22 @@ void Converter::ConvertVarInit(clang::QualType qual_type, clang::Expr *expr) {
           !IsUserOperatorCall(opcall)))) {
       PushExprKind push(*this, ExprKind::AddrOf);
       Convert(inner);
+      return;
+    }
+    // A reference may be to the element after the last one, as a pointer.
+    if (auto *subscript = clang::dyn_cast<clang::ArraySubscriptExpr>(inner);
+        subscript && expr->isLValue() &&
+        subscript->getBase()
+            ->IgnoreParenImpCasts()
+            ->getType()
+            ->isConstantArrayType() &&
+        !IsInArrayBounds(ctx_, subscript)) {
+      auto pointee = subscript->getType();
+      if (!IsMut(qual_type)) {
+        pointee.addConst();
+      }
+      PushExprKind push(*this, ExprKind::RValue);
+      ConvertAddrOf(subscript, ctx_.getPointerType(pointee));
       return;
     }
     StrCat(token::kRef);
@@ -9919,9 +10138,29 @@ void Converter::ConvertPointerOffset(clang::Expr *base, clang::Expr *idx,
 
 static bool IsFlexibleArrayMemberAccess(clang::ASTContext &ctx,
                                         clang::Expr *array) {
-  return array->isFlexibleArrayMemberLike(
-      ctx, clang::LangOptions::StrictFlexArraysLevelKind::OneZeroOrIncomplete,
-      /*IgnoreTemplateOrMacroSubstitution=*/true);
+  auto is_like = [&](bool ignore_substitution) {
+    return array->isFlexibleArrayMemberLike(
+        ctx, clang::LangOptions::StrictFlexArraysLevelKind::OneZeroOrIncomplete,
+        ignore_substitution);
+  };
+  if (is_like(/*ignore_substitution=*/true)) {
+    return true;
+  }
+  auto *member = clang::dyn_cast<clang::MemberExpr>(array->IgnoreParens());
+  if (!member || !is_like(/*ignore_substitution=*/false)) {
+    return false;
+  }
+  // The size may be a macro, but not one that depends on a template argument.
+  auto *field = clang::dyn_cast<clang::FieldDecl>(member->getMemberDecl());
+  auto *info = field ? field->getTypeSourceInfo() : nullptr;
+  auto loc =
+      info ? info->getTypeLoc().IgnoreParens().getAs<clang::ArrayTypeLoc>()
+           : clang::ArrayTypeLoc();
+  auto *size = loc ? loc.getSizeExpr() : nullptr;
+  if (auto *constant = clang::dyn_cast_or_null<clang::ConstantExpr>(size)) {
+    size = constant->getSubExpr();
+  }
+  return size && clang::isa<clang::IntegerLiteral>(size->IgnoreParenImpCasts());
 }
 
 void Converter::EmitFlexibleArrayElementPtr(clang::Expr *array,
@@ -9987,7 +10226,12 @@ void Converter::ConvertAssignment(clang::Expr *lhs, clang::Expr *rhs,
 
   PushBrace brace(*this, !isVoid());
 
-  StrCat(lhs_as_string, assign_operator, rhs_as_string);
+  if (IsEmptyClass(lhs->getType()->getAsCXXRecordDecl())) {
+    // The byte of the object may be the one of another that it is a base of.
+    StrCat("_ = (", "&raw const", lhs_as_string, ",", rhs_as_string, ")");
+  } else {
+    StrCat(lhs_as_string, assign_operator, rhs_as_string);
+  }
   if (!isVoid()) {
     StrCat(token::kSemiColon,
            isAddrOf() ? ToString(lhs) : ConvertFreshRValue(lhs));
@@ -11009,6 +11253,7 @@ void Converter::ConvertMemberFunctionPtr(const clang::CXXMethodDecl *method,
   auto pointer = GetMemberFunctionAsPointer(ctx_, type);
   StrCat("MemberFunctionPointer::new");
   PushParen paren(*this);
+  ScopedValue member(is_member_function_type_, true);
   EmitFunctionPointer(
       std::format("{}::{}", GetUFCSName(method),
                   GetCalledMethodName(method, nullptr)),
@@ -11049,6 +11294,7 @@ Converter::GetOffsetInDerived(llvm::ArrayRef<clang::FieldDecl *> path,
 
 std::string
 Converter::GetMemberFunctionTypeAsString(const clang::MemberPointerType *type) {
+  ScopedValue member(is_member_function_type_, true);
   return ConvertFunctionPointerType(GetMemberFunctionAsPointer(ctx_, type)
                                         ->getPointeeType()
                                         ->castAs<clang::FunctionProtoType>());

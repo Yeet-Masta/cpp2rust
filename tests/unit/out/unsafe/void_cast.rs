@@ -13,7 +13,7 @@ use std::rc::Rc;
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_default_delete_int_ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std_default_delete_int_ {
     pub unsafe fn operator_call(this: LvalueRef<Const<Self>>, mut p: *mut i32) {
@@ -301,7 +301,7 @@ unsafe fn main_0() -> i32 {
     let mut hp: *mut Holder = &mut h as *mut Holder;
     object!(nt, NonTrivial::constructor_1());
     unused_ref_param_2(LvalueRef::bind(&nt));
-    unused_ptr_param_3((&mut nt as *mut NonTrivial).cast_const());
+    unused_ptr_param_3((&raw mut nt as *mut NonTrivial).cast_const());
     object!(g, NonCopyable, |g| {
         temporary!(__tmp_0: i32 = ZeroInitialization::zero_init());
         {

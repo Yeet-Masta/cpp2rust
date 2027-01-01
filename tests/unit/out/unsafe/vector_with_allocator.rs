@@ -16,7 +16,7 @@ pub unsafe fn end_0(arr_: *const [u32; 3]) -> *const u32 {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct TestAllocator_int_ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl TestAllocator_int_ {
     pub unsafe fn allocate(this: LvalueRef<Self>, mut n: usize) -> *mut i32 {
@@ -43,7 +43,7 @@ impl TestAllocator_int_ {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct TestAllocator_double_ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl TestAllocator_double_ {
     pub unsafe fn allocate(this: LvalueRef<Self>, mut n: usize) -> *mut f64 {

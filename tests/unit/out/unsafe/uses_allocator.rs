@@ -327,7 +327,7 @@ impl IteratorTraits for std_reverse_iterator_std___cpp2rust_tree_iterator_std_pa
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_less_int_ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std_less_int_ {
     pub unsafe fn operator_call(
@@ -347,7 +347,7 @@ impl std_less_int_ {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_piecewise_construct_t {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 pub static mut piecewise_construct_0: libcc2rs::LazyStatic<std_piecewise_construct_t> =
     libcc2rs::LazyStatic::new(|| unsafe { <std_piecewise_construct_t>::default() });
@@ -382,7 +382,7 @@ pub unsafe fn __invoke_1(
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_allocator_arg_t {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 pub static mut allocator_arg_2: libcc2rs::LazyStatic<std_allocator_arg_t> =
     libcc2rs::LazyStatic::new(|| unsafe { <std_allocator_arg_t>::default() });
@@ -397,7 +397,7 @@ impl std___cpp2rust_tuple_elements_0__int__std_basic_string_char__std_char_trait
 pub struct std___cpp2rust_tuple_elements_0__int__std_basic_string_char__std_char_traits_char___std_allocator_char___ { pub __base : std___cpp2rust_tuple_elements_1__std_basic_string_char__std_char_traits_char___std_allocator_char___ , pub element : i32 , }
 impl std___cpp2rust_tuple_elements_0__int__std_basic_string_char__std_char_traits_char___std_allocator_char___ { pub unsafe fn constructor_7(this: *mut Self, _a0: RvalueRef<std___cpp2rust_tuple_elements_0__int__std_basic_string_char__std_char_traits_char___std_allocator_char___ >, ) { let _a0 =  _a0.as_ptr() as *mut std___cpp2rust_tuple_elements_0__int__std_basic_string_char__std_char_traits_char___std_allocator_char___  ; std___cpp2rust_tuple_elements_1__std_basic_string_char__std_char_traits_char___std_allocator_char___::constructor_7(&raw mut (*this).__base, RvalueRef::bind(& mut ( * _a0 ) . __base )) ;
 (&raw mut (*this).element).write(( * _a0 ) . element ); } }
-impl std___cpp2rust_tuple_elements_1__std_basic_string_char__std_char_traits_char___std_allocator_char___ { pub unsafe fn constructor_4_1(this: *mut Self, mut _a0: std_allocator_arg_t , allocator: LvalueRef<Const<CxxAllocator<i32> >>, first: *const [ libc::c_char ; 2] , ) { let allocator =  allocator.as_ptr() as *const CxxAllocator<i32>  ; (&raw mut (*this).__base).write(<std___cpp2rust_tuple_elements_2_ >::default() ); std___cpp2rust_tuple_element_std_basic_string_char__std_char_traits_char___std_allocator_char___::make_1_class_std_allocator_int__const_char__ref_arr2arr ( &raw mut (*this).element , LvalueRef ::bind ( allocator ) , first , ) ;
+impl std___cpp2rust_tuple_elements_1__std_basic_string_char__std_char_traits_char___std_allocator_char___ { pub unsafe fn constructor_4_1(this: *mut Self, mut _a0: std_allocator_arg_t , allocator: LvalueRef<Const<CxxAllocator<i32> >>, first: *const [ libc::c_char ; 2] , ) { let allocator =  allocator.as_ptr() as *const CxxAllocator<i32>  ; _ = <std___cpp2rust_tuple_elements_2_ >::default() ; std___cpp2rust_tuple_element_std_basic_string_char__std_char_traits_char___std_allocator_char___::make_1_class_std_allocator_int__const_char__ref_arr2arr ( &raw mut (*this).element , LvalueRef ::bind ( allocator ) , first , ) ;
 } }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -407,26 +407,30 @@ impl std___cpp2rust_tuple_elements_1__std_basic_string_char__std_char_traits_cha
 #[memberwise(copy_assign, move_assign)]
 pub struct std___cpp2rust_tuple_elements_1__std_basic_string_char__std_char_traits_char___std_allocator_char___
 {
-    pub __base: std___cpp2rust_tuple_elements_2_,
+    pub __base: EmptyBase<std___cpp2rust_tuple_elements_2_>,
     pub element: Vec<libc::c_char>,
 }
-impl std___cpp2rust_tuple_elements_1__std_basic_string_char__std_char_traits_char___std_allocator_char___ { pub unsafe fn constructor_7(this: *mut Self, _a0: RvalueRef<std___cpp2rust_tuple_elements_1__std_basic_string_char__std_char_traits_char___std_allocator_char___ >, ) { let _a0 =  _a0.as_ptr() as *mut std___cpp2rust_tuple_elements_1__std_basic_string_char__std_char_traits_char___std_allocator_char___  ; (&raw mut (*this).__base).write(( * _a0 ) . __base ); (&raw mut (*this).element).write(std::mem::replace( &mut ( * _a0 ) . element  , vec![0]) ); } }
+impl std___cpp2rust_tuple_elements_1__std_basic_string_char__std_char_traits_char___std_allocator_char___ { pub unsafe fn constructor_7(this: *mut Self, _a0: RvalueRef<std___cpp2rust_tuple_elements_1__std_basic_string_char__std_char_traits_char___std_allocator_char___ >, ) { let _a0 =  _a0.as_ptr() as *mut std___cpp2rust_tuple_elements_1__std_basic_string_char__std_char_traits_char___std_allocator_char___  ; (&raw mut (*this).element).write(std::mem::replace( &mut ( * _a0 ) . element  , vec![0]) ); } }
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
 pub struct std___cpp2rust_tuple_elements_2_ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std___cpp2rust_tuple_elements_2_ {
     pub unsafe fn constructor_1(this: *mut Self) {
-        this.write(<Self as Default>::default());
+        _ = <Self as Default>::default();
     }
 }
 impl Default for std___cpp2rust_tuple_elements_2_ {
     fn default() -> Self {
-        unsafe { std___cpp2rust_tuple_elements_2_ { __empty: 0 } }
+        unsafe {
+            std___cpp2rust_tuple_elements_2_ {
+                __empty: EmptyObject::new(),
+            }
+        }
     }
 }
 impl std___cpp2rust_tuple_elements_0__int_refref_ {
@@ -436,16 +440,16 @@ impl std___cpp2rust_tuple_elements_0__int_refref_ {
         first: RvalueRef<i32>,
     ) {
         let first = first.as_ptr() as *mut i32;
-        (&raw mut (*this).__base).write(<std___cpp2rust_tuple_elements_1_>::default());
+        _ = <std___cpp2rust_tuple_elements_1_>::default();
         (&raw mut (*this).element).write(first);
     }
 }
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(CppRecord, Destructible, TriviallyDestructible)]
+#[derive(Copy, Clone, CppRecord, Destructible, TriviallyDestructible)]
 pub struct std___cpp2rust_tuple_elements_0__int_refref_ {
-    pub __base: std___cpp2rust_tuple_elements_1_,
+    pub __base: EmptyBase<std___cpp2rust_tuple_elements_1_>,
     pub element: *mut i32,
 }
 impl std___cpp2rust_tuple_elements_0__int_refref_ {
@@ -454,7 +458,6 @@ impl std___cpp2rust_tuple_elements_0__int_refref_ {
         _a0: RvalueRef<std___cpp2rust_tuple_elements_0__int_refref_>,
     ) {
         let _a0 = _a0.as_ptr() as *mut std___cpp2rust_tuple_elements_0__int_refref_;
-        (&raw mut (*this).__base).write((*_a0).__base);
         (&raw mut (*this).element).write((*_a0).element);
     }
 }
@@ -464,16 +467,20 @@ impl std___cpp2rust_tuple_elements_0__int_refref_ {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
 pub struct std___cpp2rust_tuple_elements_1_ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std___cpp2rust_tuple_elements_1_ {
     pub unsafe fn constructor_1(this: *mut Self) {
-        this.write(<Self as Default>::default());
+        _ = <Self as Default>::default();
     }
 }
 impl Default for std___cpp2rust_tuple_elements_1_ {
     fn default() -> Self {
-        unsafe { std___cpp2rust_tuple_elements_1_ { __empty: 0 } }
+        unsafe {
+            std___cpp2rust_tuple_elements_1_ {
+                __empty: EmptyObject::new(),
+            }
+        }
     }
 }
 impl std___cpp2rust_tuple_elements_0__int_refref__char_refref_ {
@@ -496,7 +503,7 @@ impl std___cpp2rust_tuple_elements_0__int_refref__char_refref_ {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(CppRecord, Destructible, TriviallyDestructible)]
+#[derive(Copy, Clone, CppRecord, Destructible, TriviallyDestructible)]
 pub struct std___cpp2rust_tuple_elements_0__int_refref__char_refref_ {
     pub __base: std___cpp2rust_tuple_elements_1__char_refref_,
     pub element: *mut i32,
@@ -521,16 +528,16 @@ impl std___cpp2rust_tuple_elements_1__char_refref_ {
         first: RvalueRef<libc::c_char>,
     ) {
         let first = first.as_ptr() as *mut libc::c_char;
-        (&raw mut (*this).__base).write(<std___cpp2rust_tuple_elements_2_>::default());
+        _ = <std___cpp2rust_tuple_elements_2_>::default();
         (&raw mut (*this).element).write(first);
     }
 }
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(CppRecord, Destructible, TriviallyDestructible)]
+#[derive(Copy, Clone, CppRecord, Destructible, TriviallyDestructible)]
 pub struct std___cpp2rust_tuple_elements_1__char_refref_ {
-    pub __base: std___cpp2rust_tuple_elements_2_,
+    pub __base: EmptyBase<std___cpp2rust_tuple_elements_2_>,
     pub element: *mut libc::c_char,
 }
 impl std___cpp2rust_tuple_elements_1__char_refref_ {
@@ -539,7 +546,6 @@ impl std___cpp2rust_tuple_elements_1__char_refref_ {
         _a0: RvalueRef<std___cpp2rust_tuple_elements_1__char_refref_>,
     ) {
         let _a0 = _a0.as_ptr() as *mut std___cpp2rust_tuple_elements_1__char_refref_;
-        (&raw mut (*this).__base).write((*_a0).__base);
         (&raw mut (*this).element).write((*_a0).element);
     }
 }
@@ -568,7 +574,7 @@ impl
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(CppRecord, Destructible, TriviallyDestructible)]
+#[derive(Copy, Clone, CppRecord, Destructible, TriviallyDestructible)]
 pub struct std___cpp2rust_tuple_elements_0__std_allocator_arg_t__const_std_allocator_int__ref__int_refref_
 {
     pub __base: std___cpp2rust_tuple_elements_1__const_std_allocator_int__ref__int_refref_,
@@ -609,7 +615,7 @@ impl std___cpp2rust_tuple_elements_1__const_std_allocator_int__ref__int_refref_ 
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(CppRecord, Destructible, TriviallyDestructible)]
+#[derive(Copy, Clone, CppRecord, Destructible, TriviallyDestructible)]
 pub struct std___cpp2rust_tuple_elements_1__const_std_allocator_int__ref__int_refref_ {
     pub __base: std___cpp2rust_tuple_elements_2__int_refref_,
     pub element: *const CxxAllocator<i32>,
@@ -635,16 +641,16 @@ impl std___cpp2rust_tuple_elements_2__int_refref_ {
         first: RvalueRef<i32>,
     ) {
         let first = first.as_ptr() as *mut i32;
-        (&raw mut (*this).__base).write(<std___cpp2rust_tuple_elements_3_>::default());
+        _ = <std___cpp2rust_tuple_elements_3_>::default();
         (&raw mut (*this).element).write(first);
     }
 }
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(CppRecord, Destructible, TriviallyDestructible)]
+#[derive(Copy, Clone, CppRecord, Destructible, TriviallyDestructible)]
 pub struct std___cpp2rust_tuple_elements_2__int_refref_ {
-    pub __base: std___cpp2rust_tuple_elements_3_,
+    pub __base: EmptyBase<std___cpp2rust_tuple_elements_3_>,
     pub element: *mut i32,
 }
 impl std___cpp2rust_tuple_elements_2__int_refref_ {
@@ -653,7 +659,6 @@ impl std___cpp2rust_tuple_elements_2__int_refref_ {
         _a0: RvalueRef<std___cpp2rust_tuple_elements_2__int_refref_>,
     ) {
         let _a0 = _a0.as_ptr() as *mut std___cpp2rust_tuple_elements_2__int_refref_;
-        (&raw mut (*this).__base).write((*_a0).__base);
         (&raw mut (*this).element).write((*_a0).element);
     }
 }
@@ -663,16 +668,20 @@ impl std___cpp2rust_tuple_elements_2__int_refref_ {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
 pub struct std___cpp2rust_tuple_elements_3_ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std___cpp2rust_tuple_elements_3_ {
     pub unsafe fn constructor_1(this: *mut Self) {
-        this.write(<Self as Default>::default());
+        _ = <Self as Default>::default();
     }
 }
 impl Default for std___cpp2rust_tuple_elements_3_ {
     fn default() -> Self {
-        unsafe { std___cpp2rust_tuple_elements_3_ { __empty: 0 } }
+        unsafe {
+            std___cpp2rust_tuple_elements_3_ {
+                __empty: EmptyObject::new(),
+            }
+        }
     }
 }
 impl std___cpp2rust_tuple_elements_0__std_piecewise_construct_t__std_tuple_int_refref___std_tuple_std_allocator_arg_t__const_std_allocator_int__ref__int_refref__ { pub unsafe fn constructor_2_1(this: *mut Self, mut tag: std___cpp2rust_elements_tag , first: LvalueRef<Const<std_piecewise_construct_t >>, rest_2: RvalueRef<std_tuple_int_refref_ >, rest_3: RvalueRef<std_tuple_std_allocator_arg_t__const_std_allocator_int__ref__int_refref_ >, ) { let first =  first.as_ptr() as *const std_piecewise_construct_t  ; let rest_2 =  rest_2.as_ptr() as *mut std_tuple_int_refref_  ; let rest_3 =  rest_3.as_ptr() as *mut std_tuple_std_allocator_arg_t__const_std_allocator_int__ref__int_refref_  ; std___cpp2rust_tuple_elements_1__std_tuple_int_refref___std_tuple_std_allocator_arg_t__const_std_allocator_int__ref__int_refref__::constructor_2_1(&raw mut (*this).__base, tag , RvalueRef::bind(rest_2 ), RvalueRef::bind(rest_3 )) ;
@@ -731,7 +740,7 @@ impl std___cpp2rust_tuple_elements_0__int_refref__int_refref__const_std_allocato
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(CppRecord, Destructible, TriviallyDestructible)]
+#[derive(Copy, Clone, CppRecord, Destructible, TriviallyDestructible)]
 pub struct std___cpp2rust_tuple_elements_0__int_refref__int_refref__const_std_allocator_int__ref_ {
     pub __base: std___cpp2rust_tuple_elements_1__int_refref__const_std_allocator_int__ref_,
     pub element: *mut i32,
@@ -771,7 +780,7 @@ impl std___cpp2rust_tuple_elements_1__int_refref__const_std_allocator_int__ref_ 
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(CppRecord, Destructible, TriviallyDestructible)]
+#[derive(Copy, Clone, CppRecord, Destructible, TriviallyDestructible)]
 pub struct std___cpp2rust_tuple_elements_1__int_refref__const_std_allocator_int__ref_ {
     pub __base: std___cpp2rust_tuple_elements_2__const_std_allocator_int__ref_,
     pub element: *mut i32,
@@ -794,7 +803,7 @@ impl std___cpp2rust_tuple_elements_2__const_std_allocator_int__ref_ {
         first: LvalueRef<Const<CxxAllocator<i32>>>,
     ) {
         let first = first.as_ptr() as *const CxxAllocator<i32>;
-        (&raw mut (*this).__base).write(<std___cpp2rust_tuple_elements_3_>::default());
+        _ = <std___cpp2rust_tuple_elements_3_>::default();
         (&raw mut (*this).element).write(first);
     }
 }
@@ -804,7 +813,7 @@ impl std___cpp2rust_tuple_elements_2__const_std_allocator_int__ref_ {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
 pub struct std___cpp2rust_tuple_elements_2__const_std_allocator_int__ref_ {
-    pub __base: std___cpp2rust_tuple_elements_3_,
+    pub __base: EmptyBase<std___cpp2rust_tuple_elements_3_>,
     pub element: *const CxxAllocator<i32>,
 }
 impl std___cpp2rust_tuple_elements_2__const_std_allocator_int__ref_ {}
@@ -815,7 +824,7 @@ impl std___cpp2rust_tuple_elements_0__const_char_ptr_ {
         first: LvalueRef<Const<*const libc::c_char>>,
     ) {
         let first = first.as_ptr() as *const *const libc::c_char;
-        (&raw mut (*this).__base).write(<std___cpp2rust_tuple_elements_1_>::default());
+        _ = <std___cpp2rust_tuple_elements_1_>::default();
         (&raw mut (*this).element).write(*first);
     }
 }
@@ -825,7 +834,7 @@ impl std___cpp2rust_tuple_elements_0__const_char_ptr_ {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
 pub struct std___cpp2rust_tuple_elements_0__const_char_ptr_ {
-    pub __base: std___cpp2rust_tuple_elements_1_,
+    pub __base: EmptyBase<std___cpp2rust_tuple_elements_1_>,
     pub element: *const libc::c_char,
 }
 impl std___cpp2rust_tuple_elements_0__const_char_ptr_ {}
@@ -866,11 +875,11 @@ std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char
 } pub unsafe fn constructor_7(this: *mut Self, _a0: RvalueRef<std___cpp2rust_tuple_elements_1__std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char____std_tuple_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char____ >, ) { let _a0 =  _a0.as_ptr() as *mut std___cpp2rust_tuple_elements_1__std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char____std_tuple_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char____  ; std___cpp2rust_tuple_elements_2__std_tuple_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char____::constructor_7(&raw mut (*this).__base, RvalueRef::bind(& mut ( * _a0 ) . __base )) ;
 std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char__::constructor_4(&raw mut (*this).element, RvalueRef::bind(& mut ( * _a0 ) . element )) ;
 } }
-impl std___cpp2rust_tuple_elements_2__std_tuple_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char____ { pub unsafe fn constructor_3_1(this: *mut Self, mut _a0: std_allocator_arg_t , allocator: LvalueRef<Const<std_pmr_polymorphic_allocator_char_ >>, ) { let allocator =  allocator.as_ptr() as *const std_pmr_polymorphic_allocator_char_  ; (&raw mut (*this).__base).write(<std___cpp2rust_tuple_elements_3_ >::default() ); std___cpp2rust_tuple_element_std_tuple_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char____::make_1_class_std_pmr_polymorphic_allocator_char_ ( &raw mut (*this).element , LvalueRef ::bind ( allocator ) , ) ;
+impl std___cpp2rust_tuple_elements_2__std_tuple_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char____ { pub unsafe fn constructor_3_1(this: *mut Self, mut _a0: std_allocator_arg_t , allocator: LvalueRef<Const<std_pmr_polymorphic_allocator_char_ >>, ) { let allocator =  allocator.as_ptr() as *const std_pmr_polymorphic_allocator_char_  ; _ = <std___cpp2rust_tuple_elements_3_ >::default() ; std___cpp2rust_tuple_element_std_tuple_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char____::make_1_class_std_pmr_polymorphic_allocator_char_ ( &raw mut (*this).element , LvalueRef ::bind ( allocator ) , ) ;
 } }
-impl std___cpp2rust_tuple_elements_2__std_tuple_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char____ { pub unsafe fn constructor_4_2(this: *mut Self, mut _a0: std_allocator_arg_t , allocator: LvalueRef<Const<std_pmr_polymorphic_allocator_char_ >>, first: RvalueRef<std_tuple_const_char_ptr_ >, ) { let allocator =  allocator.as_ptr() as *const std_pmr_polymorphic_allocator_char_  ; let first =  first.as_ptr() as *mut std_tuple_const_char_ptr_  ; (&raw mut (*this).__base).write(<std___cpp2rust_tuple_elements_3_ >::default() ); std___cpp2rust_tuple_element_std_tuple_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char____::make_1_class_std_pmr_polymorphic_allocator_char__class_std_tuple_const_char_ptr_ ( &raw mut (*this).element , LvalueRef ::bind ( allocator ) , RvalueRef ::bind ( first ) , ) ;
+impl std___cpp2rust_tuple_elements_2__std_tuple_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char____ { pub unsafe fn constructor_4_2(this: *mut Self, mut _a0: std_allocator_arg_t , allocator: LvalueRef<Const<std_pmr_polymorphic_allocator_char_ >>, first: RvalueRef<std_tuple_const_char_ptr_ >, ) { let allocator =  allocator.as_ptr() as *const std_pmr_polymorphic_allocator_char_  ; let first =  first.as_ptr() as *mut std_tuple_const_char_ptr_  ; _ = <std___cpp2rust_tuple_elements_3_ >::default() ; std___cpp2rust_tuple_element_std_tuple_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char____::make_1_class_std_pmr_polymorphic_allocator_char__class_std_tuple_const_char_ptr_ ( &raw mut (*this).element , LvalueRef ::bind ( allocator ) , RvalueRef ::bind ( first ) , ) ;
 } }
-impl std___cpp2rust_tuple_elements_2__std_tuple_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char____ { pub unsafe fn constructor_4_3(this: *mut Self, mut _a0: std_allocator_arg_t , allocator: LvalueRef<Const<std_pmr_polymorphic_allocator_char_ >>, first: RvalueRef<std_tuple_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char___ >, ) { let allocator =  allocator.as_ptr() as *const std_pmr_polymorphic_allocator_char_  ; let first =  first.as_ptr() as *mut std_tuple_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char___  ; (&raw mut (*this).__base).write(<std___cpp2rust_tuple_elements_3_ >::default() ); std___cpp2rust_tuple_element_std_tuple_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char____::make_1_class_std_pmr_polymorphic_allocator_char__class_std_tuple_class_std_basic_string_char__struct_std_char_traits_char___class_std_pmr_polymorphic_allocator_char_____ ( &raw mut (*this).element , LvalueRef ::bind ( allocator ) , RvalueRef ::bind ( first ) , ) ;
+impl std___cpp2rust_tuple_elements_2__std_tuple_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char____ { pub unsafe fn constructor_4_3(this: *mut Self, mut _a0: std_allocator_arg_t , allocator: LvalueRef<Const<std_pmr_polymorphic_allocator_char_ >>, first: RvalueRef<std_tuple_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char___ >, ) { let allocator =  allocator.as_ptr() as *const std_pmr_polymorphic_allocator_char_  ; let first =  first.as_ptr() as *mut std_tuple_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char___  ; _ = <std___cpp2rust_tuple_elements_3_ >::default() ; std___cpp2rust_tuple_element_std_tuple_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char____::make_1_class_std_pmr_polymorphic_allocator_char__class_std_tuple_class_std_basic_string_char__struct_std_char_traits_char___class_std_pmr_polymorphic_allocator_char_____ ( &raw mut (*this).element , LvalueRef ::bind ( allocator ) , RvalueRef ::bind ( first ) , ) ;
 } }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -878,15 +887,15 @@ impl std___cpp2rust_tuple_elements_2__std_tuple_std_basic_string_char__std_char_
 #[is_copy_constructible]
 #[derive(CppRecord, Destructible, Memberwise)]
 #[memberwise(copy_assign, move_assign)]
-pub struct std___cpp2rust_tuple_elements_2__std_tuple_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char____ { pub __base : std___cpp2rust_tuple_elements_3_ , pub element : std_tuple_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char___ , }
-impl std___cpp2rust_tuple_elements_2__std_tuple_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char____ { pub unsafe fn constructor_6(this: *mut Self, _a0: LvalueRef<Const<std___cpp2rust_tuple_elements_2__std_tuple_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char____ >>, ) { let _a0 =  _a0.as_ptr() as *const std___cpp2rust_tuple_elements_2__std_tuple_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char____  ; (&raw mut (*this).__base).write(( * _a0 ) . __base ); std_tuple_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char___::constructor_4(&raw mut (*this).element, LvalueRef::bind(& ( * _a0 ) . element )) ;
-} pub unsafe fn constructor_7(this: *mut Self, _a0: RvalueRef<std___cpp2rust_tuple_elements_2__std_tuple_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char____ >, ) { let _a0 =  _a0.as_ptr() as *mut std___cpp2rust_tuple_elements_2__std_tuple_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char____  ; (&raw mut (*this).__base).write(( * _a0 ) . __base ); std_tuple_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char___::constructor_5(&raw mut (*this).element, RvalueRef::bind(& mut ( * _a0 ) . element )) ;
+pub struct std___cpp2rust_tuple_elements_2__std_tuple_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char____ { pub __base : EmptyBase< std___cpp2rust_tuple_elements_3_ > , pub element : std_tuple_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char___ , }
+impl std___cpp2rust_tuple_elements_2__std_tuple_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char____ { pub unsafe fn constructor_6(this: *mut Self, _a0: LvalueRef<Const<std___cpp2rust_tuple_elements_2__std_tuple_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char____ >>, ) { let _a0 =  _a0.as_ptr() as *const std___cpp2rust_tuple_elements_2__std_tuple_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char____  ; std_tuple_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char___::constructor_4(&raw mut (*this).element, LvalueRef::bind(& ( * _a0 ) . element )) ;
+} pub unsafe fn constructor_7(this: *mut Self, _a0: RvalueRef<std___cpp2rust_tuple_elements_2__std_tuple_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char____ >, ) { let _a0 =  _a0.as_ptr() as *mut std___cpp2rust_tuple_elements_2__std_tuple_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char____  ; std_tuple_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char___::constructor_5(&raw mut (*this).element, RvalueRef::bind(& mut ( * _a0 ) . element )) ;
 } }
-impl std___cpp2rust_tuple_elements_0__std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char___ { pub unsafe fn constructor_3_1(this: *mut Self, mut _a0: std_allocator_arg_t , allocator: LvalueRef<Const<std_pmr_polymorphic_allocator_char_ >>, ) { let allocator =  allocator.as_ptr() as *const std_pmr_polymorphic_allocator_char_  ; (&raw mut (*this).__base).write(<std___cpp2rust_tuple_elements_1_ >::default() ); std___cpp2rust_tuple_element_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char___::make_1_class_std_pmr_polymorphic_allocator_char_ ( &raw mut (*this).element , LvalueRef ::bind ( allocator ) , ) ;
+impl std___cpp2rust_tuple_elements_0__std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char___ { pub unsafe fn constructor_3_1(this: *mut Self, mut _a0: std_allocator_arg_t , allocator: LvalueRef<Const<std_pmr_polymorphic_allocator_char_ >>, ) { let allocator =  allocator.as_ptr() as *const std_pmr_polymorphic_allocator_char_  ; _ = <std___cpp2rust_tuple_elements_1_ >::default() ; std___cpp2rust_tuple_element_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char___::make_1_class_std_pmr_polymorphic_allocator_char_ ( &raw mut (*this).element , LvalueRef ::bind ( allocator ) , ) ;
 } }
-impl std___cpp2rust_tuple_elements_0__std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char___ { pub unsafe fn constructor_4_2(this: *mut Self, mut _a0: std_allocator_arg_t , allocator: LvalueRef<Const<std_pmr_polymorphic_allocator_char_ >>, first: RvalueRef<*const libc::c_char >, ) { let allocator =  allocator.as_ptr() as *const std_pmr_polymorphic_allocator_char_  ; let first =  first.as_ptr() as *mut *const libc::c_char  ; (&raw mut (*this).__base).write(<std___cpp2rust_tuple_elements_1_ >::default() ); std___cpp2rust_tuple_element_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char___::make_1_class_std_pmr_polymorphic_allocator_char__const_char_ptr ( &raw mut (*this).element , LvalueRef ::bind ( allocator ) , RvalueRef ::bind ( first ) , ) ;
+impl std___cpp2rust_tuple_elements_0__std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char___ { pub unsafe fn constructor_4_2(this: *mut Self, mut _a0: std_allocator_arg_t , allocator: LvalueRef<Const<std_pmr_polymorphic_allocator_char_ >>, first: RvalueRef<*const libc::c_char >, ) { let allocator =  allocator.as_ptr() as *const std_pmr_polymorphic_allocator_char_  ; let first =  first.as_ptr() as *mut *const libc::c_char  ; _ = <std___cpp2rust_tuple_elements_1_ >::default() ; std___cpp2rust_tuple_element_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char___::make_1_class_std_pmr_polymorphic_allocator_char__const_char_ptr ( &raw mut (*this).element , LvalueRef ::bind ( allocator ) , RvalueRef ::bind ( first ) , ) ;
 } }
-impl std___cpp2rust_tuple_elements_0__std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char___ { pub unsafe fn constructor_4_3(this: *mut Self, mut _a0: std_allocator_arg_t , allocator: LvalueRef<Const<std_pmr_polymorphic_allocator_char_ >>, first: RvalueRef<std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char__ >, ) { let allocator =  allocator.as_ptr() as *const std_pmr_polymorphic_allocator_char_  ; let first =  first.as_ptr() as *mut std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char__  ; (&raw mut (*this).__base).write(<std___cpp2rust_tuple_elements_1_ >::default() ); std___cpp2rust_tuple_element_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char___::make_1_class_std_pmr_polymorphic_allocator_char__class_std_basic_string_char__struct_std_char_traits_char___class_std_pmr_polymorphic_allocator_char___ ( &raw mut (*this).element , LvalueRef ::bind ( allocator ) , RvalueRef ::bind ( first ) , ) ;
+impl std___cpp2rust_tuple_elements_0__std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char___ { pub unsafe fn constructor_4_3(this: *mut Self, mut _a0: std_allocator_arg_t , allocator: LvalueRef<Const<std_pmr_polymorphic_allocator_char_ >>, first: RvalueRef<std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char__ >, ) { let allocator =  allocator.as_ptr() as *const std_pmr_polymorphic_allocator_char_  ; let first =  first.as_ptr() as *mut std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char__  ; _ = <std___cpp2rust_tuple_elements_1_ >::default() ; std___cpp2rust_tuple_element_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char___::make_1_class_std_pmr_polymorphic_allocator_char__class_std_basic_string_char__struct_std_char_traits_char___class_std_pmr_polymorphic_allocator_char___ ( &raw mut (*this).element , LvalueRef ::bind ( allocator ) , RvalueRef ::bind ( first ) , ) ;
 } }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -896,11 +905,11 @@ impl std___cpp2rust_tuple_elements_0__std_basic_string_char__std_char_traits_cha
 #[memberwise(copy_assign, move_assign)]
 pub struct std___cpp2rust_tuple_elements_0__std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char___
 {
-    pub __base: std___cpp2rust_tuple_elements_1_,
+    pub __base: EmptyBase<std___cpp2rust_tuple_elements_1_>,
     pub element: std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char__,
 }
-impl std___cpp2rust_tuple_elements_0__std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char___ { pub unsafe fn constructor_6(this: *mut Self, _a0: LvalueRef<Const<std___cpp2rust_tuple_elements_0__std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char___ >>, ) { let _a0 =  _a0.as_ptr() as *const std___cpp2rust_tuple_elements_0__std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char___  ; (&raw mut (*this).__base).write(( * _a0 ) . __base ); std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char__::constructor_3(&raw mut (*this).element, LvalueRef::bind(& ( * _a0 ) . element )) ;
-} pub unsafe fn constructor_7(this: *mut Self, _a0: RvalueRef<std___cpp2rust_tuple_elements_0__std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char___ >, ) { let _a0 =  _a0.as_ptr() as *mut std___cpp2rust_tuple_elements_0__std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char___  ; (&raw mut (*this).__base).write(( * _a0 ) . __base ); std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char__::constructor_4(&raw mut (*this).element, RvalueRef::bind(& mut ( * _a0 ) . element )) ;
+impl std___cpp2rust_tuple_elements_0__std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char___ { pub unsafe fn constructor_6(this: *mut Self, _a0: LvalueRef<Const<std___cpp2rust_tuple_elements_0__std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char___ >>, ) { let _a0 =  _a0.as_ptr() as *const std___cpp2rust_tuple_elements_0__std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char___  ; std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char__::constructor_3(&raw mut (*this).element, LvalueRef::bind(& ( * _a0 ) . element )) ;
+} pub unsafe fn constructor_7(this: *mut Self, _a0: RvalueRef<std___cpp2rust_tuple_elements_0__std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char___ >, ) { let _a0 =  _a0.as_ptr() as *mut std___cpp2rust_tuple_elements_0__std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char___  ; std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char__::constructor_4(&raw mut (*this).element, RvalueRef::bind(& mut ( * _a0 ) . element )) ;
 } }
 impl std___cpp2rust_tuple_elements_0__int__std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char___ { pub unsafe fn constructor_4_1(this: *mut Self, mut tag: std_allocator_arg_t , allocator: LvalueRef<Const<std_pmr_polymorphic_allocator_std_tuple_int__std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char____ >>, first: RvalueRef<i32 >, rest: *const [ libc::c_char ; 2] , ) { let allocator =  allocator.as_ptr() as *const std_pmr_polymorphic_allocator_std_tuple_int__std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char____  ; let first =  first.as_ptr() as *mut i32  ; std___cpp2rust_tuple_elements_1__std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char___::constructor_4_1(&raw mut (*this).__base, tag , LvalueRef::bind(allocator ), rest ) ;
 (&raw mut (*this).element).write(std___cpp2rust_tuple_element_int_::make_1_class_std_pmr_polymorphic_allocator_class_std_tuple_int__class_std_basic_string_char__struct_std_char_traits_char___class_std_pmr_polymorphic_allocator_char________int ( LvalueRef ::bind ( allocator ) , RvalueRef ::bind ( first ) , ) ); } }
@@ -916,9 +925,9 @@ pub struct std___cpp2rust_tuple_elements_0__int__std_basic_string_char__std_char
 impl std___cpp2rust_tuple_elements_0__int__std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char___ { pub unsafe fn constructor_6(this: *mut Self, _a0: LvalueRef<Const<std___cpp2rust_tuple_elements_0__int__std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char___ >>, ) { let _a0 =  _a0.as_ptr() as *const std___cpp2rust_tuple_elements_0__int__std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char___  ; std___cpp2rust_tuple_elements_1__std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char___::constructor_6(&raw mut (*this).__base, LvalueRef::bind(& ( * _a0 ) . __base )) ;
 (&raw mut (*this).element).write(( * _a0 ) . element ); } pub unsafe fn constructor_7(this: *mut Self, _a0: RvalueRef<std___cpp2rust_tuple_elements_0__int__std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char___ >, ) { let _a0 =  _a0.as_ptr() as *mut std___cpp2rust_tuple_elements_0__int__std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char___  ; std___cpp2rust_tuple_elements_1__std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char___::constructor_7(&raw mut (*this).__base, RvalueRef::bind(& mut ( * _a0 ) . __base )) ;
 (&raw mut (*this).element).write(( * _a0 ) . element ); } }
-impl std___cpp2rust_tuple_elements_1__std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char___ { pub unsafe fn constructor_4_1(this: *mut Self, mut _a0: std_allocator_arg_t , allocator: LvalueRef<Const<std_pmr_polymorphic_allocator_std_tuple_int__std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char____ >>, first: *const [ libc::c_char ; 2] , ) { let allocator =  allocator.as_ptr() as *const std_pmr_polymorphic_allocator_std_tuple_int__std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char____  ; (&raw mut (*this).__base).write(<std___cpp2rust_tuple_elements_2_ >::default() ); std___cpp2rust_tuple_element_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char___::make_1_class_std_pmr_polymorphic_allocator_class_std_tuple_int__class_std_basic_string_char__struct_std_char_traits_char___class_std_pmr_polymorphic_allocator_char________const_char__ref_arr2arr ( &raw mut (*this).element , LvalueRef ::bind ( allocator ) , first , ) ;
+impl std___cpp2rust_tuple_elements_1__std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char___ { pub unsafe fn constructor_4_1(this: *mut Self, mut _a0: std_allocator_arg_t , allocator: LvalueRef<Const<std_pmr_polymorphic_allocator_std_tuple_int__std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char____ >>, first: *const [ libc::c_char ; 2] , ) { let allocator =  allocator.as_ptr() as *const std_pmr_polymorphic_allocator_std_tuple_int__std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char____  ; _ = <std___cpp2rust_tuple_elements_2_ >::default() ; std___cpp2rust_tuple_element_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char___::make_1_class_std_pmr_polymorphic_allocator_class_std_tuple_int__class_std_basic_string_char__struct_std_char_traits_char___class_std_pmr_polymorphic_allocator_char________const_char__ref_arr2arr ( &raw mut (*this).element , LvalueRef ::bind ( allocator ) , first , ) ;
 } }
-impl std___cpp2rust_tuple_elements_1__std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char___ { pub unsafe fn constructor_4_2(this: *mut Self, mut _a0: std_allocator_arg_t , allocator: LvalueRef<Const<std_pmr_polymorphic_allocator_std_tuple_int__std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char____ >>, first: RvalueRef<std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char__ >, ) { let allocator =  allocator.as_ptr() as *const std_pmr_polymorphic_allocator_std_tuple_int__std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char____  ; let first =  first.as_ptr() as *mut std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char__  ; (&raw mut (*this).__base).write(<std___cpp2rust_tuple_elements_2_ >::default() ); std___cpp2rust_tuple_element_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char___::make_1_class_std_pmr_polymorphic_allocator_class_std_tuple_int__class_std_basic_string_char__struct_std_char_traits_char___class_std_pmr_polymorphic_allocator_char________class_std_basic_string_char__struct_std_char_traits_char___class_std_pmr_polymorphic_allocator_char___ ( &raw mut (*this).element , LvalueRef ::bind ( allocator ) , RvalueRef ::bind ( first ) , ) ;
+impl std___cpp2rust_tuple_elements_1__std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char___ { pub unsafe fn constructor_4_2(this: *mut Self, mut _a0: std_allocator_arg_t , allocator: LvalueRef<Const<std_pmr_polymorphic_allocator_std_tuple_int__std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char____ >>, first: RvalueRef<std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char__ >, ) { let allocator =  allocator.as_ptr() as *const std_pmr_polymorphic_allocator_std_tuple_int__std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char____  ; let first =  first.as_ptr() as *mut std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char__  ; _ = <std___cpp2rust_tuple_elements_2_ >::default() ; std___cpp2rust_tuple_element_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char___::make_1_class_std_pmr_polymorphic_allocator_class_std_tuple_int__class_std_basic_string_char__struct_std_char_traits_char___class_std_pmr_polymorphic_allocator_char________class_std_basic_string_char__struct_std_char_traits_char___class_std_pmr_polymorphic_allocator_char___ ( &raw mut (*this).element , LvalueRef ::bind ( allocator ) , RvalueRef ::bind ( first ) , ) ;
 } }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -928,11 +937,11 @@ impl std___cpp2rust_tuple_elements_1__std_basic_string_char__std_char_traits_cha
 #[memberwise(copy_assign, move_assign)]
 pub struct std___cpp2rust_tuple_elements_1__std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char___
 {
-    pub __base: std___cpp2rust_tuple_elements_2_,
+    pub __base: EmptyBase<std___cpp2rust_tuple_elements_2_>,
     pub element: std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char__,
 }
-impl std___cpp2rust_tuple_elements_1__std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char___ { pub unsafe fn constructor_6(this: *mut Self, _a0: LvalueRef<Const<std___cpp2rust_tuple_elements_1__std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char___ >>, ) { let _a0 =  _a0.as_ptr() as *const std___cpp2rust_tuple_elements_1__std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char___  ; (&raw mut (*this).__base).write(( * _a0 ) . __base ); std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char__::constructor_3(&raw mut (*this).element, LvalueRef::bind(& ( * _a0 ) . element )) ;
-} pub unsafe fn constructor_7(this: *mut Self, _a0: RvalueRef<std___cpp2rust_tuple_elements_1__std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char___ >, ) { let _a0 =  _a0.as_ptr() as *mut std___cpp2rust_tuple_elements_1__std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char___  ; (&raw mut (*this).__base).write(( * _a0 ) . __base ); std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char__::constructor_4(&raw mut (*this).element, RvalueRef::bind(& mut ( * _a0 ) . element )) ;
+impl std___cpp2rust_tuple_elements_1__std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char___ { pub unsafe fn constructor_6(this: *mut Self, _a0: LvalueRef<Const<std___cpp2rust_tuple_elements_1__std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char___ >>, ) { let _a0 =  _a0.as_ptr() as *const std___cpp2rust_tuple_elements_1__std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char___  ; std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char__::constructor_3(&raw mut (*this).element, LvalueRef::bind(& ( * _a0 ) . element )) ;
+} pub unsafe fn constructor_7(this: *mut Self, _a0: RvalueRef<std___cpp2rust_tuple_elements_1__std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char___ >, ) { let _a0 =  _a0.as_ptr() as *mut std___cpp2rust_tuple_elements_1__std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char___  ; std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char__::constructor_4(&raw mut (*this).element, RvalueRef::bind(& mut ( * _a0 ) . element )) ;
 } }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -940,7 +949,7 @@ impl std___cpp2rust_tuple_elements_1__std_basic_string_char__std_char_traits_cha
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std___cpp2rust_elements_tag {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -949,7 +958,7 @@ pub struct std___cpp2rust_elements_tag {
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std___cpp2rust_tuple_element_std_basic_string_char__std_char_traits_char___std_allocator_char___
 {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl
     std___cpp2rust_tuple_element_std_basic_string_char__std_char_traits_char___std_allocator_char___
@@ -982,7 +991,7 @@ impl
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std___cpp2rust_tuple_element_int_ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std___cpp2rust_tuple_element_int_ {
     pub unsafe fn make_1_class_std_allocator_int__int(
@@ -1035,7 +1044,7 @@ impl std___cpp2rust_tuple_element_int_ {
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std___cpp2rust_tuple_element_std_tuple_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char____
 {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std___cpp2rust_tuple_element_std_tuple_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char____ { pub unsafe fn make_1_class_std_pmr_polymorphic_allocator_char__class_std_tuple_const_char_ptr_ ( __return: *mut std_tuple_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char___ , allocator: LvalueRef<Const<std_pmr_polymorphic_allocator_char_ >>, args: RvalueRef<std_tuple_const_char_ptr_ >, ) { let allocator =  allocator.as_ptr() as *const std_pmr_polymorphic_allocator_char_  ; let args =  args.as_ptr() as *mut std_tuple_const_char_ptr_  ; { { std_tuple_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char___::constructor_14_1(__return,  *libcc2rs::LazyStatic::get(&raw mut allocator_arg_2)  , LvalueRef::bind(allocator ), RvalueRef::bind(args )) ;
 return ;
@@ -1054,7 +1063,7 @@ return ;
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std___cpp2rust_tuple_element_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char___
 {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std___cpp2rust_tuple_element_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char___ { pub unsafe fn make_1_class_std_pmr_polymorphic_allocator_char__const_char_ptr ( __return: *mut std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char__ , allocator: LvalueRef<Const<std_pmr_polymorphic_allocator_char_ >>, args: RvalueRef<*const libc::c_char >, ) { let allocator =  allocator.as_ptr() as *const std_pmr_polymorphic_allocator_char_  ; let args =  args.as_ptr() as *mut *const libc::c_char  ; { { std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char__::constructor_10(__return,   * args   , LvalueRef::bind(allocator )) ;
 return ;
@@ -1081,7 +1090,7 @@ return ;
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std___cpp2rust_indices_0__1__2_ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -1089,7 +1098,7 @@ pub struct std___cpp2rust_indices_0__1__2_ {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std___cpp2rust_indices_0_ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -1097,7 +1106,7 @@ pub struct std___cpp2rust_indices_0_ {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std___cpp2rust_indices_0__1_ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 pub static mut value_4: libcc2rs::LazyStatic<usize> = libcc2rs::LazyStatic::new(|| unsafe { 1 });
 #[repr(C)]
@@ -1108,7 +1117,7 @@ pub static mut value_4: libcc2rs::LazyStatic<usize> = libcc2rs::LazyStatic::new(
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_tuple_size_std_tuple_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char____
 {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 pub unsafe fn __cpp2rust_element_5(
     elements: LvalueRef<std___cpp2rust_tuple_elements_1__std_basic_string_char__std_char_traits_char___std_allocator_char___ >,
@@ -1994,7 +2003,7 @@ pub unsafe fn operator_cmp_65(
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std___cpp2rust_mapped {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -2002,7 +2011,7 @@ pub struct std___cpp2rust_mapped {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std___cpp2rust_using_allocator_char_ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std___cpp2rust_using_allocator_char_ {
     pub unsafe fn make_1_class_std_pmr_polymorphic_allocator_char_(
@@ -2022,7 +2031,7 @@ impl std___cpp2rust_using_allocator_char_ {
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std___cpp2rust_using_allocator_std_tuple_int__std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char____
 {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std___cpp2rust_using_allocator_std_tuple_int__std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char____ { pub unsafe fn make_1_class_std_pmr_polymorphic_allocator_class_std_tuple_int__class_std_basic_string_char__struct_std_char_traits_char___class_std_pmr_polymorphic_allocator_char________int_const_char__ref_arr2arr ( __return: *mut std_tuple_int__std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char___ , allocator: LvalueRef<Const<std_pmr_polymorphic_allocator_std_tuple_int__std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char____ >>, args_1: RvalueRef<i32 >, args_2 : *const [ libc::c_char ; 2] , ) { let allocator =  allocator.as_ptr() as *const std_pmr_polymorphic_allocator_std_tuple_int__std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char____  ; let args_1 =  args_1.as_ptr() as *mut i32  ; { { std_tuple_int__std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char___::constructor_12_1(__return,  *libcc2rs::LazyStatic::get(&raw mut allocator_arg_2)  , LvalueRef::bind(allocator ), RvalueRef::bind(args_1 ), args_2 ) ;
 return ;
@@ -2928,7 +2937,7 @@ impl Default for std___cpp2rust_atomic_object_std_pmr_memory_resource_ptr_ {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_three_way_comparable]
-#[derive(CppRecord, Destructible, TriviallyDestructible)]
+#[derive(Copy, Clone, CppRecord, Destructible, TriviallyDestructible)]
 pub struct std_atomic_std_pmr_memory_resource_ptr_ { pub __base : std___cpp2rust_atomic_pointer_std_pmr_memory_resource_ptr__std___cpp2rust_atomic_object_std_pmr_memory_resource_ptr__ , }
 impl std_atomic_std_pmr_memory_resource_ptr_ {
     pub unsafe fn constructor_1(this: *mut Self) {
@@ -3477,7 +3486,7 @@ static mut resource_100: libcc2rs::LazyStatic<Box<std_atomic_std_pmr_memory_reso
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std___cpp2rust_key_of_map_int__std_basic_string_char__std_char_traits_char___std_allocator_char___
 {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std___cpp2rust_key_of_map_int__std_basic_string_char__std_char_traits_char___std_allocator_char___ { pub unsafe fn key ( value: LvalueRef<Const<(i32, Vec<libc::c_char>) >>, ) -> LvalueRef<Const<i32 >> { let value =  value.as_ptr() as *const (i32, Vec<libc::c_char>)  ; return LvalueRef ::bind ( & (  * value   ).0 ) ;
 } }
@@ -3894,7 +3903,7 @@ if !__p.is_null() { ::std::mem::drop(Box::from_raw(__p)) } } ;
 Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).allocator_));
 } }
 impl CopyAssignable for std___cpp2rust_tree_int__std_pair_const_int__std_basic_string_char__std_char_traits_char___std_allocator_char_____std___cpp2rust_key_of_map_int__std_basic_string_char__std_char_traits_char___std_allocator_char_____std_less_int___std_allocator_std_pair_const_int__std_basic_string_char__std_char_traits_char___std_allocator_char______true_ { unsafe fn copy_assign ( this: LvalueRef<Self> , other: LvalueRef<Const<std___cpp2rust_tree_int__std_pair_const_int__std_basic_string_char__std_char_traits_char___std_allocator_char_____std___cpp2rust_key_of_map_int__std_basic_string_char__std_char_traits_char___std_allocator_char_____std_less_int___std_allocator_std_pair_const_int__std_basic_string_char__std_char_traits_char___std_allocator_char______true_ >>, ) -> LvalueRef<std___cpp2rust_tree_int__std_pair_const_int__std_basic_string_char__std_char_traits_char___std_allocator_char_____std___cpp2rust_key_of_map_int__std_basic_string_char__std_char_traits_char___std_allocator_char_____std_less_int___std_allocator_std_pair_const_int__std_basic_string_char__std_char_traits_char___std_allocator_char______true_ > { let this =  this.as_ptr() as *mut std___cpp2rust_tree_int__std_pair_const_int__std_basic_string_char__std_char_traits_char___std_allocator_char_____std___cpp2rust_key_of_map_int__std_basic_string_char__std_char_traits_char___std_allocator_char_____std_less_int___std_allocator_std_pair_const_int__std_basic_string_char__std_char_traits_char___std_allocator_char______true_  ; let other =  other.as_ptr() as *const std___cpp2rust_tree_int__std_pair_const_int__std_basic_string_char__std_char_traits_char___std_allocator_char_____std___cpp2rust_key_of_map_int__std_basic_string_char__std_char_traits_char___std_allocator_char_____std_less_int___std_allocator_std_pair_const_int__std_basic_string_char__std_char_traits_char___std_allocator_char______true_  ; if   ( ( this ) .cast_const() ) != (   other   )   { std___cpp2rust_tree_int__std_pair_const_int__std_basic_string_char__std_char_traits_char___std_allocator_char_____std___cpp2rust_key_of_map_int__std_basic_string_char__std_char_traits_char___std_allocator_char_____std_less_int___std_allocator_std_pair_const_int__std_basic_string_char__std_char_traits_char___std_allocator_char______true_::clear ( LvalueRef::bind(this ) , ) ;
-( * this ) . compare_ = ( * other ) . compare_ ;
+_ = ( &raw const ( * this ) . compare_ , ( * other ) . compare_ ) ;
   { let _allocator: *mut CxxAllocator<(i32, Vec<libc::c_char>)>  = & mut ( * this ) . allocator_ ; let _other: *const CxxAllocator<(i32, Vec<libc::c_char>)>  = & ( * other ) . allocator_ ; __cpp2rust_copy_allocator_82 ( LvalueRef ::bind ( _allocator ) , LvalueRef ::bind ( _other ) , ) }   ;
 std___cpp2rust_tree_int__std_pair_const_int__std_basic_string_char__std_char_traits_char___std_allocator_char_____std___cpp2rust_key_of_map_int__std_basic_string_char__std_char_traits_char___std_allocator_char_____std_less_int___std_allocator_std_pair_const_int__std_basic_string_char__std_char_traits_char___std_allocator_char______true_::__copy_from ( LvalueRef::bind(this ) , LvalueRef ::bind ( other ) , ) ;
 } return LvalueRef ::bind ( & mut ( * this ) ) ;
@@ -3904,7 +3913,7 @@ if   { let _a: *const CxxAllocator<(i32, Vec<libc::c_char>)>  = & ( * this ) . a
 swap((& mut ( * this ) . header_ ).bind_lvalue(), (& mut ( * other ) . header_ ).bind_lvalue()) ;
 swap(((& mut ( * this ) . size_  as *mut usize).cast::<u64>()).bind_lvalue(), ((& mut ( * other ) . size_  as *mut usize).cast::<u64>()).bind_lvalue()) ;
 } else { std___cpp2rust_tree_int__std_pair_const_int__std_basic_string_char__std_char_traits_char___std_allocator_char_____std___cpp2rust_key_of_map_int__std_basic_string_char__std_char_traits_char___std_allocator_char_____std_less_int___std_allocator_std_pair_const_int__std_basic_string_char__std_char_traits_char___std_allocator_char______true_::__take ( LvalueRef::bind(this ) , LvalueRef ::bind ( other ) , ) ;
-} ( * this ) . compare_ = ( * other ) . compare_ ;
+} _ = ( &raw const ( * this ) . compare_ , ( * other ) . compare_ ) ;
 } return LvalueRef ::bind ( & mut ( * this ) ) ;
 } }
 #[repr(C)]
@@ -4827,7 +4836,7 @@ pub unsafe fn allocator_traits_construct_92(
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct cpp2rust_library_pair_indexes_0_ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -4835,7 +4844,7 @@ pub struct cpp2rust_library_pair_indexes_0_ {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct cpp2rust_library_pair_indexes_0__1__2_ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -4843,7 +4852,7 @@ pub struct cpp2rust_library_pair_indexes_0__1__2_ {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct cpp2rust_library_pair_indexes_0__1_ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 pub unsafe fn pair_piecewise_123(
     __return: *mut (i32, T),

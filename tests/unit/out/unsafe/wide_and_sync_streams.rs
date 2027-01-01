@@ -346,7 +346,7 @@ impl std_bad_cast {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_default_sentinel_t {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -2618,7 +2618,7 @@ pub struct std_locale___category {
     pub value: i32,
 }
 #[repr(C)]
-#[derive(TypeTraits, CppRecord, Destructible, TriviallyDestructible)]
+#[derive(TypeTraits, Copy, Clone, CppRecord, Destructible, TriviallyDestructible)]
 pub struct std_locale_id {
     index_: usize,
     category_: i32,
@@ -3566,7 +3566,7 @@ impl std_locale {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std___cpp2rust_standard_facet_std_collate_char__ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std___cpp2rust_standard_facet_std_collate_char__ {
     pub unsafe fn make(loc: LvalueRef<Const<std_locale>>) -> *const std_collate_char_ {
@@ -3595,7 +3595,7 @@ impl std___cpp2rust_standard_facet_std_collate_char__ {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std___cpp2rust_standard_facet_std_codecvt_char__char__std_mbstate_t__ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std___cpp2rust_standard_facet_std_codecvt_char__char__std_mbstate_t__ {
     pub unsafe fn make(
@@ -3627,7 +3627,7 @@ impl std___cpp2rust_standard_facet_std_codecvt_char__char__std_mbstate_t__ {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std___cpp2rust_standard_facet_std_codecvt_wchar_t__char__std_mbstate_t__ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std___cpp2rust_standard_facet_std_codecvt_wchar_t__char__std_mbstate_t__ {
     pub unsafe fn make(
@@ -3659,7 +3659,7 @@ impl std___cpp2rust_standard_facet_std_codecvt_wchar_t__char__std_mbstate_t__ {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std___cpp2rust_standard_facet_std_ctype_char__ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std___cpp2rust_standard_facet_std_ctype_char__ {
     pub unsafe fn make(loc: LvalueRef<Const<std_locale>>) -> *const std_ctype_char_ {
@@ -3688,7 +3688,7 @@ impl std___cpp2rust_standard_facet_std_ctype_char__ {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std___cpp2rust_standard_facet_std_ctype_wchar_t__ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std___cpp2rust_standard_facet_std_ctype_wchar_t__ {
     pub unsafe fn make(loc: LvalueRef<Const<std_locale>>) -> *const std_ctype_wchar_t_ {
@@ -3717,7 +3717,7 @@ impl std___cpp2rust_standard_facet_std_ctype_wchar_t__ {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std___cpp2rust_standard_facet_std_numpunct_char__ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std___cpp2rust_standard_facet_std_numpunct_char__ {
     pub unsafe fn make(loc: LvalueRef<Const<std_locale>>) -> *const std_numpunct_char_ {
@@ -3746,7 +3746,7 @@ impl std___cpp2rust_standard_facet_std_numpunct_char__ {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std___cpp2rust_standard_facet_std_numpunct_wchar_t__ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std___cpp2rust_standard_facet_std_numpunct_wchar_t__ {
     pub unsafe fn make(loc: LvalueRef<Const<std_locale>>) -> *const std_numpunct_wchar_t_ {
@@ -3776,7 +3776,7 @@ impl std___cpp2rust_standard_facet_std_numpunct_wchar_t__ {
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std___cpp2rust_standard_facet_std_num_put_char__std_ostreambuf_iterator_char__std_char_traits_char____
 {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std___cpp2rust_standard_facet_std_num_put_char__std_ostreambuf_iterator_char__std_char_traits_char____ { pub unsafe fn make ( _a0: LvalueRef<Const<std_locale >>, ) -> *const std_num_put_char__std_ostreambuf_iterator_char__std_char_traits_char___ { let _a0 =  _a0.as_ptr() as *const std_locale  ; return ( { let __p: *mut std_num_put_char__std_ostreambuf_iterator_char__std_char_traits_char___  = Box::leak(Box::new(<std_num_put_char__std_ostreambuf_iterator_char__std_char_traits_char___ >::zero_init())); std_num_put_char__std_ostreambuf_iterator_char__std_char_traits_char___::constructor_1(__p, 0_usize ) ;
 __p } ) .cast_const() ;
@@ -3788,7 +3788,7 @@ __p } ) .cast_const() ;
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std___cpp2rust_standard_facet_std_num_put_wchar_t__std_ostreambuf_iterator_wchar_t__std_char_traits_wchar_t____
 {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std___cpp2rust_standard_facet_std_num_put_wchar_t__std_ostreambuf_iterator_wchar_t__std_char_traits_wchar_t____ { pub unsafe fn make ( _a0: LvalueRef<Const<std_locale >>, ) -> *const std_num_put_wchar_t__std_ostreambuf_iterator_wchar_t__std_char_traits_wchar_t___ { let _a0 =  _a0.as_ptr() as *const std_locale  ; return ( { let __p: *mut std_num_put_wchar_t__std_ostreambuf_iterator_wchar_t__std_char_traits_wchar_t___  = Box::leak(Box::new(<std_num_put_wchar_t__std_ostreambuf_iterator_wchar_t__std_char_traits_wchar_t___ >::zero_init())); std_num_put_wchar_t__std_ostreambuf_iterator_wchar_t__std_char_traits_wchar_t___::constructor_1(__p, 0_usize ) ;
 __p } ) .cast_const() ;
@@ -3800,7 +3800,7 @@ __p } ) .cast_const() ;
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std___cpp2rust_standard_facet_std_num_get_wchar_t__std_istreambuf_iterator_wchar_t__std_char_traits_wchar_t____
 {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std___cpp2rust_standard_facet_std_num_get_wchar_t__std_istreambuf_iterator_wchar_t__std_char_traits_wchar_t____ { pub unsafe fn make ( _a0: LvalueRef<Const<std_locale >>, ) -> *const std_num_get_wchar_t__std_istreambuf_iterator_wchar_t__std_char_traits_wchar_t___ { let _a0 =  _a0.as_ptr() as *const std_locale  ; return ( { let __p: *mut std_num_get_wchar_t__std_istreambuf_iterator_wchar_t__std_char_traits_wchar_t___  = Box::leak(Box::new(<std_num_get_wchar_t__std_istreambuf_iterator_wchar_t__std_char_traits_wchar_t___ >::zero_init())); std_num_get_wchar_t__std_istreambuf_iterator_wchar_t__std_char_traits_wchar_t___::constructor_1(__p, 0_usize ) ;
 __p } ) .cast_const() ;
@@ -3812,7 +3812,7 @@ __p } ) .cast_const() ;
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std___cpp2rust_standard_facet_std_num_get_char__std_istreambuf_iterator_char__std_char_traits_char____
 {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std___cpp2rust_standard_facet_std_num_get_char__std_istreambuf_iterator_char__std_char_traits_char____ { pub unsafe fn make ( _a0: LvalueRef<Const<std_locale >>, ) -> *const std_num_get_char__std_istreambuf_iterator_char__std_char_traits_char___ { let _a0 =  _a0.as_ptr() as *const std_locale  ; return ( { let __p: *mut std_num_get_char__std_istreambuf_iterator_char__std_char_traits_char___  = Box::leak(Box::new(<std_num_get_char__std_istreambuf_iterator_char__std_char_traits_char___ >::zero_init())); std_num_get_char__std_istreambuf_iterator_char__std_char_traits_char___::constructor_1(__p, 0_usize ) ;
 __p } ) .cast_const() ;
@@ -5087,7 +5087,7 @@ pub const std_codecvt_base_result_noconv: std_codecvt_base_result = 3;
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_codecvt_base {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 pub unsafe fn __cpp2rust_max_bytes_80(name: LvalueRef<Const<Vec<libc::c_char>>>) -> i32 {
     let name = name.as_ptr() as *const Vec<libc::c_char>;
@@ -5114,7 +5114,7 @@ pub unsafe fn __cpp2rust_max_bytes_80(name: LvalueRef<Const<Vec<libc::c_char>>>)
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std___cpp2rust_utf {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std___cpp2rust_utf {
     pub unsafe fn read_utf8_1_char(
@@ -5791,8 +5791,8 @@ impl std___cpp2rust_utf {
 #[repr(C)]
 #[derive(TypeTraits, CppRecord)]
 pub struct std___cpp2rust_codecvt_char__char____mbstate_t_ {
+    pub __base_1: EmptyBase<std_codecvt_base>,
     pub __base: std_locale_facet,
-    pub __base_1: std_codecvt_base,
     pub __vptr: VPtr<std___cpp2rust_codecvt_char__char____mbstate_t__VTable>,
 }
 pub struct std___cpp2rust_codecvt_char__char____mbstate_t__VTable {
@@ -6085,7 +6085,6 @@ impl std___cpp2rust_codecvt_char__char____mbstate_t_ {
                 Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).__base));
             }
         });
-        (&raw mut (*this).__base_1).write(<std_codecvt_base>::default());
         (&raw mut (*this).__base.__vptr).write(VPtr::new(
             &std___cpp2rust_codecvt_char__char____mbstate_t_::__VTABLE_0,
         ));
@@ -6284,8 +6283,8 @@ impl Destructible for std___cpp2rust_codecvt_char__char____mbstate_t_ {
 #[repr(C)]
 #[derive(TypeTraits, CppRecord)]
 pub struct std___cpp2rust_codecvt_wchar_t__char____mbstate_t_ {
+    pub __base_1: EmptyBase<std_codecvt_base>,
     pub __base: std_locale_facet,
-    pub __base_1: std_codecvt_base,
     pub __vptr: VPtr<std___cpp2rust_codecvt_wchar_t__char____mbstate_t__VTable>,
 }
 pub struct std___cpp2rust_codecvt_wchar_t__char____mbstate_t__VTable {
@@ -6577,7 +6576,6 @@ impl std___cpp2rust_codecvt_wchar_t__char____mbstate_t_ {
                 Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).__base));
             }
         });
-        (&raw mut (*this).__base_1).write(<std_codecvt_base>::default());
         (&raw mut (*this).__base.__vptr).write(VPtr::new(
             &std___cpp2rust_codecvt_wchar_t__char____mbstate_t_::__VTABLE_0,
         ));
@@ -8460,8 +8458,8 @@ impl std___cpp2rust_bytes_codecvt_wchar_t__1114111__0__0_ {
         }
         return (2)
             * ({
-                let _from: *const u16 = (&mut units[(0) as usize] as *mut u16).cast_const();
-                let _end: *const u16 = ((&mut units[(0) as usize] as *mut u16)
+                let _from: *const u16 = (&raw mut units[(0) as usize] as *mut u16).cast_const();
+                let _end: *const u16 = ((&raw mut units[(0) as usize] as *mut u16)
                     .offset((if (size) >= (4_i64) { 2 } else { 1 }) as isize))
                 .cast_const();
                 std___cpp2rust_utf::read_utf16_3_char16_t(_from, _end, LvalueRef::bind(c))
@@ -8488,7 +8486,7 @@ impl std___cpp2rust_bytes_codecvt_wchar_t__1114111__0__0_ {
         let mut size: i32 = {
             let _to: *mut u16 = &mut units[(0) as usize] as *mut u16;
             let _end: *const u16 =
-                ((&mut units[(0) as usize] as *mut u16).offset((2) as isize)).cast_const();
+                ((&raw mut units[(0) as usize] as *mut u16).offset((2) as isize)).cast_const();
             std___cpp2rust_utf::write_utf16_4_char16_t(c, _to, _end)
         };
         if (((end as usize).wrapping_sub(to as usize).cast_signed()
@@ -10535,11 +10533,11 @@ impl std_ios_base_failure {
 #[derive(Clone, VaArg, CppRecord, Memberwise, MoveAssignable)]
 #[memberwise(copy_assign)]
 pub struct std_ios_base_Init {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std_ios_base_Init {
     pub unsafe fn constructor_1(this: *mut Self) {
-        this.write(<Self as Default>::default());
+        _ = <Self as Default>::default();
     }
 }
 impl Destructible for std_ios_base_Init {
@@ -10549,7 +10547,11 @@ impl Destructible for std_ios_base_Init {
 }
 impl Default for std_ios_base_Init {
     fn default() -> Self {
-        unsafe { std_ios_base_Init { __empty: 0 } }
+        unsafe {
+            std_ios_base_Init {
+                __empty: EmptyObject::new(),
+            }
+        }
     }
 }
 #[repr(C)]
@@ -12909,7 +12911,7 @@ pub static mut blank_169: libcc2rs::LazyStatic<u16> =
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_ctype_base {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std_ctype_base {
     pub unsafe fn __classic_mask(mut c: i32) -> u16 {
@@ -13043,8 +13045,8 @@ pub static mut table_size_170: libcc2rs::LazyStatic<usize> =
 #[repr(C)]
 #[derive(TypeTraits, CppRecord)]
 pub struct std_ctype_char_ {
+    pub __base_1: EmptyBase<std_ctype_base>,
     pub __base: std_locale_facet,
-    pub __base_1: std_ctype_base,
     pub __vptr: VPtr<std_ctype_char__VTable>,
     table_: *const u16,
     owned_: *const u16,
@@ -13303,7 +13305,6 @@ impl std_ctype_char_ {
                 Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).__base));
             }
         });
-        (&raw mut (*this).__base_1).write(<std_ctype_base>::default());
         (&raw mut (*this).__base.__vptr).write(VPtr::new(&std_ctype_char_::__VTABLE_0));
         (&raw mut (*this).__vptr).write(VPtr::new(&std_ctype_char_::__VTABLE_1));
         (&raw mut (*this).table_).write(if !((table).is_null()) {
@@ -13566,8 +13567,8 @@ impl Destructible for std_ctype_char_ {
 #[repr(C)]
 #[derive(TypeTraits, CppRecord)]
 pub struct std_ctype_wchar_t_ {
+    pub __base_1: EmptyBase<std_ctype_base>,
     pub __base: std_locale_facet,
-    pub __base_1: std_ctype_base,
     pub __vptr: VPtr<std_ctype_wchar_t__VTable>,
     name_: Vec<libc::c_char>,
 }
@@ -13903,7 +13904,6 @@ impl std_ctype_wchar_t_ {
                 Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).__base));
             }
         });
-        (&raw mut (*this).__base_1).write(<std_ctype_base>::default());
         (&raw mut (*this).__base.__vptr).write(VPtr::new(&std_ctype_wchar_t_::__VTABLE_0));
         (&raw mut (*this).__vptr).write(VPtr::new(&std_ctype_wchar_t_::__VTABLE_1));
         (&raw mut (*this).name_).write(
@@ -14025,7 +14025,6 @@ impl std_ctype_wchar_t_ {
                 Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).__base));
             }
         });
-        (&raw mut (*this).__base_1).write(<std_ctype_base>::default());
         (&raw mut (*this).__base.__vptr).write(VPtr::new(&std_ctype_wchar_t_::__VTABLE_0));
         (&raw mut (*this).__vptr).write(VPtr::new(&std_ctype_wchar_t_::__VTABLE_1));
         (&raw mut (*this).name_).write((*name).clone());
@@ -25557,7 +25556,7 @@ pub unsafe fn operator_shl_190(
     return LvalueRef::bind(
         (std_basic_ostream_wchar_t__std_char_traits_wchar_t__::__put_text(
             LvalueRef::bind(&raw mut (*out)),
-            (&mut c as *mut i32).cast_const(),
+            (&raw mut c as *mut i32).cast_const(),
             1_isize,
         ))
         .as_ptr() as *mut std_basic_ostream_wchar_t__std_char_traits_wchar_t__,
@@ -25571,7 +25570,7 @@ pub unsafe fn operator_shl_191(
     return LvalueRef::bind(
         (std_basic_ostream_char__std_char_traits_char__::__put_text(
             LvalueRef::bind(&raw mut (*out)),
-            (&mut c as *mut libc::c_char).cast_const(),
+            (&raw mut c as *mut libc::c_char).cast_const(),
             1_isize,
         ))
         .as_ptr() as *mut std_basic_ostream_char__std_char_traits_char__,
@@ -26009,7 +26008,7 @@ impl std___cpp2rust_syncbuf_base_char__std_char_traits_char__ {
     }
 }
 #[repr(C)]
-#[derive(TypeTraits, CppRecord, Destructible, TriviallyDestructible)]
+#[derive(TypeTraits, Copy, Clone, CppRecord, Destructible, TriviallyDestructible)]
 pub struct std_basic_istream_char__sentry {
     ok_: bool,
 }
@@ -27297,7 +27296,7 @@ impl MoveAssignable for std_basic_istream_char__std_char_traits_char__ {
     }
 }
 #[repr(C)]
-#[derive(TypeTraits, CppRecord, Destructible, TriviallyDestructible)]
+#[derive(TypeTraits, Copy, Clone, CppRecord, Destructible, TriviallyDestructible)]
 pub struct std_basic_istream_wchar_t__sentry {
     ok_: bool,
 }
@@ -31525,7 +31524,7 @@ impl Destructible for std_basic_ofstream_wchar_t__std_char_traits_wchar_t__ {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_default_delete_std_codecvt_utf8_wchar_t__1114111__0__ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std_default_delete_std_codecvt_utf8_wchar_t__1114111__0__ {
     pub unsafe fn operator_call(
@@ -31608,7 +31607,7 @@ let mut from : *const libc::c_char = next ;
 let mut status : std_codecvt_base_result =   { let __object = &raw const ( * std_unique_ptr_std_codecvt_utf8_wchar_t__1114111__0___std_default_delete_std_codecvt_utf8_wchar_t__1114111__0___ :: operator_arrow ( LvalueRef::bind(&raw const ( * this ) . codecvt_ ) , ) ) . __base . __base . __base ; let _state: *mut __mbstate_t  = & mut ( * this ) . state_ ; let _to: *mut i32  =   & mut units [ ( 0 ) as usize ] as *mut i32   ; let _to_end: *mut i32  = ( & mut units [ ( 0 ) as usize ] as *mut i32 ) . offset ( ( 64 ) as isize ) ; std___cpp2rust_codecvt_wchar_t__char____mbstate_t_::in_ ( LvalueRef::bind(__object) , LvalueRef ::bind ( _state ) , from , end , LvalueRef ::bind ( & mut next ) , _to , _to_end , LvalueRef ::bind ( & mut units_end ) , ) }   ;
 ;
 ;
-  { let _chars: *const i32  = (   & mut units [ ( 0 ) as usize ] as *mut i32   ) .cast_const() ; let _n: usize  =   ( ( ( units_end as usize ) . wrapping_sub ( ( & mut units [ ( 0 ) as usize ] as *mut i32 ) as usize ) .cast_signed() / ::std::mem::size_of::<i32>() .cast_signed() ) as i64 ) as usize   ; std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::append_56 ( LvalueRef::bind(&raw mut result ) , _chars , _n , ) }   ;
+  { let _chars: *const i32  = (   &raw mut units [ ( 0 ) as usize ] as *mut i32   ) .cast_const() ; let _n: usize  =   ( ( ( units_end as usize ) . wrapping_sub ( ( & mut units [ ( 0 ) as usize ] as *mut i32 ) as usize ) .cast_signed() / ::std::mem::size_of::<i32>() .cast_signed() ) as i64 ) as usize   ; std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::append_56 ( LvalueRef::bind(&raw mut result ) , _chars , _n , ) }   ;
 if (   (   status as i32   ) == (   std_codecvt_base_result_error as i32   )   ) || (   (   ( next ) == ( from )   ) && (   ( units_end ) == (   & mut units [ ( 0 ) as usize ] as *mut i32   )   )   ) { ( * this ) . converted_ =   ( ( ( next as usize ) . wrapping_sub ( begin as usize ) .cast_signed() / ::std::mem::size_of::<libc::c_char>() .cast_signed() ) as i64 ) as usize   ;
 if ( * this ) . has_errors_ { std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::constructor_3(__return, LvalueRef::bind(& ( * this ) . wide_error_ )) ;
 return ;
@@ -31643,7 +31642,7 @@ let mut from : *const i32 = next ;
 let mut status : std_codecvt_base_result =   { let __object = &raw const ( * std_unique_ptr_std_codecvt_utf8_wchar_t__1114111__0___std_default_delete_std_codecvt_utf8_wchar_t__1114111__0___ :: operator_arrow ( LvalueRef::bind(&raw const ( * this ) . codecvt_ ) , ) ) . __base . __base . __base ; let _state: *mut __mbstate_t  = & mut ( * this ) . state_ ; let _to: *mut libc::c_char  =   & mut bytes [ ( 0 ) as usize ] as *mut libc::c_char   ; let _to_end: *mut libc::c_char  = ( & mut bytes [ ( 0 ) as usize ] as *mut libc::c_char ) . offset ( ( 64 ) as isize ) ; std___cpp2rust_codecvt_wchar_t__char____mbstate_t_::out ( LvalueRef::bind(__object) , LvalueRef ::bind ( _state ) , from , end , LvalueRef ::bind ( & mut next ) , _to , _to_end , LvalueRef ::bind ( & mut bytes_end ) , ) }   ;
 ;
 ;
-{(result ).splice((result ).len().saturating_sub(1)..(result ).len(), { let mut v = ::std::slice::from_raw_parts( (   & mut bytes [ ( 0 ) as usize ] as *mut libc::c_char   ) .cast_const()  ,    ( ( ( bytes_end as usize ) . wrapping_sub ( ( & mut bytes [ ( 0 ) as usize ] as *mut libc::c_char ) as usize ) .cast_signed() / ::std::mem::size_of::<libc::c_char>() .cast_signed() ) as i64 ) as usize    ).to_vec(); v.push(0); v });} ;
+{(result ).splice((result ).len().saturating_sub(1)..(result ).len(), { let mut v = ::std::slice::from_raw_parts( (   &raw mut bytes [ ( 0 ) as usize ] as *mut libc::c_char   ) .cast_const()  ,    ( ( ( bytes_end as usize ) . wrapping_sub ( ( & mut bytes [ ( 0 ) as usize ] as *mut libc::c_char ) as usize ) .cast_signed() / ::std::mem::size_of::<libc::c_char>() .cast_signed() ) as i64 ) as usize    ).to_vec(); v.push(0); v });} ;
 if (   (   status as i32   ) == (   std_codecvt_base_result_error as i32   )   ) || (   (   ( next ) == ( from )   ) && (   ( bytes_end ) == (   & mut bytes [ ( 0 ) as usize ] as *mut libc::c_char   )   )   ) { ( * this ) . converted_ =   ( ( ( next as usize ) . wrapping_sub ( begin as usize ) .cast_signed() / ::std::mem::size_of::<i32>() .cast_signed() ) as i64 ) as usize   ;
 if ( * this ) . has_errors_ { __return .write ( (( * this ) . byte_error_ ).clone() ) ;
 return ;
@@ -35419,7 +35418,7 @@ pub unsafe fn __cpp2rust_check_thread_227(mut error: i32) {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_adopt_lock_t {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 #[repr(C)]
 #[derive(TypeTraits, CppRecord)]

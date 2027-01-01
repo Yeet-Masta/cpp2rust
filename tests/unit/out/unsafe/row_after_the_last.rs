@@ -64,7 +64,7 @@ unsafe fn main_0(mut argc: i32, mut _a1: *mut *mut libc::c_char) -> i32 {
             sum_0(_p, _e)
         },
         {
-            let _p: *const i32 = (&mut m[(1) as usize][(0) as usize] as *mut i32).cast_const();
+            let _p: *const i32 = (&raw mut m[(1) as usize][(0) as usize] as *mut i32).cast_const();
             let _e: *const i32 = ((m.as_mut_ptr().offset((k) as isize) as *mut i32)
                 .offset((0) as isize) as *mut i32)
                 .cast_const();
@@ -96,7 +96,8 @@ unsafe fn main_0(mut argc: i32, mut _a1: *mut *mut libc::c_char) -> i32 {
             sum_0(_p, _e)
         },
         {
-            let _p: *const i32 = (&mut (*q).b[(1) as usize][(0) as usize] as *mut i32).cast_const();
+            let _p: *const i32 =
+                (&raw mut (*q).b[(1) as usize][(0) as usize] as *mut i32).cast_const();
             let _e: *const i32 = (((*q).b.as_mut_ptr().offset((k) as isize) as *mut i32)
                 .offset((0) as isize) as *mut i32)
                 .cast_const();

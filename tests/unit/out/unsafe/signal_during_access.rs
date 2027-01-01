@@ -222,7 +222,7 @@ unsafe fn main_0() -> i32 {
     sigemptyset_4(&mut sa.sa_mask as *mut __sigset_t_struct);
     sigaction_5(
         14,
-        (&mut sa as *mut sigaction).cast_const(),
+        (&raw mut sa as *mut sigaction).cast_const(),
         std::ptr::null_mut(),
     );
     let mut sb: sigaction = sigaction {
@@ -237,7 +237,7 @@ unsafe fn main_0() -> i32 {
     sigemptyset_4(&mut sb.sa_mask as *mut __sigset_t_struct);
     sigaction_5(
         10,
-        (&mut sb as *mut sigaction).cast_const(),
+        (&raw mut sb as *mut sigaction).cast_const(),
         std::ptr::null_mut(),
     );
     {

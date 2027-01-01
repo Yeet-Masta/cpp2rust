@@ -97,7 +97,7 @@ pub unsafe fn use_select_5() {
         n,
         ((libc::FD_ISSET(
             (*libcc2rs::LazyStatic::get(&raw mut fds_0))[(0) as usize],
-            (&mut s as *mut ::libc::fd_set).cast_const(),
+            (&raw mut s as *mut ::libc::fd_set).cast_const(),
         ) as i32)
             != (0)) as i32,
     );
@@ -181,7 +181,7 @@ pub unsafe fn client_10(mut arg: *mut ::libc::c_void) -> *mut ::libc::c_void {
     a.sin_addr.s_addr = (u32::to_be((2130706433 as ::libc::in_addr_t) as u32)) as ::libc::in_addr_t;
     libc::connect(
         s,
-        ((&mut a as *mut ::libc::sockaddr_in) as *mut libc::sockaddr).cast_const(),
+        ((&raw mut a as *mut ::libc::sockaddr_in) as *mut libc::sockaddr).cast_const(),
         ::std::mem::size_of::<::libc::sockaddr_in>() as libc::socklen_t,
     );
     libc::usleep(20000_u32);
@@ -212,7 +212,7 @@ pub unsafe fn sockets_11() {
     a.sin_addr.s_addr = (u32::to_be((2130706433 as ::libc::in_addr_t) as u32)) as ::libc::in_addr_t;
     libc::bind(
         s,
-        ((&mut a as *mut ::libc::sockaddr_in) as *mut libc::sockaddr).cast_const(),
+        ((&raw mut a as *mut ::libc::sockaddr_in) as *mut libc::sockaddr).cast_const(),
         ::std::mem::size_of::<::libc::sockaddr_in>() as libc::socklen_t,
     );
     libc::listen(s, 1);

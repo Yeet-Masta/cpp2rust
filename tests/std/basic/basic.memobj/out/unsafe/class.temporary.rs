@@ -1159,7 +1159,7 @@ pub unsafe fn test_52(mut flag: bool) {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct p4_member_function_and_pointer_arguments_Receiver {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl p4_member_function_and_pointer_arguments_Receiver {
     pub unsafe fn id_of(this: LvalueRef<Const<Self>>, tracked: LvalueRef<Const<Tracked>>) -> i32 {

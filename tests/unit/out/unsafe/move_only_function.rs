@@ -124,7 +124,7 @@ pub unsafe fn __invoke_10(
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_default_delete_int_ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std_default_delete_int_ {
     pub unsafe fn operator_call(this: LvalueRef<Const<Self>>, mut p: *mut i32) {
@@ -145,7 +145,7 @@ impl std_default_delete_int_ {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_default_delete_std___cpp2rust_move_only_callable_int__ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std_default_delete_std___cpp2rust_move_only_callable_int__ {
     pub unsafe fn operator_call(
@@ -175,7 +175,7 @@ impl std_default_delete_std___cpp2rust_move_only_callable_int__ {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_default_delete_std___cpp2rust_move_only_callable_int__int__ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std_default_delete_std___cpp2rust_move_only_callable_int__int__ {
     pub unsafe fn operator_call(
@@ -205,7 +205,7 @@ impl std_default_delete_std___cpp2rust_move_only_callable_int__int__ {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_default_delete_std___cpp2rust_move_only_callable_int__const_Obj_ref__int__ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std_default_delete_std___cpp2rust_move_only_callable_int__const_Obj_ref__int__ {
     pub unsafe fn operator_call(
@@ -236,7 +236,7 @@ impl std_default_delete_std___cpp2rust_move_only_callable_int__const_Obj_ref__in
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_default_delete_std___cpp2rust_move_only_callable_void__std_basic_string_char__std_char_traits_char___std_allocator_char____
 {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std_default_delete_std___cpp2rust_move_only_callable_void__std_basic_string_char__std_char_traits_char___std_allocator_char____ { pub unsafe fn operator_call ( this: LvalueRef<Const<Self>> , mut p : *mut std___cpp2rust_move_only_callable_void__std_basic_string_char__std_char_traits_char___std_allocator_char___ , ) { let this =  this.as_ptr() as *const std_default_delete_std___cpp2rust_move_only_callable_void__std_basic_string_char__std_char_traits_char___std_allocator_char____  ; const _: () = assert!(true, "!is_void<T>::value"); ;
 ;
@@ -1965,7 +1965,7 @@ pub const Plain_P: Plain = -2;
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct Quals {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl Quals {
     pub unsafe fn operator_call_1(this: LvalueRef<Self>) -> i32 {
@@ -1984,15 +1984,14 @@ impl Quals {
 #[repr(C)]
 #[derive(TypeTraits, CppRecord)]
 pub struct Loud {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl Loud {
     pub unsafe fn constructor_1(this: *mut Self) {
-        this.write(<Self as Default>::default());
+        _ = <Self as Default>::default();
     }
     pub unsafe fn constructor_2(this: *mut Self, _a0: RvalueRef<Loud>) {
         let _a0 = _a0.as_ptr() as *mut Loud;
-        (&raw mut (*this).__empty).write(0);
     }
     pub unsafe fn operator_call(this: LvalueRef<Const<Self>>, mut x: i32) -> i32 {
         let this = this.as_ptr() as *const Loud;
@@ -2011,7 +2010,11 @@ impl Destructible for Loud {
 }
 impl Default for Loud {
     fn default() -> Self {
-        unsafe { Loud { __empty: 0 } }
+        unsafe {
+            Loud {
+                __empty: EmptyObject::new(),
+            }
+        }
     }
 }
 pub unsafe fn twice_78(mut x: i32) -> i32 {

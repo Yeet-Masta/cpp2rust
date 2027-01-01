@@ -16,7 +16,11 @@ pub unsafe fn size_of_2(mut i: i32) -> usize {
 }
 pub unsafe fn pick_3(mut i: i32) -> LvalueRef<i32> {
     (*libcc2rs::LazyStatic::get(&raw mut calls_0)).prefix_inc();
-    return LvalueRef::bind(&mut (*libcc2rs::LazyStatic::get(&raw mut xs_1))[(i) as usize]);
+    return LvalueRef::bind(
+        (*libcc2rs::LazyStatic::get(&raw mut xs_1))
+            .as_mut_ptr()
+            .offset((i) as isize) as *mut i32,
+    );
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -107,7 +111,7 @@ pub unsafe fn max_references_8() {
     assert!(
         ((*p) == (-4_i32))
             && (((larger_7(LvalueRef::bind(&a), LvalueRef::bind(&b),)).as_ptr() as *const i32)
-                == ((&mut b as *mut i32).cast_const()))
+                == ((&raw mut b as *mut i32).cast_const()))
     );
     let mut i: i32 = 0;
     {

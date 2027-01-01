@@ -13,7 +13,7 @@ use std::rc::Rc;
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_default_delete_MinHeapNode_ptrarrarr_ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std_default_delete_MinHeapNode_ptrarrarr_ {
     pub unsafe fn operator_call_3_class_MinHeapNode_ptr(
@@ -43,7 +43,7 @@ impl std_default_delete_MinHeapNode_ptrarrarr_ {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_default_delete_MinHeapNodearrarr_ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std_default_delete_MinHeapNodearrarr_ {
     pub unsafe fn operator_call_3_class_MinHeapNode(
@@ -73,7 +73,7 @@ impl std_default_delete_MinHeapNodearrarr_ {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_default_delete_chararrarr_ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std_default_delete_chararrarr_ {
     pub unsafe fn operator_call_3_char(this: LvalueRef<Const<Self>>, mut p: *mut libc::c_char) {
@@ -100,7 +100,7 @@ impl std_default_delete_chararrarr_ {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_default_delete_intarrarr_ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std_default_delete_intarrarr_ {
     pub unsafe fn operator_call_3_int(this: LvalueRef<Const<Self>>, mut p: *mut i32) {
@@ -124,7 +124,7 @@ impl std_default_delete_intarrarr_ {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_default_delete_MinHeap_ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std_default_delete_MinHeap_ {
     pub unsafe fn operator_call(this: LvalueRef<Const<Self>>, mut p: *mut MinHeap) {

@@ -1137,7 +1137,7 @@ pub unsafe fn basic_string_find_last_of_21(
     let self_ = self_.as_ptr() as *const Vec<libc::c_char>;
     return basic_string_find_last_of_37(
         LvalueRef::bind(self_),
-        (&mut c as *mut libc::c_char).cast_const(),
+        (&raw mut c as *mut libc::c_char).cast_const(),
         pos,
         1_usize,
     );

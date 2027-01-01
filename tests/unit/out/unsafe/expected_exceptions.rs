@@ -1375,7 +1375,7 @@ impl MoveAssignable for std_expected_Obj_1__true___Obj_2__false__ {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_unexpect_t {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 pub static mut unexpect_20: libcc2rs::LazyStatic<std_unexpect_t> =
     libcc2rs::LazyStatic::new(|| unsafe { <std_unexpect_t>::default() });
@@ -1385,7 +1385,7 @@ pub static mut unexpect_20: libcc2rs::LazyStatic<std_unexpect_t> =
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
 pub struct std_cpp2rust_expected_unusable {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std_cpp2rust_expected_unusable {}
 pub unsafe fn cpp2rust_reinit_expected_21(
@@ -1778,7 +1778,7 @@ pub unsafe fn cpp2rust_reinit_expected_50(
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_cpp2rust_invoke_value_t {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -1786,7 +1786,7 @@ pub struct std_cpp2rust_invoke_value_t {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_cpp2rust_invoke_error_t {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std_expected_Obj_1__true___Obj_2__true__ {}
 impl std_expected_Obj_1__true___Obj_2__true__ {}

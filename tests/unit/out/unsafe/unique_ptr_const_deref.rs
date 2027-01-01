@@ -13,7 +13,7 @@ use std::rc::Rc;
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_default_delete_int_ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std_default_delete_int_ {
     pub unsafe fn operator_call(this: LvalueRef<Const<Self>>, mut p: *mut i32) {
@@ -239,8 +239,8 @@ unsafe fn main_0() -> i32 {
             assign!(h.val = RvalueRef(__tmp_0))
         }
     };
-    write_val_2((&mut h as *mut Holder).cast_const(), 42);
-    assert!((read_val_1((&mut h as *mut Holder).cast_const(),)) == (42));
+    write_val_2((&raw mut h as *mut Holder).cast_const(), 42);
+    assert!((read_val_1((&raw mut h as *mut Holder).cast_const(),)) == (42));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

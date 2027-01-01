@@ -13,7 +13,7 @@ use std::rc::Rc;
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_default_delete_M_ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std_default_delete_M_ {
     pub unsafe fn operator_call(this: LvalueRef<Const<Self>>, mut p: *mut M) {
@@ -508,11 +508,11 @@ impl MoveAssignable for std_variant_N__std_unique_ptr_M__std_default_delete_M___
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
 pub struct std___cpp2rust_unusable {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std___cpp2rust_unusable {}
 #[repr(C)]
-#[derive(TypeTraits, CppRecord, Destructible, TriviallyDestructible)]
+#[derive(TypeTraits, Copy, Clone, CppRecord, Destructible, TriviallyDestructible)]
 pub struct std___cpp2rust_alternatives_0__N__std_unique_ptr_M__std_default_delete_M___ {
     pub __base: std___cpp2rust_alternatives_1__std_unique_ptr_M__std_default_delete_M___,
     pub value: *mut N,
@@ -530,9 +530,9 @@ impl Default for std___cpp2rust_alternatives_0__N__std_unique_ptr_M__std_default
     }
 }
 #[repr(C)]
-#[derive(TypeTraits, CppRecord, Destructible, TriviallyDestructible)]
+#[derive(TypeTraits, Copy, Clone, CppRecord, Destructible, TriviallyDestructible)]
 pub struct std___cpp2rust_alternatives_1__std_unique_ptr_M__std_default_delete_M___ {
-    pub __base: std___cpp2rust_alternatives_2_,
+    pub __base: EmptyBase<std___cpp2rust_alternatives_2_>,
     pub value: *mut std_unique_ptr_M__std_default_delete_M__,
 }
 impl std___cpp2rust_alternatives_1__std_unique_ptr_M__std_default_delete_M___ {
@@ -544,25 +544,29 @@ impl Default for std___cpp2rust_alternatives_1__std_unique_ptr_M__std_default_de
     fn default() -> Self {
         unsafe {
             std___cpp2rust_alternatives_1__std_unique_ptr_M__std_default_delete_M___ {
-                __base: <std___cpp2rust_alternatives_2_>::default(),
+                __base: EmptyBase::new(<std___cpp2rust_alternatives_2_>::default()),
                 value: std::ptr::null_mut(),
             }
         }
     }
 }
 #[repr(C)]
-#[derive(TypeTraits, CppRecord, Destructible, TriviallyDestructible)]
+#[derive(TypeTraits, Copy, Clone, CppRecord, Destructible, TriviallyDestructible)]
 pub struct std___cpp2rust_alternatives_2_ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std___cpp2rust_alternatives_2_ {
     pub unsafe fn constructor_1(this: *mut Self) {
-        this.write(<Self as Default>::default());
+        _ = <Self as Default>::default();
     }
 }
 impl Default for std___cpp2rust_alternatives_2_ {
     fn default() -> Self {
-        unsafe { std___cpp2rust_alternatives_2_ { __empty: 0 } }
+        unsafe {
+            std___cpp2rust_alternatives_2_ {
+                __empty: EmptyObject::new(),
+            }
+        }
     }
 }
 pub unsafe fn __cpp2rust_alternative_2(

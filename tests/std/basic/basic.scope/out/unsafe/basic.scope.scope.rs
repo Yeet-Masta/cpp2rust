@@ -48,7 +48,7 @@ pub const p2_11_unscoped_enumerator_in_both_scopes_HasUnscopedEnum_Size_large:
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct p2_11_unscoped_enumerator_in_both_scopes_HasUnscopedEnum {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl p2_11_unscoped_enumerator_in_both_scopes_HasUnscopedEnum {
     pub unsafe fn scale(this: LvalueRef<Const<Self>>, mut count: i32) -> i32 {
@@ -83,7 +83,7 @@ pub static mut count_6: libcc2rs::LazyStatic<i32> = libcc2rs::LazyStatic::new(||
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct p2_12_class_name_in_own_scope_HasStaticCounter {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl p2_12_class_name_in_own_scope_HasStaticCounter {
     pub unsafe fn bump() {
@@ -291,7 +291,7 @@ pub static mut rvalue_calls_17: libcc2rs::LazyStatic<i32> =
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct p3_2_ref_qualified_members_are_distinct_HasRefQualifiedOverloads {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl p3_2_ref_qualified_members_are_distinct_HasRefQualifiedOverloads {
     pub unsafe fn get_1(this: LvalueRef<Self>) -> i32 {
@@ -399,7 +399,7 @@ pub static mut rvalue_calls_21: libcc2rs::LazyStatic<i32> =
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct p3_4_ref_qualified_member_templates_are_distinct_HasRefQualifiedTemplateOverloads {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl p3_4_ref_qualified_member_templates_are_distinct_HasRefQualifiedTemplateOverloads {
     pub unsafe fn get_1_int(this: LvalueRef<Self>, mut value: i32) -> i32 {
@@ -436,7 +436,7 @@ pub static mut friend_calls_23: libcc2rs::LazyStatic<i32> =
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct p4_friend_definition_defines_earlier_friend_declaration_DeclaresFriend {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 pub unsafe fn shared_friend_24() -> i32 {
     (*libcc2rs::LazyStatic::get(&raw mut friend_calls_23)).prefix_inc();
@@ -448,7 +448,7 @@ pub unsafe fn shared_friend_24() -> i32 {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct p4_friend_definition_defines_earlier_friend_declaration_DefinesFriend {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 pub unsafe fn test_25() {
     assert!((shared_friend_24()) == (7));

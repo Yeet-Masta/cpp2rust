@@ -35,7 +35,7 @@ impl IteratorTraits for std_reverse_iterator_std___cpp2rust_tree_iterator_std_pa
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_less_std_basic_string_char__ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std_less_std_basic_string_char__ {
     pub unsafe fn operator_call(
@@ -55,7 +55,7 @@ impl std_less_std_basic_string_char__ {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_allocator_arg_t {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -63,7 +63,7 @@ pub struct std_allocator_arg_t {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std___cpp2rust_mapped {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 pub unsafe fn __cpp2rust_new_node_0(
     allocator: LvalueRef<Const<CxxAllocator<(Vec<libc::c_char>, Option_)>>>,
@@ -182,7 +182,7 @@ pub unsafe fn __cpp2rust_copy_allocator_8(
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std___cpp2rust_key_of_map_std_basic_string_char___Option_ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std___cpp2rust_key_of_map_std_basic_string_char___Option_ {
     pub unsafe fn key(
@@ -713,7 +713,7 @@ if !__p.is_null() { ::std::mem::drop(Box::from_raw(__p)) } } ;
 Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).allocator_));
 } }
 impl CopyAssignable for std___cpp2rust_tree_std_basic_string_char___std_pair_const_std_basic_string_char___Option___std___cpp2rust_key_of_map_std_basic_string_char___Option___std_less_std_basic_string_char____std_allocator_std_pair_const_std_basic_string_char___Option____true_ { unsafe fn copy_assign ( this: LvalueRef<Self> , other: LvalueRef<Const<std___cpp2rust_tree_std_basic_string_char___std_pair_const_std_basic_string_char___Option___std___cpp2rust_key_of_map_std_basic_string_char___Option___std_less_std_basic_string_char____std_allocator_std_pair_const_std_basic_string_char___Option____true_ >>, ) -> LvalueRef<std___cpp2rust_tree_std_basic_string_char___std_pair_const_std_basic_string_char___Option___std___cpp2rust_key_of_map_std_basic_string_char___Option___std_less_std_basic_string_char____std_allocator_std_pair_const_std_basic_string_char___Option____true_ > { let this =  this.as_ptr() as *mut std___cpp2rust_tree_std_basic_string_char___std_pair_const_std_basic_string_char___Option___std___cpp2rust_key_of_map_std_basic_string_char___Option___std_less_std_basic_string_char____std_allocator_std_pair_const_std_basic_string_char___Option____true_  ; let other =  other.as_ptr() as *const std___cpp2rust_tree_std_basic_string_char___std_pair_const_std_basic_string_char___Option___std___cpp2rust_key_of_map_std_basic_string_char___Option___std_less_std_basic_string_char____std_allocator_std_pair_const_std_basic_string_char___Option____true_  ; if   ( ( this ) .cast_const() ) != (   other   )   { std___cpp2rust_tree_std_basic_string_char___std_pair_const_std_basic_string_char___Option___std___cpp2rust_key_of_map_std_basic_string_char___Option___std_less_std_basic_string_char____std_allocator_std_pair_const_std_basic_string_char___Option____true_::clear ( LvalueRef::bind(this ) , ) ;
-( * this ) . compare_ = ( * other ) . compare_ ;
+_ = ( &raw const ( * this ) . compare_ , ( * other ) . compare_ ) ;
   { let _allocator: *mut CxxAllocator<(Vec<libc::c_char>, Option_)>  = & mut ( * this ) . allocator_ ; let _other: *const CxxAllocator<(Vec<libc::c_char>, Option_)>  = & ( * other ) . allocator_ ; __cpp2rust_copy_allocator_8 ( LvalueRef ::bind ( _allocator ) , LvalueRef ::bind ( _other ) , ) }   ;
 std___cpp2rust_tree_std_basic_string_char___std_pair_const_std_basic_string_char___Option___std___cpp2rust_key_of_map_std_basic_string_char___Option___std_less_std_basic_string_char____std_allocator_std_pair_const_std_basic_string_char___Option____true_::__copy_from ( LvalueRef::bind(this ) , LvalueRef ::bind ( other ) , ) ;
 } return LvalueRef ::bind ( & mut ( * this ) ) ;
@@ -723,7 +723,7 @@ if   { let _a: *const CxxAllocator<(Vec<libc::c_char>, Option_)>  = & ( * this )
 swap((& mut ( * this ) . header_ ).bind_lvalue(), (& mut ( * other ) . header_ ).bind_lvalue()) ;
 swap(((& mut ( * this ) . size_  as *mut usize).cast::<u64>()).bind_lvalue(), ((& mut ( * other ) . size_  as *mut usize).cast::<u64>()).bind_lvalue()) ;
 } else { std___cpp2rust_tree_std_basic_string_char___std_pair_const_std_basic_string_char___Option___std___cpp2rust_key_of_map_std_basic_string_char___Option___std_less_std_basic_string_char____std_allocator_std_pair_const_std_basic_string_char___Option____true_::__take ( LvalueRef::bind(this ) , LvalueRef ::bind ( other ) , ) ;
-} ( * this ) . compare_ = ( * other ) . compare_ ;
+} _ = ( &raw const ( * this ) . compare_ , ( * other ) . compare_ ) ;
 } return LvalueRef ::bind ( & mut ( * this ) ) ;
 } }
 #[repr(C)]
@@ -764,7 +764,7 @@ return ;
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_default_delete_Value_ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std_default_delete_Value_ {
     pub unsafe fn operator_call(this: LvalueRef<Const<Self>>, mut p: *mut Value_) {
@@ -790,7 +790,7 @@ impl std_default_delete_Value_ {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_default_delete_Rc_ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std_default_delete_Rc_ {
     pub unsafe fn operator_call(this: LvalueRef<Const<Self>>, mut p: *mut Rc_) {
@@ -1257,21 +1257,24 @@ pub struct Write_ {
 #[derive(CppRecord, Destructible, TriviallyDestructible, Memberwise, MoveAssignable)]
 #[memberwise(copy_assign)]
 pub struct Clone_ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl Clone_ {
     pub unsafe fn constructor_1(this: *mut Self) {
-        this.write(<Self as Default>::default());
+        _ = <Self as Default>::default();
     }
     pub unsafe fn constructor_2(this: *mut Self, _a0: LvalueRef<Const<Clone_>>) {
         let _a0 = _a0.as_ptr() as *const Clone_;
-        (&raw mut (*this).__empty).write(0);
         libc::printf(c"cc ".as_ptr() as *const libc::c_char);
     }
 }
 impl Default for Clone_ {
     fn default() -> Self {
-        unsafe { Clone_ { __empty: 0 } }
+        unsafe {
+            Clone_ {
+                __empty: EmptyObject::new(),
+            }
+        }
     }
 }
 #[repr(C)]
@@ -1281,7 +1284,7 @@ impl Default for Clone_ {
 #[derive(Clone, VaArg, CppRecord, TriviallyDefaultConstructible, Memberwise, MoveAssignable)]
 #[memberwise(copy_assign)]
 pub struct Drop_ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl Destructible for Drop_ {
     unsafe fn destroy(this: LvalueRef<Self>) {

@@ -50,6 +50,7 @@ std::string TranspileSrc(std::string_view cc_code, Model model,
     tool_args.insert(tool_args.begin(), kStreamsFlag);
     run();
   }
+  Converter::EmitUndefined(rs_code);
   Converter::EmitOpaqueRecords(model, rs_code);
   Converter::EmitUndefinedRecordTraits(model, rs_code);
   Converter::EmitDeferredImpls(rs_code);
@@ -119,6 +120,7 @@ std::string TranspileDir(std::string_view build_dir, Model model,
     FrontendActionFactory factory(rs_code, model, rules_dir);
     Tool.run(&factory);
   }
+  Converter::EmitUndefined(rs_code);
   Converter::EmitOpaqueRecords(model, rs_code);
   Converter::EmitUndefinedRecordTraits(model, rs_code);
   Converter::EmitDeferredImpls(rs_code);

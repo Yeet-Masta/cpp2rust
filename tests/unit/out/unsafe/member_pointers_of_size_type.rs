@@ -13,7 +13,7 @@ use std::rc::Rc;
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct S {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl S {
     pub unsafe fn n(this: LvalueRef<Const<Self>>) -> usize {

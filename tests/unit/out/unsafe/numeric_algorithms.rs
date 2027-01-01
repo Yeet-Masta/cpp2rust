@@ -13,7 +13,7 @@ use std::rc::Rc;
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_plus_void_ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std_plus_void_ {
     pub unsafe fn operator_call_1_class_std_basic_string_char__ref_class_std_basic_string_char__ref(
@@ -157,7 +157,7 @@ impl std_plus_void_ {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_equal_to_void_ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std_equal_to_void_ {
     pub unsafe fn operator_call_1_class_std_basic_string_char__ref_class_std_basic_string_char__ref(

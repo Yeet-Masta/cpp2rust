@@ -71,7 +71,7 @@ impl IteratorTraits for std_reverse_iterator_std___cpp2rust_tree_iterator_std_pa
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_less_int_ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std_less_int_ {
     pub unsafe fn operator_call(
@@ -91,7 +91,7 @@ impl std_less_int_ {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_piecewise_construct_t {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -99,7 +99,7 @@ pub struct std_piecewise_construct_t {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_allocator_arg_t {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 pub static mut allocator_arg_0: libcc2rs::LazyStatic<std_allocator_arg_t> =
     libcc2rs::LazyStatic::new(|| unsafe { <std_allocator_arg_t>::default() });
@@ -110,7 +110,7 @@ pub static mut allocator_arg_0: libcc2rs::LazyStatic<std_allocator_arg_t> =
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std___cpp2rust_passes_allocator_std_scoped_allocator_adaptor_Arena_std_vector_int__Arena_int_____Arena_int___
 {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std___cpp2rust_passes_allocator_std_scoped_allocator_adaptor_Arena_std_vector_int__Arena_int_____Arena_int___ { pub unsafe fn get ( allocator: LvalueRef<Const<std_scoped_allocator_adaptor_Arena_std_vector_int__Arena_int_____Arena_int__ >>, ) -> LvalueRef<Const<std_scoped_allocator_adaptor_Arena_int__ >> { let allocator =  allocator.as_ptr() as *const std_scoped_allocator_adaptor_Arena_std_vector_int__Arena_int_____Arena_int__  ; return LvalueRef ::bind (  (std_scoped_allocator_adaptor_Arena_std_vector_int__Arena_int_____Arena_int__::inner_allocator_7 ( LvalueRef::bind(&raw const ( * allocator ) ) , ) ).as_ptr() as *const std_scoped_allocator_adaptor_Arena_int__   ) ;
 } }
@@ -121,7 +121,7 @@ impl std___cpp2rust_passes_allocator_std_scoped_allocator_adaptor_Arena_std_vect
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std___cpp2rust_passes_allocator_std_scoped_allocator_adaptor_Arena_std_pair_const_int__std_vector_int__Arena_int______
 {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std___cpp2rust_passes_allocator_std_scoped_allocator_adaptor_Arena_std_pair_const_int__std_vector_int__Arena_int______ { pub unsafe fn get ( allocator: LvalueRef<Const<std_scoped_allocator_adaptor_Arena_std_pair_const_int__std_vector_int__Arena_int_____ >>, ) -> LvalueRef<Const<std_scoped_allocator_adaptor_Arena_std_pair_const_int__std_vector_int__Arena_int_____ >> { let allocator =  allocator.as_ptr() as *const std_scoped_allocator_adaptor_Arena_std_pair_const_int__std_vector_int__Arena_int_____  ; return LvalueRef ::bind (  (std_scoped_allocator_adaptor_Arena_std_pair_const_int__std_vector_int__Arena_int_____::inner_allocator_7 ( LvalueRef::bind(&raw const ( * allocator ) ) , ) ).as_ptr() as *const std_scoped_allocator_adaptor_Arena_std_pair_const_int__std_vector_int__Arena_int_____   ) ;
 } }
@@ -131,7 +131,7 @@ impl std___cpp2rust_passes_allocator_std_scoped_allocator_adaptor_Arena_std_pair
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std___cpp2rust_mapped {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -139,7 +139,7 @@ pub struct std___cpp2rust_mapped {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std___cpp2rust_using_allocator_std_vector_int__Arena_int___ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std___cpp2rust_using_allocator_std_vector_int__Arena_int___ {
     pub unsafe fn make_1_class_std_scoped_allocator_adaptor_struct_Arena_class_std_vector_int__struct_Arena_int________int_int(
@@ -342,7 +342,7 @@ impl std___cpp2rust_using_allocator_std_vector_int__Arena_int___ {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std___cpp2rust_using_allocator_std_pair_const_int__std_vector_int__Arena_int____ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std___cpp2rust_using_allocator_std_pair_const_int__std_vector_int__Arena_int____ {
     pub unsafe fn make_2_class_std_scoped_allocator_adaptor_struct_Arena_struct_std_pair_const_int__class_std_vector_int__struct_Arena_int__________const_int_ref_const_class_std_vector_int__struct_Arena_int____ref(
@@ -440,7 +440,7 @@ impl std___cpp2rust_using_allocator_std_pair_const_int__std_vector_int__Arena_in
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std___cpp2rust_using_allocator_int_ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std___cpp2rust_using_allocator_int_ {
     pub unsafe fn make_1_class_std_scoped_allocator_adaptor_struct_Arena_struct_std_pair_const_int__class_std_vector_int__struct_Arena_int__________int(
@@ -784,7 +784,7 @@ pub unsafe fn __cpp2rust_copy_allocator_20(
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std___cpp2rust_key_of_map_int__std_vector_int__Arena_int___ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std___cpp2rust_key_of_map_int__std_vector_int__Arena_int___ {
     pub unsafe fn key(
@@ -1522,7 +1522,7 @@ impl Destructible for std___cpp2rust_tree_int__std_pair_const_int__std_vector_in
 if !__p.is_null() { ::std::mem::drop(Box::from_raw(__p)) } } ;
 } }
 impl CopyAssignable for std___cpp2rust_tree_int__std_pair_const_int__std_vector_int__Arena_int_____std___cpp2rust_key_of_map_int__std_vector_int__Arena_int_____std_less_int___std_scoped_allocator_adaptor_Arena_std_pair_const_int__std_vector_int__Arena_int_______true_ { unsafe fn copy_assign ( this: LvalueRef<Self> , other: LvalueRef<Const<std___cpp2rust_tree_int__std_pair_const_int__std_vector_int__Arena_int_____std___cpp2rust_key_of_map_int__std_vector_int__Arena_int_____std_less_int___std_scoped_allocator_adaptor_Arena_std_pair_const_int__std_vector_int__Arena_int_______true_ >>, ) -> LvalueRef<std___cpp2rust_tree_int__std_pair_const_int__std_vector_int__Arena_int_____std___cpp2rust_key_of_map_int__std_vector_int__Arena_int_____std_less_int___std_scoped_allocator_adaptor_Arena_std_pair_const_int__std_vector_int__Arena_int_______true_ > { let this =  this.as_ptr() as *mut std___cpp2rust_tree_int__std_pair_const_int__std_vector_int__Arena_int_____std___cpp2rust_key_of_map_int__std_vector_int__Arena_int_____std_less_int___std_scoped_allocator_adaptor_Arena_std_pair_const_int__std_vector_int__Arena_int_______true_  ; let other =  other.as_ptr() as *const std___cpp2rust_tree_int__std_pair_const_int__std_vector_int__Arena_int_____std___cpp2rust_key_of_map_int__std_vector_int__Arena_int_____std_less_int___std_scoped_allocator_adaptor_Arena_std_pair_const_int__std_vector_int__Arena_int_______true_  ; if   ( ( this ) .cast_const() ) != (   other   )   { std___cpp2rust_tree_int__std_pair_const_int__std_vector_int__Arena_int_____std___cpp2rust_key_of_map_int__std_vector_int__Arena_int_____std_less_int___std_scoped_allocator_adaptor_Arena_std_pair_const_int__std_vector_int__Arena_int_______true_::clear ( LvalueRef::bind(this ) , ) ;
-( * this ) . compare_ = ( * other ) . compare_ ;
+_ = ( &raw const ( * this ) . compare_ , ( * other ) . compare_ ) ;
   { let _allocator: *mut std_scoped_allocator_adaptor_Arena_std_pair_const_int__std_vector_int__Arena_int_____  = & mut ( * this ) . allocator_ ; let _other: *const std_scoped_allocator_adaptor_Arena_std_pair_const_int__std_vector_int__Arena_int_____  = & ( * other ) . allocator_ ; __cpp2rust_copy_allocator_20 ( LvalueRef ::bind ( _allocator ) , LvalueRef ::bind ( _other ) , ) }   ;
 std___cpp2rust_tree_int__std_pair_const_int__std_vector_int__Arena_int_____std___cpp2rust_key_of_map_int__std_vector_int__Arena_int_____std_less_int___std_scoped_allocator_adaptor_Arena_std_pair_const_int__std_vector_int__Arena_int_______true_::__copy_from ( LvalueRef::bind(this ) , LvalueRef ::bind ( other ) , ) ;
 } return LvalueRef ::bind ( & mut ( * this ) ) ;
@@ -1532,7 +1532,7 @@ if   { let _a: *const std_scoped_allocator_adaptor_Arena_std_pair_const_int__std
 swap((& mut ( * this ) . header_ ).bind_lvalue(), (& mut ( * other ) . header_ ).bind_lvalue()) ;
 swap(((& mut ( * this ) . size_  as *mut usize).cast::<u64>()).bind_lvalue(), ((& mut ( * other ) . size_  as *mut usize).cast::<u64>()).bind_lvalue()) ;
 } else { std___cpp2rust_tree_int__std_pair_const_int__std_vector_int__Arena_int_____std___cpp2rust_key_of_map_int__std_vector_int__Arena_int_____std_less_int___std_scoped_allocator_adaptor_Arena_std_pair_const_int__std_vector_int__Arena_int_______true_::__take ( LvalueRef::bind(this ) , LvalueRef ::bind ( other ) , ) ;
-} ( * this ) . compare_ = ( * other ) . compare_ ;
+} _ = ( &raw const ( * this ) . compare_ , ( * other ) . compare_ ) ;
 } return LvalueRef ::bind ( & mut ( * this ) ) ;
 } }
 #[repr(C)]
@@ -1610,7 +1610,7 @@ impl std_scoped_allocator_adaptor_Arena_std_vector_int__Arena_int____ {
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_scoped_allocator_adaptor_Arena_std_vector_int__Arena_int_____rebind_std_vector_int__Arena_int___
 {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -1784,7 +1784,7 @@ impl std_scoped_allocator_adaptor_Arena_std_vector_int__Arena_int_____Arena_int_
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_scoped_allocator_adaptor_Arena_std_vector_int__Arena_int_____Arena_int___rebind_std___cpp2rust_list_node_std_vector_int__Arena_int____
 {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -1793,7 +1793,7 @@ pub struct std_scoped_allocator_adaptor_Arena_std_vector_int__Arena_int_____Aren
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_scoped_allocator_adaptor_Arena_std_vector_int__Arena_int_____Arena_int___rebind_std_vector_int__Arena_int___
 {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -1938,7 +1938,7 @@ impl std_scoped_allocator_adaptor_Arena_std_pair_const_int__std_vector_int__Aren
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_scoped_allocator_adaptor_Arena_std_pair_const_int__std_vector_int__Arena_int______rebind_std___cpp2rust_tree_node_std_pair_const_int__std_vector_int__Arena_int_____
 {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -1947,7 +1947,7 @@ pub struct std_scoped_allocator_adaptor_Arena_std_pair_const_int__std_vector_int
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_scoped_allocator_adaptor_Arena_std_pair_const_int__std_vector_int__Arena_int______rebind_std_pair_const_int__std_vector_int__Arena_int____
 {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -2048,7 +2048,7 @@ impl std_scoped_allocator_adaptor_std_allocator_int__ {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_scoped_allocator_adaptor_std_allocator_int___rebind_int_ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -2231,7 +2231,7 @@ impl std_scoped_allocator_adaptor_Arena_std___cpp2rust_tree_node_std_pair_const_
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std___cpp2rust_scoped_inner_Arena_std_vector_int__Arena_int____ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std___cpp2rust_scoped_inner_Arena_std_vector_int__Arena_int____ {
     pub unsafe fn get_3(
@@ -2316,7 +2316,7 @@ impl std___cpp2rust_scoped_inner_Arena_std_vector_int__Arena_int_____Arena_int__
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std___cpp2rust_scoped_inner_Arena_int__ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -2324,7 +2324,7 @@ pub struct std___cpp2rust_scoped_inner_Arena_int__ {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std___cpp2rust_scoped_inner_Arena_std_pair_const_int__std_vector_int__Arena_int_____ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std___cpp2rust_scoped_inner_Arena_std_pair_const_int__std_vector_int__Arena_int_____ {
     pub unsafe fn get_4(
@@ -2346,7 +2346,7 @@ impl std___cpp2rust_scoped_inner_Arena_std_pair_const_int__std_vector_int__Arena
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std___cpp2rust_scoped_inner_std_allocator_int__ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std___cpp2rust_scoped_inner_std_allocator_int__ {
     pub unsafe fn get_3(
@@ -2372,7 +2372,7 @@ pub struct std___cpp2rust_scoped_inner_Arena_std___cpp2rust_list_node_std_vector
 impl std___cpp2rust_scoped_inner_Arena_std___cpp2rust_list_node_std_vector_int__Arena_int______Arena_int__ { pub unsafe fn constructor_5(this: *mut Self, _a0: LvalueRef<Const<std___cpp2rust_scoped_inner_Arena_std___cpp2rust_list_node_std_vector_int__Arena_int______Arena_int__ >>, ) { let _a0 =  _a0.as_ptr() as *const std___cpp2rust_scoped_inner_Arena_std___cpp2rust_list_node_std_vector_int__Arena_int______Arena_int__  ; std_scoped_allocator_adaptor_Arena_int__::constructor_3(&raw mut (*this).inner_, LvalueRef::bind(& ( * _a0 ) . inner_ )) ;
 } pub unsafe fn constructor_6(this: *mut Self, _a0: RvalueRef<std___cpp2rust_scoped_inner_Arena_std___cpp2rust_list_node_std_vector_int__Arena_int______Arena_int__ >, ) { let _a0 =  _a0.as_ptr() as *mut std___cpp2rust_scoped_inner_Arena_std___cpp2rust_list_node_std_vector_int__Arena_int______Arena_int__  ; std_scoped_allocator_adaptor_Arena_int__::constructor_2_1(&raw mut (*this).inner_, RvalueRef::bind(& mut ( * _a0 ) . inner_ )) ;
 } }
-impl std___cpp2rust_scoped_inner_Arena_std___cpp2rust_tree_node_std_pair_const_int__std_vector_int__Arena_int______ { pub unsafe fn constructor_2_1(this: *mut Self, _a0: LvalueRef<Const<std___cpp2rust_scoped_inner_Arena_std_pair_const_int__std_vector_int__Arena_int_____ >>, ) { let _a0 =  _a0.as_ptr() as *const std___cpp2rust_scoped_inner_Arena_std_pair_const_int__std_vector_int__Arena_int_____  ; (&raw mut (*this).__empty).write(0); } }
+impl std___cpp2rust_scoped_inner_Arena_std___cpp2rust_tree_node_std_pair_const_int__std_vector_int__Arena_int______ { pub unsafe fn constructor_2_1(this: *mut Self, _a0: LvalueRef<Const<std___cpp2rust_scoped_inner_Arena_std_pair_const_int__std_vector_int__Arena_int_____ >>, ) { let _a0 =  _a0.as_ptr() as *const std___cpp2rust_scoped_inner_Arena_std_pair_const_int__std_vector_int__Arena_int_____  ; } }
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -2380,7 +2380,7 @@ impl std___cpp2rust_scoped_inner_Arena_std___cpp2rust_tree_node_std_pair_const_i
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std___cpp2rust_scoped_inner_Arena_std___cpp2rust_tree_node_std_pair_const_int__std_vector_int__Arena_int______
 {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std_scoped_allocator_adaptor_Arena_std_vector_int__Arena_int____ {}
 impl std_scoped_allocator_adaptor_Arena_std_vector_int__Arena_int____ {}

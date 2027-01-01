@@ -1176,7 +1176,7 @@ static mut category_5: libcc2rs::LazyStatic<std___cpp2rust_system_category> =
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_default_delete_int_ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std_default_delete_int_ {
     pub unsafe fn operator_call(this: LvalueRef<Const<Self>>, mut p: *mut i32) {
@@ -1400,12 +1400,10 @@ impl Destructible for std_mutex {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
 pub struct std_nullopt_t {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std_nullopt_t {
-    pub unsafe fn constructor_1(this: *mut Self, mut _a0: i32) {
-        (&raw mut (*this).__empty).write(0);
-    }
+    pub unsafe fn constructor_1(this: *mut Self, mut _a0: i32) {}
 }
 pub static mut nullopt_8: libcc2rs::LazyStatic<std_nullopt_t> =
     libcc2rs::LazyStatic::new(|| unsafe {
@@ -1727,7 +1725,7 @@ impl Destructible for std_optional_const_int_ {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
 pub struct std_cpp2rust_optional_unusable {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std_cpp2rust_optional_unusable {}
 impl std_optional_std_basic_string_char__ {}

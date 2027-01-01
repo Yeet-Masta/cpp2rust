@@ -204,7 +204,7 @@ pub unsafe fn test_reference_casts_8() {
     assert!((x) == (200));
     (*(&raw mut x as *mut u32)) = 201_u32;
     assert!((x) == (201));
-    let mut cp: *const i32 = (&mut x as *mut i32).cast_const();
+    let mut cp: *const i32 = (&raw mut x as *mut i32).cast_const();
     (*(&raw const (*cp) as *mut u32)) = 205_u32;
     assert!((x) == (205));
     let cptr_ref: *mut u32 = &raw const (*cp) as *mut u32;

@@ -753,14 +753,14 @@ pub unsafe fn check_struct_3(mut s: *mut S) {
     (*s).in_ = in_;
     assert!(
         all_bytes_1(
-            ((&mut (*s).in_.a as *mut i16) as *mut u8).cast_const(),
+            ((&raw mut (*s).in_.a as *mut i16) as *mut u8).cast_const(),
             ::std::mem::size_of::<i16>(),
             35_u8,
         ) != 0
     );
     assert!(
         all_bytes_1(
-            ((&mut (*s).in_.b as *mut i32) as *mut u8).cast_const(),
+            ((&raw mut (*s).in_.b as *mut i32) as *mut u8).cast_const(),
             ::std::mem::size_of::<i32>(),
             51_u8,
         ) != 0
@@ -865,7 +865,7 @@ unsafe fn main_0() -> i32 {
     check_struct_3(&mut arr[(1) as usize] as *mut S);
     assert!(
         all_bytes_1(
-            ((&mut arr[(0) as usize] as *mut S) as *mut S as *mut u8).cast_const(),
+            ((&raw mut arr[(0) as usize] as *mut S) as *mut S as *mut u8).cast_const(),
             ::std::mem::size_of::<S>(),
             0_u8,
         ) != 0

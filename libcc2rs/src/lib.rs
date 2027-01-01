@@ -85,6 +85,8 @@ pub mod coroutine;
 mod tag;
 pub use tag::Tag;
 
+mod empty;
+pub use empty::{EmptyBase, EmptyObject};
 mod virtual_base;
 pub use virtual_base::{VirtualBase, VirtualBaseUnsafe};
 

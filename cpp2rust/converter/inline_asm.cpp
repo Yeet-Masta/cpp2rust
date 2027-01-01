@@ -505,6 +505,7 @@ bool Converter::VisitFileScopeAsmDecl(clang::FileScopeAsmDecl *decl) {
 void Converter::ConvertAssemblyFunction(clang::FunctionDecl *decl,
                                         const std::string &symbol) {
   curr_loc_ = decl->getBeginLoc();
+  NoteDefinition(GetNamedDeclAsString(decl));
   auto convert = [&](clang::QualType type) {
     if (type->isVoidType()) {
       return std::string("()");

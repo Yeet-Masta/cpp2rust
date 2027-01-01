@@ -13,7 +13,7 @@ use std::rc::Rc;
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_default_delete_int_ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std_default_delete_int_ {
     pub unsafe fn operator_call(this: LvalueRef<Const<Self>>, mut p: *mut i32) {
@@ -34,7 +34,7 @@ impl std_default_delete_int_ {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_default_delete_SafePointer_ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std_default_delete_SafePointer_ {
     pub unsafe fn operator_call(this: LvalueRef<Const<Self>>, mut p: *mut SafePointer) {
@@ -59,7 +59,7 @@ impl std_default_delete_SafePointer_ {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_default_delete_Pair_ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std_default_delete_Pair_ {
     pub unsafe fn operator_call(this: LvalueRef<Const<Self>>, mut p: *mut Pair) {
@@ -80,7 +80,7 @@ impl std_default_delete_Pair_ {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_default_delete_intarrarr_ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std_default_delete_intarrarr_ {
     pub unsafe fn operator_call_3_int(this: LvalueRef<Const<Self>>, mut p: *mut i32) {
@@ -104,7 +104,7 @@ impl std_default_delete_intarrarr_ {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_default_delete_Pairarrarr_ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std_default_delete_Pairarrarr_ {
     pub unsafe fn operator_call_3_struct_Pair(this: LvalueRef<Const<Self>>, mut p: *mut Pair) {
@@ -128,7 +128,7 @@ impl std_default_delete_Pairarrarr_ {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_default_delete_std_basic_string_char_arrarr_ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std_default_delete_std_basic_string_char_arrarr_ {
     pub unsafe fn operator_call_3_class_std_basic_string_char_(
@@ -158,7 +158,7 @@ impl std_default_delete_std_basic_string_char_arrarr_ {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_default_delete_Point_ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std_default_delete_Point_ {
     pub unsafe fn operator_call(this: LvalueRef<Const<Self>>, mut p: *mut Point) {
@@ -182,7 +182,7 @@ impl std_default_delete_Point_ {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_default_delete_SelfPointer_ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std_default_delete_SelfPointer_ {
     pub unsafe fn operator_call(this: LvalueRef<Const<Self>>, mut p: *mut SelfPointer) {
@@ -206,7 +206,7 @@ impl std_default_delete_SelfPointer_ {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_default_delete_Incremented_ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std_default_delete_Incremented_ {
     pub unsafe fn operator_call(this: LvalueRef<Const<Self>>, mut p: *mut Incremented) {
@@ -230,7 +230,7 @@ impl std_default_delete_Incremented_ {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_default_delete_MoveCounter_ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std_default_delete_MoveCounter_ {
     pub unsafe fn operator_call(this: LvalueRef<Const<Self>>, mut p: *mut MoveCounter) {
@@ -254,7 +254,7 @@ impl std_default_delete_MoveCounter_ {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_default_delete_Text_ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std_default_delete_Text_ {
     pub unsafe fn operator_call(this: LvalueRef<Const<Self>>, mut p: *mut Text) {
@@ -275,7 +275,7 @@ impl std_default_delete_Text_ {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_default_delete_unsigned_long_ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std_default_delete_unsigned_long_ {
     pub unsafe fn operator_call(this: LvalueRef<Const<Self>>, mut p: *mut u64) {
@@ -296,7 +296,7 @@ impl std_default_delete_unsigned_long_ {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_default_delete_DestroyCounter_ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std_default_delete_DestroyCounter_ {
     pub unsafe fn operator_call(this: LvalueRef<Const<Self>>, mut p: *mut DestroyCounter) {

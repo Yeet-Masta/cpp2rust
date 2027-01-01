@@ -2025,7 +2025,7 @@ impl std_bad_expected_access_int_ {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_unexpect_t {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 pub static mut unexpect_39: libcc2rs::LazyStatic<std_unexpect_t> =
     libcc2rs::LazyStatic::new(|| unsafe { <std_unexpect_t>::default() });
@@ -2040,7 +2040,7 @@ impl std_unexpected_ParseError_ {}
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
 pub struct std_cpp2rust_expected_unusable {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std_cpp2rust_expected_unusable {}
 pub unsafe fn cpp2rust_reinit_expected_21(
@@ -2157,7 +2157,7 @@ pub unsafe fn cpp2rust_reinit_expected_22(
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_cpp2rust_invoke_value_t {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -2165,7 +2165,7 @@ pub struct std_cpp2rust_invoke_value_t {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_cpp2rust_invoke_error_t {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std_expected_Noisy__std_basic_string_char__std_char_traits_char___std_allocator_char___ {}
 impl std_expected_Noisy__std_basic_string_char__std_char_traits_char___std_allocator_char___ {}
@@ -2642,7 +2642,7 @@ impl std_out_of_range {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_default_delete_int_ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std_default_delete_int_ {
     pub unsafe fn operator_call(this: LvalueRef<Const<Self>>, mut p: *mut i32) {

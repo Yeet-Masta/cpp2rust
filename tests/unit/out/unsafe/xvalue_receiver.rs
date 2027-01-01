@@ -48,7 +48,14 @@ impl Destructible for R {
 }
 #[repr(C)]
 #[derive(
-    TypeTraits, CppRecord, Destructible, TriviallyDestructible, Memberwise, MoveAssignable,
+    TypeTraits,
+    Copy,
+    Clone,
+    CppRecord,
+    Destructible,
+    TriviallyDestructible,
+    Memberwise,
+    MoveAssignable,
 )]
 #[memberwise(copy_assign)]
 pub struct S {

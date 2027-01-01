@@ -14,7 +14,7 @@ use std::rc::Rc;
 #[derive(Clone, VaArg, CppRecord, TriviallyDefaultConstructible, Memberwise, MoveAssignable)]
 #[memberwise(copy_assign)]
 pub struct Object {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl Destructible for Object {
     unsafe fn destroy(this: LvalueRef<Self>) {

@@ -486,7 +486,7 @@ pub unsafe fn files_6() {
     c = libc::fgetc(f);
     c = libc::fgetc(f);
     libc::putchar(c);
-    libc::fsetpos(f, (&mut pos as *mut ::libc::fpos_t).cast_const());
+    libc::fsetpos(f, (&raw mut pos as *mut ::libc::fpos_t).cast_const());
     libc::printf(
         (c" %d\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
         libc::fgetc(f),

@@ -246,7 +246,7 @@ impl std_bad_cast {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_default_sentinel_t {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -882,7 +882,7 @@ pub struct std_locale___category {
     pub value: i32,
 }
 #[repr(C)]
-#[derive(TypeTraits, CppRecord, Destructible, TriviallyDestructible)]
+#[derive(TypeTraits, Copy, Clone, CppRecord, Destructible, TriviallyDestructible)]
 pub struct std_locale_id {
     index_: usize,
     category_: i32,
@@ -1830,7 +1830,7 @@ impl std_locale {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std___cpp2rust_standard_facet_std_codecvt_char__char__std_mbstate_t__ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std___cpp2rust_standard_facet_std_codecvt_char__char__std_mbstate_t__ {
     pub unsafe fn make(
@@ -1862,7 +1862,7 @@ impl std___cpp2rust_standard_facet_std_codecvt_char__char__std_mbstate_t__ {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std___cpp2rust_standard_facet_std_ctype_char__ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std___cpp2rust_standard_facet_std_ctype_char__ {
     pub unsafe fn make(loc: LvalueRef<Const<std_locale>>) -> *const std_ctype_char_ {
@@ -1891,7 +1891,7 @@ impl std___cpp2rust_standard_facet_std_ctype_char__ {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std___cpp2rust_standard_facet_std_numpunct_char__ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std___cpp2rust_standard_facet_std_numpunct_char__ {
     pub unsafe fn make(loc: LvalueRef<Const<std_locale>>) -> *const std_numpunct_char_ {
@@ -1921,7 +1921,7 @@ impl std___cpp2rust_standard_facet_std_numpunct_char__ {
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std___cpp2rust_standard_facet_std_time_get_char__std_istreambuf_iterator_char__std_char_traits_char____
 {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std___cpp2rust_standard_facet_std_time_get_char__std_istreambuf_iterator_char__std_char_traits_char____ { pub unsafe fn make ( loc: LvalueRef<Const<std_locale >>, ) -> *const std_time_get_char__std_istreambuf_iterator_char__std_char_traits_char___ { let loc =  loc.as_ptr() as *const std_locale  ; ;
 ;
@@ -1935,7 +1935,7 @@ __p } , __base) as *const std_time_get_char__std_istreambuf_iterator_char__std_c
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std___cpp2rust_standard_facet_std_time_put_char__std_ostreambuf_iterator_char__std_char_traits_char____
 {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std___cpp2rust_standard_facet_std_time_put_char__std_ostreambuf_iterator_char__std_char_traits_char____ { pub unsafe fn make ( loc: LvalueRef<Const<std_locale >>, ) -> *const std_time_put_char__std_ostreambuf_iterator_char__std_char_traits_char___ { let loc =  loc.as_ptr() as *const std_locale  ; ;
 ;
@@ -1948,7 +1948,7 @@ __p } , __base) as *const std_time_put_char__std_ostreambuf_iterator_char__std_c
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std___cpp2rust_standard_facet_std_moneypunct_char__false__ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std___cpp2rust_standard_facet_std_moneypunct_char__false__ {
     pub unsafe fn make(loc: LvalueRef<Const<std_locale>>) -> *const std_moneypunct_char__false_ {
@@ -1977,7 +1977,7 @@ impl std___cpp2rust_standard_facet_std_moneypunct_char__false__ {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std___cpp2rust_standard_facet_std_moneypunct_char__true__ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std___cpp2rust_standard_facet_std_moneypunct_char__true__ {
     pub unsafe fn make(loc: LvalueRef<Const<std_locale>>) -> *const std_moneypunct_char__true_ {
@@ -2007,7 +2007,7 @@ impl std___cpp2rust_standard_facet_std_moneypunct_char__true__ {
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std___cpp2rust_standard_facet_std_money_put_char__std_ostreambuf_iterator_char__std_char_traits_char____
 {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std___cpp2rust_standard_facet_std_money_put_char__std_ostreambuf_iterator_char__std_char_traits_char____ { pub unsafe fn make ( _a0: LvalueRef<Const<std_locale >>, ) -> *const std_money_put_char__std_ostreambuf_iterator_char__std_char_traits_char___ { let _a0 =  _a0.as_ptr() as *const std_locale  ; return ( { let __p: *mut std_money_put_char__std_ostreambuf_iterator_char__std_char_traits_char___  = Box::leak(Box::new(<std_money_put_char__std_ostreambuf_iterator_char__std_char_traits_char___ >::zero_init())); std_money_put_char__std_ostreambuf_iterator_char__std_char_traits_char___::constructor_1(__p, 0_usize ) ;
 __p } ) .cast_const() ;
@@ -2019,7 +2019,7 @@ __p } ) .cast_const() ;
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std___cpp2rust_standard_facet_std_money_get_char__std_istreambuf_iterator_char__std_char_traits_char____
 {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std___cpp2rust_standard_facet_std_money_get_char__std_istreambuf_iterator_char__std_char_traits_char____ { pub unsafe fn make ( _a0: LvalueRef<Const<std_locale >>, ) -> *const std_money_get_char__std_istreambuf_iterator_char__std_char_traits_char___ { let _a0 =  _a0.as_ptr() as *const std_locale  ; return ( { let __p: *mut std_money_get_char__std_istreambuf_iterator_char__std_char_traits_char___  = Box::leak(Box::new(<std_money_get_char__std_istreambuf_iterator_char__std_char_traits_char___ >::zero_init())); std_money_get_char__std_istreambuf_iterator_char__std_char_traits_char___::constructor_1(__p, 0_usize ) ;
 __p } ) .cast_const() ;
@@ -2031,7 +2031,7 @@ __p } ) .cast_const() ;
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std___cpp2rust_standard_facet_std_num_put_char__std_ostreambuf_iterator_char__std_char_traits_char____
 {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std___cpp2rust_standard_facet_std_num_put_char__std_ostreambuf_iterator_char__std_char_traits_char____ { pub unsafe fn make ( _a0: LvalueRef<Const<std_locale >>, ) -> *const std_num_put_char__std_ostreambuf_iterator_char__std_char_traits_char___ { let _a0 =  _a0.as_ptr() as *const std_locale  ; return ( { let __p: *mut std_num_put_char__std_ostreambuf_iterator_char__std_char_traits_char___  = Box::leak(Box::new(<std_num_put_char__std_ostreambuf_iterator_char__std_char_traits_char___ >::zero_init())); std_num_put_char__std_ostreambuf_iterator_char__std_char_traits_char___::constructor_1(__p, 0_usize ) ;
 __p } ) .cast_const() ;
@@ -2043,7 +2043,7 @@ __p } ) .cast_const() ;
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std___cpp2rust_standard_facet_std_num_get_char__std_istreambuf_iterator_char__std_char_traits_char____
 {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std___cpp2rust_standard_facet_std_num_get_char__std_istreambuf_iterator_char__std_char_traits_char____ { pub unsafe fn make ( _a0: LvalueRef<Const<std_locale >>, ) -> *const std_num_get_char__std_istreambuf_iterator_char__std_char_traits_char___ { let _a0 =  _a0.as_ptr() as *const std_locale  ; return ( { let __p: *mut std_num_get_char__std_istreambuf_iterator_char__std_char_traits_char___  = Box::leak(Box::new(<std_num_get_char__std_istreambuf_iterator_char__std_char_traits_char___ >::zero_init())); std_num_get_char__std_istreambuf_iterator_char__std_char_traits_char___::constructor_1(__p, 0_usize ) ;
 __p } ) .cast_const() ;
@@ -2763,13 +2763,13 @@ pub const std_codecvt_base_result_noconv: std_codecvt_base_result = 3;
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_codecvt_base {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 #[repr(C)]
 #[derive(TypeTraits, CppRecord)]
 pub struct std___cpp2rust_codecvt_char__char____mbstate_t_ {
+    pub __base_1: EmptyBase<std_codecvt_base>,
     pub __base: std_locale_facet,
-    pub __base_1: std_codecvt_base,
     pub __vptr: VPtr<std___cpp2rust_codecvt_char__char____mbstate_t__VTable>,
 }
 pub struct std___cpp2rust_codecvt_char__char____mbstate_t__VTable {
@@ -3062,7 +3062,6 @@ impl std___cpp2rust_codecvt_char__char____mbstate_t_ {
                 Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).__base));
             }
         });
-        (&raw mut (*this).__base_1).write(<std_codecvt_base>::default());
         (&raw mut (*this).__base.__vptr).write(VPtr::new(
             &std___cpp2rust_codecvt_char__char____mbstate_t_::__VTABLE_0,
         ));
@@ -5277,11 +5276,11 @@ impl std_ios_base_failure {
 #[derive(Clone, VaArg, CppRecord, Memberwise, MoveAssignable)]
 #[memberwise(copy_assign)]
 pub struct std_ios_base_Init {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std_ios_base_Init {
     pub unsafe fn constructor_1(this: *mut Self) {
-        this.write(<Self as Default>::default());
+        _ = <Self as Default>::default();
     }
 }
 impl Destructible for std_ios_base_Init {
@@ -5291,7 +5290,11 @@ impl Destructible for std_ios_base_Init {
 }
 impl Default for std_ios_base_Init {
     fn default() -> Self {
-        unsafe { std_ios_base_Init { __empty: 0 } }
+        unsafe {
+            std_ios_base_Init {
+                __empty: EmptyObject::new(),
+            }
+        }
     }
 }
 #[repr(C)]
@@ -6776,7 +6779,7 @@ pub static mut blank_142: libcc2rs::LazyStatic<u16> =
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_ctype_base {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std_ctype_base {
     pub unsafe fn __classic_mask(mut c: i32) -> u16 {
@@ -6910,8 +6913,8 @@ pub static mut table_size_143: libcc2rs::LazyStatic<usize> =
 #[repr(C)]
 #[derive(TypeTraits, CppRecord)]
 pub struct std_ctype_char_ {
+    pub __base_1: EmptyBase<std_ctype_base>,
     pub __base: std_locale_facet,
-    pub __base_1: std_ctype_base,
     pub __vptr: VPtr<std_ctype_char__VTable>,
     table_: *const u16,
     owned_: *const u16,
@@ -7170,7 +7173,6 @@ impl std_ctype_char_ {
                 Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).__base));
             }
         });
-        (&raw mut (*this).__base_1).write(<std_ctype_base>::default());
         (&raw mut (*this).__base.__vptr).write(VPtr::new(&std_ctype_char_::__VTABLE_0));
         (&raw mut (*this).__vptr).write(VPtr::new(&std_ctype_char_::__VTABLE_1));
         (&raw mut (*this).table_).write(if !((table).is_null()) {
@@ -13250,7 +13252,7 @@ pub unsafe fn operator_shl_157(
     return LvalueRef::bind(
         (std_basic_ostream_char__std_char_traits_char__::__put_text(
             LvalueRef::bind(&raw mut (*out)),
-            (&mut c as *mut libc::c_char).cast_const(),
+            (&raw mut c as *mut libc::c_char).cast_const(),
             1_isize,
         ))
         .as_ptr() as *mut std_basic_ostream_char__std_char_traits_char__,
@@ -13323,7 +13325,7 @@ pub unsafe fn endl_161(
     );
 }
 #[repr(C)]
-#[derive(TypeTraits, CppRecord, Destructible, TriviallyDestructible)]
+#[derive(TypeTraits, Copy, Clone, CppRecord, Destructible, TriviallyDestructible)]
 pub struct std_basic_istream_char__sentry {
     ok_: bool,
 }
@@ -16330,7 +16332,7 @@ pub const std_time_base_dateorder_ydm: std_time_base_dateorder = 4;
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_time_base {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -16429,12 +16431,16 @@ impl std___cpp2rust_time_names_char_ {
                 'for_body: {
                     {
                         let _item: i32 = ((131079_u32) as i32) + (i);
-                        let _text: *mut Vec<libc::c_char> = &mut (*this).days[(i) as usize];
+                        let _text: *mut Vec<libc::c_char> =
+                            (*this).days.as_mut_ptr().offset((i) as isize)
+                                as *mut Vec<libc::c_char>;
                         std___cpp2rust_time_names_char_::get(_item, LvalueRef::bind(_text))
                     };
                     {
                         let _item: i32 = ((131072_u32) as i32) + (i);
-                        let _text: *mut Vec<libc::c_char> = &mut (*this).short_days[(i) as usize];
+                        let _text: *mut Vec<libc::c_char> =
+                            (*this).short_days.as_mut_ptr().offset((i) as isize)
+                                as *mut Vec<libc::c_char>;
                         std___cpp2rust_time_names_char_::get(_item, LvalueRef::bind(_text))
                     };
                 }
@@ -16447,12 +16453,16 @@ impl std___cpp2rust_time_names_char_ {
                 'for_body: {
                     {
                         let _item: i32 = ((131098_u32) as i32) + (i);
-                        let _text: *mut Vec<libc::c_char> = &mut (*this).months[(i) as usize];
+                        let _text: *mut Vec<libc::c_char> =
+                            (*this).months.as_mut_ptr().offset((i) as isize)
+                                as *mut Vec<libc::c_char>;
                         std___cpp2rust_time_names_char_::get(_item, LvalueRef::bind(_text))
                     };
                     {
                         let _item: i32 = ((131086_u32) as i32) + (i);
-                        let _text: *mut Vec<libc::c_char> = &mut (*this).short_months[(i) as usize];
+                        let _text: *mut Vec<libc::c_char> =
+                            (*this).short_months.as_mut_ptr().offset((i) as isize)
+                                as *mut Vec<libc::c_char>;
                         std___cpp2rust_time_names_char_::get(_item, LvalueRef::bind(_text))
                     };
                 }
@@ -16578,8 +16588,8 @@ pub static mut id_39: libcc2rs::LazyStatic<std_locale_id> = libcc2rs::LazyStatic
 #[repr(C)]
 #[derive(TypeTraits, CppRecord)]
 pub struct std_time_get_char__std_istreambuf_iterator_char__std_char_traits_char___ {
+    pub __base_1: EmptyBase<std_time_base>,
     pub __base: std_locale_facet,
-    pub __base_1: std_time_base,
     pub __vptr:
         VPtr<std_time_get_char__std_istreambuf_iterator_char__std_char_traits_char____VTable>,
     names_: std___cpp2rust_time_names_char_,
@@ -17024,7 +17034,6 @@ impl std_time_get_char__std_istreambuf_iterator_char__std_char_traits_char___ {
                 Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).__base));
             }
         });
-        (&raw mut (*this).__base_1).write(<std_time_base>::default());
         (&raw mut (*this).__base.__vptr).write(VPtr::new(
             &std_time_get_char__std_istreambuf_iterator_char__std_char_traits_char___::__VTABLE_0,
         ));
@@ -18056,7 +18065,7 @@ impl std_time_put_char__std_ostreambuf_iterator_char__std_char_traits_char___ {
         let mut chars: Vec<libc::c_char> = vec![0];
         let _dtor_chars = DestroyGuard::new(&raw mut chars);
         __cpp2rust_from_locale_147(
-            (&mut result[(0) as usize] as *mut libc::c_char).cast_const(),
+            (&raw mut result[(0) as usize] as *mut libc::c_char).cast_const(),
             LvalueRef::bind(&mut chars),
         );
         {
@@ -18246,7 +18255,7 @@ pub struct std_money_base_pattern {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_money_base {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std_money_base {
     pub unsafe fn __make(
@@ -18363,8 +18372,8 @@ pub static mut id_6: libcc2rs::LazyStatic<std_locale_id> = libcc2rs::LazyStatic:
 #[repr(C)]
 #[derive(TypeTraits, CppRecord)]
 pub struct std_moneypunct_char__false_ {
+    pub __base_1: EmptyBase<std_money_base>,
     pub __base: std_locale_facet,
-    pub __base_1: std_money_base,
     pub __vptr: VPtr<std_moneypunct_char__false__VTable>,
     point_: libc::c_char,
     separator_: libc::c_char,
@@ -18605,7 +18614,6 @@ impl std_moneypunct_char__false_ {
                 Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).__base));
             }
         });
-        (&raw mut (*this).__base_1).write(<std_money_base>::default());
         (&raw mut (*this).__base.__vptr).write(VPtr::new(&std_moneypunct_char__false_::__VTABLE_0));
         (&raw mut (*this).__vptr).write(VPtr::new(&std_moneypunct_char__false_::__VTABLE_1));
         (&raw mut (*this).point_).write('.' as libc::c_char);
@@ -18759,8 +18767,8 @@ pub static mut id_25: libcc2rs::LazyStatic<std_locale_id> = libcc2rs::LazyStatic
 #[repr(C)]
 #[derive(TypeTraits, CppRecord)]
 pub struct std_moneypunct_char__true_ {
+    pub __base_1: EmptyBase<std_money_base>,
     pub __base: std_locale_facet,
-    pub __base_1: std_money_base,
     pub __vptr: VPtr<std_moneypunct_char__true__VTable>,
     point_: libc::c_char,
     separator_: libc::c_char,
@@ -19001,7 +19009,6 @@ impl std_moneypunct_char__true_ {
                 Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).__base));
             }
         });
-        (&raw mut (*this).__base_1).write(<std_money_base>::default());
         (&raw mut (*this).__base.__vptr).write(VPtr::new(&std_moneypunct_char__true_::__VTABLE_0));
         (&raw mut (*this).__vptr).write(VPtr::new(&std_moneypunct_char__true_::__VTABLE_1));
         (&raw mut (*this).point_).write('.' as libc::c_char);
@@ -25304,7 +25311,7 @@ unsafe fn main_0() -> i32 {
                     &mut (*&mut **libcc2rs::LazyStatic::get(&raw mut cout_197));
                 temporary!(
                     __tmp_191 = put_time_179(
-                        (&mut t as *mut ::libc::tm).cast_const(),
+                        (&raw mut t as *mut ::libc::tm).cast_const(),
                         c"%Y-%m-%d %H:%M:%S %a %B %p %%".as_ptr(),
                     )
                 );
@@ -26218,7 +26225,7 @@ pub unsafe fn basic_string_find_first_not_of_172(
     let self_ = self_.as_ptr() as *const Vec<libc::c_char>;
     return basic_string_find_first_not_of_202(
         LvalueRef::bind(self_),
-        (&mut c as *mut libc::c_char).cast_const(),
+        (&raw mut c as *mut libc::c_char).cast_const(),
         pos,
         1_usize,
     );

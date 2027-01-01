@@ -210,7 +210,7 @@ impl H {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct F {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl F {
     pub unsafe fn operator_call(this: LvalueRef<Const<Self>>, mut x: i32) -> i32 {

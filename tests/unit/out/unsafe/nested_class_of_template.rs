@@ -32,7 +32,7 @@ impl List_int__Iter {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct List_int_ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -102,7 +102,7 @@ unsafe fn main_0() -> i32 {
     let mut l: List_int_ = <List_int_>::default();
     object!(
         it,
-        List_int__Iter::constructor_1((&mut l as *mut List_int_).cast_const())
+        List_int__Iter::constructor_1((&raw mut l as *mut List_int_).cast_const())
     );
     let mut s: Simple_int_ = <Simple_int_>::default();
     object!(i, Simple_int__Iter::constructor_1(4));

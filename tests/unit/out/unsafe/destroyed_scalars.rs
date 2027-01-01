@@ -22,11 +22,10 @@ pub struct Plain {
 #[derive(Clone, VaArg, CppRecord, Memberwise, MoveAssignable)]
 #[memberwise(copy_assign)]
 pub struct Counted {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl Counted {
     pub unsafe fn constructor_1(this: *mut Self) {
-        (&raw mut (*this).__empty).write(0);
         (*libcc2rs::LazyStatic::get(&raw mut live_0)).prefix_inc();
     }
 }

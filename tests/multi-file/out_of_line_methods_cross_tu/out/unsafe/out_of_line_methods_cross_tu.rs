@@ -92,8 +92,8 @@ unsafe fn main_0() -> i32 {
         first: 7,
         second: 3,
     };
-    assert!((pair_sum_2((&mut pair as *mut Pair).cast_const(),)) == (10));
-    assert!((pair_diff_0((&mut pair as *mut Pair).cast_const(),)) == (4));
+    assert!((pair_sum_2((&raw mut pair as *mut Pair).cast_const(),)) == (10));
+    assert!((pair_diff_0((&raw mut pair as *mut Pair).cast_const(),)) == (4));
     return 0;
 }
 impl S {

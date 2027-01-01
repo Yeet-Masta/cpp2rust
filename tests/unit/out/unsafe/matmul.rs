@@ -13,7 +13,7 @@ use std::rc::Rc;
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_default_delete_intarrarr_ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std_default_delete_intarrarr_ {
     pub unsafe fn operator_call_3_int(this: LvalueRef<Const<Self>>, mut p: *mut i32) {
@@ -37,7 +37,7 @@ impl std_default_delete_intarrarr_ {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_default_delete_std_unique_ptr_intarrarr__std_default_delete_intarrarr__arrarr_ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std_default_delete_std_unique_ptr_intarrarr__std_default_delete_intarrarr__arrarr_ {
     pub unsafe fn operator_call_3_class_std_unique_ptr_intarrarr_(

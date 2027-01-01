@@ -13,7 +13,7 @@ use std::rc::Rc;
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_default_delete_int_ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std_default_delete_int_ {
     pub unsafe fn operator_call(this: LvalueRef<Const<Self>>, mut p: *mut i32) {
@@ -308,7 +308,7 @@ pub unsafe fn test_3() {
         ((&mut referent).bind_lvalue_const(), 'c' as libc::c_char);
     referent = 6;
     assert!((*((bound).0.as_ptr() as *const i32)) == (6));
-    assert!(((bound).0.as_ptr() as *const i32) == ((&mut referent as *mut i32).cast_const()));
+    assert!(((bound).0.as_ptr() as *const i32) == ((&raw mut referent as *mut i32).cast_const()));
     assert!((((bound).1) as i32) == (('c' as libc::c_char) as i32));
 }
 pub unsafe fn test_4() {
@@ -516,7 +516,7 @@ pub unsafe fn test_12() {
     let mut read_only: (LvalueRef<Const<i32>>, i32) = ((&mut x).bind_lvalue_const(), 0);
     x = 5;
     assert!((*((read_only).0.as_ptr() as *const i32)) == (5));
-    assert!(((read_only).0.as_ptr() as *const i32) == ((&mut x as *mut i32).cast_const()));
+    assert!(((read_only).0.as_ptr() as *const i32) == ((&raw mut x as *mut i32).cast_const()));
 }
 pub unsafe fn test_13() {
     let mut x: i32 = 2;

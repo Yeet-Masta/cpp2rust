@@ -28,7 +28,7 @@ pub unsafe fn convert_without_rhs_0() {
         'b' as libc::c_char,
         'c' as libc::c_char,
     ];
-    let mut p1: *const i32 = (&mut x as *mut i32).cast_const();
+    let mut p1: *const i32 = (&raw mut x as *mut i32).cast_const();
     let mut c: libc::c_char = arr2[(*p1) as usize];
     c = arr2[(*p1) as usize];
     let mut p2: *mut i32 = &mut x as *mut i32;

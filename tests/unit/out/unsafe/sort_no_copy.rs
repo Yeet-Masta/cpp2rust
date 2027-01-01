@@ -49,7 +49,7 @@ impl IteratorTraits
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_less_Bag_ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std_less_Bag_ {
     pub unsafe fn operator_call(
@@ -72,7 +72,7 @@ impl std_less_Bag_ {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_allocator_arg_t {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -80,7 +80,7 @@ pub struct std_allocator_arg_t {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std___cpp2rust_mapped {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 pub unsafe fn __cpp2rust_new_node_1(
     allocator: LvalueRef<Const<CxxAllocator<(Bag, i32)>>>,
@@ -215,7 +215,7 @@ pub unsafe fn __cpp2rust_copy_allocator_9(
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std___cpp2rust_key_of_map_Bag__int_ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std___cpp2rust_key_of_map_Bag__int_ {
     pub unsafe fn key(value: LvalueRef<Const<(Bag, i32)>>) -> LvalueRef<Const<Bag>> {
@@ -748,7 +748,7 @@ if !__p.is_null() { ::std::mem::drop(Box::from_raw(__p)) } } ;
 Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).allocator_));
 } }
 impl CopyAssignable for std___cpp2rust_tree_Bag__std_pair_const_Bag__int___std___cpp2rust_key_of_map_Bag__int___std_less_Bag___std_allocator_std_pair_const_Bag__int____true_ { unsafe fn copy_assign ( this: LvalueRef<Self> , other: LvalueRef<Const<std___cpp2rust_tree_Bag__std_pair_const_Bag__int___std___cpp2rust_key_of_map_Bag__int___std_less_Bag___std_allocator_std_pair_const_Bag__int____true_ >>, ) -> LvalueRef<std___cpp2rust_tree_Bag__std_pair_const_Bag__int___std___cpp2rust_key_of_map_Bag__int___std_less_Bag___std_allocator_std_pair_const_Bag__int____true_ > { let this =  this.as_ptr() as *mut std___cpp2rust_tree_Bag__std_pair_const_Bag__int___std___cpp2rust_key_of_map_Bag__int___std_less_Bag___std_allocator_std_pair_const_Bag__int____true_  ; let other =  other.as_ptr() as *const std___cpp2rust_tree_Bag__std_pair_const_Bag__int___std___cpp2rust_key_of_map_Bag__int___std_less_Bag___std_allocator_std_pair_const_Bag__int____true_  ; if   ( ( this ) .cast_const() ) != (   other   )   { std___cpp2rust_tree_Bag__std_pair_const_Bag__int___std___cpp2rust_key_of_map_Bag__int___std_less_Bag___std_allocator_std_pair_const_Bag__int____true_::clear ( LvalueRef::bind(this ) , ) ;
-( * this ) . compare_ = ( * other ) . compare_ ;
+_ = ( &raw const ( * this ) . compare_ , ( * other ) . compare_ ) ;
   { let _allocator: *mut CxxAllocator<(Bag, i32)>  = & mut ( * this ) . allocator_ ; let _other: *const CxxAllocator<(Bag, i32)>  = & ( * other ) . allocator_ ; __cpp2rust_copy_allocator_9 ( LvalueRef ::bind ( _allocator ) , LvalueRef ::bind ( _other ) , ) }   ;
 std___cpp2rust_tree_Bag__std_pair_const_Bag__int___std___cpp2rust_key_of_map_Bag__int___std_less_Bag___std_allocator_std_pair_const_Bag__int____true_::__copy_from ( LvalueRef::bind(this ) , LvalueRef ::bind ( other ) , ) ;
 } return LvalueRef ::bind ( & mut ( * this ) ) ;
@@ -758,7 +758,7 @@ if   { let _a: *const CxxAllocator<(Bag, i32)>  = & ( * this ) . allocator_ ; le
 swap((& mut ( * this ) . header_ ).bind_lvalue(), (& mut ( * other ) . header_ ).bind_lvalue()) ;
 swap(((& mut ( * this ) . size_  as *mut usize).cast::<u64>()).bind_lvalue(), ((& mut ( * other ) . size_  as *mut usize).cast::<u64>()).bind_lvalue()) ;
 } else { std___cpp2rust_tree_Bag__std_pair_const_Bag__int___std___cpp2rust_key_of_map_Bag__int___std_less_Bag___std_allocator_std_pair_const_Bag__int____true_::__take ( LvalueRef::bind(this ) , LvalueRef ::bind ( other ) , ) ;
-} ( * this ) . compare_ = ( * other ) . compare_ ;
+} _ = ( &raw const ( * this ) . compare_ , ( * other ) . compare_ ) ;
 } return LvalueRef ::bind ( & mut ( * this ) ) ;
 } }
 #[repr(C)]
@@ -905,7 +905,7 @@ pub unsafe fn greater_20(a: LvalueRef<Const<Tracked>>, b: LvalueRef<Const<Tracke
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(CppRecord, Destructible, TriviallyDestructible, Memberwise)]
+#[derive(Copy, Clone, CppRecord, Destructible, TriviallyDestructible, Memberwise)]
 #[memberwise(move_assign)]
 pub struct MoveOnly {
     pub v: i32,
@@ -1376,7 +1376,7 @@ unsafe fn main_0() -> i32 {
             } else {
                 __a
             }
-        }) == ((&mut bags[(0) as usize] as *mut Bag).cast_const())
+        }) == ((&raw mut bags[(0) as usize] as *mut Bag).cast_const())
     );
     assert!(
         ({
@@ -1387,7 +1387,7 @@ unsafe fn main_0() -> i32 {
             } else {
                 __a
             }
-        }) == ((&mut bags[(2) as usize] as *mut Bag).cast_const())
+        }) == ((&raw mut bags[(2) as usize] as *mut Bag).cast_const())
     );
     assert!((*libcc2rs::LazyStatic::get(&raw mut copies_18)) == (0));
     object!(

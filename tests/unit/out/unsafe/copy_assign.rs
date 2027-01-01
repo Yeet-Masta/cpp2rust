@@ -132,7 +132,7 @@ impl Holder {
         for __tmp_0 in 0..2 {
             Partial::constructor_2(
                 &raw mut (*&raw mut (*this).arr)[__tmp_0],
-                LvalueRef::bind(&(*_a0).arr[__tmp_0]),
+                LvalueRef::bind((*_a0).arr.as_ptr().offset((__tmp_0) as isize) as *const Partial),
             );
         }
     }
@@ -182,7 +182,9 @@ impl HasCopyCounted {
         for __tmp_2 in 0..2 {
             CopyCounted::constructor_2(
                 &raw mut (*&raw mut (*this).arr)[__tmp_2],
-                LvalueRef::bind(&(*_a0).arr[__tmp_2]),
+                LvalueRef::bind(
+                    (*_a0).arr.as_ptr().offset((__tmp_2) as isize) as *const CopyCounted
+                ),
             );
         }
     }

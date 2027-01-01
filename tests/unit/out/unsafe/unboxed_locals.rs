@@ -424,7 +424,7 @@ pub unsafe fn copies_while_pushing_8() {
     CxxVector::reserve((&mut v).bind_lvalue(), 2_usize);
     object!(
         p,
-        Position::constructor_1((&mut v as *mut CxxVector<Position>).cast_const())
+        Position::constructor_1((&raw mut v as *mut CxxVector<Position>).cast_const())
     );
     CxxVector::push_back((&mut v).bind_lvalue(), (&mut p).bind_lvalue_const());
     CxxVector::push_back((&mut v).bind_lvalue(), (&mut p).bind_lvalue_const());

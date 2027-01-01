@@ -415,6 +415,10 @@ bool HasUserCopyConstructor(const clang::RecordDecl *decl);
 
 bool IsTriviallyCopyable(const clang::RecordDecl *decl);
 
+// Whether the class has only trivial operations to copy or move it, but its
+// copy constructor is deleted.
+bool IsTriviallyCopyableButDeleted(const clang::RecordDecl *decl);
+
 bool RecordHasOnlyReferenceFields(const clang::RecordDecl *decl);
 
 bool HasDefaultedCopyAssignment(const clang::RecordDecl *decl);

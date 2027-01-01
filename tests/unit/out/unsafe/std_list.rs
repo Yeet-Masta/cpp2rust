@@ -195,7 +195,7 @@ pub unsafe fn operator_ne_0(
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_equal_to_int_ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std_equal_to_int_ {
     pub unsafe fn operator_call(
@@ -215,7 +215,7 @@ impl std_equal_to_int_ {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_greater_int_ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std_greater_int_ {
     pub unsafe fn operator_call(
@@ -235,7 +235,7 @@ impl std_greater_int_ {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_less_int_ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std_less_int_ {
     pub unsafe fn operator_call(
@@ -255,7 +255,7 @@ impl std_less_int_ {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_less_std_basic_string_char__ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std_less_std_basic_string_char__ {
     pub unsafe fn operator_call(
@@ -275,7 +275,7 @@ impl std_less_std_basic_string_char__ {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_allocator_arg_t {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 pub unsafe fn __cpp2rust_new_node_2(
     allocator: LvalueRef<Const<CxxAllocator<i32>>>,
@@ -3287,7 +3287,7 @@ pub unsafe fn operator_lt_27(
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_default_delete_int_ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std_default_delete_int_ {
     pub unsafe fn operator_call(this: LvalueRef<Const<Self>>, mut p: *mut i32) {

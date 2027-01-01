@@ -1183,6 +1183,8 @@ void ConverterRefCount::ConvertGlobalVarDecl(clang::VarDecl *decl) {
       return;
     }
   }
+  NoteDefinition(GetNamedDeclAsString(decl));
+  NoteReferences(decl->getInit());
   StrCat(IsThreadLocal(decl) ? "libcc2rs::thread_static!"
          : UsesThreads()     ? "libcc2rs::shared_static!"
                              : "thread_local!");

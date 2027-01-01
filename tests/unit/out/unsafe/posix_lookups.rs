@@ -67,7 +67,7 @@ pub unsafe fn trees_3() {
     let mut x: i32 = 9;
     let mut f: *mut *mut i32 = libcc2rs::tfind(
         (&mut x as *mut i32) as *const ::libc::c_void,
-        (&mut root as *mut *mut ::libc::c_void).cast_const(),
+        (&raw mut root as *mut *mut ::libc::c_void).cast_const(),
         std::mem::transmute::<
             Option<unsafe fn(*const ::libc::c_void, *const ::libc::c_void) -> i32>,
             Option<unsafe extern "C" fn(*const ::libc::c_void, *const ::libc::c_void) -> i32>,
@@ -99,7 +99,7 @@ pub unsafe fn trees_3() {
         (c"%d\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
         ((libcc2rs::tfind(
             (&mut x as *mut i32) as *const ::libc::c_void,
-            (&mut root as *mut *mut ::libc::c_void).cast_const(),
+            (&raw mut root as *mut *mut ::libc::c_void).cast_const(),
             std::mem::transmute::<
                 Option<unsafe fn(*const ::libc::c_void, *const ::libc::c_void) -> i32>,
                 Option<unsafe extern "C" fn(*const ::libc::c_void, *const ::libc::c_void) -> i32>,

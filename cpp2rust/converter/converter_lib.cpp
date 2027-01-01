@@ -2099,6 +2099,11 @@ bool IsTriviallyCopyable(const clang::RecordDecl *decl) {
   return cxx->isTriviallyCopyable();
 }
 
+bool IsTriviallyCopyableButDeleted(const clang::RecordDecl *decl) {
+  auto *cxx = clang::dyn_cast<clang::CXXRecordDecl>(decl);
+  return cxx && cxx->isTriviallyCopyable() && !HasCallableCopyConstructor(cxx);
+}
+
 bool RecordHasOnlyReferenceFields(const clang::RecordDecl *decl) {
   for (auto *field : GetAllFields(decl)) {
     if (!field->getType()->isReferenceType()) {
@@ -2754,6 +2759,24 @@ static std::string GetLocationID(const clang::Decl *decl) {
   return id + GetFileOfDecl(decl);
 }
 
+// The names of the functions and types that declare a type or variable, which
+// differ if the file is included more than once, with other macros.
+static std::string GetContextID(const clang::Decl *decl) {
+  std::string id;
+  if (!clang::isa<clang::TagDecl, clang::VarDecl>(decl) ||
+      clang::isa<clang::ParmVarDecl>(decl)) {
+    return id;
+  }
+  for (auto *context = decl->getDeclContext();
+       context->isFunctionOrMethod() || context->isRecord();
+       context = context->getParent()) {
+    if (auto *named = clang::dyn_cast<clang::NamedDecl>(context)) {
+      id += ':' + named->getNameAsString();
+    }
+  }
+  return id;
+}
+
 static std::string GetParamSignature(const clang::Decl *decl) {
   std::string args;
   if (auto fdecl = clang::dyn_cast<clang::FunctionDecl>(decl)) {
@@ -2896,7 +2919,7 @@ std::string GetID(const clang::Decl *decl) {
     return *std::move(name);
   }
   return GetLexicalSpecializationID(decl) + GetLocationID(decl) +
-         GetParamSignature(decl);
+         GetContextID(decl) + GetParamSignature(decl);
 }
 
 std::string GetDistinctName(std::string name, const clang::NamedDecl *decl) {
@@ -3790,6 +3813,9 @@ public:
     return failed_;
   }
 
+  // Those whose templates are defined, which weren't instantiated.
+  llvm::ArrayRef<clang::FunctionDecl *> GetMissing() const { return missing_; }
+
   bool shouldVisitTemplateInstantiations() const { return true; }
 
   bool shouldVisitImplicitCode() const { return true; }
@@ -3842,11 +3868,13 @@ private:
     if (auto *function = clang::dyn_cast<clang::FunctionDecl>(decl);
         function &&
         (function->isTemplateInstantiation() || function->isDefaulted())) {
-      // It failed before, or wasn't instantiated because of an error.
       auto *pattern = function->getTemplateInstantiationPattern();
-      if (function->isDeleted() ||
-          (pattern && pattern->isDefined() && !function->isDefined() &&
-           IsUserDefinedDecl(function))) {
+      bool missing = pattern && pattern->isDefined() &&
+                     !function->isDefined() && IsUserDefinedDecl(function);
+      if (missing) {
+        missing_.push_back(function);
+      }
+      if (missing || function->isDeleted()) {
         failed_.insert(current_);
       }
       if (auto *definition = function->getDefinition()) {
@@ -3865,6 +3893,7 @@ private:
 
   clang::FunctionDecl *current_ = nullptr;
   llvm::SmallVector<clang::FunctionDecl *> pending_;
+  llvm::SmallVector<clang::FunctionDecl *> missing_;
   llvm::SmallPtrSet<clang::FunctionDecl *, 8> seen_;
   llvm::SmallPtrSet<clang::FunctionDecl *, 8> failed_;
   llvm::DenseMap<clang::FunctionDecl *,
@@ -3875,7 +3904,26 @@ private:
 
 // The members of a class template that can't be instantiated, as the copy
 // constructor of a map whose values can't be copied, don't exist.
-static void DeleteFailedInstantiations(clang::FunctionDecl *function) {
+static void DeleteFailedInstantiations(clang::Sema &sema,
+                                       clang::FunctionDecl *function) {
+  // The instantiations that follow an error are skipped, though they may be
+  // valid.
+  llvm::SmallPtrSet<clang::FunctionDecl *, 8> tried;
+  for (bool any = true; any;) {
+    any = false;
+    for (auto *missing : UsedFunctions(function).GetMissing()) {
+      if (missing->isDefined() || !tried.insert(missing).second) {
+        continue;
+      }
+      any = true;
+      RuleDecls::Trial trial(sema);
+      clang::Sema::GlobalEagerInstantiationScope instantiations(
+          sema, /*Enabled=*/true, /*AtEndOfTU=*/false);
+      sema.InstantiateFunctionDefinition(missing->getLocation(), missing,
+                                         /*Recursive=*/true);
+      instantiations.perform();
+    }
+  }
   for (auto *failed : UsedFunctions(function).GetFailed()) {
     failed->setBody(nullptr);
     failed->setDeletedAsWritten(true);
@@ -3925,7 +3973,7 @@ void DefineImplicitMembers(clang::Sema &sema, clang::CXXRecordDecl *decl) {
       instantiations.perform();
     }
     if (trial.failed() || errors.hasErrorOccurred()) {
-      DeleteFailedInstantiations(fn);
+      DeleteFailedInstantiations(sema, fn);
       fn->setDeletedAsWritten(true);
     }
   };

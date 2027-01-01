@@ -140,7 +140,7 @@ impl Default for std___cpp2rust_atomic_object_int_ {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_three_way_comparable]
-#[derive(CppRecord, Destructible, TriviallyDestructible)]
+#[derive(Copy, Clone, CppRecord, Destructible, TriviallyDestructible)]
 pub struct std_atomic_int_ {
     pub __base: std___cpp2rust_atomic_integer_int__std___cpp2rust_atomic_object_int__,
 }
@@ -256,7 +256,7 @@ impl Destructible for std_exception {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_allocator_arg_t {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 pub unsafe fn __invoke_2(f: RvalueRef<FnPtr<fn()>>) {
     let f = f.as_ptr() as *mut FnPtr<fn()>;
@@ -278,7 +278,7 @@ pub unsafe fn __invoke_3(f: RvalueRef<FnPtr<fn()>>) {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std___cpp2rust_indices__ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -287,11 +287,11 @@ pub struct std___cpp2rust_indices__ {
 #[is_three_way_comparable]
 #[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
 pub struct std_tuple__ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std_tuple__ {
     pub unsafe fn constructor_1(this: *mut Self) {
-        this.write(<Self as Default>::default());
+        _ = <Self as Default>::default();
     }
     pub unsafe fn swap(this: LvalueRef<Self>, _a0: LvalueRef<std_tuple__>) {
         let this = this.as_ptr() as *mut std_tuple__;
@@ -300,7 +300,11 @@ impl std_tuple__ {
 }
 impl Default for std_tuple__ {
     fn default() -> Self {
-        unsafe { std_tuple__ { __empty: 0 } }
+        unsafe {
+            std_tuple__ {
+                __empty: EmptyObject::new(),
+            }
+        }
     }
 }
 #[repr(C)]
@@ -1364,7 +1368,7 @@ static mut category_9: libcc2rs::LazyStatic<std___cpp2rust_system_category> =
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_default_delete_std___cpp2rust_thread_main_ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std_default_delete_std___cpp2rust_thread_main_ {
     pub unsafe fn operator_call(
@@ -1393,7 +1397,7 @@ impl std_default_delete_std___cpp2rust_thread_main_ {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_default_delete_int_ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std_default_delete_int_ {
     pub unsafe fn operator_call(this: LvalueRef<Const<Self>>, mut p: *mut i32) {

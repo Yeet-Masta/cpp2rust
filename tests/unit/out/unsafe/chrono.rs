@@ -252,7 +252,7 @@ impl std_chrono_time_point_std_chrono_steady_clock__std_chrono_duration_long__st
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_chrono_duration_values_long_ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std_chrono_duration_values_long_ {
     pub unsafe fn zero() -> i64 {
@@ -791,7 +791,7 @@ pub static mut is_steady_18: libcc2rs::LazyStatic<bool> =
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_chrono_system_clock {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std_chrono_system_clock {
     pub unsafe fn now ( ) -> std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1000000000___{
@@ -840,7 +840,7 @@ pub static mut is_steady_19: libcc2rs::LazyStatic<bool> =
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_chrono_steady_clock {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std_chrono_steady_clock {
     pub unsafe fn now ( ) -> std_chrono_time_point_std_chrono_steady_clock__std_chrono_duration_long__std_ratio_1__1000000000___{
@@ -932,7 +932,7 @@ pub unsafe fn sleep_for_24(time: LvalueRef<Const<std_chrono_duration_long__std_r
         &raw const ns,
     ))) % (1000000000_i64);
     'loop_: while (libc::nanosleep(
-        (&mut left as *mut ::libc::timespec).cast_const(),
+        (&raw mut left as *mut ::libc::timespec).cast_const(),
         &mut left as *mut ::libc::timespec,
     )) != (0)
     {}

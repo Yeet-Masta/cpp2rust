@@ -45,7 +45,7 @@ pub unsafe fn check_name_0(mut addr: *mut libc::sockaddr, mut expected: libc::so
     assert!(
         (libc::connect(
             sender,
-            ((&mut local as *mut libc::sockaddr_storage) as *mut libc::sockaddr).cast_const(),
+            ((&raw mut local as *mut libc::sockaddr_storage) as *mut libc::sockaddr).cast_const(),
             len
         )) == (0)
     );

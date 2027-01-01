@@ -14,11 +14,10 @@ use std::rc::Rc;
 #[derive(Clone, VaArg, CppRecord, Memberwise, MoveAssignable)]
 #[memberwise(copy_assign)]
 pub struct B {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl B {
     pub unsafe fn constructor_1(this: *mut Self) {
-        (&raw mut (*this).__empty).write(0);
         libc::printf(c"B ".as_ptr() as *const libc::c_char);
     }
 }
@@ -35,11 +34,10 @@ impl Destructible for B {
 #[derive(Clone, VaArg, CppRecord, Memberwise, MoveAssignable)]
 #[memberwise(copy_assign)]
 pub struct M {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl M {
     pub unsafe fn constructor_1(this: *mut Self) {
-        (&raw mut (*this).__empty).write(0);
         libc::printf(c"M ".as_ptr() as *const libc::c_char);
     }
 }
@@ -56,12 +54,12 @@ impl Destructible for M {
 #[derive(Clone, VaArg, CppRecord, Memberwise, MoveAssignable)]
 #[memberwise(copy_assign)]
 pub struct D {
-    pub __base: B,
+    pub __base: EmptyBase<B>,
     pub m: M,
 }
 impl D {
     pub unsafe fn constructor_1(this: *mut Self) {
-        B::constructor_1(&raw mut (*this).__base);
+        B::constructor_1((&raw const (*this).__base).cast_mut().cast::<B>());
         M::constructor_1(&raw mut (*this).m);
         libc::printf(c"D ".as_ptr() as *const libc::c_char);
     }

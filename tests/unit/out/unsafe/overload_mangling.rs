@@ -22,7 +22,7 @@ pub unsafe fn twice_2(mut n: i32) -> i32 {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct Access_S_ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl Access_S_ {
     pub unsafe fn get_1(this: LvalueRef<Self>, mut p: *mut S) -> i32 {
@@ -269,7 +269,7 @@ unsafe fn main_0() -> i32 {
     };
     assert!((z) == (6));
     let mut a: Access_S_ = <Access_S_>::default();
-    let mut cs: *const S = (&mut s as *mut S).cast_const();
+    let mut cs: *const S = (&raw mut s as *mut S).cast_const();
     let cr: *const S = &s;
     assert!((Access_S_::get_1(LvalueRef::bind(&raw mut a), &mut s as *mut S,)) == (100));
     assert!((Access_S_::get_2(LvalueRef::bind(&raw mut a), cs,)) == (101));

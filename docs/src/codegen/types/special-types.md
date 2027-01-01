@@ -37,7 +37,7 @@ object!(x1, (P), |x1| {
 assign!(x1 = RvalueRef(x2));
 ```
 
-An empty class is not empty in Rust, as every field takes storage. A
+An empty class is not empty in Rust, unless it is a base in the unsafe model. A
 `unique_ptr` therefore has no field for a deleter without state, and has the
 size of a pointer.
 

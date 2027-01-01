@@ -15,7 +15,7 @@ pub static mut calls_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| u
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct p3_2_static_member_is_ordinary_pointer_HasStaticMembers {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl p3_2_static_member_is_ordinary_pointer_HasStaticMembers {
     pub unsafe fn run() {

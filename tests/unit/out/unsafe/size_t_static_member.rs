@@ -14,7 +14,7 @@ pub static mut c_0: std::cell::LazyCell<usize> = std::cell::LazyCell::new(|| uns
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct S {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 pub static mut table_size_1: std::cell::LazyCell<usize> =
     std::cell::LazyCell::new(|| unsafe { 256_usize });
@@ -24,7 +24,7 @@ pub static mut table_size_1: std::cell::LazyCell<usize> =
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct Table_char_ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 pub fn main() {
     unsafe {

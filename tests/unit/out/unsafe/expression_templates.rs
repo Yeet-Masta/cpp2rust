@@ -13,7 +13,7 @@ use std::rc::Rc;
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct Expr_V_ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl Expr_V_ {
     pub unsafe fn self_(this: LvalueRef<Const<Self>>) -> LvalueRef<Const<V>> {
@@ -27,7 +27,7 @@ impl Expr_V_ {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct Expr_Add_V__V__ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl Expr_Add_V__V__ {
     pub unsafe fn self_(this: LvalueRef<Const<Self>>) -> LvalueRef<Const<Add_V__V_>> {
@@ -41,7 +41,7 @@ impl Expr_Add_V__V__ {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct Expr_Add_Add_V__V___V__ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl Expr_Add_Add_V__V___V__ {
     pub unsafe fn self_(this: LvalueRef<Const<Self>>) -> LvalueRef<Const<Add_Add_V__V___V_>> {
@@ -57,7 +57,7 @@ impl Expr_Add_Add_V__V___V__ {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct Expr_Add_V__Add_V__V___ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl Expr_Add_V__Add_V__V___ {
     pub unsafe fn self_(this: LvalueRef<Const<Self>>) -> LvalueRef<Const<Add_V__Add_V__V__>> {
@@ -70,7 +70,6 @@ impl Expr_Add_V__Add_V__V___ {
 impl V {
     pub unsafe fn constructor_2_1(this: *mut Self, e: LvalueRef<Const<Expr_Add_V__V__>>) {
         let e = e.as_ptr() as *const Expr_Add_V__V__;
-        (&raw mut (*this).__base).write(<Expr_V_>::default());
         (&raw mut (*this).x).write([0_f64; 2]);
         {
             let mut i: i32 = 0;
@@ -93,7 +92,6 @@ impl V {
 impl V {
     pub unsafe fn constructor_2_2(this: *mut Self, e: LvalueRef<Const<Expr_Add_Add_V__V___V__>>) {
         let e = e.as_ptr() as *const Expr_Add_Add_V__V___V__;
-        (&raw mut (*this).__base).write(<Expr_V_>::default());
         (&raw mut (*this).x).write([0_f64; 2]);
         {
             let mut i: i32 = 0;
@@ -118,7 +116,6 @@ impl V {
 impl V {
     pub unsafe fn constructor_2_3(this: *mut Self, e: LvalueRef<Const<Expr_Add_V__Add_V__V___>>) {
         let e = e.as_ptr() as *const Expr_Add_V__Add_V__V___;
-        (&raw mut (*this).__base).write(<Expr_V_>::default());
         (&raw mut (*this).x).write([0_f64; 2]);
         {
             let mut i: i32 = 0;
@@ -146,12 +143,11 @@ impl V {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
 pub struct V {
-    pub __base: Expr_V_,
+    pub __base: EmptyBase<Expr_V_>,
     pub x: [f64; 2],
 }
 impl V {
     pub unsafe fn constructor_1(this: *mut Self, mut a: f64, mut b: f64) {
-        (&raw mut (*this).__base).write(<Expr_V_>::default());
         (&raw mut (*this).x).write([a, b]);
     }
     pub unsafe fn at(this: LvalueRef<Const<Self>>, mut i: i32) -> f64 {
@@ -165,7 +161,7 @@ impl V {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
 pub struct Add_V__V_ {
-    pub __base: Expr_Add_V__V__,
+    pub __base: EmptyBase<Expr_Add_V__V__>,
     pub l: *const V,
     pub r: *const V,
 }
@@ -173,7 +169,6 @@ impl Add_V__V_ {
     pub unsafe fn constructor_1(this: *mut Self, l: LvalueRef<Const<V>>, r: LvalueRef<Const<V>>) {
         let l = l.as_ptr() as *const V;
         let r = r.as_ptr() as *const V;
-        (&raw mut (*this).__base).write(<Expr_Add_V__V__>::default());
         (&raw mut (*this).l).write(l);
         (&raw mut (*this).r).write(r);
     }
@@ -189,7 +184,7 @@ impl Add_V__V_ {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
 pub struct Add_Add_V__V___V_ {
-    pub __base: Expr_Add_Add_V__V___V__,
+    pub __base: EmptyBase<Expr_Add_Add_V__V___V__>,
     pub l: *const Add_V__V_,
     pub r: *const V,
 }
@@ -201,7 +196,6 @@ impl Add_Add_V__V___V_ {
     ) {
         let l = l.as_ptr() as *const Add_V__V_;
         let r = r.as_ptr() as *const V;
-        (&raw mut (*this).__base).write(<Expr_Add_Add_V__V___V__>::default());
         (&raw mut (*this).l).write(l);
         (&raw mut (*this).r).write(r);
     }
@@ -217,7 +211,7 @@ impl Add_Add_V__V___V_ {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
 pub struct Add_V__Add_V__V__ {
-    pub __base: Expr_Add_V__Add_V__V___,
+    pub __base: EmptyBase<Expr_Add_V__Add_V__V___>,
     pub l: *const V,
     pub r: *const Add_V__V_,
 }
@@ -229,7 +223,6 @@ impl Add_V__Add_V__V__ {
     ) {
         let l = l.as_ptr() as *const V;
         let r = r.as_ptr() as *const Add_V__V_;
-        (&raw mut (*this).__base).write(<Expr_Add_V__Add_V__V___>::default());
         (&raw mut (*this).l).write(l);
         (&raw mut (*this).r).write(r);
     }
@@ -307,13 +300,19 @@ unsafe fn main_0() -> i32 {
         V::constructor_2_1(
             c,
             LvalueRef::bind(
-                &(*(temporary!(
+                &(*(&raw const (*(temporary!(
                     __tmp_0 = {
-                        let _l: *const Expr_V_ = &a.__base;
-                        operator_add_0(LvalueRef::bind(_l), LvalueRef::bind(&b.__base))
+                        let _l: *const Expr_V_ =
+                            &(*(&raw const a.__base).cast_mut().cast::<Expr_V_>());
+                        operator_add_0(
+                            LvalueRef::bind(_l),
+                            LvalueRef::bind(&(*(&raw const b.__base).cast_mut().cast::<Expr_V_>())),
+                        )
                     }
                 )))
-                .__base,
+                .__base)
+                    .cast_mut()
+                    .cast::<Expr_Add_V__V__>()),
             ),
         )
     });
@@ -328,19 +327,32 @@ unsafe fn main_0() -> i32 {
         V::constructor_2_2(
             d,
             LvalueRef::bind(
-                &(*(temporary!(
+                &(*(&raw const (*(temporary!(
                     __tmp_1 = {
-                        let _l: *const Expr_Add_V__V__ = &(*(temporary!(
+                        let _l: *const Expr_Add_V__V__ = &(*(&raw const (*(temporary!(
                             __tmp_2 = {
-                                let _l: *const Expr_V_ = &a.__base;
-                                operator_add_0(LvalueRef::bind(_l), LvalueRef::bind(&b.__base))
+                                let _l: *const Expr_V_ =
+                                    &(*(&raw const a.__base).cast_mut().cast::<Expr_V_>());
+                                operator_add_0(
+                                    LvalueRef::bind(_l),
+                                    LvalueRef::bind(
+                                        &(*(&raw const b.__base).cast_mut().cast::<Expr_V_>()),
+                                    ),
+                                )
                             }
                         )))
-                        .__base;
-                        operator_add_1(LvalueRef::bind(_l), LvalueRef::bind(&c.__base))
+                        .__base)
+                            .cast_mut()
+                            .cast::<Expr_Add_V__V__>());
+                        operator_add_1(
+                            LvalueRef::bind(_l),
+                            LvalueRef::bind(&(*(&raw const c.__base).cast_mut().cast::<Expr_V_>())),
+                        )
                     }
                 )))
-                .__base,
+                .__base)
+                    .cast_mut()
+                    .cast::<Expr_Add_Add_V__V___V__>()),
             ),
         )
     });
@@ -355,27 +367,37 @@ unsafe fn main_0() -> i32 {
         V::constructor_2_3(
             e,
             LvalueRef::bind(
-                &(*(temporary!(
+                &(*(&raw const (*(temporary!(
                     __tmp_3 = {
-                        let _l: *const Expr_V_ = &a.__base;
+                        let _l: *const Expr_V_ =
+                            &(*(&raw const a.__base).cast_mut().cast::<Expr_V_>());
                         operator_add_2(
                             LvalueRef::bind(_l),
                             LvalueRef::bind(
-                                &(*(temporary!(
+                                &(*(&raw const (*(temporary!(
                                     __tmp_4 = {
-                                        let _l: *const Expr_V_ = &b.__base;
+                                        let _l: *const Expr_V_ =
+                                            &(*(&raw const b.__base).cast_mut().cast::<Expr_V_>());
                                         operator_add_0(
                                             LvalueRef::bind(_l),
-                                            LvalueRef::bind(&c.__base),
+                                            LvalueRef::bind(
+                                                &(*(&raw const c.__base)
+                                                    .cast_mut()
+                                                    .cast::<Expr_V_>()),
+                                            ),
                                         )
                                     }
                                 )))
-                                .__base,
+                                .__base)
+                                    .cast_mut()
+                                    .cast::<Expr_Add_V__V__>()),
                             ),
                         )
                     }
                 )))
-                .__base,
+                .__base)
+                    .cast_mut()
+                    .cast::<Expr_Add_V__Add_V__V___>()),
             ),
         )
     });

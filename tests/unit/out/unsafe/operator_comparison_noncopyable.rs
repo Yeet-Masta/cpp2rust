@@ -20,7 +20,7 @@ pub unsafe fn operator_lt_1(x: LvalueRef<Const<S>>, y: LvalueRef<Const<S>>) -> b
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(CppRecord, Destructible, TriviallyDestructible)]
+#[derive(Copy, Clone, CppRecord, Destructible, TriviallyDestructible)]
 pub struct S {
     data_: i32,
 }

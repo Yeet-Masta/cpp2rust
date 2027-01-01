@@ -10,7 +10,7 @@ use std::rc::Rc;
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(CppRecord, Destructible, TriviallyDestructible)]
+#[derive(Copy, Clone, CppRecord, Destructible, TriviallyDestructible)]
 pub struct p11_defaulted_move_constructor_is_trivial_MoveOnly {
     pub value: i32,
 }
@@ -132,7 +132,8 @@ impl p14_array_member_copied_elementwise_WithArray {
         for __tmp_2 in 0..2 {
             p14_array_member_copied_elementwise_S::constructor_2(
                 &raw mut (*&raw mut (*this).items)[__tmp_2],
-                LvalueRef::bind(&(*_a0).items[__tmp_2]),
+                LvalueRef::bind((*_a0).items.as_ptr().offset((__tmp_2) as isize)
+                    as *const p14_array_member_copied_elementwise_S),
             );
         }
     }
@@ -167,7 +168,8 @@ impl p14_array_member_copied_elementwise_WithGrid {
             for __tmp_5 in 0..2 {
                 p14_array_member_copied_elementwise_S::constructor_2(
                     &raw mut (*&raw mut (*&raw mut (*this).grid)[__tmp_4])[__tmp_5],
-                    LvalueRef::bind(&(*_a0).grid[__tmp_4][__tmp_5]),
+                    LvalueRef::bind((*_a0).grid[__tmp_4].as_ptr().offset((__tmp_5) as isize)
+                        as *const p14_array_member_copied_elementwise_S),
                 );
             }
         }

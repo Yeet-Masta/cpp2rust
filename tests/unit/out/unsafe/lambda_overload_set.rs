@@ -34,11 +34,11 @@ impl Two__lambda_at_lambda_overload_set_cpp_19_12____lambda_at_lambda_overload_s
 #[derive(Clone, VaArg, CppRecord, Destructible, CopyAssignable, MoveAssignable)]
 pub struct Over__lambda_at_lambda_overload_set_cpp_23_10____lambda_at_lambda_overload_set_cpp_27_10___Plain_
 {
+    pub __base_2: EmptyBase<Plain>,
     pub __base: FnPtr<fn(i32) -> i32>,
     pub __base_1: FnPtr<fn(*mut Vec<libc::c_char>, LvalueRef<Const<Vec<libc::c_char>>>)>,
-    pub __base_2: Plain,
 }
-impl Over__lambda_at_lambda_overload_set_cpp_23_10____lambda_at_lambda_overload_set_cpp_27_10___Plain_ { pub unsafe fn constructor_3(this: *mut Self, _a0: RvalueRef<Over__lambda_at_lambda_overload_set_cpp_23_10____lambda_at_lambda_overload_set_cpp_27_10___Plain_ >, ) { let _a0 =  _a0.as_ptr() as *mut Over__lambda_at_lambda_overload_set_cpp_23_10____lambda_at_lambda_overload_set_cpp_27_10___Plain_  ; (&raw mut (*this).__base).write(( * _a0 ) . __base .move_from() ); (&raw mut (*this).__base_1).write(( * _a0 ) . __base_1 .move_from() ); (&raw mut (*this).__base_2).write(( * _a0 ) . __base_2 ); } }
+impl Over__lambda_at_lambda_overload_set_cpp_23_10____lambda_at_lambda_overload_set_cpp_27_10___Plain_ { pub unsafe fn constructor_3(this: *mut Self, _a0: RvalueRef<Over__lambda_at_lambda_overload_set_cpp_23_10____lambda_at_lambda_overload_set_cpp_27_10___Plain_ >, ) { let _a0 =  _a0.as_ptr() as *mut Over__lambda_at_lambda_overload_set_cpp_23_10____lambda_at_lambda_overload_set_cpp_27_10___Plain_  ; (&raw mut (*this).__base).write(( * _a0 ) . __base .move_from() ); (&raw mut (*this).__base_1).write(( * _a0 ) . __base_1 .move_from() ); } }
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -73,7 +73,7 @@ pub struct Over__lambda_at_lambda_overload_set_cpp_19_12__ {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct Plain {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl Plain {
     pub unsafe fn operator_call(this: LvalueRef<Const<Self>>, mut c: libc::c_char) -> i32 {
@@ -128,7 +128,7 @@ return   * base   ;
 } , | __return: *mut Vec<libc::c_char> , s: LvalueRef<Const<Vec<libc::c_char> >>, | { let s =  s.as_ptr() as *const Vec<libc::c_char>  ; __return .write ( {let mut __s =  (pre ).clone() ; __s.append_chars((  * s   ).chars()); __s} ) ;
 return ;
 ;
-} ) .move_from() , __base_2 : <Plain >::default() , } ;
+} ) .move_from() , __base_2 : EmptyBase::new ( <Plain >::default() ) , } ;
     let _dtor_o = DestroyGuard::new(&raw mut o);
     {
         temporary!(__tmp_1: Vec<libc::c_char> = ZeroInitialization::zero_init());
@@ -148,7 +148,10 @@ return ;
                     .call(&raw mut __tmp_0, LvalueRef::bind(&mut __tmp_1))
             }))
             .as_ptr(),
-            Plain::operator_call(LvalueRef::bind(&raw const o.__base_2), 'a' as libc::c_char),
+            Plain::operator_call(
+                LvalueRef::bind(&raw const (*(&raw const o.__base_2).cast_mut().cast::<Plain>())),
+                'a' as libc::c_char,
+            ),
         )
     };
     libc::printf(

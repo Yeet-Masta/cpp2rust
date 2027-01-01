@@ -947,7 +947,7 @@ impl Destructible for std_deque_int__std_allocator_int__ {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_default_delete_int_ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std_default_delete_int_ {
     pub unsafe fn operator_call(this: LvalueRef<Const<Self>>, mut p: *mut i32) {
@@ -968,7 +968,7 @@ impl std_default_delete_int_ {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_default_delete_FromArray_ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std_default_delete_FromArray_ {
     pub unsafe fn operator_call(this: LvalueRef<Const<Self>>, mut p: *mut FromArray) {

@@ -252,7 +252,7 @@ pub static mut empty_allocations_12: libcc2rs::LazyStatic<i32> =
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct p91_move_assignment_empty_allocator_EmptyAlloc_int_ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl p91_move_assignment_empty_allocator_EmptyAlloc_int_ {
     pub unsafe fn allocate(this: LvalueRef<Self>, mut n: usize) -> *mut i32 {

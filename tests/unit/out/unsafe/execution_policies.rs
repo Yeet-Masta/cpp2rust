@@ -13,7 +13,7 @@ use std::rc::Rc;
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_greater_void_ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std_greater_void_ {
     pub unsafe fn operator_call_1_int_ref_int_ref(
@@ -53,7 +53,7 @@ impl std_greater_void_ {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_execution_sequenced_policy {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -61,7 +61,7 @@ pub struct std_execution_sequenced_policy {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_execution_parallel_policy {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -69,7 +69,7 @@ pub struct std_execution_parallel_policy {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_execution_parallel_unsequenced_policy {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 pub static mut seq_0: libcc2rs::LazyStatic<std_execution_sequenced_policy> =
     libcc2rs::LazyStatic::new(|| unsafe { <std_execution_sequenced_policy>::default() });

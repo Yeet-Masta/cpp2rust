@@ -13,7 +13,7 @@ use std::rc::Rc;
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct CommonBase {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -21,7 +21,7 @@ pub struct CommonBase {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct FirstDerived {
-    pub __base: CommonBase,
+    pub __base: EmptyBase<CommonBase>,
     pub value: i32,
 }
 #[repr(C)]
@@ -30,7 +30,7 @@ pub struct FirstDerived {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct SecondDerived {
-    pub __base: CommonBase,
+    pub __base: EmptyBase<CommonBase>,
     pub value: i32,
 }
 pub fn main() {

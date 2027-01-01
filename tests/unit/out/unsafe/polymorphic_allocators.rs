@@ -495,7 +495,7 @@ impl IteratorTraits
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_piecewise_construct_t {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -503,7 +503,7 @@ pub struct std_piecewise_construct_t {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_allocator_arg_t {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 pub static mut allocator_arg_0: libcc2rs::LazyStatic<std_allocator_arg_t> =
     libcc2rs::LazyStatic::new(|| unsafe { <std_allocator_arg_t>::default() });
@@ -515,7 +515,7 @@ pub static mut allocator_arg_0: libcc2rs::LazyStatic<std_allocator_arg_t> =
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std___cpp2rust_passes_allocator_std_pmr_polymorphic_allocator_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char____
 {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std___cpp2rust_passes_allocator_std_pmr_polymorphic_allocator_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char____ { pub unsafe fn get ( allocator: LvalueRef<Const<std_pmr_polymorphic_allocator_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char___ >>, ) -> LvalueRef<Const<std_pmr_polymorphic_allocator_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char___ >> { let allocator =  allocator.as_ptr() as *const std_pmr_polymorphic_allocator_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char___  ; return LvalueRef ::bind ( allocator ) ;
 } }
@@ -527,7 +527,7 @@ impl std___cpp2rust_passes_allocator_std_pmr_polymorphic_allocator_std_basic_str
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std___cpp2rust_passes_allocator_std_pmr_polymorphic_allocator_std_pair_const_int__std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char_____
 {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std___cpp2rust_passes_allocator_std_pmr_polymorphic_allocator_std_pair_const_int__std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char_____ { pub unsafe fn get ( allocator: LvalueRef<Const<std_pmr_polymorphic_allocator_std_pair_const_int__std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char____ >>, ) -> LvalueRef<Const<std_pmr_polymorphic_allocator_std_pair_const_int__std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char____ >> { let allocator =  allocator.as_ptr() as *const std_pmr_polymorphic_allocator_std_pair_const_int__std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char____  ; return LvalueRef ::bind ( allocator ) ;
 } }
@@ -539,7 +539,7 @@ impl std___cpp2rust_passes_allocator_std_pmr_polymorphic_allocator_std_pair_cons
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std___cpp2rust_passes_allocator_std_pmr_polymorphic_allocator_std_pair_const_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char____int___
 {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std___cpp2rust_passes_allocator_std_pmr_polymorphic_allocator_std_pair_const_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char____int___ { pub unsafe fn get ( allocator: LvalueRef<Const<std_pmr_polymorphic_allocator_std_pair_const_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char____int__ >>, ) -> LvalueRef<Const<std_pmr_polymorphic_allocator_std_pair_const_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char____int__ >> { let allocator =  allocator.as_ptr() as *const std_pmr_polymorphic_allocator_std_pair_const_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char____int__  ; return LvalueRef ::bind ( allocator ) ;
 } }
@@ -550,7 +550,7 @@ impl std___cpp2rust_passes_allocator_std_pmr_polymorphic_allocator_std_pair_cons
 #[is_three_way_comparable]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std___cpp2rust_passes_allocator_std_pmr_polymorphic_allocator_int__ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std___cpp2rust_passes_allocator_std_pmr_polymorphic_allocator_int__ {
     pub unsafe fn get(
@@ -568,7 +568,7 @@ impl std___cpp2rust_passes_allocator_std_pmr_polymorphic_allocator_int__ {
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std___cpp2rust_passes_allocator_std_pmr_polymorphic_allocator_std_pair_const_int__int___
 {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std___cpp2rust_passes_allocator_std_pmr_polymorphic_allocator_std_pair_const_int__int___ {
     pub unsafe fn get(
@@ -585,7 +585,7 @@ impl std___cpp2rust_passes_allocator_std_pmr_polymorphic_allocator_std_pair_cons
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std___cpp2rust_mapped {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -593,7 +593,7 @@ pub struct std___cpp2rust_mapped {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std___cpp2rust_using_allocator_int_ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std___cpp2rust_using_allocator_int_ {
     pub unsafe fn make_1_class_std_pmr_polymorphic_allocator_int__const_int_ref(
@@ -735,7 +735,7 @@ impl std___cpp2rust_using_allocator_int_ {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std___cpp2rust_using_allocator_char_ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std___cpp2rust_using_allocator_char_ {
     pub unsafe fn make_1_class_std_pmr_polymorphic_allocator_char_(
@@ -755,7 +755,7 @@ impl std___cpp2rust_using_allocator_char_ {
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std___cpp2rust_using_allocator_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char___
 {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std___cpp2rust_using_allocator_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char___ { pub unsafe fn make_1_class_std_pmr_polymorphic_allocator_class_std_basic_string_char__struct_std_char_traits_char___class_std_pmr_polymorphic_allocator_char______const_char__ref_arr47arr ( __return: *mut std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char__ , allocator: LvalueRef<Const<std_pmr_polymorphic_allocator_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char___ >>, args : *const [ libc::c_char ; 47] , ) { let allocator =  allocator.as_ptr() as *const std_pmr_polymorphic_allocator_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char___  ; { { { temporary!(__tmp_0: std_pmr_polymorphic_allocator_char_ = ZeroInitialization::zero_init());std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char__::constructor_10(__return, ( * args ) .as_ptr() , LvalueRef::bind(temporary!(__tmp_0, std_pmr_polymorphic_allocator_char_::constructor_4_1(&raw mut __tmp_0, LvalueRef::bind(allocator )) ) )) } ;
 return ;
@@ -801,7 +801,7 @@ return ;
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std___cpp2rust_using_allocator_std_pair_const_int__std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char____
 {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std___cpp2rust_using_allocator_std_pair_const_int__std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char____ { pub unsafe fn make_2_class_std_pmr_polymorphic_allocator_struct_std_pair_const_int__class_std_basic_string_char__struct_std_char_traits_char___class_std_pmr_polymorphic_allocator_char________const_int_class_std_basic_string_char__struct_std_char_traits_char___class_std_pmr_polymorphic_allocator_char___ ( __return: *mut (i32, std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char__) , allocator: LvalueRef<Const<std_pmr_polymorphic_allocator_std_pair_const_int__std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char____ >>, first: RvalueRef<Const<i32 >>, second: RvalueRef<std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char__ >, ) { let allocator =  allocator.as_ptr() as *const std_pmr_polymorphic_allocator_std_pair_const_int__std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char____  ; let first =  first.as_ptr() as *const i32  ; let second =  second.as_ptr() as *mut std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char__  ; { (&raw mut (*__return).0).write(std___cpp2rust_using_allocator_int_::make_1_class_std_pmr_polymorphic_allocator_struct_std_pair_const_int__class_std_basic_string_char__struct_std_char_traits_char___class_std_pmr_polymorphic_allocator_char________const_int ( LvalueRef ::bind ( allocator ) , RvalueRef ::bind ( first ) , ) ) ;
 std___cpp2rust_using_allocator_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char___::make_1_class_std_pmr_polymorphic_allocator_struct_std_pair_const_int__class_std_basic_string_char__struct_std_char_traits_char___class_std_pmr_polymorphic_allocator_char________class_std_basic_string_char__struct_std_char_traits_char___class_std_pmr_polymorphic_allocator_char___ ( &raw mut (*__return).1 , LvalueRef ::bind ( allocator ) , RvalueRef ::bind ( second ) , ) ;
@@ -842,7 +842,7 @@ return ;
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std___cpp2rust_using_allocator_std_pair_const_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char____int__
 {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std___cpp2rust_using_allocator_std_pair_const_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char____int__ { pub unsafe fn make_2_class_std_pmr_polymorphic_allocator_struct_std_pair_const_class_std_basic_string_char__struct_std_char_traits_char___class_std_pmr_polymorphic_allocator_char_____int____const_class_std_basic_string_char__struct_std_char_traits_char___class_std_pmr_polymorphic_allocator_char____ref_int_ref ( __return: *mut (std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char__, i32) , allocator: LvalueRef<Const<std_pmr_polymorphic_allocator_std_pair_const_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char____int__ >>, first: LvalueRef<Const<std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char__ >>, second: LvalueRef<i32 >, ) { let allocator =  allocator.as_ptr() as *const std_pmr_polymorphic_allocator_std_pair_const_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char____int__  ; let first =  first.as_ptr() as *const std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char__  ; let second =  second.as_ptr() as *mut i32  ; { std___cpp2rust_using_allocator_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char___::make_1_class_std_pmr_polymorphic_allocator_struct_std_pair_const_class_std_basic_string_char__struct_std_char_traits_char___class_std_pmr_polymorphic_allocator_char_____int____const_class_std_basic_string_char__struct_std_char_traits_char___class_std_pmr_polymorphic_allocator_char____ref ( &raw mut (*__return).0 , LvalueRef ::bind ( allocator ) , LvalueRef ::bind ( first ) , ) ;
 (&raw mut (*__return).1).write(std___cpp2rust_using_allocator_int_::make_1_class_std_pmr_polymorphic_allocator_struct_std_pair_const_class_std_basic_string_char__struct_std_char_traits_char___class_std_pmr_polymorphic_allocator_char_____int____int_ref ( LvalueRef ::bind ( allocator ) , LvalueRef ::bind ( second ) , ) ) ;
@@ -872,7 +872,7 @@ return ;
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std___cpp2rust_using_allocator_std_pair_const_int__int__ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std___cpp2rust_using_allocator_std_pair_const_int__int__ {
     pub unsafe fn make_2_class_std_pmr_polymorphic_allocator_struct_std_pair_const_int__int____const_int_ref_const_int_ref(
@@ -2037,7 +2037,7 @@ pub unsafe fn __cpp2rust_copy_allocator_83(
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_equal_to_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char___
 {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl
     std_equal_to_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char___
@@ -2070,7 +2070,7 @@ impl
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_less_int_ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std_less_int_ {
     pub unsafe fn operator_call(
@@ -2090,7 +2090,7 @@ impl std_less_int_ {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std___cpp2rust_key_of_set_int_ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std___cpp2rust_key_of_set_int_ {
     pub unsafe fn key(value: LvalueRef<Const<i32>>) -> LvalueRef<Const<i32>> {
@@ -2105,7 +2105,7 @@ impl std___cpp2rust_key_of_set_int_ {
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std___cpp2rust_key_of_map_int__std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char___
 {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std___cpp2rust_key_of_map_int__std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char___ { pub unsafe fn key ( value: LvalueRef<Const<(i32, std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char__) >>, ) -> LvalueRef<Const<i32 >> { let value =  value.as_ptr() as *const (i32, std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char__)  ; return LvalueRef ::bind ( & (  * value   ).0 ) ;
 } }
@@ -2116,7 +2116,7 @@ impl std___cpp2rust_key_of_map_int__std_basic_string_char__std_char_traits_char_
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std___cpp2rust_key_of_map_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char____int_
 {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std___cpp2rust_key_of_map_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char____int_ { pub unsafe fn key ( value: LvalueRef<Const<(std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char__, i32) >>, ) -> LvalueRef<Const<std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char__ >> { let value =  value.as_ptr() as *const (std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char__, i32)  ; return LvalueRef ::bind ( & (  * value   ).0 ) ;
 } }
@@ -2126,7 +2126,7 @@ impl std___cpp2rust_key_of_map_std_basic_string_char__std_char_traits_char___std
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std___cpp2rust_key_of_map_int__int_ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std___cpp2rust_key_of_map_int__int_ {
     pub unsafe fn key(value: LvalueRef<Const<(i32, i32)>>) -> LvalueRef<Const<i32>> {
@@ -3623,7 +3623,7 @@ pub struct __pthread_mutex_s {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_hash_std_basic_string_char__std_char_traits_char___std_allocator_char___ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -3632,7 +3632,7 @@ pub struct std_hash_std_basic_string_char__std_char_traits_char___std_allocator_
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_hash_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char___
 {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std_hash_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char___ {
     pub unsafe fn operator_call_1_class_std_basic_string_char_(
@@ -4503,7 +4503,7 @@ impl Default for std___cpp2rust_atomic_object_std_pmr_memory_resource_ptr_ {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_three_way_comparable]
-#[derive(CppRecord, Destructible, TriviallyDestructible)]
+#[derive(Copy, Clone, CppRecord, Destructible, TriviallyDestructible)]
 pub struct std_atomic_std_pmr_memory_resource_ptr_ { pub __base : std___cpp2rust_atomic_pointer_std_pmr_memory_resource_ptr__std___cpp2rust_atomic_object_std_pmr_memory_resource_ptr__ , }
 impl std_atomic_std_pmr_memory_resource_ptr_ {
     pub unsafe fn constructor_1(this: *mut Self) {
@@ -7984,7 +7984,7 @@ impl Destructible for std___cpp2rust_tree_int__std_pair_const_int__std_basic_str
 if !__p.is_null() { ::std::mem::drop(Box::from_raw(__p)) } } ;
 } }
 impl CopyAssignable for std___cpp2rust_tree_int__std_pair_const_int__std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char_____std___cpp2rust_key_of_map_int__std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char_____std_less_int___std_pmr_polymorphic_allocator_std_pair_const_int__std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char______true_ { unsafe fn copy_assign ( this: LvalueRef<Self> , other: LvalueRef<Const<std___cpp2rust_tree_int__std_pair_const_int__std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char_____std___cpp2rust_key_of_map_int__std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char_____std_less_int___std_pmr_polymorphic_allocator_std_pair_const_int__std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char______true_ >>, ) -> LvalueRef<std___cpp2rust_tree_int__std_pair_const_int__std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char_____std___cpp2rust_key_of_map_int__std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char_____std_less_int___std_pmr_polymorphic_allocator_std_pair_const_int__std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char______true_ > { let this =  this.as_ptr() as *mut std___cpp2rust_tree_int__std_pair_const_int__std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char_____std___cpp2rust_key_of_map_int__std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char_____std_less_int___std_pmr_polymorphic_allocator_std_pair_const_int__std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char______true_  ; let other =  other.as_ptr() as *const std___cpp2rust_tree_int__std_pair_const_int__std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char_____std___cpp2rust_key_of_map_int__std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char_____std_less_int___std_pmr_polymorphic_allocator_std_pair_const_int__std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char______true_  ; if   ( ( this ) .cast_const() ) != (   other   )   { std___cpp2rust_tree_int__std_pair_const_int__std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char_____std___cpp2rust_key_of_map_int__std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char_____std_less_int___std_pmr_polymorphic_allocator_std_pair_const_int__std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char______true_::clear ( LvalueRef::bind(this ) , ) ;
-( * this ) . compare_ = ( * other ) . compare_ ;
+_ = ( &raw const ( * this ) . compare_ , ( * other ) . compare_ ) ;
   { let _allocator: *mut std_pmr_polymorphic_allocator_std_pair_const_int__std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char____  = & mut ( * this ) . allocator_ ; let _other: *const std_pmr_polymorphic_allocator_std_pair_const_int__std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char____  = & ( * other ) . allocator_ ; __cpp2rust_copy_allocator_80 ( LvalueRef ::bind ( _allocator ) , LvalueRef ::bind ( _other ) , ) }   ;
 std___cpp2rust_tree_int__std_pair_const_int__std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char_____std___cpp2rust_key_of_map_int__std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char_____std_less_int___std_pmr_polymorphic_allocator_std_pair_const_int__std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char______true_::__copy_from ( LvalueRef::bind(this ) , LvalueRef ::bind ( other ) , ) ;
 } return LvalueRef ::bind ( & mut ( * this ) ) ;
@@ -7994,7 +7994,7 @@ if   { let _a: *const std_pmr_polymorphic_allocator_std_pair_const_int__std_basi
 swap((& mut ( * this ) . header_ ).bind_lvalue(), (& mut ( * other ) . header_ ).bind_lvalue()) ;
 swap(((& mut ( * this ) . size_  as *mut usize).cast::<u64>()).bind_lvalue(), ((& mut ( * other ) . size_  as *mut usize).cast::<u64>()).bind_lvalue()) ;
 } else { std___cpp2rust_tree_int__std_pair_const_int__std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char_____std___cpp2rust_key_of_map_int__std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char_____std_less_int___std_pmr_polymorphic_allocator_std_pair_const_int__std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char______true_::__take ( LvalueRef::bind(this ) , LvalueRef ::bind ( other ) , ) ;
-} ( * this ) . compare_ = ( * other ) . compare_ ;
+} _ = ( &raw const ( * this ) . compare_ , ( * other ) . compare_ ) ;
 } return LvalueRef ::bind ( & mut ( * this ) ) ;
 } }
 #[repr(C)]
@@ -8128,7 +8128,7 @@ impl Destructible for std___cpp2rust_tree_int__int__std___cpp2rust_key_of_set_in
 if !__p.is_null() { ::std::mem::drop(Box::from_raw(__p)) } } ;
 } }
 impl CopyAssignable for std___cpp2rust_tree_int__int__std___cpp2rust_key_of_set_int___std_less_int___std_pmr_polymorphic_allocator_int___true_ { unsafe fn copy_assign ( this: LvalueRef<Self> , other: LvalueRef<Const<std___cpp2rust_tree_int__int__std___cpp2rust_key_of_set_int___std_less_int___std_pmr_polymorphic_allocator_int___true_ >>, ) -> LvalueRef<std___cpp2rust_tree_int__int__std___cpp2rust_key_of_set_int___std_less_int___std_pmr_polymorphic_allocator_int___true_ > { let this =  this.as_ptr() as *mut std___cpp2rust_tree_int__int__std___cpp2rust_key_of_set_int___std_less_int___std_pmr_polymorphic_allocator_int___true_  ; let other =  other.as_ptr() as *const std___cpp2rust_tree_int__int__std___cpp2rust_key_of_set_int___std_less_int___std_pmr_polymorphic_allocator_int___true_  ; if   ( ( this ) .cast_const() ) != (   other   )   { std___cpp2rust_tree_int__int__std___cpp2rust_key_of_set_int___std_less_int___std_pmr_polymorphic_allocator_int___true_::clear ( LvalueRef::bind(this ) , ) ;
-( * this ) . compare_ = ( * other ) . compare_ ;
+_ = ( &raw const ( * this ) . compare_ , ( * other ) . compare_ ) ;
   { let _allocator: *mut std_pmr_polymorphic_allocator_int_  = & mut ( * this ) . allocator_ ; let _other: *const std_pmr_polymorphic_allocator_int_  = & ( * other ) . allocator_ ; __cpp2rust_copy_allocator_82 ( LvalueRef ::bind ( _allocator ) , LvalueRef ::bind ( _other ) , ) }   ;
 std___cpp2rust_tree_int__int__std___cpp2rust_key_of_set_int___std_less_int___std_pmr_polymorphic_allocator_int___true_::__copy_from ( LvalueRef::bind(this ) , LvalueRef ::bind ( other ) , ) ;
 } return LvalueRef ::bind ( & mut ( * this ) ) ;
@@ -8138,7 +8138,7 @@ if   { let _a: *const std_pmr_polymorphic_allocator_int_  = & ( * this ) . alloc
 swap((& mut ( * this ) . header_ ).bind_lvalue(), (& mut ( * other ) . header_ ).bind_lvalue()) ;
 swap(((& mut ( * this ) . size_  as *mut usize).cast::<u64>()).bind_lvalue(), ((& mut ( * other ) . size_  as *mut usize).cast::<u64>()).bind_lvalue()) ;
 } else { std___cpp2rust_tree_int__int__std___cpp2rust_key_of_set_int___std_less_int___std_pmr_polymorphic_allocator_int___true_::__take ( LvalueRef::bind(this ) , LvalueRef ::bind ( other ) , ) ;
-} ( * this ) . compare_ = ( * other ) . compare_ ;
+} _ = ( &raw const ( * this ) . compare_ , ( * other ) . compare_ ) ;
 } return LvalueRef ::bind ( & mut ( * this ) ) ;
 } }
 #[repr(C)]
@@ -8270,7 +8270,7 @@ impl Destructible for std___cpp2rust_tree_int__std_pair_const_int__int___std___c
 if !__p.is_null() { ::std::mem::drop(Box::from_raw(__p)) } } ;
 } }
 impl CopyAssignable for std___cpp2rust_tree_int__std_pair_const_int__int___std___cpp2rust_key_of_map_int__int___std_less_int___std_pmr_polymorphic_allocator_std_pair_const_int__int____true_ { unsafe fn copy_assign ( this: LvalueRef<Self> , other: LvalueRef<Const<std___cpp2rust_tree_int__std_pair_const_int__int___std___cpp2rust_key_of_map_int__int___std_less_int___std_pmr_polymorphic_allocator_std_pair_const_int__int____true_ >>, ) -> LvalueRef<std___cpp2rust_tree_int__std_pair_const_int__int___std___cpp2rust_key_of_map_int__int___std_less_int___std_pmr_polymorphic_allocator_std_pair_const_int__int____true_ > { let this =  this.as_ptr() as *mut std___cpp2rust_tree_int__std_pair_const_int__int___std___cpp2rust_key_of_map_int__int___std_less_int___std_pmr_polymorphic_allocator_std_pair_const_int__int____true_  ; let other =  other.as_ptr() as *const std___cpp2rust_tree_int__std_pair_const_int__int___std___cpp2rust_key_of_map_int__int___std_less_int___std_pmr_polymorphic_allocator_std_pair_const_int__int____true_  ; if   ( ( this ) .cast_const() ) != (   other   )   { std___cpp2rust_tree_int__std_pair_const_int__int___std___cpp2rust_key_of_map_int__int___std_less_int___std_pmr_polymorphic_allocator_std_pair_const_int__int____true_::clear ( LvalueRef::bind(this ) , ) ;
-( * this ) . compare_ = ( * other ) . compare_ ;
+_ = ( &raw const ( * this ) . compare_ , ( * other ) . compare_ ) ;
   { let _allocator: *mut std_pmr_polymorphic_allocator_std_pair_const_int__int__  = & mut ( * this ) . allocator_ ; let _other: *const std_pmr_polymorphic_allocator_std_pair_const_int__int__  = & ( * other ) . allocator_ ; __cpp2rust_copy_allocator_81 ( LvalueRef ::bind ( _allocator ) , LvalueRef ::bind ( _other ) , ) }   ;
 std___cpp2rust_tree_int__std_pair_const_int__int___std___cpp2rust_key_of_map_int__int___std_less_int___std_pmr_polymorphic_allocator_std_pair_const_int__int____true_::__copy_from ( LvalueRef::bind(this ) , LvalueRef ::bind ( other ) , ) ;
 } return LvalueRef ::bind ( & mut ( * this ) ) ;
@@ -8280,7 +8280,7 @@ if   { let _a: *const std_pmr_polymorphic_allocator_std_pair_const_int__int__  =
 swap((& mut ( * this ) . header_ ).bind_lvalue(), (& mut ( * other ) . header_ ).bind_lvalue()) ;
 swap(((& mut ( * this ) . size_  as *mut usize).cast::<u64>()).bind_lvalue(), ((& mut ( * other ) . size_  as *mut usize).cast::<u64>()).bind_lvalue()) ;
 } else { std___cpp2rust_tree_int__std_pair_const_int__int___std___cpp2rust_key_of_map_int__int___std_less_int___std_pmr_polymorphic_allocator_std_pair_const_int__int____true_::__take ( LvalueRef::bind(this ) , LvalueRef ::bind ( other ) , ) ;
-} ( * this ) . compare_ = ( * other ) . compare_ ;
+} _ = ( &raw const ( * this ) . compare_ , ( * other ) . compare_ ) ;
 } return LvalueRef ::bind ( & mut ( * this ) ) ;
 } }
 #[repr(C)]
@@ -8476,7 +8476,7 @@ pub unsafe fn __cpp2rust_check_thread_126(mut error: i32) {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_adopt_lock_t {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 #[repr(C)]
 #[derive(TypeTraits, CppRecord)]
@@ -9150,7 +9150,8 @@ impl std_pmr_unsynchronized_pool_resource {
                 'for_body: {
                     {
                         let _pool: *mut std_pmr_unsynchronized_pool_resource_Pool =
-                            &mut (*this).pools_[i];
+                            (*this).pools_.as_mut_ptr().offset((i) as isize)
+                                as *mut std_pmr_unsynchronized_pool_resource_Pool;
                         std_pmr_unsynchronized_pool_resource::__clear(
                             LvalueRef::bind(this),
                             LvalueRef::bind(_pool),
@@ -9234,7 +9235,8 @@ impl std_pmr_unsynchronized_pool_resource {
                     });
                     {
                         let _pool: *mut std_pmr_unsynchronized_pool_resource_Pool =
-                            &mut (*this).pools_[i];
+                            (*this).pools_.as_mut_ptr().offset((i) as isize)
+                                as *mut std_pmr_unsynchronized_pool_resource_Pool;
                         std_pmr_unsynchronized_pool_resource::__clear(
                             LvalueRef::bind(this),
                             LvalueRef::bind(_pool),
@@ -9284,7 +9286,9 @@ impl std_pmr_unsynchronized_pool_resource {
             return memory;
         }
         let mut index: usize = std_pmr_unsynchronized_pool_resource::__pool_of(size);
-        let pool: *mut std_pmr_unsynchronized_pool_resource_Pool = &mut (*this).pools_[index];
+        let pool: *mut std_pmr_unsynchronized_pool_resource_Pool =
+            (*this).pools_.as_mut_ptr().offset((index) as isize)
+                as *mut std_pmr_unsynchronized_pool_resource_Pool;
         if !(((*pool).free).is_null()) {
             let mut free: *mut std_pmr_unsynchronized_pool_resource_Free = (*pool).free;
             let mut memory: *mut ::libc::c_void = (*free).memory;
@@ -9342,8 +9346,11 @@ impl std_pmr_unsynchronized_pool_resource {
             alignment
         };
         if (size) <= ((*this).options_.largest_required_pool_block) {
-            let pool: *mut std_pmr_unsynchronized_pool_resource_Pool =
-                &mut (*this).pools_[std_pmr_unsynchronized_pool_resource::__pool_of(size)];
+            let pool: *mut std_pmr_unsynchronized_pool_resource_Pool = (*this)
+                .pools_
+                .as_mut_ptr()
+                .offset((std_pmr_unsynchronized_pool_resource::__pool_of(size)) as isize)
+                as *mut std_pmr_unsynchronized_pool_resource_Pool;
             (*pool).free = Box::leak(Box::new(std_pmr_unsynchronized_pool_resource_Free {
                 next: (*pool).free,
                 memory: memory,
@@ -10100,8 +10107,8 @@ if !__p.is_null() { ::std::mem::drop(Box::from_raw(
 if !__p.is_null() { ::std::mem::drop(Box::from_raw(__p)) } } ;
 } }
 impl CopyAssignable for std___cpp2rust_hash_table_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char____std_pair_const_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char____int___std___cpp2rust_key_of_map_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char____int___std_hash_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char_____std_equal_to_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char_____std_pmr_polymorphic_allocator_std_pair_const_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char____int____true_ { unsafe fn copy_assign ( this: LvalueRef<Self> , other: LvalueRef<Const<std___cpp2rust_hash_table_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char____std_pair_const_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char____int___std___cpp2rust_key_of_map_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char____int___std_hash_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char_____std_equal_to_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char_____std_pmr_polymorphic_allocator_std_pair_const_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char____int____true_ >>, ) -> LvalueRef<std___cpp2rust_hash_table_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char____std_pair_const_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char____int___std___cpp2rust_key_of_map_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char____int___std_hash_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char_____std_equal_to_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char_____std_pmr_polymorphic_allocator_std_pair_const_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char____int____true_ > { let this =  this.as_ptr() as *mut std___cpp2rust_hash_table_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char____std_pair_const_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char____int___std___cpp2rust_key_of_map_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char____int___std_hash_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char_____std_equal_to_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char_____std_pmr_polymorphic_allocator_std_pair_const_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char____int____true_  ; let other =  other.as_ptr() as *const std___cpp2rust_hash_table_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char____std_pair_const_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char____int___std___cpp2rust_key_of_map_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char____int___std_hash_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char_____std_equal_to_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char_____std_pmr_polymorphic_allocator_std_pair_const_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char____int____true_  ; if   ( ( this ) .cast_const() ) != (   other   )   { std___cpp2rust_hash_table_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char____std_pair_const_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char____int___std___cpp2rust_key_of_map_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char____int___std_hash_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char_____std_equal_to_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char_____std_pmr_polymorphic_allocator_std_pair_const_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char____int____true_::__destroy ( LvalueRef::bind(this ) , ) ;
-( * this ) . hash_ = ( * other ) . hash_ ;
-( * this ) . equal_ = ( * other ) . equal_ ;
+_ = ( &raw const ( * this ) . hash_ , ( * other ) . hash_ ) ;
+_ = ( &raw const ( * this ) . equal_ , ( * other ) . equal_ ) ;
   { let _allocator: *mut std_pmr_polymorphic_allocator_std_pair_const_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char____int__  = & mut ( * this ) . allocator_ ; let _other: *const std_pmr_polymorphic_allocator_std_pair_const_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char____int__  = & ( * other ) . allocator_ ; __cpp2rust_copy_allocator_83 ( LvalueRef ::bind ( _allocator ) , LvalueRef ::bind ( _other ) , ) }   ;
 std___cpp2rust_hash_table_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char____std_pair_const_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char____int___std___cpp2rust_key_of_map_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char____int___std_hash_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char_____std_equal_to_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char_____std_pmr_polymorphic_allocator_std_pair_const_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char____int____true_::__copy_from ( LvalueRef::bind(this ) , LvalueRef ::bind ( other ) , ) ;
 } return LvalueRef ::bind ( & mut ( * this ) ) ;

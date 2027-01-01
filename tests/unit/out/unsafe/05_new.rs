@@ -13,7 +13,7 @@ use std::rc::Rc;
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct A {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -21,7 +21,7 @@ pub struct A {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct D {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl D {
     pub unsafe fn operator_call(this: LvalueRef<Const<Self>>, mut ptr: *const A) {

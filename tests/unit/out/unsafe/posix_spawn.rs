@@ -586,7 +586,7 @@ pub unsafe fn __cpp2rust_spawn_child_24(
         'loop_: while (is_ready != 0) && (!(actions).is_null()) && ((i) < ((*actions).__used)) {
             'for_body: {
                 is_ready = __cpp2rust_do_action_23(
-                    (&mut (*(*actions).__actions.offset((i) as isize)) as *mut __spawn_action)
+                    (&raw mut (*(*actions).__actions.offset((i) as isize)) as *mut __spawn_action)
                         .cast_const(),
                     &mut status_fd as *mut i32,
                 );
@@ -600,7 +600,7 @@ pub unsafe fn __cpp2rust_spawn_child_24(
         }
         sigprocmask_8(
             2,
-            (&mut mask as *mut __sigset_t_struct).cast_const(),
+            (&raw mut mask as *mut __sigset_t_struct).cast_const(),
             std::ptr::null_mut(),
         );
         if search != 0 {
@@ -815,7 +815,7 @@ unsafe fn main_0() -> i32 {
     r = posix_spawnp_27(
         &mut p as *mut i32,
         (c"cat".as_ptr().cast_mut()).cast_const(),
-        (&mut f as *mut posix_spawn_file_actions_t_struct).cast_const(),
+        (&raw mut f as *mut posix_spawn_file_actions_t_struct).cast_const(),
         std::ptr::null(),
         (a2.as_mut_ptr()).cast_const(),
         (*libcc2rs::environ_unsafe()).cast_const(),
@@ -860,13 +860,13 @@ unsafe fn main_0() -> i32 {
     );
     posix_spawnattr_setsigdefault_12(
         &mut at as *mut posix_spawnattr_t_struct,
-        (&mut set as *mut __sigset_t_struct).cast_const(),
+        (&raw mut set as *mut __sigset_t_struct).cast_const(),
     );
     posix_spawnattr_setpgroup_15(&mut at as *mut posix_spawnattr_t_struct, 0);
     r = posix_spawnattr_setflags_14(&mut at as *mut posix_spawnattr_t_struct, ((4) | (2)) as i16);
     let mut flags: i16 = 0_i16;
     posix_spawnattr_getflags_13(
-        (&mut at as *mut posix_spawnattr_t_struct).cast_const(),
+        (&raw mut at as *mut posix_spawnattr_t_struct).cast_const(),
         &mut flags as *mut i16,
     );
     libc::printf(
@@ -884,7 +884,7 @@ unsafe fn main_0() -> i32 {
         &mut p as *mut i32,
         (c"/bin/sh".as_ptr().cast_mut()).cast_const(),
         std::ptr::null(),
-        (&mut at as *mut posix_spawnattr_t_struct).cast_const(),
+        (&raw mut at as *mut posix_spawnattr_t_struct).cast_const(),
         (a3.as_mut_ptr()).cast_const(),
         (*libcc2rs::environ_unsafe()).cast_const(),
     );
@@ -914,7 +914,7 @@ unsafe fn main_0() -> i32 {
     posix_spawnp_27(
         &mut p as *mut i32,
         (c"pwd".as_ptr().cast_mut()).cast_const(),
-        (&mut f as *mut posix_spawn_file_actions_t_struct).cast_const(),
+        (&raw mut f as *mut posix_spawn_file_actions_t_struct).cast_const(),
         std::ptr::null(),
         (a4.as_mut_ptr()).cast_const(),
         (*libcc2rs::environ_unsafe()).cast_const(),
@@ -933,7 +933,7 @@ unsafe fn main_0() -> i32 {
     r = posix_spawnp_27(
         &mut p as *mut i32,
         (c"pwd".as_ptr().cast_mut()).cast_const(),
-        (&mut f as *mut posix_spawn_file_actions_t_struct).cast_const(),
+        (&raw mut f as *mut posix_spawn_file_actions_t_struct).cast_const(),
         std::ptr::null(),
         (a4.as_mut_ptr()).cast_const(),
         (*libcc2rs::environ_unsafe()).cast_const(),

@@ -13,7 +13,7 @@ use std::rc::Rc;
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_plus_int_ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std_plus_int_ {
     pub unsafe fn operator_call(
@@ -33,7 +33,7 @@ impl std_plus_int_ {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_greater_int_ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std_greater_int_ {
     pub unsafe fn operator_call(
@@ -53,7 +53,7 @@ impl std_greater_int_ {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_less_void_ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std_less_void_ {
     pub unsafe fn operator_call_1_int_ref_int_ref(

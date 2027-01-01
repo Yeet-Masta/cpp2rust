@@ -108,7 +108,7 @@ impl IteratorTraits for std_reverse_iterator___gnu_cxx___normal_iterator_const_s
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_hash_std_basic_stacktrace_std_allocator_std_stacktrace_entry___ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std_hash_std_basic_stacktrace_std_allocator_std_stacktrace_entry___ {
     pub unsafe fn operator_call(

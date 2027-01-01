@@ -30,7 +30,7 @@ pub struct Outer {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct Empty {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -38,16 +38,20 @@ pub struct Empty {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
 pub struct EmptyWithCtor {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl EmptyWithCtor {
     pub unsafe fn constructor_1(this: *mut Self) {
-        this.write(<Self as Default>::default());
+        _ = <Self as Default>::default();
     }
 }
 impl Default for EmptyWithCtor {
     fn default() -> Self {
-        unsafe { EmptyWithCtor { __empty: 0 } }
+        unsafe {
+            EmptyWithCtor {
+                __empty: EmptyObject::new(),
+            }
+        }
     }
 }
 #[repr(C)]
@@ -67,11 +71,11 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     let mut x: i32 = 5;
-    let mut p1: *const i32 = (&mut x as *mut i32).cast_const();
-    let mut p2: *const i32 = (&mut x as *mut i32).cast_const();
+    let mut p1: *const i32 = (&raw mut x as *mut i32).cast_const();
+    let mut p2: *const i32 = (&raw mut x as *mut i32).cast_const();
     assert!((p1) == (p2));
     let mut y: i32 = 5;
-    let mut p3: *const i32 = (&mut y as *mut i32).cast_const();
+    let mut p3: *const i32 = (&raw mut y as *mut i32).cast_const();
     assert!((p1) != (p3));
     let mut arr: [i32; 3] = [1, 2, 3];
     let mut p: *mut i32 = arr.as_mut_ptr();

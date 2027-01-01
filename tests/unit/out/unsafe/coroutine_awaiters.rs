@@ -13,7 +13,7 @@ use std::rc::Rc;
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_hash_void_ptr_ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std_hash_void_ptr_ {
     pub unsafe fn operator_call(this: LvalueRef<Const<Self>>, mut p: *mut ::libc::c_void) -> usize {
@@ -27,7 +27,7 @@ impl std_hash_void_ptr_ {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_hash_std_coroutine_handle_void__ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std_hash_std_coroutine_handle_void__ {
     pub unsafe fn operator_call(
@@ -51,7 +51,7 @@ impl std_hash_std_coroutine_handle_void__ {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_equal_to_std_coroutine_handle_void__ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std_equal_to_std_coroutine_handle_void__ {
     pub unsafe fn operator_call(
@@ -74,7 +74,7 @@ impl std_equal_to_std_coroutine_handle_void__ {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_allocator_arg_t {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -82,7 +82,7 @@ pub struct std_allocator_arg_t {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std___cpp2rust_mapped {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 pub unsafe fn __cpp2rust_new_node_1(
     allocator: LvalueRef<Const<CxxAllocator<std_coroutine_handle_void_>>>,
@@ -213,7 +213,7 @@ pub unsafe fn __cpp2rust_copy_allocator_9(
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std___cpp2rust_key_of_set_std_coroutine_handle_void__ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std___cpp2rust_key_of_set_std_coroutine_handle_void__ {
     pub unsafe fn key(
@@ -639,8 +639,8 @@ if !__p.is_null() { ::std::mem::drop(Box::from_raw(__p)) } } ;
 Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).allocator_));
 } }
 impl CopyAssignable for std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_handle_void___std___cpp2rust_key_of_set_std_coroutine_handle_void____std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void____true_ { unsafe fn copy_assign ( this: LvalueRef<Self> , other: LvalueRef<Const<std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_handle_void___std___cpp2rust_key_of_set_std_coroutine_handle_void____std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void____true_ >>, ) -> LvalueRef<std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_handle_void___std___cpp2rust_key_of_set_std_coroutine_handle_void____std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void____true_ > { let this =  this.as_ptr() as *mut std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_handle_void___std___cpp2rust_key_of_set_std_coroutine_handle_void____std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void____true_  ; let other =  other.as_ptr() as *const std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_handle_void___std___cpp2rust_key_of_set_std_coroutine_handle_void____std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void____true_  ; if   ( ( this ) .cast_const() ) != (   other   )   { std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_handle_void___std___cpp2rust_key_of_set_std_coroutine_handle_void____std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void____true_::__destroy ( LvalueRef::bind(this ) , ) ;
-( * this ) . hash_ = ( * other ) . hash_ ;
-( * this ) . equal_ = ( * other ) . equal_ ;
+_ = ( &raw const ( * this ) . hash_ , ( * other ) . hash_ ) ;
+_ = ( &raw const ( * this ) . equal_ , ( * other ) . equal_ ) ;
   { let _allocator: *mut CxxAllocator<std_coroutine_handle_void_>  = & mut ( * this ) . allocator_ ; let _other: *const CxxAllocator<std_coroutine_handle_void_>  = & ( * other ) . allocator_ ; __cpp2rust_copy_allocator_9 ( LvalueRef ::bind ( _allocator ) , LvalueRef ::bind ( _other ) , ) }   ;
 std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_handle_void___std___cpp2rust_key_of_set_std_coroutine_handle_void____std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void____true_::__copy_from ( LvalueRef::bind(this ) , LvalueRef ::bind ( other ) , ) ;
 } return LvalueRef ::bind ( & mut ( * this ) ) ;
@@ -1136,7 +1136,7 @@ pub unsafe fn operator_eq_0(
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_noop_coroutine_promise {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 pub static mut __cpp2rust_noop_promise_14: libcc2rs::LazyStatic<std_noop_coroutine_promise> =
     libcc2rs::LazyStatic::new(|| unsafe { <std_noop_coroutine_promise>::default() });
@@ -1149,7 +1149,7 @@ pub unsafe fn noop_coroutine_15() -> std_coroutine_handle_std_noop_coroutine_pro
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_suspend_always {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std_suspend_always {
     pub unsafe fn await_ready(this: LvalueRef<Const<Self>>) -> bool {
@@ -1169,7 +1169,7 @@ impl std_suspend_always {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_suspend_never {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std_suspend_never {
     pub unsafe fn await_ready(this: LvalueRef<Const<Self>>) -> bool {
@@ -1189,7 +1189,7 @@ impl std_suspend_never {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_default_delete_int_ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std_default_delete_int_ {
     pub unsafe fn operator_call(this: LvalueRef<Const<Self>>, mut p: *mut i32) {
@@ -1323,7 +1323,7 @@ let _unwind = ::libcc2rs::UnwindGuard::new({ let this = this.clone(); move || { 
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct Fire_promise_type {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl Fire_promise_type {
     pub unsafe fn get_return_object(this: LvalueRef<Self>) -> Fire {
@@ -1352,7 +1352,7 @@ impl Fire_promise_type {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct Fire {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 pub static mut queue_17: libcc2rs::LazyStatic<CxxVector<std_coroutine_handle_void_>> =
     libcc2rs::LazyStatic::new(|| unsafe {
@@ -1500,7 +1500,7 @@ impl Destructible for Big {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct MakeBig {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl MakeBig {
     pub unsafe fn await_ready(this: LvalueRef<Const<Self>>) -> bool {

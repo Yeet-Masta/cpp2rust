@@ -13,7 +13,7 @@ pub unsafe fn test_0() {
     let read_only: *const i32 = &x;
     (*plain) = 2;
     assert!((*read_only) == (2));
-    assert!((read_only) == ((&mut x as *mut i32).cast_const()));
+    assert!((read_only) == ((&raw mut x as *mut i32).cast_const()));
 }
 #[repr(C)]
 #[derive(TypeTraits)]

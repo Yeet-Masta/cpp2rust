@@ -153,7 +153,7 @@ impl Default for std_coroutine_handle_Gen_promise_type_ {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_suspend_always {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std_suspend_always {
     pub unsafe fn await_ready(this: LvalueRef<Const<Self>>) -> bool {

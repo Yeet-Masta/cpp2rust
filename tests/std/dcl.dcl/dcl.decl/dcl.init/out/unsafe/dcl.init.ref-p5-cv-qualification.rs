@@ -17,9 +17,9 @@ pub unsafe fn test_0() {
     assert!(
         (::libcc2rs::volatile_load_unsafe((read_only_unstable as *const i32).cast_mut())) == (2)
     );
-    assert!((read_only) == ((&mut x as *mut i32).cast_const()));
+    assert!((read_only) == ((&raw mut x as *mut i32).cast_const()));
     assert!((unstable) == (&mut x as *mut i32));
-    assert!((read_only_unstable) == ((&mut x as *mut i32).cast_const()));
+    assert!((read_only_unstable) == ((&raw mut x as *mut i32).cast_const()));
 }
 pub unsafe fn which_1(_a0: LvalueRef<i32>) -> i32 {
     let _a0 = _a0.as_ptr() as *mut i32;

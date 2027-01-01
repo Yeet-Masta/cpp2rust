@@ -173,7 +173,7 @@ impl IteratorTraits for std_reverse_iterator_char_ptr_ {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_hash_std_basic_string_char__std_char_traits_char___std_allocator_char___ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -182,7 +182,7 @@ pub struct std_hash_std_basic_string_char__std_char_traits_char___std_allocator_
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_hash_std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t___
 {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std_hash_std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t___ {
     pub unsafe fn operator_call_1_class_std_basic_string_char_(
@@ -206,7 +206,7 @@ impl std_hash_std_basic_string_char16_t__std_char_traits_char16_t___std_allocato
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_hash_std_basic_string_view_char16_t__std_char_traits_char16_t___ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std_hash_std_basic_string_view_char16_t__std_char_traits_char16_t___ {
     pub unsafe fn operator_call(
@@ -1945,7 +1945,7 @@ impl std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_
     }
     pub unsafe fn find_124(this: LvalueRef<Const<Self>>, mut c: u32, mut pos: usize) -> usize {
         let this =  this.as_ptr() as *const std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_t__  ;
-        return std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_t__::find_116 ( LvalueRef::bind(this ) , (   & mut c as *mut u32   ) .cast_const() , pos , 1_usize , ) ;
+        return std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_t__::find_116 ( LvalueRef::bind(this ) , (   &raw mut c as *mut u32   ) .cast_const() , pos , 1_usize , ) ;
     }
     unsafe fn __length(mut chars: *const u32) -> usize {
         let mut n: usize = 0_usize;
@@ -2847,7 +2847,7 @@ impl Destructible for std_basic_string_char__ci__std_allocator_char__ {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct ci {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl ci {
     pub unsafe fn eq(mut a: libc::c_char, mut b: libc::c_char) -> bool {

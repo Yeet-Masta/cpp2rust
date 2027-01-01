@@ -217,7 +217,7 @@ impl Default for std_coroutine_handle_Task_promise_type_ {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_noop_coroutine_promise {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 pub static mut __cpp2rust_noop_promise_0: libcc2rs::LazyStatic<std_noop_coroutine_promise> =
     libcc2rs::LazyStatic::new(|| unsafe { <std_noop_coroutine_promise>::default() });
@@ -230,7 +230,7 @@ pub unsafe fn noop_coroutine_1() -> std_coroutine_handle_std_noop_coroutine_prom
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_suspend_always {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std_suspend_always {
     pub unsafe fn await_ready(this: LvalueRef<Const<Self>>) -> bool {
@@ -543,7 +543,7 @@ return ::libcc2rs::Flow::Return ( () ) ;
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct Task_promise_type_Fin {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl Task_promise_type_Fin {
     pub unsafe fn await_ready(this: LvalueRef<Self>) -> bool {

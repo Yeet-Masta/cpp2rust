@@ -170,7 +170,7 @@ pub struct Outer_H {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct Outer {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 pub unsafe fn call_0(v: LvalueRef<Outer_V>) -> i32 {
     let v = v.as_ptr() as *mut Outer_V;

@@ -205,7 +205,7 @@ unsafe fn main_0() -> i32 {
             as *const Handle_));
     assert!(
         (Handle_::operator_eq(LvalueRef::bind(&raw const a), LvalueRef::bind(&c),))
-            && ((assigned) == ((&mut a as *mut Handle_).cast_const()))
+            && ((assigned) == ((&raw mut a as *mut Handle_).cast_const()))
     );
     return 0;
 }

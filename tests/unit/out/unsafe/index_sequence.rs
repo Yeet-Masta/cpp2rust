@@ -13,7 +13,7 @@ use std::rc::Rc;
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_integer_sequence_unsigned_long__0__1__2_ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -21,7 +21,7 @@ pub struct std_integer_sequence_unsigned_long__0__1__2_ {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_integer_sequence_unsigned_long__2__0_ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -29,7 +29,7 @@ pub struct std_integer_sequence_unsigned_long__2__0_ {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_integer_sequence_int__0__1__2__3__4_ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -37,7 +37,7 @@ pub struct std_integer_sequence_int__0__1__2__3__4_ {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_integer_sequence_unsigned_long__0__1__2__3_ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -45,7 +45,7 @@ pub struct std_integer_sequence_unsigned_long__0__1__2__3_ {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_integer_sequence_unsigned_long__0__1_ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -53,7 +53,7 @@ pub struct std_integer_sequence_unsigned_long__0__1_ {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_allocator_arg_t {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std___cpp2rust_tuple_elements_0__int__int__int_ {
     pub unsafe fn constructor_2_1(
@@ -119,7 +119,7 @@ impl std___cpp2rust_tuple_elements_2__int_ {
         first: RvalueRef<i32>,
     ) {
         let first = first.as_ptr() as *mut i32;
-        (&raw mut (*this).__base).write(<std___cpp2rust_tuple_elements_3_>::default());
+        _ = <std___cpp2rust_tuple_elements_3_>::default();
         (&raw mut (*this).element).write(*first);
     }
 }
@@ -129,7 +129,7 @@ impl std___cpp2rust_tuple_elements_2__int_ {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
 pub struct std___cpp2rust_tuple_elements_2__int_ {
-    pub __base: std___cpp2rust_tuple_elements_3_,
+    pub __base: EmptyBase<std___cpp2rust_tuple_elements_3_>,
     pub element: i32,
 }
 impl std___cpp2rust_tuple_elements_2__int_ {}
@@ -139,16 +139,20 @@ impl std___cpp2rust_tuple_elements_2__int_ {}
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
 pub struct std___cpp2rust_tuple_elements_3_ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std___cpp2rust_tuple_elements_3_ {
     pub unsafe fn constructor_1(this: *mut Self) {
-        this.write(<Self as Default>::default());
+        _ = <Self as Default>::default();
     }
 }
 impl Default for std___cpp2rust_tuple_elements_3_ {
     fn default() -> Self {
-        unsafe { std___cpp2rust_tuple_elements_3_ { __empty: 0 } }
+        unsafe {
+            std___cpp2rust_tuple_elements_3_ {
+                __empty: EmptyObject::new(),
+            }
+        }
     }
 }
 #[repr(C)]
@@ -157,7 +161,7 @@ impl Default for std___cpp2rust_tuple_elements_3_ {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std___cpp2rust_elements_tag {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 pub unsafe fn __cpp2rust_element_0(
     elements: LvalueRef<Const<std___cpp2rust_tuple_elements_2__int_>>,

@@ -13,7 +13,7 @@ use std::rc::Rc;
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_default_delete_std_vector_unsigned_char__std_allocator_unsigned_char___ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std_default_delete_std_vector_unsigned_char__std_allocator_unsigned_char___ {
     pub unsafe fn operator_call(this: LvalueRef<Const<Self>>, mut p: *mut CxxVector<u8>) {

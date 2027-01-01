@@ -22,7 +22,7 @@ pub unsafe fn test_ipv4_literal_0() {
         (libc::getaddrinfo(
             (c"127.0.0.1".as_ptr().cast_mut()).cast_const(),
             (c"8080".as_ptr().cast_mut()).cast_const(),
-            (&mut hints as *mut ::libc::addrinfo).cast_const(),
+            (&raw mut hints as *mut ::libc::addrinfo).cast_const(),
             &mut res as *mut *mut ::libc::addrinfo
         )) == (0)
     );
@@ -94,7 +94,7 @@ pub unsafe fn test_ipv6_literal_1() {
         (libc::getaddrinfo(
             (c"::1".as_ptr().cast_mut()).cast_const(),
             (c"443".as_ptr().cast_mut()).cast_const(),
-            (&mut hints as *mut ::libc::addrinfo).cast_const(),
+            (&raw mut hints as *mut ::libc::addrinfo).cast_const(),
             &mut res as *mut *mut ::libc::addrinfo
         )) == (0)
     );

@@ -86,7 +86,7 @@ impl Holder {
         for __tmp_0 in 0..2 {
             Counted::constructor_2(
                 &raw mut (*&raw mut (*this).arr)[__tmp_0],
-                LvalueRef::bind(&(*_a0).arr[__tmp_0]),
+                LvalueRef::bind((*_a0).arr.as_ptr().offset((__tmp_0) as isize) as *const Counted),
             );
         }
     }
@@ -228,8 +228,8 @@ impl SelfPtr {
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
-pub struct EmptyBase {
-    __empty: u8,
+pub struct EmptyBase_ {
+    __empty: EmptyObject,
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -237,22 +237,19 @@ pub struct EmptyBase {
 #[derive(CppRecord, Destructible, TriviallyDestructible, Memberwise)]
 #[memberwise(move_assign, copy_assign)]
 pub struct Derived {
-    pub __base: EmptyBase,
+    pub __base: EmptyBase<EmptyBase_>,
     pub c: Counted,
 }
 impl Derived {
     pub unsafe fn constructor_1(this: *mut Self) {
-        (&raw mut (*this).__base).write(<EmptyBase>::default());
         Counted::constructor_1(&raw mut (*this).c, 20);
     }
     pub unsafe fn constructor_3(this: *mut Self, _a0: LvalueRef<Const<Derived>>) {
         let _a0 = _a0.as_ptr() as *const Derived;
-        (&raw mut (*this).__base).write((*_a0).__base);
         Counted::constructor_2(&raw mut (*this).c, LvalueRef::bind(&(*_a0).c));
     }
     pub unsafe fn constructor_4(this: *mut Self, _a0: RvalueRef<Derived>) {
         let _a0 = _a0.as_ptr() as *mut Derived;
-        (&raw mut (*this).__base).write((*_a0).__base);
         Counted::constructor_2(&raw mut (*this).c, LvalueRef::bind(&(*_a0).c));
     }
 }

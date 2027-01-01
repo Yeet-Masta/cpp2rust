@@ -21,12 +21,14 @@ pub struct Inner {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct Table {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl Table {
     pub unsafe fn operator_index(mut i: i32) -> LvalueRef<i32> {
         return LvalueRef::bind(
-            &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut table_0))[(i) as usize],
+            (*std::cell::LazyCell::force_mut(&mut *&raw mut table_0))
+                .as_mut_ptr()
+                .offset((i) as isize) as *mut i32,
         );
     }
 }
@@ -44,14 +46,14 @@ pub struct S {
 impl S {
     pub unsafe fn operator_index_1(this: LvalueRef<Self>, mut i: i32) -> LvalueRef<i32> {
         let this = this.as_ptr() as *mut S;
-        return LvalueRef::bind(&mut (*this).data[(i) as usize]);
+        return LvalueRef::bind((*this).data.as_mut_ptr().offset((i) as isize) as *mut i32);
     }
     pub unsafe fn operator_index_2(
         this: LvalueRef<Const<Self>>,
         mut i: i32,
     ) -> LvalueRef<Const<i32>> {
         let this = this.as_ptr() as *const S;
-        return LvalueRef::bind(&(*this).data[(i) as usize]);
+        return LvalueRef::bind((*this).data.as_ptr().offset((i) as isize) as *const i32);
     }
     pub unsafe fn operator_deref(this: LvalueRef<Self>) -> LvalueRef<Inner> {
         let this = this.as_ptr() as *mut S;

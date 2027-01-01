@@ -2660,7 +2660,7 @@ pub static mut underscore_70: libcc2rs::LazyStatic<u32> =
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std___cpp2rust_regex_ctype {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std___cpp2rust_regex_ctype {
     pub unsafe fn is_1(mut c: libc::c_char, mut mask: u32) -> bool {
@@ -2729,11 +2729,11 @@ impl std___cpp2rust_regex_ctype {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
 pub struct std_regex_traits_char_ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std_regex_traits_char_ {
     pub unsafe fn constructor_1(this: *mut Self) {
-        this.write(<Self as Default>::default());
+        _ = <Self as Default>::default();
     }
     pub unsafe fn translate(this: LvalueRef<Const<Self>>, mut c: libc::c_char) -> libc::c_char {
         let this = this.as_ptr() as *const std_regex_traits_char_;
@@ -3042,7 +3042,11 @@ impl std_regex_traits_char_ {
 }
 impl Default for std_regex_traits_char_ {
     fn default() -> Self {
-        unsafe { std_regex_traits_char_ { __empty: 0 } }
+        unsafe {
+            std_regex_traits_char_ {
+                __empty: EmptyObject::new(),
+            }
+        }
     }
 }
 #[repr(C)]
@@ -3051,7 +3055,7 @@ impl Default for std_regex_traits_char_ {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
 pub struct std_regex_traits_wchar_t_ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std_regex_traits_wchar_t_ {
     pub unsafe fn translate(this: LvalueRef<Const<Self>>, mut c: i32) -> i32 {

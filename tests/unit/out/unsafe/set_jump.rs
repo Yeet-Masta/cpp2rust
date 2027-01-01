@@ -384,7 +384,7 @@ pub unsafe fn from_signal_17() -> i32 {
                     return ::libcc2rs::Flow::Return(
                         (((s) == (10))
                             && (!(sigismember_4(
-                                (&mut set as *mut __sigset_t_struct).cast_const(),
+                                (&raw mut set as *mut __sigset_t_struct).cast_const(),
                                 10,
                             ) != 0))) as i32,
                     );

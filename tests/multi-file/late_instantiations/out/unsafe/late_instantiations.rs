@@ -45,7 +45,7 @@ impl IteratorTraits for std_reverse_iterator_std___cpp2rust_list_iterator_long_l
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_allocator_arg_t {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 pub unsafe fn __cpp2rust_new_node_0(
     allocator: LvalueRef<Const<CxxAllocator<i64>>>,
@@ -1086,7 +1086,7 @@ impl std_reverse_iterator_std___cpp2rust_list_iterator_long_long__true__ {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_less_long_long_ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std_less_long_long_ {
     pub unsafe fn operator_call(

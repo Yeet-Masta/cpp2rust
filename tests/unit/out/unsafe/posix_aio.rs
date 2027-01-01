@@ -274,7 +274,7 @@ pub unsafe fn __cpp2rust_aio_end_13(mut cb: *mut aiocb, mut result: isize) -> i3
     } else {
         0
     };
-    __cpp2rust_notify_10((&mut (*cb).aio_sigevent as *mut sigevent).cast_const());
+    __cpp2rust_notify_10((&raw mut (*cb).aio_sigevent as *mut sigevent).cast_const());
     return 0;
 }
 pub unsafe fn aio_read_14(mut cb: *mut aiocb) -> i32 {
@@ -404,13 +404,13 @@ unsafe fn main_0() -> i32 {
         (c"%d\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
         aio_write_15(&mut a as *mut aiocb),
     );
-    let mut list: [*const aiocb; 1] = [(&mut a as *mut aiocb).cast_const()];
-    'loop_: while (aio_error_16((&mut a as *mut aiocb).cast_const())) == (libc::EINPROGRESS) {
+    let mut list: [*const aiocb; 1] = [(&raw mut a as *mut aiocb).cast_const()];
+    'loop_: while (aio_error_16((&raw mut a as *mut aiocb).cast_const())) == (libc::EINPROGRESS) {
         aio_suspend_18((list.as_mut_ptr()).cast_const(), 1, std::ptr::null());
     }
     libc::printf(
         (c"%d %zd\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-        aio_error_16((&mut a as *mut aiocb).cast_const()),
+        aio_error_16((&raw mut a as *mut aiocb).cast_const()),
         aio_return_17(&mut a as *mut aiocb),
     );
     let mut s: sigaction = sigaction {
@@ -424,7 +424,7 @@ unsafe fn main_0() -> i32 {
     s.sa_flags = 4;
     sigaction_8(
         10,
-        (&mut s as *mut sigaction).cast_const(),
+        (&raw mut s as *mut sigaction).cast_const(),
         std::ptr::null_mut(),
     );
     let mut b: [libc::c_char; 5] = [0 as libc::c_char; 5];
@@ -521,7 +521,8 @@ unsafe fn main_0() -> i32 {
     );
     libc::printf(
         (c"%d\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-        ((aio_error_16((&mut x[(0) as usize] as *mut aiocb).cast_const())) == (libc::EBADF)) as i32,
+        ((aio_error_16((&raw mut x[(0) as usize] as *mut aiocb).cast_const())) == (libc::EBADF))
+            as i32,
     );
     return 0;
 }

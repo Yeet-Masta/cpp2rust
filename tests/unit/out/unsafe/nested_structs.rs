@@ -55,7 +55,7 @@ pub struct Level0_Level1_2 {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct Level0 {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 pub fn main() {
     unsafe {

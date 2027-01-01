@@ -76,7 +76,7 @@ impl Destructible for AssertsDtorCountAtExit {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct X {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl X {
     pub unsafe fn h(this: LvalueRef<Self>, mut cond: bool, mut p: Option<unsafe fn()>) {

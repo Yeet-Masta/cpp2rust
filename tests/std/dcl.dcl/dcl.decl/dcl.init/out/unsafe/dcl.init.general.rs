@@ -333,7 +333,8 @@ impl p7_2_default_initialized_array_WithArray {
         for __tmp_0 in 0..2 {
             p7_2_default_initialized_array_S::constructor_2(
                 &raw mut (*&raw mut (*this).items)[__tmp_0],
-                LvalueRef::bind(&(*_a0).items[__tmp_0]),
+                LvalueRef::bind((*_a0).items.as_ptr().offset((__tmp_0) as isize)
+                    as *const p7_2_default_initialized_array_S),
             );
         }
     }

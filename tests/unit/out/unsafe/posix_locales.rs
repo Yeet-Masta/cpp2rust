@@ -268,7 +268,7 @@ unsafe fn main_0() -> i32 {
     let mut t: ::libc::time_t = 86400 as ::libc::time_t;
     let mut tm: ::libc::tm = std::mem::zeroed();
     libc::gmtime_r(
-        (&mut t as *mut ::libc::time_t).cast_const(),
+        (&raw mut t as *mut ::libc::time_t).cast_const(),
         &mut tm as *mut ::libc::tm,
     );
     let mut text: [libc::c_char; 64] = [0 as libc::c_char; 64];
@@ -279,7 +279,7 @@ unsafe fn main_0() -> i32 {
             ___s,
             ___maxsize,
             (c"%A %d %B %Y".as_ptr().cast_mut()).cast_const(),
-            (&mut tm as *mut ::libc::tm).cast_const(),
+            (&raw mut tm as *mut ::libc::tm).cast_const(),
             c,
         )
     };

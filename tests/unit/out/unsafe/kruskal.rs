@@ -13,7 +13,7 @@ use std::rc::Rc;
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_default_delete_Edgearrarr_ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std_default_delete_Edgearrarr_ {
     pub unsafe fn operator_call_3_struct_Edge(this: LvalueRef<Const<Self>>, mut p: *mut Edge) {
@@ -37,7 +37,7 @@ impl std_default_delete_Edgearrarr_ {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_default_delete_intarrarr_ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std_default_delete_intarrarr_ {
     pub unsafe fn operator_call_3_int(this: LvalueRef<Const<Self>>, mut p: *mut i32) {

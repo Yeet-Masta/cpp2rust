@@ -182,7 +182,7 @@ pub unsafe fn test_1() {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct p4_6_member_functions_HasTwoMemberFunctions {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl p4_6_member_functions_HasTwoMemberFunctions {
     pub unsafe fn first(this: LvalueRef<Self>) {

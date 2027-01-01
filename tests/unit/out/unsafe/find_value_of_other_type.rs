@@ -71,7 +71,7 @@ pub unsafe fn end_1(arr_: *const [Vec<libc::c_char>; 2]) -> *const Vec<libc::c_c
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_allocator_arg_t {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 pub unsafe fn __cpp2rust_new_node_2(
     allocator: LvalueRef<Const<CxxAllocator<Vec<libc::c_char>>>>,

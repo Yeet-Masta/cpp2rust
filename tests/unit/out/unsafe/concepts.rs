@@ -18,7 +18,7 @@ const _: () = assert!(
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct Sized_ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl Sized_ {
     pub unsafe fn size(this: LvalueRef<Self>) -> i32 {

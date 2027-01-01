@@ -13,7 +13,7 @@ use std::rc::Rc;
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_allocator_arg_t {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -21,7 +21,7 @@ pub struct std_allocator_arg_t {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_default_delete_int_ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -104,7 +104,7 @@ impl std___cpp2rust_tuple_elements_2__G_ {
         first: RvalueRef<G>,
     ) {
         let first = first.as_ptr() as *mut G;
-        (&raw mut (*this).__base).write(<std___cpp2rust_tuple_elements_3_>::default());
+        _ = <std___cpp2rust_tuple_elements_3_>::default();
         (&raw mut (*this).element).write(*first);
     }
 }
@@ -114,7 +114,7 @@ impl std___cpp2rust_tuple_elements_2__G_ {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
 pub struct std___cpp2rust_tuple_elements_2__G_ {
-    pub __base: std___cpp2rust_tuple_elements_3_,
+    pub __base: EmptyBase<std___cpp2rust_tuple_elements_3_>,
     pub element: G,
 }
 impl std___cpp2rust_tuple_elements_2__G_ {}
@@ -124,16 +124,20 @@ impl std___cpp2rust_tuple_elements_2__G_ {}
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
 pub struct std___cpp2rust_tuple_elements_3_ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std___cpp2rust_tuple_elements_3_ {
     pub unsafe fn constructor_1(this: *mut Self) {
-        this.write(<Self as Default>::default());
+        _ = <Self as Default>::default();
     }
 }
 impl Default for std___cpp2rust_tuple_elements_3_ {
     fn default() -> Self {
-        unsafe { std___cpp2rust_tuple_elements_3_ { __empty: 0 } }
+        unsafe {
+            std___cpp2rust_tuple_elements_3_ {
+                __empty: EmptyObject::new(),
+            }
+        }
     }
 }
 impl std___cpp2rust_tuple_elements_0__E__int_ {
@@ -170,7 +174,7 @@ impl std___cpp2rust_tuple_elements_1__int_ {
         first: RvalueRef<i32>,
     ) {
         let first = first.as_ptr() as *mut i32;
-        (&raw mut (*this).__base).write(<std___cpp2rust_tuple_elements_2_>::default());
+        _ = <std___cpp2rust_tuple_elements_2_>::default();
         (&raw mut (*this).element).write(*first);
     }
 }
@@ -180,7 +184,7 @@ impl std___cpp2rust_tuple_elements_1__int_ {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
 pub struct std___cpp2rust_tuple_elements_1__int_ {
-    pub __base: std___cpp2rust_tuple_elements_2_,
+    pub __base: EmptyBase<std___cpp2rust_tuple_elements_2_>,
     pub element: i32,
 }
 impl std___cpp2rust_tuple_elements_1__int_ {}
@@ -190,16 +194,20 @@ impl std___cpp2rust_tuple_elements_1__int_ {}
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
 pub struct std___cpp2rust_tuple_elements_2_ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std___cpp2rust_tuple_elements_2_ {
     pub unsafe fn constructor_1(this: *mut Self) {
-        this.write(<Self as Default>::default());
+        _ = <Self as Default>::default();
     }
 }
 impl Default for std___cpp2rust_tuple_elements_2_ {
     fn default() -> Self {
-        unsafe { std___cpp2rust_tuple_elements_2_ { __empty: 0 } }
+        unsafe {
+            std___cpp2rust_tuple_elements_2_ {
+                __empty: EmptyObject::new(),
+            }
+        }
     }
 }
 #[repr(C)]
@@ -208,7 +216,7 @@ impl Default for std___cpp2rust_tuple_elements_2_ {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std___cpp2rust_elements_tag {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 pub unsafe fn __cpp2rust_element_0(
     elements: LvalueRef<std___cpp2rust_tuple_elements_0__int__E__G_>,
@@ -334,7 +342,7 @@ pub unsafe fn get_10(t: LvalueRef<std_tuple_E__int_>) -> LvalueRef<E> {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct E {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl E {
     pub unsafe fn f(this: LvalueRef<Const<Self>>) -> i32 {
@@ -348,7 +356,7 @@ impl E {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct G {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl G {
     pub unsafe fn g(this: LvalueRef<Const<Self>>) -> i32 {

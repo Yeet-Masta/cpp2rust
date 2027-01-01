@@ -76,6 +76,7 @@ void ASTConsumer::HandleTranslationUnit(clang::ASTContext &ctx) {
   }
   CrashContext context(*converter);
   converter->TraverseDecl(ctx.getTranslationUnitDecl());
+  converter->DeclareUndefined();
 }
 
 void HierarchyConsumer::HandleTranslationUnit(clang::ASTContext &ctx) {

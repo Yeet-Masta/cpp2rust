@@ -404,7 +404,7 @@ unsafe fn main_0() -> i32 {
     a.sa_flags = 4;
     sigaction_14(
         (__libc_current_sigrtmin_foreign()) + (1),
-        (&mut a as *mut sigaction).cast_const(),
+        (&raw mut a as *mut sigaction).cast_const(),
         std::ptr::null_mut(),
     );
     let mut t: *mut ::libc::c_void = std::ptr::null_mut();
@@ -452,7 +452,7 @@ unsafe fn main_0() -> i32 {
         timer_settime_5(
             t,
             0,
-            (&mut i as *mut itimerspec).cast_const(),
+            (&raw mut i as *mut itimerspec).cast_const(),
             std::ptr::null_mut(),
         ),
     );
@@ -496,7 +496,7 @@ unsafe fn main_0() -> i32 {
     timer_settime_5(
         u,
         0,
-        (&mut i as *mut itimerspec).cast_const(),
+        (&raw mut i as *mut itimerspec).cast_const(),
         &mut o as *mut itimerspec,
     );
     libc::printf(
@@ -530,7 +530,7 @@ unsafe fn main_0() -> i32 {
     timer_settime_5(
         w,
         0,
-        (&mut i as *mut itimerspec).cast_const(),
+        (&raw mut i as *mut itimerspec).cast_const(),
         std::ptr::null_mut(),
     );
     timer_gettime_6(w, &mut o as *mut itimerspec);

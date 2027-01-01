@@ -68,7 +68,7 @@ impl Indexer_0 {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct Inside {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl Inside {
     pub unsafe fn f_1_1(this: LvalueRef<Self>) -> i32 {

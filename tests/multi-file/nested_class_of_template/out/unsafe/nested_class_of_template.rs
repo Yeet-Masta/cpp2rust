@@ -31,7 +31,7 @@ impl IteratorTraits
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_allocator_arg_t {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -39,7 +39,7 @@ pub struct std_allocator_arg_t {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std___cpp2rust_mapped {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 pub unsafe fn __cpp2rust_new_node_0(
     allocator: LvalueRef<Const<CxxAllocator<(i32, u64)>>>,
@@ -150,7 +150,7 @@ pub unsafe fn __cpp2rust_copy_allocator_7(
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_less_std_pair_int__unsigned_long__ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std_less_std_pair_int__unsigned_long__ {
     pub unsafe fn operator_call(
@@ -170,7 +170,7 @@ impl std_less_std_pair_int__unsigned_long__ {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std___cpp2rust_key_of_set_std_pair_int__unsigned_long__ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std___cpp2rust_key_of_set_std_pair_int__unsigned_long__ {
     pub unsafe fn key(value: LvalueRef<Const<(i32, u64)>>) -> LvalueRef<Const<(i32, u64)>> {
@@ -630,7 +630,7 @@ if !__p.is_null() { ::std::mem::drop(Box::from_raw(__p)) } } ;
 Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).allocator_));
 } }
 impl CopyAssignable for std___cpp2rust_tree_std_pair_int__unsigned_long___std_pair_int__unsigned_long___std___cpp2rust_key_of_set_std_pair_int__unsigned_long____std_less_std_pair_int__unsigned_long____std_allocator_std_pair_int__unsigned_long____true_ { unsafe fn copy_assign ( this: LvalueRef<Self> , other: LvalueRef<Const<std___cpp2rust_tree_std_pair_int__unsigned_long___std_pair_int__unsigned_long___std___cpp2rust_key_of_set_std_pair_int__unsigned_long____std_less_std_pair_int__unsigned_long____std_allocator_std_pair_int__unsigned_long____true_ >>, ) -> LvalueRef<std___cpp2rust_tree_std_pair_int__unsigned_long___std_pair_int__unsigned_long___std___cpp2rust_key_of_set_std_pair_int__unsigned_long____std_less_std_pair_int__unsigned_long____std_allocator_std_pair_int__unsigned_long____true_ > { let this =  this.as_ptr() as *mut std___cpp2rust_tree_std_pair_int__unsigned_long___std_pair_int__unsigned_long___std___cpp2rust_key_of_set_std_pair_int__unsigned_long____std_less_std_pair_int__unsigned_long____std_allocator_std_pair_int__unsigned_long____true_  ; let other =  other.as_ptr() as *const std___cpp2rust_tree_std_pair_int__unsigned_long___std_pair_int__unsigned_long___std___cpp2rust_key_of_set_std_pair_int__unsigned_long____std_less_std_pair_int__unsigned_long____std_allocator_std_pair_int__unsigned_long____true_  ; if   ( ( this ) .cast_const() ) != (   other   )   { std___cpp2rust_tree_std_pair_int__unsigned_long___std_pair_int__unsigned_long___std___cpp2rust_key_of_set_std_pair_int__unsigned_long____std_less_std_pair_int__unsigned_long____std_allocator_std_pair_int__unsigned_long____true_::clear ( LvalueRef::bind(this ) , ) ;
-( * this ) . compare_ = ( * other ) . compare_ ;
+_ = ( &raw const ( * this ) . compare_ , ( * other ) . compare_ ) ;
   { let _allocator: *mut CxxAllocator<(i32, u64)>  = & mut ( * this ) . allocator_ ; let _other: *const CxxAllocator<(i32, u64)>  = & ( * other ) . allocator_ ; __cpp2rust_copy_allocator_7 ( LvalueRef ::bind ( _allocator ) , LvalueRef ::bind ( _other ) , ) }   ;
 std___cpp2rust_tree_std_pair_int__unsigned_long___std_pair_int__unsigned_long___std___cpp2rust_key_of_set_std_pair_int__unsigned_long____std_less_std_pair_int__unsigned_long____std_allocator_std_pair_int__unsigned_long____true_::__copy_from ( LvalueRef::bind(this ) , LvalueRef ::bind ( other ) , ) ;
 } return LvalueRef ::bind ( & mut ( * this ) ) ;
@@ -640,7 +640,7 @@ if   { let _a: *const CxxAllocator<(i32, u64)>  = & ( * this ) . allocator_ ; le
 swap((& mut ( * this ) . header_ ).bind_lvalue(), (& mut ( * other ) . header_ ).bind_lvalue()) ;
 swap(((& mut ( * this ) . size_  as *mut usize).cast::<u64>()).bind_lvalue(), ((& mut ( * other ) . size_  as *mut usize).cast::<u64>()).bind_lvalue()) ;
 } else { std___cpp2rust_tree_std_pair_int__unsigned_long___std_pair_int__unsigned_long___std___cpp2rust_key_of_set_std_pair_int__unsigned_long____std_less_std_pair_int__unsigned_long____std_allocator_std_pair_int__unsigned_long____true_::__take ( LvalueRef::bind(this ) , LvalueRef ::bind ( other ) , ) ;
-} ( * this ) . compare_ = ( * other ) . compare_ ;
+} _ = ( &raw const ( * this ) . compare_ , ( * other ) . compare_ ) ;
 } return LvalueRef ::bind ( & mut ( * this ) ) ;
 } }
 #[repr(C)]
@@ -927,7 +927,9 @@ impl Table {
         {
             object!(
                 it,
-                List_int__Iter::constructor_1((&mut (*this).list as *mut List_int_).cast_const())
+                List_int__Iter::constructor_1(
+                    (&raw mut (*this).list as *mut List_int_).cast_const()
+                )
             );
             'loop_: while List_int__Iter::ok(LvalueRef::bind(&raw const it)) {
                 'for_body: {

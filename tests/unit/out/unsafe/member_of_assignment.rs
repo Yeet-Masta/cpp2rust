@@ -95,7 +95,7 @@ unsafe fn main_0() -> i32 {
     }
     buf[(3) as usize] = 0 as libc::c_char;
     let mut d: libc::c_char = *c"xyz".as_ptr().cast_mut().offset((2) as isize);
-    let mut t: *const libc::c_char = (&mut (*c"hello".as_ptr().cast_mut().offset((2) as isize))
+    let mut t: *const libc::c_char = (&raw mut (*c"hello".as_ptr().cast_mut().offset((2) as isize))
         as *mut libc::c_char)
         .cast_const();
     libc::printf(

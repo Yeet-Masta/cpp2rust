@@ -52,7 +52,7 @@ unsafe fn main_0() -> i32 {
         (c"%d\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
         {
             let _arg1: *const libc::sockaddr =
-                ((&mut a as *mut libc::sockaddr_un) as *mut libc::sockaddr).cast_const();
+                ((&raw mut a as *mut libc::sockaddr_un) as *mut libc::sockaddr).cast_const();
             let _arg2: libc::socklen_t =
                 ::std::mem::size_of::<libc::sockaddr_un>() as libc::socklen_t;
             (*std::cell::LazyCell::force_mut(&mut *&raw mut do_bind_0)).unwrap()(s, _arg1, _arg2)
@@ -67,7 +67,7 @@ unsafe fn main_0() -> i32 {
         (c"%d\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
         {
             let _arg1: *const libc::sockaddr =
-                ((&mut a as *mut libc::sockaddr_un) as *mut libc::sockaddr).cast_const();
+                ((&raw mut a as *mut libc::sockaddr_un) as *mut libc::sockaddr).cast_const();
             let _arg2: libc::socklen_t =
                 ::std::mem::size_of::<libc::sockaddr_un>() as libc::socklen_t;
             (*std::cell::LazyCell::force_mut(&mut *&raw mut do_connect_2)).unwrap()(c, _arg1, _arg2)

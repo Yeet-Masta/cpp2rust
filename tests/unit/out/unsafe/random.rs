@@ -54,7 +54,7 @@ pub unsafe fn zero_0() -> i32 {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct X1 {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 pub unsafe fn foo_1(
     mut x1: i32,

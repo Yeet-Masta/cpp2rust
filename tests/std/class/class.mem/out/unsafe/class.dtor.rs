@@ -247,7 +247,7 @@ pub static mut next_13: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| u
 #[derive(Clone, VaArg, CppRecord, TriviallyDefaultConstructible, Memberwise, MoveAssignable)]
 #[memberwise(copy_assign)]
 pub struct p14_1_static_array_Checker {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl Destructible for p14_1_static_array_Checker {
     unsafe fn destroy(this: LvalueRef<Self>) {

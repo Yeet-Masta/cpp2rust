@@ -160,7 +160,7 @@ unsafe fn main_0() -> i32 {
     );
     let mut c1: Counter = Counter { v: 3, calls: 0 };
     let c2: Counter = Counter { v: 3, calls: 0 };
-    let mut pc: *const Counter = (&mut c1 as *mut Counter).cast_const();
+    let mut pc: *const Counter = (&raw mut c1 as *mut Counter).cast_const();
     assert!((Counter::Get(LvalueRef::bind(&raw const c1),)) == (3));
     assert!((Counter::Get(LvalueRef::bind(&raw const c2),)) == (3));
     assert!((Counter::Get(LvalueRef::bind(&raw const (*pc)),)) == (3));

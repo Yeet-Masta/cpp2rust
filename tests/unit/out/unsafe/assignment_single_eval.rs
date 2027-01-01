@@ -51,7 +51,7 @@ impl IteratorTraits
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_less_int_ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std_less_int_ {
     pub unsafe fn operator_call(
@@ -71,7 +71,7 @@ impl std_less_int_ {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_allocator_arg_t {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -79,7 +79,7 @@ pub struct std_allocator_arg_t {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std___cpp2rust_mapped {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 pub unsafe fn __cpp2rust_new_node_0(
     allocator: LvalueRef<Const<CxxAllocator<(i32, u32)>>>,
@@ -216,7 +216,7 @@ pub unsafe fn __cpp2rust_copy_allocator_8(
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std___cpp2rust_key_of_map_int__unsigned_int_ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std___cpp2rust_key_of_map_int__unsigned_int_ {
     pub unsafe fn key(value: LvalueRef<Const<(i32, u32)>>) -> LvalueRef<Const<i32>> {
@@ -721,7 +721,7 @@ if !__p.is_null() { ::std::mem::drop(Box::from_raw(__p)) } } ;
 Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).allocator_));
 } }
 impl CopyAssignable for std___cpp2rust_tree_int__std_pair_const_int__unsigned_int___std___cpp2rust_key_of_map_int__unsigned_int___std_less_int___std_allocator_std_pair_const_int__unsigned_int____true_ { unsafe fn copy_assign ( this: LvalueRef<Self> , other: LvalueRef<Const<std___cpp2rust_tree_int__std_pair_const_int__unsigned_int___std___cpp2rust_key_of_map_int__unsigned_int___std_less_int___std_allocator_std_pair_const_int__unsigned_int____true_ >>, ) -> LvalueRef<std___cpp2rust_tree_int__std_pair_const_int__unsigned_int___std___cpp2rust_key_of_map_int__unsigned_int___std_less_int___std_allocator_std_pair_const_int__unsigned_int____true_ > { let this =  this.as_ptr() as *mut std___cpp2rust_tree_int__std_pair_const_int__unsigned_int___std___cpp2rust_key_of_map_int__unsigned_int___std_less_int___std_allocator_std_pair_const_int__unsigned_int____true_  ; let other =  other.as_ptr() as *const std___cpp2rust_tree_int__std_pair_const_int__unsigned_int___std___cpp2rust_key_of_map_int__unsigned_int___std_less_int___std_allocator_std_pair_const_int__unsigned_int____true_  ; if   ( ( this ) .cast_const() ) != (   other   )   { std___cpp2rust_tree_int__std_pair_const_int__unsigned_int___std___cpp2rust_key_of_map_int__unsigned_int___std_less_int___std_allocator_std_pair_const_int__unsigned_int____true_::clear ( LvalueRef::bind(this ) , ) ;
-( * this ) . compare_ = ( * other ) . compare_ ;
+_ = ( &raw const ( * this ) . compare_ , ( * other ) . compare_ ) ;
   { let _allocator: *mut CxxAllocator<(i32, u32)>  = & mut ( * this ) . allocator_ ; let _other: *const CxxAllocator<(i32, u32)>  = & ( * other ) . allocator_ ; __cpp2rust_copy_allocator_8 ( LvalueRef ::bind ( _allocator ) , LvalueRef ::bind ( _other ) , ) }   ;
 std___cpp2rust_tree_int__std_pair_const_int__unsigned_int___std___cpp2rust_key_of_map_int__unsigned_int___std_less_int___std_allocator_std_pair_const_int__unsigned_int____true_::__copy_from ( LvalueRef::bind(this ) , LvalueRef ::bind ( other ) , ) ;
 } return LvalueRef ::bind ( & mut ( * this ) ) ;
@@ -731,7 +731,7 @@ if   { let _a: *const CxxAllocator<(i32, u32)>  = & ( * this ) . allocator_ ; le
 swap((& mut ( * this ) . header_ ).bind_lvalue(), (& mut ( * other ) . header_ ).bind_lvalue()) ;
 swap(((& mut ( * this ) . size_  as *mut usize).cast::<u64>()).bind_lvalue(), ((& mut ( * other ) . size_  as *mut usize).cast::<u64>()).bind_lvalue()) ;
 } else { std___cpp2rust_tree_int__std_pair_const_int__unsigned_int___std___cpp2rust_key_of_map_int__unsigned_int___std_less_int___std_allocator_std_pair_const_int__unsigned_int____true_::__take ( LvalueRef::bind(this ) , LvalueRef ::bind ( other ) , ) ;
-} ( * this ) . compare_ = ( * other ) . compare_ ;
+} _ = ( &raw const ( * this ) . compare_ , ( * other ) . compare_ ) ;
 } return LvalueRef ::bind ( & mut ( * this ) ) ;
 } }
 #[repr(C)]
@@ -1900,7 +1900,7 @@ pub unsafe fn test_borrows_45() {
             local = 99;
             local
         };
-        let _stored: *const i32 = (&mut local as *mut i32).cast_const();
+        let _stored: *const i32 = (&raw mut local as *mut i32).cast_const();
         observe_40(_assigned, _stored)
     });
     libc::printf(c"%d\n".as_ptr() as *const libc::c_char, {
@@ -1908,7 +1908,7 @@ pub unsafe fn test_borrows_45() {
             local += 5;
             local
         };
-        let _stored: *const i32 = (&mut local as *mut i32).cast_const();
+        let _stored: *const i32 = (&raw mut local as *mut i32).cast_const();
         observe_40(_assigned, _stored)
     });
     let mut record: Record_48 = Record_48 { value: 10 };
@@ -1917,7 +1917,7 @@ pub unsafe fn test_borrows_45() {
             record.value = 99;
             record.value
         };
-        let _stored: *const i32 = (&mut record.value as *mut i32).cast_const();
+        let _stored: *const i32 = (&raw mut record.value as *mut i32).cast_const();
         observe_40(_assigned, _stored)
     });
     libc::printf(c"%d\n".as_ptr() as *const libc::c_char, {
@@ -1925,7 +1925,7 @@ pub unsafe fn test_borrows_45() {
             record.value += 5;
             record.value
         };
-        let _stored: *const i32 = (&mut record.value as *mut i32).cast_const();
+        let _stored: *const i32 = (&raw mut record.value as *mut i32).cast_const();
         observe_40(_assigned, _stored)
     });
     let mut first: Link_49 = <Link_49>::default();
@@ -1959,7 +1959,7 @@ pub unsafe fn test_borrows_45() {
                 *__tmp_103
             }
         };
-        let _stored: *const i32 = (&mut (*(values).element(0_usize)) as *mut i32).cast_const();
+        let _stored: *const i32 = (&raw mut (*(values).element(0_usize)) as *mut i32).cast_const();
         observe_40(_assigned, _stored)
     });
     libc::printf(c"%d\n".as_ptr() as *const libc::c_char, {
@@ -1969,7 +1969,7 @@ pub unsafe fn test_borrows_45() {
                 *__tmp_105
             }
         };
-        let _stored: *const i32 = (&mut (*(values).element(0_usize)) as *mut i32).cast_const();
+        let _stored: *const i32 = (&raw mut (*(values).element(0_usize)) as *mut i32).cast_const();
         observe_40(_assigned, _stored)
     });
 }
@@ -1999,15 +1999,18 @@ pub static mut selected_values_50: libcc2rs::LazyStatic<[u32; 3]> =
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct IndexedBinding {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl IndexedBinding {
     pub unsafe fn get_1_0(this: LvalueRef<Self>) -> LvalueRef<u32> {
         let this = this.as_ptr() as *mut IndexedBinding;
         return LvalueRef::bind(
-            &mut (*libcc2rs::LazyStatic::get(&raw mut selected_values_50))
-                [((*libcc2rs::LazyStatic::get(&raw mut selected_values_50))[(0) as usize])
-                    as usize],
+            (*libcc2rs::LazyStatic::get(&raw mut selected_values_50))
+                .as_mut_ptr()
+                .offset(
+                    ((*libcc2rs::LazyStatic::get(&raw mut selected_values_50))[(0) as usize])
+                        as isize,
+                ) as *mut u32,
         );
     }
 }

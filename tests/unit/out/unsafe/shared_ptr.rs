@@ -97,7 +97,7 @@ impl Destructible for std_exception {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_default_delete_A_ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std_default_delete_A_ {
     pub unsafe fn operator_call(this: LvalueRef<Const<Self>>, mut p: *mut A) {

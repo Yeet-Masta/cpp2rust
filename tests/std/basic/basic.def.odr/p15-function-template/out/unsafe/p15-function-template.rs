@@ -168,7 +168,7 @@ unsafe fn main_0() -> i32 {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct S_14 {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 pub unsafe fn count_18() -> i32 {
     std::cell::LazyCell::force(&*&raw const t_19);
@@ -205,7 +205,7 @@ pub unsafe fn b_count_local_15() -> i32 {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct S_21 {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 pub unsafe fn __cpp2rust_init_globals() {
     std::cell::LazyCell::force(&*&raw const ctorCount_0);

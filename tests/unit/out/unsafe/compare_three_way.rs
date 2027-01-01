@@ -13,7 +13,7 @@ use std::rc::Rc;
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_compare_three_way {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std_compare_three_way {
     pub unsafe fn operator_call_1_int_int(

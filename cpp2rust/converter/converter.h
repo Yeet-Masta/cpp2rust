@@ -7,6 +7,7 @@
 #include <clang/AST/Mangle.h>
 #include <clang/AST/RecursiveASTVisitor.h>
 #include <clang/Sema/Sema.h>
+#include <llvm/ADT/SetVector.h>
 
 #include <format>
 #include <functional>
@@ -136,6 +137,11 @@ public:
 
   virtual void EmitFilePreamble();
 
+  // Converts the functions and variables that the program uses, but that this
+  // translation unit doesn't define, for EmitUndefined.
+  void DeclareUndefined();
+  // Emits the ones of them that no translation unit defined.
+  static void EmitUndefined(std::string &out);
   static void EmitOpaqueRecords(Model model, std::string &out);
   static void EmitGlobalInits(Model model, std::string &out);
 
@@ -330,6 +336,10 @@ public:
   // objects have different addresses. It is given a field, since a struct
   // without any has size 0 in Rust.
   bool HasEmptyField(const clang::RecordDecl *decl) const;
+
+  bool IsEmptyClass(const clang::CXXRecordDecl *decl) const;
+
+  bool IsEmptyBase(const clang::FieldDecl *field) const;
 
   // CharRustType and CharRustTypeIsSigned should disappear after
   // https://github.com/Cpp2Rust/cpp2rust/issues/246
@@ -830,6 +840,10 @@ public:
   std::string
   GetMemberFunctionTypeAsString(const clang::MemberPointerType *type);
 
+  // Whether the function type that is converted next is the one of a member
+  // function, whose first parameter is the object.
+  bool is_member_function_type_ = false;
+
   std::string ConvertScalarCast(std::string str, clang::QualType from,
                                 clang::QualType to);
 
@@ -1184,8 +1198,7 @@ public:
   void AddUnionDefaultTrait(const clang::RecordDecl *decl);
   void ConvertUnionMethods(clang::RecordDecl *decl);
   // The pointer to the object in a union at a place of type ManuallyDrop.
-  std::string GetObjectInUnion(const clang::FieldDecl *field,
-                               std::string_view place);
+  std::string GetFieldAs(const clang::FieldDecl *field, std::string_view place);
   virtual std::string GetUnionMemberReceiver(const clang::FieldDecl *field,
                                              std::string_view receiver);
   void
@@ -1999,6 +2012,25 @@ protected:
   };
 
   static std::unordered_set<std::string> decl_ids_;
+
+  // A definition in place of one that no file of the program has.
+  struct Undefined {
+    std::string name;
+    std::string code;
+  };
+  static inline std::map<std::string, Undefined> undefined_;
+  static inline std::unordered_set<std::string> defined_names_;
+  // The declarations that the code that is converted refers to.
+  llvm::SetVector<const clang::ValueDecl *> references_;
+
+  // Whether the variable that is converted stands for an undefined one.
+  bool is_undefined_ = false;
+
+  void NoteReferences(clang::Stmt *stmt);
+  void NoteDefinition(std::string name);
+  // Returns the name with the one of the class, and sets name without it.
+  std::string ConvertUndefinedFunction(clang::FunctionDecl *function,
+                                       std::string &name);
 
   // The functions of the main file, which are only in decl_ids_ for the files
   // that are converted later.

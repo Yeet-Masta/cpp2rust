@@ -2139,7 +2139,7 @@ unsafe fn main_0() -> i32 {
             let _stream: *mut Stream = &mut (*libcc2rs::cout_unsafe());
             temporary!(
                 __tmp_41 = put_time_7(
-                    (&mut tm as *mut ::libc::tm).cast_const(),
+                    (&raw mut tm as *mut ::libc::tm).cast_const(),
                     c"%d/%m/%Y %H.%M".as_ptr(),
                 )
             );

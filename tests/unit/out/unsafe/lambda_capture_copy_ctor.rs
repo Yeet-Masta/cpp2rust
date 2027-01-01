@@ -46,19 +46,17 @@ pub static mut drops_0: libcc2rs::LazyStatic<i32> = libcc2rs::LazyStatic::new(||
 #[is_copy_constructible]
 #[derive(CppRecord)]
 pub struct Dropped {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl Dropped {
     pub unsafe fn constructor_1(this: *mut Self) {
-        this.write(<Self as Default>::default());
+        _ = <Self as Default>::default();
     }
     pub unsafe fn constructor_2(this: *mut Self, _a0: LvalueRef<Const<Dropped>>) {
         let _a0 = _a0.as_ptr() as *const Dropped;
-        (&raw mut (*this).__empty).write(0);
     }
     pub unsafe fn constructor_3(this: *mut Self, _a0: RvalueRef<Dropped>) {
         let _a0 = _a0.as_ptr() as *mut Dropped;
-        (&raw mut (*this).__empty).write(0);
     }
 }
 impl Destructible for Dropped {
@@ -69,7 +67,11 @@ impl Destructible for Dropped {
 }
 impl Default for Dropped {
     fn default() -> Self {
-        unsafe { Dropped { __empty: 0 } }
+        unsafe {
+            Dropped {
+                __empty: EmptyObject::new(),
+            }
+        }
     }
 }
 pub fn main() {
@@ -134,7 +136,9 @@ unsafe fn main_0() -> i32 {
                 for __tmp_1 in 0..2 {
                     Counted::constructor_2(
                         &raw mut (*&raw mut __v)[__tmp_1],
-                        LvalueRef::bind(&arr[__tmp_1]),
+                        LvalueRef::bind(
+                            arr.as_mut_ptr().offset((__tmp_1) as isize) as *const Counted
+                        ),
                     );
                 }
                 __v

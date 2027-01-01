@@ -13,7 +13,7 @@ use std::rc::Rc;
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_ranges___access__Begin {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -21,7 +21,7 @@ pub struct std_ranges___access__Begin {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_ranges___access__End {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 pub static mut begin_0: libcc2rs::LazyStatic<std_ranges___access__Begin> =
     libcc2rs::LazyStatic::new(|| unsafe { <std_ranges___access__Begin>::default() });
@@ -33,7 +33,7 @@ pub static mut end_1: libcc2rs::LazyStatic<std_ranges___access__End> =
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_ranges___advance_fn {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 pub static mut advance_2: libcc2rs::LazyStatic<std_ranges___advance_fn> =
     libcc2rs::LazyStatic::new(|| unsafe { <std_ranges___advance_fn>::default() });
@@ -43,7 +43,7 @@ pub static mut advance_2: libcc2rs::LazyStatic<std_ranges___advance_fn> =
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_ranges___next_fn {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 pub static mut next_3: libcc2rs::LazyStatic<std_ranges___next_fn> =
     libcc2rs::LazyStatic::new(|| unsafe { <std_ranges___next_fn>::default() });
@@ -64,7 +64,7 @@ impl std_ranges_in_out_result___gnu_cxx___normal_iterator_std_basic_string_char_
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_ranges___copy_fn {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 pub static mut copy_4: libcc2rs::LazyStatic<std_ranges___copy_fn> =
     libcc2rs::LazyStatic::new(|| unsafe { <std_ranges___copy_fn>::default() });
@@ -74,7 +74,7 @@ pub static mut copy_4: libcc2rs::LazyStatic<std_ranges___copy_fn> =
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_ranges___copy_n_fn {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 pub static mut copy_n_5: libcc2rs::LazyStatic<std_ranges___copy_n_fn> =
     libcc2rs::LazyStatic::new(|| unsafe { <std_ranges___copy_n_fn>::default() });
@@ -84,7 +84,7 @@ pub static mut copy_n_5: libcc2rs::LazyStatic<std_ranges___copy_n_fn> =
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_ranges___fill_n_fn {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 pub static mut fill_n_6: libcc2rs::LazyStatic<std_ranges___fill_n_fn> =
     libcc2rs::LazyStatic::new(|| unsafe { <std_ranges___fill_n_fn>::default() });
@@ -94,7 +94,7 @@ pub static mut fill_n_6: libcc2rs::LazyStatic<std_ranges___fill_n_fn> =
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_default_delete_Agg_ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std_default_delete_Agg_ {
     pub unsafe fn operator_call(this: LvalueRef<Const<Self>>, mut p: *mut Agg) {
@@ -188,7 +188,7 @@ pub unsafe fn __voidify_8(obj_: LvalueRef<Vec<libc::c_char>>) -> *mut ::libc::c_
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_ranges___destroy_fn {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std_ranges___destroy_fn {
     pub unsafe fn operator_call_1_class_std_basic_string_char__ptr_class_std_basic_string_char__ptr(
@@ -237,7 +237,7 @@ impl Destructible for std_ranges___detail__DestroyGuard_std_basic_string_char__s
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_ranges___uninitialized_default_construct_fn {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std_ranges___uninitialized_default_construct_fn {
     pub unsafe fn operator_call_1_class_std_basic_string_char__ptr_class_std_basic_string_char__ptr(
@@ -276,7 +276,7 @@ pub static mut uninitialized_default_construct_11: libcc2rs::LazyStatic<
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_ranges___uninitialized_copy_fn {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std_ranges___uninitialized_copy_fn {
     pub unsafe fn operator_call_1_class___gnu_cxx___normal_iterator_class_std_basic_string_char__ptr__class_std_vector_class_std_basic_string_char______class___gnu_cxx___normal_iterator_class_std_basic_string_char__ptr__class_std_vector_class_std_basic_string_char______class_std_basic_string_char__ptr_class_std_basic_string_char__ptr ( this: LvalueRef<Const<Self>> , ifirst_ : ParameterObject<RandomAccessIterator<Vec<libc::c_char>> > , ilast_ : ParameterObject<RandomAccessIterator<Vec<libc::c_char>> > , mut ofirst_ : *mut Vec<libc::c_char> , mut olast_ : *mut Vec<libc::c_char> , ) -> std_ranges_in_out_result___gnu_cxx___normal_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char___ptr__std_vector_std_basic_string_char__std_char_traits_char___std_allocator_char____std_allocator_std_basic_string_char__std_char_traits_char___std_allocator_char_______std_basic_string_char__std_char_traits_char___std_allocator_char___ptr_{
@@ -331,7 +331,7 @@ pub static mut uninitialized_copy_12: libcc2rs::LazyStatic<std_ranges___uninitia
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_ranges___uninitialized_fill_n_fn {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std_ranges___uninitialized_fill_n_fn {
     pub unsafe fn operator_call_1_class_std_basic_string_char__ptr_chararr3arr(
@@ -378,7 +378,7 @@ pub static mut uninitialized_fill_n_13: libcc2rs::LazyStatic<std_ranges___uninit
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_ranges___construct_at_fn {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std_ranges___construct_at_fn {
     pub unsafe fn operator_call_1_class_std_basic_string_char__int_char(
@@ -405,7 +405,7 @@ pub static mut construct_at_15: libcc2rs::LazyStatic<std_ranges___construct_at_f
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_ranges___destroy_at_fn {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std_ranges___destroy_at_fn {
     pub unsafe fn operator_call_1_class_std_basic_string_char_(
@@ -426,7 +426,7 @@ pub static mut destroy_at_9: libcc2rs::LazyStatic<std_ranges___destroy_at_fn> =
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_ranges___destroy_n_fn {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std_ranges___destroy_n_fn {
     pub unsafe fn operator_call_1_class_std_basic_string_char__ptr(

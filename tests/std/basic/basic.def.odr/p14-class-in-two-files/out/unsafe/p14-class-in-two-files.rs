@@ -104,7 +104,7 @@ pub static mut shared_5: std::cell::LazyCell<LifetimeTracked> =
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct HasInlineMembers {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl HasInlineMembers {
     pub unsafe fn instance() -> LvalueRef<LifetimeTracked> {

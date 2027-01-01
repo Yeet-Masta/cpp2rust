@@ -613,7 +613,7 @@ impl std_chrono_time_point_std_chrono_local_t__std_chrono_duration_long__std_rat
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_chrono_duration_values_long_ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std_chrono_duration_values_long_ {
     pub unsafe fn zero() -> i64 {
@@ -1830,7 +1830,7 @@ pub static mut is_steady_39: libcc2rs::LazyStatic<bool> =
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_chrono_system_clock {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std_chrono_system_clock {
     pub unsafe fn now ( ) -> std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1000000000___{
@@ -1962,7 +1962,7 @@ pub unsafe fn operator_literal_ns_45(
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_chrono_local_t {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -1970,7 +1970,7 @@ pub struct std_chrono_local_t {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_chrono_last_spec {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 pub static mut last_46: libcc2rs::LazyStatic<std_chrono_last_spec> =
     libcc2rs::LazyStatic::new(|| unsafe { <std_chrono_last_spec>::default() });

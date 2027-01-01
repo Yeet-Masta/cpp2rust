@@ -123,7 +123,7 @@ impl Destructible for std_variant_int__double_ {
 pub static mut variant_size_v_17: libcc2rs::LazyStatic<usize> =
     libcc2rs::LazyStatic::new(|| unsafe { (2 as u64) as usize });
 #[repr(C)]
-#[derive(TypeTraits, CppRecord, Destructible, TriviallyDestructible)]
+#[derive(TypeTraits, Copy, Clone, CppRecord, Destructible, TriviallyDestructible)]
 pub struct std___cpp2rust_alternatives_0__int__double_ {
     pub __base: std___cpp2rust_alternatives_1__double_,
     pub value: *mut i32,
@@ -144,9 +144,9 @@ impl Default for std___cpp2rust_alternatives_0__int__double_ {
     }
 }
 #[repr(C)]
-#[derive(TypeTraits, CppRecord, Destructible, TriviallyDestructible)]
+#[derive(TypeTraits, Copy, Clone, CppRecord, Destructible, TriviallyDestructible)]
 pub struct std___cpp2rust_alternatives_1__double_ {
-    pub __base: std___cpp2rust_alternatives_2_,
+    pub __base: EmptyBase<std___cpp2rust_alternatives_2_>,
     pub value: *mut f64,
 }
 impl std___cpp2rust_alternatives_1__double_ {
@@ -158,25 +158,29 @@ impl Default for std___cpp2rust_alternatives_1__double_ {
     fn default() -> Self {
         unsafe {
             std___cpp2rust_alternatives_1__double_ {
-                __base: <std___cpp2rust_alternatives_2_>::default(),
+                __base: EmptyBase::new(<std___cpp2rust_alternatives_2_>::default()),
                 value: std::ptr::null_mut(),
             }
         }
     }
 }
 #[repr(C)]
-#[derive(TypeTraits, CppRecord, Destructible, TriviallyDestructible)]
+#[derive(TypeTraits, Copy, Clone, CppRecord, Destructible, TriviallyDestructible)]
 pub struct std___cpp2rust_alternatives_2_ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std___cpp2rust_alternatives_2_ {
     pub unsafe fn constructor_1(this: *mut Self) {
-        this.write(<Self as Default>::default());
+        _ = <Self as Default>::default();
     }
 }
 impl Default for std___cpp2rust_alternatives_2_ {
     fn default() -> Self {
-        unsafe { std___cpp2rust_alternatives_2_ { __empty: 0 } }
+        unsafe {
+            std___cpp2rust_alternatives_2_ {
+                __empty: EmptyObject::new(),
+            }
+        }
     }
 }
 pub unsafe fn __cpp2rust_alternative_3(
@@ -245,7 +249,7 @@ pub unsafe fn get_24(v: LvalueRef<Const<std_variant_int__double_>>) -> LvalueRef
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std___cpp2rust_visitor_long__1_ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std___cpp2rust_visitor_long__1_ {
     pub unsafe fn visit_1_class__lambda_at_variant_three_way_cpp_12_29__class_std_variant_int__double__ref(
@@ -287,7 +291,7 @@ impl std___cpp2rust_visitor_long__1_ {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std___cpp2rust_visitor_long__0_ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std___cpp2rust_visitor_long__0_ {
     pub unsafe fn visit_1_class__lambda_at_variant_three_way_cpp_12_29__int_ref(

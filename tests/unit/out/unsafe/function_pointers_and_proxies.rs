@@ -722,7 +722,7 @@ pub unsafe fn cb_3(s: LvalueRef<Const<Vec<libc::c_char>>>) -> i32 {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
 pub struct Reg {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl Reg {
     pub unsafe fn all() -> LvalueRef<CxxVector<Option<unsafe fn(LvalueRef<Base>, i32) -> i32>>> {
@@ -733,7 +733,6 @@ impl Reg {
         this: *mut Self,
         mut f: Option<unsafe fn(LvalueRef<Base>, i32) -> i32>,
     ) {
-        (&raw mut (*this).__empty).write(0);
         CxxVector::push_back(
             ((Reg::all()).as_ptr()
                 as *mut CxxVector<Option<unsafe fn(LvalueRef<Base>, i32) -> i32>>)

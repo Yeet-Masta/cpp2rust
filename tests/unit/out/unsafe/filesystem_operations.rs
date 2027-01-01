@@ -528,7 +528,7 @@ __v } } ;
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_chrono_duration_values_long_ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std_chrono_duration_values_long_ {
     pub unsafe fn zero() -> i64 {
@@ -1057,7 +1057,7 @@ pub static mut is_steady_18: libcc2rs::LazyStatic<bool> =
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_chrono_system_clock {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std_chrono_system_clock {
     pub unsafe fn now ( ) -> std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1000000000___{
@@ -1109,7 +1109,7 @@ pub static mut is_steady_19: libcc2rs::LazyStatic<bool> =
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_filesystem___file_clock {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std_filesystem___file_clock {
     pub unsafe fn now ( ) -> std_chrono_time_point_std_filesystem___file_clock__std_chrono_duration_long__std_ratio_1__1000000000___{
@@ -1221,7 +1221,7 @@ pub const std_errc_wrong_protocol_type: std_errc = 91;
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_hash_std_basic_string_char__std_char_traits_char___std_allocator_char___ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std_basic_string_view_char__std_char_traits_char__ {
     pub unsafe fn constructor_5_1(
@@ -10621,7 +10621,7 @@ impl std_filesystem_directory_iterator {
         this: LvalueRef<Const<Self>>,
     ) -> *const std_filesystem_directory_entry {
         let this = this.as_ptr() as *const std_filesystem_directory_iterator;
-        return (&mut (*std_shared_ptr_std_filesystem___cpp2rust_directory_::operator_arrow(
+        return (&raw mut (*std_shared_ptr_std_filesystem___cpp2rust_directory_::operator_arrow(
             LvalueRef::bind(&raw const (*this).directory_),
         ))
         .entry as *mut std_filesystem_directory_entry)
@@ -11146,7 +11146,7 @@ impl std_filesystem_recursive_directory_iterator {
         this: LvalueRef<Const<Self>>,
     ) -> *const std_filesystem_directory_entry {
         let this = this.as_ptr() as *const std_filesystem_recursive_directory_iterator;
-        return (   & mut ( * std_shared_ptr_std_filesystem___cpp2rust_directory_ :: operator_arrow ( LvalueRef::bind(&raw const (*(( * std_shared_ptr_std_filesystem___cpp2rust_directory_stack_ :: operator_arrow ( LvalueRef::bind(&raw const ( * this ) . stack_ ) , ) ) . directories ).back()) ) , ) ) . entry as *mut std_filesystem_directory_entry   ) .cast_const() ;
+        return (   &raw mut ( * std_shared_ptr_std_filesystem___cpp2rust_directory_ :: operator_arrow ( LvalueRef::bind(&raw const (*(( * std_shared_ptr_std_filesystem___cpp2rust_directory_stack_ :: operator_arrow ( LvalueRef::bind(&raw const ( * this ) . stack_ ) , ) ) . directories ).back()) ) , ) ) . entry as *mut std_filesystem_directory_entry   ) .cast_const() ;
     }
     pub unsafe fn operator_inc_12(
         this: LvalueRef<Self>,

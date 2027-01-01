@@ -121,14 +121,14 @@ unsafe fn main_0() -> i32 {
     assert!(
         (libc::bind(
             receiver,
-            ((&mut addr as *mut libc::sockaddr_storage) as *mut libc::sockaddr).cast_const(),
+            ((&raw mut addr as *mut libc::sockaddr_storage) as *mut libc::sockaddr).cast_const(),
             len
         )) == (0)
     );
     assert!(
         (libc::connect(
             sender,
-            ((&mut addr as *mut libc::sockaddr_storage) as *mut libc::sockaddr).cast_const(),
+            ((&raw mut addr as *mut libc::sockaddr_storage) as *mut libc::sockaddr).cast_const(),
             len
         )) == (0)
     );
@@ -213,7 +213,7 @@ unsafe fn main_0() -> i32 {
     assert!(
         (libc::bind(
             sender,
-            ((&mut addr as *mut libc::sockaddr_storage) as *mut libc::sockaddr).cast_const(),
+            ((&raw mut addr as *mut libc::sockaddr_storage) as *mut libc::sockaddr).cast_const(),
             len
         )) == (0)
     );

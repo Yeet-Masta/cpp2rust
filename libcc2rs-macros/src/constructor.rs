@@ -11,6 +11,21 @@ pub fn expand(input: TokenStream, op: &str, is_assign: bool, is_unsafe: bool) ->
     impl_trait(&input, op, is_assign, is_unsafe).into()
 }
 
+// Whether the struct stands for an empty class, whose objects are not written:
+// their byte may be the one of an object that they are a base of.
+fn is_empty_class(input: &DeriveInput) -> bool {
+    let syn::Data::Struct(data) = &input.data else {
+        return false;
+    };
+    !data.fields.is_empty()
+        && data.fields.iter().all(|field| {
+            matches!(&field.ty, syn::Type::Path(ty)
+            if ty.path.segments.last().is_some_and(|segment| {
+                segment.ident == "EmptyObject" || segment.ident == "EmptyBase"
+            }))
+        })
+}
+
 pub fn expand_trivially_default_constructible(input: TokenStream, is_unsafe: bool) -> TokenStream {
     let input = parse_macro_input!(input as DeriveInput);
     let name = &input.ident;
@@ -41,7 +56,13 @@ pub fn expand_default_constructible(input: TokenStream, is_unsafe: bool) -> Toke
     let input = parse_macro_input!(input as DeriveInput);
     let name = &input.ident;
     let (impl_generics, ty_generics, where_clause) = input.generics.split_for_impl();
-    if is_unsafe {
+    if is_unsafe && is_empty_class(&input) {
+        quote! {
+            impl #impl_generics ::libcc2rs::ConstructorUnsafe<()> for #name #ty_generics #where_clause {
+                unsafe fn construct(_this: *mut Self, _: ()) {}
+            }
+        }
+    } else if is_unsafe {
         quote! {
             impl #impl_generics ::libcc2rs::ConstructorUnsafe<()> for #name #ty_generics #where_clause {
                 unsafe fn construct(this: *mut Self, _: ()) {
@@ -132,7 +153,13 @@ fn impl_trait(input: &DeriveInput, op: &str, is_assign: bool, is_unsafe: bool) -
         } else {
             quote!(::libcc2rs::LvalueRefUnsafe<::libcc2rs::Const<Self>>)
         };
-        let body = if is_move && !is_assign {
+        let body = if is_empty_class(input) {
+            if is_assign {
+                quote!(_ = src; this)
+            } else {
+                quote!(_ = (this, src);)
+            }
+        } else if is_move && !is_assign {
             quote!(unsafe {
                 <Self as ::libcc2rs::ConstructorUnsafe<(
                     ::libcc2rs::LvalueRefUnsafe<::libcc2rs::Const<Self>>,

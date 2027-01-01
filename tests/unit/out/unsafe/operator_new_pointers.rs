@@ -30,7 +30,7 @@ pub static mut give_2: std::cell::LazyCell<Option<unsafe fn(*mut ::libc::c_void)
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct S_int_ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 pub unsafe fn mine_4(mut n: usize) -> *mut ::libc::c_void {
     libc::printf(c"mine %zu\n".as_ptr() as *const libc::c_char, n);

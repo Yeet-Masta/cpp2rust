@@ -198,9 +198,9 @@ unsafe fn main_0() -> i32 {
         check_3(_begin, _limit)
     };
     {
-        let _begin: *const i32 = (&mut q[(0) as usize].x as *mut i32).cast_const();
+        let _begin: *const i32 = (&raw mut q[(0) as usize].x as *mut i32).cast_const();
         let _limit: *const i32 =
-            ((&mut q[(0) as usize].x as *mut i32).offset((1) as isize)).cast_const();
+            ((&raw mut q[(0) as usize].x as *mut i32).offset((1) as isize)).cast_const();
         check_1(_begin, _limit)
     };
     let mut h: *mut u8 = Box::leak((0..4_usize).map(|_| 0_u8).collect::<Box<[u8]>>()).as_mut_ptr();

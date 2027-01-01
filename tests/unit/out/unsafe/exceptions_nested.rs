@@ -1091,7 +1091,7 @@ impl std_runtime_error {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_default_delete_Resource_ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std_default_delete_Resource_ {
     pub unsafe fn operator_call(this: LvalueRef<Const<Self>>, mut p: *mut Resource) {

@@ -421,11 +421,10 @@ pub unsafe fn rf_8(o: LvalueRef<F>) -> LvalueRef<F> {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
 pub struct Run {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl Run {
     pub unsafe fn constructor_1(this: *mut Self) {
-        (&raw mut (*this).__empty).write(0);
         object!(w, W::constructor_1());
         w.__base.b = 5;
         {

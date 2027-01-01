@@ -253,7 +253,7 @@ impl SelfPtr {
 #[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(1)]
-pub struct EmptyBase {}
+pub struct EmptyBase_ {}
 #[derive(TypeTraits)]
 #[is_copy_constructible]
 #[derive(CppRecord, Destructible, TriviallyDestructible, Memberwise)]
@@ -262,14 +262,14 @@ pub struct EmptyBase {}
 pub struct Derived {
     #[offset(0)]
     #[byte_size(1)]
-    pub __base: EmptyBase,
+    pub __base: EmptyBase_,
     #[offset(0)]
     #[byte_size(4)]
     pub c: Counted,
 }
 impl Derived {
     pub fn constructor_1(this: Ptr<Self>) {
-        field!(this, __base).write(<EmptyBase>::default());
+        field!(this, __base).write(<EmptyBase_>::default());
         Counted::constructor_1(field_ptr!(this, c), 20);
     }
     pub fn constructor_3(this: Ptr<Self>, _a0: LvalueRef<Const<Derived>>) {

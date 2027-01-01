@@ -13,7 +13,7 @@ use std::rc::Rc;
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_default_delete_Inner_ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std_default_delete_Inner_ {
     pub unsafe fn operator_call(this: LvalueRef<Const<Self>>, mut p: *mut Inner) {
@@ -37,7 +37,7 @@ impl std_default_delete_Inner_ {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_default_delete_Outer_ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std_default_delete_Outer_ {
     pub unsafe fn operator_call(this: LvalueRef<Const<Self>>, mut p: *mut Outer) {
@@ -62,7 +62,7 @@ impl std_default_delete_Outer_ {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_default_delete_int_ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std_default_delete_int_ {
     pub unsafe fn operator_call(this: LvalueRef<Const<Self>>, mut p: *mut i32) {

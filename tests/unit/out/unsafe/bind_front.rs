@@ -108,7 +108,7 @@ pub unsafe fn __invoke_4(
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_integer_sequence_unsigned_long__0__1_ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -116,7 +116,7 @@ pub struct std_integer_sequence_unsigned_long__0__1_ {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_integer_sequence_unsigned_long__0_ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -124,7 +124,7 @@ pub struct std_integer_sequence_unsigned_long__0_ {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_allocator_arg_t {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std___cpp2rust_tuple_elements_0__int__int_ {
     pub unsafe fn constructor_2_1(
@@ -160,7 +160,7 @@ impl std___cpp2rust_tuple_elements_1__int_ {
         first: RvalueRef<i32>,
     ) {
         let first = first.as_ptr() as *mut i32;
-        (&raw mut (*this).__base).write(<std___cpp2rust_tuple_elements_2_>::default());
+        _ = <std___cpp2rust_tuple_elements_2_>::default();
         (&raw mut (*this).element).write(*first);
     }
 }
@@ -170,7 +170,7 @@ impl std___cpp2rust_tuple_elements_1__int_ {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
 pub struct std___cpp2rust_tuple_elements_1__int_ {
-    pub __base: std___cpp2rust_tuple_elements_2_,
+    pub __base: EmptyBase<std___cpp2rust_tuple_elements_2_>,
     pub element: i32,
 }
 impl std___cpp2rust_tuple_elements_1__int_ {}
@@ -180,16 +180,20 @@ impl std___cpp2rust_tuple_elements_1__int_ {}
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
 pub struct std___cpp2rust_tuple_elements_2_ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std___cpp2rust_tuple_elements_2_ {
     pub unsafe fn constructor_1(this: *mut Self) {
-        this.write(<Self as Default>::default());
+        _ = <Self as Default>::default();
     }
 }
 impl Default for std___cpp2rust_tuple_elements_2_ {
     fn default() -> Self {
-        unsafe { std___cpp2rust_tuple_elements_2_ { __empty: 0 } }
+        unsafe {
+            std___cpp2rust_tuple_elements_2_ {
+                __empty: EmptyObject::new(),
+            }
+        }
     }
 }
 impl std___cpp2rust_tuple_elements_0__S_ptr__int_ {
@@ -226,7 +230,7 @@ impl std___cpp2rust_tuple_elements_0__std_unique_ptr_int__std_default_delete_int
         first: RvalueRef<std_unique_ptr_int__std_default_delete_int__>,
     ) {
         let first = first.as_ptr() as *mut std_unique_ptr_int__std_default_delete_int__;
-        (&raw mut (*this).__base).write(<std___cpp2rust_tuple_elements_1_>::default());
+        _ = <std___cpp2rust_tuple_elements_1_>::default();
         std_unique_ptr_int__std_default_delete_int__::constructor_6(
             &raw mut (*this).element,
             RvalueRef::bind(first),
@@ -239,7 +243,7 @@ impl std___cpp2rust_tuple_elements_0__std_unique_ptr_int__std_default_delete_int
 #[derive(CppRecord, Destructible, Memberwise)]
 #[memberwise(move_assign)]
 pub struct std___cpp2rust_tuple_elements_0__std_unique_ptr_int__std_default_delete_int___ {
-    pub __base: std___cpp2rust_tuple_elements_1_,
+    pub __base: EmptyBase<std___cpp2rust_tuple_elements_1_>,
     pub element: std_unique_ptr_int__std_default_delete_int__,
 }
 impl std___cpp2rust_tuple_elements_0__std_unique_ptr_int__std_default_delete_int___ {
@@ -251,7 +255,6 @@ impl std___cpp2rust_tuple_elements_0__std_unique_ptr_int__std_default_delete_int
     ) {
         let _a0 = _a0.as_ptr()
             as *mut std___cpp2rust_tuple_elements_0__std_unique_ptr_int__std_default_delete_int___;
-        (&raw mut (*this).__base).write((*_a0).__base);
         std_unique_ptr_int__std_default_delete_int__::constructor_6(
             &raw mut (*this).element,
             RvalueRef::bind(&mut (*_a0).element),
@@ -264,16 +267,20 @@ impl std___cpp2rust_tuple_elements_0__std_unique_ptr_int__std_default_delete_int
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
 pub struct std___cpp2rust_tuple_elements_1_ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std___cpp2rust_tuple_elements_1_ {
     pub unsafe fn constructor_1(this: *mut Self) {
-        this.write(<Self as Default>::default());
+        _ = <Self as Default>::default();
     }
 }
 impl Default for std___cpp2rust_tuple_elements_1_ {
     fn default() -> Self {
-        unsafe { std___cpp2rust_tuple_elements_1_ { __empty: 0 } }
+        unsafe {
+            std___cpp2rust_tuple_elements_1_ {
+                __empty: EmptyObject::new(),
+            }
+        }
     }
 }
 #[repr(C)]
@@ -282,7 +289,7 @@ impl Default for std___cpp2rust_tuple_elements_1_ {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std___cpp2rust_elements_tag {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -290,7 +297,7 @@ pub struct std___cpp2rust_elements_tag {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std___cpp2rust_indices_0_ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 pub unsafe fn __cpp2rust_element_5(
     elements: LvalueRef<std___cpp2rust_tuple_elements_0__int__int_>,
@@ -495,7 +502,7 @@ impl std___cpp2rust_partial_true___lambda_at_bind_front_cpp_15_7___int__int_ {
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std___cpp2rust_partial_true___lambda_at_bind_front_cpp_15_7___int__int____invocable_std___cpp2rust_partial_true___lambda_at_bind_front_cpp_15_7___int__int__ref__int_
 {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -505,7 +512,7 @@ pub struct std___cpp2rust_partial_true___lambda_at_bind_front_cpp_15_7___int__in
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std___cpp2rust_partial_true___lambda_at_bind_front_cpp_15_7___int__int____invocable_const_std___cpp2rust_partial_true___lambda_at_bind_front_cpp_15_7___int__int__ref__int_
 {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -515,7 +522,7 @@ pub struct std___cpp2rust_partial_true___lambda_at_bind_front_cpp_15_7___int__in
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std___cpp2rust_partial_true___lambda_at_bind_front_cpp_15_7___int__int____invocable_std___cpp2rust_partial_true___lambda_at_bind_front_cpp_15_7___int__int___int_
 {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -622,7 +629,7 @@ impl std___cpp2rust_partial_true__int__S_ptr__int__int__const__S_ptr__int_ {
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std___cpp2rust_partial_true__int__S_ptr__int__int__const__S_ptr__int____invocable_std___cpp2rust_partial_true__int__S_ptr__int__int__const__S_ptr__int__ref__int_
 {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -632,7 +639,7 @@ pub struct std___cpp2rust_partial_true__int__S_ptr__int__int__const__S_ptr__int_
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std___cpp2rust_partial_true__int__S_ptr__int__int__const__S_ptr__int____invocable_const_std___cpp2rust_partial_true__int__S_ptr__int__int__const__S_ptr__int__ref__int_
 {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -697,7 +704,7 @@ impl std___cpp2rust_partial_true___lambda_at_bind_front_cpp_21_7___std_unique_pt
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std___cpp2rust_partial_true___lambda_at_bind_front_cpp_21_7___std_unique_ptr_int_____invocable_std___cpp2rust_partial_true___lambda_at_bind_front_cpp_21_7___std_unique_ptr_int__std_default_delete_int____ref__int_
 {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -707,7 +714,7 @@ pub struct std___cpp2rust_partial_true___lambda_at_bind_front_cpp_21_7___std_uni
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std___cpp2rust_partial_true___lambda_at_bind_front_cpp_21_7___std_unique_ptr_int_____invocable_const_std___cpp2rust_partial_true___lambda_at_bind_front_cpp_21_7___std_unique_ptr_int__std_default_delete_int____ref__int_
 {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -787,7 +794,7 @@ pub unsafe fn bind_front_22(
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_default_delete_int_ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std_default_delete_int_ {
     pub unsafe fn operator_call(this: LvalueRef<Const<Self>>, mut p: *mut i32) {

@@ -316,7 +316,7 @@ unsafe fn main_0() -> i32 {
     sigaddset_4(&mut set as *mut __sigset_t_struct, 10);
     sigprocmask_6(
         0,
-        (&mut set as *mut __sigset_t_struct).cast_const(),
+        (&raw mut set as *mut __sigset_t_struct).cast_const(),
         std::ptr::null_mut(),
     );
     let mut name: [libc::c_char; 64] = [0 as libc::c_char; 64];
@@ -362,7 +362,7 @@ unsafe fn main_0() -> i32 {
         (c"%d\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
         mq_notify_11(
             *libcc2rs::LazyStatic::get(&raw mut queue_12),
-            (&mut event as *mut sigevent).cast_const(),
+            (&raw mut event as *mut sigevent).cast_const(),
         ),
     );
     mq_send_foreign(
@@ -383,14 +383,14 @@ unsafe fn main_0() -> i32 {
         (c"%d\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
         mq_notify_11(
             *libcc2rs::LazyStatic::get(&raw mut queue_12),
-            (&mut by_signal as *mut sigevent).cast_const(),
+            (&raw mut by_signal as *mut sigevent).cast_const(),
         ),
     );
     libc::printf(
         (c"%d".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
         mq_notify_11(
             *libcc2rs::LazyStatic::get(&raw mut queue_12),
-            (&mut by_signal as *mut sigevent).cast_const(),
+            (&raw mut by_signal as *mut sigevent).cast_const(),
         ),
     );
     libc::printf(
@@ -407,7 +407,7 @@ unsafe fn main_0() -> i32 {
     libc::printf(
         (c"%d %d\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
         ((sigwaitinfo_8(
-            (&mut set as *mut __sigset_t_struct).cast_const(),
+            (&raw mut set as *mut __sigset_t_struct).cast_const(),
             &mut info as *mut siginfo_t_struct,
         )) == (10)) as i32,
         info.si_value.sival_int,

@@ -703,7 +703,7 @@ unsafe fn main_0() -> i32 {
     show_32(
         c"part".as_ptr(),
         n,
-        mbsinit_0((&mut st as *mut __mbstate_t).cast_const()) as u32,
+        mbsinit_0((&raw mut st as *mut __mbstate_t).cast_const()) as u32,
     );
     n = mbrtowc_1(
         &mut w as *mut i32,
@@ -821,7 +821,7 @@ unsafe fn main_0() -> i32 {
             100 as i32, 0 as i32,
         ]
         .as_ptr(),
-        (&mut tm as *mut ::libc::tm).cast_const(),
+        (&raw mut tm as *mut ::libc::tm).cast_const(),
     );
     libc::printf(
         c"%zu %ls\n".as_ptr() as *const libc::c_char,

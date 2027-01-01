@@ -150,7 +150,7 @@ impl Default for Q2 {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct Empty {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -158,7 +158,7 @@ pub struct Empty {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct F {
-    pub __base: Empty,
+    pub __base: EmptyBase<Empty>,
     pub v: i32,
 }
 pub unsafe fn up_1(mut c: *mut C) -> *mut A {
@@ -343,7 +343,7 @@ unsafe fn main_0() -> i32 {
     );
     let mut f: F = <F>::default();
     f.v = 3;
-    let e: *mut Empty = &mut f.__base;
+    let e: *mut Empty = &mut (*(&raw const f.__base).cast_mut().cast::<Empty>());
     libc::printf(c"%d\n".as_ptr() as *const libc::c_char, f.v);
     let mut d: Der_int_ = <Der_int_>::default();
     d.__base.v = 5;

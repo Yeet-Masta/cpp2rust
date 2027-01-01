@@ -332,7 +332,7 @@ unsafe fn main_0() -> i32 {
         ((libc::pthread_cond_timedwait(
             &raw mut (*libcc2rs::LazyStatic::get(&raw mut c_2)) as *mut ::libc::pthread_cond_t,
             &raw mut (*libcc2rs::LazyStatic::get(&raw mut m_1)) as *mut ::libc::pthread_mutex_t,
-            (&mut ts as *mut ::libc::timespec).cast_const(),
+            (&raw mut ts as *mut ::libc::timespec).cast_const(),
         )) == (libc::ETIMEDOUT)) as i32,
     );
     libc::pthread_mutex_unlock(
@@ -344,7 +344,7 @@ unsafe fn main_0() -> i32 {
     let mut rm: ::libc::pthread_mutex_t = std::mem::zeroed();
     libc::pthread_mutex_init(
         &mut rm as *mut ::libc::pthread_mutex_t,
-        (&mut a as *mut ::libc::pthread_mutexattr_t).cast_const(),
+        (&raw mut a as *mut ::libc::pthread_mutexattr_t).cast_const(),
     );
     libc::pthread_mutex_lock(&mut rm as *mut ::libc::pthread_mutex_t);
     libc::printf(

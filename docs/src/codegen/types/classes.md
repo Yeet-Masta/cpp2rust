@@ -253,7 +253,24 @@ Rust doesn't accept a struct that is both packed and aligned. The translation of
 one is only packed: it has the size and the offsets of the C++ struct, also in
 the structs that contain it, but its address may not be aligned.
 
-The unsafe model doesn't reuse the storage of empty bases, of members with
+In the unsafe model an empty base takes no storage, as in C++. Its field is an
+`EmptyBase<T>`, which has no size, and a use of the base is one of a `T` at the
+address of the field:
+
+```rust
+#[repr(C)]
+pub struct Counter {
+    pub __base: EmptyBase<Mixin_Counter_>,
+    pub count: i32,
+}
+```
+
+The object of an empty class on its own has the field `__empty` for its byte.
+Since the byte may also be that of another object, which the empty one is a base
+of, no code writes it: the type of the field, `EmptyObject`, has no value, and
+an assignment of an empty class only evaluates its operands.
+
+The unsafe model doesn't reuse the storage of members with
 `[[no_unique_address]]`, or of the padding at the end of a base that isn't an
 aggregate. Rust may write to all the bytes of a struct when it assigns to it,
 including its padding, so nothing else can be there. A class with these may be

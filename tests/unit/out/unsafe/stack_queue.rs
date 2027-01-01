@@ -13,7 +13,7 @@ use std::rc::Rc;
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_greater_int_ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std_greater_int_ {
     pub unsafe fn operator_call(
@@ -33,7 +33,7 @@ impl std_greater_int_ {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_less_int_ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std_less_int_ {
     pub unsafe fn operator_call(
@@ -53,7 +53,7 @@ impl std_less_int_ {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_less_N_ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std_less_N_ {
     pub unsafe fn operator_call(
@@ -73,7 +73,7 @@ impl std_less_N_ {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_allocator_arg_t {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 #[repr(C)]
 #[derive(TypeTraits)]

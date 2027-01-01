@@ -1071,7 +1071,7 @@ impl Default for std___cpp2rust_atomic_object_E_ {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_three_way_comparable]
-#[derive(CppRecord, Destructible, TriviallyDestructible)]
+#[derive(Copy, Clone, CppRecord, Destructible, TriviallyDestructible)]
 pub struct std_atomic_bool_ {
     pub __base: std___cpp2rust_atomic_scalar_bool__std___cpp2rust_atomic_object_bool__,
 }
@@ -1105,7 +1105,7 @@ impl Default for std_atomic_bool_ {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_three_way_comparable]
-#[derive(CppRecord, Destructible, TriviallyDestructible)]
+#[derive(Copy, Clone, CppRecord, Destructible, TriviallyDestructible)]
 pub struct std_atomic_int_ {
     pub __base: std___cpp2rust_atomic_integer_int__std___cpp2rust_atomic_object_int__,
 }
@@ -1143,7 +1143,7 @@ impl Default for std_atomic_int_ {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_three_way_comparable]
-#[derive(CppRecord, Destructible, TriviallyDestructible)]
+#[derive(Copy, Clone, CppRecord, Destructible, TriviallyDestructible)]
 pub struct std_atomic_unsigned_long_ {
     pub __base:
         std___cpp2rust_atomic_integer_unsigned_long__std___cpp2rust_atomic_object_unsigned_long__,
@@ -1166,7 +1166,7 @@ impl Default for std_atomic_unsigned_long_ {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_three_way_comparable]
-#[derive(CppRecord, Destructible, TriviallyDestructible)]
+#[derive(Copy, Clone, CppRecord, Destructible, TriviallyDestructible)]
 pub struct std_atomic_S_ptr_ {
     pub __base: std___cpp2rust_atomic_pointer_S_ptr__std___cpp2rust_atomic_object_S_ptr__,
 }
@@ -1200,7 +1200,7 @@ impl Default for std_atomic_S_ptr_ {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_three_way_comparable]
-#[derive(CppRecord, Destructible, TriviallyDestructible)]
+#[derive(Copy, Clone, CppRecord, Destructible, TriviallyDestructible)]
 pub struct std_atomic_double_ {
     pub __base: std___cpp2rust_atomic_float_double__std___cpp2rust_atomic_object_double__,
 }
@@ -1225,7 +1225,7 @@ impl Default for std_atomic_double_ {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_three_way_comparable]
-#[derive(CppRecord, Destructible, TriviallyDestructible)]
+#[derive(Copy, Clone, CppRecord, Destructible, TriviallyDestructible)]
 pub struct std_atomic_int_ptr_ {
     pub __base: std___cpp2rust_atomic_pointer_int_ptr__std___cpp2rust_atomic_object_int_ptr__,
 }
@@ -1245,7 +1245,7 @@ impl Default for std_atomic_int_ptr_ {
     }
 }
 #[repr(C)]
-#[derive(TypeTraits, CppRecord, Destructible, TriviallyDestructible)]
+#[derive(TypeTraits, Copy, Clone, CppRecord, Destructible, TriviallyDestructible)]
 pub struct std_atomic_P_ {
     pub __base: std___cpp2rust_atomic_value_P__std___cpp2rust_atomic_object_P__,
 }
@@ -1260,7 +1260,7 @@ impl std_atomic_P_ {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_three_way_comparable]
-#[derive(CppRecord, Destructible, TriviallyDestructible)]
+#[derive(Copy, Clone, CppRecord, Destructible, TriviallyDestructible)]
 pub struct std_atomic_E_ {
     pub __base: std___cpp2rust_atomic_value_E__std___cpp2rust_atomic_object_E__,
 }
@@ -1295,7 +1295,7 @@ impl Default for std_atomic_E_ {
     }
 }
 #[repr(C)]
-#[derive(TypeTraits, CppRecord, Destructible, TriviallyDestructible)]
+#[derive(TypeTraits, Copy, Clone, CppRecord, Destructible, TriviallyDestructible)]
 pub struct std_atomic_flag {
     value_: bool,
 }
@@ -1824,7 +1824,7 @@ pub static mut ul_21: libcc2rs::LazyStatic<std_atomic_unsigned_long_> =
         }
     });
 #[repr(C)]
-#[derive(TypeTraits, CppRecord, Destructible, TriviallyDestructible)]
+#[derive(TypeTraits, Copy, Clone, CppRecord, Destructible, TriviallyDestructible)]
 pub struct S {
     pub refs: std_atomic_int_,
     pub dirty: std_atomic_bool_,

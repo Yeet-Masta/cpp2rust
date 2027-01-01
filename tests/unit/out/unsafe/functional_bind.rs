@@ -488,7 +488,7 @@ __p } , __base) as *mut std___cpp2rust_callable_base_int__int_   ;
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_allocator_arg_t {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl
     std___cpp2rust_tuple_elements_0__std___cpp2rust_placeholder_2___std___cpp2rust_placeholder_1__
@@ -530,7 +530,7 @@ impl std___cpp2rust_tuple_elements_1__std___cpp2rust_placeholder_1__ {
         first: LvalueRef<Const<std___cpp2rust_placeholder_1_>>,
     ) {
         let first = first.as_ptr() as *const std___cpp2rust_placeholder_1_;
-        (&raw mut (*this).__base).write(<std___cpp2rust_tuple_elements_2_>::default());
+        _ = <std___cpp2rust_tuple_elements_2_>::default();
         (&raw mut (*this).element).write(*first);
     }
 }
@@ -540,7 +540,7 @@ impl std___cpp2rust_tuple_elements_1__std___cpp2rust_placeholder_1__ {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
 pub struct std___cpp2rust_tuple_elements_1__std___cpp2rust_placeholder_1__ {
-    pub __base: std___cpp2rust_tuple_elements_2_,
+    pub __base: EmptyBase<std___cpp2rust_tuple_elements_2_>,
     pub element: std___cpp2rust_placeholder_1_,
 }
 impl std___cpp2rust_tuple_elements_1__std___cpp2rust_placeholder_1__ {}
@@ -550,16 +550,20 @@ impl std___cpp2rust_tuple_elements_1__std___cpp2rust_placeholder_1__ {}
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
 pub struct std___cpp2rust_tuple_elements_2_ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std___cpp2rust_tuple_elements_2_ {
     pub unsafe fn constructor_1(this: *mut Self) {
-        this.write(<Self as Default>::default());
+        _ = <Self as Default>::default();
     }
 }
 impl Default for std___cpp2rust_tuple_elements_2_ {
     fn default() -> Self {
-        unsafe { std___cpp2rust_tuple_elements_2_ { __empty: 0 } }
+        unsafe {
+            std___cpp2rust_tuple_elements_2_ {
+                __empty: EmptyObject::new(),
+            }
+        }
     }
 }
 impl std___cpp2rust_tuple_elements_0__std___cpp2rust_placeholder_2___int_ {
@@ -596,7 +600,7 @@ impl std___cpp2rust_tuple_elements_1__int_ {
         first: RvalueRef<i32>,
     ) {
         let first = first.as_ptr() as *mut i32;
-        (&raw mut (*this).__base).write(<std___cpp2rust_tuple_elements_2_>::default());
+        _ = <std___cpp2rust_tuple_elements_2_>::default();
         (&raw mut (*this).element).write(*first);
     }
 }
@@ -606,7 +610,7 @@ impl std___cpp2rust_tuple_elements_1__int_ {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
 pub struct std___cpp2rust_tuple_elements_1__int_ {
-    pub __base: std___cpp2rust_tuple_elements_2_,
+    pub __base: EmptyBase<std___cpp2rust_tuple_elements_2_>,
     pub element: i32,
 }
 impl std___cpp2rust_tuple_elements_1__int_ {}
@@ -785,7 +789,7 @@ impl std___cpp2rust_tuple_elements_0__std_basic_string_char___std___cpp2rust_pla
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std___cpp2rust_elements_tag {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -793,7 +797,7 @@ pub struct std___cpp2rust_elements_tag {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std___cpp2rust_indices_0__1_ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 pub unsafe fn __cpp2rust_element_15(
     elements: LvalueRef<std___cpp2rust_tuple_elements_0__std___cpp2rust_placeholder_2___std___cpp2rust_placeholder_1__ >,
@@ -966,10 +970,14 @@ impl std_tuple_int__std___cpp2rust_placeholder_1__ {
             (*((__cpp2rust_element_19(LvalueRef::bind(&mut (*this).__elements))).as_ptr()
                 as *mut i32)) = *((__cpp2rust_element_25(LvalueRef::bind(&(*other).__elements)))
                 .as_ptr() as *const i32);
-            (*((__cpp2rust_element_16(LvalueRef::bind(&mut (*this).__elements.__base))).as_ptr()
-                as *mut std___cpp2rust_placeholder_1_)) =
+            _ = (
+                &raw const (*((__cpp2rust_element_16(LvalueRef::bind(
+                    &mut (*this).__elements.__base,
+                )))
+                .as_ptr() as *mut std___cpp2rust_placeholder_1_)),
                 *((__cpp2rust_element_24(LvalueRef::bind(&(*other).__elements.__base))).as_ptr()
-                    as *const std___cpp2rust_placeholder_1_)
+                    as *const std___cpp2rust_placeholder_1_),
+            )
         };
     }
     unsafe fn __assign_moved_29_int_struct_std___cpp2rust_placeholder_1__0_1(
@@ -983,10 +991,14 @@ impl std_tuple_int__std___cpp2rust_placeholder_1__ {
             (*((__cpp2rust_element_19(LvalueRef::bind(&mut (*this).__elements))).as_ptr()
                 as *mut i32)) = *((__cpp2rust_element_19(LvalueRef::bind(&mut (*other).__elements)))
                 .as_ptr() as *mut i32);
-            (*((__cpp2rust_element_16(LvalueRef::bind(&mut (*this).__elements.__base))).as_ptr()
-                as *mut std___cpp2rust_placeholder_1_)) =
+            _ = (
+                &raw const (*((__cpp2rust_element_16(LvalueRef::bind(
+                    &mut (*this).__elements.__base,
+                )))
+                .as_ptr() as *mut std___cpp2rust_placeholder_1_)),
                 *((__cpp2rust_element_16(LvalueRef::bind(&mut (*other).__elements.__base))).as_ptr()
-                    as *mut std___cpp2rust_placeholder_1_)
+                    as *mut std___cpp2rust_placeholder_1_),
+            )
         };
     }
 }
@@ -1234,7 +1246,7 @@ pub unsafe fn get_39(
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std___cpp2rust_placeholder_1_ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -1242,7 +1254,7 @@ pub struct std___cpp2rust_placeholder_1_ {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std___cpp2rust_placeholder_2_ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 pub static mut _1_40: libcc2rs::LazyStatic<std___cpp2rust_placeholder_1_> =
     libcc2rs::LazyStatic::new(|| unsafe { <std___cpp2rust_placeholder_1_>::default() });
@@ -1700,7 +1712,7 @@ pub unsafe fn __cpp2rust_nth_argument_46(
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std___cpp2rust_bound_std___cpp2rust_placeholder_2___result_int__int_ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -1708,7 +1720,7 @@ pub struct std___cpp2rust_bound_std___cpp2rust_placeholder_2___result_int__int_ 
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std___cpp2rust_bound_std___cpp2rust_placeholder_2___void_ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std___cpp2rust_bound_std___cpp2rust_placeholder_2___void_ {
     pub unsafe fn get_1_int_int(
@@ -1735,7 +1747,7 @@ impl std___cpp2rust_bound_std___cpp2rust_placeholder_2___void_ {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std___cpp2rust_bound_std___cpp2rust_placeholder_1___result_int__int_ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -1743,7 +1755,7 @@ pub struct std___cpp2rust_bound_std___cpp2rust_placeholder_1___result_int__int_ 
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std___cpp2rust_bound_std___cpp2rust_placeholder_1___result_int_ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -1751,7 +1763,7 @@ pub struct std___cpp2rust_bound_std___cpp2rust_placeholder_1___result_int_ {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std___cpp2rust_bound_std___cpp2rust_placeholder_1___result_int_ref_ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -1759,7 +1771,7 @@ pub struct std___cpp2rust_bound_std___cpp2rust_placeholder_1___result_int_ref_ {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std___cpp2rust_bound_std___cpp2rust_placeholder_1___result_const_char__ref_arr2arr_ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -1767,7 +1779,7 @@ pub struct std___cpp2rust_bound_std___cpp2rust_placeholder_1___result_const_char
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std___cpp2rust_bound_std___cpp2rust_placeholder_1___void_ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std___cpp2rust_bound_std___cpp2rust_placeholder_1___void_ {
     pub unsafe fn get_1_int_int(
@@ -1821,7 +1833,7 @@ impl std___cpp2rust_bound_std___cpp2rust_placeholder_1___void_ {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std___cpp2rust_bound_int__result_int__int_ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -1829,7 +1841,7 @@ pub struct std___cpp2rust_bound_int__result_int__int_ {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std___cpp2rust_bound_int__result_int_ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -1837,7 +1849,7 @@ pub struct std___cpp2rust_bound_int__result_int_ {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std___cpp2rust_bound_int__result_int_ref_ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -1845,7 +1857,7 @@ pub struct std___cpp2rust_bound_int__result_int_ref_ {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std___cpp2rust_bound_int__void_ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std___cpp2rust_bound_int__void_ {
     pub unsafe fn get_1_int_int(
@@ -1875,7 +1887,7 @@ impl std___cpp2rust_bound_int__void_ {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std___cpp2rust_bound_std_reference_wrapper_int___result_int_ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -1883,7 +1895,7 @@ pub struct std___cpp2rust_bound_std_reference_wrapper_int___result_int_ {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std___cpp2rust_bound_std_reference_wrapper_int___void_ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std___cpp2rust_bound_std_reference_wrapper_int___void_ {
     pub unsafe fn get_1_int(
@@ -1902,7 +1914,7 @@ impl std___cpp2rust_bound_std_reference_wrapper_int___void_ {
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std___cpp2rust_bound_std___cpp2rust_bind_int__ptr__int__int___std___cpp2rust_placeholder_1___int___result_int_
 {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -1911,7 +1923,7 @@ pub struct std___cpp2rust_bound_std___cpp2rust_bind_int__ptr__int__int___std___c
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std___cpp2rust_bound_std___cpp2rust_bind_int__ptr__int__int___std___cpp2rust_placeholder_1___int___void_
 {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std___cpp2rust_bound_std___cpp2rust_bind_int__ptr__int__int___std___cpp2rust_placeholder_1___int___void_ { pub unsafe fn get_1_int ( bound: LvalueRef<std___cpp2rust_bind_int__ptr__int__int___std___cpp2rust_placeholder_1___int_ >, args: RvalueRef<i32 >, ) -> i32 { let bound =  bound.as_ptr() as *mut std___cpp2rust_bind_int__ptr__int__int___std___cpp2rust_placeholder_1___int_  ; let args =  args.as_ptr() as *mut i32  ; return std___cpp2rust_bind_int__ptr__int__int___std___cpp2rust_placeholder_1___int_ :: operator_call_2_int_ref ( LvalueRef::bind(&raw mut ( * bound ) ) , LvalueRef ::bind ( args ) , ) ;
 } }
@@ -1921,7 +1933,7 @@ impl std___cpp2rust_bound_std___cpp2rust_bind_int__ptr__int__int___std___cpp2rus
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std___cpp2rust_bound_std_basic_string_char___result_const_char__ref_arr2arr_ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -1929,7 +1941,7 @@ pub struct std___cpp2rust_bound_std_basic_string_char___result_const_char__ref_a
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std___cpp2rust_bound_std_basic_string_char___void_ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std___cpp2rust_bound_std_basic_string_char___void_ {
     pub unsafe fn get_1_const_char__ref_arr2arr(

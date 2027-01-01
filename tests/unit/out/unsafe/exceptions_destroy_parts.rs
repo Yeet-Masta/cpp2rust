@@ -97,7 +97,7 @@ impl Destructible for std_exception {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_default_delete_Mem_ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std_default_delete_Mem_ {
     pub unsafe fn operator_call(this: LvalueRef<Const<Self>>, mut p: *mut Mem) {
@@ -532,7 +532,7 @@ impl Ag2 {
         for __tmp_0 in 0..3 {
             X::constructor_2(
                 &raw mut (*&raw mut (*this).x)[__tmp_0],
-                LvalueRef::bind(&(*_a0).x[__tmp_0]),
+                LvalueRef::bind((*_a0).x.as_ptr().offset((__tmp_0) as isize) as *const X),
             );
         }
         let _unwind = ::libcc2rs::UnwindGuard::new({
@@ -983,7 +983,7 @@ impl Mem {
         for __tmp_2 in 0..2 {
             X::constructor_2(
                 &raw mut (*&raw mut (*this).x)[__tmp_2],
-                LvalueRef::bind(&(*_a0).x[__tmp_2]),
+                LvalueRef::bind((*_a0).x.as_ptr().offset((__tmp_2) as isize) as *const X),
             );
         }
         let _unwind = ::libcc2rs::UnwindGuard::new({
@@ -1073,7 +1073,7 @@ impl Destructible for Dt {
 #[derive(Clone, VaArg, CppRecord, TriviallyDefaultConstructible, Memberwise, MoveAssignable)]
 #[memberwise(copy_assign)]
 pub struct Dm_I {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl Destructible for Dm_I {
     unsafe fn destroy(this: LvalueRef<Self>) {

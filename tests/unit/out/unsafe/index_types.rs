@@ -128,11 +128,10 @@ pub static mut a_2: libcc2rs::LazyStatic<A> = libcc2rs::LazyStatic::new(|| unsaf
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
 pub struct P {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl P {
     pub unsafe fn constructor_1(this: *mut Self) {
-        (&raw mut (*this).__empty).write(0);
         libc::printf(
             c"%d\n".as_ptr() as *const libc::c_char,
             A::f(

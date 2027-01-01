@@ -324,7 +324,7 @@ pub unsafe fn network_23() {
     let mut service: [libc::c_char; 16] = [0 as libc::c_char; 16];
     let mut e: i32 = {
         let ___sa: *const libc::sockaddr =
-            ((&mut sa as *mut ::libc::sockaddr_in) as *mut libc::sockaddr).cast_const();
+            ((&raw mut sa as *mut ::libc::sockaddr_in) as *mut libc::sockaddr).cast_const();
         let ___salen: libc::socklen_t =
             ::std::mem::size_of::<::libc::sockaddr_in>() as libc::socklen_t;
         let ___host: *mut libc::c_char = host.as_mut_ptr();
@@ -632,7 +632,7 @@ pub unsafe fn processes_25() {
         (c"%s".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
         asctime_r_foreign(
             (libc::gmtime_r(
-                (&mut t as *mut ::libc::time_t).cast_const(),
+                (&raw mut t as *mut ::libc::time_t).cast_const(),
                 &mut tm as *mut ::libc::tm,
             ))
             .cast_const(),
@@ -648,7 +648,7 @@ pub unsafe fn processes_25() {
     libc::printf(
         (c"%s".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
         ctime_r_foreign(
-            (&mut t as *mut ::libc::time_t).cast_const(),
+            (&raw mut t as *mut ::libc::time_t).cast_const(),
             text.as_mut_ptr(),
         ),
     );
@@ -680,7 +680,8 @@ pub unsafe fn processes_25() {
     libc::printf(
         (c"%d %d\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
         (((tio.c_lflag) & (8_u32)) != (0_u32)) as i32,
-        ((cfgetispeed_foreign((&mut tio as *mut ::libc::termios).cast_const())) == (13_u32)) as i32,
+        ((cfgetispeed_foreign((&raw mut tio as *mut ::libc::termios).cast_const())) == (13_u32))
+            as i32,
     );
 }
 pub fn main() {

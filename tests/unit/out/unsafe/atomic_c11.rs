@@ -124,7 +124,7 @@ unsafe fn main_0() -> i32 {
         (c"%d %d %d\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
         k,
         ::libcc2rs::atomic_load_unsafe(&mut s.refs),
-        get_4((&mut t.refs as *mut i32).cast_const()),
+        get_4((&raw mut t.refs as *mut i32).cast_const()),
     );
     let mut p: *mut i32 = (*std::cell::LazyCell::force_mut(&mut *&raw mut arr_1)).as_mut_ptr();
     {

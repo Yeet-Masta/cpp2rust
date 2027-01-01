@@ -483,7 +483,8 @@ impl p4_2_array_elements_from_initializer_clauses_WithArray {
         for __tmp_2 in 0..2 {
             p4_2_array_elements_from_initializer_clauses_S::constructor_2(
                 &raw mut (*&raw mut (*this).items)[__tmp_2],
-                LvalueRef::bind(&(*_a0).items[__tmp_2]),
+                LvalueRef::bind((*_a0).items.as_ptr().offset((__tmp_2) as isize)
+                    as *const p4_2_array_elements_from_initializer_clauses_S),
             );
         }
     }

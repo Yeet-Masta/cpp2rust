@@ -364,7 +364,7 @@ pub struct p6_construct_member_not_constructible_Point {
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct p6_construct_member_not_constructible_PointAlloc_p6_construct_member_not_constructible_Point_
 {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl p6_construct_member_not_constructible_PointAlloc_p6_construct_member_not_constructible_Point_ {
     pub unsafe fn allocate(

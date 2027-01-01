@@ -75,7 +75,12 @@ unsafe fn main_0() -> i32 {
     );
     assert!((*c.offset((-1_i32) as isize)) == (30));
     assert!((sum_0((s.coords.as_mut_ptr()).cast_const(), 4,)) == (101));
-    assert!((sum_0((&mut s.coords[(2) as usize] as *mut i32).cast_const(), 2,)) == (70));
+    assert!(
+        (sum_0(
+            (&raw mut s.coords[(2) as usize] as *mut i32).cast_const(),
+            2,
+        )) == (70)
+    );
     let mut p: *mut Point = &mut s.points[(1) as usize] as *mut Point;
     assert!(((*p).x) == (3));
     set_y_1(p.offset((1) as isize), 60);

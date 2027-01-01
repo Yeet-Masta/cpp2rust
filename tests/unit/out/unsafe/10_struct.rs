@@ -69,7 +69,7 @@ impl Default for Partial {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
 pub struct Declared {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl Declared {}
 #[repr(C)]

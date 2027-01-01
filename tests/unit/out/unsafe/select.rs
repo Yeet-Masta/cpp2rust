@@ -41,7 +41,7 @@ unsafe fn main_0() -> i32 {
     assert!(
         !(libc::FD_ISSET(
             fds[(0) as usize],
-            (&mut rset as *mut ::libc::fd_set).cast_const()
+            (&raw mut rset as *mut ::libc::fd_set).cast_const()
         ) as i32
             != 0)
     );
@@ -67,7 +67,7 @@ unsafe fn main_0() -> i32 {
     assert!(
         libc::FD_ISSET(
             fds[(0) as usize],
-            (&mut rset as *mut ::libc::fd_set).cast_const()
+            (&raw mut rset as *mut ::libc::fd_set).cast_const()
         ) as i32
             != 0
     );

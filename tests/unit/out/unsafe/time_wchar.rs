@@ -15,7 +15,7 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     let mut t: ::libc::time_t = 1000000000 as ::libc::time_t;
-    let mut g: *mut ::libc::tm = libc::gmtime((&mut t as *mut ::libc::time_t).cast_const());
+    let mut g: *mut ::libc::tm = libc::gmtime((&raw mut t as *mut ::libc::time_t).cast_const());
     libc::printf(
         (c"%d-%d-%d %d:%d:%d %d %d\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
         ((*g).tm_year) + (1900),
@@ -61,7 +61,8 @@ unsafe fn main_0() -> i32 {
     );
     b.tm_isdst = -1_i32;
     let mut loc: ::libc::time_t = libc::mktime(&mut b as *mut ::libc::tm);
-    let mut back: *mut ::libc::tm = libc::localtime((&mut loc as *mut ::libc::time_t).cast_const());
+    let mut back: *mut ::libc::tm =
+        libc::localtime((&raw mut loc as *mut ::libc::time_t).cast_const());
     libc::printf(
         (c"%d %g %d\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
         (*back).tm_mday,
@@ -70,7 +71,7 @@ unsafe fn main_0() -> i32 {
     );
     libc::printf(
         (c"%s".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-        libcc2rs::c_api::ctime((&mut t as *mut ::libc::time_t).cast_const()),
+        libcc2rs::c_api::ctime((&raw mut t as *mut ::libc::time_t).cast_const()),
     );
     let mut w: [i32; 32] = [0_i32; 32];
     libcc2rs::c_api::wcscpy(

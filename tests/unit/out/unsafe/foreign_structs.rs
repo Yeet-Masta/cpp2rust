@@ -224,7 +224,7 @@ unsafe fn main_0() -> i32 {
         (c"%d\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
         setitimer_foreign(
             0_u32,
-            (&mut t as *mut itimerval).cast_const(),
+            (&raw mut t as *mut itimerval).cast_const(),
             std::ptr::null_mut(),
         ),
     );
@@ -243,7 +243,7 @@ unsafe fn main_0() -> i32 {
     };
     setitimer_foreign(
         0_u32,
-        (&mut t as *mut itimerval).cast_const(),
+        (&raw mut t as *mut itimerval).cast_const(),
         &mut old as *mut itimerval,
     );
     libc::printf(
@@ -279,7 +279,7 @@ unsafe fn main_0() -> i32 {
         timerfd_settime_foreign(
             fd,
             0,
-            (&mut it as *mut itimerspec).cast_const(),
+            (&raw mut it as *mut itimerspec).cast_const(),
             std::ptr::null_mut(),
         ),
     );

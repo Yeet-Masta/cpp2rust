@@ -2438,7 +2438,7 @@ pub unsafe fn del_10(mut p: *mut i32) {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct Closer {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl Closer {
     pub unsafe fn operator_call(this: LvalueRef<Const<Self>>, mut f: *mut ::libc::FILE) {

@@ -50,7 +50,7 @@ pub unsafe fn regexes_1() {
     );
     let mut s: *const libc::c_char = (c"  key=42; other=7".as_ptr().cast_mut()).cast_const();
     'loop_: while (regexec_foreign(
-        (&mut r as *mut re_pattern_buffer).cast_const(),
+        (&raw mut r as *mut re_pattern_buffer).cast_const(),
         s,
         3_usize,
         m.as_mut_ptr(),
@@ -69,7 +69,7 @@ pub unsafe fn regexes_1() {
     libc::printf(
         (c"%d\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
         ((regexec_foreign(
-            (&mut r as *mut re_pattern_buffer).cast_const(),
+            (&raw mut r as *mut re_pattern_buffer).cast_const(),
             (c"none".as_ptr().cast_mut()).cast_const(),
             0_usize,
             std::ptr::null_mut(),
@@ -88,7 +88,7 @@ pub unsafe fn regexes_1() {
         let ___errbuf_size: usize = ::std::mem::size_of::<[libc::c_char; 64]>();
         regerror_foreign(
             e,
-            (&mut r as *mut re_pattern_buffer).cast_const(),
+            (&raw mut r as *mut re_pattern_buffer).cast_const(),
             ___errbuf,
             ___errbuf_size,
         )

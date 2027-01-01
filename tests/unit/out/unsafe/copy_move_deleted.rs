@@ -64,7 +64,7 @@ impl Default for PrivateCopy {
     }
 }
 #[repr(C)]
-#[derive(TypeTraits, CppRecord, Destructible, TriviallyDestructible)]
+#[derive(TypeTraits, Copy, Clone, CppRecord, Destructible, TriviallyDestructible)]
 pub struct Immovable {
     pub v: i32,
 }

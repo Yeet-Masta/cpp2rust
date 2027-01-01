@@ -28,7 +28,7 @@ pub unsafe fn negate_1(mut x: i32) -> i32 {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct S {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl S {
     pub unsafe fn pick_1(mut x: i32) -> i32 {

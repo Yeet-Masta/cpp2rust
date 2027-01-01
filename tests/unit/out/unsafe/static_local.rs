@@ -36,7 +36,7 @@ static mut x_7: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct S_8 {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl S_8 {
     pub unsafe fn get(this: LvalueRef<Const<Self>>) -> i32 {

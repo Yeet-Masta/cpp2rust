@@ -20,6 +20,14 @@ define (`CollectSymbols`).
   function that the resolver returns. The resolver runs at each call, rather
   than once when the program starts.
 
+## Undefined functions and variables
+
+Headers may declare functions that no file of the program defines. C++ only
+needs a definition if the linker keeps code that refers to the function, while
+Rust needs one for each name. The translator prints a warning, and defines a
+function that panics when it is called, or a variable that is zero
+(`cpp2rust/converter/undefined.cpp`).
+
 ## Versions of a function
 
 Functions of C++ can have versions for the features of the processor:

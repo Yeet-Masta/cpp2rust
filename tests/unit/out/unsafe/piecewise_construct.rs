@@ -13,7 +13,7 @@ use std::rc::Rc;
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_piecewise_construct_t {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 pub static mut piecewise_construct_0: libcc2rs::LazyStatic<std_piecewise_construct_t> =
     libcc2rs::LazyStatic::new(|| unsafe { <std_piecewise_construct_t>::default() });
@@ -45,7 +45,7 @@ impl IteratorTraits for std_reverse_iterator_std___cpp2rust_tree_iterator_std_pa
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_equal_to_int_ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std_equal_to_int_ {
     pub unsafe fn operator_call(
@@ -65,7 +65,7 @@ impl std_equal_to_int_ {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_less_std_basic_string_char__ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std_less_std_basic_string_char__ {
     pub unsafe fn operator_call(
@@ -85,7 +85,7 @@ impl std_less_std_basic_string_char__ {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_allocator_arg_t {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std___cpp2rust_tuple_elements_0__int_refref_ {
     pub unsafe fn constructor_2_1(
@@ -94,16 +94,16 @@ impl std___cpp2rust_tuple_elements_0__int_refref_ {
         first: RvalueRef<i32>,
     ) {
         let first = first.as_ptr() as *mut i32;
-        (&raw mut (*this).__base).write(<std___cpp2rust_tuple_elements_1_>::default());
+        _ = <std___cpp2rust_tuple_elements_1_>::default();
         (&raw mut (*this).element).write(first);
     }
 }
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(CppRecord, Destructible, TriviallyDestructible)]
+#[derive(Copy, Clone, CppRecord, Destructible, TriviallyDestructible)]
 pub struct std___cpp2rust_tuple_elements_0__int_refref_ {
-    pub __base: std___cpp2rust_tuple_elements_1_,
+    pub __base: EmptyBase<std___cpp2rust_tuple_elements_1_>,
     pub element: *mut i32,
 }
 impl std___cpp2rust_tuple_elements_0__int_refref_ {
@@ -112,7 +112,6 @@ impl std___cpp2rust_tuple_elements_0__int_refref_ {
         _a0: RvalueRef<std___cpp2rust_tuple_elements_0__int_refref_>,
     ) {
         let _a0 = _a0.as_ptr() as *mut std___cpp2rust_tuple_elements_0__int_refref_;
-        (&raw mut (*this).__base).write((*_a0).__base);
         (&raw mut (*this).element).write((*_a0).element);
     }
 }
@@ -122,16 +121,20 @@ impl std___cpp2rust_tuple_elements_0__int_refref_ {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
 pub struct std___cpp2rust_tuple_elements_1_ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std___cpp2rust_tuple_elements_1_ {
     pub unsafe fn constructor_1(this: *mut Self) {
-        this.write(<Self as Default>::default());
+        _ = <Self as Default>::default();
     }
 }
 impl Default for std___cpp2rust_tuple_elements_1_ {
     fn default() -> Self {
-        unsafe { std___cpp2rust_tuple_elements_1_ { __empty: 0 } }
+        unsafe {
+            std___cpp2rust_tuple_elements_1_ {
+                __empty: EmptyObject::new(),
+            }
+        }
     }
 }
 impl std___cpp2rust_tuple_elements_0__int_refref__const_char__ref_arr2arr_ {
@@ -153,7 +156,7 @@ impl std___cpp2rust_tuple_elements_0__int_refref__const_char__ref_arr2arr_ {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(CppRecord, Destructible, TriviallyDestructible)]
+#[derive(Copy, Clone, CppRecord, Destructible, TriviallyDestructible)]
 pub struct std___cpp2rust_tuple_elements_0__int_refref__const_char__ref_arr2arr_ {
     pub __base: std___cpp2rust_tuple_elements_1__const_char__ref_arr2arr_,
     pub element: *mut i32,
@@ -175,7 +178,7 @@ impl std___cpp2rust_tuple_elements_1__const_char__ref_arr2arr_ {
         mut _a0: std___cpp2rust_elements_tag,
         first: *const [libc::c_char; 2],
     ) {
-        (&raw mut (*this).__base).write(<std___cpp2rust_tuple_elements_2_>::default());
+        _ = <std___cpp2rust_tuple_elements_2_>::default();
         (&raw mut (*this).element).write(first);
     }
 }
@@ -185,7 +188,7 @@ impl std___cpp2rust_tuple_elements_1__const_char__ref_arr2arr_ {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
 pub struct std___cpp2rust_tuple_elements_1__const_char__ref_arr2arr_ {
-    pub __base: std___cpp2rust_tuple_elements_2_,
+    pub __base: EmptyBase<std___cpp2rust_tuple_elements_2_>,
     pub element: *const [libc::c_char; 2],
 }
 impl std___cpp2rust_tuple_elements_1__const_char__ref_arr2arr_ {}
@@ -195,16 +198,20 @@ impl std___cpp2rust_tuple_elements_1__const_char__ref_arr2arr_ {}
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
 pub struct std___cpp2rust_tuple_elements_2_ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std___cpp2rust_tuple_elements_2_ {
     pub unsafe fn constructor_1(this: *mut Self) {
-        this.write(<Self as Default>::default());
+        _ = <Self as Default>::default();
     }
 }
 impl Default for std___cpp2rust_tuple_elements_2_ {
     fn default() -> Self {
-        unsafe { std___cpp2rust_tuple_elements_2_ { __empty: 0 } }
+        unsafe {
+            std___cpp2rust_tuple_elements_2_ {
+                __empty: EmptyObject::new(),
+            }
+        }
     }
 }
 impl std___cpp2rust_tuple_elements_0__const_char__ref_arr2arr_ {
@@ -213,7 +220,7 @@ impl std___cpp2rust_tuple_elements_0__const_char__ref_arr2arr_ {
         mut _a0: std___cpp2rust_elements_tag,
         first: *const [libc::c_char; 2],
     ) {
-        (&raw mut (*this).__base).write(<std___cpp2rust_tuple_elements_1_>::default());
+        _ = <std___cpp2rust_tuple_elements_1_>::default();
         (&raw mut (*this).element).write(first);
     }
 }
@@ -223,7 +230,7 @@ impl std___cpp2rust_tuple_elements_0__const_char__ref_arr2arr_ {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
 pub struct std___cpp2rust_tuple_elements_0__const_char__ref_arr2arr_ {
-    pub __base: std___cpp2rust_tuple_elements_1_,
+    pub __base: EmptyBase<std___cpp2rust_tuple_elements_1_>,
     pub element: *const [libc::c_char; 2],
 }
 impl std___cpp2rust_tuple_elements_0__const_char__ref_arr2arr_ {}
@@ -261,7 +268,7 @@ impl std___cpp2rust_tuple_elements_1__char_ {
         first: RvalueRef<libc::c_char>,
     ) {
         let first = first.as_ptr() as *mut libc::c_char;
-        (&raw mut (*this).__base).write(<std___cpp2rust_tuple_elements_2_>::default());
+        _ = <std___cpp2rust_tuple_elements_2_>::default();
         (&raw mut (*this).element).write(*first);
     }
 }
@@ -271,7 +278,7 @@ impl std___cpp2rust_tuple_elements_1__char_ {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
 pub struct std___cpp2rust_tuple_elements_1__char_ {
-    pub __base: std___cpp2rust_tuple_elements_2_,
+    pub __base: EmptyBase<std___cpp2rust_tuple_elements_2_>,
     pub element: libc::c_char,
 }
 impl std___cpp2rust_tuple_elements_1__char_ {}
@@ -282,7 +289,7 @@ impl std___cpp2rust_tuple_elements_0__int_ {
         first: RvalueRef<i32>,
     ) {
         let first = first.as_ptr() as *mut i32;
-        (&raw mut (*this).__base).write(<std___cpp2rust_tuple_elements_1_>::default());
+        _ = <std___cpp2rust_tuple_elements_1_>::default();
         (&raw mut (*this).element).write(*first);
     }
 }
@@ -292,7 +299,7 @@ impl std___cpp2rust_tuple_elements_0__int_ {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
 pub struct std___cpp2rust_tuple_elements_0__int_ {
-    pub __base: std___cpp2rust_tuple_elements_1_,
+    pub __base: EmptyBase<std___cpp2rust_tuple_elements_1_>,
     pub element: i32,
 }
 impl std___cpp2rust_tuple_elements_0__int_ {}
@@ -302,7 +309,7 @@ impl std___cpp2rust_tuple_elements_0__int_ {}
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std___cpp2rust_elements_tag {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 pub unsafe fn __cpp2rust_element_1(
     elements: LvalueRef<std___cpp2rust_tuple_elements_0__int_refref_>,
@@ -574,7 +581,7 @@ pub unsafe fn forward_as_tuple_19(
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std___cpp2rust_mapped {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 pub unsafe fn __cpp2rust_new_node_20(
     allocator: LvalueRef<Const<CxxAllocator<(Vec<libc::c_char>, P)>>>,
@@ -712,7 +719,7 @@ pub unsafe fn __cpp2rust_copied_26(
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std___cpp2rust_key_of_map_std_basic_string_char___P_ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std___cpp2rust_key_of_map_std_basic_string_char___P_ {
     pub unsafe fn key(
@@ -728,7 +735,7 @@ impl std___cpp2rust_key_of_map_std_basic_string_char___P_ {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std___cpp2rust_key_of_map_int__P_ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std___cpp2rust_key_of_map_int__P_ {
     pub unsafe fn key(value: LvalueRef<Const<(i32, P)>>) -> LvalueRef<Const<i32>> {
@@ -1294,7 +1301,7 @@ return ;
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_hash_int_ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std_hash_int_ {
     pub unsafe fn operator_call(this: LvalueRef<Const<Self>>, mut value: i32) -> usize {
@@ -2110,7 +2117,7 @@ unsafe fn main_0() -> i32 {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct cpp2rust_library_pair_indexes_0_ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -2118,7 +2125,7 @@ pub struct cpp2rust_library_pair_indexes_0_ {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct cpp2rust_library_pair_indexes_0__1_ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 pub unsafe fn pair_piecewise_43(
     __return: *mut (Vec<libc::c_char>, P),

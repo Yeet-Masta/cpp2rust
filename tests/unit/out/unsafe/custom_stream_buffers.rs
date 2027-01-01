@@ -481,7 +481,7 @@ pub struct std_locale___category {
     pub value: i32,
 }
 #[repr(C)]
-#[derive(TypeTraits, CppRecord, Destructible, TriviallyDestructible)]
+#[derive(TypeTraits, Copy, Clone, CppRecord, Destructible, TriviallyDestructible)]
 pub struct std_locale_id {
     index_: usize,
     category_: i32,
@@ -1375,7 +1375,7 @@ impl std_locale {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std___cpp2rust_standard_facet_std_ctype_char__ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std___cpp2rust_standard_facet_std_ctype_char__ {
     pub unsafe fn make(loc: LvalueRef<Const<std_locale>>) -> *const std_ctype_char_ {
@@ -1404,7 +1404,7 @@ impl std___cpp2rust_standard_facet_std_ctype_char__ {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std___cpp2rust_standard_facet_std_numpunct_char__ {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std___cpp2rust_standard_facet_std_numpunct_char__ {
     pub unsafe fn make(loc: LvalueRef<Const<std_locale>>) -> *const std_numpunct_char_ {
@@ -1434,7 +1434,7 @@ impl std___cpp2rust_standard_facet_std_numpunct_char__ {
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std___cpp2rust_standard_facet_std_num_put_char__std_ostreambuf_iterator_char__std_char_traits_char____
 {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std___cpp2rust_standard_facet_std_num_put_char__std_ostreambuf_iterator_char__std_char_traits_char____ { pub unsafe fn make ( _a0: LvalueRef<Const<std_locale >>, ) -> *const std_num_put_char__std_ostreambuf_iterator_char__std_char_traits_char___ { let _a0 =  _a0.as_ptr() as *const std_locale  ; return ( { let __p: *mut std_num_put_char__std_ostreambuf_iterator_char__std_char_traits_char___  = Box::leak(Box::new(<std_num_put_char__std_ostreambuf_iterator_char__std_char_traits_char___ >::zero_init())); std_num_put_char__std_ostreambuf_iterator_char__std_char_traits_char___::constructor_1(__p, 0_usize ) ;
 __p } ) .cast_const() ;
@@ -1446,7 +1446,7 @@ __p } ) .cast_const() ;
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std___cpp2rust_standard_facet_std_num_get_char__std_istreambuf_iterator_char__std_char_traits_char____
 {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std___cpp2rust_standard_facet_std_num_get_char__std_istreambuf_iterator_char__std_char_traits_char____ { pub unsafe fn make ( _a0: LvalueRef<Const<std_locale >>, ) -> *const std_num_get_char__std_istreambuf_iterator_char__std_char_traits_char___ { let _a0 =  _a0.as_ptr() as *const std_locale  ; return ( { let __p: *mut std_num_get_char__std_istreambuf_iterator_char__std_char_traits_char___  = Box::leak(Box::new(<std_num_get_char__std_istreambuf_iterator_char__std_char_traits_char___ >::zero_init())); std_num_get_char__std_istreambuf_iterator_char__std_char_traits_char___::constructor_1(__p, 0_usize ) ;
 __p } ) .cast_const() ;
@@ -3206,11 +3206,11 @@ impl std_ios_base_failure {
 #[derive(Clone, VaArg, CppRecord, Memberwise, MoveAssignable)]
 #[memberwise(copy_assign)]
 pub struct std_ios_base_Init {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std_ios_base_Init {
     pub unsafe fn constructor_1(this: *mut Self) {
-        this.write(<Self as Default>::default());
+        _ = <Self as Default>::default();
     }
 }
 impl Destructible for std_ios_base_Init {
@@ -3220,7 +3220,11 @@ impl Destructible for std_ios_base_Init {
 }
 impl Default for std_ios_base_Init {
     fn default() -> Self {
-        unsafe { std_ios_base_Init { __empty: 0 } }
+        unsafe {
+            std_ios_base_Init {
+                __empty: EmptyObject::new(),
+            }
+        }
     }
 }
 #[repr(C)]
@@ -4518,7 +4522,7 @@ pub static mut blank_100: libcc2rs::LazyStatic<u16> =
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_ctype_base {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 impl std_ctype_base {
     pub unsafe fn __classic_mask(mut c: i32) -> u16 {
@@ -4652,8 +4656,8 @@ pub static mut table_size_101: libcc2rs::LazyStatic<usize> =
 #[repr(C)]
 #[derive(TypeTraits, CppRecord)]
 pub struct std_ctype_char_ {
+    pub __base_1: EmptyBase<std_ctype_base>,
     pub __base: std_locale_facet,
-    pub __base_1: std_ctype_base,
     pub __vptr: VPtr<std_ctype_char__VTable>,
     table_: *const u16,
     owned_: *const u16,
@@ -4906,7 +4910,6 @@ impl std_ctype_char_ {
         mut references: usize,
     ) {
         std_locale_facet::constructor_2(&raw mut (*this).__base, references);
-        (&raw mut (*this).__base_1).write(<std_ctype_base>::default());
         (&raw mut (*this).__base.__vptr).write(VPtr::new(&std_ctype_char_::__VTABLE_0));
         (&raw mut (*this).__vptr).write(VPtr::new(&std_ctype_char_::__VTABLE_1));
         (&raw mut (*this).table_).write(if !((table).is_null()) {
@@ -10475,7 +10478,7 @@ pub unsafe fn operator_shl_114(
     return LvalueRef::bind(
         (std_basic_ostream_char__std_char_traits_char__::__put_text(
             LvalueRef::bind(&raw mut (*out)),
-            (&mut c as *mut libc::c_char).cast_const(),
+            (&raw mut c as *mut libc::c_char).cast_const(),
             1_isize,
         ))
         .as_ptr() as *mut std_basic_ostream_char__std_char_traits_char__,
@@ -10548,7 +10551,7 @@ pub unsafe fn endl_118(
     );
 }
 #[repr(C)]
-#[derive(TypeTraits, CppRecord, Destructible, TriviallyDestructible)]
+#[derive(TypeTraits, Copy, Clone, CppRecord, Destructible, TriviallyDestructible)]
 pub struct std_basic_istream_char__sentry {
     ok_: bool,
 }
@@ -12567,7 +12570,7 @@ impl std_basic_ostringstream_char__std_char_traits_char___std_allocator_char__ {
     ) -> *mut std_basic_stringbuf_char__std_char_traits_char___std_allocator_char__ {
         let this = this.as_ptr()
             as *const std_basic_ostringstream_char__std_char_traits_char___std_allocator_char__;
-        return (&(*this).buffer_
+        return (&raw const (*this).buffer_
             as *const std_basic_stringbuf_char__std_char_traits_char___std_allocator_char__)
             .cast_mut();
     }

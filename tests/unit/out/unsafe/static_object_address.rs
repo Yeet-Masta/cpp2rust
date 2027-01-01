@@ -388,7 +388,7 @@ pub static mut r2_7: std::cell::LazyCell<Box<Registered>> = std::cell::LazyCell:
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct Class {
-    __empty: u8,
+    __empty: EmptyObject,
 }
 pub static mut list_8: std::cell::LazyCell<Box<List>> = std::cell::LazyCell::new(|| unsafe {
     {

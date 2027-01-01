@@ -90,7 +90,13 @@ impl std___cpp2rust_atomic_object_int_ {
 }
 #[repr(C)]
 #[derive(
-    TypeTraits, CppRecord, TriviallyDefaultConstructible, Destructible, TriviallyDestructible,
+    TypeTraits,
+    Copy,
+    Clone,
+    CppRecord,
+    TriviallyDefaultConstructible,
+    Destructible,
+    TriviallyDestructible,
 )]
 pub struct std_atomic_int_ {
     pub __base: std___cpp2rust_atomic_integer_int__std___cpp2rust_atomic_object_int__,

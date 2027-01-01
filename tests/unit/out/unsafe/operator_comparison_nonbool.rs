@@ -134,7 +134,9 @@ pub unsafe fn operator_lt_7(mut a: Boolish, mut b: Boolish) -> MyBool {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_three_way_comparable]
-#[derive(CppRecord, Destructible, TriviallyDestructible, Memberwise, MoveAssignable)]
+#[derive(
+    Copy, Clone, CppRecord, Destructible, TriviallyDestructible, Memberwise, MoveAssignable,
+)]
 #[memberwise(copy_assign)]
 pub struct RefBool {
     pub value: bool,

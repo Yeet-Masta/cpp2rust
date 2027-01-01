@@ -173,7 +173,7 @@ unsafe fn main_0() -> i32 {
         (out).as_ptr(),
         (s).as_ptr(),
     );
-    let mut p: *const Vec<libc::c_char> = (&mut s as *mut Vec<libc::c_char>).cast_const();
+    let mut p: *const Vec<libc::c_char> = (&raw mut s as *mut Vec<libc::c_char>).cast_const();
     {
         temporary!(__tmp_9: Vec<libc::c_char> = ZeroInitialization::zero_init());
         {
