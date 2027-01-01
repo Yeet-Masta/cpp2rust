@@ -2,19 +2,123 @@
 // Distributed under the MIT license that can be found in the LICENSE file.
 
 use crate::fd::{size_of_write, wait_for_fd, would_block};
-use crate::{AnyPtr, FdRegistry, Ptr, VaArg, cpp2rust_errno};
+use crate::{AnyPtr, FdRegistry, FnPtr, Ptr, VaArg, cpp2rust_errno};
 use std::cell::RefCell;
 use std::collections::HashMap;
 use std::os::unix::process::ExitStatusExt;
 use std::process::{Child, Command, Stdio};
+use std::rc::Rc;
+use std::sync::atomic::{AtomicBool, Ordering};
+use std::sync::{Mutex, Once};
 
 pub struct CFile {
     pub fd: i32,
     pub eof: bool,
     pub err: bool,
-    // The characters of ungetc, the next one last.
+    // The characters that are read and not used, or those of ungetc, the next
+    // one last.
     unread: Vec<u8>,
     memory: Option<Memory>,
+    // Decided at the first use.
+    buffering: Option<Buffering>,
+    // Of its output in OUTPUTS. It is the descriptor if there is one.
+    key: i32,
+}
+
+// When the output is written, as with setvbuf.
+#[derive(Clone, Copy, PartialEq)]
+enum Buffering {
+    Full,
+    Line,
+    None,
+}
+
+// As in glibc, whose streams have buffers of the size of a block.
+const BUFFER_SIZE: usize = 4096;
+
+// The output that isn't written yet, by the key of the stream. It isn't a part
+// of the stream, as the program writes it when it ends.
+static OUTPUTS: Mutex<Vec<(i32, Vec<u8>)>> = Mutex::new(Vec::new());
+
+// Whether the output was written when the program ended. What an exit handler
+// that runs later writes isn't kept.
+static HAS_ENDED: AtomicBool = AtomicBool::new(false);
+
+extern "C" fn write_outputs_at_exit() {
+    HAS_ENDED.store(true, Ordering::Relaxed);
+    let outputs = std::mem::take(&mut *lock_outputs());
+    for (fd, output) in outputs {
+        let mut rest = &output[..];
+        while !rest.is_empty() {
+            // SAFETY: the buffer has this size.
+            match unsafe { libc::write(fd, rest.as_ptr().cast(), rest.len()) } {
+                n @ 1.. => rest = &rest[n as usize..],
+                -1 if nix::errno::Errno::last() == nix::errno::Errno::EINTR => {}
+                _ => break,
+            }
+        }
+    }
+}
+
+fn lock_outputs() -> std::sync::MutexGuard<'static, Vec<(i32, Vec<u8>)>> {
+    OUTPUTS
+        .lock()
+        .unwrap_or_else(std::sync::PoisonError::into_inner)
+}
+
+fn with_output<R>(key: i32, f: impl FnOnce(&mut Vec<u8>) -> R) -> R {
+    let mut outputs = lock_outputs();
+    if let Some((_, output)) = outputs.iter_mut().find(|output| output.0 == key) {
+        return f(output);
+    }
+    static IS_REGISTERED: Once = Once::new();
+    // SAFETY: the function only uses static objects.
+    IS_REGISTERED.call_once(|| unsafe {
+        libc::atexit(write_outputs_at_exit);
+    });
+    outputs.push((key, Vec::new()));
+    f(&mut outputs.last_mut().expect("the output is there").1)
+}
+
+fn size_of_output(key: i32) -> usize {
+    let outputs = lock_outputs();
+    let output = outputs.iter().find(|output| output.0 == key);
+    output.map_or(0, |(_, output)| output.len())
+}
+
+fn is_read_only(fd: i32) -> bool {
+    // SAFETY: the function has no requirements.
+    let flags = unsafe { libc::fcntl(fd, libc::F_GETFL) };
+    flags != -1 && flags & libc::O_ACCMODE == libc::O_RDONLY
+}
+
+// Writes the first bytes of the output of a stream. They are lost if that
+// fails. The stream must not be borrowed, as other threads may run.
+fn write_output(key: i32, mut count: usize) -> bool {
+    while count > 0 {
+        if would_block(key, libc::POLLOUT) {
+            wait_for_fd(key, libc::POLLOUT);
+        }
+        let size = size_of_write(key).min(count);
+        let part = with_output(key, |output| output[..size.min(output.len())].to_vec());
+        // Another thread may have written it.
+        if part.is_empty() {
+            break;
+        }
+        match FdRegistry::with_fd(key, |fd| nix::unistd::write(fd, &part)) {
+            Ok(n) => {
+                with_output(key, |output| drop(output.drain(..n)));
+                count -= n;
+            }
+            Err(nix::errno::Errno::EINTR) => {}
+            Err(error) => {
+                with_output(key, Vec::clear);
+                cpp2rust_errno().write(error as i32);
+                return false;
+            }
+        }
+    }
+    true
 }
 
 // Where a stream in memory writes the contents of its file, which is a
@@ -32,6 +136,95 @@ enum Memory {
     Growing(Ptr<Ptr<i8>>, Ptr<usize>),
     // The same for open_wmemstream.
     GrowingWide(Ptr<Ptr<i32>>, Ptr<usize>),
+    // The program has the contents.
+    Cookie(Rc<Cookie>),
+}
+
+type Transfer = fn(AnyPtr, Ptr<i8>, usize) -> isize;
+type Seek = fn(AnyPtr, Ptr<i64>, i32) -> i32;
+
+/// The functions of a stream of fopencookie. They may be null.
+pub struct Cookie {
+    pub cookie: AnyPtr,
+    pub read: FnPtr<Transfer>,
+    pub write: FnPtr<Transfer>,
+    pub seek: FnPtr<Seek>,
+    pub close: FnPtr<fn(AnyPtr) -> i32>,
+    pub output: RefCell<Vec<u8>>,
+}
+
+impl Cookie {
+    /// Returns nothing if it fails.
+    fn read(&self, buf: &mut [u8]) -> Option<usize> {
+        if self.read.is_null() {
+            return None;
+        }
+        let bytes = Ptr::alloc_array(vec![0i8; buf.len()].into_boxed_slice());
+        let count = self
+            .read
+            .call(self.cookie.clone(), bytes.clone(), buf.len());
+        let count = usize::try_from(count).ok().map(|n| n.min(buf.len()));
+        for (i, byte) in buf.iter_mut().enumerate().take(count.unwrap_or(0)) {
+            *byte = bytes.offset(i).read() as u8;
+        }
+        bytes.delete();
+        count
+    }
+
+    fn write(&self, bytes: &[u8]) -> bool {
+        if bytes.is_empty() {
+            return true;
+        }
+        if self.write.is_null() {
+            return false;
+        }
+        let copy: Vec<i8> = bytes.iter().map(|&byte| byte as i8).collect();
+        let copy = Ptr::alloc_array(copy.into_boxed_slice());
+        let count = self
+            .write
+            .call(self.cookie.clone(), copy.clone(), bytes.len());
+        copy.delete();
+        count == bytes.len() as isize
+    }
+
+    /// Returns the position, or -1 if it fails.
+    fn seek(&self, offset: i64, whence: i32) -> i64 {
+        if self.seek.is_null() {
+            return -1;
+        }
+        let position = Ptr::alloc(offset);
+        let result = self
+            .seek
+            .call(self.cookie.clone(), position.clone(), whence);
+        let offset = position.read();
+        position.delete();
+        if result == -1 { -1 } else { offset }
+    }
+
+    fn flush(&self) -> bool {
+        let output = std::mem::take(&mut *self.output.borrow_mut());
+        self.write(&output)
+    }
+
+    fn close(&self) -> i32 {
+        let flushed = self.flush();
+        if !self.close.is_null() && self.close.call(self.cookie.clone()) != 0 || !flushed {
+            libc::EOF
+        } else {
+            0
+        }
+    }
+}
+
+/// Like fopencookie.
+pub fn c_fopencookie(mode: Ptr<i8>, cookie: Cookie) -> Ptr<CFile> {
+    if !matches!(mode.read() as u8, b'r' | b'w' | b'a') {
+        cpp2rust_errno().write(libc::EINVAL);
+        return Ptr::null();
+    }
+    let mut file = CFile::new(-1);
+    file.memory = Some(Memory::Cookie(Rc::new(cookie)));
+    Ptr::alloc(file)
 }
 
 impl CFile {
@@ -42,6 +235,52 @@ impl CFile {
             err: false,
             unread: Vec::new(),
             memory: None,
+            buffering: None,
+            key: fd,
+        }
+    }
+
+    fn buffering(&mut self) -> Buffering {
+        *self.buffering.get_or_insert_with(|| match self.fd {
+            2 => Buffering::None,
+            // SAFETY: the function has no requirements.
+            fd if unsafe { libc::isatty(fd) } == 1 => Buffering::Line,
+            _ => Buffering::Full,
+        })
+    }
+
+    pub fn has_no_input(&self) -> bool {
+        self.unread.is_empty()
+    }
+
+    fn cookie(&self) -> Option<Rc<Cookie>> {
+        match &self.memory {
+            Some(Memory::Cookie(cookie)) => Some(cookie.clone()),
+            _ => None,
+        }
+    }
+
+    /// Writes the output that is in the buffer.
+    fn write_pending(&self) -> bool {
+        if let Some(cookie) = self.cookie() {
+            return cookie.flush();
+        }
+        match size_of_output(self.key) {
+            0 => true,
+            size => write_output(self.key, size),
+        }
+    }
+
+    // Moves the offset of the file back to where the program is.
+    fn drop_unread(&mut self) {
+        let unread = std::mem::take(&mut self.unread).len() as i64;
+        if let Some(cookie) = self.cookie() {
+            if unread > 0 {
+                cookie.seek(-unread, libc::SEEK_CUR);
+            }
+        } else if unread > 0 {
+            // SAFETY: the function has no requirements.
+            unsafe { libc::lseek(self.fd, -unread, libc::SEEK_CUR) };
         }
     }
 
@@ -51,18 +290,22 @@ impl CFile {
             Some(b'r') => OFlag::O_RDONLY,
             Some(b'w') => OFlag::O_WRONLY.union(OFlag::O_CREAT).union(OFlag::O_TRUNC),
             Some(b'a') => OFlag::O_WRONLY.union(OFlag::O_CREAT).union(OFlag::O_APPEND),
-            _ => panic!("fopen: unsupported mode \"{}\"", mode.escape_ascii()),
+            _ => {
+                cpp2rust_errno().write(libc::EINVAL);
+                return None;
+            }
         };
         for c in &mode[1..] {
             match c {
-                b'b' => {}
                 b'+' => {
                     flags.remove(OFlag::O_WRONLY);
                     flags.insert(OFlag::O_RDWR);
                 }
                 b'x' => flags.insert(OFlag::O_EXCL),
                 b'e' => flags.insert(OFlag::O_CLOEXEC),
-                _ => panic!("fopen: unsupported mode \"{}\"", mode.escape_ascii()),
+                // The character set of a wide stream.
+                b',' => break,
+                _ => {}
             }
         }
         match nix::fcntl::open(path, flags, nix::sys::stat::Mode::from_bits_truncate(0o666)) {
@@ -91,14 +334,60 @@ impl CFile {
             buf[*n] = c;
             *n += 1;
         }
+        if let Some(cookie) = self.cookie() {
+            if *n < buf.len() && !cookie.flush() {
+                self.err = true;
+            }
+            while *n < buf.len() && !self.eof {
+                let rest = buf.len() - *n;
+                let size = match self.buffering() {
+                    Buffering::None => rest,
+                    _ => rest.max(BUFFER_SIZE),
+                };
+                let mut block = vec![0; size];
+                match cookie.read(&mut block) {
+                    Some(0) => self.eof = true,
+                    Some(count) => {
+                        let used = count.min(rest);
+                        buf[*n..*n + used].copy_from_slice(&block[..used]);
+                        self.unread.extend(block[used..count].iter().rev());
+                        *n += used;
+                    }
+                    None => {
+                        self.err = true;
+                        break;
+                    }
+                }
+            }
+            return true;
+        }
         while *n < buf.len() && !self.eof {
+            if self.buffering() == Buffering::Line {
+                // The user sees the question before the program waits.
+                write_output(1, size_of_output(1));
+            }
+            self.write_pending();
             if would_block(self.fd, libc::POLLIN) {
                 return false;
             }
-            match FdRegistry::with_fd(self.fd, |b| nix::unistd::read(b, &mut buf[*n..])) {
+            let mut block = [0; BUFFER_SIZE];
+            let rest = buf.len() - *n;
+            let reads_block = rest < BUFFER_SIZE && self.buffering() != Buffering::None;
+            let to = if reads_block {
+                &mut block[..]
+            } else {
+                &mut buf[*n..]
+            };
+            match FdRegistry::with_fd(self.fd, |b| nix::unistd::read(b, to)) {
                 Ok(0) => {
                     self.eof = true;
                     break;
+                }
+                Ok(k) if reads_block => {
+                    let used = k.min(rest);
+                    buf[*n..*n + used].copy_from_slice(&block[..used]);
+                    self.unread.extend(block[used..k].iter().rev());
+                    *n += used;
                 }
                 Ok(k) => *n += k,
                 Err(nix::errno::Errno::EINTR) => {}
@@ -112,7 +401,9 @@ impl CFile {
         true
     }
 
+    /// Writes the bytes without a buffer.
     pub fn write(&mut self, buf: &[u8]) -> usize {
+        self.write_pending();
         let mut n = 0;
         while !self.try_write(buf, &mut n) {
             wait_for_fd(self.fd, libc::POLLOUT);
@@ -163,10 +454,19 @@ impl CFile {
             0 => nix::unistd::Whence::SeekSet,
             1 => nix::unistd::Whence::SeekCur,
             2 => nix::unistd::Whence::SeekEnd,
-            other => panic!("fseek: unsupported whence {}", other),
+            _ => {
+                cpp2rust_errno().write(libc::EINVAL);
+                return -1;
+            }
         };
+        self.write_pending();
         let unread = std::mem::take(&mut self.unread).len() as i64;
         let offset = if whence == 1 { offset - unread } else { offset };
+        if let Some(cookie) = self.cookie() {
+            let position = cookie.seek(offset, whence);
+            self.eof &= position == -1;
+            return position;
+        }
         match FdRegistry::with_fd(self.fd, |b| nix::unistd::lseek(b, offset, w)) {
             Ok(off) => {
                 self.eof = false;
@@ -180,6 +480,13 @@ impl CFile {
     }
 
     pub fn tell(&self) -> i64 {
+        self.write_pending();
+        if let Some(cookie) = self.cookie() {
+            return match cookie.seek(0, libc::SEEK_CUR) {
+                -1 => -1,
+                position => position - self.unread.len() as i64,
+            };
+        }
         match FdRegistry::with_fd(self.fd, |b| {
             nix::unistd::lseek(b, 0, nix::unistd::Whence::SeekCur)
         }) {
@@ -216,8 +523,10 @@ impl CFile {
         contents
     }
 
-    /// Only the streams in memory have a buffer.
     pub fn flush(&self) -> i32 {
+        if !self.write_pending() {
+            return libc::EOF;
+        }
         match &self.memory {
             Some(Memory::Buffer {
                 buffer: Some(buffer),
@@ -239,7 +548,7 @@ impl CFile {
                     return libc::EOF;
                 }
             }
-            None | Some(Memory::Buffer { .. }) => {}
+            None | Some(Memory::Buffer { .. } | Memory::Cookie(_)) => {}
             Some(Memory::Growing(buffer, size)) => {
                 let contents = self.contents();
                 let old = buffer.read();
@@ -270,14 +579,26 @@ impl CFile {
     }
 
     pub fn close(&self) -> i32 {
-        self.flush();
+        if let Some(cookie) = self.cookie() {
+            return cookie.close();
+        }
+        let flushed = self.flush();
+        if !self.unread.is_empty() {
+            // The offset may be shared with other processes.
+            // SAFETY: the function has no requirements.
+            unsafe { libc::lseek(self.fd, -(self.unread.len() as i64), libc::SEEK_CUR) };
+        }
+        lock_outputs().retain(|output| output.0 != self.key);
         if let Some(Memory::Growing(buffer, size)) = &self.memory {
             // The rest of the buffer is dropped.
             buffer.read().offset(size.read()).write(0);
         } else if let Some(Memory::GrowingWide(buffer, size)) = &self.memory {
             buffer.read().offset(size.read()).write(0);
         }
-        FdRegistry::close(self.fd)
+        match FdRegistry::close(self.fd) {
+            0 => flushed,
+            error => error,
+        }
     }
 }
 
@@ -301,6 +622,54 @@ impl Ptr<CFile> {
     }
 
     pub fn write_stream(&self, buf: &[u8]) -> usize {
+        let (key, buffering) = self.with_mut(|file| {
+            file.drop_unread();
+            let buffering = match file.memory {
+                Some(Memory::Buffer { .. }) => Buffering::None,
+                _ if HAS_ENDED.load(Ordering::Relaxed) => Buffering::None,
+                _ => file.buffering(),
+            };
+            (file.key, buffering)
+        });
+        if let Some(cookie) = self.with(CFile::cookie) {
+            cookie.output.borrow_mut().extend_from_slice(buf);
+            let is_due = match buffering {
+                Buffering::Full => cookie.output.borrow().len() > BUFFER_SIZE,
+                Buffering::Line => buf.contains(&b'\n'),
+                Buffering::None => true,
+            };
+            if is_due && !cookie.flush() {
+                self.with_mut(|file| file.err = true);
+                return 0;
+            }
+            return buf.len();
+        }
+        if buffering != Buffering::None && buf.len() <= 16 * BUFFER_SIZE {
+            if size_of_output(key) == 0 && is_read_only(key) {
+                cpp2rust_errno().write(libc::EBADF);
+                self.with_mut(|file| file.err = true);
+                return 0;
+            }
+            let size = with_output(key, |output| {
+                output.extend_from_slice(buf);
+                output.len()
+            });
+            let full = size.saturating_sub(1) / BUFFER_SIZE * BUFFER_SIZE;
+            let due = match buf.iter().rposition(|&c| c == b'\n') {
+                // Only what follows the last line stays.
+                Some(end) if buffering == Buffering::Line => size - (buf.len() - end - 1),
+                _ => full,
+            };
+            if due > 0 && !write_output(key, due) {
+                self.with_mut(|file| file.err = true);
+                return 0;
+            }
+            return buf.len();
+        }
+        if !write_output(key, size_of_output(key)) {
+            self.with_mut(|file| file.err = true);
+            return 0;
+        }
         let mut n = 0;
         while !self.with_mut(|file| file.try_write(buf, &mut n)) {
             wait_for_fd(self.with(|file| file.fd), libc::POLLOUT);
@@ -374,9 +743,21 @@ pub fn c_tmpfile() -> Ptr<CFile> {
 
 pub fn c_fflush(file: Ptr<CFile>) -> i32 {
     if file.is_null() {
-        return 0;
+        let keys: Vec<i32> = lock_outputs().iter().map(|output| output.0).collect();
+        let mut result = 0;
+        for key in keys {
+            if !write_output(key, size_of_output(key)) {
+                result = libc::EOF;
+            }
+        }
+        return result;
     }
-    file.with(CFile::flush)
+    let result = file.with(CFile::flush);
+    file.with_mut(|file| {
+        file.drop_unread();
+        file.err |= result != 0;
+    });
+    result
 }
 
 pub fn c_fmemopen(buffer: AnyPtr, size: usize, mode: Ptr<i8>) -> Ptr<CFile> {
@@ -477,9 +858,16 @@ pub fn c_pclose(file: Ptr<CFile>) -> i32 {
     crate::without_turn(|| child.wait()).map_or(-1, ExitStatusExt::into_raw)
 }
 
+// It doesn't write the output that a stream of the descriptor has.
+fn write_text(fd: i32, text: &[u8]) -> i32 {
+    let mut file = CFile::new(fd);
+    file.key = -1;
+    file.write(text) as i32
+}
+
 pub fn c_dprintf(fd: i32, format: Ptr<i8>, va: &[VaArg]) -> i32 {
     let text = format.with_c_bytes(|format| crate::format_c(format, va));
-    CFile::new(fd).write(&text) as i32
+    write_text(fd, &text)
 }
 
 // The input of a function like scanf.
@@ -795,7 +1183,7 @@ pub fn c_vfprintf(file: Ptr<CFile>, format: Ptr<i8>, va: impl crate::VaArgs) -> 
 
 pub fn c_vdprintf(fd: i32, format: Ptr<i8>, va: impl crate::VaArgs) -> i32 {
     let text = format.with_c_bytes(|format| crate::format_va(format, va));
-    CFile::new(fd).write(&text) as i32
+    write_text(fd, &text)
 }
 
 pub fn c_vsnprintf(buffer: Ptr<i8>, size: usize, format: Ptr<i8>, va: impl crate::VaArgs) -> i32 {
@@ -973,6 +1361,45 @@ pub fn c_fputc(c: i32, file: Ptr<CFile>) -> i32 {
     }
 }
 
+/// Like setvbuf. The streams have their own buffers.
+pub fn c_setvbuf(file: Ptr<CFile>, mode: i32) -> i32 {
+    let buffering = match mode {
+        libc::_IOFBF => Buffering::Full,
+        libc::_IOLBF => Buffering::Line,
+        libc::_IONBF => Buffering::None,
+        _ => return libc::EOF,
+    };
+    if buffering == Buffering::None {
+        file.with(CFile::write_pending);
+    }
+    file.with_mut(|file| file.buffering = Some(buffering));
+    0
+}
+
+/// The stream keeps its descriptor. Without a name only the mode changes.
+pub fn c_freopen(name: Ptr<i8>, mode: Ptr<i8>, file: Ptr<CFile>) -> Ptr<CFile> {
+    let fd = file.with(|file| {
+        file.flush();
+        file.fd
+    });
+    let name = if name.is_null() {
+        format!("/proc/self/fd/{fd}").into_bytes()
+    } else {
+        name.to_c_u8_bytes()
+    };
+    let Some(mut opened) = CFile::open(&name, &mode.to_c_u8_bytes()) else {
+        FdRegistry::close(fd);
+        return Ptr::null();
+    };
+    if fd != opened.fd && FdRegistry::replace(opened.fd, fd).is_ok() {
+        FdRegistry::close(opened.fd);
+        opened.fd = fd;
+        opened.key = fd;
+    }
+    file.write(opened);
+    file
+}
+
 // The streams have no locks, and the size of their buffers is fixed.
 pub fn c_use_file(file: Ptr<CFile>) {
     file.with(|_| ());
@@ -996,4 +1423,23 @@ pub fn c_putw(value: i32, file: Ptr<CFile>) -> i32 {
     } else {
         libc::EOF
     }
+}
+
+/// cookie_io_functions_t.
+#[cfg(target_os = "linux")]
+#[repr(C)]
+pub struct CookieFunctions {
+    pub read: Option<unsafe extern "C" fn(*mut libc::c_void, *mut libc::c_char, usize) -> isize>,
+    pub write: Option<unsafe extern "C" fn(*mut libc::c_void, *const libc::c_char, usize) -> isize>,
+    pub seek: Option<unsafe extern "C" fn(*mut libc::c_void, *mut i64, i32) -> i32>,
+    pub close: Option<unsafe extern "C" fn(*mut libc::c_void) -> i32>,
+}
+
+#[cfg(target_os = "linux")]
+unsafe extern "C" {
+    pub fn fopencookie(
+        cookie: *mut libc::c_void,
+        mode: *const libc::c_char,
+        functions: CookieFunctions,
+    ) -> *mut libc::FILE;
 }

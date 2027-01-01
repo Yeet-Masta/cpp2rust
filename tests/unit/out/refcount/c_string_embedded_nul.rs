@@ -17,7 +17,7 @@ fn main_0() -> i32 {
     match (buf.decay())
         .with_c_bytes(|__bytes| (libcc2rs::c_stdout()).write_stream(__bytes) == __bytes.len())
     {
-        true => 0,
+        true => 1,
         false => -1,
     };
     {
@@ -31,7 +31,7 @@ fn main_0() -> i32 {
         let mut __bytes = (buf.decay()).to_c_u8_bytes();
         __bytes.push(b'\n');
         match libcc2rs::c_stdout().write_stream(&__bytes) == __bytes.len() {
-            true => 0,
+            true => __bytes.len() as i32,
             false => -1,
         }
     };

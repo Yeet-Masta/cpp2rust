@@ -15949,7 +15949,7 @@ impl std_basic_filebuf_char__std_char_traits_char__ {
         if (field!(this, file_).cloned()).is_null() {
             return Ptr::<std_basic_filebuf_char__std_char_traits_char__>::null();
         }
-        0;
+        libcc2rs::c_setvbuf(field!(this, file_).cloned(), 2);
         field!(this, mode_).write(mode);
         if (({ operator_bitand_67(mode, 1 as std__Ios_Openmode) }) as i32)
             != (((0) as std__Ios_Openmode) as i32)

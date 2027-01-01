@@ -6,7 +6,7 @@ use crate::{
     CopyConstructible, DefaultConstructible, MoveConstructible, Swappable,
     TriviallyDefaultConstructible,
 };
-use std::ffi::{CStr, CString, c_char};
+use std::ffi::{CStr, CString, c_char, c_void};
 use std::mem::{offset_of, size_of};
 
 #[derive(
@@ -154,11 +154,14 @@ unsafe extern "C" {
 
 pub fn c_gethostbyname(name: Ptr<i8>) -> Ptr<Hostent> {
     let name = c_name(name).expect("ub: the name of a host is null");
+    unsafe { copy_host(gethostbyname(name.as_ptr())) }
+}
+
+unsafe fn copy_host(host: *const libc::hostent) -> Ptr<Hostent> {
+    if host.is_null() {
+        return Ptr::null();
+    }
     unsafe {
-        let host = gethostbyname(name.as_ptr());
-        if host.is_null() {
-            return Ptr::null();
-        }
         let host = &*host;
         Ptr::alloc(Hostent {
             h_name: copy_string(host.h_name),
@@ -220,3 +223,191 @@ pub fn c_getprotobyname(name: Ptr<i8>) -> Ptr<Protoent> {
 pub fn c_getprotobynumber(number: i32) -> Ptr<Protoent> {
     unsafe { copy_protocol(libc::getprotobynumber(number)) }
 }
+
+#[derive(
+    Clone,
+    Record,
+    ZeroInitialization,
+    DefaultConstructible,
+    TriviallyDefaultConstructible,
+    CopyConstructible,
+    MoveConstructible,
+    Swappable,
+    TriviallyCopyable,
+)]
+#[byte_size(24)]
+pub struct Netent {
+    #[offset(0)]
+    pub n_name: Ptr<i8>,
+    #[offset(8)]
+    pub n_aliases: Ptr<Ptr<i8>>,
+    #[offset(16)]
+    pub n_addrtype: i32,
+    #[offset(20)]
+    pub n_net: u32,
+}
+
+#[derive(
+    Clone,
+    Record,
+    ZeroInitialization,
+    DefaultConstructible,
+    TriviallyDefaultConstructible,
+    CopyConstructible,
+    MoveConstructible,
+    Swappable,
+    TriviallyCopyable,
+)]
+#[byte_size(24)]
+pub struct Rpcent {
+    #[offset(0)]
+    pub r_name: Ptr<i8>,
+    #[offset(8)]
+    pub r_aliases: Ptr<Ptr<i8>>,
+    #[offset(16)]
+    pub r_number: i32,
+}
+
+// Those of the C library.
+#[repr(C)]
+struct Network {
+    name: *mut c_char,
+    aliases: *mut *mut c_char,
+    kind: i32,
+    number: u32,
+}
+
+#[repr(C)]
+struct Program {
+    name: *mut c_char,
+    aliases: *mut *mut c_char,
+    number: i32,
+}
+
+unsafe extern "C" {
+    fn gethostbyaddr(address: *const c_void, size: u32, kind: i32) -> *mut libc::hostent;
+    fn gethostbyname2(name: *const c_char, kind: i32) -> *mut libc::hostent;
+    fn gethostent() -> *mut libc::hostent;
+    fn getservent() -> *mut libc::servent;
+    fn getprotoent() -> *mut libc::protoent;
+    fn getnetbyname(name: *const c_char) -> *mut Network;
+    fn getnetbyaddr(number: u32, kind: i32) -> *mut Network;
+    fn getnetent() -> *mut Network;
+}
+
+#[cfg(target_os = "linux")]
+unsafe extern "C" {
+    fn getrpcbyname(name: *const c_char) -> *mut Program;
+    fn getrpcbynumber(number: i32) -> *mut Program;
+    fn getrpcent() -> *mut Program;
+    fn __h_errno_location() -> *mut i32;
+}
+
+#[cfg(target_os = "linux")]
+pub fn h_errno() -> i32 {
+    unsafe { *__h_errno_location() }
+}
+
+/// The result of a function that gives the entry in an object of the program.
+/// The strings aren't in the buffer of it.
+pub fn copy_entry<T: ByteRepr + TriviallyCopyable + 'static>(
+    entry: Ptr<T>,
+    to: Ptr<T>,
+    result: Ptr<Ptr<T>>,
+    is_next: bool,
+) -> i32 {
+    if entry.is_null() {
+        result.write(Ptr::null());
+        return if is_next { libc::ENOENT } else { 0 };
+    }
+    to.write(entry.read());
+    entry.delete();
+    result.write(to);
+    0
+}
+
+pub fn c_gethostbyname2(name: Ptr<i8>, kind: i32) -> Ptr<Hostent> {
+    let name = c_name(name).expect("ub: the name of a host is null");
+    unsafe { copy_host(gethostbyname2(name.as_ptr(), kind)) }
+}
+
+pub fn c_gethostbyaddr(address: crate::AnyPtr, size: u32, kind: i32) -> Ptr<Hostent> {
+    let bytes = address
+        .reinterpret_cast::<u8>()
+        .with_slice(size as usize, <[u8]>::to_vec);
+    unsafe { copy_host(gethostbyaddr(bytes.as_ptr().cast(), size, kind)) }
+}
+
+pub fn c_gethostent() -> Ptr<Hostent> {
+    unsafe { copy_host(gethostent()) }
+}
+
+pub fn c_getservent() -> Ptr<Servent> {
+    unsafe { copy_service(getservent()) }
+}
+
+pub fn c_getprotoent() -> Ptr<Protoent> {
+    unsafe { copy_protocol(getprotoent()) }
+}
+
+unsafe fn copy_network(network: *const Network) -> Ptr<Netent> {
+    if network.is_null() {
+        return Ptr::null();
+    }
+    unsafe {
+        let network = &*network;
+        Ptr::alloc(Netent {
+            n_name: copy_string(network.name),
+            n_aliases: copy_array(network.aliases, None),
+            n_addrtype: network.kind,
+            n_net: network.number,
+        })
+    }
+}
+
+pub fn c_getnetbyname(name: Ptr<i8>) -> Ptr<Netent> {
+    let name = c_name(name).expect("ub: the name of a network is null");
+    unsafe { copy_network(getnetbyname(name.as_ptr())) }
+}
+
+pub fn c_getnetbyaddr(number: u32, kind: i32) -> Ptr<Netent> {
+    unsafe { copy_network(getnetbyaddr(number, kind)) }
+}
+
+pub fn c_getnetent() -> Ptr<Netent> {
+    unsafe { copy_network(getnetent()) }
+}
+
+#[cfg(target_os = "linux")]
+mod programs {
+    use super::*;
+
+    unsafe fn copy_program(program: *const Program) -> Ptr<Rpcent> {
+        if program.is_null() {
+            return Ptr::null();
+        }
+        unsafe {
+            let program = &*program;
+            Ptr::alloc(Rpcent {
+                r_name: copy_string(program.name),
+                r_aliases: copy_array(program.aliases, None),
+                r_number: program.number,
+            })
+        }
+    }
+
+    pub fn c_getrpcbyname(name: Ptr<i8>) -> Ptr<Rpcent> {
+        let name = c_name(name).expect("ub: the name of a program is null");
+        unsafe { copy_program(getrpcbyname(name.as_ptr())) }
+    }
+
+    pub fn c_getrpcbynumber(number: i32) -> Ptr<Rpcent> {
+        unsafe { copy_program(getrpcbynumber(number)) }
+    }
+
+    pub fn c_getrpcent() -> Ptr<Rpcent> {
+        unsafe { copy_program(getrpcent()) }
+    }
+}
+#[cfg(target_os = "linux")]
+pub use programs::*;

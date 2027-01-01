@@ -211,12 +211,13 @@ macro_rules! impl_byte_repr {
             }
             #[inline]
             fn to_bytes(&self, buf: &mut [u8]) {
-                buf.copy_from_slice(&self.to_ne_bytes());
+                // A long double field has more bytes than its f64.
+                buf[..std::mem::size_of::<$ty>()].copy_from_slice(&self.to_ne_bytes());
             }
             #[inline]
             fn from_bytes(buf: &[u8]) -> Self {
                 let mut a = [0u8; std::mem::size_of::<$ty>()];
-                a.copy_from_slice(buf);
+                a.copy_from_slice(&buf[..std::mem::size_of::<$ty>()]);
                 <$ty>::from_ne_bytes(a)
             }
             #[inline]

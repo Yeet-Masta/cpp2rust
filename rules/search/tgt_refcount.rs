@@ -83,3 +83,11 @@ fn f12(a0: AnyPtr, a1: AnyPtr) {
 fn f13(a0: AnyPtr) {
     libcc2rs::c_remque(a0)
 }
+
+fn f14(a0: AnyPtr, a1: FnPtr<fn(AnyPtr, u32, AnyPtr)>, a2: AnyPtr) {
+    let __action = a1;
+    let __closure = a2;
+    libcc2rs::c_twalk(a0, |__node, __visit, __depth| {
+        __action.call(__node, __visit, __closure.clone())
+    })
+}

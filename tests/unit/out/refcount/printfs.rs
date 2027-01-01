@@ -47,7 +47,7 @@ pub fn put_5(out: LvalueRef<CFile>, mut s: Ptr<i8>) {
     {
         let mut __tmp_0 = { (out).clone() };
         match (s).with_c_bytes(|__bytes| (__tmp_0).write_stream(__bytes) == __bytes.len()) {
-            true => 0,
+            true => 1,
             false => -1,
         }
     };

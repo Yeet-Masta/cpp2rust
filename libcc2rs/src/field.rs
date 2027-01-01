@@ -342,7 +342,19 @@ impl<S: Record> Ptr<S> {
         // The byte offset of the struct in its allocation.
         let start = || self.offset.wrapping_mul(S::byte_size());
         let (root, start): (Weak<dyn Root>, usize) = match &self.kind {
-            PtrKind::Null => null_deref(),
+            // As in the definition of offsetof. The field can't be accessed.
+            PtrKind::Null if offset == 0 => return Ptr::null(),
+            // The integer may be that of an object that the field is in.
+            PtrKind::Address(_) if !T::VARIABLE_SIZE => {
+                return Ptr::from_int(self.offset.wrapping_add(offset));
+            }
+            PtrKind::Null | PtrKind::Address(_) => {
+                let size = match S::array_at(offset) {
+                    Some(array) if T::VARIABLE_SIZE => array.size,
+                    _ => T::byte_size(),
+                };
+                return Ptr::at_address(self.offset.wrapping_add(offset), size);
+            }
             PtrKind::StackSingle(w) | PtrKind::HeapSingle(w) => (w.clone(), start()),
             PtrKind::StackArray(w) | PtrKind::HeapArray(w) => (w.clone(), start()),
             PtrKind::StackVec(w) | PtrKind::HeapVec(w) => (w.clone(), start()),
@@ -375,7 +387,6 @@ impl<S: Record> Ptr<S> {
                 }
                 return Ptr::from_original_alloc(alloc, start);
             }
-            PtrKind::Address(_) => return Ptr::from_int(self.offset.wrapping_add(offset)),
         };
         Ptr {
             offset: start.wrapping_add(offset),
@@ -1156,6 +1167,40 @@ macro_rules! index {
             idx: ($idx) as usize,
         }
     };
+}
+
+// The element at the indices, e.g., `index_first!((*a.borrow_mut()), i, j)`
+// for `a[i][j]`. They are computed before the array is borrowed, since they may
+// access it too.
+#[macro_export]
+macro_rules! index_first {
+    ($base:expr, $i:expr) => {
+        (*$crate::element_at({ ($i) as usize }, &mut $base, |array, i| &mut array[i]))
+    };
+    ($base:expr, $i:expr, $j:expr) => {
+        (*$crate::element_at(
+            ({ ($i) as usize }, { ($j) as usize }),
+            &mut $base,
+            |array, (i, j)| &mut array[i][j],
+        ))
+    };
+    ($base:expr, $i:expr, $j:expr, $k:expr) => {
+        (*$crate::element_at(
+            ({ ($i) as usize }, { ($j) as usize }, { ($k) as usize }),
+            &mut $base,
+            |array, (i, j, k)| &mut array[i][j][k],
+        ))
+    };
+}
+
+#[doc(hidden)]
+#[inline]
+pub fn element_at<A, I, T>(
+    index: I,
+    array: &mut A,
+    element: impl FnOnce(&mut A, I) -> &mut T,
+) -> &mut T {
+    element(array, index)
 }
 
 // Element `idx` of the array field `field` of the struct that `base`

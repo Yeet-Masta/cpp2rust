@@ -25,4 +25,10 @@ int f6(void) { return TCP_NODELAY; }
 #pragma clang diagnostic push
 #pragma clang diagnostic ignored "-Wreturn-stack-address"
 uint8_t *f7(struct in6_addr a0) { return a0.s6_addr; }
+
+#ifdef __linux__
+uint16_t *f8(struct in6_addr a0) { return a0.s6_addr16; }
+
+uint32_t *f9(struct in6_addr a0) { return a0.s6_addr32; }
+#endif
 #pragma clang diagnostic pop

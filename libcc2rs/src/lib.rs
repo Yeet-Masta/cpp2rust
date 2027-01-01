@@ -7,7 +7,7 @@ mod reinterpret;
 pub use reinterpret::{ByteRepr, FieldBytes};
 
 mod bit_field;
-pub use bit_field::{BitField, BitStorage};
+pub use bit_field::{BitField, BitStorage, BitsPtr};
 
 mod rc;
 pub use rc::*;
@@ -18,6 +18,7 @@ mod raw_objects;
 mod field;
 pub use field::{
     ArrayElem, ElemPlace, Field, FieldPlace, FieldPtr, IndexPlace, Place, Record, Root, VecElem,
+    element_at,
 };
 // Used by #[derive(Record)] and size_of_field!.
 #[doc(hidden)]

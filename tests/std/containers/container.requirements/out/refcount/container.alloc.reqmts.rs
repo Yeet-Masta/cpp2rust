@@ -35,14 +35,20 @@ impl Alloc_int_ {
     }
     pub fn allocate(this: LvalueRef<Self>, mut n: usize) -> Ptr<i32> {
         let this = this.as_pointer();
-        (*allocations_0.with(Value::clone).borrow_mut())[(field!(this, id).read()) as usize]
-            .prefix_inc();
+        index_first!(
+            *allocations_0.with(Value::clone).borrow_mut(),
+            field!(this, id).read()
+        )
+        .prefix_inc();
         return Ptr::alloc_array((0..n).map(|_| 0_i32).collect::<Box<[i32]>>());
     }
     pub fn deallocate(this: LvalueRef<Self>, mut p: Ptr<i32>, mut n: usize) {
         let this = this.as_pointer();
-        (*deallocations_1.with(Value::clone).borrow_mut())[(field!(this, id).read()) as usize]
-            .prefix_inc();
+        index_first!(
+            *deallocations_1.with(Value::clone).borrow_mut(),
+            field!(this, id).read()
+        )
+        .prefix_inc();
         p.delete();
     }
 }

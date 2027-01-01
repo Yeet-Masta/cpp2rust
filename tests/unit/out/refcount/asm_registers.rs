@@ -165,7 +165,7 @@ pub fn cmp_7(mut a: i32, mut b: i32) -> i32 {
         let __out0: u32;
         let __in1_value = (a) as u32;
         let __in2_value = (b) as u32;
-        ::libcc2rs::safe_asm!("cmpl {__in2:e}, {__in1:e}\nsetl {__out0:l}\nmovzbl {__out0:l}, {__out0:e}", __out0 = out(reg) __out0, __in1 = in(reg) __in1_value, __in2 = in(reg) __in2_value, options(att_syntax));
+        ::libcc2rs::safe_asm!("cmpl {__in2:e}, {__in1:e} /* {__out0} */\nsetl {__out0:l}\nmovzbl {__out0:l}, {__out0:e}", __out0 = out(reg) __out0, __in1 = in(reg) __in1_value, __in2 = in(reg) __in2_value, options(att_syntax));
         __place0.write(__out0 as i32);
     };
     return *lt.borrow();
@@ -272,7 +272,7 @@ fn main_0() -> i32 {
         let mut __bytes = (v.decay()).to_c_u8_bytes();
         __bytes.push(b'\n');
         match libcc2rs::c_stdout().write_stream(&__bytes) == __bytes.len() {
-            true => 0,
+            true => __bytes.len() as i32,
             false => -1,
         }
     };

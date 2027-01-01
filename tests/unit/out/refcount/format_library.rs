@@ -5759,11 +5759,68 @@ pub fn __append_68(
     mut c: u32,
 ) {
     let out = out.as_pointer();
-    {
+    if (c < 128_u32) || (::std::mem::size_of::<i32>() != 1_usize) {
         {
             std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::push_back(
                 LvalueRef::bind((out).clone()),
                 c as i32,
+            )
+        };
+    } else if c < 2048_u32 {
+        {
+            std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::push_back(
+                LvalueRef::bind((out).clone()),
+                (192_u32 | (c >> 6)) as i32,
+            )
+        };
+        {
+            std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::push_back(
+                LvalueRef::bind((out).clone()),
+                (128_u32 | (c & 63_u32)) as i32,
+            )
+        };
+    } else if c < 65536_u32 {
+        {
+            std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::push_back(
+                LvalueRef::bind((out).clone()),
+                (224_u32 | (c >> 12)) as i32,
+            )
+        };
+        {
+            std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::push_back(
+                LvalueRef::bind((out).clone()),
+                (128_u32 | ((c >> 6) & 63_u32)) as i32,
+            )
+        };
+        {
+            std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::push_back(
+                LvalueRef::bind((out).clone()),
+                (128_u32 | (c & 63_u32)) as i32,
+            )
+        };
+    } else {
+        {
+            std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::push_back(
+                LvalueRef::bind((out).clone()),
+                (240_u32 | (c >> 18)) as i32,
+            )
+        };
+        {
+            std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::push_back(
+                LvalueRef::bind((out).clone()),
+                (128_u32 | ((c >> 12) & 63_u32)) as i32,
+            )
+        };
+        {
+            std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::push_back(
+                LvalueRef::bind((out).clone()),
+                (128_u32 | ((c >> 6) & 63_u32)) as i32,
+            )
+        };
+        {
+            std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::push_back(
+                LvalueRef::bind((out).clone()),
+                (128_u32 | (c & 63_u32)) as i32,
             )
         };
     }

@@ -37,6 +37,7 @@
 #include "converter/coroutines.h"
 #include "converter/exceptions.h"
 #include "converter/foreign_records.h"
+#include "converter/function_aliases.h"
 #include "converter/jumps.h"
 #include "converter/lex.h"
 #include "converter/library_uses.h"
@@ -358,7 +359,47 @@ std::string Converter::GetLazyStatic(std::string_view name,
           ? std::format("libcc2rs::get_lazy(&raw mut {})", name)
           : std::format("std::cell::LazyCell::force_mut(&mut *&raw mut {})",
                         name);
+  if (decl && HasFlexibleInit(decl)) {
+    return std::format("&mut *(*{}).value", value);
+  }
+  if (decl && GetStorageAlignment(decl)) {
+    return std::format("&mut (*{}).value", value);
+  }
   return decl && ConstructsStaticInPlace(decl) ? "&mut **" + value : value;
+}
+
+bool Converter::HasFlexibleInit(const clang::VarDecl *decl) const {
+  if (!EmitsReprCForRecords() || !IsGlobalVar(decl)) {
+    return false;
+  }
+  const auto *definition = decl->getDefinition();
+  auto *record = decl->getType()->getAsRecordDecl();
+  return definition && record && record->hasFlexibleArrayMember() &&
+         definition->hasFlexibleArrayInit(ctx_);
+}
+
+std::string Converter::GetFlexibleStorage(std::string_view type,
+                                          const clang::VarDecl *decl) {
+  auto size = ctx_.getTypeSizeInChars(decl->getType()).getQuantity() +
+              decl->getFlexibleArrayInitChars(ctx_).getQuantity();
+  return std::format("libcc2rs::WithFlexibleArray<{}, {}>", type, size);
+}
+
+std::optional<uint64_t>
+Converter::GetStorageAlignment(const clang::VarDecl *decl) {
+  if (!EmitsReprCForRecords() || HasFlexibleInit(decl) ||
+      (IsGlobalVar(decl)
+           ? !LazyStaticInit() || ConstructsStaticInPlace(decl)
+           : !decl->getType()->isArrayType() &&
+                 ConstructsVarInPlace(const_cast<clang::VarDecl *>(decl)))) {
+    return std::nullopt;
+  }
+  return GetExtraAlignment(decl);
+}
+
+std::string Converter::GetVarPlace(const clang::VarDecl *decl) {
+  return GetNamedDeclAsString(decl) +
+         (GetStorageAlignment(decl) ? ".value" : "");
 }
 
 bool Converter::ConstructsStaticInPlace(const clang::VarDecl *decl) {
@@ -508,7 +549,8 @@ bool Converter::IsForeignType(clang::QualType type) const {
   if (auto *builtin = type->getAs<clang::BuiltinType>()) {
     return type->isVoidType() || type->isIntegerType() ||
            builtin->getKind() == clang::BuiltinType::Float ||
-           builtin->getKind() == clang::BuiltinType::Double;
+           builtin->getKind() == clang::BuiltinType::Double ||
+           builtin->getKind() == clang::BuiltinType::LongDouble;
   }
   return false;
 }
@@ -520,6 +562,19 @@ static bool IsLibraryFunction(const clang::FunctionDecl *function) {
          function->getASTContext().BuiltinInfo.isPredefinedLibFunction(id);
 }
 
+static bool TakesLongDouble(const clang::FunctionDecl *function) {
+  auto is_long_double = [](clang::QualType type) {
+    while (type->isPointerType()) {
+      type = type->getPointeeType();
+    }
+    return type->isSpecificBuiltinType(clang::BuiltinType::LongDouble);
+  };
+  return is_long_double(function->getReturnType()) ||
+         llvm::any_of(function->parameters(), [&](const auto *param) {
+           return is_long_double(param->getType());
+         });
+}
+
 bool Converter::IsForeignFunction(const clang::FunctionDecl *function) const {
   auto *proto = function->getType()->getAs<clang::FunctionProtoType>();
   // The unsafe model passes variadic arguments as C does.
@@ -528,6 +583,7 @@ bool Converter::IsForeignFunction(const clang::FunctionDecl *function) const {
          !IsUserDefinedDecl(function) &&
          !Mapper::HasFunctionOfRuntime(function) && !function->isDefined() &&
          IsForeignResult(proto->getReturnType()) &&
+         (!TakesLongDouble(function) || GetFunctionForDouble(function)) &&
          llvm::all_of(llvm::seq(function->getNumParams()),
                       [&](unsigned i) { return IsForeignParam(function, i); });
 }
@@ -560,11 +616,13 @@ std::string Converter::GetForeignFunction(const clang::FunctionDecl *function) {
   }
   auto type = function->getReturnType();
   auto name = std::format("{}_foreign", function->getName().str());
+  auto *definition =
+      TakesLongDouble(function) ? GetFunctionForDouble(function) : function;
   if (decl_ids_.insert(name).second) {
     foreign_functions_ +=
         std::format("::libcc2rs::foreign_function{}!({} = {}({}) -> {});\n",
                     *keyword_unsafe_ ? "_unsafe" : "", name,
-                    function->getName().str(), params,
+                    definition->getName().str(), params,
                     function->isNoReturn() ? "!"
                     : type->isVoidType()   ? "()"
                                            : GetUnboxedTypeAsString(type));
@@ -1079,7 +1137,7 @@ Converter::ConvertFunctionPointerType(const clang::FunctionProtoType *proto) {
 }
 
 bool Converter::VisitPointerType(clang::PointerType *type) {
-  if (auto proto = type->getPointeeType()->getAs<clang::FunctionProtoType>()) {
+  if (auto proto = GetPrototype(ctx_, type->getPointeeType())) {
     StrCat(std::format("Option<{} {}>", keyword_unsafe_,
                        ConvertFunctionPointerType(proto)));
     return false;
@@ -1542,12 +1600,13 @@ void Converter::EmitHoistedDecl(clang::VarDecl *decl) {
   ScopedValue hoisting(hoisting_, true);
   if (ConvertVarDeclSkipInit(decl)) {
     auto *record = decl->getType()->getAsRecordDecl();
-    StrCat(token::kAssign,
+    bool aligned = GetStorageAlignment(decl).has_value();
+    StrCat(token::kAssign, aligned ? "libcc2rs::Aligned::new(" : "",
            record && IsUserDefinedDecl(record) &&
                    !HasValueDefaultConstructor(record)
                ? ConvertVarZeroInit(decl)
                : ConvertVarDefaultInit(decl),
-           token::kSemiColon);
+           aligned ? ")" : "", token::kSemiColon);
   }
 }
 
@@ -1634,6 +1693,10 @@ void Converter::ConvertFlat(clang::Stmt *stmt) {
   } else if (auto *sc = clang::dyn_cast<clang::SwitchCase>(stmt)) {
     StartBlock(case_labels_.at(sc));
     ConvertFlat(sc->getSubStmt());
+  } else if (stmt == block_value_) {
+    StrCat("__value", token::kAssign);
+    Convert(clang::cast<clang::Expr>(stmt));
+    StrCat(token::kSemiColon);
   } else if (!IsFlattened(stmt)) {
     Convert(stmt);
   } else if (auto *attributed = clang::dyn_cast<clang::AttributedStmt>(stmt)) {
@@ -1809,6 +1872,19 @@ bool Converter::LeavesDestructorBody(const clang::Stmt *stmt) const {
          });
 }
 
+void Converter::ConvertSizeEffects(clang::QualType type) {
+  while (type->isArrayType() || type->isPointerType()) {
+    if (auto *array = ctx_.getAsVariableArrayType(type);
+        array && array->getSizeExpr() &&
+        array->getSizeExpr()->HasSideEffects(ctx_)) {
+      StrCat("let _ =", ConvertFreshRValue(array->getSizeExpr()),
+             token::kSemiColon);
+    }
+    type = type->isArrayType() ? ctx_.getAsArrayType(type)->getElementType()
+                               : type->getPointeeType();
+  }
+}
+
 void Converter::ConvertFunctionBody(clang::FunctionDecl *decl) {
   ScopedValue constant(constant_evaluated_, decl->isConsteval());
   NoteReferences(decl->getBody());
@@ -1849,6 +1925,9 @@ void Converter::ConvertFunctionBody(clang::FunctionDecl *decl) {
     StrCat(DestroyMembers(dtor->getParent()));
     return;
   }
+  for (auto *param : decl->parameters()) {
+    ConvertSizeEffects(param->getOriginalType());
+  }
   ConvertBodyStmts(decl->getBody());
   if (decl->getReturnType()->isVoidType()) {
     return;
@@ -1866,12 +1945,15 @@ void Converter::ConvertFunctionBody(clang::FunctionDecl *decl) {
     StrCat('0');
     return;
   }
-  if (!compound || compound->body_empty()) {
+  if (!compound) {
     return;
   }
-  if (IsGotoBlock(compound) ||
+  if (compound->body_empty() || IsGotoBlock(compound) ||
       !clang::isa<clang::ReturnStmt>(compound->body_back())) {
-    StrCat(R"(panic!("ub: non-void function does not return a value"))");
+    // In C the caller only must not use the value.
+    StrCat(ctx_.getLangOpts().CPlusPlus
+               ? R"(panic!("ub: non-void function does not return a value"))"
+               : GetUnboxedDefaultAsString(decl->getReturnType()));
   }
 }
 
@@ -1966,10 +2048,19 @@ bool Converter::ConvertVarDeclSkipInit(clang::VarDecl *decl) {
   if (is_lazy) {
     StrCat(GetLazyStaticType(decl), token::kLt);
   }
-  if (is_lazy && ConstructsStaticInPlace(decl)) {
+  auto alignment = GetStorageAlignment(decl);
+  if (alignment) {
+    StrCat("libcc2rs::Aligned<");
+  }
+  if (HasFlexibleInit(decl)) {
+    StrCat(GetFlexibleStorage(ToString(qual_type), decl));
+  } else if (is_lazy && ConstructsStaticInPlace(decl)) {
     StrCat(StaticPlaceType(qual_type));
   } else {
     Convert(qual_type);
+  }
+  if (alignment) {
+    StrCat(std::format(", libcc2rs::Align{}>", *alignment));
   }
   if (is_lazy) {
     StrCat(token::kGt);
@@ -2034,7 +2125,7 @@ void Converter::EmitHoistedInArmAssignment(clang::VarDecl *decl) {
 }
 
 void Converter::EmitVarAssignment(clang::VarDecl *decl, clang::Expr *init) {
-  StrCat(GetNamedDeclAsString(decl), token::kAssign);
+  StrCat(GetVarPlace(decl), token::kAssign);
   if (!init) {
     StrCat(ConvertVarDefaultInit(decl), token::kSemiColon);
     return;
@@ -2064,12 +2155,12 @@ bool Converter::ConvertVarDecl(clang::VarDecl *decl) {
       ScopedValue variable(self_reading_var_, decl);
       hoisted_decls_.insert(decl);
       ConvertVarDeclSkipInit(decl);
-      StrCat(token::kAssign,
+      bool aligned = GetStorageAlignment(decl).has_value();
+      StrCat(token::kAssign, aligned ? "libcc2rs::Aligned::new(" : "",
              decl->getType()->isArrayType() ? ConvertVarDefaultInit(decl)
                                             : ConvertVarZeroInit(decl),
-             token::kSemiColon);
-      ConvertInitListIntoStorage(
-          list, GetPlacementReceiver(GetNamedDeclAsString(decl)));
+             aligned ? ")" : "", token::kSemiColon);
+      ConvertInitListIntoStorage(list, GetPlacementReceiver(GetVarPlace(decl)));
       return false;
     }
     if (DefaultInitHasSideEffects(ctx_, decl->getType())) {
@@ -2099,7 +2190,10 @@ bool Converter::ConvertVarDecl(clang::VarDecl *decl) {
   ScopedValue static_init(in_const_initializer_,
                           decl->isFileVarDecl() || decl->isStaticLocal());
   StrCat(token::kAssign);
+  bool aligned = GetStorageAlignment(decl).has_value();
+  StrCat(aligned ? "libcc2rs::Aligned::new(" : "");
   ConvertVarDeclInitializer(decl);
+  StrCat(aligned ? ")" : "");
   StrCat(token::kSemiColon);
   return false;
 }
@@ -2123,9 +2217,12 @@ void Converter::ConvertGlobalVarDecl(clang::VarDecl *decl) {
   ScopedValue static_init(in_const_initializer_,
                           decl->isFileVarDecl() || decl->isStaticLocal());
   StrCat(token::kAssign);
+  bool aligned = GetStorageAlignment(decl).has_value();
   if (LazyStaticInit() && IsConstantTable(decl)) {
     StrCat(GetLazyStaticType(decl), "::constant(");
+    StrCat(aligned ? "libcc2rs::Aligned::new(" : "");
     ConvertConstantTable(decl);
+    StrCat(aligned ? ")" : "");
     StrCat(token::kCloseParen, token::kSemiColon);
     return;
   }
@@ -2136,7 +2233,23 @@ void Converter::ConvertGlobalVarDecl(clang::VarDecl *decl) {
     StrCat(keyword_unsafe_);
     {
       PushBrace push(*this);
-      ConvertVarDeclInitializer(decl);
+      if (HasFlexibleInit(decl)) {
+        StrCat("let mut __storage = libcc2rs::WithFlexibleArray::new(");
+        ConvertVarDeclInitializer(decl);
+        StrCat(");");
+        if (auto init = std::exchange(flexible_init_, std::nullopt)) {
+          auto type = init->elements->getType();
+          StrCat(std::format("__storage.write::<{}>({}, ",
+                             GetUnsafeTypeAsString(type), init->offset));
+          ConvertVarInit(type, init->elements);
+          StrCat(");");
+        }
+        StrCat("__storage");
+      } else {
+        StrCat(aligned ? "libcc2rs::Aligned::new(" : "");
+        ConvertVarDeclInitializer(decl);
+        StrCat(aligned ? ")" : "");
+      }
     }
     if (LazyStaticInit()) {
       StrCat(token::kCloseParen);
@@ -2235,7 +2348,7 @@ std::string Converter::GetScopeGuard(const clang::VarDecl *decl) {
                        name, keyword_unsafe_, ToString(deletion));
   }
   if (!cleanup) {
-    return DestructorGuard(name);
+    return DestructorGuard(GetVarPlace(decl));
   }
   // The function is called with the address of the variable, before the
   // destructor.
@@ -2260,7 +2373,8 @@ std::string Converter::GetScopeGuard(const clang::VarDecl *decl) {
       ConvertFreshRValue(address), keyword_unsafe_,
       GetNamedDeclAsString(function->getCanonicalDecl()),
       *keyword_unsafe_ ? "__address" : "__address.clone()");
-  return destroys ? std::format("({}, {})", guard, DestructorGuard(name))
+  return destroys ? std::format("({}, {})", guard,
+                                DestructorGuard(GetVarPlace(decl)))
                   : guard;
 }
 
@@ -2782,10 +2896,21 @@ void Converter::EmitRustUnion(clang::RecordDecl *decl) {
   StrCat(keyword::kPub, keyword::kUnion, GetRecordName(decl));
   {
     PushBrace brace(*this);
-    if (decl->field_empty()) {
+    if (llvm::all_of(decl->fields(), [](const clang::FieldDecl *field) {
+          return field->isUnnamedBitField();
+        })) {
       StrCat("__empty: u8,");
     }
     for (auto *field : decl->fields()) {
+      if (field->isUnnamedBitField()) {
+        continue;
+      }
+      if (IsPackedBitField(field)) {
+        auto storage = GetBitStorage(field);
+        StrCat(std::format("{} {}: [u8; {}],", keyword::kPub, storage.name,
+                           storage.size));
+        continue;
+      }
       VisitFieldDecl(field);
     }
   }
@@ -3488,6 +3613,11 @@ bool Converter::VisitReturnStmt(clang::ReturnStmt *stmt) {
   if (!return_type->isVoidType()) {
     HoistMaterializedTempBindings hoist_temps(*this);
     ConvertReturn([&] {
+      // C has functions that return no value, which the caller can't use.
+      if (!stmt->getRetValue()) {
+        StrCat(GetDefaultAsString(return_type));
+        return;
+      }
       bool bind = IsReferenceToObject(return_type);
       if (bind) {
         StrCat(GetReferenceMarker(return_type->isRValueReferenceType()),
@@ -3819,9 +3949,12 @@ bool Converter::VisitIfStmt(clang::IfStmt *stmt) {
   Convert(stmt->getInit());
   Convert(cond_var);
 
+  clang::Expr::EvalResult constant;
   if (bool taken = false;
       !stmt->getConditionVariable() && !stmt->getCond()->isValueDependent() &&
-      stmt->getCond()->EvaluateAsBooleanCondition(taken, ctx_)) {
+      stmt->getCond()->EvaluateAsBooleanCondition(taken, ctx_) &&
+      stmt->getCond()->EvaluateAsRValue(constant, ctx_) &&
+      !constant.HasSideEffects) {
     ConvertBody(taken ? stmt->getThen() : stmt->getElse());
     return false;
   }
@@ -4055,6 +4188,12 @@ bool Converter::VisitContinueStmt([[maybe_unused]] clang::ContinueStmt *stmt) {
 
 bool Converter::Convert(clang::Expr *expr,
                         std::optional<clang::QualType> implicit_convert_to) {
+  if (expr && expr == opaque_) {
+    opaque_ = nullptr;
+    EmitFresh(
+        std::format("::std::hint::black_box({})", ConvertFreshRValue(expr)));
+    return false;
+  }
   if (expr && implicit_convert_to) {
     auto to = *implicit_convert_to;
     if (NeedsImplicitPointeeCast(*this, expr, to)) {
@@ -4218,15 +4357,26 @@ void Converter::ConvertVariadicArg(clang::Expr *arg) {
 
 void Converter::ConvertVAArgCall(clang::CallExpr *expr) {
   if (IsBuiltinVaStart(expr)) {
-    StrCat(ToString(expr->getArg(0)->IgnoreImpCasts()), "= __args.as_ptr()");
+    StrCat(ConvertLValue(expr->getArg(0)->IgnoreImpCasts()),
+           "= __args.as_ptr()");
     return;
   }
   if (IsBuiltinVaEnd(expr)) {
-    // va_end is a no-op
+    // Only the side effects of its operand are left.
+    if (expr->getArg(0)->HasSideEffects(ctx_)) {
+      auto *operand = expr->getArg(0)->IgnoreParenImpCasts();
+      while (auto *deref = clang::dyn_cast<clang::UnaryOperator>(operand)) {
+        if (deref->getOpcode() != clang::UO_Deref) {
+          break;
+        }
+        operand = deref->getSubExpr()->IgnoreParenImpCasts();
+      }
+      StrCat("let _ =", ConvertFreshRValue(operand));
+    }
     return;
   }
   if (IsBuiltinVaCopy(expr)) {
-    StrCat(ToString(expr->getArg(0)->IgnoreImpCasts()), '=',
+    StrCat(ConvertLValue(expr->getArg(0)->IgnoreImpCasts()), '=',
            ToString(expr->getArg(1)->IgnoreImpCasts()), ".clone()");
     return;
   }
@@ -4377,6 +4527,25 @@ bool Converter::ConvertCompilerBuiltin(clang::CallExpr *expr) {
     MarkFresh();
     return true;
   }
+  if (name == "__builtin_frame_address" &&
+      expr->getArg(0)->isNullPointerConstant(
+          ctx_, clang::Expr::NPC_NeverValueDependent) &&
+      *keyword_unsafe_) {
+    EmitFresh("{ let __frame = 0_u8; (&raw const __frame).cast_mut()"
+              ".cast::<::libc::c_void>() }");
+    return true;
+  }
+  if (name == "__builtin_frame_address" || name == "__builtin_return_address") {
+    // Null, as after the last frame that is known.
+    EmitFresh(*keyword_unsafe_ ? "::std::ptr::null_mut::<::libc::c_void>()"
+                               : GetDefaultAsString(expr->getType()));
+    return true;
+  }
+  if (name == "__builtin_extract_return_addr" ||
+      name == "__builtin_frob_return_addr") {
+    Convert(expr->getArg(0));
+    return true;
+  }
   if (name == "__builtin_prefetch") {
     StrCat(
         std::format("{{ let _ = {}; }}", ConvertFreshRValue(expr->getArg(0))));
@@ -4412,9 +4581,11 @@ bool Converter::ConvertCompilerBuiltin(clang::CallExpr *expr) {
     return true;
   }
   if (IsAllocaCall(expr)) {
-    EmitFresh(std::format("__frame.alloca{}({})",
-                          *keyword_unsafe_ ? "_unsafe" : "",
-                          ConvertFreshRValue(expr->getArg(0))));
+    auto *size = expr->getArg(0);
+    bool is_usize = GetUnsafeTypeAsString(size->getType()) == "usize";
+    EmitFresh(
+        std::format("__frame.alloca{}({}{})", *keyword_unsafe_ ? "_unsafe" : "",
+                    ConvertFreshRValue(size), is_usize ? "" : " as usize"));
     return true;
   }
   if (!name.consume_front("__builtin_") || !name.consume_back("_overflow")) {
@@ -4992,8 +5163,7 @@ void Converter::ConvertFunctionToFunctionPointer(
                               method->getParent()->getLambdaCallOperator());
     return;
   }
-  EmitFunctionPointer(GetFunctionRefName(fn_decl),
-                      fn_decl->getType()->getAs<clang::FunctionProtoType>());
+  EmitFunctionPointer(GetFunctionRefName(fn_decl), GetPrototype(fn_decl));
 }
 
 void Converter::EmitFunctionPointer(const std::string &name,
@@ -5019,11 +5189,14 @@ Converter::CallInfo Converter::CollectCallInfo(clang::CallExpr *expr) {
 
   auto decl = expr->getCalleeDecl();
   const auto *function = decl ? decl->getAsFunction() : nullptr;
+  if (function && !function->hasPrototype() && function->getDefinition()) {
+    function = function->getDefinition();
+  }
   const clang::FunctionProtoType *proto = nullptr;
   if (!function) {
     auto callee_ty = callee->getType().getDesugaredType(ctx_);
     if (auto ptr_ty = callee_ty->getAs<clang::PointerType>()) {
-      proto = ptr_ty->getPointeeType()->getAs<clang::FunctionProtoType>();
+      proto = GetPrototype(ctx_, ptr_ty->getPointeeType());
     }
   }
   if (!function && !proto) {
@@ -5071,6 +5244,15 @@ Converter::CallInfo Converter::CollectCallInfo(clang::CallExpr *expr) {
       ca.kind = Kind::Inline;
     }
     info.args.push_back(std::move(ca));
+  }
+
+  // The function must not use those that a call without a prototype leaves out.
+  for (unsigned i = num_args; function && i < num_named_params; ++i) {
+    auto type = function->getParamDecl(i)->getType();
+    info.args.push_back({.param_name = "_arg" + std::to_string(i),
+                         .param_type = type,
+                         .expr = new (ctx_) clang::ImplicitValueInitExpr(type),
+                         .kind = Kind::Inline});
   }
 
   if (info.is_variadic) {
@@ -5571,13 +5753,14 @@ bool Converter::VisitCharacterLiteral(clang::CharacterLiteral *expr) {
 }
 
 std::string Converter::GetEscapedStringLiteral(clang::Expr *expr,
-                                               uint64_t pad_nulls) const {
+                                               uint64_t pad_nulls,
+                                               size_t max_size) const {
   auto str_expr = clang::dyn_cast<clang::StringLiteral>(expr->IgnoreCasts());
   assert(str_expr);
   auto raw = str_expr->getString();
   std::string out;
   out.push_back('"');
-  for (unsigned char c : raw) {
+  for (unsigned char c : raw.take_front(max_size)) {
     out += GetEscapedCharLiteral(static_cast<char>(c));
   }
   for (uint64_t i = 0; i < pad_nulls; ++i) {
@@ -5733,7 +5916,8 @@ bool Converter::VisitStringLiteral(clang::StringLiteral *expr) {
                          ? arr_size - expr->getString().size()
                          : 0;
       EmitFresh(std::format("std::mem::transmute(*b{})",
-                            GetEscapedStringLiteral(expr, pad)));
+                            // C drops what the array has no room for.
+                            GetEscapedStringLiteral(expr, pad, arr_size)));
       return false;
     }
     EmitFresh(std::format("std::mem::transmute(*b{})",
@@ -6207,6 +6391,17 @@ bool Converter::VisitImplicitCastExpr(clang::ImplicitCastExpr *expr) {
       EmitFresh(GetDefaultAsString(type));
       break;
     }
+    if (type->isFunctionPointerType() ||
+        sub_expr->getType()->isFunctionPointerType()) {
+      // A rule's function takes the pointer in the union.
+      if (TakesTransparentUnion(sub_expr->getType())) {
+        Convert(sub_expr);
+        break;
+      }
+      ConvertFunctionPointerTransmute(sub_expr, type);
+      MarkFresh();
+      break;
+    }
     PushParen paren(*this);
     auto pointer = ToString(sub_expr);
     bool is_reference = llvm::StringRef(pointer).ltrim(" (").starts_with("&") &&
@@ -6423,6 +6618,32 @@ void Converter::ConvertUnionCast(clang::ExplicitCastExpr *expr) {
   Convert(list);
 }
 
+// The value of a literal, or of one with a minus, that the integer type that it
+// is cast to can't hold.
+std::optional<std::string>
+Converter::GetNarrowedConstant(const clang::Expr *expr, clang::QualType to) {
+  const auto *literal = expr->IgnoreParenImpCasts();
+  if (auto *op = clang::dyn_cast<clang::UnaryOperator>(literal);
+      op && op->getOpcode() == clang::UO_Minus) {
+    literal = op->getSubExpr()->IgnoreParens();
+  }
+  clang::Expr::EvalResult result;
+  if (!clang::isa<clang::IntegerLiteral>(literal) || !to->isIntegerType() ||
+      to->isBooleanType() || to->isEnumeralType() ||
+      !expr->getType()->isIntegerType() || !expr->EvaluateAsInt(result, ctx_)) {
+    return std::nullopt;
+  }
+  const auto &value = result.Val.getInt();
+  auto narrowed = value.extOrTrunc(ctx_.getIntWidth(to));
+  narrowed.setIsSigned(GetUnsafeTypeAsString(to) == CharRustType()
+                           ? CharRustTypeIsSigned()
+                           : to->isSignedIntegerType());
+  if (llvm::APSInt::isSameValue(value, narrowed)) {
+    return std::nullopt;
+  }
+  return llvm::toString(value, 10);
+}
+
 bool Converter::VisitExplicitCastExpr(clang::ExplicitCastExpr *expr) {
   auto type = expr->getTypeAsWritten();
   auto *sub_expr = expr->getSubExpr();
@@ -6535,6 +6756,15 @@ bool Converter::VisitExplicitCastExpr(clang::ExplicitCastExpr *expr) {
       StrCat(token::kDiff, token::kZero);
       return false;
     }
+    if (auto value = GetNarrowedConstant(sub_expr, type)) {
+      // Rust doesn't accept a literal that the type can't hold.
+      EmitFresh(std::format(
+          "({} as {})",
+          getTypedLiteral(value->c_str(),
+                          GetUnsafeTypeAsString(sub_expr->getType())),
+          GetUnsafeTypeAsString(type)));
+      return false;
+    }
     {
       PushParen paren(*this);
       {
@@ -6598,7 +6828,45 @@ bool Converter::VisitCXXRewrittenBinaryOperator(
   return false;
 }
 
+// The operand of an operation on constants that Rust finds to fail, which it
+// only does in C if it is evaluated.
+static clang::Expr *GetFailingOperand(const clang::ASTContext &ctx,
+                                      clang::BinaryOperator *expr) {
+  auto *lhs = expr->getLHS();
+  auto *rhs = expr->getRHS();
+  clang::Expr::EvalResult left, right, value;
+  if (!lhs->getType()->isIntegerType() || !rhs->getType()->isIntegerType() ||
+      rhs->isValueDependent() || lhs->isValueDependent() ||
+      !rhs->EvaluateAsInt(right, ctx)) {
+    return nullptr;
+  }
+  const auto &number = right.Val.getInt();
+  if (expr->isMultiplicativeOp() && expr->getOpcode() != clang::BO_Mul) {
+    return number.isZero() ? rhs : nullptr;
+  }
+  if (expr->isShiftOp()) {
+    return number.isNegative() || number.uge(ctx.getIntWidth(lhs->getType()))
+               ? rhs
+               : nullptr;
+  }
+  bool overflows =
+      (expr->isAdditiveOp() || expr->getOpcode() == clang::BO_Mul) &&
+      expr->getType()->isSignedIntegerType() && lhs->EvaluateAsInt(left, ctx) &&
+      !expr->EvaluateAsInt(value, ctx);
+  return overflows ? lhs : nullptr;
+}
+
+void Converter::HideNullPointer(clang::Expr *pointer) {
+  if (*keyword_unsafe_ && pointer->IgnoreParenCasts()->isNullPointerConstant(
+                              ctx_, clang::Expr::NPC_ValueDependentIsNotNull)) {
+    opaque_ = pointer;
+  }
+}
+
 bool Converter::VisitBinaryOperator(clang::BinaryOperator *expr) {
+  if (auto *operand = GetFailingOperand(ctx_, expr)) {
+    opaque_ = operand;
+  }
   if (expr->isPtrMemOp()) {
     ConvertMemberPtrAccess(expr);
     return false;
@@ -6807,8 +7075,10 @@ void Converter::EmitUpdateOnce(
     llvm::function_ref<std::string(const std::string &)> get_body) {
   bool borrow = CanBorrowPlace(lhs);
   // There are no pointers to bit-fields, but to the objects that have them.
-  auto *member =
-      borrow || !lhs->getSourceBitField() ? nullptr : GetMemberExpr(lhs);
+  auto *member = borrow || !lhs->getSourceBitField() ||
+                         lhs->getSourceBitField()->getParent()->isUnion()
+                     ? nullptr
+                     : GetMemberExpr(lhs);
   std::string place;
   if (borrow) {
     ScopedValue storage(converts_bit_storage_,
@@ -6953,6 +7223,19 @@ void Converter::ConvertBinaryOperator(clang::BinaryOperator *expr) {
     EmitCompoundSetOrAssign(lhs, rhs,
                             ConvertCompoundAssignValue(cmpd_assign_op));
   } else if (expr->isCommaOp()) {
+    if (auto *literal =
+            clang::dyn_cast<clang::IntegerLiteral>(rhs->IgnoreParens());
+        literal && !isVoid()) {
+      // A cast of the block would give its type to the literal.
+      std::string effect;
+      {
+        PushExprKind push(*this, ExprKind::Void);
+        effect = ToString(lhs);
+      }
+      EmitFresh(std::format("{{ {}; {} }}", effect,
+                            getIntegerLiteral(literal, true)));
+      return;
+    }
     std::string effect;
     {
       PushExprKind push(*this, ExprKind::Void);
@@ -7274,6 +7557,9 @@ bool Converter::VisitUnaryOperator(clang::UnaryOperator *expr) {
   auto start = rs_code_->size();
   auto opcode = expr->getOpcode();
   auto *sub_expr = expr->getSubExpr();
+  if (opcode == clang::UO_Deref) {
+    HideNullPointer(sub_expr);
+  }
   switch (opcode) {
   case clang::UO_Extension:
   case clang::UO_Plus:
@@ -7355,6 +7641,26 @@ bool Converter::VisitUnaryOperator(clang::UnaryOperator *expr) {
 bool Converter::VisitStmtExpr(clang::StmtExpr *expr) {
   auto *body = expr->getSubStmt();
   PushBrace brace(*this);
+  if (IsGotoBlock(body)) {
+    const clang::Stmt *value = nullptr;
+    if (!expr->getType()->isVoidType()) {
+      value = body->body_back();
+      while (auto *label = clang::dyn_cast<clang::LabelStmt>(value)) {
+        value = label->getSubStmt();
+      }
+      StrCat("let mut __value =", GetUnboxedDefaultAsString(expr->getType()),
+             token::kSemiColon);
+    }
+    {
+      ScopedValue result(block_value_, value);
+      ConvertGotoBlock(body);
+    }
+    if (value) {
+      StrCat("__value");
+    }
+    MarkFresh();
+    return false;
+  }
   for (auto *s : body->body()) {
     // The last expression is the value of the block, so it has no semicolon.
     auto *tail = clang::dyn_cast<clang::Expr>(s);
@@ -7492,8 +7798,14 @@ bool Converter::VisitConditionalOperator(clang::ConditionalOperator *expr) {
       expr->getType()->isVoidType() || (isVoid() && IsAssignmentInBranch(expr));
   auto branch = [&](clang::Expr *branch_expr) {
     PushBrace brace(*this);
-    if (is_statement && !branch_expr->getType()->isVoidType() &&
-        !branch_expr->HasSideEffects(ctx_)) {
+    if (auto *cast = clang::dyn_cast<clang::ImplicitCastExpr>(branch_expr);
+        cast && cast->getCastKind() == clang::CK_ToVoid) {
+      branch_expr = cast->getSubExpr();
+    }
+    if (is_statement && !branch_expr->getType()->isVoidType()) {
+      if (branch_expr->HasSideEffects(ctx_)) {
+        Convert(static_cast<clang::Stmt *>(branch_expr));
+      }
       return;
     }
     ConvertConditionalBranch(branch_expr, expr->getType());
@@ -7577,6 +7889,9 @@ std::string Converter::ConvertDeclRef(clang::Expr *expr,
     return std::format("(*{})", GetLazyStatic(GetNamedDeclAsString(decl), var));
   }
 
+  if (auto *var = clang::dyn_cast<clang::VarDecl>(decl)) {
+    return GetVarPlace(var);
+  }
   return GetNamedDeclAsString(decl);
 }
 
@@ -7796,6 +8111,9 @@ bool Converter::VisitMemberExpr(clang::MemberExpr *expr) {
     ConvertDeclRefValue(expr, member);
     return false;
   }
+  if (expr->isArrow()) {
+    HideNullPointer(expr->getBase());
+  }
 
   if (auto field = clang::dyn_cast<clang::FieldDecl>(member);
       field && AsLambdaCapture(field)) {
@@ -7993,14 +8311,17 @@ void Converter::ConvertMemberExpr(clang::MemberExpr *expr) {
 
 bool Converter::IsPackedBitField(const clang::FieldDecl *field) const {
   auto *record = field->getParent();
-  return field->isBitField() && EmitsReprCForRecords() && !record->isUnion() &&
+  return field->isBitField() && EmitsReprCForRecords() &&
          IsUserDefinedDecl(record);
 }
 
 BitStorage Converter::GetBitStorage(const clang::FieldDecl *field) const {
   auto offset = GetFieldByteOffset(field);
+  bool in_union = field->getParent()->isUnion();
   for (auto &storage : GetBitStorages(field->getParent())) {
-    if (storage.offset <= offset && offset < storage.offset + storage.size) {
+    if (in_union ? storage.before == field
+                 : storage.offset <= offset &&
+                       offset < storage.offset + storage.size) {
       return storage;
     }
   }
@@ -8410,6 +8731,37 @@ int64_t GetLastNonZero(const clang::InitListExpr *list,
   return 0;
 }
 
+// The bytes of a list for struct in6_addr, as in IN6ADDR_LOOPBACK_INIT, or
+// nothing for others.
+std::string GetAddressBytes(const clang::InitListExpr *list,
+                            clang::ASTContext &ctx) {
+  if (list->getType()->getAsRecordDecl()->getName() != "in6_addr" ||
+      list->getNumInits() != 1) {
+    return {};
+  }
+  auto *in_union = clang::dyn_cast<clang::InitListExpr>(list->getInit(0));
+  auto *bytes = in_union && in_union->getNumInits() == 1
+                    ? clang::dyn_cast<clang::InitListExpr>(in_union->getInit(0))
+                    : nullptr;
+  if (!bytes || !bytes->getType()->isArrayType() ||
+      ctx.getTypeSize(ctx.getBaseElementType(bytes->getType())) != 8) {
+    return {};
+  }
+  std::string values;
+  for (unsigned i = 0; i < 16; ++i) {
+    clang::Expr::EvalResult value;
+    if (i < bytes->getNumInits()) {
+      auto *init = bytes->getInit(i);
+      if (init->isValueDependent() || !init->EvaluateAsInt(value, ctx)) {
+        return {};
+      }
+    }
+    values += std::format(
+        "{}, ", value.Val.isInt() ? value.Val.getInt().getZExtValue() : 0);
+  }
+  return values;
+}
+
 // The function of the runtime for the initializers of locks that aren't of the
 // default kind, such as PTHREAD_RECURSIVE_MUTEX_INITIALIZER_NP, or nothing.
 llvm::StringRef GetLockInitializer(const clang::RecordDecl *record) {
@@ -8442,6 +8794,11 @@ void Converter::ConvertRecordInitList(clang::InitListExpr *expr,
     if (!cxx || cxx->isCLike()) {
       if (IsZeroInitList(expr, ctx_)) {
         StrCat(GetDefaultAsString(qual_type));
+        return;
+      }
+      if (auto bytes = GetAddressBytes(expr, ctx_); !bytes.empty()) {
+        StrCat(std::format("libcc2rs::{}in6addr_of([{}])",
+                           *keyword_unsafe_ ? "unsafe_" : "", bytes));
         return;
       }
       if (auto lock = GetLockInitializer(record); !lock.empty()) {
@@ -8576,7 +8933,12 @@ void Converter::ConvertUnionValue(clang::QualType type,
   StrCat(GetUnsafeTypeAsString(type));
   PushBrace brace(*this);
   StrCat(GetNamedDeclAsString(field), token::kColon);
-  if (IsObjectInUnion(field)) {
+  if (IsPackedBitField(field)) {
+    StrCat(std::format("[0_u8; {}].with_bits{},", GetBitStorage(field).size,
+                       GetBitsArgs(field)));
+    ConvertFieldInit(field, init);
+    StrCat(token::kCloseParen);
+  } else if (IsObjectInUnion(field)) {
     StrCat("::std::mem::ManuallyDrop::new");
     PushParen paren(*this);
     ConvertFieldInit(field, init);
@@ -9242,8 +9604,16 @@ bool Converter::ConstructsVarInPlace(clang::VarDecl *decl) {
 void Converter::EmitLocalObject(clang::VarDecl *decl) {
   auto name = GetNamedDeclAsString(decl);
   if (decl->getType()->isArrayType()) {
-    StrCat(CreatePlacementStorage(decl->getType(), name));
-    ConstructInPlace(decl->getInit(), GetPlacementReceiver(name));
+    if (auto alignment = GetStorageAlignment(decl)) {
+      StrCat(
+          std::format("let mut {}: libcc2rs::Aligned<{}, libcc2rs::Align{}> = "
+                      "libcc2rs::Aligned::new({});",
+                      name, PlacementStorageType(decl->getType()), *alignment,
+                      PlacementStorageValue(decl->getType())));
+    } else {
+      StrCat(CreatePlacementStorage(decl->getType(), name));
+    }
+    ConstructInPlace(decl->getInit(), GetPlacementReceiver(GetVarPlace(decl)));
     EmitScopedDestructor(decl);
     return;
   }
@@ -9536,6 +9906,10 @@ bool Converter::VisitOffsetOfExpr(clang::OffsetOfExpr *expr) {
 }
 
 bool Converter::VisitEnumDecl(clang::EnumDecl *decl) {
+  // A declaration before the enumerators, which C has as an extension.
+  if (decl->getIntegerType().isNull()) {
+    return false;
+  }
   // Other files may define the same type.
   if (!decl_ids_.insert(GetID(decl)).second) {
     return false;
@@ -9795,7 +10169,7 @@ bool Converter::VisitSwitchStmt(clang::SwitchStmt *stmt) {
   PushBrace switch_label_brace(*this, !needs_switch_macro);
 
   if (needs_switch_macro) {
-    StrCat("match", ToString(stmt->getCond()));
+    StrCat("match", ConvertRValue(stmt->getCond()));
   } else {
     StrCat(std::format("match {{ {} }}", ConvertRValue(stmt->getCond())));
   }
@@ -10449,7 +10823,11 @@ void Converter::ConvertFunctionReturnType(clang::FunctionDecl *decl) {
 }
 
 void Converter::ConvertFunctionMain(const clang::FunctionDecl *decl) {
-  if (decl->getNumParams() != 0U) {
+  if (decl->getNumParams() == 1) {
+    StrCat("pub fn main() { unsafe { __cpp2rust_init_globals(); "
+           "libcc2rs::cpp2rust_exit(main_0(::std::env::args().len() as i32) "
+           "as i32); } }");
+  } else if (decl->getNumParams() != 0U) {
     StrCat(R"(
 pub fn main() {
     let mut args: Vec<Vec<u8>> = std::env::args().map(|arg| arg.as_bytes().to_vec()).collect();
@@ -11205,6 +11583,13 @@ void Converter::ConvertFieldInit(const clang::FieldDecl *field,
                                  clang::Expr *init) {
   if (!init) {
     StrCat(GetDefaultAsString(field->getType()));
+  } else if (EmitsReprCForRecords() &&
+             field->getType()->isIncompleteArrayType()) {
+    StrCat("[]");
+    auto *array = ctx_.getAsConstantArrayType(init->getType());
+    if (array && !array->isZeroSize()) {
+      flexible_init_ = {init, ctx_.getFieldOffset(field) / 8};
+    }
   } else if (IsTruncatedBitField(ctx_, field) && !IsPackedBitField(field) &&
              !FitsBitField(ctx_, field, init)) {
     std::string value;

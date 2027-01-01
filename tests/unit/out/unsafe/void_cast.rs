@@ -258,7 +258,7 @@ unsafe fn main_0() -> i32 {
     unused_param_1(42);
     let mut y: i32 = 5;
     let mut z: i32 = {
-        7
+        7_i32
     };
     assert!((z) == (7));
     let mut counter: i32 = 0;
@@ -274,7 +274,7 @@ unsafe fn main_0() -> i32 {
     assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut side_effect_counter_4)) == (1));
     let mut v: i32 = {
         &(bump_and_return_5());
-        99
+        99_i32
     };
     assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut side_effect_counter_4)) == (2));
     assert!((v) == (99));
@@ -287,7 +287,7 @@ unsafe fn main_0() -> i32 {
     assert!((err) == (42));
     let mut chosen: i32 = {
         &(err = 7);
-        123
+        123_i32
     };
     assert!((err) == (7));
     assert!((chosen) == (123));

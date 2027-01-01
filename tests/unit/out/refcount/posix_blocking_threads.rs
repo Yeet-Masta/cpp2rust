@@ -465,7 +465,7 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    0;
+    libcc2rs::c_setvbuf(libcc2rs::c_stdout(), 1);
     {
         with_writer_2(
             FnPtr::<fn()>::new(use_read_3),

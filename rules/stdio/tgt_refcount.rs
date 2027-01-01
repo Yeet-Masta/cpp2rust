@@ -67,7 +67,7 @@ fn f11(a0: i32, a1: Ptr<CFile>) -> i32 {
 
 fn f12(a0: Ptr<i8>, a1: Ptr<CFile>) -> i32 {
     match a0.with_c_bytes(|__bytes| a1.write_stream(__bytes) == __bytes.len()) {
-        true => 0,
+        true => 1,
         false => -1,
     }
 }
@@ -76,7 +76,7 @@ fn f13(a0: Ptr<i8>) -> i32 {
     let mut __bytes = a0.to_c_u8_bytes();
     __bytes.push(b'\n');
     match libcc2rs::c_stdout().write_stream(&__bytes) == __bytes.len() {
-        true => 0,
+        true => __bytes.len() as i32,
         false => -1,
     }
 }
@@ -128,20 +128,7 @@ fn f17(a0: Ptr<i8>, a1: i32, a2: Ptr<CFile>) -> Ptr<i8> {
 }
 
 fn f18(a0: Ptr<i8>, a1: Ptr<i8>, a2: Ptr<CFile>) -> Ptr<CFile> {
-    let __old = a2.with(|__f| __f.fd);
-    match __old {
-        0..=2 => {}
-        __fd => {
-            FdRegistry::close(__fd);
-        }
-    }
-    match CFile::open(&a0.to_c_u8_bytes(), &a1.to_c_u8_bytes()) {
-        Some(__f) => {
-            a2.write(__f);
-            a2
-        }
-        None => Ptr::null(),
-    }
+    libcc2rs::c_freopen(a0, a1, a2)
 }
 
 fn f19(a0: Ptr<CFile>, a1: i64, a2: i32) -> i32 {
@@ -180,7 +167,7 @@ fn f23(a0: Ptr<CFile>) -> i32 {
 }
 
 fn f24(a0: Ptr<CFile>, a1: Ptr<i8>, a2: i32, a3: usize) -> i32 {
-    0
+    libcc2rs::c_setvbuf(a0, a2)
 }
 
 fn f28(a0: Ptr<CFile>, a1: Ptr<i8>, va: Box<[VaArg]>) -> i32 {
@@ -257,7 +244,12 @@ fn f40() -> Ptr<CFile> {
 }
 
 fn f41(a0: Ptr<CFile>, a1: Ptr<i8>) {
-    ()
+    let __mode = if a1.is_null() {
+        ::libc::_IONBF
+    } else {
+        ::libc::_IOFBF
+    };
+    libcc2rs::c_setvbuf(a0, __mode);
 }
 
 fn f42(a0: Ptr<i8>) {
@@ -286,7 +278,7 @@ fn f47(a0: Ptr<CFile>) -> i32 {
 
 fn f48(a0: Ptr<i8>, a1: Ptr<CFile>) -> i32 {
     match a0.with_c_bytes(|__bytes| a1.write_stream(__bytes) == __bytes.len()) {
-        true => 0,
+        true => 1,
         false => -1,
     }
 }
@@ -420,11 +412,16 @@ fn f76(a0: Ptr<CFile>) -> i32 {
 }
 
 fn f77(a0: Ptr<CFile>, a1: Ptr<i8>, a2: usize) {
-    libcc2rs::c_use_file(a0)
+    let __mode = if a1.is_null() {
+        ::libc::_IONBF
+    } else {
+        ::libc::_IOFBF
+    };
+    libcc2rs::c_setvbuf(a0, __mode);
 }
 
 fn f78(a0: Ptr<CFile>) {
-    libcc2rs::c_use_file(a0)
+    libcc2rs::c_setvbuf(a0, ::libc::_IOLBF);
 }
 
 fn f79(a0: Ptr<CFile>) -> i32 {
@@ -433,4 +430,45 @@ fn f79(a0: Ptr<CFile>) -> i32 {
 
 fn f80(a0: i32, a1: Ptr<CFile>) -> i32 {
     libcc2rs::c_putw(a0, a1)
+}
+
+#[cfg(target_os = "linux")]
+fn t5() -> i64 {
+    0
+}
+
+#[cfg(target_os = "linux")]
+fn f81(a0: Ptr<CFile>, a1: Ptr<i64>) -> i32 {
+    a1.write(a0.with(|__f| __f.tell()));
+    0
+}
+
+#[cfg(target_os = "linux")]
+fn f82(a0: Ptr<CFile>, a1: Ptr<i64>) -> i32 {
+    match a0.with_mut(|__f| __f.seek(a1.read(), 0)) {
+        -1 => -1,
+        _ => 0,
+    }
+}
+
+#[cfg(target_os = "linux")]
+fn f83(
+    a0: AnyPtr,
+    a1: Ptr<i8>,
+    a2: FnPtr<fn(AnyPtr, Ptr<i8>, usize) -> isize>,
+    a3: FnPtr<fn(AnyPtr, Ptr<i8>, usize) -> isize>,
+    a4: FnPtr<fn(AnyPtr, Ptr<i64>, i32) -> i32>,
+    a5: FnPtr<fn(AnyPtr) -> i32>,
+) -> Ptr<CFile> {
+    libcc2rs::c_fopencookie(
+        a1,
+        libcc2rs::Cookie {
+            cookie: a0,
+            read: a2,
+            write: a3,
+            seek: a4,
+            close: a5,
+            output: Default::default(),
+        },
+    )
 }

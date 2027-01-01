@@ -437,7 +437,7 @@ pub fn value_8(mut p: Ptr<parser_struct>) -> Ptr<json> {
             return Ptr::<json>::null();
         }
     });
-    panic!("ub: non-void function does not return a value")
+    Ptr::<json>::null()
 }
 pub fn out_9(mut buf: Ptr<i8>, mut n: usize, mut j: Ptr<json>) -> i32 {
     let mut w: i32 = 0;

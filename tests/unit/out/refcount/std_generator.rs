@@ -4524,7 +4524,7 @@ let _dtor_s = DestroyGuard::new(&s) ;
 { temporary!(__tmp_39: Value<std_generator_std_basic_string_char___promise_type_Copy > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));{ let __awaiter_7: Ptr< std_generator_std_basic_string_char___promise_type_Copy >  = temporary!(__tmp_39,   { std_generator_std_basic_string_char___promise_type::yield_value_3 ( LvalueRef::bind((__promise ).clone()) , __tmp_39.as_pointer() , LvalueRef ::bind ( s .as_pointer() ) , ) }   ) ;if !(  { std_generator_std_basic_string_char___promise_type_Copy::await_ready ( LvalueRef::bind((__awaiter_7 ).clone()) , ) }   ){ let __await_suspend = { let __awaiter_7 = __awaiter_7.clone();let __frame = __frame.clone(); move ||  {   { std_generator_std_basic_string_char___promise_type_Copy::await_suspend ( LvalueRef::bind((__awaiter_7 ).clone()) ,   { std_coroutine_handle_std_generator_std_basic_string_char__std_char_traits_char___std_allocator_char____void__void__promise_type_::from_address ( __frame.clone() , ) }   , ) }   ; ::libcc2rs::coroutine::Resumption::Suspend } }; ::libcc2rs::coroutine::suspend(&__frame, __await_suspend).await; } ( { std_generator_std_basic_string_char___promise_type_Copy::await_resume ( LvalueRef::bind((__awaiter_7 ).clone()) , ) } ) } } ;
 { temporary!(__tmp_41: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));temporary!(__tmp_40: Value<std_suspend_always > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));{ let __awaiter_8: Ptr< std_suspend_always >  = temporary!(__tmp_40 = Rc::new(RefCell::new(  { temporary!(__tmp_41 = Rc::new(RefCell::new({let mut r =  { ( *s.borrow()  ).clone() } ; r.pop(); (Ptr::<i8 >::from_string_literal(b"r" ) ).with_c_str(|__s| r.extend_from_slice(__s)); r.push(0); r} ))); std_generator_std_basic_string_char___promise_type::yield_value_2 ( LvalueRef::bind((__promise ).clone()) , RvalueRef ::bind ( __tmp_41.as_pointer() ) , ) }   ))) ;if !(  { std_suspend_always::await_ready ( LvalueRef::bind((__awaiter_8 ).clone()) , ) }   ){ let __await_suspend = { let __awaiter_8 = __awaiter_8.clone();let __frame = __frame.clone(); move ||  { { temporary!(__tmp_42: Value<std_coroutine_handle_std_generator_std_basic_string_char__std_char_traits_char___std_allocator_char____void__void__promise_type_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));  { std_suspend_always::await_suspend ( LvalueRef::bind((__awaiter_8 ).clone()) ,   { std_coroutine_handle_std_generator_std_basic_string_char__std_char_traits_char___std_allocator_char____void__void__promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(temporary!(__tmp_42 = Rc::new(RefCell::new(  { std_coroutine_handle_std_generator_std_basic_string_char__std_char_traits_char___std_allocator_char____void__void__promise_type_::from_address ( __frame.clone() , ) }   )))) , ) }   , ) }   } ; ::libcc2rs::coroutine::Resumption::Suspend } }; ::libcc2rs::coroutine::suspend(&__frame, __await_suspend).await; } ( { std_suspend_always::await_resume ( LvalueRef::bind((__awaiter_8 ).clone()) , ) } ) } } ;
 { temporary!(__tmp_44: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));temporary!(__tmp_43: Value<std_suspend_always > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));{ let __awaiter_9: Ptr< std_suspend_always >  = temporary!(__tmp_43 = Rc::new(RefCell::new(  { temporary!(__tmp_44 = Rc::new(RefCell::new({let mut __bytes = (Ptr::<i8 >::from_string_literal(b"lit" ) ).to_c_bytes(); __bytes.push(0); __bytes} ))); std_generator_std_basic_string_char___promise_type::yield_value_2 ( LvalueRef::bind((__promise ).clone()) , RvalueRef ::bind ( __tmp_44.as_pointer() ) , ) }   ))) ;if !(  { std_suspend_always::await_ready ( LvalueRef::bind((__awaiter_9 ).clone()) , ) }   ){ let __await_suspend = { let __awaiter_9 = __awaiter_9.clone();let __frame = __frame.clone(); move ||  { { temporary!(__tmp_45: Value<std_coroutine_handle_std_generator_std_basic_string_char__std_char_traits_char___std_allocator_char____void__void__promise_type_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));  { std_suspend_always::await_suspend ( LvalueRef::bind((__awaiter_9 ).clone()) ,   { std_coroutine_handle_std_generator_std_basic_string_char__std_char_traits_char___std_allocator_char____void__void__promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(temporary!(__tmp_45 = Rc::new(RefCell::new(  { std_coroutine_handle_std_generator_std_basic_string_char__std_char_traits_char___std_allocator_char____void__void__promise_type_::from_address ( __frame.clone() , ) }   )))) , ) }   , ) }   } ; ::libcc2rs::coroutine::Resumption::Suspend } }; ::libcc2rs::coroutine::suspend(&__frame, __await_suspend).await; } ( { std_suspend_always::await_resume ( LvalueRef::bind((__awaiter_9 ).clone()) , ) } ) } } ;
-{let mut __bytes = ( s .decay()   ).to_c_u8_bytes(); __bytes.push(b'\n'); match libcc2rs::c_stdout().write_stream(&__bytes) == __bytes.len() { true => 0, false => -1, }} ;
+{let mut __bytes = ( s .decay()   ).to_c_u8_bytes(); __bytes.push(b'\n'); match libcc2rs::c_stdout().write_stream(&__bytes) == __bytes.len() { true => __bytes.len() as i32, false => -1, }} ;
 } ( { std___generator_promise_std_basic_string_char__std_char_traits_char___std_allocator_char___refref_::return_void ( LvalueRef::bind(field_ptr!(__promise , __base) ) , ) } ) ;
 return ::libcc2rs::Flow::Return ( () ) ;
 ;
@@ -5550,7 +5550,7 @@ impl Destructible for Guard {
             let mut __bytes = (Ptr::<i8>::from_string_literal(b"guard")).to_c_u8_bytes();
             __bytes.push(b'\n');
             match libcc2rs::c_stdout().write_stream(&__bytes) == __bytes.len() {
-                true => 0,
+                true => __bytes.len() as i32,
                 false => -1,
             }
         };
@@ -5732,7 +5732,7 @@ fn main_0() -> i32 {
         let mut __bytes = (Ptr::<i8>::from_string_literal(b"")).to_c_u8_bytes();
         __bytes.push(b'\n');
         match libcc2rs::c_stdout().write_stream(&__bytes) == __bytes.len() {
-            true => 0,
+            true => __bytes.len() as i32,
             false => -1,
         }
     };
@@ -5830,7 +5830,7 @@ fn main_0() -> i32 {
         let mut __bytes = (Ptr::<i8>::from_string_literal(b"")).to_c_u8_bytes();
         __bytes.push(b'\n');
         match libcc2rs::c_stdout().write_stream(&__bytes) == __bytes.len() {
-            true => 0,
+            true => __bytes.len() as i32,
             false => -1,
         }
     };
@@ -5938,7 +5938,7 @@ fn main_0() -> i32 {
         let mut __bytes = (Ptr::<i8>::from_string_literal(b"")).to_c_u8_bytes();
         __bytes.push(b'\n');
         match libcc2rs::c_stdout().write_stream(&__bytes) == __bytes.len() {
-            true => 0,
+            true => __bytes.len() as i32,
             false => -1,
         }
     };
@@ -5981,7 +5981,7 @@ fn main_0() -> i32 {
         let mut __bytes = (Ptr::<i8>::from_string_literal(b"")).to_c_u8_bytes();
         __bytes.push(b'\n');
         match libcc2rs::c_stdout().write_stream(&__bytes) == __bytes.len() {
-            true => 0,
+            true => __bytes.len() as i32,
             false => -1,
         }
     };
@@ -6027,7 +6027,7 @@ fn main_0() -> i32 {
                             .to_c_u8_bytes();
                     __bytes.push(b'\n');
                     match libcc2rs::c_stdout().write_stream(&__bytes) == __bytes.len() {
-                        true => 0,
+                        true => __bytes.len() as i32,
                         false => -1,
                     }
                 };

@@ -181,6 +181,10 @@ the struct, `p.with(|s| f(&s.arr[i]))`, as `field!` does for a field.
 An element of an array that is itself reached through a place, such as a row of
 a two-dimensional array field, is `index!(place, i)`.
 
+Rust borrows an assigned array before it computes the index. If the index may
+read the array too, as in `a[a[0]] = x`, it is computed first by
+`index_first!(*a.borrow_mut(), i) = x`.
+
 Reading a field through a pointer borrows the struct only for the duration of a
 closure, e.g., `p.with(|s| s.y)`, so that the borrow ends before the rest of the
 statement runs. `field!(p, y)` is the place of the field, which is read and

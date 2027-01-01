@@ -119,7 +119,7 @@ unsafe fn main_0() -> i32 {
                         let mut __tmp_6 = {
                             ({
                                 s[0_usize] = 'j' as libc::c_char;
-                                0
+                                0_i32
                             } as usize)
                         };
                         let __range = (__tmp_6)
@@ -147,7 +147,7 @@ unsafe fn main_0() -> i32 {
                         let mut __tmp_8 = {
                             ({
                                 s[1_usize] = 'a' as libc::c_char;
-                                2
+                                2_i32
                             } as usize)
                         };
                         let __range = (0_usize)

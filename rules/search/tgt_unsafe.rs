@@ -153,3 +153,18 @@ unsafe fn f12(a0: *mut ::libc::c_void, a1: *mut ::libc::c_void) {
 unsafe fn f13(a0: *mut ::libc::c_void) {
     libcc2rs::remque(a0)
 }
+
+unsafe fn f14(
+    a0: *const ::libc::c_void,
+    a1: Option<unsafe fn(*const ::libc::c_void, u32, *mut ::libc::c_void)>,
+    a2: *mut ::libc::c_void,
+) {
+    libcc2rs::twalk_r(
+        a0,
+        std::mem::transmute::<
+            Option<unsafe fn(*const ::libc::c_void, u32, *mut ::libc::c_void)>,
+            Option<unsafe extern "C" fn(*const ::libc::c_void, u32, *mut ::libc::c_void)>,
+        >(a1),
+        a2,
+    )
+}

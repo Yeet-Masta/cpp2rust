@@ -107,12 +107,12 @@ unsafe fn main_0() -> i32 {
         ::std::mem::size_of::<Pr>(),
         ::std::mem::size_of::<HP>(),
     );
-    let mut z: PA = h.q[(0) as usize];
-    z.b = 77_i16;
+    let mut z: libcc2rs::Aligned<PA, libcc2rs::Align4> = libcc2rs::Aligned::new(h.q[(0) as usize]);
+    z.value.b = 77_i16;
     libc::printf(
         (c"%d %d %d\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-        z.b as i32,
-        z.c as i32,
+        z.value.b as i32,
+        z.value.c as i32,
         (*((&mut h as *mut Hold) as *mut libc::c_char).offset(
             ((((::std::mem::offset_of!(Hold, q)) as usize).wrapping_add(5_usize) as usize)
                 .wrapping_add(3_usize)) as isize,

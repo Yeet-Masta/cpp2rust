@@ -8874,7 +8874,7 @@ pub fn test_109(mut abc: Ptr<i32>, mut cd: Ptr<i32>) {
                     let mut __bytes = (Ptr::<i8>::from_string_literal(b"range")).to_c_u8_bytes();
                     __bytes.push(b'\n');
                     match libcc2rs::c_stdout().write_stream(&__bytes) == __bytes.len() {
-                        true => 0,
+                        true => __bytes.len() as i32,
                         false => -1,
                     }
                 };
@@ -8903,7 +8903,7 @@ pub fn test_109(mut abc: Ptr<i32>, mut cd: Ptr<i32>) {
                     let mut __bytes = (Ptr::<i8>::from_string_literal(b"range")).to_c_u8_bytes();
                     __bytes.push(b'\n');
                     match libcc2rs::c_stdout().write_stream(&__bytes) == __bytes.len() {
-                        true => 0,
+                        true => __bytes.len() as i32,
                         false => -1,
                     }
                 };
@@ -9313,7 +9313,7 @@ pub fn test_112(mut abc: Ptr<u16>, mut cd: Ptr<u16>) {
                     let mut __bytes = (Ptr::<i8>::from_string_literal(b"range")).to_c_u8_bytes();
                     __bytes.push(b'\n');
                     match libcc2rs::c_stdout().write_stream(&__bytes) == __bytes.len() {
-                        true => 0,
+                        true => __bytes.len() as i32,
                         false => -1,
                     }
                 };
@@ -9342,7 +9342,7 @@ pub fn test_112(mut abc: Ptr<u16>, mut cd: Ptr<u16>) {
                     let mut __bytes = (Ptr::<i8>::from_string_literal(b"range")).to_c_u8_bytes();
                     __bytes.push(b'\n');
                     match libcc2rs::c_stdout().write_stream(&__bytes) == __bytes.len() {
-                        true => 0,
+                        true => __bytes.len() as i32,
                         false => -1,
                     }
                 };
@@ -9752,7 +9752,7 @@ pub fn test_115(mut abc: Ptr<u32>, mut cd: Ptr<u32>) {
                     let mut __bytes = (Ptr::<i8>::from_string_literal(b"range")).to_c_u8_bytes();
                     __bytes.push(b'\n');
                     match libcc2rs::c_stdout().write_stream(&__bytes) == __bytes.len() {
-                        true => 0,
+                        true => __bytes.len() as i32,
                         false => -1,
                     }
                 };
@@ -9781,7 +9781,7 @@ pub fn test_115(mut abc: Ptr<u32>, mut cd: Ptr<u32>) {
                     let mut __bytes = (Ptr::<i8>::from_string_literal(b"range")).to_c_u8_bytes();
                     __bytes.push(b'\n');
                     match libcc2rs::c_stdout().write_stream(&__bytes) == __bytes.len() {
-                        true => 0,
+                        true => __bytes.len() as i32,
                         false => -1,
                     }
                 };

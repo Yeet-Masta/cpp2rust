@@ -1,6 +1,8 @@
 // Copyright (c) 2022-present INESC-ID.
 // Distributed under the MIT license that can be found in the LICENSE file.
 
+#undef _GNU_SOURCE
+#define _GNU_SOURCE
 #include <math.h>
 
 double f1(double x) { return cos(x); }
@@ -348,3 +350,19 @@ double f169(const char *tag) { return nan(tag); }
 float f170(const char *tag) { return nanf(tag); }
 
 long double f171(const char *tag) { return nanl(tag); }
+
+#ifdef __linux__
+double f172(long double a0, long double a1) { return daddl(a0, a1); }
+
+double f173(long double a0, long double a1) { return dsubl(a0, a1); }
+
+double f174(long double a0, long double a1) { return dmull(a0, a1); }
+
+double f175(long double a0, long double a1) { return ddivl(a0, a1); }
+
+double f176(long double a0) { return dsqrtl(a0); }
+
+double f177(long double a0, long double a1, long double a2) {
+  return dfmal(a0, a1, a2);
+}
+#endif

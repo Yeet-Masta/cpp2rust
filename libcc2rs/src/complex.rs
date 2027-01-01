@@ -70,7 +70,7 @@ macro_rules! impl_complex {
             }
         }
 
-        impl_complex!(@parts $part: f32, f64);
+        impl_complex!(@parts $part: f32, f64, i8, i16, i32, i64, i128, isize, u8, u16, u32, u64, u128, usize);
 
         impl PartialEq<$part> for Complex<$part> {
             fn eq(&self, other: &$part) -> bool {
@@ -323,6 +323,50 @@ macro_rules! impl_float_part {
     };
 }
 
+// The integers are an extension of GNU C.
+macro_rules! impl_integer_part {
+    ($($part:ident),*) => { $(
+        impl Part for $part {
+            fn plus(self, other: Self) -> Self {
+                self.wrapping_add(other)
+            }
+            fn minus(self, other: Self) -> Self {
+                self.wrapping_sub(other)
+            }
+            fn times(self, other: Self) -> Self {
+                self.wrapping_mul(other)
+            }
+            fn over(self, other: Self) -> Self {
+                self.wrapping_div(other)
+            }
+            fn neg(self) -> Self {
+                self.wrapping_neg()
+            }
+
+            fn mul(a: Complex<Self>, b: Complex<Self>) -> Complex<Self> {
+                Complex::new(
+                    a.re.times(b.re).minus(a.im.times(b.im)),
+                    a.re.times(b.im).plus(a.im.times(b.re)),
+                )
+            }
+
+            fn div(a: Complex<Self>, b: Complex<Self>) -> Complex<Self> {
+                let square = b.re.times(b.re).plus(b.im.times(b.im));
+                Complex::new(
+                    a.re.times(b.re).plus(a.im.times(b.im)).over(square),
+                    a.im.times(b.re).minus(a.re.times(b.im)).over(square),
+                )
+            }
+        }
+    )* };
+}
+
 impl_float_part!(f64, __muldc3, __divdc3);
 impl_float_part!(f32, __mulsc3, __divsc3);
 impl_complex!(f32, f64);
+impl_integer_part!(
+    i8, i16, i32, i64, i128, isize, u8, u16, u32, u64, u128, usize
+);
+impl_complex!(
+    i8, i16, i32, i64, i128, isize, u8, u16, u32, u64, u128, usize
+);

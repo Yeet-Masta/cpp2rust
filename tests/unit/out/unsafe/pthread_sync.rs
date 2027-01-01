@@ -194,7 +194,7 @@ pub unsafe fn consumer_17(mut p: *mut ::libc::c_void) -> *mut ::libc::c_void {
         ((sum) + ((*libcc2rs::LazyThreadLocal::get(&raw mut mine_10)) as i64))
             as *mut ::libc::c_void,
     );
-    panic!("ub: non-void function does not return a value")
+    std::ptr::null_mut()
 }
 pub unsafe fn bw_18(mut p: *mut ::libc::c_void) -> *mut ::libc::c_void {
     let mut r: *mut i32 = p as *mut i32;

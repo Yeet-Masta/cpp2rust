@@ -76,7 +76,7 @@ unsafe fn main_0() -> i32 {
     libc::printf(
         c"%d\n".as_ptr() as *const libc::c_char,
         if !(::std::ptr::without_provenance_mut::<()>(0) as *mut P).is_null() {
-            (*(::std::ptr::without_provenance_mut::<()>(0) as *mut P)).a
+            (*::std::hint::black_box(::std::ptr::without_provenance_mut::<()>(0) as *mut P)).a
         } else {
             -1_i32
         },

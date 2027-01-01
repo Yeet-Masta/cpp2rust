@@ -130,10 +130,95 @@ pub fn c_getgrnam_r(
     getgr_r(found, group, buffer, size, result)
 }
 
-pub fn c_getgrent() -> Ptr<Group> {
-    let group = crate::with_foreign_errno(|| unsafe {
+fn next_group() -> Option<nix::unistd::Group> {
+    crate::with_foreign_errno(|| unsafe {
         let group = libc::getgrent();
         (!group.is_null()).then(|| nix::unistd::Group::from(&*group))
-    });
-    c_getgr(Ok(group))
+    })
+}
+
+pub fn c_getgrent() -> Ptr<Group> {
+    c_getgr(Ok(next_group()))
+}
+
+fn group_of_line(fields: &[&str]) -> Option<nix::unistd::Group> {
+    let [name, passwd, gid, members] = fields else {
+        return None;
+    };
+    Some(nix::unistd::Group {
+        name: name.to_string(),
+        passwd: std::ffi::CString::new(*passwd).ok()?,
+        gid: gid.parse::<u32>().ok()?.into(),
+        mem: members
+            .split(',')
+            .map(str::trim)
+            .filter(|name| !name.is_empty())
+            .map(str::to_owned)
+            .collect(),
+    })
+}
+
+pub fn c_fgetgrent(stream: Ptr<crate::CFile>) -> Ptr<Group> {
+    c_getgr(Ok(crate::next_entry(&stream, group_of_line)))
+}
+
+// These return ENOENT at the end.
+pub fn c_fgetgrent_r(
+    stream: Ptr<crate::CFile>,
+    to: Ptr<Group>,
+    buffer: Ptr<i8>,
+    size: usize,
+    result: Ptr<Ptr<Group>>,
+) -> i32 {
+    let group = crate::next_entry(&stream, group_of_line);
+    let at_end = group.is_none();
+    let error = getgr_r(Ok(group), to, buffer, size, result);
+    if at_end { libc::ENOENT } else { error }
+}
+
+pub fn c_getgrent_r(to: Ptr<Group>, buffer: Ptr<i8>, size: usize, result: Ptr<Ptr<Group>>) -> i32 {
+    let group = next_group();
+    let at_end = group.is_none();
+    let error = getgr_r(Ok(group), to, buffer, size, result);
+    if at_end { libc::ENOENT } else { error }
+}
+
+pub fn c_putgrent(group: Ptr<Group>, stream: Ptr<crate::CFile>) -> i32 {
+    let group = group.read();
+    let text = |string: &Ptr<i8>| match string.is_null() {
+        true => Vec::new(),
+        false => string.to_c_u8_bytes(),
+    };
+    let (name, passwd) = (text(&group.gr_name), text(&group.gr_passwd));
+    let mut members = Vec::new();
+    let mut next = group.gr_mem.clone();
+    while !next.is_null() && !next.read().is_null() {
+        members.push(next.read().to_c_u8_bytes());
+        next = next.offset(1);
+    }
+    let is_invalid = |field: &Vec<u8>, others: &[u8]| {
+        field
+            .iter()
+            .any(|c| matches!(c, b':' | b'\n') || others.contains(c))
+    };
+    if group.gr_name.is_null()
+        || is_invalid(&name, b"")
+        || is_invalid(&passwd, b"")
+        || members.iter().any(|member| is_invalid(member, b","))
+    {
+        cpp2rust_errno().write(libc::EINVAL);
+        return -1;
+    }
+    let id = if matches!(name.first(), Some(b'+' | b'-')) {
+        String::new()
+    } else {
+        group.gr_gid.to_string()
+    };
+    let mut line = [&name[..], &passwd, id.as_bytes(), &members.join(&b',')].join(&b':');
+    line.push(b'\n');
+    if stream.write_stream(&line) == line.len() {
+        0
+    } else {
+        -1
+    }
 }

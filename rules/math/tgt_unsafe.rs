@@ -657,3 +657,33 @@ fn f170(a0: *const libc::c_char) -> f32 {
 fn f171(a0: *const libc::c_char) -> f64 {
     f64::NAN
 }
+
+#[cfg(target_os = "linux")]
+fn f172(a0: f64, a1: f64) -> f64 {
+    a0 + a1
+}
+
+#[cfg(target_os = "linux")]
+fn f173(a0: f64, a1: f64) -> f64 {
+    a0 - a1
+}
+
+#[cfg(target_os = "linux")]
+fn f174(a0: f64, a1: f64) -> f64 {
+    a0 * a1
+}
+
+#[cfg(target_os = "linux")]
+fn f175(a0: f64, a1: f64) -> f64 {
+    a0 / a1
+}
+
+#[cfg(target_os = "linux")]
+fn f176(a0: f64) -> f64 {
+    a0.sqrt()
+}
+
+#[cfg(target_os = "linux")]
+fn f177(a0: f64, a1: f64, a2: f64) -> f64 {
+    a0.mul_add(a1, a2)
+}

@@ -43,7 +43,7 @@ pub unsafe fn into_loop_0(mut n: i32) -> i32 {
             return s;
         }
     });
-    panic!("ub: non-void function does not return a value")
+    0_i32
 }
 pub unsafe fn into_if_1(mut a: i32) -> i32 {
     let mut r: i32 = 0_i32;
@@ -59,7 +59,7 @@ goto!('in2) ;
 if ! (     ( r ) < ( 0 )     ) { goto!('__l5); } } 'in2: { r += 2 ;
 } '__l5: { return r ;
 } } );
-    panic!("ub: non-void function does not return a value")
+    0_i32
 }
 pub unsafe fn into_while_2(mut n: i32) -> i32 {
     let mut x: i32 = 0_i32;
@@ -93,7 +93,7 @@ pub unsafe fn into_while_2(mut n: i32) -> i32 {
             return x;
         }
     });
-    panic!("ub: non-void function does not return a value")
+    0_i32
 }
 pub unsafe fn range_3(mut c: i32) -> i32 {
     'switch: {
@@ -109,7 +109,7 @@ pub unsafe fn range_3(mut c: i32) -> i32 {
             }
         }
     };
-    panic!("ub: non-void function does not return a value")
+    0_i32
 }
 pub unsafe fn shadow_4(mut x: i32) -> i32 {
     let mut t_8: i32 = 0_i32;
@@ -132,7 +132,7 @@ pub unsafe fn shadow_4(mut x: i32) -> i32 {
             return ((x) * (100)) + (t_8);
         }
     });
-    panic!("ub: non-void function does not return a value")
+    0_i32
 }
 pub unsafe fn before_5(mut v: i32) -> i32 {
     let mut y: i32 = 0_i32;
@@ -411,7 +411,7 @@ pub unsafe fn in_switch_10(mut v: i32) -> i32 {
             return n;
         }
     });
-    panic!("ub: non-void function does not return a value")
+    0_i32
 }
 pub unsafe fn unused_11(mut x: i32) -> i32 {
     if x != 0 {

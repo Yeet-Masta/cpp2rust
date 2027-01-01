@@ -164,7 +164,7 @@ pub fn local_vectors_6(mut first: bool) {
             let mut __tmp_4 = {
                 ({
                     CxxVector::push_back(&mut v, 5);
-                    4
+                    4_i32
                 } as usize)
             };
             (v).element(__tmp_4)
@@ -177,7 +177,7 @@ pub fn local_vectors_6(mut first: bool) {
             let mut __tmp_5 = {
                 ({
                     CxxVector::pop_back(&mut v);
-                    1
+                    1_i32
                 } as usize)
             };
             (v).at(__tmp_5)

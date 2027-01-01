@@ -99,7 +99,7 @@ pub fn row_size_4(mut n: i32, mut rows: Ptr<i32>) -> usize {
         n = 100;
         return (__length0 as usize).wrapping_mul(::std::mem::size_of::<i32>() as usize);
     }
-    panic!("ub: non-void function does not return a value")
+    0_usize
 }
 pub fn reverse_5(mut s: Ptr<i8>) -> i32 {
     let mut n: usize = (s).to_c_string_iterator().count();
@@ -410,7 +410,7 @@ fn main_0() -> i32 {
                 let mut __bytes = (Ptr::<i8>::from_string_literal(b"")).to_c_u8_bytes();
                 __bytes.push(b'\n');
                 match libcc2rs::c_stdout().write_stream(&__bytes) == __bytes.len() {
-                    true => 0,
+                    true => __bytes.len() as i32,
                     false => -1,
                 }
             };
@@ -438,7 +438,7 @@ fn main_0() -> i32 {
                 let mut __bytes = ((*names.borrow())[(3) as usize]).to_c_u8_bytes();
                 __bytes.push(b'\n');
                 match libcc2rs::c_stdout().write_stream(&__bytes) == __bytes.len() {
-                    true => 0,
+                    true => __bytes.len() as i32,
                     false => -1,
                 }
             };
@@ -491,7 +491,7 @@ fn main_0() -> i32 {
                             let mut __bytes = (buf.decay()).to_c_u8_bytes();
                             __bytes.push(b'\n');
                             match libcc2rs::c_stdout().write_stream(&__bytes) == __bytes.len() {
-                                true => 0,
+                                true => __bytes.len() as i32,
                                 false => -1,
                             }
                         };
@@ -556,7 +556,7 @@ fn main_0() -> i32 {
             return 0;
         }
     });
-    panic!("ub: non-void function does not return a value")
+    0_i32
 }
 pub fn __cpp2rust_init_globals() {
     let _ = calls_0.with(|_| ());

@@ -615,7 +615,7 @@ pub fn __cpp2rust_do_action_23(mut action: Ptr<__spawn_action>, mut status_fd: P
             }
         }
     };
-    panic!("ub: non-void function does not return a value")
+    0_i32
 }
 pub fn __cpp2rust_spawn_child_24(
     status_fd: i32,
@@ -832,7 +832,7 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    0;
+    libcc2rs::c_setvbuf(libcc2rs::c_stdout(), 2);
     let p: Value<i32> = Rc::new(RefCell::new(0_i32));
     let a1: Value<Box<[Ptr<i8>]>> = Rc::new(RefCell::new(Box::<[_]>::from([
         Ptr::<i8>::from_string_literal(b"sh"),

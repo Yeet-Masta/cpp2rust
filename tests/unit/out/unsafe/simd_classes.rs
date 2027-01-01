@@ -215,14 +215,14 @@ pub unsafe fn rotate_12(
     )));
 }
 pub unsafe fn print_13(mut v: ::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>) {
-    let mut b: [u8; 16] = [0_u8; 16];
+    let mut b: libcc2rs::Aligned<[u8; 16], libcc2rs::Align16> = libcc2rs::Aligned::new([0_u8; 16]);
     _mm_store_si128_6(
-        (b.as_mut_ptr() as *mut ::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>),
+        (b.value.as_mut_ptr() as *mut ::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>),
         v,
     );
     {
-        let mut __begin1: *mut u8 = b.as_mut_ptr();
-        let mut __end1: *mut u8 = b.as_mut_ptr().offset((16_i64) as isize);
+        let mut __begin1: *mut u8 = b.value.as_mut_ptr();
+        let mut __end1: *mut u8 = b.value.as_mut_ptr().offset((16_i64) as isize);
         'loop_: for _ in Iterator::new(
             (&mut __begin1).bind_lvalue(),
             (&mut __end1).bind_lvalue_const(),

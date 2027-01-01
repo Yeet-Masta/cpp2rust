@@ -71,7 +71,7 @@ pub fn early_4() {
         let mut __bytes = (Ptr::<i8>::from_string_literal(b"early 200")).to_c_u8_bytes();
         __bytes.push(b'\n');
         match libcc2rs::c_stdout().write_stream(&__bytes) == __bytes.len() {
-            true => 0,
+            true => __bytes.len() as i32,
             false => -1,
         }
     };
@@ -81,7 +81,7 @@ pub fn earlier_5() {
         let mut __bytes = (Ptr::<i8>::from_string_literal(b"early 150")).to_c_u8_bytes();
         __bytes.push(b'\n');
         match libcc2rs::c_stdout().write_stream(&__bytes) == __bytes.len() {
-            true => 0,
+            true => __bytes.len() as i32,
             false => -1,
         }
     };
@@ -91,7 +91,7 @@ pub fn after1_6() {
         let mut __bytes = (Ptr::<i8>::from_string_literal(b"after 1")).to_c_u8_bytes();
         __bytes.push(b'\n');
         match libcc2rs::c_stdout().write_stream(&__bytes) == __bytes.len() {
-            true => 0,
+            true => __bytes.len() as i32,
             false => -1,
         }
     };
@@ -101,7 +101,7 @@ pub fn after2_7() {
         let mut __bytes = (Ptr::<i8>::from_string_literal(b"after 2")).to_c_u8_bytes();
         __bytes.push(b'\n');
         match libcc2rs::c_stdout().write_stream(&__bytes) == __bytes.len() {
-            true => 0,
+            true => __bytes.len() as i32,
             false => -1,
         }
     };
@@ -111,7 +111,7 @@ pub fn last200_8() {
         let mut __bytes = (Ptr::<i8>::from_string_literal(b"last 200")).to_c_u8_bytes();
         __bytes.push(b'\n');
         match libcc2rs::c_stdout().write_stream(&__bytes) == __bytes.len() {
-            true => 0,
+            true => __bytes.len() as i32,
             false => -1,
         }
     };
@@ -121,7 +121,7 @@ pub fn last150_9() {
         let mut __bytes = (Ptr::<i8>::from_string_literal(b"last 150")).to_c_u8_bytes();
         __bytes.push(b'\n');
         match libcc2rs::c_stdout().write_stream(&__bytes) == __bytes.len() {
-            true => 0,
+            true => __bytes.len() as i32,
             false => -1,
         }
     };
@@ -131,7 +131,7 @@ pub fn both_10() {
         let mut __bytes = (Ptr::<i8>::from_string_literal(b"both")).to_c_u8_bytes();
         __bytes.push(b'\n');
         match libcc2rs::c_stdout().write_stream(&__bytes) == __bytes.len() {
-            true => 0,
+            true => __bytes.len() as i32,
             false => -1,
         }
     };
@@ -146,7 +146,7 @@ fn main_0() -> i32 {
             let mut __bytes = (Ptr::<i8>::from_string_literal(b"atexit")).to_c_u8_bytes();
             __bytes.push(b'\n');
             match libcc2rs::c_stdout().write_stream(&__bytes) == __bytes.len() {
-                true => 0,
+                true => __bytes.len() as i32,
                 false => -1,
             }
         };

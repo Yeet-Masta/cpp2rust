@@ -41,6 +41,14 @@ class Converter;
 
 bool IsBuiltinConstantP(const clang::Expr *expr);
 
+// The type of a function, which takes nothing if it is without a prototype.
+const clang::FunctionProtoType *GetPrototype(const clang::ASTContext &ctx,
+                                             clang::QualType type);
+
+// The same for a function, with the parameters of an old definition.
+const clang::FunctionProtoType *
+GetPrototype(const clang::FunctionDecl *function);
+
 bool IsGlobalVar(const clang::VarDecl *decl);
 
 bool IsGlobalVar(const clang::Expr *expr);
@@ -140,6 +148,10 @@ uint64_t GetFieldAlignment(const clang::RecordDecl *decl);
 // type, so that there are no references to it in Rust.
 bool IsUnalignedPlace(const clang::ASTContext &ctx, const clang::Expr *expr);
 
+// The alignment of a variable, in bytes, if it is larger than that of its type
+// in Rust.
+std::optional<uint64_t> GetExtraAlignment(const clang::VarDecl *decl);
+
 // The bytes of adjacent bit-fields, and of the padding between them, or only of
 // the padding before a field with an alignment of its own.
 struct BitStorage {
@@ -152,7 +164,8 @@ struct BitStorage {
   const clang::FieldDecl *before;
 };
 
-// The storage of the bit-fields of a struct, in order.
+// The storage of the bit-fields of a struct, in order, or that of each of a
+// union.
 std::vector<BitStorage> GetBitStorages(const clang::RecordDecl *decl);
 
 // The offset of a field, which may hold a base, in the C++ layout of its class.
@@ -828,6 +841,9 @@ GetRefBindingTempType(clang::ASTContext &ctx, const clang::CallExpr *call,
 
 // The value that a transparent union argument is initialized with, or expr.
 clang::Expr *IgnoreTransparentUnion(clang::Expr *expr);
+
+// Whether the type is a pointer to functions that take a transparent union.
+bool TakesTransparentUnion(clang::QualType function_pointer);
 
 bool IsTypedefMappedType(clang::ASTContext &ctx, clang::QualType type);
 

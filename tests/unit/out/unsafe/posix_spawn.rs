@@ -514,7 +514,7 @@ pub unsafe fn __cpp2rust_do_action_23(
             }
         }
     };
-    panic!("ub: non-void function does not return a value")
+    0_i32
 }
 pub unsafe fn __cpp2rust_spawn_child_24(
     mut status_fd: i32,

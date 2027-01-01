@@ -1228,7 +1228,7 @@ fn main_0() -> i32 {
         {
             open_17(
                 {
-                    std_out_ptr_t_std_shared_ptr_int___int_ptr___lambda_at_out_ptr_cpp_26_21__refref_::to_pmutpmuti32 ( LvalueRef::bind(temporary!(__tmp_7,   { temporary!(__tmp_8 = Rc::new(RefCell::new(FnPtr::<fn(Ptr< i32 > ,)>::new ( | mut p : Ptr< i32 > , | { { {let mut __bytes = (Ptr::<i8 >::from_string_literal(b"del" ) ).to_c_u8_bytes(); __bytes.push(b'\n'); match libcc2rs::c_stdout().write_stream(&__bytes) == __bytes.len() { true => 0, false => -1, }} ;
+                    std_out_ptr_t_std_shared_ptr_int___int_ptr___lambda_at_out_ptr_cpp_26_21__refref_::to_pmutpmuti32 ( LvalueRef::bind(temporary!(__tmp_7,   { temporary!(__tmp_8 = Rc::new(RefCell::new(FnPtr::<fn(Ptr< i32 > ,)>::new ( | mut p : Ptr< i32 > , | { { {let mut __bytes = (Ptr::<i8 >::from_string_literal(b"del" ) ).to_c_u8_bytes(); __bytes.push(b'\n'); match libcc2rs::c_stdout().write_stream(&__bytes) == __bytes.len() { true => __bytes.len() as i32, false => -1, }} ;
 p .delete() ;
 } } ) ))); out_ptr_15 ( __tmp_7.as_pointer() , LvalueRef ::bind ( s .as_pointer() ) , RvalueRef ::bind ( __tmp_8.as_pointer() ) , ) }   )) , )
                 },

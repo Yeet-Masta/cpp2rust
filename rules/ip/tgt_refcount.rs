@@ -22,3 +22,13 @@ fn t4() -> libcc2rs::In6Addr {
 fn f7(a0: Ptr<In6Addr>) -> Ptr<u8> {
     In6Addr::s6_addr(a0)
 }
+
+#[cfg(target_os = "linux")]
+fn f8(a0: Ptr<In6Addr>) -> Ptr<u16> {
+    a0.reinterpret_cast::<u16>()
+}
+
+#[cfg(target_os = "linux")]
+fn f9(a0: Ptr<In6Addr>) -> Ptr<u32> {
+    a0.reinterpret_cast::<u32>()
+}

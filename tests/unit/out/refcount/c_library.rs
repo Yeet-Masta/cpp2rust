@@ -376,7 +376,7 @@ pub fn files_6() {
     match (Ptr::<i8>::from_string_literal(b"first line\nsecond 42 3.5\n\nlast"))
         .with_c_bytes(|__bytes| (f).write_stream(__bytes) == __bytes.len())
     {
-        true => 0,
+        true => 1,
         false => -1,
     };
     (f).with_mut(|__f| __f.rewind());

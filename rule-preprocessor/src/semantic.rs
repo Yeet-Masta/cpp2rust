@@ -88,7 +88,6 @@ fn build_rustc_args(crate_root: &Path) -> Vec<String> {
         "libc",
         "nix",
         "jiff",
-        "xattr",
     ] {
         let lib = match artifacts.get(*dep).map(Vec::as_slice) {
             Some([lib]) => lib,

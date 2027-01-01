@@ -16,14 +16,30 @@ public:
   explicit CallVisitor(clang::ASTContext &ctx) : ctx_(ctx) {}
 
   bool VisitCallExpr(clang::CallExpr *call) {
+    auto type = call->getCallee()->getType()->getPointeeType();
+    auto *function_type =
+        type.isNull() ? nullptr : type->getAs<clang::FunctionNoProtoType>();
     auto *callee = call->getDirectCallee();
-    if (!callee || call->getCallee()
-                       ->getType()
-                       ->getPointeeType()
-                       ->getAs<clang::FunctionProtoType>()) {
+    auto *function = callee ? callee->getDefinition() : nullptr;
+    // The arguments of an old definition are promoted.
+    if (!function_type && (!function || function->hasWrittenPrototype())) {
       return true;
     }
-    auto *function = callee->getDefinition();
+    if (!callee) {
+      // Call the pointer as one to a function that takes the arguments.
+      llvm::SmallVector<clang::QualType> types;
+      for (auto *arg : call->arguments()) {
+        types.push_back(arg->getType().getUnqualifiedType());
+      }
+      auto pointer = ctx_.getPointerType(
+          ctx_.getFunctionType(function_type->getReturnType(), types, {}));
+      auto loc = call->getCallee()->getExprLoc();
+      call->setCallee(clang::CStyleCastExpr::Create(
+          ctx_, pointer, clang::VK_PRValue, clang::CK_BitCast,
+          call->getCallee(), nullptr, clang::FPOptionsOverride(),
+          ctx_.getTrivialTypeSourceInfo(pointer, loc), loc, loc));
+      return true;
+    }
     if (!function) {
       return true;
     }
@@ -53,6 +69,9 @@ private:
     }
     if (from->isRealFloatingType() && to->isRealFloatingType()) {
       return clang::CK_FloatingCast;
+    }
+    if (from->isComplexType() && to->isComplexType()) {
+      return clang::CK_FloatingComplexCast;
     }
     if (from->isPointerType() && to->isPointerType()) {
       return clang::CK_BitCast;

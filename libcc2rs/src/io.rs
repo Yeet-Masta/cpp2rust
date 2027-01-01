@@ -29,18 +29,30 @@ fn flush_unsafe(stream: *mut libc::FILE) {
 }
 
 const STDIN: StandardStream = StandardStream {
-    get: || get(c_stdin()),
+    get: || {
+        // std::cin is tied to std::cout.
+        if c_stdin().with(CFile::has_no_input) {
+            crate::c_fflush(c_stdout());
+        }
+        get(c_stdin())
+    },
     write: |_| false,
     flush: || {},
 };
 const STDOUT: StandardStream = StandardStream {
     get: || None,
     write: |bytes| put(c_stdout(), bytes),
-    flush: || {},
+    flush: || {
+        crate::c_fflush(c_stdout());
+    },
 };
 const STDERR: StandardStream = StandardStream {
     get: || None,
-    write: |bytes| put(c_stderr(), bytes),
+    write: |bytes| {
+        // So is std::cerr.
+        crate::c_fflush(c_stdout());
+        put(c_stderr(), bytes)
+    },
     flush: || {},
 };
 const STDIN_UNSAFE: StandardStream = StandardStream {

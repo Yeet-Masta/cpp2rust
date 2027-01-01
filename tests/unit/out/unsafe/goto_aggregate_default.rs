@@ -35,7 +35,7 @@ pub unsafe fn agg_0(mut n: i32) -> i32 {
             return total;
         }
     });
-    panic!("ub: non-void function does not return a value")
+    0_i32
 }
 pub fn main() {
     unsafe {

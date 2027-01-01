@@ -225,7 +225,7 @@ pub fn print_13(v: ::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>) {
         let mut __bytes = (Ptr::<i8>::from_string_literal(b"")).to_c_u8_bytes();
         __bytes.push(b'\n');
         match libcc2rs::c_stdout().write_stream(&__bytes) == __bytes.len() {
-            true => 0,
+            true => __bytes.len() as i32,
             false => -1,
         }
     };

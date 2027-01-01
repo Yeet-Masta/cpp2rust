@@ -30,7 +30,9 @@ function, so `cpp2rust/compat/unistd.h` declares a function for each of
 `optarg`, `optind`, `opterr` and `optopt` that returns a pointer to it, like
 `int *cpp2rust_optind(void)`. No macro is needed, which would break the programs
 that use the name for something else: a use of a variable `x` of a system header
-becomes one of `*cpp2rust_x()` in the AST, if there is such a function. So does
+becomes one of `*cpp2rust_x()` in the AST, if there is such a function. The
+functions for the other variables, like `timezone`, are in
+`cpp2rust_variables.h`, which a program that uses one of them includes. So does
 one of `environ`, which POSIX has the program declare itself.
 
 ## How the shims work

@@ -19,7 +19,7 @@ pub fn test_stat_0() {
     match (Ptr::<i8>::from_string_literal(b"hello"))
         .with_c_bytes(|__bytes| (fp).write_stream(__bytes) == __bytes.len())
     {
-        true => 0,
+        true => 1,
         false => -1,
     };
     assert!(libcc2rs::c_fclose((fp).clone()) == 0);
@@ -64,7 +64,7 @@ pub fn test_fstat_1() {
     match (Ptr::<i8>::from_string_literal(b"hello world"))
         .with_c_bytes(|__bytes| (fp).write_stream(__bytes) == __bytes.len())
     {
-        true => 0,
+        true => 1,
         false => -1,
     };
     libcc2rs::c_fflush((fp).clone());

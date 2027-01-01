@@ -309,7 +309,7 @@ pub unsafe fn value_8(mut p: *mut parser_struct) -> *mut json {
             return std::ptr::null_mut();
         }
     });
-    panic!("ub: non-void function does not return a value")
+    std::ptr::null_mut()
 }
 pub unsafe fn out_9(mut buf: *mut libc::c_char, mut n: usize, mut j: *const json) -> i32 {
     let mut w: i32 = 0;

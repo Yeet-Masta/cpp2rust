@@ -93,14 +93,14 @@ pub fn f_3(mut n: i32) -> i32 {
                 let mut __bytes = (Ptr::<i8>::from_string_literal(b"out")).to_c_u8_bytes();
                 __bytes.push(b'\n');
                 match libcc2rs::c_stdout().write_stream(&__bytes) == __bytes.len() {
-                    true => 0,
+                    true => __bytes.len() as i32,
                     false => -1,
                 }
             };
             return *depth.borrow();
         }
     });
-    panic!("ub: non-void function does not return a value")
+    0_i32
 }
 pub fn main() {
     __cpp2rust_init_globals();

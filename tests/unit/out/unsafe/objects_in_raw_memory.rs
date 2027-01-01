@@ -628,9 +628,9 @@ unsafe fn main_0() -> i32 {
             (*libcc2rs::cout_unsafe()).put('\n' as libc::c_char);
         }
     };
-    let mut buf: [u8; 64] = [0_u8; 64];
+    let mut buf: libcc2rs::Aligned<[u8; 64], libcc2rs::Align8> = libcc2rs::Aligned::new([0_u8; 64]);
     let mut s: *mut Vec<libc::c_char> = {
-        let __p: *mut Vec<libc::c_char> = (buf.as_mut_ptr() as *mut ::libc::c_void).cast();
+        let __p: *mut Vec<libc::c_char> = (buf.value.as_mut_ptr() as *mut ::libc::c_void).cast();
         (__p).write(
             std::slice::from_raw_parts(
                 c"first".as_ptr(),
@@ -645,6 +645,7 @@ unsafe fn main_0() -> i32 {
     };
     let mut t: *mut Vec<libc::c_char> = {
         let __p: *mut Vec<libc::c_char> = (buf
+            .value
             .as_mut_ptr()
             .offset((::std::mem::size_of::<Vec<libc::c_char>>()) as isize)
             as *mut ::libc::c_void)
@@ -672,6 +673,7 @@ unsafe fn main_0() -> i32 {
                     (__tmp_17,) => {
                         (*__tmp_17).put_str(&string_bytes(
                             &(*(buf
+                                .value
                                 .as_mut_ptr()
                                 .offset((::std::mem::size_of::<Vec<libc::c_char>>()) as isize)
                                 as *mut Vec<libc::c_char>)),
@@ -687,8 +689,9 @@ unsafe fn main_0() -> i32 {
                 }
             };
             {
-                (*libcc2rs::cout_unsafe())
-                    .put((s as *mut ::libc::c_void) == (buf.as_mut_ptr() as *mut ::libc::c_void));
+                (*libcc2rs::cout_unsafe()).put(
+                    (s as *mut ::libc::c_void) == (buf.value.as_mut_ptr() as *mut ::libc::c_void),
+                );
             }
         };
         {

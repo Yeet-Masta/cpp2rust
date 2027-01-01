@@ -52,7 +52,7 @@ fn main_0() -> i32 {
     match (Ptr::<i8>::from_string_literal(b"xyzxyzxyzxyz"))
         .with_c_bytes(|__bytes| (f).write_stream(__bytes) == __bytes.len())
     {
-        true => 0,
+        true => 1,
         false => -1,
     };
     printf!(b"%d\n", libcc2rs::c_fflush((f).clone()));
@@ -62,7 +62,7 @@ fn main_0() -> i32 {
         let mut __bytes = (Ptr::<i8>::from_string_literal(b"")).to_c_u8_bytes();
         __bytes.push(b'\n');
         match libcc2rs::c_stdout().write_stream(&__bytes) == __bytes.len() {
-            true => 0,
+            true => __bytes.len() as i32,
             false => -1,
         }
     };
@@ -88,7 +88,7 @@ fn main_0() -> i32 {
     match (Ptr::<i8>::from_string_literal(b"de"))
         .with_c_bytes(|__bytes| (f).write_stream(__bytes) == __bytes.len())
     {
-        true => 0,
+        true => 1,
         false => -1,
     };
     libcc2rs::c_fclose((f).clone());
@@ -96,7 +96,7 @@ fn main_0() -> i32 {
         let mut __bytes = (b.decay()).to_c_u8_bytes();
         __bytes.push(b'\n');
         match libcc2rs::c_stdout().write_stream(&__bytes) == __bytes.len() {
-            true => 0,
+            true => __bytes.len() as i32,
             false => -1,
         }
     };
@@ -108,7 +108,7 @@ fn main_0() -> i32 {
     match (Ptr::<i8>::from_string_literal(b"hello"))
         .with_c_bytes(|__bytes| (f).write_stream(__bytes) == __bytes.len())
     {
-        true => 0,
+        true => 1,
         false => -1,
     };
     (f).with_mut(|__f| __f.rewind());
@@ -161,7 +161,7 @@ fn main_0() -> i32 {
     match (Ptr::<i8>::from_string_literal(b"more"))
         .with_c_bytes(|__bytes| (f).write_stream(__bytes) == __bytes.len())
     {
-        true => 0,
+        true => 1,
         false => -1,
     };
     match (f).with_mut(|__f| __f.seek(1_i64, ::libc::SEEK_SET)) {

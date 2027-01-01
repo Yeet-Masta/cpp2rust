@@ -306,7 +306,7 @@ pub unsafe fn length_15(mut s: *const libc::c_char) -> usize {
         }
         n = (n).wrapping_add(16_usize);
     }
-    panic!("ub: non-void function does not return a value")
+    0_usize
 }
 pub fn main() {
     unsafe {

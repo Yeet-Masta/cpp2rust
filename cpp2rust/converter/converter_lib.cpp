@@ -50,12 +50,13 @@
 
 // https://doc.rust-lang.org/reference/keywords.html
 static const char rust_keywords[][12] = {
-    // Strict keywords
+    // Strict keywords. C has the others, except those that C++ has.
     "as",
     "async",
     "await",
     "crate",
     "dyn",
+    "false",
     "fn",
     "impl",
     "in",
@@ -71,6 +72,7 @@ static const char rust_keywords[][12] = {
     "Self",
     "super",
     "trait",
+    "true",
     "type",
     "unsafe",
     "use",
@@ -84,7 +86,10 @@ static const char rust_keywords[][12] = {
     "macro",
     "override",
     "priv",
+    "try",
+    "typeof",
     "unsized",
+    "virtual",
     "yield",
     // Weak keywords
     "macro_rules",
@@ -99,6 +104,29 @@ static const char rust_keywords[][12] = {
 };
 
 namespace cpp2rust {
+
+const clang::FunctionProtoType *GetPrototype(const clang::ASTContext &ctx,
+                                             clang::QualType type) {
+  if (auto *function = type->getAs<clang::FunctionNoProtoType>()) {
+    type = ctx.getFunctionType(function->getReturnType(), {}, {});
+  }
+  return type->getAs<clang::FunctionProtoType>();
+}
+
+const clang::FunctionProtoType *
+GetPrototype(const clang::FunctionDecl *function) {
+  const auto &ctx = function->getASTContext();
+  auto *definition = function->getDefinition();
+  if (function->getType()->getAs<clang::FunctionProtoType>() || !definition) {
+    return GetPrototype(ctx, function->getType());
+  }
+  llvm::SmallVector<clang::QualType> types;
+  for (auto *param : definition->parameters()) {
+    types.push_back(param->getType());
+  }
+  return ctx.getFunctionType(function->getReturnType(), types, {})
+      ->getAs<clang::FunctionProtoType>();
+}
 
 bool IsGlobalVar(const clang::VarDecl *decl) {
   return decl->isFileVarDecl() || decl->isStaticLocal() ||
@@ -1127,7 +1155,7 @@ uint64_t GetFieldAlignment(const clang::RecordDecl *decl) {
   uint64_t alignment =
       cxx && HasVPtr(cxx) ? ctx.getTypeAlign(ctx.VoidPtrTy) : uint64_t{8};
   for (auto *field : GetAllFields(decl)) {
-    if (!field->isBitField() || decl->isUnion()) {
+    if (!field->isBitField()) {
       alignment = std::max<uint64_t>(
           alignment, field->getType()->isReferenceType()
                          ? ctx.getTypeAlign(ctx.VoidPtrTy)
@@ -1135,6 +1163,23 @@ uint64_t GetFieldAlignment(const clang::RecordDecl *decl) {
     }
   }
   return alignment / 8;
+}
+
+std::optional<uint64_t> GetExtraAlignment(const clang::VarDecl *decl) {
+  auto &ctx = decl->getASTContext();
+  auto type = decl->getType();
+  if (clang::isa<clang::ParmVarDecl>(decl) || type->isReferenceType() ||
+      type->isDependentType() || type->isIncompleteType() ||
+      type->isVariableArrayType()) {
+    return std::nullopt;
+  }
+  auto alignment = static_cast<uint64_t>(
+      ctx.getDeclAlign(decl, /*ForAlignof=*/true).getQuantity());
+  if (alignment * 8 <= GetRustAlignment(ctx, type.getCanonicalType())) {
+    return std::nullopt;
+  }
+  // The largest one of libcc2rs::Alignment.
+  return std::min<uint64_t>(alignment, 4096);
 }
 
 bool IsUnalignedPlace(const clang::ASTContext &ctx, const clang::Expr *expr) {
@@ -1169,6 +1214,14 @@ bool IsUnalignedPlace(const clang::ASTContext &ctx, const clang::Expr *expr) {
 std::vector<BitStorage> GetBitStorages(const clang::RecordDecl *decl) {
   std::vector<BitStorage> storages;
   if (decl->isUnion()) {
+    // Each has its own bytes, at the address of the union.
+    for (auto *field : decl->fields()) {
+      if (field->isBitField() && !field->isUnnamedBitField()) {
+        storages.push_back({GetNamedDeclAsString(field), 0,
+                            llvm::divideCeil(field->getBitWidthValue(), 8),
+                            field});
+      }
+    }
     return storages;
   }
   auto &ctx = decl->getASTContext();
@@ -3020,6 +3073,10 @@ static std::string GetDeclKey(const clang::NamedDecl *decl, bool internal) {
   auto key = GetMangledName(decl);
   if (internal) {
     key += GetParamSignature(decl) + GetLocationID(decl);
+    if (decl->getLocation().isMacroID()) {
+      // A macro may define functions with variables of the same name.
+      key += GetContextID(decl);
+    }
   }
   return key;
 }
@@ -3211,8 +3268,7 @@ clang::QualType GetReturnTypeOfFunction(const clang::CallExpr *expr) {
 
   auto callee_ty = expr->getCallee()->getType();
   if (auto *ptr_ty = callee_ty->getAs<clang::PointerType>()) {
-    if (auto *fn_ty =
-            ptr_ty->getPointeeType()->getAs<clang::FunctionProtoType>()) {
+    if (auto *fn_ty = ptr_ty->getPointeeType()->getAs<clang::FunctionType>()) {
       return fn_ty->getReturnType();
     }
   }
@@ -5227,6 +5283,17 @@ GetRefBindingTempType(clang::ASTContext &ctx, const clang::CallExpr *call,
     return std::nullopt;
   }
   return param_type;
+}
+
+bool TakesTransparentUnion(clang::QualType function_pointer) {
+  auto *proto = function_pointer->isFunctionPointerType()
+                    ? function_pointer->getPointeeType()
+                          ->getAs<clang::FunctionProtoType>()
+                    : nullptr;
+  return proto && llvm::any_of(proto->param_types(), [](clang::QualType type) {
+           auto *record = type->getAsRecordDecl();
+           return record && record->hasAttr<clang::TransparentUnionAttr>();
+         });
 }
 
 clang::Expr *IgnoreTransparentUnion(clang::Expr *expr) {

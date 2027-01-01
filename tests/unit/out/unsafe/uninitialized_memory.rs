@@ -40,8 +40,9 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut raw_: [u8; 128] = [0_u8; 128];
-    let mut t: *mut T = raw_.as_mut_ptr() as *mut T;
+    let mut raw_: libcc2rs::Aligned<[u8; 128], libcc2rs::Align8> =
+        libcc2rs::Aligned::new([0_u8; 128]);
+    let mut t: *mut T = raw_.value.as_mut_ptr() as *mut T;
     construct_at_1(t, &std::mem::transmute(*b"a\0"));
     construct_at_1(t.offset((1) as isize), &std::mem::transmute(*b"b\0"));
     destroy_at_2(t);

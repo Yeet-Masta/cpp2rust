@@ -149,3 +149,15 @@ unsigned long long f59(const char *a0, char **a1, int a2) {
 #endif
 
 unsigned short *f60(unsigned short *a0) { return seed48(a0); }
+
+#ifdef __linux__
+#include <malloc.h>
+
+void *f61(size_t a0, size_t a1) { return memalign(a0, a1); }
+
+void *f62(size_t a0) { return valloc(a0); }
+
+void *f63(size_t a0) { return pvalloc(a0); }
+
+size_t f64(void *a0) { return malloc_usable_size(a0); }
+#endif

@@ -37,6 +37,7 @@
 #include "converter/converter.h"
 #include "converter/converter_lib.h"
 #include "converter/exceptions.h"
+#include "converter/function_aliases.h"
 #include "converter/library_uses.h"
 #include "converter/mapper.h"
 #include "converter/rules/decls.h"
@@ -68,6 +69,17 @@ public:
   RuleUsageCollector(clang::Sema &sema, std::unordered_set<std::string> &keys,
                      std::vector<RuleUse> &uses)
       : ctx_(sema.Context), sema_(sema), keys_(keys), uses_(uses) {}
+
+  // The translation of an expression may need others than those in it.
+  void AddBuiltinTypes() {
+    for (clang::QualType type :
+         {ctx_.VoidTy, ctx_.BoolTy, ctx_.CharTy, ctx_.SignedCharTy,
+          ctx_.UnsignedCharTy, ctx_.ShortTy, ctx_.UnsignedShortTy, ctx_.IntTy,
+          ctx_.UnsignedIntTy, ctx_.LongTy, ctx_.UnsignedLongTy, ctx_.LongLongTy,
+          ctx_.UnsignedLongLongTy, ctx_.FloatTy, ctx_.DoubleTy}) {
+      AddType(type);
+    }
+  }
 
   bool shouldVisitTemplateInstantiations() const { return true; }
 
@@ -156,6 +168,14 @@ public:
         expr->isValueDependent()) {
       return true;
     }
+    // An enumerator of the program may have the name of a function.
+    if (auto *ref = llvm::dyn_cast<clang::DeclRefExpr>(expr);
+        ref && llvm::isa<clang::EnumConstantDecl>(ref->getDecl()) &&
+        !ctx_.getSourceManager().isInSystemHeader(
+            ref->getDecl()->getLocation())) {
+      AddType(expr->getType());
+      return true;
+    }
     AddKey(ExprKey(ctx_, expr));
     AddType(expr->getType());
     uses_.push_back(expr);
@@ -199,6 +219,9 @@ public:
   }
 
   bool VisitEnumDecl(clang::EnumDecl *decl) {
+    if (decl->getIntegerType().isNull()) {
+      return true;
+    }
     AddType(decl->getIntegerType());
     AddType(decl->getPromotionType());
     return true;
@@ -2353,6 +2376,28 @@ public:
   // The headers of the functions that aren't declared.
   const std::set<std::string> &NeededHeaders() const { return headers_; }
 
+  // The names of the program that the headers could declare as something else.
+  std::set<llvm::StringRef> HiddenNames() const {
+    std::set<llvm::StringRef> names, kept;
+    for (auto *decl : sema_.Context.getTranslationUnitDecl()->decls()) {
+      auto *named = llvm::dyn_cast<clang::NamedDecl>(decl);
+      if (!named || !named->getIdentifier()) {
+        continue;
+      }
+      auto *function = llvm::dyn_cast<clang::FunctionDecl>(named);
+      bool is_library_function =
+          function && !function->isDefined() && function->isReferenced();
+      (is_library_function || named->isImplicit() ||
+               sema_.SourceMgr.isInSystemHeader(named->getLocation()) ||
+               IsInLibraryHeader(named)
+           ? kept
+           : names)
+          .insert(named->getName());
+    }
+    std::erase_if(names, [&](auto name) { return kept.contains(name); });
+    return names;
+  }
+
   bool TraverseDecl(clang::Decl *decl) {
     if (decl && !llvm::isa<clang::TranslationUnitDecl>(decl) &&
         sema_.SourceMgr.isInSystemHeader(decl->getLocation())) {
@@ -2481,7 +2526,10 @@ private:
       return nullptr;
     }
     auto &ctx = sema_.Context;
-    auto &name = ctx.Idents.get("cpp2rust_" + var->getName().str());
+    // glibc also has the names with two underscores.
+    auto plain = var->getName();
+    plain.consume_front("__");
+    auto &name = ctx.Idents.get("cpp2rust_" + plain.str());
     for (auto *decl : ctx.getTranslationUnitDecl()->lookup(&name)) {
       auto *function = llvm::dyn_cast<clang::FunctionDecl>(decl);
       if (!function) {
@@ -2495,8 +2543,19 @@ private:
           sema_.BuildUnaryOp(nullptr, loc, clang::UO_Deref, call.get());
       return sema_.ActOnParenExpr(loc, loc, place.get()).get();
     }
-    if (is_environment) {
+    static const llvm::StringSet<> variables = {"daylight",
+                                                "in6addr_any",
+                                                "in6addr_loopback",
+                                                "libc_single_threaded",
+                                                "program_invocation_name",
+                                                "program_invocation_short_name",
+                                                "signgam",
+                                                "timezone",
+                                                "tzname"};
+    if (plain == "environ") {
       headers_.insert("unistd.h");
+    } else if (variables.contains(plain)) {
+      headers_.insert("cpp2rust_variables.h");
     }
     return nullptr;
   }
@@ -2518,15 +2577,47 @@ private:
 };
 } // namespace
 
+// The macros of the program that the headers and the rules could use by
+// mistake. Those that start with an underscore are for the headers.
+std::string UndefineMacros(const clang::Preprocessor &PP) {
+  const auto &src_mgr = PP.getSourceManager();
+  std::set<std::string> names;
+  for (const auto &macro : PP.macros()) {
+    auto *info = PP.getMacroInfo(macro.first);
+    if (!info || info->isBuiltinMacro() ||
+        macro.first->getName().starts_with("_")) {
+      continue;
+    }
+    auto loc = info->getDefinitionLoc();
+    if (loc.isValid() && !src_mgr.isInSystemHeader(loc) &&
+        !IsInLibraryHeader(src_mgr, loc) &&
+        !src_mgr.isWrittenInBuiltinFile(loc) &&
+        !src_mgr.isWrittenInCommandLineFile(loc)) {
+      names.insert(macro.first->getName().str());
+    }
+  }
+  std::string text = "\n";
+  for (const auto &name : names) {
+    text += std::format("#undef {}\n", name);
+  }
+  return text;
+}
+
 void PragmaHandler::HandlePragma(clang::Preprocessor &PP,
                                  clang::PragmaIntroducer introducer,
                                  clang::Token &tok) {
+  auto &ctx = CI_.getASTContext();
+  auto &src_mgr = ctx.getSourceManager();
+  auto file = src_mgr.getFileID(tok.getLocation());
   while (tok.isNot(clang::tok::eod)) {
     PP.Lex(tok);
   }
-
-  auto &ctx = CI_.getASTContext();
-  auto &src_mgr = ctx.getSourceManager();
+  // The pragma is at the end of the file, which may include itself.
+  if (file != src_mgr.getMainFileID() &&
+      src_mgr.getFileEntryForID(file) ==
+          src_mgr.getFileEntryForID(src_mgr.getMainFileID())) {
+    return;
+  }
 
   auto &sema = CI_.getSema();
   sema.DefineUsedVTables();
@@ -2541,11 +2632,20 @@ void PragmaHandler::HandlePragma(clang::Preprocessor &PP,
   builtins.TraverseDecl(ctx.getTranslationUnitDecl());
   if (!builtins.NeededHeaders().empty() && !builtin_headers_included_) {
     builtin_headers_included_ = true;
-    std::string includes = "\n";
+    std::string includes = UndefineMacros(PP);
+    auto hidden = builtins.HiddenNames();
+    for (auto name : hidden) {
+      includes +=
+          std::format("#define {0} __cpp2rust_hidden_{0}\n", name.str());
+    }
     for (const auto &header : builtins.NeededHeaders()) {
       includes += std::format("#include <{}>\n", header);
     }
+    for (auto name : hidden) {
+      includes += std::format("#undef {}\n", name.str());
+    }
     includes += std::format("#pragma {}\n", kPragmaName);
+    log() << "headers for builtins:\n" << includes;
     PP.EnterSourceFile(
         src_mgr.createFileID(llvm::MemoryBuffer::getMemBufferCopy(
                                  includes, "<cpp2rust-builtins>"),
@@ -2556,6 +2656,7 @@ void PragmaHandler::HandlePragma(clang::Preprocessor &PP,
   if (ctx.getLangOpts().CPlusPlus20) {
     ComparisonInstantiator(sema).Run();
   }
+  ResolveFunctionAliases(ctx);
 
   if (ctx.getLangOpts().CPlusPlus) {
     LibraryRedirector redirector(sema);
@@ -2568,6 +2669,7 @@ void PragmaHandler::HandlePragma(clang::Preprocessor &PP,
   std::unordered_set<std::string> keys;
   std::vector<RuleUse> uses;
   RuleUsageCollector collector(sema, keys, uses);
+  collector.AddBuiltinTypes();
   collector.TraverseDecl(ctx.getTranslationUnitDecl());
 
   bool is_cxx = ctx.getLangOpts().CPlusPlus;
@@ -2593,6 +2695,9 @@ void PragmaHandler::HandlePragma(clang::Preprocessor &PP,
   keys_.insert(keys.begin(), keys.end());
   auto text = BuildRulesEpilogue(keys_, ctx.getLangOpts(), model_,
                                  loaded_rules_, loaded_requirements_);
+  if (!text.empty()) {
+    text.insert(0, UndefineMacros(PP));
+  }
   if (text.empty() && instantiations_.size() == instantiated) {
     if (!is_cxx) {
       RuleRegistry::Load(sema, model_);

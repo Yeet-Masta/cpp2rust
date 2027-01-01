@@ -26,6 +26,9 @@ int __cpp2rust_decode(unsigned int bytes, int count);
 long __cpp2rust_encode(wchar_t c);
 int __cpp2rust_wcwidth(wchar_t c);
 wint_t towlower(wint_t c) __THROW;
+#ifdef __USE_GNU
+extern locale_t uselocale(locale_t) __THROW;
+#endif
 #ifdef __cplusplus
 }
 #endif
@@ -36,7 +39,7 @@ wint_t towlower(wint_t c) __THROW;
 #pragma GCC diagnostic ignored "-Wcast-qual"
 
 // Not a system header, even if one includes it.
-# 40 "wchar.h"
+# 43 "wchar.h"
 #ifdef __cplusplus
 extern "C" {
 #define __CPP2RUST_NOTHROW noexcept(true)
@@ -262,6 +265,49 @@ inline long double wcstold(const wchar_t *string,
   return wcstod(string, end);
 }
 
+#ifdef __USE_GNU
+inline wchar_t *wcschrnul(const wchar_t *string, wchar_t c) __CPP2RUST_NOTHROW {
+  while (*string != 0 && *string != c) {
+    ++string;
+  }
+  return (wchar_t *)string;
+}
+
+// These read a number with the locale.
+#define __CPP2RUST_WITH_LOCALE(type, name, params, call)                       \
+  inline type name params __CPP2RUST_NOTHROW {                                 \
+    locale_t old = uselocale(locale);                                          \
+    type result = call;                                                        \
+    uselocale(old);                                                            \
+    return result;                                                             \
+  }
+__CPP2RUST_WITH_LOCALE(long, wcstol_l,
+                       (const wchar_t *string, wchar_t **end, int base,
+                        locale_t locale),
+                       wcstol(string, end, base))
+__CPP2RUST_WITH_LOCALE(unsigned long, wcstoul_l,
+                       (const wchar_t *string, wchar_t **end, int base,
+                        locale_t locale),
+                       wcstoul(string, end, base))
+__CPP2RUST_WITH_LOCALE(long long, wcstoll_l,
+                       (const wchar_t *string, wchar_t **end, int base,
+                        locale_t locale),
+                       wcstoll(string, end, base))
+__CPP2RUST_WITH_LOCALE(unsigned long long, wcstoull_l,
+                       (const wchar_t *string, wchar_t **end, int base,
+                        locale_t locale),
+                       wcstoull(string, end, base))
+__CPP2RUST_WITH_LOCALE(double, wcstod_l,
+                       (const wchar_t *string, wchar_t **end, locale_t locale),
+                       wcstod(string, end))
+__CPP2RUST_WITH_LOCALE(float, wcstof_l,
+                       (const wchar_t *string, wchar_t **end, locale_t locale),
+                       wcstof(string, end))
+__CPP2RUST_WITH_LOCALE(long double, wcstold_l,
+                       (const wchar_t *string, wchar_t **end, locale_t locale),
+                       wcstold(string, end))
+#endif
+
 // The string as a multibyte one, to be freed.
 inline char *__cpp2rust_narrow(const wchar_t *from) __CPP2RUST_NOTHROW {
   const wchar_t *next = from;
@@ -296,6 +342,14 @@ inline size_t wcsftime(wchar_t *to, size_t size, const wchar_t *format,
   free(narrow);
   return length;
 }
+
+#ifdef __USE_GNU
+__CPP2RUST_WITH_LOCALE(size_t, wcsftime_l,
+                       (wchar_t * to, size_t size, const wchar_t *format,
+                        const struct tm *time, locale_t locale),
+                       wcsftime(to, size, format, time))
+#undef __CPP2RUST_WITH_LOCALE
+#endif
 
 inline int vfwprintf(FILE *file, const wchar_t *format, va_list args) {
   char *narrow = __cpp2rust_narrow(format);

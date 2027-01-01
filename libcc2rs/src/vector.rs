@@ -5,6 +5,7 @@
 // vector_size and ext_vector_type.
 
 use std::any::{Any, TypeId};
+use std::mem::{ManuallyDrop, MaybeUninit};
 use std::ops::{
     Add, AddAssign, BitAnd, BitAndAssign, BitOr, BitOrAssign, BitXor, BitXorAssign, Div, DivAssign,
     Index, IndexMut, Mul, MulAssign, Neg, Not, Rem, RemAssign, Shl, ShlAssign, Shr, ShrAssign, Sub,
@@ -27,8 +28,53 @@ macro_rules! alignments {
     )* };
 }
 alignments!(
-    Align1 1, Align2 2, Align4 4, Align8 8, Align16 16, Align32 32, Align64 64, Align128 128
+    Align1 1, Align2 2, Align4 4, Align8 8, Align16 16, Align32 32, Align64 64, Align128 128,
+    Align256 256, Align512 512, Align1024 1024, Align2048 2048, Align4096 4096
 );
+
+/// The storage of a variable whose initializer gives elements to the flexible
+/// array member of its type. `SIZE` is that of both.
+#[repr(C)]
+pub union WithFlexibleArray<T, const SIZE: usize> {
+    pub value: ManuallyDrop<T>,
+    bytes: [MaybeUninit<u8>; SIZE],
+}
+
+impl<T, const SIZE: usize> WithFlexibleArray<T, SIZE> {
+    pub fn new(value: T) -> Self {
+        let mut storage = Self {
+            bytes: [MaybeUninit::new(0); SIZE],
+        };
+        storage.value = ManuallyDrop::new(value);
+        storage
+    }
+
+    /// Writes the elements of the array, which is at `offset`.
+    ///
+    /// # Safety
+    /// Any bytes must be valid elements.
+    pub unsafe fn write<U>(&mut self, offset: usize, elements: U) {
+        assert!(offset + size_of::<U>() <= size_of::<Self>());
+        let bytes = (&raw mut *self).cast::<u8>();
+        // SAFETY: the elements are in the storage.
+        unsafe { bytes.add(offset).cast::<U>().write_unaligned(elements) };
+    }
+}
+
+/// The storage of a variable with an alignment of its own, as by `alignas`.
+#[repr(C)]
+pub struct Aligned<T, A: Alignment> {
+    alignment: [A; 0],
+    pub value: T,
+}
+
+impl<T, A: Alignment> Aligned<T, A> {
+    #[inline]
+    pub const fn new(value: T) -> Self {
+        let alignment = [];
+        Self { alignment, value }
+    }
+}
 
 /// The type of the elements of a vector.
 ///

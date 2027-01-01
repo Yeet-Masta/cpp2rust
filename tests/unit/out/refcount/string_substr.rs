@@ -111,7 +111,7 @@ fn main_0() -> i32 {
                     let mut __tmp_6 = {
                         ({
                             (*s.borrow_mut())[0_usize] = 'j' as i8;
-                            0
+                            0_i32
                         } as usize)
                     };
                     let mut __tmp1 = (*s.borrow())[(__tmp_6)
@@ -136,7 +136,7 @@ fn main_0() -> i32 {
                     let mut __tmp_8 = {
                         ({
                             (*s.borrow_mut())[1_usize] = 'a' as i8;
-                            2
+                            2_i32
                         } as usize)
                     };
                     let mut __tmp1 = (*s.borrow())[(0_usize)

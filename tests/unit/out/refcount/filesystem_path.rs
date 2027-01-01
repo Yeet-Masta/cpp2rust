@@ -4872,7 +4872,7 @@ std_filesystem_path::constructor_7(__tmp_102.as_pointer().decay().offset(2), Ptr
             let mut __bytes = (Ptr::<i8>::from_string_literal(b"ok")).to_c_u8_bytes();
             __bytes.push(b'\n');
             match libcc2rs::c_stdout().write_stream(&__bytes) == __bytes.len() {
-                true => 0,
+                true => __bytes.len() as i32,
                 false => -1,
             }
         };

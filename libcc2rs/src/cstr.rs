@@ -1,6 +1,7 @@
 // Copyright (c) 2022-present INESC-ID.
 // Distributed under the MIT license that can be found in the LICENSE file.
 
+use std::borrow::Cow;
 use std::cell::RefCell;
 use std::collections::HashMap;
 use std::rc::Rc;
@@ -162,8 +163,25 @@ impl Ptr<i8> {
 }
 
 impl<T: CChar> Ptr<T> {
-    #[allow(clippy::explicit_counter_loop)]
+    // A pointer to the same byte that can access `len` of them, also if they are
+    // in several rows of a matrix.
+    fn over_rows(&self, len: usize) -> Cow<'_, Self> {
+        match self.kind {
+            PtrKind::Nested(_) if self.offset.saturating_add(len) > self.len() => {
+                let (alloc, offset) = self.position();
+                let (alloc, offset) = alloc.in_value(offset);
+                Cow::Owned(Ptr::view(alloc, offset, 1, &[]))
+            }
+            _ => Cow::Borrowed(self),
+        }
+    }
+
     pub fn memcpy(&self, src: &Self, len: usize) {
+        self.over_rows(len).copy_bytes(&src.over_rows(len), len);
+    }
+
+    #[allow(clippy::explicit_counter_loop)]
+    fn copy_bytes(&self, src: &Self, len: usize) {
         if *self > *src {
             let mut dst = self.offset(len);
             let mut s = src.offset(len);
@@ -184,13 +202,13 @@ impl<T: CChar> Ptr<T> {
     }
 
     pub fn memset(&self, value: T, num: usize) {
-        self.with_slice_mut(num, |s| s.fill(value))
+        self.over_rows(num).with_slice_mut(num, |s| s.fill(value))
     }
 
     #[allow(clippy::explicit_counter_loop)]
     pub fn memcmp(&self, other: &Self, len: usize) -> i32 {
-        let mut a = self.clone();
-        let mut b = other.clone();
+        let mut a = self.over_rows(len).into_owned();
+        let mut b = other.over_rows(len).into_owned();
         for _ in 0..len {
             // Bytes compare as unsigned char.
             let va = a.read().to_byte();
@@ -211,12 +229,6 @@ impl<T: CChar> Ptr<T> {
     // Calls `f` with the bytes of the C string, excluding the terminating NUL.
     // The bytes are borrowed from the allocation, so `f` must not write to it.
     pub fn with_c_str<R>(&self, f: impl FnOnce(&[T]) -> R) -> R {
-        fn until_nul<T: CChar>(tail: &[T]) -> &[T] {
-            match tail.iter().position(|&b| b == T::default()) {
-                Some(len) => &tail[..len],
-                None => panic!("ub: unterminated string"),
-            }
-        }
         // Reinterpreted memory is read until the NUL, instead of until the end
         // of the allocation.
         if let PtrKind::Reinterpreted(_) = self.kind {
@@ -224,7 +236,20 @@ impl<T: CChar> Ptr<T> {
         }
         // The string is in the rest of the allocation.
         let len = self.len().saturating_sub(self.get_offset());
-        self.with_slice(len, |s| f(until_nul(s)))
+        let mut f = Some(f);
+        let result = self.with_slice(len, |tail| {
+            let end = tail.iter().position(|&b| b == T::default())?;
+            f.take().map(|f| f(&tail[..end]))
+        });
+        match (result, f) {
+            (Some(result), _) => result,
+            // It goes on in the next row of a matrix.
+            (None, Some(f)) if matches!(self.kind, PtrKind::Nested(_)) => {
+                let view = self.over_rows(usize::MAX);
+                f(&view.to_c_string_iterator().collect::<Vec<T>>())
+            }
+            _ => panic!("ub: unterminated string"),
+        }
     }
 
     // The length of the C string, like `strlen`.

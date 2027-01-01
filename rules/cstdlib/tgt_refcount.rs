@@ -225,3 +225,27 @@ fn f59(a0: Ptr<i8>, a1: Ptr<Ptr<i8>>, a2: i32) -> u64 {
 fn f60(a0: Ptr<u16>) -> Ptr<u16> {
     libcc2rs::c_seed48(a0)
 }
+
+#[cfg(target_os = "linux")]
+fn f61(a0: usize, a1: usize) -> AnyPtr {
+    libcc2rs::c_aligned_alloc(a0.next_power_of_two(), a1)
+}
+
+#[cfg(target_os = "linux")]
+fn f62(a0: usize) -> AnyPtr {
+    libcc2rs::c_aligned_alloc(4096, a0)
+}
+
+#[cfg(target_os = "linux")]
+fn f63(a0: usize) -> AnyPtr {
+    libcc2rs::c_aligned_alloc(4096, a0.next_multiple_of(4096))
+}
+
+#[cfg(target_os = "linux")]
+fn f64(a0: AnyPtr) -> usize {
+    if a0.is_null() {
+        0
+    } else {
+        a0.reinterpret_cast::<u8>().len()
+    }
+}

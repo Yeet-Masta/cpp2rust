@@ -52,3 +52,7 @@ ENTRY *f11(ENTRY a0, ACTION a1) { return hsearch(a0, a1); }
 void f12(void *a0, void *a1) { return insque(a0, a1); }
 
 void f13(void *a0) { return remque(a0); }
+
+void f14(const void *a0, void (*a1)(const void *, VISIT, void *), void *a2) {
+  return twalk_r(a0, a1, a2);
+}

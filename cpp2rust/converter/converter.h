@@ -280,6 +280,27 @@ public:
   void ConvertStaticValue(clang::VarDecl *decl);
   std::string GetStaticType(const clang::VarDecl *decl);
 
+  // Whether the initializer gives elements to a flexible array member, which
+  // isn't a part of the type.
+  bool HasFlexibleInit(const clang::VarDecl *decl) const;
+
+  // The type and value of the storage of such a variable.
+  std::string GetFlexibleStorage(std::string_view type,
+                                 const clang::VarDecl *decl);
+
+  // The elements that were left out of the value, and their offset.
+  struct FlexibleInit {
+    clang::Expr *elements;
+    uint64_t offset;
+  };
+  std::optional<FlexibleInit> flexible_init_;
+
+  // The alignment that the storage of the variable adds, if any.
+  std::optional<uint64_t> GetStorageAlignment(const clang::VarDecl *decl);
+
+  // The place that a local variable is at.
+  std::string GetVarPlace(const clang::VarDecl *decl);
+
   // The type that constructs a static object when it is used first. decl is
   // null for a temporary.
   static std::string_view GetLazyStaticType(const clang::VarDecl *decl);
@@ -296,8 +317,7 @@ public:
   virtual void ConstructStaticInPlace(clang::QualType type,
                                       const clang::Expr *placement);
 
-  static std::string GetLazyStatic(std::string_view name,
-                                   const clang::VarDecl *decl);
+  std::string GetLazyStatic(std::string_view name, const clang::VarDecl *decl);
 
   // Returns whether the declaration also destroys decl at the end of its scope.
   bool ConvertVarDecl(clang::VarDecl *decl);
@@ -944,8 +964,20 @@ public:
 
   bool IsArrayInitContext() const;
 
-  std::string GetEscapedStringLiteral(clang::Expr *expr,
-                                      uint64_t pad_nulls = 0) const;
+  // Rust doesn't accept an access through a null pointer that it sees.
+  void HideNullPointer(clang::Expr *pointer);
+
+  // The operand that Rust must not know the value of.
+  const clang::Expr *opaque_ = nullptr;
+
+  // Evaluates the sizes in the type of a parameter that have side effects.
+  void ConvertSizeEffects(clang::QualType type);
+
+  std::optional<std::string> GetNarrowedConstant(const clang::Expr *expr,
+                                                 clang::QualType to);
+
+  std::string GetEscapedStringLiteral(clang::Expr *expr, uint64_t pad_nulls = 0,
+                                      size_t max_size = SIZE_MAX) const;
   virtual bool VisitStringLiteral(clang::StringLiteral *expr);
 
   bool VisitSourceLocExpr(clang::SourceLocExpr *expr);
@@ -1870,6 +1902,8 @@ protected:
   // Whether the declaration of a variable is emitted before its place, where
   // the length of its array is not known.
   bool hoisting_ = false;
+  // The value of the statement expression that a goto block is in, if any.
+  const clang::Stmt *block_value_ = nullptr;
   // The variable whose initializer, which reads it, is being converted.
   const clang::VarDecl *self_reading_var_ = nullptr;
   // Whether a value gives back what it borrows before it is written.

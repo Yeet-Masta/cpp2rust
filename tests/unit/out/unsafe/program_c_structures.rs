@@ -371,7 +371,7 @@ unsafe fn main_0() -> i32 {
             return 0;
         }
     });
-    panic!("ub: non-void function does not return a value")
+    0_i32
 }
 static mut memo_18: std::cell::LazyCell<[i32; 20]> =
     std::cell::LazyCell::new(|| unsafe { [0_i32; 20] });

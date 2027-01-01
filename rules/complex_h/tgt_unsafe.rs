@@ -266,3 +266,18 @@ fn f65(a0: Complex<f32>, a1: Complex<f32>) -> Complex<f32> {
 fn f66(a0: Complex<f64>, a1: Complex<f64>) -> Complex<f64> {
     libcc2rs::c_cpow(a0, a1)
 }
+
+#[cfg(target_os = "linux")]
+fn f67(a0: Complex<f64>) -> Complex<f64> {
+    libcc2rs::c_clog10(a0)
+}
+
+#[cfg(target_os = "linux")]
+fn f68(a0: Complex<f32>) -> Complex<f32> {
+    libcc2rs::c_clog10f(a0)
+}
+
+#[cfg(target_os = "linux")]
+fn f69(a0: Complex<f64>) -> Complex<f64> {
+    libcc2rs::c_clog10(a0)
+}

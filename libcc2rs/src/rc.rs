@@ -896,6 +896,16 @@ impl<T> Ptr<T> {
         }
     }
 
+    /// Writes the elements of an array, the first of which is pointed to.
+    pub fn write_array(&self, values: impl IntoIterator<Item = T>)
+    where
+        T: ByteRepr,
+    {
+        for (i, value) in values.into_iter().enumerate() {
+            self.offset(i).write(value);
+        }
+    }
+
     #[inline]
     pub fn write(&self, value: T)
     where
@@ -914,7 +924,7 @@ impl<T> Ptr<T> {
         }
 
         if let PtrKind::Address(_) = self.kind {
-            return Ptr::at_address(self.offset);
+            return Ptr::at_address(self.offset, U::byte_size());
         }
         match self.original_alloc() {
             Some((alloc, byte_offset)) => Ptr::<U>::from_original_alloc(alloc, byte_offset),
@@ -1853,6 +1863,17 @@ pub trait AsPointer<T> {
 
 // A pointer to the elements of the container that self holds, which is what
 // the container decays to, e.g., `v.decay()` for `v.as_pointer().decay()`.
+impl<T: ByteRepr, const N: usize> Ptr<[T; N]>
+where
+    [T; N]: ByteRepr,
+{
+    /// The first element of a row of an array in a union.
+    #[inline]
+    pub fn decay(&self) -> Ptr<T> {
+        self.reinterpret_cast()
+    }
+}
+
 pub trait Decay<T> {
     fn decay(&self) -> Ptr<T>;
 }
@@ -1931,7 +1952,7 @@ impl<T: ByteRepr> Ptr<Vec<T>> {
                 offset: 0,
                 kind: PtrKind::Nested(Rc::new(self.clone())),
             },
-            PtrKind::Address(_) => Ptr::at_address(self.offset),
+            PtrKind::Address(_) => Ptr::at_address(self.offset, T::byte_size()),
             PtrKind::Reinterpreted(_) => match self.raw_object() {
                 Some(object) => object.decay(),
                 None => panic!("ub: invalid decay"),
@@ -2016,7 +2037,7 @@ impl<T: ByteRepr> Ptr<Box<[T]>> {
                 ),
                 _ => Ptr::from_original_alloc(data.alloc.clone(), self.offset),
             },
-            PtrKind::Address(_) => Ptr::at_address(self.offset),
+            PtrKind::Address(_) => Ptr::at_address(self.offset, T::byte_size()),
         }
     }
 
@@ -2341,7 +2362,7 @@ impl<T: ByteRepr> Ptr<T> {
             escape::Found::Live(alloc, offset, _) if !T::IS_OBJECT => {
                 Self::outside(alloc, offset.cast_signed())
             }
-            _ => Self::at_address(address),
+            _ => Self::at_address(address, T::byte_size()),
         }
     }
 
@@ -2352,8 +2373,8 @@ impl<T: ByteRepr> Ptr<T> {
         start.offset(offset.div_euclid(size))
     }
 
-    fn at_address(address: usize) -> Self {
-        let size = u32::try_from(T::byte_size()).expect("the pointee is too large");
+    pub(crate) fn at_address(address: usize, size: usize) -> Self {
+        let size = u32::try_from(size).expect("the pointee is too large");
         Self {
             offset: address,
             kind: PtrKind::Address(size),

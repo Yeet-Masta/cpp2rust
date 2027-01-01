@@ -35,5 +35,5 @@ unsafe fn f18(
     a3: *const libc::c_char,
     va: Box<[VaArg]>,
 ) -> isize {
-    libcc2rs::c_strfmon_unsafe(a0, a1, Some(a2), a3, &va)
+    libcc2rs::c_strfmon_unsafe(a0, a1, Some(a2.cast()), a3, &va)
 }

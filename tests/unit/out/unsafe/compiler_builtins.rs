@@ -16,7 +16,7 @@ pub unsafe fn f_0(mut x: i32) -> i32 {
             unreachable!();
         }
     });
-    panic!("ub: non-void function does not return a value")
+    0_i32
 }
 pub fn main() {
     unsafe {

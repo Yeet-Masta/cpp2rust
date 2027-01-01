@@ -75,7 +75,7 @@ pub unsafe fn classify_option_5(mut option: i32) -> i32 {
             }
         }
     };
-    panic!("ub: non-void function does not return a value")
+    0_i32
 }
 pub unsafe fn make_color_6(mut n: i32) -> Color {
     return (n) as Color;

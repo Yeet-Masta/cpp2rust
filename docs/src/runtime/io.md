@@ -11,8 +11,20 @@ flags that `feof` and `ferror` report long after the read that set them.
 as a `Ptr<CFile>`, a [libc shim](./libc-shims.md) that holds the file descriptor
 together with these two flags. The standard streams are static `CFile` values
 over descriptors 0, 1, and 2, returned by `c_stdin`, `c_stdout`, and `c_stderr`.
-`CFile` does no buffering at present: every read or write on it is a system call
-on the descriptor.
+
+The streams have the buffers of C: `stderr` has none, one to a terminal is
+written at the end of a line, and others when 4096 bytes are there, or as
+`setvbuf` says. What was read and not used is in `unread`, where `ungetc` puts
+characters too. The output is in `OUTPUTS`, by descriptor, instead of in the
+`CFile`, so that an exit handler can write it when the program ends, as C does
+with the streams that are still open. `_exit`, `abort` and a signal lose it, and
+a child process has a copy. A read, `fseek` and `fclose` write it first, and a
+write first moves the file back to where the program has read to.
+
+A stream without a descriptor of its own has a `Memory`: the buffer of
+`fmemopen`, the one that `open_memstream` allocates, or the functions of
+`fopencookie`. The program has to close or flush a stream of the last kind, as
+the functions aren't called when it ends.
 
 In the unsafe model streams stay raw: `c_stdin_unsafe`, `c_stdout_unsafe`, and
 `c_stderr_unsafe`, which `unsafe_model` exports as `c_stdin`, `c_stdout`, and

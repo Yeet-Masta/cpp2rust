@@ -60,7 +60,7 @@ fn main_0() -> i32 {
             1;
             2
         };
-        3
+        3_i32
     };
     assert!(z == 3);
     let counter: Value<i32> = Rc::new(RefCell::new(0));

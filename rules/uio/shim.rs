@@ -311,3 +311,33 @@ pub fn c_vmsplice(fd: i32, buffers: Ptr<Iovec>, count: usize, flags: u32) -> isi
         c_readv(fd, buffers, count as i32)
     }
 }
+
+// An offset of -1 is the one of the file.
+#[cfg(target_os = "linux")]
+pub fn c_preadv2(fd: i32, buffers: Ptr<Iovec>, count: i32, offset: i64, flags: i32) -> isize {
+    read_buffers(buffers, count, |bytes| {
+        crate::without_turn(|| {
+            let part = libc::iovec {
+                iov_base: bytes.as_mut_ptr().cast(),
+                iov_len: bytes.len(),
+            };
+            // SAFETY: the buffer has this size.
+            nix::errno::Errno::result(unsafe { libc::preadv2(fd, &part, 1, offset, flags) })
+                .map(|n| n as usize)
+        })
+    })
+}
+
+#[cfg(target_os = "linux")]
+pub fn c_pwritev2(fd: i32, buffers: Ptr<Iovec>, count: i32, offset: i64, flags: i32) -> isize {
+    let mut bytes = bytes_of_buffers(buffers, count);
+    status(crate::without_turn(|| {
+        let part = libc::iovec {
+            iov_base: bytes.as_mut_ptr().cast(),
+            iov_len: bytes.len(),
+        };
+        // SAFETY: the buffer has this size.
+        nix::errno::Errno::result(unsafe { libc::pwritev2(fd, &part, 1, offset, flags) })
+            .map(|n| n as usize)
+    }))
+}

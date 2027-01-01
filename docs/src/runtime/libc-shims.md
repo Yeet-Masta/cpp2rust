@@ -113,6 +113,29 @@ of the functions that the types don't tell apart.
 
 In the refcount model the other threads run during the call, as it may block.
 
+Before the rules are looked up, `ResolveFunctionAliases`, in
+`cpp2rust/converter/function_aliases.cpp`, replaces a function that only has
+another name by the one that it is: `fopen64` by `fopen`, `sinf64` by `sin`,
+`feof_unlocked` by `feof`. As a `long double` is an `f64`, the function for it
+that has no rule is the one for a `double`: `j0l` calls `j0`.
+
+The variables of the C library, like `timezone` and `in6addr_any`, have rules in
+`rules/variables`. `cpp2rust/compat/cpp2rust_variables.h` declares a function
+for each, that returns its address, and the program is translated as if it
+called that one.
+
+Some functions can't do in the refcount model what they do in C:
+
+- `syscall` only takes integers and buffers;
+- `dlopen` fails, with a message that `dlerror` returns, as the functions of a
+  library have the types of C;
+- `backtrace` finds no frames;
+- `getcontext` returns only once, unless `makecontext` made the context;
+- a handler doesn't run on the stack of `sigaltstack`.
+
+The functions that read or change the memory of a process, like `ptrace`,
+`process_vm_readv`, `shmat`, `sbrk` and `clone`, have no translation there.
+
 The structs with pointers in them, like `struct msghdr`, `struct sigevent`, and
 `struct aiocb`, are translated too, but no function of C can use them then. The
 headers in `cpp2rust/library` that replace `<sys/socket.h>`, `<aio.h>`,

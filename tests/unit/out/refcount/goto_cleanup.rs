@@ -24,7 +24,7 @@ pub fn early_0(mut n: i32) -> i32 {
                 - (*intentionally_const_var.borrow());
         }
     });
-    panic!("ub: non-void function does not return a value")
+    0_i32
 }
 pub fn from_loop_1(mut n: i32) -> i32 {
     let ret: Value<i32> = Rc::new(RefCell::new(0_i32));
@@ -50,7 +50,7 @@ pub fn from_loop_1(mut n: i32) -> i32 {
             return *ret.borrow();
         }
     });
-    panic!("ub: non-void function does not return a value")
+    0_i32
 }
 pub fn from_switch_2(mut n: i32) -> i32 {
     let ret: Value<i32> = Rc::new(RefCell::new(0_i32));
@@ -75,7 +75,7 @@ pub fn from_switch_2(mut n: i32) -> i32 {
             return *ret.borrow();
         }
     });
-    panic!("ub: non-void function does not return a value")
+    0_i32
 }
 #[derive(Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(8)]
@@ -101,7 +101,7 @@ pub fn via_pointer_3(mut w: Ptr<wrapper>, mut fail: i32) -> i32 {
             return *ret.borrow();
         }
     });
-    panic!("ub: non-void function does not return a value")
+    0_i32
 }
 pub fn via_arrays_4(mut fail: i32) -> i32 {
     let ret: Value<i32> = Rc::new(RefCell::new(0_i32));
@@ -127,7 +127,7 @@ pub fn via_arrays_4(mut fail: i32) -> i32 {
             return *ret.borrow();
         }
     });
-    panic!("ub: non-void function does not return a value")
+    0_i32
 }
 pub fn main() {
     __cpp2rust_init_globals();

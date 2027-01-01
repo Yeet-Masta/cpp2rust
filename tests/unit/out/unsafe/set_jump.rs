@@ -153,7 +153,7 @@ pub unsafe fn simple_10() -> i32 {
             _ => unreachable!(),
         }
     }
-    panic!("ub: non-void function does not return a value")
+    0_i32
 }
 pub unsafe fn counted_11() -> i32 {
     let mut count: i32 = 0_i32;
@@ -210,7 +210,7 @@ pub unsafe fn counted_11() -> i32 {
             _ => unreachable!(),
         }
     }
-    panic!("ub: non-void function does not return a value")
+    0_i32
 }
 pub unsafe fn in_loop_12() -> i32 {
     let mut total: i32 = 0_i32;
@@ -268,7 +268,7 @@ pub unsafe fn in_loop_12() -> i32 {
             _ => unreachable!(),
         }
     }
-    panic!("ub: non-void function does not return a value")
+    0_i32
 }
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
@@ -350,7 +350,7 @@ pub unsafe fn nested_15(mut s: *const libc::c_char) -> i32 {
             _ => unreachable!(),
         }
     }
-    panic!("ub: non-void function does not return a value")
+    0_i32
 }
 pub unsafe fn handler_16(mut s: i32) {
     siglongjmp_2((*libcc2rs::get_lazy(&raw mut senv_8)).as_mut_ptr(), s);
@@ -400,7 +400,7 @@ pub unsafe fn from_signal_17() -> i32 {
             _ => unreachable!(),
         }
     }
-    panic!("ub: non-void function does not return a value")
+    0_i32
 }
 pub unsafe fn loops_18() -> i32 {
     let __jumps = ::libcc2rs::JumpFrame::new();
@@ -439,7 +439,7 @@ pub unsafe fn loops_18() -> i32 {
             _ => unreachable!(),
         }
     }
-    panic!("ub: non-void function does not return a value")
+    0_i32
 }
 static mut n_19: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0_i32 });
 pub unsafe fn none_20() {

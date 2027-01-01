@@ -196,7 +196,7 @@ pub fn puts_pointer_6(mut arg0: Ptr<i8>) -> i32 {
         let mut __bytes = (arg0).to_c_u8_bytes();
         __bytes.push(b'\n');
         match libcc2rs::c_stdout().write_stream(&__bytes) == __bytes.len() {
-            true => 0,
+            true => __bytes.len() as i32,
             false => -1,
         }
     };

@@ -2538,7 +2538,7 @@ thread_local!(
 thread_local!(
     pub static seed_50: Value<i32> = Rc::new(RefCell::new({
         (  { std_map_int__int__std_less_int___std_allocator_std_pair_const_int__int___ :: operator_index_3 ( LvalueRef::bind(global_map_47.with(|v| v.as_pointer()) ) , LvalueRef ::bind ( global_key_48.with(|v| v.as_pointer()) ) , ) }   ).as_pointer() .write( 10 ) ;
-        0
+        0_i32
     }));
 );
 thread_local!(

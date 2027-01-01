@@ -230,6 +230,23 @@ pub fn va_object_get<T: crate::ByteRepr + Clone + 'static>(v: &VaArg) -> T {
 impl_va_arg_get!(int: i8, i16, i32, i64, u8, u16, u32, u64);
 impl_va_arg_get!(float: f32, f64);
 
+macro_rules! impl_va_arg_wide {
+    ($($ty:ident $other:ident),*) => {$(
+        impl From<$ty> for VaArg {
+            fn from(v: $ty) -> Self { va_record(v) }
+        }
+        impl VaArgGet for $ty {
+            fn get(v: &VaArg) -> Self {
+                match v {
+                    VaArg::Record(r) if r.is::<$other>() => va_record_get::<$other>(v) as $ty,
+                    _ => va_record_get(v),
+                }
+            }
+        }
+    )*};
+}
+impl_va_arg_wide!(i128 u128, u128 i128);
+
 impl<T> VaArgGet for *mut T {
     fn get(v: &VaArg) -> Self {
         match v {

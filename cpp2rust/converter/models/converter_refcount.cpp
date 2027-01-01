@@ -332,7 +332,7 @@ std::string ConverterRefCount::ConvertFunctionPointerType(
 }
 
 bool ConverterRefCount::VisitPointerType(clang::PointerType *type) {
-  if (auto proto = type->getPointeeType()->getAs<clang::FunctionProtoType>()) {
+  if (auto proto = GetPrototype(ctx_, type->getPointeeType())) {
     StrCat(std::format("FnPtr<{}>", ConvertFunctionPointerType(proto)));
     return false;
   }
@@ -546,8 +546,7 @@ std::string ConverterRefCount::ConvertPointeeCast(std::string str,
     MarkFresh();
     return std::format(
         "({}).cast::<{}>()", str,
-        ConvertFunctionPointerType(
-            to->getPointeeType()->getAs<clang::FunctionProtoType>()));
+        ConvertFunctionPointerType(GetPrototype(ctx_, to->getPointeeType())));
   }
   if (to->isReferenceType() && !isAddrOf()) {
     return str;
@@ -990,6 +989,14 @@ void ConverterRefCount::EmitRustUnion(clang::RecordDecl *decl) {
       }
       auto ty = ToString(type);
       auto field_name = GetNamedDeclAsString(field);
+      if (field->isBitField()) {
+        if (!field->isUnnamedBitField()) {
+          StrCat(std::format("pub fn {}(this: Ptr<Self>) -> BitsPtr<{}> {{ "
+                             "BitsPtr::new(this.reinterpret_cast(), {}) }}",
+                             field_name, ty, field->getBitWidthValue()));
+        }
+        continue;
+      }
       std::string ptr = "this.reinterpret_cast()";
       if (IsObjectInUnion(field)) {
         ptr = std::format("{}!(this, {})",
@@ -1088,7 +1095,8 @@ bool ConverterRefCount::VisitFieldDecl(clang::FieldDecl *decl) {
       !type->isSpecificBuiltinType(clang::BuiltinType::Double)) {
     StrCat(std::format("#[byte_size({})]", GetByteSize(ctx_, decl->getType())));
   }
-  if (auto lengths = GetArrayLengths(ctx_, decl->getType()); !lengths.empty()) {
+  if (auto lengths = GetArrayLengths(ctx_, decl->getType());
+      !lengths.empty() && !IsVaListType(decl->getType())) {
     std::string args;
     for (auto length : lengths) {
       args += std::format("{}{}", args.empty() ? "" : ", ", length);
@@ -1559,7 +1567,14 @@ void ConverterRefCount::ConvertDeclRefValue(clang::Expr *expr,
 
 void ConverterRefCount::ConvertVAArgCall(clang::CallExpr *expr) {
   if (IsBuiltinVaStart(expr)) {
-    StrCat(ToString(expr->getArg(0)->IgnoreImpCasts()), "= __args.decay()");
+    if (auto *list = expr->getArg(0)->IgnoreParenImpCasts();
+        !clang::isa<clang::DeclRefExpr>(list)) {
+      StrCat(
+          std::format("({}).write(__args.decay())", ConvertFreshPointer(list)));
+      return;
+    }
+    StrCat(ConvertLValue(expr->getArg(0)->IgnoreImpCasts()),
+           "= __args.decay()");
     return;
   }
   Converter::ConvertVAArgCall(expr);
@@ -1749,8 +1764,24 @@ bool ConverterRefCount::VisitImplicitCastExpr(clang::ImplicitCastExpr *expr) {
                expr->getType()->isPointerType()) {
       Convert(sub_expr);
       EmitFresh(ConvertReinterpretCast(expr->getType()));
+    } else if (expr->getType()->isVectorType()) {
+      break;
     } else if (IsPointerToArrayOf(sub_expr->getType(), expr->getType())) {
       ConvertArrayToElements(sub_expr);
+    } else if (!ctx_.getLangOpts().CPlusPlus &&
+               expr->getType()->isPointerType() &&
+               !ctx_.hasSameType(ctx_.getUnqualifiedArrayType(
+                                     expr->getType()->getPointeeType()),
+                                 ctx_.getUnqualifiedArrayType(
+                                     sub_expr->getType()->getPointeeType())) &&
+               GetUnboxedTypeAsString(expr->getType()) !=
+                   GetUnboxedTypeAsString(sub_expr->getType())) {
+      // C converts a pointer to another type with no more than a warning.
+      auto loc = expr->getExprLoc();
+      Convert(clang::CStyleCastExpr::Create(
+          ctx_, expr->getType(), clang::VK_PRValue, clang::CK_BitCast, sub_expr,
+          nullptr, clang::FPOptionsOverride(),
+          ctx_.getTrivialTypeSourceInfo(expr->getType(), loc), loc, loc));
     } else {
       Convert(sub_expr);
     }
@@ -1920,9 +1951,7 @@ bool ConverterRefCount::ConvertFunctionPointerCast(
     return false;
   }
   auto *target_proto =
-      to_fn
-          ? expr->getType()->getPointeeType()->getAs<clang::FunctionProtoType>()
-          : nullptr;
+      to_fn ? GetPrototype(ctx_, expr->getType()->getPointeeType()) : nullptr;
   if (from_fn && to_fn) {
     StrCat(std::format("{}.cast::<{}>()", ToString(expr->getSubExpr()),
                        ConvertFunctionPointerType(target_proto)));
@@ -2055,7 +2084,7 @@ std::string
 ConverterRefCount::ConvertReinterpretedPointer(clang::ExplicitCastExpr *expr) {
   auto *object = expr->getSubExpr();
   auto type = expr->getType();
-  if (auto *proto = type->getAs<clang::FunctionProtoType>()) {
+  if (auto *proto = GetPrototype(ctx_, type)) {
     return std::format("{}.cast::<{}>()", ConvertPointer(object),
                        ConvertFunctionPointerType(proto));
   }
@@ -2200,8 +2229,10 @@ void ConverterRefCount::ConvertUnionValue(clang::QualType qual_type,
   auto name = GetUnsafeTypeAsString(qual_type);
   StrCat(std::format("{{ let __u: Value<{}> = Rc::new(RefCell::new({}));", name,
                      GetZeroUnionAsString(qual_type)));
-  StrCat(std::format("{}::{}(__u.as_pointer()).write(", name,
-                     GetNamedDeclAsString(field)));
+  // The accessor of an array gives a pointer to its first element.
+  StrCat(std::format(
+      "{}::{}(__u.as_pointer()).{}(", name, GetNamedDeclAsString(field),
+      field->getType()->isArrayType() ? "write_array" : "write"));
   {
     PushConversionKind push(*this, ConversionKind::Unboxed);
     ConvertVarInit(field->getType(), init);
@@ -2958,8 +2989,7 @@ std::string ConverterRefCount::GetDefaultAsString(clang::QualType qual_type) {
   std::string ret;
   auto pointee_type = qual_type->getPointeeType();
   if (pointee_type->isFunctionType()) {
-    auto *proto = pointee_type->getAs<clang::FunctionProtoType>();
-    assert(proto && "Function pointer default without a prototype");
+    auto *proto = GetPrototype(ctx_, pointee_type);
     ret = std::format("FnPtr::<{}>::null()", ConvertFunctionPointerType(proto));
   } else {
     PushConversionKind push(*this, ConversionKind::Unboxed);
@@ -3463,7 +3493,7 @@ std::string ConverterRefCount::ConvertElemPlace(clang::Expr *container,
 
 void ConverterRefCount::ConvertFunctionParameters(clang::FunctionDecl *decl) {
   PushConversionKind push(*this, ConversionKind::Unboxed);
-  if (decl->isMain() && (decl->getNumParams() != 0U)) {
+  if (decl->isMain() && decl->getNumParams() > 1) {
     StrCat(std::format("{}: i32, {}: Ptr<Ptr<i8>>",
                        GetNamedDeclAsString(decl->getParamDecl(0)),
                        GetNamedDeclAsString(decl->getParamDecl(1))));
@@ -3523,6 +3553,73 @@ clang::DeclRefExpr *ConverterRefCount::GetGlobalArrayRValue(clang::Expr *base) {
   return ref;
 }
 
+// Whether the value of `expr` may be read from memory that it doesn't name.
+static bool MayAccessMemory(const clang::Stmt *expr) {
+  if (!expr) {
+    return false;
+  }
+  if (auto *value = clang::dyn_cast<clang::Expr>(expr)) {
+    value = value->IgnoreParenImpCasts();
+    auto *unary = clang::dyn_cast<clang::UnaryOperator>(value);
+    auto *member = clang::dyn_cast<clang::MemberExpr>(value);
+    auto *element = clang::dyn_cast<clang::ArraySubscriptExpr>(value);
+    if (clang::isa<clang::CallExpr>(value) ||
+        (unary && unary->getOpcode() == clang::UO_Deref) ||
+        (member && member->isArrow()) ||
+        (element && element->getBase()
+                        ->IgnoreParenImpCasts()
+                        ->getType()
+                        ->isPointerType())) {
+      return true;
+    }
+  }
+  return llvm::any_of(expr->children(), MayAccessMemory);
+}
+
+// Rust borrows a written array before it computes the index, which therefore is
+// computed beforehand if it may access the array.
+bool ConverterRefCount::ConvertIndexFirst(clang::Expr *base, clang::Expr *idx) {
+  if (!isLValue()) {
+    return false;
+  }
+  std::vector<clang::Expr *> idxs = {idx};
+  auto *array = base->IgnoreParenImpCasts();
+  while (auto *row = clang::dyn_cast<clang::ArraySubscriptExpr>(array)) {
+    if (!row->getBase()->IgnoreParenImpCasts()->getType()->isArrayType()) {
+      break;
+    }
+    idxs.push_back(row->getIdx());
+    array = row->getBase()->IgnoreParenImpCasts();
+  }
+  if (!array->getType()->isArrayType() || idxs.size() > 3 ||
+      llvm::none_of(idxs, [&](const clang::Expr *index) {
+        return MayAccessMemory(index) || ReferToCommonVar(index, array);
+      })) {
+    return false;
+  }
+  // The pointers to arrays and the variables that aren't shared need no borrow
+  // that lasts.
+  std::string place;
+  {
+    Buffer buf(*this);
+    Convert(array);
+    place = std::move(buf).str();
+  }
+  if (!pending_deref_.empty()) {
+    pending_deref_.take();
+    return false;
+  }
+  if (!place.contains("borrow_mut()")) {
+    return false;
+  }
+  std::string indices;
+  for (auto *index : llvm::reverse(idxs)) {
+    indices += std::format(", {}", ConvertRValue(index));
+  }
+  StrCat(std::format("index_first!({}{})", place, indices));
+  return true;
+}
+
 void ConverterRefCount::ConvertArraySubscript(clang::Expr *base,
                                               clang::Expr *idx,
                                               clang::QualType type) {
@@ -3557,6 +3654,8 @@ void ConverterRefCount::ConvertArraySubscript(clang::Expr *base,
     EmitFresh(std::format("({{ {}{}.with(|rc| rc.borrow(){}{}) }})", lets,
                           ConvertDeclRef(global, global->getDecl()), path,
                           TypeIsCopyable(type) ? "" : ".clone()"));
+  } else if (ConvertIndexFirst(base, idx)) {
+    SetValueFreshness(type);
   } else {
     Convert(base->IgnoreImpCasts());
     // An array reached through a pointer is indexed in place.
@@ -3654,7 +3753,10 @@ std::string ConverterRefCount::ForceGlobalInit(const clang::VarDecl *decl) {
 }
 
 void ConverterRefCount::ConvertFunctionMain(const clang::FunctionDecl *decl) {
-  if (decl->getNumParams() != 0U) {
+  if (decl->getNumParams() == 1) {
+    StrCat("pub fn main() { __cpp2rust_init_globals(); libcc2rs::cpp2rust_exit("
+           "main_0(::std::env::args().len() as i32)); }");
+  } else if (decl->getNumParams() != 0U) {
     StrCat(R"(
 pub fn main() {
     let size: usize = ::std::env::args().map(|arg| arg.len() + 1).sum();

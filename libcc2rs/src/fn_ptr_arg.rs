@@ -258,8 +258,9 @@ impl ArgList {
             .expect("ub: calling through incompatible fn pointer type")
     }
 
+    // A function of C ignores the arguments that it has no parameters for.
     fn expect_len(&self, n: usize) {
-        if self.len != n {
+        if self.len < n {
             panic!("ub: calling through incompatible fn pointer type");
         }
     }

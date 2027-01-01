@@ -23,3 +23,23 @@ unsafe fn f102(a0: *mut ::libc::pthread_attr_t, a1: i32, a2: *mut i32) -> i32 {
     *a2 = __param.sched_priority;
     __result
 }
+
+#[cfg(target_os = "linux")]
+unsafe fn f104(
+    a0: *mut ::libc::pthread_attr_t,
+    a1: i32,
+    a2: usize,
+    a3: *mut ::libc::c_void,
+) -> i32 {
+    libcc2rs::unsafe_attr::affinity(a0, a1 != 0, a2, a3)
+}
+
+#[cfg(target_os = "linux")]
+unsafe fn f105(a0: *mut ::libc::pthread_attr_t, a1: i32, a2: i32, a3: *mut u64) -> i32 {
+    libcc2rs::unsafe_attr::mask(a0, a1 != 0, a2 != 0, a3)
+}
+
+#[cfg(target_os = "linux")]
+fn f106(a0: u64, a1: i32, a2: u64) -> i32 {
+    libcc2rs::queue_thread_signal(a0, a1, a2)
+}

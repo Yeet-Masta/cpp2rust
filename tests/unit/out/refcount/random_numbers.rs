@@ -214,7 +214,10 @@ pub fn __random_up_to_8(
         let mut n: u64 = (generated).wrapping_add(1_u64);
         'loop_: while true {
             let mut high: u64 = (n).wrapping_mul({
-                __random_up_to_8(LvalueRef::bind((g).clone()), (range).wrapping_div(n))
+                __random_up_to_8(
+                    LvalueRef::bind((g).clone()),
+                    (range).wrapping_div(::std::hint::black_box(n)),
+                )
             });
             let mut result : u64 = ( high ) . wrapping_add (   (   ( { std_mersenne_twister_engine_unsigned_long__64__312__156__31__13043109905998158313__29__6148914691236517205__17__8202884508482404352__37__18444473444759240704__43__6364136223846793005_ :: operator_call ( LvalueRef::bind((g ).clone()) , ) } ) as u64   ) . wrapping_sub (   ( ( { std_mersenne_twister_engine_unsigned_long__64__312__156__31__13043109905998158313__29__6148914691236517205__17__8202884508482404352__37__18444473444759240704__43__6364136223846793005_::min ( ) } ) as u64 ) as u64   )   ) ;
             if (result <= range) && (result >= high) {
@@ -248,7 +251,10 @@ pub fn __random_up_to_9(
         let mut n: u64 = (generated).wrapping_add(1_u64);
         'loop_: while true {
             let mut high: u64 = (n).wrapping_mul({
-                __random_up_to_9(LvalueRef::bind((g).clone()), (range).wrapping_div(n))
+                __random_up_to_9(
+                    LvalueRef::bind((g).clone()),
+                    (range).wrapping_div(::std::hint::black_box(n)),
+                )
             });
             let mut result : u64 = ( high ) . wrapping_add (   (   { std_mersenne_twister_engine_unsigned_long__64__312__156__31__13043109905998158313__29__6148914691236517205__17__8202884508482404352__37__18444473444759240704__43__6364136223846793005_ :: operator_call ( LvalueRef::bind((g ).clone()) , ) }   ) . wrapping_sub (   ( { std_mersenne_twister_engine_unsigned_long__64__312__156__31__13043109905998158313__29__6148914691236517205__17__8202884508482404352__37__18444473444759240704__43__6364136223846793005_::min ( ) } ) as u64   )   ) ;
             if (result <= range) && (result >= high) {

@@ -279,3 +279,55 @@ unsafe extern "C" {
     fn f64(a0: *mut ::libc::c_void, a1: usize, a2: *const libc::c_char) -> *mut ::libc::FILE;
     fn f65(a0: *mut *mut libc::c_char, a1: *mut usize) -> *mut ::libc::FILE;
 }
+
+#[cfg(target_os = "linux")]
+unsafe fn t5() -> ::libc::fpos64_t {
+    std::mem::zeroed()
+}
+
+#[cfg(target_os = "linux")]
+unsafe fn f81(a0: *mut ::libc::FILE, a1: *mut ::libc::fpos64_t) -> i32 {
+    libc::fgetpos64(a0, a1)
+}
+
+#[cfg(target_os = "linux")]
+unsafe fn f82(a0: *mut ::libc::FILE, a1: *const ::libc::fpos64_t) -> i32 {
+    libc::fsetpos64(a0, a1)
+}
+
+#[cfg(target_os = "linux")]
+unsafe fn f83(
+    a0: *mut ::libc::c_void,
+    a1: *const libc::c_char,
+    a2: Option<unsafe fn(*mut ::libc::c_void, *mut libc::c_char, usize) -> isize>,
+    a3: Option<unsafe fn(*mut ::libc::c_void, *const libc::c_char, usize) -> isize>,
+    a4: Option<unsafe fn(*mut ::libc::c_void, *mut i64, i32) -> i32>,
+    a5: Option<unsafe fn(*mut ::libc::c_void) -> i32>,
+) -> *mut ::libc::FILE {
+    libcc2rs::fopencookie(
+        a0,
+        a1,
+        libcc2rs::CookieFunctions {
+            read: std::mem::transmute::<
+                Option<unsafe fn(*mut ::libc::c_void, *mut libc::c_char, usize) -> isize>,
+                Option<
+                    unsafe extern "C" fn(*mut ::libc::c_void, *mut libc::c_char, usize) -> isize,
+                >,
+            >(a2),
+            write: std::mem::transmute::<
+                Option<unsafe fn(*mut ::libc::c_void, *const libc::c_char, usize) -> isize>,
+                Option<
+                    unsafe extern "C" fn(*mut ::libc::c_void, *const libc::c_char, usize) -> isize,
+                >,
+            >(a3),
+            seek: std::mem::transmute::<
+                Option<unsafe fn(*mut ::libc::c_void, *mut i64, i32) -> i32>,
+                Option<unsafe extern "C" fn(*mut ::libc::c_void, *mut i64, i32) -> i32>,
+            >(a4),
+            close: std::mem::transmute::<
+                Option<unsafe fn(*mut ::libc::c_void) -> i32>,
+                Option<unsafe extern "C" fn(*mut ::libc::c_void) -> i32>,
+            >(a5),
+        },
+    )
+}

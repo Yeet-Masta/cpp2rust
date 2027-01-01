@@ -971,6 +971,14 @@ void Converter::ConvertAssembly(clang::GCCAsmStmt *stmt) {
       ReportUnsupported("inline assembly that may access any memory");
     }
   }
+  // asm! needs a use of each operand.
+  for (const auto &operand : operands) {
+    if (operand.kind != AsmOperand::kImmediate && operand.holder.empty() &&
+        !operand.tied && !text.contains("{" + operand.name + ":") &&
+        !text.contains("{" + operand.name + "}")) {
+      text += std::format(" /* {{{}}} */", operand.name);
+    }
+  }
   StrCat(std::format("{}!({}{}{}, options(att_syntax));",
                      allows_any ? "::core::arch::asm" : "::libcc2rs::safe_asm",
                      QuoteAsm(prologue + text + flags + epilogue), named,

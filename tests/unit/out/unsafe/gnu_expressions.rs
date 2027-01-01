@@ -46,7 +46,7 @@ pub unsafe fn classify_2(mut c: i32) -> i32 {
             }
         }
     };
-    panic!("ub: non-void function does not return a value")
+    0_i32
 }
 pub unsafe fn kr_3(mut a: i32, mut b: libc::c_char) -> i32 {
     return (a) + (b as i32);

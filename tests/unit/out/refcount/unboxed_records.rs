@@ -22,7 +22,7 @@ pub struct Inner {
 #[is_copy_constructible]
 #[derive(Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(48)]
-pub struct Cookie {
+pub struct Cookie_ {
     #[offset(0)]
     pub x: i32,
     #[offset(8)]
@@ -67,16 +67,16 @@ impl Default for Counter {
 pub fn set_0(mut p: Ptr<i32>, mut v: i32) {
     p.write(v);
 }
-pub fn get_1(c: LvalueRef<Const<Cookie>>) -> i32 {
+pub fn get_1(c: LvalueRef<Const<Cookie_>>) -> i32 {
     let c = c.const_cast();
     return field!(c, x).read();
 }
 pub fn first_2(mut p: Ptr<i32>) -> i32 {
     return elem!(p, 0).read();
 }
-pub fn consume_3(cookie: LvalueRef<Const<Cookie>>) -> i32 {
+pub fn consume_3(cookie: LvalueRef<Const<Cookie_>>) -> i32 {
     let cookie = cookie.const_cast();
-    let mut c: Cookie = cookie.read();
+    let mut c: Cookie_ = cookie.read();
     let mut sum: i32 = 0;
     {
         let mut i: i32 = 0;
@@ -105,7 +105,7 @@ pub fn main() {
 fn main_0() -> i32 {
     let data: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::<[_]>::from([0, 0, 0, 0])));
     let in_: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 3, 4])));
-    let cookie: Value<Cookie> = Rc::new(RefCell::new(<Cookie>::default()));
+    let cookie: Value<Cookie_> = Rc::new(RefCell::new(<Cookie_>::default()));
     (*cookie.borrow_mut()).x = 2;
     (*cookie.borrow_mut()).data = data.decay();
     (*cookie.borrow_mut()).in_ = in_.decay();

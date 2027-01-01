@@ -358,3 +358,35 @@ fn f90() -> f32 {
 fn f91() -> f64 {
     f64::INFINITY
 }
+
+fn f92() -> f64 {
+    f64::INFINITY
+}
+
+fn f93() -> f64 {
+    f64::INFINITY
+}
+
+fn f94(a0: *const libc::c_char) -> f64 {
+    f64::from_bits(0x7ff4_0000_0000_0000)
+}
+
+fn f95(a0: *const libc::c_char) -> f32 {
+    f32::from_bits(0x7fa0_0000)
+}
+
+fn f96(a0: *const libc::c_char) -> f64 {
+    f64::from_bits(0x7ff4_0000_0000_0000)
+}
+
+fn f97(a0: f32) -> i32 {
+    (a0.is_nan() && a0.to_bits() & 0x40_0000 == 0) as i32
+}
+
+fn f98(a0: f64) -> i32 {
+    (a0.is_nan() && a0.to_bits() & 0x8_0000_0000_0000 == 0) as i32
+}
+
+fn f99(a0: f64) -> i32 {
+    (a0.is_nan() && a0.to_bits() & 0x8_0000_0000_0000 == 0) as i32
+}

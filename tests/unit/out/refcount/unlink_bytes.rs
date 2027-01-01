@@ -24,7 +24,7 @@ fn main_0() -> i32 {
         match (Ptr::<i8>::from_string_literal(b"sentinel"))
             .with_c_bytes(|__bytes| (fp).write_stream(__bytes) == __bytes.len())
         {
-            true => 0,
+            true => 1,
             false => -1,
         } >= 0
     );

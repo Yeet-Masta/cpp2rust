@@ -246,7 +246,11 @@ pub struct Line {
 Rust has no references to the fields of a packed struct, so these are updated
 through raw pointers, with `read_unaligned` and `write_unaligned`. A field with
 an alignment of its own gets explicit padding before it, as Rust aligns types,
-not fields. A class whose pointer to a virtual table is omitted, as no call
+not fields. A variable with an alignment of its own is stored as an
+`Aligned<T, AlignN>` of the runtime, and a static whose initialiser has elements
+of its flexible array member as a `WithFlexibleArray<T, SIZE>`, which has room
+for them. The refcount model aligns the addresses of variables as `malloc` does,
+to 16 bytes. A class whose pointer to a virtual table is omitted, as no call
 needs it, gets neither, since its layout already differs from that in C++.
 
 Rust doesn't accept a struct that is both packed and aligned. The translation of

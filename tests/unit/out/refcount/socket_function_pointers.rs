@@ -8,23 +8,28 @@ use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 thread_local!(
     pub static do_bind_0: Value<FnPtr<fn(i32, Ptr<libcc2rs::Sockaddr>, libc::socklen_t) -> i32>> =
-        Rc::new(RefCell::new(FnPtr::<
-            fn(i32, Ptr<libcc2rs::Sockaddr>, libc::socklen_t) -> i32,
-        >::new(bind_pointer_1)));
+        Rc::new(RefCell::new(
+            FnPtr::<fn(i32, Ptr<libcc2rs::Sockaddr>, libc::socklen_t) -> i32>::new(bind_pointer_1)
+                .cast::<fn(i32, Ptr<libcc2rs::Sockaddr>, libc::socklen_t) -> i32>(),
+        ));
 );
 thread_local!(
     pub static do_connect_2: Value<
         FnPtr<fn(i32, Ptr<libcc2rs::Sockaddr>, libc::socklen_t) -> i32>,
-    > = Rc::new(RefCell::new(FnPtr::<
-        fn(i32, Ptr<libcc2rs::Sockaddr>, libc::socklen_t) -> i32,
-    >::new(connect_pointer_3)));
+    > = Rc::new(RefCell::new(
+        FnPtr::<fn(i32, Ptr<libcc2rs::Sockaddr>, libc::socklen_t) -> i32>::new(connect_pointer_3)
+            .cast::<fn(i32, Ptr<libcc2rs::Sockaddr>, libc::socklen_t) -> i32>(),
+    ));
 );
 thread_local!(
     pub static do_name_4: Value<
         FnPtr<fn(i32, Ptr<libcc2rs::Sockaddr>, Ptr<libc::socklen_t>) -> i32>,
-    > = Rc::new(RefCell::new(FnPtr::<
-        fn(i32, Ptr<libcc2rs::Sockaddr>, Ptr<libc::socklen_t>) -> i32,
-    >::new(getsockname_pointer_5)));
+    > = Rc::new(RefCell::new(
+        FnPtr::<fn(i32, Ptr<libcc2rs::Sockaddr>, Ptr<libc::socklen_t>) -> i32>::new(
+            getsockname_pointer_5,
+        )
+        .cast::<fn(i32, Ptr<libcc2rs::Sockaddr>, Ptr<libc::socklen_t>) -> i32>(),
+    ));
 );
 pub fn main() {
     __cpp2rust_init_globals();

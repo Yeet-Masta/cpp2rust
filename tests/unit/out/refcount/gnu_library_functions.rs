@@ -555,15 +555,15 @@ pub fn srandom_r_17(mut seed: u32, mut data: Ptr<random_data>) -> i32 {
     field!(data, fptr).write(state.offset((field!(data, rand_sep).read()) as isize));
     field!(data, rptr).write(state.offset((0) as isize));
     {
-        let mut i: i32 = 0;
-        'loop_: while i < (degree * 10) {
+        let mut skipped: i32 = 0;
+        'loop_: while skipped < (degree * 10) {
             'for_body: {
                 let ignored: Value<i32> = Rc::new(RefCell::new(0_i32));
                 {
                     random_r_16((data).clone(), ignored.as_pointer())
                 };
             }
-            i.prefix_inc();
+            skipped.prefix_inc();
         }
     }
     return 0;
@@ -805,7 +805,7 @@ pub fn towctrans_36(mut c: u32, mut mapping: Ptr<i32>) -> u32 {
             }
         }
     };
-    panic!("ub: non-void function does not return a value")
+    0_u32
 }
 pub fn numbers_37() {
     {
@@ -975,7 +975,7 @@ pub fn signals_40() {
         let mut __bytes = (Ptr::<i8>::from_string_literal(b"held")).to_c_u8_bytes();
         __bytes.push(b'\n');
         match libcc2rs::c_stdout().write_stream(&__bytes) == __bytes.len() {
-            true => 0,
+            true => __bytes.len() as i32,
             false => -1,
         }
     };
@@ -1267,7 +1267,7 @@ pub fn files_43() {
         let mut __bytes = (Ptr::<i8>::from_string_literal(b"")).to_c_u8_bytes();
         __bytes.push(b'\n');
         match libcc2rs::c_stdout().write_stream(&__bytes) == __bytes.len() {
-            true => 0,
+            true => __bytes.len() as i32,
             false => -1,
         }
     };

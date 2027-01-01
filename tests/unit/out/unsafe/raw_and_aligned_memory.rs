@@ -374,9 +374,10 @@ unsafe fn main_0() -> i32 {
         *((*m.offset((1) as isize)).as_mut_ptr().offset((2) as isize)),
     );
     c_free(raw_);
-    let mut buf: [libc::c_char; 64] = [0 as libc::c_char; 64];
+    let mut buf: libcc2rs::Aligned<[libc::c_char; 64], libcc2rs::Align16> =
+        libcc2rs::Aligned::new([0 as libc::c_char; 64]);
     let mut sp: *mut Vec<libc::c_char> = {
-        let __p: *mut Vec<libc::c_char> = (buf.as_mut_ptr() as *mut ::libc::c_void).cast();
+        let __p: *mut Vec<libc::c_char> = (buf.value.as_mut_ptr() as *mut ::libc::c_void).cast();
         (__p).write(
             std::slice::from_raw_parts(
                 c"place".as_ptr(),

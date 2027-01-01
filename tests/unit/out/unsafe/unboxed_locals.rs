@@ -145,7 +145,7 @@ pub unsafe fn local_vectors_6(mut first: bool) {
         (*match ({
             ({
                 CxxVector::push_back((&mut v).bind_lvalue(), 5);
-                4
+                4_i32
             } as usize)
         },)
         {
@@ -158,7 +158,7 @@ pub unsafe fn local_vectors_6(mut first: bool) {
         ((*match ({
             ({
                 CxxVector::pop_back((&mut v).bind_lvalue());
-                1
+                1_i32
             } as usize)
         },)
         {

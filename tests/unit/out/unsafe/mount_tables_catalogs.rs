@@ -144,7 +144,7 @@ pub unsafe fn getmntent_r_4(
         (*result).mnt_passno = libc::atoi((line).cast_const());
         return result;
     }
-    panic!("ub: non-void function does not return a value")
+    std::ptr::null_mut()
 }
 pub unsafe fn getmntent_5(mut stream: *mut ::libc::FILE) -> *mut mntent {
     return {

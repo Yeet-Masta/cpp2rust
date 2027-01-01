@@ -27,9 +27,9 @@ pub struct Alloc_int__std_integral_constant_bool__false___std_integral_constant_
     #[offset(0)]
     pub id: i32,
 }
-impl Alloc_int__std_integral_constant_bool__false___std_integral_constant_bool__false___std_integral_constant_bool__false__ { pub  fn constructor_1(this: Ptr<Self>, ) { this.write(<Self as Default>::default()); } pub fn allocate ( this: LvalueRef<Self> , mut n : usize , ) -> Ptr< i32 > { let this = this.as_pointer(); (*allocations_0.with(Value::clone).borrow_mut()) [(field!(this , id).read() ) as usize] . prefix_inc () ;
+impl Alloc_int__std_integral_constant_bool__false___std_integral_constant_bool__false___std_integral_constant_bool__false__ { pub  fn constructor_1(this: Ptr<Self>, ) { this.write(<Self as Default>::default()); } pub fn allocate ( this: LvalueRef<Self> , mut n : usize , ) -> Ptr< i32 > { let this = this.as_pointer(); index_first!( *allocations_0.with(Value::clone).borrow_mut()  , field!(this , id).read() ) . prefix_inc () ;
 return Ptr::alloc_array((0..n ).map(|_| 0_i32).collect::<Box<[i32 ]>>()) ;
-} pub fn deallocate ( this: LvalueRef<Self> , mut p : Ptr< i32 > , mut n : usize , ) { let this = this.as_pointer(); (*deallocations_1.with(Value::clone).borrow_mut()) [(field!(this , id).read() ) as usize] . prefix_inc () ;
+} pub fn deallocate ( this: LvalueRef<Self> , mut p : Ptr< i32 > , mut n : usize , ) { let this = this.as_pointer(); index_first!( *deallocations_1.with(Value::clone).borrow_mut()  , field!(this , id).read() ) . prefix_inc () ;
 p .delete() ;
 } }
 impl Default for Alloc_int__std_integral_constant_bool__false___std_integral_constant_bool__false___std_integral_constant_bool__false__ { fn default() -> Self { { Alloc_int__std_integral_constant_bool__false___std_integral_constant_bool__false___std_integral_constant_bool__false__ { id : next_id_2 .with(|rc| *rc.borrow()) , } } } }
@@ -43,9 +43,9 @@ pub struct Alloc_int__std_integral_constant_bool__true___std_integral_constant_b
     #[offset(0)]
     pub id: i32,
 }
-impl Alloc_int__std_integral_constant_bool__true___std_integral_constant_bool__false___std_integral_constant_bool__false__ { pub  fn constructor_1(this: Ptr<Self>, ) { this.write(<Self as Default>::default()); } pub fn allocate ( this: LvalueRef<Self> , mut n : usize , ) -> Ptr< i32 > { let this = this.as_pointer(); (*allocations_0.with(Value::clone).borrow_mut()) [(field!(this , id).read() ) as usize] . prefix_inc () ;
+impl Alloc_int__std_integral_constant_bool__true___std_integral_constant_bool__false___std_integral_constant_bool__false__ { pub  fn constructor_1(this: Ptr<Self>, ) { this.write(<Self as Default>::default()); } pub fn allocate ( this: LvalueRef<Self> , mut n : usize , ) -> Ptr< i32 > { let this = this.as_pointer(); index_first!( *allocations_0.with(Value::clone).borrow_mut()  , field!(this , id).read() ) . prefix_inc () ;
 return Ptr::alloc_array((0..n ).map(|_| 0_i32).collect::<Box<[i32 ]>>()) ;
-} pub fn deallocate ( this: LvalueRef<Self> , mut p : Ptr< i32 > , mut n : usize , ) { let this = this.as_pointer(); (*deallocations_1.with(Value::clone).borrow_mut()) [(field!(this , id).read() ) as usize] . prefix_inc () ;
+} pub fn deallocate ( this: LvalueRef<Self> , mut p : Ptr< i32 > , mut n : usize , ) { let this = this.as_pointer(); index_first!( *deallocations_1.with(Value::clone).borrow_mut()  , field!(this , id).read() ) . prefix_inc () ;
 p .delete() ;
 } }
 impl Default for Alloc_int__std_integral_constant_bool__true___std_integral_constant_bool__false___std_integral_constant_bool__false__ { fn default() -> Self { { Alloc_int__std_integral_constant_bool__true___std_integral_constant_bool__false___std_integral_constant_bool__false__ { id : next_id_2 .with(|rc| *rc.borrow()) , } } } }
@@ -59,9 +59,9 @@ pub struct Alloc_int__std_integral_constant_bool__false___std_integral_constant_
     #[offset(0)]
     pub id: i32,
 }
-impl Alloc_int__std_integral_constant_bool__false___std_integral_constant_bool__true___std_integral_constant_bool__false__ { pub  fn constructor_1(this: Ptr<Self>, ) { this.write(<Self as Default>::default()); } pub fn allocate ( this: LvalueRef<Self> , mut n : usize , ) -> Ptr< i32 > { let this = this.as_pointer(); (*allocations_0.with(Value::clone).borrow_mut()) [(field!(this , id).read() ) as usize] . prefix_inc () ;
+impl Alloc_int__std_integral_constant_bool__false___std_integral_constant_bool__true___std_integral_constant_bool__false__ { pub  fn constructor_1(this: Ptr<Self>, ) { this.write(<Self as Default>::default()); } pub fn allocate ( this: LvalueRef<Self> , mut n : usize , ) -> Ptr< i32 > { let this = this.as_pointer(); index_first!( *allocations_0.with(Value::clone).borrow_mut()  , field!(this , id).read() ) . prefix_inc () ;
 return Ptr::alloc_array((0..n ).map(|_| 0_i32).collect::<Box<[i32 ]>>()) ;
-} pub fn deallocate ( this: LvalueRef<Self> , mut p : Ptr< i32 > , mut n : usize , ) { let this = this.as_pointer(); (*deallocations_1.with(Value::clone).borrow_mut()) [(field!(this , id).read() ) as usize] . prefix_inc () ;
+} pub fn deallocate ( this: LvalueRef<Self> , mut p : Ptr< i32 > , mut n : usize , ) { let this = this.as_pointer(); index_first!( *deallocations_1.with(Value::clone).borrow_mut()  , field!(this , id).read() ) . prefix_inc () ;
 p .delete() ;
 } }
 impl Default for Alloc_int__std_integral_constant_bool__false___std_integral_constant_bool__true___std_integral_constant_bool__false__ { fn default() -> Self { { Alloc_int__std_integral_constant_bool__false___std_integral_constant_bool__true___std_integral_constant_bool__false__ { id : next_id_2 .with(|rc| *rc.borrow()) , } } } }

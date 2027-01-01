@@ -483,13 +483,13 @@ pub unsafe fn srandom_r_17(mut seed: u32, mut data: *mut random_data) -> i32 {
     (*data).fptr = &mut (*state.offset(((*data).rand_sep) as isize)) as *mut i32;
     (*data).rptr = &mut (*state.offset((0) as isize)) as *mut i32;
     {
-        let mut i: i32 = 0;
-        'loop_: while (i) < ((degree) * (10)) {
+        let mut skipped: i32 = 0;
+        'loop_: while (skipped) < ((degree) * (10)) {
             'for_body: {
                 let mut ignored: i32 = 0_i32;
                 random_r_16(data, &mut ignored as *mut i32);
             }
-            i.prefix_inc();
+            skipped.prefix_inc();
         }
     }
     return 0;
@@ -691,7 +691,7 @@ pub unsafe fn towctrans_36(mut c: u32, mut mapping: *const i32) -> u32 {
             }
         }
     };
-    panic!("ub: non-void function does not return a value")
+    0_u32
 }
 pub unsafe fn numbers_37() {
     {
@@ -707,8 +707,10 @@ pub unsafe fn numbers_37() {
                     rand_sep: 0_i32,
                     end_ptr: std::ptr::null_mut(),
                 };
-                let mut state: [libc::c_char; 256] = [0 as libc::c_char; 256];
-                let mut other: [libc::c_char; 64] = [0 as libc::c_char; 64];
+                let mut state: libcc2rs::Aligned<[libc::c_char; 256], libcc2rs::Align8> =
+                    libcc2rs::Aligned::new([0 as libc::c_char; 256]);
+                let mut other: libcc2rs::Aligned<[libc::c_char; 64], libcc2rs::Align8> =
+                    libcc2rs::Aligned::new([0 as libc::c_char; 64]);
                 let mut n: i32 = 0_i32;
                 libc::printf(
                     (c"%d:".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
@@ -719,7 +721,7 @@ pub unsafe fn numbers_37() {
                                 [(i) as usize];
                         initstate_r_18(
                             _seed,
-                            state.as_mut_ptr(),
+                            state.value.as_mut_ptr(),
                             _size,
                             &mut data as *mut random_data,
                         )
@@ -739,7 +741,7 @@ pub unsafe fn numbers_37() {
                     n,
                 );
                 {
-                    let _memory: *mut libc::c_char = other.as_mut_ptr();
+                    let _memory: *mut libc::c_char = other.value.as_mut_ptr();
                     let _size: usize = ::std::mem::size_of::<[libc::c_char; 64]>();
                     initstate_r_18(7_u32, _memory, _size, &mut data as *mut random_data)
                 };
@@ -748,7 +750,7 @@ pub unsafe fn numbers_37() {
                     (c" %d".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
                     n,
                 );
-                setstate_r_21(state.as_mut_ptr(), &mut data as *mut random_data);
+                setstate_r_21(state.value.as_mut_ptr(), &mut data as *mut random_data);
                 random_r_16(&mut data as *mut random_data, &mut n as *mut i32);
                 libc::printf(
                     (c" %d".as_ptr().cast_mut()).cast_const() as *const libc::c_char,

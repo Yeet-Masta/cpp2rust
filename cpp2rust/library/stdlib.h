@@ -65,7 +65,7 @@ inline int srandom_r(unsigned seed,
   }
   data->fptr = &state[data->rand_sep];
   data->rptr = &state[0];
-  for (int i = 0; i < degree * 10; ++i) {
+  for (int skipped = 0; skipped < degree * 10; ++skipped) {
     int32_t ignored;
     random_r(data, &ignored);
   }

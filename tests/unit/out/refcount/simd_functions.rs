@@ -289,7 +289,7 @@ pub fn length_15(mut s: Ptr<i8>) -> usize {
         }
         n = { (n).wrapping_add(16_usize) };
     }
-    panic!("ub: non-void function does not return a value")
+    0_usize
 }
 pub fn main() {
     __cpp2rust_init_globals();
@@ -438,7 +438,7 @@ fn main_0() -> i32 {
         let mut __bytes = (Ptr::<i8>::from_string_literal(b"")).to_c_u8_bytes();
         __bytes.push(b'\n');
         match libcc2rs::c_stdout().write_stream(&__bytes) == __bytes.len() {
-            true => 0,
+            true => __bytes.len() as i32,
             false => -1,
         }
     };

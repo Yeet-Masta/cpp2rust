@@ -50,3 +50,13 @@ ssize_t f9(int a0, const struct iovec *a1, size_t a2, unsigned a3) {
   return vmsplice(a0, a1, a2, a3);
 }
 #endif
+
+#ifdef __linux__
+ssize_t f10(int a0, const struct iovec *a1, int a2, off_t a3, int a4) {
+  return preadv2(a0, a1, a2, a3, a4);
+}
+
+ssize_t f11(int a0, const struct iovec *a1, int a2, off_t a3, int a4) {
+  return pwritev2(a0, a1, a2, a3, a4);
+}
+#endif

@@ -1159,10 +1159,11 @@ unsafe fn main_0() -> i32 {
             Wide::operator_delete(__p as *mut ::libc::c_void, 64_usize);
         }
     };
-    let mut buf: [libc::c_char; 256] = [0 as libc::c_char; 256];
+    let mut buf: libcc2rs::Aligned<[libc::c_char; 256], libcc2rs::Align8> =
+        libcc2rs::Aligned::new([0 as libc::c_char; 256]);
     let mut q: *mut P = {
         let __n = (4_usize) as usize;
-        let __m = buf.as_mut_ptr() as *mut ::libc::c_void;
+        let __m = buf.value.as_mut_ptr() as *mut ::libc::c_void;
         let __first = __m as *mut P;
         {
             let __p = __first.clone().offset(0 as isize);
@@ -1186,7 +1187,7 @@ unsafe fn main_0() -> i32 {
     );
     let mut z: *mut i32 = {
         let __n = (5_usize) as usize;
-        let __m = buf.as_mut_ptr() as *mut ::libc::c_void;
+        let __m = buf.value.as_mut_ptr() as *mut ::libc::c_void;
         let __first = __m as *mut i32;
         for __i in 0..__n {
             let __p = __first.clone().offset(__i as isize);
@@ -1200,7 +1201,7 @@ unsafe fn main_0() -> i32 {
     );
     let mut g: *mut [i32; 3] = {
         let __n = (2_usize) as usize;
-        let __m = buf.as_mut_ptr() as *mut ::libc::c_void;
+        let __m = buf.value.as_mut_ptr() as *mut ::libc::c_void;
         let __first = __m as *mut [i32; 3];
         {
             let __p = __first.clone().offset(0 as isize);

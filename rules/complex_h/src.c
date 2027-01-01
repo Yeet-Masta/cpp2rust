@@ -2,6 +2,8 @@
 // Distributed under the MIT license that can be found in the LICENSE file.
 
 #ifndef __cplusplus
+#undef _GNU_SOURCE
+#define _GNU_SOURCE
 #include <complex.h>
 
 double f1(double _Complex a0) { return cabs(a0); }
@@ -141,4 +143,12 @@ float _Complex f65(float _Complex a0, float _Complex a1) {
 long double _Complex f66(long double _Complex a0, long double _Complex a1) {
   return cpowl(a0, a1);
 }
+
+#ifdef __linux__
+double _Complex f67(double _Complex a0) { return clog10(a0); }
+
+float _Complex f68(float _Complex a0) { return clog10f(a0); }
+
+long double _Complex f69(long double _Complex a0) { return clog10l(a0); }
+#endif
 #endif

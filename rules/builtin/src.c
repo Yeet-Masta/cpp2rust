@@ -196,3 +196,19 @@ double f89(void) { return __builtin_huge_val(); }
 float f90(void) { return __builtin_huge_valf(); }
 
 double f91(void) { return __builtin_inf(); }
+
+long double f92(void) { return __builtin_infl(); }
+
+long double f93(void) { return __builtin_huge_vall(); }
+
+double f94(const char *x) { return __builtin_nans(x); }
+
+float f95(const char *x) { return __builtin_nansf(x); }
+
+long double f96(const char *x) { return __builtin_nansl(x); }
+
+int f97(float x) { return __builtin_issignaling(x); }
+
+int f98(double x) { return __builtin_issignaling(x); }
+
+int f99(long double x) { return __builtin_issignaling(x); }

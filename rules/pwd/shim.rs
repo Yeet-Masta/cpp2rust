@@ -6,6 +6,7 @@ use crate::{
     CopyConstructible, DefaultConstructible, MoveConstructible, Swappable,
     TriviallyDefaultConstructible,
 };
+use std::ffi::CString;
 use std::mem::{offset_of, size_of};
 
 #[derive(
@@ -144,11 +145,89 @@ pub fn c_getpwnam_r(
     getpw_r(user, passwd, buffer, size, result)
 }
 
-pub fn c_getpwent() -> Ptr<Passwd> {
-    let user = crate::with_foreign_errno(|| unsafe {
+fn next_user() -> Option<nix::unistd::User> {
+    crate::with_foreign_errno(|| unsafe {
         let user = libc::getpwent();
         (!user.is_null()).then(|| nix::unistd::User::from(&*user))
-    });
+    })
+}
+
+/// The fields of the next line of a file like /etc/passwd that `parse` takes.
+pub fn next_entry<T>(
+    stream: &Ptr<crate::CFile>,
+    parse: impl Fn(&[&str]) -> Option<T>,
+) -> Option<T> {
+    loop {
+        let mut line = Vec::new();
+        while let Ok(c) = u8::try_from(stream.getc()) {
+            line.push(c);
+            if c == b'\n' {
+                break;
+            }
+        }
+        if line.is_empty() {
+            return None;
+        }
+        let line = String::from_utf8_lossy(&line);
+        let line = line.trim_start().trim_end_matches('\n');
+        if line.is_empty() || line.starts_with('#') {
+            continue;
+        }
+        let fields: Vec<&str> = line.split(':').collect();
+        if let Some(entry) = parse(&fields) {
+            return Some(entry);
+        }
+    }
+}
+
+fn user_of_line(fields: &[&str]) -> Option<nix::unistd::User> {
+    let [name, passwd, uid, gid, gecos, dir, shell] = fields else {
+        return None;
+    };
+    Some(nix::unistd::User {
+        name: name.to_string(),
+        passwd: CString::new(*passwd).ok()?,
+        uid: uid.parse::<u32>().ok()?.into(),
+        gid: gid.parse::<u32>().ok()?.into(),
+        gecos: CString::new(*gecos).ok()?,
+        dir: dir.into(),
+        shell: shell.into(),
+    })
+}
+
+pub fn c_fgetpwent(stream: Ptr<crate::CFile>) -> Ptr<Passwd> {
+    next_entry(&stream, user_of_line)
+        .map_or(Ptr::null(), |user| Ptr::alloc(Passwd::from_user(&user)))
+}
+
+// These return ENOENT at the end.
+pub fn c_fgetpwent_r(
+    stream: Ptr<crate::CFile>,
+    passwd: Ptr<Passwd>,
+    buffer: Ptr<i8>,
+    size: usize,
+    result: Ptr<Ptr<Passwd>>,
+) -> i32 {
+    let user = next_entry(&stream, user_of_line);
+    let at_end = user.is_none();
+    let error = getpw_r(Ok(user), passwd, buffer, size, result);
+    if at_end { libc::ENOENT } else { error }
+}
+
+pub fn c_getpwent_r(
+    passwd: Ptr<Passwd>,
+    buffer: Ptr<i8>,
+    size: usize,
+    result: Ptr<Ptr<Passwd>>,
+) -> i32 {
+    let user = next_user();
+    let at_end = user.is_none();
+    let error = getpw_r(Ok(user), passwd, buffer, size, result);
+    if at_end { libc::ENOENT } else { error }
+}
+
+pub fn c_getpwent() -> Ptr<Passwd> {
+    let user = next_user();
     user.map_or(Ptr::null(), |user| Ptr::alloc(Passwd::from_user(&user)))
 }
 

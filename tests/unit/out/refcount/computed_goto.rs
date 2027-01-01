@@ -380,7 +380,7 @@ pub fn run_1(mut code: Ptr<i32>) -> i32 {
             return (((*sp.borrow()).clone() - stack.decay()) as i64) as i32;
         }
     });
-    panic!("ub: non-void function does not return a value")
+    0_i32
 }
 thread_local!(
     static table_2: Value<Box<[AnyPtr]>> = Rc::new(RefCell::new(Box::<[_]>::from([
@@ -437,7 +437,7 @@ pub fn offsets_3(mut n: i32) -> i32 {
             }
         });
     }
-    panic!("ub: non-void function does not return a value")
+    0_i32
 }
 thread_local!(
     static table_4: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::<[_]>::from([
@@ -494,7 +494,7 @@ pub fn state_5(mut s: Ptr<i8>) -> Ptr<i8> {
             return s;
         }
     });
-    panic!("ub: non-void function does not return a value")
+    Ptr::<i8>::null()
 }
 pub fn main() {
     __cpp2rust_init_globals();

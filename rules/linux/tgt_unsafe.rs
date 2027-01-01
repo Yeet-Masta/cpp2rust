@@ -36,3 +36,13 @@ unsafe fn f5(a0: i32, a1: *const ::libc::c_void, a2: *mut ::libc::c_void) -> i32
     }
     !__entry.is_null() as i32
 }
+
+#[cfg(target_os = "linux")]
+unsafe extern "C" {
+    fn f6(a0: i64, ...) -> i64;
+}
+
+#[cfg(target_os = "linux")]
+unsafe fn f7(a0: i32, a1: *mut ::libc::c_void, a2: i32, a3: i64, a4: i32, a5: u64) -> i32 {
+    libcc2rs::wait_for_events(a0, a1, a2, a3, (a4 != 0).then_some(a5))
+}

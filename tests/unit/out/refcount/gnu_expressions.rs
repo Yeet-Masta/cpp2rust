@@ -65,7 +65,7 @@ pub fn classify_2(mut c: i32) -> i32 {
             }
         }
     };
-    panic!("ub: non-void function does not return a value")
+    0_i32
 }
 pub fn kr_3(mut a: i32, mut b: i8) -> i32 {
     return a + (b as i32);
@@ -178,7 +178,7 @@ fn main_0() -> i32 {
         let mut __bytes = (s).to_c_u8_bytes();
         __bytes.push(b'\n');
         match libcc2rs::c_stdout().write_stream(&__bytes) == __bytes.len() {
-            true => 0,
+            true => __bytes.len() as i32,
             false => -1,
         }
     };
@@ -237,7 +237,7 @@ fn main_0() -> i32 {
                     let mut __bytes = (Ptr::<i8>::from_string_literal(b"out")).to_c_u8_bytes();
                     __bytes.push(b'\n');
                     match libcc2rs::c_stdout().write_stream(&__bytes) == __bytes.len() {
-                        true => 0,
+                        true => __bytes.len() as i32,
                         false => -1,
                     }
                 };

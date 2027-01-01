@@ -50,3 +50,13 @@ fn f6() -> i32 {
 unsafe fn f7(a0: *mut ::libc::in6_addr) -> *mut [u8; 16] {
     &raw mut (*a0).s6_addr
 }
+
+#[cfg(target_os = "linux")]
+unsafe fn f8(a0: *mut ::libc::in6_addr) -> *mut [u16; 8] {
+    (&raw mut (*a0).s6_addr).cast::<[u16; 8]>()
+}
+
+#[cfg(target_os = "linux")]
+unsafe fn f9(a0: *mut ::libc::in6_addr) -> *mut [u32; 4] {
+    (&raw mut (*a0).s6_addr).cast::<[u32; 4]>()
+}

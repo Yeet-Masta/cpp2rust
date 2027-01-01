@@ -535,8 +535,9 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut raw_: [u8; 128] = [0_u8; 128];
-    let mut p: *mut Vec<libc::c_char> = raw_.as_mut_ptr() as *mut Vec<libc::c_char>;
+    let mut raw_: libcc2rs::Aligned<[u8; 128], libcc2rs::Align8> =
+        libcc2rs::Aligned::new([0_u8; 128]);
+    let mut p: *mut Vec<libc::c_char> = raw_.value.as_mut_ptr() as *mut Vec<libc::c_char>;
     object!(v, CxxVector<Vec<libc::c_char>>, |v| {
         temporary!(__tmp_1: [ Vec<libc::c_char> ; 3] = ZeroInitialization::zero_init());
         Constructor::construct(

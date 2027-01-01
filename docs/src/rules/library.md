@@ -142,14 +142,14 @@ the bytes of a character that isn't complete, and those of wide characters that
 have no rule. They are found by C programs too. The characters depend on the
 locale of the C library, in both models.
 
-`<argz.h>`, `<envz.h>`, `<fts.h>`, `<mntent.h>`, `<nl_types.h>`, `<shadow.h>`
-and `<netinet/ether.h>` have the functions of glibc in C, as these take or
-return structures with pointers or parts of a string. Others only replace the
-functions whose structures the runtime doesn't know, such as `<ucontext.h>`,
-`<utmp.h>`, `<signal.h>` and `<pthread.h>`, and call those of the runtime with
-the members. A header that programs of all kinds include, like `<signal.h>`,
-must not include one that declares more functions, since a program may define
-its own with the same names.
+`<argz.h>`, `<envz.h>`, `<fts.h>`, `<mntent.h>`, `<nl_types.h>`, `<obstack.h>`,
+`<shadow.h>` and `<netinet/ether.h>` have the functions of glibc in C, as these
+take or return structures with pointers or parts of a string. Others only
+replace the functions whose structures the runtime doesn't know, such as
+`<ucontext.h>`, `<utmp.h>`, `<search.h>`, `<stdio.h>`, `<signal.h>` and
+`<pthread.h>`, and call those of the runtime with the members. A header that
+programs of all kinds include, like `<signal.h>`, must not include one that
+declares more functions, since a program may define its own with the same names.
 
 `<iomanip>` declares the manipulators that have rules, such as `std::setw`, and
 defines the others. `std::istreambuf_iterator` calls the members of

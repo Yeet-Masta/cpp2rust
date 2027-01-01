@@ -2443,7 +2443,7 @@ pub static mut global_counter_49: std::cell::LazyCell<i32> =
 pub static mut seed_50: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe {
     {
         ( * ((std_map_int__int__std_less_int___std_allocator_std_pair_const_int__int___ :: operator_index_3 ( LvalueRef::bind(&raw mut (*&mut **std::cell::LazyCell::force_mut(&mut *&raw mut global_map_47)) ) , LvalueRef ::bind ( & (*std::cell::LazyCell::force_mut(&mut *&raw mut global_key_48)) ) , ) ).as_ptr() as *mut i32 ) ) = 10 ;
-        0
+        0_i32
     }
 });
 pub static mut global_hit_51: std::cell::LazyCell<(

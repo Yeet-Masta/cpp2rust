@@ -129,7 +129,7 @@ pub unsafe fn cmp_7(mut a: i32, mut b: i32) -> i32 {
         let __out0: u32;
         let __in1_value = (a) as u32;
         let __in2_value = (b) as u32;
-        ::core::arch::asm!("cmpl {__in2:e}, {__in1:e}\nsetl {__out0:l}\nmovzbl {__out0:l}, {__out0:e}", __out0 = out(reg) __out0, __in1 = in(reg) __in1_value, __in2 = in(reg) __in2_value, options(att_syntax));
+        ::core::arch::asm!("cmpl {__in2:e}, {__in1:e} /* {__out0} */\nsetl {__out0:l}\nmovzbl {__out0:l}, {__out0:e}", __out0 = out(reg) __out0, __in1 = in(reg) __in1_value, __in2 = in(reg) __in2_value, options(att_syntax));
         *__place0 = __out0 as i32;
     };
     return lt;

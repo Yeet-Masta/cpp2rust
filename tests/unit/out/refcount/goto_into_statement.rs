@@ -42,7 +42,7 @@ pub fn into_loop_0(mut n: i32) -> i32 {
             return *s.borrow();
         }
     });
-    panic!("ub: non-void function does not return a value")
+    0_i32
 }
 pub fn into_if_1(mut a: i32) -> i32 {
     let r: Value<i32> = Rc::new(RefCell::new(0_i32));
@@ -58,7 +58,7 @@ goto!('in2) ;
 if ! (     (*r.borrow()) < 0     ) { goto!('__l5); } } 'in2: { (*r.borrow_mut()) += 2 ;
 } '__l5: { return  *r.borrow()  ;
 } } );
-    panic!("ub: non-void function does not return a value")
+    0_i32
 }
 pub fn into_while_2(mut n: i32) -> i32 {
     let x: Value<i32> = Rc::new(RefCell::new(0_i32));
@@ -86,7 +86,7 @@ pub fn into_while_2(mut n: i32) -> i32 {
             return *x.borrow();
         }
     });
-    panic!("ub: non-void function does not return a value")
+    0_i32
 }
 pub fn range_3(mut c: i32) -> i32 {
     'switch: {
@@ -102,7 +102,7 @@ pub fn range_3(mut c: i32) -> i32 {
             }
         }
     };
-    panic!("ub: non-void function does not return a value")
+    0_i32
 }
 pub fn shadow_4(mut x: i32) -> i32 {
     let t_8: Value<i32> = Rc::new(RefCell::new(0_i32));
@@ -125,7 +125,7 @@ pub fn shadow_4(mut x: i32) -> i32 {
             return (x * 100) + (*t_8.borrow());
         }
     });
-    panic!("ub: non-void function does not return a value")
+    0_i32
 }
 pub fn before_5(mut v: i32) -> i32 {
     let mut y: i32 = 0_i32;
@@ -406,7 +406,7 @@ pub fn in_switch_10(mut v: i32) -> i32 {
             return *n.borrow();
         }
     });
-    panic!("ub: non-void function does not return a value")
+    0_i32
 }
 pub fn unused_11(mut x: i32) -> i32 {
     if x != 0 {

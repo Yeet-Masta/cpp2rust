@@ -235,3 +235,28 @@ fn f102(a0: Ptr<PthreadAttr>, a1: i32, a2: Ptr<i32>) -> i32 {
 fn f103(a0: u64, a1: i32) -> i32 {
     libcc2rs::c_pthread_setschedprio(a0, a1)
 }
+
+#[cfg(target_os = "linux")]
+fn f104(a0: Ptr<PthreadAttr>, a1: i32, a2: usize, a3: AnyPtr) -> i32 {
+    libcc2rs::c_attr_affinity(a0, a1 != 0, a2, a3)
+}
+
+#[cfg(target_os = "linux")]
+fn f105(a0: Ptr<PthreadAttr>, a1: i32, a2: i32, a3: Ptr<u64>) -> i32 {
+    libcc2rs::c_attr_sigmask(a0, a1 != 0, a2 != 0, a3)
+}
+
+#[cfg(target_os = "linux")]
+fn f106(a0: u64, a1: i32, a2: u64) -> i32 {
+    libcc2rs::c_pthread_sigqueue(a0, a1, a2)
+}
+
+#[cfg(target_os = "linux")]
+fn f107(a0: Ptr<PthreadAttr>, a1: AnyPtr) -> i32 {
+    libcc2rs::c_attr_set_address(a0, a1)
+}
+
+#[cfg(target_os = "linux")]
+fn f108(a0: Ptr<PthreadAttr>, a1: Ptr<AnyPtr>) -> i32 {
+    libcc2rs::c_attr_address(a0, a1)
+}

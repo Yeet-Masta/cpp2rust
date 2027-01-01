@@ -28,3 +28,15 @@ struct passwd *f5(void) { return getpwent(); }
 
 int f6(const struct passwd *a0, FILE *a1) { return putpwent(a0, a1); }
 #endif
+
+#ifdef __linux__
+int f7(struct passwd *a0, char *a1, size_t a2, struct passwd **a3) {
+  return getpwent_r(a0, a1, a2, a3);
+}
+
+struct passwd *f8(FILE *a0) { return fgetpwent(a0); }
+
+int f9(FILE *a0, struct passwd *a1, char *a2, size_t a3, struct passwd **a4) {
+  return fgetpwent_r(a0, a1, a2, a3, a4);
+}
+#endif

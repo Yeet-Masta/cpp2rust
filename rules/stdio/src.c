@@ -159,6 +159,14 @@ int f62(const char *a0, const char *a1, va_list a2) {
 
 typedef fpos_t t3;
 
+#ifdef __linux__
+typedef fpos64_t t5;
+
+int f81(FILE *a0, fpos64_t *a1) { return fgetpos64(a0, a1); }
+
+int f82(FILE *a0, const fpos64_t *a1) { return fsetpos64(a0, a1); }
+#endif
+
 #if defined(__GLIBC__)
 typedef struct _IO_FILE t4;
 #endif
@@ -202,3 +210,11 @@ void f78(FILE *a0) { return setlinebuf(a0); }
 int f79(FILE *a0) { return getw(a0); }
 
 int f80(int a0, FILE *a1) { return putw(a0, a1); }
+
+#ifdef __linux__
+FILE *f83(void *a0, const char *a1, ssize_t (*a2)(void *, char *, size_t),
+          ssize_t (*a3)(void *, const char *, size_t),
+          int (*a4)(void *, off_t *, int), int (*a5)(void *)) {
+  return __cpp2rust_fopencookie(a0, a1, a2, a3, a4, a5);
+}
+#endif

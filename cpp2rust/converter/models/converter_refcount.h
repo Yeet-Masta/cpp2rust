@@ -422,6 +422,7 @@ public:
 
   void ConvertFunctionParameters(clang::FunctionDecl *decl) override;
 
+  bool ConvertIndexFirst(clang::Expr *base, clang::Expr *idx);
   void ConvertArraySubscript(clang::Expr *base, clang::Expr *idx,
                              clang::QualType type) override;
   // The global array referenced by base when one of its elements is read as

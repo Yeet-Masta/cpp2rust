@@ -1,6 +1,10 @@
 // Copyright (c) 2022-present INESC-ID.
 // Distributed under the MIT license that can be found in the LICENSE file.
 
+use std::marker::PhantomData;
+
+use crate::rc::Ptr;
+
 // The value of a bit-field, which is in the lowest `width` bits of `bits`.
 pub trait BitField: Copy {
     fn from_bits(bits: u64, width: u32) -> Self;
@@ -89,6 +93,47 @@ impl<const N: usize> BitStorage for [u8; N] {
     #[inline]
     fn set_bits<T: BitField>(&mut self, offset: usize, width: u32, value: T) {
         self.as_mut_slice().set_bits(offset, width, value);
+    }
+}
+
+/// A pointer to a bit-field of a union, which are the lowest bits of its bytes.
+#[derive(Clone)]
+pub struct BitsPtr<T> {
+    bytes: Ptr<u8>,
+    width: u32,
+    ty: PhantomData<T>,
+}
+
+impl<T: BitField> BitsPtr<T> {
+    pub fn new(bytes: Ptr<u8>, width: u32) -> Self {
+        Self {
+            bytes,
+            width,
+            ty: PhantomData,
+        }
+    }
+
+    fn storage(&self) -> Vec<u8> {
+        bytes_of(0, self.width)
+            .map(|i| self.bytes.offset(i).read())
+            .collect()
+    }
+
+    pub fn read(&self) -> T {
+        self.storage().as_slice().bits(0, self.width)
+    }
+
+    pub fn write(&self, value: T) {
+        let mut storage = self.storage();
+        storage.as_mut_slice().set_bits(0, self.width, value);
+        self.bytes.write_array(storage);
+    }
+
+    pub fn with_mut<R>(&self, f: impl FnOnce(&mut T) -> R) -> R {
+        let mut value = self.read();
+        let result = f(&mut value);
+        self.write(value);
+        result
     }
 }
 

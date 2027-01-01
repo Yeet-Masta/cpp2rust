@@ -291,7 +291,12 @@ ExprMatch findExpr(const clang::Expr *use) {
       if (best.rule_decl) {
         auto better = AstMatcher::MoreSpecialized(*sema_, use, it->second.decl,
                                                   best.rule_decl->decl);
-        if (!better && (llvm::isa<clang::IntegerLiteral>(use->IgnoreParens()) ||
+        auto *cast = llvm::dyn_cast<clang::CastExpr>(use->IgnoreParens());
+        // The parameters of a builtin, such as __builtin_signbit, are unknown.
+        bool is_builtin =
+            cast && cast->getCastKind() == clang::CK_BuiltinFnToFnPtr;
+        if (!better && (is_builtin ||
+                        llvm::isa<clang::IntegerLiteral>(use->IgnoreParens()) ||
                         CallsPlainFunction(use))) {
           // Macros such as EAGAIN and EWOULDBLOCK have the same definition, and
           // abs(int) is a function of <stdlib.h> and of <cmath>.

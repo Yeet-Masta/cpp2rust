@@ -87,7 +87,7 @@ pub unsafe fn row_size_4(mut n: i32, mut rows: *mut i32) -> usize {
         n = 100;
         return (__length0 as usize).wrapping_mul(::std::mem::size_of::<i32>() as usize);
     }
-    panic!("ub: non-void function does not return a value")
+    0_usize
 }
 pub unsafe fn reverse_5(mut s: *const libc::c_char) -> i32 {
     let mut n: usize = libc::strlen(s);
@@ -435,8 +435,10 @@ unsafe fn main_0() -> i32 {
                 (c"%g\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
                 *(pick.offset(((1_i64) * (m as i64)) as isize)).offset((1) as isize),
             );
-            fn_ = Some(sum_2 as unsafe fn(i32, i32, *mut f64) -> f64)
-                as Option<unsafe fn(i32, i32, *mut f64) -> f64>;
+            fn_ = std::mem::transmute::<
+                Option<unsafe fn(i32, i32, *mut f64) -> f64>,
+                Option<unsafe fn(i32, i32, *mut f64) -> f64>,
+            >(Some(sum_2 as unsafe fn(i32, i32, *mut f64) -> f64));
             libc::printf(
                 (c"%g\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
                 {
@@ -460,7 +462,7 @@ unsafe fn main_0() -> i32 {
             return 0;
         }
     });
-    panic!("ub: non-void function does not return a value")
+    0_i32
 }
 pub unsafe fn __cpp2rust_init_globals() {
     std::cell::LazyCell::force(&*&raw const calls_0);

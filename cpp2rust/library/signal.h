@@ -27,6 +27,8 @@
 #define sigorset(set, left, right) __system_sigorset(set, left, right)
 #define sigset(sig, handler) __system_sigset(sig, handler)
 #define psiginfo(info, text) __system_psiginfo(info, text)
+#define sysv_signal(sig, handler) __system_sysv_signal(sig, handler)
+#define pthread_sigqueue __system_pthread_sigqueue
 #include_next <signal.h>
 #undef sigaction
 #undef sigemptyset
@@ -48,6 +50,8 @@
 #undef sigorset
 #undef sigset
 #undef psiginfo
+#undef sysv_signal
+#undef pthread_sigqueue
 
 #ifdef __USE_POSIX
 #include <errno.h>
@@ -75,6 +79,10 @@ int __cpp2rust_sigwait(unsigned long set, int *sig);
 int __cpp2rust_sigtimedwait(unsigned long set, long sec, long nsec,
                             long *fields);
 int __cpp2rust_sigqueue(int pid, int sig, unsigned long value);
+#ifdef __linux__
+int __cpp2rust_pthread_sigqueue(unsigned long thread, int sig,
+                                unsigned long value);
+#endif
 // The value is the address, the band or the process of the signal.
 void __cpp2rust_psiginfo(const char *text, int sig, int code, long value,
                          unsigned uid, int status);
@@ -87,7 +95,7 @@ int __cpp2rust_sigaltstack(int has_new, void *stack, int flags,
 #endif
 
 // Not a system header, even if one includes it.
-# 91 "signal.h"
+# 99 "signal.h"
 #if defined __USE_POSIX199309 || defined __USE_XOPEN_EXTENDED
 // The handlers of signals with SA_SIGINFO.
 static void (*__cpp2rust_actions[65])(int, siginfo_t *, void *);
@@ -263,6 +271,14 @@ static inline int sigwaitinfo(const sigset_t *set, siginfo_t *info) {
 static inline int sigqueue(__pid_t pid, int sig, const union sigval value) {
   return __cpp2rust_sigqueue(pid, sig, (unsigned long)value.sival_ptr);
 }
+
+#if defined __USE_GNU && defined __linux__
+static inline int pthread_sigqueue(pthread_t thread, int sig,
+                                   const union sigval value) {
+  return __cpp2rust_pthread_sigqueue(thread, sig,
+                                     (unsigned long)value.sival_ptr);
+}
+#endif
 #endif
 
 static inline int sigaction(int sig, const struct sigaction *act,
@@ -324,6 +340,17 @@ static inline int sigaltstack(const stack_t *stack, stack_t *old) {
 #endif
 
 #ifdef __USE_XOPEN_EXTENDED
+#ifdef __USE_GNU
+static inline __sighandler_t sysv_signal(int sig, __sighandler_t handler) {
+  struct sigaction action;
+  struct sigaction old;
+  action.sa_handler = handler;
+  action.sa_flags = (int)(SA_RESETHAND | SA_NODEFER);
+  sigemptyset(&action.sa_mask);
+  return sigaction(sig, &action, &old) < 0 ? SIG_ERR : old.sa_handler;
+}
+#endif
+
 static inline __sighandler_t sigset(int sig, __sighandler_t handler) {
   sigset_t set;
   sigset_t old_set;

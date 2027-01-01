@@ -15,8 +15,12 @@
 
 namespace cpp2rust {
 bool IsInLibraryHeader(const clang::Decl *decl) {
-  const auto &src_mgr = decl->getASTContext().getSourceManager();
-  auto loc = decl->getLocation();
+  return IsInLibraryHeader(decl->getASTContext().getSourceManager(),
+                           decl->getLocation());
+}
+
+bool IsInLibraryHeader(const clang::SourceManager &src_mgr,
+                       clang::SourceLocation loc) {
   if (loc.isInvalid() || src_mgr.isInSystemHeader(loc)) {
     return false;
   }

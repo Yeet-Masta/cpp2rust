@@ -423,3 +423,170 @@ pub fn unsafe_mutex_of_kind(kind: i32) -> libc::pthread_mutex_t {
 pub fn unsafe_rwlock_of_kind(kind: i32) -> libc::pthread_rwlock_t {
     unsafe { with_number(48, kind) }
 }
+
+/// The functions of the attributes for the unsafe model.
+#[cfg(target_os = "linux")]
+pub mod unsafe_attr {
+    use libc::{c_int, c_void, cpu_set_t, pthread_attr_t, sigset_t};
+
+    unsafe extern "C" {
+        fn pthread_attr_setaffinity_np(
+            attr: *mut pthread_attr_t,
+            size: usize,
+            cpus: *const cpu_set_t,
+        ) -> c_int;
+        fn pthread_attr_getaffinity_np(
+            attr: *const pthread_attr_t,
+            size: usize,
+            cpus: *mut cpu_set_t,
+        ) -> c_int;
+        fn pthread_attr_setsigmask_np(attr: *mut pthread_attr_t, mask: *const sigset_t) -> c_int;
+        fn pthread_attr_getsigmask_np(attr: *const pthread_attr_t, mask: *mut sigset_t) -> c_int;
+    }
+
+    /// # Safety
+    ///
+    /// Same contract as that of pthread_attr_setaffinity_np.
+    pub unsafe fn affinity(
+        attr: *mut pthread_attr_t,
+        sets: bool,
+        size: usize,
+        cpus: *mut c_void,
+    ) -> i32 {
+        unsafe {
+            if sets {
+                pthread_attr_setaffinity_np(attr, size, cpus.cast())
+            } else {
+                pthread_attr_getaffinity_np(attr, size, cpus.cast())
+            }
+        }
+    }
+
+    /// # Safety
+    ///
+    /// The pointers have to be valid.
+    pub unsafe fn mask(
+        attr: *mut pthread_attr_t,
+        sets: bool,
+        has_mask: bool,
+        bits: *mut u64,
+    ) -> i32 {
+        unsafe {
+            let mut mask = std::mem::zeroed::<sigset_t>();
+            let word = (&raw mut mask).cast::<u64>();
+            if sets {
+                word.write(*bits);
+                let mask = if has_mask {
+                    &raw const mask
+                } else {
+                    std::ptr::null()
+                };
+                pthread_attr_setsigmask_np(attr, mask);
+                return 1;
+            }
+            let has_mask = pthread_attr_getsigmask_np(attr, &mut mask) == 0;
+            *bits = word.read();
+            has_mask as i32
+        }
+    }
+}
+
+/// pthread_sigqueue for a thread of the system.
+#[cfg(target_os = "linux")]
+pub fn queue_thread_signal(thread: libc::pthread_t, signal: i32, value: u64) -> i32 {
+    unsafe extern "C" {
+        fn pthread_sigqueue(
+            thread: libc::pthread_t,
+            signal: libc::c_int,
+            value: libc::sigval,
+        ) -> libc::c_int;
+    }
+    let value = libc::sigval {
+        sival_ptr: value as *mut libc::c_void,
+    };
+    // SAFETY: the value is only passed on.
+    unsafe { pthread_sigqueue(thread, signal, value) }
+}
+
+#[cfg(target_os = "linux")]
+pub fn c_pthread_sigqueue(id: u64, signal: i32, value: u64) -> i32 {
+    if id == crate::thread_id() {
+        // SAFETY: the function has no requirements.
+        return queue_thread_signal(unsafe { libc::pthread_self() }, signal, value);
+    }
+    match crate::cancel::native_of(id) {
+        Some(thread) => queue_thread_signal(thread, signal, value),
+        None => libc::ESRCH,
+    }
+}
+
+// A bit that no set of signals has, as it is one of the C library itself.
+const HAS_MASK: u64 = 1 << 32;
+
+#[cfg(target_os = "linux")]
+pub fn c_attr_sigmask(attr: Ptr<PthreadAttr>, sets: bool, has_mask: bool, mask: Ptr<u64>) -> i32 {
+    if sets {
+        let bits = if has_mask { mask.read() | HAS_MASK } else { 0 };
+        attr.with_mut(|attr| attr.mask = bits);
+        return 1;
+    }
+    let bits = attr.with(|attr| attr.mask);
+    mask.write(bits & !HAS_MASK);
+    (bits & HAS_MASK != 0) as i32
+}
+
+#[cfg(target_os = "linux")]
+pub fn c_attr_affinity(attr: Ptr<PthreadAttr>, sets: bool, size: usize, cpus: AnyPtr) -> i32 {
+    if sets {
+        let copy = if cpus.is_null() || size == 0 {
+            AnyPtr::default()
+        } else {
+            let copy = crate::c_malloc(size);
+            copy.memcpy(&cpus, size);
+            copy
+        };
+        let old = attr.with_mut(|attr| std::mem::replace(&mut attr.cpus, copy));
+        crate::c_free(old);
+        return 0;
+    }
+    let set = attr.with(|attr| attr.cpus.clone());
+    let to = cpus.reinterpret_cast::<u8>();
+    if set.is_null() {
+        to.with_slice_mut(size, |to| to.fill(0xff));
+        return 0;
+    }
+    let from = set.reinterpret_cast::<u8>();
+    let count = from.len().min(size);
+    let mut bytes = from.with_slice(count, <[u8]>::to_vec);
+    bytes.resize(size, 0);
+    to.with_slice_mut(size, |to| to.copy_from_slice(&bytes));
+    0
+}
+
+// What the new thread does first.
+#[cfg(target_os = "linux")]
+pub(crate) fn apply_attributes(mask: u64, cpus: Option<Vec<u8>>) {
+    // SAFETY: the sets are valid.
+    unsafe {
+        if mask & HAS_MASK != 0 {
+            let mut set = std::mem::zeroed::<libc::sigset_t>();
+            (&raw mut set).cast::<u64>().write(mask & !HAS_MASK);
+            libc::pthread_sigmask(libc::SIG_SETMASK, &set, std::ptr::null_mut());
+        }
+        if let Some(mut cpus) = cpus {
+            bind_thread(libc::pthread_self(), true, &mut cpus);
+        }
+    }
+}
+
+#[cfg(target_os = "linux")]
+pub fn c_attr_set_address(attr: Ptr<PthreadAttr>, address: AnyPtr) -> i32 {
+    attr.with_mut(|attr| attr.address = address);
+    0
+}
+
+#[cfg(target_os = "linux")]
+pub fn c_attr_address(attr: Ptr<PthreadAttr>, address: Ptr<AnyPtr>) -> i32 {
+    address.write(attr.with(|attr| attr.address.clone()));
+    0
+}

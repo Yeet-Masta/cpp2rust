@@ -1889,7 +1889,7 @@ impl Box_std_basic_string_char__std_char_traits_char___std_allocator_char___ {
                     let __result = ::libcc2rs::coroutine::catch::<()>(&["..."], async { { { { temporary!(__tmp_44: Value<Tick > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));{ let __awaiter_18: Ptr< Tick >  = temporary!(__tmp_44 = Rc::new(RefCell::new(Tick { v : 0 , } ))) ;if !(  { Tick::await_ready ( LvalueRef::bind((__awaiter_18 ).clone()) , ) }   ){ let __await_suspend = { let __awaiter_18 = __awaiter_18.clone();let __frame = __frame.clone(); move ||  { { temporary!(__tmp_45: Value<std_coroutine_handle_Job_promise_type_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));  { Tick::await_suspend ( LvalueRef::bind((__awaiter_18 ).clone()) ,   { std_coroutine_handle_Job_promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(temporary!(__tmp_45 = Rc::new(RefCell::new(  { std_coroutine_handle_Job_promise_type_::from_address ( __frame.clone() , ) }   )))) , ) }   , ) }   } ; ::libcc2rs::coroutine::Resumption::Suspend } }; ::libcc2rs::coroutine::suspend(&__frame, __await_suspend).await; } ( { Tick::await_resume ( LvalueRef::bind((__awaiter_18 ).clone()) , ) } ) } } ;
 { temporary!(__tmp_46: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));{field!(this , t) .write( (temporary!(__tmp_46 = Rc::new(RefCell::new({let mut __s =  field!(this , t).cloned()  ; __s.append_chars(( *u.upgrade().deref()  ).chars()); __s} ))) ).with_mut(|__v: &mut Vec<i8>| __v.take_chars()) ) ;
 } } ;
-{let mut __bytes = ( field_ref!(this , t).decay()   ).to_c_u8_bytes(); __bytes.push(b'\n'); match libcc2rs::c_stdout().write_stream(&__bytes) == __bytes.len() { true => 0, false => -1, }} ;
+{let mut __bytes = ( field_ref!(this , t).decay()   ).to_c_u8_bytes(); __bytes.push(b'\n'); match libcc2rs::c_stdout().write_stream(&__bytes) == __bytes.len() { true => __bytes.len() as i32, false => -1, }} ;
 } ( { Job_promise_type::return_void ( LvalueRef::bind((__promise ).clone()) , ) } ) ;
 return ::libcc2rs::Flow::Return ( () ) ;
 ;
@@ -2040,7 +2040,7 @@ printf!( b"sum %d\n" , sum ) ;
 { & (   { let __awaiter_24: Ptr< Tick >  = a_0 .as_pointer() ;if !(  { Tick::await_ready ( LvalueRef::bind((__awaiter_24 ).clone()) , ) }   ){ let __await_suspend = { let __awaiter_24 = __awaiter_24.clone();let __frame = __frame.clone(); move ||  { { temporary!(__tmp_54: Value<std_coroutine_handle_Job_promise_type_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));  { Tick::await_suspend ( LvalueRef::bind((__awaiter_24 ).clone()) ,   { std_coroutine_handle_Job_promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(temporary!(__tmp_54 = Rc::new(RefCell::new(  { std_coroutine_handle_Job_promise_type_::from_address ( __frame.clone() , ) }   )))) , ) }   , ) }   } ; ::libcc2rs::coroutine::Resumption::Suspend } }; ::libcc2rs::coroutine::suspend(&__frame, __await_suspend).await; } ( { Tick::await_resume ( LvalueRef::bind((__awaiter_24 ).clone()) , ) } ) }   ) ;
 { & (   { let __awaiter_25: Ptr< Tick >  = a_1 .as_pointer() ;if !(  { Tick::await_ready ( LvalueRef::bind((__awaiter_25 ).clone()) , ) }   ){ let __await_suspend = { let __awaiter_25 = __awaiter_25.clone();let __frame = __frame.clone(); move ||  { { temporary!(__tmp_55: Value<std_coroutine_handle_Job_promise_type_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));  { Tick::await_suspend ( LvalueRef::bind((__awaiter_25 ).clone()) ,   { std_coroutine_handle_Job_promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(temporary!(__tmp_55 = Rc::new(RefCell::new(  { std_coroutine_handle_Job_promise_type_::from_address ( __frame.clone() , ) }   )))) , ) }   , ) }   } ; ::libcc2rs::coroutine::Resumption::Suspend } }; ::libcc2rs::coroutine::suspend(&__frame, __await_suspend).await; } ( { Tick::await_resume ( LvalueRef::bind((__awaiter_25 ).clone()) , ) } ) }   ) ;
 & (   { let __awaiter_26: Ptr< Tick >  = a_2 .as_pointer() ;if !(  { Tick::await_ready ( LvalueRef::bind((__awaiter_26 ).clone()) , ) }   ){ let __await_suspend = { let __awaiter_26 = __awaiter_26.clone();let __frame = __frame.clone(); move ||  { { temporary!(__tmp_56: Value<std_coroutine_handle_Job_promise_type_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));  { Tick::await_suspend ( LvalueRef::bind((__awaiter_26 ).clone()) ,   { std_coroutine_handle_Job_promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(temporary!(__tmp_56 = Rc::new(RefCell::new(  { std_coroutine_handle_Job_promise_type_::from_address ( __frame.clone() , ) }   )))) , ) }   , ) }   } ; ::libcc2rs::coroutine::Resumption::Suspend } }; ::libcc2rs::coroutine::suspend(&__frame, __await_suspend).await; } ( { Tick::await_resume ( LvalueRef::bind((__awaiter_26 ).clone()) , ) } ) }   ) } } ;
-{let mut __bytes = (Ptr::<i8 >::from_string_literal(b"done" ) ).to_c_u8_bytes(); __bytes.push(b'\n'); match libcc2rs::c_stdout().write_stream(&__bytes) == __bytes.len() { true => 0, false => -1, }} ;
+{let mut __bytes = (Ptr::<i8 >::from_string_literal(b"done" ) ).to_c_u8_bytes(); __bytes.push(b'\n'); match libcc2rs::c_stdout().write_stream(&__bytes) == __bytes.len() { true => __bytes.len() as i32, false => -1, }} ;
 } ( { Job_promise_type::return_void ( LvalueRef::bind((__promise ).clone()) , ) } ) ;
 return ::libcc2rs::Flow::Return ( () ) ;
 ;
@@ -2724,7 +2724,7 @@ fn main_0() -> i32 {
             let mut __bytes = (Ptr::<i8>::from_string_literal(b"")).to_c_u8_bytes();
             __bytes.push(b'\n');
             match libcc2rs::c_stdout().write_stream(&__bytes) == __bytes.len() {
-                true => 0,
+                true => __bytes.len() as i32,
                 false => -1,
             }
         };
@@ -2777,7 +2777,7 @@ fn main_0() -> i32 {
             let mut __bytes = (Ptr::<i8>::from_string_literal(b"")).to_c_u8_bytes();
             __bytes.push(b'\n');
             match libcc2rs::c_stdout().write_stream(&__bytes) == __bytes.len() {
-                true => 0,
+                true => __bytes.len() as i32,
                 false => -1,
             }
         };
@@ -2816,7 +2816,7 @@ fn main_0() -> i32 {
             let mut __bytes = (Ptr::<i8>::from_string_literal(b"")).to_c_u8_bytes();
             __bytes.push(b'\n');
             match libcc2rs::c_stdout().write_stream(&__bytes) == __bytes.len() {
-                true => 0,
+                true => __bytes.len() as i32,
                 false => -1,
             }
         };

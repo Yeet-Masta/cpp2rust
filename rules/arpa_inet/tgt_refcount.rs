@@ -68,3 +68,18 @@ fn f7(a0: InAddr) -> Ptr<i8> {
             .as_bytes(),
     )
 }
+
+fn f8(a0: u32, a1: u32) -> InAddr {
+    libcc2rs::c_inet_makeaddr(a0, a1)
+}
+
+fn f9(a0: InAddr) -> u32 {
+    let __address = a0.s_addr.to_be();
+    __address & libcc2rs::host_mask(__address)
+}
+
+fn f10(a0: InAddr) -> u32 {
+    let __address = a0.s_addr.to_be();
+    let __mask = libcc2rs::host_mask(__address);
+    (__address & !__mask) >> __mask.count_ones()
+}

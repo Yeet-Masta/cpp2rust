@@ -1884,7 +1884,7 @@ pub unsafe fn test_borrows_45() {
                 (*std::cell::LazyCell::force_mut(&mut *&raw mut targets_43))
                     .as_mut_ptr()
                     .offset((1) as isize);
-            1
+            1_i32
         };
         (*std::cell::LazyCell::force_mut(&mut *&raw mut cursor_44)) =
             (*std::cell::LazyCell::force_mut(&mut *&raw mut cursor_44))

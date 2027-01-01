@@ -102,15 +102,17 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut a: [u8; 8] = [0_u8, 0_u8, 5_u8, 0_u8, 7_u8, 0_u8, 0_u8, 0_u8];
-    let mut b: [u8; 8] = [2_u8, 0_u8, 1_u8, 0_u8, 9_u8, 0_u8, 3_u8, 0_u8];
+    let mut a: libcc2rs::Aligned<[u8; 8], libcc2rs::Align4> =
+        libcc2rs::Aligned::new([0_u8, 0_u8, 5_u8, 0_u8, 7_u8, 0_u8, 0_u8, 0_u8]);
+    let mut b: libcc2rs::Aligned<[u8; 8], libcc2rs::Align4> =
+        libcc2rs::Aligned::new([2_u8, 0_u8, 1_u8, 0_u8, 9_u8, 0_u8, 3_u8, 0_u8]);
     libc::printf(
         c"%d %d\n".as_ptr() as *const libc::c_char,
         Look::get(LvalueRef::bind(
-            &raw const (*(a.as_mut_ptr() as *const Look)),
+            &raw const (*(a.value.as_mut_ptr() as *const Look)),
         )),
         Look::get(LvalueRef::bind(
-            &raw const (*(b.as_mut_ptr() as *const Look)),
+            &raw const (*(b.value.as_mut_ptr() as *const Look)),
         )),
     );
     0

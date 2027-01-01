@@ -21,7 +21,7 @@ pub struct Inner {
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
-pub struct Cookie {
+pub struct Cookie_ {
     pub x: i32,
     pub data: *mut i32,
     pub in_: *const i32,
@@ -53,16 +53,16 @@ impl Default for Counter {
 pub unsafe fn set_0(mut p: *mut i32, mut v: i32) {
     (*p) = v;
 }
-pub unsafe fn get_1(c: LvalueRef<Const<Cookie>>) -> i32 {
-    let c = c.as_ptr() as *const Cookie;
+pub unsafe fn get_1(c: LvalueRef<Const<Cookie_>>) -> i32 {
+    let c = c.as_ptr() as *const Cookie_;
     return (*c).x;
 }
 pub unsafe fn first_2(mut p: *const i32) -> i32 {
     return *p.offset((0) as isize);
 }
-pub unsafe fn consume_3(cookie: LvalueRef<Const<Cookie>>) -> i32 {
-    let cookie = cookie.as_ptr() as *const Cookie;
-    let mut c: Cookie = *cookie;
+pub unsafe fn consume_3(cookie: LvalueRef<Const<Cookie_>>) -> i32 {
+    let cookie = cookie.as_ptr() as *const Cookie_;
+    let mut c: Cookie_ = *cookie;
     let mut sum: i32 = 0;
     {
         let mut i: i32 = 0;
@@ -94,7 +94,7 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     let mut data: [i32; 4] = [0, 0, 0, 0];
     let mut in_: [i32; 4] = [1, 2, 3, 4];
-    let mut cookie: Cookie = <Cookie>::default();
+    let mut cookie: Cookie_ = <Cookie_>::default();
     cookie.x = 2;
     cookie.data = data.as_mut_ptr();
     cookie.in_ = (in_.as_mut_ptr()).cast_const();

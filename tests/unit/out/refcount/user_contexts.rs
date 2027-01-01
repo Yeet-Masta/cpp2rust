@@ -342,7 +342,7 @@ pub fn first_11() {
         let mut __bytes = (Ptr::<i8>::from_string_literal(b"a1")).to_c_u8_bytes();
         __bytes.push(b'\n');
         match libcc2rs::c_stdout().write_stream(&__bytes) == __bytes.len() {
-            true => 0,
+            true => __bytes.len() as i32,
             false => -1,
         }
     };
@@ -358,7 +358,7 @@ pub fn first_11() {
         let mut __bytes = (Ptr::<i8>::from_string_literal(b"a3")).to_c_u8_bytes();
         __bytes.push(b'\n');
         match libcc2rs::c_stdout().write_stream(&__bytes) == __bytes.len() {
-            true => 0,
+            true => __bytes.len() as i32,
             false => -1,
         }
     };
@@ -373,7 +373,7 @@ pub fn second_12(mut x: i32, mut y: i32) {
         let mut __bytes = (Ptr::<i8>::from_string_literal(b"b2")).to_c_u8_bytes();
         __bytes.push(b'\n');
         match libcc2rs::c_stdout().write_stream(&__bytes) == __bytes.len() {
-            true => 0,
+            true => __bytes.len() as i32,
             false => -1,
         }
     };
@@ -442,7 +442,7 @@ pub fn last_16() {
         let mut __bytes = (Ptr::<i8>::from_string_literal(b"last")).to_c_u8_bytes();
         __bytes.push(b'\n');
         match libcc2rs::c_stdout().write_stream(&__bytes) == __bytes.len() {
-            true => 0,
+            true => __bytes.len() as i32,
             false => -1,
         }
     };
@@ -507,7 +507,7 @@ fn main_0() -> i32 {
             let mut __bytes = (Ptr::<i8>::from_string_literal(b"")).to_c_u8_bytes();
             __bytes.push(b'\n');
             match libcc2rs::c_stdout().write_stream(&__bytes) == __bytes.len() {
-                true => 0,
+                true => __bytes.len() as i32,
                 false => -1,
             }
         };

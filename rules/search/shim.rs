@@ -42,6 +42,11 @@ unsafe extern "C" {
         root: *mut *mut libc::c_void,
         compare: Option<Compare>,
     ) -> *mut libc::c_void;
+    pub fn twalk_r(
+        root: *const libc::c_void,
+        action: Option<unsafe extern "C" fn(*const libc::c_void, u32, *mut libc::c_void)>,
+        closure: *mut libc::c_void,
+    );
     pub fn twalk(
         root: *const libc::c_void,
         action: Option<unsafe extern "C" fn(*const libc::c_void, u32, i32)>,

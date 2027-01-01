@@ -2037,7 +2037,7 @@ pub fn test_borrows_45() {
         let __tmp_100 = {
             cursor_44
                 .with(|rc| *rc.borrow_mut() = targets_43.with(|v| v.decay()).offset((1) as isize));
-            1
+            1_i32
         };
         cursor_44.with(|rc| {
             *rc.borrow_mut() =
@@ -3100,7 +3100,7 @@ pub fn test_library_call_77() {
         let mut __bytes = (Ptr::<i8>::from_string_literal(b"library call")).to_c_u8_bytes();
         __bytes.push(b'\n');
         match libcc2rs::c_stdout().write_stream(&__bytes) == __bytes.len() {
-            true => 0,
+            true => __bytes.len() as i32,
             false => -1,
         }
     } >= 0) as i32)

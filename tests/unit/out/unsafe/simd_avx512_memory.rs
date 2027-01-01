@@ -892,8 +892,8 @@ pub static mut floats_32: std::cell::LazyCell<[f32; 64]> =
     std::cell::LazyCell::new(|| unsafe { [0_f32; 64] });
 pub static mut doubles_33: std::cell::LazyCell<[f64; 64]> =
     std::cell::LazyCell::new(|| unsafe { [0_f64; 64] });
-pub static mut mem_34: std::cell::LazyCell<[u8; 1024]> =
-    std::cell::LazyCell::new(|| unsafe { [0_u8; 1024] });
+pub static mut mem_34: std::cell::LazyCell<libcc2rs::Aligned<[u8; 1024], libcc2rs::Align64>> =
+    std::cell::LazyCell::new(|| unsafe { libcc2rs::Aligned::new([0_u8; 1024]) });
 pub unsafe fn hash_35(mut p: *const ::libc::c_void, mut n: u64) -> u64 {
     let mut b: *const u8 = p as *const u8;
     let mut h: u64 = 1469598103934665603_u64;
@@ -1127,7 +1127,7 @@ pub unsafe fn init_45() {
         let mut i: i32 = 0;
         'loop_: while (i) < (1024) {
             'for_body: {
-                (*libcc2rs::get_lazy(&raw mut mem_34))[(i) as usize] =
+                (*&mut (*libcc2rs::get_lazy(&raw mut mem_34)).value)[(i) as usize] =
                     (((*libcc2rs::get_lazy(&raw mut ints_31))[((i) & (255)) as usize])
                         >> ((i) & (15))) as u8;
             }
@@ -1135,20 +1135,20 @@ pub unsafe fn init_45() {
         }
     }
 }
-pub static mut out_46: std::cell::LazyCell<[u8; 1024]> =
-    std::cell::LazyCell::new(|| unsafe { [0_u8; 1024] });
+pub static mut out_46: std::cell::LazyCell<libcc2rs::Aligned<[u8; 1024], libcc2rs::Align64>> =
+    std::cell::LazyCell::new(|| unsafe { libcc2rs::Aligned::new([0_u8; 1024]) });
 pub static mut small32_47: std::cell::LazyCell<[i32; 32]> =
     std::cell::LazyCell::new(|| unsafe { [0_i32; 32] });
 pub static mut small64_48: std::cell::LazyCell<[i64; 32]> =
     std::cell::LazyCell::new(|| unsafe { [0_i64; 32] });
 pub unsafe fn clear_49() {
     {
-        let byte_0 =
-            ((*libcc2rs::get_lazy(&raw mut out_46)).as_mut_ptr() as *mut ::libc::c_void) as *mut u8;
+        let byte_0 = ((*&mut (*libcc2rs::get_lazy(&raw mut out_46)).value).as_mut_ptr()
+            as *mut ::libc::c_void) as *mut u8;
         for offset in 0..(::std::mem::size_of::<[u8; 1024]>()) {
             *byte_0.offset(offset as isize) = (90) as u8;
         }
-        ((*libcc2rs::get_lazy(&raw mut out_46)).as_mut_ptr() as *mut ::libc::c_void)
+        ((*&mut (*libcc2rs::get_lazy(&raw mut out_46)).value).as_mut_ptr() as *mut ::libc::c_void)
     };
 }
 pub unsafe fn init2_50() {
@@ -1170,7 +1170,7 @@ pub unsafe fn part0_51() {
     'loop_: while __do_while || (false) {
         __do_while = false;
         let mut x_: ::libcc2rs::Vector<[i64; 8], ::libcc2rs::Align64> = _mm512_loadu_si512_2(
-            (((*libcc2rs::get_lazy(&raw mut mem_34))
+            (((*&mut (*libcc2rs::get_lazy(&raw mut mem_34)).value)
                 .as_mut_ptr()
                 .offset((67) as isize)) as *mut ::libc::c_void)
                 .cast_const(),
@@ -1194,7 +1194,7 @@ pub unsafe fn part0_51() {
         __do_while = false;
         let mut x_: ::libcc2rs::Vector<[f64; 8], ::libcc2rs::Align64> = _mm512_maskz_loadu_pd_17(
             181 as u8,
-            (((*libcc2rs::get_lazy(&raw mut mem_34))
+            (((*&mut (*libcc2rs::get_lazy(&raw mut mem_34)).value)
                 .as_mut_ptr()
                 .offset((67) as isize)) as *mut ::libc::c_void)
                 .cast_const(),
@@ -1217,7 +1217,7 @@ pub unsafe fn part0_51() {
     'loop_: while __do_while || (false) {
         __do_while = false;
         let mut x_: ::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16> = _mm_load_epi32_19(
-            (((*libcc2rs::get_lazy(&raw mut mem_34))
+            (((*&mut (*libcc2rs::get_lazy(&raw mut mem_34)).value)
                 .as_mut_ptr()
                 .offset((64) as isize)) as *mut ::libc::c_void)
                 .cast_const(),
@@ -1241,7 +1241,7 @@ pub unsafe fn part0_51() {
         __do_while = false;
         let mut x_: ::libcc2rs::Vector<[f64; 2], ::libcc2rs::Align16> = _mm_maskz_load_pd_24(
             181 as u8,
-            (((*libcc2rs::get_lazy(&raw mut mem_34))
+            (((*&mut (*libcc2rs::get_lazy(&raw mut mem_34)).value)
                 .as_mut_ptr()
                 .offset((64) as isize)) as *mut ::libc::c_void)
                 .cast_const(),
@@ -1262,7 +1262,7 @@ pub unsafe fn part0_51() {
     }
     clear_49();
     _mm_storeu_epi8_29(
-        ((*libcc2rs::get_lazy(&raw mut out_46))
+        ((*&mut (*libcc2rs::get_lazy(&raw mut out_46)).value)
             .as_mut_ptr()
             .offset((67) as isize)) as *mut ::libc::c_void,
         I1_38(1),
@@ -1271,15 +1271,15 @@ pub unsafe fn part0_51() {
         (c"%s %llx\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
         c"_mm_storeu_epi8".as_ptr().cast_mut(),
         {
-            let _p: *const ::libc::c_void =
-                (*libcc2rs::get_lazy(&raw mut out_46)).as_mut_ptr() as *const ::libc::c_void;
+            let _p: *const ::libc::c_void = (*&mut (*libcc2rs::get_lazy(&raw mut out_46)).value)
+                .as_mut_ptr() as *const ::libc::c_void;
             let _n: u64 = ::std::mem::size_of::<[u8; 1024]>() as u64;
             hash_35(_p, _n)
         },
     );
     clear_49();
     _mm256_mask_storeu_epi8_30(
-        ((*libcc2rs::get_lazy(&raw mut out_46))
+        ((*&mut (*libcc2rs::get_lazy(&raw mut out_46)).value)
             .as_mut_ptr()
             .offset((67) as isize)) as *mut ::libc::c_void,
         2590726084_u32,
@@ -1289,15 +1289,15 @@ pub unsafe fn part0_51() {
         (c"%s %llx\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
         c"_mm256_mask_storeu_epi8".as_ptr().cast_mut(),
         {
-            let _p: *const ::libc::c_void =
-                (*libcc2rs::get_lazy(&raw mut out_46)).as_mut_ptr() as *const ::libc::c_void;
+            let _p: *const ::libc::c_void = (*&mut (*libcc2rs::get_lazy(&raw mut out_46)).value)
+                .as_mut_ptr() as *const ::libc::c_void;
             let _n: u64 = ::std::mem::size_of::<[u8; 1024]>() as u64;
             hash_35(_p, _n)
         },
     );
     clear_49();
     _mm512_mask_store_pd_4(
-        ((*libcc2rs::get_lazy(&raw mut out_46))
+        ((*&mut (*libcc2rs::get_lazy(&raw mut out_46)).value)
             .as_mut_ptr()
             .offset((64) as isize)) as *mut ::libc::c_void,
         182 as u8,
@@ -1307,15 +1307,15 @@ pub unsafe fn part0_51() {
         (c"%s %llx\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
         c"_mm512_mask_store_pd".as_ptr().cast_mut(),
         {
-            let _p: *const ::libc::c_void =
-                (*libcc2rs::get_lazy(&raw mut out_46)).as_mut_ptr() as *const ::libc::c_void;
+            let _p: *const ::libc::c_void = (*&mut (*libcc2rs::get_lazy(&raw mut out_46)).value)
+                .as_mut_ptr() as *const ::libc::c_void;
             let _n: u64 = ::std::mem::size_of::<[u8; 1024]>() as u64;
             hash_35(_p, _n)
         },
     );
     clear_49();
     _mm512_store_epi64_5(
-        ((*libcc2rs::get_lazy(&raw mut out_46))
+        ((*&mut (*libcc2rs::get_lazy(&raw mut out_46)).value)
             .as_mut_ptr()
             .offset((64) as isize)) as *mut ::libc::c_void,
         I5_36(1),
@@ -1324,15 +1324,15 @@ pub unsafe fn part0_51() {
         (c"%s %llx\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
         c"_mm512_store_epi64".as_ptr().cast_mut(),
         {
-            let _p: *const ::libc::c_void =
-                (*libcc2rs::get_lazy(&raw mut out_46)).as_mut_ptr() as *const ::libc::c_void;
+            let _p: *const ::libc::c_void = (*&mut (*libcc2rs::get_lazy(&raw mut out_46)).value)
+                .as_mut_ptr() as *const ::libc::c_void;
             let _n: u64 = ::std::mem::size_of::<[u8; 1024]>() as u64;
             hash_35(_p, _n)
         },
     );
     clear_49();
     _mm512_mask_cvtsepi64_storeu_epi8_6(
-        ((*libcc2rs::get_lazy(&raw mut out_46))
+        ((*&mut (*libcc2rs::get_lazy(&raw mut out_46)).value)
             .as_mut_ptr()
             .offset((67) as isize)) as *mut ::libc::c_void,
         182 as u8,
@@ -1342,15 +1342,15 @@ pub unsafe fn part0_51() {
         (c"%s %llx\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
         c"_mm512_mask_cvtsepi64_storeu_epi8".as_ptr().cast_mut(),
         {
-            let _p: *const ::libc::c_void =
-                (*libcc2rs::get_lazy(&raw mut out_46)).as_mut_ptr() as *const ::libc::c_void;
+            let _p: *const ::libc::c_void = (*&mut (*libcc2rs::get_lazy(&raw mut out_46)).value)
+                .as_mut_ptr() as *const ::libc::c_void;
             let _n: u64 = ::std::mem::size_of::<[u8; 1024]>() as u64;
             hash_35(_p, _n)
         },
     );
     clear_49();
     _mm_mask_cvtusepi64_storeu_epi8_21(
-        ((*libcc2rs::get_lazy(&raw mut out_46))
+        ((*&mut (*libcc2rs::get_lazy(&raw mut out_46)).value)
             .as_mut_ptr()
             .offset((67) as isize)) as *mut ::libc::c_void,
         182 as u8,
@@ -1360,15 +1360,15 @@ pub unsafe fn part0_51() {
         (c"%s %llx\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
         c"_mm_mask_cvtusepi64_storeu_epi8".as_ptr().cast_mut(),
         {
-            let _p: *const ::libc::c_void =
-                (*libcc2rs::get_lazy(&raw mut out_46)).as_mut_ptr() as *const ::libc::c_void;
+            let _p: *const ::libc::c_void = (*&mut (*libcc2rs::get_lazy(&raw mut out_46)).value)
+                .as_mut_ptr() as *const ::libc::c_void;
             let _n: u64 = ::std::mem::size_of::<[u8; 1024]>() as u64;
             hash_35(_p, _n)
         },
     );
     clear_49();
     _mm_mask_cvtepi16_storeu_epi8_28(
-        ((*libcc2rs::get_lazy(&raw mut out_46))
+        ((*&mut (*libcc2rs::get_lazy(&raw mut out_46)).value)
             .as_mut_ptr()
             .offset((67) as isize)) as *mut ::libc::c_void,
         182 as u8,
@@ -1378,8 +1378,8 @@ pub unsafe fn part0_51() {
         (c"%s %llx\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
         c"_mm_mask_cvtepi16_storeu_epi8".as_ptr().cast_mut(),
         {
-            let _p: *const ::libc::c_void =
-                (*libcc2rs::get_lazy(&raw mut out_46)).as_mut_ptr() as *const ::libc::c_void;
+            let _p: *const ::libc::c_void = (*&mut (*libcc2rs::get_lazy(&raw mut out_46)).value)
+                .as_mut_ptr() as *const ::libc::c_void;
             let _n: u64 = ::std::mem::size_of::<[u8; 1024]>() as u64;
             hash_35(_p, _n)
         },
@@ -1391,7 +1391,7 @@ pub unsafe fn part0_51() {
         let mut x_: u8 = _kortest_mask32_u8_25(
             2590726083_u32,
             2590726084_u32,
-            (*libcc2rs::get_lazy(&raw mut out_46)).as_mut_ptr(),
+            (*&mut (*libcc2rs::get_lazy(&raw mut out_46)).value).as_mut_ptr(),
         );
         libc::printf(
             (c"%s %llx\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
@@ -1407,8 +1407,8 @@ pub unsafe fn part0_51() {
         (c"%s %llx\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
         c"_kortest_mask32_u8".as_ptr().cast_mut(),
         {
-            let _p: *const ::libc::c_void =
-                (*libcc2rs::get_lazy(&raw mut out_46)).as_mut_ptr() as *const ::libc::c_void;
+            let _p: *const ::libc::c_void = (*&mut (*libcc2rs::get_lazy(&raw mut out_46)).value)
+                .as_mut_ptr() as *const ::libc::c_void;
             let _n: u64 = ::std::mem::size_of::<[u8; 1024]>() as u64;
             hash_35(_p, _n)
         },
@@ -1417,7 +1417,7 @@ pub unsafe fn part0_51() {
     'loop_: while __do_while || (false) {
         __do_while = false;
         let mut x_: u16 = _load_mask16_7(
-            ((*libcc2rs::get_lazy(&raw mut mem_34))
+            ((*&mut (*libcc2rs::get_lazy(&raw mut mem_34)).value)
                 .as_mut_ptr()
                 .offset((8) as isize)) as *mut u16,
         );
@@ -1433,7 +1433,7 @@ pub unsafe fn part0_51() {
     }
     clear_49();
     _store_mask8_27(
-        ((*libcc2rs::get_lazy(&raw mut out_46))
+        ((*&mut (*libcc2rs::get_lazy(&raw mut out_46)).value)
             .as_mut_ptr()
             .offset((8) as isize)) as *mut u8,
         182 as u8,
@@ -1442,15 +1442,15 @@ pub unsafe fn part0_51() {
         (c"%s %llx\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
         c"_store_mask8".as_ptr().cast_mut(),
         {
-            let _p: *const ::libc::c_void =
-                (*libcc2rs::get_lazy(&raw mut out_46)).as_mut_ptr() as *const ::libc::c_void;
+            let _p: *const ::libc::c_void = (*&mut (*libcc2rs::get_lazy(&raw mut out_46)).value)
+                .as_mut_ptr() as *const ::libc::c_void;
             let _n: u64 = ::std::mem::size_of::<[u8; 1024]>() as u64;
             hash_35(_p, _n)
         },
     );
     clear_49();
     _mm512_stream_ps_9(
-        ((*libcc2rs::get_lazy(&raw mut out_46))
+        ((*&mut (*libcc2rs::get_lazy(&raw mut out_46)).value)
             .as_mut_ptr()
             .offset((64) as isize)) as *mut ::libc::c_void,
         F5_39(1),
@@ -1459,8 +1459,8 @@ pub unsafe fn part0_51() {
         (c"%s %llx\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
         c"_mm512_stream_ps".as_ptr().cast_mut(),
         {
-            let _p: *const ::libc::c_void =
-                (*libcc2rs::get_lazy(&raw mut out_46)).as_mut_ptr() as *const ::libc::c_void;
+            let _p: *const ::libc::c_void = (*&mut (*libcc2rs::get_lazy(&raw mut out_46)).value)
+                .as_mut_ptr() as *const ::libc::c_void;
             let _n: u64 = ::std::mem::size_of::<[u8; 1024]>() as u64;
             hash_35(_p, _n)
         },
@@ -1469,7 +1469,7 @@ pub unsafe fn part0_51() {
     'loop_: while __do_while || (false) {
         __do_while = false;
         let mut x_: ::libcc2rs::Vector<[i64; 8], ::libcc2rs::Align64> = _mm512_stream_load_si512_8(
-            (((*libcc2rs::get_lazy(&raw mut mem_34))
+            (((*&mut (*libcc2rs::get_lazy(&raw mut mem_34)).value)
                 .as_mut_ptr()
                 .offset((64) as isize)) as *mut ::libc::c_void)
                 .cast_const(),
@@ -1495,7 +1495,7 @@ pub unsafe fn part0_51() {
             _mm512_mask_expandloadu_ps_10(
                 F5_39(0),
                 42678 as u16,
-                (((*libcc2rs::get_lazy(&raw mut mem_34))
+                (((*&mut (*libcc2rs::get_lazy(&raw mut mem_34)).value)
                     .as_mut_ptr()
                     .offset((67) as isize)) as *mut ::libc::c_void)
                     .cast_const(),
@@ -1516,7 +1516,7 @@ pub unsafe fn part0_51() {
     }
     clear_49();
     _mm256_mask_compressstoreu_epi32_18(
-        ((*libcc2rs::get_lazy(&raw mut out_46))
+        ((*&mut (*libcc2rs::get_lazy(&raw mut out_46)).value)
             .as_mut_ptr()
             .offset((67) as isize)) as *mut ::libc::c_void,
         182 as u8,
@@ -1526,8 +1526,8 @@ pub unsafe fn part0_51() {
         (c"%s %llx\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
         c"_mm256_mask_compressstoreu_epi32".as_ptr().cast_mut(),
         {
-            let _p: *const ::libc::c_void =
-                (*libcc2rs::get_lazy(&raw mut out_46)).as_mut_ptr() as *const ::libc::c_void;
+            let _p: *const ::libc::c_void = (*&mut (*libcc2rs::get_lazy(&raw mut out_46)).value)
+                .as_mut_ptr() as *const ::libc::c_void;
             let _n: u64 = ::std::mem::size_of::<[u8; 1024]>() as u64;
             hash_35(_p, _n)
         },
@@ -1539,7 +1539,7 @@ pub unsafe fn part0_51() {
         let mut x_: u8 = _ktest_mask8_u8_26(
             181 as u8,
             182 as u8,
-            (*libcc2rs::get_lazy(&raw mut out_46)).as_mut_ptr(),
+            (*&mut (*libcc2rs::get_lazy(&raw mut out_46)).value).as_mut_ptr(),
         );
         libc::printf(
             (c"%s %llx\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
@@ -1555,8 +1555,8 @@ pub unsafe fn part0_51() {
         (c"%s %llx\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
         c"_ktest_mask8_u8".as_ptr().cast_mut(),
         {
-            let _p: *const ::libc::c_void =
-                (*libcc2rs::get_lazy(&raw mut out_46)).as_mut_ptr() as *const ::libc::c_void;
+            let _p: *const ::libc::c_void = (*&mut (*libcc2rs::get_lazy(&raw mut out_46)).value)
+                .as_mut_ptr() as *const ::libc::c_void;
             let _n: u64 = ::std::mem::size_of::<[u8; 1024]>() as u64;
             hash_35(_p, _n)
         },
@@ -1574,7 +1574,7 @@ pub unsafe fn part0_51() {
                         .offset((3) as isize)) as *const ::libc::c_void)
                         as *const ::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>),
                 ),
-                (((*libcc2rs::get_lazy(&raw mut mem_34))
+                (((*&mut (*libcc2rs::get_lazy(&raw mut mem_34)).value)
                     .as_mut_ptr()
                     .offset((64) as isize)) as *mut ::libc::c_void)
                     .cast_const(),
@@ -1606,7 +1606,7 @@ pub unsafe fn part0_51() {
                         .as_mut_ptr()
                         .offset((3) as isize)) as *const ::libc::c_void,
                 ),
-                (((*libcc2rs::get_lazy(&raw mut mem_34))
+                (((*&mut (*libcc2rs::get_lazy(&raw mut mem_34)).value)
                     .as_mut_ptr()
                     .offset((64) as isize)) as *mut ::libc::c_void)
                     .cast_const(),
@@ -1628,7 +1628,7 @@ pub unsafe fn part0_51() {
     }
     clear_49();
     _mm512_i64scatter_epi64_12(
-        ((*libcc2rs::get_lazy(&raw mut out_46))
+        ((*&mut (*libcc2rs::get_lazy(&raw mut out_46)).value)
             .as_mut_ptr()
             .offset((64) as isize)) as *mut ::libc::c_void,
         _mm512_loadu_si512_2(
@@ -1643,15 +1643,15 @@ pub unsafe fn part0_51() {
         (c"%s %llx\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
         c"_mm512_i64scatter_epi64".as_ptr().cast_mut(),
         {
-            let _p: *const ::libc::c_void =
-                (*libcc2rs::get_lazy(&raw mut out_46)).as_mut_ptr() as *const ::libc::c_void;
+            let _p: *const ::libc::c_void = (*&mut (*libcc2rs::get_lazy(&raw mut out_46)).value)
+                .as_mut_ptr() as *const ::libc::c_void;
             let _n: u64 = ::std::mem::size_of::<[u8; 1024]>() as u64;
             hash_35(_p, _n)
         },
     );
     clear_49();
     _mm256_mask_i64scatter_pd_22(
-        ((*libcc2rs::get_lazy(&raw mut out_46))
+        ((*&mut (*libcc2rs::get_lazy(&raw mut out_46)).value)
             .as_mut_ptr()
             .offset((64) as isize)) as *mut ::libc::c_void,
         182 as u8,
@@ -1668,8 +1668,8 @@ pub unsafe fn part0_51() {
         (c"%s %llx\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
         c"_mm256_mask_i64scatter_pd".as_ptr().cast_mut(),
         {
-            let _p: *const ::libc::c_void =
-                (*libcc2rs::get_lazy(&raw mut out_46)).as_mut_ptr() as *const ::libc::c_void;
+            let _p: *const ::libc::c_void = (*&mut (*libcc2rs::get_lazy(&raw mut out_46)).value)
+                .as_mut_ptr() as *const ::libc::c_void;
             let _n: u64 = ::std::mem::size_of::<[u8; 1024]>() as u64;
             hash_35(_p, _n)
         },
@@ -1683,7 +1683,7 @@ pub unsafe fn part0_51() {
                     .as_mut_ptr()
                     .offset((3) as isize)) as *const ::libc::c_void,
             ),
-            (((*libcc2rs::get_lazy(&raw mut mem_34))
+            (((*&mut (*libcc2rs::get_lazy(&raw mut mem_34)).value)
                 .as_mut_ptr()
                 .offset((64) as isize)) as *mut ::libc::c_void)
                 .cast_const(),
@@ -1715,7 +1715,7 @@ pub unsafe fn part0_51() {
                         .as_mut_ptr()
                         .offset((3) as isize)) as *const ::libc::c_void,
                 ),
-                (((*libcc2rs::get_lazy(&raw mut mem_34))
+                (((*&mut (*libcc2rs::get_lazy(&raw mut mem_34)).value)
                     .as_mut_ptr()
                     .offset((64) as isize)) as *mut ::libc::c_void)
                     .cast_const(),
@@ -1737,7 +1737,7 @@ pub unsafe fn part0_51() {
     }
     clear_49();
     _mm512_i32loscatter_epi64_16(
-        ((*libcc2rs::get_lazy(&raw mut out_46))
+        ((*&mut (*libcc2rs::get_lazy(&raw mut out_46)).value)
             .as_mut_ptr()
             .offset((64) as isize)) as *mut ::libc::c_void,
         _mm512_loadu_si512_2(
@@ -1752,15 +1752,15 @@ pub unsafe fn part0_51() {
         (c"%s %llx\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
         c"_mm512_i32loscatter_epi64".as_ptr().cast_mut(),
         {
-            let _p: *const ::libc::c_void =
-                (*libcc2rs::get_lazy(&raw mut out_46)).as_mut_ptr() as *const ::libc::c_void;
+            let _p: *const ::libc::c_void = (*&mut (*libcc2rs::get_lazy(&raw mut out_46)).value)
+                .as_mut_ptr() as *const ::libc::c_void;
             let _n: u64 = ::std::mem::size_of::<[u8; 1024]>() as u64;
             hash_35(_p, _n)
         },
     );
     clear_49();
     _mm512_mask_i32loscatter_pd_15(
-        ((*libcc2rs::get_lazy(&raw mut out_46))
+        ((*&mut (*libcc2rs::get_lazy(&raw mut out_46)).value)
             .as_mut_ptr()
             .offset((64) as isize)) as *mut ::libc::c_void,
         182 as u8,
@@ -1776,8 +1776,8 @@ pub unsafe fn part0_51() {
         (c"%s %llx\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
         c"_mm512_mask_i32loscatter_pd".as_ptr().cast_mut(),
         {
-            let _p: *const ::libc::c_void =
-                (*libcc2rs::get_lazy(&raw mut out_46)).as_mut_ptr() as *const ::libc::c_void;
+            let _p: *const ::libc::c_void = (*&mut (*libcc2rs::get_lazy(&raw mut out_46)).value)
+                .as_mut_ptr() as *const ::libc::c_void;
             let _n: u64 = ::std::mem::size_of::<[u8; 1024]>() as u64;
             hash_35(_p, _n)
         },

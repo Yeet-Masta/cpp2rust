@@ -19,6 +19,8 @@ inline constexpr llvm::StringLiteral kRulesBuffer = "<cpp2rust-rules>";
 // cpp2rust/library, the parts of the standard library that are written in C++
 // and translated with the program.
 bool IsInLibraryHeader(const clang::Decl *decl);
+bool IsInLibraryHeader(const clang::SourceManager &src_mgr,
+                       clang::SourceLocation loc);
 
 // The declarations of those headers that a translation unit uses, directly or
 // not. Only they are translated.

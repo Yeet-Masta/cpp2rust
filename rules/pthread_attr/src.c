@@ -5,6 +5,7 @@
 #define _GNU_SOURCE
 #include <pthread.h>
 #include <semaphore.h>
+#include <signal.h>
 #include <time.h>
 
 int f1(const pthread_attr_t *a0, int *a1) {
@@ -185,4 +186,24 @@ int f102(pthread_attr_t *a0, int a1, int *a2) {
 }
 
 int f103(pthread_t a0, int a1) { return pthread_setschedprio(a0, a1); }
+
+int f104(pthread_attr_t *a0, int a1, size_t a2, void *a3) {
+  return __cpp2rust_attr_affinity(a0, a1, a2, a3);
+}
+
+int f105(pthread_attr_t *a0, int a1, int a2, unsigned long *a3) {
+  return __cpp2rust_attr_sigmask(a0, a1, a2, a3);
+}
+
+int f106(unsigned long a0, int a1, unsigned long a2) {
+  return __cpp2rust_pthread_sigqueue(a0, a1, a2);
+}
+
+int f107(pthread_attr_t *a0, void *a1) {
+  return pthread_attr_setstackaddr(a0, a1);
+}
+
+int f108(const pthread_attr_t *a0, void **a1) {
+  return pthread_attr_getstackaddr(a0, a1);
+}
 #endif

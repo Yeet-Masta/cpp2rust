@@ -172,7 +172,7 @@ pub fn simple_10() -> i32 {
             _ => unreachable!(),
         }
     }
-    panic!("ub: non-void function does not return a value")
+    0_i32
 }
 pub fn counted_11() -> i32 {
     let count: Value<i32> = Rc::new(RefCell::new(0_i32));
@@ -199,7 +199,7 @@ pub fn counted_11() -> i32 {
                                     match libcc2rs::c_stdout().write_stream(&__bytes)
                                         == __bytes.len()
                                     {
-                                        true => 0,
+                                        true => __bytes.len() as i32,
                                         false => -1,
                                     }
                                 };
@@ -213,7 +213,7 @@ pub fn counted_11() -> i32 {
                                     match libcc2rs::c_stdout().write_stream(&__bytes)
                                         == __bytes.len()
                                     {
-                                        true => 0,
+                                        true => __bytes.len() as i32,
                                         false => -1,
                                     }
                                 };
@@ -227,7 +227,7 @@ pub fn counted_11() -> i32 {
                                     match libcc2rs::c_stdout().write_stream(&__bytes)
                                         == __bytes.len()
                                     {
-                                        true => 0,
+                                        true => __bytes.len() as i32,
                                         false => -1,
                                     }
                                 };
@@ -261,7 +261,7 @@ pub fn counted_11() -> i32 {
             _ => unreachable!(),
         }
     }
-    panic!("ub: non-void function does not return a value")
+    0_i32
 }
 pub fn in_loop_12() -> i32 {
     let total: Value<i32> = Rc::new(RefCell::new(0_i32));
@@ -318,7 +318,7 @@ pub fn in_loop_12() -> i32 {
             _ => unreachable!(),
         }
     }
-    panic!("ub: non-void function does not return a value")
+    0_i32
 }
 #[derive(Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(40)]
@@ -404,7 +404,7 @@ pub fn nested_15(mut s: Ptr<i8>) -> i32 {
             _ => unreachable!(),
         }
     }
-    panic!("ub: non-void function does not return a value")
+    0_i32
 }
 pub fn handler_16(mut s: i32) {
     {
@@ -451,7 +451,7 @@ pub fn from_signal_17() -> i32 {
             _ => unreachable!(),
         }
     }
-    panic!("ub: non-void function does not return a value")
+    0_i32
 }
 pub fn loops_18() -> i32 {
     let __jumps = ::libcc2rs::JumpFrame::new();
@@ -487,7 +487,7 @@ pub fn loops_18() -> i32 {
             _ => unreachable!(),
         }
     }
-    panic!("ub: non-void function does not return a value")
+    0_i32
 }
 thread_local!(
     static n_19: Value<i32> = Rc::new(RefCell::new(0_i32));
@@ -510,7 +510,7 @@ pub fn none_20() {
                                 (Ptr::<i8>::from_string_literal(b"back")).to_c_u8_bytes();
                             __bytes.push(b'\n');
                             match libcc2rs::c_stdout().write_stream(&__bytes) == __bytes.len() {
-                                true => 0,
+                                true => __bytes.len() as i32,
                                 false => -1,
                             }
                         };

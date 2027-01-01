@@ -29,7 +29,7 @@ pub fn test_fputc_fputs_0() {
         match (Ptr::<i8>::from_string_literal(b"BCD\n"))
             .with_c_bytes(|__bytes| (fp).write_stream(__bytes) == __bytes.len())
         {
-            true => 0,
+            true => 1,
             false => -1,
         } >= 0
     );
@@ -88,7 +88,7 @@ pub fn test_puts_1() {
             let mut __bytes = (Ptr::<i8>::from_string_literal(b"hello from puts")).to_c_u8_bytes();
             __bytes.push(b'\n');
             match libcc2rs::c_stdout().write_stream(&__bytes) == __bytes.len() {
-                true => 0,
+                true => __bytes.len() as i32,
                 false => -1,
             }
         } >= 0
@@ -108,7 +108,7 @@ pub fn test_fgets_getc_2() {
         match (Ptr::<i8>::from_string_literal(b"line1\nline2\n"))
             .with_c_bytes(|__bytes| (fp).write_stream(__bytes) == __bytes.len())
         {
-            true => 0,
+            true => 1,
             false => -1,
         } >= 0
     );
@@ -346,7 +346,7 @@ pub fn test_fgets_size_one_and_error_flag_3() {
         match (Ptr::<i8>::from_string_literal(b"line1\n"))
             .with_c_bytes(|__bytes| (fp).write_stream(__bytes) == __bytes.len())
         {
-            true => 0,
+            true => 1,
             false => -1,
         } >= 0
     );
@@ -404,7 +404,7 @@ pub fn test_fgets_size_one_and_error_flag_3() {
         match (Ptr::<i8>::from_string_literal(b"x"))
             .with_c_bytes(|__bytes| (fp).write_stream(__bytes) == __bytes.len())
         {
-            true => 0,
+            true => 1,
             false => -1,
         } == (-1_i32)
     );
@@ -479,29 +479,15 @@ pub fn test_freopen_4() {
         match (Ptr::<i8>::from_string_literal(b"hello"))
             .with_c_bytes(|__bytes| (fp).write_stream(__bytes) == __bytes.len())
         {
-            true => 0,
+            true => 1,
             false => -1,
         } >= 0
     );
-    let mut fp2: Ptr<CFile> = {
-        let __old = (fp).with(|__f| __f.fd);
-        match __old {
-            0..=2 => {}
-            __fd => {
-                FdRegistry::close(__fd);
-            }
-        }
-        match CFile::open(
-            &(path).to_c_u8_bytes(),
-            &(Ptr::<i8>::from_string_literal(b"rb")).to_c_u8_bytes(),
-        ) {
-            Some(__f) => {
-                (fp).write(__f);
-                (fp).clone()
-            }
-            None => Ptr::null(),
-        }
-    };
+    let mut fp2: Ptr<CFile> = libcc2rs::c_freopen(
+        (path).clone(),
+        Ptr::<i8>::from_string_literal(b"rb"),
+        (fp).clone(),
+    );
     assert!(!((fp2).is_null()));
     let buf: Value<Box<[i8]>> = Rc::new(RefCell::new(Box::<[_]>::from([0_i8; 8])));
     assert!(libcc2rs::c_fread((buf.decay()).to_any(), 1_usize, 8_usize, (fp2).clone()) == 5_usize);
@@ -536,7 +522,7 @@ pub fn test_fseeko_5() {
         match (Ptr::<i8>::from_string_literal(b"hello world"))
             .with_c_bytes(|__bytes| (fp).write_stream(__bytes) == __bytes.len())
         {
-            true => 0,
+            true => 1,
             false => -1,
         } >= 0
     );
@@ -603,7 +589,7 @@ pub fn test_rename_6() {
         match (Ptr::<i8>::from_string_literal(b"data"))
             .with_c_bytes(|__bytes| (fp).write_stream(__bytes) == __bytes.len())
         {
-            true => 0,
+            true => 1,
             false => -1,
         } >= 0
     );
@@ -669,12 +655,12 @@ pub fn test_setvbuf_7() {
         None => Ptr::null(),
     };
     assert!(!((fp).is_null()));
-    assert!(0 == 0);
+    assert!(libcc2rs::c_setvbuf((fp).clone(), 2) == 0);
     assert!(
         match (Ptr::<i8>::from_string_literal(b"x"))
             .with_c_bytes(|__bytes| (fp).write_stream(__bytes) == __bytes.len())
         {
-            true => 0,
+            true => 1,
             false => -1,
         } >= 0
     );

@@ -14,8 +14,10 @@
 #define timer_gettime(timer, value) __system_timer_gettime(timer, value)
 #define timer_getoverrun(timer) __system_timer_getoverrun(timer)
 #define getdate(string) __system_getdate(string)
+#define strptime_l __system_strptime_l
 #include_next <time.h>
 #undef getdate
+#undef strptime_l
 #undef timer_create
 #undef timer_delete
 #undef timer_settime
@@ -42,12 +44,15 @@ int __cpp2rust_timer_settime(long id, int flags, const long *time, long *old);
 int __cpp2rust_timer_gettime(long id, long *time);
 int __cpp2rust_timer_getoverrun(long id);
 extern void *malloc(size_t) __THROW;
+#ifdef __USE_GNU
+extern locale_t uselocale(locale_t) __THROW;
+#endif
 #ifdef __cplusplus
 }
 #endif
 
 // Not a system header, even if one includes it.
-# 51 "time.h"
+# 56 "time.h"
 struct __cpp2rust_timer_event {
   void (*function)(__sigval_t);
   __sigval_t value;
@@ -138,5 +143,15 @@ static inline struct tm *getdate(const char *string) {
   return &result;
 }
 #endif
+#endif
+
+#ifdef __USE_GNU
+static inline char *strptime_l(const char *string, const char *format,
+                               struct tm *time, locale_t locale) {
+  locale_t old = uselocale(locale);
+  char *end = strptime(string, format, time);
+  uselocale(old);
+  return end;
+}
 #endif
 #endif

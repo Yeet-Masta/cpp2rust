@@ -42,8 +42,18 @@ match ({}, &mut (flags.__bits0)) {
 ```
 
 The array has the padding that follows the bit-fields, so that the next field is
-at the same offset as in C++. The bit-fields of a union are translated as in the
-refcount model.
+at the same offset as in C++. A bit-field of a union has an array of its own, as
+all of them start at the first bit:
+
+```rust
+#[repr(C, align(4))]
+pub union U {
+    pub all: i32,
+    pub low: [u8; 1],
+}
+
+u.low.bits::<i32>(0, 3)
+```
 
 ## Refcount model
 
@@ -66,3 +76,14 @@ pub struct Flags {
 
 As in C++, there are no pointers to bit-fields. They are assigned through a
 pointer to the struct.
+
+The accessor of a bit-field of a union returns a `BitsPtr`, which reads and
+writes the lowest bits of the bytes of the union:
+
+```rust
+impl U {
+    pub fn low(this: Ptr<Self>) -> BitsPtr<i32> {
+        BitsPtr::new(this.reinterpret_cast(), 3)
+    }
+}
+```

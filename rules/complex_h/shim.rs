@@ -70,6 +70,12 @@ unsafe extern "C" {
     pub safe fn c_clog(z: Complex<f64>) -> Complex<f64>;
     #[link_name = "clogf"]
     pub safe fn c_clogf(z: Complex<f32>) -> Complex<f32>;
+    #[cfg(target_os = "linux")]
+    #[link_name = "clog10"]
+    pub safe fn c_clog10(z: Complex<f64>) -> Complex<f64>;
+    #[cfg(target_os = "linux")]
+    #[link_name = "clog10f"]
+    pub safe fn c_clog10f(z: Complex<f32>) -> Complex<f32>;
     #[link_name = "csqrt"]
     pub safe fn c_csqrt(z: Complex<f64>) -> Complex<f64>;
     #[link_name = "csqrtf"]

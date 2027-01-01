@@ -11,19 +11,16 @@ pub static mut do_bind_0: std::cell::LazyCell<
     Option<unsafe fn(i32, *const libc::sockaddr, libc::socklen_t) -> i32>,
 > = std::cell::LazyCell::new(|| unsafe {
     Some(bind_pointer_1 as unsafe fn(i32, *const libc::sockaddr, libc::socklen_t) -> i32)
-        as Option<unsafe fn(i32, *const libc::sockaddr, libc::socklen_t) -> i32>
 });
 pub static mut do_connect_2: std::cell::LazyCell<
     Option<unsafe fn(i32, *const libc::sockaddr, libc::socklen_t) -> i32>,
 > = std::cell::LazyCell::new(|| unsafe {
     Some(connect_pointer_3 as unsafe fn(i32, *const libc::sockaddr, libc::socklen_t) -> i32)
-        as Option<unsafe fn(i32, *const libc::sockaddr, libc::socklen_t) -> i32>
 });
 pub static mut do_name_4: std::cell::LazyCell<
     Option<unsafe fn(i32, *mut libc::sockaddr, *mut libc::socklen_t) -> i32>,
 > = std::cell::LazyCell::new(|| unsafe {
     Some(getsockname_pointer_5 as unsafe fn(i32, *mut libc::sockaddr, *mut libc::socklen_t) -> i32)
-        as Option<unsafe fn(i32, *mut libc::sockaddr, *mut libc::socklen_t) -> i32>
 });
 pub fn main() {
     unsafe {

@@ -191,7 +191,7 @@ pub unsafe fn fgetspent_r_3(
             return 0;
         };
     }
-    panic!("ub: non-void function does not return a value")
+    0_i32
 }
 pub unsafe fn sgetspent_4(mut string: *const libc::c_char) -> *mut spwd {
     let mut size: usize = (libc::strlen(string)).wrapping_add(1_usize);

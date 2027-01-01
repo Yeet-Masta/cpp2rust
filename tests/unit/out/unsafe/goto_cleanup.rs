@@ -24,7 +24,7 @@ pub unsafe fn early_0(mut n: i32) -> i32 {
             return ((ret) + (intentionally_const_var)) - (intentionally_const_var);
         }
     });
-    panic!("ub: non-void function does not return a value")
+    0_i32
 }
 pub unsafe fn from_loop_1(mut n: i32) -> i32 {
     let mut ret: i32 = 0_i32;
@@ -50,7 +50,7 @@ pub unsafe fn from_loop_1(mut n: i32) -> i32 {
             return ret;
         }
     });
-    panic!("ub: non-void function does not return a value")
+    0_i32
 }
 pub unsafe fn from_switch_2(mut n: i32) -> i32 {
     let mut ret: i32 = 0_i32;
@@ -75,7 +75,7 @@ pub unsafe fn from_switch_2(mut n: i32) -> i32 {
             return ret;
         }
     });
-    panic!("ub: non-void function does not return a value")
+    0_i32
 }
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
@@ -99,7 +99,7 @@ pub unsafe fn via_pointer_3(mut w: *mut wrapper, mut fail: i32) -> i32 {
             return ret;
         }
     });
-    panic!("ub: non-void function does not return a value")
+    0_i32
 }
 pub unsafe fn via_arrays_4(mut fail: i32) -> i32 {
     let mut ret: i32 = 0_i32;
@@ -123,7 +123,7 @@ pub unsafe fn via_arrays_4(mut fail: i32) -> i32 {
             return ret;
         }
     });
-    panic!("ub: non-void function does not return a value")
+    0_i32
 }
 pub fn main() {
     unsafe {

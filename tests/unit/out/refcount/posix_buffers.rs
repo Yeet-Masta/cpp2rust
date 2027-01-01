@@ -337,7 +337,7 @@ pub fn write_file_20(mut path: Ptr<i8>, mut text: Ptr<i8>) {
         None => Ptr::null(),
     };
     match (text).with_c_bytes(|__bytes| (f).write_stream(__bytes) == __bytes.len()) {
-        true => 0,
+        true => 1,
         false => -1,
     };
     libcc2rs::c_fclose((f).clone());
@@ -681,7 +681,7 @@ pub fn files_and_ids_24() {
         Some(__f) => Ptr::alloc(__f),
         None => Ptr::null(),
     };
-    libcc2rs::c_use_file((f).clone());
+    libcc2rs::c_setvbuf((f).clone(), ::libc::_IOLBF);
     libcc2rs::c_putw(123456789, (f).clone());
     (f).with_mut(|__f| __f.rewind());
     printf!(b"%d\n", libcc2rs::c_getw((f).clone()));

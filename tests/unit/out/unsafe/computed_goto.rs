@@ -359,7 +359,7 @@ pub unsafe fn run_1(mut code: *const i32) -> i32 {
                 / ::std::mem::size_of::<i32>().cast_signed()) as i64) as i32;
         }
     });
-    panic!("ub: non-void function does not return a value")
+    0_i32
 }
 static mut table_2: std::cell::LazyCell<[*mut ::libc::c_void; 8]> =
     std::cell::LazyCell::new(|| unsafe {
@@ -415,7 +415,7 @@ pub unsafe fn offsets_3(mut n: i32) -> i32 {
             }
         });
     }
-    panic!("ub: non-void function does not return a value")
+    0_i32
 }
 static mut table_4: std::cell::LazyCell<[i32; 3]> = std::cell::LazyCell::new(|| unsafe {
     [
@@ -475,7 +475,7 @@ pub unsafe fn state_5(mut s: *const libc::c_char) -> *const libc::c_char {
             return s;
         }
     });
-    panic!("ub: non-void function does not return a value")
+    std::ptr::null()
 }
 pub fn main() {
     unsafe {

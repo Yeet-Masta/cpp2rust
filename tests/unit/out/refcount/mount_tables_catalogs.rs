@@ -248,7 +248,7 @@ pub fn getmntent_r_4(
         ) as i32);
         return result;
     }
-    panic!("ub: non-void function does not return a value")
+    Ptr::<mntent>::null()
 }
 pub fn getmntent_5(mut stream: Ptr<CFile>) -> Ptr<mntent> {
     return {
@@ -891,7 +891,7 @@ fn main_0() -> i32 {
     match (Ptr::<i8>::from_string_literal(b"# comment\n\n  x y z defaults\n"))
         .with_c_bytes(|__bytes| (f).write_stream(__bytes) == __bytes.len())
     {
-        true => 0,
+        true => 1,
         false => -1,
     };
     (f).with_mut(|__f| __f.rewind());
@@ -936,7 +936,7 @@ fn main_0() -> i32 {
         match (line.decay())
             .with_c_bytes(|__bytes| (libcc2rs::c_stdout()).write_stream(__bytes) == __bytes.len())
         {
-            true => 0,
+            true => 1,
             false => -1,
         };
     }
@@ -984,7 +984,7 @@ fn main_0() -> i32 {
         let mut __bytes = ({ ether_ntoa_12((a).clone()) }).to_c_u8_bytes();
         __bytes.push(b'\n');
         match libcc2rs::c_stdout().write_stream(&__bytes) == __bytes.len() {
-            true => 0,
+            true => __bytes.len() as i32,
             false => -1,
         }
     };
@@ -1038,7 +1038,7 @@ fn main_0() -> i32 {
     ))
     .with_c_bytes(|__bytes| (g).write_stream(__bytes) == __bytes.len())
     {
-        true => 0,
+        true => 1,
         false => -1,
     };
     libcc2rs::c_fclose((g).clone());
@@ -1073,7 +1073,7 @@ fn main_0() -> i32 {
             .to_c_u8_bytes();
         __bytes.push(b'\n');
         match libcc2rs::c_stdout().write_stream(&__bytes) == __bytes.len() {
-            true => 0,
+            true => __bytes.len() as i32,
             false => -1,
         }
     };

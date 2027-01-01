@@ -273,7 +273,7 @@ pub fn fgetspent_r_3(
             return 0;
         };
     }
-    panic!("ub: non-void function does not return a value")
+    0_i32
 }
 pub fn sgetspent_4(mut string: Ptr<i8>) -> Ptr<spwd> {
     let mut size: usize = ((string).to_c_string_iterator().count()).wrapping_add(1_usize);
@@ -944,7 +944,7 @@ pub fn shadows_36() {
     match (Ptr::<i8>::from_string_literal(b"# c\n\nbad\nold:y:1:2:3\n"))
         .with_c_bytes(|__bytes| (f).write_stream(__bytes) == __bytes.len())
     {
-        true => 0,
+        true => 1,
         false => -1,
     };
     (f).with_mut(|__f| __f.rewind());
@@ -988,7 +988,7 @@ pub fn shadows_36() {
         match (b.decay())
             .with_c_bytes(|__bytes| (libcc2rs::c_stdout()).write_stream(__bytes) == __bytes.len())
         {
-            true => 0,
+            true => 1,
             false => -1,
         };
     }

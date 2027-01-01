@@ -186,7 +186,7 @@ impl E2 {
             let mut __bytes = (Ptr::<i8>::from_string_literal(b"copy E2")).to_c_u8_bytes();
             __bytes.push(b'\n');
             match libcc2rs::c_stdout().write_stream(&__bytes) == __bytes.len() {
-                true => 0,
+                true => __bytes.len() as i32,
                 false => -1,
             }
         };
@@ -204,7 +204,7 @@ impl CopyAssignable for E2 {
             let mut __bytes = (Ptr::<i8>::from_string_literal(b"assign E2")).to_c_u8_bytes();
             __bytes.push(b'\n');
             match libcc2rs::c_stdout().write_stream(&__bytes) == __bytes.len() {
-                true => 0,
+                true => __bytes.len() as i32,
                 false => -1,
             }
         };
@@ -218,7 +218,7 @@ impl Destructible for E2 {
             let mut __bytes = (Ptr::<i8>::from_string_literal(b"~E2")).to_c_u8_bytes();
             __bytes.push(b'\n');
             match libcc2rs::c_stdout().write_stream(&__bytes) == __bytes.len() {
-                true => 0,
+                true => __bytes.len() as i32,
                 false => -1,
             }
         };

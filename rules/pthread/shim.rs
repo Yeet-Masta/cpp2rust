@@ -122,6 +122,12 @@ pub struct PthreadAttr {
     pub(crate) priority: i32,
     #[offset(32)]
     pub(crate) address: AnyPtr,
+    // A copy of the set of processors.
+    #[offset(40)]
+    pub(crate) cpus: AnyPtr,
+    // With the bit HAS_MASK, if there is one.
+    #[offset(48)]
+    pub(crate) mask: u64,
 }
 
 #[derive(
@@ -310,7 +316,19 @@ pub fn c_pthread_create(
     arg: AnyPtr,
 ) -> i32 {
     let detached = !attr.is_null() && attr.with(|attr| attr.detached == PTHREAD_CREATE_DETACHED);
+    #[cfg(target_os = "linux")]
+    let (mask, cpus) = if attr.is_null() {
+        (0, None)
+    } else {
+        attr.with(|attr| {
+            let cpus = attr.cpus.reinterpret_cast::<u8>();
+            let cpus = (!cpus.is_null()).then(|| cpus.with_slice(cpus.len(), <[u8]>::to_vec));
+            (attr.mask, cpus)
+        })
+    };
     let started = spawn_thread(move || {
+        #[cfg(target_os = "linux")]
+        crate::apply_attributes(mask, cpus);
         let id = thread_id();
         let result = run_thread(move || start.call(arg))
             .or_else(|| THREADS.with_borrow_mut(|threads| threads.exits.remove(&id)))

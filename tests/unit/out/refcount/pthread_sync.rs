@@ -223,7 +223,7 @@ pub fn consumer_17(mut p: AnyPtr) -> AnyPtr {
     libcc2rs::c_pthread_exit(<AnyPtr>::from_int(
         (sum + (mine_10.with(|rc| *rc.borrow()) as i64)) as usize,
     ));
-    panic!("ub: non-void function does not return a value")
+    AnyPtr::default()
 }
 pub fn bw_18(mut p: AnyPtr) -> AnyPtr {
     let mut r: Ptr<i32> = p.reinterpret_cast::<i32>();

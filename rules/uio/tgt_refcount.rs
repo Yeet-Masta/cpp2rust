@@ -61,3 +61,13 @@ fn f8(
 fn f9(a0: i32, a1: Ptr<Iovec>, a2: usize, a3: u32) -> isize {
     libcc2rs::c_vmsplice(a0, a1, a2, a3)
 }
+
+#[cfg(target_os = "linux")]
+fn f10(a0: i32, a1: Ptr<Iovec>, a2: i32, a3: i64, a4: i32) -> isize {
+    libcc2rs::c_preadv2(a0, a1, a2, a3, a4)
+}
+
+#[cfg(target_os = "linux")]
+fn f11(a0: i32, a1: Ptr<Iovec>, a2: i32, a3: i64, a4: i32) -> isize {
+    libcc2rs::c_pwritev2(a0, a1, a2, a3, a4)
+}
