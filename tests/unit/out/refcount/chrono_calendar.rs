@@ -4269,7 +4269,6 @@ impl std_chrono_year_month_day_last {
         };
     }
 }
-impl std_chrono_year_month_day {}
 pub fn operator_add_56(
     a: LvalueRef<Const<std_chrono_year_month_day_last>>,
     n: LvalueRef<Const<std_chrono_duration_long__std_ratio_2629746__1__>>,

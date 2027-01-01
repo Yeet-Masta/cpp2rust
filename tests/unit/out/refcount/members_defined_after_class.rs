@@ -119,8 +119,6 @@ thread_local!(
     pub static cells_0: Value<Box<[i32]>> =
         Rc::new(RefCell::new((0..8).map(|_| 0_i32).collect::<Box<[i32]>>()));
 );
-impl Handle_ {}
-impl Handle_ {}
 impl Handle_ {
     pub fn copy_assign(
         this: LvalueRef<Self>,

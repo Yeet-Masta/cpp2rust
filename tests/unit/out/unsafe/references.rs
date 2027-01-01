@@ -66,16 +66,16 @@ pub unsafe fn extended_temporaries_4(mut c: bool, mut v: i32) {
     assert!(((*(*std::cell::LazyCell::force_mut(&mut *&raw mut once_5))) == (3)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut calls_0)) == (18)));
 }
-static mut __tmp_6: std::cell::LazyCell<Pair> =
+static mut __static_tmp_0: std::cell::LazyCell<Pair> =
     std::cell::LazyCell::new(|| unsafe { make_pair_1() });
 static mut once_5: std::cell::LazyCell<*const i32> = std::cell::LazyCell::new(|| unsafe {
-    &(*(std::cell::LazyCell::force_mut(&mut *&raw mut __tmp_6))).arr[(0) as usize]
+    &(*(std::cell::LazyCell::force_mut(&mut *&raw mut __static_tmp_0))).arr[(0) as usize]
 });
-static mut __tmp_7: std::cell::LazyCell<Pair> =
+static mut __static_tmp_1: std::cell::LazyCell<Pair> =
     std::cell::LazyCell::new(|| unsafe { make_pair_1() });
 pub static mut global_field_6: std::cell::LazyCell<*const i32> =
     std::cell::LazyCell::new(|| unsafe {
-        &(*(std::cell::LazyCell::force_mut(&mut *&raw mut __tmp_7))).x
+        &(*(std::cell::LazyCell::force_mut(&mut *&raw mut __static_tmp_1))).x
     });
 pub fn main() {
     unsafe {

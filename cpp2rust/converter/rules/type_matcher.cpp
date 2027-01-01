@@ -111,7 +111,15 @@ const clang::NamedDecl *MoreSpecializedType(clang::Sema &sema,
     if (!a_tmpl && b_tmpl) {
       return a;
     }
-    return a_tmpl && !b_tmpl ? b : nullptr;
+    if (a_tmpl) {
+      return b;
+    }
+    // Two names of the same type, like size_t and std::size_t if the program
+    // has using std::size_t.
+    return sema.getSourceManager().isBeforeInTranslationUnit(a->getLocation(),
+                                                             b->getLocation())
+               ? a
+               : b;
   }
   auto a_alias = llvm::dyn_cast<clang::TypeAliasTemplateDecl>(a);
   auto b_alias = llvm::dyn_cast<clang::TypeAliasTemplateDecl>(b);

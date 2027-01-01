@@ -682,8 +682,6 @@ impl OutOfLineDefaulted {
         field!(this, v).write(field!(_a0, v).read());
     }
 }
-impl OutOfLineDefaulted {}
-impl OutOfLineDefaulted {}
 #[derive(TypeTraits, CppRecord, Destructible)]
 #[byte_size(40)]
 pub struct OutOfLineAssign {

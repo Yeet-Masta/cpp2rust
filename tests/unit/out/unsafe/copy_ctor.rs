@@ -158,7 +158,6 @@ impl OutOfLine {
         (*libcc2rs::LazyStatic::get(&raw mut copies_0)).prefix_inc();
     }
 }
-impl OutOfLine {}
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_copy_constructible]

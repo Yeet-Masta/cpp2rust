@@ -784,7 +784,7 @@ Converter::Temporary Converter::CreateTemporary(clang::Expr *init,
     }
   }
   bool is_static = extended && in_const_initializer_;
-  Temporary temporary{.name = NewTempName()};
+  Temporary temporary{.name = is_static ? NewStaticTempName() : NewTempName()};
   const auto &name = temporary.name;
   if (extended && !is_static && extending_decl_->isStaticLocal()) {
     CreateTemporaryOfGuardedStatic(temporary, init, bound_type);
@@ -9007,7 +9007,10 @@ bool Converter::VisitOffsetOfExpr(clang::OffsetOfExpr *expr) {
 }
 
 bool Converter::VisitEnumDecl(clang::EnumDecl *decl) {
-  ENSURE(decl_ids_.insert(GetID(decl)).second);
+  // Other files may define the same type.
+  if (!decl_ids_.insert(GetID(decl)).second) {
+    return false;
+  }
   if (Mapper::Contains(ctx_, ctx_.getCanonicalTagType(decl))) {
     return false;
   }
@@ -9909,6 +9912,11 @@ void Converter::ConvertCXXMethodDecls(
     bool (*predicate)(clang::CXXMethodDecl *)) {
   bool first = true;
   auto convert_method = [&](clang::CXXMethodDecl *method) {
+    // An explicit specialization outside of the class is visited there.
+    if (method->getPrimaryTemplate() && method->isOutOfLine() &&
+        !method->isTemplateInstantiation()) {
+      return;
+    }
     if (predicate(method) && !GetMethodTrait(method)) {
       if (first) {
         StrCat(signature, token::kOpenCurlyBracket);

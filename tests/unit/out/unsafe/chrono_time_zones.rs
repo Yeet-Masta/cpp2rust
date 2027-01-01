@@ -12880,7 +12880,6 @@ impl std_chrono_year_month_day_last {
         };
     }
 }
-impl std_chrono_year_month_day {}
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]

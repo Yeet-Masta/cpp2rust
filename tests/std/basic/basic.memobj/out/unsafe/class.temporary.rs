@@ -2214,7 +2214,7 @@ pub static mut first_100: libcc2rs::LazyStatic<p8_extended_order_with_statics_St
             __static
         }
     });
-static mut __tmp_129: libcc2rs::LazyStatic<p8_extended_order_with_statics_Static> =
+static mut __static_tmp_0: libcc2rs::LazyStatic<p8_extended_order_with_statics_Static> =
     libcc2rs::LazyStatic::new(|| unsafe {
         {
             let __static: p8_extended_order_with_statics_Static = {
@@ -2225,14 +2225,14 @@ static mut __tmp_129: libcc2rs::LazyStatic<p8_extended_order_with_statics_Static
             };
             libcc2rs::register_static_destructor(|| {
                 Destructible::destroy(ReferenceBinding::bind_lvalue(libcc2rs::LazyStatic::get(
-                    &raw mut __tmp_129,
+                    &raw mut __static_tmp_0,
                 )))
             });
             __static
         }
     });
 pub static mut bound_101: libcc2rs::LazyStatic<*const p8_extended_order_with_statics_Static> =
-    libcc2rs::LazyStatic::new(|| unsafe { libcc2rs::LazyStatic::get(&raw mut __tmp_129) });
+    libcc2rs::LazyStatic::new(|| unsafe { libcc2rs::LazyStatic::get(&raw mut __static_tmp_0) });
 pub static mut last_102: libcc2rs::LazyStatic<p8_extended_order_with_statics_Static> =
     libcc2rs::LazyStatic::new(|| unsafe {
         {
@@ -2263,7 +2263,7 @@ pub unsafe fn test_105() {
     );
     bind_local_103();
 }
-static mut __tmp_130: libcc2rs::LazyStatic<p8_extended_order_with_statics_Static> =
+static mut __static_tmp_1: libcc2rs::LazyStatic<p8_extended_order_with_statics_Static> =
     libcc2rs::LazyStatic::new(|| unsafe {
         {
             let __static: p8_extended_order_with_statics_Static = {
@@ -2274,14 +2274,14 @@ static mut __tmp_130: libcc2rs::LazyStatic<p8_extended_order_with_statics_Static
             };
             libcc2rs::register_static_destructor(|| {
                 Destructible::destroy(ReferenceBinding::bind_lvalue(libcc2rs::LazyStatic::get(
-                    &raw mut __tmp_130,
+                    &raw mut __static_tmp_1,
                 )))
             });
             __static
         }
     });
 static mut local_104: libcc2rs::LazyStatic<*const p8_extended_order_with_statics_Static> =
-    libcc2rs::LazyStatic::new(|| unsafe { libcc2rs::LazyStatic::get(&raw mut __tmp_130) });
+    libcc2rs::LazyStatic::new(|| unsafe { libcc2rs::LazyStatic::get(&raw mut __static_tmp_1) });
 pub fn main() {
     unsafe {
         __cpp2rust_init_globals();

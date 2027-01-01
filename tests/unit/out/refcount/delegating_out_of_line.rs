@@ -38,8 +38,6 @@ impl W {
 thread_local!(
     pub static storage_0: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 3, 4])));
 );
-impl W {}
-impl W {}
 impl Destructible for W {
     fn destroy(this: LvalueRef<Self>) {
         let this = this.as_pointer();

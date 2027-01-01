@@ -401,7 +401,7 @@ unsafe fn main_0() -> i32 {
     );
     return 0;
 }
-static mut __tmp_2: libcc2rs::LazyStatic<Vec<libc::c_char>> =
+static mut __static_tmp_0: libcc2rs::LazyStatic<Vec<libc::c_char>> =
     libcc2rs::LazyStatic::new(|| unsafe {
         {
             let __static: Vec<libc::c_char> = std::slice::from_raw_parts(
@@ -414,14 +414,14 @@ static mut __tmp_2: libcc2rs::LazyStatic<Vec<libc::c_char>> =
             .to_vec();
             libcc2rs::register_static_destructor(|| {
                 Destructible::destroy(ReferenceBinding::bind_lvalue(libcc2rs::LazyStatic::get(
-                    &raw mut __tmp_2,
+                    &raw mut __static_tmp_0,
                 )))
             });
             __static
         }
     });
 static mut ls_12: libcc2rs::LazyStatic<*const Vec<libc::c_char>> =
-    libcc2rs::LazyStatic::new(|| unsafe { libcc2rs::LazyStatic::get(&raw mut __tmp_2) });
+    libcc2rs::LazyStatic::new(|| unsafe { libcc2rs::LazyStatic::get(&raw mut __static_tmp_0) });
 pub unsafe fn destroy_object_13(mut location: *mut Vec<libc::c_char>) {
     {
         Destructible::destroy(ReferenceBinding::bind_lvalue(location));

@@ -622,8 +622,6 @@ impl OutOfLineDefaulted {
         (&raw mut (*this).v).write((*_a0).v);
     }
 }
-impl OutOfLineDefaulted {}
-impl OutOfLineDefaulted {}
 #[repr(C)]
 #[derive(TypeTraits, CppRecord, Destructible)]
 pub struct OutOfLineAssign {

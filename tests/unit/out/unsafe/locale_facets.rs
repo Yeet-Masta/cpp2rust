@@ -1691,11 +1691,6 @@ pub unsafe fn __cpp2rust_global_locale_16() -> LvalueRef<std_locale> {
     });
     return LvalueRef::bind(&mut (*&mut **libcc2rs::LazyStatic::get(&raw mut global_23)));
 }
-impl std_locale {}
-impl std_locale {}
-impl std_locale {}
-impl std_locale {}
-impl std_locale {}
 impl Destructible for std_locale {
     unsafe fn destroy(this: LvalueRef<Self>) {
         let this = (this.as_ptr() as *mut std_locale);

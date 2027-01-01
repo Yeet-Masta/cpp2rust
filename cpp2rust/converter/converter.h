@@ -322,8 +322,8 @@ public:
 
   virtual bool EmitsReprCForRecords() const { return true; }
 
-  // The instructions of inline assembly need the addresses of the objects.
-  virtual bool SupportsAssembly() const { return true; }
+  // Whether the instructions of inline assembly may access any memory.
+  virtual bool SupportsAnyAssembly() const { return true; }
 
   // Whether the struct has no fields but takes memory, as in C++, so that its
   // objects have different addresses. It is given a field, since a struct
@@ -1857,6 +1857,12 @@ protected:
   unsigned materialized_temp_id_ = 0;
   std::string NewTempName() {
     return std::format("__tmp_{}", materialized_temp_id_++);
+  }
+  // A static variable, whose name no other one of any file may have, or a local
+  // one, which can't shadow it.
+  static inline unsigned static_temp_id_ = 0;
+  std::string NewStaticTempName() {
+    return std::format("__static_tmp_{}", static_temp_id_++);
   }
   std::string *materialized_temp_bindings_ = nullptr;
 

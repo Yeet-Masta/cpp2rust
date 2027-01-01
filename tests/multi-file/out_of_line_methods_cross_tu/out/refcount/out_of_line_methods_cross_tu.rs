@@ -130,7 +130,6 @@ impl Derived {
         field!(this, factor).write(factor);
     }
 }
-impl S {}
 impl Destructible for S {
     fn destroy(this: LvalueRef<Self>) {
         let this = this.as_pointer();
@@ -151,10 +150,6 @@ impl S {
         return field!(this, v).read();
     }
 }
-impl M {}
-impl M {}
-impl M {}
-impl D {}
 impl Destructible for D {
     fn destroy(this: LvalueRef<Self>) {
         let this = this.as_pointer();
@@ -165,7 +160,6 @@ pub fn move_m_1(mut x: i32) -> i32 {
     object!(n, M::constructor_2(RvalueRef::bind(m.as_pointer())));
     return { (*n.borrow()).v };
 }
-impl Derived {}
 pub fn pair_sum_2(mut p: Ptr<Pair>) -> i32 {
     return ({ field!(p, first).read() } + { field!(p, second).read() });
 }

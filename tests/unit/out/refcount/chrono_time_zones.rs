@@ -14494,7 +14494,6 @@ impl std_chrono_year_month_day_last {
         };
     }
 }
-impl std_chrono_year_month_day {}
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]

@@ -38,8 +38,6 @@ impl W {
 }
 pub static mut storage_0: std::cell::LazyCell<[i32; 4]> =
     std::cell::LazyCell::new(|| unsafe { [1, 2, 3, 4] });
-impl W {}
-impl W {}
 impl Destructible for W {
     unsafe fn destroy(this: LvalueRef<Self>) {
         let this = (this.as_ptr() as *mut W);

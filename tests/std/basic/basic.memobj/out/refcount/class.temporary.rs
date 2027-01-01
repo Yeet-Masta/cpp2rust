@@ -2519,7 +2519,7 @@ libcc2rs::shared_static!(
     };
 );
 libcc2rs::shared_static!(
-    static __tmp_123: Value<p8_extended_order_with_statics_Static> = {
+    static __static_tmp_0: Value<p8_extended_order_with_statics_Static> = {
         let __static: Value<p8_extended_order_with_statics_Static> = Rc::new(RefCell::new({
             let __v: Value<p8_extended_order_with_statics_Static> =
                 Rc::new(RefCell::new(ZeroInitialization::zero_init()));
@@ -2528,13 +2528,13 @@ libcc2rs::shared_static!(
         }));
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(ReferenceBinding::bind_lvalue(
-                __tmp_123.with(Value::clone).as_pointer(),
+                __static_tmp_0.with(Value::clone).as_pointer(),
             ))
         });
         __static
     };
     pub static bound_101: Ptr<p8_extended_order_with_statics_Static> =
-        __tmp_123.with(Value::as_pointer);
+        __static_tmp_0.with(Value::as_pointer);
 );
 libcc2rs::shared_static!(
     pub static last_102: Value<p8_extended_order_with_statics_Static> = {
@@ -2566,7 +2566,7 @@ pub fn test_105() {
     ({ bind_local_103() });
 }
 libcc2rs::shared_static!(
-    static __tmp_124: Value<p8_extended_order_with_statics_Static> = {
+    static __static_tmp_1: Value<p8_extended_order_with_statics_Static> = {
         let __static: Value<p8_extended_order_with_statics_Static> = Rc::new(RefCell::new({
             let __v: Value<p8_extended_order_with_statics_Static> =
                 Rc::new(RefCell::new(ZeroInitialization::zero_init()));
@@ -2575,13 +2575,13 @@ libcc2rs::shared_static!(
         }));
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(ReferenceBinding::bind_lvalue(
-                __tmp_124.with(Value::clone).as_pointer(),
+                __static_tmp_1.with(Value::clone).as_pointer(),
             ))
         });
         __static
     };
     static local_104: Ptr<p8_extended_order_with_statics_Static> =
-        __tmp_124.with(Value::as_pointer);
+        __static_tmp_1.with(Value::as_pointer);
 );
 pub fn main() {
     __cpp2rust_init_globals();

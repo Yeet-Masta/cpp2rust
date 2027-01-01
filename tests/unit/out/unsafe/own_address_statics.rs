@@ -47,25 +47,28 @@ pub struct CD {
 pub struct Holder {
     pub r: *const Self_,
 }
-static mut __tmp_0: libcc2rs::LazyStatic<Box<Self_>> = libcc2rs::LazyStatic::new(|| unsafe {
-    {
-        let mut __v: Box<Self_> = Box::new(ZeroInitialization::zero_init());
-        Self_::constructor_1(&raw mut *__v);
-        __v
-    }
+static mut __static_tmp_0: libcc2rs::LazyStatic<Box<Self_>> =
+    libcc2rs::LazyStatic::new(|| unsafe {
+        {
+            let mut __v: Box<Self_> = Box::new(ZeroInitialization::zero_init());
+            Self_::constructor_1(&raw mut *__v);
+            __v
+        }
+    });
+pub static mut ext_0: libcc2rs::LazyStatic<*const Self_> = libcc2rs::LazyStatic::new(|| unsafe {
+    &mut **libcc2rs::LazyStatic::get(&raw mut __static_tmp_0)
 });
-pub static mut ext_0: libcc2rs::LazyStatic<*const Self_> =
-    libcc2rs::LazyStatic::new(|| unsafe { &mut **libcc2rs::LazyStatic::get(&raw mut __tmp_0) });
-static mut __tmp_1: libcc2rs::LazyStatic<Box<Self_>> = libcc2rs::LazyStatic::new(|| unsafe {
-    {
-        let mut __v: Box<Self_> = Box::new(ZeroInitialization::zero_init());
-        Self_::constructor_1(&raw mut *__v);
-        __v
-    }
-});
+static mut __static_tmp_1: libcc2rs::LazyStatic<Box<Self_>> =
+    libcc2rs::LazyStatic::new(|| unsafe {
+        {
+            let mut __v: Box<Self_> = Box::new(ZeroInitialization::zero_init());
+            Self_::constructor_1(&raw mut *__v);
+            __v
+        }
+    });
 pub static mut h_1: libcc2rs::LazyStatic<Holder> = libcc2rs::LazyStatic::new(|| unsafe {
     Holder {
-        r: &mut **libcc2rs::LazyStatic::get(&raw mut __tmp_1),
+        r: &mut **libcc2rs::LazyStatic::get(&raw mut __static_tmp_1),
     }
 });
 #[repr(C)]

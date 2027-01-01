@@ -1640,7 +1640,6 @@ impl Counted {
             .write((*(*libcc2rs::LazyStatic::get(&raw mut all_counted_36)).cast_const()).size());
     }
 }
-impl Counted {}
 pub unsafe fn emplace_counted_37(mut v: *mut CxxVector<Counted>) {
     &mut *CxxVector::emplace_back((v).bind_lvalue(), (<RvalueRef<i32>>::bind(&mut (1)),));
 }

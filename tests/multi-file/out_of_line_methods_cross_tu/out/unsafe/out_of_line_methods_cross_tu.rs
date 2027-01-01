@@ -125,7 +125,6 @@ impl Derived {
         (&raw mut (*this).factor).write(factor);
     }
 }
-impl S {}
 impl Destructible for S {
     unsafe fn destroy(this: LvalueRef<Self>) {
         let this = (this.as_ptr() as *mut S);
@@ -144,10 +143,6 @@ impl S {
         return (*this).v;
     }
 }
-impl M {}
-impl M {}
-impl M {}
-impl D {}
 impl Destructible for D {
     unsafe fn destroy(this: LvalueRef<Self>) {
         let this = (this.as_ptr() as *mut D);
@@ -158,7 +153,6 @@ pub unsafe fn move_m_1(mut x: i32) -> i32 {
     object!(n, M::constructor_2(RvalueRef::bind(&mut m)));
     return n.v;
 }
-impl Derived {}
 pub unsafe fn pair_sum_2(mut p: *const Pair) -> i32 {
     return (((*p).first) + ((*p).second));
 }

@@ -2416,14 +2416,12 @@ impl Destructible for W_I {
         libc::printf(c"~I%d ".as_ptr() as *const libc::c_char, ((*this).v));
     }
 }
-impl W {}
 impl Destructible for W {
     unsafe fn destroy(this: LvalueRef<Self>) {
         let this = (this.as_ptr() as *mut W);
         Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).p));
     }
 }
-impl W {}
 impl W {
     pub unsafe fn get(this: LvalueRef<Const<Self>>) -> i32 {
         let this = (this.as_ptr() as *const W);

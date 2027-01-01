@@ -1781,7 +1781,6 @@ impl Counted {
         );
     }
 }
-impl Counted {}
 pub fn emplace_counted_37(mut v: Ptr<CxxVector<Counted>>) {
     CxxVector::emplace_back(
         ((v).clone()).bind_lvalue(),

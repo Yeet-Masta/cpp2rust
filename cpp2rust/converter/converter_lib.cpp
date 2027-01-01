@@ -2819,8 +2819,47 @@ static std::string GetLexicalSpecializationID(const clang::Decl *decl) {
   return id;
 }
 
+// The mangled name of a function or type of C++ that other files may define
+// too. All the definitions are of the same entity, wherever they are.
+static std::optional<std::string> GetExternalName(const clang::Decl *decl) {
+  auto *named = clang::dyn_cast<clang::NamedDecl>(decl);
+  if (!named || !mangle_context ||
+      !decl->getASTContext().getLangOpts().CPlusPlus ||
+      decl->getParentFunctionOrMethod() || decl->isTemplated()) {
+    return std::nullopt;
+  }
+  if (auto *function = clang::dyn_cast<clang::FunctionDecl>(decl)) {
+    auto *ctor = clang::dyn_cast<clang::CXXConstructorDecl>(function);
+    if (function->isMain() || (ctor && ctor->isInheritingConstructor()) ||
+        function->getReturnType()->isUndeducedType()) {
+      return std::nullopt;
+    }
+    for (auto *context = function->getDeclContext(); context->isRecord();
+         context = context->getParent()) {
+      if (!clang::cast<clang::RecordDecl>(context)->getIdentifier()) {
+        return std::nullopt;
+      }
+    }
+    return function->isExternallyVisible()
+               ? std::optional(GetMangledName(function))
+               : std::nullopt;
+  }
+  auto *tag = clang::dyn_cast<clang::TagDecl>(decl);
+  if (!tag || !tag->getIdentifier() || !tag->isExternallyVisible()) {
+    return std::nullopt;
+  }
+  std::string name;
+  llvm::raw_string_ostream os(name);
+  mangle_context->mangleCanonicalTypeName(
+      decl->getASTContext().getCanonicalTagType(tag), os);
+  return name;
+}
+
 std::string GetID(const clang::Decl *decl) {
   assert(decl);
+  if (auto name = GetExternalName(decl)) {
+    return *std::move(name);
+  }
   return GetLexicalSpecializationID(decl) + GetLocationID(decl) +
          GetParamSignature(decl);
 }

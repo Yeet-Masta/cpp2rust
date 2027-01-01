@@ -177,7 +177,6 @@ impl OutOfLine {
         (*copies_0.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
-impl OutOfLine {}
 #[derive(TypeTraits)]
 #[is_copy_constructible]
 #[derive(CppRecord, Destructible, TriviallyDestructible, MoveAssignable)]

@@ -264,6 +264,21 @@ bool CallsPlainFunction(const clang::Expr *expr) {
          !llvm::isa<clang::CXXMethodDecl>(callee);
 }
 
+// The rule that takes less from the use, if there is one. That of
+// std::vector<T1>(std::size_t, const T1 &) is better than that of
+// std::vector<T1>(T2, T2) for iterators, which also matches two numbers.
+const clang::NamedDecl *withFewerParameters(const clang::NamedDecl *a,
+                                            const clang::NamedDecl *b) {
+  auto count = [](const clang::NamedDecl *rule) {
+    auto *tmpl = llvm::dyn_cast<clang::TemplateDecl>(rule);
+    return tmpl ? tmpl->getTemplateParameters()->size() : 0;
+  };
+  if (count(a) == count(b)) {
+    return nullptr;
+  }
+  return count(a) < count(b) ? a : b;
+}
+
 ExprMatch findExpr(const clang::Expr *use) {
   ExprMatch best;
   auto consider = [&](const RuleKeys::ExprKey &key) {
@@ -285,6 +300,9 @@ ExprMatch findExpr(const clang::Expr *use) {
                   it->second.decl->getLocation(), better->getLocation())) {
             better = it->second.decl;
           }
+        }
+        if (!better) {
+          better = withFewerParameters(it->second.decl, best.rule_decl->decl);
         }
         if (!better) {
           use->dump(llvm::errs(), sema_->Context);

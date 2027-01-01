@@ -2221,14 +2221,12 @@ impl Doc_Impl {
         std_list_std_basic_string_char__std_char_traits_char___std_allocator_char____std_allocator_std_basic_string_char__std_char_traits_char___std_allocator_char____::constructor_1(field_ptr!(this, lines)) ;
     }
 }
-impl Doc {}
 impl Destructible for Doc {
     fn destroy(this: LvalueRef<Self>) {
         let this = this.as_pointer();
         Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, p_)));
     }
 }
-impl Doc {}
 impl Doc {
     pub fn add(
         this: LvalueRef<Self>,

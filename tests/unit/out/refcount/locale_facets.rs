@@ -1866,11 +1866,6 @@ pub fn __cpp2rust_global_locale_16() -> LvalueRef<std_locale> {
     });
     return LvalueRef::bind(global_23.with(|v| v.as_pointer()));
 }
-impl std_locale {}
-impl std_locale {}
-impl std_locale {}
-impl std_locale {}
-impl std_locale {}
 impl Destructible for std_locale {
     fn destroy(this: LvalueRef<Self>) {
         let this = this.as_pointer();

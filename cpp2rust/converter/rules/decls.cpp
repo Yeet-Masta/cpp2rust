@@ -289,6 +289,11 @@ const clang::Type *GetSugar(clang::QualType type) {
           llvm::dyn_cast<clang::TypeOfExprType>(type.getTypePtr())) {
     type = typeof_type->getUnderlyingExpr()->getType();
   }
+  // A program may have using std::size_t, which the size_t of a rule then is.
+  while (auto *using_type =
+             llvm::dyn_cast<clang::UsingType>(type.getTypePtr())) {
+    type = using_type->desugar();
+  }
   if (llvm::isa<clang::TypedefType, clang::PredefinedSugarType>(
           type.getTypePtr())) {
     return type.getTypePtr();

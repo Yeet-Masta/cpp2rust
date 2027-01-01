@@ -2480,14 +2480,12 @@ impl Destructible for W_I {
         printf!(b"~I%d ", field!(this, v).read());
     }
 }
-impl W {}
 impl Destructible for W {
     fn destroy(this: LvalueRef<Self>) {
         let this = this.as_pointer();
         Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, p)));
     }
 }
-impl W {}
 impl W {
     pub fn get(this: LvalueRef<Const<Self>>) -> i32 {
         let this = this.const_cast();

@@ -47,3 +47,15 @@ macro_rules! simd {
         unsafe { ::std::arch::x86_64::$name($($arg),*) }
     }};
 }
+
+/// The instructions of inline assembly, which the translator has checked: they
+/// access no other memory than the copies of their operands, and declare the
+/// registers that they change.
+#[cfg(target_arch = "x86_64")]
+#[macro_export]
+macro_rules! safe_asm {
+    ($($arg:tt)*) => {
+        // SAFETY: see above.
+        unsafe { ::core::arch::asm!($($arg)*) }
+    };
+}

@@ -54,21 +54,21 @@ pub struct Holder {
     pub r: Ptr<Self_>,
 }
 libcc2rs::shared_static!(
-    static __tmp_0: Value<Self_> = {
+    static __static_tmp_0: Value<Self_> = {
         let __v: Value<Self_> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
         Self_::constructor_1(__v.as_pointer());
         __v
     };
-    pub static ext_0: Ptr<Self_> = __tmp_0.with(Value::as_pointer);
+    pub static ext_0: Ptr<Self_> = __static_tmp_0.with(Value::as_pointer);
 );
 libcc2rs::shared_static!(
-    static __tmp_1: Value<Self_> = {
+    static __static_tmp_1: Value<Self_> = {
         let __v: Value<Self_> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
         Self_::constructor_1(__v.as_pointer());
         __v
     };
     pub static h_1: Value<Holder> = Rc::new(RefCell::new(Holder {
-        r: __tmp_1.with(Value::as_pointer),
+        r: __static_tmp_1.with(Value::as_pointer),
     }));
 );
 #[derive(TypeTraits)]

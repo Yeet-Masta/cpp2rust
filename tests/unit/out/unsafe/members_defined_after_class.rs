@@ -134,8 +134,6 @@ impl Default for Two {
 }
 pub static mut cells_0: std::cell::LazyCell<[i32; 8]> =
     std::cell::LazyCell::new(|| unsafe { [0_i32; 8] });
-impl Handle_ {}
-impl Handle_ {}
 impl Handle_ {
     pub unsafe fn copy_assign(
         this: LvalueRef<Self>,

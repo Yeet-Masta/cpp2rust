@@ -441,7 +441,7 @@ fn main_0() -> i32 {
     return 0;
 }
 libcc2rs::shared_static!(
-    static __tmp_4: Value<Vec<i8>> = {
+    static __static_tmp_0: Value<Vec<i8>> = {
         let __static: Value<Vec<i8>> = Rc::new(RefCell::new({
             let mut __bytes = (Ptr::<i8>::from_string_literal(b"ext")).to_c_bytes();
             __bytes.push(0);
@@ -449,12 +449,12 @@ libcc2rs::shared_static!(
         }));
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(ReferenceBinding::bind_lvalue(
-                __tmp_4.with(Value::clone).as_pointer(),
+                __static_tmp_0.with(Value::clone).as_pointer(),
             ))
         });
         __static
     };
-    static ls_12: Ptr<Vec<i8>> = __tmp_4.with(Value::as_pointer);
+    static ls_12: Ptr<Vec<i8>> = __static_tmp_0.with(Value::as_pointer);
 );
 pub fn destroy_object_13(mut location: Ptr<Vec<i8>>) {
     {

@@ -1,6 +1,6 @@
 # Inline Assembly
 
-The unsafe model translates the inline assembly of GNU C for x86-64 to the
+Both models translate the inline assembly of GNU C for x86-64 to the
 [`asm!`](https://doc.rust-lang.org/reference/inline-assembly.html) macro, with
 the option `att_syntax`, so the instructions stay as they are:
 
@@ -52,8 +52,39 @@ declared, but only defined by the assembly, there is a function in Rust with its
 name, which calls it as an `extern "C"` function.
 
 An `asm` statement without instructions, which only stops the compiler from
-moving accesses to memory, is a fence in both models. The refcount model doesn't
-translate the others, as the objects have no addresses that instructions could
-use. Neither model translates `asm goto`, the registers of the x87, vectors of
-more than 8 bytes, unique labels (`%=`), or the assembly of other architectures:
+moving accesses to memory, is a fence in both models.
+
+Neither model translates `asm goto`, the registers of the x87, vectors of more
+than 8 bytes, unique labels (`%=`), or the assembly of other architectures:
 these are errors.
+
+## Refcount
+
+The objects of the refcount model have no addresses that instructions could use,
+and its code has to be safe. It translates the instructions that access no other
+memory than their operands, like `cpuid`, `mulq`, `adcq` or `bswap`, with
+`libcc2rs::safe_asm!`:
+
+```rust
+let __place0 = lo;
+let __place1 = hi.as_pointer();
+let __out0_value = (a) as u64;
+let __out0: u64;
+let __out1: u64;
+let __in3_value = (b) as u64;
+::libcc2rs::safe_asm!("mulq {__in3:r}", __in3 = in(reg) __in3_value,
+    inlateout("rax") __out0_value => __out0, lateout("rdx") __out1,
+    options(att_syntax));
+__place0.write(__out0 as u64);
+__place1.write(__out1 as u64);
+```
+
+An operand in memory (`m`) is copied to a local variable, whose address the
+instructions get, and back. This is as atomic as in C, since only one thread
+[runs at a time](../runtime/threads.md).
+
+`IsSafeAssembly` decides what is accepted: each instruction has to be in its
+list, all the registers that it changes have to be operands or clobbers, or be
+on the stack until the statement restores them, and jumps have to be to local
+labels. Anything else, like `syscall`, `rep movsb`, pointers in registers, or
+assembly outside functions, is an error.

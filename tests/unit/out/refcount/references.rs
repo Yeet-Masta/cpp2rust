@@ -97,13 +97,13 @@ pub fn extended_temporaries_4(mut c: bool, mut v: i32) {
     assert!((calls_0.with(|rc| *rc.borrow()) == 18));
 }
 thread_local!(
-    static __tmp_6: Value<Pair> = Rc::new(RefCell::new(({ make_pair_1() })));
+    static __static_tmp_0: Value<Pair> = Rc::new(RefCell::new(({ make_pair_1() })));
     static once_5: Ptr<i32> =
-        array_field_ptr!(__tmp_6.with(Value::as_pointer), arr).offset((0) as isize);
+        array_field_ptr!(__static_tmp_0.with(Value::as_pointer), arr).offset((0) as isize);
 );
 thread_local!(
-    static __tmp_7: Value<Pair> = Rc::new(RefCell::new(({ make_pair_1() })));
-    pub static global_field_6: Ptr<i32> = field_ptr!(__tmp_7.with(Value::as_pointer), x);
+    static __static_tmp_1: Value<Pair> = Rc::new(RefCell::new(({ make_pair_1() })));
+    pub static global_field_6: Ptr<i32> = field_ptr!(__static_tmp_1.with(Value::as_pointer), x);
 );
 pub fn main() {
     __cpp2rust_init_globals();

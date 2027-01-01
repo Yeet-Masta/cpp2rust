@@ -7,9 +7,10 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
-static mut __tmp_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 5 });
-pub static mut g_0: std::cell::LazyCell<*mut i32> =
-    std::cell::LazyCell::new(|| unsafe { std::cell::LazyCell::force_mut(&mut *&raw mut __tmp_0) });
+static mut __static_tmp_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 5 });
+pub static mut g_0: std::cell::LazyCell<*mut i32> = std::cell::LazyCell::new(|| unsafe {
+    std::cell::LazyCell::force_mut(&mut *&raw mut __static_tmp_0)
+});
 pub fn main() {
     unsafe {
         __cpp2rust_init_globals();

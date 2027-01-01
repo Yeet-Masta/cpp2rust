@@ -1,8 +1,9 @@
 // Copyright (c) 2022-present INESC-ID.
 // Distributed under the MIT license that can be found in the LICENSE file.
 
-// GNU inline assembly for x86-64, which the unsafe model translates to the
-// asm! macro of Rust, in the AT&T syntax too.
+// GNU inline assembly for x86-64, which becomes the asm! macro of Rust, in the
+// AT&T syntax too. The refcount model only translates instructions that can't
+// access other memory than their operands, which are copied for them.
 
 #include <clang/AST/Decl.h>
 #include <clang/AST/DeclCXX.h>
@@ -11,6 +12,7 @@
 #include <clang/AST/Stmt.h>
 #include <clang/Basic/TargetInfo.h>
 #include <llvm/ADT/StringExtras.h>
+#include <llvm/ADT/StringSet.h>
 #include <llvm/ADT/StringSwitch.h>
 
 #include <format>
@@ -197,6 +199,241 @@ void CollectFunctions(clang::DeclContext *context,
   }
 }
 
+// The registers that an instruction uses without naming them, if it is known to
+// access no other memory than its operands.
+std::optional<std::vector<std::string>>
+GetImplicitRegisters(llvm::StringRef name, size_t num_args) {
+  using Registers = std::vector<std::string>;
+  if (name == "cpuid") {
+    return Registers{"rax", "rbx", "rcx", "rdx"};
+  }
+  if (name == "xgetbv" || name == "rdtscp") {
+    return Registers{"rax", "rcx", "rdx"};
+  }
+  if (llvm::is_contained({"rdtsc", "cltd", "cqto", "cwtd", "cdq", "cqo"},
+                         name)) {
+    return Registers{"rax", "rdx"};
+  }
+  if (llvm::is_contained(
+          {"cltq", "cwtl", "cbtw", "cwde", "cdqe", "lahf", "sahf"}, name)) {
+    return Registers{"rax"};
+  }
+  static const llvm::StringSet<> others = {
+      "nop",       "pause",     "lfence",    "mfence",    "sfence",
+      "clc",       "stc",       "cmc",       "ud2",       "int3",
+      "endbr64",   "emms",      "sqrtss",    "sqrtsd",    "addss",
+      "addsd",     "subss",     "subsd",     "mulss",     "mulsd",
+      "divss",     "divsd",     "minss",     "minsd",     "maxss",
+      "maxsd",     "roundss",   "roundsd",   "ucomiss",   "ucomisd",
+      "comiss",    "comisd",    "cvtss2sd",  "cvtsd2ss",  "cvtsi2ss",
+      "cvtsi2sd",  "movss",     "movsd",     "movd",      "movaps",
+      "movapd",    "xorps",     "xorpd",     "andps",     "andpd",
+      "orps",      "orpd",      "stmxcsr",   "fnstcw",    "fnstsw",
+      "cvtsi2sdl", "cvtsi2sdq", "cvtsi2ssl", "cvtsi2ssq", "cvttsd2si",
+      "cvttss2si", "cvtsd2si",  "cvtss2si",  "rdrand",    "rdseed"};
+  static const llvm::StringSet<> with_suffix = {
+      "mov",    "movabs", "xchg",  "xadd",  "bswap",  "add",  "adc",   "sub",
+      "sbb",    "cmp",    "test",  "and",   "or",     "xor",  "not",   "neg",
+      "inc",    "dec",    "shl",   "sal",   "shr",    "sar",  "shld",  "shrd",
+      "rol",    "ror",    "rcl",   "rcr",   "bt",     "btc",  "btr",   "bts",
+      "bsf",    "bsr",    "lzcnt", "tzcnt", "popcnt", "andn", "bextr", "blsi",
+      "blsmsk", "blsr",   "bzhi",  "pdep",  "pext",   "rorx", "sarx",  "shlx",
+      "shrx",   "adcx",   "adox",  "crc32", "lea"};
+  static const llvm::StringSet<> conditions = {
+      "a",  "ae",  "b",  "be",  "c",  "e",  "g",  "ge",  "l",  "le",
+      "na", "nae", "nb", "nbe", "nc", "ne", "ng", "nge", "nl", "nle",
+      "no", "np",  "ns", "nz",  "o",  "p",  "pe", "po",  "s",  "z"};
+  auto is_one_of = [&](const llvm::StringSet<> &names, llvm::StringRef word) {
+    return names.contains(word) ||
+           (!word.empty() && llvm::StringRef("bwlq").contains(word.back()) &&
+            names.contains(word.drop_back()));
+  };
+  if (others.contains(name) || is_one_of(with_suffix, name) ||
+      (name.starts_with("set") && conditions.contains(name.substr(3))) ||
+      (name.starts_with("cmov") && is_one_of(conditions, name.substr(4)))) {
+    return Registers{};
+  }
+  // movzbl, movslq, ...
+  if ((name.starts_with("movz") || name.starts_with("movs")) &&
+      name.size() == 6 &&
+      name.find_first_not_of("bwlq", 4) == llvm::StringRef::npos) {
+    return Registers{};
+  }
+  for (const char *base : {"cmpxchg", "mul", "imul", "div", "idiv", "mulx"}) {
+    auto rest = name;
+    if (!rest.consume_front(base) || rest.size() > 1 ||
+        (rest.size() == 1 && !llvm::StringRef("bwlq").contains(rest[0]))) {
+      continue;
+    }
+    if (llvm::StringRef(base) == "cmpxchg") {
+      return Registers{"rax"};
+    }
+    if (llvm::StringRef(base) == "mulx") {
+      return Registers{"rdx"};
+    }
+    return num_args == 1 ? Registers{"rax", "rdx"} : Registers{};
+  }
+  return std::nullopt;
+}
+
+// Whether the first instruction moves the value of rbx to a register and the
+// last one moves it back, as around cpuid in code for old compilers, which
+// don't let programs use rbx. The others may not use the register.
+bool SavesRbx(llvm::ArrayRef<llvm::StringRef> lines) {
+  if (lines.size() < 3) {
+    return false;
+  }
+  auto get_saved = [](llvm::StringRef line, bool is_first) -> std::string {
+    auto name = line.take_until(llvm::isSpace);
+    auto [from, to] = line.drop_front(name.size()).split(',');
+    bool is_exchange = name == "xchg" || name == "xchgq";
+    if (!is_exchange && (!is_first || (name != "mov" && name != "movq"))) {
+      return "";
+    }
+    from = from.trim();
+    to = to.trim();
+    if (is_exchange && to == "%rbx") {
+      std::swap(from, to);
+    }
+    return from == "%rbx" && to.starts_with("%") && to != "%rbx" ? to.str()
+                                                                 : "";
+  };
+  auto saved = get_saved(lines.front(), true);
+  return !saved.empty() && saved == get_saved(lines.back(), false) &&
+         llvm::none_of(lines.drop_front().drop_back(), [&](auto line) {
+           return line.contains(saved) || line.starts_with("j");
+         });
+}
+
+// Whether instructions access no other memory than their operands, and change
+// no other registers than those that the statement declares. In the text, an
+// operand is % and its number if it is in a register, and @ if it is in memory.
+bool IsSafeAssembly(llvm::StringRef text, std::vector<std::string> declared) {
+  // The registers whose values the stack has can change until then.
+  std::vector<std::string> pushed;
+  bool jumps = false;
+  bool pushes = false;
+  auto can_change = [&](const std::string &reg) {
+    return llvm::is_contained(declared, reg) || llvm::is_contained(pushed, reg);
+  };
+  llvm::SmallVector<llvm::StringRef> parts;
+  llvm::SplitString(text, parts, "\n;");
+  llvm::SmallVector<llvm::StringRef> lines;
+  for (auto line : parts) {
+    line = line.split('#').first.trim();
+    // Local labels.
+    while (!line.empty() && llvm::isDigit(line[0])) {
+      line = line.ltrim("0123456789");
+      if (!line.consume_front(":")) {
+        return false;
+      }
+      line = line.ltrim();
+    }
+    if (!line.empty()) {
+      lines.push_back(line);
+    }
+  }
+  if (SavesRbx(lines)) {
+    lines.pop_back();
+    lines.erase(lines.begin());
+    declared.emplace_back("rbx");
+  }
+  for (auto line : lines) {
+    if (line.consume_front("lock")) {
+      line = line.ltrim();
+    }
+    // That of a pause.
+    if (line.consume_front("rep") && !line.empty() && line.trim() != "nop") {
+      return false;
+    }
+    if (line.empty()) {
+      continue;
+    }
+    line = line.ltrim();
+    auto name = line.take_until(llvm::isSpace);
+    auto rest = line.drop_front(name.size()).trim();
+    llvm::SmallVector<llvm::StringRef> args;
+    if (!rest.empty()) {
+      rest.split(args, ',');
+    }
+    if (name.starts_with("j")) {
+      auto label = rest.rtrim("bf");
+      if (label.size() + 1 != rest.size() || label.empty() ||
+          !llvm::all_of(label, llvm::isDigit)) {
+        return false;
+      }
+      jumps = true;
+      continue;
+    }
+    if (name == "push" || name == "pushq" || name == "pop" || name == "popq") {
+      if (args.size() != 1 || !rest.consume_front("%")) {
+        return false;
+      }
+      auto reg = GetWholeRegister(rest);
+      if (name.starts_with("push")) {
+        if (reg.empty()) {
+          return false;
+        }
+        pushed.push_back(reg);
+      } else {
+        if (pushed.empty() || pushed.back() != reg) {
+          return false;
+        }
+        pushed.pop_back();
+      }
+      pushes = true;
+      continue;
+    }
+    auto implicit = GetImplicitRegisters(name, args.size());
+    if (!implicit || !llvm::all_of(*implicit, can_change)) {
+      return false;
+    }
+    bool is_lea = name.starts_with("lea");
+    bool in_memory = false;
+    bool in_register = false;
+    for (auto arg : args) {
+      arg = arg.trim();
+      if (is_lea) {
+        // It only computes the address.
+        auto base = arg.find('%');
+        arg = base == llvm::StringRef::npos ? arg.trim("()0123456789- \t")
+                                            : arg.substr(base).rtrim(") \t");
+        if (arg.empty()) {
+          continue;
+        }
+      }
+      if (arg == "@") {
+        in_memory = true;
+        continue;
+      }
+      if (arg.consume_front("$")) {
+        if (arg.empty() || !llvm::all_of(arg, [](char c) {
+              return llvm::isHexDigit(c) || c == 'x' || c == '-' || c == '+';
+            })) {
+          return false;
+        }
+        continue;
+      }
+      in_register = true;
+      if (!arg.consume_front("%")) {
+        return false;
+      }
+      if (!arg.empty() && llvm::isDigit(arg[0])) {
+        continue;
+      }
+      auto reg = GetWholeRegister(arg);
+      if (!can_change(reg.empty() ? arg.str() : reg)) {
+        return false;
+      }
+    }
+    // The index of the bit may be one of another object.
+    if (in_memory && in_register && name.starts_with("bt")) {
+      return false;
+    }
+  }
+  return pushed.empty() && !(jumps && pushes);
+}
+
 std::string QuoteAsm(llvm::StringRef text) {
   std::string out = "\"";
   for (char c : text) {
@@ -229,8 +466,7 @@ bool Converter::VisitGCCAsmStmt(clang::GCCAsmStmt *stmt) {
     return false;
   }
   curr_loc_ = stmt->getBeginLoc();
-  if (!SupportsAssembly() ||
-      ctx_.getTargetInfo().getTriple().getArch() != llvm::Triple::x86_64) {
+  if (ctx_.getTargetInfo().getTriple().getArch() != llvm::Triple::x86_64) {
     ReportUnsupported("inline assembly");
   }
   if (stmt->isAsmGoto()) {
@@ -242,7 +478,7 @@ bool Converter::VisitGCCAsmStmt(clang::GCCAsmStmt *stmt) {
 
 bool Converter::VisitFileScopeAsmDecl(clang::FileScopeAsmDecl *decl) {
   curr_loc_ = decl->getBeginLoc();
-  if (!SupportsAssembly() ||
+  if (!SupportsAnyAssembly() ||
       ctx_.getTargetInfo().getTriple().getArch() != llvm::Triple::x86_64) {
     ReportUnsupported("inline assembly");
   }
@@ -454,6 +690,9 @@ void Converter::ConvertAssembly(clang::GCCAsmStmt *stmt) {
     }
     return size <= 4 ? 4 : 8;
   };
+  bool allows_any = SupportsAnyAssembly();
+  // The instructions, with a mark in place of each operand.
+  std::string skeleton;
   PushBrace block(*this);
   std::string prologue;
   std::string epilogue;
@@ -483,26 +722,44 @@ void Converter::ConvertAssembly(clang::GCCAsmStmt *stmt) {
   };
   auto check = [&](const AsmOperand &operand) {
     auto type = operand.expr->getType();
-    if ((!type->isIntegralOrEnumerationType() && !type->isObjectPointerType() &&
-         !type->isVoidPointerType() && !type->isRealFloatingType()) ||
+    bool is_pointer = type->isObjectPointerType() || type->isVoidPointerType();
+    if ((!type->isIntegralOrEnumerationType() && !type->isRealFloatingType() &&
+         (!is_pointer || !allows_any)) ||
         operand.size > 8 || operand.expr->refersToBitField()) {
       ReportUnsupported(llvm::Twine("an operand of type '") +
                         type.getAsString() + "' of inline assembly");
     }
   };
-  auto read = [&](const AsmOperand &operand, int width) {
-    check(operand);
+  auto to_bits = [&](const AsmOperand &operand, std::string value,
+                     uint64_t width) {
     auto type = operand.expr->getType();
-    auto value = ConvertFreshRValue(operand.expr);
-    if (operand.kind == AsmOperand::kVector) {
-      return value;
-    }
     if (type->isRealFloatingType()) {
       value = std::format("({}).to_bits()", value);
     } else if (type->isEnumeralType()) {
       value = std::format("(({}) as i32)", value);
     }
-    return std::format("({}) as u{}", value, width * 8);
+    return std::format("({}) as u{}", value, width);
+  };
+  auto from_bits = [&](const AsmOperand &operand, const std::string &value) {
+    auto type = operand.expr->getType();
+    if (type->isBooleanType()) {
+      return std::format("{} as u8 != 0", value);
+    }
+    if (type->isRealFloatingType()) {
+      return std::format("f{0}::from_bits({1} as u{0})", operand.size * 8,
+                         value);
+    }
+    if (type->isEnumeralType()) {
+      ReportUnsupported("an output of inline assembly with an enumeration");
+    }
+    return std::format("{} as {}", value, ToString(type));
+  };
+  auto read = [&](const AsmOperand &operand, int width) {
+    check(operand);
+    auto value = ConvertFreshRValue(operand.expr);
+    return operand.kind == AsmOperand::kVector
+               ? value
+               : to_bits(operand, value, width * 8);
   };
 
   for (unsigned i = 0; i < operands.size(); ++i) {
@@ -511,6 +768,29 @@ void Converter::ConvertAssembly(clang::GCCAsmStmt *stmt) {
       continue;
     }
     auto place = std::format("__place{}", i);
+    if (operand.kind == AsmOperand::kMemory && !allows_any) {
+      // The instructions get a copy, which has space for 16 bytes, the most
+      // that one of them accesses.
+      check(operand);
+      auto bits = operand.size * 8;
+      std::string value = "0";
+      if (operand.is_output) {
+        StrCat(std::format("let {} = {};", place,
+                           ConvertFreshPointer(operand.expr)));
+        value = std::format("{}.read()", place);
+        results +=
+            std::format("{}.write({});", place,
+                        from_bits(operand, std::format("({}_memory as u{})",
+                                                       operand.name, bits)));
+      } else {
+        value = ConvertFreshRValue(operand.expr);
+      }
+      StrCat(std::format("let mut {}_memory = {} as u128;", operand.name,
+                         to_bits(operand, value, bits)),
+             std::format("let {0} = &raw mut {0}_memory;", operand.name));
+      pass(operand, "in", operand.name, 8);
+      continue;
+    }
     if (operand.kind == AsmOperand::kMemory) {
       StrCat(std::format("let {} = &raw const *({});", operand.name,
                          ConvertFreshPointer(operand.expr)));
@@ -521,23 +801,17 @@ void Converter::ConvertAssembly(clang::GCCAsmStmt *stmt) {
       continue;
     }
     check(operand);
-    StrCat(std::format("let {} = &raw mut *({});", place,
-                       ConvertFreshPointer(operand.expr)));
-    auto type = operand.expr->getType();
-    auto value = operand.name;
-    if (operand.kind != AsmOperand::kVector) {
-      auto bits = operand.size * 8;
-      if (type->isBooleanType()) {
-        value = std::format("{} as u8 != 0", value);
-      } else if (type->isRealFloatingType()) {
-        value = std::format("f{0}::from_bits({1} as u{0})", bits, value);
-      } else if (type->isEnumeralType()) {
-        ReportUnsupported("an output of inline assembly with an enumeration");
-      } else {
-        value = std::format("{} as {}", value, ToString(type));
-      }
+    auto pointer = ConvertFreshPointer(operand.expr);
+    auto value = operand.kind == AsmOperand::kVector
+                     ? operand.name
+                     : from_bits(operand, operand.name);
+    if (allows_any) {
+      StrCat(std::format("let {} = &raw mut *({});", place, pointer));
+      results += std::format("*{} = {};", place, value);
+    } else {
+      StrCat(std::format("let {} = {};", place, pointer));
+      results += std::format("{}.write({});", place, value);
     }
-    results += std::format("*{} = {};", place, value);
   }
 
   for (unsigned i = 0; i < operands.size(); ++i) {
@@ -607,6 +881,7 @@ void Converter::ConvertAssembly(clang::GCCAsmStmt *stmt) {
   std::string text;
   if (stmt->isSimple()) {
     text = EscapeAsmText(stmt->getAsmString(), false);
+    skeleton = text;
   } else {
     llvm::SmallVector<clang::GCCAsmStmt::AsmStringPiece> pieces;
     unsigned offset = 0;
@@ -618,7 +893,9 @@ void Converter::ConvertAssembly(clang::GCCAsmStmt *stmt) {
         if (llvm::StringRef(piece.getString()).contains("${:")) {
           ReportUnsupported("a unique label in inline assembly");
         }
-        text += EscapeAsmText(piece.getString(), true);
+        auto part = EscapeAsmText(piece.getString(), true);
+        text += part;
+        skeleton += part;
         continue;
       }
       auto number = piece.getOperandNo();
@@ -629,19 +906,23 @@ void Converter::ConvertAssembly(clang::GCCAsmStmt *stmt) {
       const auto &operand = operands[number];
       char modifier = piece.getModifier();
       if (operand.kind == AsmOperand::kImmediate) {
-        text +=
+        auto value =
             (modifier == 'c' || modifier == 'P' ? "" : "$") + operand.immediate;
+        text += value;
+        skeleton += value;
         continue;
       }
       if (operand.kind == AsmOperand::kMemory) {
         if (modifier != '\0' && !llvm::StringRef("bwkqH").contains(modifier)) {
           ReportUnsupported("this operand of inline assembly");
         }
+        skeleton += modifier == 'H' ? "8@" : "@";
         text += std::format("{}({})", modifier == 'H' ? "8" : "",
                             get_register(operand, 'r'));
         continue;
       }
       if (operand.kind == AsmOperand::kVector) {
+        skeleton += std::format("%{}", operand.tied.value_or(number));
         text += std::format("{{{}}}", operand.name);
         continue;
       }
@@ -671,10 +952,22 @@ void Converter::ConvertAssembly(clang::GCCAsmStmt *stmt) {
                           llvm::Twine(modifier) + "' of inline assembly");
       }
       auto reg = get_register(operand, part);
+      auto mark = std::format("%{}", operand.tied.value_or(number));
+      skeleton += modifier == 'a' ? "(" + mark + ")" : mark;
       text += modifier == 'a' ? std::format("({})", reg) : reg;
     }
   }
-  StrCat(std::format("::core::arch::asm!({}{}{}, options(att_syntax));",
+  if (!allows_any) {
+    auto declared = clobbers;
+    for (const auto &operand : operands) {
+      declared.push_back(operand.reg);
+    }
+    if (!IsSafeAssembly(skeleton, declared)) {
+      ReportUnsupported("inline assembly that may access any memory");
+    }
+  }
+  StrCat(std::format("{}!({}{}{}, options(att_syntax));",
+                     allows_any ? "::core::arch::asm" : "::libcc2rs::safe_asm",
                      QuoteAsm(prologue + text + flags + epilogue), named,
                      explicit_));
   StrCat(results);
