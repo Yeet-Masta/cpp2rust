@@ -24,7 +24,7 @@ pub struct anon_0 {
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
-#[derive(VaArg, FnPtrArg, Trivial, ByteRepr, Clone, ZeroInitialization)]
+#[derive(VaArg, FnPtrArg, Trivial, Record, Clone, ZeroInitialization)]
 #[byte_size(8)]
 pub struct pool_a_t {
     #[offset(0)]
@@ -102,7 +102,7 @@ pub struct anon_4 {
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
-#[derive(VaArg, FnPtrArg, Trivial, ByteRepr, Clone, ZeroInitialization)]
+#[derive(VaArg, FnPtrArg, Trivial, Record, Clone, ZeroInitialization)]
 #[byte_size(17)]
 pub struct pool_b_t {
     #[offset(0)]

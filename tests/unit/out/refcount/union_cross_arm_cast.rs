@@ -32,7 +32,7 @@ pub struct shape_b {
     #[offset(24)]
     pub tail: u32,
 }
-#[derive(VaArg, FnPtrArg, Trivial, ByteRepr, Clone, ZeroInitialization)]
+#[derive(VaArg, FnPtrArg, Trivial, Record, Clone, ZeroInitialization)]
 #[byte_size(64)]
 pub struct anon_0 {
     #[offset(0)]

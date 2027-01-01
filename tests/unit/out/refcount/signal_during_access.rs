@@ -14,7 +14,7 @@ pub struct __sigset_t_struct {
     #[array_len(16)]
     pub __val: Box<[u64]>,
 }
-#[derive(VaArg, FnPtrArg, Trivial, ByteRepr, Clone, ZeroInitialization)]
+#[derive(VaArg, FnPtrArg, Trivial, Record, Clone, ZeroInitialization)]
 #[byte_size(8)]
 pub struct sigval {
     #[offset(0)]
@@ -64,7 +64,7 @@ pub struct siginfo_t_struct {
     #[array_len(17)]
     pub __pad: Box<[i32]>,
 }
-#[derive(VaArg, FnPtrArg, Trivial, ByteRepr, Clone, ZeroInitialization)]
+#[derive(VaArg, FnPtrArg, Trivial, Record, Clone, ZeroInitialization)]
 #[byte_size(8)]
 pub struct anon_0 {
     #[offset(0)]

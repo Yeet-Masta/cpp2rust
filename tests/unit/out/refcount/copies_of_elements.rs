@@ -1650,7 +1650,7 @@ impl std___cpp2rust_list_node_std_basic_string_char__std_char_traits_char___std_
         _a0: RvalueRef<std___cpp2rust_list_node_std_basic_string_char__std_char_traits_char___std_allocator_char___ >,
     ) {
         let _a0 = _a0.as_pointer();
-        field!(this, __base).write(((*_a0.upgrade().deref()).__base).clone());
+        field!(this, __base).write({ (*_a0.upgrade().deref()).__base.clone() });
         field!(this, value)
             .write(field!(_a0, value).with_mut(|__v: &mut Vec<i8>| __v.take_chars()));
     }
@@ -1710,7 +1710,7 @@ pub struct std___cpp2rust_list_node_P_ {
 impl std___cpp2rust_list_node_P_ {
     pub fn constructor_5(this: Ptr<Self>, _a0: RvalueRef<std___cpp2rust_list_node_P_>) {
         let _a0 = _a0.as_pointer();
-        field!(this, __base).write(((*_a0.upgrade().deref()).__base).clone());
+        field!(this, __base).write({ (*_a0.upgrade().deref()).__base.clone() });
         P::constructor_3(
             field_ptr!(this, value),
             RvalueRef::bind(field_ptr!(_a0, value)),

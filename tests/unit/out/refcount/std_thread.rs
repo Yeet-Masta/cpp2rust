@@ -1031,7 +1031,7 @@ pub struct anon_24 {
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
-#[derive(VaArg, FnPtrArg, Trivial, ByteRepr, Clone, ZeroInitialization)]
+#[derive(VaArg, FnPtrArg, Trivial, Record, Clone, ZeroInitialization)]
 #[byte_size(8)]
 pub struct __atomic_wide_counter {
     #[offset(0)]
@@ -1342,7 +1342,7 @@ impl std___cpp2rust_tuple_elements_2__std_reference_wrapper_int__ {
         _a0: RvalueRef<std___cpp2rust_tuple_elements_2__std_reference_wrapper_int__>,
     ) {
         let _a0 = _a0.as_pointer();
-        field!(this, __base).write({ _a0.read().__base });
+        field!(this, __base).write({ (*_a0.upgrade().deref()).__base });
         field!(this, element).write({ (*_a0.upgrade().deref()).element.clone() });
     }
 }

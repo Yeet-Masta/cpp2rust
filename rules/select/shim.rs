@@ -10,7 +10,6 @@ use crate::{
 #[derive(
     Clone,
     Record,
-    ByteRepr,
     ZeroInitialization,
     DefaultConstructible,
     TriviallyDefaultConstructible,

@@ -20,7 +20,7 @@ pub struct record {
     #[array_len(8)]
     pub pad: Box<[i8]>,
 }
-#[derive(VaArg, FnPtrArg, Trivial, ByteRepr, Clone, ZeroInitialization)]
+#[derive(VaArg, FnPtrArg, Trivial, Record, Clone, ZeroInitialization)]
 #[byte_size(128)]
 pub struct anon_0 {
     #[offset(0)]

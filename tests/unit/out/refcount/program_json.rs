@@ -27,7 +27,7 @@ pub struct anon_1 {
     #[offset(24)]
     pub cap: usize,
 }
-#[derive(VaArg, FnPtrArg, Trivial, ByteRepr, Clone, ZeroInitialization)]
+#[derive(VaArg, FnPtrArg, Trivial, Record, Clone, ZeroInitialization)]
 #[byte_size(32)]
 pub struct anon_0 {
     #[offset(0)]

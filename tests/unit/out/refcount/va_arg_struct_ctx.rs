@@ -23,7 +23,7 @@ pub fn set_error_0(mut ctx: Ptr<context>, fmt: Ptr<i8>, __args: Box<[VaArg]>) {
         field!(ctx, last_error).write((*ap.borrow_mut()).arg::<i32>());
     }
 }
-#[derive(VaArg, FnPtrArg, Trivial, ByteRepr, Clone, ZeroInitialization)]
+#[derive(VaArg, FnPtrArg, Trivial, Record, Clone, ZeroInitialization)]
 #[byte_size(8)]
 pub struct value {
     #[offset(0)]

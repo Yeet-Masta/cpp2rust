@@ -149,7 +149,7 @@ its type, and the pointer is a `Field` pointer too, with the shape `Array` or
 `PtrKind`, and the pointer's offset is the index of the element. Creating one
 allocates nothing, pointer arithmetic changes the index alone, and the length of
 the array or vector is found anew on every use, as the vector may grow.
-`Record::len_at` gives it from the offset of the field, without knowing its
+`ByteRepr::len_at` gives it from the offset of the field, without knowing its
 type.
 
 `array_field_ptr!(p, arr)` is a pointer to element 0 of the array field `arr`.
@@ -164,10 +164,9 @@ whole vector or to its first element, depending on the type asked for.
 A struct that is an element of an array or vector field, or of a nested
 container, has no byte offset in the outermost struct. A pointer to one of its
 fields, or into one of its array or vector fields, is hence a `Nested` pointer,
-whose parent holds the pointer to the struct and the closures that project the
-struct to the field, which `field_ptr!`, `array_field_ptr!` and `field_ref!`
-pass. These pointers allocate their parent once, and access the field through
-the pointer to the struct without looking it up.
+whose parent holds the pointer to the struct and the functions of the field that
+project the struct to it. These pointers allocate their parent once, and access
+the field through the pointer to the struct without looking it up.
 
 Two fields of the same type have different addresses, except a
 `[[no_unique_address]]` field of a class without members, such as a lambda. As
@@ -196,10 +195,10 @@ of the field alone, as if it were its own allocation.
 The derive also makes a type for each field, which implements `Field`: it knows
 the type and the offset of the field, and projects a borrowed struct to it. The
 macros get that type from the name of the field, as the field of the same name
-of a struct that holds the types of all the fields (`|__f| __f.y`). The generic
-functions of the runtime are hence instantiated once for each field, rather than
-once for each use, as they would be with closures. This is most of the code of a
-large program.
+of `Record::FIELDS`, a struct that holds the types of all the fields. The
+generic functions of the runtime are hence instantiated once for each field,
+rather than once for each use, as they would be with closures. This is most of
+the code of a large program.
 
 Since all fields share the borrow of their struct, an expression must not write
 to a field while another field of the same struct is borrowed. The code

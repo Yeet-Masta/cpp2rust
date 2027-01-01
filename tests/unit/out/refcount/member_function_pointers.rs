@@ -1707,7 +1707,7 @@ impl std___cpp2rust_tree_node_std_pair_const_std_basic_string_char___void__P_ptr
         >,
     ) {
         let _a0 = _a0.as_pointer();
-        field!(this, __base).write(((*_a0.upgrade().deref()).__base).clone());
+        field!(this, __base).write({ (*_a0.upgrade().deref()).__base.clone() });
         Constructor::construct(
             field_ptr!(this, value),
             ((field_ptr!(_a0, value)).bind_rvalue(),),

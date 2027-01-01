@@ -341,6 +341,17 @@ public:
 
   bool IsEmptyBase(const clang::FieldDecl *field) const;
 
+  // Whether the member of a union is emitted as an object, rather than in the
+  // bytes that the others share.
+  virtual bool IsObjectInUnion(const clang::FieldDecl *field) const;
+
+  bool HasObjectInUnion(const clang::RecordDecl *decl) const;
+
+  static bool IsDerivedToBase(const clang::CastExpr *expr);
+
+  // The expression that ConvertFreshRValue copies.
+  const clang::Expr *copied_expr_ = nullptr;
+
   // CharRustType and CharRustTypeIsSigned should disappear after
   // https://github.com/Cpp2Rust/cpp2rust/issues/246
   virtual const char *CharRustType() const { return "libc::c_char"; }

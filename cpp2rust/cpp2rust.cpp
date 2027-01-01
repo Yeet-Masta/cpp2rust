@@ -75,6 +75,12 @@ llvm::cl::opt<bool>
                            "if the program needs it"),
             llvm::cl::init(false), llvm::cl::cat(cpp2rust_cmdargs));
 
+llvm::cl::opt<bool>
+    OmitUnused("omit-unused",
+               llvm::cl::desc("Leave out the functions, classes and variables "
+                              "that the program doesn't use"),
+               llvm::cl::init(false), llvm::cl::cat(cpp2rust_cmdargs));
+
 } // namespace
 
 // Get the directory of the running executable
@@ -187,8 +193,9 @@ int main(int argc, char *argv[]) {
 
   auto rs_code =
       BuildDir.empty()
-          ? cpp2rust::TranspileSrc(cc_code, model, cxx_flags, RulesDir, CcFile)
-          : cpp2rust::TranspileDir(BuildDir, model, RulesDir);
+          ? cpp2rust::TranspileSrc(cc_code, model, cxx_flags, RulesDir, CcFile,
+                                   OmitUnused)
+          : cpp2rust::TranspileDir(BuildDir, model, RulesDir, OmitUnused);
 
   if (cpp2rust::NeedsStreamLibrary()) {
     // The files that are translated already would differ.

@@ -2287,6 +2287,17 @@ bool Converter::IsPassThroughRule(clang::Expr *expr) {
                       ph->n);
 }
 
+bool Converter::IsObjectInUnion(const clang::FieldDecl *field) const {
+  return cpp2rust::IsObjectInUnion(field);
+}
+
+bool Converter::HasObjectInUnion(const clang::RecordDecl *decl) const {
+  return decl->isUnion() &&
+         llvm::any_of(decl->fields(), [&](const clang::FieldDecl *field) {
+           return IsObjectInUnion(field);
+         });
+}
+
 bool Converter::RecordDerivesCopy(clang::QualType type) {
   auto decl = type->getAsRecordDecl();
   if (auto cxx = llvm::dyn_cast<clang::CXXRecordDecl>(decl);
@@ -5857,7 +5868,7 @@ bool Converter::VisitCastExpr(clang::CastExpr *expr) {
   return !ConvertHierarchyCast(expr);
 }
 
-static bool IsDerivedToBase(const clang::CastExpr *expr) {
+bool Converter::IsDerivedToBase(const clang::CastExpr *expr) {
   return expr->getCastKind() == clang::CK_DerivedToBase ||
          expr->getCastKind() == clang::CK_UncheckedDerivedToBase;
 }
@@ -5976,7 +5987,10 @@ bool Converter::ConvertHierarchyCast(clang::CastExpr *expr) {
                                                     type.withConst(), path))));
       return true;
     }
-    Convert(BuildBaseAccess(sub_expr, /*is_arrow=*/false, type, path));
+    auto *base = BuildBaseAccess(sub_expr, /*is_arrow=*/false, type, path);
+    ScopedValue<const clang::Expr *> copied(
+        copied_expr_, copied_expr_ == expr ? base : copied_expr_);
+    Convert(base);
     return true;
   }
   if (IsNeverNull(sub_expr)) {

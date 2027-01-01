@@ -2,9 +2,9 @@
 // Distributed under the MIT license that can be found in the LICENSE file.
 
 use crate::{
-    ByteRepr, CopyConstructible, DefaultConstructible, FdRegistry, MoveConstructible, Ptr, Record,
-    Swappable, TriviallyCopyable, TriviallyDefaultConstructible, VaArg, VaArgGet,
-    ZeroInitialization, c_status,
+    CopyConstructible, DefaultConstructible, FdRegistry, MoveConstructible, Ptr, Record, Swappable,
+    TriviallyCopyable, TriviallyDefaultConstructible, VaArg, VaArgGet, ZeroInitialization,
+    c_status,
 };
 use nix::fcntl::{FcntlArg, FdFlag, OFlag};
 use std::mem::{offset_of, size_of};
@@ -12,7 +12,6 @@ use std::mem::{offset_of, size_of};
 #[derive(
     Clone,
     Record,
-    ByteRepr,
     ZeroInitialization,
     DefaultConstructible,
     TriviallyDefaultConstructible,

@@ -31,7 +31,7 @@ pub fn ppoll_0(
         }),
     );
 }
-#[derive(VaArg, FnPtrArg, Trivial, ByteRepr, Clone, ZeroInitialization)]
+#[derive(VaArg, FnPtrArg, Trivial, Record, Clone, ZeroInitialization)]
 #[byte_size(8)]
 pub struct sigval {
     #[offset(0)]
@@ -55,7 +55,7 @@ pub struct anon_1 {
     #[offset(4)]
     pub __high: u32,
 }
-#[derive(VaArg, FnPtrArg, Trivial, ByteRepr, Clone, ZeroInitialization)]
+#[derive(VaArg, FnPtrArg, Trivial, Record, Clone, ZeroInitialization)]
 #[byte_size(8)]
 pub struct __atomic_wide_counter {
     #[offset(0)]
@@ -162,7 +162,7 @@ pub struct siginfo_t_struct {
     #[array_len(17)]
     pub __pad: Box<[i32]>,
 }
-#[derive(VaArg, FnPtrArg, Trivial, ByteRepr, Clone, ZeroInitialization)]
+#[derive(VaArg, FnPtrArg, Trivial, Record, Clone, ZeroInitialization)]
 #[byte_size(8)]
 pub struct anon_2 {
     #[offset(0)]

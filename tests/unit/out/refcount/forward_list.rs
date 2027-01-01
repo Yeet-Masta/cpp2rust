@@ -587,7 +587,7 @@ impl
         _a0: RvalueRef<std___cpp2rust_forward_node_std_basic_string_char__std_char_traits_char___std_allocator_char___ >,
     ) {
         let _a0 = _a0.as_pointer();
-        field!(this, __base).write(((*_a0.upgrade().deref()).__base).clone());
+        field!(this, __base).write({ (*_a0.upgrade().deref()).__base.clone() });
         field!(this, value)
             .write(field!(_a0, value).with_mut(|__v: &mut Vec<i8>| __v.take_chars()));
     }
@@ -615,7 +615,7 @@ pub struct std___cpp2rust_forward_node_D_ {
 impl std___cpp2rust_forward_node_D_ {
     pub fn constructor_4(this: Ptr<Self>, _a0: LvalueRef<Const<std___cpp2rust_forward_node_D_>>) {
         let _a0 = _a0.const_cast();
-        field!(this, __base).write(((*_a0.upgrade().deref()).__base).clone());
+        field!(this, __base).write(field!(_a0, __base).cloned());
         D::constructor_2(
             field_ptr!(this, value),
             LvalueRef::bind(field_ptr!(_a0, value)),
@@ -623,7 +623,7 @@ impl std___cpp2rust_forward_node_D_ {
     }
     pub fn constructor_5(this: Ptr<Self>, _a0: RvalueRef<std___cpp2rust_forward_node_D_>) {
         let _a0 = _a0.as_pointer();
-        field!(this, __base).write(((*_a0.upgrade().deref()).__base).clone());
+        field!(this, __base).write({ (*_a0.upgrade().deref()).__base.clone() });
         D::constructor_2(
             field_ptr!(this, value),
             LvalueRef::bind(field_ptr!(_a0, value)),

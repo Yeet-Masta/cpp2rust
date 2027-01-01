@@ -92,6 +92,11 @@ field pointers, and reinterpreting it panics at run time.
 [pointers to fields](../../runtime/rc.md#pointers-to-fields) access to the
 fields of a struct. The converter writes the C offset of each field, from
 Clang's record layout, as an `#[offset(N)]` attribute on it, and the derive
-generates the table of offsets that `field_ptr!` looks fields up in, and the
-`locate` functions that find a field from its offset when a field pointer is
-accessed.
+generates a type for each field, which the macros such as `field_ptr!` use, and
+`ByteRepr`, whose `locate` functions find a field from its offset when a field
+pointer is accessed.
+
+A large program has thousands of classes, and rustc needs time and memory for
+each function that a derive generates. Hence, the derives generate only what
+differs from the default methods of the traits, and what is left calls the
+generic functions of the runtime.

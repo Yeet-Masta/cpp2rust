@@ -186,8 +186,8 @@ impl LR {
     }
     pub fn constructor_3(this: Ptr<Self>, _a0: LvalueRef<Const<LR>>) {
         let _a0 = _a0.const_cast();
-        field!(this, __base).write(((*_a0.upgrade().deref()).__base).clone());
-        field!(this, __base_1).write(((*_a0.upgrade().deref()).__base_1).clone());
+        field!(this, __base).write(field!(_a0, __base).cloned());
+        field!(this, __base_1).write(field!(_a0, __base_1).cloned());
         T::constructor_2(field_ptr!(this, t), LvalueRef::bind(field_ptr!(_a0, t)));
     }
 }

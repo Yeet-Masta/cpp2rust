@@ -10,7 +10,6 @@ use crate::{
 #[derive(
     Clone,
     Record,
-    ByteRepr,
     ZeroInitialization,
     DefaultConstructible,
     TriviallyDefaultConstructible,
@@ -28,7 +27,6 @@ pub struct InAddr {
 #[derive(
     Clone,
     Record,
-    ByteRepr,
     ZeroInitialization,
     DefaultConstructible,
     TriviallyDefaultConstructible,

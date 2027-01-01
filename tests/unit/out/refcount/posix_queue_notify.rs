@@ -14,7 +14,7 @@ pub struct __sigset_t_struct {
     #[array_len(16)]
     pub __val: Box<[u64]>,
 }
-#[derive(VaArg, FnPtrArg, Trivial, ByteRepr, Clone, ZeroInitialization)]
+#[derive(VaArg, FnPtrArg, Trivial, Record, Clone, ZeroInitialization)]
 #[byte_size(8)]
 pub struct sigval {
     #[offset(0)]

@@ -169,7 +169,7 @@ impl std___cpp2rust_tuple_elements_0__int_refref__const_char__ref_arr2arr_ {
         _a0: RvalueRef<std___cpp2rust_tuple_elements_0__int_refref__const_char__ref_arr2arr_>,
     ) {
         let _a0 = _a0.as_pointer();
-        field!(this, __base).write(((*_a0.upgrade().deref()).__base).clone());
+        field!(this, __base).write({ (*_a0.upgrade().deref()).__base.clone() });
         field!(this, element).write(({ (*_a0.upgrade().deref()).element.clone() }).clone());
     }
 }

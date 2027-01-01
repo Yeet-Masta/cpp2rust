@@ -1015,7 +1015,7 @@ pub struct anon_1 {}
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
-#[derive(VaArg, FnPtrArg, Trivial, ByteRepr, Clone, ZeroInitialization)]
+#[derive(VaArg, FnPtrArg, Trivial, Record, Clone, ZeroInitialization)]
 #[byte_size(48)]
 pub struct std_aligned_storage_48__16__type {
     #[offset(0)]

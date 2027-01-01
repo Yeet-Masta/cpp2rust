@@ -78,7 +78,7 @@ pub struct local_6 {
 }
 pub type kind_7 = u32;
 pub const kind_7_A: kind_7 = 8;
-#[derive(VaArg, FnPtrArg, Trivial, ByteRepr, Clone, ZeroInitialization)]
+#[derive(VaArg, FnPtrArg, Trivial, Record, Clone, ZeroInitialization)]
 #[byte_size(4)]
 pub struct u_8 {
     #[offset(0)]
@@ -108,7 +108,7 @@ pub fn j_9() -> i32 {
     }
     return (elem!(u_10::b(w.as_pointer()), 0).read()) as i32;
 }
-#[derive(VaArg, FnPtrArg, Trivial, ByteRepr, Clone, ZeroInitialization)]
+#[derive(VaArg, FnPtrArg, Trivial, Record, Clone, ZeroInitialization)]
 #[byte_size(8)]
 pub struct u_10 {
     #[offset(0)]
@@ -153,7 +153,7 @@ pub fn m_14() -> i32 {
     }));
     return ((box_union::a(b.as_pointer()).read()) as i32) + (2usize as i32);
 }
-#[derive(VaArg, FnPtrArg, Trivial, ByteRepr, Clone, ZeroInitialization)]
+#[derive(VaArg, FnPtrArg, Trivial, Record, Clone, ZeroInitialization)]
 #[byte_size(2)]
 pub struct box_union {
     #[offset(0)]
@@ -176,7 +176,7 @@ pub fn o_15() -> i32 {
     }));
     return (box_union_2::b(b.as_pointer()).read()) + (8usize as i32);
 }
-#[derive(VaArg, FnPtrArg, Trivial, ByteRepr, Clone, ZeroInitialization)]
+#[derive(VaArg, FnPtrArg, Trivial, Record, Clone, ZeroInitialization)]
 #[byte_size(8)]
 pub struct box_union_2 {
     #[offset(0)]

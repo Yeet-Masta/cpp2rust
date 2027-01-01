@@ -3,7 +3,7 @@
 
 use crate::thread::runtime_static;
 use crate::{
-    ByteRepr, CopyConstructible, DefaultConstructible, MoveConstructible, Ptr, Record, Swappable,
+    CopyConstructible, DefaultConstructible, MoveConstructible, Ptr, Record, Swappable,
     TriviallyCopyable, TriviallyDefaultConstructible, ZeroInitialization,
 };
 use std::cell::RefCell;
@@ -25,7 +25,6 @@ const _: () = assert!(size_of::<RegexLayout>() >= size_of::<libc::regex_t>());
 #[derive(
     Clone,
     Record,
-    ByteRepr,
     ZeroInitialization,
     DefaultConstructible,
     TriviallyDefaultConstructible,
@@ -46,7 +45,6 @@ pub struct Regex {
 #[derive(
     Clone,
     Record,
-    ByteRepr,
     ZeroInitialization,
     DefaultConstructible,
     TriviallyDefaultConstructible,

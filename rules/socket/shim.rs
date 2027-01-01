@@ -12,7 +12,6 @@ use crate::{ByteRepr, In6Addr, InAddr, Ptr, Record, TriviallyCopyable, ZeroIniti
 #[derive(
     Clone,
     Record,
-    ByteRepr,
     ZeroInitialization,
     DefaultConstructible,
     TriviallyDefaultConstructible,
@@ -34,7 +33,6 @@ pub struct Sockaddr {
 #[derive(
     Clone,
     Record,
-    ByteRepr,
     ZeroInitialization,
     DefaultConstructible,
     TriviallyDefaultConstructible,
@@ -60,7 +58,6 @@ pub struct SockaddrIn {
 #[derive(
     Clone,
     Record,
-    ByteRepr,
     ZeroInitialization,
     DefaultConstructible,
     TriviallyDefaultConstructible,
@@ -86,7 +83,6 @@ pub struct SockaddrIn6 {
 #[derive(
     Clone,
     Record,
-    ByteRepr,
     ZeroInitialization,
     DefaultConstructible,
     TriviallyDefaultConstructible,
@@ -108,7 +104,6 @@ pub struct SockaddrUn {
 #[derive(
     Clone,
     Record,
-    ByteRepr,
     ZeroInitialization,
     DefaultConstructible,
     TriviallyDefaultConstructible,

@@ -3476,6 +3476,11 @@ unsafe fn relocate_unsafe<
 // The bytes of a string have no representation, but pointers to it have an
 // address.
 impl<T: ByteRepr> ByteRepr for Vec<T> {
+    #[inline(always)]
+    fn len_at(&self, offset: usize) -> Option<usize> {
+        (offset == 0).then_some(self.len())
+    }
+
     const IS_OBJECT: bool = true;
 
     fn zero_object(_size: usize) -> Self {

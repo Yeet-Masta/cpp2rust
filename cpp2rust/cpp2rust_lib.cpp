@@ -15,18 +15,31 @@
 #include "converter/models/converter_refcount.h"
 #include "converter/parens.h"
 #include "converter/stream_library.h"
+#include "converter/unused.h"
 #include "frontend_action.h"
 
 namespace cpp2rust {
 namespace {
 // The headers of the streams are found before all others.
 constexpr const char *kStreamsFlag = "-I" STREAMS_INCLUDE_DIR;
+
+// Adds what depends on all files.
+std::string FinishProgram(Model model, std::string rs_code, bool omit_unused) {
+  Converter::EmitUndefined(rs_code);
+  Converter::EmitOpaqueRecords(model, rs_code);
+  Converter::EmitUndefinedRecordTraits(model, rs_code);
+  Converter::EmitDeferredImpls(rs_code);
+  Converter::EmitGlobalInits(model, rs_code);
+  Converter::EmitRecursionLimit(rs_code);
+  rs_code = RemoveRedundantParens(std::move(rs_code));
+  return omit_unused ? RemoveUnused(std::move(rs_code)) : rs_code;
+}
 } // namespace
 
 std::string TranspileSrc(std::string_view cc_code, Model model,
                          const std::vector<std::string_view> &cxx_flags,
                          const std::string &rules_dir,
-                         std::string_view filename) {
+                         std::string_view filename, bool omit_unused) {
   auto tool_args = getPlatformClangBeginFlags();
   tool_args.push_back("-fparse-all-comments");
   tool_args.insert(tool_args.end(), cxx_flags.begin(), cxx_flags.end());
@@ -50,17 +63,11 @@ std::string TranspileSrc(std::string_view cc_code, Model model,
     tool_args.insert(tool_args.begin(), kStreamsFlag);
     run();
   }
-  Converter::EmitUndefined(rs_code);
-  Converter::EmitOpaqueRecords(model, rs_code);
-  Converter::EmitUndefinedRecordTraits(model, rs_code);
-  Converter::EmitDeferredImpls(rs_code);
-  Converter::EmitGlobalInits(model, rs_code);
-  Converter::EmitRecursionLimit(rs_code);
-  return RemoveRedundantParens(std::move(rs_code));
+  return FinishProgram(model, std::move(rs_code), omit_unused);
 }
 
 std::string TranspileDir(std::string_view build_dir, Model model,
-                         const std::string &rules_dir) {
+                         const std::string &rules_dir, bool omit_unused) {
   std::string error_message;
   auto compile_dbase = clang::tooling::CompilationDatabase::loadFromDirectory(
       build_dir, error_message);
@@ -120,12 +127,6 @@ std::string TranspileDir(std::string_view build_dir, Model model,
     FrontendActionFactory factory(rs_code, model, rules_dir);
     Tool.run(&factory);
   }
-  Converter::EmitUndefined(rs_code);
-  Converter::EmitOpaqueRecords(model, rs_code);
-  Converter::EmitUndefinedRecordTraits(model, rs_code);
-  Converter::EmitDeferredImpls(rs_code);
-  Converter::EmitGlobalInits(model, rs_code);
-  Converter::EmitRecursionLimit(rs_code);
-  return RemoveRedundantParens(std::move(rs_code));
+  return FinishProgram(model, std::move(rs_code), omit_unused);
 }
 } // namespace cpp2rust

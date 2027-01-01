@@ -510,8 +510,15 @@ std::string ConverterRefCount::ConvertFreshRValue(
     clang::Expr *expr, std::optional<clang::QualType> implicit_convert_to) {
   std::string str;
   {
-    ScopedValue<const clang::Expr *> copied(
-        copied_expr_, expr->IgnoreParenImpCasts()->IgnoreParenNoopCasts(ctx_));
+    auto *object = expr->IgnoreParenNoopCasts(ctx_);
+    while (auto *cast = clang::dyn_cast<clang::ImplicitCastExpr>(object)) {
+      // The base of an object is copied without the object.
+      if (IsDerivedToBase(cast)) {
+        break;
+      }
+      object = cast->getSubExpr()->IgnoreParenNoopCasts(ctx_);
+    }
+    ScopedValue<const clang::Expr *> copied(copied_expr_, object);
     PushExprKind push(*this, ExprKind::FreshRValue);
     str = ToString(expr, implicit_convert_to);
   }
@@ -751,8 +758,13 @@ bool ConverterRefCount::VisitOffsetOfExpr(clang::OffsetOfExpr *expr) {
   return false;
 }
 
+// The union may be in raw memory, which has no objects.
+bool ConverterRefCount::IsObjectInUnion(const clang::FieldDecl *field) const {
+  return Converter::IsObjectInUnion(field) && !IsPlainData(field->getType());
+}
+
 // Whether decl is copied by copying its bytes or the pointers it holds.
-static bool IsClonedShallowly(const clang::RecordDecl *decl) {
+bool ConverterRefCount::IsClonedShallowly(const clang::RecordDecl *decl) const {
   return (decl->isUnion() && !HasObjectInUnion(decl)) ||
          (HasDefaultedCopyConstructor(decl) &&
           RecordHasOnlyReferenceFields(decl));
@@ -958,11 +970,7 @@ void ConverterRefCount::EmitRustUnion(clang::RecordDecl *decl) {
       "{2} #[byte_size({0})] pub struct {1} {{ "
       "#[offset(0)] #[byte_size({0})] #[array_len({0})] __bytes: Box<[u8]>, ",
       size.getQuantity(), name,
-      has_object ? ""
-      // A pointer to a member of the class may be to one of the union.
-      : decl->isAnonymousStructOrUnion()
-          ? "#[derive(Record, ByteRepr, Clone, ZeroInitialization)]"
-          : "#[derive(ByteRepr, Clone, ZeroInitialization)]"));
+      has_object ? "" : "#[derive(Record, Clone, ZeroInitialization)]"));
   for (auto *field : decl->fields()) {
     if (IsObjectInUnion(field)) {
       StrCat("#[object]");

@@ -30,7 +30,7 @@ pub struct shape_b {
     #[array_len(8)]
     pub fill: Box<[i8]>,
 }
-#[derive(VaArg, FnPtrArg, Trivial, ByteRepr, Clone, ZeroInitialization)]
+#[derive(VaArg, FnPtrArg, Trivial, Record, Clone, ZeroInitialization)]
 #[byte_size(256)]
 pub struct anon_0 {
     #[offset(0)]

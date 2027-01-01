@@ -14,7 +14,6 @@ use std::os::fd::{AsFd, AsRawFd};
 #[derive(
     Clone,
     Record,
-    ByteRepr,
     ZeroInitialization,
     DefaultConstructible,
     TriviallyDefaultConstructible,

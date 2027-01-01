@@ -12,7 +12,7 @@ pub fn expand(input: TokenStream) -> TokenStream {
         impl #impl_generics ::libcc2rs::FnPtrArg for #name #ty_generics #where_clause {
             #[inline]
             fn to_repr(self) -> ::libcc2rs::ArgRepr {
-                ::libcc2rs::ArgRepr::Record(Box::new(self))
+                ::libcc2rs::record_to_repr(self)
             }
             fn from_repr(r: ::libcc2rs::ArgRepr) -> Self {
                 ::libcc2rs::record_from_repr(r)

@@ -13,7 +13,7 @@ pub fn expand(input: TokenStream) -> TokenStream {
         #where_clause
         {
             fn from(v: #name #ty_generics) -> Self {
-                ::libcc2rs::VaArg::Record(::std::rc::Rc::new(v))
+                ::libcc2rs::va_record(v)
             }
         }
 

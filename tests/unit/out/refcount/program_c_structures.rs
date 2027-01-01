@@ -292,7 +292,7 @@ pub fn strcasecmp_like_13(mut a: Ptr<i8>, mut b: Ptr<i8>) -> i32 {
     }
     return { ((a.read()) as i32) | 32 } - { ((b.read()) as i32) | 32 };
 }
-#[derive(VaArg, FnPtrArg, Trivial, ByteRepr, Clone, ZeroInitialization)]
+#[derive(VaArg, FnPtrArg, Trivial, Record, Clone, ZeroInitialization)]
 #[byte_size(4)]
 pub struct anon_14 {
     #[offset(0)]

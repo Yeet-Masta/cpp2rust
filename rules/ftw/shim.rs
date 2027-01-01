@@ -2,7 +2,7 @@
 // Distributed under the MIT license that can be found in the LICENSE file.
 
 use crate::{
-    ByteRepr, CopyConstructible, DefaultConstructible, FnPtr, MoveConstructible, Ptr, Record, Stat,
+    CopyConstructible, DefaultConstructible, FnPtr, MoveConstructible, Ptr, Record, Stat,
     Swappable, TriviallyCopyable, TriviallyDefaultConstructible, ZeroInitialization,
     with_foreign_errno,
 };
@@ -16,7 +16,6 @@ use std::rc::Rc;
 #[derive(
     Clone,
     Record,
-    ByteRepr,
     ZeroInitialization,
     DefaultConstructible,
     TriviallyDefaultConstructible,

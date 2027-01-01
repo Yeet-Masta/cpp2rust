@@ -469,7 +469,7 @@ pub struct std___cpp2rust_tree_node_std_pair_const_std_vector_int__std_allocator
     #[byte_size(56)]
     pub value: (Value<CxxVector<i32>>, Value<Vec<i8>>),
 }
-impl std___cpp2rust_tree_node_std_pair_const_std_vector_int__std_allocator_int____std_basic_string_char___ { pub  fn constructor_6(this: Ptr<Self>, _a0: RvalueRef<std___cpp2rust_tree_node_std_pair_const_std_vector_int__std_allocator_int____std_basic_string_char___ >, ) { let _a0 = _a0.as_pointer(); field!(this, __base).write(((*_a0.upgrade().deref()) . __base ).clone() ); Constructor::construct( field_ptr!(this, value) , ((field_ptr!(_a0 , value) ).bind_rvalue(),)) ;
+impl std___cpp2rust_tree_node_std_pair_const_std_vector_int__std_allocator_int____std_basic_string_char___ { pub  fn constructor_6(this: Ptr<Self>, _a0: RvalueRef<std___cpp2rust_tree_node_std_pair_const_std_vector_int__std_allocator_int____std_basic_string_char___ >, ) { let _a0 = _a0.as_pointer(); field!(this, __base).write({ (*_a0.upgrade().deref()) . __base .clone() } ); Constructor::construct( field_ptr!(this, value) , ((field_ptr!(_a0 , value) ).bind_rvalue(),)) ;
 } }
 impl std___cpp2rust_tree_node_std_basic_string_char__ {
     pub fn constructor_1_1(this: Ptr<Self>, args: LvalueRef<Vec<i8>>) {
@@ -512,7 +512,7 @@ impl std___cpp2rust_tree_node_std_basic_string_char__ {
         _a0: RvalueRef<std___cpp2rust_tree_node_std_basic_string_char__>,
     ) {
         let _a0 = _a0.as_pointer();
-        field!(this, __base).write(((*_a0.upgrade().deref()).__base).clone());
+        field!(this, __base).write({ (*_a0.upgrade().deref()).__base.clone() });
         field!(this, value)
             .write(field!(_a0, value).with_mut(|__v: &mut Vec<i8>| __v.take_chars()));
     }

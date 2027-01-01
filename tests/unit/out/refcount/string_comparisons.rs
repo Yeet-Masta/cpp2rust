@@ -292,7 +292,7 @@ impl std___cpp2rust_tree_node_std_basic_string_char__std_char_traits_char___std_
         _a0: RvalueRef<std___cpp2rust_tree_node_std_basic_string_char__std_char_traits_char___std_allocator_char___ >,
     ) {
         let _a0 = _a0.as_pointer();
-        field!(this, __base).write(((*_a0.upgrade().deref()).__base).clone());
+        field!(this, __base).write({ (*_a0.upgrade().deref()).__base.clone() });
         field!(this, value)
             .write(field!(_a0, value).with_mut(|__v: &mut Vec<i8>| __v.take_chars()));
     }

@@ -109,14 +109,6 @@ pub trait ByteRepr: 'static {
     {
         Self::from_bytes(buf)
     }
-    // The bytes of a field of a struct, unless the field has none of its own,
-    // like a bit-field.
-    fn field_bytes(_name: &str) -> Option<FieldBytes>
-    where
-        Self: Sized,
-    {
-        None
-    }
     // The field at an offset of a struct that is an array.
     fn array_at(_offset: usize) -> Option<FieldBytes>
     where
@@ -132,6 +124,31 @@ pub trait ByteRepr: 'static {
     {
         *self = Self::from_bytes(buf);
     }
+    // The object of type `ty` at byte `offset` of the value: itself or, if it is
+    // a struct, a field, a field of a field, and so on.
+    #[inline(always)]
+    fn locate(&self, offset: usize, ty: TypeId) -> Option<&dyn Any>
+    where
+        Self: Sized,
+    {
+        (offset == 0 && ty == TypeId::of::<Self>()).then_some(self as &dyn Any)
+    }
+    #[inline(always)]
+    fn locate_mut(&mut self, offset: usize, ty: TypeId) -> Option<&mut dyn Any>
+    where
+        Self: Sized,
+    {
+        (offset == 0 && ty == TypeId::of::<Self>()).then_some(self as &mut dyn Any)
+    }
+    // The length of the array or vector at byte `offset` of the value, which is
+    // itself, a field or a field of a field.
+    #[inline(always)]
+    fn len_at(&self, _offset: usize) -> Option<usize>
+    where
+        Self: Sized,
+    {
+        None
+    }
     // A copy of the values made at once, for the types whose copy constructor
     // can't be told from a clone. Those of others are copied one by one.
     fn cloned(_values: &[Self]) -> Option<Vec<Self>>
@@ -140,6 +157,33 @@ pub trait ByteRepr: 'static {
     {
         None
     }
+}
+
+// The bytes of the fields of a struct are converted with these functions by
+// #[derive(ByteRepr)], where `start` is the offset of the field. Those of an
+// array don't tell its size.
+#[doc(hidden)]
+#[inline]
+pub fn write_bytes<T: ByteRepr>(field: &T, buf: &mut [u8], start: usize, size: usize) {
+    field.to_bytes(&mut buf[start..start + size]);
+}
+
+#[doc(hidden)]
+#[inline]
+pub fn assign_bytes<T: ByteRepr>(field: &mut T, buf: &[u8], start: usize, size: usize) {
+    field.assign_bytes(&buf[start..start + size]);
+}
+
+#[doc(hidden)]
+#[inline]
+pub fn read_bytes<T: ByteRepr>(buf: &[u8], start: usize) -> T {
+    T::array_from_bytes(&buf[start..start + T::byte_size()], &[])
+}
+
+#[doc(hidden)]
+#[inline]
+pub fn read_sized_bytes<T: ByteRepr>(buf: &[u8], start: usize, size: usize, lens: &[usize]) -> T {
+    T::array_from_bytes(&buf[start..start + size], lens)
 }
 
 macro_rules! impl_byte_repr {
@@ -250,6 +294,11 @@ impl<T: ByteRepr> ByteRepr for std::cell::RefCell<T> {
 }
 impl<T: ByteRepr> ByteRepr for Box<[T]> {
     const IS_OBJECT: bool = T::IS_OBJECT;
+
+    #[inline(always)]
+    fn len_at(&self, offset: usize) -> Option<usize> {
+        (offset == 0).then_some(self.len())
+    }
 
     fn zero_object(size: usize) -> Self {
         let elem_size = T::byte_size();

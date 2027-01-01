@@ -854,7 +854,7 @@ impl std___cpp2rust_tuple_elements_1__int_refref__const_std_allocator_int__ref_ 
         _a0: RvalueRef<std___cpp2rust_tuple_elements_1__int_refref__const_std_allocator_int__ref_>,
     ) {
         let _a0 = _a0.as_pointer();
-        field!(this, __base).write(((*_a0.upgrade().deref()).__base).clone());
+        field!(this, __base).write({ (*_a0.upgrade().deref()).__base.clone() });
         field!(this, element).write(({ (*_a0.upgrade().deref()).element.clone() }).clone());
     }
 }
@@ -3775,7 +3775,7 @@ pub struct std___cpp2rust_tree_node_std_pair_const_int__std_basic_string_char__s
     #[byte_size(40)]
     pub value: (Value<i32>, Value<Vec<i8>>),
 }
-impl std___cpp2rust_tree_node_std_pair_const_int__std_basic_string_char__std_char_traits_char___std_allocator_char____ { pub  fn constructor_6(this: Ptr<Self>, _a0: RvalueRef<std___cpp2rust_tree_node_std_pair_const_int__std_basic_string_char__std_char_traits_char___std_allocator_char____ >, ) { let _a0 = _a0.as_pointer(); field!(this, __base).write(((*_a0.upgrade().deref()) . __base ).clone() ); Constructor::construct( field_ptr!(this, value) , ((field_ptr!(_a0 , value) ).bind_rvalue(),)) ;
+impl std___cpp2rust_tree_node_std_pair_const_int__std_basic_string_char__std_char_traits_char___std_allocator_char____ { pub  fn constructor_6(this: Ptr<Self>, _a0: RvalueRef<std___cpp2rust_tree_node_std_pair_const_int__std_basic_string_char__std_char_traits_char___std_allocator_char____ >, ) { let _a0 = _a0.as_pointer(); field!(this, __base).write({ (*_a0.upgrade().deref()) . __base .clone() } ); Constructor::construct( field_ptr!(this, value) , ((field_ptr!(_a0 , value) ).bind_rvalue(),)) ;
 } }
 pub fn __cpp2rust_tree_next_103(
     mut link: Ptr<std___cpp2rust_tree_link>,
@@ -4636,7 +4636,7 @@ fn main_0() -> i32 {
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
-#[derive(VaArg, FnPtrArg, TriviallyCopyable, ByteRepr, Clone, ZeroInitialization)]
+#[derive(VaArg, FnPtrArg, TriviallyCopyable, Record, Clone, ZeroInitialization)]
 #[byte_size(4)]
 pub struct S_120 {
     #[offset(0)]

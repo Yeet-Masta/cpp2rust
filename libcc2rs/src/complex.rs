@@ -105,6 +105,31 @@ macro_rules! impl_complex {
         impl_complex!(@operator $part Div div DivAssign div_assign);
 
         impl ByteRepr for Complex<$part> {
+
+            fn locate(&self, offset: usize, ty: TypeId) -> Option<&dyn Any> {
+                let part = match offset {
+                    0 if ty == TypeId::of::<Self>() => return Some(self),
+                    0 => &self.re,
+                    _ if offset == size_of::<$part>() => &self.im,
+                    _ => return None,
+                };
+                (ty == TypeId::of::<$part>()).then_some(part)
+            }
+
+            fn locate_mut(&mut self, offset: usize, ty: TypeId) -> Option<&mut dyn Any> {
+                let part = match offset {
+                    0 if ty == TypeId::of::<Self>() => return Some(self),
+                    0 => &mut self.re,
+                    _ if offset == size_of::<$part>() => &mut self.im,
+                    _ => return None,
+                };
+                (ty == TypeId::of::<$part>()).then_some(part)
+            }
+
+            fn len_at(&self, _offset: usize) -> Option<usize> {
+                None
+            }
+
             fn byte_size() -> usize {
                 size_of::<Self>()
             }
@@ -156,30 +181,6 @@ macro_rules! impl_complex {
         impl crate::Record for Complex<$part> {
             type Fields = ComplexFields;
             const FIELDS: ComplexFields = ComplexFields { re: RealPart, im: ImaginaryPart };
-
-            fn locate(&self, offset: usize, ty: TypeId) -> Option<&dyn Any> {
-                let part = match offset {
-                    0 if ty == TypeId::of::<Self>() => return Some(self),
-                    0 => &self.re,
-                    _ if offset == size_of::<$part>() => &self.im,
-                    _ => return None,
-                };
-                (ty == TypeId::of::<$part>()).then_some(part)
-            }
-
-            fn locate_mut(&mut self, offset: usize, ty: TypeId) -> Option<&mut dyn Any> {
-                let part = match offset {
-                    0 if ty == TypeId::of::<Self>() => return Some(self),
-                    0 => &mut self.re,
-                    _ if offset == size_of::<$part>() => &mut self.im,
-                    _ => return None,
-                };
-                (ty == TypeId::of::<$part>()).then_some(part)
-            }
-
-            fn len_at(&self, _offset: usize) -> Option<usize> {
-                None
-            }
         }
 
     )* };

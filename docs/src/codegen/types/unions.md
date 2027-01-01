@@ -101,20 +101,17 @@ converted. This is also why the type must implement `ByteRepr`; the accessor's
 `pub` fields, so translated code can reach the storage only through the
 accessors.
 
-A member that is not trivially copyable has no representation in bytes. It is
-stored in a field of its own, next to `__bytes`, which is marked with
-`#[object]` and has offset 0 as every member does. Its accessor returns a
-pointer to that field. C++ programs can't tell the difference, as they may only
-read the member that they constructed last.
+A member that holds an object, such as a `std::string`, or that has a destructor
+has no representation in bytes (`IsPlainData`). It is stored in a field of its
+own, next to `__bytes`, which is marked with `#[object]` and has offset 0 as
+every member does. Its accessor returns a pointer to that field. C++ programs
+can't tell the difference, as they may only read the member that they
+constructed last.
 
-> [!WARNING]
->
-> Accessors are broken on a reinterpreted union. Reading a `Ptr<U>` obtained
-> from `reinterpret_cast` builds a temporary `U` from the bytes with
-> `from_bytes`, so `p.upgrade().deref().i()` returns a pointer into that
-> temporary's buffer, which dangles as soon as the statement ends, and a write
-> through it would never reach the original allocation
-> ([#311](https://github.com/Cpp2Rust/cpp2rust/issues/311)).
+The bytes of a union are also how it is read from raw memory, such as a file in
+memory that is cast to a pointer to a struct: an accessor of a union that is
+reached through a reinterpreted pointer reinterprets the bytes of the original
+allocation. Objects aren't found there.
 
 ## Constructors and methods
 

@@ -518,6 +518,34 @@ pub fn bit_cast<F: PlainBits, T: PlainBits>(value: F) -> T {
 }
 
 impl<T: Lane, const N: usize, A: Alignment> ByteRepr for Vector<[T; N], A> {
+    fn locate(&self, offset: usize, ty: TypeId) -> Option<&dyn Any> {
+        if offset == 0 && ty == TypeId::of::<Self>() {
+            return Some(self);
+        }
+        if ty != TypeId::of::<T>() || !offset.is_multiple_of(size_of::<T>()) {
+            return None;
+        }
+        self.lanes
+            .get(offset / size_of::<T>())
+            .map(|lane| lane as &dyn Any)
+    }
+
+    fn locate_mut(&mut self, offset: usize, ty: TypeId) -> Option<&mut dyn Any> {
+        if offset == 0 && ty == TypeId::of::<Self>() {
+            return Some(self);
+        }
+        if ty != TypeId::of::<T>() || !offset.is_multiple_of(size_of::<T>()) {
+            return None;
+        }
+        self.lanes
+            .get_mut(offset / size_of::<T>())
+            .map(|lane| lane as &mut dyn Any)
+    }
+
+    fn len_at(&self, _offset: usize) -> Option<usize> {
+        None
+    }
+
     fn byte_size() -> usize {
         size_of::<Self>()
     }
@@ -557,32 +585,4 @@ impl<T: Lane, const N: usize, A: Alignment> FnPtrArg for Vector<[T; N], A> {
 impl<T: Lane, const N: usize, A: Alignment> crate::Record for Vector<[T; N], A> {
     type Fields = ();
     const FIELDS: Self::Fields = ();
-
-    fn locate(&self, offset: usize, ty: TypeId) -> Option<&dyn Any> {
-        if offset == 0 && ty == TypeId::of::<Self>() {
-            return Some(self);
-        }
-        if ty != TypeId::of::<T>() || !offset.is_multiple_of(size_of::<T>()) {
-            return None;
-        }
-        self.lanes
-            .get(offset / size_of::<T>())
-            .map(|lane| lane as &dyn Any)
-    }
-
-    fn locate_mut(&mut self, offset: usize, ty: TypeId) -> Option<&mut dyn Any> {
-        if offset == 0 && ty == TypeId::of::<Self>() {
-            return Some(self);
-        }
-        if ty != TypeId::of::<T>() || !offset.is_multiple_of(size_of::<T>()) {
-            return None;
-        }
-        self.lanes
-            .get_mut(offset / size_of::<T>())
-            .map(|lane| lane as &mut dyn Any)
-    }
-
-    fn len_at(&self, _offset: usize) -> Option<usize> {
-        None
-    }
 }

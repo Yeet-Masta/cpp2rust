@@ -55,7 +55,7 @@ pub struct F2 {
     #[array_len(3)]
     pub v: Box<[u16]>,
 }
-#[derive(TypeTraits, VaArg, FnPtrArg, Trivial, ByteRepr, Clone, ZeroInitialization)]
+#[derive(TypeTraits, VaArg, FnPtrArg, Trivial, Record, Clone, ZeroInitialization)]
 #[byte_size(8)]
 pub struct anon_0 {
     #[offset(0)]

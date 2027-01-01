@@ -26,7 +26,7 @@ pub struct point_struct {
     #[offset(4)]
     pub y: i32,
 }
-#[derive(VaArg, FnPtrArg, Trivial, ByteRepr, Clone, ZeroInitialization)]
+#[derive(VaArg, FnPtrArg, Trivial, Record, Clone, ZeroInitialization)]
 #[byte_size(4)]
 pub struct point {
     #[offset(0)]
@@ -42,7 +42,7 @@ impl point {
         this.reinterpret_cast()
     }
 }
-#[derive(VaArg, FnPtrArg, Trivial, ByteRepr, Clone, ZeroInitialization)]
+#[derive(VaArg, FnPtrArg, Trivial, Record, Clone, ZeroInitialization)]
 #[byte_size(4)]
 pub struct slot_union {
     #[offset(0)]

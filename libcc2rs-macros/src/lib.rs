@@ -192,7 +192,7 @@ pub fn goto(_input: TokenStream) -> TokenStream {
 
 #[proc_macro_derive(ByteRepr, attributes(offset, bits, byte_size, byte_align))]
 pub fn derive_byte_repr(input: TokenStream) -> TokenStream {
-    byte_repr::expand(input, false)
+    byte_repr::expand(input, byte_repr::Kind::Bytes)
 }
 
 #[proc_macro_derive(VaArg)]
@@ -213,13 +213,20 @@ pub fn derive_fn_ptr_arg(input: TokenStream) -> TokenStream {
 //     }
 //
 // Implements libcc2rs::Record for S, which lets pointers to the fields of S
-// be created by field_ptr!. The argument of the offset attribute is the byte
+// be created by field_ptr!, and libcc2rs::ByteRepr, which finds the fields that
+// they point to. S has bytes if it has a byte_size attribute, as for
+// derive(ByteRepr), and no no_bytes attribute. The argument of the offset attribute is the byte
 // offset of the field in the C layout of S, as a constant expression (e.g.,
 // `offset_of!(libc::stat, st_size)`).
 
-#[proc_macro_derive(Record, attributes(offset))]
+#[proc_macro_derive(
+    Record,
+    attributes(offset, bits, object, byte_size, byte_align, array_len, no_bytes)
+)]
 pub fn derive_record(input: TokenStream) -> TokenStream {
-    record::expand(input)
+    let mut impls = record::expand(input.clone());
+    impls.extend(byte_repr::expand(input, byte_repr::Kind::Record));
+    impls
 }
 
 //     #[derive(CppRecord)]
@@ -236,7 +243,7 @@ pub fn derive_record(input: TokenStream) -> TokenStream {
 )]
 pub fn derive_cpp_record(input: TokenStream) -> TokenStream {
     let mut impls = record::expand(input.clone());
-    impls.extend(byte_repr::expand(input.clone(), true));
+    impls.extend(byte_repr::expand(input.clone(), byte_repr::Kind::Object));
     impls.extend(initialization::expand(input.clone()));
     impls.extend(fn_ptr_arg::expand(input));
     impls

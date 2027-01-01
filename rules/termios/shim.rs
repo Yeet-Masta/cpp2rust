@@ -1,17 +1,16 @@
 // Copyright (c) 2022-present INESC-ID.
 // Distributed under the MIT license that can be found in the LICENSE file.
 
-use crate::{ByteRepr, Record, TriviallyCopyable, ZeroInitialization};
 use crate::{
     CopyConstructible, DefaultConstructible, MoveConstructible, Swappable,
     TriviallyDefaultConstructible,
 };
+use crate::{Record, TriviallyCopyable, ZeroInitialization};
 use std::mem::{offset_of, size_of};
 
 #[derive(
     Clone,
     Record,
-    ByteRepr,
     ZeroInitialization,
     DefaultConstructible,
     TriviallyDefaultConstructible,
@@ -108,7 +107,6 @@ impl Termios {
 #[derive(
     Clone,
     Record,
-    ByteRepr,
     ZeroInitialization,
     DefaultConstructible,
     TriviallyDefaultConstructible,

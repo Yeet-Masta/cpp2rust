@@ -506,7 +506,7 @@ impl std___cpp2rust_hash_node_std_filesystem_path_ {
         _a0: RvalueRef<std___cpp2rust_hash_node_std_filesystem_path_>,
     ) {
         let _a0 = _a0.as_pointer();
-        field!(this, __base).write(((*_a0.upgrade().deref()).__base).clone());
+        field!(this, __base).write({ (*_a0.upgrade().deref()).__base.clone() });
         field!(this, code).write({ (*_a0.upgrade().deref()).code });
         std_filesystem_path::constructor_3(
             field_ptr!(this, value),
@@ -3573,7 +3573,7 @@ impl std___cpp2rust_tree_node_std_filesystem_path_ {
         _a0: RvalueRef<std___cpp2rust_tree_node_std_filesystem_path_>,
     ) {
         let _a0 = _a0.as_pointer();
-        field!(this, __base).write(((*_a0.upgrade().deref()).__base).clone());
+        field!(this, __base).write({ (*_a0.upgrade().deref()).__base.clone() });
         std_filesystem_path::constructor_3(
             field_ptr!(this, value),
             RvalueRef::bind(field_ptr!(_a0, value)),

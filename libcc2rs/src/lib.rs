@@ -22,10 +22,8 @@ pub use field::{
 // Used by #[derive(Record)] and size_of_field!.
 #[doc(hidden)]
 pub mod __field {
-    pub use crate::field::{
-        LenLeaf, LenOf, LenRecord, LenSlice, Locate, LocateLeaf, LocateLeafMut, LocateMut,
-        LocateRecord, LocateRecordMut, min_offset, offset_of, size_of_pointee,
-    };
+    pub use crate::field::{len_at, locate, locate_mut, min_offset, offset_of, size_of_pointee};
+    pub use crate::reinterpret::{assign_bytes, read_bytes, read_sized_bytes, write_bytes};
 }
 
 mod hierarchy;
@@ -105,7 +103,7 @@ pub use ptr_dyn::*;
 include!(concat!(env!("OUT_DIR"), "/rule_shims.rs"));
 
 mod fn_ptr_arg;
-pub use fn_ptr_arg::{ArgRepr, FnPtrArg, record_from_repr};
+pub use fn_ptr_arg::{ArgRepr, FnPtrArg, record_from_repr, record_to_repr};
 
 mod fn_ptr;
 pub use fn_ptr::{FnPtr, Generic};
@@ -129,7 +127,8 @@ pub use constructor::{
     TriviallyCopyable, TriviallyCopyableUnsafe, TriviallyDefaultConstructible,
     TriviallyDefaultConstructibleUnsafe, TriviallyMoveAssignable, TriviallyMoveAssignableUnsafe,
     TriviallyMoveConstructible, TriviallyMoveConstructibleUnsafe, ValueInitialization,
-    ValueInitializationUnsafe,
+    ValueInitializationUnsafe, assign_bit_field, copy_assign_clone, copy_assign_field,
+    move_assign_copy, move_assign_field,
 };
 
 mod type_traits;

@@ -46,7 +46,7 @@ pub fn test_1() {
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
-#[derive(VaArg, FnPtrArg, Trivial, ByteRepr, Clone, ZeroInitialization)]
+#[derive(VaArg, FnPtrArg, Trivial, Record, Clone, ZeroInitialization)]
 #[byte_size(4)]
 pub struct p4_5_members_of_same_union_HasTwoIntMembers {
     #[offset(0)]

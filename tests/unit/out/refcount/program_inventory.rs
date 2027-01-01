@@ -3392,7 +3392,7 @@ impl std___cpp2rust_tree_node_std_pair_const_std_basic_string_char___int__ {
         _a0: RvalueRef<std___cpp2rust_tree_node_std_pair_const_std_basic_string_char___int__>,
     ) {
         let _a0 = _a0.as_pointer();
-        field!(this, __base).write(((*_a0.upgrade().deref()).__base).clone());
+        field!(this, __base).write({ (*_a0.upgrade().deref()).__base.clone() });
         Constructor::construct(
             field_ptr!(this, value),
             ((field_ptr!(_a0, value)).bind_rvalue(),),
@@ -3450,7 +3450,7 @@ impl std___cpp2rust_tree_node_std_pair_const_int__std_basic_string_char___ {
         _a0: RvalueRef<std___cpp2rust_tree_node_std_pair_const_int__std_basic_string_char___>,
     ) {
         let _a0 = _a0.as_pointer();
-        field!(this, __base).write(((*_a0.upgrade().deref()).__base).clone());
+        field!(this, __base).write({ (*_a0.upgrade().deref()).__base.clone() });
         Constructor::construct(
             field_ptr!(this, value),
             ((field_ptr!(_a0, value)).bind_rvalue(),),

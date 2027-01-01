@@ -199,6 +199,10 @@ macro_rules! impl_va_arg_get {
     )*};
 }
 
+pub fn va_record<T: Any>(v: T) -> VaArg {
+    VaArg::Record(Rc::new(v))
+}
+
 pub fn va_record_get<T: Any + Clone>(v: &VaArg) -> T {
     match v {
         VaArg::Record(r) => r

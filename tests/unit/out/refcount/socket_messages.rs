@@ -222,7 +222,7 @@ pub fn send_fd_5(mut s: i32, fd: i32) {
     let mut n: isize = { sendmsg_1(s, m.as_pointer(), 0) };
     printf!(b"%zd\n", n);
 }
-#[derive(VaArg, FnPtrArg, Trivial, ByteRepr, Clone, ZeroInitialization)]
+#[derive(VaArg, FnPtrArg, Trivial, Record, Clone, ZeroInitialization)]
 #[byte_size(24)]
 pub struct anon_6 {
     #[offset(0)]

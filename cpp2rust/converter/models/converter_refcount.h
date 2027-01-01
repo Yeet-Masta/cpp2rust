@@ -52,6 +52,10 @@ public:
 
   const char *CharRustType() const override { return "i8"; }
 
+  bool IsObjectInUnion(const clang::FieldDecl *field) const override;
+
+  bool IsClonedShallowly(const clang::RecordDecl *decl) const;
+
   bool RecordImplementsClone(const clang::RecordDecl *decl) override;
 
   bool RecordDerivesClone(const clang::RecordDecl *decl);
@@ -327,9 +331,6 @@ public:
     std::string var;
   };
   FieldTemporary *field_temporary_ = nullptr;
-
-  // The expression that ConvertFreshRValue copies.
-  const clang::Expr *copied_expr_ = nullptr;
 
   // The reads of unboxed variables in the returned expression being
   // converted that are moved instead of copied, as the variables die on

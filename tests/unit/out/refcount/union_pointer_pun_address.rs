@@ -34,7 +34,7 @@ fn main_0() -> i32 {
     assert!({ (out).to_any() } == { (a.as_pointer()).to_any() });
     return 0;
 }
-#[derive(VaArg, FnPtrArg, Trivial, ByteRepr, Clone, ZeroInitialization)]
+#[derive(VaArg, FnPtrArg, Trivial, Record, Clone, ZeroInitialization)]
 #[byte_size(8)]
 pub struct anon_0 {
     #[offset(0)]

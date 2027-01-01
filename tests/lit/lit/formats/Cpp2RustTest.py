@@ -28,6 +28,10 @@ RE_PANIC = re.compile(r"//\s*panic\s*(?::\s*(.*))?$", re.MULTILINE)
 RE_NOCOMPILE = re.compile(r"//\s*no-compile\s*(?::\s*(.*))?$", re.MULTILINE)
 RE_TRANS_FAIL = re.compile(r"//\s*translation-fail\s*(?::\s*(.*))?$", re.MULTILINE)
 RE_NONDET = re.compile(r"//\s*nondet-result\s*(?::\s*(.*))?$", re.MULTILINE)
+# Options of cpp2rust itself.
+RE_TRANSLATION_FLAGS = re.compile(
+    r"//\s*TRANSLATION_FLAGS:\s*(.*)$", re.MULTILINE
+)
 RE_ADDITIONAL_COMPILE_FLAGS = re.compile(
     r"//\s*ADDITIONAL_COMPILE_FLAGS:\s*(.*)$", re.MULTILINE
 )
@@ -83,6 +87,7 @@ class TestContext:
     rs_file: Path
     expectations: TestExpectations
     extra_cxxflags: list = None
+    translation_flags: list = None
     replace_expected: bool = False
     skip_run: bool = False
     build_dir: Optional[Path] = None
@@ -113,7 +118,9 @@ class TestContext:
             tmp_dir=tmp_dir,
             rs_file=tmp_dir / "main.rs",
             expectations=TestExpectations.parse(source_text, model),
-            extra_cxxflags=parse_additional_compile_flags(source_text),
+            extra_cxxflags=parse_flags(RE_ADDITIONAL_COMPILE_FLAGS, source_text),
+            translation_flags=parse_flags(RE_TRANSLATION_FLAGS, source_text)
+            + shlex.split(os.environ.get("TRANSLATION_FLAGS", "")),
             replace_expected=bool(os.environ.get("REPLACE_EXPECTED", False)),
             skip_run=bool(os.environ.get("SKIP_RUN", False)),
         )
@@ -133,6 +140,7 @@ class TestContext:
             self.rs_file,
             self.extra_cxxflags,
         )
+        cmd.extend(self.translation_flags)
         out, err, returncode = lit.util.executeCommand(cmd)
 
         if returncode != 0 and exp.should_not_translate:
@@ -480,9 +488,9 @@ def setup_build_dir(tmp_dir, cc_input):
     return build_dir, None
 
 
-def parse_additional_compile_flags(text):
+def parse_flags(regex, text):
     flags = []
-    for m in RE_ADDITIONAL_COMPILE_FLAGS.finditer(text):
+    for m in regex.finditer(text):
         flags.extend(shlex.split(m.group(1)))
     return flags
 

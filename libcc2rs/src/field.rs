@@ -18,7 +18,7 @@
 // to the struct (see FieldOf).
 
 use std::any::{Any, TypeId};
-use std::cell::{Cell, Ref, RefCell, RefMut};
+use std::cell::{Ref, RefCell, RefMut};
 use std::marker::PhantomData;
 use std::ops::DerefMut;
 use std::rc::{Rc, Weak};
@@ -27,7 +27,7 @@ use crate::rc::{
     AsPointer, Decay, ElemStorage, Elems, FieldShape, Ptr, PtrKind, RawPlace, SliceParent,
     SliceRoot, StrongPtr, Value, null_deref, upgrade,
 };
-use crate::reinterpret::{ByteRepr, OriginalAlloc};
+use crate::reinterpret::{ByteRepr, FieldBytes, OriginalAlloc};
 
 // A struct whose fields can be pointed to. Implemented by #[derive(Record)],
 // from the C offsets of the fields given by their #[offset(...)] attributes.
@@ -36,15 +36,6 @@ pub trait Record: ByteRepr {
     // by field_ptr! to name fields.
     type Fields;
     const FIELDS: Self::Fields;
-
-    // The object of type `ty` at byte `offset` of the struct: the struct
-    // itself, a field, a field of a field, and so on.
-    fn locate(&self, offset: usize, ty: TypeId) -> Option<&dyn Any>;
-    fn locate_mut(&mut self, offset: usize, ty: TypeId) -> Option<&mut dyn Any>;
-
-    // The length of the array or vector at byte `offset` of the struct, a
-    // field or a field of a field.
-    fn len_at(&self, offset: usize) -> Option<usize>;
 }
 
 // A field of struct S. Each field has a type of its own, so that the code that
@@ -54,6 +45,11 @@ pub trait Field<S>: Copy + 'static {
     const OFFSET: usize;
     fn get(s: &S) -> &Self::Type;
     fn get_mut(s: &mut S) -> &mut Self::Type;
+    // The bytes of the field, unless it has none of its own, like a bit-field.
+    #[inline(always)]
+    fn bytes() -> Option<FieldBytes> {
+        None
+    }
 }
 
 #[inline]
@@ -204,14 +200,20 @@ impl<R: Record> Root for RefCell<Vec<R>> {
 
 // Creates pointers to the fields of the struct S pointed to by self. Use it
 // through the field_ptr!, array_field_ptr! and field_ref! macros, which pass
-// the field as a function that gives the member of S::FIELDS for it.
+// the member of S::FIELDS for the field.
 pub trait FieldPtr<S: Record> {
     // The pointer that the struct is reached through.
     fn record_ptr(&self) -> Ptr<S>;
 
+    #[doc(hidden)]
+    #[inline(always)]
+    fn __fields(&self) -> S::Fields {
+        S::FIELDS
+    }
+
     // A pointer to the field.
     #[inline]
-    fn field_ptr<F>(&self, _field: fn(&S::Fields) -> F) -> Ptr<F::Type>
+    fn field_ptr<F>(&self, _field: F) -> Ptr<F::Type>
     where
         F: Field<S, Type: ByteRepr>,
     {
@@ -221,7 +223,7 @@ pub trait FieldPtr<S: Record> {
 
     // A pointer to a field that has the address and the type of another one.
     #[inline]
-    fn overlapped_field_ptr<F>(&self, _field: fn(&S::Fields) -> F) -> Ptr<F::Type>
+    fn overlapped_field_ptr<F>(&self, _field: F) -> Ptr<F::Type>
     where
         F: Field<S, Type: ByteRepr>,
     {
@@ -233,7 +235,7 @@ pub trait FieldPtr<S: Record> {
     // reinterpreted memory, the pointer points into that memory, and can go
     // past the end of the array.
     #[inline]
-    fn array_field_ptr<T, F>(&self, _field: fn(&S::Fields) -> F) -> Ptr<T>
+    fn array_field_ptr<T, F>(&self, _field: F) -> Ptr<T>
     where
         T: ByteRepr,
         F: Field<S, Type = Box<[T]>>,
@@ -245,7 +247,7 @@ pub trait FieldPtr<S: Record> {
     // The field, which is made a pointer to when needed, to the whole field
     // or to its first element, depending on the type asked for.
     #[inline]
-    fn field_ref<F: Field<S>>(&self, _field: fn(&S::Fields) -> F) -> FieldRef<S, F::Type, F> {
+    fn field_ref<F: Field<S>>(&self, _field: F) -> FieldRef<S, F::Type, F> {
         FieldRef {
             base: self.record_ptr(),
             field: PhantomData,
@@ -260,7 +262,7 @@ impl<S: Record> FieldPtr<S> for Ptr<S> {
     }
 
     #[inline]
-    fn field_ptr<F>(&self, _field: fn(&S::Fields) -> F) -> Ptr<F::Type>
+    fn field_ptr<F>(&self, _field: F) -> Ptr<F::Type>
     where
         F: Field<S, Type: ByteRepr>,
     {
@@ -268,7 +270,7 @@ impl<S: Record> FieldPtr<S> for Ptr<S> {
     }
 
     #[inline]
-    fn array_field_ptr<T, F>(&self, _field: fn(&S::Fields) -> F) -> Ptr<T>
+    fn array_field_ptr<T, F>(&self, _field: F) -> Ptr<T>
     where
         T: ByteRepr,
         F: Field<S, Type = Box<[T]>>,
@@ -685,7 +687,7 @@ where
     }
 }
 
-// The sequence that `get` gives in the struct that `base` points to, which is
+// The sequence `field` of the struct that `base` points to, which is
 // reached through `base`: a field, as a sequence of one element, or the
 // elements of an array or vector field. It is the parent of the pointers into
 // the fields of structs that are elements of arrays and vectors in fields, or
@@ -839,7 +841,9 @@ where
 macro_rules! field_ptr {
     ($base:expr, $field:ident) => {{
         use $crate::FieldPtr as _;
-        ($base).field_ptr(|__f| __f.$field)
+        match &$base {
+            __base => __base.field_ptr(__base.__fields().$field),
+        }
     }};
 }
 
@@ -849,7 +853,9 @@ macro_rules! field_ptr {
 macro_rules! overlapped_field_ptr {
     ($base:expr, $field:ident) => {{
         use $crate::FieldPtr as _;
-        ($base).overlapped_field_ptr(|__f| __f.$field)
+        match &$base {
+            __base => __base.overlapped_field_ptr(__base.__fields().$field),
+        }
     }};
 }
 
@@ -859,7 +865,9 @@ macro_rules! overlapped_field_ptr {
 macro_rules! array_field_ptr {
     ($base:expr, $field:ident) => {{
         use $crate::FieldPtr as _;
-        ($base).array_field_ptr(|__f| __f.$field)
+        match &$base {
+            __base => __base.array_field_ptr(__base.__fields().$field),
+        }
     }};
 }
 
@@ -871,7 +879,9 @@ macro_rules! array_field_ptr {
 macro_rules! field_ref {
     ($base:expr, $field:ident) => {{
         use $crate::FieldPtr as _;
-        ($base).field_ref(|__f| __f.$field)
+        match &$base {
+            __base => __base.field_ref(__base.__fields().$field),
+        }
     }};
 }
 
@@ -966,45 +976,43 @@ impl<T> Place for Rc<RefCell<T>> {
 // A field of the struct in place `base`, which is accessed through `base` and
 // projected to the field, without looking the field up as a pointer to it
 // does. Written by `field!(p, x)`.
-pub struct FieldPlace<'a, B: Place, T> {
+pub struct FieldPlace<'a, B: Place<Target: Record>, F> {
     pub base: &'a B,
-    pub get: fn(&B::Target) -> &T,
-    pub get_mut: fn(&mut B::Target) -> &mut T,
-    pub name: &'static str,
+    // Gives the type of the field.
+    pub field: FieldSelector<B::Target, F>,
 }
 
-impl<B: Place, T> Clone for FieldPlace<'_, B, T> {
+type FieldSelector<S, F> = fn(&<S as Record>::Fields) -> F;
+
+impl<B: Place<Target: Record>, F> Clone for FieldPlace<'_, B, F> {
     #[inline]
     fn clone(&self) -> Self {
         *self
     }
 }
 
-impl<B: Place, T> Copy for FieldPlace<'_, B, T> {}
+impl<B: Place<Target: Record>, F> Copy for FieldPlace<'_, B, F> {}
 
-impl<B: Place, T: ByteRepr> Place for FieldPlace<'_, B, T>
-where
-    B::Target: ByteRepr,
-{
-    type Target = T;
+impl<B: Place<Target: Record>, F: Field<B::Target, Type: ByteRepr>> Place for FieldPlace<'_, B, F> {
+    type Target = F::Type;
     #[inline]
-    fn with<R>(&self, f: impl FnOnce(&T) -> R) -> R {
+    fn with<R>(&self, f: impl FnOnce(&F::Type) -> R) -> R {
         if let Some(raw) = self.raw() {
             return raw.with(f);
         }
-        self.base.with(|s| f((self.get)(s)))
+        self.base.with(|s| f(F::get(s)))
     }
     #[inline]
-    fn with_mut<R>(&self, f: impl FnOnce(&mut T) -> R) -> R {
+    fn with_mut<R>(&self, f: impl FnOnce(&mut F::Type) -> R) -> R {
         if let Some(raw) = self.raw() {
             return raw.with_mut(f);
         }
-        self.base.with_mut(|s| f((self.get_mut)(s)))
+        self.base.with_mut(|s| f(F::get_mut(s)))
     }
     #[inline]
     fn raw(&self) -> Option<RawPlace<'_>> {
         let base = self.base.raw()?;
-        Some(base.field(B::Target::field_bytes(self.name)?))
+        Some(base.field(F::bytes()?))
     }
 }
 
@@ -1016,9 +1024,7 @@ macro_rules! field {
     ($base:expr, $field:ident) => {
         $crate::FieldPlace {
             base: &$base,
-            get: |__s| &__s.$field,
-            get_mut: |__s| &mut __s.$field,
-            name: ::core::stringify!($field),
+            field: |__f| __f.$field,
         }
     };
 }
@@ -1152,34 +1158,32 @@ macro_rules! index {
     };
 }
 
-// Element `idx` of the array field that `get` gives in the struct that `base`
+// Element `idx` of the array field `field` of the struct that `base`
 // points to, which is accessed in place, without creating a pointer to it as
 // `elem!(array_field_ptr!(p, a), i)` does, unless the struct is reinterpreted
 // memory. Written by `array_elem!(p, a, i)`. It is a struct expression, like
 // elem!.
-pub struct ArrayElem<'a, S: Record, T> {
+pub struct ArrayElem<'a, S: Record, F> {
     pub base: &'a Ptr<S>,
-    pub get: fn(&S) -> &Box<[T]>,
-    pub get_mut: fn(&mut S) -> &mut Box<[T]>,
-    pub offset: fn(&S::Fields) -> usize,
+    pub field: FieldSelector<S, F>,
     pub idx: isize,
 }
 
-impl<S: Record, T> Clone for ArrayElem<'_, S, T> {
+impl<S: Record, F> Clone for ArrayElem<'_, S, F> {
     #[inline]
     fn clone(&self) -> Self {
         *self
     }
 }
 
-impl<S: Record, T> Copy for ArrayElem<'_, S, T> {}
+impl<S: Record, F> Copy for ArrayElem<'_, S, F> {}
 
-impl<S: Record, T: ByteRepr> ArrayElem<'_, S, T> {
+impl<S: Record, T: ByteRepr, F: Field<S, Type = Box<[T]>>> ArrayElem<'_, S, F> {
     // A pointer to the element.
     #[inline]
     fn ptr(&self) -> Ptr<T> {
         self.base
-            .array_field_ptr_at(self.get, self.get_mut, (self.offset)(&S::FIELDS))
+            .array_field_ptr_at(F::get, F::get_mut, F::OFFSET)
             .offset(self.idx)
     }
 
@@ -1189,14 +1193,14 @@ impl<S: Record, T: ByteRepr> ArrayElem<'_, S, T> {
     }
 }
 
-impl<S: Record, T: ByteRepr> Place for ArrayElem<'_, S, T> {
+impl<S: Record, T: ByteRepr, F: Field<S, Type = Box<[T]>>> Place for ArrayElem<'_, S, F> {
     type Target = T;
     #[inline]
     fn with<R>(&self, f: impl FnOnce(&T) -> R) -> R {
         if let PtrKind::Reinterpreted(_) = self.base.kind {
             return self.ptr().with(f);
         }
-        self.base.with(|s| f(&(self.get)(s)[self.idx as usize]))
+        self.base.with(|s| f(&F::get(s)[self.idx as usize]))
     }
     #[inline]
     fn with_mut<R>(&self, f: impl FnOnce(&mut T) -> R) -> R {
@@ -1204,7 +1208,7 @@ impl<S: Record, T: ByteRepr> Place for ArrayElem<'_, S, T> {
             return self.ptr().with_mut(f);
         }
         self.base
-            .with_mut(|s| f(&mut (self.get_mut)(s)[self.idx as usize]))
+            .with_mut(|s| f(&mut F::get_mut(s)[self.idx as usize]))
     }
 }
 
@@ -1215,9 +1219,7 @@ macro_rules! array_elem {
     ($base:expr, $field:ident, $idx:expr) => {
         $crate::ArrayElem {
             base: &$base,
-            get: |__s| &__s.$field,
-            get_mut: |__s| &mut __s.$field,
-            offset: |__f| $crate::__field::offset_of(__f.$field),
+            field: |__f| __f.$field,
             idx: ($idx) as isize,
         }
     };
@@ -1226,42 +1228,40 @@ macro_rules! array_elem {
 // Element `idx` of the vector field that `get` gives in the struct that
 // `base` points to, which is accessed in place, like ArrayElem. Written by
 // `vec_elem!(p, v, i)`.
-pub struct VecElem<'a, S: Record, T> {
+pub struct VecElem<'a, S: Record, F> {
     pub base: &'a Ptr<S>,
-    pub get: fn(&S) -> &Vec<T>,
-    pub get_mut: fn(&mut S) -> &mut Vec<T>,
-    pub offset: fn(&S::Fields) -> usize,
+    pub field: FieldSelector<S, F>,
     pub idx: usize,
 }
 
-impl<S: Record, T> Clone for VecElem<'_, S, T> {
+impl<S: Record, F> Clone for VecElem<'_, S, F> {
     #[inline]
     fn clone(&self) -> Self {
         *self
     }
 }
 
-impl<S: Record, T> Copy for VecElem<'_, S, T> {}
+impl<S: Record, F> Copy for VecElem<'_, S, F> {}
 
-impl<S: Record, T: ByteRepr> VecElem<'_, S, T> {
+impl<S: Record, T: ByteRepr, F: Field<S, Type = Vec<T>>> VecElem<'_, S, F> {
     #[inline]
     pub fn upgrade(&self) -> StrongPtr<T> {
         self.base
-            .vec_field_ptr_at(self.get, self.get_mut, (self.offset)(&S::FIELDS))
+            .vec_field_ptr_at(F::get, F::get_mut, F::OFFSET)
             .offset(self.idx)
             .upgrade()
     }
 }
 
-impl<S: Record, T: ByteRepr> Place for VecElem<'_, S, T> {
+impl<S: Record, T: ByteRepr, F: Field<S, Type = Vec<T>>> Place for VecElem<'_, S, F> {
     type Target = T;
     #[inline]
     fn with<R>(&self, f: impl FnOnce(&T) -> R) -> R {
-        self.base.with(|s| f(&(self.get)(s)[self.idx]))
+        self.base.with(|s| f(&F::get(s)[self.idx]))
     }
     #[inline]
     fn with_mut<R>(&self, f: impl FnOnce(&mut T) -> R) -> R {
-        self.base.with_mut(|s| f(&mut (self.get_mut)(s)[self.idx]))
+        self.base.with_mut(|s| f(&mut F::get_mut(s)[self.idx]))
     }
 }
 
@@ -1272,160 +1272,44 @@ macro_rules! vec_elem {
     ($base:expr, $field:ident, $idx:expr) => {
         $crate::VecElem {
             base: &$base,
-            get: |__s| &__s.$field,
-            get_mut: |__s| &mut __s.$field,
-            offset: |__f| $crate::__field::offset_of(__f.$field),
+            field: |__f| __f.$field,
             idx: ($idx) as usize,
         }
     };
 }
 
-// Finds the object at a byte offset of a field for Record::locate. The
-// implementation is chosen based on the type of the field, by autoref-based
-// specialization: `(&&Locate(&field)).locate(...)` picks LocateRecord if the
-// field is a struct, and LocateLeaf otherwise.
+// The fields of a struct are searched with these functions by
+// #[derive(Record)], where `start` is the offset of the field.
 #[doc(hidden)]
-pub struct Locate<'a, T>(pub &'a T);
-
-#[doc(hidden)]
-pub struct LocateMut<'a, T>(pub Cell<Option<&'a mut T>>);
-
-impl<'a, T> LocateMut<'a, T> {
-    #[inline]
-    pub fn new(field: &'a mut T) -> Self {
-        Self(Cell::new(Some(field)))
+#[inline(always)]
+pub fn locate<T: ByteRepr>(field: &T, start: usize, offset: usize, ty: TypeId) -> Option<&dyn Any> {
+    if offset < start {
+        return None;
     }
-    #[inline]
-    fn take(&self) -> &'a mut T {
-        self.0.take().unwrap()
+    field.locate(offset - start, ty)
+}
+
+#[doc(hidden)]
+#[inline(always)]
+pub fn locate_mut<T: ByteRepr>(
+    field: &mut T,
+    start: usize,
+    offset: usize,
+    ty: TypeId,
+) -> Option<&mut dyn Any> {
+    if offset < start {
+        return None;
     }
+    field.locate_mut(offset - start, ty)
 }
 
 #[doc(hidden)]
-pub trait LocateRecord<'a> {
-    fn locate(self, offset: usize, ty: TypeId) -> Option<&'a dyn Any>;
-}
-#[doc(hidden)]
-pub trait LocateLeaf<'a> {
-    fn locate(self, offset: usize, ty: TypeId) -> Option<&'a dyn Any>;
-}
-#[doc(hidden)]
-pub trait LocateRecordMut<'a> {
-    fn locate(self, offset: usize, ty: TypeId) -> Option<&'a mut dyn Any>;
-}
-#[doc(hidden)]
-pub trait LocateLeafMut<'a> {
-    fn locate(self, offset: usize, ty: TypeId) -> Option<&'a mut dyn Any>;
-}
-
-// A struct.
-impl<'a, R: Record> LocateRecord<'a> for &&Locate<'a, R> {
-    #[inline]
-    fn locate(self, offset: usize, ty: TypeId) -> Option<&'a dyn Any> {
-        self.0.locate(offset, ty)
+#[inline(always)]
+pub fn len_at<T: ByteRepr>(field: &T, start: usize, offset: usize) -> Option<usize> {
+    if offset < start {
+        return None;
     }
-}
-
-impl<'a, R: Record> LocateRecordMut<'a> for &&LocateMut<'a, R> {
-    #[inline]
-    fn locate(self, offset: usize, ty: TypeId) -> Option<&'a mut dyn Any> {
-        self.take().locate_mut(offset, ty)
-    }
-}
-
-// Anything else.
-impl<'a, T: 'static> LocateLeaf<'a> for &Locate<'a, T> {
-    #[inline]
-    fn locate(self, offset: usize, ty: TypeId) -> Option<&'a dyn Any> {
-        (offset == 0 && ty == TypeId::of::<T>()).then_some(self.0 as &dyn Any)
-    }
-}
-
-impl<'a, T: 'static> LocateLeafMut<'a> for &LocateMut<'a, T> {
-    #[inline]
-    fn locate(self, offset: usize, ty: TypeId) -> Option<&'a mut dyn Any> {
-        (offset == 0 && ty == TypeId::of::<T>()).then_some(self.take() as &mut dyn Any)
-    }
-}
-
-// Used by #[derive(Record)].
-#[doc(hidden)]
-#[macro_export]
-macro_rules! __locate_field {
-    ($field:expr, $offset:expr, $ty:expr) => {{
-        #[allow(unused_imports)]
-        use $crate::__field::{LocateLeaf, LocateRecord};
-        (&&$crate::__field::Locate($field)).locate($offset, $ty)
-    }};
-}
-
-#[doc(hidden)]
-#[macro_export]
-macro_rules! __locate_field_mut {
-    ($field:expr, $offset:expr, $ty:expr) => {{
-        #[allow(unused_imports)]
-        use $crate::__field::{LocateLeafMut, LocateRecordMut};
-        (&&$crate::__field::LocateMut::new($field)).locate($offset, $ty)
-    }};
-}
-
-// Finds the length of the array or vector at a byte offset of a field for
-// Record::len_at, by autoref-based specialization like Locate:
-// `(&&&LenOf(&field)).len_at(...)` picks LenSlice if the field is an array or
-// a vector, LenRecord if it is a struct, and LenLeaf otherwise.
-#[doc(hidden)]
-pub struct LenOf<'a, T>(pub &'a T);
-
-#[doc(hidden)]
-pub trait LenSlice {
-    fn len_at(self, offset: usize) -> Option<usize>;
-}
-#[doc(hidden)]
-pub trait LenRecord {
-    fn len_at(self, offset: usize) -> Option<usize>;
-}
-#[doc(hidden)]
-pub trait LenLeaf {
-    fn len_at(self, offset: usize) -> Option<usize>;
-}
-
-impl<T> LenSlice for &&&LenOf<'_, Box<[T]>> {
-    #[inline]
-    fn len_at(self, offset: usize) -> Option<usize> {
-        (offset == 0).then_some(self.0.len())
-    }
-}
-
-impl<T> LenSlice for &&&LenOf<'_, Vec<T>> {
-    #[inline]
-    fn len_at(self, offset: usize) -> Option<usize> {
-        (offset == 0).then_some(self.0.len())
-    }
-}
-
-impl<R: Record> LenRecord for &&LenOf<'_, R> {
-    #[inline]
-    fn len_at(self, offset: usize) -> Option<usize> {
-        self.0.len_at(offset)
-    }
-}
-
-impl<T> LenLeaf for &LenOf<'_, T> {
-    #[inline]
-    fn len_at(self, _offset: usize) -> Option<usize> {
-        None
-    }
-}
-
-// Used by #[derive(Record)].
-#[doc(hidden)]
-#[macro_export]
-macro_rules! __len_field {
-    ($field:expr, $offset:expr) => {{
-        #[allow(unused_imports)]
-        use $crate::__field::{LenLeaf, LenRecord, LenSlice};
-        (&&&$crate::__field::LenOf($field)).len_at($offset)
-    }};
+    field.len_at(offset - start)
 }
 
 // The smallest of the offsets of some fields, which Record::locate compares
@@ -1469,7 +1353,7 @@ mod tests {
     use std::cell::RefCell;
     use std::rc::Rc;
 
-    #[derive(Clone, Default, Record, ByteRepr, ZeroInitialization, TriviallyCopyable)]
+    #[derive(Clone, Default, Record, ZeroInitialization, TriviallyCopyable)]
     #[byte_size(8)]
     struct Inner {
         #[offset(0)]
@@ -1479,6 +1363,7 @@ mod tests {
     }
 
     #[derive(Clone, Default, Record)]
+    #[byte_size(64)]
     struct Outer {
         #[offset(0)]
         x: i32,
@@ -1488,12 +1373,6 @@ mod tests {
         items: Box<[Inner]>,
         #[offset(40)]
         v: Vec<Inner>,
-    }
-
-    impl ByteRepr for Outer {
-        fn byte_size() -> usize {
-            64
-        }
     }
 
     fn inner(a: i32) -> Inner {
@@ -1572,6 +1451,7 @@ mod tests {
     }
 
     #[derive(Default, Record)]
+    #[byte_size(48)]
     struct Nest {
         #[offset(0)]
         rows: Vec<Outer>,
@@ -1579,13 +1459,8 @@ mod tests {
         grid: Box<[Box<[i32]>]>,
     }
 
-    impl ByteRepr for Nest {
-        fn byte_size() -> usize {
-            48
-        }
-    }
-
     #[derive(Default, Record)]
+    #[byte_size(104)]
     struct Vectors {
         #[offset(0)]
         v: Vec<i32>,
@@ -1599,22 +1474,11 @@ mod tests {
         items: Vec<Inner>,
     }
 
-    impl ByteRepr for Vectors {
-        fn byte_size() -> usize {
-            104
-        }
-    }
-
     #[derive(Default, Record)]
+    #[byte_size(104)]
     struct Holder {
         #[offset(0)]
         s: Vectors,
-    }
-
-    impl ByteRepr for Holder {
-        fn byte_size() -> usize {
-            104
-        }
     }
 
     fn assert_distinct(a: &Ptr<i32>, b: &Ptr<i32>) {
@@ -1666,13 +1530,8 @@ mod tests {
     }
 
     #[derive(Clone, Default, Record)]
+    #[byte_size(1)]
     struct Empty {}
-
-    impl ByteRepr for Empty {
-        fn byte_size() -> usize {
-            1
-        }
-    }
 
     #[test]
     fn order_of_empty_structs() {
@@ -1732,7 +1591,7 @@ mod tests {
         raw.delete();
     }
 
-    #[derive(Record, ByteRepr)]
+    #[derive(Record)]
     #[byte_size(8)]
     struct Masked {
         #[offset(0)]
@@ -1815,7 +1674,7 @@ mod tests {
         assert_eq!(s.borrow().items[2].a, 10);
     }
 
-    #[derive(Default, Record, ByteRepr)]
+    #[derive(Default, Record)]
     #[byte_size(16)]
     struct Chars {
         #[offset(0)]
@@ -1870,7 +1729,7 @@ mod tests {
 
     // A struct whose array field is beyond 4 GiB into it, which the
     // attributes lay out without allocating it.
-    #[derive(Clone, Default, Record, ByteRepr)]
+    #[derive(Clone, Default, Record)]
     #[byte_size(0x1_0000_0010)]
     struct Far {
         #[offset(0)]
@@ -1883,7 +1742,7 @@ mod tests {
         v: Vec<i32>,
     }
 
-    #[derive(Default, Record, ByteRepr)]
+    #[derive(Default, Record)]
     #[byte_size(0x1_0000_0010)]
     struct HoldsFar {
         #[offset(0)]
@@ -1926,7 +1785,7 @@ mod tests {
         assert_eq!(arr.offset(2).read(), 3);
     }
 
-    #[derive(Clone, Default, Record, ByteRepr)]
+    #[derive(Clone, Default, Record)]
     #[byte_size(44)]
     struct Adjacent {
         #[offset(0)]
@@ -1942,7 +1801,7 @@ mod tests {
         c: i32,
     }
 
-    #[derive(Default, Record, ByteRepr)]
+    #[derive(Default, Record)]
     #[byte_size(48)]
     struct HoldsAdjacent {
         #[offset(0)]
@@ -1993,7 +1852,7 @@ mod tests {
     // A struct with enough fields for Record::locate to search them in
     // halves, which are not in the order of their offsets, as in some libc
     // structs.
-    #[derive(Default, Record, ByteRepr)]
+    #[derive(Default, Record)]
     #[byte_size(28)]
     struct Shuffled {
         #[offset(20)]

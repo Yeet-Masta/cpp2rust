@@ -14,7 +14,7 @@ pub struct anon_0 {
     #[offset(4)]
     pub __high: u32,
 }
-#[derive(VaArg, FnPtrArg, Trivial, ByteRepr, Clone, ZeroInitialization)]
+#[derive(VaArg, FnPtrArg, Trivial, Record, Clone, ZeroInitialization)]
 #[byte_size(8)]
 pub struct __atomic_wide_counter {
     #[offset(0)]

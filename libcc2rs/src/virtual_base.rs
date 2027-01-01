@@ -71,6 +71,24 @@ impl<T: ZeroInitialization> ZeroInitialization for VirtualBase<T> {
 }
 
 impl<T: ByteRepr> ByteRepr for VirtualBase<T> {
+    fn locate(&self, offset: usize, ty: TypeId) -> Option<&dyn Any> {
+        if offset == 0 && ty == TypeId::of::<Self>() {
+            return Some(self);
+        }
+        self.object.locate(offset, ty)
+    }
+
+    fn locate_mut(&mut self, offset: usize, ty: TypeId) -> Option<&mut dyn Any> {
+        if offset == 0 && ty == TypeId::of::<Self>() {
+            return Some(self);
+        }
+        self.object.locate_mut(offset, ty)
+    }
+
+    fn len_at(&self, offset: usize) -> Option<usize> {
+        self.object.len_at(offset)
+    }
+
     const IS_OBJECT: bool = true;
 
     fn byte_size() -> usize {
@@ -107,24 +125,6 @@ impl<T: Record> Record for VirtualBase<T> {
     const FIELDS: VirtualBaseFields = VirtualBaseFields {
         object: VirtualBaseObject,
     };
-
-    fn locate(&self, offset: usize, ty: TypeId) -> Option<&dyn Any> {
-        if offset == 0 && ty == TypeId::of::<Self>() {
-            return Some(self);
-        }
-        self.object.locate(offset, ty)
-    }
-
-    fn locate_mut(&mut self, offset: usize, ty: TypeId) -> Option<&mut dyn Any> {
-        if offset == 0 && ty == TypeId::of::<Self>() {
-            return Some(self);
-        }
-        self.object.locate_mut(offset, ty)
-    }
-
-    fn len_at(&self, offset: usize) -> Option<usize> {
-        self.object.len_at(offset)
-    }
 }
 
 impl<T: Record + Destructible> Destructible for VirtualBase<T> {

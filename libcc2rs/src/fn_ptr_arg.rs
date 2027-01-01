@@ -213,6 +213,10 @@ macro_rules! impl_fn_ptr_arg_unsafe_fn {
 }
 impl_fn_ptr_arg_unsafe_fn!();
 
+pub fn record_to_repr<T: Any>(v: T) -> ArgRepr {
+    ArgRepr::Record(Box::new(v))
+}
+
 pub fn record_from_repr<T: Any>(r: ArgRepr) -> T {
     match r {
         ArgRepr::Record(v) => match v.downcast::<T>() {

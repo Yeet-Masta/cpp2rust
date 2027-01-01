@@ -14,7 +14,6 @@ use std::mem::{offset_of, size_of};
 #[derive(
     Clone,
     Record,
-    ByteRepr,
     ZeroInitialization,
     DefaultConstructible,
     TriviallyDefaultConstructible,

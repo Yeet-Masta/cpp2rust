@@ -4610,8 +4610,29 @@ bool IsObjectInUnion(const clang::FieldDecl *field) {
          !field->getType().isTriviallyCopyableType(field->getASTContext());
 }
 
-bool HasObjectInUnion(const clang::RecordDecl *decl) {
-  return decl->isUnion() && llvm::any_of(decl->fields(), IsObjectInUnion);
+bool IsPlainData(clang::QualType type) {
+  type = type.getCanonicalType();
+  while (auto *array = type->getAsArrayTypeUnsafe()) {
+    type = array->getElementType().getCanonicalType();
+  }
+  if (!type->isRecordType()) {
+    return type->isScalarType();
+  }
+  auto *decl = type->getAsRecordDecl()->getDefinition();
+  if (!decl || !IsUserDefinedDecl(decl) || decl->isLambda()) {
+    return false;
+  }
+  if (auto *cxx = clang::dyn_cast<clang::CXXRecordDecl>(decl)) {
+    if (!cxx->hasTrivialDestructor() || cxx->isDynamicClass() ||
+        !llvm::all_of(cxx->bases(), [](const clang::CXXBaseSpecifier &base) {
+          return IsPlainData(base.getType());
+        })) {
+      return false;
+    }
+  }
+  return llvm::all_of(decl->fields(), [](const clang::FieldDecl *field) {
+    return IsPlainData(field->getType());
+  });
 }
 
 // The list that initializes the anonymous struct or union that is the member at

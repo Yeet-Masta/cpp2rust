@@ -26,7 +26,7 @@ pub struct zero {
     #[array_len(0)]
     pub data: Box<[i32]>,
 }
-#[derive(VaArg, FnPtrArg, Trivial, ByteRepr, Clone, ZeroInitialization)]
+#[derive(VaArg, FnPtrArg, Trivial, Record, Clone, ZeroInitialization)]
 #[byte_size(4)]
 pub struct num {
     #[offset(0)]

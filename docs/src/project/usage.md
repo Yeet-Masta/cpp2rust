@@ -64,3 +64,12 @@ Then run:
 ```
 
 `<dir>` must be the directory that contains `compile_commands.json`.
+
+## Leave out unused code
+
+Everything that the files define is translated, including the inline functions
+and instances of templates of headers that the program never uses. A C++
+compiler drops these, but rustc checks each of them. `--omit-unused` leaves out
+what `main` and the initializers of global variables can't reach, which makes
+the translation of a program that uses large libraries several times faster to
+compile, and take less memory. Code without a `main` function is left as it is.

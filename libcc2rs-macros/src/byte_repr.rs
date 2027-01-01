@@ -2,9 +2,12 @@
 // Distributed under the MIT license that can be found in the LICENSE file.
 
 use proc_macro::TokenStream;
+use proc_macro2::TokenStream as TokenStream2;
 use quote::quote;
 use syn::punctuated::Punctuated;
-use syn::{Attribute, Data, DeriveInput, Expr, Fields, Token, parse_macro_input};
+use syn::{
+    Attribute, Data, DeriveInput, Expr, Field, Fields, Ident, Token, Type, parse_macro_input,
+};
 
 fn attr_arg(attrs: &[Attribute], name: &str) -> Option<Expr> {
     attrs
@@ -17,8 +20,47 @@ fn byte_size(attrs: &[Attribute]) -> Option<Expr> {
     attr_arg(attrs, "byte_size")
 }
 
-// Records also have a zero-initialized value.
-pub fn expand(input: TokenStream, is_record: bool) -> TokenStream {
+// The size of a field, which is the byte size of its type unless given.
+fn size_of_field(size: &Option<Expr>, ty: &Type) -> TokenStream2 {
+    match size {
+        Some(size) => quote! { #size },
+        None => quote! { <#ty as ::libcc2rs::ByteRepr>::byte_size() },
+    }
+}
+
+// The lengths of a field that is an array.
+fn array_lens(field: &Field) -> TokenStream2 {
+    let lens = crate::initialization::array_lens(field);
+    if lens.is_empty() {
+        quote! { &[] }
+    } else {
+        quote! { const { &[#(#lens as usize),*] as &[usize] } }
+    }
+}
+
+// Where the bytes of a field are.
+pub fn field_bytes(name: &Ident, field: &Field) -> TokenStream2 {
+    let offset = crate::record::offset(name, field);
+    let size = size_of_field(&byte_size(&field.attrs), &field.ty);
+    let lens = array_lens(field);
+    quote! { ::libcc2rs::FieldBytes { offset: #offset, size: #size, lens: #lens } }
+}
+
+// Whether the bytes of the struct can be accessed.
+pub fn has_bytes(attrs: &[Attribute]) -> bool {
+    byte_size(attrs).is_some() && !attrs.iter().any(|attr| attr.path().is_ident("no_bytes"))
+}
+
+#[derive(Clone, Copy, PartialEq)]
+pub enum Kind {
+    // There are no pointers to the fields.
+    Bytes,
+    Record,
+    // A Record with a zero-initialized value.
+    Object,
+}
+
+pub fn expand(input: TokenStream, kind: Kind) -> TokenStream {
     let input = parse_macro_input!(input as DeriveInput);
     let name = &input.ident;
     let Data::Struct(data) = &input.data else {
@@ -32,8 +74,30 @@ pub fn expand(input: TokenStream, is_record: bool) -> TokenStream {
         }
     };
 
-    let size = byte_size(&input.attrs)
-        .unwrap_or_else(|| panic!("struct `{name}` has no #[byte_size(...)]"));
+    let searches = (kind != Kind::Bytes).then(|| crate::record::searches(&input));
+    let (impl_generics, ty_generics, where_clause) = input.generics.split_for_impl();
+    let size = byte_size(&input.attrs);
+    assert!(
+        size.is_some() || kind == Kind::Record,
+        "struct `{name}` has no #[byte_size(...)]"
+    );
+    let byte_size_fn = size.as_ref().map(|size| {
+        quote! {
+            #[inline]
+            fn byte_size() -> usize {
+                #size
+            }
+        }
+    });
+    if !has_bytes(&input.attrs) {
+        return quote! {
+            impl #impl_generics ::libcc2rs::ByteRepr for #name #ty_generics #where_clause {
+                #byte_size_fn
+                #searches
+            }
+        }
+        .into();
+    }
     // Only over-aligned structs give their alignment.
     let align = attr_arg(&input.attrs, "byte_align").map(|align| {
         quote! {
@@ -47,6 +111,7 @@ pub fn expand(input: TokenStream, is_record: bool) -> TokenStream {
     let is_object = fields
         .iter()
         .filter(|field| !crate::record::is_bit_field(field))
+        .filter(|field| !crate::record::is_scalar(&field.ty))
         .map(|field| {
             let ty = &field.ty;
             if crate::record::is_object(field) {
@@ -55,7 +120,7 @@ pub fn expand(input: TokenStream, is_record: bool) -> TokenStream {
                 quote! { <#ty as ::libcc2rs::ByteRepr>::IS_OBJECT }
             }
         });
-    let object = is_record.then(|| {
+    let object = (kind == Kind::Object).then(|| {
         quote! {
             const IS_OBJECT: bool = false #(|| #is_object)*;
 
@@ -74,7 +139,6 @@ pub fn expand(input: TokenStream, is_record: bool) -> TokenStream {
     let mut to_bytes = Vec::new();
     let mut from_bytes = Vec::new();
     let mut assign_bytes = Vec::new();
-    let mut field_bytes = Vec::new();
     let mut arrays = Vec::new();
     for field in &fields {
         let ident = &field.ident;
@@ -101,47 +165,63 @@ pub fn expand(input: TokenStream, is_record: bool) -> TokenStream {
         // The bytes of any other field are at its offset, and span the byte
         // size of its type, unless given by its byte_size attribute.
         let offset = crate::record::offset(name, field);
-        let size = byte_size(&field.attrs)
-            .map(|size| quote! { #size })
-            .unwrap_or_else(|| quote! { <#ty as ::libcc2rs::ByteRepr>::byte_size() });
-        let range = quote! { (#offset)..(#offset) + #size };
-        to_bytes.push(quote! {
-            ::libcc2rs::ByteRepr::to_bytes(&self.#ident, &mut buf[#range]);
+        let size = byte_size(&field.attrs);
+        let is_array = !crate::initialization::array_lens(field).is_empty();
+        from_bytes.push(match &size {
+            None if !is_array => {
+                quote! { #ident: ::libcc2rs::__field::read_bytes(buf, #offset), }
+            }
+            _ => {
+                let size = size_of_field(&size, ty);
+                let lens = array_lens(field);
+                quote! {
+                    #ident: ::libcc2rs::__field::read_sized_bytes(buf, #offset, #size, #lens),
+                }
+            }
         });
-        let field_name = ident.as_ref().unwrap().to_string();
-        let lens = crate::initialization::array_lens(field);
-        let is_array = !lens.is_empty();
-        let lens = quote! { const { &[#(#lens as usize),*] as &[usize] } };
-        let bytes = quote! {
-            ::libcc2rs::FieldBytes { offset: #offset, size: #size, lens: #lens }
-        };
-        field_bytes.push(quote! { #field_name => #bytes, });
+        let size = size_of_field(&size, ty);
+        to_bytes.push(quote! {
+            ::libcc2rs::__field::write_bytes(&self.#ident, buf, #offset, #size);
+        });
+        assign_bytes.push(quote! {
+            ::libcc2rs::__field::assign_bytes(&mut self.#ident, buf, #offset, #size);
+        });
         if is_array {
+            let bytes = field_bytes(name, field);
             arrays.push(quote! {
                 if offset == #offset {
                     return ::core::option::Option::Some(#bytes);
                 }
             });
         }
-        from_bytes.push(quote! {
-            #ident: <#ty as ::libcc2rs::ByteRepr>::array_from_bytes(&buf[#range], #lens),
-        });
-        assign_bytes.push(quote! {
-            ::libcc2rs::ByteRepr::assign_bytes(&mut self.#ident, &buf[#range]);
-        });
     }
+    let array_at = (!arrays.is_empty()).then(|| {
+        quote! {
+            fn array_at(offset: usize) -> ::core::option::Option<::libcc2rs::FieldBytes> {
+                #(#arrays)*
+                ::core::option::Option::None
+            }
+        }
+    });
 
-    let (impl_generics, ty_generics, where_clause) = input.generics.split_for_impl();
+    // Keeps the lengths of the arrays in the fields, which the bytes of rows
+    // don't give.
+    let assign_bytes = (!assign_bytes.is_empty()).then(|| {
+        quote! {
+            fn assign_bytes(&mut self, buf: &[u8]) {
+                #(#assign_bytes)*
+            }
+        }
+    });
     quote! {
         impl #impl_generics ::libcc2rs::ByteRepr for #name #ty_generics #where_clause {
-            #[inline]
-            fn byte_size() -> usize {
-                #size
-            }
+            #byte_size_fn
 
             #align
 
             #object
+
+            #searches
 
             #[allow(unused_variables)]
             fn to_bytes(&self, buf: &mut [u8]) {
@@ -155,25 +235,10 @@ pub fn expand(input: TokenStream, is_record: bool) -> TokenStream {
                 }
             }
 
-            fn field_bytes(name: &str) -> ::core::option::Option<::libcc2rs::FieldBytes> {
-                ::core::option::Option::Some(match name {
-                    #(#field_bytes)*
-                    _ => return ::core::option::Option::None,
-                })
-            }
 
-            #[allow(unused_variables)]
-            fn array_at(offset: usize) -> ::core::option::Option<::libcc2rs::FieldBytes> {
-                #(#arrays)*
-                ::core::option::Option::None
-            }
+            #array_at
 
-            // Keeps the lengths of the arrays in the fields, which the bytes
-            // of rows don't give.
-            #[allow(unused_variables)]
-            fn assign_bytes(&mut self, buf: &[u8]) {
-                #(#assign_bytes)*
-            }
+            #assign_bytes
         }
     }
     .into()

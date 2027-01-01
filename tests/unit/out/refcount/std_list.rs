@@ -776,7 +776,7 @@ pub struct std___cpp2rust_list_node_T_ {
 impl std___cpp2rust_list_node_T_ {
     pub fn constructor_4(this: Ptr<Self>, _a0: LvalueRef<Const<std___cpp2rust_list_node_T_>>) {
         let _a0 = _a0.const_cast();
-        field!(this, __base).write(((*_a0.upgrade().deref()).__base).clone());
+        field!(this, __base).write(field!(_a0, __base).cloned());
         T::constructor_2(
             field_ptr!(this, value),
             LvalueRef::bind(field_ptr!(_a0, value)),
@@ -784,7 +784,7 @@ impl std___cpp2rust_list_node_T_ {
     }
     pub fn constructor_5(this: Ptr<Self>, _a0: RvalueRef<std___cpp2rust_list_node_T_>) {
         let _a0 = _a0.as_pointer();
-        field!(this, __base).write(((*_a0.upgrade().deref()).__base).clone());
+        field!(this, __base).write({ (*_a0.upgrade().deref()).__base.clone() });
         T::constructor_3(
             field_ptr!(this, value),
             RvalueRef::bind(field_ptr!(_a0, value)),
@@ -818,7 +818,7 @@ impl std___cpp2rust_list_node_std_basic_string_char__ {
         _a0: RvalueRef<std___cpp2rust_list_node_std_basic_string_char__>,
     ) {
         let _a0 = _a0.as_pointer();
-        field!(this, __base).write(((*_a0.upgrade().deref()).__base).clone());
+        field!(this, __base).write({ (*_a0.upgrade().deref()).__base.clone() });
         field!(this, value)
             .write(field!(_a0, value).with_mut(|__v: &mut Vec<i8>| __v.take_chars()));
     }
@@ -855,7 +855,7 @@ impl std___cpp2rust_list_node_std_unique_ptr_int__std_default_delete_int___ {
         _a0: RvalueRef<std___cpp2rust_list_node_std_unique_ptr_int__std_default_delete_int___>,
     ) {
         let _a0 = _a0.as_pointer();
-        field!(this, __base).write(((*_a0.upgrade().deref()).__base).clone());
+        field!(this, __base).write({ (*_a0.upgrade().deref()).__base.clone() });
         std_unique_ptr_int__std_default_delete_int__::constructor_6(
             field_ptr!(this, value),
             RvalueRef::bind(field_ptr!(_a0, value)),

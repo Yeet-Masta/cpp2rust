@@ -215,16 +215,9 @@ fn impl_trait(input: &DeriveInput, op: &str, is_assign: bool, is_unsafe: bool) -
                 (::libcc2rs::LvalueRef::bind(src.as_pointer()),),
             ))
         } else if is_move {
-            quote!(::libcc2rs::#copy_trait::#copy_method(
-                this,
-                ::libcc2rs::LvalueRef::bind(src.as_pointer()),
-            ))
+            quote!(::libcc2rs::move_assign_copy(this, src))
         } else if is_assign {
-            quote! {
-                this.as_pointer()
-                    .write(src.as_pointer().with(<Self as ::std::clone::Clone>::clone));
-                this
-            }
+            quote!(::libcc2rs::copy_assign_clone(this, src))
         } else {
             quote!(this.write(src.as_pointer().with(<Self as ::std::clone::Clone>::clone));)
         };
@@ -445,30 +438,25 @@ fn impl_memberwise(input: &DeriveInput, op: &str, is_unsafe: bool) -> TokenStrea
             }
         };
     }
-    let (src_ty, marker) = if is_move {
+    let (src_ty, assign_field) = if is_move {
         (
             quote!(::libcc2rs::RvalueRef<Self>),
-            quote!(::libcc2rs::RvalueRef),
+            format_ident!("move_assign_field"),
         )
     } else {
         (
             quote!(::libcc2rs::LvalueRef<::libcc2rs::Const<Self>>),
-            quote!(::libcc2rs::LvalueRef),
+            format_ident!("copy_assign_field"),
         )
     };
     let assignments = members.iter().zip(bit_fields).map(|(member, bit_field)| {
-        if bit_field {
-            return quote! {{
-                let value = src.with(|src| src.#member);
-                this.as_pointer().with_mut(|this| this.#member = value);
-            }};
-        }
+        let assign = if bit_field {
+            format_ident!("assign_bit_field")
+        } else {
+            assign_field.clone()
+        };
         quote! {
-            #tr::#method(
-                ::libcc2rs::ReferenceBinding::bind_lvalue(
-                    ::libcc2rs::field_ptr!(this.as_pointer(), #member)),
-                #marker::bind(::libcc2rs::field_ptr!(src, #member)),
-            );
+            ::libcc2rs::#assign(&this, &src, <Self as ::libcc2rs::Record>::FIELDS.#member);
         }
     });
     quote! {

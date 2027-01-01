@@ -19,12 +19,9 @@ use std::mem::{offset_of, size_of};
     Swappable,
     TriviallyCopyable,
 )]
+#[byte_size(size_of::<::libc::stat>())]
 // The fields have the sizes of those of libc::stat only in x86-64 Linux.
-#[cfg_attr(
-    all(target_os = "linux", target_arch = "x86_64"),
-    derive(ByteRepr),
-    byte_size(size_of::<::libc::stat>())
-)]
+#[cfg_attr(not(all(target_os = "linux", target_arch = "x86_64")), no_bytes)]
 pub struct Stat {
     #[offset(offset_of!(::libc::stat, st_dev))]
     pub st_dev: u64,
@@ -81,13 +78,6 @@ impl Stat {
                 tv_nsec: s.st_ctime_nsec as i64,
             },
         }
-    }
-}
-
-#[cfg(not(all(target_os = "linux", target_arch = "x86_64")))]
-impl ByteRepr for Stat {
-    fn byte_size() -> usize {
-        size_of::<::libc::stat>()
     }
 }
 
@@ -166,7 +156,6 @@ pub fn c_utimensat(dir: i32, path: Ptr<i8>, times: Ptr<Timespec>, flags: i32) ->
 #[derive(
     Clone,
     Record,
-    ByteRepr,
     ZeroInitialization,
     DefaultConstructible,
     TriviallyDefaultConstructible,

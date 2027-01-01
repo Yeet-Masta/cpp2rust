@@ -57,5 +57,10 @@ flowchart TD
   time that is quadratic in the size of the program. An edge case that the pass
   can't tell apart, like a parenthesized expression after a block, which may be
   a call, stays as it is.
+- With `--omit-unused`, `RemoveUnused` (`cpp2rust/converter/unused.cpp`) then
+  drops the items that `main` doesn't reach. It works on the Rust code, rather
+  than on the AST, as impls of traits and macros use functions that the C++ code
+  doesn't. It resolves `Type::name` by the name of the type, and `.name(` to the
+  functions of that name of all types that are used.
 - A failing `rustfmt` is reported as an error, but the unformatted file stays on
   disk for inspection.

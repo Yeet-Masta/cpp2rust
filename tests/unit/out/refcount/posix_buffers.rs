@@ -6,7 +6,7 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-#[derive(VaArg, FnPtrArg, Trivial, Record, ByteRepr, Clone, ZeroInitialization)]
+#[derive(VaArg, FnPtrArg, Trivial, Record, Clone, ZeroInitialization)]
 #[byte_size(8)]
 pub struct anon_0 {
     #[offset(0)]
@@ -22,7 +22,7 @@ impl anon_0 {
         this.reinterpret_cast()
     }
 }
-#[derive(VaArg, FnPtrArg, Trivial, Record, ByteRepr, Clone, ZeroInitialization)]
+#[derive(VaArg, FnPtrArg, Trivial, Record, Clone, ZeroInitialization)]
 #[byte_size(8)]
 pub struct anon_1 {
     #[offset(0)]
@@ -38,7 +38,7 @@ impl anon_1 {
         this.reinterpret_cast()
     }
 }
-#[derive(VaArg, FnPtrArg, Trivial, Record, ByteRepr, Clone, ZeroInitialization)]
+#[derive(VaArg, FnPtrArg, Trivial, Record, Clone, ZeroInitialization)]
 #[byte_size(8)]
 pub struct anon_2 {
     #[offset(0)]
@@ -54,7 +54,7 @@ impl anon_2 {
         this.reinterpret_cast()
     }
 }
-#[derive(VaArg, FnPtrArg, Trivial, Record, ByteRepr, Clone, ZeroInitialization)]
+#[derive(VaArg, FnPtrArg, Trivial, Record, Clone, ZeroInitialization)]
 #[byte_size(8)]
 pub struct anon_3 {
     #[offset(0)]
@@ -70,7 +70,7 @@ impl anon_3 {
         this.reinterpret_cast()
     }
 }
-#[derive(VaArg, FnPtrArg, Trivial, Record, ByteRepr, Clone, ZeroInitialization)]
+#[derive(VaArg, FnPtrArg, Trivial, Record, Clone, ZeroInitialization)]
 #[byte_size(8)]
 pub struct anon_4 {
     #[offset(0)]
@@ -86,7 +86,7 @@ impl anon_4 {
         this.reinterpret_cast()
     }
 }
-#[derive(VaArg, FnPtrArg, Trivial, Record, ByteRepr, Clone, ZeroInitialization)]
+#[derive(VaArg, FnPtrArg, Trivial, Record, Clone, ZeroInitialization)]
 #[byte_size(8)]
 pub struct anon_5 {
     #[offset(0)]
@@ -102,7 +102,7 @@ impl anon_5 {
         this.reinterpret_cast()
     }
 }
-#[derive(VaArg, FnPtrArg, Trivial, Record, ByteRepr, Clone, ZeroInitialization)]
+#[derive(VaArg, FnPtrArg, Trivial, Record, Clone, ZeroInitialization)]
 #[byte_size(8)]
 pub struct anon_6 {
     #[offset(0)]
@@ -118,7 +118,7 @@ impl anon_6 {
         this.reinterpret_cast()
     }
 }
-#[derive(VaArg, FnPtrArg, Trivial, Record, ByteRepr, Clone, ZeroInitialization)]
+#[derive(VaArg, FnPtrArg, Trivial, Record, Clone, ZeroInitialization)]
 #[byte_size(8)]
 pub struct anon_7 {
     #[offset(0)]
@@ -134,7 +134,7 @@ impl anon_7 {
         this.reinterpret_cast()
     }
 }
-#[derive(VaArg, FnPtrArg, Trivial, Record, ByteRepr, Clone, ZeroInitialization)]
+#[derive(VaArg, FnPtrArg, Trivial, Record, Clone, ZeroInitialization)]
 #[byte_size(8)]
 pub struct anon_8 {
     #[offset(0)]
@@ -150,7 +150,7 @@ impl anon_8 {
         this.reinterpret_cast()
     }
 }
-#[derive(VaArg, FnPtrArg, Trivial, Record, ByteRepr, Clone, ZeroInitialization)]
+#[derive(VaArg, FnPtrArg, Trivial, Record, Clone, ZeroInitialization)]
 #[byte_size(8)]
 pub struct anon_9 {
     #[offset(0)]
@@ -166,7 +166,7 @@ impl anon_9 {
         this.reinterpret_cast()
     }
 }
-#[derive(VaArg, FnPtrArg, Trivial, Record, ByteRepr, Clone, ZeroInitialization)]
+#[derive(VaArg, FnPtrArg, Trivial, Record, Clone, ZeroInitialization)]
 #[byte_size(8)]
 pub struct anon_10 {
     #[offset(0)]
@@ -182,7 +182,7 @@ impl anon_10 {
         this.reinterpret_cast()
     }
 }
-#[derive(VaArg, FnPtrArg, Trivial, Record, ByteRepr, Clone, ZeroInitialization)]
+#[derive(VaArg, FnPtrArg, Trivial, Record, Clone, ZeroInitialization)]
 #[byte_size(8)]
 pub struct anon_11 {
     #[offset(0)]
@@ -198,7 +198,7 @@ impl anon_11 {
         this.reinterpret_cast()
     }
 }
-#[derive(VaArg, FnPtrArg, Trivial, Record, ByteRepr, Clone, ZeroInitialization)]
+#[derive(VaArg, FnPtrArg, Trivial, Record, Clone, ZeroInitialization)]
 #[byte_size(8)]
 pub struct anon_12 {
     #[offset(0)]
@@ -214,7 +214,7 @@ impl anon_12 {
         this.reinterpret_cast()
     }
 }
-#[derive(VaArg, FnPtrArg, Trivial, Record, ByteRepr, Clone, ZeroInitialization)]
+#[derive(VaArg, FnPtrArg, Trivial, Record, Clone, ZeroInitialization)]
 #[byte_size(8)]
 pub struct anon_13 {
     #[offset(0)]

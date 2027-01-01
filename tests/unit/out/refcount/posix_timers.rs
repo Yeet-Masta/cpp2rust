@@ -16,7 +16,7 @@ pub struct itimerspec {
     #[byte_size(16)]
     pub it_value: libcc2rs::Timespec,
 }
-#[derive(VaArg, FnPtrArg, Trivial, ByteRepr, Clone, ZeroInitialization)]
+#[derive(VaArg, FnPtrArg, Trivial, Record, Clone, ZeroInitialization)]
 #[byte_size(8)]
 pub struct sigval {
     #[offset(0)]
@@ -183,7 +183,7 @@ pub struct anon_8 {
     #[offset(4)]
     pub __high: u32,
 }
-#[derive(VaArg, FnPtrArg, Trivial, ByteRepr, Clone, ZeroInitialization)]
+#[derive(VaArg, FnPtrArg, Trivial, Record, Clone, ZeroInitialization)]
 #[byte_size(8)]
 pub struct __atomic_wide_counter {
     #[offset(0)]
@@ -298,7 +298,7 @@ pub struct siginfo_t_struct {
     #[array_len(17)]
     pub __pad: Box<[i32]>,
 }
-#[derive(VaArg, FnPtrArg, Trivial, ByteRepr, Clone, ZeroInitialization)]
+#[derive(VaArg, FnPtrArg, Trivial, Record, Clone, ZeroInitialization)]
 #[byte_size(8)]
 pub struct anon_9 {
     #[offset(0)]

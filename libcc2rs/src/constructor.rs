@@ -8,6 +8,7 @@ use crate::capture::{
     Destructible, DestructibleUnsafe, TriviallyDestructible, TriviallyDestructibleUnsafe,
 };
 use crate::conversion::{Constructor, ConstructorUnsafe};
+use crate::field::{Field, FieldPtr, Record};
 use crate::fn_ptr::{FnPtr, FnSig};
 use crate::initialization::{ZeroInitialization, ZeroInitializationUnsafe};
 use crate::member_ptr::{DataMemberPointer, FunctionValue, MemberFunctionPointer};
@@ -195,6 +196,52 @@ pub trait MoveAssignable: ByteRepr + Sized {
 }
 
 pub trait TriviallyMoveAssignable: MoveAssignable {}
+
+// The assignments of the classes that #[derive(...)] gives them to.
+
+// The assignment of an object that is copied as a whole.
+pub fn copy_assign_clone<T: ByteRepr + Clone>(
+    this: LvalueRef<T>,
+    src: LvalueRef<Const<T>>,
+) -> LvalueRef<T> {
+    this.as_pointer().write(src.as_pointer().with(T::clone));
+    this
+}
+
+pub fn move_assign_copy<T: CopyAssignable>(this: LvalueRef<T>, src: RvalueRef<T>) -> LvalueRef<T> {
+    T::copy_assign(this, LvalueRef::bind(src.as_pointer()))
+}
+
+pub fn copy_assign_field<S: Record, F: Field<S, Type: CopyAssignable>>(
+    this: &LvalueRef<S>,
+    src: &Ptr<S>,
+    field: F,
+) {
+    F::Type::copy_assign(
+        LvalueRef::bind(this.as_pointer().field_ptr(field)),
+        LvalueRef::bind(src.field_ptr(field)),
+    );
+}
+
+pub fn move_assign_field<S: Record, F: Field<S, Type: MoveAssignable>>(
+    this: &LvalueRef<S>,
+    src: &Ptr<S>,
+    field: F,
+) {
+    F::Type::move_assign(
+        LvalueRef::bind(this.as_pointer().field_ptr(field)),
+        RvalueRef::bind(src.field_ptr(field)),
+    );
+}
+
+pub fn assign_bit_field<S: Record, F: Field<S, Type: Copy>>(
+    this: &LvalueRef<S>,
+    src: &Ptr<S>,
+    _field: F,
+) {
+    let value = src.with(|src| *F::get(src));
+    this.as_pointer().with_mut(|this| *F::get_mut(this) = value);
+}
 
 pub trait Swappable: ByteRepr + Sized {
     fn swap(this: LvalueRef<Self>, other: LvalueRef<Self>);

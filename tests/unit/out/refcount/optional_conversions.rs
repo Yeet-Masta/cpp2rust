@@ -2255,7 +2255,7 @@ impl std___cpp2rust_hash_node_std_optional_int__ {
         _a0: LvalueRef<Const<std___cpp2rust_hash_node_std_optional_int__>>,
     ) {
         let _a0 = _a0.const_cast();
-        field!(this, __base).write(((*_a0.upgrade().deref()).__base).clone());
+        field!(this, __base).write(field!(_a0, __base).cloned());
         field!(this, code).write(field!(_a0, code).read());
         std_optional_int_::constructor_4(
             field_ptr!(this, value),
@@ -2273,7 +2273,7 @@ impl std___cpp2rust_hash_node_std_optional_int__ {
         _a0: RvalueRef<std___cpp2rust_hash_node_std_optional_int__>,
     ) {
         let _a0 = _a0.as_pointer();
-        field!(this, __base).write(((*_a0.upgrade().deref()).__base).clone());
+        field!(this, __base).write({ (*_a0.upgrade().deref()).__base.clone() });
         field!(this, code).write({ (*_a0.upgrade().deref()).code });
         std_optional_int_::constructor_5(
             field_ptr!(this, value),

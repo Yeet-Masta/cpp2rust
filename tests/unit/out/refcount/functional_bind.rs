@@ -689,7 +689,7 @@ impl std___cpp2rust_tuple_elements_0__std_reference_wrapper_int___std___cpp2rust
         _a0: RvalueRef<std___cpp2rust_tuple_elements_0__std_reference_wrapper_int___std___cpp2rust_placeholder_1__ >,
     ) {
         let _a0 = _a0.as_pointer();
-        field!(this, __base).write({ _a0.read().__base });
+        field!(this, __base).write({ (*_a0.upgrade().deref()).__base });
         field!(this, element).write({ (*_a0.upgrade().deref()).element.clone() });
     }
 }

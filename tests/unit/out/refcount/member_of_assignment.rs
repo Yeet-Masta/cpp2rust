@@ -14,7 +14,7 @@ pub struct anon_0 {
     #[offset(4)]
     pub d: i16,
 }
-#[derive(VaArg, FnPtrArg, Trivial, ByteRepr, Clone, ZeroInitialization)]
+#[derive(VaArg, FnPtrArg, Trivial, Record, Clone, ZeroInitialization)]
 #[byte_size(8)]
 pub struct Slot_union {
     #[offset(0)]
@@ -30,7 +30,7 @@ impl Slot_union {
         this.reinterpret_cast()
     }
 }
-#[derive(VaArg, FnPtrArg, Trivial, ByteRepr, Clone, ZeroInitialization)]
+#[derive(VaArg, FnPtrArg, Trivial, Record, Clone, ZeroInitialization)]
 #[byte_size(8)]
 pub struct SlotRef_union {
     #[offset(0)]

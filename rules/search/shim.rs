@@ -256,7 +256,6 @@ pub fn c_tdestroy(root: AnyPtr, free: impl Fn(AnyPtr)) {
 #[derive(
     Clone,
     Record,
-    ByteRepr,
     ZeroInitialization,
     DefaultConstructible,
     TriviallyDefaultConstructible,

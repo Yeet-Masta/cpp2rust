@@ -369,7 +369,7 @@ impl std___cpp2rust_tree_node_std_pair_const_Key__int__ {
         _a0: LvalueRef<Const<std___cpp2rust_tree_node_std_pair_const_Key__int__>>,
     ) {
         let _a0 = _a0.const_cast();
-        field!(this, __base).write(((*_a0.upgrade().deref()).__base).clone());
+        field!(this, __base).write(field!(_a0, __base).cloned());
         Constructor::construct(
             field_ptr!(this, value),
             ((field_ptr!(_a0, value)).bind_lvalue_const(),),
@@ -380,7 +380,7 @@ impl std___cpp2rust_tree_node_std_pair_const_Key__int__ {
         _a0: RvalueRef<std___cpp2rust_tree_node_std_pair_const_Key__int__>,
     ) {
         let _a0 = _a0.as_pointer();
-        field!(this, __base).write(((*_a0.upgrade().deref()).__base).clone());
+        field!(this, __base).write({ (*_a0.upgrade().deref()).__base.clone() });
         Constructor::construct(
             field_ptr!(this, value),
             ((field_ptr!(_a0, value)).bind_rvalue(),),

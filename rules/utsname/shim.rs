@@ -13,7 +13,6 @@ const LEN: usize = size_of::<::libc::utsname>() / 6;
 #[derive(
     Clone,
     Record,
-    ByteRepr,
     ZeroInitialization,
     DefaultConstructible,
     TriviallyDefaultConstructible,
