@@ -7,13 +7,13 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
-pub static mut calls_0: libcc2rs::LazyStatic<i32> = libcc2rs::LazyStatic::new(|| unsafe { 0_i32 });
+pub static mut calls_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0_i32 });
 pub unsafe fn next_1(mut n: i32) -> i32 {
-    (*libcc2rs::LazyStatic::get(&raw mut calls_0)).prefix_inc();
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut calls_0)).prefix_inc();
     return n;
 }
 pub unsafe fn name_2(mut known: bool) -> *const libc::c_char {
-    (*libcc2rs::LazyStatic::get(&raw mut calls_0)).prefix_inc();
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut calls_0)).prefix_inc();
     return if known {
         c"name".as_ptr()
     } else {
@@ -44,7 +44,7 @@ unsafe fn main_0() -> i32 {
             let __tmp_1 = next_1(0);
             if __tmp_1 != 0 { __tmp_1 } else { 9 }
         },
-        *libcc2rs::LazyStatic::get(&raw mut calls_0),
+        *std::cell::LazyCell::force_mut(&mut *&raw mut calls_0),
     );
     libc::printf(
         c"%s %s %d\n".as_ptr() as *const libc::c_char,
@@ -64,7 +64,7 @@ unsafe fn main_0() -> i32 {
                 c"none".as_ptr()
             }
         },
-        *libcc2rs::LazyStatic::get(&raw mut calls_0),
+        *std::cell::LazyCell::force_mut(&mut *&raw mut calls_0),
     );
     (*if a != 0 {
         &mut a as *mut i32
@@ -102,7 +102,7 @@ unsafe fn main_0() -> i32 {
     libc::printf(
         c"%d %d\n".as_ptr() as *const libc::c_char,
         nested,
-        *libcc2rs::LazyStatic::get(&raw mut calls_0),
+        *std::cell::LazyCell::force_mut(&mut *&raw mut calls_0),
     );
     let mut p: *mut i32 = std::ptr::null_mut();
     let mut q: *mut i32 = if !(p).is_null() {
@@ -115,5 +115,5 @@ unsafe fn main_0() -> i32 {
     0
 }
 pub unsafe fn __cpp2rust_init_globals() {
-    libcc2rs::LazyStatic::get(&raw mut calls_0);
+    std::cell::LazyCell::force(&*&raw const calls_0);
 }

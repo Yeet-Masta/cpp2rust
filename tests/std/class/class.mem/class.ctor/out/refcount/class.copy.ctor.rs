@@ -114,7 +114,7 @@ pub fn test_3() {
             == 7
     );
 }
-libcc2rs::shared_static!(
+thread_local!(
     pub static copies_4: Value<i32> = Rc::new(RefCell::new(0));
 );
 #[derive(TypeTraits)]

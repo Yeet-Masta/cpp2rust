@@ -341,7 +341,7 @@ impl Cmp {
             && ({ field!(this, b).read() } == { field!(_a0, b).read() });
     }
 }
-libcc2rs::shared_static!(
+thread_local!(
     pub static side_2: Value<i32> = Rc::new(RefCell::new(0));
 );
 pub fn pick_3(i: LvalueRef<Item>) -> LvalueRef<Item> {
@@ -708,10 +708,10 @@ fn main_0() -> i32 {
     printf!(b"%d\n", { sw_5.with(|rc| *rc.borrow()).b } as i32);
     0
 }
-libcc2rs::shared_static!(
+thread_local!(
     static sw_5: Value<Wide> = Rc::new(RefCell::new(<Wide>::default()));
 );
-libcc2rs::shared_static!(
+thread_local!(
     static k_6: Value<Cmp> = Rc::new(RefCell::new(Cmp { a: 3_u32, b: 4 }));
 );
 pub struct OrphanRuleMarker;

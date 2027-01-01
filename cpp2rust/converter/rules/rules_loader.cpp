@@ -2611,7 +2611,7 @@ void PragmaHandler::HandlePragma(clang::Preprocessor &PP,
   text += std::format("\n;\n#pragma {}\n", kPragmaName);
   log() << "rules loaded for this translation unit:\n" << text;
   auto rules_file = src_mgr.createFileID(
-      llvm::MemoryBuffer::getMemBufferCopy(text, "<cpp2rust-rules>"),
+      llvm::MemoryBuffer::getMemBufferCopy(text, kRulesBuffer),
       clang::SrcMgr::C_System);
   PP.EnterSourceFile(rules_file, nullptr, tok.getLocation());
 }

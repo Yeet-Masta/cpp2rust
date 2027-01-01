@@ -1965,7 +1965,7 @@ pub struct Node_5 {
     #[byte_size(8)]
     pub next: Ptr<Node_5>,
 }
-libcc2rs::shared_static!(
+thread_local!(
     static first_6: Value<Ptr<Node_5>> = Rc::new(RefCell::new(Ptr::<Node_5>::null()));
 );
 impl Constructor<(RvalueRef<Self>,)>

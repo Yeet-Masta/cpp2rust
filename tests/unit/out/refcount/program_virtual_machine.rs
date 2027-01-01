@@ -1314,7 +1314,7 @@ impl std_runtime_error {
         });
     }
 }
-libcc2rs::shared_static!(
+thread_local!(
     static kWords_28: Value<usize> = Rc::new(RefCell::new(if 8_u64 == 0_u64 {
         1_u64
     } else {
@@ -2935,7 +2935,7 @@ pub fn operator_shl_43(os: LvalueRef<Stream>, mut o: Op) -> LvalueRef<Stream> {
         (os).clone()
     });
 }
-libcc2rs::shared_static!(
+thread_local!(
     static n_44: Value<Box<[Ptr<i8>]>> = Rc::new(RefCell::new(Box::<[_]>::from([
         Ptr::<i8>::from_string_literal(b"push"),
         Ptr::<i8>::from_string_literal(b"add"),
@@ -3419,7 +3419,7 @@ impl Vm {
         };
     }
 }
-libcc2rs::shared_static!(
+thread_local!(
     static table__45: Value<Box<[MemberFunctionPointer<FnPtr<fn(LvalueRef<Vm>, i32)>>]>> =
         Rc::new(RefCell::new(Box::<
             [MemberFunctionPointer<FnPtr<fn(LvalueRef<Vm>, i32)>>],
@@ -3891,7 +3891,7 @@ pub fn crc_53(s: LvalueRef<Const<Vec<i8>>>) -> u32 {
     }
     return !c;
 }
-libcc2rs::shared_static!(
+thread_local!(
     static t_54: Value<Box<[u32]>> = Rc::new(RefCell::new({
         let __v: Value<Box<[u32]>> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
         {
@@ -4593,7 +4593,7 @@ pub struct Node_55 {
     #[byte_size(8)]
     pub next: Ptr<Node_55>,
 }
-libcc2rs::shared_static!(
+thread_local!(
     static first_56: Value<Ptr<Node_55>> = Rc::new(RefCell::new(Ptr::<Node_55>::null()));
 );
 pub struct OrphanRuleMarker;

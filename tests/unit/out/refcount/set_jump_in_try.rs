@@ -49,7 +49,7 @@ pub fn longjmp_1(mut env: Ptr<__jmp_buf_tag>, mut value: i32) {
         value,
     );
 }
-libcc2rs::shared_static!(
+thread_local!(
     pub static env_2: Value<Box<[__jmp_buf_tag]>> = Rc::new(RefCell::new(
         (0..1)
             .map(|_| <__jmp_buf_tag>::default())

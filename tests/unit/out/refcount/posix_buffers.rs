@@ -282,16 +282,16 @@ pub struct rusage {
     #[byte_size(8)]
     pub anon_13: anon_13,
 }
-libcc2rs::shared_static!(
+thread_local!(
     pub static files_14: Value<i32> = Rc::new(RefCell::new(0_i32));
 );
-libcc2rs::shared_static!(
+thread_local!(
     pub static directories_15: Value<i32> = Rc::new(RefCell::new(0_i32));
 );
-libcc2rs::shared_static!(
+thread_local!(
     pub static deepest_16: Value<i32> = Rc::new(RefCell::new(0_i32));
 );
-libcc2rs::shared_static!(
+thread_local!(
     pub static sizes_17: Value<i32> = Rc::new(RefCell::new(0_i32));
 );
 pub fn visit_18(

@@ -796,12 +796,12 @@ unsafe fn main_0() -> i32 {
     }
     let mut counter: FnPtr<fn() -> i32> = FnPtr::<fn() -> i32>::new(|| -> i32 {
         unsafe {
-            return *(*libcc2rs::LazyStatic::get(&raw mut n_15)).prefix_inc();
+            return *(*std::cell::LazyCell::force_mut(&mut *&raw mut n_15)).prefix_inc();
         }
     });
     let mut other: FnPtr<fn() -> i32> = FnPtr::<fn() -> i32>::new(|| -> i32 {
         unsafe {
-            return *(*libcc2rs::LazyStatic::get(&raw mut n_15)).prefix_inc();
+            return *(*std::cell::LazyCell::force_mut(&mut *&raw mut n_15)).prefix_inc();
         }
     });
     libc::printf(
@@ -873,7 +873,7 @@ unsafe fn main_0() -> i32 {
     );
     return 0;
 }
-static mut n_15: libcc2rs::LazyStatic<i32> = libcc2rs::LazyStatic::new(|| unsafe { 0 });
+static mut n_15: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 impl Swappable for std___cpp2rust_tree_iterator_int__true_ {
     unsafe fn swap(t: LvalueRef<Self>, u: LvalueRef<Self>) {
         let t = t.as_ptr() as *mut Self;

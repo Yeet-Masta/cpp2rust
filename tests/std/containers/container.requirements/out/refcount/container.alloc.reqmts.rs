@@ -6,15 +6,15 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-libcc2rs::shared_static!(
+thread_local!(
     pub static allocations_0: Value<Box<[i32]>> =
         Rc::new(RefCell::new((0..16).map(|_| 0_i32).collect::<Box<[i32]>>()));
 );
-libcc2rs::shared_static!(
+thread_local!(
     pub static deallocations_1: Value<Box<[i32]>> =
         Rc::new(RefCell::new((0..16).map(|_| 0_i32).collect::<Box<[i32]>>()));
 );
-libcc2rs::shared_static!(
+thread_local!(
     pub static next_id_2: Value<i32> = Rc::new(RefCell::new(0));
 );
 #[derive(TypeTraits)]
@@ -270,7 +270,7 @@ pub fn test_8() {
         }) == 1
     );
 }
-libcc2rs::shared_static!(
+thread_local!(
     pub static always_equal_allocations_9: Value<i32> = Rc::new(RefCell::new(0));
 );
 #[derive(TypeTraits)]
@@ -338,7 +338,7 @@ pub fn test_11() {
     assert!((({ (*a.borrow()).element(0_usize) }).read()) == 2);
     assert!(always_equal_allocations_9.with(|rc| *rc.borrow()) == 2);
 }
-libcc2rs::shared_static!(
+thread_local!(
     pub static empty_allocations_12: Value<i32> = Rc::new(RefCell::new(0));
 );
 #[derive(TypeTraits)]

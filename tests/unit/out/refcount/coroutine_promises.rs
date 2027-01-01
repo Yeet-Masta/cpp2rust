@@ -524,7 +524,7 @@ impl Default for std_coroutine_handle_SymTask_promise_type_ {
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(1)]
 pub struct std_noop_coroutine_promise {}
-libcc2rs::shared_static!(
+thread_local!(
     pub static __cpp2rust_noop_promise_5: Value<std_noop_coroutine_promise> =
         Rc::new(RefCell::new(<std_noop_coroutine_promise>::default()));
 );
@@ -858,7 +858,7 @@ impl std_out_of_range {
             .write(VPtr::new(&std_out_of_range::__VTABLE_0));
     }
 }
-libcc2rs::shared_static!(
+thread_local!(
     pub static ready_7: Value<CxxVector<std_coroutine_handle_void_>> = {
         let __static: Value<CxxVector<std_coroutine_handle_void_>> = Rc::new(RefCell::new({
             let __v: Value<CxxVector<std_coroutine_handle_void_>> =

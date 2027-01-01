@@ -183,8 +183,8 @@ pub unsafe fn make_unique_0(
     });
     return;
 }
-pub static mut variant_npos_1: libcc2rs::LazyStatic<usize> =
-    libcc2rs::LazyStatic::new(|| unsafe { -1_i32 as usize });
+pub static mut variant_npos_1: std::cell::LazyCell<usize> =
+    std::cell::LazyCell::new(|| unsafe { -1_i32 as usize });
 impl std_variant_N__std_unique_ptr_M__std_default_delete_M___ {
     pub unsafe fn constructor_1_1(this: *mut Self) {
         (&raw mut (*this).__all).write(
@@ -229,14 +229,14 @@ impl std_variant_N__std_unique_ptr_M__std_default_delete_M___ {
         };
     }
 }
-static mut __copies_4: libcc2rs::LazyStatic<bool> =
-    libcc2rs::LazyStatic::new(|| unsafe { (true) && (false) });
-static mut __moves_7: libcc2rs::LazyStatic<bool> =
-    libcc2rs::LazyStatic::new(|| unsafe { (true) && (true) });
-static mut __copy_assigns_10: libcc2rs::LazyStatic<bool> =
-    libcc2rs::LazyStatic::new(|| unsafe { (false) && ((true) && (false)) });
-static mut __move_assigns_13: libcc2rs::LazyStatic<bool> =
-    libcc2rs::LazyStatic::new(|| unsafe { (true) && ((true) && (true)) });
+static mut __copies_4: std::cell::LazyCell<bool> =
+    std::cell::LazyCell::new(|| unsafe { (true) && (false) });
+static mut __moves_7: std::cell::LazyCell<bool> =
+    std::cell::LazyCell::new(|| unsafe { (true) && (true) });
+static mut __copy_assigns_10: std::cell::LazyCell<bool> =
+    std::cell::LazyCell::new(|| unsafe { (false) && ((true) && (false)) });
+static mut __move_assigns_13: std::cell::LazyCell<bool> =
+    std::cell::LazyCell::new(|| unsafe { (true) && ((true) && (true)) });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -719,9 +719,9 @@ unsafe fn main_0() -> i32 {
     0
 }
 pub unsafe fn __cpp2rust_init_globals() {
-    libcc2rs::LazyStatic::get(&raw mut variant_npos_1);
-    libcc2rs::LazyStatic::get(&raw mut __copies_4);
-    libcc2rs::LazyStatic::get(&raw mut __moves_7);
-    libcc2rs::LazyStatic::get(&raw mut __copy_assigns_10);
-    libcc2rs::LazyStatic::get(&raw mut __move_assigns_13);
+    std::cell::LazyCell::force(&*&raw const variant_npos_1);
+    std::cell::LazyCell::force(&*&raw const __copies_4);
+    std::cell::LazyCell::force(&*&raw const __moves_7);
+    std::cell::LazyCell::force(&*&raw const __copy_assigns_10);
+    std::cell::LazyCell::force(&*&raw const __move_assigns_13);
 }

@@ -93,7 +93,7 @@ pub unsafe fn test_3() {
         (*((Indirection::indirection((&mut it).bind_lvalue_const())).as_ptr() as *mut i32)) == (7)
     );
 }
-pub static mut copies_4: libcc2rs::LazyStatic<i32> = libcc2rs::LazyStatic::new(|| unsafe { 0 });
+pub static mut copies_4: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_copy_constructible]
@@ -112,7 +112,7 @@ impl p14_array_member_copied_elementwise_S {
     ) {
         let other = other.as_ptr() as *const p14_array_member_copied_elementwise_S;
         (&raw mut (*this).value).write(((*other).value) + (100));
-        (*libcc2rs::LazyStatic::get(&raw mut copies_4)).prefix_inc();
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_4)).prefix_inc();
     }
 }
 #[repr(C)]
@@ -270,7 +270,7 @@ pub unsafe fn test_6() {
                 == (102)
         )
     };
-    assert!((*libcc2rs::LazyStatic::get(&raw mut copies_4)) == (8));
+    assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_4)) == (8));
 }
 pub fn main() {
     unsafe {
@@ -285,5 +285,5 @@ unsafe fn main_0() -> i32 {
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {
-    libcc2rs::LazyStatic::get(&raw mut copies_4);
+    std::cell::LazyCell::force(&*&raw const copies_4);
 }

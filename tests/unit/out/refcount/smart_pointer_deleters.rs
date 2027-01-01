@@ -2888,7 +2888,7 @@ pub struct Node_12 {
     #[byte_size(8)]
     pub next: Ptr<Node_12>,
 }
-libcc2rs::shared_static!(
+thread_local!(
     static first_13: Value<Ptr<Node_12>> = Rc::new(RefCell::new(Ptr::<Node_12>::null()));
 );
 impl CopyAssignable for std_shared_ptr_Base_ {

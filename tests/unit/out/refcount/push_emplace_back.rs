@@ -1753,7 +1753,7 @@ pub fn emplace_from_arrays_35() {
         }
     });
 }
-libcc2rs::shared_static!(
+thread_local!(
     pub static all_counted_36: Value<Ptr<CxxVector<Counted>>> =
         Rc::new(RefCell::new(Ptr::<CxxVector<Counted>>::null()));
 );

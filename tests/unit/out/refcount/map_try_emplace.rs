@@ -2424,16 +2424,16 @@ impl std_map_int__RefItem__std_less_int___std_allocator_std_pair_const_int__RefI
         return;
     }
 }
-libcc2rs::shared_static!(
+thread_local!(
     pub static calls_41: Value<i32> = Rc::new(RefCell::new(0));
 );
-libcc2rs::shared_static!(
+thread_local!(
     pub static made_42: Value<i32> = Rc::new(RefCell::new(0));
 );
-libcc2rs::shared_static!(
+thread_local!(
     pub static copies_43: Value<i32> = Rc::new(RefCell::new(0));
 );
-libcc2rs::shared_static!(
+thread_local!(
     pub static moves_44: Value<i32> = Rc::new(RefCell::new(0));
 );
 #[derive(TypeTraits)]
@@ -2508,7 +2508,7 @@ pub fn reference_46(counter: LvalueRef<i32>) -> LvalueRef<i32> {
     (*calls_41.with(Value::clone).borrow_mut()).prefix_inc();
     return LvalueRef::bind((counter).clone());
 }
-libcc2rs::shared_static!(
+thread_local!(
     pub static global_map_47: Value<
         std_map_int__int__std_less_int___std_allocator_std_pair_const_int__int___,
     > = {
@@ -2529,19 +2529,19 @@ libcc2rs::shared_static!(
         __static
     };
 );
-libcc2rs::shared_static!(
+thread_local!(
     pub static global_key_48: Value<i32> = Rc::new(RefCell::new(0));
 );
-libcc2rs::shared_static!(
+thread_local!(
     pub static global_counter_49: Value<i32> = Rc::new(RefCell::new(0));
 );
-libcc2rs::shared_static!(
+thread_local!(
     pub static seed_50: Value<i32> = Rc::new(RefCell::new({
         (  { std_map_int__int__std_less_int___std_allocator_std_pair_const_int__int___ :: operator_index_3 ( LvalueRef::bind(global_map_47.with(|v| v.as_pointer()) ) , LvalueRef ::bind ( global_key_48.with(|v| v.as_pointer()) ) , ) }   ).as_pointer() .write( 10 ) ;
         0
     }));
 );
-libcc2rs::shared_static!(
+thread_local!(
     pub static global_hit_51: Value<(
         Value<std___cpp2rust_tree_iterator_std_pair_const_int__int___false_>,
         Value<bool>,

@@ -45,3 +45,12 @@ int f12(int a0, int a1, unsigned long a2) {
 }
 
 void f13(void) { return __builtin_debugtrap(); }
+
+int f14(int a0, void *a1, int a2, unsigned long a3, void **a4, int *a5,
+        unsigned long *a6) {
+  return __cpp2rust_sigaltstack(a0, a1, a2, a3, a4, a5, a6);
+}
+
+void f15(const char *a0, int a1, int a2, long a3, unsigned a4, int a5) {
+  return __cpp2rust_psiginfo(a0, a1, a2, a3, a4, a5);
+}

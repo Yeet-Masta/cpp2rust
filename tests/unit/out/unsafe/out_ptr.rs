@@ -1210,7 +1210,7 @@ pub unsafe fn type_info_of_11(mut name: *const libc::c_char) -> LvalueRef<Const<
         std::process::abort();
     }
     {
-        let mut node: *mut Node_19 = *libcc2rs::LazyStatic::get(&raw mut first_20);
+        let mut node: *mut Node_19 = *std::cell::LazyCell::force_mut(&mut *&raw mut first_20);
         'loop_: while !((node).is_null()) {
             'for_body: {
                 if (libc::strcmp(
@@ -1224,15 +1224,15 @@ pub unsafe fn type_info_of_11(mut name: *const libc::c_char) -> LvalueRef<Const<
             node = (*node).next;
         }
     }
-    (*libcc2rs::LazyStatic::get(&raw mut first_20)) = {
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut first_20)) = {
         let __p: *mut Node_19 = Box::leak(Box::new(<Node_19>::zero_init()));
         {
             std_type_info::constructor_1(&raw mut (*__p).info, name);
-            (&raw mut (*__p).next).write(*libcc2rs::LazyStatic::get(&raw mut first_20));
+            (&raw mut (*__p).next).write(*std::cell::LazyCell::force_mut(&mut *&raw mut first_20));
         };
         __p
     };
-    return LvalueRef::bind(&(*(*libcc2rs::LazyStatic::get(&raw mut first_20))).info);
+    return LvalueRef::bind(&(*(*std::cell::LazyCell::force_mut(&mut *&raw mut first_20))).info);
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -1243,8 +1243,8 @@ pub struct Node_19 {
     pub info: std_type_info,
     pub next: *mut Node_19,
 }
-static mut first_20: libcc2rs::LazyStatic<*mut Node_19> =
-    libcc2rs::LazyStatic::new(|| unsafe { std::ptr::null_mut() });
+static mut first_20: std::cell::LazyCell<*mut Node_19> =
+    std::cell::LazyCell::new(|| unsafe { std::ptr::null_mut() });
 impl CopyAssignable for std_shared_ptr_int_ {
     unsafe fn copy_assign(this: LvalueRef<Self>, _: LvalueRef<Const<Self>>) -> LvalueRef<Self> {
         unreachable!("std_shared_ptr_int_::copy_assign is never defined")

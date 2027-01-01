@@ -50,7 +50,7 @@ pub fn ver_sse4_2_popcnt_7(s: LvalueRef<Const<Vec<i8>>>, mut n: i32) -> i32 {
         .wrapping_add(((*s.upgrade().deref()).len() - 1).wrapping_mul(n as usize)))
         as i32;
 }
-libcc2rs::shared_static!(
+thread_local!(
     pub static table_8: Value<Box<[FnPtr<fn(i32, i32) -> i32>]>> =
         Rc::new(RefCell::new(Box::<[_]>::from([
             FnPtr::<fn(i32, i32) -> i32>::new(doit_5),

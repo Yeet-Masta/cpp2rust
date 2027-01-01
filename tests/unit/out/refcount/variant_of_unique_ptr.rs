@@ -181,7 +181,7 @@ pub fn make_unique_0(__return: Ptr<std_unique_ptr_M__std_default_delete_M__>, ar
     });
     return;
 }
-libcc2rs::shared_static!(
+thread_local!(
     pub static variant_npos_1: Value<usize> = Rc::new(RefCell::new(-1_i32 as usize));
 );
 impl std_variant_N__std_unique_ptr_M__std_default_delete_M___ {
@@ -238,16 +238,16 @@ impl std_variant_N__std_unique_ptr_M__std_default_delete_M___ {
         .write(__rhs);
     }
 }
-libcc2rs::shared_static!(
+thread_local!(
     static __copies_4: Value<bool> = Rc::new(RefCell::new((true) && (false)));
 );
-libcc2rs::shared_static!(
+thread_local!(
     static __moves_7: Value<bool> = Rc::new(RefCell::new((true) && (true)));
 );
-libcc2rs::shared_static!(
+thread_local!(
     static __copy_assigns_10: Value<bool> = Rc::new(RefCell::new((false) && ((true) && (false))));
 );
-libcc2rs::shared_static!(
+thread_local!(
     static __move_assigns_13: Value<bool> = Rc::new(RefCell::new((true) && ((true) && (true))));
 );
 #[derive(TypeTraits)]

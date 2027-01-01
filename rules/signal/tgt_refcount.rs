@@ -70,3 +70,16 @@ fn f12(a0: i32, a1: i32, a2: u64) -> i32 {
 fn f13() {
     libcc2rs::raise_signal(libc::SIGTRAP);
 }
+
+fn f14(a0: i32, a1: AnyPtr, a2: i32, a3: u64, a4: Ptr<AnyPtr>, a5: Ptr<i32>, a6: Ptr<u64>) -> i32 {
+    libcc2rs::c_sigaltstack((a0 != 0).then_some((a1, a2, a3)), a4, a5, a6)
+}
+
+fn f15(a0: Ptr<i8>, a1: i32, a2: i32, a3: i64, a4: u32, a5: i32) {
+    let __text = if a0.is_null() {
+        Vec::new()
+    } else {
+        a0.to_c_u8_bytes()
+    };
+    libcc2rs::print_signal(&__text, (a1, a2), a3, a4, a5)
+}

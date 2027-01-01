@@ -1190,8 +1190,8 @@ impl std_seed_seq {
         }
     }
 }
-pub static mut default_seed_19: libcc2rs::LazyStatic<u64> =
-    libcc2rs::LazyStatic::new(|| unsafe { 1_u64 });
+pub static mut default_seed_19: std::cell::LazyCell<u64> =
+    std::cell::LazyCell::new(|| unsafe { 1_u64 });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -1278,8 +1278,8 @@ impl std_linear_congruential_engine_unsigned_long__16807__0__2147483647_ {
         };
     }
 }
-pub static mut default_seed_23: libcc2rs::LazyStatic<u64> =
-    libcc2rs::LazyStatic::new(|| unsafe { 1_u64 });
+pub static mut default_seed_23: std::cell::LazyCell<u64> =
+    std::cell::LazyCell::new(|| unsafe { 1_u64 });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -1429,8 +1429,8 @@ impl std_linear_congruential_engine_unsigned_int__40014__0__2147483563_ {
 }
 impl std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ { pub unsafe fn constructor_3_1(this: *mut Self, seq: LvalueRef<std_seed_seq >, ) { let seq =  seq.as_ptr() as *mut std_seed_seq  ; (&raw mut (*this).x_).write([0_u64; 624] ); (&raw mut (*this).next_).write(0_usize ); std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_::seed_7_class_std_seed_seq_void ( LvalueRef::bind(this ) , LvalueRef ::bind ( seq ) , ) ;
 } }
-pub static mut default_seed_41: libcc2rs::LazyStatic<u64> =
-    libcc2rs::LazyStatic::new(|| unsafe { 5489_u64 });
+pub static mut default_seed_41: std::cell::LazyCell<u64> =
+    std::cell::LazyCell::new(|| unsafe { 5489_u64 });
 pub unsafe fn operator_eq_42(
     a: LvalueRef<Const<std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ >>,
     b: LvalueRef<Const<std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ >>,
@@ -1524,8 +1524,8 @@ if if   ( i ) == ( 0_usize )   {   (     ( ( * this ) . x_ [ ( 0 ) as usize ] ) 
 } } if zero { ( * this ) . x_ [ ( 0 ) as usize ] =   ( 1_u64 ) << (   (   32_u64 as u64   ) . wrapping_sub ( 1_u64 )   )   ;
 } ( * this ) . next_ =   624_u64 as usize   ;
 } }
-pub static mut default_seed_56: libcc2rs::LazyStatic<u64> =
-    libcc2rs::LazyStatic::new(|| unsafe { 5489_u64 });
+pub static mut default_seed_56: std::cell::LazyCell<u64> =
+    std::cell::LazyCell::new(|| unsafe { 5489_u64 });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -1575,8 +1575,8 @@ return z ;
 } i .prefix_inc() ;
 } } ( * this ) . next_ = 0_usize ;
 } }
-pub static mut default_seed_60: libcc2rs::LazyStatic<u32> =
-    libcc2rs::LazyStatic::new(|| unsafe { 19780503_u32 });
+pub static mut default_seed_60: std::cell::LazyCell<u32> =
+    std::cell::LazyCell::new(|| unsafe { 19780503_u32 });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -1686,8 +1686,8 @@ impl std_subtract_with_carry_engine_unsigned_long__24__10__24_ {
         return result;
     }
 }
-pub static mut default_seed_64: libcc2rs::LazyStatic<u32> =
-    libcc2rs::LazyStatic::new(|| unsafe { 19780503_u32 });
+pub static mut default_seed_64: std::cell::LazyCell<u32> =
+    std::cell::LazyCell::new(|| unsafe { 19780503_u32 });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -8210,10 +8210,10 @@ pub unsafe fn shuffle_168(
 impl CopyAssignable for std_tuple_std_reference_wrapper_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253___ { unsafe fn copy_assign(this: LvalueRef<Self>, _: LvalueRef<Const<Self>>) -> LvalueRef<Self> { unreachable!("std_tuple_std_reference_wrapper_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253___::copy_assign is never defined") } }
 impl MoveAssignable for std_tuple_std_reference_wrapper_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253___ { unsafe fn move_assign(this: LvalueRef<Self>, _: RvalueRef<Self>) -> LvalueRef<Self> { unreachable!("std_tuple_std_reference_wrapper_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253___::move_assign is never defined") } }
 pub unsafe fn __cpp2rust_init_globals() {
-    libcc2rs::LazyStatic::get(&raw mut default_seed_19);
-    libcc2rs::LazyStatic::get(&raw mut default_seed_23);
-    libcc2rs::LazyStatic::get(&raw mut default_seed_41);
-    libcc2rs::LazyStatic::get(&raw mut default_seed_56);
-    libcc2rs::LazyStatic::get(&raw mut default_seed_60);
-    libcc2rs::LazyStatic::get(&raw mut default_seed_64);
+    std::cell::LazyCell::force(&*&raw const default_seed_19);
+    std::cell::LazyCell::force(&*&raw const default_seed_23);
+    std::cell::LazyCell::force(&*&raw const default_seed_41);
+    std::cell::LazyCell::force(&*&raw const default_seed_56);
+    std::cell::LazyCell::force(&*&raw const default_seed_60);
+    std::cell::LazyCell::force(&*&raw const default_seed_64);
 }

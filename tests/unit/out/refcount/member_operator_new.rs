@@ -207,10 +207,10 @@ pub fn make_unique_0(
     });
     return;
 }
-libcc2rs::shared_static!(
+thread_local!(
     pub static reused_1: Value<i32> = Rc::new(RefCell::new(0));
 );
-libcc2rs::shared_static!(
+thread_local!(
     pub static list_2: Value<AnyPtr> = Rc::new(RefCell::new(AnyPtr::default()));
 );
 #[derive(TypeTraits)]
@@ -698,7 +698,7 @@ impl Default for Maybe {
         { Maybe { x: 3 } }
     }
 }
-libcc2rs::shared_static!(
+thread_local!(
     pub static fail_4: Value<bool> = Rc::new(RefCell::new(false));
 );
 #[derive(TypeTraits)]

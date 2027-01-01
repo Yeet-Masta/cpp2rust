@@ -1646,8 +1646,8 @@ pub struct std_nullopt_t {
 impl std_nullopt_t {
     pub unsafe fn constructor_1(this: *mut Self, mut _a0: i32) {}
 }
-pub static mut nullopt_21: libcc2rs::LazyStatic<std_nullopt_t> =
-    libcc2rs::LazyStatic::new(|| unsafe {
+pub static mut nullopt_21: std::cell::LazyCell<std_nullopt_t> =
+    std::cell::LazyCell::new(|| unsafe {
         {
             let mut __v: std_nullopt_t = ZeroInitialization::zero_init();
             std_nullopt_t::constructor_1(&raw mut __v, 0);
@@ -3249,7 +3249,7 @@ unsafe fn main_0() -> i32 {
                     __tmp_76,
                     std_optional_int_::constructor_2(
                         &raw mut __tmp_76,
-                        *libcc2rs::LazyStatic::get(&raw mut nullopt_21)
+                        *std::cell::LazyCell::force_mut(&mut *&raw mut nullopt_21)
                     )
                 );
                 addopt_28(
@@ -3506,5 +3506,5 @@ impl MoveAssignable for std_tuple_double__int_ {
     }
 }
 pub unsafe fn __cpp2rust_init_globals() {
-    libcc2rs::LazyStatic::get(&raw mut nullopt_21);
+    std::cell::LazyCell::force(&*&raw const nullopt_21);
 }

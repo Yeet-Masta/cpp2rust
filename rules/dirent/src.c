@@ -38,3 +38,9 @@ int f10(DIR *a0, struct dirent *a1, struct dirent **a2) {
 }
 
 int f11(DIR *a0) { return dirfd(a0); }
+
+#ifdef __linux__
+int f12(const struct dirent **a0, const struct dirent **a1) {
+  return versionsort(a0, a1);
+}
+#endif

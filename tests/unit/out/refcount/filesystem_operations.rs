@@ -1288,7 +1288,7 @@ pub fn __read_clock_17(mut id: i32) -> std_chrono_duration_long__std_ratio_1__10
         }
     };
 }
-libcc2rs::shared_static!(
+thread_local!(
     pub static is_steady_18: Value<bool> = Rc::new(RefCell::new(false));
 );
 #[derive(TypeTraits)]
@@ -1344,7 +1344,7 @@ impl std_chrono_system_clock {
         };
     }
 }
-libcc2rs::shared_static!(
+thread_local!(
     pub static is_steady_19: Value<bool> = Rc::new(RefCell::new(false));
 );
 #[derive(TypeTraits)]
@@ -1473,7 +1473,7 @@ impl std_basic_string_view_char__std_char_traits_char__ {
         field!(this, size_).write((((last).clone() - (first).clone()) as i64) as usize);
     }
 }
-libcc2rs::shared_static!(
+thread_local!(
     pub static npos_20: Value<usize> = Rc::new(RefCell::new(-1_i32 as usize));
 );
 #[derive(TypeTraits)]
@@ -1875,7 +1875,7 @@ impl std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__
         };
     }
 }
-libcc2rs::shared_static!(
+thread_local!(
     pub static npos_32: Value<usize> = Rc::new(RefCell::new(-1_i32 as usize));
 );
 pub fn operator_cmp_33(
@@ -2450,7 +2450,7 @@ impl std_basic_string_char8_t__std_char_traits_char8_t___std_allocator_char8_t__
         };
     }
 }
-libcc2rs::shared_static!(
+thread_local!(
     pub static npos_37: Value<usize> = Rc::new(RefCell::new(-1_i32 as usize));
 );
 pub fn operator_cmp_38(
@@ -4500,7 +4500,7 @@ impl std_system_error {
         field!(this, code_).write({ (*_a0.upgrade().deref()).code_.clone() });
     }
 }
-libcc2rs::shared_static!(
+thread_local!(
     static category_46: Value<std___cpp2rust_generic_category> = {
         let __static: Value<std___cpp2rust_generic_category> = Rc::new(RefCell::new({
             let __v: Value<std___cpp2rust_generic_category> =
@@ -4516,7 +4516,7 @@ libcc2rs::shared_static!(
         __static
     };
 );
-libcc2rs::shared_static!(
+thread_local!(
     static category_47: Value<std___cpp2rust_system_category> = {
         let __static: Value<std___cpp2rust_system_category> = Rc::new(RefCell::new({
             let __v: Value<std___cpp2rust_system_category> =
@@ -5490,7 +5490,7 @@ pub fn operator_eq_51(
         }
     };
 }
-libcc2rs::shared_static!(
+thread_local!(
     pub static preferred_separator_52: Value<i8> = Rc::new(RefCell::new('/' as i8));
 );
 pub type std_filesystem_path_format = u8;

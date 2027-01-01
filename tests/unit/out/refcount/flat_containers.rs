@@ -2052,7 +2052,7 @@ impl std_basic_string_view_char__std_char_traits_char__ {
         field!(this, size_).write((((last).clone() - (first).clone()) as i64) as usize);
     }
 }
-libcc2rs::shared_static!(
+thread_local!(
     pub static npos_41: Value<usize> = Rc::new(RefCell::new(-1_i32 as usize));
 );
 #[derive(TypeTraits)]
@@ -2660,23 +2660,23 @@ impl std_out_of_range {
             .write(VPtr::new(&std_out_of_range::__VTABLE_0));
     }
 }
-libcc2rs::shared_static!(
+thread_local!(
     pub static empty_46: Value<std_ranges_empty_view_std_tuple___> =
         Rc::new(RefCell::new(<std_ranges_empty_view_std_tuple___>::default()));
 );
-libcc2rs::shared_static!(
+thread_local!(
     pub static elements_47: Value<std_ranges_views__Elements_0_> =
         Rc::new(RefCell::new(<std_ranges_views__Elements_0_>::default()));
 );
-libcc2rs::shared_static!(
+thread_local!(
     pub static elements_48: Value<std_ranges_views__Elements_1_> =
         Rc::new(RefCell::new(<std_ranges_views__Elements_1_>::default()));
 );
-libcc2rs::shared_static!(
+thread_local!(
     pub static adjacent_49: Value<std_ranges_views__Adjacent_2_> =
         Rc::new(RefCell::new(<std_ranges_views__Adjacent_2_>::default()));
 );
-libcc2rs::shared_static!(
+thread_local!(
     pub static adjacent_transform_50: Value<std_ranges_views__AdjacentTransform_2_> = Rc::new(
         RefCell::new(<std_ranges_views__AdjacentTransform_2_>::default()),
     );
@@ -2687,7 +2687,7 @@ libcc2rs::shared_static!(
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(1)]
 pub struct std_sorted_unique_t {}
-libcc2rs::shared_static!(
+thread_local!(
     pub static sorted_unique_51: Value<std_sorted_unique_t> =
         Rc::new(RefCell::new(<std_sorted_unique_t>::default()));
 );

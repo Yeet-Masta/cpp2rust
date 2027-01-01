@@ -777,7 +777,7 @@ unsafe fn main_0() -> i32 {
             .__base
         };
         libcc2rs::put_static_value(__static);
-        libcc2rs::LazyStatic::get(&raw mut st_7);
+        std::cell::LazyCell::force(&*&raw const st_7);
     });
     {
         temporary!(__tmp_36: Vec<libc::c_char> = ZeroInitialization::zero_init());
@@ -788,7 +788,9 @@ unsafe fn main_0() -> i32 {
                         __tmp_36,
                         B::n_virtual(
                             LvalueRef::bind(
-                                &raw const (*(*libcc2rs::LazyStatic::get(&raw mut st_7)))
+                                &raw const (*(*std::cell::LazyCell::force_mut(
+                                    &mut *&raw mut st_7
+                                )))
                             ),
                             &raw mut __tmp_36,
                         )
@@ -849,7 +851,7 @@ unsafe fn main_0() -> i32 {
     };
     0
 }
-static mut st_7: libcc2rs::LazyStatic<*const B> =
-    libcc2rs::LazyStatic::new(|| unsafe { libcc2rs::take_static_value() });
+static mut st_7: std::cell::LazyCell<*const B> =
+    std::cell::LazyCell::new(|| unsafe { libcc2rs::take_static_value() });
 static st_7_guard: libcc2rs::StaticGuard = libcc2rs::StaticGuard::new();
 pub unsafe fn __cpp2rust_init_globals() {}

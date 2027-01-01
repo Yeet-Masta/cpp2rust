@@ -354,7 +354,7 @@ fn main_0() -> i32 {
     };
     0
 }
-libcc2rs::shared_static!(
+thread_local!(
     static st_1: Value<Box<[Vec<i8>]>> = {
         let __static: Value<Box<[Vec<i8>]>> = Rc::new(RefCell::new(
             (0..2).map(|_| vec![0]).collect::<Box<[Vec<i8>]>>(),

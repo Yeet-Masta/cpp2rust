@@ -1030,7 +1030,7 @@ pub unsafe fn make_unique_18(
     );
     return;
 }
-pub static mut copies_19: libcc2rs::LazyStatic<i32> = libcc2rs::LazyStatic::new(|| unsafe { 0 });
+pub static mut copies_19: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -1049,7 +1049,7 @@ impl Tracked {
     pub unsafe fn constructor_3(this: *mut Self, o: LvalueRef<Const<Tracked>>) {
         let o = o.as_ptr() as *const Tracked;
         (&raw mut (*this).v).write((*o).v);
-        (*libcc2rs::LazyStatic::get(&raw mut copies_19)).prefix_inc();
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_19)).prefix_inc();
     }
     pub unsafe fn constructor_4(this: *mut Self, o: RvalueRef<Tracked>) {
         let o = o.as_ptr() as *mut Tracked;
@@ -1064,7 +1064,7 @@ impl CopyAssignable for Tracked {
         let this = this.as_ptr() as *mut Tracked;
         let o = o.as_ptr() as *const Tracked;
         (*this).v = (*o).v;
-        (*libcc2rs::LazyStatic::get(&raw mut copies_19)).prefix_inc();
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_19)).prefix_inc();
         return LvalueRef::bind(&mut (*this));
     }
 }
@@ -1171,10 +1171,10 @@ impl Default for Arrays {
         }
     }
 }
-pub static mut copy_only_copies_20: libcc2rs::LazyStatic<i32> =
-    libcc2rs::LazyStatic::new(|| unsafe { 0 });
-pub static mut copy_only_dtors_21: libcc2rs::LazyStatic<i32> =
-    libcc2rs::LazyStatic::new(|| unsafe { 0 });
+pub static mut copy_only_copies_20: std::cell::LazyCell<i32> =
+    std::cell::LazyCell::new(|| unsafe { 0 });
+pub static mut copy_only_dtors_21: std::cell::LazyCell<i32> =
+    std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_copy_constructible]
@@ -1189,13 +1189,13 @@ impl CopyOnly {
     pub unsafe fn constructor_2(this: *mut Self, o: LvalueRef<Const<CopyOnly>>) {
         let o = o.as_ptr() as *const CopyOnly;
         (&raw mut (*this).v).write((*o).v);
-        (*libcc2rs::LazyStatic::get(&raw mut copy_only_copies_20)).prefix_inc();
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut copy_only_copies_20)).prefix_inc();
     }
 }
 impl Destructible for CopyOnly {
     unsafe fn destroy(this: LvalueRef<Self>) {
         let this = this.as_ptr() as *mut CopyOnly;
-        (*libcc2rs::LazyStatic::get(&raw mut copy_only_dtors_21)).prefix_inc();
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut copy_only_dtors_21)).prefix_inc();
     }
 }
 impl CopyAssignable for CopyOnly {
@@ -1206,7 +1206,7 @@ impl CopyAssignable for CopyOnly {
         let this = this.as_ptr() as *mut CopyOnly;
         let o = o.as_ptr() as *const CopyOnly;
         (*this).v = (*o).v;
-        (*libcc2rs::LazyStatic::get(&raw mut copy_only_copies_20)).prefix_inc();
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut copy_only_copies_20)).prefix_inc();
         return LvalueRef::bind(&mut (*this));
     }
 }
@@ -1231,11 +1231,10 @@ impl CopyOnlyPair {
         CopyOnly::constructor_2(&raw mut (*this).y, LvalueRef::bind(&(*_a0).y));
     }
 }
-pub static mut moves_22: libcc2rs::LazyStatic<i32> = libcc2rs::LazyStatic::new(|| unsafe { 0 });
-pub static mut move_assigns_23: libcc2rs::LazyStatic<i32> =
-    libcc2rs::LazyStatic::new(|| unsafe { 0 });
-pub static mut moved_dtors_24: libcc2rs::LazyStatic<i32> =
-    libcc2rs::LazyStatic::new(|| unsafe { 0 });
+pub static mut moves_22: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
+pub static mut move_assigns_23: std::cell::LazyCell<i32> =
+    std::cell::LazyCell::new(|| unsafe { 0 });
+pub static mut moved_dtors_24: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -1251,13 +1250,13 @@ impl Moved {
     pub unsafe fn constructor_2(this: *mut Self, o: LvalueRef<Const<Moved>>) {
         let o = o.as_ptr() as *const Moved;
         (&raw mut (*this).v).write((*o).v);
-        (*libcc2rs::LazyStatic::get(&raw mut copies_19)).prefix_inc();
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_19)).prefix_inc();
     }
     pub unsafe fn constructor_3(this: *mut Self, o: RvalueRef<Moved>) {
         let o = o.as_ptr() as *mut Moved;
         (&raw mut (*this).v).write((*o).v);
         (*o).v = -1_i32;
-        (*libcc2rs::LazyStatic::get(&raw mut moves_22)).prefix_inc();
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut moves_22)).prefix_inc();
     }
 }
 impl CopyAssignable for Moved {
@@ -1265,7 +1264,7 @@ impl CopyAssignable for Moved {
         let this = this.as_ptr() as *mut Moved;
         let o = o.as_ptr() as *const Moved;
         (*this).v = (*o).v;
-        (*libcc2rs::LazyStatic::get(&raw mut copies_19)).prefix_inc();
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_19)).prefix_inc();
         return LvalueRef::bind(&mut (*this));
     }
 }
@@ -1275,14 +1274,14 @@ impl MoveAssignable for Moved {
         let o = o.as_ptr() as *mut Moved;
         (*this).v = (*o).v;
         (*o).v = -1_i32;
-        (*libcc2rs::LazyStatic::get(&raw mut move_assigns_23)).prefix_inc();
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut move_assigns_23)).prefix_inc();
         return LvalueRef::bind(&mut (*this));
     }
 }
 impl Destructible for Moved {
     unsafe fn destroy(this: LvalueRef<Self>) {
         let this = this.as_ptr() as *mut Moved;
-        (*libcc2rs::LazyStatic::get(&raw mut moved_dtors_24)).prefix_inc();
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut moved_dtors_24)).prefix_inc();
     }
 }
 #[repr(C)]
@@ -1308,15 +1307,15 @@ impl MovedPair {
     }
 }
 pub unsafe fn swapped_once_25() -> bool {
-    let mut ok: bool = ((*libcc2rs::LazyStatic::get(&raw mut moves_22)) == (1))
-        && ((*libcc2rs::LazyStatic::get(&raw mut move_assigns_23)) == (2))
-        && ((*libcc2rs::LazyStatic::get(&raw mut moved_dtors_24)) == (1));
-    (*libcc2rs::LazyStatic::get(&raw mut moves_22)) = {
-        (*libcc2rs::LazyStatic::get(&raw mut move_assigns_23)) = {
-            (*libcc2rs::LazyStatic::get(&raw mut moved_dtors_24)) = 0;
-            *libcc2rs::LazyStatic::get(&raw mut moved_dtors_24)
+    let mut ok: bool = ((*std::cell::LazyCell::force_mut(&mut *&raw mut moves_22)) == (1))
+        && ((*std::cell::LazyCell::force_mut(&mut *&raw mut move_assigns_23)) == (2))
+        && ((*std::cell::LazyCell::force_mut(&mut *&raw mut moved_dtors_24)) == (1));
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut moves_22)) = {
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut move_assigns_23)) = {
+            (*std::cell::LazyCell::force_mut(&mut *&raw mut moved_dtors_24)) = 0;
+            *std::cell::LazyCell::force_mut(&mut *&raw mut moved_dtors_24)
         };
-        *libcc2rs::LazyStatic::get(&raw mut move_assigns_23)
+        *std::cell::LazyCell::force_mut(&mut *&raw mut move_assigns_23)
     };
     return ok;
 }
@@ -1351,7 +1350,7 @@ unsafe fn main_0() -> i32 {
     object!(b, Tracked::constructor_2(2));
     swap((&mut a).bind_lvalue(), (&mut b).bind_lvalue());
     assert!(((a.v) == (2)) && ((b.v) == (1)));
-    assert!((*libcc2rs::LazyStatic::get(&raw mut copies_19)) == (0));
+    assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_19)) == (0));
     object!(m1, std_map_int__Tracked__std_less_int___std_allocator_std_pair_const_int__Tracked___::constructor_1());
     {
         temporary!(__tmp_9: Tracked = ZeroInitialization::zero_init());
@@ -1378,7 +1377,7 @@ unsafe fn main_0() -> i32 {
             assign!(( * ((  { temporary!(__tmp_14 = 3 ); std_map_int__Tracked__std_less_int___std_allocator_std_pair_const_int__Tracked___ :: operator_index_4 ( LvalueRef::bind(&raw mut m2 ) , RvalueRef ::bind ( & mut __tmp_14 ) , ) }   ).as_ptr() as *mut Tracked ) )  = RvalueRef(__tmp_13))
         }
     };
-    assert!((*libcc2rs::LazyStatic::get(&raw mut copies_19)) == (0));
+    assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_19)) == (0));
     {
         temporary!(__tmp_15: i32 = ZeroInitialization::zero_init());
         temporary!(__tmp_16: i32 = ZeroInitialization::zero_init());
@@ -1389,7 +1388,7 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_18: i32 = ZeroInitialization::zero_init());
         assert!( (   ( ( * ((  { temporary!(__tmp_17 = 1 ); std_map_int__Tracked__std_less_int___std_allocator_std_pair_const_int__Tracked___ :: operator_index_4 ( LvalueRef::bind(&raw mut m1 ) , RvalueRef ::bind ( & mut __tmp_17 ) , ) }   ).as_ptr() as *mut Tracked ) ) . v ) == ( 20 )   ) && (   ( ( * ((  { temporary!(__tmp_18 = 2 ); std_map_int__Tracked__std_less_int___std_allocator_std_pair_const_int__Tracked___ :: operator_index_4 ( LvalueRef::bind(&raw mut m1 ) , RvalueRef ::bind ( & mut __tmp_18 ) , ) }   ).as_ptr() as *mut Tracked ) ) . v ) == ( 10 )   )  )
     };
-    assert!((*libcc2rs::LazyStatic::get(&raw mut copies_19)) == (0));
+    assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_19)) == (0));
     swap_17(LvalueRef::bind(&mut m1), LvalueRef::bind(&mut m2));
     {
         temporary!(__tmp_19: i32 = ZeroInitialization::zero_init());
@@ -1400,7 +1399,7 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_21: i32 = ZeroInitialization::zero_init());
         assert!( (   ( std___cpp2rust_tree_int__std_pair_const_int__Tracked___std___cpp2rust_key_of_map_int__Tracked___std_less_int___std_allocator_std_pair_const_int__Tracked____true_::size ( LvalueRef::bind(&raw const m2 . __base ) , ) ) == ( 2_usize )   ) && (   ( ( * ((  { temporary!(__tmp_20 = 1 ); std_map_int__Tracked__std_less_int___std_allocator_std_pair_const_int__Tracked___ :: operator_index_4 ( LvalueRef::bind(&raw mut m2 ) , RvalueRef ::bind ( & mut __tmp_20 ) , ) }   ).as_ptr() as *mut Tracked ) ) . v ) == ( 20 )   ) && (   ( ( * ((  { temporary!(__tmp_21 = 2 ); std_map_int__Tracked__std_less_int___std_allocator_std_pair_const_int__Tracked___ :: operator_index_4 ( LvalueRef::bind(&raw mut m2 ) , RvalueRef ::bind ( & mut __tmp_21 ) , ) }   ).as_ptr() as *mut Tracked ) ) . v ) == ( 10 )   )  )
     };
-    assert!((*libcc2rs::LazyStatic::get(&raw mut copies_19)) == (0));
+    assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_19)) == (0));
     let mut arr: [Tracked; 3] = ZeroInitialization::zero_init();
     {
         Tracked::constructor_2(&raw mut (*&raw mut arr)[0], 1);
@@ -1417,7 +1416,7 @@ unsafe fn main_0() -> i32 {
         (&mut arr[(1) as usize]).bind_lvalue(),
     );
     assert!((arr[(1) as usize].v) == (2));
-    assert!((*libcc2rs::LazyStatic::get(&raw mut copies_19)) == (0));
+    assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_19)) == (0));
     object!(vec_, CxxVector<Tracked>, |vec_| Constructor::construct(
         vec_,
         ()
@@ -1435,7 +1434,7 @@ unsafe fn main_0() -> i32 {
         (&mut *(vec_).element(1_usize)).bind_lvalue(),
     );
     assert!((((*(vec_).element(0_usize)).v) == (5)) && (((*(vec_).element(1_usize)).v) == (4)));
-    assert!((*libcc2rs::LazyStatic::get(&raw mut copies_19)) == (0));
+    assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_19)) == (0));
     let mut pairs: [Pair; 2] = ZeroInitialization::zero_init();
     {
         {
@@ -1461,7 +1460,7 @@ unsafe fn main_0() -> i32 {
         (&mut pairs[(1) as usize]).bind_lvalue(),
     );
     assert!(((pairs[(0) as usize].x.v) == (8)) && ((pairs[(1) as usize].x.v) == (11)));
-    assert!((*libcc2rs::LazyStatic::get(&raw mut copies_19)) == (0));
+    assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_19)) == (0));
     swap((&mut p.x).bind_lvalue(), (&mut p.y).bind_lvalue());
     assert!(((p.x.v) == (6)) && ((p.y.v) == (10)));
     swap(
@@ -1469,7 +1468,7 @@ unsafe fn main_0() -> i32 {
         (&mut pairs[(1) as usize].y).bind_lvalue(),
     );
     assert!(((pairs[(0) as usize].x.v) == (7)) && ((pairs[(1) as usize].y.v) == (8)));
-    assert!((*libcc2rs::LazyStatic::get(&raw mut copies_19)) == (0));
+    assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_19)) == (0));
     let mut arrays: Arrays = <Arrays>::default();
     arrays.a[(0) as usize].v = 1;
     arrays.b[(1) as usize].v = 2;
@@ -1483,7 +1482,7 @@ unsafe fn main_0() -> i32 {
         (&mut arrays.a[(1) as usize]).bind_lvalue(),
     );
     assert!(((arrays.a[(0) as usize].v) == (0)) && ((arrays.a[(1) as usize].v) == (2)));
-    assert!((*libcc2rs::LazyStatic::get(&raw mut copies_19)) == (0));
+    assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_19)) == (0));
     object!(grid, CxxVector<CxxVector<Tracked>>, |grid| {
         Constructor::construct(grid, (2_usize,))
     });
@@ -1515,7 +1514,7 @@ unsafe fn main_0() -> i32 {
         (((*(grid).element(0_usize)).size()) == (1_usize))
             && (((*(*(grid).element(0_usize)).element(0_usize)).v) == (2))
     );
-    assert!((*libcc2rs::LazyStatic::get(&raw mut copies_19)) == (0));
+    assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_19)) == (0));
     let mut maps: [ std_map_int__Tracked__std_less_int___std_allocator_std_pair_const_int__Tracked___ ; 2]  = ZeroInitialization::zero_init();
     for __tmp_22 in 0..2 {
         std_map_int__Tracked__std_less_int___std_allocator_std_pair_const_int__Tracked___::constructor_1(&raw mut (*&raw mut maps)[__tmp_22]) ;
@@ -1550,14 +1549,14 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_28: i32 = ZeroInitialization::zero_init());
         assert!( (   ( std___cpp2rust_tree_int__std_pair_const_int__Tracked___std___cpp2rust_key_of_map_int__Tracked___std_less_int___std_allocator_std_pair_const_int__Tracked____true_::size ( LvalueRef::bind(&raw const maps [ ( 1 ) as usize ] . __base ) , ) ) == ( 1_usize )   ) && (   ( ( * ((  { temporary!(__tmp_28 = 1 ); std_map_int__Tracked__std_less_int___std_allocator_std_pair_const_int__Tracked___ :: operator_index_4 ( LvalueRef::bind(&raw mut maps [ ( 1 ) as usize ] ) , RvalueRef ::bind ( & mut __tmp_28 ) , ) }   ).as_ptr() as *mut Tracked ) ) . v ) == ( 1 )   )  )
     };
-    assert!((*libcc2rs::LazyStatic::get(&raw mut copies_19)) == (0));
+    assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_19)) == (0));
     object!(c1, CopyOnly::constructor_1(1));
     object!(c2, CopyOnly::constructor_1(2));
     swap((&mut c1).bind_lvalue(), (&mut c2).bind_lvalue());
     assert!(((c1.v) == (2)) && ((c2.v) == (1)));
     assert!(
-        ((*libcc2rs::LazyStatic::get(&raw mut copy_only_copies_20)) == (3))
-            && ((*libcc2rs::LazyStatic::get(&raw mut copy_only_dtors_21)) == (1))
+        ((*std::cell::LazyCell::force_mut(&mut *&raw mut copy_only_copies_20)) == (3))
+            && ((*std::cell::LazyCell::force_mut(&mut *&raw mut copy_only_dtors_21)) == (1))
     );
     object!(cp, CopyOnlyPair, |cp| {
         CopyOnly::constructor_1(&raw mut (*cp).x, 3);
@@ -1566,8 +1565,8 @@ unsafe fn main_0() -> i32 {
     swap((&mut cp.x).bind_lvalue(), (&mut cp.y).bind_lvalue());
     assert!(((cp.x.v) == (4)) && ((cp.y.v) == (3)));
     assert!(
-        ((*libcc2rs::LazyStatic::get(&raw mut copy_only_copies_20)) == (6))
-            && ((*libcc2rs::LazyStatic::get(&raw mut copy_only_dtors_21)) == (2))
+        ((*std::cell::LazyCell::force_mut(&mut *&raw mut copy_only_copies_20)) == (6))
+            && ((*std::cell::LazyCell::force_mut(&mut *&raw mut copy_only_dtors_21)) == (2))
     );
     let mut carr: [CopyOnly; 2] = ZeroInitialization::zero_init();
     {
@@ -1581,8 +1580,8 @@ unsafe fn main_0() -> i32 {
     );
     assert!(((carr[(0) as usize].v) == (6)) && ((carr[(1) as usize].v) == (5)));
     assert!(
-        ((*libcc2rs::LazyStatic::get(&raw mut copy_only_copies_20)) == (9))
-            && ((*libcc2rs::LazyStatic::get(&raw mut copy_only_dtors_21)) == (3))
+        ((*std::cell::LazyCell::force_mut(&mut *&raw mut copy_only_copies_20)) == (9))
+            && ((*std::cell::LazyCell::force_mut(&mut *&raw mut copy_only_dtors_21)) == (3))
     );
     object!(mv1, Moved::constructor_1(1));
     object!(mv2, Moved::constructor_1(2));
@@ -1611,7 +1610,7 @@ unsafe fn main_0() -> i32 {
     swap((&mut mv1).bind_lvalue(), (&mut mv1).bind_lvalue());
     assert!((mv1.v) == (2));
     assert!(swapped_once_25());
-    assert!((*libcc2rs::LazyStatic::get(&raw mut copies_19)) == (0));
+    assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_19)) == (0));
     object!(o1, Owner, |o1| {
         temporary!(__tmp_29: i32 = ZeroInitialization::zero_init());
         {
@@ -1643,7 +1642,7 @@ unsafe fn main_0() -> i32 {
             .as_ptr() as *mut i32))
                 == (1))
     );
-    return *libcc2rs::LazyStatic::get(&raw mut copies_19);
+    return *std::cell::LazyCell::force_mut(&mut *&raw mut copies_19);
 }
 pub struct OrphanRuleMarker;
 impl Cpp17EmplaceConstructible<CxxAllocator<Self>, (RvalueRef<i32>,), OrphanRuleMarker>
@@ -1771,10 +1770,10 @@ impl Constructor<(RvalueRef<Self>,)>
     }
 }
 pub unsafe fn __cpp2rust_init_globals() {
-    libcc2rs::LazyStatic::get(&raw mut copies_19);
-    libcc2rs::LazyStatic::get(&raw mut copy_only_copies_20);
-    libcc2rs::LazyStatic::get(&raw mut copy_only_dtors_21);
-    libcc2rs::LazyStatic::get(&raw mut moves_22);
-    libcc2rs::LazyStatic::get(&raw mut move_assigns_23);
-    libcc2rs::LazyStatic::get(&raw mut moved_dtors_24);
+    std::cell::LazyCell::force(&*&raw const copies_19);
+    std::cell::LazyCell::force(&*&raw const copy_only_copies_20);
+    std::cell::LazyCell::force(&*&raw const copy_only_dtors_21);
+    std::cell::LazyCell::force(&*&raw const moves_22);
+    std::cell::LazyCell::force(&*&raw const move_assigns_23);
+    std::cell::LazyCell::force(&*&raw const moved_dtors_24);
 }

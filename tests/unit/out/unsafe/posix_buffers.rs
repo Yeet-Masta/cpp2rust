@@ -120,12 +120,11 @@ pub struct rusage {
     pub anon_12: anon_12,
     pub anon_13: anon_13,
 }
-pub static mut files_14: libcc2rs::LazyStatic<i32> = libcc2rs::LazyStatic::new(|| unsafe { 0_i32 });
-pub static mut directories_15: libcc2rs::LazyStatic<i32> =
-    libcc2rs::LazyStatic::new(|| unsafe { 0_i32 });
-pub static mut deepest_16: libcc2rs::LazyStatic<i32> =
-    libcc2rs::LazyStatic::new(|| unsafe { 0_i32 });
-pub static mut sizes_17: libcc2rs::LazyStatic<i32> = libcc2rs::LazyStatic::new(|| unsafe { 0_i32 });
+pub static mut files_14: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0_i32 });
+pub static mut directories_15: std::cell::LazyCell<i32> =
+    std::cell::LazyCell::new(|| unsafe { 0_i32 });
+pub static mut deepest_16: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0_i32 });
+pub static mut sizes_17: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0_i32 });
 pub unsafe fn visit_18(
     mut path: *const libc::c_char,
     mut st: *const ::libc::stat,
@@ -133,18 +132,18 @@ pub unsafe fn visit_18(
     mut at: *mut libcc2rs::Ftw,
 ) -> i32 {
     if (kind) == (0_i32) {
-        (*libcc2rs::LazyStatic::get(&raw mut files_14)).postfix_inc();
-        (*libcc2rs::LazyStatic::get(&raw mut sizes_17)) += ((*st).st_size as i32)
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut files_14)).postfix_inc();
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut sizes_17)) += ((*st).st_size as i32)
             * (if ((*path.offset(((*at).base) as isize)) as i32) == ('a' as i32) {
                 1
             } else {
                 100
             });
     } else {
-        (*libcc2rs::LazyStatic::get(&raw mut directories_15)).postfix_inc();
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut directories_15)).postfix_inc();
     }
-    if ((*at).level) > (*libcc2rs::LazyStatic::get(&raw mut deepest_16)) {
-        (*libcc2rs::LazyStatic::get(&raw mut deepest_16)) = (*at).level;
+    if ((*at).level) > (*std::cell::LazyCell::force_mut(&mut *&raw mut deepest_16)) {
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut deepest_16)) = (*at).level;
     }
     return 0;
 }
@@ -154,7 +153,7 @@ pub unsafe fn count_files_19(
     mut kind: i32,
 ) -> i32 {
     return if ((kind) == (0_i32))
-        && ((*(*libcc2rs::LazyStatic::get(&raw mut files_14)).prefix_inc()) == (2))
+        && ((*(*std::cell::LazyCell::force_mut(&mut *&raw mut files_14)).prefix_inc()) == (2))
     {
         7
     } else {
@@ -421,12 +420,12 @@ pub unsafe fn files_and_ids_24() {
     );
     libc::printf(
         (c"%d %d %d %d\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-        *libcc2rs::LazyStatic::get(&raw mut files_14),
-        *libcc2rs::LazyStatic::get(&raw mut directories_15),
-        *libcc2rs::LazyStatic::get(&raw mut deepest_16),
-        *libcc2rs::LazyStatic::get(&raw mut sizes_17),
+        *std::cell::LazyCell::force_mut(&mut *&raw mut files_14),
+        *std::cell::LazyCell::force_mut(&mut *&raw mut directories_15),
+        *std::cell::LazyCell::force_mut(&mut *&raw mut deepest_16),
+        *std::cell::LazyCell::force_mut(&mut *&raw mut sizes_17),
     );
-    (*libcc2rs::LazyStatic::get(&raw mut files_14)) = 0;
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut files_14)) = 0;
     libc::printf(
         (c"%d\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
         libcc2rs::unsafe_ftw::ftw(
@@ -744,8 +743,8 @@ unsafe fn main_0() -> i32 {
 ::libcc2rs::foreign_function_unsafe!(cfsetispeed_foreign = cfsetispeed(a0: *mut ::libc::termios , a1: u32 , ) -> i32 );
 ::libcc2rs::foreign_function_unsafe!(cfgetispeed_foreign = cfgetispeed(a0: *const ::libc::termios , ) -> u32 );
 pub unsafe fn __cpp2rust_init_globals() {
-    libcc2rs::LazyStatic::get(&raw mut files_14);
-    libcc2rs::LazyStatic::get(&raw mut directories_15);
-    libcc2rs::LazyStatic::get(&raw mut deepest_16);
-    libcc2rs::LazyStatic::get(&raw mut sizes_17);
+    std::cell::LazyCell::force(&*&raw const files_14);
+    std::cell::LazyCell::force(&*&raw const directories_15);
+    std::cell::LazyCell::force(&*&raw const deepest_16);
+    std::cell::LazyCell::force(&*&raw const sizes_17);
 }

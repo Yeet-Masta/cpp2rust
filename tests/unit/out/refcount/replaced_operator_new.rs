@@ -190,13 +190,13 @@ impl std_bad_alloc {
         field!(field!(this, __base), __vptr).write(VPtr::new(&std_bad_alloc::__VTABLE_0));
     }
 }
-libcc2rs::shared_static!(
+thread_local!(
     pub static news_1: Value<i32> = Rc::new(RefCell::new(0));
 );
-libcc2rs::shared_static!(
+thread_local!(
     pub static deletes_2: Value<i32> = Rc::new(RefCell::new(0));
 );
-libcc2rs::shared_static!(
+thread_local!(
     pub static bytes_3: Value<usize> = Rc::new(RefCell::new(0_usize));
 );
 pub fn operator_new_4(mut n: usize) -> AnyPtr {

@@ -374,7 +374,7 @@ impl Default for std___cpp2rust_tuple_elements_3_ {
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(1)]
 pub struct std___cpp2rust_elements_tag {}
-libcc2rs::shared_static!(
+thread_local!(
     pub static value_5: Value<usize> = Rc::new(RefCell::new(3));
 );
 #[derive(TypeTraits)]
@@ -3578,13 +3578,13 @@ field!(other, next_resize_) .write( 0_usize ) ;
 } else {   { std___cpp2rust_hash_table_Pt__std_pair_const_Pt__int___std___cpp2rust_key_of_map_Pt__int___std_hash_Pt___std_equal_to_Pt___std_allocator_std_pair_const_Pt__int____true_::__take ( LvalueRef::bind(this.clone()) , LvalueRef ::bind ( (other ).clone() ) , ) }   ;
 } } return LvalueRef ::bind ( (this ).clone() ) ;
 } }
-libcc2rs::shared_static!(
+thread_local!(
     static small_73: Value<Box<[u32]>> = Rc::new(RefCell::new(Box::<[_]>::from([
         1_u32, 2_u32, 2_u32, 3_u32, 5_u32, 5_u32, 7_u32, 7_u32, 11_u32, 11_u32, 11_u32, 11_u32,
         13_u32, 13_u32,
     ])));
 );
-libcc2rs::shared_static!(
+thread_local!(
     static primes_74: Value<Box<[u32]>> = Rc::new(RefCell::new(Box::<[_]>::from([
         17_u32,
         19_u32,
@@ -4041,7 +4041,7 @@ impl std_bad_variant_access {
         field!(field!(this, __base), __vptr).write(VPtr::new(&std_bad_variant_access::__VTABLE_0));
     }
 }
-libcc2rs::shared_static!(
+thread_local!(
     pub static variant_npos_77: Value<usize> = Rc::new(RefCell::new(-1_i32 as usize));
 );
 impl std_variant_Num__Var__std_unique_ptr_Add__std_default_delete_Add____std_unique_ptr_Mul__std_default_delete_Mul___ { pub  fn constructor_1_1(this: Ptr<Self>, ) { let _noexcept = ::libcc2rs::NoExcept::new(); field!(this, __all).write(<std___cpp2rust_alternatives_0__Num__Var__std_unique_ptr_Add__std_default_delete_Add____std_unique_ptr_Mul__std_default_delete_Mul___ >::default() ); field!(this, index_).write(0_usize ); (  { __cpp2rust_alternative_78 ( LvalueRef ::bind ( field_ptr!(this , __all) ) , ) }   ).as_pointer() .write( Ptr::alloc( <Num >::default() ) ) ;
@@ -4066,20 +4066,20 @@ impl std_variant_Num__Var__std_unique_ptr_Add__std_default_delete_Add____std_uni
 impl std_variant_Num__Var__std_unique_ptr_Add__std_default_delete_Add____std_unique_ptr_Mul__std_default_delete_Mul___ { pub  fn constructor_4_7(this: Ptr<Self>, value: RvalueRef<Var >, ) { let _noexcept = ::libcc2rs::NoExcept::new(); let value = value.as_pointer(); field!(this, __all).write(<std___cpp2rust_alternatives_0__Num__Var__std_unique_ptr_Add__std_default_delete_Add____std_unique_ptr_Mul__std_default_delete_Mul___ >::default() ); field!(this, index_).write(  1_u64 as usize   ); (  { __cpp2rust_alternative_79 ( LvalueRef ::bind ( field_ptr!(field_ptr!(this , __all) , __base) ) , ) }   ).as_pointer() .write( { let __p = Ptr::alloc(<Var  as ZeroInitialization>::zero_init()); Var::constructor_3(__p.clone(), RvalueRef::bind((value ).clone() )) ;
 __p } ) ;
 } }
-libcc2rs::shared_static!(
+thread_local!(
     static __copies_82: Value<bool> =
         Rc::new(RefCell::new((true) && ((true) && ((false) && (false)))));
 );
-libcc2rs::shared_static!(
+thread_local!(
     static __moves_87: Value<bool> =
         Rc::new(RefCell::new((true) && ((true) && ((true) && (true)))));
 );
-libcc2rs::shared_static!(
+thread_local!(
     static __copy_assigns_92: Value<bool> = Rc::new(RefCell::new(
         (false) && ((true) && ((true) && ((false) && (false)))),
     ));
 );
-libcc2rs::shared_static!(
+thread_local!(
     static __move_assigns_97: Value<bool> = Rc::new(RefCell::new(
         (true) && ((true) && ((true) && ((true) && (true)))),
     ));
@@ -4144,7 +4144,7 @@ impl MoveAssignable for std_variant_Num__Var__std_unique_ptr_Add__std_default_de
 field!(this , index_) .write( field!(other, index_).read() ) ;
 } return LvalueRef ::bind ( (this ).clone() ) ;
 } }
-libcc2rs::shared_static!(
+thread_local!(
     pub static variant_size_v_102: Value<usize> = Rc::new(RefCell::new((4 as u64) as usize));
 );
 pub fn __cpp2rust_index_among_104() -> usize {

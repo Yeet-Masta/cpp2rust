@@ -25,7 +25,7 @@ impl std_identity {
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(1)]
 pub struct std_default_sentinel_t {}
-libcc2rs::shared_static!(
+thread_local!(
     pub static default_sentinel_0: Value<std_default_sentinel_t> =
         Rc::new(RefCell::new(<std_default_sentinel_t>::default()));
 );
@@ -206,7 +206,7 @@ pub fn __invoke_4(f: LvalueRef<FnPtr<fn(i32) -> i32>>, args: RvalueRef<i32>) -> 
     }
     panic!("ub: non-void function does not return a value")
 }
-libcc2rs::shared_static!(
+thread_local!(
     pub static disable_sized_range_5: Value<bool> = Rc::new(RefCell::new(false));
 );
 #[derive(TypeTraits)]
@@ -434,19 +434,19 @@ pub struct std_ranges___access__Size {}
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(1)]
 pub struct std_ranges___access__Empty {}
-libcc2rs::shared_static!(
+thread_local!(
     pub static begin_6: Value<std_ranges___access__Begin> =
         Rc::new(RefCell::new(<std_ranges___access__Begin>::default()));
 );
-libcc2rs::shared_static!(
+thread_local!(
     pub static end_7: Value<std_ranges___access__End> =
         Rc::new(RefCell::new(<std_ranges___access__End>::default()));
 );
-libcc2rs::shared_static!(
+thread_local!(
     pub static size_8: Value<std_ranges___access__Size> =
         Rc::new(RefCell::new(<std_ranges___access__Size>::default()));
 );
-libcc2rs::shared_static!(
+thread_local!(
     pub static empty_9: Value<std_ranges___access__Empty> =
         Rc::new(RefCell::new(<std_ranges___access__Empty>::default()));
 );
@@ -502,10 +502,10 @@ pub struct std_ranges_view_interface_std_ranges_filter_view_std_generator_int__v
 #[byte_size(1)]
 pub struct std_ranges_view_interface_std_ranges_take_view_std_ranges_filter_view_std_generator_int__void__void____lambda_at_std_generator_cpp_100_47____
 {}
-libcc2rs::shared_static!(
+thread_local!(
     pub static enable_view_10: Value<bool> = Rc::new(RefCell::new((false) || (true)));
 );
-libcc2rs::shared_static!(
+thread_local!(
     pub static enable_view_11: Value<bool> = Rc::new(RefCell::new((false) || (true)));
 );
 #[derive(TypeTraits)]
@@ -520,11 +520,11 @@ pub struct std_ranges___access__CBegin {}
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(1)]
 pub struct std_ranges___access__CEnd {}
-libcc2rs::shared_static!(
+thread_local!(
     pub static cbegin_12: Value<std_ranges___access__CBegin> =
         Rc::new(RefCell::new(<std_ranges___access__CBegin>::default()));
 );
-libcc2rs::shared_static!(
+thread_local!(
     pub static cend_13: Value<std_ranges___access__CEnd> =
         Rc::new(RefCell::new(<std_ranges___access__CEnd>::default()));
 );
@@ -534,7 +534,7 @@ libcc2rs::shared_static!(
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(1)]
 pub struct std_ranges___advance_fn {}
-libcc2rs::shared_static!(
+thread_local!(
     pub static advance_14: Value<std_ranges___advance_fn> =
         Rc::new(RefCell::new(<std_ranges___advance_fn>::default()));
 );
@@ -544,7 +544,7 @@ libcc2rs::shared_static!(
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(1)]
 pub struct std_ranges___distance_fn {}
-libcc2rs::shared_static!(
+thread_local!(
     pub static distance_15: Value<std_ranges___distance_fn> =
         Rc::new(RefCell::new(<std_ranges___distance_fn>::default()));
 );
@@ -554,7 +554,7 @@ libcc2rs::shared_static!(
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(1)]
 pub struct std_ranges___prev_fn {}
-libcc2rs::shared_static!(
+thread_local!(
     pub static prev_16: Value<std_ranges___prev_fn> =
         Rc::new(RefCell::new(<std_ranges___prev_fn>::default()));
 );
@@ -609,7 +609,7 @@ impl std_ranges___find_if_fn {
         return;
     }
 }
-libcc2rs::shared_static!(
+thread_local!(
     pub static find_if_18: Value<std_ranges___find_if_fn> =
         Rc::new(RefCell::new(<std_ranges___find_if_fn>::default()));
 );
@@ -1325,7 +1325,7 @@ impl Default for std_coroutine_handle_std_generator_const_int_ref__int__void__pr
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(1)]
 pub struct std_noop_coroutine_promise {}
-libcc2rs::shared_static!(
+thread_local!(
     pub static __cpp2rust_noop_promise_20: Value<std_noop_coroutine_promise> =
         Rc::new(RefCell::new(<std_noop_coroutine_promise>::default()));
 );
@@ -1350,7 +1350,7 @@ impl std_suspend_always {
         let this = this.const_cast();
     }
 }
-libcc2rs::shared_static!(
+thread_local!(
     pub static __is_span_22: Value<bool> = Rc::new(RefCell::new(false));
 );
 #[derive(TypeTraits)]
@@ -1405,7 +1405,7 @@ impl std_ranges___detail___box__lambda_at_std_generator_cpp_100_47__ {
         return LvalueRef::bind(overlapped_field_ptr!(this, _M_value));
     }
 }
-libcc2rs::shared_static!(
+thread_local!(
     pub static empty_24: Value<std_ranges_empty_view_std_tuple___> =
         Rc::new(RefCell::new(<std_ranges_empty_view_std_tuple___>::default()));
 );
@@ -1832,10 +1832,10 @@ impl std_ranges_filter_view_std_generator_int__void__void____lambda_at_std_gener
         field!(this, _M_cached_begin).write({ (*_a0.upgrade().deref())._M_cached_begin });
     }
 }
-libcc2rs::shared_static!(
+thread_local!(
     pub static _S_arity_31: Value<i32> = Rc::new(RefCell::new(2));
 );
-libcc2rs::shared_static!(
+thread_local!(
     pub static _S_has_simple_extra_args_32: Value<bool> = Rc::new(RefCell::new(true));
 );
 #[derive(TypeTraits)]
@@ -1865,7 +1865,7 @@ impl std_ranges_views__Filter {
         return;
     }
 }
-libcc2rs::shared_static!(
+thread_local!(
     pub static filter_33: Value<std_ranges_views__Filter> =
         Rc::new(RefCell::new(<std_ranges_views__Filter>::default()));
 );
@@ -1912,22 +1912,22 @@ Rc::try_unwrap(__v).ok().unwrap().into_inner() } ;
 } panic!("ub: non-void function does not return a value") } pub  fn constructor_5(this: Ptr<Self>, _a0: RvalueRef<std_ranges_take_view_std_ranges_filter_view_std_generator_int__void__void____lambda_at_std_generator_cpp_100_47___ >, ) { let _a0 = _a0.as_pointer(); field!(this, __base).write({ (*_a0.upgrade().deref()) . __base  } ); std_ranges_filter_view_std_generator_int__void__void____lambda_at_std_generator_cpp_100_47__::constructor_5(field_ptr!(this, _M_base), RvalueRef::bind(field_ptr!(_a0 , _M_base) )) ;
 let _unwind = ::libcc2rs::UnwindGuard::new({ let this = this.clone(); move || { Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, _M_base)));
  } }); field!(this, _M_count).write({ (*_a0.upgrade().deref()) . _M_count  } ); } }
-libcc2rs::shared_static!(
+thread_local!(
     pub static __is_empty_view_35: Value<bool> = Rc::new(RefCell::new(false));
 );
-libcc2rs::shared_static!(
+thread_local!(
     pub static __is_basic_string_view_36: Value<bool> = Rc::new(RefCell::new(false));
 );
-libcc2rs::shared_static!(
+thread_local!(
     pub static __is_iota_view_37: Value<bool> = Rc::new(RefCell::new(false));
 );
-libcc2rs::shared_static!(
+thread_local!(
     pub static __is_repeat_view_38: Value<bool> = Rc::new(RefCell::new(false));
 );
-libcc2rs::shared_static!(
+thread_local!(
     pub static _S_arity_39: Value<i32> = Rc::new(RefCell::new(2));
 );
-libcc2rs::shared_static!(
+thread_local!(
     pub static _S_has_simple_extra_args_40: Value<bool> = Rc::new(RefCell::new(true));
 );
 #[derive(TypeTraits)]
@@ -1963,23 +1963,23 @@ impl std_ranges_views__Take {
         panic!("ub: non-void function does not return a value")
     }
 }
-libcc2rs::shared_static!(
+thread_local!(
     pub static take_41: Value<std_ranges_views__Take> =
         Rc::new(RefCell::new(<std_ranges_views__Take>::default()));
 );
-libcc2rs::shared_static!(
+thread_local!(
     pub static elements_42: Value<std_ranges_views__Elements_0_> =
         Rc::new(RefCell::new(<std_ranges_views__Elements_0_>::default()));
 );
-libcc2rs::shared_static!(
+thread_local!(
     pub static elements_43: Value<std_ranges_views__Elements_1_> =
         Rc::new(RefCell::new(<std_ranges_views__Elements_1_>::default()));
 );
-libcc2rs::shared_static!(
+thread_local!(
     pub static adjacent_44: Value<std_ranges_views__Adjacent_2_> =
         Rc::new(RefCell::new(<std_ranges_views__Adjacent_2_>::default()));
 );
-libcc2rs::shared_static!(
+thread_local!(
     pub static adjacent_transform_45: Value<std_ranges_views__AdjacentTransform_2_> = Rc::new(
         RefCell::new(<std_ranges_views__AdjacentTransform_2_>::default()),
     );

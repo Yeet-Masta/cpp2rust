@@ -211,3 +211,17 @@ fn f56(a0: Ptr<i8>) -> Ptr<i8> {
 fn f57(a0: FnPtr<fn(i32, AnyPtr)>, a1: AnyPtr) -> i32 {
     libcc2rs::c_on_exit(a0, a1)
 }
+
+#[cfg(target_os = "linux")]
+fn f58(a0: Ptr<i8>, a1: Ptr<Ptr<i8>>, a2: i32) -> i64 {
+    libcc2rs::c_strtol(a0, a1, a2)
+}
+
+#[cfg(target_os = "linux")]
+fn f59(a0: Ptr<i8>, a1: Ptr<Ptr<i8>>, a2: i32) -> u64 {
+    libcc2rs::c_strtoul(a0, a1, a2)
+}
+
+fn f60(a0: Ptr<u16>) -> Ptr<u16> {
+    libcc2rs::c_seed48(a0)
+}

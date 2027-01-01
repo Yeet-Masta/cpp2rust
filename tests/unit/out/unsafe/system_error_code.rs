@@ -1398,12 +1398,12 @@ impl std___cpp2rust_system_category {
     }
 }
 pub unsafe fn generic_category_12() -> LvalueRef<Const<std_error_category>> {
-    libcc2rs::LazyStatic::get(&raw mut category_19);
-    return LvalueRef::bind(&(*libcc2rs::LazyStatic::get(&raw mut category_19)).__base);
+    std::cell::LazyCell::force(&*&raw const category_19);
+    return LvalueRef::bind(&(*std::cell::LazyCell::force_mut(&mut *&raw mut category_19)).__base);
 }
 pub unsafe fn system_category_14() -> LvalueRef<Const<std_error_category>> {
-    libcc2rs::LazyStatic::get(&raw mut category_20);
-    return LvalueRef::bind(&(*libcc2rs::LazyStatic::get(&raw mut category_20)).__base);
+    std::cell::LazyCell::force(&*&raw const category_20);
+    return LvalueRef::bind(&(*std::cell::LazyCell::force_mut(&mut *&raw mut category_20)).__base);
 }
 pub unsafe fn operator_shl_21(
     os: LvalueRef<Stream>,
@@ -1706,8 +1706,8 @@ impl std_system_error {
         (&raw mut (*this).code_).write((*_a0).code_);
     }
 }
-static mut category_19: libcc2rs::LazyStatic<std___cpp2rust_generic_category> =
-    libcc2rs::LazyStatic::new(|| unsafe {
+static mut category_19: std::cell::LazyCell<std___cpp2rust_generic_category> =
+    std::cell::LazyCell::new(|| unsafe {
         {
             let __static: std___cpp2rust_generic_category = {
                 let mut __v: std___cpp2rust_generic_category = ZeroInitialization::zero_init();
@@ -1715,15 +1715,15 @@ static mut category_19: libcc2rs::LazyStatic<std___cpp2rust_generic_category> =
                 __v
             };
             libcc2rs::register_static_destructor(|| {
-                Destructible::destroy(ReferenceBinding::bind_lvalue(libcc2rs::LazyStatic::get(
-                    &raw mut category_19,
-                )))
+                Destructible::destroy(ReferenceBinding::bind_lvalue(
+                    std::cell::LazyCell::force_mut(&mut *&raw mut category_19),
+                ))
             });
             __static
         }
     });
-static mut category_20: libcc2rs::LazyStatic<std___cpp2rust_system_category> =
-    libcc2rs::LazyStatic::new(|| unsafe {
+static mut category_20: std::cell::LazyCell<std___cpp2rust_system_category> =
+    std::cell::LazyCell::new(|| unsafe {
         {
             let __static: std___cpp2rust_system_category = {
                 let mut __v: std___cpp2rust_system_category = ZeroInitialization::zero_init();
@@ -1731,9 +1731,9 @@ static mut category_20: libcc2rs::LazyStatic<std___cpp2rust_system_category> =
                 __v
             };
             libcc2rs::register_static_destructor(|| {
-                Destructible::destroy(ReferenceBinding::bind_lvalue(libcc2rs::LazyStatic::get(
-                    &raw mut category_20,
-                )))
+                Destructible::destroy(ReferenceBinding::bind_lvalue(
+                    std::cell::LazyCell::force_mut(&mut *&raw mut category_20),
+                ))
             });
             __static
         }
@@ -2481,10 +2481,10 @@ impl Cat {
     }
 }
 pub unsafe fn cat_29() -> LvalueRef<Const<std_error_category>> {
-    libcc2rs::LazyStatic::get(&raw mut c_30);
-    return LvalueRef::bind(&(*libcc2rs::LazyStatic::get(&raw mut c_30)).__base);
+    std::cell::LazyCell::force(&*&raw const c_30);
+    return LvalueRef::bind(&(*std::cell::LazyCell::force_mut(&mut *&raw mut c_30)).__base);
 }
-static mut c_30: libcc2rs::LazyStatic<Cat> = libcc2rs::LazyStatic::new(|| unsafe {
+static mut c_30: std::cell::LazyCell<Cat> = std::cell::LazyCell::new(|| unsafe {
     {
         let __static: Cat = {
             let mut __v: Cat = ZeroInitialization::zero_init();
@@ -2492,9 +2492,9 @@ static mut c_30: libcc2rs::LazyStatic<Cat> = libcc2rs::LazyStatic::new(|| unsafe
             __v
         };
         libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(ReferenceBinding::bind_lvalue(libcc2rs::LazyStatic::get(
-                &raw mut c_30,
-            )))
+            Destructible::destroy(ReferenceBinding::bind_lvalue(
+                std::cell::LazyCell::force_mut(&mut *&raw mut c_30),
+            ))
         });
         __static
     }

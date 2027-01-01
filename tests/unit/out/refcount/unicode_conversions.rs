@@ -395,13 +395,13 @@ pub fn wcsncat_19(mut to: Ptr<i32>, mut from: Ptr<i32>, mut size: usize) -> Ptr<
 pub fn wcwidth_20(mut c: i32) -> i32 {
     return libcc2rs::c_api::wcwidth(c);
 }
-libcc2rs::shared_static!(
+thread_local!(
     static internal_2: Value<__mbstate_t> = Rc::new(RefCell::new(<__mbstate_t>::default()));
 );
-libcc2rs::shared_static!(
+thread_local!(
     static internal_5: Value<__mbstate_t> = Rc::new(RefCell::new(<__mbstate_t>::default()));
 );
-libcc2rs::shared_static!(
+thread_local!(
     static internal_7: Value<__mbstate_t> = Rc::new(RefCell::new(<__mbstate_t>::default()));
 );
 pub fn mbrtoc32_21(
@@ -602,19 +602,19 @@ pub fn c8rtomb_30(mut to: Ptr<i8>, mut c: u8, mut ps: Ptr<__mbstate_t>) -> usize
     field!(ps, __value).write({ unit } & { 63_u32 >> field!(ps, __count).read() });
     return 0_usize;
 }
-libcc2rs::shared_static!(
+thread_local!(
     static internal_22: Value<__mbstate_t> = Rc::new(RefCell::new(<__mbstate_t>::default()));
 );
-libcc2rs::shared_static!(
+thread_local!(
     static internal_25: Value<__mbstate_t> = Rc::new(RefCell::new(<__mbstate_t>::default()));
 );
-libcc2rs::shared_static!(
+thread_local!(
     static internal_27: Value<__mbstate_t> = Rc::new(RefCell::new(<__mbstate_t>::default()));
 );
-libcc2rs::shared_static!(
+thread_local!(
     static internal_29: Value<__mbstate_t> = Rc::new(RefCell::new(<__mbstate_t>::default()));
 );
-libcc2rs::shared_static!(
+thread_local!(
     static internal_31: Value<__mbstate_t> = Rc::new(RefCell::new(<__mbstate_t>::default()));
 );
 pub fn show_32(mut what: Ptr<i8>, mut n: usize, mut v: u32) {

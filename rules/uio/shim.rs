@@ -282,3 +282,32 @@ pub mod unsafe_message {
         }
     }
 }
+
+/// Copies the buffers, whose pages the pipe can't have.
+#[cfg(target_os = "linux")]
+pub fn c_vmsplice(fd: i32, buffers: Ptr<Iovec>, count: usize, flags: u32) -> isize {
+    let nonblocking = flags & libc::SPLICE_F_NONBLOCK != 0;
+    // SAFETY: these have no pointer arguments.
+    let is_written = unsafe { libc::fcntl(fd, libc::F_GETFL) } & libc::O_ACCMODE != libc::O_RDONLY;
+    if nonblocking {
+        let events = if is_written {
+            libc::POLLOUT
+        } else {
+            libc::POLLIN
+        };
+        let mut poll = libc::pollfd {
+            fd,
+            events,
+            revents: 0,
+        };
+        if unsafe { libc::poll(&mut poll, 1, 0) } == 0 {
+            crate::cpp2rust_errno().write(libc::EAGAIN);
+            return -1;
+        }
+    }
+    if is_written {
+        c_writev(fd, buffers, count as i32)
+    } else {
+        c_readv(fd, buffers, count as i32)
+    }
+}

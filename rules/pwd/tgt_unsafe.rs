@@ -22,3 +22,8 @@ unsafe fn f2(
 unsafe extern "C" {
     fn f3(a0: *const libc::c_char) -> *mut ::libc::passwd;
 }
+
+#[cfg(target_os = "linux")]
+unsafe extern "C" {
+    fn f6(a0: *const ::libc::passwd, a1: *mut ::libc::FILE) -> i32;
+}

@@ -783,8 +783,8 @@ pub unsafe fn __read_clock_17(mut id: i32) -> std_chrono_duration_long__std_rati
         }
     };
 }
-pub static mut is_steady_18: libcc2rs::LazyStatic<bool> =
-    libcc2rs::LazyStatic::new(|| unsafe { false });
+pub static mut is_steady_18: std::cell::LazyCell<bool> =
+    std::cell::LazyCell::new(|| unsafe { false });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -832,8 +832,8 @@ impl std_chrono_system_clock {
         };
     }
 }
-pub static mut is_steady_19: libcc2rs::LazyStatic<bool> =
-    libcc2rs::LazyStatic::new(|| unsafe { true });
+pub static mut is_steady_19: std::cell::LazyCell<bool> =
+    std::cell::LazyCell::new(|| unsafe { true });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -1032,6 +1032,6 @@ unsafe fn main_0() -> i32 {
     0
 }
 pub unsafe fn __cpp2rust_init_globals() {
-    libcc2rs::LazyStatic::get(&raw mut is_steady_18);
-    libcc2rs::LazyStatic::get(&raw mut is_steady_19);
+    std::cell::LazyCell::force(&*&raw const is_steady_18);
+    std::cell::LazyCell::force(&*&raw const is_steady_19);
 }

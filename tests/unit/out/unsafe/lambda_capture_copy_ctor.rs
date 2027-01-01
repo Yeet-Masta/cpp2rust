@@ -40,7 +40,7 @@ impl Default for Counted {
         }
     }
 }
-pub static mut drops_0: libcc2rs::LazyStatic<i32> = libcc2rs::LazyStatic::new(|| unsafe { 0 });
+pub static mut drops_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_copy_constructible]
@@ -62,7 +62,7 @@ impl Dropped {
 impl Destructible for Dropped {
     unsafe fn destroy(this: LvalueRef<Self>) {
         let this = this.as_ptr() as *mut Dropped;
-        (*libcc2rs::LazyStatic::get(&raw mut drops_0)).postfix_inc();
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut drops_0)).postfix_inc();
     }
 }
 impl Default for Dropped {
@@ -166,7 +166,7 @@ unsafe fn main_0() -> i32 {
         let mut m2: FnPtr<fn()> = m.move_from();
         let _dtor_m2 = DestroyGuard::new(&raw mut m2);
     }
-    assert!((*libcc2rs::LazyStatic::get(&raw mut drops_0)) == (2));
+    assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut drops_0)) == (2));
     {
         let mut k: FnPtr<fn()> = lambda!(
             {
@@ -180,7 +180,7 @@ unsafe fn main_0() -> i32 {
         let mut k2: FnPtr<fn()> = k.copy_from();
         let _dtor_k2 = DestroyGuard::new(&raw mut k2);
     }
-    assert!((*libcc2rs::LazyStatic::get(&raw mut drops_0)) == (4));
+    assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut drops_0)) == (4));
     {
         let mut inner: FnPtr<fn()> = lambda!(
             {
@@ -199,9 +199,9 @@ unsafe fn main_0() -> i32 {
         );
         let _dtor_outer = DestroyGuard::new(&raw mut outer);
     }
-    assert!((*libcc2rs::LazyStatic::get(&raw mut drops_0)) == (6));
+    assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut drops_0)) == (6));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {
-    libcc2rs::LazyStatic::get(&raw mut drops_0);
+    std::cell::LazyCell::force(&*&raw const drops_0);
 }

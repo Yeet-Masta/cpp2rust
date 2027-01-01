@@ -82,3 +82,8 @@ fn f10(a0: Ptr<CDir>, a1: Ptr<Dirent>, a2: Ptr<Ptr<Dirent>>) -> i32 {
 fn f11(a0: Ptr<CDir>) -> i32 {
     libcc2rs::c_dirfd(a0)
 }
+
+#[cfg(target_os = "linux")]
+fn f12(a0: Ptr<Ptr<Dirent>>, a1: Ptr<Ptr<Dirent>>) -> i32 {
+    libcc2rs::c_versionsort(a0, a1)
+}

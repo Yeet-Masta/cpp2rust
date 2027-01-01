@@ -187,16 +187,16 @@ pub fn fill_1(mut s: Ptr<State>) {
         )
     };
 }
-libcc2rs::shared_static!(
+thread_local!(
     pub static copies_2: Value<i32> = Rc::new(RefCell::new(0));
 );
-libcc2rs::shared_static!(
+thread_local!(
     pub static moves_3: Value<i32> = Rc::new(RefCell::new(0));
 );
-libcc2rs::shared_static!(
+thread_local!(
     pub static copy_assigns_4: Value<i32> = Rc::new(RefCell::new(0));
 );
-libcc2rs::shared_static!(
+thread_local!(
     pub static move_assigns_5: Value<i32> = Rc::new(RefCell::new(0));
 );
 #[derive(TypeTraits)]

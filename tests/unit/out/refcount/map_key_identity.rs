@@ -859,7 +859,7 @@ impl std_map_Key__Mapped__std_less_Key___std_allocator_std_pair_const_Key__Mappe
         return;
     }
 }
-libcc2rs::shared_static!(
+thread_local!(
     pub static default_constructions_18: Value<i32> = Rc::new(RefCell::new(0));
 );
 #[derive(TypeTraits)]

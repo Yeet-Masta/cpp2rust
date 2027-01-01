@@ -738,7 +738,7 @@ pub fn get_12(
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(1)]
 pub struct std___cpp2rust_placeholder_1_ {}
-libcc2rs::shared_static!(
+thread_local!(
     pub static _1_13: Value<std___cpp2rust_placeholder_1_> =
         Rc::new(RefCell::new(<std___cpp2rust_placeholder_1_>::default()));
 );
@@ -1488,7 +1488,7 @@ pub struct Node_21 {
     #[byte_size(8)]
     pub next: Ptr<Node_21>,
 }
-libcc2rs::shared_static!(
+thread_local!(
     static first_22: Value<Ptr<Node_21>> = Rc::new(RefCell::new(Ptr::<Node_21>::null()));
 );
 impl Constructor<()> for Base {

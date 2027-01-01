@@ -139,3 +139,13 @@ char *f56(char *a0) { return setstate(a0); }
 #ifdef __linux__
 int f57(void (*a0)(int, void *), void *a1) { return on_exit(a0, a1); }
 #endif
+
+#ifdef __linux__
+long long f58(const char *a0, char **a1, int a2) { return strtoq(a0, a1, a2); }
+
+unsigned long long f59(const char *a0, char **a1, int a2) {
+  return strtouq(a0, a1, a2);
+}
+#endif
+
+unsigned short *f60(unsigned short *a0) { return seed48(a0); }

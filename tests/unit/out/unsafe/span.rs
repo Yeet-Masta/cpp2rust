@@ -101,18 +101,18 @@ pub unsafe fn operator_eq_0(
     return (std_reverse_iterator_int_ptr_::base(LvalueRef::bind(&raw const (*a))))
         == (std_reverse_iterator_int_ptr_::base(LvalueRef::bind(&raw const (*b))));
 }
-pub static mut disable_sized_range_1: libcc2rs::LazyStatic<bool> =
-    libcc2rs::LazyStatic::new(|| unsafe { false });
-pub static mut disable_sized_range_2: libcc2rs::LazyStatic<bool> =
-    libcc2rs::LazyStatic::new(|| unsafe { false });
-pub static mut disable_sized_range_3: libcc2rs::LazyStatic<bool> =
-    libcc2rs::LazyStatic::new(|| unsafe { false });
-pub static mut disable_sized_range_4: libcc2rs::LazyStatic<bool> =
-    libcc2rs::LazyStatic::new(|| unsafe { false });
-pub static mut disable_sized_range_5: libcc2rs::LazyStatic<bool> =
-    libcc2rs::LazyStatic::new(|| unsafe { false });
-pub static mut dynamic_extent_6: libcc2rs::LazyStatic<usize> =
-    libcc2rs::LazyStatic::new(|| unsafe { -1_i32 as usize });
+pub static mut disable_sized_range_1: std::cell::LazyCell<bool> =
+    std::cell::LazyCell::new(|| unsafe { false });
+pub static mut disable_sized_range_2: std::cell::LazyCell<bool> =
+    std::cell::LazyCell::new(|| unsafe { false });
+pub static mut disable_sized_range_3: std::cell::LazyCell<bool> =
+    std::cell::LazyCell::new(|| unsafe { false });
+pub static mut disable_sized_range_4: std::cell::LazyCell<bool> =
+    std::cell::LazyCell::new(|| unsafe { false });
+pub static mut disable_sized_range_5: std::cell::LazyCell<bool> =
+    std::cell::LazyCell::new(|| unsafe { false });
+pub static mut dynamic_extent_6: std::cell::LazyCell<usize> =
+    std::cell::LazyCell::new(|| unsafe { -1_i32 as usize });
 impl std_span_const_int__18446744073709551615_ {
     pub unsafe fn constructor_4_1(this: *mut Self, array: *const [i32; 4]) {
         (&raw mut (*this).data_).write((*array).as_ptr());
@@ -392,8 +392,8 @@ impl std_span_int__4_ {
         (&raw mut (*this).size_).write(4_u64 as usize);
     }
 }
-pub static mut extent_11: libcc2rs::LazyStatic<usize> =
-    libcc2rs::LazyStatic::new(|| unsafe { 4_u64 as usize });
+pub static mut extent_11: std::cell::LazyCell<usize> =
+    std::cell::LazyCell::new(|| unsafe { 4_u64 as usize });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -1000,11 +1000,11 @@ pub unsafe fn basic_ostream_operator_LessLess_24(
     return LvalueRef::bind(((f).unwrap()(LvalueRef::bind(self_))).as_ptr() as *mut Stream);
 }
 pub unsafe fn __cpp2rust_init_globals() {
-    libcc2rs::LazyStatic::get(&raw mut disable_sized_range_1);
-    libcc2rs::LazyStatic::get(&raw mut disable_sized_range_2);
-    libcc2rs::LazyStatic::get(&raw mut disable_sized_range_3);
-    libcc2rs::LazyStatic::get(&raw mut disable_sized_range_4);
-    libcc2rs::LazyStatic::get(&raw mut disable_sized_range_5);
-    libcc2rs::LazyStatic::get(&raw mut dynamic_extent_6);
-    libcc2rs::LazyStatic::get(&raw mut extent_11);
+    std::cell::LazyCell::force(&*&raw const disable_sized_range_1);
+    std::cell::LazyCell::force(&*&raw const disable_sized_range_2);
+    std::cell::LazyCell::force(&*&raw const disable_sized_range_3);
+    std::cell::LazyCell::force(&*&raw const disable_sized_range_4);
+    std::cell::LazyCell::force(&*&raw const disable_sized_range_5);
+    std::cell::LazyCell::force(&*&raw const dynamic_extent_6);
+    std::cell::LazyCell::force(&*&raw const extent_11);
 }

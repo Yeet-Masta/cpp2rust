@@ -150,7 +150,7 @@ impl RefBool {
         return (*this).value;
     }
 }
-pub static mut ref_true_8: libcc2rs::LazyStatic<RefBool> = libcc2rs::LazyStatic::new(|| unsafe {
+pub static mut ref_true_8: std::cell::LazyCell<RefBool> = std::cell::LazyCell::new(|| unsafe {
     {
         let mut __v: RefBool = ZeroInitialization::zero_init();
         RefBool::constructor_1(&raw mut __v, true);
@@ -172,7 +172,7 @@ impl RefInt {
     ) -> LvalueRef<RefBool> {
         let this = this.as_ptr() as *const RefInt;
         let _a0 = _a0.as_ptr() as *const RefInt;
-        return LvalueRef::bind(&mut (*libcc2rs::LazyStatic::get(&raw mut ref_true_8)));
+        return LvalueRef::bind(&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut ref_true_8)));
     }
 }
 pub fn main() {
@@ -523,5 +523,5 @@ impl ConvertibleTo<bool> for RefBool {
     }
 }
 pub unsafe fn __cpp2rust_init_globals() {
-    libcc2rs::LazyStatic::get(&raw mut ref_true_8);
+    std::cell::LazyCell::force(&*&raw const ref_true_8);
 }

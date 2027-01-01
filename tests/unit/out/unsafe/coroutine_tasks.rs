@@ -109,7 +109,7 @@ impl std_coroutine_handle_std_noop_coroutine_promise_ {
     pub unsafe fn promise(this: LvalueRef<Const<Self>>) -> LvalueRef<std_noop_coroutine_promise> {
         let this = this.as_ptr() as *const std_coroutine_handle_std_noop_coroutine_promise_;
         return LvalueRef::bind(
-            &mut (*libcc2rs::LazyStatic::get(&raw mut __cpp2rust_noop_promise_0)),
+            &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut __cpp2rust_noop_promise_0)),
         );
     }
     pub unsafe fn address(this: LvalueRef<Const<Self>>) -> *mut ::libc::c_void {
@@ -219,8 +219,8 @@ impl Default for std_coroutine_handle_Task_promise_type_ {
 pub struct std_noop_coroutine_promise {
     __empty: EmptyObject,
 }
-pub static mut __cpp2rust_noop_promise_0: libcc2rs::LazyStatic<std_noop_coroutine_promise> =
-    libcc2rs::LazyStatic::new(|| unsafe { <std_noop_coroutine_promise>::default() });
+pub static mut __cpp2rust_noop_promise_0: std::cell::LazyCell<std_noop_coroutine_promise> =
+    std::cell::LazyCell::new(|| unsafe { <std_noop_coroutine_promise>::default() });
 pub unsafe fn noop_coroutine_1() -> std_coroutine_handle_std_noop_coroutine_promise_ {
     return <std_coroutine_handle_std_noop_coroutine_promise_>::default();
 }
@@ -1160,5 +1160,5 @@ unsafe fn main_0() -> i32 {
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {
-    libcc2rs::LazyStatic::get(&raw mut __cpp2rust_noop_promise_0);
+    std::cell::LazyCell::force(&*&raw const __cpp2rust_noop_promise_0);
 }

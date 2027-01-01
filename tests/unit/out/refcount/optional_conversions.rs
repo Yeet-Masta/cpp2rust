@@ -874,7 +874,7 @@ pub struct std_nullopt_t {}
 impl std_nullopt_t {
     pub fn constructor_1(this: Ptr<Self>, mut _a0: i32) {}
 }
-libcc2rs::shared_static!(
+thread_local!(
     pub static nullopt_14: Value<std_nullopt_t> = Rc::new(RefCell::new({
         let __v: Value<std_nullopt_t> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
         std_nullopt_t::constructor_1(__v.as_pointer(), 0);
@@ -2639,13 +2639,13 @@ field!(other, next_resize_) .write( 0_usize ) ;
 } else {   { std___cpp2rust_hash_table_std_optional_int___std_optional_int___std___cpp2rust_key_of_set_std_optional_int____std_hash_std_optional_int____std_equal_to_std_optional_int____std_allocator_std_optional_int____true_::__take ( LvalueRef::bind(this.clone()) , LvalueRef ::bind ( (other ).clone() ) , ) }   ;
 } } return LvalueRef ::bind ( (this ).clone() ) ;
 } }
-libcc2rs::shared_static!(
+thread_local!(
     static small_35: Value<Box<[u32]>> = Rc::new(RefCell::new(Box::<[_]>::from([
         1_u32, 2_u32, 2_u32, 3_u32, 5_u32, 5_u32, 7_u32, 7_u32, 11_u32, 11_u32, 11_u32, 11_u32,
         13_u32, 13_u32,
     ])));
 );
-libcc2rs::shared_static!(
+thread_local!(
     static primes_36: Value<Box<[u32]>> = Rc::new(RefCell::new(Box::<[_]>::from([
         17_u32,
         19_u32,
@@ -3053,7 +3053,7 @@ impl FromOptional {
         field!(this, some).write({ std_optional_int_::to_bool(LvalueRef::bind((o).clone())) });
     }
 }
-libcc2rs::shared_static!(
+thread_local!(
     pub static conv_38: Value<bool> = Rc::new(RefCell::new(false));
 );
 pub fn main() {

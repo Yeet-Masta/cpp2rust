@@ -6,15 +6,15 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-libcc2rs::shared_static!(
+thread_local!(
     pub static allocations_0: Value<Box<[i32]>> =
         Rc::new(RefCell::new((0..16).map(|_| 0_i32).collect::<Box<[i32]>>()));
 );
-libcc2rs::shared_static!(
+thread_local!(
     pub static deallocations_1: Value<Box<[i32]>> =
         Rc::new(RefCell::new((0..16).map(|_| 0_i32).collect::<Box<[i32]>>()));
 );
-libcc2rs::shared_static!(
+thread_local!(
     pub static next_id_2: Value<i32> = Rc::new(RefCell::new(0));
 );
 #[derive(TypeTraits)]

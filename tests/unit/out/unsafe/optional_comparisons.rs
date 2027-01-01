@@ -690,8 +690,8 @@ pub struct std_nullopt_t {
 impl std_nullopt_t {
     pub unsafe fn constructor_1(this: *mut Self, mut _a0: i32) {}
 }
-pub static mut nullopt_17: libcc2rs::LazyStatic<std_nullopt_t> =
-    libcc2rs::LazyStatic::new(|| unsafe {
+pub static mut nullopt_17: std::cell::LazyCell<std_nullopt_t> =
+    std::cell::LazyCell::new(|| unsafe {
         {
             let mut __v: std_nullopt_t = ZeroInitialization::zero_init();
             std_nullopt_t::constructor_1(&raw mut __v, 0);
@@ -1215,7 +1215,8 @@ unsafe fn main_0() -> i32 {
             {
                 (__tmp_12,) => {
                     (*__tmp_12).put({
-                        let _arg0: std_nullopt_t = *libcc2rs::LazyStatic::get(&raw mut nullopt_17);
+                        let _arg0: std_nullopt_t =
+                            *std::cell::LazyCell::force_mut(&mut *&raw mut nullopt_17);
                         operator_eq_20(_arg0, LvalueRef::bind(&b))
                     });
                     &raw mut (*__tmp_12)
@@ -1224,7 +1225,8 @@ unsafe fn main_0() -> i32 {
             {
                 (__tmp_11,) => {
                     (*__tmp_11).put({
-                        let _arg0: std_nullopt_t = *libcc2rs::LazyStatic::get(&raw mut nullopt_17);
+                        let _arg0: std_nullopt_t =
+                            *std::cell::LazyCell::force_mut(&mut *&raw mut nullopt_17);
                         operator_ne_21(_arg0, LvalueRef::bind(&a))
                     });
                     &raw mut (*__tmp_11)
@@ -1233,7 +1235,8 @@ unsafe fn main_0() -> i32 {
             {
                 (__tmp_10,) => {
                     (*__tmp_10).put({
-                        let _arg0: std_nullopt_t = *libcc2rs::LazyStatic::get(&raw mut nullopt_17);
+                        let _arg0: std_nullopt_t =
+                            *std::cell::LazyCell::force_mut(&mut *&raw mut nullopt_17);
                         operator_lt_22(_arg0, LvalueRef::bind(&a))
                     });
                     &raw mut (*__tmp_10)
@@ -1245,7 +1248,7 @@ unsafe fn main_0() -> i32 {
                         let _a: *const std_optional_Id_ = &a;
                         operator_gt_23(
                             LvalueRef::bind(_a),
-                            *libcc2rs::LazyStatic::get(&raw mut nullopt_17),
+                            *std::cell::LazyCell::force_mut(&mut *&raw mut nullopt_17),
                         )
                     });
                 }
@@ -1256,7 +1259,7 @@ unsafe fn main_0() -> i32 {
         }
     };
     object!(m,  std_map_std_optional_int___std_basic_string_char___std_less_std_optional_int____std_allocator_std_pair_const_std_optional_int___std_basic_string_char____  , |m| { temporary!(__tmp_21: i32 = ZeroInitialization::zero_init());temporary!(__tmp_20: [ (std_optional_int_, Vec<libc::c_char>) ; 2] = ZeroInitialization::zero_init());temporary!(__tmp_19: CxxInitializerList<(std_optional_int_, Vec<libc::c_char>)> = ZeroInitialization::zero_init());std_map_std_optional_int___std_basic_string_char___std_less_std_optional_int____std_allocator_std_pair_const_std_optional_int___std_basic_string_char____::constructor_11(m, ParameterObject::bind(temporary!(__tmp_19 = CxxInitializerList::new(  temporary!(__tmp_20, {   { temporary!(__tmp_21 = 1 ); pair_construct_32 ( &raw mut (*&raw mut __tmp_20)[0] , RvalueRef ::bind ( & mut __tmp_21 ) , & std::mem::transmute(*b"one\0") , ) }   ;
-pair_construct_33 ( &raw mut (*&raw mut __tmp_20)[1] , LvalueRef ::bind ( & (*libcc2rs::LazyStatic::get(&raw mut nullopt_17)) ) , & std::mem::transmute(*b"none\0") , ) ;
+pair_construct_33 ( &raw mut (*&raw mut __tmp_20)[1] , LvalueRef ::bind ( & (*std::cell::LazyCell::force_mut(&mut *&raw mut nullopt_17)) ) , & std::mem::transmute(*b"none\0") , ) ;
 } )  as *const (std_optional_int_, Vec<libc::c_char>)   , 2) )) )  });
     {
         let mut __begin1 : std___cpp2rust_tree_iterator_std_pair_const_std_optional_int___std_basic_string_char____false_ = std___cpp2rust_tree_std_optional_int___std_pair_const_std_optional_int___std_basic_string_char____std___cpp2rust_key_of_map_std_optional_int___std_basic_string_char____std_less_std_optional_int____std_allocator_std_pair_const_std_optional_int___std_basic_string_char_____true_::begin_18 ( LvalueRef::bind(&raw mut m . __base ) , ) ;
@@ -1506,5 +1509,5 @@ impl MoveAssignable for std_optional_std_basic_string_char__ {
     }
 }
 pub unsafe fn __cpp2rust_init_globals() {
-    libcc2rs::LazyStatic::get(&raw mut nullopt_17);
+    std::cell::LazyCell::force(&*&raw const nullopt_17);
 }

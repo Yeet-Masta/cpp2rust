@@ -272,3 +272,13 @@ pub fn c_nanosleep(time: Ptr<Timespec>, rest: Ptr<Timespec>) -> i32 {
     }
     result
 }
+
+#[cfg(target_os = "linux")]
+pub fn c_getdate_r(string: Ptr<i8>, time: Ptr<Tm>) -> i32 {
+    let string = CString::new(string.to_c_u8_bytes()).unwrap();
+    let mut tm = time.with(Tm::to_libc);
+    let error =
+        crate::with_foreign_errno(|| unsafe { crate::c_api::getdate_r(string.as_ptr(), &mut tm) });
+    time.write(Tm::from_libc(&tm));
+    error
+}

@@ -1134,8 +1134,7 @@ pub unsafe fn test_17() {
         ))
     };
 }
-pub static mut less_calls_19: libcc2rs::LazyStatic<i32> =
-    libcc2rs::LazyStatic::new(|| unsafe { 0 });
+pub static mut less_calls_19: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -1152,7 +1151,7 @@ impl table29_member_operator_Version {
     ) -> bool {
         let this = this.as_ptr() as *const table29_member_operator_Version;
         let other = other.as_ptr() as *const table29_member_operator_Version;
-        (*libcc2rs::LazyStatic::get(&raw mut less_calls_19)).prefix_inc();
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut less_calls_19)).prefix_inc();
         return (((*this).major) < ((*other).major))
             || ((((*this).major) == ((*other).major)) && (((*this).minor) < ((*other).minor)));
     }
@@ -1188,7 +1187,7 @@ pub unsafe fn test_20() {
         .major)
             == (1)
     );
-    assert!((*libcc2rs::LazyStatic::get(&raw mut less_calls_19)) == (2));
+    assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut less_calls_19)) == (2));
     object!(
         versions,
         CxxVector<table29_member_operator_Version>,
@@ -2111,5 +2110,5 @@ impl Constructor<(RvalueRef<Self>,)> for table29_result_convertible_to_bool_Prio
     }
 }
 pub unsafe fn __cpp2rust_init_globals() {
-    libcc2rs::LazyStatic::get(&raw mut less_calls_19);
+    std::cell::LazyCell::force(&*&raw const less_calls_19);
 }

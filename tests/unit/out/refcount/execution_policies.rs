@@ -62,23 +62,23 @@ pub struct std_execution_parallel_policy {}
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(1)]
 pub struct std_execution_parallel_unsequenced_policy {}
-libcc2rs::shared_static!(
+thread_local!(
     pub static seq_0: Value<std_execution_sequenced_policy> =
         Rc::new(RefCell::new(<std_execution_sequenced_policy>::default()));
 );
-libcc2rs::shared_static!(
+thread_local!(
     pub static par_1: Value<std_execution_parallel_policy> =
         Rc::new(RefCell::new(<std_execution_parallel_policy>::default()));
 );
-libcc2rs::shared_static!(
+thread_local!(
     pub static par_unseq_2: Value<std_execution_parallel_unsequenced_policy> = Rc::new(
         RefCell::new(<std_execution_parallel_unsequenced_policy>::default()),
     );
 );
-libcc2rs::shared_static!(
+thread_local!(
     pub static is_execution_policy_v_3: Value<bool> = Rc::new(RefCell::new(true));
 );
-libcc2rs::shared_static!(
+thread_local!(
     pub static is_execution_policy_v_5: Value<bool> = Rc::new(RefCell::new(false));
 );
 pub fn any_of_7(

@@ -25,9 +25,10 @@ pub unsafe fn mbrtowc_1(
     mut size: usize,
     mut ps: *mut __mbstate_t,
 ) -> usize {
-    libcc2rs::LazyStatic::get(&raw mut internal_2);
+    std::cell::LazyCell::force(&*&raw const internal_2);
     if (ps).is_null() {
-        ps = &raw mut (*libcc2rs::LazyStatic::get(&raw mut internal_2)) as *mut __mbstate_t;
+        ps = &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut internal_2))
+            as *mut __mbstate_t;
     }
     if (from).is_null() {
         to = std::ptr::null_mut();
@@ -95,9 +96,10 @@ pub unsafe fn mbsnrtowcs_4(
     mut size: usize,
     mut ps: *mut __mbstate_t,
 ) -> usize {
-    libcc2rs::LazyStatic::get(&raw mut internal_5);
+    std::cell::LazyCell::force(&*&raw const internal_5);
     if (ps).is_null() {
-        ps = &raw mut (*libcc2rs::LazyStatic::get(&raw mut internal_5)) as *mut __mbstate_t;
+        ps = &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut internal_5))
+            as *mut __mbstate_t;
     }
     let mut state: __mbstate_t = *ps;
     let mut next: *const libc::c_char = *from;
@@ -143,7 +145,7 @@ pub unsafe fn mbsrtowcs_6(
     mut size: usize,
     mut ps: *mut __mbstate_t,
 ) -> usize {
-    libcc2rs::LazyStatic::get(&raw mut internal_7);
+    std::cell::LazyCell::force(&*&raw const internal_7);
     return {
         let _from: *mut *const libc::c_char = from;
         let _bytes: usize = (libc::strlen(*from)).wrapping_add(1_usize);
@@ -153,7 +155,8 @@ pub unsafe fn mbsrtowcs_6(
             _bytes,
             size,
             if (ps).is_null() {
-                &raw mut (*libcc2rs::LazyStatic::get(&raw mut internal_7)) as *mut __mbstate_t
+                &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut internal_7))
+                    as *mut __mbstate_t
             } else {
                 ps
             },
@@ -377,26 +380,27 @@ pub unsafe fn wcsncat_19(mut to: *mut i32, mut from: *const i32, mut size: usize
 pub unsafe fn wcwidth_20(mut c: i32) -> i32 {
     return libcc2rs::c_api::wcwidth(c);
 }
-static mut internal_2: libcc2rs::LazyStatic<__mbstate_t> =
-    libcc2rs::LazyStatic::new(|| unsafe { <__mbstate_t>::default() });
-static mut internal_5: libcc2rs::LazyStatic<__mbstate_t> =
-    libcc2rs::LazyStatic::new(|| unsafe { <__mbstate_t>::default() });
-static mut internal_7: libcc2rs::LazyStatic<__mbstate_t> =
-    libcc2rs::LazyStatic::new(|| unsafe { <__mbstate_t>::default() });
+static mut internal_2: std::cell::LazyCell<__mbstate_t> =
+    std::cell::LazyCell::new(|| unsafe { <__mbstate_t>::default() });
+static mut internal_5: std::cell::LazyCell<__mbstate_t> =
+    std::cell::LazyCell::new(|| unsafe { <__mbstate_t>::default() });
+static mut internal_7: std::cell::LazyCell<__mbstate_t> =
+    std::cell::LazyCell::new(|| unsafe { <__mbstate_t>::default() });
 pub unsafe fn mbrtoc32_21(
     mut to: *mut u32,
     mut from: *const libc::c_char,
     mut size: usize,
     mut ps: *mut __mbstate_t,
 ) -> usize {
-    libcc2rs::LazyStatic::get(&raw mut internal_22);
+    std::cell::LazyCell::force(&*&raw const internal_22);
     let mut c: i32 = 0_i32;
     let mut length: usize = mbrtowc_1(
         &mut c as *mut i32,
         from,
         size,
         if (ps).is_null() {
-            &raw mut (*libcc2rs::LazyStatic::get(&raw mut internal_22)) as *mut __mbstate_t
+            &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut internal_22))
+                as *mut __mbstate_t
         } else {
             ps
         },
@@ -419,9 +423,10 @@ pub unsafe fn mbrtoc16_24(
     mut size: usize,
     mut ps: *mut __mbstate_t,
 ) -> usize {
-    libcc2rs::LazyStatic::get(&raw mut internal_25);
+    std::cell::LazyCell::force(&*&raw const internal_25);
     if (ps).is_null() {
-        ps = &raw mut (*libcc2rs::LazyStatic::get(&raw mut internal_25)) as *mut __mbstate_t;
+        ps = &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut internal_25))
+            as *mut __mbstate_t;
     }
     if (from).is_null() {
         to = std::ptr::null_mut();
@@ -457,9 +462,10 @@ pub unsafe fn c16rtomb_26(
     mut c: u16,
     mut ps: *mut __mbstate_t,
 ) -> usize {
-    libcc2rs::LazyStatic::get(&raw mut internal_27);
+    std::cell::LazyCell::force(&*&raw const internal_27);
     if (ps).is_null() {
-        ps = &raw mut (*libcc2rs::LazyStatic::get(&raw mut internal_27)) as *mut __mbstate_t;
+        ps = &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut internal_27))
+            as *mut __mbstate_t;
     }
     if (to).is_null() {
         (*ps).__count = 0;
@@ -486,9 +492,10 @@ pub unsafe fn mbrtoc8_28(
     mut size: usize,
     mut ps: *mut __mbstate_t,
 ) -> usize {
-    libcc2rs::LazyStatic::get(&raw mut internal_29);
+    std::cell::LazyCell::force(&*&raw const internal_29);
     if (ps).is_null() {
-        ps = &raw mut (*libcc2rs::LazyStatic::get(&raw mut internal_29)) as *mut __mbstate_t;
+        ps = &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut internal_29))
+            as *mut __mbstate_t;
     }
     if (from).is_null() {
         to = std::ptr::null_mut();
@@ -540,9 +547,10 @@ pub unsafe fn mbrtoc8_28(
     return length;
 }
 pub unsafe fn c8rtomb_30(mut to: *mut libc::c_char, mut c: u8, mut ps: *mut __mbstate_t) -> usize {
-    libcc2rs::LazyStatic::get(&raw mut internal_31);
+    std::cell::LazyCell::force(&*&raw const internal_31);
     if (ps).is_null() {
-        ps = &raw mut (*libcc2rs::LazyStatic::get(&raw mut internal_31)) as *mut __mbstate_t;
+        ps = &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut internal_31))
+            as *mut __mbstate_t;
     }
     if (to).is_null() {
         (*ps).__count = 0;
@@ -582,16 +590,16 @@ pub unsafe fn c8rtomb_30(mut to: *mut libc::c_char, mut c: u8, mut ps: *mut __mb
     (*ps).__value = (unit) & ((63_u32) >> ((*ps).__count));
     return 0_usize;
 }
-static mut internal_22: libcc2rs::LazyStatic<__mbstate_t> =
-    libcc2rs::LazyStatic::new(|| unsafe { <__mbstate_t>::default() });
-static mut internal_25: libcc2rs::LazyStatic<__mbstate_t> =
-    libcc2rs::LazyStatic::new(|| unsafe { <__mbstate_t>::default() });
-static mut internal_27: libcc2rs::LazyStatic<__mbstate_t> =
-    libcc2rs::LazyStatic::new(|| unsafe { <__mbstate_t>::default() });
-static mut internal_29: libcc2rs::LazyStatic<__mbstate_t> =
-    libcc2rs::LazyStatic::new(|| unsafe { <__mbstate_t>::default() });
-static mut internal_31: libcc2rs::LazyStatic<__mbstate_t> =
-    libcc2rs::LazyStatic::new(|| unsafe { <__mbstate_t>::default() });
+static mut internal_22: std::cell::LazyCell<__mbstate_t> =
+    std::cell::LazyCell::new(|| unsafe { <__mbstate_t>::default() });
+static mut internal_25: std::cell::LazyCell<__mbstate_t> =
+    std::cell::LazyCell::new(|| unsafe { <__mbstate_t>::default() });
+static mut internal_27: std::cell::LazyCell<__mbstate_t> =
+    std::cell::LazyCell::new(|| unsafe { <__mbstate_t>::default() });
+static mut internal_29: std::cell::LazyCell<__mbstate_t> =
+    std::cell::LazyCell::new(|| unsafe { <__mbstate_t>::default() });
+static mut internal_31: std::cell::LazyCell<__mbstate_t> =
+    std::cell::LazyCell::new(|| unsafe { <__mbstate_t>::default() });
 pub unsafe fn show_32(mut what: *const libc::c_char, mut n: usize, mut v: u32) {
     libc::printf(
         c"%s %ld %x\n".as_ptr() as *const libc::c_char,

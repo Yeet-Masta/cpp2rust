@@ -6,7 +6,7 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-libcc2rs::shared_static!(
+thread_local!(
     pub static not_equal_calls_0: Value<i32> = Rc::new(RefCell::new(0));
 );
 #[derive(TypeTraits)]

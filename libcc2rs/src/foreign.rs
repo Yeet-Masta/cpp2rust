@@ -22,6 +22,13 @@ macro_rules! foreign_function_unsafe {
             unsafe { $function($($arg),*) }
         }
     };
+    // A variadic function can't be called by another, so this is that of C.
+    ($name:ident = $function:ident($($arg:ident: $type:ty,)* ...) -> $result:ty) => {
+        unsafe extern "C" {
+            #[link_name = stringify!($function)]
+            pub fn $name($($arg: $type,)* ...) -> $result;
+        }
+    };
 }
 
 // What a pointer points to may be given after its type, as in

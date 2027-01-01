@@ -26,16 +26,16 @@ pub struct Counted {
 }
 impl Counted {
     pub unsafe fn constructor_1(this: *mut Self) {
-        (*libcc2rs::LazyStatic::get(&raw mut live_0)).prefix_inc();
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut live_0)).prefix_inc();
     }
 }
 impl Destructible for Counted {
     unsafe fn destroy(this: LvalueRef<Self>) {
         let this = this.as_ptr() as *mut Counted;
-        (*libcc2rs::LazyStatic::get(&raw mut live_0)).prefix_dec();
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut live_0)).prefix_dec();
     }
 }
-pub static mut live_0: libcc2rs::LazyStatic<i32> = libcc2rs::LazyStatic::new(|| unsafe { 0 });
+pub static mut live_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -457,7 +457,7 @@ unsafe fn main_0() -> i32 {
     test_5(c"counted".as_ptr());
     libc::printf(
         c"%d\n".as_ptr() as *const libc::c_char,
-        *libcc2rs::LazyStatic::get(&raw mut live_0),
+        *std::cell::LazyCell::force_mut(&mut *&raw mut live_0),
     );
     let mut numbers: [i32; 3] = [1, 2, 3];
     let mut p: *mut i32 = numbers.as_mut_ptr();
@@ -472,5 +472,5 @@ pub unsafe fn destroy_at_6(mut location: *mut i32) {
     destroy_object_7(location);
 }
 pub unsafe fn __cpp2rust_init_globals() {
-    libcc2rs::LazyStatic::get(&raw mut live_0);
+    std::cell::LazyCell::force(&*&raw const live_0);
 }

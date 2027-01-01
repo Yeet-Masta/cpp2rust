@@ -2986,13 +2986,13 @@ field!(other, next_resize_) .write( 0_usize ) ;
 } else {   { std___cpp2rust_hash_table_char__std_pair_const_char__char___std___cpp2rust_key_of_map_char__char___std_hash_char___std_equal_to_char___std_allocator_std_pair_const_char__char____true_::__take ( LvalueRef::bind(this.clone()) , LvalueRef ::bind ( (other ).clone() ) , ) }   ;
 } } return LvalueRef ::bind ( (this ).clone() ) ;
 } }
-libcc2rs::shared_static!(
+thread_local!(
     static small_61: Value<Box<[u32]>> = Rc::new(RefCell::new(Box::<[_]>::from([
         1_u32, 2_u32, 2_u32, 3_u32, 5_u32, 5_u32, 7_u32, 7_u32, 11_u32, 11_u32, 11_u32, 11_u32,
         13_u32, 13_u32,
     ])));
 );
-libcc2rs::shared_static!(
+thread_local!(
     static primes_62: Value<Box<[u32]>> = Rc::new(RefCell::new(Box::<[_]>::from([
         17_u32,
         19_u32,
@@ -6217,7 +6217,7 @@ impl Item {
         return field!(this, id_).read();
     }
 }
-libcc2rs::shared_static!(
+thread_local!(
     static next__91: Value<i32> = Rc::new(RefCell::new(100));
 );
 #[derive(TypeTraits)]
@@ -6977,7 +6977,7 @@ pub fn balanced_103(s: LvalueRef<Const<Vec<i8>>>) -> bool {
         ))
     };
 }
-libcc2rs::shared_static!(
+thread_local!(
     static m_104 : Value<std_unordered_map_char__char__std_hash_char___std_equal_to_char___std_allocator_std_pair_const_char__char___ > = { let __static: Value<std_unordered_map_char__char__std_hash_char___std_equal_to_char___std_allocator_std_pair_const_char__char___ > = { let __v: Value<std_unordered_map_char__char__std_hash_char___std_equal_to_char___std_allocator_std_pair_const_char__char___ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())); { temporary!(__tmp_62: Value<Box<[ (Value<i8>, Value<i8>) ]> > = Rc::new(RefCell::new((0..3).map(|_| ZeroInitialization::zero_init()).collect())));temporary!(__tmp_61: Value<CxxInitializerList<(Value<i8>, Value<i8>)> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));temporary!(__tmp_63: Value<std_hash_char_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));temporary!(__tmp_64: Value<std_equal_to_char_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));temporary!(__tmp_65: Value<CxxAllocator<(Value<i8>, Value<i8>)> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));std_unordered_map_char__char__std_hash_char___std_equal_to_char___std_allocator_std_pair_const_char__char___::constructor_13(__v.as_pointer(), ParameterObject::bind(temporary!(__tmp_61 = Rc::new(RefCell::new(CxxInitializerList::new( temporary!(__tmp_62 = Rc::new(RefCell::new(Box::<[_]>::from( [ (Rc::new(RefCell::new(   ')' as i8    )), Rc::new(RefCell::new(   '(' as i8    ))) , (Rc::new(RefCell::new(   ']' as i8    )), Rc::new(RefCell::new(   '[' as i8    ))) , (Rc::new(RefCell::new(   '}' as i8    )), Rc::new(RefCell::new(   '{' as i8    ))) , ] ) ))).decay()  , 3) )))) , 0_usize , LvalueRef::bind(temporary!(__tmp_63 = Rc::new(RefCell::new(<std_hash_char_ >::default() ))) ), LvalueRef::bind(temporary!(__tmp_64 = Rc::new(RefCell::new(<std_equal_to_char_ >::default() ))) ), LvalueRef::bind(temporary!(__tmp_65 = Rc::new(RefCell::new(CxxAllocator::zero_init() ))) )) } ;
 __v } ; libcc2rs::register_static_destructor(|| Destructible::destroy(ReferenceBinding::bind_lvalue(m_104.with(Value::clone).as_pointer()))); __static } ;
 );

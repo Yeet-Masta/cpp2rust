@@ -7,17 +7,16 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
-pub static mut calls_0: libcc2rs::LazyStatic<i32> = libcc2rs::LazyStatic::new(|| unsafe { 0 });
-pub static mut xs_1: libcc2rs::LazyStatic<[i32; 2]> =
-    libcc2rs::LazyStatic::new(|| unsafe { [1, 2] });
+pub static mut calls_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
+pub static mut xs_1: std::cell::LazyCell<[i32; 2]> = std::cell::LazyCell::new(|| unsafe { [1, 2] });
 pub unsafe fn size_of_2(mut i: i32) -> usize {
-    (*libcc2rs::LazyStatic::get(&raw mut calls_0)).prefix_inc();
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut calls_0)).prefix_inc();
     return ((i) * (3)) as usize;
 }
 pub unsafe fn pick_3(mut i: i32) -> LvalueRef<i32> {
-    (*libcc2rs::LazyStatic::get(&raw mut calls_0)).prefix_inc();
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut calls_0)).prefix_inc();
     return LvalueRef::bind(
-        (*libcc2rs::LazyStatic::get(&raw mut xs_1))
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut xs_1))
             .as_mut_ptr()
             .offset((i) as isize) as *mut i32,
     );
@@ -37,7 +36,7 @@ impl Bag {
     pub unsafe fn constructor_2(this: *mut Self, o: LvalueRef<Const<Bag>>) {
         let o = o.as_ptr() as *const Bag;
         (&raw mut (*this).n).write((*o).n);
-        (*libcc2rs::LazyStatic::get(&raw mut calls_0)).prefix_inc();
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut calls_0)).prefix_inc();
     }
 }
 pub unsafe fn operator_lt_4(a: LvalueRef<Const<Bag>>, b: LvalueRef<Const<Bag>>) -> bool {
@@ -138,7 +137,7 @@ pub unsafe fn max_references_8() {
         )
     };
 }
-pub static mut less_calls_9: libcc2rs::LazyStatic<i32> = libcc2rs::LazyStatic::new(|| unsafe { 0 });
+pub static mut less_calls_9: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -151,7 +150,7 @@ impl Reversed {
     pub unsafe fn operator_lt(this: LvalueRef<Const<Self>>, o: LvalueRef<Const<Reversed>>) -> bool {
         let this = this.as_ptr() as *const Reversed;
         let o = o.as_ptr() as *const Reversed;
-        (*libcc2rs::LazyStatic::get(&raw mut less_calls_9)).prefix_inc();
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut less_calls_9)).prefix_inc();
         return ((*this).n) > ((*o).n);
     }
     pub unsafe fn operator_eq(this: LvalueRef<Const<Self>>, o: LvalueRef<Const<Reversed>>) -> bool {
@@ -181,7 +180,7 @@ pub unsafe fn max_arrays_10() {
     ));
     assert!(
         ((largest[1_usize].n) == (2))
-            && ((*libcc2rs::LazyStatic::get(&raw mut less_calls_9)) == (4))
+            && ((*std::cell::LazyCell::force_mut(&mut *&raw mut less_calls_9)) == (4))
     );
     assert!(
         ((&(*{
@@ -390,7 +389,7 @@ unsafe fn main_0() -> i32 {
                 __a
             }
         }) == (2))
-            && ((*libcc2rs::LazyStatic::get(&raw mut calls_0)) == (2))
+            && ((*std::cell::LazyCell::force_mut(&mut *&raw mut calls_0)) == (2))
     );
     assert!(
         ((*{
@@ -402,9 +401,9 @@ unsafe fn main_0() -> i32 {
                 __a
             }
         }) == (1))
-            && ((*libcc2rs::LazyStatic::get(&raw mut calls_0)) == (4))
+            && ((*std::cell::LazyCell::force_mut(&mut *&raw mut calls_0)) == (4))
     );
-    (*libcc2rs::LazyStatic::get(&raw mut calls_0)) = 0;
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut calls_0)) = 0;
     {
         temporary!(__tmp_7: Bag = ZeroInitialization::zero_init());
         temporary!(__tmp_9: Bag = ZeroInitialization::zero_init());
@@ -453,7 +452,7 @@ unsafe fn main_0() -> i32 {
                 .n) == (1))
         )
     };
-    assert!((*libcc2rs::LazyStatic::get(&raw mut calls_0)) == (0));
+    assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut calls_0)) == (0));
     let mut largest: usize = 0_usize;
     {
         let mut i: i32 = 0;
@@ -484,7 +483,10 @@ unsafe fn main_0() -> i32 {
             i.prefix_inc();
         }
     }
-    assert!(((largest) == (6_usize)) && ((*libcc2rs::LazyStatic::get(&raw mut calls_0)) == (3)));
+    assert!(
+        ((largest) == (6_usize))
+            && ((*std::cell::LazyCell::force_mut(&mut *&raw mut calls_0)) == (3))
+    );
     assert!(((clamp_6(7, 0, 5,)) == (5)) && ((clamp_6(-3_i32, 0, 5,)) == (0)));
     max_references_8();
     max_arrays_10();
@@ -538,7 +540,7 @@ impl Constructor<(RvalueRef<Self>,)> for Reversed {
     }
 }
 pub unsafe fn __cpp2rust_init_globals() {
-    libcc2rs::LazyStatic::get(&raw mut calls_0);
-    libcc2rs::LazyStatic::get(&raw mut xs_1);
-    libcc2rs::LazyStatic::get(&raw mut less_calls_9);
+    std::cell::LazyCell::force(&*&raw const calls_0);
+    std::cell::LazyCell::force(&*&raw const xs_1);
+    std::cell::LazyCell::force(&*&raw const less_calls_9);
 }

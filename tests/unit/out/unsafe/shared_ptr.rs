@@ -128,7 +128,7 @@ impl std___unique_ptr_data_A_ptr__std_default_delete_A___true_ {
     pub unsafe fn __get(this: LvalueRef<Const<Self>>) -> LvalueRef<std_default_delete_A_> {
         let this =
             this.as_ptr() as *const std___unique_ptr_data_A_ptr__std_default_delete_A___true_;
-        return LvalueRef::bind(&mut (*libcc2rs::LazyStatic::get(&raw mut deleter_0)));
+        return LvalueRef::bind(&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut deleter_0)));
     }
     pub unsafe fn __destroy(this: LvalueRef<Self>, mut p: *mut A) {
         let this = this.as_ptr() as *mut std___unique_ptr_data_A_ptr__std_default_delete_A___true_;
@@ -199,8 +199,8 @@ pub unsafe fn make_unique_1(
     });
     return;
 }
-static mut deleter_0: libcc2rs::LazyStatic<std_default_delete_A_> =
-    libcc2rs::LazyStatic::new(|| unsafe { <std_default_delete_A_>::default() });
+static mut deleter_0: std::cell::LazyCell<std_default_delete_A_> =
+    std::cell::LazyCell::new(|| unsafe { <std_default_delete_A_>::default() });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -2519,7 +2519,7 @@ pub unsafe fn type_info_of_2(mut name: *const libc::c_char) -> LvalueRef<Const<s
         std::process::abort();
     }
     {
-        let mut node: *mut Node_12 = *libcc2rs::LazyStatic::get(&raw mut first_13);
+        let mut node: *mut Node_12 = *std::cell::LazyCell::force_mut(&mut *&raw mut first_13);
         'loop_: while !((node).is_null()) {
             'for_body: {
                 if (libc::strcmp(
@@ -2533,15 +2533,15 @@ pub unsafe fn type_info_of_2(mut name: *const libc::c_char) -> LvalueRef<Const<s
             node = (*node).next;
         }
     }
-    (*libcc2rs::LazyStatic::get(&raw mut first_13)) = {
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut first_13)) = {
         let __p: *mut Node_12 = Box::leak(Box::new(<Node_12>::zero_init()));
         {
             std_type_info::constructor_1(&raw mut (*__p).info, name);
-            (&raw mut (*__p).next).write(*libcc2rs::LazyStatic::get(&raw mut first_13));
+            (&raw mut (*__p).next).write(*std::cell::LazyCell::force_mut(&mut *&raw mut first_13));
         };
         __p
     };
-    return LvalueRef::bind(&(*(*libcc2rs::LazyStatic::get(&raw mut first_13))).info);
+    return LvalueRef::bind(&(*(*std::cell::LazyCell::force_mut(&mut *&raw mut first_13))).info);
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -2552,8 +2552,8 @@ pub struct Node_12 {
     pub info: std_type_info,
     pub next: *mut Node_12,
 }
-static mut first_13: libcc2rs::LazyStatic<*mut Node_12> =
-    libcc2rs::LazyStatic::new(|| unsafe { std::ptr::null_mut() });
+static mut first_13: std::cell::LazyCell<*mut Node_12> =
+    std::cell::LazyCell::new(|| unsafe { std::ptr::null_mut() });
 impl Constructor<(RvalueRef<Self>,)> for std_shared_ptr_A_ {
     unsafe fn construct(__return: *mut Self, __args: (RvalueRef<Self>,)) {
         let (args,) = __args;

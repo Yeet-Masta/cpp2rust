@@ -69,3 +69,39 @@ fn f12(a0: i32, a1: i32, a2: u64) -> i32 {
 unsafe fn f13() {
     libcc2rs::raise_signal_unsafe(libc::SIGTRAP);
 }
+
+unsafe fn f14(
+    a0: i32,
+    a1: *mut ::libc::c_void,
+    a2: i32,
+    a3: u64,
+    a4: *mut *mut ::libc::c_void,
+    a5: *mut i32,
+    a6: *mut u64,
+) -> i32 {
+    let __new = ::libc::stack_t {
+        ss_sp: a1,
+        ss_flags: a2,
+        ss_size: a3 as usize,
+    };
+    let mut __old = ::std::mem::zeroed::<::libc::stack_t>();
+    let __new = if a0 != 0 {
+        &raw const __new
+    } else {
+        ::std::ptr::null()
+    };
+    let __result = ::libc::sigaltstack(__new, &mut __old);
+    *a4 = __old.ss_sp;
+    *a5 = __old.ss_flags;
+    *a6 = __old.ss_size as u64;
+    __result
+}
+
+unsafe fn f15(a0: *const libc::c_char, a1: i32, a2: i32, a3: i64, a4: u32, a5: i32) {
+    let __text: &[u8] = if a0.is_null() {
+        b""
+    } else {
+        ::std::ffi::CStr::from_ptr(a0).to_bytes()
+    };
+    libcc2rs::print_signal(__text, (a1, a2), a3, a4, a5)
+}

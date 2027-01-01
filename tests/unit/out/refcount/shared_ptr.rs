@@ -201,7 +201,7 @@ pub fn make_unique_1(
     });
     return;
 }
-libcc2rs::shared_static!(
+thread_local!(
     static deleter_0: Value<std_default_delete_A_> =
         Rc::new(RefCell::new(<std_default_delete_A_>::default()));
 );
@@ -2774,7 +2774,7 @@ pub struct Node_12 {
     #[byte_size(8)]
     pub next: Ptr<Node_12>,
 }
-libcc2rs::shared_static!(
+thread_local!(
     static first_13: Value<Ptr<Node_12>> = Rc::new(RefCell::new(Ptr::<Node_12>::null()));
 );
 impl Constructor<(RvalueRef<Self>,)> for std_shared_ptr_A_ {

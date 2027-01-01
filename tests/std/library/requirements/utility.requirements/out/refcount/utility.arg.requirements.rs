@@ -1198,7 +1198,7 @@ pub fn test_17() {
         ))
     };
 }
-libcc2rs::shared_static!(
+thread_local!(
     pub static less_calls_19: Value<i32> = Rc::new(RefCell::new(0));
 );
 #[derive(TypeTraits)]

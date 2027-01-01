@@ -212,7 +212,7 @@ impl Holder {
         field!(this, n).write(0_i32);
     }
 }
-libcc2rs::shared_static!(
+thread_local!(
     pub static trace_0: Value<i32> = Rc::new(RefCell::new(0));
 );
 pub fn pick_holder_1(mut h: Ptr<Holder>) -> Ptr<Holder> {

@@ -202,3 +202,7 @@ fn f52(a0: Ptr<CFile>) -> u32 {
 fn f53(a0: u32, a1: Ptr<CFile>) -> u32 {
     libcc2rs::c_ungetwc(a0, a1)
 }
+
+fn f54(a0: Ptr<Ptr<i32>>, a1: Ptr<usize>) -> Ptr<CFile> {
+    libcc2rs::c_open_wmemstream(a0, a1)
+}

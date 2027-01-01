@@ -54,7 +54,7 @@ impl std_unique_ptr_std_vector_unsigned_char__std_allocator_unsigned_char____std
 impl Destructible for std_unique_ptr_std_vector_unsigned_char__std_allocator_unsigned_char____std_default_delete_std_vector_unsigned_char__std_allocator_unsigned_char____ { fn destroy ( this: LvalueRef<Self> , ) { let this = this.as_pointer(); if ! ( ( field!(field!(this , data_), pointer_).cloned() ).is_null() ) {   { std___unique_ptr_data_std_vector_unsigned_char__std_allocator_unsigned_char___ptr__std_default_delete_std_vector_unsigned_char__std_allocator_unsigned_char_____true_::__destroy ( LvalueRef::bind(field_ptr!(this , data_) ) , field!(field!(this , data_), pointer_).cloned() , ) }   ;
 } field!(field!(this , data_), pointer_) .write( Ptr::<CxxVector<u8>>::null() ) ;
 } }
-libcc2rs::shared_static!(
+thread_local!(
     pub static g_0: Value<CxxVector<u8>> = {
         let __static: Value<CxxVector<u8>> = Rc::new(RefCell::new({
             let __v: Value<CxxVector<u8>> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));

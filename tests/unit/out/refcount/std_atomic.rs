@@ -13,23 +13,23 @@ pub const std_memory_order_acquire: std_memory_order = 2;
 pub const std_memory_order_release: std_memory_order = 3;
 pub const std_memory_order_acq_rel: std_memory_order = 4;
 pub const std_memory_order_seq_cst: std_memory_order = 5;
-libcc2rs::shared_static!(
+thread_local!(
     pub static memory_order_relaxed_0: Value<std_memory_order> =
         Rc::new(RefCell::new(std_memory_order_relaxed));
 );
-libcc2rs::shared_static!(
+thread_local!(
     pub static memory_order_acquire_1: Value<std_memory_order> =
         Rc::new(RefCell::new(std_memory_order_acquire));
 );
-libcc2rs::shared_static!(
+thread_local!(
     pub static memory_order_release_2: Value<std_memory_order> =
         Rc::new(RefCell::new(std_memory_order_release));
 );
-libcc2rs::shared_static!(
+thread_local!(
     pub static memory_order_acq_rel_3: Value<std_memory_order> =
         Rc::new(RefCell::new(std_memory_order_acq_rel));
 );
-libcc2rs::shared_static!(
+thread_local!(
     pub static memory_order_seq_cst_4: Value<std_memory_order> =
         Rc::new(RefCell::new(std_memory_order_seq_cst));
 );
@@ -257,7 +257,7 @@ impl std___cpp2rust_atomic_scalar_int__std___cpp2rust_atomic_object_int__ {
         );
     }
 }
-libcc2rs::shared_static!(
+thread_local!(
     pub static is_always_lock_free_9: Value<bool> = Rc::new(RefCell::new(true));
 );
 #[derive(TypeTraits)]
@@ -1958,25 +1958,25 @@ impl P {
 pub type E = i32;
 pub const E_A: E = 0;
 pub const E_B: E = 1;
-libcc2rs::shared_static!(
+thread_local!(
     pub static g_18: Value<std_atomic_int_> = Rc::new(RefCell::new({
         let __v: Value<std_atomic_int_> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
         std_atomic_int_::constructor_2(__v.as_pointer(), 1);
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
 );
-libcc2rs::shared_static!(
+thread_local!(
     pub static flag_19: Value<std_atomic_bool_> =
         Rc::new(RefCell::new(<std_atomic_bool_>::default()));
 );
-libcc2rs::shared_static!(
+thread_local!(
     pub static fl_20: Value<std_atomic_flag> = Rc::new(RefCell::new({
         let __v: Value<std_atomic_flag> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
         std_atomic_flag::constructor_2(__v.as_pointer(), 0);
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
 );
-libcc2rs::shared_static!(
+thread_local!(
     pub static ul_21: Value<std_atomic_unsigned_long_> = Rc::new(RefCell::new({
         let __v: Value<std_atomic_unsigned_long_> =
             Rc::new(RefCell::new(ZeroInitialization::zero_init()));
@@ -2361,7 +2361,7 @@ Rc::try_unwrap(__v).ok().unwrap().into_inner() } , memory_order_seq_cst_4 .with(
     });
     0
 }
-libcc2rs::shared_static!(
+thread_local!(
     static cnt_22: Value<std_atomic_int_> = Rc::new(RefCell::new(<std_atomic_int_>::default()));
 );
 impl CopyAssignable for std_shared_ptr_std_atomic_int__ {

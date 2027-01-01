@@ -5731,10 +5731,10 @@ pub fn make_unique_93(__return: Ptr<std_unique_ptr_Noncopy__std_default_delete_N
     );
     return;
 }
-libcc2rs::shared_static!(
+thread_local!(
     pub static made_94: Value<i32> = Rc::new(RefCell::new(0));
 );
-libcc2rs::shared_static!(
+thread_local!(
     pub static visits_95: Value<i32> = Rc::new(RefCell::new(0));
 );
 #[derive(TypeTraits)]
@@ -5778,7 +5778,7 @@ pub fn place_97(n: LvalueRef<i32>) -> LvalueRef<i32> {
     (*visits_95.with(Value::clone).borrow_mut()).prefix_inc();
     return LvalueRef::bind((n).clone());
 }
-libcc2rs::shared_static!(
+thread_local!(
     pub static temporary_calls_98: Value<i32> = Rc::new(RefCell::new(0));
 );
 #[derive(TypeTraits)]
@@ -5912,7 +5912,7 @@ impl Default for Held {
         }
     }
 }
-libcc2rs::shared_static!(
+thread_local!(
     pub static global_values_101: Value<
         std_map_int__int__std_less_int___std_allocator_std_pair_const_int__int___,
     > = {
@@ -5933,25 +5933,25 @@ libcc2rs::shared_static!(
         __static
     };
 );
-libcc2rs::shared_static!(
+thread_local!(
     pub static global_key_102: Value<i32> = Rc::new(RefCell::new(0));
 );
-libcc2rs::shared_static!(
+thread_local!(
     pub static conditional_key_103: Value<i32> = Rc::new(RefCell::new(1));
 );
-libcc2rs::shared_static!(
+thread_local!(
     pub static owned_key_104: Value<i32> = Rc::new(RefCell::new(2));
 );
-libcc2rs::shared_static!(
+thread_local!(
     pub static global_a_105: Value<i32> = Rc::new(RefCell::new(0));
 );
-libcc2rs::shared_static!(
+thread_local!(
     pub static global_b_106: Value<i32> = Rc::new(RefCell::new(0));
 );
-libcc2rs::shared_static!(
+thread_local!(
     pub static global_choose_107: Value<bool> = Rc::new(RefCell::new(false));
 );
-libcc2rs::shared_static!(
+thread_local!(
     pub static global_temporary_108: Value<(
         Value<std___cpp2rust_tree_iterator_std_pair_const_int__int___false_>,
         Value<bool>,
@@ -5969,7 +5969,7 @@ libcc2rs::shared_static!(
         }
     }));
 );
-libcc2rs::shared_static!(
+thread_local!(
     pub static global_conditional_109: Value<(
         Value<std___cpp2rust_tree_iterator_std_pair_const_int__int___false_>,
         Value<bool>,
@@ -5984,7 +5984,7 @@ libcc2rs::shared_static!(
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
 );
-libcc2rs::shared_static!(
+thread_local!(
     pub static global_owned_110: Value<(
         Value<std___cpp2rust_tree_iterator_std_pair_const_int__int___false_>,
         Value<bool>,

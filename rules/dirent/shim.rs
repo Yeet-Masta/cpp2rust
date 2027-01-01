@@ -154,15 +154,21 @@ pub fn c_scandir(
     count
 }
 
+fn name_of(entry: Ptr<Ptr<Dirent>>) -> std::ffi::CString {
+    entry.read().with(|entry| {
+        let name = entry.d_name.iter().map(|&c| c as u8);
+        let name: Vec<u8> = name.take_while(|&c| c != 0).collect();
+        std::ffi::CString::new(name).expect("no zero is in a C string")
+    })
+}
+
 pub fn c_alphasort(a: Ptr<Ptr<Dirent>>, b: Ptr<Ptr<Dirent>>) -> i32 {
-    let name = |entry: Ptr<Ptr<Dirent>>| {
-        entry.read().with(|entry| {
-            let name = entry.d_name.iter().map(|&c| c as u8);
-            let name: Vec<u8> = name.take_while(|&c| c != 0).collect();
-            std::ffi::CString::new(name).expect("no zero is in a C string")
-        })
-    };
-    unsafe { libc::strcoll(name(a).as_ptr(), name(b).as_ptr()) }
+    unsafe { libc::strcoll(name_of(a).as_ptr(), name_of(b).as_ptr()) }
+}
+
+#[cfg(target_os = "linux")]
+pub fn c_versionsort(a: Ptr<Ptr<Dirent>>, b: Ptr<Ptr<Dirent>>) -> i32 {
+    unsafe { crate::c_api::strverscmp(name_of(a).as_ptr(), name_of(b).as_ptr()) }
 }
 
 /// The functions of the unsafe model.
@@ -177,6 +183,8 @@ pub mod unsafe_dirent {
             compare: Option<extern "C" fn(*mut *const dirent, *mut *const dirent) -> i32>,
         ) -> i32;
         pub fn alphasort(a: *mut *const dirent, b: *mut *const dirent) -> i32;
+        #[cfg(target_os = "linux")]
+        pub fn versionsort(a: *mut *const dirent, b: *mut *const dirent) -> i32;
     }
 }
 

@@ -53,3 +53,14 @@ unsafe fn f12(a0: i32, a1: u32, a2: *mut i32, a3: i32) -> i32 {
     a2.cast::<[i32; 5]>().write(__fields);
     __result
 }
+
+#[cfg(target_os = "linux")]
+unsafe fn f14(
+    a0: i32,
+    a1: *const libc::c_char,
+    a2: *const *mut libc::c_char,
+    a3: *const *mut libc::c_char,
+    a4: i32,
+) -> i32 {
+    libc::syscall(libc::SYS_execveat, a0, a1, a2, a3, a4) as i32
+}

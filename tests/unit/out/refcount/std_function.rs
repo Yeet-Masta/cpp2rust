@@ -2050,7 +2050,7 @@ pub struct Node_6 {
     #[byte_size(8)]
     pub next: Ptr<Node_6>,
 }
-libcc2rs::shared_static!(
+thread_local!(
     static first_7: Value<Ptr<Node_6>> = Rc::new(RefCell::new(Ptr::<Node_6>::null()));
 );
 impl Invocable<(LvalueRef<i32>, LvalueRef<i32>)> for std_greater_int_ {

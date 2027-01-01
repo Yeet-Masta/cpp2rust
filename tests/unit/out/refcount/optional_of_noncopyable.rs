@@ -1159,7 +1159,7 @@ impl std_system_error {
         field!(this, code_).write({ (*_a0.upgrade().deref()).code_.clone() });
     }
 }
-libcc2rs::shared_static!(
+thread_local!(
     static category_4: Value<std___cpp2rust_generic_category> = {
         let __static: Value<std___cpp2rust_generic_category> = Rc::new(RefCell::new({
             let __v: Value<std___cpp2rust_generic_category> =
@@ -1175,7 +1175,7 @@ libcc2rs::shared_static!(
         __static
     };
 );
-libcc2rs::shared_static!(
+thread_local!(
     static category_5: Value<std___cpp2rust_system_category> = {
         let __static: Value<std___cpp2rust_system_category> = Rc::new(RefCell::new({
             let __v: Value<std___cpp2rust_system_category> =
@@ -1418,7 +1418,7 @@ pub struct std_nullopt_t {}
 impl std_nullopt_t {
     pub fn constructor_1(this: Ptr<Self>, mut _a0: i32) {}
 }
-libcc2rs::shared_static!(
+thread_local!(
     pub static nullopt_8: Value<std_nullopt_t> = Rc::new(RefCell::new({
         let __v: Value<std_nullopt_t> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
         std_nullopt_t::constructor_1(__v.as_pointer(), 0);

@@ -162,3 +162,7 @@ int f72(pthread_t a0, int a1) { return pthread_kill(a0, a1); }
 int f63(void (*a0)(void), void (*a1)(void), void (*a2)(void)) {
   return pthread_atfork(a0, a1, a2);
 }
+
+#ifdef __linux__
+int f73(pthread_t a0, pthread_attr_t *a1) { return pthread_getattr_np(a0, a1); }
+#endif

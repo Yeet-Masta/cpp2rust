@@ -226,7 +226,7 @@ pub fn __invoke_14(
     }
     panic!("ub: non-void function does not return a value")
 }
-libcc2rs::shared_static!(
+thread_local!(
     pub static variant_npos_15: Value<usize> = Rc::new(RefCell::new(-1_i32 as usize));
 );
 #[derive(TypeTraits)]
@@ -259,16 +259,16 @@ impl std_variant_Circle__Sq_ {
         .write(__rhs);
     }
 }
-libcc2rs::shared_static!(
+thread_local!(
     static __copies_18: Value<bool> = Rc::new(RefCell::new((true) && (true)));
 );
-libcc2rs::shared_static!(
+thread_local!(
     static __moves_21: Value<bool> = Rc::new(RefCell::new((true) && (true)));
 );
-libcc2rs::shared_static!(
+thread_local!(
     static __copy_assigns_24: Value<bool> = Rc::new(RefCell::new((true) && ((true) && (true))));
 );
-libcc2rs::shared_static!(
+thread_local!(
     static __move_assigns_27: Value<bool> = Rc::new(RefCell::new((true) && ((true) && (true))));
 );
 #[derive(TypeTraits)]
@@ -440,17 +440,17 @@ impl std_variant_int__std_basic_string_char___double_ {
             .write(Ptr::alloc(0_i32));
     }
 }
-libcc2rs::shared_static!(
+thread_local!(
     static __copies_31: Value<bool> = Rc::new(RefCell::new((true) && ((true) && (true))));
 );
-libcc2rs::shared_static!(
+thread_local!(
     static __moves_35: Value<bool> = Rc::new(RefCell::new((true) && ((true) && (true))));
 );
-libcc2rs::shared_static!(
+thread_local!(
     static __copy_assigns_39: Value<bool> =
         Rc::new(RefCell::new((true) && ((true) && ((true) && (true)))));
 );
-libcc2rs::shared_static!(
+thread_local!(
     static __move_assigns_43: Value<bool> =
         Rc::new(RefCell::new((true) && ((true) && ((true) && (true)))));
 );
@@ -1208,16 +1208,16 @@ impl std_variant_std_monostate__int_ {
             .write(Ptr::alloc(<std_monostate>::default()));
     }
 }
-libcc2rs::shared_static!(
+thread_local!(
     static __copies_53: Value<bool> = Rc::new(RefCell::new((true) && (true)));
 );
-libcc2rs::shared_static!(
+thread_local!(
     static __moves_55: Value<bool> = Rc::new(RefCell::new((true) && (true)));
 );
-libcc2rs::shared_static!(
+thread_local!(
     static __copy_assigns_57: Value<bool> = Rc::new(RefCell::new((true) && ((true) && (true))));
 );
-libcc2rs::shared_static!(
+thread_local!(
     static __move_assigns_59: Value<bool> = Rc::new(RefCell::new((true) && ((true) && (true))));
 );
 #[derive(TypeTraits)]
@@ -1347,13 +1347,13 @@ impl Destructible for std_variant_std_monostate__int_ {
         };
     }
 }
-libcc2rs::shared_static!(
+thread_local!(
     pub static variant_size_v_62: Value<usize> = Rc::new(RefCell::new((3 as u64) as usize));
 );
-libcc2rs::shared_static!(
+thread_local!(
     pub static variant_size_v_64: Value<usize> = Rc::new(RefCell::new((2 as u64) as usize));
 );
-libcc2rs::shared_static!(
+thread_local!(
     pub static __cpp2rust_count_66: Value<usize> = Rc::new(RefCell::new(
         ((false as usize) as usize).wrapping_add(
             ((true as usize) as usize)
@@ -1362,7 +1362,7 @@ libcc2rs::shared_static!(
         ),
     ));
 );
-libcc2rs::shared_static!(
+thread_local!(
     pub static __cpp2rust_count_70: Value<usize> = Rc::new(RefCell::new(
         ((false as usize) as usize).wrapping_add(
             ((false as usize) as usize)

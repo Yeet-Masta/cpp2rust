@@ -841,7 +841,7 @@ impl std_map_Bag__int__std_less_Bag___std_allocator_std_pair_const_Bag__int___ {
         return;
     }
 }
-pub static mut copies_18: libcc2rs::LazyStatic<i32> = libcc2rs::LazyStatic::new(|| unsafe { 0 });
+pub static mut copies_18: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -860,7 +860,7 @@ impl Tracked {
     pub unsafe fn constructor_3(this: *mut Self, o: LvalueRef<Const<Tracked>>) {
         let o = o.as_ptr() as *const Tracked;
         (&raw mut (*this).v).write((*o).v);
-        (*libcc2rs::LazyStatic::get(&raw mut copies_18)).prefix_inc();
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_18)).prefix_inc();
     }
     pub unsafe fn constructor_4(this: *mut Self, o: RvalueRef<Tracked>) {
         let o = o.as_ptr() as *mut Tracked;
@@ -875,7 +875,7 @@ impl CopyAssignable for Tracked {
         let this = this.as_ptr() as *mut Tracked;
         let o = o.as_ptr() as *const Tracked;
         (*this).v = (*o).v;
-        (*libcc2rs::LazyStatic::get(&raw mut copies_18)).prefix_inc();
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_18)).prefix_inc();
         return LvalueRef::bind(&mut (*this));
     }
 }
@@ -1025,7 +1025,7 @@ unsafe fn main_0() -> i32 {
             && ((arr[(3) as usize].v) == (4))
             && ((arr[(4) as usize].v) == (5))
     );
-    assert!((*libcc2rs::LazyStatic::get(&raw mut copies_18)) == (0));
+    assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_18)) == (0));
     object!(vec_, CxxVector<Tracked>, |vec_| Constructor::construct(
         vec_,
         ()
@@ -1097,7 +1097,7 @@ unsafe fn main_0() -> i32 {
             && (((*(vec_).element(2_usize)).v) == (7))
             && (((*(vec_).element(3_usize)).v) == (8))
     );
-    assert!((*libcc2rs::LazyStatic::get(&raw mut copies_18)) == (0));
+    assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_18)) == (0));
     stable_sort(
         (&mut ((vec_).begin())).bind_parameter_object(),
         (&mut ((vec_).end())).bind_parameter_object(),
@@ -1107,7 +1107,7 @@ unsafe fn main_0() -> i32 {
             .bind_parameter_object(),
     );
     assert!((((*(vec_).element(0_usize)).v) == (8)) && (((*(vec_).element(3_usize)).v) == (1)));
-    assert!((*libcc2rs::LazyStatic::get(&raw mut copies_18)) == (0));
+    assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_18)) == (0));
     stable_sort(
         (&mut ((vec_).begin())).bind_parameter_object(),
         (&mut ((vec_).end())).bind_parameter_object(),
@@ -1123,7 +1123,7 @@ unsafe fn main_0() -> i32 {
             .bind_parameter_object(),
     );
     assert!((((*(vec_).element(0_usize)).v) == (1)) && (((*(vec_).element(3_usize)).v) == (8)));
-    assert!((*libcc2rs::LazyStatic::get(&raw mut copies_18)) == (0));
+    assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_18)) == (0));
     {
         temporary!(__tmp_9: RandomAccessIterator<Tracked> = ZeroInitialization::zero_init());
         stable_sort(
@@ -1149,7 +1149,7 @@ unsafe fn main_0() -> i32 {
             && (((*(vec_).element(1_usize)).v) == (8))
             && (((*(vec_).element(3_usize)).v) == (2))
     );
-    assert!((*libcc2rs::LazyStatic::get(&raw mut copies_18)) == (0));
+    assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_18)) == (0));
     let mut bags: [Bag; 3] = ZeroInitialization::zero_init();
     for __tmp_10 in 0..3 {
         Bag::constructor_1(&raw mut (*&raw mut bags)[__tmp_10]);
@@ -1216,7 +1216,7 @@ unsafe fn main_0() -> i32 {
             && (((bags[(1) as usize].items).size()) == (1_usize))
             && (((bags[(2) as usize].items).size()) == (2_usize))
     );
-    assert!((*libcc2rs::LazyStatic::get(&raw mut copies_18)) == (0));
+    assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_18)) == (0));
     object!(bag_vec, CxxVector<Bag>, |bag_vec| Constructor::construct(
         bag_vec,
         (3_usize,)
@@ -1282,7 +1282,7 @@ unsafe fn main_0() -> i32 {
             && ((((*(bag_vec).element(1_usize)).items).size()) == (1_usize))
             && (((*((*(bag_vec).element(2_usize)).items).element(1_usize)).v) == (5))
     );
-    assert!((*libcc2rs::LazyStatic::get(&raw mut copies_18)) == (0));
+    assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_18)) == (0));
     {
         temporary!(__tmp_16: RandomAccessIterator<Bag> = ZeroInitialization::zero_init());
         temporary!(__tmp_17: RandomAccessIterator<Bag> = ZeroInitialization::zero_init());
@@ -1389,7 +1389,7 @@ unsafe fn main_0() -> i32 {
             }
         }) == ((&raw mut bags[(2) as usize] as *mut Bag).cast_const())
     );
-    assert!((*libcc2rs::LazyStatic::get(&raw mut copies_18)) == (0));
+    assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_18)) == (0));
     object!(
         bag_map,
         std_map_Bag__int__std_less_Bag___std_allocator_std_pair_const_Bag__int___::constructor_1()
@@ -1420,7 +1420,7 @@ unsafe fn main_0() -> i32 {
             )
         })
     };
-    assert!((*libcc2rs::LazyStatic::get(&raw mut copies_18)) == (0));
+    assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_18)) == (0));
     object!(moves, CxxVector<MoveOnly>, |moves| Constructor::construct(
         moves,
         ()
@@ -1508,7 +1508,7 @@ unsafe fn main_0() -> i32 {
             && (((*(moves).element(1_usize)).v) == (2))
             && (((*(moves).element(2_usize)).v) == (1))
     );
-    return *libcc2rs::LazyStatic::get(&raw mut copies_18);
+    return *std::cell::LazyCell::force_mut(&mut *&raw mut copies_18);
 }
 impl LessThanComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>> for Tracked {
     type Result = bool;
@@ -1690,5 +1690,5 @@ impl Constructor<(RvalueRef<Self>,)>
     }
 }
 pub unsafe fn __cpp2rust_init_globals() {
-    libcc2rs::LazyStatic::get(&raw mut copies_18);
+    std::cell::LazyCell::force(&*&raw const copies_18);
 }

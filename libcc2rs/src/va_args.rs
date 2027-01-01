@@ -18,6 +18,9 @@ pub enum VaArg {
     RawPtr(*mut c_void),
     Ptr(AnyPtr),
     Record(Rc<dyn Any>),
+    /// A record of the refcount model, which may have another type with the same
+    /// layout where it is read.
+    Object(AnyPtr),
 }
 
 macro_rules! impl_va_arg_from {
@@ -209,6 +212,17 @@ pub fn va_record_get<T: Any + Clone>(v: &VaArg) -> T {
             .downcast_ref::<T>()
             .expect("VaArgGet: record type mismatch")
             .clone(),
+        _ => panic!("VaArgGet: expected record"),
+    }
+}
+
+pub fn va_object<T: crate::ByteRepr + 'static>(v: T) -> VaArg {
+    VaArg::Object(Ptr::alloc(v).to_any())
+}
+
+pub fn va_object_get<T: crate::ByteRepr + Clone + 'static>(v: &VaArg) -> T {
+    match v {
+        VaArg::Object(object) => object.reinterpret_cast::<T>().with(Clone::clone),
         _ => panic!("VaArgGet: expected record"),
     }
 }

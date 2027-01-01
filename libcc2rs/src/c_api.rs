@@ -51,8 +51,11 @@ unsafe extern "C" {
     pub fn fwide(stream: *mut FILE, mode: c_int) -> c_int;
     pub fn fwprintf(stream: *mut FILE, format: *const wchar_t, ...) -> c_int;
     pub fn swprintf(to: *mut wchar_t, size: size_t, format: *const wchar_t, ...) -> c_int;
+    pub fn open_wmemstream(buffer: *mut *mut wchar_t, size: *mut size_t) -> *mut FILE;
     pub fn ungetwc(c: wint_t, stream: *mut FILE) -> wint_t;
     pub fn wprintf(format: *const wchar_t, ...) -> c_int;
+
+    pub fn seed48(seed: *mut u16) -> *mut u16;
 
     pub fn wcscat(to: *mut wchar_t, from: *const wchar_t) -> *mut wchar_t;
     pub fn wcschr(string: *const wchar_t, c: wchar_t) -> *mut wchar_t;
@@ -71,4 +74,26 @@ unsafe extern "C" {
     pub fn wcstof(string: *const wchar_t, end: *mut *mut wchar_t) -> f32;
     pub fn wcstoul(string: *const wchar_t, end: *mut *mut wchar_t, base: c_int) -> c_ulong;
     pub fn wmemcmp(a: *const wchar_t, b: *const wchar_t, size: size_t) -> c_int;
+}
+
+#[cfg(target_os = "linux")]
+unsafe extern "C" {
+    pub fn pthread_attr_getschedparam(
+        attr: *const libc::pthread_attr_t,
+        param: *mut libc::sched_param,
+    ) -> c_int;
+    pub fn pthread_attr_setschedparam(
+        attr: *mut libc::pthread_attr_t,
+        param: *const libc::sched_param,
+    ) -> c_int;
+    pub fn pthread_setschedprio(thread: libc::pthread_t, priority: c_int) -> c_int;
+
+    pub fn sem_clockwait(
+        semaphore: *mut libc::sem_t,
+        clock: libc::clockid_t,
+        time: *const libc::timespec,
+    ) -> c_int;
+
+    pub fn getdate_r(string: *const c_char, time: *mut libc::tm) -> c_int;
+    pub fn strverscmp(a: *const c_char, b: *const c_char) -> c_int;
 }

@@ -1917,7 +1917,7 @@ pub fn test_captured_alias_37() {
         (*x.borrow()) as i32
     );
 }
-libcc2rs::shared_static!(
+thread_local!(
     pub static global_38: Value<i32> = Rc::new(RefCell::new(10));
 );
 pub fn observe_global_39(mut assigned: i32) -> i32 {
@@ -1945,7 +1945,7 @@ pub struct GlobalRecord {
     #[byte_size(4)]
     pub inner: GlobalRecord_Inner,
 }
-libcc2rs::shared_static!(
+thread_local!(
     pub static global_record_41: Value<GlobalRecord> = Rc::new(RefCell::new(GlobalRecord {
         inner: GlobalRecord_Inner { value: 10 },
     }));
@@ -1953,10 +1953,10 @@ libcc2rs::shared_static!(
 pub fn observe_record_42(mut assigned: i32) -> i32 {
     return assigned + { global_record_41.with(|rc| *rc.borrow()).inner.value };
 }
-libcc2rs::shared_static!(
+thread_local!(
     pub static targets_43: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::<[_]>::from([10, 20])));
 );
-libcc2rs::shared_static!(
+thread_local!(
     pub static cursor_44: Value<Ptr<i32>> = Rc::new(RefCell::new(targets_43.with(|v| v.decay())));
 );
 pub fn test_borrows_45() {
@@ -2151,10 +2151,10 @@ pub fn test_borrows_45() {
         )
     });
 }
-libcc2rs::shared_static!(
+thread_local!(
     static promoted_46: Value<i16> = Rc::new(RefCell::new(10_i16));
 );
-libcc2rs::shared_static!(
+thread_local!(
     static flag_47: Value<bool> = Rc::new(RefCell::new(false));
 );
 #[derive(TypeTraits)]
@@ -2176,7 +2176,7 @@ pub struct Link_49 {
     #[byte_size(8)]
     pub next: Ptr<Link_49>,
 }
-libcc2rs::shared_static!(
+thread_local!(
     pub static selected_values_50: Value<Box<[u32]>> =
         Rc::new(RefCell::new(Box::<[_]>::from([0_u32, 20_u32, 30_u32])));
 );
@@ -2215,14 +2215,14 @@ pub fn test_binding_51() {
         selected_values_50.with(|rc| rc.borrow()[__idx0])
     });
 }
-libcc2rs::shared_static!(
+thread_local!(
     pub static initializer_target_53: Value<u32> = Rc::new(RefCell::new(10_u32));
 );
 pub fn mutate_initializer_54() -> u32 {
     initializer_target_53.with(|rc| *rc.borrow_mut() = 20_u32);
     return 1_u32;
 }
-libcc2rs::shared_static!(
+thread_local!(
     pub static initializer_result_55: Value<u32> = Rc::new(RefCell::new({
         let __tmp_109 = { mutate_initializer_54() };
         {
@@ -2402,19 +2402,19 @@ pub fn test_boxed_array_59() {
         }) as i32
     );
 }
-libcc2rs::shared_static!(
+thread_local!(
     static saved_58: Value<Box<[u32]>> =
         Rc::new(RefCell::new(Box::<[_]>::from([0_u32, 20_u32, 30_u32])));
 );
-libcc2rs::shared_static!(
+thread_local!(
     static saved_60: Value<Box<[i16]>> =
         Rc::new(RefCell::new(Box::<[_]>::from([0_i16, 20_i16, 30_i16])));
 );
-libcc2rs::shared_static!(
+thread_local!(
     pub static global_array_61: Value<Box<[u32]>> =
         Rc::new(RefCell::new(Box::<[_]>::from([0_u32, 20_u32, 30_u32])));
 );
-libcc2rs::shared_static!(
+thread_local!(
     pub static global_rows_62: Value<Box<[Box<[u32]>]>> =
         Rc::new(RefCell::new(Box::<[_]>::from([
             Box::<[_]>::from([0_u32, 10_u32]),
@@ -2434,7 +2434,7 @@ pub struct IndexedMember {
     #[offset(8)]
     pub promoted: i16,
 }
-libcc2rs::shared_static!(
+thread_local!(
     pub static global_members_63: Value<Box<[IndexedMember]>> =
         Rc::new(RefCell::new(Box::<[_]>::from([
             IndexedMember {
@@ -2763,7 +2763,7 @@ pub fn test_static_members_66() {
         }
     );
 }
-libcc2rs::shared_static!(
+thread_local!(
     static a_67: Value<Box<[IndexedMember]>> = Rc::new(RefCell::new(Box::<[_]>::from([
         IndexedMember {
             key: 0,
@@ -2777,11 +2777,11 @@ libcc2rs::shared_static!(
         },
     ])));
 );
-libcc2rs::shared_static!(
+thread_local!(
     pub static scoped_values_68: Value<Box<[u32]>> =
         Rc::new(RefCell::new(Box::<[_]>::from([10_u32, 20_u32])));
 );
-libcc2rs::shared_static!(
+thread_local!(
     pub static scoped_pointers_69: Value<Box<[Ptr<u32>]>> =
         Rc::new(RefCell::new(Box::<[_]>::from([
             scoped_values_68.with(|v| v.decay())
@@ -2797,7 +2797,7 @@ pub struct PointerSelector {
     #[byte_size(8)]
     pub ptr: Ptr<u32>,
 }
-libcc2rs::shared_static!(
+thread_local!(
     pub static scoped_record_70: Value<PointerSelector> = Rc::new(RefCell::new(PointerSelector {
         ptr: scoped_values_68.with(|v| v.decay()),
     }));
@@ -2870,12 +2870,12 @@ pub fn test_scoped_pointer_selectors_71() {
         scoped_values_68.with(|rc| rc.borrow()[__idx0])
     });
 }
-libcc2rs::shared_static!(
+thread_local!(
     static saved_72: Value<Box<[Ptr<u32>]>> = Rc::new(RefCell::new(Box::<[_]>::from([
         scoped_values_68.with(|v| v.decay()),
     ])));
 );
-libcc2rs::shared_static!(
+thread_local!(
     static saved_record_73: Value<PointerSelector> = Rc::new(RefCell::new(PointerSelector {
         ptr: scoped_values_68.with(|v| v.decay()),
     }));

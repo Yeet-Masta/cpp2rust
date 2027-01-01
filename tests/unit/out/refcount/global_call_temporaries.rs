@@ -10,7 +10,7 @@ pub fn read_0(value: LvalueRef<Const<i32>>) -> i32 {
     let value = value.const_cast();
     return value.read();
 }
-libcc2rs::shared_static!(
+thread_local!(
     pub static selected_1: Value<i32> = Rc::new(RefCell::new({
         temporary!(__tmp_0: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_1: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -25,13 +25,13 @@ libcc2rs::shared_static!(
         }
     }));
 );
-libcc2rs::shared_static!(
+thread_local!(
     pub static x_2: Value<i32> = Rc::new(RefCell::new(0));
 );
-libcc2rs::shared_static!(
+thread_local!(
     pub static y_3: Value<i32> = Rc::new(RefCell::new(0));
 );
-libcc2rs::shared_static!(
+thread_local!(
     pub static assigned_4: Value<i32> = Rc::new(RefCell::new({
         {
             let __rhs = libcc2rs::min(5, 6);
@@ -40,7 +40,7 @@ libcc2rs::shared_static!(
         x_2.with(|rc| *rc.borrow())
     }));
 );
-libcc2rs::shared_static!(
+thread_local!(
     pub static accumulated_5: Value<i32> = Rc::new(RefCell::new({
         {
             let __rhs = libcc2rs::max(1, 2);
@@ -49,7 +49,7 @@ libcc2rs::shared_static!(
         y_3.with(|rc| *rc.borrow())
     }));
 );
-libcc2rs::shared_static!(
+thread_local!(
     pub static call_assigned_6: Value<i32> = Rc::new(RefCell::new({
         temporary!(__tmp_2: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
@@ -81,7 +81,7 @@ pub fn read_record_8(value: LvalueRef<Const<Item>>) -> i32 {
     let value = value.const_cast();
     return field!(value, value).read();
 }
-libcc2rs::shared_static!(
+thread_local!(
     pub static aggregate_selected_9: Value<i32> = Rc::new(RefCell::new({
         temporary!(__tmp_3: Value<Box<[ i32 ]> > = Rc::new(RefCell::new((0..1).map(|_| ZeroInitialization::zero_init()).collect())));
         temporary!(__tmp_4: Value<Item > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -98,13 +98,13 @@ libcc2rs::shared_static!(
         })
     }));
 );
-libcc2rs::shared_static!(
+thread_local!(
     pub static left_10: Value<u64> = Rc::new(RefCell::new(3_u64));
 );
-libcc2rs::shared_static!(
+thread_local!(
     pub static right_11: Value<usize> = Rc::new(RefCell::new(7_usize));
 );
-libcc2rs::shared_static!(
+thread_local!(
     pub static mapped_selected_12: Value<usize> = Rc::new(RefCell::new(
         (libcc2rs::min(
             left_10.with(|rc| *rc.borrow()),
@@ -116,7 +116,7 @@ pub fn get_13() -> usize {
     let _ = value_14.with(|_| ());
     return value_14.with(|rc| *rc.borrow());
 }
-libcc2rs::shared_static!(
+thread_local!(
     static value_14: Value<usize> = Rc::new(RefCell::new(
         (libcc2rs::max(
             left_10.with(|rc| *rc.borrow()),
@@ -185,7 +185,7 @@ fn main_0() -> i32 {
     }
     return 0;
 }
-libcc2rs::shared_static!(
+thread_local!(
     static aggregate_static_16: Value<i32> = Rc::new(RefCell::new({
         temporary!(__tmp_5: Value<Box<[ i32 ]> > = Rc::new(RefCell::new((0..1).map(|_| ZeroInitialization::zero_init()).collect())));
         temporary!(__tmp_6: Value<Item > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));

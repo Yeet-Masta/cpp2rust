@@ -62,16 +62,16 @@ impl Default for Alloc_int_ {
         { Alloc_int_ { id: 0 } }
     }
 }
-libcc2rs::shared_static!(
+thread_local!(
     pub static defaults_0: Value<i32> = Rc::new(RefCell::new(0));
 );
-libcc2rs::shared_static!(
+thread_local!(
     pub static copies_1: Value<i32> = Rc::new(RefCell::new(0));
 );
-libcc2rs::shared_static!(
+thread_local!(
     pub static moves_2: Value<i32> = Rc::new(RefCell::new(0));
 );
-libcc2rs::shared_static!(
+thread_local!(
     pub static destroyed_3: Value<i32> = Rc::new(RefCell::new(0));
 );
 #[derive(TypeTraits)]
@@ -231,10 +231,10 @@ pub fn test_8() {
         ((*u.borrow()).size() == 1_usize) && ((({ (*u.borrow()).element(0_usize) }).read()) == 1)
     });
 }
-libcc2rs::shared_static!(
+thread_local!(
     pub static allocator_constructed_9: Value<i32> = Rc::new(RefCell::new(0));
 );
-libcc2rs::shared_static!(
+thread_local!(
     pub static allocator_destroyed_10: Value<i32> = Rc::new(RefCell::new(0));
 );
 #[derive(TypeTraits)]

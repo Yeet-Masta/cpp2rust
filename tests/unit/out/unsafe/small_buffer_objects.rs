@@ -480,7 +480,7 @@ impl Fn_std_basic_string_char__std_char_traits_char___std_allocator_char____int_
     }
     unsafe fn ops_1_class__lambda_at_small_buffer_objects_cpp_84_26_()
     -> *const Fn_std_basic_string_char___int___Ops {
-        return &raw const (*libcc2rs::LazyStatic::get(&raw mut o_2))
+        return &raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut o_2))
             as *const Fn_std_basic_string_char___int___Ops;
     }
 }
@@ -574,10 +574,12 @@ impl Fn_int__int__ {
         };
     }
     unsafe fn ops_1_class__lambda_at_small_buffer_objects_cpp_92_15_() -> *const Fn_int__int___Ops {
-        return &raw const (*libcc2rs::LazyStatic::get(&raw mut o_3)) as *const Fn_int__int___Ops;
+        return &raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut o_3))
+            as *const Fn_int__int___Ops;
     }
     unsafe fn ops_1_class__lambda_at_small_buffer_objects_cpp_93_15_() -> *const Fn_int__int___Ops {
-        return &raw const (*libcc2rs::LazyStatic::get(&raw mut o_4)) as *const Fn_int__int___Ops;
+        return &raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut o_4))
+            as *const Fn_int__int___Ops;
     }
 }
 impl Destructible for Fn_int__int__ {
@@ -590,8 +592,8 @@ impl Destructible for Fn_int__int__ {
         };
     }
 }
-static mut o_2: libcc2rs::LazyStatic<Fn_std_basic_string_char___int___Ops> =
-    libcc2rs::LazyStatic::new(|| unsafe {
+static mut o_2: std::cell::LazyCell<Fn_std_basic_string_char___int___Ops> =
+    std::cell::LazyCell::new(|| unsafe {
         Fn_std_basic_string_char___int___Ops {
             call: Some(
                 |__return: *mut Vec<libc::c_char>, mut p: *mut ::libc::c_void, mut a: i32| unsafe {
@@ -617,7 +619,7 @@ static mut o_2: libcc2rs::LazyStatic<Fn_std_basic_string_char___int___Ops> =
             ),
         }
     });
-static mut o_3: libcc2rs::LazyStatic<Fn_int__int___Ops> = libcc2rs::LazyStatic::new(|| unsafe {
+static mut o_3: std::cell::LazyCell<Fn_int__int___Ops> = std::cell::LazyCell::new(|| unsafe {
     Fn_int__int___Ops {
         call: Some(|mut p: *mut ::libc::c_void, mut a: i32| -> i32 {
             unsafe {
@@ -640,7 +642,7 @@ static mut o_3: libcc2rs::LazyStatic<Fn_int__int___Ops> = libcc2rs::LazyStatic::
         ),
     }
 });
-static mut o_4: libcc2rs::LazyStatic<Fn_int__int___Ops> = libcc2rs::LazyStatic::new(|| unsafe {
+static mut o_4: std::cell::LazyCell<Fn_int__int___Ops> = std::cell::LazyCell::new(|| unsafe {
     Fn_int__int___Ops {
         call: Some(|mut p: *mut ::libc::c_void, mut a: i32| -> i32 {
             unsafe {

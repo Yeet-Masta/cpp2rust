@@ -6,10 +6,10 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-libcc2rs::shared_static!(
+thread_local!(
     pub static scaled_calls_0: Value<i32> = Rc::new(RefCell::new(0_i32));
 );
-libcc2rs::shared_static!(
+thread_local!(
     pub static rate_1: Value<i32> = Rc::new(RefCell::new(1));
 );
 pub fn scaled_2(mut amount: i32) -> i32 {
@@ -30,7 +30,7 @@ pub fn test_4() {
     assert!(({ total_3(5,) }) == 5);
     assert!(scaled_calls_0.with(|rc| *rc.borrow()) == 1);
 }
-libcc2rs::shared_static!(
+thread_local!(
     pub static next_ticket_calls_5: Value<i32> = Rc::new(RefCell::new(0_i32));
 );
 pub fn next_ticket_6() -> i32 {
@@ -48,10 +48,10 @@ pub fn test_8() {
     assert!(({ issue_7({ next_ticket_6() },) }) == 200);
     assert!(next_ticket_calls_5.with(|rc| *rc.borrow()) == 2);
 }
-libcc2rs::shared_static!(
+thread_local!(
     pub static step_9: Value<i32> = Rc::new(RefCell::new(100));
 );
-libcc2rs::shared_static!(
+thread_local!(
     pub static step_10: Value<i32> = Rc::new(RefCell::new(4));
 );
 #[derive(TypeTraits)]
@@ -111,7 +111,7 @@ pub fn test_11() {
     );
     assert!(step_9.with(|rc| *rc.borrow()) == 100);
 }
-libcc2rs::shared_static!(
+thread_local!(
     pub static defaults_evaluated_12: Value<i32> = Rc::new(RefCell::new(0_i32));
 );
 pub fn count_default_13() -> i32 {
@@ -134,7 +134,7 @@ impl p9_evaluated_each_time_called_Widget {
         field!(this, id).write(id);
     }
 }
-libcc2rs::shared_static!(
+thread_local!(
     static base_15: Value<i32> = Rc::new(RefCell::new(10));
 );
 pub type anon_16 = u32;

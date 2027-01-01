@@ -874,7 +874,7 @@ impl std_map_Bag__int__std_less_Bag___std_allocator_std_pair_const_Bag__int___ {
         return;
     }
 }
-libcc2rs::shared_static!(
+thread_local!(
     pub static copies_18: Value<i32> = Rc::new(RefCell::new(0));
 );
 #[derive(TypeTraits)]

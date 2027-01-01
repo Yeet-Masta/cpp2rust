@@ -52,14 +52,14 @@ pub unsafe fn subscript_ptr_casts_on_arr_ref_4(a: *mut [i32; 2], ca: *const [i32
     (*((*a).as_mut_ptr() as *mut u32).offset((0) as isize)) = 77_u32;
     return ((u).wrapping_add(s as u32)).wrapping_add(c as u32);
 }
-pub static mut side_count_5: libcc2rs::LazyStatic<i32> = libcc2rs::LazyStatic::new(|| unsafe { 0 });
+pub static mut side_count_5: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 pub unsafe fn counted_ref_6(x: LvalueRef<i32>) -> LvalueRef<i32> {
     let x = x.as_ptr() as *mut i32;
-    (*libcc2rs::LazyStatic::get(&raw mut side_count_5)).prefix_inc();
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut side_count_5)).prefix_inc();
     return LvalueRef::bind(x);
 }
 pub unsafe fn counted_arr_7(a: *mut [i32; 2]) -> *mut [i32; 2] {
-    (*libcc2rs::LazyStatic::get(&raw mut side_count_5)).prefix_inc();
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut side_count_5)).prefix_inc();
     return a;
 }
 pub unsafe fn test_reference_casts_8() {
@@ -224,7 +224,7 @@ pub unsafe fn test_reference_casts_8() {
     let roundtrip: *mut i32 = &raw mut (*(&raw mut x as *mut u32)) as *mut i32;
     (*roundtrip) = 204;
     assert!((x) == (204));
-    (*libcc2rs::LazyStatic::get(&raw mut side_count_5)) = 0;
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut side_count_5)) = 0;
     match (
         { 1_u32 },
         &mut (*(&raw mut (*((counted_ref_6(LvalueRef::bind(&mut a))).as_ptr() as *mut i32))
@@ -234,12 +234,16 @@ pub unsafe fn test_reference_casts_8() {
             (*__tmp_1) = (*__tmp_1).wrapping_add(__tmp_0);
         }
     };
-    assert!(((*libcc2rs::LazyStatic::get(&raw mut side_count_5)) == (1)) && ((a) == (13)));
+    assert!(
+        ((*std::cell::LazyCell::force_mut(&mut *&raw mut side_count_5)) == (1)) && ((a) == (13))
+    );
     (*(&raw mut (*((counted_ref_6(LvalueRef::bind(&mut a))).as_ptr() as *mut i32)) as *mut u32))
         .prefix_inc();
-    assert!(((*libcc2rs::LazyStatic::get(&raw mut side_count_5)) == (2)) && ((a) == (14)));
+    assert!(
+        ((*std::cell::LazyCell::force_mut(&mut *&raw mut side_count_5)) == (2)) && ((a) == (14))
+    );
     &((*(&raw mut (*counted_arr_7(&mut arr)) as *mut [u32; 2]))[(1) as usize]);
-    assert!((*libcc2rs::LazyStatic::get(&raw mut side_count_5)) == (3));
+    assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut side_count_5)) == (3));
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -249,8 +253,8 @@ pub unsafe fn test_reference_casts_8() {
 pub struct WithMatrix {
     pub m: [[i32; 2]; 2],
 }
-pub static mut matrix_9: libcc2rs::LazyStatic<[[i32; 2]; 2]> =
-    libcc2rs::LazyStatic::new(|| unsafe { [[1, 2], [3, 4]] });
+pub static mut matrix_9: std::cell::LazyCell<[[i32; 2]; 2]> =
+    std::cell::LazyCell::new(|| unsafe { [[1, 2], [3, 4]] });
 pub unsafe fn sum_matrix_10(m: *const [[u32; 2]; 2]) -> u32 {
     return ((((*m)[(0) as usize][(0) as usize]).wrapping_add((*m)[(0) as usize][(1) as usize]))
         .wrapping_add((*m)[(1) as usize][(0) as usize]))
@@ -306,9 +310,12 @@ pub unsafe fn test_arrays_of_arrays_12() {
     assert!((s.m[(1) as usize][(0) as usize]) == (7));
     assert!(((*(&raw mut s.m as *mut [u32; 4]))[(2) as usize]) == (7_u32));
     assert!((*(&raw mut s.m[(1) as usize] as *mut u32)) == (7_u32));
-    (*(&raw mut (*libcc2rs::LazyStatic::get(&raw mut matrix_9)) as *mut [[u32; 2]; 2]))
-        [(1) as usize][(1) as usize] = 8_u32;
-    assert!(((*libcc2rs::LazyStatic::get(&raw mut matrix_9))[(1) as usize][(1) as usize]) == (8));
+    (*(&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut matrix_9))
+        as *mut [[u32; 2]; 2]))[(1) as usize][(1) as usize] = 8_u32;
+    assert!(
+        ((*std::cell::LazyCell::force_mut(&mut *&raw mut matrix_9))[(1) as usize][(1) as usize])
+            == (8)
+    );
     let mut line: [i32; 4] = [1, 2, 3, 4];
     let w: *mut [[u16; 2]; 4] = &raw mut line as *mut [[u16; 2]; 4];
     assert!(
@@ -362,13 +369,13 @@ pub unsafe fn test_parentheses_and_pointers_15() {
     let mut whole: *mut [u32; 2] = &raw mut a as *mut [u32; 2];
     (*whole)[(1) as usize] = 12_u32;
     assert!((a[(1) as usize]) == (12));
-    libcc2rs::LazyStatic::get(&raw mut lit_16);
+    std::cell::LazyCell::force(&*&raw const lit_16);
     assert!(
-        ((*(*libcc2rs::LazyStatic::get(&raw mut lit_16)))[(2) as usize] as i32)
+        ((*(*std::cell::LazyCell::force_mut(&mut *&raw mut lit_16)))[(2) as usize] as i32)
             == (('c' as libc::c_char) as i32)
     );
 }
-static mut lit_16: libcc2rs::LazyStatic<*const [u8; 4]> = libcc2rs::LazyStatic::new(|| unsafe {
+static mut lit_16: std::cell::LazyCell<*const [u8; 4]> = std::cell::LazyCell::new(|| unsafe {
     c"abc".as_ptr().cast::<[libc::c_char; 4]>() as *const [u8; 4]
 });
 pub fn main() {
@@ -395,6 +402,6 @@ unsafe fn main_0() -> i32 {
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {
-    libcc2rs::LazyStatic::get(&raw mut side_count_5);
-    libcc2rs::LazyStatic::get(&raw mut matrix_9);
+    std::cell::LazyCell::force(&*&raw const side_count_5);
+    std::cell::LazyCell::force(&*&raw const matrix_9);
 }

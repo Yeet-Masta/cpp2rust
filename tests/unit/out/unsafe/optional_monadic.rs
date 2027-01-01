@@ -404,8 +404,8 @@ pub struct std_nullopt_t {
 impl std_nullopt_t {
     pub unsafe fn constructor_1(this: *mut Self, mut _a0: i32) {}
 }
-pub static mut nullopt_11: libcc2rs::LazyStatic<std_nullopt_t> =
-    libcc2rs::LazyStatic::new(|| unsafe {
+pub static mut nullopt_11: std::cell::LazyCell<std_nullopt_t> =
+    std::cell::LazyCell::new(|| unsafe {
         {
             let mut __v: std_nullopt_t = ZeroInitialization::zero_init();
             std_nullopt_t::constructor_1(&raw mut __v, 0);
@@ -996,7 +996,10 @@ pub unsafe fn parse_12(__return: *mut std_optional_int_, s: LvalueRef<Const<Vec<
     if ((__decomp_13.ec) != (0_i32))
         || ((__decomp_13.ptr) != ((*s).as_ptr().offset(((*s).len() - 1) as isize)))
     {
-        std_optional_int_::constructor_2(__return, *libcc2rs::LazyStatic::get(&raw mut nullopt_11));
+        std_optional_int_::constructor_2(
+            __return,
+            *std::cell::LazyCell::force_mut(&mut *&raw mut nullopt_11),
+        );
         return;
     }
     std_optional_int_::constructor_6_1(__return, RvalueRef::bind(&mut v));
@@ -1091,8 +1094,8 @@ unsafe fn main_0() -> i32 {
                                                     } else {
                                                         std_optional_double_::constructor_2(
                                                             __return,
-                                                            *libcc2rs::LazyStatic::get(
-                                                                &raw mut nullopt_11,
+                                                            *std::cell::LazyCell::force_mut(
+                                                                &mut *&raw mut nullopt_11,
                                                             ),
                                                         );
                                                     }
@@ -1347,5 +1350,5 @@ impl MoveAssignable for std_unique_ptr_int__std_default_delete_int__ {
     }
 }
 pub unsafe fn __cpp2rust_init_globals() {
-    libcc2rs::LazyStatic::get(&raw mut nullopt_11);
+    std::cell::LazyCell::force(&*&raw const nullopt_11);
 }

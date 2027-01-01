@@ -30,6 +30,8 @@ enum Memory {
     },
     // Where open_memstream stores its buffer and the length of it.
     Growing(Ptr<Ptr<i8>>, Ptr<usize>),
+    // The same for open_wmemstream.
+    GrowingWide(Ptr<Ptr<i32>>, Ptr<usize>),
 }
 
 impl CFile {
@@ -247,6 +249,22 @@ impl CFile {
                 size.write(contents.len().min(self.tell().max(0) as usize));
                 buffer.write(Ptr::alloc_c_str(&contents));
             }
+            Some(Memory::GrowingWide(buffer, size)) => {
+                let mut bytes = self.contents();
+                let end = self.tell().max(0) as usize;
+                let rest = bytes.split_off(end.min(bytes.len()));
+                let mut characters = crate::decode_characters(&bytes);
+                size.write(characters.len());
+                characters.extend(crate::decode_characters(&rest));
+                characters.push(0);
+                crate::c_free(buffer.read().to_any());
+                let memory = crate::c_malloc(characters.len() * size_of::<i32>());
+                let memory = memory.reinterpret_cast::<i32>();
+                for (i, c) in characters.into_iter().enumerate() {
+                    memory.offset(i).write(c);
+                }
+                buffer.write(memory);
+            }
         }
         0
     }
@@ -255,6 +273,8 @@ impl CFile {
         self.flush();
         if let Some(Memory::Growing(buffer, size)) = &self.memory {
             // The rest of the buffer is dropped.
+            buffer.read().offset(size.read()).write(0);
+        } else if let Some(Memory::GrowingWide(buffer, size)) = &self.memory {
             buffer.read().offset(size.read()).write(0);
         }
         FdRegistry::close(self.fd)
@@ -399,6 +419,16 @@ pub fn c_open_memstream(buffer: Ptr<Ptr<i8>>, size: Ptr<usize>) -> Ptr<CFile> {
         buffer.write(Ptr::null());
         size.write(0);
         stream.with_mut(|file| file.memory = Some(Memory::Growing(buffer, size)));
+    }
+    stream
+}
+
+pub fn c_open_wmemstream(buffer: Ptr<Ptr<i32>>, size: Ptr<usize>) -> Ptr<CFile> {
+    let stream = c_tmpfile();
+    if !stream.is_null() {
+        buffer.write(Ptr::null());
+        size.write(0);
+        stream.with_mut(|file| file.memory = Some(Memory::GrowingWide(buffer, size)));
     }
     stream
 }

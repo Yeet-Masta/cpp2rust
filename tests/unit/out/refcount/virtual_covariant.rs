@@ -931,7 +931,7 @@ impl Destructible for Node {
         Self::delete_virtual(this)
     }
 }
-libcc2rs::shared_static!(
+thread_local!(
     static s_16: Value<Vec<i8>> = {
         let __static: Value<Vec<i8>> = Rc::new(RefCell::new({
             let mut __bytes = (Ptr::<i8>::from_string_literal(b"node")).to_c_bytes();
@@ -2186,7 +2186,7 @@ impl Destructible for Log {
         Self::delete_virtual(this)
     }
 }
-libcc2rs::shared_static!(
+thread_local!(
     pub static cnt_19: Value<i32> = Rc::new(RefCell::new(0));
 );
 #[derive(TypeTraits)]

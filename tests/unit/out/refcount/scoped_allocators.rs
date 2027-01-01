@@ -102,7 +102,7 @@ pub struct std_piecewise_construct_t {}
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(1)]
 pub struct std_allocator_arg_t {}
-libcc2rs::shared_static!(
+thread_local!(
     pub static allocator_arg_0: Value<std_allocator_arg_t> =
         Rc::new(RefCell::new(<std_allocator_arg_t>::default()));
 );

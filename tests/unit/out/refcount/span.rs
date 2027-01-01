@@ -109,22 +109,22 @@ pub fn operator_eq_0(
         { std_reverse_iterator_int_ptr_::base(LvalueRef::bind((b).clone())) }
     };
 }
-libcc2rs::shared_static!(
+thread_local!(
     pub static disable_sized_range_1: Value<bool> = Rc::new(RefCell::new(false));
 );
-libcc2rs::shared_static!(
+thread_local!(
     pub static disable_sized_range_2: Value<bool> = Rc::new(RefCell::new(false));
 );
-libcc2rs::shared_static!(
+thread_local!(
     pub static disable_sized_range_3: Value<bool> = Rc::new(RefCell::new(false));
 );
-libcc2rs::shared_static!(
+thread_local!(
     pub static disable_sized_range_4: Value<bool> = Rc::new(RefCell::new(false));
 );
-libcc2rs::shared_static!(
+thread_local!(
     pub static disable_sized_range_5: Value<bool> = Rc::new(RefCell::new(false));
 );
-libcc2rs::shared_static!(
+thread_local!(
     pub static dynamic_extent_6: Value<usize> = Rc::new(RefCell::new(-1_i32 as usize));
 );
 impl std_span_const_int__18446744073709551615_ {
@@ -430,7 +430,7 @@ impl std_span_int__4_ {
         field!(this, size_).write(4_u64 as usize);
     }
 }
-libcc2rs::shared_static!(
+thread_local!(
     pub static extent_11: Value<usize> = Rc::new(RefCell::new(4_u64 as usize));
 );
 #[derive(TypeTraits)]

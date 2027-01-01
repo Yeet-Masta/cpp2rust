@@ -1822,8 +1822,8 @@ pub unsafe fn __read_clock_38(mut id: i32) -> std_chrono_duration_long__std_rati
         }
     };
 }
-pub static mut is_steady_39: libcc2rs::LazyStatic<bool> =
-    libcc2rs::LazyStatic::new(|| unsafe { false });
+pub static mut is_steady_39: std::cell::LazyCell<bool> =
+    std::cell::LazyCell::new(|| unsafe { false });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -1972,8 +1972,8 @@ pub struct std_chrono_local_t {
 pub struct std_chrono_last_spec {
     __empty: EmptyObject,
 }
-pub static mut last_46: libcc2rs::LazyStatic<std_chrono_last_spec> =
-    libcc2rs::LazyStatic::new(|| unsafe { <std_chrono_last_spec>::default() });
+pub static mut last_46: std::cell::LazyCell<std_chrono_last_spec> =
+    std::cell::LazyCell::new(|| unsafe { <std_chrono_last_spec>::default() });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -4045,8 +4045,8 @@ pub unsafe fn __pow10_65(mut n: u32) -> i64 {
     }
     return value;
 }
-pub static mut fractional_width_66: libcc2rs::LazyStatic<u32> =
-    libcc2rs::LazyStatic::new(|| unsafe { __fractional_width_64(1000 as i64) });
+pub static mut fractional_width_66: std::cell::LazyCell<u32> =
+    std::cell::LazyCell::new(|| unsafe { __fractional_width_64(1000 as i64) });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -4107,16 +4107,16 @@ impl std_chrono_hh_mm_ss_std_chrono_duration_long__std_ratio_1__1000___ {
         panic!("ub: non-void function does not return a value")
     }
 }
-pub static mut February_68: libcc2rs::LazyStatic<std_chrono_month> =
-    libcc2rs::LazyStatic::new(|| unsafe {
+pub static mut February_68: std::cell::LazyCell<std_chrono_month> =
+    std::cell::LazyCell::new(|| unsafe {
         {
             let mut __v: std_chrono_month = ZeroInitialization::zero_init();
             std_chrono_month::constructor_2(&raw mut __v, 2_u32);
             __v
         }
     });
-pub static mut Thursday_69: libcc2rs::LazyStatic<std_chrono_weekday> =
-    libcc2rs::LazyStatic::new(|| unsafe {
+pub static mut Thursday_69: std::cell::LazyCell<std_chrono_weekday> =
+    std::cell::LazyCell::new(|| unsafe {
         {
             let mut __v: std_chrono_weekday = ZeroInitialization::zero_init();
             std_chrono_weekday::constructor_2(&raw mut __v, 4_u32);
@@ -4215,13 +4215,15 @@ unsafe fn main_0() -> i32 {
                     temporary!(__tmp_215 = operator_literal_y_70(2023_u64,));
                     operator_div_60(
                         LvalueRef::bind(&mut __tmp_215),
-                        LvalueRef::bind(&(*libcc2rs::LazyStatic::get(&raw mut February_68))),
+                        LvalueRef::bind(
+                            &(*std::cell::LazyCell::force_mut(&mut *&raw mut February_68)),
+                        ),
                     )
                 }
             );
             operator_div_63(
                 LvalueRef::bind(&mut __tmp_214),
-                *libcc2rs::LazyStatic::get(&raw mut last_46),
+                *std::cell::LazyCell::force_mut(&mut *&raw mut last_46),
             )
         }
     };
@@ -4256,7 +4258,7 @@ unsafe fn main_0() -> i32 {
                         std_chrono_weekday::constructor_3(&raw mut __tmp_218, LvalueRef::bind(&s))
                     ))),
                 ),
-                LvalueRef::bind(&(*libcc2rs::LazyStatic::get(&raw mut Thursday_69))),
+                LvalueRef::bind(&(*std::cell::LazyCell::force_mut(&mut *&raw mut Thursday_69))),
             ) as i32,
         )
     };
@@ -4396,9 +4398,9 @@ unsafe fn main_0() -> i32 {
     0
 }
 pub unsafe fn __cpp2rust_init_globals() {
-    libcc2rs::LazyStatic::get(&raw mut is_steady_39);
-    libcc2rs::LazyStatic::get(&raw mut last_46);
-    libcc2rs::LazyStatic::get(&raw mut fractional_width_66);
-    libcc2rs::LazyStatic::get(&raw mut February_68);
-    libcc2rs::LazyStatic::get(&raw mut Thursday_69);
+    std::cell::LazyCell::force(&*&raw const is_steady_39);
+    std::cell::LazyCell::force(&*&raw const last_46);
+    std::cell::LazyCell::force(&*&raw const fractional_width_66);
+    std::cell::LazyCell::force(&*&raw const February_68);
+    std::cell::LazyCell::force(&*&raw const Thursday_69);
 }

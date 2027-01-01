@@ -912,7 +912,7 @@ pub fn name_19(mut t: Tag_) -> Ptr<i8> {
     };
     panic!("ub: non-void function does not return a value")
 }
-libcc2rs::shared_static!(
+thread_local!(
     pub static kAll_20: Value<Flags> = Rc::new(RefCell::new({
         operator_bitor_16({ operator_bitor_16(Flags_A, Flags_B) }, Flags_C)
     }));

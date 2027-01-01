@@ -2519,10 +2519,10 @@ pub fn dbl_27(mut x: i32) -> i32 {
 pub fn neg_28(mut x: i32) -> i32 {
     return -x;
 }
-libcc2rs::shared_static!(
+thread_local!(
     pub static P1_29: Value<Box<[i8]>> = Rc::new(RefCell::new(i8::array_from_literal(b"p1\0")));
 );
-libcc2rs::shared_static!(
+thread_local!(
     pub static P2_30: Value<Box<[i8]>> = Rc::new(RefCell::new(i8::array_from_literal(b"p2\0")));
 );
 pub fn counter_31(__return: Ptr<std_shared_ptr_std_function_int_____>) {
@@ -3027,7 +3027,7 @@ pub struct Node_33 {
     #[byte_size(8)]
     pub next: Ptr<Node_33>,
 }
-libcc2rs::shared_static!(
+thread_local!(
     static first_34: Value<Ptr<Node_33>> = Rc::new(RefCell::new(Ptr::<Node_33>::null()));
 );
 impl Swappable for std___cpp2rust_tree_iterator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____std_vector_std_function_void__const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref____std_allocator_std_function_void__const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref_______false_ { fn swap ( t: LvalueRef<Self >, u: LvalueRef<Self >, ) { let t = t.as_pointer(); let u = u.as_pointer(); swap(((t ).clone()).bind_lvalue(), ((u ).clone()).bind_lvalue()) ;

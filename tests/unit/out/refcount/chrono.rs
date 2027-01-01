@@ -944,7 +944,7 @@ pub fn __read_clock_17(mut id: i32) -> std_chrono_duration_long__std_ratio_1__10
         }
     };
 }
-libcc2rs::shared_static!(
+thread_local!(
     pub static is_steady_18: Value<bool> = Rc::new(RefCell::new(false));
 );
 #[derive(TypeTraits)]
@@ -997,7 +997,7 @@ impl std_chrono_system_clock {
         };
     }
 }
-libcc2rs::shared_static!(
+thread_local!(
     pub static is_steady_19: Value<bool> = Rc::new(RefCell::new(true));
 );
 #[derive(TypeTraits)]

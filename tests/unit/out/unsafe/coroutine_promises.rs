@@ -334,7 +334,7 @@ impl std_coroutine_handle_std_noop_coroutine_promise_ {
     pub unsafe fn promise(this: LvalueRef<Const<Self>>) -> LvalueRef<std_noop_coroutine_promise> {
         let this = this.as_ptr() as *const std_coroutine_handle_std_noop_coroutine_promise_;
         return LvalueRef::bind(
-            &mut (*libcc2rs::LazyStatic::get(&raw mut __cpp2rust_noop_promise_5)),
+            &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut __cpp2rust_noop_promise_5)),
         );
     }
     pub unsafe fn address(this: LvalueRef<Const<Self>>) -> *mut ::libc::c_void {
@@ -531,8 +531,8 @@ impl Default for std_coroutine_handle_SymTask_promise_type_ {
 pub struct std_noop_coroutine_promise {
     __empty: EmptyObject,
 }
-pub static mut __cpp2rust_noop_promise_5: libcc2rs::LazyStatic<std_noop_coroutine_promise> =
-    libcc2rs::LazyStatic::new(|| unsafe { <std_noop_coroutine_promise>::default() });
+pub static mut __cpp2rust_noop_promise_5: std::cell::LazyCell<std_noop_coroutine_promise> =
+    std::cell::LazyCell::new(|| unsafe { <std_noop_coroutine_promise>::default() });
 pub unsafe fn noop_coroutine_6() -> std_coroutine_handle_std_noop_coroutine_promise_ {
     return <std_coroutine_handle_std_noop_coroutine_promise_>::default();
 }
@@ -838,8 +838,8 @@ impl std_out_of_range {
         (&raw mut (*this).__base.__base.__vptr).write(VPtr::new(&std_out_of_range::__VTABLE_0));
     }
 }
-pub static mut ready_7: libcc2rs::LazyStatic<CxxVector<std_coroutine_handle_void_>> =
-    libcc2rs::LazyStatic::new(|| unsafe {
+pub static mut ready_7: std::cell::LazyCell<CxxVector<std_coroutine_handle_void_>> =
+    std::cell::LazyCell::new(|| unsafe {
         {
             let __static: CxxVector<std_coroutine_handle_void_> = {
                 let mut __v: CxxVector<std_coroutine_handle_void_> =
@@ -848,22 +848,22 @@ pub static mut ready_7: libcc2rs::LazyStatic<CxxVector<std_coroutine_handle_void
                 __v
             };
             libcc2rs::register_static_destructor(|| {
-                Destructible::destroy(ReferenceBinding::bind_lvalue(libcc2rs::LazyStatic::get(
-                    &raw mut ready_7,
-                )))
+                Destructible::destroy(ReferenceBinding::bind_lvalue(
+                    std::cell::LazyCell::force_mut(&mut *&raw mut ready_7),
+                ))
             });
             __static
         }
     });
 pub unsafe fn drain_8() {
-    'loop_: while !((*libcc2rs::LazyStatic::get(&raw mut ready_7)).empty()) {
+    'loop_: while !((*std::cell::LazyCell::force_mut(&mut *&raw mut ready_7)).empty()) {
         object!(q, CxxVector<std_coroutine_handle_void_>, |q| {
             temporary!(__tmp_1: CxxVector<std_coroutine_handle_void_> = ZeroInitialization::zero_init());
             {
                 temporary!(__tmp_1, Constructor::construct(&raw mut __tmp_1, ()));
                 exchange_9(
                     q,
-                    LvalueRef::bind(&mut (*libcc2rs::LazyStatic::get(&raw mut ready_7))),
+                    LvalueRef::bind(&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut ready_7))),
                     RvalueRef::bind(&mut __tmp_1),
                 )
             }
@@ -899,7 +899,7 @@ impl Tick {
     pub unsafe fn await_suspend(this: LvalueRef<Const<Self>>, mut h: std_coroutine_handle_void_) {
         let this = this.as_ptr() as *const Tick;
         CxxVector::push_back(
-            (&mut (*libcc2rs::LazyStatic::get(&raw mut ready_7))).bind_lvalue(),
+            (&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut ready_7))).bind_lvalue(),
             h,
         );
     }
@@ -2654,6 +2654,6 @@ impl MoveAssignable
     }
 }
 pub unsafe fn __cpp2rust_init_globals() {
-    libcc2rs::LazyStatic::get(&raw mut __cpp2rust_noop_promise_5);
-    libcc2rs::LazyStatic::get(&raw mut ready_7);
+    std::cell::LazyCell::force(&*&raw const __cpp2rust_noop_promise_5);
+    std::cell::LazyCell::force(&*&raw const ready_7);
 }

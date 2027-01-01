@@ -522,8 +522,10 @@ static bool IsLibraryFunction(const clang::FunctionDecl *function) {
 
 bool Converter::IsForeignFunction(const clang::FunctionDecl *function) const {
   auto *proto = function->getType()->getAs<clang::FunctionProtoType>();
-  return proto && !proto->isVariadic() && function->isExternC() &&
-         IsLibraryFunction(function) && !IsUserDefinedDecl(function) &&
+  // The unsafe model passes variadic arguments as C does.
+  return proto && (!proto->isVariadic() || *keyword_unsafe_) &&
+         function->isExternC() && IsLibraryFunction(function) &&
+         !IsUserDefinedDecl(function) &&
          !Mapper::HasFunctionOfRuntime(function) && !function->isDefined() &&
          IsForeignResult(proto->getReturnType()) &&
          llvm::all_of(llvm::seq(function->getNumParams()),
@@ -552,6 +554,9 @@ std::string Converter::GetForeignFunction(const clang::FunctionDecl *function) {
         GetUnboxedTypeAsString(
             function->getParamDecl(i)->getType().getUnqualifiedType()),
         GetForeignExtent(function, i));
+  }
+  if (function->isVariadic()) {
+    params += "...";
   }
   auto type = function->getReturnType();
   auto name = std::format("{}_foreign", function->getName().str());
@@ -5036,6 +5041,9 @@ Converter::CallInfo Converter::CollectCallInfo(clang::CallExpr *expr) {
           clang::IgnoreExprNodes(callee, clang::IgnoreParensSingleStep,
                                  clang::IgnoreImplicitCastsSingleStep));
   info.is_libc_passthrough = RuleRegistry::IsLibcPassthrough(ctx_, expr);
+  info.has_list_of_variadic_args =
+      !info.is_libc_passthrough &&
+      (!function || info.is_fn_ptr_call || !IsForeignFunction(function));
 
   for (unsigned i = 0; i < num_named_params && i < num_args; ++i) {
     auto *arg = expr->getArg(i + arg_begin);
@@ -5273,12 +5281,12 @@ void Converter::EmitArgList(const CallInfo &info) {
   }
 
   if (info.is_variadic) {
-    bool as_list = !info.is_libc_passthrough || info.passes_long_double;
-    if (!info.is_libc_passthrough) {
+    bool as_list = info.has_list_of_variadic_args || info.passes_long_double;
+    if (info.has_list_of_variadic_args) {
       StrCat("Box::new");
     }
     {
-      PushParen box(*this, !info.is_libc_passthrough);
+      PushParen box(*this, info.has_list_of_variadic_args);
       PushBracket push(*this, as_list);
       EmitVariadicArgs(info.variadic_args, as_list);
     }
@@ -6375,8 +6383,10 @@ void Converter::ConvertComplexCast(clang::CastExpr *expr) {
 static std::string GetRawBorrow(std::string value) {
   auto borrowed = llvm::StringRef(value).ltrim("( ");
   auto parens = value.substr(0, value.size() - borrowed.size());
+  // An array literal isn't a place.
   if (!borrowed.consume_front("&") ||
-      (borrowed = borrowed.ltrim()).starts_with("raw ")) {
+      (borrowed = borrowed.ltrim()).starts_with("raw ") ||
+      borrowed.starts_with("[")) {
     return value;
   }
   bool is_mut = borrowed.consume_front("mut ");
@@ -7431,6 +7441,36 @@ bool Converter::VisitBinaryConditionalOperator(
   return false;
 }
 
+namespace {
+// Whether the value of the expression may be that of an assignment or of an
+// increment, which has none in Rust, or a place, where the program doesn't use
+// it.
+bool IsAssignmentInBranch(const clang::Expr *expr) {
+  expr = expr->IgnoreParenImpCasts();
+  if (auto *conditional = clang::dyn_cast<clang::ConditionalOperator>(expr)) {
+    return IsAssignmentInBranch(conditional->getTrueExpr()) ||
+           IsAssignmentInBranch(conditional->getFalseExpr());
+  }
+  if (auto *block = clang::dyn_cast<clang::StmtExpr>(expr)) {
+    auto *body = block->getSubStmt();
+    auto *tail = body->body_empty()
+                     ? nullptr
+                     : clang::dyn_cast<clang::Expr>(body->body_back());
+    return tail && IsAssignmentInBranch(tail);
+  }
+  if (auto *call = clang::dyn_cast<clang::CXXOperatorCallExpr>(expr)) {
+    return call->isAssignmentOp();
+  }
+  if (auto *unary = clang::dyn_cast<clang::UnaryOperator>(expr)) {
+    return unary->isIncrementDecrementOp();
+  }
+  auto *binary = clang::dyn_cast<clang::BinaryOperator>(expr);
+  return binary &&
+         (binary->isAssignmentOp() ||
+          (binary->isCommaOp() && IsAssignmentInBranch(binary->getRHS())));
+}
+} // namespace
+
 bool Converter::VisitConditionalOperator(clang::ConditionalOperator *expr) {
   if (in_place_.expr == expr) {
     ConvertConditionalIntoStorage(expr);
@@ -7448,10 +7488,16 @@ bool Converter::VisitConditionalOperator(clang::ConditionalOperator *expr) {
   }
   ScopedValue outlive(temporaries_outlive_block_,
                       temporaries_outlive_block_ || MayReferToObject(expr));
+  bool is_statement =
+      expr->getType()->isVoidType() || (isVoid() && IsAssignmentInBranch(expr));
   auto branch = [&](clang::Expr *branch_expr) {
     PushBrace brace(*this);
+    if (is_statement && !branch_expr->getType()->isVoidType() &&
+        !branch_expr->HasSideEffects(ctx_)) {
+      return;
+    }
     ConvertConditionalBranch(branch_expr, expr->getType());
-    if (expr->getType()->isVoidType()) {
+    if (is_statement) {
       StrCat(token::kSemiColon);
     }
   };
@@ -8342,6 +8388,37 @@ bool IsZeroInitList(const clang::InitListExpr *list, clang::ASTContext &ctx) {
            value.Val.isInt() && value.Val.getInt() == 0;
   });
 }
+
+// The value of the last scalar that isn't zero.
+int64_t GetLastNonZero(const clang::InitListExpr *list,
+                       clang::ASTContext &ctx) {
+  for (auto *init : llvm::reverse(list->inits())) {
+    init = init->IgnoreParenImpCasts();
+    if (auto *inner = clang::dyn_cast<clang::InitListExpr>(init)) {
+      if (auto value = GetLastNonZero(inner, ctx)) {
+        return value;
+      }
+      continue;
+    }
+    clang::Expr::EvalResult value;
+    if (!clang::isa<clang::ImplicitValueInitExpr>(init) &&
+        !init->isValueDependent() && init->EvaluateAsRValue(value, ctx) &&
+        value.Val.isInt() && value.Val.getInt() != 0) {
+      return value.Val.getInt().getExtValue();
+    }
+  }
+  return 0;
+}
+
+// The function of the runtime for the initializers of locks that aren't of the
+// default kind, such as PTHREAD_RECURSIVE_MUTEX_INITIALIZER_NP, or nothing.
+llvm::StringRef GetLockInitializer(const clang::RecordDecl *record) {
+  auto *name = record->getTypedefNameForAnonDecl();
+  return !name                                   ? ""
+         : name->getName() == "pthread_mutex_t"  ? "mutex_of_kind"
+         : name->getName() == "pthread_rwlock_t" ? "rwlock_of_kind"
+                                                 : "";
+}
 } // namespace
 
 void Converter::ConvertRecordInitList(clang::InitListExpr *expr,
@@ -8365,6 +8442,12 @@ void Converter::ConvertRecordInitList(clang::InitListExpr *expr,
     if (!cxx || cxx->isCLike()) {
       if (IsZeroInitList(expr, ctx_)) {
         StrCat(GetDefaultAsString(qual_type));
+        return;
+      }
+      if (auto lock = GetLockInitializer(record); !lock.empty()) {
+        StrCat(std::format("libcc2rs::{}{}({})",
+                           *keyword_unsafe_ ? "unsafe_" : "", lock.str(),
+                           GetLastNonZero(expr, ctx_)));
         return;
       }
     }

@@ -505,8 +505,8 @@ pub struct std_piecewise_construct_t {
 pub struct std_allocator_arg_t {
     __empty: EmptyObject,
 }
-pub static mut allocator_arg_0: libcc2rs::LazyStatic<std_allocator_arg_t> =
-    libcc2rs::LazyStatic::new(|| unsafe { <std_allocator_arg_t>::default() });
+pub static mut allocator_arg_0: std::cell::LazyCell<std_allocator_arg_t> =
+    std::cell::LazyCell::new(|| unsafe { <std_allocator_arg_t>::default() });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -1199,7 +1199,7 @@ impl Destructible for std___cpp2rust_allocation_std___cpp2rust_tree_node_std_pai
         {
             {
                 let __p: *mut std___cpp2rust_list_node_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char___  = (  allocation . object as *mut ::libc::c_void   ).cast();
-                std___cpp2rust_list_node_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char___::constructor_2_1(__p,  *libcc2rs::LazyStatic::get(&raw mut allocator_arg_0)  , LvalueRef::bind( (std___cpp2rust_passes_allocator_std_pmr_polymorphic_allocator_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char____::get ( LvalueRef ::bind ( allocator ) , ) ).as_ptr() as *const std_pmr_polymorphic_allocator_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char___   ), args ) ;
+                std___cpp2rust_list_node_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char___::constructor_2_1(__p,  *std::cell::LazyCell::force_mut(&mut *&raw mut allocator_arg_0)  , LvalueRef::bind( (std___cpp2rust_passes_allocator_std_pmr_polymorphic_allocator_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char____::get ( LvalueRef ::bind ( allocator ) , ) ).as_ptr() as *const std_pmr_polymorphic_allocator_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char___   ), args ) ;
                 __p
             };
         }
@@ -1214,7 +1214,7 @@ impl Destructible for std___cpp2rust_allocation_std___cpp2rust_tree_node_std_pai
         {
             {
                 let __p: *mut std___cpp2rust_list_node_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char___  = (  allocation . object as *mut ::libc::c_void   ).cast();
-                std___cpp2rust_list_node_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char___::constructor_2_2(__p,  *libcc2rs::LazyStatic::get(&raw mut allocator_arg_0)  , LvalueRef::bind( (std___cpp2rust_passes_allocator_std_pmr_polymorphic_allocator_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char____::get ( LvalueRef ::bind ( allocator ) , ) ).as_ptr() as *const std_pmr_polymorphic_allocator_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char___   ), LvalueRef::bind(args )) ;
+                std___cpp2rust_list_node_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char___::constructor_2_2(__p,  *std::cell::LazyCell::force_mut(&mut *&raw mut allocator_arg_0)  , LvalueRef::bind( (std___cpp2rust_passes_allocator_std_pmr_polymorphic_allocator_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char____::get ( LvalueRef ::bind ( allocator ) , ) ).as_ptr() as *const std_pmr_polymorphic_allocator_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char___   ), LvalueRef::bind(args )) ;
                 __p
             };
         }
@@ -1230,7 +1230,7 @@ impl Destructible for std___cpp2rust_allocation_std___cpp2rust_tree_node_std_pai
         {
             {
                 let __p: *mut std___cpp2rust_tree_node_std_pair_const_int__std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char____  = (  allocation . object as *mut ::libc::c_void   ).cast();
-                std___cpp2rust_tree_node_std_pair_const_int__std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char____::constructor_3_1(__p,  *libcc2rs::LazyStatic::get(&raw mut allocator_arg_0)  , LvalueRef::bind( (std___cpp2rust_passes_allocator_std_pmr_polymorphic_allocator_std_pair_const_int__std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char_____::get ( LvalueRef ::bind ( allocator ) , ) ).as_ptr() as *const std_pmr_polymorphic_allocator_std_pair_const_int__std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char____   ), RvalueRef::bind(args_1 ), RvalueRef::bind(args_2 )) ;
+                std___cpp2rust_tree_node_std_pair_const_int__std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char____::constructor_3_1(__p,  *std::cell::LazyCell::force_mut(&mut *&raw mut allocator_arg_0)  , LvalueRef::bind( (std___cpp2rust_passes_allocator_std_pmr_polymorphic_allocator_std_pair_const_int__std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char_____::get ( LvalueRef ::bind ( allocator ) , ) ).as_ptr() as *const std_pmr_polymorphic_allocator_std_pair_const_int__std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char____   ), RvalueRef::bind(args_1 ), RvalueRef::bind(args_2 )) ;
                 __p
             };
         }
@@ -1246,7 +1246,7 @@ impl Destructible for std___cpp2rust_allocation_std___cpp2rust_tree_node_std_pai
         {
             {
                 let __p: *mut std___cpp2rust_tree_node_std_pair_const_int__std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char____  = (  allocation . object as *mut ::libc::c_void   ).cast();
-                std___cpp2rust_tree_node_std_pair_const_int__std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char____::constructor_3_2(__p,  *libcc2rs::LazyStatic::get(&raw mut allocator_arg_0)  , LvalueRef::bind( (std___cpp2rust_passes_allocator_std_pmr_polymorphic_allocator_std_pair_const_int__std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char_____::get ( LvalueRef ::bind ( allocator ) , ) ).as_ptr() as *const std_pmr_polymorphic_allocator_std_pair_const_int__std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char____   ), RvalueRef::bind(args_1 ), RvalueRef::bind(args_2 ), args_3 ) ;
+                std___cpp2rust_tree_node_std_pair_const_int__std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char____::constructor_3_2(__p,  *std::cell::LazyCell::force_mut(&mut *&raw mut allocator_arg_0)  , LvalueRef::bind( (std___cpp2rust_passes_allocator_std_pmr_polymorphic_allocator_std_pair_const_int__std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char_____::get ( LvalueRef ::bind ( allocator ) , ) ).as_ptr() as *const std_pmr_polymorphic_allocator_std_pair_const_int__std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char____   ), RvalueRef::bind(args_1 ), RvalueRef::bind(args_2 ), args_3 ) ;
                 __p
             };
         }
@@ -1262,7 +1262,7 @@ impl Destructible for std___cpp2rust_allocation_std___cpp2rust_tree_node_std_pai
         {
             {
                 let __p: *mut std___cpp2rust_tree_node_std_pair_const_int__std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char____  = (  allocation . object as *mut ::libc::c_void   ).cast();
-                std___cpp2rust_tree_node_std_pair_const_int__std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char____::constructor_3_3(__p,  *libcc2rs::LazyStatic::get(&raw mut allocator_arg_0)  , LvalueRef::bind( (std___cpp2rust_passes_allocator_std_pmr_polymorphic_allocator_std_pair_const_int__std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char_____::get ( LvalueRef ::bind ( allocator ) , ) ).as_ptr() as *const std_pmr_polymorphic_allocator_std_pair_const_int__std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char____   ), RvalueRef::bind(args_1 ), RvalueRef::bind(args_2 ), args_3 ) ;
+                std___cpp2rust_tree_node_std_pair_const_int__std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char____::constructor_3_3(__p,  *std::cell::LazyCell::force_mut(&mut *&raw mut allocator_arg_0)  , LvalueRef::bind( (std___cpp2rust_passes_allocator_std_pmr_polymorphic_allocator_std_pair_const_int__std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char_____::get ( LvalueRef ::bind ( allocator ) , ) ).as_ptr() as *const std_pmr_polymorphic_allocator_std_pair_const_int__std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char____   ), RvalueRef::bind(args_1 ), RvalueRef::bind(args_2 ), args_3 ) ;
                 __p
             };
         }
@@ -1281,7 +1281,7 @@ impl Destructible for std___cpp2rust_allocation_std___cpp2rust_tree_node_std_pai
         {
             {
                 let __p: *mut std___cpp2rust_tree_node_std_pair_const_int__std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char____  = (  allocation . object as *mut ::libc::c_void   ).cast();
-                std___cpp2rust_tree_node_std_pair_const_int__std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char____::constructor_3_4(__p,  *libcc2rs::LazyStatic::get(&raw mut allocator_arg_0)  , LvalueRef::bind( (std___cpp2rust_passes_allocator_std_pmr_polymorphic_allocator_std_pair_const_int__std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char_____::get ( LvalueRef ::bind ( allocator ) , ) ).as_ptr() as *const std_pmr_polymorphic_allocator_std_pair_const_int__std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char____   ), RvalueRef::bind(args )) ;
+                std___cpp2rust_tree_node_std_pair_const_int__std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char____::constructor_3_4(__p,  *std::cell::LazyCell::force_mut(&mut *&raw mut allocator_arg_0)  , LvalueRef::bind( (std___cpp2rust_passes_allocator_std_pmr_polymorphic_allocator_std_pair_const_int__std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char_____::get ( LvalueRef ::bind ( allocator ) , ) ).as_ptr() as *const std_pmr_polymorphic_allocator_std_pair_const_int__std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char____   ), RvalueRef::bind(args )) ;
                 __p
             };
         }
@@ -1298,7 +1298,7 @@ impl Destructible for std___cpp2rust_allocation_std___cpp2rust_tree_node_std_pai
         {
             {
                 let __p: *mut std___cpp2rust_hash_node_std_pair_const_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char____int__  = (  allocation . object as *mut ::libc::c_void   ).cast();
-                std___cpp2rust_hash_node_std_pair_const_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char____int__::constructor_3_1(__p,  *libcc2rs::LazyStatic::get(&raw mut allocator_arg_0)  , LvalueRef::bind( (std___cpp2rust_passes_allocator_std_pmr_polymorphic_allocator_std_pair_const_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char____int___::get ( LvalueRef ::bind ( allocator ) , ) ).as_ptr() as *const std_pmr_polymorphic_allocator_std_pair_const_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char____int__   ), RvalueRef::bind(args_1 ), RvalueRef::bind(args_2 )) ;
+                std___cpp2rust_hash_node_std_pair_const_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char____int__::constructor_3_1(__p,  *std::cell::LazyCell::force_mut(&mut *&raw mut allocator_arg_0)  , LvalueRef::bind( (std___cpp2rust_passes_allocator_std_pmr_polymorphic_allocator_std_pair_const_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char____int___::get ( LvalueRef ::bind ( allocator ) , ) ).as_ptr() as *const std_pmr_polymorphic_allocator_std_pair_const_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char____int__   ), RvalueRef::bind(args_1 ), RvalueRef::bind(args_2 )) ;
                 __p
             };
         }
@@ -1320,7 +1320,7 @@ pub unsafe fn __cpp2rust_new_node_24(
                     (allocation.object as *mut ::libc::c_void).cast();
                 std___cpp2rust_tree_node_int_::constructor_3_1(
                     __p,
-                    *libcc2rs::LazyStatic::get(&raw mut allocator_arg_0),
+                    *std::cell::LazyCell::force_mut(&mut *&raw mut allocator_arg_0),
                     LvalueRef::bind(
                         (std___cpp2rust_passes_allocator_std_pmr_polymorphic_allocator_int__::get(
                             LvalueRef::bind(allocator),
@@ -1351,7 +1351,7 @@ pub unsafe fn __cpp2rust_new_node_25(
                     (allocation.object as *mut ::libc::c_void).cast();
                 std___cpp2rust_forward_node_int_::constructor_2_1(
                     __p,
-                    *libcc2rs::LazyStatic::get(&raw mut allocator_arg_0),
+                    *std::cell::LazyCell::force_mut(&mut *&raw mut allocator_arg_0),
                     LvalueRef::bind(
                         (std___cpp2rust_passes_allocator_std_pmr_polymorphic_allocator_int__::get(
                             LvalueRef::bind(allocator),
@@ -1382,7 +1382,7 @@ pub unsafe fn __cpp2rust_new_node_26(
                     (allocation.object as *mut ::libc::c_void).cast();
                 std___cpp2rust_list_node_int_::constructor_2_1(
                     __p,
-                    *libcc2rs::LazyStatic::get(&raw mut allocator_arg_0),
+                    *std::cell::LazyCell::force_mut(&mut *&raw mut allocator_arg_0),
                     LvalueRef::bind(
                         (std___cpp2rust_passes_allocator_std_pmr_polymorphic_allocator_int__::get(
                             LvalueRef::bind(allocator),
@@ -1413,7 +1413,7 @@ pub unsafe fn __cpp2rust_new_node_27(
                     (allocation.object as *mut ::libc::c_void).cast();
                 std___cpp2rust_list_node_int_::constructor_2_2(
                     __p,
-                    *libcc2rs::LazyStatic::get(&raw mut allocator_arg_0),
+                    *std::cell::LazyCell::force_mut(&mut *&raw mut allocator_arg_0),
                     LvalueRef::bind(
                         (std___cpp2rust_passes_allocator_std_pmr_polymorphic_allocator_int__::get(
                             LvalueRef::bind(allocator),
@@ -1445,7 +1445,7 @@ pub unsafe fn __cpp2rust_new_node_28(
             {
                 let __p: *mut std___cpp2rust_tree_node_std_pair_const_int__int__ =
                     (allocation.object as *mut ::libc::c_void).cast();
-                std___cpp2rust_tree_node_std_pair_const_int__int__::constructor_3_1(__p,  *libcc2rs::LazyStatic::get(&raw mut allocator_arg_0)  , LvalueRef::bind( (std___cpp2rust_passes_allocator_std_pmr_polymorphic_allocator_std_pair_const_int__int___::get ( LvalueRef ::bind ( allocator ) , ) ).as_ptr() as *const std_pmr_polymorphic_allocator_std_pair_const_int__int__   ), RvalueRef::bind(args_1 ), LvalueRef::bind(args_2 )) ;
+                std___cpp2rust_tree_node_std_pair_const_int__int__::constructor_3_1(__p,  *std::cell::LazyCell::force_mut(&mut *&raw mut allocator_arg_0)  , LvalueRef::bind( (std___cpp2rust_passes_allocator_std_pmr_polymorphic_allocator_std_pair_const_int__int___::get ( LvalueRef ::bind ( allocator ) , ) ).as_ptr() as *const std_pmr_polymorphic_allocator_std_pair_const_int__int__   ), RvalueRef::bind(args_1 ), LvalueRef::bind(args_2 )) ;
                 __p
             };
         }
@@ -1464,7 +1464,7 @@ pub unsafe fn __cpp2rust_new_node_28(
         {
             {
                 let __p: *mut std___cpp2rust_tree_node_std_pair_const_int__std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char____  = (  allocation . object as *mut ::libc::c_void   ).cast();
-                std___cpp2rust_tree_node_std_pair_const_int__std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char____::constructor_3_5(__p,  *libcc2rs::LazyStatic::get(&raw mut allocator_arg_0)  , LvalueRef::bind( (std___cpp2rust_passes_allocator_std_pmr_polymorphic_allocator_std_pair_const_int__std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char_____::get ( LvalueRef ::bind ( allocator ) , ) ).as_ptr() as *const std_pmr_polymorphic_allocator_std_pair_const_int__std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char____   ), LvalueRef::bind(args )) ;
+                std___cpp2rust_tree_node_std_pair_const_int__std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char____::constructor_3_5(__p,  *std::cell::LazyCell::force_mut(&mut *&raw mut allocator_arg_0)  , LvalueRef::bind( (std___cpp2rust_passes_allocator_std_pmr_polymorphic_allocator_std_pair_const_int__std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char_____::get ( LvalueRef ::bind ( allocator ) , ) ).as_ptr() as *const std_pmr_polymorphic_allocator_std_pair_const_int__std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char____   ), LvalueRef::bind(args )) ;
                 __p
             };
         }
@@ -1485,7 +1485,7 @@ pub unsafe fn __cpp2rust_new_node_30(
             {
                 let __p: *mut std___cpp2rust_tree_node_std_pair_const_int__int__ =
                     (allocation.object as *mut ::libc::c_void).cast();
-                std___cpp2rust_tree_node_std_pair_const_int__int__::constructor_3_2(__p,  *libcc2rs::LazyStatic::get(&raw mut allocator_arg_0)  , LvalueRef::bind( (std___cpp2rust_passes_allocator_std_pmr_polymorphic_allocator_std_pair_const_int__int___::get ( LvalueRef ::bind ( allocator ) , ) ).as_ptr() as *const std_pmr_polymorphic_allocator_std_pair_const_int__int__   ), LvalueRef::bind(args )) ;
+                std___cpp2rust_tree_node_std_pair_const_int__int__::constructor_3_2(__p,  *std::cell::LazyCell::force_mut(&mut *&raw mut allocator_arg_0)  , LvalueRef::bind( (std___cpp2rust_passes_allocator_std_pmr_polymorphic_allocator_std_pair_const_int__int___::get ( LvalueRef ::bind ( allocator ) , ) ).as_ptr() as *const std_pmr_polymorphic_allocator_std_pair_const_int__int__   ), LvalueRef::bind(args )) ;
                 __p
             };
         }
@@ -1506,7 +1506,7 @@ pub unsafe fn __cpp2rust_new_node_31(
             {
                 let __p: *mut std___cpp2rust_tree_node_std_pair_const_int__int__ =
                     (allocation.object as *mut ::libc::c_void).cast();
-                std___cpp2rust_tree_node_std_pair_const_int__int__::constructor_3_3(__p,  *libcc2rs::LazyStatic::get(&raw mut allocator_arg_0)  , LvalueRef::bind( (std___cpp2rust_passes_allocator_std_pmr_polymorphic_allocator_std_pair_const_int__int___::get ( LvalueRef ::bind ( allocator ) , ) ).as_ptr() as *const std_pmr_polymorphic_allocator_std_pair_const_int__int__   ), RvalueRef::bind(args )) ;
+                std___cpp2rust_tree_node_std_pair_const_int__int__::constructor_3_3(__p,  *std::cell::LazyCell::force_mut(&mut *&raw mut allocator_arg_0)  , LvalueRef::bind( (std___cpp2rust_passes_allocator_std_pmr_polymorphic_allocator_std_pair_const_int__int___::get ( LvalueRef ::bind ( allocator ) , ) ).as_ptr() as *const std_pmr_polymorphic_allocator_std_pair_const_int__int__   ), RvalueRef::bind(args )) ;
                 __p
             };
         }
@@ -1528,7 +1528,7 @@ pub unsafe fn __cpp2rust_new_node_32(
                     (allocation.object as *mut ::libc::c_void).cast();
                 std___cpp2rust_tree_node_int_::constructor_3_2(
                     __p,
-                    *libcc2rs::LazyStatic::get(&raw mut allocator_arg_0),
+                    *std::cell::LazyCell::force_mut(&mut *&raw mut allocator_arg_0),
                     LvalueRef::bind(
                         (std___cpp2rust_passes_allocator_std_pmr_polymorphic_allocator_int__::get(
                             LvalueRef::bind(allocator),
@@ -1556,7 +1556,7 @@ pub unsafe fn __cpp2rust_new_node_32(
         {
             {
                 let __p: *mut std___cpp2rust_hash_node_std_pair_const_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char____int__  = (  allocation . object as *mut ::libc::c_void   ).cast();
-                std___cpp2rust_hash_node_std_pair_const_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char____int__::constructor_3_2(__p,  *libcc2rs::LazyStatic::get(&raw mut allocator_arg_0)  , LvalueRef::bind( (std___cpp2rust_passes_allocator_std_pmr_polymorphic_allocator_std_pair_const_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char____int___::get ( LvalueRef ::bind ( allocator ) , ) ).as_ptr() as *const std_pmr_polymorphic_allocator_std_pair_const_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char____int__   ), LvalueRef::bind(args )) ;
+                std___cpp2rust_hash_node_std_pair_const_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char____int__::constructor_3_2(__p,  *std::cell::LazyCell::force_mut(&mut *&raw mut allocator_arg_0)  , LvalueRef::bind( (std___cpp2rust_passes_allocator_std_pmr_polymorphic_allocator_std_pair_const_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char____int___::get ( LvalueRef ::bind ( allocator ) , ) ).as_ptr() as *const std_pmr_polymorphic_allocator_std_pair_const_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char____int__   ), LvalueRef::bind(args )) ;
                 __p
             };
         }
@@ -1575,7 +1575,7 @@ pub unsafe fn __cpp2rust_new_node_32(
         {
             {
                 let __p: *mut std___cpp2rust_hash_node_std_pair_const_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char____int__  = (  allocation . object as *mut ::libc::c_void   ).cast();
-                std___cpp2rust_hash_node_std_pair_const_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char____int__::constructor_3_3(__p,  *libcc2rs::LazyStatic::get(&raw mut allocator_arg_0)  , LvalueRef::bind( (std___cpp2rust_passes_allocator_std_pmr_polymorphic_allocator_std_pair_const_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char____int___::get ( LvalueRef ::bind ( allocator ) , ) ).as_ptr() as *const std_pmr_polymorphic_allocator_std_pair_const_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char____int__   ), RvalueRef::bind(args )) ;
+                std___cpp2rust_hash_node_std_pair_const_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char____int__::constructor_3_3(__p,  *std::cell::LazyCell::force_mut(&mut *&raw mut allocator_arg_0)  , LvalueRef::bind( (std___cpp2rust_passes_allocator_std_pmr_polymorphic_allocator_std_pair_const_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char____int___::get ( LvalueRef ::bind ( allocator ) , ) ).as_ptr() as *const std_pmr_polymorphic_allocator_std_pair_const_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char____int__   ), RvalueRef::bind(args )) ;
                 __p
             };
         }
@@ -3762,8 +3762,8 @@ pub unsafe fn operator_shl_89(
         })
     });
 }
-pub static mut npos_90: libcc2rs::LazyStatic<usize> =
-    libcc2rs::LazyStatic::new(|| unsafe { -1_i32 as usize });
+pub static mut npos_90: std::cell::LazyCell<usize> =
+    std::cell::LazyCell::new(|| unsafe { -1_i32 as usize });
 pub unsafe fn operator_eq_84(
     a: LvalueRef<
         Const<std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char__>,
@@ -4440,8 +4440,8 @@ pub const std_memory_order_acquire: std_memory_order = 2;
 pub const std_memory_order_release: std_memory_order = 3;
 pub const std_memory_order_acq_rel: std_memory_order = 4;
 pub const std_memory_order_seq_cst: std_memory_order = 5;
-pub static mut memory_order_seq_cst_100: libcc2rs::LazyStatic<std_memory_order> =
-    libcc2rs::LazyStatic::new(|| unsafe { std_memory_order_seq_cst });
+pub static mut memory_order_seq_cst_100: std::cell::LazyCell<std_memory_order> =
+    std::cell::LazyCell::new(|| unsafe { std_memory_order_seq_cst });
 impl std___cpp2rust_atomic_scalar_std_pmr_memory_resource_ptr__std___cpp2rust_atomic_object_std_pmr_memory_resource_ptr__ { pub unsafe fn constructor_2_1(this: *mut Self, value: LvalueRef<*mut std_pmr_memory_resource >, ) { let value =  value.as_ptr() as *mut *mut std_pmr_memory_resource  ; std___cpp2rust_atomic_object_std_pmr_memory_resource_ptr_::constructor_2(&raw mut (*this).__base, LvalueRef::bind(value )) ;
 } }
 #[repr(C)]
@@ -5124,9 +5124,9 @@ pub unsafe fn new_delete_resource_103() -> *mut std_pmr_memory_resource {
             __base
         ) as *mut std_pmr_memory_resource;
         libcc2rs::put_static_value(__static);
-        libcc2rs::LazyStatic::get(&raw mut resource_104);
+        std::cell::LazyCell::force(&*&raw const resource_104);
     });
-    return *libcc2rs::LazyStatic::get(&raw mut resource_104);
+    return *std::cell::LazyCell::force_mut(&mut *&raw mut resource_104);
 }
 pub unsafe fn null_memory_resource_105() -> *mut std_pmr_memory_resource {
     let _noexcept = ::libcc2rs::NoExcept::new();
@@ -5141,24 +5141,26 @@ pub unsafe fn null_memory_resource_105() -> *mut std_pmr_memory_resource {
             __base
         ) as *mut std_pmr_memory_resource;
         libcc2rs::put_static_value(__static);
-        libcc2rs::LazyStatic::get(&raw mut resource_106);
+        std::cell::LazyCell::force(&*&raw const resource_106);
     });
-    return *libcc2rs::LazyStatic::get(&raw mut resource_106);
+    return *std::cell::LazyCell::force_mut(&mut *&raw mut resource_106);
 }
 pub unsafe fn __cpp2rust_default_resource_107() -> LvalueRef<std_atomic_std_pmr_memory_resource_ptr_>
 {
-    &mut **libcc2rs::LazyStatic::get(&raw mut resource_108);
-    return LvalueRef::bind(&mut (*&mut **libcc2rs::LazyStatic::get(&raw mut resource_108)));
+    std::cell::LazyCell::force(&*&raw const resource_108);
+    return LvalueRef::bind(
+        &mut (*&mut **std::cell::LazyCell::force_mut(&mut *&raw mut resource_108)),
+    );
 }
 pub unsafe fn get_default_resource_85() -> *mut std_pmr_memory_resource {
     let _noexcept = ::libcc2rs::NoExcept::new();
-    return std___cpp2rust_atomic_scalar_std_pmr_memory_resource_ptr__std___cpp2rust_atomic_object_std_pmr_memory_resource_ptr__::load ( LvalueRef::bind(&raw const ( * ((__cpp2rust_default_resource_107 ( ) ).as_ptr() as *mut std_atomic_std_pmr_memory_resource_ptr_ ) ) . __base . __base ) ,  *libcc2rs::LazyStatic::get(&raw mut memory_order_seq_cst_100)  , ) ;
+    return std___cpp2rust_atomic_scalar_std_pmr_memory_resource_ptr__std___cpp2rust_atomic_object_std_pmr_memory_resource_ptr__::load ( LvalueRef::bind(&raw const ( * ((__cpp2rust_default_resource_107 ( ) ).as_ptr() as *mut std_atomic_std_pmr_memory_resource_ptr_ ) ) . __base . __base ) ,  *std::cell::LazyCell::force_mut(&mut *&raw mut memory_order_seq_cst_100)  , ) ;
 }
 pub unsafe fn set_default_resource_109(
     mut resource: *mut std_pmr_memory_resource,
 ) -> *mut std_pmr_memory_resource {
     let _noexcept = ::libcc2rs::NoExcept::new();
-    return std___cpp2rust_atomic_scalar_std_pmr_memory_resource_ptr__std___cpp2rust_atomic_object_std_pmr_memory_resource_ptr__::exchange ( LvalueRef::bind(&raw mut ( * ((__cpp2rust_default_resource_107 ( ) ).as_ptr() as *mut std_atomic_std_pmr_memory_resource_ptr_ ) ) . __base . __base ) , if ( resource ).is_null() { new_delete_resource_103 ( ) } else { resource } ,  *libcc2rs::LazyStatic::get(&raw mut memory_order_seq_cst_100)  , ) ;
+    return std___cpp2rust_atomic_scalar_std_pmr_memory_resource_ptr__std___cpp2rust_atomic_object_std_pmr_memory_resource_ptr__::exchange ( LvalueRef::bind(&raw mut ( * ((__cpp2rust_default_resource_107 ( ) ).as_ptr() as *mut std_atomic_std_pmr_memory_resource_ptr_ ) ) . __base . __base ) , if ( resource ).is_null() { new_delete_resource_103 ( ) } else { resource } ,  *std::cell::LazyCell::force_mut(&mut *&raw mut memory_order_seq_cst_100)  , ) ;
 }
 impl std_pmr_polymorphic_allocator_char_ {}
 impl std_pmr_polymorphic_allocator_char_ {}
@@ -5245,14 +5247,14 @@ pub unsafe fn operator_eq_65(
         operator_eq_102(LvalueRef::bind(_a), LvalueRef::bind(_b))
     };
 }
-static mut resource_104: libcc2rs::LazyStatic<*mut std_pmr_memory_resource> =
-    libcc2rs::LazyStatic::new(|| unsafe { libcc2rs::take_static_value() });
+static mut resource_104: std::cell::LazyCell<*mut std_pmr_memory_resource> =
+    std::cell::LazyCell::new(|| unsafe { libcc2rs::take_static_value() });
 static resource_104_guard: libcc2rs::StaticGuard = libcc2rs::StaticGuard::new();
-static mut resource_106: libcc2rs::LazyStatic<*mut std_pmr_memory_resource> =
-    libcc2rs::LazyStatic::new(|| unsafe { libcc2rs::take_static_value() });
+static mut resource_106: std::cell::LazyCell<*mut std_pmr_memory_resource> =
+    std::cell::LazyCell::new(|| unsafe { libcc2rs::take_static_value() });
 static resource_106_guard: libcc2rs::StaticGuard = libcc2rs::StaticGuard::new();
-static mut resource_108: libcc2rs::LazyStatic<Box<std_atomic_std_pmr_memory_resource_ptr_>> =
-    libcc2rs::LazyStatic::new(|| unsafe {
+static mut resource_108: std::cell::LazyCell<Box<std_atomic_std_pmr_memory_resource_ptr_>> =
+    std::cell::LazyCell::new(|| unsafe {
         {
             let mut __v: Box<std_atomic_std_pmr_memory_resource_ptr_> =
                 Box::new(ZeroInitialization::zero_init());
@@ -6484,12 +6486,12 @@ impl std___cpp2rust_system_category {
     }
 }
 pub unsafe fn generic_category_111() -> LvalueRef<Const<std_error_category>> {
-    libcc2rs::LazyStatic::get(&raw mut category_114);
-    return LvalueRef::bind(&(*libcc2rs::LazyStatic::get(&raw mut category_114)).__base);
+    std::cell::LazyCell::force(&*&raw const category_114);
+    return LvalueRef::bind(&(*std::cell::LazyCell::force_mut(&mut *&raw mut category_114)).__base);
 }
 pub unsafe fn system_category_112() -> LvalueRef<Const<std_error_category>> {
-    libcc2rs::LazyStatic::get(&raw mut category_115);
-    return LvalueRef::bind(&(*libcc2rs::LazyStatic::get(&raw mut category_115)).__base);
+    std::cell::LazyCell::force(&*&raw const category_115);
+    return LvalueRef::bind(&(*std::cell::LazyCell::force_mut(&mut *&raw mut category_115)).__base);
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -6757,8 +6759,8 @@ impl std_system_error {
         (&raw mut (*this).code_).write((*_a0).code_);
     }
 }
-static mut category_114: libcc2rs::LazyStatic<std___cpp2rust_generic_category> =
-    libcc2rs::LazyStatic::new(|| unsafe {
+static mut category_114: std::cell::LazyCell<std___cpp2rust_generic_category> =
+    std::cell::LazyCell::new(|| unsafe {
         {
             let __static: std___cpp2rust_generic_category = {
                 let mut __v: std___cpp2rust_generic_category = ZeroInitialization::zero_init();
@@ -6766,15 +6768,15 @@ static mut category_114: libcc2rs::LazyStatic<std___cpp2rust_generic_category> =
                 __v
             };
             libcc2rs::register_static_destructor(|| {
-                Destructible::destroy(ReferenceBinding::bind_lvalue(libcc2rs::LazyStatic::get(
-                    &raw mut category_114,
-                )))
+                Destructible::destroy(ReferenceBinding::bind_lvalue(
+                    std::cell::LazyCell::force_mut(&mut *&raw mut category_114),
+                ))
             });
             __static
         }
     });
-static mut category_115: libcc2rs::LazyStatic<std___cpp2rust_system_category> =
-    libcc2rs::LazyStatic::new(|| unsafe {
+static mut category_115: std::cell::LazyCell<std___cpp2rust_system_category> =
+    std::cell::LazyCell::new(|| unsafe {
         {
             let __static: std___cpp2rust_system_category = {
                 let mut __v: std___cpp2rust_system_category = ZeroInitialization::zero_init();
@@ -6782,9 +6784,9 @@ static mut category_115: libcc2rs::LazyStatic<std___cpp2rust_system_category> =
                 __v
             };
             libcc2rs::register_static_destructor(|| {
-                Destructible::destroy(ReferenceBinding::bind_lvalue(libcc2rs::LazyStatic::get(
-                    &raw mut category_115,
-                )))
+                Destructible::destroy(ReferenceBinding::bind_lvalue(
+                    std::cell::LazyCell::force_mut(&mut *&raw mut category_115),
+                ))
             });
             __static
         }
@@ -8932,8 +8934,8 @@ impl Default for std_pmr_pool_options {
         }
     }
 }
-static mut __max_pools_127: libcc2rs::LazyStatic<usize> =
-    libcc2rs::LazyStatic::new(|| unsafe { 20_usize });
+static mut __max_pools_127: std::cell::LazyCell<usize> =
+    std::cell::LazyCell::new(|| unsafe { 20_usize });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -9859,14 +9861,15 @@ let _unwind = ::libcc2rs::UnwindGuard::new({ let this = this.clone(); move || { 
  } }); } }
 pub unsafe fn __cpp2rust_next_bucket_count_128(mut n: usize) -> usize {
     if (n) < (14_usize) {
-        return (*libcc2rs::LazyStatic::get(&raw mut small_129))[n] as usize;
+        return (*std::cell::LazyCell::force_mut(&mut *&raw mut small_129))[n] as usize;
     }
     let mut count: usize = (::std::mem::size_of::<[u32; 239]>() as usize)
         .wrapping_div(::std::mem::size_of::<u32>() as usize);
     let mut first: usize = 0_usize;
     'loop_: while (count) > (0_usize) {
         let mut half: usize = (count).wrapping_div(2_usize);
-        if ((*libcc2rs::LazyStatic::get(&raw mut primes_130))[(first).wrapping_add(half)] as usize)
+        if ((*std::cell::LazyCell::force_mut(&mut *&raw mut primes_130))[(first).wrapping_add(half)]
+            as usize)
             < (n)
         {
             first = (first).wrapping_add((half).wrapping_add(1_usize));
@@ -9879,7 +9882,7 @@ pub unsafe fn __cpp2rust_next_bucket_count_128(mut n: usize) -> usize {
         < ((::std::mem::size_of::<[u32; 239]>() as usize)
             .wrapping_div(::std::mem::size_of::<u32>() as usize))
     {
-        (*libcc2rs::LazyStatic::get(&raw mut primes_130))[first] as usize
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut primes_130))[first] as usize
     } else {
         (n) | (1_usize)
     };
@@ -10121,13 +10124,13 @@ std___cpp2rust_hash_table_std_basic_string_char__std_char_traits_char___std_pmr_
 } else { std___cpp2rust_hash_table_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char____std_pair_const_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char____int___std___cpp2rust_key_of_map_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char____int___std_hash_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char_____std_equal_to_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char_____std_pmr_polymorphic_allocator_std_pair_const_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char____int____true_::__take ( LvalueRef::bind(this ) , LvalueRef ::bind ( other ) , ) ;
 } } return LvalueRef ::bind ( & mut ( * this ) ) ;
 } }
-static mut small_129: libcc2rs::LazyStatic<[u32; 14]> = libcc2rs::LazyStatic::new(|| unsafe {
+static mut small_129: std::cell::LazyCell<[u32; 14]> = std::cell::LazyCell::new(|| unsafe {
     [
         1_u32, 2_u32, 2_u32, 3_u32, 5_u32, 5_u32, 7_u32, 7_u32, 11_u32, 11_u32, 11_u32, 11_u32,
         13_u32, 13_u32,
     ]
 });
-static mut primes_130: libcc2rs::LazyStatic<[u32; 239]> = libcc2rs::LazyStatic::new(|| unsafe {
+static mut primes_130: std::cell::LazyCell<[u32; 239]> = std::cell::LazyCell::new(|| unsafe {
     [
         17_u32,
         19_u32,
@@ -12259,8 +12262,8 @@ impl CopyAssignable for std_list_int__std_pmr_polymorphic_allocator_int__ {
 impl CopyAssignable for std_list_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char____std_pmr_polymorphic_allocator_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char____ { unsafe fn copy_assign(this: LvalueRef<Self>, _: LvalueRef<Const<Self>>) -> LvalueRef<Self> { unreachable!("std_list_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char____std_pmr_polymorphic_allocator_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char____::copy_assign is never defined") } }
 impl MoveAssignable for std_list_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char____std_pmr_polymorphic_allocator_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char____ { unsafe fn move_assign(this: LvalueRef<Self>, _: RvalueRef<Self>) -> LvalueRef<Self> { unreachable!("std_list_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char____std_pmr_polymorphic_allocator_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char____::move_assign is never defined") } }
 pub unsafe fn __cpp2rust_init_globals() {
-    libcc2rs::LazyStatic::get(&raw mut allocator_arg_0);
-    libcc2rs::LazyStatic::get(&raw mut npos_90);
-    libcc2rs::LazyStatic::get(&raw mut memory_order_seq_cst_100);
-    libcc2rs::LazyStatic::get(&raw mut __max_pools_127);
+    std::cell::LazyCell::force(&*&raw const allocator_arg_0);
+    std::cell::LazyCell::force(&*&raw const npos_90);
+    std::cell::LazyCell::force(&*&raw const memory_order_seq_cst_100);
+    std::cell::LazyCell::force(&*&raw const __max_pools_127);
 }

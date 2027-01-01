@@ -77,7 +77,7 @@ impl std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__
         };
     }
 }
-libcc2rs::shared_static!(
+thread_local!(
     pub static npos_1: Value<usize> = Rc::new(RefCell::new(-1_i32 as usize));
 );
 pub type anon_2 = usize;
@@ -657,7 +657,7 @@ pub fn f0_4() -> i32 {
     };
     return 0;
 }
-libcc2rs::shared_static!(
+thread_local!(
     pub static g0_5: Value<i32> = Rc::new(RefCell::new({ f0_4() }));
 );
 impl Constructor<()> for S0 {

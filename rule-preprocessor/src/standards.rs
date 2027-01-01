@@ -150,7 +150,11 @@ impl<'tcx> UseFinder<'tcx> {
         let Some(index) = args.iter().position(|a| a.hir_id == arg.hir_id) else {
             return false;
         };
-        let param = self.tcx.fn_sig(callee).skip_binder().inputs().skip_binder()[index];
+        let signature = self.tcx.fn_sig(callee).skip_binder();
+        // The arguments of C variadic functions may have no parameter.
+        let Some(param) = signature.inputs().skip_binder().get(index) else {
+            return false;
+        };
         matches!(param.kind(), TyKind::Param(_))
             && self
                 .tcx
@@ -159,7 +163,7 @@ impl<'tcx> UseFinder<'tcx> {
                 .iter()
                 .any(|(clause, _)| {
                     matches!(clause.kind().skip_binder(), ClauseKind::Trait(bound)
-                             if bound.self_ty() == param
+                             if bound.self_ty() == *param
                                 && is_libcc2rs_item(self.tcx,
                                     bound.def_id(), &["ObjectAccess", "ObjectAccessUnsafe"]))
                 })

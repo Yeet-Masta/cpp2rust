@@ -273,7 +273,7 @@ pub unsafe fn sum_2(o: LvalueRef<Const<Out>>) -> i32 {
     let o = o.as_ptr() as *const Out;
     return (*o).s;
 }
-pub static mut g_3: libcc2rs::LazyStatic<Out> = libcc2rs::LazyStatic::new(|| unsafe {
+pub static mut g_3: std::cell::LazyCell<Out> = std::cell::LazyCell::new(|| unsafe {
     {
         let mut __v: Out = ZeroInitialization::zero_init();
         {
@@ -633,7 +633,7 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_11: M = ZeroInitialization::zero_init());
         libc::printf(
             c"%d %d\n".as_ptr() as *const libc::c_char,
-            (*libcc2rs::LazyStatic::get(&raw mut g_3)).s,
+            (*std::cell::LazyCell::force_mut(&mut *&raw mut g_3)).s,
             M::mk(LvalueRef::bind(&mut (*(temporary!(__tmp_11 = M { z: 3 }))))).s,
         )
     };
@@ -755,5 +755,5 @@ impl Constructor<(RvalueRef<Self>,)> for P {
     }
 }
 pub unsafe fn __cpp2rust_init_globals() {
-    libcc2rs::LazyStatic::get(&raw mut g_3);
+    std::cell::LazyCell::force(&*&raw const g_3);
 }

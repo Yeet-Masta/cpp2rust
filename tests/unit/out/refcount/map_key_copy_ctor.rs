@@ -1210,13 +1210,13 @@ impl std_map_Key__int__std_less_Key___std_allocator_std_pair_const_Key__int___ {
         return;
     }
 }
-libcc2rs::shared_static!(
+thread_local!(
     pub static copies_22: Value<i32> = Rc::new(RefCell::new(0));
 );
-libcc2rs::shared_static!(
+thread_local!(
     pub static moves_23: Value<i32> = Rc::new(RefCell::new(0));
 );
-libcc2rs::shared_static!(
+thread_local!(
     pub static made_24: Value<i32> = Rc::new(RefCell::new(0));
 );
 #[derive(TypeTraits)]

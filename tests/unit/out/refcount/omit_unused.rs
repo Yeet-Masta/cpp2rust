@@ -6,13 +6,13 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-libcc2rs::shared_static!(
+thread_local!(
     pub static log_count_3: Value<i32> = Rc::new(RefCell::new(0));
 );
 pub fn log_creation_4() -> i32 {
     return *(*log_count_3.with(Value::clone).borrow_mut()).prefix_inc();
 }
-libcc2rs::shared_static!(
+thread_local!(
     pub static created_5: Value<i32> = Rc::new(RefCell::new({ log_creation_4() }));
 );
 pub type Color = u32;
@@ -198,7 +198,7 @@ pub fn pick_6(box_: LvalueRef<Const<Box_int_>>) -> i32 {
 pub fn increment_7(mut x: i32) -> i32 {
     return x + 1;
 }
-libcc2rs::shared_static!(
+thread_local!(
     pub static callbacks_9: Value<Box<[FnPtr<fn(i32) -> i32>]>> =
         Rc::new(RefCell::new(Box::<[_]>::from([
             FnPtr::<fn(i32) -> i32>::new(increment_7),

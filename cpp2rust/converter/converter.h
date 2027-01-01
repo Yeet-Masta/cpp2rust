@@ -832,6 +832,9 @@ public:
     bool is_variadic;
     bool is_fn_ptr_call;
     bool is_libc_passthrough;
+    // The variadic arguments are in a list, as for the functions of the
+    // program.
+    bool has_list_of_variadic_args;
     // The variadic arguments are passed as a list to the function of the
     // runtime with the name and a v, as one has the type long double, which
     // Rust doesn't have.

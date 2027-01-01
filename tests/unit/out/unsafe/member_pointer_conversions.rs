@@ -788,8 +788,8 @@ pub unsafe fn get_12(
 pub struct std___cpp2rust_placeholder_1_ {
     __empty: EmptyObject,
 }
-pub static mut _1_13: libcc2rs::LazyStatic<std___cpp2rust_placeholder_1_> =
-    libcc2rs::LazyStatic::new(|| unsafe { <std___cpp2rust_placeholder_1_>::default() });
+pub static mut _1_13: std::cell::LazyCell<std___cpp2rust_placeholder_1_> =
+    std::cell::LazyCell::new(|| unsafe { <std___cpp2rust_placeholder_1_>::default() });
 impl std___cpp2rust_bind_int__Base_ptr__int___Derived_ptr__std___cpp2rust_placeholder_1__ {
     pub unsafe fn constructor_1_1(
         this: *mut Self,
@@ -1399,7 +1399,7 @@ unsafe fn main_0() -> i32 {
             1,
         ),
     );
-    let mut h : std___cpp2rust_bind_int__Base_ptr__int___Derived_ptr__std___cpp2rust_placeholder_1__ = { temporary!(__tmp_2: MemberFunctionPointer< Option<unsafe fn(LvalueRef<Base >,i32 ,) -> i32 > > = ZeroInitialization::zero_init());temporary!(__tmp_3: *mut Derived = ZeroInitialization::zero_init());  { temporary!(__tmp_2 = MemberFunctionPointer::new ( Some(Base::v_virtual as unsafe fn(LvalueRef<Base >,i32 ,) -> i32 ) ) ); temporary!(__tmp_3 =   & mut d as *mut Derived   ); bind_15 ( RvalueRef ::bind ( & mut __tmp_2 ) , RvalueRef ::bind ( & mut __tmp_3 ) , LvalueRef ::bind ( & (*libcc2rs::LazyStatic::get(&raw mut _1_13)) ) , ) }   } ;
+    let mut h : std___cpp2rust_bind_int__Base_ptr__int___Derived_ptr__std___cpp2rust_placeholder_1__ = { temporary!(__tmp_2: MemberFunctionPointer< Option<unsafe fn(LvalueRef<Base >,i32 ,) -> i32 > > = ZeroInitialization::zero_init());temporary!(__tmp_3: *mut Derived = ZeroInitialization::zero_init());  { temporary!(__tmp_2 = MemberFunctionPointer::new ( Some(Base::v_virtual as unsafe fn(LvalueRef<Base >,i32 ,) -> i32 ) ) ); temporary!(__tmp_3 =   & mut d as *mut Derived   ); bind_15 ( RvalueRef ::bind ( & mut __tmp_2 ) , RvalueRef ::bind ( & mut __tmp_3 ) , LvalueRef ::bind ( & (*std::cell::LazyCell::force_mut(&mut *&raw mut _1_13)) ) , ) }   } ;
     {
         temporary!(__tmp_4: i32 = ZeroInitialization::zero_init());
         libc::printf(c"%d\n".as_ptr() as *const libc::c_char, {
@@ -1438,7 +1438,7 @@ pub unsafe fn type_info_of_8(mut name: *const libc::c_char) -> LvalueRef<Const<s
         std::process::abort();
     }
     {
-        let mut node: *mut Node_21 = *libcc2rs::LazyStatic::get(&raw mut first_22);
+        let mut node: *mut Node_21 = *std::cell::LazyCell::force_mut(&mut *&raw mut first_22);
         'loop_: while !((node).is_null()) {
             'for_body: {
                 if (libc::strcmp(
@@ -1452,15 +1452,15 @@ pub unsafe fn type_info_of_8(mut name: *const libc::c_char) -> LvalueRef<Const<s
             node = (*node).next;
         }
     }
-    (*libcc2rs::LazyStatic::get(&raw mut first_22)) = {
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut first_22)) = {
         let __p: *mut Node_21 = Box::leak(Box::new(<Node_21>::zero_init()));
         {
             std_type_info::constructor_1(&raw mut (*__p).info, name);
-            (&raw mut (*__p).next).write(*libcc2rs::LazyStatic::get(&raw mut first_22));
+            (&raw mut (*__p).next).write(*std::cell::LazyCell::force_mut(&mut *&raw mut first_22));
         };
         __p
     };
-    return LvalueRef::bind(&(*(*libcc2rs::LazyStatic::get(&raw mut first_22))).info);
+    return LvalueRef::bind(&(*(*std::cell::LazyCell::force_mut(&mut *&raw mut first_22))).info);
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -1471,8 +1471,8 @@ pub struct Node_21 {
     pub info: std_type_info,
     pub next: *mut Node_21,
 }
-static mut first_22: libcc2rs::LazyStatic<*mut Node_21> =
-    libcc2rs::LazyStatic::new(|| unsafe { std::ptr::null_mut() });
+static mut first_22: std::cell::LazyCell<*mut Node_21> =
+    std::cell::LazyCell::new(|| unsafe { std::ptr::null_mut() });
 impl Constructor<()> for Base {
     unsafe fn construct(__return: *mut Self, __args: ()) {
         let () = __args;
@@ -1504,5 +1504,5 @@ impl MoveAssignable for std_tuple_Derived_ptr__std___cpp2rust_placeholder_1__ {
     }
 }
 pub unsafe fn __cpp2rust_init_globals() {
-    libcc2rs::LazyStatic::get(&raw mut _1_13);
+    std::cell::LazyCell::force(&*&raw const _1_13);
 }

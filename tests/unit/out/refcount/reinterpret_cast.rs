@@ -57,7 +57,7 @@ pub fn subscript_ptr_casts_on_arr_ref_4(a: Ptr<i32>, ca: Ptr<i32>) -> u32 {
     elem!(a.reinterpret_cast::<u32>(), 0).write(77_u32);
     return ((u).wrapping_add(s as u32)).wrapping_add(c as u32);
 }
-libcc2rs::shared_static!(
+thread_local!(
     pub static side_count_5: Value<i32> = Rc::new(RefCell::new(0));
 );
 pub fn counted_ref_6(x: LvalueRef<i32>) -> LvalueRef<i32> {
@@ -278,7 +278,7 @@ pub struct WithMatrix {
     #[array_len(2, 2)]
     pub m: Box<[Box<[i32]>]>,
 }
-libcc2rs::shared_static!(
+thread_local!(
     pub static matrix_9: Value<Box<[Box<[i32]>]>> = Rc::new(RefCell::new(Box::<[_]>::from([
         Box::<[_]>::from([1, 2]),
         Box::<[_]>::from([3, 4]),
@@ -438,7 +438,7 @@ pub fn test_parentheses_and_pointers_15() {
     let _ = lit_16.with(|_| ());
     assert!(((elem!(lit_16.with(Ptr::clone), 2).read()) as i32) == (('c' as i8) as i32));
 }
-libcc2rs::shared_static!(
+thread_local!(
     static lit_16: Ptr<u8> = Ptr::<i8>::from_string_literal(b"abc").reinterpret_cast::<u8>();
 );
 pub fn main() {

@@ -50,9 +50,9 @@ impl HashHolder_unsigned_long__ptr__bool__ {
         (&raw mut (*this).h).write(*h);
     }
 }
-pub static mut total_7: libcc2rs::LazyStatic<i32> = libcc2rs::LazyStatic::new(|| unsafe { 0 });
+pub static mut total_7: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 pub unsafe fn add_to_total_8(mut x: i32) {
-    (*libcc2rs::LazyStatic::get(&raw mut total_7)) += x;
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut total_7)) += x;
 }
 pub unsafe fn pair_sum_9(p: ParameterObject<(i32, i32)>) -> i32 {
     let p = p.as_ptr() as *mut (i32, i32);
@@ -112,7 +112,7 @@ unsafe fn main_0() -> i32 {
     let mut handler: Option<unsafe fn(i32)> = Some(add_to_total_8 as unsafe fn(i32));
     (handler).unwrap()(2);
     (handler).unwrap()(3);
-    assert!((*libcc2rs::LazyStatic::get(&raw mut total_7)) == (5));
+    assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut total_7)) == (5));
     let mut pf: Option<unsafe fn(ParameterObject<(i32, i32)>) -> i32> =
         Some(pair_sum_9 as unsafe fn(ParameterObject<(i32, i32)>) -> i32);
     {
@@ -188,5 +188,5 @@ unsafe fn main_0() -> i32 {
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {
-    libcc2rs::LazyStatic::get(&raw mut total_7);
+    std::cell::LazyCell::force(&*&raw const total_7);
 }

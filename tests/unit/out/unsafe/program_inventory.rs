@@ -2443,14 +2443,15 @@ pub struct std___cpp2rust_hash_node_std_pair_const_char__char__ {
 }
 pub unsafe fn __cpp2rust_next_bucket_count_60(mut n: usize) -> usize {
     if (n) < (14_usize) {
-        return (*libcc2rs::LazyStatic::get(&raw mut small_61))[n] as usize;
+        return (*std::cell::LazyCell::force_mut(&mut *&raw mut small_61))[n] as usize;
     }
     let mut count: usize = (::std::mem::size_of::<[u32; 239]>() as usize)
         .wrapping_div(::std::mem::size_of::<u32>() as usize);
     let mut first: usize = 0_usize;
     'loop_: while (count) > (0_usize) {
         let mut half: usize = (count).wrapping_div(2_usize);
-        if ((*libcc2rs::LazyStatic::get(&raw mut primes_62))[(first).wrapping_add(half)] as usize)
+        if ((*std::cell::LazyCell::force_mut(&mut *&raw mut primes_62))[(first).wrapping_add(half)]
+            as usize)
             < (n)
         {
             first = (first).wrapping_add((half).wrapping_add(1_usize));
@@ -2463,7 +2464,7 @@ pub unsafe fn __cpp2rust_next_bucket_count_60(mut n: usize) -> usize {
         < ((::std::mem::size_of::<[u32; 239]>() as usize)
             .wrapping_div(::std::mem::size_of::<u32>() as usize))
     {
-        (*libcc2rs::LazyStatic::get(&raw mut primes_62))[first] as usize
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut primes_62))[first] as usize
     } else {
         (n) | (1_usize)
     };
@@ -2810,13 +2811,13 @@ std___cpp2rust_hash_table_char__std_pair_const_char__char___std___cpp2rust_key_o
 } else { std___cpp2rust_hash_table_char__std_pair_const_char__char___std___cpp2rust_key_of_map_char__char___std_hash_char___std_equal_to_char___std_allocator_std_pair_const_char__char____true_::__take ( LvalueRef::bind(this ) , LvalueRef ::bind ( other ) , ) ;
 } } return LvalueRef ::bind ( & mut ( * this ) ) ;
 } }
-static mut small_61: libcc2rs::LazyStatic<[u32; 14]> = libcc2rs::LazyStatic::new(|| unsafe {
+static mut small_61: std::cell::LazyCell<[u32; 14]> = std::cell::LazyCell::new(|| unsafe {
     [
         1_u32, 2_u32, 2_u32, 3_u32, 5_u32, 5_u32, 7_u32, 7_u32, 11_u32, 11_u32, 11_u32, 11_u32,
         13_u32, 13_u32,
     ]
 });
-static mut primes_62: libcc2rs::LazyStatic<[u32; 239]> = libcc2rs::LazyStatic::new(|| unsafe {
+static mut primes_62: std::cell::LazyCell<[u32; 239]> = std::cell::LazyCell::new(|| unsafe {
     [
         17_u32,
         19_u32,
@@ -5847,7 +5848,8 @@ impl Item {
     ) {
         let n = n.as_ptr() as *mut Vec<libc::c_char>;
         (&raw mut (*this).__vptr).write(VPtr::new(&Item::__VTABLE_0));
-        (&raw mut (*this).id_).write(*(*libcc2rs::LazyStatic::get(&raw mut next__91)).prefix_inc());
+        (&raw mut (*this).id_)
+            .write(*(*std::cell::LazyCell::force_mut(&mut *&raw mut next__91)).prefix_inc());
         (&raw mut (*this).name_).write(std::mem::replace(&mut (*n), vec![0]));
         (&raw mut (*this).price_).write(p);
     }
@@ -5901,7 +5903,7 @@ impl Item {
         return (*this).id_;
     }
 }
-static mut next__91: libcc2rs::LazyStatic<i32> = libcc2rs::LazyStatic::new(|| unsafe { 100 });
+static mut next__91: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 100 });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_copy_constructible]
@@ -6505,7 +6507,7 @@ pub unsafe fn balanced_103(s: LvalueRef<Const<Vec<libc::c_char>>>) -> bool {
         st,
         std_stack_char__std_deque_char__std_allocator_char___::constructor_1()
     );
-    &mut **libcc2rs::LazyStatic::get(&raw mut m_104);
+    std::cell::LazyCell::force(&*&raw const m_104);
     {
         let mut __begin1: RandomAccessIterator<libc::c_char> =
             RandomAccessIterator::Vec((*s).as_ptr().cast_mut());
@@ -6538,12 +6540,12 @@ pub unsafe fn balanced_103(s: LvalueRef<Const<Vec<libc::c_char>>>) -> bool {
                     LvalueRef::bind(&c),
                 );
             } else {
-                let mut it : std___cpp2rust_hash_iterator_std_pair_const_char__char___true_ = std___cpp2rust_hash_table_char__std_pair_const_char__char___std___cpp2rust_key_of_map_char__char___std_hash_char___std_equal_to_char___std_allocator_std_pair_const_char__char____true_::find_53 ( LvalueRef::bind(&raw const (*&mut **libcc2rs::LazyStatic::get(&raw mut m_104)) . __base ) , LvalueRef ::bind ( & c ) , ) ;
+                let mut it : std___cpp2rust_hash_iterator_std_pair_const_char__char___true_ = std___cpp2rust_hash_table_char__std_pair_const_char__char___std___cpp2rust_key_of_map_char__char___std_hash_char___std_equal_to_char___std_allocator_std_pair_const_char__char____true_::find_53 ( LvalueRef::bind(&raw const (*&mut **std::cell::LazyCell::force_mut(&mut *&raw mut m_104)) . __base ) , LvalueRef ::bind ( & c ) , ) ;
                 if {
                     temporary!(__tmp_60: std___cpp2rust_hash_iterator_std_pair_const_char__char___true_ = ZeroInitialization::zero_init());
                     {
                         let _a: *const std___cpp2rust_hash_iterator_std_pair_const_char__char___true_  = & it ;
-                        temporary!(__tmp_60 = std___cpp2rust_hash_table_char__std_pair_const_char__char___std___cpp2rust_key_of_map_char__char___std_hash_char___std_equal_to_char___std_allocator_std_pair_const_char__char____true_::end_25 ( LvalueRef::bind(&raw const (*&mut **libcc2rs::LazyStatic::get(&raw mut m_104)) . __base ) , ) );
+                        temporary!(__tmp_60 = std___cpp2rust_hash_table_char__std_pair_const_char__char___std___cpp2rust_key_of_map_char__char___std_hash_char___std_equal_to_char___std_allocator_std_pair_const_char__char____true_::end_25 ( LvalueRef::bind(&raw const (*&mut **std::cell::LazyCell::force_mut(&mut *&raw mut m_104)) . __base ) , ) );
                         operator_ne_63(LvalueRef::bind(_a), LvalueRef::bind(&mut __tmp_60))
                     }
                 } {
@@ -6560,8 +6562,8 @@ pub unsafe fn balanced_103(s: LvalueRef<Const<Vec<libc::c_char>>>) -> bool {
         &raw const st,
     ));
 }
-static mut m_104 : libcc2rs::LazyStatic < Box<std_unordered_map_char__char__std_hash_char___std_equal_to_char___std_allocator_std_pair_const_char__char___ > > = libcc2rs::LazyStatic ::new(|| unsafe { { let __static: Box<std_unordered_map_char__char__std_hash_char___std_equal_to_char___std_allocator_std_pair_const_char__char___ > = { let mut __v: Box<std_unordered_map_char__char__std_hash_char___std_equal_to_char___std_allocator_std_pair_const_char__char___ > = Box::new(ZeroInitialization::zero_init()); { temporary!(__tmp_55: [ (libc::c_char, libc::c_char) ; 3] = ZeroInitialization::zero_init());temporary!(__tmp_54: CxxInitializerList<(libc::c_char, libc::c_char)> = ZeroInitialization::zero_init());temporary!(__tmp_56: std_hash_char_ = ZeroInitialization::zero_init());temporary!(__tmp_57: std_equal_to_char_ = ZeroInitialization::zero_init());temporary!(__tmp_58: CxxAllocator<(libc::c_char, libc::c_char)> = ZeroInitialization::zero_init());std_unordered_map_char__char__std_hash_char___std_equal_to_char___std_allocator_std_pair_const_char__char___::constructor_13(&raw mut *__v, ParameterObject::bind(temporary!(__tmp_54 = CxxInitializerList::new(  temporary!(__tmp_55 = [ (   ')' as libc::c_char    ,    '(' as libc::c_char    ) , (   ']' as libc::c_char    ,    '[' as libc::c_char    ) , (   '}' as libc::c_char    ,    '{' as libc::c_char    ) , ] )  as *const (libc::c_char, libc::c_char)   , 3) )) , 0_usize , LvalueRef::bind(temporary!(__tmp_56 = <std_hash_char_ >::default() ) ), LvalueRef::bind(temporary!(__tmp_57 = <std_equal_to_char_ >::default() ) ), LvalueRef::bind(temporary!(__tmp_58 = CxxAllocator::zero_init() ) )) } ;
-__v } ; libcc2rs::register_static_destructor(|| Destructible::destroy(ReferenceBinding::bind_lvalue(&mut **libcc2rs::LazyStatic::get(&raw mut m_104)))); __static } } ) ;
+static mut m_104 : std::cell::LazyCell < Box<std_unordered_map_char__char__std_hash_char___std_equal_to_char___std_allocator_std_pair_const_char__char___ > > = std::cell::LazyCell ::new(|| unsafe { { let __static: Box<std_unordered_map_char__char__std_hash_char___std_equal_to_char___std_allocator_std_pair_const_char__char___ > = { let mut __v: Box<std_unordered_map_char__char__std_hash_char___std_equal_to_char___std_allocator_std_pair_const_char__char___ > = Box::new(ZeroInitialization::zero_init()); { temporary!(__tmp_55: [ (libc::c_char, libc::c_char) ; 3] = ZeroInitialization::zero_init());temporary!(__tmp_54: CxxInitializerList<(libc::c_char, libc::c_char)> = ZeroInitialization::zero_init());temporary!(__tmp_56: std_hash_char_ = ZeroInitialization::zero_init());temporary!(__tmp_57: std_equal_to_char_ = ZeroInitialization::zero_init());temporary!(__tmp_58: CxxAllocator<(libc::c_char, libc::c_char)> = ZeroInitialization::zero_init());std_unordered_map_char__char__std_hash_char___std_equal_to_char___std_allocator_std_pair_const_char__char___::constructor_13(&raw mut *__v, ParameterObject::bind(temporary!(__tmp_54 = CxxInitializerList::new(  temporary!(__tmp_55 = [ (   ')' as libc::c_char    ,    '(' as libc::c_char    ) , (   ']' as libc::c_char    ,    '[' as libc::c_char    ) , (   '}' as libc::c_char    ,    '{' as libc::c_char    ) , ] )  as *const (libc::c_char, libc::c_char)   , 3) )) , 0_usize , LvalueRef::bind(temporary!(__tmp_56 = <std_hash_char_ >::default() ) ), LvalueRef::bind(temporary!(__tmp_57 = <std_equal_to_char_ >::default() ) ), LvalueRef::bind(temporary!(__tmp_58 = CxxAllocator::zero_init() ) )) } ;
+__v } ; libcc2rs::register_static_destructor(|| Destructible::destroy(ReferenceBinding::bind_lvalue(&mut **std::cell::LazyCell::force_mut(&mut *&raw mut m_104)))); __static } } ) ;
 pub fn main() {
     unsafe {
         __cpp2rust_init_globals();
@@ -8410,5 +8412,5 @@ impl MoveAssignable for std_unique_ptr_Item__std_default_delete_Item__ {
     }
 }
 pub unsafe fn __cpp2rust_init_globals() {
-    libcc2rs::LazyStatic::get(&raw mut next__91);
+    std::cell::LazyCell::force(&*&raw const next__91);
 }

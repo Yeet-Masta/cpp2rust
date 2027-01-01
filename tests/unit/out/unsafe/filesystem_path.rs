@@ -513,14 +513,15 @@ impl std___cpp2rust_hash_node_std_filesystem_path_ {
 }
 pub unsafe fn __cpp2rust_next_bucket_count_16(mut n: usize) -> usize {
     if (n) < (14_usize) {
-        return (*libcc2rs::LazyStatic::get(&raw mut small_17))[n] as usize;
+        return (*std::cell::LazyCell::force_mut(&mut *&raw mut small_17))[n] as usize;
     }
     let mut count: usize = (::std::mem::size_of::<[u32; 239]>() as usize)
         .wrapping_div(::std::mem::size_of::<u32>() as usize);
     let mut first: usize = 0_usize;
     'loop_: while (count) > (0_usize) {
         let mut half: usize = (count).wrapping_div(2_usize);
-        if ((*libcc2rs::LazyStatic::get(&raw mut primes_18))[(first).wrapping_add(half)] as usize)
+        if ((*std::cell::LazyCell::force_mut(&mut *&raw mut primes_18))[(first).wrapping_add(half)]
+            as usize)
             < (n)
         {
             first = (first).wrapping_add((half).wrapping_add(1_usize));
@@ -533,7 +534,7 @@ pub unsafe fn __cpp2rust_next_bucket_count_16(mut n: usize) -> usize {
         < ((::std::mem::size_of::<[u32; 239]>() as usize)
             .wrapping_div(::std::mem::size_of::<u32>() as usize))
     {
-        (*libcc2rs::LazyStatic::get(&raw mut primes_18))[first] as usize
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut primes_18))[first] as usize
     } else {
         (n) | (1_usize)
     };
@@ -843,13 +844,13 @@ std___cpp2rust_hash_table_std_filesystem_path__std_filesystem_path__std___cpp2ru
 } else { std___cpp2rust_hash_table_std_filesystem_path__std_filesystem_path__std___cpp2rust_key_of_set_std_filesystem_path___std_hash_std_filesystem_path___std_equal_to_std_filesystem_path___std_allocator_std_filesystem_path___true_::__take ( LvalueRef::bind(this ) , LvalueRef ::bind ( other ) , ) ;
 } } return LvalueRef ::bind ( & mut ( * this ) ) ;
 } }
-static mut small_17: libcc2rs::LazyStatic<[u32; 14]> = libcc2rs::LazyStatic::new(|| unsafe {
+static mut small_17: std::cell::LazyCell<[u32; 14]> = std::cell::LazyCell::new(|| unsafe {
     [
         1_u32, 2_u32, 2_u32, 3_u32, 5_u32, 5_u32, 7_u32, 7_u32, 11_u32, 11_u32, 11_u32, 11_u32,
         13_u32, 13_u32,
     ]
 });
-static mut primes_18: libcc2rs::LazyStatic<[u32; 239]> = libcc2rs::LazyStatic::new(|| unsafe {
+static mut primes_18: std::cell::LazyCell<[u32; 239]> = std::cell::LazyCell::new(|| unsafe {
     [
         17_u32,
         19_u32,
@@ -1166,8 +1167,8 @@ impl std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__
         std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::append_61_const_char_ptr_void ( LvalueRef::bind(this ) , first , last , ) ;
     }
 }
-pub static mut npos_23: libcc2rs::LazyStatic<usize> =
-    libcc2rs::LazyStatic::new(|| unsafe { -1_i32 as usize });
+pub static mut npos_23: std::cell::LazyCell<usize> =
+    std::cell::LazyCell::new(|| unsafe { -1_i32 as usize });
 pub type anon_24 = usize;
 pub const anon_24___local: anon_24 = 3;
 #[repr(C)]
@@ -1559,8 +1560,8 @@ impl Destructible for std_basic_string_wchar_t__std_char_traits_wchar_t___std_al
         Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).allocator_));
     }
 }
-pub static mut preferred_separator_26: libcc2rs::LazyStatic<libc::c_char> =
-    libcc2rs::LazyStatic::new(|| unsafe { '/' as libc::c_char });
+pub static mut preferred_separator_26: std::cell::LazyCell<libc::c_char> =
+    std::cell::LazyCell::new(|| unsafe { '/' as libc::c_char });
 pub type std_filesystem_path_format = u8;
 pub const std_filesystem_path_format_native_format: std_filesystem_path_format = 0;
 pub const std_filesystem_path_format_generic_format: std_filesystem_path_format = 1;
@@ -5233,6 +5234,6 @@ impl MoveAssignable
     }
 }
 pub unsafe fn __cpp2rust_init_globals() {
-    libcc2rs::LazyStatic::get(&raw mut npos_23);
-    libcc2rs::LazyStatic::get(&raw mut preferred_separator_26);
+    std::cell::LazyCell::force(&*&raw const npos_23);
+    std::cell::LazyCell::force(&*&raw const preferred_separator_26);
 }

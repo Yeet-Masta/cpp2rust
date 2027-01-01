@@ -1,14 +1,46 @@
 // Copyright (c) 2022-present INESC-ID.
 // Distributed under the MIT license that can be found in the LICENSE file.
 
-// The cleanup handlers, which are those of variables. Without a namespace.
-#include_next <pthread.h>
-
+// The cleanup handlers, which are those of variables, and the functions that
+// take structures that the runtime doesn't know. Without a namespace.
 #ifndef CPP2RUST_LIBRARY_PTHREAD_H
 #define CPP2RUST_LIBRARY_PTHREAD_H
 
+#define pthread_getschedparam(thread, policy, param)                           \
+  __system_pthread_getschedparam(thread, policy, param)
+#define pthread_setschedparam(thread, policy, param)                           \
+  __system_pthread_setschedparam(thread, policy, param)
+#define pthread_attr_getschedparam(attr, param)                                \
+  __system_pthread_attr_getschedparam(attr, param)
+#define pthread_attr_setschedparam(attr, param)                                \
+  __system_pthread_attr_setschedparam(attr, param)
+#define pthread_getaffinity_np(thread, size, cpus)                             \
+  __system_pthread_getaffinity_np(thread, size, cpus)
+#define pthread_setaffinity_np(thread, size, cpus)                             \
+  __system_pthread_setaffinity_np(thread, size, cpus)
+#include_next <pthread.h>
+#undef pthread_getschedparam
+#undef pthread_setschedparam
+#undef pthread_attr_getschedparam
+#undef pthread_attr_setschedparam
+#undef pthread_getaffinity_np
+#undef pthread_setaffinity_np
+
+#pragma GCC system_header
+#ifdef __cplusplus
+extern "C" {
+#endif
+// These set the values if sets isn't 0, and otherwise get them.
+int __cpp2rust_schedparam(pthread_t thread, int sets, int *policy,
+                          int *priority);
+int __cpp2rust_affinity(pthread_t thread, int sets, size_t size, void *cpus);
+int __cpp2rust_attr_priority(pthread_attr_t *attr, int sets, int *priority);
+#ifdef __cplusplus
+}
+#endif
+
 // Not a system header, even if one includes it.
-# 12 "pthread.h"
+# 44 "pthread.h"
 struct __cpp2rust_cleanup {
   void (*__function)(void *);
   void *__arg;
@@ -33,4 +65,44 @@ static inline void __cpp2rust_clean_up(struct __cpp2rust_cleanup *cleanup) {
   }                                                                            \
   while (0)
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+static inline int pthread_getschedparam(pthread_t thread, int *policy,
+                                        struct sched_param *param) {
+  return __cpp2rust_schedparam(thread, 0, policy, &param->sched_priority);
+}
+
+static inline int pthread_setschedparam(pthread_t thread, int policy,
+                                        const struct sched_param *param) {
+  int priority = param->sched_priority;
+  return __cpp2rust_schedparam(thread, 1, &policy, &priority);
+}
+
+static inline int pthread_attr_getschedparam(const pthread_attr_t *attr,
+                                             struct sched_param *param) {
+  return __cpp2rust_attr_priority((pthread_attr_t *)attr, 0,
+                                  &param->sched_priority);
+}
+
+static inline int pthread_attr_setschedparam(pthread_attr_t *attr,
+                                             const struct sched_param *param) {
+  int priority = param->sched_priority;
+  return __cpp2rust_attr_priority(attr, 1, &priority);
+}
+
+#ifdef __USE_GNU
+static inline int pthread_getaffinity_np(pthread_t thread, size_t size,
+                                         cpu_set_t *cpus) {
+  return __cpp2rust_affinity(thread, 0, size, cpus);
+}
+
+static inline int pthread_setaffinity_np(pthread_t thread, size_t size,
+                                         const cpu_set_t *cpus) {
+  return __cpp2rust_affinity(thread, 1, size, (void *)cpus);
+}
+#endif
+#ifdef __cplusplus
+}
+#endif
 #endif

@@ -6,7 +6,7 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-libcc2rs::shared_static!(
+thread_local!(
     static kWords_0: Value<usize> = Rc::new(RefCell::new(if 10_u64 == 0_u64 {
         1_u64
     } else {
@@ -631,7 +631,7 @@ impl Default for std_bitset_10_ {
         }
     }
 }
-libcc2rs::shared_static!(
+thread_local!(
     static kWords_1: Value<usize> = Rc::new(RefCell::new(if 70_u64 == 0_u64 {
         1_u64
     } else {
@@ -1020,7 +1020,7 @@ impl Default for std_bitset_70_ {
         }
     }
 }
-libcc2rs::shared_static!(
+thread_local!(
     static kWords_2: Value<usize> = Rc::new(RefCell::new(if 8_u64 == 0_u64 {
         1_u64
     } else {

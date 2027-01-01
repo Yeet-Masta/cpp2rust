@@ -228,8 +228,8 @@ impl std_hash_std_basic_string_view_char16_t__std_char_traits_char16_t___ {
         };
     }
 }
-pub static mut npos_0: libcc2rs::LazyStatic<usize> =
-    libcc2rs::LazyStatic::new(|| unsafe { -1_i32 as usize });
+pub static mut npos_0: std::cell::LazyCell<usize> =
+    std::cell::LazyCell::new(|| unsafe { -1_i32 as usize });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -764,8 +764,8 @@ impl std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__
         std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::append_63_class_std_basic_string_view_wchar_t_ ( LvalueRef::bind(this ) , LvalueRef ::bind ( chars ) , ) ;
     }
 }
-pub static mut npos_18: libcc2rs::LazyStatic<usize> =
-    libcc2rs::LazyStatic::new(|| unsafe { -1_i32 as usize });
+pub static mut npos_18: std::cell::LazyCell<usize> =
+    std::cell::LazyCell::new(|| unsafe { -1_i32 as usize });
 pub unsafe fn operator_add_19(
     __return: *mut std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__,
     a: RvalueRef<std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__>,
@@ -1521,8 +1521,8 @@ impl Destructible for std_basic_string_wchar_t__std_char_traits_wchar_t___std_al
         Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).allocator_));
     }
 }
-pub static mut npos_22: libcc2rs::LazyStatic<usize> =
-    libcc2rs::LazyStatic::new(|| unsafe { -1_i32 as usize });
+pub static mut npos_22: std::cell::LazyCell<usize> =
+    std::cell::LazyCell::new(|| unsafe { -1_i32 as usize });
 pub unsafe fn operator_cmp_23(
     a: LvalueRef<
         Const<std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t__>,
@@ -1766,8 +1766,8 @@ impl Destructible
         Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).allocator_));
     }
 }
-pub static mut npos_25: libcc2rs::LazyStatic<usize> =
-    libcc2rs::LazyStatic::new(|| unsafe { -1_i32 as usize });
+pub static mut npos_25: std::cell::LazyCell<usize> =
+    std::cell::LazyCell::new(|| unsafe { -1_i32 as usize });
 pub unsafe fn operator_cmp_26(
     a: LvalueRef<
         Const<std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_t__>,
@@ -2074,8 +2074,8 @@ impl Destructible
         Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).allocator_));
     }
 }
-pub static mut npos_29: libcc2rs::LazyStatic<usize> =
-    libcc2rs::LazyStatic::new(|| unsafe { -1_i32 as usize });
+pub static mut npos_29: std::cell::LazyCell<usize> =
+    std::cell::LazyCell::new(|| unsafe { -1_i32 as usize });
 pub unsafe fn operator_cmp_30(
     a: LvalueRef<
         Const<std_basic_string_char8_t__std_char_traits_char8_t___std_allocator_char8_t__>,
@@ -2354,8 +2354,8 @@ impl Destructible for std_basic_string_char8_t__std_char_traits_char8_t___std_al
         Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).allocator_));
     }
 }
-pub static mut npos_33: libcc2rs::LazyStatic<usize> =
-    libcc2rs::LazyStatic::new(|| unsafe { -1_i32 as usize });
+pub static mut npos_33: std::cell::LazyCell<usize> =
+    std::cell::LazyCell::new(|| unsafe { -1_i32 as usize });
 pub unsafe fn operator_add_34(
     __return: *mut std_basic_string_char__ci__std_allocator_char__,
     a: LvalueRef<Const<std_basic_string_char__ci__std_allocator_char__>>,
@@ -3546,10 +3546,10 @@ impl MoveAssignable
     }
 }
 pub unsafe fn __cpp2rust_init_globals() {
-    libcc2rs::LazyStatic::get(&raw mut npos_0);
-    libcc2rs::LazyStatic::get(&raw mut npos_18);
-    libcc2rs::LazyStatic::get(&raw mut npos_22);
-    libcc2rs::LazyStatic::get(&raw mut npos_25);
-    libcc2rs::LazyStatic::get(&raw mut npos_29);
-    libcc2rs::LazyStatic::get(&raw mut npos_33);
+    std::cell::LazyCell::force(&*&raw const npos_0);
+    std::cell::LazyCell::force(&*&raw const npos_18);
+    std::cell::LazyCell::force(&*&raw const npos_22);
+    std::cell::LazyCell::force(&*&raw const npos_25);
+    std::cell::LazyCell::force(&*&raw const npos_29);
+    std::cell::LazyCell::force(&*&raw const npos_33);
 }

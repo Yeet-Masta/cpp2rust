@@ -182,8 +182,8 @@ pub unsafe fn __invoke_14(
     }
     panic!("ub: non-void function does not return a value")
 }
-pub static mut variant_npos_15: libcc2rs::LazyStatic<usize> =
-    libcc2rs::LazyStatic::new(|| unsafe { -1_i32 as usize });
+pub static mut variant_npos_15: std::cell::LazyCell<usize> =
+    std::cell::LazyCell::new(|| unsafe { -1_i32 as usize });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -210,14 +210,14 @@ impl std_variant_Circle__Sq_ {
             as *mut *mut Sq)) = Box::leak(Box::new(*value)) as *mut Sq;
     }
 }
-static mut __copies_18: libcc2rs::LazyStatic<bool> =
-    libcc2rs::LazyStatic::new(|| unsafe { (true) && (true) });
-static mut __moves_21: libcc2rs::LazyStatic<bool> =
-    libcc2rs::LazyStatic::new(|| unsafe { (true) && (true) });
-static mut __copy_assigns_24: libcc2rs::LazyStatic<bool> =
-    libcc2rs::LazyStatic::new(|| unsafe { (true) && ((true) && (true)) });
-static mut __move_assigns_27: libcc2rs::LazyStatic<bool> =
-    libcc2rs::LazyStatic::new(|| unsafe { (true) && ((true) && (true)) });
+static mut __copies_18: std::cell::LazyCell<bool> =
+    std::cell::LazyCell::new(|| unsafe { (true) && (true) });
+static mut __moves_21: std::cell::LazyCell<bool> =
+    std::cell::LazyCell::new(|| unsafe { (true) && (true) });
+static mut __copy_assigns_24: std::cell::LazyCell<bool> =
+    std::cell::LazyCell::new(|| unsafe { (true) && ((true) && (true)) });
+static mut __move_assigns_27: std::cell::LazyCell<bool> =
+    std::cell::LazyCell::new(|| unsafe { (true) && ((true) && (true)) });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -337,14 +337,14 @@ impl std_variant_int__std_basic_string_char___double_ {
             as *mut *mut i32)) = Box::leak(Box::new(0_i32)) as *mut i32;
     }
 }
-static mut __copies_31: libcc2rs::LazyStatic<bool> =
-    libcc2rs::LazyStatic::new(|| unsafe { (true) && ((true) && (true)) });
-static mut __moves_35: libcc2rs::LazyStatic<bool> =
-    libcc2rs::LazyStatic::new(|| unsafe { (true) && ((true) && (true)) });
-static mut __copy_assigns_39: libcc2rs::LazyStatic<bool> =
-    libcc2rs::LazyStatic::new(|| unsafe { (true) && ((true) && ((true) && (true))) });
-static mut __move_assigns_43: libcc2rs::LazyStatic<bool> =
-    libcc2rs::LazyStatic::new(|| unsafe { (true) && ((true) && ((true) && (true))) });
+static mut __copies_31: std::cell::LazyCell<bool> =
+    std::cell::LazyCell::new(|| unsafe { (true) && ((true) && (true)) });
+static mut __moves_35: std::cell::LazyCell<bool> =
+    std::cell::LazyCell::new(|| unsafe { (true) && ((true) && (true)) });
+static mut __copy_assigns_39: std::cell::LazyCell<bool> =
+    std::cell::LazyCell::new(|| unsafe { (true) && ((true) && ((true) && (true))) });
+static mut __move_assigns_43: std::cell::LazyCell<bool> =
+    std::cell::LazyCell::new(|| unsafe { (true) && ((true) && ((true) && (true))) });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -900,14 +900,14 @@ impl std_variant_std_monostate__int_ {
             Box::leak(Box::<std_monostate>::new(<std_monostate>::default())) as *mut std_monostate;
     }
 }
-static mut __copies_53: libcc2rs::LazyStatic<bool> =
-    libcc2rs::LazyStatic::new(|| unsafe { (true) && (true) });
-static mut __moves_55: libcc2rs::LazyStatic<bool> =
-    libcc2rs::LazyStatic::new(|| unsafe { (true) && (true) });
-static mut __copy_assigns_57: libcc2rs::LazyStatic<bool> =
-    libcc2rs::LazyStatic::new(|| unsafe { (true) && ((true) && (true)) });
-static mut __move_assigns_59: libcc2rs::LazyStatic<bool> =
-    libcc2rs::LazyStatic::new(|| unsafe { (true) && ((true) && (true)) });
+static mut __copies_53: std::cell::LazyCell<bool> =
+    std::cell::LazyCell::new(|| unsafe { (true) && (true) });
+static mut __moves_55: std::cell::LazyCell<bool> =
+    std::cell::LazyCell::new(|| unsafe { (true) && (true) });
+static mut __copy_assigns_57: std::cell::LazyCell<bool> =
+    std::cell::LazyCell::new(|| unsafe { (true) && ((true) && (true)) });
+static mut __move_assigns_59: std::cell::LazyCell<bool> =
+    std::cell::LazyCell::new(|| unsafe { (true) && ((true) && (true)) });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -1004,20 +1004,20 @@ impl Destructible for std_variant_std_monostate__int_ {
         std_variant_std_monostate__int_::__destroy_20_0(LvalueRef::bind(this));
     }
 }
-pub static mut variant_size_v_62: libcc2rs::LazyStatic<usize> =
-    libcc2rs::LazyStatic::new(|| unsafe { (3 as u64) as usize });
-pub static mut variant_size_v_64: libcc2rs::LazyStatic<usize> =
-    libcc2rs::LazyStatic::new(|| unsafe { (2 as u64) as usize });
-pub static mut __cpp2rust_count_66: libcc2rs::LazyStatic<usize> =
-    libcc2rs::LazyStatic::new(|| unsafe {
+pub static mut variant_size_v_62: std::cell::LazyCell<usize> =
+    std::cell::LazyCell::new(|| unsafe { (3 as u64) as usize });
+pub static mut variant_size_v_64: std::cell::LazyCell<usize> =
+    std::cell::LazyCell::new(|| unsafe { (2 as u64) as usize });
+pub static mut __cpp2rust_count_66: std::cell::LazyCell<usize> =
+    std::cell::LazyCell::new(|| unsafe {
         ((false as usize) as usize).wrapping_add(
             ((true as usize) as usize)
                 .wrapping_add(((false as usize) as usize).wrapping_add(0_usize) as usize)
                 as usize,
         )
     });
-pub static mut __cpp2rust_count_70: libcc2rs::LazyStatic<usize> =
-    libcc2rs::LazyStatic::new(|| unsafe {
+pub static mut __cpp2rust_count_70: std::cell::LazyCell<usize> =
+    std::cell::LazyCell::new(|| unsafe {
         ((false as usize) as usize).wrapping_add(
             ((false as usize) as usize)
                 .wrapping_add(((true as usize) as usize).wrapping_add(0_usize) as usize)
@@ -2652,21 +2652,21 @@ impl MoveAssignable for std_variant_std_monostate__int_ {
     }
 }
 pub unsafe fn __cpp2rust_init_globals() {
-    libcc2rs::LazyStatic::get(&raw mut variant_npos_15);
-    libcc2rs::LazyStatic::get(&raw mut __copies_18);
-    libcc2rs::LazyStatic::get(&raw mut __moves_21);
-    libcc2rs::LazyStatic::get(&raw mut __copy_assigns_24);
-    libcc2rs::LazyStatic::get(&raw mut __move_assigns_27);
-    libcc2rs::LazyStatic::get(&raw mut __copies_31);
-    libcc2rs::LazyStatic::get(&raw mut __moves_35);
-    libcc2rs::LazyStatic::get(&raw mut __copy_assigns_39);
-    libcc2rs::LazyStatic::get(&raw mut __move_assigns_43);
-    libcc2rs::LazyStatic::get(&raw mut __copies_53);
-    libcc2rs::LazyStatic::get(&raw mut __moves_55);
-    libcc2rs::LazyStatic::get(&raw mut __copy_assigns_57);
-    libcc2rs::LazyStatic::get(&raw mut __move_assigns_59);
-    libcc2rs::LazyStatic::get(&raw mut variant_size_v_62);
-    libcc2rs::LazyStatic::get(&raw mut variant_size_v_64);
-    libcc2rs::LazyStatic::get(&raw mut __cpp2rust_count_66);
-    libcc2rs::LazyStatic::get(&raw mut __cpp2rust_count_70);
+    std::cell::LazyCell::force(&*&raw const variant_npos_15);
+    std::cell::LazyCell::force(&*&raw const __copies_18);
+    std::cell::LazyCell::force(&*&raw const __moves_21);
+    std::cell::LazyCell::force(&*&raw const __copy_assigns_24);
+    std::cell::LazyCell::force(&*&raw const __move_assigns_27);
+    std::cell::LazyCell::force(&*&raw const __copies_31);
+    std::cell::LazyCell::force(&*&raw const __moves_35);
+    std::cell::LazyCell::force(&*&raw const __copy_assigns_39);
+    std::cell::LazyCell::force(&*&raw const __move_assigns_43);
+    std::cell::LazyCell::force(&*&raw const __copies_53);
+    std::cell::LazyCell::force(&*&raw const __moves_55);
+    std::cell::LazyCell::force(&*&raw const __copy_assigns_57);
+    std::cell::LazyCell::force(&*&raw const __move_assigns_59);
+    std::cell::LazyCell::force(&*&raw const variant_size_v_62);
+    std::cell::LazyCell::force(&*&raw const variant_size_v_64);
+    std::cell::LazyCell::force(&*&raw const __cpp2rust_count_66);
+    std::cell::LazyCell::force(&*&raw const __cpp2rust_count_70);
 }

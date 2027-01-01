@@ -1927,8 +1927,8 @@ impl std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_18_10_
         (&raw mut (*this).f_).write((*_a0).f_.move_from());
     }
 }
-pub static mut q_1: libcc2rs::LazyStatic<CxxVector<std_function_void____>> =
-    libcc2rs::LazyStatic::new(|| unsafe {
+pub static mut q_1: std::cell::LazyCell<CxxVector<std_function_void____>> =
+    std::cell::LazyCell::new(|| unsafe {
         {
             let __static: CxxVector<std_function_void____> = {
                 let mut __v: CxxVector<std_function_void____> = ZeroInitialization::zero_init();
@@ -1936,16 +1936,16 @@ pub static mut q_1: libcc2rs::LazyStatic<CxxVector<std_function_void____>> =
                 __v
             };
             libcc2rs::register_static_destructor(|| {
-                Destructible::destroy(ReferenceBinding::bind_lvalue(libcc2rs::LazyStatic::get(
-                    &raw mut q_1,
-                )))
+                Destructible::destroy(ReferenceBinding::bind_lvalue(
+                    std::cell::LazyCell::force_mut(&mut *&raw mut q_1),
+                ))
             });
             __static
         }
     });
 pub unsafe fn add_2(mut t: i32) {
     &mut *CxxVector::emplace_back(
-        (&mut (*libcc2rs::LazyStatic::get(&raw mut q_1))).bind_lvalue(),
+        (&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut q_1))).bind_lvalue(),
         (<RvalueRef<FnPtr<fn()>>>::bind(
             &mut (lambda!(
                 {
@@ -1967,7 +1967,7 @@ pub unsafe fn add_2(mut t: i32) {
 }
 pub unsafe fn add_3(mut t: *const libc::c_char) {
     &mut *CxxVector::emplace_back(
-        (&mut (*libcc2rs::LazyStatic::get(&raw mut q_1))).bind_lvalue(),
+        (&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut q_1))).bind_lvalue(),
         (<RvalueRef<FnPtr<fn()>>>::bind(
             &mut (lambda!(
                 {
@@ -1991,7 +1991,7 @@ pub unsafe fn add_3(mut t: *const libc::c_char) {
 }
 pub unsafe fn add_4(mut t: f64) {
     &mut *CxxVector::emplace_back(
-        (&mut (*libcc2rs::LazyStatic::get(&raw mut q_1))).bind_lvalue(),
+        (&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut q_1))).bind_lvalue(),
         (<RvalueRef<FnPtr<fn()>>>::bind(
             &mut (lambda!(
                 {
@@ -2103,9 +2103,9 @@ unsafe fn main_0() -> i32 {
     add_4(3.5_f64);
     {
         let mut __begin1: RandomAccessIterator<std_function_void____> =
-            (*libcc2rs::LazyStatic::get(&raw mut q_1)).begin();
+            (*std::cell::LazyCell::force_mut(&mut *&raw mut q_1)).begin();
         let mut __end1: RandomAccessIterator<std_function_void____> =
-            (*libcc2rs::LazyStatic::get(&raw mut q_1)).end();
+            (*std::cell::LazyCell::force_mut(&mut *&raw mut q_1)).end();
         'loop_: for _ in Iterator::new(
             (&mut __begin1).bind_lvalue(),
             (&mut __end1).bind_lvalue_const(),
@@ -2193,7 +2193,7 @@ pub unsafe fn type_info_of_0(mut name: *const libc::c_char) -> LvalueRef<Const<s
         std::process::abort();
     }
     {
-        let mut node: *mut Node_7 = *libcc2rs::LazyStatic::get(&raw mut first_8);
+        let mut node: *mut Node_7 = *std::cell::LazyCell::force_mut(&mut *&raw mut first_8);
         'loop_: while !((node).is_null()) {
             'for_body: {
                 if (libc::strcmp(
@@ -2207,15 +2207,15 @@ pub unsafe fn type_info_of_0(mut name: *const libc::c_char) -> LvalueRef<Const<s
             node = (*node).next;
         }
     }
-    (*libcc2rs::LazyStatic::get(&raw mut first_8)) = {
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut first_8)) = {
         let __p: *mut Node_7 = Box::leak(Box::new(<Node_7>::zero_init()));
         {
             std_type_info::constructor_1(&raw mut (*__p).info, name);
-            (&raw mut (*__p).next).write(*libcc2rs::LazyStatic::get(&raw mut first_8));
+            (&raw mut (*__p).next).write(*std::cell::LazyCell::force_mut(&mut *&raw mut first_8));
         };
         __p
     };
-    return LvalueRef::bind(&(*(*libcc2rs::LazyStatic::get(&raw mut first_8))).info);
+    return LvalueRef::bind(&(*(*std::cell::LazyCell::force_mut(&mut *&raw mut first_8))).info);
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -2226,8 +2226,8 @@ pub struct Node_7 {
     pub info: std_type_info,
     pub next: *mut Node_7,
 }
-static mut first_8: libcc2rs::LazyStatic<*mut Node_7> =
-    libcc2rs::LazyStatic::new(|| unsafe { std::ptr::null_mut() });
+static mut first_8: std::cell::LazyCell<*mut Node_7> =
+    std::cell::LazyCell::new(|| unsafe { std::ptr::null_mut() });
 pub struct OrphanRuleMarker;
 impl Cpp17EmplaceConstructible<CxxAllocator<Self>, (RvalueRef<FnPtr<fn()>>,), OrphanRuleMarker>
     for std_function_void____
@@ -2305,5 +2305,5 @@ impl MoveAssignable for std_function_void____ {
     }
 }
 pub unsafe fn __cpp2rust_init_globals() {
-    libcc2rs::LazyStatic::get(&raw mut q_1);
+    std::cell::LazyCell::force(&*&raw const q_1);
 }

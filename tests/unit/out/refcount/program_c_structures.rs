@@ -308,10 +308,10 @@ impl anon_14 {
         this.reinterpret_cast()
     }
 }
-libcc2rs::shared_static!(
+thread_local!(
     pub static pun_15: Value<anon_14> = <Value<anon_14>>::default();
 );
-libcc2rs::shared_static!(
+thread_local!(
     pub static cmps_16: Value<Box<[FnPtr<fn(Ptr<i8>, Ptr<i8>) -> i32>]>> =
         Rc::new(RefCell::new(Box::<[_]>::from([
             FnPtr::<fn(Ptr<i8>, Ptr<i8>) -> i32>::new(strcmp_pointer_17),
@@ -544,7 +544,7 @@ fn main_0() -> i32 {
     });
     panic!("ub: non-void function does not return a value")
 }
-libcc2rs::shared_static!(
+thread_local!(
     static memo_18: Value<Box<[i32]>> =
         Rc::new(RefCell::new((0..20).map(|_| 0_i32).collect::<Box<[i32]>>()));
 );

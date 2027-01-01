@@ -7,18 +7,18 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
-pub static mut destroyed_0: libcc2rs::LazyStatic<[i32; 16]> =
-    libcc2rs::LazyStatic::new(|| unsafe { [0_i32; 16] });
-pub static mut destructions_1: libcc2rs::LazyStatic<i32> =
-    libcc2rs::LazyStatic::new(|| unsafe { 0_i32 });
-pub static mut constructions_2: libcc2rs::LazyStatic<i32> =
-    libcc2rs::LazyStatic::new(|| unsafe { 0_i32 });
+pub static mut destroyed_0: std::cell::LazyCell<[i32; 16]> =
+    std::cell::LazyCell::new(|| unsafe { [0_i32; 16] });
+pub static mut destructions_1: std::cell::LazyCell<i32> =
+    std::cell::LazyCell::new(|| unsafe { 0_i32 });
+pub static mut constructions_2: std::cell::LazyCell<i32> =
+    std::cell::LazyCell::new(|| unsafe { 0_i32 });
 pub unsafe fn reset_3() {
-    (*libcc2rs::LazyStatic::get(&raw mut destructions_1)) = 0;
-    (*libcc2rs::LazyStatic::get(&raw mut constructions_2)) = 0;
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut destructions_1)) = 0;
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut constructions_2)) = 0;
 }
 pub unsafe fn count_4() -> i32 {
-    return *libcc2rs::LazyStatic::get(&raw mut destructions_1);
+    return *std::cell::LazyCell::force_mut(&mut *&raw mut destructions_1);
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -32,7 +32,7 @@ pub struct Tracked {
 impl Tracked {
     pub unsafe fn constructor_1(this: *mut Self, mut id: i32) {
         (&raw mut (*this).id).write(id);
-        (*libcc2rs::LazyStatic::get(&raw mut constructions_2)).prefix_inc();
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut constructions_2)).prefix_inc();
     }
     pub unsafe fn get(this: LvalueRef<Const<Self>>) -> i32 {
         let this = this.as_ptr() as *const Tracked;
@@ -46,9 +46,9 @@ impl Tracked {
 impl Destructible for Tracked {
     unsafe fn destroy(this: LvalueRef<Self>) {
         let this = this.as_ptr() as *mut Tracked;
-        (*libcc2rs::LazyStatic::get(&raw mut destroyed_0))
-            [((*libcc2rs::LazyStatic::get(&raw mut destructions_1)).postfix_inc()) as usize] =
-            (*this).id;
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_0))
+            [((*std::cell::LazyCell::force_mut(&mut *&raw mut destructions_1)).postfix_inc())
+                as usize] = (*this).id;
     }
 }
 #[repr(C)]
@@ -70,9 +70,9 @@ impl Source {
 impl Destructible for Source {
     unsafe fn destroy(this: LvalueRef<Self>) {
         let this = this.as_ptr() as *mut Source;
-        (*libcc2rs::LazyStatic::get(&raw mut destroyed_0))
-            [((*libcc2rs::LazyStatic::get(&raw mut destructions_1)).postfix_inc()) as usize] =
-            -(*this).id;
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_0))
+            [((*std::cell::LazyCell::force_mut(&mut *&raw mut destructions_1)).postfix_inc())
+                as usize] = -(*this).id;
     }
 }
 #[repr(C)]
@@ -87,9 +87,9 @@ pub struct Plain {
 impl Destructible for Plain {
     unsafe fn destroy(this: LvalueRef<Self>) {
         let this = this.as_ptr() as *mut Plain;
-        (*libcc2rs::LazyStatic::get(&raw mut destroyed_0))
-            [((*libcc2rs::LazyStatic::get(&raw mut destructions_1)).postfix_inc()) as usize] =
-            (*this).id;
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_0))
+            [((*std::cell::LazyCell::force_mut(&mut *&raw mut destructions_1)).postfix_inc())
+                as usize] = (*this).id;
     }
 }
 #[repr(C)]
@@ -180,7 +180,8 @@ pub unsafe fn test_14() {
     assert!(alive);
     assert!(
         ((count_4()) == (1))
-            && (((*libcc2rs::LazyStatic::get(&raw mut destroyed_0))[(0) as usize]) == (1))
+            && (((*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_0))[(0) as usize])
+                == (1))
     );
     {
         object!(local, Tracked::constructor_1(7));
@@ -195,7 +196,8 @@ pub unsafe fn test_14() {
         assert!(
             (alive)
                 && ((count_4()) == (2))
-                && (((*libcc2rs::LazyStatic::get(&raw mut destroyed_0))[(1) as usize]) == (7))
+                && (((*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_0))[(1) as usize])
+                    == (7))
         );
     }
 }
@@ -216,7 +218,8 @@ pub unsafe fn test_15() {
     assert!(alive);
     assert!(
         ((count_4()) == (2))
-            && (((*libcc2rs::LazyStatic::get(&raw mut destroyed_0))[(1) as usize]) == (2))
+            && (((*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_0))[(1) as usize])
+                == (2))
     );
     let mut bumped: i32 = {
         temporary!(__tmp_6: Tracked = ZeroInitialization::zero_init());
@@ -227,7 +230,8 @@ pub unsafe fn test_15() {
     assert!(
         ((bumped) == (4))
             && ((count_4()) == (3))
-            && (((*libcc2rs::LazyStatic::get(&raw mut destroyed_0))[(2) as usize]) == (4))
+            && (((*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_0))[(2) as usize])
+                == (4))
     );
     let mut plain: i32 = {
         temporary!(__tmp_7: Plain = ZeroInitialization::zero_init());
@@ -236,7 +240,8 @@ pub unsafe fn test_15() {
     assert!(
         ((plain) == (5))
             && ((count_4()) == (4))
-            && (((*libcc2rs::LazyStatic::get(&raw mut destroyed_0))[(3) as usize]) == (5))
+            && (((*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_0))[(3) as usize])
+                == (5))
     );
     let mut inner: i32 = {
         temporary!(__tmp_8: Nested = ZeroInitialization::zero_init());
@@ -247,7 +252,8 @@ pub unsafe fn test_15() {
     assert!(
         ((inner) == (6))
             && ((count_4()) == (5))
-            && (((*libcc2rs::LazyStatic::get(&raw mut destroyed_0))[(4) as usize]) == (6))
+            && (((*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_0))[(4) as usize])
+                == (6))
     );
 }
 pub unsafe fn test_16() {
@@ -262,8 +268,9 @@ pub unsafe fn test_16() {
     };
     assert!(((id) == (2)) && ((count_4()) == (2)));
     assert!(
-        (((*libcc2rs::LazyStatic::get(&raw mut destroyed_0))[(0) as usize]) == (2))
-            && (((*libcc2rs::LazyStatic::get(&raw mut destroyed_0))[(1) as usize]) == (1))
+        (((*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_0))[(0) as usize]) == (2))
+            && (((*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_0))[(1) as usize])
+                == (1))
     );
     let mut alive: bool = {
         temporary!(__tmp_10: [ Tracked ; 2] = ZeroInitialization::zero_init());
@@ -278,8 +285,9 @@ pub unsafe fn test_16() {
     };
     assert!((alive) && ((count_4()) == (4)));
     assert!(
-        (((*libcc2rs::LazyStatic::get(&raw mut destroyed_0))[(2) as usize]) == (4))
-            && (((*libcc2rs::LazyStatic::get(&raw mut destroyed_0))[(3) as usize]) == (3))
+        (((*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_0))[(2) as usize]) == (4))
+            && (((*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_0))[(3) as usize])
+                == (3))
     );
 }
 pub unsafe fn sum_of_17(list: ParameterObject<CxxInitializerList<Tracked>>) -> i32 {
@@ -320,8 +328,10 @@ pub unsafe fn test_18() {
     assert!(alive);
     assert!(
         ((count_4()) == (2))
-            && (((*libcc2rs::LazyStatic::get(&raw mut destroyed_0))[(0) as usize]) == (2))
-            && (((*libcc2rs::LazyStatic::get(&raw mut destroyed_0))[(1) as usize]) == (1))
+            && (((*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_0))[(0) as usize])
+                == (2))
+            && (((*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_0))[(1) as usize])
+                == (1))
     );
 }
 pub unsafe fn test_19() {
@@ -330,7 +340,7 @@ pub unsafe fn test_19() {
     object!(declared, Tracked, |declared| make_7(declared, 4,));
     assert!(
         ((declared.id) == (4))
-            && ((*libcc2rs::LazyStatic::get(&raw mut constructions_2)) == (1))
+            && ((*std::cell::LazyCell::force_mut(&mut *&raw mut constructions_2)) == (1))
             && ((count_4()) == (0))
     );
 }
@@ -358,7 +368,8 @@ pub unsafe fn test_20() {
     };
     assert!(
         ((count_4()) == (3))
-            && (((*libcc2rs::LazyStatic::get(&raw mut destroyed_0))[(2) as usize]) == (3))
+            && (((*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_0))[(2) as usize])
+                == (3))
     );
     {
         temporary!(__tmp_16: Plain = ZeroInitialization::zero_init());
@@ -368,7 +379,8 @@ pub unsafe fn test_20() {
     };
     assert!(
         ((count_4()) == (4))
-            && (((*libcc2rs::LazyStatic::get(&raw mut destroyed_0))[(3) as usize]) == (4))
+            && (((*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_0))[(3) as usize])
+                == (4))
     );
     {
         temporary!(__tmp_17: Plain = ZeroInitialization::zero_init());
@@ -378,7 +390,8 @@ pub unsafe fn test_20() {
     };
     assert!(
         ((count_4()) == (5))
-            && (((*libcc2rs::LazyStatic::get(&raw mut destroyed_0))[(4) as usize]) == (5))
+            && (((*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_0))[(4) as usize])
+                == (5))
     );
 }
 pub unsafe fn by_value_21(tracked: ParameterObject<Tracked>) -> i32 {
@@ -476,7 +489,8 @@ pub unsafe fn test_26() {
     assert!(alive);
     assert!(
         ((count_4()) == (1))
-            && (((*libcc2rs::LazyStatic::get(&raw mut destroyed_0))[(0) as usize]) == (1))
+            && (((*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_0))[(0) as usize])
+                == (1))
     );
     let mut sum: i32 = {
         temporary!(__tmp_23: Plain = ZeroInitialization::zero_init());
@@ -560,7 +574,8 @@ pub unsafe fn test_30(mut flag: bool) {
     assert!(alive);
     assert!(
         ((count_4()) == (1))
-            && (((*libcc2rs::LazyStatic::get(&raw mut destroyed_0))[(0) as usize]) == (1))
+            && (((*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_0))[(0) as usize])
+                == (1))
     );
 }
 pub unsafe fn test_31(mut flag: bool) {
@@ -592,7 +607,8 @@ pub unsafe fn test_31(mut flag: bool) {
     assert!(
         ((seen) == (3))
             && ((count_4()) == (1))
-            && (((*libcc2rs::LazyStatic::get(&raw mut destroyed_0))[(0) as usize]) == (3))
+            && (((*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_0))[(0) as usize])
+                == (3))
     );
     let mut skipped: bool = {
         temporary!(__tmp_30: Tracked = ZeroInitialization::zero_init());
@@ -605,7 +621,7 @@ pub unsafe fn test_31(mut flag: bool) {
     assert!(
         (skipped)
             && ((count_4()) == (1))
-            && ((*libcc2rs::LazyStatic::get(&raw mut constructions_2)) == (1))
+            && ((*std::cell::LazyCell::force_mut(&mut *&raw mut constructions_2)) == (1))
     );
 }
 pub unsafe fn test_32() {
@@ -1091,12 +1107,12 @@ pub unsafe fn test_51(mut flag: bool) {
     reset_3();
     let mut late: bool = {
         temporary!(__tmp_61: Tracked = ZeroInitialization::zero_init());
-        ((*libcc2rs::LazyStatic::get(&raw mut constructions_2)) == (0))
+        ((*std::cell::LazyCell::force_mut(&mut *&raw mut constructions_2)) == (0))
             && (({
                 temporary!(__tmp_61, Tracked::constructor_1(&raw mut __tmp_61, 1));
                 id_of_11(LvalueRef::bind(&mut __tmp_61))
             }) == (1))
-            && ((*libcc2rs::LazyStatic::get(&raw mut constructions_2)) == (1))
+            && ((*std::cell::LazyCell::force_mut(&mut *&raw mut constructions_2)) == (1))
     };
     assert!(late);
     let mut seen: i32 = {
@@ -1107,12 +1123,12 @@ pub unsafe fn test_51(mut flag: bool) {
                 id_of_11(LvalueRef::bind(&mut __tmp_62))
             }
         } else {
-            *libcc2rs::LazyStatic::get(&raw mut constructions_2)
+            *std::cell::LazyCell::force_mut(&mut *&raw mut constructions_2)
         }
     };
     assert!(
         ((seen) == (1))
-            && ((*libcc2rs::LazyStatic::get(&raw mut constructions_2)) == (1))
+            && ((*std::cell::LazyCell::force_mut(&mut *&raw mut constructions_2)) == (1))
             && ((count_4()) == (1))
     );
 }
@@ -1133,7 +1149,8 @@ pub unsafe fn test_52(mut flag: bool) {
     assert!(
         ((id) == (1))
             && ((count_4()) == (1))
-            && (((*libcc2rs::LazyStatic::get(&raw mut destroyed_0))[(0) as usize]) == (1))
+            && (((*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_0))[(0) as usize])
+                == (1))
     );
     let mut plain: i32 = {
         temporary!(__tmp_64: Plain = ZeroInitialization::zero_init());
@@ -1150,7 +1167,8 @@ pub unsafe fn test_52(mut flag: bool) {
     assert!(
         ((plain) == (3))
             && ((count_4()) == (2))
-            && (((*libcc2rs::LazyStatic::get(&raw mut destroyed_0))[(1) as usize]) == (3))
+            && (((*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_0))[(1) as usize])
+                == (3))
     );
 }
 #[repr(C)]
@@ -1236,8 +1254,8 @@ pub unsafe fn test_54() {
     };
 }
 pub unsafe fn once_55() -> bool {
-    libcc2rs::LazyStatic::get(&raw mut alive_56);
-    return *libcc2rs::LazyStatic::get(&raw mut alive_56);
+    std::cell::LazyCell::force(&*&raw const alive_56);
+    return *std::cell::LazyCell::force_mut(&mut *&raw mut alive_56);
 }
 pub unsafe fn test_57() {
     reset_3();
@@ -1245,10 +1263,10 @@ pub unsafe fn test_57() {
     assert!(
         (once_55())
             && ((count_4()) == (1))
-            && ((*libcc2rs::LazyStatic::get(&raw mut constructions_2)) == (1))
+            && ((*std::cell::LazyCell::force_mut(&mut *&raw mut constructions_2)) == (1))
     );
 }
-static mut alive_56: libcc2rs::LazyStatic<bool> = libcc2rs::LazyStatic::new(|| unsafe {
+static mut alive_56: std::cell::LazyCell<bool> = std::cell::LazyCell::new(|| unsafe {
     {
         temporary!(__tmp_68: Tracked = ZeroInitialization::zero_init());
         (({
@@ -1258,7 +1276,7 @@ static mut alive_56: libcc2rs::LazyStatic<bool> = libcc2rs::LazyStatic::new(|| u
             && ((count_4()) == (0))
     }
 });
-pub static mut alive_58: libcc2rs::LazyStatic<bool> = libcc2rs::LazyStatic::new(|| unsafe {
+pub static mut alive_58: std::cell::LazyCell<bool> = std::cell::LazyCell::new(|| unsafe {
     {
         temporary!(__tmp_69: Tracked = ZeroInitialization::zero_init());
         (({
@@ -1268,12 +1286,12 @@ pub static mut alive_58: libcc2rs::LazyStatic<bool> = libcc2rs::LazyStatic::new(
             && ((count_4()) == (0))
     }
 });
-pub static mut seen_59: libcc2rs::LazyStatic<i32> =
-    libcc2rs::LazyStatic::new(|| unsafe { count_4() });
+pub static mut seen_59: std::cell::LazyCell<i32> =
+    std::cell::LazyCell::new(|| unsafe { count_4() });
 pub unsafe fn test_60() {
     assert!(
-        (*libcc2rs::LazyStatic::get(&raw mut alive_58))
-            && ((*libcc2rs::LazyStatic::get(&raw mut seen_59)) == (1))
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut alive_58))
+            && ((*std::cell::LazyCell::force_mut(&mut *&raw mut seen_59)) == (1))
     );
 }
 pub unsafe fn test_61() {
@@ -1295,8 +1313,9 @@ pub unsafe fn test_61() {
     };
     assert!((alive) && ((count_4()) == (2)));
     assert!(
-        (((*libcc2rs::LazyStatic::get(&raw mut destroyed_0))[(0) as usize]) == (1))
-            && (((*libcc2rs::LazyStatic::get(&raw mut destroyed_0))[(1) as usize]) == (-1_i32))
+        (((*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_0))[(0) as usize]) == (1))
+            && (((*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_0))[(1) as usize])
+                == (-1_i32))
     );
     {
         temporary!(__tmp_72: Tracked = ZeroInitialization::zero_init());
@@ -1309,7 +1328,8 @@ pub unsafe fn test_61() {
     assert!(
         (alive)
             && ((count_4()) == (3))
-            && (((*libcc2rs::LazyStatic::get(&raw mut destroyed_0))[(2) as usize]) == (2))
+            && (((*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_0))[(2) as usize])
+                == (2))
     );
 }
 pub unsafe fn test_62() {
@@ -1325,7 +1345,8 @@ pub unsafe fn test_62() {
     assert!(
         ((target.id) == (1))
             && ((count_4()) == (1))
-            && (((*libcc2rs::LazyStatic::get(&raw mut destroyed_0))[(0) as usize]) == (1))
+            && (((*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_0))[(0) as usize])
+                == (1))
     );
     {
         temporary!(__tmp_74: Tracked = ZeroInitialization::zero_init());
@@ -1337,7 +1358,8 @@ pub unsafe fn test_62() {
     assert!(
         ((target.id) == (2))
             && ((count_4()) == (2))
-            && (((*libcc2rs::LazyStatic::get(&raw mut destroyed_0))[(1) as usize]) == (2))
+            && (((*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_0))[(1) as usize])
+                == (2))
     );
 }
 #[repr(C)]
@@ -1376,8 +1398,9 @@ pub unsafe fn test_64() {
     let mut snapshot: p4_return_order_Snapshot = build_63();
     assert!(((snapshot.seen) == (0)) && ((count_4()) == (2)));
     assert!(
-        (((*libcc2rs::LazyStatic::get(&raw mut destroyed_0))[(0) as usize]) == (2))
-            && (((*libcc2rs::LazyStatic::get(&raw mut destroyed_0))[(1) as usize]) == (1))
+        (((*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_0))[(0) as usize]) == (2))
+            && (((*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_0))[(1) as usize])
+                == (1))
     );
 }
 #[repr(C)]
@@ -1453,7 +1476,8 @@ pub unsafe fn test_66() {
     assert!(
         (alive)
             && ((count_4()) == (2))
-            && (((*libcc2rs::LazyStatic::get(&raw mut destroyed_0))[(1) as usize]) == (2))
+            && (((*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_0))[(1) as usize])
+                == (2))
     );
 }
 #[repr(C)]
@@ -1556,7 +1580,8 @@ pub unsafe fn test_69() {
     }
     assert!(
         ((count_4()) == (1))
-            && (((*libcc2rs::LazyStatic::get(&raw mut destroyed_0))[(0) as usize]) == (1))
+            && (((*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_0))[(0) as usize])
+                == (1))
     );
 }
 pub unsafe fn test_70() {
@@ -1580,12 +1605,14 @@ pub unsafe fn test_70() {
     }
     assert!((count_4()) == (4));
     assert!(
-        (((*libcc2rs::LazyStatic::get(&raw mut destroyed_0))[(0) as usize]) == (4))
-            && (((*libcc2rs::LazyStatic::get(&raw mut destroyed_0))[(1) as usize]) == (3))
+        (((*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_0))[(0) as usize]) == (4))
+            && (((*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_0))[(1) as usize])
+                == (3))
     );
     assert!(
-        (((*libcc2rs::LazyStatic::get(&raw mut destroyed_0))[(2) as usize]) == (2))
-            && (((*libcc2rs::LazyStatic::get(&raw mut destroyed_0))[(3) as usize]) == (1))
+        (((*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_0))[(2) as usize]) == (2))
+            && (((*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_0))[(3) as usize])
+                == (1))
     );
 }
 pub unsafe fn test_71() {
@@ -1603,8 +1630,10 @@ pub unsafe fn test_71() {
     }
     assert!(
         ((count_4()) == (2))
-            && (((*libcc2rs::LazyStatic::get(&raw mut destroyed_0))[(0) as usize]) == (2))
-            && (((*libcc2rs::LazyStatic::get(&raw mut destroyed_0))[(1) as usize]) == (1))
+            && (((*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_0))[(0) as usize])
+                == (2))
+            && (((*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_0))[(1) as usize])
+                == (1))
     );
 }
 pub unsafe fn test_72() {
@@ -1657,7 +1686,9 @@ pub unsafe fn test_74() {
         'out: {
             assert!(
                 ((count_4()) == (3))
-                    && (((*libcc2rs::LazyStatic::get(&raw mut destroyed_0))[(2) as usize]) == (3))
+                    && (((*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_0))
+                        [(2) as usize])
+                        == (3))
             );
         }
     });
@@ -1698,7 +1729,8 @@ pub unsafe fn test_76() {
         };
         assert!(
             ((count_4()) == (1))
-                && (((*libcc2rs::LazyStatic::get(&raw mut destroyed_0))[(0) as usize]) == (-1_i32))
+                && (((*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_0))[(0) as usize])
+                    == (-1_i32))
                 && (((*converted).id) == (1))
         );
         temporary!(__tmp_95: Tracked = ZeroInitialization::zero_init());
@@ -1728,9 +1760,11 @@ pub unsafe fn test_76() {
     }
     assert!((count_4()) == (4));
     assert!(
-        (((*libcc2rs::LazyStatic::get(&raw mut destroyed_0))[(1) as usize]) == (3))
-            && (((*libcc2rs::LazyStatic::get(&raw mut destroyed_0))[(2) as usize]) == (2))
-            && (((*libcc2rs::LazyStatic::get(&raw mut destroyed_0))[(3) as usize]) == (1))
+        (((*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_0))[(1) as usize]) == (3))
+            && (((*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_0))[(2) as usize])
+                == (2))
+            && (((*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_0))[(3) as usize])
+                == (1))
     );
 }
 pub unsafe fn test_77() {
@@ -1743,8 +1777,10 @@ pub unsafe fn test_77() {
     }
     assert!(
         ((count_4()) == (2))
-            && (((*libcc2rs::LazyStatic::get(&raw mut destroyed_0))[(0) as usize]) == (2))
-            && (((*libcc2rs::LazyStatic::get(&raw mut destroyed_0))[(1) as usize]) == (1))
+            && (((*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_0))[(0) as usize])
+                == (2))
+            && (((*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_0))[(1) as usize])
+                == (1))
     );
 }
 pub unsafe fn test_80() {
@@ -1757,7 +1793,8 @@ pub unsafe fn test_80() {
     }
     assert!(
         ((count_4()) == (1))
-            && (((*libcc2rs::LazyStatic::get(&raw mut destroyed_0))[(0) as usize]) == (1))
+            && (((*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_0))[(0) as usize])
+                == (1))
     );
 }
 pub unsafe fn test_81(mut flag: bool) {
@@ -1801,16 +1838,20 @@ pub unsafe fn test_81(mut flag: bool) {
     }
     assert!((count_4()) == (7));
     assert!(
-        (((*libcc2rs::LazyStatic::get(&raw mut destroyed_0))[(0) as usize]) == (8))
-            && (((*libcc2rs::LazyStatic::get(&raw mut destroyed_0))[(1) as usize]) == (6))
-            && (((*libcc2rs::LazyStatic::get(&raw mut destroyed_0))[(2) as usize]) == (5))
+        (((*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_0))[(0) as usize]) == (8))
+            && (((*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_0))[(1) as usize])
+                == (6))
+            && (((*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_0))[(2) as usize])
+                == (5))
     );
     assert!(
-        (((*libcc2rs::LazyStatic::get(&raw mut destroyed_0))[(3) as usize]) == (4))
-            && (((*libcc2rs::LazyStatic::get(&raw mut destroyed_0))[(4) as usize]) == (3))
-            && (((*libcc2rs::LazyStatic::get(&raw mut destroyed_0))[(5) as usize]) == (2))
+        (((*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_0))[(3) as usize]) == (4))
+            && (((*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_0))[(4) as usize])
+                == (3))
+            && (((*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_0))[(5) as usize])
+                == (2))
     );
-    assert!(((*libcc2rs::LazyStatic::get(&raw mut destroyed_0))[(6) as usize]) == (1));
+    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_0))[(6) as usize]) == (1));
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -1850,7 +1891,8 @@ pub unsafe fn test_83() {
     assert!(alive);
     assert!(
         ((count_4()) == (1))
-            && (((*libcc2rs::LazyStatic::get(&raw mut destroyed_0))[(0) as usize]) == (1))
+            && (((*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_0))[(0) as usize])
+                == (1))
     );
 }
 pub unsafe fn take_84(tracked: RvalueRef<Tracked>) -> i32 {
@@ -1973,7 +2015,8 @@ pub unsafe fn test_88() {
     assert!(
         ((sum) == (5))
             && ((count_4()) == (1))
-            && (((*libcc2rs::LazyStatic::get(&raw mut destroyed_0))[(0) as usize]) == (1))
+            && (((*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_0))[(0) as usize])
+                == (1))
     );
 }
 #[repr(C)]
@@ -2058,7 +2101,7 @@ pub unsafe fn values_of_92(
     holder: ParameterObject<p7_parameter_object_not_extended_Holder>,
 ) -> *const [i32; 2] {
     let holder = holder.as_ptr() as *mut p7_parameter_object_not_extended_Holder;
-    return &(*libcc2rs::LazyStatic::get(&raw mut values_93));
+    return &(*std::cell::LazyCell::force_mut(&mut *&raw mut values_93));
 }
 pub unsafe fn test_94() {
     reset_3();
@@ -2086,8 +2129,8 @@ pub unsafe fn test_94() {
     }
     assert!(((sum) == (5)) && ((count_4()) == (1)));
 }
-static mut values_93: libcc2rs::LazyStatic<[i32; 2]> =
-    libcc2rs::LazyStatic::new(|| unsafe { [2, 3] });
+static mut values_93: std::cell::LazyCell<[i32; 2]> =
+    std::cell::LazyCell::new(|| unsafe { [2, 3] });
 pub unsafe fn test_95() {
     reset_3();
     let mut seen: i32 = {
@@ -2109,8 +2152,9 @@ pub unsafe fn test_95() {
     };
     assert!(((seen) == (2)) && ((count_4()) == (2)));
     assert!(
-        (((*libcc2rs::LazyStatic::get(&raw mut destroyed_0))[(0) as usize]) == (2))
-            && (((*libcc2rs::LazyStatic::get(&raw mut destroyed_0))[(1) as usize]) == (1))
+        (((*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_0))[(0) as usize]) == (2))
+            && (((*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_0))[(1) as usize])
+                == (1))
     );
 }
 pub unsafe fn test_96(mut flag: bool) {
@@ -2133,8 +2177,9 @@ pub unsafe fn test_96(mut flag: bool) {
     };
     assert!((both) && ((count_4()) == (2)));
     assert!(
-        (((*libcc2rs::LazyStatic::get(&raw mut destroyed_0))[(0) as usize]) == (2))
-            && (((*libcc2rs::LazyStatic::get(&raw mut destroyed_0))[(1) as usize]) == (1))
+        (((*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_0))[(0) as usize]) == (2))
+            && (((*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_0))[(1) as usize])
+                == (1))
     );
 }
 pub unsafe fn test_97() {
@@ -2149,14 +2194,16 @@ pub unsafe fn test_97() {
     }
     assert!((count_4()) == (3));
     assert!(
-        (((*libcc2rs::LazyStatic::get(&raw mut destroyed_0))[(0) as usize]) == (3))
-            && (((*libcc2rs::LazyStatic::get(&raw mut destroyed_0))[(1) as usize]) == (2))
-            && (((*libcc2rs::LazyStatic::get(&raw mut destroyed_0))[(2) as usize]) == (1))
+        (((*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_0))[(0) as usize]) == (3))
+            && (((*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_0))[(1) as usize])
+                == (2))
+            && (((*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_0))[(2) as usize])
+                == (1))
     );
 }
-pub static mut order_98: libcc2rs::LazyStatic<[i32; 4]> =
-    libcc2rs::LazyStatic::new(|| unsafe { [0_i32; 4] });
-pub static mut next_99: libcc2rs::LazyStatic<i32> = libcc2rs::LazyStatic::new(|| unsafe { 0_i32 });
+pub static mut order_98: std::cell::LazyCell<[i32; 4]> =
+    std::cell::LazyCell::new(|| unsafe { [0_i32; 4] });
+pub static mut next_99: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0_i32 });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -2174,20 +2221,24 @@ impl p8_extended_order_with_statics_Static {
 impl Destructible for p8_extended_order_with_statics_Static {
     unsafe fn destroy(this: LvalueRef<Self>) {
         let this = this.as_ptr() as *mut p8_extended_order_with_statics_Static;
-        (*libcc2rs::LazyStatic::get(&raw mut order_98))
-            [((*libcc2rs::LazyStatic::get(&raw mut next_99)).postfix_inc()) as usize] = (*this).id;
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut order_98))
+            [((*std::cell::LazyCell::force_mut(&mut *&raw mut next_99)).postfix_inc()) as usize] =
+            (*this).id;
         if ((*this).id) == (1) {
             assert!(
-                ((*libcc2rs::LazyStatic::get(&raw mut next_99)) == (4))
-                    && (((*libcc2rs::LazyStatic::get(&raw mut order_98))[(0) as usize]) == (4))
-                    && (((*libcc2rs::LazyStatic::get(&raw mut order_98))[(1) as usize]) == (3))
-                    && (((*libcc2rs::LazyStatic::get(&raw mut order_98))[(2) as usize]) == (2))
+                ((*std::cell::LazyCell::force_mut(&mut *&raw mut next_99)) == (4))
+                    && (((*std::cell::LazyCell::force_mut(&mut *&raw mut order_98))[(0) as usize])
+                        == (4))
+                    && (((*std::cell::LazyCell::force_mut(&mut *&raw mut order_98))[(1) as usize])
+                        == (3))
+                    && (((*std::cell::LazyCell::force_mut(&mut *&raw mut order_98))[(2) as usize])
+                        == (2))
             );
         }
     }
 }
-pub static mut first_100: libcc2rs::LazyStatic<p8_extended_order_with_statics_Static> =
-    libcc2rs::LazyStatic::new(|| unsafe {
+pub static mut first_100: std::cell::LazyCell<p8_extended_order_with_statics_Static> =
+    std::cell::LazyCell::new(|| unsafe {
         {
             let __static: p8_extended_order_with_statics_Static = {
                 let mut __v: p8_extended_order_with_statics_Static =
@@ -2196,15 +2247,15 @@ pub static mut first_100: libcc2rs::LazyStatic<p8_extended_order_with_statics_St
                 __v
             };
             libcc2rs::register_static_destructor(|| {
-                Destructible::destroy(ReferenceBinding::bind_lvalue(libcc2rs::LazyStatic::get(
-                    &raw mut first_100,
-                )))
+                Destructible::destroy(ReferenceBinding::bind_lvalue(
+                    std::cell::LazyCell::force_mut(&mut *&raw mut first_100),
+                ))
             });
             __static
         }
     });
-static mut __static_tmp_0: libcc2rs::LazyStatic<p8_extended_order_with_statics_Static> =
-    libcc2rs::LazyStatic::new(|| unsafe {
+static mut __static_tmp_0: std::cell::LazyCell<p8_extended_order_with_statics_Static> =
+    std::cell::LazyCell::new(|| unsafe {
         {
             let __static: p8_extended_order_with_statics_Static = {
                 let mut __v: p8_extended_order_with_statics_Static =
@@ -2213,17 +2264,19 @@ static mut __static_tmp_0: libcc2rs::LazyStatic<p8_extended_order_with_statics_S
                 __v
             };
             libcc2rs::register_static_destructor(|| {
-                Destructible::destroy(ReferenceBinding::bind_lvalue(libcc2rs::LazyStatic::get(
-                    &raw mut __static_tmp_0,
-                )))
+                Destructible::destroy(ReferenceBinding::bind_lvalue(
+                    std::cell::LazyCell::force_mut(&mut *&raw mut __static_tmp_0),
+                ))
             });
             __static
         }
     });
-pub static mut bound_101: libcc2rs::LazyStatic<*const p8_extended_order_with_statics_Static> =
-    libcc2rs::LazyStatic::new(|| unsafe { libcc2rs::LazyStatic::get(&raw mut __static_tmp_0) });
-pub static mut last_102: libcc2rs::LazyStatic<p8_extended_order_with_statics_Static> =
-    libcc2rs::LazyStatic::new(|| unsafe {
+pub static mut bound_101: std::cell::LazyCell<*const p8_extended_order_with_statics_Static> =
+    std::cell::LazyCell::new(|| unsafe {
+        std::cell::LazyCell::force_mut(&mut *&raw mut __static_tmp_0)
+    });
+pub static mut last_102: std::cell::LazyCell<p8_extended_order_with_statics_Static> =
+    std::cell::LazyCell::new(|| unsafe {
         {
             let __static: p8_extended_order_with_statics_Static = {
                 let mut __v: p8_extended_order_with_statics_Static =
@@ -2232,28 +2285,28 @@ pub static mut last_102: libcc2rs::LazyStatic<p8_extended_order_with_statics_Sta
                 __v
             };
             libcc2rs::register_static_destructor(|| {
-                Destructible::destroy(ReferenceBinding::bind_lvalue(libcc2rs::LazyStatic::get(
-                    &raw mut last_102,
-                )))
+                Destructible::destroy(ReferenceBinding::bind_lvalue(
+                    std::cell::LazyCell::force_mut(&mut *&raw mut last_102),
+                ))
             });
             __static
         }
     });
 pub unsafe fn bind_local_103() {
-    libcc2rs::LazyStatic::get(&raw mut local_104);
-    assert!(((*(*libcc2rs::LazyStatic::get(&raw mut local_104))).id) == (4));
+    std::cell::LazyCell::force(&*&raw const local_104);
+    assert!(((*(*std::cell::LazyCell::force_mut(&mut *&raw mut local_104))).id) == (4));
 }
 pub unsafe fn test_105() {
     assert!(
-        (((*libcc2rs::LazyStatic::get(&raw mut first_100)).id) == (1))
-            && (((*(*libcc2rs::LazyStatic::get(&raw mut bound_101))).id) == (2))
-            && (((*libcc2rs::LazyStatic::get(&raw mut last_102)).id) == (3))
-            && ((*libcc2rs::LazyStatic::get(&raw mut next_99)) == (0))
+        (((*std::cell::LazyCell::force_mut(&mut *&raw mut first_100)).id) == (1))
+            && (((*(*std::cell::LazyCell::force_mut(&mut *&raw mut bound_101))).id) == (2))
+            && (((*std::cell::LazyCell::force_mut(&mut *&raw mut last_102)).id) == (3))
+            && ((*std::cell::LazyCell::force_mut(&mut *&raw mut next_99)) == (0))
     );
     bind_local_103();
 }
-static mut __static_tmp_1: libcc2rs::LazyStatic<p8_extended_order_with_statics_Static> =
-    libcc2rs::LazyStatic::new(|| unsafe {
+static mut __static_tmp_1: std::cell::LazyCell<p8_extended_order_with_statics_Static> =
+    std::cell::LazyCell::new(|| unsafe {
         {
             let __static: p8_extended_order_with_statics_Static = {
                 let mut __v: p8_extended_order_with_statics_Static =
@@ -2262,15 +2315,17 @@ static mut __static_tmp_1: libcc2rs::LazyStatic<p8_extended_order_with_statics_S
                 __v
             };
             libcc2rs::register_static_destructor(|| {
-                Destructible::destroy(ReferenceBinding::bind_lvalue(libcc2rs::LazyStatic::get(
-                    &raw mut __static_tmp_1,
-                )))
+                Destructible::destroy(ReferenceBinding::bind_lvalue(
+                    std::cell::LazyCell::force_mut(&mut *&raw mut __static_tmp_1),
+                ))
             });
             __static
         }
     });
-static mut local_104: libcc2rs::LazyStatic<*const p8_extended_order_with_statics_Static> =
-    libcc2rs::LazyStatic::new(|| unsafe { libcc2rs::LazyStatic::get(&raw mut __static_tmp_1) });
+static mut local_104: std::cell::LazyCell<*const p8_extended_order_with_statics_Static> =
+    std::cell::LazyCell::new(|| unsafe {
+        std::cell::LazyCell::force_mut(&mut *&raw mut __static_tmp_1)
+    });
 pub fn main() {
     unsafe {
         __cpp2rust_init_globals();
@@ -2364,14 +2419,14 @@ impl Constructor<(RvalueRef<Self>,)> for Tracked {
     }
 }
 pub unsafe fn __cpp2rust_init_globals() {
-    libcc2rs::LazyStatic::get(&raw mut destroyed_0);
-    libcc2rs::LazyStatic::get(&raw mut destructions_1);
-    libcc2rs::LazyStatic::get(&raw mut constructions_2);
-    libcc2rs::LazyStatic::get(&raw mut alive_58);
-    libcc2rs::LazyStatic::get(&raw mut seen_59);
-    libcc2rs::LazyStatic::get(&raw mut order_98);
-    libcc2rs::LazyStatic::get(&raw mut next_99);
-    libcc2rs::LazyStatic::get(&raw mut first_100);
-    libcc2rs::LazyStatic::get(&raw mut bound_101);
-    libcc2rs::LazyStatic::get(&raw mut last_102);
+    std::cell::LazyCell::force(&*&raw const destroyed_0);
+    std::cell::LazyCell::force(&*&raw const destructions_1);
+    std::cell::LazyCell::force(&*&raw const constructions_2);
+    std::cell::LazyCell::force(&*&raw const alive_58);
+    std::cell::LazyCell::force(&*&raw const seen_59);
+    std::cell::LazyCell::force(&*&raw const order_98);
+    std::cell::LazyCell::force(&*&raw const next_99);
+    std::cell::LazyCell::force(&*&raw const first_100);
+    std::cell::LazyCell::force(&*&raw const bound_101);
+    std::cell::LazyCell::force(&*&raw const last_102);
 }

@@ -1596,14 +1596,15 @@ pub struct std___cpp2rust_hash_node_double_ {
 }
 pub unsafe fn __cpp2rust_next_bucket_count_60(mut n: usize) -> usize {
     if (n) < (14_usize) {
-        return (*libcc2rs::LazyStatic::get(&raw mut small_61))[n] as usize;
+        return (*std::cell::LazyCell::force_mut(&mut *&raw mut small_61))[n] as usize;
     }
     let mut count: usize = (::std::mem::size_of::<[u32; 239]>() as usize)
         .wrapping_div(::std::mem::size_of::<u32>() as usize);
     let mut first: usize = 0_usize;
     'loop_: while (count) > (0_usize) {
         let mut half: usize = (count).wrapping_div(2_usize);
-        if ((*libcc2rs::LazyStatic::get(&raw mut primes_62))[(first).wrapping_add(half)] as usize)
+        if ((*std::cell::LazyCell::force_mut(&mut *&raw mut primes_62))[(first).wrapping_add(half)]
+            as usize)
             < (n)
         {
             first = (first).wrapping_add((half).wrapping_add(1_usize));
@@ -1616,7 +1617,7 @@ pub unsafe fn __cpp2rust_next_bucket_count_60(mut n: usize) -> usize {
         < ((::std::mem::size_of::<[u32; 239]>() as usize)
             .wrapping_div(::std::mem::size_of::<u32>() as usize))
     {
-        (*libcc2rs::LazyStatic::get(&raw mut primes_62))[first] as usize
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut primes_62))[first] as usize
     } else {
         (n) | (1_usize)
     };
@@ -3952,13 +3953,13 @@ pub unsafe fn __cpp2rust_unordered_unique_equal_70(
     }
     return true;
 }
-static mut small_61: libcc2rs::LazyStatic<[u32; 14]> = libcc2rs::LazyStatic::new(|| unsafe {
+static mut small_61: std::cell::LazyCell<[u32; 14]> = std::cell::LazyCell::new(|| unsafe {
     [
         1_u32, 2_u32, 2_u32, 3_u32, 5_u32, 5_u32, 7_u32, 7_u32, 11_u32, 11_u32, 11_u32, 11_u32,
         13_u32, 13_u32,
     ]
 });
-static mut primes_62: libcc2rs::LazyStatic<[u32; 239]> = libcc2rs::LazyStatic::new(|| unsafe {
+static mut primes_62: std::cell::LazyCell<[u32; 239]> = std::cell::LazyCell::new(|| unsafe {
     [
         17_u32,
         19_u32,

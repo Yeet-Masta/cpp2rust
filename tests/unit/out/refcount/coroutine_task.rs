@@ -434,7 +434,7 @@ impl Default for std_coroutine_handle_Promise_long__ {
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(1)]
 pub struct std_noop_coroutine_promise {}
-libcc2rs::shared_static!(
+thread_local!(
     pub static __cpp2rust_noop_promise_0: Value<std_noop_coroutine_promise> =
         Rc::new(RefCell::new(<std_noop_coroutine_promise>::default()));
 );

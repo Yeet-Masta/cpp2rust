@@ -1213,7 +1213,7 @@ pub struct Node_9 {
     #[byte_size(8)]
     pub next: Ptr<Node_9>,
 }
-libcc2rs::shared_static!(
+thread_local!(
     static first_10: Value<Ptr<Node_9>> = Rc::new(RefCell::new(Ptr::<Node_9>::null()));
 );
 pub fn __cpp2rust_init_globals() {}

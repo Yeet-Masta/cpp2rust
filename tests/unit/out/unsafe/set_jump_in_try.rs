@@ -44,8 +44,8 @@ pub unsafe fn longjmp_1(mut env: *mut __jmp_buf_tag, mut value: i32) {
         value,
     );
 }
-pub static mut env_2: libcc2rs::LazyStatic<[__jmp_buf_tag; 1]> =
-    libcc2rs::LazyStatic::new(|| unsafe { [<__jmp_buf_tag>::default(); 1] });
+pub static mut env_2: std::cell::LazyCell<[__jmp_buf_tag; 1]> =
+    std::cell::LazyCell::new(|| unsafe { [<__jmp_buf_tag>::default(); 1] });
 pub unsafe fn run_3(mut x: i32) -> i32 {
     let mut s: Vec<libc::c_char> = vec![0];
     let mut _dtor_s = None;
@@ -86,7 +86,7 @@ pub unsafe fn run_3(mut x: i32) -> i32 {
                     r = __jumps.set_unsafe(
                         0,
                         __cpp2rust_save_mask_0(
-                            (*libcc2rs::LazyStatic::get(&raw mut env_2)).as_mut_ptr(),
+                            (*std::cell::LazyCell::force_mut(&mut *&raw mut env_2)).as_mut_ptr(),
                             0,
                         ),
                     );
@@ -96,7 +96,7 @@ pub unsafe fn run_3(mut x: i32) -> i32 {
                     CxxVector::push_back((&mut v).bind_lvalue(), r);
                     if (r) < (x) {
                         longjmp_1(
-                            (*libcc2rs::LazyStatic::get(&raw mut env_2)).as_mut_ptr(),
+                            (*std::cell::LazyCell::force_mut(&mut *&raw mut env_2)).as_mut_ptr(),
                             (r) + (1),
                         );
                     }
@@ -164,7 +164,8 @@ unsafe fn main_0() -> i32 {
                         if (__jumps.set_unsafe(
                             0,
                             __cpp2rust_save_mask_0(
-                                (*libcc2rs::LazyStatic::get(&raw mut env_2)).as_mut_ptr(),
+                                (*std::cell::LazyCell::force_mut(&mut *&raw mut env_2))
+                                    .as_mut_ptr(),
                                 0,
                             ),
                         )) == (0)
@@ -207,5 +208,5 @@ unsafe fn main_0() -> i32 {
     0
 }
 pub unsafe fn __cpp2rust_init_globals() {
-    libcc2rs::LazyStatic::get(&raw mut env_2);
+    std::cell::LazyCell::force(&*&raw const env_2);
 }

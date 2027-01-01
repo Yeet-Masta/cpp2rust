@@ -217,3 +217,7 @@ unsafe fn f52(a0: *mut ::libc::FILE) -> u32 {
 unsafe fn f53(a0: u32, a1: *mut ::libc::FILE) -> u32 {
     libcc2rs::c_api::ungetwc(a0, a1)
 }
+
+unsafe fn f54(a0: *mut *mut i32, a1: *mut usize) -> *mut ::libc::FILE {
+    libcc2rs::c_api::open_wmemstream(a0, a1)
+}

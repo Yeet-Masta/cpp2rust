@@ -48,8 +48,8 @@ pub unsafe fn ver_sse4_2_popcnt_7(s: LvalueRef<Const<Vec<libc::c_char>>>, mut n:
     return (((((7_u32).count_ones() as i32) - (3)) as usize)
         .wrapping_add(((*s).len() - 1).wrapping_mul(n as usize))) as i32;
 }
-pub static mut table_8: libcc2rs::LazyStatic<[Option<unsafe fn(i32, i32) -> i32>; 3]> =
-    libcc2rs::LazyStatic::new(|| unsafe {
+pub static mut table_8: std::cell::LazyCell<[Option<unsafe fn(i32, i32) -> i32>; 3]> =
+    std::cell::LazyCell::new(|| unsafe {
         [
             Some(doit_5 as unsafe fn(i32, i32) -> i32),
             Some(add_3 as unsafe fn(i32, i32) -> i32),
@@ -85,7 +85,7 @@ unsafe fn main_0() -> i32 {
         c"%d %d %d\n".as_ptr() as *const libc::c_char,
         impl2_2(1, 2.5_f64),
         doit_5(3, 4),
-        ((*libcc2rs::LazyStatic::get(&raw mut table_8))[(0) as usize]).unwrap()(5, 6),
+        ((*std::cell::LazyCell::force_mut(&mut *&raw mut table_8))[(0) as usize]).unwrap()(5, 6),
     );
     {
         temporary!(__tmp_0: Vec<libc::c_char> = ZeroInitialization::zero_init());
@@ -125,5 +125,5 @@ unsafe fn main_0() -> i32 {
     0
 }
 pub unsafe fn __cpp2rust_init_globals() {
-    libcc2rs::LazyStatic::get(&raw mut table_8);
+    std::cell::LazyCell::force(&*&raw const table_8);
 }

@@ -921,7 +921,7 @@ Rc::try_unwrap(__v).ok().unwrap().into_inner() } )) } );libcc2rs::register_exit_
     };
     0
 }
-libcc2rs::shared_static!(
+thread_local!(
     static st_7: Ptr<B> = libcc2rs::take_static_value();
 );
 static st_7_guard: libcc2rs::StaticGuard = libcc2rs::StaticGuard::new();

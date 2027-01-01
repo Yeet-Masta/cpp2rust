@@ -11,7 +11,7 @@ pub unsafe fn read_0(value: LvalueRef<Const<i32>>) -> i32 {
     let value = value.as_ptr() as *const i32;
     return *value;
 }
-pub static mut selected_1: libcc2rs::LazyStatic<i32> = libcc2rs::LazyStatic::new(|| unsafe {
+pub static mut selected_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe {
     {
         temporary!(__tmp_0: i32 = ZeroInitialization::zero_init());
         temporary!(__tmp_1: i32 = ZeroInitialization::zero_init());
@@ -30,14 +30,14 @@ pub static mut selected_1: libcc2rs::LazyStatic<i32> = libcc2rs::LazyStatic::new
         }))
     }
 });
-pub static mut x_2: libcc2rs::LazyStatic<i32> = libcc2rs::LazyStatic::new(|| unsafe { 0 });
-pub static mut y_3: libcc2rs::LazyStatic<i32> = libcc2rs::LazyStatic::new(|| unsafe { 0 });
-pub static mut assigned_4: libcc2rs::LazyStatic<i32> = libcc2rs::LazyStatic::new(|| unsafe {
+pub static mut x_2: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
+pub static mut y_3: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
+pub static mut assigned_4: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe {
     {
         temporary!(__tmp_2: i32 = ZeroInitialization::zero_init());
         temporary!(__tmp_3: i32 = ZeroInitialization::zero_init());
         {
-            (*libcc2rs::LazyStatic::get(&raw mut x_2)) = {
+            (*std::cell::LazyCell::force_mut(&mut *&raw mut x_2)) = {
                 temporary!(__tmp_2 = 5);
                 temporary!(__tmp_3 = 6);
                 *{
@@ -51,16 +51,16 @@ pub static mut assigned_4: libcc2rs::LazyStatic<i32> = libcc2rs::LazyStatic::new
                     }
                 }
             };
-            *libcc2rs::LazyStatic::get(&raw mut x_2)
+            *std::cell::LazyCell::force_mut(&mut *&raw mut x_2)
         }
     }
 });
-pub static mut accumulated_5: libcc2rs::LazyStatic<i32> = libcc2rs::LazyStatic::new(|| unsafe {
+pub static mut accumulated_5: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe {
     {
         temporary!(__tmp_4: i32 = ZeroInitialization::zero_init());
         temporary!(__tmp_5: i32 = ZeroInitialization::zero_init());
         {
-            (*libcc2rs::LazyStatic::get(&raw mut y_3)) += {
+            (*std::cell::LazyCell::force_mut(&mut *&raw mut y_3)) += {
                 temporary!(__tmp_4 = 1);
                 temporary!(__tmp_5 = 2);
                 *{
@@ -74,19 +74,19 @@ pub static mut accumulated_5: libcc2rs::LazyStatic<i32> = libcc2rs::LazyStatic::
                     }
                 }
             };
-            *libcc2rs::LazyStatic::get(&raw mut y_3)
+            *std::cell::LazyCell::force_mut(&mut *&raw mut y_3)
         }
     }
 });
-pub static mut call_assigned_6: libcc2rs::LazyStatic<i32> = libcc2rs::LazyStatic::new(|| unsafe {
+pub static mut call_assigned_6: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe {
     {
         temporary!(__tmp_6: i32 = ZeroInitialization::zero_init());
         {
-            (*libcc2rs::LazyStatic::get(&raw mut x_2)) = {
+            (*std::cell::LazyCell::force_mut(&mut *&raw mut x_2)) = {
                 temporary!(__tmp_6 = 5);
                 read_0(LvalueRef::bind(&mut __tmp_6))
             };
-            *libcc2rs::LazyStatic::get(&raw mut x_2)
+            *std::cell::LazyCell::force_mut(&mut *&raw mut x_2)
         }
     }
 });
@@ -105,8 +105,8 @@ pub unsafe fn read_record_8(value: LvalueRef<Const<Item>>) -> i32 {
     let value = value.as_ptr() as *const Item;
     return (*value).value;
 }
-pub static mut aggregate_selected_9: libcc2rs::LazyStatic<i32> =
-    libcc2rs::LazyStatic::new(|| unsafe {
+pub static mut aggregate_selected_9: std::cell::LazyCell<i32> =
+    std::cell::LazyCell::new(|| unsafe {
         {
             temporary!(__tmp_8: i32 = ZeroInitialization::zero_init());
             temporary!(__tmp_9: i32 = ZeroInitialization::zero_init());
@@ -159,17 +159,20 @@ pub static mut aggregate_selected_9: libcc2rs::LazyStatic<i32> =
             })
         }
     });
-pub static mut left_10: libcc2rs::LazyStatic<u64> = libcc2rs::LazyStatic::new(|| unsafe { 3_u64 });
-pub static mut right_11: libcc2rs::LazyStatic<usize> =
-    libcc2rs::LazyStatic::new(|| unsafe { 7_usize });
-pub static mut mapped_selected_12: libcc2rs::LazyStatic<usize> =
-    libcc2rs::LazyStatic::new(|| unsafe {
+pub static mut left_10: std::cell::LazyCell<u64> = std::cell::LazyCell::new(|| unsafe { 3_u64 });
+pub static mut right_11: std::cell::LazyCell<usize> =
+    std::cell::LazyCell::new(|| unsafe { 7_usize });
+pub static mut mapped_selected_12: std::cell::LazyCell<usize> =
+    std::cell::LazyCell::new(|| unsafe {
         {
             temporary!(__tmp_13: u64 = ZeroInitialization::zero_init());
             ({
-                temporary!(__tmp_13 = (*libcc2rs::LazyStatic::get(&raw mut right_11)) as u64);
+                temporary!(
+                    __tmp_13 = (*std::cell::LazyCell::force_mut(&mut *&raw mut right_11)) as u64
+                );
                 *{
-                    let __a: *const _ = &mut (*libcc2rs::LazyStatic::get(&raw mut left_10));
+                    let __a: *const _ =
+                        &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut left_10));
                     let __b: *const _ = &mut __tmp_13;
                     if LessThanComparable::is_less(__b.bind_lvalue_const(), __a.bind_lvalue_const())
                     {
@@ -182,16 +185,18 @@ pub static mut mapped_selected_12: libcc2rs::LazyStatic<usize> =
         }
     });
 pub unsafe fn get_13() -> usize {
-    libcc2rs::LazyStatic::get(&raw mut value_14);
-    return *libcc2rs::LazyStatic::get(&raw mut value_14);
+    std::cell::LazyCell::force(&*&raw const value_14);
+    return *std::cell::LazyCell::force_mut(&mut *&raw mut value_14);
 }
-static mut value_14: libcc2rs::LazyStatic<usize> = libcc2rs::LazyStatic::new(|| unsafe {
+static mut value_14: std::cell::LazyCell<usize> = std::cell::LazyCell::new(|| unsafe {
     {
         temporary!(__tmp_14: u64 = ZeroInitialization::zero_init());
         ({
-            temporary!(__tmp_14 = (*libcc2rs::LazyStatic::get(&raw mut right_11)) as u64);
+            temporary!(
+                __tmp_14 = (*std::cell::LazyCell::force_mut(&mut *&raw mut right_11)) as u64
+            );
             *{
-                let __a: *const _ = &mut (*libcc2rs::LazyStatic::get(&raw mut left_10));
+                let __a: *const _ = &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut left_10));
                 let __b: *const _ = &mut __tmp_14;
                 if LessThanComparable::is_less(__a.bind_lvalue_const(), __b.bind_lvalue_const()) {
                     __b
@@ -224,14 +229,14 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    assert!((*libcc2rs::LazyStatic::get(&raw mut selected_1)) == (0));
-    assert!((*libcc2rs::LazyStatic::get(&raw mut assigned_4)) == (5));
-    assert!((*libcc2rs::LazyStatic::get(&raw mut accumulated_5)) == (2));
-    assert!((*libcc2rs::LazyStatic::get(&raw mut call_assigned_6)) == (5));
-    assert!((*libcc2rs::LazyStatic::get(&raw mut aggregate_selected_9)) == (9));
-    libcc2rs::LazyStatic::get(&raw mut aggregate_static_16);
-    assert!((*libcc2rs::LazyStatic::get(&raw mut aggregate_static_16)) == (17));
-    assert!((*libcc2rs::LazyStatic::get(&raw mut mapped_selected_12)) == (3_usize));
+    assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut selected_1)) == (0));
+    assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut assigned_4)) == (5));
+    assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut accumulated_5)) == (2));
+    assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut call_assigned_6)) == (5));
+    assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut aggregate_selected_9)) == (9));
+    std::cell::LazyCell::force(&*&raw const aggregate_static_16);
+    assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut aggregate_static_16)) == (17));
+    assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut mapped_selected_12)) == (3_usize));
     assert!((get_13()) == (7_usize));
     {
         let mut choose: i32 = 0;
@@ -253,7 +258,7 @@ unsafe fn main_0() -> i32 {
     }
     return 0;
 }
-static mut aggregate_static_16: libcc2rs::LazyStatic<i32> = libcc2rs::LazyStatic::new(|| unsafe {
+static mut aggregate_static_16: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe {
     {
         temporary!(__tmp_16: i32 = ZeroInitialization::zero_init());
         temporary!(__tmp_17: i32 = ZeroInitialization::zero_init());
@@ -307,14 +312,14 @@ static mut aggregate_static_16: libcc2rs::LazyStatic<i32> = libcc2rs::LazyStatic
     }
 });
 pub unsafe fn __cpp2rust_init_globals() {
-    libcc2rs::LazyStatic::get(&raw mut selected_1);
-    libcc2rs::LazyStatic::get(&raw mut x_2);
-    libcc2rs::LazyStatic::get(&raw mut y_3);
-    libcc2rs::LazyStatic::get(&raw mut assigned_4);
-    libcc2rs::LazyStatic::get(&raw mut accumulated_5);
-    libcc2rs::LazyStatic::get(&raw mut call_assigned_6);
-    libcc2rs::LazyStatic::get(&raw mut aggregate_selected_9);
-    libcc2rs::LazyStatic::get(&raw mut left_10);
-    libcc2rs::LazyStatic::get(&raw mut right_11);
-    libcc2rs::LazyStatic::get(&raw mut mapped_selected_12);
+    std::cell::LazyCell::force(&*&raw const selected_1);
+    std::cell::LazyCell::force(&*&raw const x_2);
+    std::cell::LazyCell::force(&*&raw const y_3);
+    std::cell::LazyCell::force(&*&raw const assigned_4);
+    std::cell::LazyCell::force(&*&raw const accumulated_5);
+    std::cell::LazyCell::force(&*&raw const call_assigned_6);
+    std::cell::LazyCell::force(&*&raw const aggregate_selected_9);
+    std::cell::LazyCell::force(&*&raw const left_10);
+    std::cell::LazyCell::force(&*&raw const right_11);
+    std::cell::LazyCell::force(&*&raw const mapped_selected_12);
 }

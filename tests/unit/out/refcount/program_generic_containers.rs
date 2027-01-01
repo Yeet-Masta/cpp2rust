@@ -1249,7 +1249,7 @@ impl MoveAssignable for Tracker {
         this
     }
 }
-libcc2rs::shared_static!(
+thread_local!(
     pub static live_16: Value<i32> = Rc::new(RefCell::new(0));
 );
 pub fn operator_add_18(

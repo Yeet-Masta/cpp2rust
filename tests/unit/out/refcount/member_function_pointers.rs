@@ -1444,7 +1444,7 @@ impl Default for std___cpp2rust_insert_return_std___cpp2rust_tree_iterator_std_p
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(1)]
 pub struct std___cpp2rust_placeholder_1_ {}
-libcc2rs::shared_static!(
+thread_local!(
     pub static _1_23: Value<std___cpp2rust_placeholder_1_> =
         Rc::new(RefCell::new(<std___cpp2rust_placeholder_1_>::default()));
 );
@@ -2713,7 +2713,7 @@ pub struct Node_38 {
     #[byte_size(8)]
     pub next: Ptr<Node_38>,
 }
-libcc2rs::shared_static!(
+thread_local!(
     static first_39: Value<Ptr<Node_38>> = Rc::new(RefCell::new(Ptr::<Node_38>::null()));
 );
 impl Swappable for std___cpp2rust_tree_iterator_std_pair_const_std_basic_string_char___void__P_ptr__int____false_ { fn swap ( t: LvalueRef<Self >, u: LvalueRef<Self >, ) { let t = t.as_pointer(); let u = u.as_pointer(); swap(((t ).clone()).bind_lvalue(), ((u ).clone()).bind_lvalue()) ;

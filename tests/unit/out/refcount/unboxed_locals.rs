@@ -85,7 +85,7 @@ impl Square {
         field!(this, side).write(2);
     }
 }
-libcc2rs::shared_static!(
+thread_local!(
     pub static destroyed_5: Value<i32> = Rc::new(RefCell::new(0));
 );
 #[derive(TypeTraits)]

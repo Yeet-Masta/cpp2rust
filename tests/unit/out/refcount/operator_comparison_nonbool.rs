@@ -156,7 +156,7 @@ impl RefBool {
         return field!(this, value).read();
     }
 }
-libcc2rs::shared_static!(
+thread_local!(
     pub static ref_true_8: Value<RefBool> = Rc::new(RefCell::new({
         let __v: Value<RefBool> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
         RefBool::constructor_1(__v.as_pointer(), true);

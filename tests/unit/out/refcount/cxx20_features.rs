@@ -74,10 +74,10 @@ impl IteratorTraits for std_reverse_iterator_const_int_ptr_ {
     type Reference = LvalueRef<Const<i32>>;
     type IteratorCategory = RandomAccessIteratorTag;
 }
-libcc2rs::shared_static!(
+thread_local!(
     pub static disable_sized_range_0: Value<bool> = Rc::new(RefCell::new(false));
 );
-libcc2rs::shared_static!(
+thread_local!(
     pub static dynamic_extent_1: Value<usize> = Rc::new(RefCell::new(-1_i32 as usize));
 );
 impl std_span_const_int__18446744073709551615_ {
@@ -194,7 +194,7 @@ pub fn total_6(s: std_span_const_int__18446744073709551615_) -> i32 {
 pub fn sq_8(mut x: i32) -> i32 {
     return x * x;
 }
-libcc2rs::shared_static!(
+thread_local!(
     pub static gg_9: Value<i32> = Rc::new(RefCell::new({ sq_8(4) }));
 );
 pub type E = i32;

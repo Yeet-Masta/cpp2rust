@@ -1834,7 +1834,7 @@ pub unsafe fn type_info_of_3(mut name: *const libc::c_char) -> LvalueRef<Const<s
         std::process::abort();
     }
     {
-        let mut node: *mut Node_5 = *libcc2rs::LazyStatic::get(&raw mut first_6);
+        let mut node: *mut Node_5 = *std::cell::LazyCell::force_mut(&mut *&raw mut first_6);
         'loop_: while !((node).is_null()) {
             'for_body: {
                 if (libc::strcmp(
@@ -1848,15 +1848,15 @@ pub unsafe fn type_info_of_3(mut name: *const libc::c_char) -> LvalueRef<Const<s
             node = (*node).next;
         }
     }
-    (*libcc2rs::LazyStatic::get(&raw mut first_6)) = {
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut first_6)) = {
         let __p: *mut Node_5 = Box::leak(Box::new(<Node_5>::zero_init()));
         {
             std_type_info::constructor_1(&raw mut (*__p).info, name);
-            (&raw mut (*__p).next).write(*libcc2rs::LazyStatic::get(&raw mut first_6));
+            (&raw mut (*__p).next).write(*std::cell::LazyCell::force_mut(&mut *&raw mut first_6));
         };
         __p
     };
-    return LvalueRef::bind(&(*(*libcc2rs::LazyStatic::get(&raw mut first_6))).info);
+    return LvalueRef::bind(&(*(*std::cell::LazyCell::force_mut(&mut *&raw mut first_6))).info);
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -1867,8 +1867,8 @@ pub struct Node_5 {
     pub info: std_type_info,
     pub next: *mut Node_5,
 }
-static mut first_6: libcc2rs::LazyStatic<*mut Node_5> =
-    libcc2rs::LazyStatic::new(|| unsafe { std::ptr::null_mut() });
+static mut first_6: std::cell::LazyCell<*mut Node_5> =
+    std::cell::LazyCell::new(|| unsafe { std::ptr::null_mut() });
 impl Constructor<(RvalueRef<Self>,)>
     for std_unique_ptr_Pool_Noisy__Slotarrarr__std_default_delete_Pool_Noisy__Slotarrarr__
 {

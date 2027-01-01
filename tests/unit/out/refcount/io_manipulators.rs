@@ -1781,7 +1781,7 @@ pub fn quoted_25(
         escape: escape,
     };
 }
-libcc2rs::shared_static!(
+thread_local!(
     static months_13: Value<Box<[Ptr<i8>]>> = Rc::new(RefCell::new(Box::<[_]>::from([
         Ptr::<i8>::from_string_literal(b"january"),
         Ptr::<i8>::from_string_literal(b"february"),
@@ -1797,7 +1797,7 @@ libcc2rs::shared_static!(
         Ptr::<i8>::from_string_literal(b"december"),
     ])));
 );
-libcc2rs::shared_static!(
+thread_local!(
     static days_14: Value<Box<[Ptr<i8>]>> = Rc::new(RefCell::new(Box::<[_]>::from([
         Ptr::<i8>::from_string_literal(b"sunday"),
         Ptr::<i8>::from_string_literal(b"monday"),
@@ -1808,7 +1808,7 @@ libcc2rs::shared_static!(
         Ptr::<i8>::from_string_literal(b"saturday"),
     ])));
 );
-libcc2rs::shared_static!(
+thread_local!(
     static halves_15: Value<Box<[Ptr<i8>]>> = Rc::new(RefCell::new(Box::<[_]>::from([
         Ptr::<i8>::from_string_literal(b"am"),
         Ptr::<i8>::from_string_literal(b"pm"),
@@ -2658,7 +2658,7 @@ pub struct Node_28 {
     #[byte_size(8)]
     pub next: Ptr<Node_28>,
 }
-libcc2rs::shared_static!(
+thread_local!(
     static first_29: Value<Ptr<Node_28>> = Rc::new(RefCell::new(Ptr::<Node_28>::null()));
 );
 impl CopyAssignable for std_function_int__int__ {

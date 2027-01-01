@@ -9,15 +9,6 @@ use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
-pub struct __locale_struct {
-    pub __locales: [*mut __locale_data; 13],
-    pub __ctype_b: *const u16,
-    pub __ctype_tolower: *const i32,
-    pub __ctype_toupper: *const i32,
-    pub __names: [*const libc::c_char; 13],
-}
-#[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct lconv {
     pub decimal_point: *mut libc::c_char,
     pub thousands_sep: *mut libc::c_char,
@@ -44,25 +35,36 @@ pub struct lconv {
     pub int_p_sign_posn: libc::c_char,
     pub int_n_sign_posn: libc::c_char,
 }
+#[repr(C)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub struct __locale_struct {
+    pub __locales: [*mut __locale_data; 13],
+    pub __ctype_b: *const u16,
+    pub __ctype_tolower: *const i32,
+    pub __ctype_toupper: *const i32,
+    pub __names: [*const libc::c_char; 13],
+}
 pub unsafe fn localeconv_0() -> *mut lconv {
     let mut strings: [*mut *mut libc::c_char; 10] = [
-        &mut (*libcc2rs::LazyStatic::get(&raw mut result_1)).decimal_point
+        &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut result_1)).decimal_point
             as *mut *mut libc::c_char,
-        &mut (*libcc2rs::LazyStatic::get(&raw mut result_1)).thousands_sep
+        &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut result_1)).thousands_sep
             as *mut *mut libc::c_char,
-        &mut (*libcc2rs::LazyStatic::get(&raw mut result_1)).grouping as *mut *mut libc::c_char,
-        &mut (*libcc2rs::LazyStatic::get(&raw mut result_1)).int_curr_symbol
+        &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut result_1)).grouping
             as *mut *mut libc::c_char,
-        &mut (*libcc2rs::LazyStatic::get(&raw mut result_1)).currency_symbol
+        &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut result_1)).int_curr_symbol
             as *mut *mut libc::c_char,
-        &mut (*libcc2rs::LazyStatic::get(&raw mut result_1)).mon_decimal_point
+        &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut result_1)).currency_symbol
             as *mut *mut libc::c_char,
-        &mut (*libcc2rs::LazyStatic::get(&raw mut result_1)).mon_thousands_sep
+        &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut result_1)).mon_decimal_point
             as *mut *mut libc::c_char,
-        &mut (*libcc2rs::LazyStatic::get(&raw mut result_1)).mon_grouping as *mut *mut libc::c_char,
-        &mut (*libcc2rs::LazyStatic::get(&raw mut result_1)).positive_sign
+        &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut result_1)).mon_thousands_sep
             as *mut *mut libc::c_char,
-        &mut (*libcc2rs::LazyStatic::get(&raw mut result_1)).negative_sign
+        &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut result_1)).mon_grouping
+            as *mut *mut libc::c_char,
+        &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut result_1)).positive_sign
+            as *mut *mut libc::c_char,
+        &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut result_1)).negative_sign
             as *mut *mut libc::c_char,
     ];
     {
@@ -74,28 +76,38 @@ pub unsafe fn localeconv_0() -> *mut lconv {
             i.prefix_inc();
         }
     }
-    (*libcc2rs::LazyStatic::get(&raw mut result_1)).int_frac_digits = libcc2rs::c_locale_number(0);
-    (*libcc2rs::LazyStatic::get(&raw mut result_1)).frac_digits = libcc2rs::c_locale_number(1);
-    (*libcc2rs::LazyStatic::get(&raw mut result_1)).p_cs_precedes = libcc2rs::c_locale_number(2);
-    (*libcc2rs::LazyStatic::get(&raw mut result_1)).p_sep_by_space = libcc2rs::c_locale_number(3);
-    (*libcc2rs::LazyStatic::get(&raw mut result_1)).n_cs_precedes = libcc2rs::c_locale_number(4);
-    (*libcc2rs::LazyStatic::get(&raw mut result_1)).n_sep_by_space = libcc2rs::c_locale_number(5);
-    (*libcc2rs::LazyStatic::get(&raw mut result_1)).p_sign_posn = libcc2rs::c_locale_number(6);
-    (*libcc2rs::LazyStatic::get(&raw mut result_1)).n_sign_posn = libcc2rs::c_locale_number(7);
-    (*libcc2rs::LazyStatic::get(&raw mut result_1)).int_p_cs_precedes =
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut result_1)).int_frac_digits =
+        libcc2rs::c_locale_number(0);
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut result_1)).frac_digits =
+        libcc2rs::c_locale_number(1);
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut result_1)).p_cs_precedes =
+        libcc2rs::c_locale_number(2);
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut result_1)).p_sep_by_space =
+        libcc2rs::c_locale_number(3);
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut result_1)).n_cs_precedes =
+        libcc2rs::c_locale_number(4);
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut result_1)).n_sep_by_space =
+        libcc2rs::c_locale_number(5);
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut result_1)).p_sign_posn =
+        libcc2rs::c_locale_number(6);
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut result_1)).n_sign_posn =
+        libcc2rs::c_locale_number(7);
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut result_1)).int_p_cs_precedes =
         libcc2rs::c_locale_number(8);
-    (*libcc2rs::LazyStatic::get(&raw mut result_1)).int_p_sep_by_space =
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut result_1)).int_p_sep_by_space =
         libcc2rs::c_locale_number(9);
-    (*libcc2rs::LazyStatic::get(&raw mut result_1)).int_n_cs_precedes =
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut result_1)).int_n_cs_precedes =
         libcc2rs::c_locale_number(10);
-    (*libcc2rs::LazyStatic::get(&raw mut result_1)).int_n_sep_by_space =
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut result_1)).int_n_sep_by_space =
         libcc2rs::c_locale_number(11);
-    (*libcc2rs::LazyStatic::get(&raw mut result_1)).int_p_sign_posn = libcc2rs::c_locale_number(12);
-    (*libcc2rs::LazyStatic::get(&raw mut result_1)).int_n_sign_posn = libcc2rs::c_locale_number(13);
-    return &raw mut (*libcc2rs::LazyStatic::get(&raw mut result_1)) as *mut lconv;
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut result_1)).int_p_sign_posn =
+        libcc2rs::c_locale_number(12);
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut result_1)).int_n_sign_posn =
+        libcc2rs::c_locale_number(13);
+    return &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut result_1)) as *mut lconv;
 }
-static mut result_1: libcc2rs::LazyStatic<lconv> =
-    libcc2rs::LazyStatic::new(|| unsafe { <lconv>::default() });
+static mut result_1: std::cell::LazyCell<lconv> =
+    std::cell::LazyCell::new(|| unsafe { <lconv>::default() });
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct if_nameindex {

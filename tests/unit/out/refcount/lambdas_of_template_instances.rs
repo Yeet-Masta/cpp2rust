@@ -1937,7 +1937,7 @@ __p } ).map_non_null(|__p| field_ptr!(__p, __base)) ;
         field!(this, f_).write((*_a0.upgrade().deref()).f_.move_from());
     }
 }
-libcc2rs::shared_static!(
+thread_local!(
     pub static q_1: Value<CxxVector<std_function_void____>> = {
         let __static: Value<CxxVector<std_function_void____>> = Rc::new(RefCell::new({
             let __v: Value<CxxVector<std_function_void____>> =
@@ -2287,7 +2287,7 @@ pub struct Node_7 {
     #[byte_size(8)]
     pub next: Ptr<Node_7>,
 }
-libcc2rs::shared_static!(
+thread_local!(
     static first_8: Value<Ptr<Node_7>> = Rc::new(RefCell::new(Ptr::<Node_7>::null()));
 );
 pub struct OrphanRuleMarker;

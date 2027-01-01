@@ -66,7 +66,7 @@ pub fn mbrtowc_0(
     }
     return -2_i32 as usize;
 }
-libcc2rs::shared_static!(
+thread_local!(
     static internal_1: Value<__mbstate_t_struct> = <Value<__mbstate_t_struct>>::default();
 );
 pub fn wcrtomb_2(mut to: Ptr<i8>, mut c: i32, mut ps: Ptr<__mbstate_t_struct>) -> usize {
@@ -137,7 +137,7 @@ pub fn mbsnrtowcs_3(
     }
     return count;
 }
-libcc2rs::shared_static!(
+thread_local!(
     static internal_4: Value<__mbstate_t_struct> = <Value<__mbstate_t_struct>>::default();
 );
 pub fn mbsrtowcs_5(
@@ -160,7 +160,7 @@ pub fn mbsrtowcs_5(
         )
     };
 }
-libcc2rs::shared_static!(
+thread_local!(
     static internal_6: Value<__mbstate_t_struct> = <Value<__mbstate_t_struct>>::default();
 );
 pub fn wcsnrtombs_7(

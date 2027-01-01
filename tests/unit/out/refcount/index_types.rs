@@ -115,7 +115,7 @@ impl A {
         });
     }
 }
-libcc2rs::shared_static!(
+thread_local!(
     pub static a_2: Value<A> = {
         let __static: Value<A> = Rc::new(RefCell::new({
             let __v: Value<A> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
@@ -143,7 +143,7 @@ impl P {
         });
     }
 }
-libcc2rs::shared_static!(
+thread_local!(
     pub static p_3: Value<P> = Rc::new(RefCell::new({
         let __v: Value<P> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
         P::constructor_1(__v.as_pointer());

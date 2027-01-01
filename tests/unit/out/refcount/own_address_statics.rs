@@ -53,7 +53,7 @@ pub struct Holder {
     #[byte_size(8)]
     pub r: Ptr<Self_>,
 }
-libcc2rs::shared_static!(
+thread_local!(
     static __static_tmp_0: Value<Self_> = {
         let __v: Value<Self_> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
         Self_::constructor_1(__v.as_pointer());
@@ -61,7 +61,7 @@ libcc2rs::shared_static!(
     };
     pub static ext_0: Ptr<Self_> = __static_tmp_0.with(Value::as_pointer);
 );
-libcc2rs::shared_static!(
+thread_local!(
     static __static_tmp_1: Value<Self_> = {
         let __v: Value<Self_> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
         Self_::constructor_1(__v.as_pointer());
@@ -83,13 +83,13 @@ pub struct Loop {
     #[offset(8)]
     pub v: i32,
 }
-libcc2rs::shared_static!(
+thread_local!(
     pub static a_3: Value<Loop> = Rc::new(RefCell::new(Loop {
         next: (b_2.with(|v| v.as_pointer())),
         v: 1,
     }));
 );
-libcc2rs::shared_static!(
+thread_local!(
     pub static b_2: Value<Loop> = <Value<Loop> as ZeroInitialization>::zero_init();
 );
 fn __init_b_2() {
@@ -98,7 +98,7 @@ fn __init_b_2() {
         (field_ptr!(b_2.with(Value::clone).as_pointer(), v)).write(2);
     };
 }
-libcc2rs::shared_static!(
+thread_local!(
     pub static self_4: Value<i32> = Rc::new(RefCell::new(
         ((::std::mem::size_of::<i32>() as usize).wrapping_add(1_usize)) as i32,
     ));
@@ -113,7 +113,7 @@ pub struct SI {
     #[byte_size(8)]
     pub me: Ptr<SI>,
 }
-libcc2rs::shared_static!(
+thread_local!(
     pub static si_5: Value<SI> = <Value<SI> as ZeroInitialization>::zero_init();
 );
 fn __init_si_5() {
@@ -121,7 +121,7 @@ fn __init_si_5() {
         (field_ptr!(si_5.with(Value::clone).as_pointer(), me)).write(si_5.with(|v| v.as_pointer()));
     };
 }
-libcc2rs::shared_static!(
+thread_local!(
     pub static vp_6: Value<AnyPtr> = <Value<AnyPtr> as ZeroInitialization>::zero_init();
 );
 fn __init_vp_6() {
@@ -160,7 +160,7 @@ fn main_0() -> i32 {
     );
     return 0;
 }
-libcc2rs::shared_static!(
+thread_local!(
     static lsi_7: Value<SI> = <Value<SI> as ZeroInitialization>::zero_init();
 );
 fn __init_lsi_7() {

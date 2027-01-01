@@ -22,3 +22,9 @@ int f4(const char *a0, struct passwd *a1, char *a2, size_t a3,
 }
 
 struct passwd *f5(void) { return getpwent(); }
+
+#ifdef __linux__
+#include <stdio.h>
+
+int f6(const struct passwd *a0, FILE *a1) { return putpwent(a0, a1); }
+#endif

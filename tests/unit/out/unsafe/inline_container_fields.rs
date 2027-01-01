@@ -139,12 +139,10 @@ pub unsafe fn fill_1(mut s: *mut State) {
         )
     };
 }
-pub static mut copies_2: libcc2rs::LazyStatic<i32> = libcc2rs::LazyStatic::new(|| unsafe { 0 });
-pub static mut moves_3: libcc2rs::LazyStatic<i32> = libcc2rs::LazyStatic::new(|| unsafe { 0 });
-pub static mut copy_assigns_4: libcc2rs::LazyStatic<i32> =
-    libcc2rs::LazyStatic::new(|| unsafe { 0 });
-pub static mut move_assigns_5: libcc2rs::LazyStatic<i32> =
-    libcc2rs::LazyStatic::new(|| unsafe { 0 });
+pub static mut copies_2: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
+pub static mut moves_3: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
+pub static mut copy_assigns_4: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
+pub static mut move_assigns_5: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_copy_constructible]
@@ -159,13 +157,13 @@ impl Counted {
     pub unsafe fn constructor_2(this: *mut Self, o: LvalueRef<Const<Counted>>) {
         let o = o.as_ptr() as *const Counted;
         (&raw mut (*this).v).write((*o).v);
-        (*libcc2rs::LazyStatic::get(&raw mut copies_2)).prefix_inc();
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_2)).prefix_inc();
     }
     pub unsafe fn constructor_3(this: *mut Self, o: RvalueRef<Counted>) {
         let o = o.as_ptr() as *mut Counted;
         (&raw mut (*this).v).write((*o).v);
         (*o).v = -1_i32;
-        (*libcc2rs::LazyStatic::get(&raw mut moves_3)).prefix_inc();
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut moves_3)).prefix_inc();
     }
 }
 impl CopyAssignable for Counted {
@@ -176,7 +174,7 @@ impl CopyAssignable for Counted {
         let this = this.as_ptr() as *mut Counted;
         let o = o.as_ptr() as *const Counted;
         (*this).v = (*o).v;
-        (*libcc2rs::LazyStatic::get(&raw mut copy_assigns_4)).prefix_inc();
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut copy_assigns_4)).prefix_inc();
         return LvalueRef::bind(&mut (*this));
     }
 }
@@ -186,7 +184,7 @@ impl MoveAssignable for Counted {
         let o = o.as_ptr() as *mut Counted;
         (*this).v = (*o).v;
         (*o).v = -1_i32;
-        (*libcc2rs::LazyStatic::get(&raw mut move_assigns_5)).prefix_inc();
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut move_assigns_5)).prefix_inc();
         return LvalueRef::bind(&mut (*this));
     }
 }
@@ -315,8 +313,8 @@ unsafe fn main_0() -> i32 {
         Constructor::construct(&raw mut (*(cb))[__i], ((&raw mut (ca)[__i]).bind_rvalue(),));
     });
     assert!(
-        ((*libcc2rs::LazyStatic::get(&raw mut moves_3)) == (3))
-            && ((*libcc2rs::LazyStatic::get(&raw mut copies_2)) == (0))
+        ((*std::cell::LazyCell::force_mut(&mut *&raw mut moves_3)) == (3))
+            && ((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_2)) == (0))
             && ((cb[1_usize].v) == (5))
             && ((ca[1_usize].v) == (-1_i32))
     );
@@ -325,7 +323,7 @@ unsafe fn main_0() -> i32 {
         ((&raw const *(&mut cb)).bind_lvalue_const(),)
     ));
     assert!(
-        ((*libcc2rs::LazyStatic::get(&raw mut copies_2)) == (3))
+        ((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_2)) == (3))
             && ((cc[1_usize].v) == (5))
             && ((cb[1_usize].v) == (5))
     );
@@ -337,8 +335,8 @@ unsafe fn main_0() -> i32 {
         }
     };
     assert!(
-        ((*libcc2rs::LazyStatic::get(&raw mut copy_assigns_4)) == (3))
-            && ((*libcc2rs::LazyStatic::get(&raw mut move_assigns_5)) == (0))
+        ((*std::cell::LazyCell::force_mut(&mut *&raw mut copy_assigns_4)) == (3))
+            && ((*std::cell::LazyCell::force_mut(&mut *&raw mut move_assigns_5)) == (0))
             && ((cb[2_usize].v) == (8))
     );
     {
@@ -347,14 +345,14 @@ unsafe fn main_0() -> i32 {
         }
     };
     assert!(
-        ((*libcc2rs::LazyStatic::get(&raw mut move_assigns_5)) == (3))
+        ((*std::cell::LazyCell::force_mut(&mut *&raw mut move_assigns_5)) == (3))
             && ((ca[2_usize].v) == (8))
             && ((cb[2_usize].v) == (-1_i32))
     );
     assert!(
-        ((*libcc2rs::LazyStatic::get(&raw mut moves_3)) == (3))
-            && ((*libcc2rs::LazyStatic::get(&raw mut copies_2)) == (3))
-            && ((*libcc2rs::LazyStatic::get(&raw mut copy_assigns_4)) == (3))
+        ((*std::cell::LazyCell::force_mut(&mut *&raw mut moves_3)) == (3))
+            && ((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_2)) == (3))
+            && ((*std::cell::LazyCell::force_mut(&mut *&raw mut copy_assigns_4)) == (3))
     );
     let mut va: [CxxVector<i32>; 2] =
         std::array::from_fn::<_, 2, _>(|_| ZeroInitialization::zero_init());
@@ -416,8 +414,8 @@ impl Constructor<(RvalueRef<Self>,)> for Elem {
     }
 }
 pub unsafe fn __cpp2rust_init_globals() {
-    libcc2rs::LazyStatic::get(&raw mut copies_2);
-    libcc2rs::LazyStatic::get(&raw mut moves_3);
-    libcc2rs::LazyStatic::get(&raw mut copy_assigns_4);
-    libcc2rs::LazyStatic::get(&raw mut move_assigns_5);
+    std::cell::LazyCell::force(&*&raw const copies_2);
+    std::cell::LazyCell::force(&*&raw const moves_3);
+    std::cell::LazyCell::force(&*&raw const copy_assigns_4);
+    std::cell::LazyCell::force(&*&raw const move_assigns_5);
 }

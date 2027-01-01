@@ -599,8 +599,8 @@ impl std_map_std_basic_string_char__std_char_traits_char___std_allocator_char___
 } pub unsafe fn constructor_4(this: *mut Self, _a0: RvalueRef<std_map_std_basic_string_char__std_char_traits_char___std_allocator_char____int__std_less_std_basic_string_char__std_char_traits_char___std_allocator_char_____std_allocator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int___ >, ) { let _a0 =  _a0.as_ptr() as *mut std_map_std_basic_string_char__std_char_traits_char___std_allocator_char____int__std_less_std_basic_string_char__std_char_traits_char___std_allocator_char_____std_allocator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int___  ; std___cpp2rust_tree_std_basic_string_char__std_char_traits_char___std_allocator_char____std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int___std___cpp2rust_key_of_map_std_basic_string_char__std_char_traits_char___std_allocator_char____int___std_less_std_basic_string_char__std_char_traits_char___std_allocator_char_____std_allocator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int____true_::constructor_12(&raw mut (*this).__base, RvalueRef::bind(& mut ( * _a0 ) . __base )) ;
 } pub unsafe fn constructor_11(this: *mut Self, __a0: ParameterObject<CxxInitializerList<(Vec<libc::c_char>, i32)> >, ) { let __a0 =  __a0.as_ptr() as *mut CxxInitializerList<(Vec<libc::c_char>, i32)>  ; std___cpp2rust_tree_std_basic_string_char__std_char_traits_char___std_allocator_char____std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int___std___cpp2rust_key_of_map_std_basic_string_char__std_char_traits_char___std_allocator_char____int___std_less_std_basic_string_char__std_char_traits_char___std_allocator_char_____std_allocator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int____true_::constructor_7(&raw mut (*this).__base, ParameterObject::bind(__a0) ) ;
 } }
-pub static mut enable_borrowed_range_16: libcc2rs::LazyStatic<bool> =
-    libcc2rs::LazyStatic::new(|| unsafe { true });
+pub static mut enable_borrowed_range_16: std::cell::LazyCell<bool> =
+    std::cell::LazyCell::new(|| unsafe { true });
 pub unsafe fn first_17(mut ts_0: i32, mut ts_1: f64, mut ts_2: libc::c_char) -> i32 {
     return ts_0;
 }
@@ -716,7 +716,7 @@ unsafe fn main_0() -> i32 {
     libc::printf(
         c"%zu %c\n".as_ptr() as *const libc::c_char,
         ::std::mem::size_of::<[u8; 4]>(),
-        (*libcc2rs::LazyStatic::get(&raw mut data_26))[(0) as usize] as i32,
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut data_26))[(0) as usize] as i32,
     );
     {
         let mut i: i32 = 0;
@@ -766,8 +766,8 @@ unsafe fn main_0() -> i32 {
     }
     0
 }
-static mut data_26: libcc2rs::LazyStatic<[u8; 4]> =
-    libcc2rs::LazyStatic::new(|| unsafe { [47 as u8, 47 as u8, 32 as u8, 67 as u8] });
+static mut data_26: std::cell::LazyCell<[u8; 4]> =
+    std::cell::LazyCell::new(|| unsafe { [47 as u8, 47 as u8, 32 as u8, 67 as u8] });
 impl Swappable for std___cpp2rust_tree_iterator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int___false_ { unsafe fn swap ( t: LvalueRef<Self >, u: LvalueRef<Self >, ) { let t =  t.as_ptr() as *mut Self  ; let u =  u.as_ptr() as *mut Self  ; swap((t ).bind_lvalue(), (u ).bind_lvalue()) ;
 } }
 impl Indirection<LvalueRef<Const<Self >>> for std___cpp2rust_tree_iterator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int___false_ { type IndirectionResult = LvalueRef<(Vec<libc::c_char>, i32) >; unsafe fn indirection ( a: LvalueRef<Const<Self >>, ) -> LvalueRef<(Vec<libc::c_char>, i32) > { let a =  a.as_ptr() as *const Self  ; LvalueRef ::bind ( & mut ( * ((Self :: operator_deref ( LvalueRef::bind(&raw const ( * a ) ) , ) ).as_ptr() as *mut (Vec<libc::c_char>, i32) ) ) ) } }
@@ -779,5 +779,5 @@ impl Constructor<(LvalueRef<Const<Self >>,)> for std___cpp2rust_tree_iterator_st
 impl Constructor<(RvalueRef<Self >,)> for std___cpp2rust_tree_iterator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int___false_ { unsafe fn construct ( __return: *mut Self , __args: (RvalueRef<Self >,) ) { let (args,) = __args; let args =  args.as_ptr() as *mut Self  ; __return .write (   * args   ) ;
 } }
 pub unsafe fn __cpp2rust_init_globals() {
-    libcc2rs::LazyStatic::get(&raw mut enable_borrowed_range_16);
+    std::cell::LazyCell::force(&*&raw const enable_borrowed_range_16);
 }

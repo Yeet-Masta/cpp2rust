@@ -139,7 +139,7 @@ pub fn wrap_1(fn_: FnPtr<fn(i32) -> i32>) -> FnPtr<fn(i32) -> i32> {
         }
     );
 }
-libcc2rs::shared_static!(
+thread_local!(
     pub static count_2: Value<i32> = Rc::new(RefCell::new(0));
 );
 pub fn main() {

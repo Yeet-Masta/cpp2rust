@@ -64,3 +64,8 @@ fn f13(a0: i32, a1: Ptr<Ptr<i8>>, a2: Ptr<Ptr<i8>>) -> i32 {
         false,
     )
 }
+
+#[cfg(target_os = "linux")]
+fn f14(a0: i32, a1: Ptr<i8>, a2: Ptr<Ptr<i8>>, a3: Ptr<Ptr<i8>>, a4: i32) -> i32 {
+    libcc2rs::c_execveat(a0, a1, (a2, a3), a4)
+}

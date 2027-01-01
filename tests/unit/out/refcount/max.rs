@@ -6,10 +6,10 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-libcc2rs::shared_static!(
+thread_local!(
     pub static calls_0: Value<i32> = Rc::new(RefCell::new(0));
 );
-libcc2rs::shared_static!(
+thread_local!(
     pub static xs_1: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::<[_]>::from([1, 2])));
 );
 pub fn size_of_2(mut i: i32) -> usize {
@@ -92,7 +92,7 @@ pub fn max_references_8() {
     let mut i: i32 = 0;
     assert!((libcc2rs::max(i.postfix_inc(), 5) == 5) && (i == 1));
 }
-libcc2rs::shared_static!(
+thread_local!(
     pub static less_calls_9: Value<i32> = Rc::new(RefCell::new(0));
 );
 #[derive(TypeTraits)]

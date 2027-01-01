@@ -1195,7 +1195,7 @@ pub struct std___cpp2rust_indices_0_ {}
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(1)]
 pub struct std___cpp2rust_indices_0__1__2__3__4_ {}
-libcc2rs::shared_static!(
+thread_local!(
     pub static value_3: Value<usize> = Rc::new(RefCell::new(2));
 );
 #[derive(TypeTraits)]
@@ -1204,7 +1204,7 @@ libcc2rs::shared_static!(
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(1)]
 pub struct std_tuple_size_std_tuple_int__int__ {}
-libcc2rs::shared_static!(
+thread_local!(
     pub static value_4: Value<usize> = Rc::new(RefCell::new(1));
 );
 #[derive(TypeTraits)]
@@ -1213,7 +1213,7 @@ libcc2rs::shared_static!(
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(1)]
 pub struct std_tuple_size_std_tuple_long__ {}
-libcc2rs::shared_static!(
+thread_local!(
     pub static value_5: Value<usize> = Rc::new(RefCell::new(2));
 );
 #[derive(TypeTraits)]
@@ -2237,7 +2237,7 @@ impl std___cpp2rust_ignore {
         return LvalueRef::bind((this).clone());
     }
 }
-libcc2rs::shared_static!(
+thread_local!(
     pub static ignore_62: Value<std___cpp2rust_ignore> =
         Rc::new(RefCell::new(<std___cpp2rust_ignore>::default()));
 );

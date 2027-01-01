@@ -241,7 +241,7 @@ impl std_hash_std_basic_string_view_char16_t__std_char_traits_char16_t___ {
         };
     }
 }
-libcc2rs::shared_static!(
+thread_local!(
     pub static npos_0: Value<usize> = Rc::new(RefCell::new(-1_i32 as usize));
 );
 #[derive(TypeTraits)]
@@ -838,7 +838,7 @@ impl std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__
         };
     }
 }
-libcc2rs::shared_static!(
+thread_local!(
     pub static npos_18: Value<usize> = Rc::new(RefCell::new(-1_i32 as usize));
 );
 pub fn operator_add_19(
@@ -1613,7 +1613,7 @@ impl Destructible for std_basic_string_wchar_t__std_char_traits_wchar_t___std_al
         Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, allocator_)));
     }
 }
-libcc2rs::shared_static!(
+thread_local!(
     pub static npos_22: Value<usize> = Rc::new(RefCell::new(-1_i32 as usize));
 );
 pub fn operator_cmp_23(
@@ -1858,7 +1858,7 @@ impl Destructible
         Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, allocator_)));
     }
 }
-libcc2rs::shared_static!(
+thread_local!(
     pub static npos_25: Value<usize> = Rc::new(RefCell::new(-1_i32 as usize));
 );
 pub fn operator_cmp_26(
@@ -2181,7 +2181,7 @@ impl Destructible
         Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, allocator_)));
     }
 }
-libcc2rs::shared_static!(
+thread_local!(
     pub static npos_29: Value<usize> = Rc::new(RefCell::new(-1_i32 as usize));
 );
 pub fn operator_cmp_30(
@@ -2475,7 +2475,7 @@ impl Destructible for std_basic_string_char8_t__std_char_traits_char8_t___std_al
         Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, allocator_)));
     }
 }
-libcc2rs::shared_static!(
+thread_local!(
     pub static npos_33: Value<usize> = Rc::new(RefCell::new(-1_i32 as usize));
 );
 pub fn operator_add_34(

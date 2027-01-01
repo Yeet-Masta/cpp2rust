@@ -384,7 +384,7 @@ impl std_less_int_ {
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(1)]
 pub struct std_piecewise_construct_t {}
-libcc2rs::shared_static!(
+thread_local!(
     pub static piecewise_construct_0: Value<std_piecewise_construct_t> =
         Rc::new(RefCell::new(<std_piecewise_construct_t>::default()));
 );
@@ -421,7 +421,7 @@ pub fn __invoke_1(
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(1)]
 pub struct std_allocator_arg_t {}
-libcc2rs::shared_static!(
+thread_local!(
     pub static allocator_arg_2: Value<std_allocator_arg_t> =
         Rc::new(RefCell::new(<std_allocator_arg_t>::default()));
 );
@@ -1167,7 +1167,7 @@ pub struct std___cpp2rust_indices_0_ {}
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(1)]
 pub struct std___cpp2rust_indices_0__1_ {}
-libcc2rs::shared_static!(
+thread_local!(
     pub static value_4: Value<usize> = Rc::new(RefCell::new(1));
 );
 #[derive(TypeTraits)]
@@ -2483,7 +2483,7 @@ pub fn operator_shl_86(
         (out).clone()
     });
 }
-libcc2rs::shared_static!(
+thread_local!(
     pub static npos_87: Value<usize> = Rc::new(RefCell::new(-1_i32 as usize));
 );
 pub fn operator_cmp_62(
@@ -3065,7 +3065,7 @@ pub const std_memory_order_acquire: std_memory_order = 2;
 pub const std_memory_order_release: std_memory_order = 3;
 pub const std_memory_order_acq_rel: std_memory_order = 4;
 pub const std_memory_order_seq_cst: std_memory_order = 5;
-libcc2rs::shared_static!(
+thread_local!(
     pub static memory_order_seq_cst_94: Value<std_memory_order> =
         Rc::new(RefCell::new(std_memory_order_seq_cst));
 );
@@ -3646,7 +3646,7 @@ pub fn operator_eq_74(
         )
     };
 }
-libcc2rs::shared_static!(
+thread_local!(
     static resource_98: Value<Ptr<std_pmr_memory_resource>> = Rc::new(RefCell::new(
         ({
             let __p = Ptr::alloc(
@@ -3658,7 +3658,7 @@ libcc2rs::shared_static!(
         .map_non_null(|__p| field_ptr!(__p, __base)),
     ));
 );
-libcc2rs::shared_static!(
+thread_local!(
     static resource_100: Value<std_atomic_std_pmr_memory_resource_ptr_> = {
         let __v: Value<std_atomic_std_pmr_memory_resource_ptr_> =
             Rc::new(RefCell::new(ZeroInitialization::zero_init()));

@@ -1145,7 +1145,7 @@ pub struct std___cpp2rust_indices_0_ {
 pub struct std___cpp2rust_indices_0__1__2__3__4_ {
     __empty: EmptyObject,
 }
-pub static mut value_3: libcc2rs::LazyStatic<usize> = libcc2rs::LazyStatic::new(|| unsafe { 2 });
+pub static mut value_3: std::cell::LazyCell<usize> = std::cell::LazyCell::new(|| unsafe { 2 });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -1154,7 +1154,7 @@ pub static mut value_3: libcc2rs::LazyStatic<usize> = libcc2rs::LazyStatic::new(
 pub struct std_tuple_size_std_tuple_int__int__ {
     __empty: EmptyObject,
 }
-pub static mut value_4: libcc2rs::LazyStatic<usize> = libcc2rs::LazyStatic::new(|| unsafe { 1 });
+pub static mut value_4: std::cell::LazyCell<usize> = std::cell::LazyCell::new(|| unsafe { 1 });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -1163,7 +1163,7 @@ pub static mut value_4: libcc2rs::LazyStatic<usize> = libcc2rs::LazyStatic::new(
 pub struct std_tuple_size_std_tuple_long__ {
     __empty: EmptyObject,
 }
-pub static mut value_5: libcc2rs::LazyStatic<usize> = libcc2rs::LazyStatic::new(|| unsafe { 2 });
+pub static mut value_5: std::cell::LazyCell<usize> = std::cell::LazyCell::new(|| unsafe { 2 });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -2071,8 +2071,8 @@ impl std___cpp2rust_ignore {
         return LvalueRef::bind(&(*this));
     }
 }
-pub static mut ignore_62: libcc2rs::LazyStatic<std___cpp2rust_ignore> =
-    libcc2rs::LazyStatic::new(|| unsafe { <std___cpp2rust_ignore>::default() });
+pub static mut ignore_62: std::cell::LazyCell<std___cpp2rust_ignore> =
+    std::cell::LazyCell::new(|| unsafe { <std___cpp2rust_ignore>::default() });
 pub unsafe fn make_tuple_63(
     __return: *mut std_tuple_int__double__std_basic_string_char__,
     values_0: RvalueRef<i32>,
@@ -3639,7 +3639,7 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_18: std_tuple_int__std_basic_string_char___double_ = ZeroInitialization::zero_init());
         {
             temporary!(__tmp_18, mk_116(&raw mut __tmp_18,));
-            std_tuple_int_ref__std_basic_string_char__ref__const_std___cpp2rust_ignore_ref_ :: operator_assign_20_int_class_std_basic_string_char__double ( LvalueRef::bind(&mut ( * (temporary!(__tmp_17 = tie_70 ( LvalueRef ::bind ( & mut i ) , LvalueRef ::bind ( & mut s ) , LvalueRef ::bind ( & (*libcc2rs::LazyStatic::get(&raw mut ignore_62)) ) , ) ) ) ) ) , RvalueRef ::bind ( & mut __tmp_18 ) , )
+            std_tuple_int_ref__std_basic_string_char__ref__const_std___cpp2rust_ignore_ref_ :: operator_assign_20_int_class_std_basic_string_char__double ( LvalueRef::bind(&mut ( * (temporary!(__tmp_17 = tie_70 ( LvalueRef ::bind ( & mut i ) , LvalueRef ::bind ( & mut s ) , LvalueRef ::bind ( & (*std::cell::LazyCell::force_mut(&mut *&raw mut ignore_62)) ) , ) ) ) ) ) , RvalueRef ::bind ( & mut __tmp_18 ) , )
         }
     };
     libc::printf(c"%d %s\n".as_ptr() as *const libc::c_char, i, (s).as_ptr());
@@ -4067,8 +4067,8 @@ impl MoveAssignable for std_tuple_std_unique_ptr_int__std_default_delete_int____
     }
 }
 pub unsafe fn __cpp2rust_init_globals() {
-    libcc2rs::LazyStatic::get(&raw mut value_3);
-    libcc2rs::LazyStatic::get(&raw mut value_4);
-    libcc2rs::LazyStatic::get(&raw mut value_5);
-    libcc2rs::LazyStatic::get(&raw mut ignore_62);
+    std::cell::LazyCell::force(&*&raw const value_3);
+    std::cell::LazyCell::force(&*&raw const value_4);
+    std::cell::LazyCell::force(&*&raw const value_5);
+    std::cell::LazyCell::force(&*&raw const ignore_62);
 }

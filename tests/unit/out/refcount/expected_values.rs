@@ -339,18 +339,18 @@ __p } );
         field!(this, error_).write(Ptr::<Vec<i8>>::null());
     }
 }
-libcc2rs::shared_static!(
+thread_local!(
     static copies__7: Value<bool> = Rc::new(RefCell::new((true) && (true)));
 );
-libcc2rs::shared_static!(
+thread_local!(
     static moves__10: Value<bool> = Rc::new(RefCell::new((true) && (true)));
 );
-libcc2rs::shared_static!(
+thread_local!(
     static copy_assigns__13: Value<bool> = Rc::new(RefCell::new(
         (true) && (true) && (true) && ((true) || (true)),
     ));
 );
-libcc2rs::shared_static!(
+thread_local!(
     static move_assigns__18: Value<bool> = Rc::new(RefCell::new(
         (true) && (true) && (true) && ((true) || (true)),
     ));
@@ -670,18 +670,18 @@ impl std_expected_double__ParseError_ {
         field!(this, error_).write(Ptr::<ParseError>::null());
     }
 }
-libcc2rs::shared_static!(
+thread_local!(
     static copies__25: Value<bool> = Rc::new(RefCell::new((true) && (true)));
 );
-libcc2rs::shared_static!(
+thread_local!(
     static moves__28: Value<bool> = Rc::new(RefCell::new((true) && (true)));
 );
-libcc2rs::shared_static!(
+thread_local!(
     static copy_assigns__31: Value<bool> = Rc::new(RefCell::new(
         (true) && (true) && (true) && ((true) || (true)),
     ));
 );
-libcc2rs::shared_static!(
+thread_local!(
     static move_assigns__36: Value<bool> = Rc::new(RefCell::new(
         (true) && (true) && (true) && ((true) || (true)),
     ));
@@ -877,18 +877,18 @@ impl std_expected_double__std_basic_string_char__std_char_traits_char___std_allo
         });
     }
 }
-libcc2rs::shared_static!(
+thread_local!(
     static copies__40: Value<bool> = Rc::new(RefCell::new((true) && (true)));
 );
-libcc2rs::shared_static!(
+thread_local!(
     static moves__41: Value<bool> = Rc::new(RefCell::new((true) && (true)));
 );
-libcc2rs::shared_static!(
+thread_local!(
     static copy_assigns__42: Value<bool> = Rc::new(RefCell::new(
         (true) && (true) && (true) && ((true) || (true)),
     ));
 );
-libcc2rs::shared_static!(
+thread_local!(
     static move_assigns__43: Value<bool> = Rc::new(RefCell::new(
         (true) && (true) && (true) && ((true) || (true)),
     ));
@@ -951,18 +951,18 @@ impl std_expected_double__int_ {
         field!(this, error_).write(Ptr::<i32>::null());
     }
 }
-libcc2rs::shared_static!(
+thread_local!(
     static copies__44: Value<bool> = Rc::new(RefCell::new((true) && (true)));
 );
-libcc2rs::shared_static!(
+thread_local!(
     static moves__46: Value<bool> = Rc::new(RefCell::new((true) && (true)));
 );
-libcc2rs::shared_static!(
+thread_local!(
     static copy_assigns__48: Value<bool> = Rc::new(RefCell::new(
         (true) && (true) && (true) && ((true) || (true)),
     ));
 );
-libcc2rs::shared_static!(
+thread_local!(
     static move_assigns__51: Value<bool> = Rc::new(RefCell::new(
         (true) && (true) && (true) && ((true) || (true)),
     ));
@@ -1038,18 +1038,18 @@ impl std_expected_std_unique_ptr_int__std_default_delete_int____int_ {
         field!(this, error_).write(Ptr::<i32>::null());
     }
 }
-libcc2rs::shared_static!(
+thread_local!(
     static copies__53: Value<bool> = Rc::new(RefCell::new((false) && (true)));
 );
-libcc2rs::shared_static!(
+thread_local!(
     static moves__55: Value<bool> = Rc::new(RefCell::new((true) && (true)));
 );
-libcc2rs::shared_static!(
+thread_local!(
     static copy_assigns__57: Value<bool> = Rc::new(RefCell::new(
         (false) && (false) && (true) && ((true) || (true)),
     ));
 );
-libcc2rs::shared_static!(
+thread_local!(
     static move_assigns__60: Value<bool> = Rc::new(RefCell::new(
         (true) && (true) && (true) && ((true) || (true)),
     ));
@@ -1202,10 +1202,10 @@ impl std_expected_void__std_basic_string_char__std_char_traits_char___std_alloca
         };
     }
 }
-libcc2rs::shared_static!(
+thread_local!(
     static copy_assigns__62: Value<bool> = Rc::new(RefCell::new((true) && (true)));
 );
-libcc2rs::shared_static!(
+thread_local!(
     static move_assigns__63: Value<bool> = Rc::new(RefCell::new((true) && (true)));
 );
 #[derive(TypeTraits)]
@@ -1343,18 +1343,18 @@ impl std_expected_int__std_basic_string_char__std_char_traits_char___std_allocat
         field!(this, error_).write(Ptr::alloc((*args.upgrade().deref()).clone()));
     }
 }
-libcc2rs::shared_static!(
+thread_local!(
     static copies__64: Value<bool> = Rc::new(RefCell::new((true) && (true)));
 );
-libcc2rs::shared_static!(
+thread_local!(
     static moves__65: Value<bool> = Rc::new(RefCell::new((true) && (true)));
 );
-libcc2rs::shared_static!(
+thread_local!(
     static copy_assigns__66: Value<bool> = Rc::new(RefCell::new(
         (true) && (true) && (true) && ((true) || (true)),
     ));
 );
-libcc2rs::shared_static!(
+thread_local!(
     static move_assigns__67: Value<bool> = Rc::new(RefCell::new(
         (true) && (true) && (true) && ((true) || (true)),
     ));
@@ -1436,18 +1436,18 @@ impl std_expected_long__std_basic_string_char__std_char_traits_char___std_alloca
         }
     }
 }
-libcc2rs::shared_static!(
+thread_local!(
     static copies__68: Value<bool> = Rc::new(RefCell::new((true) && (true)));
 );
-libcc2rs::shared_static!(
+thread_local!(
     static moves__70: Value<bool> = Rc::new(RefCell::new((true) && (true)));
 );
-libcc2rs::shared_static!(
+thread_local!(
     static copy_assigns__72: Value<bool> = Rc::new(RefCell::new(
         (true) && (true) && (true) && ((true) || (true)),
     ));
 );
-libcc2rs::shared_static!(
+thread_local!(
     static move_assigns__75: Value<bool> = Rc::new(RefCell::new(
         (true) && (true) && (true) && ((true) || (true)),
     ));
@@ -1507,18 +1507,18 @@ impl std_expected_int__const_char_ptr_ {
         field!(this, error_).write(Ptr::alloc(args));
     }
 }
-libcc2rs::shared_static!(
+thread_local!(
     static copies__77: Value<bool> = Rc::new(RefCell::new((true) && (true)));
 );
-libcc2rs::shared_static!(
+thread_local!(
     static moves__79: Value<bool> = Rc::new(RefCell::new((true) && (true)));
 );
-libcc2rs::shared_static!(
+thread_local!(
     static copy_assigns__81: Value<bool> = Rc::new(RefCell::new(
         (true) && (true) && (true) && ((true) || (true)),
     ));
 );
-libcc2rs::shared_static!(
+thread_local!(
     static move_assigns__84: Value<bool> = Rc::new(RefCell::new(
         (true) && (true) && (true) && ((true) || (true)),
     ));
@@ -1563,10 +1563,10 @@ impl std_expected_void__int_ {
         field!(this, error_).write(Ptr::alloc(args.read()));
     }
 }
-libcc2rs::shared_static!(
+thread_local!(
     static copy_assigns__86: Value<bool> = Rc::new(RefCell::new((true) && (true)));
 );
-libcc2rs::shared_static!(
+thread_local!(
     static move_assigns__87: Value<bool> = Rc::new(RefCell::new((true) && (true)));
 );
 #[derive(TypeTraits)]
@@ -1638,18 +1638,18 @@ impl std_expected_std_vector_int__std_allocator_int____int_ {
         field!(this, error_).write(Ptr::<i32>::null());
     }
 }
-libcc2rs::shared_static!(
+thread_local!(
     static copies__88: Value<bool> = Rc::new(RefCell::new((true) && (true)));
 );
-libcc2rs::shared_static!(
+thread_local!(
     static moves__90: Value<bool> = Rc::new(RefCell::new((true) && (true)));
 );
-libcc2rs::shared_static!(
+thread_local!(
     static copy_assigns__92: Value<bool> = Rc::new(RefCell::new(
         (true) && (true) && (true) && ((true) || (true)),
     ));
 );
-libcc2rs::shared_static!(
+thread_local!(
     static move_assigns__95: Value<bool> = Rc::new(RefCell::new(
         (true) && (true) && (true) && ((true) || (true)),
     ));
@@ -1710,18 +1710,18 @@ impl std_expected_bool__int_ {
         field!(this, error_).write(Ptr::<i32>::null());
     }
 }
-libcc2rs::shared_static!(
+thread_local!(
     static copies__97: Value<bool> = Rc::new(RefCell::new((true) && (true)));
 );
-libcc2rs::shared_static!(
+thread_local!(
     static moves__99: Value<bool> = Rc::new(RefCell::new((true) && (true)));
 );
-libcc2rs::shared_static!(
+thread_local!(
     static copy_assigns__101: Value<bool> = Rc::new(RefCell::new(
         (true) && (true) && (true) && ((true) || (true)),
     ));
 );
-libcc2rs::shared_static!(
+thread_local!(
     static move_assigns__104: Value<bool> = Rc::new(RefCell::new(
         (true) && (true) && (true) && ((true) || (true)),
     ));
@@ -2201,7 +2201,7 @@ impl std_bad_expected_access_int_ {
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(1)]
 pub struct std_unexpect_t {}
-libcc2rs::shared_static!(
+thread_local!(
     pub static unexpect_39: Value<std_unexpect_t> =
         Rc::new(RefCell::new(<std_unexpect_t>::default()));
 );

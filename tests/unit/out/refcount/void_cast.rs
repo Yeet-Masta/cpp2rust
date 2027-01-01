@@ -209,7 +209,7 @@ pub fn unused_ref_param_2(x: LvalueRef<Const<NonTrivial>>) {
     let x = x.const_cast();
 }
 pub fn unused_ptr_param_3(mut p: Ptr<NonTrivial>) {}
-libcc2rs::shared_static!(
+thread_local!(
     pub static side_effect_counter_4: Value<i32> = Rc::new(RefCell::new(0));
 );
 pub fn bump_and_return_5() -> i32 {

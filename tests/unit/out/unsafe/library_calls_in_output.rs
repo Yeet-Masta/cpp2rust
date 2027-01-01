@@ -16,7 +16,7 @@ pub unsafe fn operator_shl_0(os: LvalueRef<Stream>, mut o: O) -> LvalueRef<Strea
         &mut (*{
             (*os).put_str(
                 ::std::ffi::CStr::from_ptr(
-                    ((*libcc2rs::LazyStatic::get(&raw mut n_1))[(o as i32) as usize])
+                    ((*std::cell::LazyCell::force_mut(&mut *&raw mut n_1))[(o as i32) as usize])
                         as *const libc::c_char,
                 )
                 .to_bytes(),
@@ -25,8 +25,8 @@ pub unsafe fn operator_shl_0(os: LvalueRef<Stream>, mut o: O) -> LvalueRef<Strea
         }),
     );
 }
-static mut n_1: libcc2rs::LazyStatic<[*const libc::c_char; 2]> =
-    libcc2rs::LazyStatic::new(|| unsafe { [c"a".as_ptr(), c"b".as_ptr()] });
+static mut n_1: std::cell::LazyCell<[*const libc::c_char; 2]> =
+    std::cell::LazyCell::new(|| unsafe { [c"a".as_ptr(), c"b".as_ptr()] });
 pub fn main() {
     unsafe {
         __cpp2rust_init_globals();

@@ -61,6 +61,23 @@ which runs the functions of `pthread_cleanup_push`. It checks for the mark
 `PTHREAD_CANCEL_ASYNCHRONOUS` is accepted, but the thread still only ends at
 these places.
 
+## Attributes and robust mutexes
+
+The attributes of threads, mutexes and the other locks are in
+`rules/pthread_attr` and have the values of glibc. A robust mutex whose owner
+ends gives `EOWNERDEAD` to the next thread. Those of scheduling and affinity are
+passed on to the system.
+
+## User contexts
+
+The contexts of `<ucontext.h>` are those of the C library in the unsafe model.
+In the refcount model `makecontext` starts a thread, and `setcontext` and
+`swapcontext` give the turn to that of the other context, which has the
+identifier of the thread that it runs on. A program that uses them is therefore
+one with threads. `setcontext` can't return from a call of `getcontext` a second
+time in the refcount model, as the stack of a thread can't go back; the program
+ends with a message.
+
 ## The C++ and C11 interfaces
 
 `std::thread`, `std::mutex`, `std::condition_variable`, `std::future`, and the

@@ -77,7 +77,7 @@ impl std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__
         };
     }
 }
-libcc2rs::shared_static!(
+thread_local!(
     pub static npos_1: Value<usize> = Rc::new(RefCell::new(-1_i32 as usize));
 );
 pub type anon_2 = usize;

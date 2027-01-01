@@ -825,8 +825,8 @@ impl std_map_Key__Mapped__std_less_Key___std_allocator_std_pair_const_Key__Mappe
         return;
     }
 }
-pub static mut default_constructions_18: libcc2rs::LazyStatic<i32> =
-    libcc2rs::LazyStatic::new(|| unsafe { 0 });
+pub static mut default_constructions_18: std::cell::LazyCell<i32> =
+    std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -857,7 +857,7 @@ pub struct Mapped {
 impl Mapped {
     pub unsafe fn constructor_1(this: *mut Self) {
         (&raw mut (*this).value).write(0);
-        (*libcc2rs::LazyStatic::get(&raw mut default_constructions_18)).prefix_inc();
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut default_constructions_18)).prefix_inc();
     }
 }
 pub fn main() {
@@ -892,13 +892,15 @@ unsafe fn main_0() -> i32 {
         ))
         .1 as *mut Mapped;
     ok = ((ok as i32)
-        & (((*libcc2rs::LazyStatic::get(&raw mut default_constructions_18)) == (1)) as i32))
+        & (((*std::cell::LazyCell::force_mut(&mut *&raw mut default_constructions_18)) == (1))
+            as i32))
         != 0;
     let b : *mut Mapped = & mut ( * ((std_map_Key__Mapped__std_less_Key___std_allocator_std_pair_const_Key__Mapped___ :: operator_index_3 ( LvalueRef::bind(&raw mut distinct ) , LvalueRef ::bind ( & distinct_b ) , ) ).as_ptr() as *mut Mapped ) ) ;
     (*b).value = 22;
     let mut b_it : std___cpp2rust_tree_iterator_std_pair_const_Key__Mapped___false_ = std___cpp2rust_tree_Key__std_pair_const_Key__Mapped___std___cpp2rust_key_of_map_Key__Mapped___std_less_Key___std_allocator_std_pair_const_Key__Mapped____true_::find_54 ( LvalueRef::bind(&raw mut distinct . __base ) , LvalueRef ::bind ( & distinct_b ) , ) ;
     ok = ((ok as i32)
-        & (((*libcc2rs::LazyStatic::get(&raw mut default_constructions_18)) == (2)) as i32))
+        & (((*std::cell::LazyCell::force_mut(&mut *&raw mut default_constructions_18)) == (2))
+            as i32))
         != 0;
     ok = ( ( ok as i32 ) & ( (   ( std___cpp2rust_tree_Key__std_pair_const_Key__Mapped___std___cpp2rust_key_of_map_Key__Mapped___std_less_Key___std_allocator_std_pair_const_Key__Mapped____true_::size ( LvalueRef::bind(&raw const distinct . __base ) , ) ) == ( 2_usize )   ) as i32 ) ) != 0 ;
     ok = ((ok as i32) & (((a) != (b)) as i32)) != 0;
@@ -994,7 +996,8 @@ unsafe fn main_0() -> i32 {
         }) as i32))
         != 0;
     object!(equivalent, std_map_Key__Mapped__std_less_Key___std_allocator_std_pair_const_Key__Mapped___::constructor_1());
-    let before_equivalent: i32 = *libcc2rs::LazyStatic::get(&raw mut default_constructions_18);
+    let before_equivalent: i32 =
+        *std::cell::LazyCell::force_mut(&mut *&raw mut default_constructions_18);
     let first : *mut Mapped = & mut ( * ((std_map_Key__Mapped__std_less_Key___std_allocator_std_pair_const_Key__Mapped___ :: operator_index_3 ( LvalueRef::bind(&raw mut equivalent ) , LvalueRef ::bind ( & equivalent_a ) , ) ).as_ptr() as *mut Mapped ) ) ;
     (*first).value = 31;
     let mut first_it : std___cpp2rust_tree_iterator_std_pair_const_Key__Mapped___false_ = std___cpp2rust_tree_Key__std_pair_const_Key__Mapped___std___cpp2rust_key_of_map_Key__Mapped___std_less_Key___std_allocator_std_pair_const_Key__Mapped____true_::find_54 ( LvalueRef::bind(&raw mut equivalent . __base ) , LvalueRef ::bind ( & equivalent_a ) , ) ;
@@ -1004,11 +1007,11 @@ unsafe fn main_0() -> i32 {
         ))
         .1 as *mut Mapped;
     ok = ((ok as i32)
-        & (((*libcc2rs::LazyStatic::get(&raw mut default_constructions_18))
+        & (((*std::cell::LazyCell::force_mut(&mut *&raw mut default_constructions_18))
             == ((before_equivalent) + (1))) as i32))
         != 0;
     let second : *mut Mapped = & mut ( * ((std_map_Key__Mapped__std_less_Key___std_allocator_std_pair_const_Key__Mapped___ :: operator_index_3 ( LvalueRef::bind(&raw mut equivalent ) , LvalueRef ::bind ( & equivalent_b ) , ) ).as_ptr() as *mut Mapped ) ) ;
-    let reused: bool = (*libcc2rs::LazyStatic::get(&raw mut default_constructions_18))
+    let reused: bool = (*std::cell::LazyCell::force_mut(&mut *&raw mut default_constructions_18))
         == ((before_equivalent) + (1));
     ok = ((ok as i32) & (reused as i32)) != 0;
     ok = ( ( ok as i32 ) & ( (   ( std___cpp2rust_tree_Key__std_pair_const_Key__Mapped___std___cpp2rust_key_of_map_Key__Mapped___std_less_Key___std_allocator_std_pair_const_Key__Mapped____true_::size ( LvalueRef::bind(&raw const equivalent . __base ) , ) ) == ( 1_usize )   ) as i32 ) ) != 0 ;
@@ -1082,7 +1085,7 @@ unsafe fn main_0() -> i32 {
     let later : *mut Mapped = & mut ( * ((std_map_Key__Mapped__std_less_Key___std_allocator_std_pair_const_Key__Mapped___ :: operator_index_3 ( LvalueRef::bind(&raw mut equivalent ) , LvalueRef ::bind ( & later_key ) , ) ).as_ptr() as *mut Mapped ) ) ;
     (*later).value = 41;
     ok = ((ok as i32)
-        & (((*libcc2rs::LazyStatic::get(&raw mut default_constructions_18))
+        & (((*std::cell::LazyCell::force_mut(&mut *&raw mut default_constructions_18))
             == ((before_equivalent) + (2))) as i32))
         != 0;
     ok = ( ( ok as i32 ) & ( (   ( std___cpp2rust_tree_Key__std_pair_const_Key__Mapped___std___cpp2rust_key_of_map_Key__Mapped___std_less_Key___std_allocator_std_pair_const_Key__Mapped____true_::size ( LvalueRef::bind(&raw const equivalent . __base ) , ) ) == ( 2_usize )   ) as i32 ) ) != 0 ;
@@ -1112,7 +1115,8 @@ unsafe fn main_0() -> i32 {
         order: 6,
         identity: 6,
     };
-    let before_matching: i32 = *libcc2rs::LazyStatic::get(&raw mut default_constructions_18);
+    let before_matching: i32 =
+        *std::cell::LazyCell::force_mut(&mut *&raw mut default_constructions_18);
     object!(matching, std_map_Key__Mapped__std_less_Key___std_allocator_std_pair_const_Key__Mapped___::constructor_1());
     let matched : *mut Mapped = & mut ( * ((std_map_Key__Mapped__std_less_Key___std_allocator_std_pair_const_Key__Mapped___ :: operator_index_3 ( LvalueRef::bind(&raw mut matching ) , LvalueRef ::bind ( & matching_a ) , ) ).as_ptr() as *mut Mapped ) ) ;
     (*matched).value = 51;
@@ -1123,12 +1127,12 @@ unsafe fn main_0() -> i32 {
         ))
         .1 as *mut Mapped;
     ok = ((ok as i32)
-        & (((*libcc2rs::LazyStatic::get(&raw mut default_constructions_18))
+        & (((*std::cell::LazyCell::force_mut(&mut *&raw mut default_constructions_18))
             == ((before_matching) + (1))) as i32))
         != 0;
     let matched_again : *mut Mapped = & mut ( * ((std_map_Key__Mapped__std_less_Key___std_allocator_std_pair_const_Key__Mapped___ :: operator_index_3 ( LvalueRef::bind(&raw mut matching ) , LvalueRef ::bind ( & matching_b ) , ) ).as_ptr() as *mut Mapped ) ) ;
     ok = ((ok as i32)
-        & (((*libcc2rs::LazyStatic::get(&raw mut default_constructions_18))
+        & (((*std::cell::LazyCell::force_mut(&mut *&raw mut default_constructions_18))
             == ((before_matching) + (1))) as i32))
         != 0;
     ok = ( ( ok as i32 ) & ( (   ( std___cpp2rust_tree_Key__std_pair_const_Key__Mapped___std___cpp2rust_key_of_map_Key__Mapped___std_less_Key___std_allocator_std_pair_const_Key__Mapped____true_::size ( LvalueRef::bind(&raw const matching . __base ) , ) ) == ( 1_usize )   ) as i32 ) ) != 0 ;
@@ -1156,7 +1160,7 @@ unsafe fn main_0() -> i32 {
     let other : *mut Mapped = & mut ( * ((std_map_Key__Mapped__std_less_Key___std_allocator_std_pair_const_Key__Mapped___ :: operator_index_3 ( LvalueRef::bind(&raw mut matching ) , LvalueRef ::bind ( & matching_c ) , ) ).as_ptr() as *mut Mapped ) ) ;
     (*other).value = 61;
     ok = ((ok as i32)
-        & (((*libcc2rs::LazyStatic::get(&raw mut default_constructions_18))
+        & (((*std::cell::LazyCell::force_mut(&mut *&raw mut default_constructions_18))
             == ((before_matching) + (2))) as i32))
         != 0;
     ok = ( ( ok as i32 ) & ( (   ( std___cpp2rust_tree_Key__std_pair_const_Key__Mapped___std___cpp2rust_key_of_map_Key__Mapped___std_less_Key___std_allocator_std_pair_const_Key__Mapped____true_::size ( LvalueRef::bind(&raw const matching . __base ) , ) ) == ( 2_usize )   ) as i32 ) ) != 0 ;
@@ -1275,5 +1279,5 @@ impl Constructor<(RvalueRef<Self>,)>
     }
 }
 pub unsafe fn __cpp2rust_init_globals() {
-    libcc2rs::LazyStatic::get(&raw mut default_constructions_18);
+    std::cell::LazyCell::force(&*&raw const default_constructions_18);
 }

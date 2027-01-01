@@ -55,3 +55,8 @@ unsafe fn f8(
 unsafe fn f9(a0: *mut *const ::libc::dirent, a1: *mut *const ::libc::dirent) -> i32 {
     libcc2rs::unsafe_dirent::alphasort(a0, a1)
 }
+
+#[cfg(target_os = "linux")]
+unsafe fn f12(a0: *mut *const ::libc::dirent, a1: *mut *const ::libc::dirent) -> i32 {
+    libcc2rs::unsafe_dirent::versionsort(a0, a1)
+}

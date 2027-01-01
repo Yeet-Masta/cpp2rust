@@ -1256,10 +1256,10 @@ pub struct std___cpp2rust_placeholder_1_ {
 pub struct std___cpp2rust_placeholder_2_ {
     __empty: EmptyObject,
 }
-pub static mut _1_40: libcc2rs::LazyStatic<std___cpp2rust_placeholder_1_> =
-    libcc2rs::LazyStatic::new(|| unsafe { <std___cpp2rust_placeholder_1_>::default() });
-pub static mut _2_41: libcc2rs::LazyStatic<std___cpp2rust_placeholder_2_> =
-    libcc2rs::LazyStatic::new(|| unsafe { <std___cpp2rust_placeholder_2_>::default() });
+pub static mut _1_40: std::cell::LazyCell<std___cpp2rust_placeholder_1_> =
+    std::cell::LazyCell::new(|| unsafe { <std___cpp2rust_placeholder_1_>::default() });
+pub static mut _2_41: std::cell::LazyCell<std___cpp2rust_placeholder_2_> =
+    std::cell::LazyCell::new(|| unsafe { <std___cpp2rust_placeholder_2_>::default() });
 impl std___cpp2rust_bind_int__ptr__int__int___std___cpp2rust_placeholder_2___std___cpp2rust_placeholder_1__ { pub unsafe fn constructor_1_1(this: *mut Self, mut _a0: std___cpp2rust_elements_tag , f: Option<unsafe fn(i32 ,i32 ,) -> i32 > , bound_2: LvalueRef<Const<std___cpp2rust_placeholder_2_ >>, bound_3: LvalueRef<Const<std___cpp2rust_placeholder_1_ >>, ) { let bound_2 =  bound_2.as_ptr() as *const std___cpp2rust_placeholder_2_  ; let bound_3 =  bound_3.as_ptr() as *const std___cpp2rust_placeholder_1_  ; (&raw mut (*this).f_).write(f ); std_tuple_std___cpp2rust_placeholder_2___std___cpp2rust_placeholder_1__::constructor_2_1(&raw mut (*this).bound_, LvalueRef::bind(bound_2 ), LvalueRef::bind(bound_3 )) ;
 } }
 #[repr(C)]
@@ -2160,7 +2160,7 @@ pub unsafe fn subtract_57(mut a: i32, mut b: i32) -> i32 {
     return (a) - (b);
 }
 pub unsafe fn bind_58() {
-    let mut swapped : std___cpp2rust_bind_int__ptr__int__int___std___cpp2rust_placeholder_2___std___cpp2rust_placeholder_1__ = bind_47 ( Some(subtract_57 as unsafe fn(i32 ,i32 ,) -> i32 ) , LvalueRef ::bind ( & (*libcc2rs::LazyStatic::get(&raw mut _2_41)) ) , LvalueRef ::bind ( & (*libcc2rs::LazyStatic::get(&raw mut _1_40)) ) , ) ;
+    let mut swapped : std___cpp2rust_bind_int__ptr__int__int___std___cpp2rust_placeholder_2___std___cpp2rust_placeholder_1__ = bind_47 ( Some(subtract_57 as unsafe fn(i32 ,i32 ,) -> i32 ) , LvalueRef ::bind ( & (*std::cell::LazyCell::force_mut(&mut *&raw mut _2_41)) ) , LvalueRef ::bind ( & (*std::cell::LazyCell::force_mut(&mut *&raw mut _1_40)) ) , ) ;
     {
         temporary!(__tmp_4: i32 = ZeroInitialization::zero_init());
         temporary!(__tmp_5: i32 = ZeroInitialization::zero_init());
@@ -2172,7 +2172,7 @@ pub unsafe fn bind_58() {
             }) == (9)
         )
     };
-    let mut minus_one : std___cpp2rust_bind_int__ptr__int__int___std___cpp2rust_placeholder_2___int_ = { temporary!(__tmp_6: i32 = ZeroInitialization::zero_init());  { temporary!(__tmp_6 = 1 ); bind_48 ( Some(subtract_57 as unsafe fn(i32 ,i32 ,) -> i32 ) , LvalueRef ::bind ( & (*libcc2rs::LazyStatic::get(&raw mut _2_41)) ) , RvalueRef ::bind ( & mut __tmp_6 ) , ) }   } ;
+    let mut minus_one : std___cpp2rust_bind_int__ptr__int__int___std___cpp2rust_placeholder_2___int_ = { temporary!(__tmp_6: i32 = ZeroInitialization::zero_init());  { temporary!(__tmp_6 = 1 ); bind_48 ( Some(subtract_57 as unsafe fn(i32 ,i32 ,) -> i32 ) , LvalueRef ::bind ( & (*std::cell::LazyCell::force_mut(&mut *&raw mut _2_41)) ) , RvalueRef ::bind ( & mut __tmp_6 ) , ) }   } ;
     {
         temporary!(__tmp_7: i32 = ZeroInitialization::zero_init());
         temporary!(__tmp_8: i32 = ZeroInitialization::zero_init());
@@ -2187,7 +2187,7 @@ pub unsafe fn bind_58() {
     let mut total: i32 = 5;
     let mut copy : std___cpp2rust_bind__lambda_at_functional_bind_cpp_17_25___int__std___cpp2rust_placeholder_1__ = { temporary!(__tmp_9: FnPtr<fn(LvalueRef<i32 >,i32 ,) -> i32 > = ZeroInitialization::zero_init());  { temporary!(__tmp_9 = FnPtr::<fn(LvalueRef<i32 >,i32 ,) -> i32 >::new ( | n: LvalueRef<i32 >, mut a : i32 , | -> i32 { unsafe { let n =  n.as_ptr() as *mut i32  ; return { ( * n ) += a ;
   * n   } ;
-} } ) ); bind_49 ( RvalueRef ::bind ( & mut __tmp_9 ) , LvalueRef ::bind ( & mut total ) , LvalueRef ::bind ( & (*libcc2rs::LazyStatic::get(&raw mut _1_40)) ) , ) }   } ;
+} } ) ); bind_49 ( RvalueRef ::bind ( & mut __tmp_9 ) , LvalueRef ::bind ( & mut total ) , LvalueRef ::bind ( & (*std::cell::LazyCell::force_mut(&mut *&raw mut _1_40)) ) , ) }   } ;
     {
         temporary!(__tmp_10: i32 = ZeroInitialization::zero_init());
         temporary!(__tmp_11: i32 = ZeroInitialization::zero_init());
@@ -2205,7 +2205,7 @@ pub unsafe fn bind_58() {
     };
     let mut add : std___cpp2rust_bind__lambda_at_functional_bind_cpp_20_17___std_reference_wrapper_int___std___cpp2rust_placeholder_1__ = { temporary!(__tmp_12: FnPtr<fn(LvalueRef<i32 >,i32 ,) -> i32 > = ZeroInitialization::zero_init());temporary!(__tmp_13: *mut i32 = ZeroInitialization::zero_init());  { temporary!(__tmp_12 = FnPtr::<fn(LvalueRef<i32 >,i32 ,) -> i32 >::new ( | n: LvalueRef<i32 >, mut a : i32 , | -> i32 { unsafe { let n =  n.as_ptr() as *mut i32  ; return { ( * n ) += a ;
   * n   } ;
-} } ) ); temporary!(__tmp_13 = ref_59 ( LvalueRef ::bind ( & mut total ) , ) ); bind_50 ( RvalueRef ::bind ( & mut __tmp_12 ) , RvalueRef ::bind ( & mut __tmp_13 ) , LvalueRef ::bind ( & (*libcc2rs::LazyStatic::get(&raw mut _1_40)) ) , ) }   } ;
+} } ) ); temporary!(__tmp_13 = ref_59 ( LvalueRef ::bind ( & mut total ) , ) ); bind_50 ( RvalueRef ::bind ( & mut __tmp_12 ) , RvalueRef ::bind ( & mut __tmp_13 ) , LvalueRef ::bind ( & (*std::cell::LazyCell::force_mut(&mut *&raw mut _1_40)) ) , ) }   } ;
     {
         temporary!(__tmp_14: i32 = ZeroInitialization::zero_init());
         assert!(
@@ -2216,7 +2216,7 @@ pub unsafe fn bind_58() {
                 && ((total) == (8))
         )
     };
-    let mut nested : std___cpp2rust_bind_int__ptr__int__int___std___cpp2rust_bind_int__ptr__int__int___std___cpp2rust_placeholder_1___int___std___cpp2rust_placeholder_1__ = { temporary!(__tmp_16: i32 = ZeroInitialization::zero_init());temporary!(__tmp_15: std___cpp2rust_bind_int__ptr__int__int___std___cpp2rust_placeholder_1___int_ = ZeroInitialization::zero_init());  { let _f: Option<unsafe fn(i32 ,i32 ,) -> i32 >  = Some(subtract_57 as unsafe fn(i32 ,i32 ,) -> i32 ) ; temporary!(__tmp_15 =   { temporary!(__tmp_16 = 1 ); bind_51 ( Some(subtract_57 as unsafe fn(i32 ,i32 ,) -> i32 ) , LvalueRef ::bind ( & (*libcc2rs::LazyStatic::get(&raw mut _1_40)) ) , RvalueRef ::bind ( & mut __tmp_16 ) , ) }   ); let _args_2: *const std___cpp2rust_placeholder_1_  = & (*libcc2rs::LazyStatic::get(&raw mut _1_40)) ; bind_52 ( _f , RvalueRef ::bind ( & mut __tmp_15 ) , LvalueRef ::bind ( _args_2 ) , ) }   } ;
+    let mut nested : std___cpp2rust_bind_int__ptr__int__int___std___cpp2rust_bind_int__ptr__int__int___std___cpp2rust_placeholder_1___int___std___cpp2rust_placeholder_1__ = { temporary!(__tmp_16: i32 = ZeroInitialization::zero_init());temporary!(__tmp_15: std___cpp2rust_bind_int__ptr__int__int___std___cpp2rust_placeholder_1___int_ = ZeroInitialization::zero_init());  { let _f: Option<unsafe fn(i32 ,i32 ,) -> i32 >  = Some(subtract_57 as unsafe fn(i32 ,i32 ,) -> i32 ) ; temporary!(__tmp_15 =   { temporary!(__tmp_16 = 1 ); bind_51 ( Some(subtract_57 as unsafe fn(i32 ,i32 ,) -> i32 ) , LvalueRef ::bind ( & (*std::cell::LazyCell::force_mut(&mut *&raw mut _1_40)) ) , RvalueRef ::bind ( & mut __tmp_16 ) , ) }   ); let _args_2: *const std___cpp2rust_placeholder_1_  = & (*std::cell::LazyCell::force_mut(&mut *&raw mut _1_40)) ; bind_52 ( _f , RvalueRef ::bind ( & mut __tmp_15 ) , LvalueRef ::bind ( _args_2 ) , ) }   } ;
     {
         temporary!(__tmp_17: i32 = ZeroInitialization::zero_init());
         assert!(
@@ -2237,7 +2237,7 @@ pub unsafe fn bind_58() {
                     bind_53(
                         Some(subtract_57 as unsafe fn(i32, i32) -> i32),
                         RvalueRef::bind(&mut __tmp_19),
-                        LvalueRef::bind(&(*libcc2rs::LazyStatic::get(&raw mut _1_40))),
+                        LvalueRef::bind(&(*std::cell::LazyCell::force_mut(&mut *&raw mut _1_40))),
                     )
                 }
             )),
@@ -2255,7 +2255,7 @@ pub unsafe fn bind_58() {
     object!(append,  std___cpp2rust_bind__lambda_at_functional_bind_cpp_31_7___std_basic_string_char___std___cpp2rust_placeholder_1__  , |append| { temporary!(__tmp_20: FnPtr<fn(*mut Vec<libc::c_char> ,ParameterObject<Vec<libc::c_char> >,LvalueRef<Const<Vec<libc::c_char> >>,)> = ZeroInitialization::zero_init());  { temporary!(__tmp_20 = FnPtr::<fn(*mut Vec<libc::c_char> ,ParameterObject<Vec<libc::c_char> >,LvalueRef<Const<Vec<libc::c_char> >>,)>::new ( | __return: *mut Vec<libc::c_char> , s : ParameterObject<Vec<libc::c_char> > , t: LvalueRef<Const<Vec<libc::c_char> >>, | { unsafe { let s =  s.as_ptr() as *mut Vec<libc::c_char>  ; let t =  t.as_ptr() as *const Vec<libc::c_char>  ; __return .write ( {let mut __s =  (  * s   ).clone() ; __s.append_chars((  * t   ).chars()); __s} ) ;
 return ;
 ;
-} } ) ); bind_54 ( append , RvalueRef ::bind ( & mut __tmp_20 ) , LvalueRef ::bind ( & mut text ) , LvalueRef ::bind ( & (*libcc2rs::LazyStatic::get(&raw mut _1_40)) ) , ) }    });
+} } ) ); bind_54 ( append , RvalueRef ::bind ( & mut __tmp_20 ) , LvalueRef ::bind ( & mut text ) , LvalueRef ::bind ( & (*std::cell::LazyCell::force_mut(&mut *&raw mut _1_40)) ) , ) }    });
     {
         temporary!(__tmp_21: Vec<libc::c_char> = ZeroInitialization::zero_init());
         assert!( ( ( *temporary!(__tmp_21, std___cpp2rust_bind__lambda_at_functional_bind_cpp_31_7___std_basic_string_char___std___cpp2rust_placeholder_1__ :: operator_call_2_const_char__ref_arr2arr ( LvalueRef::bind(&raw mut append ) , &raw mut __tmp_21 , & std::mem::transmute(*b"b\0") , ) )   ) == { std::slice::from_raw_parts( c"ab" .as_ptr()  , (0..).take_while(|&i| *(c"ab" .as_ptr() ).add(i) != 0).count() + 1).to_vec() } ) && ( (text ) == { std::slice::from_raw_parts( c"a" .as_ptr()  , (0..).take_while(|&i| *(c"a" .as_ptr() ).add(i) != 0).count() + 1).to_vec() } )  )
@@ -2417,7 +2417,7 @@ pub unsafe fn type_info_of_13(mut name: *const libc::c_char) -> LvalueRef<Const<
         std::process::abort();
     }
     {
-        let mut node: *mut Node_65 = *libcc2rs::LazyStatic::get(&raw mut first_66);
+        let mut node: *mut Node_65 = *std::cell::LazyCell::force_mut(&mut *&raw mut first_66);
         'loop_: while !((node).is_null()) {
             'for_body: {
                 if (libc::strcmp(
@@ -2431,15 +2431,15 @@ pub unsafe fn type_info_of_13(mut name: *const libc::c_char) -> LvalueRef<Const<
             node = (*node).next;
         }
     }
-    (*libcc2rs::LazyStatic::get(&raw mut first_66)) = {
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut first_66)) = {
         let __p: *mut Node_65 = Box::leak(Box::new(<Node_65>::zero_init()));
         {
             std_type_info::constructor_1(&raw mut (*__p).info, name);
-            (&raw mut (*__p).next).write(*libcc2rs::LazyStatic::get(&raw mut first_66));
+            (&raw mut (*__p).next).write(*std::cell::LazyCell::force_mut(&mut *&raw mut first_66));
         };
         __p
     };
-    return LvalueRef::bind(&(*(*libcc2rs::LazyStatic::get(&raw mut first_66))).info);
+    return LvalueRef::bind(&(*(*std::cell::LazyCell::force_mut(&mut *&raw mut first_66))).info);
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -2450,8 +2450,8 @@ pub struct Node_65 {
     pub info: std_type_info,
     pub next: *mut Node_65,
 }
-static mut first_66: libcc2rs::LazyStatic<*mut Node_65> =
-    libcc2rs::LazyStatic::new(|| unsafe { std::ptr::null_mut() });
+static mut first_66: std::cell::LazyCell<*mut Node_65> =
+    std::cell::LazyCell::new(|| unsafe { std::ptr::null_mut() });
 impl CopyAssignable for std_function_int__int__ {
     unsafe fn copy_assign(this: LvalueRef<Self>, _: LvalueRef<Const<Self>>) -> LvalueRef<Self> {
         unreachable!("std_function_int__int__::copy_assign is never defined")
@@ -2527,6 +2527,6 @@ impl MoveAssignable for std_tuple_std_reference_wrapper_int___std___cpp2rust_pla
     }
 }
 pub unsafe fn __cpp2rust_init_globals() {
-    libcc2rs::LazyStatic::get(&raw mut _1_40);
-    libcc2rs::LazyStatic::get(&raw mut _2_41);
+    std::cell::LazyCell::force(&*&raw const _1_40);
+    std::cell::LazyCell::force(&*&raw const _2_41);
 }

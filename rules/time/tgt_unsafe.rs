@@ -114,3 +114,8 @@ unsafe fn f29(
 unsafe fn f30(a0: ::libc::clockid_t, a1: *mut ::libc::timespec) -> i32 {
     libc::clock_getres(a0, a1)
 }
+
+#[cfg(target_os = "linux")]
+unsafe fn f33(a0: *const libc::c_char, a1: *mut ::libc::tm) -> i32 {
+    libcc2rs::c_api::getdate_r(a0, a1)
+}

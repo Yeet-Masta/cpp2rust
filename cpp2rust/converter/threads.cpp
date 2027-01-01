@@ -5,17 +5,26 @@
 
 #include <clang/AST/Expr.h>
 #include <clang/AST/RecursiveASTVisitor.h>
+#include <clang/Basic/SourceManager.h>
 #include <llvm/ADT/StringSet.h>
+
+#include "converter/library_uses.h"
 
 namespace cpp2rust {
 namespace {
 class ThreadVisitor : public clang::RecursiveASTVisitor<ThreadVisitor> {
 public:
+  explicit ThreadVisitor(clang::ASTContext &ctx) : library_uses_(ctx) {}
+
   bool TraverseDecl(clang::Decl *decl) {
+    if (decl && library_uses_.IsUnused(decl)) {
+      return true;
+    }
     // The wrappers of the standard library, which are in most programs.
     if (auto *function = llvm::dyn_cast_or_null<clang::FunctionDecl>(decl);
         function && function->getIdentifier() &&
-        function->getName().starts_with("__gthread_")) {
+        (function->getName().starts_with("__gthread_") ||
+         IsInRules(function))) {
       return true;
     }
     return RecursiveASTVisitor::TraverseDecl(decl);
@@ -25,8 +34,10 @@ public:
     auto *function = llvm::dyn_cast<clang::FunctionDecl>(expr->getDecl());
     if (function && function->getIdentifier()) {
       auto name = function->getName();
-      uses_threads_ |=
-          name == "pthread_create" || name == "__cpp2rust_timer_create_thread";
+      // The contexts of the refcount model have threads of their own.
+      uses_threads_ |= name == "pthread_create" ||
+                       name == "__cpp2rust_timer_create_thread" ||
+                       name == "__cpp2rust_make_context";
       uses_cancellation_ |= name == "pthread_cancel";
     }
     return true;
@@ -37,6 +48,13 @@ public:
   bool UsesCancellation() const { return uses_cancellation_; }
 
 private:
+  static bool IsInRules(const clang::Decl *decl) {
+    const auto &src_mgr = decl->getASTContext().getSourceManager();
+    auto loc = src_mgr.getExpansionLoc(decl->getLocation());
+    return src_mgr.getBufferName(loc) == kRulesBuffer;
+  }
+
+  LibraryUses library_uses_;
   bool uses_threads_ = false;
   bool uses_cancellation_ = false;
 };
@@ -46,7 +64,7 @@ bool uses_cancellation = false;
 } // namespace
 
 void CollectThreads(clang::ASTContext &ctx) {
-  ThreadVisitor visitor;
+  ThreadVisitor visitor(ctx);
   visitor.TraverseDecl(ctx.getTranslationUnitDecl());
   uses_threads |= visitor.UsesThreads();
   uses_cancellation |= visitor.UsesCancellation();

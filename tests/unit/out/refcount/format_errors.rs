@@ -1738,7 +1738,7 @@ impl std_basic_string_view_char__std_char_traits_char__ {
         field!(this, size_).write((((last).clone() - (first).clone()) as i64) as usize);
     }
 }
-libcc2rs::shared_static!(
+thread_local!(
     pub static npos_34: Value<usize> = Rc::new(RefCell::new(-1_i32 as usize));
 );
 #[derive(TypeTraits)]

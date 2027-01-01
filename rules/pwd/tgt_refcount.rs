@@ -33,3 +33,8 @@ fn f4(a0: Ptr<i8>, a1: Ptr<Passwd>, a2: Ptr<i8>, a3: usize, a4: Ptr<Ptr<Passwd>>
 fn f5() -> Ptr<Passwd> {
     libcc2rs::c_getpwent()
 }
+
+#[cfg(target_os = "linux")]
+fn f6(a0: Ptr<Passwd>, a1: Ptr<CFile>) -> i32 {
+    libcc2rs::c_putpwent(a0, a1)
+}

@@ -41,7 +41,7 @@ impl Default for Counted {
         }
     }
 }
-libcc2rs::shared_static!(
+thread_local!(
     pub static drops_0: Value<i32> = Rc::new(RefCell::new(0));
 );
 #[derive(TypeTraits)]

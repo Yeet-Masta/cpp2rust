@@ -108,9 +108,20 @@ pub struct PthreadCondAttr {
 pub struct PthreadAttr {
     #[offset(0)]
     pub(crate) detached: i32,
+    #[offset(4)]
+    pub(crate) policy: i32,
     // 0 is the default size.
     #[offset(8)]
     pub(crate) stack: u64,
+    // One more than the size, or 0 for the default.
+    #[offset(16)]
+    pub(crate) guard: u64,
+    #[offset(24)]
+    pub(crate) inherit: i32,
+    #[offset(28)]
+    pub(crate) priority: i32,
+    #[offset(32)]
+    pub(crate) address: AnyPtr,
 }
 
 #[derive(
@@ -146,7 +157,9 @@ pub struct PthreadRwLock {
 #[byte_size(size_of::<::libc::pthread_rwlockattr_t>())]
 pub struct PthreadRwLockAttr {
     #[offset(0)]
-    pub(crate) unused: i32,
+    pub(crate) kind: i32,
+    #[offset(4)]
+    pub(crate) shared: i32,
 }
 
 // The round ends when count threads wait.
@@ -185,7 +198,7 @@ pub struct PthreadBarrier {
 #[byte_size(size_of::<::libc::pthread_barrierattr_t>())]
 pub struct PthreadBarrierAttr {
     #[offset(0)]
-    pub(crate) unused: i32,
+    pub(crate) shared: i32,
 }
 
 #[derive(
@@ -336,6 +349,30 @@ const PTHREAD_CANCEL_DISABLE: i32 = if cfg!(target_os = "linux") { 1 } else { 0 
 const MAIN_THREAD: u64 = 1;
 
 pub fn c_pthread_join(id: u64, result: Ptr<AnyPtr>) -> i32 {
+    join(id, result, None)
+}
+
+pub fn c_pthread_tryjoin_np(id: u64, result: Ptr<AnyPtr>) -> i32 {
+    match join(id, result, Some(Instant::now())) {
+        libc::ETIMEDOUT => libc::EBUSY,
+        error => error,
+    }
+}
+
+pub fn c_pthread_timedjoin_np(id: u64, result: Ptr<AnyPtr>, time: Ptr<Timespec>) -> i32 {
+    c_pthread_clockjoin_np(id, result, libc::CLOCK_REALTIME, time)
+}
+
+pub fn c_pthread_clockjoin_np(
+    id: u64,
+    result: Ptr<AnyPtr>,
+    clock: i32,
+    time: Ptr<Timespec>,
+) -> i32 {
+    join(id, result, deadline(&time, clock))
+}
+
+fn join(id: u64, result: Ptr<AnyPtr>, deadline: Option<Instant>) -> i32 {
     if id == thread_id() {
         return libc::EDEADLK;
     }
@@ -344,13 +381,14 @@ pub fn c_pthread_join(id: u64, result: Ptr<AnyPtr>) -> i32 {
     }
     end_if_cancelled();
     let mut has_ended = false;
-    wait_until(None, || {
+    wait_until(deadline, || {
         has_ended = THREADS
             .with_borrow(|threads| threads.threads.get(&id).is_none_or(|t| t.result.is_some()));
         has_ended || is_cancelled()
     });
     if !has_ended {
         end_if_cancelled();
+        return libc::ETIMEDOUT;
     }
     let thread = THREADS.with_borrow_mut(|threads| threads.threads.remove(&id));
     if !result.is_null() {
@@ -468,10 +506,51 @@ pub fn c_pthread_mutex_destroy(mutex: Ptr<PthreadMutex>) -> i32 {
     }
 }
 
+// The bits of the kind of a mutex, or of its attributes.
+pub(crate) const MUTEX_TYPE: i32 = 3;
+// Whether the program has to call pthread_mutex_consistent, and whether it
+// unlocked the mutex without that.
+const MUTEX_INCONSISTENT: i32 = 1 << 2;
+const MUTEX_LOST: i32 = 1 << 3;
+pub(crate) const MUTEX_CEILING_SHIFT: i32 = 12;
+pub(crate) const MUTEX_CEILING: i32 = 0xfff << MUTEX_CEILING_SHIFT;
+pub(crate) const MUTEX_PROTOCOL_SHIFT: i32 = 28;
+pub(crate) const MUTEX_ROBUST: i32 = 1 << 30;
+
+// Whether the thread that locks the mutex ended.
+fn is_abandoned(mutex: &PthreadMutex) -> bool {
+    mutex.owner != 0
+        && mutex.kind & MUTEX_ROBUST != 0
+        && THREADS.with_borrow(|threads| {
+            mutex.owner != MAIN_THREAD
+                && (threads.threads.get(&mutex.owner)).is_none_or(|thread| thread.result.is_some())
+        })
+}
+
+pub fn c_pthread_mutex_consistent(mutex: Ptr<PthreadMutex>) -> i32 {
+    mutex.with_mut(|mutex| {
+        if mutex.kind & MUTEX_INCONSISTENT == 0 {
+            return libc::EINVAL;
+        }
+        mutex.kind &= !MUTEX_INCONSISTENT;
+        0
+    })
+}
+
 pub fn c_pthread_mutex_trylock(mutex: Ptr<PthreadMutex>) -> i32 {
     let id = thread_id();
     mutex.with_mut(|mutex| {
-        if mutex.owner == 0 || (mutex.owner == id && mutex.kind == libc::PTHREAD_MUTEX_RECURSIVE) {
+        if mutex.kind & MUTEX_LOST != 0 {
+            return libc::ENOTRECOVERABLE;
+        }
+        if is_abandoned(mutex) {
+            mutex.owner = id;
+            mutex.count = 1;
+            mutex.kind |= MUTEX_INCONSISTENT;
+            return libc::EOWNERDEAD;
+        }
+        let is_recursive = mutex.kind & MUTEX_TYPE == libc::PTHREAD_MUTEX_RECURSIVE;
+        if mutex.owner == 0 || (mutex.owner == id && is_recursive) {
             mutex.owner = id;
             mutex.count += 1;
             0
@@ -483,10 +562,15 @@ pub fn c_pthread_mutex_trylock(mutex: Ptr<PthreadMutex>) -> i32 {
 
 fn lock_mutex(mutex: Ptr<PthreadMutex>, deadline: Option<Instant>) -> i32 {
     let id = thread_id();
-    if mutex.with(|m| m.owner == id && m.kind == libc::PTHREAD_MUTEX_ERRORCHECK) {
+    if mutex.with(|m| m.owner == id && m.kind & MUTEX_TYPE == libc::PTHREAD_MUTEX_ERRORCHECK) {
         return libc::EDEADLK;
     }
-    wait_for(deadline, || c_pthread_mutex_trylock(mutex.clone()) == 0)
+    let mut result = 0;
+    let error = wait_for(deadline, || {
+        result = c_pthread_mutex_trylock(mutex.clone());
+        result != libc::EBUSY
+    });
+    if error == 0 { result } else { error }
 }
 
 pub fn c_pthread_mutex_lock(mutex: Ptr<PthreadMutex>) -> i32 {
@@ -506,6 +590,9 @@ pub fn c_pthread_mutex_unlock(mutex: Ptr<PthreadMutex>) -> i32 {
         mutex.count -= 1;
         if mutex.count == 0 {
             mutex.owner = 0;
+            if mutex.kind & MUTEX_INCONSISTENT != 0 {
+                mutex.kind ^= MUTEX_INCONSISTENT | MUTEX_LOST;
+            }
         }
         0
     });
@@ -514,7 +601,10 @@ pub fn c_pthread_mutex_unlock(mutex: Ptr<PthreadMutex>) -> i32 {
 }
 
 pub fn c_pthread_mutexattr_settype(attr: Ptr<PthreadMutexAttr>, kind: i32) -> i32 {
-    attr.with_mut(|attr| attr.kind = kind);
+    if !matches!(kind, 0..=3) {
+        return libc::EINVAL;
+    }
+    attr.with_mut(|attr| attr.kind = attr.kind & !MUTEX_TYPE | kind);
     0
 }
 
@@ -522,7 +612,7 @@ pub fn c_pthread_cond_init(cond: Ptr<PthreadCond>, attr: Ptr<PthreadCondAttr>) -
     let clock = if attr.is_null() {
         libc::CLOCK_REALTIME
     } else {
-        attr.with(|attr| attr.clock)
+        crate::clock_of_condition(&attr)
     };
     cond.write(PthreadCond {
         next: 0,
@@ -533,7 +623,7 @@ pub fn c_pthread_cond_init(cond: Ptr<PthreadCond>, attr: Ptr<PthreadCondAttr>) -
 }
 
 pub fn c_pthread_condattr_setclock(attr: Ptr<PthreadCondAttr>, clock: i32) -> i32 {
-    attr.with_mut(|attr| attr.clock = clock);
+    attr.with_mut(|attr| attr.clock = attr.clock & !0xffff | clock);
     0
 }
 
@@ -678,13 +768,29 @@ pub fn c_pthread_rwlock_wrlock(lock: Ptr<PthreadRwLock>) -> i32 {
 }
 
 pub fn c_pthread_rwlock_timedrdlock(lock: Ptr<PthreadRwLock>, time: Ptr<Timespec>) -> i32 {
-    wait_for(deadline(&time, libc::CLOCK_REALTIME), || {
+    c_pthread_rwlock_clockrdlock(lock, libc::CLOCK_REALTIME, time)
+}
+
+pub fn c_pthread_rwlock_timedwrlock(lock: Ptr<PthreadRwLock>, time: Ptr<Timespec>) -> i32 {
+    c_pthread_rwlock_clockwrlock(lock, libc::CLOCK_REALTIME, time)
+}
+
+pub fn c_pthread_rwlock_clockrdlock(
+    lock: Ptr<PthreadRwLock>,
+    clock: i32,
+    time: Ptr<Timespec>,
+) -> i32 {
+    wait_for(deadline(&time, clock), || {
         c_pthread_rwlock_tryrdlock(lock.clone()) == 0
     })
 }
 
-pub fn c_pthread_rwlock_timedwrlock(lock: Ptr<PthreadRwLock>, time: Ptr<Timespec>) -> i32 {
-    wait_for(deadline(&time, libc::CLOCK_REALTIME), || {
+pub fn c_pthread_rwlock_clockwrlock(
+    lock: Ptr<PthreadRwLock>,
+    clock: i32,
+    time: Ptr<Timespec>,
+) -> i32 {
+    wait_for(deadline(&time, clock), || {
         c_pthread_rwlock_trywrlock(lock.clone()) == 0
     })
 }
@@ -941,14 +1047,18 @@ pub fn c_sem_trywait(sem: Ptr<Semaphore>) -> i32 {
 }
 
 pub fn c_sem_timedwait(sem: Ptr<Semaphore>, time: Ptr<Timespec>) -> i32 {
+    c_sem_clockwait(sem, libc::CLOCK_REALTIME, time)
+}
+
+pub fn c_sem_clockwait(sem: Ptr<Semaphore>, clock: i32, time: Ptr<Timespec>) -> i32 {
     #[cfg(target_os = "linux")]
     if let Some(native) = native_of(&sem) {
         let time = time.with(Timespec::to_libc);
-        return without_foreign_turn(|| unsafe { libc::sem_timedwait(native, &time) });
+        return without_foreign_turn(|| unsafe {
+            crate::c_api::sem_clockwait(native, clock, &time)
+        });
     }
-    set_errno(wait_for(deadline(&time, libc::CLOCK_REALTIME), || {
-        take_semaphore(&sem)
-    }))
+    set_errno(wait_for(deadline(&time, clock), || take_semaphore(&sem)))
 }
 
 pub fn c_sem_post(sem: Ptr<Semaphore>) -> i32 {
@@ -1227,4 +1337,29 @@ pub unsafe fn c_pthread_mutex_clocklock_unsafe(
 pub fn c_sysconf(name: i32) -> i64 {
     // SAFETY: it takes any name.
     unsafe { libc::sysconf(name) }
+}
+
+#[cfg(target_os = "linux")]
+pub fn c_pthread_getattr_np(thread: u64, attr: Ptr<PthreadAttr>) -> i32 {
+    // The program can't access the stack, but use its size.
+    // SAFETY: the function initializes the attributes.
+    let stack = unsafe {
+        let mut native = std::mem::zeroed();
+        let mut size = 0;
+        if libc::pthread_getattr_np(libc::pthread_self(), &mut native) == 0 {
+            libc::pthread_attr_getstacksize(&native, &mut size);
+            libc::pthread_attr_destroy(&mut native);
+        }
+        size as u64
+    };
+    let detached = THREADS.with_borrow(|threads| {
+        let thread = threads.threads.get(&thread);
+        thread.is_some_and(|thread| thread.detached)
+    });
+    attr.write(PthreadAttr {
+        detached: if detached { PTHREAD_CREATE_DETACHED } else { 0 },
+        stack,
+        ..PthreadAttr::default()
+    });
+    0
 }

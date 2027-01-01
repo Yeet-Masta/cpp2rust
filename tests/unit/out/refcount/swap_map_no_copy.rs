@@ -1060,7 +1060,7 @@ pub fn make_unique_18(
     );
     return;
 }
-libcc2rs::shared_static!(
+thread_local!(
     pub static copies_19: Value<i32> = Rc::new(RefCell::new(0));
 );
 #[derive(TypeTraits)]
@@ -1215,10 +1215,10 @@ impl Default for Arrays {
         }
     }
 }
-libcc2rs::shared_static!(
+thread_local!(
     pub static copy_only_copies_20: Value<i32> = Rc::new(RefCell::new(0));
 );
-libcc2rs::shared_static!(
+thread_local!(
     pub static copy_only_dtors_21: Value<i32> = Rc::new(RefCell::new(0));
 );
 #[derive(TypeTraits)]
@@ -1279,13 +1279,13 @@ impl CopyOnlyPair {
         CopyOnly::constructor_2(field_ptr!(this, y), LvalueRef::bind(field_ptr!(_a0, y)));
     }
 }
-libcc2rs::shared_static!(
+thread_local!(
     pub static moves_22: Value<i32> = Rc::new(RefCell::new(0));
 );
-libcc2rs::shared_static!(
+thread_local!(
     pub static move_assigns_23: Value<i32> = Rc::new(RefCell::new(0));
 );
-libcc2rs::shared_static!(
+thread_local!(
     pub static moved_dtors_24: Value<i32> = Rc::new(RefCell::new(0));
 );
 #[derive(TypeTraits)]

@@ -1693,7 +1693,7 @@ impl std_system_error {
         field!(this, code_).write({ (*_a0.upgrade().deref()).code_.clone() });
     }
 }
-libcc2rs::shared_static!(
+thread_local!(
     static category_19: Value<std___cpp2rust_generic_category> = {
         let __static: Value<std___cpp2rust_generic_category> = Rc::new(RefCell::new({
             let __v: Value<std___cpp2rust_generic_category> =
@@ -1709,7 +1709,7 @@ libcc2rs::shared_static!(
         __static
     };
 );
-libcc2rs::shared_static!(
+thread_local!(
     static category_20: Value<std___cpp2rust_system_category> = {
         let __static: Value<std___cpp2rust_system_category> = Rc::new(RefCell::new({
             let __v: Value<std___cpp2rust_system_category> =
@@ -2502,7 +2502,7 @@ pub fn cat_29() -> LvalueRef<Const<std_error_category>> {
     let _ = c_30.with(|_| ());
     return LvalueRef::bind(field_ptr!(c_30.with(|v| v.as_pointer()), __base));
 }
-libcc2rs::shared_static!(
+thread_local!(
     static c_30: Value<Cat> = {
         let __static: Value<Cat> = Rc::new(RefCell::new({
             let __v: Value<Cat> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));

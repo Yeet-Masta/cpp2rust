@@ -37,3 +37,8 @@ unsafe fn f8(
 ) -> isize {
     libcc2rs::unsafe_message::recvmsg(a0, (a1, a2), (a3, a4), (a5, a6), a7)
 }
+
+#[cfg(target_os = "linux")]
+unsafe fn f9(a0: i32, a1: *const ::libc::iovec, a2: usize, a3: u32) -> isize {
+    libc::vmsplice(a0, a1, a2, a3)
+}

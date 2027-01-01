@@ -28,11 +28,12 @@ fn c_string_of(string: Ptr<i8>) -> CString {
     CString::new(string.to_c_u8_bytes()).expect("no zero is in a C string")
 }
 
+fn pointers(strings: &[CString]) -> Vec<*const c_char> {
+    let strings = strings.iter().map(|string| string.as_ptr());
+    strings.chain([std::ptr::null()]).collect()
+}
+
 fn run(path: Ptr<i8>, args: Vec<CString>, env: Option<Vec<CString>>, search: bool) -> i32 {
-    let pointers = |strings: &[CString]| -> Vec<*const c_char> {
-        let strings = strings.iter().map(|string| string.as_ptr());
-        strings.chain([std::ptr::null()]).collect()
-    };
     let path = c_string_of(path);
     let args = pointers(&args);
     let env = env.as_deref().map(pointers);
@@ -54,6 +55,21 @@ pub fn c_execv(path: Ptr<i8>, args: Ptr<Ptr<i8>>, search: bool) -> i32 {
 /// execve and execvpe.
 pub fn c_execve(path: Ptr<i8>, args: Ptr<Ptr<i8>>, env: Ptr<Ptr<i8>>, search: bool) -> i32 {
     run(path, c_strings(args), Some(c_strings(env)), search)
+}
+
+#[cfg(target_os = "linux")]
+pub fn c_execveat(
+    dir: i32,
+    path: Ptr<i8>,
+    (args, env): (Ptr<Ptr<i8>>, Ptr<Ptr<i8>>),
+    flags: i32,
+) -> i32 {
+    let (path, args, env) = (c_string_of(path), c_strings(args), c_strings(env));
+    let (args, env) = (pointers(&args), pointers(&env));
+    with_foreign_errno(|| unsafe {
+        let (args, env) = (args.as_ptr(), env.as_ptr());
+        libc::syscall(libc::SYS_execveat, dir, path.as_ptr(), args, env, flags) as i32
+    })
 }
 
 /// execl, execlp and execle. The arguments end with a null pointer.

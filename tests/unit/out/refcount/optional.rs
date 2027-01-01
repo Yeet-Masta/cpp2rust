@@ -15,7 +15,7 @@ pub struct std_nullopt_t {}
 impl std_nullopt_t {
     pub fn constructor_1(this: Ptr<Self>, mut _a0: i32) {}
 }
-libcc2rs::shared_static!(
+thread_local!(
     pub static nullopt_0: Value<std_nullopt_t> = Rc::new(RefCell::new({
         let __v: Value<std_nullopt_t> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
         std_nullopt_t::constructor_1(__v.as_pointer(), 0);

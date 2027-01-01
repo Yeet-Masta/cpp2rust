@@ -553,7 +553,7 @@ impl Destructible for std_optional_P_ {
 pub struct std_cpp2rust_optional_unusable {}
 impl std_cpp2rust_optional_unusable {}
 impl std_optional_P_ {}
-libcc2rs::shared_static!(
+thread_local!(
     pub static variant_npos_4: Value<usize> = Rc::new(RefCell::new(-1_i32 as usize));
 );
 impl std_variant_int__P_ {
@@ -604,16 +604,16 @@ impl std_variant_int__P_ {
         .write(__rhs);
     }
 }
-libcc2rs::shared_static!(
+thread_local!(
     static __copies_7: Value<bool> = Rc::new(RefCell::new((true) && (true)));
 );
-libcc2rs::shared_static!(
+thread_local!(
     static __moves_10: Value<bool> = Rc::new(RefCell::new((true) && (true)));
 );
-libcc2rs::shared_static!(
+thread_local!(
     static __copy_assigns_13: Value<bool> = Rc::new(RefCell::new((true) && ((true) && (true))));
 );
-libcc2rs::shared_static!(
+thread_local!(
     static __move_assigns_16: Value<bool> = Rc::new(RefCell::new((true) && ((true) && (true))));
 );
 #[derive(TypeTraits)]
@@ -694,7 +694,7 @@ impl Destructible for std_variant_int__P_ {
         };
     }
 }
-libcc2rs::shared_static!(
+thread_local!(
     pub static __cpp2rust_count_20: Value<usize> = Rc::new(RefCell::new(
         ((false as usize) as usize)
             .wrapping_add(((true as usize) as usize).wrapping_add(0_usize) as usize),
@@ -961,7 +961,7 @@ pub struct Node_26 {
     #[byte_size(8)]
     pub next: Ptr<Node_26>,
 }
-libcc2rs::shared_static!(
+thread_local!(
     static first_27: Value<Ptr<Node_26>> = Rc::new(RefCell::new(Ptr::<Node_26>::null()));
 );
 impl CopyAssignable for std_optional_P_ {

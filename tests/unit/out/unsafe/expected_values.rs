@@ -340,14 +340,14 @@ impl std_expected_Noisy__std_basic_string_char__std_char_traits_char___std_alloc
         (&raw mut (*this).error_).write(std::ptr::null_mut());
     }
 }
-static mut copies__7: libcc2rs::LazyStatic<bool> =
-    libcc2rs::LazyStatic::new(|| unsafe { (true) && (true) });
-static mut moves__10: libcc2rs::LazyStatic<bool> =
-    libcc2rs::LazyStatic::new(|| unsafe { (true) && (true) });
-static mut copy_assigns__13: libcc2rs::LazyStatic<bool> =
-    libcc2rs::LazyStatic::new(|| unsafe { (true) && (true) && (true) && ((true) || (true)) });
-static mut move_assigns__18: libcc2rs::LazyStatic<bool> =
-    libcc2rs::LazyStatic::new(|| unsafe { (true) && (true) && (true) && ((true) || (true)) });
+static mut copies__7: std::cell::LazyCell<bool> =
+    std::cell::LazyCell::new(|| unsafe { (true) && (true) });
+static mut moves__10: std::cell::LazyCell<bool> =
+    std::cell::LazyCell::new(|| unsafe { (true) && (true) });
+static mut copy_assigns__13: std::cell::LazyCell<bool> =
+    std::cell::LazyCell::new(|| unsafe { (true) && (true) && (true) && ((true) || (true)) });
+static mut move_assigns__18: std::cell::LazyCell<bool> =
+    std::cell::LazyCell::new(|| unsafe { (true) && (true) && (true) && ((true) || (true)) });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -652,14 +652,14 @@ impl std_expected_double__ParseError_ {
         (&raw mut (*this).error_).write(std::ptr::null_mut());
     }
 }
-static mut copies__25: libcc2rs::LazyStatic<bool> =
-    libcc2rs::LazyStatic::new(|| unsafe { (true) && (true) });
-static mut moves__28: libcc2rs::LazyStatic<bool> =
-    libcc2rs::LazyStatic::new(|| unsafe { (true) && (true) });
-static mut copy_assigns__31: libcc2rs::LazyStatic<bool> =
-    libcc2rs::LazyStatic::new(|| unsafe { (true) && (true) && (true) && ((true) || (true)) });
-static mut move_assigns__36: libcc2rs::LazyStatic<bool> =
-    libcc2rs::LazyStatic::new(|| unsafe { (true) && (true) && (true) && ((true) || (true)) });
+static mut copies__25: std::cell::LazyCell<bool> =
+    std::cell::LazyCell::new(|| unsafe { (true) && (true) });
+static mut moves__28: std::cell::LazyCell<bool> =
+    std::cell::LazyCell::new(|| unsafe { (true) && (true) });
+static mut copy_assigns__31: std::cell::LazyCell<bool> =
+    std::cell::LazyCell::new(|| unsafe { (true) && (true) && (true) && ((true) || (true)) });
+static mut move_assigns__36: std::cell::LazyCell<bool> =
+    std::cell::LazyCell::new(|| unsafe { (true) && (true) && (true) && ((true) || (true)) });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -727,7 +727,7 @@ impl std_expected_double__ParseError_ {
         }
         std_expected_double__ParseError_::constructor_12_3(
             __return,
-            *libcc2rs::LazyStatic::get(&raw mut unexpect_39),
+            *std::cell::LazyCell::force_mut(&mut *&raw mut unexpect_39),
             RvalueRef::bind(&mut (*(*this).error_)),
         );
         return;
@@ -777,7 +777,7 @@ impl std_expected_double__ParseError_ {
         }
         std_expected_double__ParseError_::constructor_12_3(
             __return,
-            *libcc2rs::LazyStatic::get(&raw mut unexpect_39),
+            *std::cell::LazyCell::force_mut(&mut *&raw mut unexpect_39),
             RvalueRef::bind(&mut (*(*this).error_)),
         );
         return;
@@ -839,14 +839,14 @@ impl std_expected_double__std_basic_string_char__std_char_traits_char___std_allo
         });
     }
 }
-static mut copies__40: libcc2rs::LazyStatic<bool> =
-    libcc2rs::LazyStatic::new(|| unsafe { (true) && (true) });
-static mut moves__41: libcc2rs::LazyStatic<bool> =
-    libcc2rs::LazyStatic::new(|| unsafe { (true) && (true) });
-static mut copy_assigns__42: libcc2rs::LazyStatic<bool> =
-    libcc2rs::LazyStatic::new(|| unsafe { (true) && (true) && (true) && ((true) || (true)) });
-static mut move_assigns__43: libcc2rs::LazyStatic<bool> =
-    libcc2rs::LazyStatic::new(|| unsafe { (true) && (true) && (true) && ((true) || (true)) });
+static mut copies__40: std::cell::LazyCell<bool> =
+    std::cell::LazyCell::new(|| unsafe { (true) && (true) });
+static mut moves__41: std::cell::LazyCell<bool> =
+    std::cell::LazyCell::new(|| unsafe { (true) && (true) });
+static mut copy_assigns__42: std::cell::LazyCell<bool> =
+    std::cell::LazyCell::new(|| unsafe { (true) && (true) && (true) && ((true) || (true)) });
+static mut move_assigns__43: std::cell::LazyCell<bool> =
+    std::cell::LazyCell::new(|| unsafe { (true) && (true) && (true) && ((true) || (true)) });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -905,14 +905,14 @@ impl std_expected_double__int_ {
         (&raw mut (*this).error_).write(std::ptr::null_mut());
     }
 }
-static mut copies__44: libcc2rs::LazyStatic<bool> =
-    libcc2rs::LazyStatic::new(|| unsafe { (true) && (true) });
-static mut moves__46: libcc2rs::LazyStatic<bool> =
-    libcc2rs::LazyStatic::new(|| unsafe { (true) && (true) });
-static mut copy_assigns__48: libcc2rs::LazyStatic<bool> =
-    libcc2rs::LazyStatic::new(|| unsafe { (true) && (true) && (true) && ((true) || (true)) });
-static mut move_assigns__51: libcc2rs::LazyStatic<bool> =
-    libcc2rs::LazyStatic::new(|| unsafe { (true) && (true) && (true) && ((true) || (true)) });
+static mut copies__44: std::cell::LazyCell<bool> =
+    std::cell::LazyCell::new(|| unsafe { (true) && (true) });
+static mut moves__46: std::cell::LazyCell<bool> =
+    std::cell::LazyCell::new(|| unsafe { (true) && (true) });
+static mut copy_assigns__48: std::cell::LazyCell<bool> =
+    std::cell::LazyCell::new(|| unsafe { (true) && (true) && (true) && ((true) || (true)) });
+static mut move_assigns__51: std::cell::LazyCell<bool> =
+    std::cell::LazyCell::new(|| unsafe { (true) && (true) && (true) && ((true) || (true)) });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -984,14 +984,14 @@ impl std_expected_std_unique_ptr_int__std_default_delete_int____int_ {
         (&raw mut (*this).error_).write(std::ptr::null_mut());
     }
 }
-static mut copies__53: libcc2rs::LazyStatic<bool> =
-    libcc2rs::LazyStatic::new(|| unsafe { (false) && (true) });
-static mut moves__55: libcc2rs::LazyStatic<bool> =
-    libcc2rs::LazyStatic::new(|| unsafe { (true) && (true) });
-static mut copy_assigns__57: libcc2rs::LazyStatic<bool> =
-    libcc2rs::LazyStatic::new(|| unsafe { (false) && (false) && (true) && ((true) || (true)) });
-static mut move_assigns__60: libcc2rs::LazyStatic<bool> =
-    libcc2rs::LazyStatic::new(|| unsafe { (true) && (true) && (true) && ((true) || (true)) });
+static mut copies__53: std::cell::LazyCell<bool> =
+    std::cell::LazyCell::new(|| unsafe { (false) && (true) });
+static mut moves__55: std::cell::LazyCell<bool> =
+    std::cell::LazyCell::new(|| unsafe { (true) && (true) });
+static mut copy_assigns__57: std::cell::LazyCell<bool> =
+    std::cell::LazyCell::new(|| unsafe { (false) && (false) && (true) && ((true) || (true)) });
+static mut move_assigns__60: std::cell::LazyCell<bool> =
+    std::cell::LazyCell::new(|| unsafe { (true) && (true) && (true) && ((true) || (true)) });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -1132,10 +1132,10 @@ impl std_expected_void__std_basic_string_char__std_char_traits_char___std_alloca
         __invoke_5(RvalueRef::bind(f), RvalueRef::bind(args));
     }
 }
-static mut copy_assigns__62: libcc2rs::LazyStatic<bool> =
-    libcc2rs::LazyStatic::new(|| unsafe { (true) && (true) });
-static mut move_assigns__63: libcc2rs::LazyStatic<bool> =
-    libcc2rs::LazyStatic::new(|| unsafe { (true) && (true) });
+static mut copy_assigns__62: std::cell::LazyCell<bool> =
+    std::cell::LazyCell::new(|| unsafe { (true) && (true) });
+static mut move_assigns__63: std::cell::LazyCell<bool> =
+    std::cell::LazyCell::new(|| unsafe { (true) && (true) });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -1201,7 +1201,7 @@ impl std_expected_void__std_basic_string_char__std_char_traits_char___std_alloca
             __invoke_4(__return, RvalueRef::bind(f));
             return;
         }
-        std_expected_int__std_basic_string_char__std_char_traits_char___std_allocator_char___::constructor_12_1(__return,  *libcc2rs::LazyStatic::get(&raw mut unexpect_39)  , LvalueRef::bind(& mut ( * ( * this ) . error_ ) )) ;
+        std_expected_int__std_basic_string_char__std_char_traits_char___std_allocator_char___::constructor_12_1(__return,  *std::cell::LazyCell::force_mut(&mut *&raw mut unexpect_39)  , LvalueRef::bind(& mut ( * ( * this ) . error_ ) )) ;
         return;
     }
     unsafe fn assign_error_49_const_char_ptr(
@@ -1273,14 +1273,14 @@ impl std_expected_int__std_basic_string_char__std_char_traits_char___std_allocat
             .write(Box::leak(Box::new((*args).clone())) as *mut Vec<libc::c_char>);
     }
 }
-static mut copies__64: libcc2rs::LazyStatic<bool> =
-    libcc2rs::LazyStatic::new(|| unsafe { (true) && (true) });
-static mut moves__65: libcc2rs::LazyStatic<bool> =
-    libcc2rs::LazyStatic::new(|| unsafe { (true) && (true) });
-static mut copy_assigns__66: libcc2rs::LazyStatic<bool> =
-    libcc2rs::LazyStatic::new(|| unsafe { (true) && (true) && (true) && ((true) || (true)) });
-static mut move_assigns__67: libcc2rs::LazyStatic<bool> =
-    libcc2rs::LazyStatic::new(|| unsafe { (true) && (true) && (true) && ((true) || (true)) });
+static mut copies__64: std::cell::LazyCell<bool> =
+    std::cell::LazyCell::new(|| unsafe { (true) && (true) });
+static mut moves__65: std::cell::LazyCell<bool> =
+    std::cell::LazyCell::new(|| unsafe { (true) && (true) });
+static mut copy_assigns__66: std::cell::LazyCell<bool> =
+    std::cell::LazyCell::new(|| unsafe { (true) && (true) && (true) && ((true) || (true)) });
+static mut move_assigns__67: std::cell::LazyCell<bool> =
+    std::cell::LazyCell::new(|| unsafe { (true) && (true) && (true) && ((true) || (true)) });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -1302,7 +1302,7 @@ impl std_expected_int__std_basic_string_char__std_char_traits_char___std_allocat
             std_expected_void__std_basic_string_char__std_char_traits_char___std_allocator_char___::constructor_12_2(__return, <std_cpp2rust_invoke_value_t >::default() , RvalueRef::bind(f ), RvalueRef::bind(& mut ( * ( * this ) . value_ ) )) ;
             return;
         }
-        std_expected_void__std_basic_string_char__std_char_traits_char___std_allocator_char___::constructor_10_1(__return,  *libcc2rs::LazyStatic::get(&raw mut unexpect_39)  , RvalueRef::bind(& mut ( * ( * this ) . error_ ) )) ;
+        std_expected_void__std_basic_string_char__std_char_traits_char___std_allocator_char___::constructor_10_1(__return,  *std::cell::LazyCell::force_mut(&mut *&raw mut unexpect_39)  , RvalueRef::bind(& mut ( * ( * this ) . error_ ) )) ;
         return;
     }
 }
@@ -1358,14 +1358,14 @@ impl std_expected_long__std_basic_string_char__std_char_traits_char___std_alloca
         }
     }
 }
-static mut copies__68: libcc2rs::LazyStatic<bool> =
-    libcc2rs::LazyStatic::new(|| unsafe { (true) && (true) });
-static mut moves__70: libcc2rs::LazyStatic<bool> =
-    libcc2rs::LazyStatic::new(|| unsafe { (true) && (true) });
-static mut copy_assigns__72: libcc2rs::LazyStatic<bool> =
-    libcc2rs::LazyStatic::new(|| unsafe { (true) && (true) && (true) && ((true) || (true)) });
-static mut move_assigns__75: libcc2rs::LazyStatic<bool> =
-    libcc2rs::LazyStatic::new(|| unsafe { (true) && (true) && (true) && ((true) || (true)) });
+static mut copies__68: std::cell::LazyCell<bool> =
+    std::cell::LazyCell::new(|| unsafe { (true) && (true) });
+static mut moves__70: std::cell::LazyCell<bool> =
+    std::cell::LazyCell::new(|| unsafe { (true) && (true) });
+static mut copy_assigns__72: std::cell::LazyCell<bool> =
+    std::cell::LazyCell::new(|| unsafe { (true) && (true) && (true) && ((true) || (true)) });
+static mut move_assigns__75: std::cell::LazyCell<bool> =
+    std::cell::LazyCell::new(|| unsafe { (true) && (true) && (true) && ((true) || (true)) });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -1427,14 +1427,14 @@ impl std_expected_int__const_char_ptr_ {
             .write(Box::leak(Box::new((*args).as_ptr())) as *mut *const libc::c_char);
     }
 }
-static mut copies__77: libcc2rs::LazyStatic<bool> =
-    libcc2rs::LazyStatic::new(|| unsafe { (true) && (true) });
-static mut moves__79: libcc2rs::LazyStatic<bool> =
-    libcc2rs::LazyStatic::new(|| unsafe { (true) && (true) });
-static mut copy_assigns__81: libcc2rs::LazyStatic<bool> =
-    libcc2rs::LazyStatic::new(|| unsafe { (true) && (true) && (true) && ((true) || (true)) });
-static mut move_assigns__84: libcc2rs::LazyStatic<bool> =
-    libcc2rs::LazyStatic::new(|| unsafe { (true) && (true) && (true) && ((true) || (true)) });
+static mut copies__77: std::cell::LazyCell<bool> =
+    std::cell::LazyCell::new(|| unsafe { (true) && (true) });
+static mut moves__79: std::cell::LazyCell<bool> =
+    std::cell::LazyCell::new(|| unsafe { (true) && (true) });
+static mut copy_assigns__81: std::cell::LazyCell<bool> =
+    std::cell::LazyCell::new(|| unsafe { (true) && (true) && (true) && ((true) || (true)) });
+static mut move_assigns__84: std::cell::LazyCell<bool> =
+    std::cell::LazyCell::new(|| unsafe { (true) && (true) && (true) && ((true) || (true)) });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -1481,10 +1481,10 @@ impl std_expected_void__int_ {
         (&raw mut (*this).error_).write(Box::leak(Box::new(*args)) as *mut i32);
     }
 }
-static mut copy_assigns__86: libcc2rs::LazyStatic<bool> =
-    libcc2rs::LazyStatic::new(|| unsafe { (true) && (true) });
-static mut move_assigns__87: libcc2rs::LazyStatic<bool> =
-    libcc2rs::LazyStatic::new(|| unsafe { (true) && (true) });
+static mut copy_assigns__86: std::cell::LazyCell<bool> =
+    std::cell::LazyCell::new(|| unsafe { (true) && (true) });
+static mut move_assigns__87: std::cell::LazyCell<bool> =
+    std::cell::LazyCell::new(|| unsafe { (true) && (true) });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -1544,14 +1544,14 @@ impl std_expected_std_vector_int__std_allocator_int____int_ {
         (&raw mut (*this).error_).write(std::ptr::null_mut());
     }
 }
-static mut copies__88: libcc2rs::LazyStatic<bool> =
-    libcc2rs::LazyStatic::new(|| unsafe { (true) && (true) });
-static mut moves__90: libcc2rs::LazyStatic<bool> =
-    libcc2rs::LazyStatic::new(|| unsafe { (true) && (true) });
-static mut copy_assigns__92: libcc2rs::LazyStatic<bool> =
-    libcc2rs::LazyStatic::new(|| unsafe { (true) && (true) && (true) && ((true) || (true)) });
-static mut move_assigns__95: libcc2rs::LazyStatic<bool> =
-    libcc2rs::LazyStatic::new(|| unsafe { (true) && (true) && (true) && ((true) || (true)) });
+static mut copies__88: std::cell::LazyCell<bool> =
+    std::cell::LazyCell::new(|| unsafe { (true) && (true) });
+static mut moves__90: std::cell::LazyCell<bool> =
+    std::cell::LazyCell::new(|| unsafe { (true) && (true) });
+static mut copy_assigns__92: std::cell::LazyCell<bool> =
+    std::cell::LazyCell::new(|| unsafe { (true) && (true) && (true) && ((true) || (true)) });
+static mut move_assigns__95: std::cell::LazyCell<bool> =
+    std::cell::LazyCell::new(|| unsafe { (true) && (true) && (true) && ((true) || (true)) });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -1606,14 +1606,14 @@ impl std_expected_bool__int_ {
         (&raw mut (*this).error_).write(std::ptr::null_mut());
     }
 }
-static mut copies__97: libcc2rs::LazyStatic<bool> =
-    libcc2rs::LazyStatic::new(|| unsafe { (true) && (true) });
-static mut moves__99: libcc2rs::LazyStatic<bool> =
-    libcc2rs::LazyStatic::new(|| unsafe { (true) && (true) });
-static mut copy_assigns__101: libcc2rs::LazyStatic<bool> =
-    libcc2rs::LazyStatic::new(|| unsafe { (true) && (true) && (true) && ((true) || (true)) });
-static mut move_assigns__104: libcc2rs::LazyStatic<bool> =
-    libcc2rs::LazyStatic::new(|| unsafe { (true) && (true) && (true) && ((true) || (true)) });
+static mut copies__97: std::cell::LazyCell<bool> =
+    std::cell::LazyCell::new(|| unsafe { (true) && (true) });
+static mut moves__99: std::cell::LazyCell<bool> =
+    std::cell::LazyCell::new(|| unsafe { (true) && (true) });
+static mut copy_assigns__101: std::cell::LazyCell<bool> =
+    std::cell::LazyCell::new(|| unsafe { (true) && (true) && (true) && ((true) || (true)) });
+static mut move_assigns__104: std::cell::LazyCell<bool> =
+    std::cell::LazyCell::new(|| unsafe { (true) && (true) && (true) && ((true) || (true)) });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -2027,8 +2027,8 @@ impl std_bad_expected_access_int_ {
 pub struct std_unexpect_t {
     __empty: EmptyObject,
 }
-pub static mut unexpect_39: libcc2rs::LazyStatic<std_unexpect_t> =
-    libcc2rs::LazyStatic::new(|| unsafe { <std_unexpect_t>::default() });
+pub static mut unexpect_39: std::cell::LazyCell<std_unexpect_t> =
+    std::cell::LazyCell::new(|| unsafe { <std_unexpect_t>::default() });
 impl std_unexpected_std_basic_string_char__std_char_traits_char___std_allocator_char___ {}
 impl std_unexpected_const_char_ptr_ {}
 impl std_unexpected_const_char_ptr_ {}
@@ -3539,7 +3539,7 @@ return ;
         std_expected_long__std_basic_string_char__std_char_traits_char___std_allocator_char___,
         |widened2| {
             temporary!(__tmp_68: std_expected_int__const_char_ptr_ = ZeroInitialization::zero_init());
-            std_expected_long__std_basic_string_char__std_char_traits_char___std_allocator_char___::constructor_6_1(widened2, RvalueRef::bind(temporary!(__tmp_68, std_expected_int__const_char_ptr_::constructor_12_2(&raw mut __tmp_68,  *libcc2rs::LazyStatic::get(&raw mut unexpect_39)  , & std::mem::transmute(*b"e\0") ) ) ))
+            std_expected_long__std_basic_string_char__std_char_traits_char___std_allocator_char___::constructor_6_1(widened2, RvalueRef::bind(temporary!(__tmp_68, std_expected_int__const_char_ptr_::constructor_12_2(&raw mut __tmp_68,  *std::cell::LazyCell::force_mut(&mut *&raw mut unexpect_39)  , & std::mem::transmute(*b"e\0") ) ) ))
         }
     );
     {
@@ -3664,7 +3664,7 @@ return ;
                     __tmp_80,
                     std_expected_void__int_::constructor_10_1(
                         &raw mut __tmp_80,
-                        *libcc2rs::LazyStatic::get(&raw mut unexpect_39),
+                        *std::cell::LazyCell::force_mut(&mut *&raw mut unexpect_39),
                         RvalueRef::bind(temporary!(__tmp_81 = 3))
                     )
                 ))),
@@ -4007,49 +4007,49 @@ impl MoveAssignable for std_unique_ptr_int__std_default_delete_int__ {
     }
 }
 pub unsafe fn __cpp2rust_init_globals() {
-    libcc2rs::LazyStatic::get(&raw mut copies__7);
-    libcc2rs::LazyStatic::get(&raw mut moves__10);
-    libcc2rs::LazyStatic::get(&raw mut copy_assigns__13);
-    libcc2rs::LazyStatic::get(&raw mut move_assigns__18);
-    libcc2rs::LazyStatic::get(&raw mut copies__25);
-    libcc2rs::LazyStatic::get(&raw mut moves__28);
-    libcc2rs::LazyStatic::get(&raw mut copy_assigns__31);
-    libcc2rs::LazyStatic::get(&raw mut move_assigns__36);
-    libcc2rs::LazyStatic::get(&raw mut copies__40);
-    libcc2rs::LazyStatic::get(&raw mut moves__41);
-    libcc2rs::LazyStatic::get(&raw mut copy_assigns__42);
-    libcc2rs::LazyStatic::get(&raw mut move_assigns__43);
-    libcc2rs::LazyStatic::get(&raw mut copies__44);
-    libcc2rs::LazyStatic::get(&raw mut moves__46);
-    libcc2rs::LazyStatic::get(&raw mut copy_assigns__48);
-    libcc2rs::LazyStatic::get(&raw mut move_assigns__51);
-    libcc2rs::LazyStatic::get(&raw mut copies__53);
-    libcc2rs::LazyStatic::get(&raw mut moves__55);
-    libcc2rs::LazyStatic::get(&raw mut copy_assigns__57);
-    libcc2rs::LazyStatic::get(&raw mut move_assigns__60);
-    libcc2rs::LazyStatic::get(&raw mut copy_assigns__62);
-    libcc2rs::LazyStatic::get(&raw mut move_assigns__63);
-    libcc2rs::LazyStatic::get(&raw mut copies__64);
-    libcc2rs::LazyStatic::get(&raw mut moves__65);
-    libcc2rs::LazyStatic::get(&raw mut copy_assigns__66);
-    libcc2rs::LazyStatic::get(&raw mut move_assigns__67);
-    libcc2rs::LazyStatic::get(&raw mut copies__68);
-    libcc2rs::LazyStatic::get(&raw mut moves__70);
-    libcc2rs::LazyStatic::get(&raw mut copy_assigns__72);
-    libcc2rs::LazyStatic::get(&raw mut move_assigns__75);
-    libcc2rs::LazyStatic::get(&raw mut copies__77);
-    libcc2rs::LazyStatic::get(&raw mut moves__79);
-    libcc2rs::LazyStatic::get(&raw mut copy_assigns__81);
-    libcc2rs::LazyStatic::get(&raw mut move_assigns__84);
-    libcc2rs::LazyStatic::get(&raw mut copy_assigns__86);
-    libcc2rs::LazyStatic::get(&raw mut move_assigns__87);
-    libcc2rs::LazyStatic::get(&raw mut copies__88);
-    libcc2rs::LazyStatic::get(&raw mut moves__90);
-    libcc2rs::LazyStatic::get(&raw mut copy_assigns__92);
-    libcc2rs::LazyStatic::get(&raw mut move_assigns__95);
-    libcc2rs::LazyStatic::get(&raw mut copies__97);
-    libcc2rs::LazyStatic::get(&raw mut moves__99);
-    libcc2rs::LazyStatic::get(&raw mut copy_assigns__101);
-    libcc2rs::LazyStatic::get(&raw mut move_assigns__104);
-    libcc2rs::LazyStatic::get(&raw mut unexpect_39);
+    std::cell::LazyCell::force(&*&raw const copies__7);
+    std::cell::LazyCell::force(&*&raw const moves__10);
+    std::cell::LazyCell::force(&*&raw const copy_assigns__13);
+    std::cell::LazyCell::force(&*&raw const move_assigns__18);
+    std::cell::LazyCell::force(&*&raw const copies__25);
+    std::cell::LazyCell::force(&*&raw const moves__28);
+    std::cell::LazyCell::force(&*&raw const copy_assigns__31);
+    std::cell::LazyCell::force(&*&raw const move_assigns__36);
+    std::cell::LazyCell::force(&*&raw const copies__40);
+    std::cell::LazyCell::force(&*&raw const moves__41);
+    std::cell::LazyCell::force(&*&raw const copy_assigns__42);
+    std::cell::LazyCell::force(&*&raw const move_assigns__43);
+    std::cell::LazyCell::force(&*&raw const copies__44);
+    std::cell::LazyCell::force(&*&raw const moves__46);
+    std::cell::LazyCell::force(&*&raw const copy_assigns__48);
+    std::cell::LazyCell::force(&*&raw const move_assigns__51);
+    std::cell::LazyCell::force(&*&raw const copies__53);
+    std::cell::LazyCell::force(&*&raw const moves__55);
+    std::cell::LazyCell::force(&*&raw const copy_assigns__57);
+    std::cell::LazyCell::force(&*&raw const move_assigns__60);
+    std::cell::LazyCell::force(&*&raw const copy_assigns__62);
+    std::cell::LazyCell::force(&*&raw const move_assigns__63);
+    std::cell::LazyCell::force(&*&raw const copies__64);
+    std::cell::LazyCell::force(&*&raw const moves__65);
+    std::cell::LazyCell::force(&*&raw const copy_assigns__66);
+    std::cell::LazyCell::force(&*&raw const move_assigns__67);
+    std::cell::LazyCell::force(&*&raw const copies__68);
+    std::cell::LazyCell::force(&*&raw const moves__70);
+    std::cell::LazyCell::force(&*&raw const copy_assigns__72);
+    std::cell::LazyCell::force(&*&raw const move_assigns__75);
+    std::cell::LazyCell::force(&*&raw const copies__77);
+    std::cell::LazyCell::force(&*&raw const moves__79);
+    std::cell::LazyCell::force(&*&raw const copy_assigns__81);
+    std::cell::LazyCell::force(&*&raw const move_assigns__84);
+    std::cell::LazyCell::force(&*&raw const copy_assigns__86);
+    std::cell::LazyCell::force(&*&raw const move_assigns__87);
+    std::cell::LazyCell::force(&*&raw const copies__88);
+    std::cell::LazyCell::force(&*&raw const moves__90);
+    std::cell::LazyCell::force(&*&raw const copy_assigns__92);
+    std::cell::LazyCell::force(&*&raw const move_assigns__95);
+    std::cell::LazyCell::force(&*&raw const copies__97);
+    std::cell::LazyCell::force(&*&raw const moves__99);
+    std::cell::LazyCell::force(&*&raw const copy_assigns__101);
+    std::cell::LazyCell::force(&*&raw const move_assigns__104);
+    std::cell::LazyCell::force(&*&raw const unexpect_39);
 }

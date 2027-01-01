@@ -913,12 +913,12 @@ impl std___cpp2rust_system_category {
     }
 }
 pub unsafe fn generic_category_1() -> LvalueRef<Const<std_error_category>> {
-    libcc2rs::LazyStatic::get(&raw mut category_4);
-    return LvalueRef::bind(&(*libcc2rs::LazyStatic::get(&raw mut category_4)).__base);
+    std::cell::LazyCell::force(&*&raw const category_4);
+    return LvalueRef::bind(&(*std::cell::LazyCell::force_mut(&mut *&raw mut category_4)).__base);
 }
 pub unsafe fn system_category_2() -> LvalueRef<Const<std_error_category>> {
-    libcc2rs::LazyStatic::get(&raw mut category_5);
-    return LvalueRef::bind(&(*libcc2rs::LazyStatic::get(&raw mut category_5)).__base);
+    std::cell::LazyCell::force(&*&raw const category_5);
+    return LvalueRef::bind(&(*std::cell::LazyCell::force_mut(&mut *&raw mut category_5)).__base);
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -1138,8 +1138,8 @@ impl std_system_error {
         (&raw mut (*this).code_).write((*_a0).code_);
     }
 }
-static mut category_4: libcc2rs::LazyStatic<std___cpp2rust_generic_category> =
-    libcc2rs::LazyStatic::new(|| unsafe {
+static mut category_4: std::cell::LazyCell<std___cpp2rust_generic_category> =
+    std::cell::LazyCell::new(|| unsafe {
         {
             let __static: std___cpp2rust_generic_category = {
                 let mut __v: std___cpp2rust_generic_category = ZeroInitialization::zero_init();
@@ -1147,15 +1147,15 @@ static mut category_4: libcc2rs::LazyStatic<std___cpp2rust_generic_category> =
                 __v
             };
             libcc2rs::register_static_destructor(|| {
-                Destructible::destroy(ReferenceBinding::bind_lvalue(libcc2rs::LazyStatic::get(
-                    &raw mut category_4,
-                )))
+                Destructible::destroy(ReferenceBinding::bind_lvalue(
+                    std::cell::LazyCell::force_mut(&mut *&raw mut category_4),
+                ))
             });
             __static
         }
     });
-static mut category_5: libcc2rs::LazyStatic<std___cpp2rust_system_category> =
-    libcc2rs::LazyStatic::new(|| unsafe {
+static mut category_5: std::cell::LazyCell<std___cpp2rust_system_category> =
+    std::cell::LazyCell::new(|| unsafe {
         {
             let __static: std___cpp2rust_system_category = {
                 let mut __v: std___cpp2rust_system_category = ZeroInitialization::zero_init();
@@ -1163,9 +1163,9 @@ static mut category_5: libcc2rs::LazyStatic<std___cpp2rust_system_category> =
                 __v
             };
             libcc2rs::register_static_destructor(|| {
-                Destructible::destroy(ReferenceBinding::bind_lvalue(libcc2rs::LazyStatic::get(
-                    &raw mut category_5,
-                )))
+                Destructible::destroy(ReferenceBinding::bind_lvalue(
+                    std::cell::LazyCell::force_mut(&mut *&raw mut category_5),
+                ))
             });
             __static
         }
@@ -1405,8 +1405,8 @@ pub struct std_nullopt_t {
 impl std_nullopt_t {
     pub unsafe fn constructor_1(this: *mut Self, mut _a0: i32) {}
 }
-pub static mut nullopt_8: libcc2rs::LazyStatic<std_nullopt_t> =
-    libcc2rs::LazyStatic::new(|| unsafe {
+pub static mut nullopt_8: std::cell::LazyCell<std_nullopt_t> =
+    std::cell::LazyCell::new(|| unsafe {
         {
             let mut __v: std_nullopt_t = ZeroInitialization::zero_init();
             std_nullopt_t::constructor_1(&raw mut __v, 0);
@@ -1834,7 +1834,7 @@ unsafe fn main_0() -> i32 {
     };
     std_optional_std_unique_ptr_int__std_default_delete_int___::operator_assign_12(
         LvalueRef::bind(&raw mut m.p),
-        *libcc2rs::LazyStatic::get(&raw mut nullopt_8),
+        *std::cell::LazyCell::force_mut(&mut *&raw mut nullopt_8),
     );
     let mut mu: std_optional_std_mutex_ = <std_optional_std_mutex_>::default();
     let _dtor_mu = DestroyGuard::new(&raw mut mu);
@@ -1939,5 +1939,5 @@ impl MoveAssignable for std_optional_std_basic_string_char__ {
     }
 }
 pub unsafe fn __cpp2rust_init_globals() {
-    libcc2rs::LazyStatic::get(&raw mut nullopt_8);
+    std::cell::LazyCell::force(&*&raw const nullopt_8);
 }

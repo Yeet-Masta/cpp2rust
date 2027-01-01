@@ -1278,7 +1278,7 @@ impl std_seed_seq {
         }
     }
 }
-libcc2rs::shared_static!(
+thread_local!(
     pub static default_seed_19: Value<u64> = Rc::new(RefCell::new(1_u64));
 );
 #[derive(TypeTraits)]
@@ -1372,7 +1372,7 @@ impl std_linear_congruential_engine_unsigned_long__16807__0__2147483647_ {
         };
     }
 }
-libcc2rs::shared_static!(
+thread_local!(
     pub static default_seed_23: Value<u64> = Rc::new(RefCell::new(1_u64));
 );
 #[derive(TypeTraits)]
@@ -1533,7 +1533,7 @@ impl std_linear_congruential_engine_unsigned_int__40014__0__2147483563_ {
 }
 impl std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ { pub  fn constructor_3_1(this: Ptr<Self>, seq: LvalueRef<std_seed_seq >, ) { let seq = seq.as_pointer(); field!(this, x_).write((0..624).map(|_| 0_u64).collect::<Box<[u64 ]>>() ); field!(this, next_).write(0_usize );   { std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_::seed_7_class_std_seed_seq_void ( LvalueRef::bind(this.clone()) , LvalueRef ::bind ( (seq ).clone() ) , ) }   ;
 } }
-libcc2rs::shared_static!(
+thread_local!(
     pub static default_seed_41: Value<u64> = Rc::new(RefCell::new(5489_u64));
 );
 pub fn operator_eq_42(
@@ -1636,7 +1636,7 @@ if if   i == 0_usize   {   (   ( array_elem!(this , x_, 0 ) .read() ) >> 31_u64 
 } } if zero { array_elem!(this , x_, 0 ) .write(   1_u64 << ( (   32_u64 as u64   ) . wrapping_sub ( 1_u64 ) )   ) ;
 } field!(this , next_) .write(   624_u64 as usize   ) ;
 } }
-libcc2rs::shared_static!(
+thread_local!(
     pub static default_seed_56: Value<u64> = Rc::new(RefCell::new(5489_u64));
 );
 #[derive(TypeTraits)]
@@ -1694,7 +1694,7 @@ array_elem!(this , x_, i ) .write(   ( ( array_elem!(this , x_, (   (   i as u64
 } i . prefix_inc () ;
 } } field!(this , next_) .write( 0_usize ) ;
 } }
-libcc2rs::shared_static!(
+thread_local!(
     pub static default_seed_60: Value<u32> = Rc::new(RefCell::new(19780503_u32));
 );
 #[derive(TypeTraits)]
@@ -1828,7 +1828,7 @@ impl std_subtract_with_carry_engine_unsigned_long__24__10__24_ {
         return result;
     }
 }
-libcc2rs::shared_static!(
+thread_local!(
     pub static default_seed_64: Value<u32> = Rc::new(RefCell::new(19780503_u32));
 );
 #[derive(TypeTraits)]

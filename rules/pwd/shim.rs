@@ -151,3 +151,49 @@ pub fn c_getpwent() -> Ptr<Passwd> {
     });
     user.map_or(Ptr::null(), |user| Ptr::alloc(Passwd::from_user(&user)))
 }
+
+pub fn c_putpwent(passwd: Ptr<Passwd>, stream: Ptr<crate::CFile>) -> i32 {
+    let invalid = || {
+        crate::cpp2rust_errno().write(libc::EINVAL);
+        -1
+    };
+    if passwd.is_null() || stream.is_null() {
+        return invalid();
+    }
+    let passwd = passwd.read();
+    // A field can't have the characters that separate them.
+    let text = |string: &Ptr<i8>| match string.is_null() {
+        true => Vec::new(),
+        false => string.to_c_u8_bytes(),
+    };
+    let is_invalid = |field: &[u8]| field.iter().any(|c| matches!(c, b':' | b'\n'));
+    let name = text(&passwd.pw_name);
+    if passwd.pw_name.is_null() || matches!(name.first(), Some(b'-')) && name.len() == 1 {
+        return invalid();
+    }
+    let [password, dir, shell] = [&passwd.pw_passwd, &passwd.pw_dir, &passwd.pw_shell].map(text);
+    if [&name, &password, &dir, &shell]
+        .into_iter()
+        .any(|field| is_invalid(field))
+    {
+        return invalid();
+    }
+    let mut gecos = text(&passwd.pw_gecos);
+    for c in &mut gecos {
+        if matches!(c, b':' | b'\n') {
+            *c = b' ';
+        }
+    }
+    let ids = if matches!(name.first(), Some(b'+' | b'-')) {
+        ":".to_owned()
+    } else {
+        format!("{}:{}", passwd.pw_uid, passwd.pw_gid)
+    };
+    let mut line = [&name[..], &password, ids.as_bytes(), &gecos, &dir, &shell].join(&b':');
+    line.push(b'\n');
+    if stream.write_stream(&line) == line.len() {
+        0
+    } else {
+        -1
+    }
+}

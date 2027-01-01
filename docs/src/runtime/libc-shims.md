@@ -105,11 +105,11 @@ array, the program stops with a segmentation fault, and no other object changes.
 If the function returns a `char *`, it is a pointer to the same place of the
 argument, or else to a copy of the string.
 
-The rest needs rules: the functions with variadic arguments, those that call a
-function of the program or keep a pointer, and in the refcount model those of
-threads, which have identifiers of the runtime.
-`ConverterRefCount::IsForeignFunction` has the names of the functions that the
-types don't tell apart.
+The rest needs rules: the functions that call a function of the program or keep
+a pointer, and in the refcount model those with variadic arguments and those of
+threads, which have identifiers of the runtime. The unsafe model passes the
+variadic arguments on to C. `ConverterRefCount::IsForeignFunction` has the names
+of the functions that the types don't tell apart.
 
 In the refcount model the other threads run during the call, as it may block.
 

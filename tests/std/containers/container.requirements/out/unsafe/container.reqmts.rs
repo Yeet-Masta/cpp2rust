@@ -7,11 +7,11 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
-pub static mut allocations_0: libcc2rs::LazyStatic<[i32; 16]> =
-    libcc2rs::LazyStatic::new(|| unsafe { [0_i32; 16] });
-pub static mut deallocations_1: libcc2rs::LazyStatic<[i32; 16]> =
-    libcc2rs::LazyStatic::new(|| unsafe { [0_i32; 16] });
-pub static mut next_id_2: libcc2rs::LazyStatic<i32> = libcc2rs::LazyStatic::new(|| unsafe { 0 });
+pub static mut allocations_0: std::cell::LazyCell<[i32; 16]> =
+    std::cell::LazyCell::new(|| unsafe { [0_i32; 16] });
+pub static mut deallocations_1: std::cell::LazyCell<[i32; 16]> =
+    std::cell::LazyCell::new(|| unsafe { [0_i32; 16] });
+pub static mut next_id_2: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -21,16 +21,16 @@ pub struct Alloc_int__std_integral_constant_bool__false___std_integral_constant_
 {
     pub id: i32,
 }
-impl Alloc_int__std_integral_constant_bool__false___std_integral_constant_bool__false___std_integral_constant_bool__false__ { pub unsafe fn constructor_1(this: *mut Self, ) { this.write(<Self as Default>::default()); } pub unsafe fn allocate ( this: LvalueRef<Self> , mut n : usize , ) -> *mut i32 { let this =  this.as_ptr() as *mut Alloc_int__std_integral_constant_bool__false___std_integral_constant_bool__false___std_integral_constant_bool__false__  ; (*libcc2rs::LazyStatic::get(&raw mut allocations_0)) [ ( ( * this ) . id ) as usize ] .prefix_inc() ;
+impl Alloc_int__std_integral_constant_bool__false___std_integral_constant_bool__false___std_integral_constant_bool__false__ { pub unsafe fn constructor_1(this: *mut Self, ) { this.write(<Self as Default>::default()); } pub unsafe fn allocate ( this: LvalueRef<Self> , mut n : usize , ) -> *mut i32 { let this =  this.as_ptr() as *mut Alloc_int__std_integral_constant_bool__false___std_integral_constant_bool__false___std_integral_constant_bool__false__  ; (*std::cell::LazyCell::force_mut(&mut *&raw mut allocations_0)) [ ( ( * this ) . id ) as usize ] .prefix_inc() ;
 return Box::leak((0..n ).map(|_| 0_i32).collect::<Box<[i32 ]>>()) .as_mut_ptr() ;
-} pub unsafe fn deallocate ( this: LvalueRef<Self> , mut p : *mut i32 , mut n : usize , ) { let this =  this.as_ptr() as *mut Alloc_int__std_integral_constant_bool__false___std_integral_constant_bool__false___std_integral_constant_bool__false__  ; (*libcc2rs::LazyStatic::get(&raw mut deallocations_1)) [ ( ( * this ) . id ) as usize ] .prefix_inc() ;
+} pub unsafe fn deallocate ( this: LvalueRef<Self> , mut p : *mut i32 , mut n : usize , ) { let this =  this.as_ptr() as *mut Alloc_int__std_integral_constant_bool__false___std_integral_constant_bool__false___std_integral_constant_bool__false__  ; (*std::cell::LazyCell::force_mut(&mut *&raw mut deallocations_1)) [ ( ( * this ) . id ) as usize ] .prefix_inc() ;
 { let __p = p ;
 if !__p.is_null() { ::std::mem::drop(Box::from_raw(
           ::std::slice::from_raw_parts_mut(__p,
             libcc2rs::malloc_usable_size(__p as *mut ::libc::c_void) /
             ::std::mem::size_of::<i32 >()))) } } ;
 } }
-impl Default for Alloc_int__std_integral_constant_bool__false___std_integral_constant_bool__false___std_integral_constant_bool__false__ { fn default() -> Self { unsafe { Alloc_int__std_integral_constant_bool__false___std_integral_constant_bool__false___std_integral_constant_bool__false__ { id : (*libcc2rs::LazyStatic::get(&raw mut next_id_2)) , } } } }
+impl Default for Alloc_int__std_integral_constant_bool__false___std_integral_constant_bool__false___std_integral_constant_bool__false__ { fn default() -> Self { unsafe { Alloc_int__std_integral_constant_bool__false___std_integral_constant_bool__false___std_integral_constant_bool__false__ { id : (*std::cell::LazyCell::force_mut(&mut *&raw mut next_id_2)) , } } } }
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -40,16 +40,16 @@ pub struct Alloc_int__std_integral_constant_bool__true___std_integral_constant_b
 {
     pub id: i32,
 }
-impl Alloc_int__std_integral_constant_bool__true___std_integral_constant_bool__false___std_integral_constant_bool__false__ { pub unsafe fn constructor_1(this: *mut Self, ) { this.write(<Self as Default>::default()); } pub unsafe fn allocate ( this: LvalueRef<Self> , mut n : usize , ) -> *mut i32 { let this =  this.as_ptr() as *mut Alloc_int__std_integral_constant_bool__true___std_integral_constant_bool__false___std_integral_constant_bool__false__  ; (*libcc2rs::LazyStatic::get(&raw mut allocations_0)) [ ( ( * this ) . id ) as usize ] .prefix_inc() ;
+impl Alloc_int__std_integral_constant_bool__true___std_integral_constant_bool__false___std_integral_constant_bool__false__ { pub unsafe fn constructor_1(this: *mut Self, ) { this.write(<Self as Default>::default()); } pub unsafe fn allocate ( this: LvalueRef<Self> , mut n : usize , ) -> *mut i32 { let this =  this.as_ptr() as *mut Alloc_int__std_integral_constant_bool__true___std_integral_constant_bool__false___std_integral_constant_bool__false__  ; (*std::cell::LazyCell::force_mut(&mut *&raw mut allocations_0)) [ ( ( * this ) . id ) as usize ] .prefix_inc() ;
 return Box::leak((0..n ).map(|_| 0_i32).collect::<Box<[i32 ]>>()) .as_mut_ptr() ;
-} pub unsafe fn deallocate ( this: LvalueRef<Self> , mut p : *mut i32 , mut n : usize , ) { let this =  this.as_ptr() as *mut Alloc_int__std_integral_constant_bool__true___std_integral_constant_bool__false___std_integral_constant_bool__false__  ; (*libcc2rs::LazyStatic::get(&raw mut deallocations_1)) [ ( ( * this ) . id ) as usize ] .prefix_inc() ;
+} pub unsafe fn deallocate ( this: LvalueRef<Self> , mut p : *mut i32 , mut n : usize , ) { let this =  this.as_ptr() as *mut Alloc_int__std_integral_constant_bool__true___std_integral_constant_bool__false___std_integral_constant_bool__false__  ; (*std::cell::LazyCell::force_mut(&mut *&raw mut deallocations_1)) [ ( ( * this ) . id ) as usize ] .prefix_inc() ;
 { let __p = p ;
 if !__p.is_null() { ::std::mem::drop(Box::from_raw(
           ::std::slice::from_raw_parts_mut(__p,
             libcc2rs::malloc_usable_size(__p as *mut ::libc::c_void) /
             ::std::mem::size_of::<i32 >()))) } } ;
 } }
-impl Default for Alloc_int__std_integral_constant_bool__true___std_integral_constant_bool__false___std_integral_constant_bool__false__ { fn default() -> Self { unsafe { Alloc_int__std_integral_constant_bool__true___std_integral_constant_bool__false___std_integral_constant_bool__false__ { id : (*libcc2rs::LazyStatic::get(&raw mut next_id_2)) , } } } }
+impl Default for Alloc_int__std_integral_constant_bool__true___std_integral_constant_bool__false___std_integral_constant_bool__false__ { fn default() -> Self { unsafe { Alloc_int__std_integral_constant_bool__true___std_integral_constant_bool__false___std_integral_constant_bool__false__ { id : (*std::cell::LazyCell::force_mut(&mut *&raw mut next_id_2)) , } } } }
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -59,16 +59,16 @@ pub struct Alloc_int__std_integral_constant_bool__false___std_integral_constant_
 {
     pub id: i32,
 }
-impl Alloc_int__std_integral_constant_bool__false___std_integral_constant_bool__true___std_integral_constant_bool__false__ { pub unsafe fn constructor_1(this: *mut Self, ) { this.write(<Self as Default>::default()); } pub unsafe fn allocate ( this: LvalueRef<Self> , mut n : usize , ) -> *mut i32 { let this =  this.as_ptr() as *mut Alloc_int__std_integral_constant_bool__false___std_integral_constant_bool__true___std_integral_constant_bool__false__  ; (*libcc2rs::LazyStatic::get(&raw mut allocations_0)) [ ( ( * this ) . id ) as usize ] .prefix_inc() ;
+impl Alloc_int__std_integral_constant_bool__false___std_integral_constant_bool__true___std_integral_constant_bool__false__ { pub unsafe fn constructor_1(this: *mut Self, ) { this.write(<Self as Default>::default()); } pub unsafe fn allocate ( this: LvalueRef<Self> , mut n : usize , ) -> *mut i32 { let this =  this.as_ptr() as *mut Alloc_int__std_integral_constant_bool__false___std_integral_constant_bool__true___std_integral_constant_bool__false__  ; (*std::cell::LazyCell::force_mut(&mut *&raw mut allocations_0)) [ ( ( * this ) . id ) as usize ] .prefix_inc() ;
 return Box::leak((0..n ).map(|_| 0_i32).collect::<Box<[i32 ]>>()) .as_mut_ptr() ;
-} pub unsafe fn deallocate ( this: LvalueRef<Self> , mut p : *mut i32 , mut n : usize , ) { let this =  this.as_ptr() as *mut Alloc_int__std_integral_constant_bool__false___std_integral_constant_bool__true___std_integral_constant_bool__false__  ; (*libcc2rs::LazyStatic::get(&raw mut deallocations_1)) [ ( ( * this ) . id ) as usize ] .prefix_inc() ;
+} pub unsafe fn deallocate ( this: LvalueRef<Self> , mut p : *mut i32 , mut n : usize , ) { let this =  this.as_ptr() as *mut Alloc_int__std_integral_constant_bool__false___std_integral_constant_bool__true___std_integral_constant_bool__false__  ; (*std::cell::LazyCell::force_mut(&mut *&raw mut deallocations_1)) [ ( ( * this ) . id ) as usize ] .prefix_inc() ;
 { let __p = p ;
 if !__p.is_null() { ::std::mem::drop(Box::from_raw(
           ::std::slice::from_raw_parts_mut(__p,
             libcc2rs::malloc_usable_size(__p as *mut ::libc::c_void) /
             ::std::mem::size_of::<i32 >()))) } } ;
 } }
-impl Default for Alloc_int__std_integral_constant_bool__false___std_integral_constant_bool__true___std_integral_constant_bool__false__ { fn default() -> Self { unsafe { Alloc_int__std_integral_constant_bool__false___std_integral_constant_bool__true___std_integral_constant_bool__false__ { id : (*libcc2rs::LazyStatic::get(&raw mut next_id_2)) , } } } }
+impl Default for Alloc_int__std_integral_constant_bool__false___std_integral_constant_bool__true___std_integral_constant_bool__false__ { fn default() -> Self { unsafe { Alloc_int__std_integral_constant_bool__false___std_integral_constant_bool__true___std_integral_constant_bool__false__ { id : (*std::cell::LazyCell::force_mut(&mut *&raw mut next_id_2)) , } } } }
 pub unsafe fn operator_eq_3(
     a: LvalueRef<Const<Alloc_int__std_integral_constant_bool__true___std_integral_constant_bool__false___std_integral_constant_bool__false__ >>,
     b: LvalueRef<Const<Alloc_int__std_integral_constant_bool__true___std_integral_constant_bool__false___std_integral_constant_bool__false__ >>,
@@ -94,84 +94,101 @@ pub unsafe fn operator_eq_5(
     return ((*a).id) == ((*b).id);
 }
 pub unsafe fn test_6() {
-    (*libcc2rs::LazyStatic::get(&raw mut next_id_2)) = 1;
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut next_id_2)) = 1;
     {
         object!(v, (CxxVector<i32, Alloc_int__std_integral_constant_bool__false___std_integral_constant_bool__false___std_integral_constant_bool__false__> ), |v| Constructor::construct( v , ()) );
         CxxVector::reserve((&mut v).bind_lvalue(), 4_usize);
         CxxVector::push_back((&mut v).bind_lvalue(), (&mut (1)).bind_rvalue());
         CxxVector::push_back((&mut v).bind_lvalue(), (&mut (2)).bind_rvalue());
         CxxVector::push_back((&mut v).bind_lvalue(), (&mut (3)).bind_rvalue());
-        assert!(((*libcc2rs::LazyStatic::get(&raw mut allocations_0))[(1) as usize]) == (1));
-        assert!(((*libcc2rs::LazyStatic::get(&raw mut deallocations_1))[(1) as usize]) == (0));
+        assert!(
+            ((*std::cell::LazyCell::force_mut(&mut *&raw mut allocations_0))[(1) as usize]) == (1)
+        );
+        assert!(
+            ((*std::cell::LazyCell::force_mut(&mut *&raw mut deallocations_1))[(1) as usize])
+                == (0)
+        );
     }
-    assert!(((*libcc2rs::LazyStatic::get(&raw mut deallocations_1))[(1) as usize]) == (1));
+    assert!(
+        ((*std::cell::LazyCell::force_mut(&mut *&raw mut deallocations_1))[(1) as usize]) == (1)
+    );
 }
 pub unsafe fn test_7() {
-    (*libcc2rs::LazyStatic::get(&raw mut next_id_2)) = 2;
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut next_id_2)) = 2;
     object!(v, (CxxVector<i32, Alloc_int__std_integral_constant_bool__false___std_integral_constant_bool__false___std_integral_constant_bool__false__> ), |v| Constructor::construct( v , ()) );
     CxxVector::push_back((&mut v).bind_lvalue(), (&mut (1)).bind_rvalue());
-    (*libcc2rs::LazyStatic::get(&raw mut next_id_2)) = 3;
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut next_id_2)) = 3;
     object!(w, (CxxVector<i32, Alloc_int__std_integral_constant_bool__false___std_integral_constant_bool__false___std_integral_constant_bool__false__> ), |w| Constructor::construct( w , ((& mut v ).bind_lvalue_const(),)) );
     assert!((*(w).element(0_usize)) == (1));
-    assert!(((*libcc2rs::LazyStatic::get(&raw mut allocations_0))[(2) as usize]) == (2));
-    assert!(((*libcc2rs::LazyStatic::get(&raw mut allocations_0))[(3) as usize]) == (0));
+    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut allocations_0))[(2) as usize]) == (2));
+    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut allocations_0))[(3) as usize]) == (0));
 }
 pub unsafe fn test_8() {
-    (*libcc2rs::LazyStatic::get(&raw mut next_id_2)) = 4;
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut next_id_2)) = 4;
     object!(v, (CxxVector<i32, Alloc_int__std_integral_constant_bool__false___std_integral_constant_bool__false___std_integral_constant_bool__false__> ), |v| Constructor::construct( v , ()) );
     CxxVector::push_back((&mut v).bind_lvalue(), (&mut (1)).bind_rvalue());
-    (*libcc2rs::LazyStatic::get(&raw mut next_id_2)) = 5;
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut next_id_2)) = 5;
     object!(w, (CxxVector<i32, Alloc_int__std_integral_constant_bool__false___std_integral_constant_bool__false___std_integral_constant_bool__false__> ), |w| Constructor::construct( w , ((& mut v ).bind_rvalue(),)) );
-    assert!(((*libcc2rs::LazyStatic::get(&raw mut allocations_0))[(4) as usize]) == (1));
+    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut allocations_0))[(4) as usize]) == (1));
     CxxVector::push_back((&mut w).bind_lvalue(), (&mut (2)).bind_rvalue());
     assert!(((*(w).element(0_usize)) == (1)) && ((*(w).element(1_usize)) == (2)));
-    assert!(((*libcc2rs::LazyStatic::get(&raw mut allocations_0))[(4) as usize]) == (2));
-    assert!(((*libcc2rs::LazyStatic::get(&raw mut allocations_0))[(5) as usize]) == (0));
+    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut allocations_0))[(4) as usize]) == (2));
+    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut allocations_0))[(5) as usize]) == (0));
 }
 pub unsafe fn test_9() {
-    (*libcc2rs::LazyStatic::get(&raw mut next_id_2)) = 6;
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut next_id_2)) = 6;
     object!(a, (CxxVector<i32, Alloc_int__std_integral_constant_bool__true___std_integral_constant_bool__false___std_integral_constant_bool__false__> ), |a| Constructor::construct( a , ()) );
     CxxVector::push_back((&mut a).bind_lvalue(), (&mut (1)).bind_rvalue());
-    (*libcc2rs::LazyStatic::get(&raw mut next_id_2)) = 7;
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut next_id_2)) = 7;
     object!(b, (CxxVector<i32, Alloc_int__std_integral_constant_bool__true___std_integral_constant_bool__false___std_integral_constant_bool__false__> ), |b| Constructor::construct( b , ()) );
     CxxVector::push_back((&mut b).bind_lvalue(), (&mut (2)).bind_rvalue());
     CxxVector::push_back((&mut b).bind_lvalue(), (&mut (3)).bind_rvalue());
     CopyAssignable::copy_assign((&mut a).bind_lvalue(), (&mut b).bind_lvalue_const()).as_ptr();
     assert!(((*(a).element(0_usize)) == (2)) && ((*(a).element(1_usize)) == (3)));
-    assert!(((*libcc2rs::LazyStatic::get(&raw mut deallocations_1))[(6) as usize]) == (1));
-    assert!(((*libcc2rs::LazyStatic::get(&raw mut allocations_0))[(6) as usize]) == (1));
-    assert!(((*libcc2rs::LazyStatic::get(&raw mut allocations_0))[(7) as usize]) == (3));
+    assert!(
+        ((*std::cell::LazyCell::force_mut(&mut *&raw mut deallocations_1))[(6) as usize]) == (1)
+    );
+    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut allocations_0))[(6) as usize]) == (1));
+    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut allocations_0))[(7) as usize]) == (3));
 }
 pub unsafe fn test_10() {
-    (*libcc2rs::LazyStatic::get(&raw mut next_id_2)) = 8;
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut next_id_2)) = 8;
     object!(a, (CxxVector<i32, Alloc_int__std_integral_constant_bool__false___std_integral_constant_bool__false___std_integral_constant_bool__false__> ), |a| Constructor::construct( a , ()) );
     CxxVector::push_back((&mut a).bind_lvalue(), (&mut (1)).bind_rvalue());
-    (*libcc2rs::LazyStatic::get(&raw mut next_id_2)) = 9;
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut next_id_2)) = 9;
     object!(b, (CxxVector<i32, Alloc_int__std_integral_constant_bool__false___std_integral_constant_bool__false___std_integral_constant_bool__false__> ), |b| Constructor::construct( b , ()) );
     CxxVector::push_back((&mut b).bind_lvalue(), (&mut (2)).bind_rvalue());
     CxxVector::push_back((&mut b).bind_lvalue(), (&mut (3)).bind_rvalue());
     CopyAssignable::copy_assign((&mut a).bind_lvalue(), (&mut b).bind_lvalue_const()).as_ptr();
     assert!(((*(a).element(0_usize)) == (2)) && ((*(a).element(1_usize)) == (3)));
-    assert!(((*libcc2rs::LazyStatic::get(&raw mut allocations_0))[(8) as usize]) == (2));
-    assert!(((*libcc2rs::LazyStatic::get(&raw mut deallocations_1))[(8) as usize]) == (1));
-    assert!(((*libcc2rs::LazyStatic::get(&raw mut allocations_0))[(9) as usize]) == (2));
+    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut allocations_0))[(8) as usize]) == (2));
+    assert!(
+        ((*std::cell::LazyCell::force_mut(&mut *&raw mut deallocations_1))[(8) as usize]) == (1)
+    );
+    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut allocations_0))[(9) as usize]) == (2));
 }
 pub unsafe fn test_11() {
-    (*libcc2rs::LazyStatic::get(&raw mut next_id_2)) = 10;
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut next_id_2)) = 10;
     object!(a, (CxxVector<i32, Alloc_int__std_integral_constant_bool__false___std_integral_constant_bool__true___std_integral_constant_bool__false__> ), |a| Constructor::construct( a , ()) );
     CxxVector::push_back((&mut a).bind_lvalue(), (&mut (1)).bind_rvalue());
-    (*libcc2rs::LazyStatic::get(&raw mut next_id_2)) = 11;
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut next_id_2)) = 11;
     object!(b, (CxxVector<i32, Alloc_int__std_integral_constant_bool__false___std_integral_constant_bool__true___std_integral_constant_bool__false__> ), |b| Constructor::construct( b , ()) );
     CxxVector::push_back((&mut b).bind_lvalue(), (&mut (2)).bind_rvalue());
     let mut p: *mut i32 = (b).data();
     MoveAssignable::move_assign((&mut a).bind_lvalue(), (&mut b).bind_rvalue()).as_ptr();
     assert!(((a).data()) == (p));
     assert!((*(a).element(0_usize)) == (2));
-    assert!(((*libcc2rs::LazyStatic::get(&raw mut deallocations_1))[(10) as usize]) == (1));
+    assert!(
+        ((*std::cell::LazyCell::force_mut(&mut *&raw mut deallocations_1))[(10) as usize]) == (1)
+    );
     CxxVector::push_back((&mut a).bind_lvalue(), (&mut (3)).bind_rvalue());
     assert!(((*(a).element(0_usize)) == (2)) && ((*(a).element(1_usize)) == (3)));
-    assert!(((*libcc2rs::LazyStatic::get(&raw mut allocations_0))[(10) as usize]) == (1));
-    assert!(((*libcc2rs::LazyStatic::get(&raw mut allocations_0))[(11) as usize]) == (2));
+    assert!(
+        ((*std::cell::LazyCell::force_mut(&mut *&raw mut allocations_0))[(10) as usize]) == (1)
+    );
+    assert!(
+        ((*std::cell::LazyCell::force_mut(&mut *&raw mut allocations_0))[(11) as usize]) == (2)
+    );
 }
 pub unsafe fn test_12() {
     object!(v, CxxVector<i32>, |v| Constructor::construct(
@@ -292,7 +309,7 @@ impl Constructor<(RvalueRef<Self >,)> for Alloc_int__std_integral_constant_bool_
 impl Constructor<(RvalueRef<Self >,)> for Alloc_int__std_integral_constant_bool__false___std_integral_constant_bool__true___std_integral_constant_bool__false__ { unsafe fn construct ( __return: *mut Self , __args: (RvalueRef<Self >,) ) { let (args,) = __args; let args =  args.as_ptr() as *mut Self  ; __return .write (   * args   ) ;
 } }
 pub unsafe fn __cpp2rust_init_globals() {
-    libcc2rs::LazyStatic::get(&raw mut allocations_0);
-    libcc2rs::LazyStatic::get(&raw mut deallocations_1);
-    libcc2rs::LazyStatic::get(&raw mut next_id_2);
+    std::cell::LazyCell::force(&*&raw const allocations_0);
+    std::cell::LazyCell::force(&*&raw const deallocations_1);
+    std::cell::LazyCell::force(&*&raw const next_id_2);
 }

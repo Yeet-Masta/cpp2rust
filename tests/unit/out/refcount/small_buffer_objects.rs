@@ -593,7 +593,7 @@ impl Destructible for Fn_int__int__ {
         };
     }
 }
-libcc2rs::shared_static!(
+thread_local!(
     static o_2: Value<Fn_std_basic_string_char___int___Ops> =
         Rc::new(RefCell::new(Fn_std_basic_string_char___int___Ops {
             call: FnPtr::<fn(Ptr<Vec<i8>>, AnyPtr, i32)>::new(
@@ -629,7 +629,7 @@ libcc2rs::shared_static!(
             }),
         }));
 );
-libcc2rs::shared_static!(
+thread_local!(
     static o_3: Value<Fn_int__int___Ops> = Rc::new(RefCell::new(Fn_int__int___Ops {
         call: FnPtr::<fn(AnyPtr, i32) -> i32>::new(|mut p: AnyPtr, mut a: i32| -> i32 {
             {
@@ -663,7 +663,7 @@ libcc2rs::shared_static!(
         }),
     }));
 );
-libcc2rs::shared_static!(
+thread_local!(
     static o_4: Value<Fn_int__int___Ops> = Rc::new(RefCell::new(Fn_int__int___Ops {
         call: FnPtr::<fn(AnyPtr, i32) -> i32>::new(|mut p: AnyPtr, mut a: i32| -> i32 {
             {

@@ -606,7 +606,7 @@ pub fn operator_shl_25(
         (out).clone()
     });
 }
-libcc2rs::shared_static!(
+thread_local!(
     pub static npos_26: Value<usize> = Rc::new(RefCell::new(-1_i32 as usize));
 );
 pub fn operator_cmp_27(
@@ -1721,10 +1721,10 @@ impl std_map_int__int__std_less_int___A_std_pair_const_int__int___ {
         return;
     }
 }
-libcc2rs::shared_static!(
+thread_local!(
     pub static live_41: Value<i32> = Rc::new(RefCell::new(0_i32));
 );
-libcc2rs::shared_static!(
+thread_local!(
     pub static total_42: Value<i32> = Rc::new(RefCell::new(0_i32));
 );
 #[derive(TypeTraits)]

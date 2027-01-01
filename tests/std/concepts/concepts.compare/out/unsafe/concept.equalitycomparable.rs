@@ -7,8 +7,8 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
-pub static mut not_equal_calls_0: libcc2rs::LazyStatic<i32> =
-    libcc2rs::LazyStatic::new(|| unsafe { 0 });
+pub static mut not_equal_calls_0: std::cell::LazyCell<i32> =
+    std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -32,7 +32,7 @@ impl p1_3_not_equal_Meters {
     ) -> bool {
         let this = this.as_ptr() as *const p1_3_not_equal_Meters;
         let other = other.as_ptr() as *const p1_3_not_equal_Meters;
-        (*libcc2rs::LazyStatic::get(&raw mut not_equal_calls_0)).prefix_inc();
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut not_equal_calls_0)).prefix_inc();
         return ((*this).value) != ((*other).value);
     }
 }
@@ -54,7 +54,7 @@ pub unsafe fn test_1() {
         LvalueRef::bind(&raw const three),
         LvalueRef::bind(&four),
     ));
-    assert!((*libcc2rs::LazyStatic::get(&raw mut not_equal_calls_0)) == (2));
+    assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut not_equal_calls_0)) == (2));
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -283,5 +283,5 @@ impl Constructor<(RvalueRef<Self>,)> for p1_different_types_Meters {
     }
 }
 pub unsafe fn __cpp2rust_init_globals() {
-    libcc2rs::LazyStatic::get(&raw mut not_equal_calls_0);
+    std::cell::LazyCell::force(&*&raw const not_equal_calls_0);
 }

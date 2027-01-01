@@ -1306,11 +1306,11 @@ pub struct std___cpp2rust_placeholder_1_ {}
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(1)]
 pub struct std___cpp2rust_placeholder_2_ {}
-libcc2rs::shared_static!(
+thread_local!(
     pub static _1_40: Value<std___cpp2rust_placeholder_1_> =
         Rc::new(RefCell::new(<std___cpp2rust_placeholder_1_>::default()));
 );
-libcc2rs::shared_static!(
+thread_local!(
     pub static _2_41: Value<std___cpp2rust_placeholder_2_> =
         Rc::new(RefCell::new(<std___cpp2rust_placeholder_2_>::default()));
 );
@@ -2509,7 +2509,7 @@ pub struct Node_65 {
     #[byte_size(8)]
     pub next: Ptr<Node_65>,
 }
-libcc2rs::shared_static!(
+thread_local!(
     static first_66: Value<Ptr<Node_65>> = Rc::new(RefCell::new(Ptr::<Node_65>::null()));
 );
 impl CopyAssignable for std_function_int__int__ {

@@ -9,26 +9,26 @@ use std::rc::{Rc, Weak};
 pub fn next_0() -> i32 {
     return *(*counter_1.with(Value::clone).borrow_mut()).prefix_inc();
 }
-libcc2rs::shared_static!(
+thread_local!(
     static counter_1: Value<i32> = Rc::new(RefCell::new(0));
 );
 pub fn marker_2(mut tag: u8) -> u8 {
     return (((tag as i32) << 3) | 2) as u8;
 }
-libcc2rs::shared_static!(
+thread_local!(
     pub static signature_3: Value<Box<[u8]>> = Rc::new(RefCell::new(Box::<[_]>::from([
         { marker_2(1_u8) },
         4_u8,
         ('B' as i8) as u8,
     ])));
 );
-libcc2rs::shared_static!(
+thread_local!(
     pub static single_4: Value<u8> = Rc::new(RefCell::new({ marker_2(2_u8) }));
 );
-libcc2rs::shared_static!(
+thread_local!(
     pub static from_call_5: Value<i32> = Rc::new(RefCell::new({ next_0() }));
 );
-libcc2rs::shared_static!(
+thread_local!(
     pub static depends_on_call_6: Value<i32> =
         Rc::new(RefCell::new(from_call_5.with(|rc| *rc.borrow()) + 1));
 );
@@ -54,17 +54,17 @@ impl Default for Ctor {
         { Ctor { v: ({ next_0() }) } }
     }
 }
-libcc2rs::shared_static!(
+thread_local!(
     pub static default_ctor_7: Value<Ctor> = Rc::new(RefCell::new(<Ctor>::default()));
 );
-libcc2rs::shared_static!(
+thread_local!(
     pub static arg_ctor_8: Value<Ctor> = Rc::new(RefCell::new({
         let __v: Value<Ctor> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
         Ctor::constructor_2(__v.as_pointer(), 7);
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
 );
-libcc2rs::shared_static!(
+thread_local!(
     pub static str_9: Value<Vec<i8>> = {
         let __static: Value<Vec<i8>> = Rc::new(RefCell::new({
             let mut __bytes = (Ptr::<i8>::from_string_literal(b"abc")).to_c_bytes();
@@ -79,7 +79,7 @@ libcc2rs::shared_static!(
         __static
     };
 );
-libcc2rs::shared_static!(
+thread_local!(
     pub static inline_member_11: Value<Ctor> = Rc::new(RefCell::new({
         let __v: Value<Ctor> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
         Ctor::constructor_2(__v.as_pointer(), 5);
@@ -92,7 +92,7 @@ libcc2rs::shared_static!(
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(1)]
 pub struct Holder {}
-libcc2rs::shared_static!(
+thread_local!(
     pub static member_10: Value<i32> = Rc::new(RefCell::new({ next_0() }));
 );
 pub fn local_static_12() -> i32 {
@@ -100,10 +100,10 @@ pub fn local_static_12() -> i32 {
     let _ = local_ctor_14.with(|_| ());
     return once_13.with(|rc| *rc.borrow()) + { local_ctor_14.with(|rc| *rc.borrow()).v };
 }
-libcc2rs::shared_static!(
+thread_local!(
     static once_13: Value<i32> = Rc::new(RefCell::new({ next_0() }));
 );
-libcc2rs::shared_static!(
+thread_local!(
     static local_ctor_14: Value<Ctor> = Rc::new(RefCell::new({
         let __v: Value<Ctor> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
         Ctor::constructor_2(__v.as_pointer(), 3);
@@ -133,7 +133,7 @@ impl Default for Singleton {
         { Singleton { hits: 0 } }
     }
 }
-libcc2rs::shared_static!(
+thread_local!(
     static s_15: Value<Singleton> = Rc::new(RefCell::new(<Singleton>::default()));
 );
 pub fn main() {

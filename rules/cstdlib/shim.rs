@@ -503,3 +503,19 @@ pub fn c_setstate(state: Ptr<i8>) -> Ptr<i8> {
         std::mem::replace(&mut states.current, state)
     })
 }
+
+crate::thread::runtime_static! {
+    // What seed48 returns a pointer to.
+    static OLD_SEED: Ptr<u16> = Ptr::alloc_array(vec![0_u16; 3].into_boxed_slice());
+}
+
+pub fn c_seed48(seed: Ptr<u16>) -> Ptr<u16> {
+    let mut new = [0, 1, 2].map(|i| seed.offset(i).read());
+    // SAFETY: both arrays have three elements.
+    let old = unsafe { *crate::c_api::seed48(new.as_mut_ptr()).cast::<[u16; 3]>() };
+    let result = OLD_SEED.with(Clone::clone);
+    for (i, part) in old.into_iter().enumerate() {
+        result.offset(i).write(part);
+    }
+    result
+}

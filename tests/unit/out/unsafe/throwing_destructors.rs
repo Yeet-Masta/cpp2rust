@@ -404,8 +404,8 @@ pub struct Arr {
 }
 impl Arr {
     pub unsafe fn constructor_1(this: *mut Self) {
-        (&raw mut (*this).i).write(*libcc2rs::LazyStatic::get(&raw mut left_1));
-        if ((*libcc2rs::LazyStatic::get(&raw mut left_1)).postfix_inc()) == (2) {
+        (&raw mut (*this).i).write(*std::cell::LazyCell::force_mut(&mut *&raw mut left_1));
+        if ((*std::cell::LazyCell::force_mut(&mut *&raw mut left_1)).postfix_inc()) == (2) {
             ::libcc2rs::throw_unsafe(
                 Box::leak(Box::new(7)) as *mut i32,
                 "int",
@@ -421,7 +421,7 @@ impl Destructible for Arr {
         libc::printf(c"~A%d ".as_ptr() as *const libc::c_char, (*this).i);
     }
 }
-pub static mut left_1: libcc2rs::LazyStatic<i32> = libcc2rs::LazyStatic::new(|| unsafe { 0 });
+pub static mut left_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 pub fn main() {
     unsafe {
         __cpp2rust_init_globals();
@@ -508,7 +508,7 @@ unsafe fn main_0() -> i32 {
         }
         _ => unreachable!(),
     };
-    (*libcc2rs::LazyStatic::get(&raw mut left_1)) = 0;
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut left_1)) = 0;
     match ::libcc2rs::catch::<()>(&["i"], || unsafe {
         let mut p: *mut Arr = libcc2rs::leak_array({
             let __n = (5_usize) as usize;
@@ -599,5 +599,5 @@ unsafe fn main_0() -> i32 {
     0
 }
 pub unsafe fn __cpp2rust_init_globals() {
-    libcc2rs::LazyStatic::get(&raw mut left_1);
+    std::cell::LazyCell::force(&*&raw const left_1);
 }

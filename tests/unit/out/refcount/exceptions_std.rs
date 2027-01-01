@@ -3790,7 +3790,7 @@ pub struct Node_25 {
     #[byte_size(8)]
     pub next: Ptr<Node_25>,
 }
-libcc2rs::shared_static!(
+thread_local!(
     static first_26: Value<Ptr<Node_25>> = Rc::new(RefCell::new(Ptr::<Node_25>::null()));
 );
 impl Swappable for std___cpp2rust_tree_iterator_std_pair_const_int__int___false_ {

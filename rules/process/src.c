@@ -40,3 +40,9 @@ int f12(int a0, unsigned a1, int *a2, int a3) {
 int f13(int a0, char *const *a1, char *const *a2) {
   return fexecve(a0, a1, a2);
 }
+
+#ifdef __linux__
+int f14(int a0, const char *a1, char *const *a2, char *const *a3, int a4) {
+  return execveat(a0, a1, a2, a3, a4);
+}
+#endif

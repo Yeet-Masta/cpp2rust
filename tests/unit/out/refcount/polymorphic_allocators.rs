@@ -554,7 +554,7 @@ pub struct std_piecewise_construct_t {}
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(1)]
 pub struct std_allocator_arg_t {}
-libcc2rs::shared_static!(
+thread_local!(
     pub static allocator_arg_0: Value<std_allocator_arg_t> =
         Rc::new(RefCell::new(<std_allocator_arg_t>::default()));
 );
@@ -3935,7 +3935,7 @@ pub fn operator_shl_89(
         (out).clone()
     });
 }
-libcc2rs::shared_static!(
+thread_local!(
     pub static npos_90: Value<usize> = Rc::new(RefCell::new(-1_i32 as usize));
 );
 pub fn operator_eq_84(
@@ -4645,7 +4645,7 @@ pub const std_memory_order_acquire: std_memory_order = 2;
 pub const std_memory_order_release: std_memory_order = 3;
 pub const std_memory_order_acq_rel: std_memory_order = 4;
 pub const std_memory_order_seq_cst: std_memory_order = 5;
-libcc2rs::shared_static!(
+thread_local!(
     pub static memory_order_seq_cst_100: Value<std_memory_order> =
         Rc::new(RefCell::new(std_memory_order_seq_cst));
 );
@@ -5450,15 +5450,15 @@ pub fn operator_eq_65(
         )
     };
 }
-libcc2rs::shared_static!(
+thread_local!(
     static resource_104: Value<Ptr<std_pmr_memory_resource>> = libcc2rs::take_static_value();
 );
 static resource_104_guard: libcc2rs::StaticGuard = libcc2rs::StaticGuard::new();
-libcc2rs::shared_static!(
+thread_local!(
     static resource_106: Value<Ptr<std_pmr_memory_resource>> = libcc2rs::take_static_value();
 );
 static resource_106_guard: libcc2rs::StaticGuard = libcc2rs::StaticGuard::new();
-libcc2rs::shared_static!(
+thread_local!(
     static resource_108: Value<std_atomic_std_pmr_memory_resource_ptr_> = {
         let __v: Value<std_atomic_std_pmr_memory_resource_ptr_> =
             Rc::new(RefCell::new(ZeroInitialization::zero_init()));
@@ -7017,7 +7017,7 @@ impl std_system_error {
         field!(this, code_).write({ (*_a0.upgrade().deref()).code_.clone() });
     }
 }
-libcc2rs::shared_static!(
+thread_local!(
     static category_114: Value<std___cpp2rust_generic_category> = {
         let __static: Value<std___cpp2rust_generic_category> = Rc::new(RefCell::new({
             let __v: Value<std___cpp2rust_generic_category> =
@@ -7033,7 +7033,7 @@ libcc2rs::shared_static!(
         __static
     };
 );
-libcc2rs::shared_static!(
+thread_local!(
     static category_115: Value<std___cpp2rust_system_category> = {
         let __static: Value<std___cpp2rust_system_category> = Rc::new(RefCell::new({
             let __v: Value<std___cpp2rust_system_category> =
@@ -9354,7 +9354,7 @@ impl Default for std_pmr_pool_options {
         }
     }
 }
-libcc2rs::shared_static!(
+thread_local!(
     static __max_pools_127: Value<usize> = Rc::new(RefCell::new(20_usize));
 );
 #[derive(TypeTraits)]
@@ -10576,13 +10576,13 @@ field!(other, next_resize_) .write( 0_usize ) ;
 } else {   { std___cpp2rust_hash_table_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char____std_pair_const_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char____int___std___cpp2rust_key_of_map_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char____int___std_hash_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char_____std_equal_to_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char_____std_pmr_polymorphic_allocator_std_pair_const_std_basic_string_char__std_char_traits_char___std_pmr_polymorphic_allocator_char____int____true_::__take ( LvalueRef::bind(this.clone()) , LvalueRef ::bind ( (other ).clone() ) , ) }   ;
 } } return LvalueRef ::bind ( (this ).clone() ) ;
 } }
-libcc2rs::shared_static!(
+thread_local!(
     static small_129: Value<Box<[u32]>> = Rc::new(RefCell::new(Box::<[_]>::from([
         1_u32, 2_u32, 2_u32, 3_u32, 5_u32, 5_u32, 7_u32, 7_u32, 11_u32, 11_u32, 11_u32, 11_u32,
         13_u32, 13_u32,
     ])));
 );
-libcc2rs::shared_static!(
+thread_local!(
     static primes_130: Value<Box<[u32]>> = Rc::new(RefCell::new(Box::<[_]>::from([
         17_u32,
         19_u32,

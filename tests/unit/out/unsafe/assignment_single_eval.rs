@@ -1752,9 +1752,9 @@ pub unsafe fn test_captured_alias_37() {
         x as i32,
     );
 }
-pub static mut global_38: libcc2rs::LazyStatic<i32> = libcc2rs::LazyStatic::new(|| unsafe { 10 });
+pub static mut global_38: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 10 });
 pub unsafe fn observe_global_39(mut assigned: i32) -> i32 {
-    return (assigned) + (*libcc2rs::LazyStatic::get(&raw mut global_38));
+    return (assigned) + (*std::cell::LazyCell::force_mut(&mut *&raw mut global_38));
 }
 pub unsafe fn observe_40(mut assigned: i32, mut stored: *const i32) -> i32 {
     return (assigned) + (*stored);
@@ -1775,62 +1775,63 @@ pub struct GlobalRecord_Inner {
 pub struct GlobalRecord {
     pub inner: GlobalRecord_Inner,
 }
-pub static mut global_record_41: libcc2rs::LazyStatic<GlobalRecord> =
-    libcc2rs::LazyStatic::new(|| unsafe {
+pub static mut global_record_41: std::cell::LazyCell<GlobalRecord> =
+    std::cell::LazyCell::new(|| unsafe {
         GlobalRecord {
             inner: GlobalRecord_Inner { value: 10 },
         }
     });
 pub unsafe fn observe_record_42(mut assigned: i32) -> i32 {
     return (assigned)
-        + ((*libcc2rs::LazyStatic::get(&raw mut global_record_41))
+        + ((*std::cell::LazyCell::force_mut(&mut *&raw mut global_record_41))
             .inner
             .value);
 }
-pub static mut targets_43: libcc2rs::LazyStatic<[i32; 2]> =
-    libcc2rs::LazyStatic::new(|| unsafe { [10, 20] });
-pub static mut cursor_44: libcc2rs::LazyStatic<*mut i32> = libcc2rs::LazyStatic::new(|| unsafe {
-    (*libcc2rs::LazyStatic::get(&raw mut targets_43)).as_mut_ptr()
+pub static mut targets_43: std::cell::LazyCell<[i32; 2]> =
+    std::cell::LazyCell::new(|| unsafe { [10, 20] });
+pub static mut cursor_44: std::cell::LazyCell<*mut i32> = std::cell::LazyCell::new(|| unsafe {
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut targets_43)).as_mut_ptr()
 });
 pub unsafe fn test_borrows_45() {
     libc::printf(
         c"%d\n".as_ptr() as *const libc::c_char,
         observe_global_39({
-            (*libcc2rs::LazyStatic::get(&raw mut global_38)) = 99;
-            *libcc2rs::LazyStatic::get(&raw mut global_38)
+            (*std::cell::LazyCell::force_mut(&mut *&raw mut global_38)) = 99;
+            *std::cell::LazyCell::force_mut(&mut *&raw mut global_38)
         }),
     );
     libc::printf(
         c"%d\n".as_ptr() as *const libc::c_char,
         observe_global_39({
-            (*libcc2rs::LazyStatic::get(&raw mut global_38)) += 5;
-            *libcc2rs::LazyStatic::get(&raw mut global_38)
+            (*std::cell::LazyCell::force_mut(&mut *&raw mut global_38)) += 5;
+            *std::cell::LazyCell::force_mut(&mut *&raw mut global_38)
         }),
     );
     libc::printf(
         c"%d\n".as_ptr() as *const libc::c_char,
         observe_global_39({
-            (*libcc2rs::LazyStatic::get(&raw mut global_38)) = observe_40(
+            (*std::cell::LazyCell::force_mut(&mut *&raw mut global_38)) = observe_40(
                 0,
-                (&raw mut (*libcc2rs::LazyStatic::get(&raw mut global_38)) as *mut i32)
+                (&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut global_38)) as *mut i32)
                     .cast_const(),
             );
-            *libcc2rs::LazyStatic::get(&raw mut global_38)
+            *std::cell::LazyCell::force_mut(&mut *&raw mut global_38)
         }),
     );
     let mut assigned: i32 = ({
         let __tmp_96 = {
-            (*libcc2rs::LazyStatic::get(&raw mut promoted_46)) = -1_i32 as i16;
+            (*std::cell::LazyCell::force_mut(&mut *&raw mut promoted_46)) = -1_i32 as i16;
             0.5_f64
         };
-        (*libcc2rs::LazyStatic::get(&raw mut promoted_46)) =
-            (((*libcc2rs::LazyStatic::get(&raw mut promoted_46)) as f64) + __tmp_96) as i16;
-        *libcc2rs::LazyStatic::get(&raw mut promoted_46)
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut promoted_46)) =
+            (((*std::cell::LazyCell::force_mut(&mut *&raw mut promoted_46)) as f64) + __tmp_96)
+                as i16;
+        *std::cell::LazyCell::force_mut(&mut *&raw mut promoted_46)
     }) as i32;
     libc::printf(
         c"%d %d\n".as_ptr() as *const libc::c_char,
         assigned,
-        (*libcc2rs::LazyStatic::get(&raw mut promoted_46)) as i32,
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut promoted_46)) as i32,
     );
     let mut aliased: i16 = 10_i16;
     let mut alias: *mut i16 = &mut aliased as *mut i16;
@@ -1851,48 +1852,51 @@ pub unsafe fn test_borrows_45() {
         let __tmp_98 = {
             observe_40(
                 0,
-                (&raw mut (*libcc2rs::LazyStatic::get(&raw mut global_38)) as *mut i32)
+                (&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut global_38)) as *mut i32)
                     .cast_const(),
             );
             0.5_f64
         };
-        (*libcc2rs::LazyStatic::get(&raw mut flag_47)) =
-            (((*libcc2rs::LazyStatic::get(&raw mut flag_47)) as u8 as f64) + __tmp_98) != 0.0;
-        *libcc2rs::LazyStatic::get(&raw mut flag_47)
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut flag_47)) =
+            (((*std::cell::LazyCell::force_mut(&mut *&raw mut flag_47)) as u8 as f64) + __tmp_98)
+                != 0.0;
+        *std::cell::LazyCell::force_mut(&mut *&raw mut flag_47)
     };
     libc::printf(
         c"%d %d\n".as_ptr() as *const libc::c_char,
         enabled as i32,
-        (*libcc2rs::LazyStatic::get(&raw mut flag_47)) as i32,
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut flag_47)) as i32,
     );
     libc::printf(
         c"%d\n".as_ptr() as *const libc::c_char,
         observe_record_42({
-            (*libcc2rs::LazyStatic::get(&raw mut global_record_41))
+            (*std::cell::LazyCell::force_mut(&mut *&raw mut global_record_41))
                 .inner
                 .value = 99;
-            (*libcc2rs::LazyStatic::get(&raw mut global_record_41))
+            (*std::cell::LazyCell::force_mut(&mut *&raw mut global_record_41))
                 .inner
                 .value
         }),
     );
     let mut shifted: *mut i32 = {
         let __tmp_99 = {
-            (*libcc2rs::LazyStatic::get(&raw mut cursor_44)) =
-                (*libcc2rs::LazyStatic::get(&raw mut targets_43))
+            (*std::cell::LazyCell::force_mut(&mut *&raw mut cursor_44)) =
+                (*std::cell::LazyCell::force_mut(&mut *&raw mut targets_43))
                     .as_mut_ptr()
                     .offset((1) as isize);
             1
         };
-        (*libcc2rs::LazyStatic::get(&raw mut cursor_44)) =
-            (*libcc2rs::LazyStatic::get(&raw mut cursor_44)).offset(-(__tmp_99 as isize));
-        *libcc2rs::LazyStatic::get(&raw mut cursor_44)
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut cursor_44)) =
+            (*std::cell::LazyCell::force_mut(&mut *&raw mut cursor_44))
+                .offset(-(__tmp_99 as isize));
+        *std::cell::LazyCell::force_mut(&mut *&raw mut cursor_44)
     };
     libc::printf(
         c"%d %d\n".as_ptr() as *const libc::c_char,
-        ((*libcc2rs::LazyStatic::get(&raw mut cursor_44))
-            == ((*libcc2rs::LazyStatic::get(&raw mut targets_43)).as_mut_ptr())) as i32,
-        ((shifted) == (*libcc2rs::LazyStatic::get(&raw mut cursor_44))) as i32,
+        ((*std::cell::LazyCell::force_mut(&mut *&raw mut cursor_44))
+            == ((*std::cell::LazyCell::force_mut(&mut *&raw mut targets_43)).as_mut_ptr()))
+            as i32,
+        ((shifted) == (*std::cell::LazyCell::force_mut(&mut *&raw mut cursor_44))) as i32,
     );
     let mut local: i32 = 10;
     libc::printf(c"%d\n".as_ptr() as *const libc::c_char, {
@@ -1973,8 +1977,8 @@ pub unsafe fn test_borrows_45() {
         observe_40(_assigned, _stored)
     });
 }
-static mut promoted_46: libcc2rs::LazyStatic<i16> = libcc2rs::LazyStatic::new(|| unsafe { 10_i16 });
-static mut flag_47: libcc2rs::LazyStatic<bool> = libcc2rs::LazyStatic::new(|| unsafe { false });
+static mut promoted_46: std::cell::LazyCell<i16> = std::cell::LazyCell::new(|| unsafe { 10_i16 });
+static mut flag_47: std::cell::LazyCell<bool> = std::cell::LazyCell::new(|| unsafe { false });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -1991,8 +1995,8 @@ pub struct Record_48 {
 pub struct Link_49 {
     pub next: *mut Link_49,
 }
-pub static mut selected_values_50: libcc2rs::LazyStatic<[u32; 3]> =
-    libcc2rs::LazyStatic::new(|| unsafe { [0_u32, 20_u32, 30_u32] });
+pub static mut selected_values_50: std::cell::LazyCell<[u32; 3]> =
+    std::cell::LazyCell::new(|| unsafe { [0_u32, 20_u32, 30_u32] });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -2005,11 +2009,11 @@ impl IndexedBinding {
     pub unsafe fn get_1_0(this: LvalueRef<Self>) -> LvalueRef<u32> {
         let this = this.as_ptr() as *mut IndexedBinding;
         return LvalueRef::bind(
-            (*libcc2rs::LazyStatic::get(&raw mut selected_values_50))
+            (*std::cell::LazyCell::force_mut(&mut *&raw mut selected_values_50))
                 .as_mut_ptr()
                 .offset(
-                    ((*libcc2rs::LazyStatic::get(&raw mut selected_values_50))[(0) as usize])
-                        as isize,
+                    ((*std::cell::LazyCell::force_mut(&mut *&raw mut selected_values_50))
+                        [(0) as usize]) as isize,
                 ) as *mut u32,
         );
     }
@@ -2032,23 +2036,23 @@ pub unsafe fn test_binding_51() {
     libc::printf(
         c"binding compound %u %u\n".as_ptr() as *const libc::c_char,
         result,
-        (*libcc2rs::LazyStatic::get(&raw mut selected_values_50))[(0) as usize],
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut selected_values_50))[(0) as usize],
     );
 }
-pub static mut initializer_target_53: libcc2rs::LazyStatic<u32> =
-    libcc2rs::LazyStatic::new(|| unsafe { 10_u32 });
+pub static mut initializer_target_53: std::cell::LazyCell<u32> =
+    std::cell::LazyCell::new(|| unsafe { 10_u32 });
 pub unsafe fn mutate_initializer_54() -> u32 {
-    (*libcc2rs::LazyStatic::get(&raw mut initializer_target_53)) = 20_u32;
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut initializer_target_53)) = 20_u32;
     return 1_u32;
 }
-pub static mut initializer_result_55: libcc2rs::LazyStatic<u32> =
-    libcc2rs::LazyStatic::new(|| unsafe {
+pub static mut initializer_result_55: std::cell::LazyCell<u32> =
+    std::cell::LazyCell::new(|| unsafe {
         {
             let __tmp_108 = mutate_initializer_54();
-            (*libcc2rs::LazyStatic::get(&raw mut initializer_target_53)) =
-                (*libcc2rs::LazyStatic::get(&raw mut initializer_target_53))
+            (*std::cell::LazyCell::force_mut(&mut *&raw mut initializer_target_53)) =
+                (*std::cell::LazyCell::force_mut(&mut *&raw mut initializer_target_53))
                     .wrapping_add(__tmp_108);
-            *libcc2rs::LazyStatic::get(&raw mut initializer_target_53)
+            *std::cell::LazyCell::force_mut(&mut *&raw mut initializer_target_53)
         }
     });
 pub unsafe fn test_alias_scopes_56(mut parameter: i16) {
@@ -2088,8 +2092,8 @@ pub unsafe fn test_alias_scopes_56(mut parameter: i16) {
     );
     libc::printf(
         c"initializer %u %u\n".as_ptr() as *const libc::c_char,
-        *libcc2rs::LazyStatic::get(&raw mut initializer_result_55),
-        *libcc2rs::LazyStatic::get(&raw mut initializer_target_53),
+        *std::cell::LazyCell::force_mut(&mut *&raw mut initializer_result_55),
+        *std::cell::LazyCell::force_mut(&mut *&raw mut initializer_target_53),
     );
 }
 pub unsafe fn test_boxed_array_57() {
@@ -2132,8 +2136,8 @@ pub unsafe fn test_boxed_array_57() {
     );
     result = match (
         { 1_u32 },
-        &mut ((*libcc2rs::LazyStatic::get(&raw mut saved_58))
-            [((*libcc2rs::LazyStatic::get(&raw mut saved_58))[(0) as usize]) as usize]),
+        &mut ((*std::cell::LazyCell::force_mut(&mut *&raw mut saved_58))
+            [((*std::cell::LazyCell::force_mut(&mut *&raw mut saved_58))[(0) as usize]) as usize]),
     ) {
         (__tmp_115, __tmp_116) => {
             (*__tmp_116) = (*__tmp_116).wrapping_add(__tmp_115);
@@ -2143,7 +2147,7 @@ pub unsafe fn test_boxed_array_57() {
     libc::printf(
         c"static array %d %d\n".as_ptr() as *const libc::c_char,
         result as i32,
-        (*libcc2rs::LazyStatic::get(&raw mut saved_58))[(0) as usize] as i32,
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut saved_58))[(0) as usize] as i32,
     );
 }
 pub unsafe fn test_boxed_array_59() {
@@ -2183,8 +2187,8 @@ pub unsafe fn test_boxed_array_59() {
     );
     result = match (
         { 1 },
-        &mut ((*libcc2rs::LazyStatic::get(&raw mut saved_60))
-            [((*libcc2rs::LazyStatic::get(&raw mut saved_60))[(0) as usize]) as usize]),
+        &mut ((*std::cell::LazyCell::force_mut(&mut *&raw mut saved_60))
+            [((*std::cell::LazyCell::force_mut(&mut *&raw mut saved_60))[(0) as usize]) as usize]),
     ) {
         (__tmp_121, __tmp_122) => {
             (*__tmp_122) = (((*__tmp_122) as i32) + __tmp_121) as i16;
@@ -2194,17 +2198,17 @@ pub unsafe fn test_boxed_array_59() {
     libc::printf(
         c"static array %d %d\n".as_ptr() as *const libc::c_char,
         result as i32,
-        (*libcc2rs::LazyStatic::get(&raw mut saved_60))[(0) as usize] as i32,
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut saved_60))[(0) as usize] as i32,
     );
 }
-static mut saved_58: libcc2rs::LazyStatic<[u32; 3]> =
-    libcc2rs::LazyStatic::new(|| unsafe { [0_u32, 20_u32, 30_u32] });
-static mut saved_60: libcc2rs::LazyStatic<[i16; 3]> =
-    libcc2rs::LazyStatic::new(|| unsafe { [0_i16, 20_i16, 30_i16] });
-pub static mut global_array_61: libcc2rs::LazyStatic<[u32; 3]> =
-    libcc2rs::LazyStatic::new(|| unsafe { [0_u32, 20_u32, 30_u32] });
-pub static mut global_rows_62: libcc2rs::LazyStatic<[[u32; 2]; 2]> =
-    libcc2rs::LazyStatic::new(|| unsafe { [[0_u32, 10_u32], [20_u32, 30_u32]] });
+static mut saved_58: std::cell::LazyCell<[u32; 3]> =
+    std::cell::LazyCell::new(|| unsafe { [0_u32, 20_u32, 30_u32] });
+static mut saved_60: std::cell::LazyCell<[i16; 3]> =
+    std::cell::LazyCell::new(|| unsafe { [0_i16, 20_i16, 30_i16] });
+pub static mut global_array_61: std::cell::LazyCell<[u32; 3]> =
+    std::cell::LazyCell::new(|| unsafe { [0_u32, 20_u32, 30_u32] });
+pub static mut global_rows_62: std::cell::LazyCell<[[u32; 2]; 2]> =
+    std::cell::LazyCell::new(|| unsafe { [[0_u32, 10_u32], [20_u32, 30_u32]] });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -2215,8 +2219,8 @@ pub struct IndexedMember {
     pub value: u32,
     pub promoted: i16,
 }
-pub static mut global_members_63: libcc2rs::LazyStatic<[IndexedMember; 2]> =
-    libcc2rs::LazyStatic::new(|| unsafe {
+pub static mut global_members_63: std::cell::LazyCell<[IndexedMember; 2]> =
+    std::cell::LazyCell::new(|| unsafe {
         [
             IndexedMember {
                 key: 0,
@@ -2302,8 +2306,9 @@ pub unsafe fn test_global_members_65() {
     let mut i: i32 = 0;
     let mut result: u32 = match (
         { 1_u32 },
-        &mut ((*libcc2rs::LazyStatic::get(&raw mut global_members_63))
-            [((*libcc2rs::LazyStatic::get(&raw mut global_members_63))[(i.postfix_inc()) as usize]
+        &mut ((*std::cell::LazyCell::force_mut(&mut *&raw mut global_members_63))
+            [((*std::cell::LazyCell::force_mut(&mut *&raw mut global_members_63))
+                [(i.postfix_inc()) as usize]
                 .key) as usize]
             .value),
     ) {
@@ -2316,14 +2321,15 @@ pub unsafe fn test_global_members_65() {
         c"member unsigned %d %u %u %u\n".as_ptr() as *const libc::c_char,
         i,
         result,
-        (*libcc2rs::LazyStatic::get(&raw mut global_members_63))[(0) as usize].value,
-        (*libcc2rs::LazyStatic::get(&raw mut global_members_63))[(1) as usize].value,
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut global_members_63))[(0) as usize].value,
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut global_members_63))[(1) as usize].value,
     );
     i = 0;
     match (
         { 1 },
-        &mut ((*libcc2rs::LazyStatic::get(&raw mut global_members_63))
-            [((*libcc2rs::LazyStatic::get(&raw mut global_members_63))[(i.postfix_inc()) as usize]
+        &mut ((*std::cell::LazyCell::force_mut(&mut *&raw mut global_members_63))
+            [((*std::cell::LazyCell::force_mut(&mut *&raw mut global_members_63))
+                [(i.postfix_inc()) as usize]
                 .key) as usize]
             .promoted),
     ) {
@@ -2334,14 +2340,17 @@ pub unsafe fn test_global_members_65() {
     libc::printf(
         c"member promoted %d %d %d\n".as_ptr() as *const libc::c_char,
         i,
-        (*libcc2rs::LazyStatic::get(&raw mut global_members_63))[(0) as usize].promoted as i32,
-        (*libcc2rs::LazyStatic::get(&raw mut global_members_63))[(1) as usize].promoted as i32,
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut global_members_63))[(0) as usize].promoted
+            as i32,
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut global_members_63))[(1) as usize].promoted
+            as i32,
     );
     i = 0;
     result = match (
         { 99_u32 },
-        &mut ((*libcc2rs::LazyStatic::get(&raw mut global_members_63))
-            [((*libcc2rs::LazyStatic::get(&raw mut global_members_63))[(i.postfix_inc()) as usize]
+        &mut ((*std::cell::LazyCell::force_mut(&mut *&raw mut global_members_63))
+            [((*std::cell::LazyCell::force_mut(&mut *&raw mut global_members_63))
+                [(i.postfix_inc()) as usize]
                 .key) as usize]
             .value),
     ) {
@@ -2354,18 +2363,17 @@ pub unsafe fn test_global_members_65() {
         c"member simple %d %u %u %u\n".as_ptr() as *const libc::c_char,
         i,
         result,
-        (*libcc2rs::LazyStatic::get(&raw mut global_members_63))[(0) as usize].value,
-        (*libcc2rs::LazyStatic::get(&raw mut global_members_63))[(1) as usize].value,
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut global_members_63))[(0) as usize].value,
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut global_members_63))[(1) as usize].value,
     );
 }
 pub unsafe fn test_static_members_66() {
     let mut i: i32 = 0;
     let mut result: u32 = match (
         { 1_u32 },
-        &mut ((*libcc2rs::LazyStatic::get(&raw mut a_67))[((*libcc2rs::LazyStatic::get(
-            &raw mut a_67,
-        ))[(i.postfix_inc()) as usize]
-            .key) as usize]
+        &mut ((*std::cell::LazyCell::force_mut(&mut *&raw mut a_67))
+            [((*std::cell::LazyCell::force_mut(&mut *&raw mut a_67))[(i.postfix_inc()) as usize]
+                .key) as usize]
             .value),
     ) {
         (__tmp_135, __tmp_136) => {
@@ -2377,16 +2385,15 @@ pub unsafe fn test_static_members_66() {
         c"member unsigned %d %u %u %u\n".as_ptr() as *const libc::c_char,
         i,
         result,
-        (*libcc2rs::LazyStatic::get(&raw mut a_67))[(0) as usize].value,
-        (*libcc2rs::LazyStatic::get(&raw mut a_67))[(1) as usize].value,
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut a_67))[(0) as usize].value,
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut a_67))[(1) as usize].value,
     );
     i = 0;
     match (
         { 1 },
-        &mut ((*libcc2rs::LazyStatic::get(&raw mut a_67))[((*libcc2rs::LazyStatic::get(
-            &raw mut a_67,
-        ))[(i.postfix_inc()) as usize]
-            .key) as usize]
+        &mut ((*std::cell::LazyCell::force_mut(&mut *&raw mut a_67))
+            [((*std::cell::LazyCell::force_mut(&mut *&raw mut a_67))[(i.postfix_inc()) as usize]
+                .key) as usize]
             .promoted),
     ) {
         (__tmp_137, __tmp_138) => {
@@ -2396,16 +2403,15 @@ pub unsafe fn test_static_members_66() {
     libc::printf(
         c"member promoted %d %d %d\n".as_ptr() as *const libc::c_char,
         i,
-        (*libcc2rs::LazyStatic::get(&raw mut a_67))[(0) as usize].promoted as i32,
-        (*libcc2rs::LazyStatic::get(&raw mut a_67))[(1) as usize].promoted as i32,
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut a_67))[(0) as usize].promoted as i32,
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut a_67))[(1) as usize].promoted as i32,
     );
     i = 0;
     result = match (
         { 99_u32 },
-        &mut ((*libcc2rs::LazyStatic::get(&raw mut a_67))[((*libcc2rs::LazyStatic::get(
-            &raw mut a_67,
-        ))[(i.postfix_inc()) as usize]
-            .key) as usize]
+        &mut ((*std::cell::LazyCell::force_mut(&mut *&raw mut a_67))
+            [((*std::cell::LazyCell::force_mut(&mut *&raw mut a_67))[(i.postfix_inc()) as usize]
+                .key) as usize]
             .value),
     ) {
         (__tmp_139, __tmp_140) => {
@@ -2417,11 +2423,11 @@ pub unsafe fn test_static_members_66() {
         c"member simple %d %u %u %u\n".as_ptr() as *const libc::c_char,
         i,
         result,
-        (*libcc2rs::LazyStatic::get(&raw mut a_67))[(0) as usize].value,
-        (*libcc2rs::LazyStatic::get(&raw mut a_67))[(1) as usize].value,
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut a_67))[(0) as usize].value,
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut a_67))[(1) as usize].value,
     );
 }
-static mut a_67: libcc2rs::LazyStatic<[IndexedMember; 2]> = libcc2rs::LazyStatic::new(|| unsafe {
+static mut a_67: std::cell::LazyCell<[IndexedMember; 2]> = std::cell::LazyCell::new(|| unsafe {
     [
         IndexedMember {
             key: 0,
@@ -2435,11 +2441,11 @@ static mut a_67: libcc2rs::LazyStatic<[IndexedMember; 2]> = libcc2rs::LazyStatic
         },
     ]
 });
-pub static mut scoped_values_68: libcc2rs::LazyStatic<[u32; 2]> =
-    libcc2rs::LazyStatic::new(|| unsafe { [10_u32, 20_u32] });
-pub static mut scoped_pointers_69: libcc2rs::LazyStatic<[*mut u32; 1]> =
-    libcc2rs::LazyStatic::new(|| unsafe {
-        [(*libcc2rs::LazyStatic::get(&raw mut scoped_values_68)).as_mut_ptr()]
+pub static mut scoped_values_68: std::cell::LazyCell<[u32; 2]> =
+    std::cell::LazyCell::new(|| unsafe { [10_u32, 20_u32] });
+pub static mut scoped_pointers_69: std::cell::LazyCell<[*mut u32; 1]> =
+    std::cell::LazyCell::new(|| unsafe {
+        [(*std::cell::LazyCell::force_mut(&mut *&raw mut scoped_values_68)).as_mut_ptr()]
     });
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -2449,39 +2455,40 @@ pub static mut scoped_pointers_69: libcc2rs::LazyStatic<[*mut u32; 1]> =
 pub struct PointerSelector {
     pub ptr: *mut u32,
 }
-pub static mut scoped_record_70: libcc2rs::LazyStatic<PointerSelector> =
-    libcc2rs::LazyStatic::new(|| unsafe {
+pub static mut scoped_record_70: std::cell::LazyCell<PointerSelector> =
+    std::cell::LazyCell::new(|| unsafe {
         PointerSelector {
-            ptr: (*libcc2rs::LazyStatic::get(&raw mut scoped_values_68)).as_mut_ptr(),
+            ptr: (*std::cell::LazyCell::force_mut(&mut *&raw mut scoped_values_68)).as_mut_ptr(),
         }
     });
 pub unsafe fn test_scoped_pointer_selectors_71() {
     let mut i: i32 = 0;
     let mut j: i32 = 1;
     let mut a: u32 = {
-        (*(*libcc2rs::LazyStatic::get(&raw mut scoped_pointers_69))[(i) as usize]
+        (*(*std::cell::LazyCell::force_mut(&mut *&raw mut scoped_pointers_69))[(i) as usize]
             .offset((j) as isize)) = 3_u32;
-        *(*libcc2rs::LazyStatic::get(&raw mut scoped_pointers_69))[(i) as usize]
+        *(*std::cell::LazyCell::force_mut(&mut *&raw mut scoped_pointers_69))[(i) as usize]
             .offset((j) as isize)
     };
     let mut b: u32 = {
-        (*(*libcc2rs::LazyStatic::get(&raw mut saved_72))[(i) as usize].offset((j) as isize)) =
-            4_u32;
-        *(*libcc2rs::LazyStatic::get(&raw mut saved_72))[(i) as usize].offset((j) as isize)
+        (*(*std::cell::LazyCell::force_mut(&mut *&raw mut saved_72))[(i) as usize]
+            .offset((j) as isize)) = 4_u32;
+        *(*std::cell::LazyCell::force_mut(&mut *&raw mut saved_72))[(i) as usize]
+            .offset((j) as isize)
     };
     let mut c: u32 = {
-        (*(*libcc2rs::LazyStatic::get(&raw mut scoped_record_70))
+        (*(*std::cell::LazyCell::force_mut(&mut *&raw mut scoped_record_70))
             .ptr
             .offset((j) as isize)) = 5_u32;
-        *(*libcc2rs::LazyStatic::get(&raw mut scoped_record_70))
+        *(*std::cell::LazyCell::force_mut(&mut *&raw mut scoped_record_70))
             .ptr
             .offset((j) as isize)
     };
     let mut d: u32 = {
-        (*(*libcc2rs::LazyStatic::get(&raw mut saved_record_73))
+        (*(*std::cell::LazyCell::force_mut(&mut *&raw mut saved_record_73))
             .ptr
             .offset((j) as isize)) = 6_u32;
-        *(*libcc2rs::LazyStatic::get(&raw mut saved_record_73))
+        *(*std::cell::LazyCell::force_mut(&mut *&raw mut saved_record_73))
             .ptr
             .offset((j) as isize)
     };
@@ -2491,16 +2498,16 @@ pub unsafe fn test_scoped_pointer_selectors_71() {
         b,
         c,
         d,
-        (*libcc2rs::LazyStatic::get(&raw mut scoped_values_68))[(j) as usize],
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut scoped_values_68))[(j) as usize],
     );
 }
-static mut saved_72: libcc2rs::LazyStatic<[*mut u32; 1]> = libcc2rs::LazyStatic::new(|| unsafe {
-    [(*libcc2rs::LazyStatic::get(&raw mut scoped_values_68)).as_mut_ptr()]
+static mut saved_72: std::cell::LazyCell<[*mut u32; 1]> = std::cell::LazyCell::new(|| unsafe {
+    [(*std::cell::LazyCell::force_mut(&mut *&raw mut scoped_values_68)).as_mut_ptr()]
 });
-static mut saved_record_73: libcc2rs::LazyStatic<PointerSelector> =
-    libcc2rs::LazyStatic::new(|| unsafe {
+static mut saved_record_73: std::cell::LazyCell<PointerSelector> =
+    std::cell::LazyCell::new(|| unsafe {
         PointerSelector {
-            ptr: (*libcc2rs::LazyStatic::get(&raw mut scoped_values_68)).as_mut_ptr(),
+            ptr: (*std::cell::LazyCell::force_mut(&mut *&raw mut scoped_values_68)).as_mut_ptr(),
         }
     });
 pub unsafe fn test_stable_containers_74() {
@@ -2915,8 +2922,9 @@ unsafe fn main_0() -> i32 {
     test_boxed_array_59();
     let mut global_result: u32 = match (
         { 1_u32 },
-        &mut ((*libcc2rs::LazyStatic::get(&raw mut global_array_61))
-            [((*libcc2rs::LazyStatic::get(&raw mut global_array_61))[(0) as usize]) as usize]),
+        &mut ((*std::cell::LazyCell::force_mut(&mut *&raw mut global_array_61))
+            [((*std::cell::LazyCell::force_mut(&mut *&raw mut global_array_61))[(0) as usize])
+                as usize]),
     ) {
         (__tmp_174, __tmp_175) => {
             (*__tmp_175) = (*__tmp_175).wrapping_add(__tmp_174);
@@ -2926,15 +2934,14 @@ unsafe fn main_0() -> i32 {
     libc::printf(
         c"global array %u %u\n".as_ptr() as *const libc::c_char,
         global_result,
-        (*libcc2rs::LazyStatic::get(&raw mut global_array_61))[(0) as usize],
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut global_array_61))[(0) as usize],
     );
     i = 0;
     result = match (
         { 1_u32 },
-        &mut ((*libcc2rs::LazyStatic::get(&raw mut global_rows_62))[((*libcc2rs::LazyStatic::get(
-            &raw mut global_rows_62,
-        ))[(i.postfix_inc()) as usize][(0) as usize])
-            as usize][(0) as usize]),
+        &mut ((*std::cell::LazyCell::force_mut(&mut *&raw mut global_rows_62))
+            [((*std::cell::LazyCell::force_mut(&mut *&raw mut global_rows_62))
+                [(i.postfix_inc()) as usize][(0) as usize]) as usize][(0) as usize]),
     ) {
         (__tmp_176, __tmp_177) => {
             (*__tmp_177) = (*__tmp_177).wrapping_add(__tmp_176);
@@ -2945,8 +2952,10 @@ unsafe fn main_0() -> i32 {
         c"nested array %d %u %u %u\n".as_ptr() as *const libc::c_char,
         i,
         result,
-        (*libcc2rs::LazyStatic::get(&raw mut global_rows_62))[(0) as usize][(0) as usize],
-        (*libcc2rs::LazyStatic::get(&raw mut global_rows_62))[(1) as usize][(0) as usize],
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut global_rows_62))[(0) as usize]
+            [(0) as usize],
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut global_rows_62))[(1) as usize]
+            [(0) as usize],
     );
     return 0;
 }
@@ -3039,17 +3048,17 @@ impl Constructor<(RvalueRef<Self>,)> for Pair_76 {
     }
 }
 pub unsafe fn __cpp2rust_init_globals() {
-    libcc2rs::LazyStatic::get(&raw mut global_38);
-    libcc2rs::LazyStatic::get(&raw mut global_record_41);
-    libcc2rs::LazyStatic::get(&raw mut targets_43);
-    libcc2rs::LazyStatic::get(&raw mut cursor_44);
-    libcc2rs::LazyStatic::get(&raw mut selected_values_50);
-    libcc2rs::LazyStatic::get(&raw mut initializer_target_53);
-    libcc2rs::LazyStatic::get(&raw mut initializer_result_55);
-    libcc2rs::LazyStatic::get(&raw mut global_array_61);
-    libcc2rs::LazyStatic::get(&raw mut global_rows_62);
-    libcc2rs::LazyStatic::get(&raw mut global_members_63);
-    libcc2rs::LazyStatic::get(&raw mut scoped_values_68);
-    libcc2rs::LazyStatic::get(&raw mut scoped_pointers_69);
-    libcc2rs::LazyStatic::get(&raw mut scoped_record_70);
+    std::cell::LazyCell::force(&*&raw const global_38);
+    std::cell::LazyCell::force(&*&raw const global_record_41);
+    std::cell::LazyCell::force(&*&raw const targets_43);
+    std::cell::LazyCell::force(&*&raw const cursor_44);
+    std::cell::LazyCell::force(&*&raw const selected_values_50);
+    std::cell::LazyCell::force(&*&raw const initializer_target_53);
+    std::cell::LazyCell::force(&*&raw const initializer_result_55);
+    std::cell::LazyCell::force(&*&raw const global_array_61);
+    std::cell::LazyCell::force(&*&raw const global_rows_62);
+    std::cell::LazyCell::force(&*&raw const global_members_63);
+    std::cell::LazyCell::force(&*&raw const scoped_values_68);
+    std::cell::LazyCell::force(&*&raw const scoped_pointers_69);
+    std::cell::LazyCell::force(&*&raw const scoped_record_70);
 }

@@ -5990,7 +5990,7 @@ pub fn __read_clock_120(mut id: i32) -> std_chrono_duration_long__std_ratio_1__1
         }
     };
 }
-libcc2rs::shared_static!(
+thread_local!(
     pub static is_steady_121: Value<bool> = Rc::new(RefCell::new(false));
 );
 #[derive(TypeTraits)]
@@ -7852,7 +7852,7 @@ impl std_basic_string_view_char__std_char_traits_char__ {
         field!(this, size_).write((((last).clone() - (first).clone()) as i64) as usize);
     }
 }
-libcc2rs::shared_static!(
+thread_local!(
     pub static npos_161: Value<usize> = Rc::new(RefCell::new(-1_i32 as usize));
 );
 #[derive(TypeTraits)]
@@ -11415,37 +11415,37 @@ impl Default for std_formatter_std_chrono_duration_int__std_ratio_1__3____char_ 
         }
     }
 }
-libcc2rs::shared_static!(
+thread_local!(
     static _S_is_string_199: Value<bool> = Rc::new(RefCell::new(false));
 );
-libcc2rs::shared_static!(
+thread_local!(
     static _S_is_string_200: Value<bool> = Rc::new(RefCell::new(false));
 );
-libcc2rs::shared_static!(
+thread_local!(
     static _S_is_string_201: Value<bool> = Rc::new(RefCell::new(false));
 );
-libcc2rs::shared_static!(
+thread_local!(
     static _S_is_string_202: Value<bool> = Rc::new(RefCell::new(false));
 );
-libcc2rs::shared_static!(
+thread_local!(
     static _S_is_string_203: Value<bool> = Rc::new(RefCell::new(false));
 );
-libcc2rs::shared_static!(
+thread_local!(
     static _S_is_string_204: Value<bool> = Rc::new(RefCell::new(false));
 );
-libcc2rs::shared_static!(
+thread_local!(
     static _S_is_string_205: Value<bool> = Rc::new(RefCell::new(false));
 );
-libcc2rs::shared_static!(
+thread_local!(
     static _S_is_string_206: Value<bool> = Rc::new(RefCell::new(false));
 );
-libcc2rs::shared_static!(
+thread_local!(
     static _S_is_string_207: Value<bool> = Rc::new(RefCell::new(false));
 );
-libcc2rs::shared_static!(
+thread_local!(
     static _S_is_string_208: Value<bool> = Rc::new(RefCell::new(false));
 );
-libcc2rs::shared_static!(
+thread_local!(
     static _S_is_string_209: Value<bool> = Rc::new(RefCell::new(false));
 );
 #[derive(TypeTraits)]
@@ -15604,7 +15604,7 @@ pub struct std_chrono_local_t {}
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(1)]
 pub struct std_chrono_last_spec {}
-libcc2rs::shared_static!(
+thread_local!(
     pub static last_261: Value<std_chrono_last_spec> =
         Rc::new(RefCell::new(<std_chrono_last_spec>::default()));
 );
@@ -19222,7 +19222,7 @@ pub fn __pow10_297(mut n: u32) -> i64 {
     }
     return value;
 }
-libcc2rs::shared_static!(
+thread_local!(
     pub static fractional_width_298: Value<u32> =
         Rc::new(RefCell::new({ __fractional_width_296(1 as i64) }));
 );
@@ -19281,7 +19281,7 @@ impl std_chrono_hh_mm_ss_std_chrono_duration_long__std_ratio_1__1___ {
         panic!("ub: non-void function does not return a value")
     }
 }
-libcc2rs::shared_static!(
+thread_local!(
     pub static fractional_width_300: Value<u32> =
         Rc::new(RefCell::new({ __fractional_width_296(1000 as i64) }));
 );
@@ -19346,7 +19346,7 @@ impl std_chrono_hh_mm_ss_std_chrono_duration_long__std_ratio_1__1000___ {
         panic!("ub: non-void function does not return a value")
     }
 }
-libcc2rs::shared_static!(
+thread_local!(
     pub static fractional_width_302: Value<u32> =
         Rc::new(RefCell::new({ __fractional_width_296(1000000 as i64) }));
 );
@@ -19372,7 +19372,7 @@ pub struct std_chrono_hh_mm_ss_std_chrono_duration_long__std_ratio_1__1000000___
     subseconds_: std_chrono_duration_long__std_ratio_1__1000000__,
 }
 impl std_chrono_hh_mm_ss_std_chrono_duration_long__std_ratio_1__1000000___ {}
-libcc2rs::shared_static!(
+thread_local!(
     pub static fractional_width_304: Value<u32> =
         Rc::new(RefCell::new({ __fractional_width_296(1 as i64) }));
 );
@@ -19431,7 +19431,7 @@ impl std_chrono_hh_mm_ss_std_chrono_duration_long__std_ratio_86400__1___ {
         panic!("ub: non-void function does not return a value")
     }
 }
-libcc2rs::shared_static!(
+thread_local!(
     pub static fractional_width_306: Value<u32> =
         Rc::new(RefCell::new({ __fractional_width_296(1 as i64) }));
 );
@@ -19490,7 +19490,7 @@ impl std_chrono_hh_mm_ss_std_chrono_duration_long_double__std_ratio_1__1___ {
         panic!("ub: non-void function does not return a value")
     }
 }
-libcc2rs::shared_static!(
+thread_local!(
     pub static fractional_width_307: Value<u32> =
         Rc::new(RefCell::new({ __fractional_width_296(1 as i64) }));
 );
@@ -19549,7 +19549,7 @@ impl std_chrono_hh_mm_ss_std_chrono_duration_long__std_ratio_60__1___ {
         panic!("ub: non-void function does not return a value")
     }
 }
-libcc2rs::shared_static!(
+thread_local!(
     pub static fractional_width_309: Value<u32> =
         Rc::new(RefCell::new({ __fractional_width_296(1 as i64) }));
 );
@@ -19608,7 +19608,7 @@ impl std_chrono_hh_mm_ss_std_chrono_duration_long__std_ratio_3600__1___ {
         panic!("ub: non-void function does not return a value")
     }
 }
-libcc2rs::shared_static!(
+thread_local!(
     pub static fractional_width_311: Value<u32> =
         Rc::new(RefCell::new({ __fractional_width_296(1000 as i64) }));
 );
@@ -19673,7 +19673,7 @@ impl std_chrono_hh_mm_ss_std_chrono_duration_double__std_ratio_1__1000___ {
         panic!("ub: non-void function does not return a value")
     }
 }
-libcc2rs::shared_static!(
+thread_local!(
     pub static fractional_width_312: Value<u32> =
         Rc::new(RefCell::new({ __fractional_width_296(3 as i64) }));
 );
@@ -19738,63 +19738,63 @@ impl std_chrono_hh_mm_ss_std_chrono_duration_int__std_ratio_1__3___ {
         panic!("ub: non-void function does not return a value")
     }
 }
-libcc2rs::shared_static!(
+thread_local!(
     pub static January_314: Value<std_chrono_month> = Rc::new(RefCell::new({
         let __v: Value<std_chrono_month> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
         std_chrono_month::constructor_2(__v.as_pointer(), 1_u32);
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
 );
-libcc2rs::shared_static!(
+thread_local!(
     pub static February_315: Value<std_chrono_month> = Rc::new(RefCell::new({
         let __v: Value<std_chrono_month> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
         std_chrono_month::constructor_2(__v.as_pointer(), 2_u32);
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
 );
-libcc2rs::shared_static!(
+thread_local!(
     pub static March_316: Value<std_chrono_month> = Rc::new(RefCell::new({
         let __v: Value<std_chrono_month> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
         std_chrono_month::constructor_2(__v.as_pointer(), 3_u32);
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
 );
-libcc2rs::shared_static!(
+thread_local!(
     pub static May_317: Value<std_chrono_month> = Rc::new(RefCell::new({
         let __v: Value<std_chrono_month> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
         std_chrono_month::constructor_2(__v.as_pointer(), 5_u32);
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
 );
-libcc2rs::shared_static!(
+thread_local!(
     pub static Sunday_318: Value<std_chrono_weekday> = Rc::new(RefCell::new({
         let __v: Value<std_chrono_weekday> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
         std_chrono_weekday::constructor_2(__v.as_pointer(), 0_u32);
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
 );
-libcc2rs::shared_static!(
+thread_local!(
     pub static Monday_319: Value<std_chrono_weekday> = Rc::new(RefCell::new({
         let __v: Value<std_chrono_weekday> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
         std_chrono_weekday::constructor_2(__v.as_pointer(), 1_u32);
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
 );
-libcc2rs::shared_static!(
+thread_local!(
     pub static Tuesday_320: Value<std_chrono_weekday> = Rc::new(RefCell::new({
         let __v: Value<std_chrono_weekday> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
         std_chrono_weekday::constructor_2(__v.as_pointer(), 2_u32);
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
 );
-libcc2rs::shared_static!(
+thread_local!(
     pub static Thursday_321: Value<std_chrono_weekday> = Rc::new(RefCell::new({
         let __v: Value<std_chrono_weekday> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
         std_chrono_weekday::constructor_2(__v.as_pointer(), 4_u32);
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
 );
-libcc2rs::shared_static!(
+thread_local!(
     pub static Friday_322: Value<std_chrono_weekday> = Rc::new(RefCell::new({
         let __v: Value<std_chrono_weekday> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
         std_chrono_weekday::constructor_2(__v.as_pointer(), 5_u32);
@@ -19808,34 +19808,34 @@ pub fn operator_literal_y_323(mut n: u64) -> std_chrono_year {
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     };
 }
-libcc2rs::shared_static!(
+thread_local!(
     pub static __chrono_year_324: Value<i32> = Rc::new(RefCell::new(1));
 );
-libcc2rs::shared_static!(
+thread_local!(
     pub static __chrono_month_325: Value<i32> = Rc::new(RefCell::new(2));
 );
-libcc2rs::shared_static!(
+thread_local!(
     pub static __chrono_day_326: Value<i32> = Rc::new(RefCell::new(4));
 );
-libcc2rs::shared_static!(
+thread_local!(
     pub static __chrono_weekday_327: Value<i32> = Rc::new(RefCell::new(8));
 );
-libcc2rs::shared_static!(
+thread_local!(
     pub static __chrono_time_328: Value<i32> = Rc::new(RefCell::new(16));
 );
-libcc2rs::shared_static!(
+thread_local!(
     pub static __chrono_zone_329: Value<i32> = Rc::new(RefCell::new(32));
 );
-libcc2rs::shared_static!(
+thread_local!(
     pub static __chrono_duration_330: Value<i32> = Rc::new(RefCell::new(128));
 );
-libcc2rs::shared_static!(
+thread_local!(
     pub static __chrono_date_331: Value<i32> = Rc::new(RefCell::new(15));
 );
-libcc2rs::shared_static!(
+thread_local!(
     pub static __chrono_date_time_332: Value<i32> = Rc::new(RefCell::new(31));
 );
-libcc2rs::shared_static!(
+thread_local!(
     pub static __chrono_all_333: Value<i32> = Rc::new(RefCell::new(63));
 );
 #[derive(TypeTraits)]

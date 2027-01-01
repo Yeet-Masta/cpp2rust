@@ -6,7 +6,7 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-libcc2rs::shared_static!(
+thread_local!(
     pub static made_0: Value<i32> = Rc::new(RefCell::new(0));
 );
 pub fn make_1(__return: Ptr<Vec<i8>>, mut s: Ptr<i8>) {

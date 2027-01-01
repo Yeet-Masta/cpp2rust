@@ -13,7 +13,9 @@
   __system_timer_settime(timer, flags, value, old)
 #define timer_gettime(timer, value) __system_timer_gettime(timer, value)
 #define timer_getoverrun(timer) __system_timer_getoverrun(timer)
+#define getdate(string) __system_getdate(string)
 #include_next <time.h>
+#undef getdate
 #undef timer_create
 #undef timer_delete
 #undef timer_settime
@@ -45,7 +47,7 @@ extern void *malloc(size_t) __THROW;
 #endif
 
 // Not a system header, even if one includes it.
-# 49 "time.h"
+# 51 "time.h"
 struct __cpp2rust_timer_event {
   void (*function)(__sigval_t);
   __sigval_t value;
@@ -121,5 +123,20 @@ static inline int timer_gettime(timer_t timer, struct itimerspec *value) {
 static inline int timer_getoverrun(timer_t timer) {
   return __cpp2rust_timer_getoverrun((long)timer);
 }
+
+#ifdef __USE_XOPEN_EXTENDED
+static int __cpp2rust_getdate_err;
+#define getdate_err __cpp2rust_getdate_err
+
+static inline struct tm *getdate(const char *string) {
+  static struct tm result;
+  int error = getdate_r(string, &result);
+  if (error) {
+    __cpp2rust_getdate_err = error;
+    return NULL;
+  }
+  return &result;
+}
+#endif
 #endif
 #endif

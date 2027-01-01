@@ -335,3 +335,8 @@ unsafe extern "C" {
 unsafe fn f71(a0: libc::pthread_t) -> i32 {
     libcc2rs::c_pthread_cancel_unsafe(a0)
 }
+
+#[cfg(target_os = "linux")]
+unsafe fn f73(a0: ::libc::pthread_t, a1: *mut ::libc::pthread_attr_t) -> i32 {
+    ::libc::pthread_getattr_np(a0, a1)
+}

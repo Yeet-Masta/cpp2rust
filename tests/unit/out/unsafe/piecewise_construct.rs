@@ -15,8 +15,8 @@ use std::rc::Rc;
 pub struct std_piecewise_construct_t {
     __empty: EmptyObject,
 }
-pub static mut piecewise_construct_0: libcc2rs::LazyStatic<std_piecewise_construct_t> =
-    libcc2rs::LazyStatic::new(|| unsafe { <std_piecewise_construct_t>::default() });
+pub static mut piecewise_construct_0: std::cell::LazyCell<std_piecewise_construct_t> =
+    std::cell::LazyCell::new(|| unsafe { <std_piecewise_construct_t>::default() });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -1376,14 +1376,15 @@ pub struct std___cpp2rust_hash_node_std_pair_const_int__P__ {
 }
 pub unsafe fn __cpp2rust_next_bucket_count_36(mut n: usize) -> usize {
     if (n) < (14_usize) {
-        return (*libcc2rs::LazyStatic::get(&raw mut small_37))[n] as usize;
+        return (*std::cell::LazyCell::force_mut(&mut *&raw mut small_37))[n] as usize;
     }
     let mut count: usize = (::std::mem::size_of::<[u32; 239]>() as usize)
         .wrapping_div(::std::mem::size_of::<u32>() as usize);
     let mut first: usize = 0_usize;
     'loop_: while (count) > (0_usize) {
         let mut half: usize = (count).wrapping_div(2_usize);
-        if ((*libcc2rs::LazyStatic::get(&raw mut primes_38))[(first).wrapping_add(half)] as usize)
+        if ((*std::cell::LazyCell::force_mut(&mut *&raw mut primes_38))[(first).wrapping_add(half)]
+            as usize)
             < (n)
         {
             first = (first).wrapping_add((half).wrapping_add(1_usize));
@@ -1396,7 +1397,7 @@ pub unsafe fn __cpp2rust_next_bucket_count_36(mut n: usize) -> usize {
         < ((::std::mem::size_of::<[u32; 239]>() as usize)
             .wrapping_div(::std::mem::size_of::<u32>() as usize))
     {
-        (*libcc2rs::LazyStatic::get(&raw mut primes_38))[first] as usize
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut primes_38))[first] as usize
     } else {
         (n) | (1_usize)
     };
@@ -1645,13 +1646,13 @@ if !__p.is_null() { ::std::mem::drop(Box::from_raw(
 if !__p.is_null() { ::std::mem::drop(Box::from_raw(__p)) } } ;
 Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).allocator_));
 } }
-static mut small_37: libcc2rs::LazyStatic<[u32; 14]> = libcc2rs::LazyStatic::new(|| unsafe {
+static mut small_37: std::cell::LazyCell<[u32; 14]> = std::cell::LazyCell::new(|| unsafe {
     [
         1_u32, 2_u32, 2_u32, 3_u32, 5_u32, 5_u32, 7_u32, 7_u32, 11_u32, 11_u32, 11_u32, 11_u32,
         13_u32, 13_u32,
     ]
 });
-static mut primes_38: libcc2rs::LazyStatic<[u32; 239]> = libcc2rs::LazyStatic::new(|| unsafe {
+static mut primes_38: std::cell::LazyCell<[u32; 239]> = std::cell::LazyCell::new(|| unsafe {
     [
         17_u32,
         19_u32,
@@ -1955,7 +1956,7 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_11: i32 = ZeroInitialization::zero_init());
         pair_construct_40(
             p,
-            *libcc2rs::LazyStatic::get(&raw mut piecewise_construct_0),
+            *std::cell::LazyCell::force_mut(&mut *&raw mut piecewise_construct_0),
             {
                 temporary!(__tmp_10 = 1);
                 forward_as_tuple_17(RvalueRef::bind(&mut __tmp_10))
@@ -1996,7 +1997,7 @@ unsafe fn main_0() -> i32 {
                         )
                     }
                 );
-                std___cpp2rust_tree_std_basic_string_char___std_pair_const_std_basic_string_char___P___std___cpp2rust_key_of_map_std_basic_string_char___P___std_less_std_basic_string_char____std_allocator_std_pair_const_std_basic_string_char___P____true_::emplace_44_const_struct_std_piecewise_construct_t_ref_class_std_tuple_const_char__ref_arr2arr__class_std_tuple_int_refref__const_char__ref_arr2arr_ ( LvalueRef::bind(&raw mut m . __base ) , &raw mut __v , LvalueRef ::bind ( & (*libcc2rs::LazyStatic::get(&raw mut piecewise_construct_0)) ) , RvalueRef ::bind ( & mut __tmp_12 ) , RvalueRef ::bind ( & mut __tmp_13 ) , )
+                std___cpp2rust_tree_std_basic_string_char___std_pair_const_std_basic_string_char___P___std___cpp2rust_key_of_map_std_basic_string_char___P___std_less_std_basic_string_char____std_allocator_std_pair_const_std_basic_string_char___P____true_::emplace_44_const_struct_std_piecewise_construct_t_ref_class_std_tuple_const_char__ref_arr2arr__class_std_tuple_int_refref__const_char__ref_arr2arr_ ( LvalueRef::bind(&raw mut m . __base ) , &raw mut __v , LvalueRef ::bind ( & (*std::cell::LazyCell::force_mut(&mut *&raw mut piecewise_construct_0)) ) , RvalueRef ::bind ( & mut __tmp_12 ) , RvalueRef ::bind ( & mut __tmp_13 ) , )
             };
         }
     };
@@ -2069,7 +2070,7 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_21: i32 = ZeroInitialization::zero_init());
         pair_construct_42(
             q,
-            *libcc2rs::LazyStatic::get(&raw mut piecewise_construct_0),
+            *std::cell::LazyCell::force_mut(&mut *&raw mut piecewise_construct_0),
             {
                 temporary!(__tmp_19 = 3);
                 temporary!(__tmp_20 = 'c' as libc::c_char);
@@ -2448,5 +2449,5 @@ impl MoveAssignable for std_tuple_int_refref__const_char__ref_arr2arr_ {
     }
 }
 pub unsafe fn __cpp2rust_init_globals() {
-    libcc2rs::LazyStatic::get(&raw mut piecewise_construct_0);
+    std::cell::LazyCell::force(&*&raw const piecewise_construct_0);
 }

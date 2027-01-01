@@ -45,7 +45,7 @@ impl HashHolder_unsigned_long__ptr__bool__ {
         field!(this, h).write(h.read());
     }
 }
-libcc2rs::shared_static!(
+thread_local!(
     pub static total_7: Value<i32> = Rc::new(RefCell::new(0));
 );
 pub fn add_to_total_8(mut x: i32) {

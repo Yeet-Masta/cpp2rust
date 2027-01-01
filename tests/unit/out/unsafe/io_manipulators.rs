@@ -1122,7 +1122,7 @@ impl std___cpp2rust_time_reader {
                             let _value: *mut i32 = &mut (*(*this).time).tm_wday;
                             __cpp2rust_get_name_12(
                                 LvalueRef::bind(_stream),
-                                (*libcc2rs::LazyStatic::get(&raw mut days_14)).as_ptr(),
+                                (*std::cell::LazyCell::force_mut(&mut *&raw mut days_14)).as_ptr(),
                                 7,
                                 LvalueRef::bind(_value),
                             )
@@ -1138,7 +1138,8 @@ impl std___cpp2rust_time_reader {
                             let _value: *mut i32 = &mut (*(*this).time).tm_mon;
                             __cpp2rust_get_name_12(
                                 LvalueRef::bind(_stream),
-                                (*libcc2rs::LazyStatic::get(&raw mut months_13)).as_ptr(),
+                                (*std::cell::LazyCell::force_mut(&mut *&raw mut months_13))
+                                    .as_ptr(),
                                 12,
                                 LvalueRef::bind(_value),
                             )
@@ -1257,7 +1258,7 @@ impl std___cpp2rust_time_reader {
                     __v if __v == (('p' as libc::c_char) as i32) => {
                         good = __cpp2rust_get_name_12(
                             LvalueRef::bind((*this).stream),
-                            (*libcc2rs::LazyStatic::get(&raw mut halves_15)).as_ptr(),
+                            (*std::cell::LazyCell::force_mut(&mut *&raw mut halves_15)).as_ptr(),
                             2,
                             LvalueRef::bind(&mut value),
                         );
@@ -1686,8 +1687,8 @@ pub unsafe fn quoted_25(
         escape: escape,
     };
 }
-static mut months_13: libcc2rs::LazyStatic<[*const libc::c_char; 12]> =
-    libcc2rs::LazyStatic::new(|| unsafe {
+static mut months_13: std::cell::LazyCell<[*const libc::c_char; 12]> =
+    std::cell::LazyCell::new(|| unsafe {
         [
             c"january".as_ptr(),
             c"february".as_ptr(),
@@ -1703,8 +1704,8 @@ static mut months_13: libcc2rs::LazyStatic<[*const libc::c_char; 12]> =
             c"december".as_ptr(),
         ]
     });
-static mut days_14: libcc2rs::LazyStatic<[*const libc::c_char; 7]> =
-    libcc2rs::LazyStatic::new(|| unsafe {
+static mut days_14: std::cell::LazyCell<[*const libc::c_char; 7]> =
+    std::cell::LazyCell::new(|| unsafe {
         [
             c"sunday".as_ptr(),
             c"monday".as_ptr(),
@@ -1715,8 +1716,8 @@ static mut days_14: libcc2rs::LazyStatic<[*const libc::c_char; 7]> =
             c"saturday".as_ptr(),
         ]
     });
-static mut halves_15: libcc2rs::LazyStatic<[*const libc::c_char; 2]> =
-    libcc2rs::LazyStatic::new(|| unsafe { [c"am".as_ptr(), c"pm".as_ptr()] });
+static mut halves_15: std::cell::LazyCell<[*const libc::c_char; 2]> =
+    std::cell::LazyCell::new(|| unsafe { [c"am".as_ptr(), c"pm".as_ptr()] });
 pub unsafe fn twice_26(mut x: i32) -> i32 {
     return (2) * (x);
 }
@@ -2364,7 +2365,7 @@ pub unsafe fn type_info_of_0(mut name: *const libc::c_char) -> LvalueRef<Const<s
         std::process::abort();
     }
     {
-        let mut node: *mut Node_28 = *libcc2rs::LazyStatic::get(&raw mut first_29);
+        let mut node: *mut Node_28 = *std::cell::LazyCell::force_mut(&mut *&raw mut first_29);
         'loop_: while !((node).is_null()) {
             'for_body: {
                 if (libc::strcmp(
@@ -2378,15 +2379,15 @@ pub unsafe fn type_info_of_0(mut name: *const libc::c_char) -> LvalueRef<Const<s
             node = (*node).next;
         }
     }
-    (*libcc2rs::LazyStatic::get(&raw mut first_29)) = {
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut first_29)) = {
         let __p: *mut Node_28 = Box::leak(Box::new(<Node_28>::zero_init()));
         {
             std_type_info::constructor_1(&raw mut (*__p).info, name);
-            (&raw mut (*__p).next).write(*libcc2rs::LazyStatic::get(&raw mut first_29));
+            (&raw mut (*__p).next).write(*std::cell::LazyCell::force_mut(&mut *&raw mut first_29));
         };
         __p
     };
-    return LvalueRef::bind(&(*(*libcc2rs::LazyStatic::get(&raw mut first_29))).info);
+    return LvalueRef::bind(&(*(*std::cell::LazyCell::force_mut(&mut *&raw mut first_29))).info);
 }
 pub unsafe fn char_traits_eq_2(
     a: LvalueRef<Const<libc::c_char>>,
@@ -2428,8 +2429,8 @@ pub struct Node_28 {
     pub info: std_type_info,
     pub next: *mut Node_28,
 }
-static mut first_29: libcc2rs::LazyStatic<*mut Node_28> =
-    libcc2rs::LazyStatic::new(|| unsafe { std::ptr::null_mut() });
+static mut first_29: std::cell::LazyCell<*mut Node_28> =
+    std::cell::LazyCell::new(|| unsafe { std::ptr::null_mut() });
 impl CopyAssignable for std_function_int__int__ {
     unsafe fn copy_assign(this: LvalueRef<Self>, _: LvalueRef<Const<Self>>) -> LvalueRef<Self> {
         unreachable!("std_function_int__int__::copy_assign is never defined")

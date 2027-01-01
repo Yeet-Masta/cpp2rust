@@ -338,3 +338,8 @@ fn f72(a0: u64, a1: i32) -> i32 {
 fn f63(a0: FnPtr<fn()>, a1: FnPtr<fn()>, a2: FnPtr<fn()>) -> i32 {
     libcc2rs::c_pthread_atfork(a0, a1, a2)
 }
+
+#[cfg(target_os = "linux")]
+fn f73(a0: u64, a1: Ptr<PthreadAttr>) -> i32 {
+    libcc2rs::c_pthread_getattr_np(a0, a1)
+}

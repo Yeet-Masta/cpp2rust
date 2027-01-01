@@ -887,7 +887,7 @@ pub unsafe fn name_19(mut t: Tag_) -> *const libc::c_char {
     };
     panic!("ub: non-void function does not return a value")
 }
-pub static mut kAll_20: libcc2rs::LazyStatic<Flags> = libcc2rs::LazyStatic::new(|| unsafe {
+pub static mut kAll_20: std::cell::LazyCell<Flags> = std::cell::LazyCell::new(|| unsafe {
     {
         let _a: Flags = operator_bitor_16(Flags_A, Flags_B);
         operator_bitor_16(_a, Flags_C)
@@ -949,7 +949,7 @@ unsafe fn main_0(mut argc: i32, mut argv: *mut *mut libc::c_char) -> i32 {
     );
     object!(m, std_map_Flags__int__std_less_Flags___std_allocator_std_pair_const_Flags__int___::constructor_1());
     ( * ((std_map_Flags__int__std_less_Flags___std_allocator_std_pair_const_Flags__int___ :: operator_index_3 ( LvalueRef::bind(&raw mut m ) , LvalueRef ::bind ( & f ) , ) ).as_ptr() as *mut i32 ) ) = 3 ;
-    ( * ((std_map_Flags__int__std_less_Flags___std_allocator_std_pair_const_Flags__int___ :: operator_index_3 ( LvalueRef::bind(&raw mut m ) , LvalueRef ::bind ( & (*libcc2rs::LazyStatic::get(&raw mut kAll_20)) ) , ) ).as_ptr() as *mut i32 ) ) = 4 ;
+    ( * ((std_map_Flags__int__std_less_Flags___std_allocator_std_pair_const_Flags__int___ :: operator_index_3 ( LvalueRef::bind(&raw mut m ) , LvalueRef ::bind ( & (*std::cell::LazyCell::force_mut(&mut *&raw mut kAll_20)) ) , ) ).as_ptr() as *mut i32 ) ) = 4 ;
     {
         let mut __begin1 : std___cpp2rust_tree_iterator_std_pair_const_Flags__int___false_ = std___cpp2rust_tree_Flags__std_pair_const_Flags__int___std___cpp2rust_key_of_map_Flags__int___std_less_Flags___std_allocator_std_pair_const_Flags__int____true_::begin_18 ( LvalueRef::bind(&raw mut m . __base ) , ) ;
         let mut __end1 : std___cpp2rust_tree_iterator_std_pair_const_Flags__int___false_ = std___cpp2rust_tree_Flags__std_pair_const_Flags__int___std___cpp2rust_key_of_map_Flags__int___std_less_Flags___std_allocator_std_pair_const_Flags__int____true_::end_21 ( LvalueRef::bind(&raw mut m . __base ) , ) ;
@@ -974,7 +974,7 @@ unsafe fn main_0(mut argc: i32, mut argv: *mut *mut libc::c_char) -> i32 {
             libc::printf(c"A\n".as_ptr() as *const libc::c_char);
             break;
         }
-        __v if __v == (*libcc2rs::LazyStatic::get(&raw mut kAll_20)) => {
+        __v if __v == (*std::cell::LazyCell::force_mut(&mut *&raw mut kAll_20)) => {
             libc::printf(c"all\n".as_ptr() as *const libc::c_char);
             break;
         }
@@ -1050,5 +1050,5 @@ impl Constructor<(RvalueRef<Self>,)>
     }
 }
 pub unsafe fn __cpp2rust_init_globals() {
-    libcc2rs::LazyStatic::get(&raw mut kAll_20);
+    std::cell::LazyCell::force(&*&raw const kAll_20);
 }

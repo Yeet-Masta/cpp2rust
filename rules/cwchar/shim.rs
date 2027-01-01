@@ -379,6 +379,23 @@ pub fn encode_character(c: i32) -> i64 {
     (count as i64) << 32 | bytes as i64
 }
 
+/// The characters that the locale encodes as the bytes, without those that
+/// aren't valid.
+pub fn decode_characters(mut bytes: &[u8]) -> Vec<i32> {
+    let mut characters = Vec::new();
+    while !bytes.is_empty() {
+        let c = (1..=bytes.len().min(4)).find_map(|count| {
+            let mut first = [0; 4];
+            first[..count].copy_from_slice(&bytes[..count]);
+            let c = decode_character(u32::from_le_bytes(first), count as i32);
+            (c >= 0).then_some((c, count))
+        });
+        characters.extend(c.map(|(c, _)| c));
+        bytes = &bytes[c.map_or(1, |(_, count)| count)..];
+    }
+    characters
+}
+
 pub fn c_decode_character(bytes: u32, count: i32) -> i32 {
     let c = decode_character(bytes, count);
     if c == -1 {

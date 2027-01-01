@@ -233,7 +233,7 @@ fn integer_arg(arg: &VaArg, length: Length, signed: bool) -> (bool, u64) {
         VaArg::ULong(v) => (*v, 64),
         VaArg::Ptr(p) => (p.to_int() as u64, 64),
         VaArg::RawPtr(v) => (*v as usize as u64, 64),
-        VaArg::Double(_) | VaArg::Record(_) => {
+        VaArg::Double(_) | VaArg::Record(_) | VaArg::Object(_) => {
             panic!("format_c: integer conversion expects an integer argument")
         }
     };

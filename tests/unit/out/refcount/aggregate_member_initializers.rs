@@ -248,7 +248,7 @@ pub fn sum_2(o: LvalueRef<Const<Out>>) -> i32 {
     let o = o.const_cast();
     return field!(o, s).read();
 }
-libcc2rs::shared_static!(
+thread_local!(
     pub static g_3: Value<Out> = Rc::new(RefCell::new({
         let __v: Value<Out> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
         {

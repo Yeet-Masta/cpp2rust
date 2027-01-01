@@ -23,8 +23,8 @@ pub unsafe fn __invoke_1(f: RvalueRef<FnPtr<Generic>>, args: LvalueRef<i32>) -> 
     }
     panic!("ub: non-void function does not return a value")
 }
-pub static mut variant_npos_2: libcc2rs::LazyStatic<usize> =
-    libcc2rs::LazyStatic::new(|| unsafe { -1_i32 as usize });
+pub static mut variant_npos_2: std::cell::LazyCell<usize> =
+    std::cell::LazyCell::new(|| unsafe { -1_i32 as usize });
 impl std_variant_int__double_ {
     pub unsafe fn constructor_4_1(this: *mut Self, value: RvalueRef<i32>) {
         let value = value.as_ptr() as *mut i32;
@@ -43,14 +43,14 @@ impl std_variant_int__double_ {
             as *mut *mut f64)) = Box::leak(Box::new(*value)) as *mut f64;
     }
 }
-static mut __copies_5: libcc2rs::LazyStatic<bool> =
-    libcc2rs::LazyStatic::new(|| unsafe { (true) && (true) });
-static mut __moves_8: libcc2rs::LazyStatic<bool> =
-    libcc2rs::LazyStatic::new(|| unsafe { (true) && (true) });
-static mut __copy_assigns_11: libcc2rs::LazyStatic<bool> =
-    libcc2rs::LazyStatic::new(|| unsafe { (true) && ((true) && (true)) });
-static mut __move_assigns_14: libcc2rs::LazyStatic<bool> =
-    libcc2rs::LazyStatic::new(|| unsafe { (true) && ((true) && (true)) });
+static mut __copies_5: std::cell::LazyCell<bool> =
+    std::cell::LazyCell::new(|| unsafe { (true) && (true) });
+static mut __moves_8: std::cell::LazyCell<bool> =
+    std::cell::LazyCell::new(|| unsafe { (true) && (true) });
+static mut __copy_assigns_11: std::cell::LazyCell<bool> =
+    std::cell::LazyCell::new(|| unsafe { (true) && ((true) && (true)) });
+static mut __move_assigns_14: std::cell::LazyCell<bool> =
+    std::cell::LazyCell::new(|| unsafe { (true) && ((true) && (true)) });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -120,8 +120,8 @@ impl Destructible for std_variant_int__double_ {
         std_variant_int__double_::__destroy_20_0(LvalueRef::bind(this));
     }
 }
-pub static mut variant_size_v_17: libcc2rs::LazyStatic<usize> =
-    libcc2rs::LazyStatic::new(|| unsafe { (2 as u64) as usize });
+pub static mut variant_size_v_17: std::cell::LazyCell<usize> =
+    std::cell::LazyCell::new(|| unsafe { (2 as u64) as usize });
 #[repr(C)]
 #[derive(TypeTraits, Copy, Clone, CppRecord, Destructible, TriviallyDestructible)]
 pub struct std___cpp2rust_alternatives_0__int__double_ {
@@ -525,10 +525,10 @@ impl MoveAssignable for std_variant_int__double_ {
     }
 }
 pub unsafe fn __cpp2rust_init_globals() {
-    libcc2rs::LazyStatic::get(&raw mut variant_npos_2);
-    libcc2rs::LazyStatic::get(&raw mut __copies_5);
-    libcc2rs::LazyStatic::get(&raw mut __moves_8);
-    libcc2rs::LazyStatic::get(&raw mut __copy_assigns_11);
-    libcc2rs::LazyStatic::get(&raw mut __move_assigns_14);
-    libcc2rs::LazyStatic::get(&raw mut variant_size_v_17);
+    std::cell::LazyCell::force(&*&raw const variant_npos_2);
+    std::cell::LazyCell::force(&*&raw const __copies_5);
+    std::cell::LazyCell::force(&*&raw const __moves_8);
+    std::cell::LazyCell::force(&*&raw const __copy_assigns_11);
+    std::cell::LazyCell::force(&*&raw const __move_assigns_14);
+    std::cell::LazyCell::force(&*&raw const variant_size_v_17);
 }

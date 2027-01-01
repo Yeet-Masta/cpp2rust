@@ -134,7 +134,7 @@ pub struct std___cpp2rust_elements_tag {}
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(1)]
 pub struct std___cpp2rust_indices_0__1_ {}
-libcc2rs::shared_static!(
+thread_local!(
     pub static value_1: Value<usize> = Rc::new(RefCell::new(2));
 );
 #[derive(TypeTraits)]

@@ -205,3 +205,8 @@ fn f31(a0: Ptr<Tm>, a1: Ptr<i8>) -> Ptr<i8> {
 fn f32(a0: Ptr<i64>, a1: Ptr<i8>) -> Ptr<i8> {
     libcc2rs::c_time_text(libcc2rs::c_ctime(a0), a1)
 }
+
+#[cfg(target_os = "linux")]
+fn f33(a0: Ptr<i8>, a1: Ptr<Tm>) -> i32 {
+    libcc2rs::c_getdate_r(a0, a1)
+}

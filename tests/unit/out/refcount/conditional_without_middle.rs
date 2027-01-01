@@ -6,7 +6,7 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-libcc2rs::shared_static!(
+thread_local!(
     pub static calls_0: Value<i32> = Rc::new(RefCell::new(0_i32));
 );
 pub fn next_1(mut n: i32) -> i32 {

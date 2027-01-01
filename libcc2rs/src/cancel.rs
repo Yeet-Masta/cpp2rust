@@ -45,6 +45,15 @@ pub(crate) fn unregister(id: u64) {
     threads().remove(&id);
 }
 
+#[cfg(target_os = "linux")]
+pub(crate) fn native_of(id: u64) -> Option<libc::pthread_t> {
+    if id == crate::thread_id() {
+        // It may be the only one, which isn't registered.
+        return Some(unsafe { libc::pthread_self() });
+    }
+    threads().get(&id).map(|thread| thread.native)
+}
+
 pub(crate) fn send_signal(id: u64, signal: i32) -> i32 {
     let threads = threads();
     let Some(native) = threads.get(&id).map(|thread| thread.native) else {

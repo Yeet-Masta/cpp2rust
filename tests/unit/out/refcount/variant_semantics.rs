@@ -1455,7 +1455,7 @@ impl std_system_error {
         field!(this, code_).write({ (*_a0.upgrade().deref()).code_.clone() });
     }
 }
-libcc2rs::shared_static!(
+thread_local!(
     static category_16: Value<std___cpp2rust_generic_category> = {
         let __static: Value<std___cpp2rust_generic_category> = Rc::new(RefCell::new({
             let __v: Value<std___cpp2rust_generic_category> =
@@ -1471,7 +1471,7 @@ libcc2rs::shared_static!(
         __static
     };
 );
-libcc2rs::shared_static!(
+thread_local!(
     static category_17: Value<std___cpp2rust_system_category> = {
         let __static: Value<std___cpp2rust_system_category> = Rc::new(RefCell::new({
             let __v: Value<std___cpp2rust_system_category> =
@@ -2089,13 +2089,13 @@ field!(other, next_resize_) .write( 0_usize ) ;
 } else {   { std___cpp2rust_hash_table_std_variant_int__std_basic_string_char____std_variant_int__std_basic_string_char____std___cpp2rust_key_of_set_std_variant_int__std_basic_string_char_____std_hash_std_variant_int__std_basic_string_char_____std_equal_to_std_variant_int__std_basic_string_char_____std_allocator_std_variant_int__std_basic_string_char_____true_::__take ( LvalueRef::bind(this.clone()) , LvalueRef ::bind ( (other ).clone() ) , ) }   ;
 } } return LvalueRef ::bind ( (this ).clone() ) ;
 } }
-libcc2rs::shared_static!(
+thread_local!(
     static small_20: Value<Box<[u32]>> = Rc::new(RefCell::new(Box::<[_]>::from([
         1_u32, 2_u32, 2_u32, 3_u32, 5_u32, 5_u32, 7_u32, 7_u32, 11_u32, 11_u32, 11_u32, 11_u32,
         13_u32, 13_u32,
     ])));
 );
-libcc2rs::shared_static!(
+thread_local!(
     static primes_21: Value<Box<[u32]>> = Rc::new(RefCell::new(Box::<[_]>::from([
         17_u32,
         19_u32,
@@ -2473,7 +2473,7 @@ impl std_bad_variant_access {
         field!(field!(this, __base), __vptr).write(VPtr::new(&std_bad_variant_access::__VTABLE_0));
     }
 }
-libcc2rs::shared_static!(
+thread_local!(
     pub static variant_npos_23: Value<usize> = Rc::new(RefCell::new(-1_i32 as usize));
 );
 #[derive(TypeTraits)]
@@ -2514,16 +2514,16 @@ impl std_variant_int__T_ {
         .write(__rhs);
     }
 }
-libcc2rs::shared_static!(
+thread_local!(
     static __copies_27: Value<bool> = Rc::new(RefCell::new((true) && (true)));
 );
-libcc2rs::shared_static!(
+thread_local!(
     static __moves_30: Value<bool> = Rc::new(RefCell::new((true) && (true)));
 );
-libcc2rs::shared_static!(
+thread_local!(
     static __copy_assigns_33: Value<bool> = Rc::new(RefCell::new((true) && ((true) && (true))));
 );
-libcc2rs::shared_static!(
+thread_local!(
     static __move_assigns_36: Value<bool> = Rc::new(RefCell::new((true) && ((true) && (true))));
 );
 #[derive(TypeTraits)]
@@ -3191,16 +3191,16 @@ impl std_variant_int__Bad_ {
             .write(Ptr::alloc(0_i32));
     }
 }
-libcc2rs::shared_static!(
+thread_local!(
     static __copies_42: Value<bool> = Rc::new(RefCell::new((true) && (true)));
 );
-libcc2rs::shared_static!(
+thread_local!(
     static __moves_44: Value<bool> = Rc::new(RefCell::new((true) && (true)));
 );
-libcc2rs::shared_static!(
+thread_local!(
     static __copy_assigns_46: Value<bool> = Rc::new(RefCell::new((true) && ((true) && (true))));
 );
-libcc2rs::shared_static!(
+thread_local!(
     static __move_assigns_48: Value<bool> = Rc::new(RefCell::new((true) && ((true) && (true))));
 );
 #[derive(TypeTraits)]
@@ -3480,16 +3480,16 @@ impl std_variant_int__std_basic_string_char__ {
         }));
     }
 }
-libcc2rs::shared_static!(
+thread_local!(
     static __copies_55: Value<bool> = Rc::new(RefCell::new((true) && (true)));
 );
-libcc2rs::shared_static!(
+thread_local!(
     static __moves_57: Value<bool> = Rc::new(RefCell::new((true) && (true)));
 );
-libcc2rs::shared_static!(
+thread_local!(
     static __copy_assigns_59: Value<bool> = Rc::new(RefCell::new((true) && ((true) && (true))));
 );
-libcc2rs::shared_static!(
+thread_local!(
     static __move_assigns_61: Value<bool> = Rc::new(RefCell::new((true) && ((true) && (true))));
 );
 #[derive(TypeTraits)]
@@ -4081,16 +4081,16 @@ impl MoveAssignable for std_variant_int__std_basic_string_char__ {
         return LvalueRef::bind((this).clone());
     }
 }
-libcc2rs::shared_static!(
+thread_local!(
     static __copies_65: Value<bool> = Rc::new(RefCell::new((true) && (true)));
 );
-libcc2rs::shared_static!(
+thread_local!(
     static __moves_67: Value<bool> = Rc::new(RefCell::new((true) && (true)));
 );
-libcc2rs::shared_static!(
+thread_local!(
     static __copy_assigns_69: Value<bool> = Rc::new(RefCell::new((true) && ((true) && (true))));
 );
-libcc2rs::shared_static!(
+thread_local!(
     static __move_assigns_71: Value<bool> = Rc::new(RefCell::new((true) && ((true) && (true))));
 );
 #[derive(TypeTraits)]
@@ -4133,16 +4133,16 @@ impl std_variant_std_vector_int__std_allocator_int____int_ {
             });
     }
 }
-libcc2rs::shared_static!(
+thread_local!(
     static __copies_74: Value<bool> = Rc::new(RefCell::new((true) && (true)));
 );
-libcc2rs::shared_static!(
+thread_local!(
     static __moves_76: Value<bool> = Rc::new(RefCell::new((true) && (true)));
 );
-libcc2rs::shared_static!(
+thread_local!(
     static __copy_assigns_78: Value<bool> = Rc::new(RefCell::new((true) && ((true) && (true))));
 );
-libcc2rs::shared_static!(
+thread_local!(
     static __move_assigns_80: Value<bool> = Rc::new(RefCell::new((true) && ((true) && (true))));
 );
 #[derive(TypeTraits)]
@@ -4293,16 +4293,16 @@ impl std_variant_std_monostate__std_mutex_ {
             .write(Ptr::alloc(<std_monostate>::default()));
     }
 }
-libcc2rs::shared_static!(
+thread_local!(
     static __copies_84: Value<bool> = Rc::new(RefCell::new((true) && (false)));
 );
-libcc2rs::shared_static!(
+thread_local!(
     static __moves_87: Value<bool> = Rc::new(RefCell::new((true) && (false)));
 );
-libcc2rs::shared_static!(
+thread_local!(
     static __copy_assigns_90: Value<bool> = Rc::new(RefCell::new((false) && ((true) && (false))));
 );
-libcc2rs::shared_static!(
+thread_local!(
     static __move_assigns_93: Value<bool> = Rc::new(RefCell::new((false) && ((true) && (false))));
 );
 #[derive(TypeTraits, CppRecord)]
@@ -4426,19 +4426,19 @@ impl Destructible for std_variant_std_monostate__std_mutex_ {
         };
     }
 }
-libcc2rs::shared_static!(
+thread_local!(
     pub static variant_size_v_97: Value<usize> = Rc::new(RefCell::new((2 as u64) as usize));
 );
-libcc2rs::shared_static!(
+thread_local!(
     pub static variant_size_v_99: Value<usize> = Rc::new(RefCell::new((2 as u64) as usize));
 );
-libcc2rs::shared_static!(
+thread_local!(
     pub static __cpp2rust_count_100: Value<usize> = Rc::new(RefCell::new(
         ((true as usize) as usize)
             .wrapping_add(((false as usize) as usize).wrapping_add(0_usize) as usize),
     ));
 );
-libcc2rs::shared_static!(
+thread_local!(
     pub static __cpp2rust_count_103: Value<usize> = Rc::new(RefCell::new(
         ((false as usize) as usize)
             .wrapping_add(((true as usize) as usize).wrapping_add(0_usize) as usize),
@@ -5649,7 +5649,7 @@ impl Destructible for T {
         Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, n)));
     }
 }
-libcc2rs::shared_static!(
+thread_local!(
     pub static log_138: Value<Vec<i8>> = {
         let __static: Value<Vec<i8>> = Rc::new(RefCell::new(vec![0]));
         libcc2rs::register_static_destructor(|| {

@@ -2160,7 +2160,7 @@ pub fn __read_clock_38(mut id: i32) -> std_chrono_duration_long__std_ratio_1__10
         }
     };
 }
-libcc2rs::shared_static!(
+thread_local!(
     pub static is_steady_39: Value<bool> = Rc::new(RefCell::new(false));
 );
 #[derive(TypeTraits)]
@@ -2307,7 +2307,7 @@ pub struct std_chrono_local_t {}
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(1)]
 pub struct std_chrono_last_spec {}
-libcc2rs::shared_static!(
+thread_local!(
     pub static last_46: Value<std_chrono_last_spec> =
         Rc::new(RefCell::new(<std_chrono_last_spec>::default()));
 );
@@ -4544,7 +4544,7 @@ pub fn __pow10_65(mut n: u32) -> i64 {
     }
     return value;
 }
-libcc2rs::shared_static!(
+thread_local!(
     pub static fractional_width_66: Value<u32> =
         Rc::new(RefCell::new({ __fractional_width_64(1000 as i64) }));
 );
@@ -4605,14 +4605,14 @@ impl std_chrono_hh_mm_ss_std_chrono_duration_long__std_ratio_1__1000___ {
         panic!("ub: non-void function does not return a value")
     }
 }
-libcc2rs::shared_static!(
+thread_local!(
     pub static February_68: Value<std_chrono_month> = Rc::new(RefCell::new({
         let __v: Value<std_chrono_month> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
         std_chrono_month::constructor_2(__v.as_pointer(), 2_u32);
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
 );
-libcc2rs::shared_static!(
+thread_local!(
     pub static Thursday_69: Value<std_chrono_weekday> = Rc::new(RefCell::new({
         let __v: Value<std_chrono_weekday> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
         std_chrono_weekday::constructor_2(__v.as_pointer(), 4_u32);

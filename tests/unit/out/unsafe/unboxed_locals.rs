@@ -77,7 +77,7 @@ impl Square {
         (&raw mut (*this).side).write(2);
     }
 }
-pub static mut destroyed_5: libcc2rs::LazyStatic<i32> = libcc2rs::LazyStatic::new(|| unsafe { 0 });
+pub static mut destroyed_5: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_copy_constructible]
@@ -98,8 +98,9 @@ impl Digit {
 impl Destructible for Digit {
     unsafe fn destroy(this: LvalueRef<Self>) {
         let this = this.as_ptr() as *mut Digit;
-        (*libcc2rs::LazyStatic::get(&raw mut destroyed_5)) =
-            ((*libcc2rs::LazyStatic::get(&raw mut destroyed_5)) * (10)) + ((*this).value);
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_5)) =
+            ((*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_5)) * (10))
+                + ((*this).value);
     }
 }
 #[repr(C)]
@@ -555,7 +556,7 @@ unsafe fn main_0() -> i32 {
     local_vectors_6(true);
     local_vectors_6(false);
     destroys_elements_7();
-    assert!((*libcc2rs::LazyStatic::get(&raw mut destroyed_5)) == (7125));
+    assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_5)) == (7125));
     copies_while_pushing_8();
     object!(square, Square::constructor_1());
     let mut shape: *mut dyn Shape = &mut square as *mut Square;
@@ -613,5 +614,5 @@ unsafe impl Shape for Square {
     }
 }
 pub unsafe fn __cpp2rust_init_globals() {
-    libcc2rs::LazyStatic::get(&raw mut destroyed_5);
+    std::cell::LazyCell::force(&*&raw const destroyed_5);
 }

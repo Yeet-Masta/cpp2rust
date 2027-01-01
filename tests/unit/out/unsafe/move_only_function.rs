@@ -529,12 +529,12 @@ pub unsafe fn operator_eq_14(
     let f = f.as_ptr() as *const std_move_only_function_int____;
     return !(std_move_only_function_int____::to_bool(LvalueRef::bind(&raw const (*f))));
 }
-static mut __accepts_15: libcc2rs::LazyStatic<bool> =
-    libcc2rs::LazyStatic::new(|| unsafe { (!(false)) && (true) && (true) });
-static mut __accepts_19: libcc2rs::LazyStatic<bool> =
-    libcc2rs::LazyStatic::new(|| unsafe { (!(false)) && (false) && (false) });
-static mut __accepts_23: libcc2rs::LazyStatic<bool> =
-    libcc2rs::LazyStatic::new(|| unsafe { (!(false)) && (true) && (true) });
+static mut __accepts_15: std::cell::LazyCell<bool> =
+    std::cell::LazyCell::new(|| unsafe { (!(false)) && (true) && (true) });
+static mut __accepts_19: std::cell::LazyCell<bool> =
+    std::cell::LazyCell::new(|| unsafe { (!(false)) && (false) && (false) });
+static mut __accepts_23: std::cell::LazyCell<bool> =
+    std::cell::LazyCell::new(|| unsafe { (!(false)) && (true) && (true) });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -583,8 +583,8 @@ impl std_move_only_function_int____const_ {
         );
     }
 }
-static mut __accepts_27: libcc2rs::LazyStatic<bool> =
-    libcc2rs::LazyStatic::new(|| unsafe { (!(false)) && (true) && (true) });
+static mut __accepts_27: std::cell::LazyCell<bool> =
+    std::cell::LazyCell::new(|| unsafe { (!(false)) && (true) && (true) });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -613,8 +613,8 @@ impl std_move_only_function_int____refref_ {
         );
     }
 }
-static mut __accepts_31: libcc2rs::LazyStatic<bool> =
-    libcc2rs::LazyStatic::new(|| unsafe { (!(false)) && (true) && (true) });
+static mut __accepts_31: std::cell::LazyCell<bool> =
+    std::cell::LazyCell::new(|| unsafe { (!(false)) && (true) && (true) });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -643,8 +643,8 @@ impl std_move_only_function_int__int__const_noexcept_ {
         std_move_only_function_int__int__const_noexcept_::__set_1_int__ptr__int__noexcept_int__ref__int__noexcept ( LvalueRef::bind(this ) , f , ) ;
     }
 }
-static mut __accepts_34: libcc2rs::LazyStatic<bool> =
-    libcc2rs::LazyStatic::new(|| unsafe { (!(false)) && (true) && (true) });
+static mut __accepts_34: std::cell::LazyCell<bool> =
+    std::cell::LazyCell::new(|| unsafe { (!(false)) && (true) && (true) });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -700,14 +700,14 @@ impl std_move_only_function_int__int__ {
         std_move_only_function_int__int__::__set_1_struct_Loud(LvalueRef::bind(this));
     }
 }
-static mut __accepts_38: libcc2rs::LazyStatic<bool> =
-    libcc2rs::LazyStatic::new(|| unsafe { (!(false)) && (true) && (true) });
-static mut __accepts_42: libcc2rs::LazyStatic<bool> =
-    libcc2rs::LazyStatic::new(|| unsafe { (!(false)) && (true) && (true) });
-static mut __accepts_46: libcc2rs::LazyStatic<bool> =
-    libcc2rs::LazyStatic::new(|| unsafe { (!(false)) && (false) && (false) });
-static mut __accepts_50: libcc2rs::LazyStatic<bool> =
-    libcc2rs::LazyStatic::new(|| unsafe { (!(false)) && (false) && (false) });
+static mut __accepts_38: std::cell::LazyCell<bool> =
+    std::cell::LazyCell::new(|| unsafe { (!(false)) && (true) && (true) });
+static mut __accepts_42: std::cell::LazyCell<bool> =
+    std::cell::LazyCell::new(|| unsafe { (!(false)) && (true) && (true) });
+static mut __accepts_46: std::cell::LazyCell<bool> =
+    std::cell::LazyCell::new(|| unsafe { (!(false)) && (false) && (false) });
+static mut __accepts_50: std::cell::LazyCell<bool> =
+    std::cell::LazyCell::new(|| unsafe { (!(false)) && (false) && (false) });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -804,8 +804,8 @@ impl std_move_only_function_int__const_Obj_ref__int__ {
         std_move_only_function_int__const_Obj_ref__int__::__set_1_int__Obj_ptr__int__const_int__Obj_ptr__int__const ( LvalueRef::bind(this ) , RvalueRef ::bind ( f ) , ) ;
     }
 }
-static mut __accepts_54: libcc2rs::LazyStatic<bool> =
-    libcc2rs::LazyStatic::new(|| unsafe { (!(false)) && (true) && (true) });
+static mut __accepts_54: std::cell::LazyCell<bool> =
+    std::cell::LazyCell::new(|| unsafe { (!(false)) && (true) && (true) });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -839,8 +839,8 @@ impl std_move_only_function_void__std_basic_string_char__std_char_traits_char___
 ;
 { } std_move_only_function_void__std_basic_string_char__std_char_traits_char___std_allocator_char____::__set_1_class__lambda_at_move_only_function_cpp_54_50__class__lambda_at_move_only_function_cpp_54_50_ ( LvalueRef::bind(this ) , RvalueRef ::bind ( f ) , ) ;
 } }
-static mut __accepts_58: libcc2rs::LazyStatic<bool> =
-    libcc2rs::LazyStatic::new(|| unsafe { (!(false)) && (true) && (true) });
+static mut __accepts_58: std::cell::LazyCell<bool> =
+    std::cell::LazyCell::new(|| unsafe { (!(false)) && (true) && (true) });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -852,18 +852,18 @@ return ;
 } unsafe fn __set_1_class__lambda_at_move_only_function_cpp_54_50__class__lambda_at_move_only_function_cpp_54_50_ ( this: LvalueRef<Self> , init: RvalueRef<FnPtr<fn(ParameterObject<Vec<libc::c_char> >,) -> i32 > >, ) { let this =  this.as_ptr() as *mut std_move_only_function_void__std_basic_string_char__std_char_traits_char___std_allocator_char____  ; let init =  init.as_ptr() as *mut FnPtr<fn(ParameterObject<Vec<libc::c_char> >,) -> i32 >  ; std_unique_ptr_std___cpp2rust_move_only_callable_void__std_basic_string_char__std_char_traits_char___std_allocator_char_____std_default_delete_std___cpp2rust_move_only_callable_void__std_basic_string_char__std_char_traits_char___std_allocator_char_____::reset ( LvalueRef::bind(&raw mut ( * this ) . __callable_ ) ,  base_ptr!({ let __p: *mut std___cpp2rust_move_only_callable_of__lambda_at_move_only_function_cpp_54_50____lambda_at_move_only_function_cpp_54_50__ref__void__std_basic_string_char__std_char_traits_char___std_allocator_char___  = Box::leak(Box::new(<std___cpp2rust_move_only_callable_of__lambda_at_move_only_function_cpp_54_50____lambda_at_move_only_function_cpp_54_50__ref__void__std_basic_string_char__std_char_traits_char___std_allocator_char___ >::zero_init())); std___cpp2rust_move_only_callable_of__lambda_at_move_only_function_cpp_54_50____lambda_at_move_only_function_cpp_54_50__ref__void__std_basic_string_char__std_char_traits_char___std_allocator_char___::constructor_1_1(__p, Tag::new() , RvalueRef::bind(init )) ;
 __p } , __base) as *mut std___cpp2rust_move_only_callable_void__std_basic_string_char__std_char_traits_char___std_allocator_char___   , ) ;
 } }
-pub static mut __cpp2rust_is_empty_callable_62: libcc2rs::LazyStatic<bool> =
-    libcc2rs::LazyStatic::new(|| unsafe { false });
-pub static mut __cpp2rust_is_empty_callable_63: libcc2rs::LazyStatic<bool> =
-    libcc2rs::LazyStatic::new(|| unsafe { false });
-pub static mut __cpp2rust_is_empty_callable_64: libcc2rs::LazyStatic<bool> =
-    libcc2rs::LazyStatic::new(|| unsafe { false });
-pub static mut __cpp2rust_is_empty_callable_65: libcc2rs::LazyStatic<bool> =
-    libcc2rs::LazyStatic::new(|| unsafe { false });
-pub static mut __cpp2rust_is_empty_callable_66: libcc2rs::LazyStatic<bool> =
-    libcc2rs::LazyStatic::new(|| unsafe { false });
-pub static mut __cpp2rust_is_empty_callable_67: libcc2rs::LazyStatic<bool> =
-    libcc2rs::LazyStatic::new(|| unsafe { false });
+pub static mut __cpp2rust_is_empty_callable_62: std::cell::LazyCell<bool> =
+    std::cell::LazyCell::new(|| unsafe { false });
+pub static mut __cpp2rust_is_empty_callable_63: std::cell::LazyCell<bool> =
+    std::cell::LazyCell::new(|| unsafe { false });
+pub static mut __cpp2rust_is_empty_callable_64: std::cell::LazyCell<bool> =
+    std::cell::LazyCell::new(|| unsafe { false });
+pub static mut __cpp2rust_is_empty_callable_65: std::cell::LazyCell<bool> =
+    std::cell::LazyCell::new(|| unsafe { false });
+pub static mut __cpp2rust_is_empty_callable_66: std::cell::LazyCell<bool> =
+    std::cell::LazyCell::new(|| unsafe { false });
+pub static mut __cpp2rust_is_empty_callable_67: std::cell::LazyCell<bool> =
+    std::cell::LazyCell::new(|| unsafe { false });
 #[repr(C)]
 #[derive(TypeTraits, CppRecord, Memberwise, MoveAssignable)]
 #[memberwise(copy_assign)]
@@ -2441,22 +2441,22 @@ impl MoveAssignable for std_unique_ptr_std___cpp2rust_move_only_callable_int__co
 impl MoveAssignable for std_unique_ptr_std___cpp2rust_move_only_callable_int__int___std_default_delete_std___cpp2rust_move_only_callable_int__int___ { unsafe fn move_assign(this: LvalueRef<Self>, _: RvalueRef<Self>) -> LvalueRef<Self> { unreachable!("std_unique_ptr_std___cpp2rust_move_only_callable_int__int___std_default_delete_std___cpp2rust_move_only_callable_int__int___::move_assign is never defined") } }
 impl MoveAssignable for std_unique_ptr_std___cpp2rust_move_only_callable_void__std_basic_string_char__std_char_traits_char___std_allocator_char_____std_default_delete_std___cpp2rust_move_only_callable_void__std_basic_string_char__std_char_traits_char___std_allocator_char_____ { unsafe fn move_assign(this: LvalueRef<Self>, _: RvalueRef<Self>) -> LvalueRef<Self> { unreachable!("std_unique_ptr_std___cpp2rust_move_only_callable_void__std_basic_string_char__std_char_traits_char___std_allocator_char_____std_default_delete_std___cpp2rust_move_only_callable_void__std_basic_string_char__std_char_traits_char___std_allocator_char_____::move_assign is never defined") } }
 pub unsafe fn __cpp2rust_init_globals() {
-    libcc2rs::LazyStatic::get(&raw mut __accepts_15);
-    libcc2rs::LazyStatic::get(&raw mut __accepts_19);
-    libcc2rs::LazyStatic::get(&raw mut __accepts_23);
-    libcc2rs::LazyStatic::get(&raw mut __accepts_27);
-    libcc2rs::LazyStatic::get(&raw mut __accepts_31);
-    libcc2rs::LazyStatic::get(&raw mut __accepts_34);
-    libcc2rs::LazyStatic::get(&raw mut __accepts_38);
-    libcc2rs::LazyStatic::get(&raw mut __accepts_42);
-    libcc2rs::LazyStatic::get(&raw mut __accepts_46);
-    libcc2rs::LazyStatic::get(&raw mut __accepts_50);
-    libcc2rs::LazyStatic::get(&raw mut __accepts_54);
-    libcc2rs::LazyStatic::get(&raw mut __accepts_58);
-    libcc2rs::LazyStatic::get(&raw mut __cpp2rust_is_empty_callable_62);
-    libcc2rs::LazyStatic::get(&raw mut __cpp2rust_is_empty_callable_63);
-    libcc2rs::LazyStatic::get(&raw mut __cpp2rust_is_empty_callable_64);
-    libcc2rs::LazyStatic::get(&raw mut __cpp2rust_is_empty_callable_65);
-    libcc2rs::LazyStatic::get(&raw mut __cpp2rust_is_empty_callable_66);
-    libcc2rs::LazyStatic::get(&raw mut __cpp2rust_is_empty_callable_67);
+    std::cell::LazyCell::force(&*&raw const __accepts_15);
+    std::cell::LazyCell::force(&*&raw const __accepts_19);
+    std::cell::LazyCell::force(&*&raw const __accepts_23);
+    std::cell::LazyCell::force(&*&raw const __accepts_27);
+    std::cell::LazyCell::force(&*&raw const __accepts_31);
+    std::cell::LazyCell::force(&*&raw const __accepts_34);
+    std::cell::LazyCell::force(&*&raw const __accepts_38);
+    std::cell::LazyCell::force(&*&raw const __accepts_42);
+    std::cell::LazyCell::force(&*&raw const __accepts_46);
+    std::cell::LazyCell::force(&*&raw const __accepts_50);
+    std::cell::LazyCell::force(&*&raw const __accepts_54);
+    std::cell::LazyCell::force(&*&raw const __accepts_58);
+    std::cell::LazyCell::force(&*&raw const __cpp2rust_is_empty_callable_62);
+    std::cell::LazyCell::force(&*&raw const __cpp2rust_is_empty_callable_63);
+    std::cell::LazyCell::force(&*&raw const __cpp2rust_is_empty_callable_64);
+    std::cell::LazyCell::force(&*&raw const __cpp2rust_is_empty_callable_65);
+    std::cell::LazyCell::force(&*&raw const __cpp2rust_is_empty_callable_66);
+    std::cell::LazyCell::force(&*&raw const __cpp2rust_is_empty_callable_67);
 }

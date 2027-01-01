@@ -840,10 +840,10 @@ impl std_map_int__int__std_less_int___std_allocator_std_pair_const_int__int___ {
         return;
     }
 }
-libcc2rs::shared_static!(
+thread_local!(
     pub static constructions_17: Value<i32> = Rc::new(RefCell::new(0));
 );
-libcc2rs::shared_static!(
+thread_local!(
     pub static moves_18: Value<i32> = Rc::new(RefCell::new(0));
 );
 #[derive(TypeTraits)]
@@ -999,7 +999,7 @@ pub fn test_21() {
     );
     assert!(constructions_17.with(|rc| *rc.borrow()) == 5);
 }
-libcc2rs::shared_static!(
+thread_local!(
     pub static live_22: Value<i32> = Rc::new(RefCell::new(0));
 );
 #[derive(TypeTraits)]

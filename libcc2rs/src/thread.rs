@@ -78,6 +78,11 @@ pub fn thread_id() -> u64 {
     THREAD_ID.get()
 }
 
+/// For a context, which another thread may switch to.
+pub fn set_thread_id(id: u64) {
+    THREAD_ID.set(id);
+}
+
 /// Lets the threads that wait for their turn run.
 pub fn yield_turn() {
     if !is_threaded() {
@@ -228,12 +233,22 @@ unsafe impl<T> Send for AssertSend<T> {}
 /// Starts a thread that runs f, and returns its number, or None if there can't
 /// be another.
 pub fn spawn_thread(f: impl FnOnce() + 'static) -> Option<u64> {
-    let id = {
+    spawn(f, None)
+}
+
+/// Runs f on another stack, as if it were in the thread with that number. The
+/// thread that calls it has to wait.
+pub fn spawn_context(f: impl FnOnce() + 'static, thread: u64) -> bool {
+    spawn(f, Some(thread)).is_some()
+}
+
+fn spawn(f: impl FnOnce() + 'static, context_of: Option<u64>) -> Option<u64> {
+    let id = context_of.unwrap_or_else(|| {
         let _no_handler = VolatileAccess::new();
         let mut turns = turns();
         turns.next_id += 1;
         turns.next_id - 1
-    };
+    });
     if !is_threaded() {
         // This may be the first thread.
         cancel::register(thread_id(), unsafe { libc::pthread_self() });
@@ -264,9 +279,11 @@ pub fn spawn_thread(f: impl FnOnce() + 'static) -> Option<u64> {
         wait_for_turn(turns());
         drop(no_handler);
         (f.0)();
-        run_thread_destructors();
-        destroy_thread_objects(id);
-        cancel::unregister(id);
+        if context_of.is_none() {
+            run_thread_destructors();
+            destroy_thread_objects(id);
+            cancel::unregister(id);
+        }
         let _no_handler = VolatileAccess::new();
         let mut turns = turns();
         turns.events += 1;
@@ -275,7 +292,9 @@ pub fn spawn_thread(f: impl FnOnce() + 'static) -> Option<u64> {
     set_mask();
     // The thread doesn't have the turn yet.
     let thread = spawned.ok()?;
-    cancel::register(id, thread.as_pthread_t() as libc::pthread_t);
+    if context_of.is_none() {
+        cancel::register(id, thread.as_pthread_t() as libc::pthread_t);
+    }
     Some(id)
 }
 

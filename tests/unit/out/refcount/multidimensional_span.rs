@@ -20,7 +20,7 @@ pub fn cmp_equal_0(mut t_: i32, mut u_: i32) -> bool {
     }
     panic!("ub: non-void function does not return a value")
 }
-libcc2rs::shared_static!(
+thread_local!(
     pub static dynamic_extent_1: Value<usize> = Rc::new(RefCell::new(-1_i32 as usize));
 );
 impl std_extents_unsigned_long__18446744073709551615__18446744073709551615_ {
@@ -1015,7 +1015,7 @@ impl Default for std_extents_int_ {
         }
     }
 }
-libcc2rs::shared_static!(
+thread_local!(
     pub static __cpp2rust_static_size_4: Value<usize> =
         Rc::new(RefCell::new(18446744073709551615 as usize));
 );

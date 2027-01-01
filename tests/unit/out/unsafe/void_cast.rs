@@ -211,11 +211,11 @@ pub unsafe fn unused_ref_param_2(x: LvalueRef<Const<NonTrivial>>) {
     let x = x.as_ptr() as *const NonTrivial;
 }
 pub unsafe fn unused_ptr_param_3(mut p: *const NonTrivial) {}
-pub static mut side_effect_counter_4: libcc2rs::LazyStatic<i32> =
-    libcc2rs::LazyStatic::new(|| unsafe { 0 });
+pub static mut side_effect_counter_4: std::cell::LazyCell<i32> =
+    std::cell::LazyCell::new(|| unsafe { 0 });
 pub unsafe fn bump_and_return_5() -> i32 {
-    (*libcc2rs::LazyStatic::get(&raw mut side_effect_counter_4)).prefix_inc();
-    return *libcc2rs::LazyStatic::get(&raw mut side_effect_counter_4);
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut side_effect_counter_4)).prefix_inc();
+    return *std::cell::LazyCell::force_mut(&mut *&raw mut side_effect_counter_4);
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -271,12 +271,12 @@ unsafe fn main_0() -> i32 {
     assert!((w) == (3));
     assert!((counter) == (3));
     &(bump_and_return_5());
-    assert!((*libcc2rs::LazyStatic::get(&raw mut side_effect_counter_4)) == (1));
+    assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut side_effect_counter_4)) == (1));
     let mut v: i32 = {
         &(bump_and_return_5());
         99
     };
-    assert!((*libcc2rs::LazyStatic::get(&raw mut side_effect_counter_4)) == (2));
+    assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut side_effect_counter_4)) == (2));
     assert!((v) == (99));
     {};
     {};
@@ -291,9 +291,9 @@ unsafe fn main_0() -> i32 {
     };
     assert!((err) == (7));
     assert!((chosen) == (123));
-    assert!((*libcc2rs::LazyStatic::get(&raw mut side_effect_counter_4)) == (2));
-    assert!((*libcc2rs::LazyStatic::get(&raw mut side_effect_counter_4)) == (2));
-    assert!((*libcc2rs::LazyStatic::get(&raw mut side_effect_counter_4)) == (2));
+    assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut side_effect_counter_4)) == (2));
+    assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut side_effect_counter_4)) == (2));
+    assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut side_effect_counter_4)) == (2));
     let mut storage: i32 = 11;
     let mut p: *mut i32 = &mut storage as *mut i32;
     let mut arr: [i32; 3] = [1, 2, 3];
@@ -323,5 +323,5 @@ unsafe fn main_0() -> i32 {
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {
-    libcc2rs::LazyStatic::get(&raw mut side_effect_counter_4);
+    std::cell::LazyCell::force(&*&raw const side_effect_counter_4);
 }

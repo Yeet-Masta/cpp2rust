@@ -1239,7 +1239,7 @@ impl std_runtime_error {
         });
     }
 }
-static mut kWords_28: libcc2rs::LazyStatic<usize> = libcc2rs::LazyStatic::new(|| unsafe {
+static mut kWords_28: std::cell::LazyCell<usize> = std::cell::LazyCell::new(|| unsafe {
     (if (8_u64) == (0_u64) {
         1_u64
     } else {
@@ -2771,7 +2771,7 @@ pub unsafe fn operator_shl_43(os: LvalueRef<Stream>, mut o: Op) -> LvalueRef<Str
         &mut (*{
             (*os).put_str(
                 ::std::ffi::CStr::from_ptr(
-                    ((*libcc2rs::LazyStatic::get(&raw mut n_44))[(o as i32) as usize])
+                    ((*std::cell::LazyCell::force_mut(&mut *&raw mut n_44))[(o as i32) as usize])
                         as *const libc::c_char,
                 )
                 .to_bytes(),
@@ -2780,8 +2780,8 @@ pub unsafe fn operator_shl_43(os: LvalueRef<Stream>, mut o: Op) -> LvalueRef<Str
         }),
     );
 }
-static mut n_44: libcc2rs::LazyStatic<[*const libc::c_char; 12]> =
-    libcc2rs::LazyStatic::new(|| unsafe {
+static mut n_44: std::cell::LazyCell<[*const libc::c_char; 12]> =
+    std::cell::LazyCell::new(|| unsafe {
         [
             c"push".as_ptr(),
             c"add".as_ptr(),
@@ -3099,7 +3099,7 @@ impl Vm {
             let mut __decomp_47: Insn = *match ({ (*this).pc_.postfix_inc() },) {
                 (mut __tmp_21,) => &*(*p).element(__tmp_21),
             };
-            (*libcc2rs::LazyStatic::get(&raw mut table__45))[__decomp_47.op as usize]
+            (*std::cell::LazyCell::force_mut(&mut *&raw mut table__45))[__decomp_47.op as usize]
                 .call(LvalueRef::bind(&mut (*this)), __decomp_47.arg);
         }
     }
@@ -3181,9 +3181,9 @@ impl Vm {
         };
     }
 }
-static mut table__45: libcc2rs::LazyStatic<
+static mut table__45: std::cell::LazyCell<
     [MemberFunctionPointer<Option<unsafe fn(LvalueRef<Vm>, i32)>>; 12],
-> = libcc2rs::LazyStatic::new(|| unsafe {
+> = std::cell::LazyCell::new(|| unsafe {
     [
         MemberFunctionPointer::new(Some(Vm::push as unsafe fn(LvalueRef<Vm>, i32))),
         MemberFunctionPointer::new(Some(
@@ -3587,14 +3587,14 @@ pub unsafe fn crc_53(s: LvalueRef<Const<Vec<libc::c_char>>>) -> u32 {
         ) {
             let mut ch: u8 = (*((Indirection::indirection((&mut __begin1).bind_lvalue_const()))
                 .as_ptr() as *const libc::c_char)) as u8;
-            c = ((*libcc2rs::LazyStatic::get(&raw mut t_54))
+            c = ((*std::cell::LazyCell::force_mut(&mut *&raw mut t_54))
                 [(((c) ^ (ch as u32)) & (255_u32)) as usize])
                 ^ ((c) >> (8));
         }
     }
     return !c;
 }
-static mut t_54: libcc2rs::LazyStatic<[u32; 256]> = libcc2rs::LazyStatic::new(|| unsafe {
+static mut t_54: std::cell::LazyCell<[u32; 256]> = std::cell::LazyCell::new(|| unsafe {
     {
         let mut __v: [u32; 256] = ZeroInitialization::zero_init();
         FnPtr::<fn(*mut [u32; 256])>::new(|__return: *mut [u32; 256]| unsafe {
@@ -3946,7 +3946,7 @@ pub unsafe fn type_info_of_31(mut name: *const libc::c_char) -> LvalueRef<Const<
         throwing___throw_bad_typeid_57();
     }
     {
-        let mut node: *mut Node_55 = *libcc2rs::LazyStatic::get(&raw mut first_56);
+        let mut node: *mut Node_55 = *std::cell::LazyCell::force_mut(&mut *&raw mut first_56);
         'loop_: while !((node).is_null()) {
             'for_body: {
                 if (libc::strcmp(
@@ -3960,15 +3960,15 @@ pub unsafe fn type_info_of_31(mut name: *const libc::c_char) -> LvalueRef<Const<
             node = (*node).next;
         }
     }
-    (*libcc2rs::LazyStatic::get(&raw mut first_56)) = {
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut first_56)) = {
         let __p: *mut Node_55 = Box::leak(Box::new(<Node_55>::zero_init()));
         {
             std_type_info::constructor_1(&raw mut (*__p).info, name);
-            (&raw mut (*__p).next).write(*libcc2rs::LazyStatic::get(&raw mut first_56));
+            (&raw mut (*__p).next).write(*std::cell::LazyCell::force_mut(&mut *&raw mut first_56));
         };
         __p
     };
-    return LvalueRef::bind(&(*(*libcc2rs::LazyStatic::get(&raw mut first_56))).info);
+    return LvalueRef::bind(&(*(*std::cell::LazyCell::force_mut(&mut *&raw mut first_56))).info);
 }
 pub unsafe fn throwing___throw_invalid_argument_58(mut what: *const libc::c_char) {
     ::libcc2rs::throw_unsafe(
@@ -4207,8 +4207,8 @@ pub struct Node_55 {
     pub info: std_type_info,
     pub next: *mut Node_55,
 }
-static mut first_56: libcc2rs::LazyStatic<*mut Node_55> =
-    libcc2rs::LazyStatic::new(|| unsafe { std::ptr::null_mut() });
+static mut first_56: std::cell::LazyCell<*mut Node_55> =
+    std::cell::LazyCell::new(|| unsafe { std::ptr::null_mut() });
 pub struct OrphanRuleMarker;
 impl
     Cpp17EmplaceConstructible<
@@ -4310,6 +4310,6 @@ impl CopyAssignable for std_bitset_8__reference {
 impl CopyAssignable for std_function_std_basic_string_char__std_char_traits_char___std_allocator_char____const_void_ptr__ { unsafe fn copy_assign(this: LvalueRef<Self>, _: LvalueRef<Const<Self>>) -> LvalueRef<Self> { unreachable!("std_function_std_basic_string_char__std_char_traits_char___std_allocator_char____const_void_ptr__::copy_assign is never defined") } }
 impl MoveAssignable for std_function_std_basic_string_char__std_char_traits_char___std_allocator_char____const_void_ptr__ { unsafe fn move_assign(this: LvalueRef<Self>, _: RvalueRef<Self>) -> LvalueRef<Self> { unreachable!("std_function_std_basic_string_char__std_char_traits_char___std_allocator_char____const_void_ptr__::move_assign is never defined") } }
 pub unsafe fn __cpp2rust_init_globals() {
-    libcc2rs::LazyStatic::get(&raw mut kWords_28);
-    libcc2rs::LazyStatic::get(&raw mut table__45);
+    std::cell::LazyCell::force(&*&raw const kWords_28);
+    std::cell::LazyCell::force(&*&raw const table__45);
 }

@@ -40,16 +40,16 @@ pub struct p4_object_expression_sequenced_first_HasValue {
     #[offset(0)]
     pub value: i32,
 }
-libcc2rs::shared_static!(
+thread_local!(
     pub static sequence_1: Value<i32> = Rc::new(RefCell::new(0_i32));
 );
-libcc2rs::shared_static!(
+thread_local!(
     pub static object_stamp_2: Value<i32> = Rc::new(RefCell::new(0_i32));
 );
-libcc2rs::shared_static!(
+thread_local!(
     pub static member_stamp_3: Value<i32> = Rc::new(RefCell::new(0_i32));
 );
-libcc2rs::shared_static!(
+thread_local!(
     pub static object_4: Value<p4_object_expression_sequenced_first_HasValue> = Rc::new(
         RefCell::new(p4_object_expression_sequenced_first_HasValue { value: 7 }),
     );
@@ -107,10 +107,10 @@ pub fn test_8() {
     assert!({ (*obj.borrow()).second } == 5);
     assert!({ (*obj.borrow()).first } == 3);
 }
-libcc2rs::shared_static!(
+thread_local!(
     pub static copyCount_9: Value<i32> = Rc::new(RefCell::new(0));
 );
-libcc2rs::shared_static!(
+thread_local!(
     pub static moveCount_10: Value<i32> = Rc::new(RefCell::new(0));
 );
 #[derive(TypeTraits)]

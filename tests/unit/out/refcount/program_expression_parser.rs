@@ -7539,7 +7539,7 @@ impl lang_Printer {
         });
     }
 }
-libcc2rs::shared_static!(
+thread_local!(
     static p_50 : Value<std_map_std_basic_string_char___int__std_less_std_basic_string_char____std_allocator_std_pair_const_std_basic_string_char___int___ > = { let __static: Value<std_map_std_basic_string_char___int__std_less_std_basic_string_char____std_allocator_std_pair_const_std_basic_string_char___int___ > = libcc2rs::take_static_value() ; libcc2rs::register_static_destructor(|| Destructible::destroy(ReferenceBinding::bind_lvalue(p_50.with(Value::clone).as_pointer()))); __static } ;
 );
 static p_50_guard: libcc2rs::StaticGuard = libcc2rs::StaticGuard::new();
@@ -8215,7 +8215,7 @@ pub struct Node_54 {
     #[byte_size(8)]
     pub next: Ptr<Node_54>,
 }
-libcc2rs::shared_static!(
+thread_local!(
     static first_55: Value<Ptr<Node_54>> = Rc::new(RefCell::new(Ptr::<Node_54>::null()));
 );
 impl Swappable

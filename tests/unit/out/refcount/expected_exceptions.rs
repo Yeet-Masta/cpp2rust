@@ -282,18 +282,18 @@ impl std_expected_Obj_1__true___Obj_2__true__ {
         });
     }
 }
-libcc2rs::shared_static!(
+thread_local!(
     static copies__6: Value<bool> = Rc::new(RefCell::new((true) && (true)));
 );
-libcc2rs::shared_static!(
+thread_local!(
     static moves__9: Value<bool> = Rc::new(RefCell::new((true) && (true)));
 );
-libcc2rs::shared_static!(
+thread_local!(
     static copy_assigns__12: Value<bool> = Rc::new(RefCell::new(
         (true) && (true) && (true) && ((true) || (true)),
     ));
 );
-libcc2rs::shared_static!(
+thread_local!(
     static move_assigns__17: Value<bool> = Rc::new(RefCell::new(
         (true) && (true) && (true) && ((true) || (true)),
     ));
@@ -719,18 +719,18 @@ impl std_expected_Obj_1__false___Obj_2__true__ {
         });
     }
 }
-libcc2rs::shared_static!(
+thread_local!(
     static copies__25: Value<bool> = Rc::new(RefCell::new((true) && (true)));
 );
-libcc2rs::shared_static!(
+thread_local!(
     static moves__27: Value<bool> = Rc::new(RefCell::new((true) && (true)));
 );
-libcc2rs::shared_static!(
+thread_local!(
     static copy_assigns__29: Value<bool> = Rc::new(RefCell::new(
         (true) && (true) && (true) && ((false) || (true)),
     ));
 );
-libcc2rs::shared_static!(
+thread_local!(
     static move_assigns__32: Value<bool> = Rc::new(RefCell::new(
         (true) && (true) && (true) && ((false) || (true)),
     ));
@@ -1159,18 +1159,18 @@ impl std_expected_Obj_1__true___Obj_2__false__ {
         });
     }
 }
-libcc2rs::shared_static!(
+thread_local!(
     static copies__38: Value<bool> = Rc::new(RefCell::new((true) && (true)));
 );
-libcc2rs::shared_static!(
+thread_local!(
     static moves__40: Value<bool> = Rc::new(RefCell::new((true) && (true)));
 );
-libcc2rs::shared_static!(
+thread_local!(
     static copy_assigns__42: Value<bool> = Rc::new(RefCell::new(
         (true) && (true) && (true) && ((true) || (false)),
     ));
 );
-libcc2rs::shared_static!(
+thread_local!(
     static move_assigns__45: Value<bool> = Rc::new(RefCell::new(
         (true) && (true) && (true) && ((true) || (false)),
     ));
@@ -1509,7 +1509,7 @@ impl MoveAssignable for std_expected_Obj_1__true___Obj_2__false__ {
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(1)]
 pub struct std_unexpect_t {}
-libcc2rs::shared_static!(
+thread_local!(
     pub static unexpect_20: Value<std_unexpect_t> =
         Rc::new(RefCell::new(<std_unexpect_t>::default()));
 );
@@ -2131,7 +2131,7 @@ impl std_runtime_error {
         });
     }
 }
-libcc2rs::shared_static!(
+thread_local!(
     pub static budget_52: Value<i32> = Rc::new(RefCell::new(100));
 );
 #[derive(TypeTraits)]

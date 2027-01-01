@@ -33,7 +33,7 @@ impl Destructible for Counted {
         (*live_0.with(Value::clone).borrow_mut()).prefix_dec();
     }
 }
-libcc2rs::shared_static!(
+thread_local!(
     pub static live_0: Value<i32> = Rc::new(RefCell::new(0));
 );
 #[derive(TypeTraits)]

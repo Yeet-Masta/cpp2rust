@@ -107,7 +107,7 @@ pub fn localeconv_0() -> Ptr<lconv> {
     (*result_1.with(Value::clone).borrow_mut()).int_n_sign_posn = libcc2rs::c_locale_number(13);
     return result_1.with(|v| v.as_pointer());
 }
-libcc2rs::shared_static!(
+thread_local!(
     static result_1: Value<lconv> = <Value<lconv>>::default();
 );
 #[derive(Clone, CppRecord, VaArg, Trivial)]

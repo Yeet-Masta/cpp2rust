@@ -21,6 +21,12 @@
 #define sigwaitinfo(set, info) __system_sigwaitinfo(set, info)
 #define sigtimedwait(set, info, time) __system_sigtimedwait(set, info, time)
 #define sigqueue(pid, sig, value) __system_sigqueue(pid, sig, value)
+#define sigaltstack(stack, old) __system_sigaltstack(stack, old)
+#define sigisemptyset(set) __system_sigisemptyset(set)
+#define sigandset(set, left, right) __system_sigandset(set, left, right)
+#define sigorset(set, left, right) __system_sigorset(set, left, right)
+#define sigset(sig, handler) __system_sigset(sig, handler)
+#define psiginfo(info, text) __system_psiginfo(info, text)
 #include_next <signal.h>
 #undef sigaction
 #undef sigemptyset
@@ -36,6 +42,12 @@
 #undef sigwaitinfo
 #undef sigtimedwait
 #undef sigqueue
+#undef sigaltstack
+#undef sigisemptyset
+#undef sigandset
+#undef sigorset
+#undef sigset
+#undef psiginfo
 
 #ifdef __USE_POSIX
 #include <errno.h>
@@ -63,12 +75,19 @@ int __cpp2rust_sigwait(unsigned long set, int *sig);
 int __cpp2rust_sigtimedwait(unsigned long set, long sec, long nsec,
                             long *fields);
 int __cpp2rust_sigqueue(int pid, int sig, unsigned long value);
+// The value is the address, the band or the process of the signal.
+void __cpp2rust_psiginfo(const char *text, int sig, int code, long value,
+                         unsigned uid, int status);
+// Changes the stack if has_new isn't 0.
+int __cpp2rust_sigaltstack(int has_new, void *stack, int flags,
+                           unsigned long size, void **old, int *old_flags,
+                           unsigned long *old_size);
 #ifdef __cplusplus
 }
 #endif
 
 // Not a system header, even if one includes it.
-# 72 "signal.h"
+# 91 "signal.h"
 #if defined __USE_POSIX199309 || defined __USE_XOPEN_EXTENDED
 // The handlers of signals with SA_SIGINFO.
 static void (*__cpp2rust_actions[65])(int, siginfo_t *, void *);
@@ -156,6 +175,33 @@ inline int sigismember(const sigset_t *set, int sig) {
   }
   return (set->__val[0] >> (sig - 1)) & 1;
 }
+
+#ifdef __USE_GNU
+inline int sigisemptyset(const sigset_t *set) {
+  for (unsigned i = 0; i < sizeof(set->__val) / sizeof(set->__val[0]); ++i) {
+    if (set->__val[i]) {
+      return 0;
+    }
+  }
+  return 1;
+}
+
+inline int sigandset(sigset_t *set, const sigset_t *left,
+                     const sigset_t *right) {
+  for (unsigned i = 0; i < sizeof(set->__val) / sizeof(set->__val[0]); ++i) {
+    set->__val[i] = left->__val[i] & right->__val[i];
+  }
+  return 0;
+}
+
+inline int sigorset(sigset_t *set, const sigset_t *left,
+                    const sigset_t *right) {
+  for (unsigned i = 0; i < sizeof(set->__val) / sizeof(set->__val[0]); ++i) {
+    set->__val[i] = left->__val[i] | right->__val[i];
+  }
+  return 0;
+}
+#endif
 
 inline int pthread_sigmask(int how, const sigset_t *set, sigset_t *old) {
   int error = 0;
@@ -259,6 +305,67 @@ static inline int sigaction(int sig, const struct sigaction *act,
   }
   return 0;
 }
+
+#if defined __USE_XOPEN_EXTENDED || defined __USE_XOPEN2K8
+static inline int sigaltstack(const stack_t *stack, stack_t *old) {
+  void *old_stack;
+  int old_flags;
+  unsigned long old_size;
+  int result = __cpp2rust_sigaltstack(
+      stack != 0, stack ? stack->ss_sp : 0, stack ? stack->ss_flags : 0,
+      stack ? stack->ss_size : 0, &old_stack, &old_flags, &old_size);
+  if (result == 0 && old) {
+    old->ss_sp = old_stack;
+    old->ss_flags = old_flags;
+    old->ss_size = old_size;
+  }
+  return result;
+}
+#endif
+
+#ifdef __USE_XOPEN_EXTENDED
+static inline __sighandler_t sigset(int sig, __sighandler_t handler) {
+  sigset_t set;
+  sigset_t old_set;
+  sigemptyset(&set);
+  if (sigaddset(&set, sig) < 0) {
+    return SIG_ERR;
+  }
+  struct sigaction action;
+  // SIG_HOLD
+  if (handler == (__sighandler_t)2) {
+    if (sigprocmask(SIG_BLOCK, &set, &old_set) < 0 ||
+        sigaction(sig, 0, &action) < 0) {
+      return SIG_ERR;
+    }
+  } else {
+    struct sigaction new_action;
+    new_action.sa_handler = handler;
+    new_action.sa_flags = 0;
+    sigemptyset(&new_action.sa_mask);
+    if (sigaction(sig, &new_action, &action) < 0 ||
+        sigprocmask(SIG_UNBLOCK, &set, &old_set) < 0) {
+      return SIG_ERR;
+    }
+  }
+  return sigismember(&old_set, sig) ? (__sighandler_t)2 : action.sa_handler;
+}
+#endif
+
+#ifdef __USE_XOPEN2K8
+static inline void psiginfo(const siginfo_t *info, const char *text) {
+  int sig = info->si_signo;
+  long value = info->si_pid;
+  if (sig == SIGPOLL) {
+    value = info->si_band;
+  } else if (sig == SIGILL || sig == SIGFPE || sig == SIGSEGV ||
+             sig == SIGBUS) {
+    value = (long)info->si_addr;
+  }
+  __cpp2rust_psiginfo(text, sig, info->si_code, value, info->si_uid,
+                      sig == SIGCHLD ? info->si_status : 0);
+}
+#endif
 #ifdef __cplusplus
 }
 #endif

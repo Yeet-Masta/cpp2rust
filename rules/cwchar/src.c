@@ -128,3 +128,5 @@ int f51(wchar_t a0) { return __cpp2rust_wcwidth(a0); }
 wint_t f52(FILE *a0) { return (fgetwc)(a0); }
 
 wint_t f53(wint_t a0, FILE *a1) { return (ungetwc)(a0, a1); }
+
+FILE *f54(wchar_t **a0, size_t *a1) { return open_wmemstream(a0, a1); }

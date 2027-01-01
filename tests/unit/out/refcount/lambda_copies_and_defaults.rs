@@ -937,7 +937,7 @@ fn main_0() -> i32 {
     );
     return 0;
 }
-libcc2rs::shared_static!(
+thread_local!(
     static n_15: Value<i32> = Rc::new(RefCell::new(0));
 );
 impl Swappable for std___cpp2rust_tree_iterator_int__true_ {

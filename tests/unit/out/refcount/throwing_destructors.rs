@@ -448,7 +448,7 @@ impl Destructible for Arr {
         printf!(b"~A%d ", field!(this, i).read());
     }
 }
-libcc2rs::shared_static!(
+thread_local!(
     pub static left_1: Value<i32> = Rc::new(RefCell::new(0));
 );
 pub fn main() {

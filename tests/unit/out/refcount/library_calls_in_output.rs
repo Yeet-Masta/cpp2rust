@@ -23,7 +23,7 @@ pub fn operator_shl_0(os: LvalueRef<Stream>, mut o: O) -> LvalueRef<Stream> {
         (os).clone()
     });
 }
-libcc2rs::shared_static!(
+thread_local!(
     static n_1: Value<Box<[Ptr<i8>]>> = Rc::new(RefCell::new(Box::<[_]>::from([
         Ptr::<i8>::from_string_literal(b"a"),
         Ptr::<i8>::from_string_literal(b"b"),

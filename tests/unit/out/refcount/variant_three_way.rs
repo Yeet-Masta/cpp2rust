@@ -30,7 +30,7 @@ pub fn __invoke_1(f: RvalueRef<FnPtr<Generic>>, args: LvalueRef<i32>) -> i32 {
     }
     panic!("ub: non-void function does not return a value")
 }
-libcc2rs::shared_static!(
+thread_local!(
     pub static variant_npos_2: Value<usize> = Rc::new(RefCell::new(-1_i32 as usize));
 );
 impl std_variant_int__double_ {
@@ -55,16 +55,16 @@ impl std_variant_int__double_ {
         .write(Ptr::alloc(value.read()));
     }
 }
-libcc2rs::shared_static!(
+thread_local!(
     static __copies_5: Value<bool> = Rc::new(RefCell::new((true) && (true)));
 );
-libcc2rs::shared_static!(
+thread_local!(
     static __moves_8: Value<bool> = Rc::new(RefCell::new((true) && (true)));
 );
-libcc2rs::shared_static!(
+thread_local!(
     static __copy_assigns_11: Value<bool> = Rc::new(RefCell::new((true) && ((true) && (true))));
 );
-libcc2rs::shared_static!(
+thread_local!(
     static __move_assigns_14: Value<bool> = Rc::new(RefCell::new((true) && ((true) && (true))));
 );
 #[derive(TypeTraits)]
@@ -150,7 +150,7 @@ impl Destructible for std_variant_int__double_ {
         };
     }
 }
-libcc2rs::shared_static!(
+thread_local!(
     pub static variant_size_v_17: Value<usize> = Rc::new(RefCell::new((2 as u64) as usize));
 );
 #[derive(TypeTraits, CppRecord, Destructible, TriviallyDestructible)]

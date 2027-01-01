@@ -362,8 +362,8 @@ impl std_hash_std_basic_string_view_char__std_char_traits_char___ {
         };
     }
 }
-pub static mut npos_17: libcc2rs::LazyStatic<usize> =
-    libcc2rs::LazyStatic::new(|| unsafe { -1_i32 as usize });
+pub static mut npos_17: std::cell::LazyCell<usize> =
+    std::cell::LazyCell::new(|| unsafe { -1_i32 as usize });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -1597,14 +1597,15 @@ pub struct std___cpp2rust_hash_node_std_pair_const_std_basic_string_view_char__s
 }
 pub unsafe fn __cpp2rust_next_bucket_count_36(mut n: usize) -> usize {
     if (n) < (14_usize) {
-        return (*libcc2rs::LazyStatic::get(&raw mut small_37))[n] as usize;
+        return (*std::cell::LazyCell::force_mut(&mut *&raw mut small_37))[n] as usize;
     }
     let mut count: usize = (::std::mem::size_of::<[u32; 239]>() as usize)
         .wrapping_div(::std::mem::size_of::<u32>() as usize);
     let mut first: usize = 0_usize;
     'loop_: while (count) > (0_usize) {
         let mut half: usize = (count).wrapping_div(2_usize);
-        if ((*libcc2rs::LazyStatic::get(&raw mut primes_38))[(first).wrapping_add(half)] as usize)
+        if ((*std::cell::LazyCell::force_mut(&mut *&raw mut primes_38))[(first).wrapping_add(half)]
+            as usize)
             < (n)
         {
             first = (first).wrapping_add((half).wrapping_add(1_usize));
@@ -1617,7 +1618,7 @@ pub unsafe fn __cpp2rust_next_bucket_count_36(mut n: usize) -> usize {
         < ((::std::mem::size_of::<[u32; 239]>() as usize)
             .wrapping_div(::std::mem::size_of::<u32>() as usize))
     {
-        (*libcc2rs::LazyStatic::get(&raw mut primes_38))[first] as usize
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut primes_38))[first] as usize
     } else {
         (n) | (1_usize)
     };
@@ -1879,13 +1880,13 @@ std___cpp2rust_hash_table_std_basic_string_view_char__std_char_traits_char____st
 } else { std___cpp2rust_hash_table_std_basic_string_view_char__std_char_traits_char____std_pair_const_std_basic_string_view_char__std_char_traits_char____int___std___cpp2rust_key_of_map_std_basic_string_view_char__std_char_traits_char____int___std_hash_std_basic_string_view_char__std_char_traits_char_____std_equal_to_std_basic_string_view_char__std_char_traits_char_____std_allocator_std_pair_const_std_basic_string_view_char__std_char_traits_char____int____true_::__take ( LvalueRef::bind(this ) , LvalueRef ::bind ( other ) , ) ;
 } } return LvalueRef ::bind ( & mut ( * this ) ) ;
 } }
-static mut small_37: libcc2rs::LazyStatic<[u32; 14]> = libcc2rs::LazyStatic::new(|| unsafe {
+static mut small_37: std::cell::LazyCell<[u32; 14]> = std::cell::LazyCell::new(|| unsafe {
     [
         1_u32, 2_u32, 2_u32, 3_u32, 5_u32, 5_u32, 7_u32, 7_u32, 11_u32, 11_u32, 11_u32, 11_u32,
         13_u32, 13_u32,
     ]
 });
-static mut primes_38: libcc2rs::LazyStatic<[u32; 239]> = libcc2rs::LazyStatic::new(|| unsafe {
+static mut primes_38: std::cell::LazyCell<[u32; 239]> = std::cell::LazyCell::new(|| unsafe {
     [
         17_u32,
         19_u32,
@@ -2147,9 +2148,9 @@ std___cpp2rust_hash_table_std_basic_string_view_char__std_char_traits_char____st
 } pub unsafe fn constructor_3(this: *mut Self, _a0: LvalueRef<Const<std_unordered_map_std_basic_string_view_char__std_char_traits_char____int__std_hash_std_basic_string_view_char__std_char_traits_char_____std_equal_to_std_basic_string_view_char__std_char_traits_char_____std_allocator_std_pair_const_std_basic_string_view_char__std_char_traits_char____int___ >>, ) { let _a0 =  _a0.as_ptr() as *const std_unordered_map_std_basic_string_view_char__std_char_traits_char____int__std_hash_std_basic_string_view_char__std_char_traits_char_____std_equal_to_std_basic_string_view_char__std_char_traits_char_____std_allocator_std_pair_const_std_basic_string_view_char__std_char_traits_char____int___  ; std___cpp2rust_hash_table_std_basic_string_view_char__std_char_traits_char____std_pair_const_std_basic_string_view_char__std_char_traits_char____int___std___cpp2rust_key_of_map_std_basic_string_view_char__std_char_traits_char____int___std_hash_std_basic_string_view_char__std_char_traits_char_____std_equal_to_std_basic_string_view_char__std_char_traits_char_____std_allocator_std_pair_const_std_basic_string_view_char__std_char_traits_char____int____true_::constructor_13(&raw mut (*this).__base, LvalueRef::bind(& ( * _a0 ) . __base )) ;
 } pub unsafe fn constructor_4(this: *mut Self, _a0: RvalueRef<std_unordered_map_std_basic_string_view_char__std_char_traits_char____int__std_hash_std_basic_string_view_char__std_char_traits_char_____std_equal_to_std_basic_string_view_char__std_char_traits_char_____std_allocator_std_pair_const_std_basic_string_view_char__std_char_traits_char____int___ >, ) { let _a0 =  _a0.as_ptr() as *mut std_unordered_map_std_basic_string_view_char__std_char_traits_char____int__std_hash_std_basic_string_view_char__std_char_traits_char_____std_equal_to_std_basic_string_view_char__std_char_traits_char_____std_allocator_std_pair_const_std_basic_string_view_char__std_char_traits_char____int___  ; std___cpp2rust_hash_table_std_basic_string_view_char__std_char_traits_char____std_pair_const_std_basic_string_view_char__std_char_traits_char____int___std___cpp2rust_key_of_map_std_basic_string_view_char__std_char_traits_char____int___std_hash_std_basic_string_view_char__std_char_traits_char_____std_equal_to_std_basic_string_view_char__std_char_traits_char_____std_allocator_std_pair_const_std_basic_string_view_char__std_char_traits_char____int____true_::constructor_15(&raw mut (*this).__base, RvalueRef::bind(& mut ( * _a0 ) . __base )) ;
 } }
-pub static mut kName_40: libcc2rs::LazyStatic<
+pub static mut kName_40: std::cell::LazyCell<
     Box<std_basic_string_view_char__std_char_traits_char__>,
-> = libcc2rs::LazyStatic::new(|| unsafe {
+> = std::cell::LazyCell::new(|| unsafe {
     {
         let mut __v: Box<std_basic_string_view_char__std_char_traits_char__> =
             Box::new(ZeroInitialization::zero_init());
@@ -2473,7 +2474,7 @@ pub unsafe fn strings_47() {
             temporary!(__tmp_16 = CxxAllocator::zero_init());
             basic_string_construct_48(
                 text,
-                LvalueRef::bind(&(*&mut **libcc2rs::LazyStatic::get(&raw mut kName_40))),
+                LvalueRef::bind(&(*&mut **std::cell::LazyCell::force_mut(&mut *&raw mut kName_40))),
                 LvalueRef::bind(&mut __tmp_16),
             )
         }
@@ -2531,12 +2532,15 @@ pub unsafe fn strings_47() {
     assert!(
         ((basic_string_compare_53(
             LvalueRef::bind(&text),
-            LvalueRef::bind(&(*&mut **libcc2rs::LazyStatic::get(&raw mut kName_40))),
+            LvalueRef::bind(&(*&mut **std::cell::LazyCell::force_mut(&mut *&raw mut kName_40))),
         )) < (0))
             && ({
                 let _a: std_basic_string_view_char__std_char_traits_char__ =
                     basic_string_convert_43(LvalueRef::bind(&text));
-                operator_ne_23(_a, *&mut **libcc2rs::LazyStatic::get(&raw mut kName_40))
+                operator_ne_23(
+                    _a,
+                    *&mut **std::cell::LazyCell::force_mut(&mut *&raw mut kName_40),
+                )
             })
     );
     let mut back: std_basic_string_view_char__std_char_traits_char__ =
@@ -2569,14 +2573,17 @@ pub unsafe fn strings_47() {
     assert!({
         let _a: std_basic_string_view_char__std_char_traits_char__ =
             basic_string_convert_43(LvalueRef::bind(&text));
-        operator_eq_21(_a, *&mut **libcc2rs::LazyStatic::get(&raw mut kName_40))
+        operator_eq_21(
+            _a,
+            *&mut **std::cell::LazyCell::force_mut(&mut *&raw mut kName_40),
+        )
     });
     match ((({
         let _out: *mut Stream = &mut (*match ((({
             let _out: *mut Stream = &mut (*libcc2rs::cout_unsafe());
             operator_shl_27(
                 LvalueRef::bind(_out),
-                *&mut **libcc2rs::LazyStatic::get(&raw mut kName_40),
+                *&mut **std::cell::LazyCell::force_mut(&mut *&raw mut kName_40),
             )
         })
         .as_ptr() as *mut Stream) as *mut Stream,)
@@ -2897,6 +2904,6 @@ impl Constructor<(RvalueRef<Self >,)> for std___cpp2rust_tree_iterator_std_pair_
 impl Constructor<(RvalueRef<Self >,)> for std___cpp2rust_hash_iterator_std_pair_const_std_basic_string_view_char__std_char_traits_char____int___false_ { unsafe fn construct ( __return: *mut Self , __args: (RvalueRef<Self >,) ) { let (args,) = __args; let args =  args.as_ptr() as *mut Self  ; __return .write (   * args   ) ;
 } }
 pub unsafe fn __cpp2rust_init_globals() {
-    libcc2rs::LazyStatic::get(&raw mut npos_17);
-    &mut **libcc2rs::LazyStatic::get(&raw mut kName_40);
+    std::cell::LazyCell::force(&*&raw const npos_17);
+    std::cell::LazyCell::force(&*&raw const kName_40);
 }

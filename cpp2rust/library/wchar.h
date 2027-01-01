@@ -473,6 +473,37 @@ inline int wcswidth(const wchar_t *string, size_t size) __CPP2RUST_NOTHROW {
 }
 #endif
 
+#ifdef __USE_GNU
+inline wchar_t *wmempcpy(wchar_t *to, const wchar_t *from,
+                         size_t size) __CPP2RUST_NOTHROW {
+  return wmemcpy(to, from, size) + size;
+}
+
+inline wint_t getwc_unlocked(FILE *stream) { return fgetwc(stream); }
+
+inline wint_t getwchar_unlocked(void) { return fgetwc(stdin); }
+
+inline wint_t fgetwc_unlocked(FILE *stream) { return fgetwc(stream); }
+
+inline wchar_t *fgetws_unlocked(wchar_t *to, int size, FILE *stream) {
+  return fgetws(to, size, stream);
+}
+
+inline wint_t putwc_unlocked(wchar_t c, FILE *stream) {
+  return fputwc(c, stream);
+}
+
+inline wint_t putwchar_unlocked(wchar_t c) { return fputwc(c, stdout); }
+
+inline wint_t fputwc_unlocked(wchar_t c, FILE *stream) {
+  return fputwc(c, stream);
+}
+
+inline int fputws_unlocked(const wchar_t *from, FILE *stream) {
+  return fputws(from, stream);
+}
+#endif
+
 #undef __CPP2RUST_NOTHROW
 #ifdef __cplusplus
 }

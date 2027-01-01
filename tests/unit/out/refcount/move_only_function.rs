@@ -523,13 +523,13 @@ pub fn operator_eq_14(
     let f = f.const_cast();
     return !({ std_move_only_function_int____::to_bool(LvalueRef::bind((f).clone())) });
 }
-libcc2rs::shared_static!(
+thread_local!(
     static __accepts_15: Value<bool> = Rc::new(RefCell::new((!(false)) && (true) && (true)));
 );
-libcc2rs::shared_static!(
+thread_local!(
     static __accepts_19: Value<bool> = Rc::new(RefCell::new((!(false)) && (false) && (false)));
 );
-libcc2rs::shared_static!(
+thread_local!(
     static __accepts_23: Value<bool> = Rc::new(RefCell::new((!(false)) && (true) && (true)));
 );
 #[derive(TypeTraits)]
@@ -592,7 +592,7 @@ impl std_move_only_function_int____const_ {
         });
     }
 }
-libcc2rs::shared_static!(
+thread_local!(
     static __accepts_27: Value<bool> = Rc::new(RefCell::new((!(false)) && (true) && (true)));
 );
 #[derive(TypeTraits)]
@@ -631,7 +631,7 @@ impl std_move_only_function_int____refref_ {
         });
     }
 }
-libcc2rs::shared_static!(
+thread_local!(
     static __accepts_31: Value<bool> = Rc::new(RefCell::new((!(false)) && (true) && (true)));
 );
 #[derive(TypeTraits)]
@@ -670,7 +670,7 @@ impl std_move_only_function_int__int__const_noexcept_ {
         });
     }
 }
-libcc2rs::shared_static!(
+thread_local!(
     static __accepts_34: Value<bool> = Rc::new(RefCell::new((!(false)) && (true) && (true)));
 );
 #[derive(TypeTraits)]
@@ -741,16 +741,16 @@ impl std_move_only_function_int__int__ {
         };
     }
 }
-libcc2rs::shared_static!(
+thread_local!(
     static __accepts_38: Value<bool> = Rc::new(RefCell::new((!(false)) && (true) && (true)));
 );
-libcc2rs::shared_static!(
+thread_local!(
     static __accepts_42: Value<bool> = Rc::new(RefCell::new((!(false)) && (true) && (true)));
 );
-libcc2rs::shared_static!(
+thread_local!(
     static __accepts_46: Value<bool> = Rc::new(RefCell::new((!(false)) && (false) && (false)));
 );
-libcc2rs::shared_static!(
+thread_local!(
     static __accepts_50: Value<bool> = Rc::new(RefCell::new((!(false)) && (false) && (false)));
 );
 #[derive(TypeTraits)]
@@ -864,7 +864,7 @@ impl std_move_only_function_int__const_Obj_ref__int__ {
         });
     }
 }
-libcc2rs::shared_static!(
+thread_local!(
     static __accepts_54: Value<bool> = Rc::new(RefCell::new((!(false)) && (true) && (true)));
 );
 #[derive(TypeTraits)]
@@ -907,7 +907,7 @@ impl std_move_only_function_void__std_basic_string_char__std_char_traits_char___
 ;
 { } ( { std_move_only_function_void__std_basic_string_char__std_char_traits_char___std_allocator_char____::__set_1_class__lambda_at_move_only_function_cpp_54_50__class__lambda_at_move_only_function_cpp_54_50_ ( LvalueRef::bind(this.clone()) , RvalueRef ::bind ( (f ).clone() ) , ) } ) ;
 } }
-libcc2rs::shared_static!(
+thread_local!(
     static __accepts_58: Value<bool> = Rc::new(RefCell::new((!(false)) && (true) && (true)));
 );
 #[derive(TypeTraits)]
@@ -921,22 +921,22 @@ return ;
 } fn __set_1_class__lambda_at_move_only_function_cpp_54_50__class__lambda_at_move_only_function_cpp_54_50_ ( this: LvalueRef<Self> , init: RvalueRef<FnPtr<fn(ParameterObject<Vec<i8> >,) -> i32 > >, ) { let this = this.as_pointer(); let init = init.as_pointer();   { std_unique_ptr_std___cpp2rust_move_only_callable_void__std_basic_string_char__std_char_traits_char___std_allocator_char_____std_default_delete_std___cpp2rust_move_only_callable_void__std_basic_string_char__std_char_traits_char___std_allocator_char_____::reset ( LvalueRef::bind(field_ptr!(this , __callable_) ) , ({ let __p = Ptr::alloc(<std___cpp2rust_move_only_callable_of__lambda_at_move_only_function_cpp_54_50____lambda_at_move_only_function_cpp_54_50__ref__void__std_basic_string_char__std_char_traits_char___std_allocator_char___  as ZeroInitialization>::zero_init()); std___cpp2rust_move_only_callable_of__lambda_at_move_only_function_cpp_54_50____lambda_at_move_only_function_cpp_54_50__ref__void__std_basic_string_char__std_char_traits_char___std_allocator_char___::constructor_1_1(__p.clone(), Tag::new() , RvalueRef::bind((init ).clone() )) ;
 __p } ).map_non_null(|__p| field_ptr!(__p, __base)) , ) }   ;
 } }
-libcc2rs::shared_static!(
+thread_local!(
     pub static __cpp2rust_is_empty_callable_62: Value<bool> = Rc::new(RefCell::new(false));
 );
-libcc2rs::shared_static!(
+thread_local!(
     pub static __cpp2rust_is_empty_callable_63: Value<bool> = Rc::new(RefCell::new(false));
 );
-libcc2rs::shared_static!(
+thread_local!(
     pub static __cpp2rust_is_empty_callable_64: Value<bool> = Rc::new(RefCell::new(false));
 );
-libcc2rs::shared_static!(
+thread_local!(
     pub static __cpp2rust_is_empty_callable_65: Value<bool> = Rc::new(RefCell::new(false));
 );
-libcc2rs::shared_static!(
+thread_local!(
     pub static __cpp2rust_is_empty_callable_66: Value<bool> = Rc::new(RefCell::new(false));
 );
-libcc2rs::shared_static!(
+thread_local!(
     pub static __cpp2rust_is_empty_callable_67: Value<bool> = Rc::new(RefCell::new(false));
 );
 #[derive(TypeTraits, CppRecord, Memberwise, MoveAssignable)]

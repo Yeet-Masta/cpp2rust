@@ -107,7 +107,7 @@ impl Entry_ {
         std_source_location::constructor_1(field_ptr!(this, where_));
     }
 }
-libcc2rs::shared_static!(
+thread_local!(
     pub static entries_1: Value<CxxVector<Entry_>> = {
         let __static: Value<CxxVector<Entry_>> = Rc::new(RefCell::new({
             let __v: Value<CxxVector<Entry_>> =
@@ -350,7 +350,7 @@ pub fn fails_7() {
         [("5Error", |__p| Box::new(__p))],
     );
 }
-libcc2rs::shared_static!(
+thread_local!(
     pub static global_8: Value<std_source_location> = {
         temporary!(__tmp_6: Value<std_source_location___impl > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         Rc::new(RefCell::new({

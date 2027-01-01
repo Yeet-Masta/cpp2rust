@@ -324,7 +324,7 @@ impl Un {
         Unused_int_::constructor_1(&raw mut (*this).a, 3);
     }
 }
-pub static mut un_3: libcc2rs::LazyStatic<Un> = libcc2rs::LazyStatic::new(|| unsafe {
+pub static mut un_3: std::cell::LazyCell<Un> = std::cell::LazyCell::new(|| unsafe {
     {
         let mut __v: Un = ZeroInitialization::zero_init();
         Un::constructor_1(&raw mut __v);
@@ -352,5 +352,5 @@ pub unsafe fn exchange_1(
     return old;
 }
 pub unsafe fn __cpp2rust_init_globals() {
-    libcc2rs::LazyStatic::get(&raw mut un_3);
+    std::cell::LazyCell::force(&*&raw const un_3);
 }

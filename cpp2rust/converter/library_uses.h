@@ -12,9 +12,12 @@ namespace cpp2rust {
 // The buffer with the definitions of the library.h files of the rules.
 inline constexpr llvm::StringLiteral kRuleLibraryBuffer = "<cpp2rust-library>";
 
-// Whether decl is in it, or in one of the headers of cpp2rust/library, the
-// parts of the standard library that are written in C++ and translated with the
-// program.
+// The buffer with the functions of the rules, which the program doesn't call.
+inline constexpr llvm::StringLiteral kRulesBuffer = "<cpp2rust-rules>";
+
+// Whether decl is in the first one, or in one of the headers of
+// cpp2rust/library, the parts of the standard library that are written in C++
+// and translated with the program.
 bool IsInLibraryHeader(const clang::Decl *decl);
 
 // The declarations of those headers that a translation unit uses, directly or

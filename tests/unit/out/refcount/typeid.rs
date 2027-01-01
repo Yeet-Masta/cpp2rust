@@ -2494,13 +2494,13 @@ field!(other, next_resize_) .write( 0_usize ) ;
 } else {   { std___cpp2rust_hash_table_std_type_index__std_pair_const_std_type_index__std_basic_string_char____std___cpp2rust_key_of_map_std_type_index__std_basic_string_char____std_hash_std_type_index___std_equal_to_std_type_index___std_allocator_std_pair_const_std_type_index__std_basic_string_char_____true_::__take ( LvalueRef::bind(this.clone()) , LvalueRef ::bind ( (other ).clone() ) , ) }   ;
 } } return LvalueRef ::bind ( (this ).clone() ) ;
 } }
-libcc2rs::shared_static!(
+thread_local!(
     static small_30: Value<Box<[u32]>> = Rc::new(RefCell::new(Box::<[_]>::from([
         1_u32, 2_u32, 2_u32, 3_u32, 5_u32, 5_u32, 7_u32, 7_u32, 11_u32, 11_u32, 11_u32, 11_u32,
         13_u32, 13_u32,
     ])));
 );
-libcc2rs::shared_static!(
+thread_local!(
     static primes_31: Value<Box<[u32]>> = Rc::new(RefCell::new(Box::<[_]>::from([
         17_u32,
         19_u32,
@@ -3221,7 +3221,7 @@ pub fn name_of_37() -> Ptr<i8> {
         ))
     };
 }
-libcc2rs::shared_static!(
+thread_local!(
     pub static calls_38: Value<i32> = Rc::new(RefCell::new(0));
 );
 pub fn get_39(b: LvalueRef<B>) -> LvalueRef<B> {
@@ -3927,7 +3927,7 @@ pub struct Node_40 {
     #[byte_size(8)]
     pub next: Ptr<Node_40>,
 }
-libcc2rs::shared_static!(
+thread_local!(
     static first_41: Value<Ptr<Node_40>> = Rc::new(RefCell::new(Ptr::<Node_40>::null()));
 );
 impl Swappable

@@ -717,7 +717,7 @@ impl Reg {
         CxxVector::push_back((({ Reg::all() }).as_pointer()).bind_lvalue(), (f).clone());
     }
 }
-libcc2rs::shared_static!(
+thread_local!(
     static v_4: Value<CxxVector<FnPtr<fn(LvalueRef<Base>, i32) -> i32>>> = {
         let __static: Value<CxxVector<FnPtr<fn(LvalueRef<Base>, i32) -> i32>>> =
             Rc::new(RefCell::new({
@@ -734,7 +734,7 @@ libcc2rs::shared_static!(
         __static
     };
 );
-libcc2rs::shared_static!(
+thread_local!(
     pub static r1_5: Value<Reg> = Rc::new(RefCell::new({
         let __v: Value<Reg> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
         Reg::constructor_1(
@@ -744,7 +744,7 @@ libcc2rs::shared_static!(
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
 );
-libcc2rs::shared_static!(
+thread_local!(
     pub static r2_6: Value<Reg> = Rc::new(RefCell::new({
         let __v: Value<Reg> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
         Reg::constructor_1(
@@ -787,7 +787,7 @@ pub struct W {
     #[offset(0)]
     pub v: i32,
 }
-libcc2rs::shared_static!(
+thread_local!(
     pub static swaps_9: Value<i32> = Rc::new(RefCell::new(0));
 );
 pub fn swap_10(a: LvalueRef<W>, b: LvalueRef<W>) {
@@ -1201,7 +1201,7 @@ pub struct Node_14 {
     #[byte_size(8)]
     pub next: Ptr<Node_14>,
 }
-libcc2rs::shared_static!(
+thread_local!(
     static first_15: Value<Ptr<Node_14>> = Rc::new(RefCell::new(Ptr::<Node_14>::null()));
 );
 impl Constructor<(LvalueRef<Const<Self>>,)> for W {

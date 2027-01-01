@@ -320,7 +320,7 @@ impl Un {
         Unused_int_::constructor_1(field_ptr!(this, a), 3);
     }
 }
-libcc2rs::shared_static!(
+thread_local!(
     pub static un_3: Value<Un> = Rc::new(RefCell::new({
         let __v: Value<Un> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
         Un::constructor_1(__v.as_pointer());

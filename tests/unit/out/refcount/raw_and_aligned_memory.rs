@@ -34,7 +34,7 @@ impl Destructible for Dy {
 pub fn get_0() -> i32 {
     return 3;
 }
-libcc2rs::shared_static!(
+thread_local!(
     pub static dy_1: Value<Dy> = {
         let __static: Value<Dy> = <Value<Dy> as ZeroInitialization>::zero_init();
         libcc2rs::register_static_destructor(|| {
@@ -77,7 +77,7 @@ impl Ag {
         field!(this, a).write(Ptr::<Ag>::null());
     }
 }
-libcc2rs::shared_static!(
+thread_local!(
     pub static ag_3: Value<Ag> = {
         let __static: Value<Ag> = <Value<Ag> as ZeroInitialization>::zero_init();
         libcc2rs::register_static_destructor(|| {
@@ -136,7 +136,7 @@ pub struct SI {
     #[offset(8)]
     pub k: i32,
 }
-libcc2rs::shared_static!(
+thread_local!(
     pub static si_4: Value<SI> = <Value<SI> as ZeroInitialization>::zero_init();
 );
 fn __init_si_4() {
@@ -145,7 +145,7 @@ fn __init_si_4() {
         (field_ptr!(si_4.with(Value::clone).as_pointer(), k)).write(4);
     };
 }
-libcc2rs::shared_static!(
+thread_local!(
     pub static arr_5: Value<Box<[SI]>> = Rc::new(RefCell::new(
         (0..2).map(|_| <SI>::default()).collect::<Box<[SI]>>(),
     ));
@@ -187,7 +187,7 @@ impl Node {
         field!(this, up).write(Ptr::<Node>::null());
     }
 }
-libcc2rs::shared_static!(
+thread_local!(
     pub static root_6: Value<Node> = {
         let __static: Value<Node> = Rc::new(RefCell::new(Node {
             n: {
@@ -205,7 +205,7 @@ libcc2rs::shared_static!(
         __static
     };
 );
-libcc2rs::shared_static!(
+thread_local!(
     pub static kid_7: Value<Node> = {
         let __static: Value<Node> = Rc::new(RefCell::new(Node {
             n: {
@@ -439,7 +439,7 @@ fn main_0() -> i32 {
     printf!(b"%s\n", ls_12.with(Ptr::clone).decay());
     return 0;
 }
-libcc2rs::shared_static!(
+thread_local!(
     static __static_tmp_0: Value<Vec<i8>> = {
         let __static: Value<Vec<i8>> = Rc::new(RefCell::new({
             let mut __bytes = (Ptr::<i8>::from_string_literal(b"ext")).to_c_bytes();
