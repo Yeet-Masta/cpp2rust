@@ -284,3 +284,44 @@ unsafe fn f56(a0: *mut libc::c_char, a1: *const libc::c_char, a2: usize) -> usiz
 unsafe fn f57(a0: *mut libc::c_char, a1: *const libc::c_char, a2: usize) -> usize {
     libcc2rs::unsafe_cstring::strlcat(a0, a1, a2)
 }
+
+unsafe fn f60(a0: *mut libc::c_char, a1: i32) -> *mut libc::c_char {
+    libc::strchr(a0, a1)
+}
+
+unsafe fn f61(a0: *mut u8, a1: i32, a2: usize) -> *mut ::libc::c_void {
+    libc::memchr(a0 as *const ::libc::c_void, a1, a2)
+}
+
+#[cfg(target_os = "linux")]
+unsafe fn f62(a0: *const u8, a1: i32) -> *const ::libc::c_void {
+    libc::memchr(a0 as *const ::libc::c_void, a1, usize::MAX).cast_const()
+}
+
+#[cfg(target_os = "linux")]
+unsafe fn f63(a0: *mut u8, a1: i32) -> *mut ::libc::c_void {
+    libc::memchr(a0 as *const ::libc::c_void, a1, usize::MAX)
+}
+
+#[cfg(target_os = "linux")]
+unsafe fn f64(a0: *const libc::c_char) -> *const libc::c_char {
+    libcc2rs::unsafe_cstring::gnu_basename(a0).cast_const()
+}
+
+#[cfg(target_os = "linux")]
+unsafe fn f65(a0: *mut libc::c_char) -> *mut libc::c_char {
+    libcc2rs::unsafe_cstring::gnu_basename(a0)
+}
+
+unsafe fn f66(a0: *const libc::c_char, a1: i32) -> *mut libc::c_char {
+    libc::strchr(a0, a1)
+}
+
+unsafe fn f67(a0: *const libc::c_char, a1: i32) -> *mut libc::c_char {
+    libc::strrchr(a0, a1)
+}
+
+#[cfg(target_os = "linux")]
+unsafe fn f68(a0: *const libc::c_char) -> *mut libc::c_char {
+    libcc2rs::unsafe_cstring::gnu_basename(a0)
+}

@@ -22,9 +22,31 @@ Both are used like `thread_local!`, through `with`. A local `static` is
 initialized once, and a thread that gets to it while another one initializes it
 waits.
 
-In the unsafe model a global is a `static mut`, and one whose initializer isn't
-a constant expression is wrapped in a `LazyCell`. In a program with threads it
-is a `LazyStatic`, which waits as above, or a `LazyThreadLocal`.
+In the unsafe model a global is a `static mut`, which is wrapped in a
+`LazyCell`, as few initializers are constant in Rust. In a program with threads
+it is a `LazyStatic`, which waits as above, or a `LazyThreadLocal`.
+
+## Constant tables
+
+The code to construct an array with many constant elements would be slow to
+compile and need much space on the stack. If there are at least 4096 numbers in
+it, in arrays or structs, `IsConstantTable` returns true, and their values are
+data:
+
+```rust
+pub static mut table_0: libcc2rs::LazyStatic<[u32; 4096]> =
+    libcc2rs::LazyStatic::constant([1, 2, 3, ...]);
+```
+
+The elements of the refcount model aren't constant in Rust, so they are made of
+the numbers when the array is used first:
+
+```rust
+static table_0: Value<Box<[u32]>> = {
+    static DATA: [u32; 4096] = [1, 2, 3, ...];
+    Rc::new(RefCell::new(libcc2rs::make_table(&DATA, 4)))
+};
+```
 
 ## Static local variables
 

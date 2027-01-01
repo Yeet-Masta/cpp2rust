@@ -117,8 +117,7 @@ pub unsafe fn __cpp2rust_handle_info_3(
         fd,
         value,
     );
-    ((*std::cell::LazyCell::force_mut(&mut *&raw mut __cpp2rust_actions_1))[(sig) as usize])
-        .unwrap()(
+    ((*libcc2rs::get_lazy(&raw mut __cpp2rust_actions_1))[(sig) as usize]).unwrap()(
         sig,
         (&mut info as *mut siginfo_t_struct),
         std::ptr::null_mut(),
@@ -236,13 +235,12 @@ pub unsafe fn sigaction_13(
     let mut handler: Option<unsafe fn(i32)> = None;
     let mut previous: Option<unsafe fn(i32, *mut siginfo_t_struct, *mut ::libc::c_void)> = None;
     if (((sig) > (0)) && ((sig) < (65))) {
-        previous =
-            (*std::cell::LazyCell::force_mut(&mut *&raw mut __cpp2rust_actions_1))[(sig) as usize];
+        previous = (*libcc2rs::get_lazy(&raw mut __cpp2rust_actions_1))[(sig) as usize];
     }
     if ((!(act).is_null()) && ((((*act).sa_flags) & (4)) != 0)) {
         if (((sig) > (0)) && ((sig) < (65))) {
-            (*std::cell::LazyCell::force_mut(&mut *&raw mut __cpp2rust_actions_1))
-                [(sig) as usize] = ((*act).__sigaction_handler.sa_sigaction);
+            (*libcc2rs::get_lazy(&raw mut __cpp2rust_actions_1))[(sig) as usize] =
+                ((*act).__sigaction_handler.sa_sigaction);
         }
         libcc2rs::set_siginfo_handler_unsafe(
             (Some(

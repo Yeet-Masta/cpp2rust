@@ -221,15 +221,15 @@ pub unsafe fn strings_22() {
     );
     libc::printf(
         (c"%s %s\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-        (index_foreign((text.as_mut_ptr()).cast_const(), ('-' as i32))),
-        (rindex_foreign((text.as_mut_ptr()).cast_const(), ('-' as i32))),
+        (libc::strchr(((text.as_mut_ptr()).cast_const()), ('-' as i32))),
+        (libc::strrchr(((text.as_mut_ptr()).cast_const()), ('-' as i32))),
     );
-    (*index_foreign((text.as_mut_ptr()).cast_const(), ('-' as i32))) =
+    (*libc::strchr(((text.as_mut_ptr()).cast_const()), ('-' as i32))) =
         (('+' as i32) as libc::c_char);
     libc::printf(
         (c"%s %d\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
         (text.as_mut_ptr()),
-        (((index_foreign((text.as_mut_ptr()).cast_const(), ('?' as i32))).is_null()) as i32),
+        (((libc::strchr(((text.as_mut_ptr()).cast_const()), ('?' as i32))).is_null()) as i32),
     );
     let mut cd: *mut ::libc::c_void = iconv_open_foreign(
         (c"UTF-16LE".as_ptr().cast_mut()).cast_const(),
@@ -719,8 +719,6 @@ unsafe fn main_0() -> i32 {
 ::libcc2rs::foreign_function_unsafe!(getloadavg_foreign = getloadavg(a0: *mut f64 , a1: i32 , ) -> i32 );
 ::libcc2rs::foreign_function_unsafe!(l64a_foreign = l64a(a0: i64 , ) -> *mut libc::c_char );
 ::libcc2rs::foreign_function_unsafe!(swab_foreign = swab(a0: *const ::libc::c_void , a1: *mut ::libc::c_void , a2: isize , ) -> ());
-::libcc2rs::foreign_function_unsafe!(index_foreign = index(a0: *const libc::c_char , a1: i32 , ) -> *mut libc::c_char );
-::libcc2rs::foreign_function_unsafe!(rindex_foreign = rindex(a0: *const libc::c_char , a1: i32 , ) -> *mut libc::c_char );
 ::libcc2rs::foreign_function_unsafe!(iconv_open_foreign = iconv_open(a0: *const libc::c_char , a1: *const libc::c_char , ) -> *mut ::libc::c_void );
 ::libcc2rs::foreign_function_unsafe!(iconv_foreign = iconv(a0: *mut ::libc::c_void , a1: *mut *mut libc::c_char , a2: *mut usize , a3: *mut *mut libc::c_char , a4: *mut usize , ) -> usize );
 ::libcc2rs::foreign_function_unsafe!(iconv_close_foreign = iconv_close(a0: *mut ::libc::c_void , ) -> i32 );

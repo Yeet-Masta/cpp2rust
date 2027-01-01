@@ -384,14 +384,14 @@ pub fn strings_22() {
     printf!(b"%s\n", out.decay());
     printf!(
         b"%s %s\n",
-        ({ index_foreign(text.decay(), ('-' as i32),) }),
-        ({ rindex_foreign(text.decay(), ('-' as i32),) })
+        libcc2rs::c_strchr((text.decay()), ('-' as i32)),
+        libcc2rs::c_strrchr((text.decay()), ('-' as i32))
     );
-    ({ index_foreign(text.decay(), ('-' as i32)) }).write((('+' as i32) as i8));
+    libcc2rs::c_strchr((text.decay()), ('-' as i32)).write((('+' as i32) as i8));
     printf!(
         b"%s %d\n",
         text.decay(),
-        ((({ index_foreign(text.decay(), ('?' as i32),) }).is_null()) as i32)
+        (((libcc2rs::c_strchr((text.decay()), ('?' as i32))).is_null()) as i32)
     );
     let mut cd: AnyPtr = libcc2rs::c_iconv_open(
         (Ptr::<i8>::from_string_literal(b"UTF-16LE")),
@@ -924,8 +924,6 @@ libcc2rs::foreign_struct!(anon_13);
 ::libcc2rs::foreign_function!(getloadavg_foreign = getloadavg(a0: Ptr< f64 > , a1: i32 , ) -> i32 );
 ::libcc2rs::foreign_function!(l64a_foreign = l64a(a0: i64 , ) -> Ptr< i8 > );
 ::libcc2rs::foreign_function!(swab_foreign = swab(a0: AnyPtr , a1: AnyPtr , a2: isize , ) -> ());
-::libcc2rs::foreign_function!(index_foreign = index(a0: Ptr< i8 > , a1: i32 , ) -> Ptr< i8 > );
-::libcc2rs::foreign_function!(rindex_foreign = rindex(a0: Ptr< i8 > , a1: i32 , ) -> Ptr< i8 > );
 ::libcc2rs::foreign_function!(inet_aton_foreign = inet_aton(a0: Ptr< i8 > [libcc2rs::ForeignExtent::String], a1: Ptr< libcc2rs::InAddr > , ) -> i32 );
 ::libcc2rs::foreign_function!(if_indextoname_foreign = if_indextoname(a0: u32 , a1: Ptr< i8 > , ) -> Ptr< i8 > );
 ::libcc2rs::foreign_function!(gai_strerror_foreign = gai_strerror(a0: i32 , ) -> Ptr< i8 > );

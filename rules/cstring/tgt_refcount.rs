@@ -513,3 +513,44 @@ fn f59(a0: AnyPtr, a1: usize) -> AnyPtr {
     }
     a0
 }
+
+fn f60(a0: Ptr<i8>, a1: i32) -> Ptr<i8> {
+    libcc2rs::c_strchr(a0, a1)
+}
+
+fn f61(a0: AnyPtr, a1: i32, a2: usize) -> AnyPtr {
+    libcc2rs::c_memchr(a0, a1, a2)
+}
+
+fn f66(a0: Ptr<i8>, a1: i32) -> Ptr<i8> {
+    libcc2rs::c_strchr(a0, a1)
+}
+
+fn f67(a0: Ptr<i8>, a1: i32) -> Ptr<i8> {
+    libcc2rs::c_strrchr(a0, a1)
+}
+
+#[cfg(target_os = "linux")]
+fn f62(a0: AnyPtr, a1: i32) -> AnyPtr {
+    libcc2rs::c_memchr(a0, a1, usize::MAX)
+}
+
+#[cfg(target_os = "linux")]
+fn f63(a0: AnyPtr, a1: i32) -> AnyPtr {
+    libcc2rs::c_memchr(a0, a1, usize::MAX)
+}
+
+#[cfg(target_os = "linux")]
+fn f64(a0: Ptr<i8>) -> Ptr<i8> {
+    libcc2rs::c_gnu_basename(a0)
+}
+
+#[cfg(target_os = "linux")]
+fn f65(a0: Ptr<i8>) -> Ptr<i8> {
+    libcc2rs::c_gnu_basename(a0)
+}
+
+#[cfg(target_os = "linux")]
+fn f68(a0: Ptr<i8>) -> Ptr<i8> {
+    libcc2rs::c_gnu_basename(a0)
+}

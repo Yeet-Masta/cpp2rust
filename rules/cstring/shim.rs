@@ -139,6 +139,49 @@ pub fn c_strchrnul(string: Ptr<i8>, c: i32) -> Ptr<i8> {
     string.offset(len)
 }
 
+pub fn c_strchr(string: Ptr<i8>, c: i32) -> Ptr<i8> {
+    let found = c_strchrnul(string, c);
+    if found.read() == c as i8 {
+        found
+    } else {
+        Ptr::null()
+    }
+}
+
+pub fn c_strrchr(string: Ptr<i8>, c: i32) -> Ptr<i8> {
+    let c = c as i8;
+    let mut last = Ptr::null();
+    let mut len = 0;
+    for x in string.to_c_string_iterator() {
+        if x == c {
+            last = string.offset(len);
+        }
+        len += 1;
+    }
+    if c == 0 { string.offset(len) } else { last }
+}
+
+pub fn c_memchr(memory: AnyPtr, c: i32, len: usize) -> AnyPtr {
+    let mut byte = memory.reinterpret_cast::<u8>();
+    for _ in 0..len {
+        if byte.read() == c as u8 {
+            return byte.to_any();
+        }
+        byte += 1;
+    }
+    Ptr::<u8>::null().to_any()
+}
+
+/// That of `<string.h>`, which doesn't change the path.
+pub fn c_gnu_basename(path: Ptr<i8>) -> Ptr<i8> {
+    let slash = c_strrchr(path.clone(), i32::from(b'/'));
+    if slash.is_null() {
+        path
+    } else {
+        slash.offset(1)
+    }
+}
+
 pub fn c_strerror(error: i32) -> Ptr<i8> {
     let mut buffer = [0 as libc::c_char; 256];
     unsafe { libc::strerror_r(error, buffer.as_mut_ptr(), buffer.len()) };
@@ -199,7 +242,7 @@ pub fn c_strlcat(to: Ptr<i8>, from: Ptr<i8>, size: usize) -> usize {
 
 /// The functions of the unsafe model, which old C libraries don't have.
 pub mod unsafe_cstring {
-    use std::ffi::{CStr, c_char};
+    use std::ffi::{CStr, c_char, c_int};
 
     /// # Safety
     /// Same contract as C's `strlcpy`.
@@ -213,6 +256,17 @@ pub mod unsafe_cstring {
             }
         }
         length
+    }
+
+    /// # Safety
+    /// Same contract as that of the `basename` of `<string.h>`.
+    pub unsafe fn gnu_basename(path: *const c_char) -> *mut c_char {
+        let slash = unsafe { libc::strrchr(path, c_int::from(b'/')) };
+        if slash.is_null() {
+            path.cast_mut()
+        } else {
+            unsafe { slash.add(1) }
+        }
     }
 
     /// # Safety

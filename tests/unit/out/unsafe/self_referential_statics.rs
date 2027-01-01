@@ -127,7 +127,7 @@ pub static mut buf_9: std::cell::LazyCell<[libc::c_char; 4]> =
     std::cell::LazyCell::new(|| unsafe { [(0 as libc::c_char); 4] });
 pub static mut cur_10: std::cell::LazyCell<*mut libc::c_char> =
     std::cell::LazyCell::new(|| unsafe {
-        (*std::cell::LazyCell::force_mut(&mut *&raw mut buf_9))
+        (*libcc2rs::get_lazy(&raw mut buf_9))
             .as_mut_ptr()
             .offset((1) as isize)
     });
@@ -233,7 +233,7 @@ unsafe fn main_0() -> i32 {
         (('x' as i32) as libc::c_char);
     libc::printf(
         (c"%c %d\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-        ((*std::cell::LazyCell::force_mut(&mut *&raw mut buf_9))[(1) as usize] as i32),
+        ((*libcc2rs::get_lazy(&raw mut buf_9))[(1) as usize] as i32),
         ((*std::cell::LazyCell::force_mut(&mut *&raw mut arr_6))[(1) as usize]),
     );
     return 0;

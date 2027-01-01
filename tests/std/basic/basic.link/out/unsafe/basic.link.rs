@@ -226,8 +226,8 @@ impl Default for Entry_54 {
     }
 }
 pub unsafe fn test_58() {
-    assert!((((*std::cell::LazyCell::force_mut(&mut *&raw mut table_57))[(1) as usize]) == (2)));
-    (*std::cell::LazyCell::force_mut(&mut *&raw mut table_57))[(2) as usize] = 30;
+    assert!((((*libcc2rs::get_lazy(&raw mut table_57))[(1) as usize]) == (2)));
+    (*libcc2rs::get_lazy(&raw mut table_57))[(2) as usize] = 30;
     assert!(((table_sum_in_b_59()) == (33)));
 }
 pub fn main() {

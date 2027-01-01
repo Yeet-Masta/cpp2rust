@@ -301,6 +301,7 @@ public:
   virtual void EmitVarAssignment(clang::VarDecl *decl, clang::Expr *init);
 
   void ConvertVarDeclInitializer(clang::VarDecl *decl);
+  virtual void ConvertConstantTable(const clang::VarDecl *decl);
 
   virtual void ConvertGlobalVarDecl(clang::VarDecl *decl);
 

@@ -313,11 +313,29 @@ pub(crate) enum PtrKind<T> {
 // layout of the Value or buffer. Null is before the pointers that hold only an
 // address, which are in no object, and which are before those into objects.
 #[doc(hidden)]
-#[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Debug)]
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub enum Place {
     Null,
     Address(usize),
     Value(usize, usize),
+}
+
+impl Ord for Place {
+    fn cmp(&self, other: &Self) -> std::cmp::Ordering {
+        // An offset before the object, like that of end - 8, is negative.
+        let key = |place: &Self| match *place {
+            Place::Null => (0, 0, 0),
+            Place::Address(address) => (1, address, 0),
+            Place::Value(value, offset) => (2, value, offset.cast_signed()),
+        };
+        key(self).cmp(&key(other))
+    }
+}
+
+impl PartialOrd for Place {
+    fn partial_cmp(&self, other: &Self) -> Option<std::cmp::Ordering> {
+        Some(self.cmp(other))
+    }
 }
 
 impl Place {
@@ -512,7 +530,13 @@ impl<T: ByteRepr> Eq for Ptr<T> {}
 impl<T: ByteRepr> Ord for Ptr<T> {
     fn cmp(&self, other: &Self) -> std::cmp::Ordering {
         if self.same_form(other) {
-            return self.offset.cmp(&other.offset);
+            // A pointer before an object, like the one in end - 8, is less than
+            // those to it.
+            return if let PtrKind::Address(_) = self.kind {
+                self.offset.cmp(&other.offset)
+            } else {
+                self.offset.cast_signed().cmp(&other.offset.cast_signed())
+            };
         }
         self.cmp_forms(other)
     }
@@ -729,7 +753,10 @@ impl<T> Ptr<T> {
     {
         let (a, b) = (self.container_place(), other.container_place());
         match (a, b) {
-            _ if a == b => self.elem_index().cmp(&other.elem_index()),
+            _ if a == b => {
+                let (i, j) = (self.elem_index(), other.elem_index());
+                i.cast_signed().cmp(&j.cast_signed())
+            }
             (Place::Value(x, _), Place::Value(y, _)) if x == y => self.place().cmp(&other.place()),
             _ => a.cmp(&b),
         }
@@ -1508,7 +1535,8 @@ impl<T: ByteRepr> Sub for Ptr<T> {
     type Output = isize;
     fn sub(self, other: Self) -> Self::Output {
         if self.same_form(&other) {
-            return (self.get_offset() as isize).wrapping_sub(other.get_offset() as isize);
+            let bytes = self.offset.wrapping_sub(other.offset).cast_signed();
+            return bytes / self.elem_step().cast_signed();
         }
         // Pointers into different arrays, e.g., the rows of a 2D array, are not
         // subtracted, unless one is a view of bytes, which may be in either.

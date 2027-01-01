@@ -113,10 +113,7 @@ pub static mut senv_8: std::cell::LazyCell<[__jmp_buf_tag; 1]> =
     std::cell::LazyCell::new(|| unsafe { [<__jmp_buf_tag>::default(); 1] });
 pub unsafe fn deep_9(mut n: i32) {
     if ((n) == (0)) {
-        longjmp_1(
-            (*std::cell::LazyCell::force_mut(&mut *&raw mut env_7)).as_mut_ptr(),
-            7,
-        );
+        longjmp_1((*libcc2rs::get_lazy(&raw mut env_7)).as_mut_ptr(), 7);
     }
     deep_9(((n) - (1)));
 }
@@ -135,7 +132,7 @@ pub unsafe fn simple_10() -> i32 {
                     r = __jumps.set_unsafe(
                         0,
                         __cpp2rust_save_mask_0(
-                            (*std::cell::LazyCell::force_mut(&mut *&raw mut env_7)).as_mut_ptr(),
+                            (*libcc2rs::get_lazy(&raw mut env_7)).as_mut_ptr(),
                             0,
                         ),
                     );
@@ -176,8 +173,7 @@ pub unsafe fn counted_11() -> i32 {
                             __jumps.set_unsafe(
                                 0,
                                 __cpp2rust_save_mask_0(
-                                    (*std::cell::LazyCell::force_mut(&mut *&raw mut env_7))
-                                        .as_mut_ptr(),
+                                    (*libcc2rs::get_lazy(&raw mut env_7)).as_mut_ptr(),
                                     0,
                                 ),
                             )
@@ -199,10 +195,7 @@ pub unsafe fn counted_11() -> i32 {
                     if ((::libcc2rs::volatile_load_unsafe(&mut count)) < (3)) {
                         let mut c: i32 = ::libcc2rs::volatile_load_unsafe(&mut count);
                         ::libcc2rs::volatile_store_unsafe(&mut count, ((c) + (1)));
-                        longjmp_1(
-                            (*std::cell::LazyCell::force_mut(&mut *&raw mut env_7)).as_mut_ptr(),
-                            c,
-                        );
+                        longjmp_1((*libcc2rs::get_lazy(&raw mut env_7)).as_mut_ptr(), c);
                     }
                     return ::libcc2rs::Flow::Return(::libcc2rs::volatile_load_unsafe(&mut count));
                 }
@@ -242,17 +235,13 @@ pub unsafe fn in_loop_12() -> i32 {
                     if ((__jumps.set_unsafe(
                         0,
                         __cpp2rust_save_mask_0(
-                            (*std::cell::LazyCell::force_mut(&mut *&raw mut env_7)).as_mut_ptr(),
+                            (*libcc2rs::get_lazy(&raw mut env_7)).as_mut_ptr(),
                             0,
                         ),
                     )) == (0))
                     {
                         if (((::libcc2rs::volatile_load_unsafe(&mut i)) % (2)) != 0) {
-                            longjmp_1(
-                                (*std::cell::LazyCell::force_mut(&mut *&raw mut env_7))
-                                    .as_mut_ptr(),
-                                1,
-                            );
+                            longjmp_1((*libcc2rs::get_lazy(&raw mut env_7)).as_mut_ptr(), 1);
                         }
                         total += 10;
                     } else {
@@ -365,10 +354,7 @@ pub unsafe fn nested_15(mut s: *const libc::c_char) -> i32 {
     panic!("ub: non-void function does not return a value")
 }
 pub unsafe fn handler_16(mut s: i32) {
-    siglongjmp_2(
-        (*std::cell::LazyCell::force_mut(&mut *&raw mut senv_8)).as_mut_ptr(),
-        s,
-    );
+    siglongjmp_2((*libcc2rs::get_lazy(&raw mut senv_8)).as_mut_ptr(), s);
 }
 pub unsafe fn from_signal_17() -> i32 {
     let mut s: i32 = 0_i32;
@@ -387,7 +373,7 @@ pub unsafe fn from_signal_17() -> i32 {
                     s = __jumps.set_unsafe(
                         0,
                         __cpp2rust_save_mask_0(
-                            (*std::cell::LazyCell::force_mut(&mut *&raw mut senv_8)).as_mut_ptr(),
+                            (*libcc2rs::get_lazy(&raw mut senv_8)).as_mut_ptr(),
                             1,
                         ),
                     );
@@ -431,13 +417,13 @@ pub unsafe fn loops_18() -> i32 {
                     'loop_: while ((__jumps.set_unsafe(
                         0,
                         __cpp2rust_save_mask_0(
-                            (*std::cell::LazyCell::force_mut(&mut *&raw mut env_7)).as_mut_ptr(),
+                            (*libcc2rs::get_lazy(&raw mut env_7)).as_mut_ptr(),
                             0,
                         ),
                     )) < (3))
                     {
                         longjmp_1(
-                            (*std::cell::LazyCell::force_mut(&mut *&raw mut env_7)).as_mut_ptr(),
+                            (*libcc2rs::get_lazy(&raw mut env_7)).as_mut_ptr(),
                             (*(*std::cell::LazyCell::force_mut(&mut *&raw mut n_19)).prefix_inc()),
                         );
                     }
@@ -471,7 +457,7 @@ pub unsafe fn none_20() {
                     if (__jumps.set_unsafe(
                         0,
                         __cpp2rust_save_mask_0(
-                            (*std::cell::LazyCell::force_mut(&mut *&raw mut env_7)).as_mut_ptr(),
+                            (*libcc2rs::get_lazy(&raw mut env_7)).as_mut_ptr(),
                             0,
                         ),
                     ) != 0)
@@ -479,10 +465,7 @@ pub unsafe fn none_20() {
                         libc::puts(((c"back".as_ptr().cast_mut()).cast_const()));
                         return ::libcc2rs::Flow::Return(());
                     }
-                    longjmp_1(
-                        (*std::cell::LazyCell::force_mut(&mut *&raw mut env_7)).as_mut_ptr(),
-                        0,
-                    );
+                    longjmp_1((*libcc2rs::get_lazy(&raw mut env_7)).as_mut_ptr(), 0);
                 }
             });
             ::libcc2rs::Flow::Next
@@ -540,7 +523,7 @@ unsafe fn main_0() -> i32 {
                     if (__jumps.set_unsafe(
                         0,
                         __cpp2rust_save_mask_0(
-                            (*std::cell::LazyCell::force_mut(&mut *&raw mut env_7)).as_mut_ptr(),
+                            (*libcc2rs::get_lazy(&raw mut env_7)).as_mut_ptr(),
                             0,
                         ),
                     ) != 0)

@@ -143,6 +143,7 @@ public:
   void ConvertStaticLocalInit(clang::VarDecl *decl) override;
 
   void ConvertGlobalVarDecl(clang::VarDecl *decl) override;
+  void ConvertConstantTable(const clang::VarDecl *decl) override;
 
   std::string StaticPlaceType(clang::QualType type) override;
 

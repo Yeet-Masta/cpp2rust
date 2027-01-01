@@ -59,7 +59,7 @@ pub unsafe fn I5_7(mut k: i32) -> ::libcc2rs::Vector<[i64; 8], ::libcc2rs::Align
                 as *mut ::libc::c_void)
         };
         let mut __tmp_1 = {
-            ((*std::cell::LazyCell::force_mut(&mut *&raw mut ints_2))
+            ((*libcc2rs::get_lazy(&raw mut ints_2))
                 .as_mut_ptr()
                 .offset(((k) * (3)) as isize) as *const ::libc::c_void)
         };
@@ -79,7 +79,7 @@ pub unsafe fn I2_8(mut k: i32) -> ::libcc2rs::Vector<[i64; 4], ::libcc2rs::Align
                 as *mut ::libc::c_void)
         };
         let mut __tmp_3 = {
-            ((*std::cell::LazyCell::force_mut(&mut *&raw mut ints_2))
+            ((*libcc2rs::get_lazy(&raw mut ints_2))
                 .as_mut_ptr()
                 .offset(((k) * (5)) as isize)
                 .offset((1) as isize) as *const ::libc::c_void)
@@ -100,7 +100,7 @@ pub unsafe fn I1_9(mut k: i32) -> ::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align
                 as *mut ::libc::c_void)
         };
         let mut __tmp_5 = {
-            ((*std::cell::LazyCell::force_mut(&mut *&raw mut ints_2))
+            ((*libcc2rs::get_lazy(&raw mut ints_2))
                 .as_mut_ptr()
                 .offset(((k) * (7)) as isize)
                 .offset((2) as isize) as *const ::libc::c_void)
@@ -121,7 +121,7 @@ pub unsafe fn F5_10(mut k: i32) -> ::libcc2rs::Vector<[f32; 16], ::libcc2rs::Ali
                 as *mut ::libc::c_void)
         };
         let mut __tmp_7 = {
-            ((*std::cell::LazyCell::force_mut(&mut *&raw mut floats_3))
+            ((*libcc2rs::get_lazy(&raw mut floats_3))
                 .as_mut_ptr()
                 .offset(((k) * (3)) as isize) as *const ::libc::c_void)
         };
@@ -141,7 +141,7 @@ pub unsafe fn F2_11(mut k: i32) -> ::libcc2rs::Vector<[f32; 8], ::libcc2rs::Alig
                 as *mut ::libc::c_void)
         };
         let mut __tmp_9 = {
-            ((*std::cell::LazyCell::force_mut(&mut *&raw mut floats_3))
+            ((*libcc2rs::get_lazy(&raw mut floats_3))
                 .as_mut_ptr()
                 .offset(((k) * (5)) as isize)
                 .offset((1) as isize) as *const ::libc::c_void)
@@ -162,7 +162,7 @@ pub unsafe fn F1_12(mut k: i32) -> ::libcc2rs::Vector<[f32; 4], ::libcc2rs::Alig
                 as *mut ::libc::c_void)
         };
         let mut __tmp_11 = {
-            ((*std::cell::LazyCell::force_mut(&mut *&raw mut floats_3))
+            ((*libcc2rs::get_lazy(&raw mut floats_3))
                 .as_mut_ptr()
                 .offset(((k) * (7)) as isize)
                 .offset((2) as isize) as *const ::libc::c_void)
@@ -183,7 +183,7 @@ pub unsafe fn D5_13(mut k: i32) -> ::libcc2rs::Vector<[f64; 8], ::libcc2rs::Alig
                 as *mut ::libc::c_void)
         };
         let mut __tmp_13 = {
-            ((*std::cell::LazyCell::force_mut(&mut *&raw mut doubles_4))
+            ((*libcc2rs::get_lazy(&raw mut doubles_4))
                 .as_mut_ptr()
                 .offset(((k) * (3)) as isize) as *const ::libc::c_void)
         };
@@ -203,7 +203,7 @@ pub unsafe fn D2_14(mut k: i32) -> ::libcc2rs::Vector<[f64; 4], ::libcc2rs::Alig
                 as *mut ::libc::c_void)
         };
         let mut __tmp_15 = {
-            ((*std::cell::LazyCell::force_mut(&mut *&raw mut doubles_4))
+            ((*libcc2rs::get_lazy(&raw mut doubles_4))
                 .as_mut_ptr()
                 .offset(((k) * (5)) as isize)
                 .offset((1) as isize) as *const ::libc::c_void)
@@ -224,7 +224,7 @@ pub unsafe fn D1_15(mut k: i32) -> ::libcc2rs::Vector<[f64; 2], ::libcc2rs::Alig
                 as *mut ::libc::c_void)
         };
         let mut __tmp_17 = {
-            ((*std::cell::LazyCell::force_mut(&mut *&raw mut doubles_4))
+            ((*libcc2rs::get_lazy(&raw mut doubles_4))
                 .as_mut_ptr()
                 .offset(((k) * (7)) as isize)
                 .offset((2) as isize) as *const ::libc::c_void)
@@ -243,7 +243,7 @@ pub unsafe fn init_16() {
         'loop_: while ((i) < (256)) {
             'for_body: {
                 x = ((x).wrapping_mul((1664525_u32 as u32))).wrapping_add((1013904223_u32 as u32));
-                (*std::cell::LazyCell::force_mut(&mut *&raw mut ints_2))[(i) as usize] =
+                (*libcc2rs::get_lazy(&raw mut ints_2))[(i) as usize] =
                     (((x) ^ ((x) >> (13))) as i32);
             }
             i.prefix_inc();
@@ -253,14 +253,12 @@ pub unsafe fn init_16() {
         let mut i: i32 = 0;
         'loop_: while ((i) < (64)) {
             'for_body: {
-                (*std::cell::LazyCell::force_mut(&mut *&raw mut floats_3))[(i) as usize] =
-                    (((((*std::cell::LazyCell::force_mut(&mut *&raw mut ints_2))[(i) as usize])
-                        % (2000)) as f32)
+                (*libcc2rs::get_lazy(&raw mut floats_3))[(i) as usize] =
+                    (((((*libcc2rs::get_lazy(&raw mut ints_2))[(i) as usize]) % (2000)) as f32)
                         / (16_f32));
-                (*std::cell::LazyCell::force_mut(&mut *&raw mut doubles_4))[(i) as usize] =
-                    (((((*std::cell::LazyCell::force_mut(&mut *&raw mut ints_2))
-                        [((i) + (64)) as usize])
-                        % (3000)) as f64)
+                (*libcc2rs::get_lazy(&raw mut doubles_4))[(i) as usize] =
+                    (((((*libcc2rs::get_lazy(&raw mut ints_2))[((i) + (64)) as usize]) % (3000))
+                        as f64)
                         / (32_f64));
             }
             i.prefix_inc();
@@ -270,9 +268,8 @@ pub unsafe fn init_16() {
         let mut i: i32 = 0;
         'loop_: while ((i) < (1024)) {
             'for_body: {
-                (*std::cell::LazyCell::force_mut(&mut *&raw mut mem_5))[(i) as usize] =
-                    ((((*std::cell::LazyCell::force_mut(&mut *&raw mut ints_2))
-                        [((i) & (255)) as usize])
+                (*libcc2rs::get_lazy(&raw mut mem_5))[(i) as usize] =
+                    ((((*libcc2rs::get_lazy(&raw mut ints_2))[((i) & (255)) as usize])
                         >> ((i) & (15))) as u8);
             }
             i.prefix_inc();
@@ -345,8 +342,7 @@ pub unsafe fn part0_17() {
         let mut x_: ::libcc2rs::Vector<[i64; 8], ::libcc2rs::Align64> =
             (::libcc2rs::Vector::from(::libcc2rs::simd!(_mm512_maskz_set1_epi16(
                 2590726083,
-                ((*std::cell::LazyCell::force_mut(&mut *&raw mut ints_2))[(10) as usize] as i16)
-                    as _
+                ((*libcc2rs::get_lazy(&raw mut ints_2))[(10) as usize] as i16) as _
             ))));
         libc::printf(
             (c"%s %llx\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
@@ -390,10 +386,10 @@ pub unsafe fn part0_17() {
         __do_while = false;
         let mut x_: ::libcc2rs::Vector<[f32; 16], ::libcc2rs::Align64> =
             (::libcc2rs::Vector::from(::libcc2rs::simd!(_mm512_set4_ps(
-                ((*std::cell::LazyCell::force_mut(&mut *&raw mut floats_3))[(1) as usize]) as _,
-                ((*std::cell::LazyCell::force_mut(&mut *&raw mut floats_3))[(2) as usize]) as _,
-                ((*std::cell::LazyCell::force_mut(&mut *&raw mut floats_3))[(3) as usize]) as _,
-                ((*std::cell::LazyCell::force_mut(&mut *&raw mut floats_3))[(4) as usize]) as _
+                ((*libcc2rs::get_lazy(&raw mut floats_3))[(1) as usize]) as _,
+                ((*libcc2rs::get_lazy(&raw mut floats_3))[(2) as usize]) as _,
+                ((*libcc2rs::get_lazy(&raw mut floats_3))[(3) as usize]) as _,
+                ((*libcc2rs::get_lazy(&raw mut floats_3))[(4) as usize]) as _
             ))));
         libc::printf(
             (c"%s %llx\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
@@ -414,10 +410,10 @@ pub unsafe fn part0_17() {
         __do_while = false;
         let mut x_: ::libcc2rs::Vector<[f64; 8], ::libcc2rs::Align64> =
             (::libcc2rs::Vector::from(::libcc2rs::simd!(_mm512_setr4_pd(
-                ((*std::cell::LazyCell::force_mut(&mut *&raw mut doubles_4))[(1) as usize]) as _,
-                ((*std::cell::LazyCell::force_mut(&mut *&raw mut doubles_4))[(2) as usize]) as _,
-                ((*std::cell::LazyCell::force_mut(&mut *&raw mut doubles_4))[(3) as usize]) as _,
-                ((*std::cell::LazyCell::force_mut(&mut *&raw mut doubles_4))[(4) as usize]) as _
+                ((*libcc2rs::get_lazy(&raw mut doubles_4))[(1) as usize]) as _,
+                ((*libcc2rs::get_lazy(&raw mut doubles_4))[(2) as usize]) as _,
+                ((*libcc2rs::get_lazy(&raw mut doubles_4))[(3) as usize]) as _,
+                ((*libcc2rs::get_lazy(&raw mut doubles_4))[(4) as usize]) as _
             ))));
         libc::printf(
             (c"%s %llx\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
@@ -457,7 +453,7 @@ pub unsafe fn part0_17() {
     'loop_: while __do_while || (false) {
         __do_while = false;
         let mut x_: u16 = (::libcc2rs::simd!(_mm512_int2mask(
-            ((*std::cell::LazyCell::force_mut(&mut *&raw mut ints_2))[(9) as usize]) as _
+            ((*libcc2rs::get_lazy(&raw mut ints_2))[(9) as usize]) as _
         )) as u16);
         libc::printf(
             (c"%s %llx\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
@@ -2026,7 +2022,7 @@ pub unsafe fn part1_18() {
     'loop_: while __do_while || (false) {
         __do_while = false;
         let mut x_: u64 = (::libcc2rs::simd!(_cvtu64_mask64(
-            ((*std::cell::LazyCell::force_mut(&mut *&raw mut ints_2))[(9) as usize] as u64) as _
+            ((*libcc2rs::get_lazy(&raw mut ints_2))[(9) as usize] as u64) as _
         )) as u64);
         libc::printf(
             (c"%s %llx\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
@@ -2185,70 +2181,38 @@ pub unsafe fn part1_18() {
         __do_while = false;
         let mut x_: ::libcc2rs::Vector<[i64; 8], ::libcc2rs::Align64> =
             (::libcc2rs::Vector::from(::libcc2rs::simd!(_mm512_set_epi16(
-                ((*std::cell::LazyCell::force_mut(&mut *&raw mut ints_2))[(9) as usize] as i16)
-                    as _,
-                ((*std::cell::LazyCell::force_mut(&mut *&raw mut ints_2))[(10) as usize] as i16)
-                    as _,
-                ((*std::cell::LazyCell::force_mut(&mut *&raw mut ints_2))[(11) as usize] as i16)
-                    as _,
-                ((*std::cell::LazyCell::force_mut(&mut *&raw mut ints_2))[(12) as usize] as i16)
-                    as _,
-                ((*std::cell::LazyCell::force_mut(&mut *&raw mut ints_2))[(13) as usize] as i16)
-                    as _,
-                ((*std::cell::LazyCell::force_mut(&mut *&raw mut ints_2))[(14) as usize] as i16)
-                    as _,
-                ((*std::cell::LazyCell::force_mut(&mut *&raw mut ints_2))[(15) as usize] as i16)
-                    as _,
-                ((*std::cell::LazyCell::force_mut(&mut *&raw mut ints_2))[(16) as usize] as i16)
-                    as _,
-                ((*std::cell::LazyCell::force_mut(&mut *&raw mut ints_2))[(17) as usize] as i16)
-                    as _,
-                ((*std::cell::LazyCell::force_mut(&mut *&raw mut ints_2))[(18) as usize] as i16)
-                    as _,
-                ((*std::cell::LazyCell::force_mut(&mut *&raw mut ints_2))[(19) as usize] as i16)
-                    as _,
-                ((*std::cell::LazyCell::force_mut(&mut *&raw mut ints_2))[(20) as usize] as i16)
-                    as _,
-                ((*std::cell::LazyCell::force_mut(&mut *&raw mut ints_2))[(21) as usize] as i16)
-                    as _,
-                ((*std::cell::LazyCell::force_mut(&mut *&raw mut ints_2))[(22) as usize] as i16)
-                    as _,
-                ((*std::cell::LazyCell::force_mut(&mut *&raw mut ints_2))[(23) as usize] as i16)
-                    as _,
-                ((*std::cell::LazyCell::force_mut(&mut *&raw mut ints_2))[(24) as usize] as i16)
-                    as _,
-                ((*std::cell::LazyCell::force_mut(&mut *&raw mut ints_2))[(25) as usize] as i16)
-                    as _,
-                ((*std::cell::LazyCell::force_mut(&mut *&raw mut ints_2))[(26) as usize] as i16)
-                    as _,
-                ((*std::cell::LazyCell::force_mut(&mut *&raw mut ints_2))[(27) as usize] as i16)
-                    as _,
-                ((*std::cell::LazyCell::force_mut(&mut *&raw mut ints_2))[(28) as usize] as i16)
-                    as _,
-                ((*std::cell::LazyCell::force_mut(&mut *&raw mut ints_2))[(29) as usize] as i16)
-                    as _,
-                ((*std::cell::LazyCell::force_mut(&mut *&raw mut ints_2))[(30) as usize] as i16)
-                    as _,
-                ((*std::cell::LazyCell::force_mut(&mut *&raw mut ints_2))[(31) as usize] as i16)
-                    as _,
-                ((*std::cell::LazyCell::force_mut(&mut *&raw mut ints_2))[(32) as usize] as i16)
-                    as _,
-                ((*std::cell::LazyCell::force_mut(&mut *&raw mut ints_2))[(33) as usize] as i16)
-                    as _,
-                ((*std::cell::LazyCell::force_mut(&mut *&raw mut ints_2))[(34) as usize] as i16)
-                    as _,
-                ((*std::cell::LazyCell::force_mut(&mut *&raw mut ints_2))[(35) as usize] as i16)
-                    as _,
-                ((*std::cell::LazyCell::force_mut(&mut *&raw mut ints_2))[(36) as usize] as i16)
-                    as _,
-                ((*std::cell::LazyCell::force_mut(&mut *&raw mut ints_2))[(37) as usize] as i16)
-                    as _,
-                ((*std::cell::LazyCell::force_mut(&mut *&raw mut ints_2))[(38) as usize] as i16)
-                    as _,
-                ((*std::cell::LazyCell::force_mut(&mut *&raw mut ints_2))[(39) as usize] as i16)
-                    as _,
-                ((*std::cell::LazyCell::force_mut(&mut *&raw mut ints_2))[(40) as usize] as i16)
-                    as _
+                ((*libcc2rs::get_lazy(&raw mut ints_2))[(9) as usize] as i16) as _,
+                ((*libcc2rs::get_lazy(&raw mut ints_2))[(10) as usize] as i16) as _,
+                ((*libcc2rs::get_lazy(&raw mut ints_2))[(11) as usize] as i16) as _,
+                ((*libcc2rs::get_lazy(&raw mut ints_2))[(12) as usize] as i16) as _,
+                ((*libcc2rs::get_lazy(&raw mut ints_2))[(13) as usize] as i16) as _,
+                ((*libcc2rs::get_lazy(&raw mut ints_2))[(14) as usize] as i16) as _,
+                ((*libcc2rs::get_lazy(&raw mut ints_2))[(15) as usize] as i16) as _,
+                ((*libcc2rs::get_lazy(&raw mut ints_2))[(16) as usize] as i16) as _,
+                ((*libcc2rs::get_lazy(&raw mut ints_2))[(17) as usize] as i16) as _,
+                ((*libcc2rs::get_lazy(&raw mut ints_2))[(18) as usize] as i16) as _,
+                ((*libcc2rs::get_lazy(&raw mut ints_2))[(19) as usize] as i16) as _,
+                ((*libcc2rs::get_lazy(&raw mut ints_2))[(20) as usize] as i16) as _,
+                ((*libcc2rs::get_lazy(&raw mut ints_2))[(21) as usize] as i16) as _,
+                ((*libcc2rs::get_lazy(&raw mut ints_2))[(22) as usize] as i16) as _,
+                ((*libcc2rs::get_lazy(&raw mut ints_2))[(23) as usize] as i16) as _,
+                ((*libcc2rs::get_lazy(&raw mut ints_2))[(24) as usize] as i16) as _,
+                ((*libcc2rs::get_lazy(&raw mut ints_2))[(25) as usize] as i16) as _,
+                ((*libcc2rs::get_lazy(&raw mut ints_2))[(26) as usize] as i16) as _,
+                ((*libcc2rs::get_lazy(&raw mut ints_2))[(27) as usize] as i16) as _,
+                ((*libcc2rs::get_lazy(&raw mut ints_2))[(28) as usize] as i16) as _,
+                ((*libcc2rs::get_lazy(&raw mut ints_2))[(29) as usize] as i16) as _,
+                ((*libcc2rs::get_lazy(&raw mut ints_2))[(30) as usize] as i16) as _,
+                ((*libcc2rs::get_lazy(&raw mut ints_2))[(31) as usize] as i16) as _,
+                ((*libcc2rs::get_lazy(&raw mut ints_2))[(32) as usize] as i16) as _,
+                ((*libcc2rs::get_lazy(&raw mut ints_2))[(33) as usize] as i16) as _,
+                ((*libcc2rs::get_lazy(&raw mut ints_2))[(34) as usize] as i16) as _,
+                ((*libcc2rs::get_lazy(&raw mut ints_2))[(35) as usize] as i16) as _,
+                ((*libcc2rs::get_lazy(&raw mut ints_2))[(36) as usize] as i16) as _,
+                ((*libcc2rs::get_lazy(&raw mut ints_2))[(37) as usize] as i16) as _,
+                ((*libcc2rs::get_lazy(&raw mut ints_2))[(38) as usize] as i16) as _,
+                ((*libcc2rs::get_lazy(&raw mut ints_2))[(39) as usize] as i16) as _,
+                ((*libcc2rs::get_lazy(&raw mut ints_2))[(40) as usize] as i16) as _
             ))));
         libc::printf(
             (c"%s %llx\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
@@ -2269,22 +2233,22 @@ pub unsafe fn part1_18() {
         __do_while = false;
         let mut x_: ::libcc2rs::Vector<[i64; 8], ::libcc2rs::Align64> =
             (::libcc2rs::Vector::from(::libcc2rs::simd!(_mm512_setr_epi32(
-                ((*std::cell::LazyCell::force_mut(&mut *&raw mut ints_2))[(9) as usize]) as _,
-                ((*std::cell::LazyCell::force_mut(&mut *&raw mut ints_2))[(10) as usize]) as _,
-                ((*std::cell::LazyCell::force_mut(&mut *&raw mut ints_2))[(11) as usize]) as _,
-                ((*std::cell::LazyCell::force_mut(&mut *&raw mut ints_2))[(12) as usize]) as _,
-                ((*std::cell::LazyCell::force_mut(&mut *&raw mut ints_2))[(13) as usize]) as _,
-                ((*std::cell::LazyCell::force_mut(&mut *&raw mut ints_2))[(14) as usize]) as _,
-                ((*std::cell::LazyCell::force_mut(&mut *&raw mut ints_2))[(15) as usize]) as _,
-                ((*std::cell::LazyCell::force_mut(&mut *&raw mut ints_2))[(16) as usize]) as _,
-                ((*std::cell::LazyCell::force_mut(&mut *&raw mut ints_2))[(17) as usize]) as _,
-                ((*std::cell::LazyCell::force_mut(&mut *&raw mut ints_2))[(18) as usize]) as _,
-                ((*std::cell::LazyCell::force_mut(&mut *&raw mut ints_2))[(19) as usize]) as _,
-                ((*std::cell::LazyCell::force_mut(&mut *&raw mut ints_2))[(20) as usize]) as _,
-                ((*std::cell::LazyCell::force_mut(&mut *&raw mut ints_2))[(21) as usize]) as _,
-                ((*std::cell::LazyCell::force_mut(&mut *&raw mut ints_2))[(22) as usize]) as _,
-                ((*std::cell::LazyCell::force_mut(&mut *&raw mut ints_2))[(23) as usize]) as _,
-                ((*std::cell::LazyCell::force_mut(&mut *&raw mut ints_2))[(24) as usize]) as _
+                ((*libcc2rs::get_lazy(&raw mut ints_2))[(9) as usize]) as _,
+                ((*libcc2rs::get_lazy(&raw mut ints_2))[(10) as usize]) as _,
+                ((*libcc2rs::get_lazy(&raw mut ints_2))[(11) as usize]) as _,
+                ((*libcc2rs::get_lazy(&raw mut ints_2))[(12) as usize]) as _,
+                ((*libcc2rs::get_lazy(&raw mut ints_2))[(13) as usize]) as _,
+                ((*libcc2rs::get_lazy(&raw mut ints_2))[(14) as usize]) as _,
+                ((*libcc2rs::get_lazy(&raw mut ints_2))[(15) as usize]) as _,
+                ((*libcc2rs::get_lazy(&raw mut ints_2))[(16) as usize]) as _,
+                ((*libcc2rs::get_lazy(&raw mut ints_2))[(17) as usize]) as _,
+                ((*libcc2rs::get_lazy(&raw mut ints_2))[(18) as usize]) as _,
+                ((*libcc2rs::get_lazy(&raw mut ints_2))[(19) as usize]) as _,
+                ((*libcc2rs::get_lazy(&raw mut ints_2))[(20) as usize]) as _,
+                ((*libcc2rs::get_lazy(&raw mut ints_2))[(21) as usize]) as _,
+                ((*libcc2rs::get_lazy(&raw mut ints_2))[(22) as usize]) as _,
+                ((*libcc2rs::get_lazy(&raw mut ints_2))[(23) as usize]) as _,
+                ((*libcc2rs::get_lazy(&raw mut ints_2))[(24) as usize]) as _
             ))));
         libc::printf(
             (c"%s %llx\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,

@@ -37,18 +37,18 @@ unsafe fn main_0() -> i32 {
     let mut i: [i32; 3] = [0_i32; 3];
     let mut j: [[i32; 3]; 2] = [[0_i32; 3]; 2];
     j[(1) as usize][(2) as usize] = 4;
-    (*std::cell::LazyCell::force_mut(&mut *&raw mut g_0))[(1) as usize].a = 2;
-    (*std::cell::LazyCell::force_mut(&mut *&raw mut gi_1))[(2) as usize] = 3;
-    (*std::cell::LazyCell::force_mut(&mut *&raw mut gj_2))[(1) as usize][(1) as usize] = 5;
+    (*libcc2rs::get_lazy(&raw mut g_0))[(1) as usize].a = 2;
+    (*libcc2rs::get_lazy(&raw mut gi_1))[(2) as usize] = 3;
+    (*libcc2rs::get_lazy(&raw mut gj_2))[(1) as usize][(1) as usize] = 5;
     (*std::cell::LazyCell::force_mut(&mut *&raw mut h_3)).t[(1) as usize].b = 6_i64;
     (*std::cell::LazyCell::force_mut(&mut *&raw mut h_3)).i[(2) as usize] = 7;
     (*std::cell::LazyCell::force_mut(&mut *&raw mut h_3)).j[(1) as usize][(2) as usize] = 8;
     l[(1) as usize].a = 9;
     libc::printf(
         (c"%d %d %d %ld %d %d %d %d %d\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-        ((*std::cell::LazyCell::force_mut(&mut *&raw mut g_0))[(1) as usize].a),
-        ((*std::cell::LazyCell::force_mut(&mut *&raw mut gi_1))[(2) as usize]),
-        ((*std::cell::LazyCell::force_mut(&mut *&raw mut gj_2))[(1) as usize][(1) as usize]),
+        ((*libcc2rs::get_lazy(&raw mut g_0))[(1) as usize].a),
+        ((*libcc2rs::get_lazy(&raw mut gi_1))[(2) as usize]),
+        ((*libcc2rs::get_lazy(&raw mut gj_2))[(1) as usize][(1) as usize]),
         ((*std::cell::LazyCell::force_mut(&mut *&raw mut h_3)).t[(1) as usize].b),
         ((*std::cell::LazyCell::force_mut(&mut *&raw mut h_3)).i[(2) as usize]),
         ((*std::cell::LazyCell::force_mut(&mut *&raw mut h_3)).j[(1) as usize][(2) as usize]),

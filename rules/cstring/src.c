@@ -145,3 +145,11 @@ void *f58(const void *a0, int a1) { return rawmemchr(a0, a1); }
 #ifdef __linux__
 void *f59(void *a0, size_t a1) { return memfrob(a0, a1); }
 #endif
+
+char *f66(const char *a0, int a1) { return (index)(a0, a1); }
+
+char *f67(const char *a0, int a1) { return (rindex)(a0, a1); }
+
+#if defined(__linux__) && !defined(__cplusplus)
+char *f68(const char *a0) { return basename(a0); }
+#endif

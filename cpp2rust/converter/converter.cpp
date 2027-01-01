@@ -30,6 +30,7 @@
 #include "compiler.h"
 #include "converter/call_chains.h"
 #include "converter/complex_numbers.h"
+#include "converter/constant_table.h"
 #include "converter/converter_lib.h"
 #include "converter/coroutines.h"
 #include "converter/exceptions.h"
@@ -336,14 +337,22 @@ std::string_view Converter::GetLazyStaticType(const clang::VarDecl *decl) {
   if (IsThreadLocal(decl)) {
     return "libcc2rs::LazyThreadLocal";
   }
-  return UsesThreads() ? "libcc2rs::LazyStatic" : "std::cell::LazyCell";
+  return UsesThreads() || (decl && IsConstantTable(decl))
+             ? "libcc2rs::LazyStatic"
+             : "std::cell::LazyCell";
 }
 
 std::string Converter::GetLazyStatic(std::string_view name,
                                      const clang::VarDecl *decl) {
+  // It may be a constant table in another file.
+  bool is_unknown = decl && decl->getType()->isArrayType() &&
+                    !decl->getDefinition() && !IsThreadLocal(decl);
+  auto type = GetLazyStaticType(decl);
   auto value =
-      UsesThreads()
-          ? std::format("{}::get(&raw mut {})", GetLazyStaticType(decl), name)
+      type != "std::cell::LazyCell"
+          ? std::format("{}::get(&raw mut {})", type, name)
+      : is_unknown
+          ? std::format("libcc2rs::get_lazy(&raw mut {})", name)
           : std::format("std::cell::LazyCell::force_mut(&mut *&raw mut {})",
                         name);
   return decl && ConstructsStaticInPlace(decl) ? "&mut **" + value : value;
@@ -1913,7 +1922,7 @@ bool Converter::ConvertVarDeclSkipInit(clang::VarDecl *decl) {
     StrCat(AccessSpecifierAsString(decl->getAccess()), keyword::kStatic,
            keyword_mut_);
     ENSURE(decl_ids_.insert(GetID(decl)).second);
-    if (!IsThreadLocal(decl)) {
+    if (!IsThreadLocal(decl) && !IsConstantTable(decl)) {
       global_inits_.push_back(ForceGlobalInit(decl));
     }
   } else if (decl->isStaticLocal()) {
@@ -1972,6 +1981,8 @@ void Converter::ConvertVarDeclInitializer(clang::VarDecl *decl) {
                          decl->hasInit() &&
                              HasConstantEvaluatedInit(ctx_, decl));
     ConvertStaticInPlace(decl);
+  } else if (IsGlobalVar(decl) && IsConstantTable(decl)) {
+    ConvertConstantTable(decl);
   } else if (decl->hasInit()) {
     ScopedValue constant(constant_evaluated_,
                          HasConstantEvaluatedInit(ctx_, decl));
@@ -2067,6 +2078,13 @@ bool Converter::ConvertVarDecl(clang::VarDecl *decl) {
   return false;
 }
 
+void Converter::ConvertConstantTable(const clang::VarDecl *decl) {
+  StrCat(GetConstantTable(decl, [&](const auto *named) {
+    auto *record = clang::dyn_cast<clang::RecordDecl>(named);
+    return record ? GetRecordName(record) : GetNamedDeclAsString(named);
+  }));
+}
+
 void Converter::ConvertGlobalVarDecl(clang::VarDecl *decl) {
   HoistMaterializedTempBindings hoist_temps(*this);
   ScopedValue extending(extending_decl_, decl);
@@ -2077,6 +2095,12 @@ void Converter::ConvertGlobalVarDecl(clang::VarDecl *decl) {
   ScopedValue static_init(in_const_initializer_,
                           decl->isFileVarDecl() || decl->isStaticLocal());
   StrCat(token::kAssign);
+  if (LazyStaticInit() && IsConstantTable(decl)) {
+    StrCat(GetLazyStaticType(decl), "::constant(");
+    ConvertConstantTable(decl);
+    StrCat(token::kCloseParen, token::kSemiColon);
+    return;
+  }
   {
     if (LazyStaticInit()) {
       StrCat(GetLazyStaticType(decl), "::new(||");

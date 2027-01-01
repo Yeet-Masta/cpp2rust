@@ -16,6 +16,7 @@
 #include <ranges>
 
 #include "compiler.h"
+#include "converter/constant_table.h"
 #include "converter/converter_lib.h"
 #include "converter/foreign_records.h"
 #include "converter/lex.h"
@@ -1159,6 +1160,15 @@ void ConverterRefCount::ConvertGlobalVarDecl(clang::VarDecl *decl) {
     StrCat(str);
   }
   StrCat(token::kSemiColon);
+}
+
+void ConverterRefCount::ConvertConstantTable(const clang::VarDecl *decl) {
+  auto data = GetTableData(decl);
+  auto *array = ctx_.getAsConstantArrayType(decl->getDefinition()->getType());
+  auto size = ctx_.getTypeSizeInChars(array->getElementType()).getQuantity();
+  StrCat(std::format("{{ static DATA: [{}; {}] = [{}]; Rc::new(RefCell::new("
+                     "libcc2rs::make_table(&DATA, {}))) }}",
+                     data.element, data.size, data.values, size));
 }
 
 bool ConverterRefCount::VisitVarDecl(clang::VarDecl *decl) {

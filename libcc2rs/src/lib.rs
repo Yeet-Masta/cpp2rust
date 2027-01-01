@@ -38,10 +38,13 @@ pub mod math;
 
 mod thread;
 pub use thread::{
-    LazyStatic, LazyThreadLocal, SharedStatic, ThreadStatic, end_if_cancelled, exit_thread,
-    notify_threads, register_thread_destructor, register_thread_handler, run_thread,
+    Lazy, LazyStatic, LazyThreadLocal, SharedStatic, ThreadStatic, end_if_cancelled, exit_thread,
+    get_lazy, notify_threads, register_thread_destructor, register_thread_handler, run_thread,
     run_thread_destructors, spawn_thread, thread_id, wait_until, without_turn, yield_turn,
 };
+
+mod table;
+pub use table::make_table;
 
 mod complex;
 #[cfg(target_arch = "x86_64")]

@@ -454,7 +454,8 @@ pub fn run_thread_destructors() {
 /// A static object of the unsafe model that is constructed when it is used
 /// first, while the other threads that use it wait.
 pub struct LazyStatic<T> {
-    init: fn() -> T,
+    // None if the value is a constant.
+    init: Option<fn() -> T>,
     once: Once,
     value: Option<T>,
 }
@@ -462,9 +463,17 @@ pub struct LazyStatic<T> {
 impl<T> LazyStatic<T> {
     pub const fn new(init: fn() -> T) -> Self {
         LazyStatic {
-            init,
+            init: Some(init),
             once: Once::new(),
             value: None,
+        }
+    }
+
+    pub const fn constant(value: T) -> Self {
+        LazyStatic {
+            init: None,
+            once: Once::new(),
+            value: Some(value),
         }
     }
 
@@ -474,15 +483,49 @@ impl<T> LazyStatic<T> {
     #[allow(clippy::mut_from_ref)]
     pub unsafe fn get<'a>(this: *mut Self) -> &'a mut T {
         unsafe {
-            let once = &(*this).once;
-            once.call_once(|| {
-                let value = ((*this).init)();
-                (&raw mut (*this).value).write(Some(value));
-            });
+            if let Some(init) = (*this).init {
+                let once = &(*this).once;
+                once.call_once(|| (&raw mut (*this).value).write(Some(init())));
+            }
             let value = &mut (*this).value;
             value.as_mut().unwrap_unchecked()
         }
     }
+}
+
+/// The types of static objects that are constructed when they are used first.
+pub trait Lazy {
+    type Object;
+
+    /// # Safety
+    ///
+    /// See [`LazyStatic::get`].
+    unsafe fn get_object<'a>(this: *mut Self) -> &'a mut Self::Object;
+}
+
+impl<T> Lazy for LazyStatic<T> {
+    type Object = T;
+
+    unsafe fn get_object<'a>(this: *mut Self) -> &'a mut T {
+        unsafe { Self::get(this) }
+    }
+}
+
+impl<T> Lazy for std::cell::LazyCell<T> {
+    type Object = T;
+
+    unsafe fn get_object<'a>(this: *mut Self) -> &'a mut T {
+        unsafe { Self::force_mut(&mut *this) }
+    }
+}
+
+/// An array of another file, which may be a constant table or not.
+///
+/// # Safety
+///
+/// See [`LazyStatic::get`].
+pub unsafe fn get_lazy<'a, L: Lazy>(this: *mut L) -> &'a mut L::Object {
+    unsafe { L::get_object(this) }
 }
 
 /// Like LazyStatic, for an object that each thread has its own of.
