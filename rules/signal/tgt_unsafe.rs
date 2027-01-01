@@ -65,3 +65,7 @@ unsafe fn f11(a0: u64, a1: i64, a2: i64, a3: *mut i64) -> i32 {
 fn f12(a0: i32, a1: i32, a2: u64) -> i32 {
     libcc2rs::queue_signal(a0, a1, a2)
 }
+
+unsafe fn f13() {
+    libcc2rs::raise_signal_unsafe(libc::SIGTRAP);
+}

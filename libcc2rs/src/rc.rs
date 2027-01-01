@@ -375,7 +375,8 @@ pub(crate) enum PtrKind<T> {
 // or of the buffer of a vector that is not a Value, e.g., a vector field, as
 // pointers into different ones are ordered, and its byte offset in the C
 // layout of the Value or buffer. Null is before the pointers that hold only an
-// address, which are in no object, and which are before those into objects.
+// address, which are in no object. These are before those into objects, unless
+// the address is above those that objects are given.
 #[doc(hidden)]
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub enum Place {
@@ -389,6 +390,8 @@ impl Ord for Place {
         // An offset before the object, like that of end - 8, is negative.
         let key = |place: &Self| match *place {
             Place::Null => (0, 0, 0),
+            // As the end of a string, (char *)-1 means that it has none.
+            Place::Address(address) if address >= escape::END_ADDRESS => (3, address, 0),
             Place::Address(address) => (1, address, 0),
             Place::Value(value, offset) => (2, value, offset.cast_signed()),
         };
@@ -1936,6 +1939,18 @@ impl<T: ByteRepr> Ptr<Box<[T]>> {
                 _ => Ptr::from_original_alloc(data.alloc.clone(), self.offset),
             },
             PtrKind::Address(_) => Ptr::at_address(self.offset),
+        }
+    }
+
+    // The number of elements of the array that the pointer points to.
+    pub(crate) fn array_len(&self) -> usize {
+        match &self.kind {
+            // The elements can't be borrowed as an array in raw memory.
+            PtrKind::Reinterpreted(data) => match data.elem_lens {
+                [len, ..] => *len,
+                [] => data.elem_byte_size / T::byte_size(),
+            },
+            _ => self.with(|elems| elems.len()),
         }
     }
 }

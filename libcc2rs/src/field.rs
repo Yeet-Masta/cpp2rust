@@ -364,7 +364,14 @@ impl<S: Record> Ptr<S> {
                     return object.field_ptr_at(get, get_mut, offset);
                 }
                 let (alloc, byte_offset) = self.original_alloc().unwrap();
-                return Ptr::from_original_alloc(alloc, byte_offset.wrapping_add(offset));
+                let start = byte_offset.wrapping_add(offset);
+                // The type of an array doesn't give its size.
+                if T::VARIABLE_SIZE
+                    && let Some(array) = S::array_at(offset)
+                {
+                    return Ptr::view(alloc, start, array.size, array.lens);
+                }
+                return Ptr::from_original_alloc(alloc, start);
             }
             PtrKind::Address(_) => return Ptr::from_int(self.offset.wrapping_add(offset)),
         };

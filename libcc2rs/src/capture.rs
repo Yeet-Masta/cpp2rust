@@ -151,8 +151,9 @@ impl_unsafe_fn!(A0, A1, A2, A3, A4, A5, A6, A7);
 
 impl<T: Destructible + ByteRepr> Destructible for Box<[T]> {
     fn destroy(this: crate::LvalueRef<Self>) {
-        let elems = this.as_pointer().decay();
-        for i in (0..elems.len()).rev() {
+        let array = this.as_pointer();
+        let elems = array.decay();
+        for i in (0..array.array_len()).rev() {
             T::destroy(crate::LvalueRef::bind(elems.offset(i)));
         }
     }

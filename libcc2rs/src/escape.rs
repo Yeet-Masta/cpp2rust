@@ -48,14 +48,24 @@ const FIRST_ADDRESS: usize = 0x10000;
 // pointees.
 const ALIGN: usize = 16;
 
+// The bits of the addresses that allocations are given, as those of a process.
+const ADDRESS_BITS: u32 = 47;
+
+// An address after those of all the allocations.
+pub(crate) const END_ADDRESS: usize = if usize::BITS < 64 {
+    usize::MAX - 0xfff
+} else {
+    (1_u64 << ADDRESS_BITS) as usize
+};
+
 // The bytes before and after the next allocation that belong to it, given the
-// next address. They are fewer once the program has cast pointers to many allocations, so that
-// all the addresses have 47 bits, as those of a process do.
+// next address. They are fewer once the program has cast pointers to many
+// allocations, so that the addresses don't run out.
 fn margin(address: usize) -> usize {
     if usize::BITS < 64 {
         return 16;
     }
-    const MARGINS: [(u32, usize); 3] = [(44, 1 << 30), (46, 1 << 24), (47, 1 << 10)];
+    const MARGINS: [(u32, usize); 3] = [(44, 1 << 30), (46, 1 << 24), (ADDRESS_BITS, 1 << 10)];
     MARGINS
         .iter()
         .find(|(bits, _)| (address as u64) >> bits == 0)
@@ -431,6 +441,7 @@ mod tests {
         assert_eq!((&p + 1usize).to_int(), 0x46);
         assert!(p != a && p != Ptr::null());
         assert!(Ptr::null() < p && p < a);
+        assert!(a < Ptr::<u32>::from_int(usize::MAX));
         assert!(p == Ptr::<u32>::from_int(0x42));
         // The gap after an object is in no object.
         let after = Ptr::<u8>::from_int(a.to_int() + 17);

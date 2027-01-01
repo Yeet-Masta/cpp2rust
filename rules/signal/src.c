@@ -43,3 +43,5 @@ int f11(unsigned long a0, long a1, long a2, long *a3) {
 int f12(int a0, int a1, unsigned long a2) {
   return __cpp2rust_sigqueue(a0, a1, a2);
 }
+
+void f13(void) { return __builtin_debugtrap(); }

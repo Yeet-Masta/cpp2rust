@@ -66,3 +66,7 @@ fn f11(a0: u64, a1: i64, a2: i64, a3: Ptr<i64>) -> i32 {
 fn f12(a0: i32, a1: i32, a2: u64) -> i32 {
     libcc2rs::without_foreign_turn(|| libcc2rs::queue_signal(a0, a1, a2))
 }
+
+fn f13() {
+    libcc2rs::raise_signal(libc::SIGTRAP);
+}
