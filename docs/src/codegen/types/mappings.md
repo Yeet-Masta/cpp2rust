@@ -123,10 +123,10 @@ on the elements.
 
 ### SIMD instructions
 
-The functions of `<immintrin.h>` and of the other headers for x86 up to AVX2 are
-those with the same names in `std::arch`, which `libcc2rs::simd!` calls. The
-types `__m128i` and so on are `Vector`s that convert from and to those of
-`std::arch`:
+The functions of `<immintrin.h>` and of the other headers for x86, up to
+AVX-512, are those with the same names in `std::arch`, which `libcc2rs::simd!`
+calls. The types `__m128i` and so on are `Vector`s that convert from and to
+those of `std::arch`:
 
 ```rust
 let sum: Vector<[f32; 4], Align16> =
@@ -141,7 +141,8 @@ translates them, too.
 `std::arch` only inlines a function if the program is compiled for its
 instructions, with `-C target-feature=+avx2` or `-C target-cpu=native`. The
 program works without them if the processor has them. The vectors of MMX
-(`__m64`), which Rust doesn't have, and the headers of AVX-512 aren't supported.
+(`__m64`), which Rust doesn't have, and the functions for 16-bit floating-point
+numbers of AVX-512 and AVX10, which are unstable in it, aren't supported.
 
 ## Typedefs and qualifiers
 

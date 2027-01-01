@@ -4455,13 +4455,21 @@ bool Converter::ConvertSimdCall(clang::CallExpr *expr) {
     }
     args.push_back(std::format("({}) as _", ConvertFreshRValue(arg)));
   }
+  // _MM_FROUND_NO_EXC has no effect on these, and Rust rejects it.
+  static const llvm::Regex kToHalf("^_mm(256)?_(maskz?_)?cvt(_round)?ps_ph$");
+  if (int mode = 0;
+      kToHalf.match(name) && llvm::to_integer(args.back(), mode, 10)) {
+    args.back() = std::to_string(mode & 7);
+  }
   // The count of a shift is a constant parameter in Rust.
-  static const llvm::Regex kShift("^(_mm[0-9]*_s[lr][la])i(_epi(16|32|64))$");
+  static const llvm::Regex kShift(
+      "^(_mm[0-9]*(_maskz?)?_s[lr][la])i(_epi(16|32|64))$");
   llvm::SmallVector<llvm::StringRef> parts;
-  if (args.size() == 2 && args[1].ends_with(" as _") &&
+  if (!args.empty() && args.back().ends_with(" as _") &&
       kShift.match(name, &parts)) {
-    name = (parts[1] + parts[2]).str();
-    args[1] = std::format("::libcc2rs::simd!(_mm_cvtsi32_si128({}))", args[1]);
+    name = (parts[1] + parts[3]).str();
+    args.back() =
+        std::format("::libcc2rs::simd!(_mm_cvtsi32_si128({}))", args.back());
   }
   auto call =
       std::format("::libcc2rs::simd!({}({}))", name, llvm::join(args, ", "));

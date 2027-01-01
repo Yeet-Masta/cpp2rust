@@ -6,7 +6,7 @@
 
 use std::arch::x86_64::*;
 
-use crate::{Align16, Align32, Vector};
+use crate::{Align16, Align32, Align64, Vector};
 
 macro_rules! impl_conversions {
     ($($vector:ty = $simd:ty),* $(,)?) => { $(
@@ -35,6 +35,9 @@ impl_conversions!(
     Vector<[f32; 8], Align32> = __m256,
     Vector<[f64; 4], Align32> = __m256d,
     Vector<[i64; 4], Align32> = __m256i,
+    Vector<[f32; 16], Align64> = __m512,
+    Vector<[f64; 8], Align64> = __m512d,
+    Vector<[i64; 8], Align64> = __m512i,
 );
 
 /// Calls a function of `std::arch`. It may need a feature of the processor,
