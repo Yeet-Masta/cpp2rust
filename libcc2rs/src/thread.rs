@@ -300,12 +300,18 @@ impl<T: 'static> SharedStatic<T> {
         }
     }
 
+    #[inline]
     pub fn with<R>(&'static self, f: impl FnOnce(&T) -> R) -> R {
+        f(self.get())
+    }
+
+    // The object, which the thread uses while it has the turn.
+    fn get(&'static self) -> &'static T {
         assert!(HAS_TURN.get(), "a thread uses an object out of its turn");
         if unsafe { (*self.value.get()).is_none() } {
             self.initialize();
         }
-        f(unsafe { (*self.value.get()).as_ref().unwrap_unchecked() })
+        unsafe { (*self.value.get()).as_ref().unwrap_unchecked() }
     }
 }
 

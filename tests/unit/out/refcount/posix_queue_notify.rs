@@ -364,6 +364,16 @@ libcc2rs::shared_static!(
 );
 pub fn on_message_14(value: sigval) {
     let value: Value<sigval> = Rc::new(RefCell::new(value));
+    let set: Value<__sigset_t_struct> = <Value<__sigset_t_struct>>::default();
+    {
+        sigemptyset_3(set.as_pointer())
+    };
+    {
+        sigaddset_4(set.as_pointer(), 10)
+    };
+    {
+        pthread_sigmask_5(0, set.as_pointer(), Ptr::<__sigset_t_struct>::null())
+    };
     let text: Value<Box<[i8]>> =
         Rc::new(RefCell::new((0..16).map(|_| 0_i8).collect::<Box<[i8]>>()));
     {

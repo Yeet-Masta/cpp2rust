@@ -5,6 +5,7 @@
 #include <errno.h>
 #include <fcntl.h>
 #include <mqueue.h>
+#include <pthread.h>
 #include <semaphore.h>
 #include <signal.h>
 #include <stdio.h>
@@ -12,6 +13,11 @@
 static mqd_t queue;
 static sem_t done;
 static void on_message(union sigval value) {
+  // The thread is given no blocked signals.
+  sigset_t set;
+  sigemptyset(&set);
+  sigaddset(&set, SIGUSR1);
+  pthread_sigmask(SIG_BLOCK, &set, 0);
   char text[16];
   mq_receive(queue, text, sizeof text, 0);
   printf("%s %d\n", text, value.sival_int);

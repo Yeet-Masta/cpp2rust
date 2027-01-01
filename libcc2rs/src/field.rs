@@ -24,8 +24,8 @@ use std::ops::DerefMut;
 use std::rc::{Rc, Weak};
 
 use crate::rc::{
-    AsPointer, Decay, ElemStorage, Elems, FieldShape, Ptr, PtrKind, RawPlace, SliceParent,
-    SliceRoot, StrongPtr, Value, null_deref, upgrade,
+    AsPointer, Decay, ElemStorage, Elems, FieldElems, FieldShape, Ptr, PtrKind, RawPlace,
+    SliceParent, SliceRoot, StrongPtr, Value, null_deref, upgrade,
 };
 use crate::reinterpret::{ByteRepr, FieldBytes, OriginalAlloc};
 
@@ -518,7 +518,7 @@ impl<R, C: ?Sized, G, M> InValue<R, C, G, M> {
     }
 }
 
-impl<R, C, T, G, M> SliceParent<T> for InValue<R, C, G, M>
+impl<R, C, T: 'static, G, M> SliceParent<T> for InValue<R, C, G, M>
 where
     R: 'static,
     RefCell<R>: Root,
@@ -568,10 +568,10 @@ where
         }
     }
 
-    fn array(&self) -> Option<Ptr<Box<[T]>>> {
-        C::INLINE.then(|| Ptr {
-            offset: self.offset,
-            kind: PtrKind::Field(self.root.clone(), 0, FieldShape::Single),
+    fn array(&self) -> Option<Box<dyn std::any::Any>> {
+        C::INLINE.then(|| {
+            Box::new(FieldElems::<Box<[T]>>::new(self.root.clone(), self.offset))
+                as Box<dyn std::any::Any>
         })
     }
 }

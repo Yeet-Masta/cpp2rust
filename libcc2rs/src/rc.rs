@@ -3,6 +3,7 @@
 
 use crate::{CChar, PostfixDec, PostfixInc, PrefixDec, PrefixInc};
 use std::any::{Any, TypeId};
+use std::marker::PhantomData;
 
 use std::{
     cell::{Ref, RefCell, RefMut},
@@ -133,8 +134,9 @@ pub trait SliceParent<T> {
     fn borrow_slice_mut<'a>(&self, root: &'a SliceRoot) -> RefMut<'a, [T]>;
     // The place of the first element.
     fn place(&self) -> Place;
-    // The pointer to the container, if it is an array that has one.
-    fn array(&self) -> Option<Ptr<Box<[T]>>> {
+    // What to_array gets the pointer to the array from, if there is one: that
+    // pointer, or the FieldElems.
+    fn array(&self) -> Option<Box<dyn Any>> {
         None
     }
 
@@ -224,8 +226,70 @@ where
         }
     }
 
-    fn array(&self) -> Option<Ptr<Box<[T]>>> {
-        (self as &dyn Any).downcast_ref().cloned()
+    fn array(&self) -> Option<Box<dyn Any>> {
+        Some(Box::new(self.clone()))
+    }
+}
+
+// The elements of the array or vector field C at byte `offset` of `root`. It is
+// what a pointer to the field would be as a parent, but doesn't build all that
+// pointers to C and to arrays of it have for each type of elements.
+pub(crate) struct FieldElems<C> {
+    root: Weak<dyn Root>,
+    offset: usize,
+    elems: PhantomData<fn() -> C>,
+}
+
+impl<C> FieldElems<C> {
+    pub(crate) fn new(root: Weak<dyn Root>, offset: usize) -> Self {
+        Self {
+            root,
+            offset,
+            elems: PhantomData,
+        }
+    }
+}
+
+impl<T, C: Elems<T> + ByteRepr> SliceParent<T> for FieldElems<C> {
+    fn root(&self) -> SliceRoot {
+        SliceRoot::Field(upgrade(&self.root))
+    }
+
+    fn elem_storage(&self) -> ElemStorage {
+        let root = upgrade(&self.root);
+        if C::INLINE {
+            ElemStorage::In(root.original_alloc(self.root.clone()), self.offset)
+        } else {
+            ElemStorage::own(&*Ptr::<C>::borrow_field(&*root, self.offset))
+        }
+    }
+
+    fn borrow_slice<'a>(&self, root: &'a SliceRoot) -> Ref<'a, [T]> {
+        Ref::map(Ptr::<C>::borrow_field(root.field(), self.offset), |c| {
+            c.as_ref()
+        })
+    }
+
+    fn borrow_slice_mut<'a>(&self, root: &'a SliceRoot) -> RefMut<'a, [T]> {
+        RefMut::map(Ptr::<C>::borrow_field_mut(root.field(), self.offset), |c| {
+            c.as_mut()
+        })
+    }
+
+    fn continues_at(&self, _idx: usize) -> bool {
+        false
+    }
+
+    fn place(&self) -> Place {
+        if C::INLINE {
+            Place::in_value(&self.root, self.offset)
+        } else {
+            self.elem_storage().buffer_place()
+        }
+    }
+
+    fn array(&self) -> Option<Box<dyn Any>> {
+        Some(Box::new(Self::new(self.root.clone(), self.offset)))
     }
 }
 
@@ -521,14 +585,17 @@ impl<T: ByteRepr> StrongPtr<T> {
         alloc: &OriginalAlloc,
         byte_offset: usize,
         byte_size: usize,
-        lens: &[usize],
+        lens: &'static [usize],
         cell: &'a RefCell<Option<T>>,
     ) -> Ref<'a, T> {
         // Read-through: always re-read from the original allocation.
-        with_scratch(byte_size, |buf| {
-            alloc.read_bytes(byte_offset, buf);
-            *cell.borrow_mut() = Some(T::array_from_bytes(buf, lens));
-        });
+        let place = RawPlace {
+            alloc,
+            offset: byte_offset,
+            size: byte_size,
+            lens,
+        };
+        *cell.borrow_mut() = Some(place.read());
         Ref::map(cell.borrow(), |opt| opt.as_ref().unwrap())
     }
 }
@@ -899,16 +966,9 @@ impl<T> Ptr<T> {
             unreachable!()
         };
         let offset = *field as usize;
-        let root = root.clone();
         match shape {
-            FieldShape::Array => Rc::new(Ptr::<Box<[T]>> {
-                offset,
-                kind: PtrKind::Field(root, 0, FieldShape::Single),
-            }),
-            FieldShape::Vec => Rc::new(Ptr::<Vec<T>> {
-                offset,
-                kind: PtrKind::Field(root, 0, FieldShape::Single),
-            }),
+            FieldShape::Array => Rc::new(FieldElems::<Box<[T]>>::new(root.clone(), offset)),
+            FieldShape::Vec => Rc::new(FieldElems::<Vec<T>>::new(root.clone(), offset)),
             FieldShape::Single => unreachable!(),
         }
     }
@@ -929,12 +989,13 @@ impl<T> Ptr<T> {
         let native = T::IS_OBJECT
             && byte_offset.is_multiple_of(T::byte_size())
             && Self::native(&alloc, 0).is_some();
-        let (alloc, byte_offset) =
-            if !native && (T::IS_OBJECT || alloc.is_outside_field(byte_offset, T::byte_size())) {
-                alloc.in_value(byte_offset)
-            } else {
-                (alloc, byte_offset)
-            };
+        let (alloc, byte_offset) = if native {
+            (alloc, byte_offset)
+        } else if T::IS_OBJECT {
+            alloc.in_value(byte_offset)
+        } else {
+            alloc.containing(byte_offset, T::byte_size())
+        };
         // Storage of Ts is accessed through a pointer to its elements, rather
         // than through a view of its bytes.
         if byte_offset.is_multiple_of(T::byte_size())
@@ -1356,20 +1417,37 @@ impl<'a> RawPlace<'a> {
     }
 
     pub(crate) fn with<T: ByteRepr, R>(self, f: impl FnOnce(&T) -> R) -> R {
-        with_scratch(self.size, |buf| {
-            self.alloc.read_bytes(self.offset, buf);
-            f(&T::array_from_bytes(buf, self.lens))
-        })
+        f(&self.read())
+    }
+
+    fn read<T: ByteRepr>(self) -> T {
+        let mut value = None;
+        self.with_bytes(false, &mut |buf| {
+            value = Some(T::array_from_bytes(buf, self.lens))
+        });
+        value.unwrap()
     }
 
     pub(crate) fn with_mut<T: ByteRepr, R>(self, f: impl FnOnce(&mut T) -> R) -> R {
+        let mut f = Some(f);
+        let mut result = None;
+        self.with_bytes(true, &mut |buf| {
+            let mut value = T::array_from_bytes(buf, self.lens);
+            result = f.take().map(|f| f(&mut value));
+            value.to_bytes(buf);
+        });
+        result.unwrap()
+    }
+
+    // Calls `f` with the bytes, and writes them back if it changes them. It
+    // isn't generic, as the callers are built for each type.
+    fn with_bytes(self, changed: bool, f: &mut dyn FnMut(&mut [u8])) {
         with_scratch(self.size, |buf| {
             self.alloc.read_bytes(self.offset, buf);
-            let mut val = T::array_from_bytes(buf, self.lens);
-            let ret = f(&mut val);
-            val.to_bytes(buf);
-            self.alloc.write_bytes(self.offset, buf);
-            ret
+            f(buf);
+            if changed {
+                self.alloc.write_bytes(self.offset, buf);
+            }
         })
     }
 }
@@ -1971,7 +2049,15 @@ impl<T: ByteRepr> Ptr<T> {
                 *field as usize,
                 PtrKind::Field(root.clone(), 0, FieldShape::Single),
             ),
-            PtrKind::Nested(parent) => parent.array(),
+            PtrKind::Nested(parent) => parent.array().and_then(|array| {
+                if let Some(field) = array.downcast_ref::<FieldElems<Box<[T]>>>() {
+                    return ptr(
+                        field.offset,
+                        PtrKind::Field(field.root.clone(), 0, FieldShape::Single),
+                    );
+                }
+                array.downcast().ok().map(|array| *array)
+            }),
             _ => None,
         };
         if let Some(array) = array

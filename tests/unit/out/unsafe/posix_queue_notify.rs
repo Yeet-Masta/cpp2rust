@@ -286,6 +286,14 @@ pub static mut queue_12: libcc2rs::LazyStatic<i32> = libcc2rs::LazyStatic::new(|
 pub static mut done_13: libcc2rs::LazyStatic<::libc::sem_t> =
     libcc2rs::LazyStatic::new(|| unsafe { std::mem::zeroed() });
 pub unsafe fn on_message_14(mut value: sigval) {
+    let mut set: __sigset_t_struct = <__sigset_t_struct>::default();
+    sigemptyset_3(&mut set as *mut __sigset_t_struct);
+    sigaddset_4(&mut set as *mut __sigset_t_struct, 10);
+    pthread_sigmask_5(
+        0,
+        (&raw mut set as *mut __sigset_t_struct).cast_const(),
+        std::ptr::null_mut(),
+    );
     let mut text: [libc::c_char; 16] = [0 as libc::c_char; 16];
     {
         let ___msg_ptr: *mut libc::c_char = text.as_mut_ptr();

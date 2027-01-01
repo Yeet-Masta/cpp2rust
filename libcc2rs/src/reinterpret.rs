@@ -124,6 +124,22 @@ pub trait ByteRepr: 'static {
     {
         *self = Self::from_bytes(buf);
     }
+    // Reads `buf`, or writes `data`, at a byte offset of a sequence of values.
+    // The numbers convert all of them at once.
+    #[doc(hidden)]
+    fn read_slice(slice: &[Self], byte_offset: usize, buf: &mut [u8])
+    where
+        Self: Sized,
+    {
+        slice_read_bytes(slice, byte_offset, buf);
+    }
+    #[doc(hidden)]
+    fn write_slice(slice: &mut [Self], byte_offset: usize, data: &[u8])
+    where
+        Self: Sized,
+    {
+        slice_write_bytes(slice, byte_offset, data);
+    }
     // The object of type `ty` at byte `offset` of the value: itself or, if it is
     // a struct, a field, a field of a field, and so on.
     #[inline(always)]
@@ -206,6 +222,28 @@ macro_rules! impl_byte_repr {
             #[inline]
             fn cloned(values: &[Self]) -> Option<Vec<Self>> {
                 Some(values.to_vec())
+            }
+            fn read_slice(slice: &[Self], byte_offset: usize, buf: &mut [u8]) {
+                const SIZE: usize = std::mem::size_of::<$ty>();
+                if !byte_offset.is_multiple_of(SIZE) || !buf.len().is_multiple_of(SIZE) {
+                    return slice_read_bytes(slice, byte_offset, buf);
+                }
+                let first = byte_offset / SIZE;
+                let elems = &slice[first..first + buf.len() / SIZE];
+                for (bytes, elem) in buf.chunks_exact_mut(SIZE).zip(elems) {
+                    bytes.copy_from_slice(&elem.to_ne_bytes());
+                }
+            }
+            fn write_slice(slice: &mut [Self], byte_offset: usize, data: &[u8]) {
+                const SIZE: usize = std::mem::size_of::<$ty>();
+                if !byte_offset.is_multiple_of(SIZE) || !data.len().is_multiple_of(SIZE) {
+                    return slice_write_bytes(slice, byte_offset, data);
+                }
+                let first = byte_offset / SIZE;
+                let elems = &mut slice[first..first + data.len() / SIZE];
+                for (elem, bytes) in elems.iter_mut().zip(data.chunks_exact(SIZE)) {
+                    *elem = Self::from_bytes(bytes);
+                }
             }
         }
     };
@@ -638,6 +676,17 @@ impl OriginalAlloc {
         }
     }
 
+    // The storage that an object of `size` bytes at `byte_offset` is in, and its
+    // offset there.
+    #[inline(never)]
+    pub(crate) fn containing(self, byte_offset: usize, size: usize) -> (Self, usize) {
+        if self.is_outside_field(byte_offset, size) {
+            self.in_value(byte_offset)
+        } else {
+            (self, byte_offset)
+        }
+    }
+
     // The Value that holds byte `offset` of the storage, and the offset of
     // the byte in it, for the integers that pointers are cast to.
     pub(crate) fn in_value(self, offset: usize) -> (Self, usize) {
@@ -684,22 +733,35 @@ fn slice_read_bytes<S: ByteRepr>(slice: &[S], byte_offset: usize, buf: &mut [u8]
     if S::VARIABLE_SIZE {
         return rows_read_bytes(slice, byte_offset, buf);
     }
-    let len = buf.len();
-    let elem_size = S::byte_size();
+    read_elems(S::byte_size(), byte_offset, buf, &|idx, bytes| {
+        slice[idx].to_bytes(bytes)
+    });
+}
+
+// Likewise, for elements of `elem_size` bytes whose bytes `to_bytes` gives. It
+// isn't generic, as this is built for each type that is pointed to.
+fn read_elems(
+    elem_size: usize,
+    byte_offset: usize,
+    buf: &mut [u8],
+    to_bytes: &dyn Fn(usize, &mut [u8]),
+) {
     let first_elem = byte_offset / elem_size;
-    if byte_offset.is_multiple_of(elem_size) && len == elem_size {
-        slice[first_elem].to_bytes(buf);
+    let whole = byte_offset.is_multiple_of(elem_size) && buf.len().is_multiple_of(elem_size);
+    if whole {
+        for (idx, bytes) in buf.chunks_exact_mut(elem_size).enumerate() {
+            to_bytes(first_elem + idx, bytes);
+        }
         return;
     }
-    let last_elem = (byte_offset + len).div_ceil(elem_size);
+    let end = byte_offset + buf.len();
     with_scratch(elem_size, |elem_buf| {
-        for (idx, elem) in slice[first_elem..last_elem].iter().enumerate() {
-            let elem_start = (first_elem + idx) * elem_size;
-            let start = byte_offset.max(elem_start);
-            let end = (byte_offset + len).min(elem_start + elem_size);
-            elem.to_bytes(elem_buf);
-            buf[start - byte_offset..end - byte_offset]
-                .copy_from_slice(&elem_buf[start - elem_start..end - elem_start]);
+        for idx in first_elem..end.div_ceil(elem_size) {
+            let elem_start = idx * elem_size;
+            let (from, to) = (byte_offset.max(elem_start), end.min(elem_start + elem_size));
+            to_bytes(idx, elem_buf);
+            buf[from - byte_offset..to - byte_offset]
+                .copy_from_slice(&elem_buf[from - elem_start..to - elem_start]);
         }
     });
 }
@@ -744,38 +806,46 @@ fn slice_write_bytes<S: ByteRepr>(slice: &mut [S], byte_offset: usize, data: &[u
     if S::VARIABLE_SIZE {
         return rows_write_bytes(slice, byte_offset, data);
     }
-    let elem_size = S::byte_size();
+    let access = &mut |idx: usize, access: Access| match access {
+        Access::Load(bytes) => slice[idx].to_bytes(bytes),
+        Access::Store(bytes) => slice[idx].assign_bytes(bytes),
+    };
+    write_elems(S::byte_size(), byte_offset, data, access);
+}
+
+// What to do with the bytes of an element.
+enum Access<'a> {
+    Load(&'a mut [u8]),
+    Store(&'a [u8]),
+}
+
+fn write_elems(
+    elem_size: usize,
+    byte_offset: usize,
+    data: &[u8],
+    access: &mut dyn FnMut(usize, Access),
+) {
     let first_elem = byte_offset / elem_size;
-    let last_elem = (byte_offset + data.len()).div_ceil(elem_size);
-    let slice = &mut slice[first_elem..last_elem];
-    if slice.is_empty() {
+    let whole = byte_offset.is_multiple_of(elem_size) && data.len().is_multiple_of(elem_size);
+    if whole {
+        for (idx, bytes) in data.chunks_exact(elem_size).enumerate() {
+            access(first_elem + idx, Access::Store(bytes));
+        }
         return;
     }
-    if data.len() == elem_size && byte_offset.is_multiple_of(elem_size) {
-        slice[0].assign_bytes(data);
-        return;
-    }
+    let end = byte_offset + data.len();
     with_scratch(elem_size, |elem_buf| {
-        let mut elems = slice.iter_mut();
-        let mut data = data;
-        let start = byte_offset % elem_size;
-        if start != 0 {
-            let elem = elems.next().unwrap();
-            let len = data.len().min(elem_size - start);
-            elem.to_bytes(elem_buf);
-            elem_buf[start..start + len].copy_from_slice(&data[..len]);
-            elem.assign_bytes(elem_buf);
-            data = &data[len..];
-        }
-        let mut chunks = data.chunks_exact(elem_size);
-        for (bytes, elem) in chunks.by_ref().zip(elems.by_ref()) {
-            elem.assign_bytes(bytes);
-        }
-        if let Some(elem) = elems.next() {
-            let tail = chunks.remainder();
-            elem.to_bytes(elem_buf);
-            elem_buf[..tail.len()].copy_from_slice(tail);
-            elem.assign_bytes(elem_buf);
+        for idx in first_elem..end.div_ceil(elem_size) {
+            let elem_start = idx * elem_size;
+            let (from, to) = (byte_offset.max(elem_start), end.min(elem_start + elem_size));
+            let part = &data[from - byte_offset..to - byte_offset];
+            if part.len() == elem_size {
+                access(idx, Access::Store(part));
+                continue;
+            }
+            access(idx, Access::Load(elem_buf));
+            elem_buf[from - elem_start..to - elem_start].copy_from_slice(part);
+            access(idx, Access::Store(elem_buf));
         }
     });
 }
@@ -789,12 +859,12 @@ impl<T: ByteRepr> AllocOps for SingleOps<T> {
 
     fn read_bytes(&self, cell: &dyn Any, byte_offset: usize, buf: &mut [u8]) {
         let cell = cell.downcast_ref::<RefCell<T>>().unwrap();
-        slice_read_bytes(std::slice::from_ref(&*cell.borrow()), byte_offset, buf);
+        T::read_slice(std::slice::from_ref(&*cell.borrow()), byte_offset, buf);
     }
 
     fn write_bytes(&self, cell: &dyn Any, byte_offset: usize, data: &[u8]) {
         let cell = cell.downcast_ref::<RefCell<T>>().unwrap();
-        slice_write_bytes(
+        T::write_slice(
             std::slice::from_mut(&mut *cell.borrow_mut()),
             byte_offset,
             data,
@@ -825,13 +895,6 @@ pub(crate) trait AsSlice: 'static {
     fn capacity(&self) -> usize;
     fn as_slice(&self) -> &[Self::Elem];
     fn as_slice_mut(&mut self) -> &mut [Self::Elem];
-    // Direct access to the bytes of an allocation of `u8`. Avoids going through
-    // the generic (de)serialization of the elements.
-    fn as_u8_slice(&self) -> Option<&[u8]>;
-    fn as_u8_slice_mut(&mut self) -> Option<&mut [u8]>;
-    // Likewise for `i8` (char), e.g., a std::string accessed as uint8_t*.
-    fn as_i8_slice(&self) -> Option<&[i8]>;
-    fn as_i8_slice_mut(&mut self) -> Option<&mut [i8]>;
 }
 
 impl<S: ByteRepr> AsSlice for Vec<S> {
@@ -845,22 +908,6 @@ impl<S: ByteRepr> AsSlice for Vec<S> {
     }
     fn as_slice_mut(&mut self) -> &mut [S] {
         self
-    }
-    fn as_u8_slice(&self) -> Option<&[u8]> {
-        (self as &dyn Any).downcast_ref::<Vec<u8>>().map(|v| &v[..])
-    }
-    fn as_u8_slice_mut(&mut self) -> Option<&mut [u8]> {
-        (self as &mut dyn Any)
-            .downcast_mut::<Vec<u8>>()
-            .map(|v| &mut v[..])
-    }
-    fn as_i8_slice(&self) -> Option<&[i8]> {
-        (self as &dyn Any).downcast_ref::<Vec<i8>>().map(|v| &v[..])
-    }
-    fn as_i8_slice_mut(&mut self) -> Option<&mut [i8]> {
-        (self as &mut dyn Any)
-            .downcast_mut::<Vec<i8>>()
-            .map(|v| &mut v[..])
     }
 }
 
@@ -876,26 +923,6 @@ impl<S: ByteRepr> AsSlice for Box<[S]> {
     fn as_slice_mut(&mut self) -> &mut [S] {
         self
     }
-    fn as_u8_slice(&self) -> Option<&[u8]> {
-        (self as &dyn Any)
-            .downcast_ref::<Box<[u8]>>()
-            .map(|v| &v[..])
-    }
-    fn as_u8_slice_mut(&mut self) -> Option<&mut [u8]> {
-        (self as &mut dyn Any)
-            .downcast_mut::<Box<[u8]>>()
-            .map(|v| &mut v[..])
-    }
-    fn as_i8_slice(&self) -> Option<&[i8]> {
-        (self as &dyn Any)
-            .downcast_ref::<Box<[i8]>>()
-            .map(|v| &v[..])
-    }
-    fn as_i8_slice_mut(&mut self) -> Option<&mut [i8]> {
-        (self as &mut dyn Any)
-            .downcast_mut::<Box<[i8]>>()
-            .map(|v| &mut v[..])
-    }
 }
 
 struct SliceOps<T>(PhantomData<fn() -> T>);
@@ -907,34 +934,12 @@ impl<T: AsSlice> AllocOps for SliceOps<T> {
 
     fn read_bytes(&self, cell: &dyn Any, byte_offset: usize, buf: &mut [u8]) {
         let cell = cell.downcast_ref::<RefCell<T>>().unwrap();
-        let val = cell.borrow();
-        if let Some(bytes) = val.as_u8_slice() {
-            buf.copy_from_slice(&bytes[byte_offset..byte_offset + buf.len()]);
-        } else if let Some(chars) = val.as_i8_slice() {
-            let chars = &chars[byte_offset..byte_offset + buf.len()];
-            for (b, &c) in buf.iter_mut().zip(chars) {
-                *b = c as u8;
-            }
-        } else {
-            slice_read_bytes(val.as_slice(), byte_offset, buf);
-        }
+        T::Elem::read_slice(cell.borrow().as_slice(), byte_offset, buf);
     }
 
     fn write_bytes(&self, cell: &dyn Any, byte_offset: usize, data: &[u8]) {
         let cell = cell.downcast_ref::<RefCell<T>>().unwrap();
-        let mut val = cell.borrow_mut();
-        if let Some(bytes) = val.as_u8_slice_mut() {
-            bytes[byte_offset..byte_offset + data.len()].copy_from_slice(data);
-            return;
-        }
-        if let Some(chars) = val.as_i8_slice_mut() {
-            let chars = &mut chars[byte_offset..byte_offset + data.len()];
-            for (c, &b) in chars.iter_mut().zip(data) {
-                *c = b as i8;
-            }
-            return;
-        }
-        slice_write_bytes(val.as_slice_mut(), byte_offset, data);
+        T::Elem::write_slice(cell.borrow_mut().as_slice_mut(), byte_offset, data);
     }
 
     fn total_byte_len(&self, cell: &dyn Any) -> usize {
@@ -970,13 +975,13 @@ impl<T: ByteRepr> AllocOps for FieldOps<T> {
     fn read_bytes(&self, storage: &dyn Any, byte_offset: usize, buf: &mut [u8]) {
         let storage = storage.downcast_ref::<FieldStorage>().unwrap();
         let field = Ptr::<T>::borrow_field(&*storage.root, storage.field);
-        slice_read_bytes(std::slice::from_ref(&*field), byte_offset, buf);
+        T::read_slice(std::slice::from_ref(&*field), byte_offset, buf);
     }
 
     fn write_bytes(&self, storage: &dyn Any, byte_offset: usize, data: &[u8]) {
         let storage = storage.downcast_ref::<FieldStorage>().unwrap();
         let mut field = Ptr::<T>::borrow_field_mut(&*storage.root, storage.field);
-        slice_write_bytes(std::slice::from_mut(&mut *field), byte_offset, data);
+        T::write_slice(std::slice::from_mut(&mut *field), byte_offset, data);
     }
 
     fn total_byte_len(&self, _storage: &dyn Any) -> usize {
@@ -998,13 +1003,13 @@ impl<T: ByteRepr> AllocOps for NestedOps<T> {
     fn read_bytes(&self, parent: &dyn Any, byte_offset: usize, buf: &mut [u8]) {
         let parent = parent.downcast_ref::<Rc<dyn SliceParent<T>>>().unwrap();
         let root = parent.root();
-        slice_read_bytes(&parent.borrow_slice(&root), byte_offset, buf);
+        T::read_slice(&parent.borrow_slice(&root), byte_offset, buf);
     }
 
     fn write_bytes(&self, parent: &dyn Any, byte_offset: usize, data: &[u8]) {
         let parent = parent.downcast_ref::<Rc<dyn SliceParent<T>>>().unwrap();
         let root = parent.root();
-        slice_write_bytes(&mut parent.borrow_slice_mut(&root), byte_offset, data);
+        T::write_slice(&mut parent.borrow_slice_mut(&root), byte_offset, data);
     }
 
     fn total_byte_len(&self, parent: &dyn Any) -> usize {
